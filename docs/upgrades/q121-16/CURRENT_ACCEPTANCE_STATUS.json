@@ -1,4 +1,19 @@
 {
+  "owned_adaptive_source_completion": {
+    "status": "PYTHON_V4_SOURCE_VERIFIED_ARTIFACTS_NOT_BUILT",
+    "report": "docs/upgrades/q121-16/OWNED_ADAPTIVE_SOURCE_REPORT.md",
+    "source_test_nodes": 1146,
+    "public_invocations": 43,
+    "accepted_complete_accounts": 40,
+    "retained_failures": 3,
+    "prior_inventory_originals_cold_read": 12,
+    "closed_episode_reporting_available": 38,
+    "score_outcomes_unavailable": 2,
+    "native_action_authority": "NOT_INFERRED",
+    "installed_native_legacy_final_composition": "OPEN",
+    "new_source_artifacts": "NOT_BUILT",
+    "ci_release_calls": 0
+  },
   "strategy_inventory_source_completion": {
     "status": "PYTHON_V4_SOURCE_CONTROLS_PASS_INSTALLED_AND_COMPOSITIONS_PENDING",
     "report": "docs/upgrades/q121-16/SIX_WORKSTREAM_PROGRESS.md",

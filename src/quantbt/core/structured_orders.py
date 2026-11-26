@@ -103,6 +103,7 @@ class DcaGridSpec:
     tag: Optional[str] = None
     metadata: Dict = field(default_factory=dict)
     cycle_policy: str = "static_legacy"
+    strategy_id: Optional[str] = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "side", _coerce_enum(OrderSide, self.side))
@@ -215,6 +216,11 @@ def build_dca_grid_order_plan(spec: DcaGridSpec, close: pd.Series) -> Structured
     if spec.cycle_policy=='actual_fill_vwap_v1':
         from .fill_group_policy import ActualFillGroupV1
         common['actual_fill_group']=ActualFillGroupV1(spec.take_profit_pct,spec.stop_loss_pct).to_metadata()
+    if spec.cycle_policy=='owned_actual_fill_v2':
+        from .owned_protection import OwnedProtectionV2
+        common['owned_protection_v2']=OwnedProtectionV2(spec.take_profit_pct,spec.stop_loss_pct).to_metadata()
+        common['execution_strategy_id_v1']=spec.strategy_id
+        if spec.tag is None:tag_prefix=spec.strategy_id+':'+package_id
 
     orders = [
         OrderIntent(
@@ -279,6 +285,11 @@ def build_dca_grid_order_plan(spec: DcaGridSpec, close: pd.Series) -> Structured
         orders=[orders[0]]+[replace(order,metadata={**order.metadata,'parent_tag':orders[0].tag})
                               for order in orders[1:]]
     ts_exit = _utc_timestamp(spec.exit_timestamp or spec.entry_timestamp)
+    if spec.cycle_policy=='owned_actual_fill_v2':
+        return _structured_plan(package_id,'dca_grid',orders,metadata={**spec.metadata,**common,
+            'exit_quantity_policy':'actual_owner_inventory',
+            'max_planned_ladder_qty':total_qty,'reference_full_ladder_vwap':avg_full_ladder,
+            'protective_orders':'derived_parent_first_then_actual_fill_repriced'})
     exit_side = _opposite_side(spec.side)
     tp_price = spec.take_profit_price
     if tp_price is None and spec.take_profit_pct is not None:

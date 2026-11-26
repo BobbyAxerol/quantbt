@@ -57354,6 +57354,25 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Owned adaptive/portfolio source successor /2026-11-26Asia/Saigon.**
+[Prospective admission](../docs/upgrades/q121-16/OWNED_ADAPTIVE_COMPLETION_ADMISSION.md)
+follows58b5bac: explicit OwnedProtectionV2, predeclared CandleFillCapacityV1,
+actual-state target lowering and their causal/lifecycle/ownership contracts.
+Source-only registration first; actual accounts and native producers require
+their own literal rosters before dispatch. Preserve first12accounts/FAILs/costs;
+no replay solely for newer receipts. All six broad groups stayOPEN pending
+the complete public/installed/backend compositions; no CI/release/promotion.
+
+[Named Python source result](../docs/upgrades/q121-16/OWNED_ADAPTIVE_SOURCE_REPORT.md):
+1146affected pure and40accepted new public accounts;43invocations retain all
+3FAILs. Actual owner VWAP protection, dynamic/partial DCA, exogenous capacity,
+and portfolio target+TP/SL/limit now share the V4 matcher/account. Cold originals
+verify fills/fees/funding/NAV/closed episode counts/wins/net costs, plus12prior
+inventory returns. Callback bracket lowering and old-TP/new-target retirement
+bugs fixed; score/action authority stays explicitly unavailable. Installed,
+Rust/Nautilus, causal legacy migration and cross-feature final gates stayOPEN.
+Exact host custody/cleanup receipt is required before this source commit.
+
 **Owner six-workstream completion request /2026-11-26Asia/Saigon.**
 [Prospective program and first admission](../docs/upgrades/q121-16/SIX_WORKSTREAM_COMPLETION_ADMISSION.md)
 register shared inventory ownership, general adaptive lifecycle, actual-state

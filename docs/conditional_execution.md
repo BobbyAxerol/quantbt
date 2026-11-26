@@ -1,5 +1,11 @@
 # Conditional orders and portfolio execution assumptions
 
+**26 November source successor:** [owned adaptive/portfolio report](upgrades/q121-16/OWNED_ADAPTIVE_SOURCE_REPORT.md)
+adds explicit Python V4 `OwnedProtectionV2`, exogenous `CandleFillCapacityV1`
+and `PortfolioConditionalV1` target lowering. 1146 pure and40 accepted public
+source accounts/cold accounting PASS; wheel/sdist/native qualification is pending.
+Existing default routes below keep their named contracts.
+
 This guide applies to the unreleased core1.2.1/native0.4.4 candidate. Installing
 a version does not select a different model. See the
 [current local audit](upgrades/q121-16/PORTFOLIO_CONDITIONAL_AUDIT_REPORT.md)
@@ -11,6 +17,7 @@ default migration is implied.
 | Route | What it executes | Boundary |
 |---|---|---|
 | `portfolio`, native/legacy/vectorized target backends | Targets/signals at close, interpreted by the selected sizing and one shared-capital account | No TP/SL/limit/stop matcher. Target generation and any shift remain caller owned. |
+| `portfolio`, explicit `PortfolioConditionalV1`, `backend='native_event', native_backend='python'` | Close-observed unit/notional/weight targets, next-open actual-state sizing, optional limit entry and owned TP/SL | Python V4 source verified; explicit clocks/path/reentry/adoption/reversal, one netting account; installed/native pending. |
 | `signal_notional`, `pct_equity` | Declared target/close contracts | TP/SL/trailing columns do not create protective orders. |
 | Legacy `orders` with `OrderIntent`/V1 | Market-at-close and limit orders; unsupported stops reject | Explicit V3/V4 clock configuration is refused on V1. Use lifecycle commands. |
 | Event lifecycle/strategy aliases, V2/V3 | Explicit orders and legacy whole-bar matching | A limit entry followed by TP can reuse a pre-entry extreme. Parent/OCO does not establish price order. |

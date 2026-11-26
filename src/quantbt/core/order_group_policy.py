@@ -10,18 +10,22 @@ from .schema import TimeInForce
 DCA_STATIC_LEGACY = 'static_legacy'
 DCA_CANCEL_PENDING_V1 = 'cancel_pending_on_exit_v1'
 DCA_ACTUAL_FILL_V1 = 'actual_fill_vwap_v1'
+DCA_OWNED_FILL_V2 = 'owned_actual_fill_v2'
 
 
 def validate_dca_cycle_spec(spec):
-    if spec.cycle_policy not in {DCA_STATIC_LEGACY, DCA_CANCEL_PENDING_V1,DCA_ACTUAL_FILL_V1}:
+    if spec.cycle_policy not in {DCA_STATIC_LEGACY, DCA_CANCEL_PENDING_V1,DCA_ACTUAL_FILL_V1,DCA_OWNED_FILL_V2}:
         raise ValueError('unsupported DCA cycle_policy')
     if spec.cycle_policy == DCA_STATIC_LEGACY:
         return
-    if spec.cycle_policy == DCA_ACTUAL_FILL_V1:
+    if spec.cycle_policy in {DCA_ACTUAL_FILL_V1,DCA_OWNED_FILL_V2}:
         from .fill_group_policy import ActualFillGroupV1
         ActualFillGroupV1(spec.take_profit_pct,spec.stop_loss_pct)
         if spec.take_profit_price is not None or spec.stop_loss_price is not None:
             raise ValueError('actual_fill_vwap_v1 requires percentage protection without absolute exit prices')
+    if spec.cycle_policy==DCA_OWNED_FILL_V2:
+        if not isinstance(spec.strategy_id,str) or not spec.strategy_id.strip() or spec.strategy_id=='__account__':
+            raise ValueError('owned_actual_fill_v2 requires a nonreserved strategy_id')
     if not isinstance(spec.package_id,str) or not spec.package_id.strip():
         raise ValueError('DCA cycle requires a nonempty package_id')
     if isinstance(spec.safety_order_count,bool) or not isinstance(spec.safety_order_count,Integral):
@@ -53,6 +57,9 @@ def require_python_v4(chronology, backend, runtime='legacy_python_loop'):
 
 
 def validate_fill_group_commands(commands, chronology, backend, runtime='legacy_python_loop', *, complete_batch=True):
+    if isinstance(chronology,ChronologicalOHLCV1) and chronology.fill_capacity is not None:
+        if any(c.actual_fill_group is not None for c in commands):
+            raise ValueError('actual_fill_vwap_v1 requires full eligible fills; use OwnedProtectionV2 for partial capacity')
     if any(command.close_group_on_flat_fill or command.actual_fill_group is not None
            or command.strategy_id is not None for command in commands):
         require_python_v4(chronology,backend,runtime)

@@ -128,6 +128,13 @@ class StrategyInventoryBook:
             result.setdefault(owner,{})[self.symbols[symbol]] = lot.quantity
         return result
 
+    def context_view(self,*,prices,account_positions,account_pnl):
+        result={}
+        for row in self.snapshot(prices=prices,account_positions=account_positions,
+                                 account_pnl=account_pnl,include_details=False,include_marks=False)['rows']:
+            result.setdefault(row['strategy_id'],{})[row['symbol']]=dict(row)
+        return result
+
     def record(self, *, bar, prices, account_positions, account_pnl):
         if not self.enabled or not self.retain_details:
             return

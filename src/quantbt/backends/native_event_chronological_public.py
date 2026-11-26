@@ -127,6 +127,16 @@ def project_result(result, *, session, commands, report_level):
     if inventory is not None and inventory.enabled:
         metadata['strategy_inventory_v1']=inventory.snapshot(prices=session._chronology_prices,
             account_positions=session.current_pos,account_pnl=session.equity-session.initial_capital)
+    if any(command.owned_protection is not None for command in commands):
+        metadata['owned_protection_v2']=dict(schema='owned-protection-result-v2',
+            inventory='strategy_symbol_netted',basis='actual_owner_entry_vwap',
+            active=[dict(symbol=symbol,strategy_id=strategy,policy=lease.policy.to_metadata(),
+                         groups=sorted(lease.groups))
+                    for (symbol,strategy),lease in session.owned_protection_groups.items()],
+            generated_protection_orders=sum('derived_from_order_id' in c.metadata for c in commands))
+    if profile.fill_capacity is not None:
+        metadata['candle_fill_capacity_v1']=dict(profile=profile.fill_capacity.to_metadata(),
+            consumed_total_per_symbol=tuple(map(float,session._capacity_total)))
     if any(command.actual_fill_group is not None for command in commands):
         metadata['actual_fill_groups_v1']=dict(schema='actual-fill-groups-result-v1',
             inventory='exclusive_symbol',basis='actual_entry_fill_vwap',backend='python',
@@ -135,10 +145,10 @@ def project_result(result, *, session, commands, report_level):
                     for symbol,lease in session.actual_fill_groups.items()})
     if any(command.close_group_on_flat_fill for command in commands):
         metadata['fill_group_lifecycle_v1']=dict(
-            policy='close_group_on_flat_fill',scope='symbol_and_group',
+            policy='close_group_on_flat_fill',scope=('strategy_symbol_group' if inventory is not None and inventory.enabled else 'symbol_and_group'),
             closed_groups=sorted(session.closed_order_groups),
             future_placements='reject',partial_reduction='keep_group_open',
-            backend='python',campaign_inventory_segregation=False)
+            backend='python',campaign_inventory_segregation=bool(inventory is not None and inventory.enabled))
     metadata["lifecycle_counters"].update(fill_count=int(session.fill_count),
         event_count=int(session.event_count), rejected_count=int(session.rejected_count),
         canceled_count=int(session.canceled_count))
@@ -175,7 +185,8 @@ def project_result(result, *, session, commands, report_level):
             state = states[id(command)].popleft() if states[id(command)] else None
             executed = disposition is not None
             if state is not None:
-                status = {0: "WAITING_PARENT" if state.waiting_parent else "ACTIVE",
+                status = {0: "WAITING_PARENT" if state.waiting_parent else
+                           "POLICY_DISABLED" if getattr(state,'policy_disabled',False) else "ACTIVE",
                           1: "FILLED", 2: "CANCELED", 3: "REJECTED"}[state.status]
                 if state.terminal_event == "liquidate":
                     status = "LIQUIDATED"
@@ -194,14 +205,19 @@ def project_result(result, *, session, commands, report_level):
                 target_order_id=command.target_order_id, parent_order_id=command.parent_order_id,
                 side=None if command.side is None else command.side.value,
                 order_type=None if command.order_type is None else command.order_type.value,
-                requested_qty=command.qty, reduce_only=command.reduce_only,
+                requested_qty=command.qty if command.portfolio_target is None else None, reduce_only=command.reduce_only,
+                portfolio_target=None if command.portfolio_target is None else command.portfolio_target.to_metadata(),
+                resolved_target_units=None if state is None else getattr(state,'target_units',None),
+                resolved_side=None if state is None else state.command.side.value,
                 group_id=command.group_id,close_group_on_flat_fill=command.close_group_on_flat_fill,
                 strategy_id=command.strategy_id,
+                owned_protection=None if command.owned_protection is None else command.owned_protection.to_metadata(),
                 actual_fill_group=None if command.actual_fill_group is None else command.actual_fill_group.to_metadata(),
                 working_qty=None if state is None else state.working_qty,
                 fill_qty=0.0 if state is None else state.executed_qty,
                 fill_price=0.0 if state is None else state.executed_price,
                 fill_fee=0.0 if state is None else state.executed_fee,
+                cancelled_qty=0.0 if state is None else getattr(state,'cancelled_qty',0.),
                 command_outcome=("ACCEPTED" if disposition[1] else "REJECTED") if executed else status,
                 lifecycle_order_status=status, status=state.status if state is not None else None,
                 reject_code=state.reject_code if state is not None else disposition[2] if executed else 0))
@@ -211,6 +227,9 @@ def project_result(result, *, session, commands, report_level):
                 rows[-1]['reject_reason']='ORDER_GROUP_CLOSED_AFTER_FLAT_EXIT'
             if rows[-1]['reject_code']==10:
                 rows[-1]['reject_reason']='ADAPTIVE_GROUP_EXCLUSIVE_SYMBOL_CONFLICT'
+            for code,reason in [(11,'STRATEGY_INVENTORY_LIFECYCLE_OWNER_CONFLICT'),
+                (12,'OWNED_PROTECTION_POLICY_OR_LIFECYCLE_CONFLICT'),(13,'CAPACITY_FILL_BELOW_MINIMUM_QUANTITY')]:
+                if rows[-1]['reject_code']==code:rows[-1]['reject_reason']=reason
         metadata["chronological_command_outcomes_v1"] = pd.DataFrame(rows)
         if report_level in {"standard", "audit"}:
             metadata["command_report"] = pd.DataFrame(rows)

@@ -2,9 +2,11 @@
 
 **26NovemberAsia/Saigon: six-group completion in progress, new source unbuilt.**
 [Progress](SIX_WORKSTREAM_PROGRESS.md) / [program](SIX_WORKSTREAM_COMPLETION_ADMISSION.md).
-Python V4 strategy inventory has1105affected pure/architecture and12actual
-public accounts/full cold PASS; exact installed/native/adaptive/portfolio
-composition gates remain pending. Earlier distributions below retain their
+Python V4 inventory/adaptive/conditional portfolio has1146affected pure and
+40new accepted public source accounts/full cold PASS in the
+[source successor](OWNED_ADAPTIVE_SOURCE_REPORT.md), plus12prior inventory
+originals. Exact installed/native/final composition gates remain pending.
+Earlier distributions below retain their
 earlier exact source scope; they do not contain the new strategy owner field.
 All six broad groups and16.7/16.8remainOPEN; no CI/release/default promotion.
 

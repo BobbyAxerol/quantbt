@@ -64,3 +64,13 @@ qualification, native ownership support and its composition with general
 adaptive protection/portfolio targets remain pending in the
 [completion program](upgrades/q121-16/SIX_WORKSTREAM_COMPLETION_ADMISSION.md).
 No default promotion or broad six-workstream PASS follows from these controls.
+# Adaptive protection and portfolio source successor
+
+`OwnedProtectionV2` now uses this book for actual owner VWAP/quantity, partial
+protection and explicit inventory adoption/reversal. Callbacks receive detached
+`strategy_positions` and `strategy_inventory` views. `PortfolioConditionalV1`
+uses the same account/book at the execution frontier. See the
+[source report](upgrades/q121-16/OWNED_ADAPTIVE_SOURCE_REPORT.md) for1146 pure/
+40 new accepted public accounts and exact limits. The new source has no installed
+or native certificate yet; per-owner completed-episode/action statistics are
+not inferred from this lot/PnL observer.

@@ -95,6 +95,8 @@ def execute_native_event_lifecycle(
     )
 
     validate_native_order_ambiguity_limit(native_order_ambiguity_capture_limit)
+    from ..core.owned_protection import expand_owned_brackets
+    commands=expand_owned_brackets(commands)
     if (native_order_ambiguity_capture_limit is not None
             and str(native_backend or os.environ.get("QUANTBT_NATIVE_BACKEND", "auto")).lower().strip()
             not in {"auto", "rust"}):

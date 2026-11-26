@@ -334,6 +334,7 @@ class EndpointConfig:
     min_notional: Optional[Union[float, Dict[str, float]]] = None
     slippage: float = 0.0001
     portfolio_mode: str = "longshort"
+    portfolio_execution: object = None
     betas: Union[float, Dict[str, float], None] = None
     risk_lookback: int = 60
     asset_type: str = "crypto"
@@ -372,6 +373,11 @@ class EndpointConfig:
 
         validate_native_order_ambiguity_limit(self.native_order_ambiguity_capture_limit)
         validate_bar_execution_configuration(self.mode,self.execution_contract,backend=self.backend,portfolio_mode=self.portfolio_mode)
+        if self.portfolio_execution is not None:
+            from .core.portfolio_conditional import PortfolioConditionalV1
+            if (type(self.portfolio_execution) is not PortfolioConditionalV1 or self.mode!='portfolio'
+                    or self.backend!='native_event' or self.native_backend!='python' or self.portfolio_mode!='longshort'):
+                raise ValueError('PortfolioConditionalV1 requires portfolio longshort/backend=native_event/native_backend=python')
         if self.mode.lower().strip() == "dca_ladder" or str(self.sizing).lower().strip() in {"dca_ladder","dca"}:
             from .core.ohlcv_sequence_notice import warn_legacy_sequence
             warn_legacy_sequence("dca_ladder_legacy_v1")
@@ -4537,6 +4543,11 @@ class QuantBTEndpoint:
         return result
 
     def _run_portfolio(self, data, positions, closes, highs, lows, datetime_index, symbols):
+        if self.config.portfolio_execution is not None:
+            if any(v is not None for v in (closes,highs,lows)):
+                raise ValueError('conditional portfolio requires complete per-symbol OHLCV data')
+            from .api.portfolio_conditional import run_conditional_portfolio
+            return run_conditional_portfolio(self,data,positions,datetime_index,symbols)
         from .core.ohlcv_sequence_notice import UnorderedOHLCVWarning
         if isinstance(data,dict):
             markers={str(symbol):_intrabar_marker_columns(frame) for symbol,frame in data.items()

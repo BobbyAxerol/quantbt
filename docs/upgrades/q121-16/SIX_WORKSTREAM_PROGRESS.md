@@ -5,6 +5,20 @@
 historical920bd464/43e54acsource/artifact/history evidence remains intact.
 No CI/release/push/default promotion, optimizer, private strategy, arb/book run.
 
+## Owned adaptive/portfolio source successor
+
+[Source report](OWNED_ADAPTIVE_SOURCE_REPORT.md) implements actual owner VWAP
+protection, dynamic safety/TP/SL policy changes, partial scenario capacity and
+portfolio unit/notional/weight targets+TP/SL/limit on the existing Python V4
+account/matcher.1146affected pure and40accepted public source accounts PASS.
+43invocations retain3FAILs, including the newly found old-TP/new-target cycle
+retirement bug and callback lowering omission. Original40returns plus the
+failed complete return and12prior inventory originals pass cold accounting;
+closed episode winrate/net costs use committed fills, score/action authority
+is not fabricated. Target sizing uses actual eligible price/NAV/owner inventory.
+All six broad groups remain OPEN for exact installed/backend/final composition;
+legacy ordered migration and actual Rust/Nautilus work are still required.
+
 ## Reached source implementation
 
 [Strategy inventory](../../strategy_inventory.md) now gives Python V4 a typed
@@ -35,9 +49,9 @@ account average cost; their total PnL is reconciled on every retained mark.
 |---|---|
 | Legacy | Causally valid numerical repair and explicit ordered migration; frozen V2/V3/legacy range assumptions are not repaired by warnings. |
 | Rust/Nautilus | Implement policy in actual backend and transport; real optional engine was located offline; no fallback or guard removal alone. |
-| General adaptive | Dynamic safety/protection lifecycle, declared partial capacity, partial exits/repricing and repeated owned cycles. |
+| General adaptive | Named Python source implemented/tested; exact installed/native/combined lifetimes still pending. |
 | Strategy inventory | Current Python source controls above; exact installed/native/composition gates pending. |
-| Portfolio+conditional | Lower targets from actual shared inventory/equity at effective frontier, then protect owned quantities and test re-entry/admission. |
+| Portfolio+conditional | Named units/notional/weight Python V4 source implemented/tested, including re-entry/reversal/limit/admission; exact installed/native and wider allocation composition pending. |
 | Cross-feature final | Final dependencies, artifacts/installed calls, accounting/outcome/lifetime/docs/migration and host cleanup; whole16.7/16.8 has its own original clauses. |
 
 Original181selected/3accepted limits/126OPEN,16.6closed andR05INCONCLUSIVE stay.
@@ -61,3 +75,18 @@ source cumulative565.211s/1800, separate runtime5.296s/600. No build/native/JIT.
 The private publication delta/final-validation/post-commit custody bind this
 coherent source checkpoint. Subsequent adaptive/backend/installed work remains
 separately admitted; this is not a completion claim for all six groups.
+
+## Owned adaptive/portfolio source custody
+
+Both full inherited SHA reads PASS367,077files/13,747,810,269bytes each.
+Host PID/FD/maps checks157/152processes find no active scratch owner. Only
+empty registered scratch directories were removed:0files/0links, scratch0.
+Available13,038,514,176->13,038,133,248bytes is an observed380,928byte
+decrease during custody, not a recovery claim. All source/raw/FAILs/artifacts/
+active environments/offline dependencies and private history remain. Custody
+321.505s/322,150,400byte RSS; source cumulative616.718s before publication,
+separate runtime25.618s. Exact676member source inventory is15changed/7added/
+654unchanged against the prior669member source. 1146pure/architecture/docs
+PASS. Current source remains unbuilt; installed/Rust/Nautilus/legacy/final
+composition still OPEN. The private adaptive-owned-02 publication delta,
+final-validation and post-commit exit receipt bind this coherent checkpoint.

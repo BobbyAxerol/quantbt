@@ -12,6 +12,7 @@ from typing import Dict, Optional, Sequence, Tuple
 
 from .schema import LiquiditySide, OrderSide, OrderType, TimeInForce
 from .fill_group_policy import ActualFillGroupV1
+from .owned_protection import OwnedProtectionV2
 
 
 class OrderAction(str, Enum):
@@ -97,6 +98,8 @@ class OrderCommand:
     close_group_on_flat_fill: bool = False
     actual_fill_group: Optional["ActualFillGroupV1"] = None
     strategy_id: Optional[str] = None
+    owned_protection: Optional[OwnedProtectionV2] = None
+    portfolio_target: object = None
 
     def __post_init__(self) -> None:
         action = _normalize_order_action(self.action)
@@ -109,6 +112,10 @@ class OrderCommand:
             raise ValueError('strategy_id must be a nonempty nonreserved string')
         from .fill_group_policy import validate_actual_fill_command
         validate_actual_fill_command(self)
+        from .owned_protection import validate_owned_command
+        validate_owned_command(self)
+        from .portfolio_conditional import validate_target_command
+        validate_target_command(self)
 
         if type(self.close_group_on_flat_fill) is not bool:
             raise TypeError('close_group_on_flat_fill must be bool')
@@ -169,7 +176,8 @@ class OrderCommand:
         )
 
     def to_intent(self) -> OrderIntent:
-        if self.close_group_on_flat_fill or self.actual_fill_group is not None or self.strategy_id is not None:
+        if (self.close_group_on_flat_fill or self.actual_fill_group is not None
+                or self.strategy_id is not None or self.owned_protection is not None or self.portfolio_target is not None):
             raise ValueError('OrderIntent cannot represent close_group_on_flat_fill/actual_fill_group/strategy_id; retain OrderCommand')
         if self.action is not OrderAction.PLACE:
             raise ValueError("only place commands can be converted to OrderIntent")
@@ -339,6 +347,9 @@ def order_intents_to_lifecycle_commands(
                 metadata=metadata,
                 close_group_on_flat_fill=metadata.get('close_group_on_flat_fill',False),
                 actual_fill_group=policy,
+                strategy_id=metadata.get('execution_strategy_id_v1'),
+                owned_protection=(OwnedProtectionV2.from_metadata(metadata['owned_protection_v2'])
+                                  if 'owned_protection_v2' in metadata else None),
             )
         )
     return tuple(commands)

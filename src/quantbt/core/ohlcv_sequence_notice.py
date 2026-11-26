@@ -21,6 +21,15 @@ def structured_dca_protection_assumptions(spec):
         return None
     if all(value is None for value in (spec.take_profit_price,spec.take_profit_pct,spec.stop_loss_price,spec.stop_loss_pct)):
         return None
+    if spec.cycle_policy=='owned_actual_fill_v2':
+        return dict(schema='quantbt.owned-dca.protection-assumptions.v2',cycle_policy=spec.cycle_policy,
+            exit_quantity_policy='actual_strategy_owned_inventory',pending_safety_cancelled_on_exit=True,
+            can_reopen_after_exit=False,protection_follows_reopened_inventory=False,
+            reference_price_source='explicit_predeclared',take_profit_basis='actual_owner_entry_vwap',
+            inventory_policy='strategy_symbol_netted',
+            summary='Owned V2 derives guarded protection from accepted owner fills. Partial exits retain '
+                    'protection; exit-started cycles stop pending safety entries, and flat cycles retire. '
+                    'Partial capacity is an explicit exogenous model, not observed future volume.')
     if spec.cycle_policy=='actual_fill_vwap_v1':
         return dict(schema='quantbt.adaptive-dca.protection-assumptions.v1',
             cycle_policy=spec.cycle_policy,exit_quantity_policy='actual_filled_inventory',

@@ -234,7 +234,8 @@ class PreparedStrategyAdapter:
             return ()
         commands = tuple(result)
         self.legacy_command_objects += len(commands)
-        return commands
+        from ..core.owned_protection import expand_owned_brackets
+        return expand_owned_brackets(commands)
 
     @property
     def diagnostics(self) -> dict[str, object]:

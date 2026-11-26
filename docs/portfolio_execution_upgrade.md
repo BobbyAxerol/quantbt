@@ -1,6 +1,10 @@
 # General portfolio execution upgrade
 
-`QuantBTEndpoint.portfolio()` remains a close-target API. Allocation methods and
+`QuantBTEndpoint.portfolio()` defaults to a close-target API. Explicit
+`PortfolioConditionalV1` adds Python V4 target+TP/SL/limit execution on its shared
+event matcher. [Source proof and limits](upgrades/q121-16/OWNED_ADAPTIVE_SOURCE_REPORT.md):
+40 accepted new source accounts/cold accounting; distributions/native pending.
+Allocation methods and
 execution models are separate capabilities. A weight matrix, risk-parity
 transform or `PortfolioDomainSpec` does not create conditional orders. See
 [conditional execution](conditional_execution.md) and the
@@ -14,9 +18,9 @@ transform or `PortfolioDomainSpec` does not create conditional orders. See
 | Equity weights, target notional/units, gross/net exposure | `native_portfolio` sizing/account loop | Equity-dependent sizing cannot be precomputed from a hypothetical equity curve. |
 | Risk-parity/beta-neutral | Native portfolio allocation transforms | Current risk-parity is inverse rolling volatility, not a covariance risk-budget solver. Beta is supplied by the caller. |
 | Scheduled/threshold rebalances | Caller supplies appropriately timed targets | `PortfolioDomainSpec.rebalance_policy` is declarative, not a general execution scheduler. |
-| Several symbols with explicit limits/stops/TP/SL/parent/OCO | Existing `event_driven_chronological` with symbol-to-frame mapping | One V4 account and explicit joint OHLC/OLHC path. No automatic lowering from the portfolio factory's targets. |
+| Several symbols with limits/TP/SL and actual-state targets | Explicit `PortfolioConditionalV1` on portfolio/native_event/Python | Units/notional/weights at next-open; owned protection, target supersession, explicit reentry/limit offset. Source verified, installed/native pending. |
 | Static DCA with cycle retirement | `native_event_dca_grid`, explicit Python V4, `cancel_pending_on_exit_v1` | Full eligible quantities, declared reference/quantities, one net symbol position. Rust/Nautilus and adaptive actual-VWAP protection are unsupported for this policy. |
-| Several alphas trading the same symbol | Caller aggregation on the account's net inventory | Group IDs scope orders; they do not segregate inventory, margin or realized PnL. |
+| Several alphas trading the same symbol | Python V4 `strategy_id` and shared owned inventory | Actual owner basis/PnL/costs and owner-only reductions reconcile to one net account; no separately margined/hedged accounts. |
 | Book/async/product/package execution | Their existing specialized contracts | Candle paths do not supply queue priority, cancel acknowledgements or venue margin. Arb/book/FFI work stays separately deferred. |
 
 `portfolio_capability_matrix()` identifies the target backend, close timing,

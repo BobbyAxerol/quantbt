@@ -27,8 +27,13 @@ class ChronologicalOHLCV1:
     path: str
     risk_source: str = "last"
     funding_settlement: str = "close"
+    fill_capacity: object = None
 
     def __post_init__(self):
+        if self.fill_capacity is not None:
+            from .candle_capacity import CandleFillCapacityV1
+            if not isinstance(self.fill_capacity,CandleFillCapacityV1):
+                raise TypeError('fill_capacity requires CandleFillCapacityV1')
         if self.path not in {"OHLC", "OLHC"}:
             raise ValueError("chronology requires an explicit joint OHLC or OLHC path")
         if self.risk_source != "last" or self.funding_settlement != "close":
@@ -38,16 +43,25 @@ class ChronologicalOHLCV1:
         if any(isinstance(value, bool) or not isinstance(value, Integral) for value in self.opening_ns):
             raise TypeError("opening_ns requires integer UTC nanoseconds")
 
+    def __setstate__(self, state):
+        names=('opening_ns','path','risk_source','funding_settlement','fill_capacity')
+        if not isinstance(state,(list,tuple)) or len(state) not in (4,5):
+            raise ValueError('unsupported chronology pickle state')
+        for index,name in enumerate(names):
+            object.__setattr__(self,name,state[index] if index<len(state) else None)
+        self.__post_init__()
+
     @property
     def fingerprint(self):
         body = dict(contract_id=EVENT_LIFECYCLE_V4_CHRONOLOGICAL,
             bundle=CHRONOLOGY_BUNDLE_FINGERPRINT, path=self.path,
             opening_ns=[int(value) for value in self.opening_ns],
             risk_source=self.risk_source, funding_settlement=self.funding_settlement)
+        if self.fill_capacity is not None:body['fill_capacity']=self.fill_capacity.to_metadata()
         return hashlib.sha256(json.dumps(body, sort_keys=True, separators=(",", ":")).encode("ascii")).hexdigest()
 
     def to_metadata(self):
-        return dict(schema_version="chronological-ohlc-profile-v1",
+        result=dict(schema_version="chronological-ohlc-profile-v1",
             contract_id=EVENT_LIFECYCLE_V4_CHRONOLOGICAL, fingerprint=self.fingerprint,
             bundle_fingerprint=CHRONOLOGY_BUNDLE_FINGERPRINT, path=self.path,
             opening_ns=[int(value) for value in self.opening_ns], risk_source=self.risk_source,
@@ -55,6 +69,9 @@ class ChronologicalOHLCV1:
             command_timestamp_semantics="effective_bar_close_label",
             capacity_model="full_eligible_quantity_no_book", account_model="gross_cross_netting",
             liquidation_model="zero_equity_terminal_allocation", trigger_source="last")
+        if self.fill_capacity is not None:
+            result.update(capacity_model='predeclared-candle-capacity-v1',fill_capacity=self.fill_capacity.to_metadata())
+        return result
 
     def validate_source(self, idx, symbols, closes, highs, lows, opens):
         for name, mapping in (("closes", closes), ("highs", highs), ("lows", lows), ("opens", opens)):
@@ -76,6 +93,7 @@ class ChronologicalOHLCV1:
             previous = closing
         arrays = [np.asarray(value) for value in (opens, market.highs, market.lows, market.closes)]
         shape = (len(idx), len(market.symbols))
+        if self.fill_capacity is not None:self.fill_capacity.validate_shape(*shape)
         if any(value.shape != shape or not np.isfinite(value).all() or np.any(value <= 0) for value in arrays):
             raise ValueError("chronology requires aligned finite positive OHLC arrays")
         if (np.shape(market.funding) != shape or not np.isfinite(market.funding).all()

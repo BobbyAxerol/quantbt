@@ -1,5 +1,15 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**26 November Python source:** [owned adaptive and conditional portfolio](OWNED_ADAPTIVE_SOURCE_REPORT.md)
+adds explicit `OwnedProtectionV2`, `CandleFillCapacityV1`, and
+`portfolio_execution=PortfolioConditionalV1(...)` with backend native_event/
+native_backend python. Ordered migration uses complete OHLCV, declared opening
+clocks and OHLC/OLHC path. Bar-close targets execute from next open, units are
+sized from actual eligible equity/price; no implicit old close-result equivalence.
+Partial capacity is a predeclared scenario. Earlier wheel/native qualifications
+do not contain this source; installed/backend gates stay OPEN. Legacy historical
+results keep their old model until an explicit migration is selected.
+
 **DCA cycle and portfolio beta successor:** choose explicit Python V4 and
 `DcaGridSpec(cycle_policy="cancel_pending_on_exit_v1")` for static cycle retirement.
 Supply a predeclared reference and quantities; missing-price close fallback,

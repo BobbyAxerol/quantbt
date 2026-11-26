@@ -203,7 +203,13 @@ def portfolio_capability_matrix() -> pd.DataFrame:
                     "nautilus_validation_phase": "phase_4",
                 }
             )
-    return pd.DataFrame(rows)
+    result=pd.DataFrame(rows)
+    result.attrs['conditional_execution_v1']=dict(contract='PortfolioConditionalV1',
+        backend='native_event',native_backend='python',mode='longshort',
+        basis=('units','notional','weight'),target_observation='close',effective='next_open',
+        protection='OwnedProtectionV2',limit_entry=True,partial_capacity='CandleFillCapacityV1',
+        default_enabled=False,native_transport=False)
+    return result
 
 
 def validate_portfolio_result_contract(

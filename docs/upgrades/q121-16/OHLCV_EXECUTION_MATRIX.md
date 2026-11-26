@@ -1,5 +1,8 @@
 # Current OHLCV execution and reporting matrix
 
+**New Python source:** [owned adaptive/conditional portfolio](OWNED_ADAPTIVE_SOURCE_REPORT.md)
+is verified separately; its distributions/installed/native gates remain pending.
+
 **Latest named actual-fill successor: core3edfeec4/native496e22f3.**
 [Current report](ADAPTIVE_DCA_FINAL_ACCEPTANCE_REPORT.md) and
 [result](adaptive_dca_final_result.json) qualify explicit Python V4
@@ -152,3 +155,11 @@ architecture and both installed targets PASS.126 public calls include58 bar and
 68 financial calls; source bar readback checks90fills/140marks. All failed work
 and native fixture constructor-count UNKNOWN remain. The separate terminal
 custody receipt must also pass before this lane exits.
+# 26 November owned adaptive/portfolio source successor
+
+[Named report](OWNED_ADAPTIVE_SOURCE_REPORT.md): Python V4 now supports explicit
+OwnedProtectionV2, exogenous partial capacity and PortfolioConditionalV1 targets
+with owned TP/SL/limit execution.1146 affected pure/40 accepted new public source
+accounts/full cold accounting PASS. Distributions/installed/native pending;
+legacy, backend and cross-feature completion remain OPEN. Historical artifact
+rows below keep their original exact scope and do not override this source slice.

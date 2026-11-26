@@ -74,6 +74,7 @@ class NativeActiveOrderSnapshot:
     campaign_id: Optional[str] = None
     cycle_id: Optional[str] = None
     level_id: Optional[str] = None
+    policy_disabled: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -161,6 +162,7 @@ class NativeStrategyContext:
     symbols: Tuple[str, ...] = field(default_factory=tuple)
     size_order: Callable[..., float] = field(default=lambda **_: 0.0, repr=False, compare=False)
     strategy_positions: Mapping[str, Mapping[str,float]] = field(default_factory=dict)
+    strategy_inventory: Mapping = field(default_factory=dict)
     _timestamp_is_ns: bool = field(default=False, repr=False, compare=False)
     _timestamp_materialization_counter: MutableSequence[int] | None = field(
         default=None,

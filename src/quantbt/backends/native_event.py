@@ -272,6 +272,8 @@ class NativeEventConfig:
             if not isinstance(self.execution_contract, ChronologicalOHLCV1):
                 raise ValueError("V4 requires a ChronologicalOHLCV1 request with explicit path and opening clocks")
             requested = str(self.native_backend or os.environ.get("QUANTBT_NATIVE_BACKEND", "auto")).lower().strip()
+            if self.execution_contract.fill_capacity is not None and requested!='python':
+                raise NotImplementedError('predeclared candle capacity currently requires explicit Python V4; native transport is not qualified')
             if requested == "replay_certified" or self.reactive_runtime != "legacy_python_loop":
                 raise NotImplementedError("chronological V4 does not support replay or numeric co-runtime execution")
         else:
@@ -696,6 +698,9 @@ class _ReactiveOrderState:
     executed_price: float = 0.0
     executed_fee: float = 0.0
     ambiguity_history: Optional[tuple[int, int]] = None
+    policy_disabled: bool = False
+    cancelled_qty: float = 0.0
+    target_units: Optional[float] = None
 
 
 def _compact_score_command(command: OrderCommand) -> OrderCommand:
@@ -1126,6 +1131,10 @@ class _NativeEventReactiveSession:
         self.strategy_inventory = (None if chronology is None else StrategyInventoryBook(
             symbols,contract_sizes,retain_details=self.retain_fill_ledger))
         self.inventory_order_owners = {}
+        self.owned_protection_groups = {}
+        self._capacity_bar=-1
+        self._capacity_used=np.zeros(len(symbols),dtype=float)
+        self._capacity_total=np.zeros(len(symbols),dtype=float)
         self.expiry_by_bar: Dict[int, List[_ReactiveOrderState]] = {}
         self.processed_bar = self.window.start - 1
         self.generation = 0
@@ -1264,6 +1273,9 @@ class _NativeEventReactiveSession:
             size_order=self.size_helper,
             strategy_positions=(self.strategy_inventory.positions() if self.strategy_inventory is not None
                                 and self.strategy_inventory.enabled else {}),
+            strategy_inventory=(self.strategy_inventory.context_view(prices=self._chronology_prices,
+                account_positions=self.current_pos,account_pnl=self.equity-self.initial_capital)
+                if self.strategy_inventory is not None and self.strategy_inventory.enabled else {}),
             _timestamp_is_ns=True,
         )
 
@@ -1370,12 +1382,19 @@ class _NativeEventReactiveSession:
             if target is not None and target.command.strategy_id!=command.strategy_id:
                 self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=11)
                 return
+        from .owned_protection import amend_policy,blocks_mutation as blocks_owned_mutation
+        if amend_policy(self,bar,command):return
+        if blocks_owned_mutation(self,command):
+            self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=12)
+            return
         from .actual_fill_group import blocks_mutation,REJECT_ADAPTIVE_GROUP_CONFLICT
         if blocks_mutation(self,command):
             self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=REJECT_ADAPTIVE_GROUP_CONFLICT)
             return
         action = command.action
         if action is OrderAction.PLACE:
+            from .portfolio_target import supersede
+            supersede(self,bar,command)
             self._place_order(bar, command, "place")
         elif action is OrderAction.REPLACE:
             from .fill_group_lifecycle import group_is_closed,REJECT_CLOSED_ORDER_GROUP
@@ -1438,6 +1457,8 @@ class _NativeEventReactiveSession:
                 if (self._is_pending(target) and self._cancel_all_matches(command, target.command)
                         and (inventory is None or not inventory.enabled
                              or target.command.strategy_id==command.strategy_id)):
+                    from .owned_protection import preserve_on_cancel_all
+                    if preserve_on_cancel_all(self,target):continue
                     self._cancel_state(bar, target, "cancel", ORDER_STATUS_CANCELED, command)
             self._event(bar, command, "cancel", ORDER_STATUS_FILLED)
         else:
@@ -1487,6 +1508,10 @@ class _NativeEventReactiveSession:
         if not admits_place(self,command):
             self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=REJECT_ADAPTIVE_GROUP_CONFLICT)
             return None
+        from .owned_protection import admits as admits_owned
+        if not admits_owned(self,command):
+            self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=12)
+            return None
         aliases = tuple(alias for alias in dict.fromkeys((*aliases, command.order_id)) if alias)
         if self.strategy_inventory is not None and self.strategy_inventory.enabled:
             if command.oco_group_id and any(self._is_pending(s) and
@@ -1501,6 +1526,7 @@ class _NativeEventReactiveSession:
                         reject_code=REJECT_PARENT_OUTCOME_NOT_ELIGIBLE)
             return None
         admits_place(self,command,commit=True)
+        admits_owned(self,command,commit=True)
         if self.strategy_inventory is not None and self.strategy_inventory.enabled:
             for alias in aliases:
                 self.inventory_order_owners[alias]=command.strategy_id
@@ -1542,6 +1568,9 @@ class _NativeEventReactiveSession:
         if late_activation:
             self._event(bar, command, 'activate', ORDER_STATUS_PENDING,
                         related_order_id=parent.primary_id)
+        if command.owned_protection is not None:
+            from .owned_protection import synchronize
+            synchronize(self,bar)
         return state
 
     def _match_orders(self, bar: int) -> None:
@@ -1552,8 +1581,16 @@ class _NativeEventReactiveSession:
             cursor += 1
             if not state.active or state.status != ORDER_STATUS_PENDING:
                 continue
+            if state.command.portfolio_target is not None:
+                from .portfolio_target import resolve
+                if not resolve(self,bar,state):continue
             command = state.command
             if command.side is None or command.order_type is None:
+                continue
+            from .owned_protection import ready_to_fill
+            if not ready_to_fill(self,state):
+                state.status=ORDER_STATUS_REJECTED;state.reject_code=12
+                self._event(bar,command,'reject',state.status,reject_code=12);self._terminalize_state(state)
                 continue
             point = None if self._chronology_prices is None else float(self._chronology_prices[state.symbol_col])
             was_armed = state.trigger_armed
@@ -1575,6 +1612,9 @@ class _NativeEventReactiveSession:
                     state.ambiguity_history = (int(bar), int(ambiguity)) if ambiguity else (-1, 0)
             if self.chronology is not None and trigger_armed and not was_armed:
                 self._event(bar, command, "trigger", ORDER_STATUS_PENDING)
+                if command.owned_protection is not None and command.reduce_only:
+                    from .owned_protection import entries_stop
+                    entries_stop(self,bar,state)
             if not touched:
                 if (self.chronology is not None and not trigger_armed
                     and command.order_type in (OrderType.STOP_MARKET, OrderType.STOP_LIMIT)):
@@ -1597,9 +1637,20 @@ class _NativeEventReactiveSession:
                     continue
                 qty = min(qty, abs(current))
 
+            from .chronological_capacity import quantity as capacity_quantity,configured as capacity_configured
+            qty=capacity_quantity(self,state,qty)
+            if qty<=0.:
+                if command.tif not in (TimeInForce.GTC,TimeInForce.GTD):
+                    self._cancel_state(bar,state,'cancel',ORDER_STATUS_CANCELED,command)
+                continue
             parent_fully_filled = qty + 1e-12 >= original_working_qty
             if command.tif is TimeInForce.FOK and not parent_fully_filled:
                 self._cancel_state(bar, state, "cancel", ORDER_STATUS_CANCELED, command)
+                continue
+            if (capacity_configured(self) and not command.reduce_only
+                    and qty<self.constraints.min_qty[state.symbol_col]):
+                state.status=ORDER_STATUS_REJECTED;state.reject_code=13
+                self._event(bar,command,'reject',state.status,reject_code=13);self._terminalize_state(state)
                 continue
 
             delta = qty * side_sign
@@ -1655,10 +1706,9 @@ class _NativeEventReactiveSession:
                 self.turnover_path[self.window.local(bar)] += trade_notional
             self.total_fee += float(fee_cost)
             self.total_turnover += float(trade_notional)
-            state.status = ORDER_STATUS_FILLED
-            state.executed_qty = float(qty)
-            state.executed_price = float(exec_price)
-            state.executed_fee = float(fee_cost)
+            from .chronological_capacity import commit as commit_capacity,update_state
+            commit_capacity(self,state,float(qty))
+            update_state(self,state,float(qty),float(exec_price),float(fee_cost))
             if state.parent_facts is not None:
                 state.parent_facts.ever_filled = True
                 state.parent_facts.full_fill_reached = parent_fully_filled
@@ -1687,8 +1737,8 @@ class _NativeEventReactiveSession:
             self.fill_count += 1
             if self.retain_fill_ledger and fill is not None:
                 self.fills.append(fill)
-            self._event(bar, command, "fill", ORDER_STATUS_FILLED)
-            self._terminalize_state(state)
+            self._event(bar, command, "fill", state.status)
+            if state.status==ORDER_STATUS_FILLED:self._terminalize_state(state)
             self._activate_children(bar, state, parent_fully_filled, matching_queue)
             self._cancel_oco_siblings(bar, state)
             if command.actual_fill_group is not None:
@@ -1697,8 +1747,15 @@ class _NativeEventReactiveSession:
             if command.close_group_on_flat_fill:
                 from .fill_group_lifecycle import close_group_after_fill
                 close_group_after_fill(self,bar,state)
+            from .owned_protection import after_fill as after_owned_fill
+            after_owned_fill(self,bar,state)
+            if (capacity_configured(self) and state.status==ORDER_STATUS_PENDING
+                    and command.tif is TimeInForce.IOC):
+                self._cancel_state(bar,state,'cancel',ORDER_STATUS_CANCELED,command)
             if self.chronology is not None and check_risk(self, bar, LIQ_AFTER_ORDER):
                 break
+        from .owned_protection import synchronize
+        synchronize(self,bar)
 
     def _activate_children(
         self, bar: int, parent: _ReactiveOrderState, parent_fully_filled: bool,
@@ -1731,6 +1788,9 @@ class _NativeEventReactiveSession:
                 self.children_by_parent_id.pop(alias, None)
 
     def _cancel_oco_siblings(self, bar: int, filled: _ReactiveOrderState) -> None:
+        if (filled.command.owned_protection is not None and filled.command.reduce_only
+                and self.strategy_inventory.quantity(filled.command.strategy_id,filled.symbol_col)!=0):
+            return
         group = filled.command.oco_group_id
         if not group:
             return
@@ -1758,6 +1818,10 @@ class _NativeEventReactiveSession:
         event_status: int,
         command: OrderCommand,
     ) -> None:
+        from .chronological_capacity import configured as capacity_configured
+        if capacity_configured(self):
+            state.cancelled_qty+=state.working_qty
+            state.working_qty=0.
         state.active = False
         state.waiting_parent = False
         state.status = ORDER_STATUS_CANCELED
@@ -1803,7 +1867,8 @@ class _NativeEventReactiveSession:
             elif event_name in {"expire", "liquidate"}:
                 lifecycle_status = "EXPIRED" if event_name == "expire" else "LIQUIDATED"
             elif target is not None:
-                lifecycle_status = {0: "WAITING_PARENT" if target.waiting_parent else "ACTIVE",
+                lifecycle_status = {0: "WAITING_PARENT" if target.waiting_parent else
+                                    "POLICY_DISABLED" if getattr(target,'policy_disabled',False) else "ACTIVE",
                                     1: "FILLED", 2: "CANCELED", 3: "REJECTED"}[target.status]
             else:
                 lifecycle_status = "REJECTED" if event_name == "reject" else "COMMAND_ACCEPTED"
@@ -1820,9 +1885,16 @@ class _NativeEventReactiveSession:
                 chronology_detail['reject_reason']='ADAPTIVE_GROUP_EXCLUSIVE_SYMBOL_CONFLICT'
             if reject_code == 11:
                 chronology_detail['reject_reason']='STRATEGY_INVENTORY_LIFECYCLE_OWNER_CONFLICT'
-            if event_name=='actual_fill_reprice' and target is not None:
+            if reject_code == 12:
+                chronology_detail['reject_reason']='OWNED_PROTECTION_POLICY_OR_LIFECYCLE_CONFLICT'
+            if reject_code == 13:
+                chronology_detail['reject_reason']='CAPACITY_FILL_BELOW_MINIMUM_QUANTITY'
+            if event_name=='portfolio_target_resolved':
+                chronology_detail['portfolio_target_resolution']=command.metadata['portfolio_target_resolution']
+            if event_name in ('actual_fill_reprice','owned_protection_reprice') and target is not None:
                 chronology_detail.update(working_qty=target.working_qty,
-                    working_price=target.working_price,working_trigger=target.working_trigger)
+                    working_price=target.working_price,working_trigger=target.working_trigger,
+                    policy_disabled=getattr(target,'policy_disabled',False))
         event = None
         if self.emit_context_events or self.retain_event_ledger:
             event = NativeOrderEvent(
@@ -1860,11 +1932,13 @@ class _NativeEventReactiveSession:
 
     @staticmethod
     def _is_pending(state: _ReactiveOrderState) -> bool:
-        return state.status == ORDER_STATUS_PENDING and (state.active or state.waiting_parent)
+        return state.status == ORDER_STATUS_PENDING and (state.active or state.waiting_parent
+                                                         or getattr(state,'policy_disabled',False))
 
     def _terminalize_state(self, state: _ReactiveOrderState) -> None:
         state.active = False
         state.waiting_parent = False
+        state.policy_disabled = False
         if state.parent_facts is not None:
             state.parent_facts.terminal = True
         for alias in state.aliases:
@@ -1925,6 +1999,7 @@ class _NativeEventReactiveSession:
                     campaign_id=command.metadata.get("campaign_id"),
                     cycle_id=command.metadata.get("cycle_id"),
                     level_id=command.metadata.get("level_id"),
+                    policy_disabled=getattr(state,'policy_disabled',False),
                 )
             )
         self._active_snapshot_cache = tuple(out) if out else self.empty_active_orders
@@ -1999,6 +2074,7 @@ class _NativeEventReactiveSession:
         self.equity = 0.0
         self.current_pos[:] = 0.0
         self.actual_fill_groups.clear()
+        self.owned_protection_groups.clear()
         self.margin_dirty = True
         self._active_snapshot_dirty = True
 
@@ -3405,6 +3481,8 @@ class NativeEventBackend:
         diagnostics_requested = self.config.diagnostics if diagnostics_enabled is None else bool(diagnostics_enabled)
         total_started_ns = perf_counter_ns() if diagnostics_requested else 0
         self._runtime_safe_point()
+        from ..core.owned_protection import expand_owned_brackets
+        commands=expand_owned_brackets(commands)
         command_rows = tuple(commands)
         self._runtime_limit("max_commands", len(command_rows), "MAX_COMMANDS")
         order_rows = sum(
@@ -3414,7 +3492,10 @@ class NativeEventBackend:
         self._runtime_limit("max_orders", order_rows, "MAX_ORDERS")
         # A static order can fill at most once in the currently certified
         # no-partial-fill contract, so this is an exact admission upper bound.
-        self._runtime_limit("max_fills", order_rows, "MAX_FILLS")
+        chronology=execution_contract or self.config.chronology
+        fill_bound=(order_rows*max(0,len(datetime_index)-1) if isinstance(chronology,ChronologicalOHLCV1)
+                    and chronology.fill_capacity is not None else order_rows)
+        self._runtime_limit("max_fills", fill_bound, "MAX_FILLS")
         idx = validate_datetime(datetime_index)
         if len(idx) == 0:
             raise ValueError("native-event command execution requires at least one market bar")
@@ -5638,6 +5719,9 @@ class NativeEventBackend:
         out: list[OrderCommand] = []
         idx_ns = idx.view("int64")
         for command_idx, command in enumerate(commands):
+            if command.portfolio_target is not None or command.metadata.get('portfolio_target_derived_placeholder'):
+                out.append(command)
+                continue
             if command.action not in (OrderAction.PLACE, OrderAction.REPLACE) or command.symbol is None:
                 out.append(command)
                 continue
@@ -5679,26 +5763,9 @@ class NativeEventBackend:
             if command.qty is not None and abs(q - float(command.qty)) > 1e-12:
                 changed += 1
                 out.append(
-                    OrderCommand(
-                        timestamp=command.timestamp,
-                        action=command.action,
-                        symbol=command.symbol,
-                        side=command.side,
-                        order_type=command.order_type,
+                    replace(
+                        command,
                         qty=q,
-                        price=command.price,
-                        trigger_price=command.trigger_price,
-                        tif=command.tif,
-                        reduce_only=command.reduce_only,
-                        order_id=command.order_id,
-                        target_order_id=command.target_order_id,
-                        parent_order_id=command.parent_order_id,
-                        group_id=command.group_id,
-                        oco_group_id=command.oco_group_id,
-                        activation_policy=command.activation_policy,
-                        expires_at=command.expires_at,
-                        tag=command.tag,
-                        tag_prefix=command.tag_prefix,
                         metadata={
                             **command.metadata,
                             "requested_qty": float(command.qty),
@@ -6583,7 +6650,8 @@ class NativeEventBackend:
             raise NativeEventStrategyError(callback, context.bar_index, context.timestamp, exc) from exc
         if commands is None:
             return ()
-        return tuple(commands)
+        from ..core.owned_protection import expand_owned_brackets
+        return expand_owned_brackets(tuple(commands))
 
     @staticmethod
     def _fill_to_native_event(fill: Fill) -> NativeFillEvent:

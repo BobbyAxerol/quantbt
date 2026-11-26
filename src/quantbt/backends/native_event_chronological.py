@@ -49,6 +49,8 @@ def _order_crossings(owner, end):
     for state in owner.pending:
         if not state.active or not owner._is_pending(state):
             continue
+        from .chronological_capacity import can_cross
+        if not can_cross(owner,state):continue
         command = state.command
         kind = command.order_type
         if kind is None or command.side is None:
@@ -140,6 +142,8 @@ def _walk_segment(owner, bar, end, segment, closing):
 
 
 def process_bar(owner, bar):
+    from .chronological_capacity import begin
+    begin(owner,bar)
     if owner.liquidated or bar == 0:
         owner._record_bar(bar)
         return
@@ -153,7 +157,17 @@ def process_bar(owner, bar):
     _mark(owner, owner.opens_arr[bar])
     _expire(owner, bar, profile.opening_ns[bar])
     if not check_risk(owner, bar, LIQ_INTRABAR):
-        for command in owner.scheduled.pop(bar, ()):
+        commands=owner.scheduled.pop(bar, ())
+        targets=[c for c in commands if c.portfolio_target is not None]
+        if targets:
+            # Retire superseded entry leaves first, then let actual standing
+            # protection settle before registering the next target's cycle.
+            from .portfolio_target import supersede
+            for command in targets:supersede(owner,bar,command)
+            owner._match_orders(bar)
+            if owner.liquidated:
+                owner._compact_pending();owner._record_bar(bar);return
+        for command in commands:
             owner._chronology_current_command = command
             owner._chronology_current_outcome = None
             try:
