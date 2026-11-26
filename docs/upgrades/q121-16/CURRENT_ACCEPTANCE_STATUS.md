@@ -1,5 +1,15 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**26November: six execution groups, current installed successor.**
+[Report](SIX_EXECUTION_FINAL_REPORT.md) / [result](six_execution_final_result.json)
+join current core91ab77ad/sdist8364b25e/native9e29b7ef/ELF24494e1c,
+690source/1218pure/28native/162pure per target,72current complete public returns
+and290packets cold. All six named execution contracts are closed after complete two-read
+host custody and exact inactive scratch retirement. Old source-only pending
+rows below retain historical checkpoints, superseded by this scoped successor.
+Legacy causal replacement is qualified; old frozen numerics are not PASS.
+General carry/correction/async and whole16.7/16.8remainOPEN. No CI/release.
+
 **26November: actual Rust owned source/local native producer successor.**
 [Report](RUST_OWNED_SOURCE_REPORT.md): FullSession V4/V5 ownership, adaptive/
 partial protection, capacity and actual-state portfolio targets.1218pure/

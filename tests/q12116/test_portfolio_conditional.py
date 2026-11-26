@@ -63,4 +63,7 @@ def test_shared_capability_surface_distinguishes_explicit_conditional_contract()
     assert not matrix['conditional_order_matcher'].any(),'existing close-target rows retain their contract'
     capability=matrix.attrs['conditional_execution_v1']
     assert capability['basis']==('units','notional','weight') and capability['native_backend']=='python'
-    assert not capability['default_enabled'] and not capability['native_transport']
+    assert not capability['default_enabled'] and capability['native_transport']
+    assert capability['native_backends']==('python','rust')
+    assert capability['profiles']=={'ChronologicalOHLCV1':'next_open','CloseIngressOHLCV1':'next_close_after_funding'}
+    assert capability['native_requirements']['rust']==('native_event_owned_execution_v1','exact_owned_and_clock_descriptors')

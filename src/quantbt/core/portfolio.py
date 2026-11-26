@@ -205,10 +205,12 @@ def portfolio_capability_matrix() -> pd.DataFrame:
             )
     result=pd.DataFrame(rows)
     result.attrs['conditional_execution_v1']=dict(contract='PortfolioConditionalV1',
-        backend='native_event',native_backend='python',mode='longshort',
+        backend='native_event',native_backend='python',native_backends=('python','rust'),mode='longshort',
         basis=('units','notional','weight'),target_observation='close',effective='next_open',
         protection='OwnedProtectionV2',limit_entry=True,partial_capacity='CandleFillCapacityV1',
-        default_enabled=False,native_transport=False)
+        default_enabled=False,native_transport=True,
+        profiles={'ChronologicalOHLCV1':'next_open','CloseIngressOHLCV1':'next_close_after_funding'},
+        native_requirements={'rust':('native_event_owned_execution_v1','exact_owned_and_clock_descriptors')})
     return result
 
 

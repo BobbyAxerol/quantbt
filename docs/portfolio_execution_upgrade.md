@@ -1,5 +1,12 @@
 # General portfolio execution upgrade
 
+**Current installed qualification:** [report](upgrades/q121-16/SIX_EXECUTION_FINAL_REPORT.md)
+closes the named conditional adapter/ownership/adaptive/clock artifact gates
+on core91ab77ad/native9e29b7ef. Explicit longshort `PortfolioConditionalV1` supports
+Python/Rust, units/notional/weights, limit and TP/SL with actual shared capital.
+Ordinary allocation/close-target modes retain their separate contracts. Older
+Python-only/transport-pending rows below are historical source checkpoints.
+
 **Current Rust source:** [report](upgrades/q121-16/RUST_OWNED_SOURCE_REPORT.md)
 adds `PortfolioConditionalV1` on explicit native_event/Rust V4 or V5. Units,
 notional and weights resolve from actual eligible price/NAV inside FullSession;

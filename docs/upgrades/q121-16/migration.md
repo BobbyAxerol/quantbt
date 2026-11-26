@@ -1,5 +1,13 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**Current installed pair:** [report](SIX_EXECUTION_FINAL_REPORT.md) /
+[result](six_execution_final_result.json), core91ab77ad/native9e29b7ef.
+Explicit V4/V5 Python/Rust and typed conditional portfolio/adaptive/owner routes
+are installed-qualified; prior transport-pending paragraphs are historical.
+Use explicit timestamp-role migration for V2/V3; use actual-fill/owned DCA when
+protection must follow actual VWAP. Static retirement retains planned-ladder TP.
+Terminal custody and preserved general outcome/performance limits stay explicit.
+
 **26November actual Rust source:** [report](RUST_OWNED_SOURCE_REPORT.md) adds
 explicit Rust with the exact owned-execution descriptor. Use V4 for effective
 open or `CloseIngressOHLCV1` for close after funding/standing orders.

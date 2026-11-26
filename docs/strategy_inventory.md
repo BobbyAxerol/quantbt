@@ -1,5 +1,11 @@
 # Strategy inventory on a shared netting account
 
+**Current installed qualification:** [report](upgrades/q121-16/SIX_EXECUTION_FINAL_REPORT.md)
+joins the690member core91ab77ad/native9e29b7ef pair to actual Python/Rust/Nautilus
+controls and cold original accounting. Prior installed/native pending notices
+below are superseded within its explicit NETTING/profile scope. Independent
+hedge/margin accounts and broader outcome authority are not inferred.
+
 **Current Rust source:** [report](upgrades/q121-16/RUST_OWNED_SOURCE_REPORT.md)
 adds the same owner-first NETTING contract inside FullSession for explicit
 V4/V5. Actual native fills/costs/funding drive inventory; callback views and

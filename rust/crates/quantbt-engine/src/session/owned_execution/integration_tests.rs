@@ -189,3 +189,19 @@ fn ingress_v4_standing_gap_tp_precedes_new_reverse_target() {
     assert_eq!(state.book.fills[1].quantity,-1.);assert_eq!(state.book.fills[2].quantity,-1.);
     assert_eq!(state.book.fills[1].price,110.);assert_eq!(state.book.fills[2].price,110.);reconciled(&s,9.68);
 }
+#[test]
+fn repeated_closed_cycles_report_rejected_old_group_without_poisoning() {
+    let mut s=engine(&[[100.;4],[100.,104.,94.,100.],[100.;4],[100.;4],[100.,104.,100.,100.],[100.;4]],
+        ModeledPathV1::OHLC,1.,None,0.001);
+    let mut first=bracket(&mut s,1,1.,None);
+    let mut safety=command(10,SIDE_BUY,1.);safety.0[3]=ORDER_LIMIT;safety.0[9]=1;safety.1[1]=95.;first.push(safety);
+    let mut old=command(20,SIDE_BUY,1.);old.0[9]=1;
+    s.register_owned_commands_v1(3,vec![meta(10,1,OwnedOrderRoleV1::Plain),meta(20,1,OwnedOrderRoleV1::Plain)]).unwrap();
+    let next=bracket(&mut s,30,1.,None);
+    run(&mut s,0,&[]);run(&mut s,1,&first);let refused=run(&mut s,2,&[old]);
+    assert_eq!(refused.rejected_count,1);
+    assert_eq!(s.chronological_command_dispositions().unwrap()[0].reject_code,9);
+    run(&mut s,3,&next);run(&mut s,4,&[]);run(&mut s,5,&[]);
+    assert_eq!(s.positions,vec![0.]);assert_eq!(s.owned_execution_view_v1().unwrap().book.fills.len(),4);
+    near(s.equity,1005.594);reconciled(&s,5.594);
+}

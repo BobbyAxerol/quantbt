@@ -1,5 +1,16 @@
 # Session Handoff: Q121 Local Acceptance
 
+**26November current execution successor:** use the
+[six-group installed report](SIX_EXECUTION_FINAL_REPORT.md),
+[machine result](six_execution_final_result.json) and its required
+`six-installed-final-06/exit-custody.json` before resuming the historical prompt
+below. Current pair is core91ab77ad/native9e29b7ef;690source/1218pure/28native/
+162pure per current target,72current public returns/290raw packets cold.
+Six named execution contracts and two-read final host custody are complete;
+verify the named exit receipt before trusting closure. Old source/transport pending rows are historical. Frozen legacy
+numerics/general carry-correction-async/whole16.7-16.8are not promoted. No CI/
+release/default promotion or unrelated arb/book/FFI work has been performed.
+
 24 November 2026 UTC. Owner requests a new session after the current bounded
 round. This is a continuation, not authority to start a new research phase,
 reset budgets or dispatch CI/release. Read the final terminal below before

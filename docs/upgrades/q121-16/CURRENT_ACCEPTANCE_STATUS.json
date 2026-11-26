@@ -1,4 +1,101 @@
 {
+  "six_workstream_final_completion": {
+    "ci_release": false,
+    "controls": {
+      "accepted_complete_returns": 107,
+      "actual_accounts": 108,
+      "actual_stopped_prefixes": 1,
+      "cold_financial_replays": 0,
+      "cold_oracle_revisions": 2,
+      "complete_returns": 107,
+      "current_pair_complete_accepted": 72,
+      "current_pair_public_invocations": 72,
+      "inherited_raw_packets": 182,
+      "original_oracle_passes": 105,
+      "public_invocations": 108,
+      "raw_packets_cold": 290,
+      "retained_public_FAIL_records": 3
+    },
+    "current_pair": {
+      "core_artifacts": {
+        "sdist": {
+          "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/six-installed-final-06/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+          "sha256": "8364b25e834ed60bd5ad0d9bd38cdf2e01f35cf7a2cd1aaabf55c6cc56172c68"
+        },
+        "sdist-wheel": {
+          "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/six-installed-final-06/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "91ab77addace0dfdd9ddbec78c12ca7ee3cad79508bc60eb82b1604c6cc45d77"
+        },
+        "wheel": {
+          "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/six-installed-final-06/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "91ab77addace0dfdd9ddbec78c12ca7ee3cad79508bc60eb82b1604c6cc45d77"
+        }
+      },
+      "core_sha256": "91ab77addace0dfdd9ddbec78c12ca7ee3cad79508bc60eb82b1604c6cc45d77",
+      "native_elf_sha256": "24494e1ca7ed0329a39f3515a88ae0cb65fdc75e60138ce17097066be712ec66",
+      "native_sha256": "9e29b7efbf17b51a2b05fdf21e8486cd00f73b00b68fadbb1daab23302c2e426",
+      "report": "docs/upgrades/q121-16/SIX_EXECUTION_FINAL_REPORT.md",
+      "result": "docs/upgrades/q121-16/six_execution_final_result.json",
+      "scope": "SIX_NAMED_EXECUTION_CONTRACTS_LOCAL_INSTALLED_ACCOUNTING_OUTCOMES_NOT_WHOLE_PHASE",
+      "terminal_required": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/six-installed-final-06/exit-custody.json",
+      "result_sha256": "df4a5f28cbf311254332881a818575c9460d9fa8d20d9b8fd5a88bb7bfe3477b"
+    },
+    "installed_pure_per_target": 162,
+    "native_tests": 28,
+    "report": "docs/upgrades/q121-16/SIX_EXECUTION_FINAL_REPORT.md",
+    "result": "docs/upgrades/q121-16/six_execution_final_result.json",
+    "source_members": 690,
+    "source_tests": 1218,
+    "status": "COMPLETE_SIX_NAMED_EXECUTION_CONTRACTS_AND_CUSTODY",
+    "terminal_required": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/six-installed-final-06/exit-custody.json",
+    "whole_16_7_16_8_complete": false,
+    "workstreams": {
+      "adaptive": "VERIFIED_TYPED_DYNAMIC_PARTIAL_PROTECTION_AND_DECLARED_CAPACITY",
+      "cross_feature_final": "VERIFIED_SOURCE_ARTIFACT_INSTALLED_COLD_AND_FINAL_HOST_CUSTODY",
+      "legacy": "VERIFIED_EXPLICIT_CAUSAL_REPLACEMENT_AND_TIMESTAMP_MIGRATION_FROZEN_HISTORY_NOT_PROMOTED",
+      "portfolio_conditional": "VERIFIED_ACTUAL_UNITS_NOTIONAL_WEIGHTS_LIMIT_TP_SL_AND_SHARED_CAPITAL",
+      "rust_nautilus": "VERIFIED_RUST_FULLSESSION_V4_V5_AND_NAUTILUS_VERTEX_PROFILE",
+      "strategy_inventory": "VERIFIED_SINGLE_NETTING_ACCOUNT_OWNER_LOTS_COST_RECONCILIATION"
+    },
+    "six_workstreams_closed": true,
+    "result_sha256": "df4a5f28cbf311254332881a818575c9460d9fa8d20d9b8fd5a88bb7bfe3477b",
+    "cleanup": {
+      "after_free_bytes": 12126265344,
+      "before_free_bytes": 11665461248,
+      "ci_release_calls": 0,
+      "current_pair_complete_returns": 72,
+      "financial_replays": 0,
+      "free_inodes": 5745812,
+      "host_pids": 151,
+      "host_pids_immediate": 154,
+      "observed_free_delta_bytes": 460804096,
+      "passes": [
+        {
+          "bytes": 14648058142,
+          "files": 376683,
+          "seconds": 170.89314712700434,
+          "status": "PASS_FULL_PROTECTED_SHA256"
+        },
+        {
+          "bytes": 14648058142,
+          "files": 376683,
+          "seconds": 162.17005567904562,
+          "status": "PASS_FULL_PROTECTED_SHA256"
+        }
+      ],
+      "peak_rss_bytes": 330833920,
+      "public_invocations": 108,
+      "raw_packets": 290,
+      "removed_entries": 3694,
+      "removed_symlinks": 1,
+      "scratch_remaining_bytes": 0,
+      "seconds": 351.4553742450662,
+      "source_cumulative_seconds": 911.4831187301315,
+      "status": "PASS_EXACT_SCRATCH_RETIREMENT_AND_FULL_CUSTODY",
+      "receipt": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/six-installed-final-06/closure/cleanup.json",
+      "receipt_sha256": "772d446aaae6214ec90ae0df54b72ed0172c5b98355ee8817ada97e04c65df92"
+    }
+  },
   "rust_owned_source_completion": {
     "status": "SOURCE_AND_LOCAL_NATIVE_VERIFIED_CORE_INSTALLED_FINAL_PENDING",
     "report": "docs/upgrades/q121-16/RUST_OWNED_SOURCE_REPORT.md",
@@ -18,7 +115,9 @@
     "core_sdist_installed_final": "PENDING",
     "all_six_broad_workstreams": "OPEN",
     "general_carry_correction_async": "UNCHANGED_OPEN",
-    "ci_release_calls": 0
+    "ci_release_calls": 0,
+    "scope_record": "HISTORICAL_SOURCE_CHECKPOINT",
+    "current_successor": "six_workstream_final_completion"
   },
   "quantity_legacy_source_completion": {
     "status": "PYTHON_SOURCE_VERIFIED_ARTIFACTS_NOT_BUILT",
@@ -48,7 +147,9 @@
       "cross-feature final acceptance",
       "prior general carry/correction/async authority clauses"
     ],
-    "ci_release_calls": 0
+    "ci_release_calls": 0,
+    "scope_record": "HISTORICAL_SOURCE_CHECKPOINT",
+    "current_successor": "six_workstream_final_completion"
   },
   "owned_nautilus_source_completion": {
     "status": "SOURCE_VERIFIED_ARTIFACTS_NOT_BUILT",
@@ -74,7 +175,9 @@
       "current artifacts and installed consumers",
       "final composition"
     ],
-    "ci_release_calls": 0
+    "ci_release_calls": 0,
+    "scope_record": "HISTORICAL_SOURCE_CHECKPOINT",
+    "current_successor": "six_workstream_final_completion"
   },
   "owned_adaptive_source_completion": {
     "status": "PYTHON_V4_SOURCE_VERIFIED_ARTIFACTS_NOT_BUILT",
@@ -89,7 +192,9 @@
     "native_action_authority": "NOT_INFERRED",
     "installed_native_legacy_final_composition": "OPEN",
     "new_source_artifacts": "NOT_BUILT",
-    "ci_release_calls": 0
+    "ci_release_calls": 0,
+    "scope_record": "HISTORICAL_SOURCE_CHECKPOINT",
+    "current_successor": "six_workstream_final_completion"
   },
   "strategy_inventory_source_completion": {
     "status": "PYTHON_V4_SOURCE_CONTROLS_PASS_INSTALLED_AND_COMPOSITIONS_PENDING",
@@ -99,7 +204,9 @@
     "completed_originals_cold_read": 12,
     "new_source_artifacts": "NOT_BUILT",
     "all_six_broad_workstreams": "OPEN",
-    "ci_release_calls": 0
+    "ci_release_calls": 0,
+    "scope_record": "HISTORICAL_SOURCE_CHECKPOINT",
+    "current_successor": "six_workstream_final_completion"
   },
   "artifacts": [
     "docs/upgrades/q121-16-5/PACKET_A_SOURCE_REPORT.md",
@@ -9317,53 +9424,54 @@
     "artifact_digests": [
       {
         "role": "sdist",
-        "sha256": "4676b5072ac7b828446f57d3f15d98febbe0c4dac04d0f825280318d9d31e05c"
+        "sha256": "8364b25e834ed60bd5ad0d9bd38cdf2e01f35cf7a2cd1aaabf55c6cc56172c68"
       },
       {
         "role": "sdist-wheel",
-        "sha256": "3edfeec40d164a9e15f07afe06e249b81563568226579890daf7f51336f92744"
+        "sha256": "91ab77addace0dfdd9ddbec78c12ca7ee3cad79508bc60eb82b1604c6cc45d77"
       },
       {
         "role": "wheel",
-        "sha256": "3edfeec40d164a9e15f07afe06e249b81563568226579890daf7f51336f92744"
+        "sha256": "91ab77addace0dfdd9ddbec78c12ca7ee3cad79508bc60eb82b1604c6cc45d77"
       },
       {
         "role": "native_wheel",
-        "sha256": "496e22f3589a4e3d0fc9c940a10443b303b4885ee3f8d6da156295d4e9261fa9"
+        "sha256": "9e29b7efbf17b51a2b05fdf21e8486cd00f73b00b68fadbb1daab23302c2e426"
       }
     ],
     "authorized_historical_pin_invalidations": 29,
-    "candidate_identity": "QUALIFIED_NAMED_ACTUAL_FILL_WITH_FINAL_CUSTODY_WHOLE_ACCEPTANCE_OPEN",
+    "candidate_identity": "SIX_NAMED_EXECUTION_CONTRACTS_CLOSED_LOCAL_QUALIFIED_WHOLE_PHASE_OPEN",
     "candidate_sha": null,
     "core_version": "1.2.1",
     "current_core_source_state": {
-      "as_of_utc": "2026-11-25",
+      "as_of_utc": "2026-11-26",
       "ci_release": false,
       "current_pair": {
         "core_artifacts": {
           "sdist": {
-            "path": ".maturin/q121-16-8/attempt-002/adaptive-dca-final-01/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
-            "sha256": "4676b5072ac7b828446f57d3f15d98febbe0c4dac04d0f825280318d9d31e05c"
+            "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/six-installed-final-06/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+            "sha256": "8364b25e834ed60bd5ad0d9bd38cdf2e01f35cf7a2cd1aaabf55c6cc56172c68"
           },
           "sdist-wheel": {
-            "path": ".maturin/q121-16-8/attempt-002/adaptive-dca-final-01/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
-            "sha256": "3edfeec40d164a9e15f07afe06e249b81563568226579890daf7f51336f92744"
+            "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/six-installed-final-06/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+            "sha256": "91ab77addace0dfdd9ddbec78c12ca7ee3cad79508bc60eb82b1604c6cc45d77"
           },
           "wheel": {
-            "path": ".maturin/q121-16-8/attempt-002/adaptive-dca-final-01/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
-            "sha256": "3edfeec40d164a9e15f07afe06e249b81563568226579890daf7f51336f92744"
+            "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/six-installed-final-06/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+            "sha256": "91ab77addace0dfdd9ddbec78c12ca7ee3cad79508bc60eb82b1604c6cc45d77"
           }
         },
-        "core_sha256": "3edfeec40d164a9e15f07afe06e249b81563568226579890daf7f51336f92744",
-        "native_elf_sha256": "86ed2710ac65ccd7384db199e7c14809b839c4776d0a00c15f796c635a136a0f",
-        "native_sha256": "496e22f3589a4e3d0fc9c940a10443b303b4885ee3f8d6da156295d4e9261fa9",
-        "report": "docs/upgrades/q121-16/ADAPTIVE_DCA_FINAL_ACCEPTANCE_REPORT.md",
-        "result": "docs/upgrades/q121-16/adaptive_dca_final_result.json",
-        "scope": "NAMED_ACTUAL_FILL_PYTHON_V4_FULL_QUANTITY_EXCLUSIVE_SYMBOL_AND_CURRENT_ACCOUNTING_OUTCOME_REDUCERS_ONLY",
-        "terminal_required": ".maturin/q121-16-8/attempt-002/adaptive-dca-final-01/closure/final-validation.json"
+        "core_sha256": "91ab77addace0dfdd9ddbec78c12ca7ee3cad79508bc60eb82b1604c6cc45d77",
+        "native_elf_sha256": "24494e1ca7ed0329a39f3515a88ae0cb65fdc75e60138ce17097066be712ec66",
+        "native_sha256": "9e29b7efbf17b51a2b05fdf21e8486cd00f73b00b68fadbb1daab23302c2e426",
+        "report": "docs/upgrades/q121-16/SIX_EXECUTION_FINAL_REPORT.md",
+        "result": "docs/upgrades/q121-16/six_execution_final_result.json",
+        "scope": "SIX_NAMED_EXECUTION_CONTRACTS_LOCAL_INSTALLED_ACCOUNTING_OUTCOMES_NOT_WHOLE_PHASE",
+        "terminal_required": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/six-installed-final-06/exit-custody.json",
+        "result_sha256": "df4a5f28cbf311254332881a818575c9460d9fa8d20d9b8fd5a88bb7bfe3477b"
       },
       "full_historical_consumers_reissued": false,
-      "latest_result": "docs/upgrades/q121-16/adaptive_dca_final_result.json",
+      "latest_result": "docs/upgrades/q121-16/six_execution_final_result.json",
       "previous_scoped_pair": {
         "actual_paired_financial": {
           "path": ".maturin/q121-16-8/attempt-002/remaining-branch-adjudication-01/paired-runtime-result.json",
@@ -9581,42 +9689,43 @@
         "scope": "CURRENT_REPORTING_PAIR_SELECTED_INSTALLED_PROFILES_NOT_BLANKET_HISTORICAL_REISSUE",
         "terminal_required": ".maturin/q121-16-8/attempt-002/final-coverage-01/closure/final-validation.json"
       },
-      "scope": "NAMED_ACTUAL_FILL_PYTHON_V4_FULL_QUANTITY_EXCLUSIVE_SYMBOL_AND_CURRENT_ACCOUNTING_OUTCOME_REDUCERS_ONLY",
-      "source_members": 668,
+      "scope": "SIX_NAMED_EXECUTION_CONTRACTS_LOCAL_INSTALLED_ACCOUNTING_OUTCOMES_NOT_WHOLE_PHASE",
+      "source_members": 690,
       "whole_phase_complete": false
     },
     "dirty_tree_recorded": true,
-    "latest_controller_source_seal": ".maturin/q121-16-8/attempt-002/adaptive-dca-final-01/entry-collect.json",
+    "latest_controller_source_seal": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/six-installed-final-06/checkpoint.json",
     "latest_current_pair": {
       "core_artifacts": {
         "sdist": {
-          "path": ".maturin/q121-16-8/attempt-002/adaptive-dca-final-01/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
-          "sha256": "4676b5072ac7b828446f57d3f15d98febbe0c4dac04d0f825280318d9d31e05c"
+          "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/six-installed-final-06/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+          "sha256": "8364b25e834ed60bd5ad0d9bd38cdf2e01f35cf7a2cd1aaabf55c6cc56172c68"
         },
         "sdist-wheel": {
-          "path": ".maturin/q121-16-8/attempt-002/adaptive-dca-final-01/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
-          "sha256": "3edfeec40d164a9e15f07afe06e249b81563568226579890daf7f51336f92744"
+          "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/six-installed-final-06/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "91ab77addace0dfdd9ddbec78c12ca7ee3cad79508bc60eb82b1604c6cc45d77"
         },
         "wheel": {
-          "path": ".maturin/q121-16-8/attempt-002/adaptive-dca-final-01/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
-          "sha256": "3edfeec40d164a9e15f07afe06e249b81563568226579890daf7f51336f92744"
+          "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/six-installed-final-06/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "91ab77addace0dfdd9ddbec78c12ca7ee3cad79508bc60eb82b1604c6cc45d77"
         }
       },
-      "core_sha256": "3edfeec40d164a9e15f07afe06e249b81563568226579890daf7f51336f92744",
-      "native_elf_sha256": "86ed2710ac65ccd7384db199e7c14809b839c4776d0a00c15f796c635a136a0f",
-      "native_sha256": "496e22f3589a4e3d0fc9c940a10443b303b4885ee3f8d6da156295d4e9261fa9",
-      "report": "docs/upgrades/q121-16/ADAPTIVE_DCA_FINAL_ACCEPTANCE_REPORT.md",
-      "result": "docs/upgrades/q121-16/adaptive_dca_final_result.json",
-      "scope": "NAMED_ACTUAL_FILL_PYTHON_V4_FULL_QUANTITY_EXCLUSIVE_SYMBOL_AND_CURRENT_ACCOUNTING_OUTCOME_REDUCERS_ONLY",
-      "terminal_required": ".maturin/q121-16-8/attempt-002/adaptive-dca-final-01/closure/final-validation.json"
+      "core_sha256": "91ab77addace0dfdd9ddbec78c12ca7ee3cad79508bc60eb82b1604c6cc45d77",
+      "native_elf_sha256": "24494e1ca7ed0329a39f3515a88ae0cb65fdc75e60138ce17097066be712ec66",
+      "native_sha256": "9e29b7efbf17b51a2b05fdf21e8486cd00f73b00b68fadbb1daab23302c2e426",
+      "report": "docs/upgrades/q121-16/SIX_EXECUTION_FINAL_REPORT.md",
+      "result": "docs/upgrades/q121-16/six_execution_final_result.json",
+      "scope": "SIX_NAMED_EXECUTION_CONTRACTS_LOCAL_INSTALLED_ACCOUNTING_OUTCOMES_NOT_WHOLE_PHASE",
+      "terminal_required": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/six-installed-final-06/exit-custody.json",
+      "result_sha256": "df4a5f28cbf311254332881a818575c9460d9fa8d20d9b8fd5a88bb7bfe3477b"
     },
-    "latest_current_pair_current_source_qualified": "NAMED_ACTUAL_FILL_DCA_OPTION_WITH_PURE_AND_CURRENT_SAVED_FACT_REDUCTIONS_NOT_WHOLE_MATCHER_ACCEPTANCE",
+    "latest_current_pair_current_source_qualified": "SIX_NAMED_EXECUTION_CONTRACTS_LOCAL_INSTALLED_ACCOUNTING_OUTCOMES_NOT_WHOLE_PHASE",
     "latest_financial_source_commit": null,
-    "latest_financial_source_commit_receipt": ".maturin/q121-16-8/attempt-002/adaptive-dca-final-01/post-commit-validation.json",
+    "latest_financial_source_commit_receipt": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/six-installed-final-06/exit-custody.json",
     "latest_fixed_scope_source_seal": ".maturin/q121-16-5/attempt-001/night-packet-a-v2/N06/round-50/seal.json",
     "latest_resource_only_commit": "9c7b220f1f93dae1f3df3b136e4faac65101ee3d",
-    "latest_runtime_entry": ".maturin/q121-16-8/attempt-001/runtime-actual-05/entry.json",
-    "latest_runtime_entry_sha256": "e70d2badae65d9bd33c4d1c1e785ef625ebfa11c77fcc935b4c57779ea8d343e",
+    "latest_runtime_entry": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/six-installed-final-06/entry.json",
+    "latest_runtime_entry_sha256": "cfa9d5c80b49c8033fceb91e9a0112aafd18756c5c9af079ad057819ca788355",
     "latest_runtime_source_pins": 935,
     "native_version": "0.4.4",
     "original_source_pins": 825,
@@ -9642,6 +9751,30 @@
       "terminal_required": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/dca-cycle-portfolio-01/closure/final-validation.json"
     },
     "previous_financial_source_commit": "3bfdc75",
+    "previous_six_workstream_pair": {
+      "core_artifacts": {
+        "sdist": {
+          "path": ".maturin/q121-16-8/attempt-002/adaptive-dca-final-01/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+          "sha256": "4676b5072ac7b828446f57d3f15d98febbe0c4dac04d0f825280318d9d31e05c"
+        },
+        "sdist-wheel": {
+          "path": ".maturin/q121-16-8/attempt-002/adaptive-dca-final-01/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "3edfeec40d164a9e15f07afe06e249b81563568226579890daf7f51336f92744"
+        },
+        "wheel": {
+          "path": ".maturin/q121-16-8/attempt-002/adaptive-dca-final-01/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "3edfeec40d164a9e15f07afe06e249b81563568226579890daf7f51336f92744"
+        }
+      },
+      "core_sha256": "3edfeec40d164a9e15f07afe06e249b81563568226579890daf7f51336f92744",
+      "native_elf_sha256": "86ed2710ac65ccd7384db199e7c14809b839c4776d0a00c15f796c635a136a0f",
+      "native_sha256": "496e22f3589a4e3d0fc9c940a10443b303b4885ee3f8d6da156295d4e9261fa9",
+      "report": "docs/upgrades/q121-16/ADAPTIVE_DCA_FINAL_ACCEPTANCE_REPORT.md",
+      "result": "docs/upgrades/q121-16/adaptive_dca_final_result.json",
+      "scope": "NAMED_ACTUAL_FILL_PYTHON_V4_FULL_QUANTITY_EXCLUSIVE_SYMBOL_AND_CURRENT_ACCOUNTING_OUTCOME_REDUCERS_ONLY",
+      "terminal_required": ".maturin/q121-16-8/attempt-002/adaptive-dca-final-01/closure/final-validation.json"
+    },
+    "six_execution_source_inventory": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/six-installed-final-06/source-inventory.json",
     "source_entry": ".maturin/q121-16-5/attempt-001/packet-a-source-02/entry.json",
     "source_pins": 1083
   },

@@ -1,5 +1,9 @@
 # Actual Rust owned chronological execution
 
+Historical source checkpoint. The [installed final successor](SIX_EXECUTION_FINAL_REPORT.md)
+supersedes its pending artifact/installed rows within the declared six-group
+scope; all original source generations/failures below remain unchanged.
+
 26November2026Asia/Saigon. Source and exact local native producer verified;
 current core wheel/sdist and whole installed composition are pending separately.
 [Admission](RUST_OWNED_COMPLETION_ADMISSION.md) and

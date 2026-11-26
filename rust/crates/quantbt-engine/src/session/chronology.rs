@@ -709,6 +709,7 @@ impl FullSession {
         legacy_event_start: i64,
         legacy_event_end: i64,
     ) -> Result<(), String> {
+        let max_reject=if self.owned_execution.is_some() {13} else {8};
         let Some(state) = self
             .chronology
             .as_mut()
@@ -719,7 +720,7 @@ impl FullSession {
         if legacy_event_start < 0
             || legacy_event_end <= legacy_event_start
             || canceled_count < 0
-            || (!accepted && !(1..=8).contains(&reject_code))
+            || (!accepted && !(1..=max_reject).contains(&reject_code))
         {
             return Err(
                 "chronology command completion is missing valid legacy event evidence".to_owned(),

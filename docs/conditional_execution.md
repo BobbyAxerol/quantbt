@@ -1,5 +1,13 @@
 # Conditional orders and portfolio execution assumptions
 
+**Current installed qualification:** [report](upgrades/q121-16/SIX_EXECUTION_FINAL_REPORT.md)
+and [result](upgrades/q121-16/six_execution_final_result.json) supersede older
+Python-only/source-pending restrictions below for explicit V4/V5 Python/Rust,
+owned adaptive protection, scenario partial capacity and conditional portfolio.
+Current core91ab77ad/native9e29b7ef; exact descriptors/artifact pair are required.
+Static DCA retirement retains its planned-ladder TP basis; use actual-fill/owned
+policy for actual entry VWAP. Frozen legacy defaults are not causally promoted.
+
 **Current Rust source candidate:** [actual producer report](upgrades/q121-16/RUST_OWNED_SOURCE_REPORT.md)
 extends the existing FullSession with explicit V4/V5 owned protection, dynamic
 amendment/safety, partial scenario capacity and actual-state portfolio targets.

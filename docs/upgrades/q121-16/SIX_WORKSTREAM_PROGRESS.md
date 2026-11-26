@@ -1,9 +1,20 @@
 # Six-workstream execution completion progress
 
-26November2026Asia/Saigon. **IN_PROGRESS / ALL_SIX_BROAD_GROUPS_OPEN**.
+26November2026Asia/Saigon. **COMPLETE_SIX_NAMED_EXECUTION_CONTRACTS_AND_CUSTODY**.
 [Program/admission](SIX_WORKSTREAM_COMPLETION_ADMISSION.md) is prospective;
 historical920bd464/43e54acsource/artifact/history evidence remains intact.
 No CI/release/push/default promotion, optimizer, private strategy, arb/book run.
+
+## Current installed six-group successor
+
+[Final report](SIX_EXECUTION_FINAL_REPORT.md) / [result](six_execution_final_result.json)
+supersede the source-only pending rows below. Current core91ab77ad/native9e29b7ef
+has690source,1218pure/28native/162pure per current target,72current complete
+public returns and290raw packets cold.108lane invocations retain107accepted
+complete originals/cold revisions and one failed prefix; all3public FAILs remain.
+Six named execution contracts are closed, including explicit legacy
+replacement, after complete terminal host custody. Broader
+carry/correction/async/whole16.7/16.8remain separate OPEN clauses.
 
 ## Actual Rust producer source successor
 
@@ -139,3 +150,7 @@ Both full inherited SHA reads PASS367,795files/13,816,913,239bytes each. Host PI
 ## Actual Rust source/native custody
 
 Two full inherited SHA reads PASS371,184files/14,286,639,769bytes each. Host PID/FD/maps checks148/155processes; exact inactive scratch retirement814entries/1links, scratch0. Available12,060,430,336->12,509,372,416bytes, observed recovery+448,942,080bytes. Custody342.133s/RSS323,866,624bytes; source cumulative1709.392s. Source690members,1218pure/27native tests,42public invocations/28accepted originals or cold revision across named generations,182raw packets cold. All source/raw/FAILs/exact artifacts/three consumers/offline cache/private data/protected Codex history remain. Current core/sdist/exact installed final composition remains pending; all six groups OPEN. No CI/release/default promotion.
+
+## Final installed custody and closure
+
+Two full inherited SHA reads PASS376,683files/14,648,058,142bytes each. Host PID/FD/maps checks151/154processes; exact inactive scratch retirement3694entries/1links, scratch0. Available11,665,461,248->12,126,265,344bytes; observed recovery+460,804,096bytes. Custody351.455s/RSS330,833,920bytes. Source690/1218pure/28native/162pure per current target and72current complete public returns;290raw packets cold. All108lane invocations,107complete accepted originals/cold revisions, onefailed actual prefix and3public FAILs are retained. Exact artifacts/all old and current consumers/offline cache/private data/protected Codex history remain. Six named execution contracts are closed; frozen legacy histories, general carry/correction/async and whole16.7/16.8retain their separate scopes. No CI/release/default promotion/arb/book/FFI work.

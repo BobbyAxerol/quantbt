@@ -1,5 +1,15 @@
 # Current OHLCV execution and reporting matrix
 
+**Current installed successor:** [six-group report](SIX_EXECUTION_FINAL_REPORT.md)
+and [result](six_execution_final_result.json): core91ab77ad/sdist8364b25e/
+native9e29b7ef/ELF24494e1c.690source/1218pure/28native/162pure per current target;
+72current pair public returns,290original packets cold. Python/Rust V4/V5,
+typed adaptive/owned/DCA/conditional portfolio and explicit Nautilus vertex
+profiles are qualified in that declared scope. Older pending source/transport/
+artifact rows below are historical and superseded for these contracts.
+Final two-read host custody and exact scratch retirement PASS; broader
+outcome/performance clauses and frozen legacy histories are not promoted.
+
 **Latest actual Rust source:** [report](RUST_OWNED_SOURCE_REPORT.md) qualifies
 explicit V4/V5 FullSession ownership, adaptive TP/SL, partial scenario capacity,
 units/notional/weight targets+limit and native closed-outcome V2 binding.
