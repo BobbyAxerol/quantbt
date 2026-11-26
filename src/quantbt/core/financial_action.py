@@ -143,8 +143,8 @@ def _cash(pages):
     return account,currency,Fraction(currencies[0]['quantum']),opening['available'],net-capital,fee,capital
 
 
-def financial_action_metrics(result):
-    """Produce a closed-action report independently of episode availability."""
+def _financial_action_context(result):
+    """Validate and detach actual action authority without reducing a report."""
     binding=result.metadata.get('financial_action_binding_v1')
     if binding is None: raise OutcomeUnavailable('explicit before-execution whole-request action plan is not present')
     require(type(binding) is FinancialActionBindingV1,'typed financial action binding required')
@@ -162,9 +162,17 @@ def financial_action_metrics(result):
     pages=collect_financial_audit_pages(header,reader,maximum_pages=2048,maximum_rows=100000,maximum_bytes=16*1024**2)
     again=collect_financial_audit_pages(header,reader,maximum_pages=2048,maximum_rows=100000,maximum_bytes=16*1024**2)
     require(pages.identity==again.identity,'action retained facts changed between bounded reads')
+    return binding, pages
+
+
+def financial_action_metrics(result):
+    """Produce a closed-action report independently of episode availability."""
+    binding, pages = _financial_action_context(result)
+    executed, metadata = binding.executed, result.metadata
     if type(binding.plan) is FinancialActionPlanV2:
         from .financial_action_partition import partitioned_action_metrics
-        return partitioned_action_metrics(result, binding, pages)
+        return partitioned_action_metrics(result, binding, pages,
+            history=result.metadata.get("financial_action_history_v1"))
     account,currency,quantum,opening,net,fee,capital=_cash(pages)
     validate_financial_units(metadata,pages,currency)
     pending=_pending(pages)

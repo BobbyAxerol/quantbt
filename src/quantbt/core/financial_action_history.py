@@ -1,0 +1,182 @@
+"""Complete imported physical-owner cash lifetimes from immutable native facts.
+
+This joins audit observations. It never constructs, advances or restores an
+account, invents FX rates, or turns mixed actions into position episodes.
+"""
+from dataclasses import dataclass, field, replace
+import hashlib
+from types import MappingProxyType
+
+from .financial_action import FinancialActionBindingV1, _financial_action_context, _pending
+from .financial_action_cash import reconcile_action_cash, require
+from .financial_action_plan import FinancialActionPlanV2
+from .financial_outcome_pages import FinancialAuditPagesV1, _encode, _decode
+from .outcome_source import OutcomeUnavailable
+
+
+def _definitions(pages, section):
+    return tuple(sorted(_encode({k: v for k, v in row.items() if k != 'row'})
+                        for row in pages.rows(section)))
+
+
+def _positions(pages, side):
+    values = {(r['account'], r['instrument']): (
+        r['lots'], float(r['average_entry']).hex(), r['realized_native_count'])
+        for r in pages.rows('account.' + side + '_positions')}
+    keys = [(a['account'], i['instrument']) for a in pages.rows('account.plan_accounts')
+            for i in pages.rows('account.plan_instruments')]
+    return {key: values.get(key, (0, float(0.).hex(), 0)) for key in keys}
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class FinancialActionSegmentV1:
+    binding: FinancialActionBindingV1
+    pages: FinancialAuditPagesV1
+    order_facts: tuple  # (action_id, pending tuple, immutable observation identity)
+    identity: str = field(init=False)
+
+    def __post_init__(self):
+        require(type(self) is FinancialActionSegmentV1 and type(self.binding) is FinancialActionBindingV1
+                and type(self.binding.plan) is FinancialActionPlanV2
+                and type(self.pages) is FinancialAuditPagesV1, 'exact audited physical-owner action segment required')
+        self.binding.validate()
+        self.pages.validate()
+        require(_decode(self.binding.executed.audit_header_json) == self.pages.metadata(),
+                'action history audit header differs from its original execution')
+        require(type(self.order_facts) is tuple and len(self.order_facts) == len(self.binding.plan.actions),
+                'complete immutable action order facts required')
+        for fact, scope in zip(self.order_facts, self.binding.plan.actions, strict=True):
+            require(type(fact) is tuple and len(fact) == 3 and fact[0] == scope.action_id
+                    and type(fact[1]) is tuple and all(type(p) is str for p in fact[1])
+                    and (fact[2] is None or type(fact[2]) is str and len(fact[2]) == 64),
+                    'invalid action history order authority')
+        object.__setattr__(self, 'identity', hashlib.sha256(_encode([
+            self.binding.plan.identity, self.binding.executed.result_identity,
+            self.pages.identity, self.order_facts])).hexdigest())
+
+    def validate(self):
+        rebuilt = FinancialActionSegmentV1(binding=self.binding, pages=self.pages, order_facts=self.order_facts)
+        require(rebuilt.identity == self.identity, 'action history segment identity changed')
+
+    def boundary_obligations(self):
+        # Position/balance/resource carry is explicitly compared at import.
+        # Opaque order/clock/entitlement state cannot be reconstructed from it.
+        blocked = [p for _, pending, _ in self.order_facts for p in pending]
+        blocked += [p for p in _pending(self.pages)
+                    if p.startswith(('carry:', 'carry.', 'funding:', 'redemption:'))]
+        sections = self.pages.metadata()['sections']
+        if 'carry.borrow' in sections:
+            terminal = {(r['account'], r['currency']): r for r in self.pages.rows('account.terminal_balances')}
+            for row in self.pages.rows('carry.borrow'):
+                balance = terminal.get((row['account'], row['currency']), {})
+                if balance.get('principal', 0) or balance.get('interest', 0):
+                    blocked.append('carry:unrestored-borrow-terms')
+        if 'carry.products.profiles' in sections:
+            managed = {r['instrument'] for r in self.pages.rows('carry.products.profiles')}
+            if any(r['instrument'] in managed and r['lots'] for r in self.pages.rows('account.terminal_positions')):
+                blocked.append('carry:unrestored-live-product-lifecycle')
+        return tuple(sorted(set(blocked)))
+
+
+def capture_action_segment(result, *, context=None):
+    binding, pages = _financial_action_context(result) if context is None else context
+    require(type(binding.plan) is FinancialActionPlanV2,
+            'imported action history requires before-execution FinancialActionPlanV2')
+    from .financial_action_orders import order_obligations
+    facts = []
+    for scope in binding.plan.actions:
+        pending, identity = order_obligations(result, scope.accounts, all_accounts=binding.plan.accounts)
+        facts.append((scope.action_id, tuple(sorted(set(pending))), identity))
+    return FinancialActionSegmentV1(binding=binding, pages=pages, order_facts=tuple(facts))
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class FinancialActionHistoryV1:
+    segments: tuple[FinancialActionSegmentV1, ...]
+    schema: str = field(default='quantbt.financial-action-history.v1', init=False)
+    identity: str = field(init=False)
+
+    def __post_init__(self):
+        require(type(self) is FinancialActionHistoryV1 and type(self.segments) is tuple
+                and 1 <= len(self.segments) <= 64
+                and all(type(s) is FinancialActionSegmentV1 for s in self.segments),
+                'one to64 complete immutable physical-owner action segments required')
+        for segment in self.segments:
+            segment.validate()
+        require(len({s.binding.executed.result_identity for s in self.segments}) == len(self.segments),
+                'duplicate action history execution')
+        size = sum(len(s.pages.metadata_json) + sum(len(r) for _, rows in s.pages.section_rows for r in rows)
+                   for s in self.segments)
+        if size > 16 * 1024**2:
+            raise OutcomeUnavailable('complete action history exceeds16MiB retained audit cap')
+        object.__setattr__(self, 'identity', hashlib.sha256(_encode([
+            self.schema, [s.identity for s in self.segments]])).hexdigest())
+
+    def append(self, segment):
+        return FinancialActionHistoryV1(segments=(*self.segments, segment))
+
+    def to_metadata(self):
+        return dict(schema=self.schema, identity=self.identity,
+                    segments=[s.identity for s in self.segments],
+                    scope='COMPLETE_PHYSICAL_ACTION_LIFETIME',
+                    restore='EXPLICIT_IMPORTED_STATE_NOT_FULL_OWNER_RESTORE',
+                    costs='ALL_NATIVE_POSTINGS_AND_FEES_ONCE_CAPITAL_EXCLUDED')
+
+    def reconcile(self):
+        rebuilt = FinancialActionHistoryV1(segments=self.segments)
+        require(rebuilt.identity == self.identity, 'action history identity changed')
+        plan = self.segments[0].binding.plan
+        first = previous = aggregate = None
+        for index, segment in enumerate(self.segments):
+            require(segment.binding.plan.identity == plan.identity,
+                    'action history changed before-execution membership/strategy/package plan')
+            values = reconcile_action_cash(segment.pages, plan, _allow_imported=index > 0)
+            opening, terminal, changes, capital, fees, units = values
+            if previous is not None:
+                prior, prior_values = previous
+                require(prior.binding.executed.request.closing_ns == segment.binding.executed.request.opening_ns,
+                        'action history requires contiguous nonoverlapping frontiers')
+                require(prior_values[1] == opening, 'action history seven-bucket opening continuity mismatch')
+                require(_positions(prior.pages, 'terminal') == _positions(segment.pages, 'opening'),
+                        'action history position/basis/realized continuity mismatch')
+                for suffix in ('reservations', 'reservation_resources', 'transfer_claims'):
+                    require(_definitions(prior.pages, 'account.terminal_' + suffix)
+                            == _definitions(segment.pages, 'account.opening_' + suffix),
+                            'action history imported resource identity mismatch')
+                for section in ('account.plan_accounts', 'account.plan_currencies', 'account.plan_instruments'):
+                    require(_definitions(prior.pages, section) == _definitions(segment.pages, section),
+                            'action history native definition/unit/limit continuity mismatch')
+                require(prior.pages.metadata()['profile_revision'] == segment.pages.metadata()['profile_revision'],
+                        'action history financial profile revision changed')
+                if prior.boundary_obligations():
+                    raise OutcomeUnavailable('unrestored order/carry authority at action history boundary; use full-state durable restore')
+                roots = [r for r in segment.pages.rows('account.operations') if r['parent_row'] is None]
+                require(all(r['available_at'] > segment.binding.executed.request.opening_ns for r in roots),
+                        'same-frontier imported operations require explicit phase authority')
+            if first is None:
+                first = opening
+                aggregate = [dict(changes), dict(capital), dict(fees)]
+            else:
+                for total, current in zip(aggregate, (changes, capital, fees), strict=True):
+                    require(total.keys() == current.keys(), 'action history native currency population changed')
+                    for key, value in current.items():
+                        total[key] += value
+            previous = segment, values
+        return first, terminal, *aggregate, units
+
+
+def with_financial_action_history(result, previous_results):
+    if not previous_results:
+        raise ValueError('actual prior financial action results required for imported lifetime history')
+    segments = []
+    for prior in previous_results:
+        prefix = prior.metadata.get('financial_action_history_v1')
+        if prefix is not None:
+            require(not segments and type(prefix) is FinancialActionHistoryV1,
+                    'one complete ordered action history prefix required')
+            segments.extend(prefix.segments)
+        segments.append(capture_action_segment(prior))
+    prefix = FinancialActionHistoryV1(segments=tuple(segments))
+    prefix.append(capture_action_segment(result)).reconcile()
+    return replace(result, metadata=MappingProxyType({
+        **result.metadata, 'financial_action_history_v1': prefix}))

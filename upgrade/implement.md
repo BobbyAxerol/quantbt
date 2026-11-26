@@ -57354,6 +57354,27 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Imported action history current /2026-11-26UTC.**
+[Report](../docs/upgrades/q121-16/IMPORTED_ACTION_HISTORY_REPORT.md) /
+[result](../docs/upgrades/q121-16/imported_action_history_result.json):
+708core83d543e5/sdiste89acb23; native07b unchanged.2100pure/source and per target;
+6new public requests/12physical account states/12fills,807original paths cold.
+Explicit complete seven-bucket/state/cost/capital history preserves action
+net10/0, fees6/0 and50%action winrate in the literal mixed-currency control.
+703source members/native490inputs exact;3default reporting AST joins.
+Two-read host custody/cleanup/local commit required. General trade/product/
+correction/package/shared-owner/FX-capital/append and native margin/hedge remain
+required next work; whole completion false. NoCI/release/default promotion.
+
+**Imported physical-owner action history admission /2026-11-26UTC.**
+[Contract](../docs/upgrades/q121-16/IMPORTED_ACTION_HISTORY_ADMISSION.md):
+join immutable actual native cash/action history, complete seven-bucket/state/
+cost/capital continuity and explicit before-execution action membership.
+No guessed imported PnL or disappearing pending order/carry authority. Source
+literal tests first; actual requests/producers require finite admission.
+192MiBretained+16MiBpublication,256MiBscratch,one worker,5GiBreserve.
+NoCI/release/push/default promotion or unrelated arb/book/FFI phase.
+
 **Financial owner restore current /2026-11-26UTC.**
 [Report](../docs/upgrades/q121-16/FINANCIAL_OWNER_RESTORE_REPORT.md) /
 [result](../docs/upgrades/q121-16/financial_owner_restore_result.json):

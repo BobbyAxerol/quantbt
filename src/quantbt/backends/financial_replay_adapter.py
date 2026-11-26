@@ -22,6 +22,11 @@ class NativeFinancialReplayResult:
         from ..core.financial_outcome_history import with_financial_outcome_history
         return with_financial_outcome_history(self, previous_results)
 
+    def with_action_history(self, *previous_results):
+        """Attach complete prior physical-owner actions without financial replay."""
+        from ..core.financial_action_history import with_financial_action_history
+        return with_financial_action_history(self, previous_results)
+
     def closed_outcomes(self, *, start_ns=None, end_ns=None):
         """Closed net episodes/actions, or lifetime-cost episodes in an explicit interval."""
         if start_ns is None and end_ns is None:

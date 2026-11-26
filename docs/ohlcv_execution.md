@@ -1,5 +1,12 @@
 # Choosing an OHLCV execution model
 
+**Imported action lifetime / current:** [report](upgrades/q121-16/IMPORTED_ACTION_HISTORY_REPORT.md)
+adds explicit `with_action_history` for complete prior physical-owner cash/cost
+history, without financial replay or equity-based trade inference. Current708core
+and unchanged native07b qualify2100pure per target and6actual public requests/
+12fills; both installed targets read originals cold. General product/correction/
+package/shared-owner/FX-capital/append/native margin/hedge remains required.
+
 **Financial owner restore / current:** [API](native_session_checkpoint.md) and
 [report](upgrades/q121-16/FINANCIAL_OWNER_RESTORE_REPORT.md) add explicit financial
 owner continuation with pending received callbacks and qualified-print queue

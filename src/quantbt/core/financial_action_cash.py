@@ -48,7 +48,7 @@ def _fee_vectors(pages, accounts, currencies):
     return fees
 
 
-def reconcile_action_cash(pages, plan):
+def reconcile_action_cash(pages, plan, *, _allow_imported=False):
     """Exact per-account/currency delta and capital conservation before grouping."""
     accounts = tuple(row['account'] for row in pages.rows('account.plan_accounts'))
     require(len(accounts) == len(set(accounts)) and set(accounts) == set(plan.accounts),
@@ -71,15 +71,16 @@ def reconcile_action_cash(pages, plan):
         balances.append({key: {bucket: rows.get(key, {}).get(bucket.lower(), 0) for bucket in SIGNS}
                          for key in expected})
     opening, terminal = balances
-    if any(value for state in opening.values() for bucket, value in state.items() if bucket != 'Available'):
-        raise OutcomeUnavailable('imported opening obligations require complete prior action history')
-    if any(row['lots'] or row['realized_native_count'] for row in pages.rows('account.opening_positions')):
-        raise OutcomeUnavailable('imported opening positions require complete prior action history')
-    if any(state['Available'] for (a, c), state in opening.items() if c != plan.reporting_currency):
-        raise OutcomeUnavailable('foreign opening capital requires explicit historical conversion/valuation authority')
-    for section in ('reservations', 'transfer_claims'):
-        if pages.rows('account.opening_' + section):
-            raise OutcomeUnavailable('imported opening resources require complete prior action history')
+    if not _allow_imported:
+        if any(value for state in opening.values() for bucket, value in state.items() if bucket != 'Available'):
+            raise OutcomeUnavailable('imported opening obligations require complete prior action history')
+        if any(row['lots'] or row['realized_native_count'] for row in pages.rows('account.opening_positions')):
+            raise OutcomeUnavailable('imported opening positions require complete prior action history')
+        if any(state['Available'] for (a, c), state in opening.items() if c != plan.reporting_currency):
+            raise OutcomeUnavailable('foreign opening capital requires explicit historical conversion/valuation authority')
+        for section in ('reservations', 'transfer_claims'):
+            if pages.rows('account.opening_' + section):
+                raise OutcomeUnavailable('imported opening resources require complete prior action history')
     operations = _unique(tuple(row for row in pages.rows('account.operations') if row['parent_row'] is None),
                          lambda r: r['operation_id'], 'root operation identity')
     header = pages.metadata()

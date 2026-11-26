@@ -1,5 +1,19 @@
 # Current OHLCV execution and reporting matrix
 
+**Imported action lifetime / current:** [report](IMPORTED_ACTION_HISTORY_REPORT.md)
+and [result](imported_action_history_result.json) qualify `with_action_history`
+on current708core83d543e5/sdiste89acb23 with unchanged native07b57ae612e.
+2100pure/source and each installed target PASS;6new public requests/12physical
+account states/12fills. Exact seven-bucket, inventory/basis, fee, capital and
+currency history yields action nets10/0, fees6/0 and action winrate50% in the
+named control.807original paths cold/preserved; no completed-account replay.
+Without history imported costs remain unavailable; unresolved order/carry
+state cannot disappear. Require imported-action-history-15/exit-custody.json.
+General trade/product/correction/package/shared-owner/FX-capital/append restore
+and native margin/partial/async/hedge remain required; whole completion false.
+Keep declared OHLC/OLHC and existing legacy/portfolio/Nautilus scopes. NoCI/release.
+Earlier snapshots below are historical and superseded only in this named scope.
+
 **Financial owner restore / current:** [report](FINANCIAL_OWNER_RESTORE_REPORT.md)
 and [result](financial_owner_restore_result.json) qualify the explicit immutable-
 request CarrySession/native financial continuation in native07b57ae612e alongside

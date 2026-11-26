@@ -43,7 +43,7 @@ def partition_pending(pages, scope, all_accounts, terminal, currency):
     return pending
 
 
-def partitioned_action_metrics(result, binding, pages):
+def partitioned_action_metrics(result, binding, pages, *, history=None):
     from .financial_action_orders import order_obligations
     from .financial_outcomes import _amount
     from ..metrics.report_contracts import ReportingContractV1, ReportingCoverageV1
@@ -53,7 +53,18 @@ def partitioned_action_metrics(result, binding, pages):
 
     plan, executed = binding.plan, binding.executed
     validate_financial_units(result.metadata, pages, plan.reporting_currency)
-    opening, terminal, changes, capital, fees, quantums = reconcile_action_cash(pages, plan)
+    opening_ns = executed.request.opening_ns
+    history_metadata = None
+    if history is None:
+        opening, terminal, changes, capital, fees, quantums = reconcile_action_cash(pages, plan)
+    else:
+        from .financial_action_history import FinancialActionHistoryV1, capture_action_segment
+        require(type(history) is FinancialActionHistoryV1, 'typed complete prior action history required')
+        current = capture_action_segment(result, context=(binding, pages))
+        complete = history.append(current)
+        opening, terminal, changes, capital, fees, quantums = complete.reconcile()
+        opening_ns = complete.segments[0].binding.executed.request.opening_ns
+        history_metadata = complete.to_metadata()
     currency = plan.reporting_currency
     quantum = quantums[currency]
     horizon = executed.request.closing_ns
@@ -61,8 +72,10 @@ def partitioned_action_metrics(result, binding, pages):
     for scope in plan.actions:
         extra, identity = order_obligations(result, scope.accounts, all_accounts=plan.accounts)
         order_pending[scope.action_id], order_ids[scope.action_id] = extra, identity
-    source_identity = hashlib.sha256(_encode([
-        plan.identity, executed.result_identity, pages.identity, order_ids])).hexdigest()
+    identity_parts = [plan.identity, executed.result_identity, pages.identity, order_ids]
+    if history_metadata is not None:
+        identity_parts.append(history_metadata['identity'])
+    source_identity = hashlib.sha256(_encode(identity_parts)).hexdigest()
     rows, rosters, detail = [], [], []
     for ordinal, scope in enumerate(plan.actions):
         net = {c: sum(changes[a, c] - capital[a, c] for a in scope.accounts) for c in quantums}
@@ -84,7 +97,7 @@ def partitioned_action_metrics(result, binding, pages):
         row_id = source_identity + ':' + str(ordinal)
         rows.append(RecordedOutcome(
             trade_id=row_id, symbol='physical-accounts:' + ','.join(map(str, scope.accounts)),
-            side='mixed', currency=f'currency:{currency}', opened_at_ns=executed.request.opening_ns,
+            side='mixed', currency=f'currency:{currency}', opened_at_ns=opening_ns,
             closed_at_ns=horizon if completed else None, close_sequence=ordinal,
             action_id=scope.action_id, net_pnl=_amount(net[currency], quantum),
             # Foreign fees are retained in their own native vector. Real conversion
@@ -108,7 +121,7 @@ def partitioned_action_metrics(result, binding, pages):
     if baseline <= 0:
         raise OutcomeUnavailable('Reporting V1 requires a positive reporting-currency opening baseline')
     contract = ReportingContractV1(scope='full', unit='closed_action', currency=f'currency:{currency}',
-        baseline_equity=_amount(baseline, quantum), baseline_time_ns=executed.request.opening_ns,
+        baseline_equity=_amount(baseline, quantum), baseline_time_ns=opening_ns,
         scope_end_ns=horizon, sampling='explicit_period_returns', annual_periods=365.,
         equity_clock='recorded_event', matching='recorded_lot', grouping='authoritative_action_id',
         ledger_scope='closed_in_scope_lifetime', cost_basis='authoritative_net', slippage_basis='included_in_fill_price')
@@ -119,5 +132,6 @@ def partitioned_action_metrics(result, binding, pages):
             currency_quantums={c: str(q) for c, q in quantums.items()}, actions=detail,
             conversion='ACTUAL_NATIVE_CONVERSION_FOREIGN_CASH_REMAINS_PENDING',
             costs='SIGNED_NATIVE_CASH_BUCKETS_ONCE_CAPITAL_EXCLUDED',
+            **({'history': history_metadata} if history_metadata is not None else {}),
             membership='DISJOINT_PHYSICAL_ACCOUNTS_LABELS_DO_NOT_PROVE_PACKAGE_LIFECYCLE'),
         contract=contract.to_metadata(), **reduce_ledger(ledger, contract).to_metadata())
