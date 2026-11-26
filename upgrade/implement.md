@@ -57354,6 +57354,23 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Owner six-workstream completion request /2026-11-26Asia/Saigon.**
+[Prospective program and first admission](../docs/upgrades/q121-16/SIX_WORKSTREAM_COMPLETION_ADMISSION.md)
+register shared inventory ownership, general adaptive lifecycle, actual-state
+portfolio target+conditional lowering, causal legacy repair/migration, actual
+Rust/Nautilus cycle support and cross-feature installed acceptance. Initial
+typed/source lane only; actual financial request roster and native producers
+need finite prospective registrations before execution. All six remain OPEN
+until implementation/public/installed proof. Existing source/artifacts/FAILs/
+costs and181/3/126 stay; no CI/release/default promotion or arb/book work.
+[Reached source progress](../docs/upgrades/q121-16/SIX_WORKSTREAM_PROGRESS.md):
+typed strategy inventory/netting, owner-only reductions/lifecycle isolation,
+basis/PnL/fees/funding/termination attribution and per-bar NAV reconciliation.
+47focused pure,1105affected pure/architecture,12actual public accounts and
+their full cold readback PASS. One optional-observer fixture FAIL retained;
+getter-only recovery reuses all12accounts. New source artifacts/installed/
+native/general-adaptive/portfolio composition gates remain pending. All sixOPEN.
+
 **Owner final acceptance recheck and history recovery /2026-11-25UTC.**
 [Final recheck](../docs/maintenance/Q121_16_8_FINAL_RECHECK_HISTORY_RECOVERY.md)
 verifies the completed920bd464named regression/cold/artifact gates and their

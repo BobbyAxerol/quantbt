@@ -123,6 +123,10 @@ def project_result(result, *, session, commands, report_level):
     metadata["chronology_journal_retained"] = bool(session.retain_event_ledger)
     metadata["chronology_timestamp_semantics"] = "bar_close_label_with_modeled_phase_not_observed_ticks"
     metadata["chronological_liquidation_v1"] = session._chronology_liquidation
+    inventory=getattr(session,'strategy_inventory',None)
+    if inventory is not None and inventory.enabled:
+        metadata['strategy_inventory_v1']=inventory.snapshot(prices=session._chronology_prices,
+            account_positions=session.current_pos,account_pnl=session.equity-session.initial_capital)
     if any(command.actual_fill_group is not None for command in commands):
         metadata['actual_fill_groups_v1']=dict(schema='actual-fill-groups-result-v1',
             inventory='exclusive_symbol',basis='actual_entry_fill_vwap',backend='python',
@@ -192,6 +196,7 @@ def project_result(result, *, session, commands, report_level):
                 order_type=None if command.order_type is None else command.order_type.value,
                 requested_qty=command.qty, reduce_only=command.reduce_only,
                 group_id=command.group_id,close_group_on_flat_fill=command.close_group_on_flat_fill,
+                strategy_id=command.strategy_id,
                 actual_fill_group=None if command.actual_fill_group is None else command.actual_fill_group.to_metadata(),
                 working_qty=None if state is None else state.working_qty,
                 fill_qty=0.0 if state is None else state.executed_qty,

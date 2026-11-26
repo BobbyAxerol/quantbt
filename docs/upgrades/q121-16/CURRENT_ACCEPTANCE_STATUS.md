@@ -1,5 +1,13 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**26NovemberAsia/Saigon: six-group completion in progress, new source unbuilt.**
+[Progress](SIX_WORKSTREAM_PROGRESS.md) / [program](SIX_WORKSTREAM_COMPLETION_ADMISSION.md).
+Python V4 strategy inventory has1105affected pure/architecture and12actual
+public accounts/full cold PASS; exact installed/native/adaptive/portfolio
+composition gates remain pending. Earlier distributions below retain their
+earlier exact source scope; they do not contain the new strategy owner field.
+All six broad groups and16.7/16.8remainOPEN; no CI/release/default promotion.
+
 **25 November: actual-fill Python V4 DCA final source/artifact successor.**
 [Report](ADAPTIVE_DCA_FINAL_ACCEPTANCE_REPORT.md) /
 [result](adaptive_dca_final_result.json) supersede the earlier resource stop.

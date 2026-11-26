@@ -108,6 +108,11 @@ def command_tape_fingerprint(compiled: CompiledOrderCommandArrays) -> str:
     """
 
     digest = hashlib.blake2b(digest_size=16)
+    strategy_rows=tuple((i,command.strategy_id) for i,(_,command) in enumerate(compiled.sorted_commands)
+                        if command.strategy_id is not None)
+    if strategy_rows:
+        digest.update(b'strategy_inventory_v1')
+        digest.update(repr(strategy_rows).encode('utf-8'))
     digest.update(repr(compiled.index_signature).encode("utf-8"))
     digest.update(repr(tuple(compiled.symbols)).encode("utf-8"))
     digest.update(repr(tuple(compiled.id_values)).encode("utf-8"))

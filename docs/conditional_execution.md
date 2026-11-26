@@ -203,3 +203,11 @@ See [chronological examples](ohlcv_execution.md), [intrabar policies](fast_intra
 
 See the [general portfolio inventory and upgrade contract](portfolio_execution_upgrade.md)
 for target/weight, explicit-order, multi-alpha and WFO integration boundaries.
+# Strategy inventory source candidate
+
+Python V4 now has explicit typed strategy ownership for shared-account fills,
+owner-only reductions and lifecycle scopes. See [strategy inventory](strategy_inventory.md)
+and the [in-progress completion program](upgrades/q121-16/SIX_WORKSTREAM_PROGRESS.md).
+Its source controls pass; the earlier wheel/sdist do not include this addition.
+General adaptive, portfolio target+conditional and native compositions remain
+pending. Historical execution assumptions below retain their exact scope.

@@ -96,6 +96,7 @@ class OrderCommand:
     tag_prefix: Optional[str] = None
     close_group_on_flat_fill: bool = False
     actual_fill_group: Optional["ActualFillGroupV1"] = None
+    strategy_id: Optional[str] = None
 
     def __post_init__(self) -> None:
         action = _normalize_order_action(self.action)
@@ -103,6 +104,9 @@ class OrderCommand:
 
         activation = _normalize_activation_policy(self.activation_policy)
         object.__setattr__(self, "activation_policy", activation)
+        if self.strategy_id is not None and (not isinstance(self.strategy_id,str)
+                or not self.strategy_id.strip() or self.strategy_id=='__account__'):
+            raise ValueError('strategy_id must be a nonempty nonreserved string')
         from .fill_group_policy import validate_actual_fill_command
         validate_actual_fill_command(self)
 
@@ -165,8 +169,8 @@ class OrderCommand:
         )
 
     def to_intent(self) -> OrderIntent:
-        if self.close_group_on_flat_fill or self.actual_fill_group is not None:
-            raise ValueError('OrderIntent cannot represent close_group_on_flat_fill/actual_fill_group; retain OrderCommand')
+        if self.close_group_on_flat_fill or self.actual_fill_group is not None or self.strategy_id is not None:
+            raise ValueError('OrderIntent cannot represent close_group_on_flat_fill/actual_fill_group/strategy_id; retain OrderCommand')
         if self.action is not OrderAction.PLACE:
             raise ValueError("only place commands can be converted to OrderIntent")
         if self.symbol is None or self.side is None or self.order_type is None or self.qty is None:

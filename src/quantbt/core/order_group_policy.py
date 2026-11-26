@@ -53,7 +53,8 @@ def require_python_v4(chronology, backend, runtime='legacy_python_loop'):
 
 
 def validate_fill_group_commands(commands, chronology, backend, runtime='legacy_python_loop', *, complete_batch=True):
-    if any(command.close_group_on_flat_fill or command.actual_fill_group is not None for command in commands):
+    if any(command.close_group_on_flat_fill or command.actual_fill_group is not None
+           or command.strategy_id is not None for command in commands):
         require_python_v4(chronology,backend,runtime)
     if complete_batch and any(command.actual_fill_group is not None for command in commands):
         from .fill_group_policy import validate_actual_fill_batch
@@ -61,6 +62,7 @@ def validate_fill_group_commands(commands, chronology, backend, runtime='legacy_
 
 
 def refuse_native_fill_group(commands):
-    if any(command.close_group_on_flat_fill or command.actual_fill_group is not None for command in commands):
+    if any(command.close_group_on_flat_fill or command.actual_fill_group is not None
+           or command.strategy_id is not None for command in commands):
         raise ValueError('close_group_on_flat_fill is supported by explicit Python V4 only; '
                          'the native ABI has no fill-triggered group closure capability')

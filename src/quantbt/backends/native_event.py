@@ -1122,6 +1122,10 @@ class _NativeEventReactiveSession:
         self.members_by_oco_group: Dict[str, List[_ReactiveOrderState]] = {}
         self.closed_order_groups: set[tuple[str,str]] = set()
         self.actual_fill_groups = {}
+        from ..core.strategy_inventory import StrategyInventoryBook
+        self.strategy_inventory = (None if chronology is None else StrategyInventoryBook(
+            symbols,contract_sizes,retain_details=self.retain_fill_ledger))
+        self.inventory_order_owners = {}
         self.expiry_by_bar: Dict[int, List[_ReactiveOrderState]] = {}
         self.processed_bar = self.window.start - 1
         self.generation = 0
@@ -1258,6 +1262,8 @@ class _NativeEventReactiveSession:
             liquidated=bool(self.liquidated),
             symbols=self.symbols_tuple,
             size_order=self.size_helper,
+            strategy_positions=(self.strategy_inventory.positions() if self.strategy_inventory is not None
+                                and self.strategy_inventory.enabled else {}),
             _timestamp_is_ns=True,
         )
 
@@ -1330,6 +1336,9 @@ class _NativeEventReactiveSession:
         self._record_bar(bar)
 
     def _record_bar(self, bar: int) -> None:
+        if self.strategy_inventory is not None and self.strategy_inventory.enabled:
+            self.strategy_inventory.record(bar=bar,prices=self._chronology_prices,
+                account_positions=self.current_pos,account_pnl=self.equity-self.initial_capital)
         local_bar = self.window.local(bar)
         init_margin, maint_margin = self._refresh_close_margin(bar)
         if self.equity_path is not None:
@@ -1351,6 +1360,16 @@ class _NativeEventReactiveSession:
             self.online_score.last_observed_bar = int(bar)
 
     def _apply_command(self, bar: int, command: OrderCommand) -> None:
+        inventory=getattr(self,'strategy_inventory',None)
+        if command.strategy_id is not None:
+            if inventory is None:
+                raise ValueError('strategy_id requires chronological strategy inventory support')
+            inventory.enable()
+        if inventory is not None and inventory.enabled:
+            target=self._lookup_pending(command.target_order_id)
+            if target is not None and target.command.strategy_id!=command.strategy_id:
+                self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=11)
+                return
         from .actual_fill_group import blocks_mutation,REJECT_ADAPTIVE_GROUP_CONFLICT
         if blocks_mutation(self,command):
             self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=REJECT_ADAPTIVE_GROUP_CONFLICT)
@@ -1416,7 +1435,9 @@ class _NativeEventReactiveSession:
         elif action is OrderAction.CANCEL_ALL:
             targets = self.pending if self._cancel_all_unfiltered(command) else tuple(self.pending)
             for target in targets:
-                if self._is_pending(target) and self._cancel_all_matches(command, target.command):
+                if (self._is_pending(target) and self._cancel_all_matches(command, target.command)
+                        and (inventory is None or not inventory.enabled
+                             or target.command.strategy_id==command.strategy_id)):
                     self._cancel_state(bar, target, "cancel", ORDER_STATUS_CANCELED, command)
             self._event(bar, command, "cancel", ORDER_STATUS_FILLED)
         else:
@@ -1431,6 +1452,9 @@ class _NativeEventReactiveSession:
     def _parent_attachment_rejected(self, command: OrderCommand, aliases: tuple[str, ...]) -> bool:
         if command.activation_policy is OrderActivationPolicy.IMMEDIATE:
             return False
+        if (self.strategy_inventory is not None and self.strategy_inventory.enabled
+                and self.inventory_order_owners.get(command.parent_order_id)!=command.strategy_id):
+            return True
         parent_id = command.parent_order_id
         visited = set()
         while parent_id:
@@ -1464,11 +1488,22 @@ class _NativeEventReactiveSession:
             self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=REJECT_ADAPTIVE_GROUP_CONFLICT)
             return None
         aliases = tuple(alias for alias in dict.fromkeys((*aliases, command.order_id)) if alias)
+        if self.strategy_inventory is not None and self.strategy_inventory.enabled:
+            if command.oco_group_id and any(self._is_pending(s) and
+                    s.command.oco_group_id==command.oco_group_id and
+                    s.command.strategy_id!=command.strategy_id for s in self.pending):
+                self._event(bar,command,'reject',ORDER_STATUS_REJECTED,reject_code=11)
+                return None
+            if len(self.inventory_order_owners)+len(aliases)>self.strategy_inventory.limit:
+                raise ValueError('strategy inventory order owner capacity exceeded before placement')
         if self._parent_attachment_rejected(command, aliases):
             self._event(bar, command, 'reject', ORDER_STATUS_REJECTED,
                         reject_code=REJECT_PARENT_OUTCOME_NOT_ELIGIBLE)
             return None
         admits_place(self,command,commit=True)
+        if self.strategy_inventory is not None and self.strategy_inventory.enabled:
+            for alias in aliases:
+                self.inventory_order_owners[alias]=command.strategy_id
         parent = self.parent_outcomes.lookup(command.parent_order_id)
         late_activation = (command.activation_policy is not OrderActivationPolicy.IMMEDIATE
                            and parent is not None and self._parent_eligible(command, parent))
@@ -1554,6 +1589,8 @@ class _NativeEventReactiveSession:
             side_sign = command.side.sign
             if command.reduce_only:
                 current = self.current_pos[state.symbol_col]
+                if self.strategy_inventory is not None and self.strategy_inventory.enabled:
+                    current=self.strategy_inventory.quantity(command.strategy_id,state.symbol_col)
                 if current == 0.0 or (current > 0.0 and side_sign > 0) or (current < 0.0 and side_sign < 0):
                     state.reject_code = REJECT_REDUCE_ONLY_NO_POSITION
                     self._cancel_state(bar, state, "cancel", ORDER_STATUS_CANCELED, command)
@@ -1566,6 +1603,8 @@ class _NativeEventReactiveSession:
                 continue
 
             delta = qty * side_sign
+            if self.strategy_inventory is not None:
+                self.strategy_inventory.check_capacity(command.strategy_id,state.symbol_col)
             cs = float(self.contract_sizes[state.symbol_col])
             close = float(self.market_arrays.closes[bar, state.symbol_col] if self._chronology_prices is None
                           else self._chronology_prices[state.symbol_col])
@@ -1606,6 +1645,9 @@ class _NativeEventReactiveSession:
                     price=float(exec_price), fee=float(fee_cost))
             self.equity += delta * (close - float(exec_price)) * cs - fee_cost
             self.current_pos[state.symbol_col] += delta
+            if self.strategy_inventory is not None:
+                self.strategy_inventory.fill(strategy_id=command.strategy_id,symbol=state.symbol_col,
+                    delta=float(delta),price=float(exec_price),fee=float(fee_cost),bar=bar,order_id=command.order_id)
             self.margin_dirty = True
             if self.fee_path is not None:
                 self.fee_path[self.window.local(bar)] += fee_cost
@@ -1637,6 +1679,7 @@ class _NativeEventReactiveSession:
                     parent_order_id=command.parent_order_id,
                     oco_group_id=command.oco_group_id,
                     metadata={**command.metadata, **self._chronology_trace,
+                              **({'strategy_id':command.strategy_id} if command.strategy_id is not None else {}),
                               **({"chronological_event_sequence": self.event_count} if self.chronology is not None else {})},
                 )
             if self.emit_context_fills:
@@ -1775,6 +1818,8 @@ class _NativeEventReactiveSession:
                 chronology_detail['reject_reason']='ORDER_GROUP_CLOSED_AFTER_FLAT_EXIT'
             if reject_code == 10:
                 chronology_detail['reject_reason']='ADAPTIVE_GROUP_EXCLUSIVE_SYMBOL_CONFLICT'
+            if reject_code == 11:
+                chronology_detail['reject_reason']='STRATEGY_INVENTORY_LIFECYCLE_OWNER_CONFLICT'
             if event_name=='actual_fill_reprice' and target is not None:
                 chronology_detail.update(working_qty=target.working_qty,
                     working_price=target.working_price,working_trigger=target.working_trigger)
@@ -1796,7 +1841,8 @@ class _NativeEventReactiveSession:
                 level_id=command.metadata.get("level_id"),
                 original_index=-1,
                 related_original_index=-1,
-                metadata={"reject_code": int(reject_code), **self._chronology_trace, **chronology_detail},
+                metadata={"reject_code": int(reject_code), **self._chronology_trace, **chronology_detail,
+                          **({'strategy_id':command.strategy_id} if command.strategy_id is not None else {})},
             )
         if self.emit_context_events and event is not None:
             self.events_by_bar.setdefault(bar, []).append(event)
@@ -1936,6 +1982,8 @@ class _NativeEventReactiveSession:
         return worst_mm > 0.0 and worst_equity <= worst_mm
 
     def _liquidate(self, bar: int, reason: int) -> None:
+        if self.strategy_inventory is not None:
+            self.strategy_inventory.terminate(self._chronology_prices,self.equity)
         if self._bar_outcome_journal is not None:
             self._bar_outcome_journal.terminate(bar=bar, positions=self.current_pos,
                 prices=self._chronology_prices, pre_equity=self.equity)

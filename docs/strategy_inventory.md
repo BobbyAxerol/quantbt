@@ -1,0 +1,66 @@
+# Strategy inventory on a shared netting account
+
+The source candidate adds explicit `OrderCommand(strategy_id="alpha-a", ...)`
+to Python V4 chronological execution. It does not derive ownership from an
+arbitrary metadata label. A command without a typed owner belongs to the
+`__account__` bucket. Order IDs remain unique across the account.
+
+The one account continues to own equity, fees, funding, margin and liquidation.
+The inventory book allocates actual accepted fills to strategy lots. It never
+executes an independent cash account or sums standalone equity curves.
+
+## Netting and costs
+
+- Reduce-only commands can reduce only their strategy's actual inventory;
+  requested quantity is clamped to that inventory. They cannot consume another
+  strategy's units. Closed-cycle cancellation includes strategy identity.
+- An opposite non-reduce order on this NETTING account closes its owner's
+  opposite inventory first, then other owners in stable insertion order, then
+  opens any residual for the command owner. This is declared order-dependent
+  netting, not simultaneous opposing positions at a hedging venue.
+- Basis follows each owner's actual executed entry VWAP. Realized and
+  unrealized PnL use its lots and instrument multiplier. Fees are charged once
+  to the command strategy; funding uses the actual entitled inventory.
+- Lifecycle edits cannot amend/replace/cancel another owner's order. Once
+  ownership is enabled, cancel-all is restricted to the command owner, including
+  the unassigned bucket. A parent/OCO relationship cannot cross owners.
+- Liquidation records non-fill terminal MTM and the account writeoff separately;
+  it does not manufacture exit fills or realized trade outcomes.
+
+For two entries1@100and1@110, closing the first owner's1@120 leaves the second
+owner's1@110. Owner realized20plus unrealized10 equals account gross PnL30.
+The physical account's average-cost realized15plus unrealized15 is a different
+realization split with the same total. Do not compare or sum those realization
+columns as if their cost-basis conventions were identical. Fees/funding are
+separate posted costs. With multiplier2and fee.001, account NAV from1000is
+1059.34; the supplied funding control instead ends1027.8.
+
+## Reading results and callbacks
+
+Use the existing chronological event facade with explicit
+`ChronologicalOHLCV1` and `backend="python"`. Command timestamps retain V4's
+effective-bar label semantics; callbacks still become effective next bar.
+Strategies inspect `context.strategy_positions[strategy_id][symbol]`.
+The context contains a detached mapping, not the mutable engine inventory.
+
+`result.metadata["strategy_inventory_v1"]` provides owner quantities/basis,
+realized/unrealized PnL, fees/funding, termination adjustments and reconciled
+total PnL. Audit adds per-fill netting allocations and per-bar owner marks.
+Score keeps the same economics and final owner aggregates with no invented
+detail ledger. `detail_start_fill` identifies late ownership activation after
+an unassigned prefix; that prefix's actual basis/costs remain in its bucket.
+Unsupported or overflowing ownership requests fail explicitly.
+
+## Current qualification
+
+The [source controls](upgrades/q121-16/STRATEGY_INVENTORY_PUBLIC_ADMISSION.md)
+pass12actual public accounts and full cold readback,47focused pure controls,
+1105affected pure tests and architecture. An optional-observer unit-fixture
+failure is retained; the narrow missing-attribute guard changes no constructed
+account behavior and causes no financial replay.
+
+This source is **not yet in the earlier certified wheel/sdist**. Exact installed
+qualification, native ownership support and its composition with general
+adaptive protection/portfolio targets remain pending in the
+[completion program](upgrades/q121-16/SIX_WORKSTREAM_COMPLETION_ADMISSION.md).
+No default promotion or broad six-workstream PASS follows from these controls.

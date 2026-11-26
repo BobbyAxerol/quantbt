@@ -184,6 +184,10 @@ def process_bar(owner, bar):
                 raise ValueError("chronological funding arithmetic overflow")
             from .bar_outcome_binding import capture_python_funding
             capture_python_funding(owner, bar, cost)
+            if getattr(owner,'strategy_inventory',None) is not None:
+                costs=owner.current_pos*owner._chronology_prices*owner.contract_sizes*owner.market_arrays.funding[bar]
+                for symbol,amount in enumerate(costs):
+                    owner.strategy_inventory.funding(symbol=symbol,cost=float(amount))
             owner.equity -= cost
             owner.total_funding += cost
             owner._chronology_account_event(bar, "funding_settlement", dict(amount=cost,

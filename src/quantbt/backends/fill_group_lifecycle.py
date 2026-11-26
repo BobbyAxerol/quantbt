@@ -4,20 +4,27 @@ from ..core.event import ORDER_STATUS_CANCELED
 REJECT_CLOSED_ORDER_GROUP = 9
 
 
+def _group_key(command):
+    return ((command.symbol,command.group_id) if command.strategy_id is None
+            else (command.symbol,command.strategy_id,command.group_id))
+
+
 def group_is_closed(owner, command):
-    return (command.symbol,command.group_id) in owner.closed_order_groups
+    return _group_key(command) in owner.closed_order_groups
 
 
 def close_group_after_fill(owner, bar, state):
     command=state.command
-    if not command.close_group_on_flat_fill or owner.current_pos[state.symbol_col]!=0.0:
+    quantity=(owner.current_pos[state.symbol_col] if command.strategy_id is None else
+              owner.strategy_inventory.quantity(command.strategy_id,state.symbol_col))
+    if not command.close_group_on_flat_fill or quantity!=0.0:
         return
     # Per account and independent of retention/OCO. Later placements in this
     # completed cycle refuse, including commands not submitted at exit time.
-    key=(command.symbol,command.group_id)
+    key=_group_key(command)
     owner.closed_order_groups.add(key)
     for sibling in tuple(owner.pending):
-        if ((sibling.command.symbol,sibling.command.group_id)==key
+        if (_group_key(sibling.command)==key
                 and owner._is_pending(sibling)):
             owner._cancel_state(bar,sibling,'cancel',ORDER_STATUS_CANCELED,command)
     lease=getattr(owner,'actual_fill_groups',{}).get(command.symbol)

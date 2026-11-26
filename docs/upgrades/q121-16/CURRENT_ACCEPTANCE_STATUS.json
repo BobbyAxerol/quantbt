@@ -1,4 +1,14 @@
 {
+  "strategy_inventory_source_completion": {
+    "status": "PYTHON_V4_SOURCE_CONTROLS_PASS_INSTALLED_AND_COMPOSITIONS_PENDING",
+    "report": "docs/upgrades/q121-16/SIX_WORKSTREAM_PROGRESS.md",
+    "source_test_nodes": 1105,
+    "new_public_calls": 12,
+    "completed_originals_cold_read": 12,
+    "new_source_artifacts": "NOT_BUILT",
+    "all_six_broad_workstreams": "OPEN",
+    "ci_release_calls": 0
+  },
   "artifacts": [
     "docs/upgrades/q121-16-5/PACKET_A_SOURCE_REPORT.md",
     "docs/upgrades/q121-16-5/PACKET_A_RESPONSE_CONTRACT.md",
