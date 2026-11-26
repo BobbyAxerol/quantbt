@@ -57354,6 +57354,26 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Corrected-funded action clock qualification /2026-11-26UTC.**
+[Finite admission](../docs/upgrades/q121-16/CORRECTED_FUNDED_ACTION_ADMISSION.md)
+follows0277ec3. Test the existing correction-message receive clock separately
+from replacement-fill economic time, with actual funding, pre-receipt cutoff
+and corrected quantity/later flattening. Keep the backdated-root refusal and
+all earlier costs. Three exact new public requests only after frozen literal
+oracles; no native change/build unless missing authority is actually proved.
+General outcome/execution and whole16.7/16.8remainOPEN; noCI/release.
+
+**Corrected-funded actual control result /2026-11-26UTC.**
+[Result](../docs/upgrades/q121-16/corrected_funded_action_result.json) verifies
+three new original native accounts on unchanged694source/ELF24494e1c.
+Message economic/receive30and replacement economic10are explicit; net1571,
+pre-receipt1972pending and quantity-corrected/flattened1466counts reconcile.
+Original2-lot entitlement/payment-20is retained, all three outputs read cold,
+0account replay/nativechange/build. Ten accepted complete returns across eleven
+calls retain the original backdated-root refusal. This supersedes a proposed
+native-capability repair for receive-clock inputs only; broader outcome and
+execution/installed/16.7/16.8remainOPEN. NoCI/release/default promotion.
+
 **General outcome/execution continuation /2026-11-26UTC.**
 [Program and first source admission](../docs/upgrades/q121-16/GENERAL_OUTCOME_EXECUTION_COMPLETION.md)
 follow95bae8c7 under the owner's explicit request for the two residual families.

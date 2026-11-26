@@ -1,4 +1,21 @@
 {
+  "corrected_funded_action_clock_qualification": {
+    "status": "VERIFIED_EXISTING_RECEIVE_CLOCK_SOURCE_NATIVE_INSTALLED_OPEN",
+    "admission": "docs/upgrades/q121-16/CORRECTED_FUNDED_ACTION_ADMISSION.md",
+    "result": "docs/upgrades/q121-16/corrected_funded_action_result.json",
+    "new_complete_public_returns": 3,
+    "new_public_invocations": 3,
+    "inherited_positive_returns": 7,
+    "total_public_invocations": 11,
+    "retained_constructor_refusals": 1,
+    "source_members": 694,
+    "source_unchanged_from": "0277ec36004902860b2616b268c1c5f3afe9a4f9",
+    "native_changes": 0,
+    "financial_account_replays": 0,
+    "installed_qualified": false,
+    "whole_requested_program_complete": false,
+    "ci_release": false
+  },
   "general_outcome_execution_source_continuation": {
     "status": "SOURCE_CANDIDATE_UNBUILT_BROADER_PROGRAM_OPEN",
     "program": "docs/upgrades/q121-16/GENERAL_OUTCOME_EXECUTION_COMPLETION.md",

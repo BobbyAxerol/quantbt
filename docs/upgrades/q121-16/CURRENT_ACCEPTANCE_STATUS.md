@@ -1,5 +1,16 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**26November: corrected-funded action message clock, source/native controls.**
+[Result](corrected_funded_action_result.json) and
+[admission](CORRECTED_FUNDED_ACTION_ADMISSION.md) qualify three actual new
+requests: same-quantity correction/funding net1571counts, before-receipt
+net1972pending and quantity correction/later flattening net1466. Both reached
+corrections keep original two-lot entitlement/payment-20. Three originals read
+cold; seven previous positive returns reused on identical694source. No native
+change/build/account replay. Total eleven calls/ten complete positive returns/
+one earlier constructor refusal. Core artifacts/installed and broader requested
+outcome/execution work remainOPEN; noCI/release.
+
 **26November: general-action source continuation, unbuilt.**
 [Program](GENERAL_OUTCOME_EXECUTION_COMPLETION.md) implements explicit V2
 physical-account action partitions and native cash/position conservation,

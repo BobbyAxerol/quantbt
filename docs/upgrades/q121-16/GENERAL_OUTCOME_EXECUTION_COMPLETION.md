@@ -1,5 +1,16 @@
 # General outcome and execution completion
 
+**Current successor:** three additional native controls qualify correction
+message time30 separately from replacement-fill economic time10, unchanged
+observed funding, quantity decrease/later flattening and a pre-receipt cutoff.
+See the [admission](CORRECTED_FUNDED_ACTION_ADMISSION.md) and
+[result](corrected_funded_action_result.json). No native change was required.
+The earlier proposed capability work is superseded for these receive-clock
+inputs only; the backdated-root refusal remains unsupported. Ten positive
+original returns/eleven public calls,68pure nodes and unchanged694source.
+Revised episode/product/imported history/restore and execution extensions stay
+OPEN; this is not installed or whole-program qualification.
+
 26 November 2026 UTC. Owner requests completion of the two residual families
 after `95bae8c7`. This is implementation authority under the existing
 completion contract; it does not waive any missing evidence. No CI, release,
@@ -67,8 +78,8 @@ required at lane exit. No broad cache/history/service cleanup.
 ## Status
 
 IN_PROGRESS / SOURCE_CANDIDATE_UNBUILT.68distinct source nodes pass (36new,
-32existing action authority); all seven completed actual public native results
-pass cold readback on current source with financial imports denied. Eight
+32existing action authority); ten completed actual public native results
+pass cold readback on unchanged source with financial imports denied. Eleven
 public calls include one retained carry-constructor refusal. No successful
 account replay, core/native producer or installed qualification. All five
 end-state groups above remain OPEN beyond the named source controls.

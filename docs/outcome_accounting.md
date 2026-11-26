@@ -158,9 +158,16 @@ complete prior valuation authority; foreign cross-action capital cannot be
 classified as profit without its conversion basis. Native fee vectors retain
 their currencies; a missing FX allocation is not fabricated.
 
-This is a source candidate:68distinct pure nodes and seven actual positive
-public native returns plus one retained carry-constructor refusal. Current
-core distributions/installed qualification, corrected-funded composition,
+This is a source candidate:68distinct pure nodes and ten actual positive
+public native returns plus one retained carry-constructor refusal. Three of
+these returns qualify corrected-funded whole actions: the correction message
+uses its receipt time, while its replacement keeps the original fill economic
+time. A cutoff before receipt preserves the uncorrected cash and pending state;
+quantity corrections retain the actual observed entitlement/payment and need
+an actual later fill to discharge residual inventory. No clock is shifted by
+the adapter. A backdated correction root remains refused by the carry runtime.
+
+Current core distributions/installed qualification, revised funded episodes,
 shared-account action attribution and durable restore remain pending. See the
 [completion program](upgrades/q121-16/GENERAL_OUTCOME_EXECUTION_COMPLETION.md).
 
