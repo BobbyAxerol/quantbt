@@ -1,6 +1,7 @@
 //! Detached output columns, never a clone of mutable financial state.
 use super::*;
 
+#[derive(serde::Serialize, serde::Deserialize, Clone)]
 pub(super) struct OwnedChronologyStep {
     identity: SnapshotIdentity,
     base: FullStepResultCore,

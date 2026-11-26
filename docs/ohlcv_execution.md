@@ -1,5 +1,15 @@
 # Choosing an OHLCV execution model
 
+**Durable committed history / current:** [native checkpoint API](native_session_checkpoint.md)
+and [acceptance](upgrades/q121-16/COMMITTED_HISTORY_RESTORE_REPORT.md) fix lost
+restored outcome/owner history and incompatible restore configurations. The
+707core is unchanged; current native06 and both installed targets qualify
+13two-process cases/29actual fills plus953+166Rust and12session safety tests.
+Read the named terminal custody receipt. This is explicit FullSession/driver
+continuation; broader financial CarrySession/product/action/FX/hedge restore
+remains required. Retained credit is separate from closed-trade PnL. Ordinary
+matcher/cost/funding bodies retain their previous behavior.
+
 **Native actual closeout / current:** the [scoped report](upgrades/q121-16/RUST_FORCED_CLOSEOUT_REPORT.md)
 qualifies explicit Python/current Rust V4/V5 synchronous full-quantity linear
 perpetual closeout through static, callback and conditional-portfolio owners.

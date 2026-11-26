@@ -56,6 +56,7 @@ pub fn target_limit_price_v1(price:f64,side:i8,offset:f64)->Result<f64,String> {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct OwnedProtectionPolicyV1 {
     pub take_profit_pct: Option<f64>,
     pub stop_loss_pct: Option<f64>,
@@ -82,6 +83,7 @@ impl OwnedProtectionPolicyV1 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum OwnedOrderRoleV1 {
     Plain,
     Entry,
@@ -91,6 +93,7 @@ pub enum OwnedOrderRoleV1 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum TargetBasisV1 {
     Units,
     Notional,
@@ -98,6 +101,7 @@ pub enum TargetBasisV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct OwnedTargetV1 {
     pub value: f64,
     pub basis: TargetBasisV1,
@@ -119,6 +123,7 @@ impl OwnedTargetV1 {
 
 /// Nonfinancial source metadata; a source index cannot change meaning in a run.
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct OwnedCommandPolicyV1 {
     pub source_index: i64,
     pub owner: i64,
@@ -159,6 +164,7 @@ impl OwnedCommandPolicyV1 {
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct OwnedLotV1 {
     pub owner: i64,
     pub symbol: usize,
@@ -172,6 +178,7 @@ pub struct OwnedLotV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct OwnedAllocationV1 {
     pub owner: i64,
     pub quantity: f64,
@@ -179,6 +186,7 @@ pub struct OwnedAllocationV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct OwnedFillFactV1 {
     pub bar: usize,
     pub order_id: i64,
@@ -191,6 +199,7 @@ pub struct OwnedFillFactV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct OwnedLotMarkV1 {
     pub lot: OwnedLotV1,
     pub unrealized: f64,
@@ -198,6 +207,7 @@ pub struct OwnedLotMarkV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct OwnedMarkV1 {
     pub bar: usize,
     pub rows: Vec<OwnedLotMarkV1>,
@@ -207,6 +217,7 @@ pub struct OwnedMarkV1 {
 
 /// Owner-first then insertion-order NETTING allocations from actual executions.
 #[derive(Clone)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct NativeOwnerBookV1 {
     steps: Vec<f64>,
     multipliers: Vec<f64>,
@@ -224,6 +235,7 @@ pub struct NativeOwnerBookV1 {
 
 /// Current lots and history cursors; never clone the historical fill/mark tape.
 #[derive(Clone)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct OwnerBookCheckpointV1 {
     lots: Vec<OwnedLotV1>,
     quantity_scales: Vec<f64>,
@@ -236,6 +248,28 @@ pub struct OwnerBookCheckpointV1 {
 }
 
 impl NativeOwnerBookV1 {
+    fn validate_checkpoint_shape(&self,symbols:usize,owners:usize)->Result<(),String> {
+        if self.steps.len()!=symbols || self.multipliers.len()!=symbols || self.quantity_scales.len()!=symbols
+            || self.lots.len()>self.limit || self.fills.len()>self.limit || self.marks.len()>self.limit
+            || self.indices.len()!=self.lots.len() || self.fills.len()>self.fill_count
+            || self.activation_fill_count.is_some_and(|n|n>self.fill_count)
+            || self.quantity_scales.iter().any(|v|!v.is_finite() || *v<0.0)
+            || self.lots.iter().enumerate().any(|(i,l)|l.symbol>=symbols || l.owner<0 || l.owner as usize>=owners
+                || self.indices.get(&(l.owner,l.symbol))!=Some(&i)
+                || [l.quantity,l.basis,l.realized,l.fees,l.funding,l.terminated_mtm,l.adjustment].iter().any(|v|!v.is_finite()))
+            || self.fills.iter().any(|f|f.symbol>=symbols || f.owner<0 || f.owner as usize>=owners
+                || [f.quantity,f.price,f.fee].iter().any(|v|!v.is_finite()) || f.quantity==0.0 || f.price<=0.0 || f.fee<0.0
+                || f.allocations.iter().any(|a|a.owner<0 || a.owner as usize>=owners || !a.quantity.is_finite() || !a.gross.is_finite()))
+            || self.marks.iter().any(|m|!m.total_net_pnl.is_finite() || !m.account_pnl.is_finite()
+                || m.rows.iter().any(|r|r.lot.symbol>=symbols || !r.unrealized.is_finite() || !r.net_pnl.is_finite()))
+        {return Err("invalid committed owner book history".to_owned());} Ok(())
+    }
+
+    fn checkpoint_configuration_matches(&self, other: &Self) -> bool {
+        self.steps == other.steps && self.multipliers == other.multipliers
+            && self.retain_details == other.retain_details && self.limit == other.limit
+    }
+
     #[must_use]
     pub fn checkpoint(&self) -> OwnerBookCheckpointV1 {
         OwnerBookCheckpointV1 { lots:self.lots.clone(),quantity_scales:self.quantity_scales.clone(),

@@ -1,5 +1,25 @@
 # Current OHLCV execution and reporting matrix
 
+**Durable committed history / current:** [report](COMMITTED_HISTORY_RESTORE_REPORT.md)
+and [result](committed_history_restore_result.json) qualify707corec2b6a780/
+sdist52938650/native06f3d87819 in the named FullSession/driver scope, requiring
+`committed-history-restore-13/exit-custody.json` before exit. The confirmed
+restored-history loss/panic and capture/lot compatibility gaps are fixed.
+953engine+166execution+12session safety PASS;2071pure nodes/source and per target
+are exact unchanged-Python reuse, not fresh runs.13two-process controls/29fills,
+28instances including two stopped zero-fill originals; all failures retained.
+593original paths cold per target, no successful financial replay. New native
+byte methods preserve paid costs, actual owner/conditional order state and
+output caches. Ordinary matching/funding/cost bodies are unchanged. General
+financial CarrySession/product/correction/action/FX/hedge restoration and wider
+native execution remain required next implementation; whole completion false.
+Keep declared OHLC/OLHC, frozen legacy and separate portfolio/Nautilus models.
+Only reviewed13scratch/superseded12sites retire; preserve06dependency/archive.
+NoCI/release/push/default promotion or unrelated arb/book/FFI work.
+
+Earlier snapshots below are historical; this head supersedes only the matching
+current FullSession/artifact/custody scope, never the remaining requirements.
+
 **Native actual closeout / current:** [report](RUST_FORCED_CLOSEOUT_REPORT.md)
 and [result](rust_forced_closeout_result.json) qualify707corec2b6a780/
 sdist52938650/native05b9ae55f9a. Source and both current installed targets pass
@@ -24,7 +44,7 @@ only for their named full-quantity linear-perpetual envelope.
 
 | Endpoint/profile | Financial owner and retention | Outcome/action authority and default |
 |---|---|---|
-| Static orders V4/V5, explicit Python/Rust, `LiquidationCloseoutV1` | Existing shared account owner; native system fills/costs, complete memory audit | Actual committed journal/episodes; separate credit; opt-in; native05b descriptor required |
+| Static orders V4/V5, explicit Python/Rust, `LiquidationCloseoutV1` | Existing shared account owner; native system fills/costs, complete memory audit | Actual committed journal/episodes; separate credit; opt-in; native05b+closeout descriptor, current native06 |
 | Chronological strategy callback | Python decisions, existing Python/Rust financial owner; suppressed after liquidation | Same native/committed outcomes; no arbitrary callback restore/action certification |
 | `portfolio` + `PortfolioConditionalV1` | Existing chronological target/order owner, limit entry and owned protection | Full actual account outcomes; opt-in; ordinary close-target model stays separate |
 | `strategy_margin_plan`, mode both | Actual independent isolated accounts and one pooled NETTING cross account, serial common inputs | Outcomes per physical account, never averaged winrates; static tape only |
@@ -115,7 +135,7 @@ revisions;142raw packets cold, all FAILs/generations retained. Source unbuilt.
 | Explicit profile | Ingress and matcher | Current source authority / qualification |
 |---|---|---|
 | Python V4 `ChronologicalOHLCV1` | Commands at eligible open; remaining declared OHLC/OLHC path | Declared-lot physical/owner/episode normalization and stable basis; complete audit facts qualify named closed episodes. |
-| Python V5 `CloseIngressOHLCV1` | Standing orders walk the path; new commands at eligible close after expiry/funding/risk/standing close orders | New orders cannot consume earlier extrema. Named audit episodes qualified; non-fill liquidation and score do not invent closed outcomes. Explicit Python source; Rust/installed pending. |
+| Python V5 `CloseIngressOHLCV1` | Standing orders walk the path; new commands at eligible close after expiry/funding/risk/standing close orders | New orders cannot consume earlier extrema. Named audit episodes qualified; non-fill liquidation and score do not invent closed outcomes. Explicit Python/current Rust installed qualification follows the actual-closeout successor; native06 adds the separately qualified continuation contract. |
 | Conditional portfolio with V4/V5 profile | Target observed at close; actual sizing next open / next close respectively | Units/notional/weights and offset limit share the same account/owner/protection. Metadata declares the selected effective phase. |
 | Frozen V2/V3 / DCA legacy | Historical whole-bar assumptions | No silent numerical rewrite. Explicit timestamp-role migration selects a causal ordered model; old results remain historical. |
 

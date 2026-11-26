@@ -1,4 +1,79 @@
 {
+  "native_committed_history_restore": {
+    "actual_new_fills": 29,
+    "artifacts": {
+      "sdist": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/rust-forced-closeout-12/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "52938650e9d274252fa983987239b70f29b7c3d9b5c22162a5353d7fc3560800"
+      },
+      "sdist-wheel": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/rust-forced-closeout-12/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "c2b6a7804bb19f41c224c326a11850c01243bce302c7e9b6d18ecdc7eb96b42f"
+      },
+      "wheel": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/rust-forced-closeout-12/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "c2b6a7804bb19f41c224c326a11850c01243bce302c7e9b6d18ecdc7eb96b42f"
+      }
+    },
+    "bar_rollback_operations_preserved": true,
+    "base_commit": "fc0f92b72b43cde56fdfb163e188c0f6da86b4a6",
+    "capture_owner_limit_and_lot_configuration_refusal_fixed": true,
+    "ci_release_push_calls": 0,
+    "committed_event_owner_history_loss_and_panic_fixed": true,
+    "completed_logical_test_owners": 13,
+    "core_builds": 0,
+    "current_additional_paths_per_target": 107,
+    "descriptor_schema": "quantbt.native_event.session_checkpoint_descriptor.v1",
+    "durable_native_fullsession_and_driver_scoped": true,
+    "full_union_paths_per_target": 593,
+    "general_outcome_complete": false,
+    "generic_financial_feedback_restore_complete": false,
+    "high_level_endpoint_calls": 0,
+    "inherited_exact_pure_nodes_per_source_and_target": 2071,
+    "inherited_original_paths_per_target": 486,
+    "installed_targets": {
+      "sdist-wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/committed-history-restore-13/consumers/sdist-wheel/site",
+      "wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/committed-history-restore-13/consumers/wheel/site"
+    },
+    "intentionally_changed_checkpoint_init_functions": 5,
+    "lane": ".maturin/q121-16-8/attempt-002/committed-history-restore-13",
+    "native_builds": 1,
+    "native_elf_sha256": "168b09401b5ebb05bc7cce26a39de9c3ecd654da19430ea0a7c7810149737aee",
+    "native_engine_tests": 953,
+    "native_execution_tests": 166,
+    "native_general_partial_async_margin_fx_hedge_complete": false,
+    "native_session_safety_tests": 12,
+    "native_source_inputs": 481,
+    "native_wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/committed-history-restore-13/native06/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "native_wheel_sha256": "f3d87819efee4a896bb7bdd7f9088d0d8eddf7a631bd5d759d5047eb61743edb",
+    "new_Nautilus_accounts": 0,
+    "preserved_previous_Nautilus_oracles": 4,
+    "pure_nodes_reexecuted": 0,
+    "repeated_initial_observations": 1,
+    "report": "docs/upgrades/q121-16/COMMITTED_HISTORY_RESTORE_REPORT.md",
+    "required_terminal": ".maturin/q121-16-8/attempt-002/committed-history-restore-13/exit-custody.json",
+    "runtime_failures": [
+      "native-baseline-history-01",
+      "native-complete-restore-regression-03",
+      "native-durable-source-01",
+      "public-two-process-source-01",
+      "public-two-process-source-recovery-02"
+    ],
+    "source_members": 707,
+    "state_schema": "quantbt.full_session_checkpoint.v1",
+    "status": "SCOPED_NATIVE_FULLSESSION_RESTORE_INSTALLED_TESTED_EXIT_CUSTODY_REQUIRED",
+    "stopped_original_fills": 0,
+    "stopped_original_initializations": 2,
+    "successful_financial_account_replays": 0,
+    "total_native_session_instances": 28,
+    "unchanged_normal_Rust_function_bodies": 4368,
+    "whole_requested_program_complete": false,
+    "postpublication_operational_failures": [
+      "exit-preflight-01"
+    ],
+    "postpublication_operational_failure_scope": "readonly plan-hunk counter; zero staging/source/account mutation"
+  },
+  "current_scope_head": "native_committed_history_restore",
   "native_forced_closeout": {
     "status": "SCOPED_NATIVE_CLOSEOUT_INSTALLED_QUALIFIED_EXIT_CUSTODY_REQUIRED",
     "base_commit": "4d773b364c95efe84d846002f1c147a045001e25",
@@ -1263,7 +1338,9 @@
     "docs/maintenance/Q121_PACKET_A_SOURCE_CLEANUP.md",
     "docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md",
     "docs/upgrades/q121-16/REMAINING_ACCEPTANCE_COMPLETION_PACKAGE.md",
-    "docs/maintenance/Q121_ACCEPTANCE_RECONCILIATION_CLEANUP.md"
+    "docs/maintenance/Q121_ACCEPTANCE_RECONCILIATION_CLEANUP.md",
+    "docs/upgrades/q121-16/COMMITTED_HISTORY_RESTORE_REPORT.md",
+    "docs/native_session_checkpoint.md"
   ],
   "claims": {
     "allowed": [
@@ -9827,7 +9904,13 @@
       "status": "SCOPED_COLD_REPORT_QUALIFIED_FULL_PHASE_OPEN",
       "whole_p0_p3_complete": false
     },
-    "whole_phase_closed": false
+    "whole_phase_closed": false,
+    "native_committed_history_restore": {
+      "report": "docs/upgrades/q121-16/COMMITTED_HISTORY_RESTORE_REPORT.md",
+      "result": "docs/upgrades/q121-16/committed_history_restore_result.json",
+      "required_terminal": ".maturin/q121-16-8/attempt-002/committed-history-restore-13/exit-custody.json",
+      "whole_requested_program_complete": false
+    }
   },
   "contracts_changed": [
     "order_business_responses_v1",

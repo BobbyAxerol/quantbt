@@ -2,6 +2,7 @@ use core::fmt;
 
 #[repr(transparent)]
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Ord, PartialOrd, Hash)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct SymbolId(pub u32);
 
 #[repr(transparent)]
@@ -18,6 +19,7 @@ pub struct CurrencyId(pub u16);
 
 #[repr(transparent)]
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Ord, PartialOrd, Hash)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ExternalOrderId(pub i64);
 
 /// Typed canonical trace bar index.  The Python trace uses ``-1`` only for
@@ -29,6 +31,7 @@ pub struct BarIndex(pub u32);
 /// Nanosecond UTC timestamp used by native domain traces.
 #[repr(transparent)]
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Ord, PartialOrd, Hash)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct TimestampNs(pub i64);
 
 /// Account-local typed identifier.  It prevents string IDs in native trace
@@ -48,6 +51,7 @@ pub struct PackageId(pub i64);
 /// always carries the typed handle so a slot reuse cannot mutate a newer order.
 #[repr(C)]
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Ord, PartialOrd, Hash)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct OrderHandle {
     pub slot: u32,
     pub generation: u32,

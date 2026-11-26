@@ -7,6 +7,7 @@ use quantbt_domain::enums::Side;
 pub const EVENT_OUTCOME_ROW_LIMIT_V1: usize = 16_384;
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct EventOutcomeFactV1 {
     pub sequence: u64,
     pub bar: usize,
@@ -47,6 +48,8 @@ pub struct EventOutcomeSnapshotV1 {
     pub rows: Vec<EventOutcomeFactV1>,
 }
 
+#[derive(Clone)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub(super) struct EventOutcomeJournalV1 {
     rows: Vec<EventOutcomeFactV1>,
     state: EventOutcomeCheckpointV1,
@@ -54,6 +57,7 @@ pub(super) struct EventOutcomeJournalV1 {
 
 /// Current attribution state and a cursor, never a clone of historical rows.
 #[derive(Clone)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub(super) struct EventOutcomeCheckpointV1 {
     rows: usize,
     limit: usize,
@@ -72,6 +76,21 @@ pub(super) struct EventOutcomeCheckpointV1 {
 }
 
 impl EventOutcomeJournalV1 {
+    pub(super) fn capture_limit(&self) -> usize { self.state.limit }
+
+    pub(super) fn validate_checkpoint_shape(&self,symbols:usize)->Result<(),String> {
+        let s=&self.state;
+        if s.limit>EVENT_OUTCOME_ROW_LIMIT_V1 || s.average.len()!=symbols || s.positions.len()!=symbols
+            || s.rows!=self.rows.len() || self.rows.len()>s.limit || Some(s.events)!=(self.rows.len() as u64).checked_add(s.dropped)
+            || s.invalid || s.average.iter().chain(&s.positions).any(|v|!v.is_finite())
+            || [s.realized,s.fee,s.funding,s.adjustment,s.terminated].iter().any(|v|!v.is_finite())
+            || self.rows.iter().enumerate().any(|(i,r)|r.sequence!=i as u64 || r.kind>3
+                || r.symbol < -1 || r.symbol>=symbols as i64
+                || [r.position_before,r.position_after,r.signed_quantity,r.price,r.realized_delta,
+                    r.fee,r.funding_cost,r.account_adjustment].iter().any(|v|!v.is_finite()))
+        {return Err("invalid committed outcome history".to_owned());} Ok(())
+    }
+
     fn new(limit: usize, symbols: usize) -> Self {
         Self {
             rows: Vec::new(),

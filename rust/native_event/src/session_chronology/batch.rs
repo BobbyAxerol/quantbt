@@ -6,6 +6,7 @@ const SCHEMA: &str = "quantbt.native_event.chronology_batch.v1";
 pub(super) const MAX_STEPS: usize = 16;
 pub(super) const MAX_ROWS: usize = 4096;
 
+#[derive(serde::Serialize, serde::Deserialize, Clone)]
 pub(crate) struct NativeChronologyBatch {
     first: usize,
     requested_end: usize,

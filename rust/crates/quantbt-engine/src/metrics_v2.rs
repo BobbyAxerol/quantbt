@@ -10,6 +10,7 @@ const NS_PER_DAY: i64 = 86_400_000_000_000;
 
 #[repr(u8)]
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum ReturnFrequencyV2 {
     PerBar = 0,
     Daily = 1,
@@ -17,6 +18,7 @@ pub enum ReturnFrequencyV2 {
 
 #[repr(u8)]
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum ZeroVariancePolicyV2 {
     /// Return a finite zero for undefined ratio metrics. This is the only V2
     /// policy currently certified; infinity is never silently emitted.
@@ -25,6 +27,7 @@ pub enum ZeroVariancePolicyV2 {
 
 #[repr(u8)]
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum ShortRunMetricPolicyV2 {
     /// A sample shorter than the declared DDOF produces finite zero ratios.
     ReturnZero = 0,
@@ -32,6 +35,7 @@ pub enum ShortRunMetricPolicyV2 {
 
 #[repr(u8)]
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum TradeCountDefinitionV2 {
     /// Count committed fills. Partial fills are distinct committed trades.
     CommittedFills = 0,
@@ -40,6 +44,7 @@ pub enum TradeCountDefinitionV2 {
 /// Sampling compatibility is independent of financial execution and DDOF.
 #[repr(u8)]
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum ZeroBaseReturnPolicyV1 {
     Skip = 0,
     /// Match the legacy array reducer's divide(..., out=zeros, where=base!=0).
@@ -58,6 +63,7 @@ impl ZeroBaseReturnPolicyV1 {
 /// Complete standard-metric policy. Changing any field changes the meaning of
 /// the result and must therefore be carried with a native result envelope.
 #[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct MetricContractV2 {
     pub return_frequency: ReturnFrequencyV2,
     pub annualization_factor: f64,

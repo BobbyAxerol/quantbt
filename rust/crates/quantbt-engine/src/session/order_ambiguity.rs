@@ -7,6 +7,7 @@ use super::FullSession;
 pub const ORDER_AMBIGUITY_RECORD_LIMIT_V1: usize = 65_536;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct OrderAmbiguityRecordV1 {
     pub sequence: u64,
     pub command_index: i64,

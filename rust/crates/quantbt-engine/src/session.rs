@@ -43,7 +43,8 @@ mod parent_outcome_tests;
 mod q121_order_semantics_tests;
 pub mod runtime;
 mod scheduler;
-pub use checkpoint::{CallerStateV1, SessionCheckpointV1};
+pub use checkpoint::{CallerStateV1, SessionCheckpointV1, DURABLE_SESSION_SCHEMA_V1,
+    encode_checkpoint_caller_v1, decode_checkpoint_caller_v1};
 pub use chronology::{
     ChronologicalOHLCV1, ChronologicalPreparationV1, ModeledPathV1,
     validate_chronological_preparation_v1,
@@ -277,6 +278,7 @@ pub struct StepCounters {
 }
 
 #[derive(Clone, Default)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct FillBuffer {
     pub order_id: Vec<i64>,
     pub symbol: Vec<i64>,
@@ -345,6 +347,7 @@ impl FillBuffer {
 }
 
 #[derive(Clone, Default)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct EventBuffer {
     pub kind: Vec<i64>,
     pub status: Vec<i64>,
@@ -400,6 +403,7 @@ impl EventBuffer {
 }
 
 #[derive(Clone, Default)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ActiveOrderBuffer {
     pub order_id: Vec<i64>,
     pub symbol: Vec<i64>,
@@ -484,6 +488,7 @@ impl ActiveOrderBuffer {
 }
 
 #[derive(Clone, Default)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct StepBuffers {
     pub fills: FillBuffer,
     pub events: EventBuffer,
@@ -752,6 +757,7 @@ impl FullMarketData {
 }
 
 #[derive(Clone, Copy)]
+#[derive(serde::Serialize, serde::Deserialize)]
 struct OrderState {
     command_index: i64,
     /// Output-only static slot identity. It never participates in matching.
@@ -956,6 +962,7 @@ pub struct PreCommandAccountProjectionV1 {
 /// the cache directly; the version vector is provenance and a debug oracle,
 /// not the only protection against stale data.
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct DerivedAccountVersionsV1 {
     pub mark: u64,
     pub position: u64,
@@ -974,6 +981,7 @@ pub struct DerivedAccountVersionsV1 {
 /// value the account before command acceptance; conflating the two phases
 /// would introduce a same-bar look-ahead error.
 #[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct DerivedAccountSnapshotV1 {
     pub bar: usize,
     pub equity: f64,
@@ -985,6 +993,7 @@ pub struct DerivedAccountSnapshotV1 {
 }
 
 #[derive(Clone, Copy, Default)]
+#[derive(serde::Serialize, serde::Deserialize)]
 struct DerivedAccountCacheV1 {
     snapshot: Option<DerivedAccountSnapshotV1>,
 }
@@ -1004,6 +1013,7 @@ struct DerivedAccountInvalidationV1 {
 }
 
 #[derive(Clone, Copy, Default)]
+#[derive(serde::Serialize, serde::Deserialize)]
 struct MarginCache {
     bar: usize,
     initial_margin: f64,

@@ -5,6 +5,7 @@ use std::sync::Arc;
 use super::observed_sources::ObservedSourcesV1;
 
 #[derive(Clone,Debug)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct OwnedCycleV1 {
     pub owner:i64,
     pub symbol:usize,
@@ -17,6 +18,7 @@ pub struct OwnedCycleV1 {
 }
 
 #[derive(Clone,Debug,PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct OwnedTargetResolutionV1 {
     pub source_index:i64,
     pub bar:usize,
@@ -28,6 +30,9 @@ pub struct OwnedTargetResolutionV1 {
     pub actual_owner_units:f64,
 }
 
+// Full clones belong only to explicit committed snapshots, never bar undo.
+#[derive(Clone)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct NativeOwnedExecutionV1 {
     pub book:NativeOwnerBookV1,
     pub(super) owner_count:usize,
@@ -39,9 +44,11 @@ pub struct NativeOwnedExecutionV1 {
     pub(super) alias_owners:HashMap<i64,i64>,
     pub(super) alias_order:Vec<i64>,
     pub(super) cycles:Vec<OwnedCycleV1>,
+    #[serde(serialize_with="crate::session::checkpoint::codec::sorted_set")]
     pub(super) closed_groups:HashSet<(usize,i64,i64)>,
     pub(super) closed_order:Vec<(usize,i64,i64)>,
     pub targets:Vec<OwnedTargetResolutionV1>,
+    #[serde(serialize_with="crate::session::checkpoint::codec::sorted_set")]
     pub(super) target_sources:HashSet<i64>,
     pub(super) capacity:Option<Arc<[f64]>>,
     pub(super) capacity_bar:Option<usize>,
@@ -55,6 +62,7 @@ pub struct NativeOwnedExecutionV1 {
 /// Immutable inputs stay shared. Only current policy/account state is copied;
 /// append-only command/alias/closed/target history uses rollback cursors.
 #[derive(Clone)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct OwnedExecutionCheckpointV1 {
     book:OwnerBookCheckpointV1,
     owner_count:usize,
@@ -70,6 +78,34 @@ pub struct OwnedExecutionCheckpointV1 {
 }
 
 impl NativeOwnedExecutionV1 {
+    pub(in crate::session) fn validate_checkpoint_shape(&self)->Result<(),String> {
+        if self.symbols!=self.steps.len() || self.minimum_quantities.len()!=self.symbols
+            || self.capacity_used.len()!=self.symbols || self.capacity_total.len()!=self.symbols
+            || self.owner_count==0 || self.owner_count>self.limit || self.bars==0
+            || self.commands.len()>self.limit || self.commands.len()!=self.command_sources.len()
+            || self.command_sources.iter().collect::<HashSet<_>>().len()!=self.command_sources.len()
+            || self.command_sources.iter().any(|id|!self.commands.contains_key(id))
+            || self.commands.iter().any(|(id,row)|*id!=row.source_index || row.owner as usize>=self.owner_count || row.validate().is_err())
+            || self.alias_owners.len()!=self.alias_order.len() || self.alias_order.iter().collect::<HashSet<_>>().len()!=self.alias_order.len()
+            || self.alias_order.iter().any(|id|!self.alias_owners.contains_key(id))
+            || self.alias_owners.iter().any(|(id,owner)|*id<0 || *owner<0 || *owner as usize>=self.owner_count)
+            || self.closed_groups.len()!=self.closed_order.len() || self.closed_order.iter().copied().collect::<HashSet<_>>()!=self.closed_groups
+            || self.targets.len()!=self.target_sources.len() || self.targets.iter().map(|r|r.source_index).collect::<HashSet<_>>()!=self.target_sources
+            || self.capacity_bar.is_some_and(|bar|bar>=self.bars)
+            || self.capacity_used.iter().chain(&self.capacity_total).any(|v|!v.is_finite() || *v<0.0)
+            || self.targets.iter().any(|r|r.bar>=self.bars || r.symbol>=self.symbols || r.owner<0 || r.owner as usize>=self.owner_count)
+            || self.cycles.iter().any(|r|r.symbol>=self.symbols || r.owner<0 || r.owner as usize>=self.owner_count || r.policy.validate().is_err())
+        {return Err("invalid committed owner policy history".to_owned());}
+        self.book.validate_checkpoint_shape(self.symbols,self.owner_count)
+    }
+
+    pub(in crate::session) fn checkpoint_configuration_matches(&self, other: &Self) -> bool {
+        self.steps == other.steps && self.minimum_quantities == other.minimum_quantities
+            && self.capacity == other.capacity && self.bars == other.bars
+            && self.symbols == other.symbols && self.limit == other.limit
+            && self.book.checkpoint_configuration_matches(&other.book)
+    }
+
     pub fn limit_value(&self)->usize {self.limit}
     pub fn capacity_values(&self)->Option<&[f64]> {self.capacity.as_deref()}
     pub fn active_policies(&self)->&[OwnedCycleV1] {&self.cycles}

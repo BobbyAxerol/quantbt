@@ -31,12 +31,14 @@ const ORDER_VIEWS_SCHEMA: &str = "quantbt.native_event.chronology_order_views.v1
 const ORDER_JOURNAL_SCHEMA: &str = "quantbt.native_event.chronology_order_journal.v1";
 
 #[derive(Clone)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub(crate) struct OrderJournalSnapshot {
     bar: usize,
     records: Vec<ChronologicalOrderTransitionV1>,
 }
 
 #[derive(Clone)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub(crate) struct OrderViewsSnapshot {
     bar: usize,
     active: full::ActiveOrderBuffer,
@@ -56,6 +58,7 @@ impl OrderViewsSnapshot {
 }
 
 #[derive(Clone, Copy)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub(crate) struct SnapshotIdentity {
     bar: usize,
     output_mask: u8,

@@ -7,6 +7,7 @@ pub const FORCED_CLOSEOUT_SCHEMA_V1: &str = "quantbt.native_event.forced_closeou
 pub const SYSTEM_ORDER_ID_BASE_V1: i64 = i64::MAX - 16_384;
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ForcedCloseoutOrderV1 {
     pub order_id: i64,
     pub owner: i64,
@@ -20,6 +21,7 @@ pub struct ForcedCloseoutOrderV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ForcedCloseoutWitnessV1 {
     pub bar: usize,
     pub additional_fee_rate: f64,

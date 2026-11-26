@@ -57354,6 +57354,31 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Committed history / durable restore current /2026-11-26UTC.**
+[Report](../docs/upgrades/q121-16/COMMITTED_HISTORY_RESTORE_REPORT.md) /
+[result](../docs/upgrades/q121-16/committed_history_restore_result.json):707core
+unchanged,c2b6a780/sdist52938650,native06f3d87819.953+166Rust/12session safety;
+2071pure per source/target exact reuse.13two-process owners/29actual fills;
+28instances include2stopped zero-fill originals, all FAILs preserved.593original
+paths cold per target;4368normal function bodies unchanged, no completed account
+replay. Fix full checkpoint history loss/panic and configuration admission;
+explicit typed durable FullSession/driver state now implemented. Named two-read
+host custody/local commit required. General financial owner/product/cost/action/
+FX/hedge durable/outcome and broader native execution remain required next work.
+Only exact inactive13scratch/superseded12sites eligible; keep06dependency/archive.
+NoCI/release/promotion or unrelated arb/book/FFI phase.
+
+**Committed history / durable restore admission /2026-11-26UTC.**
+[Admission](../docs/upgrades/q121-16/COMMITTED_HISTORY_RESTORE_ADMISSION.md)
+follows fc0f92b and its successful two-read host custody. Reproduce suspected
+history-cursor restore loss before repair; keep cheap per-bar undo separate
+from a complete committed snapshot. Check every retained fill/cost/owner fact,
+configuration refusal and continuation. Continue explicit bounded durable
+state without account replay or implicit Python codec. Prospective scratch4GiB,
+retained512+publication16MiB,5GiB reserve and exact host cleanup apply. Current12
+artifact/installed certification remains finite; general outcome/native partial/
+async/FX/hedge and complete requested acceptance remain required. NoCI/release.
+
 **Native actual forced-fill closeout /2026-11-26UTC.**
 [Report](../docs/upgrades/q121-16/RUST_FORCED_CLOSEOUT_REPORT.md) /
 [result](../docs/upgrades/q121-16/rust_forced_closeout_result.json): current707

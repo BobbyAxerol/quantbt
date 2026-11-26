@@ -16,6 +16,7 @@ mod chronological_request;
 mod event_outcomes;
 mod forced_closeout;
 mod command_ingress;
+mod session_checkpoint;
 mod owned_execution;
 mod execution_runner_work;
 mod execution_work_capture;
@@ -2119,6 +2120,7 @@ struct SparseTapeOutput {
 
 #[pyclass(frozen, skip_from_py_object)]
 #[derive(Clone)]
+#[derive(serde::Serialize, serde::Deserialize)]
 struct FullStepResultCore {
     #[pyo3(get)]
     equity: f64,
@@ -8097,6 +8099,14 @@ impl FullReactiveSessionCore {
         command_ingress::snapshot(self,py)
     }
 
+    fn durable_checkpoint_v1<'py>(&self,py:Python<'py>,caller_schema:String,caller_state:&[u8])->PyResult<Bound<'py,pyo3::types::PyBytes>> {
+        session_checkpoint::export(self,py,caller_schema,caller_state)
+    }
+
+    fn restore_durable_checkpoint_v1<'py>(&mut self,py:Python<'py>,checkpoint:&[u8],caller_schema:&str)->PyResult<Bound<'py,pyo3::types::PyBytes>> {
+        session_checkpoint::restore(self,py,checkpoint,caller_schema)
+    }
+
     #[pyo3(signature=(steps,minima,capacity,retain,limit,fingerprint))]
     #[allow(clippy::too_many_arguments)]
     fn set_owned_execution_v1(&mut self,steps:PyReadonlyArray1<'_,f64>,minima:PyReadonlyArray1<'_,f64>,
@@ -10425,6 +10435,7 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(owned_execution::owned_execution_descriptor_v1,module)?)?;
     module.add_function(wrap_pyfunction!(forced_closeout::event_forced_closeout_descriptor_v1,module)?)?;
     module.add_function(wrap_pyfunction!(command_ingress::event_command_ingress_descriptor_v1,module)?)?;
+    module.add_function(wrap_pyfunction!(session_checkpoint::event_session_checkpoint_descriptor_v1,module)?)?;
     module.add_function(wrap_pyfunction!(run_fill_replay_v2_native, module)?)?;
     module.add_function(wrap_pyfunction!(
         financial_replay::run_financial_account_v1,

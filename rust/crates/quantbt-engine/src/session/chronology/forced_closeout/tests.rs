@@ -237,6 +237,33 @@ fn forced_closeout_in_process_checkpoint_preserves_witness_and_policy_identity()
 }
 
 #[test]
+fn durable_closeout_preserves_full_fill_cost_and_insolvency_history_v4_v5() {
+    use crate::session::CallerStateV1;
+    for close in [false,true] {for price in [85.,40.] {
+        let mut o=owner(&[[100.;4],[100.;4],[price;4],[120.;4]],ModeledPathV1::OLHC,200.,0.,close);
+        step(&mut o,0,&[],OUTPUT_ALL);step(&mut o,1,&[place(1,SIDE_BUY,10.)],OUTPUT_ALL);
+        step(&mut o,2,&[],OUTPUT_ALL);
+        let expected=o.executed_outcome_snapshot().unwrap().unwrap();let witness=o.forced_closeout_witness_v1().cloned();
+        let bytes=o.checkpoint_session(CallerStateV1::new("closeout.durable.v1".into(),vec![2]).unwrap()).unwrap().durable_bytes().unwrap();
+        println!("ORIGINAL_DURABLE_CLOSEOUT close={close} price={price} {expected:?}");
+        let market=Arc::new((*o.market).clone());drop(o);
+        let mut restored=FullSession::new(market,vec![1.],vec![10.],vec![0.01],200.,0.1,0.,true).unwrap();
+        let profile=ChronologicalOHLCV1::new(vec![0,10,20,30],ModeledPathV1::OLHC);
+        restored.set_chronological_ohlc(if close {profile.with_close_ingress()} else {profile},vec![0.]).unwrap();
+        restored.set_chronological_order_views(true).unwrap();restored.set_chronological_order_journal(true).unwrap();
+        restored.set_forced_closeout_v1(0.01).unwrap();restored.set_executed_outcome_capture(100).unwrap();
+        restored.restore_durable_session(&bytes,"closeout.durable.v1").unwrap();
+        assert_eq!(restored.executed_outcome_snapshot().unwrap().unwrap(),expected);
+        assert_eq!(restored.forced_closeout_witness_v1(),witness.as_ref());assert_eq!(expected.fill_count,2);
+        let n=expected.rows.len();assert_eq!(n,if price==40. {3} else {2});
+        let tail=step(&mut restored,3,&[],OUTPUT_ALL);assert_eq!(tail.fill_count,0);
+        near(restored.equity,if price==40. {0.} else {23.});
+        let after=restored.executed_outcome_snapshot().unwrap().unwrap();assert_eq!(after.rows.len(),n);
+        near(after.total_account_adjustment,if price==40. {418.} else {0.});
+    }}
+}
+
+#[test]
 fn command_ingress_witness_distinguishes_actual_v4_and_v5_preemption() {
     for (close,gap,funding,completed) in [(false,true,false,false),(false,false,false,true),
         (true,false,false,false),(true,false,true,false)] {

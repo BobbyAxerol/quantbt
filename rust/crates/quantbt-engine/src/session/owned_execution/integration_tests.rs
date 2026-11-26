@@ -95,6 +95,29 @@ fn partial_tp_keeps_stop_and_closes_only_accepted_capacity() {
 }
 
 #[test]
+fn durable_partial_tp_restores_remaining_stop_and_owner_cycle_without_extra_fill() {
+    for path in [ModeledPathV1::OHLC,ModeledPathV1::OLHC] {
+        let bars=[[100.;4],[100.;4],[100.,104.,100.,100.],[100.,100.,94.,100.]];
+        let capacity=Some(vec![0.,2.,1.,1.]);
+        let mut s=engine(&bars,path,1.,capacity.clone(),0.001);
+        let rows=bracket(&mut s,1,2.,None);run(&mut s,0,&[]);run(&mut s,1,&rows);run(&mut s,2,&[]);
+        let expected=s.executed_outcome_snapshot().unwrap();
+        let book=s.owned_execution_view_v1().unwrap();let fills=book.book.fills.clone();let marks=book.book.marks.clone();
+        assert!(book.cycles[0].closing);assert_eq!(s.positions,vec![1.]);
+        let bytes=s.checkpoint_session(CallerStateV1::new("partial.tp.durable.v1".into(),vec![2]).unwrap()).unwrap().durable_bytes().unwrap();drop(s);
+        let mut restored=engine(&bars,path,1.,capacity,0.001);
+        restored.restore_durable_session(&bytes,"partial.tp.durable.v1").unwrap();
+        let book=restored.owned_execution_view_v1().unwrap();assert!(book.cycles[0].closing);
+        assert_eq!(book.book.fills,fills);assert_eq!(book.book.marks,marks);
+        assert_eq!(restored.executed_outcome_snapshot().unwrap(),expected);
+        let exit=run(&mut restored,3,&[]);assert_eq!(exit.fill_count,1);near(exit.equity,997.602);
+        assert_eq!(restored.positions,vec![0.]);assert_eq!(restored.orders_len(),0);
+        let state=restored.owned_execution_view_v1().unwrap();assert_eq!(state.book.fill_count,3);
+        assert_eq!(state.book.fills[2].price,95.);assert_eq!(state.capacity_totals(),&[4.]);reconciled(&restored,-2.398);
+    }
+}
+
+#[test]
 fn owner_only_reduce_cannot_borrow_another_strategy() {
     let mut s=engine(&[[100.;4];4],ModeledPathV1::OHLC,1.,None,0.001);
     s.register_owned_commands_v1(3,vec![meta(1,1,OwnedOrderRoleV1::Plain),meta(2,2,OwnedOrderRoleV1::Plain),meta(3,1,OwnedOrderRoleV1::Plain)]).unwrap();

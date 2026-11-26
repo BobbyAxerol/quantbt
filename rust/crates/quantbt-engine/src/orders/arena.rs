@@ -2,6 +2,7 @@ use quantbt_domain::errors::DomainError;
 use quantbt_domain::ids::OrderHandle;
 
 #[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize)]
 struct Slot<T> {
     generation: u32,
     value: Option<T>,
@@ -11,6 +12,7 @@ struct Slot<T> {
 /// `remove`; no hot compaction is needed and stale handles cannot alias a slot
 /// reused by a later order.
 #[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct OrderArena<T> {
     slots: Vec<Slot<T>>,
     free_slots: Vec<u32>,
@@ -36,6 +38,19 @@ pub struct ArenaStats {
 }
 
 impl<T> OrderArena<T> {
+    pub(crate) fn validate_checkpoint_layout(&self)->Result<(),&'static str> {
+        let live=self.slots.iter().filter(|s|s.value.is_some()).count();
+        let free=self.free_slots.iter().copied().collect::<std::collections::HashSet<_>>();
+        if live!=self.live || live>self.max_live || self.max_live>1_000_000
+            || self.total_created>self.max_total_created || self.max_total_created>10_000_000
+            || self.total_created<live as u64 || self.high_water_live<live || self.high_water_live>self.max_live
+            || free.len()!=self.free_slots.len() || free.iter().any(|i|self.slots.get(*i as usize)
+                .is_none_or(|s|s.value.is_some() || s.generation==u32::MAX))
+            || self.slots.iter().enumerate().any(|(i,s)|s.value.is_none() && s.generation!=u32::MAX && !free.contains(&(i as u32)))
+            || self.retired_slots!=self.slots.iter().filter(|s|s.value.is_none() && s.generation==u32::MAX).count()
+        {return Err("invalid committed order arena layout");} Ok(())
+    }
+
     #[must_use]
     pub fn new(max_live: usize, max_total_created: u64) -> Self {
         Self {

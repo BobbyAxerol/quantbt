@@ -4,6 +4,7 @@ use super::*;
 type DispatchKey = (ClockInstantV1, u8, SourceIdV1, u64, EventIdV1);
 
 #[derive(Clone, Debug, Default, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub(super) struct ReadyIndex {
     pub(super) ready: BTreeSet<DispatchKey>,
     waiting: BTreeMap<EventIdV1, usize>,

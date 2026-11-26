@@ -9,6 +9,7 @@ use quantbt_domain::ids::OrderHandle;
 /// makes terminal cleanup proportional to aliases owned by that order instead
 /// of every live alias in the session. Both directions are mutated only here.
 #[derive(Clone, Debug, Default)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ExternalOrderAliases {
     forward: HashMap<i64, OrderHandle>,
     reverse: HashMap<OrderHandle, Vec<i64>>,

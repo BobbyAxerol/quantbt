@@ -366,6 +366,19 @@ impl NativeFeedbackSessionCore {
             .map_err(|error| PyValueError::new_err(error.to_string()))
     }
 
+    fn durable_checkpoint_v1<'py>(&self,py:Python<'py>,caller_schema:String,caller_state:&[u8])->PyResult<Bound<'py,PyBytes>> {
+        let caller=CallerStateV1::new(caller_schema,caller_state.to_vec()).map_err(PyValueError::new_err)?;
+        let checkpoint=self.open_ref()?.checkpoint_session(caller).map_err(|e|PyValueError::new_err(e.to_string()))?;
+        let bytes=checkpoint.durable_bytes().map_err(|e|PyValueError::new_err(e.to_string()))?;
+        Ok(PyBytes::new(py,&bytes))
+    }
+
+    fn restore_durable_checkpoint_v1<'py>(&mut self,py:Python<'py>,checkpoint:&[u8],caller_schema:&str)->PyResult<Bound<'py,PyBytes>> {
+        let caller=self.open_mut()?.restore_durable_session(checkpoint,caller_schema)
+            .map_err(|e|PyValueError::new_err(e.to_string()))?;
+        self.buffers.clear();Ok(PyBytes::new(py,caller.bytes()))
+    }
+
     fn restore<'py>(
         &mut self,
         py: Python<'py>,

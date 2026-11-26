@@ -17,6 +17,7 @@ impl ParentFillBasisV1 {
 
 /// Bitwise equality makes committed snapshot identity independent of float Eq.
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub(super) struct BasisBitsV1 {
     quantity: u64,
     first_price: u64,

@@ -24,6 +24,7 @@ quantbt-execution = { path = "../crates/quantbt-execution" }
 quantbt-package = { path = "../crates/quantbt-package" }
 quantbt-portfolio = { path = "../crates/quantbt-portfolio" }
 quantbt-strategy-ir = { path = "../crates/quantbt-strategy-ir" }
+serde = { version = "=1.0.228", features = ["derive", "rc"] }
 
 [dev-dependencies]
 proptest = "1.6"

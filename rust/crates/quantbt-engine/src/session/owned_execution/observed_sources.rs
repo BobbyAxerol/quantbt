@@ -1,5 +1,6 @@
 //! Compact exact source coverage; ordinary dense tapes do not retain each row.
 #[derive(Clone,Debug,Default,PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub(super) struct ObservedSourcesV1 {ranges:Vec<(i64,i64)>}
 impl ObservedSourcesV1 {
     pub fn contains(&self,value:i64)->bool {

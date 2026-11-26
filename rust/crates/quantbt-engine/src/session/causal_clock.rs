@@ -22,13 +22,16 @@ pub const CAUSAL_CLOCK_VERSION_V1: u16 = 1;
 
 /// Assigned from semantic identity, never an alias, worker, or admission index.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct EventIdV1(pub u64);
 
 /// One ordered stream. Different transports/loci need distinct stable IDs.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct SourceIdV1(pub u64);
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum ActorV1 {
     Exchange,
     Native,
@@ -46,6 +49,7 @@ impl ActorV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ClockInstantV1 {
     pub ts: TimestampNs,
     pub microstep: u32,
@@ -56,6 +60,7 @@ pub struct ClockInstantV1 {
 /// local exchange/native publication frontier; `received` is the client frontier.
 /// Private observations still require owner-side audience/locus authorization.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct EventTimesV1 {
     pub economic: TimestampNs,
     pub available: TimestampNs,
@@ -73,6 +78,7 @@ impl EventTimesV1 {
 
 #[repr(u16)]
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum ClockPhaseV1 {
     Observation = 1,
     Scheduled = 2,
@@ -126,6 +132,7 @@ impl TryFrom<u16> for ClockPhaseV1 {
 
 #[repr(u16)]
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum PhasePolicyIdV1 {
     /// Explicit modeled policy, not a universal claim about venue chronology.
     /// Source/cause constraints override this list within a logical instant.
@@ -161,6 +168,7 @@ impl PhasePolicyIdV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ClockConfigV1 {
     pub phase_policy: PhasePolicyIdV1,
     /// Includes dispatched metadata, to bound loops even when time advances.
@@ -172,6 +180,7 @@ pub struct ClockConfigV1 {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ClockEventV1 {
     pub id: EventIdV1,
     pub source: SourceIdV1,
@@ -188,6 +197,7 @@ pub struct ClockEventV1 {
 /// Append-only observation metadata. Filtering never replaces an original with
 /// its later correction, nor removes an already-announced future-effective row.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ObservationV1 {
     pub id: EventIdV1,
     pub times: EventTimesV1,
@@ -250,6 +260,7 @@ impl std::fmt::Display for ClockErrorV1 {
 impl std::error::Error for ClockErrorV1 {}
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 struct EntryV1 {
     event: ClockEventV1,
     predecessors: Vec<EventIdV1>,
@@ -261,6 +272,7 @@ struct EntryV1 {
 /// No locks, callbacks, ledger, RNG, or worker lifecycle. Clones share no mutable
 /// state. The existing session owns this optional primitive and its lifetime.
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct CausalClock {
     config: ClockConfigV1,
     entries: BTreeMap<EventIdV1, EntryV1>,
@@ -273,6 +285,18 @@ pub struct CausalClock {
 }
 
 impl CausalClock {
+    pub(in crate::session) fn validate_checkpoint(&self)->Result<(),String> {
+        if self.entries.len()>self.config.max_events || self.config.max_events==0
+            || self.config.max_causes_per_event==0 || self.config.max_events_per_timestamp==0
+            || self.entries.iter().any(|(id,e)|*id!=e.event.id || e.event.causes.len()>self.config.max_causes_per_event)
+            || self.dispatched_count!=self.entries.values().filter(|e|e.dispatched).count()
+        {return Err("invalid committed causal clock".to_owned());}
+        let mut copy=self.clone();copy.validate_graph().map_err(|e|e.to_string())?;
+        if copy.entries!=self.entries || ReadyIndex::from_entries(&copy.entries)!=self.index {
+            return Err("committed causal clock index/history mismatch".to_owned());
+        } Ok(())
+    }
+
     pub fn new(config: ClockConfigV1) -> Result<Self, ClockErrorV1> {
         if config.max_events == 0
             || config.max_causes_per_event == 0

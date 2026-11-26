@@ -10,15 +10,18 @@ pub const CHRONOLOGICAL_CONTRACT_CODE_V1: i64 =
     quantbt_domain::generated_chronology_contracts::CONTRACT_CODE;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum ModeledPathV1 {
     OHLC,
     OLHC,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum CommandIngressV1 { Open, CloseAfterFunding }
 
 #[derive(Clone, Eq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ChronologicalOHLCV1 {
     opening_ns: Arc<[i64]>,
     view_start: usize,
@@ -278,6 +281,7 @@ impl ChronologicalPreparationV1 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum ChronologyPhaseV1 {
     Open,
     Path,
@@ -285,6 +289,7 @@ pub enum ChronologyPhaseV1 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ChronologyPointV1 {
     pub phase: ChronologyPhaseV1,
     pub segment: i8,
@@ -294,6 +299,7 @@ pub struct ChronologyPointV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ChronologicalLiquidationV1 {
     pub event_offset: i64,
     pub fill_offset: i64,
@@ -306,6 +312,7 @@ pub struct ChronologicalLiquidationV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum ChronologyRecordV1 {
     PhaseSpan {
         point: ChronologyPointV1,
@@ -332,6 +339,7 @@ pub enum ChronologyRecordV1 {
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ChronologicalCommandDispositionV1 {
     pub local_row: i64,
     pub source_command_index: i64,
@@ -346,6 +354,7 @@ pub struct ChronologicalCommandDispositionV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ChronologicalOrderTransitionV1 {
     pub event_offset: i64,
     pub fill_offset: i64,
@@ -372,6 +381,7 @@ pub struct ChronologicalOrderTransitionV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub(super) struct ChronologyIdentityV1 {
     profile: Arc<ChronologicalOHLCV1>,
     minimum_notionals: Arc<[f64]>,
@@ -381,6 +391,7 @@ pub(super) struct ChronologyIdentityV1 {
 }
 
 #[derive(Clone)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub(super) struct ChronologyStateV1 {
     identity: ChronologyIdentityV1,
     initial_prices: Arc<[f64]>,
@@ -398,6 +409,16 @@ pub(super) struct ChronologyStateV1 {
 }
 
 impl ChronologyStateV1 {
+    pub(super) fn validate_checkpoint_shape(&self,symbols:usize,bars:usize)->Result<(),String> {
+        if self.identity.profile.view_start>self.identity.profile.view_end
+            || self.identity.profile.view_end>self.identity.profile.opening_ns.len()
+            || self.prices.len()!=symbols || self.initial_prices.len()!=symbols
+            || self.identity.minimum_notionals.len()!=symbols || self.identity.profile.opening_ns().len()!=bars
+            || self.opening_observation_bar>=bars || self.prices.iter().any(|v|!v.is_finite() || *v<=0.0)
+            || !self.point.fraction.is_finite() || !(0.0..=1.0).contains(&self.point.fraction)
+        {return Err("invalid committed chronology shape".to_owned());} Ok(())
+    }
+
     pub(super) fn reset(&mut self) {
         self.opening_observation_bar = 0;
         self.prices.copy_from_slice(&self.initial_prices);

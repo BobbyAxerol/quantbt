@@ -1,5 +1,25 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Durable committed history / current:** [report](COMMITTED_HISTORY_RESTORE_REPORT.md)
+and [result](committed_history_restore_result.json) qualify707corec2b6a780/
+sdist52938650/native06f3d87819 in the named FullSession/driver scope, requiring
+`committed-history-restore-13/exit-custody.json` before exit. The confirmed
+restored-history loss/panic and capture/lot compatibility gaps are fixed.
+953engine+166execution+12session safety PASS;2071pure nodes/source and per target
+are exact unchanged-Python reuse, not fresh runs.13two-process controls/29fills,
+28instances including two stopped zero-fill originals; all failures retained.
+593original paths cold per target, no successful financial replay. New native
+byte methods preserve paid costs, actual owner/conditional order state and
+output caches. Ordinary matching/funding/cost bodies are unchanged. General
+financial CarrySession/product/correction/action/FX/hedge restoration and wider
+native execution remain required next implementation; whole completion false.
+Keep declared OHLC/OLHC, frozen legacy and separate portfolio/Nautilus models.
+Only reviewed13scratch/superseded12sites retire; preserve06dependency/archive.
+NoCI/release/push/default promotion or unrelated arb/book/FFI work.
+
+Earlier snapshots below are historical; this head supersedes only the matching
+current FullSession/artifact/custody scope, never the remaining requirements.
+
 **Native actual closeout / current:** [report](RUST_FORCED_CLOSEOUT_REPORT.md)
 and [result](rust_forced_closeout_result.json) qualify707corec2b6a780/
 sdist52938650/native05b9ae55f9a. Source and both current installed targets pass
