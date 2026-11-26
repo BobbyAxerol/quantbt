@@ -275,6 +275,18 @@ impl EventOutcomeJournalV1 {
 }
 
 impl FullSession {
+    pub(super) fn observe_executed_closeout_adjustment_v1(&mut self, bar: usize, amount: f64) {
+        if let Some(journal) = &mut self.executed_outcomes {
+            journal.state.adjustment += amount;
+            journal.append(EventOutcomeFactV1 {
+                sequence: journal.state.events, bar, kind: 3, symbol: -1, fill_index: -1,
+                position_before: 0.0, position_after: 0.0, signed_quantity: 0.0,
+                price: 0.0, realized_delta: 0.0, fee: 0.0, funding_cost: 0.0,
+                account_adjustment: amount,
+            });
+        }
+    }
+
     pub fn set_executed_outcome_capture(&mut self, limit: usize) -> Result<(), String> {
         self.runtime
             .ensure_ready()

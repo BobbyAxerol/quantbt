@@ -89,13 +89,15 @@ class ChronologyStepSnapshotV1:
     semantic_event_begin: int
     semantic_event_end: int
     semantic_extra_count: int
+    closeout: object = None
 
     def base_values(self):
         return dict(self.base)
 
 
 def decode_chronological_step_v1(payload, *, bar_index, path, opening_ns, closing_ns,
-                                n_symbols, semantic_event_begin=None, require_details=False,profile=None,owned_policy=False):
+                                n_symbols, semantic_event_begin=None, require_details=False,profile=None,owned_policy=False,
+                                liquidation_policy=None,multipliers=None):
     """Validate one native snapshot against the caller's admitted exact clocks."""
     _integer(bar_index); _integer(n_symbols, 1)
     contract,_,bundle=wire_binding(profile)
@@ -104,8 +106,16 @@ def decode_chronological_step_v1(payload, *, bar_index, path, opening_ns, closin
     _need(opening_ns < closing_ns and path in {"OHLC", "OLHC"}, "declared clock/path")
     _need(isinstance(payload, Mapping) and set(payload) == {"base", "chronology"}, "exact envelope fields")
     wire = payload["chronology"]
-    _need(isinstance(wire, Mapping) and set(wire) == STEP_FIELDS, "exact snapshot fields")
-    _need(wire["schema"] == SCHEMA and wire["contract_id"] == contract,
+    from ..core.native_closeout_facts import STEP_SCHEMA,closeout_witness
+    actual_closeout=liquidation_policy is not None
+    if actual_closeout:
+        from ..core.liquidation_closeout import LiquidationCloseoutV1
+        _need(type(liquidation_policy) is LiquidationCloseoutV1,'exact native closeout policy required')
+        liquidation_policy.__post_init__()
+        _need(multipliers is not None and len(multipliers)==n_symbols,'explicit actual-closeout multipliers required')
+    expected_fields=STEP_FIELDS|{'closeout_fee_rate','closeout'} if actual_closeout else STEP_FIELDS
+    _need(isinstance(wire, Mapping) and set(wire) == expected_fields, "exact snapshot fields")
+    _need(wire["schema"] == (STEP_SCHEMA if actual_closeout else SCHEMA) and wire["contract_id"] == contract,
           "snapshot schema/contract")
     _need(wire["bundle_fingerprint"] == bundle, "snapshot bundle")
     _need(_integer(wire["bar_index"]) == bar_index and wire["path"] == path, "exact bar/path")
@@ -219,12 +229,27 @@ def decode_chronological_step_v1(payload, *, bar_index, path, opening_ns, closin
     _need(len(liquidations) == int(current_liquidation), "current liquidation witness identity")
     if current_liquidation:
         _need(liquidations[0][10] == base["liquidation_reason"], "liquidation reason identity")
+    closeout=None
+    if actual_closeout:
+        _need(_float(wire['closeout_fee_rate'],minimum=0.)==liquidation_policy.additional_fee_rate,'exact native closeout fee policy')
+        closeout=closeout_witness(wire['closeout'],symbols=n_symbols,fee_rate=liquidation_policy.additional_fee_rate,
+            bar=bar_index,liquidated=base['liquidated'],liquidation_bar=base['liquidation_bar'],equity=base['equity'],multipliers=multipliers)
+        if current_liquidation:
+            _need(fills is not None and events is not None,'actual native closeout requires complete system fills')
+            system={r[0]:r for r in closeout['orders']}
+            observed=[r for r in fills if r[0] in system]
+            _need(len(observed)==len(system),'complete once-only forced fills required')
+            for fill in observed:
+                row=system[fill[0]]
+                _need((fill[1],fill[2],fill[3],fill[4],fill[5],fill[6],fill[8])==
+                      (row[2],row[3],row[4],row[5],row[6]+row[7],13,0),'actual system fill identity/price/fees required')
     if base["liquidated"]:
-        _need(base["equity"] == base["initial_margin"] == base["maintenance_margin"] == 0.0
+        _need(base["equity"] == (closeout['residual_equity'] if closeout is not None else 0.)
+              and base["initial_margin"] == base["maintenance_margin"] == 0.0
               and (base["positions"] is None or all(value == 0.0 for value in base["positions"])),
               "declared zero-equity liquidation projection")
     _need(_integer(wire["semantic_extra_count"]) == len(extras), "exact extra count")
     semantic_count = _integer(wire["semantic_event_count"])
     _need(semantic_count == base["event_count"] + len(extras) and end - beginning == semantic_count, "semantic counters/cursor")
     return ChronologyStepSnapshotV1(tuple((name, base[name]) for name in BASE_FIELDS), bar_index,
-        path, tuple(normalized), fills, events, beginning, end, len(extras))
+        path, tuple(normalized), fills, events, beginning, end, len(extras),closeout)

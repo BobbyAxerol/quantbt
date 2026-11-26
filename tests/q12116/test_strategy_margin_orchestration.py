@@ -32,7 +32,7 @@ def test_whole_request_refuses_invalid_partitions_before_account(kind):
     endpoint, plan, frame, commands = inputs()
     cfg = endpoint.config
     if kind == 'capital': cfg = replace(cfg, account=AccountConfig(999.))
-    if kind == 'backend': cfg = replace(cfg, native_backend='rust')
+    if kind == 'backend': cfg = replace(cfg, native_backend='auto')
     if kind == 'retention': cfg = replace(cfg, report_level='standard')
     if kind == 'unknown-strategy': commands = (replace(commands[0], strategy_id='foreign'),)
     if kind == 'relationship': commands = (replace(commands[0], parent_order_id='missing'),)

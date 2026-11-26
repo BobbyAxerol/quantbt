@@ -2,6 +2,9 @@
 
 use super::*;
 use crate::chronology::{first_passage_fraction, mark_boundary, risk_crossing_fraction};
+mod forced_closeout;
+pub use forced_closeout::{FORCED_CLOSEOUT_SCHEMA_V1, SYSTEM_ORDER_ID_BASE_V1,
+    ForcedCloseoutOrderV1, ForcedCloseoutWitnessV1};
 
 pub const CHRONOLOGICAL_CONTRACT_CODE_V1: i64 =
     quantbt_domain::generated_chronology_contracts::CONTRACT_CODE;
@@ -374,6 +377,7 @@ pub(super) struct ChronologyIdentityV1 {
     minimum_notionals: Arc<[f64]>,
     capture_commands: bool,
     retain_order_journal: bool,
+    forced_closeout_fee: Option<f64>,
 }
 
 #[derive(Clone)]
@@ -388,6 +392,9 @@ pub(super) struct ChronologyStateV1 {
     liquidation: Option<ChronologicalLiquidationV1>,
     command_dispositions: Vec<ChronologicalCommandDispositionV1>,
     order_journal: Vec<ChronologicalOrderTransitionV1>,
+    forced_closeout: Option<ForcedCloseoutWitnessV1>,
+    submitted_command_count: usize,
+    ingress_completed: bool,
 }
 
 impl ChronologyStateV1 {
@@ -399,6 +406,9 @@ impl ChronologyStateV1 {
         self.liquidation = None;
         self.command_dispositions.clear();
         self.order_journal.clear();
+        self.forced_closeout = None;
+        self.submitted_command_count = 0;
+        self.ingress_completed = false;
     }
 
     pub(super) fn identity(&self) -> ChronologyIdentityV1 {
@@ -419,6 +429,20 @@ pub(super) fn counts(sink: &DetailSink<'_>) -> (i64, i64) {
 }
 
 impl FullSession {
+    /// Committed input frontier, including batches preempted before admission.
+    /// This is observation only; it never completes or retries command work.
+    pub fn command_ingress_witness_v1(&self) -> Result<(usize,usize,bool),String> {
+        let runtime=self.runtime_status();
+        if !runtime.ready || runtime.failure.is_some() || runtime.uncertain_bar.is_some()
+            || runtime.tentative_bar.is_some() || self.bar_transaction.is_some()
+            || runtime.committed_bar!=self.last_bar {
+            return Err("command ingress witness requires a committed ready owner".to_owned());
+        }
+        let bar=self.last_bar.ok_or("command ingress has no committed bar")?;
+        let state=self.chronology.as_ref().ok_or("command ingress requires chronology")?;
+        Ok((bar,state.submitted_command_count,state.ingress_completed))
+    }
+
     pub(super) fn validate_chronological_contract(&self) -> Result<(), String> {
         match (&self.chronology, self.event_contract_code) {
             (None, CONTRACT_EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE | CONTRACT_EVENT_LIFECYCLE_V3_NEXT_OPEN) => Ok(()),
@@ -497,6 +521,7 @@ impl FullSession {
                 minimum_notionals: Arc::clone(&preparation.minimum_notionals),
                 capture_commands: false,
                 retain_order_journal: false,
+                forced_closeout_fee: None,
             },
             initial_prices: Arc::clone(&preparation.initial_prices),
             initial_point: point,
@@ -507,6 +532,9 @@ impl FullSession {
             liquidation: None,
             command_dispositions: Vec::new(),
             order_journal: Vec::new(),
+            forced_closeout: None,
+            submitted_command_count: 0,
+            ingress_completed: false,
         });
         self.event_contract_code = preparation.profile.contract_code();
         self.margin_cache.valid = false;
@@ -985,7 +1013,8 @@ impl FullSession {
             .records
             .push(ChronologyRecordV1::Liquidation(witness.clone()));
         state.liquidation = Some(witness);
-        self.liquidate(bar, reason)?;
+        let actual_closeout = self.forced_closeout_fee_v1().is_some();
+        if !actual_closeout { self.liquidate(bar, reason)?; }
         self.lifecycle_candidates.clear();
         self.lifecycle_indexes
             .append_live_priority_handles(&mut self.lifecycle_candidates);
@@ -1010,6 +1039,7 @@ impl FullSession {
                 );
             }
         }
+        if actual_closeout { self.execute_forced_closeout_v1(bar, reason, sink)?; }
         Ok(())
     }
 
@@ -1090,7 +1120,11 @@ impl FullSession {
         let liquidated = self.positions.iter().any(|quantity| *quantity != 0.0)
             && row.equity <= row.maintenance_margin;
         Ok(PreCommandAccountProjectionV1 {
-            equity: if liquidated { 0.0 } else { row.equity },
+            equity: if liquidated {
+                if self.forced_closeout_fee_v1().is_some() {
+                    self.project_closeout_equity_v1(row.equity, &prices)?
+                } else { 0.0 }
+            } else { row.equity },
             funding: 0.0,
             initial_margin: if liquidated { 0.0 } else { row.initial_margin },
             maintenance_margin: if liquidated {
@@ -1252,7 +1286,9 @@ impl FullSession {
         let start=counts(sink);
         let (rejected,canceled)=self.process_commands(bar,codes,values,expiry,command_count,sink,cancel_scopes)?;
         totals.2+=rejected;totals.3+=canceled;
-        self.chronological_span(sink,start);Ok(())
+        self.chronological_span(sink,start);
+        self.chronology.as_mut().unwrap().ingress_completed=true;
+        Ok(())
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -1284,6 +1320,13 @@ impl FullSession {
             );
         }
         self.owned_begin_bar(bar)?;
+        if self.forced_closeout_fee_v1().is_some() {
+            for row in codes.chunks_exact(CODE_WIDTH) {
+                if row[6..11].iter().any(|id| *id >= SYSTEM_ORDER_ID_BASE_V1) {
+                    return Err("caller identities overlap reserved native system-order namespace".to_owned());
+                }
+            }
+        }
         for index in 0..expiry.len() {
             self.validate_chronological_expiry(expiry.at(index).exact_ns())?;
         }
@@ -1293,6 +1336,8 @@ impl FullSession {
         state.records.clear();
         state.command_dispositions.clear();
         state.order_journal.clear();
+        state.submitted_command_count=command_count;
+        state.ingress_completed=false;
         state.point = ChronologyPointV1 {
             phase: ChronologyPhaseV1::Open,
             segment: -1,
@@ -1416,6 +1461,12 @@ impl FullSession {
         }
         // Drop the sink before materializing its requested projection.
         drop(sink);
+        if let Some(closeout) = self.forced_closeout_witness_v1().filter(|w| w.bar == bar) {
+            for order in &closeout.orders {
+                totals.0 += order.ordinary_fee + order.additional_fee;
+                totals.1 += order.quantity * order.price * self.contract_sizes[order.symbol];
+            }
+        }
         if output_mask & OUTPUT_ACTIVE_ORDERS != 0 {
             for handle in self.lifecycle_indexes.live_priority_iter() {
                 if let Some(order) = self.orders.get(handle) {

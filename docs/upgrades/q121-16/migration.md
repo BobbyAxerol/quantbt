@@ -1,5 +1,31 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**Native actual closeout / current:** [report](RUST_FORCED_CLOSEOUT_REPORT.md)
+and [result](rust_forced_closeout_result.json) qualify707corec2b6a780/
+sdist52938650/native05b9ae55f9a. Source and both current installed targets pass
+2071pure;941engine+166execution Rust tests pass. Fifty endpoint invocations
+yield49complete returns/75accepted physical owners/146fills; one incomplete
+original stays failed. Four independent actual Nautilus money accounts add10
+fills. All409inherited paths and current complete/prefix packets read cold
+per target, zero successful replay. V5funding input preemption is fixed with
+committed native bar/count/completion authority. Explicit Python/Rust V4/V5
+full-quantity linear-perpetual closeout now uses the same owner for static,
+callback and conditional portfolio routes; isolated/cross comparisons remain
+static physical-account models. Require the named terminal two-read host
+custody/cleanup before exit. Earlier Python-only/native-pending statements are
+superseded only in this scope. General imported/product/corrected-cost outcomes,
+durable restore, arbitrary partial/async/FX/dual-sided hedge and whole requested
+completion remain required. Keep legacy reproduction and modeled OHLC/OLHC;
+noCI/release/arb/book/FFI/default promotion.
+
+Current native V5 and actual closeout require the committed ingress witness,
+in addition to the existing clock/owned/closeout descriptors. A matching0.4.4
+version string does not qualify an older wheel. Use the exact local artifacts
+and installed-origin manifest named above. Retired historical consumer sites
+require fresh installation from preserved distributions before execution.
+Frozen legacy results remain available for reproduction; selecting V4/V5 is a
+new declared simulation, not recovery of the unknown historical tick path.
+
 **Current working-trigger hardening:** [report](NAUTILUS_TRIGGER_AUTHORITY_REPORT.md)
 joins705core1f19c09c/sdist3c68df06/native04,2025pure and409originals cold per
 target. Existing opt-in owned stop profile uses the native working trigger;

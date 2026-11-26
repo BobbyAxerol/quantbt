@@ -25,6 +25,15 @@ pub(super) fn snapshot(
                 let binding=crate::owned_execution::binding(owner,py)?;
                 bound.update(binding.as_mapping())?;
             }
+            if let Some(rate) = owner.inner.forced_closeout_fee_v1() {
+                let bound=payload.bind(py).get_item("header")?.unwrap().cast_into::<PyDict>()?;
+                bound.set_item("schema",crate::forced_closeout::OUTCOME_SCHEMA)?;
+                bound.set_item("closeout_fee_rate",rate)?;
+                if let Some(w)=owner.inner.forced_closeout_witness_v1() {
+                    crate::forced_closeout::validate(w,owner.inner.market.n_symbols)?;
+                    bound.set_item("closeout",crate::forced_closeout::encode(py,w)?)?;
+                } else {bound.set_item("closeout",py.None())?;}
+            }
             Ok(payload)
         })
         .transpose()
@@ -66,6 +75,8 @@ pub(super) fn binding(owner: &FullReactiveSessionCore) -> Result<(String, String
     .hex();
     let scope=session.owned_execution_view_v1().map_or_else(||template.fingerprint_hex(),
         |state|quantbt_execution::chronological::owned_outcome_scope_v2(&template,state));
+    let scope=session.forced_closeout_fee_v1().map_or(scope.clone(), |rate|
+        quantbt_execution::chronological::forced_closeout_outcome_scope_v1(&scope,rate));
     Ok((scope, calendar))
 }
 

@@ -46,10 +46,26 @@ def require_closeout_support(policy, *, chronology, native_backend):
     from .close_ingress import CloseIngressOHLCV1
     if type(chronology) not in (ChronologicalOHLCV1, CloseIngressOHLCV1):
         raise NotImplementedError('executed liquidation requires explicit V4/V5 chronology')
-    if native_backend != 'python':
-        error = NotImplementedError('executed liquidation requires explicit Python; native capability not qualified')
+    if native_backend not in ('python','rust'):
+        error = NotImplementedError('executed liquidation requires explicit Python or descriptor-qualified Rust')
         error.quantbt_preflight_refusal_v1 = dict(native_owner_started=False,
                                                 contract='liquidation_closeout_v1')
         raise error
     if chronology.fill_capacity is not None:
         raise NotImplementedError('executed partial-liquidity liquidation needs its own continuing obligation authority')
+
+
+def require_endpoint_closeout_support(policy, *, mode, backend, native_backend,
+                                      chronology, portfolio_execution=None):
+    """Select existing owners; ordinary close-target allocation stays separate."""
+    if policy is None:return
+    if backend!='native_event':
+        raise NotImplementedError('executed liquidation requires the shared chronological native_event owner')
+    if mode=='portfolio':
+        from .portfolio_conditional import PortfolioConditionalV1
+        if type(portfolio_execution) is not PortfolioConditionalV1:
+            raise NotImplementedError('portfolio closeout requires explicit PortfolioConditionalV1 execution')
+        chronology=portfolio_execution.chronology
+    elif mode not in ('orders','native_event_strategy'):
+        raise NotImplementedError('executed liquidation requires chronological orders, strategy or conditional portfolio')
+    require_closeout_support(policy,chronology=chronology,native_backend=native_backend)

@@ -2238,12 +2238,19 @@ class RustReactiveSessionAdapter:
         capture_executed_outcomes: bool = False,
         executed_outcome_currency: Optional[str] = None,
         native_order_ambiguity_capture_limit: int | None = None,
+        liquidation_execution=None,
     ) -> None:
+        from ..core.liquidation_closeout import require_closeout_support
+        require_closeout_support(liquidation_execution,chronology=chronology,native_backend='rust')
+        self.liquidation_execution=liquidation_execution
         self.window = ReactiveWindowV1.resolve(len(idx), start_bar=start_bar, end_bar=end_bar)
         from ..core.order_ambiguity import validate_native_order_ambiguity_limit
         self.native_order_ambiguity_capture_limit = validate_native_order_ambiguity_limit(native_order_ambiguity_capture_limit)
         self._ambiguity_last_committed_output = None
         self._module = _require_r1_extension()
+        if liquidation_execution is not None:
+            from .native_forced_closeout import require_support
+            require_support(self._module)
         extension_status = probe_native_event_rust_extension(module=self._module)
         from .native_order_ambiguity_capture import require_native_capture
         require_native_capture(self._module, extension_status.capabilities,
@@ -2265,7 +2272,10 @@ class RustReactiveSessionAdapter:
         self._owned_projection=None
         self._native_owned_configured=False
         self._owned_capable=extension_status.capabilities.get('native_event_owned_execution_v1') is True
+        if liquidation_execution is not None and not self._owned_capable:
+            raise NativeEventRustBackendError('actual closeout requires native owned clock/lot authority')
         self.chronology = chronology
+        self._command_ingress_capable=False
         if chronology is not None:
             from .native_event_chronology_wire import validate_chronology_descriptor
 
@@ -2276,6 +2286,9 @@ class RustReactiveSessionAdapter:
                 raise NativeEventRustBackendError("chronological V4 requires typed step, order views and journal capabilities")
             from ..core.close_ingress import CloseIngressOHLCV1
             close=isinstance(chronology,CloseIngressOHLCV1)
+            from .native_event_chronology_orders import require_command_ingress_support
+            self._command_ingress_capable=require_command_ingress_support(self._module,
+                required=close or liquidation_execution is not None)
             validate_chronology_descriptor((self._module.event_close_ingress_descriptor_v1() if close
                 else self._module.event_chronology_descriptor_v1()),profile=chronology)
             chronology.validate_market(idx, market_arrays, opens_arr)
@@ -2468,6 +2481,9 @@ class RustReactiveSessionAdapter:
                         bool(self.retain_terminal_orders),DEFAULT_LIMIT,OWNED_EXECUTION_FINGERPRINT)
                     self._batch_chronology_capable=False
                     self._native_owned_configured=True
+                if liquidation_execution is not None:
+                    self._core.set_forced_closeout_v1(liquidation_execution.additional_fee_rate)
+                    self._batch_chronology_capable=False
                 self._core.set_chronological_order_views(True)
                 self._core.set_chronological_order_journal(True)
                 if capture_executed_outcomes:

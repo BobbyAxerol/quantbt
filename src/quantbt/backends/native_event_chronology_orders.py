@@ -13,6 +13,37 @@ ORDER_VIEWS_FIELDS = frozenset(("schema", "bundle_fingerprint", "bar_index",
                                "active_orders", "command_dispositions"))
 
 
+def require_command_ingress_support(native,*,required):
+    descriptor=getattr(native,'event_command_ingress_descriptor_v1',None)
+    if descriptor is None and not required:return False
+    expected=dict(schema='quantbt.native_event.command_ingress_descriptor.v1',
+        witness_schema='quantbt.native_event.command_ingress.v1',authority='FullSession',legacy_wires_unchanged=True)
+    value=descriptor() if callable(descriptor) else None
+    core=getattr(native,'FullReactiveSessionCore',None)
+    if (type(value) is not dict or set(value)!=set(expected)
+            or any(type(value[k]) is not type(v) or value[k]!=v for k,v in expected.items())
+            or not callable(getattr(core,'command_ingress_witness_v1',None))):
+        error=NotImplementedError('native close ingress requires its committed input witness; rebuild/install current native wheel')
+        error.quantbt_preflight_refusal_v1=dict(native_owner_started=False,contract='command_ingress_v1')
+        raise error
+    return True
+
+
+def decode_command_ingress_v1(payload,*,step,profile,command_count):
+    """Bind native completion to this exact committed step and submitted input."""
+    from .native_event_chronology_wire import wire_binding
+    fields={'schema','bar_index','contract_id','bundle_fingerprint','submitted_command_count','ingress_completed'}
+    contract,_,bundle=wire_binding(profile);base=step.base_values()
+    _need(type(payload) is dict and set(payload)==fields,'exact committed ingress witness fields')
+    _need(payload['schema']=='quantbt.native_event.command_ingress.v1' and payload['contract_id']==contract
+          and payload['bundle_fingerprint']==bundle,'exact committed ingress witness binding')
+    _need(_integer(payload['bar_index'])==step.bar_index
+          and _integer(payload['submitted_command_count'])==command_count,'committed ingress bar/input count')
+    complete=payload['ingress_completed'];_need(type(complete) is bool,'exact native input completion flag')
+    _need(complete or command_count==0 or base['liquidated'],'unprocessed nonempty input requires actual liquidation')
+    return complete
+
+
 def validate_native_scopes(commands, *, native=None, native_loader=None):
     """Reject filters absent from the native primitive ABI, never drop them."""
     for command in commands:
@@ -40,11 +71,13 @@ class ChronologyOrderViewsV1:
 def decode_chronological_order_views_v1(payload, *, bar_index, n_symbols,
                                        legacy_event_count, retain_active=True,
                                        capture_commands=True, command_count=None,
-                                       unprocessed_due_liquidation=False,profile=None,owned_policy=False):
+                                       unprocessed_due_liquidation=False,profile=None,owned_policy=False,
+                                       ingress_completed=None):
     """Check a cold getter against the admitted step without guessing outcomes.
 
     ``unprocessed_due_liquidation`` must come from the verified native step's
-    opening/prior liquidation witness, not an exception or missing capture.
+    committed ingress witness (legacy fallback: opening/prior liquidation),
+    not an exception or missing capture.
     """
     _integer(bar_index); _integer(n_symbols, 1); _integer(legacy_event_count)
     _need(type(retain_active) is bool and type(capture_commands) is bool
@@ -85,8 +118,13 @@ def decode_chronological_order_views_v1(payload, *, bar_index, n_symbols,
     if dispositions is not None:
         _need(isinstance(dispositions, tuple), "typed command-disposition tuple")
         if command_count is not None:
-            _need(len(dispositions) == command_count
-                  or (not dispositions and unprocessed_due_liquidation), "complete command dispositions")
+            if ingress_completed is not None:
+                _need(type(ingress_completed) is bool,'exact committed input completion')
+                _need(ingress_completed or not command_count or unprocessed_due_liquidation,'nonempty preempted input authority')
+                _need(len(dispositions)==(command_count if ingress_completed else 0),'complete native ingress dispositions')
+            else:
+                _need(len(dispositions) == command_count
+                      or (not dispositions and unprocessed_due_liquidation), "complete command dispositions")
         previous_end = 0
         for local_index, row in enumerate(dispositions):
             _need(isinstance(row, tuple) and len(row) == 10, "command-disposition row10")

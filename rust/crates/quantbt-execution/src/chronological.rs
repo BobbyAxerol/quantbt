@@ -35,6 +35,14 @@ pub fn owned_outcome_scope_v2(template:&NativeChronologicalTemplateV2,
     hex_fingerprint(hash.finish())
 }
 
+/// An additive financial policy cannot inherit a legacy outcome scope identity.
+pub fn forced_closeout_outcome_scope_v1(previous: &str, additional_fee_rate: f64) -> String {
+    let mut hash = FingerprintWriter::new();
+    hash.bytes(b"native-actual-forced-closeout-outcome-scope-v1");
+    hash.bytes(previous.as_bytes()); hash.f64(additional_fee_rate);
+    hex_fingerprint(hash.finish())
+}
+
 /// Output-independent preparation. It never contains a mutable account/order
 /// owner, and all windows retain immutable market and clock storage by `Arc`.
 #[derive(Clone)]

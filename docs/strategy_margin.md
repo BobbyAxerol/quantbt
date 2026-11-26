@@ -1,5 +1,17 @@
 # Compare isolated strategy accounts and pooled cross margin
 
+**Native actual closeout / current:** the [scoped report](upgrades/q121-16/RUST_FORCED_CLOSEOUT_REPORT.md)
+qualifies explicit Python/current Rust V4/V5 synchronous full-quantity linear
+perpetual closeout through static, callback and conditional-portfolio owners.
+Current707corec2b6a780/sdist52938650/native05b9ae55f9a:2071pure per source/
+installed target,941+166Rust,49complete endpoint returns/75accepted accounts,
+409inherited originals plus current packets cold. Exact ingress authority fixes
+V5funding liquidation before new input admission. Older native wheels refuse
+that missing descriptor before account creation. Named host custody is required.
+General outcome/restore/partial/async/FX/hedge remains required; Nautilus's
+separate owned-stop profile and conventional close-target allocation retain
+their declared models. No CI/release or changed default.
+
 **Current regression/readback:** [report](upgrades/q121-16/CROSS_ENDPOINT_READBACK_REPORT.md)
 qualifies unchanged705core/native04 composition with1533fresh pure per source/
 target and403original packet paths in the current union. Existing actual
@@ -31,7 +43,7 @@ sdist14d4771f/native9e29b7ef. Required host cleanup/terminal custody is named
 there; older source-only artifact-pending statements are superseded in scope.
 
 `QuantBTEndpoint.backtest` and `simulate` accept `strategy_margin_plan=` for
-explicit Python `native_event` orders on V4/V5 modeled candle chronology.
+explicit Python or descriptor-qualified Rust `native_event` orders on V4/V5 modeled candle chronology.
 `mode='both'` returns both models from one call. Each isolated strategy owns
 an actual account and capital; cross owns one pooled collateral account with
 NETTING inventory. The same immutable market/instrument preparation is shared.
@@ -98,9 +110,11 @@ each physical account, complete in-memory audit, at most64 strategies,
 1024 commands and2million account-symbol-bars. Both clocks and both modeled
 paths have named source controls. This does not reconstruct observed ticks,
 certify venue liquidation, charge implicit spot-loan principal, or provide
-arbitrary FX, hedge/margin packages, dynamic callbacks, durable restore,
-partial-liquidity liquidation or Nautilus/Rust support for this new policy.
-Unsupported backends/contracts refuse before accounts; select explicit Python.
+arbitrary FX, hedge/margin packages, durable restore, partial-liquidity
+liquidation or Nautilus margin support. The same closeout policy separately
+supports chronological callbacks and explicit conditional portfolio execution;
+`strategy_margin_plan` itself remains static. Unsupported combinations refuse
+before accounts; select explicit Python or the current descriptor-qualified Rust.
 Ordinary portfolio allocation/close-target keeps its existing execution model.
 
 Source evidence and retained failures: [margin-pair report](upgrades/q121-16/STRATEGY_MARGIN_PAIR_REPORT.md).

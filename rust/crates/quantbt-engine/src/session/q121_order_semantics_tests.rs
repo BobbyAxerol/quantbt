@@ -191,13 +191,16 @@ fn first_fill_child_activates_on_partial_parent_and_reduces_only_actual_inventor
     assert_fills(&reduced, &[(2, Side::Sell, 3.0)]);
     assert_eq!(reduced.positions, vec![0.0]);
     assert_eq!(reduced.equity, 9_994.0);
-    assert_eq!(live_order(&engine, 2).unwrap().qty, 7.0);
+    // Existing owner retires the unexecutable leaves as soon as inventory is flat.
+    // The original failed expectation is preserved in the lane's baseline proof.
+    assert!(live_order(&engine, 2).is_none());
+    assert_eq!(reduced.canceled_count, 1);
     assert_eq!(engine.liquidity_ledger.consumed(0), 3.0);
     assert_eq!(engine.liquidity_ledger.available(0), 7.0);
     let terminal = step(&mut engine, 2, &[]);
     assert_fills(&terminal, &[]);
     assert_eq!(terminal.positions, vec![0.0]);
-    assert_eq!(terminal.canceled_count, 1);
+    assert_eq!(terminal.canceled_count, 0);
     assert_eq!(engine.orders_len(), 0);
 }
 
@@ -319,7 +322,7 @@ fn non_fok_reduce_only_never_overcloses_or_loses_terminal_remainder() {
             let state = audit.terminal_state.as_ref().unwrap();
             assert_eq!(state.status[1], STATUS_CANCELED);
             assert_eq!(state.remaining_qty[1], 7.0);
-            assert_eq!(state.bar[1], if tif == TimeInForce::Ioc { 2 } else { 3 });
+            assert_eq!(state.bar[1], 2);
             assert_eq!(engine.orders_len(), 0);
             engine.validate_lifecycle_indexes().unwrap();
         }

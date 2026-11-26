@@ -374,11 +374,10 @@ class EndpointConfig:
         validate_native_order_ambiguity_limit(self.native_order_ambiguity_capture_limit)
         validate_bar_execution_configuration(self.mode,self.execution_contract,backend=self.backend,portfolio_mode=self.portfolio_mode)
         if self.account.liquidation_execution is not None:
-            if self.mode != 'orders' or self.backend != 'native_event':
-                raise NotImplementedError('executed liquidation is qualified through static chronological orders only')
-            from .core.liquidation_closeout import require_closeout_support
-            require_closeout_support(self.account.liquidation_execution,
-                chronology=self.execution_contract,native_backend=self.native_backend)
+            from .core.liquidation_closeout import require_endpoint_closeout_support
+            require_endpoint_closeout_support(self.account.liquidation_execution,mode=self.mode,
+                backend=self.backend,chronology=self.execution_contract,native_backend=self.native_backend,
+                portfolio_execution=self.portfolio_execution)
         from .core.nautilus_liquidity import is_native_candle_profile
         native_candle=is_native_candle_profile(self.execution_contract)
         if self.backend=='nautilus' and self.execution_contract is not None and not native_candle:
@@ -1631,7 +1630,7 @@ class QuantBTEndpoint:
         account owner, with declared modeled quantity and last-price risk.
         ``CloseIngressOHLCV1`` selects V5 close ingress after funding/standing
         orders; new commands cannot consume earlier candle extrema. It currently
-        requires explicit Python; native close transport is not qualified.
+        uses explicit Python or descriptor-qualified Rust on the same owner.
         Python is the default; Rust is explicit and capability checked. No
         observed book liquidity or exchange-native execution is inferred.
         """

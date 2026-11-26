@@ -15,6 +15,7 @@ use quantbt_engine::session::chronology::{
     ChronologyPhaseV1, ChronologyPointV1, ChronologyRecordV1, ModeledPathV1,
 };
 use std::collections::HashSet;
+use quantbt_engine::session::chronology::ForcedCloseoutWitnessV1;
 
 mod batch;
 #[cfg(test)]
@@ -856,6 +857,7 @@ pub(crate) fn snapshot(
             closing,
             owner.inner.market.n_symbols,
             profile.contract_id(),profile.bundle_fingerprint(),max_reject(owner),
+            owner.inner.forced_closeout_fee_v1(), owner.inner.forced_closeout_witness_v1(),
         )
     })();
     result.map_err(|error| output_error(owner, py, error))
@@ -1083,12 +1085,13 @@ fn validate(
     closing: i64,
     symbols: usize,
 ) -> PyResult<i64> {
-    validate_extended(base,buffers,records,identity,opening,closing,symbols,8)
+    validate_extended(base,buffers,records,identity,opening,closing,symbols,8,None)
 }
 
 #[allow(clippy::too_many_arguments)]
 fn validate_extended(base:&FullStepResultCore,buffers:&full::StepBuffers,records:&[ChronologyRecordV1],
-    identity:SnapshotIdentity,opening:i64,closing:i64,symbols:usize,max_reject:i64)->PyResult<i64> {
+    identity:SnapshotIdentity,opening:i64,closing:i64,symbols:usize,max_reject:i64,
+    closeout:Option<&ForcedCloseoutWitnessV1>)->PyResult<i64> {
     finite(&[
         base.equity,
         base.fee,
@@ -1290,11 +1293,18 @@ fn validate_extended(base:&FullStepResultCore,buffers:&full::StepBuffers,records
         ));
     }
     let current_liquidation = base.liquidated && base.liquidation_bar == identity.bar as i64;
+    let halted_equity = if let Some(w) = closeout {
+        crate::forced_closeout::validate(w, symbols)?;
+        if !base.liquidated || base.liquidation_bar != w.bar as i64 || w.bar > identity.bar {
+            return Err(PyValueError::new_err("native closeout/step liquidation frontier mismatch"));
+        }
+        w.residual_equity
+    } else { 0.0 };
     if funding.unwrap_or(0.0) != base.funding
         || liquidation.is_some() != current_liquidation
         || liquidation.is_some_and(|reason| reason != base.liquidation_reason)
         || (base.liquidated
-            && (base.equity != 0.0
+            && (base.equity != halted_equity
                 || base.initial_margin != 0.0
                 || base.maintenance_margin != 0.0
                 || base
@@ -1423,16 +1433,21 @@ fn emit(
     closing: i64,
     symbols: usize,
 ) -> PyResult<Py<PyDict>> {
-    emit_extended(py,base,buffers,records,identity,path,opening,closing,symbols,CONTRACT_ID,CHRONOLOGY_BUNDLE_FINGERPRINT,8)
+    emit_extended(py,base,buffers,records,identity,path,opening,closing,symbols,CONTRACT_ID,CHRONOLOGY_BUNDLE_FINGERPRINT,8,None,None)
 }
 
 #[allow(clippy::too_many_arguments)]
 fn emit_extended(py:Python<'_>,base:&FullStepResultCore,buffers:&full::StepBuffers,records:&[ChronologyRecordV1],
     identity:SnapshotIdentity,path:ModeledPathV1,opening:i64,closing:i64,symbols:usize,contract_id:&str,bundle:&str,
-    max_reject:i64)->PyResult<Py<PyDict>> {
-    let count = validate_extended(base, buffers, records, identity, opening, closing, symbols,max_reject)?;
+    max_reject:i64,forced_policy:Option<f64>,closeout:Option<&ForcedCloseoutWitnessV1>)->PyResult<Py<PyDict>> {
+    let count = validate_extended(base, buffers, records, identity, opening, closing, symbols,max_reject,closeout)?;
     let chronology = PyDict::new(py);
-    chronology.set_item("schema", SNAPSHOT_SCHEMA)?;
+    chronology.set_item("schema", if forced_policy.is_some() {crate::forced_closeout::STEP_SCHEMA} else {SNAPSHOT_SCHEMA})?;
+    if let Some(rate) = forced_policy {
+        chronology.set_item("closeout_fee_rate", rate)?;
+        if let Some(w) = closeout { chronology.set_item("closeout", crate::forced_closeout::encode(py,w)?)?; }
+        else { chronology.set_item("closeout", py.None())?; }
+    }
     chronology.set_item("bundle_fingerprint", bundle)?;
     chronology.set_item("contract_id", contract_id)?;
     chronology.set_item("bar_index", identity.bar as i64)?;

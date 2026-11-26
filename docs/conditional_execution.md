@@ -1,5 +1,17 @@
 # Conditional orders and portfolio execution assumptions
 
+**Native actual closeout / current:** the [scoped report](upgrades/q121-16/RUST_FORCED_CLOSEOUT_REPORT.md)
+qualifies explicit Python/current Rust V4/V5 synchronous full-quantity linear
+perpetual closeout through static, callback and conditional-portfolio owners.
+Current707corec2b6a780/sdist52938650/native05b9ae55f9a:2071pure per source/
+installed target,941+166Rust,49complete endpoint returns/75accepted accounts,
+409inherited originals plus current packets cold. Exact ingress authority fixes
+V5funding liquidation before new input admission. Older native wheels refuse
+that missing descriptor before account creation. Named host custody is required.
+General outcome/restore/partial/async/FX/hedge remains required; Nautilus's
+separate owned-stop profile and conventional close-target allocation retain
+their declared models. No CI/release or changed default.
+
 **Current native working-trigger check:** [report](upgrades/q121-16/NAUTILUS_TRIGGER_AUTHORITY_REPORT.md)
 verifies six actual long/short policy accounts, including zero liquidity at a
 stop crossing. Activation reads the accepted native working trigger; recorded
@@ -128,17 +140,17 @@ default migration is implied.
 
 | Route | What it executes | Boundary |
 |---|---|---|
-| `orders`, explicit `NautilusCandleExecutionV2` | Native L2snapshot capacity, actual partial fills/cash and owned protection | Scenario capacity only; IOC/FOK market entries; persistent stop recovery/empty-trigger cases refuse. Async/general margin and new installed proof remain OPEN. |
-| `orders`/`nautilus_dca_grid`, explicit `NautilusCandleExecutionV1` and owned policy | Actual Nautilus1.230.0 owner, strategy NETTING inventory and native TP/SL/lifecycle | Modeled quotes/pulses, full eligible quantity, native fees/lot/currency and financed ceiling; async/general margin/partial capacity and installed proof unqualified. |
+| `orders`, explicit `NautilusCandleExecutionV2` | Native L2snapshot capacity, actual partial fills/cash and owned protection | Exogenous scenario capacity; IOC/FOK market entries. Generated owned GTC stops support explicit `persistent_native_market_v1`; default/standalone residual guards remain. Current installed originals qualify the named profile; async/general margin remain OPEN. |
+| `orders`/`nautilus_dca_grid`, explicit `NautilusCandleExecutionV1` and owned policy | Actual Nautilus1.230.0 owner, strategy NETTING inventory and native TP/SL/lifecycle | Modeled quotes/pulses, full eligible quantity, native fees/lot/currency and financed ceiling. Named installed originals are current; async/general margin and V1 partial capacity remain unqualified. |
 | `portfolio`, native/legacy/vectorized target backends | Targets/signals at close, interpreted by the selected sizing and one shared-capital account | No TP/SL/limit/stop matcher. Target generation and any shift remain caller owned. |
-| `portfolio`, explicit `PortfolioConditionalV1`, `backend='native_event', native_backend='python'` | Close-observed unit/notional/weight targets, next-open actual-state sizing, optional limit entry and owned TP/SL | Python V4 source verified; explicit clocks/path/reentry/adoption/reversal, one netting account; installed/native pending. |
+| `portfolio`, explicit `PortfolioConditionalV1`, `backend='native_event'`, explicit Python/Rust | Close-observed unit/notional/weight targets; V4 next-open or V5 next-close sizing, optional limit entry and owned TP/SL | Current named source/installed controls qualify one NETTING owner and optional full-quantity closeout. Explicit clocks/path/reentry/adoption/reversal; general partial/async/FX/hedge remains separate. |
 | `signal_notional`, `pct_equity` | Declared target/close contracts | TP/SL/trailing columns do not create protective orders. |
 | Legacy `orders` with `OrderIntent`/V1 | Market-at-close and limit orders; unsupported stops reject | Explicit V3/V4 clock configuration is refused on V1. Use lifecycle commands. |
 | Event lifecycle/strategy aliases, V2/V3 | Explicit orders and legacy whole-bar matching | A limit entry followed by TP can reuse a pre-entry extreme. Parent/OCO does not establish price order. |
 | `event_driven_chronological` / V4 | Lifecycle orders/supported object callbacks, explicit opens and OHLC/OLHC path | Correct declared order is not observed trades or venue liquidity. Static multi-symbol mapping and callback capabilities remain distinct. |
 | `native_event_bracket_orders` | Static entry/TP/SL lowered to the selected event contract | Explicitly select V4 for chronological limit-entry protection; default stays legacy. |
 | `native_event_dca_grid`, default `static_legacy` | Static base/safety/exit plan, maximum planned exit quantity | TP/SL does not automatically cancel pending safety orders; later fills can reopen unprotected inventory, including under V4. |
-| `native_event_dca_grid`, `cancel_pending_on_exit_v1` | Explicit Python V4, declared reference/quantities, base-fill activation and fill-phase retirement | Exit-to-flat cancels pending group orders and refuses later placements. Rust/Nautilus and adaptive actual-VWAP TP are unsupported for this policy. |
+| `native_event_dca_grid`, `cancel_pending_on_exit_v1` | Explicit qualified Python/Rust chronological owner, declared reference/quantities, base-fill activation and fill-phase retirement | Exit-to-flat cancels pending group orders and refuses later placements. Native source/installed controls supersede the earlier Rust-pending row; Nautilus and adaptive actual-VWAP use their separate named policies. |
 | `dca_ladder` | Legacy close entry, whole-range safety limits and TP priority | TP and post-fill liquidation can reuse pre-entry extrema. Disabling same-bar TP does not certify chronological risk. |
 | Legacy intrabar reference/Numba/Rust | Market entry at eligible open, declared protection policy | No limit-entry input. Stop-first/TP-first are scenario conventions. |
 | `intrabar_bracket_chronological` | Market entry at eligible open, path-ordered protection/risk | Explicit OHLC/OLHC and actual backend capabilities. A signal cannot replace a limit-entry order. |
@@ -334,14 +346,15 @@ General adaptive, portfolio target+conditional and native compositions remain
 pending. Historical execution assumptions below retain their exact scope.
 # Strategy margin comparison successor
 
-[Isolated/cross strategy margin](strategy_margin.md) uses the existing Python
+[Isolated/cross strategy margin](strategy_margin.md) uses the existing Python/Rust
 V4/V5 order matcher and independent actual accounts on common immutable data.
 Both paths/clocks qualify TP/SL/OCO with a still-pending other-strategy limit;
 global group IDs prevent cross-strategy alias cancellation. Explicit actual
 liquidation closes through the shared fill commit, preserves residual and
 halts that account. Partial-liquidation/native general-margin remain OPEN.
 See [source evidence](upgrades/q121-16/STRATEGY_MARGIN_PAIR_REPORT.md);
-704-member artifacts are pending at this checkpoint.
+the historical704-member artifact gap is superseded by the current707-source
+composition named at the top of this document.
 # Current installed margin successor
 
 [Installed report](upgrades/q121-16/STRATEGY_MARGIN_INSTALLED_REPORT.md) joins

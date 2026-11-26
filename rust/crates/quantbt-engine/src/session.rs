@@ -25,6 +25,7 @@ mod chronology_preparation_tests;
 #[cfg(test)]
 mod chronology_tests;
 mod executed_outcomes;
+mod committed_fill;
 mod execution_work;
 pub use executed_outcomes::{
     EVENT_OUTCOME_ROW_LIMIT_V1, EventOutcomeFactV1, EventOutcomeSnapshotV1,
@@ -1701,7 +1702,7 @@ impl FullSession {
         }
         if self.liquidated {
             return Ok(PreCommandAccountProjectionV1 {
-                equity: 0.0,
+                equity: self.halted_equity_v1(),
                 funding: 0.0,
                 initial_margin: 0.0,
                 maintenance_margin: 0.0,
@@ -1805,7 +1806,7 @@ impl FullSession {
             return Ok(snapshot);
         }
         let (equity, initial_margin, maintenance_margin) = if self.liquidated {
-            (0.0, 0.0, 0.0)
+            (self.halted_equity_v1(), 0.0, 0.0)
         } else {
             let (initial_margin, maintenance_margin) = self.close_margin(bar);
             (self.equity, initial_margin, maintenance_margin)
@@ -1838,7 +1839,7 @@ impl FullSession {
             );
         }
         let (equity, initial_margin, maintenance_margin) = if self.liquidated {
-            (0.0, 0.0, 0.0)
+            (self.halted_equity_v1(), 0.0, 0.0)
         } else {
             let (initial_margin, maintenance_margin) = self.compute_close_margin(bar);
             (self.equity, initial_margin, maintenance_margin)
@@ -3798,37 +3799,7 @@ impl FullSession {
                 cursor += 1;
                 continue;
             }
-            self.owned_check_fill_capacity(order.command_index,symbol)?;
-            self.equity += delta * (close - exec_price) * cs - fee;
-            let new_position = self.owned_normalize_quantity(current+delta,symbol)?;
-            self.positions[symbol] = new_position;
-            self.update_margin_cache_after_fill(bar, symbol, current, new_position);
-            self.bump_derived_versions(DerivedAccountInvalidationV1 {
-                position: true,
-                wallet: true,
-                fee: true,
-                ..DerivedAccountInvalidationV1::default()
-            });
-            self.execution_model
-                .commit_fill(fill, symbol, &mut self.liquidity_ledger)?;
-            self.owned_observe_fill(bar,order.command_index,order.order_id,symbol,delta,exec_price,fee)?;
-            self.parent_outcomes.observe_actual_fill(
-                order.parent_outcome_index,
-                !partial,
-                qty,
-                exec_price,
-            )?;
-            self.record_execution_work_fills(1);
-            self.observe_executed_fill(
-                bar,
-                symbol,
-                i64::from(order.side),
-                qty,
-                exec_price,
-                fee,
-                current,
-                new_position,
-            );
+            self.commit_actual_fill_v1(bar, &order, fill, !partial, None)?;
             fee_total += fee;
             turnover += notional;
             self.record_chronological_order(

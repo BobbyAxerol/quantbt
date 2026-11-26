@@ -1,5 +1,23 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**Native actual closeout / current:** [report](RUST_FORCED_CLOSEOUT_REPORT.md)
+and [result](rust_forced_closeout_result.json) qualify707corec2b6a780/
+sdist52938650/native05b9ae55f9a. Source and both current installed targets pass
+2071pure;941engine+166execution Rust tests pass. Fifty endpoint invocations
+yield49complete returns/75accepted physical owners/146fills; one incomplete
+original stays failed. Four independent actual Nautilus money accounts add10
+fills. All409inherited paths and current complete/prefix packets read cold
+per target, zero successful replay. V5funding input preemption is fixed with
+committed native bar/count/completion authority. Explicit Python/Rust V4/V5
+full-quantity linear-perpetual closeout now uses the same owner for static,
+callback and conditional portfolio routes; isolated/cross comparisons remain
+static physical-account models. Require the named terminal two-read host
+custody/cleanup before exit. Earlier Python-only/native-pending statements are
+superseded only in this scope. General imported/product/corrected-cost outcomes,
+durable restore, arbitrary partial/async/FX/dual-sided hedge and whole requested
+completion remain required. Keep legacy reproduction and modeled OHLC/OLHC;
+noCI/release/arb/book/FFI/default promotion.
+
 **26NovemberUTC: native working-trigger authority.**
 [Report](NAUTILUS_TRIGGER_AUTHORITY_REPORT.md) /
 [result](nautilus_trigger_authority_result.json):705core1f19c09c/sdist3c68df06/

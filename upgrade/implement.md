@@ -57354,6 +57354,42 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native actual forced-fill closeout /2026-11-26UTC.**
+[Report](../docs/upgrades/q121-16/RUST_FORCED_CLOSEOUT_REPORT.md) /
+[result](../docs/upgrades/q121-16/rust_forced_closeout_result.json): current707
+source/corec2b6a780/sdist52938650/native05b9ae55f9a;2071pure per source/target,
+941+166Rust.49complete returns/75accepted owners/146fills;50endpoint calls
+include one original incomplete callback. Four native money oracles,80actual
+owners total.409inherited plus every new complete/prefix read cold per target.
+Native input witness fixes V5funding preemption; original FAILs remain. Current
+two-reader host custody/cleanup/local commit required; only reviewed12scratch,
+superseded11sites and duplicate12native-only sites retire. Preserve exact
+artifacts/evidence/offline cache/06native04 dependency/recovery archive. General
+outcome/restore/native partial/async/FX/hedge and whole program remain required.
+
+
+[Admission](../docs/upgrades/q121-16/RUST_FORCED_CLOSEOUT_ADMISSION.md) follows
+4d773b3. Extend the existing Rust chronological owner and shared actual-fill
+commit for opt-in system closeout, owner-lot fees/realization, preserved residual
+and separately attributed insolvency. Exact native descriptor/wires, native
+regression, independent literal/Python/native public controls and current
+installed/custody gates are required. Do not substitute legacy zero-equity
+termination or Nautilus's MARGIN label. General outcome/restore/partial/async/
+FX/hedge and other remaining groups stay required; noCI/release/promotion.
+Prospective continuation after the source static/margin controls: qualify
+the existing chronological callback and PortfolioConditionalV1 routes through
+that same owner. Twelve additional source/current-installed controls maximum,
+including liquidation callback suppression, terminal state, V5funding and
+limit entry/TP ordering. Generic
+close-target portfolio remains its declared separate model. Exact request/
+literal-oracle freeze, pure preflight, current artifacts and custody required.
+Actual V5callback funding control exposed a transport gap: native committed60,
+but funding liquidation preempted new input dispositions. Preserve that prefix;
+add committed native ingress completion/bar/count authority, strict DTO tests,
+native05b and only the incomplete invocation's qualified successor. Keep all
+successful original money controls without replay; retained peak384+16MiB,
+scratch/reserve unchanged, final exact host cleanup required.
+
 **Native working-trigger authority /2026-11-26UTC.**
 [Admission](../docs/upgrades/q121-16/NAUTILUS_TRIGGER_AUTHORITY_ADMISSION.md)
 follows ac2bbc1. [Report](../docs/upgrades/q121-16/NAUTILUS_TRIGGER_AUTHORITY_REPORT.md)

@@ -18,8 +18,8 @@ def validate_request(config, plan, commands):
         raise TypeError('exact StrategyMarginPlanV1 required')
     plan.__post_init__()
     if (config.mode != 'orders' or config.backend != 'native_event'
-            or config.native_backend != 'python'):
-        raise NotImplementedError('strategy margin requires explicit Python native_event orders')
+            or config.native_backend not in ('python','rust')):
+        raise NotImplementedError('strategy margin requires explicit Python or qualified Rust native_event orders')
     from ..core.liquidation_closeout import require_closeout_support
     from ..core.portfolio_validation import validate_gross_cross_account
     require_closeout_support(plan.liquidation, chronology=config.execution_contract, native_backend=config.native_backend)
@@ -66,6 +66,10 @@ def validate_request(config, plan, commands):
         for target in (command.target_order_id, command.parent_order_id):
             if target is not None and owners.get(target) != command.strategy_id:
                 raise ValueError('order relationships must belong to the same declared strategy')
+    if config.native_backend=='rust':
+        from ..backends._native_event_rust import _require_r1_extension
+        from ..backends.native_forced_closeout import require_support
+        require_support(_require_r1_extension())
     return tuple(copy.deepcopy(commands))
 
 

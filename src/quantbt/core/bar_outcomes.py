@@ -1,5 +1,6 @@
 """Validate every committed bar fact and account path, then reduce episodes."""
 from decimal import Decimal
+import json
 from ..metrics.report_contracts import ReportingContractV1, ReportingCoverageV1
 from ..metrics.reporting.ledger_inputs import LedgerObservations
 from .bar_outcome_journal import BarOutcomeJournalV1
@@ -28,7 +29,7 @@ def produce_bar_outcomes(result, source):
         raise OutcomeUnavailable("automatic bar outcomes require the exact full executed scope")
     metadata = result.metadata
     native_cash=False
-    expected = {("event", "python"): "native_event", ("event", "nautilus"): "nautilus", ("intrabar", "reference"): "intrabar_reference",
+    expected = {("event", "python"): "native_event", ("event", "rust"): "native_event", ("event", "nautilus"): "nautilus", ("intrabar", "reference"): "intrabar_reference",
                 ("intrabar", "numba"): "native_intrabar"}[(source.family, source.backend)]
     if metadata.get("backend") != expected or metadata.get("report_level") != "audit":
         raise OutcomeInvalid("committed bar backend/audit authority mismatch")
@@ -68,6 +69,35 @@ def produce_bar_outcomes(result, source):
                     or any(len(row)!=8 or len(row[6])!=len(source.symbols) for row in marks)):
                 raise OutcomeInvalid('complete native wallet/currency/per-symbol mark witnesses required')
             native_wallet=Decimal(str(source.initial_equity))
+    if source.family=='event' and source.backend=='rust':
+        from .native_closeout_facts import NativeCloseoutFactsV1,project_closeout_facts
+        facts=metadata.get('native_forced_closeout_facts_v1')
+        policy=metadata.get('bar_outcome_policy_v1',{})
+        if (source.producer!='native_fullsession_closeout_v1' or type(facts) is not NativeCloseoutFactsV1
+                or metadata.get('native_event_backend_resolved')!='rust'
+                or metadata.get('liquidation_execution_v1')!=policy.get('liquidation_execution_v1')
+                or not policy.get('liquidation_execution_v1')
+                or metadata.get('execution_contract_id') not in ('event_lifecycle_v4_chronological','event_lifecycle_v5_close_chronological')):
+            raise OutcomeInvalid('native committed closeout authority required')
+        facts.validate()
+        from .event_outcome_source import native_calendar_identity
+        header=json.loads(facts.header_json)
+        if (facts.symbols!=source.symbols or facts.multipliers!=source.multipliers
+                or policy.get('native_facts_identity')!=facts.identity
+                or header['execution_contract_id']!=metadata['execution_contract_id']
+                or header['native_scope_identity']!=policy.get('native_scope_identity')
+                or header['native_scope_identity']!=metadata.get('native_event_outcome_scope_identity')
+                or header['native_calendar_identity']!=native_calendar_identity(source.calendar_ns)
+                or policy.get('execution_policy')!=metadata.get('native_event_outcome_policy_identity')
+                or policy.get('market')!=metadata.get('native_event_outcome_market_identity')
+                or tuple(header['quantity_steps'])!=tuple(policy.get('quantity_steps',()))
+                or header['closeout_fee_rate']!=policy['liquidation_execution_v1']['additional_fee_rate']
+                or bool(header['closeout'])!=source.liquidated
+                or header['fill_count']!=source.fill_count
+                or header['initial_equity']!=source.initial_equity or header['terminal_equity']!=source.terminal_equity
+                or tuple(header['terminal_unrealized'])!=source.terminal_unrealized
+                or tuple(project_closeout_facts(facts).rows)!=source.rows):
+            raise OutcomeInvalid('actual native closeout facts differ from committed bar source')
     if digest(metadata.get("bar_outcome_policy_v1")) != source.policy_identity:
         raise OutcomeInvalid("committed bar execution policy identity mismatch")
     if (completed_paths_identity(result, source.symbols) != source.paths_identity
@@ -170,7 +200,8 @@ def produce_bar_outcomes(result, source):
     closeout = metadata.get('bar_outcome_policy_v1', {}).get('liquidation_execution_v1')
     expected_adjustments = int(source.liquidated)
     if closeout is not None:
-        if (source.family, source.backend) != ('event', 'python') or closeout != metadata.get('liquidation_execution_v1'):
+        if ((source.family, source.backend) not in (('event', 'python'),('event', 'rust'))
+                or closeout != metadata.get('liquidation_execution_v1')):
             raise OutcomeInvalid('executed liquidation outcome policy authority mismatch')
         expected_adjustments = 0
         if source.liquidated:

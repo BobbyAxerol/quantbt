@@ -4,6 +4,9 @@ use crate::session::FullSession;
 use crate::session::{OrderState,ORDER_STOP_MARKET,ORDER_STOP_LIMIT};
 
 impl FullSession {
+    pub(in crate::session) fn owned_finish_closeout_v1(&mut self) {
+        if let Some(state) = &mut self.owned_execution { state.cycles.clear(); }
+    }
     pub(in crate::session) fn owned_note_sources(&mut self,codes:&[i64],count:usize)->Result<(),String> {
         if let Some(state)=&mut self.owned_execution {
             let mut coverage=state.observed_sources.clone();
@@ -26,6 +29,9 @@ impl FullSession {
         }
         let state=NativeOwnedExecutionV1::new(steps,minimum_quantities,self.contract_sizes.to_vec(),
             self.n_bars(),capacity,retain_details,limit)?;
+        if self.forced_closeout_fee_v1().is_some() && state.capacity_values().is_some() {
+            return Err("full-quantity forced closeout cannot erase partial-liquidity obligations".to_owned());
+        }
         self.owned_execution=Some(state);Ok(())
     }
 

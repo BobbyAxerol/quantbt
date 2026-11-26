@@ -53,8 +53,10 @@ class BarOutcomeSourceV1:
     result_identity: str = field(init=False)
 
     def __post_init__(self):
-        if (self.producer != "committed_bar_accounting_v1" or self.schema != "quantbt.bar-executed-outcomes.source.v1"
-                or (self.family, self.backend) not in {("event", "python"), ("event", "nautilus"), ("intrabar", "reference"), ("intrabar", "numba")}):
+        ordinary=(self.producer=="committed_bar_accounting_v1" and (self.family,self.backend) in
+            {("event", "python"), ("event", "nautilus"), ("intrabar", "reference"), ("intrabar", "numba")})
+        actual_native=(self.producer=='native_fullsession_closeout_v1' and (self.family,self.backend)==('event','rust'))
+        if (not (ordinary or actual_native) or self.schema != "quantbt.bar-executed-outcomes.source.v1"):
             raise OutcomeInvalid("unsupported committed bar source contract")
         if (type(self.symbols) is not tuple or not self.symbols or len(set(self.symbols)) != len(self.symbols)
                 or any(type(s) is not str or not s for s in self.symbols) or type(self.currency) is not str or not self.currency):
@@ -116,10 +118,11 @@ class BarOutcomeSourceV1:
             raise OutcomeInvalid("committed bar source identity mismatch")
 
 
-def bind_bar_outcome_source(result, *, journal, family, backend, currency, policy, observed_terminal_unrealized=None):
+def bind_bar_outcome_source(result, *, journal, family, backend, currency, policy, observed_terminal_unrealized=None,
+                            producer='committed_bar_accounting_v1'):
     if journal.dropped_rows:
         result.metadata["executed_outcome_unavailable_reason"] = "committed bar outcome journal is truncated"
-    source = BarOutcomeSourceV1(family=family, backend=backend, currency=currency,
+    source = BarOutcomeSourceV1(family=family, backend=backend, currency=currency,producer=producer,
         symbols=tuple(result.symbols), calendar_ns=event_calendar(result), multipliers=journal.multipliers,
         rows=tuple(journal.rows), dropped_rows=journal.dropped_rows, fill_count=journal.fill_count,
         initial_equity=float(result.initial_capital), terminal_equity=float(result.equity.iloc[-1]),

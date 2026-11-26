@@ -1,5 +1,17 @@
 # Choosing an OHLCV execution model
 
+**Native actual closeout / current:** the [scoped report](upgrades/q121-16/RUST_FORCED_CLOSEOUT_REPORT.md)
+qualifies explicit Python/current Rust V4/V5 synchronous full-quantity linear
+perpetual closeout through static, callback and conditional-portfolio owners.
+Current707corec2b6a780/sdist52938650/native05b9ae55f9a:2071pure per source/
+installed target,941+166Rust,49complete endpoint returns/75accepted accounts,
+409inherited originals plus current packets cold. Exact ingress authority fixes
+V5funding liquidation before new input admission. Older native wheels refuse
+that missing descriptor before account creation. Named host custody is required.
+General outcome/restore/partial/async/FX/hedge remains required; Nautilus's
+separate owned-stop profile and conventional close-target allocation retain
+their declared models. No CI/release or changed default.
+
 See [conditional input and portfolio contracts](conditional_execution.md) for
 unsupported-input refusals, legacy V1 clock rejection, static DCA reopening,
 portfolio close/range assumptions and warning policies. V4 orders price events;

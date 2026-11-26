@@ -112,6 +112,11 @@ def attach_outcome_source(result, *, session):
     metadata["native_event_outcome_scope_identity"] = session._executed_outcome_scope_identity
     if getattr(session,'_executed_outcome_rule_binding',None) is not None:
         metadata['native_event_outcome_binding_v2']=dict(session._executed_outcome_rule_binding)
+    if getattr(session,'liquidation_execution',None) is not None:
+        from .native_forced_closeout import attach_outcomes
+        attach_outcomes(result,session,payload)
+        session._executed_outcome_last_payload=None
+        return
     try:
         source = build_event_outcome_source(payload=payload, result=result,
             currency=session._executed_outcome_currency,

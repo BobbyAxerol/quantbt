@@ -5850,6 +5850,8 @@ class NativeEventBackend:
             score_metadata.update(chronological_profile_v1=session.chronology.to_metadata(),
                 execution_policy_fingerprint=session.chronology.fingerprint,
                 chronology_journal_retained=False)
+        if getattr(session,'liquidation_execution',None) is not None:
+            score_metadata['liquidation_execution_v1']=session.liquidation_execution.to_metadata()
         all_paths = all(value is not None for value in required.values())
         if all_paths:
             equity = required["equity_path"]

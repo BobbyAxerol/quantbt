@@ -120,6 +120,8 @@ def run_static(backend, *, chronology, compiled, commands, level, plan, selectio
 
 def project_result(result, *, session, commands, report_level):
     metadata = result.metadata
+    if getattr(session,'liquidation_execution',None) is not None:
+        metadata['liquidation_execution_v1']=session.liquidation_execution.to_metadata()
     execution_backend = 'rust' if getattr(session, '_owned_projection', None) is not None else 'python'
     if getattr(session,'_owned_projection',None) is not None:session._owned_projection.refresh_reporting()
     profile = session.chronology

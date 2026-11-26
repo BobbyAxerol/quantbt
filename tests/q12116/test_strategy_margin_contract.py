@@ -65,7 +65,7 @@ def test_old_default_account_does_not_select_a_new_liquidation_model():
         validate_gross_cross_account(replace(old, liquidation_execution=LiquidationCloseoutV1()))
 
 
-@pytest.mark.parametrize('backend', ['rust', 'auto', None, 'replay_certified'])
+@pytest.mark.parametrize('backend', ['auto', None, 'replay_certified'])
 def test_native_or_implicit_backend_cannot_drop_the_new_liquidation_contract(backend):
     from .test_nautilus_candle_contract import fixture
     _, _, native = fixture('OHLC')

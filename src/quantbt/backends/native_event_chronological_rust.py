@@ -44,6 +44,7 @@ class RustChronologyProjection:
         owner._chronology_execution_fingerprint=owner.chronology.fingerprint
         self.native_cursor = self.public_cursor = 0
         self.sources = {}
+        self.system_ids = {}
         self.creators = {}
         self.states = {}
         self.anonymous = set()
@@ -62,6 +63,7 @@ class RustChronologyProjection:
         owner.expired_count = 0
 
     def public_id(self, code):
+        if code in self.system_ids:return self.system_ids[code]
         if code < 0 or code in self.anonymous:
             return None
         _need(code < len(self.owner._id_values), "native ID is outside the intern table")
@@ -177,14 +179,26 @@ class RustChronologyProjection:
         step = decode_chronological_step_v1(payload, bar_index=bar, path=owner.chronology.path,
             opening_ns=int(owner.chronology.opening_ns[bar]), closing_ns=int(owner.idx.asi8[bar]),
             n_symbols=len(owner.symbols), semantic_event_begin=self.native_cursor, require_details=True,
-            profile=owner.chronology,owned_policy=getattr(owner,'_owned_projection',None) is not None)
+            profile=owner.chronology,owned_policy=getattr(owner,'_owned_projection',None) is not None,
+            liquidation_policy=getattr(owner,'liquidation_execution',None),multipliers=owner.contract_sizes)
         base = step.base_values()
+        if step.closeout is not None:
+            from .native_forced_closeout import register_system_orders
+            register_system_orders(self,step)
         unprocessed = base["liquidated"] and (base["liquidation_bar"] < bar
             or any(row[0] == 3 and row[1] == 0 for row in step.records))
+        ingress=None
+        if getattr(owner,'_command_ingress_capable',False):
+            from .native_event_chronology_orders import decode_command_ingress_v1
+            raw_ingress=owner._core.command_ingress_witness_v1()
+            owner._chronology_last_ingress_witness=raw_ingress
+            owner.execution_counters['pyo3_calls']+=1
+            ingress=decode_command_ingress_v1(raw_ingress,step=step,profile=owner.chronology,command_count=len(self.commands))
+            unprocessed=not ingress
         views = decode_chronological_order_views_v1(views_payload, bar_index=bar,
             n_symbols=len(owner.symbols), legacy_event_count=base["event_count"],
             command_count=len(self.commands), unprocessed_due_liquidation=unprocessed,profile=owner.chronology,
-            owned_policy=getattr(owner,'_owned_projection',None) is not None)
+            owned_policy=getattr(owner,'_owned_projection',None) is not None,ingress_completed=ingress)
         journal = decode_chronological_order_journal_v1(journal_payload, step=step, n_symbols=len(owner.symbols),
             profile=owner.chronology,owned_policy=getattr(owner,'_owned_projection',None) is not None)
         return self._consume_decoded(bar, step, views, journal)
@@ -293,6 +307,12 @@ class RustChronologyProjection:
                     liquidating = True
                     witness = dict(pre_liquidation_equity=extra[8], maintenance_margin=extra[9],
                         reason=extra[10], positions=extra[11], prices=extra[12], **_trace(owner, bar, point))
+                    if step.closeout is not None:
+                        w=step.closeout
+                        witness.update(execution_policy=owner.liquidation_execution.to_metadata(),
+                            actual_closeout_fills=len(w['orders']),equity_after_fills=w['equity_after_fills'],
+                            insolvency_writeoff=w['insolvency_writeoff'],residual_equity=w['residual_equity'],
+                            after_liquidation='halt_account')
                     owner._chronology_liquidation = witness
                     events.append(self._event(bar, "account_liquidate", 0, point, lifecycle="ACCOUNT_EVENT", detail=witness))
             consumed = False
