@@ -1,5 +1,11 @@
 # Conditional orders and portfolio execution assumptions
 
+**Current package/accounting successor:** [report](upgrades/q121-16/FUNDED_REVISION_REPORT.md)
+joins705coree58d4e99/sdist6871231b/native04,729pure and46distinct original
+packets cold per target. Actual native same-clock funding-before-correction
+and later known-revision controls pass. This extends financial outcome
+attribution; OHLCV matchers/defaults retain their declared contracts.
+
 **Current partial-native/action installed successor:**
 [report](upgrades/q121-16/GENERAL_INSTALLED_QUALIFICATION_REPORT.md) qualifies
 the named source additions below on core4782d5cd/native9e29b7ef. Broader

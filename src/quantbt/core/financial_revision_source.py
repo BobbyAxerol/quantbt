@@ -105,7 +105,7 @@ def _fees(pages):
     return {key:tuple(value) for key,value in result.items()}
 
 
-def _lineage(source):
+def _lineage(source, *, funding=False):
     original=source.base.pages
     operations=original.rows('account.operations')
     fees=_fees(original)
@@ -117,7 +117,8 @@ def _lineage(source):
         op=operations[index]
         require(op['row']==index and op['root_row']==index and op['parent_row'] is None,
                 'original correction root ordering mismatch')
-        if op['kind'] in ('PositionFill','Reserve','Release'):
+        if op['kind'] in ('PositionFill','Reserve','Release') or (
+                funding and op['kind']=='SettledCashflow' and op['channel']=='Funding'):
             require(op['operation_id'] not in effective and (op['kind']!='PositionFill' or op['lots']!=0),
                     'unique original nonzero fill/bookkeeping root required')
             effective[op['operation_id']]=(op,fees.get(index,()))
@@ -158,7 +159,7 @@ def _lineage(source):
     return tuple(corrections)
 
 
-def project_revision(source):
+def project_revision(source, *, funding=False):
     source.validate()
     original,revised=source.base.pages,source.revised
     for side in ('plan_accounts','plan_currencies','plan_instruments','opening_balances','opening_positions',
@@ -167,7 +168,7 @@ def project_revision(source):
                 'revised capture differs from committed original '+side)
     require(all(original.metadata()[key]==revised.metadata()[key] for key in
         ('requested_as_of','declared_opening_at','profile_revision')),'revised observation horizon/profile mismatch')
-    lineage=_lineage(source)
+    lineage=_lineage(source, funding=funding)
     metadata,account,currency,units,instruments,opening_positions,terminal_positions,opening,terminal = _recorded_context(
         revised,reporting_currency=source.currency_id,allow_bookkeeping=True)
     require(not any(row['count'] for side in ('opening','terminal') for row in
@@ -193,10 +194,18 @@ def project_revision(source):
         before_index=order[p['operation_id']]
     actual=[]
     orphan=0
+    funding_count=0
     for i,op in enumerate(operations):
         costs=fees.get(i,())
         require(all(f[0]==currency for f in costs),'revised fee currency mismatch')
         cost=sum(f[1] for f in costs)
+        if funding and op['kind']=='SettledCashflow':
+            require(op['channel']=='Funding' and op['account']==account and op['currency']==currency
+                and op['operation_id'] not in postings and not costs
+                and cash.get(op['operation_id'],0)==op['count'],
+                'revised funding root must retain exact native cash without fill or fees')
+            funding_count+=op['count']
+            continue
         if op['kind'] in ('Reserve','Release'):
             require(op['operation_id'] not in postings and not costs and cash.get(op['operation_id'],0)==0,
                     'revised reservation/release must conserve cash and carry no position/fee')
@@ -220,7 +229,7 @@ def project_revision(source):
             'complete revised position/cash population required')
     projection=project_financial_position_episodes(tuple(actual),currency=currency,
         opening_ns=metadata['declared_opening_at'],closing_ns=metadata['requested_as_of'],opening_positions=opening_positions)
-    require(projection.terminal_positions==terminal_positions and projection.net_count-orphan==terminal-opening,
+    require(projection.terminal_positions==terminal_positions and projection.net_count+funding_count-orphan==terminal-opening,
             'revised native lifetime position/cash/void-fee conservation mismatch')
     recorded=SimpleNamespace(quantum=source.quantum,opening_available_count=opening,
         terminal_available_count=terminal,projection=projection)

@@ -1,4 +1,75 @@
 {
+  "funded_revision": {
+    "status": "SCOPED_INSTALLED_VERIFIED_EXIT_CUSTODY_REQUIRED",
+    "base_commit": "1f17d09f8ac5824c60727b972daa2e44dc8390c2",
+    "report": "docs/upgrades/q121-16/FUNDED_REVISION_REPORT.md",
+    "lane": ".maturin/q121-16-8/attempt-002/funded-revision-08",
+    "source_members": 705,
+    "identical_members": 698,
+    "changed_reporting_members": [
+      "src/quantbt/core/executed_outcomes.py",
+      "src/quantbt/core/financial_funded_outcome_source.py",
+      "src/quantbt/core/financial_outcome_scope.py",
+      "src/quantbt/core/financial_outcomes.py",
+      "src/quantbt/core/financial_revision_source.py",
+      "src/quantbt/metrics/reporting/completed_outcomes.py"
+    ],
+    "added_members": [
+      "src/quantbt/core/financial_funded_revision.py"
+    ],
+    "pure_nodes_source": 729,
+    "pure_nodes_per_target": 729,
+    "distinct_original_packets_cold_per_target": 46,
+    "prior_original_packets_cold_per_target": 44,
+    "corrected_funded_episode_checks_per_target": 5,
+    "new_public_calls": 2,
+    "new_physical_accounts": 2,
+    "successful_account_replays": 0,
+    "native_financial_retries": 0,
+    "native_builds": 0,
+    "core_artifacts": {
+      "sdist": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/funded-revision-08/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "6871231bfacf43b5dd5dcd9f534fc439b6f5a9260457c86992c632db51ac178f"
+      },
+      "sdist-wheel": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/funded-revision-08/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "e58d4e99e1d6a50379f1bda5b65de97b360ef9736a70a0338cd1266fc87f4f78"
+      },
+      "wheel": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/funded-revision-08/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "e58d4e99e1d6a50379f1bda5b65de97b360ef9736a70a0338cd1266fc87f4f78"
+      }
+    },
+    "core_artifact_receipt_sha256": "e5b7d29a2cb45955f56ec3c4e4d63cc4e5a26796c0beebc746a1ccd3bf5accc8",
+    "targets": {
+      "sdist-wheel": {
+        "core_sha256": "e58d4e99e1d6a50379f1bda5b65de97b360ef9736a70a0338cd1266fc87f4f78",
+        "native_elf_sha256": "24494e1ca7ed0329a39f3515a88ae0cb65fdc75e60138ce17097066be712ec66",
+        "native_wheel_sha256": "9e29b7efbf17b51a2b05fdf21e8486cd00f73b00b68fadbb1daab23302c2e426",
+        "target": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/funded-revision-08/consumers/sdist-wheel/site"
+      },
+      "wheel": {
+        "core_sha256": "e58d4e99e1d6a50379f1bda5b65de97b360ef9736a70a0338cd1266fc87f4f78",
+        "native_elf_sha256": "24494e1ca7ed0329a39f3515a88ae0cb65fdc75e60138ce17097066be712ec66",
+        "native_wheel_sha256": "9e29b7efbf17b51a2b05fdf21e8486cd00f73b00b68fadbb1daab23302c2e426",
+        "target": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/funded-revision-08/consumers/wheel/site"
+      }
+    },
+    "scope": "current_committed_static_linear_revisions_with_observed_paid_funding_same_opening_operation_and_side",
+    "same_clock_funding_before_correction_verified": true,
+    "maximum_lot_projection_cells": 2000000,
+    "financial_engine_matcher_native_unchanged": true,
+    "scoped_installed_qualified": true,
+    "legacy_reproduction_preserved": true,
+    "whole_requested_program_complete": false,
+    "whole_general_outcome_complete": false,
+    "durable_financial_restore_complete": false,
+    "whole_native_general_margin_complete": false,
+    "old_legacy_numerics_certified": false,
+    "ci_release_push_calls": 0,
+    "cleanup_required": ".maturin/q121-16-8/attempt-002/funded-revision-08/closure/final-validation.json"
+  },
   "chronological_side_guard": {
     "status": "SCOPED_INSTALLED_VERIFIED_EXIT_CUSTODY_REQUIRED",
     "base_commit": "ab3d40a1f46801793f611b5a3f57cb992573c5d7",

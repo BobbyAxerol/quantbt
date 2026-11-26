@@ -43,8 +43,15 @@ def produce_financial_outcomes(result, source):
     funded = False
     correction = None
     from .financial_revision_source import FinancialRevisionSourceV1, validate_revision
-    revised = type(source) is FinancialRevisionSourceV1
-    if revised:
+    from .financial_funded_revision import FinancialFundedRevisionSourceV1, validate_funded_revision
+    composed = type(source) is FinancialFundedRevisionSourceV1
+    revised = composed or type(source) is FinancialRevisionSourceV1
+    if composed:
+        recorded,correction=validate_funded_revision(result,source)
+        funded=True
+        order=source.funded.base.profile=='order_linear_position_episode_v1'
+        funding=dict(recorded.funding.episode_amounts)
+    elif revised:
         recorded, correction = validate_revision(result, source)
         order, funding = source.base.profile == "order_linear_position_episode_v1", None
     elif type(source) is not FinancialOutcomeSourceV1:
@@ -128,7 +135,7 @@ def produce_financial_outcomes(result, source):
     )
     if funded:
         coverage_profile = "funded-" + coverage_profile
-    elif correction is not None:
+    if correction is not None:
         coverage_profile = "corrected-" + coverage_profile
     coverage = ReportingCoverageV1(
         result_identity=source.result_identity,

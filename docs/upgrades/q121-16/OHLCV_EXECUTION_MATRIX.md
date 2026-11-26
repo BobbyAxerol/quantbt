@@ -1,5 +1,12 @@
 # Current OHLCV execution and reporting matrix
 
+**Current package/financial outcome composition:** [report](FUNDED_REVISION_REPORT.md)
+qualifies native static revised episodes plus observed paid funding, on
+705coree58d4e99/sdist6871231b/native04.729pure/46distinct originals cold per
+target; two new native phase controls retain fees/cash/episode/action authority.
+No OHLCV matcher or legacy/default change. General native margin/partial/async,
+imported/product/FX/restore remainOPEN; require named terminal host custody.
+
 **Current explicit action/partial-native installed successor:**
 [report](GENERAL_INSTALLED_QUALIFICATION_REPORT.md):697-source core4782d5cd/
 sdistef725956/native9e29b7ef,198pure per target,26earlier packets cold per

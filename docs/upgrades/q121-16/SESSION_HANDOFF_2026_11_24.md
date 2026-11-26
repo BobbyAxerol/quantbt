@@ -1,5 +1,17 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Current correction/funding continuation:** read [report](FUNDED_REVISION_REPORT.md),
+[result](funded_revision_result.json) and `funded-revision-08/exit-custody.json`
+first.705coree58d4e99/sdist6871231b/native04;729pure and46distinct originals
+cold per target. Two new actual native phase accounts pass, with all prior
+financial owners reused on unchanged execution dependencies. Static corrected
+episodes now retain observed paid-funding rights; whole-action facts unchanged.
+Owner explicitly requires continued completion of native margin/partial/async/
+FX/hedge, durable restore and broader outcomes. Do not stop at this finite
+reporting successor or convert remaining groups toPASS. Prioritize actual
+matching/accounting, register finite implementation/oracle gates before new
+accounts. Preserve frozen legacy reproduction; noCI/release/promotion.
+
 **Current canonical-side artifact successor:** read
 [report](CHRONOLOGICAL_SIDE_GUARD_REPORT.md),
 [result](chronological_side_guard_result.json) and required

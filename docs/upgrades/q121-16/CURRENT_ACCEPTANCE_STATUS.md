@@ -1,5 +1,15 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**26NovemberAsia/Saigon: committed correction/observed funding successor.**
+[Report](FUNDED_REVISION_REPORT.md) / [result](funded_revision_result.json):
+705coree58d4e99/sdist6871231b/native04;729pure source/per target,46distinct
+original packets cold per target. Two new actual native accounts prove
+FundingBoundary before equal-clock correction and known history one clock
+later; net1466/1476, fees14, actual funding20/10. Three earlier originals gain
+combined episode authority with no financial replay; whole-action facts stay
+unchanged. Named terminal custody/cleanup required. Execution/native bytes
+unchanged; general outcome/restore/native-margin/whole16.7/16.8remainOPEN.
+
 **26November: current canonical-side guarded margin artifact successor.**
 [Report](CHRONOLOGICAL_SIDE_GUARD_REPORT.md) /
 [result](chronological_side_guard_result.json):704-member core9b050c61/

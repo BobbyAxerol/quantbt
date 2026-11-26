@@ -1,5 +1,11 @@
 # General portfolio execution upgrade
 
+**Current package/outcome successor:** [report](upgrades/q121-16/FUNDED_REVISION_REPORT.md)
+joins705coree58d4e99/sdist6871231b/native04. Two new native correction/funding
+phase controls and complete cold accounting qualify the named reporting
+composition. Portfolio matchers and ordinary close-target semantics are
+unchanged; general native margin/restore remainsOPEN.
+
 **Current canonical-side artifact successor:** [report](upgrades/q121-16/CHRONOLOGICAL_SIDE_GUARD_REPORT.md)
 joins704-member core9b050c61/sdist26a24f2d/native04,283pure/44original packets
 cold per target. Valid margin economics are unchanged; four accepted public

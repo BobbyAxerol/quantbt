@@ -1,5 +1,14 @@
 # General outcome and execution completion
 
+**Current composition successor:** [report](FUNDED_REVISION_REPORT.md) qualifies
+static native committed corrections combined with original paid-funding rights,
+including changed quantity/reversal.729pure source/per installed target and
+46distinct originals cold per target; two new actual phase controls verify
+same-clock funding-before-correction and later known-revision history. Current
+705coree58d4e99/sdist6871231b/native04, with named terminal host custody required.
+No financial replay or matcher/native change. Imported/product/order-phase/FX/
+shared-owner/package/durable state and native general margin remain required.
+
 **Current installed checkpoint:** [report](GENERAL_INSTALLED_QUALIFICATION_REPORT.md)
 qualifies697-source core4782d5cd/sdistef725956/native9e29b7ef/ELF24494e1c for
 the explicit physical-action and partial-native source contracts below.

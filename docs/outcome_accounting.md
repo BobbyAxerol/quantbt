@@ -1,5 +1,13 @@
 # Closed outcomes and recorded accounting
 
+**Current correction/funding composition:** [report](upgrades/q121-16/FUNDED_REVISION_REPORT.md)
+qualifies current committed static linear episodes with original observed
+funding rights. `closed_outcomes()` now combines both from complete native
+facts; it never replays the account. Same-clock funding precedes correction.
+Unmatched revised episode membership stays unavailable. Current705coree58d4e99/
+sdist6871231b/native04,729pure/46distinct originals cold per target; terminal
+host custody is required. Imported/product/order-phase/FX/restore remainOPEN.
+
 The [26November installed checkpoint](upgrades/q121-16/GENERAL_INSTALLED_QUALIFICATION_REPORT.md)
 qualifies explicit physical-account action partitions and native partial-candle
 outcomes on core4782d5cd/native9e29b7ef. Corrected funding plus independent debt

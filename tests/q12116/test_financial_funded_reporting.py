@@ -1035,10 +1035,11 @@ def test_endpoint_full_report_method_only_delegates_to_real_result_summary(
     method = deepcopy(method)
     method.decorator_list = []
     module = ast.fix_missing_locations(ast.Module(body=[method], type_ignores=[]))
-    namespace = {"Dict": dict}
+    namespace = {"Dict": dict, "__name__": "quantbt.endpoint", "__package__": "quantbt"}
     exec(compile(module, "<endpoint-full-report-method-only>", "exec"), namespace)
     case = make_funded_case(name)
     facade = SimpleNamespace(
+        result=case.result,
         config=SimpleNamespace(
             metadata={"financial_contract": "native_currency_v1"}, mode=mode
         ),

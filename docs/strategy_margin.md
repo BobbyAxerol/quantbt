@@ -1,5 +1,11 @@
 # Compare isolated strategy accounts and pooled cross margin
 
+**Current package successor:** [report](upgrades/q121-16/FUNDED_REVISION_REPORT.md)
+joins705coree58d4e99/sdist6871231b/native04 with729pure/46original packets cold
+per target. Margin matching/accounting and all13comparisons below are reused
+on unchanged execution dependencies. The addition is native financial
+correction/funding reporting; wider native margin/restore remainsOPEN.
+
 **Current guarded installed pair:** [report](upgrades/q121-16/CHRONOLOGICAL_SIDE_GUARD_REPORT.md)
 joins core9b050c61/sdist26a24f2d/native04,283pure and44original packets cold per
 target. Canonical `OrderSide.BUY`/`SELL` are required on V4/V5; public Python/

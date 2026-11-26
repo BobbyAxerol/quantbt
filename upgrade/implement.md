@@ -57354,6 +57354,27 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**General completion continuation /2026-11-26Asia/Saigon.**
+Owner requires outcome/restore/native margin/partial/async/FX/hedge completion,
+prioritizing correct causal matching at every endpoint. First dependency is
+[funded revision](../docs/upgrades/q121-16/FUNDED_REVISION_ADMISSION.md): compose
+actual committed correction pages with observed paid funding and exact episode
+membership, without financial replay. Frozen literal original controls,
+adversarial pure source/installed checks, exact artifacts/two-read host custody
+and scoped cleanup precede qualification. Preserve V2/V3 reproduction and
+explicit V4/V5 migration; no CI/release/promotion. Broader groups stay OPEN
+until their own implementation and output/oracle gates are complete.
+
+**Corrected/funded composition result /2026-11-26Asia/Saigon.**
+[Report](../docs/upgrades/q121-16/FUNDED_REVISION_REPORT.md):705coree58d4e99/
+sdist6871231b/native04;729pure source/per target and46distinct originals cold
+per target. Static committed revised episodes retain original observed funding
+rights and exact cash/fees. Three original controls reused; two new native
+phase accounts net1466/1476 prove equal-clock funding-before-correction versus
+known revision later. All original FAILs kept;0successful account replay or
+native/matcher change. Named two-read host custody/cleanup required. Continue
+native execution/durable/broader outcome work; do not mark all groups complete.
+
 **Canonical V4/V5 side guard admission /2026-11-26UTC.**
 [Admission](../docs/upgrades/q121-16/CHRONOLOGICAL_SIDE_GUARD_ADMISSION.md)
 followsab3d40a: reject raw/non-enum sides in the shared chronological binder

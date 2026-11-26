@@ -256,6 +256,13 @@ def build_funded_financial_outcome_source(result, binding, *, limits):
         base=base, chronology=_chronology(result.native, binding, pages, limits)
     )
     _profile(metadata, source)
+    if any(row['kind']=='Correction' for row in pages.rows('account.operations')):
+        from .financial_revision_source import build_revision_source, FinancialRevisionSourceV1
+        from .financial_funded_revision import FinancialFundedRevisionSourceV1
+        revision=build_revision_source(result,base)
+        if type(revision) is not FinancialRevisionSourceV1:
+            raise OutcomeUnavailable('funded correction requires committed revised native capture')
+        return FinancialFundedRevisionSourceV1(funded=source,revision=revision)
     return source
 
 

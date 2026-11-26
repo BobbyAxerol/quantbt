@@ -1,5 +1,15 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**Current corrected/funded report migration:** [report](FUNDED_REVISION_REPORT.md)
+joins705coree58d4e99/sdist6871231b/native04. On complete static linear native
+audits, `closed_outcomes()` composes current revised episodes with observed
+funding rights, including corrected quantity. This is a current accounting
+lens, not an earlier knowledge-horizon strategy replay. Missing original
+opening-operation/side membership remains unavailable. Native execution,
+margin/defaults and historical V2/V3 reproduction are unchanged.729pure and
+46original packets cold per target plus named terminal custody qualify scope;
+order-phase/product/import/FX/restore and broader native margin remainOPEN.
+
 **Current installed pair:** [report](SIX_EXECUTION_FINAL_REPORT.md) /
 [result](six_execution_final_result.json), core91ab77ad/native9e29b7ef.
 Explicit V4/V5 Python/Rust and typed conditional portfolio/adaptive/owner routes
