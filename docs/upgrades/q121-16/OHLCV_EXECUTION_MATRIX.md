@@ -1,5 +1,14 @@
 # Current OHLCV execution and reporting matrix
 
+**Latest actual Rust source:** [report](RUST_OWNED_SOURCE_REPORT.md) qualifies
+explicit V4/V5 FullSession ownership, adaptive TP/SL, partial scenario capacity,
+units/notional/weight targets+limit and native closed-outcome V2 binding.
+1218pure/27native tests,42invocations/28accepted originals or cold revision,
+182packets cold. Nativef793c9b2/ELF354a06c0 is locally verified; current core/
+sdist/whole installed composition are pending. Older Python-only/native-pending
+rows below retain earlier artifact scopes, not current source capability.
+All six groups remainOPEN for installed/final acceptance.
+
 **Latest Python quantity/close source:** [report](QUANTITY_LEGACY_SOURCE_REPORT.md)
 qualifies declared-lot and stable-basis repairs plus explicit V5 close ingress,
 typed migration, owned DCA and conditional portfolio on the existing owner.

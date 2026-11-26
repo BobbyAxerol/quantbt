@@ -380,8 +380,10 @@ class EndpointConfig:
         if self.portfolio_execution is not None:
             from .core.portfolio_conditional import PortfolioConditionalV1
             if (type(self.portfolio_execution) is not PortfolioConditionalV1 or self.mode!='portfolio'
-                    or self.backend!='native_event' or self.native_backend!='python' or self.portfolio_mode!='longshort'):
-                raise ValueError('PortfolioConditionalV1 requires portfolio longshort/backend=native_event/native_backend=python')
+                    or self.backend!='native_event' or self.native_backend not in ('python','rust') or self.portfolio_mode!='longshort'):
+                raise ValueError('PortfolioConditionalV1 requires portfolio longshort/backend=native_event and explicit Python/Rust')
+            from .core.order_group_policy import require_chronological_owner
+            require_chronological_owner(self.portfolio_execution.chronology,self.native_backend,self.reactive_runtime)
         if self.mode.lower().strip() == "dca_ladder" or str(self.sizing).lower().strip() in {"dca_ladder","dca"}:
             from .core.ohlcv_sequence_notice import warn_legacy_sequence
             warn_legacy_sequence("dca_ladder_legacy_v1")
@@ -391,8 +393,8 @@ class EndpointConfig:
                     if self.structured_order_spec.cycle_policy!='owned_actual_fill_v2':
                         raise NotImplementedError('native owned candle DCA requires owned_actual_fill_v2')
                 else:
-                    from .core.order_group_policy import require_python_v4
-                    require_python_v4(self.execution_contract,self.native_backend,self.reactive_runtime)
+                    from .core.order_group_policy import require_chronological_owner
+                    require_chronological_owner(self.execution_contract,self.native_backend,self.reactive_runtime)
                     if self.mode.lower().strip()!='native_event_dca_grid':
                         raise ValueError('DCA cycle requires native_event_dca_grid with explicit Python V4')
             from .core.ohlcv_sequence_notice import ConditionalProtectionWarning,structured_dca_protection_assumptions

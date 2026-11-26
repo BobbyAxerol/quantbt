@@ -4,6 +4,15 @@ All notable changes to `quantbt-engine` are documented here.
 
 ## [Unreleased]
 
+- Added explicit V5 close ingress and typed causal V2/V3 migration; new commands
+  see only the remaining close point after funding/standing orders. Added Rust
+  FullSession owner lots, dynamic/partial TP/SL, scenario capacity and actual
+  unit/notional/weight portfolio targets+limit. Fixed tiny-quantity FOK/basis/
+  margin, remaining-leaves journal, ingress spans and V5 reporting identity.
+  Native closed outcomes bind quantity/policy scope through V2; score cannot
+  invent omitted outcome facts. Legacy defaults/history remain unchanged.
+  [Source/native proof and artifact status](docs/upgrades/q121-16/RUST_OWNED_SOURCE_REPORT.md).
+
 - Corrected `native_portfolio` non-equity `beta_neutral` allocation under explicit
   metadata version `beta_neutral_two_sided_v2`: one-pole beta demand becomes flat;
   zero-beta legs are retained when both beta poles exist, matching the existing

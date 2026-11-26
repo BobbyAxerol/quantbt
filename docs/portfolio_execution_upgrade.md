@@ -1,5 +1,13 @@
 # General portfolio execution upgrade
 
+**Current Rust source:** [report](upgrades/q121-16/RUST_OWNED_SOURCE_REPORT.md)
+adds `PortfolioConditionalV1` on explicit native_event/Rust V4 or V5. Units,
+notional and weights resolve from actual eligible price/NAV inside FullSession;
+limit offset, partial TP/SL and explicit flatten share that account. Native
+f793c9b2/ELF354a06c0 is locally verified; current core/installed composition
+remains pending. This supersedes earlier Python-only source restrictions below;
+ordinary close-target allocation and Nautilus target limitations retain scope.
+
 [Quantity/close source successor](upgrades/q121-16/QUANTITY_LEGACY_SOURCE_REPORT.md)
 adds explicit close ingress to `PortfolioConditionalV1` on the same Python
 account. Units/notional/weight and limit controls size from actual eligible

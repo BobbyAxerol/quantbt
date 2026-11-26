@@ -52,8 +52,8 @@ def produce_completed_outcomes(result):
         if type(source) is BarOutcomeSourceV1:
             from .bar_outcomes import produce_bar_outcomes
             return produce_bar_outcomes(result, source)
-        from .event_outcome_source import EventOutcomeSourceV1
-        if type(source) is EventOutcomeSourceV1:
+        from .event_outcome_source import EventOutcomeSourceV1,EventOutcomeSourceV2
+        if type(source) in (EventOutcomeSourceV1,EventOutcomeSourceV2):
             from .event_outcomes import produce_event_outcomes
             return produce_event_outcomes(result, source)
         from .intrabar_outcome_source import IntrabarOutcomeSourceV1

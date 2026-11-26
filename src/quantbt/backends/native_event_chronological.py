@@ -36,7 +36,7 @@ def margin_allows_fill(owner, bar, symbol, delta, execution, fee, reduce_only):
     projected_equity = owner.equity + delta * (point - execution) * multiplier - fee
     if not np.isfinite(projected_equity):
         raise ValueError("chronological post-fill equity arithmetic overflow")
-    if reduce_only and current * delta < 0 and abs(delta) <= abs(current):
+    if reduce_only and current!=0. and delta!=0. and (current>0.)!=(delta>0.) and abs(delta) <= abs(current):
         return bool(projected_equity >= 0.0)
     initial, _ = owner._refresh_close_margin(bar)
     projected_initial = initial + (abs(current + delta) - abs(current)) * point * multiplier / owner.leverages[symbol]

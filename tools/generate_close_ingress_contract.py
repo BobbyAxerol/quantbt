@@ -12,7 +12,13 @@ def main():
         +f'CLOSE_INGRESS_BUNDLE_FINGERPRINT = "{fingerprint}"\n'
         +f'CLOSE_INGRESS_CLOCK_SPEC_JSON = {json.dumps(value,sort_keys=True)!r}\n')
     target=ROOT/'src/quantbt/core/generated_close_ingress_contracts.py'
-    if args.check:
-        if target.read_text()!=content:raise SystemExit('stale close-ingress generated bundle')
-    else:target.write_text(content)
+    rust=('// Generated from contracts/native_event_close_ingress_v1.json; do not edit.\n'
+        +f'pub const CLOSE_INGRESS_BUNDLE_FINGERPRINT: &str = "{fingerprint}";\n'
+        +'pub const CONTRACT_CODE: i64 = 5;\n'
+        +'pub const CONTRACT_ID: &str = "event_lifecycle_v5_close_chronological";\n')
+    for path,text in [(target,content),(ROOT/'rust/crates/quantbt-domain/src/generated_close_ingress_contracts.rs',rust)]:
+        if args.check:
+            if not path.exists() or path.read_text()!=text:raise SystemExit('stale close-ingress generated bundle: '+str(path))
+        elif path.exists() and path.read_text()!=text:raise SystemExit('immutable close-ingress bundle changed; introduce a new version')
+        else:path.write_text(text)
 if __name__=='__main__':main()

@@ -1,5 +1,13 @@
 # Conditional orders and portfolio execution assumptions
 
+**Current Rust source candidate:** [actual producer report](upgrades/q121-16/RUST_OWNED_SOURCE_REPORT.md)
+extends the existing FullSession with explicit V4/V5 owned protection, dynamic
+amendment/safety, partial scenario capacity and actual-state portfolio targets.
+`event_driven_chronological(..., backend='rust')` and conditional portfolio
+`native_backend='rust'` require the owned-execution/clock descriptors; older
+wheels refuse. Nativef793c9b2/ELF354a06c0 is locally verified; current core/
+sdist/installed composition follows separately. Frozen defaults stay historical.
+
 **26 November quantity/close successor:** [source report](upgrades/q121-16/QUANTITY_LEGACY_SOURCE_REPORT.md)
 repairs declared-lot closure, stale safety retirement, equal-price false wins,
 minimum partial lots and small material-notional leaves/targets. Additive

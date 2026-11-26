@@ -58,6 +58,6 @@ def update_state(owner,state,quantity,price,fee):
     if step>0.:state.working_qty=normalize_lot_quantity(state.working_qty,step)
     remaining=(owner.current_pos[state.symbol_col] if state.command.strategy_id is None else
                owner.strategy_inventory.quantity(state.command.strategy_id,state.symbol_col))
-    if state.command.reduce_only and remaining==0.:
+    if (state.command.reduce_only or getattr(state,'target_reducing',False)) and remaining==0.:
         state.cancelled_qty+=state.working_qty;state.working_qty=0.
     state.status=0 if state.working_qty>0. else 1

@@ -16,6 +16,13 @@ Completed research/audit runs use the shared result/report surface. Explicit
 score/compact profiles retain only their documented outputs, not full audit data.
 
 This branch prepares **core 1.2.1 / native 0.4.4**, not a publication receipt.
+Current source adds explicit V4/V5 causal execution, strategy-owned partial
+TP/SL, adaptive safety/amendments and portfolio targets with limits on the same
+Python or qualified Rust account. Native capability descriptors and exact
+artifact identities are required; version alone is insufficient. See the
+[actual Rust source report](docs/upgrades/q121-16/RUST_OWNED_SOURCE_REPORT.md)
+and [current acceptance](docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md)
+for installed status, migration and modeled-execution boundaries.
 The explicit Python V4 static DCA cycle can retire pending safety orders when
 an exit makes the position flat. Select `cancel_pending_on_exit_v1` with declared
 reference prices and quantities; legacy defaults retain their documented risks.

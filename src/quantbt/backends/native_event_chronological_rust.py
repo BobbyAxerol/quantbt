@@ -20,8 +20,12 @@ def _need(value, reason):
 
 def _trace(owner, bar, point):
     profile = owner.chronology
-    return dict(chronology_profile="chronological-ohlc-profile-v1",
-        execution_policy_fingerprint=profile.fingerprint,
+    from ..core.event_contracts import get_event_clock_contract
+    from ..core.close_ingress import CloseIngressOHLCV1
+    return dict(chronology_profile=('chronological-close-ingress-profile-v1' if isinstance(profile,CloseIngressOHLCV1)
+                                    else 'chronological-ohlc-profile-v1'),
+        execution_contract_id=get_event_clock_contract(profile).contract_id,
+        execution_policy_fingerprint=owner._chronology_execution_fingerprint,
         timestamp_semantics="bar_close_label_with_modeled_phase", path=profile.path,
         opening_timestamp_ns=int(profile.opening_ns[bar]),
         close_timestamp_ns=int(owner.idx[bar].as_unit("ns").value),
@@ -37,6 +41,7 @@ class RustChronologyProjection:
 
     def reset(self):
         owner = self.owner
+        owner._chronology_execution_fingerprint=owner.chronology.fingerprint
         self.native_cursor = self.public_cursor = 0
         self.sources = {}
         self.creators = {}
@@ -112,6 +117,8 @@ class RustChronologyProjection:
             if command.expires_at is not None:
                 expiry[row] = expiry_ns(command.expires_at)
         owner._chronology_last_cancel_scope = self.cancel_scope
+        if getattr(owner,'_owned_projection',None) is not None:
+            owner._owned_projection.register(commands,codes[:,12])
 
     def _state(self, fact):
         from .native_event import _ReactiveOrderState
@@ -130,6 +137,13 @@ class RustChronologyProjection:
             if self.owner.retain_terminal_orders:
                 self.owner.orders.append(state)
         state.status = fact[6]
+        state.target_reducing=state.command.portfolio_target is not None and bool(fact[15]&1)
+        from ..core.schema import OrderSide
+        actual_side=OrderSide.BUY if fact[9]>0 else OrderSide.SELL
+        if state.command.side is not actual_side:
+            from dataclasses import replace
+            original=state.command;state.command=replace(original,side=actual_side)
+            self.owner._chronology_source_commands.append((state.command,original))
         state.waiting_parent = bool(fact[20])
         state.active = fact[6] == 0 and not state.waiting_parent
         state.working_qty, state.working_price, state.working_trigger = fact[11:14]
@@ -162,14 +176,17 @@ class RustChronologyProjection:
         owner = self.owner
         step = decode_chronological_step_v1(payload, bar_index=bar, path=owner.chronology.path,
             opening_ns=int(owner.chronology.opening_ns[bar]), closing_ns=int(owner.idx.asi8[bar]),
-            n_symbols=len(owner.symbols), semantic_event_begin=self.native_cursor, require_details=True)
+            n_symbols=len(owner.symbols), semantic_event_begin=self.native_cursor, require_details=True,
+            profile=owner.chronology,owned_policy=getattr(owner,'_owned_projection',None) is not None)
         base = step.base_values()
         unprocessed = base["liquidated"] and (base["liquidation_bar"] < bar
             or any(row[0] == 3 and row[1] == 0 for row in step.records))
         views = decode_chronological_order_views_v1(views_payload, bar_index=bar,
             n_symbols=len(owner.symbols), legacy_event_count=base["event_count"],
-            command_count=len(self.commands), unprocessed_due_liquidation=unprocessed)
-        journal = decode_chronological_order_journal_v1(journal_payload, step=step, n_symbols=len(owner.symbols))
+            command_count=len(self.commands), unprocessed_due_liquidation=unprocessed,profile=owner.chronology,
+            owned_policy=getattr(owner,'_owned_projection',None) is not None)
+        journal = decode_chronological_order_journal_v1(journal_payload, step=step, n_symbols=len(owner.symbols),
+            profile=owner.chronology,owned_policy=getattr(owner,'_owned_projection',None) is not None)
         return self._consume_decoded(bar, step, views, journal)
 
     def _consume_decoded(self, bar, step, views, journal):
@@ -198,6 +215,7 @@ class RustChronologyProjection:
         # Existing adapter owns scalar/path reduction, not another account.
         scalar = {**base, "fills": (), "events": (), "active_orders": ()}
         owner._consume_legacy_step(bar, scalar)
+        if getattr(owner,'_owned_projection',None) is not None:owner._owned_projection.prefetch()
         events, fills = self._project_events(bar, step, views, journal)
         if owner.retain_fill_ledger:
             owner.fills.extend(fills)
@@ -214,7 +232,7 @@ class RustChronologyProjection:
             _need((state.working_qty, state.working_price, state.working_trigger) == row[4:7],
                   "working state disagrees with native order view")
             state.waiting_parent = bool(row[13]); state.active = not state.waiting_parent
-        owner._active_snapshot_cache = (self.materialize_active() if owner.emit_context_active_orders
+        owner._active_snapshot_cache = (self.materialize_active() if owner.emit_context_active_orders and getattr(owner,'_owned_projection',None) is None
                                         else owner.empty_active_orders)
         owner._projection.event_count = self.public_cursor
         owner._projection.event_cursor = (self.public_cursor - len(events), self.public_cursor)
@@ -313,16 +331,22 @@ class RustChronologyProjection:
                     fill = step.fills[fact[1]]
                     _need((fill[0], fill[1], fill[3]) == (code, fact[8], fact[22]), "native fill/fact identity")
                     command = state.command
+                    resolution=(owner._owned_projection.resolution(fact[21])
+                        if getattr(owner,'_owned_projection',None) is not None else None)
                     event = NativeFillEvent(timestamp=owner.idx[bar], symbol=owner.symbols[fill[1]],
                         side=OrderSide.BUY if fill[2] == 1 else OrderSide.SELL,
                         qty=fill[3], price=fill[4], fee=fill[5], order_id=command.order_id, tag=command.tag,
                         campaign_id=command.metadata.get("campaign_id"), cycle_id=command.metadata.get("cycle_id"),
                         level_id=command.metadata.get("level_id"), parent_order_id=command.parent_order_id,
                         oco_group_id=command.oco_group_id, metadata={**command.metadata, **_trace(owner, bar, point),
+                            **({'portfolio_target_resolution':resolution} if resolution is not None else {}),
+                            'native_source_command_index':fact[21],
+                            **({'strategy_id':command.strategy_id} if command.strategy_id is not None else {}),
                             "chronological_event_sequence": sequence, "fill_reason_code": fill[6],
                             "fill_ambiguity_code": fill[7], "native_order_type_code": fill[8]})
                     total = state.executed_qty + event.qty
-                    state.executed_price = (state.executed_price * state.executed_qty + event.price * event.qty) / total
+                    from ..core.entry_basis import updated_entry_basis
+                    state.executed_price = updated_entry_basis(state.executed_qty,state.executed_price,event.qty,event.price,total)
                     state.executed_qty = total; state.executed_fee += event.fee
                     fills.append(event)
                 if raw is not None and kind == raw[0]:

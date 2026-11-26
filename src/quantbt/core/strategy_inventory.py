@@ -39,6 +39,7 @@ class StrategyInventoryBook:
         self.enabled = False
         self.activation_fill_count = None
         self.currency_rounding = {}
+        self.quantity_scales = [0.0] * len(self.symbols)
         self.quantity_steps=None if quantity_steps is None else tuple(map(float,quantity_steps))
         if self.quantity_steps is not None and (len(self.quantity_steps)!=len(self.symbols)
                 or any(not math.isfinite(x) or x<0. for x in self.quantity_steps)):
@@ -75,6 +76,7 @@ class StrategyInventoryBook:
         self._quantity(delta,symbol)
         key = (owner, symbol)
         self.check_capacity(strategy_id, symbol)
+        self.quantity_scales[symbol] = max(self.quantity_scales[symbol],abs(delta))
         own = self.lots.setdefault(key, _OwnedInventory())
         own.fees += fee
         remaining = delta
@@ -84,7 +86,7 @@ class StrategyInventoryBook:
         keys = [key] + [k for k in self.lots if k != key and k[1] == symbol]
         for k in keys:
             lot = self.lots[k]
-            if not remaining or not lot.quantity or lot.quantity * remaining >= 0:
+            if not remaining or not lot.quantity or (lot.quantity>0.)==(remaining>0.):
                 continue
             closed = min(abs(remaining), abs(lot.quantity))
             signed = math.copysign(closed, remaining)
@@ -180,8 +182,11 @@ class StrategyInventoryBook:
                 fees=lot.fees,funding=lot.funding,terminated_mtm=lot.terminated_mtm,
                 adjustment=lot.adjustment,net_pnl=pnl))
         quantities = [sum(lot.quantity for (_,j),lot in self.lots.items() if j==i) for i in range(len(self.symbols))]
-        for actual,expected in zip(quantities,account_positions):
-            if not math.isclose(actual,expected,rel_tol=1e-12,abs_tol=1e-12):
+        for symbol,(actual,expected) in enumerate(zip(quantities,account_positions)):
+            scale=max(self.quantity_scales[symbol],abs(actual),abs(expected))
+            step=0.0 if self.quantity_steps is None else self.quantity_steps[symbol]
+            tolerance=max(8*math.ulp(scale) if scale else 0.0,step*1e-8)
+            if not math.isclose(actual,expected,rel_tol=0.0,abs_tol=tolerance):
                 raise ValueError('owned strategy quantity does not reconcile to account')
         pnl = sum(row['net_pnl'] for row in rows)
         if not math.isclose(pnl,account_pnl,rel_tol=1e-10,abs_tol=1e-9):

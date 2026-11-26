@@ -33,10 +33,16 @@ def test_cycle_spec_refuses_unsafe_contract(change):
         replace(spec(), **change)
 
 
-@pytest.mark.parametrize('backend', ['auto','rust','replay_certified',None])
+@pytest.mark.parametrize('backend', ['auto','replay_certified',None])
 def test_cycle_requires_explicit_python_backend_before_account(backend):
     with pytest.raises(ValueError, match='Python V4|python'):
         QuantBTEndpoint.native_event_dca_grid(spec(), execution_contract=clock(), native_backend=backend)
+
+
+def test_cycle_requires_actual_rust_owned_transport_before_account(monkeypatch):
+    monkeypatch.setattr('quantbt.backends._native_event_rust._require_r1_extension',lambda:object())
+    with pytest.raises(NotImplementedError,match='transport'):
+        QuantBTEndpoint.native_event_dca_grid(spec(),execution_contract=clock(),native_backend='rust')
 
 
 @pytest.mark.parametrize('execution_contract',[None,'event_lifecycle_v2_next_bar_close','event_lifecycle_v3_next_open'])
@@ -122,9 +128,10 @@ def test_direct_static_backend_refuses_fill_policy_before_market_or_account(monk
     runner=NativeEventBackend(NativeEventConfig(account=AccountConfig(initial_capital=1000.),
         native_backend='python',execution_contract=clock()))
     object.__setattr__(runner.config,'native_backend',backend)
+    if backend=='rust':monkeypatch.setattr('quantbt.backends._native_event_rust._require_r1_extension',lambda:object())
     def forbidden(*a,**kw):pytest.fail('unsupported policy constructed an account')
     monkeypatch.setattr(runner,'_create_reactive_session',forbidden)
-    with pytest.raises(ValueError,match='Python V4'):
+    with pytest.raises(NotImplementedError if backend=='rust' else ValueError,match='transport' if backend=='rust' else 'Python V4'):
         runner.run_order_commands(pd.date_range('2026-01-01',periods=4,freq='15min',tz='UTC'),
             [closing()],closes={'A':None})
 

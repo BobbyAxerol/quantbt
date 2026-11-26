@@ -1,5 +1,12 @@
 # Strategy inventory on a shared netting account
 
+**Current Rust source:** [report](upgrades/q121-16/RUST_OWNED_SOURCE_REPORT.md)
+adds the same owner-first NETTING contract inside FullSession for explicit
+V4/V5. Actual native fills/costs/funding drive inventory; callback views and
+target resolutions are detached native facts. Owner-only reduction cannot
+borrow other inventory. Tiny quantities use scaled reconciliation, not a
+global unit epsilon. Current core/installed acceptance remains separate.
+
 [Quantity/close successor](upgrades/q121-16/QUANTITY_LEGACY_SOURCE_REPORT.md)
 completes the named Python fractional-quantity source audit: declared lots close
 exactly across physical/owner/journal state, zero-step symbols retain valid

@@ -12,12 +12,16 @@ pub enum ModeledPathV1 {
     OLHC,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CommandIngressV1 { Open, CloseAfterFunding }
+
 #[derive(Clone, Eq)]
 pub struct ChronologicalOHLCV1 {
     opening_ns: Arc<[i64]>,
     view_start: usize,
     view_end: usize,
     path: ModeledPathV1,
+    ingress: CommandIngressV1,
 }
 
 impl std::fmt::Debug for ChronologicalOHLCV1 {
@@ -26,13 +30,14 @@ impl std::fmt::Debug for ChronologicalOHLCV1 {
             .debug_struct("ChronologicalOHLCV1")
             .field("opening_ns", &self.opening_ns())
             .field("path", &self.path)
+            .field("ingress", &self.ingress)
             .finish()
     }
 }
 
 impl PartialEq for ChronologicalOHLCV1 {
     fn eq(&self, other: &Self) -> bool {
-        self.opening_ns() == other.opening_ns() && self.path == other.path
+        self.opening_ns() == other.opening_ns() && self.path == other.path && self.ingress==other.ingress
     }
 }
 
@@ -45,6 +50,7 @@ impl ChronologicalOHLCV1 {
             view_start: 0,
             view_end,
             path,
+            ingress:CommandIngressV1::Open,
         }
     }
 
@@ -58,6 +64,30 @@ impl ChronologicalOHLCV1 {
         self.path
     }
 
+    #[must_use]
+    pub fn with_close_ingress(mut self)->Self {self.ingress=CommandIngressV1::CloseAfterFunding;self}
+
+    #[must_use]
+    pub const fn ingress(&self)->CommandIngressV1 {self.ingress}
+
+    #[must_use]
+    pub const fn contract_code(&self)->i64 {
+        match self.ingress {CommandIngressV1::Open=>CHRONOLOGICAL_CONTRACT_CODE_V1,
+            CommandIngressV1::CloseAfterFunding=>quantbt_domain::generated_close_ingress_contracts::CONTRACT_CODE}
+    }
+
+    #[must_use]
+    pub const fn contract_id(&self)->&'static str {
+        match self.ingress {CommandIngressV1::Open=>quantbt_domain::generated_chronology_contracts::CONTRACT_ID,
+            CommandIngressV1::CloseAfterFunding=>quantbt_domain::generated_close_ingress_contracts::CONTRACT_ID}
+    }
+
+    #[must_use]
+    pub const fn bundle_fingerprint(&self)->&'static str {
+        match self.ingress {CommandIngressV1::Open=>quantbt_domain::generated_chronology_contracts::CHRONOLOGY_BUNDLE_FINGERPRINT,
+            CommandIngressV1::CloseAfterFunding=>quantbt_domain::generated_close_ingress_contracts::CLOSE_INGRESS_BUNDLE_FINGERPRINT}
+    }
+
     /// Retain a nonempty local clock window without copying its source.
     pub fn window(&self, start: usize, end: usize) -> Result<Self, String> {
         if start >= end || end > self.view_end - self.view_start {
@@ -68,6 +98,7 @@ impl ChronologicalOHLCV1 {
             view_start: self.view_start + start,
             view_end: self.view_start + end,
             path: self.path,
+            ingress:self.ingress,
         })
     }
 }
@@ -391,8 +422,9 @@ impl FullSession {
     pub(super) fn validate_chronological_contract(&self) -> Result<(), String> {
         match (&self.chronology, self.event_contract_code) {
             (None, CONTRACT_EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE | CONTRACT_EVENT_LIFECYCLE_V3_NEXT_OPEN) => Ok(()),
-            (Some(_), CHRONOLOGICAL_CONTRACT_CODE_V1)
-                if self.execution_model == ExecutionModelPlanV1::legacy(self.slippage)? => Ok(()),
+            (Some(state), code)
+                if code==state.identity.profile.contract_code()
+                    && self.execution_model == ExecutionModelPlanV1::legacy(self.slippage)? => Ok(()),
             _ => Err("event clock requires its matching immutable chronology/profile and execution model".to_owned()),
         }
     }
@@ -476,7 +508,7 @@ impl FullSession {
             command_dispositions: Vec::new(),
             order_journal: Vec::new(),
         });
-        self.event_contract_code = CHRONOLOGICAL_CONTRACT_CODE_V1;
+        self.event_contract_code = preparation.profile.contract_code();
         self.margin_cache.valid = false;
         self.bump_derived_versions(DerivedAccountInvalidationV1 {
             risk: true,
@@ -491,7 +523,7 @@ impl FullSession {
             .ensure_ready()
             .map_err(|error| error.to_string())?;
         if self.chronology.is_none()
-            || self.event_contract_code != CHRONOLOGICAL_CONTRACT_CODE_V1
+            || self.chronology.as_ref().is_none_or(|state| self.event_contract_code != state.identity.profile.contract_code())
             || self.last_bar.is_some()
             || self.bar_transaction.is_some()
             || self.orders_len() != 0
@@ -517,7 +549,7 @@ impl FullSession {
             .ensure_ready()
             .map_err(|error| error.to_string())?;
         if self.chronology.is_none()
-            || self.event_contract_code != CHRONOLOGICAL_CONTRACT_CODE_V1
+            || self.chronology.as_ref().is_none_or(|state| self.event_contract_code != state.identity.profile.contract_code())
             || self.last_bar.is_some()
             || self.bar_transaction.is_some()
             || self.orders_len() != 0
@@ -868,7 +900,7 @@ impl FullSession {
             return Err("chronological post-fill equity/margin arithmetic overflow".to_owned());
         }
         let pure_reduction =
-            order.reduce_only() && current * delta < 0.0 && delta.abs() <= current.abs();
+            order.reduce_only() && current!=0.0 && delta!=0.0 && current.signum()!=delta.signum() && delta.abs() <= current.abs();
         Ok(
             if equity >= if pure_reduction { 0.0 } else { projected_im } {
                 0
@@ -952,7 +984,7 @@ impl FullSession {
             .records
             .push(ChronologyRecordV1::Liquidation(witness.clone()));
         state.liquidation = Some(witness);
-        self.liquidate(bar, reason);
+        self.liquidate(bar, reason)?;
         self.lifecycle_candidates.clear();
         self.lifecycle_indexes
             .append_live_priority_handles(&mut self.lifecycle_candidates);
@@ -1083,6 +1115,7 @@ impl FullSession {
             if !order.active || order.status != STATUS_PENDING {
                 continue;
             }
+            if !self.owned_can_cross(order) {continue;}
             let symbol = order.symbol as usize;
             let (threshold, above) = if matches!(
                 order.order_type as i64,
@@ -1204,6 +1237,24 @@ impl FullSession {
     }
 
     #[allow(clippy::too_many_arguments)]
+    fn chronological_ingress(&mut self,bar:usize,codes:&[i64],values:&[f64],expiry:CommandExpiryV1<'_>,
+        command_count:usize,sink:&mut DetailSink<'_>,cancel_scopes:Option<&CancelCreatorScopeV1>,
+        totals:&mut(f64,f64,i64,i64))->Result<(),String> {
+        let start=counts(sink);
+        let (targets,canceled)=self.owned_supersede_targets(codes,command_count,sink)?;
+        totals.3+=canceled;
+        self.chronological_span(sink,start);
+        if targets {
+            self.chronological_match(bar,sink,totals)?;
+            if self.liquidated {return Ok(());}
+        }
+        let start=counts(sink);
+        let (rejected,canceled)=self.process_commands(bar,codes,values,expiry,command_count,sink,cancel_scopes)?;
+        totals.2+=rejected;totals.3+=canceled;
+        self.chronological_span(sink,start);Ok(())
+    }
+
+    #[allow(clippy::too_many_arguments)]
     pub(super) fn step_chronological(
         &mut self,
         bar: usize,
@@ -1223,16 +1274,19 @@ impl FullSession {
         if (opening_observation && command_count != 0) || self.chronology.is_none() {
             return Err("chronological commands must follow the opening observation".to_owned());
         }
-        if self.event_contract_code != CHRONOLOGICAL_CONTRACT_CODE_V1
+        let close_ingress=self.chronology.as_ref().unwrap().identity.profile.ingress==CommandIngressV1::CloseAfterFunding;
+        if self.event_contract_code != self.chronology.as_ref().unwrap().identity.profile.contract_code()
             || self.execution_model != ExecutionModelPlanV1::legacy(self.slippage)?
         {
             return Err(
                 "chronology execution contract/model changed after configuration".to_owned(),
             );
         }
+        self.owned_begin_bar(bar)?;
         for index in 0..expiry.len() {
             self.validate_chronological_expiry(expiry.at(index).exact_ns())?;
         }
+        self.owned_note_sources(codes,command_count)?;
         buffers.clear();
         let state = self.chronology.as_mut().expect("chronological owner");
         state.records.clear();
@@ -1272,18 +1326,10 @@ impl FullSession {
                 self.chronological_risk(bar, LIQ_INTRABAR, &mut sink, &mut totals.3)?;
             self.chronological_span(&sink, start);
             if !opening_liquidated {
+                if !close_ingress {
+                    self.chronological_ingress(bar,codes,values,expiry,command_count,&mut sink,cancel_scopes,&mut totals)?;
+                }
                 let start = counts(&sink);
-                let (rejected, canceled) = self.process_commands(
-                    bar,
-                    codes,
-                    values,
-                    expiry,
-                    command_count,
-                    &mut sink,
-                    cancel_scopes,
-                )?;
-                totals.2 += rejected;
-                totals.3 += canceled;
                 self.chronological_expire(
                     bar,
                     self.chronology.as_ref().unwrap().point.opening_ns,
@@ -1330,6 +1376,7 @@ impl FullSession {
                             * self.funding(bar, symbol);
                         funding += cost;
                         self.observe_executed_funding(bar, symbol, position, cost);
+                        self.owned_observe_funding(symbol,cost)?;
                     }
                     if !funding.is_finite() || !(self.equity - funding).is_finite() {
                         return Err("chronological funding arithmetic overflow".to_owned());
@@ -1356,6 +1403,13 @@ impl FullSession {
                 self.chronological_span(&sink, start);
                 if !close_liquidated {
                     self.chronological_match(bar, &mut sink, &mut totals)?;
+                    if close_ingress && !self.liquidated {
+                        self.chronological_ingress(bar,codes,values,expiry,command_count,&mut sink,cancel_scopes,&mut totals)?;
+                        let start=counts(&sink);
+                        self.chronological_expire(bar,self.timestamp_ns(bar),&mut sink,&mut totals.3)?;
+                        self.chronological_span(&sink,start);
+                        self.chronological_match(bar,&mut sink,&mut totals)?;
+                    }
                 }
             }
         }
@@ -1368,6 +1422,7 @@ impl FullSession {
                 }
             }
         }
+        self.owned_record_mark(bar)?;
         self.last_bar = Some(bar);
         let snapshot = self.post_execution_account_snapshot(bar)?;
         Ok(FullStepResult {

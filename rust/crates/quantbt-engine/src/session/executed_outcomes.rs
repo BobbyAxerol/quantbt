@@ -143,9 +143,10 @@ impl EventOutcomeJournalV1 {
         before: f64,
         after: f64,
         multiplier: f64,
+        quantity_step: Option<f64>,
     ) {
         self.state.invalid |= self.state.positions[symbol] != before;
-        let delta = preview_position_delta(
+        let mut delta = preview_position_delta(
             before,
             self.state.average[symbol],
             if side == 1 { Side::Buy } else { Side::Sell },
@@ -153,6 +154,21 @@ impl EventOutcomeJournalV1 {
             price,
             multiplier,
         );
+        if let Some(step)=quantity_step {
+            let signed=qty*side as f64;
+            match super::owned_execution::normalize_quantity_v1(before+signed,step) {
+                Ok(expected)=> {
+                    delta.new_qty=expected;
+                    delta.new_avg_entry=if expected==0.0 {0.0}
+                        else if before==0.0 {price}
+                        else if before.signum()==signed.signum() {
+                            super::owned_execution::updated_entry_basis_v1(before,self.state.average[symbol],signed,price,expected)
+                        } else if before.signum()!=expected.signum() {price}
+                        else {self.state.average[symbol]};
+                }
+                Err(_)=>self.state.invalid=true,
+            }
+        }
         self.state.invalid |= delta.new_qty != after;
         self.state.average[symbol] = delta.new_avg_entry;
         self.state.positions[symbol] = after;
@@ -267,7 +283,7 @@ impl FullSession {
             return Err("native event outcome capture limit exceeds 16384 rows".to_owned());
         }
         if self.chronology.is_none()
-            || self.event_contract_code != CHRONOLOGICAL_CONTRACT_CODE_V1
+            || self.event_contract_code != self.chronological_profile().map_or(CHRONOLOGICAL_CONTRACT_CODE_V1,|p|p.contract_code())
             || self.last_bar.is_some()
             || self.bar_transaction.is_some()
             || self.orders_len() != 0
@@ -355,6 +371,7 @@ impl FullSession {
         before: f64,
         after: f64,
     ) {
+        let quantity_step=self.owned_execution.as_ref().map(|state|state.quantity_steps()[symbol]);
         if let Some(journal) = &mut self.executed_outcomes {
             journal.fill(
                 bar,
@@ -366,6 +383,7 @@ impl FullSession {
                 before,
                 after,
                 self.contract_sizes[symbol],
+                quantity_step,
             );
         }
     }

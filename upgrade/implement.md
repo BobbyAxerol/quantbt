@@ -57354,6 +57354,27 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Actual Rust owned source checkpoint /2026-11-26Asia/Saigon.**
+[Report](../docs/upgrades/q121-16/RUST_OWNED_SOURCE_REPORT.md) records existing
+FullSession V4/V5 owner lots, dynamic/partial protection, capacity, actual-state
+targets and versioned native outcomes.1218pure/27native tests;42invocations,
+35complete/5prefixes/2pre-owner failures;27original passes plus1cold revision.
+182raw packets cold,0newfinance; all15FAILs/source generations/costs retained.
+Nativef793c9b2/ELF354a06c0 is local qualified; current core/sdist/exact installed
+composition and final custody remain. All six groups stayOPEN for those gates;
+carry/correction/async/181-3-126/16.7/16.8retain scope. No CI/release/default
+promotion or arb/book/FFI work.
+
+**Actual Rust owned producer admission /2026-11-26Asia/Saigon.**
+[Finite admission](../docs/upgrades/q121-16/RUST_OWNED_COMPLETION_ADMISSION.md)
+followsad54d69e. Extend FullSession/existing typed bridge for actual owner lots,
+adaptive/partial TP-SL/group lifecycle, actual-state conditional targets,
+predeclared capacity and additive close ingress; no Python financial shadow.
+Offline one-job native compile/build is admitted; exact engine-unit/public
+rosters remain NOT_ADMITTED until frozen. Preserve all earlier generations/
+FAILs/costs and unrelated owner changes. Current core artifacts/installed/final
+and all six groups remain OPEN; no CI/release/default promotion/arb/book work.
+
 **Quantity/legacy successor admission /2026-11-26Asia/Saigon.**
 [Finite admission](../docs/upgrades/q121-16/QUANTITY_LEGACY_COMPLETION_ADMISSION.md)
 follows9e8cc348. Reproduce/fix declared-lattice Python inventory/episode/cycle

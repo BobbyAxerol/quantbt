@@ -49,10 +49,11 @@ def test_unsupported_spec_refuses(change):
 
 
 @pytest.mark.parametrize('backend',['rust','auto','replay_certified'])
-def test_unsupported_backend_refuses_before_account(backend):
+def test_backend_requires_qualified_policy_transport_before_account(monkeypatch,backend):
     idx,spec,_=inputs()
     clock=ChronologicalOHLCV1(tuple(int(v)-900_000_000_000 for v in idx.asi8),'OHLC')
-    with pytest.raises(ValueError,match='Python V4'):
+    if backend=='rust':monkeypatch.setattr('quantbt.backends._native_event_rust._require_r1_extension',lambda:object())
+    with pytest.raises(NotImplementedError if backend=='rust' else ValueError,match='transport' if backend=='rust' else 'Python V4'):
         QuantBTEndpoint.native_event_dca_grid(spec,execution_contract=clock,native_backend=backend)
 
 

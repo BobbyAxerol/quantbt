@@ -19,7 +19,13 @@ pub(super) fn snapshot(
         .map(|snapshot| {
             let (scope, calendar) =
                 binding(owner).map_err(pyo3::exceptions::PyValueError::new_err)?;
-            emit(py, snapshot, &scope, &calendar)
+            let payload=emit(py, snapshot, &scope, &calendar)?;
+            if owner.inner.owned_execution_view_v1().is_some() {
+                let bound=payload.bind(py).get_item("header")?.unwrap().cast_into::<PyDict>()?;
+                let binding=crate::owned_execution::binding(owner,py)?;
+                bound.update(binding.as_mapping())?;
+            }
+            Ok(payload)
         })
         .transpose()
 }
@@ -58,7 +64,9 @@ pub(super) fn binding(owner: &FullReactiveSessionCore) -> Result<(String, String
         &session.market.timestamps_ns[start..end],
     )
     .hex();
-    Ok((template.fingerprint_hex(), calendar))
+    let scope=session.owned_execution_view_v1().map_or_else(||template.fingerprint_hex(),
+        |state|quantbt_execution::chronological::owned_outcome_scope_v2(&template,state));
+    Ok((scope, calendar))
 }
 
 fn emit(

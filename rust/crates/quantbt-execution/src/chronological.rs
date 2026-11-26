@@ -22,6 +22,19 @@ use super::{
 pub const NATIVE_CHRONOLOGICAL_TEMPLATE_VERSION_V2: u16 = 2;
 pub const NATIVE_CHRONOLOGICAL_TEMPLATE_SCHEMA_V2: &str = "native-chronological-template-v2";
 
+/// New source binding; historical V4 template fingerprints remain exact.
+pub fn owned_outcome_scope_v2(template:&NativeChronologicalTemplateV2,
+    state:&quantbt_engine::session::owned_execution::NativeOwnedExecutionV1)->String {
+    let mut hash=FingerprintWriter::new();hash.bytes(b"native-owned-outcome-scope-v2");
+    hash.bytes(&template.fingerprint());hash.bytes(quantbt_domain::generated_owned_execution_contracts::OWNED_EXECUTION_FINGERPRINT.as_bytes());
+    for values in [state.quantity_steps(),state.minimum_quantities()] {
+        hash.usize(values.len());for value in values {hash.f64(*value);}
+    }
+    hash.bool(state.capacity_values().is_some());
+    if let Some(values)=state.capacity_values() {hash.usize(values.len());for value in values {hash.f64(*value);}}
+    hex_fingerprint(hash.finish())
+}
+
 /// Output-independent preparation. It never contains a mutable account/order
 /// owner, and all windows retain immutable market and clock storage by `Arc`.
 #[derive(Clone)]
@@ -219,6 +232,10 @@ fn policy_fingerprint(
     hash.u16(NATIVE_CHRONOLOGICAL_TEMPLATE_VERSION_V2);
     hash.u16(NATIVE_EXECUTION_PROTOCOL_VERSION_V1);
     hash.bytes(CHRONOLOGY_BUNDLE_FINGERPRINT.as_bytes());
+    if profile.contract_code()!=4 {
+        hash.bytes(b"additive-command-ingress-v1");hash.i64(profile.contract_code());
+        hash.bytes(profile.bundle_fingerprint().as_bytes());
+    }
     hash.u8(match profile.path() {
         ModeledPathV1::OHLC => 0,
         ModeledPathV1::OLHC => 1,

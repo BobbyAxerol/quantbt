@@ -14,6 +14,8 @@ pub mod enums;
 pub mod errors;
 pub mod execution_work;
 pub mod generated_chronology_contracts;
+pub mod generated_close_ingress_contracts;
+pub mod generated_owned_execution_contracts;
 pub mod generated_contracts;
 pub mod generated_product_contracts;
 pub mod identity_contract;

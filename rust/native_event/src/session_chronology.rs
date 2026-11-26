@@ -90,6 +90,34 @@ pub(crate) fn configuration_path(path: &str, fingerprint: &str) -> PyResult<Mode
     }
 }
 
+#[pyfunction]
+pub(crate) fn event_close_ingress_descriptor_v1(py:Python<'_>)->PyResult<Bound<'_,PyDict>> {
+    let d=event_chronology_descriptor_v1(py)?;
+    d.set_item("contract_id",quantbt_domain::generated_close_ingress_contracts::CONTRACT_ID)?;
+    d.set_item("contract_code",quantbt_domain::generated_close_ingress_contracts::CONTRACT_CODE)?;
+    d.set_item("bundle_fingerprint",quantbt_domain::generated_close_ingress_contracts::CLOSE_INGRESS_BUNDLE_FINGERPRINT)?;Ok(d)
+}
+
+pub(crate) fn configure_close(owner:&mut FullReactiveSessionCore,opening_ns:PyReadonlyArray1<'_,i64>,path:&str,
+    minima:PyReadonlyArray1<'_,f64>,fp:&str)->PyResult<()> {
+    if fp!=quantbt_domain::generated_close_ingress_contracts::CLOSE_INGRESS_BUNDLE_FINGERPRINT {
+        return Err(PyValueError::new_err("close ingress fingerprint mismatch"));
+    }
+    let path=configuration_path(path,CHRONOLOGY_BUNDLE_FINGERPRINT)?;
+    owner.inner.set_chronological_ohlc(ChronologicalOHLCV1::new(opening_ns.as_slice()?.to_vec(),path).with_close_ingress(),
+        minima.as_slice()?.to_vec()).map_err(PyValueError::new_err)?;
+    owner.chronology_order_views_enabled=false;owner.chronology_last_order_views=None;
+    owner.chronology_last_order_journal=None;owner.chronology_last_batch=None;Ok(())
+}
+
+fn contract_matches(owner:&FullReactiveSessionCore)->bool {
+    owner.inner.chronological_profile().is_some_and(|p|owner.inner.event_contract_code==p.contract_code())
+}
+
+fn max_reject(owner:&FullReactiveSessionCore)->i64 {
+    if owner.inner.owned_execution_view_v1().is_some() {13} else {8}
+}
+
 pub(crate) fn configure(
     owner: &mut FullReactiveSessionCore,
     opening_ns: PyReadonlyArray1<'_, i64>,
@@ -182,8 +210,7 @@ pub(crate) fn step_with_cancel_scopes(
     expiry: PyReadonlyArray1<'_, i64>,
     scopes: Option<&CancelCreatorScopeV1>,
 ) -> PyResult<Py<PyDict>> {
-    if owner.inner.chronological_profile().is_none()
-        || owner.inner.event_contract_code != CONTRACT_CODE
+    if !contract_matches(owner)
     {
         return Err(PyValueError::new_err(
             "configure the exact chronology bundle before stepping",
@@ -373,7 +400,7 @@ pub(crate) fn order_journal(
     let profile = owner.inner.chronological_profile().ok_or_else(|| {
         PyValueError::new_err("committed chronology order journal is missing its profile")
     })?;
-    if owner.inner.event_contract_code != CONTRACT_CODE
+    if !contract_matches(owner)
         || status.committed_bar != Some(identity.bar)
         || status.next_bar
             != identity
@@ -411,7 +438,7 @@ pub(crate) fn order_journal(
         .inner
         .timestamp_ns_at(identity.bar)
         .map_err(PyValueError::new_err)?;
-    emit_order_journal(
+    emit_order_journal_extended(
         py,
         identity.bar,
         records,
@@ -420,6 +447,7 @@ pub(crate) fn order_journal(
         opening,
         closing,
         owner.inner.market.n_symbols,
+        profile.bundle_fingerprint(),max_reject(owner),
     )
 }
 
@@ -434,6 +462,12 @@ fn emit_order_journal(
     closing: i64,
     symbols: usize,
 ) -> PyResult<Py<PyDict>> {
+    emit_order_journal_extended(py,bar,records,events,fills,opening,closing,symbols,CHRONOLOGY_BUNDLE_FINGERPRINT,8)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn emit_order_journal_extended(py:Python<'_>,bar:usize,records:Option<&[ChronologicalOrderTransitionV1]>,
+    events:i64,fills:i64,opening:i64,closing:i64,symbols:usize,bundle:&str,max_reject:i64)->PyResult<Py<PyDict>> {
     let bar = i64::try_from(bar)
         .map_err(|_| PyValueError::new_err("chronology order journal bar exceeds i64"))?;
     if events < 0 || fills < 0 {
@@ -493,7 +527,7 @@ fn emit_order_journal(
                 || ![0, 1].contains(&row.waiting_parent)
                 || (row.event_kind == 6 && row.waiting_parent != 0)
                 || row.source_command_index < -1
-                || !(0..=8).contains(&row.reject_code)
+                || !(0..=max_reject).contains(&row.reject_code)
                 || (!matches!(row.event_kind, 1 | 7) && row.reject_code != 0)
             {
                 return Err(PyValueError::new_err(
@@ -506,7 +540,7 @@ fn emit_order_journal(
     }
     let payload = PyDict::new(py);
     payload.set_item("schema", ORDER_JOURNAL_SCHEMA)?;
-    payload.set_item("bundle_fingerprint", CHRONOLOGY_BUNDLE_FINGERPRINT)?;
+    payload.set_item("bundle_fingerprint", bundle)?;
     payload.set_item("bar_index", bar)?;
     if let Some(records) = records {
         let rows = records
@@ -576,8 +610,7 @@ pub(crate) fn order_views(
         PyValueError::new_err("committed chronology order views are missing their base")
     })?;
     let status = owner.inner.runtime_status();
-    if owner.inner.chronological_profile().is_none()
-        || owner.inner.event_contract_code != CONTRACT_CODE
+    if !contract_matches(owner)
         || views.bar != identity.bar
         || status.committed_bar != Some(identity.bar)
         || status.next_bar
@@ -592,12 +625,13 @@ pub(crate) fn order_views(
             "chronology order views require their exact committed non-tentative boundary",
         ));
     }
-    emit_order_views(
+    emit_order_views_extended(
         py,
         views,
         retain_active,
         base.event_count,
         owner.inner.market.n_symbols,
+        owner.inner.chronological_profile().unwrap().bundle_fingerprint(),max_reject(owner),
     )
 }
 
@@ -704,6 +738,11 @@ fn emit_order_views(
     legacy_event_count: i64,
     symbols: usize,
 ) -> PyResult<Py<PyDict>> {
+    emit_order_views_extended(py,views,retain_active,legacy_event_count,symbols,CHRONOLOGY_BUNDLE_FINGERPRINT,8)
+}
+
+fn emit_order_views_extended(py:Python<'_>,views:&OrderViewsSnapshot,retain_active:bool,legacy_event_count:i64,
+    symbols:usize,bundle:&str,max_reject:i64)->PyResult<Py<PyDict>> {
     let bar = i64::try_from(views.bar)
         .map_err(|_| PyValueError::new_err("chronology order view bar exceeds i64"))?;
     if legacy_event_count < 0 {
@@ -732,7 +771,7 @@ fn emit_order_views(
                 || command.legacy_event_end <= command.legacy_event_start
                 || command.legacy_event_end > legacy_event_count
                 || (command.accepted && command.reject_code != 0)
-                || (!command.accepted && !(1..=8).contains(&command.reject_code))
+                || (!command.accepted && !(1..=max_reject).contains(&command.reject_code))
             {
                 return Err(PyValueError::new_err(
                     "chronology command dispositions have invalid completion evidence",
@@ -743,7 +782,7 @@ fn emit_order_views(
     }
     let payload = PyDict::new(py);
     payload.set_item("schema", ORDER_VIEWS_SCHEMA)?;
-    payload.set_item("bundle_fingerprint", CHRONOLOGY_BUNDLE_FINGERPRINT)?;
+    payload.set_item("bundle_fingerprint", bundle)?;
     payload.set_item("bar_index", bar)?;
     if retain_active {
         payload.set_item("active_orders", encode_active_orders(py, &views.active)?)?;
@@ -800,13 +839,13 @@ pub(crate) fn snapshot(
         if status.committed_bar != Some(identity.bar)
             || status.uncertain_bar.is_some()
             || status.tentative_bar.is_some()
-            || owner.inner.event_contract_code != CONTRACT_CODE
+            || !contract_matches(owner)
         {
             return Err(PyValueError::new_err(
                 "chronology snapshot is not at its committed owner boundary",
             ));
         }
-        emit(
+        emit_extended(
             py,
             base,
             &owner.chronology_buffers,
@@ -816,6 +855,7 @@ pub(crate) fn snapshot(
             opening,
             closing,
             owner.inner.market.n_symbols,
+            profile.contract_id(),profile.bundle_fingerprint(),max_reject(owner),
         )
     })();
     result.map_err(|error| output_error(owner, py, error))
@@ -930,6 +970,10 @@ fn validate_buffers(
     mask: u8,
     symbols: usize,
 ) -> PyResult<()> {
+    validate_buffers_extended(buffers,base,mask,symbols,8)
+}
+
+fn validate_buffers_extended(buffers:&full::StepBuffers,base:&FullStepResultCore,mask:u8,symbols:usize,max_reject:i64)->PyResult<()> {
     let fills = &buffers.fills;
     let events = &buffers.events;
     let nf = fills.order_id.len();
@@ -992,7 +1036,7 @@ fn validate_buffers(
             || events.target_id[i] < -1
             || events.symbol[i] < -1
             || events.symbol[i] >= symbols as i64
-            || !(0..=8).contains(&events.reject_code[i])
+            || !(0..=max_reject).contains(&events.reject_code[i])
     }) {
         return Err(PyValueError::new_err(
             "chronology typed row has invalid units or codes",
@@ -1039,6 +1083,12 @@ fn validate(
     closing: i64,
     symbols: usize,
 ) -> PyResult<i64> {
+    validate_extended(base,buffers,records,identity,opening,closing,symbols,8)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn validate_extended(base:&FullStepResultCore,buffers:&full::StepBuffers,records:&[ChronologyRecordV1],
+    identity:SnapshotIdentity,opening:i64,closing:i64,symbols:usize,max_reject:i64)->PyResult<i64> {
     finite(&[
         base.equity,
         base.fee,
@@ -1101,7 +1151,7 @@ fn validate(
             "chronology snapshot has inconsistent counters, cursors or base projections",
         ));
     }
-    validate_buffers(buffers, base, identity.output_mask, symbols)?;
+    validate_buffers_extended(buffers, base, identity.output_mask, symbols,max_reject)?;
     let mut budget = TupleBudget::default();
     budget.add(43)?;
     if let Some(positions) = &base.positions {
@@ -1373,11 +1423,18 @@ fn emit(
     closing: i64,
     symbols: usize,
 ) -> PyResult<Py<PyDict>> {
-    let count = validate(base, buffers, records, identity, opening, closing, symbols)?;
+    emit_extended(py,base,buffers,records,identity,path,opening,closing,symbols,CONTRACT_ID,CHRONOLOGY_BUNDLE_FINGERPRINT,8)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn emit_extended(py:Python<'_>,base:&FullStepResultCore,buffers:&full::StepBuffers,records:&[ChronologyRecordV1],
+    identity:SnapshotIdentity,path:ModeledPathV1,opening:i64,closing:i64,symbols:usize,contract_id:&str,bundle:&str,
+    max_reject:i64)->PyResult<Py<PyDict>> {
+    let count = validate_extended(base, buffers, records, identity, opening, closing, symbols,max_reject)?;
     let chronology = PyDict::new(py);
     chronology.set_item("schema", SNAPSHOT_SCHEMA)?;
-    chronology.set_item("bundle_fingerprint", CHRONOLOGY_BUNDLE_FINGERPRINT)?;
-    chronology.set_item("contract_id", CONTRACT_ID)?;
+    chronology.set_item("bundle_fingerprint", bundle)?;
+    chronology.set_item("contract_id", contract_id)?;
     chronology.set_item("bar_index", identity.bar as i64)?;
     chronology.set_item(
         "path",

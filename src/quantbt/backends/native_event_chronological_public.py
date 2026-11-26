@@ -30,7 +30,7 @@ def advance_static(backend, *, owner, selection, compiled, ordered, idx):
         first = 0
         while first < len(idx):
             backend._runtime_safe_point()
-            if len(owner.scheduled.get(first, ())) > 4096:
+            if not owner._batch_chronology_capable or len(owner.scheduled.get(first, ())) > 4096:
                 owner.process_bar(first)
                 owner.release_bar_payload(first)
                 owner.execution_counters["static_native_step_compat_bars"] = (
@@ -64,6 +64,8 @@ def static_metadata(selection, owner):
             static_python_financial_steps=0, native_batch_max_bars=16)
         if owner.execution_counters.get("static_native_step_compat_bars", 0):
             metadata["static_execution_transport"] = "bounded_batch_with_declared_native_step_compat"
+        if not owner._batch_chronology_capable:
+            metadata.update(static_execution_transport='native_chronology_typed_steps_owned_v1',native_batch_max_bars=0)
     return metadata
 
 
@@ -118,6 +120,8 @@ def run_static(backend, *, chronology, compiled, commands, level, plan, selectio
 
 def project_result(result, *, session, commands, report_level):
     metadata = result.metadata
+    execution_backend = 'rust' if getattr(session, '_owned_projection', None) is not None else 'python'
+    if getattr(session,'_owned_projection',None) is not None:session._owned_projection.refresh_reporting()
     profile = session.chronology
     metadata["chronological_profile_v1"] = profile.to_metadata()
     metadata["execution_policy_fingerprint"] = profile.fingerprint
@@ -140,7 +144,7 @@ def project_result(result, *, session, commands, report_level):
             consumed_total_per_symbol=tuple(map(float,session._capacity_total)))
     if any(command.actual_fill_group is not None for command in commands):
         metadata['actual_fill_groups_v1']=dict(schema='actual-fill-groups-result-v1',
-            inventory='exclusive_symbol',basis='actual_entry_fill_vwap',backend='python',
+            inventory='exclusive_symbol',basis='actual_entry_fill_vwap',backend=execution_backend,
             simultaneous_strategy_inventory=False,partial_liquidity=False,
             active={symbol:dict(group_id=lease.group_id,quantity=lease.quantity,basis=lease.basis)
                     for symbol,lease in session.actual_fill_groups.items()})
@@ -149,7 +153,7 @@ def project_result(result, *, session, commands, report_level):
             policy='close_group_on_flat_fill',scope=('strategy_symbol_group' if inventory is not None and inventory.enabled else 'symbol_and_group'),
             closed_groups=sorted(session.closed_order_groups),
             future_placements='reject',partial_reduction='keep_group_open',
-            backend='python',campaign_inventory_segregation=bool(inventory is not None and inventory.enabled))
+            backend=execution_backend,campaign_inventory_segregation=bool(inventory is not None and inventory.enabled))
     metadata["lifecycle_counters"].update(fill_count=int(session.fill_count),
         event_count=int(session.event_count), rejected_count=int(session.rejected_count),
         canceled_count=int(session.canceled_count))

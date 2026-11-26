@@ -55,14 +55,24 @@ def _coverage(intervals, count):
     _need(cursor == count, "complete phase coverage")
 
 
-def validate_chronology_descriptor(value):
+def wire_binding(profile=None):
+    from ..core.event_chronology_contract import ChronologicalOHLCV1
+    from ..core.close_ingress import CloseIngressOHLCV1,EVENT_LIFECYCLE_V5_CLOSE_CHRONOLOGICAL
+    from ..core.generated_close_ingress_contracts import CLOSE_INGRESS_BUNDLE_FINGERPRINT
+    if type(profile) is CloseIngressOHLCV1:return EVENT_LIFECYCLE_V5_CLOSE_CHRONOLOGICAL,5,CLOSE_INGRESS_BUNDLE_FINGERPRINT
+    _need(profile is None or type(profile) is ChronologicalOHLCV1,'exact chronology profile type')
+    return EVENT_LIFECYCLE_V4_CHRONOLOGICAL,4,CHRONOLOGY_BUNDLE_FINGERPRINT
+
+
+def validate_chronology_descriptor(value,*,profile=None):
+    contract,code,bundle=wire_binding(profile)
     fields = {"schema", "contract_id", "contract_code", "bundle_fingerprint", "routes",
               "snapshot_schema", "legacy_registry_unchanged"}
     _need(isinstance(value, Mapping) and set(value) == fields, "exact descriptor fields")
     _need(value["schema"] == DESCRIPTOR_SCHEMA and value["snapshot_schema"] == SCHEMA, "descriptor version")
-    _need(value["contract_id"] == EVENT_LIFECYCLE_V4_CHRONOLOGICAL, "descriptor contract")
-    _need(type(value["contract_code"]) is int and value["contract_code"] == 4, "descriptor code")
-    _need(value["bundle_fingerprint"] == CHRONOLOGY_BUNDLE_FINGERPRINT, "descriptor bundle")
+    _need(value["contract_id"] == contract, "descriptor contract")
+    _need(type(value["contract_code"]) is int and value["contract_code"] == code, "descriptor code")
+    _need(value["bundle_fingerprint"] == bundle, "descriptor bundle")
     _need(tuple(value["routes"]) == ("full_session_typed_step",), "descriptor route")
     _need(value["legacy_registry_unchanged"] is True, "frozen legacy registry")
     return True
@@ -85,17 +95,19 @@ class ChronologyStepSnapshotV1:
 
 
 def decode_chronological_step_v1(payload, *, bar_index, path, opening_ns, closing_ns,
-                                n_symbols, semantic_event_begin=None, require_details=False):
+                                n_symbols, semantic_event_begin=None, require_details=False,profile=None,owned_policy=False):
     """Validate one native snapshot against the caller's admitted exact clocks."""
     _integer(bar_index); _integer(n_symbols, 1)
+    contract,_,bundle=wire_binding(profile)
+    _need(type(owned_policy) is bool,'explicit owned codec binding')
     _integer(opening_ns, I64_MIN + 1); _integer(closing_ns, I64_MIN + 1)
     _need(opening_ns < closing_ns and path in {"OHLC", "OLHC"}, "declared clock/path")
     _need(isinstance(payload, Mapping) and set(payload) == {"base", "chronology"}, "exact envelope fields")
     wire = payload["chronology"]
     _need(isinstance(wire, Mapping) and set(wire) == STEP_FIELDS, "exact snapshot fields")
-    _need(wire["schema"] == SCHEMA and wire["contract_id"] == EVENT_LIFECYCLE_V4_CHRONOLOGICAL,
+    _need(wire["schema"] == SCHEMA and wire["contract_id"] == contract,
           "snapshot schema/contract")
-    _need(wire["bundle_fingerprint"] == CHRONOLOGY_BUNDLE_FINGERPRINT, "snapshot bundle")
+    _need(wire["bundle_fingerprint"] == bundle, "snapshot bundle")
     _need(_integer(wire["bar_index"]) == bar_index and wire["path"] == path, "exact bar/path")
     source = payload["base"]
     if isinstance(source, Mapping):
@@ -146,7 +158,7 @@ def decode_chronological_step_v1(payload, *, bar_index, path, opening_ns, closin
         for row in events:
             _need(isinstance(row, tuple) and len(row) == 6, "event row shape")
             _integer(row[0], 0, 7); _integer(row[1], 0, 3)
-            _integer(row[2], -1); _integer(row[3], -1); _integer(row[4], -1, n_symbols - 1); _integer(row[5], 0, 8)
+            _integer(row[2], -1); _integer(row[3], -1); _integer(row[4], -1, n_symbols - 1); _integer(row[5], 0, 13 if owned_policy else 8)
         filled = [row for row in events if row[0] == 4]
         _need(len(filled) == base["fill_count"], "one native FILL event per actual fill")
         if fills is not None:

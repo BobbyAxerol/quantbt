@@ -5,6 +5,17 @@
 historical920bd464/43e54acsource/artifact/history evidence remains intact.
 No CI/release/push/default promotion, optimizer, private strategy, arb/book run.
 
+## Actual Rust producer source successor
+
+[Report](RUST_OWNED_SOURCE_REPORT.md): FullSession ownership, adaptive protection,
+partial capacity, actual-state portfolio targets and V5 ingress.1218pure/27native
+tests PASS;42invocations/35complete returns/5prefixes/2pre-owner failures,
+27original passes plus1cold oracle revision across named generations.
+182raw packets cold,0newfinance. All15FAIL records and three native wheels/
+consumers remain. Nativef793c9b2/ELF354a06c0 is locally qualified; current core/
+sdist/whole installed composition still pending. All six broad groups stayOPEN
+for final acceptance; older pending source rows below are historical checkpoints.
+
 ## Quantity and causal close Python source successor
 
 [Report](QUANTITY_LEGACY_SOURCE_REPORT.md) repairs actual stale-safety execution,
@@ -124,3 +135,7 @@ Both full inherited SHA reads PASS367,441files/13,779,071,194bytes each. Host PI
 ## Quantity and causal close source custody
 
 Both full inherited SHA reads PASS367,795files/13,816,913,239bytes each. Host PID/FD/maps checks154/153processes find no active scratch owner. Exact inactive scratch retirement removed0entries/0links; scratch0. Available13,026,258,944->13,025,972,224bytes; observed delta-286,720bytes, not an inferred recovery. Custody329.688s/317,620,224byte RSS; source cumulative778.229s before publication, separate runtime101.499s. Current688member source is20changed/3added/665unchanged versus685.1196pure/architecture/docs and45invocations/39accepted own originals or cold oracle revisions,142raw packets read cold are retained. All source, raw accounts, FAILs, logs, prior artifacts, active environments, offline dependencies and protected Codex history remain. Private quantity-legacy-04 publication/final-validation/exit receipts bind this checkpoint. Actual Rust transport, current artifacts/installed/final broad groups remain OPEN. No CI/release/default promotion.
+
+## Actual Rust source/native custody
+
+Two full inherited SHA reads PASS371,184files/14,286,639,769bytes each. Host PID/FD/maps checks148/155processes; exact inactive scratch retirement814entries/1links, scratch0. Available12,060,430,336->12,509,372,416bytes, observed recovery+448,942,080bytes. Custody342.133s/RSS323,866,624bytes; source cumulative1709.392s. Source690members,1218pure/27native tests,42public invocations/28accepted originals or cold revision across named generations,182raw packets cold. All source/raw/FAILs/exact artifacts/three consumers/offline cache/private data/protected Codex history remain. Current core/sdist/exact installed final composition remains pending; all six groups OPEN. No CI/release/default promotion.

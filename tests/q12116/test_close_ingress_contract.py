@@ -45,10 +45,11 @@ def test_migration_retains_initial_and_outside_dispositions_without_inventing_co
         source_contract='event_lifecycle_v2_next_bar_close',timestamp_role='effective_bar_label',opening_ns=opening,path='OHLC')
     assert result.commands==() and [x[-1] for x in result.dispositions]==['INITIAL_SNAPSHOT_NOT_EXECUTABLE','OUTSIDE_TAPE']
     assert len(result.source_commands)==2 and result.calendar_ns==tuple(map(int,idx.asi8))
-def test_new_native_request_refuses_before_account_construction():
+def test_missing_new_native_transport_refuses_before_account_construction(monkeypatch):
     from quantbt.backends.native_event import NativeEventConfig
     from quantbt.core.schema import AccountConfig
     _,_,profile=fixture()
+    monkeypatch.setattr('quantbt.backends._native_event_rust._require_r1_extension',lambda:object())
     with pytest.raises(NotImplementedError,match='transport'):
         NativeEventConfig(account=AccountConfig(initial_capital=1000.),execution_contract=profile,native_backend='rust')
 def test_existing_facade_prepares_the_explicit_close_profile_without_an_account():

@@ -1,5 +1,14 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**26November actual Rust source:** [report](RUST_OWNED_SOURCE_REPORT.md) adds
+explicit Rust with the exact owned-execution descriptor. Use V4 for effective
+open or `CloseIngressOHLCV1` for close after funding/standing orders.
+`PortfolioConditionalV1` uses `backend='native_event', native_backend='rust'`.
+Old native wheels without descriptors refuse; version0.4.4alone is insufficient.
+Local nativef793c9b2/ELF354a06c0 is verified; core/installed acceptance follows.
+Legacy migration requires an explicit timestamp role; stored V2/V3/static DCA
+histories do not become chronological.
+
 **26November quantity/close Python source:** [report](QUANTITY_LEGACY_SOURCE_REPORT.md)
 introduces `CloseIngressOHLCV1` through the existing event facade. Standing
 orders traverse declared OHLC/OLHC; new commands enter only after close funding/

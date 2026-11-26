@@ -56,13 +56,29 @@ def require_python_v4(chronology, backend, runtime='legacy_python_loop'):
                          "(native_backend='python', ChronologicalOHLCV1, legacy_python_loop)")
 
 
+def require_chronological_owner(chronology,backend,runtime='legacy_python_loop'):
+    if backend!='rust':return require_python_v4(chronology,backend,runtime)
+    if not isinstance(chronology,ChronologicalOHLCV1) or runtime!='legacy_python_loop':
+        raise ValueError('owned execution requires an explicit chronological full account owner')
+    from ..backends._native_event_rust import _require_r1_extension
+    from ..backends.native_owned_execution import require_support
+    from ..backends.native_event_chronology_wire import validate_chronology_descriptor
+    from .close_ingress import CloseIngressOHLCV1
+    native=_require_r1_extension();require_support(native)
+    if isinstance(chronology,CloseIngressOHLCV1) and not callable(getattr(native.FullReactiveSessionCore,'set_close_ingress_ohlc_v1',None)):
+        raise NotImplementedError('close ingress transport requires its versioned native setter')
+    descriptor=(native.event_close_ingress_descriptor_v1() if isinstance(chronology,CloseIngressOHLCV1)
+        else native.event_chronology_descriptor_v1())
+    validate_chronology_descriptor(descriptor,profile=chronology)
+
+
 def validate_fill_group_commands(commands, chronology, backend, runtime='legacy_python_loop', *, complete_batch=True):
     if isinstance(chronology,ChronologicalOHLCV1) and chronology.fill_capacity is not None:
         if any(c.actual_fill_group is not None for c in commands):
             raise ValueError('actual_fill_vwap_v1 requires full eligible fills; use OwnedProtectionV2 for partial capacity')
     if any(command.close_group_on_flat_fill or command.actual_fill_group is not None
            or command.strategy_id is not None for command in commands):
-        require_python_v4(chronology,backend,runtime)
+        require_chronological_owner(chronology,backend,runtime)
     if complete_batch and any(command.actual_fill_group is not None for command in commands):
         from .fill_group_policy import validate_actual_fill_batch
         validate_actual_fill_batch(commands)

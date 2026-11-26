@@ -113,6 +113,33 @@ def round_trip(cold):
         closes=[[100.], [110.], [110.]], realized=20., ids=[2**90+7, "exit"])
 
 
+@pytest.mark.parametrize('contract',['event_lifecycle_v4_chronological','event_lifecycle_v5_close_chronological'])
+def test_v2_native_rule_binding_keeps_old_sources_and_rejects_rule_tampering(cold,contract):
+    result,payload=round_trip(cold)
+    old=result.metadata[KEY]
+    generated=importlib.import_module(cold.source.__package__+'.generated_owned_execution_contracts')
+    binding=dict(source_binding_version=2,execution_contract_id=contract,
+        owned_execution_fingerprint=generated.OWNED_EXECUTION_FINGERPRINT,quantity_steps=(.001,))
+    result.metadata.update(execution_contract_id=contract,native_event_outcome_binding_v2=dict(binding))
+    payload['header'].update(binding)
+    source=build(cold,result,payload)
+    assert type(source) is cold.source.EventOutcomeSourceV2
+    assert source.result_identity!=old.result_identity
+    result.metadata[KEY]=source
+    cold.dispatcher.produce_completed_outcomes(result)
+    assert pickle.loads(pickle.dumps(source))==source
+    result.metadata[KEY]=old
+    with pytest.raises(cold.Invalid,match='downgraded'):cold.dispatcher.produce_completed_outcomes(result)
+    result.metadata[KEY]=replace(source,quantity_steps=(.01,))
+    with pytest.raises(cold.Invalid,match='binding differs'):cold.dispatcher.produce_completed_outcomes(result)
+
+
+def test_v1_authority_does_not_accept_a_new_clock_without_rule_binding(cold):
+    result,_=round_trip(cold)
+    result.metadata['execution_contract_id']='event_lifecycle_v5_close_chronological'
+    with pytest.raises(cold.Unavailable):cold.dispatcher.produce_completed_outcomes(result)
+
+
 def liquidation(cold):
     result, payload = recorded(cold, [[0, 0, 0, 0, 0], [1, 1, 0, 0, 1], [2, 2, 0, 0, 2],
                            [3, 3, 2, 0, -1], [4, 3, 3, -1, -1]],

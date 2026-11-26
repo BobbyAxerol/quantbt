@@ -1,5 +1,14 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**26November: actual Rust owned source/local native producer successor.**
+[Report](RUST_OWNED_SOURCE_REPORT.md): FullSession V4/V5 ownership, adaptive/
+partial protection, capacity and actual-state portfolio targets.1218pure/
+27native tests PASS;42invocations/35complete returns/5prefixes/2pre-owner failures.
+27original passes plus1cold revision;182packets cold,0newfinance, all15FAILs
+preserved. Nativef793c9b2/ELF354a06c0 is local CPython3.12/Linux qualified.
+Current core/sdist/installed composition pending; six groups/16.7/16.8OPEN.
+Older notices retain historical scopes. No CI/release/default promotion.
+
 **26November: quantity/causal-close Python source successor, unbuilt.**
 [Report](QUANTITY_LEGACY_SOURCE_REPORT.md) / [admission](QUANTITY_LEGACY_COMPLETION_ADMISSION.md).
 Declared lot closure, actual stale-safety execution, flat-price false win,

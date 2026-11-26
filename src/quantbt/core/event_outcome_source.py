@@ -24,6 +24,7 @@ _FLAGS = ("complete", "invalid", "non_fill_liquidation")
 _VECTORS = ("terminal_positions", "terminal_unrealized")
 _BINDINGS = ("native_scope_identity", "native_calendar_identity")
 _HEADER = {"schema", *_COUNTERS, *_AMOUNTS, *_FLAGS, *_VECTORS, *_BINDINGS}
+_RULE_BINDINGS_V2=('source_binding_version','execution_contract_id','owned_execution_fingerprint','quantity_steps')
 _AUTHORITY = dict(backend="native_event", execution_contract_id="event_lifecycle_v4_chronological",
                   report_level="audit", audit_sink="memory", native_event_backend_resolved="rust")
 
@@ -39,10 +40,23 @@ def _finite(value, label):
         raise OutcomeInvalid("finite native event amount required: " + label)
 
 
-def event_authority(result):
+def event_authority(result,source=None,*,binding=None):
     metadata = getattr(result, "metadata", None)
-    if not isinstance(metadata, Mapping) or any(metadata.get(k) != v for k, v in _AUTHORITY.items()):
-        raise OutcomeUnavailable("native event outcomes require Rust chronological V4 memory audit authority")
+    authority=dict(_AUTHORITY)
+    if type(source) is EventOutcomeSourceV2:
+        binding={k:getattr(source,k) for k in _RULE_BINDINGS_V2}
+    if binding is not None:
+        if (not isinstance(binding,Mapping) or set(binding)!=set(_RULE_BINDINGS_V2)
+                or binding['source_binding_version']!=2
+                or binding['execution_contract_id'] not in ('event_lifecycle_v4_chronological','event_lifecycle_v5_close_chronological')):
+            raise OutcomeInvalid('exact versioned native clock/rule binding required')
+        authority['execution_contract_id']=binding['execution_contract_id']
+        if not isinstance(metadata,Mapping) or metadata.get('native_event_outcome_binding_v2')!=dict(binding):
+            raise OutcomeInvalid('native event clock/rule binding differs from source')
+    elif isinstance(metadata,Mapping) and 'native_event_outcome_binding_v2' in metadata:
+        raise OutcomeInvalid('native event rule-bound source cannot be downgraded to V1')
+    if not isinstance(metadata, Mapping) or any(metadata.get(k) != v for k, v in authority.items()):
+        raise OutcomeUnavailable("native event outcomes require matching Rust chronological memory audit authority")
     if metadata.get("audit_detail_truncated") is True:
         raise OutcomeUnavailable("native event actual fill detail is truncated")
     return metadata
@@ -260,6 +274,25 @@ class EventOutcomeSourceV1:
         return data
 
 
+@dataclass(frozen=True,slots=True,kw_only=True)
+class EventOutcomeSourceV2(EventOutcomeSourceV1):
+    """Same actual-delta facts, additionally bound to native clock/lot rules."""
+    source_binding_version: int = 2
+    execution_contract_id: str
+    owned_execution_fingerprint: str
+    quantity_steps: tuple[float,...]
+
+    def __post_init__(self):
+        from .generated_owned_execution_contracts import OWNED_EXECUTION_FINGERPRINT
+        if (type(self.source_binding_version) is not int or self.source_binding_version!=2
+                or self.execution_contract_id not in ('event_lifecycle_v4_chronological','event_lifecycle_v5_close_chronological')
+                or self.owned_execution_fingerprint!=OWNED_EXECUTION_FINGERPRINT
+                or type(self.quantity_steps) is not tuple or len(self.quantity_steps)!=len(self.symbols)
+                or any(type(q) is not float or not math.isfinite(q) or q<0. for q in self.quantity_steps)):
+            raise OutcomeInvalid('invalid native clock/quantity/owned-execution rule binding')
+        EventOutcomeSourceV1.__post_init__(self)
+
+
 def build_event_outcome_source(*, payload, result, currency, market_identity, policy_identity):
     """Bind a native snapshot, without importing an account or replaying prices."""
     if payload is None:
@@ -267,7 +300,9 @@ def build_event_outcome_source(*, payload, result, currency, market_identity, po
     if type(payload) is not dict or set(payload) != {"header", "integers", "financial"}:
         raise OutcomeInvalid("exact native event payload fields required")
     header = payload["header"]
-    if type(header) is not dict or set(header) != _HEADER or header["schema"] != _SCHEMA:
+    v2=type(header) is dict and header.get('source_binding_version')==2
+    expected=_HEADER|set(_RULE_BINDINGS_V2) if v2 else _HEADER
+    if type(header) is not dict or set(header) != expected or header["schema"] != _SCHEMA:
         raise OutcomeInvalid("exact native event header fields/schema required")
     if header["invalid"] is True:
         raise OutcomeInvalid("native event outcome arithmetic is invalid")
@@ -278,7 +313,9 @@ def build_event_outcome_source(*, payload, result, currency, market_identity, po
             or integer.dtype != np.dtype("<i8") or financial.dtype != np.dtype("<f8")
             or integer.shape != (rows, 5) or financial.shape != (rows, 8)):
         raise OutcomeInvalid("native event fact dtype/shape mismatch; no implicit casting")
-    metadata = event_authority(result)
+    binding={k:header[k] for k in _RULE_BINDINGS_V2} if v2 else None
+    if binding is not None:binding['quantity_steps']=tuple(binding['quantity_steps'])
+    metadata = event_authority(result,binding=binding)
     if header["native_scope_identity"] != metadata.get("native_event_outcome_scope_identity"):
         raise OutcomeInvalid("native producer scope identity mismatch")
     for name, expected in (("market", market_identity), ("policy", policy_identity)):
@@ -292,11 +329,12 @@ def build_event_outcome_source(*, payload, result, currency, market_identity, po
         raise OutcomeUnavailable("automatic native event outcomes require the exact full executed scope")
     paths, closes = event_path_identities(result, symbols)
     values = dict(header)
+    if v2:values['quantity_steps']=tuple(values['quantity_steps'])
     for name in _VECTORS:
         if type(values[name]) not in (tuple, list):
             raise OutcomeInvalid("native event terminal header vectors required")
         values[name] = tuple(values[name])
-    source = EventOutcomeSourceV1(currency=currency, symbols=symbols, calendar_ns=calendar,
+    source = (EventOutcomeSourceV2 if v2 else EventOutcomeSourceV1)(currency=currency, symbols=symbols, calendar_ns=calendar,
         opening_ns=calendar[0], closing_ns=calendar[-1], **values,
         integer_data=integer.tobytes(order="C"), financial_data=financial.tobytes(order="C"),
         paths_identity=paths, closes_identity=closes, fills_identity=event_fills_identity(result),

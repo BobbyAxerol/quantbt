@@ -36,7 +36,8 @@ pub(super) fn validate_input(
     expiry: &[i64],
 ) -> Result<OwnedChunk, String> {
     let status = owner.inner.runtime_status();
-    if owner.inner.chronological_profile().is_none()
+    if owner.inner.owned_execution_view_v1().is_some()
+        || owner.inner.chronological_profile().is_none()
         || owner.inner.event_contract_code != CONTRACT_CODE
         || owner.inner.output_mask != 7
         || !owner.chronology_order_views_enabled

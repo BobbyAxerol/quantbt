@@ -271,13 +271,19 @@ class NativeEventConfig:
         clock = get_event_clock_contract(self.execution_contract)
         if isinstance(self.execution_contract,CloseIngressOHLCV1):
             requested=str(self.native_backend or os.environ.get('QUANTBT_NATIVE_BACKEND','auto')).lower().strip()
-            if requested!='python':
+            if requested=='rust':
+                from ..core.order_group_policy import require_chronological_owner
+                require_chronological_owner(self.execution_contract,requested,self.reactive_runtime)
+            elif requested!='python':
                 raise NotImplementedError('close-ingress native transport is not yet qualified; explicit Python is required')
         if clock.contract_id in CHRONOLOGICAL_CONTRACT_IDS:
             if not isinstance(self.execution_contract, ChronologicalOHLCV1):
                 raise ValueError("V4 requires a ChronologicalOHLCV1 request with explicit path and opening clocks")
             requested = str(self.native_backend or os.environ.get("QUANTBT_NATIVE_BACKEND", "auto")).lower().strip()
-            if self.execution_contract.fill_capacity is not None and requested!='python':
+            if self.execution_contract.fill_capacity is not None and requested=='rust':
+                from ..core.order_group_policy import require_chronological_owner
+                require_chronological_owner(self.execution_contract,requested,self.reactive_runtime)
+            elif self.execution_contract.fill_capacity is not None and requested!='python':
                 raise NotImplementedError('predeclared candle capacity currently requires explicit Python V4; native transport is not qualified')
             if requested == "replay_certified" or self.reactive_runtime != "legacy_python_loop":
                 raise NotImplementedError("chronological V4 does not support replay or numeric co-runtime execution")
@@ -706,6 +712,7 @@ class _ReactiveOrderState:
     policy_disabled: bool = False
     cancelled_qty: float = 0.0
     target_units: Optional[float] = None
+    target_reducing: bool = False
 
 
 def _compact_score_command(command: OrderCommand) -> OrderCommand:
@@ -1590,6 +1597,7 @@ class _NativeEventReactiveSession:
                 from .portfolio_target import resolve
                 if not resolve(self,bar,state):continue
             command = state.command
+            reducing = command.reduce_only or getattr(state,'target_reducing',False)
             if command.side is None or command.order_type is None:
                 continue
             from .owned_protection import ready_to_fill
@@ -1632,7 +1640,7 @@ class _NativeEventReactiveSession:
             original_working_qty = float(state.working_qty)
             qty = original_working_qty
             side_sign = command.side.sign
-            if command.reduce_only:
+            if reducing:
                 current = self.current_pos[state.symbol_col]
                 if self.strategy_inventory is not None and self.strategy_inventory.enabled:
                     current=self.strategy_inventory.quantity(command.strategy_id,state.symbol_col)
@@ -1652,11 +1660,15 @@ class _NativeEventReactiveSession:
                 if command.tif not in (TimeInForce.GTC,TimeInForce.GTD):
                     self._cancel_state(bar,state,'cancel',ORDER_STATUS_CANCELED,command)
                 continue
-            parent_fully_filled = qty + 1e-12 >= original_working_qty
+            if self.chronology is not None:
+                requested_leaves=(normalize_lot_quantity(original_working_qty,step) if step>0. else original_working_qty)
+                parent_fully_filled=qty>=requested_leaves
+            else:
+                parent_fully_filled = qty + 1e-12 >= original_working_qty
             if command.tif is TimeInForce.FOK and not parent_fully_filled:
                 self._cancel_state(bar, state, "cancel", ORDER_STATUS_CANCELED, command)
                 continue
-            if (capacity_configured(self) and not command.reduce_only
+            if (capacity_configured(self) and not reducing
                     and qty<self.constraints.min_qty[state.symbol_col]):
                 state.status=ORDER_STATUS_REJECTED;state.reject_code=13
                 self._event(bar,command,'reject',state.status,reject_code=13);self._terminalize_state(state)
@@ -1669,7 +1681,7 @@ class _NativeEventReactiveSession:
             close = float(self.market_arrays.closes[bar, state.symbol_col] if self._chronology_prices is None
                           else self._chronology_prices[state.symbol_col])
             trade_notional = abs(delta) * float(exec_price) * cs
-            if (self.chronology is not None and not command.reduce_only
+            if (self.chronology is not None and not reducing
                 and trade_notional < self.constraints.min_notional[state.symbol_col]):
                 state.status = ORDER_STATUS_REJECTED
                 state.reject_code = REJECT_MIN_NOTIONAL_AT_FILL
@@ -1679,7 +1691,7 @@ class _NativeEventReactiveSession:
             fee_cost = trade_notional * float(self.fee_rates[state.symbol_col])
             if self.chronology is not None:
                 allows_fill = margin_allows_fill(self, bar, state.symbol_col, delta, float(exec_price),
-                                                  fee_cost, command.reduce_only)
+                                                  fee_cost, reducing)
             else:
                 required, cur_im = self._margin_required(bar, state.symbol_col, delta, float(exec_price), fee_cost)
                 allows_fill = _event_margin_allows_fill(
@@ -2239,7 +2251,8 @@ class NativeEventBackend:
         self._backend_selection = resolve_native_event_backend(
             requested=config.native_backend,
             backend_policy=config.backend_policy,
-            workload_id=("event_chronological_v4" if config.chronology is not None else "event_python_callback_v2_v3"),
+            workload_id=('event_chronological_close_v5' if isinstance(config.chronology,CloseIngressOHLCV1)
+                else "event_chronological_v4" if config.chronology is not None else "event_python_callback_v2_v3"),
             execution_contract_id=get_event_clock_contract(config.execution_contract).contract_id,
             required_capabilities=(() if config.chronology is None else _CHRONOLOGY_RUST_CAPABILITIES),
             defer_explicit_error=True,
@@ -3676,7 +3689,8 @@ class NativeEventBackend:
         static_selection = resolve_native_event_backend(
             requested=self.config.native_backend,
             backend_policy=self.config.backend_policy,
-            workload_id=("event_chronological_v4" if chronology is not None else "event_static_tape_v2_v3"),
+            workload_id=('event_chronological_close_v5' if isinstance(chronology,CloseIngressOHLCV1)
+                else "event_chronological_v4" if chronology is not None else "event_static_tape_v2_v3"),
             execution_contract_id=clock.contract_id,
             strategy_mode="static_commands",
             profile=level,

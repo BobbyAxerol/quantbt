@@ -1,4 +1,25 @@
 {
+  "rust_owned_source_completion": {
+    "status": "SOURCE_AND_LOCAL_NATIVE_VERIFIED_CORE_INSTALLED_FINAL_PENDING",
+    "report": "docs/upgrades/q121-16/RUST_OWNED_SOURCE_REPORT.md",
+    "source_tests": 1218,
+    "native_tests": 27,
+    "financial_invocations": 42,
+    "actual_accounts": 40,
+    "complete_returns": 35,
+    "actual_stopped_prefixes": 5,
+    "pre_owner_failures": 2,
+    "original_oracle_passes": 27,
+    "cold_oracle_revisions": 1,
+    "retained_FAIL_records": 15,
+    "raw_packets_cold": 182,
+    "native_wheel_sha256": "f793c9b2bf91756ff75eff53d1ac215b0f31f71bb386846ac46b920dc32c5f4e",
+    "native_elf_sha256": "354a06c0dbfabe5038c1d4bdbefec429d32b47ea35b4058b38c1af7de598be6c",
+    "core_sdist_installed_final": "PENDING",
+    "all_six_broad_workstreams": "OPEN",
+    "general_carry_correction_async": "UNCHANGED_OPEN",
+    "ci_release_calls": 0
+  },
   "quantity_legacy_source_completion": {
     "status": "PYTHON_SOURCE_VERIFIED_ARTIFACTS_NOT_BUILT",
     "date": "2026-11-26 Asia/Saigon",

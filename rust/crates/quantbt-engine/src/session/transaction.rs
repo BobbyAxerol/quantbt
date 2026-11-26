@@ -16,6 +16,7 @@ pub(super) struct MutableBarCheckpoint {
     causal_clock: Option<super::causal_clock::CausalClock>,
     chronology: Option<super::chronology::ChronologyStateV1>,
     executed_outcomes: Option<super::executed_outcomes::EventOutcomeCheckpointV1>,
+    owned_execution: Option<super::owned_execution::OwnedExecutionCheckpointV1>,
     positions: Vec<f64>,
     equity: f64,
     liquidated: bool,
@@ -47,6 +48,7 @@ impl MutableBarCheckpoint {
             causal_clock: session.causal_clock.clone(),
             chronology: session.chronology.clone(),
             executed_outcomes: session.outcome_checkpoint(),
+            owned_execution: session.owned_execution.as_ref().map(|state|state.checkpoint()),
             positions: session.positions.clone(),
             equity: session.equity,
             liquidated: session.liquidated,
@@ -77,6 +79,9 @@ impl MutableBarCheckpoint {
         session.causal_clock.clone_from(&self.causal_clock);
         session.chronology.clone_from(&self.chronology);
         session.restore_outcome_checkpoint(self.executed_outcomes.as_ref());
+        if let (Some(state),Some(checkpoint))=(&mut session.owned_execution,&self.owned_execution) {
+            state.restore(checkpoint);
+        }
         session.positions.clone_from(&self.positions);
         session.equity = self.equity;
         session.liquidated = self.liquidated;

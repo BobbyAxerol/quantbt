@@ -11,12 +11,16 @@ CAPTURE_LIMIT = 16_384
 
 
 def _policy(owner, currency):
-    return canonical_json(dict(schema="quantbt.native_event.outcome_policy.v1", currency=currency,
+    value=dict(schema="quantbt.native_event.outcome_policy.v1", currency=currency,
         chronology=owner.chronology.to_metadata(), initial_equity=owner.initial_capital,
         maintenance_ratio=owner.maintenance_ratio, slippage=owner.slippage,
         use_funding=owner.use_funding, multipliers=owner.contract_sizes.tolist(),
         leverages=owner.leverages.tolist(), fees=owner.fee_rates.tolist(),
-        quantity_constraints=owner.constraints.as_dict()))
+        quantity_constraints=owner.constraints.as_dict())
+    if getattr(owner,'_native_owned_configured',False):
+        from ..core.generated_owned_execution_contracts import OWNED_EXECUTION_FINGERPRINT
+        value['owned_execution_fingerprint']=OWNED_EXECUTION_FINGERPRINT
+    return canonical_json(value)
 
 
 def _market(owner, policy_json):
@@ -44,7 +48,7 @@ def initialize_capture(owner, *, requested, capabilities, currency):
         return
     started = perf_counter_ns()
     if owner.chronology is None or not owner.window.is_full:
-        owner._executed_outcome_reason = "native outcomes require a full chronological V4 account scope"
+        owner._executed_outcome_reason = "native outcomes require a full chronological account scope"
         return
     if capabilities.get(CAPABILITY) is not True:
         owner._executed_outcome_reason = "installed native wheel lacks " + CAPABILITY
@@ -64,6 +68,15 @@ def initialize_capture(owner, *, requested, capabilities, currency):
     if type(scope) is not str or len(scope) != 64 or any(c not in "0123456789abcdef" for c in scope):
         raise RuntimeError("native outcome producer returned an invalid scope identity")
     owner._executed_outcome_scope_identity = scope
+    owner._executed_outcome_rule_binding=None
+    if getattr(owner,'_native_owned_configured',False):
+        binding=owner._core.owned_execution_binding_v1()
+        from ..core.event_contracts import get_event_clock_contract
+        from ..core.generated_owned_execution_contracts import OWNED_EXECUTION_FINGERPRINT
+        expected=dict(source_binding_version=2,execution_contract_id=get_event_clock_contract(owner.chronology).contract_id,
+            owned_execution_fingerprint=OWNED_EXECUTION_FINGERPRINT,quantity_steps=tuple(map(float,owner.constraints.qty_step)))
+        if binding!=expected:raise OutcomeInvalid('native execution rules differ from prepared outcome inputs')
+        owner._executed_outcome_rule_binding=expected
     owner._executed_outcome_capture = True
     owner._executed_outcome_reason = None
     owner._executed_outcome_prepare_ns = perf_counter_ns()-started
@@ -79,7 +92,7 @@ def attach_outcome_source(result, *, session):
         result.metadata["executed_outcome_unavailable_reason"] = getattr(session,
             "_executed_outcome_reason", "complete native event outcome facts were not retained")
         return
-    from ..core.event_outcome_source import EventOutcomeSourceV1, build_event_outcome_source
+    from ..core.event_outcome_source import EventOutcomeSourceV1,EventOutcomeSourceV2, build_event_outcome_source
     started = perf_counter_ns()
     payload = session._core.executed_outcome_snapshot_v1()
     session._executed_outcome_last_payload = payload
@@ -95,6 +108,8 @@ def attach_outcome_source(result, *, session):
     metadata["native_event_outcome_market_identity"] = session._executed_outcome_market_identity
     metadata["native_event_outcome_policy_identity"] = session._executed_outcome_policy_identity
     metadata["native_event_outcome_scope_identity"] = session._executed_outcome_scope_identity
+    if getattr(session,'_executed_outcome_rule_binding',None) is not None:
+        metadata['native_event_outcome_binding_v2']=dict(session._executed_outcome_rule_binding)
     try:
         source = build_event_outcome_source(payload=payload, result=result,
             currency=session._executed_outcome_currency,
@@ -103,7 +118,7 @@ def attach_outcome_source(result, *, session):
     except OutcomeUnavailable as error:
         metadata["executed_outcome_unavailable_reason"] = str(error)
         source = getattr(error, "executed_outcome_source", None)
-        if type(source) is EventOutcomeSourceV1:
+        if type(source) in (EventOutcomeSourceV1,EventOutcomeSourceV2):
             metadata["executed_outcome_source_v1"] = source
             metadata["native_event_executed_outcomes_v1"] = source.to_metadata()
             session._executed_outcome_last_payload = None

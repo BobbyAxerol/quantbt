@@ -101,6 +101,18 @@ def test_capacity_and_reconciliation_fail_loudly():
     with pytest.raises(ValueError,match='NAV'):book.snapshot(prices=(100.,),account_positions=(1.,),account_pnl=99.)
 
 
+def test_tiny_unconstrained_units_preserve_material_closed_basis_and_realization():
+    book=StrategyInventoryBook(('A',),(1.,));book.enable()
+    fill(book,'alpha',1e-200,1e200,.001)
+    fill(book,'alpha',-5e-201,1.1e200,.00055)
+    assert book.quantity('alpha',0)==5e-201
+    assert book.lots[('alpha',0)].basis==1e200
+    assert book.lots[('alpha',0)].realized==pytest.approx(.05)
+    fill(book,'alpha',-5e-201,1.1e200,.00055)
+    result=book.snapshot(prices=(1.1e200,),account_positions=(0.,),account_pnl=.0979)
+    assert result['rows'][0]['quantity']==0. and result['rows'][0]['realized_pnl']==pytest.approx(.1)
+
+
 @pytest.mark.parametrize('value',['', ' ', '__account__',3,True])
 def test_strategy_identity_is_typed_and_never_silently_erased(value):
     with pytest.raises(ValueError,match='strategy_id'):
@@ -134,3 +146,12 @@ def test_group_retirement_is_strategy_scoped_not_account_flat():
     close_group_after_fill(owner,1,NS(command=command,symbol_col=0))
     assert canceled==['a'] and group_is_closed(owner,command)
     assert not group_is_closed(owner,replace(command,strategy_id='b'))
+def test_quantity_reconciliation_cannot_hide_material_tiny_units_at_equal_basis():
+    from quantbt.core.strategy_inventory import StrategyInventoryBook
+    book=StrategyInventoryBook(['A'],[1.],quantity_steps=[0.])
+    book.enable()
+    book.fill(strategy_id='alpha',symbol=0,delta=1e-200,price=1e200,fee=0.,bar=0,order_id='entry')
+    assert book.snapshot(prices=[1e200],account_positions=[1e-200],account_pnl=0.)['quantity_reconciled']
+    import pytest
+    with pytest.raises(ValueError,match='quantity does not reconcile'):
+        book.snapshot(prices=[1e200],account_positions=[0.],account_pnl=0.)

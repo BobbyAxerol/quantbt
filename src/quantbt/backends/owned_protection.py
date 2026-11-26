@@ -30,7 +30,10 @@ def admits(owner,command,*,commit=False):
     qty=owner.strategy_inventory.quantity(command.strategy_id,col)
     if lease is not None:
         if lease.policy!=policy:return False
-        if lease.closing and not command.reduce_only:return False
+        if lease.closing and not command.reduce_only:
+            if command.portfolio_target is None:return False
+            from .portfolio_target import desired_units,reduces_inventory
+            if not reduces_inventory(desired_units(owner,command),qty):return False
         if command.reduce_only:
             facts=owner.parent_outcomes.lookup(command.parent_order_id)
             if facts is None or (facts.terminal and not facts.ever_filled):return False
@@ -69,7 +72,7 @@ def after_fill(owner,bar,state):
 
 def ready_to_fill(owner,state):
     c=state.command
-    if c.owned_protection is None or c.reduce_only:return True
+    if c.owned_protection is None or c.reduce_only or getattr(state,'target_reducing',False):return True
     kinds=set()
     for child in owner.pending:
         if not owner._is_pending(child) or not managed(child) or key(child.command)!=key(c):continue

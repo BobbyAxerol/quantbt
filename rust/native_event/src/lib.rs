@@ -14,6 +14,7 @@ mod chronological_output;
 mod chronological_public_score;
 mod chronological_request;
 mod event_outcomes;
+mod owned_execution;
 mod execution_runner_work;
 mod execution_work_capture;
 mod feedback_financial;
@@ -113,6 +114,8 @@ fn capabilities(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
     values.set_item("financial_revised_audit_v1", true)?;
     values.set_item("financial_bar_controller_actual_work_v1", true)?;
     values.set_item("native_event_chronological_step_v1", true)?;
+    values.set_item("native_event_owned_execution_v1", true)?;
+    values.set_item("native_event_close_ingress_v1", true)?;
     values.set_item("native_event_cancel_creator_scope_v1", true)?;
     values.set_item("native_event_chronological_order_views_v1", true)?;
     values.set_item("native_event_chronological_order_journal_v1", true)?;
@@ -8074,6 +8077,32 @@ impl FullReactiveSessionCore {
         )
     }
 
+    fn set_close_ingress_ohlc_v1(&mut self,opening_ns:PyReadonlyArray1<'_,i64>,path:&str,
+        minimum_notionals:PyReadonlyArray1<'_,f64>,bundle_fingerprint:&str)->PyResult<()> {
+        session_chronology::configure_close(self,opening_ns,path,minimum_notionals,bundle_fingerprint)
+    }
+
+    #[pyo3(signature=(steps,minima,capacity,retain,limit,fingerprint))]
+    #[allow(clippy::too_many_arguments)]
+    fn set_owned_execution_v1(&mut self,steps:PyReadonlyArray1<'_,f64>,minima:PyReadonlyArray1<'_,f64>,
+        capacity:Option<PyReadonlyArray1<'_,f64>>,retain:bool,limit:usize,fingerprint:&str)->PyResult<()> {
+        owned_execution::configure(self,steps,minima,capacity,retain,limit,fingerprint)
+    }
+
+    fn register_owned_commands_v1(&mut self,owners:usize,codes:PyReadonlyArray2<'_,i64>,
+        values:PyReadonlyArray2<'_,f64>,fingerprint:&str)->PyResult<()> {
+        owned_execution::register(self,owners,codes,values,fingerprint)
+    }
+
+    #[pyo3(signature=(details=false))]
+    fn owned_execution_snapshot_v1(&self,py:Python<'_>,details:bool)->PyResult<Py<PyDict>> {
+        owned_execution::snapshot(self,py,details)
+    }
+
+    fn owned_execution_binding_v1<'py>(&self,py:Python<'py>)->PyResult<Bound<'py,PyDict>> {
+        owned_execution::binding(self,py)
+    }
+
     #[pyo3(signature=(bar,codes,values,expiry,*,cancel_scope_command_indices=None,cancel_scope_offsets=None,cancel_scope_creator_indices=None))]
     #[allow(clippy::too_many_arguments)]
     fn step_chronological_v1(
@@ -10377,6 +10406,8 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
         session_chronology::event_chronology_descriptor_v1,
         module
     )?)?;
+    module.add_function(wrap_pyfunction!(session_chronology::event_close_ingress_descriptor_v1,module)?)?;
+    module.add_function(wrap_pyfunction!(owned_execution::owned_execution_descriptor_v1,module)?)?;
     module.add_function(wrap_pyfunction!(run_fill_replay_v2_native, module)?)?;
     module.add_function(wrap_pyfunction!(
         financial_replay::run_financial_account_v1,
