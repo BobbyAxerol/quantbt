@@ -1,5 +1,11 @@
 # Compare isolated strategy accounts and pooled cross margin
 
+**Current installed qualification:** [report](upgrades/q121-16/STRATEGY_MARGIN_INSTALLED_REPORT.md)
+joins704source,273pure per installed target,43original packets cold per target
+and two new actual short/slippage/funding/liquidation comparisons. Core0cba96d5/
+sdist14d4771f/native9e29b7ef. Required host cleanup/terminal custody is named
+there; older source-only artifact-pending statements are superseded in scope.
+
 `QuantBTEndpoint.backtest` and `simulate` accept `strategy_margin_plan=` for
 explicit Python `native_event` orders on V4/V5 modeled candle chronology.
 `mode='both'` returns both models from one call. Each isolated strategy owns

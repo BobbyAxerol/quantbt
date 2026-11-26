@@ -1,5 +1,11 @@
 # General portfolio execution upgrade
 
+**Current margin artifact successor:** [installed report](upgrades/q121-16/STRATEGY_MARGIN_INSTALLED_REPORT.md)
+qualifies704-member core0cba96d5/sdist14d4771f with native04,273pure/43original
+packets cold per target and two new three-account comparisons. This closes
+the named isolated/cross Python static margin artifact gap below. Ordinary
+portfolio allocation and wider hedge/native/FX/general outcomes retain scope.
+
 **Strategy margin comparison:** [public contract](strategy_margin.md) and
 [source report](upgrades/q121-16/STRATEGY_MARGIN_PAIR_REPORT.md) add explicit
 isolated strategy accounts and an actual pooled cross NETTING account through

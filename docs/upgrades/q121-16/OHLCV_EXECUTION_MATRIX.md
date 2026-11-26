@@ -237,3 +237,11 @@ maintenance first crossing/residual, two-symbol contagion, opposite netting,
 funding and all four V4/V5 x OHLC/OLHC conditional cases.704-member artifact
 proof, native/partial/async/general FX/hedge/restore remain OPEN. Existing
 allocation/close-target and frozen old V2/V3 results keep their contracts.
+# Current installed margin comparison
+
+[Installed report](STRATEGY_MARGIN_INSTALLED_REPORT.md) qualifies the named
+isolated/cross Python V4/V5 static linear-perpetual contract on core0cba96d5/
+sdist14d4771f/native04:704sources,273pure/43original packets cold per target,
+two new actual three-account comparisons. Source-only artifact pending below
+is historical. Ordinary portfolio allocation, native/partial/async/general
+hedge/FX/restore and frozen V2/V3 numerical limits are not promoted.

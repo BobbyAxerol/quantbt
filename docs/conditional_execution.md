@@ -294,3 +294,10 @@ liquidation closes through the shared fill commit, preserves residual and
 halts that account. Partial-liquidation/native general-margin remain OPEN.
 See [source evidence](upgrades/q121-16/STRATEGY_MARGIN_PAIR_REPORT.md);
 704-member artifacts are pending at this checkpoint.
+# Current installed margin successor
+
+[Installed report](upgrades/q121-16/STRATEGY_MARGIN_INSTALLED_REPORT.md) joins
+704-member core0cba96d5/sdist14d4771f/native04:273pure and43original packets cold
+per target, plus one new three-account short/slippage/funding/liquidation
+comparison per target. The named source-only artifact gap below is superseded.
+General native/partial liquidation and ordinary allocation limits remain.

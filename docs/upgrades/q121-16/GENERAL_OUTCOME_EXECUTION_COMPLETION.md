@@ -154,3 +154,11 @@ posting conservation guard using their actual original pages; no financial
 rerun. New corruption controls mutate lots/basis/realized terminal facts.
 The refused corrected-funded request stays OPEN until a versioned native
 capability, actual engine controls and exact new native artifact qualify it.
+# Current installed isolated/cross margin successor
+
+[Installed report](STRATEGY_MARGIN_INSTALLED_REPORT.md) qualifies704-member
+core0cba96d5/sdist14d4771f/native04,273pure/43original packets cold per target,
+and two new complete three-account short/slippage/funding/liquidation returns.
+The finite Python V4/V5 margin artifact gate below is superseded. General
+import/product/corrected-funded episode/package/FX/async/durable restore and
+wider native execution remain OPEN; this is not whole-program acceptance.

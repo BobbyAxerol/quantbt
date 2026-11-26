@@ -1,4 +1,65 @@
 {
+  "strategy_margin_installed": {
+    "status": "SCOPED_INSTALLED_VERIFIED_EXIT_CUSTODY_REQUIRED",
+    "base_commit": "140e6aa269570c5cf7dc6998a8902b369deeb148",
+    "report": "docs/upgrades/q121-16/STRATEGY_MARGIN_INSTALLED_REPORT.md",
+    "lane": ".maturin/q121-16-8/attempt-002/strategy-margin-installed-06",
+    "source_members": 704,
+    "pure_nodes_per_target": 273,
+    "original_packets_cold_per_target": 43,
+    "new_public_calls": 2,
+    "new_physical_accounts": 6,
+    "new_complete_comparisons": 2,
+    "source_plus_installed_public_calls": 14,
+    "source_plus_installed_physical_accounts": 40,
+    "source_plus_installed_complete_comparisons": 13,
+    "source_plus_installed_complete_account_returns": 39,
+    "retained_source_stopped_authorities": 1,
+    "successful_account_replays": 0,
+    "new_build_retries": 0,
+    "new_financial_retries": 0,
+    "core_artifacts": {
+      "sdist": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/strategy-margin-installed-06/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "14d4771f198d4dca984df2febfaa67c944bd374602b263b3edcf25be8a6562c8"
+      },
+      "sdist-wheel": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/strategy-margin-installed-06/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "0cba96d55f230e98dd1c0c05dcbe018172afd1a239d8fe3fa8be95ada284f9f4"
+      },
+      "wheel": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/strategy-margin-installed-06/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "0cba96d55f230e98dd1c0c05dcbe018172afd1a239d8fe3fa8be95ada284f9f4"
+      }
+    },
+    "core_artifact_receipt_sha256": "a66fc73b4052094020aab0beaa9f4d9f6a0f25c13e374457bb6cbc4785362d0d",
+    "targets": {
+      "sdist-wheel": {
+        "core_sha256": "0cba96d55f230e98dd1c0c05dcbe018172afd1a239d8fe3fa8be95ada284f9f4",
+        "native_elf_sha256": "24494e1ca7ed0329a39f3515a88ae0cb65fdc75e60138ce17097066be712ec66",
+        "native_wheel_sha256": "9e29b7efbf17b51a2b05fdf21e8486cd00f73b00b68fadbb1daab23302c2e426",
+        "target": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/strategy-margin-installed-06/consumers/sdist-wheel/site"
+      },
+      "wheel": {
+        "core_sha256": "0cba96d55f230e98dd1c0c05dcbe018172afd1a239d8fe3fa8be95ada284f9f4",
+        "native_elf_sha256": "24494e1ca7ed0329a39f3515a88ae0cb65fdc75e60138ce17097066be712ec66",
+        "native_wheel_sha256": "9e29b7efbf17b51a2b05fdf21e8486cd00f73b00b68fadbb1daab23302c2e426",
+        "target": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/strategy-margin-installed-06/consumers/wheel/site"
+      }
+    },
+    "scope": "explicit_python_static_linear_perpetual_v4_v5_isolated_cross_netting_full_audit",
+    "both_margin_models_implemented": true,
+    "scoped_installed_qualified": true,
+    "native_builds": 0,
+    "whole_requested_program_complete": false,
+    "whole_general_outcome_complete": false,
+    "durable_financial_restore_complete": false,
+    "whole_native_general_margin_complete": false,
+    "old_legacy_numerics_certified": false,
+    "ci_release_push_calls": 0,
+    "retired_consumers_require_reinstallation": true,
+    "cleanup_required": ".maturin/q121-16-8/attempt-002/strategy-margin-installed-06/closure/final-validation.json"
+  },
   "strategy_margin_source": {
     "status": "SCOPED_SOURCE_VERIFIED_EXIT_CUSTODY_REQUIRED",
     "base_commit": "47590f3af1c8a32408ff2467e779b6d4b8764363",

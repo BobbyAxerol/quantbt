@@ -57354,6 +57354,26 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Strategy margin installed admission /2026-11-26UTC.**
+[Finite admission](../docs/upgrades/q121-16/STRATEGY_MARGIN_INSTALLED_ADMISSION.md)
+follows140e6aa:704-member offline core wheel/sdist and one sdist-wheel, exact
+native04pair,273pure/42original packets cold per target. Admit two new short/
+slippage/funding/liquidation comparisons, at most6actual physical owners;
+freeze literal oracles before finance. After qualification retire only the two
+superseded697consumer sites, preserve exact artifacts/evidence/dependencies,
+require two-read host custody and cleanup. NoCI/release/nativebuild/promotion.
+
+**Strategy margin installed result /2026-11-26UTC.**
+[Report](../docs/upgrades/q121-16/STRATEGY_MARGIN_INSTALLED_REPORT.md):704-member
+core0cba96d5/sdist14d4771f/native04;273pure/43original packets cold per target,
+two new complete three-account short/slippage/funding/liquidation comparisons.
+Source+installed14public invocations/40actual owners/13complete comparisons,
+one original stopped audit authority and all raw failures retained. Exact
+origins/RECORD/privacy and two-read terminal custody/cleanup required; only two
+superseded697consumer sites may be retired, exact artifacts/logs preserved.
+Finite Python margin/current artifacts qualified; general outcome/restore/
+native/partial/async/FX/hedge/whole16.7/16.8remainOPEN. NoCI/release/promotion.
+
 **Both strategy margin models, source admission /2026-11-26UTC.**
 [Finite admission](../docs/upgrades/q121-16/STRATEGY_MARGIN_PAIR_ADMISSION.md)
 follows47590f3and the owner's isolated-then-cross comparison requirement.

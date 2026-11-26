@@ -1,5 +1,15 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**26November: isolated/cross margin current installed successor.**
+[Report](STRATEGY_MARGIN_INSTALLED_REPORT.md) /
+[result](strategy_margin_installed_result.json):704-member core0cba96d5/
+sdist14d4771f/native9e29b7ef/ELF24494e1c;273pure/43original packets cold per
+target; two new complete installed three-account returns. Source+installed
+total14public invocations/40actual owners/13complete comparisons; failures
+and original cold repairs retained. Finite Python V4/V5 margin and current
+artifacts qualified; wider native/general outcome/restore and whole16.7/16.8
+remainOPEN. Require named terminal host custody/cleanup. NoCI/release/promotion.
+
 **26November: isolated/cross strategy margin source successor, unbuilt.**
 [Report](STRATEGY_MARGIN_PAIR_REPORT.md) / [result](strategy_margin_pair_result.json):
 704source/273pure;12public invocations/34actual physical Python owners,

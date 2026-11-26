@@ -389,3 +389,11 @@ keeps historical zero-equity termination. Legacy V2/V3 remains reproducible;
 new chronology verification uses explicit V4/V5. New704-source installed proof
 is pending; broader native/general outcome/restore limits remain in the
 [source report](STRATEGY_MARGIN_PAIR_REPORT.md). No default migration occurred.
+# Current installed strategy margin
+
+The [installed704-member pair](STRATEGY_MARGIN_INSTALLED_REPORT.md) now
+qualifies the explicit `StrategyMarginPlanV1` route:core0cba96d5/sdist14d4771f/
+native04,273pure and43original packets cold per target. Use `mode='both'` on
+existing Python V4/V5 orders backtest/simulate. Historical697consumers may be
+retired by the named host gate; reinstall their retained artifacts before any
+rerun. No implicit default/legacy numerical migration or CI/release occurred.

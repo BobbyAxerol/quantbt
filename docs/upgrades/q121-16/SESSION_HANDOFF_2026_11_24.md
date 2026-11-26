@@ -1,5 +1,16 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Current margin installed successor:** first read
+[installed margin report](STRATEGY_MARGIN_INSTALLED_REPORT.md),
+[result](strategy_margin_installed_result.json) and its required
+`strategy-margin-installed-06/exit-custody.json`.704-member core0cba96d5/
+sdist14d4771f/native9e29b7ef,273pure/43original packets cold per target,
+two new actual three-account comparisons. Finite isolated/cross Python V4/V5
+margin/current artifacts complete only with exact terminal host custody.
+General outcomes/restore and native/partial/async/FX/hedge remainOPEN. Old697
+consumer sites are eligible for exact reviewed retirement; retained artifacts
+must be reinstalled before historical rerun. NoCI/release/default promotion.
+
 **26November margin source successor:** first read
 [strategy margin report](STRATEGY_MARGIN_PAIR_REPORT.md) and
 [result](strategy_margin_pair_result.json), then require its named

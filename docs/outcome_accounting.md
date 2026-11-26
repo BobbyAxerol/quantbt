@@ -192,3 +192,11 @@ population relative to isolated accounts; no averaged winrate is produced.
 [Source evidence](upgrades/q121-16/STRATEGY_MARGIN_PAIR_REPORT.md):273pure,
 11complete comparison returns/34actual owners including a retained failure,
 42original packets cold.704-source installed proof and broader outcomes OPEN.
+# Current installed margin/outcome successor
+
+[Installed report](upgrades/q121-16/STRATEGY_MARGIN_INSTALLED_REPORT.md):704source,
+273pure and43original packets cold per target; two new actual short comparisons
+confirm ordinary and forced execution fees/slippage, funding credit, positive
+residual and exact closed-episode PnL. Writeoff stays outside trade PnL.
+Named source artifact gaps below are superseded; general imported/product/
+corrected-funded episodes, async package authority and durable restore stay OPEN.
