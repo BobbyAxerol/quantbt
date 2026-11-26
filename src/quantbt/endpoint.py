@@ -373,6 +373,10 @@ class EndpointConfig:
 
         validate_native_order_ambiguity_limit(self.native_order_ambiguity_capture_limit)
         validate_bar_execution_configuration(self.mode,self.execution_contract,backend=self.backend,portfolio_mode=self.portfolio_mode)
+        from .core.nautilus_candle import NautilusCandleExecutionV1
+        native_candle=type(self.execution_contract) is NautilusCandleExecutionV1
+        if native_candle and (self.backend!='nautilus' or self.mode not in ('orders','nautilus_dca_grid','nautilus_bracket_orders')):
+            raise ValueError('NautilusCandleExecutionV1 requires explicit Nautilus orders/structured facade')
         if self.portfolio_execution is not None:
             from .core.portfolio_conditional import PortfolioConditionalV1
             if (type(self.portfolio_execution) is not PortfolioConditionalV1 or self.mode!='portfolio'
@@ -383,10 +387,14 @@ class EndpointConfig:
             warn_legacy_sequence("dca_ladder_legacy_v1")
         if self.mode.lower().strip() in {"native_event_dca_grid","nautilus_dca_grid"}:
             if getattr(self.structured_order_spec,'cycle_policy','static_legacy')!='static_legacy':
-                from .core.order_group_policy import require_python_v4
-                require_python_v4(self.execution_contract,self.native_backend,self.reactive_runtime)
-                if self.mode.lower().strip()!='native_event_dca_grid':
-                    raise ValueError('DCA cycle requires native_event_dca_grid with explicit Python V4')
+                if native_candle:
+                    if self.structured_order_spec.cycle_policy!='owned_actual_fill_v2':
+                        raise NotImplementedError('native owned candle DCA requires owned_actual_fill_v2')
+                else:
+                    from .core.order_group_policy import require_python_v4
+                    require_python_v4(self.execution_contract,self.native_backend,self.reactive_runtime)
+                    if self.mode.lower().strip()!='native_event_dca_grid':
+                        raise ValueError('DCA cycle requires native_event_dca_grid with explicit Python V4')
             from .core.ohlcv_sequence_notice import ConditionalProtectionWarning,structured_dca_protection_assumptions
             assumptions=structured_dca_protection_assumptions(self.structured_order_spec)
             if assumptions is not None and assumptions['can_reopen_after_exit']:
@@ -2036,6 +2044,13 @@ class QuantBTEndpoint:
         narrower instrument/order scope than native engines.
         """
         return {
+            "owned_candle_vertices_v1": {
+                "status": "experimental_source_verified_artifacts_pending",
+                "endpoint": "QuantBTEndpoint.orders(backend='nautilus', execution_contract=NautilusCandleExecutionV1(...))",
+                "scope": "synchronous strategy-owned NETTING cycles on predeclared fully financed OHLC/OLHC quote vertices",
+                "order_types": "market, limit, stop_market, stop_limit; actual-fill TP/SL, cancel/replace/amend/cancel_all",
+                "notes": "native1.230.0 source controls; bounded settlement pulses, native fees/currency/lot lattice; no observed-tick, partial-capacity, async, general-margin or installed certificate",
+            },
             "signal_series": {
                 "status": "supported",
                 "endpoint": "QuantBTEndpoint.nautilus_validation(...)",
@@ -3774,6 +3789,13 @@ class QuantBTEndpoint:
             )
         backend = _resolve_backend(self.config)
         event_version = str(self.config.event_engine_version).lower().strip()
+        from .core.nautilus_candle import NautilusCandleExecutionV1
+        if backend=='nautilus' and type(self.config.execution_contract) is NautilusCandleExecutionV1:
+            values=list(symbols or self.config.symbols or ['asset'])
+            result=self._run_nautilus_package_orders(data=frame if isinstance(frame,dict) else {values[0]:frame},
+                orders=order_commands if order_commands is not None else orders,symbols=values,params={})
+            self._store_result(result)
+            return self.result
         if order_commands is not None:
             event_version = "v2"
         self.engine = BacktestEngineV2(
@@ -4683,6 +4705,23 @@ class QuantBTEndpoint:
 
     def _run_nautilus_package_orders(self, data, orders, symbols, params):
         from .adapters.nautilus import NautilusBackendConfig, NautilusBacktestEngine
+        from .core.nautilus_candle import NautilusCandleExecutionV1
+        if type(self.config.execution_contract) is NautilusCandleExecutionV1:
+            from .core.portfolio_validation import validate_gross_cross_account
+            validate_gross_cross_account(self.config.account)
+            if self.config.nautilus_depth_config is not None or self.config.use_funding:
+                raise NotImplementedError('native vertex profile requires use_funding=False and no legacy depth preflight')
+            if self.config.execution.slippage_rate!=0. or self.config.fee_rate is not None:
+                raise ValueError('native vertex profile requires zero external slippage and owns native instrument fees')
+            base=self.config.nautilus_config or NautilusBackendConfig()
+            level=str(self.config.report_level).lower()
+            level={'full':'audit','research':'standard','optimizer':'score','scoring':'score'}.get(level,level)
+            if level not in ('audit','standard','score'):raise ValueError('native vertex retention profile unsupported')
+            config=replace(base,execution_profile=self.config.execution_contract,
+                starting_balance=self.config.account.initial_capital,leverage=self.config.account.leverage,
+                trade_notional=0.,sizing_mode='notional',metadata={**base.metadata,'report_level':level})
+            self.engine=NautilusBacktestEngine(config)
+            return self.engine.run_order_packages(data=data,orders=orders,symbols=symbols,params=params)
 
         run_params = dict(params or {})
         run_orders = _annotate_orders_for_depth(orders, run_params)
@@ -4838,6 +4877,16 @@ def _sync_applied_nautilus_config(payload: Dict, metadata: Dict) -> None:
     """Keep report run_config aligned with the adapter config that actually ran."""
     if payload.get("backend") != "nautilus":
         return
+    native=metadata.get('nautilus_candle_execution_v1')
+    if native is not None:
+        payload['requested_generic_fees']=payload['fees']
+        payload['fees']=dict(round_trip_fee=None,one_way_fee_rate=None,canonical_one_way_fee_rate=None,
+            explicit_fee_rate=None,legacy_fee_converted=False,applied_fee_source='native_instrument_maker_taker',
+            native_instruments=native['native_fees'])
+        payload['requested_generic_account']=dict(payload['account'])
+        payload['account'].update(maintenance_ratio=None,margin_model='native_instrument_margin')
+        payload['execution']['legacy_slippage_rate']=0.
+        payload['native_candle_execution']=native['profile']
     nautilus = dict(payload.get("nautilus") or {})
     if not nautilus:
         return

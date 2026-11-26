@@ -5,6 +5,18 @@
 historical920bd464/43e54acsource/artifact/history evidence remains intact.
 No CI/release/push/default promotion, optimizer, private strategy, arb/book run.
 
+## Nautilus owned execution source successor
+
+[Report](OWNED_NAUTILUS_SOURCE_REPORT.md) adds actual Nautilus1.230.0 owned
+cycles/native money, fixing crossed stops, stale price order, missed same-quote
+TP, blanket reduce resizing, GTD, lot/money, parent revision and cleanup masking.
+1176pure PASS;48public invocations retain3preflight/2partial/3complete original
+failures.41scoped native originals/projections and53inherited Python originals
+read cold.14owned-profile plus2generic accounts have current financial-branch
+scope; older generations stay historical. Artifacts, Rust/legacy, the flagged
+Python quantity audit and final gates remain OPEN. Native partial/async/general
+margin products are explicitly unqualified.
+
 ## Owned adaptive/portfolio source successor
 
 [Source report](OWNED_ADAPTIVE_SOURCE_REPORT.md) implements actual owner VWAP
@@ -90,3 +102,7 @@ separate runtime25.618s. Exact676member source inventory is15changed/7added/
 PASS. Current source remains unbuilt; installed/Rust/Nautilus/legacy/final
 composition still OPEN. The private adaptive-owned-02 publication delta,
 final-validation and post-commit exit receipt bind this coherent checkpoint.
+
+## Nautilus source custody
+
+Both full inherited SHA reads PASS367,441files/13,779,071,194bytes each. Host PID/FD/maps checks152/156processes find no active scratch owner. Exact inactive scratch retirement removed0entries/0links; scratch0. Available13,083,521,024->13,083,131,904bytes; observed delta-389,120bytes, not an inferred recovery. Custody323.797s/317,399,040byte RSS; source cumulative830.636s before publication, separate runtime98.143s. Current685member source is10changed/9added/666unchanged versus676.1176pure/architecture/docs and48invocations/41scoped accepted native originals or cold projections,53inherited Python originals are retained. All source, raw accounts, FAILs, logs, prior artifacts, active environments, offline dependencies and protected Codex history remain. Private nautilus-owned-03 publication/final-validation/exit receipts bind this checkpoint. Rust, legacy, flagged Python quantity, current artifacts/installed/final remain OPEN. No CI/release/default promotion.

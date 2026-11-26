@@ -1,5 +1,12 @@
 # Strategy inventory on a shared netting account
 
+The [Nautilus successor](upgrades/q121-16/OWNED_NAUTILUS_SOURCE_REPORT.md) also
+uses this observer under explicit `NautilusCandleExecutionV1`. Native wallet/
+currency witnesses and account-owner rounding adjustments reconcile actual
+money without a second account. Rust/installed/final composition remain pending.
+The separate Python fractional-quantity audit is still required; the Native
+lot fix does not certify that path.
+
 The source candidate adds explicit `OrderCommand(strategy_id="alpha-a", ...)`
 to Python V4 chronological execution. It does not derive ownership from an
 arbitrary metadata label. A command without a typed owner belongs to the

@@ -1,4 +1,30 @@
 {
+  "owned_nautilus_source_completion": {
+    "status": "SOURCE_VERIFIED_ARTIFACTS_NOT_BUILT",
+    "date": "2026-11-26 Asia/Saigon",
+    "report": "docs/upgrades/q121-16/OWNED_NAUTILUS_SOURCE_REPORT.md",
+    "source_tests": 1176,
+    "public_invocations": 48,
+    "native_accounts_started": 45,
+    "complete_native_returns": 43,
+    "accepted_native_originals_or_cold_projections": 41,
+    "preflight_refusals": 3,
+    "partial_failures": 2,
+    "retained_original_complete_failures": 3,
+    "inherited_python_originals_cold": 53,
+    "current_owned_financial_branch_accounts": 14,
+    "current_generic_reporter_accounts": 2,
+    "all_six_broad_workstreams": "OPEN",
+    "installed": "PENDING",
+    "remaining": [
+      "Rust",
+      "legacy repair and migration",
+      "Python fractional quantity audit",
+      "current artifacts and installed consumers",
+      "final composition"
+    ],
+    "ci_release_calls": 0
+  },
   "owned_adaptive_source_completion": {
     "status": "PYTHON_V4_SOURCE_VERIFIED_ARTIFACTS_NOT_BUILT",
     "report": "docs/upgrades/q121-16/OWNED_ADAPTIVE_SOURCE_REPORT.md",

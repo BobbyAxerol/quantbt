@@ -57354,6 +57354,20 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Actual Nautilus owned-cycle source successor /2026-11-26Asia/Saigon.**
+[Prospective admission](../docs/upgrades/q121-16/OWNED_NAUTILUS_COMPLETION_ADMISSION.md)
+and [report](../docs/upgrades/q121-16/OWNED_NAUTILUS_SOURCE_REPORT.md) follow615411a.
+Actual Nautilus1.230.0 owns execution/account; modeled vertices/pulses, owned
+TP/SL, actual wallet/currency/lot witnesses and genuine terminal ACKs are explicit.
+1176pure PASS;48public invocations retain3preflight/2partial/3complete original
+failures,41accepted scoped originals/projections and53inherited cold originals.
+Crossed stops, stale price order, missed TP, blanket reductions, GTD, precision,
+parent revision and cleanup masking are repaired in named source scope.
+All six groups stayOPEN for Rust, legacy, flagged Python fractional quantity,
+current artifacts/installed/final composition. Native partial/async/general
+margin stay unqualified. Full two-read host custody/local commit required;
+all costs/FAILs kept, no build/CI/release/default promotion in this lane.
+
 **Owned adaptive/portfolio source successor /2026-11-26Asia/Saigon.**
 [Prospective admission](../docs/upgrades/q121-16/OWNED_ADAPTIVE_COMPLETION_ADMISSION.md)
 follows58b5bac: explicit OwnedProtectionV2, predeclared CandleFillCapacityV1,

@@ -1,5 +1,12 @@
 # Nautilus Backend
 
+**26November source:** the [owned candle profile](upgrades/q121-16/OWNED_NAUTILUS_SOURCE_REPORT.md)
+uses Nautilus1.230.0 for owned TP/SL/cycles with discrete quote vertices,
+settlement pulses, native fees/currency/lot rounding and a financed envelope.
+1176 pure controls and named actual native accounts are source-qualified;
+new wheel/sdist/installed proof is pending. Generic bar routes below retain
+their historical timing and do not silently select this profile.
+
 The Nautilus adapter is an optional validation backend for smaller, high-fidelity
 single-symbol runs. Native QuantBT engines remain the fast research path.
 

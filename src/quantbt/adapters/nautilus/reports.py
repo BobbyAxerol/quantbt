@@ -21,6 +21,7 @@ def result_from_nautilus_reports(
     positions_report: Optional[pd.DataFrame] = None,
     closes: Optional[Dict[str, pd.Series]] = None,
     metadata: Optional[Dict] = None,
+    execution_facts=None,
 ) -> BacktestResultV2:
     if account_report is None or account_report.empty:
         raise ValueError("account_report is required")
@@ -30,13 +31,18 @@ def result_from_nautilus_reports(
     total_col = _pick_total_column(account)
     account_equity = _coerce_money_series(account[total_col], initial_capital)
     account_equity.name = "account_equity"
+    projection_fills=fills_report if fills_report is not None else orders_report
+    if execution_facts is not None:
+        from .execution_facts import NautilusExecutionFactsV1
+        if type(execution_facts) is not NautilusExecutionFactsV1:raise TypeError('typed committed execution facts required')
+        projection_fills=execution_facts.table()
 
     if closes is not None:
         close_df = _close_frame(closes=closes, symbols=symbols)
         idx = close_df.index
-        positions = _positions_from_fills(fills_report if fills_report is not None else orders_report, symbols, idx)
+        positions = _positions_from_fills(projection_fills, symbols, idx)
         equity = _reconstruct_equity_from_fills(
-            fills_report=fills_report if fills_report is not None else orders_report,
+            fills_report=projection_fills,
             closes=close_df,
             symbols=symbols,
             initial_capital=initial_capital,
@@ -45,7 +51,7 @@ def result_from_nautilus_reports(
         equity = account_equity.copy()
         equity.name = "equity"
         idx = equity.index
-        positions = _positions_from_fills(fills_report if fills_report is not None else orders_report, symbols, idx)
+        positions = _positions_from_fills(projection_fills, symbols, idx)
         close_df = pd.DataFrame(index=idx)
         for sym in symbols:
             close_df[f"Close_{sym}"] = 0.0
@@ -54,6 +60,11 @@ def result_from_nautilus_reports(
 
     account_final = float(account_equity.iloc[-1])
     reconstructed_final = float(equity.iloc[-1])
+    fees=None
+    if execution_facts is not None:
+        fees=pd.Series(0.,index=idx,name='fees')
+        for timestamp,rows in _fills_by_close(projection_fills,idx).items():
+            fees.loc[timestamp]=sum(_coerce_commission(v) for v in rows['commissions'])
 
     return BacktestResultV2(
         equity=equity,
@@ -63,6 +74,8 @@ def result_from_nautilus_reports(
         symbols=symbols,
         initial_capital=initial_capital,
         leverage=leverage,
+        fills=[] if execution_facts is None else execution_facts.fills(idx,symbols),
+        fees=fees,
         metadata={
             "backend": "nautilus",
             "account_report": account_report,
@@ -75,8 +88,12 @@ def result_from_nautilus_reports(
             "fills_report": fills_report,
             "positions_report": positions_report,
             "orders_count": 0 if orders_report is None else int(len(orders_report)),
-            "fills_count": 0 if fills_report is None else int(len(fills_report)),
+            "fills_count": len(execution_facts.rows) if execution_facts is not None else 0 if fills_report is None else int(len(fills_report)),
+            "legacy_order_fills_report_rows":0 if fills_report is None else int(len(fills_report)),
             "positions_count": 0 if positions_report is None else int(len(positions_report)),
+            "nautilus_execution_facts_v1":execution_facts,
+            "equity_execution_authority":'committed_per_execution' if execution_facts is not None else 'legacy_cumulative_order_report',
+            "executed_fills_count":None if execution_facts is None else len(execution_facts.rows),
             **(metadata or {}),
         },
     )
@@ -105,7 +122,7 @@ def _reconstruct_equity_from_fills(
         return equity
 
     pos = {sym: 0.0 for sym in symbols}
-    fills_by_ts = _fills_by_timestamp(fills_report)
+    fills_by_ts = _fills_by_close(fills_report,closes.index)
     value = float(initial_capital)
 
     for i, ts in enumerate(closes.index):
@@ -143,8 +160,18 @@ def _fills_by_timestamp(report: Optional[pd.DataFrame]) -> Dict[pd.Timestamp, pd
     if ts_col not in fills.columns:
         return {}
     fills["_timestamp"] = _coerce_timestamp(fills[ts_col])
-    fills = fills.dropna(subset=["_timestamp"]).sort_values("_timestamp")
+    fills = fills.dropna(subset=["_timestamp"]).sort_values("_timestamp",kind='stable')
     return {ts: group.drop(columns=["_timestamp"]) for ts, group in fills.groupby("_timestamp", sort=True)}
+
+def _fills_by_close(report,calendar):
+    """Actual intrabar executions belong to the first following close label."""
+    import numpy as np
+    groups={}
+    for timestamp,rows in _fills_by_timestamp(report).items():
+        bar=int(np.searchsorted(calendar.asi8,timestamp.value,side='left'))
+        if bar>=len(calendar):raise ValueError('execution report extends past the requested close calendar')
+        groups.setdefault(calendar[bar],[]).append(rows)
+    return {ts:pd.concat(rows,axis=0) for ts,rows in groups.items()}
 
 
 def _pick_total_column(account_report: pd.DataFrame) -> str:

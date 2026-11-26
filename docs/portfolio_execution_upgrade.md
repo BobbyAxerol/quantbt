@@ -1,5 +1,10 @@
 # General portfolio execution upgrade
 
+The [Nautilus source successor](upgrades/q121-16/OWNED_NAUTILUS_SOURCE_REPORT.md)
+implements explicit native owned cycles, not portfolio target lowering.
+`PortfolioConditionalV1` remains the Python V4 source-qualified target+TP/SL/
+limit route; Rust/installed/final and wider allocation composition stay pending.
+
 `QuantBTEndpoint.portfolio()` defaults to a close-target API. Explicit
 `PortfolioConditionalV1` adds Python V4 target+TP/SL/limit execution on its shared
 event matcher. [Source proof and limits](upgrades/q121-16/OWNED_ADAPTIVE_SOURCE_REPORT.md):

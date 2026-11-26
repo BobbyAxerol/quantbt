@@ -1,5 +1,13 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**26November: Nautilus source successor, unbuilt.**
+[Report](OWNED_NAUTILUS_SOURCE_REPORT.md) / [admission](OWNED_NAUTILUS_COMPLETION_ADMISSION.md).
+1176pure/48public invocations;41accepted scoped native originals or cold
+projections plus53inherited Python originals. Actual wallet/fill/currency/owner
+evidence and every failure remain. New vertex/pulse execution does not certify
+generic native-bar chronology or installed artifacts. Rust, legacy repair/
+migration, Python quantity audit, artifacts/final remain; all six groups OPEN.
+
 **26NovemberAsia/Saigon: six-group completion in progress, new source unbuilt.**
 [Progress](SIX_WORKSTREAM_PROGRESS.md) / [program](SIX_WORKSTREAM_COMPLETION_ADMISSION.md).
 Python V4 inventory/adaptive/conditional portfolio has1146affected pure and

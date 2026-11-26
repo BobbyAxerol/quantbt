@@ -1,5 +1,12 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**26November Nautilus source:** [owned execution](OWNED_NAUTILUS_SOURCE_REPORT.md)
+requires explicit `NautilusCandleExecutionV1`, typed owners/protection,
+Nautilus1.230.0, opening clocks/path, finite quote pulses and a financed price
+ceiling. Native fees/lot/currency apply. Generic bar and old DCA policies do
+not migrate automatically. Source controls are separate from pending current
+wheel/sdist/installed qualification; Rust/legacy/final composition remain OPEN.
+
 **26 November Python source:** [owned adaptive and conditional portfolio](OWNED_ADAPTIVE_SOURCE_REPORT.md)
 adds explicit `OwnedProtectionV2`, `CandleFillCapacityV1`, and
 `portfolio_execution=PortfolioConditionalV1(...)` with backend native_event/

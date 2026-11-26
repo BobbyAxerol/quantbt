@@ -54,7 +54,7 @@ class BarOutcomeSourceV1:
 
     def __post_init__(self):
         if (self.producer != "committed_bar_accounting_v1" or self.schema != "quantbt.bar-executed-outcomes.source.v1"
-                or (self.family, self.backend) not in {("event", "python"), ("intrabar", "reference"), ("intrabar", "numba")}):
+                or (self.family, self.backend) not in {("event", "python"), ("event", "nautilus"), ("intrabar", "reference"), ("intrabar", "numba")}):
             raise OutcomeInvalid("unsupported committed bar source contract")
         if (type(self.symbols) is not tuple or not self.symbols or len(set(self.symbols)) != len(self.symbols)
                 or any(type(s) is not str or not s for s in self.symbols) or type(self.currency) is not str or not self.currency):
@@ -116,7 +116,7 @@ class BarOutcomeSourceV1:
             raise OutcomeInvalid("committed bar source identity mismatch")
 
 
-def bind_bar_outcome_source(result, *, journal, family, backend, currency, policy):
+def bind_bar_outcome_source(result, *, journal, family, backend, currency, policy, observed_terminal_unrealized=None):
     if journal.dropped_rows:
         result.metadata["executed_outcome_unavailable_reason"] = "committed bar outcome journal is truncated"
     source = BarOutcomeSourceV1(family=family, backend=backend, currency=currency,
@@ -125,7 +125,8 @@ def bind_bar_outcome_source(result, *, journal, family, backend, currency, polic
         initial_equity=float(result.initial_capital), terminal_equity=float(result.equity.iloc[-1]),
         paths_identity=completed_paths_identity(result, tuple(result.symbols)), fills_identity=bar_fills_identity(result, family),
         closes_identity=bar_closes_identity(result), policy_identity=digest(policy),
-        terminal_unrealized=journal.unrealized(result.closes.iloc[-1].to_numpy()), liquidated=bool(result.liquidated))
+        terminal_unrealized=journal.unrealized(result.closes.iloc[-1].to_numpy()) if observed_terminal_unrealized is None
+            else tuple(observed_terminal_unrealized), liquidated=bool(result.liquidated))
     result.metadata.update(executed_outcome_source_v1=source, bar_outcome_policy_v1=policy,
         committed_bar_outcomes_v1=source.to_metadata())
     return source

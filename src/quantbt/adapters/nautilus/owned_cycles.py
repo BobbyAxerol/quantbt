@@ -1,0 +1,399 @@
+"""Owned lifecycle commands around the actual synchronous Nautilus owner.
+
+No price matching, cash, margin or equity ledger lives in this controller.
+"""
+from dataclasses import dataclass,field,replace
+from decimal import Decimal
+import math
+from ...core.orders import OrderCommand,OrderAction,OrderActivationPolicy
+from ...core.schema import OrderSide,OrderType,TimeInForce
+from ...core.owned_protection import protection_ids
+from ...core.parent_outcomes import ParentOutcomeStore
+
+def number(value):return float(value.as_double() if hasattr(value,'as_double') else value)
+def identity(c):return c.symbol,c.strategy_id
+
+@dataclass
+class _State:
+    command: OrderCommand
+    aliases: tuple
+    facts: object
+    role: str | None = None
+    order: object = None
+    native_id: str | None = None
+    status: str = 'CREATED'
+
+@dataclass
+class _Cycle:
+    policy: object
+    first: OrderCommand
+    groups: set=field(default_factory=set)
+    entered: bool=False
+    closing: bool=False
+    sign: int=0
+
+class NautilusOwnedCycles:
+    def __init__(self,strategy,nt,instruments,symbol_ids,inventory,*,limit=16384):
+        self.strategy=strategy;self.nt=nt;self.instruments=instruments;self.symbol_ids=symbol_ids
+        self.columns={s:i for i,s in enumerate(instruments)};self.inventory=inventory;self.limit=limit
+        self.parents=ParentOutcomeStore();self.aliases={};self.native_states={};self.states=[]
+        self.cycles={};self.protection={};self.closed_groups=set();self.revisions={}
+        self.events=[];self.cancel_requests={};self.cancel_acks=[];self.modify_acks=[]
+        self.syncing=set();self.now_ns=0;self.bar=0
+        self.fees_by_bar={}
+        self.ending=False
+        self.replacing=set()
+
+    def event(self,c,kind,status,**detail):
+        if len(self.events)>=self.limit:raise ValueError('native owned lifecycle event cap exceeded')
+        self.events.append(dict(timestamp_ns=self.now_ns,bar=self.bar,order_id=c.order_id,
+            strategy_id=c.strategy_id,symbol=c.symbol,group_id=c.group_id,kind=kind,status=status,**detail))
+
+    @staticmethod
+    def live(state):
+        return (state.status=='WAITING_PARENT' or state.order is not None and not state.order.is_closed)
+
+    def _reject(self,c,reason):self.event(c,'command','REJECTED',reason=reason)
+
+    def apply(self,c):
+        key=identity(c);target=self.aliases.get(c.target_order_id)
+        if target is not None and target.command.strategy_id!=c.strategy_id:
+            self._reject(c,'FOREIGN_OWNER');return
+        if c.action is OrderAction.PLACE:self._place(c);return
+        if c.action is OrderAction.CANCEL_ALL:
+            for state in tuple(self.states):
+                s=state.command
+                if s.strategy_id!=c.strategy_id or not self.live(state):continue
+                if any(getattr(c,k) is not None and getattr(c,k)!=getattr(s,k)
+                       for k in ('symbol','side','order_type','parent_order_id','group_id','oco_group_id')):continue
+                if c.tag is not None and c.tag!=s.tag:continue
+                if c.tag_prefix is not None and not (s.tag or '').startswith(c.tag_prefix):continue
+                if any(k in c.metadata and c.metadata[k]!=s.metadata.get(k) for k in ('campaign_id','cycle_id','level_id')):continue
+                if state.role and self.inventory.quantity(s.strategy_id,self.columns[s.symbol])!=0.:continue
+                self.cancel(state,c)
+            self.event(c,'command','ACCEPTED');return
+        if target is None or not self.live(target):self._reject(c,'UNKNOWN_PENDING_ORDER');return
+        if c.action is OrderAction.AMEND and c.owned_protection is not None:
+            lease=self.cycles.get(key)
+            if not target.role or lease is None or c.group_id not in lease.groups:
+                self._reject(c,'OWNED_POLICY_TARGET');return
+            lease.policy=c.owned_protection;self.synchronize(key)
+            self.event(c,'policy_amend','ACCEPTED');return
+        if target.role:self._reject(c,'PROTECTION_MUTATION_REQUIRES_TYPED_POLICY');return
+        if c.action is OrderAction.CANCEL:self.cancel(target,c);return
+        if c.action is OrderAction.REPLACE:
+            aliases=tuple(dict.fromkeys((*target.aliases,c.order_id)))
+            self.replace_native(target,c,aliases);return
+        if c.action is OrderAction.AMEND:
+            if target.order is None:
+                changes={k:getattr(c,k) for k in ('qty','price','trigger_price') if getattr(c,k) is not None}
+                target.command=replace(target.command,**changes);self.event(c,'amend_waiting','ACCEPTED');return
+            instrument=self.instruments[target.command.symbol];kw={};leaves=number(target.order.leaves_qty)
+            if c.qty is not None:
+                leaves=c.qty
+                if target.command.reduce_only:
+                    owned=self.inventory.quantity(c.strategy_id,self.columns[target.command.symbol])
+                    if owned*target.command.side.sign>=0.:
+                        self.cancel(target,c);self._reject(c,'OWNER_HAS_NO_REDUCIBLE_INVENTORY');return
+                    leaves=min(leaves,abs(owned))
+                kw['quantity']=instrument.make_qty(Decimal(str(number(target.order.filled_qty)+leaves)))
+            if c.price is not None:
+                price=instrument.make_price(Decimal(str(c.price)))
+                kw['price']=price
+            if c.trigger_price is not None:kw['trigger_price']=instrument.make_price(Decimal(str(c.trigger_price)))
+            reprice=any(number(value)!=number(getattr(target.order,name)) for name,value in kw.items() if name in ('price','trigger_price'))
+            if reprice:
+                changes={name:number(value) for name,value in kw.items() if name in ('price','trigger_price')}
+                if target.command.order_type is OrderType.STOP_LIMIT and target.order.is_triggered:
+                    if c.trigger_price is not None:
+                        self._reject(c,'TRIGGER_ALREADY_COMMITTED_USE_REPLACE_TO_REARM');return
+                    changes.update(order_type=OrderType.LIMIT,trigger_price=None,
+                        metadata={**target.command.metadata,'native_preserved_trigger_order':target.native_id})
+                updated=replace(target.command,qty=leaves,**changes)
+                self.replace_native(target,updated,target.aliases)
+                self.event(c,'reprice_cancel_replace','ACCEPTED');return
+            self.strategy.modify_order(target.order,**kw);self.event(c,'modify_request','REQUESTED');return
+        raise NotImplementedError('unsupported native lifecycle action')
+
+    def replace_native(self,target,command,aliases):
+        """Keep deferred children attached to the accepted parent revision."""
+        self.replacing.update(target.aliases)
+        try:
+            self.cancel(target,command)
+            self._place(command,aliases=aliases)
+        finally:
+            self.replacing.difference_update(target.aliases)
+        self.release_waiters()
+
+    def _place(self,c,*,aliases=(),role=None):
+        key=identity(c);col=self.columns[c.symbol];quantity=self.inventory.quantity(c.strategy_id,col)
+        if (c.symbol,c.strategy_id,c.group_id) in self.closed_groups:
+            self._reject(c,'CLOSED_CYCLE');return
+        lease=self.cycles.get(key);policy=c.owned_protection
+        new_lease=None
+        if role is None and not c.reduce_only:
+            if lease is not None and lease.closing:self._reject(c,'CYCLE_CLOSING');return
+            if policy is not None:
+                if lease is not None and policy!=lease.policy:self._reject(c,'POLICY_CONFLICT');return
+                if lease is None:
+                    if quantity and not policy.adopt_inventory:self._reject(c,'ADOPTION_REQUIRED');return
+                    lease=_Cycle(policy,c,entered=bool(quantity),sign=1 if quantity>0 else -1 if quantity<0 else c.side.sign)
+                    new_lease=lease
+                if quantity*c.side.sign<0 and not policy.allow_reversal:self._reject(c,'REVERSAL_NOT_ALLOWED');return
+        parent=self.parents.lookup(c.parent_order_id)
+        adopted=bool(role and lease is not None and lease.policy.adopt_inventory and quantity)
+        if c.parent_order_id:
+            state=self.aliases.get(c.parent_order_id)
+            if state is None or state.command.strategy_id!=c.strategy_id or state.command.symbol!=c.symbol:
+                self._reject(c,'PARENT_OWNER_OR_ID');return
+            if parent is None or parent.terminal and not self._eligible(c,parent) and not adopted:
+                self._reject(c,'PARENT_UNFILLED_TERMINAL');return
+        if len(self.states)>=self.limit:raise ValueError('native owned order cap exceeded')
+        if new_lease is not None:self.cycles[key]=new_lease
+        if lease is not None:lease.groups.add(c.group_id)
+        aliases=tuple(dict.fromkeys((*aliases,c.order_id)))
+        state=_State(c,aliases,self.parents.register(c.order_id,aliases),role)
+        self.states.append(state)
+        for alias in aliases:self.aliases[alias]=state
+        if parent is not None and not self._eligible(c,parent) and not adopted:
+            state.status='WAITING_PARENT';self.event(c,'parent','WAITING_ACTUAL_FILL');return state
+        self._submit(state)
+        return state
+
+    @staticmethod
+    def _eligible(c,facts):
+        return facts.ever_filled if c.activation_policy is OrderActivationPolicy.ON_PARENT_FIRST_FILL else facts.full_fill_reached
+
+    def _submit(self,state):
+        c=state.command;instrument=self.instruments[c.symbol];col=self.columns[c.symbol]
+        qty=c.qty
+        if c.tif is TimeInForce.GTD and int(__import__('pandas').Timestamp(c.expires_at).value)<=self.now_ns:
+            state.status='EXPIRED_BEFORE_SUBMIT';state.facts.terminal=True
+            self.event(c,'gtd_deadline','EXPIRED_NO_NATIVE_SUBMIT');return
+        if c.reduce_only:
+            current=self.inventory.quantity(c.strategy_id,col)
+            if not current or current*c.side.sign>=0:
+                state.status='REJECTED';state.facts.terminal=True;self._reject(c,'OWNER_HAS_NO_REDUCIBLE_INVENTORY');return
+            qty=min(qty,abs(current))
+        quantity=instrument.make_qty(Decimal(str(qty)))
+        if number(quantity)<=0.:
+            state.status='REJECTED';state.facts.terminal=True;self._reject(c,'QUANTITY_ROUNDS_TO_ZERO');return
+        revision=self.revisions.get(c.order_id,0);self.revisions[c.order_id]=revision+1
+        native_id=c.order_id if state.role is None and revision==0 else f'{c.order_id}-r{revision}'
+        if native_id in self.native_states:raise ValueError('native client order identity reuse')
+        state.native_id=native_id;self.native_states[native_id]=state
+        nt=self.nt;kw=dict(instrument_id=instrument.id,
+            order_side=nt.OrderSide.BUY if c.side is OrderSide.BUY else nt.OrderSide.SELL,
+            quantity=quantity,time_in_force=getattr(nt.TimeInForce,c.tif.value.upper()),
+            reduce_only=c.reduce_only,client_order_id=nt.ClientOrderId(native_id),tags=[c.order_id])
+        if c.tif is TimeInForce.GTD:
+            import pandas as pd
+            if c.order_type is OrderType.MARKET:raise NotImplementedError('native MARKET does not consume GTD expiry')
+            expiry=pd.Timestamp(c.expires_at)
+            if expiry.value%1000:raise NotImplementedError('native GTD expiry requires exact microsecond precision')
+            kw['expire_time']=expiry.to_pydatetime()
+        if c.order_type is OrderType.MARKET:order=self.strategy.order_factory.market(**kw)
+        elif c.order_type is OrderType.LIMIT:order=self.strategy.order_factory.limit(price=instrument.make_price(Decimal(str(c.price))),**kw)
+        elif c.order_type is OrderType.STOP_MARKET:order=self.strategy.order_factory.stop_market(trigger_price=instrument.make_price(Decimal(str(c.trigger_price))),trigger_type=nt.TriggerType.BID_ASK,**kw)
+        elif c.order_type is OrderType.STOP_LIMIT:order=self.strategy.order_factory.stop_limit(price=instrument.make_price(Decimal(str(c.price))),trigger_price=instrument.make_price(Decimal(str(c.trigger_price))),trigger_type=nt.TriggerType.BID_ASK,**kw)
+        else:raise NotImplementedError('unsupported native order type')
+        state.order=order;state.status='SUBMIT_REQUESTED'
+        self.event(c,'submit','REQUESTED',native_client_order_id=native_id)
+        self.strategy.submit_order(order)
+        if c.tif is TimeInForce.GTD and not order.is_closed:
+            expiry=int(__import__('pandas').Timestamp(c.expires_at).value)
+            self.strategy.clock.set_time_alert_ns(name='gtd-'+native_id,alert_time_ns=expiry,
+                callback=lambda event:self.strategy.gtd_deadline(native_id,event),allow_past=False)
+        if identity(c) in self.cycles:self.synchronize(identity(c))
+
+    def cancel(self,state,command=None):
+        command=command or state.command
+        if state.order is None:
+            state.status='RETIRED_BEFORE_SUBMIT';state.facts.terminal=True
+            self.event(command,'deferred_retirement','NO_NATIVE_ORDER_SUBMITTED');return
+        if state.order.is_closed:return
+        self.cancel_requests[state.native_id]='REQUESTED'
+        self.event(command,'cancel','REQUESTED',native_client_order_id=state.native_id)
+        self.strategy.cancel_order(state.order)
+        if state.order.is_closed and self.cancel_requests[state.native_id]=='REQUESTED':
+            actual=state.order.last_event
+            if type(actual) is self.nt.OrderCanceled and str(actual.client_order_id)==state.native_id:
+                self.canceled(actual,authority='native_order_terminal_event')
+        if not state.order.is_closed or self.cancel_requests[state.native_id]!='ACK_CANCELED':
+            raise RuntimeError('synchronous native cancellation has no terminal acknowledgment')
+
+    def accepted(self,event):
+        state=self.native_states[str(event.client_order_id)];state.status='ACTIVE'
+        self.event(state.command,'native_accept','ACK_ACCEPTED')
+
+    def canceled(self,event,*,authority='native_callback'):
+        state=self.native_states[str(event.client_order_id)];state.status='CANCELED';state.facts.terminal=True
+        self.cancel_requests[state.native_id]='ACK_CANCELED'
+        row=dict(native_client_order_id=state.native_id,timestamp_ns=int(event.ts_event),status='ACK_CANCELED',authority=authority)
+        self.cancel_acks.append(row);self.event(state.command,'native_cancel','ACK_CANCELED',**{'actual_timestamp_ns':int(event.ts_event)})
+        self.release_waiters();self.synchronize(identity(state.command))
+
+    def rejected(self,event):
+        state=self.native_states[str(event.client_order_id)];state.status='REJECTED';state.facts.terminal=True
+        self.event(state.command,'native_reject','ACK_REJECTED',reason=str(event.reason))
+        self.release_waiters();self.synchronize(identity(state.command))
+
+    def updated(self,event):
+        state=self.native_states[str(event.client_order_id)]
+        self.modify_acks.append(dict(native_client_order_id=state.native_id,timestamp_ns=int(event.ts_event),status='ACK_UPDATED'))
+        self.event(state.command,'native_modify','ACK_UPDATED')
+
+    def expired(self,event):
+        state=self.native_states[str(event.client_order_id)];state.status='EXPIRED';state.facts.terminal=True
+        self.event(state.command,'native_expire','ACK_EXPIRED',actual_timestamp_ns=int(event.ts_event))
+        self.release_waiters();self.synchronize(identity(state.command))
+
+    def triggered(self,event):
+        state=self.native_states[str(event.client_order_id)]
+        self.event(state.command,'native_trigger','ACK_TRIGGERED')
+        if state.role=='sl':self.stop_entries(identity(state.command))
+
+    def filled(self,event):
+        state=self.native_states[str(event.client_order_id)];c=state.command
+        fact=self.strategy.execution_recorder.capture(event,source=dict(strategy_id=c.strategy_id,group_id=c.group_id,order_id=c.order_id),
+            cash_change=self.strategy.observe_cash_change(event))
+        col=self.columns[c.symbol]
+        self.strategy.money_observer.fill(fact,symbol=col,bar=self.bar)
+        if c.reduce_only:
+            owned=self.inventory.quantity(c.strategy_id,col)
+            if owned*fact.signed_quantity>=0 or abs(fact.signed_quantity)>abs(owned)+1e-12:
+                raise RuntimeError('native reduce execution exceeded actual owner inventory')
+        self.inventory.fill(strategy_id=c.strategy_id,symbol=col,delta=fact.signed_quantity,
+            price=fact.price,fee=fact.commission,bar=self.bar,order_id=c.order_id)
+        self.fees_by_bar[self.bar]=self.fees_by_bar.get(self.bar,0.)+fact.commission
+        state.facts.ever_filled=True
+        state.facts.full_fill_reached=number(state.order.leaves_qty)==0.
+        state.facts.terminal=bool(state.order.is_closed)
+        state.status='FILLED' if state.facts.full_fill_reached else 'PARTIALLY_FILLED'
+        self.event(c,'native_fill',state.status,actual_timestamp_ns=fact.timestamp_ns,
+            quantity=fact.signed_quantity,price=fact.price,fee=fact.commission)
+        lease=self.cycles.get(identity(c))
+        if state.role and lease is not None and (state.role=='sl' or not lease.policy.refill_after_partial_tp):
+            self.stop_entries(identity(c))
+        if c.oco_group_id and not state.role:
+            for other in tuple(self.states):
+                if other is not state and other.command.strategy_id==c.strategy_id and other.command.symbol==c.symbol and other.command.oco_group_id==c.oco_group_id:
+                    self.cancel(other)
+        self.release_waiters()
+        self.synchronize_reductions()
+        for key in tuple(self.cycles):self.synchronize(key)
+
+    def synchronize_reductions(self):
+        """Native blanket reduce resizing is disabled; preserve actual owners."""
+        for state in tuple(self.states):
+            c=state.command
+            if state.role or not c.reduce_only or state.order is None or not self.live(state):continue
+            owned=self.inventory.quantity(c.strategy_id,self.columns[c.symbol])
+            if owned*c.side.sign>=0.:
+                self.cancel(state);continue
+            if number(state.order.leaves_qty)>abs(owned):
+                desired=number(state.order.filled_qty)+abs(owned)
+                self.strategy.modify_order(state.order,quantity=self.instruments[c.symbol].make_qty(Decimal(str(desired))))
+
+    def assert_vertex_settled(self,symbol,price):
+        """Refuse an exhausted pulse budget, rather than return missed fills."""
+        for state in self.states:
+            c=state.command
+            if c.symbol!=symbol or state.order is None or not self.live(state):continue
+            order=state.order
+            if c.order_type is OrderType.LIMIT or c.order_type is OrderType.STOP_LIMIT and order.is_triggered:
+                eligible=price<=number(order.price) if c.side is OrderSide.BUY else price>=number(order.price)
+            elif c.order_type in (OrderType.STOP_MARKET,OrderType.STOP_LIMIT):
+                eligible=price>=number(order.trigger_price) if c.side is OrderSide.BUY else price<=number(order.trigger_price)
+            else:eligible=True
+            if eligible:raise RuntimeError('native vertex settlement pulse budget exhausted with an eligible order')
+
+    def release_waiters(self):
+        if self.ending:return
+        for state in tuple(self.states):
+            if state.status!='WAITING_PARENT':continue
+            if state.command.parent_order_id in self.replacing:continue
+            parent=self.parents.lookup(state.command.parent_order_id)
+            if parent is not None and self._eligible(state.command,parent):self._submit(state)
+            elif parent is not None and parent.terminal:
+                state.status='RETIRED_PARENT_UNFILLED';state.facts.terminal=True
+                self.event(state.command,'parent_retirement','NO_NATIVE_ORDER_SUBMITTED')
+
+    def stop_entries(self,key):
+        lease=self.cycles.get(key)
+        if lease is None:return
+        lease.closing=True
+        for state in tuple(self.states):
+            if identity(state.command)==key and not state.command.reduce_only and self.live(state):self.cancel(state)
+
+    def synchronize(self,key):
+        if self.ending:return
+        if key in self.syncing:return
+        self.syncing.add(key)
+        try:
+            for _ in range(64):
+                lease=self.cycles.get(key)
+                if lease is None:return
+                symbol,owner=key;col=self.columns[symbol];q=self.inventory.quantity(owner,col)
+                if q==0.:
+                    if lease.entered:
+                        self.closed_groups.update((symbol,owner,g) for g in lease.groups)
+                        del self.cycles[key]
+                        for state in tuple(self.states):
+                            if identity(state.command)==key and self.live(state):
+                                if state.command.group_id is not None:self.closed_groups.add((symbol,owner,state.command.group_id))
+                                self.cancel(state)
+                    elif not any(identity(s.command)==key and not s.command.reduce_only and self.live(s) for s in self.states):
+                        del self.cycles[key]
+                    return
+                lease.entered=True;sign=1 if q>0 else -1
+                if lease.sign and lease.sign!=sign:
+                    for state in tuple(self.states):
+                        if identity(state.command)==key and not state.command.reduce_only and state.command.side.sign!=sign and self.live(state):self.cancel(state)
+                lease.sign=sign;before=self.inventory.fill_count
+                for role in ('tp','sl'):
+                    if key not in self.cycles:return
+                    q=self.inventory.quantity(owner,col)
+                    if q==0.:break
+                    lease=self.cycles[key];basis=self.inventory.lots[(owner,col)].basis
+                    pct=lease.policy.take_profit_pct if role=='tp' else lease.policy.stop_loss_pct
+                    state=self.protection.get((key,role))
+                    if pct is None:
+                        if state is not None and self.live(state):self.cancel(state)
+                        continue
+                    sign=1 if q>0 else -1;raw=basis*(1+sign*pct if role=='tp' else 1-sign*pct)
+                    instrument=self.instruments[symbol];price=instrument.make_price(Decimal(str(raw)))
+                    if number(price)<=0.:raise ValueError('actual protection price rounds to zero')
+                    side=OrderSide.SELL if q>0 else OrderSide.BUY
+                    market=self.strategy.current_quote(symbol)
+                    crossed_stop=(role=='sl' and (market<=number(price) if side is OrderSide.SELL else market>=number(price)))
+                    reprice=(state is not None and self.live(state) and number(price)!=number(state.order.price if role=='tp' else state.order.trigger_price))
+                    if state is not None and self.live(state) and (crossed_stop or reprice):
+                        # Native stop amendments reject a level already in the
+                        # market. Retire that actual order, then let a new native
+                        # stop execute at the current quote under this profile.
+                        self.cancel(state);state=None
+                    if state is not None and self.live(state) and state.command.side is not side:
+                        self.cancel(state);state=None
+                    if state is not None and self.live(state):
+                        desired=instrument.make_qty(Decimal(str(number(state.order.filled_qty)+abs(q))))
+                        current=state.order.price if role=='tp' else state.order.trigger_price
+                        changes={}
+                        if number(desired)!=number(state.order.quantity):changes['quantity']=desired
+                        if number(price)!=number(current):changes['price' if role=='tp' else 'trigger_price']=price
+                        if changes:self.strategy.modify_order(state.order,**changes)
+                    else:
+                        root=lease.first;tp,sl,oco=protection_ids(root)
+                        c=OrderCommand(timestamp=root.timestamp,symbol=symbol,side=side,
+                            order_type=OrderType.LIMIT if role=='tp' else OrderType.STOP_MARKET,
+                            qty=abs(q),price=number(price) if role=='tp' else None,
+                            trigger_price=number(price) if role=='sl' else None,reduce_only=True,
+                            order_id=tp if role=='tp' else sl,parent_order_id=root.order_id,
+                            group_id=root.group_id,oco_group_id=oco,
+                            activation_policy=OrderActivationPolicy.ON_PARENT_FIRST_FILL,
+                            strategy_id=owner,owned_protection=lease.policy,close_group_on_flat_fill=True,
+                            metadata={'activation_authority':'actual_owned_native_fill_or_explicit_adoption'})
+                        state=self._place(c,role=role);self.protection[(key,role)]=state
+                if self.inventory.fill_count==before:return
+            raise RuntimeError('native protection reentrant convergence cap exceeded')
+        finally:self.syncing.remove(key)

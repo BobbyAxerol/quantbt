@@ -87,6 +87,11 @@ def sequence_assumptions(contract_id, *, path=None):
         summary = ('Entry, activation and exits follow the declared candle path. '
                    'This is a modeled scenario, not observed intrabar order.')
         limit_entry = True
+    elif contract_id == 'nautilus_candle_vertices_v1':
+        basis = 'DECLARED_NATIVE_DISCRETE_QUOTE_VERTICES_AND_PULSES'
+        summary = ('Native execution follows predeclared OHLC/OLHC quote vertices and settlement pulses. '
+                   'This is a financed modeled scenario, not observed ticks, continuous interpolation or venue queue calibration.')
+        limit_entry = True
     elif contract_id in ('intrabar_bracket_v1', 'intrabar_bracket_chronological_v1'):
         basis = 'MARKET_ENTRY_AT_OPEN_WITH_DECLARED_PROTECTION_POLICY'
         summary = ('Bracket entry is at the eligible open; protection follows its declared policy. '
@@ -98,7 +103,7 @@ def sequence_assumptions(contract_id, *, path=None):
         summary += ' Targets use sequential symbol-order admission; partial rebalance acceptance is possible.'
     result = dict(schema='quantbt.ohlcv.execution-assumptions.v1', contract_id=contract_id,
         sequence_basis=basis, path=path, observed_intrabar_order=False,
-        joint_sequence_certified=contract_id in (V4, 'intrabar_bracket_chronological_v1'),
+        joint_sequence_certified=contract_id in (V4, 'intrabar_bracket_chronological_v1','nautilus_candle_vertices_v1'),
         certification_scope='DECLARED_MODEL_ONLY', supports_limit_entry=limit_entry,
         individual_fill_ambiguity_is_joint_sequence_proof=False, summary=summary)
     if contract_id == 'close_target_v2':
@@ -118,6 +123,9 @@ def assumptions_from_result(result):
     if metadata.get('hedge_type') == 'dca_ladder':
         contract_id = 'dca_ladder_legacy_v1'
     path = profile.get('path') or contract.get('same_bar_policy')
+    if contract_id=='nautilus_candle_vertices_v1':
+        native=metadata.get('nautilus_candle_execution_v1',{})
+        path=native.get('profile',{}).get('path')
     return sequence_assumptions(contract_id, path=path)
 
 

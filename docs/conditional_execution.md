@@ -6,6 +6,11 @@ and `PortfolioConditionalV1` target lowering. 1146 pure and40 accepted public
 source accounts/cold accounting PASS; wheel/sdist/native qualification is pending.
 Existing default routes below keep their named contracts.
 
+The [Nautilus successor](upgrades/q121-16/OWNED_NAUTILUS_SOURCE_REPORT.md) adds
+explicit `NautilusCandleExecutionV1` for actual native owned TP/SL/cycles, with
+discrete quotes/pulses, a financed envelope and native currency witnesses.
+Installed proof is pending; earlier source generations retain their scope.
+
 This guide applies to the unreleased core1.2.1/native0.4.4 candidate. Installing
 a version does not select a different model. See the
 [current local audit](upgrades/q121-16/PORTFOLIO_CONDITIONAL_AUDIT_REPORT.md)
@@ -16,6 +21,7 @@ default migration is implied.
 
 | Route | What it executes | Boundary |
 |---|---|---|
+| `orders`/`nautilus_dca_grid`, explicit `NautilusCandleExecutionV1` and owned policy | Actual Nautilus1.230.0 owner, strategy NETTING inventory and native TP/SL/lifecycle | Modeled quotes/pulses, full eligible quantity, native fees/lot/currency and financed ceiling; async/general margin/partial capacity and installed proof unqualified. |
 | `portfolio`, native/legacy/vectorized target backends | Targets/signals at close, interpreted by the selected sizing and one shared-capital account | No TP/SL/limit/stop matcher. Target generation and any shift remain caller owned. |
 | `portfolio`, explicit `PortfolioConditionalV1`, `backend='native_event', native_backend='python'` | Close-observed unit/notional/weight targets, next-open actual-state sizing, optional limit entry and owned TP/SL | Python V4 source verified; explicit clocks/path/reentry/adoption/reversal, one netting account; installed/native pending. |
 | `signal_notional`, `pct_equity` | Declared target/close contracts | TP/SL/trailing columns do not create protective orders. |

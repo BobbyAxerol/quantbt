@@ -1,5 +1,11 @@
 # Current OHLCV execution and reporting matrix
 
+**New Nautilus source:** [owned execution/accounting](OWNED_NAUTILUS_SOURCE_REPORT.md)
+adds an explicit1.230.0 vertex/pulse profile, native owned TP/SL and actual
+wallet/currency witnesses.1176pure/48public invocations/41accepted scoped
+originals or cold projections; all failures/generations stay explicit. This is
+unbuilt source, not installed proof or generic native-bar promotion.
+
 **New Python source:** [owned adaptive/conditional portfolio](OWNED_ADAPTIVE_SOURCE_REPORT.md)
 is verified separately; its distributions/installed/native gates remain pending.
 

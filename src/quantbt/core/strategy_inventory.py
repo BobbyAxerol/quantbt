@@ -1,6 +1,7 @@
 """Strategy lots on one netting account; never owns cash or price discovery."""
 from dataclasses import dataclass
 import math
+from .quantity_lattice import normalize_lot_quantity
 
 ACCOUNT_OWNER = '__account__'
 STRATEGY_LOTS_V1 = 'strategy_lots_v1'
@@ -25,7 +26,7 @@ class StrategyInventoryBook:
     offsets it. Total owner PnL must reconcile to the one account NAV.
     """
 
-    def __init__(self, symbols, multipliers, *, retain_details=True, limit=16384):
+    def __init__(self, symbols, multipliers, *, retain_details=True, limit=16384, quantity_steps=None):
         self.symbols = tuple(symbols)
         self.multipliers = tuple(map(float, multipliers))
         self.lots = {}
@@ -36,6 +37,15 @@ class StrategyInventoryBook:
         self.fill_count = 0
         self.enabled = False
         self.activation_fill_count = None
+        self.currency_rounding = {}
+        self.quantity_steps=None if quantity_steps is None else tuple(map(float,quantity_steps))
+        if self.quantity_steps is not None and (len(self.quantity_steps)!=len(self.symbols)
+                or any(not math.isfinite(x) or x<=0. for x in self.quantity_steps)):
+            raise ValueError('native inventory requires positive aligned quantity steps')
+
+    def _quantity(self,value,symbol):
+        if self.quantity_steps is None:return value
+        return normalize_lot_quantity(value,self.quantity_steps[symbol])
 
     def enable(self):
         if not self.enabled:
@@ -60,6 +70,7 @@ class StrategyInventoryBook:
     def fill(self, *, strategy_id, symbol, delta, price, fee, bar, order_id):
         """Consume only a committed account fill, preserving total signed units."""
         owner = self.owner(strategy_id)
+        self._quantity(delta,symbol)
         key = (owner, symbol)
         self.check_capacity(strategy_id, symbol)
         own = self.lots.setdefault(key, _OwnedInventory())
@@ -77,14 +88,14 @@ class StrategyInventoryBook:
             signed = math.copysign(closed, remaining)
             gross = closed * (price - lot.basis) * math.copysign(1., lot.quantity) * self.multipliers[symbol]
             lot.realized += gross
-            lot.quantity += signed
-            remaining -= signed
+            lot.quantity = self._quantity(lot.quantity+signed,symbol)
+            remaining = self._quantity(remaining-signed,symbol)
             if lot.quantity == 0.:
                 lot.basis = 0.
             allocations.append((k[0], signed, gross))
         if remaining:
             own.basis = (abs(own.quantity) * own.basis + abs(remaining) * price) / abs(own.quantity + remaining)
-            own.quantity += remaining
+            own.quantity = self._quantity(own.quantity+remaining,symbol)
             allocations.append((owner, remaining, 0.))
         if self.enabled and self.retain_details:
             self.rows.append(dict(bar=int(bar),order_id=order_id,symbol=self.symbols[symbol],
@@ -128,6 +139,16 @@ class StrategyInventoryBook:
             result.setdefault(owner,{})[self.symbols[symbol]] = lot.quantity
         return result
 
+    def observe_currency_rounding(self, *, symbol, amount):
+        """Apply only independently validated native fill/mark quantization."""
+        if not 0 <= symbol < len(self.symbols) or not math.isfinite(amount):
+            raise ValueError('finite aligned currency quantization required')
+        previous=self.currency_rounding.get(symbol,0.)
+        if amount or previous:
+            lot=self.lots.setdefault((ACCOUNT_OWNER,symbol),_OwnedInventory())
+            lot.adjustment += amount-previous
+        self.currency_rounding[symbol]=amount
+
     def context_view(self,*,prices,account_positions,account_pnl):
         result={}
         for row in self.snapshot(prices=prices,account_positions=account_positions,
@@ -167,6 +188,7 @@ class StrategyInventoryBook:
             reduce_only_policy='command_owner_inventory_only',fee_owner='command_strategy',
             funding_owner='actual_entitled_inventory',basis='owner_actual_entry_vwap',
             realized_basis_bridge='owner_realization_plus_owner_unrealized_reconciles_account_total',
+            native_currency_rounding=tuple((self.symbols[symbol],amount) for symbol,amount in self.currency_rounding.items()),
             rows=tuple(rows),fills=tuple(dict(row) for row in self.rows) if include_details else (),fill_count=self.fill_count,
             marks=tuple(dict(row,rows=tuple(dict(item) for item in row['rows'])) for row in self.marks) if include_marks else (),
             detail_start_fill=self.activation_fill_count,

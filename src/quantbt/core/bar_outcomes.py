@@ -1,4 +1,5 @@
 """Validate every committed bar fact and account path, then reduce episodes."""
+from decimal import Decimal
 from ..metrics.report_contracts import ReportingContractV1, ReportingCoverageV1
 from ..metrics.reporting.ledger_inputs import LedgerObservations
 from .bar_outcome_journal import BarOutcomeJournalV1
@@ -26,7 +27,8 @@ def produce_bar_outcomes(result, source):
     if event_calendar(result) != source.calendar_ns:
         raise OutcomeUnavailable("automatic bar outcomes require the exact full executed scope")
     metadata = result.metadata
-    expected = {("event", "python"): "native_event", ("intrabar", "reference"): "intrabar_reference",
+    native_cash=False
+    expected = {("event", "python"): "native_event", ("event", "nautilus"): "nautilus", ("intrabar", "reference"): "intrabar_reference",
                 ("intrabar", "numba"): "native_intrabar"}[(source.family, source.backend)]
     if metadata.get("backend") != expected or metadata.get("report_level") != "audit":
         raise OutcomeInvalid("committed bar backend/audit authority mismatch")
@@ -34,9 +36,34 @@ def produce_bar_outcomes(result, source):
         raise OutcomeInvalid("committed bar symbol/liquidation disposition mismatch")
     if metadata.get("native_account_currency") != source.currency:
         raise OutcomeInvalid("committed bar declared accounting currency mismatch")
-    if (source.family == "event" and (metadata.get("native_event_backend_resolved") != "python"
+    if (source.family == "event" and source.backend=='python' and (metadata.get("native_event_backend_resolved") != "python"
             or metadata.get("execution_contract_id") != "event_lifecycle_v4_chronological")):
         raise OutcomeInvalid("committed event source requires Python chronological V4")
+    if source.family=='event' and source.backend=='nautilus':
+        from .nautilus_execution_facts import NautilusExecutionFactsV1
+        facts=metadata.get('nautilus_execution_facts_v1');marks=metadata.get('nautilus_native_account_marks_v1')
+        if (metadata.get('execution_contract_id')!='nautilus_candle_vertices_v1'
+                or type(facts) is not NautilusExecutionFactsV1 or type(marks) is not tuple
+                or len(marks)!=len(source.calendar_ns) or facts.overflow is not None or not facts.details_retained):
+            raise OutcomeInvalid('complete native vertex execution/mark authority required')
+        projected=facts.fills(result.equity.index,result.symbols)
+        if len(projected)!=len(result.fills):raise OutcomeInvalid('native execution count differs from result')
+        for a,b in zip(projected,result.fills):
+            if a!=b:raise OutcomeInvalid('native committed execution identity differs from canonical fill')
+        for bar,row in enumerate(marks):
+            if row[0]!=bar:raise OutcomeInvalid('native close mark coordinate mismatch')
+            near(row[1]+row[2],row[3],'native wallet plus actual unrealized mark')
+            near(float(result.equity.iloc[bar]),row[3],'native account NAV path')
+            for actual,observed in zip(result.positions.iloc[bar],row[4]):near(float(actual),observed,'native position mark',quantity=True)
+        native_cash=metadata.get('bar_outcome_policy_v1',{}).get('native_cash_witness')=='actual_wallet_delta_per_execution_v1'
+        if native_cash:
+            from .native_money import NativeCashChangeV1,validate_money_quantization
+            facts.__post_init__()
+            precision=metadata['bar_outcome_policy_v1']['native_money_precision']
+            if (any(type(getattr(f,'cash_change',None)) is not NativeCashChangeV1 or f.cash_change.precision!=precision for f in facts.rows)
+                    or any(len(row)!=8 or len(row[6])!=len(source.symbols) for row in marks)):
+                raise OutcomeInvalid('complete native wallet/currency/per-symbol mark witnesses required')
+            native_wallet=Decimal(str(source.initial_equity))
     if digest(metadata.get("bar_outcome_policy_v1")) != source.policy_identity:
         raise OutcomeInvalid("committed bar execution policy identity mismatch")
     if (completed_paths_identity(result, source.symbols) != source.paths_identity
@@ -47,7 +74,9 @@ def produce_bar_outcomes(result, source):
     if len(actual_fills) != source.fill_count:
         raise OutcomeInvalid("committed bar complete fill population mismatch")
     episodes = PositionEpisodesV1(source)
-    basis = BarOutcomeJournalV1(source.symbols, source.multipliers)
+    basis = BarOutcomeJournalV1(source.symbols, source.multipliers,
+        quantity_steps=metadata.get('bar_outcome_policy_v1',{}).get('native_quantity_steps')
+        if source.backend=='nautilus' else None)
     cursor = fill_cursor = 0
     gross_total = fee_total = funding_total = adjustment = terminated_unrealized = 0.
     terminations = adjustments = 0
@@ -73,8 +102,15 @@ def produce_bar_outcomes(result, source):
                     near(left, right, "bar actual fill " + label, quantity=label == "quantity")
                 near(cost, 0., "bar fill is not funding")
                 near(writeoff, 0., "bar fill is not adjustment")
+                if native_cash:
+                    cash=facts.rows[fill_cursor].cash_change
+                    if Decimal(cash.wallet_before)!=native_wallet:
+                        raise OutcomeInvalid('native actual wallet continuity mismatch')
+                    near(gross,float(cash.realized_gross),'native actual realized gross')
+                    native_wallet=Decimal(cash.wallet_after)
                 basis.fill(bar=bar, symbol=symbol, before=before, quantity=quantity, price=price,
-                           fee=fee, recorded_gross=gross, reason=reason)
+                           fee=fee, recorded_gross=gross, reason=reason,
+                           recorded_money_precision=precision if native_cash else None)
                 episodes.fill(symbol=symbol, before=before, after=after, quantity=quantity,
                     realized=gross, fee=fee, sequence=cursor, bar=bar, timestamp=source.calendar_ns[bar],
                     reason=reason, exact_opening_clock=False)
@@ -117,12 +153,23 @@ def produce_bar_outcomes(result, source):
         for symbol, position in enumerate(basis.positions):
             near(position, float(result.positions.iloc[bar, symbol]), "bar complete position path", quantity=True)
         unrealized = sum(basis.unrealized(result.closes.iloc[bar].to_numpy()))
+        if native_cash:
+            if Decimal(marks[bar][7])!=native_wallet:
+                raise OutcomeInvalid('native close wallet differs from actual execution changes')
+            near(float(native_wallet),marks[bar][1],'native wallet mark amount')
+            for actual,ideal in zip(marks[bar][6],basis.unrealized(result.closes.iloc[bar].to_numpy())):
+                validate_money_quantization(actual,ideal,precision)
+            unrealized=sum(marks[bar][6])
+            near(unrealized,marks[bar][2],'native complete per-symbol unrealized')
         near(source.initial_equity + gross_total - fee_total - funding_total + unrealized + terminated_unrealized + adjustment,
              float(result.equity.iloc[bar]), "bar complete cash/realized/MTM equity path")
     if fill_cursor != source.fill_count or adjustments != int(source.liquidated):
         raise OutcomeInvalid("bar complete fill/liquidation population mismatch")
     for left, right in zip(basis.unrealized(result.closes.iloc[-1].to_numpy()), source.terminal_unrealized):
-        near(left, right, "bar terminal unrealized")
+        if native_cash:validate_money_quantization(right,left,precision)
+        else:near(left, right, "bar terminal unrealized")
+    if native_cash:
+        for observed,actual in zip(source.terminal_unrealized,marks[-1][6]):near(observed,actual,'native terminal mark authority')
     if terminations:
         raise OutcomeUnavailable("non-fill liquidation reconciled; no invented closed trade")
     records = episodes.finish(final_sequence=len(source.rows), terminal_unrealized=dict(zip(source.symbols, source.terminal_unrealized)))
