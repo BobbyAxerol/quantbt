@@ -6,6 +6,7 @@ use quantbt_domain::{
 use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum ProductKindV1 {
     LinearFuture,
     InverseFuture,
@@ -49,6 +50,7 @@ impl ProductKindV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ProductProfileV1 {
     pub instrument: InstrumentId,
     pub kind: ProductKindV1,
@@ -63,6 +65,7 @@ pub struct ProductProfileV1 {
     pub allow_early_termination: bool,
 }
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum ProductActionV1 {
     Define(ProductProfileV1),
     Fixing {
@@ -106,6 +109,7 @@ pub enum ProductActionV1 {
 }
 use super::risk;
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ProductFixingV1 {
     pub instrument: InstrumentId,
     pub value: ExactDecimalV1,
@@ -114,6 +118,7 @@ pub struct ProductFixingV1 {
     pub available_at: i64,
 }
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ProductClaimV1 {
     pub account: AccountId,
     pub instrument: InstrumentId,
@@ -124,6 +129,7 @@ pub struct ProductClaimV1 {
     pub revision: u32,
 }
 #[derive(Clone, Debug, Default, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ProductStateV1 {
     pub managed: BTreeSet<InstrumentId>,
     pub profiles: BTreeMap<InstrumentId, ProductProfileV1>,
@@ -137,6 +143,7 @@ pub struct ProductStateV1 {
     pub risk_event: Option<(u64, i64)>,
 }
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ProductTraceV1 {
     pub event_id: u64,
     pub account: Option<AccountId>,

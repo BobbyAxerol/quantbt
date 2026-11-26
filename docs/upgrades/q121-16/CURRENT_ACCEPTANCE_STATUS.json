@@ -73,7 +73,7 @@
     ],
     "postpublication_operational_failure_scope": "readonly plan-hunk counter; zero staging/source/account mutation"
   },
-  "current_scope_head": "native_committed_history_restore",
+  "current_scope_head": "native_financial_owner_restore",
   "native_forced_closeout": {
     "status": "SCOPED_NATIVE_CLOSEOUT_INSTALLED_QUALIFIED_EXIT_CUSTODY_REQUIRED",
     "base_commit": "4d773b364c95efe84d846002f1c147a045001e25",
@@ -1340,7 +1340,9 @@
     "docs/upgrades/q121-16/REMAINING_ACCEPTANCE_COMPLETION_PACKAGE.md",
     "docs/maintenance/Q121_ACCEPTANCE_RECONCILIATION_CLEANUP.md",
     "docs/upgrades/q121-16/COMMITTED_HISTORY_RESTORE_REPORT.md",
-    "docs/native_session_checkpoint.md"
+    "docs/native_session_checkpoint.md",
+    "docs/upgrades/q121-16/FINANCIAL_OWNER_RESTORE_REPORT.md",
+    "docs/upgrades/q121-16/financial_owner_restore_result.json"
   ],
   "claims": {
     "allowed": [
@@ -9910,6 +9912,12 @@
       "result": "docs/upgrades/q121-16/committed_history_restore_result.json",
       "required_terminal": ".maturin/q121-16-8/attempt-002/committed-history-restore-13/exit-custody.json",
       "whole_requested_program_complete": false
+    },
+    "native_financial_owner_restore": {
+      "report": "docs/upgrades/q121-16/FINANCIAL_OWNER_RESTORE_REPORT.md",
+      "result": "docs/upgrades/q121-16/financial_owner_restore_result.json",
+      "required_terminal": ".maturin/q121-16-8/attempt-002/financial-owner-restore-14/exit-custody.json",
+      "whole_requested_program_complete": false
     }
   },
   "contracts_changed": [
@@ -10950,5 +10958,76 @@
       "status": "PACKET_A_HISTORY_RETAINED_PACKET_B_SOURCE_NOW_APPROVED_OTHERS_NOT_ACTIVATED",
       "work": "owner scope decisions and completion design"
     }
-  ]
+  ],
+  "native_financial_owner_restore": {
+    "status": "SCOPED_FINANCIAL_OWNER_RESTORE_INSTALLED_QUALIFIED_EXIT_CUSTODY_REQUIRED",
+    "lane": ".maturin/q121-16-8/attempt-002/financial-owner-restore-14",
+    "base_commit": "0ca2c6d1787f6b05e27ecdebcf266fa2e95e374e",
+    "source_members": 707,
+    "native_source_inputs": 490,
+    "native_engine_tests": 963,
+    "native_execution_tests": 166,
+    "native_session_safety_tests": 12,
+    "inherited_exact_pure_nodes_per_target": 2071,
+    "pure_nodes_reexecuted": 0,
+    "accepted_logical_owners": 19,
+    "accepted_actual_fills": 28,
+    "total_native_instances": 41,
+    "original_path_union": 795,
+    "unknown_failed_batch_prefix_not_counted_as_zero": true,
+    "failed_crossed_fixture_partial_retained": true,
+    "native_wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/financial-owner-restore-14/native07b/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "native_wheel_sha256": "57ae612eacdba83d667ac8f8386a98a6c26069686b91ada0eedc7a8b93926fbd",
+    "native_elf_sha256": "5433a7332aa0172ab6c7603eba45536e1a20c4e9d9d689b40a6c5fc371150d3c",
+    "core_artifacts": {
+      "sdist": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/rust-forced-closeout-12/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "52938650e9d274252fa983987239b70f29b7c3d9b5c22162a5353d7fc3560800"
+      },
+      "sdist-wheel": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/rust-forced-closeout-12/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "c2b6a7804bb19f41c224c326a11850c01243bce302c7e9b6d18ecdc7eb96b42f"
+      },
+      "wheel": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/rust-forced-closeout-12/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "c2b6a7804bb19f41c224c326a11850c01243bce302c7e9b6d18ecdc7eb96b42f"
+      }
+    },
+    "installed_targets": {
+      "sdist-wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/financial-owner-restore-14/consumers-07b/sdist-wheel/site",
+      "wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/financial-owner-restore-14/consumers-07b/wheel/site"
+    },
+    "unchanged_existing_Rust_functions_from06": 4464,
+    "explicit_init_checkpoint_descriptor_changes_from06": 9,
+    "unchanged_existing_Rust_functions_from07": 4512,
+    "liquidity_restore_and_descriptor_changes_from07": 2,
+    "financial_state_schema": "quantbt.financial_owner_checkpoint.v1",
+    "immutable_predeclared_request_only": true,
+    "stale_liquidity_preview_restore_bug_fixed": true,
+    "received_callback_and_queue_resume_qualified": true,
+    "general_outcome_complete": false,
+    "arbitrary_append_restore_complete": false,
+    "native_general_margin_partial_async_fx_hedge_complete": false,
+    "whole_requested_program_complete": false,
+    "financial_account_replays": 0,
+    "high_level_endpoint_calls": 0,
+    "new_Nautilus_accounts": 0,
+    "native_builds": 2,
+    "core_builds": 0,
+    "failed_runtime_commands": [
+      "native-financial-checkpoint-check-01",
+      "native-financial-driver-check-01",
+      "native-state-derive-check-01",
+      "public-continuation-source-01",
+      "public-liquidity-source-01",
+      "public-liquidity-source-02",
+      "source-continuation-request-prepare-01",
+      "source-financial-checkpoint-controls-01",
+      "source-financial-checkpoint-controls-02",
+      "source-liquidity-authority-baseline-01"
+    ],
+    "ci_release_push_calls": 0,
+    "required_terminal": ".maturin/q121-16-8/attempt-002/financial-owner-restore-14/exit-custody.json",
+    "report": "docs/upgrades/q121-16/FINANCIAL_OWNER_RESTORE_REPORT.md"
+  }
 }

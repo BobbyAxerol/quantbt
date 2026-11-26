@@ -3,6 +3,7 @@ use crate::session::causal_clock::EventTimesV1;
 use quantbt_domain::ids::TimestampNs;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum CommandKindV1 {
     Submit {
         revision: OrderRevisionIdV1,
@@ -32,6 +33,7 @@ impl CommandKindV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct CommandRequestV1 {
     pub order: OrderIdV1,
     pub id: CommandIdV1,
@@ -40,6 +42,7 @@ pub struct CommandRequestV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum RejectionReasonV1 {
     /// Domain reason supplied by the authoritative admission/risk owner.
     Admission(u32),
@@ -51,12 +54,14 @@ pub enum RejectionReasonV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum CommandDecisionV1 {
     Accept,
     Reject(RejectionReasonV1),
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct CommandResolutionV1 {
     pub command: CommandIdV1,
     /// This is the applied effective fact, not an announcement of future work.
@@ -67,6 +72,7 @@ pub struct CommandResolutionV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum CommandOutcomeV1 {
     Accepted,
     Rejected(RejectionReasonV1),
@@ -75,18 +81,21 @@ pub enum CommandOutcomeV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ResolutionRecordV1 {
     pub resolution: CommandResolutionV1,
     pub outcome: CommandOutcomeV1,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct CommandRecordV1 {
     pub request: CommandRequestV1,
     pub resolution: Option<ResolutionRecordV1>,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct AcceptedRevisionV1 {
     pub id: OrderRevisionIdV1,
     pub command: CommandIdV1,
@@ -104,12 +113,14 @@ pub struct ResolutionEffectV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum ReportModeV1 {
     Incremental,
     Cumulative,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum ExecutionValueV1 {
     Incremental {
         fill: FillIdV1,
@@ -138,6 +149,7 @@ impl ExecutionValueV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ExecutionReportV1 {
     pub order: OrderIdV1,
     /// Transport/logical report identity. Retry keeps this entire row unchanged.
@@ -152,6 +164,7 @@ pub struct ExecutionReportV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum ReportAdmissionV1 {
     Original,
     /// The owner certifies source authorization. This reducer verifies the
@@ -162,6 +175,7 @@ pub enum ReportAdmissionV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ReportRecordV1 {
     pub report: ExecutionReportV1,
     pub admission: ReportAdmissionV1,

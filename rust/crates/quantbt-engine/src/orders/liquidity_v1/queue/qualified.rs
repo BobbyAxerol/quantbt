@@ -3,7 +3,7 @@ use std::sync::Arc;
 
 /// Immutable source qualification for deferred execution. No book snapshot or
 /// consumption state is retained here; the event Arc shares retained history.
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct QualifiedQueueTradeV1 {
     pub(super) book_owner: u64,
     pub(super) event: Arc<LiquidityBookEventV1>,
@@ -14,6 +14,20 @@ pub struct QualifiedQueueTradeV1 {
 }
 
 impl QualifiedQueueTradeV1 {
+    /// Only the owning durable restore coordinator can move an already
+    /// qualified fact to its freshly minted book. No new source qualification.
+    pub(in crate::orders::liquidity_v1) fn rebind_checkpoint_owner(
+        &mut self,
+        old: u64,
+        new: u64,
+    ) -> FinancialResult<()> {
+        if old == 0 || new == 0 || old == new || self.book_owner != old {
+            return Err(FinancialErrorV1::StalePreview);
+        }
+        self.book_owner = new;
+        Ok(())
+    }
+
     pub fn symbol(&self) -> u32 {
         self.event.symbol
     }

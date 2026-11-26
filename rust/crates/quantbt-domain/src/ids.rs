@@ -7,6 +7,7 @@ pub struct SymbolId(pub u32);
 
 #[repr(transparent)]
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Ord, PartialOrd, Hash)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct InstrumentId(pub u32);
 
 #[repr(transparent)]
@@ -15,6 +16,7 @@ pub struct VenueId(pub u16);
 
 #[repr(transparent)]
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Ord, PartialOrd, Hash)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct CurrencyId(pub u16);
 
 #[repr(transparent)]
@@ -38,6 +40,7 @@ pub struct TimestampNs(pub i64);
 /// hot paths while preserving a simple packed FFI representation.
 #[repr(transparent)]
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Ord, PartialOrd, Hash)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct AccountId(pub u32);
 
 /// Typed package identifier for a common account transaction.

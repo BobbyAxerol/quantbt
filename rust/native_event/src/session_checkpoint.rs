@@ -164,6 +164,9 @@ pub(crate) fn event_session_checkpoint_descriptor_v1(
     d.set_item("numeric_encoding", "little_endian_exact_bits_v1")?;
     d.set_item("pristine_target_required", true)?;
     d.set_item("financial_replay", false)?;
-    d.set_item("generic_financial_feedback_owner", false)?;
+    d.set_item("generic_financial_feedback_owner", true)?;
+    d.set_item("financial_liquidity_authority_rotation",true)?;
+    d.set_item("financial_state_schema",quantbt_engine::account::carry::FINANCIAL_CHECKPOINT_SCHEMA_V1)?;
+    d.set_item("financial_requires_explicit_arming_before_dispatch",true)?;
     Ok(d)
 }

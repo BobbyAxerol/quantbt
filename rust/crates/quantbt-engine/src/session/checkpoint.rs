@@ -8,8 +8,7 @@ use super::{FullMarketData, FullSession, RuntimeErrorCodeV1, RuntimeFailureV1};
 use crate::orders::parent_outcomes::ParentOutcomeSnapshotV1;
 use crate::{ExecutionModelPlanV1, MetricContractV2};
 use std::sync::Arc;
-pub(super) mod codec;
-mod digest;
+use crate::checkpoint_codec as codec;
 mod durable;
 pub use durable::DURABLE_SESSION_SCHEMA_V1;
 

@@ -3,6 +3,7 @@ use crate::account::native_currency::{FinancialErrorV1, FinancialResult};
 use quantbt_domain::ids::{AccountId, CurrencyId};
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ResidualIdentityV1 {
     pub account: AccountId,
     pub factor_id: u64,
@@ -11,6 +12,7 @@ pub struct ResidualIdentityV1 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ResidualObservationV1 {
     pub economic_at: i64,
     pub actual_delta: Option<f64>,
@@ -19,6 +21,7 @@ pub struct ResidualObservationV1 {
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ResidualStatisticsV1 {
     pub valid_duration_ns: u128,
     pub unknown_duration_ns: u128,
@@ -30,6 +33,7 @@ pub struct ResidualStatisticsV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ResidualAccumulatorV1 {
     pub identity: ResidualIdentityV1,
     last: Option<ResidualObservationV1>,

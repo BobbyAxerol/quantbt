@@ -12,6 +12,10 @@ mod transfers;
 mod types;
 mod work;
 mod controller_work;
+mod checkpoint;
+#[cfg(test)]
+mod checkpoint_tests;
+pub use checkpoint::{FINANCIAL_CHECKPOINT_SCHEMA_V1, FinancialContinuationWorkV1, FinancialSessionCheckpointV1};
 #[cfg(test)]
 mod test_safety;
 

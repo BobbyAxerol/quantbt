@@ -26,6 +26,7 @@ pub const PRODUCT_RISK_MAX_FACTORS_V1: usize = 64;
 pub const PRODUCT_RISK_MAX_SCENARIOS_V1: usize = 1024;
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ProductFactorV1 {
     pub factor_id: u64,
     /// 0: price unit, 1: absolute volatility unit, 2: year, 3: FX-rate unit.
@@ -46,6 +47,7 @@ pub struct ProductFactorV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ProductRiskRequestV1 {
     pub factors: Vec<ProductFactorV1>,
     /// Full hypothetical frames at the same knowledge frontier and numeraire.
@@ -54,6 +56,7 @@ pub struct ProductRiskRequestV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ProductFactorResultV1 {
     pub factor_id: u64,
     pub unit: u8,
@@ -65,6 +68,7 @@ pub struct ProductFactorResultV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ProductRiskOutputV1 {
     pub base_nav: Option<f64>,
     pub factors: Vec<ProductFactorResultV1>,

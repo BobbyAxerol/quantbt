@@ -49,6 +49,7 @@ fn gcd(mut a: i128, mut b: i128) -> i128 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ExactDecimalV1 {
     coefficient: i128,
     scale: u32,
@@ -215,6 +216,7 @@ impl fmt::Display for ExactDecimalV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum RoundingMode {
     Exact,
     Floor,
@@ -274,6 +276,7 @@ pub fn round_ratio_count(
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct DecimalQuantumV1 {
     step: ExactDecimalV1,
 }
@@ -597,6 +600,7 @@ pub fn common_lot_step(
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum PriceDomain {
     Positive,
     Nonnegative,

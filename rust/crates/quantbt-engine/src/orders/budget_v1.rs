@@ -4,6 +4,7 @@ use crate::account::native_currency::{FinancialErrorV1, FinancialResult, NativeC
 use quantbt_domain::quantity_contract::{DecimalQuantumV1, ExactDecimalV1, RoundingMode};
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum OrderFeeBasisV1 {
     QuoteNotional,
     BaseQuantity,
@@ -12,6 +13,7 @@ pub enum OrderFeeBasisV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct OrderFeeRuleV1 {
     pub currency: u32,
     pub basis: OrderFeeBasisV1,
@@ -42,12 +44,14 @@ pub struct OrderFillAmountsV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum OrderQuoteBudgetModeV1 {
     TradeNotional,
     FeeInclusive,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct OrderQuoteBudgetV1 {
     pub target_count: i64,
     pub spent_notional_count: i64,

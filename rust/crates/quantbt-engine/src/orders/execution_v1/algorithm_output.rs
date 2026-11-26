@@ -6,6 +6,7 @@ use crate::{
 };
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct AlgorithmExecutionOutputV1 {
     pub known: AlgorithmOutputV1,
     pub as_of: i64,
@@ -18,7 +19,8 @@ pub struct AlgorithmExecutionOutputV1 {
     pub actual_pending_count: i64,
     pub actual_unreleased_count: i64,
     pub actual_terminal_unfilled_count: i64,
-    pub actual_status: &'static str,
+    #[serde(with="crate::checkpoint_codec::labels::required") ]
+    pub actual_status: crate::checkpoint_codec::labels::Label,
 }
 
 impl OrderExecutionStateV1 {

@@ -47,6 +47,7 @@ impl From<quantbt_domain::quantity_contract::NumericError> for FinancialErrorV1 
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct NativeCurrencySpecV1 {
     pub quantum: DecimalQuantumV1,
     pub rounding: RoundingMode,
@@ -55,12 +56,14 @@ pub struct NativeCurrencySpecV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum FinancialProductV1 {
     Linear,
     Premium,
     Inverse,
 }
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum SettledCashflowChannelV1 {
     Funding,
     Income,
@@ -68,6 +71,7 @@ pub enum SettledCashflowChannelV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct FinancialInstrumentV1 {
     pub settlement: CurrencyId,
     pub quantity_quantum: DecimalQuantumV1,
@@ -88,6 +92,7 @@ impl FinancialInstrumentV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct FinancialPlanV1 {
     pub accounts: Vec<AccountId>,
     /// Dense IDs are compiled bindings, never ticker/alias identities.
@@ -97,6 +102,7 @@ pub struct FinancialPlanV1 {
 }
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct NativeBalanceV1 {
     pub available: i64,
     pub reserved: i64,
@@ -134,6 +140,7 @@ impl NativeBalanceV1 {
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct FinancialPositionV1 {
     pub lots: i64,
     pub average_entry: f64,
@@ -154,6 +161,7 @@ pub struct NativeLiquidityV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum BalanceBucketV1 {
     Available,
     Reserved,
@@ -165,12 +173,14 @@ pub enum BalanceBucketV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ResourceAmountV1 {
     pub currency: CurrencyId,
     pub count: i64,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct FinancialReservationV1 {
     pub id: u64,
     pub account: AccountId,
@@ -181,6 +191,7 @@ pub struct FinancialReservationV1 {
 
 /// An index into receivable custody, never another NAV asset on top of it.
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct FinancialTransferClaimV1 {
     pub claim_id: u64,
     pub from: AccountId,
@@ -189,12 +200,14 @@ pub struct FinancialTransferClaimV1 {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ReservationUseV1 {
     pub id: u64,
     pub required_remainder: Vec<ResourceAmountV1>,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct FinancialFeeV1 {
     pub currency: CurrencyId,
     /// Actual signed fee counts: positive debit, negative rebate.
@@ -203,6 +216,7 @@ pub struct FinancialFeeV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum FinancialOperationKindV1 {
     Borrow {
         account: AccountId,
@@ -321,6 +335,7 @@ pub enum FinancialOperationKindV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct FinancialOperationV1 {
     pub operation_id: u64,
     pub source_event_id: u64,
@@ -336,6 +351,7 @@ pub struct FinancialOperationV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum FinancialAdmissionV1 {
     ModelProposal,
     RecordedFact,
@@ -352,6 +368,7 @@ pub enum FinancialFaultV1 {
     RequiredOutput,
 }
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum FinancialRetentionV1 {
     Score,
     Compact,
@@ -359,6 +376,7 @@ pub enum FinancialRetentionV1 {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum FinancialDiscrepancyV1 {
     CurrencyShortfall(BalanceKeyV1),
     BorrowLimit(BalanceKeyV1),
@@ -372,6 +390,7 @@ pub enum FinancialDiscrepancyV1 {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct NativePostingV1 {
     pub operation_id: u64,
     pub source_event_id: u64,
@@ -386,6 +405,7 @@ pub struct NativePostingV1 {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct CapitalFlowV1 {
     pub operation_id: u64,
     pub economic_at: i64,
@@ -395,6 +415,7 @@ pub struct CapitalFlowV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct PositionPostingV1 {
     pub operation_id: u64,
     pub source_event_id: u64,

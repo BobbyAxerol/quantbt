@@ -1,5 +1,5 @@
 //! SHA-256 integrity and exact immutable-market identity; no authentication claim.
-pub(super) struct Sha256 {
+pub(crate) struct Sha256 {
     words: [u32; 8],
     buffer: [u8; 64],
     used: usize,
@@ -16,7 +16,7 @@ const K: [u32; 64] = [
     0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
 ];
 impl Sha256 {
-    pub(super) fn new() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
             words: [
                 0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab,
@@ -27,7 +27,7 @@ impl Sha256 {
             length: 0,
         }
     }
-    pub(super) fn update(&mut self, mut bytes: &[u8]) {
+    pub(crate) fn update(&mut self, mut bytes: &[u8]) {
         self.length = self
             .length
             .checked_add(bytes.len() as u64)
@@ -91,7 +91,7 @@ impl Sha256 {
             *x = x.wrapping_add(y);
         }
     }
-    pub(super) fn finish(mut self) -> [u8; 32] {
+    pub(crate) fn finish(mut self) -> [u8; 32] {
         let bits = self
             .length
             .checked_mul(8)
@@ -113,7 +113,7 @@ impl Sha256 {
         out
     }
 }
-pub(super) fn digest(bytes: &[u8]) -> [u8; 32] {
+pub(crate) fn digest(bytes: &[u8]) -> [u8; 32] {
     let mut h = Sha256::new();
     h.update(bytes);
     h.finish()

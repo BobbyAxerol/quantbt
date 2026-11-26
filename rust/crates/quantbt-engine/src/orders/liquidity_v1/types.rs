@@ -1,4 +1,5 @@
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum LiquidityFidelityV1 {
     Synthetic,
     ObservedL1,
@@ -7,6 +8,7 @@ pub enum LiquidityFidelityV1 {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct LiquiditySpecV1 {
     pub revision: u64,
     pub model_id: u64,
@@ -17,6 +19,7 @@ pub struct LiquiditySpecV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct BookLevelV1 {
     pub side: i8,
     pub price_ticks: i64,
@@ -24,6 +27,7 @@ pub struct BookLevelV1 {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum LiquidityEventKindV1 {
     Snapshot {
         reset: bool,
@@ -46,6 +50,7 @@ pub enum LiquidityEventKindV1 {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct LiquidityBookEventV1 {
     pub symbol: u32,
     pub epoch: u64,
@@ -65,6 +70,7 @@ pub enum LiquidityApplyV1 {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct LiquidityLevelViewV1 {
     pub symbol: u32,
     pub side: i8,
@@ -106,6 +112,7 @@ pub struct LiquiditySymbolViewV1 {
 }
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct LiquidityCountersV1 {
     /// Newly admitted source identities, including gap observations.
     pub events: u64,
@@ -140,6 +147,7 @@ pub struct QueueRestV1 {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct QueueOrderViewV1 {
     pub order_id: u64,
     pub symbol: u32,
@@ -165,6 +173,7 @@ pub struct QueueGrantV1 {
 }
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct QueueCountersV1 {
     /// Cursor begin admits a print; the all-grants API counts it on commit.
     pub trades: u64,

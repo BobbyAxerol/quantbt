@@ -19,6 +19,7 @@ pub struct RuleFrontierV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct EffectiveRuleStampV1 {
     pub revision: u64,
     pub effective_at: i64,
@@ -33,6 +34,7 @@ impl EffectiveRuleStampV1 {
 
 /// One account, one native quote currency; no FX, rolling window or netting.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct FeeVolumeScopeV1 {
     pub account: AccountId,
     pub currency: CurrencyId,
@@ -40,6 +42,7 @@ pub struct FeeVolumeScopeV1 {
 
 /// Clone only for same-session checkpoint/staging, never candidate sharing.
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct CommittedFeeVolumeV1 {
     scope: FeeVolumeScopeV1,
     count: i64,
@@ -83,6 +86,7 @@ impl CommittedFeeVolumeV1 {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct VolumeFeeTierV1 {
     pub minimum_committed_count: i64,
     /// None inherits binding fees; Some(empty) explicitly waives this role.
@@ -91,6 +95,7 @@ pub struct VolumeFeeTierV1 {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct EffectiveFeeScheduleV1 {
     pub stamp: EffectiveRuleStampV1,
     pub tiers: Vec<VolumeFeeTierV1>,
@@ -98,6 +103,7 @@ pub struct EffectiveFeeScheduleV1 {
 
 /// Cloning preserves the frozen modeled rules within the same session.
 #[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct EffectiveFeeRulesV1 {
     scope: FeeVolumeScopeV1,
     volume_quantum: DecimalQuantumV1,
@@ -194,6 +200,7 @@ impl EffectiveFeeRulesV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct EffectiveOrderDefinitionV1 {
     pub stamp: EffectiveRuleStampV1,
     pub display_alias: String,

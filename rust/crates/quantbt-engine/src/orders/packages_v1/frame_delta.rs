@@ -3,6 +3,7 @@ use crate::account::native_currency::*;
 use quantbt_domain::ids::CurrencyId;
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct PackageFrameDeltaV1 {
     pub display_currency: CurrencyId,
     pub fx: Vec<(usize, Option<FinancialPriceV1>)>,

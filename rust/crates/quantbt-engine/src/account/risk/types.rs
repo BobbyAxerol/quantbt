@@ -9,6 +9,7 @@ pub const RISK_MAX_SCENARIOS_V1: usize = 256;
 pub const RISK_MAX_PACKET_OPERATIONS_V1: usize = 64;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum RiskMethodV1 {
     Gross,
     Scenario,
@@ -16,12 +17,14 @@ pub enum RiskMethodV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum RiskTierModeV1 {
     Marginal,
     WholeBalance,
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct RiskCollateralTierV1 {
     /// Native currency units; only the final band has no upper bound.
     pub upper_bound: Option<f64>,
@@ -29,6 +32,7 @@ pub struct RiskCollateralTierV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct RiskCollateralScheduleV1 {
     pub currency: CurrencyId,
     pub mode: RiskTierModeV1,
@@ -37,6 +41,7 @@ pub struct RiskCollateralScheduleV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct RiskMarginParametersV1 {
     /// Gross rates or scenario-loss scales, according to the profile method.
     pub initial_rate: f64,
@@ -48,6 +53,7 @@ pub struct RiskMarginParametersV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct RiskProfileV1 {
     pub account: AccountId,
     pub profile_id: u64,
@@ -61,6 +67,7 @@ pub struct RiskProfileV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct RiskScenarioV1 {
     pub scenario_id: u64,
     /// Joint hypothetical marks/FX at the base frontier and risk numeraire.
@@ -70,6 +77,7 @@ pub struct RiskScenarioV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum RiskObligationKindV1 {
     ExternalOutflow,
     Payable,
@@ -77,6 +85,7 @@ pub enum RiskObligationKindV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct RiskObligationV1 {
     pub obligation_id: u64,
     pub account: AccountId,
@@ -89,6 +98,7 @@ pub struct RiskObligationV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct RiskCommitmentV1 {
     pub commitment_id: u64,
     pub account: AccountId,
@@ -98,6 +108,7 @@ pub struct RiskCommitmentV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum RiskActionKindV1 {
     Repay,
     Reduce,
@@ -107,6 +118,7 @@ pub enum RiskActionKindV1 {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct RiskActionCapacityV1 {
     pub operation_id: u64,
     /// Absolute position lots, spot base counts, or repayment/borrow counts.
@@ -114,6 +126,7 @@ pub struct RiskActionCapacityV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct RiskCreditV1 {
     pub account: AccountId,
     pub currency: CurrencyId,
@@ -121,6 +134,7 @@ pub struct RiskCreditV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct RiskActionPacketV1 {
     pub action_id: u64,
     /// Smaller priority is considered first.
@@ -131,6 +145,7 @@ pub struct RiskActionPacketV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct RiskPlannerRequestV1 {
     pub retry_budget: usize,
     pub actions: Vec<RiskActionPacketV1>,
@@ -138,6 +153,7 @@ pub struct RiskPlannerRequestV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct RiskFactorBandV1 {
     pub account: AccountId,
     pub factor: crate::account::products::risk::ProductFactorV1,
@@ -158,6 +174,7 @@ pub struct RiskResidualV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct RiskRequestV1 {
     pub version: u32,
     /// Its reporting_currency is the native risk numeraire, not display FX.

@@ -8,7 +8,7 @@ impl CarrySessionV1 {
     }
 
     pub fn enable_budgeted_observations(&mut self, plan: FinancialObservationPlan) -> FinancialResult<()> {
-        if self.frontier.is_some() || self.observations.is_some() || self.poisoned {
+        if self.frontier.is_some() || self.observations.is_some() || self.poisoned || self.durable_identity.is_some() {
             return Err(FinancialErrorV1::InvalidInput(
                 "observations before session advance only",
             ));

@@ -12,6 +12,7 @@ impl CarrySessionV1 {
 
     pub fn enable_order_callbacks(&mut self) -> FinancialResult<()> {
         if self.frontier.is_some()
+            || self.durable_identity.is_some()
             || self.order_execution.is_some()
             || self.poisoned
             || !self.economic.values().any(|event| {

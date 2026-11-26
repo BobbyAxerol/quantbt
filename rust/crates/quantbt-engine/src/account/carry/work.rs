@@ -16,6 +16,7 @@ pub enum CommandWorkOriginV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct SubmittedCommandWorkV1 {
     pub static_external: Option<u64>,
     pub callback: Option<u64>,

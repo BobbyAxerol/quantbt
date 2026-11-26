@@ -79,10 +79,47 @@ and both current installed compositions are checked. Full retained history and
 cached outputs match before advancing; actual fills/costs and closed episodes
 are then checked independently. Historical failures remain recorded.
 
-The separate financial feedback/CarrySession owner is not covered by these byte
-methods. General product/correction/carry/action/FX/hedge restoration and
+The historical native06 contract did not cover the separate financial owner.
+The native07b financial contract below supersedes that specific limitation. General product/correction/carry/action/FX/hedge restoration and
 arbitrary Python callbacks remain required implementation. Native synthetic
 OHLC capacity and declared OHLC/OLHC paths retain their stated assumptions.
 Nautilus has its separate owned-stop contract. Frozen V2/V3 reproduction and
 ordinary close-target portfolio allocation keep their documented scopes.
 No CI/release, default promotion or unrelated arb/orderbook/FFI phase is included.
+
+## Financial feedback owner: native07b
+
+Require descriptor `generic_financial_feedback_owner=true`,
+`financial_replay=false`, financial schema
+`quantbt.financial_owner_checkpoint.v1`, and
+`financial_liquidity_authority_rotation=true` from the qualified native artifact.
+Configure observations/callback policy and construct the complete immutable
+financial request first. Before dispatch:
+
+```python
+session.enable_financial_durable_checkpoints_v1()
+# At a committed boundary, including a pending decision:
+packet = session.durable_checkpoint_v1("driver.v1", driver_codec.encode(state))
+# New process, pristine session built from exactly the same request:
+state = driver_codec.decode(fresh.restore_durable_checkpoint_v1(packet, "driver.v1"))
+pending = fresh.pending_financial_decision_v1()
+if pending is not None:
+    fresh.submit_orders(driver.resolve(pending, state))
+# Only then continue normal advance_orders().
+```
+
+A pending callback already exists; calling advance instead of resolving it can
+poison the driver under its existing contract. No implicit advance or settlement
+occurs during restore. Completed accounts can return their retained result with
+zero new financial work. `financial_continuation_work_v1()` is available only
+after completion/failure and separates cumulative, inherited and physical suffix
+work. Every restore mints fresh preview and liquidity authority while preserving
+logical history/print budgets. Financial packets use QBTFC001, the same32MiB body
+limit and explicit1MiB caller bound. Corrupt, incompatible, unknown-label, oversized
+or poisoned state refuses before target installation.
+
+This requires the same predeclared full horizon; arbitrary append/new data,
+general strategy serialization, shared-account hedge/margin and every product
+correction/settlement combination remain required separately. Consult the
+[financial report](upgrades/q121-16/FINANCIAL_OWNER_RESTORE_REPORT.md) for exact
+artifacts, controls, original failures and terminal custody.

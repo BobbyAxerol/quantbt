@@ -5,6 +5,7 @@ use crate::{
 };
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct CloseAllStateV1 {
     pub(crate) output: CloseAllOutputV1,
 }

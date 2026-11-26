@@ -7,8 +7,10 @@ use std::sync::{
 use super::types::*;
 
 static NEXT_OWNER: AtomicU64 = AtomicU64::new(1);
+mod checkpoint;
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct FinancialStateV1 {
     pub balances: BTreeMap<BalanceKeyV1, NativeBalanceV1>,
     pub positions: BTreeMap<PositionKeyV1, FinancialPositionV1>,
@@ -17,6 +19,7 @@ pub struct FinancialStateV1 {
 }
 
 #[derive(Debug)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct FinancialAccountV1 {
     pub(crate) revised_audit: Option<Box<FinancialAccountV1>>,
     pub(crate) plan: SharedFinancialPlanV1,

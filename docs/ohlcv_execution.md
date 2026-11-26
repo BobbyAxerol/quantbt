@@ -1,5 +1,13 @@
 # Choosing an OHLCV execution model
 
+**Financial owner restore / current:** [API](native_session_checkpoint.md) and
+[report](upgrades/q121-16/FINANCIAL_OWNER_RESTORE_REPORT.md) add explicit financial
+owner continuation with pending received callbacks and qualified-print queue
+state. Stale liquidity authority after restore is fixed.963+166Rust/12safety;
+19accepted controls/28fills, both installed targets checked cold. General outcome,
+product correction/settlement, append restore and native margin/FX/hedge remain
+required; this is a scoped immutable-request contract. NoCI/release.
+
 **Durable committed history / current:** [native checkpoint API](native_session_checkpoint.md)
 and [acceptance](upgrades/q121-16/COMMITTED_HISTORY_RESTORE_REPORT.md) fix lost
 restored outcome/owner history and incompatible restore configurations. The

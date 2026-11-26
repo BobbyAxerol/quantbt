@@ -14,11 +14,11 @@ use serde::ser::{
 use serde::Serialize;
 use std::fmt;
 
-pub(super) const MAX_BYTES: usize = 32 * 1024 * 1024;
+pub(crate) const MAX_BYTES: usize = 32 * 1024 * 1024;
 const MAX_ITEMS: usize = 1_048_576;
 
 #[derive(Debug)]
-pub(super) struct Error(String);
+pub(crate) struct Error(String);
 impl fmt::Display for Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(&self.0)
@@ -39,12 +39,12 @@ fn fail(s: &str) -> Error {
     Error(s.to_owned())
 }
 
-pub(super) fn encode<T: Serialize>(value: &T) -> Result<Vec<u8>, Error> {
+pub(crate) fn encode<T: Serialize>(value: &T) -> Result<Vec<u8>, Error> {
     let mut e = Encoder(Vec::new());
     value.serialize(&mut e)?;
     Ok(e.0)
 }
-pub(super) fn decode<T: DeserializeOwned>(bytes: &[u8]) -> Result<T, Error> {
+pub(crate) fn decode<T: DeserializeOwned>(bytes: &[u8]) -> Result<T, Error> {
     if bytes.len() > MAX_BYTES {
         return Err(fail("checkpoint byte limit exceeded"));
     }
@@ -61,7 +61,7 @@ pub(super) fn decode<T: DeserializeOwned>(bytes: &[u8]) -> Result<T, Error> {
     Ok(value)
 }
 
-pub(in crate::session) fn sorted_set<S, T>(
+pub(crate) fn sorted_set<S, T>(
     value: &std::collections::HashSet<T>,
     s: S,
 ) -> Result<S::Ok, S::Error>

@@ -10,6 +10,7 @@ use std::collections::BTreeMap;
 mod valuation;
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ReceivedFinancialFactV1 {
     pub report_id: u64,
     pub economic_at: i64,
@@ -19,6 +20,7 @@ pub struct ReceivedFinancialFactV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ReceivedProjectionV1 {
     /// Wider transient counts permit out-of-order receipts without wrapping.
     /// Consumers must expose validity if a known sum does not fit its i64 unit.

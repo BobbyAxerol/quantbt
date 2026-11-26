@@ -7,6 +7,7 @@
 //! available while its complete ABI 0.5 execution migration is certified.
 
 pub mod account;
+mod checkpoint_codec;
 pub mod chronology;
 pub mod execution_model;
 pub mod fill_replay;

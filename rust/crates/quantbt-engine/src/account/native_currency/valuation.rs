@@ -5,6 +5,7 @@ use quantbt_domain::ids::{AccountId, CurrencyId, InstrumentId};
 use std::collections::BTreeMap;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct FinancialPriceV1 {
     pub value: f64,
     pub economic_at: i64,
@@ -13,6 +14,7 @@ pub struct FinancialPriceV1 {
     pub maximum_age_ns: i64,
 }
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct FinancialValuationFrameV1 {
     pub as_of: i64,
     pub reporting_currency: CurrencyId,
@@ -23,6 +25,7 @@ pub struct FinancialValuationFrameV1 {
     pub profile_revision: u64,
 }
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum FinancialValuationIssueV1 {
     MissingFx(CurrencyId),
     StaleFx(CurrencyId),
@@ -32,6 +35,7 @@ pub enum FinancialValuationIssueV1 {
     UnavailableMark(InstrumentId),
 }
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct NativeExposureV1 {
     pub account: AccountId,
     pub currency: CurrencyId,
@@ -46,6 +50,7 @@ pub struct NativeExposureV1 {
     pub payable: f64,
 }
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct PositionExposureV1 {
     pub key: PositionKeyV1,
     pub quantity: f64,
@@ -54,6 +59,7 @@ pub struct PositionExposureV1 {
     pub settlement: CurrencyId,
 }
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct FinancialValuationV1 {
     pub as_of: i64,
     pub reporting_currency: CurrencyId,
@@ -66,6 +72,7 @@ pub struct FinancialValuationV1 {
 }
 
 #[derive(Clone, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 struct BalanceValueKey {
     balance: NativeBalanceV1,
     fx: FinancialPriceV1,
@@ -74,6 +81,7 @@ struct BalanceValueKey {
     profile: u64,
 }
 #[derive(Clone, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 struct PositionValueKey {
     position: FinancialPositionV1,
     mark: FinancialPriceV1,
@@ -81,12 +89,19 @@ struct PositionValueKey {
     profile: u64,
 }
 #[derive(Clone, Default)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct FinancialValuationCacheV1 {
     balances: BTreeMap<BalanceKeyV1, (BalanceValueKey, (f64, f64))>,
     positions: BTreeMap<PositionKeyV1, (PositionValueKey, f64)>,
     owner: Option<u64>,
     pub cache_hits: u64,
     pub recomputations: u64,
+}
+
+impl FinancialValuationCacheV1 {
+    pub(crate) fn rebind_checkpoint_owner(&mut self, owner: u64) {
+        self.owner = Some(owner);
+    }
 }
 
 impl FinancialAccountV1 {

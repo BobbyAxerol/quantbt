@@ -285,7 +285,7 @@ pub struct CausalClock {
 }
 
 impl CausalClock {
-    pub(in crate::session) fn validate_checkpoint(&self)->Result<(),String> {
+    pub(crate) fn validate_checkpoint(&self)->Result<(),String> {
         if self.entries.len()>self.config.max_events || self.config.max_events==0
             || self.config.max_causes_per_event==0 || self.config.max_events_per_timestamp==0
             || self.entries.iter().any(|(id,e)|*id!=e.event.id || e.event.causes.len()>self.config.max_causes_per_event)

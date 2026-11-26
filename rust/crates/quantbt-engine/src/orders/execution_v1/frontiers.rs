@@ -3,6 +3,7 @@ use super::*;
 use crate::{account::native_currency::*, orders::algorithms_v1::*};
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum OrderFrontierPhaseV1 {
     NativeReportApplied,
     ClientReportApplied,
@@ -10,6 +11,7 @@ pub enum OrderFrontierPhaseV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct OrderReportFrontierV1 {
     pub event_id: u64,
     pub report_id: Option<u64>,

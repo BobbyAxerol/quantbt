@@ -7,6 +7,7 @@ pub const CLOSE_ALL_MAXIMUM_TASKS_V1: usize = 64;
 /// The scope is the entire native net position, never a campaign allocation.
 /// Declared fingerprints are provenance, not source authentication.
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct CloseAllMandateV1 {
     pub mandate_id: u64,
     pub revision: u64,
@@ -24,12 +25,14 @@ pub struct CloseAllMandateV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum CloseAllTriggerKindV1 {
     StopMarket,
     TakeProfitMarket,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct CloseAllSpecV1 {
     pub policy_id: u64,
     pub profile_revision: u64,
@@ -50,6 +53,7 @@ pub struct CloseAllSpecV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum CloseAllStatusV1 {
     Scheduled,
     Armed,
@@ -78,6 +82,7 @@ impl CloseAllStatusV1 {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct CloseAllTriggerObservationV1 {
     pub event_id: u64,
     pub source_id: u64,
@@ -93,6 +98,7 @@ pub struct CloseAllTriggerObservationV1 {
 /// One bounded final snapshot per task in every retention profile. Financial
 /// facts are read from the ordinary child owner, not synthesized here.
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct CloseAllOutputV1 {
     pub spec: CloseAllSpecV1,
     pub arm_at: i64,
@@ -106,7 +112,8 @@ pub struct CloseAllOutputV1 {
     pub working_lots: i64,
     pub terminal_unfilled_lots: i64,
     pub status: CloseAllStatusV1,
-    pub reason: Option<&'static str>,
+    #[serde(with="crate::checkpoint_codec::labels::optional") ]
+    pub reason: Option<crate::checkpoint_codec::labels::Label>,
     pub terminal_at: Option<i64>,
     pub transition_count: usize,
 }

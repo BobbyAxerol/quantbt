@@ -57354,6 +57354,29 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Financial owner restore current /2026-11-26UTC.**
+[Report](../docs/upgrades/q121-16/FINANCIAL_OWNER_RESTORE_REPORT.md) /
+[result](../docs/upgrades/q121-16/financial_owner_restore_result.json):
+963+166Rust/12safety,2071pure exact reuse;19accepted owners/28fills,41instances.
+Native07b57ae612e;707core unchanged. Explicit financial durable restore preserves
+received callbacks, original/revised cost history and qualified liquidity queues.
+Stale preview authority fixed. Both current installed targets checked cold;
+all original FAILs retained. Named terminal two-read custody/local commit required.
+General outcome/product correction/settlement, append restore and broader native
+margin/partial/async/FX/hedge remain required next. NoCI/release/default promotion.
+
+**General financial owner restore admission /2026-11-26UTC.**
+[Admission](../docs/upgrades/q121-16/FINANCIAL_OWNER_RESTORE_ADMISSION.md)
+follows0ca2c6d/two-read custody. Extend existing CarrySession/financial feedback
+with exact bounded durable native state, current/revised cost and funding/
+product/debt/claim history, causal pending reports/actions and fresh restore
+authority. Share the FullSession codec; flatten persistent observation history.
+Freeze source/native and later public/installed rosters before execution, keep
+all failures/costs, no completed account replay.640+16MiB retained/publication,
+4GiBscratch/5GiBreserve/one worker; exact host cleanup and local commit required.
+Broader outcome/ownership/margin/partial/async/FX/hedge remains required until
+implemented; noCI/release/promotion or unrelated arb/book/FFI work.
+
 **Committed history / durable restore current /2026-11-26UTC.**
 [Report](../docs/upgrades/q121-16/COMMITTED_HISTORY_RESTORE_REPORT.md) /
 [result](../docs/upgrades/q121-16/committed_history_restore_result.json):707core

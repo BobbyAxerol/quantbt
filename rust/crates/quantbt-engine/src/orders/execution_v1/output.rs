@@ -3,13 +3,16 @@ use super::*;
 use crate::{account::native_currency::*, orders::lifecycle_v1::*};
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct OrderCommandObservationV1 {
     pub command: OrderCommandV1,
     pub requested_at: i64,
-    pub early_rejection: Option<&'static str>,
+    #[serde(with="crate::checkpoint_codec::labels::optional") ]
+    pub early_rejection: Option<crate::checkpoint_codec::labels::Label>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct OrderFinalObservationV1 {
     pub current_request: OrderPlaceV1,
     pub lifecycle: LifecycleV1,
@@ -21,6 +24,7 @@ pub struct OrderFinalObservationV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct OrderExecutionOutputV1 {
     pub business_responses: Option<Vec<(OrderBusinessResponseV1, bool, bool)>>,
     pub report_frontiers: Option<Vec<OrderReportFrontierV1>>,
@@ -52,6 +56,7 @@ pub struct OrderExecutionOutputV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct LiquidityExecutionOutputV1 {
     pub spec: crate::orders::liquidity_v1::LiquiditySpecV1,
     pub counters: crate::orders::liquidity_v1::LiquidityCountersV1,

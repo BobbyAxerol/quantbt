@@ -6,9 +6,11 @@ pub const CONTROLLER_WORK_SCHEMA_V1: u32 = 1;
 pub const CONTROLLER_WORK_UNIT_V1: &str = "native_bar_controller_completed_ohlc_range_phases_v1";
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct BarControllerWorkSnapshotV1 {
     pub schema_version: u32,
-    pub unit: &'static str,
+    #[serde(with="crate::checkpoint_codec::labels::required") ]
+    pub unit: crate::checkpoint_codec::labels::Label,
     pub account_owner: u64,
     pub account_generation: u64,
     pub request_declares_controller: bool,
@@ -34,6 +36,7 @@ pub struct BarControllerWorkSnapshotV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub(super) struct ControllerWorkV1 {
     relevant: bool,
     policy_id: Option<u64>,

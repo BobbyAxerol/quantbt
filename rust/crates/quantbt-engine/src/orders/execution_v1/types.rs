@@ -8,6 +8,7 @@ pub const ORDER_EXECUTION_SCHEMA_V1: u32 = 1;
 
 /// A profile is a modeled rule, never an inferred current venue specification.
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct OrderExecutionProfileV1 {
     pub revision: u64,
     pub report_mode: crate::orders::lifecycle_v1::ReportModeV1,
@@ -21,6 +22,7 @@ pub struct OrderExecutionProfileV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum OrderInstrumentKindV1 {
     Spot { base: CurrencyId, quote: CurrencyId },
     Position { instrument: InstrumentId },
@@ -29,6 +31,7 @@ pub enum OrderInstrumentKindV1 {
 /// Instrument references bind the already compiled financial plan. Quote-price
 /// ticks and quantity lots remain separate dimensions even when both are ints.
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct OrderInstrumentBindingV1 {
     pub symbol: u32,
     pub definition_revision: u64,
@@ -45,6 +48,7 @@ pub struct OrderInstrumentBindingV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum OrderDemandV1 {
     /// Contracts for a position instrument, base-lot units for a spot pair.
     Lots(i64),
@@ -55,12 +59,14 @@ pub enum OrderDemandV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum OrderStyleV1 {
     Market,
     Limit { price_ticks: i64 },
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum OrderTimeInForceV1 {
     Gtc,
     Ioc,
@@ -69,6 +75,7 @@ pub enum OrderTimeInForceV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct OrderPlaceV1 {
     pub order_id: u64,
     pub task_id: u64,
@@ -84,6 +91,7 @@ pub struct OrderPlaceV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum OrderCommandKindV1 {
     Place(OrderPlaceV1),
     Cancel {
@@ -99,12 +107,14 @@ pub enum OrderCommandKindV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct OrderCommandV1 {
     pub command_id: u64,
     pub kind: OrderCommandKindV1,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum OrderLiquidityRoleV1 {
     Maker,
     Taker,
@@ -114,6 +124,7 @@ pub enum OrderLiquidityRoleV1 {
 /// The session must have a real eligible order and pass financial admission.
 /// All orders share its remaining lot budget; capacity is not per-order.
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct OrderOpportunityV1 {
     pub liquidity_id: u64,
     pub symbol: u32,
@@ -127,6 +138,7 @@ pub struct OrderOpportunityV1 {
 /// Events are dispatched by CarrySession's Q121-03 clock. Actor/phase mapping
 /// is explicit at the owner, not inferred from callback order or host timing.
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum OrderActionV1 {
     ConfigureBarController(crate::orders::bar_controller_v1::BarControllerConfigV1),
     ConfigureBarControllerV2 {
@@ -332,11 +344,13 @@ impl OrderActionV1 {
 
 /// Opt-in schema 1; prices come only from the existing committed carry frame.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum OrderRiskObservationSourceV1 {
     CommittedCarryPricesV1,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum OrderReportKindV1 {
     Submitted,
     Accepted,
@@ -352,6 +366,7 @@ pub enum OrderReportKindV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct OrderReportV1 {
     pub report_id: u64,
     pub order_id: u64,
@@ -378,7 +393,8 @@ pub struct OrderReportV1 {
     pub fill_price_ticks: Option<i64>,
     pub liquidity_role: Option<OrderLiquidityRoleV1>,
     pub fees: Vec<(CurrencyId, i64)>,
-    pub reason: Option<&'static str>,
+    #[serde(with="crate::checkpoint_codec::labels::optional") ]
+    pub reason: Option<crate::checkpoint_codec::labels::Label>,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -434,6 +450,7 @@ pub struct OrderDecisionViewV1 {
 /// A delivered native journal fact. Operation IDs identify the existing
 /// financial postings; this does not create an order or another cash book.
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ReceivedAccountReportV1 {
     pub report_id: u64,
     pub source_event_id: u64,

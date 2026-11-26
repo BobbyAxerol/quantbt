@@ -7,12 +7,14 @@ use super::{
 };
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct FinancialEffectsV1 {
     pub balances: Vec<FinancialBalanceEffectV1>,
     pub positions: Vec<FinancialPositionEffectV1>,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct FinancialBalanceEffectV1 {
     pub key: BalanceKeyV1,
     pub before: NativeBalanceV1,
@@ -20,6 +22,7 @@ pub struct FinancialBalanceEffectV1 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct FinancialPositionEffectV1 {
     pub key: PositionKeyV1,
     pub before: FinancialPositionV1,

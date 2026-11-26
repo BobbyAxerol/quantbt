@@ -1,8 +1,10 @@
 //! Opt-in observations of the existing account, never replay or a return model.
 use super::*;
 use std::sync::Arc;
+mod checkpoint;
 
 #[derive(Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct FinancialObservationPlanV1 {
     pub opening_at: i64,
     pub grid_times: Vec<i64>,
@@ -70,6 +72,7 @@ impl FinancialObservationPlan {
 
 /// kind: opening=0, committed event=1, pre-flow=2, post-flow=3, grid=4, closing=5.
 #[derive(Clone, Copy, Debug)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct FinancialObservationClockV1 {
     pub sampled_at: i64,
     pub economic_at: i64,
@@ -97,6 +100,7 @@ impl FinancialObservationClockV1 {
 }
 
 #[derive(Debug)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct FinancialObservationV1 {
     pub clock: FinancialObservationClockV1,
     pub valuation: FinancialValuationV1,

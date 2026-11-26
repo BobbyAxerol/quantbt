@@ -4,6 +4,7 @@
 mod algorithm_output;
 mod audit_links;
 mod business;
+mod checkpoint;
 mod frontiers;
 pub mod effective_rules;
 pub mod financial;

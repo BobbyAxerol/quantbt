@@ -44,11 +44,11 @@ pub struct NativeOwnedExecutionV1 {
     pub(super) alias_owners:HashMap<i64,i64>,
     pub(super) alias_order:Vec<i64>,
     pub(super) cycles:Vec<OwnedCycleV1>,
-    #[serde(serialize_with="crate::session::checkpoint::codec::sorted_set")]
+    #[serde(serialize_with="crate::checkpoint_codec::sorted_set")]
     pub(super) closed_groups:HashSet<(usize,i64,i64)>,
     pub(super) closed_order:Vec<(usize,i64,i64)>,
     pub targets:Vec<OwnedTargetResolutionV1>,
-    #[serde(serialize_with="crate::session::checkpoint::codec::sorted_set")]
+    #[serde(serialize_with="crate::checkpoint_codec::sorted_set")]
     pub(super) target_sources:HashSet<i64>,
     pub(super) capacity:Option<Arc<[f64]>>,
     pub(super) capacity_bar:Option<usize>,

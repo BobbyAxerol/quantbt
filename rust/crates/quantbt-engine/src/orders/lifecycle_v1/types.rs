@@ -3,7 +3,7 @@ use quantbt_domain::ids::TimestampNs;
 
 macro_rules! identity {
     ($name:ident) => {
-        #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash)]
+        #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, serde::Serialize, serde::Deserialize)]
         pub struct $name(pub u64);
     };
 }
@@ -16,23 +16,27 @@ identity!(FillIdV1);
 identity!(ReportIdV1);
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct ReportRevisionV1(pub u32);
 
 /// Owner-certified source/cause order within one economic timestamp. Ordinals
 /// must be comparable across the supplied facts, not per-transport counters or
 /// receipt order. This reducer consumes the certificate; it cannot prove it.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct EconomicOrdinalV1(pub u64);
 
 /// Magnitudes in the owner's declared, already-quantized size unit. Price
 /// counts use its declared price quantum; None is an unpriced/market request.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct OrderTermsV1 {
     pub total: u64,
     pub price_count: Option<i64>,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum TerminalReasonV1 {
     Filled,
     Rejected,
@@ -43,6 +47,7 @@ pub enum TerminalReasonV1 {
 /// The original closing fact survives corrections; Filled is a closing reason,
 /// not a claim that corrected actual quantity still equals accepted quantity.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct TerminalStateV1 {
     pub reason: TerminalReasonV1,
     pub times: EventTimesV1,
@@ -50,6 +55,7 @@ pub struct TerminalStateV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum LifecycleV1 {
     Created,
     Submitted,
@@ -65,6 +71,7 @@ impl LifecycleV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum PendingActionV1 {
     Submit(CommandIdV1),
     Amend(CommandIdV1),
@@ -72,6 +79,7 @@ pub enum PendingActionV1 {
 }
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct QuantityStateV1 {
     pub original_total: u64,
     pub accepted_total: u64,
@@ -158,6 +166,7 @@ impl QuantityChangeV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct PriorityV1 {
     pub since: TimestampNs,
     pub economic_ordinal: Option<EconomicOrdinalV1>,
@@ -176,6 +185,7 @@ pub enum PriorityEffectV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct HistoryLimitsV1 {
     pub commands: usize,
     pub accepted_revisions: usize,

@@ -3,6 +3,7 @@ use super::*;
 use crate::{account::native_currency::*, orders::packages_v1::*};
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct PackageExecutionOutputV1 {
     pub matches: Vec<PackageMatchV1>,
     pub adverse: PackageAdverseV1,
@@ -16,6 +17,7 @@ pub struct PackageExecutionOutputV1 {
     pub balances: Vec<(quantbt_domain::ids::CurrencyId, NativeBalanceV1)>,
 }
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct PackageMatchV1 {
     pub source_event_id: u64,
     pub quote_id: Option<u64>,
@@ -24,8 +26,10 @@ pub struct PackageMatchV1 {
     pub available_at: i64,
 }
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct PackageAdverseV1 {
-    pub status: &'static str,
+    #[serde(with="crate::checkpoint_codec::labels::required") ]
+    pub status: crate::checkpoint_codec::labels::Label,
     pub minimum: Option<f64>,
     pub maximum: Option<f64>,
     pub paths: usize,
@@ -43,6 +47,7 @@ impl PackageAdverseV1 {
     }
 }
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct PackageActualLegV1 {
     pub node_id: u64,
     pub filled: i64,
@@ -50,7 +55,8 @@ pub struct PackageActualLegV1 {
     pub working: i64,
     pub pending: i64,
     pub terminal: i64,
-    pub demand_unit: &'static str,
+    #[serde(with="crate::checkpoint_codec::labels::required") ]
+    pub demand_unit: crate::checkpoint_codec::labels::Label,
 }
 impl OrderExecutionStateV1 {
     pub(super) fn package_output(

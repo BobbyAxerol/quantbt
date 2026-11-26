@@ -3,7 +3,7 @@ use std::sync::Arc;
 
 /// Queue-owned print budget, not a money/account cursor. Fields are private so
 /// callers cannot enlarge remaining volume or change the eligible source fact.
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct QueueTradeCursorV1 {
     event: Arc<LiquidityBookEventV1>,
     trade_id: u64,
@@ -98,6 +98,24 @@ impl QueueTradeStepPlanV1 {
 }
 
 impl QueueStateV1 {
+    pub(in crate::orders::liquidity_v1) fn rebind_checkpoint_owner(
+        &mut self,
+        old: u64,
+        new: u64,
+    ) -> FinancialResult<()> {
+        let generation = self
+            .generation
+            .checked_add(1)
+            .ok_or(FinancialErrorV1::Overflow)?;
+        if let Some(cursor) = &mut self.active_cursor {
+            if let Some(token) = &mut cursor.qualified {
+                token.rebind_checkpoint_owner(old, new)?;
+            }
+        }
+        self.generation = generation;
+        Ok(())
+    }
+
     /// Opens ONE print globally. This registers identity/budget only: no external
     /// estimate or own quantity is consumed until commit_step. Reopening the
     /// active exact print returns its CURRENT cursor; a closed retry is a no-op.

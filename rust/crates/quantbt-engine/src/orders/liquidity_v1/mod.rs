@@ -18,6 +18,8 @@ mod events;
 mod queue;
 mod transaction;
 mod types;
+mod checkpoint;
+pub(crate) use checkpoint::rebind_durable_liquidity_v1;
 
 pub use book::LiquidityStateV1;
 pub use queue::{

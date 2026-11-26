@@ -5,7 +5,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 
 static NEXT_LIQUIDITY_OWNER: AtomicU64 = AtomicU64::new(1);
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub(super) struct Level {
     pub displayed: i64,
     pub consumed: i64,
@@ -19,7 +19,7 @@ impl Level {
     }
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub(super) struct Bar {
     pub price: i64,
     pub volume: i64,
@@ -43,7 +43,7 @@ impl Bar {
     }
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub(super) struct SymbolBook {
     pub epoch: u64,
     pub sequence: u64,
@@ -68,21 +68,21 @@ impl SymbolBook {
     }
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub(super) struct TradeFact {
     pub side: i8,
     pub price: i64,
     pub lots: i64,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub(super) struct BarFact {
     pub price: i64,
     pub volume: i64,
     pub close_at: i64,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct LiquidityStateV1 {
     pub(super) owner: u64,
     pub(super) spec: LiquiditySpecV1,
@@ -95,6 +95,28 @@ pub struct LiquidityStateV1 {
 }
 
 impl LiquidityStateV1 {
+    /// A durable continuation starts a new live preview lifetime. Market facts,
+    /// consumption and counters remain unchanged; only nonce/generation rotate.
+    pub(crate) fn rotate_checkpoint_authority(&mut self) -> FinancialResult<(u64, u64)> {
+        if self.owner == 0 {
+            return Err(FinancialErrorV1::StalePreview);
+        }
+        let generation = self
+            .generation
+            .checked_add(1)
+            .ok_or(FinancialErrorV1::Overflow)?;
+        let mut fresh = Self::new(self.spec.clone())?;
+        // A new process can start its counter at the persisted nonce. Reserve
+        // that value and mint again rather than resurrecting the old lifetime.
+        if fresh.owner == self.owner {
+            fresh = Self::new(self.spec.clone())?;
+        }
+        let old = self.owner;
+        self.owner = fresh.owner;
+        self.generation = generation;
+        Ok((old, self.owner))
+    }
+
     pub fn new(spec: LiquiditySpecV1) -> FinancialResult<Self> {
         if spec.maximum_levels > MAXIMUM_LEVELS_V1 {
             return Err(FinancialErrorV1::Capacity);

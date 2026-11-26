@@ -9,6 +9,7 @@ use std::collections::{BTreeMap, BTreeSet};
 pub const PACKAGE_EXECUTION_SCHEMA_V1: u32 = 1;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum PackagePolicyV1 {
     Sequential,
     Concurrent,
@@ -19,6 +20,7 @@ pub enum PackagePolicyV1 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum PackageRecoveryV1 {
     Abandon,
     Retry,
@@ -27,6 +29,7 @@ pub enum PackageRecoveryV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct PackageResourceV1 {
     pub from_node: u64,
     pub account: AccountId,
@@ -37,6 +40,7 @@ pub struct PackageResourceV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum PackageLegActionV1 {
     Trade(OrderCommandV1),
     Financial {
@@ -47,6 +51,7 @@ pub enum PackageLegActionV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct PackageLegV1 {
     pub node_id: u64,
     pub after: Vec<u64>,
@@ -57,6 +62,7 @@ pub struct PackageLegV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct PackageHedgeV1 {
     pub node_id: u64,
     pub factor: ProductFactorV1,
@@ -68,6 +74,7 @@ pub struct PackageHedgeV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct PackageSpecV1 {
     pub package_id: u64,
     pub profile_revision: u64,
@@ -91,6 +98,7 @@ pub struct PackageSpecV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct PackageQuoteV1 {
     pub quote_id: u64,
     pub profile_revision: u64,
@@ -110,6 +118,7 @@ pub struct PackageQuoteV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct PackageQuoteStateV1 {
     pub history: Vec<(PackageQuoteV1, i64, i64)>,
     pub remaining_units: i64,
@@ -128,6 +137,7 @@ impl PackageQuoteStateV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct PackageLegStateV1 {
     pub attempts: usize,
     pub requested_count: i64,
@@ -137,10 +147,13 @@ pub struct PackageLegStateV1 {
     pub received_reports: BTreeSet<u64>,
     pub received_account_reports: BTreeSet<u64>,
     pub allocated_count: i64,
-    pub disposition: &'static str,
-    pub reason: Option<&'static str>,
+    #[serde(with="crate::checkpoint_codec::labels::required") ]
+    pub disposition: crate::checkpoint_codec::labels::Label,
+    #[serde(with="crate::checkpoint_codec::labels::optional") ]
+    pub reason: Option<crate::checkpoint_codec::labels::Label>,
     pub last_at: Option<i64>,
-    pub physical_disposition: &'static str,
+    #[serde(with="crate::checkpoint_codec::labels::required") ]
+    pub physical_disposition: crate::checkpoint_codec::labels::Label,
     pub physical_at: Option<i64>,
 }
 impl Default for PackageLegStateV1 {
@@ -164,16 +177,20 @@ impl Default for PackageLegStateV1 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct PackageTraceV1 {
     pub at: i64,
     pub node_id: Option<u64>,
     pub order_id: Option<u64>,
-    pub kind: &'static str,
+    #[serde(with="crate::checkpoint_codec::labels::required") ]
+    pub kind: crate::checkpoint_codec::labels::Label,
     pub count: i64,
-    pub reason: Option<&'static str>,
+    #[serde(with="crate::checkpoint_codec::labels::optional") ]
+    pub reason: Option<crate::checkpoint_codec::labels::Label>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct PackageStateV1 {
     pub spec: PackageSpecV1,
     pub nodes: BTreeMap<u64, PackageLegStateV1>,
@@ -184,7 +201,8 @@ pub struct PackageStateV1 {
     pub failed: bool,
     pub matched_units: i64,
     pub pending_atomic: bool,
-    pub reason: Option<&'static str>,
+    #[serde(with="crate::checkpoint_codec::labels::optional") ]
+    pub reason: Option<crate::checkpoint_codec::labels::Label>,
     pub known_matched_units: i64,
     pub next_review: Option<i64>,
     pub actor_at: Option<i64>,

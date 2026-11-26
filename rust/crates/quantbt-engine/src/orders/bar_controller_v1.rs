@@ -14,6 +14,7 @@ pub const BAR_AUDIT_MAXIMUM_V2: usize = 200_000;
 pub const BAR_AUDIT_CAPABILITY_V2: &str = "financial_ohlc_controller_audit_v2";
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct BarControllerAuditBudgetV2 {
     pub maximum_rows: usize,
 }
@@ -28,6 +29,7 @@ impl BarControllerAuditBudgetV2 {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct BarControllerConfigV1 {
     pub policy_id: u64,
     pub account: AccountId,
@@ -38,6 +40,7 @@ pub struct BarControllerConfigV1 {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct BarOpenV1 {
     pub policy_id: u64,
     /// Unix-nanosecond start of an aligned one-hour bar, not a row ordinal.
@@ -51,6 +54,7 @@ pub struct BarOpenV1 {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct BarRangeV1 {
     pub policy_id: u64,
     pub bar_id: u64,
@@ -62,9 +66,11 @@ pub struct BarRangeV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum BarOrderReasonV1 { Entry, ReversalExit, ResidualExit, Stop, TakeProfit }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct BarControllerAuditV1 {
     pub bar_id: u64,
     pub source_event_id: u64,
@@ -84,13 +90,16 @@ pub struct BarControllerAuditV1 {
     pub raw_take_numerator: Option<i128>,
     pub level_denominator: Option<i128>,
     pub ambiguous: bool,
-    pub status: &'static str,
+    #[serde(with="crate::checkpoint_codec::labels::required") ]
+    pub status: crate::checkpoint_codec::labels::Label,
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct BarControllerSnapshotV1 {
     pub config: BarControllerConfigV1,
-    pub product: &'static str,
+    #[serde(with="crate::checkpoint_codec::labels::required") ]
+    pub product: crate::checkpoint_codec::labels::Label,
     pub bar_id: Option<u64>,
     pub position_lots: i64,
     pub average_entry: f64,
@@ -104,6 +113,7 @@ pub struct BarControllerSnapshotV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub(crate) struct BarLevelsV1 {
     pub side: i8,
     pub stop: i64,

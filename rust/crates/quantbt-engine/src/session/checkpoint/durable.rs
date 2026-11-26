@@ -1,5 +1,5 @@
 //! Explicit full-session state, separate from arbitrary strategy/reducer codecs.
-use super::digest::{Sha256, digest};
+use crate::checkpoint_codec::{Sha256, digest};
 use super::*;
 
 pub const DURABLE_SESSION_SCHEMA_V1: &str = "quantbt.full_session_checkpoint.v1";

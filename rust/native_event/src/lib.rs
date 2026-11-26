@@ -120,6 +120,8 @@ fn capabilities(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
     values.set_item("native_event_owned_execution_v1", true)?;
     values.set_item("native_event_forced_closeout_v1", true)?;
     values.set_item("native_event_close_ingress_v1", true)?;
+    values.set_item("native_event_session_checkpoint_v1", true)?;
+    values.set_item("financial_owner_checkpoint_v1", true)?;
     values.set_item("native_event_cancel_creator_scope_v1", true)?;
     values.set_item("native_event_chronological_order_views_v1", true)?;
     values.set_item("native_event_chronological_order_journal_v1", true)?;

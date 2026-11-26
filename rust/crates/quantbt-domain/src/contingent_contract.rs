@@ -7,6 +7,7 @@ use crate::quantity_contract::{
 };
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum LevelSpecV1 {
     AbsoluteTicks(i64),
     DistanceTicks(i64),
@@ -14,6 +15,7 @@ pub enum LevelSpecV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub enum QuantitySpecV1 {
     FixedLots(i64),
     Share { numerator: i64, denominator: i64 },

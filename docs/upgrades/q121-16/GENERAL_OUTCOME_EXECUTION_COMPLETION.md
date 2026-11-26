@@ -1,5 +1,19 @@
 # General outcome and execution completion
 
+**Financial owner restore / current:** [report](FINANCIAL_OWNER_RESTORE_REPORT.md)
+and [result](financial_owner_restore_result.json) qualify the explicit immutable-
+request CarrySession/native financial continuation in native07b57ae612e alongside
+unchanged707core.963+166 Rust/12session safety;2071pure exact prior reuse.
+19accepted logical controls/28fills;41native instances include all failed
+prefixes. Pending received callbacks, exact costs, original/revised histories,
+302observation rows and qualified-print queue continuation are checked cold on
+both installed targets. Stale liquidity preview authority after restore is fixed.
+Quote-through alone leaves the passive order pending under its declared contract.
+Require financial-owner-restore-14/exit-custody.json. General outcomes, product
+correction/settlement composition, arbitrary append restore and native general
+margin/partial/async/FX/hedge remain required. Whole completion false. NoCI/release.
+Earlier snapshots below are historical; superseded only in this named scope.
+
 **Durable committed history / current:** [report](COMMITTED_HISTORY_RESTORE_REPORT.md)
 and [result](committed_history_restore_result.json) qualify707corec2b6a780/
 sdist52938650/native06f3d87819 in the named FullSession/driver scope, requiring

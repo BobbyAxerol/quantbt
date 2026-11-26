@@ -17,10 +17,12 @@ use quantbt_domain::ids::{ExternalOrderId, OrderHandle, SymbolId, TimestampNs};
 use std::collections::BTreeMap;
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub(crate) struct SubmittedCommandV1 {
     pub command: OrderCommandV1,
     pub requested_at: i64,
-    pub early_rejection: Option<&'static str>,
+    #[serde(with="crate::checkpoint_codec::labels::optional") ]
+    pub early_rejection: Option<crate::checkpoint_codec::labels::Label>,
 }
 
 pub(crate) struct PreparedOrderSubmissionsV1 {

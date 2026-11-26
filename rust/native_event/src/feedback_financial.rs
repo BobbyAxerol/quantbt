@@ -7,11 +7,13 @@ use pyo3::{
 };
 use quantbt_engine::account::{carry::CarrySessionV1, native_currency::*, risk::*};
 use quantbt_engine::{account::carry::CarryActionV1, orders::execution_v1::{OrderActionV1, OrderCommandKindV1, OrderDemandV1}};
+mod checkpoint;
 
 pub(super) struct FinancialFeedbackOwner {
     audit: Option<crate::financial_audit_request::FinancialAuditPlanV1>,
     audit_observation: std::sync::OnceLock<crate::financial_audit::FinancialAuditObservationV1>,
     callback_submissions: Option<u64>,
+    callback_work_baseline: Option<u64>,
     session: CarrySessionV1,
     horizon: i64,
     final_risk: Option<RiskRequestV1>,
@@ -52,6 +54,7 @@ impl FinancialFeedbackOwner {
             audit,
             audit_observation: std::sync::OnceLock::new(),
             callback_submissions: Some(0),
+            callback_work_baseline: Some(0),
             session,
             horizon,
             final_risk,

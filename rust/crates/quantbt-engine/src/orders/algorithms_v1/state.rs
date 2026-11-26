@@ -5,6 +5,7 @@ use crate::orders::{execution_v1::*, liquidity_v1::LiquidityLevelViewV1};
 use std::collections::BTreeMap;
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub(super) struct Pending {
     pub kind: AlgorithmPendingV1,
     pub command_id: u64,
@@ -13,6 +14,7 @@ pub(super) struct Pending {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub(super) struct Child {
     pub place: OrderPlaceV1,
     pub role: AlgorithmChildRoleV1,
@@ -66,18 +68,21 @@ impl Child {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub(super) struct Observation {
     pub price: i64,
     pub at: i64,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub(super) enum ExitFamily {
     Stop,
     Profit,
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub(super) struct Protection {
     pub activated: bool,
     pub stop_triggered: bool,
@@ -89,6 +94,7 @@ pub(super) struct Protection {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct AlgorithmStateV1 {
     pub(super) external_cancels: BTreeMap<u64, u64>,
     pub(super) spec: AlgorithmSpecV1,
@@ -106,7 +112,8 @@ pub struct AlgorithmStateV1 {
     pub(super) submit_latency_ns: Option<i64>,
     pub(super) attempts: usize,
     pub(super) rng: Option<u64>,
-    pub(super) stopped: Option<&'static str>,
+    #[serde(with="crate::checkpoint_codec::labels::optional") ]
+    pub(super) stopped: Option<crate::checkpoint_codec::labels::Label>,
     pub(super) observations: [Option<Observation>; 3],
     pub(super) protection: Protection,
     pub(super) fill_bracket: Option<FillBracketStateV1>,

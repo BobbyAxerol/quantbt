@@ -4,7 +4,10 @@ use quantbt_domain::ids::{AccountId, CurrencyId, TimestampNs};
 use std::collections::BTreeMap;
 
 /// Metadata and cursors wrap the existing financial mutation authority.
+#[derive(serde::Serialize, serde::Deserialize)]
 pub struct CarrySessionV1 {
+    pub(super) durable_identity: Option<[u8; 32]>,
+    pub(super) inherited_work: Option<super::FinancialContinuationWorkV1>,
     pub(super) controller_work: super::ControllerWorkV1,
     pub(super) submitted_command_work: super::SubmittedCommandWorkV1,
     pub(super) work_order_contract: bool,
@@ -232,6 +235,8 @@ impl CarrySessionV1 {
         let mut state = CarryStateV1::default();
         state.products.managed = product_managed;
         Ok(Self {
+            durable_identity: None,
+            inherited_work: None,
             controller_work: super::ControllerWorkV1::default(),
             submitted_command_work: super::SubmittedCommandWorkV1::default(),
             work_order_contract,
@@ -368,6 +373,8 @@ impl CarrySessionV1 {
                 .ok_or(FinancialErrorV1::Overflow)?;
         }
         Ok(Self {
+            durable_identity: self.durable_identity,
+            inherited_work: self.inherited_work.clone(),
             controller_work: self.controller_work,
             submitted_command_work: self.submitted_command_work,
             work_order_contract: self.work_order_contract,

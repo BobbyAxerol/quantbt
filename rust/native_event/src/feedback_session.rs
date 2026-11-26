@@ -368,15 +368,31 @@ impl NativeFeedbackSessionCore {
 
     fn durable_checkpoint_v1<'py>(&self,py:Python<'py>,caller_schema:String,caller_state:&[u8])->PyResult<Bound<'py,PyBytes>> {
         let caller=CallerStateV1::new(caller_schema,caller_state.to_vec()).map_err(PyValueError::new_err)?;
+        if let Some(FeedbackOwner::Financial(owner))=&self.session {
+            return owner.durable_checkpoint_v1(py,caller);
+        }
         let checkpoint=self.open_ref()?.checkpoint_session(caller).map_err(|e|PyValueError::new_err(e.to_string()))?;
         let bytes=checkpoint.durable_bytes().map_err(|e|PyValueError::new_err(e.to_string()))?;
         Ok(PyBytes::new(py,&bytes))
     }
 
     fn restore_durable_checkpoint_v1<'py>(&mut self,py:Python<'py>,checkpoint:&[u8],caller_schema:&str)->PyResult<Bound<'py,PyBytes>> {
+        if let Some(FeedbackOwner::Financial(owner))=&mut self.session {
+            return owner.restore_durable_checkpoint_v1(py,checkpoint,caller_schema);
+        }
         let caller=self.open_mut()?.restore_durable_session(checkpoint,caller_schema)
             .map_err(|e|PyValueError::new_err(e.to_string()))?;
         self.buffers.clear();Ok(PyBytes::new(py,caller.bytes()))
+    }
+
+    fn enable_financial_durable_checkpoints_v1(&mut self)->PyResult<()> {
+        self.financial_mut()?.enable_durable_checkpoints_v1()
+    }
+    fn pending_financial_decision_v1(&mut self)->PyResult<Option<crate::order_output::OrderDecisionCore>> {
+        self.financial_mut()?.pending_decision_v1()
+    }
+    fn financial_continuation_work_v1<'py>(&mut self,py:Python<'py>)->PyResult<Bound<'py,PyDict>> {
+        self.financial_mut()?.continuation_work_v1(py)
     }
 
     fn restore<'py>(
