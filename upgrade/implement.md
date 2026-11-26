@@ -57354,6 +57354,28 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Nautilus partial-liquidity source admission /2026-11-26UTC.**
+[Finite admission](../docs/upgrades/q121-16/NAUTILUS_PARTIAL_EXECUTION_ADMISSION.md)
+follows3ee7d02. Extend the existing orders facade with immutable per-vertex
+native depth capacity; settlement quote pulses must not replenish it. Actual
+native fills/Money/cancel ACKs remain authority; partial working leaves differ
+from pending messages. Pure source roster first, exact public native oracles
+before finance. Full-eligible V1/defaults and general margin/async limits stay;
+new source/unbuilt and broader requested groups remainOPEN. NoCI/release.
+
+**Nautilus partial-liquidity source result /2026-11-26UTC.**
+[Report](../docs/upgrades/q121-16/NAUTILUS_PARTIAL_EXECUTION_REPORT.md) /
+[result](../docs/upgrades/q121-16/nautilus_partial_execution_result.json):
+697source members,130distinct pure nodes,16public native calls/14complete
+returns/13accepted complete cases/2guarded prefixes; all16packets cold with
+zero financial replay/native import. L2snapshots conserve per-side supply;
+quote pulses cannot replenish it. Fixed unchanged partial-stop cancellation
+and missing required protection; one corrected successor has six fills,
+net-7.1128and one losing closed episode. Original FAIL remains. Persistent
+stop recovery/empty-trigger cases explicitly refuse. New wheel/sdist/installed,
+general margin/async/hedge/outcome/import/restore and whole16.7/16.8remainOPEN.
+NoCI/release/default promotion; terminal host custody required before commit.
+
 **Corrected-funded action clock qualification /2026-11-26UTC.**
 [Finite admission](../docs/upgrades/q121-16/CORRECTED_FUNDED_ACTION_ADMISSION.md)
 follows0277ec3. Test the existing correction-message receive clock separately

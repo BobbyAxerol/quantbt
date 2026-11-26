@@ -41,8 +41,8 @@ class NautilusBackendConfig:
 
     def __post_init__(self) -> None:
         if self.execution_profile is not None:
-            from ...core.nautilus_candle import NautilusCandleExecutionV1
-            if type(self.execution_profile) is not NautilusCandleExecutionV1:raise TypeError('typed native candle profile required')
+            from ...core.nautilus_liquidity import is_native_candle_profile
+            if not is_native_candle_profile(self.execution_profile):raise TypeError('typed native candle profile required')
             if self.close_positions_on_stop or self.force_flat_on_stop:
                 raise ValueError('native candle profile retains open inventory at data end; forced post-data close is unsupported')
             import math

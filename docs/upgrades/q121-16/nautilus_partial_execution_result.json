@@ -1,0 +1,162 @@
+{
+  "accepted_distinct_complete_cases": 13,
+  "admission": "docs/upgrades/q121-16/NAUTILUS_PARTIAL_EXECUTION_ADMISSION.md",
+  "base_commit": "3ee7d0296ae6a073c42d0b95583e2564e5795081",
+  "ci_release_push_calls": 0,
+  "cleanup_required": ".maturin/q121-16-8/attempt-002/nautilus-partial-03/closure/final-validation.json",
+  "cold_original_packets": 16,
+  "cold_sha256": "0bd9896bee7a7610a3f94d9dd49362c4c04bc52363ed051dece19336116aa149",
+  "command_receipts": {
+    "affected-outcomes-01": {
+      "peak_rss_bytes": 186077184,
+      "seconds": 6.122427241876721,
+      "status": "PASS"
+    },
+    "architecture-01": {
+      "peak_rss_bytes": 17043456,
+      "seconds": 0.4910064011346549,
+      "status": "PASS"
+    },
+    "architecture-02": {
+      "peak_rss_bytes": 16670720,
+      "seconds": 0.48668654495850205,
+      "status": "PASS"
+    },
+    "cold-expanded-01": {
+      "peak_rss_bytes": 208797696,
+      "seconds": 3.497818623902276,
+      "status": "PASS"
+    },
+    "cold-pilot-01": {
+      "peak_rss_bytes": 210059264,
+      "seconds": 2.922294340096414,
+      "status": "PASS"
+    },
+    "collect-01": {
+      "peak_rss_bytes": 185073664,
+      "seconds": 6.342046324163675,
+      "status": "PASS"
+    },
+    "eth-preflight-01": {
+      "peak_rss_bytes": 174190592,
+      "seconds": 4.501066697994247,
+      "status": "FAIL_RETAINED"
+    },
+    "eth-preflight-02": {
+      "peak_rss_bytes": 406769664,
+      "seconds": 5.920694678090513,
+      "status": "FAIL_RETAINED"
+    },
+    "eth-preflight-03": {
+      "peak_rss_bytes": 406773760,
+      "seconds": 5.707243897020817,
+      "status": "PASS"
+    },
+    "preflight-01": {
+      "peak_rss_bytes": 402407424,
+      "seconds": 3.5297630310524255,
+      "status": "PASS"
+    },
+    "prepare-expanded-01": {
+      "peak_rss_bytes": 208924672,
+      "seconds": 2.698134573176503,
+      "status": "PASS"
+    },
+    "prepare-guards-01": {
+      "peak_rss_bytes": 209436672,
+      "seconds": 2.7032605458516628,
+      "status": "PASS"
+    },
+    "prepare-pilot-01": {
+      "peak_rss_bytes": 206671872,
+      "seconds": 3.500494481995702,
+      "status": "PASS"
+    },
+    "prepare-successor-01": {
+      "peak_rss_bytes": 4096,
+      "seconds": 0.2877863231115043,
+      "status": "PASS"
+    },
+    "public-expanded-01": {
+      "peak_rss_bytes": 438194176,
+      "seconds": 4.501106220996007,
+      "status": "FAIL_RETAINED"
+    },
+    "public-guards-01": {
+      "peak_rss_bytes": 427339776,
+      "seconds": 3.696019019931555,
+      "status": "PASS"
+    },
+    "public-pilot-01": {
+      "peak_rss_bytes": 401960960,
+      "seconds": 4.49555334309116,
+      "status": "FAIL_RETAINED"
+    },
+    "public-pilot-02": {
+      "peak_rss_bytes": 435900416,
+      "seconds": 3.7103140379767865,
+      "status": "PASS"
+    },
+    "public-successor-01": {
+      "peak_rss_bytes": 431661056,
+      "seconds": 3.9101245868951082,
+      "status": "PASS"
+    },
+    "pure-01": {
+      "peak_rss_bytes": 188874752,
+      "seconds": 6.5044558509252965,
+      "status": "PASS"
+    },
+    "pure-02": {
+      "peak_rss_bytes": 187412480,
+      "seconds": 6.501657819841057,
+      "status": "PASS"
+    },
+    "pure-03": {
+      "peak_rss_bytes": 186548224,
+      "seconds": 6.301691378001124,
+      "status": "PASS"
+    },
+    "pure-04": {
+      "peak_rss_bytes": 186683392,
+      "seconds": 6.101571646984667,
+      "status": "PASS"
+    }
+  },
+  "complete_original_returns": 14,
+  "corrected_successor": {
+    "closed_count": 1,
+    "equity": 9992.8872,
+    "fill_count": 6,
+    "net_pnl": -7.1128,
+    "win_count": 0
+  },
+  "counters": "Per-command supervisor financial_calls is cumulative; authoritative intent roster has16actual invocations.",
+  "distinct_pure_nodes": 130,
+  "financial_account_replays": 0,
+  "guarded_unsupported_native_prefixes": 2,
+  "installed_qualified": false,
+  "lane": ".maturin/q121-16-8/attempt-002/nautilus-partial-03",
+  "native_dependency_evidence": ".maturin/q121-16-8/attempt-002/nautilus-owned-03/dependencies.json",
+  "native_version": "1.230.0",
+  "new_financial_public_calls": 16,
+  "open_scopes": [
+    "persistent_stop_trigger_latch",
+    "arbitrary_depth_queue_priority",
+    "async_acknowledgments",
+    "general_margin_liquidation",
+    "independent_strategy_hedge_margin_accounts",
+    "ordinary_portfolio_conditional_allocation",
+    "general_imported_owner_outcomes",
+    "revised_funding_product_episode_attribution",
+    "durable_financial_restore",
+    "new_core_wheel_sdist_installed_qualification",
+    "whole_16_7_16_8"
+  ],
+  "report": "docs/upgrades/q121-16/NAUTILUS_PARTIAL_EXECUTION_REPORT.md",
+  "retained_complete_execution_failures": 1,
+  "source_inventory_sha256": "35e6fd9da3f5703688c156e8a7f555f1ef26218b5c35751d23d8adaf164868f7",
+  "source_members": 697,
+  "status": "SOURCE_NATIVE_SCOPED_VERIFIED_UNBUILT_EXIT_CUSTODY_REQUIRED",
+  "whole_requested_program_complete": false
+}

@@ -1,5 +1,17 @@
 # Current OHLCV execution and reporting matrix
 
+**Latest partial native liquidity source, unbuilt:**
+[report](NAUTILUS_PARTIAL_EXECUTION_REPORT.md) and
+[result](nautilus_partial_execution_result.json) verify explicit
+`NautilusCandleExecutionV2`: immutable L2snapshot supply, no quote-pulse refill,
+actual partial native fills/Money/capacity proof, corrected partial-stop
+retirement and required-protection guards.130distinct pure nodes;16public
+calls/14complete returns/13accepted cases/2guarded prefixes, all read cold with
+zero execution. The original partial-stop execution FAIL remains. Persistent
+stop recovery/empty-trigger cases refuse; general async/margin/independent
+hedge accounts and new installed qualification remain OPEN. Older installed
+pair below retains its earlier690-member source scope.
+
 **Current installed successor:** [six-group report](SIX_EXECUTION_FINAL_REPORT.md)
 and [result](six_execution_final_result.json): core91ab77ad/sdist8364b25e/
 native9e29b7ef/ELF24494e1c.690source/1218pure/28native/162pure per current target;

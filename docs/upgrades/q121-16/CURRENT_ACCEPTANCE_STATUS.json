@@ -1,4 +1,20 @@
 {
+  "nautilus_partial_execution_source": {
+    "status": "SOURCE_NATIVE_SCOPED_VERIFIED_UNBUILT_EXIT_CUSTODY_REQUIRED",
+    "source_members": 697,
+    "pure_nodes": 130,
+    "report": "docs/upgrades/q121-16/NAUTILUS_PARTIAL_EXECUTION_REPORT.md",
+    "result": "docs/upgrades/q121-16/nautilus_partial_execution_result.json",
+    "financial_calls": 16,
+    "complete_original_returns": 14,
+    "accepted_distinct_cases": 13,
+    "guarded_prefixes": 2,
+    "retained_original_execution_failures": 1,
+    "financial_account_replays": 0,
+    "installed_qualified": false,
+    "whole_requested_program_complete": false,
+    "ci_release": false
+  },
   "corrected_funded_action_clock_qualification": {
     "status": "VERIFIED_EXISTING_RECEIVE_CLOCK_SOURCE_NATIVE_INSTALLED_OPEN",
     "admission": "docs/upgrades/q121-16/CORRECTED_FUNDED_ACTION_ADMISSION.md",

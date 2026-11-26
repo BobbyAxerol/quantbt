@@ -295,18 +295,38 @@ class NautilusOwnedCycles:
                 desired=number(state.order.filled_qty)+abs(owned)
                 self.strategy.modify_order(state.order,quantity=self.instruments[c.symbol].make_qty(Decimal(str(desired))))
 
-    def assert_vertex_settled(self,symbol,price):
+    def assert_vertex_settled(self,symbol,price,liquidity=None):
         """Refuse an exhausted pulse budget, rather than return missed fills."""
+        for key,lease in self.cycles.items():
+            if key[0]!=symbol:continue
+            quantity=self.inventory.quantity(key[1],self.columns[symbol])
+            if not quantity:continue
+            for role,pct in (('tp',lease.policy.take_profit_pct),('sl',lease.policy.stop_loss_pct)):
+                if pct is None:continue
+                state=self.protection.get((key,role))
+                if (state is None or not self.live(state) or state.order is None
+                        or state.command.side.sign*quantity>=0
+                        or abs(number(state.order.leaves_qty)-abs(quantity))>1e-12):
+                    raise RuntimeError('native owned inventory has no settled full-quantity protection')
         for state in self.states:
             c=state.command
             if c.symbol!=symbol or state.order is None or not self.live(state):continue
             order=state.order
+            if liquidity is not None and order.is_inflight:
+                raise RuntimeError('native vertex settlement pulse budget exhausted with an in-flight message')
             if c.order_type is OrderType.LIMIT or c.order_type is OrderType.STOP_LIMIT and order.is_triggered:
                 eligible=price<=number(order.price) if c.side is OrderSide.BUY else price>=number(order.price)
             elif c.order_type in (OrderType.STOP_MARKET,OrderType.STOP_LIMIT):
                 eligible=price>=number(order.trigger_price) if c.side is OrderSide.BUY else price<=number(order.trigger_price)
             else:eligible=True
-            if eligible:raise RuntimeError('native vertex settlement pulse budget exhausted with an eligible order')
+            if liquidity is not None and c.order_type is OrderType.STOP_MARKET:
+                if not eligible and state.facts.ever_filled:
+                    raise RuntimeError('native partial stop residual requires persistent trigger authority after price recovery')
+                if eligible and not state.facts.ever_filled and liquidity.remaining(symbol,c.side.sign,self.now_ns)==0:
+                    raise RuntimeError('native stop trigger without execution requires persistent trigger authority')
+            if eligible:
+                if liquidity is not None and liquidity.remaining(symbol,c.side.sign,self.now_ns)==0:continue
+                raise RuntimeError('native vertex settlement pulse budget exhausted with an eligible order')
 
     def release_waiters(self):
         if self.ending:return
@@ -366,12 +386,13 @@ class NautilusOwnedCycles:
                     if number(price)<=0.:raise ValueError('actual protection price rounds to zero')
                     side=OrderSide.SELL if q>0 else OrderSide.BUY
                     market=self.strategy.current_quote(symbol)
-                    crossed_stop=(role=='sl' and (market<=number(price) if side is OrderSide.SELL else market>=number(price)))
+                    resize=(state is not None and self.live(state) and abs(number(state.order.leaves_qty)-abs(q))>1e-12)
+                    crossed_stop=(role=='sl' and resize and (market<=number(price) if side is OrderSide.SELL else market>=number(price)))
                     reprice=(state is not None and self.live(state) and number(price)!=number(state.order.price if role=='tp' else state.order.trigger_price))
                     if state is not None and self.live(state) and (crossed_stop or reprice):
-                        # Native stop amendments reject a level already in the
-                        # market. Retire that actual order, then let a new native
-                        # stop execute at the current quote under this profile.
+                        # Resize/reprice may require replacement at a crossed
+                        # stop. Preserve unchanged partially filled native
+                        # stops: their live leaves retain the actual trigger.
                         self.cancel(state);state=None
                     if state is not None and self.live(state) and state.command.side is not side:
                         self.cancel(state);state=None

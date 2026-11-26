@@ -1,5 +1,13 @@
 # Conditional orders and portfolio execution assumptions
 
+**26November partial native liquidity source:**
+[report](upgrades/q121-16/NAUTILUS_PARTIAL_EXECUTION_REPORT.md) adds explicit
+`NautilusCandleExecutionV2` with immutable per-side vertex capacity and native
+L2consumption. Thirteen complete cases qualify; two persistent-stop situations
+refuse with actual prefixes. The partial-stop cancellation defect is repaired.
+This source is unbuilt; general margin/async/hedge accounts and ordinary
+portfolio allocation through conditional orders remain OPEN.
+
 **Current installed qualification:** [report](upgrades/q121-16/SIX_EXECUTION_FINAL_REPORT.md)
 and [result](upgrades/q121-16/six_execution_final_result.json) supersede older
 Python-only/source-pending restrictions below for explicit V4/V5 Python/Rust,
@@ -65,6 +73,7 @@ default migration is implied.
 
 | Route | What it executes | Boundary |
 |---|---|---|
+| `orders`, explicit `NautilusCandleExecutionV2` | Native L2snapshot capacity, actual partial fills/cash and owned protection | Scenario capacity only; IOC/FOK market entries; persistent stop recovery/empty-trigger cases refuse. Async/general margin and new installed proof remain OPEN. |
 | `orders`/`nautilus_dca_grid`, explicit `NautilusCandleExecutionV1` and owned policy | Actual Nautilus1.230.0 owner, strategy NETTING inventory and native TP/SL/lifecycle | Modeled quotes/pulses, full eligible quantity, native fees/lot/currency and financed ceiling; async/general margin/partial capacity and installed proof unqualified. |
 | `portfolio`, native/legacy/vectorized target backends | Targets/signals at close, interpreted by the selected sizing and one shared-capital account | No TP/SL/limit/stop matcher. Target generation and any shift remain caller owned. |
 | `portfolio`, explicit `PortfolioConditionalV1`, `backend='native_event', native_backend='python'` | Close-observed unit/notional/weight targets, next-open actual-state sizing, optional limit entry and owned TP/SL | Python V4 source verified; explicit clocks/path/reentry/adoption/reversal, one netting account; installed/native pending. |
@@ -82,8 +91,8 @@ default migration is implied.
 | Rust market-target helpers | Their own units/target/admission/clock contracts | Separate public APIs from `portfolio`; no conditional capability from a target matrix. |
 
 Native-currency/options/book/venue adapters have separate data and execution
-contracts. Optional Nautilus matching is absent from the active environment
-and is not qualified by these local OHLCV controls.
+contracts. The optional installed Nautilus1.230.0 owner has the explicit
+profile controls above; generic historical bar routes retain their own scope.
 
 ## Unsupported input fails before accounts
 

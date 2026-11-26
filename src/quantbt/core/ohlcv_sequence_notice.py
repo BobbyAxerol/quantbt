@@ -92,6 +92,11 @@ def sequence_assumptions(contract_id, *, path=None):
         summary=('Standing orders follow the declared path; new commands enter only after close funding and standing close orders. '
                  'A close entry cannot consume earlier extrema. This is a modeled scenario, not observed intrabar order.')
         limit_entry=True
+    elif contract_id == 'nautilus_candle_liquidity_v2':
+        basis = 'DECLARED_NATIVE_VERTEX_BOOKS_AND_SETTLEMENT_QUOTES'
+        summary = ('Native partial execution uses one declared bid/ask depth snapshot per OHLC/OLHC vertex. '
+                   'Settlement quotes do not replenish capacity. This is a financed modeled scenario, not observed venue liquidity.')
+        limit_entry = True
     elif contract_id == 'nautilus_candle_vertices_v1':
         basis = 'DECLARED_NATIVE_DISCRETE_QUOTE_VERTICES_AND_PULSES'
         summary = ('Native execution follows predeclared OHLC/OLHC quote vertices and settlement pulses. '
@@ -108,7 +113,7 @@ def sequence_assumptions(contract_id, *, path=None):
         summary += ' Targets use sequential symbol-order admission; partial rebalance acceptance is possible.'
     result = dict(schema='quantbt.ohlcv.execution-assumptions.v1', contract_id=contract_id,
         sequence_basis=basis, path=path, observed_intrabar_order=False,
-        joint_sequence_certified=contract_id in (V4,'event_lifecycle_v5_close_chronological', 'intrabar_bracket_chronological_v1','nautilus_candle_vertices_v1'),
+        joint_sequence_certified=contract_id in (V4,'event_lifecycle_v5_close_chronological', 'intrabar_bracket_chronological_v1','nautilus_candle_vertices_v1','nautilus_candle_liquidity_v2'),
         certification_scope='DECLARED_MODEL_ONLY', supports_limit_entry=limit_entry,
         individual_fill_ambiguity_is_joint_sequence_proof=False, summary=summary)
     if contract_id == 'close_target_v2':
@@ -128,8 +133,8 @@ def assumptions_from_result(result):
     if metadata.get('hedge_type') == 'dca_ladder':
         contract_id = 'dca_ladder_legacy_v1'
     path = profile.get('path') or contract.get('same_bar_policy')
-    if contract_id=='nautilus_candle_vertices_v1':
-        native=metadata.get('nautilus_candle_execution_v1',{})
+    if contract_id in ('nautilus_candle_vertices_v1','nautilus_candle_liquidity_v2'):
+        native=metadata.get('nautilus_candle_execution_v2' if contract_id=='nautilus_candle_liquidity_v2' else 'nautilus_candle_execution_v1',{})
         path=native.get('profile',{}).get('path')
     return sequence_assumptions(contract_id, path=path)
 

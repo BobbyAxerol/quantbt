@@ -15,8 +15,8 @@ def require_nautilus():
         from nautilus_trader.backtest.models import MakerTakerFeeModel
         from nautilus_trader.config import LoggingConfig, RiskEngineConfig
         from nautilus_trader.model.currencies import USDT
-        from nautilus_trader.model.data import Bar, BarType, QuoteTick
-        from nautilus_trader.model.enums import AccountType, OmsType, OrderSide, PositionSide, PriceType, TimeInForce, TriggerType
+        from nautilus_trader.model.data import Bar, BarType, QuoteTick, OrderBookDepth10, BookOrder
+        from nautilus_trader.model.enums import AccountType, OmsType, OrderSide, PositionSide, PriceType, TimeInForce, TriggerType, BookType
         from nautilus_trader.model.identifiers import InstrumentId, TraderId, ClientOrderId
         from nautilus_trader.model.events import OrderCanceled
         from nautilus_trader.model.objects import Money
@@ -38,6 +38,9 @@ def require_nautilus():
         BarDataWrangler=BarDataWrangler,
         BarType=BarType,
         QuoteTick=QuoteTick,
+        OrderBookDepth10=OrderBookDepth10,
+        BookOrder=BookOrder,
+        BookType=BookType,
         ClientOrderId=ClientOrderId,
         OrderCanceled=OrderCanceled,
         BINANCE_VENUE=BINANCE_VENUE,

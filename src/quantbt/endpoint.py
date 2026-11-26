@@ -373,10 +373,12 @@ class EndpointConfig:
 
         validate_native_order_ambiguity_limit(self.native_order_ambiguity_capture_limit)
         validate_bar_execution_configuration(self.mode,self.execution_contract,backend=self.backend,portfolio_mode=self.portfolio_mode)
-        from .core.nautilus_candle import NautilusCandleExecutionV1
-        native_candle=type(self.execution_contract) is NautilusCandleExecutionV1
+        from .core.nautilus_liquidity import is_native_candle_profile
+        native_candle=is_native_candle_profile(self.execution_contract)
+        if self.backend=='nautilus' and self.execution_contract is not None and not native_candle:
+            raise TypeError('Nautilus execution_contract requires an explicit supported candle profile')
         if native_candle and (self.backend!='nautilus' or self.mode not in ('orders','nautilus_dca_grid','nautilus_bracket_orders')):
-            raise ValueError('NautilusCandleExecutionV1 requires explicit Nautilus orders/structured facade')
+            raise ValueError('Nautilus candle V1/V2 requires explicit Nautilus orders/structured facade')
         if self.portfolio_execution is not None:
             from .core.portfolio_conditional import PortfolioConditionalV1
             if (type(self.portfolio_execution) is not PortfolioConditionalV1 or self.mode!='portfolio'
@@ -3794,8 +3796,8 @@ class QuantBTEndpoint:
             )
         backend = _resolve_backend(self.config)
         event_version = str(self.config.event_engine_version).lower().strip()
-        from .core.nautilus_candle import NautilusCandleExecutionV1
-        if backend=='nautilus' and type(self.config.execution_contract) is NautilusCandleExecutionV1:
+        from .core.nautilus_liquidity import is_native_candle_profile
+        if backend=='nautilus' and is_native_candle_profile(self.config.execution_contract):
             values=list(symbols or self.config.symbols or ['asset'])
             result=self._run_nautilus_package_orders(data=frame if isinstance(frame,dict) else {values[0]:frame},
                 orders=order_commands if order_commands is not None else orders,symbols=values,params={})
@@ -4710,8 +4712,8 @@ class QuantBTEndpoint:
 
     def _run_nautilus_package_orders(self, data, orders, symbols, params):
         from .adapters.nautilus import NautilusBackendConfig, NautilusBacktestEngine
-        from .core.nautilus_candle import NautilusCandleExecutionV1
-        if type(self.config.execution_contract) is NautilusCandleExecutionV1:
+        from .core.nautilus_liquidity import is_native_candle_profile
+        if is_native_candle_profile(self.config.execution_contract):
             from .core.portfolio_validation import validate_gross_cross_account
             validate_gross_cross_account(self.config.account)
             if self.config.nautilus_depth_config is not None or self.config.use_funding:

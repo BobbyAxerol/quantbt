@@ -1,5 +1,13 @@
 # General outcome and execution completion
 
+**Latest execution source:** [partial native report](NAUTILUS_PARTIAL_EXECUTION_REPORT.md)
+extends the actual optional native owner with declared L2vertex capacity and
+protective-state conservation.130distinct pure nodes,13accepted complete cases,
+one retained original failure and2guarded native prefixes. All16original packets
+read cold without replay. New source697members/unbuilt. General persistent
+stop/async/margin, independent hedge accounts, imported/product/funding episode
+and durable restore remain OPEN; the outcome checkpoints below retain scope.
+
 **Current successor:** three additional native controls qualify correction
 message time30 separately from replacement-fill economic time10, unchanged
 observed funding, quantity decrease/later flattening and a pre-receipt cutoff.

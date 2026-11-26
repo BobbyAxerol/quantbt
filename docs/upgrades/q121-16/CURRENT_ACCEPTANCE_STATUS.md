@@ -1,5 +1,16 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**26November: partial native liquidity source, unbuilt.**
+[Report](NAUTILUS_PARTIAL_EXECUTION_REPORT.md) /
+[result](nautilus_partial_execution_result.json):130distinct pure nodes,
+16public calls/14complete returns/13accepted complete cases and2guarded native
+prefixes;16original packets cold, zero replay/native import. Actual L2capacity
+does not replenish on settlement quotes. Fixed a partial-stop cancellation
+that left .1inventory without SL; original FAIL kept and one successor reaches
+six fills/net-7.1128/flat/one losing episode. Native persistent-stop recovery
+and empty-trigger cases now explicitly refuse. General margin/async/hedge,
+outcome/import/restore and new core installed proof remain OPEN. NoCI/release.
+
 **26November: corrected-funded action message clock, source/native controls.**
 [Result](corrected_funded_action_result.json) and
 [admission](CORRECTED_FUNDED_ACTION_ADMISSION.md) qualify three actual new

@@ -42,10 +42,14 @@ def produce_bar_outcomes(result, source):
     if source.family=='event' and source.backend=='nautilus':
         from .nautilus_execution_facts import NautilusExecutionFactsV1
         facts=metadata.get('nautilus_execution_facts_v1');marks=metadata.get('nautilus_native_account_marks_v1')
-        if (metadata.get('execution_contract_id')!='nautilus_candle_vertices_v1'
+        if (metadata.get('execution_contract_id') not in ('nautilus_candle_vertices_v1','nautilus_candle_liquidity_v2')
                 or type(facts) is not NautilusExecutionFactsV1 or type(marks) is not tuple
                 or len(marks)!=len(source.calendar_ns) or facts.overflow is not None or not facts.details_retained):
             raise OutcomeInvalid('complete native vertex execution/mark authority required')
+        if metadata.get('execution_contract_id')=='nautilus_candle_liquidity_v2':
+            from .nautilus_liquidity_facts import verify_native_liquidity
+            try:verify_native_liquidity(metadata.get('bar_outcome_policy_v1',{}).get('native_liquidity_v1'),facts.rows)
+            except ValueError as error:raise OutcomeInvalid(str(error)) from error
         projected=facts.fills(result.equity.index,result.symbols)
         if len(projected)!=len(result.fills):raise OutcomeInvalid('native execution count differs from result')
         for a,b in zip(projected,result.fills):

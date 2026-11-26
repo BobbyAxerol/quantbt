@@ -6,6 +6,8 @@ import hashlib,json,math
 import numpy as np
 import pandas as pd
 from ...core.nautilus_candle import plan_vertex_quotes
+from ...core.nautilus_liquidity import NautilusCandleExecutionV2,plan_liquid_vertices,validate_partial_command
+from ...core.nautilus_liquidity_facts import NautilusLiquidityObserverV1
 from ...core.orders import OrderCommand,OrderIntent,OrderAction,order_intents_to_lifecycle_commands
 from ...core.schema import OrderType,TimeInForce
 from ...core.strategy_inventory import StrategyInventoryBook
@@ -34,6 +36,7 @@ def prepare_commands(orders,index,symbols,instruments,profile):
         ts=ts.tz_convert('UTC')
         if ts not in index or index.get_loc(ts)==0:raise ValueError('commands require an executable exact close label after the initial snapshot')
         if c.action in (OrderAction.PLACE,OrderAction.REPLACE):
+            validate_partial_command(c,profile)
             if c.symbol not in instruments:raise ValueError('command symbol outside immutable native universe')
             identifier=c.order_id or c.tag or f'nautilus-source-{i}'
             if identifier in seen:raise ValueError('native client IDs must be unique across accepted revisions')
@@ -60,7 +63,7 @@ def prepare_commands(orders,index,symbols,instruments,profile):
             c=replace(c,qty=qty)
             gross[c.symbol]+=3*qty
         by_bar[index.get_loc(ts)].append(c);quantized.append(c)
-    if any(q>profile.quote_size for q in gross.values()):
+    if type(profile) is not NautilusCandleExecutionV2 and any(q>profile.quote_size for q in gross.values()):
         raise ValueError('full eligible native quote forecast exceeds predeclared size; partial scenario not admitted')
     return tuple(quantized),dict(by_bar)
 
@@ -75,7 +78,9 @@ def run_owned_candle(config,data,orders,symbols,params):
     if initial_money.as_decimal()!=Decimal(str(config.starting_balance)):
         raise ValueError('initial capital must lie on the native account currency lattice')
     currency_precision=int(nt.USDT.precision)
-    index,raw_plan=plan_vertex_quotes(data,symbols,profile)
+    partial=type(profile) is NautilusCandleExecutionV2
+    if partial:index,raw_plan,raw_books=plan_liquid_vertices(data,symbols,profile)
+    else:index,raw_plan=plan_vertex_quotes(data,symbols,profile);raw_books=()
     instruments={s:make_binance_perpetual(s,nt) for s in symbols}
     ids={s:str(i.id) for s,i in instruments.items()};native_symbols=[ids[s] for s in symbols]
     for instrument in instruments.values():
@@ -86,7 +91,11 @@ def run_owned_candle(config,data,orders,symbols,params):
     commands,by_bar=prepare_commands(orders,index,symbols,instruments,profile)
     plan=tuple((ts,bar,s,phase,number(instruments[s].make_price(Decimal(str(price)))))
                for ts,bar,s,phase,price in raw_plan)
-    if any(c.tif is TimeInForce.GTD and pd.Timestamp(c.expires_at).value in {row[0] for row in plan} for c in commands):
+    books=tuple((ts,bar,s,phase,number(instruments[s].make_price(Decimal(str(price)))),bid,ask)
+                for ts,bar,s,phase,price,bid,ask in raw_books)
+    liquidity=NautilusLiquidityObserverV1(books,ids,{s:number(instruments[s].size_increment) for s in symbols},
+        int(index.asi8[-1])) if partial else None
+    if any(c.tif is TimeInForce.GTD and pd.Timestamp(c.expires_at).value in {row[0] for row in (*plan,*books)} for c in commands):
         error=NotImplementedError('native GTD deadline coincident with a quote needs pre-market timer authority')
         error.quantbt_preflight_refusal_v1=dict(native_owner_started=False,contract='nautilus_candle_vertices_v1')
         raise error
@@ -115,15 +124,15 @@ def run_owned_candle(config,data,orders,symbols,params):
             base_currency=nt.USDT,starting_balances=[nt.Money(config.starting_balance,nt.USDT)],
             default_leverage=Decimal(str(config.leverage)),fee_model=nt.MakerTakerFeeModel(),
             bar_execution=False,trade_execution=False,use_message_queue=False,liquidity_consumption=True,
-            reject_stop_orders=False,use_reduce_only=False)
+            reject_stop_orders=False,use_reduce_only=False,
+            **({'book_type':nt.BookType.L2_MBP} if partial else {}))
         for instrument in instruments.values():engine.add_instrument(instrument)
-        ticks=[]
-        for ts,bar,s,phase,price in plan:
-            instrument=instruments[s];p=instrument.make_price(Decimal(str(price)));q=instrument.make_qty(Decimal(str(profile.quote_size)))
-            ticks.append(nt.QuoteTick(instrument_id=instrument.id,bid_price=p,ask_price=p,bid_size=q,ask_size=q,ts_event=ts,ts_init=ts))
-        engine.add_data(ticks)
+        from .liquidity_feed import native_feed
+        native_feed(engine,nt,instruments,plan,profile,books)
         expected={(ts,ids[s]):(bar,s,phase,price) for ts,bar,s,phase,price in plan}
         expected_order={(ts,ids[s]):i for i,(ts,bar,s,phase,price) in enumerate(plan)}
+        expected_books={(row[0],ids[row[2]]) for row in books}
+        book_lookup={(row[0],ids[row[2]]):row for row in books}
         last_vertex={}
         for ts,bar,s,phase,price in plan:last_vertex[(bar,s,phase.split('_')[0])]=(ts,ids[s])
         final_frontiers=set(last_vertex.values())
@@ -136,10 +145,17 @@ def run_owned_candle(config,data,orders,symbols,params):
                     [number(instruments[s].size_increment) for s in symbols],currency_precision)
                 self.last_native_wallet=None
                 self.controller=NautilusOwnedCycles(self,nt,instruments,ids,inventory)
-                self.seen_frontiers=set()
+                self.seen_frontiers=set();self.seen_books=set()
             def on_start(self):
                 self.last_native_wallet=self.portfolio.account(nt.BINANCE_VENUE).balance_total(nt.USDT).as_decimal()
-                for instrument in instruments.values():self.subscribe_quote_ticks(instrument.id)
+                for instrument in instruments.values():
+                    self.subscribe_quote_ticks(instrument.id)
+                    if partial:self.subscribe_order_book_depth(instrument.id,book_type=nt.BookType.L2_MBP,depth=10)
+            def on_order_book_depth(self,depth):
+                key=(int(depth.ts_event),str(depth.instrument_id))
+                if key not in expected_books or key in self.seen_books:
+                    raise RuntimeError('native depth snapshot is missing or repeated')
+                self.seen_books.add(key)
             def observe_cash_change(self,event):
                 after=self.portfolio.account(nt.BINANCE_VENUE).balance_total(nt.USDT).as_decimal()
                 witness=NativeCashChangeV1(str(self.last_native_wallet),str(after),
@@ -156,7 +172,7 @@ def run_owned_candle(config,data,orders,symbols,params):
                 if phase=='OPEN':
                     for command in by_bar.get(bar,()):
                         if command.symbol==s or command.symbol is None and s==symbols[0]:self.controller.apply(command)
-                if key in final_frontiers:self.controller.assert_vertex_settled(s,price)
+                if key in final_frontiers:self.controller.assert_vertex_settled(s,price,liquidity)
                 if phase=='CLOSE':
                     closed_symbols[bar].add(s)
                     if len(closed_symbols[bar])==len(symbols):self.mark(bar)
@@ -180,6 +196,8 @@ def run_owned_candle(config,data,orders,symbols,params):
             def current_quote(self,symbol):
                 row=expected.get((self.controller.now_ns,ids[symbol]))
                 if row is not None:return row[3]
+                book=book_lookup.get((self.controller.now_ns,ids[symbol]))
+                if book is not None:return book[4]
                 tick=self.cache.quote_tick(instruments[symbol].id)
                 if tick is None:raise RuntimeError('native protection has no observed quote frontier')
                 return (number(tick.bid_price)+number(tick.ask_price))/2.
@@ -195,7 +213,10 @@ def run_owned_candle(config,data,orders,symbols,params):
                 if self.controller.live(state):
                     self.controller.cancel(state)
                     self.controller.event(state.command,'gtd_deadline','GTD_CANCEL_ACK',actual_timestamp_ns=int(event.ts_event))
-            def on_order_filled(self,event):self.native_event('filled',event)
+            def on_order_filled(self,event):
+                self.native_event('filled',event)
+                if liquidity is not None:liquidity.consume(instrument_id=str(event.instrument_id),timestamp_ns=int(event.ts_event),
+                    signed_quantity=event.last_qty.as_decimal()*(1 if event.order_side==nt.OrderSide.BUY else -1))
             def on_order_accepted(self,event):self.native_event('accepted',event)
             def on_order_canceled(self,event):self.native_event('canceled',event)
             def on_order_rejected(self,event):self.native_event('rejected',event)
@@ -213,6 +234,8 @@ def run_owned_candle(config,data,orders,symbols,params):
         if len(strategy.seen_frontiers)!=len(plan) or [r[0] for r in marks]!=list(range(len(index))):
             raise RuntimeError('native engine did not commit every planned frontier/close mark')
         controller=strategy.controller
+        if partial and (len(strategy.seen_books)!=len(books) or liquidity.fill_count!=strategy.execution_recorder.total_count):
+            raise RuntimeError('native book/fill observation population is incomplete')
         if any(controller.live(state) for state in controller.states):raise RuntimeError('native order cleanup left active submitted/deferred state')
         if any(v!='ACK_CANCELED' for v in controller.cancel_requests.values()):raise RuntimeError('native terminal cancellation is incomplete')
         facts=strategy.execution_recorder.freeze()
@@ -226,10 +249,11 @@ def run_owned_candle(config,data,orders,symbols,params):
             native_money_precision=currency_precision,native_cash_witness='actual_wallet_delta_per_execution_v1',
             risk_envelope=risk,
             encoded_quote_plan_sha256=hashlib.sha256(json.dumps(plan,separators=(',',':')).encode()).hexdigest(),symbol_aliases=ids)
+        if partial:source['native_liquidity_v1']=liquidity.proof()
         metadata=dict(backend='nautilus',engine='nautilus_owned_candle',primary_engine_runs=1,oracle_engine_runs=0,
             fee_rate=None,canonical_one_way_fee_rate=None,fee_round_trip=None,maintenance_ratio=None,
             slippage=0.,slippage_bps=0.,use_funding=False,margin_model='native_instrument_margin',
-            report_level=level,execution_contract_id='nautilus_candle_vertices_v1',native_account_currency='USDT',
+            report_level=level,execution_contract_id='nautilus_candle_liquidity_v2' if partial else 'nautilus_candle_vertices_v1',native_account_currency='USDT',
             nautilus_candle_execution_v1=source,nautilus_native_account_marks_v1=tuple(marks),
             nautilus_execution_facts_v1=facts if details else None,observed_total_fill_count=strategy.execution_recorder.total_count,
             fills_count=strategy.execution_recorder.total_count,orders_count=len(controller.native_states),
@@ -239,6 +263,7 @@ def run_owned_candle(config,data,orders,symbols,params):
                 modify_acknowledgments=tuple(controller.modify_acks),events=tuple(controller.events) if details else (),
                 end_policy='native_cancel_ack_orders_keep_open_inventory'),
             order_commands=commands if details else (),**(params or {}))
+        if partial:metadata['nautilus_candle_execution_v2']=metadata.pop('nautilus_candle_execution_v1')
         if details:
             metadata.update(account_report=engine.trader.generate_account_report(nt.BINANCE_VENUE),
                 orders_report=engine.trader.generate_orders_report(),positions_report=engine.trader.generate_positions_report(),
@@ -259,6 +284,7 @@ def run_owned_candle(config,data,orders,symbols,params):
     except BaseException as error:
         primary_error=error
         attach_error_prefix(error,engine,strategy,nt.BINANCE_VENUE)
+        if liquidity is not None:error.quantbt_nautilus_partial['native_liquidity_v1']=liquidity.proof()
         if strategy is not None:
             error.quantbt_nautilus_partial.update(native_account_marks=tuple(marks),
                 lifecycle_events=tuple(strategy.controller.events),cancel_requests=dict(strategy.controller.cancel_requests),
