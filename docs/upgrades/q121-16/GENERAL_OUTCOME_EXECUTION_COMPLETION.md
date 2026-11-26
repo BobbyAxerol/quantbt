@@ -1,5 +1,18 @@
 # General outcome and execution completion
 
+**Current installed checkpoint:** [report](GENERAL_INSTALLED_QUALIFICATION_REPORT.md)
+qualifies697-source core4782d5cd/sdistef725956/native9e29b7ef/ELF24494e1c for
+the explicit physical-action and partial-native source contracts below.
+198pure nodes per source/target;26earlier packets cold per target; four new
+combined public returns and their cold checks pass. Broader generality remains
+OPEN; named source-only artifact gaps below are superseded in this scope.
+
+**Owner scope decisions:** preserve V2/V3 old results for reproduction and use
+explicit V4/V5 migration for new verification. Implement and compare both
+isolated strategy margin and cross-margin; independent capital/debt/liquidation
+versus shared collateral require separate actual accounting controls. Neither
+current strategy inventory nor action partitions close this new margin gate.
+
 **Latest execution source:** [partial native report](NAUTILUS_PARTIAL_EXECUTION_REPORT.md)
 extends the actual optional native owner with declared L2vertex capacity and
 protective-state conservation.130distinct pure nodes,13accepted complete cases,

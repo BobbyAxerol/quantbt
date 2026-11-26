@@ -1,5 +1,11 @@
 # Nautilus Backend
 
+**Current installed successor:** [report](upgrades/q121-16/GENERAL_INSTALLED_QUALIFICATION_REPORT.md)
+qualifies core4782d5cd/sdistef725956/native9e29b7ef for the explicit partial
+profile below.198pure per target, actual short partial TP/SL six-fill controls
+and original/current cold checks pass. This supersedes the source-only artifact
+gap below, not the persistent-stop/async/general margin limits.
+
 **26November partial-liquidity source candidate:**
 [report](upgrades/q121-16/NAUTILUS_PARTIAL_EXECUTION_REPORT.md) qualifies13named
 native cases and two explicit refusal prefixes. `NautilusCandleExecutionV2`

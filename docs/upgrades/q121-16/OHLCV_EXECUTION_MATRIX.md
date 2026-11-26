@@ -1,5 +1,15 @@
 # Current OHLCV execution and reporting matrix
 
+**Current explicit action/partial-native installed successor:**
+[report](GENERAL_INSTALLED_QUALIFICATION_REPORT.md):697-source core4782d5cd/
+sdistef725956/native9e29b7ef,198pure per target,26earlier packets cold per
+target and four new complete public controls/cold. Source-only artifact gaps
+immediately below are superseded for these named contracts. General imported/
+product/restore/async/margin and ordinary allocation remainOPEN. Owner accepts
+V2/V3 frozen reproduction with V4/V5 new verification, and requires explicit
+isolated/cross-margin simulations and comparison; current inventory is not
+their certificate. No default migration or whole16.7/16.8promotion.
+
 **Latest partial native liquidity source, unbuilt:**
 [report](NAUTILUS_PARTIAL_EXECUTION_REPORT.md) and
 [result](nautilus_partial_execution_result.json) verify explicit

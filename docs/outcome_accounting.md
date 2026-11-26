@@ -1,5 +1,13 @@
 # Closed outcomes and recorded accounting
 
+The [26November installed checkpoint](upgrades/q121-16/GENERAL_INSTALLED_QUALIFICATION_REPORT.md)
+qualifies explicit physical-account action partitions and native partial-candle
+outcomes on core4782d5cd/native9e29b7ef. Corrected funding plus independent debt
+reconciles to15.68; partial short TP then SL is one losing episode/net-7.1152.
+General imported/product/revised episode/async/durable restore and the requested
+isolated/cross-margin comparison remain OPEN. Current inventory labels do not
+create independent margin accounts.
+
 Audit results from Python chronological event execution and reference/Numba
 intrabar execution now retain committed fill, realised PnL, signed fee, funding
 entitlement and liquidation facts. Automatic `closed_outcomes_v1` uses these

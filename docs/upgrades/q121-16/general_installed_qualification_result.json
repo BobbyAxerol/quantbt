@@ -1,0 +1,56 @@
+{
+  "base_commit": "ab124388f8b6b48b3f8d599e551afbfa23956a38",
+  "ci_release_push_calls": 0,
+  "cleanup_required": ".maturin/q121-16-8/attempt-002/general-installed-04/closure/final-validation.json",
+  "core_artifacts": {
+    "sdist": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/general-installed-04/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "ef72595653dd76ccf8152b6f8fb75fc1b81c15b682d9a6730aa88abdd9ed73a5"
+    },
+    "sdist-wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/general-installed-04/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "4782d5cdee37084f457c19b12348877f1947b0361ad79790df8e0112412ca3c3"
+    },
+    "wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/general-installed-04/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "4782d5cdee37084f457c19b12348877f1947b0361ad79790df8e0112412ca3c3"
+    }
+  },
+  "core_receipt_sha256": "0b7765a917387e0f9902ad9f1e7a53e73ead1a3aee8f007c95c9c0e2a0373455",
+  "durable_financial_restore_complete": false,
+  "financial_account_replays": 0,
+  "general_imported_outcome_complete": false,
+  "installed_pure_nodes_per_target": 198,
+  "lane": ".maturin/q121-16-8/attempt-002/general-installed-04",
+  "native_builds": 0,
+  "new_complete_positive_returns": 4,
+  "new_margin_models_implemented": false,
+  "new_originals_cold_per_target": 2,
+  "new_public_calls": 4,
+  "owner_decisions": {
+    "legacy": "PRESERVE_V2_V3_REPRODUCTION_EXPLICIT_V4_V5_NEW_VERIFICATION",
+    "strategy_margin": "REQUIRE_BOTH_ISOLATED_AND_CROSS_WITH_COMMON_INPUT_COMPARISON"
+  },
+  "prior_original_packets_cold_per_target": 26,
+  "public_call_reconciliation_sha256": "8e8901b499df2daaee5dfaa1a5c28172bc0bb22810bede028a463ded9f7cb589",
+  "report": "docs/upgrades/q121-16/GENERAL_INSTALLED_QUALIFICATION_REPORT.md",
+  "scoped_installed_qualified": true,
+  "source_members": 697,
+  "source_pure_nodes": 198,
+  "status": "SCOPED_INSTALLED_VERIFIED_EXIT_CUSTODY_REQUIRED",
+  "targets": {
+    "sdist-wheel": {
+      "core_sha256": "4782d5cdee37084f457c19b12348877f1947b0361ad79790df8e0112412ca3c3",
+      "native_elf_sha256": "24494e1ca7ed0329a39f3515a88ae0cb65fdc75e60138ce17097066be712ec66",
+      "native_wheel_sha256": "9e29b7efbf17b51a2b05fdf21e8486cd00f73b00b68fadbb1daab23302c2e426",
+      "target": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/general-installed-04/consumers/sdist-wheel/site"
+    },
+    "wheel": {
+      "core_sha256": "4782d5cdee37084f457c19b12348877f1947b0361ad79790df8e0112412ca3c3",
+      "native_elf_sha256": "24494e1ca7ed0329a39f3515a88ae0cb65fdc75e60138ce17097066be712ec66",
+      "native_wheel_sha256": "9e29b7efbf17b51a2b05fdf21e8486cd00f73b00b68fadbb1daab23302c2e426",
+      "target": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/general-installed-04/consumers/wheel/site"
+    }
+  },
+  "whole_requested_program_complete": false
+}

@@ -1,5 +1,12 @@
 # Conditional orders and portfolio execution assumptions
 
+**Current partial-native/action installed successor:**
+[report](upgrades/q121-16/GENERAL_INSTALLED_QUALIFICATION_REPORT.md) qualifies
+the named source additions below on core4782d5cd/native9e29b7ef. Broader
+isolated/cross-margin, persistent stop/async and ordinary allocation composition
+remain OPEN. Frozen V2/V3 reproduction and explicit V4/V5 new verification are
+the owner's accepted legacy policy.
+
 **26November partial native liquidity source:**
 [report](upgrades/q121-16/NAUTILUS_PARTIAL_EXECUTION_REPORT.md) adds explicit
 `NautilusCandleExecutionV2` with immutable per-side vertex capacity and native

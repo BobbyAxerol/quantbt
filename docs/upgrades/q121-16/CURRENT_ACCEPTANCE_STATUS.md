@@ -1,5 +1,16 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**26November: general-action/partial-native installed successor.**
+[Report](GENERAL_INSTALLED_QUALIFICATION_REPORT.md) /
+[result](general_installed_qualification_result.json):697-member core4782d5cd/
+sdistef725956/native9e29b7ef/ELF24494e1c;198pure per source/target,26earlier
+packets cold per target, four new complete public returns and cold checks.
+Combined corrected-funded/debt net15.68and short partial TP/SL net-7.1152
+reconcile. New named artifact gaps below are superseded; broader outcome,
+restore, async/margin/hedge/ordinary allocation remainOPEN. Owner accepts frozen
+legacy reproduction plus V4/V5 new verification and now requires both isolated
+strategy margin/cross-margin comparison. NoCI/release/default promotion.
+
 **26November: partial native liquidity source, unbuilt.**
 [Report](NAUTILUS_PARTIAL_EXECUTION_REPORT.md) /
 [result](nautilus_partial_execution_result.json):130distinct pure nodes,

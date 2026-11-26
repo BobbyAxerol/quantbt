@@ -57354,6 +57354,28 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**General-action/partial-native installed admission /2026-11-26UTC.**
+[Finite admission](../docs/upgrades/q121-16/GENERAL_INSTALLED_QUALIFICATION_ADMISSION.md)
+followsab12438: one697-member wheel/sdist and one sdist-wheel, two exact
+retained native04consumers,198pure nodes and26original packets cold per target.
+Freeze two new independent combined requests before four public calls total.
+Actual money/fill/obligation/origin/RECORD/custody gates remain mandatory;
+broader imported/product/package/restore/async/margin/hedge and ordinary
+close-target allocation stayOPEN. No nativebuild/CI/release/default promotion.
+
+**General-action/partial-native installed result /2026-11-26UTC.**
+[Report](../docs/upgrades/q121-16/GENERAL_INSTALLED_QUALIFICATION_REPORT.md) /
+[result](../docs/upgrades/q121-16/general_installed_qualification_result.json):
+697-source core4782d5cd/sdistef725956/native9e29b7ef/ELF24494e1c,198pure per
+source/target and26earlier original packets cold per target. Four new complete
+public returns/cold prove combined corrected-funded/debt net15.68and short
+partial TP/SL net-7.1152/flat/one losing episode. Exact origins/RECORD/privacy
+and terminal host custody required. Original FAILs/prefixes remain.
+Owner accepts legacy reproduction with V4/V5 new verification and requires
+both isolated strategy margin and cross-margin, simulated/compared on common
+inputs with independent actual authority. These new margin gates, general
+import/product/package/restore/async and whole16.7/16.8remainOPEN. NoCI/release.
+
 **Nautilus partial-liquidity source admission /2026-11-26UTC.**
 [Finite admission](../docs/upgrades/q121-16/NAUTILUS_PARTIAL_EXECUTION_ADMISSION.md)
 follows3ee7d02. Extend the existing orders facade with immutable per-vertex

@@ -1,4 +1,24 @@
 {
+  "general_installed_qualification": {
+    "status": "SCOPED_INSTALLED_VERIFIED_EXIT_CUSTODY_REQUIRED",
+    "report": "docs/upgrades/q121-16/GENERAL_INSTALLED_QUALIFICATION_REPORT.md",
+    "result": "docs/upgrades/q121-16/general_installed_qualification_result.json",
+    "core_wheel_sha256": "4782d5cdee37084f457c19b12348877f1947b0361ad79790df8e0112412ca3c3",
+    "sdist_sha256": "ef72595653dd76ccf8152b6f8fb75fc1b81c15b682d9a6730aa88abdd9ed73a5",
+    "source_members": 697,
+    "pure_nodes_per_target": 198,
+    "new_public_calls": 4,
+    "new_complete_positive_returns": 4,
+    "prior_cold_packets_per_target": 26,
+    "financial_account_replays": 0,
+    "owner_decisions": {
+      "legacy": "PRESERVE_V2_V3_REPRODUCTION_EXPLICIT_V4_V5_NEW_VERIFICATION",
+      "strategy_margin": "REQUIRE_BOTH_ISOLATED_AND_CROSS_WITH_COMMON_INPUT_COMPARISON"
+    },
+    "new_margin_models_implemented": false,
+    "whole_requested_program_complete": false,
+    "ci_release": false
+  },
   "nautilus_partial_execution_source": {
     "status": "SOURCE_NATIVE_SCOPED_VERIFIED_UNBUILT_EXIT_CUSTODY_REQUIRED",
     "source_members": 697,
