@@ -1,5 +1,12 @@
 # General outcome and execution completion
 
+**Current cross-endpoint composition:** [report](CROSS_ENDPOINT_READBACK_REPORT.md)
+joins1533fresh pure source/per current target and403original packet paths,
+including58reference/Numba/event bar returns. Exact09reuse gives2015unique
+current pure IDs, no financial account replay/new artifacts/JIT. General
+outcome/restore/native margin/async/FX/hedge remains required. Terminal host
+custody/cleanup is named; finite execution verification is not whole-program PASS.
+
 **Current native stop continuation:** [report](NAUTILUS_LATCHED_STOPS_REPORT.md)
 qualifies generated owned GTC stop activation with original native cancel ACK
 and MARKET IOC children at fresh observed capacity. Eight complete returns,

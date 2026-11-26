@@ -1,5 +1,11 @@
 # Compare isolated strategy accounts and pooled cross margin
 
+**Current regression/readback:** [report](upgrades/q121-16/CROSS_ENDPOINT_READBACK_REPORT.md)
+qualifies unchanged705core/native04 composition with1533fresh pure per source/
+target and403original packet paths in the current union. Existing actual
+Python isolated/cross comparisons are reused exactly. Broader native margin/
+async/FX/hedge and durable restore remain OPEN.
+
 **Current package successor:** [native stop report](upgrades/q121-16/NAUTILUS_LATCHED_STOPS_REPORT.md)
 joins705core1d29195f/sdistf8bec5ab/native04. Python margin engine is unchanged;
 all prior originals read cold,756pure per target. New native owned stop market

@@ -1,5 +1,11 @@
 # Conditional orders and portfolio execution assumptions
 
+**Current full execution readback:** [report](upgrades/q121-16/CROSS_ENDPOINT_READBACK_REPORT.md)
+joins unchanged705core1d29195f/native04 with1533fresh pure checks per source/
+target and403original packet paths in the current cold union. Intrabar,
+V4/V5 Python/Rust, DCA/conditional portfolio and native stop accounting retain
+their declared contracts; legacy/general margin/async/FX/hedge limits remain.
+
 **Current native stop successor:** [report](upgrades/q121-16/NAUTILUS_LATCHED_STOPS_REPORT.md)
 qualifies opt-in owned stop activation with actual native cancel ACK and
 MARKET IOC continuation. Eight complete new returns/one retained failed pin

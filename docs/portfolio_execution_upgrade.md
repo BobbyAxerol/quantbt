@@ -1,5 +1,11 @@
 # General portfolio execution upgrade
 
+**Current cross-endpoint readback:** [report](upgrades/q121-16/CROSS_ENDPOINT_READBACK_REPORT.md)
+verifies current705core/native04 across owned DCA, strategy inventory, actual
+conditional portfolio sizing/limit/TP/SL and shared capital originals.403packet
+paths in the combined current union, zero financial replay/new build. Ordinary
+allocation keeps its close-target model; general native margin remains OPEN.
+
 **Current native stop package successor:** [report](upgrades/q121-16/NAUTILUS_LATCHED_STOPS_REPORT.md)
 joins705core1d29195f/sdistf8bec5ab/native04,756pure/55originals cold per
 target. Two actual BTC/ETH shared-wallet controls verify stop activation,

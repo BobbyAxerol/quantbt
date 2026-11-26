@@ -1,5 +1,13 @@
 # Current OHLCV execution and reporting matrix
 
+**Current cross-endpoint verification:** [report](CROSS_ENDPOINT_READBACK_REPORT.md)
+joins current705core/native04 with1533fresh pure source/per target and403
+original packet paths in the current union. Includes58reference/Numba/event
+bar returns with literal fill/fee/funding/position/equity/net-closed checks;
+290additional execution originals cover native/owned/conditional portfolio.
+55current09originals and756pure are reused on exact dependencies, not rerun.
+All old FAILs/limits remain; no general native margin/async/FX/hedge promotion.
+
 **Current native owned-stop successor:** [report](NAUTILUS_LATCHED_STOPS_REPORT.md)
 joins705core1d29195f/sdistf8bec5ab/native04,756pure/55originals cold per
 target. Opt-in `persistent_native_market_v1` latches owned GTC stops, obtains

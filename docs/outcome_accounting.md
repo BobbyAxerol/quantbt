@@ -1,5 +1,11 @@
 # Closed outcomes and recorded accounting
 
+**Current cross-endpoint verification:** [report](upgrades/q121-16/CROSS_ENDPOINT_READBACK_REPORT.md)
+joins403original packets with current705core/native04;58reference/Numba/event
+bar originals pass every literal fill/money/position/cost mark and net closed
+population.1533fresh pure per source/target plus756exact reused nodes have
+2015unique IDs. No accounts are replayed, and historical FAILs stay explicit.
+
 **Current owned native stop successor:** [report](upgrades/q121-16/NAUTILUS_LATCHED_STOPS_REPORT.md)
 joins705core1d29195f/sdistf8bec5ab/native04,756pure/55originals cold per
 target. Native stop recovery, missing crossing capacity and TP retirement use

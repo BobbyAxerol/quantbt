@@ -1,5 +1,12 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**Current full execution readback:** [report](CROSS_ENDPOINT_READBACK_REPORT.md)
+keeps705core1d29195f/sdistf8bec5ab/native04, with1533fresh pure per source/
+target and403original packet paths in the current union. No default or
+numerical legacy migration; native03originals keep their original scope.
+Use explicit V4/V5 and the opt-in owned native stop policy below. General
+native margin/async/FX/hedge/outcomes/restore remain OPEN; terminal required.
+
 **Current native owned-stop opt-in:** [report](NAUTILUS_LATCHED_STOPS_REPORT.md)
 joins705core1d29195f/sdistf8bec5ab/native04,756pure/55originals cold per
 target. Select `NautilusCandleExecutionV2(...,

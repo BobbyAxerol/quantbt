@@ -57354,6 +57354,19 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Cross-endpoint current readback /2026-11-26Asia/Saigon.**
+[Admission](../docs/upgrades/q121-16/CROSS_ENDPOINT_READBACK_ADMISSION.md) follows
+f44d756. [Report](../docs/upgrades/q121-16/CROSS_ENDPOINT_READBACK_REPORT.md) /
+[result](../docs/upgrades/q121-16/cross_endpoint_readback_result.json): same
+705core1d29195f/native04,1533fresh pure per source/current target. Exact reuse
+of756previous nodes with274overlap gives2015unique current IDs. Additional
+290execution+58reference/Numba/event bar packets per target join55current09
+originals into403distinct paths, preserving every original FAIL. Zero new
+accounts/builds/JIT. Named two-read host custody, exact10scratch/three06consumer
+retirement and local commit required; keep06wheel-native04source dependency,
+current09targets/artifacts/evidence/archive. General outcome/restore/native
+margin/async/FX/hedge and whole16.7/16.8stayOPEN. NoCI/release/promotion.
+
 **Native persistent-stop continuation /2026-11-26Asia/Saigon.**
 [Admission](../docs/upgrades/q121-16/NAUTILUS_LATCHED_STOPS_ADMISSION.md) follows
 87b59e7. [Report](../docs/upgrades/q121-16/NAUTILUS_LATCHED_STOPS_REPORT.md) /

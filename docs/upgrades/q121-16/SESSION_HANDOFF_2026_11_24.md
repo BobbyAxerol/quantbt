@@ -1,5 +1,17 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Current cross-endpoint checkpoint:** first read
+[report](CROSS_ENDPOINT_READBACK_REPORT.md), [result](cross_endpoint_readback_result.json)
+and `cross-endpoint-readback-10/exit-custody.json`. Same705core1d29195f/native04;
+1533fresh pure source/per target,2015unique with exact09reuse. Additional348
+original packets per target plus55reused originals form403distinct paths.
+Intrabar reference/Numba, V4/V5 Python/Rust, DCA/conditional portfolio/native
+lifecycle accounting are read cold; historical failures remain explicit.
+No new account/build/JIT/release. Terminal host custody is required. Retire
+only exact named inactive10scratch/three06consumer sites; preserve06wheel-native04
+source dependency, current09targets and all artifacts/evidence/archive. General
+outcomes/restore/native margin/async/FX/hedge and whole16.7/16.8remain required.
+
 **Current native persistent-stop checkpoint:** first read
 [report](NAUTILUS_LATCHED_STOPS_REPORT.md), [result](nautilus_latched_stops_result.json)
 and required `nautilus-latched-stops-09/exit-custody.json`.705core1d29195f/

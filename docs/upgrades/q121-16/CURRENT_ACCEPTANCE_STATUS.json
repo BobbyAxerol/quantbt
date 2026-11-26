@@ -1,4 +1,51 @@
 {
+  "cross_endpoint_readback": {
+    "status": "CURRENT_CROSS_ENDPOINT_QUALIFIED_EXIT_CUSTODY_REQUIRED",
+    "base_commit": "f44d756edb82d77540b27cdbf07199fa6f5d31ab",
+    "report": "docs/upgrades/q121-16/CROSS_ENDPOINT_READBACK_REPORT.md",
+    "lane": ".maturin/q121-16-8/attempt-002/cross-endpoint-readback-10",
+    "source_members": 705,
+    "fresh_pure_nodes_source": 1533,
+    "fresh_pure_nodes_per_target": 1533,
+    "reused09_pure_nodes": 756,
+    "overlapping_pure_nodes": 274,
+    "union_pure_nodes_per_current_target": 2015,
+    "additional_original_packets_cold_per_target": 348,
+    "reused_original_packets_cold_per_target": 55,
+    "union_original_packets_per_target": 403,
+    "compiled_native_rust_sources_unchanged": 473,
+    "native_builds": 0,
+    "core_builds": 0,
+    "new_financial_calls": 0,
+    "new_physical_accounts": 0,
+    "successful_account_replays": 0,
+    "compiled_numba_kernels_executed": 0,
+    "retained_failed_originals_preserved": true,
+    "core_artifacts": {
+      "sdist": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/nautilus-latched-stops-09/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "f8bec5ab59eff4c78ddcc6bcfa38b6bbd439ffa183ea1c70148bee439fd69dd3"
+      },
+      "sdist-wheel": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/nautilus-latched-stops-09/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "1d29195fde7d8290ffd47bad4383831ea490089c9c7fdc7d3f0b5200c05be531"
+      },
+      "wheel": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/nautilus-latched-stops-09/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "1d29195fde7d8290ffd47bad4383831ea490089c9c7fdc7d3f0b5200c05be531"
+      }
+    },
+    "current_installed_manifest": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/nautilus-latched-stops-09/installed.json",
+    "current_installed_manifest_sha256": "883acb5b74e5d634bca720a9ecc915c86a51760a4de7be034d51a6a434e444bd",
+    "scoped_installed_qualified": true,
+    "whole_requested_program_complete": false,
+    "whole_general_outcome_complete": false,
+    "durable_financial_restore_complete": false,
+    "whole_native_general_margin_complete": false,
+    "old_legacy_numerics_certified": false,
+    "ci_release_push_calls": 0,
+    "cleanup_required": ".maturin/q121-16-8/attempt-002/cross-endpoint-readback-10/closure/final-validation.json"
+  },
   "nautilus_latched_stops": {
     "status": "SCOPED_INSTALLED_VERIFIED_EXIT_CUSTODY_REQUIRED",
     "base_commit": "87b59e7c41153a895238e9f9a9e01bf51575e20f",

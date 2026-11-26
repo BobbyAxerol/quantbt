@@ -1,5 +1,14 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**26NovemberAsia/Saigon: cross-endpoint current regression/readback.**
+[Report](CROSS_ENDPOINT_READBACK_REPORT.md) / [result](cross_endpoint_readback_result.json):
+unchanged705core1d29195f/sdistf8bec5ab/native04;1533fresh pure source/per target,
+756exact reused nodes/274overlap/2015unique current IDs.348additional original
+packets per target (290execution+58reference/Numba/event bars) join55current09
+originals:403distinct paths, zero financial replay/build/JIT. All historical
+FAILs keep their disposition. Require named two-read host custody/cleanup;
+general outcome/restore/native margin/async/FX/hedge and whole16.7/16.8OPEN.
+
 **26NovemberAsia/Saigon: current native owned-stop successor.**
 [Report](NAUTILUS_LATCHED_STOPS_REPORT.md) / [result](nautilus_latched_stops_result.json):
 705core1d29195f/sdistf8bec5ab/native04,756pure source/per target and55distinct
