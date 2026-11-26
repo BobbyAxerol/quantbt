@@ -1,5 +1,19 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Current native persistent-stop checkpoint:** first read
+[report](NAUTILUS_LATCHED_STOPS_REPORT.md), [result](nautilus_latched_stops_result.json)
+and required `nautilus-latched-stops-09/exit-custody.json`.705core1d29195f/
+sdistf8bec5ab/native04;756pure source/per target,55distinct originals cold per
+target. Eight complete actual native returns plus one retained failed pin
+prefix; owned stop cancel ACK/market IOC continuation covers price recovery,
+empty crossing, TP retirement and open horizon. All raw FAILs/costs preserved;
+no successful account replay/default promotion. General standalone/native
+margin/async/FX/hedge, imported/product/shared-owner outcomes and durable restore
+remain required next work.08consumer sites may retire only under exact named
+host custody; retain all artifacts/evidence/current09consumers/archive. Owner
+still requires completion; do not turn finite matching qualification into
+whole-program PASS. NoCI/release/arb/book/FFI.
+
 **Current correction/funding continuation:** read [report](FUNDED_REVISION_REPORT.md),
 [result](funded_revision_result.json) and `funded-revision-08/exit-custody.json`
 first.705coree58d4e99/sdist6871231b/native04;729pure and46distinct originals

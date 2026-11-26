@@ -22,6 +22,12 @@ class _State:
     order: object = None
     native_id: str | None = None
     status: str = 'CREATED'
+    stop_latched: bool = False
+    stop_latch_acknowledged: bool = False
+    stop_market_pending: bool = False
+    market_child: object = None
+    market_last_vertex: tuple | None = None
+    market_children: list = field(default_factory=list)
 
 @dataclass
 class _Cycle:
@@ -33,7 +39,7 @@ class _Cycle:
     sign: int=0
 
 class NautilusOwnedCycles:
-    def __init__(self,strategy,nt,instruments,symbol_ids,inventory,*,limit=16384):
+    def __init__(self,strategy,nt,instruments,symbol_ids,inventory,*,limit=16384,stop_price_ceiling=None):
         self.strategy=strategy;self.nt=nt;self.instruments=instruments;self.symbol_ids=symbol_ids
         self.columns={s:i for i,s in enumerate(instruments)};self.inventory=inventory;self.limit=limit
         self.parents=ParentOutcomeStore();self.aliases={};self.native_states={};self.states=[]
@@ -43,6 +49,7 @@ class NautilusOwnedCycles:
         self.fees_by_bar={}
         self.ending=False
         self.replacing=set()
+        self.stop_price_ceiling=stop_price_ceiling
 
     def event(self,c,kind,status,**detail):
         if len(self.events)>=self.limit:raise ValueError('native owned lifecycle event cap exceeded')
@@ -55,20 +62,27 @@ class NautilusOwnedCycles:
 
     def _reject(self,c,reason):self.event(c,'command','REJECTED',reason=reason)
 
+    @staticmethod
+    def _cancel_scope(c,s):
+        return (s.strategy_id==c.strategy_id
+            and not any(getattr(c,k) is not None and getattr(c,k)!=getattr(s,k)
+                for k in ('symbol','side','order_type','parent_order_id','group_id','oco_group_id'))
+            and (c.tag is None or c.tag==s.tag)
+            and (c.tag_prefix is None or (s.tag or '').startswith(c.tag_prefix))
+            and not any(k in c.metadata and c.metadata[k]!=s.metadata.get(k)
+                for k in ('campaign_id','cycle_id','level_id')))
+
     def apply(self,c):
         key=identity(c);target=self.aliases.get(c.target_order_id)
         if target is not None and target.command.strategy_id!=c.strategy_id:
             self._reject(c,'FOREIGN_OWNER');return
         if c.action is OrderAction.PLACE:self._place(c);return
         if c.action is OrderAction.CANCEL_ALL:
+            if any(s.stop_market_pending and self._cancel_scope(c,s.command) for s in self.states):
+                self._reject(c,'LATCHED_STOP_REQUIRES_OWNER_FLATTEN');return
             for state in tuple(self.states):
                 s=state.command
-                if s.strategy_id!=c.strategy_id or not self.live(state):continue
-                if any(getattr(c,k) is not None and getattr(c,k)!=getattr(s,k)
-                       for k in ('symbol','side','order_type','parent_order_id','group_id','oco_group_id')):continue
-                if c.tag is not None and c.tag!=s.tag:continue
-                if c.tag_prefix is not None and not (s.tag or '').startswith(c.tag_prefix):continue
-                if any(k in c.metadata and c.metadata[k]!=s.metadata.get(k) for k in ('campaign_id','cycle_id','level_id')):continue
+                if not self.live(state) or not self._cancel_scope(c,s):continue
                 if state.role and self.inventory.quantity(s.strategy_id,self.columns[s.symbol])!=0.:continue
                 self.cancel(state,c)
             self.event(c,'command','ACCEPTED');return
@@ -77,6 +91,9 @@ class NautilusOwnedCycles:
             lease=self.cycles.get(key)
             if not target.role or lease is None or c.group_id not in lease.groups:
                 self._reject(c,'OWNED_POLICY_TARGET');return
+            stop=self.protection.get((key,'sl'))
+            if stop is not None and getattr(stop,'stop_latched',False) and c.owned_protection.stop_loss_pct!=lease.policy.stop_loss_pct:
+                self._reject(c,'TRIGGER_ALREADY_COMMITTED');return
             lease.policy=c.owned_protection;self.synchronize(key)
             self.event(c,'policy_amend','ACCEPTED');return
         if target.role:self._reject(c,'PROTECTION_MUTATION_REQUIRES_TYPED_POLICY');return
@@ -85,6 +102,8 @@ class NautilusOwnedCycles:
             aliases=tuple(dict.fromkeys((*target.aliases,c.order_id)))
             self.replace_native(target,c,aliases);return
         if c.action is OrderAction.AMEND:
+            if target.stop_latched and c.trigger_price is not None:
+                self._reject(c,'TRIGGER_ALREADY_COMMITTED_USE_REPLACE_TO_REARM');return
             if target.order is None:
                 changes={k:getattr(c,k) for k in ('qty','price','trigger_price') if getattr(c,k) is not None}
                 target.command=replace(target.command,**changes);self.event(c,'amend_waiting','ACCEPTED');return
@@ -236,6 +255,8 @@ class NautilusOwnedCycles:
     def rejected(self,event):
         state=self.native_states[str(event.client_order_id)];state.status='REJECTED';state.facts.terminal=True
         self.event(state.command,'native_reject','ACK_REJECTED',reason=str(event.reason))
+        if state.role=='sl_market':
+            raise RuntimeError('native mandatory stop market child rejected: '+str(event.reason))
         self.release_waiters();self.synchronize(identity(state.command))
 
     def updated(self,event):
@@ -295,6 +316,61 @@ class NautilusOwnedCycles:
                 desired=number(state.order.filled_qty)+abs(owned)
                 self.strategy.modify_order(state.order,quantity=self.instruments[c.symbol].make_qty(Decimal(str(desired))))
 
+    def latch_stops(self,symbol,price):
+        """Activation only; the native engine still owns every execution/cash fact."""
+        if self.stop_price_ceiling is None:return
+        if not math.isfinite(price) or price<=0. or price>self.stop_price_ceiling:
+            raise RuntimeError('persistent native stop quote exceeds its declared price envelope')
+        for state in tuple(self.states):
+            c=state.command
+            if (c.symbol!=symbol or c.order_type is not OrderType.STOP_MARKET
+                    or state.order is None or not self.live(state) or state.stop_latched):continue
+            crossed=price>=c.trigger_price if c.side is OrderSide.BUY else price<=c.trigger_price
+            if not crossed and not state.facts.ever_filled:continue
+            if state.role!='sl' or identity(c) not in self.cycles:
+                raise RuntimeError('persistent native stop requires an actual owned stop-loss lease')
+            state.stop_latched=True;state.stop_market_pending=True
+            self.event(c,'stop_activation','LATCHED',original_trigger=c.trigger_price,
+                observed_quote=price,native_client_order_id=state.native_id,
+                continuation='native_cancel_ack_then_market_IOC')
+            key=identity(c);already_syncing=key in self.syncing
+            self.syncing.add(key)
+            try:
+                self.cancel(state)
+                state.stop_latch_acknowledged=self.cancel_requests.get(state.native_id)=='ACK_CANCELED'
+                if not state.stop_latch_acknowledged:
+                    raise RuntimeError('persistent native stop has no original cancellation ACK')
+                self.stop_entries(key)
+                take_profit=self.protection.get((key,'tp'))
+                if take_profit is not None and self.live(take_profit):self.cancel(take_profit)
+            finally:
+                if not already_syncing:self.syncing.remove(key)
+
+    def continue_stops(self,symbol,vertex,liquidity):
+        """Submit actual IOC children only against currently observed supply."""
+        for state in tuple(self.states):
+            if state.command.symbol!=symbol or not state.stop_market_pending:continue
+            key=identity(state.command);q=self.inventory.quantity(key[1],self.columns[symbol])
+            if q==0.:
+                state.stop_market_pending=False;continue
+            if not state.stop_latch_acknowledged:
+                raise RuntimeError('market continuation lacks original native stop cancellation ACK')
+            if state.market_child is not None and self.live(state.market_child):continue
+            if state.market_last_vertex==vertex or liquidity.remaining(symbol,state.command.side.sign,self.now_ns)==0:continue
+            if q*state.command.side.sign>=0.:
+                raise RuntimeError('latched stop cannot reverse the original owned inventory')
+            c=state.command
+            child=replace(c,order_type=OrderType.MARKET,qty=abs(q),price=None,trigger_price=None,
+                tif=TimeInForce.IOC,
+                parent_order_id=None,order_id=c.order_id+'-market-'+str(len(self.states)),
+                owned_protection=None,metadata={**c.metadata,'activated_stop_order_id':c.order_id,
+                    'activation_authority':'irreversible_observed_stop_with_native_cancel_ACK'})
+            state.market_last_vertex=vertex
+            state.market_child=self._place(child,role='sl_market')
+            if state.market_child is None or state.market_child.status=='REJECTED' or state.market_child.native_id is None:
+                raise RuntimeError('mandatory stop market child was not admitted by its native owner')
+            state.market_children.append((state.market_child.command.order_id,state.market_child.native_id))
+
     def assert_vertex_settled(self,symbol,price,liquidity=None):
         """Refuse an exhausted pulse budget, rather than return missed fills."""
         for key,lease in self.cycles.items():
@@ -303,7 +379,18 @@ class NautilusOwnedCycles:
             if not quantity:continue
             for role,pct in (('tp',lease.policy.take_profit_pct),('sl',lease.policy.stop_loss_pct)):
                 if pct is None:continue
+                stop=self.protection.get((key,'sl'))
+                if role=='tp' and stop is not None and getattr(stop,'stop_latched',False):continue
                 state=self.protection.get((key,role))
+                if role=='sl' and state is not None and getattr(state,'stop_market_pending',False):
+                    if not state.stop_latch_acknowledged:
+                        raise RuntimeError('persistent stop intent has no native cancellation ACK')
+                    if state.command.side.sign*quantity>=0.:
+                        raise RuntimeError('persistent stop intent has the wrong actual owner side')
+                    if (liquidity is not None and liquidity.remaining(symbol,state.command.side.sign,self.now_ns)>0
+                            and (state.market_child is None or not self.live(state.market_child))):
+                        raise RuntimeError('native settlement ended with executable pending market continuation')
+                    continue
                 if (state is None or not self.live(state) or state.order is None
                         or state.command.side.sign*quantity>=0
                         or abs(number(state.order.leaves_qty)-abs(quantity))>1e-12):
@@ -319,7 +406,7 @@ class NautilusOwnedCycles:
             elif c.order_type in (OrderType.STOP_MARKET,OrderType.STOP_LIMIT):
                 eligible=price>=number(order.trigger_price) if c.side is OrderSide.BUY else price<=number(order.trigger_price)
             else:eligible=True
-            if liquidity is not None and c.order_type is OrderType.STOP_MARKET:
+            if liquidity is not None and c.order_type is OrderType.STOP_MARKET and not getattr(state,'stop_latched',False):
                 if not eligible and state.facts.ever_filled:
                     raise RuntimeError('native partial stop residual requires persistent trigger authority after price recovery')
                 if eligible and not state.facts.ever_filled and liquidity.remaining(symbol,c.side.sign,self.now_ns)==0:
@@ -357,6 +444,8 @@ class NautilusOwnedCycles:
                 symbol,owner=key;col=self.columns[symbol];q=self.inventory.quantity(owner,col)
                 if q==0.:
                     if lease.entered:
+                        for state in self.states:
+                            if identity(state.command)==key and getattr(state,'stop_market_pending',False):state.stop_market_pending=False
                         self.closed_groups.update((symbol,owner,g) for g in lease.groups)
                         del self.cycles[key]
                         for state in tuple(self.states):
@@ -378,6 +467,10 @@ class NautilusOwnedCycles:
                     lease=self.cycles[key];basis=self.inventory.lots[(owner,col)].basis
                     pct=lease.policy.take_profit_pct if role=='tp' else lease.policy.stop_loss_pct
                     state=self.protection.get((key,role))
+                    stop=self.protection.get((key,'sl'))
+                    if role=='tp' and stop is not None and getattr(stop,'stop_latched',False):
+                        if state is not None and self.live(state):self.cancel(state)
+                        continue
                     if pct is None:
                         if state is not None and self.live(state):self.cancel(state)
                         continue
@@ -385,10 +478,13 @@ class NautilusOwnedCycles:
                     instrument=self.instruments[symbol];price=instrument.make_price(Decimal(str(raw)))
                     if number(price)<=0.:raise ValueError('actual protection price rounds to zero')
                     side=OrderSide.SELL if q>0 else OrderSide.BUY
+                    if role=='sl' and state is not None and getattr(state,'stop_market_pending',False):continue
                     market=self.strategy.current_quote(symbol)
                     resize=(state is not None and self.live(state) and abs(number(state.order.leaves_qty)-abs(q))>1e-12)
-                    crossed_stop=(role=='sl' and resize and (market<=number(price) if side is OrderSide.SELL else market>=number(price)))
-                    reprice=(state is not None and self.live(state) and number(price)!=number(state.order.price if role=='tp' else state.order.trigger_price))
+                    crossed_stop=(role=='sl' and resize and not getattr(state,'stop_latched',False)
+                        and (market<=number(price) if side is OrderSide.SELL else market>=number(price)))
+                    reprice=(state is not None and self.live(state) and not getattr(state,'stop_latched',False)
+                        and number(price)!=number(state.order.price if role=='tp' else state.order.trigger_price))
                     if state is not None and self.live(state) and (crossed_stop or reprice):
                         # Resize/reprice may require replacement at a crossed
                         # stop. Preserve unchanged partially filled native
@@ -401,7 +497,7 @@ class NautilusOwnedCycles:
                         current=state.order.price if role=='tp' else state.order.trigger_price
                         changes={}
                         if number(desired)!=number(state.order.quantity):changes['quantity']=desired
-                        if number(price)!=number(current):changes['price' if role=='tp' else 'trigger_price']=price
+                        if number(price)!=number(current) and not getattr(state,'stop_latched',False):changes['price' if role=='tp' else 'trigger_price']=price
                         if changes:self.strategy.modify_order(state.order,**changes)
                     else:
                         root=lease.first;tp,sl,oco=protection_ids(root)

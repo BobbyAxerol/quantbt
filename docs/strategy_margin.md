@@ -1,5 +1,10 @@
 # Compare isolated strategy accounts and pooled cross margin
 
+**Current package successor:** [native stop report](upgrades/q121-16/NAUTILUS_LATCHED_STOPS_REPORT.md)
+joins705core1d29195f/sdistf8bec5ab/native04. Python margin engine is unchanged;
+all prior originals read cold,756pure per target. New native owned stop market
+continuation does not certify native dynamic margin/async/FX/hedge accounts.
+
 **Current package successor:** [report](upgrades/q121-16/FUNDED_REVISION_REPORT.md)
 joins705coree58d4e99/sdist6871231b/native04 with729pure/46original packets cold
 per target. Margin matching/accounting and all13comparisons below are reused

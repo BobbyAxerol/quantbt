@@ -1,5 +1,33 @@
 # Conditional orders and portfolio execution assumptions
 
+**Current native stop successor:** [report](upgrades/q121-16/NAUTILUS_LATCHED_STOPS_REPORT.md)
+qualifies opt-in owned stop activation with actual native cancel ACK and
+MARKET IOC continuation. Eight complete new returns/one retained failed pin
+prefix,756pure per source/target and55originals cold per target. Default V2
+guards stay unchanged; standalone/async/general margin remain OPEN.
+
+```python
+from quantbt import NautilusCandleExecutionV2, NautilusVertexLiquidityV1
+from quantbt.core.event_chronology_contract import ChronologicalOHLCV1
+
+profile = NautilusCandleExecutionV2(
+    ChronologicalOHLCV1(tuple(opening_ns), 'OHLC'),
+    price_ceiling=1300.,
+    liquidity=NautilusVertexLiquidityV1(sizes=tuple(vertex_bid_ask_sizes)),
+    stop_market_activation='persistent_native_market_v1',
+)
+# Pass to existing orders(backend='nautilus', execution_contract=profile).
+# Use generated OwnedProtectionV2 stop-loss; standalone STOP_MARKET refuses.
+```
+
+Once triggered, an owned stop obligation persists through price recovery and
+empty snapshots. Native IOC children consume only current declared side depth;
+no repeated retry at the same vertex. TP/entries retire on activation. At the
+horizon residual inventory and intent stay open; partial TP is not a closed
+trade. Root/child IDs and original cancel ACK appear in
+`owned_cycle_lifecycle_v1.stop_market_intents`. The declared price envelope
+must finance the entire scenario; this is not native dynamic margin support.
+
 **Current package/accounting successor:** [report](upgrades/q121-16/FUNDED_REVISION_REPORT.md)
 joins705coree58d4e99/sdist6871231b/native04,729pure and46distinct original
 packets cold per target. Actual native same-clock funding-before-correction

@@ -57354,6 +57354,31 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native persistent-stop continuation /2026-11-26Asia/Saigon.**
+[Admission](../docs/upgrades/q121-16/NAUTILUS_LATCHED_STOPS_ADMISSION.md) follows
+87b59e7. [Report](../docs/upgrades/q121-16/NAUTILUS_LATCHED_STOPS_REPORT.md) /
+[result](../docs/upgrades/q121-16/nautilus_latched_stops_result.json): explicit
+native cancel ACK/market IOC continuation, generated owned GTC stops only.
+705core1d29195f/sdistf8bec5ab/native04;756pure source/per target,55distinct
+originals cold per target. Nine actual attempts/eight complete returns/one
+failed pin prefix;59accepted fills plus5retained prefix fills. Horizon stays
+open, TP retires; all FAILs/cold repairs/costs retained, zero successful account
+replays. Two-symbol installed controls verify wallet/fees/owner isolation.
+Named two-read custody and exact scratch/superseded08consumer retirement are
+required. Wider margin/async/FX/hedge/outcome/durable restore remain required.
+NoCI/release/default promotion. Trigger modification was the failed historical
+candidate below, not the accepted mechanism.
+
+**Native stop recovery admission /2026-11-26Asia/Saigon.**
+The original pin candidate reaches5actual fills then native rejects a
+marketable trigger modification; prefix/FAIL/source retained, no PASS. Register
+distinct `persistent_native_market_v1`: original stop cancel ACK, entry/TP
+retirement, actual native IOC children only at fresh available snapshots,
+owned residual/lineage/horizon intent explicit. Generated owned GTC stops
+only; standalone/async remain required. Six new-policy inputs, same five
+literal money oracles plus one pending-horizon control; total cap7owner
+attempts including original failure. Freeze pure/request/source before finance.
+
 **General completion continuation /2026-11-26Asia/Saigon.**
 Owner requires outcome/restore/native margin/partial/async/FX/hedge completion,
 prioritizing correct causal matching at every endpoint. First dependency is

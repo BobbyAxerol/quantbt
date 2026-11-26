@@ -1,5 +1,15 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**26NovemberAsia/Saigon: current native owned-stop successor.**
+[Report](NAUTILUS_LATCHED_STOPS_REPORT.md) / [result](nautilus_latched_stops_result.json):
+705core1d29195f/sdistf8bec5ab/native04,756pure source/per target and55distinct
+originals cold per target. Explicit persistent owned stops use native cancel
+ACK/market IOC children, current residual/depth/lineage. Eight complete actual
+returns/one failed pin prefix; horizon remains open. All FAILs retained, zero
+successful financial replay. Require named terminal host custody/cleanup.
+Default/legacy guards stay unchanged; wider outcome/restore/native margin/
+async/FX/hedge and whole16.7/16.8remain OPEN. NoCI/release/default promotion.
+
 **26NovemberAsia/Saigon: committed correction/observed funding successor.**
 [Report](FUNDED_REVISION_REPORT.md) / [result](funded_revision_result.json):
 705coree58d4e99/sdist6871231b/native04;729pure source/per target,46distinct

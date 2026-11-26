@@ -1,5 +1,15 @@
 # Current OHLCV execution and reporting matrix
 
+**Current native owned-stop successor:** [report](NAUTILUS_LATCHED_STOPS_REPORT.md)
+joins705core1d29195f/sdistf8bec5ab/native04,756pure/55originals cold per
+target. Opt-in `persistent_native_market_v1` latches owned GTC stops, obtains
+native cancel ACK, retires TP/entry and executes actual IOC children only at
+fresh side capacity. Price recovery and empty crossings are qualified by
+eight complete actual returns; unfilled horizon stays open. One original
+failed pin prefix and all harness FAILs remain. Default V2 guards unchanged;
+standalone/native async/general margin/FX/hedge and wider outcomes/restore OPEN.
+Named terminal custody is required before adopting this scoped checkpoint.
+
 **Current package/financial outcome composition:** [report](FUNDED_REVISION_REPORT.md)
 qualifies native static revised episodes plus observed paid funding, on
 705coree58d4e99/sdist6871231b/native04.729pure/46distinct originals cold per

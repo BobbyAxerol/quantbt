@@ -1,5 +1,13 @@
 # Closed outcomes and recorded accounting
 
+**Current owned native stop successor:** [report](upgrades/q121-16/NAUTILUS_LATCHED_STOPS_REPORT.md)
+joins705core1d29195f/sdistf8bec5ab/native04,756pure/55originals cold per
+target. Native stop recovery, missing crossing capacity and TP retirement use
+actual native market-child fills. The five-fill horizon retains .1inventory,
+pending intent and zero closed trades/null winrate. Existing funded corrections
+and action/margin accounting are retained on explicit dependency joins.
+General imported/product/FX/shared-owner outcomes and restore remain OPEN.
+
 **Current correction/funding composition:** [report](upgrades/q121-16/FUNDED_REVISION_REPORT.md)
 qualifies current committed static linear episodes with original observed
 funding rights. `closed_outcomes()` now combines both from complete native

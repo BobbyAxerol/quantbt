@@ -136,7 +136,13 @@ def assumptions_from_result(result):
     if contract_id in ('nautilus_candle_vertices_v1','nautilus_candle_liquidity_v2'):
         native=metadata.get('nautilus_candle_execution_v2' if contract_id=='nautilus_candle_liquidity_v2' else 'nautilus_candle_execution_v1',{})
         path=native.get('profile',{}).get('path')
-    return sequence_assumptions(contract_id, path=path)
+    result=sequence_assumptions(contract_id, path=path)
+    if (result is not None and contract_id=='nautilus_candle_liquidity_v2'
+            and native.get('profile',{}).get('stop_market_activation')=='persistent_native_market_v1'):
+        result.update(stop_market_activation='persistent_native_market_v1',
+            stop_activation_owner='QuantBT_observed_quote_latch_cancel_ACK_and_native_IOC_children',
+            stop_fill_authority='NATIVE_L2_CAPACITY_FEES_AND_CASH_NO_ADAPTER_FILLS')
+    return result
 
 
 def warn_legacy_sequence(contract_id):

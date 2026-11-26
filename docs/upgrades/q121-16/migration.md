@@ -1,5 +1,15 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**Current native owned-stop opt-in:** [report](NAUTILUS_LATCHED_STOPS_REPORT.md)
+joins705core1d29195f/sdistf8bec5ab/native04,756pure/55originals cold per
+target. Select `NautilusCandleExecutionV2(...,
+stop_market_activation='persistent_native_market_v1')` for generated owned
+GTC stop-loss continuation with actual native cancel ACK and market IOC
+children. Default `guard_unsupported_residual_v1` and historical prefixes stay
+unchanged. Failed `persistent_native_trigger_v1` is unsupported. Pending
+horizon remains open; standalone/general async/native margin/FX/hedge/restore
+and whole16.7/16.8remain OPEN. No default migration; require named terminal.
+
 **Current corrected/funded report migration:** [report](FUNDED_REVISION_REPORT.md)
 joins705coree58d4e99/sdist6871231b/native04. On complete static linear native
 audits, `closed_outcomes()` composes current revised episodes with observed

@@ -27,6 +27,7 @@ class NautilusVertexLiquidityV1:
 @dataclass(frozen=True, kw_only=True)
 class NautilusCandleExecutionV2(NautilusCandleExecutionV1):
     liquidity: NautilusVertexLiquidityV1
+    stop_market_activation: str = 'guard_unsupported_residual_v1'
 
     def __post_init__(self):
         NautilusCandleExecutionV1.__post_init__(self)
@@ -35,6 +36,11 @@ class NautilusCandleExecutionV2(NautilusCandleExecutionV1):
         self.liquidity.__post_init__()
         if self.quote_size != 1000.:
             raise ValueError('V2 uses vertex liquidity; the V1 quote_size option must keep its unused default')
+        if type(self.stop_market_activation) is not str or self.stop_market_activation not in ('guard_unsupported_residual_v1','persistent_native_market_v1'):
+            raise ValueError('unsupported native stop activation policy')
+        if self.stop_market_activation=='persistent_native_market_v1' and (
+                self.price_ceiling is None or self.settlement_pulses<4):
+            raise ValueError('persistent native stops require a declared price ceiling and at least4 settlement pulses')
 
     def to_metadata(self):
         result = NautilusCandleExecutionV1.to_metadata(self)
@@ -47,6 +53,14 @@ class NautilusCandleExecutionV2(NautilusCandleExecutionV1):
             opening_quote_offset_ns='2+pulse_index*symbol_count+symbol_rank',
             opening_book_offset_ns='1+symbol_rank',
             opening_book_before_quote=True, native_message_queue=False)
+        if self.stop_market_activation=='persistent_native_market_v1':
+            result.update(stop_market_activation=self.stop_market_activation,
+                stop_activation_authority='first_observed_active_native_quote_crossing_irreversible',
+                native_market_continuation='original_stop_cancel_ack_then_market_IOC_at_fresh_available_vertex',
+                original_trigger='retained_in_command_and_activation_receipt',
+                activation_authority='original_trigger_quote_and_actual_native_cancel_ack',
+                supported_stop_scope='actual_owned_GTC_stop_loss_only')
+            result['stop_activation_oco']='retire_pending_entries_and_take_profit_on_stop_activation'
         return result
 
 

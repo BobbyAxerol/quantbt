@@ -1,5 +1,13 @@
 # General outcome and execution completion
 
+**Current native stop continuation:** [report](NAUTILUS_LATCHED_STOPS_REPORT.md)
+qualifies generated owned GTC stop activation with original native cancel ACK
+and MARKET IOC children at fresh observed capacity. Eight complete returns,
+one retained failed pin prefix,756pure and55originals cold per installed target.
+705core1d29195f/sdistf8bec5ab/native04; default guards preserved. Require named
+two-read host custody. General standalone/async/margin/FX/hedge, imported/
+product/shared-owner outcomes and durable restore remain required, not PASS.
+
 **Current composition successor:** [report](FUNDED_REVISION_REPORT.md) qualifies
 static native committed corrections combined with original paid-funding rights,
 including changed quantity/reversal.729pure source/per installed target and

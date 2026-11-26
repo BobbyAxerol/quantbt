@@ -9,7 +9,7 @@ from ...core.nautilus_candle import plan_vertex_quotes
 from ...core.nautilus_liquidity import NautilusCandleExecutionV2,plan_liquid_vertices,validate_partial_command
 from ...core.nautilus_liquidity_facts import NautilusLiquidityObserverV1
 from ...core.orders import OrderCommand,OrderIntent,OrderAction,order_intents_to_lifecycle_commands
-from ...core.schema import OrderType,TimeInForce
+from ...core.schema import OrderSide,OrderType,TimeInForce
 from ...core.strategy_inventory import StrategyInventoryBook
 from ...core.results import BacktestResultV2
 from ...core.bar_outcome_journal import BarOutcomeJournalV1
@@ -24,7 +24,15 @@ def prepare_commands(orders,index,symbols,instruments,profile):
     rows=tuple(orders)
     if all(isinstance(c,OrderIntent) for c in rows):rows=order_intents_to_lifecycle_commands(rows)
     if any(type(c) is not OrderCommand for c in rows):raise TypeError('native vertex profile requires canonical lifecycle commands')
+    if any(c.side is not None and type(c.side) is not OrderSide for c in rows):
+        raise TypeError('native vertex commands require canonical OrderSide enum values')
     if len(rows)>1024:raise ValueError('native vertex command forecast exceeds1024')
+    if getattr(profile,'stop_market_activation',None)=='persistent_native_market_v1':
+        if any(c.order_type is OrderType.STOP_MARKET for c in rows):
+            raise NotImplementedError('persistent native market continuation currently requires generated owned GTC stop-loss orders')
+        identifiers={c.order_id for c in rows if c.action in (OrderAction.PLACE,OrderAction.REPLACE) and c.order_id}
+        if any(c.parent_order_id is not None and c.parent_order_id not in identifiers for c in rows):
+            raise NotImplementedError('persistent owned stops cannot be external conditional parents')
     by_bar=defaultdict(list);seen=set();quantized=[];gross={s:0. for s in symbols}
     for i,c in enumerate(rows):
         if c.portfolio_target is not None or c.actual_fill_group is not None:
@@ -82,6 +90,10 @@ def run_owned_candle(config,data,orders,symbols,params):
     if partial:index,raw_plan,raw_books=plan_liquid_vertices(data,symbols,profile)
     else:index,raw_plan=plan_vertex_quotes(data,symbols,profile);raw_books=()
     instruments={s:make_binance_perpetual(s,nt) for s in symbols}
+    persistent=partial and getattr(profile,'stop_market_activation','guard_unsupported_residual_v1')=='persistent_native_market_v1'
+    if persistent and any(number(i.make_price(Decimal(str(profile.price_ceiling))))!=profile.price_ceiling
+            or number(i.price_increment)<=0. for i in instruments.values()):
+        raise ValueError('persistent native stop envelope must lie on every instrument price lattice')
     ids={s:str(i.id) for s,i in instruments.items()};native_symbols=[ids[s] for s in symbols]
     for instrument in instruments.values():
         if instrument.is_inverse or str(instrument.settlement_currency)!='USDT' or number(instrument.multiplier)!=1.:
@@ -144,7 +156,8 @@ def run_owned_candle(config,data,orders,symbols,params):
                 self.money_observer=NativeMoneyObserverV1(native_symbols,
                     [number(instruments[s].size_increment) for s in symbols],currency_precision)
                 self.last_native_wallet=None
-                self.controller=NautilusOwnedCycles(self,nt,instruments,ids,inventory)
+                self.controller=NautilusOwnedCycles(self,nt,instruments,ids,inventory,
+                    stop_price_ceiling=profile.price_ceiling if persistent else None)
                 self.seen_frontiers=set();self.seen_books=set()
             def on_start(self):
                 self.last_native_wallet=self.portfolio.account(nt.BINANCE_VENUE).balance_total(nt.USDT).as_decimal()
@@ -172,6 +185,9 @@ def run_owned_candle(config,data,orders,symbols,params):
                 if phase=='OPEN':
                     for command in by_bar.get(bar,()):
                         if command.symbol==s or command.symbol is None and s==symbols[0]:self.controller.apply(command)
+                if persistent:
+                    self.controller.latch_stops(s,price)
+                    self.controller.continue_stops(s,(bar,phase.split('_')[0]),liquidity)
                 if key in final_frontiers:self.controller.assert_vertex_settled(s,price,liquidity)
                 if phase=='CLOSE':
                     closed_symbols[bar].add(s)
@@ -264,6 +280,14 @@ def run_owned_candle(config,data,orders,symbols,params):
                 end_policy='native_cancel_ack_orders_keep_open_inventory'),
             order_commands=commands if details else (),**(params or {}))
         if partial:metadata['nautilus_candle_execution_v2']=metadata.pop('nautilus_candle_execution_v1')
+        if persistent:
+            metadata['owned_cycle_lifecycle_v1']['stop_market_intents']=tuple(dict(
+                original_order_id=s.command.order_id,original_trigger=s.command.trigger_price,
+                strategy_id=s.command.strategy_id,symbol=s.command.symbol,pending=s.stop_market_pending,
+                cancel_ack=s.stop_latch_acknowledged,
+                child_order_ids=tuple(row[0] for row in s.market_children),
+                native_child_order_ids=tuple(row[1] for row in s.market_children))
+                for s in controller.states if s.stop_latched)
         if details:
             metadata.update(account_report=engine.trader.generate_account_report(nt.BINANCE_VENUE),
                 orders_report=engine.trader.generate_orders_report(),positions_report=engine.trader.generate_positions_report(),

@@ -1,5 +1,12 @@
 # General portfolio execution upgrade
 
+**Current native stop package successor:** [report](upgrades/q121-16/NAUTILUS_LATCHED_STOPS_REPORT.md)
+joins705core1d29195f/sdistf8bec5ab/native04,756pure/55originals cold per
+target. Two actual BTC/ETH shared-wallet controls verify stop activation,
+native market-child fills/fees and independent symbol cancellation. This is
+static owned orders; ordinary portfolio allocation remains close-target and
+does not gain a conditional matcher by selecting this profile.
+
 **Current package/outcome successor:** [report](upgrades/q121-16/FUNDED_REVISION_REPORT.md)
 joins705coree58d4e99/sdist6871231b/native04. Two new native correction/funding
 phase controls and complete cold accounting qualify the named reporting
