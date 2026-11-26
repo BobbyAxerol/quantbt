@@ -1,0 +1,182 @@
+{
+  "cases": [
+    {
+      "case": "actual-two-currency-conversion",
+      "expected": {
+        "available": [
+          100100,
+          0
+        ],
+        "closed": 1,
+        "id": "actual-two-currency-conversion",
+        "net_counts": [
+          100
+        ],
+        "plan_hash": "5480e9aca428ffddb69c3ddf1ea852797a61952eace1d052dd353102d65593ba",
+        "plan_identity": "446402641dfc99e805de6643b6d1349c20f7540a308ac2e8bfdd63e33f968724",
+        "request_hash": "d836c1c6e6c2d403aa70602b645852c58f10afaa653de9b5c98113763e3bf2cd",
+        "request_identity": "656b79eac35aecf43c2d8c3ed318229eeb80b780fa100707c8b478b13cbe5e30",
+        "wins": 1
+      },
+      "public_action_sha256": "0f31cb70763b1be3ec00eb411445e48b6a29103f29dd2d76b816474d21f8abe7",
+      "raw_audit_sha256": "19b02489d5ceba567666e3044767be1d9a7632e9023b5fd26eab5a2f4f68d092",
+      "raw_native_sha256": "ddbd41d9535187264f70cb1b71c2ce37ce55e550f220bc0796ad9b13565512af"
+    },
+    {
+      "case": "claim-pending",
+      "expected": {
+        "available": [
+          100000
+        ],
+        "closed": 0,
+        "id": "claim-pending",
+        "net_counts": [
+          50
+        ],
+        "plan_hash": "5480e9aca428ffddb69c3ddf1ea852797a61952eace1d052dd353102d65593ba",
+        "plan_identity": "446402641dfc99e805de6643b6d1349c20f7540a308ac2e8bfdd63e33f968724",
+        "request_hash": "31986006a5b4d3ad444da3bc902868236dcfa735063982152373bc63fa0fd88a",
+        "request_identity": "b27af10e034dc59bc0ee7407aad04edded02673c4cb30ddc26a586094d4fcca6",
+        "wins": 0
+      },
+      "public_action_sha256": "7f19ca2c2ed0c9ba8de0e4bb20f0f8260647a25446a41f772a296febc5506cde",
+      "raw_audit_sha256": "dcd9fb95cde4020037f9c188d5e409ab3b6b12e2bf640e7ecb59867a94f16f26",
+      "raw_native_sha256": "e8e458055e4a9b0010c1ef03cc50f6d75f27b891da5bd4c8c4a3cc1619118577"
+    },
+    {
+      "case": "claim-settled",
+      "expected": {
+        "available": [
+          100050
+        ],
+        "closed": 1,
+        "id": "claim-settled",
+        "net_counts": [
+          50
+        ],
+        "plan_hash": "5480e9aca428ffddb69c3ddf1ea852797a61952eace1d052dd353102d65593ba",
+        "plan_identity": "446402641dfc99e805de6643b6d1349c20f7540a308ac2e8bfdd63e33f968724",
+        "request_hash": "864fc2473af1f2211852debdd3ce61b7d1d309d53b48e6e153e09c83881c3a3e",
+        "request_identity": "6fba939cab01af0c492d988cbae6bcac8276d829cce16d40594418f06ca4bb83",
+        "wins": 1
+      },
+      "public_action_sha256": "90235056c8e0a29cc481df484dd5ba10e4c5e2883a1e50d44a0f8c9692e133ef",
+      "raw_audit_sha256": "9731006406c6230dec0450edf2d8696123d1083cf4e1ef2b6c4aca24fae9798f",
+      "raw_native_sha256": "7266c27d14b552274753be2976f4115cea486c4854834066497b34970dcc0a9b"
+    },
+    {
+      "case": "cross-action-capital-and-fee",
+      "expected": {
+        "available": [
+          98990,
+          51000
+        ],
+        "closed": 2,
+        "id": "cross-action-capital-and-fee",
+        "net_counts": [
+          -10,
+          0
+        ],
+        "plan_hash": "a4f70ff8c56ed59752f4dffb01b515bb19e9b32d44adfddeca74218f1a4f63e8",
+        "plan_identity": "7f18cc51af616443a4224a8ab9a618fe5633894e6d62f41203ef470a637414bb",
+        "request_hash": "32eed8337f4d7e319c202863af87004dff23adf2ec1c5f57e3eb3d4eab792ca9",
+        "request_identity": "e03b336483156cd223c8cc3cf59ec354b79d0888469124f3d03875ddca2b0075",
+        "wins": 0
+      },
+      "public_action_sha256": "d2af581aa24ac32a3be1dbc447da55eccbe8df784a35ee7e102a7283dd4ceb90",
+      "raw_audit_sha256": "26d7b611e47e576f8882d3ed0955201b151940f854303aeecf90daff56d1afce",
+      "raw_native_sha256": "c8e0ad8dfb0b0b1302c5ca4f5ed332c4f716184114efbcce0cb8db40020f15dc"
+    },
+    {
+      "case": "debt-pending",
+      "expected": {
+        "available": [
+          100100
+        ],
+        "closed": 0,
+        "id": "debt-pending",
+        "net_counts": [
+          -3
+        ],
+        "plan_hash": "5480e9aca428ffddb69c3ddf1ea852797a61952eace1d052dd353102d65593ba",
+        "plan_identity": "446402641dfc99e805de6643b6d1349c20f7540a308ac2e8bfdd63e33f968724",
+        "request_hash": "e8b6bd8cbf15ae96bb62f20735c9ed8db639e49daa425b17053ccd7d4debc3f9",
+        "request_identity": "2ea7d9133ca22aa52c45c396ed0df37d8eb61b1c0424e522aee5cb85b095200a",
+        "wins": 0
+      },
+      "public_action_sha256": "ff2857be00a0cbc999a92885d879483f56dcb38f83ed68496b42fd8962c43fce",
+      "raw_audit_sha256": "1abb62cbcb751b5420c98fceb8d005adf62df97baf78ab71fde620536ccd284c",
+      "raw_native_sha256": "6d0425ad7227fb4e17efbf5e113fe10d45e22db943d9e53ec66a773a4fea30de"
+    },
+    {
+      "case": "debt-settled",
+      "expected": {
+        "available": [
+          99997
+        ],
+        "closed": 1,
+        "id": "debt-settled",
+        "net_counts": [
+          -3
+        ],
+        "plan_hash": "5480e9aca428ffddb69c3ddf1ea852797a61952eace1d052dd353102d65593ba",
+        "plan_identity": "446402641dfc99e805de6643b6d1349c20f7540a308ac2e8bfdd63e33f968724",
+        "request_hash": "e729c1fe2cad9e6e1c43dfdd5880f44bb41d7c65a3a5867d38ad8bc943dfc3eb",
+        "request_identity": "4a0085404d06d0c0c1a435619d88fa948d4901a0fdd852cd18e2fb936ab434b7",
+        "wins": 0
+      },
+      "public_action_sha256": "efc4393b0a9beb78313670ac07cc693f5c9fd5b33eee0b568189dabc7222773a",
+      "raw_audit_sha256": "72a53392086e22722f5a7e07f655b14d9933d220a7515aaad129164590efaf38",
+      "raw_native_sha256": "83f82f50ba4d14f0d9037113ed3b93f3cf9dabbc4ca6931d2e3e7e2d37136812"
+    },
+    {
+      "case": "opposite-independent-owners",
+      "expected": {
+        "available": [
+          101992,
+          47992
+        ],
+        "closed": 2,
+        "id": "opposite-independent-owners",
+        "net_counts": [
+          1992,
+          -2008
+        ],
+        "plan_hash": "a4f70ff8c56ed59752f4dffb01b515bb19e9b32d44adfddeca74218f1a4f63e8",
+        "plan_identity": "7f18cc51af616443a4224a8ab9a618fe5633894e6d62f41203ef470a637414bb",
+        "request_hash": "d66e5951cb1985ce5b1f622aae3a7a5185ae3cb5c7252f4b721166982230dea5",
+        "request_identity": "ff2abef6716275910341f848ebfca8234b93f8c8960375fcde63dfad87fc7a74",
+        "wins": 1
+      },
+      "public_action_sha256": "66551abc7903a11df7f51a1be9580d58979137dab14062886cd5f94992d08329",
+      "raw_audit_sha256": "2b9d78e6ad4b9574f2efc6a7e1b484d4d2d3185f15d081831e79a0fbcac68657",
+      "raw_native_sha256": "abcf81a348a3ddfb9196948db9e68440e5ce9eda28f65e8451d08b8b523c0898"
+    }
+  ],
+  "ci_release_calls": 0,
+  "cold_originals": 7,
+  "complete_positive_returns": 7,
+  "core_producers": 0,
+  "financial_account_replays": 0,
+  "installed_qualification": false,
+  "native_producers": 0,
+  "public_invocations": 8,
+  "remaining": [
+    "carry correction capability and actual producer",
+    "general imported-owner history",
+    "funded/product revised episode attribution",
+    "shared-account multiple actions and package lifecycle",
+    "FX-valued completion",
+    "durable economic restore",
+    "Nautilus partial/async/general margin",
+    "independent hedge/margin bar accounts",
+    "ordinary allocation conditional adapter"
+  ],
+  "retained_constructor_refusals": 1,
+  "schema": "quantbt.general-action-source-result.v1",
+  "source_members": 694,
+  "source_pure_distinct": 68,
+  "status": "SOURCE_VERIFIED_INSTALLED_AND_BROADER_PROGRAM_OPEN",
+  "terminal_required": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/general-outcome-execution-01/closure/final-validation.json",
+  "whole_requested_program_complete": false
+}

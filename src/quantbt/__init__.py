@@ -52,6 +52,8 @@ _LAZY_EXPORTS = {
     "ConditionalProtectionWarning": (".core.ohlcv_sequence_notice", "ConditionalProtectionWarning"),
     "UnorderedOHLCVWarning": (".core.ohlcv_sequence_notice", "UnorderedOHLCVWarning"),
     "FinancialActionPlanV1": (".core.financial_action", "FinancialActionPlanV1"),
+    "FinancialActionPlanV2": (".core.financial_action_plan", "FinancialActionPlanV2"),
+    "FinancialActionScopeV1": (".core.financial_action_plan", "FinancialActionScopeV1"),
     "ChronologicalOHLCV1": (".core.event_chronology_contract", "ChronologicalOHLCV1"),
     "CloseIngressOHLCV1": (".core.close_ingress", "CloseIngressOHLCV1"),
     "migrate_legacy_order_commands": (".core.close_ingress", "migrate_legacy_order_commands"),

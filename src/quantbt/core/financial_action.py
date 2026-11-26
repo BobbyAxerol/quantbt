@@ -12,6 +12,7 @@ from .financial_execution_binding import FinancialExecutedBindingV1, prepare_fin
 from .financial_outcome_pages import collect_financial_audit_pages, _decode, _encode
 from .financial_outcome_source import validate_financial_units
 from .outcome_source import OutcomeInvalid, OutcomeUnavailable
+from .financial_action_plan import FinancialActionPlanV2
 
 
 def require(value,message):
@@ -38,11 +39,11 @@ class FinancialActionPlanV1:
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class FinancialActionBindingV1:
-    plan: FinancialActionPlanV1
+    plan: FinancialActionPlanV1 | FinancialActionPlanV2
     executed: FinancialExecutedBindingV1
 
     def validate(self):
-        require(type(self.plan) is FinancialActionPlanV1 and type(self.executed) is FinancialExecutedBindingV1,
+        require(type(self.plan) in (FinancialActionPlanV1, FinancialActionPlanV2) and type(self.executed) is FinancialExecutedBindingV1,
                 'typed action plan and actual executed binding required')
         self.plan.identity
         self.executed.validate()
@@ -50,8 +51,10 @@ class FinancialActionBindingV1:
 
 def prepare_financial_action(plan,request):
     if plan is None: return None
-    require(type(plan) is FinancialActionPlanV1,'exact FinancialActionPlanV1 required')
+    require(type(plan) in (FinancialActionPlanV1, FinancialActionPlanV2),'exact FinancialActionPlanV1 or V2 required')
     plan.identity
+    if type(plan) is FinancialActionPlanV2:
+        plan.validate_request(request)
     before=prepare_financial_binding(request)
     if before is None: raise ValueError('financial action plan requires explicit audited native request')
     return plan,before
@@ -159,6 +162,9 @@ def financial_action_metrics(result):
     pages=collect_financial_audit_pages(header,reader,maximum_pages=2048,maximum_rows=100000,maximum_bytes=16*1024**2)
     again=collect_financial_audit_pages(header,reader,maximum_pages=2048,maximum_rows=100000,maximum_bytes=16*1024**2)
     require(pages.identity==again.identity,'action retained facts changed between bounded reads')
+    if type(binding.plan) is FinancialActionPlanV2:
+        from .financial_action_partition import partitioned_action_metrics
+        return partitioned_action_metrics(result, binding, pages)
     account,currency,quantum,opening,net,fee,capital=_cash(pages)
     validate_financial_units(metadata,pages,currency)
     pending=_pending(pages)

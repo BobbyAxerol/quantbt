@@ -124,5 +124,45 @@ Unpriceable financial results keep unavailable outcomes, even if cash postings
 are retained. These contracts are modeled/recorded accounting, not a guarantee
 of venue calibration or arbitrary caller-strategy causality.
 
+## Partitioned physical-account actions (source candidate)
+
+`FinancialActionPlanV2` declares multiple actions before execution. Each
+`FinancialActionScopeV1` owns a disjoint set of physical native account IDs;
+the scopes must partition every account in the original request. Strategy and
+package labels are provenance, not inferred package lifecycle authority.
+
+```python
+from quantbt import FinancialActionPlanV2, FinancialActionScopeV1
+
+plan = FinancialActionPlanV2(
+    reporting_currency=0,
+    actions=(
+        FinancialActionScopeV1(action_id="alpha", accounts=(7,), strategy_id="alpha"),
+        FinancialActionScopeV1(action_id="hedge", accounts=(8,), strategy_id="hedge"),
+    ),
+)
+result = endpoint.simulate(financial_request=audited_request, outcome_plan=plan)
+actions = result.closed_outcomes()["closed_action"]
+```
+
+The report checks all seven cash buckets per account/currency and every native
+position posting. It excludes external and cross-action capital from profit;
+fees, funding, interest and settlement enter through actual cash facts once.
+Different actions may hold opposing positions in distinct physical accounts.
+This does not add independent hedge/margin accounts to the bar NETTING engine.
+
+The initial currency contract requires actual conversion into the reporting
+currency. Foreign cash, unpaid claims, debt, reservations, pending orders and
+unassigned future events keep actions open. Foreign opening capital requires
+complete prior valuation authority; foreign cross-action capital cannot be
+classified as profit without its conversion basis. Native fee vectors retain
+their currencies; a missing FX allocation is not fabricated.
+
+This is a source candidate:68distinct pure nodes and seven actual positive
+public native returns plus one retained carry-constructor refusal. Current
+core distributions/installed qualification, corrected-funded composition,
+shared-account action attribution and durable restore remain pending. See the
+[completion program](upgrades/q121-16/GENERAL_OUTCOME_EXECUTION_COMPLETION.md).
+
 See the [current matrix](upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md) and
 [qualification report](upgrades/q121-16/OUTCOME_ACCOUNTING_COMPLETION_REPORT.md).

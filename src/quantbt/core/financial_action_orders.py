@@ -5,7 +5,7 @@ from .financial_outcome_pages import _encode
 from .outcome_source import OutcomeInvalid,OutcomeUnavailable
 
 
-def order_obligations(result,account):
+def order_obligations(result,account,*,all_accounts=None):
     if result.metadata.get('order_schema') is None: return [],None
     orders=getattr(result.native,'order_execution',None)
     if orders is None or orders.schema_version!=1:
@@ -25,19 +25,23 @@ def order_obligations(result,account):
     if any(len(facts[name])!=orders.order_count for name in facts if name!='reserve_counts'):
         raise OutcomeInvalid('complete final native order population required')
     enums={name:dict(values) for name,values in orders.enum_schema}
+    selected = (account,) if type(account) is int else account
+    known = set(selected if all_accounts is None else all_accounts)
     pending=[]
     for i in range(orders.order_count):
         rows={name:dict(zip(schema[name][2],facts[name][i],strict=True)) for name in facts if name!='reserve_counts'}
         q,c=rows['order_quantities'],rows['order_codes']
         if not rows['order_ids_valid']['order_id'] or any(value<0 for value in q.values()):
             raise OutcomeInvalid('exact native order identity/nonnegative quantities required')
-        if rows['order_keys']['account']!=account or not all(rows['order_quantities_valid'].values()):
+        if rows['order_keys']['account'] not in known or not all(rows['order_quantities_valid'].values()):
             raise OutcomeInvalid('order owner or exact quantity authority missing')
         if not rows['order_codes_valid']['lifecycle'] or not rows['order_codes_valid']['pending_action']:
             raise OutcomeInvalid('order lifecycle/pending authority missing')
         lifecycle=enums['lifecycle'].get(c['lifecycle'])
         action=enums['pending_action'].get(c['pending_action'])
         if lifecycle is None or action is None: raise OutcomeInvalid('unknown native lifecycle enum')
+        if rows['order_keys']['account'] not in selected:
+            continue
         if q['working'] or q['pending_submission'] or lifecycle!='Terminal' or action!='None':
             pending.append('order:'+str(rows['order_ids']['order_id']))
     if any(v[0] for v in facts['reserve_counts']): pending.append('orders:reserved-resources')

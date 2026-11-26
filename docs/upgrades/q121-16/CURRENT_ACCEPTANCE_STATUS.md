@@ -1,5 +1,15 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**26November: general-action source continuation, unbuilt.**
+[Program](GENERAL_OUTCOME_EXECUTION_COMPLETION.md) implements explicit V2
+physical-account action partitions and native cash/position conservation,
+capital exclusion, actual multi-currency conversion and obligation completion.
+68distinct pure nodes; seven complete positive public native returns, one
+retained pre-owner carry-clock refusal, zero successful account replay.
+Exact native04is reused; new core artifacts/installed proof and all broader
+requested outcome/execution capabilities remain OPEN. The previous installed
+pair below retains its earlier six-contract source scope. No CI/release.
+
 **26November: six execution groups, current installed successor.**
 [Report](SIX_EXECUTION_FINAL_REPORT.md) / [result](six_execution_final_result.json)
 join current core91ab77ad/sdist8364b25e/native9e29b7ef/ELF24494e1c,

@@ -1,4 +1,19 @@
 {
+  "general_outcome_execution_source_continuation": {
+    "status": "SOURCE_CANDIDATE_UNBUILT_BROADER_PROGRAM_OPEN",
+    "program": "docs/upgrades/q121-16/GENERAL_OUTCOME_EXECUTION_COMPLETION.md",
+    "source_result": "docs/upgrades/q121-16/general_action_source_result.json",
+    "source_pure_distinct": 68,
+    "public_invocations": 8,
+    "complete_positive_returns": 7,
+    "retained_constructor_refusals": 1,
+    "cold_originals_current_source": 7,
+    "financial_account_replays": 0,
+    "native_scope": "EXACT_PREVIOUS_NATIVE04_SOURCE_CONTROLS_ONLY",
+    "current_core_artifacts_qualified": false,
+    "whole_requested_program_complete": false,
+    "ci_release": false
+  },
   "six_workstream_final_completion": {
     "ci_release": false,
     "controls": {

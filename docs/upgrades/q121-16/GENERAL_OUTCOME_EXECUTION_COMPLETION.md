@@ -1,0 +1,115 @@
+# General outcome and execution completion
+
+26 November 2026 UTC. Owner requests completion of the two residual families
+after `95bae8c7`. This is implementation authority under the existing
+completion contract; it does not waive any missing evidence. No CI, release,
+push, default promotion, private strategy replay or unrelated research.
+
+[Source result](general_action_source_result.json) records the exact current
+scope. It requires this lane's `closure/final-validation.json`; source tests
+alone are not installed qualification or whole-program completion.
+
+## Required end state
+
+1. Imported-owner continuity: full balances, units, position basis, carry,
+   order/product state, corrections and their original cost lineage.
+2. Corrected funding/product compositions: native committed financial facts,
+   explicit observed versus revised vintage and once-only cost attribution.
+3. Multiple strategy/package actions: before-execution membership, actual
+   obligations and completion, multi-currency conversion and durable restore.
+4. Execution extensions: explicit causal legacy migration, actual optional
+   native partial/async/margin support, independently hedged/margined ownership
+   and ordinary portfolio allocation through the conditional execution owner.
+5. Independent money/fill/obligation controls, source/native/current installed
+   composition, docs/migration and exact resource cleanup for changed paths.
+
+Every item remains OPEN until its own implementation and actual public and
+installed evidence exist. A replacement contract does not retrospectively
+certify frozen V2/V3. Unknown tick order cannot be recovered from OHLC.
+Separate accounts, a shared NETTING owner and isolated hedging are different
+financial contracts and must be reported accordingly.
+
+## First source lane: general-outcome-execution-01
+
+Implement a versioned multi-action plan on the existing native financial
+request/owner. Immutable action scopes partition physical account IDs and may
+declare strategy/package labels. Reconcile all seven native cash buckets per
+account/currency, external capital and correction-adjusted fees. Native
+positions, claims, reservations, carry frontier and final order states govern
+completion. Cross-action transfers must remain capital rather than profit.
+
+First conversion contract is actual conversion to the reporting currency:
+foreign cash/principal/claims cannot be marked closed using an invented FX
+rate. Nonzero foreign cash stays pending. Opening foreign capital and general
+FX-valued termination need their separate versioned valuation contract.
+Account partition is not yet shared-account per-strategy action attribution.
+Package execution completion must use actual package state, not this label.
+
+Initial source tests use authored immutable audit doubles only, with no
+financial accounts/native imports hidden inside pytest. Test roster covers
+partition validation, per-account/currency cash continuity, capital transfers,
+debt/interest, receivable settlement, pending foreign cash, product claims,
+correction fees, missing/extra owner facts and mutation rejection. Freeze exact
+node IDs and commands after authoring and before execution. Real native public
+requests, producers and installed consumers are NOT_ADMITTED in this first
+source gate; their finite rosters/oracles will precede execution.
+
+One worker/numeric thread. Source/cold RSS <=512 MiB, command <=600 seconds;
+source work forecast <=1800 seconds plus <=600 seconds host custody. Retained
+64 MiB, scratch64 MiB, publication8 MiB: peak136 MiB beyond the5 GiB reserve.
+Opening free12,104,011,776 bytes. Only disposable root is this lane's `scratch`;
+pytest and bytecode caches go there. Preserve existing source/data/FAILs,
+artifacts/current consumers/offline dependencies and protected Codex archive.
+Genuine preimages precede source changes. Exact source and retained evidence,
+two inherited protected reads, host PID/FD/maps review and cleanup receipt are
+required at lane exit. No broad cache/history/service cleanup.
+
+## Status
+
+IN_PROGRESS / SOURCE_CANDIDATE_UNBUILT.68distinct source nodes pass (36new,
+32existing action authority); all seven completed actual public native results
+pass cold readback on current source with financial imports denied. Eight
+public calls include one retained carry-constructor refusal. No successful
+account replay, core/native producer or installed qualification. All five
+end-state groups above remain OPEN beyond the named source controls.
+
+## Native public source controls, first admission
+
+After62pure tests and architecturePASS,33affected successor tests alsoPASS
+(65distinct nodes across the two rosters, not95distinct tests). Source plus
+the exact retained native04ELF24494e1c is admitted for eight new public calls,
+one per request: two-account opposite inventory; actual two-currency spot
+conversion roundtrip; debt pending/settled; receivable pending/settled;
+same-quantity corrected entry plus actual frozen funding entitlement/payment;
+and cross-account capital transfer plus fee. Freeze complete requests/plans and
+literal per-owner terminal balances/net counts/closed support before dispatch.
+Save raw audit and all native properties before reporting or checking an oracle.
+One native correction restatement belongs to its original execution, not a
+reporting replay. No completed old account is rerun.
+
+Public controls use one worker/thread, <=120s/call and <=600s command;
+source/native RSS<=1GiB, unchanged136MiBwhole storage forecast/reserve. Native
+origin/whole ELF is checked before dispatch. A failed actual prefix remains;
+no retry without a written narrow successor. Cold checks deny financial entry
+points and read original saved facts. Current source has no rebuilt core
+artifact yet. These controls do not certify generic product correction,
+shared-account action membership, arbitrary FX termination, durable financial
+restore, hedge margin or optional-engine extensions.
+
+### Retained first public failure and narrow continuation
+
+First dispatch retained six complete positive native results. The seventh
+request was rejected in `CarrySessionV1::new` before account construction:
+the carry ingress requires equal economic/availability clocks even for a
+Correction. Its proper receive-time correction was refused; no raw account
+exists for that constructor refusal. The original intent/FAIL/cost are kept.
+The capture wrapper initially saved only that exception, not a possible partial
+owner; it now explicitly persists native partials when present. No account is
+repeated to repair that wrapper.
+
+Continue only the still-unrun eighth capital/fee request. Before qualifying the
+six earlier results against current source, cold-check the new full position-
+posting conservation guard using their actual original pages; no financial
+rerun. New corruption controls mutate lots/basis/realized terminal facts.
+The refused corrected-funded request stays OPEN until a versioned native
+capability, actual engine controls and exact new native artifact qualify it.
