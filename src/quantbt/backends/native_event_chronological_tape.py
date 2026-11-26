@@ -11,6 +11,7 @@ from ..core.order_compiler import (
     CompiledOrderCommandArrays, command_tape_fingerprint, compile_order_commands,
 )
 from ..core.orders import OrderAction, OrderCommand
+from ..core.schema import OrderSide
 from .native_event_chronology_orders import validate_native_scopes
 
 
@@ -28,6 +29,8 @@ def bind_commands(*, chronology, compiled, idx, commands=None):
     if (len(rows) != count or sorted(original for original, _ in rows) != list(range(count))
         or any(not isinstance(command, OrderCommand) for _, command in rows)):
         raise ValueError("chronological compiled source rows must be a complete command permutation")
+    if any(command.side is not None and type(command.side) is not OrderSide for _, command in rows):
+        raise TypeError('V4/V5 chronological commands require canonical OrderSide enum values')
     if commands is None:
         source = [None] * count
         for original, command in rows:

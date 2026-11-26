@@ -1,5 +1,12 @@
 # Compare isolated strategy accounts and pooled cross margin
 
+**Current guarded installed pair:** [report](upgrades/q121-16/CHRONOLOGICAL_SIDE_GUARD_REPORT.md)
+joins core9b050c61/sdist26a24f2d/native04,283pure and44original packets cold per
+target. Canonical `OrderSide.BUY`/`SELL` are required on V4/V5; public Python/
+Rust malformed-side cases stop before accounts. The financial margin results
+below are reused on exact unchanged valid-input dependencies. Legacy V2/V3
+reproduction and broader native/general-margin limits remain unchanged.
+
 **Current installed qualification:** [report](upgrades/q121-16/STRATEGY_MARGIN_INSTALLED_REPORT.md)
 joins704source,273pure per installed target,43original packets cold per target
 and two new actual short/slippage/funding/liquidation comparisons. Core0cba96d5/

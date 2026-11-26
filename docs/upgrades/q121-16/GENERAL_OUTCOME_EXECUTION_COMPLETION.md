@@ -162,3 +162,12 @@ and two new complete three-account short/slippage/funding/liquidation returns.
 The finite Python V4/V5 margin artifact gate below is superseded. General
 import/product/corrected-funded episode/package/FX/async/durable restore and
 wider native execution remain OPEN; this is not whole-program acceptance.
+# Current canonical-side guarded artifacts
+
+[Report](CHRONOLOGICAL_SIDE_GUARD_REPORT.md) joins core9b050c61/sdist26a24f2d/
+native04,283pure and44original packets cold per target. Valid typed financial
+dependencies are unchanged (703identical members/one pre-owner guard), so
+completed original accounts are reused. Four accepted public malformed-side
+guards start zero Python/Rust V4/V5 accounts. The named finite margin/current
+artifact gate remains qualified; general outcome/restore/native gaps below
+remain OPEN. Legacy reproduction and original register dispositions persist.

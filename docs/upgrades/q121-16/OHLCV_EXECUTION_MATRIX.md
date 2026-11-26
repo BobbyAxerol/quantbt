@@ -245,3 +245,12 @@ sdist14d4771f/native04:704sources,273pure/43original packets cold per target,
 two new actual three-account comparisons. Source-only artifact pending below
 is historical. Ordinary portfolio allocation, native/partial/async/general
 hedge/FX/restore and frozen V2/V3 numerical limits are not promoted.
+# Current canonical-side artifact guard
+
+[Report](CHRONOLOGICAL_SIDE_GUARD_REPORT.md) qualifies the shared static V4/V5
+Python/Rust canonical-side preflight on core9b050c61/sdist26a24f2d/native04:
+283pure/44original packets cold per target, four accepted public malformed-side
+cases/zero financial owners, one retained earlier quantity refusal. Valid
+margin evidence below is reused on exact unchanged financial dependencies.
+Legacy V2/V3 reproduction and ordinary allocation/native-margin/partial/async/
+general outcomes/restore retain their documented scope.

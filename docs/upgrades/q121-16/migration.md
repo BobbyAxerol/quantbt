@@ -397,3 +397,13 @@ native04,273pure and43original packets cold per target. Use `mode='both'` on
 existing Python V4/V5 orders backtest/simulate. Historical697consumers may be
 retired by the named host gate; reinstall their retained artifacts before any
 rerun. No implicit default/legacy numerical migration or CI/release occurred.
+# Canonical side on the current guarded pair
+
+[Current704-member pair](CHRONOLOGICAL_SIDE_GUARD_REPORT.md):core9b050c61/
+sdist26a24f2d/native04;283pure/44original packets cold per target. Pass canonical
+`OrderSide.BUY`/`SELL` in V4/V5 commands; malformed values are refused before
+accounts, including sign-bearing objects that could encode the wrong side.
+Existing valid inputs and financial results are unchanged. Owner chooses
+frozen V2/V3 reproduction and explicit V4/V5 new verification; this guard does
+not rewrite legacy compiler/numerics. Prior0cba96d5consumer sites may be retired
+by exact reviewed custody; reinstall retained artifacts before historical rerun.

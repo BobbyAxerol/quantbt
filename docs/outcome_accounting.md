@@ -200,3 +200,11 @@ confirm ordinary and forced execution fees/slippage, funding credit, positive
 residual and exact closed-episode PnL. Writeoff stays outside trade PnL.
 Named source artifact gaps below are superseded; general imported/product/
 corrected-funded episodes, async package authority and durable restore stay OPEN.
+# Current guarded artifact join
+
+[Current report](upgrades/q121-16/CHRONOLOGICAL_SIDE_GUARD_REPORT.md) joins
+core9b050c61/sdist26a24f2d/native04:283pure and44original packets cold per target.
+703package members and all financial/outcome math are unchanged; one V4/V5
+pre-owner binder now rejects noncanonical sides. Actual margin original
+accounts/results below are reused, with zero financial replay. No new
+outcome-generalization, legacy numerical, native-margin or restore PASS.

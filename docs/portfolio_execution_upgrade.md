@@ -1,5 +1,12 @@
 # General portfolio execution upgrade
 
+**Current canonical-side artifact successor:** [report](upgrades/q121-16/CHRONOLOGICAL_SIDE_GUARD_REPORT.md)
+joins704-member core9b050c61/sdist26a24f2d/native04,283pure/44original packets
+cold per target. Valid margin economics are unchanged; four accepted public
+V4/V5 Python/Rust malformed-side guards start zero accounts. Source/installed
+financial margin evidence below remains the actual authority. Ordinary
+allocation and wider native/FX/hedge/general outcome limitations retain scope.
+
 **Current margin artifact successor:** [installed report](upgrades/q121-16/STRATEGY_MARGIN_INSTALLED_REPORT.md)
 qualifies704-member core0cba96d5/sdist14d4771f with native04,273pure/43original
 packets cold per target and two new three-account comparisons. This closes

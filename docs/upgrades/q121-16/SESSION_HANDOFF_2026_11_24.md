@@ -1,5 +1,17 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Current canonical-side artifact successor:** read
+[report](CHRONOLOGICAL_SIDE_GUARD_REPORT.md),
+[result](chronological_side_guard_result.json) and required
+`chronological-side-guard-07/exit-custody.json` first.704-member core9b050c61/
+sdist26a24f2d/native9e29b7ef,283pure/44original packets cold per target,
+four accepted malformed-side Python/Rust guards/zero new accounts. Prior13
+complete financial comparisons/40actual owners are reused on exact valid-input
+dependencies. Source changes one pre-owner binder; V2/V3 reproduction remains
+frozen as the owner reconfirmed. General outcomes/restore/native margin and
+whole16.7/16.8stayOPEN; noCI/release/default promotion. Only named superseded
+consumer sites may retire, exact artifacts/logs/source remain protected.
+
 **Current margin installed successor:** first read
 [installed margin report](STRATEGY_MARGIN_INSTALLED_REPORT.md),
 [result](strategy_margin_installed_result.json) and its required

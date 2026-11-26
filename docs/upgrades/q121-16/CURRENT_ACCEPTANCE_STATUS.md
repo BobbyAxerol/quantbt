@@ -1,5 +1,16 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**26November: current canonical-side guarded margin artifact successor.**
+[Report](CHRONOLOGICAL_SIDE_GUARD_REPORT.md) /
+[result](chronological_side_guard_result.json):704-member core9b050c61/
+sdist26a24f2d/native9e29b7ef/ELF24494e1c;283pure and44original packets cold per
+target. Four accepted public Python/Rust V4/V5 malformed-side cases/zero
+owners; one earlier quantity-refusal oracle FAIL retained. All13 complete
+financial comparisons/40actual owners below are reused on exact valid-input
+dependencies. Legacy V2/V3 reproduction is preserved; wider native/general
+outcome/restore and whole16.7/16.8remainOPEN. Required terminal custody/cleanup
+is named; noCI/release/default promotion.
+
 **26November: isolated/cross margin current installed successor.**
 [Report](STRATEGY_MARGIN_INSTALLED_REPORT.md) /
 [result](strategy_margin_installed_result.json):704-member core0cba96d5/

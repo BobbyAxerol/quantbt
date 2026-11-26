@@ -301,3 +301,12 @@ See [source evidence](upgrades/q121-16/STRATEGY_MARGIN_PAIR_REPORT.md);
 per target, plus one new three-account short/slippage/funding/liquidation
 comparison per target. The named source-only artifact gap below is superseded.
 General native/partial liquidation and ordinary allocation limits remain.
+# Current canonical-side guard
+
+[Current report](upgrades/q121-16/CHRONOLOGICAL_SIDE_GUARD_REPORT.md):core9b050c61/
+sdist26a24f2d/native04,283pure/44original packets cold per installed target.
+Canonical OrderSide enums are required before V4/V5 static financial owners;
+raw/non-enum values cannot fall through the compiler's historical SELL branch.
+Five public refusal dispatches/four accepted guard cases start zero accounts;
+the earlier raw-string quantity refusal is retained. Valid fills/economics
+and legacy V2/V3 reproduction remain unchanged; broader limits below apply.
