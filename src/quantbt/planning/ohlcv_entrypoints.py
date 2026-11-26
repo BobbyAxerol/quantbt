@@ -2,11 +2,12 @@
 from __future__ import annotations
 
 from ..core.event_chronology_contract import ChronologicalOHLCV1
+from ..core.close_ingress import CloseIngressOHLCV1
 from ..core.execution_contract import ExecutionContract, IntrabarSameBarPolicy
 
 
 def event_options(chronology: ChronologicalOHLCV1, options: dict) -> dict:
-    if type(chronology) is not ChronologicalOHLCV1:
+    if type(chronology) not in (ChronologicalOHLCV1,CloseIngressOHLCV1):
         raise TypeError("chronology must be an immutable ChronologicalOHLCV1 request")
     if "execution_contract" in options or "accounting_backend" in options:
         raise ValueError("chronological OHLCV owns execution_contract; financial requests use their own endpoint")

@@ -1,5 +1,12 @@
 # Strategy inventory on a shared netting account
 
+[Quantity/close successor](upgrades/q121-16/QUANTITY_LEGACY_SOURCE_REPORT.md)
+completes the named Python fractional-quantity source audit: declared lots close
+exactly across physical/owner/journal state, zero-step symbols retain valid
+small inventory, and stable entry basis prevents a flat-price false win. V4
+open and explicit V5 close ingress share this book. Native/installed/final
+composition and broader outcome authority remain pending.
+
 The [Nautilus successor](upgrades/q121-16/OWNED_NAUTILUS_SOURCE_REPORT.md) also
 uses this observer under explicit `NautilusCandleExecutionV1`. Native wallet/
 currency witnesses and account-owner rounding adjustments reconcile actual

@@ -28,7 +28,7 @@ def resolve(owner,bar,state):
         if not math.isfinite(desired):raise ValueError('target sizing overflow')
         state.target_units=desired
     delta=desired-current
-    if abs(delta)<=1e-12:
+    if delta==0.:
         owner._cancel_state(bar,state,'target_satisfied',ORDER_STATUS_CANCELED,c)
         return False
     side=OrderSide.BUY if delta>0 else OrderSide.SELL

@@ -2,6 +2,8 @@
 import math
 from ..core.constraints import quantize_signed_quantity
 from ..core.schema import OrderType
+from ..core.quantity_lattice import normalize_lot_quantity
+from ..core.entry_basis import updated_entry_basis
 
 
 def configured(owner):
@@ -35,6 +37,10 @@ def commit(owner,state,quantity):
     if configured(owner):
         owner._capacity_used[state.symbol_col]+=quantity
         owner._capacity_total[state.symbol_col]+=quantity
+        step=float(owner.constraints.qty_step[state.symbol_col])
+        if step>0.:
+            owner._capacity_used[state.symbol_col]=normalize_lot_quantity(float(owner._capacity_used[state.symbol_col]),step)
+            owner._capacity_total[state.symbol_col]=normalize_lot_quantity(float(owner._capacity_total[state.symbol_col]),step)
         cap=owner.chronology.fill_capacity.quantities[owner._capacity_bar][state.symbol_col]
         if owner._capacity_used[state.symbol_col]>cap+1e-12:raise ValueError('committed quantity exceeded declared capacity')
 
@@ -44,11 +50,14 @@ def update_state(owner,state,quantity,price,fee):
         state.status=1;state.executed_qty=quantity;state.executed_price=price;state.executed_fee=fee
         return
     old=state.executed_qty;total=old+quantity
-    state.executed_price=(state.executed_price*old+price*quantity)/total
+    step=float(owner.constraints.qty_step[state.symbol_col])
+    if step>0.:total=normalize_lot_quantity(total,step)
+    state.executed_price=updated_entry_basis(old,state.executed_price,quantity,price,total)
     state.executed_qty=total;state.executed_fee+=fee
     state.working_qty=max(0.,state.working_qty-quantity)
+    if step>0.:state.working_qty=normalize_lot_quantity(state.working_qty,step)
     remaining=(owner.current_pos[state.symbol_col] if state.command.strategy_id is None else
                owner.strategy_inventory.quantity(state.command.strategy_id,state.symbol_col))
     if state.command.reduce_only and remaining==0.:
         state.cancelled_qty+=state.working_qty;state.working_qty=0.
-    state.status=0 if state.working_qty>1e-12 else 1
+    state.status=0 if state.working_qty>0. else 1

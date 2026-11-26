@@ -161,6 +161,10 @@ def native_event_workload_id(
     """Map the explicit clock and workload/mode to one registry descriptor."""
 
     key = (str(workload), str(strategy_mode))
+    if execution_contract_id == 'event_lifecycle_v5_close_chronological':
+        if key in {('static_command_tape','static_commands'),('python_callback','python_callback_compat')}:
+            return 'event_chronological_close_v5'
+        raise NativePromotionError('chronological close ingress requires static commands or supported object callbacks')
     if execution_contract_id == "event_lifecycle_v4_chronological":
         if key in {
             ("static_command_tape", "static_commands"),
@@ -240,6 +244,11 @@ def _effective_stage(policy_table: Mapping[str, object], environment: Mapping[st
 
 
 def _workload_descriptor(workload_id: str, registry: Mapping[str, object]) -> Mapping[str, object]:
+    # Additive clock descriptor; the historical product registry stays exact.
+    if workload_id=='event_chronological_close_v5' and registry is NATIVE_EVENT_PRODUCT_REGISTRY:
+        base=_workload_descriptor('event_chronological_v4',registry)
+        return {**base,'id':workload_id,'contracts':['event_lifecycle_v5_close_chronological'],
+            'promotion_hold_reason':'explicit_python_close_ingress_native_qualification_pending'}
     for item in registry["workloads"]:
         if str(item["id"]) == workload_id:
             return item

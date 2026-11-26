@@ -13,7 +13,7 @@ import pandas as pd
 from ..core.constraints import quantize_signed_quantity
 from ..core.event_chronology_contract import (
     ChronologicalOHLCV1,
-    EVENT_LIFECYCLE_V4_CHRONOLOGICAL,
+    CHRONOLOGICAL_CONTRACT_IDS,
 )
 from ..core.instrument_contracts import compile_instrument_table
 from ..core.instrument_registry_v2 import InstrumentRegistryV2
@@ -268,9 +268,9 @@ def prepare_native_event_lifecycle(
 
     if chronology is not None and not isinstance(chronology, ChronologicalOHLCV1):
         raise TypeError("chronology must be a ChronologicalOHLCV1 profile")
-    if (plan.contract_id == EVENT_LIFECYCLE_V4_CHRONOLOGICAL) != (chronology is not None):
+    if (plan.contract_id in CHRONOLOGICAL_CONTRACT_IDS) != (chronology is not None):
         raise ValueError(
-            "event_lifecycle_v4_chronological and a chronology profile must be supplied together"
+            "a chronological clock and its explicit chronology profile must be supplied together"
         )
     contract_mode = str(calendar_contract).lower().strip()
     if contract_mode not in {"legacy_v1", "exact_v2"}:

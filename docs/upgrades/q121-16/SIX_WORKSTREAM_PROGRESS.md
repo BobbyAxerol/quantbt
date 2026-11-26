@@ -5,6 +5,20 @@
 historical920bd464/43e54acsource/artifact/history evidence remains intact.
 No CI/release/push/default promotion, optimizer, private strategy, arb/book run.
 
+## Quantity and causal close Python source successor
+
+[Report](QUANTITY_LEGACY_SOURCE_REPORT.md) repairs actual stale-safety execution,
+fractional inventory/episode closure, flat-price false win, minimum partial
+lots, positive small leaves/targets and compiled scalar instrument transport.
+Explicit V5 close ingress/typed V2/V3 migration uses the same path/account;
+owned DCA and conditional portfolio support the close profile.1196affected
+pure;45invocations/44complete accounts,39accepted originals or cold oracle
+revisions;142raw packets cold with0replay and all original failures retained.
+Frozen legacy defaults remain historical. This completes the named Python
+quantity audit and causal-close source work; all six broad groups stay OPEN
+for actual Rust policy transport, current artifacts/installed and final
+composition. Prior carry/correction/async clauses are not changed to PASS.
+
 ## Nautilus owned execution source successor
 
 [Report](OWNED_NAUTILUS_SOURCE_REPORT.md) adds actual Nautilus1.230.0 owned
@@ -59,8 +73,8 @@ account average cost; their total PnL is reconciled on every retained mark.
 
 | Group | Next proof/implementation |
 |---|---|
-| Legacy | Causally valid numerical repair and explicit ordered migration; frozen V2/V3/legacy range assumptions are not repaired by warnings. |
-| Rust/Nautilus | Implement policy in actual backend and transport; real optional engine was located offline; no fallback or guard removal alone. |
+| Legacy | Explicit causal-close numerical repair and timestamp-role migration now source verified; frozen history remains. Exact installed/native and final migration compositions pending. |
+| Rust/Nautilus | Actual Nautilus owned vertex source controls retained; implement/transport actual Rust ownership/adaptive/targets/close/capacity and qualify current installed backends. No fallback/guard removal alone. |
 | General adaptive | Named Python source implemented/tested; exact installed/native/combined lifetimes still pending. |
 | Strategy inventory | Current Python source controls above; exact installed/native/composition gates pending. |
 | Portfolio+conditional | Named units/notional/weight Python V4 source implemented/tested, including re-entry/reversal/limit/admission; exact installed/native and wider allocation composition pending. |
@@ -106,3 +120,7 @@ final-validation and post-commit exit receipt bind this coherent checkpoint.
 ## Nautilus source custody
 
 Both full inherited SHA reads PASS367,441files/13,779,071,194bytes each. Host PID/FD/maps checks152/156processes find no active scratch owner. Exact inactive scratch retirement removed0entries/0links; scratch0. Available13,083,521,024->13,083,131,904bytes; observed delta-389,120bytes, not an inferred recovery. Custody323.797s/317,399,040byte RSS; source cumulative830.636s before publication, separate runtime98.143s. Current685member source is10changed/9added/666unchanged versus676.1176pure/architecture/docs and48invocations/41scoped accepted native originals or cold projections,53inherited Python originals are retained. All source, raw accounts, FAILs, logs, prior artifacts, active environments, offline dependencies and protected Codex history remain. Private nautilus-owned-03 publication/final-validation/exit receipts bind this checkpoint. Rust, legacy, flagged Python quantity, current artifacts/installed/final remain OPEN. No CI/release/default promotion.
+
+## Quantity and causal close source custody
+
+Both full inherited SHA reads PASS367,795files/13,816,913,239bytes each. Host PID/FD/maps checks154/153processes find no active scratch owner. Exact inactive scratch retirement removed0entries/0links; scratch0. Available13,026,258,944->13,025,972,224bytes; observed delta-286,720bytes, not an inferred recovery. Custody329.688s/317,620,224byte RSS; source cumulative778.229s before publication, separate runtime101.499s. Current688member source is20changed/3added/665unchanged versus685.1196pure/architecture/docs and45invocations/39accepted own originals or cold oracle revisions,142raw packets read cold are retained. All source, raw accounts, FAILs, logs, prior artifacts, active environments, offline dependencies and protected Codex history remain. Private quantity-legacy-04 publication/final-validation/exit receipts bind this checkpoint. Actual Rust transport, current artifacts/installed/final broad groups remain OPEN. No CI/release/default promotion.

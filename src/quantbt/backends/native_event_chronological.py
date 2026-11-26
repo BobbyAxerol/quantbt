@@ -11,6 +11,7 @@ from ..core.event_chronology import first_passage_fraction, mark_boundary, risk_
 from ..core.event import LIQ_INTRABAR, LIQ_AFTER_FUNDING, ORDER_STATUS_CANCELED
 from ..core.schema import OrderType
 from ..core.event_chronology_contract import ChronologicalOHLCV1, expiry_ns
+from ..core.close_ingress import CloseIngressOHLCV1
 
 
 def point_fill(order_type, side, price, trigger, armed, current, slippage):
@@ -141,6 +142,27 @@ def _walk_segment(owner, bar, end, segment, closing):
             raise RuntimeError("chronological matching made no progress at a due crossing")
 
 
+def _ingress_commands(owner,bar):
+    """Apply one admitted batch at the selected frontier, on the same owner."""
+    commands=owner.scheduled.pop(bar, ())
+    targets=[c for c in commands if c.portfolio_target is not None]
+    if targets:
+        from .portfolio_target import supersede
+        for command in targets:supersede(owner,bar,command)
+        owner._match_orders(bar)
+        if owner.liquidated:return False
+    for command in commands:
+        owner._chronology_current_command=command
+        owner._chronology_current_outcome=None
+        try:
+            owner._apply_command(bar,command)
+            outcome=owner._chronology_current_outcome
+            if outcome is None:raise RuntimeError('chronological command has no explicit disposition')
+            if owner.retain_terminal_orders:owner._chronology_command_outcomes.append((command,bar,*outcome))
+        finally:owner._chronology_current_command=None
+    return not owner.liquidated
+
+
 def process_bar(owner, bar):
     from .chronological_capacity import begin
     begin(owner,bar)
@@ -148,7 +170,8 @@ def process_bar(owner, bar):
         owner._record_bar(bar)
         return
     profile = owner.chronology
-    owner._chronology_trace = dict(chronology_profile="chronological-ohlc-profile-v1",
+    close_ingress=isinstance(profile,CloseIngressOHLCV1)
+    owner._chronology_trace = dict(chronology_profile='chronological-close-ingress-profile-v1' if close_ingress else "chronological-ohlc-profile-v1",
         execution_policy_fingerprint=owner._chronology_policy_fingerprint,
         timestamp_semantics="bar_close_label_with_modeled_phase", path=profile.path,
         phase="OPEN", segment=-1, segment_fraction=0.0,
@@ -157,28 +180,8 @@ def process_bar(owner, bar):
     _mark(owner, owner.opens_arr[bar])
     _expire(owner, bar, profile.opening_ns[bar])
     if not check_risk(owner, bar, LIQ_INTRABAR):
-        commands=owner.scheduled.pop(bar, ())
-        targets=[c for c in commands if c.portfolio_target is not None]
-        if targets:
-            # Retire superseded entry leaves first, then let actual standing
-            # protection settle before registering the next target's cycle.
-            from .portfolio_target import supersede
-            for command in targets:supersede(owner,bar,command)
-            owner._match_orders(bar)
-            if owner.liquidated:
-                owner._compact_pending();owner._record_bar(bar);return
-        for command in commands:
-            owner._chronology_current_command = command
-            owner._chronology_current_outcome = None
-            try:
-                owner._apply_command(bar, command)
-                outcome = owner._chronology_current_outcome
-                if outcome is None:
-                    raise RuntimeError("chronological command has no explicit disposition")
-                if owner.retain_terminal_orders:
-                    owner._chronology_command_outcomes.append((command, bar, *outcome))
-            finally:
-                owner._chronology_current_command = None
+        if not close_ingress and not _ingress_commands(owner,bar):
+            owner._compact_pending();owner._record_bar(bar);return
         _expire(owner, bar, profile.opening_ns[bar])
         owner._match_orders(bar)
         points = (owner.market_arrays.highs, owner.market_arrays.lows)
@@ -211,6 +214,10 @@ def process_bar(owner, bar):
                 window = getattr(owner, "window", None)
                 owner.funding_path[bar if window is None else window.local(bar)] += cost
         if not check_risk(owner, bar, LIQ_AFTER_FUNDING):
-            owner._match_orders(bar)
+            if close_ingress:
+                owner._match_orders(bar)
+                if not owner.liquidated:_ingress_commands(owner,bar)
+                _expire(owner,bar,owner.idx[bar].as_unit('ns').value)
+            if not owner.liquidated:owner._match_orders(bar)
     owner._compact_pending()
     owner._record_bar(bar)

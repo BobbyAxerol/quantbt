@@ -1614,11 +1614,14 @@ class QuantBTEndpoint:
         cls, *, chronology, input_mode: str = "strategy", profile="audit",
         backend: str = "python", **kwargs,
     ) -> "QuantBTEndpoint":
-        """Select V4 on the existing event facade with explicit bar clocks.
+        """Select chronological open or close ingress on the existing facade.
 
         Supply ``ChronologicalOHLCV1(opening_ns=..., path="OHLC"|"OLHC")``;
         data timestamps name closes. This uses the existing static/callback
-        account owner, with full eligible modeled quantity and last-price risk.
+        account owner, with declared modeled quantity and last-price risk.
+        ``CloseIngressOHLCV1`` selects V5 close ingress after funding/standing
+        orders; new commands cannot consume earlier candle extrema. It currently
+        requires explicit Python; native close transport is not qualified.
         Python is the default; Rust is explicit and capability checked. No
         observed book liquidity or exchange-native execution is inferred.
         """
@@ -4855,7 +4858,7 @@ def _attach_endpoint_run_config(result, config: EndpointConfig) -> None:
     assumptions=assumptions_from_result(result)
     if assumptions is not None:
         metadata["ohlcv_execution_assumptions_v1"]=assumptions
-    if (metadata.get("execution_contract_id") == "event_lifecycle_v4_chronological"
+    if (metadata.get("execution_contract_id") in ("event_lifecycle_v4_chronological","event_lifecycle_v5_close_chronological")
         and "event_driven_facade" in config.metadata):
         metadata["event_driven_facade"] = dict(config.metadata["event_driven_facade"])
     payload = _endpoint_run_config_payload(config)

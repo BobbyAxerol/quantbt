@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 import math
 from .quantity_lattice import normalize_lot_quantity
+from .entry_basis import updated_entry_basis
 
 ACCOUNT_OWNER = '__account__'
 STRATEGY_LOTS_V1 = 'strategy_lots_v1'
@@ -40,11 +41,12 @@ class StrategyInventoryBook:
         self.currency_rounding = {}
         self.quantity_steps=None if quantity_steps is None else tuple(map(float,quantity_steps))
         if self.quantity_steps is not None and (len(self.quantity_steps)!=len(self.symbols)
-                or any(not math.isfinite(x) or x<=0. for x in self.quantity_steps)):
-            raise ValueError('native inventory requires positive aligned quantity steps')
+                or any(not math.isfinite(x) or x<0. for x in self.quantity_steps)):
+            raise ValueError('inventory requires nonnegative aligned quantity steps')
 
     def _quantity(self,value,symbol):
         if self.quantity_steps is None:return value
+        if self.quantity_steps[symbol]==0.:return value
         return normalize_lot_quantity(value,self.quantity_steps[symbol])
 
     def enable(self):
@@ -94,8 +96,9 @@ class StrategyInventoryBook:
                 lot.basis = 0.
             allocations.append((k[0], signed, gross))
         if remaining:
-            own.basis = (abs(own.quantity) * own.basis + abs(remaining) * price) / abs(own.quantity + remaining)
-            own.quantity = self._quantity(own.quantity+remaining,symbol)
+            combined=self._quantity(own.quantity+remaining,symbol)
+            own.basis=updated_entry_basis(own.quantity,own.basis,remaining,price,combined)
+            own.quantity=combined
             allocations.append((owner, remaining, 0.))
         if self.enabled and self.retain_details:
             self.rows.append(dict(bar=int(bar),order_id=order_id,symbol=self.symbols[symbol],

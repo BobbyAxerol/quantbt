@@ -1,5 +1,33 @@
 # Conditional orders and portfolio execution assumptions
 
+**26 November quantity/close successor:** [source report](upgrades/q121-16/QUANTITY_LEGACY_SOURCE_REPORT.md)
+repairs declared-lot closure, stale safety retirement, equal-price false wins,
+minimum partial lots and small material-notional leaves/targets. Additive
+`CloseIngressOHLCV1` uses `event_lifecycle_v5_close_chronological`: standing
+orders traverse the declared path; new commands enter after close funding/risk
+and standing orders, seeing only the remaining close point. Explicit Python
+source only; current distributions/installed/native/final gates remain pending.
+V2/V3 and legacy DCA defaults retain their historical range assumptions.
+
+```python
+from quantbt import QuantBTEndpoint, CloseIngressOHLCV1
+
+# index contains UTC close labels; opening_ns is supplied explicitly.
+profile = CloseIngressOHLCV1(tuple(opening_ns), "OLHC")
+endpoint = QuantBTEndpoint.event_driven_chronological(
+    chronology=profile, input_mode="orders", backend="python",
+    initial_capital=1000, leverage=10, fee_rate=.001, use_funding=False,
+    qty_step=.001, min_qty=.001,
+)
+# endpoint.simulate(data=ohlcv, symbols=["A"], order_commands=commands)
+```
+
+Use `migrate_legacy_order_commands` with an explicit source clock and timestamp
+role. Already effective labels are preserved; close observations schedule the
+next label. Owned DCA and `PortfolioConditionalV1` can explicitly select this
+close profile. Portfolio metadata declares `next_bar_close_after_funding`;
+its V4 option retains `next_bar_open`. No automatic old-result equivalence.
+
 **26 November source successor:** [owned adaptive/portfolio report](upgrades/q121-16/OWNED_ADAPTIVE_SOURCE_REPORT.md)
 adds explicit Python V4 `OwnedProtectionV2`, exogenous `CandleFillCapacityV1`
 and `PortfolioConditionalV1` target lowering. 1146 pure and40 accepted public

@@ -1,5 +1,37 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**26November quantity/close Python source:** [report](QUANTITY_LEGACY_SOURCE_REPORT.md)
+introduces `CloseIngressOHLCV1` through the existing event facade. Standing
+orders traverse declared OHLC/OLHC; new commands enter only after close funding/
+risk and standing orders. Explicit Python is required until native transport
+is qualified. V2/V3/V4 historical bundles/defaults are unchanged.
+
+```python
+from quantbt import QuantBTEndpoint, migrate_legacy_order_commands
+
+migrated = migrate_legacy_order_commands(
+    commands, close_index,
+    source_contract="event_lifecycle_v2_next_bar_close",
+    timestamp_role="observed_close",  # use effective_bar_label for effective orders
+    opening_ns=tuple(opening_ns), path="OLHC",
+)
+endpoint = QuantBTEndpoint.event_driven_chronological(
+    chronology=migrated.chronology, input_mode="orders", backend="python",
+    use_funding=False, qty_step=.001, min_qty=.001,
+)
+```
+
+V2 selects V5 close ingress; V3 selects V4 open ingress. Observations schedule
+the next label; already effective labels are preserved. The helper retains
+source commands/calendar and initial/outside dispositions. It does not infer
+arbitrary legacy signals or migrate static DCA protection automatically. Choose
+`DcaGridSpec(cycle_policy="owned_actual_fill_v2")` with explicit reference/
+quantities for actual-owner VWAP protection. Conditional portfolio explicitly
+accepts open/close profiles. Internal compiled score must receive the same
+instrument/quantity keywords as audit; compiling commands alone loses the
+lattice. Source controls are separate from pending current artifact/installed
+and native/final acceptance.
+
 **26November Nautilus source:** [owned execution](OWNED_NAUTILUS_SOURCE_REPORT.md)
 requires explicit `NautilusCandleExecutionV1`, typed owners/protection,
 Nautilus1.230.0, opening clocks/path, finite quote pulses and a financed price

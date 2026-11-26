@@ -8,7 +8,7 @@ from typing import Sequence
 
 from ..backends.native_event import NativeEventBackend, NativeEventConfig, _CHRONOLOGY_RUST_CAPABILITIES
 from ..core.event_contracts import EVENT_LIFECYCLE_V3_NEXT_OPEN, get_event_clock_contract
-from ..core.event_chronology_contract import ChronologicalOHLCV1, EVENT_LIFECYCLE_V4_CHRONOLOGICAL
+from ..core.event_chronology_contract import ChronologicalOHLCV1, CHRONOLOGICAL_CONTRACT_IDS
 from ..core.constraints import QuantityConstraints
 from ..core.instrument_registry_v2 import InstrumentRegistryV2
 from ..core.market_calendar_v2 import PreparedMarketHandleV2
@@ -111,7 +111,7 @@ def execute_native_event_lifecycle(
     symbol_values = tuple(symbols)
     clock = get_event_clock_contract(execution_contract or "event_lifecycle_v2_next_bar_close")
     chronology = execution_contract if isinstance(execution_contract, ChronologicalOHLCV1) else None
-    if clock.contract_id == EVENT_LIFECYCLE_V4_CHRONOLOGICAL:
+    if clock.contract_id in CHRONOLOGICAL_CONTRACT_IDS:
         if chronology is None:
             raise ValueError("V4 requires a ChronologicalOHLCV1 request")
         if str(native_backend or os.environ.get("QUANTBT_NATIVE_BACKEND", "auto")).lower().strip() == "replay_certified":

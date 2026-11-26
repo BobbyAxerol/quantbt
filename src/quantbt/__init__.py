@@ -53,6 +53,8 @@ _LAZY_EXPORTS = {
     "UnorderedOHLCVWarning": (".core.ohlcv_sequence_notice", "UnorderedOHLCVWarning"),
     "FinancialActionPlanV1": (".core.financial_action", "FinancialActionPlanV1"),
     "ChronologicalOHLCV1": (".core.event_chronology_contract", "ChronologicalOHLCV1"),
+    "CloseIngressOHLCV1": (".core.close_ingress", "CloseIngressOHLCV1"),
+    "migrate_legacy_order_commands": (".core.close_ingress", "migrate_legacy_order_commands"),
     **{name: (".contracts", name) for name in (
         "ContractError", "AssetIdentityV1", "InstrumentIdentityV1", "AccountIdentityV1",
         "PhysicalPositionKeyV1", "AttributionKeyV1", "InstrumentAliasV1", "IdentityRegistryV1",
@@ -735,6 +737,7 @@ __version__ = "1.2.1"
 __author__  = "quantbt"
 
 __all__ = [
+    "ChronologicalOHLCV1", "CloseIngressOHLCV1", "migrate_legacy_order_commands",
     "ContractError", "AssetIdentityV1", "InstrumentIdentityV1", "AccountIdentityV1",
     "PhysicalPositionKeyV1", "AttributionKeyV1", "InstrumentAliasV1", "IdentityRegistryV1",
     "RevisionWindowV1", "ProfileRefV1", "ProfileRevisionV1", "ProductUnitsV1", "InstrumentDefinitionV1",

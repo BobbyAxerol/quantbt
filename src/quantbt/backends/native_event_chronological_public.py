@@ -103,7 +103,8 @@ def run_static(backend, *, chronology, compiled, commands, level, plan, selectio
             replay_result=None, primary_commands=ordered, quantity_preflight=quantity_preflight,
             audit_sink=audit_sink, audit_sink_path=audit_sink_path)
         result.metadata.update(backend._backend_selection_metadata(selection))
-        result.metadata.update(static_metadata(selection, owner), engine="event_v4_static_single_pass",
+        from ..core.close_ingress import CloseIngressOHLCV1
+        result.metadata.update(static_metadata(selection, owner), engine='event_v5_close_static_single_pass' if isinstance(chronology,CloseIngressOHLCV1) else "event_v4_static_single_pass",
             chronological_command_timing_fingerprint=timing_fingerprint)
         if level == "audit" and audit_sink == "memory":
             backend._attach_reactive_accounting_trace(result, contract_sizes=contract_sizes)

@@ -1,5 +1,21 @@
 # Current OHLCV execution and reporting matrix
 
+**Latest Python quantity/close source:** [report](QUANTITY_LEGACY_SOURCE_REPORT.md)
+qualifies declared-lot and stable-basis repairs plus explicit V5 close ingress,
+typed migration, owned DCA and conditional portfolio on the existing owner.
+1196pure/45invocations/44complete returns/39accepted originals or cold oracle
+revisions;142raw packets cold, all FAILs/generations retained. Source unbuilt.
+
+| Explicit profile | Ingress and matcher | Current source authority / qualification |
+|---|---|---|
+| Python V4 `ChronologicalOHLCV1` | Commands at eligible open; remaining declared OHLC/OLHC path | Declared-lot physical/owner/episode normalization and stable basis; complete audit facts qualify named closed episodes. |
+| Python V5 `CloseIngressOHLCV1` | Standing orders walk the path; new commands at eligible close after expiry/funding/risk/standing close orders | New orders cannot consume earlier extrema. Named audit episodes qualified; non-fill liquidation and score do not invent closed outcomes. Explicit Python source; Rust/installed pending. |
+| Conditional portfolio with V4/V5 profile | Target observed at close; actual sizing next open / next close respectively | Units/notional/weights and offset limit share the same account/owner/protection. Metadata declares the selected effective phase. |
+| Frozen V2/V3 / DCA legacy | Historical whole-bar assumptions | No silent numerical rewrite. Explicit timestamp-role migration selects a causal ordered model; old results remain historical. |
+
+This table supersedes older pending Python quantity/close-source rows only.
+It does not promote old distributions, optional-engine bars or all six groups.
+
 **New Nautilus source:** [owned execution/accounting](OWNED_NAUTILUS_SOURCE_REPORT.md)
 adds an explicit1.230.0 vertex/pulse profile, native owned TP/SL and actual
 wallet/currency witnesses.1176pure/48public invocations/41accepted scoped

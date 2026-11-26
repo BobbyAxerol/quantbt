@@ -1,5 +1,12 @@
 # General portfolio execution upgrade
 
+[Quantity/close source successor](upgrades/q121-16/QUANTITY_LEGACY_SOURCE_REPORT.md)
+adds explicit close ingress to `PortfolioConditionalV1` on the same Python
+account. Units/notional/weight and limit controls size from actual eligible
+close equity/price, after funding/standing orders; V4 remains next-open. Small
+positive material-notional targets are no longer discarded by a global epsilon.
+Current artifacts, actual Rust transport and final composition remain pending.
+
 The [Nautilus source successor](upgrades/q121-16/OWNED_NAUTILUS_SOURCE_REPORT.md)
 implements explicit native owned cycles, not portfolio target lowering.
 `PortfolioConditionalV1` remains the Python V4 source-qualified target+TP/SL/

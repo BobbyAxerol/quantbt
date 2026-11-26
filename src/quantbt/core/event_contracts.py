@@ -15,6 +15,8 @@ from .event_chronology_contract import (
     ChronologicalOHLCV1, EVENT_LIFECYCLE_V4_CHRONOLOGICAL,
     CHRONOLOGY_BUNDLE_FINGERPRINT, chronology_clock_spec,
 )
+from .close_ingress import (CloseIngressOHLCV1,EVENT_LIFECYCLE_V5_CLOSE_CHRONOLOGICAL,
+    close_ingress_clock_spec,CLOSE_INGRESS_BUNDLE_FINGERPRINT)
 
 from .generated_native_event_contracts import (
     COMMAND_OUTCOME_CODES,
@@ -202,12 +204,20 @@ class _ImmutablePolicy(Mapping):
 _chronology_spec = chronology_clock_spec()
 _chronology_spec["fill_policy"] = _ImmutablePolicy(tuple(sorted(_chronology_spec["fill_policy"].items())))
 _CHRONOLOGICAL_CLOCK = EventClockContract(**_chronology_spec, registry_fingerprint=CHRONOLOGY_BUNDLE_FINGERPRINT)
+_close_spec=close_ingress_clock_spec()
+_close_spec['fill_policy']=_ImmutablePolicy(tuple(sorted(_close_spec['fill_policy'].items())))
+_CLOSE_INGRESS_CLOCK=EventClockContract(**_close_spec,registry_fingerprint=CLOSE_INGRESS_BUNDLE_FINGERPRINT)
 
 
 def get_event_clock_contract(contract: str | int | EventClockContract) -> EventClockContract:
+    if isinstance(contract,CloseIngressOHLCV1):return _CLOSE_INGRESS_CLOCK
     if isinstance(contract, ChronologicalOHLCV1):
         return _CHRONOLOGICAL_CLOCK
     if isinstance(contract, EventClockContract):
+        if contract.contract_id==EVENT_LIFECYCLE_V5_CLOSE_CHRONOLOGICAL:
+            if contract.to_metadata()!=_CLOSE_INGRESS_CLOCK.to_metadata():
+                raise ValueError('close ingress clock differs from its immutable versioned bundle')
+            return _CLOSE_INGRESS_CLOCK
         if contract.contract_id == EVENT_LIFECYCLE_V4_CHRONOLOGICAL:
             if contract.to_metadata() != _CHRONOLOGICAL_CLOCK.to_metadata():
                 raise ValueError("chronological clock differs from its immutable versioned bundle")
@@ -215,6 +225,7 @@ def get_event_clock_contract(contract: str | int | EventClockContract) -> EventC
         return contract
     if contract == 4 or contract == EVENT_LIFECYCLE_V4_CHRONOLOGICAL:
         return _CHRONOLOGICAL_CLOCK
+    if contract==5 or contract==EVENT_LIFECYCLE_V5_CLOSE_CHRONOLOGICAL:return _CLOSE_INGRESS_CLOCK
     if isinstance(contract, int):
         try:
             contract = CONTRACT_IDS_BY_CODE[int(contract)]

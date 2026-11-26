@@ -1,4 +1,34 @@
 {
+  "quantity_legacy_source_completion": {
+    "status": "PYTHON_SOURCE_VERIFIED_ARTIFACTS_NOT_BUILT",
+    "date": "2026-11-26 Asia/Saigon",
+    "report": "docs/upgrades/q121-16/QUANTITY_LEGACY_SOURCE_REPORT.md",
+    "source_tests": 1196,
+    "financial_invocations": 45,
+    "public_simulate_invocations": 43,
+    "prepared_scalar_invocations": 2,
+    "actual_python_accounts": 44,
+    "complete_returns": 44,
+    "original_oracle_passes": 38,
+    "cold_oracle_revisions_without_replay": 1,
+    "retained_quantity_behavior_failures": 5,
+    "retained_pre_owner_failures": 1,
+    "retained_oracle_failure_records": 1,
+    "raw_packets_cold": 142,
+    "new_financial_calls_during_cold": 0,
+    "close_contract": "event_lifecycle_v5_close_chronological",
+    "new_close_backend": "explicit_python_only",
+    "frozen_legacy_defaults": "UNCHANGED_HISTORICAL",
+    "all_six_broad_workstreams": "OPEN",
+    "installed": "PENDING",
+    "remaining": [
+      "actual Rust ownership/adaptive/portfolio/close/capacity transport",
+      "current artifacts and exact installed consumers",
+      "cross-feature final acceptance",
+      "prior general carry/correction/async authority clauses"
+    ],
+    "ci_release_calls": 0
+  },
   "owned_nautilus_source_completion": {
     "status": "SOURCE_VERIFIED_ARTIFACTS_NOT_BUILT",
     "date": "2026-11-26 Asia/Saigon",

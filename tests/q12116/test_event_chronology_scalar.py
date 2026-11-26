@@ -121,6 +121,18 @@ def test_scalar_and_public_share_binding_and_static_driver():
     assert scalar.validate_native_scopes is public.validate_native_scopes is validate_native_scopes
 
 
+def test_declared_lot_rules_reach_the_scalar_owner_before_account_construction(prepared,monkeypatch):
+    engine=backend(prepared)
+    class Captured(Exception):pass
+    def create(**kwargs):
+        rules=kwargs['constraints']
+        assert rules.symbols==('A',)
+        assert rules.qty_step[0]==.001 and rules.min_qty[0]==.1 and rules.min_notional[0]==5.
+        raise Captured()
+    monkeypatch.setattr(engine,'_create_reactive_session',create)
+    with pytest.raises(Captured):score(engine,prepared,qty_step=.001,min_qty=.1,min_notional=5.)
+
+
 @pytest.mark.parametrize("scope", UNSUPPORTED_NATIVE_SCOPES)
 @pytest.mark.parametrize("falsey", (False, True))
 def test_native_cancel_all_rejects_each_unencoded_scope(prepared, scope, falsey):

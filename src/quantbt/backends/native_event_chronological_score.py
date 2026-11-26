@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from ..core.event_chronology_contract import EVENT_LIFECYCLE_V4_CHRONOLOGICAL
+from ..core.event_contracts import get_event_clock_contract
 from ..core.orders import OrderAction, OrderActivationPolicy
 from ._native_event_rust import resolve_native_event_backend
 from .native_event_chronological_public import advance_static, static_metadata
@@ -12,10 +12,11 @@ from .native_event_chronological_tape import bind_commands, validate_native_scop
 
 def run_score(backend, *, idx, symbols, compiled, market_arrays, opens_arr,
               contract_sizes, leverages, fee_rates, initial, maint, slip,
-              funding_enabled, trading_days):
+              funding_enabled, trading_days, constraints):
     from .native_event import NativeEventScoreRequirements, _CHRONOLOGY_RUST_CAPABILITIES
 
     profile = backend.config.chronology
+    contract_id=get_event_clock_contract(profile).contract_id
     profile.validate_market(idx, market_arrays, opens_arr)
     ordered, timing = bind_commands(chronology=profile, compiled=compiled, idx=idx)
     from ..core.order_group_policy import validate_fill_group_commands
@@ -37,7 +38,7 @@ def run_score(backend, *, idx, symbols, compiled, market_arrays, opens_arr,
         required.add("native_event_parent_outcomes_v1")
     selection = backend._runtime_route_selection(resolve_native_event_backend(
         requested=backend.config.native_backend, backend_policy=backend.config.backend_policy,
-        workload_id="event_chronological_v4", execution_contract_id=EVENT_LIFECYCLE_V4_CHRONOLOGICAL,
+        workload_id='event_chronological_close_v5' if contract_id.endswith('v5_close_chronological') else "event_chronological_v4", execution_contract_id=contract_id,
         strategy_mode="static_commands", profile="score", bars=len(idx), symbol_count=len(symbols),
         required_capabilities=tuple(sorted(required))))
     if selection.resolved == "rust":
@@ -49,7 +50,7 @@ def run_score(backend, *, idx, symbols, compiled, market_arrays, opens_arr,
         need_context_positions=False, need_context_margin=False)
     owner = backend._create_reactive_session(backend_selection=selection,
         idx=idx, symbols=symbols, market_arrays=market_arrays, opens_arr=opens_arr,
-        volumes_arr=np.zeros_like(opens_arr), constraints=backend._quantity_constraints(symbols),
+        volumes_arr=np.zeros_like(opens_arr), constraints=constraints,
         contract_sizes=contract_sizes, leverages=leverages, fee_rates=fee_rates,
         initial_capital=initial, maintenance_ratio=maint, slippage=slip, use_funding=funding_enabled,
         event_contract=backend.config.execution_contract, chronology=profile,
@@ -61,9 +62,10 @@ def run_score(backend, *, idx, symbols, compiled, market_arrays, opens_arr,
         result = backend._reactive_session_score_result(session=owner, symbol_list=symbols,
             leverages=leverages, requirements=requirements, trading_days=int(trading_days),
             metadata={**backend._backend_selection_metadata(selection), **static_metadata(selection, owner),
-                "backend": "native_event", "engine": "event_v4_compiled_tape_scalar",
-                "execution_contract_id": EVENT_LIFECYCLE_V4_CHRONOLOGICAL,
+                "backend": "native_event", "engine": "event_v5_close_compiled_tape_scalar" if contract_id.endswith('v5_close_chronological') else "event_v4_compiled_tape_scalar",
+                "execution_contract_id": contract_id,
                 "report_level": "score", "compiled_tape_commands": len(ordered),
+                "quantity_constraints":constraints.as_dict(),
                 "compiled_tape_symbols": tuple(symbols), "compiled_tape_fingerprint": compiled.tape_fingerprint,
                 "chronological_command_timing_fingerprint": timing, "use_funding": funding_enabled})
         return result

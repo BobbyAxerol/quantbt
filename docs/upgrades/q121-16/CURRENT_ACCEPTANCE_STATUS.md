@@ -1,5 +1,17 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**26November: quantity/causal-close Python source successor, unbuilt.**
+[Report](QUANTITY_LEGACY_SOURCE_REPORT.md) / [admission](QUANTITY_LEGACY_COMPLETION_ADMISSION.md).
+Declared lot closure, actual stale-safety execution, flat-price false win,
+minimum partial lots, small leaves/targets and scalar instrument transport are
+repaired in named source scope. Explicit V5 close ingress and typed V2/V3
+migration reuse the existing account; owned DCA/conditional portfolio support
+the close profile.1196affected pure;45invocations/44complete accounts;
+39accepted originals or cold oracle revisions and all original FAILs retained.
+142raw packets read cold,0account replay. Frozen legacy defaults stay historical.
+Current artifacts/installed, actual Rust policy transport and final composition
+remain; all six broad groups and whole16.7/16.8OPEN. No CI/release/promotion.
+
 **26November: Nautilus source successor, unbuilt.**
 [Report](OWNED_NAUTILUS_SOURCE_REPORT.md) / [admission](OWNED_NAUTILUS_COMPLETION_ADMISSION.md).
 1176pure/48public invocations;41accepted scoped native originals or cold

@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 import math
 from .event_chronology_contract import ChronologicalOHLCV1
+from .close_ingress import CloseIngressOHLCV1
 from .owned_protection import OwnedProtectionV2
 
 @dataclass(frozen=True)
@@ -29,7 +30,7 @@ class PortfolioConditionalV1:
     reentry: str = 'on_target_change'
     limit_offset_pct: float | None = None
     def __post_init__(self):
-        if type(self.chronology) is not ChronologicalOHLCV1 or type(self.protection) is not OwnedProtectionV2:
+        if type(self.chronology) not in (ChronologicalOHLCV1,CloseIngressOHLCV1) or type(self.protection) is not OwnedProtectionV2:
             raise TypeError('conditional portfolio requires typed chronology and protection')
         PortfolioTargetV1(0.,self.basis)
         if not self.strategy_id or self.strategy_id=='__account__':raise ValueError('portfolio strategy owner required')
@@ -41,7 +42,7 @@ class PortfolioConditionalV1:
             raise ValueError('limit offset must be finite in [0,1)')
     def to_metadata(self):return dict(schema='portfolio-conditional-v1',basis=self.basis,strategy_id=self.strategy_id,
         reentry=self.reentry,limit_offset_pct=self.limit_offset_pct,observation='bar_close',
-        admission='existing_pending_then_target_input_order',effective='next_bar_open',
+        admission='existing_pending_then_target_input_order',effective='next_bar_close_after_funding' if isinstance(self.chronology,CloseIngressOHLCV1) else 'next_bar_open',
         target_supersession='cancel_owned_entry_leaves_keep_protection',
         chronology=self.chronology.to_metadata(),protection=self.protection.to_metadata())
 

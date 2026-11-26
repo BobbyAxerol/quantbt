@@ -5,6 +5,7 @@ from numbers import Real
 from .outcome_source import OutcomeInvalid
 from .position_episodes import near
 from .quantity_lattice import normalize_lot_quantity
+from .entry_basis import updated_entry_basis
 
 
 class BarOutcomeJournalV1:
@@ -21,8 +22,8 @@ class BarOutcomeJournalV1:
         self.limit = limit
         self.quantity_steps = None if quantity_steps is None else tuple(map(float, quantity_steps))
         if self.quantity_steps is not None and (len(self.quantity_steps) != len(self.symbols)
-                or any(not math.isfinite(x) or x <= 0 for x in self.quantity_steps)):
-            raise ValueError("positive aligned quantity steps required")
+                or any(not math.isfinite(x) or x < 0 for x in self.quantity_steps)):
+            raise ValueError("nonnegative aligned quantity steps required")
 
     def append(self, bar, kind, symbol, before, after, quantity=0., price=0.,
                gross=0., fee=0., funding=0., adjustment=0., fill_index=-1, reason=""):
@@ -46,7 +47,7 @@ class BarOutcomeJournalV1:
         if not quantity or price <= 0 or fee < 0:
             raise OutcomeInvalid("nonzero committed quantity and positive execution price required")
         after = before + quantity
-        if self.quantity_steps is not None:
+        if self.quantity_steps is not None and self.quantity_steps[symbol]>0.:
             normalize_lot_quantity(quantity, self.quantity_steps[symbol])
             after = normalize_lot_quantity(after, self.quantity_steps[symbol])
         basis = self.basis[symbol]
@@ -64,7 +65,7 @@ class BarOutcomeJournalV1:
         elif recorded_money_precision is not None:
             raise OutcomeInvalid("native precision requires an actual recorded gross witness")
         if before == 0 or not reducing:
-            self.basis[symbol] = (abs(before) * basis + abs(quantity) * price) / abs(after)
+            self.basis[symbol]=updated_entry_basis(before,basis,quantity,price,after)
         elif after == 0:
             self.basis[symbol] = 0.
         elif (after > 0) != (before > 0):

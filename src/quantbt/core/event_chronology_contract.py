@@ -12,6 +12,7 @@ from .generated_chronology_contracts import CHRONOLOGY_BUNDLE_FINGERPRINT, CHRON
 
 
 EVENT_LIFECYCLE_V4_CHRONOLOGICAL = "event_lifecycle_v4_chronological"
+CHRONOLOGICAL_CONTRACT_IDS=frozenset((EVENT_LIFECYCLE_V4_CHRONOLOGICAL,'event_lifecycle_v5_close_chronological'))
 
 
 def chronology_clock_spec():

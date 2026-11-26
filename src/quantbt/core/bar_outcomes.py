@@ -37,8 +37,8 @@ def produce_bar_outcomes(result, source):
     if metadata.get("native_account_currency") != source.currency:
         raise OutcomeInvalid("committed bar declared accounting currency mismatch")
     if (source.family == "event" and source.backend=='python' and (metadata.get("native_event_backend_resolved") != "python"
-            or metadata.get("execution_contract_id") != "event_lifecycle_v4_chronological")):
-        raise OutcomeInvalid("committed event source requires Python chronological V4")
+            or metadata.get("execution_contract_id") not in ("event_lifecycle_v4_chronological","event_lifecycle_v5_close_chronological"))):
+        raise OutcomeInvalid("committed event source requires a qualified Python chronological contract")
     if source.family=='event' and source.backend=='nautilus':
         from .nautilus_execution_facts import NautilusExecutionFactsV1
         facts=metadata.get('nautilus_execution_facts_v1');marks=metadata.get('nautilus_native_account_marks_v1')
@@ -76,7 +76,7 @@ def produce_bar_outcomes(result, source):
     episodes = PositionEpisodesV1(source)
     basis = BarOutcomeJournalV1(source.symbols, source.multipliers,
         quantity_steps=metadata.get('bar_outcome_policy_v1',{}).get('native_quantity_steps')
-        if source.backend=='nautilus' else None)
+        if source.backend=='nautilus' else metadata.get('bar_outcome_policy_v1',{}).get('quantity_steps'))
     cursor = fill_cursor = 0
     gross_total = fee_total = funding_total = adjustment = terminated_unrealized = 0.
     terminations = adjustments = 0

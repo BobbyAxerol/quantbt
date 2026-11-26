@@ -57354,6 +57354,30 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Quantity/legacy successor admission /2026-11-26Asia/Saigon.**
+[Finite admission](../docs/upgrades/q121-16/QUANTITY_LEGACY_COMPLETION_ADMISSION.md)
+follows9e8cc348. Reproduce/fix declared-lattice Python inventory/episode/cycle
+precision, repair causally decidable legacy close timing under an explicit new
+math contract and provide ordered migration for unknowable limit/safety paths.
+Frozen histories/defaults stay unchanged; no warning-only numerical PASS.
+Public controls remain NOT_ADMITTED until exact independent oracles are frozen.
+No new native producer/build/CI/release; Rust/installed/final remain OPEN.
+All prior source/native accounts/FAILs/costs and owner changes remain protected.
+
+**Quantity/causal-close source checkpoint /2026-11-26Asia/Saigon.**
+[Report](../docs/upgrades/q121-16/QUANTITY_LEGACY_SOURCE_REPORT.md) records
+declared-lot closure/stale-safety, stable-basis false-win, minimum partial-lot,
+small leaves/target and scalar instrument-transport repairs. Explicit V5 close
+ingress/typed V2/V3 migration shares the existing account; owned DCA/conditional
+portfolio support close timing.1196affected pure;45invocations/44complete
+accounts/39accepted originals or cold oracle revisions;142raw packets read
+cold,0successful replay. Five quantity failures, one pre-owner failure and one
+incorrect funding episode oracle remain unchanged. Exact source generations,
+FAILs/costs and owner changes retained. All six broad groups remain OPEN for
+actual Rust policy transport, current artifacts/installed and final composition;
+prior carry/correction/async authority and181/3/126/16.7/16.8 are not promoted.
+Full inherited two-read host scratch custody/local commit required before exit.
+
 **Actual Nautilus owned-cycle source successor /2026-11-26Asia/Saigon.**
 [Prospective admission](../docs/upgrades/q121-16/OWNED_NAUTILUS_COMPLETION_ADMISSION.md)
 and [report](../docs/upgrades/q121-16/OWNED_NAUTILUS_SOURCE_REPORT.md) follow615411a.
