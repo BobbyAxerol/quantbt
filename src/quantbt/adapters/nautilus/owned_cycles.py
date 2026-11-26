@@ -325,12 +325,18 @@ class NautilusOwnedCycles:
             c=state.command
             if (c.symbol!=symbol or c.order_type is not OrderType.STOP_MARKET
                     or state.order is None or not self.live(state) or state.stop_latched):continue
-            crossed=price>=c.trigger_price if c.side is OrderSide.BUY else price<=c.trigger_price
+            # A command records submitted intent. Native accepted working state
+            # owns activation, including any acknowledged trigger update.
+            trigger=number(state.order.trigger_price)
+            if not math.isfinite(trigger) or trigger<=0.:
+                raise RuntimeError('persistent native working stop trigger is invalid')
+            crossed=price>=trigger if c.side is OrderSide.BUY else price<=trigger
             if not crossed and not state.facts.ever_filled:continue
             if state.role!='sl' or identity(c) not in self.cycles:
                 raise RuntimeError('persistent native stop requires an actual owned stop-loss lease')
             state.stop_latched=True;state.stop_market_pending=True
-            self.event(c,'stop_activation','LATCHED',original_trigger=c.trigger_price,
+            self.event(c,'stop_activation','LATCHED',original_trigger=trigger,
+                submitted_trigger=c.trigger_price,trigger_authority='native_working_order',
                 observed_quote=price,native_client_order_id=state.native_id,
                 continuation='native_cancel_ack_then_market_IOC')
             key=identity(c);already_syncing=key in self.syncing

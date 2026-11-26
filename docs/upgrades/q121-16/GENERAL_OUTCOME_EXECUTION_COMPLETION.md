@@ -1,5 +1,14 @@
 # General outcome and execution completion
 
+**Working-stop authority:** [report](NAUTILUS_TRIGGER_AUTHORITY_REPORT.md)
+joins2025pure per current705target and409originals cold. Six actual native
+accounts verify tighten/loosen/empty supply and exact fees/cash/closed episodes.
+Two original policy controls passed; the stale-trigger hypothesis was not
+reproduced on cancel/replace and the false ACK oracle was corrected cold.
+Source now trusts validated native working triggers. Exact installed/custody
+requirements apply. General outcome/restore/native margin/async/FX/hedge and
+whole requested completion remain required; this gate is not a scope waiver.
+
 **Current cross-endpoint composition:** [report](CROSS_ENDPOINT_READBACK_REPORT.md)
 joins1533fresh pure source/per current target and403original packet paths,
 including58reference/Numba/event bar returns. Exact09reuse gives2015unique

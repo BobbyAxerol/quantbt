@@ -1,4 +1,56 @@
 {
+  "native_working_trigger": {
+    "status": "WORKING_NATIVE_TRIGGER_QUALIFIED_EXIT_CUSTODY_REQUIRED",
+    "base_commit": "ac2bbc19d78fc61d1355c2edd90eccffb87dcf89",
+    "report": "docs/upgrades/q121-16/NAUTILUS_TRIGGER_AUTHORITY_REPORT.md",
+    "lane": ".maturin/q121-16-8/attempt-002/nautilus-trigger-authority-11",
+    "source_members": 705,
+    "identical_core_members": 704,
+    "changed_members": [
+      "src/quantbt/adapters/nautilus/owned_cycles.py"
+    ],
+    "pure_nodes_per_target": 2025,
+    "prior_original_packets_per_target": 403,
+    "new_original_packets_per_target": 6,
+    "union_original_packets_per_target": 409,
+    "new_public_calls": 6,
+    "new_physical_accounts": 6,
+    "new_actual_fills": 12,
+    "accepted_complete_returns": 6,
+    "successful_account_replays": 0,
+    "original_false_ACK_oracle_failures": 2,
+    "expected_red_failures": 9,
+    "unexecuted_lock_refusals": 1,
+    "financial_work_ledger": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/nautilus-trigger-authority-11/financial-work-ledger.json",
+    "financial_work_ledger_sha256": "cdbb9a83abbe0d5ede02e9bfdf37b9411ff789e23c50c41a5525e1f0683d7376",
+    "current_installed_manifest": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/nautilus-trigger-authority-11/installed.json",
+    "current_installed_manifest_sha256": "535bdddc674f9b1fc2af4a647a2e078ebab46f8619ad8d88c5c58247264d70e3",
+    "core_artifacts": {
+      "sdist": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/nautilus-trigger-authority-11/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "3c68df066ea5367bac95171bb62d821e6a35af5f56e6e97095c2613a0a93ac87"
+      },
+      "sdist-wheel": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/nautilus-trigger-authority-11/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "1f19c09c636a8504586882a66caeaf8e3ed02d800925eb88cd02b86f4aae00f5"
+      },
+      "wheel": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/nautilus-trigger-authority-11/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "1f19c09c636a8504586882a66caeaf8e3ed02d800925eb88cd02b86f4aae00f5"
+      }
+    },
+    "native_builds": 0,
+    "compiled_numba_kernels_executed": 0,
+    "original_policy_matching_defect_reproduced": false,
+    "native_working_authority_hardened": true,
+    "scoped_installed_qualified": true,
+    "whole_requested_program_complete": false,
+    "whole_general_outcome_complete": false,
+    "durable_financial_restore_complete": false,
+    "whole_native_general_margin_complete": false,
+    "ci_release_push_calls": 0,
+    "cleanup_required": ".maturin/q121-16-8/attempt-002/nautilus-trigger-authority-11/closure/final-validation.json"
+  },
   "cross_endpoint_readback": {
     "status": "CURRENT_CROSS_ENDPOINT_QUALIFIED_EXIT_CUSTODY_REQUIRED",
     "base_commit": "f44d756edb82d77540b27cdbf07199fa6f5d31ab",

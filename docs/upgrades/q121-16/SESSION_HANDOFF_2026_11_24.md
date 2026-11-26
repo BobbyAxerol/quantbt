@@ -1,5 +1,21 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Current working-trigger checkpoint:** read
+[report](NAUTILUS_TRIGGER_AUTHORITY_REPORT.md),
+[correction](NAUTILUS_TRIGGER_AUTHORITY_CORRECTION.md),
+[result](nautilus_trigger_authority_result.json) and required
+`nautilus-trigger-authority-11/exit-custody.json` first.705core1f19c09c/
+sdist3c68df06/native04;2025pure source/per target,409originals cold per target.
+Six actual accounts/twelve fills, zero successful replay. Original policy
+repricing hypothesis was refuted by actual cancel/replace; two false ACK
+oracle FAILs remain. Native working-trigger validation/activation is hardened.
+Current11targets supersede09sites only after exact host custody/cleanup;
+preserve06wheel-native04, all artifacts/evidence/archive. This is not full
+completion: imported/product/shared-owner outcomes, durable account restore,
+native forced-fill margin/async/FX/hedge and standalone stops remain required.
+Continue actual capability implementation under the existing authorization;
+noCI/release/arb/book/FFI/default promotion.
+
 **Current cross-endpoint checkpoint:** first read
 [report](CROSS_ENDPOINT_READBACK_REPORT.md), [result](cross_endpoint_readback_result.json)
 and `cross-endpoint-readback-10/exit-custody.json`. Same705core1d29195f/native04;

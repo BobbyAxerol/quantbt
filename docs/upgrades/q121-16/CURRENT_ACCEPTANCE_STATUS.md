@@ -1,5 +1,15 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**26NovemberUTC: native working-trigger authority.**
+[Report](NAUTILUS_TRIGGER_AUTHORITY_REPORT.md) /
+[result](nautilus_trigger_authority_result.json):705core1f19c09c/sdist3c68df06/
+native04,2025pure per source/current target,409distinct originals cold per target.
+Six actual accounts/twelve fills; two original successes reused after a false
+ACK_UPDATED oracle was corrected cold. Policy repricing defect not reproduced;
+source hardens native working-trigger authority. Named two-read host custody/
+cleanup required; retire only exact inactive09sites and11scratch. General
+outcome/restore/native margin/async/FX/hedge and whole16.7/16.8remain required.
+
 **26NovemberAsia/Saigon: cross-endpoint current regression/readback.**
 [Report](CROSS_ENDPOINT_READBACK_REPORT.md) / [result](cross_endpoint_readback_result.json):
 unchanged705core1d29195f/sdistf8bec5ab/native04;1533fresh pure source/per target,

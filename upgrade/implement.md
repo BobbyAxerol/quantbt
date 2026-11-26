@@ -57354,6 +57354,19 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native working-trigger authority /2026-11-26UTC.**
+[Admission](../docs/upgrades/q121-16/NAUTILUS_TRIGGER_AUTHORITY_ADMISSION.md)
+follows ac2bbc1. [Report](../docs/upgrades/q121-16/NAUTILUS_TRIGGER_AUTHORITY_REPORT.md)
+and [correction](../docs/upgrades/q121-16/NAUTILUS_TRIGGER_AUTHORITY_CORRECTION.md):
+original two actual policy cases passed; cancel/replace refutes the proposed
+stale-trigger defect on that path. False ACK_UPDATED oracle FAILs preserved,
+corrected cold, no successful replay. Controller now validates actual native
+working trigger. Six actual accounts/twelve fills;2025pure per source/current
+target,409originals cold per target.705core1f19c09c/sdist3c68df06/native04.
+Named two-read host cleanup and local commit required; exact inactive09sites
+and11scratch only. Wider outcome/restore/native margin/async/FX/hedge and
+whole16.7/16.8remain required. NoCI/release/default promotion.
+
 **Cross-endpoint current readback /2026-11-26Asia/Saigon.**
 [Admission](../docs/upgrades/q121-16/CROSS_ENDPOINT_READBACK_ADMISSION.md) follows
 f44d756. [Report](../docs/upgrades/q121-16/CROSS_ENDPOINT_READBACK_REPORT.md) /

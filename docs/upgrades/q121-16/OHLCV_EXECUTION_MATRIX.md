@@ -1,5 +1,12 @@
 # Current OHLCV execution and reporting matrix
 
+**Working native trigger authority:** [report](NAUTILUS_TRIGGER_AUTHORITY_REPORT.md)
+qualifies705core1f19c09c/sdist3c68df06/native04,2025pure and409original packets
+cold per current target. Six actual native policy/empty-supply accounts pass
+fill/money/outcome checks; repricing defect hypothesis not reproduced, false
+ACK oracle corrected cold. Controller uses validated native working trigger.
+General outcome/restore/native margin/async/FX/hedge remain required.
+
 **Current cross-endpoint verification:** [report](CROSS_ENDPOINT_READBACK_REPORT.md)
 joins current705core/native04 with1533fresh pure source/per target and403
 original packet paths in the current union. Includes58reference/Numba/event

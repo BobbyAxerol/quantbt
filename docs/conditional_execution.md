@@ -1,5 +1,13 @@
 # Conditional orders and portfolio execution assumptions
 
+**Current native working-trigger check:** [report](upgrades/q121-16/NAUTILUS_TRIGGER_AUTHORITY_REPORT.md)
+verifies six actual long/short policy accounts, including zero liquidity at a
+stop crossing. Activation reads the accepted native working trigger; recorded
+events retain the submitted trigger too.2025pure checks and409original packets
+per current installed target retain prior V4/V5/portfolio/intrabar boundaries.
+General margin/async/FX/hedge/outcome/restore remain OPEN. Declared OHLC/OLHC
+price paths do not establish observed intrabar order.
+
 **Current full execution readback:** [report](upgrades/q121-16/CROSS_ENDPOINT_READBACK_REPORT.md)
 joins unchanged705core1d29195f/native04 with1533fresh pure checks per source/
 target and403original packet paths in the current cold union. Intrabar,

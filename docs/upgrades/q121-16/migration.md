@@ -1,5 +1,14 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**Current working-trigger hardening:** [report](NAUTILUS_TRIGGER_AUTHORITY_REPORT.md)
+joins705core1f19c09c/sdist3c68df06/native04,2025pure and409originals cold per
+target. Existing opt-in owned stop profile uses the native working trigger;
+activation events retain both `original_trigger` (effective at activation)
+and `submitted_trigger`. Policy repricing already used cancel/replace; no
+historical matching defect was established by these controls. Defaults and
+Python V4/V5 static linear perpetual certification keep their existing scope.
+General outcome/restore/native margin/async/FX/hedge remain OPEN; noCI/release.
+
 **Current full execution readback:** [report](CROSS_ENDPOINT_READBACK_REPORT.md)
 keeps705core1d29195f/sdistf8bec5ab/native04, with1533fresh pure per source/
 target and403original packet paths in the current union. No default or
