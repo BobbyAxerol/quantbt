@@ -1,5 +1,16 @@
 # Session Handoff: Q121 Local Acceptance
 
+**26November margin source successor:** first read
+[strategy margin report](STRATEGY_MARGIN_PAIR_REPORT.md) and
+[result](strategy_margin_pair_result.json), then require its named
+`strategy-margin-pair-05/exit-custody.json`. Source704/273pure,
+12public invocations/34actual owners/11complete comparison returns,
+42original packets cold. Both isolated/cross Python V4/V5 models are implemented;
+actual fills/residual/writeoff and outcome defects have retained failures and
+named successors. New artifacts and broader native/general outcomes/restore
+remainOPEN.697-member installed checkpoint47590f3below retains earlier scope.
+NoCI/release/default promotion. Preserve owner plan hunk and guide.
+
 **26November current execution successor:** use the
 [six-group installed report](SIX_EXECUTION_FINAL_REPORT.md),
 [machine result](six_execution_final_result.json) and its required

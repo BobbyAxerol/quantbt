@@ -95,6 +95,9 @@ def execute_native_event_lifecycle(
     )
 
     validate_native_order_ambiguity_limit(native_order_ambiguity_capture_limit)
+    from ..core.liquidation_closeout import require_closeout_support
+    require_closeout_support(account.liquidation_execution,
+        chronology=execution_contract,native_backend=native_backend)
     from ..core.owned_protection import expand_owned_brackets
     commands=expand_owned_brackets(commands)
     if (native_order_ambiguity_capture_limit is not None
@@ -160,6 +163,8 @@ def execute_native_event_lifecycle(
         required_capabilities=required,
         metadata=(
             (() if chronology is None else (("chronology_profile_fingerprint", chronology.fingerprint),))
+            + (() if account.liquidation_execution is None else
+               (("liquidation_execution_fingerprint",account.liquidation_execution.identity),))
             + tuple(native_order_ambiguity_request_metadata(native_order_ambiguity_capture_limit).items())
         ),
     )

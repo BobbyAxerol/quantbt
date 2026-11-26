@@ -373,6 +373,12 @@ class EndpointConfig:
 
         validate_native_order_ambiguity_limit(self.native_order_ambiguity_capture_limit)
         validate_bar_execution_configuration(self.mode,self.execution_contract,backend=self.backend,portfolio_mode=self.portfolio_mode)
+        if self.account.liquidation_execution is not None:
+            if self.mode != 'orders' or self.backend != 'native_event':
+                raise NotImplementedError('executed liquidation is qualified through static chronological orders only')
+            from .core.liquidation_closeout import require_closeout_support
+            require_closeout_support(self.account.liquidation_execution,
+                chronology=self.execution_contract,native_backend=self.native_backend)
         from .core.nautilus_liquidity import is_native_candle_profile
         native_candle=is_native_candle_profile(self.execution_contract)
         if self.backend=='nautilus' and self.execution_contract is not None and not native_candle:
@@ -2581,6 +2587,7 @@ class QuantBTEndpoint:
         outcome_plan=None,
         venue_binding=None,
         information_view=None,
+        strategy_margin_plan=None,
     ):
         """
         Run the configured backtest and store the result.
@@ -2623,6 +2630,24 @@ class QuantBTEndpoint:
         """
         mode = self.config.mode.lower().strip()
         _validate_native_order_ambiguity_config(self.config)
+        if strategy_margin_plan is not None:
+            if any(value is not None for value in (signal, signal_col, positions, orders, strategy,
+                    basket, closes, highs, lows, hedge_ratios, datetime_index, params, param_ranges, chain,
+                    instruments, packages, strategy_run, intent, intent_cols, session_tape,
+                    funding_event_timestamps, funding_event_rates, fill_replay, funding_replay,
+                    underlying, hedge_policy, net_option_delta, settlement_events, conversion_rates,
+                    prepared_cache, prepared_market, prepared_instruments, meta_history, financial_request,
+                    outcome_plan, venue_binding, information_view)) or calendar_contract != 'legacy_v1':
+                raise ValueError('strategy margin accepts only data, symbols, explicit order_commands and its typed plan')
+            if any(self.config.metadata.get(key) is not None for key in
+                   ('financial_contract', 'event_accounting_backend', 'fill_replay_accounting_backend')):
+                raise ValueError('strategy margin requires the linear bar account contract')
+            from .api.strategy_margin import run_comparison
+            self.result = None
+            self.engine = None
+            self.result = run_comparison(self, plan=strategy_margin_plan, data=data,
+                commands=order_commands, symbols=symbols)
+            return self.result
         if self.config.native_order_ambiguity_capture_limit is not None:
             if orders is not None and len(orders):
                 raise NotImplementedError("native order ambiguity capture requires OrderCommand inputs, not OrderIntent")
@@ -2841,7 +2866,13 @@ class QuantBTEndpoint:
         """
         result = self.backtest(*args, **kwargs)
         if show_order_logs:
-            _print_order_logs(result, mode=order_log_mode, limit=order_log_limit)
+            from .core.strategy_margin_result import StrategyMarginResultV1
+            if isinstance(result, StrategyMarginResultV1):
+                for account in result.accounts:
+                    print(account.account_id)
+                    _print_order_logs(account.result, mode=order_log_mode, limit=order_log_limit)
+            else:
+                _print_order_logs(result, mode=order_log_mode, limit=order_log_limit)
         return result
 
     def full_report(self, trading_days: int = 365, scope: str = "auto", *, reporting=None) -> Dict:
@@ -2863,6 +2894,11 @@ class QuantBTEndpoint:
         RuntimeError
             If no backtest has been run yet.
         """
+        from .core.strategy_margin_result import StrategyMarginResultV1
+        if isinstance(self.result, StrategyMarginResultV1):
+            if reporting is not None or scope != 'auto':
+                raise ValueError('select an actual margin account for scoped/custom reporting')
+            return self.result.summary()
         if self.config.metadata.get("financial_contract") == "native_currency_v1":
             if self.config.mode == "walk_forward":
                 return self._require_result().full_report(trading_days=trading_days, scope=scope, reporting=reporting)
@@ -2883,6 +2919,12 @@ class QuantBTEndpoint:
         This intentionally mirrors the convenience style of legacy
         `BacktestEngine.analyze()` without forcing a plot.
         """
+        from .core.strategy_margin_result import StrategyMarginResultV1
+        if isinstance(self.result, StrategyMarginResultV1):
+            import json
+            report = self.full_report(scope=scope, reporting=reporting)
+            print(json.dumps(report, indent=2, default=str, allow_nan=False))
+            return report
         if self.config.metadata.get("financial_contract") == "native_currency_v1":
             import json
             rpt = self.full_report(trading_days=trading_days, scope=scope, reporting=reporting)

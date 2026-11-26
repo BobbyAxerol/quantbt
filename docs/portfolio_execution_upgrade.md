@@ -1,5 +1,14 @@
 # General portfolio execution upgrade
 
+**Strategy margin comparison:** [public contract](strategy_margin.md) and
+[source report](upgrades/q121-16/STRATEGY_MARGIN_PAIR_REPORT.md) add explicit
+isolated strategy accounts and an actual pooled cross NETTING account through
+existing static `orders` backtest/simulate. Both share one immutable market;
+forced fills/fees/residual, buying power, contagion, funding and conditional
+orders have named Python V4/V5 controls.704-source artifacts remain pending.
+This does not change ordinary portfolio allocation/close-target behavior or
+certify independent hedge, spot-loan/FX or native general-margin accounts.
+
 **Current installed qualification:** [report](upgrades/q121-16/SIX_EXECUTION_FINAL_REPORT.md)
 closes the named conditional adapter/ownership/adaptive/clock artifact gates
 on core91ab77ad/native9e29b7ef. Explicit longshort `PortfolioConditionalV1` supports

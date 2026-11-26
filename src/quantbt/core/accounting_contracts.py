@@ -140,7 +140,19 @@ def build_native_accounting_audit(
 
     liquidation_rows: list[dict[str, object]] = []
     liquidation_bar = int(getattr(result, "liquidation_bar", -1))
-    if bool(getattr(result, "liquidated", False)) and 0 <= liquidation_bar < n_bars:
+    executed_closeout = (getattr(result, 'metadata', {}) or {}).get('liquidation_execution_v1') is not None
+    insolvency_writeoff = np.zeros(n_bars, dtype=np.float64)
+    if executed_closeout and bool(getattr(result, 'liquidated', False)) and 0 <= liquidation_bar < n_bars:
+        from .liquidation_closeout_audit import audit_closeout
+        point = result.metadata.get('chronological_liquidation_v1')
+        if point is None:
+            raise ValueError('executed liquidation point witness missing')
+        insolvency_writeoff[liquidation_bar], row = audit_closeout(result, point=point,
+            bar=liquidation_bar, index=index, symbols=symbols, multipliers=contract_size,
+            fills=fills_by_bar.get(liquidation_bar, ()), positions=position_path,
+            realized=realized_path, fees=cumulative_fees, funding=cumulative_funding, tolerance=tolerance)
+        liquidation_rows.append(row)
+    elif bool(getattr(result, "liquidated", False)) and 0 <= liquidation_bar < n_bars:
         # This is a non-trade terminal allocation, never an invented exit fill.
         # Preserve position PnL while independently projecting flat inventory.
         point = (getattr(result, "metadata", {}) or {}).get("chronological_liquidation_v1")
@@ -194,6 +206,8 @@ def build_native_accounting_audit(
     )
     if terminal_position_pnl is not None:
         expected_equity += np.cumsum(terminal_position_pnl)
+    if executed_closeout:
+        expected_equity += np.cumsum(insolvency_writeoff)
 
     signed_notional = position_path * closes * contract_size.reshape(1, -1)
     long_notional = np.where(signed_notional > 0.0, signed_notional, 0.0).sum(axis=1)
@@ -230,6 +244,9 @@ def build_native_accounting_audit(
         index=index,
     )
     ledger.index.name = "timestamp"
+    if executed_closeout:
+        ledger['insolvency_writeoff'] = insolvency_writeoff
+        ledger['cumulative_insolvency_writeoff'] = np.cumsum(insolvency_writeoff)
     if terminal_position_pnl is not None:
         ledger["terminal_position_pnl"] = terminal_position_pnl
         ledger["cumulative_terminal_position_pnl"] = np.cumsum(terminal_position_pnl)

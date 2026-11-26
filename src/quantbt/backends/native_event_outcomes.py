@@ -17,6 +17,8 @@ def _policy(owner, currency):
         use_funding=owner.use_funding, multipliers=owner.contract_sizes.tolist(),
         leverages=owner.leverages.tolist(), fees=owner.fee_rates.tolist(),
         quantity_constraints=owner.constraints.as_dict())
+    if getattr(owner,'liquidation_execution',None) is not None:
+        value['liquidation_execution_v1']=owner.liquidation_execution.to_metadata()
     if getattr(owner,'_native_owned_configured',False):
         from ..core.generated_owned_execution_contracts import OWNED_EXECUTION_FINGERPRINT
         value['owned_execution_fingerprint']=OWNED_EXECUTION_FINGERPRINT

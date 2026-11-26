@@ -40,11 +40,15 @@ def attach_python_result(result, owner):
     if policy != owner._bar_outcome_policy or _market(owner, policy) != owner._bar_outcome_market:
         raise OutcomeInvalid("Python bar accounting inputs changed after capture preparation")
     result.metadata.update(native_event_backend_resolved="python", native_account_currency=owner._bar_outcome_currency)
+    if owner.liquidation_execution is not None:
+        result.metadata['liquidation_execution_v1']=owner.liquidation_execution.to_metadata()
     bind_bar_outcome_source(result, journal=journal, family="event", backend="python",
         currency=owner._bar_outcome_currency, policy=dict(execution_policy=hashlib.sha256(policy.encode()).hexdigest(),
             market=owner._bar_outcome_market, chronology=owner.chronology.to_metadata(),
             quantity_steps=tuple(map(float,owner.constraints.qty_step)),
-            basis_arithmetic='stable_incremental_weighted_mean_v1'))
+            basis_arithmetic='stable_incremental_weighted_mean_v1',
+            **({'liquidation_execution_v1':owner.liquidation_execution.to_metadata()}
+               if owner.liquidation_execution is not None else {})))
 
 
 def attach_intrabar_result(result, *, engine, tape, account, backend, multiplier):

@@ -134,6 +134,7 @@ class AccountConfig:
     oms_mode: OmsMode = OmsMode.NETTING
     margin_buffer: float = 0.0
     metadata: Dict = field(default_factory=dict)
+    liquidation_execution: object = None
 
     def __post_init__(self) -> None:
         if not isfinite(self.initial_capital) or self.initial_capital <= 0.0:
@@ -144,6 +145,11 @@ class AccountConfig:
             raise ValueError("maintenance_ratio must be >= 0")
         if not isfinite(self.margin_buffer) or self.margin_buffer < 0.0:
             raise ValueError("margin_buffer must be >= 0")
+        if self.liquidation_execution is not None:
+            from .liquidation_closeout import LiquidationCloseoutV1
+            if type(self.liquidation_execution) is not LiquidationCloseoutV1:
+                raise TypeError('typed LiquidationCloseoutV1 required')
+            self.liquidation_execution.__post_init__()
 
     @property
     def initial_buying_power(self) -> float:

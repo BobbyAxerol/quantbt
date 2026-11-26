@@ -379,3 +379,13 @@ liquidation, hidden queue priority, observed RFQ access, inverse order matching,
 arbitrary full-WFO recovery, fsync/OS-crash survival or economics beyond the
 corresponding qualified tuple. Synthetic/observed/calibrated statuses remain
 separate. Q121-15's27 inconclusive benchmark comparisons remain inconclusive.
+# Strategy margin source migration
+
+Select [StrategyMarginPlanV1](../../strategy_margin.md) explicitly on existing
+`orders`/Python V4/V5 backtest/simulate to compare isolated and cross accounts.
+Capital must sum to endpoint capital; choose `mode='both'` for both results.
+Use the new explicit actual-fill liquidation policy for this model; omission
+keeps historical zero-equity termination. Legacy V2/V3 remains reproducible;
+new chronology verification uses explicit V4/V5. New704-source installed proof
+is pending; broader native/general outcome/restore limits remain in the
+[source report](STRATEGY_MARGIN_PAIR_REPORT.md). No default migration occurred.

@@ -49,6 +49,10 @@ from importlib import import_module
 
 
 _LAZY_EXPORTS = {
+    "LiquidationCloseoutV1": (".core.liquidation_closeout", "LiquidationCloseoutV1"),
+    "StrategyCapitalV1": (".core.strategy_margin_plan", "StrategyCapitalV1"),
+    "StrategyMarginPlanV1": (".core.strategy_margin_plan", "StrategyMarginPlanV1"),
+    "StrategyMarginResultV1": (".core.strategy_margin_result", "StrategyMarginResultV1"),
     "ConditionalProtectionWarning": (".core.ohlcv_sequence_notice", "ConditionalProtectionWarning"),
     "UnorderedOHLCVWarning": (".core.ohlcv_sequence_notice", "UnorderedOHLCVWarning"),
     "FinancialActionPlanV1": (".core.financial_action", "FinancialActionPlanV1"),

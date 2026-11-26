@@ -284,3 +284,13 @@ and the [in-progress completion program](upgrades/q121-16/SIX_WORKSTREAM_PROGRES
 Its source controls pass; the earlier wheel/sdist do not include this addition.
 General adaptive, portfolio target+conditional and native compositions remain
 pending. Historical execution assumptions below retain their exact scope.
+# Strategy margin comparison successor
+
+[Isolated/cross strategy margin](strategy_margin.md) uses the existing Python
+V4/V5 order matcher and independent actual accounts on common immutable data.
+Both paths/clocks qualify TP/SL/OCO with a still-pending other-strategy limit;
+global group IDs prevent cross-strategy alias cancellation. Explicit actual
+liquidation closes through the shared fill commit, preserves residual and
+halts that account. Partial-liquidation/native general-margin remain OPEN.
+See [source evidence](upgrades/q121-16/STRATEGY_MARGIN_PAIR_REPORT.md);
+704-member artifacts are pending at this checkpoint.

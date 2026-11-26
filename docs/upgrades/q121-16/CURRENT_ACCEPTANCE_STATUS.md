@@ -1,5 +1,16 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**26November: isolated/cross strategy margin source successor, unbuilt.**
+[Report](STRATEGY_MARGIN_PAIR_REPORT.md) / [result](strategy_margin_pair_result.json):
+704source/273pure;12public invocations/34actual physical Python owners,
+11complete accepted comparison returns, one retained original audit failure
+prefix and one complete result repaired cold.42original packets cold, no
+successful account replay. Both explicit models, real forced fills/residual,
+funding and four V4/V5/path conditional geometries are source-qualified.
+Current697installed pair retains its earlier scope; new artifact gate and wider
+native/general outcome/restore remainOPEN. Required two-read terminal custody
+is named in the result; noCI/release/default promotion.
+
 **26November: general-action/partial-native installed successor.**
 [Report](GENERAL_INSTALLED_QUALIFICATION_REPORT.md) /
 [result](general_installed_qualification_result.json):697-member core4782d5cd/

@@ -167,7 +167,24 @@ def produce_bar_outcomes(result, source):
             near(unrealized,marks[bar][2],'native complete per-symbol unrealized')
         near(source.initial_equity + gross_total - fee_total - funding_total + unrealized + terminated_unrealized + adjustment,
              float(result.equity.iloc[bar]), "bar complete cash/realized/MTM equity path")
-    if fill_cursor != source.fill_count or adjustments != int(source.liquidated):
+    closeout = metadata.get('bar_outcome_policy_v1', {}).get('liquidation_execution_v1')
+    expected_adjustments = int(source.liquidated)
+    if closeout is not None:
+        if (source.family, source.backend) != ('event', 'python') or closeout != metadata.get('liquidation_execution_v1'):
+            raise OutcomeInvalid('executed liquidation outcome policy authority mismatch')
+        expected_adjustments = 0
+        if source.liquidated:
+            from .accounting_contracts import build_native_accounting_audit
+            try:
+                audit = build_native_accounting_audit(result, contract_sizes=source.multipliers)
+            except (ValueError, KeyError, TypeError) as error:
+                raise OutcomeInvalid('executed liquidation outcome audit: '+str(error)) from error
+            if terminations or not audit.invariants['passed']:
+                raise OutcomeInvalid('executed liquidation requires actual forced fills and reconciled cash')
+            credit = float(audit.liquidation_report.iloc[0]['insolvency_writeoff'])
+            expected_adjustments = int(credit > 0.)
+            near(adjustment, credit, 'actual separate liquidation insolvency credit')
+    if fill_cursor != source.fill_count or adjustments != expected_adjustments:
         raise OutcomeInvalid("bar complete fill/liquidation population mismatch")
     for left, right in zip(basis.unrealized(result.closes.iloc[-1].to_numpy()), source.terminal_unrealized):
         if native_cash:validate_money_quantization(right,left,precision)

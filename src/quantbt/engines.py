@@ -140,6 +140,12 @@ class BacktestEngineV2:
         self.target_runtime = str(target_runtime).lower().strip()
         self.signals = signals
         self.account = account or AccountConfig(initial_capital=100_000.0)
+        if self.account.liquidation_execution is not None and self.backend != 'native_event':
+            raise NotImplementedError('executed liquidation requires the explicit chronological event owner')
+        if self.account.liquidation_execution is not None:
+            from .core.liquidation_closeout import require_closeout_support
+            require_closeout_support(self.account.liquidation_execution,
+                chronology=execution_contract,native_backend=native_backend)
         self.execution = execution or ExecutionConfig()
         self.fee_rate = float(fee_rate)
         self.use_funding = bool(use_funding)
@@ -272,7 +278,7 @@ class BacktestEngineV2:
     def _run_native_event(self) -> BacktestResultV2:
         if self.prepared_market is not None:
             if (self.strategy is not None or self.basket is not None
-                    or not (self.order_commands or self.orders
+                    or not (self._explicit_order_commands or self.order_commands or self.orders
                             or (self.native_order_ambiguity_capture_limit is not None
                                 and self._explicit_order_commands))):
                 raise NotImplementedError(

@@ -7,6 +7,15 @@ the explicit physical-action and partial-native source contracts below.
 combined public returns and their cold checks pass. Broader generality remains
 OPEN; named source-only artifact gaps below are superseded in this scope.
 
+**Both margin source models:** [report](STRATEGY_MARGIN_PAIR_REPORT.md) qualifies
+explicit isolated physical strategy accounts and a pooled cross NETTING
+comparison on common immutable inputs:273pure,11complete comparison returns,
+34actual owners including one original stopped audit,42packets cold. Actual
+forced fills, residual and separately attributed insolvency are qualified in
+the finite Python linear-perpetual V4/V5 envelope. Source704/current artifacts
+pending; broader native/FX/package/async/restore remainOPEN. The earlier margin
+admission statement below is superseded only for this named source contract.
+
 **Owner scope decisions:** preserve V2/V3 old results for reproduction and use
 explicit V4/V5 migration for new verification. Implement and compare both
 isolated strategy margin and cross-margin; independent capital/debt/liquidation

@@ -1,0 +1,77 @@
+# Compare isolated strategy accounts and pooled cross margin
+
+`QuantBTEndpoint.backtest` and `simulate` accept `strategy_margin_plan=` for
+explicit Python `native_event` orders on V4/V5 modeled candle chronology.
+`mode='both'` returns both models from one call. Each isolated strategy owns
+an actual account and capital; cross owns one pooled collateral account with
+NETTING inventory. The same immutable market/instrument preparation is shared.
+Mutable accounts, command metadata and execution state are independent.
+Execution is currently serial; this is not a concurrent-throughput claim.
+
+```python
+from quantbt import (QuantBTEndpoint, StrategyCapitalV1, StrategyMarginPlanV1,
+                     LiquidationCloseoutV1)
+from quantbt.core.schema import AccountConfig, OrderSide, OrderType
+from quantbt.core.orders import OrderCommand
+from quantbt.core.event_chronology_contract import ChronologicalOHLCV1
+import pandas as pd
+
+# bars: timezone-aware OHLCV DataFrame, close-labelled hourly observations.
+idx = bars.index
+profile = ChronologicalOHLCV1(
+    tuple((idx - pd.Timedelta(hours=1)).asi8), 'OHLC')
+plan = StrategyMarginPlanV1(mode='both', allocations=(
+    StrategyCapitalV1(strategy_id='alpha', initial_capital=35.),
+    StrategyCapitalV1(strategy_id='beta', initial_capital=965.)),
+    liquidation=LiquidationCloseoutV1(additional_fee_rate=.01))
+endpoint = QuantBTEndpoint(mode='orders', backend='native_event',
+    native_backend='python', account=AccountConfig(1000., leverage=10.),
+    execution_contract=profile, fee_rate=.001, report_level='audit')
+result = endpoint.simulate(data=bars, symbols=['A'],
+    strategy_margin_plan=plan, order_commands=(OrderCommand(
+        timestamp=idx[1], symbol='A', side=OrderSide.BUY,
+        order_type=OrderType.MARKET, qty=2., strategy_id='alpha',
+        order_id='alpha-entry'),))
+comparison = result.equity_comparison()
+report = endpoint.full_report()
+alpha = next(a.result for a in result.accounts if a.account_id == 'isolated:alpha')
+```
+
+`StrategyMarginResultV1.accounts` retains the original typed result of every
+physical owner, including fills, fee/funding paths, rejection/cancellation
+reports, inventory and accounting/outcome witnesses. `equity_comparison()`
+labels each isolated account, their sum `isolated_total`, and the actual pooled
+`cross` account. `summary()`/endpoint `full_report()` report outcomes separately
+per account. Cross netting can close an episode when another strategy takes
+the opposite side; its episode population need not match isolated accounts.
+No averaged winrate or equity-derived closed trade is produced. Use the chosen
+account result for its scoped reports, plots and order exports.
+
+All capital must be partitioned, including idle strategies. Placement IDs and
+group/OCO identities must be globally unique across strategies; parent/target
+references must stay within one strategy. Every command names an allocated
+strategy. Cancel-all remains scoped by that strategy. A failure exposes
+`error.quantbt_strategy_margin_partial_v1`: completed original accounts,
+attempted account IDs and the actual stopped owner when available. It never
+reruns the account to repair reporting.
+
+The explicit `LiquidationCloseoutV1` executes full forced closes through the
+ordinary committed-fill account path, at the current declared candle point
+with configured slippage, ordinary fee and additional liquidation fee. Pending
+work is canceled, remaining positive cash is preserved, and the account halts.
+Negative post-fill equity receives a separately audited limited-liability
+writeoff. That credit is excluded from trade PnL and winrate. Existing default
+zero-equity non-fill termination remains frozen when this policy is omitted.
+
+The initial envelope is static linear-perpetual, gross-cross/netting within
+each physical account, complete in-memory audit, at most64 strategies,
+1024 commands and2million account-symbol-bars. Both clocks and both modeled
+paths have named source controls. This does not reconstruct observed ticks,
+certify venue liquidation, charge implicit spot-loan principal, or provide
+arbitrary FX, hedge/margin packages, dynamic callbacks, durable restore,
+partial-liquidity liquidation or Nautilus/Rust support for this new policy.
+Unsupported backends/contracts refuse before accounts; select explicit Python.
+Ordinary portfolio allocation/close-target keeps its existing execution model.
+
+Source evidence and retained failures: [margin-pair report](upgrades/q121-16/STRATEGY_MARGIN_PAIR_REPORT.md).
+The report identifies installed qualification separately from source proof.

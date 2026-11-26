@@ -181,3 +181,14 @@ shared-account action attribution and durable restore remain pending. See the
 
 See the [current matrix](upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md) and
 [qualification report](upgrades/q121-16/OUTCOME_ACCOUNTING_COMPLETION_REPORT.md).
+# Executed liquidation and strategy margin successor
+
+[Strategy margin](strategy_margin.md) reports each actual isolated/cross
+account's existing typed closed-episode authority. New explicit liquidation
+records real forced fills and execution fees. Positive residual needs no
+writeoff; actual negative post-fill equity receives a separate audited credit
+excluded from trade PnL/winrate. Cross physical netting can change the episode
+population relative to isolated accounts; no averaged winrate is produced.
+[Source evidence](upgrades/q121-16/STRATEGY_MARGIN_PAIR_REPORT.md):273pure,
+11complete comparison returns/34actual owners including a retained failure,
+42original packets cold.704-source installed proof and broader outcomes OPEN.

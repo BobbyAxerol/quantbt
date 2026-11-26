@@ -302,8 +302,10 @@ def build_canonical_execution_trace(
             rows.append(
                 dict(
                     run_id=run_id, bar=bar, timestamp_ns=timestamp_ns, phase="LIQUIDATION",
-                    sequence=sequence, event_kind="LIQUIDATION_ALLOCATION",
-                    equity_before=float(source.get("liquidation_cost", 0.0)),
+                    sequence=sequence, event_kind=("LIQUIDATION_SETTLEMENT"
+                        if source.get('attribution_kind')=='executed_closeout_with_separate_insolvency_writeoff'
+                        else "LIQUIDATION_ALLOCATION"),
+                    equity_before=float(source.get('equity_after_fills', source.get("liquidation_cost", 0.0))),
                     equity_after=float(source.get("residual_equity", 0.0)),
                     reason_code=_text(source.get("reason_code")),
                 )

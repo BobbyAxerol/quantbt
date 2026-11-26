@@ -57354,6 +57354,22 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Both strategy margin models, source admission /2026-11-26UTC.**
+[Finite admission](../docs/upgrades/q121-16/STRATEGY_MARGIN_PAIR_ADMISSION.md)
+follows47590f3and the owner's isolated-then-cross comparison requirement.
+Use separate physical accounts per strategy versus one actual pooled NETTING
+account on common immutable inputs. Actual liquidation-fill/residual authority
+is a prerequisite: old non-fill zero-equity termination stays frozen. Typed
+plans, shared committed-fill owner, explicit capability guards and separate
+physical run counts precede exact public controls.
+[Source result](../docs/upgrades/q121-16/STRATEGY_MARGIN_PAIR_REPORT.md):704source,
+273pure,12public invocations/34actual owners,11complete accepted comparisons
+and42original packets cold. Actual liquidation audit and positive-residual
+outcome defects fixed; original failures preserved, one source retry and one
+cold-only report repair, zero successful-account replay. Both finite Python
+margin models source-qualified; new artifacts and broader outcome/restore/
+native/16.7/16.8remainOPEN. Exact two-read source custody required. NoCI/release/build here.
+
 **General-action/partial-native installed admission /2026-11-26UTC.**
 [Finite admission](../docs/upgrades/q121-16/GENERAL_INSTALLED_QUALIFICATION_ADMISSION.md)
 followsab12438: one697-member wheel/sdist and one sdist-wheel, two exact

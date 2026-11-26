@@ -11,7 +11,9 @@ def validate_portfolio_backend_mode(mode: str, backend: str) -> None:
                                       'use native_portfolio for allocation-mode transforms')
 
 
-def validate_gross_cross_account(account, *, allow_margin_buffer=False) -> None:
+def validate_gross_cross_account(account, *, allow_margin_buffer=False, allow_liquidation_execution=False) -> None:
+    if account.liquidation_execution is not None and not allow_liquidation_execution:
+        raise NotImplementedError('this account route does not execute the selected liquidation policy')
     if account.margin_mode != MarginMode.CROSS:
         raise NotImplementedError("linear native account supports margin_mode='cross' only")
     if account.oms_mode != OmsMode.NETTING:

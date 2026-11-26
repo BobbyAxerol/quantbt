@@ -244,7 +244,10 @@ class NativeEventConfig:
     def __post_init__(self) -> None:
         from ..core.order_ambiguity import validate_native_order_ambiguity_limit
         validate_native_order_ambiguity_limit(self.native_order_ambiguity_capture_limit)
-        validate_gross_cross_account(self.account)
+        from ..core.liquidation_closeout import require_closeout_support
+        require_closeout_support(self.account.liquidation_execution,
+            chronology=self.execution_contract, native_backend=self.native_backend)
+        validate_gross_cross_account(self.account, allow_liquidation_execution=True)
         defaults = ExecutionConfig()
         for name in ("fill_price_policy", "same_bar_policy", "allow_partial_fill", "reject_on_insufficient_margin"):
             if getattr(self.execution, name) != getattr(defaults, name):
@@ -1029,7 +1032,11 @@ class _NativeEventReactiveSession:
         chronology: Optional[ChronologicalOHLCV1] = None,
         start_bar: int = 0,
         end_bar: Optional[int] = None,
+        liquidation_execution=None,
     ) -> None:
+        from ..core.liquidation_closeout import require_closeout_support
+        require_closeout_support(liquidation_execution, chronology=chronology, native_backend='python')
+        self.liquidation_execution = liquidation_execution
         self.window = ReactiveWindowV1.resolve(len(idx), start_bar, end_bar)
         self.result_idx = self.window.result_index(idx)
         if chronology is not None:
@@ -1711,58 +1718,9 @@ class _NativeEventReactiveSession:
                 self._terminalize_state(state)
                 continue
 
-            if self._bar_outcome_journal is not None:
-                self._bar_outcome_journal.fill(bar=bar, symbol=state.symbol_col,
-                    before=float(self.current_pos[state.symbol_col]), quantity=float(delta),
-                    price=float(exec_price), fee=float(fee_cost))
-            self.equity += delta * (close - float(exec_price)) * cs - fee_cost
-            self.current_pos[state.symbol_col] += delta
-            if self.chronology is not None and step>0.:
-                from ..core.quantity_lattice import normalize_lot_quantity
-                self.current_pos[state.symbol_col]=normalize_lot_quantity(float(self.current_pos[state.symbol_col]),step)
-            if self.strategy_inventory is not None:
-                self.strategy_inventory.fill(strategy_id=command.strategy_id,symbol=state.symbol_col,
-                    delta=float(delta),price=float(exec_price),fee=float(fee_cost),bar=bar,order_id=command.order_id)
-            self.margin_dirty = True
-            if self.fee_path is not None:
-                self.fee_path[self.window.local(bar)] += fee_cost
-            if self.turnover_path is not None:
-                self.turnover_path[self.window.local(bar)] += trade_notional
-            self.total_fee += float(fee_cost)
-            self.total_turnover += float(trade_notional)
-            from .chronological_capacity import commit as commit_capacity,update_state
-            commit_capacity(self,state,float(qty))
-            update_state(self,state,float(qty),float(exec_price),float(fee_cost))
-            if state.parent_facts is not None:
-                state.parent_facts.ever_filled = True
-                state.parent_facts.full_fill_reached = parent_fully_filled
-            fill = None
-            if self.emit_context_fills or self.retain_fill_ledger:
-                fill = NativeFillEvent(
-                    timestamp=self.idx[bar],
-                    symbol=command.symbol or self.symbols[state.symbol_col],
-                    side=command.side,
-                    qty=float(qty),
-                    price=float(exec_price),
-                    fee=float(fee_cost),
-                    order_id=command.order_id,
-                    tag=command.tag,
-                    campaign_id=command.metadata.get("campaign_id"),
-                    cycle_id=command.metadata.get("cycle_id"),
-                    level_id=command.metadata.get("level_id"),
-                    parent_order_id=command.parent_order_id,
-                    oco_group_id=command.oco_group_id,
-                    metadata={**command.metadata, **self._chronology_trace,
-                              **({'strategy_id':command.strategy_id} if command.strategy_id is not None else {}),
-                              **({"chronological_event_sequence": self.event_count} if self.chronology is not None else {})},
-                )
-            if self.emit_context_fills:
-                self.fills_by_bar.setdefault(bar, []).append(fill)
-            self.fill_count += 1
-            if self.retain_fill_ledger and fill is not None:
-                self.fills.append(fill)
-            self._event(bar, command, "fill", state.status)
-            if state.status==ORDER_STATUS_FILLED:self._terminalize_state(state)
+            from .native_event_commit import commit_execution
+            commit_execution(self,bar,state,qty=qty,exec_price=exec_price,fee_cost=fee_cost,
+                close=close,trade_notional=trade_notional,parent_fully_filled=parent_fully_filled)
             self._activate_children(bar, state, parent_fully_filled, matching_queue)
             self._cancel_oco_siblings(bar, state)
             if command.actual_fill_group is not None:
@@ -2081,6 +2039,10 @@ class _NativeEventReactiveSession:
         return worst_mm > 0.0 and worst_equity <= worst_mm
 
     def _liquidate(self, bar: int, reason: int) -> None:
+        if self.liquidation_execution is not None:
+            from .native_liquidation_closeout import execute_closeout
+            execute_closeout(self,bar,reason)
+            return
         if self.strategy_inventory is not None:
             self.strategy_inventory.terminate(self._chronology_prices,self.equity)
         if self._bar_outcome_journal is not None:
@@ -3140,6 +3102,8 @@ class NativeEventBackend:
         """
         if self.config.chronology is not None:
             kwargs.setdefault("chronology", self.config.chronology)
+        if self.config.account.liquidation_execution is not None:
+            kwargs['liquidation_execution'] = self.config.account.liquidation_execution
         capture_outcomes = kwargs.pop("capture_executed_outcomes", False)
         self._require_ambiguity_route(backend_selection)
         if backend_selection.resolved == "rust":
@@ -6158,6 +6122,8 @@ class NativeEventBackend:
         if result.metadata.get("execution_contract_id") in CHRONOLOGICAL_CONTRACT_IDS:
             from ..core.accounting_contracts import NativeAccountingPolicyV1
             attach_native_accounting_audit(result, contract_sizes=contract_sizes, policy=NativeAccountingPolicyV1(
+                liquidation_model=('actual_fill_closeout_with_separate_insolvency_v1'
+                    if result.metadata.get('liquidation_execution_v1') is not None else 'zero_equity_legacy'),
                 multisymbol_intrabar_policy="declared_joint_linear_ohlc_or_olhc",
                 funding_model="actual_position_before_close_fills_modeled_settlement"))
         else:

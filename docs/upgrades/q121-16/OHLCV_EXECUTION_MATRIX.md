@@ -226,3 +226,14 @@ with owned TP/SL/limit execution.1146 affected pure/40 accepted new public sourc
 accounts/full cold accounting PASS. Distributions/installed/native pending;
 legacy, backend and cross-feature completion remain OPEN. Historical artifact
 rows below keep their original exact scope and do not override this source slice.
+# Isolated/cross source successor
+
+[Strategy margin report](STRATEGY_MARGIN_PAIR_REPORT.md) adds the explicit
+Python V4/V5 static linear-perpetual `StrategyMarginPlanV1`: separate actual
+strategy accounts or one pooled cross NETTING account, common immutable
+market/instrument pair, full audit retention.273pure/11complete comparisons/
+34actual owners/42original packets cold qualify fees, buying power, gap rescue,
+maintenance first crossing/residual, two-symbol contagion, opposite netting,
+funding and all four V4/V5 x OHLC/OLHC conditional cases.704-member artifact
+proof, native/partial/async/general FX/hedge/restore remain OPEN. Existing
+allocation/close-target and frozen old V2/V3 results keep their contracts.
