@@ -1,0 +1,425 @@
+{
+  "schema": "quantbt.ri.apf_risk.inventory_report.v1",
+  "status": "INVENTORY_SCOPE_REVIEW_READY",
+  "full_track": "OPEN",
+  "owner_acceptance": "PENDING",
+  "ri08_owner_acceptance": {
+    "status": "APPROVED_COMPLETE",
+    "commit": "da7836dcedbef73bb7a300544cf358939dc84b64"
+  },
+  "scope": {
+    "kind": "source_and_retained_evidence_read_only",
+    "production_changes": 0,
+    "new_returns": 0,
+    "new_covariances": 0,
+    "new_risk_assessments": 0,
+    "new_allocations": 0,
+    "new_fits": 0,
+    "financial_replays": 0,
+    "new_builds": 0,
+    "new_installs": 0
+  },
+  "checkpoints": {
+    "ri_entry": "da7836dcedbef73bb7a300544cf358939dc84b64",
+    "q121_original_base": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+    "parallel": {
+      "event": "PARALLEL_EXIT_CHECKPOINT",
+      "q121": "ed410fe19f87394490706ee7cbd893c03c0bbd0f",
+      "detached": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+      "pinned_tracked_inputs": 37,
+      "primary_reference_files_changed": [
+        "rust/crates/quantbt-engine/src/account/carry/orders/risk/observations.rs",
+        "rust/native_event/src/financial_transport.rs",
+        "src/quantbt/backends/financial_order_adapter.py",
+        "src/quantbt/core/financial_replay.py",
+        "src/quantbt/core/financial_transport.py",
+        "src/quantbt/core/order_risk_observations.py",
+        "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+      ],
+      "detached_reference_files_changed": [],
+      "independently_patched_plan_hunks": {
+        "q121": [
+          "@@ -35956 +35956 @@ legacy replay, original science versions and all failure/negative evidence stay.",
+          "@@ -57356,0 +57357,21 @@ commit; revert only that new optimization through approved flags/artifact select"
+        ],
+        "ri": [
+          "@@ -59725,3 +59725,3 @@ journal/report contract, preserving failed and partial attempts.",
+          "@@ -60250 +60250 @@ incumbent or calendar baseline. Preserve attempted arms and confirmation use.",
+          "@@ -60306 +60306,2 @@ matched empirical controls, and installed and integrated-base verification",
+          "@@ -60314 +60315 @@ mode's admitted schedule and selectors. Retain all recorded decisions.",
+          "@@ -60327,0 +60329,46 @@ and guard stress gaps, stale risk and profile-specific claims.",
+          "@@ -60484,8 +60531,8 @@ installed artifacts, backtests and performance gates are `NOT_RUN`."
+        ]
+      },
+      "handoff_sha256": {
+        "docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": "7dbb73cadd38ce6a1b37c251f3e401575b571fc8f5c668c4957f86ac5e16e3d0",
+        "docs/upgrades/q121-16/LIVE_ORDER_RISK_V2_ADMISSION.md": "b8c9d245285ac3d27c99ae4002f9e6ee58af6e13a968e0e9686efb9d4be3b3ff",
+        "docs/adr/ADR-Q121-034-live-risk-composition.md": "e2dcee1520e841c6fb45635931ee265e2e140c2fbd165a7f53be2095776af73b",
+        "docs/adr/ADR-Q121-035-owned-protection-handoff.md": "4b56b81ba39e871b8b50c3d3aa6662e7beb89eeaa4e260921614631d5ec59484"
+      },
+      "shared_symbols": [
+        "OrderRiskObservationPlan",
+        "financial request transport and capability metadata",
+        "native order-risk input/output",
+        "APF run scope and retained account lineage"
+      ],
+      "ownership": {
+        "q121": "native risk/transport, protection, restoration and account work capture",
+        "ri": "documentation and source-inventory use of pinned APF and telemetry"
+      },
+      "integration": "Apply accepted Q121 base first. Rerun affected APF, telemetry, outcome and lineage gates.",
+      "utc": "2026-11-27T23:56:04.675691+00:00"
+    }
+  },
+  "inventory": {
+    "apf_archive": {
+      "retained_archive": "RI-11/attempt-001/examples/sdist-wheel-v2",
+      "source_scope": "previously_sealed_public_synthetic_no_flow_one_account",
+      "manifest_id": "65cc0b46a76bcf61f575747059c3568c9b863b86783230289e9b7bbb840d5809",
+      "evidence_id": "b3566861c9bfb487fc039d868c1aae65641f9aefe1351427cd619095bee9271f",
+      "folder_frame_catalog_id": "a06cdf6d5505fa3f30890af8e57afe760ed4a5b6964d3598f31eb940a3a11c28",
+      "prior_apf_snapshot_id": "af480149a2f43c33f9844b843ba803715b5691c8c08d5cf18ad904f8ec3ef288",
+      "current_folder_frame_preflight_id": "b9529a3823368544a498fd7ca7cd5288f44579e457e3d91f4119ad88137e612d",
+      "observed_marks": 4,
+      "joint_eligible_intervals": 3,
+      "pairwise_pairs": 0,
+      "training_support": "UNAVAILABLE_NOT_RETAINED",
+      "retained_tables": [
+        "economic_path"
+      ],
+      "eligible_use": "one account, exact no-flow synthetic TWR and scope readback",
+      "uncovered": [
+        "capital/exposure table",
+        "native risk rows",
+        "paired portfolio runs",
+        "stage comparison"
+      ],
+      "refused": [
+        "prepublication",
+        "ungranted_manifest",
+        "earlier_access_cutoff",
+        "missing_exact_dependency"
+      ],
+      "synthetic_restatement": {
+        "old_catalog_unchanged": true,
+        "original_id": "b3566861c9bfb487fc039d868c1aae65641f9aefe1351427cd619095bee9271f",
+        "corrected_id": "293f452ff2e6b2f840b242936eb03a2738a244e1e207505f76d9aa6c7af50c71",
+        "exact_supersedes": true,
+        "available_at_ns": 14400000000000
+      }
+    },
+    "declared_risk_controls": {
+      "valid_literal_zero_visible": true,
+      "future_correction_excluded_from_cutoff": true,
+      "row_schema_rejections": [
+        "scope",
+        "revision",
+        "clock",
+        "capability_shape",
+        "duplicate_clock",
+        "budget"
+      ],
+      "risk_metrics_computed": 0
+    },
+    "native": {
+      "snapshot_fields": [
+        "units",
+        "status",
+        "flags"
+      ],
+      "risk_report_fields": [
+        "version",
+        "as_of",
+        "risk_currency",
+        "actual",
+        "projected",
+        "adverse",
+        "completion_paths",
+        "planner",
+        "execution_integration_pending"
+      ],
+      "risk_unit_fields": [
+        "account",
+        "position_lots",
+        "currency_exposures",
+        "factors",
+        "profile_id",
+        "profile_revision",
+        "method",
+        "nav",
+        "eligible_collateral",
+        "gross_exposure",
+        "initial_margin",
+        "maintenance_margin",
+        "initial_shortfall",
+        "maintenance_shortfall",
+        "currency_shortfall_risk_value",
+        "status",
+        "flags",
+        "liquidity",
+        "scenarios",
+        "issues"
+      ],
+      "per_currency_liquidity_fields": [
+        "account",
+        "currency",
+        "horizon",
+        "available_count",
+        "reserved_count",
+        "locked_count",
+        "eligible_settled_inflow_count",
+        "due_outflow_count",
+        "liquidity_count",
+        "shortfall_count",
+        "shortfall_risk_value",
+        "recalled",
+        "settlement_pending"
+      ],
+      "values_columns": [
+        "nav",
+        "eligible_collateral",
+        "gross_exposure",
+        "initial_margin",
+        "maintenance_margin",
+        "initial_shortfall",
+        "maintenance_shortfall",
+        "currency_shortfall_risk_value"
+      ],
+      "validity": "native risk_unit_valid, false placeholder unavailable",
+      "report_views": [
+        "actual",
+        "projected all-completed or rejected",
+        "all completion subsets",
+        "componentwise adverse envelope"
+      ],
+      "profiles": [
+        {
+          "method": "gross",
+          "status": "SOFTWARE_QUALIFIED_DECLARED_PROXY",
+          "netting": "one risk unit per physical account",
+          "collateral": [
+            "marginal native tiers",
+            "whole-balance native tiers"
+          ],
+          "limits": "not option venue margin; zero mark/gross is not proof of zero finite-shock risk"
+        },
+        {
+          "method": "scenario",
+          "status": "SOFTWARE_QUALIFIED_SUPPLIED_JOINT_FRAMES",
+          "loss": "max(0, NAV loss, eligible collateral loss) per permitted physical account",
+          "limits": "model scenarios, not observed independent-leg extrema or empirical venue liquidation"
+        },
+        {
+          "method": "venue_exact",
+          "status": "UNAVAILABLE_NO_QUALIFIED_VENUE_RULE_EVIDENCE",
+          "fallback": "NONE"
+        },
+        {
+          "method": "isolated_or_same_instrument_hedge_inventory",
+          "status": "UNSUPPORTED_IN_THIS_SCHEMA",
+          "fallback": "NONE"
+        }
+      ],
+      "archived_actual_projected_control": {
+        "actual_delta": 2,
+        "projected_delta": 1,
+        "status": "LOCAL_PUBLIC_CONFORMANCE_PASS"
+      },
+      "historical_risk_price_candidate": "FAIL_RETAINED",
+      "sampling_status": "No source-qualified multi-event or hourly native risk stream admitted by RI-09",
+      "parallel_v2_status": "outside pinned RI baseline and source qualification"
+    }
+  },
+  "bindings": {
+    "source": "APF EvidenceBundle, EvidenceManifest and RunKey; clock- and grant-qualified APF snapshot",
+    "returns": "net_mtm_twr_v1 with separate physical equity, flows, units, simple/log and terminal validity",
+    "context": "Proposed join on exact APF period bounds, roles, currency, segment and actor knowledge vintage",
+    "cohort": "Pairwise, dossier intersection, evaluation and training identities are distinct",
+    "size": "Existing APF P0/Pcash/Pnew under a common mandate and funding source",
+    "risk": "Optional APF declared gross sizing or physical native RiskReportV1; separate evidence",
+    "stage": "Existing APF tagged bridge; distinct recorded accounting, observed-intent and policy claims",
+    "vintage": "Separate original and restated revision/rights with Q121 actor receipt where applicable"
+  },
+  "verification": {
+    "tests_passed": 278,
+    "command_results": {
+      "inventory-source-v1": {
+        "exit_code": 0,
+        "argv": [
+          "../../../.venv/bin/python",
+          "-B",
+          "upgrade/private/ri/RI-09/attempt-001/read_inventory.py"
+        ],
+        "log_sha256": "0f38a187713d30dd54d37480711201f16766b3be1154b751827b4bd215d273cc",
+        "wall_seconds": 2.31,
+        "max_rss_kib": 169628
+      },
+      "read-only-owners-v1": {
+        "exit_code": 0,
+        "argv": [
+          "../../../.venv/bin/python",
+          "-B",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "--basetemp",
+          "upgrade/private/ri/RI-09/attempt-001/scratch/read-only-owners-v1",
+          "tests/apf_q12113/test_sources.py",
+          "tests/apf_q12113/test_archive_format_rejection.py",
+          "tests/apf_q12114/test_bridge.py",
+          "tests/contracts/test_q121_information_vintages.py",
+          "tests/apf_q12114/test_risk_sizing_qualification.py::test_policy_is_frozen_keyword_only_versioned_and_content_identified",
+          "tests/apf_q12114/test_risk_sizing_qualification.py::test_policy_rejects_invalid_values"
+        ],
+        "log_sha256": "87ea40e6511dc71ed571a855fce703b06dc6cf226c6cabd5df2e1051768ea382",
+        "wall_seconds": 4.95,
+        "max_rss_kib": 189456
+      },
+      "source-layout-v1": {
+        "exit_code": 0,
+        "argv": [
+          "../../../.venv/bin/python",
+          "-B",
+          "upgrade/private/ri/RI-11/attempt-001/layout_probe.py"
+        ],
+        "log_sha256": "5373da707781a28eb6c33f721ba559782d2da73f5fe02dbf35e1a7756bc101a6",
+        "wall_seconds": 1.78,
+        "max_rss_kib": 158760
+      },
+      "docs-close-v1": {
+        "exit_code": 0,
+        "argv": [
+          "../../../.venv/bin/python",
+          "-B",
+          "tools/check_docs_links.py",
+          "--check-anchors",
+          "--file",
+          "upgrade/implement.md",
+          "--file",
+          "docs/upgrades/ri/ri-09-inventory-report.md"
+        ],
+        "log_sha256": "f68e2a3c75dba78e92bf736b462d35089255750d75d821ec0e2075d585709af5",
+        "wall_seconds": 1.07,
+        "max_rss_kib": 37212
+      }
+    },
+    "exact_prior_archive_sha256": {
+      "archive/COMMITTED": "7f787bf69f202c2a8d6fd70f4f24bc1d915fe36a8b8b2793cab1cebb160d3ac3",
+      "archive/manifest.json": "c06b7a1514af3725af36f841b72c3c0680823097418e67d753377cb34e58caa4",
+      "archive/economic_path.json": "88e39fd258cb9c19d456f287fb912cd7929d124549bd1dff824aba8045ace4fe",
+      "legacy-apf.json": "cfe0953ed898bc8dbb7640f863dfacf405547f2b86ebebbfc2d2ac813140479b",
+      "probe.json": "4a91511c6266c322d4afb1c8faaa8605749f13196ef9c810c6baaef36a7b348c",
+      "dossier/ri_manifest.json": "f637d429816310d46d53f486280f013cc94420c8161503dede583aaecc3ba778",
+      "dossier/dossier.json": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+      "dossier/COMMITTED": "d9783bd87354b3a2a711ca4250115d02244c3781bb28c29985e5a6b2438bb531",
+      "run.json": "4075978bb02c2663f8baf62f038790555d52ba38cbe684357498440c553b7a73",
+      "quick-request.json": "f002e595c9375c0d713be6cb3d641aef50895eb0fd242875545a4d57041f171b"
+    },
+    "static_source_and_receipt_sha256": {
+      "AGENTS.md": "313c9f939c1e6762d777db3b17f2e1fc59e0bbd426b67a8729367bebc0a16b42",
+      "docs/BUILD_TEST_CLEANUP.md": "1e8ad444bb1cb539578a82e1983270dc7cef0cceabffb2870296e01c23a4f086",
+      "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+      "upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md": "436752f1b60877f24bfe8453b9e99f9abdf34bade345839b4cb7ab3f633955bc",
+      "docs/upgrades/ri/ri-08-inventory-report.json": "25924eb96c671ab06053376118824aba3999d99a75eea6b8c5df373c20ae32eb",
+      "docs/upgrades/ri/ri-11-quick-report.json": "3d7b85a96ee254163c8dd8e49106d061873723ab978cd7d725232c440521b8bd",
+      "docs/upgrades/q121-13/apf_public_api_map.json": "455426c43961042045dec34b6bea1fac63ad515c4835fc13a3139b4048d5e7b7",
+      "docs/upgrades/q121-13/local_qualification.json": "cf784fcda0607795b15b2aa2a789e7e8ba16a8a2bde8fa6ae7a610096b4979d5",
+      "docs/upgrades/q121-14/apf_causality_execution_bridge.json": "9ba8b0291e6257b5bdd8eed77457388b0a7317cc75818d9d4b008346d66de19c",
+      "docs/upgrades/q121-16/apf_risk_qualification_result.json": "68c6a96374b465603d2c7a212314bc9f82c4ee475aee66a6a5207fd3f1da28d7",
+      "docs/upgrades/q121-16/apf_reporting_qualification_result.json": "ce80f5920d1c8474f8caa4c06f0502cfbcfff8a3f7a13cc58cc31ea7a036b9d0",
+      "docs/upgrades/q121-07/risk_profile_matrix.json": "b1770e55b8622914e0284bd86ad4c377408e3c3956634fb2a5e1a1f98902474a",
+      "docs/upgrades/q121-07/risk_action_trace_schema.json": "956b0702d69de3a9e62ef6f31a224ac5a5e0dd6c46f7f8a4eb97aef6cf0cd01a",
+      "docs/upgrades/q121-07/actual_vs_projected_risk_tests.json": "50c9f54c0a6b2cc8404f04bb4cf4cb4c3e7691d05ad25eb61ed64c77b1f7978e",
+      "docs/upgrades/q121-16-4/u04_risk_price_native_result.json": "c73e63b909cdf3b8c36213435c2e16b613d8f05ec98b8db96a1e97f46f8ee0ee",
+      "src/quantbt/diagnostics/apf/service.py": "a4678f9e5375c03aa2aae0b79eec4444f0503c7e878b0e2ecbecf3bdfc041e3f",
+      "src/quantbt/diagnostics/apf/sources.py": "1c39855e22e658f5887a43084ed216082d112de4e1a2443d95b08e0314443ae6",
+      "src/quantbt/diagnostics/apf/contracts.py": "8b74eda654fc9ef4e19acece050a2d6f8aebb0995839775eea8d0571a536df62",
+      "src/quantbt/diagnostics/apf/normalization.py": "6eeffe046df778b1ef04c7bf6e0d01683808196bde941f466ead8d08f54cacd3",
+      "src/quantbt/diagnostics/apf/normalization_inputs.py": "24a78a88e2f7cf8ae052f7852ff52ca2214c226adce57a86160bfc016128122f",
+      "src/quantbt/diagnostics/apf/normalization_boundaries.py": "78d129daa5ae0acdf1138a22b40714dfcff70fd5eb20455d5470b0991befc854",
+      "src/quantbt/diagnostics/apf/coverage_views.py": "8911458165c4c3af138c91096eba3254233a7298902ea13b0a1e6967837ea33b",
+      "src/quantbt/diagnostics/apf/planner.py": "a1a9919a5d763d3142f8bd1ab3b2201f1df7b2b2186b34bec048b75ae33da039",
+      "src/quantbt/diagnostics/apf/bridge.py": "2e03f0a21a3630b71339b51ad54c14021e9d1fbebc2f4b722372359be6e9f68f",
+      "src/quantbt/diagnostics/apf/results.py": "f933b2476f765171325de6bb56ae3d15d6a06266673c0278801fca9bc5d215b4",
+      "src/quantbt/diagnostics/apf/risk_inputs.py": "f7b876a3d7f801452233f434fbb878350b487bed807ae97ea865131f37a56c28",
+      "src/quantbt/diagnostics/apf/risk_comparability.py": "b1fbc26c5823c2dcb54fc0df827a30a5346dc0f1f9ca1babb57efbe71a7786c7",
+      "src/quantbt/core/risk.py": "786676fbca9f139404a1304a028ad5d4a2aec4ea31c23556dcdb1dcf5c568dc1",
+      "src/quantbt/core/order_risk_observations.py": "aa57f45048750207555e5cf0cd96a6eb8ef76032ffca38778293fc914159e58b",
+      "src/quantbt/core/financial_transport.py": "599585a3fe3cc5544124d4d8ee0729966237410439599b4b2cda064cb2a90f53",
+      "src/quantbt/core/financial_replay.py": "f1883fa04d2c1e97e660aabcda97ffeb40f22570c593725a4f0f3c97d2c1075d",
+      "src/quantbt/backends/financial_order_adapter.py": "a764f267502581e221dd5321b2798841d340f999640513caf1ae54bb0d1d82f5",
+      "src/quantbt/backends/financial_replay_adapter.py": "d4569508cff2ffdfa8ea3c835061632c397d42ac20afb842545fa51c5d766bab",
+      "rust/crates/quantbt-engine/src/account/risk/types.rs": "56f0ab2185d6ed2dba11561f149cc77afdd2193b0b81b9136137cf4cba5eb496",
+      "rust/crates/quantbt-engine/src/account/carry/orders/risk/observations.rs": "b455015105894e0d0e87878c84b9194a25383231fc3855eee92d3b3a2a7d9906",
+      "rust/native_event/src/financial_transport.rs": "197fbe87f84df18c78c4747d44cfca61cb9095361bb3ae2d44e58e00ab0e7b74",
+      "rust/native_event/src/financial_output.rs": "373c2818ecce997d26c69aee25c731ee587618b2d254e5ab2bbe645f6e810e0e"
+    },
+    "probe_sha256": "e5ce9bd0a8d0466af1ec207ac2535534231070da39c96b5c6105fca085c5e481",
+    "inventory_sha256": "73cd8f7332e2e20bc89cc4a7c1aa5bb5ecb2c176a119d2848167866dcbd42299"
+  },
+  "resources": {
+    "admitted": {
+      "peak_bytes": 134217728,
+      "retained_bytes": 16777216,
+      "scratch_bytes": 117440512,
+      "reserve_bytes": 5368709120,
+      "timeout_seconds": 120,
+      "rss_bytes": 1073741824,
+      "workers": 1
+    },
+    "before_admission": {
+      "free_bytes": 7562293248,
+      "free_inodes": 5624311
+    },
+    "custody": {
+      "event": "CUSTODY",
+      "status": "PASS",
+      "utc": "2026-11-27T23:56:29.774623+00:00",
+      "before": {
+        "free_bytes": 7469064192,
+        "free_inodes": 5618644
+      },
+      "after": {
+        "free_bytes": 7469830144,
+        "free_inodes": 5618831
+      },
+      "observed_free_delta": 765952,
+      "removed": {
+        "directories": 87,
+        "files": 82,
+        "links": 17
+      },
+      "allocated_scratch_bytes": 761856,
+      "remaining_scratch_bytes": 0,
+      "host_process_entries_reviewed": 172,
+      "protected_paths_rechecked_twice": 113,
+      "retained_lane_bytes": 39524
+    },
+    "full_custody_sha256": "c525afa730988d2779b526aa1b90a5d19ee5f1731d8e8724e4e24b6c838db1b5"
+  },
+  "gaps": [
+    {
+      "owner": "RI-09/APF",
+      "item": "typed context and common arithmetic cohort, risk decomposition, signed contributions or separate tail masks"
+    },
+    {
+      "owner": "RI-09/Q121 risk",
+      "item": "admitted elapsed and event snapshot coverage, availability and profile-specific shock distance"
+    },
+    {
+      "owner": "RI-09/10/Q121",
+      "item": "economic resource displacement and same-state paired stage divergence with qualified lineage"
+    },
+    {
+      "owner": "Q121/RI-12",
+      "item": "integrated-base and exact installed artifact qualification"
+    }
+  ],
+  "next_owner_decision": {
+    "accept": "RI-09 scoped inventory",
+    "open": "RI-10 initial read-only allocation and slot replay prerequisite inventory",
+    "ri10_status": "PLANNED_PENDING_APPROVAL"
+  }
+}

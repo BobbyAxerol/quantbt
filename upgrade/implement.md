@@ -59722,9 +59722,9 @@ journal/report contract, preserving failed and partial attempts.
 <a id="ri-v12-companion"></a>
 ## Regime Intelligence V1.2 Companion To Q121
 
-**Status:** `PLAN_APPROVED / RI-01_APPROVED_COMPLETE / RI-02_QUICK_APPROVED_COMPLETE / RI-03_QUICK_APPROVED_COMPLETE / RI-04_QUICK_APPROVED_COMPLETE / RI-11_QUICK_APPROVED_COMPLETE / RI-Q_SCOPED_APPROVED_COMPLETE / RI-05_EVIDENCE_APPROVED_COMPLETE / RI-06_EVIDENCE_APPROVED_COMPLETE / RI-07_EVIDENCE_APPROVED_COMPLETE / RI-08_INVENTORY_REVIEW_READY`.
-The owner accepted RI-07 evidence qualification and approved the initial
-read-only RI-08 inventory on 27 November 2026 UTC. RI-09, RI-10 and RI-12
+**Status:** `PLAN_APPROVED / RI-01_APPROVED_COMPLETE / RI-02_QUICK_APPROVED_COMPLETE / RI-03_QUICK_APPROVED_COMPLETE / RI-04_QUICK_APPROVED_COMPLETE / RI-11_QUICK_APPROVED_COMPLETE / RI-Q_SCOPED_APPROVED_COMPLETE / RI-05_EVIDENCE_APPROVED_COMPLETE / RI-06_EVIDENCE_APPROVED_COMPLETE / RI-07_EVIDENCE_APPROVED_COMPLETE / RI-08_INVENTORY_APPROVED_COMPLETE / RI-09_INVENTORY_REVIEW_READY`.
+The owner accepted the RI-08 inventory and approved the initial read-only
+RI-09 inventory on 27 November 2026 UTC. RI-10 and RI-12
 are `PLANNED`. The companion extends
 the existing [16-phase Q121 plan](#q121-phase-map)
 and uses its execution, accounting, preparation, WFO, results, and audit owners.
@@ -60247,7 +60247,7 @@ incumbent or calendar baseline. Preserve attempted arms and confirmation use.
 <a id="ri-08"></a>
 ### RI-08 — Mode 4 And Mode 5 Integration
 
-**Status / entry:** `INVENTORY_SCOPE_REVIEW_READY / FULL_TRACK_OPEN`. Requires RI-06/07 and qualified route contracts
+**Status / entry:** `INVENTORY_SCOPE_APPROVED_COMPLETE / FULL_TRACK_OPEN`. Requires RI-06/07 and qualified route contracts
 from [Q121-15](#q121-15), [16.7](#q121-16-7) and [16.8](#q121-16-8).
 
 **Detailed guide:** [RI-08](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-08--existing-mode4mode5-coupling-no-new-optimizer),
@@ -60303,7 +60303,8 @@ trigger, per-route observer and runtime qualification, future-data and
 disabled trajectory parity, retained score/audit parity, migration and
 actual fill/account evidence. Mode 5 executable regime attribution,
 matched empirical controls, and installed and integrated-base verification
-remain open. The owner is asked to accept the inventory only.
+remain open. The owner accepted the scoped inventory from `da7836d`
+on 27 November 2026 UTC.
 
 **Rollback:** Disable the optional context/trigger adapter and use the existing
 mode's admitted schedule and selectors. Retain all recorded decisions.
@@ -60311,7 +60312,7 @@ mode's admitted schedule and selectors. Retain all recorded decisions.
 <a id="ri-09"></a>
 ### RI-09 — APF Context And Risk Telemetry
 
-**Status / entry:** `PLANNED`. Requires RI-04 and the APF owners and canonical
+**Status / entry:** `INVENTORY_SCOPE_REVIEW_READY / FULL_TRACK_OPEN`. Requires RI-04 and the APF owners and canonical
 return paths from [Q121-13](#q121-13) and [14](#q121-14).
 
 **Detailed guide:** [RI-09](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-09--apf-contextual-analytics-and-risk-telemetry)
@@ -60324,6 +60325,52 @@ size/resource results and as-known/restated discrepancy evidence.
 **Tests / exit:** APX-01–08, RSK-01–04, MET-05/08 and linked V11/V12 records.
 Reconcile covariance and signed contributions, verify archive/in-memory parity,
 and guard stress gaps, stale risk and profile-specific claims.
+
+**RI-09 inventory admission:** Attempt `001` uses RI `da7836d` on Q121
+`353fa51`. Primary Q121 `ed410fe` owns committed risk-price integration,
+live-risk V2 and pending protection execution work. Detached `f2636b3`
+owns WFO capture and retained-account lineage. RI inventories the existing
+APF and risk readers and owns the RI plan hunks. The exact risk-observation
+and financial transport files are shared source references. Use RI's pinned
+versions for current evidence, identify parallel V2 as a separate profile,
+and rerun affected APF/telemetry/lineage gates on the accepted Q121 base first
+at integration.
+
+**Admitted evidence / exit:** Read source contracts and previously sealed
+evidence for account-level capital, return and flow normalization,
+pairwise/common-cohort support, and physical risk observation fields,
+sampling and profiles. Check APF archive/frame snapshot identity and
+cutoff with the retained RI-11 synthetic account. Use scoped synthetic
+controls for archive admission, risk row schemas and information vintages.
+Report field-level availability and coverage, lineage and proposed
+as-known/restated bindings. New covariance, risk assessments, account
+replay, allocation, defaults, builds and installs require separate approval.
+
+**Resources:** One worker, 128 MiB peak, 16 MiB retained, 112 MiB scratch,
+5 GiB reserve, 1 GiB command RSS and 120 seconds per command. Review only
+the exact ignored `RI-09/attempt-001/scratch` path for cleanup. Keep source,
+original records, exact package artifacts, logs and offline tooling. Verify
+hashes, activity, available bytes and inodes before the exit gate.
+
+**Evidence closeout:** Ten original RI-11 archive, report and request files
+match their custody pins. Directory and frame sources resolve the identical
+sealed one-account snapshot. One baseline and three eligible return
+intervals are retained. The snapshot has no paired runs, training fit or
+native risk telemetry. The current preflight and literal future revision
+probes verify the cutoff and exact source-grant boundaries. The risk inventory
+binds eight Q121 unit value columns to their validity mask, physical account,
+profile and reported risk currency. **278 existing source tests passed** for
+APF archive/schema/bridge and information rights. No new return or risk
+calculations, financial replay or installation were needed.
+[Phase report](../docs/upgrades/ri/ri-09-inventory-report.md) ·
+[Verification and cleanup receipt](../docs/upgrades/ri/ri-09-inventory-report.json)
+
+**Debt / gaps:** Full RI-09 remains open for typed context, common arithmetic
+cohort risk decomposition, separate tail masks, time-series native
+telemetry, venue-/profile-specific shock distance, state/size/resource
+comparisons and cross-stage discrepancy coverage. The full native V2,
+integrated-base and installed-artifact gates remain with their owners.
+The scoped inventory is ready for owner review.
 
 **Rollback:** Disable the contextual APF extension and continue the existing
 APF path under its pinned comparators. Retain both report vintages.
@@ -60481,11 +60528,11 @@ installed artifacts, backtests and performance gates are `NOT_RUN`.
 <a id="ri-next-approval"></a>
 ### Next Owner Approval
 
-**Requested:** Accept the scoped [RI-08 inventory](#ri-08). Separately
-approve an initial [RI-09](#ri-09) read-only inventory of the canonical APF
-account return and capital/flow owners, common-cohort inputs, and existing
-Q121 risk snapshot fields, profile, sampling and as-known/restated authority.
-Identify eligible retained source evidence, field/status and coverage gaps,
-and the archive/frame and lineage gates for follow-up. New covariance or risk
-computation, account replay, allocation, policy changes and installation
-require separate admission. RI-09 remains planned pending approval.
+**Requested:** Accept the scoped [RI-09 inventory](#ri-09). Separately
+approve an initial [RI-10](#ri-10) read-only inventory of the existing
+allocation-plan, cutoff and funding contracts, and the required native
+joint-replay witnesses for slot admission, reservations, fills, cancel
+acknowledgements, reversals and resource displacement. This follows the
+RI-09 source and telemetry limits. New weight calculations or fitting,
+adapter changes, replay, account execution and installs require separate
+admission. RI-10 remains planned pending approval.
