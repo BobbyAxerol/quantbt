@@ -57354,6 +57354,37 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Product fill revision current /2026-11-27UTC.**
+[Report](../docs/upgrades/q121-16/PRODUCT_FILL_REVISION_REPORT.md) /
+[result](../docs/upgrades/q121-16/product_fill_revision_result.json):
+with native08/defac09a. Raw correction of order-owned fills now
+refuses before mutation; authorized report correction retains shared accounting.
+Independent/pre-settlement product revisions and unchanged-kind post-settlement
+fee revisions are qualified.2128pure per source/installed target;966+166Rust,
+23product/6recorded/12session safety;23public attempts (15complete,3expected
+guards,5retained failed fixture/preflight attempts),
+three two-process continuations,33complete fills plus3refused-prefix fills.
+Four further fills belong to a retained failed fixture; one early failed
+callback prefix has unknown0..1fills and is never counted as zero.
+887original paths cold/preserved. Require product-fill-revision-16/exit-custody.json.
+Settled quantity/price claim revision, general outcome/append/native margin/
+partial/async/FX/hedge remain required. Whole completion false. NoCI/release.
+Earlier entries below are historical, superseded only in this named scope.
+
+**Native product/fill revision admission /2026-11-26UTC.**
+[Raw order authority reproduction](../docs/upgrades/q121-16/RAW_ORDER_CORRECTION_AUTHORITY_ADMISSION.md)
+checks whether raw financial correction bypasses recorded-order reconciliation;
+if reproduced, refuse before mutation and add explicit reader capability.
+
+[Contract](../docs/upgrades/q121-16/PRODUCT_FILL_REVISION_ADMISSION.md):
+reproduce blanket refusal, then qualify unrelated/fee corrections and managed
+pre-settlement fill revisions through the same account/preview and both raw/
+recorded-order paths. Keep observed funding rights; preserve correct trade basis.
+Dependent settled/pending claims remain required separately, not PASS. Source
+literal controls first, finite actual/installed roster before dispatch.
+640+16MiBretained,4GiBscratch,one worker/thread,5GiBreserve; exact custody/cleanup.
+NoCI/release/push/default promotion or unrelated arb/book/FFI work.
+
 **Imported action history current /2026-11-26UTC.**
 [Report](../docs/upgrades/q121-16/IMPORTED_ACTION_HISTORY_REPORT.md) /
 [result](../docs/upgrades/q121-16/imported_action_history_result.json):

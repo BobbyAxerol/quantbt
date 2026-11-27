@@ -1083,3 +1083,6 @@ fn delayed_variation_keeps_mark_role_and_requires_unchanged_position_vintage() {
         assert!(s.carry_state().products.claims.is_empty());
     }
 }
+
+#[path = "product_fill_revision/mod.rs"]
+mod fill_revision;

@@ -213,12 +213,7 @@ impl CarrySessionV1 {
                 ));
             }
         }
-        if matches!(op.kind, FinancialOperationKindV1::Correction { .. })
-            && !self.state.products.profiles.is_empty()
-        {
-            return Err(FinancialErrorV1::UnsupportedCorrection);
-        }
-        Ok(())
+        self.validate_product_fill_revision(op)
     }
 
     pub(crate) fn update_trade_basis(

@@ -14,13 +14,15 @@ const VERSIONS: [(&str, &str); 7] = [
     ("native_api", crate::API_VERSION),
     ("core_abi", crate::INTERNAL_ABI_VERSION),
 ];
-const CAPABILITIES: [&str; 29] = [
+const CAPABILITIES: [&str; 31] = [
     "financial_actual_work_v1",
     "financial_bar_controller_actual_work_v1",
     "financial_envelope_v1",
     "financial_account_v1",
     "financial_carry_v1",
     "financial_products_v1",
+    "financial_product_fill_revision_v1",
+    "order_raw_correction_authority_v1",
     "financial_risk_v1",
     "order_execution_v1",
     "order_recorded_reports_v1",

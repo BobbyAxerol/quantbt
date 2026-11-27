@@ -1,5 +1,11 @@
 # Closed outcomes and recorded accounting
 
+**Product fill revision / current:** [report](upgrades/q121-16/PRODUCT_FILL_REVISION_REPORT.md)
+documents the fixed raw-order correction bypass, versioned native admission,
+pre-settlement product revisions, fee-only settled revisions and actual installed
+accounting/restore controls. Settled quantity/price claim remeasurement and
+general execution/outcome families remain required; whole completion false.
+
 **Imported action lifetime / current:** [report](upgrades/q121-16/IMPORTED_ACTION_HISTORY_REPORT.md)
 adds explicit `with_action_history` for complete prior physical-owner cash/cost
 history, without financial replay or equity-based trade inference. Current708core

@@ -12,6 +12,20 @@ pub(super) struct PreparedOrderFinancialV1 {
 }
 
 impl CarrySessionV1 {
+    /// Raw account facts cannot bypass an actual order's source/lifecycle
+    /// correction protocol. That protocol commits both owners together.
+    pub(in crate::account::carry) fn validate_raw_order_correction(
+        &self, operation: &FinancialOperationV1,
+    ) -> FinancialResult<()> {
+        if let FinancialOperationKindV1::Correction { target, .. } = &operation.kind
+            && self.order_execution.as_ref().is_some_and(|owner|
+                owner.execution_operations.values().flatten()
+                    .any(|(operation, root)| *target == *operation || *target == *root)) {
+            return Err(FinancialErrorV1::UnsupportedCorrection);
+        }
+        Ok(())
+    }
+
     pub(super) fn prepare_order_financial(
         &self,
         operations: &[FinancialOperationV1],
@@ -97,6 +111,10 @@ impl CarrySessionV1 {
             self.account
                 .preview_batch(operations, mode, FinancialFaultV1::None)?
         };
+        if operations.iter().any(|operation| matches!(operation.kind, FinancialOperationKindV1::Correction { .. })) {
+            let projected = preview.effects(&self.account)?;
+            self.bind_corrected_product_trade_basis(&mut state, operations, Some(&projected));
+        }
         Ok(PreparedOrderFinancialV1 {
             preview,
             operation_effects,
@@ -137,3 +155,6 @@ pub(super) fn required_spending(
     }
     Ok(resources)
 }
+
+#[cfg(test)]
+mod product_revision_tests;

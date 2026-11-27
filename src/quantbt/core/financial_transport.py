@@ -22,6 +22,8 @@ from .financial_replay import FinancialReplayRequest
 from .financial_audit import (CAPABILITY as _AUDIT_CAPABILITY, FinancialAuditedReplayRequestV2,
                              required_capabilities as audit_capabilities)
 from .fx_invalidation import CAPABILITY as _FX_INVALIDATION_CAPABILITY, validate_fx_invalidation
+from .financial_product_revision import CAPABILITY as _PRODUCT_REVISION_CAPABILITY, required_capabilities as product_revision_capabilities
+from .order_financial_revision import CAPABILITY as _ORDER_REVISION_CAPABILITY, required_capabilities as order_revision_capabilities
 from .order_bar_controller import (CAPABILITY as _BAR_CAPABILITY, AUDIT_CAPABILITY as _BAR_AUDIT_CAPABILITY,
                                    required_capabilities as controller_capabilities)
 from .order_contingent import (CAPABILITY as _CONTINGENT_CAPABILITY,
@@ -48,6 +50,8 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     "order_risk_observations_v1", "financial_observation_budget_v2",
     "order_business_responses_v1", "order_report_frontiers_v1", "order_protective_expiry_v1",
     _FX_INVALIDATION_CAPABILITY,
+    _PRODUCT_REVISION_CAPABILITY,
+    _ORDER_REVISION_CAPABILITY,
     _BAR_CAPABILITY,
     _BAR_AUDIT_CAPABILITY,
     _CONTINGENT_CAPABILITY,
@@ -111,6 +115,8 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
     _financial_root(financial)
     required = set(_BASE_CAPABILITIES)
     required.update(audit_capabilities(financial))
+    required.update(product_revision_capabilities(financial))
+    required.update(order_revision_capabilities(financial))
     if validate_fx_invalidation(financial):
         required.add(_FX_INVALIDATION_CAPABILITY)
     required.update(controller_capabilities(financial))

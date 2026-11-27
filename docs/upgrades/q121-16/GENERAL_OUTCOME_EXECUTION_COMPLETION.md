@@ -1,5 +1,21 @@
 # General outcome and execution completion
 
+**Product fill revision / current:** [report](PRODUCT_FILL_REVISION_REPORT.md)
+and [result](product_fill_revision_result.json) qualify710core/e7b2618b
+with native08/defac09a. Raw correction of order-owned fills now
+refuses before mutation; authorized report correction retains shared accounting.
+Independent/pre-settlement product revisions and unchanged-kind post-settlement
+fee revisions are qualified.2128pure per source/installed target;966+166Rust,
+23product/6recorded/12session safety;23public attempts (15complete,3expected
+guards,5retained failed fixture/preflight attempts),
+three two-process continuations,33complete fills plus3refused-prefix fills.
+Four further fills belong to a retained failed fixture; one early failed
+callback prefix has unknown0..1fills and is never counted as zero.
+887original paths cold/preserved. Require product-fill-revision-16/exit-custody.json.
+Settled quantity/price claim revision, general outcome/append/native margin/
+partial/async/FX/hedge remain required. Whole completion false. NoCI/release.
+Earlier entries below are historical, superseded only in this named scope.
+
 **Imported action lifetime / current:** [report](IMPORTED_ACTION_HISTORY_REPORT.md)
 and [result](imported_action_history_result.json) qualify `with_action_history`
 on current708core83d543e5/sdiste89acb23 with unchanged native07b57ae612e.

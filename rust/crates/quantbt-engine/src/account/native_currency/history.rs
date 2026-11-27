@@ -5,6 +5,25 @@ use quantbt_domain::ids::{AccountId, InstrumentId};
 use std::collections::{BTreeMap, BTreeSet};
 
 impl FinancialAccountV1 {
+    /// Latest known canonical kind, without applying an operation or changing a book.
+    pub(crate) fn effective_operation_kind_v1(&self, target: u64) -> Option<&FinancialOperationKindV1> {
+        let mut kind = &self.applied.get(&target)?.kind;
+        for operation in &self.history {
+            if let FinancialOperationKindV1::Correction { target: id, replacement } = &operation.kind
+                && *id == target {
+                kind = &replacement.kind;
+            }
+        }
+        Some(kind)
+    }
+
+    /// Read the canonical committed journal; no monetary operations are applied.
+    pub(crate) fn has_position_settlement_v1(&self, account: AccountId, instrument: InstrumentId) -> bool {
+        self.history.iter().any(|operation| matches!(operation.kind,
+            FinancialOperationKindV1::PositionSettlement { account: a, instrument: i, .. }
+                if (a, i) == (account, instrument)))
+    }
+
     pub(crate) fn position_lots_before(
         &self,
         account: AccountId,

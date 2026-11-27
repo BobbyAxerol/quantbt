@@ -357,3 +357,6 @@ fn synthetic_matcher_emits_cumulative_notices_without_changing_actual_fill_delta
     assert_eq!(s.account().state().balances[&(A, BASE)].available, 300);
     assert_eq!(s.account().state().balances[&(A, QUOTE)].available, 97000);
 }
+
+#[path = "order_raw_correction/mod.rs"]
+mod raw_correction_authority;

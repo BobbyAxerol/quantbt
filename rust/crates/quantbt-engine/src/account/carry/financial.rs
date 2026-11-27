@@ -6,6 +6,7 @@ impl CarrySessionV1 {
         &mut self,
         operation: FinancialOperationV1,
     ) -> FinancialResult<()> {
+        self.validate_raw_order_correction(&operation)?;
         self.validate_financial_dependency(&operation)?;
         use FinancialOperationKindV1 as K;
         let key = match operation.kind {
@@ -64,6 +65,7 @@ impl CarrySessionV1 {
             (operation.operation_id, operation.economic_at, operation.available_at);
         operations.push(operation);
         self.commit_account_effects(source, economic, available, None, &operations)?;
+        self.bind_corrected_product_trade_basis(&mut state, &operations, None);
         self.state = state;
         Ok(())
     }
