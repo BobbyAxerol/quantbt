@@ -1,5 +1,11 @@
 # General outcome and execution completion
 
+**Native driver progress /31:** [binding report](BAR_STREAM_NATIVE_BINDING_REPORT.md)
+adds exact prepared bar-input lifetime, driver/caller restore and shared scalar
+admission checks on the existing core. These native facts do not certify general
+automatic outcomes or high-level callback/report extension. Follow the full
+requirement register; the general rows remain OPEN.
+
 **Current progress:** [30 engine bar continuation](OHLC_INPUT_CONTINUATION_REPORT.md)
 adds exact prepared input extension, root-only restore and the audit-window fix;
 12completed literal controls do not close general outcomes. The current installed

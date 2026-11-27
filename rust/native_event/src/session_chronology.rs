@@ -67,6 +67,13 @@ pub(crate) struct SnapshotIdentity {
     semantic_end: u64,
 }
 
+impl SnapshotIdentity {
+    pub(crate) fn matches_committed(self, bar: usize, mask: u8, cursor: u64) -> bool {
+        self.bar == bar && self.output_mask == mask && self.semantic_begin <= self.semantic_end
+            && self.semantic_end == cursor
+    }
+}
+
 #[pyfunction]
 pub(crate) fn event_chronology_descriptor_v1(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
     let descriptor = PyDict::new(py);
@@ -119,7 +126,7 @@ fn contract_matches(owner:&FullReactiveSessionCore)->bool {
     owner.inner.chronological_profile().is_some_and(|p|owner.inner.event_contract_code==p.contract_code())
 }
 
-fn max_reject(owner:&FullReactiveSessionCore)->i64 {
+pub(crate) fn max_reject(owner:&FullReactiveSessionCore)->i64 {
     if owner.inner.capacity_closeout_fee_v2().is_some() {14}
     else if owner.inner.owned_execution_view_v1().is_some() {13} else {8}
 }
@@ -292,7 +299,12 @@ fn complete_native_step_with_cancel_scopes(
         return Err("chronology typed-step transport does not support legacy float active-order rows; request output mask 0..7 explicitly".to_owned());
     }
     let output_mask = mask & (full::OUTPUT_POSITIONS | full::OUTPUT_FILLS | full::OUTPUT_EVENTS);
-    let (result, boundary_error) = if let Some(scopes) = scopes {
+    let (result, boundary_error) = if let Some(input) = &mut owner.bar_input {
+        owner.inner.step_bar_input_with_buffers_v1(
+            input, bar, codes, values, expiry, rows, output_mask, false,
+            &mut owner.chronology_work_buffers, scopes,
+        )?
+    } else if let Some(scopes) = scopes {
         owner
             .inner
             .step_with_cancel_creator_scopes_retaining_commit(
@@ -982,7 +994,7 @@ fn validate_buffers(
     validate_buffers_extended(buffers,base,mask,symbols,8)
 }
 
-fn validate_buffers_extended(buffers:&full::StepBuffers,base:&FullStepResultCore,mask:u8,symbols:usize,max_reject:i64)->PyResult<()> {
+pub(crate) fn validate_buffers_extended(buffers:&full::StepBuffers,base:&FullStepResultCore,mask:u8,symbols:usize,max_reject:i64)->PyResult<()> {
     let fills = &buffers.fills;
     let events = &buffers.events;
     let nf = fills.order_id.len();

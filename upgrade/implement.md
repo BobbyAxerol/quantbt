@@ -57354,6 +57354,24 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Bar-input native driver binding progress /2026-11-27UTC.**
+[Admission](../docs/upgrades/q121-16/BAR_STREAM_DRIVER_ADMISSION.md): integrate30
+through FullReactiveSessionCore/RustReactiveSessionAdapter, shared prepared input,
+step/batch/scoped-cancel capture and complete driver/caller restore. Gate source
+first; prospectively admit exact new artifact/installed and literal controls.
+Keep original boundaries/FAILs and physical suffix work; no replay for reporting.
+The [report](../docs/upgrades/q121-16/BAR_STREAM_NATIVE_BINDING_REPORT.md) and
+[result](../docs/upgrades/q121-16/bar_stream_native_binding_result.json) record
+745core/native16c native binding, actual typed financial books and valid-digest
+NaN counterexamples on QBTBS001/QBTSC003. Shared driver scalar validation fixes
+both byte routes; preserve failed owners/packets/libraries. Exact installed and
+cold receipts plus31terminal custody are required. High-level callback input/
+report adapter remains OPEN; existing defaults remain. Source books are reused,
+not rerun to repair readers or packaging. Core745is unchanged across native fixes.
+R1B/R2/R8/R10progress does not shrink the full outcome/margin/partial/async/FX/
+hedge objective.512MiBretained/2GiBscratch/5GiBreserve, one worker, two full
+inherited reads and exact host cleanup. NoCI/release/default/main arb/orderbook/FFI.
+
 **Owned OHLC input continuation engine progress /2026-11-27UTC.**
 [Admission](../docs/upgrades/q121-16/OHLC_INPUT_CONTINUATION_ADMISSION.md) /
 [ADR30](../docs/adr/ADR-Q121-030-owned-bar-input-continuation.md) /

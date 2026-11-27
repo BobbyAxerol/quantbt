@@ -1,5 +1,14 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**Native bar-driver candidate /31:** [report](BAR_STREAM_NATIVE_BINDING_REPORT.md)
+and [result](bar_stream_native_binding_result.json) record the local745core/
+native16c binding on FullReactiveSessionCore. Shared scalar validation fixes
+accepted-invalid readouts on QBTBS001 and QBTSC003 before restore publication.
+Require31terminal custody and installed/cold receipts for adoption. This is a
+low-level opt-in binding; high-level callback input/report integration and the
+full outcome/restore/margin/partial/async/FX/hedge requirements remain OPEN.
+Existing default/high-level scopes below remain; noCI/release/default promotion.
+
 **Engine OHLC continuation /30:** [report](OHLC_INPUT_CONTINUATION_REPORT.md) and
 [result](ohlc_input_continuation_result.json) add prepared bar/calendar/capacity
 append and root-only QBTBS001 restore on the existing FullSession. The second

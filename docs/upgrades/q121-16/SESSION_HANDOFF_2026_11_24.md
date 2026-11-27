@@ -1,5 +1,19 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Latest native binding /31:** read [report](BAR_STREAM_NATIVE_BINDING_REPORT.md),
+[admission](BAR_STREAM_DRIVER_ADMISSION.md),
+[result](bar_stream_native_binding_result.json) and private
+`bar-stream-driver-31/exit-custody.json` with its terminal/delta first. The local
+745core/native16c candidate exposes30through FullReactiveSessionCore, preserving
+typed projection/cursors and full caller bytes. Two real valid-digest scalar
+counterexamples on QBTBS001/QBTSC003 are retained; a shared validator fixes both.
+Source books are reused and read by the final artifact; successful source finance
+is not replayed. Exact source/wheel/sdist/cold/inspection and cleanup receipts
+govern qualification. High-level RustReactiveSessionAdapter input/report
+integration, general outcome/restore and native margin/partial/async/FX/hedge
+remain OPEN. NoCI/release/default/main arb/orderbook/FFI. Preserve all original
+FAILs, exercised libraries and old missing Rust boundaries.
+
 **Latest engine continuation /30:** read [report](OHLC_INPUT_CONTINUATION_REPORT.md),
 [admission](OHLC_INPUT_CONTINUATION_ADMISSION.md),
 [result](ohlc_input_continuation_result.json) and the private
@@ -41,7 +55,7 @@ request chains/native artifacts/installed qualification and general requirements
 remain OPEN. Require28terminal custody before adopting its source checkpoint.
 The certified public pair below is unchanged; noCI/release/default promotion.
 
-**Native package action authority / current:** [report](PACKAGE_ACTION_AUTHORITY_REPORT.md)
+**Historical package action checkpoint /27:** [report](PACKAGE_ACTION_AUTHORITY_REPORT.md)
 and [result](package_action_authority_result.json) qualify739core/cf876e46 with
 exact unchanged native14/daa0e0ca after27exit-custody. Opt-in action planV3
 binds actual client sequential trade packages to disjoint physical accounts

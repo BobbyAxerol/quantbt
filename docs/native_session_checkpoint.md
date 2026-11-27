@@ -1,5 +1,15 @@
 # Native session checkpoints
 
+[31 native binding](upgrades/q121-16/BAR_STREAM_NATIVE_BINDING_REPORT.md) exposes
+QBTBS001 through FullReactiveSessionCore: bounded input lifetime, native driver
+projection/cursors, caller1MiB independent from driver4MiB, and root-only restore
+without replay. QBTSC003 retains immutable inputs and its combined codec budget.
+Both byte routes now refuse nonfinite/signed-invalid readouts and inconsistent
+cursor arithmetic before publication. Valid field layouts remain unchanged;
+original invalid accepted packets and libraries stay failed evidence. Packet
+inspection grants no root/action/restore authority. High-level callback/report
+and general durable compositions remain OPEN; no default/release promotion.
+
 Engine-source [bar-input continuation](upgrades/q121-16/OHLC_INPUT_CONTINUATION_REPORT.md)
 adds separate QBTBS001 root-bound prepared OHLC/calendar/capacity restoration,
 full caller1MiB/owner4MiB budgets and fresh authority without replay. Repeated

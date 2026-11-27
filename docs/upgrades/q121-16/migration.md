@@ -1,5 +1,16 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+Native bar-input candidate31 uses [745core/native16c](BAR_STREAM_NATIVE_BINDING_REPORT.md)
+through FullReactiveSessionCore. Configure before arming; use local native bar
+coordinates inside the explicit prepared source window. Append keeps exact old
+bits/calendar/path/capacity. QBTBS001 restores admitted inputs and driver state
+from the known original root, with caller1MiB separate from driver4MiB. Both this
+route and immutable QBTSC003 now refuse invalid scalar readouts before publication.
+Wire fields remain compatible for valid packets; use retained historical artifacts
+to reproduce the recorded invalid-packet failures. Inspection does not establish
+root or action authority. High-level callback input/report extension and general
+outcome/restore/margin/partial/async/FX/hedge remain OPEN. No default/release change.
+
 Opt-in StreamV2 now uses the [743core/native15 pair](FINANCIAL_STREAM_DRIVER_REPORT.md)
 after its29terminal custody receipt. Import `NativeFinancialStreamSessionV2`
 from `quantbt.backends.financial_stream_adapter`. Supply an audited financial

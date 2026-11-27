@@ -101,6 +101,12 @@ pub struct BarInputStreamV1 {
     pub(super) capacity: Option<Arc<[f64]>>,
 }
 impl BarInputStreamV1 {
+    pub fn policy(&self) -> BarInputPolicyV1 {
+        self.state.policy
+    }
+    pub fn capacity_inputs(&self) -> Option<&[f64]> {
+        self.capacity.as_deref()
+    }
     pub fn root_identity(&self) -> [u8; 32] {
         self.state.root_identity
     }

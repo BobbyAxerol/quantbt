@@ -1,5 +1,14 @@
 # Current OHLCV execution and reporting matrix
 
+**Opt-in native candidate /31:** [binding report](BAR_STREAM_NATIVE_BINDING_REPORT.md).
+FullReactiveSessionCore now exposes bounded prepared append, root-only QBTBS001,
+independent caller/driver budgets and shared scalar checks with QBTSC003.
+Qualification uses the exact745core/native16c local pair and its terminal
+receipts. The high-level callback input/report adapter remains OPEN; no ordinary
+endpoint default is promoted. Batch retains its existing V4/mask7/no-owned
+admission; owned/V5/capacity controls use typed steps. The older30row below
+records the engine-only checkpoint, not final binding availability.
+
 **Current public pair:** [29 driver/artifacts](FINANCIAL_STREAM_DRIVER_REPORT.md).
 [30 engine bar continuation](OHLC_INPUT_CONTINUATION_REPORT.md) adds the row below;
 its new Rust API is not in installed native15 or any current Python endpoint.

@@ -53,6 +53,9 @@ pub struct BarStreamInspectionV1 {
     packet: Packet,
 }
 impl BarStreamInspectionV1 {
+    pub fn owner_schema(&self) -> &str {
+        &self.packet.owner_schema
+    }
     pub fn account_values(&self) -> (f64, &[f64], bool, i64, i64) {
         self.packet.data.state.stream_account_values()
     }
@@ -144,6 +147,15 @@ pub fn inspect_bar_input_stream_checkpoint_v1(
     Ok(BarStreamInspectionV1 { packet })
 }
 impl BarStreamCheckpointV1 {
+    pub fn account_values(&self) -> (f64, &[f64], bool, i64, i64) {
+        self.packet.data.state.stream_account_values()
+    }
+    pub fn cumulative_work(&self) -> BarStreamWorkV1 {
+        self.packet.stream.cumulative_work
+    }
+    pub fn market_range(&self) -> (usize, usize) {
+        self.packet.data.range
+    }
     pub fn owner_metadata(&self) -> &[u8] {
         &self.packet.owner_metadata
     }

@@ -1,5 +1,11 @@
 # Closed outcomes and recorded accounting
 
+[31 native binding](upgrades/q121-16/BAR_STREAM_NATIVE_BINDING_REPORT.md) retains
+actual financial books separately from driver readouts and refuses malformed
+readouts before restore publication. Root-only continuation and literal scalar
+checks do not close general imported/corrected/product or async/FX/hedge outcome
+lineage. Input finalization grants no automatic episode/action completion.
+
 Opt-in financial streamV2 now binds common episode/funding/clock readers to
 actual native admission receipts and the observed owner/header. The latest
 request is not relabeled before-original after append. Root-only restore

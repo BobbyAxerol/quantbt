@@ -241,12 +241,9 @@ impl FullSession {
         command_count: usize,
         output_mask: u8,
     ) -> Result<(FullStepResult, Option<String>), String> {
-        self.validate_bar_stream_live_v1(stream)?;
-        if stream.state.finalized {
-            return Err("bar stream terminal inputs were finalized".into());
-        }
         let mut buffers = std::mem::take(&mut self.step_buffers);
-        let result = self.step_with_buffers_retaining_commit(
+        let result = self.step_bar_input_with_buffers_v1(
+            stream,
             bar,
             codes,
             values,
@@ -255,8 +252,43 @@ impl FullSession {
             output_mask,
             true,
             &mut buffers,
+            None,
         );
         self.step_buffers = buffers;
+        result
+    }
+
+    /// Shared chronological transport keeps its own typed detail buffers.
+    /// This is the same input owner and execution kernel as the convenience
+    /// method above, including creator-scoped cancels and committed errors.
+    #[allow(clippy::too_many_arguments)]
+    pub fn step_bar_input_with_buffers_v1(
+        &mut self,
+        stream: &mut BarInputStreamV1,
+        bar: usize,
+        codes: &[i64],
+        values: &[f64],
+        expiry: &[i64],
+        command_count: usize,
+        output_mask: u8,
+        materialize_rows: bool,
+        buffers: &mut crate::StepBuffers,
+        cancel_scopes: Option<&quantbt_domain::cancel_creator_scope::CancelCreatorScopeV1>,
+    ) -> Result<(FullStepResult, Option<String>), String> {
+        self.validate_bar_stream_live_v1(stream)?;
+        if stream.state.finalized {
+            return Err("bar stream terminal inputs were finalized".into());
+        }
+        let result = match cancel_scopes {
+            Some(scopes) => self.step_with_cancel_creator_scopes_retaining_commit(
+                bar, codes, values, expiry, command_count, output_mask,
+                materialize_rows, buffers, scopes,
+            ),
+            None => self.step_with_buffers_retaining_commit(
+                bar, codes, values, expiry, command_count, output_mask,
+                materialize_rows, buffers,
+            ),
+        };
         let result = result?;
         stream.state.committed_through = self.last_bar;
         stream
