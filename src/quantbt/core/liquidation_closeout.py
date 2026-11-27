@@ -39,8 +39,9 @@ class LiquidationCloseoutV1:
 def require_closeout_support(policy, *, chronology, native_backend):
     if policy is None:
         return
-    if type(policy) is not LiquidationCloseoutV1:
-        raise TypeError('exact LiquidationCloseoutV1 required')
+    from .capacity_closeout import LiquidationCloseoutV2
+    if type(policy) not in (LiquidationCloseoutV1, LiquidationCloseoutV2):
+        raise TypeError('exact LiquidationCloseoutV1 or V2 required')
     policy.__post_init__()
     from .event_chronology_contract import ChronologicalOHLCV1
     from .close_ingress import CloseIngressOHLCV1
@@ -51,14 +52,22 @@ def require_closeout_support(policy, *, chronology, native_backend):
         error.quantbt_preflight_refusal_v1 = dict(native_owner_started=False,
                                                 contract='liquidation_closeout_v1')
         raise error
-    if chronology.fill_capacity is not None:
+    if type(policy) is LiquidationCloseoutV1 and chronology.fill_capacity is not None:
         raise NotImplementedError('executed partial-liquidity liquidation needs its own continuing obligation authority')
+    if type(policy) is LiquidationCloseoutV2 and chronology.fill_capacity is None:
+        raise NotImplementedError('continuing liquidation requires explicit predeclared shared capacity')
 
 
 def require_endpoint_closeout_support(policy, *, mode, backend, native_backend,
-                                      chronology, portfolio_execution=None):
+                                      chronology, portfolio_execution=None,
+                                      report_level=None, audit_sink=None):
     """Select existing owners; ordinary close-target allocation stays separate."""
     if policy is None:return
+    from .capacity_closeout import is_capacity_closeout
+    if is_capacity_closeout(policy) and mode != 'orders':
+        raise NotImplementedError('continuing liquidation currently requires static chronological orders; callback/portfolio frontier qualification is pending')
+    if is_capacity_closeout(policy) and (report_level != 'audit' or audit_sink != 'memory'):
+        raise NotImplementedError('continuing liquidation requires complete in-memory audit retention')
     if backend!='native_event':
         raise NotImplementedError('executed liquidation requires the shared chronological native_event owner')
     if mode=='portfolio':

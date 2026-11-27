@@ -41,6 +41,10 @@ class RustChronologyProjection:
 
     def reset(self):
         owner = self.owner
+        from ..core.capacity_closeout import is_capacity_closeout
+        self.capacity_policy=is_capacity_closeout(getattr(owner,'liquidation_execution',None))
+        self.calendar_ns=tuple(map(int,owner.idx.as_unit('ns').asi8)) if self.capacity_policy else None
+        owner._capacity_closeout=None
         owner._chronology_execution_fingerprint=owner.chronology.fingerprint
         self.native_cursor = self.public_cursor = 0
         self.sources = {}
@@ -162,6 +166,8 @@ class RustChronologyProjection:
             chronological_event_sequence=self.public_cursor)
         if reason == 8:
             metadata["reject_reason"] = "MIN_NOTIONAL_AT_ELIGIBLE_FILL_PRICE"
+        if reason == 14:
+            metadata['reject_reason']='LIQUIDATION_LATCHED_ORDINARY_EXECUTION_DISABLED'
         metadata.update(detail or {})
         event = NativeOrderEvent(timestamp=owner.idx[bar], bar=bar, event_name=name, status=status,
             order_id=None if command is None else command.order_id, target_order_id=target,
@@ -180,10 +186,14 @@ class RustChronologyProjection:
             opening_ns=int(owner.chronology.opening_ns[bar]), closing_ns=int(owner.idx.asi8[bar]),
             n_symbols=len(owner.symbols), semantic_event_begin=self.native_cursor, require_details=True,
             profile=owner.chronology,owned_policy=getattr(owner,'_owned_projection',None) is not None,
-            liquidation_policy=getattr(owner,'liquidation_execution',None),multipliers=owner.contract_sizes)
+            liquidation_policy=getattr(owner,'liquidation_execution',None),multipliers=owner.contract_sizes,
+            calendar_ns=self.calendar_ns)
         base = step.base_values()
         if step.closeout is not None:
-            from .native_forced_closeout import register_system_orders
+            if self.capacity_policy:
+                from .native_capacity_closeout_rust import register_system_orders
+            else:
+                from .native_forced_closeout import register_system_orders
             register_system_orders(self,step)
         unprocessed = base["liquidated"] and (base["liquidation_bar"] < bar
             or any(row[0] == 3 and row[1] == 0 for row in step.records))
@@ -198,9 +208,11 @@ class RustChronologyProjection:
         views = decode_chronological_order_views_v1(views_payload, bar_index=bar,
             n_symbols=len(owner.symbols), legacy_event_count=base["event_count"],
             command_count=len(self.commands), unprocessed_due_liquidation=unprocessed,profile=owner.chronology,
-            owned_policy=getattr(owner,'_owned_projection',None) is not None,ingress_completed=ingress)
+            owned_policy=getattr(owner,'_owned_projection',None) is not None,ingress_completed=ingress,
+            capacity_policy=self.capacity_policy)
         journal = decode_chronological_order_journal_v1(journal_payload, step=step, n_symbols=len(owner.symbols),
-            profile=owner.chronology,owned_policy=getattr(owner,'_owned_projection',None) is not None)
+            profile=owner.chronology,owned_policy=getattr(owner,'_owned_projection',None) is not None,
+            capacity_policy=self.capacity_policy)
         return self._consume_decoded(bar, step, views, journal)
 
     def _consume_decoded(self, bar, step, views, journal):
@@ -307,7 +319,10 @@ class RustChronologyProjection:
                     liquidating = True
                     witness = dict(pre_liquidation_equity=extra[8], maintenance_margin=extra[9],
                         reason=extra[10], positions=extra[11], prices=extra[12], **_trace(owner, bar, point))
-                    if step.closeout is not None:
+                    if step.closeout is not None and self.capacity_policy:
+                        from .native_capacity_closeout import snapshot
+                        witness=snapshot(owner)
+                    elif step.closeout is not None:
                         w=step.closeout
                         witness.update(execution_policy=owner.liquidation_execution.to_metadata(),
                             actual_closeout_fills=len(w['orders']),equity_after_fills=w['equity_after_fills'],

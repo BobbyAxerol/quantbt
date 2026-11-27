@@ -80,13 +80,17 @@ def _mark(owner, prices):
 
 
 def check_risk(owner, bar, reason):
+    from .native_capacity_closeout import pending, advance
+    if pending(owner):
+        advance(owner, bar, reason)
+        return bool(owner.liquidated)
     _, maintenance = owner._refresh_close_margin(bar)
     if np.any(owner.current_pos != 0.0) and owner.equity <= maintenance:
         owner._liquidate(bar, reason)
         for state in tuple(owner.pending):
             if owner._is_pending(state):
                 owner._cancel_state(bar, state, "liquidate", ORDER_STATUS_CANCELED, state.command)
-        return True
+        return bool(owner.liquidated)
     return False
 
 
@@ -100,6 +104,11 @@ def _expire(owner, bar, clock):
 def _walk_segment(owner, bar, end, segment, closing):
     progress = 0.0
     while not owner.liquidated:
+        from .native_capacity_closeout import pending
+        if pending(owner):
+            _mark(owner, end)
+            owner._chronology_trace.update(phase="PATH", segment=segment, segment_fraction=1.)
+            return
         start = owner._chronology_prices
         crossings = _order_crossings(owner, end)
         order_fraction = min((row[0] for row in crossings), default=None)
@@ -127,6 +136,9 @@ def _walk_segment(owner, bar, end, segment, closing):
             for state in tuple(owner.pending):
                 if owner._is_pending(state):
                     owner._cancel_state(bar, state, "liquidate", ORDER_STATUS_CANCELED, state.command)
+            if pending(owner):
+                _mark(owner, end)
+                owner._chronology_trace.update(phase="PATH", segment=segment, segment_fraction=1.)
             return
         # Price-arrival maintenance also applies exactly at close. An account
         # already liquidated cannot be revived by a later funding credit.
@@ -145,7 +157,8 @@ def _walk_segment(owner, bar, end, segment, closing):
 def _ingress_commands(owner,bar):
     """Apply one admitted batch at the selected frontier, on the same owner."""
     commands=owner.scheduled.pop(bar, ())
-    targets=[c for c in commands if c.portfolio_target is not None]
+    from .native_capacity_closeout import latched
+    targets=[] if latched(owner) else [c for c in commands if c.portfolio_target is not None]
     if targets:
         from .portfolio_target import supersede
         for command in targets:supersede(owner,bar,command)

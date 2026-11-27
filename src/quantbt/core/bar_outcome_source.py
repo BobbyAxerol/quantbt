@@ -55,7 +55,8 @@ class BarOutcomeSourceV1:
     def __post_init__(self):
         ordinary=(self.producer=="committed_bar_accounting_v1" and (self.family,self.backend) in
             {("event", "python"), ("event", "nautilus"), ("intrabar", "reference"), ("intrabar", "numba")})
-        actual_native=(self.producer=='native_fullsession_closeout_v1' and (self.family,self.backend)==('event','rust'))
+        actual_native=(self.producer in ('native_fullsession_closeout_v1','native_fullsession_capacity_closeout_v2')
+                       and (self.family,self.backend)==('event','rust'))
         if (not (ordinary or actual_native) or self.schema != "quantbt.bar-executed-outcomes.source.v1"):
             raise OutcomeInvalid("unsupported committed bar source contract")
         if (type(self.symbols) is not tuple or not self.symbols or len(set(self.symbols)) != len(self.symbols)

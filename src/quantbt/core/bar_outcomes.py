@@ -69,7 +69,10 @@ def produce_bar_outcomes(result, source):
                     or any(len(row)!=8 or len(row[6])!=len(source.symbols) for row in marks)):
                 raise OutcomeInvalid('complete native wallet/currency/per-symbol mark witnesses required')
             native_wallet=Decimal(str(source.initial_equity))
-    if source.family=='event' and source.backend=='rust':
+    if source.family=='event' and source.backend=='rust' and source.producer=='native_fullsession_capacity_closeout_v2':
+        from .native_capacity_closeout_source import validate_capacity_source
+        validate_capacity_source(result,source)
+    elif source.family=='event' and source.backend=='rust':
         from .native_closeout_facts import NativeCloseoutFactsV1,project_closeout_facts
         facts=metadata.get('native_forced_closeout_facts_v1')
         policy=metadata.get('bar_outcome_policy_v1',{})

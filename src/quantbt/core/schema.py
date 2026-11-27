@@ -147,8 +147,9 @@ class AccountConfig:
             raise ValueError("margin_buffer must be >= 0")
         if self.liquidation_execution is not None:
             from .liquidation_closeout import LiquidationCloseoutV1
-            if type(self.liquidation_execution) is not LiquidationCloseoutV1:
-                raise TypeError('typed LiquidationCloseoutV1 required')
+            from .capacity_closeout import LiquidationCloseoutV2
+            if type(self.liquidation_execution) not in (LiquidationCloseoutV1, LiquidationCloseoutV2):
+                raise TypeError('typed LiquidationCloseoutV1 or V2 required')
             self.liquidation_execution.__post_init__()
 
     @property

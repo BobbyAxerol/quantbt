@@ -5,6 +5,8 @@ from ..core.reactive import NativeFillEvent
 
 def commit_execution(owner, bar, state, *, qty, exec_price, fee_cost, close,
                      trade_notional, parent_fully_filled, fill_reason='fill'):
+    from .chronological_capacity import validate_commit
+    validate_commit(owner,state,float(qty))
     command = state.command
     delta = qty * command.side.sign
     cs = float(owner.contract_sizes[state.symbol_col])

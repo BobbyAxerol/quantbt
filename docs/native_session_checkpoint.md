@@ -1,6 +1,15 @@
 # Native session checkpoints
 
-The [current acceptance report](upgrades/q121-16/COMMITTED_HISTORY_RESTORE_REPORT.md)
+Native12 [capacity closeout](upgrades/q121-16/CAPACITY_CLOSEOUT_REPORT.md)
+extends the same immutable-request FullSession state with latched liquidation,
+remaining capacity/inventory, actual reductions and paid costs. Native unit
+controls restore at first breach or first partial exit without replaying the
+prefix. This is a scoped internal continuation proof; static endpoint controls
+do not certify general public or arbitrary-append restore. All earlier missing
+raw history and unknown prefixes remain explicit. General durable restore stays
+OPEN; noCI/release/default promotion.
+
+The [committed-history acceptance report](upgrades/q121-16/COMMITTED_HISTORY_RESTORE_REPORT.md)
 qualifies explicit NativeFullSession continuation in the local native06 wheel.
 Use its exact descriptor and artifact join. The package version `0.4.4` alone
 does not identify this capability. Ordinary backtest entry points retain their

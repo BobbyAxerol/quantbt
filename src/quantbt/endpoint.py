@@ -377,7 +377,8 @@ class EndpointConfig:
             from .core.liquidation_closeout import require_endpoint_closeout_support
             require_endpoint_closeout_support(self.account.liquidation_execution,mode=self.mode,
                 backend=self.backend,chronology=self.execution_contract,native_backend=self.native_backend,
-                portfolio_execution=self.portfolio_execution)
+                portfolio_execution=self.portfolio_execution,
+                report_level=self.report_level,audit_sink=self.audit_sink)
         from .core.nautilus_liquidity import is_native_candle_profile
         native_candle=is_native_candle_profile(self.execution_contract)
         if self.backend=='nautilus' and self.execution_contract is not None and not native_candle:

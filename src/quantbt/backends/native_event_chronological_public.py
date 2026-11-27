@@ -122,6 +122,10 @@ def project_result(result, *, session, commands, report_level):
     metadata = result.metadata
     if getattr(session,'liquidation_execution',None) is not None:
         metadata['liquidation_execution_v1']=session.liquidation_execution.to_metadata()
+        from ..core.capacity_closeout import is_capacity_closeout
+        if is_capacity_closeout(session.liquidation_execution):
+            from .native_capacity_closeout import snapshot
+            metadata['capacity_liquidation_v2']=snapshot(session)
     execution_backend = 'rust' if getattr(session, '_owned_projection', None) is not None else 'python'
     if getattr(session,'_owned_projection',None) is not None:session._owned_projection.refresh_reporting()
     profile = session.chronology

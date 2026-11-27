@@ -97,7 +97,7 @@ class ChronologyStepSnapshotV1:
 
 def decode_chronological_step_v1(payload, *, bar_index, path, opening_ns, closing_ns,
                                 n_symbols, semantic_event_begin=None, require_details=False,profile=None,owned_policy=False,
-                                liquidation_policy=None,multipliers=None):
+                                liquidation_policy=None,multipliers=None,calendar_ns=None):
     """Validate one native snapshot against the caller's admitted exact clocks."""
     _integer(bar_index); _integer(n_symbols, 1)
     contract,_,bundle=wire_binding(profile)
@@ -107,15 +107,22 @@ def decode_chronological_step_v1(payload, *, bar_index, path, opening_ns, closin
     _need(isinstance(payload, Mapping) and set(payload) == {"base", "chronology"}, "exact envelope fields")
     wire = payload["chronology"]
     from ..core.native_closeout_facts import STEP_SCHEMA,closeout_witness
+    from ..core.capacity_closeout import LiquidationCloseoutV2
+    capacity_policy=type(liquidation_policy) is LiquidationCloseoutV2
     actual_closeout=liquidation_policy is not None
     if actual_closeout:
         from ..core.liquidation_closeout import LiquidationCloseoutV1
-        _need(type(liquidation_policy) is LiquidationCloseoutV1,'exact native closeout policy required')
+        _need(type(liquidation_policy) in (LiquidationCloseoutV1,LiquidationCloseoutV2),'exact native closeout policy required')
         liquidation_policy.__post_init__()
         _need(multipliers is not None and len(multipliers)==n_symbols,'explicit actual-closeout multipliers required')
     expected_fields=STEP_FIELDS|{'closeout_fee_rate','closeout'} if actual_closeout else STEP_FIELDS
+    expected_schema=STEP_SCHEMA if actual_closeout else SCHEMA
+    if capacity_policy:
+        from ..core.native_capacity_closeout_witness import STEP_SCHEMA as CAPACITY_STEP_SCHEMA
+        expected_fields=STEP_FIELDS|{'capacity_closeout_fee_rate','capacity_closeout'}
+        expected_schema=CAPACITY_STEP_SCHEMA
     _need(isinstance(wire, Mapping) and set(wire) == expected_fields, "exact snapshot fields")
-    _need(wire["schema"] == (STEP_SCHEMA if actual_closeout else SCHEMA) and wire["contract_id"] == contract,
+    _need(wire["schema"] == expected_schema and wire["contract_id"] == contract,
           "snapshot schema/contract")
     _need(wire["bundle_fingerprint"] == bundle, "snapshot bundle")
     _need(_integer(wire["bar_index"]) == bar_index and wire["path"] == path, "exact bar/path")
@@ -168,7 +175,7 @@ def decode_chronological_step_v1(payload, *, bar_index, path, opening_ns, closin
         for row in events:
             _need(isinstance(row, tuple) and len(row) == 6, "event row shape")
             _integer(row[0], 0, 7); _integer(row[1], 0, 3)
-            _integer(row[2], -1); _integer(row[3], -1); _integer(row[4], -1, n_symbols - 1); _integer(row[5], 0, 13 if owned_policy else 8)
+            _integer(row[2], -1); _integer(row[3], -1); _integer(row[4], -1, n_symbols - 1); _integer(row[5], 0, 14 if capacity_policy else 13 if owned_policy else 8)
         filled = [row for row in events if row[0] == 4]
         _need(len(filled) == base["fill_count"], "one native FILL event per actual fill")
         if fills is not None:
@@ -230,7 +237,24 @@ def decode_chronological_step_v1(payload, *, bar_index, path, opening_ns, closin
     if current_liquidation:
         _need(liquidations[0][10] == base["liquidation_reason"], "liquidation reason identity")
     closeout=None
-    if actual_closeout:
+    if capacity_policy:
+        from ..core.native_capacity_closeout_witness import capacity_closeout_witness
+        from ..core.native_closeout_facts import SYSTEM_ID_BASE
+        _need(_float(wire['capacity_closeout_fee_rate'],minimum=0.)==liquidation_policy.additional_fee_rate,'exact native capacity fee policy')
+        closeout=capacity_closeout_witness(wire['capacity_closeout'],symbols=n_symbols,multipliers=multipliers,
+            fee_rate=liquidation_policy.additional_fee_rate,bar=bar_index,positions=base['positions'],equity=base['equity'],
+            liquidated=base['liquidated'],liquidation_bar=base['liquidation_bar'],
+            opening_ns=tuple(map(int,profile.opening_ns)),calendar_ns=calendar_ns)
+        system={} if closeout is None else {r[1][0]:r[1] for r in closeout['orders'] if r[0]==bar_index}
+        if system:_need(fills is not None and events is not None,'actual capacity reductions require complete system fills')
+        observed=[] if fills is None else [r for r in fills if r[0]>=SYSTEM_ID_BASE]
+        _need(len(observed)==len(system),'complete once-only capacity system fills required')
+        for fill in observed:
+            _need(fill[0] in system,'capacity fill has no actual native system order')
+            row=system[fill[0]]
+            _need((fill[1],fill[2],fill[3],fill[4],fill[5],fill[6],fill[8])==
+                (row[2],row[3],row[4],row[5],row[6]+row[7],13,0),'actual capacity fill identity/price/fees required')
+    elif actual_closeout:
         _need(_float(wire['closeout_fee_rate'],minimum=0.)==liquidation_policy.additional_fee_rate,'exact native closeout fee policy')
         closeout=closeout_witness(wire['closeout'],symbols=n_symbols,fee_rate=liquidation_policy.additional_fee_rate,
             bar=bar_index,liquidated=base['liquidated'],liquidation_bar=base['liquidation_bar'],equity=base['equity'],multipliers=multipliers)
@@ -244,7 +268,8 @@ def decode_chronological_step_v1(payload, *, bar_index, path, opening_ns, closin
                 _need((fill[1],fill[2],fill[3],fill[4],fill[5],fill[6],fill[8])==
                       (row[2],row[3],row[4],row[5],row[6]+row[7],13,0),'actual system fill identity/price/fees required')
     if base["liquidated"]:
-        _need(base["equity"] == (closeout['residual_equity'] if closeout is not None else 0.)
+        halted=(closeout['current_equity'] if capacity_policy else closeout['residual_equity']) if closeout is not None else 0.
+        _need(base["equity"] == halted
               and base["initial_margin"] == base["maintenance_margin"] == 0.0
               and (base["positions"] is None or all(value == 0.0 for value in base["positions"])),
               "declared zero-equity liquidation projection")

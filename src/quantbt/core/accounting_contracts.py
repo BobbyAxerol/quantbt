@@ -142,7 +142,14 @@ def build_native_accounting_audit(
     liquidation_bar = int(getattr(result, "liquidation_bar", -1))
     executed_closeout = (getattr(result, 'metadata', {}) or {}).get('liquidation_execution_v1') is not None
     insolvency_writeoff = np.zeros(n_bars, dtype=np.float64)
-    if executed_closeout and bool(getattr(result, 'liquidated', False)) and 0 <= liquidation_bar < n_bars:
+    capacity_closeout = (result.metadata.get('liquidation_execution_v1') or {}).get('schema') == 'quantbt.liquidation-closeout.v2'
+    if capacity_closeout:
+        from .liquidation_capacity_audit import audit_capacity_closeout
+        insolvency_writeoff, liquidation_rows = audit_capacity_closeout(result,
+            index=index, symbols=symbols, multipliers=contract_size, fills_by_bar=fills_by_bar,
+            positions=position_path, realized=realized_path, fees=cumulative_fees,
+            funding=cumulative_funding, tolerance=tolerance)
+    elif executed_closeout and bool(getattr(result, 'liquidated', False)) and 0 <= liquidation_bar < n_bars:
         from .liquidation_closeout_audit import audit_closeout
         point = result.metadata.get('chronological_liquidation_v1')
         if point is None:

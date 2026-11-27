@@ -50,6 +50,7 @@ from importlib import import_module
 
 _LAZY_EXPORTS = {
     "LiquidationCloseoutV1": (".core.liquidation_closeout", "LiquidationCloseoutV1"),
+    "LiquidationCloseoutV2": (".core.capacity_closeout", "LiquidationCloseoutV2"),
     "StrategyCapitalV1": (".core.strategy_margin_plan", "StrategyCapitalV1"),
     "StrategyMarginPlanV1": (".core.strategy_margin_plan", "StrategyMarginPlanV1"),
     "StrategyMarginResultV1": (".core.strategy_margin_result", "StrategyMarginResultV1"),

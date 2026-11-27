@@ -299,6 +299,10 @@ def build_canonical_execution_trace(
             sequence += 1
 
         for source in liquidation_by_bar.get(bar, ()):
+            if source.get('status') == 'PENDING_ACTUAL_REDUCTIONS':
+                # Progress remains in the audit/chronology sidecars. It is not
+                # a cash allocation or a settled liquidation event.
+                continue
             rows.append(
                 dict(
                     run_id=run_id, bar=bar, timestamp_ns=timestamp_ns, phase="LIQUIDATION",

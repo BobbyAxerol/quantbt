@@ -2249,7 +2249,11 @@ class RustReactiveSessionAdapter:
         self._ambiguity_last_committed_output = None
         self._module = _require_r1_extension()
         if liquidation_execution is not None:
-            from .native_forced_closeout import require_support
+            from ..core.capacity_closeout import is_capacity_closeout
+            if is_capacity_closeout(liquidation_execution):
+                from .native_capacity_closeout_rust import require_support
+            else:
+                from .native_forced_closeout import require_support
             require_support(self._module)
         extension_status = probe_native_event_rust_extension(module=self._module)
         from .native_order_ambiguity_capture import require_native_capture
@@ -2482,7 +2486,11 @@ class RustReactiveSessionAdapter:
                     self._batch_chronology_capable=False
                     self._native_owned_configured=True
                 if liquidation_execution is not None:
-                    self._core.set_forced_closeout_v1(liquidation_execution.additional_fee_rate)
+                    from ..core.capacity_closeout import is_capacity_closeout
+                    if is_capacity_closeout(liquidation_execution):
+                        self._core.set_capacity_closeout_v2(liquidation_execution.additional_fee_rate)
+                    else:
+                        self._core.set_forced_closeout_v1(liquidation_execution.additional_fee_rate)
                     self._batch_chronology_capable=False
                 self._core.set_chronological_order_views(True)
                 self._core.set_chronological_order_journal(True)

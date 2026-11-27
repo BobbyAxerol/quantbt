@@ -16,6 +16,7 @@ use quantbt_engine::session::chronology::{
 };
 use std::collections::HashSet;
 use quantbt_engine::session::chronology::ForcedCloseoutWitnessV1;
+use quantbt_engine::session::chronology::CapacityCloseoutProgressV2;
 
 mod batch;
 #[cfg(test)]
@@ -119,7 +120,8 @@ fn contract_matches(owner:&FullReactiveSessionCore)->bool {
 }
 
 fn max_reject(owner:&FullReactiveSessionCore)->i64 {
-    if owner.inner.owned_execution_view_v1().is_some() {13} else {8}
+    if owner.inner.capacity_closeout_fee_v2().is_some() {14}
+    else if owner.inner.owned_execution_view_v1().is_some() {13} else {8}
 }
 
 pub(crate) fn configure(
@@ -861,6 +863,8 @@ pub(crate) fn snapshot(
             owner.inner.market.n_symbols,
             profile.contract_id(),profile.bundle_fingerprint(),max_reject(owner),
             owner.inner.forced_closeout_fee_v1(), owner.inner.forced_closeout_witness_v1(),
+            owner.inner.capacity_closeout_fee_v2(),
+            owner.inner.capacity_closeout_progress_v2().map_err(PyValueError::new_err)?.as_ref(),
         )
     })();
     result.map_err(|error| output_error(owner, py, error))
@@ -1088,13 +1092,13 @@ fn validate(
     closing: i64,
     symbols: usize,
 ) -> PyResult<i64> {
-    validate_extended(base,buffers,records,identity,opening,closing,symbols,8,None)
+    validate_extended(base,buffers,records,identity,opening,closing,symbols,8,None,None)
 }
 
 #[allow(clippy::too_many_arguments)]
 fn validate_extended(base:&FullStepResultCore,buffers:&full::StepBuffers,records:&[ChronologyRecordV1],
     identity:SnapshotIdentity,opening:i64,closing:i64,symbols:usize,max_reject:i64,
-    closeout:Option<&ForcedCloseoutWitnessV1>)->PyResult<i64> {
+    closeout:Option<&ForcedCloseoutWitnessV1>,capacity:Option<&CapacityCloseoutProgressV2>)->PyResult<i64> {
     finite(&[
         base.equity,
         base.fee,
@@ -1302,6 +1306,14 @@ fn validate_extended(base:&FullStepResultCore,buffers:&full::StepBuffers,records
             return Err(PyValueError::new_err("native closeout/step liquidation frontier mismatch"));
         }
         w.residual_equity
+    } else if let Some(progress)=capacity {
+        if base.liquidated!=progress.witness.completed_bar.is_some()
+            || base.equity!=progress.current_equity
+            || base.positions.as_ref().is_some_and(|q|q!=&progress.remaining_positions)
+            || (base.liquidated && progress.witness.completed_bar!=Some(base.liquidation_bar as usize)) {
+            return Err(PyValueError::new_err("capacity liquidation/step owner frontier mismatch"));
+        }
+        progress.current_equity
     } else { 0.0 };
     if funding.unwrap_or(0.0) != base.funding
         || liquidation.is_some() != current_liquidation
@@ -1436,20 +1448,31 @@ fn emit(
     closing: i64,
     symbols: usize,
 ) -> PyResult<Py<PyDict>> {
-    emit_extended(py,base,buffers,records,identity,path,opening,closing,symbols,CONTRACT_ID,CHRONOLOGY_BUNDLE_FINGERPRINT,8,None,None)
+    emit_extended(py,base,buffers,records,identity,path,opening,closing,symbols,CONTRACT_ID,CHRONOLOGY_BUNDLE_FINGERPRINT,8,None,None,None,None)
 }
 
 #[allow(clippy::too_many_arguments)]
 fn emit_extended(py:Python<'_>,base:&FullStepResultCore,buffers:&full::StepBuffers,records:&[ChronologyRecordV1],
     identity:SnapshotIdentity,path:ModeledPathV1,opening:i64,closing:i64,symbols:usize,contract_id:&str,bundle:&str,
-    max_reject:i64,forced_policy:Option<f64>,closeout:Option<&ForcedCloseoutWitnessV1>)->PyResult<Py<PyDict>> {
-    let count = validate_extended(base, buffers, records, identity, opening, closing, symbols,max_reject,closeout)?;
+    max_reject:i64,forced_policy:Option<f64>,closeout:Option<&ForcedCloseoutWitnessV1>,
+    capacity_policy:Option<f64>,capacity:Option<&CapacityCloseoutProgressV2>)->PyResult<Py<PyDict>> {
+    if (capacity_policy.is_some() && forced_policy.is_some())
+        || (capacity_policy.is_some() && base.liquidated && capacity.is_none()) {
+        return Err(PyValueError::new_err("ambiguous or missing native capacity liquidation authority"));
+    }
+    let count = validate_extended(base, buffers, records, identity, opening, closing, symbols,max_reject,closeout,capacity)?;
     let chronology = PyDict::new(py);
-    chronology.set_item("schema", if forced_policy.is_some() {crate::forced_closeout::STEP_SCHEMA} else {SNAPSHOT_SCHEMA})?;
+    chronology.set_item("schema", if capacity_policy.is_some() {crate::capacity_closeout::STEP_SCHEMA}
+        else if forced_policy.is_some() {crate::forced_closeout::STEP_SCHEMA} else {SNAPSHOT_SCHEMA})?;
     if let Some(rate) = forced_policy {
         chronology.set_item("closeout_fee_rate", rate)?;
         if let Some(w) = closeout { chronology.set_item("closeout", crate::forced_closeout::encode(py,w)?)?; }
         else { chronology.set_item("closeout", py.None())?; }
+    }
+    if let Some(rate)=capacity_policy {
+        chronology.set_item("capacity_closeout_fee_rate",rate)?;
+        if let Some(progress)=capacity {chronology.set_item("capacity_closeout",crate::capacity_closeout::encode(py,progress)?)?;}
+        else {chronology.set_item("capacity_closeout",py.None())?;}
     }
     chronology.set_item("bundle_fingerprint", bundle)?;
     chronology.set_item("contract_id", contract_id)?;

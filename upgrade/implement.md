@@ -57354,7 +57354,26 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
-**Observed action FX basis current /2026-11-27UTC.**
+**Continuing capacity closeout current /2026-11-27UTC.**
+[Admission](../docs/upgrades/q121-16/CAPACITY_CLOSEOUT_ADMISSION.md) /
+[report](../docs/upgrades/q121-16/CAPACITY_CLOSEOUT_REPORT.md) /
+[result](../docs/upgrades/q121-16/capacity_closeout_result.json):734core/e6e9d634
+with native12/ce45c940. Bounded-ULP shared capacity repair and explicit V2static
+Python/Rust linear-perpetual mandatory partial reductions; pending inventory,
+funding/debt and actual-flat-only credit.2488pure/source/per target;
+990+166Rust/47product/6recorded/12safety PASS.40public calls/48physical accounts/
+120known fills;39returns/47accounts/117fills. One completed native capture FAIL
+retains4typed steps/3fills; cash/fills cold verified, missing public return and
+native outcome header are not a closed-outcome PASS. No financial replay.
+Each reader verifies39returns plus that separate witness and52+6+6+12old
+action/history/FXviews;1443original paths/all old missing/unknown/FAILs retained.
+Require capacity-closeout-24/exit-custody.json for two-read host cleanup/local
+commit. General outcome/restore/native async/FX/hedge and whole completion remain
+required. Next inspect Nautilus/portfolio requested-quantity rounding and ignored
+OMS/margin declarations; no automatic PASS. NoCI/release/default promotion/main
+arb/orderbook/FFI.
+
+**Observed action FX basis historical checkpoint /2026-11-27UTC.**
 [Report](../docs/upgrades/q121-16/OBSERVED_ACTION_FX_BASIS_REPORT.md) /
 [result](../docs/upgrades/q121-16/observed_action_fx_basis_result.json):725core/
 reused native11;2383pure/source/per target. Explicit before-bound request/actual

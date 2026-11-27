@@ -15,6 +15,7 @@ mod chronological_public_score;
 mod chronological_request;
 mod event_outcomes;
 mod forced_closeout;
+mod capacity_closeout;
 mod command_ingress;
 mod session_checkpoint;
 mod owned_execution;
@@ -129,6 +130,7 @@ fn capabilities(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
     values.set_item("native_event_chronological_step_v1", true)?;
     values.set_item("native_event_owned_execution_v1", true)?;
     values.set_item("native_event_forced_closeout_v1", true)?;
+    values.set_item("native_event_capacity_closeout_v2", true)?;
     values.set_item("native_event_close_ingress_v1", true)?;
     values.set_item("native_event_session_checkpoint_v1", true)?;
     values.set_item("financial_owner_checkpoint_v1", true)?;
@@ -8107,6 +8109,14 @@ impl FullReactiveSessionCore {
         forced_closeout::witness(self, py)
     }
 
+    fn set_capacity_closeout_v2(&mut self, additional_fee_rate: f64) -> PyResult<()> {
+        self.inner.set_capacity_closeout_v2(additional_fee_rate).map_err(pyo3::exceptions::PyValueError::new_err)
+    }
+
+    fn capacity_closeout_witness_v2(&self, py: Python<'_>) -> PyResult<Option<Py<PyDict>>> {
+        capacity_closeout::witness(self, py)
+    }
+
     fn command_ingress_witness_v1(&self, py:Python<'_>)->PyResult<Py<PyDict>> {
         command_ingress::snapshot(self,py)
     }
@@ -10446,6 +10456,7 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(session_chronology::event_close_ingress_descriptor_v1,module)?)?;
     module.add_function(wrap_pyfunction!(owned_execution::owned_execution_descriptor_v1,module)?)?;
     module.add_function(wrap_pyfunction!(forced_closeout::event_forced_closeout_descriptor_v1,module)?)?;
+    module.add_function(wrap_pyfunction!(capacity_closeout::event_capacity_closeout_descriptor_v2,module)?)?;
     module.add_function(wrap_pyfunction!(command_ingress::event_command_ingress_descriptor_v1,module)?)?;
     module.add_function(wrap_pyfunction!(session_checkpoint::event_session_checkpoint_descriptor_v1,module)?)?;
     module.add_function(wrap_pyfunction!(run_fill_replay_v2_native, module)?)?;

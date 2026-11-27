@@ -1,6 +1,6 @@
 """One predeclared per-bar capacity ledger, independent of output retention."""
 import math
-from ..core.constraints import quantize_signed_quantity
+from ..core.capacity_quantity import capacity_quantity_floor, capacity_tolerance
 from ..core.schema import OrderType
 from ..core.quantity_lattice import normalize_lot_quantity
 from ..core.entry_basis import updated_entry_basis
@@ -19,7 +19,7 @@ def available(owner,symbol):
     if not configured(owner):return math.inf
     cap=owner.chronology.fill_capacity.quantities[owner._capacity_bar][symbol]
     remaining=max(0.,cap-float(owner._capacity_used[symbol]))
-    return abs(quantize_signed_quantity(remaining,1.,1.,float(owner.constraints.qty_step[symbol]),0.,0.))
+    return capacity_quantity_floor(remaining, float(owner.constraints.qty_step[symbol]))
 
 
 def can_cross(owner,state):
@@ -33,16 +33,31 @@ def quantity(owner,state,requested):
     return min(requested,available(owner,state.symbol_col))
 
 
+def _prospective_consumption(owner,state,quantity):
+    if not math.isfinite(quantity) or quantity <= 0.:
+        raise ValueError('actual finite positive capacity consumption required')
+    symbol=state.symbol_col
+    step=float(owner.constraints.qty_step[symbol])
+    used=float(owner._capacity_used[symbol])+quantity
+    total=float(owner._capacity_total[symbol])+quantity
+    if step>0.:
+        used=normalize_lot_quantity(used,step)
+        total=normalize_lot_quantity(total,step)
+    cap=owner.chronology.fill_capacity.quantities[owner._capacity_bar][symbol]
+    if not math.isfinite(used) or not math.isfinite(total) or used>cap+capacity_tolerance(max(used,cap),step):
+        raise ValueError('committed quantity exceeded declared capacity')
+    return used,total
+
+
+def validate_commit(owner,state,quantity):
+    if configured(owner):_prospective_consumption(owner,state,quantity)
+
+
 def commit(owner,state,quantity):
     if configured(owner):
-        owner._capacity_used[state.symbol_col]+=quantity
-        owner._capacity_total[state.symbol_col]+=quantity
-        step=float(owner.constraints.qty_step[state.symbol_col])
-        if step>0.:
-            owner._capacity_used[state.symbol_col]=normalize_lot_quantity(float(owner._capacity_used[state.symbol_col]),step)
-            owner._capacity_total[state.symbol_col]=normalize_lot_quantity(float(owner._capacity_total[state.symbol_col]),step)
-        cap=owner.chronology.fill_capacity.quantities[owner._capacity_bar][state.symbol_col]
-        if owner._capacity_used[state.symbol_col]>cap+1e-12:raise ValueError('committed quantity exceeded declared capacity')
+        used,total=_prospective_consumption(owner,state,quantity)
+        owner._capacity_used[state.symbol_col]=used
+        owner._capacity_total[state.symbol_col]=total
 
 
 def update_state(owner,state,quantity,price,fee):

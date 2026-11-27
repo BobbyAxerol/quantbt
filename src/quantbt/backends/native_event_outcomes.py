@@ -113,7 +113,11 @@ def attach_outcome_source(result, *, session):
     if getattr(session,'_executed_outcome_rule_binding',None) is not None:
         metadata['native_event_outcome_binding_v2']=dict(session._executed_outcome_rule_binding)
     if getattr(session,'liquidation_execution',None) is not None:
-        from .native_forced_closeout import attach_outcomes
+        from ..core.capacity_closeout import is_capacity_closeout
+        if is_capacity_closeout(session.liquidation_execution):
+            from .native_capacity_closeout_reporting import attach_outcomes
+        else:
+            from .native_forced_closeout import attach_outcomes
         attach_outcomes(result,session,payload)
         session._executed_outcome_last_payload=None
         return

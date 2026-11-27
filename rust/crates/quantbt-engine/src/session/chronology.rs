@@ -3,6 +3,9 @@
 use super::*;
 use crate::chronology::{first_passage_fraction, mark_boundary, risk_crossing_fraction};
 mod forced_closeout;
+mod capacity_closeout;
+pub use capacity_closeout::{CAPACITY_CLOSEOUT_SCHEMA_V2, REJECT_LATCHED_LIQUIDATION_V2,
+    CapacityCloseoutOrderV2, CapacityCloseoutWitnessV2, CapacityCloseoutProgressV2};
 pub use forced_closeout::{FORCED_CLOSEOUT_SCHEMA_V1, SYSTEM_ORDER_ID_BASE_V1,
     ForcedCloseoutOrderV1, ForcedCloseoutWitnessV1};
 
@@ -388,6 +391,7 @@ pub(super) struct ChronologyIdentityV1 {
     capture_commands: bool,
     retain_order_journal: bool,
     forced_closeout_fee: Option<f64>,
+    capacity_closeout_fee: Option<f64>,
 }
 
 #[derive(Clone)]
@@ -404,6 +408,7 @@ pub(super) struct ChronologyStateV1 {
     command_dispositions: Vec<ChronologicalCommandDispositionV1>,
     order_journal: Vec<ChronologicalOrderTransitionV1>,
     forced_closeout: Option<ForcedCloseoutWitnessV1>,
+    capacity_closeout: Option<CapacityCloseoutWitnessV2>,
     submitted_command_count: usize,
     ingress_completed: bool,
 }
@@ -416,7 +421,14 @@ impl ChronologyStateV1 {
             || self.identity.minimum_notionals.len()!=symbols || self.identity.profile.opening_ns().len()!=bars
             || self.opening_observation_bar>=bars || self.prices.iter().any(|v|!v.is_finite() || *v<=0.0)
             || !self.point.fraction.is_finite() || !(0.0..=1.0).contains(&self.point.fraction)
-        {return Err("invalid committed chronology shape".to_owned());} Ok(())
+        {return Err("invalid committed chronology shape".to_owned());}
+        if let Some(witness) = &self.capacity_closeout {
+            if self.identity.capacity_closeout_fee.is_none() || self.identity.forced_closeout_fee.is_some() {
+                return Err("capacity liquidation checkpoint policy mismatch".to_owned());
+            }
+            witness.validate_shape(symbols, bars)?;
+        }
+        Ok(())
     }
 
     pub(super) fn reset(&mut self) {
@@ -428,6 +440,7 @@ impl ChronologyStateV1 {
         self.command_dispositions.clear();
         self.order_journal.clear();
         self.forced_closeout = None;
+        self.capacity_closeout = None;
         self.submitted_command_count = 0;
         self.ingress_completed = false;
     }
@@ -543,6 +556,7 @@ impl FullSession {
                 capture_commands: false,
                 retain_order_journal: false,
                 forced_closeout_fee: None,
+                capacity_closeout_fee: None,
             },
             initial_prices: Arc::clone(&preparation.initial_prices),
             initial_point: point,
@@ -554,6 +568,7 @@ impl FullSession {
             command_dispositions: Vec::new(),
             order_journal: Vec::new(),
             forced_closeout: None,
+            capacity_closeout: None,
             submitted_command_count: 0,
             ingress_completed: false,
         });
@@ -758,7 +773,8 @@ impl FullSession {
         legacy_event_start: i64,
         legacy_event_end: i64,
     ) -> Result<(), String> {
-        let max_reject=if self.owned_execution.is_some() {13} else {8};
+        let max_reject=if self.capacity_closeout_fee_v2().is_some() {REJECT_LATCHED_LIQUIDATION_V2}
+            else if self.owned_execution.is_some() {13} else {8};
         let Some(state) = self
             .chronology
             .as_mut()
@@ -1017,6 +1033,20 @@ impl FullSession {
         sink: &mut DetailSink<'_>,
         canceled: &mut i64,
     ) -> Result<(), String> {
+        if self.capacity_closeout_fee_v2().is_some() {
+            self.latch_capacity_closeout_v2(bar, reason);
+            self.lifecycle_candidates.clear();
+            self.lifecycle_indexes.append_live_priority_handles(&mut self.lifecycle_candidates);
+            for index in 0..self.lifecycle_candidates.len() {
+                let handle = self.lifecycle_candidates[index];
+                if let Some(order) = self.release_order_observed(handle, STATUS_CANCELED,
+                    EVENT_CANCEL, 0.0, 0, counts(sink))? {
+                    *canceled += 1;
+                    Self::add_event(sink, EVENT_CANCEL, STATUS_CANCELED, order.order_id, -1, order.symbol as i64);
+                }
+            }
+            return self.advance_capacity_closeout_v2(bar, sink);
+        }
         let (_, maintenance_margin) = self.close_margin(bar);
         let offsets = counts(sink);
         let state = self.chronology.as_mut().expect("chronological owner");
@@ -1071,10 +1101,14 @@ impl FullSession {
         sink: &mut DetailSink<'_>,
         canceled: &mut i64,
     ) -> Result<bool, String> {
+        if self.capacity_closeout_pending_v2() {
+            self.advance_capacity_closeout_v2(bar, sink)?;
+            return Ok(self.liquidated);
+        }
         let (_, maintenance) = self.close_margin(bar);
         if self.positions.iter().any(|quantity| *quantity != 0.0) && self.equity <= maintenance {
             self.chronological_liquidate(bar, reason, sink, canceled)?;
-            return Ok(true);
+            return Ok(self.liquidated);
         }
         Ok(false)
     }
@@ -1124,6 +1158,9 @@ impl FullSession {
         &self,
         bar: usize,
     ) -> Result<PreCommandAccountProjectionV1, String> {
+        if self.capacity_closeout_fee_v2().is_some() {
+            return Err("capacity liquidation pre-command projection requires separate frontier qualification".to_owned());
+        }
         let state = self.chronology.as_ref().expect("chronological owner");
         let prices: Vec<_> = (0..self.market.n_symbols)
             .map(|symbol| self.open(bar, symbol))
@@ -1214,6 +1251,7 @@ impl FullSession {
         sink: &mut DetailSink<'_>,
         totals: &mut (f64, f64, i64, i64),
     ) -> Result<(), String> {
+        if self.capacity_closeout_pending_v2() { return Ok(()); }
         let start = counts(sink);
         let (fee, turnover, rejected, canceled) = self.match_pending_orders(bar, sink)?;
         totals.0 += fee;
@@ -1234,6 +1272,14 @@ impl FullSession {
     ) -> Result<(), String> {
         let mut progress = 0.0;
         while !self.liquidated {
+            if self.capacity_closeout_pending_v2() {
+                self.chronological_mark(end)?;
+                let state = self.chronology.as_mut().unwrap();
+                state.point.phase = ChronologyPhaseV1::Path;
+                state.point.segment = segment;
+                state.point.fraction = 1.0;
+                return Ok(());
+            }
             self.runtime
                 .ensure_ready()
                 .map_err(|error| error.to_string())?;
@@ -1270,6 +1316,13 @@ impl FullSession {
                 let start = counts(sink);
                 self.chronological_liquidate(bar, LIQ_INTRABAR, sink, &mut totals.3)?;
                 self.chronological_span(sink, start);
+                if self.capacity_closeout_pending_v2() {
+                    self.chronological_mark(end)?;
+                    let state = self.chronology.as_mut().unwrap();
+                    state.point.phase = ChronologyPhaseV1::Path;
+                    state.point.segment = segment;
+                    state.point.fraction = 1.0;
+                }
                 return Ok(());
             }
             if fraction == 1.0 && segment == 2 {
@@ -1297,7 +1350,8 @@ impl FullSession {
         command_count:usize,sink:&mut DetailSink<'_>,cancel_scopes:Option<&CancelCreatorScopeV1>,
         totals:&mut(f64,f64,i64,i64))->Result<(),String> {
         let start=counts(sink);
-        let (targets,canceled)=self.owned_supersede_targets(codes,command_count,sink)?;
+        let (targets,canceled)=if self.capacity_closeout_latched_v2() { (false,0) }
+            else {self.owned_supersede_targets(codes,command_count,sink)?};
         totals.3+=canceled;
         self.chronological_span(sink,start);
         if targets {
@@ -1341,7 +1395,7 @@ impl FullSession {
             );
         }
         self.owned_begin_bar(bar)?;
-        if self.forced_closeout_fee_v1().is_some() {
+        if self.forced_closeout_fee_v1().is_some() || self.capacity_closeout_fee_v2().is_some() {
             for row in codes.chunks_exact(CODE_WIDTH) {
                 if row[6..11].iter().any(|id| *id >= SYSTEM_ORDER_ID_BASE_V1) {
                     return Err("caller identities overlap reserved native system-order namespace".to_owned());
@@ -1486,6 +1540,12 @@ impl FullSession {
             for order in &closeout.orders {
                 totals.0 += order.ordinary_fee + order.additional_fee;
                 totals.1 += order.quantity * order.price * self.contract_sizes[order.symbol];
+            }
+        }
+        if let Some(closeout) = self.capacity_closeout_witness_v2() {
+            for row in closeout.orders.iter().filter(|row| row.bar == bar) {
+                totals.0 += row.execution.ordinary_fee + row.execution.additional_fee;
+                totals.1 += row.execution.turnover;
             }
         }
         if output_mask & OUTPUT_ACTIVE_ORDERS != 0 {

@@ -12,6 +12,9 @@ impl FullSession {
         forced_owner: Option<i64>,
     ) -> Result<f64, String> {
         let symbol = order.symbol as usize;
+        if let Some(state)=&self.owned_execution {
+            if state.capacity_values().is_some() {state.validate_capacity_commit_v2(symbol,fill.quantity)?;}
+        }
         if let (Some(state), Some(owner)) = (&self.owned_execution, forced_owner) {
             state.book.check_fill_capacity(owner, symbol)?;
         } else {
@@ -29,7 +32,8 @@ impl FullSession {
         });
         self.execution_model.commit_fill(fill, symbol, &mut self.liquidity_ledger)?;
         if let (Some(state), Some(owner)) = (&mut self.owned_execution, forced_owner) {
-            // Mandatory full closeout preflight excludes any capacity model.
+            // V1 has no capacity; V2 spends the same ledger as ordinary fills.
+            if state.capacity_values().is_some() { state.commit_capacity(symbol, fill.quantity)?; }
             state.book.fill(bar, order.order_id, owner, symbol, delta, fill.price, fill.fee)?;
         } else {
             self.owned_observe_fill(bar, order.command_index, order.order_id, symbol,

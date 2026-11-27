@@ -68,7 +68,11 @@ def validate_request(config, plan, commands):
                 raise ValueError('order relationships must belong to the same declared strategy')
     if config.native_backend=='rust':
         from ..backends._native_event_rust import _require_r1_extension
-        from ..backends.native_forced_closeout import require_support
+        from ..core.capacity_closeout import is_capacity_closeout
+        if is_capacity_closeout(plan.liquidation):
+            from ..backends.native_capacity_closeout_rust import require_support
+        else:
+            from ..backends.native_forced_closeout import require_support
         require_support(_require_r1_extension())
     return tuple(copy.deepcopy(commands))
 

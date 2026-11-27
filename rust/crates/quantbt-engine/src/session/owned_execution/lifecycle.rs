@@ -55,6 +55,7 @@ impl FullSession {
     }
 
     pub(in crate::session) fn owned_command_reject(&self,code:&[i64])->i64 {
+        if self.capacity_closeout_latched_v2() { return super::super::chronology::REJECT_LATCHED_LIQUIDATION_V2; }
         let Some(state)=&self.owned_execution else {return 0;};
         let actor=state.owner_of(code[12]);let action=code[0];let meta=state.metadata(code[12]);
         if matches!(action,ACTION_CANCEL|ACTION_REPLACE|ACTION_AMEND) {

@@ -80,6 +80,7 @@ pub struct OwnedExecutionCheckpointV1 {
 impl NativeOwnedExecutionV1 {
     pub(in crate::session) fn validate_checkpoint_shape(&self)->Result<(),String> {
         if self.symbols!=self.steps.len() || self.minimum_quantities.len()!=self.symbols
+            || self.symbols==0
             || self.capacity_used.len()!=self.symbols || self.capacity_total.len()!=self.symbols
             || self.owner_count==0 || self.owner_count>self.limit || self.bars==0
             || self.commands.len()>self.limit || self.commands.len()!=self.command_sources.len()
@@ -93,6 +94,8 @@ impl NativeOwnedExecutionV1 {
             || self.targets.len()!=self.target_sources.len() || self.targets.iter().map(|r|r.source_index).collect::<HashSet<_>>()!=self.target_sources
             || self.capacity_bar.is_some_and(|bar|bar>=self.bars)
             || self.capacity_used.iter().chain(&self.capacity_total).any(|v|!v.is_finite() || *v<0.0)
+            || self.capacity.as_ref().is_some_and(|values| values.len()!=self.bars*self.symbols
+                || values.iter().enumerate().any(|(i,q)|capacity_quantity_floor_v2(*q,self.steps[i%self.symbols]).is_err()))
             || self.targets.iter().any(|r|r.bar>=self.bars || r.symbol>=self.symbols || r.owner<0 || r.owner as usize>=self.owner_count)
             || self.cycles.iter().any(|r|r.symbol>=self.symbols || r.owner<0 || r.owner as usize>=self.owner_count || r.policy.validate().is_err())
         {return Err("invalid committed owner policy history".to_owned());}
@@ -116,6 +119,10 @@ impl NativeOwnedExecutionV1 {
             || capacity.as_ref().is_some_and(|rows|rows.len()!=bars.checked_mul(symbols).unwrap_or(0)
                 || rows.iter().any(|q|!q.is_finite() || *q<0.0)) {
             return Err("aligned finite nonnegative native lot minima/capacity required".to_owned());
+        }
+        if let Some(values)=&capacity {
+            if symbols==0 {return Err("positive capacity symbol dimension required".to_owned());}
+            for (i,q) in values.iter().enumerate() {capacity_quantity_floor_v2(*q,steps[i%symbols])?;}
         }
         let book=NativeOwnerBookV1::new(steps.clone(),multipliers,retain_details,limit)?;
         Ok(Self {book,owner_count:1,steps:steps.into(),minimum_quantities:minimum_quantities.into(),
@@ -191,11 +198,11 @@ impl NativeOwnedExecutionV1 {
         let Some(capacity)=&self.capacity else {return f64::INFINITY;};
         let Some(bar)=self.capacity_bar else {return 0.0;};
         let remaining=(capacity[bar*self.symbols+symbol]-self.capacity_used[symbol]).max(0.0);
-        let step=self.steps[symbol];
-        if step==0.0 {remaining} else {((remaining/step)+1e-12).floor()*step}
+        capacity_quantity_floor_v2(remaining,self.steps[symbol])
+            .expect("pristine and restored capacity lattice must be validated before trading")
     }
 
-    pub fn commit_capacity(&mut self,symbol:usize,quantity:f64)->Result<(),String> {
+    fn prospective_capacity_v2(&self,symbol:usize,quantity:f64)->Result<Option<(f64,f64)>,String> {
         if !quantity.is_finite() || quantity<=0.0 || symbol>=self.symbols {
             return Err("actual finite positive capacity consumption required".to_owned());
         }
@@ -203,11 +210,22 @@ impl NativeOwnedExecutionV1 {
             let bar=self.capacity_bar.ok_or_else(||"capacity consumption before actual bar".to_owned())?;
             let used=self.normalize(self.capacity_used[symbol]+quantity,symbol)?;
             let cap=capacity[bar*self.symbols+symbol];
-            if used>cap+8.0*f64::EPSILON*used.abs().max(cap.abs()) {
+            if used>cap+capacity_tolerance_v2(used.max(cap),self.steps[symbol]) {
                 return Err("actual native fills exceeded declared candle capacity".to_owned());
             }
-            self.capacity_total[symbol]=self.normalize(self.capacity_total[symbol]+quantity,symbol)?;
-            self.capacity_used[symbol]=used;
+            let total=self.normalize(self.capacity_total[symbol]+quantity,symbol)?;
+            return Ok(Some((used,total)));
+        }
+        Ok(None)
+    }
+
+    pub(in crate::session) fn validate_capacity_commit_v2(&self,symbol:usize,quantity:f64)->Result<(),String> {
+        self.prospective_capacity_v2(symbol,quantity).map(|_|())
+    }
+
+    pub fn commit_capacity(&mut self,symbol:usize,quantity:f64)->Result<(),String> {
+        if let Some((used,total))=self.prospective_capacity_v2(symbol,quantity)? {
+            self.capacity_total[symbol]=total;self.capacity_used[symbol]=used;
         }
         Ok(())
     }

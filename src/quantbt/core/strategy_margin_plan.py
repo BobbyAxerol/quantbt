@@ -5,6 +5,7 @@ import json
 import math
 
 from .liquidation_closeout import LiquidationCloseoutV1
+from .capacity_closeout import LiquidationCloseoutV2
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -30,7 +31,7 @@ class StrategyCapitalV1:
 class StrategyMarginPlanV1:
     allocations: tuple[StrategyCapitalV1, ...]
     mode: str = 'both'
-    liquidation: LiquidationCloseoutV1 = field(default_factory=LiquidationCloseoutV1)
+    liquidation: LiquidationCloseoutV1 | LiquidationCloseoutV2 = field(default_factory=LiquidationCloseoutV1)
 
     def __post_init__(self):
         if (type(self.allocations) is not tuple or not 1 <= len(self.allocations) <= 64
@@ -42,7 +43,7 @@ class StrategyMarginPlanV1:
             raise ValueError('strategy capital identities must be unique')
         if type(self.mode) is not str or self.mode not in ('isolated', 'cross', 'both'):
             raise ValueError('strategy margin mode must be isolated, cross or both')
-        if type(self.liquidation) is not LiquidationCloseoutV1:
+        if type(self.liquidation) not in (LiquidationCloseoutV1, LiquidationCloseoutV2):
             raise TypeError('typed actual liquidation execution required')
         self.liquidation.__post_init__()
         if not math.isfinite(self.total_capital):

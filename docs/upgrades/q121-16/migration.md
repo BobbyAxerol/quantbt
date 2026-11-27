@@ -1,6 +1,31 @@
 # Q121 Candidate Migration And Capability Boundaries
 
-**Observed action FX basis / current:** [report](OBSERVED_ACTION_FX_BASIS_REPORT.md)
+The [capacity request example](capacity_closeout_example.py) prepares an explicit
+V4static linear-perpetual request without executing finance. Existing users keep
+their selected profile. For continuing modeled liquidation select
+`LiquidationCloseoutV2` in `AccountConfig`, declare `CandleFillCapacityV1` on the
+V4/V5chronology, and retain `audit`/`memory`. Native12is required for Rust; an old
+binary refuses the new descriptor. Pending horizon inventory/debt is a valid
+result and must not be relabeled flat/settled. The capacity budget belongs to
+each physical isolated/cross account independently. See the report below for the
+exact certified pair and retained capture failure; installing source alone does
+not replace the shared native environment.
+
+**Continuing capacity closeout / current:** [report](CAPACITY_CLOSEOUT_REPORT.md)
+and [result](capacity_closeout_result.json) qualify734core/e6e9d634 with
+native12/ce45c940. Shared lot-capacity floor repaired; explicit V2static
+Python/Rust V4/V5linear-perpetual partial mandatory reductions keep inventory,
+funding and debt until actual flat settlement.2488pure/source/per target;
+990+166Rust/47product/6recorded/12safety PASS.40calls/48physical accounts/120known
+fills;39returns/47accounts/117fills. One native completed capture FAIL has
+4typed steps/3fills and cold-verified money; its missing return/native outcome
+header is not a closed-outcome PASS. Each reader checks the39returns, separate
+failed-capture witness and52+6+6+12old action/history/FXviews;1443raw paths.
+Require capacity-closeout-24/exit-custody.json. All missing/unknown/FAILs retained,
+0financial replay. General outcome/restore/native async/FX/hedge and whole
+completion remain required. NoCI/release/default promotion.
+
+**Historical checkpoint — Observed action FX basis:** [report](OBSERVED_ACTION_FX_BASIS_REPORT.md)
 and [result](observed_action_fx_basis_result.json) qualify725core/3133d699
 with reused native11/ce66983b. Explicit bound original-request FX lens
 uses actual dispatch fixings; default22guards/native cash/matching stay intact.

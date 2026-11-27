@@ -72,7 +72,7 @@ def decode_chronological_order_views_v1(payload, *, bar_index, n_symbols,
                                        legacy_event_count, retain_active=True,
                                        capture_commands=True, command_count=None,
                                        unprocessed_due_liquidation=False,profile=None,owned_policy=False,
-                                       ingress_completed=None):
+                                       ingress_completed=None,capacity_policy=False):
     """Check a cold getter against the admitted step without guessing outcomes.
 
     ``unprocessed_due_liquidation`` must come from the verified native step's
@@ -89,6 +89,7 @@ def decode_chronological_order_views_v1(payload, *, bar_index, n_symbols,
     _need(payload["schema"] == ORDER_VIEWS_SCHEMA, "order-view version")
     from .native_event_chronology_wire import wire_binding
     _need(type(owned_policy) is bool,'explicit owned codec binding')
+    _need(type(capacity_policy) is bool and (not capacity_policy or owned_policy),'explicit V2 capacity codec binding')
     _need(payload["bundle_fingerprint"] == wire_binding(profile)[2], "order-view bundle")
     _need(_integer(payload["bar_index"]) == bar_index, "committed order-view bar")
     active, dispositions = payload["active_orders"], payload["command_dispositions"]
@@ -134,7 +135,7 @@ def decode_chronological_order_views_v1(payload, *, bar_index, n_symbols,
             _integer(row[1], -1); action = _integer(row[2], I64_MIN)
             _integer(row[3], -1); _integer(row[4], -1)
             _need(type(row[5]) is bool, "exact accepted boolean")
-            reason = _integer(row[6], 0, 13 if owned_policy else 8)
+            reason = _integer(row[6], 0, 14 if capacity_policy else 13 if owned_policy else 8)
             _need((row[5] and reason == 0) or (not row[5] and reason > 0), "command acceptance/reason")
             _need(0 <= action <= 4 or (not row[5] and reason == 6), "unsupported action must be rejected explicitly")
             _integer(row[7])

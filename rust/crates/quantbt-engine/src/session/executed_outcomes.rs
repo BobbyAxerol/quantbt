@@ -294,6 +294,10 @@ impl EventOutcomeJournalV1 {
 }
 
 impl FullSession {
+    pub(super) fn executed_outcome_fill_count_v2(&self) -> Option<u64> {
+        self.executed_outcomes.as_ref().map(|journal| journal.state.fills)
+    }
+
     pub(super) fn observe_executed_closeout_adjustment_v1(&mut self, bar: usize, amount: f64) {
         if let Some(journal) = &mut self.executed_outcomes {
             journal.state.adjustment += amount;

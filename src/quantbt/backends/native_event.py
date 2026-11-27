@@ -1047,6 +1047,8 @@ class _NativeEventReactiveSession:
             if not np.isfinite(slippage) or not 0.0 <= slippage < 1.0:
                 raise ValueError("chronology slippage must be finite and in [0, 1)")
             chronology.validate_market(idx, market_arrays, opens_arr)
+            if chronology.fill_capacity is not None:
+                chronology.fill_capacity.validate_quantity_steps(tuple(map(float,constraints.qty_step)))
         self.chronology = chronology
         self._chronology_policy_fingerprint = None if chronology is None else chronology.fingerprint
         self._chronology_prices = (
@@ -1059,6 +1061,7 @@ class _NativeEventReactiveSession:
         self._chronology_source_commands = []
         self._chronology_dropped_commands = []
         self._chronology_liquidation = None
+        self._capacity_closeout = None
         self.idx = idx
         # ``DatetimeIndex.asi8`` is immutable for this validated market clock.
         # Keep one direct view for hot contexts instead of resolving the Pandas
@@ -1391,6 +1394,11 @@ class _NativeEventReactiveSession:
             self.online_score.last_observed_bar = int(bar)
 
     def _apply_command(self, bar: int, command: OrderCommand) -> None:
+        if getattr(self, '_capacity_closeout', None) is not None:
+            from ..core.capacity_closeout import REJECT_LATCHED_LIQUIDATION_V2
+            self._event(bar, command, 'reject', ORDER_STATUS_REJECTED,
+                        reject_code=REJECT_LATCHED_LIQUIDATION_V2)
+            return
         inventory=getattr(self,'strategy_inventory',None)
         if command.strategy_id is not None:
             if inventory is None:
@@ -1871,6 +1879,8 @@ class _NativeEventReactiveSession:
                 chronology_detail['reject_reason']='OWNED_PROTECTION_POLICY_OR_LIFECYCLE_CONFLICT'
             if reject_code == 13:
                 chronology_detail['reject_reason']='CAPACITY_FILL_BELOW_MINIMUM_QUANTITY'
+            if reject_code == 14:
+                chronology_detail['reject_reason']='LIQUIDATION_LATCHED_ORDINARY_EXECUTION_DISABLED'
             if event_name=='portfolio_target_resolved':
                 chronology_detail['portfolio_target_resolution']=command.metadata['portfolio_target_resolution']
             if event_name in ('actual_fill_reprice','owned_protection_reprice') and target is not None:
@@ -2040,6 +2050,11 @@ class _NativeEventReactiveSession:
 
     def _liquidate(self, bar: int, reason: int) -> None:
         if self.liquidation_execution is not None:
+            from ..core.capacity_closeout import is_capacity_closeout
+            if is_capacity_closeout(self.liquidation_execution):
+                from .native_capacity_closeout import advance
+                advance(self, bar, reason)
+                return
             from .native_liquidation_closeout import execute_closeout
             execute_closeout(self,bar,reason)
             return
@@ -6123,8 +6138,10 @@ class NativeEventBackend:
 
         if result.metadata.get("execution_contract_id") in CHRONOLOGICAL_CONTRACT_IDS:
             from ..core.accounting_contracts import NativeAccountingPolicyV1
+            capacity_closeout = (result.metadata.get('liquidation_execution_v1') or {}).get('schema') == 'quantbt.liquidation-closeout.v2'
             attach_native_accounting_audit(result, contract_sizes=contract_sizes, policy=NativeAccountingPolicyV1(
-                liquidation_model=('actual_fill_closeout_with_separate_insolvency_v1'
+                liquidation_model=('continuing_capacity_closeout_with_flat_only_insolvency_v2' if capacity_closeout else
+                    'actual_fill_closeout_with_separate_insolvency_v1'
                     if result.metadata.get('liquidation_execution_v1') is not None else 'zero_equity_legacy'),
                 multisymbol_intrabar_policy="declared_joint_linear_ohlc_or_olhc",
                 funding_model="actual_position_before_close_fills_modeled_settlement"))

@@ -1,6 +1,20 @@
 # Closed outcomes and recorded accounting
 
-**Observed action FX basis / current:** [report](upgrades/q121-16/OBSERVED_ACTION_FX_BASIS_REPORT.md)
+**Continuing capacity closeout / current:** [report](upgrades/q121-16/CAPACITY_CLOSEOUT_REPORT.md)
+and [result](upgrades/q121-16/capacity_closeout_result.json) qualify734core/e6e9d634 with
+native12/ce45c940. Shared lot-capacity floor repaired; explicit V2static
+Python/Rust V4/V5linear-perpetual partial mandatory reductions keep inventory,
+funding and debt until actual flat settlement.2488pure/source/per target;
+990+166Rust/47product/6recorded/12safety PASS.40calls/48physical accounts/120known
+fills;39returns/47accounts/117fills. One native completed capture FAIL has
+4typed steps/3fills and cold-verified money; its missing return/native outcome
+header is not a closed-outcome PASS. Each reader checks the39returns, separate
+failed-capture witness and52+6+6+12old action/history/FXviews;1443raw paths.
+Require capacity-closeout-24/exit-custody.json. All missing/unknown/FAILs retained,
+0financial replay. General outcome/restore/native async/FX/hedge and whole
+completion remain required. NoCI/release/default promotion.
+
+**Historical checkpoint — Observed action FX basis:** [report](upgrades/q121-16/OBSERVED_ACTION_FX_BASIS_REPORT.md)
 qualifies an explicit original-request-bound analytical FX lens using actual
 native dispatch. Default guards and native cash/matching stay intact. Static
 journal exception is explicit; general execution/outcome/restore remain required.

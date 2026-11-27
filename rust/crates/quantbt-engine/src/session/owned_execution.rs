@@ -12,12 +12,44 @@ mod lifecycle;
 pub mod wire;
 mod observed_sources;
 #[cfg(test)]
+mod capacity_floor_tests;
+#[cfg(test)]
 mod integration_tests;
 pub use state::{NativeOwnedExecutionV1, OwnedExecutionCheckpointV1, OwnedTargetResolutionV1,OwnedCycleV1};
 
 pub const OWNED_EXECUTION_SCHEMA_V1: &str = "quantbt.native_event.owned_execution.v1";
 pub const ACCOUNT_OWNER_V1: i64 = 0;
 pub const DEFAULT_OWNER_LIMIT_V1: usize = 16_384;
+
+fn capacity_tolerance_v2(capacity: f64, step: f64) -> f64 {
+    let capacity=capacity.abs();
+    let bits = capacity.to_bits();
+    let ulp = if capacity == f64::MAX { capacity-f64::from_bits(bits-1) }
+        else { f64::from_bits(bits+1)-capacity };
+    if step > 0.0 { (8.0*ulp).min(step*1e-8) } else { 8.0*ulp }
+}
+
+/// Floor a declared budget without granting a lot through an absolute epsilon.
+pub fn capacity_quantity_floor_v2(available: f64, step: f64) -> Result<f64,String> {
+    if !available.is_finite() || !step.is_finite() || available<0.0 || step<0.0 {
+        return Err("finite nonnegative capacity and lot step required".to_owned());
+    }
+    if step==0.0 { return Ok(available); }
+    let units=available/step;
+    if !units.is_finite() || units>9_007_199_254_740_991.0 {
+        return Err("quantized capacity exceeds the exact f64 integer-count range".to_owned());
+    }
+    let candidate=units.round_ties_even()*step;
+    if candidate.is_finite() && candidate<=available+capacity_tolerance_v2(candidate.max(available),step) {
+        return Ok(candidate);
+    }
+    let mut lower=units.floor()*step;
+    if lower>available+capacity_tolerance_v2(lower.max(available),step) {
+        lower=(units.floor()-1.0).max(0.0)*step;
+    }
+    if !lower.is_finite() { return Err("quantized capacity cannot produce a finite quantity".to_owned()); }
+    Ok(lower)
+}
 
 /// Normalize only a declared instrument lattice, never an absolute dust epsilon.
 pub fn normalize_quantity_v1(value: f64, step: f64) -> Result<f64, String> {

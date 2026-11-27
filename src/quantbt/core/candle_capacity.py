@@ -28,3 +28,11 @@ class CandleFillCapacityV1:
     def validate_shape(self,bars,symbols):
         if len(self.quantities)!=bars or len(self.quantities[0])!=symbols:
             raise ValueError('capacity must match the complete bar/symbol market shape')
+
+    def validate_quantity_steps(self,steps):
+        from .capacity_quantity import capacity_quantity_floor
+        if len(steps)!=len(self.quantities[0]):
+            raise ValueError('capacity quantity steps must match the symbol shape')
+        for row in self.quantities:
+            for capacity,step in zip(row,steps,strict=True):
+                capacity_quantity_floor(capacity,step)

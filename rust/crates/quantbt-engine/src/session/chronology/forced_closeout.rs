@@ -33,7 +33,7 @@ pub struct ForcedCloseoutWitnessV1 {
 }
 
 impl FullSession {
-    fn closeout_lots_v1(&self) -> Vec<(i64, usize, f64)> {
+    pub(super) fn closeout_lots_v1(&self) -> Vec<(i64, usize, f64)> {
         match &self.owned_execution {
             Some(state) if state.book.enabled => state.book.lots.iter()
                 .filter(|lot| lot.quantity != 0.0).map(|lot| (lot.owner, lot.symbol, lot.quantity)).collect(),
@@ -86,7 +86,7 @@ impl FullSession {
     }
 
     pub(in crate::session) fn halted_equity_v1(&self) -> f64 {
-        if self.forced_closeout_fee_v1().is_some() { self.equity } else { 0.0 }
+        if self.forced_closeout_fee_v1().is_some() || self.capacity_closeout_fee_v2().is_some() { self.equity } else { 0.0 }
     }
 
     pub(super) fn execute_forced_closeout_v1(&mut self, bar: usize, reason: i64,

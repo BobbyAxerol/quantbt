@@ -14,7 +14,7 @@ class ChronologyOrderJournalV1:
     records: tuple | None
 
 
-def decode_chronological_order_journal_v1(payload, *, step, n_symbols, retained=True,profile=None,owned_policy=False):
+def decode_chronological_order_journal_v1(payload, *, step, n_symbols, retained=True,profile=None,owned_policy=False,capacity_policy=False):
     _need(type(retained) is bool, "explicit order-journal retention")
     _integer(n_symbols, 1)
     _need(isinstance(payload, Mapping) and set(payload) ==
@@ -22,6 +22,7 @@ def decode_chronological_order_journal_v1(payload, *, step, n_symbols, retained=
     _need(payload["schema"] == JOURNAL_SCHEMA, "order-journal schema")
     from .native_event_chronology_wire import wire_binding
     _need(type(owned_policy) is bool,'explicit owned codec binding')
+    _need(type(capacity_policy) is bool and (not capacity_policy or owned_policy),'explicit V2 capacity codec binding')
     _need(payload["bundle_fingerprint"] == wire_binding(profile)[2], "order-journal bundle")
     _need(_integer(payload["bar_index"]) == step.bar_index, "order-journal committed bar")
     rows = payload["records"]
@@ -59,7 +60,7 @@ def decode_chronological_order_journal_v1(payload, *, step, n_symbols, retained=
         _integer(row[14], 0, 3); _integer(row[15])
         for value in row[16:19]: _integer(value, -1)
         _integer(row[19], 0, 2); _integer(row[20], 0, 1); _integer(row[21], -1)
-        _float(row[22], minimum=0.0); _integer(row[23], 0, 13 if owned_policy else 8)
+        _float(row[22], minimum=0.0); _integer(row[23], 0, 14 if capacity_policy else 13 if owned_policy else 8)
         _need(row[22] <= row[11] + 1e-12 and (row[5] != 7 or row[23] > 0),
               "actual quantity and rejection consistency")
         if row[5] == 4:
