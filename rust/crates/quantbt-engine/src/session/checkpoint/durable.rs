@@ -5,7 +5,8 @@ use super::*;
 pub const DURABLE_SESSION_SCHEMA_V1: &str = "quantbt.full_session_checkpoint.v1";
 /// Quantity-rule V2 changes the financial continuation ABI; V1 bytes must not resume here.
 pub const DURABLE_SESSION_SCHEMA_V2: &str = "quantbt.full_session_checkpoint.v2";
-const MAGIC: &[u8; 8] = b"QBTSC002";
+pub const DURABLE_SESSION_SCHEMA_V3: &str = "quantbt.full_session_checkpoint.v3";
+const MAGIC: &[u8; 8] = b"QBTSC003";
 const HEADER: usize = 8 + 8 + 32;
 
 fn failure(message: impl std::fmt::Display, bar: Option<usize>) -> RuntimeFailureV1 {

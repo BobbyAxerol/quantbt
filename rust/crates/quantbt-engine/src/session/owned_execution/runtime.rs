@@ -82,6 +82,17 @@ impl FullSession {
         } else {Ok(quantity)}
     }
 
+    /// New requested leaves are floored before any AMEND field mutates.
+    pub(in crate::session) fn owned_requested_amendment(&self, order:&OrderState, requested:f64)->Result<f64,String> {
+        let (step,minimum)=self.owned_execution.as_ref().map_or((0.0,0.0),|state|
+            (state.quantity_steps()[order.symbol as usize],state.minimum_quantities()[order.symbol as usize]));
+        let quantity=capacity_quantity_floor_v2(requested,step)?;
+        if quantity<=0.0 || (!order.reduce_only() && quantity<minimum) {
+            return Err("invalid requested quantity amendment".to_owned());
+        }
+        Ok(quantity)
+    }
+
     pub(in crate::session) fn owned_below_minimum(&self,order:&OrderState,quantity:f64)->bool {
         !order.reduce_only() && self.owned_execution.as_ref().is_some_and(|s|
             quantity<s.minimum_quantities[order.symbol as usize])

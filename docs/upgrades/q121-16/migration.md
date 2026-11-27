@@ -1,5 +1,11 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+Current26AMEND migration: use the exact core/native pair in [report](EVENT_QUANTITY_AMENDMENT_REPORT.md).
+New quantity means remaining executable leaves on the actual target instrument.
+Below-lot/minimum edits reject atomically; reducing minimum waiver is explicit.
+Reprepare requests; FullSessionV3bytes cannot import older ABI states. Keep old
+artifacts for exact history. General capabilities remain OPEN; noCI/release.
+
 Current25requested-lot migration: install the exact paired core/native artifacts
 from [report](REQUESTED_QUANTITY_BOUNDARY_REPORT.md). Reprepare all cached
 chronological requests; do not reuse old native intrabar cores. Requested

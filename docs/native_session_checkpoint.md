@@ -1,5 +1,11 @@
 # Native session checkpoints
 
+Native14usesQBTSC003/quantbt.full_session_checkpoint.v3. The same V1-named
+byte methods now expose state_schemaV3. Valid-digestV1/V2packets refuse before
+mutation, including snapshots that could contain old invalid AMEND quantities.
+Use historical artifacts for historical restoration. See [AMEND report](upgrades/q121-16/EVENT_QUANTITY_AMENDMENT_REPORT.md).
+General durable/append restoration remains OPEN.
+
 Native13changes the financial continuation ABI toQBTSC002/
 quantbt.full_session_checkpoint.v2 so frozen target units cannot carry the old
 requested-lot law into a new owner. The descriptor method and explicit byte API
@@ -36,7 +42,7 @@ protection history. Per-bar rollback keeps its existing cursor protocol.
 
 Before constructing a session, require
 `event_session_checkpoint_descriptor_v1()` from the native extension. Its state
-schema is `quantbt.full_session_checkpoint.v2`, authority is `FullSession`,
+schema is `quantbt.full_session_checkpoint.v3`, authority is `FullSession`,
 `durable` is true, and `financial_replay` is false. Missing descriptor means the
 installed native wheel does not support this contract.
 
@@ -73,7 +79,7 @@ last committed typed output. Do not infer arbitrary Python object state from
 the native account. A legacy `NativeFeedbackSessionCore` FullSession variant
 has the same explicit byte methods; implicit pickling remains unavailable.
 
-The current envelope uses `QBTSC002` (historical native12and earlier used `QBTSC001`), a bounded typed little-endian body, exact floating
+The current envelope uses `QBTSC003` (historical native13used `QBTSC002`, native12and earlier `QBTSC001`), a bounded typed little-endian body, exact floating
 bits and SHA-256 integrity. Immutable market identity includes every OHLCV,
 funding and clock array bit, including future unvisited data. Equal newly
 prepared arrays can restore across processes; a different bit, schema, fee,

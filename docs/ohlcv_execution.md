@@ -1,5 +1,10 @@
 # Choosing an OHLCV execution model
 
+Current live-order quantity amendments: [report](upgrades/q121-16/EVENT_QUANTITY_AMENDMENT_REPORT.md).
+V4/V5 validate new remaining quantities at the actual target symbol before
+changing any field. Invalid requests reject4and keep the working order. Native
+support requires the exact new descriptor; use the qualified core/native pair.
+
 Current requested-lot repair: see [report](upgrades/q121-16/REQUESTED_QUANTITY_BOUNDARY_REPORT.md).
 Explicit V4/V5 and chronological bracket profiles use bounded_ulp_lot_floor_v2;
 new requests materially below a lot cannot create entry/TP fills. Static/callback

@@ -20,6 +20,8 @@ def _policy(owner, currency):
     if owner.chronology is not None:
         from ..core.quantity_request import REQUESTED_QUANTITY_RULE_V2
         value['requested_quantity_rule_v2']=REQUESTED_QUANTITY_RULE_V2
+        from ..contracts.requested_quantity import QUANTITY_AMENDMENT_RULE_V1
+        value['quantity_amendment_rule_v1']=QUANTITY_AMENDMENT_RULE_V1
     if getattr(owner,'liquidation_execution',None) is not None:
         value['liquidation_execution_v1']=owner.liquidation_execution.to_metadata()
     if getattr(owner,'_native_owned_configured',False):

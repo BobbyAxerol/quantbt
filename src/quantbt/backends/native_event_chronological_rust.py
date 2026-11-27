@@ -90,7 +90,7 @@ class RustChronologyProjection:
     def prepare(self, commands, codes, values, expiry):
         owner = self.owner
         try:
-            scoped = validate_native_scopes(commands, native=getattr(owner, "_module", None))
+            scoped = validate_native_scopes(commands, native=getattr(owner, "_module", None), owner_started=True)
             scope = None
             if scoped:
                 from ..core.chronological_cancel_scope import compile_cancel_creator_scopes

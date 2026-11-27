@@ -1427,3 +1427,52 @@ fn chronology_journal_default_opt_out_preserves_v1_finance_records_and_scan_cost
         assert_eq!(plain.chronological_order_journal_capacity(), 0);
     }
 }
+
+fn quantity_amend_owner(data:Arc<FullMarketData>,path:ModeledPathV1,close_ingress:bool)->FullSession {
+    let count=data.n_bars;
+    let mut owner=FullSession::new(data,vec![1.],vec![2.],vec![0.001],1000.,0.005,0.,true).unwrap();
+    let profile=ChronologicalOHLCV1::new((0..count as i64).map(|i|i*10).collect(),path);
+    owner.set_chronological_ohlc(if close_ingress {profile.with_close_ingress()} else {profile},vec![0.]).unwrap();owner
+}
+
+#[test]
+fn requested_amendment_rejects_atomically_and_keeps_old_limit_under_both_clocks_and_paths() {
+    for close_ingress in [false,true] {
+        for path in [ModeledPathV1::OHLC,ModeledPathV1::OLHC] {
+            let data=market(&[[100.;4],[100.;4],[100.;4],[100.,101.,98.,100.],[100.;4]]);
+            let mut owner=quantity_amend_owner(data,path,close_ingress);
+            owner.set_chronological_order_views(true).unwrap();owner.set_chronological_order_journal(true).unwrap();
+            owner.set_owned_execution_v1(vec![1.],vec![1.],None,true,128).unwrap();
+            run(&mut owner,0,&[],OUTPUT_ALL);run(&mut owner,1,&[limit(1,SIDE_BUY,1.,50.)],OUTPUT_ALL);
+            let mut amend=order_view_action(ACTION_AMEND,-1,1);amend.0[1]=-1;amend.1=[0.9999999999999,99.,88.];
+            let out=run(&mut owner,2,&[amend],OUTPUT_ALL);
+            eprintln!("AMEND_REJECT_ORIGINAL close={close_ingress} path={path:?} equity={} fills={} rejected={} rows={:?}",out.equity,out.fill_count,out.rejected_count,owner.chronological_order_journal());
+            assert_eq!(out.rejected_count,1);assert_eq!(out.events[0][5],REJECT_INVALID_AMEND);
+            let handle=owner.find_pending(1).unwrap();let order=owner.orders.get(handle).unwrap();
+            assert_eq!((order.qty,order.price,order.trigger),(1.,50.,0.));
+            for bar in 3..5 {let out=run(&mut owner,bar,&[],OUTPUT_ALL);assert_eq!(out.fill_count,0);close(out.equity,1000.);}
+            assert_eq!(owner.positions,vec![0.]);assert!(owner.find_pending(1).is_some());
+        }
+    }
+}
+
+#[test]
+fn requested_amendment_floors_new_leaves_before_fill_and_journal_emission() {
+    for close_ingress in [false,true] {
+        for path in [ModeledPathV1::OHLC,ModeledPathV1::OLHC] {
+            let data=market(&[[100.;4],[100.;4],[100.;4],[100.,101.,98.,100.],[100.;4]]);
+            let mut owner=quantity_amend_owner(data,path,close_ingress);
+            owner.set_chronological_order_views(true).unwrap();owner.set_chronological_order_journal(true).unwrap();
+            owner.set_owned_execution_v1(vec![0.1],vec![0.1],None,true,128).unwrap();
+            run(&mut owner,0,&[],OUTPUT_ALL);run(&mut owner,1,&[limit(1,SIDE_BUY,1.,50.)],OUTPUT_ALL);
+            let mut amend=order_view_action(ACTION_AMEND,-1,1);amend.1=[0.29999999999999,99.,0.];
+            let out=run(&mut owner,2,&[amend],OUTPUT_ALL);assert_eq!(out.rejected_count,0);
+            assert_eq!(owner.chronological_order_journal().unwrap()[0].qty,0.2);
+            let fill=run(&mut owner,3,&[],OUTPUT_ALL);
+            eprintln!("AMEND_FILL_ORIGINAL close={close_ingress} path={path:?} equity={} fills={} rows={:?}",fill.equity,fill.fill_count,owner.chronological_order_journal());
+            assert_eq!(fill.fill_count,1);assert_eq!(owner.positions,vec![0.2]);close(fill.equity,1000.1802);
+            let exit=run(&mut owner,4,&[reduce(place(2,SIDE_SELL,0.2))],OUTPUT_ALL);
+            assert_eq!(exit.fill_count,1);assert_eq!(owner.positions,vec![0.]);close(exit.equity,1000.1602);
+        }
+    }
+}

@@ -43,7 +43,7 @@ mod parent_outcome_tests;
 mod q121_order_semantics_tests;
 pub mod runtime;
 mod scheduler;
-pub use checkpoint::{CallerStateV1, SessionCheckpointV1, DURABLE_SESSION_SCHEMA_V1, DURABLE_SESSION_SCHEMA_V2,
+pub use checkpoint::{CallerStateV1, SessionCheckpointV1, DURABLE_SESSION_SCHEMA_V1, DURABLE_SESSION_SCHEMA_V2, DURABLE_SESSION_SCHEMA_V3,
     encode_checkpoint_caller_v1, decode_checkpoint_caller_v1};
 pub use chronology::{
     ChronologicalOHLCV1, ChronologicalPreparationV1, ModeledPathV1,
@@ -3294,12 +3294,17 @@ impl FullSession {
                 }
                 ACTION_AMEND => {
                     if let Some(handle) = self.find_pending(target_id) {
+                        let target=*self.orders.get(handle).ok_or_else(|| "order handle became stale during amend".to_owned())?;
+                        let quantity=if self.chronology.is_some() && value[0]>0.0 {
+                            self.owned_requested_amendment(&target,value[0])
+                        } else {Ok(value[0])};
+                        if let Ok(quantity)=quantity {
                         let (resolved_target_id, symbol) = {
                             let order = self.orders.get_mut(handle).ok_or_else(|| {
                                 "order handle became stale during amend".to_owned()
                             })?;
                             if value[0] > 0.0 {
-                                order.qty = value[0];
+                                order.qty = quantity;
                             }
                             if value[1] > 0.0 {
                                 order.price = value[1];
@@ -3322,17 +3327,15 @@ impl FullSession {
                             resolved_target_id,
                             symbol,
                         );
+                        } else {
+                            rejected+=1;
+                            Self::add_event_with_reject(&mut sink,EVENT_REJECT,STATUS_REJECTED,
+                                -1,target_id,i64::from(target.symbol),REJECT_INVALID_AMEND);
+                        }
                     } else {
-                        rejected += 1;
-                        Self::add_event_with_reject(
-                            &mut sink,
-                            EVENT_REJECT,
-                            STATUS_REJECTED,
-                            -1,
-                            target_id,
-                            code[1],
-                            REJECT_UNKNOWN_ORDER,
-                        );
+                        rejected+=1;
+                        Self::add_event_with_reject(&mut sink,EVENT_REJECT,STATUS_REJECTED,
+                            -1,target_id,code[1],REJECT_UNKNOWN_ORDER);
                     }
                 }
                 ACTION_REPLACE => {

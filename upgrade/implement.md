@@ -57354,6 +57354,26 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Event quantity amendment current /2026-11-27UTC.**
+[Admission](../docs/upgrades/q121-16/EVENT_QUANTITY_AMENDMENT_ADMISSION.md) /
+[ADR26](../docs/adr/ADR-Q121-026-event-quantity-amendment.md) /
+[report](../docs/upgrades/q121-16/EVENT_QUANTITY_AMENDMENT_REPORT.md) /
+[result](../docs/upgrades/q121-16/event_quantity_amendment_result.json):737core/d9df7f62,
+native14/daa0e0ca. AMEND lot/minimum is resolved before any price/trigger/qty
+mutation; reject4keeps the old order, aliases and actual creator.2545strict-pure
+per source/installed target;992+166Rust/47product/6recorded/12safety PASS.
+78public/account attempts:76accepted returns/96fills; original Python numeric
+FAIL2fills/NAV1000.801; original Rust3saved steps, missing bar3payload/header/
+return and unknown0..1fills preserved. Static/callback V4/V5, limit/stop-market/
+stop-limit, decimal/continuous amounts, resolved symbol, alias and actual min1
+reducing waiver qualified. Both exact failed numerical requests now pass; no
+successful public replay. Current2164original paths plus all old unit/full-
+book/header/unknown gaps remain. FullSessionQBTSC003/schemaV3rejects old ABIs.
+Require26exit-custody two-read host cleanup/local commit. General outcome,
+append/durable restore and native margin/partial/async/FX/hedge remain OPEN;
+whole completion false. Keep legacy/ordinary portfolio/Nautilus boundaries;
+noCI/release/default/main arb/orderbook/FFI phase.
+
 **Requested quantity boundary current /2026-11-27UTC.**
 [Admission](../docs/upgrades/q121-16/REQUESTED_QUANTITY_BOUNDARY_ADMISSION.md) /
 [ADR](../docs/adr/ADR-Q121-025-requested-quantity-boundary.md) /

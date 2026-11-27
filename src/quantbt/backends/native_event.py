@@ -52,6 +52,7 @@ from ..core.event import (
     ORDER_TYPE_STOP_LIMIT,
     ORDER_TYPE_STOP_MARKET,
     REJECT_INSUFFICIENT_MARGIN,
+    REJECT_INVALID_AMEND,
     REJECT_NONE,
     REJECT_PARENT_OUTCOME_NOT_ELIGIBLE,
     REJECT_MIN_NOTIONAL_AT_FILL,
@@ -1473,8 +1474,19 @@ class _NativeEventReactiveSession:
                     reject_code=REJECT_UNKNOWN_ORDER,
                 )
             else:
-                if command.qty is not None and command.qty > 0.0:
-                    target.working_qty = float(command.qty)
+                quantity = command.qty
+                if quantity is not None and self.chronology is not None:
+                    from .native_event_quantity_amend import requested_amendment_quantity
+                    try:
+                        quantity = requested_amendment_quantity(self, target, quantity)
+                    except ValueError:
+                        quantity = 0.
+                    if quantity <= 0.:
+                        self._event(bar, command, "reject", ORDER_STATUS_REJECTED,
+                                    target_order_id=command.target_order_id, reject_code=REJECT_INVALID_AMEND)
+                        return
+                if quantity is not None and quantity > 0.0:
+                    target.working_qty = float(quantity)
                 if command.price is not None and command.price > 0.0:
                     target.working_price = float(command.price)
                 if command.trigger_price is not None and command.trigger_price > 0.0:
@@ -1883,6 +1895,12 @@ class _NativeEventReactiveSession:
                 chronology_detail['reject_reason']='CAPACITY_FILL_BELOW_MINIMUM_QUANTITY'
             if reject_code == 14:
                 chronology_detail['reject_reason']='LIQUIDATION_LATCHED_ORDINARY_EXECUTION_DISABLED'
+            if reject_code == REJECT_INVALID_AMEND:
+                chronology_detail['reject_reason']='INVALID_REQUESTED_QUANTITY_AMENDMENT'
+            if event_name == 'amend' and target is not None:
+                from ..contracts.requested_quantity import QUANTITY_AMENDMENT_RULE_V1
+                chronology_detail.update(requested_qty=command.qty, effective_remaining_qty=target.working_qty,
+                    resolved_target_symbol=target.command.symbol, quantity_amendment_rule=QUANTITY_AMENDMENT_RULE_V1)
             if event_name=='portfolio_target_resolved':
                 chronology_detail['portfolio_target_resolution']=command.metadata['portfolio_target_resolution']
             if event_name in ('actual_fill_reprice','owned_protection_reprice') and target is not None:

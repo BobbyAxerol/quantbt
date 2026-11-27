@@ -10462,6 +10462,7 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(forced_closeout::event_forced_closeout_descriptor_v1,module)?)?;
     module.add_function(wrap_pyfunction!(capacity_closeout::event_capacity_closeout_descriptor_v2,module)?)?;
     module.add_function(wrap_pyfunction!(requested_quantity::event_requested_quantity_descriptor_v2,module)?)?;
+    module.add_function(wrap_pyfunction!(requested_quantity::event_quantity_amendment_descriptor_v1,module)?)?;
     module.add_function(wrap_pyfunction!(command_ingress::event_command_ingress_descriptor_v1,module)?)?;
     module.add_function(wrap_pyfunction!(session_checkpoint::event_session_checkpoint_descriptor_v1,module)?)?;
     module.add_function(wrap_pyfunction!(run_fill_replay_v2_native, module)?)?;

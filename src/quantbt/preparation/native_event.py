@@ -451,7 +451,8 @@ def prepare_native_event_lifecycle(
         fee_rates,
     )
     if chronology is not None:
-        account_fingerprint = _hash_parts(account_fingerprint, chronology.fingerprint,REQUESTED_QUANTITY_RULE_V2)
+        from ..contracts.requested_quantity import QUANTITY_AMENDMENT_RULE_V1
+        account_fingerprint = _hash_parts(account_fingerprint, chronology.fingerprint,REQUESTED_QUANTITY_RULE_V2,QUANTITY_AMENDMENT_RULE_V1)
     prepared_account = PreparedAccount(
         initial_capital=float(account.initial_capital),
         maintenance_ratio=float(account.maintenance_ratio),

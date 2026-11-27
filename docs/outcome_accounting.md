@@ -1,5 +1,10 @@
 # Closed outcomes and recorded accounting
 
+Current AMEND correction: [report](upgrades/q121-16/EVENT_QUANTITY_AMENDMENT_REPORT.md)
+retains the original Python false-profit case and incomplete Rust boundary,
+then qualifies actual fills/fees/PnL on corrected owners. Unknown original fills
+are not zero; general outcome and restoration remain OPEN.
+
 Current quantity/accounting correction: [report](upgrades/q121-16/REQUESTED_QUANTITY_BOUNDARY_REPORT.md)
 retains the original under-lot entry/TP financial failures and qualifies their
 repair with literal fills, fees, funding, NAV and closed outcomes. Reference-unit

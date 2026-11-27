@@ -1,6 +1,26 @@
 # Current OHLCV execution and reporting matrix
 
-**Requested quantity boundary / current:** [report](REQUESTED_QUANTITY_BOUNDARY_REPORT.md)
+**Event quantity amendment / current:** [report](EVENT_QUANTITY_AMENDMENT_REPORT.md)
+and [result](event_quantity_amendment_result.json) qualify737core/d9df7f62 with
+native14/daa0e0ca after26exit-custody. V4/V5 Python/Rust now floor requested
+AMEND leaves at the actual target symbol before changing quantity/price/trigger;
+invalid amendments reject4and preserve the old order. Limit, stop-market,
+stop-limit, replacement aliases, symbol hints, continuous amounts, min1reducing
+waiver and named single-pass callbacks are checked.2545strict-pure/source/per
+installed target;992+166Rust/47product/6recorded/12safety PASS.78public attempts:
+76accepted returns/96fills; original Python FAIL2fills/NAV1000.801 remains;
+original Rust stops after3saved steps, missing its next committed payload,
+outcome header and return; unknown0..1fills remain beyond the saved prefix.
+Exact original requests now pass under the changed owner without replaying a
+successful account. Current readers also verify38old25returns,39old24returns,
+the earlier4step/3fill missing-header witness and52+6+6+12action/history/FXviews.
+2164original paths; all historical gaps/unknowns/FAILs remain. FullSession
+state nowQBTSC003/schemaV3and refuses older ABIs. General outcome/append/durable
+restore and native margin/partial/async/FX/hedge stay OPEN. Declared OHLC/OLHC,
+frozen legacy, ordinary close-target portfolio and opt-in Nautilus scopes remain.
+Whole completion false; noCI/release/push/default/main arb/book/FFI phase.
+
+**Historical checkpoint — Requested quantity boundary:** [report](REQUESTED_QUANTITY_BOUNDARY_REPORT.md)
 and [result](requested_quantity_boundary_result.json) qualify736core/9311c81d with
 native13/f101d2da after the required25exit-custody receipt. Actual under-lot target
 and intrabar entry/TP defects are repaired with shared bounded-ULP requested-lot
@@ -97,7 +117,7 @@ All earlier heads below are historical evidence, superseded only in named scope.
 
 ## Current contract and successor authority
 
-The current736core/native13 pair is identified above and in the machine result.
+The current737core/native14 pair is identified above and in the machine result.
 Rows name retained original controls, unchanged numeric source joins and current
 pure/installed gates; they do not represent a new replay of every old account.
 
@@ -116,7 +136,7 @@ P0–P3 retain the original saved gate/oracle joins below. Named native closeout
 immutable-request restore and supplied/model revision successor reports replace
 their earlier narrow pending statements. Broad imported outcome, durable cross-
 feature and native execution obligations stay OPEN. The current artifact gate is
-the736core/native13 pair and2527strict-pure checks per target. Cold readers
+the737core/native14 pair and2545strict-pure checks per target. Cold readers
 reuse original public execution facts; the earlier “pure” labels have the
 explicit reference-unit debit correction linked above. Earlier distribution
 rows are historical artifacts. General capabilities remain required.

@@ -1,6 +1,26 @@
 # General outcome and execution completion
 
-**Requested quantity boundary / current:** [report](REQUESTED_QUANTITY_BOUNDARY_REPORT.md)
+**Event quantity amendment / current:** [report](EVENT_QUANTITY_AMENDMENT_REPORT.md)
+and [result](event_quantity_amendment_result.json) qualify737core/d9df7f62 with
+native14/daa0e0ca after26exit-custody. V4/V5 Python/Rust now floor requested
+AMEND leaves at the actual target symbol before changing quantity/price/trigger;
+invalid amendments reject4and preserve the old order. Limit, stop-market,
+stop-limit, replacement aliases, symbol hints, continuous amounts, min1reducing
+waiver and named single-pass callbacks are checked.2545strict-pure/source/per
+installed target;992+166Rust/47product/6recorded/12safety PASS.78public attempts:
+76accepted returns/96fills; original Python FAIL2fills/NAV1000.801 remains;
+original Rust stops after3saved steps, missing its next committed payload,
+outcome header and return; unknown0..1fills remain beyond the saved prefix.
+Exact original requests now pass under the changed owner without replaying a
+successful account. Current readers also verify38old25returns,39old24returns,
+the earlier4step/3fill missing-header witness and52+6+6+12action/history/FXviews.
+2164original paths; all historical gaps/unknowns/FAILs remain. FullSession
+state nowQBTSC003/schemaV3and refuses older ABIs. General outcome/append/durable
+restore and native margin/partial/async/FX/hedge stay OPEN. Declared OHLC/OLHC,
+frozen legacy, ordinary close-target portfolio and opt-in Nautilus scopes remain.
+Whole completion false; noCI/release/push/default/main arb/book/FFI phase.
+
+**Historical checkpoint — Requested quantity boundary:** [report](REQUESTED_QUANTITY_BOUNDARY_REPORT.md)
 and [result](requested_quantity_boundary_result.json) qualify736core/9311c81d with
 native13/f101d2da after the required25exit-custody receipt. Actual under-lot target
 and intrabar entry/TP defects are repaired with shared bounded-ULP requested-lot
