@@ -1,0 +1,125 @@
+{
+  "schema": "quantbt.ri.pilot_registry.v1",
+  "phase": "RI-01",
+  "state": "CANDIDATES_REGISTERED_PENDING_SCOPE_REVIEW",
+  "empirical_gate": "Use exact authorized originals and separate RI conformance from efficacy. Samples below are generic controls or blocked sources, with zero new pilot executions.",
+  "pilots": [
+    {
+      "id": "RI-PILOT-01",
+      "family": "trend_following",
+      "status": "BLOCKED_DATA",
+      "source": "guide RFC trend examples only",
+      "route": "TBD on approved original",
+      "missing": "Authorized alpha revision, data/cutoff, exact execution profile and baseline.",
+      "required_outputs": [
+        "state/episode attribution",
+        "exposure-matched reference",
+        "entry or exit hypothesis"
+      ]
+    },
+    {
+      "id": "RI-PILOT-02",
+      "family": "mean_reversion",
+      "status": "BLOCKED_DATA",
+      "source": "guide RFC reversion examples only",
+      "route": "TBD on approved original",
+      "missing": "Approved original run and complete outcome/fill/censor roster.",
+      "required_outputs": [
+        "entry cohort",
+        "recovery and competing failures",
+        "risk/exit control"
+      ]
+    },
+    {
+      "id": "RI-PILOT-03",
+      "family": "dynamic_grid_or_pyramiding",
+      "status": "GENERIC_CONTROL_AVAILABLE_REAL_ALPHA_OPEN",
+      "source": "docs/upgrades/q121-16/DCA_CYCLE_PORTFOLIO_REPORT.md",
+      "trace": "static DCA cancel_pending_on_exit_v1",
+      "route": "explicit Python V4 DCA/conditional profile",
+      "missing": "Actual dynamic policy and layer/window lineage. Static control binds order authority only.",
+      "required_outputs": [
+        "fill-linked inventory",
+        "risk/spacing/size hypothesis"
+      ]
+    },
+    {
+      "id": "RI-PILOT-04",
+      "family": "sparse_or_reactive",
+      "status": "GENERIC_CONTROL_AVAILABLE_REAL_ALPHA_OPEN",
+      "source": "docs/upgrades/q121-03/real_strategy_pilot_registry.json",
+      "trace": "SPARSE_BLOCK_CANDIDATES",
+      "route": "registered sparse reactive candidate owner",
+      "missing": "Authorized real alpha plus opportunity and original feedback roster for RI use.",
+      "required_outputs": [
+        "unique opportunity IDs or scoped blocker",
+        "actual activity and fills"
+      ]
+    },
+    {
+      "id": "RI-PILOT-05",
+      "family": "funding_or_basis_arb",
+      "status": "GENERIC_CONTROL_AVAILABLE_REAL_ALPHA_OPEN",
+      "source": "docs/upgrades/q121-12/real_strategy_pilot_registry.json",
+      "trace": "funding and basis declared generic packets",
+      "route": "registered QuantBTEndpoint.arbitrage tuples",
+      "missing": "Original per-profile RI witness eligibility and authorized strategy or archive for pilot claims.",
+      "required_outputs": [
+        "actual carry/funds/leg fees",
+        "unwind or hedge comparator",
+        "recognition and settlement when applicable"
+      ]
+    },
+    {
+      "id": "RI-PILOT-06",
+      "family": "multi_alpha_portfolio",
+      "status": "ARCHIVE_CONTROL_AVAILABLE_REAL_ALPHA_OPEN",
+      "source": "docs/upgrades/q121-16/APF_COMPOSITION_QUALIFICATION_REPORT.md",
+      "trace": "A121-02/A121-13/A121-23",
+      "route": "QuantBTDiagnostics APF prepared/archive paths",
+      "missing": "A real approved portfolio and same-capital baseline, with route-specific shared account witnesses if requested.",
+      "required_outputs": [
+        "P0/Pcash/Pnew same-capital evidence",
+        "risk/tail scope",
+        "replay guard"
+      ]
+    }
+  ],
+  "critical_pairs": [
+    {
+      "pair": "funding cutoff × partial fill × transition",
+      "q121_trace": "BAR_CONTROLLER_CONTINUATION_REPORT.md, partial limit + funding",
+      "ri_status": "CONTEXT_ENRICHMENT_NOT_RUN"
+    },
+    {
+      "pair": "receipt/debt × margin",
+      "q121_trace": "Q121-12, receipt_debt_hedge declared packet family",
+      "ri_status": "EXACT_WITNESS_AND_RI_SCOPE_PENDING"
+    },
+    {
+      "pair": "cancel × hedge × late report",
+      "q121_trace": "Q121-08/11/16 Q121 lineage and terminal authority required",
+      "ri_status": "EXACT_WITNESS_AND_RI_SCOPE_PENDING"
+    },
+    {
+      "pair": "triangle × fee currency",
+      "q121_trace": "Q121-12, triangle declared packet family",
+      "ri_status": "EXACT_WITNESS_AND_RI_SCOPE_PENDING"
+    },
+    {
+      "pair": "recognition × settlement",
+      "q121_trace": "Q121-05/06/12 actual ledger contract",
+      "ri_status": "EXACT_WITNESS_AND_RI_SCOPE_PENDING"
+    },
+    {
+      "pair": "portfolio insertion × shared resources",
+      "q121_trace": "Q121-14 replay contract and resource authority required",
+      "ri_status": "PROFILE_GATED"
+    },
+    {
+      "pair": "execution profile × missing stress marks",
+      "q121_trace": "A121-08 modeled outage example supports calibration of a fixture only",
+      "ri_status": "PROFILE_GATED"
+    }
+  ]
+}

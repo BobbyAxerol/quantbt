@@ -1,0 +1,683 @@
+{
+  "schema": "quantbt.ri.phase_report.v1",
+  "phase_id": "RI-01",
+  "status": "PHASE_REVIEW_READY",
+  "scope": "bounded baseline owner mapping and Quick scope proposal",
+  "completion": {
+    "admitted_phase_work_complete": true,
+    "owner_acceptance": "PENDING",
+    "implementation_ready_for_review": "RI-02 bounded admission only",
+    "release_readiness": "NOT_ASSESSED"
+  },
+  "source": {
+    "ri_admission_commit": "7d7435a98de254bacfb641c504066d2d4abbe95c",
+    "q121_checkpoint": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+    "core_version": "1.2.1",
+    "native_version": "0.4.4",
+    "toolchain": "3.12.13",
+    "lock_digests": {
+      "pyproject.toml": "53079d65a14039a2cf7c2cec65fea817146c6d4940f657b83f6016131b00d404",
+      "uv.lock": "685377013c50be0d53b15c8646f022c95a33a7726db730900d63b55fb19ee15b",
+      "rust/Cargo.lock": "cbaf03a34a884f19d0b4fc7fd75e1f5b405567dd674633776983ec31ef2d4dd4",
+      "rust/native_event/pyproject.toml": "0580820b8607ecda0bd11bbe2750c055c239ff7d8ba942bb6916a66fe779e03c"
+    },
+    "q121_terminal_status": "BOUNDED_CALLBACK_CONTINUATION_LOCAL_COMMIT_FULL_PROGRAM_OPEN",
+    "core_artifacts_sha256": {
+      "sdist": "b6c74a05259a96206332f814180cdaf3de4689a6338d81047feaef23139db8cc",
+      "sdist-wheel": "b4685d4d5fb8732dbaa52b98fb69198f40ce019ac89591758774712608e079ca",
+      "wheel": "b4685d4d5fb8732dbaa52b98fb69198f40ce019ac89591758774712608e079ca"
+    },
+    "native_wheel_sha256": "356003d0a7599930a9bfaee36412bfabaf28f95d4236f043b4e8c3fbaf615043",
+    "native_elf_sha256": "3b3d50263fe312efd3a6a766d0577469ab8e627473bce5b8a975918ce4bae6eb",
+    "wheel_members": {
+      "native": 6,
+      "sdist-wheel": 751,
+      "wheel": 751
+    },
+    "source_python_members_equal": 743,
+    "installed_record_policy": "Compare archive members and published registry digests byte-for-byte. Installer-generated RECORD is checked for presence; it is not equated to wheel RECORD.",
+    "scope_boundary": "Existing candidate matches RI production source. The Q121 durable controller owner had uncommitted work at review and stays out of this baseline."
+  },
+  "execution": {
+    "financial_accounts": 0,
+    "strategy_runs": 0,
+    "new_wheels": 0,
+    "new_environment": 0,
+    "remote_actions": 0,
+    "production_source_changed": false,
+    "real_alpha_pilots": 0,
+    "matched_benchmarks": 0
+  },
+  "evidence": {
+    "RI-01/ARTIFACTS": {
+      "outcome": "PASS",
+      "terminal": "Q121 Lane 32",
+      "log": "artifacts.log"
+    },
+    "RI-01/OWNER_IMPORTS": {
+      "outcome": "PASS",
+      "targets": [
+        "source",
+        "wheel",
+        "sdist-wheel"
+      ],
+      "role": "actual origins plus native descriptor compatibility"
+    },
+    "RI-01/completed_reporting_apf_rights_and_information_vintages": {
+      "outcome": "PASS",
+      "distinct_nodes": 52,
+      "executions": 156,
+      "targets": [
+        "source",
+        "wheel",
+        "sdist-wheel"
+      ]
+    },
+    "RI-01/PUBLIC_LITERAL": {
+      "outcome": "PASS_AFTER_READER_CORRECTION",
+      "distinct_synthetic_harness": 1,
+      "completed_targets": 3,
+      "first_failure": "APFResult is not subscriptable in initial local reader; successor calls to_dict() and keeps oracle.",
+      "tool": "public_control_v2.py"
+    },
+    "RI-01/RFC_SOURCE_DISPOSITION": {
+      "outcome": "RECORDED",
+      "original_reproduction": "NOT_AVAILABLE"
+    },
+    "RI-01/QUICK_PROTOCOL": {
+      "outcome": "PROPOSED_NOT_RUN",
+      "file": "ri_quick_plan.json"
+    },
+    "RI-01/PILOT_AND_BENCH_PROTOCOL": {
+      "outcome": "PROPOSED_NOT_RUN",
+      "files": [
+        "ri_pilot_registry.json",
+        "ri_quick_plan.json"
+      ]
+    },
+    "RI-01/ADMISSION_CUSTODY": {
+      "outcome": "PASS",
+      "private_receipt": "upgrade/private/ri/RI-01/attempt-001/custody.json"
+    }
+  },
+  "binding_matrix": [
+    {
+      "id": "B01",
+      "path": "src/quantbt/metrics/reporting/public.py",
+      "package_source_sha256": "7b3ce205fb9e04a87749ca866f15705f040ed8e40cdae3cfd6465d978fadece3",
+      "symbols": [
+        "build_completed_report",
+        "CompletedReport"
+      ],
+      "owner": "Completed Reporting V1 on Endpoint/Result with ReportingRequest",
+      "status": "VERIFIED_BASELINE",
+      "witnesses": [
+        "RI-01/completed_reporting_apf_rights_and_information_vintages"
+      ],
+      "limitations": "Separate account_period, execution, closed_trade and closed_action. Retained witness required per population. No external-flow adjustment on this public surface."
+    },
+    {
+      "id": "B02",
+      "path": "src/quantbt/diagnostics/apf/service.py",
+      "package_source_sha256": "235bbbd8c9c62c6627b38a67d204d0bad2836069460460d7b457ead41e780996",
+      "symbols": [
+        "QuantBTDiagnostics.prepare_returns",
+        "QuantBTDiagnostics.apf",
+        "QuantBTDiagnostics.compare_joint_replays"
+      ],
+      "owner": "Canonical APF evidence preparation and read-only comparisons",
+      "status": "VERIFIED_BASELINE_RETURN_PATH",
+      "witnesses": [
+        "RI-01/PUBLIC_LITERAL",
+        "RI-01/completed_reporting_apf_rights_and_information_vintages"
+      ],
+      "limitations": "Baseline support covers one account with exact declared flows/marks. A comparison may consume already executed named replay cases. Actual account replay and new context arguments require separate contract proof."
+    },
+    {
+      "id": "B03",
+      "path": "src/quantbt/diagnostics/apf/adapters.py",
+      "package_source_sha256": "444ecae1ea07e21d65baae5acbc0d4dc045eb7d278963d86a69a89d9335aec44",
+      "symbols": [
+        "evidence_from_backtest_result",
+        "LegacyEvidenceAdapter.from_frame"
+      ],
+      "owner": "Completed account to APF evidence owner",
+      "status": "VERIFIED_BASELINE_BACKTESTRESULT",
+      "witnesses": [
+        "RI-01/PUBLIC_LITERAL"
+      ],
+      "limitations": "Typed BacktestResult and tz-aware index. Explicit reviewed manifest, flow and source availability. Adapter assigns mark availability equal to timestamps and may prepend supplied opening capital. Quick admits only witnessed matches to those assumptions or explicit frames."
+    },
+    {
+      "id": "B04",
+      "path": "src/quantbt/metrics/reporting/flow_units.py",
+      "package_source_sha256": "3743e793740b1e5bbfdc654f61f87b81f99571b07281eda2d8f549f01a668ea2",
+      "symbols": [
+        "FlowAwareReportingContractV1",
+        "exact_interval",
+        "reduce_unit_path"
+      ],
+      "owner": "Exact canonical unitization via APF and financial WFO",
+      "status": "VERIFIED_BASELINE_VIA_APF",
+      "witnesses": [
+        "RI-01/PUBLIC_LITERAL",
+        "RI-01/completed_reporting_apf_rights_and_information_vintages"
+      ],
+      "limitations": "Requires authoritative pre/post-flow valuations. Terminal monetary outcome and percentage/log validity are distinct. Initial RI route is ATTESTED_NONE."
+    },
+    {
+      "id": "B05",
+      "path": "src/quantbt/contracts/information.py",
+      "package_source_sha256": "2dfae3162f523f0fd0b727db13a42670c77c3cdc9a8a305e1992719663393da6",
+      "symbols": [
+        "InformationViewV1",
+        "BoundInformationViewV1"
+      ],
+      "owner": "Q121 explicit actor/event/available/received/vintage authority",
+      "status": "VERIFIED_BASELINE_INFORMATION_QUERIES",
+      "witnesses": [
+        "RI-01/completed_reporting_apf_rights_and_information_vintages"
+      ],
+      "limitations": "Source-backed actor queries are verified in their current contract. Multi-timeframe regime labeling, processing latency and dependency-closed RI usage checks remain RI-02/03."
+    },
+    {
+      "id": "B06",
+      "path": "src/quantbt/mode5/diagnostics/access.py",
+      "package_source_sha256": "4a16987aacd67ba505b32284f17907e0afd59c82845d9f2cab50517ec5ad5eff",
+      "symbols": [
+        "AccessPolicy",
+        "AccessWitness"
+      ],
+      "owner": "Canonical completed/diagnostic access re-exported from quantbt.diagnostics",
+      "status": "VERIFIED_BASELINE_ACCESS_RECHECK",
+      "witnesses": [
+        "RI-01/OWNER_IMPORTS",
+        "RI-01/completed_reporting_apf_rights_and_information_vintages"
+      ],
+      "limitations": "Access is checked for qualified existing readers. New derived RI objects, reload and warm-cache rights are a new integration gate."
+    },
+    {
+      "id": "B07",
+      "path": "src/quantbt/diagnostics/planner.py",
+      "package_source_sha256": "c63cc1f5bbb2ed32ab05c40dd330d12d796a691995ab12a654ac57eef091d4d5",
+      "symbols": [
+        "DiagnosticNeeds",
+        "compile_plan"
+      ],
+      "owner": "Shared computation/retention plan for pre-search diagnostics",
+      "status": "SOURCE_BOUND_EXTENSION_POINT",
+      "witnesses": [
+        "RI-01/OWNER_IMPORTS"
+      ],
+      "limitations": "Current closed needs vocabulary describes reducer input streams. Add an adapter for requested RI outputs and witnessed availability without creating an executor."
+    },
+    {
+      "id": "B08",
+      "path": "src/quantbt/diagnostics/environments/attribution.py",
+      "package_source_sha256": "3c8b81d5f947fe60d6b23dae11812148a420cd540f7fd284c104c578fdb3c601",
+      "symbols": [
+        "daily_path",
+        "attribute_days",
+        "attribute_campaigns"
+      ],
+      "owner": "Existing Mode 5 environment path helpers and discrete attribution",
+      "status": "SOURCE_BOUND_SCOPE_GAP",
+      "witnesses": [
+        "RI-01/ARTIFACTS"
+      ],
+      "limitations": "Current daily_path requires positions and returns a zero sentinel under return_valid=False. Start from qualified APF period rows for return-only Quick and keep masks, existing modes and roles explicit."
+    },
+    {
+      "id": "B09",
+      "path": "src/quantbt/diagnostics/geometry/finite_panel.py",
+      "package_source_sha256": "d6409d3970864120f83dc538fc662294e6bb65297820c0077a77d47358239a1a",
+      "symbols": [
+        "finite_panel_screen"
+      ],
+      "owner": "Shared frozen-trial geometry and typed parameter schema",
+      "status": "SOURCE_BOUND_EXTENSION_POINT",
+      "witnesses": [
+        "RI-01/ARTIFACTS"
+      ],
+      "limitations": "Existing geometry is a candidate for reuse. RI common state panel, interaction, objective and selection eligibility remain later work."
+    },
+    {
+      "id": "B10",
+      "path": "src/quantbt/diagnostics/decisions/completed.py",
+      "package_source_sha256": "a601cab3464e34b406bd8975bebe8a0a1b85b1c51344e5c555d93fa782b7499f",
+      "symbols": [
+        "from_result"
+      ],
+      "owner": "Read-only observed Mode 4 and diagnostics-first Mode 5 decision accessor",
+      "status": "VERIFIED_BASELINE_COMPLETED_READ",
+      "witnesses": [
+        "RI-01/OWNER_IMPORTS",
+        "RI-01/completed_reporting_apf_rights_and_information_vintages"
+      ],
+      "limitations": "Read original decision metadata, including distinct reset/continuous scopes and current authorization. No restoration of discarded rows. Scheduling and deployment need a separately verified route."
+    },
+    {
+      "id": "B11",
+      "path": "src/quantbt/optimization/meta_selection/domains/registry.py",
+      "package_source_sha256": "72fc3ecc3e892fdfd6224c40b3ae191ec8b792c51b06673c5af538530a077290",
+      "symbols": [
+        "capability",
+        "adapter_for"
+      ],
+      "owner": "Meta route registration and explicit opt-in eligibility",
+      "status": "SOURCE_BOUND_ROUTE_CANDIDATE",
+      "witnesses": [
+        "RI-01/ARTIFACTS"
+      ],
+      "limitations": "Intrabar has a bounded synthetic opt-in entry. Route resolution plus attempted/matured observer behavior still needs an RI-08 witness."
+    },
+    {
+      "id": "B12",
+      "path": "src/quantbt/metrics/reporting/plot.py",
+      "package_source_sha256": "4eb9ae842a9e613e79aef92dcec12475d09e7bf94b402fe3fcb372526cc2ed5c",
+      "symbols": [
+        "plot_reporting_account"
+      ],
+      "owner": "Existing completed account report plotting owner",
+      "status": "SOURCE_BOUND_EXTENSION_POINT",
+      "witnesses": [
+        "RI-01/ARTIFACTS"
+      ],
+      "limitations": "Chart adapters come in RI-11. No figure generation or chart parity claimed in RI-01."
+    }
+  ],
+  "rfc_dispositions": [
+    {
+      "rfc_id": 1,
+      "status": "NEEDS_REPRO",
+      "bindings": [
+        "B05",
+        "B02"
+      ],
+      "observed_or_pending": "Original 4h/8h leakage report unavailable. Existing information owner supplies causal boundaries. RI-02 requires completed interval and delivery eligibility at exact decision phase with no interpolated MTM."
+    },
+    {
+      "rfc_id": 2,
+      "status": "DOC_GAP",
+      "bindings": [
+        "B02",
+        "B08"
+      ],
+      "observed_or_pending": "Return-only APF explicitly limits exposure claims. Actual exposure and risk snapshots are separate producer inputs. Original erroneous proxy is unverified."
+    },
+    {
+      "rfc_id": 3,
+      "status": "ALREADY_FIXED_SCOPED",
+      "bindings": [
+        "B02"
+      ],
+      "observed_or_pending": "Sealed return mixture and typed supplied joint replay are separate existing APIs. Multitimeframe RI analysis and replay capability are not yet certified."
+    },
+    {
+      "rfc_id": 4,
+      "status": "NEEDS_REPRO",
+      "bindings": [
+        "B03"
+      ],
+      "observed_or_pending": "Guide proposes typed allocation and entry/aggregate intent. Need exact old inputs and source profile to reproduce duplication or boarding. Q121 V4 DCA owner is a bounded existing control."
+    },
+    {
+      "rfc_id": 5,
+      "status": "ALREADY_FIXED_SCOPED",
+      "bindings": [
+        "B01"
+      ],
+      "observed_or_pending": "EndpointConfig legacy fee 0.0008 maps to one-way 0.0004 and explicit 0.0003 wins in current control. Keep venue/instrument fee dominance and funding resolved per route. Cross-route broker syntax/one-fill proof remains RI-02."
+    },
+    {
+      "rfc_id": 6,
+      "status": "NEEDS_REPRO",
+      "bindings": [
+        "B01",
+        "B11"
+      ],
+      "observed_or_pending": "V2 next-bar-close and V3 next-open are distinct public contracts. Exact failing bracket context absent. Registry profiles and resolves should be tested before correction."
+    },
+    {
+      "rfc_id": 7,
+      "status": "NEEDS_REPRO",
+      "bindings": [
+        "B10",
+        "B11"
+      ],
+      "observed_or_pending": "Registered intrabar opt-in and cold report retain real reader checks. Original alias/observer symptom not reproduced. RI-08 needs route execution with explicit observer counts."
+    },
+    {
+      "rfc_id": 8,
+      "status": "PRESENT_CONTEXT_EXTENSION_GAP",
+      "bindings": [
+        "B07",
+        "B08",
+        "B09",
+        "B10"
+      ],
+      "observed_or_pending": "Reuse checked existing geometry and decision/report machinery. Regime×parameter common bank and forward claims remain separate planned work."
+    },
+    {
+      "rfc_id": 9,
+      "status": "PRESENT_CONTEXT_EXTENSION_GAP",
+      "bindings": [
+        "B02",
+        "B04"
+      ],
+      "observed_or_pending": "Existing APF handles covariance and returns with profile-specific replay. Context/size/resources and corresponding tails require RI-09/10."
+    },
+    {
+      "rfc_id": 10,
+      "status": "DOC_GAP",
+      "bindings": [
+        "B12"
+      ],
+      "observed_or_pending": "Existing account plot accepts a report request and configurable theme. RI-11 must bind numeric chart data, headless ownership and compatibility."
+    }
+  ],
+  "targets": {
+    "source": {
+      "control_cases": 52,
+      "core_origin_class": "WORKTREE_SOURCE",
+      "native_origin_class": "RETAINED_EXACT_Q121_CP312_ELF",
+      "metadata": {
+        "core_protocol": 1,
+        "dependencies": {
+          "numba": "0.65.1",
+          "numpy": "2.2.6",
+          "pandas": "2.3.3",
+          "pytest": "9.1.1"
+        },
+        "exports": {
+          "AccessPolicy": "quantbt.mode5.diagnostics.access",
+          "AccessWitness": "quantbt.mode5.diagnostics.access",
+          "AlphaDiagnostics": "quantbt.diagnostics.assessment",
+          "DiagnosticNeeds": "quantbt.diagnostics.planner",
+          "DirectoryEvidenceSource": "quantbt.diagnostics.apf.sources",
+          "InMemoryEvidenceSource": "quantbt.diagnostics.apf.sources",
+          "QuantBTDiagnostics": "quantbt.diagnostics.apf.service",
+          "QuantBTEndpoint": "quantbt.endpoint",
+          "ReportingContractV1": "quantbt.metrics.report_contracts",
+          "ReportingRequest": "quantbt.metrics.reporting.request",
+          "ResearchDecisionReport": "quantbt.diagnostics.decisions.report",
+          "compile_plan": "quantbt.diagnostics.planner"
+        },
+        "interpreter": "3.12.13",
+        "native_api": "0.4",
+        "native_sha256": "3b3d50263fe312efd3a6a766d0577469ab8e627473bce5b8a975918ce4bae6eb",
+        "native_version": "0.4.4"
+      },
+      "public_literal": {
+        "fee_alias": "legacy .0008 => one-way .0004; explicit .0003 retained",
+        "financial_replays": 0,
+        "flow_control_physical_growth": 0.6499999999999999,
+        "flow_control_twr": 0.10000000000000009,
+        "input_mutation": false,
+        "max_drawdown": 0.2,
+        "nav": [
+          100.0,
+          110.0,
+          88.0,
+          96.8
+        ],
+        "pnl": [
+          10.0,
+          -22.0,
+          8.8
+        ],
+        "simple_period_returns": [
+          0.1,
+          -0.2,
+          0.1
+        ],
+        "snapshot_id": "619d031ba3ee3c548240dcc153cb4c155b425533d9e1833ac7a4721753dfdee8"
+      },
+      "runtime": [
+        "RESOURCE wall_seconds=9.99 max_rss_kib=288932",
+        "RESOURCE wall_seconds=5.58 max_rss_kib=236472"
+      ]
+    },
+    "wheel": {
+      "control_cases": 52,
+      "core_origin_class": "RETAINED_INSTALLED_Q121_CONSUMER",
+      "native_origin_class": "RETAINED_EXACT_Q121_CP312_ELF",
+      "metadata": {
+        "core_protocol": 1,
+        "dependencies": {
+          "numba": "0.65.1",
+          "numpy": "2.2.6",
+          "pandas": "2.3.3",
+          "pytest": "9.1.1"
+        },
+        "exports": {
+          "AccessPolicy": "quantbt.mode5.diagnostics.access",
+          "AccessWitness": "quantbt.mode5.diagnostics.access",
+          "AlphaDiagnostics": "quantbt.diagnostics.assessment",
+          "DiagnosticNeeds": "quantbt.diagnostics.planner",
+          "DirectoryEvidenceSource": "quantbt.diagnostics.apf.sources",
+          "InMemoryEvidenceSource": "quantbt.diagnostics.apf.sources",
+          "QuantBTDiagnostics": "quantbt.diagnostics.apf.service",
+          "QuantBTEndpoint": "quantbt.endpoint",
+          "ReportingContractV1": "quantbt.metrics.report_contracts",
+          "ReportingRequest": "quantbt.metrics.reporting.request",
+          "ResearchDecisionReport": "quantbt.diagnostics.decisions.report",
+          "compile_plan": "quantbt.diagnostics.planner"
+        },
+        "interpreter": "3.12.13",
+        "native_api": "0.4",
+        "native_sha256": "3b3d50263fe312efd3a6a766d0577469ab8e627473bce5b8a975918ce4bae6eb",
+        "native_version": "0.4.4"
+      },
+      "public_literal": {
+        "fee_alias": "legacy .0008 => one-way .0004; explicit .0003 retained",
+        "financial_replays": 0,
+        "flow_control_physical_growth": 0.6499999999999999,
+        "flow_control_twr": 0.10000000000000009,
+        "input_mutation": false,
+        "max_drawdown": 0.2,
+        "nav": [
+          100.0,
+          110.0,
+          88.0,
+          96.8
+        ],
+        "pnl": [
+          10.0,
+          -22.0,
+          8.8
+        ],
+        "simple_period_returns": [
+          0.1,
+          -0.2,
+          0.1
+        ],
+        "snapshot_id": "619d031ba3ee3c548240dcc153cb4c155b425533d9e1833ac7a4721753dfdee8"
+      },
+      "runtime": [
+        "RESOURCE wall_seconds=9.39 max_rss_kib=289372",
+        "RESOURCE wall_seconds=5.41 max_rss_kib=235968"
+      ]
+    },
+    "sdist-wheel": {
+      "control_cases": 52,
+      "core_origin_class": "RETAINED_INSTALLED_Q121_CONSUMER",
+      "native_origin_class": "RETAINED_EXACT_Q121_CP312_ELF",
+      "metadata": {
+        "core_protocol": 1,
+        "dependencies": {
+          "numba": "0.65.1",
+          "numpy": "2.2.6",
+          "pandas": "2.3.3",
+          "pytest": "9.1.1"
+        },
+        "exports": {
+          "AccessPolicy": "quantbt.mode5.diagnostics.access",
+          "AccessWitness": "quantbt.mode5.diagnostics.access",
+          "AlphaDiagnostics": "quantbt.diagnostics.assessment",
+          "DiagnosticNeeds": "quantbt.diagnostics.planner",
+          "DirectoryEvidenceSource": "quantbt.diagnostics.apf.sources",
+          "InMemoryEvidenceSource": "quantbt.diagnostics.apf.sources",
+          "QuantBTDiagnostics": "quantbt.diagnostics.apf.service",
+          "QuantBTEndpoint": "quantbt.endpoint",
+          "ReportingContractV1": "quantbt.metrics.report_contracts",
+          "ReportingRequest": "quantbt.metrics.reporting.request",
+          "ResearchDecisionReport": "quantbt.diagnostics.decisions.report",
+          "compile_plan": "quantbt.diagnostics.planner"
+        },
+        "interpreter": "3.12.13",
+        "native_api": "0.4",
+        "native_sha256": "3b3d50263fe312efd3a6a766d0577469ab8e627473bce5b8a975918ce4bae6eb",
+        "native_version": "0.4.4"
+      },
+      "public_literal": {
+        "fee_alias": "legacy .0008 => one-way .0004; explicit .0003 retained",
+        "financial_replays": 0,
+        "flow_control_physical_growth": 0.6499999999999999,
+        "flow_control_twr": 0.10000000000000009,
+        "input_mutation": false,
+        "max_drawdown": 0.2,
+        "nav": [
+          100.0,
+          110.0,
+          88.0,
+          96.8
+        ],
+        "pnl": [
+          10.0,
+          -22.0,
+          8.8
+        ],
+        "simple_period_returns": [
+          0.1,
+          -0.2,
+          0.1
+        ],
+        "snapshot_id": "619d031ba3ee3c548240dcc153cb4c155b425533d9e1833ac7a4721753dfdee8"
+      },
+      "runtime": [
+        "RESOURCE wall_seconds=9.31 max_rss_kib=289324",
+        "RESOURCE wall_seconds=5.61 max_rss_kib=235984"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "key": "artifacts",
+      "exit_code": 0,
+      "sha256": "54654479df6b7e90efc227bdbdbd569acc0c4e1945dc846a6fcb1e91f7e23fe2"
+    },
+    {
+      "key": "source",
+      "exit_code": 0,
+      "sha256": "0987ba467f357fdd93bb7eaa68607116e679cbc94946c430152863e8c13be1c6"
+    },
+    {
+      "key": "wheel",
+      "exit_code": 0,
+      "sha256": "4e094edacee16af5ee1cabf109116433e409e63317391a65e5eed77a038852b3"
+    },
+    {
+      "key": "sdist-wheel",
+      "exit_code": 0,
+      "sha256": "dd822bd9772a2d6244d9f013847d0271d615d94b0954a5685afc99a0cf7fc29a"
+    },
+    {
+      "key": "public-source",
+      "exit_code": 1,
+      "sha256": "d7abc08769d08937cb696eb67e4091428fd80e13b93849d36fa3cd1a2bdd65d2"
+    },
+    {
+      "key": "public-v2-source",
+      "exit_code": 0,
+      "sha256": "df6c2996827558a8a01884d0aa6b507147944c6272f322ea3a557d328d7a45a1"
+    },
+    {
+      "key": "public-v2-wheel",
+      "exit_code": 0,
+      "sha256": "78c121ae0e1299c7bbeaf81c35b6db398fcac595d9359d216fc1f89c6020e82b"
+    },
+    {
+      "key": "public-v2-sdist-wheel",
+      "exit_code": 0,
+      "sha256": "f017bb7abd6e1a89dd511a42dd6c5bc4ccc4941180e315e7502d92623caeba61"
+    }
+  ],
+  "coverage": {
+    "requirement_register": "ri_coverage_matrix.json",
+    "unique_ids": 216,
+    "new_ri_conformance_passes": 0,
+    "meaning": "Existing route and prerequisite evidence only. No RI implementation or conformance asserted."
+  },
+  "decisions": "ri_decision_contract.json",
+  "pilot_registry": "ri_pilot_registry.json",
+  "planned_quick": "ri_quick_plan.json",
+  "scientific_verdict": "NOT_EVALUABLE_RI_BASELINE_ONLY",
+  "cleanup": {
+    "after": {
+      "available_bytes": 6099714048,
+      "available_inodes": 5606330
+    },
+    "before": {
+      "available_bytes": 6099341312,
+      "available_inodes": 5606239
+    },
+    "event": "CUSTODY",
+    "observed_free_delta_bytes": 372736,
+    "original_tests_and_failed_logs_kept": true,
+    "phase": "RI-01",
+    "proc_entries_visible": 2,
+    "protected_paths_rechecked_twice": 1537,
+    "retained_install_targets_preserved": true,
+    "scratch_allocated_bytes": 368640,
+    "scratch_remaining_bytes": 0,
+    "scratch_removed": {
+      "directory": 48,
+      "file": 36,
+      "link": 6
+    },
+    "status": "PASS",
+    "time_utc": "2026-11-27T20:33:04.357996+00:00"
+  },
+  "protected_resources_budget": {
+    "peak_incremental_bytes": 100663296,
+    "retained_bytes": 16777216,
+    "scratch_bytes": 83886080,
+    "free_reserve_bytes": 5368709120,
+    "workers": 1,
+    "rss_bytes_per_process": 1073741824,
+    "command_timeout_seconds": 120,
+    "attempt_wall_budget_seconds": 1800
+  },
+  "debt_and_gaps": [
+    {
+      "kind": "IMPLEMENTATION_GAP",
+      "owner": "RI-02/03/04",
+      "impact": "No common regime output/retention preflight, dependency-closed rights or new RI metrics.",
+      "disposition": "Use verified Reporting/APF paths, then implement bounded RI-Q slices after review."
+    },
+    {
+      "kind": "INTEGRATION_RISK",
+      "owner": "Q121 controller + RI binding",
+      "impact": "Durable callback owner and outcome/state contracts under parallel work.",
+      "disposition": "Keep outside Quick. Pin later committed Q121 certificate and rerun affected tests before adoption."
+    },
+    {
+      "kind": "EVIDENCE_GAP",
+      "owner": "RI-01/RI-12 and asset owner",
+      "impact": "Original RFC empirical findings, authorized real-alpha pilots and matching raw ledgers were not supplied for RI.",
+      "disposition": "Propose six candidate categories. Use generic controls as named prerequisites; request authorized originals only for gated claims."
+    },
+    {
+      "kind": "EVIDENCE_GAP",
+      "owner": "RI-02/11/12",
+      "impact": "RI output conformance, matched performance and installed Quick still NOT_RUN.",
+      "disposition": "Use proposed data packs and discovery budget; freeze actual artifact and controlled workload before execution."
+    }
+  ],
+  "approval_requested": {
+    "current": "Accept completed RI-01 scope and the listed dispositions.",
+    "next": "Approve RI-02 limited to evidence/clock/cutoff and per-output preflight for the proposed Quick tuple.",
+    "later": "RI-03 through RI-12 remain pending separate approval."
+  }
+}

@@ -59722,9 +59722,10 @@ journal/report contract, preserving failed and partial attempts.
 <a id="ri-v12-companion"></a>
 ## Regime Intelligence V1.2 Companion To Q121
 
-**Status:** `PLAN_APPROVED / RI-01_APPROVAL_PENDING`. The owner approved the
-planning and parallel-branch setup on 27 November 2026 UTC. All twelve tracks
-are `PLANNED`. The companion extends the existing [16-phase Q121 plan](#q121-phase-map)
+**Status:** `PLAN_APPROVED / RI-01_PHASE_REVIEW_READY`. The owner approved the
+plan, parallel worktree and RI-01 on 27 November 2026 UTC. The admitted RI-01
+work is complete and awaits owner acceptance. RI-02 through RI-12 are
+`PLANNED`. The companion extends the existing [16-phase Q121 plan](#q121-phase-map)
 and uses its execution, accounting, preparation, WFO, results, and audit owners.
 RI starts with read-only research diagnostics. Experiments use explicit requests
 to qualified QuantBT routes. Public defaults and methodology are governed by the
@@ -59808,9 +59809,15 @@ preserves the numeric identity of outputs with the same contract and cohort.
 <a id="ri-01"></a>
 ### RI-01 — Baseline, Reuse And Scope Lock
 
-**Status / entry:** `PLANNED / OWNER_APPROVAL_PENDING`. Requires approval for
-the source-binding and scope-lock track. Q121 links are [01](#q121-01),
+**Status / entry:** `OWNER_APPROVED / PHASE_REVIEW_READY`. Source binding and
+scope lock admitted at RI `7d7435a` on Q121 `353fa51`. Q121 links are [01](#q121-01),
 [02](#q121-02), [15](#q121-15) and [16](#q121-16).
+
+**Admission:** Attempt `001` registers read-only source/artifact checks and
+bounded completed-result or arithmetic controls. One worker, 96 MiB peak,
+16 MiB retained, 80 MiB scratch and 5 GiB free reserve. Scratch is confined
+to that attempt. Existing Q121 artifacts and consumers are protected inputs.
+New financial runs, builds and RI-02 implementation are outside this track.
 
 **Detailed guide:** [RI-01](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-01--baseline-reuse-and-scope-lock),
 [architecture and evidence](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) and
@@ -59827,7 +59834,24 @@ evidence gaps with affected claims and dispositions.
 **Tests / exit:** INT-01/02/03, ACC-01/02, V11-01/02 and V12-01/60/63/64
 bind the planning obligations and downstream witnesses. Review the source map,
 scoped blockers, compatibility decisions and Quick admission with the owner.
-The planning pin alone confers no test, runtime or artifact qualification.
+The [RI-01 report](../docs/upgrades/ri/ri-01-report.md) and
+[strict JSON](../docs/upgrades/ri/ri-01-report.json) record 746 core modules
+matching the retained wheel pair, exact native identity and 52 existing nodes
+passing on each of source, installed wheel and installed sdist-wheel. A
+separate public literal control passes on all three targets. The initial local
+reader failure is retained. Cleanup rechecked 1,537 protected paths twice and
+leaves zero scratch. Counts are prerequisite evidence. The
+[216-record matrix](../docs/upgrades/ri/ri_coverage_matrix.json) marks RI
+implementation conformance as `NOT_RUN`.
+
+**Debt / gaps:** The exact original RFC trials and authorized real-alpha inputs
+remain unavailable for RI. The [pilot registry](../docs/upgrades/ri/ri_pilot_registry.json)
+names six categories and scoped existing controls. Per-output preflight,
+dependency-closed rights and installed Quick remain open. Q121 controller
+restore is still being developed on the parallel checkout. It is outside the
+Quick prerequisite set. The [decision register](../docs/upgrades/ri/ri_decision_contract.json)
+and [Quick scope and budget](../docs/upgrades/ri/ri_quick_plan.json) are ready
+for owner review.
 
 **Rollback:** Withdraw or revise the proposed admission before any dependent
 work. Retain the original source map and observations with their dispositions.
@@ -59849,6 +59873,12 @@ witnesses, field validity, transitive usage rights and output/retention prefligh
 **Tests / exit:** CLK-01–08, INT-04/05/06 and the linked V11/V12 records.
 Check 4h/8h release boundaries, one-fill economics, and cold/warm prefix
 mutation. Confirm unavailable output, flow and population reasons by route.
+
+**Proposed initial admission:** Apply the
+[RI-01 Quick proposal](../docs/upgrades/ri/ri_quick_plan.json) to a single
+completed, attested no-flow account and one reviewed state axis. Bind existing
+account/availability sources and per-output preflight first. Broader RI-02
+contracts stay open until their applicable gates have evidence.
 
 **Rollback:** Disable the new adapter binding or select the prior compatible
 version. Retain original archives and route receipts.
@@ -60085,8 +60115,7 @@ installed artifacts, backtests and performance gates are `NOT_RUN`.
 <a id="ri-next-approval"></a>
 ### Next Owner Approval
 
-**Requested:** Open [RI-01](#ri-01) for source binding and scope lock. Pin the
-eligible Q121 routes and artifacts, compare the guide with actual behavior, and
-propose the Quick scope, controls and budgets. Review RI-01 completion, technical
-debt, evidence gaps and open decisions before submitting any follow-on phase
-for approval. Later implementation and evaluation are subject to that review.
+**Requested:** Accept [RI-01](#ri-01) with the recorded debt and evidence gaps.
+Approve the bounded first work in [RI-02](#ri-02) for Quick evidence, clocks,
+rights and per-output preflight. Full Quick delivery and later tracks still
+require their own applicable gates and owner decisions.
