@@ -1,5 +1,7 @@
 # QuantBT Upgrade Implementation Plan
 
+[Regime Intelligence V1.2 companion](#ri-v12-companion)
+
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
 **Current acceptance (24 November 2026 UTC):**
@@ -59714,3 +59716,377 @@ and executed after the planning checkpoint. The candidate pair is frozen, not
 built/published. No following phase or remote/release action starts automatically. Subsequent
 approvals, scope changes and actual receipts remain append-only under the shared
 journal/report contract, preserving failed and partial attempts.
+
+---
+
+<a id="ri-v12-companion"></a>
+## Regime Intelligence V1.2 Companion To Q121
+
+**Status:** `PLAN_APPROVED / RI-01_APPROVAL_PENDING`. The owner approved the
+planning and parallel-branch setup on 27 November 2026 UTC. All twelve tracks
+are `PLANNED`. The companion extends the existing [16-phase Q121 plan](#q121-phase-map)
+and uses its execution, accounting, preparation, WFO, results, and audit owners.
+RI starts with read-only research diagnostics. Experiments use explicit requests
+to qualified QuantBT routes. Public defaults and methodology are governed by the
+existing versioned contracts. Release, merge and publication have separate gates.
+
+**Guide:** [Regime Intelligence V1.2](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md),
+[V1.2 clarifications](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#v12-delta),
+[track map](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s11) and
+[acceptance register](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12).
+The supplied guide is pinned as SHA-256
+`8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96`.
+Read the full linked track and its referenced contracts before that track opens.
+
+**Branch and ownership:** `feat/regime-intelligence-v1.2` in
+`upgrade/local/ri-v1.2`, branched from committed Q121 checkpoint
+`353fa519fdd9aaa49270c758d783a00d9a39d949` on the dev-derived
+`feat/v1.2.1-economics-apf` branch. This is the planning source pin. RI-01
+establishes source and installed-artifact eligibility for each proposed route.
+The Q121 [handoff](../docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md)
+and [16.7](#q121-16-7)/[16.8](#q121-16-8) remain the integration references.
+At setup, the Q121 checkout had pending durable callback restore work and local
+edits in this file. RI owns the new navigation and companion section. Q121 owns
+its existing sections and controller changes. The plan edits use separate hunks.
+Adopt a later Q121 checkpoint only after checking shared contracts and the
+applicability of evidence on that checkpoint.
+Treat Reporting, information clocks, outcome populations, WFO/scheduler, APF and
+callback restore as shared contracts when applicable. Before a shared edit,
+base sync or commit, follow the [parallel-upgrade rule](../AGENTS.md#parallel-upgrades-and-phase-review)
+and record any overlap, owner, integration order and affected evidence.
+
+**Source binding and guide mismatches:** Treat public documentation, RFC names,
+and guide examples as leads. For each proposed output, bind the actual import,
+producer/consumer symbol, version, witnesses, route/profile, retention and
+compatibility behavior to a pinned source. Classify an existing implementation
+as verified only after equivalent behavior is demonstrated at the affected route.
+For differences, record the guide intent, observed source behavior, proposed
+adaptation, impact and expected test. Preserve approved economics and causal
+semantics while adapting names, module layout and extension points. Seek an owner
+decision before changing approved scope, semantics, defaults or acceptance gates.
+For example, [Reporting V1](../docs/metrics/PUBLIC_REPORTING.md#populations-and-coverage)
+and the flow-aware reducers need separate route and witness checks. A source
+symbol alone establishes neither installed support nor equivalent population.
+
+**Shared gates:** Track `RI_REQUIRED`, `REUSE_REQUIRED`, `PROFILE_GATED` and
+`OPTIONAL_RESEARCH` work per output, route, profile and data role. Link all
+112 V1, 40 V1.1 and 64 V1.2 records to dispositions in the coverage matrix.
+Use independent expected results, adverse controls, applicable Q121 golden
+traces and installed public-route evidence. Track software conformance,
+scientific verdict and researcher choice separately. Missing witnesses limit
+the affected claim. Source/wheel identity changes require an applicability
+review and targeted requalification. Keep pricing, accounting and risk facts
+with their qualified owners. Reuse sealed pilot traces where applicable and
+register any new evaluation before launch.
+
+**Phase review:** Follow the [Q121 journal and approval contract](#q121-journal-contract),
+the [RI reporting schema](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#132-implementation-tracker-and-reports)
+and the [build/test cleanup gate](#mandatory-buildtest-cleanup-gate).
+Freeze each admitted scope, source/artifacts, commands, expected outcomes,
+resources, scratch and retained evidence before execution. Record actual results
+in companion Markdown and strict JSON reports under `docs/upgrades/ri/` as
+tracks run. Report exit-gate completion, tests and evidence, debt, gaps, impact,
+owners and dispositions. State what approval is needed to close or extend the
+current track and whether a named next track is ready for separate approval.
+Keep original failed, blocked and inconclusive results in the record. Each
+accepted phase proceeds from a separately recorded owner approval.
+
+<a id="ri-v12-delivery"></a>
+### Delivery Milestones
+
+The [guide's vertical milestones](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#v12-delivery)
+combine parts of the twelve tracks. Each milestone uses one public service and
+preserves the numeric identity of outputs with the same contract and cohort.
+
+| Milestone | Entry | Exit |
+|---|---|---|
+| **RI-Q / Quick** | RI-01 and applicable RI-02/03/04/11 on a qualified completed account path | Installed public example from completed result or sealed archive plus context. Per-output preflight, numeric attribution and episodes, Markdown, and archive/in-memory parity. |
+| **RI-R / Research** | Quick plus RI-05/06 and research outputs from RI-11 | Frozen trial ledger to common panel, geometry, hypotheses and an explicit plan for missing probes. Retention and current access are checked before evaluation. |
+| **RI-F / Forward** | Research plus RI-07/08 and the route's scheduler and account prerequisites | Registered origins and comparators through existing evaluators, actual activation/outcome evidence for each required arm, and a scoped scientific verdict. |
+| **RI-P / APF** | Quick plus RI-09 and qualified APF accounts or archives. RI-10 is needed for policy or replay. | Same-capital state/size/resource comparison. Report sleeve-mixture evidence and actual joint replay as distinct results under the appropriate capability. |
+
+<a id="ri-01"></a>
+### RI-01 — Baseline, Reuse And Scope Lock
+
+**Status / entry:** `PLANNED / OWNER_APPROVAL_PENDING`. Requires approval for
+the source-binding and scope-lock track. Q121 links are [01](#q121-01),
+[02](#q121-02), [15](#q121-15) and [16](#q121-16).
+
+**Detailed guide:** [RI-01](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-01--baseline-reuse-and-scope-lock),
+[architecture and evidence](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) and
+[real-alpha pilot linkage](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#1241-v12--nối-ri-pilots-với-q121-family-và-critical-interactions).
+
+**Scope / deliverables:** Pin actual checkout, toolchain, core/native artifact
+identities and import origins for the proposed routes. Inventory Q121 overlaps,
+classify all ten RFC reports using available evidence, and map requested outputs
+to qualified owners, evidence and route prerequisites. Produce the source
+binding, scope, coverage, pilot and benchmark manifests. Register the smallest
+public Quick slice and the proposed budgets. Record unavailable raw studies as
+evidence gaps with affected claims and dispositions.
+
+**Tests / exit:** INT-01/02/03, ACC-01/02, V11-01/02 and V12-01/60/63/64
+bind the planning obligations and downstream witnesses. Review the source map,
+scoped blockers, compatibility decisions and Quick admission with the owner.
+The planning pin alone confers no test, runtime or artifact qualification.
+
+**Rollback:** Withdraw or revise the proposed admission before any dependent
+work. Retain the original source map and observations with their dispositions.
+
+<a id="ri-02"></a>
+### RI-02 — Canonical Evidence, Clocks And Hygiene
+
+**Status / entry:** `PLANNED`. Requires RI-01 and qualified Q121 clock, result
+and economics contracts from [02](#q121-02), [03](#q121-03), [04](#q121-04),
+[05](#q121-05), [08](#q121-08) and [15](#q121-15) as applicable.
+
+**Detailed guide:** [RI-02](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-02--canonical-cross-endpoint-evidence-clocks-and-hygiene)
+and [evidence, clocks and path scopes](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02).
+
+**Scope / deliverables:** Source-bind interval, availability and revision
+adapters, distinct evaluation-path identities, cost/sizing and population
+witnesses, field validity, transitive usage rights and output/retention preflight.
+
+**Tests / exit:** CLK-01–08, INT-04/05/06 and the linked V11/V12 records.
+Check 4h/8h release boundaries, one-fill economics, and cold/warm prefix
+mutation. Confirm unavailable output, flow and population reasons by route.
+
+**Rollback:** Disable the new adapter binding or select the prior compatible
+version. Retain original archives and route receipts.
+
+<a id="ri-03"></a>
+### RI-03 — Regime Tape And Transparent Providers
+
+**Status / entry:** `PLANNED`. Requires RI-02 clocks and relevant
+[Q121-02](#q121-02), [03](#q121-03) and [13](#q121-13) owners.
+
+**Detailed guide:** [RI-03](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-03--regime-tape-and-transparent-model-providers)
+and [regime model and provider lifecycle](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s03).
+
+**Scope / deliverables:** Versioned multi-axis tape, supplied calendar contexts,
+transparent causal taggers, validity and vintage, and an optional provider
+contract with explicit snapshot capability. Record episode boundary, age and
+duration eligibility.
+
+**Tests / exit:** TAG-01–10, applicable CLK and V11/V12 records. Check warmup,
+past thresholds, confirmation, unknown and namespace changes. Certify emission
+parity across chunks/resume only for the provider tuple with the required state.
+
+**Rollback:** Disable the affected provider adapter. Keep prior sealed tapes
+and their original vintage and usage rights.
+
+<a id="ri-04"></a>
+### RI-04 — Regime Path And Economic Metrics
+
+**Status / entry:** `PLANNED`. Requires RI-02/03 and qualified Q121 paths from
+[04](#q121-04), [05](#q121-05), [06](#q121-06) and [13](#q121-13).
+
+**Detailed guide:** [RI-04](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-04--regime-patheconomics-metrics)
+and [five performance views and metric definitions](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s04).
+
+**Scope / deliverables:** Economic attribution, conditional distributions,
+masked growth contribution, contiguous episode/global drawdown, and explicit
+counterfactual plans or qualified replay evidence. Keep native amounts, support,
+denominators, unknown mass and per-field terminal validity.
+
+**Tests / exit:** MET-01–12, CLK-06/08 and linked V11/V12 records. Reconcile
+hard/soft/unknown monetary totals, episode and global anchors, terminal losses,
+and recognition versus settlement. Qualify each output on its actual producer.
+
+**Rollback:** Withdraw the affected conditional reducer version from RI while
+retaining the original QuantBT result and earlier report vintages.
+
+<a id="ri-05"></a>
+### RI-05 — Mechanism Diagnostics And Hypotheses
+
+**Status / entry:** `PLANNED`. Requires RI-04 and behavior or package witnesses
+from applicable Q121 [08](#q121-08), [11](#q121-11), [12](#q121-12) and [13](#q121-13).
+
+**Detailed guide:** [RI-05](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-05--mechanism-diagnostics-transitions-and-action-hypotheses)
+and [mechanism, opportunity and arb bridge](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05).
+
+**Scope / deliverables:** Participation, realized exposure-time, reference edge,
+transition costs, recovery and censoring, opportunity lifecycle and actual
+package economics. Produce source-traceable hypotheses or scoped abstention
+with a control, required inputs and a falsification condition.
+
+**Tests / exit:** MEC-01–08, MET-09/12 and linked V11/V12 records. Reconcile
+unique opportunity roots, actual fills, partial/unwound outcomes, exposure
+and recognition/settlement. Verify the reporting and hypothesis scopes.
+
+**Rollback:** Disable the affected recipe or hypothesis generator. Preserve the
+underlying events, financial outcome and previously published evidence refs.
+
+<a id="ri-06"></a>
+### RI-06 — Parameter By Regime Panel And Geometry
+
+**Status / entry:** `PLANNED`. Requires RI-03/04 and shared geometry and trial
+evidence from [Q121-13](#q121-13) and [15](#q121-15).
+
+**Detailed guide:** [RI-06](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-06--param--regime-landscape-geometry-and-environment-bridge)
+and [common panel, interaction and oracle controls](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s06).
+
+**Scope / deliverables:** Sparse panel over a frozen common bank, typed active
+schema, existing utility/geometry and environment channels, basin overlap,
+rank reversal, refinement/cross-fitted gap controls and missing-probe plan.
+
+**Tests / exit:** PAR-01–12 and linked V11/V12 records. Check complete and
+infeasible panels, empty basins, exact utility identities, train-only choices
+and preserved failed/pruned rows. Check the plan's requested retention.
+
+**Rollback:** Disable the RI panel/channel binding. Continue to read original
+trial ledgers and existing geometry results under their recorded contracts.
+
+<a id="ri-07"></a>
+### RI-07 — Forward Transfer And Relative Response
+
+**Status / entry:** `PLANNED`. Requires RI-03/06 and eligible matured origins
+with applicable [Q121-03](#q121-03) and [15](#q121-15) support.
+
+**Detailed guide:** [RI-07](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-07--forward-transfer-and-time-edge-research)
+and [forward, representation and inference contracts](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07).
+
+**Scope / deliverables:** Registered origins, maturity and activation, paired
+conditional-parameter and full-policy estimands, response comparators, holdout
+and repeated-look lineage, cost, materiality and model sensitivity.
+
+**Tests / exit:** FWD-01–12 and linked V11/V12 records. Check grouped purging,
+frozen roles, null/positive/cost controls, matched feature comparators and
+all-origin failure accounting. Publish verdicts within observed support.
+
+**Rollback:** Withdraw the affected research recipe and use the registered
+incumbent or calendar baseline. Preserve attempted arms and confirmation use.
+
+<a id="ri-08"></a>
+### RI-08 — Mode 4 And Mode 5 Integration
+
+**Status / entry:** `PLANNED`. Requires RI-06/07 and qualified route contracts
+from [Q121-15](#q121-15), [16.7](#q121-16-7) and [16.8](#q121-16-8).
+
+**Detailed guide:** [RI-08](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-08--existing-mode4mode5-coupling-no-new-optimizer),
+[forward study design](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07)
+and [scheduler and retention](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#104-v12--concurrency-adaptive-trajectory-và-retention-safe-performance).
+
+**Scope / deliverables:** Use existing selectors, samplers, scheduler and
+completed-decision readers. Bind opt-in context and every supported alias and
+observer to its reset, continuous or actual activation scope.
+
+**Tests / exit:** WFO-01–08, INT-07/08, applicable FWD and linked V11/V12
+records. Verify existing trajectories with RI disabled, observer and data-role
+guards, score/audit parity, and actual order/account feedback at activation.
+
+**Rollback:** Disable the optional context/trigger adapter and use the existing
+mode's admitted schedule and selectors. Retain all recorded decisions.
+
+<a id="ri-09"></a>
+### RI-09 — APF Context And Risk Telemetry
+
+**Status / entry:** `PLANNED`. Requires RI-04 and the APF owners and canonical
+return paths from [Q121-13](#q121-13) and [14](#q121-14).
+
+**Detailed guide:** [RI-09](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-09--apf-contextual-analytics-and-risk-telemetry)
+and [APF context, size, resource and vintage](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08).
+
+**Scope / deliverables:** Extend existing APF with same-capital P0/Pcash/Pnew
+comparisons, common-cohort covariance and tail scopes, qualified risk snapshots,
+size/resource results and as-known/restated discrepancy evidence.
+
+**Tests / exit:** APX-01–08, RSK-01–04, MET-05/08 and linked V11/V12 records.
+Reconcile covariance and signed contributions, verify archive/in-memory parity,
+and guard stress gaps, stale risk and profile-specific claims.
+
+**Rollback:** Disable the contextual APF extension and continue the existing
+APF path under its pinned comparators. Retain both report vintages.
+
+<a id="ri-10"></a>
+### RI-10 — Causal Allocation And Slot-Aware Replay
+
+**Status / entry:** `PLANNED`. Requires RI-02/09 and the applicable joint
+replay contracts from Q121 [07](#q121-07), [08](#q121-08), [11](#q121-11),
+[12](#q121-12), [14](#q121-14) and [15](#q121-15).
+
+**Detailed guide:** [RI-10](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-10--causal-allocation-experiments-and-slot-aware-portfolio-replay)
+and [allocation, slots and profile limits](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08).
+
+**Scope / deliverables:** Causal weight plans and same-capital comparisons.
+Use actual admission, reservation, fill and protective-action feedback for
+slot-aware replay. Register each enabled route and record plan-only or blocked
+dispositions with the missing prerequisite.
+
+**Tests / exit:** ALC-01–08, INT-06/09, APX-04 and linked V11/V12 records.
+Check past-only weights, partial/cancel/reversal, priority, resource displacement,
+and mixture versus joint execution with independent supported-profile controls.
+
+**Rollback:** Disable the opt-in allocation/slot recipe and retain its replay
+ledger. Use the prior admitted allocation policy for new runs.
+
+<a id="ri-11"></a>
+### RI-11 — Research Dossier, Export And Usability
+
+**Status / entry:** `PLANNED`. Quick requires RI-02/03/04, Research requires
+RI-05/06, and Forward/APF consume applicable RI-07/09/10 results. Q121 links
+are [13](#q121-13), [14](#q121-14) and [16](#q121-16).
+
+**Detailed guide:** [RI-11](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-11--dossier-headless-visualization-and-usability)
+and [public service, dossier, charts and artifacts](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s09).
+
+**Scope / deliverables:** Use one research service for Python, CLI and other
+adapters. Export strict numeric artifacts, Markdown, optional headless plots and
+evidence-linked hypotheses. Keep researcher choice and model/replay requests
+explicit. Use existing report, archive and plotting owners where equivalent.
+
+**Tests / exit:** VIZ-01–06, INT-10, ACC-04 and linked V11/V12 records.
+Verify digest parity across sources and presets, chart data and figure lifecycle,
+partial or canceled exports, and purely read-only report/render behavior.
+
+**Rollback:** Disable the affected preset, exporter or theme while keeping
+existing report entry points and immutable outputs available.
+
+<a id="ri-12"></a>
+### RI-12 — Qualification And Handoff
+
+**Status / entry:** `PLANNED`. Requires mandatory track evidence, qualified
+delivery milestones and affected [Q121-15](#q121-15)/[16](#q121-16) gates.
+
+**Detailed guide:** [RI-12](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-12--independent-review-performance-qualification-and-handoff),
+[test and pilot register](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12)
+and [completion checks](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#133-acceptance-and-completion).
+
+**Scope / deliverables:** Final source/wheel and applicable native/reference
+qualification, linked Q121 regressions, reviewed real-alpha pilots, claims
+audit, matched-output benchmark, compatibility, migration and rollback.
+
+**Tests / exit:** Reconcile all applicable requirement IDs to actual tests and
+source/wheel evidence by route. Check cold/warm causality, performance including
+RI-disabled paths, pilot usefulness, profile limitations and artifact custody.
+Record supported release scope, approved dispositions, outstanding debt and
+gaps, and the next owner decision.
+
+**Rollback:** Disable or revert the affected RI opt-in path against the pinned
+artifacts. Preserve the Q121 implementation and the original review evidence.
+
+### Planning Verification And Cleanup Receipt
+
+Documentation-only checks verified the twelve track headers and their exact
+guide links, four delivery milestones, 216 unique requirement IDs and the
+byte-identical prior Q121 plan body. The repository link checker passed for
+this plan and `AGENTS.md`. The unfiltered guide check treated a display-math
+expression as a Markdown link. The follow-up excluded standalone LaTeX blocks
+in memory and verified the guide's local links and fragments. The supplied
+guide SHA-256 matched in both worktrees.
+
+The separate worktree is retained. The documentation check budget was 16 MiB,
+with 5 GiB reserve and an empty scratch inventory. On the shared filesystem,
+observed free space during documentation verification was 6,267,318,272 B
+before and 6,267,379,712 B after, with 5,617,150 and 5,617,189 inodes free.
+No scratch was created or deleted and no reclaimed space is attributed to this
+check. The existing Q121 edits remained outside the RI worktree. RI runtime,
+installed artifacts, backtests and performance gates are `NOT_RUN`.
+
+<a id="ri-next-approval"></a>
+### Next Owner Approval
+
+**Requested:** Open [RI-01](#ri-01) for source binding and scope lock. Pin the
+eligible Q121 routes and artifacts, compare the guide with actual behavior, and
+propose the Quick scope, controls and budgets. Review RI-01 completion, technical
+debt, evidence gaps and open decisions before submitting any follow-on phase
+for approval. Later implementation and evaluation are subject to that review.
