@@ -1,6 +1,12 @@
 # Closed outcomes and recorded accounting
 
-**Foreign action authority / current:** [report](upgrades/q121-16/FOREIGN_ACTION_AUTHORITY_REPORT.md)
+**Observed action FX basis / current:** [report](upgrades/q121-16/OBSERVED_ACTION_FX_BASIS_REPORT.md)
+qualifies an explicit original-request-bound analytical FX lens using actual
+native dispatch. Default guards and native cash/matching stay intact. Static
+journal exception is explicit; general execution/outcome/restore remain required.
+NoCI/release/default promotion.
+
+**Historical checkpoint — Foreign action authority:** [report](upgrades/q121-16/FOREIGN_ACTION_AUTHORITY_REPORT.md)
 fixes zero-net foreign activity bypassing action/cost conversion-basis guards.
 Native cash/net and valid internal transfers remain unchanged. Historical FX
 fixings are required where absent; no zero scalar or closure is inferred from

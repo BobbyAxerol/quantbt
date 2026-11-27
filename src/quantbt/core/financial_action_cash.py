@@ -60,8 +60,9 @@ def _fee_owner(op,claims):
     return owner
 
 
-def reconcile_action_cash(pages, plan, *, _allow_imported=False):
+def reconcile_action_cash(pages, plan, *, _allow_imported=False,_allow_foreign_opening=False):
     """Exact per-account/currency delta and capital conservation before grouping."""
+    require(type(_allow_foreign_opening) is bool,'exact qualified foreign opening flag required')
     accounts = tuple(row['account'] for row in pages.rows('account.plan_accounts'))
     require(len(accounts) == len(set(accounts)) and set(accounts) == set(plan.accounts),
             'actual native accounts differ from the predeclared action partition')
@@ -88,7 +89,7 @@ def reconcile_action_cash(pages, plan, *, _allow_imported=False):
             raise OutcomeUnavailable('imported opening obligations require complete prior action history')
         if any(row['lots'] or row['realized_native_count'] for row in pages.rows('account.opening_positions')):
             raise OutcomeUnavailable('imported opening positions require complete prior action history')
-        if any(state['Available'] for (a, c), state in opening.items() if c != plan.reporting_currency):
+        if not _allow_foreign_opening and any(state['Available'] for (a, c), state in opening.items() if c != plan.reporting_currency):
             raise OutcomeUnavailable('foreign opening capital requires explicit historical conversion/valuation authority')
         for section in ('reservations', 'transfer_claims'):
             if pages.rows('account.opening_' + section):

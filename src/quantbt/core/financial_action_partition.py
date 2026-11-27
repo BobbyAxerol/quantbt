@@ -53,17 +53,21 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
 
     plan, executed = binding.plan, binding.executed
     validate_financial_units(result.metadata, pages, plan.reporting_currency)
+    from .financial_action_fx import selected_action_fx_sources
+    fx_sources=selected_action_fx_sources(result,history)
     opening_ns = executed.request.opening_ns
     history_metadata = None
     if history is None:
-        opening, terminal, changes, capital, fees, quantums = reconcile_action_cash(pages, plan)
+        opening, terminal, changes, capital, fees, quantums = reconcile_action_cash(pages, plan,
+            _allow_foreign_opening=fx_sources is not None)
         funding_pages=(pages,)
     else:
         from .financial_action_history import FinancialActionHistoryV1, capture_action_segment
         require(type(history) is FinancialActionHistoryV1, 'typed complete prior action history required')
         current = capture_action_segment(result, context=(binding, pages))
         complete = history.append(current)
-        opening, terminal, changes, capital, fees, quantums = complete.reconcile()
+        opening, terminal, changes, capital, fees, quantums = complete.reconcile(
+            _allow_foreign_opening=fx_sources is not None)
         opening_ns = complete.segments[0].binding.executed.request.opening_ns
         history_metadata = complete.to_metadata()
         funding_pages=tuple(s.pages for s in complete.segments)
@@ -73,6 +77,14 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
     foreign=native_action_foreign_activity(funding_pages,accounts=plan.accounts,currencies=tuple(quantums))
     currency = plan.reporting_currency
     quantum = quantums[currency]
+    fx=None;fx_metadata=None
+    if fx_sources is not None:
+        from .financial_fx_attribution import attribute_action_fx
+        require(tuple(s.pages.identity for s in fx_sources)==tuple(p.identity for p in funding_pages),
+            'FX sources must own the exact complete native action population')
+        fx=attribute_action_fx(fx_sources,plan,opening=opening,expected_capital=capital,expected_fees=fees,
+            expected_funding={(a,c):n for a,c,n in funding.counts})
+        fx_metadata=fx.to_metadata()
     horizon = executed.request.closing_ns
     order_pending, order_ids = {}, {}
     for scope in plan.actions:
@@ -81,6 +93,7 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
     identity_parts = [plan.identity, executed.result_identity, pages.identity, order_ids]
     if history_metadata is not None:
         identity_parts.append(history_metadata['identity'])
+    if fx_metadata is not None:identity_parts.append(fx_metadata['identity'])
     source_identity = hashlib.sha256(_encode(identity_parts)).hexdigest()
     rows, rosters, detail = [], [], []
     for ordinal, scope in enumerate(plan.actions):
@@ -89,8 +102,15 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
         flows = {c: sum(capital[a, c] for a in scope.accounts) for c in quantums}
         paid_funding=funding.for_accounts(scope.accounts)
         funding_cost=funding.reporting_cost_count(scope.accounts,currency)
+        fee_cost=costs[currency] if not foreign.requires_fee_basis(scope.accounts,currency) else None
+        reporting_net=net[currency]
+        fx_scope=None
+        if fx is not None:
+            fx_scope=fx.for_scope(scope.accounts)
+            reporting_net-=fx_scope['foreign_capital_count']+fx_scope['opening_foreign_count']
+            fee_cost=fx_scope['fee_count'];funding_cost=-fx_scope['funding_count']
         pending = partition_pending(pages, scope, set(plan.accounts), terminal, currency)
-        if foreign.requires_capital_basis(scope.accounts,currency):
+        if fx is None and foreign.requires_capital_basis(scope.accounts,currency):
             pending.append('capital:foreign-flow-conversion-basis-unavailable')
         pending = tuple(sorted(set(pending + order_pending[scope.action_id])))
         completed = not pending
@@ -107,25 +127,30 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
             trade_id=row_id, symbol='physical-accounts:' + ','.join(map(str, scope.accounts)),
             side='mixed', currency=f'currency:{currency}', opened_at_ns=opening_ns,
             closed_at_ns=horizon if completed else None, close_sequence=ordinal,
-            action_id=scope.action_id, net_pnl=_amount(net[currency], quantum),
+            action_id=scope.action_id, net_pnl=_amount(reporting_net, quantum) if fx is None or completed else None,
             # Foreign fees are retained in their own native vector. Real conversion
             # already affects report-currency cash; a guessed FX fee is forbidden.
-            allocated_fee=_amount(costs[currency], quantum) if not foreign.requires_fee_basis(scope.accounts,currency) else None,
+            allocated_fee=_amount(fee_cost,quantum) if fee_cost is not None else None,
             allocated_funding_cost=_amount(funding_cost,quantum) if funding_cost is not None else None,
-            close_reason='NATIVE_OBLIGATIONS_AND_ACTUAL_CONVERSION_COMPLETE' if completed else None))
+            close_reason=('NATIVE_OBLIGATIONS_AND_HISTORICAL_FX_BASIS_COMPLETE' if fx is not None else
+                'NATIVE_OBLIGATIONS_AND_ACTUAL_CONVERSION_COMPLETE') if completed else None))
         rosters.append(ActionRosterV2(
             action_id=scope.action_id, outcome_ids=(row_id,), shared_net_adjustment=0.,
             allocation_witness=source_identity + ':physical-cash-partition', completion=completion))
         detail.append(dict(action_id=scope.action_id, accounts=list(scope.accounts),
                            strategy_id=scope.strategy_id, package_id=scope.package_id,
                            completion=completion.to_metadata(), native_net_counts=net,
-                           native_fee_counts=costs, native_capital_counts=flows,native_funding_counts=paid_funding))
+                           native_fee_counts=costs, native_capital_counts=flows,native_funding_counts=paid_funding,
+                           **(dict(reporting_net_count=reporting_net if completed else None,fx_basis_counts=fx_scope)
+                              if fx is not None else {})))
     coverage = ReportingCoverageV1(result_identity=source_identity,
-        producer='native_partitioned_actions_v2', profile=plan.completion,
+        producer='native_partitioned_actions_with_fx_basis_v1' if fx is not None else 'native_partitioned_actions_v2',
+        profile='all_native_obligations_and_observed_fx_basis_v1' if fx is not None else plan.completion,
         ledger='complete', retained_rows=len(rows), dropped_rows=0)
     ledger = LedgerObservations(records=tuple(rows), coverage=coverage, matching='recorded_lot',
                                 rosters=tuple(rosters), valuation_time_ns=horizon)
     baseline = sum(state['Available'] for (a, c), state in opening.items() if c == currency)
+    if fx is not None:baseline+=sum(n for _,n in fx.opening_foreign)
     if baseline <= 0:
         raise OutcomeUnavailable('Reporting V1 requires a positive reporting-currency opening baseline')
     contract = ReportingContractV1(scope='full', unit='closed_action', currency=f'currency:{currency}',
@@ -135,12 +160,14 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
         ledger_scope='closed_in_scope_lifetime', cost_basis='authoritative_net', slippage_basis='included_in_fill_price')
     return dict(status='available', reason=None, population='predeclared_physical_account_actions',
         source_identity=source_identity, result_identity=source_identity,
-        source=dict(schema='quantbt.financial-action-source.v2', plan_identity=plan.identity,
+        source=dict(schema='quantbt.financial-action-source.v3' if fx is not None else 'quantbt.financial-action-source.v2', plan_identity=plan.identity,
             request_identity=executed.request.identity, audit_identity=pages.identity,
             currency_quantums={c: str(q) for c, q in quantums.items()}, actions=detail,
-            conversion='ACTUAL_NATIVE_CONVERSION_FOREIGN_CASH_REMAINS_PENDING',
+            conversion='NATIVE_FOREIGN_CASH_ZERO_WITH_QUALIFIED_HISTORICAL_FX_BASIS' if fx is not None else
+                'ACTUAL_NATIVE_CONVERSION_FOREIGN_CASH_REMAINS_PENDING',
             costs='SIGNED_NATIVE_CASH_BUCKETS_ONCE_CAPITAL_EXCLUDED',
             funding_attribution=funding.to_metadata(),foreign_activity=foreign.to_metadata(),
+            **(dict(fx_basis=fx_metadata,fx_execution_sources=[s.to_metadata() for s in fx_sources]) if fx is not None else {}),
             **({'history': history_metadata} if history_metadata is not None else {}),
             membership='DISJOINT_PHYSICAL_ACCOUNTS_LABELS_DO_NOT_PROVE_PACKAGE_LIFECYCLE'),
         contract=contract.to_metadata(), **reduce_ledger(ledger, contract).to_metadata())

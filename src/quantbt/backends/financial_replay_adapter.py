@@ -27,6 +27,11 @@ class NativeFinancialReplayResult:
         from ..core.financial_action_history import with_financial_action_history
         return with_financial_action_history(self, previous_results)
 
+    def with_action_fx_basis(self,original_request,*,policy=None):
+        """Attach qualified original FX fixings to the same native action view."""
+        from ..core.financial_action_fx import with_action_fx_basis
+        return with_action_fx_basis(self,original_request,policy=policy)
+
     def closed_outcomes(self, *, start_ns=None, end_ns=None):
         """Closed net episodes/actions, or lifetime-cost episodes in an explicit interval."""
         if start_ns is None and end_ns is None:

@@ -1,6 +1,17 @@
 # General outcome and execution completion
 
-**Foreign action authority / current:** [report](FOREIGN_ACTION_AUTHORITY_REPORT.md)
+**Observed action FX basis / current:** [report](OBSERVED_ACTION_FX_BASIS_REPORT.md)
+and [result](observed_action_fx_basis_result.json) qualify725core/3133d699
+with reused native11/ce66983b. Explicit bound original-request FX lens
+uses actual dispatch fixings; default22guards/native cash/matching stay intact.
+2383pure/source/per target;12COMPLETE native calls/18account records/3spot fills;
+12newFX+6old guarded+6old joined+52old action views per cold reader,1149original
+paths. Inherited missing/unknown/FAILs retained;0financial replay/native build.
+Require observed-action-fx-basis-23/exit-custody.json. General outcome/restore/
+native execution remain required; whole completion false. NoCI/release/default
+promotion. Earlier heads are historical in their named scope.
+
+**Historical checkpoint — Foreign action authority:** [report](FOREIGN_ACTION_AUTHORITY_REPORT.md)
 and [result](foreign_action_authority_result.json) qualify720core/6d3b8f91
 with unchanged native11/ce66983b. Offsetting external foreign capital no
 longer proves action closure; signed/superseded foreign fees do not invent a

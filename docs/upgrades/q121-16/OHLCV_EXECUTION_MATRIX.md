@@ -1,6 +1,17 @@
 # Current OHLCV execution and reporting matrix
 
-**Foreign action authority / current:** [report](FOREIGN_ACTION_AUTHORITY_REPORT.md)
+**Observed action FX basis / current:** [report](OBSERVED_ACTION_FX_BASIS_REPORT.md)
+and [result](observed_action_fx_basis_result.json) qualify725core/3133d699
+with reused native11/ce66983b. Explicit bound original-request FX lens
+uses actual dispatch fixings; default22guards/native cash/matching stay intact.
+2383pure/source/per target;12COMPLETE native calls/18account records/3spot fills;
+12newFX+6old guarded+6old joined+52old action views per cold reader,1149original
+paths. Inherited missing/unknown/FAILs retained;0financial replay/native build.
+Require observed-action-fx-basis-23/exit-custody.json. General outcome/restore/
+native execution remain required; whole completion false. NoCI/release/default
+promotion. Earlier heads are historical in their named scope.
+
+**Historical checkpoint — Foreign action authority:** [report](FOREIGN_ACTION_AUTHORITY_REPORT.md)
 and [result](foreign_action_authority_result.json) qualify720core/6d3b8f91
 with unchanged native11/ce66983b. Offsetting external foreign capital no
 longer proves action closure; signed/superseded foreign fees do not invent a
@@ -407,7 +418,7 @@ report; prior installed counts below are not new executions on the latest pair.
 | Recorded callback/cancel/retry | [Lifecycle](RECORDED_LIFECYCLE_PUBLIC_REPORT.md), [algorithm](RECORDED_ALGORITHM_PUBLIC_REPORT.md) | Original complete output/error witnesses joined; pending policy/debt is preserved even when money is flat |
 | Selected WFO policy/holdout | INTRABAR_POLICY_HANDOFF_REPORT: 27 saved requests, two holdout accounts, identical audit/minimal money | Named reset-flat handoff done; continuous carried deployment is not supplied by this fixture |
 | Official episode/action display/export | [FillReplay](EXECUTED_OUTCOMES_REPORTING_REPORT.md), [callback](EVENT_OUTCOMES_CALLBACK_REPORT.md), [scope](WFO_OUTCOME_SCOPE_REPORT.md), [older installed pair](INSTALLED_EXECUTION_REPORT.md) | Unchanged producers/reducers and original complete saved witnesses joined; new Rust factory net counts/PnL/win rates verified on both current targets |
-| Current artifacts/migration | [Foreign authority](FOREIGN_ACTION_AUTHORITY_REPORT.md), [result](foreign_action_authority_result.json), exact current installed/cold/host receipts |720core/reused native11;2339pure per target, six new+six old joined+52old action views, six complete native cash controls/0fills;1125original paths. Earlier pairs retain named scopes. |
+| Current artifacts/migration | [Observed FX](OBSERVED_ACTION_FX_BASIS_REPORT.md), [result](observed_action_fx_basis_result.json), exact current installed/cold/host receipts |725core/reused native11;2383pure per target,12actual FX books+6old guarded+6old joined+52old action views;12COMPLETE calls/3spot fills/1149original paths. Earlier pairs retain named scopes. |
 | Matched performance and broader continuity | Original 16.7 R04/R05 and per-record dispositions | Not closed by these tiny conformance controls. R05 stays numerical INCONCLUSIVE; no universal runtime, continuous carried deployment or arbitrary causal strategy claim |
 
 The 26 retained gate groups have two private join receipts:

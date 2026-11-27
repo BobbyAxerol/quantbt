@@ -122,7 +122,7 @@ class FinancialActionHistoryV1:
                     restore='EXPLICIT_IMPORTED_STATE_NOT_FULL_OWNER_RESTORE',
                     costs='ALL_NATIVE_POSTINGS_AND_FEES_ONCE_CAPITAL_EXCLUDED')
 
-    def reconcile(self):
+    def reconcile(self,*,_allow_foreign_opening=False):
         rebuilt = FinancialActionHistoryV1(segments=self.segments)
         require(rebuilt.identity == self.identity, 'action history identity changed')
         plan = self.segments[0].binding.plan
@@ -130,7 +130,8 @@ class FinancialActionHistoryV1:
         for index, segment in enumerate(self.segments):
             require(segment.binding.plan.identity == plan.identity,
                     'action history changed before-execution membership/strategy/package plan')
-            values = reconcile_action_cash(segment.pages, plan, _allow_imported=index > 0)
+            values = reconcile_action_cash(segment.pages, plan, _allow_imported=index > 0,
+                _allow_foreign_opening=_allow_foreign_opening and index==0)
             opening, terminal, changes, capital, fees, units = values
             if previous is not None:
                 prior, prior_values = previous
@@ -177,6 +178,15 @@ def with_financial_action_history(result, previous_results):
             segments.extend(prefix.segments)
         segments.append(capture_action_segment(prior))
     prefix = FinancialActionHistoryV1(segments=tuple(segments))
-    prefix.append(capture_action_segment(result)).reconcile()
-    return replace(result, metadata=MappingProxyType({
-        **result.metadata, 'financial_action_history_v1': prefix}))
+    from .financial_action_fx import FX_KEY,FX_PREFIX_KEY,action_fx_prefix
+    fx_prefix=action_fx_prefix(previous_results)
+    metadata={**result.metadata,'financial_action_history_v1':prefix}
+    metadata.pop(FX_PREFIX_KEY,None)
+    if fx_prefix is not None:metadata[FX_PREFIX_KEY]=fx_prefix
+    view=replace(result,metadata=MappingProxyType(metadata))
+    if result.metadata.get(FX_KEY) is None:
+        prefix.append(capture_action_segment(result)).reconcile()
+    else:
+        from .financial_action import financial_action_metrics
+        financial_action_metrics(view)
+    return view

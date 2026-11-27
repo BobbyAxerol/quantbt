@@ -57354,7 +57354,18 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
-**Foreign action authority current /2026-11-27UTC.**
+**Observed action FX basis current /2026-11-27UTC.**
+[Report](../docs/upgrades/q121-16/OBSERVED_ACTION_FX_BASIS_REPORT.md) /
+[result](../docs/upgrades/q121-16/observed_action_fx_basis_result.json):725core/
+reused native11;2383pure/source/per target. Explicit before-bound request/actual
+dispatch FX lens preserves default guards/native cash/matching.12COMPLETE
+public calls/18account records/3spot fills;12newFX+6old guarded+6old joined+
+52old action views per cold reader,1149original paths. Zero financial replay/
+native build. Two full SHA reads/host cleanup/local commit gate exit. General
+outcome/append restore/native margin/partial/async/FX/hedge remain required;
+whole completion false. NoCI/release/default promotion/main arb/orderbook/FFI.
+
+**Historical foreign action authority checkpoint /2026-11-27UTC.**
 [Report](../docs/upgrades/q121-16/FOREIGN_ACTION_AUTHORITY_REPORT.md) /
 [result](../docs/upgrades/q121-16/foreign_action_authority_result.json):720core/
 reused native11;2339pure/source/per target. Offsetting external foreign capital
