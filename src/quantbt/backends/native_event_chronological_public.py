@@ -120,6 +120,9 @@ def run_static(backend, *, chronology, compiled, commands, level, plan, selectio
 
 def project_result(result, *, session, commands, report_level):
     metadata = result.metadata
+    if getattr(session, "_bar_input_controller", None) is not None:
+        from .native_bar_controller import prepare_result
+        metadata["native_bar_input_stream_v1"] = prepare_result(session)
     from ..core.quantity_request import REQUESTED_QUANTITY_RULE_V2
     metadata['requested_quantity_rule_v2']=REQUESTED_QUANTITY_RULE_V2
     from ..contracts.requested_quantity import QUANTITY_AMENDMENT_RULE_V1

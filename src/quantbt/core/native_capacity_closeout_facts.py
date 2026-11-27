@@ -84,6 +84,8 @@ def project_capacity_closeout_facts(facts):
   liquidated=complete,liquidation_bar=raw.get('completed_bar') if complete else -1,
   opening_ns=facts.opening_ns,calendar_ns=facts.calendar_ns)
  fills=integer(h['fill_count'],0,16384);system=() if w is None else w['orders'];start=fills if w is None else w['trigger_fill_count']
+ if start is None:
+  raise OutcomeUnavailable('native capacity outcome source lacks its original pre-trigger fill count')
  need(start+len(system)==fills,'actual capacity trigger/system-fill population mismatch')
  a=np.frombuffer(facts.integer_data,dtype='<i8');b=np.frombuffer(facts.financial_data,dtype='<f8')
  need(a.size==count*5 and b.size==count*8 and np.isfinite(b).all(),'complete finite native capacity rows required')

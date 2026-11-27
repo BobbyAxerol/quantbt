@@ -1,5 +1,14 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**Callback controller candidate /32:** [report](BAR_CONTROLLER_CONTINUATION_REPORT.md)
+and [result](bar_controller_continuation_result.json) join746core/native16c to
+in-process V4/V5 full-source start0 continuation and common reports. Live capacity
+liquidation no longer mistakes absent optional outcome retention for an invalid
+committed fill; automatic outcome validation remains strict. Require32terminal
+custody and installed/cold receipts. General durable callback/owner, nonzero stream
+windows, automatic outcomes and native margin/partial/async/FX/hedge remain OPEN.
+The ordinary29pair/default and all older missing boundary dispositions remain.
+
 **Native bar-driver candidate /31:** [report](BAR_STREAM_NATIVE_BINDING_REPORT.md)
 and [result](bar_stream_native_binding_result.json) record the local745core/
 native16c binding on FullReactiveSessionCore. Shared scalar validation fixes

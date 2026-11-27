@@ -29,9 +29,21 @@ def audit_capacity_closeout(result, *, index, symbols, multipliers, fills_by_bar
     require(type(trigger) is int and 0 <= trigger < len(index), 'trigger frontier')
     require(type(state['complete']) is bool and state['complete'] == bool(result.liquidated), 'completion authority')
     start = state['trigger_fill_count']
+    population_authority = 'native_trigger_fill_count'
+    if start is None:
+        # This is an independent ledger audit, not automatic outcome authority.
+        # Match the complete actual fill population before locating its forced
+        # suffix. Keep the missing native count unchanged in the source metadata.
+        observed = result.metadata.get('observed_total_fill_count')
+        require(type(observed) is int and observed == len(ordered),
+                'complete observed fill population without outcome capture')
+        start = len(ordered) - len(forced)
+        population_authority = 'complete_fill_ledger_and_observed_native_total'
     require(type(start) is int and 0 <= start <= len(ordered), 'actual pre-trigger fill count')
     require(all(fill.metadata.get('system_execution') == 'liquidation_closeout_v2'
                 for _, fill in ordered[start:]), 'ordinary fills after a latched obligation')
+    require(all(fill.metadata.get('system_execution') != 'liquidation_closeout_v2'
+                for _, fill in ordered[:start]), 'forced fills before the retained prefix frontier')
     records = state['orders']
     require(len(records) == len(forced) <= 16384, 'complete actual forced-fill population')
     require(len({r['order_id'] for r in records}) == len(records), 'unique system orders')
@@ -77,6 +89,7 @@ def audit_capacity_closeout(result, *, index, symbols, multipliers, fills_by_bar
                 and np.any(positions[-1] != 0.), 'pending inventory without premature debt discharge')
         return credit, [dict(bar=trigger, timestamp=index[trigger], model='capacity_closeout_v2',
             status='PENDING_ACTUAL_REDUCTIONS', actual_closeout_fills=len(forced),
+            fill_population_authority=population_authority,
             insolvency_writeoff=0., remaining_positions=list(map(float, positions[-1])))]
     final = state['completed_bar']
     require(type(final) is int and trigger <= final < len(index)
@@ -90,6 +103,7 @@ def audit_capacity_closeout(result, *, index, symbols, multipliers, fills_by_bar
     credit[final] = writeoff
     return credit, [dict(bar=final, timestamp=index[final], model='capacity_closeout_v2',
         status='COMPLETE_ACTUAL_FLAT_INVENTORY', triggered_bar=trigger,
+        fill_population_authority=population_authority,
         actual_closeout_fills=len(forced), equity_after_fills=float(raw),
         insolvency_writeoff=float(writeoff), residual_equity=float(raw + writeoff),
         reason_code=state['reason'],liquidation_cost=0.,

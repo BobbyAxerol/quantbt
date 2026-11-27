@@ -1,5 +1,13 @@
 # General outcome and execution completion
 
+**Callback progress /32:** [report](BAR_CONTROLLER_CONTINUATION_REPORT.md) and
+[result](bar_controller_continuation_result.json) add in-process input/report
+continuation to the existing Rust callback owner. A real no-outcome-retention
+liquidation decode defect is fixed without changing native matching/accounting.
+Complete callback durable restore, nonzero stream windows, automatic outcome
+composition and all general margin/partial/async/FX/hedge rows remain required.
+No CI/release/default promotion; preserve every old and new missing boundary.
+
 **Native driver progress /31:** [binding report](BAR_STREAM_NATIVE_BINDING_REPORT.md)
 adds exact prepared bar-input lifetime, driver/caller restore and shared scalar
 admission checks on the existing core. These native facts do not certify general

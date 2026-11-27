@@ -1,5 +1,15 @@
 # Current OHLCV execution and reporting matrix
 
+**Callback controller candidate /32:** [report](BAR_CONTROLLER_CONTINUATION_REPORT.md)
+and [result](bar_controller_continuation_result.json). Existing callback owner:
+bounded full-source start0 V4/V5 append, retained pending orders/history and common
+current-market reports; explicit input finalization. No complete Python durable
+restore, nonzero stream window or automatic closed-outcome certificate. Fixed
+outcome/ambiguity capture is refused before arming. Local746core/native16c;
+source/installed/cold/terminal custody govern qualification. Ordinary29default
+and older scoped certificates remain. Native live capacity progress now accepts
+an unavailable optional outcome count; strict outcome sources still refuse it.
+
 **Opt-in native candidate /31:** [binding report](BAR_STREAM_NATIVE_BINDING_REPORT.md).
 FullReactiveSessionCore now exposes bounded prepared append, root-only QBTBS001,
 independent caller/driver budgets and shared scalar checks with QBTSC003.

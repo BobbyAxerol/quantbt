@@ -1,5 +1,19 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**32 callback input candidate:** [report](BAR_CONTROLLER_CONTINUATION_REPORT.md)
+uses746core with exact retained native16c. Existing fixed-tape calls keep their
+contract. Opt in on a pristine full-source start0 callback owner with
+`BarInputPolicyV1`, then append an exact-prefix `PreparedMarket` and its V4/V5
+chronology with an expected generation. Retained paths/source maps and pending
+orders continue in the same native account. Process all admitted bars before
+common result reduction; input finalization does not close positions/actions.
+Disable fixed-input automatic outcome/ambiguity capture for this surface.
+Nonzero callback stream windows and complete durable Python/alpha restore remain
+OPEN; native QBTBS001 bytes alone do not restore that controller. Live capacity
+progress accepts a missing optional outcome prefix count while automatic outcome
+facts still refuse it. Require32installed/cold and terminal cleanup custody;
+no general margin/async/FX/hedge certification, default promotion, CI or release.
+
 Native bar-input candidate31 uses [745core/native16c](BAR_STREAM_NATIVE_BINDING_REPORT.md)
 through FullReactiveSessionCore. Configure before arming; use local native bar
 coordinates inside the explicit prepared source window. Append keeps exact old

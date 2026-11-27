@@ -1,5 +1,18 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Latest callback input progress /32:** read the [report](BAR_CONTROLLER_CONTINUATION_REPORT.md),
+[admission](BAR_CONTROLLER_CONTINUATION_ADMISSION.md),
+[result](bar_controller_continuation_result.json) and private
+`bar-controller-continuation-32/exit-custody.json` plus its terminal/delta first.
+746core/native16c extends the existing callback adapter with bounded full-source
+start0 input continuation and common current-market reporting. A real live
+capacity decode error with optional outcome count is repaired; automatic outcome
+authority remains strict/unavailable. All original FAILs and saved successful
+accounts are reused cold. Full Python/controller durable restore, nonzero stream
+windows and general outcome/margin/partial/async/FX/hedge remain OPEN. Keep old
+Rust missing boundaries, opt-in Nautilus and declared OHLC/OLHC. NoCI/release/
+default/main arb/orderbook/FFI. Require32terminal custody before adopting changes.
+
 **Latest native binding /31:** read [report](BAR_STREAM_NATIVE_BINDING_REPORT.md),
 [admission](BAR_STREAM_DRIVER_ADMISSION.md),
 [result](bar_stream_native_binding_result.json) and private

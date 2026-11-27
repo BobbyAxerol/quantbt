@@ -5981,6 +5981,11 @@ class NativeEventBackend:
         audit_sink: Optional[str],
         audit_sink_path: Optional[str],
     ) -> BacktestResultV2:
+        if getattr(session, "_bar_input_controller", None) is not None:
+            from .native_bar_controller import prepare_result
+            prepare_result(session)
+            market_arrays = session.market_arrays
+            leverages = session.leverages
         if (getattr(session, "chronology", None) is not None
             and get_event_clock_contract(session.event_contract).contract_id not in CHRONOLOGICAL_CONTRACT_IDS):
             raise NotImplementedError("internal chronology is not a public V2/V3 result contract")

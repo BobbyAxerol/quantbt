@@ -2576,6 +2576,29 @@ class RustReactiveSessionAdapter:
                 from .native_owned_execution import NativeOwnedProjection
                 self._owned_projection=NativeOwnedProjection(self)
 
+        from .native_bar_controller import configuration_identity
+        self._bar_input_configuration_identity = configuration_identity(self)
+        self._bar_input_controller = None
+
+    def begin_bar_inputs(self, policy):
+        """Opt in to bounded prepared-input continuation before the first bar."""
+        from .native_bar_controller import begin
+        return begin(self, policy)
+
+    def append_bar_inputs(self, market, chronology, *, expected_generation):
+        """Admit a complete exact-prefix PreparedMarket; execute no financial bar."""
+        from .native_bar_controller import require_controller
+        return require_controller(self).append(self, market, chronology, expected_generation)
+
+    def bar_input_status(self):
+        from .native_bar_controller import require_controller
+        return require_controller(self).status(self)
+
+    def finalize_bar_inputs(self):
+        """Seal input observation; positions and actions may remain open."""
+        from .native_bar_controller import require_controller
+        return require_controller(self).finalize(self)
+
     @property
     def current_pos(self) -> np.ndarray:
         return self._projection.positions
@@ -2892,6 +2915,12 @@ class RustReactiveSessionAdapter:
                 "Rust reactive session is poisoned after a prior native failure",
                 context=EngineErrorContext(NativeProtocolError.error_code, "engine_run", bar_index=int(bar)),
             )
+        controller = getattr(self, "_bar_input_controller", None)
+        if controller is not None:
+            controller.check(self)
+            from ..core.bar_input_stream import _uint
+            if _uint(bar, "bar") >= self.window.end:
+                raise ValueError("reactive bar exceeds admitted callback stream inputs")
         if not self.window.is_full and not self.window.start <= int(bar) < self.window.end:
             raise ValueError("reactive bar must stay within the requested callback window")
         if bar <= self.processed_bar:
@@ -3017,6 +3046,12 @@ class RustReactiveSessionAdapter:
     def process_static_batch(self, first: int, end: int) -> None:
         from .native_event_chronological_batch_runtime import process_static_batch
 
+        controller = getattr(self, "_bar_input_controller", None)
+        if controller is not None:
+            controller.check(self)
+            from ..core.bar_input_stream import _uint
+            if not _uint(first, "first") < _uint(end, "end") <= self.window.end:
+                raise ValueError("static batch exceeds admitted callback stream inputs")
         if not self.window.is_full and not self.window.start <= first < end <= self.window.end:
             raise ValueError("chronological static batch must stay within the requested callback window")
         process_static_batch(self, first, end)
@@ -3279,6 +3314,7 @@ class RustReactiveSessionAdapter:
         if scope is ResetScope.FULL_REBUILD:
             raise NotImplementedError("full_rebuild must be performed by the backend preparation layer")
         self._core.reset()
+        self._bar_input_controller = None
         self._ambiguity_last_committed_output = None
         if not self.window.is_full:
             self._core.begin_fresh_at(self.window.start)

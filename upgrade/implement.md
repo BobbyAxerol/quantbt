@@ -57354,6 +57354,26 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Callback bar-input continuation /2026-11-27UTC.**
+[Admission](../docs/upgrades/q121-16/BAR_CONTROLLER_CONTINUATION_ADMISSION.md):
+continue R1B/R2/R8/R10 through the existing RustReactiveSessionAdapter and shared
+prepared/result contracts after31terminal custody. Explicit native admission,
+retained paths/source maps and input finalization must agree without a replay.
+The [report](../docs/upgrades/q121-16/BAR_CONTROLLER_CONTINUATION_REPORT.md) and
+[result](../docs/upgrades/q121-16/bar_controller_continuation_result.json) join
+746core/native16c with3069strict-pure per source/wheel/sdist,21successful callback
+accounts/87steps/48fills and42actual returned books/168positive checkpoint views.
+Including two failed partial originals:23constructors/92steps/51fills. A real live
+capacity decoder bug with absent optional outcome count is fixed; strict outcome
+authority remains unavailable and audit needs the complete observed population.
+All original FAILs/missing custody remain; no completed finance replay. Require32
+terminal two-read custody and local commit before adoption.
+Full-source start0is the first controller contract; nonzero callback windows,
+durable complete Python/controller state and stream automatic outcomes remain
+required, alongside the entire general margin/partial/async/FX/hedge objective.
+NoCI/release/default/main arb/orderbook/FFI.512MiBretained/2GiBscratch/5GiBreserve,
+one worker, two inherited SHA reads and exact host cleanup before local commit.
+
 **Bar-input native driver binding progress /2026-11-27UTC.**
 [Admission](../docs/upgrades/q121-16/BAR_STREAM_DRIVER_ADMISSION.md): integrate30
 through FullReactiveSessionCore/RustReactiveSessionAdapter, shared prepared input,

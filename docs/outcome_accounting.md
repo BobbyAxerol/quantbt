@@ -1,5 +1,14 @@
 # Closed outcomes and recorded accounting
 
+[32 retention repair](upgrades/q121-16/BAR_CONTROLLER_CONTINUATION_REPORT.md):
+live native capacity-liquidation progress may have `trigger_fill_count=None`
+when automatic outcome capture was disabled. Its committed reductions still
+decode. Automatic outcome facts refuse the missing original prefix; independent
+accounting audits require a full ledger matching the observed native fill total
+and label that distinct population authority. They never replace the native
+missing count. Callback input streams explicitly withhold automatic closed
+outcomes pending a stream provenance contract; chunk/input completion is separate.
+
 [31 native binding](upgrades/q121-16/BAR_STREAM_NATIVE_BINDING_REPORT.md) retains
 actual financial books separately from driver readouts and refuses malformed
 readouts before restore publication. Root-only continuation and literal scalar

@@ -1,5 +1,13 @@
 # Native session checkpoints
 
+[32 callback controller](upgrades/q121-16/BAR_CONTROLLER_CONTINUATION_REPORT.md)
+adds opt-in begin/append/status/finalize to the existing callback adapter for a
+pristine full prepared source starting at0. This preserves in-process Python
+paths, source maps and pending orders. It does **not** expose durable complete
+callback restore: native QBTBS001 cannot by itself restore those Python fields
+or caller alpha. Nonzero callback stream windows and general durable lifetimes
+remain OPEN. Input finalization does not close inventory/actions/outcomes.
+
 [31 native binding](upgrades/q121-16/BAR_STREAM_NATIVE_BINDING_REPORT.md) exposes
 QBTBS001 through FullReactiveSessionCore: bounded input lifetime, native driver
 projection/cursors, caller1MiB independent from driver4MiB, and root-only restore

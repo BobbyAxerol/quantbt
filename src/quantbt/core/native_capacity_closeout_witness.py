@@ -40,7 +40,10 @@ def capacity_closeout_witness(value,*,symbols,multipliers,fee_rate,bar,positions
  _point(value['trigger_point'],trigger,opening_ns,calendar_ns)
  original=_vector(value['trigger_positions'],symbols);need(any(original),'nonflat actual trigger inventory required')
  _vector(value['trigger_prices'],symbols,True);finite(value['trigger_equity'])
- integer(value['trigger_fill_count'],0,16384);last=integer(value['last_attempt_bar'],trigger,bar)
+ # The live owner need not retain automatic outcome rows. Its optional prefix
+ # count is then unavailable; this does not invalidate committed reductions.
+ if value['trigger_fill_count'] is not None:integer(value['trigger_fill_count'],0,16384)
+ last=integer(value['last_attempt_bar'],trigger,bar)
  need(finite(value['additional_fee_rate'],minimum=0.)==fee_rate<1.,'native capacity fee policy mismatch')
  need(type(value['complete']) is bool and value['complete']==liquidated,'actual capacity completion mismatch')
  current=_vector(value['remaining_positions'],symbols);need(current==tuple(positions),'native capacity remaining units differ from step')
