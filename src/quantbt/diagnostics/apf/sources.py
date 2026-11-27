@@ -230,12 +230,14 @@ class Catalog:
         return tuple(result)
 
 
-def _catalog(entries, asof_ns, selection_mode, budget, usage=None):
+def _catalog(entries, asof_ns, selection_mode, budget, usage=None, *, admit_manifest=None):
     usage = usage if usage is not None else ByteBudget(budget.max_total_bytes)
     groups = {}
     for entry in entries:
         manifest = entry.manifest
         if not _eligible(manifest, asof_ns):
+            continue
+        if admit_manifest is not None and not admit_manifest(manifest):
             continue
         prior = groups.setdefault(manifest.key, [])
         if prior and prior[0].manifest.identity != manifest.identity:
@@ -254,8 +256,8 @@ def _catalog(entries, asof_ns, selection_mode, budget, usage=None):
     for key in ordered:
         group = groups[key]
         identity = group[0].bundle.identity if isinstance(group[0], _MemoryEntry) else None
-        # Only duplicate groups need table reads at catalog time. Conflicts in
-        # another eligible key must not disappear merely because it was unqueried.
+        # Reconcile duplicates within the catalog's admitted manifest set.
+        # An ordinary catalog still checks every eligible key.
         if len(group) > 1:
             for entry in group:
                 bundle, rows = entry.load(budget, usage)
@@ -291,9 +293,9 @@ class InMemoryEvidenceSource:
             entries.append(_MemoryEntry(manifest, copied, rows, admission.used, maximum))
         self._entries = tuple(entries)
 
-    def catalog(self, asof_ns, selection_mode="pinned_run_set"):
+    def catalog(self, asof_ns, selection_mode="pinned_run_set", *, admit_manifest=None):
         _request(asof_ns, selection_mode)
-        return _catalog(self._entries, asof_ns, selection_mode, self.budget)
+        return _catalog(self._entries, asof_ns, selection_mode, self.budget, admit_manifest=admit_manifest)
 
 
 class ResolverEvidenceSource:
@@ -304,7 +306,7 @@ class ResolverEvidenceSource:
         self.protected_roots = tuple(root_path(root) for root in _bounded(
             getattr(resolver, "protected_roots", ()), self.budget.max_scan_entries, "resolver protected roots"))
 
-    def catalog(self, asof_ns, selection_mode="pinned_run_set"):
+    def catalog(self, asof_ns, selection_mode="pinned_run_set", *, admit_manifest=None):
         _request(asof_ns, selection_mode)
         usage = ByteBudget(self.budget.max_total_bytes)
         entries = []
@@ -313,7 +315,7 @@ class ResolverEvidenceSource:
             usage.take(len(manifest.record.payload.encode("utf-8")))
             if _eligible(manifest, asof_ns):
                 entries.append(_ResolverEntry(manifest, self.resolver))
-        return _catalog(entries, asof_ns, selection_mode, self.budget, usage)
+        return _catalog(entries, asof_ns, selection_mode, self.budget, usage, admit_manifest=admit_manifest)
 
 
 def _commit(directory, usage, *, expected=None):
@@ -373,7 +375,7 @@ class DirectoryEvidenceSource:
         self.roots = tuple(root_path(value) for value in roots)
         self.protected_roots = tuple(dict.fromkeys(self.roots))
 
-    def catalog(self, asof_ns, selection_mode="pinned_run_set"):
+    def catalog(self, asof_ns, selection_mode="pinned_run_set", *, admit_manifest=None):
         _request(asof_ns, selection_mode)
         usage = ByteBudget(self.budget.max_total_bytes)
         entries = []
@@ -401,7 +403,7 @@ class DirectoryEvidenceSource:
                 with open_root(path) as current:
                     if current.identity != root.identity:
                         raise EvidenceConflict("archive root changed during catalog discovery")
-        return _catalog(entries, asof_ns, selection_mode, self.budget, usage)
+        return _catalog(entries, asof_ns, selection_mode, self.budget, usage, admit_manifest=admit_manifest)
 
     def _inspect(self, directory, path, relative, root_identity, usage, asof_ns, remaining):
         children = directory.entries(remaining)

@@ -21,6 +21,7 @@ from .winner import (WinnerStateView, WinnerEvidence, WinnerBaseline,
 from .apf import (APF, APFPlan, APFResult, QuantBTDiagnostics, EvidenceBudget, EvidenceBundle,
                   EvidenceManifest, RunKey, DirectoryEvidenceSource, InMemoryEvidenceSource,
                   ResolverEvidenceSource, LegacyEvidenceAdapter, evidence_from_backtest_result)
+from .quick_context import QuickContextV1, QuickSourceAccessV1, QuickStateV1
 
 __all__ = ["AccessPolicy", "AccessWitness", "AlphaDiagnostics", "AlphaDiagnosticReport",
     "DiagnosticAdvice", "DiagnosticAnalysis", "DiagnosticBudget", "DiagnosticContext",
@@ -34,4 +35,5 @@ __all__ = ["AccessPolicy", "AccessWitness", "AlphaDiagnostics", "AlphaDiagnostic
     "WinnerQualificationReport", "winner_subject", "ArchiveDonorPlan", "CoordinateDonorTarget",
     "continuous_donor_target", "APF", "APFPlan", "APFResult", "QuantBTDiagnostics", "EvidenceBudget",
     "EvidenceBundle", "EvidenceManifest", "RunKey", "DirectoryEvidenceSource", "InMemoryEvidenceSource",
-    "ResolverEvidenceSource", "LegacyEvidenceAdapter", "evidence_from_backtest_result"]
+    "ResolverEvidenceSource", "LegacyEvidenceAdapter", "evidence_from_backtest_result",
+    "QuickContextV1", "QuickSourceAccessV1", "QuickStateV1"]

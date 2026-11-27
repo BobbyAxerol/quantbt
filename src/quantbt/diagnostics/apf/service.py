@@ -112,6 +112,13 @@ class QuantBTDiagnostics:
     def qualify(self, *, runs, plan, **options):
         return self.prepare_returns(runs=runs, plan=plan, **options)
 
+    def preflight_quick(self, *, run, plan, access, source_dependencies, context, path_kind, outputs):
+        """Qualify requested RI Quick outputs from one sealed completed account."""
+        from ..quick_preflight import preflight_quick
+        return preflight_quick(self, run=run, plan=plan, access=access,
+                               source_dependencies=source_dependencies, context=context,
+                               path_kind=path_kind, outputs=outputs)
+
     def compare_joint_replays(self, *, replays, replay_plan, plan, recipe, mandate, attributions=()):
         """Analyze explicitly supplied account paths; never trigger execution."""
         from .joint_replay import compare_joint_replays

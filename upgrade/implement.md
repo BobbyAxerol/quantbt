@@ -59722,10 +59722,10 @@ journal/report contract, preserving failed and partial attempts.
 <a id="ri-v12-companion"></a>
 ## Regime Intelligence V1.2 Companion To Q121
 
-**Status:** `PLAN_APPROVED / RI-01_PHASE_REVIEW_READY`. The owner approved the
-plan, parallel worktree and RI-01 on 27 November 2026 UTC. The admitted RI-01
-work is complete and awaits owner acceptance. RI-02 through RI-12 are
-`PLANNED`. The companion extends the existing [16-phase Q121 plan](#q121-phase-map)
+**Status:** `PLAN_APPROVED / RI-01_APPROVED_COMPLETE / RI-02_QUICK_REVIEW_READY`.
+The owner accepted RI-01 and approved the Quick scope of RI-02 on
+27 November 2026 UTC. RI-03 through RI-12 are `PLANNED`. The companion extends
+the existing [16-phase Q121 plan](#q121-phase-map)
 and uses its execution, accounting, preparation, WFO, results, and audit owners.
 RI starts with read-only research diagnostics. Experiments use explicit requests
 to qualified QuantBT routes. Public defaults and methodology are governed by the
@@ -59809,7 +59809,8 @@ preserves the numeric identity of outputs with the same contract and cohort.
 <a id="ri-01"></a>
 ### RI-01 — Baseline, Reuse And Scope Lock
 
-**Status / entry:** `OWNER_APPROVED / PHASE_REVIEW_READY`. Source binding and
+**Status / entry:** `APPROVED_COMPLETE`. The owner accepted the scope and recorded
+gaps on 27 November 2026 UTC. Source binding and
 scope lock admitted at RI `7d7435a` on Q121 `353fa51`. Q121 links are [01](#q121-01),
 [02](#q121-02), [15](#q121-15) and [16](#q121-16).
 
@@ -59859,7 +59860,8 @@ work. Retain the original source map and observations with their dispositions.
 <a id="ri-02"></a>
 ### RI-02 — Canonical Evidence, Clocks And Hygiene
 
-**Status / entry:** `PLANNED`. Requires RI-01 and qualified Q121 clock, result
+**Status / entry:** `QUICK_SCOPE_REVIEW_READY / FULL_TRACK_OPEN`. Requires RI-01
+and qualified Q121 clock, result
 and economics contracts from [02](#q121-02), [03](#q121-03), [04](#q121-04),
 [05](#q121-05), [08](#q121-08) and [15](#q121-15) as applicable.
 
@@ -59874,11 +59876,38 @@ witnesses, field validity, transitive usage rights and output/retention prefligh
 Check 4h/8h release boundaries, one-fill economics, and cold/warm prefix
 mutation. Confirm unavailable output, flow and population reasons by route.
 
-**Proposed initial admission:** Apply the
+**Approved initial admission:** Apply the
 [RI-01 Quick proposal](../docs/upgrades/ri/ri_quick_plan.json) to a single
 completed, attested no-flow account and one reviewed state axis. Bind existing
 account/availability sources and per-output preflight first. Broader RI-02
 contracts stay open until their applicable gates have evidence.
+
+**RI-02 Quick registration:** Attempt `001` starts at RI `9d04bb5` and Q121
+`353fa51`. Use the existing APF account catalog, evidence and rights for
+read-only preflight. Require explicit mark timing, versioned state delivery,
+source-dependency rights and scoped output blockers. Exercise 4h/8h timing,
+late revisions and prefix isolation, terminal and missing-mark qualification,
+catalog parity and stale authorization. One worker, 256 MiB peak, 32 MiB
+retained and 5 GiB free reserve. The attempt owns its exact scratch path.
+Q121 retains ownership of parallel durable callback changes. Full RI-02,
+financial execution and installed RI-Q qualification remain separate.
+
+**Quick closeout:** The opt-in
+[preflight](../docs/diagnostics/RI_QUICK_PREFLIGHT.md) uses a pinned account and
+source dependencies before table load, a versioned caller state axis with
+strict opening microsteps, and per-output readiness and blockers. Existing APF
+account rows remain the monetary and return authority. **25 Quick and 351
+retained-owner source cases passed**. One older Q121 inventory assertion is
+retained as failed with an exact three-file source/wheel witness on the admitted
+baseline. Scratch is zero, with an observed gain of 1,470,464 free bytes.
+[RI-02 Quick report](../docs/upgrades/ri/ri-02-quick-report.md) ·
+[Machine results](../docs/upgrades/ri/ri-02-quick-report.json)
+
+**Debt / gaps:** Full cross-route economics and cost/sizing, richer account
+profiles, installed artifacts with RI changes, state producers, state reducers
+and dossier remain open. No new scientific result or capability promotion
+follows from this source preflight. Compare shared APF/clock changes if Q121
+advances. Quick closeout is awaiting owner acceptance.
 
 **Rollback:** Disable the new adapter binding or select the prior compatible
 version. Retain original archives and route receipts.
@@ -60115,7 +60144,7 @@ installed artifacts, backtests and performance gates are `NOT_RUN`.
 <a id="ri-next-approval"></a>
 ### Next Owner Approval
 
-**Requested:** Accept [RI-01](#ri-01) with the recorded debt and evidence gaps.
-Approve the bounded first work in [RI-02](#ri-02) for Quick evidence, clocks,
-rights and per-output preflight. Full Quick delivery and later tracks still
-require their own applicable gates and owner decisions.
+**Requested:** Accept the completed Quick scope of [RI-02](#ri-02), with the
+recorded residual full-track work. The proposed next admission is
+[RI-03](#ri-03) Quick for the immutable tape producer and transparent rules on
+one declared axis. RI-03 needs separate owner approval.
