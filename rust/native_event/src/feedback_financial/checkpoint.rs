@@ -44,6 +44,7 @@ impl FinancialFeedbackOwner {
             .transpose()
     }
     pub(crate) fn enable_durable_checkpoints_v1(&mut self) -> PyResult<()> {
+        if self.stream.is_some() {return Err(error("V2 stream requires its own checkpoint envelope"));}
         if self.done || self.failed {
             return Err(error("requires a pristine driver"));
         }
@@ -54,6 +55,7 @@ impl FinancialFeedbackOwner {
         py: Python<'py>,
         user: CallerStateV1,
     ) -> PyResult<Bound<'py, PyBytes>> {
+        if self.stream.is_some() {return Err(error("V2 stream requires its own checkpoint envelope"));}
         if self.failed {
             return Err(error("failed financial execution cannot resume"));
         }
@@ -78,6 +80,7 @@ impl FinancialFeedbackOwner {
         bytes: &[u8],
         schema: &str,
     ) -> PyResult<Bound<'py, PyBytes>> {
+        if self.stream.is_some() {return Err(error("V2 stream requires its own checkpoint envelope"));}
         if self.done
             || self.failed
             || self.callback_submissions != Some(0)

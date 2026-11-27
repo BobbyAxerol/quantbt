@@ -143,8 +143,8 @@ class FinancialClockBindingV2:
     clock:FinancialActualClockV2
     identity:str=field(init=False)
     def __post_init__(self):
-        from .financial_execution_binding import FinancialExecutedBindingV1
-        require(type(self)is FinancialClockBindingV2 and type(self.executed)is FinancialExecutedBindingV1 and type(self.clock)is FinancialActualClockV2,'actual executed binding and immutable clock required')
+        from .financial_execution_binding import is_executed_financial_binding
+        require(type(self)is FinancialClockBindingV2 and is_executed_financial_binding(self.executed) and type(self.clock)is FinancialActualClockV2,'actual executed binding and immutable clock required')
         self.executed.validate();self.clock.validate_header(_decode(self.executed.audit_header_json));object.__setattr__(self,'identity',hashlib.sha256(_encode([SCHEMA,self.executed.result_identity,self.clock.identity])).hexdigest())
     def validate(self):
         rebuilt=FinancialClockBindingV2(executed=self.executed,clock=self.clock);require(rebuilt.identity==self.identity,'actual clock binding changed')

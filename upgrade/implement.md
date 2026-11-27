@@ -57354,6 +57354,26 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Financial stream driver integration progress /2026-11-27UTC.**
+[Admission](../docs/upgrades/q121-16/FINANCIAL_STREAM_DRIVER_ADMISSION.md) /
+[ADR29](../docs/adr/ADR-Q121-029-financial-stream-driver.md) /
+[report](../docs/upgrades/q121-16/FINANCIAL_STREAM_DRIVER_REPORT.md) /
+[result](../docs/upgrades/q121-16/financial_stream_driver_result.json): existing
+feedback owner now exposes28append/root restore with actual native admission
+receipts and before-root/before-suffix provenance. Chunk results remain distinct
+from explicit observation finalization; root-only restore recovers admitted
+reporting context.743core/9f519187 + native15/8486cbd7,2,935strict-pure/source/per
+installed target, six logical lifetimes/12instances/nine original fills.
+Funding/correction closes941/net−59/fees2/funding72; pending partial/cancel
+retains exact received view and closes cash989/base51/reserved0/one total fill.
+Nine original returns and36checkpoints cold checked; unchanged prior26/25/24/
+package/action/history/FXreaders run against current core. Seven original FAILs
+and every old missing boundary remain retained. Require29two-read host cleanup
+and local commit.512MiBretained/2GiBscratch/5GiBreserve, one worker.
+R1Bcontroller extension, general lineage/shared actions, actual isolated/cross
+native margin/partial/async/FX/hedge stay OPEN; whole goal remains active.
+NoCI/release/default/main arb/orderbook/FFI phase.
+
 **General financial stream continuation engine progress /2026-11-27UTC.**
 [Full requirements](../docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md) /
 [admission](../docs/upgrades/q121-16/FINANCIAL_STREAM_CONTINUATION_ADMISSION.md) /

@@ -19,6 +19,7 @@ _STATUS = "BOUND_ACTUAL_EXECUTION_NOT_OUTCOME_POPULATION"
 METADATA_KEYS = frozenset(
     (
         "financial_execution_binding_v1",
+        "financial_execution_binding_v2",
         "financial_execution_binding_status",
         "financial_execution_binding_reason",
     )
@@ -235,6 +236,24 @@ def _restore_executed(request, header, identity):
     if type(identity) is not str or result.result_identity != identity:
         raise OutcomeInvalid("transported financial executed binding identity mismatch")
     return result
+
+
+def is_executed_financial_binding(value):
+    if type(value) is FinancialExecutedBindingV1:
+        return True
+    from .financial_stream_binding import FinancialExecutedBindingV2
+    return type(value) is FinancialExecutedBindingV2
+
+
+def executed_financial_binding(metadata):
+    from collections.abc import Mapping
+    if not isinstance(metadata, Mapping):
+        return None
+    first = metadata.get("financial_execution_binding_v1")
+    second = metadata.get("financial_execution_binding_v2")
+    if first is not None and second is not None:
+        raise OutcomeInvalid("conflicting V1 and V2 financial execution bindings")
+    return second if second is not None else first
 
 
 def prepare_financial_binding(request):

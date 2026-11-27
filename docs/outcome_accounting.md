@@ -1,5 +1,12 @@
 # Closed outcomes and recorded accounting
 
+Opt-in financial streamV2 now binds common episode/funding/clock readers to
+actual native admission receipts and the observed owner/header. The latest
+request is not relabeled before-original after append. Root-only restore
+recovers the admitted reporting context; chunk completion does not imply action
+completion. See the [driver report](upgrades/q121-16/FINANCIAL_STREAM_DRIVER_REPORT.md).
+General imported/shared-owner and future-membership action authority stays OPEN.
+
 Opt-in `FinancialActionPlanV3` binds actual client sequential trade packages to
 disjoint physical accounts before native-currency event execution. Received
 terminal package knowledge and every native obligation are required for closure;

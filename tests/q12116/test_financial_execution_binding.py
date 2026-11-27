@@ -44,6 +44,7 @@ RESERVED = (
     "financial_execution_binding_v1",
     "financial_execution_binding_status",
     "financial_execution_binding_reason",
+    "financial_execution_binding_v2",
 )
 ACCOUNT = (
     "account.operations",

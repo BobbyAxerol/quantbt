@@ -1,11 +1,32 @@
 # Q121 Candidate Migration And Capability Boundaries
 
-StreamV2 is an [engine-source foundation](FINANCIAL_STREAM_CONTINUATION_REPORT.md),
-not a public migration target yet. Existing native14consumers retainQBTFC001;
-do not sendQBTFC002to their byte methods or claim that a later extended request
-was bound before original execution. Public V2driver/request-chain and artifact
-qualification must precede endpoint adoption. Whole outcome/restore and native
-margin/partial/async/FX/hedge remain OPEN; noCI/release/default promotion.
+Opt-in StreamV2 now uses the [743core/native15 pair](FINANCIAL_STREAM_DRIVER_REPORT.md)
+after its29terminal custody receipt. Import `NativeFinancialStreamSessionV2`
+from `quantbt.backends.financial_stream_adapter`. Supply an audited financial
+request and explicit CarryBundle clock budget, including an empty bundle when
+appropriate. Declare `execution_source` before construction; native liquidity
+and recorded order reports cannot mix.
+
+Use `append(full_request, expected_generation=..., financial_clocks=...)`;
+new raw facts require `FinancialInputClockV2` from
+`quantbt.core.financial_stream_before`. Preserve prior inputs and source IDs.
+The generation comes from the owned stream state, not the request list order.
+`result()` observes a completed chunk without finalizing observations;
+`result(finalize=True)` explicitly prevents future input. Pending callbacks
+continue through the existing received-only advance/submit interface.
+
+Persist `checkpoint(caller_schema=..., caller_state=...)` bytes with their full
+SHA256. `NativeFinancialStreamSessionV2.restore(root_request, packet,
+expected_sha256=..., caller_schema=...)` returns the restored controller and
+opaque caller bytes. The original known root suffices; do not declare future
+suffix inputs in it. Root policy/source must match. Caller state is immutable
+bytes<=1MiB, separate from4MiBdriver metadata. V2bindings retain actual native
+admissions; they do not fabricate V1before-original or action membership.
+
+Existing native14consumers retainQBTFC001and refuse this descriptor. Do not send
+QBTFC002to old byte methods; keep historical artifacts for historical state.
+General outcome/restore, OHLC/controller input continuation and native margin/
+partial/async/FX/hedge remain OPEN. NoCI/release/default promotion.
 
 Current26AMEND migration: use the exact core/native pair in [report](EVENT_QUANTITY_AMENDMENT_REPORT.md).
 New quantity means remaining executable leaves on the actual target instrument.

@@ -1,0 +1,108 @@
+"""Opt-in continuation of the existing native financial feedback session."""
+from __future__ import annotations
+import hashlib
+from ..core.financial_execution_binding import _component,_integer,_sha
+from ..core.financial_replay import native_financial_module
+from ..core.financial_stream_binding import prepare_financial_stream_before,complete_financial_stream_binding
+from ..core.financial_outcome_pages import _encode
+from .financial_replay_adapter import _adapt_native_financial_context
+
+DESCRIPTOR={"schema":"quantbt.financial_input_stream_descriptor.v2","checkpoint_magic":"QBTFC002",
+    "owner_metadata_max_bytes":4_194_304,"caller_max_bytes":1_048_576,"before_witness_max_bytes":262_144,
+    "maximum_admissions":4096,"root_binding":"BEFORE_ORIGINAL_EXECUTION","append_binding":"BEFORE_SUFFIX_ADMISSION",
+    "chunk_finalizes_observations":False,"default_promotion":False}
+
+def require_stream_support(native):
+    reader=getattr(native,"financial_input_stream_descriptor_v2",None)
+    if not callable(reader) or _encode(reader())!=_encode(DESCRIPTOR):
+        raise RuntimeError("native wheel lacks exact financial input stream V2; owner not started")
+    factory=getattr(native,"NativeFeedbackSessionCore",None)
+    if factory is None or not callable(getattr(factory,"from_financial_stream_v2",None)):
+        raise RuntimeError("native financial stream factory missing; owner not started")
+
+def _request(request):
+    from ..core.financial_transport import FinancialExecutionRequestV1
+    envelope=FinancialExecutionRequestV1.from_mapping(request) if type(request) is dict else request
+    component,_=_component(envelope)
+    if component is None or component.carry_bundle is None:
+        raise ValueError("financial stream requires an audited request and explicit CarryBundle clock budget; empty events are permitted")
+    return envelope
+
+class NativeFinancialStreamSessionV2:
+    """A controller owns admission and explicit caller bytes; callbacks keep
+    their existing received-only native views. This object is not a strategy
+    context and never replays a prefix to repair a reporting failure.
+    """
+    def __init__(self,request,*,execution_source="native"):
+        request=_request(request)
+        before=prepare_financial_stream_before(request,execution_source=execution_source)
+        module=native_financial_module(request);require_stream_support(module)
+        self._module=module;self._source=execution_source;self._last_native=None
+        self._owner=module.NativeFeedbackSessionCore.from_financial_stream_v2(request,before)
+        self._closed=False
+    def _open(self):
+        if self._closed:raise RuntimeError("financial stream is closed")
+        return self._owner
+    def state(self):
+        return self._open().financial_stream_state_v2()
+    def append(self,request,*,financial_clocks=(),expected_generation):
+        _integer(expected_generation,"expected stream generation",0,(1<<64)-2)
+        request=_request(request)
+        if native_financial_module(request) is not self._module:
+            raise RuntimeError("stream cannot move to a different native module")
+        owner=self._open();previous=owner.financial_stream_admission_v2(expected_generation)
+        before=prepare_financial_stream_before(request,financial_clocks=financial_clocks,
+            expected_generation=expected_generation,previous=previous,execution_source=self._source)
+        return owner.append_financial_inputs_v2(request,before,financial_clocks,expected_generation)
+    def advance_orders(self):
+        return self._open().advance_orders()
+    def submit_orders(self,commands):
+        return self._open().submit_orders(commands)
+    def pending_decision(self):
+        return self._open().pending_financial_decision_v1()
+    def fail_order_callback(self):
+        return self._open().fail_order_callback()
+    def result(self,*,finalize=False):
+        owner=self._open()
+        if type(finalize) is not bool:raise TypeError("finalize must be bool")
+        if finalize:owner.finalize_financial_stream_v2()
+        native=owner.financial_result();self._last_native=native
+        binding=complete_financial_stream_binding(native)
+        context,observations=binding.request.latest().context()
+        data,_=binding.request._fields()
+        context.update(financial_stream_schema=2,financial_stream_generation=len(data["admissions"])-1,
+            financial_stream_finalized=data["finalized"],financial_stream_execution_source=data["execution_source"])
+        try:
+            return _adapt_native_financial_context(native,context,bound=binding,observation_requested=observations)
+        except BaseException as error:
+            try:
+                if getattr(error,"quantbt_financial_partial",None) is None:error.quantbt_financial_partial=native
+            except BaseException:pass
+            raise
+    @property
+    def last_native_result(self):
+        return self._last_native
+    def continuation_work(self):
+        return self._open().financial_continuation_work_v1()
+    def checkpoint(self,*,caller_schema,caller_state):
+        if type(caller_schema) is not str or type(caller_state) is not bytes or len(caller_state)>1_048_576:
+            raise ValueError("explicit caller codec and immutable payload <=1MiB required")
+        return bytes(self._open().durable_financial_stream_checkpoint_v2(caller_schema,caller_state))
+    @classmethod
+    def restore(cls,root_request,checkpoint,*,expected_sha256,caller_schema,execution_source="native"):
+        if cls is not NativeFinancialStreamSessionV2 or type(checkpoint) is not bytes:
+            raise TypeError("exact stream class and immutable checkpoint bytes required")
+        _sha(expected_sha256,"expected full stream checkpoint")
+        if hashlib.sha256(checkpoint).hexdigest()!=expected_sha256:
+            raise ValueError("financial stream checkpoint SHA mismatch; owner not started")
+        instance=cls(root_request,execution_source=execution_source)
+        try:
+            caller=bytes(instance._owner.restore_financial_stream_checkpoint_v2(checkpoint,bytes.fromhex(expected_sha256),caller_schema))
+            return instance,caller
+        except BaseException:
+            instance.close();raise
+    def close(self):
+        if not self._closed:
+            self._owner.close();self._closed=True
+    def __enter__(self):return self
+    def __exit__(self,*exception):self.close()

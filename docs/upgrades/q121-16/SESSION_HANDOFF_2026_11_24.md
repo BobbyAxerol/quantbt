@@ -1,5 +1,20 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Latest continuation /29:** [driver report](FINANCIAL_STREAM_DRIVER_REPORT.md),
+[result](financial_stream_driver_result.json) and
+[full requirements](GENERAL_COMPLETION_REQUIREMENTS.md). The existing feedback
+owner now exposes native inputV2with actual before-admission/result chains,
+root-only durable restore and explicit observation finalization. Local pair:
+743core/9f519187 + native15/8486cbd7, after29terminal custody. Source/wheel/sdist
+each pass2,935pure tests and the fixed two-process funding/correction and
+pending partial/cancel controls. Nine original returned books and36checkpoints
+are read cold; historical readers use current core with unchanged oracles.
+The complete goal remains active: R1Bcontroller inputs, general lineage/actions,
+isolated/cross margin, partial/async/FX/hedge economics remain OPEN. Preserve
+old Rust missing boundaries, frozen legacy, opt-in Nautilus and declared paths.
+NoCI/release/default/main arb/orderbook/FFI phase. The28and27blocks below are
+historical checkpoints, not current API availability statements.
+
 **Engine-source continuation progress /28:** the
 [report](FINANCIAL_STREAM_CONTINUATION_REPORT.md) and
 [requirements](GENERAL_COMPLETION_REQUIREMENTS.md) retain the complete goal.

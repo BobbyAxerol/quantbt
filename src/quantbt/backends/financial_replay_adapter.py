@@ -247,59 +247,44 @@ def adapt_native_financial_result(request, native, *, extra_metadata=None, execu
         raise error
     envelope = FinancialExecutionRequestV1.from_mapping(request) if type(request) is dict else request
     request = financial_component(envelope)
-    metadata = {
-        "funding_entitlement_policy": "historical_actual_lots_v1" if requires_historical_funding(
-            request.carry_bundle) else "declared_timely_snapshot_phase_v1",
-        "engine_id": "native_currency_financial_events_v1",
-        "financial_contract": "native_currency_v1",
-        "backend": "rust",
-        "matching_certified": False,
-        "bar_clock": "NOT_APPLICABLE_EXPLICIT_ECONOMIC_EVENTS",
-        "retention": request.retention,
-        "valuation_asof_ns": int(request.as_of),
-        "reporting_numeraire": f"currency:{request.reporting_currency}",
-        "currency_units": tuple((i,d.quantum,d.rounding) for i,d in enumerate(request.currencies)),
-        "carry_schema": None if request.carry_bundle is None else request.carry_bundle.schema_version,
-        "product_schema": None if request.product_bundle is None else request.product_bundle.schema_version,
-        "risk_schema": None if request.risk_request is None else request.risk_request.schema_version,
-        "risk_execution_status": "NOT_REQUESTED" if request.risk_request is None else "PLANNING_ONLY_EXECUTION_INTEGRATION_PENDING",
-        "risk_configuration_json": risk_configuration_json(request),
-        "instrument_units": tuple((i, d.settlement, d.quantity_quantum, d.multiplier, d.product, d.price_domain)
-            for i, d in enumerate(request.instruments)),
-        "correction_policy": ("retain_observed_v1" if request.product_bundle is not None
-            else None if request.carry_bundle is None else request.carry_bundle.correction_policy),
-        "performance_status": "UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL",
-    }
-    from ..core.financial_model_restatement import required_capabilities as model_restatement_capabilities
-    if model_restatement_capabilities(request):
-        metadata.update({
-            "correction_policy": "authorized_modeled_product_restatement_v3",
-            "product_claim_rights": "model_at_original_fixing_with_supplied_total_precedence_v3",
-            "product_payment_history": "immutable_observed_cash_v1",
-            "corrected_fill_funding_policy": "retain_prior_observed_rights_use_corrected_lots_for_later_entitlements_v1",
-        })
-    if type(envelope) is FinancialExecutionRequestV1:
-        metadata.update({
-            "financial_transport_schema": envelope.schema_version,
-            "financial_transport_request_schema": envelope.handshake.request_schema,
-            "financial_transport_capabilities": envelope.handshake.required_capabilities,
-            "financial_transport_fingerprint": envelope.handshake.fingerprint,
-        })
-    if request.carry_bundle is not None and any(row.kind in ("ta_bar_configure_v1", "ta_bar_configure_v2")
-            for row in request.carry_bundle.events):
-        version = 2 if any(row.kind == "ta_bar_configure_v2" for row in request.carry_bundle.events) else 1
-        metadata.update(bar_controller_schema=version,
-            bar_controller_authority="NATIVE_CONTROLLER_EXISTING_FINANCIAL_OWNER",
-            bar_controller_product="MODELED_USD_PER_ETHUSDT_INDEX_POINT_NOT_OBSERVED_ETH_USD",
-            bar_controller_timing="MODELED_RANGE_END_PLUS_1MS_OPEN_PLUS_2MS_NO_BACKDATE",
-            bar_controller_default_promotion=False)
+    from ..core.financial_reporting_context import prepare_financial_reporting_context
+    metadata = prepare_financial_reporting_context(envelope)
     metadata.update(extra_metadata or {})
+    bound = None
     if execution_binding is not None:
         from ..core.financial_execution_binding import complete_financial_binding
         bound = complete_financial_binding(envelope, native, execution_binding)
-        metadata.update(financial_execution_binding_v1=bound,
-            financial_execution_binding_status="BOUND_ACTUAL_EXECUTION_NOT_OUTCOME_POPULATION")
+    else:
+        from ..core.financial_audit import FinancialAuditedReplayRequestV2
+        if type(request) is FinancialAuditedReplayRequestV2:
+            metadata["financial_execution_binding_status"] = "UNAVAILABLE_FREE_ADAPTATION_NOT_EXECUTION_BOUND"
+    return _adapt_native_financial_context(native, metadata, bound=bound,
+        observation_requested=request.observation_plan is not None, _validated_v1_header=True)
+
+
+def _adapt_native_financial_context(native, metadata, *, bound=None, observation_requested=False, _validated_v1_header=False):
+    """Common cold result adapter; V2 context was retained before admission."""
+    from ..core.financial_execution_binding import FinancialExecutedBindingV1, is_executed_financial_binding
+    metadata = dict(metadata)
+    if bound is not None:
+        if not is_executed_financial_binding(bound):
+            raise TypeError("exact executed financial binding required")
+        # V1 completion immediately above has already detached its one header.
+        # Preserve that established getter/observer contract. Other ingress
+        # validates the actual owner here, including every V2 stream result.
+        if type(bound) is FinancialExecutedBindingV1 and _validated_v1_header:
+            bound.validate()
+        else:
+            bound.validate_native(native)
+        if type(bound) is not FinancialExecutedBindingV1:
+            expected, _ = bound.request.latest().context()
+            if any(metadata.get(key) != value for key, value in expected.items()):
+                raise ValueError("stream report context differs from its before-admission witness")
+        key = "financial_execution_binding_v1" if type(bound) is FinancialExecutedBindingV1 else "financial_execution_binding_v2"
+        metadata[key] = bound
+        metadata["financial_execution_binding_status"] = "BOUND_ACTUAL_EXECUTION_NOT_OUTCOME_POPULATION"
         from ..core.financial_actual_clock import collect_actual_clock, FinancialClockBindingV2
+        from ..core.financial_actual_clock import METADATA_KEY as CLOCK_METADATA_KEY
         from ..core.outcome_source import OutcomeInvalid, OutcomeUnavailable
         try:
             clock = collect_actual_clock(native, bound)
@@ -312,12 +297,8 @@ def adapt_native_financial_result(request, native, *, extra_metadata=None, execu
                 "status": "INVALID" if isinstance(error, OutcomeInvalid) else "UNAVAILABLE",
                 "reason": str(error),
             }
-    else:
-        from ..core.financial_audit import FinancialAuditedReplayRequestV2
-        if type(request) is FinancialAuditedReplayRequestV2:
-            metadata["financial_execution_binding_status"] = "UNAVAILABLE_FREE_ADAPTATION_NOT_EXECUTION_BOUND"
     history = None
-    if request.observation_plan is not None:
+    if observation_requested:
         from .financial_observations import FinancialObservationHistory
         raw = native.observation_history
         if raw is None:

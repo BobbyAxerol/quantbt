@@ -9,6 +9,19 @@ const HEADER: usize = 48;
 // Owner metadata has its own budget; it cannot consume the caller's 1MiB.
 const MAX_OWNER_METADATA: usize = 4 * 1024 * 1024;
 
+/// The driver's explicit typed codec shares the checkpoint byte bounds while
+/// keeping opaque caller payloads outside its metadata budget.
+pub fn encode_financial_owner_metadata_v2<T: Serialize>(value: &T) -> FinancialResult<Vec<u8>> {
+    let bytes = codec::encode(value).map_err(|_| invalid())?;
+    if bytes.len() > MAX_OWNER_METADATA { return Err(invalid()); }
+    Ok(bytes)
+}
+pub fn decode_financial_owner_metadata_v2<T: serde::de::DeserializeOwned>(bytes: &[u8]) -> FinancialResult<T> {
+    if bytes.len() > MAX_OWNER_METADATA { return Err(invalid()); }
+    codec::decode(bytes).map_err(|_| invalid())
+}
+pub fn financial_checkpoint_sha256_v2(bytes: &[u8]) -> [u8; 32] { codec::digest(bytes) }
+
 fn invalid() -> FinancialErrorV1 {
     FinancialErrorV1::InvalidInput("financial stream checkpoint identity, state or integrity")
 }

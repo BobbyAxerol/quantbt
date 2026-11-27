@@ -1,6 +1,7 @@
 # ADR-Q121-028: Root-bound native financial input continuation
 
-**Status:** Engine foundation; public driver/artifact qualification pending.
+**Status:** Engine foundation. Opt-in public integration is specified by
+[ADR29](ADR-Q121-029-financial-stream-driver.md); general completion stays OPEN.
 
 The financial owner previously needed the full immutable request at construction
 and restore. Newly learned events must append to the existing account and causal

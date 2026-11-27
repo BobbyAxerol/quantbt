@@ -1,5 +1,10 @@
 # Financial stream continuation: engine foundation
 
+Historical28checkpoint. The [29driver report](FINANCIAL_STREAM_DRIVER_REPORT.md)
+supersedes the API/artifact availability below with an opt-in native15driver,
+actual admission/result chains and source/wheel/sdist controls. The full goal
+remains OPEN; old missing boundaries and original evidence remain unchanged.
+
 This is an engine-source checkpoint for the full
 [remaining objective](GENERAL_COMPLETION_REQUIREMENTS.md), under the
 [28admission](FINANCIAL_STREAM_CONTINUATION_ADMISSION.md). Public integration,

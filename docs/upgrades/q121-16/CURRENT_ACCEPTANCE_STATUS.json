@@ -8865,7 +8865,7 @@
     "whole_native_general_margin_complete": false,
     "whole_requested_program_complete": false
   },
-  "current_scope_head": "package_action_authority",
+  "current_scope_head": "financial_stream_driver",
   "declared_limitations": [
     {
       "bounded_modeled_profiles_retained": true,
@@ -10342,6 +10342,130 @@
     "unchanged_python_members": 702,
     "whole_requested_program_complete": false
   },
+  "financial_stream_driver": {
+    "ci_release_push_calls": 0,
+    "cold": {
+      "checkpoint_reader": {
+        "elf": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/financial-stream-driver-29/retained-reader/stream29-cold-reader",
+        "elf_sha256": "62abaab51dea10c8d8604d011d7740fb20911dbc09a28f0a422a094bed95ac72",
+        "financial_execution": 0,
+        "live_account_constructors": 0,
+        "production_native15_unchanged": true,
+        "source_pins": {
+          "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/financial-stream-driver-29/reader/Cargo.lock": "3058ebd2393fd3d914bbf1e593d34299470dfa5ae940e4f778dfe7f682f8cf92",
+          "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/financial-stream-driver-29/reader/Cargo.toml": "7ae5bd9bb73eb33722029d31c16d9d922cab363fbca623b03ec850cd12c5fcf4",
+          "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/financial-stream-driver-29/reader/main.rs": "f1ddd4a9af70e68e5c71a4a46b1e7dc76d15cf0a89b386f9a7f6c8488643aeee"
+        },
+        "status": "PASS_PRIVATE_COLD_READER_BUILD"
+      },
+      "financial_dispatches": 0,
+      "historical_original_assertions_unchanged": true,
+      "historical_readers": [
+        "cold_net",
+        "cold26_guard",
+        "cold_inherited_guard"
+      ],
+      "inherited_original_boundary_gaps_preserved": true,
+      "live_account_constructors": 0,
+      "new_returned_books_per_reader": 9,
+      "original_checkpoints": 36,
+      "original_paths": 204
+    },
+    "core_artifacts": {
+      "sdist": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/financial-stream-driver-29/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "517741c3cdf6a04d9c5df60666dccaf6d7f2574e018aefd53e839688c24aac3b"
+      },
+      "sdist-wheel": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/financial-stream-driver-29/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "9f519187ee81b34c955c5debf92849ea8f8fe2ee0ec38e4245d5b811ec65cd9d"
+      },
+      "wheel": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/financial-stream-driver-29/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "9f519187ee81b34c955c5debf92849ea8f8fe2ee0ec38e4245d5b811ec65cd9d"
+      }
+    },
+    "core_producers": 1,
+    "documentation_successor": {
+      "financial_execution": 0,
+      "prior_financial_terminal": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/financial-stream-driver-29/closure/final-validation.json",
+      "prior_financial_terminal_sha256": "f889f95c22153c6ecb546905139285b3dd15e22bcd0613a896b32a737b213d93",
+      "reason": "PRESERVE_EXISTING_REGISTER_PATH_SHA_OBJECT_ADD_GENERAL_REGISTER_SEPARATELY",
+      "source_and_artifact_changes": 0
+    },
+    "financial_work": {
+      "funding_closed_net": -59,
+      "funding_fee": 2,
+      "funding_paid": 72,
+      "funding_terminal_cash": 941,
+      "logical_lifetimes": 6,
+      "matcher_cumulative_fills": 1,
+      "matcher_prefix_available": 978,
+      "matcher_prefix_reserved": 11,
+      "matcher_suffix_fills": 0,
+      "matcher_terminal_base": 51,
+      "matcher_terminal_cash": 989,
+      "matcher_terminal_reserved": 0,
+      "native_instances": 12,
+      "native_matcher_fill_executions": 3,
+      "original_fill_executions": 9,
+      "recorded_financial_fill_executions": 6,
+      "restored_owners": 6,
+      "successful_account_replays": 0
+    },
+    "native_artifact": {
+      "ci_release_calls": 0,
+      "elf_sha256": "2a8d8d3a93d6b77e08e052030161c7087a163ed9d74e440e4ee3b2772a8256b3",
+      "local_platform_only": true,
+      "profile": "dev",
+      "wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/financial-stream-driver-29/native15/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+      "wheel_sha256": "8486cbd7d4082fab499a8613af16eb90208e56a65374e42105e20b23d50ec5c5"
+    },
+    "native_dev_producers": 1,
+    "native_source_inputs": 523,
+    "native_unit_receipts": "OLDER_NATIVE14_RECEIPTS_REMAIN_SCOPED_NOT_A_NEW_NATIVE15_UNIT_POPULATION",
+    "private_cold_reader_producers": 1,
+    "remaining": [
+      "R1 broader financial input compositions",
+      "R1B OHLC/controller input continuation",
+      "R2 general durable chains and retention",
+      "R2B general imported/shared-owner lineage",
+      "R3 future strategy/package membership and actions",
+      "R4 actual isolated and cross native margin",
+      "R5 general partial and async execution",
+      "R6 actual multi-currency execution",
+      "R7 independent hedge ownership",
+      "R8 all endpoint compositions",
+      "R10 full-program final acceptance"
+    ],
+    "report": "docs/upgrades/q121-16/FINANCIAL_STREAM_DRIVER_REPORT.md",
+    "required_terminal_receipt": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/financial-stream-driver-29/closure-document/final-validation.json",
+    "result": "docs/upgrades/q121-16/financial_stream_driver_result.json",
+    "result_sha256": "766b19e2f94fd127d0ad8664ad8b6c20bd26a4e73a60721923862a435db9ffb8",
+    "retained_ceiling": 536870912,
+    "retained_failed_gates": [
+      "native-driver-check-01",
+      "publication-01",
+      "source-cold-01",
+      "source-cold-02",
+      "source-cold-03",
+      "source-native-probe-01",
+      "source-pure-01"
+    ],
+    "schema": "quantbt.q121.financial_stream_driver.v1",
+    "scope_invariants": [
+      "frozen legacy reproduction",
+      "ordinary close-target portfolio",
+      "opt-in Nautilus owned stop",
+      "declared OHLC/OLHC paths"
+    ],
+    "scratch_ceiling": 2147483648,
+    "sdist_wheel_only_rebuilds": 1,
+    "source_members": 743,
+    "status": "OPT_IN_DRIVER_AND_NAMED_COMPOSITIONS_QUALIFIED",
+    "strict_pure_nodes_per_source_and_installed_target": 2935,
+    "whole_requested_program_complete": false
+  },
   "foreign_action_authority": {
     "base_commit": "d898e50312d38bcaaea2c2849250c23799196ea6",
     "ci_release_push_calls": 0,
@@ -10532,6 +10656,10 @@
     "whole_general_outcome_complete": false,
     "whole_native_general_margin_complete": false,
     "whole_requested_program_complete": false
+  },
+  "general_completion_requirement_register": {
+    "path": "docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md",
+    "sha256": "660fcdb5cdabcb719513f4bf04d07cbda6d238b715c4f7ace5b243d99c6e3bc7"
   },
   "general_installed_qualification": {
     "ci_release": false,

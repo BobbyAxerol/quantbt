@@ -1,0 +1,185 @@
+//! Stream lifecycle around the same CarrySession and received-only callbacks.
+use super::*;
+use crate::financial_stream::*;
+use pyo3::types::{PyBytes,PyDict,PyTuple};
+use quantbt_engine::{CallerStateV1,account::carry::{CarryBundleV1,FinancialInputClockV2,
+    encode_financial_owner_metadata_v2 as encode,decode_financial_owner_metadata_v2 as decode,
+    financial_checkpoint_sha256_v2 as digest}};
+
+fn error(value:impl std::fmt::Display)->PyErr {PyValueError::new_err(format!("financial stream: {value}"))}
+pub(super) fn configuration_hash<T:serde::Serialize>(value:&T)->PyResult<[u8;32]> {
+    encode(value).map(|bytes|digest(&bytes)).map_err(error)
+}
+pub(super) fn observation_hash(plan:&Option<FinancialObservationPlan>)->PyResult<[u8;32]> {
+    let values=plan.as_ref().map(|plan|match plan {
+        FinancialObservationPlan::V1(value)=>(1u32,value,1_000_000usize),
+        FinancialObservationPlan::V2(value)=>(2u32,&value.plan,value.maximum_cells),
+    });
+    configuration_hash(&values)
+}
+pub(super) fn check_source(carry:Option<&CarryBundleV1>,source:&str)->PyResult<()> {
+    if !matches!(source,"native"|"recorded_reports") {return Err(error("unknown declared order execution source"));}
+    if carry.is_some_and(|bundle|bundle.events.iter().any(|row|match &row.action {
+        CarryActionV1::Order(OrderActionV1::ObservedReport{..})=>source=="native",
+        CarryActionV1::Order(OrderActionV1::Opportunity(_)|OrderActionV1::Liquidity(_))=>source=="recorded_reports",
+        _=>false,
+    })) {return Err(error("recorded execution and native liquidity cannot mix"));}
+    Ok(())
+}
+pub(super) fn policy_identity(
+    risk:&Option<RiskRequestV1>,audit:&Option<crate::financial_audit_request::FinancialAuditPlanV1>,
+    observations:Option<[u8;32]>,orders:bool,algorithms:bool,source:&str,
+)->PyResult<[u8;32]> {
+    let mut risk=risk.clone();if let Some(risk)=&mut risk {risk.frame.as_of=0;}
+    let audit=audit.map(|p|(p.opening_at,p.profile_revision,p.budget.maximum_operations(),
+        p.budget.maximum_cash_postings(),p.budget.maximum_position_postings(),p.budget.maximum_state_cells(),
+        p.maximum_auxiliary_rows,p.page_rows,p.maximum_page_cells));
+    configuration_hash(&(risk,audit,observations,orders,algorithms,source))
+}
+fn before_data(
+    request:&Bound<'_,PyAny>,before:&Bound<'_,PyAny>,clocks:&Bound<'_,PyAny>,
+    expected:Option<u64>,parent:Option<&AdmissionV2>,source:Option<&str>,
+)->PyResult<(String,String,Vec<FinancialInputClockV2>)> {
+    let py=request.py();
+    let prepared=py.import("quantbt.core.financial_stream_binding")?.getattr("_native_before_data")?
+        .call1((before,request,clocks,expected,parent.map(|p|hex(&p.before_sha256)),
+            parent.map(|p|hex(&p.input_identity)),source))?;
+    let (text,mode,rows):(String,String,Vec<(u64,u64,u64)>)=prepared.extract()?;
+    if text.len()>MAX_BEFORE_BYTES || !text.is_ascii() {return Err(error("before-admission witness byte bound"));}
+    Ok((text,mode,rows.into_iter().map(|(operation_id,source_id,source_sequence)|
+        FinancialInputClockV2{operation_id,source_id,source_sequence}).collect()))
+}
+#[derive(serde::Serialize,serde::Deserialize)]
+struct SavedDriverV2 {
+    metadata:StreamMetadataV2,
+    done:bool,
+    callback_submissions:Option<u64>,
+}
+impl FinancialFeedbackOwner {
+    pub(crate) fn new_stream_v2(request:&Bound<'_,PyAny>,before:&Bound<'_,PyAny>)->PyResult<Self> {
+        let clocks=PyTuple::empty(request.py());
+        let (text,source,_)=before_data(request,before,clocks.as_any(),None,None,None)?;
+        let mut owner=Self::new_owner(request,Some(&source))?;
+        let input=owner.session.begin_financial_input_stream_v2().map_err(error)?;
+        let row=AdmissionV2 {before_sha256:digest(text.as_bytes()),before_json:text,generation:0,
+            input_identity:input.current_input_identity(),horizon:input.horizon(),sealed_through:None,
+            financial_events:None,carry_events:None,duplicate_inputs:None};
+        let metadata=StreamMetadataV2 {root_identity:input.root_identity(),
+            root_driver_policy:owner.root_driver_policy.unwrap(),execution_source:source,admissions:vec![row],finalized:false};
+        encode(&SavedDriverV2{metadata:metadata.clone(),done:false,callback_submissions:Some(0)}).map_err(error)?;
+        owner.stream=Some(FinancialStreamDriverV2{input,metadata});Ok(owner)
+    }
+
+    pub(crate) fn append_stream_v2<'py>(
+        &mut self,py:Python<'py>,request:&Bound<'_,PyAny>,before:&Bound<'_,PyAny>,
+        clocks:&Bound<'_,PyAny>,expected:u64,
+    )->PyResult<Bound<'py,PyDict>> {
+        if self.failed {return Err(error("failed stream cannot append"));}
+        let stream=self.stream.as_ref().ok_or_else(||error("owner is not a V2 stream"))?;
+        stream.metadata.validate(&stream.input)?;
+        let current=stream.input.generation();
+        let retry=expected.checked_add(1)==Some(current);
+        if expected!=current && !retry {return Err(error("stale stream generation"));}
+        if !retry && (stream.metadata.finalized || stream.metadata.admissions.len()>=MAX_ADMISSIONS) {
+            return Err(error("stream is finalized or admission history is full"));
+        }
+        let parent=stream.metadata.admissions.get(expected as usize).ok_or_else(||error("missing admission parent"))?;
+        let (text,source,clocks)=before_data(request,before,clocks,Some(expected),Some(parent),Some(&stream.metadata.execution_source))?;
+        if retry && stream.metadata.admissions.last().unwrap().before_json!=text {return Err(error("conflicting admission retry witness"));}
+        let crate::financial_replay::LoweredFinancialRequestV1 {financial,carry,risk,has_orders,observations,audit}=crate::financial_replay::lower_request(request)?;
+        check_source(carry.as_ref(),&source)?;
+        let algorithms=source=="recorded_reports" && carry.as_ref().is_some_and(|b|b.events.iter().any(|row|
+            matches!(&row.action,CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(_)))));
+        if policy_identity(&risk,&audit,Some(observation_hash(&observations)?),has_orders,algorithms,&source)?!=stream.metadata.root_driver_policy {
+            return Err(error("changed immutable observation/risk/audit/execution policy"));
+        }
+        let horizon=financial.valuation.as_of;
+        let mut staged=stream.metadata.clone();
+        if !retry {
+            let generation=expected.checked_add(1).ok_or_else(||error("generation overflow"))?;
+            staged.admissions.push(AdmissionV2{before_sha256:digest(text.as_bytes()),before_json:text,
+                generation,input_identity:[0;32],horizon,sealed_through:Some(i64::MAX),
+                financial_events:Some(usize::MAX),carry_events:Some(usize::MAX),duplicate_inputs:Some(usize::MAX)});
+            // Worst-size receipt and full driver state must fit before native
+            // admission. No financial work or target mutation has occurred.
+            encode(&SavedDriverV2{metadata:staged.clone(),done:false,callback_submissions:self.callback_submissions}).map_err(error)?;
+        }
+        let carry=carry.ok_or_else(||error("stream requires an explicit causal clock budget"))?;
+        let stream=self.stream.as_mut().unwrap();
+        let receipt=self.session.append_financial_inputs_v2(&mut stream.input,financial,carry,&clocks,expected).map_err(error)?;
+        if !retry {
+            staged.admissions.last_mut().unwrap().complete(&receipt);
+            stream.metadata=staged;self.horizon=horizon;self.final_risk=risk;self.audit=audit;
+            self.done=false;self.audit_observation.take();
+        }
+        self.stream.as_ref().unwrap().metadata.admissions.last().unwrap().dictionary(py)
+    }
+
+    pub(crate) fn stream_metadata_v2<'py>(&self,py:Python<'py>)->PyResult<Bound<'py,PyDict>> {
+        let stream=self.stream.as_ref().ok_or_else(||error("owner is not a V2 stream"))?;
+        stream.metadata.validate(&stream.input)?;stream.metadata.dictionary(py)
+    }
+    pub(crate) fn stream_state_v2<'py>(&self,py:Python<'py>)->PyResult<Bound<'py,PyDict>> {
+        let stream=self.stream.as_ref().ok_or_else(||error("owner is not a V2 stream"))?;
+        let out=PyDict::new(py);out.set_item("schema","quantbt.financial_input_stream_state.v2")?;
+        out.set_item("root_identity",hex(&stream.input.root_identity()))?;
+        out.set_item("generation",stream.input.generation())?;out.set_item("horizon",stream.input.horizon())?;
+        out.set_item("input_identity",hex(&stream.input.current_input_identity()))?;
+        out.set_item("execution_source",&stream.metadata.execution_source)?;out.set_item("finalized",stream.metadata.finalized)?;Ok(out)
+    }
+    pub(crate) fn stream_admission_v2<'py>(&self,py:Python<'py>,generation:u64)->PyResult<Bound<'py,PyDict>> {
+        let stream=self.stream.as_ref().ok_or_else(||error("owner is not a V2 stream"))?;
+        let index=usize::try_from(generation).map_err(|_|error("invalid admission generation"))?;
+        stream.metadata.admissions.get(index).ok_or_else(||error("unknown admission generation"))?.dictionary(py)
+    }
+    pub(super) fn stream_observation_v2(&self)->Option<FinancialStreamObservationV2> {
+        self.stream.as_ref().map(|stream|{
+            let work=self.session.actual_work_snapshot();
+            FinancialStreamObservationV2{metadata:stream.metadata.clone(),account_owner:work.account_owner,
+                account_generation:work.account_generation,frontier:self.done.then_some(self.horizon),
+                chunk_complete:self.done && !self.failed}
+        })
+    }
+    pub(crate) fn finalize_stream_v2(&mut self,py:Python<'_>)->PyResult<()> {
+        if !self.done || self.failed {return Err(error("finalization requires a healthy completed chunk"));}
+        let stream=self.stream.as_ref().ok_or_else(||error("owner is not a V2 stream"))?;
+        if stream.metadata.finalized {return Ok(());}
+        if let Err(failure)=self.session.finish_observations(self.horizon) {
+            self.failed=true;return Err(self.error_with_partial(py,failure));
+        }
+        self.stream.as_mut().unwrap().metadata.finalized=true;self.audit_observation.take();Ok(())
+    }
+    pub(crate) fn durable_stream_v2<'py>(&self,py:Python<'py>,caller:CallerStateV1)->PyResult<Bound<'py,PyBytes>> {
+        if self.failed {return Err(error("failed stream cannot resume"));}
+        let stream=self.stream.as_ref().ok_or_else(||error("owner is not a V2 stream"))?;
+        stream.metadata.validate(&stream.input)?;
+        let metadata=encode(&SavedDriverV2{metadata:stream.metadata.clone(),done:self.done,callback_submissions:self.callback_submissions}).map_err(error)?;
+        let bytes=self.session.durable_financial_stream_checkpoint_v2(&stream.input,DRIVER_SCHEMA,&metadata,caller).map_err(error)?;
+        Ok(PyBytes::new(py,&bytes))
+    }
+    pub(crate) fn restore_stream_v2<'py>(&mut self,py:Python<'py>,bytes:&[u8],expected_sha:&[u8],schema:&str)->PyResult<Bound<'py,PyBytes>> {
+        if self.done || self.failed || self.callback_submissions!=Some(0) || self.audit_observation.get().is_some() {
+            return Err(error("restore target driver is not pristine"));
+        }
+        let root=self.stream.as_ref().ok_or_else(||error("restore target is not a V2 stream"))?;
+        let sha:[u8;32]=expected_sha.try_into().map_err(|_|error("expected full packet SHA256 bytes required"))?;
+        let checkpoint=self.session.decode_financial_stream_checkpoint_v2(&root.input,bytes,sha,DRIVER_SCHEMA,schema).map_err(error)?;
+        let state:SavedDriverV2=decode(checkpoint.owner_metadata()).map_err(error)?;
+        state.metadata.validate(checkpoint.stream())?;
+        if state.metadata.root_driver_policy!=root.metadata.root_driver_policy
+            || state.metadata.execution_source!=root.metadata.execution_source
+            || state.metadata.admissions[0].before_sha256!=root.metadata.admissions[0].before_sha256
+            || state.done && checkpoint.frontier()!=Some(checkpoint.stream().horizon())
+            || state.metadata.finalized && !state.done {
+            return Err(error("restored driver/root provenance or completion mismatch"));
+        }
+        let horizon=checkpoint.stream().horizon();
+        let mut risk=self.final_risk.clone();if let Some(risk)=&mut risk {risk.frame.as_of=horizon;}
+        let mut audit=self.audit;if let Some(audit)=&mut audit {audit.as_of=horizon;}
+        let (caller,input)=self.session.restore_financial_stream_checkpoint_v2(&root.input,checkpoint,DRIVER_SCHEMA,schema).map_err(error)?;
+        self.stream=Some(FinancialStreamDriverV2{input,metadata:state.metadata});self.done=state.done;
+        self.horizon=horizon;self.final_risk=risk;self.audit=audit;self.callback_submissions=state.callback_submissions;
+        self.callback_work_baseline=state.callback_submissions;
+        Ok(PyBytes::new(py,caller.bytes()))
+    }
+}

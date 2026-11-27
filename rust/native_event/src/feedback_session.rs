@@ -209,6 +209,39 @@ impl NativeFeedbackSessionCore {
 #[pymethods]
 impl NativeFeedbackSessionCore {
     #[classmethod]
+    fn from_financial_stream_v2(_cls:&Bound<'_,PyType>,request:&Bound<'_,PyAny>,before:&Bound<'_,PyAny>)->PyResult<Self> {
+        Ok(Self{session:Some(FeedbackOwner::Financial(FinancialFeedbackOwner::new_stream_v2(request,before)?)),buffers:StepBuffers::default()})
+    }
+
+    fn append_financial_inputs_v2<'py>(&mut self,py:Python<'py>,request:&Bound<'_,PyAny>,before:&Bound<'_,PyAny>,
+        financial_clocks:&Bound<'_,PyAny>,expected_generation:&Bound<'_,PyAny>)->PyResult<Bound<'py,PyDict>> {
+        if !expected_generation.is_exact_instance_of::<pyo3::types::PyInt>() {
+            return Err(PyValueError::new_err("stream generation requires exact uint64"));
+        }
+        self.financial_mut()?.append_stream_v2(py,request,before,financial_clocks,expected_generation.extract()?)
+    }
+    fn financial_stream_metadata_v2<'py>(&mut self,py:Python<'py>)->PyResult<Bound<'py,PyDict>> {
+        self.financial_mut()?.stream_metadata_v2(py)
+    }
+    fn financial_stream_state_v2<'py>(&mut self,py:Python<'py>)->PyResult<Bound<'py,PyDict>> {
+        self.financial_mut()?.stream_state_v2(py)
+    }
+    fn financial_stream_admission_v2<'py>(&mut self,py:Python<'py>,generation:&Bound<'_,PyAny>)->PyResult<Bound<'py,PyDict>> {
+        if !generation.is_exact_instance_of::<pyo3::types::PyInt>() {return Err(PyValueError::new_err("exact uint64 admission generation required"));}
+        self.financial_mut()?.stream_admission_v2(py,generation.extract()?)
+    }
+    fn finalize_financial_stream_v2(&mut self,py:Python<'_>)->PyResult<()> {
+        self.financial_mut()?.finalize_stream_v2(py)
+    }
+    fn durable_financial_stream_checkpoint_v2<'py>(&mut self,py:Python<'py>,caller_schema:String,caller_state:&[u8])->PyResult<Bound<'py,PyBytes>> {
+        let caller=CallerStateV1::new(caller_schema,caller_state.to_vec()).map_err(PyValueError::new_err)?;
+        self.financial_mut()?.durable_stream_v2(py,caller)
+    }
+    fn restore_financial_stream_checkpoint_v2<'py>(&mut self,py:Python<'py>,checkpoint:&[u8],expected_sha256:&[u8],caller_schema:&str)->PyResult<Bound<'py,PyBytes>> {
+        self.financial_mut()?.restore_stream_v2(py,checkpoint,expected_sha256,caller_schema)
+    }
+
+    #[classmethod]
     fn from_financial_request(
         _cls: &Bound<'_, PyType>,
         request: &Bound<'_, PyAny>,

@@ -8,8 +8,11 @@ use pyo3::{
 use quantbt_engine::account::{carry::CarrySessionV1, native_currency::*, risk::*};
 use quantbt_engine::{account::carry::CarryActionV1, orders::execution_v1::{OrderActionV1, OrderCommandKindV1, OrderDemandV1}};
 mod checkpoint;
+mod stream;
 
 pub(super) struct FinancialFeedbackOwner {
+    stream: Option<crate::financial_stream::FinancialStreamDriverV2>,
+    root_driver_policy: Option<[u8;32]>,
     audit: Option<crate::financial_audit_request::FinancialAuditPlanV1>,
     audit_observation: std::sync::OnceLock<crate::financial_audit::FinancialAuditObservationV1>,
     callback_submissions: Option<u64>,
@@ -25,11 +28,15 @@ pub(super) struct FinancialFeedbackOwner {
 
 impl FinancialFeedbackOwner {
     pub fn new(request: &Bound<'_, PyAny>) -> PyResult<Self> {
+        Self::new_owner(request,None)
+    }
+
+    fn new_owner(request: &Bound<'_, PyAny>, stream_source:Option<&str>) -> PyResult<Self> {
         #[cfg(feature = "runtime-profiling")]
         quantbt_engine::runtime_profile::reset();
         let crate::financial_replay::LoweredFinancialRequestV1 { financial: native, carry, risk: final_risk,
             has_orders: orders, observations, audit } = crate::financial_replay::lower_request(request)?;
-        if !orders {
+        if !orders && stream_source.is_none() {
             return Err(PyValueError::new_err(
                 "financial feedback requires an order_bundle",
             ));
@@ -39,6 +46,17 @@ impl FinancialFeedbackOwner {
             matches!(&row.action, CarryActionV1::Order(OrderActionV1::ObservedReport { .. }))));
         let recorded_algorithms = recorded_reports && carry.as_ref().is_some_and(|bundle| bundle.events.iter().any(|row|
             matches!(&row.action, CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(_)))));
+        let (recorded_reports,recorded_algorithms)=if let Some(source)=stream_source {
+            stream::check_source(carry.as_ref(),source)?;
+            let recorded=source=="recorded_reports";
+            (recorded,recorded && carry.as_ref().is_some_and(|bundle|bundle.events.iter().any(|row|
+                matches!(&row.action,CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(_))))))
+        } else {(recorded_reports,recorded_algorithms)};
+        let observation_configuration=if stream_source.is_some() {
+            Some(stream::observation_hash(&observations)?)
+        } else {None};
+        let root_driver_policy=stream_source.map(|source|stream::policy_identity(
+            &final_risk,&audit,observation_configuration,orders,recorded_algorithms,source)).transpose()?;
         let mut session = CarrySessionV1::new(
             native,
             carry.ok_or_else(|| PyValueError::new_err("missing order causal bundle"))?,
@@ -47,10 +65,12 @@ impl FinancialFeedbackOwner {
         if let Some(plan) = observations {
             session.enable_budgeted_observations(plan).map_err(|e| PyValueError::new_err(e.to_string()))?;
         }
-        session
-            .enable_order_callbacks()
-            .map_err(|error| PyValueError::new_err(error.to_string()))?;
+        if orders {
+            session.enable_order_callbacks().map_err(|error| PyValueError::new_err(error.to_string()))?;
+        }
         Ok(Self {
+            stream:None,
+            root_driver_policy,
             audit,
             audit_observation: std::sync::OnceLock::new(),
             callback_submissions: Some(0),
@@ -71,7 +91,11 @@ impl FinancialFeedbackOwner {
                 "financial feedback is complete or failed; no replay/retry",
             ));
         }
-        match py.detach(|| self.session.advance_to_order_decision(self.horizon)) {
+        let advanced=py.detach(|| match &self.stream {
+            Some(stream)=>self.session.advance_financial_input_stream_v2(&stream.input,self.horizon),
+            None=>self.session.advance_to_order_decision(self.horizon),
+        });
+        match advanced {
             Ok(Some(view)) => Ok(Some(OrderDecisionCore::adapt(&view))),
             Ok(None) => {
                 self.done = true;
@@ -146,7 +170,7 @@ impl FinancialFeedbackOwner {
                 "actual financial result is unavailable to an active client callback",
             ));
         }
-        if self.done {
+        if self.done && self.stream.as_ref().is_none_or(|stream|stream.metadata.finalized) {
             self.session.finish_observations(self.horizon)
                 .map_err(|error| self.error_with_partial(py, error))?;
         }
@@ -199,6 +223,7 @@ impl FinancialFeedbackOwner {
         #[cfg(feature = "runtime-profiling")]
         quantbt_engine::runtime_profile::dump();
         output.actual_work = self.actual_work_snapshot();
+        output.stream_observation=self.stream_observation_v2();
         if let Some((plan, observed)) = self.audit_observation() {
             if let Err(reason) = output.attach_audit(plan, observed) {
                 // A failed callback's original error stays primary in the
@@ -225,6 +250,7 @@ impl FinancialFeedbackOwner {
         );
         partial.observations = self.session.observation_history().cloned();
         partial.actual_work = self.actual_work_snapshot();
+        partial.stream_observation=self.stream_observation_v2();
         // Error artifacts keep actual committed financial facts. Reporting
         // failures do not authorize a second strategy or execution run.
         if let Ok(ladder) = self.session.liquidity_ladder() {

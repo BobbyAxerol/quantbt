@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from fractions import Fraction
 import hashlib
 
-from .financial_execution_binding import FinancialExecutedBindingV1
+from .financial_execution_binding import FinancialExecutedBindingV1,is_executed_financial_binding,executed_financial_binding
 from .financial_outcome_pages import (
     FinancialAuditPagesV1,
     _decode,
@@ -76,7 +76,7 @@ class FinancialOutcomeSourceV1:
     def _fields(self):
         if (
             type(self) is not FinancialOutcomeSourceV1
-            or type(self.binding) is not FinancialExecutedBindingV1
+            or not is_executed_financial_binding(self.binding)
             or type(self.pages) is not FinancialAuditPagesV1
             or type(self.producer) is not str
             or self.producer != PRODUCER
@@ -222,12 +222,12 @@ def validate_financial_result(result, binding, *, funded=False):
     metadata = getattr(result, "metadata", None)
     if not isinstance(metadata, Mapping):
         raise OutcomeUnavailable("financial result metadata is not retained")
-    if type(binding) is not FinancialExecutedBindingV1:
+    if not is_executed_financial_binding(binding):
         raise OutcomeUnavailable(
             "financial outcomes require the actual before-execution request binding"
         )
-    current_binding = metadata.get("financial_execution_binding_v1")
-    if type(current_binding) is not FinancialExecutedBindingV1:
+    current_binding = executed_financial_binding(metadata)
+    if not is_executed_financial_binding(current_binding):
         raise OutcomeInvalid("financial result lacks its typed executed binding")
     current_binding.validate()
     if (
@@ -357,7 +357,7 @@ def build_financial_outcome_source(
     """Read bounded committed facts once; never execute or reconstruct an account."""
     metadata = getattr(result, "metadata", None)
     binding = (
-        metadata.get("financial_execution_binding_v1")
+        executed_financial_binding(metadata)
         if isinstance(metadata, Mapping)
         else None
     )
@@ -371,7 +371,7 @@ def build_financial_outcome_source(
         isinstance(metadata, Mapping)
         and type(metadata.get("carry_schema")) is int
         and metadata["carry_schema"] == 1
-        and type(binding) is FinancialExecutedBindingV1
+        and is_executed_financial_binding(binding)
     ):
         binding.validate()
         header = _decode(binding.audit_header_json)

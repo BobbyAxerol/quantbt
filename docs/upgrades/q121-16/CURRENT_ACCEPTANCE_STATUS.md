@@ -1,6 +1,18 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-**Native package action authority / current:** [report](PACKAGE_ACTION_AUTHORITY_REPORT.md)
+**Financial stream driver / current local pair:** [report](FINANCIAL_STREAM_DRIVER_REPORT.md)
+and [result](financial_stream_driver_result.json) qualify743core/9f519187 with
+native15/8486cbd7 after29terminal custody. Root-before-original and suffix-before-
+admission provenance, root-only QBTFC002restore and non-final chunk results are
+opt-in.2,935strict-pure/source/per installed target; six distinct logical
+lifetimes/12native instances/nine original fills,9returned books and36original
+checkpoints cold checked. Funding correction closes at941/net−59; partial/cancel
+closes cash989/base51/reserved0without an extra fill. Historical cold readers
+preserve all original FAILs and missing boundaries. General outcome/restore,
+bar/controller continuation and native margin/partial/async/FX/hedge remain OPEN.
+Whole completion false; noCI/release/default/main arb/orderbook/FFI phase.
+
+**Historical checkpoint — Native package action authority:** [report](PACKAGE_ACTION_AUTHORITY_REPORT.md)
 and [result](package_action_authority_result.json) qualify739core/cf876e46 with
 exact unchanged native14/daa0e0ca after27exit-custody. Opt-in action planV3
 binds actual client sequential trade packages to disjoint physical accounts

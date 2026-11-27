@@ -1,0 +1,106 @@
+//! Admission provenance, independent of financial mutation and outcome reduction.
+use pyo3::{prelude::*,types::{PyDict,PyList},exceptions::PyValueError};
+use quantbt_engine::account::carry::{FinancialInputStreamV2,FinancialInputReceiptV2};
+use serde::{Serialize,Deserialize};
+
+pub(crate) const DRIVER_SCHEMA: &str="quantbt.native_financial_stream_driver.v2";
+pub(crate) const MAX_ADMISSIONS: usize=4096;
+pub(crate) const MAX_BEFORE_BYTES: usize=262_144;
+pub(crate) fn hex(bytes:&[u8])->String {bytes.iter().map(|b|format!("{b:02x}")).collect()}
+
+#[derive(Clone,Debug,Serialize,Deserialize)]
+pub(crate) struct AdmissionV2 {
+    pub before_json:String,
+    pub before_sha256:[u8;32],
+    pub generation:u64,
+    pub input_identity:[u8;32],
+    pub horizon:i64,
+    pub sealed_through:Option<i64>,
+    pub financial_events:Option<usize>,
+    pub carry_events:Option<usize>,
+    pub duplicate_inputs:Option<usize>,
+}
+impl AdmissionV2 {
+    pub fn complete(&mut self,receipt:&FinancialInputReceiptV2) {
+        self.generation=receipt.generation;self.input_identity=receipt.input_identity;
+        self.horizon=receipt.horizon;self.sealed_through=receipt.sealed_through;
+        self.financial_events=Some(receipt.financial_events);self.carry_events=Some(receipt.carry_events);
+        self.duplicate_inputs=Some(receipt.duplicate_inputs);
+    }
+    pub(crate) fn dictionary<'py>(&self,py:Python<'py>)->PyResult<Bound<'py,PyDict>> {
+        let out=PyDict::new(py);
+        out.set_item("before_json",&self.before_json)?;out.set_item("before_sha256",hex(&self.before_sha256))?;
+        out.set_item("generation",self.generation)?;out.set_item("input_identity",hex(&self.input_identity))?;
+        out.set_item("horizon",self.horizon)?;out.set_item("sealed_through",self.sealed_through)?;
+        out.set_item("financial_events",self.financial_events)?;out.set_item("carry_events",self.carry_events)?;
+        out.set_item("duplicate_inputs",self.duplicate_inputs)?;Ok(out)
+    }
+}
+#[derive(Clone,Debug,Serialize,Deserialize)]
+pub(crate) struct StreamMetadataV2 {
+    pub root_identity:[u8;32],
+    pub root_driver_policy:[u8;32],
+    pub execution_source:String,
+    pub admissions:Vec<AdmissionV2>,
+    pub finalized:bool,
+}
+impl StreamMetadataV2 {
+    pub fn validate(&self,input:&FinancialInputStreamV2)->PyResult<()> {
+        if self.root_identity!=input.root_identity() || self.admissions.is_empty()
+            || self.admissions.len()>MAX_ADMISSIONS || input.generation().checked_add(1)!=Some(self.admissions.len() as u64)
+            || !matches!(self.execution_source.as_str(),"native"|"recorded_reports") {
+            return Err(PyValueError::new_err("financial stream driver lineage differs from native owner"));
+        }
+        for (generation,row) in self.admissions.iter().enumerate() {
+            if row.generation!=generation as u64 || row.before_json.len()>MAX_BEFORE_BYTES
+                || quantbt_engine::account::carry::financial_checkpoint_sha256_v2(row.before_json.as_bytes())!=row.before_sha256
+                || generation>0 && row.horizon<self.admissions[generation-1].horizon {
+                return Err(PyValueError::new_err("financial stream admission chain integrity"));
+            }
+        }
+        let last=self.admissions.last().unwrap();
+        let root=&self.admissions[0];
+        if root.input_identity!=input.root_input_identity() || root.horizon!=input.root_horizon()
+            || last.input_identity!=input.current_input_identity() || last.horizon!=input.horizon() {
+            return Err(PyValueError::new_err("financial stream admission/native input identity mismatch"));
+        }
+        Ok(())
+    }
+    pub fn dictionary<'py>(&self,py:Python<'py>)->PyResult<Bound<'py,PyDict>> {
+        let out=PyDict::new(py);out.set_item("schema","quantbt.financial_input_stream.v2")?;
+        out.set_item("root_identity",hex(&self.root_identity))?;out.set_item("execution_source",&self.execution_source)?;
+        out.set_item("finalized",self.finalized)?;
+        let rows=PyList::empty(py);for row in &self.admissions {rows.append(row.dictionary(py)?)?;}
+        out.set_item("admissions",rows)?;Ok(out)
+    }
+}
+pub(crate) struct FinancialStreamDriverV2 {
+    pub input:FinancialInputStreamV2,
+    pub metadata:StreamMetadataV2,
+}
+#[derive(Clone)]
+pub(crate) struct FinancialStreamObservationV2 {
+    pub metadata:StreamMetadataV2,
+    pub account_owner:u64,
+    pub account_generation:u64,
+    pub frontier:Option<i64>,
+    pub chunk_complete:bool,
+}
+impl FinancialStreamObservationV2 {
+    pub fn dictionary<'py>(&self,py:Python<'py>)->PyResult<Bound<'py,PyDict>> {
+        let out=self.metadata.dictionary(py)?;out.set_item("account_owner",self.account_owner)?;
+        out.set_item("account_generation",self.account_generation)?;out.set_item("frontier",self.frontier)?;
+        out.set_item("chunk_complete",self.chunk_complete)?;Ok(out)
+    }
+}
+#[pyfunction]
+pub(crate) fn financial_input_stream_descriptor_v2(py:Python<'_>)->PyResult<Bound<'_,PyDict>> {
+    let out=PyDict::new(py);
+    out.set_item("schema","quantbt.financial_input_stream_descriptor.v2")?;
+    out.set_item("checkpoint_magic","QBTFC002")?;
+    out.set_item("owner_metadata_max_bytes",4_194_304)?;out.set_item("caller_max_bytes",1_048_576)?;
+    out.set_item("before_witness_max_bytes",MAX_BEFORE_BYTES)?;out.set_item("maximum_admissions",MAX_ADMISSIONS)?;
+    out.set_item("root_binding","BEFORE_ORIGINAL_EXECUTION")?;out.set_item("append_binding","BEFORE_SUFFIX_ADMISSION")?;
+    out.set_item("chunk_finalizes_observations",false)?;out.set_item("default_promotion",false)?;
+    Ok(out)
+}

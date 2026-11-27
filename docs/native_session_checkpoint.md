@@ -1,5 +1,14 @@
 # Native session checkpoints
 
+Current opt-in stream driver: [report](upgrades/q121-16/FINANCIAL_STREAM_DRIVER_REPORT.md)
+and [ADR29](adr/ADR-Q121-029-financial-stream-driver.md). Exact native15paired
+with743core exposes QBTFC002root-only restore, native before-admission chains
+and separate caller1MiB/driver4MiB budgets. Two-process funding/correction and
+pending partial/cancel controls qualify the named compositions. A chunk result
+does not finalize observations; use explicit finalization. General durable
+controller/action/margin/FX/hedge compositions remain OPEN. QBTFC001and
+FullSessionQBTSC003remain separate. The following28block records prior scope.
+
 Engine-sourceV2 progress: [input stream report](upgrades/q121-16/FINANCIAL_STREAM_CONTINUATION_REPORT.md)
 adds a separateQBTFC002envelope bound to the original known root and full packet
 SHA, retaining newly appended inputs and pending actor knowledge under fresh

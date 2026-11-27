@@ -4,7 +4,7 @@ from collections.abc import Mapping
 from dataclasses import replace
 from types import MappingProxyType
 
-from ..core.financial_execution_binding import FinancialExecutedBindingV1
+from ..core.financial_execution_binding import is_executed_financial_binding,executed_financial_binding
 from ..core.financial_outcome_source import build_financial_outcome_source
 from ..core.outcome_source import OutcomeInvalid, OutcomeUnavailable
 from ..metrics.reporting.completed_outcomes import (
@@ -29,11 +29,11 @@ def financial_completed_outcome_metrics(result):
 def _financial_episode_metrics(result):
     metadata = getattr(result, "metadata", None)
     group = _empty_group()
-    if (
-        not isinstance(metadata, Mapping)
-        or type(metadata.get("financial_execution_binding_v1"))
-        is not FinancialExecutedBindingV1
-    ):
+    try:
+        eligible=isinstance(metadata,Mapping) and is_executed_financial_binding(executed_financial_binding(metadata))
+    except OutcomeInvalid as error:
+        group.update(status="invalid",reason=str(error));return group
+    if not eligible:
         group["reason"] = (
             "actual before-execution financial request binding unavailable"
         )

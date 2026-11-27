@@ -23,6 +23,7 @@ mod owned_execution;
 mod execution_runner_work;
 mod execution_work_capture;
 mod feedback_financial;
+mod financial_stream;
 mod feedback_session;
 mod financial_observations;
 mod financial_output;
@@ -10478,6 +10479,7 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(pending_claim_revision::financial_product_claim_revision_descriptor_v2,module)?)?;
     module.add_function(wrap_pyfunction!(modeled_restatement::financial_product_model_restatement_descriptor_v3,module)?)?;
     module.add_function(wrap_pyfunction!(financial_clock::financial_actual_clock_descriptor_v2,module)?)?;
+    module.add_function(wrap_pyfunction!(financial_stream::financial_input_stream_descriptor_v2,module)?)?;
     module.add_function(wrap_pyfunction!(order_financial_revision::order_financial_correction_authority_descriptor_v1,module)?)?;
     module.add_class::<financial_output::FinancialReplayOutputCore>()?;
     module.add_class::<financial_work::FinancialActualWorkCore>()?;

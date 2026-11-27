@@ -12,6 +12,7 @@ fn readonly<'py, T: Element>(py: Python<'py>, values: Vec<T>) -> Bound<'py, PyAr
 
 #[pyclass(frozen, module = "_quantbt_native")]
 pub struct FinancialReplayOutputCore {
+    pub(crate) stream_observation: Option<crate::financial_stream::FinancialStreamObservationV2>,
     pub(crate) audit_facts: Option<std::sync::Arc<crate::financial_audit::FinancialAuditOutputV1>>,
     pub(crate) actual_work: crate::financial_work::FinancialActualWorkCore,
     pub(crate) observations: Option<FinancialObservationHistoryV1>,
@@ -120,6 +121,7 @@ impl FinancialReplayOutputCore {
         status: &'static str,
     ) -> Self {
         let mut result = Self {
+            stream_observation: None,
             audit_facts: None,
             actual_work: crate::financial_work::FinancialActualWorkCore::new(
                 quantbt_engine::account::carry::FinancialWorkSnapshotV1::account_only(account)),
@@ -308,6 +310,9 @@ impl FinancialReplayOutputCore {
 
 #[pymethods]
 impl FinancialReplayOutputCore {
+    fn financial_stream_metadata_v2<'py>(&self,py:Python<'py>)->PyResult<Option<Bound<'py,pyo3::types::PyDict>>> {
+        self.stream_observation.as_ref().map(|value|value.dictionary(py)).transpose()
+    }
     fn financial_revised_audit_metadata_v1<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, pyo3::types::PyDict>>> {
         self.audit_facts.as_ref().and_then(|facts| facts.revised()).map(|facts| facts.metadata(py)).transpose()
     }
