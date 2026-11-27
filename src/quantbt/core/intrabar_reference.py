@@ -24,6 +24,7 @@ from .execution_contract import (
     TakeProfitGapPolicy,
 )
 from .constraints import quantize_signed_quantity
+from .quantity_request import requested_quantity_metadata
 from .intrabar_primitives import _optional_float_array, _optional_bool_array, _market_price, _quantize_price
 from .intrabar_session import (
     EntryPositionPolicy,
@@ -274,6 +275,8 @@ def run_intrabar_reference(
         raise ValueError("session_tape length must match market tape length")
     contract = contract or ExecutionContract.intrabar_bracket()
     ordered_risk = contract.engine_id == "intrabar_bracket_chronological_v1"
+    from .quantity_request import quantize_requested_quantity_v2
+    request_quantize=quantize_requested_quantity_v2 if ordered_risk else quantize_signed_quantity
     if contract.engine_id not in {"intrabar_bracket_v1", "intrabar_bracket_chronological_v1"}:
         raise ValueError("run_intrabar_reference requires intrabar_bracket_v1 contract")
     _validate_intrabar_contract_supported(contract)
@@ -524,7 +527,7 @@ def run_intrabar_reference(
                     tick_size=tick_size,
                 )
                 qty = abs(
-                    quantize_signed_quantity(
+                    request_quantize(
                         qty,
                         price,
                         contract_size=contract_size,
@@ -742,6 +745,7 @@ def run_intrabar_reference(
         liquidated=bool(liquidated),
         liquidation_bar=int(liquidation_bar),
         metadata={
+            **requested_quantity_metadata(contract),
             "committed_bar_facts_v1": dict(fills=tuple(outcome_fills),
                 funding_before_fill_count=tuple(map(int, funding_cursor)),
                 account_adjustments=tuple(map(float, account_adjustments))),

@@ -15,6 +15,7 @@ from ...core.results import BacktestResultV2
 from ...core.bar_outcome_journal import BarOutcomeJournalV1
 from ...core.bar_outcome_source import bind_bar_outcome_source
 from ...core.native_money import NativeCashChangeV1,NativeMoneyObserverV1
+from ...core.quantity_request import quantize_requested_quantity_v2,REQUESTED_QUANTITY_RULE_V2
 from ._dependency import require_nautilus
 from .instruments import make_binance_perpetual
 from .execution_facts import NautilusExecutionRecorder,attach_error_prefix,finish_native_engine
@@ -50,7 +51,7 @@ def prepare_commands(orders,index,symbols,instruments,profile):
             if identifier in seen:raise ValueError('native client IDs must be unique across accepted revisions')
             seen.add(identifier);instrument=instruments[c.symbol];step=number(instrument.size_increment)
             if not math.isfinite(c.qty) or c.qty<=0.:raise ValueError('finite positive native requested quantity required')
-            qty=math.floor(c.qty/step+1e-12)*step
+            qty=quantize_requested_quantity_v2(c.qty,1.,qty_step=step)
             if qty<number(instrument.min_quantity) or qty>number(instrument.max_quantity):
                 raise ValueError('native requested quantity outside instrument lot constraints')
             if c.tif is TimeInForce.GTD:
@@ -65,10 +66,10 @@ def prepare_commands(orders,index,symbols,instruments,profile):
         if c.action is OrderAction.AMEND and c.qty is not None:
             if c.symbol not in instruments:raise ValueError('native quantity amendment requires its symbol')
             instrument=instruments[c.symbol];step=number(instrument.size_increment)
-            qty=math.floor(c.qty/step+1e-12)*step
+            qty=quantize_requested_quantity_v2(c.qty,1.,qty_step=step)
             if qty<number(instrument.min_quantity) or qty>number(instrument.max_quantity):
                 raise ValueError('native amended quantity outside instrument lot constraints')
-            c=replace(c,qty=qty)
+            c=replace(c,qty=qty,metadata={**c.metadata,'native_requested_qty':c.qty})
             gross[c.symbol]+=3*qty
         by_bar[index.get_loc(ts)].append(c);quantized.append(c)
     if type(profile) is not NautilusCandleExecutionV2 and any(q>profile.quote_size for q in gross.values()):
@@ -259,7 +260,7 @@ def run_owned_candle(config,data,orders,symbols,params):
         positions=pd.DataFrame([r[4] for r in marks],index=index,columns=['Position_'+s for s in native_symbols])
         fills=facts.fills(index,native_symbols) if details else []
         fees=pd.Series([controller.fees_by_bar.get(b,0.) for b in range(len(index))],index=index,name='fees')
-        source=dict(profile=profile.to_metadata(),native_engine_version=nt.version,
+        source=dict(profile=profile.to_metadata(),native_engine_version=nt.version,requested_quantity_rule=REQUESTED_QUANTITY_RULE_V2,
             native_fees={ids[s]:dict(maker=float(instruments[s].maker_fee),taker=float(instruments[s].taker_fee)) for s in symbols},
             native_quantity_steps=tuple(number(instruments[s].size_increment) for s in symbols),
             native_money_precision=currency_precision,native_cash_witness='actual_wallet_delta_per_execution_v1',

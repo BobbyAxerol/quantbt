@@ -1,5 +1,14 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+Current25requested-lot migration: install the exact paired core/native artifacts
+from [report](REQUESTED_QUANTITY_BOUNDARY_REPORT.md). Reprepare all cached
+chronological requests; do not reuse old native intrabar cores. Requested
+quantities use a bounded-ULP floor; historical epsilon-based helpers/legacy
+results remain reproducible in their old contract. Typed target dummy quantities
+do not define the real target. New FullSession state isQBTSC002/schemaV2;
+old checkpoint bytes require the exact old artifact and cannot resume in13.
+General outcome/restore/native capabilities remain OPEN. NoCI/release.
+
 The [capacity request example](capacity_closeout_example.py) prepares an explicit
 V4static linear-perpetual request without executing finance. Existing users keep
 their selected profile. For continuing modeled liquidation select

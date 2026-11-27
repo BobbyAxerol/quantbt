@@ -120,6 +120,8 @@ def run_static(backend, *, chronology, compiled, commands, level, plan, selectio
 
 def project_result(result, *, session, commands, report_level):
     metadata = result.metadata
+    from ..core.quantity_request import REQUESTED_QUANTITY_RULE_V2
+    metadata['requested_quantity_rule_v2']=REQUESTED_QUANTITY_RULE_V2
     if getattr(session,'liquidation_execution',None) is not None:
         metadata['liquidation_execution_v1']=session.liquidation_execution.to_metadata()
         from ..core.capacity_closeout import is_capacity_closeout

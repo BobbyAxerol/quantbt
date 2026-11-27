@@ -247,7 +247,7 @@ mod full_session {
         assert_eq!(restored, encoded);
         assert_eq!(fork_caller, prefix);
         assert_eq!(fork_caller.encode(), encoded);
-        assert!(snapshot.durable_bytes().unwrap().starts_with(b"QBTSC001"));
+        assert!(snapshot.durable_bytes().unwrap().starts_with(b"QBTSC002"));
         let truncated = CallerStateV1::new(REPORT_SCHEMA.into(), encoded.bytes()[..19].to_vec()).unwrap();
         assert!(CallerReport::decode(&truncated).is_err());
         let mut trailing = encoded.bytes().to_vec();

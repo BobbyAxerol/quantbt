@@ -57354,6 +57354,28 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Requested quantity boundary current /2026-11-27UTC.**
+[Admission](../docs/upgrades/q121-16/REQUESTED_QUANTITY_BOUNDARY_ADMISSION.md) /
+[ADR](../docs/adr/ADR-Q121-025-requested-quantity-boundary.md) /
+[report](../docs/upgrades/q121-16/REQUESTED_QUANTITY_BOUNDARY_REPORT.md) /
+[result](../docs/upgrades/q121-16/requested_quantity_boundary_result.json):
+736core/9311c81d with native13/f101d2da. Actual under-lot target/intrabar entry-TP
+failures repaired; dummy1/lot10target20works; V5funding-only capacity closeout
+qualified.2527strict-pure/source/per installed target;990+166Rust/47product/
+6recorded/12safety.42public attempts/44financial passes,38accepted returns;
+2original numerical FAILs and2pre-owner fixture refusals preserved.48returned
+fills/52accepted pass fills;3original counterexample fills;5reference units/
+10fills separate. One completed observer repaired cold without replay. See
+[unit evidence correction](../docs/upgrades/q121-16/REFERENCE_UNIT_EVIDENCE_ERRATUM.md):
+older24labels included25reference unit computations/50fills with missing unit
+packets. Current1647original paths and all inherited missing/unknown/FAILs
+remain. New FullSessionQBTSC002/schemaV2refuses old ABI before mutation;
+no universal cross-build/general restore claim. Require25exit-custody two-read
+host cleanup/local commit. General outcome/restore/native async/FX/hedge and
+whole program remain OPEN. Keep legacy/ordinary portfolio/Nautilus boundaries;
+noCI/release/default/main arb/orderbook/FFI. Next work remains the user's general
+capability obligations, not unrelated main upgrade phases.
+
 **Continuing capacity closeout current /2026-11-27UTC.**
 [Admission](../docs/upgrades/q121-16/CAPACITY_CLOSEOUT_ADMISSION.md) /
 [report](../docs/upgrades/q121-16/CAPACITY_CLOSEOUT_REPORT.md) /

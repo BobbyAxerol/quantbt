@@ -21,6 +21,7 @@ import pandas as pd
 from ..core.event import ORDER_STATUS_CANCELED, ORDER_STATUS_PENDING, ORDER_STATUS_REJECTED
 from ..core.event_contracts import EventClockContract, get_event_clock_contract
 from ..core.constraints import quantize_signed_quantity
+from ..core.quantity_request import quantize_requested_quantity_v2,deferred_target_quantity
 from ..core.order_compiler import CompiledOrderCommandArrays, command_tape_fingerprint
 from ..core.orders import OrderAction, OrderActivationPolicy, OrderCommand
 from ..core.reactive import NativeActiveOrderSnapshot, NativeFillEvent, NativeOrderEvent, NativeStrategyContext
@@ -2648,6 +2649,10 @@ class RustReactiveSessionAdapter:
         if price <= 0.0:
             raise ValueError("price must be > 0")
         column = self.symbols.index(symbol)
+        if getattr(self,'chronology',None) is not None:
+            return abs(quantize_requested_quantity_v2(float(notional)/(float(price)*float(self.contract_sizes[column]))*side.sign,
+                float(price),float(self.contract_sizes[column]),float(self.constraints.qty_step[column]),
+                float(self.constraints.min_qty[column]),float(self.constraints.min_notional[column])))
         return abs(float(notional) / (float(price) * float(self.contract_sizes[column])))
 
     def _quantize_r2_commands(self, bar: int, commands: Sequence[OrderCommand]) -> tuple[OrderCommand, ...]:
@@ -2664,9 +2669,15 @@ class RustReactiveSessionAdapter:
             self.execution_counters["constraint_preflight_skipped"] += int(bool(commands))
             return tuple(commands)
         self.execution_counters["constraint_preflight_calls"] += int(bool(commands))
+        quantize=quantize_requested_quantity_v2 if self.chronology is not None else quantize_signed_quantity
         out: list[OrderCommand] = []
         for command in commands:
-            if command.portfolio_target is not None or command.metadata.get('portfolio_target_derived_placeholder'):
+            if (deferred_target_quantity(command) if self.chronology is not None else
+                    command.portfolio_target is not None or command.metadata.get('portfolio_target_derived_placeholder')):
+                if command.portfolio_target is not None and self.chronology is not None:
+                    from ..contracts.requested_quantity import require_support
+                    if not getattr(self,'_requested_quantity_supported',False):
+                        require_support(self._module,owner_started=True);self._requested_quantity_supported=True
                 out.append(command)
                 continue
             if command.action not in (OrderAction.PLACE, OrderAction.REPLACE) or command.qty is None:
@@ -2685,7 +2696,7 @@ class RustReactiveSessionAdapter:
                      float(self.market_arrays.closes[int(bar), column]))
             signed = command.signed_qty
             quantity = abs(
-                quantize_signed_quantity(
+                quantize(
                     signed,
                     price,
                     float(self.contract_sizes[column]),
@@ -2696,8 +2707,10 @@ class RustReactiveSessionAdapter:
             )
             if quantity <= 0.0:
                 continue
-            if abs(quantity - float(command.qty)) > 1e-12:
-                actual = replace(command, qty=quantity)
+            if (quantity!=float(command.qty) if self.chronology is not None else abs(quantity-float(command.qty))>1e-12):
+                actual = replace(command, qty=quantity,metadata=({**command.metadata,
+                    'requested_qty':float(command.qty),'quantity_quantized':True}
+                    if self.chronology is not None else command.metadata))
                 out.append(actual)
                 if self.chronology is not None and self.retain_terminal_orders:
                     self._chronology_source_commands.append((actual, command))

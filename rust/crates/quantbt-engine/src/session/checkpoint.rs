@@ -10,7 +10,7 @@ use crate::{ExecutionModelPlanV1, MetricContractV2};
 use std::sync::Arc;
 use crate::checkpoint_codec as codec;
 mod durable;
-pub use durable::DURABLE_SESSION_SCHEMA_V1;
+pub use durable::{DURABLE_SESSION_SCHEMA_V1, DURABLE_SESSION_SCHEMA_V2};
 
 #[cfg(test)]
 #[path = "checkpoint_tests.rs"]

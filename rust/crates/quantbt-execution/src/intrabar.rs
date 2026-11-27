@@ -973,7 +973,7 @@ impl IntrabarRequestV1 {
                     self.intent.stop_value[t - 1],
                     side,
                 );
-                qty = self.quantize_quantity(qty, price).abs();
+                qty = self.quantize_quantity(qty, price)?.abs();
                 let proposed_entry_fee = (self.entry_margin_policy
                     == IntrabarEntryMarginPolicyV1::PostEntryFeeV1)
                     .then(|| self.fee(qty, price));
@@ -1493,9 +1493,29 @@ impl IntrabarRequestV1 {
         }
     }
 
-    fn quantize_quantity(&self, qty: f64, price: f64) -> f64 {
+    /// Numeric rule provenance is available before any financial execution.
+    #[must_use]
+    pub fn requested_quantity_rule_v2(&self)->Option<&'static str> {
+        (self.multi_tp.is_some() || self.risk_order_policy==IntrabarRiskOrderPolicyV1::ChronologicalPathV1)
+            .then_some("bounded_ulp_lot_floor_v2")
+    }
+
+    fn quantize_quantity(&self, qty: f64, price: f64) -> Result<f64,String> {
+        if self.requested_quantity_rule_v2().is_some() {
+            if !qty.is_finite() || !price.is_finite() || price<=0.0 {
+                return Err("finite requested quantity and positive price required".to_owned());
+            }
+            let amount=quantbt_engine::session::owned_execution::capacity_quantity_floor_v2(qty.abs(),self.account.qty_step)?;
+            if amount==0.0 || amount<self.account.min_qty {return Ok(0.0);}
+            if self.account.min_notional>0.0 {
+                let notional=amount*price*self.account.contract_size;
+                if !notional.is_finite() {return Err("requested notional arithmetic overflow".to_owned());}
+                if notional<self.account.min_notional {return Ok(0.0);}
+            }
+            return Ok(amount.copysign(qty));
+        }
         if qty == 0.0 {
-            return 0.0;
+            return Ok(0.0);
         }
         let sign = if qty > 0.0 { 1.0 } else { -1.0 };
         let mut absolute = qty.abs();
@@ -1508,9 +1528,9 @@ impl IntrabarRequestV1 {
                 && absolute * price * self.account.contract_size + 1e-12
                     < self.account.min_notional)
         {
-            0.0
+            Ok(0.0)
         } else {
-            sign * absolute
+            Ok(sign * absolute)
         }
     }
 

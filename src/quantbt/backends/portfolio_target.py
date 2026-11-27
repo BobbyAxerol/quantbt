@@ -3,6 +3,7 @@ from dataclasses import replace
 import math
 from ..core.schema import OrderSide,OrderType
 from ..core.event import ORDER_STATUS_CANCELED
+from ..core.quantity_request import quantize_requested_quantity_v2
 
 def desired_units(owner,command,column=None):
     """Size once at the actual eligible point, shared with admission policy."""
@@ -12,9 +13,8 @@ def desired_units(owner,command,column=None):
     if command.portfolio_target.basis=='weight':desired*=owner.equity
     if command.portfolio_target.basis!='units':desired/=price*mult
     step=float(owner.constraints.qty_step[col])
-    if step:desired=math.copysign(math.floor(abs(desired)/step+1e-12)*step,desired)
     if not math.isfinite(desired):raise ValueError('target sizing overflow')
-    return desired
+    return quantize_requested_quantity_v2(desired,price,mult,step)
 
 
 def reduces_inventory(desired,current):

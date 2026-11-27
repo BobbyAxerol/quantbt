@@ -17,6 +17,9 @@ def _policy(owner, currency):
         use_funding=owner.use_funding, multipliers=owner.contract_sizes.tolist(),
         leverages=owner.leverages.tolist(), fees=owner.fee_rates.tolist(),
         quantity_constraints=owner.constraints.as_dict())
+    if owner.chronology is not None:
+        from ..core.quantity_request import REQUESTED_QUANTITY_RULE_V2
+        value['requested_quantity_rule_v2']=REQUESTED_QUANTITY_RULE_V2
     if getattr(owner,'liquidation_execution',None) is not None:
         value['liquidation_execution_v1']=owner.liquidation_execution.to_metadata()
     if getattr(owner,'_native_owned_configured',False):

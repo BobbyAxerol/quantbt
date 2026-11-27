@@ -1,5 +1,11 @@
 # Closed outcomes and recorded accounting
 
+Current quantity/accounting correction: [report](upgrades/q121-16/REQUESTED_QUANTITY_BOUNDARY_REPORT.md)
+retains the original under-lot entry/TP financial failures and qualifies their
+repair with literal fills, fees, funding, NAV and closed outcomes. Reference-unit
+work is separate from public accounts; [evidence erratum](upgrades/q121-16/REFERENCE_UNIT_EVIDENCE_ERRATUM.md)
+records missing historical unit blobs. General outcome authority remains OPEN.
+
 **Continuing capacity closeout / current:** [report](upgrades/q121-16/CAPACITY_CLOSEOUT_REPORT.md)
 and [result](upgrades/q121-16/capacity_closeout_result.json) qualify734core/e6e9d634 with
 native12/ce45c940. Shared lot-capacity floor repaired; explicit V2static

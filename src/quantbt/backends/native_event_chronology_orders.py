@@ -46,6 +46,10 @@ def decode_command_ingress_v1(payload,*,step,profile,command_count):
 
 def validate_native_scopes(commands, *, native=None, native_loader=None):
     """Reject filters absent from the native primitive ABI, never drop them."""
+    if any(getattr(command,'portfolio_target',None) is not None for command in commands):
+        if native is None and native_loader is not None:native=native_loader()
+        from ..contracts.requested_quantity import require_support
+        require_support(native)
     for command in commands:
         if command.action is OrderAction.CANCEL_ALL and (
             command.tag is not None or command.tag_prefix is not None

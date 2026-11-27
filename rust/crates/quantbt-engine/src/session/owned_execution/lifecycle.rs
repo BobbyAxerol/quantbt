@@ -9,7 +9,7 @@ impl FullSession {
         if target.basis==TargetBasisV1::Weight {value*=self.equity;}
         if target.basis!=TargetBasisV1::Units {value/=self.valuation_price(bar,symbol)*self.contract_sizes[symbol];}
         let step=self.owned_execution.as_ref().unwrap().quantity_steps()[symbol];
-        if step>0.0 {value=((value.abs()/step)+1e-12).floor().copysign(value)*step;}
+        if step>0.0 {value=capacity_quantity_floor_v2(value.abs(),step)?.copysign(value);}
         if !value.is_finite() {return Err("native target sizing arithmetic overflow".to_owned());}
         Ok(value)
     }

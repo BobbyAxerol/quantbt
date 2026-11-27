@@ -80,6 +80,7 @@ from ..core.event_contracts import (
     decide_bar_fill,
 )
 from ..core.constraints import QuantityConstraints, build_quantity_constraints, quantize_signed_quantity
+from ..core.quantity_request import quantize_requested_quantity_v2,REQUESTED_QUANTITY_RULE_V2,deferred_target_quantity
 from .native_event_parent_outcomes import ParentOutcomeFacts, ParentOutcomeStore
 from .native_event_chronological import (
     ChronologicalOHLCV1, check_risk, margin_allows_fill, point_fill,
@@ -1168,6 +1169,7 @@ class _NativeEventReactiveSession:
             symbols=self.symbols,
             constraints=self.constraints,
             contract_sizes=self.contract_sizes,
+            chronology=self.chronology,
         )
         self.empty_fills: tuple[NativeFillEvent, ...] = ()
         self.empty_events: tuple[NativeOrderEvent, ...] = ()
@@ -5728,15 +5730,18 @@ class NativeEventBackend:
         constraints,
         defer_notional: bool = False,
     ) -> tuple[tuple[OrderCommand, ...], Dict]:
+        rule={"requested_quantity_rule":REQUESTED_QUANTITY_RULE_V2} if defer_notional else {}
+        quantize=quantize_requested_quantity_v2 if defer_notional else quantize_signed_quantity
         if not constraints.enabled:
-            return tuple(commands), {"changed_count": 0, "dropped_count": 0, "dropped_orders": []}
+            return tuple(commands), {"changed_count": 0, "dropped_count": 0, "dropped_orders": [],**rule}
         sym_to_col = {symbol: j for j, symbol in enumerate(symbol_list)}
         changed = 0
         dropped = []
         out: list[OrderCommand] = []
         idx_ns = idx.view("int64")
         for command_idx, command in enumerate(commands):
-            if command.portfolio_target is not None or command.metadata.get('portfolio_target_derived_placeholder'):
+            if (deferred_target_quantity(command) if defer_notional else
+                    command.portfolio_target is not None or command.metadata.get('portfolio_target_derived_placeholder')):
                 out.append(command)
                 continue
             if command.action not in (OrderAction.PLACE, OrderAction.REPLACE) or command.symbol is None:
@@ -5759,7 +5764,7 @@ class NativeEventBackend:
                 price = float(command.price) if command.price is not None else float(closes[bar, col])
             signed = command.signed_qty
             q = abs(
-                quantize_signed_quantity(
+                quantize(
                     signed,
                     price,
                     float(contract_sizes[col]),
@@ -5777,7 +5782,7 @@ class NativeEventBackend:
                     }
                 )
                 continue
-            if command.qty is not None and abs(q - float(command.qty)) > 1e-12:
+            if command.qty is not None and (q!=float(command.qty) if defer_notional else abs(q-float(command.qty))>1e-12):
                 changed += 1
                 out.append(
                     replace(
@@ -5792,7 +5797,7 @@ class NativeEventBackend:
                 )
             else:
                 out.append(command)
-        return tuple(out), {"changed_count": changed, "dropped_count": len(dropped), "dropped_orders": dropped}
+        return tuple(out), {"changed_count": changed, "dropped_count": len(dropped), "dropped_orders": dropped,**rule}
 
     @staticmethod
     def _reactive_session_score_result(
@@ -6496,6 +6501,7 @@ class NativeEventBackend:
             symbols=symbols,
             constraints=constraints,
             contract_sizes=contract_sizes,
+            chronology=getattr(self.config,'chronology',None),
         )
         return NativeStrategyContext(
             bar_index=int(bar_index),
@@ -6752,8 +6758,9 @@ class NativeEventBackend:
         return tuple(out)
 
     @staticmethod
-    def _reactive_size_helper(symbols: List[str], constraints, contract_sizes: np.ndarray):
+    def _reactive_size_helper(symbols: List[str], constraints, contract_sizes: np.ndarray,*,chronology=None):
         symbol_to_col = {symbol: j for j, symbol in enumerate(symbols)}
+        quantize=quantize_requested_quantity_v2 if chronology is not None else quantize_signed_quantity
 
         def size_order(symbol: str, notional: float, price: float, side: OrderSide = OrderSide.BUY) -> float:
             if symbol not in symbol_to_col:
@@ -6763,7 +6770,7 @@ class NativeEventBackend:
             col = symbol_to_col[symbol]
             signed_qty = (float(notional) / (float(price) * float(contract_sizes[col]))) * side.sign
             return abs(
-                quantize_signed_quantity(
+                quantize(
                     signed_qty,
                     float(price),
                     float(contract_sizes[col]),

@@ -27,6 +27,7 @@ from .intrabar_session import EntryPositionPolicy, IntrabarSessionTape, Protecti
 from .market_tape import PreparedMarketTape
 from .schema import AccountConfig
 from .intrabar_ordered_numba import ordered_intrabar_boundary_numba
+from .quantity_request import requested_quantity_metadata
 
 
 LEVEL_ABSOLUTE_PRICE = 1
@@ -291,6 +292,7 @@ def run_intrabar_kernel(
     symbol = tape.symbols[0]
     metadata = {
         "engine": "intrabar_bracket_v1",
+        **requested_quantity_metadata(contract),
         "engine_id": contract.engine_id,
         "backend": "native_intrabar",
         "backend_alias": "native_intrabar",
@@ -496,6 +498,7 @@ def run_intrabar_session_kernel(
     symbol = tape.symbols[0]
     metadata = {
         "engine": "intrabar_session_bracket_v1",
+        **requested_quantity_metadata(contract),
         "engine_id": (contract.engine_id if contract.engine_id == "intrabar_bracket_chronological_v1"
             else "intrabar_session_bracket_v1"),
         "backend": "native_intrabar",
@@ -975,7 +978,8 @@ def _engine_intrabar_bracket_v1(
                     side,
                     tick_size,
                 )
-                qty = abs(_quantize_signed_quantity_numba(qty, price, contract_size, qty_step, min_qty, min_notional))
+                qty = abs(_quantize_requested_quantity_numba(qty, price, contract_size, qty_step, min_qty, min_notional)
+                    if ordered_risk else _quantize_signed_quantity_numba(qty, price, contract_size, qty_step, min_qty, min_notional))
             if exit_same_side_conflict:
                 flags_arr[t] |= FLAG_ENTRY_SUPPRESSED
                 equity_arr[t] = equity
@@ -1426,7 +1430,8 @@ def _engine_intrabar_session_bracket_v1(
                 side,
                 tick_size,
             )
-            qty = abs(_quantize_signed_quantity_numba(qty, price, contract_size, qty_step, min_qty, min_notional))
+            qty = abs(_quantize_requested_quantity_numba(qty, price, contract_size, qty_step, min_qty, min_notional)
+                if ordered_risk else _quantize_signed_quantity_numba(qty, price, contract_size, qty_step, min_qty, min_notional))
             if qty <= 0.0:
                 flags_arr[t] |= FLAG_REJECTED
                 rejected_count += 1
@@ -1821,6 +1826,25 @@ def _quantize_signed_quantity_numba(qty, price, contract_size, qty_step, min_qty
     if min_notional > 0.0 and abs_q * price * contract_size + 1e-12 < min_notional:
         return 0.0
     return sign * abs_q
+
+
+from .capacity_quantity import capacity_quantity_floor_scalar_v2
+_requested_lot_floor_numba=njit(cache=True,nogil=True)(capacity_quantity_floor_scalar_v2)
+
+
+@njit(cache=True,nogil=True)
+def _quantize_requested_quantity_numba(qty,price,contract_size,qty_step,min_qty,min_notional):
+    if (not np.isfinite(qty) or not np.isfinite(price) or not np.isfinite(contract_size)
+        or not np.isfinite(qty_step) or not np.isfinite(min_qty) or not np.isfinite(min_notional)
+        or price<=0. or contract_size<=0. or qty_step<0. or min_qty<0. or min_notional<0.):
+        raise ValueError('finite requested quantity, positive price/multiplier and nonnegative lot/minima required')
+    amount=_requested_lot_floor_numba(abs(qty),qty_step)
+    if amount==0. or amount<min_qty:return 0.
+    if min_notional>0.:
+        notional=amount*price*contract_size
+        if not np.isfinite(notional):raise ValueError('requested notional arithmetic overflow')
+        if notional<min_notional:return 0.
+    return amount if qty>=0. else -amount
 
 
 @njit(cache=True, nogil=True)

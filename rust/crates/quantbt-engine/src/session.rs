@@ -43,7 +43,7 @@ mod parent_outcome_tests;
 mod q121_order_semantics_tests;
 pub mod runtime;
 mod scheduler;
-pub use checkpoint::{CallerStateV1, SessionCheckpointV1, DURABLE_SESSION_SCHEMA_V1,
+pub use checkpoint::{CallerStateV1, SessionCheckpointV1, DURABLE_SESSION_SCHEMA_V1, DURABLE_SESSION_SCHEMA_V2,
     encode_checkpoint_caller_v1, decode_checkpoint_caller_v1};
 pub use chronology::{
     ChronologicalOHLCV1, ChronologicalPreparationV1, ModeledPathV1,

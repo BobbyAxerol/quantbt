@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 from ..core.constraints import quantize_signed_quantity
+from ..core.quantity_request import quantize_requested_quantity_v2,REQUESTED_QUANTITY_RULE_V2,deferred_target_quantity
 from ..core.event_chronology_contract import (
     ChronologicalOHLCV1,
     CHRONOLOGICAL_CONTRACT_IDS,
@@ -115,7 +116,8 @@ def _apply_quantity_preflight(
     table,
     defer_notional: bool = False,
 ) -> tuple[tuple[OrderCommand, ...], dict[str, object]]:
-    notional_metadata = {"notional_deferred": True} if defer_notional else {}
+    notional_metadata = {"notional_deferred": True,"requested_quantity_rule":REQUESTED_QUANTITY_RULE_V2} if defer_notional else {}
+    quantize=quantize_requested_quantity_v2 if defer_notional else quantize_signed_quantity
     constraints_enabled = bool(
         np.any(table.qty_step > 0.0)
         or np.any(table.min_qty > 0.0)
@@ -134,6 +136,9 @@ def _apply_quantity_preflight(
     dropped: list[dict[str, object]] = []
     output: list[OrderCommand] = []
     for command_index, command in enumerate(commands):
+        if defer_notional and deferred_target_quantity(command):
+            output.append(command)
+            continue
         if command.action not in {OrderAction.PLACE, OrderAction.REPLACE} or command.symbol is None:
             output.append(command)
             continue
@@ -149,7 +154,7 @@ def _apply_quantity_preflight(
             bar = min(int(np.searchsorted(index_ns, timestamp.value, side="left")), len(index) - 1)
             price = float(command.price) if command.price is not None else float(closes[bar, col])
         quantity = abs(
-            quantize_signed_quantity(
+            quantize(
                 command.signed_qty,
                 price,
                 float(table.contract_size[col]),
@@ -167,7 +172,7 @@ def _apply_quantity_preflight(
                 }
             )
             continue
-        if command.qty is not None and abs(quantity - float(command.qty)) > 1e-12:
+        if command.qty is not None and (quantity!=float(command.qty) if defer_notional else abs(quantity-float(command.qty))>1e-12):
             changed += 1
             command = replace(
                 command,
@@ -446,7 +451,7 @@ def prepare_native_event_lifecycle(
         fee_rates,
     )
     if chronology is not None:
-        account_fingerprint = _hash_parts(account_fingerprint, chronology.fingerprint)
+        account_fingerprint = _hash_parts(account_fingerprint, chronology.fingerprint,REQUESTED_QUANTITY_RULE_V2)
     prepared_account = PreparedAccount(
         initial_capital=float(account.initial_capital),
         maintenance_ratio=float(account.maintenance_ratio),

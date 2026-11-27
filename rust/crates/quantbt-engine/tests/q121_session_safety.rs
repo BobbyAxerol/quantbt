@@ -159,7 +159,7 @@ fn fresh_resume_preserves_inventory_funding_and_driver_bytes_at_every_boundary()
         let caller =
             CallerStateV1::new("certified.test_driver.v1".into(), vec![cut as u8, 17, 99]).unwrap();
         let snap = one.checkpoint_session(caller.clone()).unwrap();
-        assert!(snap.durable_bytes().unwrap().starts_with(b"QBTSC001"));
+        assert!(snap.durable_bytes().unwrap().starts_with(b"QBTSC002"));
         let mut resumed = session(tape);
         assert_eq!(
             resumed.restore_session(&snap, caller.schema()).unwrap(),

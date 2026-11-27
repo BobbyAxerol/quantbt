@@ -116,12 +116,17 @@ def request_fixture(capability=True, schema=1):
         @staticmethod
         def from_prepared(*args, **kwargs):
             calls.append(kwargs)
-            return SimpleNamespace(fingerprint=str(sorted(kwargs.items())))
+            return SimpleNamespace(fingerprint=str(sorted(kwargs.items())),
+                requested_quantity_rule_v2=lambda:'bounded_ulp_lot_floor_v2' if kwargs.get('risk_order_policy')==2 else None)
     class Store(dict):
         def put(self, key, value, **kwargs):
             self[key] = value
     native = SimpleNamespace(NativeIntrabarRequestCore=Core,
-        capabilities=lambda: {"native_intrabar_ordered_risk_v1": capability})
+        capabilities=lambda: {"native_intrabar_ordered_risk_v1": capability},
+        event_requested_quantity_descriptor_v2=lambda:dict(
+            schema='quantbt.native_event.requested_quantity_descriptor.v2',authority='shared_native_numeric',
+            rule='bounded_ulp_lot_floor_v2',max_quantized_count=9_007_199_254_740_991,
+            legacy_default_unchanged=True,surfaces=('owned_targets','ordered_intrabar')))
     cache = SimpleNamespace(_native=lambda: native, _lock=RLock(), _request_cache=Store(),
         _ingress_copy_count=0, _ingress_copied_bytes=0)
     market = SimpleNamespace(symbols=("SYNTH",), signature="market", core=SimpleNamespace(bars=2))
@@ -150,7 +155,9 @@ def test_policy_separates_cache_and_cached_hit_cannot_skip_handshake():
     assert new is not old and "risk_order_policy" not in calls[0]
     assert calls[1]["risk_order_policy"] == 2
     assert prepare_intrabar_request(cache, market, **kwargs, risk_order_policy=2) is new
-    cache._native = lambda: SimpleNamespace(NativeIntrabarRequestCore=object)
+    quantity_descriptor=cache._native().event_requested_quantity_descriptor_v2
+    cache._native = lambda: SimpleNamespace(NativeIntrabarRequestCore=object,
+        event_requested_quantity_descriptor_v2=quantity_descriptor)
     with pytest.raises(RuntimeError, match="ordered_risk_v1 schema 1"):
         prepare_intrabar_request(cache, market, **kwargs, risk_order_policy=2)
     assert len(calls) == 2

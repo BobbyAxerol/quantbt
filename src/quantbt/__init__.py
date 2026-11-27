@@ -577,6 +577,7 @@ from .core.arbitrage import (
     round_down_to_step,
 )
 from .core.constraints import QuantityConstraints, build_quantity_constraints, quantize_signed_quantity
+from .core.quantity_request import quantize_requested_quantity_v2
 from .core.schema import (
     AccountConfig,
     AssetType,
@@ -1198,6 +1199,7 @@ __all__ = [
     "normalize_rebalance_policy",
     "portfolio_capability_matrix",
     "quantize_signed_quantity",
+    "quantize_requested_quantity_v2",
     "quantize_order_value",
     "compile_instrument_table",
     "InstrumentRejectCode",

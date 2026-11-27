@@ -246,6 +246,13 @@ fn durable_checkpoint_corruption_truncation_version_and_tail_refuse_without_muta
             "mutated byte {index}"
         );
     }
+    // Even a correctly hashed old financial ABI must refuse before mutation.
+    let mut old_abi = bytes.clone();
+    old_abi[..8].copy_from_slice(b"QBTSC001");
+    let end = old_abi.len() - 32;
+    let hash = crate::checkpoint_codec::digest(&old_abi[..end]);
+    old_abi[end..].copy_from_slice(&hash);
+    assert!(b.restore_durable_session(&old_abi, "history.fixture.v1").is_err());
     let mut tail = bytes;
     tail.push(0);
     assert!(

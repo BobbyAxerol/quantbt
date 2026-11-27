@@ -1,6 +1,27 @@
 # Session Handoff: Q121 Local Acceptance
 
-**Continuing capacity closeout / current:** [report](CAPACITY_CLOSEOUT_REPORT.md)
+**Requested quantity boundary / current:** [report](REQUESTED_QUANTITY_BOUNDARY_REPORT.md)
+and [result](requested_quantity_boundary_result.json) qualify736core/9311c81d with
+native13/f101d2da after the required25exit-custody receipt. Actual under-lot target
+and intrabar entry/TP defects are repaired with shared bounded-ULP requested-lot
+rules; real20-unit targets retain dummy1/lot10.2527strict-pure/source/per target;
+990+166Rust/47product/6recorded/12safety PASS.42public attempts include38accepted
+returns/42account passes,2original numeric FAILs/2accounts/3fills and2pre-owner
+fixture refusals. Accepted passes contain52fills (48returned,4additional real
+Numba audit-pass fills). One completed observer FAIL is qualified by a cold-only
+reader correction, without replay. Five additional direct-reference units/
+10fills are retained separately. See [unit evidence erratum](REFERENCE_UNIT_EVIDENCE_ERRATUM.md):
+older24labels include25reference unit computations/50fills whose original unit
+packets are unavailable; original public evidence is preserved. Current readers
+verify38new returns,39old returns plus one missing-header step witness and
+52+6+6+12old action/history/FXviews;1647original paths. V5funding-only partial
+closeout is qualified on both owners. FullSession now emitsQBTSC002/schemaV2
+and refuses old ABI bytes before mutation. Frozen legacy reproduction,
+close-target portfolio and opt-in Nautilus boundaries remain. General outcome,
+append/durable restore and native async/FX/hedge execution remain OPEN; whole
+completion false. NoCI/release/default promotion.
+
+**Historical checkpoint — Continuing capacity closeout:** [report](CAPACITY_CLOSEOUT_REPORT.md)
 and [result](capacity_closeout_result.json) qualify734core/e6e9d634 with
 native12/ce45c940. Shared lot-capacity floor repaired; explicit V2static
 Python/Rust V4/V5linear-perpetual partial mandatory reductions keep inventory,

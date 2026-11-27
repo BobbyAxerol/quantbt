@@ -27,6 +27,7 @@ from ..core.intrabar_session import (
 )
 from ..core.market_tape import PreparedMarketTape
 from ..core.schema import AccountConfig
+from ..core.quantity_request import requested_quantity_metadata
 from ..preparation.native_execution import (
     NativeExecutionPreparationCache,
     NativePreparedMarket,
@@ -385,7 +386,11 @@ def prepare_rust_intrabar_request(
     if profile == 2 and (not isinstance(account.base_currency, str) or not account.base_currency.strip()):
         raise ValueError("audit intrabar outcomes require an explicit base_currency")
     target_kwargs = multi_tp_request_kwargs(intent, contract, qty_step=qty_step, tick_size=tick_size)
-    _native_module()
+    native=_native_module()
+    strict_quantity=contract.engine_id=='intrabar_bracket_chronological_v1' or intent.multi_tp is not None
+    if strict_quantity:
+        from ..contracts.requested_quantity import require_support
+        require_support(native)
     bar_timestamp_semantics, same_bar_policy, take_profit_gap_policy = _contract_codes(contract, tape)
     n = tape.n_bars
     level_mode = intent.level_mode.value if hasattr(intent.level_mode, "value") else str(intent.level_mode)
@@ -444,6 +449,9 @@ def prepare_rust_intrabar_request(
         **_session_kwargs(session_policy, session_tape),
         **target_kwargs,
     )
+    if strict_quantity:
+        from ..contracts.requested_quantity import require_core_support
+        require_core_support(request.core)
     return PreparedRustIntrabarRequestV1(
         request=request,
         prepared_market=prepared_market,
@@ -566,6 +574,7 @@ def _adapt_rust_intrabar_output(*, payload, prepared_request, tape, intent, acco
     session_enabled = bool(payload["session_execution_enabled"])
     metadata = {
         "engine": "intrabar_bracket_rust_v1" if not session_enabled else "intrabar_session_bracket_rust_v1",
+        **requested_quantity_metadata(contract,multi_tp=intent.multi_tp is not None),
         "engine_id": contract.engine_id,
         "backend": "rust_intrabar",
         "backend_alias": "rust_intrabar_session" if session_enabled else "rust_intrabar",

@@ -1,5 +1,11 @@
 # Choosing an OHLCV execution model
 
+Current requested-lot repair: see [report](upgrades/q121-16/REQUESTED_QUANTITY_BOUNDARY_REPORT.md).
+Explicit V4/V5 and chronological bracket profiles use bounded_ulp_lot_floor_v2;
+new requests materially below a lot cannot create entry/TP fills. Static/callback
+quantities and actual target sizing share the rule. Source and native artifacts
+must match; stale request cores refuse. Legacy reproduction remains distinct.
+
 **Continuing capacity closeout / current:** [report](upgrades/q121-16/CAPACITY_CLOSEOUT_REPORT.md)
 and [result](upgrades/q121-16/capacity_closeout_result.json) qualify734core/e6e9d634 with
 native12/ce45c940. Shared lot-capacity floor repaired; explicit V2static

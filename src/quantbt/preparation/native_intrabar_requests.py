@@ -321,6 +321,9 @@ def prepare_intrabar_request(
     if multi_tp_targets is not None:
         scalar_contract += ("multi_tp_v1", 1)
         field_order += ("multi_tp_targets",)
+    if risk_order_policy==2 or multi_tp_targets is not None:
+        from ..core.quantity_request import REQUESTED_QUANTITY_RULE_V2
+        scalar_contract += ('requested_quantity_rule',REQUESTED_QUANTITY_RULE_V2)
     key = None
     if bool(reuse_request):
         signature = _digest(
@@ -335,6 +338,10 @@ def prepare_intrabar_request(
 
     with cache._lock:
         policy_kwargs = {}
+        strict_quantity=risk_order_policy==2 or multi_tp_targets is not None
+        if strict_quantity:
+            from ..contracts.requested_quantity import require_support,require_core_support
+            require_support(cache._native())
         if risk_order_policy == 2:
             native = cache._native()
             capabilities = getattr(native, "capabilities", None)
@@ -359,6 +366,7 @@ def prepare_intrabar_request(
         if key is not None:
             cached = cache._request_cache.get(key)
             if cached is not None:
+                if strict_quantity:require_core_support(cached.core)
                 return cached
         native = cache._native()
         if not hasattr(native, "NativeIntrabarRequestCore"):
@@ -407,6 +415,7 @@ def prepare_intrabar_request(
             **policy_kwargs,
         )
         request_bytes = int(sum(array.nbytes for array in arrays.values()))
+        if strict_quantity:require_core_support(core)
         record = NativePreparedRequest(
             core=core,
             template=None,

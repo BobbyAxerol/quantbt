@@ -151,7 +151,7 @@ pub(crate) fn event_session_checkpoint_descriptor_v1(
         "schema",
         "quantbt.native_event.session_checkpoint_descriptor.v1",
     )?;
-    d.set_item("state_schema", quantbt_engine::DURABLE_SESSION_SCHEMA_V1)?;
+    d.set_item("state_schema", quantbt_engine::DURABLE_SESSION_SCHEMA_V2)?;
     d.set_item("driver_schema", DRIVER_SCHEMA)?;
     d.set_item("authority", "FullSession")?;
     d.set_item("durable", true)?;

@@ -16,6 +16,7 @@ mod chronological_request;
 mod event_outcomes;
 mod forced_closeout;
 mod capacity_closeout;
+mod requested_quantity;
 mod command_ingress;
 mod session_checkpoint;
 mod owned_execution;
@@ -2350,6 +2351,9 @@ struct NativeIntrabarRequestCore {
 
 #[pymethods]
 impl NativeIntrabarRequestCore {
+    fn requested_quantity_rule_v2(&self)->Option<&'static str> {
+        self.inner.requested_quantity_rule_v2()
+    }
     #[staticmethod]
     fn multi_tp_schema_version() -> u8 {
         1
@@ -10457,6 +10461,7 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(owned_execution::owned_execution_descriptor_v1,module)?)?;
     module.add_function(wrap_pyfunction!(forced_closeout::event_forced_closeout_descriptor_v1,module)?)?;
     module.add_function(wrap_pyfunction!(capacity_closeout::event_capacity_closeout_descriptor_v2,module)?)?;
+    module.add_function(wrap_pyfunction!(requested_quantity::event_requested_quantity_descriptor_v2,module)?)?;
     module.add_function(wrap_pyfunction!(command_ingress::event_command_ingress_descriptor_v1,module)?)?;
     module.add_function(wrap_pyfunction!(session_checkpoint::event_session_checkpoint_descriptor_v1,module)?)?;
     module.add_function(wrap_pyfunction!(run_fill_replay_v2_native, module)?)?;

@@ -60,5 +60,8 @@ def bind_intrabar_profile_v2(*, config, market_signature, bar_timestamp_semantic
         "session_policy": None if session_policy is None else session_policy.to_metadata(),
         "session_tape_signature": None if session_tape is None else session_tape.signature,
     }
+    if contract.engine_id=='intrabar_bracket_chronological_v1':
+        from ..core.quantity_request import REQUESTED_QUANTITY_RULE_V2
+        payload['requested_quantity_rule_v2']=REQUESTED_QUANTITY_RULE_V2
     return IntrabarPreparedProfileV2(json.dumps(payload, sort_keys=True, separators=(",", ":"),
         default=str, allow_nan=False).encode("utf-8"))
