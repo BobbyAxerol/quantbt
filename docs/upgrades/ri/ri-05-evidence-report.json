@@ -1,0 +1,263 @@
+{
+  "accepted_scope_complete": true,
+  "baseline": {
+    "overlap": "Separate unified plan hunks. RI owns evidence qualification. Q121 owns execution, risk and accounting. Integrate on the accepted Q121 base first and repeat affected APF and RI checks.",
+    "q121_base": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+    "q121_detached": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+    "q121_parallel_at_review": "ed410fe19f87394490706ee7cbd893c03c0bbd0f",
+    "ri": "c3e9691de518f98b03666665a23b9ace8f9e233b",
+    "source_sha256": {
+      "src/quantbt/diagnostics/apf/contracts.py": "8b74eda654fc9ef4e19acece050a2d6f8aebb0995839775eea8d0571a536df62",
+      "src/quantbt/diagnostics/apf/normalization.py": "6eeffe046df778b1ef04c7bf6e0d01683808196bde941f466ead8d08f54cacd3",
+      "src/quantbt/diagnostics/apf/risk_inputs.py": "f7b876a3d7f801452233f434fbb878350b487bed807ae97ea865131f37a56c28",
+      "src/quantbt/diagnostics/apf/service.py": "a4678f9e5375c03aa2aae0b79eec4444f0503c7e878b0e2ecbecf3bdfc041e3f",
+      "src/quantbt/diagnostics/quick_analysis.py": "262722f3a3345977d0f9fc9ae2e38b0a00f28c438dd19641937efed0079ba120",
+      "src/quantbt/diagnostics/quick_dossier.py": "109c0999de7e9d3a4b40955bcf8241f484cd3decd8d8966c7910885d6db45e20",
+      "src/quantbt/diagnostics/quick_mechanism.py": "c010cbccf3cd5cab4c3d8d903898ce0c93ead982c2c99eeced8b86598b060ec3",
+      "src/quantbt/diagnostics/quick_preflight.py": "cddf5bb7bdad4e0cfba9430d0593eeba000d1a30229d1f5983d4de68f483ff0f",
+      "tests/diagnostics/test_quick_mechanism.py": "188d9ac84cb7a0017efff4036711fdd5de6e473118133f8195bd36dfb9cd52bf"
+    }
+  },
+  "cleanup": {
+    "after": {
+      "free_bytes": 7975170048,
+      "free_inodes": 5625764
+    },
+    "allocated_scratch_bytes": 11022336,
+    "before": {
+      "free_bytes": 7964143616,
+      "free_inodes": 5624737
+    },
+    "event": "CUSTODY",
+    "host_process_entries_reviewed": 168,
+    "observed_free_delta": 11026432,
+    "protected_paths_rechecked_twice": 68,
+    "remaining_scratch_bytes": 0,
+    "removed": {
+      "directories": 142,
+      "files": 861,
+      "links": 23
+    },
+    "retained_lane_bytes": 31331,
+    "status": "PASS",
+    "utc": "2026-11-27T22:26:12.780013+00:00"
+  },
+  "contract": {
+    "account_evidence_id": "b3566861c9bfb487fc039d868c1aae65641f9aefe1351427cd619095bee9271f",
+    "account_manifest_id": "65cc0b46a76bcf61f575747059c3568c9b863b86783230289e9b7bbb840d5809",
+    "hypotheses": [],
+    "interpretation": "ABSTAINED",
+    "outputs": [
+      {
+        "data_id": "29c11fda94cfa2170126bdc4d6e6268e2af5655083a634c5ae13f59ad72d3566",
+        "data_ref": "/analysis/qualification/mechanism/inventory/PARTICIPATION",
+        "output": "PARTICIPATION",
+        "reasons": [
+          "PARTICIPATION_EVENT_ROSTER_REQUIRED"
+        ],
+        "status": "BLOCKED"
+      },
+      {
+        "data_id": "5dd8b01a3c791c4715fb0c0bffb7dc9cbc49e245acd323cbbd019a86a156931c",
+        "data_ref": "/analysis/qualification/mechanism/inventory/REALIZED_EXPOSURE_TIME",
+        "output": "REALIZED_EXPOSURE_TIME",
+        "reasons": [
+          "REALIZED_EXPOSURE_INTERVALS_REQUIRED"
+        ],
+        "status": "BLOCKED"
+      },
+      {
+        "data_id": "9dcf9bd899593faf968681ede9ac6bbb5919c769446da7e2e9379904db4170c4",
+        "data_ref": "/analysis/qualification/mechanism/inventory/COST_ATTRIBUTION",
+        "output": "COST_ATTRIBUTION",
+        "reasons": [
+          "RECONCILED_COST_POSTINGS_REQUIRED"
+        ],
+        "status": "BLOCKED"
+      }
+    ],
+    "public_entries": [
+      "quantbt.diagnostics.QuantBTDiagnostics.preflight_quick",
+      "quantbt.diagnostics.QuantBTDiagnostics.quick_dossier",
+      "python -m quantbt.diagnostics.apf --quick-request"
+    ],
+    "schema": "quantbt.ri.quick_mechanism_evidence.v1",
+    "scope": "SEALED_ACCOUNT_EVIDENCE_INVENTORY",
+    "source_retained": "RI-Q synthetic completed no-flow single-account archive"
+  },
+  "coverage": [
+    {
+      "requirements": [
+        "MEC-01",
+        "MEC-02",
+        "MEC-03",
+        "MEC-04",
+        "MEC-08",
+        "V12-41",
+        "V12-52",
+        "V12-55"
+      ],
+      "scope": "Independent evidence readiness, sampled coverage, missing versus zero and exact abstention. Numerical formulas, structured hypotheses and lifecycle gates stay open.",
+      "status": "EVIDENCE_AND_ABSTENTION_SOURCE_PASS"
+    },
+    {
+      "requirements": [
+        "MEC-05",
+        "MEC-06",
+        "MEC-07",
+        "MET-09",
+        "MET-12",
+        "V12-33",
+        "V12-34",
+        "V12-35",
+        "V12-36",
+        "V12-37",
+        "V12-38",
+        "V12-39",
+        "V12-40"
+      ],
+      "scope": "Conditional estimators, full-origin population, transition or recovery, fees and settlement claims require joined authority.",
+      "status": "OPEN_OUTSIDE_APPROVED_SLICE"
+    }
+  ],
+  "full_ri05_track_complete": false,
+  "next_decisions": [
+    "Accept RI-05 evidence qualification",
+    "Separately approve initial RI-06 read-only frozen trials and geometry evidence qualification"
+  ],
+  "open_items": [
+    {
+      "disposition": "Register verified authorities, joined account/clock IDs, rights and completeness before mechanism calculation.",
+      "gap": "No same-account eligible decision roster, realized exposure intervals or reconciled cost postings",
+      "owner": "RI-05/Q121"
+    },
+    {
+      "disposition": "Separate evidence and admission required.",
+      "gap": "Conditional participation/exposure economics, opportunity conversion, recovery and hypotheses",
+      "owner": "RI-05"
+    },
+    {
+      "disposition": "Verify on the integrated candidate after applying the accepted Q121 checkpoint.",
+      "gap": "No new installed candidate or post-integration qualification",
+      "owner": "RI-12"
+    }
+  ],
+  "owner_review": "PENDING",
+  "phase_id": "RI-05",
+  "resources": {
+    "admitted": {
+      "peak_bytes": 134217728,
+      "reserve_bytes": 5368709120,
+      "retained_bytes": 12582912,
+      "rss_bytes": 1073741824,
+      "scratch_bytes": 121634816,
+      "timeout_seconds": 120,
+      "workers": 1
+    },
+    "max_command_rss_kib": 193944
+  },
+  "retained_failure": {
+    "disposition": "FAIL_RETAINED_NUMBA_ZIP_CACHE_LOCATOR",
+    "key": "retained-cli-v1",
+    "successor": "retained-cli-v2"
+  },
+  "ri11_quick_owner_acceptance": "APPROVED_COMPLETE",
+  "ri_q_scoped_owner_acceptance": "APPROVED_COMPLETE",
+  "schema": "quantbt.ri.phase_report.v1",
+  "slice": "EVIDENCE_QUALIFICATION",
+  "status": "EVIDENCE_SCOPE_REVIEW_READY",
+  "verification": {
+    "account_replays": 0,
+    "admitted_source_regressions": 419,
+    "archive_unchanged": true,
+    "builds": 0,
+    "canonical_source_layout": "PASS",
+    "commands": {
+      "docs-close-v1": {
+        "exit_code": 0,
+        "log_sha256": "2812ad0b04f26ddcf289f3c9e4c0cccfa688aa2788797b1c2e85c6afa870a66f",
+        "max_rss_kib": 36484,
+        "passed": null,
+        "wall_seconds": 0.9
+      },
+      "evidence-source-v1": {
+        "exit_code": 0,
+        "log_sha256": "396d1dcdd5cfc0ee2c0aead61b10d2dae81209a979de6dd66b123ae2c25d79ea",
+        "max_rss_kib": 185328,
+        "passed": 7,
+        "wall_seconds": 5.09
+      },
+      "owner-source-v1": {
+        "exit_code": 0,
+        "log_sha256": "987d0e0150ca224429ca013f4474f41c90a67be1750e09b6a5bd80b624d91dde",
+        "max_rss_kib": 193944,
+        "passed": 419,
+        "wall_seconds": 8.17
+      },
+      "retained-cli-v1": {
+        "exit_code": 1,
+        "log_sha256": "455d23be767852069924cc9dbe27e84422ef6eca1e6a41d5955c64b4ffbc440f",
+        "max_rss_kib": 165580,
+        "passed": null,
+        "wall_seconds": 3.12
+      },
+      "retained-cli-v2": {
+        "exit_code": 0,
+        "log_sha256": "7c263a7b3e90c10ea01ffeccce0c402d517710ef496c10846f52ae9c1105417c",
+        "max_rss_kib": 176452,
+        "passed": null,
+        "wall_seconds": 11.54
+      },
+      "source-layout-v1": {
+        "exit_code": 0,
+        "log_sha256": "117024688c247aa1f51fe9363db6b66cc1d75404fcc18102501a238247e99711",
+        "max_rss_kib": 159092,
+        "passed": null,
+        "wall_seconds": 2.26
+      }
+    },
+    "documentation_links": "PASS",
+    "existing_ri04_values_equal_under_extended_request": true,
+    "financial_executions": 0,
+    "memory_directory_equality": "PASS",
+    "new_installed_proofs": 0,
+    "prior_default_dossier_byte_equal": true,
+    "prior_public_dossier_byte_equal": true,
+    "private_alphas": 0,
+    "remote_actions": 0,
+    "retained_archive_dossier_sha256": "75c0b14c6c9b6d92e713a8853efefb3180d3deb8323ddfe52c93da7609d843f1",
+    "retained_archive_inventory": {
+      "COST_ATTRIBUTION": {
+        "basis": "DECLARED_SOURCE_REVISIONS",
+        "carry_revisions": 0,
+        "fee_revisions": 0,
+        "settlement_revisions": 0,
+        "source_ref": "/manifest/source_revisions"
+      },
+      "PARTICIPATION": {
+        "basis": "MARK_EVENT_REFERENCES",
+        "marks_with_event_refs": 0,
+        "observed_marks": 4,
+        "source_ref": "/tables/economic_path"
+      },
+      "REALIZED_EXPOSURE_TIME": {
+        "detached_table": {
+          "rows": null,
+          "source_ref": null,
+          "status": "TABLE_NOT_RETAINED"
+        },
+        "opening_samples": {
+          "basis": "RETAINED_OPENING_MARK_SAMPLES",
+          "late_reported": 0,
+          "missing": 3,
+          "openings": 3,
+          "reported_nonzero": 0,
+          "reported_zero": 0,
+          "source_ref": "/tables/economic_path"
+        }
+      }
+    },
+    "retained_package_files_verified": 752,
+    "scoped_source_cases": 7
+  }
+}

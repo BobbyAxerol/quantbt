@@ -59722,9 +59722,10 @@ journal/report contract, preserving failed and partial attempts.
 <a id="ri-v12-companion"></a>
 ## Regime Intelligence V1.2 Companion To Q121
 
-**Status:** `PLAN_APPROVED / RI-01_APPROVED_COMPLETE / RI-02_QUICK_APPROVED_COMPLETE / RI-03_QUICK_APPROVED_COMPLETE / RI-04_QUICK_APPROVED_COMPLETE / RI-11_QUICK_REVIEW_READY`.
-The owner accepted RI-04 Quick and approved RI-11 Quick on 27 November 2026 UTC.
-RI-05 through RI-10 and RI-12 are `PLANNED`. The companion extends
+**Status:** `PLAN_APPROVED / RI-01_APPROVED_COMPLETE / RI-02_QUICK_APPROVED_COMPLETE / RI-03_QUICK_APPROVED_COMPLETE / RI-04_QUICK_APPROVED_COMPLETE / RI-11_QUICK_APPROVED_COMPLETE / RI-Q_SCOPED_APPROVED_COMPLETE / RI-05_EVIDENCE_REVIEW_READY`.
+The owner accepted RI-11 Quick and scoped RI-Q and approved initial RI-05
+evidence qualification on 27 November 2026 UTC. RI-06 through RI-10 and RI-12
+are `PLANNED`. The companion extends
 the existing [16-phase Q121 plan](#q121-phase-map)
 and uses its execution, accounting, preparation, WFO, results, and audit owners.
 RI starts with read-only research diagnostics. Experiments use explicit requests
@@ -59801,7 +59802,7 @@ preserves the numeric identity of outputs with the same contract and cohort.
 
 | Milestone | Entry | Exit |
 |---|---|---|
-| **RI-Q / Quick** | RI-01 and applicable RI-02/03/04/11 on a qualified completed account path | `REVIEW_READY` for the admitted synthetic, single-account profile. Public Python/CLI on local wheel and sdist-wheel, sealed archive and in-memory parity, per-output status, numeric/Markdown export. See [RI-11 proof](#ri-11). |
+| **RI-Q / Quick** | RI-01 and applicable RI-02/03/04/11 on a qualified completed account path | `APPROVED_COMPLETE` for the admitted synthetic, single-account profile. Public Python/CLI on local wheel and sdist-wheel, sealed archive and in-memory parity, per-output status, numeric/Markdown export. See [RI-11 proof](#ri-11). |
 | **RI-R / Research** | Quick plus RI-05/06 and research outputs from RI-11 | Frozen trial ledger to common panel, geometry, hypotheses and an explicit plan for missing probes. Retention and current access are checked before evaluation. |
 | **RI-F / Forward** | Research plus RI-07/08 and the route's scheduler and account prerequisites | Registered origins and comparators through existing evaluators, actual activation/outcome evidence for each required arm, and a scoped scientific verdict. |
 | **RI-P / APF** | Quick plus RI-09 and qualified APF accounts or archives. RI-10 is needed for policy or replay. | Same-capital state/size/resource comparison. Report sleeve-mixture evidence and actual joint replay as distinct results under the appropriate capability. |
@@ -60006,7 +60007,7 @@ retaining the original QuantBT result and earlier report vintages.
 <a id="ri-05"></a>
 ### RI-05 — Mechanism Diagnostics And Hypotheses
 
-**Status / entry:** `PLANNED`. Requires RI-04 and behavior or package witnesses
+**Status / entry:** `EVIDENCE_SCOPE_REVIEW_READY / FULL_TRACK_OPEN`. Requires RI-04 and behavior or package witnesses
 from applicable Q121 [08](#q121-08), [11](#q121-11), [12](#q121-12) and [13](#q121-13).
 
 **Detailed guide:** [RI-05](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-05--mechanism-diagnostics-transitions-and-action-hypotheses)
@@ -60020,6 +60021,67 @@ with a control, required inputs and a falsification condition.
 **Tests / exit:** MEC-01–08, MET-09/12 and linked V11/V12 records. Reconcile
 unique opportunity roots, actual fills, partial/unwound outcomes, exposure
 and recognition/settlement. Verify the reporting and hypothesis scopes.
+
+**RI-05 evidence admission:** Attempt `001` starts at RI `c3e9691` and the
+existing Q121 application base `353fa51`. The parallel Q121 checkout is
+at `ed410fe` (/33) with pending /34 live-risk work, and the detached
+follow-up remains at `f2636b3`. Their handoffs and committed and working
+changes leave the existing APF archive shape and Quick contract unchanged.
+RI owns additive qualification of retained evidence on its opted-in
+diagnostics route. Q121 owns execution, risk and cost facts. The unified
+plan has independent sections. Adopt an accepted Q121 base first at
+integration and rerun the affected APF and RI checks there.
+
+**Admitted evidence / exit:** Use only the existing authorized Quick
+account tuple and its sealed bundle. Inventory participation event
+references, sampled exposure marks and exposure table presence, and
+declared fee/carry/settlement source revisions. APF v1 retains opening
+samples and optionally detached exposure observations. Neither proves
+realized intervals. Bare event references and source revision declarations
+carry provenance without decision, cost posting or population completeness.
+Q121 can retain separate replay and ledger evidence, but this account
+adapter has no exact cross-artifact join to those populations. Report a
+specific readiness blocker for every requested mechanism output, with an
+evidence-linked abstention. Preserve missing, zero, nonzero and late
+reported marks separately. Do not derive activity from PnL, integrate
+snapshots into elapsed exposure, or add fees to net NAV. Verify public
+memory/directory/CLI readback, access refusal before table load, null/zero
+and coverage controls, unchanged default Quick dossier and independent
+RI-04 outputs. Use the retained public synthetic RI-Q archive and detached
+synthetic witness controls. No new account execution, native or package
+build, private evidence, hypothesis generation, or RI-06 work.
+
+**Resources:** One worker, 128 MiB peak, 12 MiB retained, 116 MiB scratch,
+5 GiB free reserve, 1 GiB command RSS and at most 120 seconds per command.
+Only this attempt's ignored `scratch` (pytest fixtures, temporary
+cache/config files and checked prior package extraction) is a cleanup
+candidate. Preserve logs, inputs, prior
+proofs, installed artifacts and offline tooling. The scoped case list
+excludes all financial execution fixtures. Record the exact cleanup and
+before/after hash receipt.
+
+**Evidence closeout:** The opted-in [mechanism preflight](../docs/diagnostics/RI_QUICK_PREFLIGHT.md#mechanism-evidence)
+links requested witnesses and blockers into the same Quick dossier. The
+retained RI-Q archive has three missing opening exposure samples, no event
+references and no declared cost source revisions. Synthetic controls verify
+zero, nonzero, late and missing exposure samples and the limits of retained
+event references and cost declarations. **7 evidence tests and 419 admitted
+source regressions passed.** The prior and current default CLI dossiers are
+byte-identical. The retained archive and RI-04 numeric views match on both
+requests. The first compatibility reader failed in Numba's cache locator
+while importing from the wheel ZIP directly. A successor extracted and
+verified the exact existing package bytes in owned scratch.
+Cleanup verified 68 protected paths twice and leaves zero scratch, with
+an observed free-space increase of 11,026,432 bytes.
+[Phase report](../docs/upgrades/ri/ri-05-evidence-report.md) ·
+[Machine results](../docs/upgrades/ri/ri-05-evidence-report.json)
+
+**Debt / gaps:** Full RI-05 needs a covered eligibility/event roster, actual
+exposure intervals and reconciled component postings joined to the same
+account identity and clocks. Opportunity conversion, conditional
+participation means, exposure efficiency, transition/recovery and
+counterfactual or hypothesis workflows await their own evidence and
+admissions. Full RI-05 and new installed packaging remain open.
 
 **Rollback:** Disable the affected recipe or hypothesis generator. Preserve the
 underlying events, financial outcome and previously published evidence refs.
@@ -60130,7 +60192,7 @@ ledger. Use the prior admitted allocation policy for new runs.
 <a id="ri-11"></a>
 ### RI-11 — Research Dossier, Export And Usability
 
-**Status / entry:** `QUICK_SCOPE_REVIEW_READY / FULL_TRACK_OPEN`. Quick requires RI-02/03/04, Research requires
+**Status / entry:** `QUICK_APPROVED_COMPLETE / FULL_TRACK_OPEN`. Quick requires RI-02/03/04, Research requires
 RI-05/06, and Forward/APF consume applicable RI-07/09/10 results. Q121 links
 are [13](#q121-13), [14](#q121-14) and [16](#q121-16).
 
@@ -60209,7 +60271,7 @@ exploration, graphical/headless and Parquet exports, and portal qualification
 remain open under RI-11. Real-alpha usefulness, matched retention/performance
 and final-candidate acceptance remain with applicable pilots and RI-12.
 The admitted RI-Q qualification covers the truthful descriptive synthetic
-completed-account profile on CPython 3.12. RI-11 Quick awaits owner acceptance.
+completed-account profile on CPython 3.12. The owner accepted RI-11 Quick and the scoped RI-Q milestone on 27 November 2026 UTC.
 
 **Rollback:** Stop selecting the Quick dossier/CLI option. Prior opted-in
 analysis, the existing APF routes and immutable exports remain available.
@@ -60258,11 +60320,11 @@ installed artifacts, backtests and performance gates are `NOT_RUN`.
 <a id="ri-next-approval"></a>
 ### Next Owner Approval
 
-**Requested:** Accept [RI-11 Quick and the scoped RI-Q milestone](#ri-11)
-with the recorded residual gates. Separately approve [RI-05](#ri-05) for an
-initial read-only mechanism and evidence qualification slice. The proposed
-scope inventories retained participation, realized exposure and cost
-witnesses on the same completed-account tuple, adds explicit per-output
-blockers and verifies that missing evidence produces scoped abstention.
-RI-05 requires its own source, evidence and resource registration. Real-alpha,
-new financial runs and counterfactual evaluations are separate admissions.
+**Requested:** Accept [RI-05 evidence qualification](#ri-05) with its
+recorded source and coverage limits. Separately approve an initial
+[RI-06](#ri-06) read-only slice to source-bind retained frozen trials and
+geometry inputs, verify common candidate IDs, active parameter schema,
+objective and role/cutoff compatibility, and report missing panel
+prerequisites. RI-06 remains planned and needs its own evidence and
+resource registration. Any new trial evaluation, fit or private alpha
+study needs a separate admission.

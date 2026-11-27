@@ -60,6 +60,9 @@ is absent.
   Each output carries a disposition, reasons and a JSON pointer and digest
   when data exists. `UNAVAILABLE` can retain an empty observed population
   for review. Summary status is scoped to the requested fields.
+- The optional mechanism evidence views link each blocked output to the
+  retained account inventory used to reach that disposition.
+  [Mechanism evidence](RI_QUICK_PREFLIGHT.md#mechanism-evidence)
 - `dossier.json` retains exact numeric rows, units, validity, coverage,
   boundaries, cutoffs and source references. `report.md` presents those
   records for a reader and links to the exact data. Interpretation is

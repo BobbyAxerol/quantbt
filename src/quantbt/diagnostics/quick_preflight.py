@@ -9,6 +9,7 @@ from .apf.errors import ResourceLimit
 from .apf.normalization_inputs import revision_reasons, validate_points
 from .apf.sources import DirectoryEvidenceSource, InMemoryEvidenceSource, ResolverEvidenceSource
 from .quick_context import QuickContextV1, QuickSourceAccessV1, align_start_asof
+from .quick_mechanism import MECHANISM_REQUIREMENTS, mechanism_inventory
 
 
 _ACCOUNT_ACCESS_ROLES = {
@@ -86,7 +87,11 @@ def _account_blocker(meta, tables, plan, path_kind):
 
 
 def _output(output, account_status, points):
-    if output in ("QUALIFICATION", "DOSSIER"):
+    required_fields = _REQUIRED_FIELDS.get(output, ())
+    if output in MECHANISM_REQUIREMENTS:
+        blocker, required_fields = MECHANISM_REQUIREMENTS[output]
+        status, reason = account_status if account_status[1] else ("missing_evidence", blocker)
+    elif output in ("QUALIFICATION", "DOSSIER"):
         status, reason = "compute_from_existing", None
     elif output == "CLOSED_ACTION_RECOVERY":
         status, reason = "missing_evidence", "CLOSED_ACTION_ROSTER_REQUIRED"
@@ -96,8 +101,7 @@ def _output(output, account_status, points):
             status, reason = "missing_evidence", "POSITIVE_OPENING_CAPITAL_REQUIRED"
     else:
         status, reason = "unsupported_tuple", "OUTPUT_OUTSIDE_QUICK_SCOPE"
-    return dict(output=output, status=status, reason=reason,
-                required_fields=_REQUIRED_FIELDS.get(output, ()))
+    return dict(output=output, status=status, reason=reason, required_fields=required_fields)
 
 
 def preflight_quick(service, **request):
@@ -167,7 +171,7 @@ def qualify_quick_snapshot(service, *, run, plan, access, source_dependencies, c
         axis_id=context.axis_id, scope_id=context.scope_id, periods=periods,
         capital_segment_id=points[0]["segment_id"] if account_status[1] is None else None,
     )
-    qualification = Record.of(dict(
+    qualification = dict(
         schema="quantbt.ri.quick_preflight.v1", binding=binding, content_id=digest(binding),
         usage_id=digest(dict(policy=access.identity, dependencies=dependencies, cutoff_ns=plan.asof_ns)),
         dependency_ids=dependencies, outputs=decisions, account_role=meta["evidence_role"],
@@ -175,5 +179,8 @@ def qualify_quick_snapshot(service, *, run, plan, access, source_dependencies, c
         interval=dict(start_ns=clock["start_ns"], end_ns=clock["end_ns"],
                       observed_rows=len(points), requested_frequency_ns=plan.frequency_ns),
         account_fields_owner="quantbt.diagnostics.QuantBTDiagnostics.prepare_returns",
-    ))
-    return qualification, bundle
+    )
+    mechanism_outputs = tuple(output for output in outputs if output in MECHANISM_REQUIREMENTS)
+    if mechanism_outputs:
+        qualification["mechanism"] = mechanism_inventory(meta, tables, mechanism_outputs, account_status[1])
+    return Record.of(qualification), bundle

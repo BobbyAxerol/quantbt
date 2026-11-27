@@ -82,3 +82,31 @@ with NAV `100→0→0`, the terminal simple return is −1 and the monetary loss
 is −100. The terminal log return and the following zero-denominator return
 are unavailable. Preflight leaves those distinctions to the canonical owner.
 It never creates interim valuations, runs a strategy or changes retention.
+
+## Mechanism evidence
+
+Request any of the following output IDs to inventory evidence on the same
+authorized account. `analysis.qualification.mechanism` in a Quick dossier, or
+`mechanism` directly in the preflight record, contains the requested inventory
+and its scoped `ABSTAINED` disposition.
+
+| Output | What the sealed Quick bundle can show | Readiness blocker on the admitted account |
+| --- | --- | --- |
+| `PARTICIPATION` | Total marks and marks carrying event references | `PARTICIPATION_EVENT_ROSTER_REQUIRED`. Attempt, acceptance and fill rates require the eligible decision population and the recorded lifecycle. |
+| `REALIZED_EXPOSURE_TIME` | Opening mark sample counts and the presence and row count of any detached exposure table | `REALIZED_EXPOSURE_INTERVALS_REQUIRED`. Exposure-time requires effective intervals, a declared measure and unit, and coverage. |
+| `COST_ATTRIBUTION` | Declared fee, carry and settlement revision counts | `RECONCILED_COST_POSTINGS_REQUIRED`. Component economics require reconciled postings with economic and availability clocks and a bridge to net NAV. |
+
+The exposure inventory distinguishes missing, reported zero and reported
+nonzero samples. `late_reported` is the subset of reported samples whose
+availability follows their mark. The closing mark is outside the opening
+population. Detached exposure rows are counted as retained evidence without
+qualifying their content as effective intervals. Event references and
+revision declarations identify evidence to look for. Zero references or
+declarations describe the archive's coverage. Account-level inventory uses
+no state alignment of its own.
+
+Each inventory pointer is relative to the sealed bundle identified by
+`binding.evidence_id`. When requested with existing Quick metrics, the
+mechanism blockers remain independent of PnL, returns and episode coverage.
+An out-of-scope account retains its account blocker and an empty inventory.
+[RI-05 plan](../../upgrade/implement.md#ri-05)

@@ -52,11 +52,16 @@ def _observed_status(values, output):
 
 def _coverage(analysis):
     views = []
-    for decision in analysis["qualification"]["outputs"]:
+    qualification = analysis["qualification"]
+    inventory = qualification.get("mechanism", {}).get("inventory", {})
+    for decision in qualification["outputs"]:
         output = decision["output"]
         name = _FIELDS.get(output)
         if decision["status"] != "compute_from_existing":
             status, reasons, reference, identity = "BLOCKED", [decision["reason"]], None, None
+            if output in inventory:
+                reference = f"/analysis/qualification/mechanism/inventory/{output}"
+                identity = Record.of(inventory[output]).identity
         elif output == "DOSSIER":
             status, reasons, reference, identity = "COMPLETE", [], "", None
         else:
