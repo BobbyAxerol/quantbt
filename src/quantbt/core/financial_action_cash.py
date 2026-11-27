@@ -18,7 +18,8 @@ def _unique(rows, key, label):
     return result
 
 
-def _fee_vectors(pages, accounts, currencies):
+def _effective_operations(pages):
+    """Existing current native vintage, shared by descriptive cost projections."""
     operations = pages.rows('account.operations')
     roots = {row['operation_id']: row for row in operations if row['parent_row'] is None}
     effective = {key: row for key, row in roots.items() if row['kind'] != 'Correction'}
@@ -29,6 +30,11 @@ def _fee_vectors(pages, accounts, currencies):
             replacement = operations[row['replacement_row']]
             require(replacement['operation_id'] == row['target'], 'action replacement identity mismatch')
             effective[row['target']] = replacement
+    return operations, effective
+
+
+def _fee_vectors(pages, accounts, currencies):
+    operations, effective = _effective_operations(pages)
     by_row = {row['row']: row for row in effective.values()}
     claims = {row['claim_id']: row['from'] for row in operations if row['kind'] == 'TransferPending'}
     claims.update({row['claim_id']: row['from'] for row in pages.rows('account.opening_transfer_claims')})

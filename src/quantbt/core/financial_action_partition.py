@@ -57,6 +57,7 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
     history_metadata = None
     if history is None:
         opening, terminal, changes, capital, fees, quantums = reconcile_action_cash(pages, plan)
+        funding_pages=(pages,)
     else:
         from .financial_action_history import FinancialActionHistoryV1, capture_action_segment
         require(type(history) is FinancialActionHistoryV1, 'typed complete prior action history required')
@@ -65,6 +66,9 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
         opening, terminal, changes, capital, fees, quantums = complete.reconcile()
         opening_ns = complete.segments[0].binding.executed.request.opening_ns
         history_metadata = complete.to_metadata()
+        funding_pages=tuple(s.pages for s in complete.segments)
+    from .financial_action_funding import native_action_funding
+    funding=native_action_funding(funding_pages,accounts=plan.accounts,currencies=tuple(quantums))
     currency = plan.reporting_currency
     quantum = quantums[currency]
     horizon = executed.request.closing_ns
@@ -81,6 +85,8 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
         net = {c: sum(changes[a, c] - capital[a, c] for a in scope.accounts) for c in quantums}
         costs = {c: sum(fees[a, c] for a in scope.accounts) for c in quantums}
         flows = {c: sum(capital[a, c] for a in scope.accounts) for c in quantums}
+        paid_funding=funding.for_accounts(scope.accounts)
+        funding_cost=funding.reporting_cost_count(scope.accounts,currency)
         pending = partition_pending(pages, scope, set(plan.accounts), terminal, currency)
         if any(value for c, value in flows.items() if c != currency):
             pending.append('capital:foreign-flow-conversion-basis-unavailable')
@@ -104,6 +110,7 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
             # already affects report-currency cash; a guessed FX fee is forbidden.
             allocated_fee=_amount(costs[currency], quantum) if not any(
                 value for c, value in costs.items() if c != currency) else None,
+            allocated_funding_cost=_amount(funding_cost,quantum) if funding_cost is not None else None,
             close_reason='NATIVE_OBLIGATIONS_AND_ACTUAL_CONVERSION_COMPLETE' if completed else None))
         rosters.append(ActionRosterV2(
             action_id=scope.action_id, outcome_ids=(row_id,), shared_net_adjustment=0.,
@@ -111,7 +118,7 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
         detail.append(dict(action_id=scope.action_id, accounts=list(scope.accounts),
                            strategy_id=scope.strategy_id, package_id=scope.package_id,
                            completion=completion.to_metadata(), native_net_counts=net,
-                           native_fee_counts=costs, native_capital_counts=flows))
+                           native_fee_counts=costs, native_capital_counts=flows,native_funding_counts=paid_funding))
     coverage = ReportingCoverageV1(result_identity=source_identity,
         producer='native_partitioned_actions_v2', profile=plan.completion,
         ledger='complete', retained_rows=len(rows), dropped_rows=0)
@@ -132,6 +139,7 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
             currency_quantums={c: str(q) for c, q in quantums.items()}, actions=detail,
             conversion='ACTUAL_NATIVE_CONVERSION_FOREIGN_CASH_REMAINS_PENDING',
             costs='SIGNED_NATIVE_CASH_BUCKETS_ONCE_CAPITAL_EXCLUDED',
+            funding_attribution=funding.to_metadata(),
             **({'history': history_metadata} if history_metadata is not None else {}),
             membership='DISJOINT_PHYSICAL_ACCOUNTS_LABELS_DO_NOT_PROVE_PACKAGE_LIFECYCLE'),
         contract=contract.to_metadata(), **reduce_ledger(ledger, contract).to_metadata())

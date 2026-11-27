@@ -1,6 +1,19 @@
 # General outcome and execution completion
 
-**Actual financial clock / current:** [report](FINANCIAL_CLOCK_AUTHORITY_REPORT.md)
+**Native action funding costs / current:** [report](NATIVE_ACTION_FUNDING_COSTS_REPORT.md)
+and [result](native_action_funding_costs_result.json) qualify715core/8c636c83
+with unchanged native11/ce66983b. Paid funding/adjustments use native
+current roots and actual posting/fee checks; imported action histories retain
+costs. Foreign funding activity stays scalar-unavailable without FX basis even
+when net zero.2298pure per source/target;52old report views/49saved accounts/
+3joined histories per reader;49available and3missing-history guards unchanged.
+Net/support/winrate/fees/completion unchanged;0new finance/native/build/replay.
+1088raw originals and all old failures/unknowns kept. Require native-action-
+funding-costs-20/exit-custody.json. Broader outcome/restore/native execution and
+whole completion remain required;noCI/release/default promotion.
+Earlier heads below are historical evidence, superseded only in named scope.
+
+**Historical checkpoint — Actual financial clock:** [report](FINANCIAL_CLOCK_AUTHORITY_REPORT.md)
 and [result](financial_clock_authority_result.json) qualify714core/ab25d7dc
 with native11/ce66983b. Actual dispatch binds original recorded/raw
 fill/correction roots to paid funding rights. Equal-availability opposite orders

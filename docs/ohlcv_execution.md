@@ -1,6 +1,11 @@
 # Choosing an OHLCV execution model
 
-**Actual financial clock / current:** [report](upgrades/q121-16/FINANCIAL_CLOCK_AUTHORITY_REPORT.md)
+**Native action funding costs / current:** [report](upgrades/q121-16/NATIVE_ACTION_FUNDING_COSTS_REPORT.md)
+adds actual native action funding allocation without changing net PnL, support,
+winrate or execution. Missing imported history and unproven foreign-cost scalar
+conversion stay unavailable. No financial replay/CI/release/default promotion.
+
+**Historical checkpoint — Actual financial clock:** [report](upgrades/q121-16/FINANCIAL_CLOCK_AUTHORITY_REPORT.md)
 qualifies actual dispatch attribution for corrected paid funding and fixes bust
 zero-slot reporting. Original failed report remains; corrected cold/installed
 trade/action denominators and costs reconcile. Broader outcome/native execution

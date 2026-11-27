@@ -57354,6 +57354,30 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native action funding costs current /2026-11-27UTC.**
+[Report](../docs/upgrades/q121-16/NATIVE_ACTION_FUNDING_COSTS_REPORT.md) /
+[result](../docs/upgrades/q121-16/native_action_funding_costs_result.json):715core/
+reused native11;2298pure source/per target,52old report views/49saved accounts/
+three joined histories per reader;49available and three missing-history guards.
+Native funding is allocated from current roots after actual posting/current fee
+checks; lifetime costs preserved;foreign scalar unavailable without FX basis,
+including zero-net/superseded foreign activity. Net/support/winrate/fees/completion
+unchanged;0new financial/native/fill/build/replay.1088original paths/all failures
+kept. Two full SHA reads/host cleanup/local commit gate exit. General outcome,
+restore/native margin/partial/async/FX/hedge remain required;whole completion false.
+NoCI/release/default promotion/main arb/orderbook/FFI phase.
+
+**Native action funding cost admission /2026-11-27UTC.**
+[Admission](../docs/upgrades/q121-16/NATIVE_ACTION_FUNDING_COSTS_ADMISSION.md) /
+[ADR](../docs/adr/ADR-Q121-020-native-action-funding-costs.md): allocate actual
+native Funding counts to physical actions and complete imported action histories;
+keep authoritative net, membership and winrate unchanged. Foreign cost conversion
+without recorded basis stays unavailable. Reuse original accounts/pages/reports;
+0new financial/native/Nautilus accounts/build. Pure/source/installed/cold, current
+artifact/migration and two-read host cleanup/local commit gate exit. Retained
+384+16MiB,scratch1GiB,5GiBreserve/one worker. Broader outcomes/restore/native
+execution remain required;noCI/release/default promotion/main arb/book/FFI work.
+
 **Actual financial clock/funded revision current /2026-11-27UTC.**
 [Report](../docs/upgrades/q121-16/FINANCIAL_CLOCK_AUTHORITY_REPORT.md) /
 [result](../docs/upgrades/q121-16/financial_clock_authority_result.json):714core/

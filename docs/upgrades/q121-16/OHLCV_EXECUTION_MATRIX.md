@@ -1,6 +1,19 @@
 # Current OHLCV execution and reporting matrix
 
-**Actual financial clock / current:** [report](FINANCIAL_CLOCK_AUTHORITY_REPORT.md)
+**Native action funding costs / current:** [report](NATIVE_ACTION_FUNDING_COSTS_REPORT.md)
+and [result](native_action_funding_costs_result.json) qualify715core/8c636c83
+with unchanged native11/ce66983b. Paid funding/adjustments use native
+current roots and actual posting/fee checks; imported action histories retain
+costs. Foreign funding activity stays scalar-unavailable without FX basis even
+when net zero.2298pure per source/target;52old report views/49saved accounts/
+3joined histories per reader;49available and3missing-history guards unchanged.
+Net/support/winrate/fees/completion unchanged;0new finance/native/build/replay.
+1088raw originals and all old failures/unknowns kept. Require native-action-
+funding-costs-20/exit-custody.json. Broader outcome/restore/native execution and
+whole completion remain required;noCI/release/default promotion.
+Earlier heads below are historical evidence, superseded only in named scope.
+
+**Historical checkpoint — Actual financial clock:** [report](FINANCIAL_CLOCK_AUTHORITY_REPORT.md)
 and [result](financial_clock_authority_result.json) qualify714core/ab25d7dc
 with native11/ce66983b. Actual dispatch binds original recorded/raw
 fill/correction roots to paid funding rights. Equal-availability opposite orders
@@ -14,7 +27,7 @@ All earlier heads below are historical evidence, superseded only in named scope.
 
 ## Current contract and successor authority
 
-The current714core/native11 pair is identified above and in the machine result.
+The current715core/native11 pair is identified above and in the machine result.
 Rows name retained original controls, unchanged numeric source joins and current
 pure/installed gates; they do not represent a new replay of every old account.
 
@@ -33,8 +46,9 @@ P0–P3 retain the original saved gate/oracle joins below. Named native closeout
 immutable-request restore and supplied/model revision successor reports replace
 their earlier narrow pending statements. Broad imported outcome, durable cross-
 feature and native execution obligations stay OPEN. The current artifact gate is
-the corrected714core/native11 pair,2250pure tests per target, original12account
-controls and both cold readbacks. Earlier8a2f/351pure and other distribution rows
+the715core/native11 pair,2298pure tests per target and52retained report views per
+cold reader, with0new financial execution. Native19's12original controls retain
+their separate accounting scope. Earlier8a2f/351pure and other distribution rows
 are historical artifacts, not current acceptance.
 
 ## Historical checkpoints and original gate descriptions
@@ -369,7 +383,7 @@ report; prior installed counts below are not new executions on the latest pair.
 | Recorded callback/cancel/retry | [Lifecycle](RECORDED_LIFECYCLE_PUBLIC_REPORT.md), [algorithm](RECORDED_ALGORITHM_PUBLIC_REPORT.md) | Original complete output/error witnesses joined; pending policy/debt is preserved even when money is flat |
 | Selected WFO policy/holdout | INTRABAR_POLICY_HANDOFF_REPORT: 27 saved requests, two holdout accounts, identical audit/minimal money | Named reset-flat handoff done; continuous carried deployment is not supplied by this fixture |
 | Official episode/action display/export | [FillReplay](EXECUTED_OUTCOMES_REPORTING_REPORT.md), [callback](EVENT_OUTCOMES_CALLBACK_REPORT.md), [scope](WFO_OUTCOME_SCOPE_REPORT.md), [older installed pair](INSTALLED_EXECUTION_REPORT.md) | Unchanged producers/reducers and original complete saved witnesses joined; new Rust factory net counts/PnL/win rates verified on both current targets |
-| Current artifacts/migration | [Actual clock report](FINANCIAL_CLOCK_AUTHORITY_REPORT.md), [result](financial_clock_authority_result.json), current installed/cold receipts | Corrected714core/native11;2250pure per target;12original accounts/21fills. All older pair rows retain their historical evidence; no completed financial replay. Host terminal gates exit. |
+| Current artifacts/migration | [Native action costs](NATIVE_ACTION_FUNDING_COSTS_REPORT.md), [result](native_action_funding_costs_result.json), current installed/cold receipts |715core/reused native11;2298pure per target,52original report views including three unchanged missing-history guards;0new financial execution. Earlier artifact pairs retain historical scopes. |
 | Matched performance and broader continuity | Original 16.7 R04/R05 and per-record dispositions | Not closed by these tiny conformance controls. R05 stays numerical INCONCLUSIVE; no universal runtime, continuous carried deployment or arbitrary causal strategy claim |
 
 The 26 retained gate groups have two private join receipts:
@@ -404,7 +418,7 @@ and included in the current530-distinct-node qualification.
 | Correction | Committed revised facts prove fill/order lineage; actual clock V2 qualifies corrected paid funding for the named flat-origin linear contract. Supplied/model V2/V3 claims have separate qualified action/account contracts. Broad product/FX trade composition is not certified by aggregate cash. |
 | Async completion | FinancialActionPlanV2 supplies predeclared disjoint physical-account action partitions and checks native pending obligations/actual conversion. V1 remains the single-account contract. Arbitrary shared-owner strategy/package attribution and earlier async snapshots remain work. |
 | Scope | `closed_outcomes(start_ns=...,end_ns=...)` selects native lifetime closures and complete costs at the original knowledge horizon. It is not earlier as-of evaluation or an earlier async obligation snapshot. Missing lifetime or unmatched scope-end open valuation stays unavailable. |
-| Cost | Native fees/funding once; slippage stays embedded in fills, capital/principal excluded. Bust with fee1/funding−5 has no trade and one physical action−6; unallocated costs remain explicit. General imported/product/FX capital attribution remains work. |
+| Cost | Native current fees/funding once, per-root cash/fee checks and complete imported action history. No second subtraction from authoritative net. Foreign nonzero funding activity, including offsetting or superseded facts, needs recorded FX basis for a scalar; native counts remain explicit. Broader imported/product/FX capital attribution remains work. |
 
 These boundaries are acceptance conditions, not newly approved scope reductions.
 The outcome/accounting successor recorded530 distinct Python tests,899 engine/340 bridge units,

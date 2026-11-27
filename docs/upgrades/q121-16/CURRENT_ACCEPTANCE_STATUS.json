@@ -73,7 +73,7 @@
     ],
     "postpublication_operational_failure_scope": "readonly plan-hunk counter; zero staging/source/account mutation"
   },
-  "current_scope_head": "financial_actual_clock_authority",
+  "current_scope_head": "native_action_funding_costs",
   "native_forced_closeout": {
     "status": "SCOPED_NATIVE_CLOSEOUT_INSTALLED_QUALIFIED_EXIT_CUSTODY_REQUIRED",
     "base_commit": "4d773b364c95efe84d846002f1c147a045001e25",
@@ -1352,7 +1352,9 @@
     "docs/upgrades/q121-16/MODELED_SETTLEMENT_REPRICE_REPORT.md",
     "docs/upgrades/q121-16/modeled_settlement_reprice_result.json",
     "docs/upgrades/q121-16/FINANCIAL_CLOCK_AUTHORITY_REPORT.md",
-    "docs/upgrades/q121-16/financial_clock_authority_result.json"
+    "docs/upgrades/q121-16/financial_clock_authority_result.json",
+    "docs/upgrades/q121-16/NATIVE_ACTION_FUNDING_COSTS_REPORT.md",
+    "docs/upgrades/q121-16/native_action_funding_costs_result.json"
   ],
   "claims": {
     "allowed": [
@@ -9958,6 +9960,12 @@
       "result": "docs/upgrades/q121-16/financial_clock_authority_result.json",
       "required_terminal": ".maturin/q121-16-8/attempt-002/financial-clock-authority-19/exit-custody.json",
       "whole_requested_program_complete": false
+    },
+    "native_action_funding_costs": {
+      "report": "docs/upgrades/q121-16/NATIVE_ACTION_FUNDING_COSTS_REPORT.md",
+      "result": "docs/upgrades/q121-16/native_action_funding_costs_result.json",
+      "required_terminal": ".maturin/q121-16-8/attempt-002/native-action-funding-costs-20/exit-custody.json",
+      "whole_requested_program_complete": false
     }
   },
   "contracts_changed": [
@@ -11470,5 +11478,63 @@
     "ci_release_push_calls": 0,
     "report": "docs/upgrades/q121-16/FINANCIAL_CLOCK_AUTHORITY_REPORT.md",
     "required_terminal": ".maturin/q121-16-8/attempt-002/financial-clock-authority-19/exit-custody.json"
+  },
+  "native_action_funding_costs": {
+    "status": "SCOPED_NATIVE_ACTION_FUNDING_COSTS_INSTALLED_QUALIFIED_EXIT_CUSTODY_REQUIRED",
+    "base_commit": "1547745d7cdef0433c330705b46882bd51331a61",
+    "lane": ".maturin/q121-16-8/attempt-002/native-action-funding-costs-20",
+    "source_members": 715,
+    "pure_nodes_per_source_and_target": 2298,
+    "native_source_inputs_reused": 510,
+    "native_builds": 0,
+    "new_public_calls": 0,
+    "new_native_instances": 0,
+    "new_fills": 0,
+    "core_producers": 2,
+    "sdist_wheel_rebuilds": 2,
+    "core_artifacts": {
+      "sdist": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/native-action-funding-costs-20/producer-repaired/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "b354a4e3371c55209b4694fdacf0378327700c321c750f573b4648ccf6414dc6"
+      },
+      "sdist-wheel": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/native-action-funding-costs-20/producer-repaired/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "8c636c83ebdd2af85e2dc99b82f410385a6b97bd27fb37052f029e9b7bfbc63a"
+      },
+      "wheel": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/native-action-funding-costs-20/producer-repaired/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "8c636c83ebdd2af85e2dc99b82f410385a6b97bd27fb37052f029e9b7bfbc63a"
+      }
+    },
+    "native_wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/financial-clock-authority-19/native11/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "native_wheel_sha256": "ce66983bf7a53893bc37cd91d0cb7b12cfb2693009e3810805c93dc74000612f",
+    "native_elf_sha256": "e6a636040f66edc4deb1154fba00bc09af7d84b574898ed6885d288e8e0b72d8",
+    "installed_targets": {
+      "sdist-wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/native-action-funding-costs-20/consumers-repaired/sdist-wheel/site",
+      "wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/native-action-funding-costs-20/consumers-repaired/wheel/site"
+    },
+    "historical_report_views_per_target": 52,
+    "original_accounts_reused_per_target": 49,
+    "joined_histories_per_target": 3,
+    "available_views": 49,
+    "guarded_missing_import_history_views": 3,
+    "current_raw_original_union": 1088,
+    "original_action_net_support_winrate_fee_and_completion_unchanged": true,
+    "native_action_funding_current_vintage_and_per_root_postings_qualified": true,
+    "foreign_offsetting_and_superseded_activity_scalar_unavailable_without_fx_basis": true,
+    "nonzero_paid_funding_across_imported_owner_pure_control_qualified": true,
+    "unchanged_python_members": 711,
+    "unchanged_rust_inputs": 510,
+    "exact_moved_fee_vintage_and_singleton_net_kernel": true,
+    "completed_financial_replays": 0,
+    "inherited_unknown_debits_preserved": true,
+    "inherited_missing_raw_complete_books": 1,
+    "general_outcome_complete": false,
+    "general_durable_restore_complete": false,
+    "native_general_margin_partial_async_fx_hedge_complete": false,
+    "whole_requested_program_complete": false,
+    "ci_release_push_calls": 0,
+    "report": "docs/upgrades/q121-16/NATIVE_ACTION_FUNDING_COSTS_REPORT.md",
+    "required_terminal": ".maturin/q121-16-8/attempt-002/native-action-funding-costs-20/exit-custody.json"
   }
 }

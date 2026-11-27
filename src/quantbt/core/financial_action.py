@@ -175,6 +175,9 @@ def financial_action_metrics(result):
             history=result.metadata.get("financial_action_history_v1"))
     account,currency,quantum,opening,net,fee,capital=_cash(pages)
     validate_financial_units(metadata,pages,currency)
+    from .financial_action_funding import native_action_funding
+    funding=native_action_funding((pages,),accounts=(account,),currencies=(currency,))
+    funding_count=funding.for_accounts((account,))[currency]
     pending=_pending(pages)
     from .financial_action_orders import order_obligations
     extra,order_identity=order_obligations(result,account)
@@ -197,6 +200,7 @@ def financial_action_metrics(result):
     row=RecordedOutcome(trade_id=row_id,symbol='whole-account:'+str(account),side='mixed',currency=f'currency:{currency}',
         opened_at_ns=executed.request.opening_ns,closed_at_ns=None if pending else horizon,close_sequence=0,
         action_id=name,net_pnl=_amount(net,quantum),allocated_fee=_amount(fee,quantum),
+        allocated_funding_cost=_amount(-funding_count,quantum),
         close_reason=None if pending else 'OBSERVED_ALL_OBLIGATIONS_DISCHARGED_AT_DECLARED_HORIZON')
     coverage=ReportingCoverageV1(result_identity=source_identity,producer='native_whole_request_action_v1',
         profile='complete-native-obligations-and-cash-v1',ledger='complete',retained_rows=1,dropped_rows=0)
@@ -213,5 +217,6 @@ def financial_action_metrics(result):
         result_identity=source_identity,source=dict(schema='quantbt.financial-action-source.v1',
             plan_identity=binding.plan.identity,request_identity=executed.request.identity,audit_identity=pages.identity,
             completion=completion.to_metadata(),net_native_count=net,fee_native_count=fee,external_capital_count=capital,
+            funding_native_count=funding_count,funding_attribution=funding.to_metadata(),
             costs='NATIVE_CASH_BUCKETS_ONCE_NOT_EQUITY_OR_ORDER_COMPLETION',order_identity=order_identity),
         contract=contract.to_metadata(),**reduced)
