@@ -22,6 +22,9 @@ from .apf import (APF, APFPlan, APFResult, QuantBTDiagnostics, EvidenceBudget, E
                   EvidenceManifest, RunKey, DirectoryEvidenceSource, InMemoryEvidenceSource,
                   ResolverEvidenceSource, LegacyEvidenceAdapter, evidence_from_backtest_result)
 from .quick_context import QuickContextV1, QuickSourceAccessV1, QuickStateV1
+from .quick_efficiency import (
+    QuickCloseV1, QuickEfficiencyRuleV1, QuickEfficiencyTapeV1, build_quick_efficiency_tape,
+)
 
 __all__ = ["AccessPolicy", "AccessWitness", "AlphaDiagnostics", "AlphaDiagnosticReport",
     "DiagnosticAdvice", "DiagnosticAnalysis", "DiagnosticBudget", "DiagnosticContext",
@@ -36,4 +39,5 @@ __all__ = ["AccessPolicy", "AccessWitness", "AlphaDiagnostics", "AlphaDiagnostic
     "continuous_donor_target", "APF", "APFPlan", "APFResult", "QuantBTDiagnostics", "EvidenceBudget",
     "EvidenceBundle", "EvidenceManifest", "RunKey", "DirectoryEvidenceSource", "InMemoryEvidenceSource",
     "ResolverEvidenceSource", "LegacyEvidenceAdapter", "evidence_from_backtest_result",
-    "QuickContextV1", "QuickSourceAccessV1", "QuickStateV1"]
+    "QuickContextV1", "QuickSourceAccessV1", "QuickStateV1",
+    "QuickCloseV1", "QuickEfficiencyRuleV1", "QuickEfficiencyTapeV1", "build_quick_efficiency_tape"]

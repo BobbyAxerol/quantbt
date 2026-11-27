@@ -10,7 +10,9 @@ later delivery slices. [RI-02 plan](../../upgrade/implement.md#ri-02)
 ## Inputs And Rights
 
 Use an exact APF `RunKey`, `APFPlan`, one `QuickContextV1` and a current
-`AccessPolicy`. Built-in in-memory, directory and trusted resolver sources
+`AccessPolicy`. For a completed-close trend-efficiency context, use the
+[Quick tape producer](RI_QUICK_EFFICIENCY_TAPE.md). Built-in in-memory,
+directory and trusted resolver sources
 authorize the pinned account manifest and its declared source revisions before
 loading its tables, including duplicate archive copies. Both plan and policy
 must permit the account at the requested cutoff. Quick accepts descriptive

@@ -59722,9 +59722,9 @@ journal/report contract, preserving failed and partial attempts.
 <a id="ri-v12-companion"></a>
 ## Regime Intelligence V1.2 Companion To Q121
 
-**Status:** `PLAN_APPROVED / RI-01_APPROVED_COMPLETE / RI-02_QUICK_REVIEW_READY`.
-The owner accepted RI-01 and approved the Quick scope of RI-02 on
-27 November 2026 UTC. RI-03 through RI-12 are `PLANNED`. The companion extends
+**Status:** `PLAN_APPROVED / RI-01_APPROVED_COMPLETE / RI-02_QUICK_APPROVED_COMPLETE / RI-03_QUICK_REVIEW_READY`.
+The owner accepted RI-02 Quick and approved RI-03 Quick on 27 November 2026 UTC.
+RI-04 through RI-12 are `PLANNED`. The companion extends
 the existing [16-phase Q121 plan](#q121-phase-map)
 and uses its execution, accounting, preparation, WFO, results, and audit owners.
 RI starts with read-only research diagnostics. Experiments use explicit requests
@@ -59860,7 +59860,7 @@ work. Retain the original source map and observations with their dispositions.
 <a id="ri-02"></a>
 ### RI-02 — Canonical Evidence, Clocks And Hygiene
 
-**Status / entry:** `QUICK_SCOPE_REVIEW_READY / FULL_TRACK_OPEN`. Requires RI-01
+**Status / entry:** `QUICK_APPROVED_COMPLETE / FULL_TRACK_OPEN`. Requires RI-01
 and qualified Q121 clock, result
 and economics contracts from [02](#q121-02), [03](#q121-03), [04](#q121-04),
 [05](#q121-05), [08](#q121-08) and [15](#q121-15) as applicable.
@@ -59907,7 +59907,7 @@ baseline. Scratch is zero, with an observed gain of 1,470,464 free bytes.
 profiles, installed artifacts with RI changes, state producers, state reducers
 and dossier remain open. No new scientific result or capability promotion
 follows from this source preflight. Compare shared APF/clock changes if Q121
-advances. Quick closeout is awaiting owner acceptance.
+advances. The owner accepted the Quick closeout on 27 November 2026 UTC.
 
 **Rollback:** Disable the new adapter binding or select the prior compatible
 version. Retain original archives and route receipts.
@@ -59915,7 +59915,7 @@ version. Retain original archives and route receipts.
 <a id="ri-03"></a>
 ### RI-03 — Regime Tape And Transparent Providers
 
-**Status / entry:** `PLANNED`. Requires RI-02 clocks and relevant
+**Status / entry:** `QUICK_SCOPE_REVIEW_READY / FULL_TRACK_OPEN`. Requires RI-02 clocks and relevant
 [Q121-02](#q121-02), [03](#q121-03) and [13](#q121-13) owners.
 
 **Detailed guide:** [RI-03](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-03--regime-tape-and-transparent-model-providers)
@@ -59929,6 +59929,30 @@ duration eligibility.
 **Tests / exit:** TAG-01–10, applicable CLK and V11/V12 records. Check warmup,
 past thresholds, confirmation, unknown and namespace changes. Certify emission
 parity across chunks/resume only for the provider tuple with the required state.
+
+**RI-03 Quick admission:** Attempt `001` uses RI `625994e` and Q121
+`353fa51`. Bind one immutable `QuickContextV1` tape to the guide's transparent
+close-to-close trend-efficiency ratio with explicit thresholds and age limit.
+Require authorized completed observations and a registered rule, reject
+ambiguous chronology, and preserve warmup, gaps, flat input, late delivery,
+expiry and unchanged eligible prefixes. Test handoff through RI-02 preflight.
+Use one worker, 128 MiB peak, 8 MiB retained, 120 MiB scratch and 5 GiB
+free reserve. Source tests only. Stateful provider, checkpoint/replay, fitting,
+financial execution and installed Quick qualification remain outside this slice.
+
+**Quick closeout:** The
+[immutable trend-efficiency tape](../docs/diagnostics/RI_QUICK_EFFICIENCY_TAPE.md)
+emits the existing Quick context from authorized completed closes and a
+frozen rule. It retains explicit warmup, gap, missing, flat and expired
+states and verifies the RI-02 handoff. **23 producer/public integration and
+311 owner regression source cases passed**. Cleanup rechecked 37 protected
+paths twice, leaves zero scratch and observed 716,800 free bytes gained.
+[RI-03 Quick report](../docs/upgrades/ri/ri-03-quick-report.md) ·
+[Machine results](../docs/upgrades/ri/ri-03-quick-report.json)
+
+**Debt / gaps:** Multi-axis/provider coverage, state stability and episode
+age, stateful chunk/resume and installed Quick are open. Source preflight
+and account economics are unchanged. Quick closeout awaits owner acceptance.
 
 **Rollback:** Disable the affected provider adapter. Keep prior sealed tapes
 and their original vintage and usage rights.
@@ -60144,7 +60168,7 @@ installed artifacts, backtests and performance gates are `NOT_RUN`.
 <a id="ri-next-approval"></a>
 ### Next Owner Approval
 
-**Requested:** Accept the completed Quick scope of [RI-02](#ri-02), with the
-recorded residual full-track work. The proposed next admission is
-[RI-03](#ri-03) Quick for the immutable tape producer and transparent rules on
-one declared axis. RI-03 needs separate owner approval.
+**Requested:** Accept [RI-03 Quick](#ri-03) with the recorded residual gates.
+The proposed next admission is [RI-04 Quick](#ri-04) for state attribution,
+conditional returns and observed contiguous episodes on the approved
+single-account path. RI-04 needs separate owner approval.
