@@ -199,6 +199,10 @@ pub(crate) fn merge(
                 settlement: unsigned(*id)?,
                 count: *n,
             },
+            ("claim_revision_v2", [id, total]) => ProductActionV1::ClaimRevisionV2 {
+                settlement: unsigned(*id)?,
+                revised_total: *total,
+            },
             ("risk", []) if !request.is_none() => ProductActionV1::Risk(risk(&request, frame)?),
             _ => return Err(err("unsupported product action/payload")),
         };

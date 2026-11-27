@@ -1,5 +1,17 @@
 # Current OHLCV execution and reporting matrix
 
+**Supplied claim total revision / current:** [report](PENDING_CLAIM_REVISION_REPORT.md)
+and [result](pending_claim_revision_result.json) qualify711core/d70bf155
+with native09/2d680136. Versioned supplied claim totals support
+partial/full payments and sign reversal without fake cash or fills.2158pure per
+source/installed target;966+166Rust/36product/6recorded/12session safety PASS.
+18public calls/three two-process continuations/27new fills; exact closed-action
+nets3/−7/22/9.05/19. Source invalid-reader report repaired cold,0financial replay.
+962original paths kept, including all prior failures/unknown debits.
+Require pending-claim-revision-17/exit-custody.json. Automatic fill-dependent
+settled claim restatement, general outcome/append/native execution remain required;
+whole completion false. NoCI/release/default promotion. Earlier entries are historical.
+
 **Product fill revision / current:** [report](PRODUCT_FILL_REVISION_REPORT.md)
 and [result](product_fill_revision_result.json) qualify710core/e7b2618b
 with native08/defac09a. Raw correction of order-owned fills now

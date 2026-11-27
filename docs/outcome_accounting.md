@@ -1,5 +1,11 @@
 # Closed outcomes and recorded accounting
 
+**Supplied claim total revision / current:** [report](upgrades/q121-16/PENDING_CLAIM_REVISION_REPORT.md)
+documents versioned supplied claim TOTAL remeasurement, actual paid cash and
+currency-safe PnL/received/restore tests. Existing endpoints/shared native journal
+are reused. Automatic fill-dependent settled claim revision and general outcome/
+execution remain required; this is not whole endpoint acceptance. NoCI/release.
+
 **Product fill revision / current:** [report](upgrades/q121-16/PRODUCT_FILL_REVISION_REPORT.md)
 documents the fixed raw-order correction bypass, versioned native admission,
 pre-settlement product revisions, fee-only settled revisions and actual installed

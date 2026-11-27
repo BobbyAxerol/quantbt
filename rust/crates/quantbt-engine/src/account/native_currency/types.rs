@@ -332,6 +332,19 @@ pub enum FinancialOperationKindV1 {
         target: u64,
         replacement: Box<FinancialOperationV1>,
     },
+    /// Append-only authoritative claim TOTAL revision, with no cash payment.
+    /// Keep this variant last: durable V1 variant indices remain unchanged.
+    PendingSettlementRevisionV2 {
+        account: AccountId,
+        instrument: InstrumentId,
+        settlement_operation_id: u64,
+        settlement_id: u64,
+        currency: CurrencyId,
+        previous_total: i64,
+        revised_total: i64,
+        previous_remaining: i64,
+        revised_remaining: i64,
+    },
 }
 
 #[derive(Clone, Debug, PartialEq)]

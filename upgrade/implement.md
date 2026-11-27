@@ -57354,6 +57354,27 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Supplied pending claim total revision current /2026-11-27UTC.**
+[Report](../docs/upgrades/q121-16/PENDING_CLAIM_REVISION_REPORT.md) /
+[result](../docs/upgrades/q121-16/pending_claim_revision_result.json):
+711core/native09;2158pure per source/target,966+166Rust/36product/6recorded/
+12session safety PASS.18public calls/three durable pairs/27new fills,0new unknown
+prefixes; all inherited unknowns remain. Supplied total revisions conserve paid
+cash and native currency PnL; source reader repaired from original,0finance replay.
+Two core generations/one native producer retained. Exact custody/cleanup/local
+commit required. Automatic fill-dependent settled claims/general outcome/append/
+native margin/partial/async/FX/hedge remain required. NoCI/release/default promotion.
+
+**Pending product claim revision admission /2026-11-27UTC.**
+[Contract](../docs/upgrades/q121-16/PENDING_CLAIM_REVISION_ADMISSION.md) /
+[ADR](../docs/adr/ADR-Q121-017-pending-product-claim-revision.md):
+extend the existing native journal for supplied revised TOTAL claim authority,
+including partial payments/overpayment/sign reversal without fabricated cash.
+Source literal controls first; finite actual/installed/durable roster before
+dispatch. Dependent fill-price/quantity restatement remains separate required
+composition, not silently PASS.640+16MiBretained,4GiBscratch,one worker/thread,
+5GiBreserve; exact custody/cleanup/local commit. NoCI/release/default promotion.
+
 **Product fill revision current /2026-11-27UTC.**
 [Report](../docs/upgrades/q121-16/PRODUCT_FILL_REVISION_REPORT.md) /
 [result](../docs/upgrades/q121-16/product_fill_revision_result.json):

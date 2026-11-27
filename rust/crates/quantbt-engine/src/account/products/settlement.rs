@@ -228,7 +228,8 @@ impl CarrySessionV1 {
                 let claim = state.products.claims.get_mut(settlement).ok_or(
                     FinancialErrorV1::InvalidInput("unknown corrected settlement"),
                 )?;
-                if event.revision <= claim.revision || claim.remaining != 0 {
+                if event.revision <= claim.revision || claim.remaining != 0
+                    || self.account().has_product_claim_revision_v2(*settlement) {
                     return Err(FinancialErrorV1::UnsupportedCorrection);
                 }
                 ops.push(Self::operation(
@@ -250,6 +251,9 @@ impl CarrySessionV1 {
                 row.action = 6;
                 row.amount = *count;
                 row.fixing = *settlement;
+            }
+            A::ClaimRevisionV2 { settlement, revised_total } => {
+                self.revise_product_claim_v2(event, *settlement, *revised_total, state, ops, row)?;
             }
             _ => return Err(FinancialErrorV1::InvalidInput("product lifecycle action")),
         }

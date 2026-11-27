@@ -8,6 +8,7 @@ mod fees;
 mod history;
 mod operations;
 mod product_operations;
+mod claim_revision;
 mod replay;
 mod transaction;
 mod types;

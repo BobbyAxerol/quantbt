@@ -123,6 +123,10 @@ _OP_KINDS.update(
             "account:u instrument:u price:d close:b pending:b "
             "payout_currency:u payout_count:s"
         ),
+        "PendingSettlementRevisionV2": _spec(
+            "account:u instrument:u settlement_operation_id:u settlement_id:u currency:u "
+            "previous_total:s revised_total:s previous_remaining:s revised_remaining:s"
+        ),
         "Fee": _spec("account:u"),
         "SettledCashflow": _spec("account:u channel:t currency:u count:s"),
         "Reserve": _spec("reservation_id:u account:u parent_id:u package_id:u"),

@@ -456,6 +456,11 @@ impl FinancialAccountV1 {
                     account,
                     instrument,
                     ..
+                }
+                | FinancialOperationKindV1::PendingSettlementRevisionV2 {
+                    account,
+                    instrument,
+                    ..
                 } => posting.key == (account, instrument),
                 FinancialOperationKindV1::Correction { .. } => true,
                 _ => false,
@@ -482,6 +487,11 @@ impl FinancialAccountV1 {
                 ..
             }
             | FinancialOperationKindV1::PositionSettlement {
+                account,
+                instrument,
+                ..
+            }
+            | FinancialOperationKindV1::PendingSettlementRevisionV2 {
                 account,
                 instrument,
                 ..

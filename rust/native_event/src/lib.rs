@@ -43,6 +43,7 @@ mod package_scenario_work;
 mod prepared_evaluation;
 mod product_output;
 mod product_fill_revision;
+mod pending_claim_revision;
 mod order_financial_revision;
 mod product_request;
 #[cfg(feature = "qms-numeric-candidate")]
@@ -118,6 +119,7 @@ fn capabilities(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
     values.set_item("native_wfo_signal_actual_work_v1", true)?;
     values.set_item("financial_revised_audit_v1", true)?;
     values.set_item("financial_product_fill_revision_v1", true)?;
+    values.set_item("financial_product_claim_revision_v2", true)?;
     values.set_item("order_raw_correction_authority_v1", true)?;
     values.set_item("financial_bar_controller_actual_work_v1", true)?;
     values.set_item("native_event_chronological_step_v1", true)?;
@@ -10452,6 +10454,7 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
         module
     )?)?;
     module.add_function(wrap_pyfunction!(product_fill_revision::financial_product_fill_revision_descriptor_v1,module)?)?;
+    module.add_function(wrap_pyfunction!(pending_claim_revision::financial_product_claim_revision_descriptor_v2,module)?)?;
     module.add_function(wrap_pyfunction!(order_financial_revision::order_financial_correction_authority_descriptor_v1,module)?)?;
     module.add_class::<financial_output::FinancialReplayOutputCore>()?;
     module.add_class::<financial_work::FinancialActualWorkCore>()?;

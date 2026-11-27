@@ -106,6 +106,11 @@ pub enum ProductActionV1 {
         count: i64,
     },
     Risk(risk::ProductRiskRequestV1),
+    /// Supplied revised TOTAL; actual prior payments remain immutable.
+    ClaimRevisionV2 {
+        settlement: u64,
+        revised_total: i64,
+    },
 }
 use super::risk;
 #[derive(Clone, Debug, PartialEq)]

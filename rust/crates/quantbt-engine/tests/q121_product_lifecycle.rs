@@ -1086,3 +1086,6 @@ fn delayed_variation_keeps_mark_role_and_requires_unchanged_position_vintage() {
 
 #[path = "product_fill_revision/mod.rs"]
 mod fill_revision;
+
+#[path = "pending_claim_revision/mod.rs"]
+mod pending_claim_revision;
