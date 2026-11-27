@@ -98,6 +98,17 @@ def _summary(mode,payload):
 class ResearchDecisionReport:
     record: Record
 
+    @staticmethod
+    def qualify_forward_origin(evidence, *, access, catalog, registration_ref, evidence_ref,
+                               cutoff_order=None, max_report_bytes=4 * 1024**2):
+        """Read the registered origin, decision vintage and paired label readiness."""
+        from .forward_evidence import qualify_forward_origin
+
+        return qualify_forward_origin(
+            evidence, access=access, catalog=catalog, registration_ref=registration_ref,
+            evidence_ref=evidence_ref, cutoff_order=cutoff_order, max_report_bytes=max_report_bytes,
+        )
+
     @classmethod
     def from_result(cls,result,*,access,source_ref,role='diagnostic_development',**options):
         """Read a completed public result; no automatic access or execution."""

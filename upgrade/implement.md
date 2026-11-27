@@ -59722,9 +59722,9 @@ journal/report contract, preserving failed and partial attempts.
 <a id="ri-v12-companion"></a>
 ## Regime Intelligence V1.2 Companion To Q121
 
-**Status:** `PLAN_APPROVED / RI-01_APPROVED_COMPLETE / RI-02_QUICK_APPROVED_COMPLETE / RI-03_QUICK_APPROVED_COMPLETE / RI-04_QUICK_APPROVED_COMPLETE / RI-11_QUICK_APPROVED_COMPLETE / RI-Q_SCOPED_APPROVED_COMPLETE / RI-05_EVIDENCE_APPROVED_COMPLETE / RI-06_EVIDENCE_REVIEW_READY`.
-The owner accepted the RI-05 evidence qualification and approved initial RI-06
-evidence qualification on 27 November 2026 UTC. RI-07 through RI-10 and RI-12
+**Status:** `PLAN_APPROVED / RI-01_APPROVED_COMPLETE / RI-02_QUICK_APPROVED_COMPLETE / RI-03_QUICK_APPROVED_COMPLETE / RI-04_QUICK_APPROVED_COMPLETE / RI-11_QUICK_APPROVED_COMPLETE / RI-Q_SCOPED_APPROVED_COMPLETE / RI-05_EVIDENCE_APPROVED_COMPLETE / RI-06_EVIDENCE_APPROVED_COMPLETE / RI-07_EVIDENCE_REVIEW_READY`.
+The owner accepted RI-06 evidence qualification and approved initial RI-07
+evidence qualification on 27 November 2026 UTC. RI-08 through RI-10 and RI-12
 are `PLANNED`. The companion extends
 the existing [16-phase Q121 plan](#q121-phase-map)
 and uses its execution, accounting, preparation, WFO, results, and audit owners.
@@ -60090,7 +60090,7 @@ underlying events, financial outcome and previously published evidence refs.
 <a id="ri-06"></a>
 ### RI-06 — Parameter By Regime Panel And Geometry
 
-**Status / entry:** `EVIDENCE_SCOPE_REVIEW_READY / FULL_TRACK_OPEN`. Requires RI-03/04 and shared geometry and trial
+**Status / entry:** `EVIDENCE_APPROVED_COMPLETE / FULL_TRACK_OPEN`. Requires RI-03/04 and shared geometry and trial
 evidence from [Q121-13](#q121-13) and [15](#q121-15).
 
 **Detailed guide:** [RI-06](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-06--param--regime-landscape-geometry-and-environment-bridge)
@@ -60159,7 +60159,7 @@ contracts and plan hunks.
 **Debt / gaps:** RI-06 retains per-regime cells, comparable realized paths
 and partition vintages, and the downstream interaction, geometry, channel
 and oracle/cross-fitted gates. New installed and integrated-base proof
-remains open. RI-06 evidence awaits owner acceptance.
+remains open. The owner accepted the RI-06 evidence slice on 27 November 2026 UTC.
 
 **Rollback:** Disable the RI panel/channel binding. Continue to read original
 trial ledgers and existing geometry results under their recorded contracts.
@@ -60167,7 +60167,7 @@ trial ledgers and existing geometry results under their recorded contracts.
 <a id="ri-07"></a>
 ### RI-07 — Forward Transfer And Relative Response
 
-**Status / entry:** `PLANNED`. Requires RI-03/06 and eligible matured origins
+**Status / entry:** `EVIDENCE_SCOPE_REVIEW_READY / FULL_TRACK_OPEN`. Requires RI-03/06 and eligible matured origins
 with applicable [Q121-03](#q121-03) and [15](#q121-15) support.
 
 **Detailed guide:** [RI-07](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-07--forward-transfer-and-time-edge-research)
@@ -60180,6 +60180,66 @@ and repeated-look lineage, cost, materiality and model sensitivity.
 **Tests / exit:** FWD-01–12 and linked V11/V12 records. Check grouped purging,
 frozen roles, null/positive/cost controls, matched feature comparators and
 all-origin failure accounting. Publish verdicts within observed support.
+
+**RI-07 evidence admission:** Attempt `001` uses RI `88db498` on
+Q121 `353fa51`. The parallel Q121 checkout is `ed410fe` with pending /34
+live risk. The detached follow-up `f2636b3` owns original WFO work capture
+and native/runtime accounting. Git and the handoffs show separate unified
+plan hunks and separate execution versus archived origin/decision contracts.
+RI owns the opt-in readback and its existing catalog grant boundary. Q121
+owns actual executions, callbacks and risk. Apply the accepted Q121 base
+first at integration and repeat affected archive/decision/RI gates.
+
+**Admitted evidence / exit:** Read one registered original Mode 4 origin
+at a time through `ResearchDecisionReport`, `FoldDecisionEvidence`, QMS
+`MetaTask` and `SealedTaskRevision`. Independently register the exact
+family, origin and forward window, plus the native anchor and proposed or
+applied comparison role before the original information cutoff. Bind the
+decision and exact revision to a separate catalog grant with its original
+role and availability. Use QMS publication ordering and preserve nominal
+maturity, label availability and revision publication as distinct clocks.
+Record missing, failed and same-evaluation dispositions. Reject source,
+window, vintage, grant and cutoff mismatches. Use a retained public
+synthetic original-record example and scoped source regressions. Record
+the missing forward response and actual policy evidence without computing
+an effect, choosing parameters, changing the history/selector or running
+a strategy. This slice uses development diagnostic catalog access.
+Independent validation, full grouping/purge/embargo, matched arms and
+real alpha, new execution, fits, builds and installations stay open.
+
+**Resources:** One worker, 128 MiB peak, 16 MiB retained, 112 MiB scratch,
+5 GiB reserve, 1 GiB command RSS and 120 seconds per command. Only this
+attempt's exact ignored scratch (reproducible test fixtures, config and
+cache files) is a cleanup candidate. Keep sealed examples, source, logs,
+earlier evidence, package artifacts and offline tooling. Complete the hash
+and filesystem receipt before exit.
+
+**Evidence closeout:** The [forward origin preflight](../docs/diagnostics/FOLD_DECISION_REPORTS.md#forward-origin-evidence-preflight)
+ties the registered native-anchor comparison and exact forward window to a
+retained Mode 4 decision and QMS revision. The public synthetic readback
+reloaded both original artifacts and matched two same-window labels.
+**26 scoped and 386 existing-owner source cases passed.** The first
+regression retained a historical Q121 endpoint source-pin failure.
+Independent hash and AST checks proved the files match both admitted bases
+and retain their existing readers. The rerun deselected that one check
+and kept the existing target-interval purge expected failure.
+Cleanup verified 82 protected paths twice and left zero scratch. Observed
+available space increased by 3,383,296 bytes.
+[Phase report](../docs/upgrades/ri/ri-07-evidence-report.md) ·
+[Machine results](../docs/upgrades/ri/ri-07-evidence-report.json)
+
+**Parallel exit:** The Q121 checkout remained at `ed410fe`. Its pending
+live-risk and bracket-protection handoff changes execution contracts.
+The detached `f2636b3` follow-up owns WFO capture. RI-07 owns the
+archive-readback use of existing decision, origin and maturity symbols.
+Plan hunks remain independent. Repeat the affected gates on the accepted
+Q121 base at integration.
+
+**Debt / gaps:** Predictive response and full-policy economics require further
+qualification. Grouped purge/embargo, independent
+confirmation, matched arms and activation/cost evidence stay open, as
+do inference, actual policy and installed/integrated-base checks. The
+owner's acceptance of the scoped evidence is pending.
 
 **Rollback:** Withdraw the affected research recipe and use the registered
 incumbent or calendar baseline. Preserve attempted arms and confirmation use.
@@ -60378,10 +60438,9 @@ installed artifacts, backtests and performance gates are `NOT_RUN`.
 <a id="ri-next-approval"></a>
 ### Next Owner Approval
 
-**Requested:** Accept [RI-06 evidence qualification](#ri-06) with the
+**Requested:** Accept [RI-07 evidence qualification](#ri-07) with the
 recorded source and coverage limits. Separately approve an initial
-[RI-07](#ri-07) read-only slice to source-bind retained evaluation
-origins, decision vintages, label maturity, comparator identities and
-forward role/cutoff blockers. RI-07 remains planned and requires its own
-evidence and resource registration. New financial evaluation, fitting and
-private alpha work retain separate admissions.
+[RI-08](#ri-08) read-only inventory of Mode 4 and Mode 5 route capabilities,
+completed-decision metadata, history permissions and the source bindings
+needed for an opt-in integration. RI-08 remains planned. New optimization,
+fitting, execution, scheduling or activation require separate admission.
