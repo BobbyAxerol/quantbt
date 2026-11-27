@@ -9,6 +9,7 @@ if TYPE_CHECKING:
     from .financial_outcome_source import FinancialOutcomeSourceV1
     from .financial_funded_outcome_source import FinancialFundedOutcomeSourceV1
     from .financial_funded_revision import FinancialFundedRevisionSourceV1
+    from .financial_funded_revision_clock import FinancialFundedRevisionSourceV2
     from .financial_revision_source import FinancialRevisionSourceV1
 
 from ..metrics.report_contracts import ReportingContractV1, ReportingCoverageV1
@@ -24,7 +25,7 @@ from .outcome_source import (
 class ProducedOutcomesV1:
     ledger: LedgerObservations
     contract: ReportingContractV1
-    source: ExecutedOutcomeSourceV1 | IntrabarOutcomeSourceV1 | EventOutcomeSourceV1 | FinancialOutcomeSourceV1 | FinancialFundedOutcomeSourceV1 | FinancialRevisionSourceV1 | FinancialFundedRevisionSourceV1
+    source: ExecutedOutcomeSourceV1 | IntrabarOutcomeSourceV1 | EventOutcomeSourceV1 | FinancialOutcomeSourceV1 | FinancialFundedOutcomeSourceV1 | FinancialRevisionSourceV1 | FinancialFundedRevisionSourceV1 | FinancialFundedRevisionSourceV2
     reconciliation: tuple = ()
 
 
@@ -44,7 +45,8 @@ def produce_completed_outcomes(result):
     if type(source) is not ExecutedOutcomeSourceV1:
         from .financial_revision_source import FinancialRevisionSourceV1
         from .financial_funded_revision import FinancialFundedRevisionSourceV1
-        if type(source) in (FinancialRevisionSourceV1,FinancialFundedRevisionSourceV1):
+        from .financial_funded_revision_clock import FinancialFundedRevisionSourceV2
+        if type(source) in (FinancialRevisionSourceV1,FinancialFundedRevisionSourceV1,FinancialFundedRevisionSourceV2):
             from .financial_outcomes import produce_financial_outcomes
             return produce_financial_outcomes(result, source)
         from .financial_outcome_history import FinancialOutcomeHistoryV1

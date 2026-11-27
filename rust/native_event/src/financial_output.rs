@@ -320,6 +320,14 @@ impl FinancialReplayOutputCore {
     fn financial_audit_metadata_v1<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, pyo3::types::PyDict>>> {
         self.audit_facts.as_ref().map(|facts| facts.metadata(py)).transpose()
     }
+    fn financial_actual_clock_metadata_v2<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, pyo3::types::PyDict>>> {
+        self.audit_facts.as_ref().map_or(Ok(None),|facts|facts.actual_clock_metadata_v2(py))
+    }
+    fn financial_actual_clock_page_v2<'py>(&self, py: Python<'py>, section: &Bound<'py, PyAny>, start: &Bound<'py, PyAny>,
+        limit: &Bound<'py, PyAny>, maximum_cells: &Bound<'py, PyAny>) -> PyResult<Bound<'py, pyo3::types::PyDict>> {
+        self.audit_facts.as_ref().ok_or_else(||pyo3::exceptions::PyValueError::new_err("financial audit was not requested"))?
+            .actual_clock_page_v2(py,section,start,limit,maximum_cells)
+    }
     fn financial_audit_page_v1<'py>(&self, py: Python<'py>, section: &Bound<'py, PyAny>, start: &Bound<'py, PyAny>,
         limit: &Bound<'py, PyAny>, maximum_cells: &Bound<'py, PyAny>) -> PyResult<Bound<'py, pyo3::types::PyDict>> {
         self.audit_facts.as_ref().ok_or_else(|| pyo3::exceptions::PyValueError::new_err("financial audit was not requested"))?

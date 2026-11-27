@@ -1,6 +1,8 @@
 //! Sparse economic lifecycle; owns no second balance book or strategy loop.
 mod borrowing;
 mod audit_snapshot;
+mod execution_clock;
+pub use execution_clock::*;
 mod financial;
 mod modeled_authority;
 mod fx;

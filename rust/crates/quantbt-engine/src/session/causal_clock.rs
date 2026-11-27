@@ -343,6 +343,15 @@ impl CausalClock {
         self.dispatched_count
     }
 
+    /// Borrow actual completed dispatches; consumers apply their own capture
+    /// budget before copying scalar metadata. No ordering is reconstructed.
+    pub(crate) fn dispatched_events_v2(&self) -> impl Iterator<Item = (usize, &ClockEventV1)> {
+        self.entries.values().filter(|entry| entry.dispatched)
+            .map(|entry| (entry.dispatch_order, &entry.event))
+    }
+
+    pub(crate) fn registered_event_count_v2(&self) -> usize { self.entries.len() }
+
     pub const fn frontier(&self) -> Option<ClockInstantV1> {
         self.last
     }

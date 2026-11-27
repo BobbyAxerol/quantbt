@@ -159,6 +159,14 @@ def _lineage(source, *, funding=False):
     return tuple(corrections)
 
 
+def _terminal_matches_revision(projected, observed, void_keys):
+    """A busted root may leave a zero native storage slot, never an episode."""
+    keys={row[:2] for row in projected}
+    extra=[row for row in observed if row[:2] not in keys]
+    return (all(row[:2] in void_keys and row[2:]==(0,0) for row in extra)
+        and tuple(row for row in observed if row[:2] in keys)==projected)
+
+
 def project_revision(source, *, funding=False):
     source.validate()
     original,revised=source.base.pages,source.revised
@@ -195,6 +203,8 @@ def project_revision(source, *, funding=False):
     actual=[]
     orphan=0
     funding_count=0
+    original_roots={row['operation_id']:row for row in original.rows('account.operations') if row['parent_row'] is None}
+    void_keys=set()
     for i,op in enumerate(operations):
         costs=fees.get(i,())
         require(all(f[0]==currency for f in costs),'revised fee currency mismatch')
@@ -214,6 +224,9 @@ def project_revision(source, *, funding=False):
             require(op['operation_id'] not in postings and cash.get(op['operation_id'],0)==-cost,
                     'void retained-fee cash mismatch')
             orphan+=cost
+            root=original_roots[op['operation_id']]
+            require(root['kind']=='PositionFill','retained void fee must own an original position fill')
+            void_keys.add((root['account'],root['instrument']))
             continue
         p=postings.pop(op['operation_id'],None)
         require(p is not None and p['after_lots']-p['before_lots']==op['lots'],'revised actual position delta missing')
@@ -229,7 +242,11 @@ def project_revision(source, *, funding=False):
             'complete revised position/cash population required')
     projection=project_financial_position_episodes(tuple(actual),currency=currency,
         opening_ns=metadata['declared_opening_at'],closing_ns=metadata['requested_as_of'],opening_positions=opening_positions)
-    require(projection.terminal_positions==terminal_positions and projection.net_count+funding_count-orphan==terminal-opening,
+    projected_keys={row[:2] for row in projection.terminal_positions}
+    require(all(row['average_entry']==0. for row in revised.rows('account.terminal_positions')
+        if (row['account'],row['instrument']) not in projected_keys),'void inventory slot retains nonzero entry basis')
+    require(_terminal_matches_revision(projection.terminal_positions,terminal_positions,void_keys)
+        and projection.net_count+funding_count-orphan==terminal-opening,
             'revised native lifetime position/cash/void-fee conservation mismatch')
     recorded=SimpleNamespace(quantum=source.quantum,opening_available_count=opening,
         terminal_available_count=terminal,projection=projection)

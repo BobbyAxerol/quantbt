@@ -1,6 +1,46 @@
 # Current OHLCV execution and reporting matrix
 
-**Modeled settlement/fill repricing / current:** [report](MODELED_SETTLEMENT_REPRICE_REPORT.md)
+**Actual financial clock / current:** [report](FINANCIAL_CLOCK_AUTHORITY_REPORT.md)
+and [result](financial_clock_authority_result.json) qualify714core/ab25d7dc
+with native11/ce66983b. Actual dispatch binds original recorded/raw
+fill/correction roots to paid funding rights. Equal-availability opposite orders
+are explicit; no timestamp guess. Busted native zero-slot report bug fixed:
+cash994, fee1, funding−5, trades0/winrate null, action−6. Original invalid report
+retained and repaired cold,0financial replay.2250pure per target;977+166Rust/
+47product/6recorded/12safety;12public accounts/21fills/1088raw paths. General
+outcome/restore/native margin/partial/async/FX/hedge remain required. Require
+financial-clock-authority-19/exit-custody.json. Whole completion false; noCI/release.
+All earlier heads below are historical evidence, superseded only in named scope.
+
+## Current contract and successor authority
+
+The current714core/native11 pair is identified above and in the machine result.
+Rows name retained original controls, unchanged numeric source joins and current
+pure/installed gates; they do not represent a new replay of every old account.
+
+| Endpoint/profile | Backend and retained authority | Default, outcome and current acceptance |
+|---|---|---|
+| Static chronological V4/V5 linear perpetual | Explicit Python/Rust; declared OHLC/OLHC, actual committed fills/costs; detail needs audit | Existing scoped certification; [closeout](RUST_FORCED_CLOSEOUT_REPORT.md), current unchanged numeric joins/pure gates |
+| Chronological callback, owned protection/intrabar | Python decisions; declared path and backend capability; native/Numba kernels within their named envelopes | Existing named [conditional audit](PORTFOLIO_CONDITIONAL_AUDIT_REPORT.md) controls reused; arbitrary strategy or unsupported backend combinations do not inherit PASS |
+| Conditional portfolio targets + owned TP/limit | `PortfolioConditionalV1`, existing chronological owner, audit | Explicit opt-in; named execution outcomes; independent strategy accounts and pooled NETTING cross remain static models |
+| Ordinary portfolio allocation | Existing close-target owner/model | Close-target only; no implicit TP/limit venue matcher |
+| Native-currency fill/order replay + funding/correction | Rust FinancialAccount/CarrySession, audit, original and committed revised facts + actual clock V2 | Existing endpoints; new funded-revision source V2 qualified for complete flat-origin linear single-currency lifetime; native facts never imply venue matching |
+| Supplied/model product claim revisions | Same Rust owner; explicit V2/V3 contract and immutable observed payments | [Supplied totals](PENDING_CLAIM_REVISION_REPORT.md)/[modeled repricing](MODELED_SETTLEMENT_REPRICE_REPORT.md) qualified; broader automatic product trade outcome remains work |
+| Nautilus owned stop | Optional actual venue engine in declared quote/size/liquidity envelope | Opt-in; general native margin/partial/async/FX/hedge remains work |
+| Frozen V2/V3 and legacy DCA | Historical unordered candle estimator | Reproducible old results; migrate to declared V4/V5 contract for new chronological checks; no recertification by this lane |
+
+P0–P3 retain the original saved gate/oracle joins below. Named native closeout,
+immutable-request restore and supplied/model revision successor reports replace
+their earlier narrow pending statements. Broad imported outcome, durable cross-
+feature and native execution obligations stay OPEN. The current artifact gate is
+the corrected714core/native11 pair,2250pure tests per target, original12account
+controls and both cold readbacks. Earlier8a2f/351pure and other distribution rows
+are historical artifacts, not current acceptance.
+
+## Historical checkpoints and original gate descriptions
+
+
+**Historical checkpoint — Modeled settlement/fill repricing:** [report](MODELED_SETTLEMENT_REPRICE_REPORT.md)
 and [result](modeled_settlement_reprice_result.json) qualify712core/fbfa887c
 with native10/c74f5b82. Explicit V3 authorization atomically
 corrects fills and model claims at original fixings, preserving paid cash,
@@ -13,7 +53,7 @@ settlement-reprice-18/exit-custody.json. V1 default settlement guard remains;
 V3 supersedes the modeled claim gap only. General outcome/append/native execution
 and whole requested completion remain required. NoCI/release/default promotion.
 
-**Supplied claim total revision / current:** [report](PENDING_CLAIM_REVISION_REPORT.md)
+**Historical checkpoint — Supplied claim total revision:** [report](PENDING_CLAIM_REVISION_REPORT.md)
 and [result](pending_claim_revision_result.json) qualify711core/d70bf155
 with native09/2d680136. Versioned supplied claim totals support
 partial/full payments and sign reversal without fake cash or fills.2158pure per
@@ -25,7 +65,7 @@ Require pending-claim-revision-17/exit-custody.json. Automatic fill-dependent
 settled claim restatement, general outcome/append/native execution remain required;
 whole completion false. NoCI/release/default promotion. Earlier entries are historical.
 
-**Product fill revision / current:** [report](PRODUCT_FILL_REVISION_REPORT.md)
+**Historical checkpoint — Product fill revision:** [report](PRODUCT_FILL_REVISION_REPORT.md)
 and [result](product_fill_revision_result.json) qualify710core/e7b2618b
 with native08/defac09a. Raw correction of order-owned fills now
 refuses before mutation; authorized report correction retains shared accounting.
@@ -41,7 +81,7 @@ Settled quantity/price claim revision, general outcome/append/native margin/
 partial/async/FX/hedge remain required. Whole completion false. NoCI/release.
 Earlier entries below are historical, superseded only in this named scope.
 
-**Imported action lifetime / current:** [report](IMPORTED_ACTION_HISTORY_REPORT.md)
+**Historical checkpoint — Imported action lifetime:** [report](IMPORTED_ACTION_HISTORY_REPORT.md)
 and [result](imported_action_history_result.json) qualify `with_action_history`
 on current708core83d543e5/sdiste89acb23 with unchanged native07b57ae612e.
 2100pure/source and each installed target PASS;6new public requests/12physical
@@ -55,7 +95,7 @@ and native margin/partial/async/hedge remain required; whole completion false.
 Keep declared OHLC/OLHC and existing legacy/portfolio/Nautilus scopes. NoCI/release.
 Earlier snapshots below are historical and superseded only in this named scope.
 
-**Financial owner restore / current:** [report](FINANCIAL_OWNER_RESTORE_REPORT.md)
+**Historical checkpoint — Financial owner restore:** [report](FINANCIAL_OWNER_RESTORE_REPORT.md)
 and [result](financial_owner_restore_result.json) qualify the explicit immutable-
 request CarrySession/native financial continuation in native07b57ae612e alongside
 unchanged707core.963+166 Rust/12session safety;2071pure exact prior reuse.
@@ -69,7 +109,7 @@ correction/settlement composition, arbitrary append restore and native general
 margin/partial/async/FX/hedge remain required. Whole completion false. NoCI/release.
 Earlier snapshots below are historical; superseded only in this named scope.
 
-**Durable committed history / current:** [report](COMMITTED_HISTORY_RESTORE_REPORT.md)
+**Historical checkpoint — Durable committed history:** [report](COMMITTED_HISTORY_RESTORE_REPORT.md)
 and [result](committed_history_restore_result.json) qualify707corec2b6a780/
 sdist52938650/native06f3d87819 in the named FullSession/driver scope, requiring
 `committed-history-restore-13/exit-custody.json` before exit. The confirmed
@@ -89,7 +129,7 @@ NoCI/release/push/default promotion or unrelated arb/book/FFI work.
 Earlier snapshots below are historical; this head supersedes only the matching
 current FullSession/artifact/custody scope, never the remaining requirements.
 
-**Native actual closeout / current:** [report](RUST_FORCED_CLOSEOUT_REPORT.md)
+**Historical checkpoint — Native actual closeout:** [report](RUST_FORCED_CLOSEOUT_REPORT.md)
 and [result](rust_forced_closeout_result.json) qualify707corec2b6a780/
 sdist52938650/native05b9ae55f9a. Source and both current installed targets pass
 2071pure;941engine+166execution Rust tests pass. Fifty endpoint invocations
@@ -329,7 +369,7 @@ report; prior installed counts below are not new executions on the latest pair.
 | Recorded callback/cancel/retry | [Lifecycle](RECORDED_LIFECYCLE_PUBLIC_REPORT.md), [algorithm](RECORDED_ALGORITHM_PUBLIC_REPORT.md) | Original complete output/error witnesses joined; pending policy/debt is preserved even when money is flat |
 | Selected WFO policy/holdout | INTRABAR_POLICY_HANDOFF_REPORT: 27 saved requests, two holdout accounts, identical audit/minimal money | Named reset-flat handoff done; continuous carried deployment is not supplied by this fixture |
 | Official episode/action display/export | [FillReplay](EXECUTED_OUTCOMES_REPORTING_REPORT.md), [callback](EVENT_OUTCOMES_CALLBACK_REPORT.md), [scope](WFO_OUTCOME_SCOPE_REPORT.md), [older installed pair](INSTALLED_EXECUTION_REPORT.md) | Unchanged producers/reducers and original complete saved witnesses joined; new Rust factory net counts/PnL/win rates verified on both current targets |
-| Current artifacts/migration | [Prior checkpoint](OHLCV_EXECUTION_CLOSURE_REPORT.md), [outcome successor](OUTCOME_ACCOUNTING_COMPLETION_REPORT.md), [TP/limit audit](TP_LIMIT_MATCHER_AUDIT_REPORT.md), [current conditional/portfolio audit](PORTFOLIO_CONDITIONAL_AUDIT_REPORT.md) | Latest8a2fpair351pure/14exact-request preflights each,979source nodes/full664member origin checks. Originalef42pair14financial cells each reused by exact preflight-only AST/662member proof;135API-call readback/prior120returns, zero financial replay. Final host custody separate |
+| Current artifacts/migration | [Actual clock report](FINANCIAL_CLOCK_AUTHORITY_REPORT.md), [result](financial_clock_authority_result.json), current installed/cold receipts | Corrected714core/native11;2250pure per target;12original accounts/21fills. All older pair rows retain their historical evidence; no completed financial replay. Host terminal gates exit. |
 | Matched performance and broader continuity | Original 16.7 R04/R05 and per-record dispositions | Not closed by these tiny conformance controls. R05 stays numerical INCONCLUSIVE; no universal runtime, continuous carried deployment or arbitrary causal strategy claim |
 
 The 26 retained gate groups have two private join receipts:
@@ -360,11 +400,11 @@ and included in the current530-distinct-node qualification.
 
 | Boundary | Existing supported authority and required behavior |
 |---|---|
-| Carry-in | Complete native lifetime supplies closure intervals with earlier entry basis/cost. Plain static imported segments can explicitly join matching units/balances/basis/cumulative facts. General funded/order/corrected imported-owner continuity and WFO restore remain unsupported; missing lifetime is unavailable. |
-| Correction | Separate commit-retained revised audit proves linear fill/order price/quantity/void/reversal/repeated-revision lineage and actual postings. Original as-observed lens stays distinct. Optional partial capture and broader funded/product compositions do not become complete from aggregate cash. |
-| Async completion | Predeclared FinancialActionPlanV1 supplies one whole-request single-account roster; actual native liabilities/claims/future events and final order state feed shared ActionCompletionV1. Pending remains open; algorithm/package/multiple-strategy-action membership is not inferred. |
+| Carry-in | Complete native lifetime supports closures opened before a requested report interval. Plain imported static segments and explicit imported physical-action history have named contracts. General imported funded/order/corrected/product lifetime remains unavailable without complete joined authority. |
+| Correction | Committed revised facts prove fill/order lineage; actual clock V2 qualifies corrected paid funding for the named flat-origin linear contract. Supplied/model V2/V3 claims have separate qualified action/account contracts. Broad product/FX trade composition is not certified by aggregate cash. |
+| Async completion | FinancialActionPlanV2 supplies predeclared disjoint physical-account action partitions and checks native pending obligations/actual conversion. V1 remains the single-account contract. Arbitrary shared-owner strategy/package attribution and earlier async snapshots remain work. |
 | Scope | `closed_outcomes(start_ns=...,end_ns=...)` selects native lifetime closures and complete costs at the original knowledge horizon. It is not earlier as-of evaluation or an earlier async obligation snapshot. Missing lifetime or unmatched scope-end open valuation stays unavailable. |
-| Cost | Actual signed fees/funding once; slippage already in fills is not charged twice. Capital/principal excluded from profit, accrued interest/receivable settlement counted once. Void fees without episode ownership remain separately attributed to action/account. |
+| Cost | Native fees/funding once; slippage stays embedded in fills, capital/principal excluded. Bust with fee1/funding−5 has no trade and one physical action−6; unallocated costs remain explicit. General imported/product/FX capital attribution remains work. |
 
 These boundaries are acceptance conditions, not newly approved scope reductions.
 The outcome/accounting successor recorded530 distinct Python tests,899 engine/340 bridge units,

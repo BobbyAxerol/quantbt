@@ -235,7 +235,8 @@ def adapt_native_financial_result(request, native, *, extra_metadata=None, execu
     from ..core.carry import requires_historical_funding
     from ..core.financial_transport import FinancialExecutionRequestV1, financial_component
     from ..core.financial_execution_binding import METADATA_KEYS
-    if extra_metadata and any(key in METADATA_KEYS for key in extra_metadata):
+    from ..core.financial_actual_clock import METADATA_KEY as CLOCK_METADATA_KEY
+    if extra_metadata and any(key in METADATA_KEYS or key in (CLOCK_METADATA_KEY, "financial_actual_clock_status_v2") for key in extra_metadata):
         error = ValueError("extra_metadata cannot inject reserved financial execution binding")
         error.quantbt_financial_partial = native
         raise error
@@ -293,6 +294,19 @@ def adapt_native_financial_result(request, native, *, extra_metadata=None, execu
         bound = complete_financial_binding(envelope, native, execution_binding)
         metadata.update(financial_execution_binding_v1=bound,
             financial_execution_binding_status="BOUND_ACTUAL_EXECUTION_NOT_OUTCOME_POPULATION")
+        from ..core.financial_actual_clock import collect_actual_clock, FinancialClockBindingV2
+        from ..core.outcome_source import OutcomeInvalid, OutcomeUnavailable
+        try:
+            clock = collect_actual_clock(native, bound)
+            if clock is not None:
+                metadata[CLOCK_METADATA_KEY] = FinancialClockBindingV2(executed=bound, clock=clock)
+        except (OutcomeInvalid, OutcomeUnavailable) as error:
+            # Optional report evidence never re-executes or discards a completed
+            # account. A new funded source must retain this explicit failure.
+            metadata["financial_actual_clock_status_v2"] = {
+                "status": "INVALID" if isinstance(error, OutcomeInvalid) else "UNAVAILABLE",
+                "reason": str(error),
+            }
     else:
         from ..core.financial_audit import FinancialAuditedReplayRequestV2
         if type(request) is FinancialAuditedReplayRequestV2:

@@ -15,6 +15,7 @@ def financial_outcomes_in_scope(result,*,start_ns,end_ns):
     from .financial_outcome_history import FinancialOutcomeHistoryV1
     from .financial_revision_source import FinancialRevisionSourceV1
     from .financial_funded_revision import FinancialFundedRevisionSourceV1
+    from .financial_funded_revision_clock import FinancialFundedRevisionSourceV2
     from .executed_outcomes import produce_completed_outcomes
     from .financial_outcomes import _amount
     from ..metrics.reporting.completed_outcomes import _empty_group
@@ -31,7 +32,7 @@ def financial_outcomes_in_scope(result,*,start_ns,end_ns):
         view=replace(result,metadata=MappingProxyType({**result.metadata,'executed_outcome_source_v1':source}))
         produced=produce_completed_outcomes(view)
         segments=source.segments if type(source) is FinancialOutcomeHistoryV1 else (source,)
-        pages=[segment.revision.revised if type(segment) is FinancialFundedRevisionSourceV1 else
+        pages=[segment.revision.revised if type(segment) in (FinancialFundedRevisionSourceV1,FinancialFundedRevisionSourceV2) else
             segment.revised if type(segment) is FinancialRevisionSourceV1 else segment.pages for segment in segments]
         first,last=pages[0].metadata(),pages[-1].metadata()
         if start_ns<first['declared_opening_at'] or end_ns>last['requested_as_of']:

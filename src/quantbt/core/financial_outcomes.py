@@ -44,10 +44,12 @@ def produce_financial_outcomes(result, source):
     correction = None
     from .financial_revision_source import FinancialRevisionSourceV1, validate_revision
     from .financial_funded_revision import FinancialFundedRevisionSourceV1, validate_funded_revision
-    composed = type(source) is FinancialFundedRevisionSourceV1
+    from .financial_funded_revision_clock import FinancialFundedRevisionSourceV2, validate_funded_revision_v2
+    composed = type(source) in (FinancialFundedRevisionSourceV1,FinancialFundedRevisionSourceV2)
     revised = composed or type(source) is FinancialRevisionSourceV1
     if composed:
-        recorded,correction=validate_funded_revision(result,source)
+        validator=validate_funded_revision_v2 if type(source) is FinancialFundedRevisionSourceV2 else validate_funded_revision
+        recorded,correction=validator(result,source)
         funded=True
         order=source.funded.base.profile=='order_linear_position_episode_v1'
         funding=dict(recorded.funding.episode_amounts)

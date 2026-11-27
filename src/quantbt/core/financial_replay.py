@@ -147,6 +147,8 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
         order_capabilities = required_order_capabilities(request.order_bundle)
     import _quantbt_native as native
 
+    from .financial_actual_clock import CAPABILITY as ACTUAL_CLOCK_CAPABILITY, validate_native_descriptor as validate_actual_clock_native
+
     if type(envelope) is FinancialExecutionRequestV1:
         from ..contracts.compatibility import require_native_boundary
         require_native_boundary(envelope.handshake, native)
@@ -173,6 +175,8 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
         validate_order_revision_native(native)
     if claim_revision_requirements:
         validate_claim_revision_native(native)
+    if type(envelope) is FinancialExecutionRequestV1 and ACTUAL_CLOCK_CAPABILITY in envelope.handshake.required_capabilities:
+        validate_actual_clock_native(native)
     if model_restatement_requirements:
         validate_model_restatement_native(native)
 

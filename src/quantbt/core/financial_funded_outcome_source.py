@@ -262,6 +262,17 @@ def build_funded_financial_outcome_source(result, binding, *, limits):
         revision=build_revision_source(result,base)
         if type(revision) is not FinancialRevisionSourceV1:
             raise OutcomeUnavailable('funded correction requires committed revised native capture')
+        from .financial_actual_clock import METADATA_KEY, FinancialClockBindingV2
+        clock=metadata.get(METADATA_KEY)
+        if clock is not None:
+            if type(clock) is not FinancialClockBindingV2:
+                raise OutcomeInvalid('typed originally captured financial clock binding required')
+            from .financial_funded_revision_clock import FinancialFundedRevisionSourceV2
+            clock.validate_native(result.native)
+            return FinancialFundedRevisionSourceV2(funded=source,revision=revision,clock_binding=clock)
+        status=metadata.get('financial_actual_clock_status_v2')
+        if type(status) is dict and status.get('status')=='INVALID':
+            raise OutcomeInvalid('original financial clock capture is invalid: '+str(status.get('reason')))
         return FinancialFundedRevisionSourceV1(funded=source,revision=revision)
     return source
 

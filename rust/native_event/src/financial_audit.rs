@@ -22,6 +22,7 @@ pub(crate) struct FinancialAuditObservationV1 {
     account: AccountCapture,
     revised: Option<AccountCapture>,
     carry: Option<CarryCapture>,
+    clock: Option<Result<Arc<quantbt_engine::account::carry::FinancialExecutionClockV2>, String>>,
 }
 
 pub(crate) struct FinancialAuditOutputV1 {
@@ -55,6 +56,7 @@ impl FinancialAuditPlanV1 {
                     FinancialAuditCaptureV1::Omitted { .. } => Err("revised audit omitted".into()),
                 })).unwrap_or_else(|e| Some(Err(e))),
             carry: None,
+            clock: None,
         }
     }
 
@@ -71,6 +73,11 @@ impl FinancialAuditPlanV1 {
                     }
                 }),
         );
+        let remaining = captured.carry.as_ref().and_then(|value| value.as_ref().ok())
+            .map_or(0, |value| self.maximum_auxiliary_rows.saturating_sub(value.rows()));
+        captured.clock = Some(session.capture_execution_clock_v2(self.as_of, remaining)
+            .map_err(|error| error.to_string()).and_then(|value|
+                value.map(Arc::new).ok_or_else(|| "actual financial clock omitted by retention".into())));
         captured
     }
 }
@@ -83,7 +90,7 @@ impl FinancialAuditOutputV1 {
         request_status: &'static str,
     ) -> Self {
         let revised = observed.revised.clone().map(|account| Box::new(Self::capture(plan,
-            FinancialAuditObservationV1 { account, revised: None, carry: None }, None, request_status)));
+            FinancialAuditObservationV1 { account, revised: None, carry: None, clock: None }, None, request_status)));
         let account = observed.account.clone().and_then(|snapshot| {
             FinancialAccountPagesV1::capture(snapshot).map_err(|e| e.to_string())
         });
@@ -108,6 +115,19 @@ impl FinancialAuditOutputV1 {
     }
 
     pub(crate) fn revised(&self) -> Option<&Self> { self.revised.as_deref() }
+
+    pub(crate) fn actual_clock_metadata_v2<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
+        self.observed.clock.as_ref().map(|value|
+            crate::financial_clock::metadata(py,value,self.request_status,self.plan.maximum_auxiliary_rows)).transpose()
+    }
+
+    pub(crate) fn actual_clock_page_v2<'py>(&self, py: Python<'py>, section: &Bound<'py, PyAny>,
+        start: &Bound<'py, PyAny>, limit: &Bound<'py, PyAny>, cells: &Bound<'py, PyAny>) -> PyResult<Bound<'py, PyDict>> {
+        let (section,start,limit,cells)=crate::financial_audit_request::page_arguments(section,start,limit,cells,self.plan)?;
+        let value=self.observed.clock.as_ref().ok_or_else(||PyValueError::new_err("actual financial clock not captured"))?
+            .as_ref().map_err(|reason|PyValueError::new_err(reason.clone()))?;
+        crate::financial_clock::page(py,value,&section,start,limit,cells)
+    }
 
     pub(crate) fn failure_reason(&self) -> String {
         [

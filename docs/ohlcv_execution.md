@@ -1,31 +1,37 @@
 # Choosing an OHLCV execution model
 
-**Modeled settlement/fill repricing / current:** [report](upgrades/q121-16/MODELED_SETTLEMENT_REPRICE_REPORT.md)
+**Actual financial clock / current:** [report](upgrades/q121-16/FINANCIAL_CLOCK_AUTHORITY_REPORT.md)
+qualifies actual dispatch attribution for corrected paid funding and fixes bust
+zero-slot reporting. Original failed report remains; corrected cold/installed
+trade/action denominators and costs reconcile. Broader outcome/native execution
+and general restore remain required. No CI/release/default promotion.
+
+**Historical checkpoint — Modeled settlement/fill repricing:** [report](upgrades/q121-16/MODELED_SETTLEMENT_REPRICE_REPORT.md)
 qualifies opt-in V3 dependent model claims in the shared native journal, including
 paid cash, supplied-right precedence, native costs and received/restore authority.
 Original missing raw capture stays a failure; current source variant/installed
 proof is explicit. General outcome/native execution remain required. NoCI/release.
 
-**Supplied claim total revision / current:** [report](upgrades/q121-16/PENDING_CLAIM_REVISION_REPORT.md)
+**Historical checkpoint — Supplied claim total revision:** [report](upgrades/q121-16/PENDING_CLAIM_REVISION_REPORT.md)
 documents versioned supplied claim TOTAL remeasurement, actual paid cash and
 currency-safe PnL/received/restore tests. Existing endpoints/shared native journal
 are reused. Automatic fill-dependent settled claim revision and general outcome/
 execution remain required; this is not whole endpoint acceptance. NoCI/release.
 
-**Product fill revision / current:** [report](upgrades/q121-16/PRODUCT_FILL_REVISION_REPORT.md)
+**Historical checkpoint — Product fill revision:** [report](upgrades/q121-16/PRODUCT_FILL_REVISION_REPORT.md)
 documents the fixed raw-order correction bypass, versioned native admission,
 pre-settlement product revisions, fee-only settled revisions and actual installed
 accounting/restore controls. Settled quantity/price claim remeasurement and
 general execution/outcome families remain required; whole completion false.
 
-**Imported action lifetime / current:** [report](upgrades/q121-16/IMPORTED_ACTION_HISTORY_REPORT.md)
+**Historical checkpoint — Imported action lifetime:** [report](upgrades/q121-16/IMPORTED_ACTION_HISTORY_REPORT.md)
 adds explicit `with_action_history` for complete prior physical-owner cash/cost
 history, without financial replay or equity-based trade inference. Current708core
 and unchanged native07b qualify2100pure per target and6actual public requests/
 12fills; both installed targets read originals cold. General product/correction/
 package/shared-owner/FX-capital/append/native margin/hedge remains required.
 
-**Financial owner restore / current:** [API](native_session_checkpoint.md) and
+**Historical checkpoint — Financial owner restore:** [API](native_session_checkpoint.md) and
 [report](upgrades/q121-16/FINANCIAL_OWNER_RESTORE_REPORT.md) add explicit financial
 owner continuation with pending received callbacks and qualified-print queue
 state. Stale liquidity authority after restore is fixed.963+166Rust/12safety;
@@ -33,7 +39,7 @@ state. Stale liquidity authority after restore is fixed.963+166Rust/12safety;
 product correction/settlement, append restore and native margin/FX/hedge remain
 required; this is a scoped immutable-request contract. NoCI/release.
 
-**Durable committed history / current:** [native checkpoint API](native_session_checkpoint.md)
+**Historical checkpoint — Durable committed history:** [native checkpoint API](native_session_checkpoint.md)
 and [acceptance](upgrades/q121-16/COMMITTED_HISTORY_RESTORE_REPORT.md) fix lost
 restored outcome/owner history and incompatible restore configurations. The
 707core is unchanged; current native06 and both installed targets qualify
@@ -43,7 +49,7 @@ continuation; broader financial CarrySession/product/action/FX/hedge restore
 remains required. Retained credit is separate from closed-trade PnL. Ordinary
 matcher/cost/funding bodies retain their previous behavior.
 
-**Native actual closeout / current:** the [scoped report](upgrades/q121-16/RUST_FORCED_CLOSEOUT_REPORT.md)
+**Historical checkpoint — Native actual closeout:** the [scoped report](upgrades/q121-16/RUST_FORCED_CLOSEOUT_REPORT.md)
 qualifies explicit Python/current Rust V4/V5 synchronous full-quantity linear
 perpetual closeout through static, callback and conditional-portfolio owners.
 Current707corec2b6a780/sdist52938650/native05b9ae55f9a:2071pure per source/

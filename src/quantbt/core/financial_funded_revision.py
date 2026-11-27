@@ -116,7 +116,7 @@ def _entitled_owner(operations, boundary, account, instrument):
     return lots,owner
 
 
-def _funding(source, projection):
+def _funding(source, projection, *, owner_selector=_entitled_owner, orphan_payments=None):
     pages=source.pages
     chronology=source.funded.chronology
     trace={r['event_id']:r for r in chronology.rows()}
@@ -139,26 +139,32 @@ def _funding(source, projection):
         row=_trace(trace,event,account,currency,entitlement['lots'],entitlement['requested_lots'])
         require(row['amount_count']==0 and row['economic_at']>=pages.metadata()['declared_opening_at'],
             'funding entitlement boundary amount/scope mismatch')
-        lots,owner=_entitled_owner(operations,row,account,entitlement['instrument'])
+        lots,owner=owner_selector(operations,row,account,entitlement['instrument'])
         require(lots==entitlement['lots'], 'observed funding lots differ from known original/correction lineage')
-        if lots and (owner not in episodes or episodes[owner].instrument!=entitlement['instrument']
-                or (episodes[owner].side=='long')!=(lots>0)):
+        orphan=bool(lots and (owner not in episodes or episodes[owner].instrument!=entitlement['instrument']
+                or (episodes[owner].side=='long')!=(lots>0)))
+        if orphan and orphan_payments is None:
             raise OutcomeUnavailable('observed funding opening-operation episode is absent or changed side in revised vintage')
-        owners[event]=(entitlement,row,owner)
+        owners[event]=(entitlement,row,owner,orphan)
     payments=pages.rows('carry.funding_payments')
     selected=[];seen=set();ids=set()
     for payment in payments:
         event,entitlement_id=payment['payment_id'],payment['entitlement']
         require(entitlement_id in owners and entitlement_id not in seen and event not in ids and event not in owners,
             'duplicate/unmatched funded revision payment')
-        entitlement,boundary,owner=owners[entitlement_id]
+        entitlement,boundary,owner,orphan=owners[entitlement_id]
         row=_trace(trace,event,account,currency,entitlement['lots'],entitlement['requested_lots'])
         require(row['available_at']>=boundary['available_at'] and row['economic_at']>=boundary['economic_at'],
             'funding payment precedes observed entitlement')
         require(payment['revision']!=0 or row['amount_count']==payment['amount'], 'original funding payment amount mismatch')
-        require(owner is not None or payment['amount']==0, 'nonzero funding lacks entitled inventory')
-        if owner is not None: amounts[owner]+=payment['amount']
-        selected.append((event,entitlement_id,owner,payment['amount'],payment['revision']))
+        unallocated=orphan or owner is None and payment['amount']!=0
+        require(not unallocated or orphan_payments is not None, 'nonzero funding lacks entitled inventory')
+        membership=(event,entitlement_id,owner,payment['amount'],payment['revision'])
+        if unallocated:
+            orphan_payments.append(membership)
+        else:
+            if owner is not None: amounts[owner]+=payment['amount']
+            selected.append(membership)
         seen.add(entitlement_id);ids.add(event)
     require(seen==set(owners), 'paid entitlement lacks its unique payment')
     _cash(pages,roots,trace,payments,account,currency)

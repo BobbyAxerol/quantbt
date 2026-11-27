@@ -1,6 +1,18 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
-**Modeled settlement/fill repricing / current:** [report](MODELED_SETTLEMENT_REPRICE_REPORT.md)
+**Actual financial clock / current:** [report](FINANCIAL_CLOCK_AUTHORITY_REPORT.md)
+and [result](financial_clock_authority_result.json) qualify714core/ab25d7dc
+with native11/ce66983b. Actual dispatch binds original recorded/raw
+fill/correction roots to paid funding rights. Equal-availability opposite orders
+are explicit; no timestamp guess. Busted native zero-slot report bug fixed:
+cash994, fee1, funding−5, trades0/winrate null, action−6. Original invalid report
+retained and repaired cold,0financial replay.2250pure per target;977+166Rust/
+47product/6recorded/12safety;12public accounts/21fills/1088raw paths. General
+outcome/restore/native margin/partial/async/FX/hedge remain required. Require
+financial-clock-authority-19/exit-custody.json. Whole completion false; noCI/release.
+All earlier heads below are historical evidence, superseded only in named scope.
+
+**Historical checkpoint — Modeled settlement/fill repricing:** [report](MODELED_SETTLEMENT_REPRICE_REPORT.md)
 and [result](modeled_settlement_reprice_result.json) qualify712core/fbfa887c
 with native10/c74f5b82. Explicit V3 authorization atomically
 corrects fills and model claims at original fixings, preserving paid cash,
@@ -13,7 +25,7 @@ settlement-reprice-18/exit-custody.json. V1 default settlement guard remains;
 V3 supersedes the modeled claim gap only. General outcome/append/native execution
 and whole requested completion remain required. NoCI/release/default promotion.
 
-**Supplied claim total revision / current:** [report](PENDING_CLAIM_REVISION_REPORT.md)
+**Historical checkpoint — Supplied claim total revision:** [report](PENDING_CLAIM_REVISION_REPORT.md)
 and [result](pending_claim_revision_result.json) qualify711core/d70bf155
 with native09/2d680136. Versioned supplied claim totals support
 partial/full payments and sign reversal without fake cash or fills.2158pure per
@@ -25,7 +37,7 @@ Require pending-claim-revision-17/exit-custody.json. Automatic fill-dependent
 settled claim restatement, general outcome/append/native execution remain required;
 whole completion false. NoCI/release/default promotion. Earlier entries are historical.
 
-**Product fill revision / current:** [report](PRODUCT_FILL_REVISION_REPORT.md)
+**Historical checkpoint — Product fill revision:** [report](PRODUCT_FILL_REVISION_REPORT.md)
 and [result](product_fill_revision_result.json) qualify710core/e7b2618b
 with native08/defac09a. Raw correction of order-owned fills now
 refuses before mutation; authorized report correction retains shared accounting.
@@ -41,7 +53,7 @@ Settled quantity/price claim revision, general outcome/append/native margin/
 partial/async/FX/hedge remain required. Whole completion false. NoCI/release.
 Earlier entries below are historical, superseded only in this named scope.
 
-**Imported action lifetime / current:** [report](IMPORTED_ACTION_HISTORY_REPORT.md)
+**Historical checkpoint — Imported action lifetime:** [report](IMPORTED_ACTION_HISTORY_REPORT.md)
 and [result](imported_action_history_result.json) qualify `with_action_history`
 on current708core83d543e5/sdiste89acb23 with unchanged native07b57ae612e.
 2100pure/source and each installed target PASS;6new public requests/12physical
@@ -55,7 +67,7 @@ and native margin/partial/async/hedge remain required; whole completion false.
 Keep declared OHLC/OLHC and existing legacy/portfolio/Nautilus scopes. NoCI/release.
 Earlier snapshots below are historical and superseded only in this named scope.
 
-**Financial owner restore / current:** [report](FINANCIAL_OWNER_RESTORE_REPORT.md)
+**Historical checkpoint — Financial owner restore:** [report](FINANCIAL_OWNER_RESTORE_REPORT.md)
 and [result](financial_owner_restore_result.json) qualify the explicit immutable-
 request CarrySession/native financial continuation in native07b57ae612e alongside
 unchanged707core.963+166 Rust/12session safety;2071pure exact prior reuse.
@@ -69,7 +81,7 @@ correction/settlement composition, arbitrary append restore and native general
 margin/partial/async/FX/hedge remain required. Whole completion false. NoCI/release.
 Earlier snapshots below are historical; superseded only in this named scope.
 
-**Durable committed history / current:** [report](COMMITTED_HISTORY_RESTORE_REPORT.md)
+**Historical checkpoint — Durable committed history:** [report](COMMITTED_HISTORY_RESTORE_REPORT.md)
 and [result](committed_history_restore_result.json) qualify707corec2b6a780/
 sdist52938650/native06f3d87819 in the named FullSession/driver scope, requiring
 `committed-history-restore-13/exit-custody.json` before exit. The confirmed
@@ -89,7 +101,7 @@ NoCI/release/push/default promotion or unrelated arb/book/FFI work.
 Earlier snapshots below are historical; this head supersedes only the matching
 current FullSession/artifact/custody scope, never the remaining requirements.
 
-**Native actual closeout / current:** [report](RUST_FORCED_CLOSEOUT_REPORT.md)
+**Historical checkpoint — Native actual closeout:** [report](RUST_FORCED_CLOSEOUT_REPORT.md)
 and [result](rust_forced_closeout_result.json) qualify707corec2b6a780/
 sdist52938650/native05b9ae55f9a. Source and both current installed targets pass
 2071pure;941engine+166execution Rust tests pass. Fifty endpoint invocations

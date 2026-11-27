@@ -57354,6 +57354,30 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Actual financial clock/funded revision current /2026-11-27UTC.**
+[Report](../docs/upgrades/q121-16/FINANCIAL_CLOCK_AUTHORITY_REPORT.md) /
+[result](../docs/upgrades/q121-16/financial_clock_authority_result.json):714core/
+native11;2250pure per source/target,977+166Rust/47product/6recorded/12safety PASS.
+12original accounts/21fills;1088raw paths retained. Actual dispatch distinguishes
+equal-availability funding membership and recorded event/financial ID aliases.
+Bust zero-slot report bug fixed;fee1/funding−5/trades0/action−6;original invalid
+report retained and repaired cold without financial replay. Corrected core pair
+and explicit current matrix replace old artifact/pending rows only in named scope.
+Two full inherited hashes/host cleanup/local commit gate exit. General outcome,
+restore/native margin/partial/async/FX/hedge remain work;whole completion false.
+NoCI/release/default matching promotion or main arb/orderbook/FFI phase.
+
+**Actual financial clock/funded revision admission /2026-11-27UTC.**
+[Admission](../docs/upgrades/q121-16/FINANCIAL_CLOCK_AUTHORITY_ADMISSION.md) /
+[ADR](../docs/adr/ADR-Q121-019-actual-financial-clock-authority.md): expose the
+existing actual dispatch ordinal as bounded audit evidence; admit versioned
+funded order/correction attribution and preserve orphan costs on a busted entry.
+No new financial owner/matcher or timestamp-order guess. Source schemas/controls,
+finite independent public roster, exact installed pair/cold readback, matrix/
+migration and two-read host cleanup/local commit required. Retained640+16MiB,
+scratch4GiB,5GiBreserve/one worker. General imported/product/FX/package/native
+execution remains work. NoCI/release/default matching promotion.
+
 **Modeled settlement/fill repricing current /2026-11-27UTC.**
 [Report](../docs/upgrades/q121-16/MODELED_SETTLEMENT_REPRICE_REPORT.md) /
 [result](../docs/upgrades/q121-16/modeled_settlement_reprice_result.json):712core/
