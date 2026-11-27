@@ -9,6 +9,7 @@ from .identity import AnalysisKey, ExecutionKey, SelectionKey
 from .planner import DiagnosticNeeds, compile_plan
 from .report import AlphaDiagnosticReport
 from .research_contracts import DiagnosticAccount, DiagnosticResearch, DiagnosticTrial
+from .regime_trial_evidence import bind_regime_evidence_source, freeze_regime_trial_ledger
 from .reuse import DiagnosticReuse
 from .decisions import (FoldDecisionEvidence, FoldSlot, MetricSupplement, ReportCohort,
                         ResearchDecisionReport, RetainedAccountReport, RetainedInterval)
@@ -29,7 +30,8 @@ from .quick_efficiency import (
 
 __all__ = ["AccessPolicy", "AccessWitness", "AlphaDiagnostics", "AlphaDiagnosticReport",
     "DiagnosticAdvice", "DiagnosticAnalysis", "DiagnosticBudget", "DiagnosticContext",
-    "DiagnosticAccount", "DiagnosticResearch", "DiagnosticTrial",
+    "DiagnosticAccount", "DiagnosticResearch", "DiagnosticTrial", "bind_regime_evidence_source",
+    "freeze_regime_trial_ledger",
     "DiagnosticObservation", "DiagnosticNeeds", "DiagnosticReuse", "ExecutionEvidence",
     "MissingInputs", "PanelRow", "ExecutionKey", "AnalysisKey", "SelectionKey", "compile_plan",
     "FoldDecisionEvidence", "FoldSlot", "MetricSupplement", "ReportCohort", "ResearchDecisionReport",

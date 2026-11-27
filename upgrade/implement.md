@@ -59722,9 +59722,9 @@ journal/report contract, preserving failed and partial attempts.
 <a id="ri-v12-companion"></a>
 ## Regime Intelligence V1.2 Companion To Q121
 
-**Status:** `PLAN_APPROVED / RI-01_APPROVED_COMPLETE / RI-02_QUICK_APPROVED_COMPLETE / RI-03_QUICK_APPROVED_COMPLETE / RI-04_QUICK_APPROVED_COMPLETE / RI-11_QUICK_APPROVED_COMPLETE / RI-Q_SCOPED_APPROVED_COMPLETE / RI-05_EVIDENCE_REVIEW_READY`.
-The owner accepted RI-11 Quick and scoped RI-Q and approved initial RI-05
-evidence qualification on 27 November 2026 UTC. RI-06 through RI-10 and RI-12
+**Status:** `PLAN_APPROVED / RI-01_APPROVED_COMPLETE / RI-02_QUICK_APPROVED_COMPLETE / RI-03_QUICK_APPROVED_COMPLETE / RI-04_QUICK_APPROVED_COMPLETE / RI-11_QUICK_APPROVED_COMPLETE / RI-Q_SCOPED_APPROVED_COMPLETE / RI-05_EVIDENCE_APPROVED_COMPLETE / RI-06_EVIDENCE_REVIEW_READY`.
+The owner accepted the RI-05 evidence qualification and approved initial RI-06
+evidence qualification on 27 November 2026 UTC. RI-07 through RI-10 and RI-12
 are `PLANNED`. The companion extends
 the existing [16-phase Q121 plan](#q121-phase-map)
 and uses its execution, accounting, preparation, WFO, results, and audit owners.
@@ -60007,7 +60007,7 @@ retaining the original QuantBT result and earlier report vintages.
 <a id="ri-05"></a>
 ### RI-05 — Mechanism Diagnostics And Hypotheses
 
-**Status / entry:** `EVIDENCE_SCOPE_REVIEW_READY / FULL_TRACK_OPEN`. Requires RI-04 and behavior or package witnesses
+**Status / entry:** `EVIDENCE_APPROVED_COMPLETE / FULL_TRACK_OPEN`. Requires RI-04 and behavior or package witnesses
 from applicable Q121 [08](#q121-08), [11](#q121-11), [12](#q121-12) and [13](#q121-13).
 
 **Detailed guide:** [RI-05](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-05--mechanism-diagnostics-transitions-and-action-hypotheses)
@@ -60081,7 +60081,8 @@ exposure intervals and reconciled component postings joined to the same
 account identity and clocks. Opportunity conversion, conditional
 participation means, exposure efficiency, transition/recovery and
 counterfactual or hypothesis workflows await their own evidence and
-admissions. Full RI-05 and new installed packaging remain open.
+admissions. Full RI-05 and new installed packaging remain open. The owner
+accepted the evidence slice on 27 November 2026 UTC.
 
 **Rollback:** Disable the affected recipe or hypothesis generator. Preserve the
 underlying events, financial outcome and previously published evidence refs.
@@ -60089,7 +60090,7 @@ underlying events, financial outcome and previously published evidence refs.
 <a id="ri-06"></a>
 ### RI-06 — Parameter By Regime Panel And Geometry
 
-**Status / entry:** `PLANNED`. Requires RI-03/04 and shared geometry and trial
+**Status / entry:** `EVIDENCE_SCOPE_REVIEW_READY / FULL_TRACK_OPEN`. Requires RI-03/04 and shared geometry and trial
 evidence from [Q121-13](#q121-13) and [15](#q121-15).
 
 **Detailed guide:** [RI-06](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-06--param--regime-landscape-geometry-and-environment-bridge)
@@ -60102,6 +60103,63 @@ rank reversal, refinement/cross-fitted gap controls and missing-probe plan.
 **Tests / exit:** PAR-01–12 and linked V11/V12 records. Check complete and
 infeasible panels, empty basins, exact utility identities, train-only choices
 and preserved failed/pruned rows. Check the plan's requested retention.
+
+**RI-06 evidence admission:** Attempt `001` uses RI `a5beffb` on the
+registered Q121 base `353fa51`. The parallel Q121 checkpoint is `ed410fe`
+with pending /34 live-risk changes. The detached follow-up at `f2636b3`
+owns capture and original WFO work accounting, including `work_capture`
+and new Numba unit capture/ledger. The scope uses retained diagnostics
+records and verified catalog sources. It bypasses both execution branches
+and changes neither work capture nor sampler/selector contracts. The
+unified plan sections are independent. Apply the accepted Q121 base first
+at integration and repeat affected artifact and diagnostics gates.
+
+**Admitted evidence / exit:** Read a caller-registered, independently
+frozen bank and sealed trial/observation binding through the existing
+`AlphaDiagnostics`, `DiagnosticResearch`, `DiagnosticObservation`,
+`EffectiveGeometry`, `EvidenceCatalog` and `AccessPolicy` owners. The bank
+and the ledger each require a current grant bound to source bytes, role
+and clocks. Verify exact candidate identities, active masks, context and objective metric ID,
+unit and direction. Preserve attempts, failed/pruned/cancelled/infeasible
+states, missing primary values and off-bank or missing members. Report
+per-regime cells and comparable path/partition provenance as open for this
+reader. Test original catalog bytes, grant and cutoff revocation, source
+tamper, shape/metric/path drift, catalogue order and inactive aliases.
+Use public synthetic retained controls, including the shared diagnostics
+example. No new trials, fit, account execution, optimizer, package build,
+private asset access or RI-07 implementation.
+
+**Resources:** One worker, 128 MiB peak, 16 MiB retained, 112 MiB scratch,
+5 GiB reserve, 1 GiB command RSS and 120 seconds per command. Only the exact
+ignored attempt scratch containing test fixtures, temporary configuration
+and reproducible caches is a deletion candidate. Retain source, sealed
+catalog controls, logs, prior evidence, artifacts and offline tooling.
+Use an explicit read-only test roster and complete the cleanup/hash receipt.
+
+**Evidence closeout:** The [preflight](../docs/diagnostics/SHARED_ALPHA_DIAGNOSTICS.md#regime-trial-evidence-preflight)
+reopens the exact bank and ledger catalog records under current content,
+role and clock grants. The retained public synthetic control has 12/12
+eligible scalar candidates. A separate partial control preserves missing
+metrics, off-bank rows, inactive aliases and all terminal dispositions.
+The reader exposes explicit blockers for per-regime cells and actual
+comparable path/partition evidence. **21 evidence tests and 528 admitted
+source regressions passed.**
+Cleanup verified 68 protected paths twice and left zero scratch, with an
+observed free-space increase of 1,462,272 bytes.
+[Phase report](../docs/upgrades/ri/ri-06-evidence-report.md) ·
+[Machine results](../docs/upgrades/ri/ri-06-evidence-report.json)
+
+**Parallel exit:** The Q121 and detached checkpoints remained at
+`ed410fe` and `f2636b3`. RI uses effective-parameter SHA-256 identities
+from `ResolvedPoint`. Q121 uses exact uint64 IDs for work-capture rows.
+A future join needs an explicit candidate mapping between the two
+owners. The ongoing Q121 change and the RI plan additions use separate
+contracts and plan hunks.
+
+**Debt / gaps:** RI-06 retains per-regime cells, comparable realized paths
+and partition vintages, and the downstream interaction, geometry, channel
+and oracle/cross-fitted gates. New installed and integrated-base proof
+remains open. RI-06 evidence awaits owner acceptance.
 
 **Rollback:** Disable the RI panel/channel binding. Continue to read original
 trial ledgers and existing geometry results under their recorded contracts.
@@ -60320,11 +60378,10 @@ installed artifacts, backtests and performance gates are `NOT_RUN`.
 <a id="ri-next-approval"></a>
 ### Next Owner Approval
 
-**Requested:** Accept [RI-05 evidence qualification](#ri-05) with its
+**Requested:** Accept [RI-06 evidence qualification](#ri-06) with the
 recorded source and coverage limits. Separately approve an initial
-[RI-06](#ri-06) read-only slice to source-bind retained frozen trials and
-geometry inputs, verify common candidate IDs, active parameter schema,
-objective and role/cutoff compatibility, and report missing panel
-prerequisites. RI-06 remains planned and needs its own evidence and
-resource registration. Any new trial evaluation, fit or private alpha
-study needs a separate admission.
+[RI-07](#ri-07) read-only slice to source-bind retained evaluation
+origins, decision vintages, label maturity, comparator identities and
+forward role/cutoff blockers. RI-07 remains planned and requires its own
+evidence and resource registration. New financial evaluation, fitting and
+private alpha work retain separate admissions.

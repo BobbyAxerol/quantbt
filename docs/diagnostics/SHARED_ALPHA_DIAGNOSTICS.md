@@ -138,3 +138,51 @@ six-matrix availability. Use `research=DiagnosticResearch(...)` with the same
 and identity. Prefix/full-development/retrospective rights are distinct. Missing
 inputs are named, not guessed from aggregate Sharpe. Public exports redact all
 private prose, parameter/state values and source identifiers.
+
+## Regime trial evidence preflight
+
+`AlphaDiagnostics.qualify_regime_panel` checks one retained study cohort
+against a separately registered candidate bank. It uses the same context,
+effective geometry, observation validation and attempt ledger as the shared
+diagnostics owner. The return is a detached `Record` for diagnostic readback.
+
+```python
+report = diagnostics.qualify_regime_panel(
+    observations,
+    research=frozen_research,
+    catalog=catalog,
+    bank_ref=catalog.ref("registered-bank"),
+    ledger_ref=catalog.ref("sealed-trials"),
+)
+coverage = report.data["coverage"]
+```
+
+- Register the bank before the scored window. Its exact
+  `quantbt.ri.regime_candidate_bank.v1` fields are `schema`, `context_id`,
+  `geometry_id`, `objective`, `path_kind` and ordered `candidate_ids`.
+  The candidate IDs are `EffectiveGeometry.resolve(params).identity`.
+  `objective` holds the exact `metric_id`, `unit` and `direction` of the
+  diagnostic context's primary metric. `path_kind` is
+  `CONTINUOUS_ACCOUNT_ATTRIBUTION` or `INDEPENDENT_RESET_ENVIRONMENTS`.
+- Seal the retained typed inputs with
+  `freeze_regime_trial_ledger(research, tuple(observations), path_kind=...)`.
+  Save its canonical `payload` as a separate catalog source. The binding
+  covers the ordered attempts and exact observation identities. The retained
+  observations stay with their original producer, including dispositions.
+- Register both sources with the existing `EvidenceCatalog`. Use
+  `bind_regime_evidence_source(sha256, role=..., start_ns=..., end_ns=..., ready_ns=...)`
+  for each source's witness. The policy owner grants the two exact witness
+  manifest IDs and the underlying observation/cohort manifest. At each read,
+  the reader checks the current grants and cutoff, verifies source bytes
+  and checks that ledger availability covers the cohort's readiness.
+- Coverage preserves attempt order, missing primary metrics, short windows,
+  off-bank candidates and unlinked observations. Inactive aliases resolve
+  to the same candidate ID. Valid zero values can support a bank member.
+  Full coverage here means eligible retained scalar evidence for every bank
+  member. The report also records missing per-regime cells and comparable
+  path/partition provenance. The declared path family binds the request.
+  Actual path equivalence requires matching source provenance.
+
+New evaluations, geometry estimation, selector changes and forward decisions
+belong to separately authorized workflows.
+[RI-06 implementation and evidence](../../upgrade/implement.md#ri-06)

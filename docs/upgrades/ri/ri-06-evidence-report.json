@@ -1,0 +1,222 @@
+{
+  "accepted_scope_complete": true,
+  "baseline": {
+    "overlap": "Independent unified plan hunks. Q121 owns execution risk and exact uint64 work-capture row IDs. RI owns EffectiveGeometry candidate SHA-256 and retained trial evidence. A future cross-owner join requires an explicit mapping. Integrate the accepted Q121 base first and repeat affected gates.",
+    "q121_base": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+    "q121_detached": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+    "q121_parallel_at_review": "ed410fe19f87394490706ee7cbd893c03c0bbd0f",
+    "ri": "a5beffbf7a5d18a8be870ad4e641e1b4d16aabea",
+    "source_sha256": {
+      "src/quantbt/diagnostics/__init__.py": "95accb77da9dae030258296df4674d8d9ecb6869d30558736a1f579ef7bef521",
+      "src/quantbt/diagnostics/assessment.py": "b2fb5362887c485c88d30c4f81895176be89542d449d5338ec65873c1b3c5563",
+      "src/quantbt/diagnostics/contracts.py": "dbe7562b3461e21df8030c5771fe1d72b96d75990b4f63f1cadbd9a876ba0f19",
+      "src/quantbt/diagnostics/regime_trial_evidence.py": "b7219d2ffc26bb2226b4395cb0e849149195568388841a3784b7036a4dc16ff1",
+      "src/quantbt/diagnostics/research_contracts.py": "34a556965a50be89485047f770585f1d23faaefcb1bf29b679d37f6d60b33ed1",
+      "src/quantbt/diagnostics/researcher.py": "8458ae1d0588c095447abb95c9184e0ec16b62edab7665e984e2bb3a8ad940ea",
+      "src/quantbt/mode5/diagnostics/access.py": "4a16987aacd67ba505b32284f17907e0afd59c82845d9f2cab50517ec5ad5eff",
+      "src/quantbt/mode5/dossier/evidence.py": "ebe30e071be267e055c7883ac6195f8cfe7877a27bae4275b9c79915c6c22eb1",
+      "src/quantbt/mode5/geometry/schema.py": "0888f105144a73f598b0be4aae7a2c0cf47e9a285bab48df8ee2c7178fd3a907",
+      "tests/diagnostics/test_regime_trial_evidence.py": "d2efe53eabd203c6f176778394488a414f9dd636aa2400d069e6287ec981f373"
+    }
+  },
+  "cleanup": {
+    "after": {
+      "free_bytes": 7676006400,
+      "free_inodes": 5625219
+    },
+    "allocated_scratch_bytes": 1458176,
+    "before": {
+      "free_bytes": 7674544128,
+      "free_inodes": 5624867
+    },
+    "event": "CUSTODY",
+    "host_process_entries_reviewed": 169,
+    "observed_free_delta": 1462272,
+    "protected_paths_rechecked_twice": 68,
+    "remaining_scratch_bytes": 0,
+    "removed": {
+      "directories": 133,
+      "files": 164,
+      "links": 54
+    },
+    "retained_lane_bytes": 32166,
+    "status": "PASS",
+    "utc": "2026-11-27T22:47:20.599236+00:00"
+  },
+  "contract": {
+    "entry": "quantbt.diagnostics.AlphaDiagnostics.qualify_regime_panel",
+    "known_panel_blockers": [
+      "CANDIDATE_REGIME_CELLS_REQUIRED",
+      "COMPARABLE_PATH_AND_PARTITION_EVIDENCE_REQUIRED"
+    ],
+    "schema": "quantbt.ri.regime_panel_preflight.v1",
+    "scope": "Frozen common candidate IDs, observation identity and masks, original attempts, metric ID/unit/direction, scored window and diagnostic rights.",
+    "source_binding": "Current grant bound to SHA-256, role and exact publication clocks. Bank available before scored window. Ledger covers declared cohort maturity."
+  },
+  "coverage": [
+    {
+      "requirements": [
+        "PAR-03",
+        "PAR-05",
+        "PAR-06",
+        "PAR-12",
+        "V12-05",
+        "V12-06",
+        "V12-08",
+        "V12-54",
+        "V12-61"
+      ],
+      "scope": "Exact bank, active masks, chronology, permissions, attempt/readback integrity and declared path kind. Whole per-regime and Research delivery remain open.",
+      "status": "EVIDENCE_SCOPE_SOURCE_PASS"
+    },
+    {
+      "requirements": [
+        "PAR-01",
+        "PAR-02",
+        "PAR-04",
+        "PAR-07",
+        "PAR-08",
+        "PAR-09",
+        "PAR-10",
+        "PAR-11",
+        "V11-19",
+        "V11-20",
+        "V11-21",
+        "V11-22",
+        "V11-23",
+        "V12-17",
+        "V12-18",
+        "V12-19",
+        "V12-20",
+        "V12-56",
+        "V12-59"
+      ],
+      "scope": "Numeric interaction, basin, sensitivity, oracle, cross-fit, comparable financial paths and matched performance.",
+      "status": "OPEN_OUTSIDE_APPROVED_SLICE"
+    }
+  ],
+  "full_ri06_track_complete": false,
+  "next_decisions": [
+    "Accept RI-06 evidence qualification",
+    "Separately approve initial RI-07 read-only origin, maturity and comparator qualification"
+  ],
+  "open_items": [
+    {
+      "disposition": "Register authoritative path and context evidence before constructing a panel.",
+      "gap": "Per-regime cells, comparable realized paths and partition provenance",
+      "owner": "RI-06 and evaluation producers"
+    },
+    {
+      "disposition": "Qualify after a frozen candidate-by-regime panel exists.",
+      "gap": "Interaction, ranks, geometry, oracle/cross-fitted and channel verification",
+      "owner": "RI-06"
+    },
+    {
+      "disposition": "Verify the exact adopted base and package artifacts.",
+      "gap": "Installed and integrated-base qualification",
+      "owner": "RI-12 and RI/Q121 integrators"
+    }
+  ],
+  "owner_review": "PENDING",
+  "phase_id": "RI-06",
+  "resources": {
+    "admitted": {
+      "peak_bytes": 134217728,
+      "reserve_bytes": 5368709120,
+      "retained_bytes": 16777216,
+      "rss_bytes": 1073741824,
+      "scratch_bytes": 117440512,
+      "timeout_seconds": 120,
+      "workers": 1
+    },
+    "max_command_rss_kib": 258080
+  },
+  "ri05_evidence_owner_acceptance": "APPROVED_COMPLETE",
+  "schema": "quantbt.ri.phase_report.v1",
+  "slice": "EVIDENCE_QUALIFICATION",
+  "status": "EVIDENCE_SCOPE_REVIEW_READY",
+  "verification": {
+    "admitted_source_regressions": 528,
+    "builds": 0,
+    "canonical_source_layout": "PASS",
+    "commands": {
+      "docs-close-v1": {
+        "exit_code": 0,
+        "log_sha256": "439d07e326239d053a72c3e7d6a34f94a6f37285aefad2ba500999fe5a3f5c8d",
+        "max_rss_kib": 36604,
+        "passed": null,
+        "wall_seconds": 0.93
+      },
+      "evidence-source-v1": {
+        "exit_code": 0,
+        "log_sha256": "4c78d6ed3d0803bd65077fb71117acff95a1b5c08920e494d77314d5ec4b531a",
+        "max_rss_kib": 188024,
+        "passed": 18,
+        "wall_seconds": 4.54
+      },
+      "evidence-source-v2": {
+        "exit_code": 0,
+        "log_sha256": "ec40b1634aa6cea0201aac7c7781f2281ed6f68d166694f52839f248049a87eb",
+        "max_rss_kib": 186944,
+        "passed": 21,
+        "wall_seconds": 4.81
+      },
+      "owner-source-v1": {
+        "exit_code": 0,
+        "log_sha256": "20635c700769b8e283e9c8a43c802bb6a2058f1551761e9ca09217358ff70aae",
+        "max_rss_kib": 258080,
+        "passed": 528,
+        "wall_seconds": 13.97
+      },
+      "retained-preflight-v1": {
+        "exit_code": 0,
+        "log_sha256": "a6d943fdbc86219512f6aeb12d6b3ac1e2cdf7460d3dfa45a587dadf5fe8fa17",
+        "max_rss_kib": 166468,
+        "passed": null,
+        "wall_seconds": 2.32
+      },
+      "source-layout-v1": {
+        "exit_code": 0,
+        "log_sha256": "e677b21bff8446431dbddc70183b8f0fe657b638bdfcbad8cc3b9447ae3c000e",
+        "max_rss_kib": 159056,
+        "passed": null,
+        "wall_seconds": 1.82
+      }
+    },
+    "documentation_links": "PASS",
+    "financial_executions": 0,
+    "new_fits": 0,
+    "new_installed_proofs": 0,
+    "new_trial_evaluations": 0,
+    "private_alphas": 0,
+    "remote_actions": 0,
+    "retained_control": {
+      "objective": {
+        "direction": "maximize",
+        "metric_id": "quality",
+        "unit": "synthetic_utility"
+      },
+      "origin": "public repository synthetic data producer",
+      "panel": {
+        "reasons": [
+          "CANDIDATE_REGIME_CELLS_REQUIRED",
+          "COMPARABLE_PATH_AND_PARTITION_EVIDENCE_REQUIRED"
+        ],
+        "status": "MISSING_PREREQUISITES"
+      },
+      "preflight_sha256": "bc8687b546b7b1c15e927f78f146c2d961b39674e73a733d583faeaf726f7d0d",
+      "producer_source_sha256": {
+        "examples/shared_presearch_researcher.py": "37bbaf2a6490e7e006191366b91a17b8850ed988a48ae3a4cad4708e4758586e"
+      },
+      "readback": "PASS",
+      "registered_candidates": 12,
+      "sealed_artifact_sha256": {
+        "bank.json": "37ce4e398e8d162ac0b102a44d3c8708e52af6a1e0e0056101d83a26aa0880b4",
+        "ledger.json": "df270b108e7eea5c0a2f7d20bffb932e1034f56d3883a5d8a84e3d293a758229",
+        "producer-trials.json": "51feb28394a81977070d5e17c222fbf539937077936d3c9c93ae6da0b04d1169"
+      },
+      "supported_scalar_candidates": 12
+    },
+    "scoped_source_cases": 21
+  }
+}
