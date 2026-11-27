@@ -44,14 +44,20 @@ def _fee_vectors(pages, accounts, currencies):
         op = by_row.get(fee['operation_row'])
         if op is None:
             continue  # superseded fee remains in the original journal, not the current cost vintage
-        owner = op.get('account')
-        if owner is None and op['kind'] in ('Capital', 'TransferPending'):
-            owner = op['from'] if op['from'] is not None else op['to']
-        if owner is None and op['kind'] in ('SettleTransfer', 'ReturnTransfer'):
-            owner = claims.get(op['claim_id'])
+        owner = _fee_owner(op,claims)
         require((owner, fee['currency']) in fees, 'fee lacks a declared physical account/currency owner')
         fees[owner, fee['currency']] += fee['count']
     return fees
+
+
+def _fee_owner(op,claims):
+    """The existing native fee payer law, shared with activity provenance."""
+    owner = op.get('account')
+    if owner is None and op['kind'] in ('Capital', 'TransferPending'):
+        owner = op['from'] if op['from'] is not None else op['to']
+    if owner is None and op['kind'] in ('SettleTransfer', 'ReturnTransfer'):
+        owner = claims.get(op['claim_id'])
+    return owner
 
 
 def reconcile_action_cash(pages, plan, *, _allow_imported=False):

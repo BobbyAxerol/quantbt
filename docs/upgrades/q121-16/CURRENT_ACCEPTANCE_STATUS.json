@@ -73,7 +73,7 @@
     ],
     "postpublication_operational_failure_scope": "readonly plan-hunk counter; zero staging/source/account mutation"
   },
-  "current_scope_head": "funded_order_history",
+  "current_scope_head": "foreign_action_authority",
   "native_forced_closeout": {
     "status": "SCOPED_NATIVE_CLOSEOUT_INSTALLED_QUALIFIED_EXIT_CUSTODY_REQUIRED",
     "base_commit": "4d773b364c95efe84d846002f1c147a045001e25",
@@ -1356,7 +1356,9 @@
     "docs/upgrades/q121-16/NATIVE_ACTION_FUNDING_COSTS_REPORT.md",
     "docs/upgrades/q121-16/native_action_funding_costs_result.json",
     "docs/upgrades/q121-16/FUNDED_ORDER_HISTORY_REPORT.md",
-    "docs/upgrades/q121-16/funded_order_history_result.json"
+    "docs/upgrades/q121-16/funded_order_history_result.json",
+    "docs/upgrades/q121-16/FOREIGN_ACTION_AUTHORITY_REPORT.md",
+    "docs/upgrades/q121-16/foreign_action_authority_result.json"
   ],
   "claims": {
     "allowed": [
@@ -9974,6 +9976,12 @@
       "result": "docs/upgrades/q121-16/funded_order_history_result.json",
       "required_terminal": ".maturin/q121-16-8/attempt-002/funded-order-history-21/exit-custody.json",
       "whole_requested_program_complete": false
+    },
+    "foreign_action_authority": {
+      "report": "docs/upgrades/q121-16/FOREIGN_ACTION_AUTHORITY_REPORT.md",
+      "result": "docs/upgrades/q121-16/foreign_action_authority_result.json",
+      "required_terminal": ".maturin/q121-16-8/attempt-002/foreign-action-authority-22/exit-custody.json",
+      "whole_requested_program_complete": false
     }
   },
   "contracts_changed": [
@@ -11605,5 +11613,64 @@
     "ci_release_push_calls": 0,
     "report": "docs/upgrades/q121-16/FUNDED_ORDER_HISTORY_REPORT.md",
     "required_terminal": ".maturin/q121-16-8/attempt-002/funded-order-history-21/exit-custody.json"
+  },
+  "foreign_action_authority": {
+    "status": "SCOPED_FOREIGN_ACTION_AUTHORITY_INSTALLED_QUALIFIED_EXIT_CUSTODY_REQUIRED",
+    "base_commit": "d898e50312d38bcaaea2c2849250c23799196ea6",
+    "lane": ".maturin/q121-16-8/attempt-002/foreign-action-authority-22",
+    "source_members": 720,
+    "unchanged_python_members": 717,
+    "unchanged_native_inputs": 510,
+    "pure_nodes_per_source_and_target": 2339,
+    "new_pure_nodes": 21,
+    "native_builds": 0,
+    "core_producers": 1,
+    "sdist_wheel_rebuilds": 1,
+    "public_calls": 6,
+    "native_session_attempts": 6,
+    "complete_returns": 6,
+    "physical_account_records": 9,
+    "nonzero_fills": 0,
+    "native_authoritative_cash_and_net_unchanged": true,
+    "fee_numeric_body_and_payer_law_exact": true,
+    "external_foreign_capital_offset_does_not_certify_closed_action": true,
+    "internal_action_transfers_do_not_become_external_capital": true,
+    "foreign_signed_and_superseded_fee_activity_requires_conversion_basis": true,
+    "original_cost_and_flow_references_preserved_in_complete_history": true,
+    "historical_report_views_per_reader": 52,
+    "old_imported_history_views_per_reader": 6,
+    "new_authority_views_per_reader": 6,
+    "current_raw_original_union": 1125,
+    "inherited_missing_raw_complete_books": 1,
+    "inherited_unknown_debits_preserved": true,
+    "core_artifacts": {
+      "sdist": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/foreign-action-authority-22/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "2590650fcb4c663bef41e6c75951a95b89a1667e36274dab72e092a7f4331fcc"
+      },
+      "sdist-wheel": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/foreign-action-authority-22/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "6d3b8f915c02bd5e000d74b5007e38c2796c2b393eceb0ba94051bf02d2025b8"
+      },
+      "wheel": {
+        "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/foreign-action-authority-22/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "6d3b8f915c02bd5e000d74b5007e38c2796c2b393eceb0ba94051bf02d2025b8"
+      }
+    },
+    "native_wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/financial-clock-authority-19/native11/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "native_wheel_sha256": "ce66983bf7a53893bc37cd91d0cb7b12cfb2693009e3810805c93dc74000612f",
+    "native_elf_sha256": "e6a636040f66edc4deb1154fba00bc09af7d84b574898ed6885d288e8e0b72d8",
+    "installed_targets": {
+      "sdist-wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/foreign-action-authority-22/consumers/sdist-wheel/site",
+      "wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/foreign-action-authority-22/consumers/wheel/site"
+    },
+    "financial_replays": 0,
+    "general_outcome_complete": false,
+    "general_durable_restore_complete": false,
+    "native_general_margin_partial_async_fx_hedge_complete": false,
+    "whole_requested_program_complete": false,
+    "ci_release_push_calls": 0,
+    "report": "docs/upgrades/q121-16/FOREIGN_ACTION_AUTHORITY_REPORT.md",
+    "required_terminal": ".maturin/q121-16-8/attempt-002/foreign-action-authority-22/exit-custody.json"
   }
 }

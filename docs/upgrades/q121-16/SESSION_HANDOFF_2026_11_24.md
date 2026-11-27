@@ -1,6 +1,18 @@
 # Session Handoff: Q121 Local Acceptance
 
-**Funded order history / current:** [report](FUNDED_ORDER_HISTORY_REPORT.md)
+**Foreign action authority / current:** [report](FOREIGN_ACTION_AUTHORITY_REPORT.md)
+and [result](foreign_action_authority_result.json) qualify720core/6d3b8f91
+with unchanged native11/ce66983b. Offsetting external foreign capital no
+longer proves action closure; signed/superseded foreign fees do not invent a
+report-currency scalar0. Internal action transfers remain valid. Native cash/net
+and current fee arithmetic unchanged.2339pure/source/per target;6actual accounts/
+9physical account records/0fills,6new+6old joined+52old action views per cold
+reader;1125original paths/all inherited missing/unknown/FAILs retained. Require
+foreign-action-authority-22/exit-custody.json. Historical FX fixing, general
+outcome/restore/native execution remain work; whole completion false.
+NoCI/release/default promotion. Earlier heads are historical in their named scope.
+
+**Historical checkpoint — Funded order history:** [report](FUNDED_ORDER_HISTORY_REPORT.md)
 and [result](funded_order_history_result.json) qualify719core/ae57b584
 with unchanged native11/ce66983b. Complete imported linear histories
 retain observed funding, terminal order authority and committed fill corrections.

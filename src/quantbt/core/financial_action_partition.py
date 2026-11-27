@@ -69,6 +69,8 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
         funding_pages=tuple(s.pages for s in complete.segments)
     from .financial_action_funding import native_action_funding
     funding=native_action_funding(funding_pages,accounts=plan.accounts,currencies=tuple(quantums))
+    from .financial_action_foreign import native_action_foreign_activity
+    foreign=native_action_foreign_activity(funding_pages,accounts=plan.accounts,currencies=tuple(quantums))
     currency = plan.reporting_currency
     quantum = quantums[currency]
     horizon = executed.request.closing_ns
@@ -88,7 +90,7 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
         paid_funding=funding.for_accounts(scope.accounts)
         funding_cost=funding.reporting_cost_count(scope.accounts,currency)
         pending = partition_pending(pages, scope, set(plan.accounts), terminal, currency)
-        if any(value for c, value in flows.items() if c != currency):
+        if foreign.requires_capital_basis(scope.accounts,currency):
             pending.append('capital:foreign-flow-conversion-basis-unavailable')
         pending = tuple(sorted(set(pending + order_pending[scope.action_id])))
         completed = not pending
@@ -108,8 +110,7 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
             action_id=scope.action_id, net_pnl=_amount(net[currency], quantum),
             # Foreign fees are retained in their own native vector. Real conversion
             # already affects report-currency cash; a guessed FX fee is forbidden.
-            allocated_fee=_amount(costs[currency], quantum) if not any(
-                value for c, value in costs.items() if c != currency) else None,
+            allocated_fee=_amount(costs[currency], quantum) if not foreign.requires_fee_basis(scope.accounts,currency) else None,
             allocated_funding_cost=_amount(funding_cost,quantum) if funding_cost is not None else None,
             close_reason='NATIVE_OBLIGATIONS_AND_ACTUAL_CONVERSION_COMPLETE' if completed else None))
         rosters.append(ActionRosterV2(
@@ -139,7 +140,7 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
             currency_quantums={c: str(q) for c, q in quantums.items()}, actions=detail,
             conversion='ACTUAL_NATIVE_CONVERSION_FOREIGN_CASH_REMAINS_PENDING',
             costs='SIGNED_NATIVE_CASH_BUCKETS_ONCE_CAPITAL_EXCLUDED',
-            funding_attribution=funding.to_metadata(),
+            funding_attribution=funding.to_metadata(),foreign_activity=foreign.to_metadata(),
             **({'history': history_metadata} if history_metadata is not None else {}),
             membership='DISJOINT_PHYSICAL_ACCOUNTS_LABELS_DO_NOT_PROVE_PACKAGE_LIFECYCLE'),
         contract=contract.to_metadata(), **reduce_ledger(ledger, contract).to_metadata())

@@ -1,6 +1,12 @@
 # Choosing an OHLCV execution model
 
-**Funded order history / current:** [report](upgrades/q121-16/FUNDED_ORDER_HISTORY_REPORT.md)
+**Foreign action authority / current:** [report](upgrades/q121-16/FOREIGN_ACTION_AUTHORITY_REPORT.md)
+fixes zero-net foreign activity bypassing action/cost conversion-basis guards.
+Native cash/net and valid internal transfers remain unchanged. Historical FX
+fixings are required where absent; no zero scalar or closure is inferred from
+netting alone. General execution/outcome/restore remain work; noCI/release.
+
+**Historical checkpoint — Funded order history:** [report](upgrades/q121-16/FUNDED_ORDER_HISTORY_REPORT.md)
 qualifies complete imported native linear lifetimes with observed funding,
 terminal orders and committed corrections through `with_outcome_history` V2.
 No price PnL or financial replay; pending obligations and incomplete history

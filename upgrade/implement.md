@@ -57354,7 +57354,20 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
-**Funded order history current /2026-11-27UTC.**
+**Foreign action authority current /2026-11-27UTC.**
+[Report](../docs/upgrades/q121-16/FOREIGN_ACTION_AUTHORITY_REPORT.md) /
+[result](../docs/upgrades/q121-16/foreign_action_authority_result.json):720core/
+reused native11;2339pure/source/per target. Offsetting external foreign capital
+cannot certify closure; foreign signed/superseded fee activity cannot invent a
+scalar0. Internal action transfers remain valid; native cash/net/current fees
+unchanged. Six COMPLETE original native calls/nine account records/0fills;
+six new+six old joined+52old action views per cold reader,1125original paths.
+Inherited failures/missing raw/unknowns retained;0financial replay/native build.
+Two full SHA reads/host cleanup/local commit gate exit. Historical FX fixing,
+general outcome/restore/native margin/partial/async/FX/hedge remain work;
+whole completion false. NoCI/release/default promotion/main arb/orderbook/FFI.
+
+**Historical funded order history checkpoint /2026-11-27UTC.**
 [Report](../docs/upgrades/q121-16/FUNDED_ORDER_HISTORY_REPORT.md) /
 [result](../docs/upgrades/q121-16/funded_order_history_result.json):719core/reused
 native11;2318pure/source/per installed target. Complete imported linear histories
