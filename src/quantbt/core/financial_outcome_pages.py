@@ -127,6 +127,10 @@ _OP_KINDS.update(
             "account:u instrument:u settlement_operation_id:u settlement_id:u currency:u "
             "previous_total:s revised_total:s previous_remaining:s revised_remaining:s"
         ),
+        "ModeledSettlementRevisionV3": _spec(
+            "account:u instrument:u settlement_operation_id:u settlement_id:u currency:u "
+            "previous_total:s revised_total:s previous_remaining:s revised_remaining:s retained_supplied_total:b"
+        ),
         "Fee": _spec("account:u"),
         "SettledCashflow": _spec("account:u channel:t currency:u count:s"),
         "Reserve": _spec("reservation_id:u account:u parent_id:u package_id:u"),

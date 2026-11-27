@@ -1,5 +1,11 @@
 # Choosing an OHLCV execution model
 
+**Modeled settlement/fill repricing / current:** [report](upgrades/q121-16/MODELED_SETTLEMENT_REPRICE_REPORT.md)
+qualifies opt-in V3 dependent model claims in the shared native journal, including
+paid cash, supplied-right precedence, native costs and received/restore authority.
+Original missing raw capture stays a failure; current source variant/installed
+proof is explicit. General outcome/native execution remain required. NoCI/release.
+
 **Supplied claim total revision / current:** [report](upgrades/q121-16/PENDING_CLAIM_REVISION_REPORT.md)
 documents versioned supplied claim TOTAL remeasurement, actual paid cash and
 currency-safe PnL/received/restore tests. Existing endpoints/shared native journal

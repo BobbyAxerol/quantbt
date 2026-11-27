@@ -200,6 +200,9 @@ impl CarrySessionV1 {
                         )
                         | CarryActionV1::Product(
                             crate::account::products::ProductActionV1::Halt { .. },
+                        )
+                        | CarryActionV1::Product(
+                            crate::account::products::ProductActionV1::AuthorizeFillRestatementV3 { .. },
                         ) => ClockPhaseV1::Observation,
                         _ => ClockPhaseV1::Scheduled,
                     },

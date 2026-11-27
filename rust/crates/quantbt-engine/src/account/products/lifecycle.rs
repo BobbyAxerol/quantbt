@@ -29,6 +29,12 @@ impl CarrySessionV1 {
             settlement_basis: 0.0,
         };
         match action {
+            A::AuthorizeFillRestatementV3 { correction_operation_id } => {
+                self.validate_modeled_authorization_v3(event, *correction_operation_id)?;
+                row.action = 9;
+                row.fixing = *correction_operation_id;
+                carry.disposition = CarryDispositionV1::Observation;
+            }
             A::Define(p) => {
                 self.account
                     .validate_position(self.account.plan.accounts[0], p.instrument)?;

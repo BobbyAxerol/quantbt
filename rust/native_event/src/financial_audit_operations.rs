@@ -250,6 +250,23 @@ fn kind(row: &mut Row, value: &FinancialOperationKindV1, replacement_row: Option
             ]);
             "PendingSettlementRevisionV2"
         }
+        K::ModeledSettlementRevisionV3 { account, instrument, settlement_operation_id,
+            settlement_id, currency, previous_total, revised_total, previous_remaining,
+            revised_remaining, retained_supplied_total } => {
+            row.extend([
+                ("account", Cell::Unsigned(u64::from(account.0))),
+                ("instrument", Cell::Unsigned(u64::from(instrument.0))),
+                ("settlement_operation_id", Cell::Unsigned(*settlement_operation_id)),
+                ("settlement_id", Cell::Unsigned(*settlement_id)),
+                ("currency", Cell::Unsigned(u64::from(currency.0))),
+                ("previous_total", Cell::Signed(*previous_total)),
+                ("revised_total", Cell::Signed(*revised_total)),
+                ("previous_remaining", Cell::Signed(*previous_remaining)),
+                ("revised_remaining", Cell::Signed(*revised_remaining)),
+            ]);
+            row.push(("retained_supplied_total", Cell::Bool(*retained_supplied_total)));
+            "ModeledSettlementRevisionV3"
+        }
         K::SettledCashflow {
             account,
             amount,

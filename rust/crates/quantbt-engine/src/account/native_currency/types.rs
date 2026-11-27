@@ -333,7 +333,7 @@ pub enum FinancialOperationKindV1 {
         replacement: Box<FinancialOperationV1>,
     },
     /// Append-only authoritative claim TOTAL revision, with no cash payment.
-    /// Keep this variant last: durable V1 variant indices remain unchanged.
+    /// Append variants only: durable V1 variant indices remain unchanged.
     PendingSettlementRevisionV2 {
         account: AccountId,
         instrument: InstrumentId,
@@ -344,6 +344,19 @@ pub enum FinancialOperationKindV1 {
         revised_total: i64,
         previous_remaining: i64,
         revised_remaining: i64,
+    },
+    /// Engine-derived model rights, distinct from a supplied TOTAL authority.
+    ModeledSettlementRevisionV3 {
+        account: AccountId,
+        instrument: InstrumentId,
+        settlement_operation_id: u64,
+        settlement_id: u64,
+        currency: CurrencyId,
+        previous_total: i64,
+        revised_total: i64,
+        previous_remaining: i64,
+        revised_remaining: i64,
+        retained_supplied_total: bool,
     },
 }
 

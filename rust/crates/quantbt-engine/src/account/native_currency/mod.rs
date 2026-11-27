@@ -9,6 +9,7 @@ mod history;
 mod operations;
 mod product_operations;
 mod claim_revision;
+mod modeled_restatement;
 mod replay;
 mod transaction;
 mod types;

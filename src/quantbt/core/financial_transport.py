@@ -24,6 +24,7 @@ from .financial_audit import (CAPABILITY as _AUDIT_CAPABILITY, FinancialAuditedR
 from .fx_invalidation import CAPABILITY as _FX_INVALIDATION_CAPABILITY, validate_fx_invalidation
 from .financial_product_revision import CAPABILITY as _PRODUCT_REVISION_CAPABILITY, required_capabilities as product_revision_capabilities
 from .order_financial_revision import CAPABILITY as _ORDER_REVISION_CAPABILITY, required_capabilities as order_revision_capabilities
+from .financial_model_restatement import CAPABILITY as _MODEL_RESTATEMENT_CAPABILITY, required_capabilities as model_restatement_capabilities
 from .financial_claim_revision import CAPABILITY as _CLAIM_REVISION_CAPABILITY, required_capabilities as claim_revision_capabilities
 from .order_bar_controller import (CAPABILITY as _BAR_CAPABILITY, AUDIT_CAPABILITY as _BAR_AUDIT_CAPABILITY,
                                    required_capabilities as controller_capabilities)
@@ -54,6 +55,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     _PRODUCT_REVISION_CAPABILITY,
     _ORDER_REVISION_CAPABILITY,
     _CLAIM_REVISION_CAPABILITY,
+    _MODEL_RESTATEMENT_CAPABILITY,
     _BAR_CAPABILITY,
     _BAR_AUDIT_CAPABILITY,
     _CONTINGENT_CAPABILITY,
@@ -120,6 +122,7 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
     required.update(product_revision_capabilities(financial))
     required.update(order_revision_capabilities(financial))
     required.update(claim_revision_capabilities(financial))
+    required.update(model_restatement_capabilities(financial))
     if validate_fx_invalidation(financial):
         required.add(_FX_INVALIDATION_CAPABILITY)
     required.update(controller_capabilities(financial))

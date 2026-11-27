@@ -21,15 +21,20 @@ impl CarrySessionV1 {
     ) -> FinancialResult<()> {
         #[cfg(feature = "runtime-profiling")]
         let _profile = crate::runtime_profile::Span::new("orders.account_commit_inclusive", operations.len());
-        if self.order_execution.is_none() {
-            return self
-                .account
-                .apply(operations, self.mode, FinancialFaultV1::None)
-                .map(|_| ());
-        }
         let preview = self
             .account
             .preview_batch(operations, self.mode, FinancialFaultV1::None)?;
+        self.commit_prepared_account_effects_v3(source_event_id, economic_at, available_at, received_at, operations, preview)
+    }
+
+    /// Shared delivery protocol for ordinary batches and an atomic V3 packet.
+    pub(in crate::account::carry) fn commit_prepared_account_effects_v3(
+        &mut self, source_event_id: u64, economic_at: i64, available_at: i64,
+        received_at: Option<i64>, operations: &[FinancialOperationV1], preview: FinancialPreviewV1,
+    ) -> FinancialResult<()> {
+        if self.order_execution.is_none() {
+            return self.account.commit(preview, FinancialFaultV1::None).map(|_| ());
+        }
         let effects = preview.effects(&self.account)?;
         if effects.balances.is_empty() && effects.positions.is_empty() {
             self.account.commit(preview, FinancialFaultV1::None)?;

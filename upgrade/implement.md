@@ -57354,6 +57354,28 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Modeled settlement/fill repricing current /2026-11-27UTC.**
+[Report](../docs/upgrades/q121-16/MODELED_SETTLEMENT_REPRICE_REPORT.md) /
+[result](../docs/upgrades/q121-16/modeled_settlement_reprice_result.json):712core/
+native10;2189pure source/per target,970+166Rust/47product/6recorded/12session
+safety PASS.33public calls/three durable pairs/41known fills;34full raw books
+plus one retained report/header-only capture failure. No completed finance replay;
+missing journal remains NOT_CAPTURED. Authorized V3 models preserve actual payments,
+supplied totals/funding/native units, atomic correction and delayed knowledge.
+Two full hash reads/cleanup/local commit gate exit. General outcome/append/native
+margin/partial/async/FX/hedge and whole completion remain work. NoCI/release/default.
+
+**Modeled settlement/fill reprice admission /2026-11-27UTC.**
+[Contract](../docs/upgrades/q121-16/MODELED_SETTLEMENT_REPRICE_ADMISSION.md) /
+[ADR](../docs/adr/ADR-Q121-018-modeled-settlement-fill-reprice.md):
+opt-in source-authorized atomic fill correction and derived modeled claim totals,
+using native restated positions/original fixings/shared payoff and journal laws.
+Keep actual paid cash, supplied rights, observed funding and order authority;
+cover zero-quantity busts, delayed reports and durable continuation. Source
+controls first; finite actual/installed roster before dispatch.640+16MiBretained,
+4GiBscratch,one worker/thread,5GiBreserve; exact custody/cleanup/local commit.
+General outcome/append/native execution remain required. NoCI/release/promotion.
+
 **Supplied pending claim total revision current /2026-11-27UTC.**
 [Report](../docs/upgrades/q121-16/PENDING_CLAIM_REVISION_REPORT.md) /
 [result](../docs/upgrades/q121-16/pending_claim_revision_result.json):

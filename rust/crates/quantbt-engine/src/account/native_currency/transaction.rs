@@ -44,6 +44,10 @@ pub struct FinancialAccountV1 {
 }
 
 pub(crate) struct FinancialJournalV1 {
+    // Transient, private V3 composition context. No checkpoint layout change.
+    pub settlement_reprice_key: Option<PositionKeyV1>,
+    pub settlement_positions: Vec<(u64, FinancialPositionV1)>,
+    pub restated_fill_positions: Vec<(FinancialOperationV1, FinancialPositionV1)>,
     pub revised_audit: Option<super::revised_audit::RevisedAuditStageV1>,
     pub balances: BTreeMap<BalanceKeyV1, NativeBalanceV1>,
     pub positions: BTreeMap<PositionKeyV1, FinancialPositionV1>,
@@ -194,7 +198,7 @@ impl FinancialAccountV1 {
         operations: &[FinancialOperationV1],
         mode: FinancialAdmissionV1,
         fault: FinancialFaultV1,
-        mut observer: Option<
+        observer: Option<
             &mut dyn FnMut(&FinancialOperationV1, super::FinancialEffectsV1) -> FinancialResult<()>,
         >,
     ) -> FinancialResult<FinancialPreviewV1> {
@@ -202,8 +206,18 @@ impl FinancialAccountV1 {
             return Err(FinancialErrorV1::Poisoned);
         }
         let mut journal = FinancialJournalV1::new(self.retention, fault);
-        let mut seen = BTreeSet::new();
-        let mut frontier = self.last_available_at;
+        self.extend_journal(&mut journal, operations, mode, observer)?;
+        Ok(FinancialPreviewV1 { owner: self.owner, generation: self.generation, journal })
+    }
+
+    pub(super) fn extend_journal(
+        &self, journal: &mut FinancialJournalV1, operations: &[FinancialOperationV1],
+        mode: FinancialAdmissionV1,
+        mut observer: Option<&mut dyn FnMut(&FinancialOperationV1, super::FinancialEffectsV1) -> FinancialResult<()>>,
+    ) -> FinancialResult<()> {
+        let fault = journal.fault;
+        let mut seen: BTreeSet<_> = journal.operations.iter().map(|op| op.operation_id).collect();
+        let mut frontier = journal.operations.last().map(|op| op.available_at).or(self.last_available_at);
         for operation in operations {
             if !seen.insert(operation.operation_id) {
                 return Err(FinancialErrorV1::DuplicateConflict);
@@ -255,14 +269,14 @@ impl FinancialAccountV1 {
             let before = observer
                 .as_ref()
                 .map(|_| (journal.balances.clone(), journal.positions.clone()));
-            self.stage_operation(&mut journal, operation, mode)?;
+            self.stage_operation(journal, operation, mode)?;
             if fault == FinancialFaultV1::AfterPostings {
                 return Err(FinancialErrorV1::InjectedPrecommit);
             }
             if let (Some(observe), Some((balances, positions))) = (observer.as_mut(), before) {
                 observe(
                     operation,
-                    self.staged_effects(&balances, &positions, &journal),
+                    self.staged_effects(&balances, &positions, journal),
                 )?;
             }
             journal.operations.push(operation.clone());
@@ -276,11 +290,7 @@ impl FinancialAccountV1 {
                 "requested fault stage is not visited by this batch",
             ));
         }
-        Ok(FinancialPreviewV1 {
-            owner: self.owner,
-            generation: self.generation,
-            journal,
-        })
+        Ok(())
     }
 
     pub fn commit(
@@ -389,6 +399,10 @@ impl FinancialAccountV1 {
     }
     pub(crate) fn complete_external_cause(&mut self, id: u64) {
         self.completed_external_causes.insert(id);
+    }
+
+    pub(crate) fn external_cause_completed_v3(&self, id: u64) -> bool {
+        self.completed_external_causes.contains(&id)
     }
     /// In-process financial checkpoint only. A fresh owner prevents committing
     /// a preview from the original into the restored account (including ABA).
@@ -572,8 +586,11 @@ fn count_original_nonzero_fills(
 }
 
 impl FinancialJournalV1 {
-    fn new(retention: FinancialRetentionV1, fault: FinancialFaultV1) -> Self {
+    pub(super) fn new(retention: FinancialRetentionV1, fault: FinancialFaultV1) -> Self {
         Self {
+            settlement_reprice_key: None,
+            settlement_positions: Vec::new(),
+            restated_fill_positions: Vec::new(),
             revised_audit: None,
             balances: BTreeMap::new(),
             positions: BTreeMap::new(),

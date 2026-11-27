@@ -7,10 +7,16 @@ impl FinancialAccountV1 {
     ) -> FinancialResult<()> {
         use BalanceBucketV1 as B;
         use FinancialOperationKindV1 as K;
-        let K::PendingSettlementRevisionV2 { account, instrument, settlement_operation_id,
+        let (K::PendingSettlementRevisionV2 { account, instrument, settlement_operation_id,
             settlement_id, currency, previous_total, revised_total, previous_remaining,
-            revised_remaining } = op.kind else { unreachable!() };
+            revised_remaining } | K::ModeledSettlementRevisionV3 { account, instrument, settlement_operation_id,
+            settlement_id, currency, previous_total, revised_total, previous_remaining,
+            revised_remaining, .. }) = op.kind else { unreachable!() };
         if !op.fees.is_empty() || op.reservation.is_some() {
+            return Err(FinancialErrorV1::UnsupportedCorrection);
+        }
+        if matches!(op.kind, K::ModeledSettlementRevisionV3 { .. })
+            && journal.settlement_reprice_key != Some((account, instrument)) {
             return Err(FinancialErrorV1::UnsupportedCorrection);
         }
         self.validate_position(account, instrument)?;
@@ -26,7 +32,8 @@ impl FinancialAccountV1 {
         let mut prior_total = payout.count;
         let mut prior_revision = original.revision;
         for previous in self.history.iter().chain(journal.operations.iter()) {
-            if let K::PendingSettlementRevisionV2 { settlement_operation_id: target, revised_total, .. } = previous.kind
+            if let K::PendingSettlementRevisionV2 { settlement_operation_id: target, revised_total, .. }
+                | K::ModeledSettlementRevisionV3 { settlement_operation_id: target, revised_total, .. } = previous.kind
                 && target == settlement_operation_id {
                 prior_total = revised_total;
                 prior_revision = previous.revision;
@@ -71,5 +78,20 @@ impl FinancialAccountV1 {
     pub(crate) fn has_product_claim_revision_v2(&self, settlement: u64) -> bool {
         self.history.iter().any(|operation| matches!(operation.kind,
             FinancialOperationKindV1::PendingSettlementRevisionV2 { settlement_id, .. } if settlement_id == settlement))
+    }
+
+    pub(crate) fn product_claim_total_revision_v3(&self, settlement: u64) -> Option<u32> {
+        self.history.iter().rev().find_map(|operation| match operation.kind {
+            FinancialOperationKindV1::PendingSettlementRevisionV2 { settlement_id, .. }
+            | FinancialOperationKindV1::ModeledSettlementRevisionV3 { settlement_id, .. }
+                if settlement_id == settlement => Some(operation.revision),
+            _ => None,
+        })
+    }
+
+    pub(crate) fn next_modeled_claim_ordinal_v3(&self) -> FinancialResult<u64> {
+        let count = self.history.iter().filter(|op|
+            matches!(op.kind, FinancialOperationKindV1::ModeledSettlementRevisionV3 { .. })).count();
+        u64::try_from(count).map_err(|_| FinancialErrorV1::Capacity)
     }
 }

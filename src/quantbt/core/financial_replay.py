@@ -133,6 +133,8 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
     order_revision_requirements = order_revision_capabilities(request)
     from .financial_claim_revision import required_capabilities as claim_revision_capabilities, validate_native_descriptor as validate_claim_revision_native
     claim_revision_requirements = claim_revision_capabilities(request)
+    from .financial_model_restatement import required_capabilities as model_restatement_capabilities, validate_native_descriptor as validate_model_restatement_native
+    model_restatement_requirements = model_restatement_capabilities(request)
     needs_fx_invalidation = (type(envelope) is not FinancialExecutionRequestV1
                              and validate_fx_invalidation(request))
     order_capabilities = ()
@@ -148,7 +150,7 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
     if type(envelope) is FinancialExecutionRequestV1:
         from ..contracts.compatibility import require_native_boundary
         require_native_boundary(envelope.handshake, native)
-    elif needs_fx_invalidation or order_capabilities or bar_capabilities or bracket_capabilities or recorded_capabilities or close_capabilities or audit_requirements or parent_requirements or product_revision_requirements or order_revision_requirements or claim_revision_requirements:
+    elif needs_fx_invalidation or order_capabilities or bar_capabilities or bracket_capabilities or recorded_capabilities or close_capabilities or audit_requirements or parent_requirements or product_revision_requirements or order_revision_requirements or claim_revision_requirements or model_restatement_requirements:
         from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
         required = set(order_capabilities)
         if needs_fx_invalidation:
@@ -162,6 +164,7 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
         required.update(product_revision_requirements)
         required.update(order_revision_requirements)
         required.update(claim_revision_requirements)
+        required.update(model_restatement_requirements)
         require_native_boundary(BoundaryHandshakeV1(required_capabilities=tuple(sorted(required))), native)
 
     if product_revision_requirements:
@@ -170,6 +173,8 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
         validate_order_revision_native(native)
     if claim_revision_requirements:
         validate_claim_revision_native(native)
+    if model_restatement_requirements:
+        validate_model_restatement_native(native)
 
     if request.observation_plan is not None:
         if (type(request.observation_plan) is not FinancialObservationPlanV2

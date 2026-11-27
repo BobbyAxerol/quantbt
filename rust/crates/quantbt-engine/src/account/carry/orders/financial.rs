@@ -48,6 +48,19 @@ impl CarrySessionV1 {
         mode: FinancialAdmissionV1,
         capture_effects: bool,
     ) -> FinancialResult<PreparedOrderFinancialV1> {
+        if operations.len() == 1 && self.modeled_correction_authority_v3(&operations[0])?.is_some() {
+            self.validate_financial_dependency(&operations[0])?;
+            if let Some(packet) = self.prepare_modeled_product_correction_v3(&operations[0], mode)? {
+                let operation_effects = if capture_effects {
+                    vec![(operations[0].operation_id, packet.preview.effects(&self.account)?)]
+                } else { Vec::new() };
+                return Ok(PreparedOrderFinancialV1 { preview: packet.preview, operation_effects,
+                    state: packet.state, clock_dispatches: self.clock.dispatched_count() });
+            }
+        } else if operations.len() > 1 && operations.iter().any(|op|
+            self.modeled_correction_authority_v3(op).map_or(true, |authority| authority.is_some())) {
+            return Err(FinancialErrorV1::UnsupportedCorrection);
+        }
         let mut state = self.state.clone();
         let mut positions = BTreeSet::new();
         let mut repeated_position = false;

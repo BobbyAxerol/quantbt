@@ -71,7 +71,7 @@ impl FinancialAccountV1 {
         if (!close
             && (!definition.accepts_price(basis)
                 || definition.product == FinancialProductV1::Premium))
-            || (old.lots == 0 && payout.count != 0)
+            || (old.lots == 0 && payout.count != 0 && journal.settlement_reprice_key != Some(key))
         {
             return Err(FinancialErrorV1::InvalidInput("settlement basis/quantity"));
         }

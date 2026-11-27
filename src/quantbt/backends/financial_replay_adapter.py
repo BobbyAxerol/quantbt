@@ -264,6 +264,14 @@ def adapt_native_financial_result(request, native, *, extra_metadata=None, execu
             else None if request.carry_bundle is None else request.carry_bundle.correction_policy),
         "performance_status": "UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL",
     }
+    from ..core.financial_model_restatement import required_capabilities as model_restatement_capabilities
+    if model_restatement_capabilities(request):
+        metadata.update({
+            "correction_policy": "authorized_modeled_product_restatement_v3",
+            "product_claim_rights": "model_at_original_fixing_with_supplied_total_precedence_v3",
+            "product_payment_history": "immutable_observed_cash_v1",
+            "corrected_fill_funding_policy": "retain_prior_observed_rights_use_corrected_lots_for_later_entitlements_v1",
+        })
     if type(envelope) is FinancialExecutionRequestV1:
         metadata.update({
             "financial_transport_schema": envelope.schema_version,

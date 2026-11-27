@@ -2,6 +2,7 @@
 mod borrowing;
 mod audit_snapshot;
 mod financial;
+mod modeled_authority;
 mod fx;
 mod income;
 mod math;

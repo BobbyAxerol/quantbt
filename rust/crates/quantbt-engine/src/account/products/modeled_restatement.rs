@@ -1,0 +1,83 @@
+//! Product metadata composes an existing native correction and claim journal.
+use super::*;
+use crate::account::{carry::*, native_currency::*};
+
+pub(crate) struct ModeledCorrectionPacketV3 {
+    pub preview: FinancialPreviewV1,
+    pub state: CarryStateV1,
+    pub operations: Vec<FinancialOperationV1>,
+}
+
+impl CarrySessionV1 {
+    pub(crate) fn prepare_modeled_product_correction_v3(
+        &self, op: &FinancialOperationV1, mode: FinancialAdmissionV1,
+    ) -> FinancialResult<Option<ModeledCorrectionPacketV3>> {
+        if self.modeled_correction_authority_v3(op)?.is_none() { return Ok(None); }
+        let FinancialOperationKindV1::Correction { replacement, .. } = &op.kind else {
+            return Err(FinancialErrorV1::UnsupportedCorrection);
+        };
+        let FinancialOperationKindV1::PositionFill { account, instrument, .. } = replacement.kind else {
+            return Err(FinancialErrorV1::UnsupportedCorrection);
+        };
+        let key = (account, instrument);
+        let p = self.state.products.profiles.get(&instrument).ok_or(FinancialErrorV1::UnsupportedCorrection)?;
+        if !self.state.products.managed.contains(&instrument) || replacement.economic_at >= p.last_trade {
+            return Err(FinancialErrorV1::UnsupportedCorrection);
+        }
+        let preview = self.account.preview_modeled_correction_v3(op, key, mode, FinancialFaultV1::None)?;
+        let positions = self.account.modeled_settlement_positions_v3(&preview)?;
+        if positions.is_empty() { return Err(FinancialErrorV1::UnsupportedCorrection); }
+        let mut state = self.state.clone();
+        // Feed native pre-fill positions through the existing product basis
+        // owner. This also covers additions/reversals after earlier variation.
+        let changed_at = state.products.position_changed_at.get(&key).copied();
+        state.products.trade_basis.insert(key, self.account.opening.positions.get(&key).map_or(0.0, |pos| pos.average_entry));
+        for (fill, before) in self.account.modeled_fill_positions_v3(&preview)? {
+            self.update_trade_basis_from_position(&mut state, fill, *before)?;
+        }
+        if let Some(at) = changed_at { state.products.position_changed_at.insert(key, at); }
+        else { state.products.position_changed_at.remove(&key); }
+        let mut ordinal = self.account.next_modeled_claim_ordinal_v3()?;
+        let mut operations = vec![op.clone()];
+        for (root_id, before) in positions {
+            let root = self.account.applied.get(root_id).ok_or(FinancialErrorV1::UnsupportedCorrection)?;
+            let FinancialOperationKindV1::PositionSettlement { price, payout, close, .. } = root.kind else {
+                return Err(FinancialErrorV1::UnsupportedCorrection);
+            };
+            let settlement = root.correlation_id;
+            let claim = state.products.claims.get_mut(&settlement).ok_or(FinancialErrorV1::UnsupportedCorrection)?;
+            if (claim.account, claim.instrument, claim.currency) != (account, instrument, payout.currency)
+                || self.account.product_settlement_origin_v2(settlement) != Some(root)
+                || claim.revision != self.account.product_claim_total_revision_v3(settlement).unwrap_or(root.revision) {
+                // Includes ambiguous legacy append-cash adjustments.
+                return Err(FinancialErrorV1::UnsupportedCorrection);
+            }
+            let retained_supplied_total = self.account.has_product_claim_revision_v2(settlement);
+            let total = if retained_supplied_total { claim.amount } else {
+                payoff::settlement_count(&self.account.plan.instruments[instrument.0 as usize], p, *before,
+                    price, close, self.spec(payout.currency)?)?
+            };
+            let paid = i128::from(claim.amount) - i128::from(claim.remaining);
+            let remaining = i64::try_from(i128::from(total) - paid).map_err(|_| FinancialErrorV1::Overflow)?;
+            let id = CARRY_OPERATION_BASE.checked_add(ordinal.checked_mul(16).ok_or(FinancialErrorV1::Capacity)?)
+                .and_then(|id| id.checked_add(15)).filter(|id| *id <= i64::MAX as u64)
+                .ok_or(FinancialErrorV1::Capacity)?;
+            ordinal = ordinal.checked_add(1).ok_or(FinancialErrorV1::Capacity)?;
+            let revision = claim.revision.checked_add(1).ok_or(FinancialErrorV1::Overflow)?;
+            operations.push(FinancialOperationV1 { operation_id: id, source_event_id: id,
+                causation_id: Some(op.operation_id), correlation_id: settlement,
+                economic_at: op.available_at, available_at: op.available_at, definition_revision: 0,
+                revision, fees: vec![], reservation: None,
+                kind: FinancialOperationKindV1::ModeledSettlementRevisionV3 {
+                    account, instrument, settlement_operation_id: *root_id, settlement_id: settlement,
+                    currency: claim.currency, previous_total: claim.amount, revised_total: total,
+                    previous_remaining: claim.remaining, revised_remaining: remaining, retained_supplied_total,
+                } });
+            claim.amount = total;
+            claim.remaining = remaining;
+            claim.revision = revision;
+        }
+        let preview = self.account.extend_modeled_correction_v3(preview, &operations[1..], mode)?;
+        Ok(Some(ModeledCorrectionPacketV3 { preview, state, operations }))
+    }
+}

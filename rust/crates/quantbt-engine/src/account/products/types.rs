@@ -111,6 +111,8 @@ pub enum ProductActionV1 {
         settlement: u64,
         revised_total: i64,
     },
+    /// Explicit source authority for one engine-derived settlement restatement.
+    AuthorizeFillRestatementV3 { correction_operation_id: u64 },
 }
 use super::risk;
 #[derive(Clone, Debug, PartialEq)]

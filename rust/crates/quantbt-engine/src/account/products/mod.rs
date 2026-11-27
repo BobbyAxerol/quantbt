@@ -5,5 +5,7 @@ mod claim_revision;
 pub mod risk;
 pub mod residual;
 mod settlement;
+mod payoff;
+mod modeled_restatement;
 mod types;
 pub use types::*;

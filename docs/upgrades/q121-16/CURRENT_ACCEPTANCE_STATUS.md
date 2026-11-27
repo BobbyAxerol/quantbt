@@ -1,5 +1,18 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**Modeled settlement/fill repricing / current:** [report](MODELED_SETTLEMENT_REPRICE_REPORT.md)
+and [result](modeled_settlement_reprice_result.json) qualify712core/fbfa887c
+with native10/c74f5b82. Explicit V3 authorization atomically
+corrects fills and model claims at original fixings, preserving paid cash,
+supplied totals, funding, native units and received clocks.2189pure per target;
+970+166Rust/47product/6recorded/12session safety PASS.33public calls/three durable
+pairs/41known new fills;34raw books plus one retained report/header-only capture
+failure. That missing raw account is not replayed or relabeled PASS. 1064raw
+original paths and every inherited failure/unknown remain. Require modeled-
+settlement-reprice-18/exit-custody.json. V1 default settlement guard remains;
+V3 supersedes the modeled claim gap only. General outcome/append/native execution
+and whole requested completion remain required. NoCI/release/default promotion.
+
 **Supplied claim total revision / current:** [report](PENDING_CLAIM_REVISION_REPORT.md)
 and [result](pending_claim_revision_result.json) qualify711core/d70bf155
 with native09/2d680136. Versioned supplied claim totals support

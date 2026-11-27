@@ -90,36 +90,8 @@ impl CarrySessionV1 {
                     .get(&(*account, *instrument))
                     .copied()
                     .unwrap_or_default();
-                let quantity = decimal_float(d.quantity_quantum.amount(pos.lots)?)?;
-                let m = decimal_float(d.multiplier)?;
+                let count = payoff::settlement_count(d, &p, pos, f.value, close, self.spec(p.settlement)?)?;
                 let price = decimal_float(f.value)?;
-                let value_per_unit = if close && p.kind.option() {
-                    let strike = decimal_float(p.strike)?;
-                    let intrinsic = if p.kind.call() {
-                        (price - strike).max(0.0)
-                    } else {
-                        (strike - price).max(0.0)
-                    };
-                    let payoff = if p.kind.inverse_option() {
-                        intrinsic / price
-                    } else {
-                        intrinsic
-                    };
-                    if d.product == FinancialProductV1::Premium {
-                        payoff
-                    } else {
-                        payoff - pos.average_entry
-                    }
-                } else if d.product == FinancialProductV1::Inverse {
-                    1.0 / pos.average_entry - 1.0 / price
-                } else {
-                    price - pos.average_entry
-                };
-                let count = if pos.lots == 0 {
-                    0
-                } else {
-                    book_float(self.spec(p.settlement)?, quantity * m * value_per_unit)?
-                };
                 ops.push(Self::operation(
                     event,
                     0,
@@ -229,7 +201,7 @@ impl CarrySessionV1 {
                     FinancialErrorV1::InvalidInput("unknown corrected settlement"),
                 )?;
                 if event.revision <= claim.revision || claim.remaining != 0
-                    || self.account().has_product_claim_revision_v2(*settlement) {
+                    || self.account().product_claim_total_revision_v3(*settlement).is_some() {
                     return Err(FinancialErrorV1::UnsupportedCorrection);
                 }
                 ops.push(Self::operation(

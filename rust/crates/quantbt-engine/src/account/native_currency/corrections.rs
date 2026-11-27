@@ -61,6 +61,12 @@ impl FinancialAccountV1 {
                 .get(&original.operation_id)
                 .unwrap_or(original)
                 .clone();
+            if let Some(key) = journal.settlement_reprice_key
+                && matches!(fact.kind, FinancialOperationKindV1::PositionFill { account, instrument, lots, .. }
+                    if (account, instrument) == key && lots != 0) {
+                journal.restated_fill_positions.push((fact.clone(),
+                    restated.state.positions.get(&key).copied().unwrap_or_default()));
+            }
             // An authoritative corrected quantity of zero is a bust/void.
             // Any separately declared retained fee is still a real fee fact.
             let void_account = match fact.kind {
@@ -88,11 +94,27 @@ impl FinancialAccountV1 {
             // omitted only in this mathematical restatement lens, so a fact
             // caused by one must not be rejected as a new historical decision.
             fact.causation_id = None;
-            restated.apply(
-                &[fact],
-                FinancialAdmissionV1::RecordedFact,
-                FinancialFaultV1::None,
-            )?;
+            if let Some(key) = journal.settlement_reprice_key {
+                if matches!(fact.kind, FinancialOperationKindV1::PositionSettlement { account, instrument, .. }
+                    if (account, instrument) == key) {
+                    journal.settlement_positions.push((original.operation_id,
+                        restated.state.positions.get(&key).copied().unwrap_or_default()));
+                }
+            }
+            let fact_key = match fact.kind {
+                FinancialOperationKindV1::PositionSettlement { account, instrument, .. }
+                | FinancialOperationKindV1::ModeledSettlementRevisionV3 { account, instrument, .. } => Some((account, instrument)),
+                _ => None,
+            };
+            let modeled_key = fact_key.filter(|key| journal.settlement_reprice_key == Some(*key)
+                || self.history.iter().any(|op| matches!(op.kind,
+                    FinancialOperationKindV1::ModeledSettlementRevisionV3 { account, instrument, .. }
+                        if (account, instrument) == *key)));
+            if let Some(key) = modeled_key {
+                restated.restate_modeled_fact_v3(&fact, key)?;
+            } else {
+                restated.apply(&[fact], FinancialAdmissionV1::RecordedFact, FinancialFaultV1::None)?;
+            }
         }
         let balance_keys: BTreeSet<_> = self
             .state

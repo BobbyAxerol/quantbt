@@ -1089,3 +1089,6 @@ mod fill_revision;
 
 #[path = "pending_claim_revision/mod.rs"]
 mod pending_claim_revision;
+
+#[path = "modeled_settlement_reprice/mod.rs"]
+mod modeled_settlement_reprice;

@@ -403,7 +403,7 @@ impl FinancialAccountV1 {
                 self.stage_product_settlement(journal,op,mode)?;
                 if !pending && payout.count>0 {output_credit.insert(payout.currency,payout.count);}
             }
-            K::PendingSettlementRevisionV2 { .. } => {
+            K::PendingSettlementRevisionV2 { .. } | K::ModeledSettlementRevisionV3 { .. } => {
                 self.stage_pending_settlement_revision_v2(journal, op)?;
             }
             K::Reserve(reservation) => {
@@ -698,6 +698,7 @@ fn operation_account(op: &FinancialOperationV1) -> FinancialResult<quantbt_domai
         | K::PositionFill { account, .. }
         | K::PositionSettlement { account, .. }
         | K::PendingSettlementRevisionV2 { account, .. }
+        | K::ModeledSettlementRevisionV3 { account, .. }
         | K::Fee { account }
         | K::SettledCashflow { account, .. } => *account,
         K::Capital { from, to, .. } => from.or(*to).ok_or(FinancialErrorV1::UnknownAccount)?,

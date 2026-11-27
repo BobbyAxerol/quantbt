@@ -18,6 +18,11 @@ impl CarrySessionV1 {
         if !self.state.products.managed.contains(&instrument) {
             return Ok(());
         }
+        if self.modeled_correction_authority_v3(operation)?.is_some() {
+            // The V3 preparer validates every dependent claim and native
+            // projection before any account/product mutation can publish.
+            return Ok(());
+        }
         if self.account.effective_operation_kind_v1(*target) == Some(&replacement.kind) {
             // Only fees/provenance changed. Observed settlement quantities,
             // prices, basis resets and pending/paid claim rights stay identical.

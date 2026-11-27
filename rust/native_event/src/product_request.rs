@@ -199,6 +199,9 @@ pub(crate) fn merge(
                 settlement: unsigned(*id)?,
                 count: *n,
             },
+            ("authorize_fill_restatement_v3", [id]) => ProductActionV1::AuthorizeFillRestatementV3 {
+                correction_operation_id: unsigned(*id)?,
+            },
             ("claim_revision_v2", [id, total]) => ProductActionV1::ClaimRevisionV2 {
                 settlement: unsigned(*id)?,
                 revised_total: *total,
