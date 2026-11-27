@@ -1,5 +1,16 @@
 # Native session checkpoints
 
+[33 durable callback controller](upgrades/q121-16/BAR_CONTROLLER_RESTORE_REPORT.md)
+adds QBTBC001 around unchanged QBTBS001: bounded4MiB typed Python state, complete
+native1MiB caller budget, shared command/order identities, queued commands,
+histories/reducers and actual restored input views. Use the original known
+full-source start0 root and trusted original whole-packet SHA256; the fresh-owner
+factory returns only after native/Python validation. It never replays the prefix
+or mutates a live owner. Source/installed/cold/terminal custody govern scope.
+Typed score counters and restored path ownership are checked explicitly.
+General durable/outcome/margin/async/FX/hedge compositions and nonzero stream
+windows remain OPEN. Raw QBTBS001 alone still lacks Python callback state.
+
 [32 callback controller](upgrades/q121-16/BAR_CONTROLLER_CONTINUATION_REPORT.md)
 adds opt-in begin/append/status/finalize to the existing callback adapter for a
 pristine full prepared source starting at0. This preserves in-process Python

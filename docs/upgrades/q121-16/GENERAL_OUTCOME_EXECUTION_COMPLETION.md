@@ -1,5 +1,16 @@
 # General outcome and execution completion
 
+**Durable callback progress /33:** [report](BAR_CONTROLLER_RESTORE_REPORT.md) and
+[result](bar_controller_restore_result.json) advance R1B/R2/R8/R10 through the
+existing callback owner. Native root restoration is joined with typed Python
+aliases, queued orders, paths/reducers/owner names and full caller bytes; no
+inherited execution replay. Two actual controller defects are repaired, with
+original failures retained.36main process owners/60new steps/39new fills across
+source and installed targets,24books/153main checkpoint views. This is bounded
+controller restoration; automatic general outcome lineage and native isolated/
+cross margin, arbitrary partial/async/FX/independent hedge remain required.
+Require terminal custody; no complete-program or endpoint-wide error-free claim.
+
 **Callback progress /32:** [report](BAR_CONTROLLER_CONTINUATION_REPORT.md) and
 [result](bar_controller_continuation_result.json) add in-process input/report
 continuation to the existing Rust callback owner. A real no-outcome-retention

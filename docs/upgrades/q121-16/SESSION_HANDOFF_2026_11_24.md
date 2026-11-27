@@ -1,5 +1,20 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Latest durable callback progress /33:** read the [report](BAR_CONTROLLER_RESTORE_REPORT.md),
+[result](bar_controller_restore_result.json), [admission](BAR_CONTROLLER_RESTORE_ADMISSION.md)
+and private `bar-controller-restore-33/exit-custody.json` plus its terminal/delta.
+Existing callback owner gains bounded QBTBC001 graph/root restore around unchanged
+QBTBS001/native16c. Original root only, full1MiBcaller, source/order aliases,
+queued commands, retained paths/reducers and actual work debit; no prefix replay.
+Current753package inputs/750Python/3resources;3,127strict-pure per source/wheel/
+sdist.36main process owners/21restores/60new steps/39new fills;24books/153main
+checkpoint views read cold. Repair invalid boolean reducer and stale shared path
+buffers; preserve all originals/FAILs/three producer pairs. Broader outcome/
+restore, nonzero windows and native margin/partial/async/FX/hedge stay OPEN.
+Final custody controls adoption; any missing inherited file remains missing,
+including external tool/owner drift. Keep old Rust gaps, opt-in Nautilus and
+modeled OHLC/OLHC; no CI/release/default/main arb/orderbook/FFI.
+
 **Latest callback input progress /32:** read the [report](BAR_CONTROLLER_CONTINUATION_REPORT.md),
 [admission](BAR_CONTROLLER_CONTINUATION_ADMISSION.md),
 [result](bar_controller_continuation_result.json) and private

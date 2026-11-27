@@ -235,7 +235,8 @@ class BarInputControllerV1:
         return dict(schema="quantbt.native_event.bar_controller.v1", native=asdict(status),
             admissions=tuple(asdict(row) for row in self.receipts),
             input_finalized=status.finalized, financial_or_action_completion_inferred=False,
-            durable_callback_restore=False, automatic_closed_outcomes_certified=False,
+            durable_callback_restore=getattr(self, "restored_parent_sha256", None) is not None,
+            automatic_closed_outcomes_certified=False,
             native_authority="FullSession", source_window="full_prepared_source_start_zero")
 
 

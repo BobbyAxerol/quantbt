@@ -1,5 +1,18 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**Durable callback controller candidate /33:** [report](BAR_CONTROLLER_RESTORE_REPORT.md),
+[result](bar_controller_restore_result.json) and [admission](BAR_CONTROLLER_RESTORE_ADMISSION.md).
+Current753package inputs (750Python/3resources) with unchanged native16c add
+fresh-owner root restore to the existing callback adapter. Source/wheel/sdist
+pass3,127strict-pure tests each;36main process owners/21restores/60new steps/
+39new fills,24returned books and153main checkpoint views. Two actual defects
+(boolean reducer counter and stale shared path buffers) are repaired; originals
+and four failed commands stay retained. General outcome/restore/native margin/
+partial/async/FX/hedge remain OPEN. Final host custody/cleanup must be read in
+`bar-controller-restore-33/exit-custody.json`; do not infer adoption from tests.
+Nautilus stays opt-in owned stop; old missing Rust boundaries and declared
+OHLC/OLHC stay unchanged. No CI/release/default/main arb/orderbook/FFI.
+
 **Callback controller candidate /32:** [report](BAR_CONTROLLER_CONTINUATION_REPORT.md)
 and [result](bar_controller_continuation_result.json) join746core/native16c to
 in-process V4/V5 full-source start0 continuation and common reports. Live capacity

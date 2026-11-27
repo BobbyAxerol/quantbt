@@ -1,5 +1,16 @@
 # Current OHLCV execution and reporting matrix
 
+**Durable callback restoration /33:** [report](BAR_CONTROLLER_RESTORE_REPORT.md) and
+[result](bar_controller_restore_result.json). The existing opt-in full-source
+start0 V4/V5 callback adapter now has a bounded fresh-owner QBTBC001 factory.
+TP pending at export cannot use the pre-entry high after restore; partial limit,
+funding, residual liquidation and already queued V5 exit have literal multi-process
+controls. Actual native state and restored shared report buffers agree. This
+qualifies those named compositions after terminal custody; it does not certify
+all conditional-order/window/margin/async/FX/hedge combinations. No automatic
+closed-outcome source is fabricated from equity or score. General rows stay
+OPEN; old Rust missing evidence and Nautilus/declared-path limits remain.
+
 **Callback controller candidate /32:** [report](BAR_CONTROLLER_CONTINUATION_REPORT.md)
 and [result](bar_controller_continuation_result.json). Existing callback owner:
 bounded full-source start0 V4/V5 append, retained pending orders/history and common

@@ -1,5 +1,13 @@
 # Closed outcomes and recorded accounting
 
+[33 callback restore](upgrades/q121-16/BAR_CONTROLLER_RESTORE_REPORT.md) retains
+actual fill/event histories and validates per-bar fees/turnover/funding plus the
+existing accounting audit before returning a restored owner. A score reducer
+cannot accept boolean counters or inconsistent typed populations. These checks
+preserve recorded accounting; they do not turn equity-return statistics into
+automatic closed trades/actions. The bar stream outcome binding remains
+unavailable pending its own provenance contract; general lineage stays OPEN.
+
 [32 retention repair](upgrades/q121-16/BAR_CONTROLLER_CONTINUATION_REPORT.md):
 live native capacity-liquidation progress may have `trigger_fill_count=None`
 when automatic outcome capture was disabled. Its committed reductions still

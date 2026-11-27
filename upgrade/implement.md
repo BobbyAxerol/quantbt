@@ -57354,6 +57354,34 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Durable callback controller /2026-11-27UTC, tests/cleanup complete; full custody OPEN.**
+[Admission](../docs/upgrades/q121-16/BAR_CONTROLLER_RESTORE_ADMISSION.md),
+[report](../docs/upgrades/q121-16/BAR_CONTROLLER_RESTORE_REPORT.md) and
+[result](../docs/upgrades/q121-16/bar_controller_restore_result.json): continue
+R1B/R2/R8/R10 after353fa51/32terminal custody. Existing adapter adds bounded
+QBTBC001 controller graph/fresh root restore around exact native16c/QBTBS001;
+source/order aliases, queued commands, paths/reducers/owner names and full1MiB
+caller survive without prefix replay. Boolean score counters and stale restored
+shared path buffers were actual defects and are repaired; originals retained.
+Current753package inputs/750Python/3resources; three exact core producer pairs,
+zero native producers.3,127strict-pure per source/wheel/sdist.36main process
+owners/21restores/60new steps/39new fills;24books/153main checkpoint views read
+cold. Including guards/rejected candidates/counterexamples:52constructors/
+36restore publications, still60new steps/39new fills. Successful source finance
+is reused cold. Four command FAILs retained, no retrospective PASS.
+Two full inherited comparisons surround exact host cleanup. Both retain
+15,988missing owner/tool paths and three changed VS Code files as custody gaps;
+neither is a full inherited SHA PASS.24actual returned books also pass passive
+accounting under the final installed sdist reader, with zero finance replay.
+Cleanup is complete; local commit records a candidate, not full acceptance.
+Observed external drift remains in inherited evidence.256MiBretained/512MiBscratch/
+5GiBreserve, one worker; retire only admitted inactive33scratch/old extracted
+consumers, keep all exact archives/current consumers/shared native and evidence.
+Complete general outcome/restore/native margin/partial/async/FX/hedge stays OPEN,
+including nonzero windows and broader compositions. Keep missing old Rust
+boundaries, opt-in Nautilus owned stop and declared OHLC/OLHC. No CI/release/
+default/main arb/orderbook/FFI work.
+
 **Callback bar-input continuation /2026-11-27UTC.**
 [Admission](../docs/upgrades/q121-16/BAR_CONTROLLER_CONTINUATION_ADMISSION.md):
 continue R1B/R2/R8/R10 through the existing RustReactiveSessionAdapter and shared

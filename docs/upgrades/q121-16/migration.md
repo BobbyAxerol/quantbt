@@ -1,5 +1,18 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**33 durable callback candidate:** [report](BAR_CONTROLLER_RESTORE_REPORT.md) and
+[result](bar_controller_restore_result.json) use753package inputs/750Python/
+3resources with exact unchanged native16c. Existing fixed-tape/default calls keep
+their contract. Opt in through `checkpoint_bar_inputs` and the fresh-owner
+`restore_bar_inputs_checkpoint` factory on RustReactiveSessionAdapter. Supply
+only the original known full-source start0 root, identical economics/retention,
+caller schema and trusted original whole-packet SHA256; restore returns explicit
+caller bytes. Do not preload appended inputs, resubmit queued orders or replay
+the inherited prefix. QBTBS001 alone is not a Python-controller snapshot.
+The graph is bounded and allowlisted; caller alpha serialization remains caller
+owned. Nonzero windows, broader outcome/action/margin/async/FX/hedge composition
+remain OPEN. Read terminal custody before adoption; no CI/release/default change.
+
 **32 callback input candidate:** [report](BAR_CONTROLLER_CONTINUATION_REPORT.md)
 uses746core with exact retained native16c. Existing fixed-tape calls keep their
 contract. Opt in on a pristine full-source start0 callback owner with

@@ -1,0 +1,71 @@
+"""Validate retained callback history through the existing passive accounting audit."""
+import math
+import numpy as np
+import pandas as pd
+
+from ..core.position_episodes import near
+from .native_bar_controller_state import need
+
+
+def validate_history(owner):
+    at = owner.processed_bar
+    if owner.online_score is not None:
+        score = owner.online_score
+        need(score.n_symbols == len(owner.symbols) and score.initial_capital == owner.initial_capital,
+             "restored score dimensions/capital")
+        if at >= 0:
+            need(score.last_equity == score.prev_equity == owner.equity
+                 and score.last_timestamp_ns == int(owner.idx.asi8[at])
+                 and np.array_equal(score.prev_positions,owner.current_pos), "restored score/account frontier")
+    for path,total in (('fee_path','total_fee'),('funding_path','total_funding'),('turnover_path','total_turnover')):
+        values = getattr(owner,path)
+        if values is not None:
+            near(math.fsum(map(float,values[:at+1])),getattr(owner,total),'restored callback path '+path)
+    if owner.retain_fill_ledger:
+        need(len(owner.fills) == owner.fill_count, "complete retained original fill population")
+    if owner.retain_event_ledger:
+        need(len(owner.events) == owner.event_count, "complete retained original event population")
+    if at < 0 or not owner.retain_fill_ledger or owner.equity_path is None:
+        return
+    from .native_event import NativeEventBackend
+    from ..core.results import BacktestResultV2
+    from ..core.accounting_contracts import build_native_accounting_audit
+    n = at + 1; idx = owner.idx[:n]
+    costs, turnover = ([[] for _ in range(n)] for _ in range(2))
+    for fill in owner.fills:
+        bar = int(idx.searchsorted(fill.timestamp))
+        need(bar < n and idx[bar] == fill.timestamp and fill.symbol in owner.symbols,
+             "retained fill clock/symbol belongs to committed input")
+        symbol = owner.symbols.index(fill.symbol)
+        costs[bar].append(float(fill.fee))
+        turnover[bar].append(abs(float(fill.qty))*float(fill.price)*float(owner.contract_sizes[symbol]))
+    for bar in range(n):
+        near(math.fsum(costs[bar]),float(owner.fee_path[bar]),'restored fill/fee accounting bar')
+        if owner.turnover_path is not None:
+            near(math.fsum(turnover[bar]),float(owner.turnover_path[bar]),'restored fill/turnover accounting bar')
+    if owner.retain_event_ledger:
+        funding = [[] for _ in range(n)]
+        for event in owner.events:
+            if event.event_name == 'funding_settlement':
+                need(type(event.bar) is int and 0 <= event.bar < n, "retained funding event frontier")
+                funding[event.bar].append(float(event.metadata['amount']))
+        for bar in range(n):
+            near(math.fsum(funding[bar]),float(owner.funding_path[bar]),'restored event/funding accounting bar')
+    metadata = dict(observed_total_fill_count=owner.fill_count)
+    if owner.liquidation_execution is not None:
+        from .native_capacity_closeout import snapshot
+        from ..core.capacity_closeout import is_capacity_closeout
+        need(is_capacity_closeout(owner.liquidation_execution), "declared history-audit closeout contract")
+        metadata.update(liquidation_execution_v1=owner.liquidation_execution.to_metadata(),
+            capacity_liquidation_v2=snapshot(owner),candle_fill_capacity_v1=dict(
+                profile=dict(quantities=owner.chronology.fill_capacity.quantities[:n]),
+                consumed_total_per_symbol=tuple(map(float,owner._capacity_total))))
+    result = BacktestResultV2(equity=pd.Series(owner.equity_path[:n],index=idx),
+        returns=pd.Series(np.zeros(n),index=idx),symbols=owner.symbols,initial_capital=owner.initial_capital,
+        liquidated=owner.liquidated,liquidation_bar=owner.liquidation_bar,
+        positions=pd.DataFrame({f'Position_{s}':owner.pos_path[:n,i] for i,s in enumerate(owner.symbols)},index=idx),
+        closes=pd.DataFrame({f'Close_{s}':owner.market_arrays.closes[:n,i] for i,s in enumerate(owner.symbols)},index=idx),
+        fills=NativeEventBackend._fills_from_reactive_session(owner),
+        fees=pd.Series(owner.fee_path[:n],index=idx),funding=pd.Series(owner.funding_path[:n],index=idx),metadata=metadata)
+    audit = build_native_accounting_audit(result,contract_sizes=owner.contract_sizes)
+    need(audit.invariants['passed'], "restored retained history fails independent accounting: " + repr(audit.invariants))

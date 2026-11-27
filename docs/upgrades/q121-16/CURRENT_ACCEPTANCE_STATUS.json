@@ -38,6 +38,17 @@
     "scope": "OPT_IN_START_ZERO_CALLBACK_INPUT_REPORT_GENERAL_PROGRAM_OPEN",
     "terminal_required": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/bar-controller-continuation-32/exit-custody.json"
   },
+  "bar_controller_restore": {
+    "core_wheel_sha256": "7fc7c064d820beff294899bb837cba451b5257e0cac8a689a9f9bbf9779dd66a",
+    "full_inherited_custody_passed": false,
+    "native_elf_sha256": "3b3d50263fe312efd3a6a766d0577469ab8e627473bce5b8a975918ce4bae6eb",
+    "native_wheel_sha256": "356003d0a7599930a9bfaee36412bfabaf28f95d4236f043b4e8c3fbaf615043",
+    "report": "docs/upgrades/q121-16/BAR_CONTROLLER_RESTORE_REPORT.md",
+    "result": "docs/upgrades/q121-16/bar_controller_restore_result.json",
+    "result_sha256": "ce143939d9420b3ba8c77c8a30286ae80e51f392db94ae9d2f310230e0531ec0",
+    "scope": "BOUNDED_RESTORE_TESTS_AND_CLEANUP_COMPLETE_FULL_INHERITED_CUSTODY_OPEN",
+    "terminal_required": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/bar-controller-restore-33/exit-custody.json"
+  },
   "bar_stream_native_binding": {
     "native_elf_sha256": "3b3d50263fe312efd3a6a766d0577469ab8e627473bce5b8a975918ce4bae6eb",
     "native_wheel_sha256": "356003d0a7599930a9bfaee36412bfabaf28f95d4236f043b4e8c3fbaf615043",
@@ -10677,7 +10688,7 @@
   },
   "general_completion_requirement_register": {
     "path": "docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md",
-    "sha256": "860580df5451b708068f4f7760eb701b34858c1d1e0b816e4f4b235f66f54f15"
+    "sha256": "52730e5e71d1b7b63ae8cc9158d4bdeffc95c589a3405d40fcb141f16d003f6c"
   },
   "general_installed_qualification": {
     "ci_release": false,

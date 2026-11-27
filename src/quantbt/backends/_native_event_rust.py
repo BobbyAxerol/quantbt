@@ -2599,6 +2599,17 @@ class RustReactiveSessionAdapter:
         from .native_bar_controller import require_controller
         return require_controller(self).finalize(self)
 
+    def checkpoint_bar_inputs(self, *, caller_schema, caller_state):
+        """Bounded controller/native bytes, including explicit opaque caller state."""
+        from .native_bar_controller_restore import export_checkpoint
+        return export_checkpoint(self, caller_schema, caller_state)
+
+    @classmethod
+    def restore_bar_inputs_checkpoint(cls, checkpoint, *, expected_sha256, caller_schema, **root_inputs):
+        """Restore into a fresh owner from its original known root, without replay."""
+        from .native_bar_controller_restore import restore_checkpoint
+        return restore_checkpoint(cls, checkpoint, expected_sha256, caller_schema, root_inputs)
+
     @property
     def current_pos(self) -> np.ndarray:
         return self._projection.positions
