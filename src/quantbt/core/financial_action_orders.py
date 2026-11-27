@@ -5,12 +5,15 @@ from .financial_outcome_pages import _encode
 from .outcome_source import OutcomeInvalid,OutcomeUnavailable
 
 
-def order_obligations(result,account,*,all_accounts=None):
+def order_obligations(result,account,*,all_accounts=None,package_plan=None,pages=None):
+    if package_plan is not None and (type(result.metadata.get('order_schema')) is not int
+            or result.metadata['order_schema'] != 1):
+        raise OutcomeUnavailable('native package action requires exact retained order schema V1')
     if result.metadata.get('order_schema') is None: return [],None
     orders=getattr(result.native,'order_execution',None)
     if orders is None or orders.schema_version!=1:
         raise OutcomeUnavailable('current native order state is not retained')
-    if orders.algorithms is not None or orders.packages is not None:
+    if orders.algorithms is not None or (orders.packages is not None and package_plan is None):
         raise OutcomeUnavailable('algorithm/package action membership requires its own explicit lifecycle plan')
     schema={name:(dtype,width,tuple(columns)) for name,dtype,width,columns in orders.array_schema}
     facts={}
@@ -46,4 +49,11 @@ def order_obligations(result,account,*,all_accounts=None):
             pending.append('order:'+str(rows['order_ids']['order_id']))
     if any(v[0] for v in facts['reserve_counts']): pending.append('orders:reserved-resources')
     if orders.callback_failed: raise OutcomeUnavailable('failed callback cannot certify complete action membership')
-    return pending,hashlib.sha256(_encode([schema,enums,facts])).hexdigest()
+    package_identity=None
+    if package_plan is not None:
+        from .financial_package_actions import package_obligations
+        package_pending,package_identity=package_obligations(result,package_plan,pages,facts,schema)
+        pending.extend(p for a in selected for p in package_pending[a])
+    identity=[schema,enums,facts]
+    if package_identity is not None:identity.append(package_identity)
+    return pending,hashlib.sha256(_encode(identity)).hexdigest()

@@ -12,7 +12,7 @@ from .financial_execution_binding import FinancialExecutedBindingV1, prepare_fin
 from .financial_outcome_pages import collect_financial_audit_pages, _decode, _encode
 from .financial_outcome_source import validate_financial_units
 from .outcome_source import OutcomeInvalid, OutcomeUnavailable
-from .financial_action_plan import FinancialActionPlanV2
+from .financial_action_plan import FinancialActionPlanV2, FinancialActionPlanV3
 
 
 def require(value,message):
@@ -39,11 +39,11 @@ class FinancialActionPlanV1:
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class FinancialActionBindingV1:
-    plan: FinancialActionPlanV1 | FinancialActionPlanV2
+    plan: FinancialActionPlanV1 | FinancialActionPlanV2 | FinancialActionPlanV3
     executed: FinancialExecutedBindingV1
 
     def validate(self):
-        require(type(self.plan) in (FinancialActionPlanV1, FinancialActionPlanV2) and type(self.executed) is FinancialExecutedBindingV1,
+        require(type(self.plan) in (FinancialActionPlanV1, FinancialActionPlanV2, FinancialActionPlanV3) and type(self.executed) is FinancialExecutedBindingV1,
                 'typed action plan and actual executed binding required')
         self.plan.identity
         self.executed.validate()
@@ -51,9 +51,9 @@ class FinancialActionBindingV1:
 
 def prepare_financial_action(plan,request):
     if plan is None: return None
-    require(type(plan) in (FinancialActionPlanV1, FinancialActionPlanV2),'exact FinancialActionPlanV1 or V2 required')
+    require(type(plan) in (FinancialActionPlanV1, FinancialActionPlanV2, FinancialActionPlanV3),'exact FinancialActionPlanV1, V2 or V3 required')
     plan.identity
-    if type(plan) is FinancialActionPlanV2:
+    if type(plan) in (FinancialActionPlanV2, FinancialActionPlanV3):
         plan.validate_request(request)
     before=prepare_financial_binding(request)
     if before is None: raise ValueError('financial action plan requires explicit audited native request')
@@ -169,7 +169,7 @@ def financial_action_metrics(result):
     """Produce a closed-action report independently of episode availability."""
     binding, pages = _financial_action_context(result)
     executed, metadata = binding.executed, result.metadata
-    if type(binding.plan) is FinancialActionPlanV2:
+    if type(binding.plan) in (FinancialActionPlanV2, FinancialActionPlanV3):
         from .financial_action_partition import partitioned_action_metrics
         return partitioned_action_metrics(result, binding, pages,
             history=result.metadata.get("financial_action_history_v1"))

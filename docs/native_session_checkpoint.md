@@ -1,5 +1,13 @@
 # Native session checkpoints
 
+Native14 financial-owner composition: the
+[package continuation report](upgrades/q121-16/PACKAGE_ACTION_AUTHORITY_REPORT.md)
+qualifies a pending client decision and undelivered fill report across two fresh
+processes, preserving2 inherited fills and executing1 exit fill only in the
+suffix. It retains the original before-prefix action/request binding. Financial
+QBTFC001 remains unchanged; FullSessionQBTSC003 is separate. This is a named
+immutable-request continuation, not general append/caller/retention restoration.
+
 Native14usesQBTSC003/quantbt.full_session_checkpoint.v3. The same V1-named
 byte methods now expose state_schemaV3. Valid-digestV1/V2packets refuse before
 mutation, including snapshots that could contain old invalid AMEND quantities.

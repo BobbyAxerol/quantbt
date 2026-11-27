@@ -57354,6 +57354,33 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native package action authority current /2026-11-27UTC.**
+[Admission](../docs/upgrades/q121-16/PACKAGE_ACTION_AUTHORITY_ADMISSION.md) /
+[ADR27](../docs/adr/ADR-Q121-027-native-package-action-authority.md) /
+[report](../docs/upgrades/q121-16/PACKAGE_ACTION_AUTHORITY_REPORT.md) /
+[result](../docs/upgrades/q121-16/package_action_authority_result.json):739core/
+cf876e46, exact native14reuse. V3before-bound native package/physical-owner
+membership plus received terminal knowledge; all common cash/cost/obligation
+laws retained.2580strict-pure/source/per installed target,7request guards;
+1223native unit receipts reused on515unchanged inputs.16public attempts:
+15accepted returns/18physical accounts/48fills,1pre-owner refusal.3distinct
+durable package lifetimes/6process instances/9fills (6inherited+3suffix),
+57total new fills,0financial replay. Source/installed cold joins all new and
+prior actual books;2227original paths/all old missing/unknowns retained.
+Require27exit-custody two-read host cleanup/local commit. General shared-owner
+outcome/append restore/native margin/partial/async/FX/hedge remain OPEN.
+Keep frozen legacy/ordinary portfolio/opt-in Nautilus/declared paths.
+NoCI/release/default/main arb/orderbook/FFI phase.
+
+Current reporting successor: missing/non-exact V3order_schema is unavailable;
+72negative original-book views/target.737production modules exact, V3-only
+reader metadata/net policy changes; no financial replay.3core pairs retained,
+current installed guards/cold join first-pair actual accounts.
+SourceV5withholds open-package PnL until completion: quote cash spend−101is not
+realized loss.6open-book views/target corrected; original V4reports preserved.
+Current core consumers share exact native14; inactive older core namespaces
+may retire after host/two-read review while the native provider remains.
+
 **Event quantity amendment current /2026-11-27UTC.**
 [Admission](../docs/upgrades/q121-16/EVENT_QUANTITY_AMENDMENT_ADMISSION.md) /
 [ADR26](../docs/adr/ADR-Q121-026-event-quantity-amendment.md) /

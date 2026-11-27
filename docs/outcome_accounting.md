@@ -1,5 +1,14 @@
 # Closed outcomes and recorded accounting
 
+Opt-in `FinancialActionPlanV3` binds actual client sequential trade packages to
+disjoint physical accounts before native-currency event execution. Received
+terminal package knowledge and every native obligation are required for closure;
+flat inventory and quantity completion alone do not suffice. V1/V2 semantics
+remain. Full audit and reporting-currency sweep are required. See
+[API, partial/async controls and process continuation evidence](upgrades/q121-16/PACKAGE_ACTION_AUTHORITY_REPORT.md).
+General shared-owner outcome/append restore/native execution remain OPEN;
+closed actions do not create a missing automatic closed-trade population.
+
 Current AMEND correction: [report](upgrades/q121-16/EVENT_QUANTITY_AMENDMENT_REPORT.md)
 retains the original Python false-profit case and incomplete Rust boundary,
 then qualifies actual fills/fees/PnL on corrected owners. Unknown original fills
@@ -339,3 +348,18 @@ core9b050c61/sdist26a24f2d/native04:283pure and44original packets cold per targe
 pre-owner binder now rejects noncanonical sides. Actual margin original
 accounts/results below are reused, with zero financial replay. No new
 outcome-generalization, legacy numerical, native-margin or restore PASS.
+
+V3 requires exact integer order_schema1. Missing or non-exact order authority
+returns unavailable before the generic no-order reporting path; it cannot be
+used as evidence of a closed package action.
+
+Final third-pair cold readers evaluate all18original books and72missing-authority
+views per target. Prior inherited cold receipts reuse the AST-exact legacy
+partition branch and unchanged execution/native modules. Current two core-only
+consumers share exact native14; separate import/descriptor/origin checks run
+without constructing an account. Cleanup retires obsolete core namespaces in
+the shared provider while retaining its native members.
+
+For V3, sourceV5only publishes net PnL after native package completion. Open
+quote-cash spend is not realized PnL; original cash/fee vectors remain visible.
+The source identity includes this reporting policy.

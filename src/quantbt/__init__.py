@@ -58,6 +58,7 @@ _LAZY_EXPORTS = {
     "UnorderedOHLCVWarning": (".core.ohlcv_sequence_notice", "UnorderedOHLCVWarning"),
     "FinancialActionPlanV1": (".core.financial_action", "FinancialActionPlanV1"),
     "FinancialActionPlanV2": (".core.financial_action_plan", "FinancialActionPlanV2"),
+    "FinancialActionPlanV3": (".core.financial_action_plan", "FinancialActionPlanV3"),
     "FinancialActionScopeV1": (".core.financial_action_plan", "FinancialActionScopeV1"),
     "FinancialActionFxPolicyV1": (".core.financial_fx_fixing", "FinancialActionFxPolicyV1"),
     "NautilusCandleExecutionV1": (".core.nautilus_candle", "NautilusCandleExecutionV1"),

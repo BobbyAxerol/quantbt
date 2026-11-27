@@ -658,3 +658,19 @@ Existing valid inputs and financial results are unchanged. Owner chooses
 frozen V2/V3 reproduction and explicit V4/V5 new verification; this guard does
 not rewrite legacy compiler/numerics. Prior0cba96d5consumer sites may be retired
 by exact reviewed custody; reinstall retained artifacts before historical rerun.
+# Native package closed-action source V3
+
+Select `FinancialActionPlanV3` for one actual client sequential trade package per
+disjoint physical action account. V2 package IDs remain labels. V3 validates
+ownership before execution and requires native obligations and received terminal
+reports for closure. Unsupported algorithm/hedge/recovery/package compositions
+refuse; no endpoint default changes. Current739core pairs with exact native14.
+See [API and evidence](PACKAGE_ACTION_AUTHORITY_REPORT.md). Named package process
+continuation requires the same complete immutable request and an explicit caller
+codec; general append/restore remains OPEN.
+
+The final V3 report uses `quantbt.financial-action-source.v5`: net PnL is
+unavailable for an open package until native completion. This replaces the
+initial V4 display of open quote-cash spend as realized PnL; original V4 reports
+are retained. Missing/non-exact order schema is unavailable. The reporting
+policy is part of source/cache identity. Financial execution remains unchanged.

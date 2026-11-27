@@ -6,6 +6,8 @@ from .financial_outcome_pages import _encode
 from .financial_outcome_source import validate_financial_units
 from .outcome_source import OutcomeUnavailable
 
+PACKAGE_NET_PNL_RULE_V1 = 'CLOSED_NATIVE_PACKAGE_CASH_ONLY_V1'
+
 
 def partition_pending(pages, scope, all_accounts, terminal, currency):
     """Unattributed future work blocks completion; it is never silently assigned."""
@@ -52,6 +54,8 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
     from ..metrics.reporting.ledger_inputs import LedgerObservations, RecordedOutcome
 
     plan, executed = binding.plan, binding.executed
+    from .financial_action_plan import FinancialActionPlanV3
+    package_owned = type(plan) is FinancialActionPlanV3
     validate_financial_units(result.metadata, pages, plan.reporting_currency)
     from .financial_action_fx import selected_action_fx_sources
     fx_sources=selected_action_fx_sources(result,history)
@@ -88,9 +92,12 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
     horizon = executed.request.closing_ns
     order_pending, order_ids = {}, {}
     for scope in plan.actions:
-        extra, identity = order_obligations(result, scope.accounts, all_accounts=plan.accounts)
+        extra, identity = order_obligations(result, scope.accounts, all_accounts=plan.accounts,
+            **(dict(package_plan=plan,pages=pages) if package_owned else {}))
         order_pending[scope.action_id], order_ids[scope.action_id] = extra, identity
     identity_parts = [plan.identity, executed.result_identity, pages.identity, order_ids]
+    if package_owned:
+        identity_parts.append(PACKAGE_NET_PNL_RULE_V1)
     if history_metadata is not None:
         identity_parts.append(history_metadata['identity'])
     if fx_metadata is not None:identity_parts.append(fx_metadata['identity'])
@@ -127,7 +134,11 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
             trade_id=row_id, symbol='physical-accounts:' + ','.join(map(str, scope.accounts)),
             side='mixed', currency=f'currency:{currency}', opened_at_ns=opening_ns,
             closed_at_ns=horizon if completed else None, close_sequence=ordinal,
-            action_id=scope.action_id, net_pnl=_amount(reporting_net, quantum) if fx is None or completed else None,
+            # An open spot package can hold acquired foreign inventory: its
+            # quote cash spend is not a realized loss. V3 certifies whole-action
+            # net only after native obligations and actor knowledge are complete.
+            action_id=scope.action_id, net_pnl=_amount(reporting_net, quantum)
+                if completed or not package_owned and fx is None else None,
             # Foreign fees are retained in their own native vector. Real conversion
             # already affects report-currency cash; a guessed FX fee is forbidden.
             allocated_fee=_amount(fee_cost,quantum) if fee_cost is not None else None,
@@ -144,7 +155,8 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
                            **(dict(reporting_net_count=reporting_net if completed else None,fx_basis_counts=fx_scope)
                               if fx is not None else {})))
     coverage = ReportingCoverageV1(result_identity=source_identity,
-        producer='native_partitioned_actions_with_fx_basis_v1' if fx is not None else 'native_partitioned_actions_v2',
+        producer='native_package_partitioned_actions_v2' if package_owned else
+            'native_partitioned_actions_with_fx_basis_v1' if fx is not None else 'native_partitioned_actions_v2',
         profile='all_native_obligations_and_observed_fx_basis_v1' if fx is not None else plan.completion,
         ledger='complete', retained_rows=len(rows), dropped_rows=0)
     ledger = LedgerObservations(records=tuple(rows), coverage=coverage, matching='recorded_lot',
@@ -160,14 +172,17 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
         ledger_scope='closed_in_scope_lifetime', cost_basis='authoritative_net', slippage_basis='included_in_fill_price')
     return dict(status='available', reason=None, population='predeclared_physical_account_actions',
         source_identity=source_identity, result_identity=source_identity,
-        source=dict(schema='quantbt.financial-action-source.v3' if fx is not None else 'quantbt.financial-action-source.v2', plan_identity=plan.identity,
+        source=dict(schema='quantbt.financial-action-source.v5' if package_owned else
+            'quantbt.financial-action-source.v3' if fx is not None else 'quantbt.financial-action-source.v2', plan_identity=plan.identity,
             request_identity=executed.request.identity, audit_identity=pages.identity,
             currency_quantums={c: str(q) for c, q in quantums.items()}, actions=detail,
+            **(dict(net_pnl_authority=PACKAGE_NET_PNL_RULE_V1) if package_owned else {}),
             conversion='NATIVE_FOREIGN_CASH_ZERO_WITH_QUALIFIED_HISTORICAL_FX_BASIS' if fx is not None else
                 'ACTUAL_NATIVE_CONVERSION_FOREIGN_CASH_REMAINS_PENDING',
             costs='SIGNED_NATIVE_CASH_BUCKETS_ONCE_CAPITAL_EXCLUDED',
             funding_attribution=funding.to_metadata(),foreign_activity=foreign.to_metadata(),
             **(dict(fx_basis=fx_metadata,fx_execution_sources=[s.to_metadata() for s in fx_sources]) if fx is not None else {}),
             **({'history': history_metadata} if history_metadata is not None else {}),
-            membership='DISJOINT_PHYSICAL_ACCOUNTS_LABELS_DO_NOT_PROVE_PACKAGE_LIFECYCLE'),
+            membership='BEFORE_BOUND_NATIVE_PACKAGE_DISJOINT_PHYSICAL_ACCOUNTS_AND_RECEIVED_KNOWLEDGE'
+                if package_owned else 'DISJOINT_PHYSICAL_ACCOUNTS_LABELS_DO_NOT_PROVE_PACKAGE_LIFECYCLE'),
         contract=contract.to_metadata(), **reduce_ledger(ledger, contract).to_metadata())

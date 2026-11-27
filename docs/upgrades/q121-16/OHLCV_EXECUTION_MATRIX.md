@@ -1,6 +1,32 @@
 # Current OHLCV execution and reporting matrix
 
-**Event quantity amendment / current:** [report](EVENT_QUANTITY_AMENDMENT_REPORT.md)
+**Native package action authority / current:** [report](PACKAGE_ACTION_AUTHORITY_REPORT.md)
+and [result](package_action_authority_result.json) qualify739core/cf876e46 with
+exact unchanged native14/daa0e0ca after27exit-custody. Opt-in action planV3
+binds actual client sequential trade packages to disjoint physical accounts
+before execution; closed actions require native cash/obligations and received
+terminal package knowledge. Flat inventory or quantity completion alone cannot
+close them.2580strict-pure/source/per installed target and seven real request
+guards PASS; native1223unit receipts reused on515exact unchanged inputs.
+16public attempts include15complete accepted returns/18physical accounts/
+48fills and one0-owner wrong-facade refusal. Three distinct immutable-request
+durable package lifetimes use6process instances/9actual fills:6inherited plus
+3new suffix fills, never replayed. Total57new fill executions. Source/wheel/
+sdist cold readers verify all new books plus prior26/25/24 and52+6+6+12action/
+history/FXviews;2227original paths. All original missing Rust boundaries,
+full-book/unit gaps and unknowns remain. General shared-owner outcomes,
+append/durable restore and native margin/partial/async/FX/hedge stay OPEN.
+Declared OHLC/OLHC, frozen legacy, ordinary close-target portfolio and opt-in
+Nautilus scopes remain. Whole completion false; noCI/release/default/main
+arb/orderbook/FFI phase.
+
+Current reporting pair refuses missing/non-exact V3order metadata.72negative
+original-book views/target and737exact production modules join the first financial
+pair without replay. SourceV5withholds open package PnL until completion, keeping
+cash/fees separate; all6old open views per reader are corrected.
+All first artifacts and publication remain retained.
+
+**Historical checkpoint — Event quantity amendment:** [report](EVENT_QUANTITY_AMENDMENT_REPORT.md)
 and [result](event_quantity_amendment_result.json) qualify737core/d9df7f62 with
 native14/daa0e0ca after26exit-custody. V4/V5 Python/Rust now floor requested
 AMEND leaves at the actual target symbol before changing quantity/price/trigger;
