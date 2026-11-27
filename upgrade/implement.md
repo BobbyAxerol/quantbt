@@ -59722,9 +59722,9 @@ journal/report contract, preserving failed and partial attempts.
 <a id="ri-v12-companion"></a>
 ## Regime Intelligence V1.2 Companion To Q121
 
-**Status:** `PLAN_APPROVED / RI-01_APPROVED_COMPLETE / RI-02_QUICK_APPROVED_COMPLETE / RI-03_QUICK_REVIEW_READY`.
-The owner accepted RI-02 Quick and approved RI-03 Quick on 27 November 2026 UTC.
-RI-04 through RI-12 are `PLANNED`. The companion extends
+**Status:** `PLAN_APPROVED / RI-01_APPROVED_COMPLETE / RI-02_QUICK_APPROVED_COMPLETE / RI-03_QUICK_APPROVED_COMPLETE / RI-04_QUICK_REVIEW_READY`.
+The owner accepted RI-03 Quick and approved RI-04 Quick on 27 November 2026 UTC.
+RI-05 through RI-12 are `PLANNED`. The companion extends
 the existing [16-phase Q121 plan](#q121-phase-map)
 and uses its execution, accounting, preparation, WFO, results, and audit owners.
 RI starts with read-only research diagnostics. Experiments use explicit requests
@@ -59915,7 +59915,7 @@ version. Retain original archives and route receipts.
 <a id="ri-03"></a>
 ### RI-03 — Regime Tape And Transparent Providers
 
-**Status / entry:** `QUICK_SCOPE_REVIEW_READY / FULL_TRACK_OPEN`. Requires RI-02 clocks and relevant
+**Status / entry:** `QUICK_APPROVED_COMPLETE / FULL_TRACK_OPEN`. Requires RI-02 clocks and relevant
 [Q121-02](#q121-02), [03](#q121-03) and [13](#q121-13) owners.
 
 **Detailed guide:** [RI-03](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-03--regime-tape-and-transparent-model-providers)
@@ -59952,7 +59952,8 @@ paths twice, leaves zero scratch and observed 716,800 free bytes gained.
 
 **Debt / gaps:** Multi-axis/provider coverage, state stability and episode
 age, stateful chunk/resume and installed Quick are open. Source preflight
-and account economics are unchanged. Quick closeout awaits owner acceptance.
+and account economics are unchanged. The owner accepted the Quick closeout
+on 27 November 2026 UTC.
 
 **Rollback:** Disable the affected provider adapter. Keep prior sealed tapes
 and their original vintage and usage rights.
@@ -59960,7 +59961,7 @@ and their original vintage and usage rights.
 <a id="ri-04"></a>
 ### RI-04 — Regime Path And Economic Metrics
 
-**Status / entry:** `PLANNED`. Requires RI-02/03 and qualified Q121 paths from
+**Status / entry:** `QUICK_SCOPE_REVIEW_READY / FULL_TRACK_OPEN`. Requires RI-02/03 and qualified Q121 paths from
 [04](#q121-04), [05](#q121-05), [06](#q121-06) and [13](#q121-13).
 
 **Detailed guide:** [RI-04](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-04--regime-patheconomics-metrics)
@@ -59974,6 +59975,30 @@ denominators, unknown mass and per-field terminal validity.
 **Tests / exit:** MET-01–12, CLK-06/08 and linked V11/V12 records. Reconcile
 hard/soft/unknown monetary totals, episode and global anchors, terminal losses,
 and recognition versus settlement. Qualify each output on its actual producer.
+
+**RI-04 Quick admission:** Attempt `001` uses RI `c7b4bc7` and Q121
+`353fa51`. Recheck current usage grants, then bind the same sealed account
+to its canonical APF rows and RI-02 START_ASOF assignments. Aggregate net PnL
+including UNKNOWN, conditional simple-return mean/population volatility, and
+contiguous observed known-state episodes with opening NAV and drawdown
+anchors. Verify literal accounting conservation, exact interval binding,
+field-level terminal losses, cache/transport rights, and episode censoring.
+One worker, 128 MiB peak, 8 MiB retained, 120 MiB scratch and a 5 GiB reserve.
+Source checks only. Soft attribution, cost decomposition, replay, installed
+Quick and rendering are outside this admission.
+
+**Quick closeout:** The [Quick metrics API](../docs/diagnostics/RI_QUICK_METRICS.md)
+joins the same authorized snapshot to its original APF intervals. It reports
+observed net PnL including UNKNOWN, conditional simple-return moments and
+contiguous known-state episodes with local and inherited global drawdown.
+**9 Quick metrics and 342 owner regression source cases passed.** Cleanup
+re-read 42 protected paths twice, leaves zero scratch and observed 749,568
+free bytes gained. [RI-04 Quick report](../docs/upgrades/ri/ri-04-quick-report.md) ·
+[Machine results](../docs/upgrades/ri/ri-04-quick-report.json)
+
+**Debt / gaps:** Full soft-state, cost and settlement attribution, additional
+path/statistical views and replay stay open. Dossier and installed Quick
+qualification belong to RI-11. This Quick closeout awaits owner acceptance.
 
 **Rollback:** Withdraw the affected conditional reducer version from RI while
 retaining the original QuantBT result and earlier report vintages.
@@ -60168,7 +60193,7 @@ installed artifacts, backtests and performance gates are `NOT_RUN`.
 <a id="ri-next-approval"></a>
 ### Next Owner Approval
 
-**Requested:** Accept [RI-03 Quick](#ri-03) with the recorded residual gates.
-The proposed next admission is [RI-04 Quick](#ri-04) for state attribution,
-conditional returns and observed contiguous episodes on the approved
-single-account path. RI-04 needs separate owner approval.
+**Requested:** Accept [RI-04 Quick](#ri-04) with the recorded residual gates.
+The proposed next admission is [RI-11 Quick](#ri-11) for a dossier and installed
+verification of the approved Quick path. RI-11 needs separate owner approval
+and a scoped resource registration.

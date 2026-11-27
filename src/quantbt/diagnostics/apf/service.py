@@ -119,6 +119,14 @@ class QuantBTDiagnostics:
                                source_dependencies=source_dependencies, context=context,
                                path_kind=path_kind, outputs=outputs)
 
+    def analyze_quick(self, *, run, plan, access, source_dependencies, context, path_kind,
+                      outputs=("STATE_NET_PNL", "STATE_PERIOD_RETURNS", "EPISODES")):
+        """Reduce qualified regime outputs from the same authorized account snapshot."""
+        from ..quick_analysis import analyze_quick
+        return analyze_quick(self, run=run, plan=plan, access=access,
+                             source_dependencies=source_dependencies, context=context,
+                             path_kind=path_kind, outputs=outputs)
+
     def compare_joint_replays(self, *, replays, replay_plan, plan, recipe, mandate, attributions=()):
         """Analyze explicitly supplied account paths; never trigger execution."""
         from .joint_replay import compare_joint_replays

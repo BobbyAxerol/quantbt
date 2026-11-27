@@ -102,7 +102,12 @@ def _output(output, account_status, points):
                 required_fields=_REQUIRED_FIELDS.get(output, ()))
 
 
-def preflight_quick(service, *, run, plan, access, source_dependencies, context, path_kind, outputs):
+def preflight_quick(service, **request):
+    qualification, _ = qualify_quick_snapshot(service, **request)
+    return qualification
+
+
+def qualify_quick_snapshot(service, *, run, plan, access, source_dependencies, context, path_kind, outputs):
     if (type(run) is not RunKey or type(plan) is not APFPlan or
             type(access) is not AccessPolicy or type(context) is not QuickContextV1):
         raise TypeError("Quick requires an exact RunKey, APFPlan, AccessPolicy and QuickContextV1")
@@ -163,7 +168,7 @@ def preflight_quick(service, *, run, plan, access, source_dependencies, context,
         axis_id=context.axis_id, scope_id=context.scope_id, periods=periods,
         capital_segment_id=points[0]["segment_id"] if account_status[1] is None else None,
     )
-    return Record.of(dict(
+    qualification = Record.of(dict(
         schema="quantbt.ri.quick_preflight.v1", binding=binding, content_id=digest(binding),
         usage_id=digest(dict(policy=access.identity, dependencies=dependencies, cutoff_ns=plan.asof_ns)),
         dependency_ids=dependencies, outputs=decisions, account_role=meta["evidence_role"],
@@ -172,3 +177,4 @@ def preflight_quick(service, *, run, plan, access, source_dependencies, context,
                       observed_rows=len(points), requested_frequency_ns=plan.frequency_ns),
         account_fields_owner="quantbt.diagnostics.QuantBTDiagnostics.prepare_returns",
     ))
+    return qualification, bundle
