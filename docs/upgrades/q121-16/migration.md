@@ -1,5 +1,12 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+StreamV2 is an [engine-source foundation](FINANCIAL_STREAM_CONTINUATION_REPORT.md),
+not a public migration target yet. Existing native14consumers retainQBTFC001;
+do not sendQBTFC002to their byte methods or claim that a later extended request
+was bound before original execution. Public V2driver/request-chain and artifact
+qualification must precede endpoint adoption. Whole outcome/restore and native
+margin/partial/async/FX/hedge remain OPEN; noCI/release/default promotion.
+
 Current26AMEND migration: use the exact core/native pair in [report](EVENT_QUANTITY_AMENDMENT_REPORT.md).
 New quantity means remaining executable leaves on the actual target instrument.
 Below-lot/minimum edits reject atomically; reducing minimum waiver is explicit.

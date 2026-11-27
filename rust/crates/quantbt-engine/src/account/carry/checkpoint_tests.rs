@@ -504,7 +504,7 @@ fn financial_durable_refuses_all_truncations_corruption_wrong_request_and_stale_
     assert_eq!(target.account.state(), &original);
 }
 
-fn order_fixture() -> CarrySessionV1 {
+pub(super) fn order_fixture() -> CarrySessionV1 {
     let q = DecimalQuantumV1::new(decimal("1")).unwrap();
     let profile = OrderExecutionProfileV1 {
         revision: 1,
@@ -587,7 +587,7 @@ fn order_fixture() -> CarrySessionV1 {
     s.enable_order_callbacks().unwrap();
     s
 }
-fn place() -> OrderCommandV1 {
+pub(super) fn place() -> OrderCommandV1 {
     OrderCommandV1 {
         command_id: 1,
         kind: OrderCommandKindV1::Place(OrderPlaceV1 {

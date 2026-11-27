@@ -9,6 +9,7 @@ mod fx;
 mod income;
 mod math;
 mod orders;
+mod inputs;
 mod runtime;
 mod observations;
 mod transfers;
@@ -16,6 +17,10 @@ mod types;
 mod work;
 mod controller_work;
 mod checkpoint;
+mod stream;
+mod stream_checkpoint;
+pub use stream::{FinancialInputClockV2, FinancialInputReceiptV2, FinancialInputStreamV2};
+pub use stream_checkpoint::{FINANCIAL_CHECKPOINT_SCHEMA_V2, FinancialStreamCheckpointV2};
 #[cfg(test)]
 mod checkpoint_tests;
 pub use checkpoint::{FINANCIAL_CHECKPOINT_SCHEMA_V1, FinancialContinuationWorkV1, FinancialSessionCheckpointV1};

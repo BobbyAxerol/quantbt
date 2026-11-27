@@ -442,7 +442,12 @@ impl<'de> de::Deserializer<'de> for &mut Decoder<'de> {
         self.deserialize_str(v)
     }
     fn deserialize_bytes<V: Visitor<'de>>(self, v: V) -> Result<V::Value, Error> {
-        let n = self.count()?;
+        // Opaque bytes use the total byte bound, not the collection-item
+        // budget. serialize_bytes already writes this exact length/raw wire.
+        // Sequences, maps and strings keep their existing item limits.
+        let n = u64::from_le_bytes(self.take(8)?.try_into().unwrap());
+        let n = usize::try_from(n).map_err(|_| fail("checkpoint byte length overflow"))?;
+        if n > MAX_BYTES { return Err(fail("checkpoint byte limit exceeded")); }
         v.visit_borrowed_bytes(self.take(n)?)
     }
     fn deserialize_byte_buf<V: Visitor<'de>>(self, v: V) -> Result<V::Value, Error> {

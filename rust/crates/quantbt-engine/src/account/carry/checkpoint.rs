@@ -63,7 +63,7 @@ impl FinancialSessionCheckpointV1 {
 }
 
 impl CarrySessionV1 {
-    fn pristine_checkpoint_target(&self) -> bool {
+    pub(super) fn pristine_checkpoint_target(&self) -> bool {
         !self.poisoned
             && !self.account.poisoned()
             && self.frontier.is_none()
@@ -76,7 +76,7 @@ impl CarrySessionV1 {
             && self.inherited_work.is_none()
     }
 
-    fn initial_checkpoint_identity(&self) -> FinancialResult<[u8; 32]> {
+    pub(super) fn initial_checkpoint_identity(&self) -> FinancialResult<[u8; 32]> {
         if !self.pristine_checkpoint_target() {
             return Err(invalid());
         }
@@ -201,17 +201,28 @@ impl CarrySessionV1 {
         {
             return Err(invalid());
         }
-        let work = packet.session.actual_work_snapshot();
+        let restored = packet.session.fork_durable_continuation_v1(packet.packet_sha256)?;
+        *self = restored;
+        Ok(packet.caller)
+    }
+
+    // Both checkpoint envelopes rotate the same existing financial, liquidity
+    // and observation authority. Neither path applies retained operations.
+    pub(super) fn fork_durable_continuation_v1(
+        &self,
+        packet_sha256: [u8; 32],
+    ) -> FinancialResult<Self> {
+        let work = self.actual_work_snapshot();
         let lineage = FinancialContinuationWorkV1 {
-            packet_sha256: packet.packet_sha256,
-            operations: packet.session.account.operation_count(),
+            packet_sha256,
+            operations: self.account.operation_count(),
             nonzero_fills: work.original_nonzero_fills,
             commands: work.commands,
-            controller: packet.session.bar_controller_actual_work_snapshot(),
+            controller: self.bar_controller_actual_work_snapshot(),
         };
         // The existing in-process fork owns all authority rotation. No money
         // history is applied again and no cursor is reconstructed by replay.
-        let mut restored = packet.session.checkpoint()?;
+        let mut restored = self.checkpoint()?;
         if let Some(order) = &mut restored.order_execution {
             order.rotate_durable_liquidity_authority()?;
         }
@@ -219,8 +230,7 @@ impl CarrySessionV1 {
             history.rebind_checkpoint_cache(restored.account.owner);
         }
         restored.inherited_work = Some(lineage);
-        *self = restored;
-        Ok(packet.caller)
+        Ok(restored)
     }
 
     pub fn restore_durable_checkpoint_v1(
@@ -293,7 +303,7 @@ impl CarrySessionV1 {
         Some(work)
     }
 
-    fn validate_durable_state(&self) -> FinancialResult<()> {
+    pub(super) fn validate_durable_state(&self) -> FinancialResult<()> {
         if self.poisoned
             || self.failed_event.is_some()
             || self.uncertain_event.is_some()

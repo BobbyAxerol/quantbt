@@ -387,6 +387,16 @@ impl CausalClock {
         self.admit(events, false)
     }
 
+    /// An inclusive external-input promise, distinct from the last dispatch.
+    pub(crate) fn input_watermark_v2(&self) -> Option<TimestampNs> {
+        self.sealed_through
+    }
+
+    /// Exact original metadata for prefix validation; never pops or replays it.
+    pub(crate) fn registered_event_v2(&self, id: EventIdV1) -> Option<&ClockEventV1> {
+        self.entries.get(&id).map(|entry| &entry.event)
+    }
+
     /// Certifies that the owner has delivered every external input through this
     /// inclusive horizon. Late external inputs are errors, never reordered past
     /// decisions. Late corrections belong at availability, not historical time.

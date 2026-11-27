@@ -1,5 +1,14 @@
 # Native session checkpoints
 
+Engine-sourceV2 progress: [input stream report](upgrades/q121-16/FINANCIAL_STREAM_CONTINUATION_REPORT.md)
+adds a separateQBTFC002envelope bound to the original known root and full packet
+SHA, retaining newly appended inputs and pending actor knowledge under fresh
+authority. Caller1MiB and owner4MiB have independent byte bounds within32MiB.
+This API has direct engine/cross-process controls; native14and existing Python
+byte methods do not expose it. Public driver request chains, exact new artifacts
+and installed qualification remain OPEN. QBTFC001and FullSessionQBTSC003are
+unchanged. A stream cutoff is not financial/observation finalization.
+
 Native14 financial-owner composition: the
 [package continuation report](upgrades/q121-16/PACKAGE_ACTION_AUTHORITY_REPORT.md)
 qualifies a pending client decision and undelivered fill report across two fresh

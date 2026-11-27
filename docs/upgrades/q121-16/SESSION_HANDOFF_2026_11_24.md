@@ -1,5 +1,18 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Engine-source continuation progress /28:** the
+[report](FINANCIAL_STREAM_CONTINUATION_REPORT.md) and
+[requirements](GENERAL_COMPLETION_REQUIREMENTS.md) retain the complete goal.
+Native financial input append/root-boundQBTFC002restore now have direct engine
+controls, repeated input generations and a two-process correction/funding suffix.
+72original snapshots/9checkpoints read cold;20known new original fill executions.
+Caller1MiB plus owner4MiB is independent of sequence-item limits. All three
+failed gates and the original partial/cancel missing terminal boundary remain.
+This source API is not exposed by native14or public Python endpoints; driver
+request chains/native artifacts/installed qualification and general requirements
+remain OPEN. Require28terminal custody before adopting its source checkpoint.
+The certified public pair below is unchanged; noCI/release/default promotion.
+
 **Native package action authority / current:** [report](PACKAGE_ACTION_AUTHORITY_REPORT.md)
 and [result](package_action_authority_result.json) qualify739core/cf876e46 with
 exact unchanged native14/daa0e0ca after27exit-custody. Opt-in action planV3

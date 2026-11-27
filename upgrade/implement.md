@@ -57354,6 +57354,27 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**General financial stream continuation engine progress /2026-11-27UTC.**
+[Full requirements](../docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md) /
+[admission](../docs/upgrades/q121-16/FINANCIAL_STREAM_CONTINUATION_ADMISSION.md) /
+[report](../docs/upgrades/q121-16/FINANCIAL_STREAM_CONTINUATION_REPORT.md) /
+[ADR28](../docs/adr/ADR-Q121-028-financial-input-stream.md):
+advance appendable native inputs and durable root/caller/owner chains through
+the existing CarrySession; exact prefix/config/seal/source identity and atomic
+admission, no financial reconstruction. Freeze actual command/account/oracle
+rosters before execution. R1Bbar/controller finalization, general outcome
+lineage/shared ownership/native margin/partial/async/FX/hedge remain required;
+safe refusal or a narrow fixture is not general completion. Full goal stays
+active.512MiBretained/2GiBscratch/5GiBreserve, one worker; exact cleanup and
+current source/native/installed/cold gates before acceptance. Direct engine
+append/QBTFC002root-restore, two generations and two-process funding/correction
+controls now retain20known original fill executions;72snapshots/9checkpoints
+read cold. Three original FAILs and the partial/cancel missing terminal boundary
+stay. Caller1MiB/owner4MiB byte-budget fix and source joins/architecture qualify
+the foundation only. Native14/public endpoints do not exposeV2; public request
+chains/new artifacts/installed qualification remain required. Whole goal stays
+OPEN. NoCI/release/default/main arb/orderbook/FFI phase.
+
 **Native package action authority current /2026-11-27UTC.**
 [Admission](../docs/upgrades/q121-16/PACKAGE_ACTION_AUTHORITY_ADMISSION.md) /
 [ADR27](../docs/adr/ADR-Q121-027-native-package-action-authority.md) /

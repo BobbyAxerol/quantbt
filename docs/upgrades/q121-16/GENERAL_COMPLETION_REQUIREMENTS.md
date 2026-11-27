@@ -1,0 +1,32 @@
+# Full remaining correctness objective
+
+The owner's active objective is completion of general outcome/restore and native
+margin/partial/async/FX/hedge correctness. This register preserves that complete
+objective across incremental commits. A useful subset, an explicit refusal or
+an easy passing fixture does not by itself satisfy a general capability row.
+No CI/release/push is authorized. Main arbitrage/orderbook/FFI phases remain held.
+
+| Requirement | Required implementation and evidence | Current disposition |
+|---|---|---|
+|R1 Native financial input continuation|Append newly known financial/carry/order/product/FX events to the existing owner; preserve all prior inputs, source ordering, seals, account facts and once-only costs; reject invalid batches atomically|OPEN;28implements the engine foundation, public driver/artifact and broader compositions remain|
+|R1B OHLC/controller continuation|Extend owned bar/tape inputs with exact prefix/calendar/path/config identity; distinguish a stream boundary from a financial finalization; pending orders/liquidation continue without replay|OPEN; sparse-event append cannot certify this|
+|R2 Durable owner/caller chains|Restore balances, units, basis, debt, claims, funding, orders, queue/report knowledge and explicit caller state across repeated processes/input generations; fresh authority and correct inherited/suffix debit|OPEN;28adds root-bound engine restore/input generations and a two-process funding/correction control; public request chains and qualification remain|
+|R2B General outcome lineage|Full imported ownership/cost history, same-instrument correction/funding/product settlement, observed/revised vintage, scope and complete automatic outcome sources|OPEN beyond named15–23compositions|
+|R3 Strategy/package action authority|Before-execution ownership, shared-account allocations, explicit membership completion and async obligations, including future input generations|OPEN;27covers disjoint static package owners only|
+|R4 Native margin|Actual isolated and cross accounts, causal marks/FX/collateral, debt/interest, admission and liquidation under partial fills and async actions; independent literal money controls|OPEN; static Python V4/V5 and named Rust closeouts are insufficient|
+|R5 General partial/async execution|Declared liquidity, IOC/FOK/GTX/expiry, partial amend/cancel/fill races, report/revision knowledge and resources; retained raw matcher boundary and completed accounting books|OPEN beyond named native profiles|
+|R6 Native multi-currency economics|Actual conversion, capital, fees, funding/product costs and causal FX basis under correction and settlement; missing FX cannot become synthetic net0|OPEN beyond observed-action reporting lenses|
+|R7 Independent hedge ownership|Separate long/short inventory and strategy ownership on the same instrument, with explicit isolated/cross margin laws and liquidation; shared NETTING is insufficient|OPEN|
+|R8 Endpoint composition|OHLCV/event/intrabar/net-lifecycle/conditional portfolio routes, profiles/defaults/retention, native capability errors, prepared/cache identity and current artifact joins|OPEN beyond existing named certificates|
+|R9 Historical dispositions|Keep old Rust missing boundary and other missing originals UNKNOWN; frozen V2/V3 reproduction and explicit V4/V5 migration; OHLC/OLHC remain declared simulated paths|Required invariant; no retrospective PASS or reconstruction|
+|R10 Final qualification|Meaningful independent controls, complete current source/native/installed/cold evidence, docs/migration/main plan, exact cleanup and commit; no CI/release|OPEN for the full program|
+
+Nautilus remains the opt-in owned-stop implementation until its own broader
+contract and actual evidence exist. It can provide an independent oracle where
+its configured semantics match; its output does not replace literal accounting
+or certify another execution model by analogy.
+
+Every implementation lane must identify the rows it advances and what remains
+required in those rows. Completion requires a requirement-by-requirement audit
+against current authoritative state. Historical certificates remain scoped;
+neither unavailable outcomes nor equity statistics are closed-outcome evidence.
