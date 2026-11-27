@@ -6,7 +6,8 @@ qualifies requested outputs from the same sealed account snapshot before
 reading the canonical APF period panel. It uses the RI-02 single-account,
 no-flow, single-currency scope and one hard regime axis.
 [Quick preflight](RI_QUICK_PREFLIGHT.md) ·
-[Quick tape producer](RI_QUICK_EFFICIENCY_TAPE.md)
+[Quick tape producer](RI_QUICK_EFFICIENCY_TAPE.md) ·
+[Quick dossier and CLI](RI_QUICK_DOSSIER.md)
 
 ```python
 from quantbt.diagnostics import DirectoryEvidenceSource, QuantBTDiagnostics

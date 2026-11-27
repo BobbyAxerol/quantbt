@@ -1,0 +1,79 @@
+# Regime Intelligence Quick Dossier
+
+`QuantBTDiagnostics.quick_dossier` packages the same authorized
+[Quick analysis](RI_QUICK_METRICS.md) for Python, archive consumers and the
+existing diagnostics CLI. The Quick scope is one completed continuous capital
+segment with an attested absence of external flows, one currency, one hard
+regime axis and exact account valuation periods.
+
+```python
+from quantbt.diagnostics import DirectoryEvidenceSource, QuantBTDiagnostics
+
+service = QuantBTDiagnostics(DirectoryEvidenceSource(archive_root))
+dossier = service.quick_dossier(
+    run=run,
+    plan=plan,
+    access=current_access,
+    source_dependencies=account_source_access,
+    context=published_context,
+    path_kind="CONTINUOUS_ACCOUNT_ATTRIBUTION",
+)
+data = dossier.data
+destination = dossier.export(output_root)
+```
+
+The default metric outputs are `STATE_NET_PNL`, `STATE_PERIOD_RETURNS` and
+`EPISODES`. Supply an explicit tuple to narrow the request or surface a known
+missing population. `QUALIFICATION` and `DOSSIER` can build qualification-only
+reports without normalizing an account panel. A denied access grant raises
+before producing a dossier. The request binds the account, source revisions,
+context, roles and cutoff. The authorization rules are shared with
+[Quick preflight](RI_QUICK_PREFLIGHT.md).
+
+## Runnable example and CLI
+
+The [synthetic example](../../examples/regime_intelligence_quick.py) seals
+completed marks, builds the Quick efficiency tape and exports the same
+dossier from in-memory and directory-backed requests. Run it with an installed
+QuantBT package and choose an unused output directory.
+
+```bash
+python examples/regime_intelligence_quick.py ./ri-quick-demo
+python -m quantbt.diagnostics.apf \
+  --root ./ri-quick-demo/archive \
+  --plan ./ri-quick-demo/plan.json \
+  --run "$(cat ./ri-quick-demo/run.json)" \
+  --quick-request ./ri-quick-demo/quick-request.json \
+  --output ./ri-quick-demo/cli-dossier
+```
+
+The CLI prints the canonical dossier JSON. Its request JSON uses
+`quantbt.ri.quick_request.v1` with explicit access, context, source
+dependencies, declared path and optional outputs. Use the generated request
+as a template for caller-authorized inputs. Omit `--output` to print without
+writing artifacts. The existing APF mode is selected when `--quick-request`
+is absent.
+
+## Evidence and export
+
+- The dossier reports requested, fulfilled, partial and blocked outputs.
+  Each output carries a disposition, reasons and a JSON pointer and digest
+  when data exists. `UNAVAILABLE` can retain an empty observed population
+  for review. Summary status is scoped to the requested fields.
+- `dossier.json` retains exact numeric rows, units, validity, coverage,
+  boundaries, cutoffs and source references. `report.md` presents those
+  records for a reader and links to the exact data. Interpretation is
+  descriptive and records abstention from predictive or policy hypotheses.
+- `ri_manifest.json` binds the dossier, analysis, source, context, plan,
+  usage and dependency identities and the length and SHA-256 of each member.
+  Treat an export as committed only when `COMMITTED` matches the manifest
+  SHA-256 and its members match the manifest. Rendering and export use only
+  the detached report.
+- Export requires a new directory outside protected archive roots and
+  enforces a byte budget. Interrupted directories may remain for inspection.
+  To retry, supply a fresh destination. These artifacts carry the permitted
+  account evidence and should be shared only within its authorized scope.
+
+The initial installed proof covers JSON and Markdown, a synthetic completed
+account and the Python and CLI routes. See the [RI-11 Quick plan](../../upgrade/implement.md#ri-11)
+for the qualification evidence and scope of further formats and presets.

@@ -164,7 +164,7 @@ def test_quick_filename_free_identity_and_no_implicit_normalization(tmp_path):
     verdicts = by_output(left.data)
     assert verdicts["EPISODES"] == ("compute_from_existing", None)
     assert verdicts["CLOSED_ACTION_RECOVERY"] == ("missing_evidence", "CLOSED_ACTION_ROSTER_REQUIRED")
-    assert verdicts["DOSSIER"] == ("unsupported_tuple", "QUICK_DOSSIER_STAGE_PENDING")
+    assert verdicts["DOSSIER"] == ("compute_from_existing", None)
 
 
 def test_quick_authorizes_before_duplicate_archive_loads(tmp_path, monkeypatch):

@@ -59722,9 +59722,9 @@ journal/report contract, preserving failed and partial attempts.
 <a id="ri-v12-companion"></a>
 ## Regime Intelligence V1.2 Companion To Q121
 
-**Status:** `PLAN_APPROVED / RI-01_APPROVED_COMPLETE / RI-02_QUICK_APPROVED_COMPLETE / RI-03_QUICK_APPROVED_COMPLETE / RI-04_QUICK_REVIEW_READY`.
-The owner accepted RI-03 Quick and approved RI-04 Quick on 27 November 2026 UTC.
-RI-05 through RI-12 are `PLANNED`. The companion extends
+**Status:** `PLAN_APPROVED / RI-01_APPROVED_COMPLETE / RI-02_QUICK_APPROVED_COMPLETE / RI-03_QUICK_APPROVED_COMPLETE / RI-04_QUICK_APPROVED_COMPLETE / RI-11_QUICK_REVIEW_READY`.
+The owner accepted RI-04 Quick and approved RI-11 Quick on 27 November 2026 UTC.
+RI-05 through RI-10 and RI-12 are `PLANNED`. The companion extends
 the existing [16-phase Q121 plan](#q121-phase-map)
 and uses its execution, accounting, preparation, WFO, results, and audit owners.
 RI starts with read-only research diagnostics. Experiments use explicit requests
@@ -59801,7 +59801,7 @@ preserves the numeric identity of outputs with the same contract and cohort.
 
 | Milestone | Entry | Exit |
 |---|---|---|
-| **RI-Q / Quick** | RI-01 and applicable RI-02/03/04/11 on a qualified completed account path | Installed public example from completed result or sealed archive plus context. Per-output preflight, numeric attribution and episodes, Markdown, and archive/in-memory parity. |
+| **RI-Q / Quick** | RI-01 and applicable RI-02/03/04/11 on a qualified completed account path | `REVIEW_READY` for the admitted synthetic, single-account profile. Public Python/CLI on local wheel and sdist-wheel, sealed archive and in-memory parity, per-output status, numeric/Markdown export. See [RI-11 proof](#ri-11). |
 | **RI-R / Research** | Quick plus RI-05/06 and research outputs from RI-11 | Frozen trial ledger to common panel, geometry, hypotheses and an explicit plan for missing probes. Retention and current access are checked before evaluation. |
 | **RI-F / Forward** | Research plus RI-07/08 and the route's scheduler and account prerequisites | Registered origins and comparators through existing evaluators, actual activation/outcome evidence for each required arm, and a scoped scientific verdict. |
 | **RI-P / APF** | Quick plus RI-09 and qualified APF accounts or archives. RI-10 is needed for policy or replay. | Same-capital state/size/resource comparison. Report sleeve-mixture evidence and actual joint replay as distinct results under the appropriate capability. |
@@ -59961,7 +59961,7 @@ and their original vintage and usage rights.
 <a id="ri-04"></a>
 ### RI-04 — Regime Path And Economic Metrics
 
-**Status / entry:** `QUICK_SCOPE_REVIEW_READY / FULL_TRACK_OPEN`. Requires RI-02/03 and qualified Q121 paths from
+**Status / entry:** `QUICK_APPROVED_COMPLETE / FULL_TRACK_OPEN`. Requires RI-02/03 and qualified Q121 paths from
 [04](#q121-04), [05](#q121-05), [06](#q121-06) and [13](#q121-13).
 
 **Detailed guide:** [RI-04](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-04--regime-patheconomics-metrics)
@@ -59998,7 +59998,7 @@ free bytes gained. [RI-04 Quick report](../docs/upgrades/ri/ri-04-quick-report.m
 
 **Debt / gaps:** Full soft-state, cost and settlement attribution, additional
 path/statistical views and replay stay open. Dossier and installed Quick
-qualification belong to RI-11. This Quick closeout awaits owner acceptance.
+qualification belong to RI-11. The owner accepted the Quick closeout on 27 November 2026 UTC.
 
 **Rollback:** Withdraw the affected conditional reducer version from RI while
 retaining the original QuantBT result and earlier report vintages.
@@ -60130,7 +60130,7 @@ ledger. Use the prior admitted allocation policy for new runs.
 <a id="ri-11"></a>
 ### RI-11 — Research Dossier, Export And Usability
 
-**Status / entry:** `PLANNED`. Quick requires RI-02/03/04, Research requires
+**Status / entry:** `QUICK_SCOPE_REVIEW_READY / FULL_TRACK_OPEN`. Quick requires RI-02/03/04, Research requires
 RI-05/06, and Forward/APF consume applicable RI-07/09/10 results. Q121 links
 are [13](#q121-13), [14](#q121-14) and [16](#q121-16).
 
@@ -60146,8 +60146,73 @@ explicit. Use existing report, archive and plotting owners where equivalent.
 Verify digest parity across sources and presets, chart data and figure lifecycle,
 partial or canceled exports, and purely read-only report/render behavior.
 
-**Rollback:** Disable the affected preset, exporter or theme while keeping
-existing report entry points and immutable outputs available.
+**RI-11 Quick admission:** Attempt `001` starts at RI `852f9f5`, Q121
+`353fa51` and detached Q121 owner follow-up `f2636b3`. The Q121 /33
+handoff owns durable callback and outcome changes. The detached follow-up
+owns prior archived WFO/controller controls; its own changes since
+`3e28e0d` leave the APF CLI, service and reporting contracts untouched.
+RI owns the opt-in Quick dossier, bounded JSON/Markdown export and CLI
+adapter on the existing diagnostics service. The shared files are the
+service, existing CLI and unified plan. Keep the pinned Q121 base for
+this consumer build. Integrate on the accepted Q121 base first when it
+advances, replay the RI changes and rerun affected CLI/APF/Quick source
+and installed controls before promotion. The first minimal consumer exposed
+two eager SciPy imports in the shared geometry package. Checked both Q121
+histories and the /33 handoff for geometry overlap. RI owns the scoped
+import-timing repair and retains geometry behavior under its source controls.
+The first wheel pair and failed consumer log stay in the attempt custody.
+
+**Quick deliverables / exit:** Package an immutable, evidence-linked
+descriptive dossier from the accepted Quick metrics, including explicit
+requested, fulfilled, partial and blocked population, and render/export
+without recalculation. Exercise strict JSON, nullable reasons, exact
+hashes, commit-last export, refusal inside archives, partial export
+failure and no optional optimizer/ML/plot loading on the actual public
+flow. Deliver a runnable synthetic completed-account example and Python,
+in-memory/directory and CLI parity on source and the locally built core
+wheel. Also compile an sdist and verify the wheel rebuilt from it against
+the same public example. Use the admitted unchanged Q121 native wheel
+and no execution, fitting, replay, private data or publication. Quick
+does not claim expanded dossiers, optional plot/Parquet formats or
+Research/Forward/APF milestones.
+
+**Resource registration:** One worker, 1 GiB peak (960 MiB scratch,
+64 MiB retained), 5 GiB free reserve, 1 GiB per command RSS ceiling and
+180 seconds per test/build command. Only the exact ignored attempt
+`scratch` (source stage, sdist extraction, test fixtures, isolated
+consumer targets and temporary cache) is a deletion candidate. Retain
+logs, final core wheels/sdist, dossier examples, offline dependencies
+and prior evidence. Record a filesystem and checksum receipt before
+exit.
+
+**Quick closeout:** The opt-in [API and CLI](../docs/diagnostics/RI_QUICK_DOSSIER.md)
+render the authorized Quick record and commit a hash-bound JSON/Markdown
+dossier. The runnable example matches on source, wheel and sdist-wheel, with
+identical Python, directory, in-memory and CLI export bytes. The legacy APF
+CLI matches the pinned Q121 output. **65 Quick and 489 admitted owner
+regression source cases passed.** Initial wheel import failure, initial CLI
+probe classification failure and an overbroad regression dispatch are
+retained with their own dispositions. Scratch is zero after 928 protected
+path checks, with an observed 168,763,392 bytes freed.
+[Phase report](../docs/upgrades/ri/ri-11-quick-report.md) ·
+[Machine results](../docs/upgrades/ri/ri-11-quick-report.json)
+
+**Parallel closeout:** Q121 advanced to `ed410fe` (/33). Its plan insertion
+is separate from RI's companion and navigation. Its callback changes and
+pending /34 live-risk work have no shared producer, symbol or contract
+changes for this Quick path over sealed completed marks. RI-Q evidence stays
+bound to `353fa51`. Integrate the accepted Q121 base first at promotion and
+repeat the affected Quick/APF source and installed parity controls there.
+
+**Debt / gaps:** Research/Full presets, rich hypotheses and failure
+exploration, graphical/headless and Parquet exports, and portal qualification
+remain open under RI-11. Real-alpha usefulness, matched retention/performance
+and final-candidate acceptance remain with applicable pilots and RI-12.
+The admitted RI-Q qualification covers the truthful descriptive synthetic
+completed-account profile on CPython 3.12. RI-11 Quick awaits owner acceptance.
+
+**Rollback:** Stop selecting the Quick dossier/CLI option. Prior opted-in
+analysis, the existing APF routes and immutable exports remain available.
 
 <a id="ri-12"></a>
 ### RI-12 — Qualification And Handoff
@@ -60193,7 +60258,11 @@ installed artifacts, backtests and performance gates are `NOT_RUN`.
 <a id="ri-next-approval"></a>
 ### Next Owner Approval
 
-**Requested:** Accept [RI-04 Quick](#ri-04) with the recorded residual gates.
-The proposed next admission is [RI-11 Quick](#ri-11) for a dossier and installed
-verification of the approved Quick path. RI-11 needs separate owner approval
-and a scoped resource registration.
+**Requested:** Accept [RI-11 Quick and the scoped RI-Q milestone](#ri-11)
+with the recorded residual gates. Separately approve [RI-05](#ri-05) for an
+initial read-only mechanism and evidence qualification slice. The proposed
+scope inventories retained participation, realized exposure and cost
+witnesses on the same completed-account tuple, adds explicit per-output
+blockers and verifies that missing evidence produces scoped abstention.
+RI-05 requires its own source, evidence and resource registration. Real-alpha,
+new financial runs and counterfactual evaluations are separate admissions.

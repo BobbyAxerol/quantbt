@@ -30,6 +30,7 @@ def main(argv=None):
     parser.add_argument("--plan", required=True, help="explicit APFPlan JSON")
     parser.add_argument("--run", action="append", required=True, help="RunKey JSON, repeat per run")
     parser.add_argument("--output", help="new report directory outside source roots")
+    parser.add_argument("--quick-request", help="explicit RI Quick context and access JSON for one run")
     parser.add_argument("--analysis-recipe",help="explicit APFRecipe JSON; no implicit research activation")
     parser.add_argument("--candidate",help="exact candidate RunKey JSON")
     parser.add_argument("--baseline",help="PortfolioBaseline JSON")
@@ -39,6 +40,23 @@ def main(argv=None):
     parser.add_argument("--endpoint-weights", help="versioned endpoint-priority audit JSON; not a weighted estimator")
     parser.add_argument("--constituent-action",choices=("new_candidate","replace_current_version","incremental_weight_change"))
     args = parser.parse_args(argv)
+    research_options = (args.analysis_recipe, args.candidate, args.baseline, args.mandate, args.training,
+                        args.constituent_action, args.research_registration, args.endpoint_weights)
+    if args.quick_request is not None:
+        if len(args.run) != 1 or any(research_options):
+            parser.error("Quick requires exactly one --run and no APF research options")
+        from .safe_io import strict_json
+        from ..quick_cli import quick_options
+
+        service = QuantBTDiagnostics(DirectoryEvidenceSource(args.root))
+        dossier = service.quick_dossier(run=RunKey(**strict_json(args.run[0].encode("utf-8"))),
+                                       plan=_plan(_config(args.plan)),
+                                       **quick_options(_config(args.quick_request)))
+        if args.output:
+            dossier.export(args.output)
+        print(dossier.to_json())
+        return 0
+
     plan = _plan(_config(args.plan))
     runs = tuple(RunKey(**json.loads(raw)) for raw in args.run)
     service = QuantBTDiagnostics(DirectoryEvidenceSource(args.root))
@@ -78,7 +96,7 @@ def main(argv=None):
             options["training"] = train.prepare_returns(runs=tuple(RunKey(**k) for k in config["runs"]),plan=_plan(config["plan"]))
         if args.constituent_action:
             options["constituent_action"] = args.constituent_action
-    elif any((args.candidate,args.baseline,args.mandate,args.training,args.constituent_action,args.research_registration,args.endpoint_weights)):
+    elif any(research_options):
         parser.error("research options require --analysis-recipe; return-only calls are unchanged")
     result = service.apf(runs=runs, plan=plan,**options)
     if args.output:

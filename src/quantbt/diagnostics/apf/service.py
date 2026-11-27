@@ -127,6 +127,18 @@ class QuantBTDiagnostics:
                              source_dependencies=source_dependencies, context=context,
                              path_kind=path_kind, outputs=outputs)
 
+    def quick_dossier(self, *, run, plan, access, source_dependencies, context, path_kind,
+                      outputs=("STATE_NET_PNL", "STATE_PERIOD_RETURNS", "EPISODES")):
+        """Assemble a detached report after the same Quick authorization and reduction."""
+        from ..quick_dossier import assemble_quick_dossier
+
+        analysis = self.analyze_quick(run=run, plan=plan, access=access,
+                                      source_dependencies=source_dependencies, context=context,
+                                      path_kind=path_kind, outputs=outputs)
+        return assemble_quick_dossier(analysis, run=run, asof_ns=plan.asof_ns,
+                                      access_cutoff_ns=access.cutoff_ns,
+                                      protected_roots=self.source.protected_roots)
+
     def compare_joint_replays(self, *, replays, replay_plan, plan, recipe, mandate, attributions=()):
         """Analyze explicitly supplied account paths; never trigger execution."""
         from .joint_replay import compare_joint_replays

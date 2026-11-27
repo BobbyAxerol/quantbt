@@ -86,12 +86,10 @@ def _account_blocker(meta, tables, plan, path_kind):
 
 
 def _output(output, account_status, points):
-    if output == "QUALIFICATION":
+    if output in ("QUALIFICATION", "DOSSIER"):
         status, reason = "compute_from_existing", None
     elif output == "CLOSED_ACTION_RECOVERY":
         status, reason = "missing_evidence", "CLOSED_ACTION_ROSTER_REQUIRED"
-    elif output == "DOSSIER":
-        status, reason = "unsupported_tuple", "QUICK_DOSSIER_STAGE_PENDING"
     elif output in _REQUIRED_FIELDS:
         status, reason = account_status
         if status == "compute_from_existing" and points[0]["equity"] <= 0:
@@ -158,7 +156,8 @@ def qualify_quick_snapshot(service, *, run, plan, access, source_dependencies, c
     account_status = _account_blocker(meta, tables, plan, path_kind)
     decisions = [_output(name, account_status, points) for name in outputs]
     periods = []
-    if any(row["status"] == "compute_from_existing" and row["output"] != "QUALIFICATION" for row in decisions):
+    if any(row["status"] == "compute_from_existing" and row["output"] not in ("QUALIFICATION", "DOSSIER")
+           for row in decisions):
         periods, selected = align_start_asof(points, context, access)
         witnesses += selected
     dependencies = sorted({witness.identity for witness in witnesses})

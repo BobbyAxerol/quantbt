@@ -5,8 +5,8 @@ for one completed account and one caller-published regime axis. It returns an
 immutable `Record` describing which requested outputs have the evidence they
 need. Metric calculations use the canonical account owner,
 `QuantBTDiagnostics.prepare_returns`. Use [Quick metrics](RI_QUICK_METRICS.md)
-to compute the supported state views. The Quick dossier has a later delivery
-gate. [RI-02 plan](../../upgrade/implement.md#ri-02)
+to compute the supported state views. Use the [Quick dossier](RI_QUICK_DOSSIER.md)
+to render and export them with their coverage. [RI-02 plan](../../upgrade/implement.md#ri-02)
 
 ## Inputs And Rights
 
