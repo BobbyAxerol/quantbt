@@ -59722,9 +59722,9 @@ journal/report contract, preserving failed and partial attempts.
 <a id="ri-v12-companion"></a>
 ## Regime Intelligence V1.2 Companion To Q121
 
-**Status:** `PLAN_APPROVED / RI-01_APPROVED_COMPLETE / RI-02_QUICK_APPROVED_COMPLETE / RI-03_QUICK_APPROVED_COMPLETE / RI-04_QUICK_APPROVED_COMPLETE / RI-11_QUICK_APPROVED_COMPLETE / RI-Q_SCOPED_APPROVED_COMPLETE / RI-05_EVIDENCE_APPROVED_COMPLETE / RI-06_EVIDENCE_APPROVED_COMPLETE / RI-07_EVIDENCE_REVIEW_READY`.
-The owner accepted RI-06 evidence qualification and approved initial RI-07
-evidence qualification on 27 November 2026 UTC. RI-08 through RI-10 and RI-12
+**Status:** `PLAN_APPROVED / RI-01_APPROVED_COMPLETE / RI-02_QUICK_APPROVED_COMPLETE / RI-03_QUICK_APPROVED_COMPLETE / RI-04_QUICK_APPROVED_COMPLETE / RI-11_QUICK_APPROVED_COMPLETE / RI-Q_SCOPED_APPROVED_COMPLETE / RI-05_EVIDENCE_APPROVED_COMPLETE / RI-06_EVIDENCE_APPROVED_COMPLETE / RI-07_EVIDENCE_APPROVED_COMPLETE / RI-08_INVENTORY_REVIEW_READY`.
+The owner accepted RI-07 evidence qualification and approved the initial
+read-only RI-08 inventory on 27 November 2026 UTC. RI-09, RI-10 and RI-12
 are `PLANNED`. The companion extends
 the existing [16-phase Q121 plan](#q121-phase-map)
 and uses its execution, accounting, preparation, WFO, results, and audit owners.
@@ -60167,7 +60167,7 @@ trial ledgers and existing geometry results under their recorded contracts.
 <a id="ri-07"></a>
 ### RI-07 — Forward Transfer And Relative Response
 
-**Status / entry:** `EVIDENCE_SCOPE_REVIEW_READY / FULL_TRACK_OPEN`. Requires RI-03/06 and eligible matured origins
+**Status / entry:** `EVIDENCE_SCOPE_APPROVED_COMPLETE / FULL_TRACK_OPEN`. Requires RI-03/06 and eligible matured origins
 with applicable [Q121-03](#q121-03) and [15](#q121-15) support.
 
 **Detailed guide:** [RI-07](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-07--forward-transfer-and-time-edge-research)
@@ -60239,7 +60239,7 @@ Q121 base at integration.
 qualification. Grouped purge/embargo, independent
 confirmation, matched arms and activation/cost evidence stay open, as
 do inference, actual policy and installed/integrated-base checks. The
-owner's acceptance of the scoped evidence is pending.
+owner accepted the scoped evidence from `ebfb3b2` on 27 November 2026 UTC.
 
 **Rollback:** Withdraw the affected research recipe and use the registered
 incumbent or calendar baseline. Preserve attempted arms and confirmation use.
@@ -60247,7 +60247,7 @@ incumbent or calendar baseline. Preserve attempted arms and confirmation use.
 <a id="ri-08"></a>
 ### RI-08 — Mode 4 And Mode 5 Integration
 
-**Status / entry:** `PLANNED`. Requires RI-06/07 and qualified route contracts
+**Status / entry:** `INVENTORY_SCOPE_REVIEW_READY / FULL_TRACK_OPEN`. Requires RI-06/07 and qualified route contracts
 from [Q121-15](#q121-15), [16.7](#q121-16-7) and [16.8](#q121-16-8).
 
 **Detailed guide:** [RI-08](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-08--existing-mode4mode5-coupling-no-new-optimizer),
@@ -60261,6 +60261,49 @@ observer to its reset, continuous or actual activation scope.
 **Tests / exit:** WFO-01–08, INT-07/08, applicable FWD and linked V11/V12
 records. Verify existing trajectories with RI disabled, observer and data-role
 guards, score/audit parity, and actual order/account feedback at activation.
+
+**RI-08 inventory admission:** The owner approved attempt `001` as a
+read-only source inventory. RI starts at `ebfb3b2` on Q121 `353fa51`.
+The parallel Q121 checkout `ed410fe` owns live risk and bracket protection.
+Detached `f2636b3` owns the WFO work-capture symbols and their lineage.
+The common surfaces are execution route identity, retained result metadata,
+and the unified plan. The inventory reads original owners and keeps RI
+documentation in separate plan hunks. Apply the accepted Q121 base first
+and repeat affected gates when integrating.
+
+**Admitted evidence / exit:** Read the public capability matrix, Mode 4
+route and observer gates, W3 reset readback, Mode 5 calibration and qualified
+handoff, completed-decision formats, and QMS/diagnostic cutoff authority.
+Use source probes, retained synthetic data and explicit owner regression
+cases. Verify an admitted and rejected path per applicable contract and
+report every unavailable path. New optimizations, fitting, strategy/account
+execution, trigger or context wiring, scheduling, builds and installations
+require separate admission.
+
+**Resources:** One worker, 128 MiB peak, 16 MiB retained, 112 MiB scratch,
+5 GiB reserve, 1 GiB command RSS and 120 seconds per command. The exact
+ignored `RI-08/attempt-001/scratch` directory is the cleanup inventory for
+reproducible test fixtures and caches. Preserve source, original evidence,
+logs, exact package artifacts and offline tooling, and verify their hashes
+and actual free bytes and inodes at exit.
+
+**Evidence closeout:** The public matrix and QMS registry contain 13 and
+16 distinct rows respectively. The source probe checked 16 admitted
+configurations and 12 refused routes or configurations, read back the
+retained RI-07 decision and revision, and verified W3, Mode 5 reset and
+continuous metadata, and QMS cutoff and history rights. Mode 5 used
+literal synthetic sidecars. **210 existing read-only tests passed**.
+The implementation proposal reuses the existing WFO, QMS, Mode 5 and
+archive owners and requires observed evidence at any RI R/Q boundary.
+[Phase report](../docs/upgrades/ri/ri-08-inventory-report.md) ·
+[Verification and cleanup receipt](../docs/upgrades/ri/ri-08-inventory-report.json)
+
+**Debt / gaps:** The full track still needs admission for an RI context or
+trigger, per-route observer and runtime qualification, future-data and
+disabled trajectory parity, retained score/audit parity, migration and
+actual fill/account evidence. Mode 5 executable regime attribution,
+matched empirical controls, and installed and integrated-base verification
+remain open. The owner is asked to accept the inventory only.
 
 **Rollback:** Disable the optional context/trigger adapter and use the existing
 mode's admitted schedule and selectors. Retain all recorded decisions.
@@ -60438,9 +60481,11 @@ installed artifacts, backtests and performance gates are `NOT_RUN`.
 <a id="ri-next-approval"></a>
 ### Next Owner Approval
 
-**Requested:** Accept [RI-07 evidence qualification](#ri-07) with the
-recorded source and coverage limits. Separately approve an initial
-[RI-08](#ri-08) read-only inventory of Mode 4 and Mode 5 route capabilities,
-completed-decision metadata, history permissions and the source bindings
-needed for an opt-in integration. RI-08 remains planned. New optimization,
-fitting, execution, scheduling or activation require separate admission.
+**Requested:** Accept the scoped [RI-08 inventory](#ri-08). Separately
+approve an initial [RI-09](#ri-09) read-only inventory of the canonical APF
+account return and capital/flow owners, common-cohort inputs, and existing
+Q121 risk snapshot fields, profile, sampling and as-known/restated authority.
+Identify eligible retained source evidence, field/status and coverage gaps,
+and the archive/frame and lineage gates for follow-up. New covariance or risk
+computation, account replay, allocation, policy changes and installation
+require separate admission. RI-09 remains planned pending approval.
