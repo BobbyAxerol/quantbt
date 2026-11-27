@@ -124,17 +124,8 @@ def _actual_owner_selector(clock):
             else:
                 require(op['target'] in effective,'funding correction precedes its actual original root')
                 effective[op['target']]=operations[op['replacement_row']]
-        selected=sorted((op for op in effective.values() if op['account']==account
-            and op['instrument']==instrument and op['economic_at']<boundary['economic_at']),
-            key=lambda op:(op['economic_at'],sequence[op['operation_id']]))
-        lots,owner=0,None
-        for op in selected:
-            after=lots+op['lots']
-            require(-(1<<63)<=after<1<<63,'actual funding lot projection overflow')
-            if after==0: owner=None
-            elif lots==0 or (lots>0)!=(after>0): owner=f"financial:{account}:{instrument}:{op['operation_id']}"
-            lots=after
-        return lots,owner
+        from .financial_funded_revision import _lot_owner
+        return _lot_owner(effective,sequence,boundary,account,instrument)
     return select
 
 

@@ -1,6 +1,18 @@
 # General outcome and execution completion
 
-**Native action funding costs / current:** [report](NATIVE_ACTION_FUNDING_COSTS_REPORT.md)
+**Funded order history / current:** [report](FUNDED_ORDER_HISTORY_REPORT.md)
+and [result](funded_order_history_result.json) qualify719core/ae57b584
+with unchanged native11/ce66983b. Complete imported linear histories
+retain observed funding, terminal order authority and committed fill corrections.
+Native batch generation is distinct from operation count.2318pure/source/per
+target;13actual attempts/12complete accounts/19known fills including one retained
+refused fixture prefix. Native trade/action nets35/35 and6/5 with separate void
+fee1. Six new joined/52old report views per cold reader;1113raw paths, all old
+unknown/missing-raw/FAILs preserved. Require funded-order-history-21/exit-custody.json.
+General outcome/restore/native execution remain required; whole completion false.
+NoCI/release/default promotion. Earlier heads are historical in their named scope.
+
+**Historical checkpoint — Native action funding costs:** [report](NATIVE_ACTION_FUNDING_COSTS_REPORT.md)
 and [result](native_action_funding_costs_result.json) qualify715core/8c636c83
 with unchanged native11/ce66983b. Paid funding/adjustments use native
 current roots and actual posting/fee checks; imported action histories retain

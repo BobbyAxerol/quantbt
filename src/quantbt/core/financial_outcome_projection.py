@@ -319,7 +319,8 @@ def _cash(pages, operations, fills, opening, terminal, projection):
         )
 
 
-def _recorded_context(pages, *, reporting_currency, allow_carry_in=False, allow_bookkeeping=False):
+def _recorded_context(pages, *, reporting_currency, allow_carry_in=False, allow_bookkeeping=False,
+                      _extra_sections=frozenset()):
     """Validate common scope/units without choosing a journal attribution lens."""
     if type(pages) is not FinancialAuditPagesV1:
         raise OutcomeInvalid("exact FinancialAuditPagesV1 required")
@@ -336,6 +337,9 @@ def _recorded_context(pages, *, reporting_currency, allow_carry_in=False, allow_
     allowed = _PROFILE_SECTIONS | ({"account.resources", "account.opening_reservations",
         "account.terminal_reservations", "account.opening_reservation_resources",
         "account.terminal_reservation_resources"} if allow_bookkeeping else set())
+    if type(_extra_sections) is not frozenset or any(type(s) is not str for s in _extra_sections):
+        raise OutcomeInvalid('exact immutable domain section roster required')
+    allowed |= _extra_sections
     if any(
         count
         for name, count in metadata["sections"].items()

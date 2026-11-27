@@ -40,12 +40,8 @@ def _financial_episode_metrics(result):
         return group
     try:
         source = build_financial_outcome_source(result)
-        history = metadata.get("financial_outcome_history_v1")
-        if history is not None:
-            from ..core.financial_outcome_history import FinancialOutcomeHistoryV1
-            if type(history) is not FinancialOutcomeHistoryV1:
-                raise OutcomeInvalid("typed complete financial outcome history required")
-            source = history.append(source)
+        from ..core.financial_outcome_history import bound_history_source
+        source = bound_history_source(result,source)
         # Same native owner/history, new immutable view; no account replay.
         view = replace(
             result,

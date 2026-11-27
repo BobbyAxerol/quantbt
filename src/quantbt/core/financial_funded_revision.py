@@ -102,6 +102,11 @@ def _entitled_owner(operations, boundary, account, instrument):
         elif op['kind']=='Correction':
             require(op['target'] in effective, 'funding correction lacks its known original fill')
             effective[op['target']]=operations[op['replacement_row']]
+    return _lot_owner(effective,sequence,boundary,account,instrument)
+
+
+def _lot_owner(effective,sequence,boundary,account,instrument):
+    """Shared integer lot/episode ownership, without financial valuation."""
     selected=sorted((op for op in effective.values() if op['account']==account
         and op['instrument']==instrument and op['economic_at']<boundary['economic_at']),
         key=lambda op:(op['economic_at'],sequence[op['operation_id']]))
@@ -116,14 +121,16 @@ def _entitled_owner(operations, boundary, account, instrument):
     return lots,owner
 
 
-def _funding(source, projection, *, owner_selector=_entitled_owner, orphan_payments=None):
+def _funding(source, projection, *, owner_selector=_entitled_owner, orphan_payments=None,
+             _allow_imported=False):
+    require(type(_allow_imported) is bool,'exact internal imported funding flag required')
     pages=source.pages
     chronology=source.funded.chronology
     trace={r['event_id']:r for r in chronology.rows()}
     accounts=pages.rows('account.plan_accounts')
     require(len(accounts)==1, 'funded revision requires one physical account')
     account,currency=accounts[0]['account'],source.currency_id
-    if any(r['lots'] for r in pages.rows('account.opening_positions')):
+    if not _allow_imported and any(r['lots'] for r in pages.rows('account.opening_positions')):
         raise OutcomeUnavailable('imported funded revision requires complete prior opening-operation history')
     operations=pages.rows('account.operations')
     roots={r['operation_id']:r for r in operations if r['parent_row'] is None}

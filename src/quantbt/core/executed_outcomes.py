@@ -50,6 +50,9 @@ def produce_completed_outcomes(result):
             from .financial_outcomes import produce_financial_outcomes
             return produce_financial_outcomes(result, source)
         from .financial_outcome_history import FinancialOutcomeHistoryV1
+        from .financial_outcome_history_v2 import FinancialOutcomeHistoryV2,produce_history_outcomes
+        if type(source) is FinancialOutcomeHistoryV2:
+            return produce_history_outcomes(result,source)
         if type(source) is FinancialOutcomeHistoryV1:
             from .financial_outcome_history import produce_financial_history_outcomes
             return produce_financial_history_outcomes(result, source)

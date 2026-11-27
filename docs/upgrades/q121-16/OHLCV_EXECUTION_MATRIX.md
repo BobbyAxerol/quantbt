@@ -1,6 +1,18 @@
 # Current OHLCV execution and reporting matrix
 
-**Native action funding costs / current:** [report](NATIVE_ACTION_FUNDING_COSTS_REPORT.md)
+**Funded order history / current:** [report](FUNDED_ORDER_HISTORY_REPORT.md)
+and [result](funded_order_history_result.json) qualify719core/ae57b584
+with unchanged native11/ce66983b. Complete imported linear histories
+retain observed funding, terminal order authority and committed fill corrections.
+Native batch generation is distinct from operation count.2318pure/source/per
+target;13actual attempts/12complete accounts/19known fills including one retained
+refused fixture prefix. Native trade/action nets35/35 and6/5 with separate void
+fee1. Six new joined/52old report views per cold reader;1113raw paths, all old
+unknown/missing-raw/FAILs preserved. Require funded-order-history-21/exit-custody.json.
+General outcome/restore/native execution remain required; whole completion false.
+NoCI/release/default promotion. Earlier heads are historical in their named scope.
+
+**Historical checkpoint — Native action funding costs:** [report](NATIVE_ACTION_FUNDING_COSTS_REPORT.md)
 and [result](native_action_funding_costs_result.json) qualify715core/8c636c83
 with unchanged native11/ce66983b. Paid funding/adjustments use native
 current roots and actual posting/fee checks; imported action histories retain
@@ -383,7 +395,7 @@ report; prior installed counts below are not new executions on the latest pair.
 | Recorded callback/cancel/retry | [Lifecycle](RECORDED_LIFECYCLE_PUBLIC_REPORT.md), [algorithm](RECORDED_ALGORITHM_PUBLIC_REPORT.md) | Original complete output/error witnesses joined; pending policy/debt is preserved even when money is flat |
 | Selected WFO policy/holdout | INTRABAR_POLICY_HANDOFF_REPORT: 27 saved requests, two holdout accounts, identical audit/minimal money | Named reset-flat handoff done; continuous carried deployment is not supplied by this fixture |
 | Official episode/action display/export | [FillReplay](EXECUTED_OUTCOMES_REPORTING_REPORT.md), [callback](EVENT_OUTCOMES_CALLBACK_REPORT.md), [scope](WFO_OUTCOME_SCOPE_REPORT.md), [older installed pair](INSTALLED_EXECUTION_REPORT.md) | Unchanged producers/reducers and original complete saved witnesses joined; new Rust factory net counts/PnL/win rates verified on both current targets |
-| Current artifacts/migration | [Native action costs](NATIVE_ACTION_FUNDING_COSTS_REPORT.md), [result](native_action_funding_costs_result.json), current installed/cold receipts |715core/reused native11;2298pure per target,52original report views including three unchanged missing-history guards;0new financial execution. Earlier artifact pairs retain historical scopes. |
+| Current artifacts/migration | [Funded order history](FUNDED_ORDER_HISTORY_REPORT.md), [result](funded_order_history_result.json), exact installed/cold/host receipts |719core/reused native11;2318pure per target, six new joined/52old report views,13actual attempts/19known fills;1113original paths. Earlier pairs retain historical scopes. |
 | Matched performance and broader continuity | Original 16.7 R04/R05 and per-record dispositions | Not closed by these tiny conformance controls. R05 stays numerical INCONCLUSIVE; no universal runtime, continuous carried deployment or arbitrary causal strategy claim |
 
 The 26 retained gate groups have two private join receipts:
@@ -414,7 +426,7 @@ and included in the current530-distinct-node qualification.
 
 | Boundary | Existing supported authority and required behavior |
 |---|---|
-| Carry-in | Complete native lifetime supports closures opened before a requested report interval. Plain imported static segments and explicit imported physical-action history have named contracts. General imported funded/order/corrected/product lifetime remains unavailable without complete joined authority. |
+| Carry-in | Complete imported native linear funded/order/revision history V2 joins native cash/units/lots/basis/realization/frontiers and retains actual terminal order authority. Pending orders/future events/unpaid funding, opaque products, cross-owner corrections and incomplete lifetime remain unavailable. Explicit imported basis is not durable restore. |
 | Correction | Committed revised facts prove fill/order lineage; actual clock V2 qualifies corrected paid funding for the named flat-origin linear contract. Supplied/model V2/V3 claims have separate qualified action/account contracts. Broad product/FX trade composition is not certified by aggregate cash. |
 | Async completion | FinancialActionPlanV2 supplies predeclared disjoint physical-account action partitions and checks native pending obligations/actual conversion. V1 remains the single-account contract. Arbitrary shared-owner strategy/package attribution and earlier async snapshots remain work. |
 | Scope | `closed_outcomes(start_ns=...,end_ns=...)` selects native lifetime closures and complete costs at the original knowledge horizon. It is not earlier as-of evaluation or an earlier async obligation snapshot. Missing lifetime or unmatched scope-end open valuation stays unavailable. |

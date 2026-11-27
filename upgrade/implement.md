@@ -57354,7 +57354,20 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
-**Native action funding costs current /2026-11-27UTC.**
+**Funded order history current /2026-11-27UTC.**
+[Report](../docs/upgrades/q121-16/FUNDED_ORDER_HISTORY_REPORT.md) /
+[result](../docs/upgrades/q121-16/funded_order_history_result.json):719core/reused
+native11;2318pure/source/per installed target. Complete imported linear histories
+retain observed funding, terminal order boundary and committed corrections.
+Trade/action nets35/35 and6/5 with separate void fee1.13actual calls/12complete
+accounts/19known fills includes one retained refused fixture prefix; no completed
+account replay. Six new joined/52old report views per cold reader;1113original
+paths, inherited missing raw/unknowns/FAILs preserved. Native batch generation
+is distinct from operation count. Two full SHA reads, host cleanup/local commit
+gate exit. General outcome/restore/native margin/partial/async/FX/hedge remain
+required; whole completion false. NoCI/release/default promotion/arb/orderbook/FFI.
+
+**Historical native action funding costs checkpoint /2026-11-27UTC.**
 [Report](../docs/upgrades/q121-16/NATIVE_ACTION_FUNDING_COSTS_REPORT.md) /
 [result](../docs/upgrades/q121-16/native_action_funding_costs_result.json):715core/
 reused native11;2298pure source/per target,52old report views/49saved accounts/

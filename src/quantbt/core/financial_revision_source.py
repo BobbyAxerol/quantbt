@@ -177,69 +177,10 @@ def project_revision(source, *, funding=False):
     require(all(original.metadata()[key]==revised.metadata()[key] for key in
         ('requested_as_of','declared_opening_at','profile_revision')),'revised observation horizon/profile mismatch')
     lineage=_lineage(source, funding=funding)
-    metadata,account,currency,units,instruments,opening_positions,terminal_positions,opening,terminal = _recorded_context(
-        revised,reporting_currency=source.currency_id,allow_bookkeeping=True)
-    require(not any(row['count'] for side in ('opening','terminal') for row in
-        revised.rows('account.'+side+'_reservation_resources')),'revised episode resources must be discharged')
-    operations=revised.rows('account.operations')
-    fees=_fees(revised)
-    postings={p['operation_id']:p for p in revised.rows('account.position_postings')}
-    require(len(postings)==len(revised.rows('account.position_postings')),'duplicate revised position posting')
-    cash={}
-    cash_balances={'Available':opening,'Reserved':0}
-    order={row['operation_id']:i for i,row in enumerate(operations)}
-    before_index=-1
-    for p in revised.rows('account.cash_postings'):
-        require(p['operation_id'] in order,'unknown revised cash operation')
-        op=operations[order[p['operation_id']]]
-        require(p['bucket'] in cash_balances and p['before_count']==cash_balances[p['bucket']] and p['currency']==currency
-            and p['account']==account and order[p['operation_id']]>=before_index,
-            'revised cash owner/order/bucket continuity mismatch')
-        for key in ('source_event_id','economic_at','available_at','definition_revision'):
-            require(p[key]==op[key],'revised cash operation identity/clock mismatch')
-        cash[op['operation_id']]=cash.get(op['operation_id'],0)+p['after_count']-p['before_count']
-        cash_balances[p['bucket']]=p['after_count']
-        before_index=order[p['operation_id']]
-    actual=[]
-    orphan=0
-    funding_count=0
-    original_roots={row['operation_id']:row for row in original.rows('account.operations') if row['parent_row'] is None}
-    void_keys=set()
-    for i,op in enumerate(operations):
-        costs=fees.get(i,())
-        require(all(f[0]==currency for f in costs),'revised fee currency mismatch')
-        cost=sum(f[1] for f in costs)
-        if funding and op['kind']=='SettledCashflow':
-            require(op['channel']=='Funding' and op['account']==account and op['currency']==currency
-                and op['operation_id'] not in postings and not costs
-                and cash.get(op['operation_id'],0)==op['count'],
-                'revised funding root must retain exact native cash without fill or fees')
-            funding_count+=op['count']
-            continue
-        if op['kind'] in ('Reserve','Release'):
-            require(op['operation_id'] not in postings and not costs and cash.get(op['operation_id'],0)==0,
-                    'revised reservation/release must conserve cash and carry no position/fee')
-            continue
-        if op['kind']=='Fee':
-            require(op['operation_id'] not in postings and cash.get(op['operation_id'],0)==-cost,
-                    'void retained-fee cash mismatch')
-            orphan+=cost
-            root=original_roots[op['operation_id']]
-            require(root['kind']=='PositionFill','retained void fee must own an original position fill')
-            void_keys.add((root['account'],root['instrument']))
-            continue
-        p=postings.pop(op['operation_id'],None)
-        require(p is not None and p['after_lots']-p['before_lots']==op['lots'],'revised actual position delta missing')
-        for key in ('operation_id','source_event_id','economic_at','available_at','account','instrument'):
-            require(p[key]==op[key],'revised position identity mismatch')
-        require(cash.get(op['operation_id'],0)==p['after_realized_native_count']-p['before_realized_native_count']-cost,
-                'revised per-fill realized/fee cash conservation mismatch')
-        actual.append(FinancialPositionFillV1(operation_id=op['operation_id'],source_event_id=op['source_event_id'],
-            account=account,instrument=op['instrument'],currency=currency,economic_at=op['economic_at'],
-            available_at=op['available_at'],before_lots=p['before_lots'],after_lots=p['after_lots'],
-            before_realized_count=p['before_realized_native_count'],after_realized_count=p['after_realized_native_count'],fees=costs))
-    require(not postings and cash_balances=={'Available':terminal,'Reserved':0},
-            'complete revised position/cash population required')
+    from .financial_linear_facts import committed_linear_facts
+    facts=committed_linear_facts(original,revised,reporting_currency=source.currency_id,funding=funding)
+    metadata,account,currency,units,instruments,opening_positions,terminal_positions,opening,terminal=facts.context
+    actual,funding_count,orphan,void_keys=facts.fills,facts.funding_count,facts.void_fee_count,facts.void_keys
     projection=project_financial_position_episodes(tuple(actual),currency=currency,
         opening_ns=metadata['declared_opening_at'],closing_ns=metadata['requested_as_of'],opening_positions=opening_positions)
     projected_keys={row[:2] for row in projection.terminal_positions}

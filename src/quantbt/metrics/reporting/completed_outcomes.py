@@ -18,7 +18,8 @@ _SOURCES = (("quantbt.core.outcome_source", "ExecutedOutcomeSourceV1"),
             ("quantbt.core.financial_outcome_source", "FinancialOutcomeSourceV1"),
             ("quantbt.core.financial_funded_outcome_source", "FinancialFundedOutcomeSourceV1"),
             ("quantbt.core.bar_outcome_source", "BarOutcomeSourceV1"),
-            ("quantbt.core.financial_outcome_history", "FinancialOutcomeHistoryV1"))
+            ("quantbt.core.financial_outcome_history", "FinancialOutcomeHistoryV1"),
+            ("quantbt.core.financial_outcome_history_v2", "FinancialOutcomeHistoryV2"))
 _SOURCE_KEY = "executed_outcome_source_v1"
 _VERSION = "quantbt.closed-outcomes-report.v1"
 

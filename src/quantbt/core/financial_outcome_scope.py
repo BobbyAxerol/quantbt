@@ -13,6 +13,7 @@ from .outcome_source import OutcomeInvalid,OutcomeUnavailable
 def financial_outcomes_in_scope(result,*,start_ns,end_ns):
     from .financial_outcome_source import build_financial_outcome_source
     from .financial_outcome_history import FinancialOutcomeHistoryV1
+    from .financial_outcome_history_v2 import FinancialOutcomeHistoryV2
     from .financial_revision_source import FinancialRevisionSourceV1
     from .financial_funded_revision import FinancialFundedRevisionSourceV1
     from .financial_funded_revision_clock import FinancialFundedRevisionSourceV2
@@ -25,13 +26,11 @@ def financial_outcomes_in_scope(result,*,start_ns,end_ns):
         if type(start_ns) is not int or type(end_ns) is not int or start_ns>end_ns:
             raise OutcomeInvalid('exact ordered integer report interval required')
         source=build_financial_outcome_source(result)
-        history=result.metadata.get('financial_outcome_history_v1')
-        if history is not None:
-            if type(history) is not FinancialOutcomeHistoryV1: raise OutcomeInvalid('typed native lifetime history required')
-            source=history.append(source)
+        from .financial_outcome_history import bound_history_source
+        source=bound_history_source(result,source)
         view=replace(result,metadata=MappingProxyType({**result.metadata,'executed_outcome_source_v1':source}))
         produced=produce_completed_outcomes(view)
-        segments=source.segments if type(source) is FinancialOutcomeHistoryV1 else (source,)
+        segments=source.segments if type(source) in (FinancialOutcomeHistoryV1,FinancialOutcomeHistoryV2) else (source,)
         pages=[segment.revision.revised if type(segment) in (FinancialFundedRevisionSourceV1,FinancialFundedRevisionSourceV2) else
             segment.revised if type(segment) is FinancialRevisionSourceV1 else segment.pages for segment in segments]
         first,last=pages[0].metadata(),pages[-1].metadata()

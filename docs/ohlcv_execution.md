@@ -1,6 +1,12 @@
 # Choosing an OHLCV execution model
 
-**Native action funding costs / current:** [report](upgrades/q121-16/NATIVE_ACTION_FUNDING_COSTS_REPORT.md)
+**Funded order history / current:** [report](upgrades/q121-16/FUNDED_ORDER_HISTORY_REPORT.md)
+qualifies complete imported native linear lifetimes with observed funding,
+terminal orders and committed corrections through `with_outcome_history` V2.
+No price PnL or financial replay; pending obligations and incomplete history
+remain unavailable. Whole program/native general execution remain work.
+
+**Historical checkpoint — Native action funding costs:** [report](upgrades/q121-16/NATIVE_ACTION_FUNDING_COSTS_REPORT.md)
 adds actual native action funding allocation without changing net PnL, support,
 winrate or execution. Missing imported history and unproven foreign-cost scalar
 conversion stay unavailable. No financial replay/CI/release/default promotion.

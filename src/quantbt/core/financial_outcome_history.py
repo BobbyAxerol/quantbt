@@ -51,6 +51,51 @@ class FinancialOutcomeHistoryV1:
 
 
 def with_financial_outcome_history(result, previous):
+    from .financial_outcome_history_v2 import FinancialOutcomeHistoryV2,project_history
+    from .financial_history_segment import capture_segment,FinancialHistorySegmentV2
+    if not previous:
+        raise ValueError('actual prior financial result required for carry-in history')
+    all_results=(*previous,result)
+    if all(r.metadata.get('financial_outcome_history_v2') is None
+        and type(build_financial_outcome_source(r)) is FinancialOutcomeSourceV1
+        and build_financial_outcome_source(r).profile=='static_linear_position_episode_v1' for r in all_results):
+        return _with_v1(result,previous)
+    segments=[]
+    for prior in previous:
+        old=prior.metadata.get('financial_outcome_history_v1');new=prior.metadata.get('financial_outcome_history_v2')
+        if old is not None and new is not None:raise OutcomeInvalid('conflicting native outcome histories')
+        prefix=new if new is not None else old
+        if prefix is not None:
+            if segments:raise OutcomeInvalid('one complete ordered native outcome history prefix required')
+            if type(prefix) is FinancialOutcomeHistoryV2:
+                prefix.validate();segments.extend(prefix.segments)
+            elif type(prefix) is FinancialOutcomeHistoryV1:
+                segments.extend(FinancialHistorySegmentV2(source=s) for s in prefix.segments)
+            else:raise OutcomeInvalid('exact typed native outcome history prefix required')
+        segments.append(capture_segment(prior))
+    prefix=FinancialOutcomeHistoryV2(segments=tuple(segments))
+    project_history(prefix.append(capture_segment(result)))
+    metadata={k:v for k,v in result.metadata.items() if k!='financial_outcome_history_v1'}
+    return replace(result,metadata=MappingProxyType({**metadata,'financial_outcome_history_v2':prefix}))
+
+
+def bound_history_source(result,source=None):
+    """Use the same history selection for summaries and explicit scope views."""
+    from .financial_outcome_history_v2 import FinancialOutcomeHistoryV2
+    from .financial_history_segment import capture_segment
+    old=result.metadata.get('financial_outcome_history_v1');new=result.metadata.get('financial_outcome_history_v2')
+    if old is not None and new is not None:raise OutcomeInvalid('conflicting native outcome histories')
+    if new is not None:
+        if type(new) is not FinancialOutcomeHistoryV2:raise OutcomeInvalid('exact typed native outcome history v2 required')
+        return new.append(capture_segment(result))
+    source=build_financial_outcome_source(result) if source is None else source
+    if old is not None:
+        if type(old) is not FinancialOutcomeHistoryV1:raise OutcomeInvalid('typed complete financial outcome history required')
+        source=old.append(source)
+    return source
+
+
+def _with_v1(result, previous):
     """Bind actual prior results to a completed imported-state result view."""
     if not previous:
         raise ValueError("actual prior financial result required for carry-in history")
