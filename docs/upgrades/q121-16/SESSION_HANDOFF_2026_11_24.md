@@ -1,6 +1,19 @@
 # Session Handoff: Q121 Local Acceptance
 
-**Latest continuation /29:** [driver report](FINANCIAL_STREAM_DRIVER_REPORT.md),
+**Latest engine continuation /30:** read [report](OHLC_INPUT_CONTINUATION_REPORT.md),
+[admission](OHLC_INPUT_CONTINUATION_ADMISSION.md),
+[result](ohlc_input_continuation_result.json) and the private
+`ohlc-input-continuation-30/exit-custody.json` plus its terminal/delta first.
+Bounded prepared OHLC/calendar/capacity append and QBTBS001 root-only restore
+use the existing FullSession. Repeated restore exposed and fixed the shorter
+audit-window bug.12completed controls/38steps/22fills,119decoded checkpoints
+and one strictly rejected failed original are cold checked; five command FAILs
+stay retained. The public/native15pair is still29; bar-driver/installed joins
+and the full requirement register remain OPEN. Do not replay successful finance
+to repair capture/readers. Old missing Rust boundary stays missing, Nautilus
+opt-in owned stop and declared OHLC/OLHC remain. NoCI/release/default promotion.
+
+**Current public continuation /29:** [driver report](FINANCIAL_STREAM_DRIVER_REPORT.md),
 [result](financial_stream_driver_result.json) and
 [full requirements](GENERAL_COMPLETION_REQUIREMENTS.md). The existing feedback
 owner now exposes native inputV2with actual before-admission/result chains,

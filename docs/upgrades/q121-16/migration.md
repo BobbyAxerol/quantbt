@@ -702,3 +702,11 @@ unavailable for an open package until native completion. This replaces the
 initial V4 display of open quote-cash spend as realized PnL; original V4 reports
 are retained. Missing/non-exact order schema is unavailable. The reporting
 policy is part of source/cache identity. Financial execution remains unchanged.
+# Engine bar-input continuation /30
+
+[QBTBS001](OHLC_INPUT_CONTINUATION_REPORT.md) is an engine-source opt-in contract
+for exact prepared OHLC/calendar/capacity extensions and root-only restoration.
+It does not replace QBTSC003 or QBTFC001/002. Installed native15/current Python
+endpoints do not expose it; the qualified public pair remains29. Do not use input
+finalization as an outcome/action completion signal. General outcome/restore and
+native margin/partial/async/FX/hedge remain OPEN. No default/release promotion.

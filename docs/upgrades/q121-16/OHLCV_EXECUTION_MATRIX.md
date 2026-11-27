@@ -1,6 +1,16 @@
 # Current OHLCV execution and reporting matrix
 
-**Native package action authority / current:** [report](PACKAGE_ACTION_AUTHORITY_REPORT.md)
+**Current public pair:** [29 driver/artifacts](FINANCIAL_STREAM_DRIVER_REPORT.md).
+[30 engine bar continuation](OHLC_INPUT_CONTINUATION_REPORT.md) adds the row below;
+its new Rust API is not in installed native15 or any current Python endpoint.
+
+| Surface/profile | Backend and input contract | Retention/authority/default/artifact |
+|---|---|---|
+| Owned prepared OHLC stream V1, engine API only | Existing FullSession; exact prefix/calendar/path/capacity append; declared OHLC/OLHC and configured ingress | Immutable input owner, committed state and configured order/fill audit; explicit input finalization grants no episode/action completion; QBTBS001 root-only restore; no Python default/artifact promotion;12named controls/22fills, see30report |
+
+General outcome/restore and native margin/partial/async/FX/hedge stay OPEN.
+
+**Historical package action checkpoint /27:** [report](PACKAGE_ACTION_AUTHORITY_REPORT.md)
 and [result](package_action_authority_result.json) qualify739core/cf876e46 with
 exact unchanged native14/daa0e0ca after27exit-custody. Opt-in action planV3
 binds actual client sequential trade packages to disjoint physical accounts

@@ -46,6 +46,18 @@ pub(super) struct MutableBarCheckpoint {
 }
 
 impl MutableBarCheckpoint {
+    pub(super) fn stream_chronology(&self) -> Option<&super::chronology::ChronologyStateV1> {
+        self.chronology.as_ref()
+    }
+
+    pub(super) fn stream_clock_configuration(&self) -> Option<super::causal_clock::ClockConfigV1> {
+        self.causal_clock.as_ref().map(|clock| clock.config())
+    }
+
+    pub(super) fn stream_account_values(&self) -> (f64, &[f64], bool, i64, i64) {
+        (self.equity, &self.positions, self.liquidated, self.liquidation_bar, self.liquidation_reason)
+    }
+
     pub(super) fn capture(session: &FullSession) -> Self {
         Self {
             causal_clock: session.causal_clock.clone(),

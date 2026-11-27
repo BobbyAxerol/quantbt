@@ -1,5 +1,16 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**Engine OHLC continuation /30:** [report](OHLC_INPUT_CONTINUATION_REPORT.md) and
+[result](ohlc_input_continuation_result.json) add prepared bar/calendar/capacity
+append and root-only QBTBS001 restore on the existing FullSession. The second
+process control found and fixed a restored audit window that stayed shorter than
+the admitted market.12completed controls/38steps/22original fills pass literal
+cold checks;119checkpoint views decode and one failed original is strictly
+rejected. Five command FAILs remain retained. Public/native15pair stays29;
+this bar API has no installed endpoint qualification yet. General requirements
+remain OPEN, including outcome/restore and native margin/partial/async/FX/hedge.
+Require30exit-custody and its terminal before adopting local acceptance.
+
 **Financial stream driver / current local pair:** [report](FINANCIAL_STREAM_DRIVER_REPORT.md)
 and [result](financial_stream_driver_result.json) qualify743core/9f519187 with
 native15/8486cbd7 after29terminal custody. Root-before-original and suffix-before-

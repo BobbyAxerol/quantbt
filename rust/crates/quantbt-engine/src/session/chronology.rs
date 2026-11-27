@@ -4,6 +4,7 @@ use super::*;
 use crate::chronology::{first_passage_fraction, mark_boundary, risk_crossing_fraction};
 mod forced_closeout;
 mod capacity_closeout;
+mod input_extension;
 pub use capacity_closeout::{CAPACITY_CLOSEOUT_SCHEMA_V2, REJECT_LATCHED_LIQUIDATION_V2,
     CapacityCloseoutOrderV2, CapacityCloseoutWitnessV2, CapacityCloseoutProgressV2};
 pub use forced_closeout::{FORCED_CLOSEOUT_SCHEMA_V1, SYSTEM_ORDER_ID_BASE_V1,

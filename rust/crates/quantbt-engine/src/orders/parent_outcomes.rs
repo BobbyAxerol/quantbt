@@ -50,6 +50,10 @@ pub struct ParentOutcomeStoreV1 {
 }
 
 impl ParentOutcomeStoreV1 {
+    pub(crate) fn checkpoint_configuration(&self) -> (usize, bool) {
+        (self.max_records, self.fill_basis.is_some())
+    }
+
     /// The caller may tighten, but never relax, the session's total-order bound.
     #[must_use]
     pub fn new(max_records: usize) -> Self {
@@ -427,6 +431,10 @@ impl ParentOutcomeStoreV1 {
 }
 
 impl ParentOutcomeSnapshotV1 {
+    pub(crate) fn checkpoint_configuration(&self) -> (usize, bool) {
+        (self.max_records, self.fill_basis.is_some())
+    }
+
     fn copy_from(
         max_records: usize,
         primary_ids: &[i64],

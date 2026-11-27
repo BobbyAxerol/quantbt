@@ -13,6 +13,7 @@ mod transaction;
 use transaction::BarTransaction;
 pub mod causal_clock;
 mod checkpoint;
+pub mod input_stream;
 mod chronological_tape;
 pub mod chronology;
 pub mod owned_execution;
@@ -43,7 +44,7 @@ mod parent_outcome_tests;
 mod q121_order_semantics_tests;
 pub mod runtime;
 mod scheduler;
-pub use checkpoint::{CallerStateV1, SessionCheckpointV1, DURABLE_SESSION_SCHEMA_V1, DURABLE_SESSION_SCHEMA_V2, DURABLE_SESSION_SCHEMA_V3,
+pub use checkpoint::{CallerStateV1, SessionCheckpointV1, BarStreamCheckpointV1, BarStreamInspectionV1, inspect_bar_input_stream_checkpoint_v1, DURABLE_BAR_STREAM_SCHEMA_V1, DURABLE_SESSION_SCHEMA_V1, DURABLE_SESSION_SCHEMA_V2, DURABLE_SESSION_SCHEMA_V3,
     encode_checkpoint_caller_v1, decode_checkpoint_caller_v1};
 pub use chronology::{
     ChronologicalOHLCV1, ChronologicalPreparationV1, ModeledPathV1,
@@ -669,7 +670,7 @@ impl DetailSink<'_> {
 }
 
 #[allow(dead_code)]
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize, serde::Deserialize)]
 pub struct FullMarketData {
     pub timestamps_ns: Box<[i64]>,
     pub opens: Box<[f64]>,
@@ -1095,6 +1096,7 @@ pub struct FullSession {
     interactive_work: Option<interactive_work::InteractiveExecutionWorkV1>,
     execution_work_step_active: bool,
     runtime: runtime::SessionRuntimeV1,
+    bar_input_owner: Option<u64>,
     causal_clock: Option<causal_clock::CausalClock>,
     chronology: Option<chronology::ChronologyStateV1>,
     owned_execution: Option<owned_execution::NativeOwnedExecutionV1>,
@@ -1213,6 +1215,7 @@ impl FullSession {
             interactive_work: None,
             execution_work_step_active: false,
             runtime: runtime::SessionRuntimeV1::default(),
+            bar_input_owner: None,
             causal_clock: None,
             chronology: None,
             owned_execution: None,
@@ -1238,6 +1241,7 @@ impl FullSession {
     }
 
     pub fn reset(&mut self) {
+        self.bar_input_owner = None;
         self.reset_executed_outcomes();
         if let Some(archive) = &mut self.order_ambiguity {
             archive.clear();

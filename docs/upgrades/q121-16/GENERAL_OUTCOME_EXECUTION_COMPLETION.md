@@ -1,6 +1,13 @@
 # General outcome and execution completion
 
-**Native package action authority / current:** [report](PACKAGE_ACTION_AUTHORITY_REPORT.md)
+**Current progress:** [30 engine bar continuation](OHLC_INPUT_CONTINUATION_REPORT.md)
+adds exact prepared input extension, root-only restore and the audit-window fix;
+12completed literal controls do not close general outcomes. The current installed
+public pair is [29](FINANCIAL_STREAM_DRIVER_REPORT.md). Follow the
+[complete requirement register](GENERAL_COMPLETION_REQUIREMENTS.md); outcome/
+restore and native margin/partial/async/FX/hedge remain OPEN. NoCI/release.
+
+**Historical package action checkpoint /27:** [report](PACKAGE_ACTION_AUTHORITY_REPORT.md)
 and [result](package_action_authority_result.json) qualify739core/cf876e46 with
 exact unchanged native14/daa0e0ca after27exit-custody. Opt-in action planV3
 binds actual client sequential trade packages to disjoint physical accounts

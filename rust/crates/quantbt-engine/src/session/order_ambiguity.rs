@@ -52,6 +52,22 @@ impl OrderAmbiguityArchiveV1 {
         (self.limit, self.start, self.end)
     }
 
+    pub(super) fn stream_configuration(&self) -> (usize, usize) {
+        (self.limit, self.start)
+    }
+
+    /// Contiguous owned input extends the capture window, not its row budget.
+    pub(super) fn prepare_stream_end(&self, old_bars: usize, new_bars: usize) -> Result<usize, String> {
+        if self.transaction_start.is_some() || self.start != 0 || self.end != old_bars || new_bars < old_bars {
+            return Err("bar stream order audit must cover its complete admitted window".to_owned());
+        }
+        Ok(new_bars)
+    }
+
+    pub(super) fn apply_stream_end(&mut self, end: usize) {
+        self.end = end;
+    }
+
     pub(super) fn start(&self) -> usize {
         self.start
     }

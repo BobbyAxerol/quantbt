@@ -1,5 +1,13 @@
 # Native session checkpoints
 
+Engine-source [bar-input continuation](upgrades/q121-16/OHLC_INPUT_CONTINUATION_REPORT.md)
+adds separate QBTBS001 root-bound prepared OHLC/calendar/capacity restoration,
+full caller1MiB/owner4MiB budgets and fresh authority without replay. Repeated
+restore now restores extended audit bounds together with the market window.
+The cold inspector grants no original-root/action authority. This is not in
+installed native15 or current Python byte APIs. General durable restoration,
+shared bar driver/artifact joins and native margin/async/FX/hedge remain OPEN.
+
 Current opt-in stream driver: [report](upgrades/q121-16/FINANCIAL_STREAM_DRIVER_REPORT.md)
 and [ADR29](adr/ADR-Q121-029-financial-stream-driver.md). Exact native15paired
 with743core exposes QBTFC002root-only restore, native before-admission chains

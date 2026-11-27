@@ -370,3 +370,11 @@ the shared provider while retaining its native members.
 For V3, sourceV5only publishes net PnL after native package completion. Open
 quote-cash spend is not realized PnL; original cash/fee vectors remain visible.
 The source identity includes this reporting policy.
+# Bar-input continuation and outcome boundary
+
+[30 engine continuation](upgrades/q121-16/OHLC_INPUT_CONTINUATION_REPORT.md)
+preserves actual owned lots, costs, funding and committed fill counters across
+prepared OHLC input generations and root-only restore. Its native facts and
+literal scalar checks do not certify a general automatic closed-outcome source.
+Input finalization may leave inventory open; it does not imply action completion.
+General imported/corrected/product/async/FX/hedge outcome lineage remains OPEN.

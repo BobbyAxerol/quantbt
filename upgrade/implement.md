@@ -57354,6 +57354,28 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Owned OHLC input continuation engine progress /2026-11-27UTC.**
+[Admission](../docs/upgrades/q121-16/OHLC_INPUT_CONTINUATION_ADMISSION.md) /
+[ADR30](../docs/adr/ADR-Q121-030-owned-bar-input-continuation.md) /
+[report](../docs/upgrades/q121-16/OHLC_INPUT_CONTINUATION_REPORT.md) /
+[result](../docs/upgrades/q121-16/ohlc_input_continuation_result.json):
+extend the existing FullSession market/calendar and separate owner-capacity
+timeline; preserve exact prefix/config identity and every committed/pending
+financial state. Native admission must be atomic and step through the existing
+matcher, including partial fills/funding/residual liquidation. Add root-bound
+durable input/owner/caller continuation without changing old wire formats or
+replaying accounts.12completed controls/38steps/22original fills and119decoded
+checkpoints pass cold; one failed original is strictly rejected. Repeated restore
+found and fixed an extended market's shorter audit window; repaired suffix commits
+only its remaining bar. Keep five command FAILs and all exercised ELFs. A separate
+notional-maintenance control resolves the first oracle's mistaken leverage factor.
+All743Python modules and2935pure dependencies exact/reused; old kernel/checkpoint
+bodies unchanged, architecture PASS. Engine API only; public/native15pair remains29,
+shared bar-driver/new artifact/installed joins still required. No new producer.
+R1B/R2/R8/R10progress is not full outcome/margin/partial/async/FX/hedge acceptance.
+512MiBretained/2GiBscratch/5GiBreserve, one worker; two inherited SHA reads and
+exact host cleanup. NoCI/release/default/main arb/orderbook/FFI phase.
+
 **Financial stream driver integration progress /2026-11-27UTC.**
 [Admission](../docs/upgrades/q121-16/FINANCIAL_STREAM_DRIVER_ADMISSION.md) /
 [ADR29](../docs/adr/ADR-Q121-029-financial-stream-driver.md) /
