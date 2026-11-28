@@ -60902,7 +60902,30 @@ remain open. RI-07/08 proceeds under advance approval.
    refusal, future-suffix invariance and denied access in cold and warm
    reads. Limit the verdict to retained development-label comparisons.
 
-[RI-07 plan](#ri-07) · [RI-08 plan](#ri-08)
+[RI-07 plan](#ri-07) · [RI-08 plan](#ri-08) ·
+[Forward information and target intervals](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07)
+
+**Admission.** Attempt `001` opens steps 7–9 from RI `c2cebd8` on
+Q121 `353fa51`. Primary `2f9a985` and its pending /36 native margin
+work own physical execution. Detached `f2636b3` owns capture. Shared
+QMS clocks, archived decisions and label contracts retain their existing
+owners and the primary plan hunk is separate. Register exact equal
+horizon synthetic Mode 4 origins, groups, target overlap and a protected
+evaluation calendar with embargo. Compare only same-task published
+development labels through the current completed-decision reader.
+Q121 integrates first on an accepted base. Use only
+`upgrade/private/ri/RI-07/research-package-03/attempt-001/scratch`
+within the package budgets.
+
+**Exit.** The sealed fixed-horizon calendar retains all twelve planned
+origins. Its four observed development pairs include three positive
+differences and one tie. Grouped overlap, purge/embargo, maturity,
+failure preservation, cutoff/future mutation and current access passed.
+**107 final source cases passed.** Observer, activation, policy,
+confirmation and native evidence remain typed blockers. RI-11 proceeds
+under advance approval.
+[Phase report](../docs/upgrades/ri/ri-r-03-forward.md) ·
+[Machine evidence and cleanup](../docs/upgrades/ri/ri-r-03-forward.json)
 
 <a id="ri-research-phase-4"></a>
 #### Phase 4 — RI-11 Research dossier and public example

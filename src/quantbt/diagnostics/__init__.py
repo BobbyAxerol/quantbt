@@ -15,6 +15,7 @@ from .reuse import DiagnosticReuse
 from .decisions import (FoldDecisionEvidence, FoldSlot, MetricSupplement, ReportCohort,
                         ResearchDecisionReport, RetainedAccountReport, RetainedInterval,
                         freeze_regime_forward_evidence)
+from .decisions.forward_comparison import RetainedForwardOrigin
 from .calibration import (CalibrationRecipe, CalibrationWorksheet, Mode5RunPack,
                           CalibrationRunReport, calibration_handoff_capabilities,
                           ArchiveDonorPlan, CoordinateDonorTarget, continuous_donor_target)
@@ -37,7 +38,7 @@ __all__ = ["AccessPolicy", "AccessWitness", "AlphaDiagnostics", "AlphaDiagnostic
     "DiagnosticObservation", "DiagnosticNeeds", "DiagnosticReuse", "ExecutionEvidence",
     "MissingInputs", "PanelRow", "ExecutionKey", "AnalysisKey", "SelectionKey", "compile_plan",
     "FoldDecisionEvidence", "FoldSlot", "MetricSupplement", "ReportCohort", "ResearchDecisionReport",
-    "RetainedAccountReport", "RetainedInterval", "CalibrationRecipe", "CalibrationWorksheet",
+    "RetainedAccountReport", "RetainedForwardOrigin", "RetainedInterval", "CalibrationRecipe", "CalibrationWorksheet",
     "Mode5RunPack", "CalibrationRunReport", "ArchiveReview", "calibration_handoff_capabilities",
     "WinnerStateView", "WinnerEvidence", "WinnerBaseline", "WinnerQualificationRequest",
     "WinnerQualificationReport", "winner_subject", "ArchiveDonorPlan", "CoordinateDonorTarget",

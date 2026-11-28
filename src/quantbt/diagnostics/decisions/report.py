@@ -110,6 +110,17 @@ class ResearchDecisionReport:
         )
 
     @classmethod
+    def compare_forward_origins(cls, origins, *, access, roster_catalog, roster_ref, cutoff_order=None,
+                                max_origins=128, max_report_bytes=4 * 1024**2):
+        """Describe matched retained Mode 4 labels on a preregistered calendar."""
+        from .forward_comparison import compare_forward_origins
+
+        return compare_forward_origins(
+            cls, origins, access=access, roster_catalog=roster_catalog, roster_ref=roster_ref,
+            cutoff_order=cutoff_order, max_origins=max_origins, max_report_bytes=max_report_bytes,
+        )
+
+    @classmethod
     def from_result(cls,result,*,access,source_ref,role='diagnostic_development',**options):
         """Read a completed public result; no automatic access or execution."""
         from .completed import from_result
