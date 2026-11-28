@@ -61195,7 +61195,7 @@ cutoff and reviewer. [Native and synchronized report](../docs/upgrades/ri/ri-mod
 <a id="ri-confirmation-ten-steps"></a>
 ### RI qualification and confirmation package — Two phases, ten steps
 
-**Status** `OWNER_APPROVED / PHASE_1_LOCAL_COMPLETE`. Steps 1–5 and 6–10
+**Status** `ENGINEERING_COMPLETE / SCIENTIFIC_CONFIRMATION_OPEN`. Steps 1–5 and 6–10
 form two sequential phases on the RI branch. The approved scope is the
 existing Mode 4 C0/C1 policy and one carried, single-symbol
 `order_commands` route.
@@ -61278,6 +61278,27 @@ Q121 custody separately. [RI-08](#ri-08) · [RI-12](#ri-12) ·
 
 <a id="ri-confirmation-phase-2"></a>
 #### Phase 2 — RI-07/08/12 independent confirmation admission and execution
+
+**Admission and result.** The owner preapproved steps 6–10 and the
+external-blocker exit. RI `058d66d` was layered over Q121 /41 `57c6063`
+with the exact retained native22b ELF. The /42 maintenance work
+and the detached `f2636b3` capture checkout were compared in Git and
+handoff documents. They share execution and clock contracts with RI.
+The owner hunks and confirmation reader are disjoint.
+
+The policy, support thresholds and single-look analysis are frozen.
+The synthetic public route and cold reader verified three matched
+origin groups, exact original accounting and decision evidence, and
+retained missing, failed, and terminal-loss dispositions. The look
+ledger checks current rights, plan identity and chronological roles.
+The synchronized source passes 674 tests, including 12 confirmation
+cases. Phase 2 engineering steps 6–8 and 10 are complete. Step 9 is
+`BLOCKED_EXTERNAL_EVIDENCE` pending the untouched manifest, exact
+grant, cutoff and independent reviewer. Zero independent outcomes
+were opened. Release and broader Q121 qualification remain separate.
+[Phase 2 report](../docs/upgrades/ri/ri-confirmation-phase-2.md) ·
+[Frozen protocol](../docs/upgrades/ri/ri-confirmation-protocol.json) ·
+[Machine evidence and custody](../docs/upgrades/ri/ri-confirmation-phase-2.json)
 
 6. **Freeze the confirmation plan before access.** Register the exact C0/C1
    policy and comparator, horizon and origin groups, cost and account

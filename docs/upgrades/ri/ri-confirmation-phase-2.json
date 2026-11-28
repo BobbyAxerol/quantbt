@@ -1,0 +1,450 @@
+{
+  "schema": "quantbt.ri.confirmation_phase_2.v1",
+  "recorded_at": "2026-11-28T11:02:51.289404+00:00",
+  "status": "ENGINEERING_COMPLETE",
+  "scientific_verdict": "OPEN",
+  "scoped_approvals_pending": false,
+  "steps": {
+    "6": "C0/C1 protocol, costs, roles, support, one look and analysis frozen; external identity binding pending",
+    "7": "Exact rights and source integrity qualified; local inventory and exact external holes recorded",
+    "8": "Public synthetic native pair, missing/failed arms, controlled terminal loss and single-look guard verified",
+    "9": "BLOCKED_EXTERNAL_EVIDENCE",
+    "10": "Independent disposition, test and custody receipts retained on the RI branch"
+  },
+  "admission": {
+    "event": "ADMITTED_PHASE_2",
+    "utc": "2026-11-28T10:44:13.869045+00:00",
+    "authorization": "Owner approved steps 6\u201310 and external-blocker exit",
+    "ri": "058d66d37763ab1be33318feb1ab956934fcb9da",
+    "q121_base": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+    "primary_candidate": "57c6063898b00700d87b42c484c70ff5db713dcb",
+    "detached": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+    "primary_status": [
+      "M rust/crates/quantbt-engine/src/account/carry/orders/risk/maintenance.rs",
+      " M rust/crates/quantbt-engine/src/account/carry/orders/risk/maintenance_ingress.rs",
+      " M rust/native_event/src/financial_transport.rs",
+      " M src/quantbt/core/financial_transport.py",
+      " M src/quantbt/core/order_maintenance.py",
+      " M tests/q12116/test_maintenance_ioc_contract.py",
+      " M upgrade/implement.md",
+      "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+    ],
+    "capture_status": [
+      "?? tests/q12116/test_carry167_bulk_controller.py"
+    ],
+    "handoff": {
+      "q121": "3b0c141d7dfd30c14e132409f72e7725d6506a95934b3168d9696a76d245038c",
+      "capture_commit_subject": "Compose unprofiled original-owner worker with durable immediate return custody"
+    },
+    "ownership": {
+      "RI": "Frozen C0/C1 comparison, role/look admission, receipt and local rehearsal",
+      "Q121": "Restored/action FX, native transport, maintenance and original financial/capture streams",
+      "shared": "Disjoint unified plan hunks; causal QMS history and pending publication, execution/result contract"
+    },
+    "terminal_status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "inputs": {
+      "AGENTS.md": "313c9f939c1e6762d777db3b17f2e1fc59e0bbd426b67a8729367bebc0a16b42",
+      "docs/BUILD_TEST_CLEANUP.md": "1e8ad444bb1cb539578a82e1983270dc7cef0cceabffb2870296e01c23a4f086",
+      "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+      "docs/upgrades/ri/ri-mode4-paired-policy.json": "65a008a98967310415bc159ba388422217443ba3a8bb314c26ef53fd844f1572",
+      "docs/upgrades/ri/ri-confirmation-phase-1.json": "cd0afaefb00be2914fa2107a0afd91da0d3292bacb1f565496c825d5dc372c9c",
+      "src/quantbt/mode5/diagnostics/access.py": "4a16987aacd67ba505b32284f17907e0afd59c82845d9f2cab50517ec5ad5eff",
+      "src/quantbt/optimization/meta_selection/history.py": "f14de2e18c84c58859acb28aa74d515a2644d2140dd25808215255ba5c0f8071",
+      "src/quantbt/optimization/meta_selection/regime_gate.py": "12e6ef504748161ab7e0731e01b8d57d1f7b2ed609e7e3a833926c9c07bf60cf",
+      "src/quantbt/diagnostics/decisions/report.py": "24b16cf5a106f0024d7ddf06fe27833e808f6f0959d35ee365a672a1df5ca656",
+      "src/quantbt/diagnostics/apf/safe_io.py": "428083e2f284b108c98569edbf19fa31cd8209c613bd057aa0c89419b5526c00"
+    },
+    "budget": {
+      "peak_bytes": 268435456,
+      "scratch_bytes": 234881024,
+      "retained_bytes": 33554432,
+      "reserve_bytes": 5368709120,
+      "workers": 1,
+      "rss_bytes": 1073741824,
+      "timeout_seconds": 180
+    },
+    "scratch": [
+      "upgrade/private/ri/RI-07/confirmation-phase-02/attempt-001/scratch"
+    ],
+    "scratch_inventory": [
+      "restricted source/Git extraction on exact Q121 /41, local test fixture archives, temporary ledger, pytest temp and caches"
+    ],
+    "before": {
+      "free_bytes": 6763155456,
+      "free_inodes": 5595730
+    }
+  },
+  "parallel_before_commit": {
+    "q121_before_commit": "57c6063898b00700d87b42c484c70ff5db713dcb",
+    "q121_worktree_status": [
+      "M docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json",
+      " M docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md",
+      " M docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md",
+      " M docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md",
+      " M docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md",
+      " M docs/upgrades/q121-16/migration.md",
+      " M rust/crates/quantbt-engine/src/account/carry/orders/risk/maintenance.rs",
+      " M rust/crates/quantbt-engine/src/account/carry/orders/risk/maintenance_ingress.rs",
+      " M rust/native_event/src/financial_transport.rs",
+      " M src/quantbt/core/financial_transport.py",
+      " M src/quantbt/core/order_maintenance.py",
+      " M tests/q12116/test_maintenance_ioc_contract.py",
+      " M upgrade/implement.md",
+      "?? docs/upgrades/q121-16/NATIVE_MAINTENANCE_LATENCY_ADMISSION.md",
+      "?? docs/upgrades/q121-16/NATIVE_MAINTENANCE_LATENCY_REPORT.md",
+      "?? docs/upgrades/q121-16/native_maintenance_latency_result.json",
+      "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+    ],
+    "q121_handoff_sha256": "acc04ba5c345cbc3bb563d13cdbd99bbbe00afbaa8b6535ba2145e31438e2b2d",
+    "detached_before_commit": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+    "disposition": "Phase 2 validated on the pinned Q121 /41 source and owner-qualified native22b"
+  },
+  "synchronized_reconstruction": {
+    "sha256": "0be4f5e248246cfecacb931f5f51e2845c46cac865f0db9a54e994925d003330",
+    "bytes": 1357550,
+    "candidate_commit": "9553e358e30922f7eb03e4d3d52d2afcd10aa611",
+    "candidate_tree": "61ddeb01159f3da3e3c8043a547ff051e2b42d1e",
+    "exact_parents": [
+      "57c6063898b00700d87b42c484c70ff5db713dcb",
+      "058d66d37763ab1be33318feb1ab956934fcb9da"
+    ]
+  },
+  "fixed_protocol_file": {
+    "path": "docs/upgrades/ri/ri-confirmation-protocol.json",
+    "sha256": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774",
+    "protocol_id": "6398f832dd9d79170fb992287e3663d8bfe282a1c27ba7ada635fdb87267ca05"
+  },
+  "qualification": {
+    "source_tests_passed": 674,
+    "confirmation_tests_included": 12,
+    "exact_accessor_replacement": true,
+    "native_artifact_reused": true,
+    "new_core_installations": 0,
+    "source_regression_failures": 0,
+    "prior_attempts_and_successors": {
+      "synchronize-v1": {
+        "report": "END",
+        "exit_code": 1,
+        "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/confirmation-phase-02/attempt-001/logs/synchronize-v1.log",
+        "sha256": "58b59e3b31039b6d3935f7ec2b1c25ff2a4e80ee74d3016ef5568c402ed90aad",
+        "wall_seconds": 3.09,
+        "max_rss_kib": 35776
+      },
+      "synchronize-v2": {
+        "report": "END",
+        "exit_code": 0,
+        "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/confirmation-phase-02/attempt-001/logs/synchronize-v2.log",
+        "sha256": "47900984062dfe50f3c5f5402338c4a1b0e78c5c8622e660431f3052effa5acb",
+        "wall_seconds": 3.84,
+        "max_rss_kib": 35660
+      },
+      "rehearsal-v1": {
+        "report": "END",
+        "exit_code": 1,
+        "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/confirmation-phase-02/attempt-001/logs/rehearsal-v1.log",
+        "sha256": "afc2dde59c8598809c6d1ef1c15727b27e8a22004c7fcd1dc3c89a3440196e65",
+        "wall_seconds": 20.89,
+        "max_rss_kib": 301976
+      },
+      "rehearsal-v2": {
+        "report": "END",
+        "exit_code": 1,
+        "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/confirmation-phase-02/attempt-001/logs/rehearsal-v2.log",
+        "sha256": "063f034cf11ef69643dc75695db2936eec169cd3848d97f7b32bb53761a34047",
+        "wall_seconds": 20.83,
+        "max_rss_kib": 306632
+      },
+      "rehearsal-recovered-v3": {
+        "report": "END",
+        "exit_code": 0,
+        "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/confirmation-phase-02/attempt-001/logs/rehearsal-recovered-v3.log",
+        "sha256": "f3e8922457426edd0a679f4244523e5ee31c8cd475e6e9e3c1c7a97d374da127",
+        "wall_seconds": 5.19,
+        "max_rss_kib": 189988
+      },
+      "adjacent-regressions-v1": {
+        "report": "END",
+        "exit_code": 4,
+        "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/confirmation-phase-02/attempt-001/logs/adjacent-regressions-v1.log",
+        "sha256": "b7499c7cd8f7dc74dc49089c82dfaa0f490fdfa786338650179d56645c6c5aa5",
+        "wall_seconds": 5.3,
+        "max_rss_kib": 191816
+      },
+      "auth-regression-v4": {
+        "report": "END",
+        "exit_code": 0,
+        "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/confirmation-phase-02/attempt-001/logs/auth-regression-v4.log",
+        "sha256": "8c6b7cef56993d66095b9449de3dd8086f99497cd4fa7d50141bea15f478da09",
+        "wall_seconds": 4.97,
+        "max_rss_kib": 189484
+      },
+      "adjacent-regressions-v2": {
+        "report": "END",
+        "exit_code": 2,
+        "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/confirmation-phase-02/attempt-001/logs/adjacent-regressions-v2.log",
+        "sha256": "0c8bf81079c2a1775ba2a633a0673d3f69ba7c34d696fb9807e6b07235a8a7d1",
+        "wall_seconds": 7.99,
+        "max_rss_kib": 201796
+      },
+      "metadata-inventory-v1": {
+        "report": "END",
+        "exit_code": 0,
+        "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/confirmation-phase-02/attempt-001/logs/metadata-inventory-v1.log",
+        "sha256": "650321bae2fa42b54f20243ed124591fc44ddcae0f18dc2e8cd688cc9bd5eac6",
+        "wall_seconds": 0.26,
+        "max_rss_kib": 17620
+      },
+      "cold-rehearsal-v1": {
+        "report": "END",
+        "exit_code": 0,
+        "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/confirmation-phase-02/attempt-001/logs/cold-rehearsal-v1.log",
+        "sha256": "b18b9e61df1d0dbb5599027d8208febf2d6c6739f1c5fab79aced7cfb5c32c4b",
+        "wall_seconds": 3.81,
+        "max_rss_kib": 190076
+      },
+      "adjacent-regressions-v3": {
+        "report": "INTERRUPTED",
+        "exit_code": null,
+        "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/confirmation-phase-02/attempt-001/logs/adjacent-regressions-v3.log",
+        "sha256": "fba037695f9d42ee23be4b63a5ec614a28819573c737b9a7f5e0a3cfff7659bd"
+      },
+      "final-source-v4": {
+        "report": "END",
+        "exit_code": 1,
+        "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/confirmation-phase-02/attempt-001/logs/final-source-v4.log",
+        "sha256": "0c1db2082f751f3b1c7b19ef0579dfdb209a400846046d2a4f99c0dd962a15d8",
+        "wall_seconds": 75.12,
+        "max_rss_kib": 374436
+      },
+      "final-source-v5": {
+        "report": "END",
+        "exit_code": 0,
+        "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/confirmation-phase-02/attempt-001/logs/final-source-v5.log",
+        "sha256": "4c396b217f19d320228cd333fff8418c854e3734d1acbff120105ced67d98e5b",
+        "wall_seconds": 71.18,
+        "max_rss_kib": 363972
+      },
+      "cold-qualified-v5": {
+        "report": "END",
+        "exit_code": 0,
+        "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/confirmation-phase-02/attempt-001/logs/cold-qualified-v5.log",
+        "sha256": "b1dd4664e9505bb414be0894ad033b435ac66743f0a51c110faeed7c6579395d",
+        "wall_seconds": 3.56,
+        "max_rss_kib": 193260
+      },
+      "retain-candidate-v1": {
+        "report": "END",
+        "exit_code": 0,
+        "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/confirmation-phase-02/attempt-001/logs/retain-candidate-v1.log",
+        "sha256": "4c4b043568e1a129f988b6221bdffc25b371b3e6aae8144734aa12f8f52e7f1c",
+        "wall_seconds": 0.65,
+        "max_rss_kib": 16468
+      }
+    }
+  },
+  "synthetic": {
+    "status": "PASS",
+    "synthetic": true,
+    "custody_of_original_archived_test_bytes": true,
+    "synchronized_commit": "9553e358e30922f7eb03e4d3d52d2afcd10aa611",
+    "synchronized_tree": "61ddeb01159f3da3e3c8043a547ff051e2b42d1e",
+    "q121": "57c6063898b00700d87b42c484c70ff5db713dcb",
+    "ri": "058d66d37763ab1be33318feb1ab956934fcb9da",
+    "loaded_native_elf_sha256": "c7102f47b12ad77379504c2525d30de3c1594154bea9f93a4d1979618c25ae30",
+    "native_wheel_sha256": "205c439e26859b1686e8775fe797573d162291e335e1a8472041b19663383323",
+    "overlays": {
+      "src/quantbt/diagnostics/decisions/confirmation.py": "875d5fefeb96d9be1238b8cbd8e88c440edc5145b7f9422b15d8d1c2ea0ef5f2",
+      "src/quantbt/diagnostics/decisions/confirmation_results.py": "84bf233e63d963fcfd4f30fe4f300905323cd8cf757f54a014ed9701154fc66f",
+      "tests/diagnostics/test_ri_confirmation.py": "29aaeb6a90b939596799715f2ac840d44db4bac24d62c6919d1b185d61f9a880"
+    },
+    "verified_group_count": 3,
+    "arms": {
+      "C0": {
+        "fills": 58,
+        "fees": 1.6566655368820575,
+        "funding": 0.11996709525612076,
+        "account_rows": 943,
+        "terminal_equity": 19999.640862504202,
+        "trials": 24,
+        "observer_attempts": 11
+      },
+      "C1": {
+        "fills": 58,
+        "fees": 1.6566655368820575,
+        "funding": 0.11996709525612076,
+        "account_rows": 943,
+        "terminal_equity": 19999.640862504202,
+        "trials": 24,
+        "observer_attempts": 11
+      }
+    },
+    "terminal_delta_usd": 0.0,
+    "actual_pair_verdict": "INCONCLUSIVE",
+    "controlled_terminal_delta_usd": -19999.640862504202,
+    "controlled_terminal_verdict": "DETRIMENTAL_WITHIN_SCOPE",
+    "synthetic_registration": {
+      "cutoff_ns": 1659484800000000000,
+      "origins": [
+        {
+          "fold_id": "0",
+          "start_ns": 1651363200000000000,
+          "stop_ns": 1653955200000000001
+        },
+        {
+          "fold_id": "1",
+          "start_ns": 1654041600000000000,
+          "stop_ns": 1656547200000000001
+        },
+        {
+          "fold_id": "2",
+          "start_ns": 1656633600000000000,
+          "stop_ns": 1659225600000000001
+        }
+      ],
+      "plan": "935dcb7b50ef57e5fa1b00705b630221abe692dbf1a7452c66eddf008ba9542c",
+      "protocol": "6398f832dd9d79170fb992287e3663d8bfe282a1c27ba7ada635fdb87267ca05",
+      "rights": "271693462d67fdd6a2b3cc2948f3713c61a273c4eb5c2918a319275d11b1bf85",
+      "source": "db3e1013daf22c16d237151ad7be0926995a9eb8546fa720db9f2d55deeb55fc",
+      "source_sha256": "fb99644bec9348094f5752232188d089c51bf27d190862a66fffac28652835b8",
+      "synthetic": true
+    },
+    "external_looks_or_accounts": 0,
+    "proof": {
+      "market.csv": "fb99644bec9348094f5752232188d089c51bf27d190862a66fffac28652835b8",
+      "ri-mode4-calendar-efficiency-v1-synthetic.end.json": "195ad9b1269acbd860d126c012724730c0fdc31b2861d68717cb71b41a6012e3",
+      "ri-mode4-calendar-efficiency-v1-synthetic.start.json": "dc8976292640539d1638229d9587505805fa7745dfa89afe75d24b5c97b9671b",
+      "synthetic-archive-integrity-failure.json": "66c65177d6b1b18bc5bac2a2b31a2b5c1da0b41bc67aec0d6c13c103c07739ab",
+      "synthetic-complete-pair.json": "b95e9e3af2a9a0a9098196436dffd13d70464ae7be74dfd6d3b81f59839c4f05",
+      "synthetic-failed-arm.json": "65b5d0a3d0bc663ec05f898ac60a1708b2c7e8b6c0952a33492c2745146869e1",
+      "synthetic-missing-arm.json": "c05f6c014424b58b2a5aa33dc1ef66560f82369bc246fec1fec6d1878bab31dc",
+      "synthetic-registration.json": "cacd50d55e8aab9ebfa9b7c78f16963cee3e2967c2403ce10351cf553189bbe6",
+      "synthetic-terminal-loss.json": "c81e053b7ef5da5e1f22cdd99dec8ee31090128d64558f1db606bffb05abe851"
+    }
+  },
+  "external_blocker": {
+    "schema": "quantbt.ri.confirmation_external_blocker.v1",
+    "inspected_utc": "2026-11-28T10:56:00.527559+00:00",
+    "status": "BLOCKED_EXTERNAL_EVIDENCE",
+    "user_supplied_manifest_or_reviewer": false,
+    "scientific_verdict": "OPEN",
+    "exact_missing": {
+      "UNTOUCHED_MANIFEST_AND_ATTESTATION": "Data owner: corpus/version, exact hash, covered interval and affirmative unused/no-look lineage",
+      "CURRENT_MANIFEST_BOUND_GRANT": "Data owner or access authority: independent_validation role and exact source grant with issuance and expiry",
+      "FIXED_UTC_CUTOFF_AND_ORIGINS": "Data owner and reviewer: exact cutoff plus complete chronological horizon and original owner scope",
+      "INDEPENDENT_REVIEWER": "Review owner: independently authenticated reviewer identity, plan admission and later exact result receipt"
+    },
+    "private_inventory": "Filenames for local RI receipts; no independent outcome opening",
+    "tracked_scopes": [
+      "docs",
+      "benchmarks/optimization/meta_selection",
+      "handoff",
+      "upgrade"
+    ],
+    "matched_tracked_names": {
+      "ri": [
+        "docs/upgrades/q121-07/independent_review.json",
+        "docs/upgrades/q121-07/independent_review_reconciliation.json",
+        "docs/upgrades/ri/ri-confirmation-phase-1.json",
+        "docs/upgrades/ri/ri-confirmation-phase-1.md"
+      ],
+      "parallel_q121": [
+        "docs/upgrades/q121-07/independent_review.json",
+        "docs/upgrades/q121-07/independent_review_reconciliation.json"
+      ]
+    },
+    "matching_ri_receipt_names": [
+      "upgrade/private/ri/RI-12/mode4-native-integration-01/attempt-001/retained-control/confirmation-inventory.json"
+    ],
+    "inspected_candidates": [
+      {
+        "path": "benchmarks/optimization/meta_selection/qms_e04_real_diagnostic_v2.json",
+        "sha256": "dc71436b02efe1437eab39fded6900b806ecb37c4a15a3633540532b6596047d",
+        "disposition": "RESEARCH_EXPOSED_DIFFERENT_POLICY"
+      },
+      {
+        "path": "docs/mode5/M5_11_6_FOUR_ALPHA_SUMMARY.json",
+        "sha256": "5f43c53f901714d77253af12b4218f887770beeb972d9e4135046557d8829d2d",
+        "disposition": "OTHER_POLICY_INCONCLUSIVE"
+      },
+      {
+        "path": "docs/meta_selection/M4_ML_07_FORWARD_DECISION_REPORT.md",
+        "sha256": "c6cfcd3bfdb90dcc791a0c0081b43c007b49ad6862a035c9760e29613e85e049",
+        "disposition": "REQUESTS_SEPARATE_CONFIRMATION"
+      },
+      {
+        "path": "docs/upgrades/q121-07/independent_review.json",
+        "sha256": "73b983ad6e6f8bb90a0dd4907d8453c147d7f1f31a9588554a4263359311ba49",
+        "disposition": "DIFFERENT_FINANCIAL_REVIEW_SCOPE"
+      },
+      {
+        "path": "docs/upgrades/q121-07/independent_review_reconciliation.json",
+        "sha256": "fc42cc381bbbb0f7cfcf1484d046abd2d4a36997dae620032c51640c98ae81c5",
+        "disposition": "DIFFERENT_FINANCIAL_REVIEW_SCOPE"
+      },
+      {
+        "path": "docs/upgrades/ri/ri-mode4-paired-policy.json",
+        "sha256": "65a008a98967310415bc159ba388422217443ba3a8bb314c26ef53fd844f1572",
+        "disposition": "REGISTERED_SYNTHETIC_DEVELOPMENT"
+      },
+      {
+        "path": "docs/upgrades/ri/ri-confirmation-phase-1.json",
+        "sha256": "cd0afaefb00be2914fa2107a0afd91da0d3292bacb1f565496c825d5dc372c9c",
+        "disposition": "SYNTHETIC_NATIVE_QUALIFICATION"
+      }
+    ],
+    "qualified_manifest_count": 0,
+    "exact_independent_grants_found": 0,
+    "independent_reviewer_receipts_found": 0,
+    "independent_outcome_reads": 0,
+    "independent_looks_spent": 0,
+    "independent_account_executions": 0,
+    "effect": "One independent pair and a reviewed scientific verdict remain open"
+  },
+  "remaining_owner_dependencies": {
+    "RI-05": {
+      "owner": "Q121 execution and RI-05",
+      "status": "ORIGINAL_NATIVE_COMPLETED_ACCOUNT_JOIN_REQUIRED",
+      "required": [
+        "account/revision identity, clock, currency and regime grant",
+        "eligible opportunity roster",
+        "attempt/fill lifecycle",
+        "realized exposure intervals",
+        "fee/carry/settlement recognition postings"
+      ]
+    },
+    "RI-06": {
+      "owner": "Q121 capture and RI-06",
+      "status": "PRODUCER_CROSSWALK_REQUIRED",
+      "required": [
+        "native uint64 capture row to effective-parameters SHA256",
+        "trial/branch, objective, result and clock identity",
+        "candidate paths and matched regime partitions for the full panel"
+      ]
+    },
+    "Q121": {
+      "owner": "Q121 integration",
+      "status": "INHERITED_CUSTODY_AND_FUTURE_ADOPTION_OPEN"
+    }
+  },
+  "custody": {
+    "event": "CUSTODY",
+    "status": "PASS",
+    "utc": "2026-11-28T11:02:41.307075+00:00",
+    "before": {
+      "bytes": 6719148032,
+      "inodes": 5588513
+    },
+    "after": {
+      "bytes": 6807719936,
+      "inodes": 5593787
+    },
+    "observed_free_bytes": 88571904,
+    "allocated_scratch_bytes": 88567808,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 107,
+    "reviewed_process_entries": 175,
+    "retained_bytes": 12281397,
+    "exact_receipt": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/confirmation-phase-02/attempt-001/custody.json",
+    "sha256": "c0fd42123473254eb578301a13b0169b4ac17054832129920fac2198df70aeaa"
+  }
+}
