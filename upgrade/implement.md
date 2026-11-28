@@ -61191,3 +61191,146 @@ The Q121 /39 scope is local and inherited custody remains open.
 Independent confirmation is blocked on an untouched manifest, grant,
 cutoff and reviewer. [Native and synchronized report](../docs/upgrades/ri/ri-mode4-native-integration.md) ·
 [Machine evidence and cleanup](../docs/upgrades/ri/ri-mode4-native-integration.json)
+
+<a id="ri-confirmation-ten-steps"></a>
+### Proposed RI qualification and confirmation package — Two phases, ten steps
+
+**Status** `PROPOSED / OWNER_APPROVAL_PENDING`. Steps 1–5 and 6–10
+form two sequential phases on the RI branch. The proposed scope is the
+existing Mode 4 C0/C1 policy and one carried, single-symbol
+`order_commands` route.
+
+**Starting checkpoint.** RI is `2efeb68`, with the retained /39 native
+pair and its zero-difference control. Primary Q121 /40 is `a07a778`.
+Its local terminal receipt pins the native22b and core artifacts;
+inherited custody and broader acceptance remain open. The newer dirty
+financial replay, FX and stream-binding edits belong to Q121. Detached
+capture remains at `f2636b3`. The common file is the unified plan.
+Shared contracts include native execution and ledger clocks, QMS
+observer and capture lineage, and result identity. Q121 owns financial
+producers, native and capture receipts. RI owns the application gate,
+comparison and confirmation reporting. At admission and before shared
+edits, integration or commit, recheck both Git trees and handoffs.
+Pin the exact locally qualified Q121 candidate first, then layer RI
+in isolation and rerun the affected gates. Keep inherited custody
+and the candidate's final adoption status visible.
+[Latest RI handoff](../docs/upgrades/ri/ri-mode4-native-integration.md) ·
+[Q121 handoff](../docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md)
+
+<a id="ri-confirmation-phase-1"></a>
+#### Phase 1 — RI-08/12 synchronized source, native and decision qualification
+
+1. **Register the exact integration inputs.** Bind the RI parent, the latest
+   applicable committed Q121 candidate, its terminal and source/artifact
+   receipts, native wheel and ELF, capture checkpoint, existing C0/C1
+   registration, and cleanup inventory. Compare file, symbol and contract
+   ownership. Preserve the exact parents and candidate tree.
+2. **Qualify the installed targets.** Assemble Q121 then RI in isolation.
+   Run targeted source regressions for the QMS gate, clock, observer and
+   affected finance/readers. Build core and sdist offline, install the
+   direct and rebuilt wheels independently, and verify source/artifact
+   hashes, loaded native ELF, and the preserved Research/Quick/APF outputs.
+3. **Verify the registered native null pair on the new base.** Semantically
+   unchanged producer rows can be consumed from independently verified
+   original receipts. If the execution or evidence inputs change for
+   this profile, run one registered exact C0/C1 repeat, with one shared
+   native calibration if the historical calibration is incompatible.
+   Require matched origins, bank, attempts, costs, decisions, observer
+   status and original continuous-account fills and outcomes.
+4. **Exercise a deterministic application-difference control.** Freeze a
+   separate synthetic fixture with a known origin, a distinct eligible
+   proposal and anchor, and a registered gate fallback. Verify actual
+   applied parameters and their original native account/fill lineage
+   through the existing public route, common costs and cutoff, and that
+   late or future data cannot change the earlier application. Keep this
+   receipt separate from the null pair and empirical claims.
+5. **Close local qualification and handoff.** Publish source, artifact,
+   decision and economic reconciliation receipts, failed/missing
+   dispositions, bounded workflow, debt, exact cleanup and one scoped
+   commit. Inventory the remaining RI-05 native completed-account join
+   and RI-06 capture crosswalk. Require an owner-provided exact witness
+   before using either in a claim.
+
+**Exit gate.** Steps 1–5 verify the exact source and both installed
+targets. The registered native pair retains same-population accounting
+evidence. The distinct application control proves that the opt-in gate
+reaches actual execution. Any older source-pin disposition has an
+applicable replacement proof. The report records candidate scope and
+Q121 custody separately. [RI-08](#ri-08) · [RI-12](#ri-12) ·
+[Native pilot and confirmation guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) ·
+[Forward and policy guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07)
+
+<a id="ri-confirmation-phase-2"></a>
+#### Phase 2 — RI-07/08/12 independent confirmation admission and execution
+
+6. **Freeze the confirmation plan before access.** Register the exact C0/C1
+   policy and comparator, horizon and origin groups, cost and account
+   profile, causal features and permitted rolling inputs, matched exposure
+   and continuity rules, primary net-economic contrast, risk and support
+   thresholds, and one planned look with a declared analysis/stopping rule.
+   Bind the plan version and the intended independent reviewer. Confirm
+   that previous research uses and any proposed update policy are covered
+   by the role and look ledger.
+7. **Verify source rights and untouched status.** Inspect manifest metadata
+   with its allowed scope, lineage and overlap. Require the data owner's
+   untouched attestation, a current exact manifest-bound
+   `independent_validation` read grant, a fixed UTC cutoff and explicitly
+   identified independent reviewer. Record grant, interval, role, source
+   fingerprint and prior-look checks. Use synthetic controls to verify
+   refusal of overlap, uncovered roles, stale grants and premature reads.
+8. **Qualify the one-look confirmation path.** Rehearse with a separately
+   registered synthetic archive, including a missing or failed arm and a
+   terminal loss. Verify the existing account/decision readers, point in
+   time and grouped-origin guards, grants, matched continuous results,
+   exact retained fills/fees/funding and null dispositions. Test repeat
+   access, an unregistered second look and a changed plan. Keep evaluation
+   outcomes outside fitting, selection, tuning and threshold calibration.
+9. **Run one frozen independent pair when admitted.** Use the reviewed
+   untouched cohort and original account owners. Keep complete matched
+   paths, all origin and failure dispositions, decisions, observer facts,
+   actual fill/fee/funding and economic/risk results. Publish the signed
+   contrast, coverage, support and uncertainty for the registered look.
+   If any external prerequisite is absent, record `BLOCKED_EXTERNAL_EVIDENCE`
+   with exact missing fields and preserve the unopened holdout.
+10. **Publish the independent disposition and handoff.** Bind reviewer
+    findings and exact evidence to the registered analysis, or publish
+    the external blocker with owner and impact. Report engineering
+    conformance and scientific verdict separately. Record test outcomes,
+    debt, zero scratch, protected hashes, one scoped commit and any
+    subsequent decision or approval required.
+
+**Exit gate.** Steps 6–8 and 10 are engineering and custody gates.
+Step 9 and a scientific confirmation verdict require all external
+admission evidence and a reviewer receipt. A recorded external
+blocker allows verified engineering handoff and leaves scientific
+confirmation open. Any positive, negative or inconclusive verdict
+must follow the frozen analysis. [RI-07](#ri-07) · [RI-08](#ri-08) ·
+[RI-12](#ri-12) ·
+[Confirmation lineage and model sensitivity](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+[Independent qualification](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12)
+
+**Proposed resources.** One worker and a 5 GiB free reserve. Phase 1
+allows 448 MiB incremental disk including 64 MiB retained, 1 GiB RSS
+and 180 seconds per command. Only
+`upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/scratch`
+is planned for reproducible integration staging, isolated installations,
+fixtures and caches. Phase 2 engineering rehearsal allows 256 MiB
+including 32 MiB retained, 1 GiB RSS and 180 seconds per command.
+Only `upgrade/private/ri/RI-07/confirmation-phase-02/attempt-001/scratch`
+is planned for synthetic rehearsal and reproducible staging. Register
+the actual independent cohort's forecast within the approved ceilings
+before opening outcomes. If the forecast exceeds them, record the
+measured need and request a budget change. Retain original evidence,
+exact artifacts, logs, source and offline tooling.
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+**Approval and reporting.** One explicit approval may cover both
+phases and steps 1–10. Journal each phase admission and continue
+automatically after its mandatory local gates. At each exit report
+verified checks, debt, gap owners and impact, cleanup, commit and the
+next step. If external confirmation evidence remains unavailable,
+complete independent engineering work and report the blocked step.
+The owner may choose an engineering goal with a verified blocker
+disposition or an end-to-end goal that requires the scientific outcome
+and reviewer receipt. Keep this work local. Any broader methodology,
+optimizer/default change or promotion requires separate approval.
