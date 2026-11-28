@@ -106,11 +106,16 @@ class QuickContextV1:
 
 def align_start_asof(points, context, access):
     """Bind labels to actual period openings in the producer's microstep order."""
+    return align_openings_asof(zip(points, points[1:]), context, access)
+
+
+def align_openings_asof(intervals, context, access):
+    """Bind labels to ordered pairs of original opening and closing marks."""
     waiting = iter(sorted(context.observations, key=lambda row: row.delivery_key))
     next_row = next(waiting, None)
     latest, latest_ref = None, None
     periods, used_witnesses = [], {}
-    for opening, closing in zip(points, points[1:]):
+    for opening, closing in intervals:
         start, sequence = opening["time_ns"], opening["sequence"]
         while next_row is not None and next_row.delivery_key < (start, sequence):
             if latest is None or next_row.end_ns >= latest.end_ns:

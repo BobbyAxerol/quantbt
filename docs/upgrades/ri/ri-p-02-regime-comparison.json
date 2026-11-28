@@ -1,0 +1,218 @@
+{
+  "schema": "quantbt.ri.apf_package_step.v1",
+  "step": 2,
+  "status": "SCOPED_COMPLETE",
+  "owner_approval": "ADVANCE_APPROVED_STEPS_1_TO_5",
+  "admission": {
+    "event": "ADMITTED_PACKAGE_STEP",
+    "utc": "2026-11-28T00:34:58.877011+00:00",
+    "step": 2,
+    "ri": "a86e8d61098987cc0168ea6d376916b62f6af782",
+    "q121_base": "353fa51",
+    "budget": {
+      "peak_bytes": 268435456,
+      "reserve_bytes": 5368709120,
+      "scratch_bytes": 234881024,
+      "retained_bytes": 33554432,
+      "workers": 1,
+      "rss_bytes": 1073741824,
+      "timeout_seconds": 120
+    },
+    "scratch": [
+      "upgrade/private/ri/RI-09/apf-package-02/attempt-001/scratch"
+    ],
+    "inputs": {
+      "AGENTS.md": "313c9f939c1e6762d777db3b17f2e1fc59e0bbd426b67a8729367bebc0a16b42",
+      "docs/upgrades/ri/ri-p-01-slot-inventory.json": "beb38c24162ed4f95de1ed027c93ba20c8811bdcfebbb391ffba3f69c438e8a2",
+      "docs/upgrades/ri/ri-09-inventory-report.json": "99aa3898902419fa02385d043613563f71b08b2869cc104fd07a9ed78c8a9c65",
+      "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+      "src/quantbt/diagnostics/quick_context.py": "ba680cf7a27f648fc8e301c0977303760e9960e8bde85ddec29083453ac851c9",
+      "src/quantbt/diagnostics/quick_preflight.py": "cddf5bb7bdad4e0cfba9430d0593eeba000d1a30229d1f5983d4de68f483ff0f",
+      "src/quantbt/diagnostics/apf/baseline.py": "24d71bf2b6f02a0f6be93de34c6ecfce1d549c77b6a5361fd72dbafc6f56f61c",
+      "src/quantbt/diagnostics/apf/dependence.py": "6bdc855ec7e3351e4c3553f55c2bf688ccee5c4c9e2aa2c0a6700587ebb2702d",
+      "src/quantbt/diagnostics/apf/models.py": "e01735404efb4fd6d521acf8af41b6254bc70bbcfefb4363086da889158e4725",
+      "src/quantbt/diagnostics/apf/normalization.py": "6eeffe046df778b1ef04c7bf6e0d01683808196bde941f466ead8d08f54cacd3",
+      "src/quantbt/diagnostics/apf/risk_inputs.py": "f7b876a3d7f801452233f434fbb878350b487bed807ae97ea865131f37a56c28",
+      "src/quantbt/diagnostics/apf/recipes.py": "6da89574b5d66a57758065e7926522038d401046f1b36a8b6ff5c35fef31eeb3",
+      "src/quantbt/diagnostics/apf/research_inputs.py": "1eb4a6009e879b7c822b142ed0b18cd637271ad7d3f070d5d861f13a83c868bb",
+      "src/quantbt/diagnostics/apf/research_metrics.py": "ebab63ca76eb156ab6d28b69341413e02add663dc7656fa7f36616c395e2633c"
+    },
+    "before": {
+      "free_bytes": 7465275392,
+      "free_inodes": 5617598
+    },
+    "parallel": {
+      "primary": "ed410fe19f87394490706ee7cbd893c03c0bbd0f",
+      "detached": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+      "handoff_sha256": {
+        "docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": "3b470f4dd8f91d4a47a5be29476b629018f4d04b8ebad7f925f1f9040790798a",
+        "docs/upgrades/q121-16/LIVE_ORDER_RISK_V2_ADMISSION.md": "86e5a30e87e3382d0f21244d6e5f300bf7db5f916ae22fb36e3bcf0fa5605e38",
+        "docs/adr/ADR-Q121-034-live-risk-composition.md": "e2dcee1520e841c6fb45635931ee265e2e140c2fbd165a7f53be2095776af73b",
+        "docs/adr/ADR-Q121-035-owned-protection-handoff.md": "4b56b81ba39e871b8b50c3d3aa6662e7beb89eeaa4e260921614631d5ec59484"
+      },
+      "primary_plan_hunks": [
+        "@@ -35956 +35956 @@ legacy replay, original science versions and all failure/negative evidence stay.",
+        "@@ -57356,0 +57357,21 @@ commit; revert only that new optimization through approved flags/artifact select"
+      ]
+    }
+  },
+  "commands": {
+    "regime-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "upgrade/private/ri/RI-09/apf-package-02/attempt-001/scratch/regime-v1",
+        "tests/apf_q12114/test_regime_comparison.py"
+      ],
+      "exit_code": 1,
+      "log_sha256": "c12e4994efe89b544606029f416b121eb7b5fdf0067e2ba517aed71a72289216",
+      "wall_seconds": 4.35,
+      "max_rss_kib": 189044
+    },
+    "regime-v2": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "upgrade/private/ri/RI-09/apf-package-02/attempt-001/scratch/regime-v2",
+        "tests/apf_q12114/test_regime_comparison.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "b97f5ec43b6ca69a9b0790f7650f88a18471305456a68fd38a0e7418f0063d05",
+      "wall_seconds": 4.49,
+      "max_rss_kib": 190368
+    },
+    "phase2-source-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "upgrade/private/ri/RI-09/apf-package-02/attempt-001/scratch/phase2-source-v1",
+        "tests/apf_q12114/test_regime_comparison.py",
+        "tests/diagnostics/test_quick_preflight.py",
+        "tests/diagnostics/test_quick_analysis.py",
+        "tests/apf_q12113/test_returns.py",
+        "tests/apf_q12114/test_dependence.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "2bb2b6051a9d6883e91072b6ecbc1ba3b1f9b710425cf6d8ec36b5cef6f964c1",
+      "wall_seconds": 6.15,
+      "max_rss_kib": 192320
+    },
+    "phase2-final-source": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "upgrade/private/ri/RI-09/apf-package-02/attempt-001/scratch/phase2-final-source",
+        "tests/apf_q12114/test_regime_comparison.py",
+        "tests/diagnostics/test_quick_preflight.py",
+        "tests/diagnostics/test_quick_analysis.py",
+        "tests/apf_q12113/test_returns.py",
+        "tests/apf_q12114/test_dependence.py",
+        "tests/apf_q12114/test_risk_sizing_qualification.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "2b6c8c22090662036a30891b8451206f58bf5fbf4e31ba3d44ede7a8878d6f33",
+      "wall_seconds": 7.69,
+      "max_rss_kib": 193308
+    },
+    "docs-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "tools/check_docs_links.py",
+        "--check-anchors",
+        "--file",
+        "upgrade/implement.md",
+        "--file",
+        "docs/upgrades/ri/ri-p-02-regime-comparison.md"
+      ],
+      "exit_code": 0,
+      "log_sha256": "b900fc032352d683a8d2fb3c70a765daa77146a3277a8bf7a4531f4d9075b07e",
+      "wall_seconds": 1.15,
+      "max_rss_kib": 36756
+    }
+  },
+  "custody": {
+    "event": "CUSTODY",
+    "status": "PASS",
+    "utc": "2026-11-28T00:48:01.843250+00:00",
+    "before": {
+      "bytes": 7459573760,
+      "inodes": 5617443
+    },
+    "after": {
+      "bytes": 7460003840,
+      "inodes": 5617548
+    },
+    "observed_free_bytes": 430080,
+    "allocated_scratch_bytes": 425984,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 38,
+    "reviewed_process_entries": 169,
+    "retained_bytes": 16615
+  },
+  "custody_sha256": "883f338a06b06ec3cee207eb044c6e8d74785735d9733a74a38c48e422a9eb04",
+  "parallel_exit": {
+    "q121": "ed410fe",
+    "detached": "f2636b3",
+    "handoff_sha256": "037d11d52c386d59255a3861c98c77769f7aab54c6d111696dfad6702639538e",
+    "q121_34": "tests complete, terminal custody and commit pending at this checkpoint",
+    "shared_contracts": [
+      "APF funding/normalization",
+      "native risk telemetry",
+      "unified plan"
+    ],
+    "production_overlap": [],
+    "integration": "accepted Q121 then requalify affected APF and telemetry"
+  },
+  "results": {
+    "cases_passed": 131,
+    "new_comparison_cases": 7,
+    "original_failed_attempt": "regime-v1",
+    "recovered_in": "regime-v2",
+    "route": "QuantBTDiagnostics.compare_regimes",
+    "native_telemetry": "UNAVAILABLE_FOR_EXACT_SYNTHETIC_COHORT",
+    "safety": "READ_ONLY_EXISTING_NORMALIZER_AND_MET",
+    "slot_proof": "STEP_01_PLAN_ONLY",
+    "next": "STEP_3_ADVANCE_APPROVED",
+    "coverage": [
+      "APX-01",
+      "APX-02",
+      "APX-03",
+      "APX-04",
+      "APX-05",
+      "APX-07",
+      "V11-32",
+      "V11-33",
+      "V11-34",
+      "V11-35",
+      "V12-45",
+      "V12-46",
+      "V12-48",
+      "V12-49"
+    ]
+  }
+}

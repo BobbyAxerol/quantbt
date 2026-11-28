@@ -60539,7 +60539,7 @@ gate. Review requests for outside-scope work separately.
 <a id="ri-apf-five-work-items"></a>
 ### Proposed Five-Phase RI-P Implementation Package
 
-**Status** `OWNER_APPROVED / STEP_1_COMPLETE / STEP_2_NEXT`. These are five sequential
+**Status** `OWNER_APPROVED / STEPS_1–2_COMPLETE / STEP_3_NEXT`. These are five sequential
 work items within the existing RI tracks. The proposed goal is a local,
 bounded APF delivery from qualified inputs through a causal allocation plan,
 an evidence-linked dossier and installed verification.
@@ -60613,6 +60613,25 @@ general resource displacement, live conclusions and shock-distance remain
 separate coverage.
 [RI-09 guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-09--apf-contextual-analytics-and-risk-telemetry) ·
 [Regime/APF contracts](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08)
+
+**Admission.** Attempt `001` starts from step 1 commit `a86e8d6`.
+The opt-in comparison joins one baseline-scope axis on an incumbent's
+declared decision clock, uses the existing APF archive, normalization and
+screen owners, and carries exact archive grants. Native risk in the historical
+Q121 evidence stays under its original scope. The synthetic comparison
+returns explicit unavailable native telemetry. Resources follow the package
+ceilings. The single cleanup candidate is
+`upgrade/private/ri/RI-09/apf-package-02/attempt-001/scratch`.
+
+**Exit.** The opt-in APF comparison uses exact authorized source/return
+intervals and a single opening clock. **131 source cases passed.** The
+synthetic three-sleeve oracle checks covariance and signed contributions,
+money reconciliation, separate tails, stale and terminal fields,
+future-context invariance and archive/frame parity. Native scope remains
+unavailable for the synthetic comparison. Step 3 proceeds under recorded
+approval.
+[Phase report](../docs/upgrades/ri/ri-p-02-regime-comparison.md) ·
+[Machine evidence and cleanup](../docs/upgrades/ri/ri-p-02-regime-comparison.json)
 
 <a id="ri-apf-package-3"></a>
 #### 3. RI-10 — Implement causal allocation plans and slot-evidence gates

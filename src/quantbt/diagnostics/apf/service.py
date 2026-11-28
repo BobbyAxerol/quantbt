@@ -49,12 +49,14 @@ class QuantBTDiagnostics:
             self._cache[key] = record
             self._bytes += size
 
-    def _validated_snapshot(self, runs, plan):
+    def _validated_snapshot(self, runs, plan, *, admit_manifest=None):
         if not isinstance(plan, APFPlan) or type(runs) is not tuple or any(not isinstance(r, RunKey) for r in runs):
             raise TypeError("explicit immutable run-key tuple and APFPlan required")
         if not runs or len(runs) > self.budget.max_runs or len(set(runs)) != len(runs):
             raise ResourceLimit("bounded distinct run set required; no implicit truncation")
-        catalog = self.catalog(asof_ns=plan.asof_ns, selection_mode=plan.selection_mode)
+        catalog = (self.catalog(asof_ns=plan.asof_ns, selection_mode=plan.selection_mode)
+                   if admit_manifest is None else self.source.catalog(
+                       asof_ns=plan.asof_ns, selection_mode=plan.selection_mode, admit_manifest=admit_manifest))
         bundles = catalog.snapshot(runs)
         if tuple(b.manifest.key for b in bundles) != runs:
             raise EvidenceError("source snapshot must preserve exact requested identities/order")
@@ -156,6 +158,13 @@ class QuantBTDiagnostics:
             from .attribution import reconcile_joint_attributions
             return reconcile_joint_attributions(compared, replays=replays, attributions=attributions)
         return compared
+
+    def compare_regimes(self, *, plan, comparison, access, risk_comparison=None):
+        """Compare authorized same-capital APF inputs by one point-in-time axis."""
+        from .regime_comparison import compare_regimes
+
+        return compare_regimes(self, plan=plan, comparison=comparison, access=access,
+                               risk_comparison=risk_comparison)
 
     def apf(self, *, runs, plan, **options):
         """APF alias into the same service, not a second numerical implementation."""
