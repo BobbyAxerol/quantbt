@@ -1646,6 +1646,40 @@
         "coverage.2.status": "SCOPED_PASS"
       },
       "level": "SCOPED"
+    },
+    "next-local-original-economics": {
+      "receipt": "docs/upgrades/ri/ri-next-local-p02-economics-controls.json",
+      "receipt_sha256": "ce26edd3c62ba1f6968e29f95a47ec9198bcd225954145577cd6da42fdcb20af",
+      "source_artifact_pins": {
+        "baseline": {
+          "ri": "3fd75456d70847fa811317a1302812f001b1aa2e",
+          "q121": "7303f3e63939ecd816c4d4ea8c38c111195b72d8",
+          "candidate_commit": "78daf16e00f8afe009af26f8dae75f806efaa10c",
+          "candidate_tree": "68b38304e00b2f2fbb0d0b4aaf59f4731f56d472",
+          "source_pack": {
+            "sha256": "32f7fb5813e85ea87e173401c4d6f8ab36b9ed4e62c96d0a213bb2e092fd224c",
+            "bytes": 1401482,
+            "candidate_commit": "78daf16e00f8afe009af26f8dae75f806efaa10c",
+            "candidate_tree": "68b38304e00b2f2fbb0d0b4aaf59f4731f56d472",
+            "exact_parents": [
+              "7303f3e63939ecd816c4d4ea8c38c111195b72d8",
+              "3fd75456d70847fa811317a1302812f001b1aa2e"
+            ]
+          }
+        },
+        "archive": "0eb56d4bef7ad1fde37366b86ad6fa3715d030b03c3276301fda5c98afc08bb1",
+        "request": "468ae78615edf7088324c2bbc31462949e41ad952cfea4c0e3c831b4ea59fdc2"
+      },
+      "path": "EndpointConfig, canonical intrabar sizing and retained cost/funding readback",
+      "contract_profile": "Two original contract-matched P-TA policy arms and separate controlled sizing/native funding",
+      "data_role": "historical development plus independent typed sizing arithmetic",
+      "oracle": "1308 fills, 500/250 typed operands, exact +20 posting",
+      "observed": "33 targeted cases per environment, original account reconciliation and no replay",
+      "exact_receipt_pointers": {
+        "coverage.1.status": "SCOPED_PASS",
+        "coverage.3.status": "SCOPED_PASS"
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -4277,10 +4311,12 @@
         "RI-02"
       ],
       "expected": "One-way fee/legacy alias, 2000 notional×4bps=0.8; funding actual events no double debit",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "next-local-original-economics"
+      ],
       "open_items": {
         "owners": [
           "RI-02"
@@ -4290,7 +4326,8 @@
         },
         "prior_open_receipts": [
           "ri-02-quick-report"
-        ]
+        ],
+        "cost_size_scope": "Exact one-way rates and 1,308 original TA fill fees; 2,000 USD entry costs 0.80 USD."
       }
     },
     {
@@ -4301,10 +4338,12 @@
         "RI-02"
       ],
       "expected": "Sizing 500 vs intentionally 250 from two typed fractions; no ambiguous scaling or false linearity",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "next-local-original-economics"
+      ],
       "open_items": {
         "owners": [
           "RI-02"
@@ -4314,7 +4353,8 @@
         },
         "prior_open_receipts": [
           "ri-02-quick-report"
-        ]
+        ],
+        "cost_size_scope": "Compiled 500/250 notional path with distinct sizing factors; original 500 receipt and unavailable 250 original fill."
       }
     },
     {
@@ -4326,10 +4366,12 @@
         "RI-10"
       ],
       "expected": "Cross-endpoint same contract/facts parity, different execution paths explain divergence; no force NAV match",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "next-local-original-economics"
+      ],
       "open_items": {
         "owners": [
           "RI-02",
@@ -4341,7 +4383,8 @@
         },
         "prior_open_receipts": [
           "ri-02-quick-report"
-        ]
+        ],
+        "cost_size_scope": "Exact common TA study contract; distinct compiled sizing and native funding contracts require separate matching."
       }
     },
     {
@@ -6985,7 +7028,8 @@
         "research-mechanism",
         "native-capture",
         "transition",
-        "funded-linear-settlement"
+        "funded-linear-settlement",
+        "next-local-original-economics"
       ],
       "open_items": {
         "owners": [
@@ -7000,7 +7044,8 @@
           "ri-04-quick-report",
           "ri-05-evidence-report"
         ],
-        "native_lifecycle_scope": "Original scoped controls. Joint funded opportunity and intent roster, corrected payments and broader profiles remain open."
+        "native_lifecycle_scope": "Original scoped controls. Joint funded opportunity and intent roster, corrected payments and broader profiles remain open.",
+        "cost_size_scope": "Funding estimate, entitlement/receipt, final payment and original recognized currency counts stay separate."
       },
       "guide_gate": "P0"
     },
@@ -7053,7 +7098,8 @@
         "ri-05-evidence-report:0",
         "research-mechanism",
         "transition",
-        "funded-linear-settlement"
+        "funded-linear-settlement",
+        "next-local-original-economics"
       ],
       "open_items": {
         "owners": [
@@ -7065,7 +7111,8 @@
           "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
         },
         "prior_open_receipts": [],
-        "native_lifecycle_scope": "Original scoped controls. Joint funded opportunity and intent roster, corrected payments and broader profiles remain open."
+        "native_lifecycle_scope": "Original scoped controls. Joint funded opportunity and intent roster, corrected payments and broader profiles remain open.",
+        "cost_size_scope": "Prepared 500/250 units match initial equity basis; native 500 original qualification is retained."
       },
       "guide_gate": "P1"
     },

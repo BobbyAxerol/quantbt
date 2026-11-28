@@ -63385,6 +63385,25 @@ has advance approval.
 <a id="ri-next-local-p02-economics-controls"></a>
 #### Phase 2 — RI-02/04 fee, funding and sizing
 
+**Entry** `IN_PROGRESS` after RI `3fd7545`. Q121 /59 `7303f3e`
+is terminal. Pin the existing public TA profile and sealed Mode 4
+account archive, the existing 0.0008 legacy alias control, the
+chronological percent-equity producer receipt and one original
+Q121-12 funding request/journal. Verify the 500 and 250 quote sizing
+operands with the active sizing compiler. Join actual fills only
+where the original typed request and fill remain attributable.
+The original lab request, absent matching fill witnesses and a
+non-equivalent execution contract retain explicit open dispositions.
+Q121 owns account, fill, funding and closed-action scope. RI owns
+the cold comparison and evidence receipts. Compose terminal Q121
+before RI with separate plan hunks. Use one runner, 176 MiB
+incremental including 32 MiB retained, 1 GiB RSS, 240 seconds per
+command and a 5 GiB reserve. Review isolated Git, build, consumer
+and cold test scratch. Keep the original producer, account
+and archive untouched.
+[P-TA source receipt](../docs/upgrades/q121-16-3/TA_STUDY_RESULTS.md) ·
+[Q121 /59 handoff](../docs/upgrades/q121-16/PHYSICAL_ACTION_SCOPE_REPORT.md)
+
 6. Freeze the original public round-trip cost and typed sizing requests and journals.
 7. Check the 2,000 notional × 4 bps one-way fee and legacy alias against the owner.
 8. Trace 500 versus 250 through distinct typed fraction bases to actual fills.
@@ -63394,6 +63413,26 @@ has advance approval.
 **Exit.** Fee, sizing and booking reconcile on the declared basis.
 [Guide §2.3](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
 INT-04/05/06, V12-39/41.
+
+**Local exit and open evidence.** Two original P-TA audit arms
+reconcile all 1,308 fill fees to the retained paths. The original
+2,000 USD entry pays 0.80 USD. The legacy round-trip alias and
+explicit one-way value resolve to 4 bps. The typed compiler yields
+500 and 250 USD from distinct allocation and entry factors. The
+500 USD case has original Numba, reference and native parity with
+an exact request fingerprint. The matched original 250 USD fill
+remains open. The native funding estimate and entitlement post
+zero, with the original payment posting +20 counts at clock 20.
+Source and both installations pass 33 targeted cases each and
+reopen byte-identical receipts. Cleanup verifies 113 paths and
+observes +103,424,000 free bytes with zero scratch. The register
+has 178 scoped and 38 unestablished rows. **Debt** for wider
+currency and sizing combinations belongs to RI. **Gaps** for the
+original 250 USD fill and financial parity across execution
+contracts belong to Q121 and the study owner. The local scope
+requires no further approval. Phase 3 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-next-local-p02-economics-controls.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-next-local-p02-economics-controls.json)
 
 <a id="ri-next-local-p03-opportunity-lineage"></a>
 #### Phase 3 — RI-05/10 opportunity funnel and all-origin economics
