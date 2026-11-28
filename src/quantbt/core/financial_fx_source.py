@@ -27,6 +27,26 @@ def _request_budget(value):
     if size>16*1024**2:
         raise OutcomeUnavailable('original FX input exceeds16MiB payload')
 
+def _original_fx_component(executed, request):
+    from .financial_audit import FinancialAuditedReplayRequestV2
+    from .financial_execution_binding import FinancialExecutedBindingV1, _component
+    from .financial_stream_binding import FinancialExecutedBindingV2
+    from .financial_transport import FinancialExecutionRequestV1
+
+    exact_types = FinancialAuditedReplayRequestV2, FinancialExecutionRequestV1
+    if type(executed) is FinancialExecutedBindingV2:
+        require(type(request) is tuple and request and all(type(row) in exact_types for row in request),
+                'the complete immutable original stream request chain is required for action FX')
+        _request_budget(request)
+        executed.request.validate_request_chain(request)
+        return _component(request[-1])[0]
+    require(type(executed) is FinancialExecutedBindingV1 and type(request) in exact_types,
+            'the exact original typed audited request is required for FX authority')
+    _request_budget(request)
+    executed.request.validate_request(request)
+    return _component(request)[0]
+
+
 @dataclass(frozen=True,slots=True,kw_only=True)
 class FinancialActionFxSourceV1:
     segment:FinancialActionSegmentV1
@@ -41,23 +61,18 @@ class FinancialActionFxSourceV1:
         self._fields();object.__setattr__(self,'identity',_digest(self._payload()))
 
     def _fields(self):
-        from .financial_audit import FinancialAuditedReplayRequestV2
-        from .financial_transport import FinancialExecutionRequestV1
         require(type(self) is FinancialActionFxSourceV1 and type(self.segment) is FinancialActionSegmentV1
             and (self.clock_binding is None or type(self.clock_binding) is FinancialClockBindingV2)
             and type(self.policy) is FinancialActionFxPolicyV1,
             'exact executed action/clock/FX policy composition required')
-        require(type(self.request) in (FinancialAuditedReplayRequestV2,FinancialExecutionRequestV1),
-            'the exact original typed audited request is required for FX authority')
-        _request_budget(self.request)
         self.segment.validate();self.policy.validate()
         executed=self.segment.binding.executed
-        executed.request.validate_request(self.request)
+        component = _original_fx_component(executed, self.request)
         if self.clock_binding is not None:
             self.clock_binding.validate()
             require(self.clock_binding.executed==executed,'FX clock differs from the actual before-bound execution')
             self.clock_binding.clock.bind_pages(self.segment.pages)
-        elif any(getattr(self.component,name) is not None for name in ('carry_bundle','product_bundle','order_bundle')):
+        elif any(getattr(component,name) is not None for name in ('carry_bundle','product_bundle','order_bundle')):
             raise OutcomeUnavailable('dynamic FX owner requires its actual native dispatch clock')
         if self.chronology is not None:
             require(type(self.chronology) is FinancialCarryChronologyV1,'exact observed carry chronology required')
@@ -89,7 +104,8 @@ class FinancialActionFxSourceV1:
     @property
     def component(self):
         from .financial_execution_binding import _component
-        return _component(self.request)[0]
+        request = self.request[-1] if type(self.request) is tuple else self.request
+        return _component(request)[0]
     @property
     def pages(self):return self.segment.pages
     @property
@@ -104,7 +120,9 @@ class FinancialActionFxSourceV1:
         self._fields();require(self.identity==_digest(self._payload()),'actual FX source content identity mismatch')
     def to_metadata(self):
         self.validate()
-        return dict(**self._payload(),identity=self.identity,request_binding_role='BEFORE_ORIGINAL_EXECUTION',
+        role = ('BEFORE_ORIGINAL_EXECUTION_AND_SUFFIX_ADMISSION' if type(self.request) is tuple
+                else 'BEFORE_ORIGINAL_EXECUTION')
+        return dict(**self._payload(),identity=self.identity,request_binding_role=role,
             fixing_authority='ACTUAL_NATIVE_CLOCK' if self.clock_binding else 'STATIC_NATIVE_JOURNAL_WITH_BOUND_CONSTANT_FX_INPUT',
             lens='EXPLICIT_REPORTING_BASIS_SAME_PREDECLARED_ACTION_MEMBERSHIP',
             native_cash_or_matching_changed=False,report_time_financial_executions=0)
@@ -121,10 +139,8 @@ def _restore(segment,request,clock,chronology,revised,policy,identity):
 def capture_action_fx_source(result,request,*,policy=None):
     from .financial_funded_outcome_source import _chronology
     from .financial_revision_source import _reads
-    from .financial_execution_binding import _component
     segment=capture_action_segment(result)
-    segment.binding.executed.request.validate_request(request)
-    component=_component(request)[0]
+    component=_original_fx_component(segment.binding.executed,request)
     clock=result.metadata.get(METADATA_KEY)
     if clock is None:
         if any(getattr(component,name) is not None for name in ('carry_bundle','product_bundle','order_bundle')):

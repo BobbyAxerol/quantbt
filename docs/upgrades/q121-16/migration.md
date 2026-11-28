@@ -1,5 +1,13 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**Observed action FX after financial restore /41.**
+Call `result.with_action_fx_basis((root_request, first_append, ...))` on the
+finalized audited financial stream result. Pass the complete typed requests
+in their admitted order, including the original root used for restore. The
+same API accepts the original single typed request for ordinary audit replay.
+The report derives observed FX costs from native operation and price clocks.
+See the exact artifacts and controls in the [scope report](RESTORED_ACTION_FX_REPORT.md).
+
 **Native immediate maintenance reduction /40.**
 Use the exact local native/core pair in the [scope report](NATIVE_MAINTENANCE_IOC_REPORT.md).
 Import `maintenance_check` from `quantbt.core.order_maintenance` and include

@@ -1,5 +1,12 @@
 # Current OHLCV execution and reporting matrix
 
+**Observed action FX after financial restore /41.**
+[Report](RESTORED_ACTION_FX_REPORT.md), [result](restored_action_fx_result.json).
+
+| Surface | Authority | Qualified result |
+|---|---|---|
+| Explicit native audit fill replay and finalized financial stream | Original account membership, all before-admission requests, actual clock and retained original/revised books | Corrected foreign linear product, pending payable across restore, original and corrected funding, actual native spot conversion and closed-action net from cash. |
+
 **Native immediate maintenance reduction /40.**
 [Report](NATIVE_MAINTENANCE_IOC_REPORT.md), [result](native_maintenance_ioc_result.json).
 

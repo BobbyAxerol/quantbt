@@ -57354,6 +57354,16 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Observed action FX after financial restore /2026-11-28UTC.**
+[Admission](../docs/upgrades/q121-16/RESTORED_ACTION_FX_ADMISSION.md),
+[report](../docs/upgrades/q121-16/RESTORED_ACTION_FX_REPORT.md) and
+[result](../docs/upgrades/q121-16/restored_action_fx_result.json).
+The existing FX lens validates each original request in a finalized stream
+and reads the actual audited dispatch clock. The retained native product
+payable, observed funding correction and spot conversion join the closed
+action on original request and restore. This advances R1/R2/R2B/R3/R6/R8/R10.
+Full outcome, execution and artifact acceptance remain OPEN.
+
 **Native immediate maintenance reduction /2026-11-28UTC.**
 [Admission](../docs/upgrades/q121-16/NATIVE_MAINTENANCE_IOC_ADMISSION.md),
 [report](../docs/upgrades/q121-16/NATIVE_MAINTENANCE_IOC_REPORT.md) and

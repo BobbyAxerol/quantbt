@@ -1,5 +1,12 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**Observed action FX after financial restore /41, 28 November 2026 UTC.**
+[Report](RESTORED_ACTION_FX_REPORT.md), [result](restored_action_fx_result.json)
+and [admission](RESTORED_ACTION_FX_ADMISSION.md). The explicit FX lens can
+read the exact finalized original request chain of a restored financial
+owner. The example composes corrected fill, funding revision, product claim
+recovery and actual foreign cash conversion. Broader ownership remains OPEN.
+
 **Native immediate maintenance reduction /40, 28 November 2026 UTC.**
 [Report](NATIVE_MAINTENANCE_IOC_REPORT.md), [result](native_maintenance_ioc_result.json)
 and [admission](NATIVE_MAINTENANCE_IOC_ADMISSION.md). A declared maintenance

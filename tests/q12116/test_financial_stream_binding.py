@@ -93,6 +93,21 @@ def test_root_and_suffix_keep_distinct_before_roles_and_native_predecessor():
     assert binding.to_metadata()["role"]=="AFTER_ADMITTED_STREAM_GENERATION"
     assert binding.request.closing_ns==50 and binding.request.opening_ns==-10
 
+def test_action_fx_request_chain_requires_finalized_exact_root_and_suffix():
+    native, data, root, latest, *_ = output()
+    with pytest.raises(OutcomeUnavailable, match="finalized native stream"):
+        complete_financial_stream_binding(native).request.validate_request_chain((root, latest))
+    data["finalized"] = True
+    actual = complete_financial_stream_binding(native).request
+    actual.validate_request_chain((root, latest))
+    for incomplete in (latest, (latest,), [root, latest], (root, latest, latest)):
+        with pytest.raises(OutcomeInvalid, match="complete immutable original stream request chain"):
+            actual.validate_request_chain(incomplete)
+    for wrong in ((latest, root), (replace(root, profile_revision=9), latest),
+                  (root, replace(latest, fx=(replace(latest.fx[0], value=3.),)))):
+        with pytest.raises(OutcomeInvalid, match="changed across original execution"):
+            actual.validate_request_chain(wrong)
+
 @pytest.mark.parametrize("value",[True,-1,1.0,1<<64,"1"])
 def test_input_clock_rejects_coercion_and_out_of_range(value):
     with pytest.raises(OutcomeInvalid):FinancialInputClockV2(operation_id=1,source_id=value,source_sequence=0).values()

@@ -13914,6 +13914,15 @@
       "status": "OWNER_APPROVED_RECOVERY_PASS_ORIGINAL_FAIL_RETAINED"
     }
   ],
+  "restored_action_fx": {
+    "full_inherited_custody_passed": false,
+    "report": "docs/upgrades/q121-16/RESTORED_ACTION_FX_REPORT.md",
+    "result": "docs/upgrades/q121-16/restored_action_fx_result.json",
+    "result_sha256": "7e6635ced460ba04383011e34188c7f29ab1c66b5ecad429ef0372b991c03107",
+    "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "rust_owned_source_completion": {
     "actual_accounts": 40,
     "actual_stopped_prefixes": 5,

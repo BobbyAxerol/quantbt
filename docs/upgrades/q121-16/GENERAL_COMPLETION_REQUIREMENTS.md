@@ -109,3 +109,14 @@ partial fills and missed liquidity keep their actual native positions
 and cash effects. Unknown collateral can veto its own pool while leaving
 an independent isolated owner eligible. General liquidation, FX
 settlement, async behavior, hedge and outcome/restore remain OPEN.
+
+## Observed action FX after financial restore /41
+
+[Report](RESTORED_ACTION_FX_REPORT.md) and [result](restored_action_fx_result.json)
+advance R1, R2, R2B, R3, R6, R8 and R10. The observed-FX lens accepts the
+complete typed original chain of a finalized financial owner. The actual
+corrected foreign product, funding payment and subsequent adjustment keep
+their own monetary roots. A real claim payable survives checkpoint restore
+and resolves before the remaining foreign cash is converted. General
+imported lifetime, shared strategy/package outcomes, FX and margin
+execution remain OPEN.

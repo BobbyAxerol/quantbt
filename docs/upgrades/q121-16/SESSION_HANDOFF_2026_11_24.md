@@ -1,5 +1,14 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Observed action FX after financial restore /41, 28 November 2026 UTC.**
+[Report](RESTORED_ACTION_FX_REPORT.md), [result](restored_action_fx_result.json)
+and [admission](RESTORED_ACTION_FX_ADMISSION.md). The completed native suffix
+had the correct cash but the report raised on a missing stream request
+validator. The repaired lens verifies every admitted original request,
+then reduces the saved native journal and clock. See the report for the
+artifact and final custody results. General outcome, FX, async and hedge stay
+OPEN. CI, release and default promotion await approval.
+
 **Native immediate maintenance reduction /40, 28 November 2026 UTC.**
 [Report](NATIVE_MAINTENANCE_IOC_REPORT.md), [result](native_maintenance_ioc_result.json)
 and [admission](NATIVE_MAINTENANCE_IOC_ADMISSION.md). The opt-in native check

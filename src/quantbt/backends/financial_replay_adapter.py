@@ -28,7 +28,7 @@ class NativeFinancialReplayResult:
         return with_financial_action_history(self, previous_results)
 
     def with_action_fx_basis(self,original_request,*,policy=None):
-        """Attach qualified original FX fixings to the same native action view."""
+        """Attach qualified FX fixings from an original request or finalized stream request tuple."""
         from ..core.financial_action_fx import with_action_fx_basis
         return with_action_fx_basis(self,original_request,policy=policy)
 
