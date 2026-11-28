@@ -1,0 +1,582 @@
+{
+  "schema": "quantbt.ri.apf_package_step.v1",
+  "step": 5,
+  "status": "SCOPED_COMPLETE",
+  "owner_approval": "ADVANCE_APPROVED_STEPS_1_TO_5",
+  "admission": {
+    "event": "ADMITTED_PACKAGE_STEP",
+    "utc": "2026-11-28T00:58:12.832252+00:00",
+    "step": 5,
+    "ri": "6a0381eb3c126c45e73ba2d6974c167e22164c81",
+    "q121_base": "353fa51",
+    "budget": {
+      "peak_bytes": 1073741824,
+      "reserve_bytes": 5368709120,
+      "scratch_bytes": 1006632960,
+      "retained_bytes": 67108864,
+      "workers": 1,
+      "rss_bytes": 1073741824,
+      "timeout_seconds": 180
+    },
+    "scratch": [
+      "upgrade/private/ri/RI-12/apf-package-05/attempt-001/scratch"
+    ],
+    "inputs": {
+      "AGENTS.md": "313c9f939c1e6762d777db3b17f2e1fc59e0bbd426b67a8729367bebc0a16b42",
+      "docs/BUILD_TEST_CLEANUP.md": "1e8ad444bb1cb539578a82e1983270dc7cef0cceabffb2870296e01c23a4f086",
+      "docs/upgrades/ri/ri-p-01-slot-inventory.json": "beb38c24162ed4f95de1ed027c93ba20c8811bdcfebbb391ffba3f69c438e8a2",
+      "docs/upgrades/ri/ri-p-02-regime-comparison.json": "f25da5c989eab57d729a3ca9eeaa484ec60f306e1aa5e02e2a76e331cb59e63d",
+      "docs/upgrades/ri/ri-p-03-causal-allocation.json": "a3a31a8f2c04b257ce4bb1413394d684379e7d26a3959a0aa2dcca147103f23c",
+      "docs/upgrades/ri/ri-p-04-apf-dossier.json": "a583f2be04cc1241ad331bbb51f8aaa59805f646172ccf2d2934118fa65fb35a",
+      "docs/upgrades/ri/ri-11-quick-report.json": "3d7b85a96ee254163c8dd8e49106d061873723ab978cd7d725232c440521b8bd",
+      "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+      "examples/regime_intelligence_apf.py": "3b58bf16e218ec818af397d43a31cdbde5e72d361726183be27d067709e2aa5d",
+      "pyproject.toml": "53079d65a14039a2cf7c2cec65fea817146c6d4940f657b83f6016131b00d404",
+      "MANIFEST.in": "fb2a92df196d3391a1fa99c22c745a2a864becdd7d571bf392e2703359bd72a3",
+      "README.md": "54abf256ff55d79092321659a3050381db597119c8eead37a6f929d67e145871",
+      "LICENSE": "de4547bb06fe67e03ed7f367f0b35be5803d842814c672b3f42fd108b80c8dc1",
+      "CHANGELOG.md": "839939257a3d51e3ebae3c86cd4b038073fa676b289fd55a98d541b33bcee4bf",
+      "src/quantbt/diagnostics/apf/__init__.py": "445d810cb69f37a6e0d09c05d386039bf862a393aa712ea2f309c39cfbd22f20",
+      "src/quantbt/diagnostics/apf/__main__.py": "2c3511d8c861d4366ff37fbea9e70c6e2f9abaeba10a05f31a19c1bd9ed32551",
+      "src/quantbt/diagnostics/apf/service.py": "27b49fc0b6f1def362b662635cc65135be472941ce148793c18fbc367b566a94",
+      "src/quantbt/diagnostics/apf/regime_contracts.py": "72d21842f9ec017bd16e5d75f3fbd5a81c207f5c888f2c73aa6c5de738e7b84f",
+      "src/quantbt/diagnostics/apf/regime_comparison.py": "83c807008b04d3a3f75dbb1b2ffda8638eee918b1e376917a3418f7b271af734",
+      "src/quantbt/diagnostics/apf/regime_statistics.py": "7927f0595a48cf22a2780001e4293693cbd2d8c3462168c2fd12bf506c159d48",
+      "src/quantbt/diagnostics/apf/regime_allocation.py": "395335e0d50b9bf137ef9a3fc658d0ccfe6450a00a0e6a1326b3bde57e3c4832",
+      "src/quantbt/diagnostics/apf/regime_dossier.py": "0b9853e119f4065b514b55c69b40bda66b03ccf3ad23e6ae274abb75071b1a6c",
+      "src/quantbt/diagnostics/apf/regime_cli.py": "2fa3d29927ea5b2a42401fb53ad955483843fffcc1c31650e4915eb84649b5aa"
+    },
+    "before": {
+      "free_bytes": 7809482752,
+      "free_inodes": 5622102
+    },
+    "parallel": {
+      "primary": "ed410fe19f87394490706ee7cbd893c03c0bbd0f",
+      "detached": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+      "handoff_sha256": {
+        "docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": "037d11d52c386d59255a3861c98c77769f7aab54c6d111696dfad6702639538e",
+        "docs/upgrades/q121-16/LIVE_ORDER_RISK_V2_ADMISSION.md": "86e5a30e87e3382d0f21244d6e5f300bf7db5f916ae22fb36e3bcf0fa5605e38",
+        "docs/adr/ADR-Q121-034-live-risk-composition.md": "59b3479cc424499dfbc4f77998e49a3121bf563b986572def1a627f5454fa376",
+        "docs/adr/ADR-Q121-035-owned-protection-handoff.md": "32cd9cb6480d9a1bf96d782b98ed12884d1a3a8aacffe3231ef26e534022e44e"
+      },
+      "primary_plan_hunks": [
+        "@@ -35956 +35956 @@ legacy replay, original science versions and all failure/negative evidence stay.",
+        "@@ -57356,0 +57357,27 @@ commit; revert only that new optimization through approved flags/artifact select"
+      ]
+    }
+  },
+  "commands": {
+    "final-source-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "upgrade/private/ri/RI-12/apf-package-05/attempt-001/scratch/final-source-v1",
+        "tests/apf_q12114/test_regime_comparison.py",
+        "tests/apf_q12114/test_regime_allocation.py",
+        "tests/apf_q12114/test_regime_dossier.py",
+        "tests/apf_q12114/test_joint_replay.py",
+        "tests/apf_q12114/test_risk_sizing_qualification.py",
+        "tests/apf_q12114/test_bridge.py",
+        "tests/apf_q12113/test_returns.py",
+        "tests/apf_q12113/test_sources.py",
+        "tests/apf_q12113/test_consumer_wrappers.py",
+        "tests/diagnostics/test_quick_analysis.py",
+        "tests/diagnostics/test_quick_dossier.py",
+        "tests/diagnostics/test_quick_preflight.py",
+        "tests/contracts/test_q121_information_vintages.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "a88801acfbee8998ace79f64c32df3d9a8142b03f4c52a1229ecf0717ae9097d",
+      "wall_seconds": 19.94,
+      "max_rss_kib": 196500
+    },
+    "offline-producer-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "upgrade/private/ri/RI-12/apf-package-05/attempt-001/package_and_consume.py",
+        "build"
+      ],
+      "exit_code": 0,
+      "log_sha256": "d8b077ffe9e6abf764ae60cb933364120cfb2f004bfc32eba1bfae1fa4e8b8aa",
+      "wall_seconds": 6.81,
+      "max_rss_kib": 34816
+    },
+    "final-public-source": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "upgrade/private/ri/RI-12/apf-package-05/attempt-001/package_and_consume.py",
+        "source"
+      ],
+      "exit_code": 1,
+      "log_sha256": "8223682316fcddf91b7f88f98ed3342eb0239f64789d805fa8d8c80b08417439",
+      "wall_seconds": 3.01,
+      "max_rss_kib": 169888
+    },
+    "legacy-serializer-diagnosis": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "-c",
+        "\nfrom pathlib import Path\nfrom hashlib import sha256\nimport json\nfrom quantbt.diagnostics.apf import DirectoryEvidenceSource, QuantBTDiagnostics, RunKey\nfrom quantbt.diagnostics.apf.__main__ import _plan\np=Path(\"upgrade/private/ri/RI-11/attempt-001/examples/sdist-wheel-v2\")\na=(p/\"legacy-apf.json\").read_bytes()\nout=QuantBTDiagnostics(DirectoryEvidenceSource(p/\"archive\")).apf(plan=_plan(json.loads((p/\"plan.json\").read_bytes())),runs=(RunKey(**json.loads((p/\"run.json\").read_bytes())),))\nb=out.to_json().encode()\nprint(\"archive_length\",len(a),\"result_length\",len(b),\"ends_lf\",a.endswith(b\"\\n\"),b.endswith(b\"\\n\"))\nprint(\"raw\",sha256(a).hexdigest(),sha256(b).hexdigest(),\"strip_equal\",a.rstrip(b\"\\n\") == b.rstrip(b\"\\n\"),\"semantic_equal\",json.loads(a)==json.loads(b))\nif json.loads(a)!=json.loads(b):\n x,y=json.loads(a),json.loads(b)\n for k in set(x)|set(y):\n  if x.get(k)!=y.get(k): print(\"changed\",k)\n"
+      ],
+      "exit_code": 0,
+      "log_sha256": "ad31363541fb2614f850e247511185d6bd98ac74c9d970585afdd40c973e434c",
+      "wall_seconds": 1.92,
+      "max_rss_kib": 166640
+    },
+    "final-public-source-v2": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "upgrade/private/ri/RI-12/apf-package-05/attempt-001/package_and_consume.py",
+        "source"
+      ],
+      "exit_code": 0,
+      "log_sha256": "b90af8abc206e483fded020cc575b46a1d0b632fde453f4f121b4249462cbbef",
+      "wall_seconds": 6.38,
+      "max_rss_kib": 172432
+    },
+    "installed-wheel-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "upgrade/private/ri/RI-12/apf-package-05/attempt-001/package_and_consume.py",
+        "wheel"
+      ],
+      "exit_code": 0,
+      "log_sha256": "9e0e2a50131b0261220b8d27cd611483a52493f05306eaae06cf055d73516ffa",
+      "wall_seconds": 8.54,
+      "max_rss_kib": 180380
+    },
+    "installed-sdist-wheel-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "upgrade/private/ri/RI-12/apf-package-05/attempt-001/package_and_consume.py",
+        "sdist-wheel"
+      ],
+      "exit_code": 0,
+      "log_sha256": "de2d86ddadebf4b7077749436c971d5effcdfd5dbcbb292867bd8cde58a24249",
+      "wall_seconds": 8.81,
+      "max_rss_kib": 180192
+    },
+    "final-layout-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "upgrade/private/ri/RI-11/attempt-001/layout_probe.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "96a66ad94b5a21ea5bad1430f4927cb6be89576bcce7fa85c0f5cda90d710755",
+      "wall_seconds": 1.89,
+      "max_rss_kib": 160480
+    },
+    "completion-audit-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "upgrade/private/ri/RI-12/apf-package-05/attempt-001/audit_package.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "ad460a9bd09934f96cc7f41fc4d0a409a6ee0840b7ca9ff1ab36df6cd4bff169",
+      "wall_seconds": 0.22,
+      "max_rss_kib": 16556
+    },
+    "docs-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "tools/check_docs_links.py",
+        "--check-anchors",
+        "--file",
+        "upgrade/implement.md",
+        "--file",
+        "docs/diagnostics/RI_APF_DOSSIER.md",
+        "--file",
+        "docs/upgrades/ri/ri-p-01-slot-inventory.md",
+        "--file",
+        "docs/upgrades/ri/ri-p-02-regime-comparison.md",
+        "--file",
+        "docs/upgrades/ri/ri-p-03-causal-allocation.md",
+        "--file",
+        "docs/upgrades/ri/ri-p-04-apf-dossier.md",
+        "--file",
+        "docs/upgrades/ri/ri-p-05-qualification.md"
+      ],
+      "exit_code": 0,
+      "log_sha256": "76929b6e1fbbc53f9571b65d41ac0969563e635ad4f0572d27763abefb82eac5",
+      "wall_seconds": 1.06,
+      "max_rss_kib": 36840
+    }
+  },
+  "custody": {
+    "event": "CUSTODY",
+    "status": "PASS",
+    "utc": "2026-11-28T01:03:36.254072+00:00",
+    "before": {
+      "bytes": 7701848064,
+      "inodes": 5614868
+    },
+    "after": {
+      "bytes": 7765594112,
+      "inodes": 5620108
+    },
+    "observed_free_bytes": 63746048,
+    "allocated_scratch_bytes": 63741952,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 168,
+    "reviewed_process_entries": 173,
+    "retained_bytes": 8279135
+  },
+  "custody_sha256": "1034fef8fabe052e60b86864e93ef9d50837068e4920195091b232467f7623ed",
+  "results": {
+    "utc": "2026-11-28T01:02:22.117672+00:00",
+    "steps_verified": [
+      {
+        "step": 1,
+        "commit": "a86e8d6",
+        "report": "docs/upgrades/ri/ri-p-01-slot-inventory.json",
+        "report_sha256": "beb38c24162ed4f95de1ed027c93ba20c8811bdcfebbb391ffba3f69c438e8a2",
+        "tests": 92
+      },
+      {
+        "step": 2,
+        "commit": "86487cc",
+        "report": "docs/upgrades/ri/ri-p-02-regime-comparison.json",
+        "report_sha256": "f25da5c989eab57d729a3ca9eeaa484ec60f306e1aa5e02e2a76e331cb59e63d",
+        "tests": 131
+      },
+      {
+        "step": 3,
+        "commit": "0f51afc",
+        "report": "docs/upgrades/ri/ri-p-03-causal-allocation.json",
+        "report_sha256": "a3a31a8f2c04b257ce4bb1413394d684379e7d26a3959a0aa2dcca147103f23c",
+        "tests": 60
+      },
+      {
+        "step": 4,
+        "commit": "6a0381e",
+        "report": "docs/upgrades/ri/ri-p-04-apf-dossier.json",
+        "report_sha256": "a583f2be04cc1241ad331bbb51f8aaa59805f646172ccf2d2934118fa65fb35a",
+        "tests": 56
+      }
+    ],
+    "retained_origins": [
+      "admitted package goals and independent synthetic records",
+      "retained archives with exact grants",
+      "no new candidate proof required for blocked optional native profile"
+    ],
+    "package_source_commit": "6a0381eb3c126c45e73ba2d6974c167e22164c81",
+    "source_cases_passed": 438,
+    "production_changes_after_package_source": 0,
+    "package_manifest_sha256": "96b1a6a95559ee19164a25a470d4232235a35dfea14a1b4602e81c0a7eb63921",
+    "package_members": 762,
+    "wheel_record_members": {
+      "wheel": 767,
+      "sdist-wheel": 767
+    },
+    "artifacts": {
+      "wheel": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/apf-package-05/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "ccd2b1dba0b95c6d2ff240aaaf7d5ea400f97efde6128e94fb0640f6d78f17ae",
+        "bytes": 2342567
+      },
+      "sdist": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/apf-package-05/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "fbf0629c65817170d5e282d8944180d7543cf606219eb6ef2b4b885c32211ba4",
+        "bytes": 1977253
+      },
+      "sdist-wheel": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/apf-package-05/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "ccd2b1dba0b95c6d2ff240aaaf7d5ea400f97efde6128e94fb0640f6d78f17ae",
+        "bytes": 2342567
+      }
+    },
+    "targets": {
+      "source": {
+        "kind": "source",
+        "core_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/src/quantbt/__init__.py",
+        "core_version": "1.2.1",
+        "dependencies": {
+          "numpy": "2.2.6",
+          "pandas": "2.3.3",
+          "numba": "0.65.1",
+          "llvmlite": "0.47.0"
+        },
+        "export_hashes": {
+          "dossier.json": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+          "report.md": "c5afc24581cdef85456d085ccf4d62122fb117e2c0e4cc64d8bb0f1622126775",
+          "ri_manifest.json": "ca5b7b044fd878d08daf29a6e200452af5ae11ebbc0542aed4f6eaf8f716b55d",
+          "COMMITTED": "67c842095c7b505a83aa565cfd2016342138c123a17edf17ba99a3a892a95842"
+        },
+        "dossier_identity": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+        "legacy_apf_sha256": "cfe0953ed898bc8dbb7640f863dfacf405547f2b86ebebbfc2d2ac813140479b",
+        "public_python_memory_directory_cli": "BYTE_EQUAL",
+        "controls": [
+          "exact_fraction_covariance",
+          "same_capital_state_and_path_pnl",
+          "prefix_inverse_vol",
+          "future_context_on_warm_source",
+          "narrowed_grant_on_warm_source",
+          "joint_replay_refused",
+          "legacy_APF_equal"
+        ],
+        "financial_replays": 0,
+        "native_loaded": false,
+        "benchmark": {
+          "workload": "8 exact intervals, 3 evaluation runs, 3 training prefixes, identical JSON output",
+          "cold_ms": [
+            148.393147,
+            143.85553,
+            167.622297,
+            144.83148,
+            154.263899
+          ],
+          "warm_ms": [
+            122.802788,
+            126.467252,
+            116.429142,
+            117.510976,
+            120.989379
+          ],
+          "cold_median_ms": 148.393147,
+          "warm_median_ms": 120.989379,
+          "peak_rss_kib": 171068,
+          "output_bytes": 123123,
+          "counter": {
+            "normalizations": 6,
+            "cache_hits": 42,
+            "cache_evictions": 0,
+            "financial_replays": 0
+          }
+        }
+      },
+      "wheel": {
+        "kind": "wheel",
+        "core_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/apf-package-05/attempt-001/scratch/site-wheel/quantbt/__init__.py",
+        "core_version": "1.2.1",
+        "dependencies": {
+          "numpy": "2.2.6",
+          "pandas": "2.3.3",
+          "numba": "0.65.1",
+          "llvmlite": "0.47.0"
+        },
+        "export_hashes": {
+          "dossier.json": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+          "report.md": "c5afc24581cdef85456d085ccf4d62122fb117e2c0e4cc64d8bb0f1622126775",
+          "ri_manifest.json": "ca5b7b044fd878d08daf29a6e200452af5ae11ebbc0542aed4f6eaf8f716b55d",
+          "COMMITTED": "67c842095c7b505a83aa565cfd2016342138c123a17edf17ba99a3a892a95842"
+        },
+        "dossier_identity": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+        "legacy_apf_sha256": "cfe0953ed898bc8dbb7640f863dfacf405547f2b86ebebbfc2d2ac813140479b",
+        "public_python_memory_directory_cli": "BYTE_EQUAL",
+        "controls": [
+          "exact_fraction_covariance",
+          "same_capital_state_and_path_pnl",
+          "prefix_inverse_vol",
+          "future_context_on_warm_source",
+          "narrowed_grant_on_warm_source",
+          "joint_replay_refused",
+          "legacy_APF_equal"
+        ],
+        "financial_replays": 0,
+        "native_loaded": false,
+        "benchmark": {
+          "workload": "8 exact intervals, 3 evaluation runs, 3 training prefixes, identical JSON output",
+          "cold_ms": [
+            169.235207,
+            149.81704,
+            140.108761,
+            141.535438,
+            147.512045
+          ],
+          "warm_ms": [
+            121.681774,
+            120.68273,
+            119.829537,
+            119.791336,
+            124.135742
+          ],
+          "cold_median_ms": 147.512045,
+          "warm_median_ms": 120.68273,
+          "peak_rss_kib": 179088,
+          "output_bytes": 123123,
+          "counter": {
+            "normalizations": 6,
+            "cache_hits": 42,
+            "cache_evictions": 0,
+            "financial_replays": 0
+          }
+        }
+      },
+      "sdist-wheel": {
+        "kind": "sdist-wheel",
+        "core_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/apf-package-05/attempt-001/scratch/site-sdist-wheel/quantbt/__init__.py",
+        "core_version": "1.2.1",
+        "dependencies": {
+          "numpy": "2.2.6",
+          "pandas": "2.3.3",
+          "numba": "0.65.1",
+          "llvmlite": "0.47.0"
+        },
+        "export_hashes": {
+          "dossier.json": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+          "report.md": "c5afc24581cdef85456d085ccf4d62122fb117e2c0e4cc64d8bb0f1622126775",
+          "ri_manifest.json": "ca5b7b044fd878d08daf29a6e200452af5ae11ebbc0542aed4f6eaf8f716b55d",
+          "COMMITTED": "67c842095c7b505a83aa565cfd2016342138c123a17edf17ba99a3a892a95842"
+        },
+        "dossier_identity": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+        "legacy_apf_sha256": "cfe0953ed898bc8dbb7640f863dfacf405547f2b86ebebbfc2d2ac813140479b",
+        "public_python_memory_directory_cli": "BYTE_EQUAL",
+        "controls": [
+          "exact_fraction_covariance",
+          "same_capital_state_and_path_pnl",
+          "prefix_inverse_vol",
+          "future_context_on_warm_source",
+          "narrowed_grant_on_warm_source",
+          "joint_replay_refused",
+          "legacy_APF_equal"
+        ],
+        "financial_replays": 0,
+        "native_loaded": false,
+        "benchmark": {
+          "workload": "8 exact intervals, 3 evaluation runs, 3 training prefixes, identical JSON output",
+          "cold_ms": [
+            149.752793,
+            145.504424,
+            149.313409,
+            176.617473,
+            158.369532
+          ],
+          "warm_ms": [
+            129.980895,
+            128.798131,
+            129.334655,
+            131.331442,
+            143.158655
+          ],
+          "cold_median_ms": 149.752793,
+          "warm_median_ms": 129.980895,
+          "peak_rss_kib": 179108,
+          "output_bytes": 123123,
+          "counter": {
+            "normalizations": 6,
+            "cache_hits": 42,
+            "cache_evictions": 0,
+            "financial_replays": 0
+          }
+        }
+      }
+    },
+    "parallel": {
+      "checkpoint": "2429b23b31ce8a7722fe1ee32a50a35d60c989a8",
+      "detached": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+      "handoff_sha256": "ed85b3239ba22ec28ab26738cee6e6e5141214f3a324e2c4a149a3b6537acb19",
+      "risk_v2_receipt_sha256": "7a9a63e03ad33f9ed96a8fd47fa5199c5d4253ed2dddb5b642a59b6e4c8e02a2",
+      "risk_v2_status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+      "q121_common_diagnostics_changes": [],
+      "package_base": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+      "integrated_scope": "PENDING_ACCEPTED_BASE; latest Q121 custody remains open",
+      "shared_contracts": [
+        "physical account risk/telemetry",
+        "native slot order feedback",
+        "retained lineage",
+        "unified plan"
+      ],
+      "phase_plan_ownership": "RI edits are separate from Q121 hunks"
+    },
+    "coverage": [
+      {
+        "ids": [
+          "APX-01",
+          "APX-02",
+          "APX-03",
+          "APX-04",
+          "APX-05",
+          "APX-07",
+          "V11-32",
+          "V11-33",
+          "V11-34",
+          "V11-35"
+        ],
+        "state": "PASS_SCOPED",
+        "authority": "step 2 tests and isolated installed Fraction oracle"
+      },
+      {
+        "ids": [
+          "ALC-01",
+          "ALC-02",
+          "ALC-03",
+          "ALC-08"
+        ],
+        "state": "PASS_SCOPED",
+        "authority": "step 3 tests and installed prefix oracle; target turnover only"
+      },
+      {
+        "ids": [
+          "ALC-04",
+          "INT-06"
+        ],
+        "state": "HISTORICAL_PROFILE_ONLY",
+        "authority": "step 1 exact Q121 archive"
+      },
+      {
+        "ids": [
+          "ALC-05",
+          "ALC-06",
+          "ALC-07",
+          "INT-09",
+          "RSK-01",
+          "RSK-02"
+        ],
+        "state": "NATIVE_CLAIM_GATED",
+        "authority": "plan-only replay/config refusal and unknown telemetry on synthetic cohort"
+      },
+      {
+        "ids": [
+          "INT-03",
+          "INT-10",
+          "ACC-04"
+        ],
+        "state": "PASS_SCOPED",
+        "authority": "source and isolated wheel/sdist-wheel public payloads"
+      },
+      {
+        "ids": [
+          "V12-45",
+          "V12-46",
+          "V12-48",
+          "V12-49"
+        ],
+        "state": "PASS_SCOPED",
+        "authority": "read-only single-axis context, same-capital screen and prefix mutation"
+      },
+      {
+        "ids": [
+          "V12-47",
+          "V12-50",
+          "V12-51"
+        ],
+        "state": "OUTSIDE_SCOPED_PROMOTION",
+        "authority": "no matched slot/redistribution or restated cross-stage source witness"
+      }
+    ],
+    "verdicts": {
+      "software": "SCOPED_LOCAL_CANDIDATE_VERIFIED",
+      "financial_execution": "PLAN_ONLY",
+      "scientific": "SYNTHETIC_CONFORMANCE_ONLY",
+      "real_alpha_trial": "NOT_IN_SCOPE",
+      "native_slot": "EVIDENCE_REQUIRED",
+      "release": "NOT_ADMITTED"
+    },
+    "legacy_serializer_retry": "previous retained fixture is stdout including one LF; verified same CLI serialization"
+  }
+}

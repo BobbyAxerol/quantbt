@@ -59722,7 +59722,7 @@ journal/report contract, preserving failed and partial attempts.
 <a id="ri-v12-companion"></a>
 ## Regime Intelligence V1.2 Companion To Q121
 
-**Status:** `PLAN_APPROVED / RI-01_APPROVED_COMPLETE / RI-02_QUICK_APPROVED_COMPLETE / RI-03_QUICK_APPROVED_COMPLETE / RI-04_QUICK_APPROVED_COMPLETE / RI-11_QUICK_APPROVED_COMPLETE / RI-Q_SCOPED_APPROVED_COMPLETE / RI-05_EVIDENCE_APPROVED_COMPLETE / RI-06_EVIDENCE_APPROVED_COMPLETE / RI-07_EVIDENCE_APPROVED_COMPLETE / RI-08_INVENTORY_APPROVED_COMPLETE / RI-09_INVENTORY_REVIEW_READY`.
+**Status:** `PLAN_APPROVED / RI-01_APPROVED_COMPLETE / RI-02_QUICK_APPROVED_COMPLETE / RI-03_QUICK_APPROVED_COMPLETE / RI-04_QUICK_APPROVED_COMPLETE / RI-11_QUICK_APPROVED_COMPLETE / RI-Q_SCOPED_APPROVED_COMPLETE / RI-05_EVIDENCE_APPROVED_COMPLETE / RI-06_EVIDENCE_APPROVED_COMPLETE / RI-07_EVIDENCE_APPROVED_COMPLETE / RI-08_INVENTORY_APPROVED_COMPLETE / RI-09_INVENTORY_APPROVED_COMPLETE / RI-P_FIVE_STEP_SCOPED_COMPLETE`.
 The owner accepted the RI-08 inventory and approved the initial read-only
 RI-09 inventory on 27 November 2026 UTC. RI-10 and RI-12
 were planned at that checkpoint. On 28 November 2026 UTC, the owner accepted
@@ -59808,7 +59808,7 @@ preserves the numeric identity of outputs with the same contract and cohort.
 | **RI-Q / Quick** | RI-01 and applicable RI-02/03/04/11 on a qualified completed account path | `APPROVED_COMPLETE` for the admitted synthetic, single-account profile. Public Python/CLI on local wheel and sdist-wheel, sealed archive and in-memory parity, per-output status, numeric/Markdown export. See [RI-11 proof](#ri-11). |
 | **RI-R / Research** | Quick plus RI-05/06 and research outputs from RI-11 | Frozen trial ledger to common panel, geometry, hypotheses and an explicit plan for missing probes. Retention and current access are checked before evaluation. |
 | **RI-F / Forward** | Research plus RI-07/08 and the route's scheduler and account prerequisites | Registered origins and comparators through existing evaluators, actual activation/outcome evidence for each required arm, and a scoped scientific verdict. |
-| **RI-P / APF** | Quick plus RI-09 and qualified APF accounts or archives. RI-10 is needed for policy or replay. | Same-capital state/size/resource comparison. Report sleeve-mixture evidence and actual joint replay as distinct results under the appropriate capability. |
+| **RI-P / APF** | Quick plus RI-09 and qualified APF accounts or archives. RI-10 is needed for policy or replay. | The [five-step package](#ri-apf-five-work-items) qualified one single-axis analytical screen, a prefix-only allocation plan and a local installed dossier. Multi-size resource and actual slot policy evidence remain open. |
 
 <a id="ri-01"></a>
 ### RI-01 — Baseline, Reuse And Scope Lock
@@ -60381,7 +60381,7 @@ APF path under its pinned comparators. Retain both report vintages.
 <a id="ri-10"></a>
 ### RI-10 — Causal Allocation And Slot-Aware Replay
 
-**Status / entry:** `PREREQUISITE_INVENTORY_COMPLETE / FULL_TRACK_OPEN`. Requires RI-02/09 and the applicable joint
+**Status / entry:** `PREREQUISITE_INVENTORY_AND_PLAN_ONLY_SCOPE_COMPLETE / FULL_TRACK_OPEN`. Requires RI-02/09 and the applicable joint
 replay contracts from Q121 [07](#q121-07), [08](#q121-08), [11](#q121-11),
 [12](#q121-12), [14](#q121-14) and [15](#q121-15).
 
@@ -60403,7 +60403,7 @@ ledger. Use the prior admitted allocation policy for new runs.
 <a id="ri-11"></a>
 ### RI-11 — Research Dossier, Export And Usability
 
-**Status / entry:** `QUICK_APPROVED_COMPLETE / FULL_TRACK_OPEN`. Quick requires RI-02/03/04, Research requires
+**Status / entry:** `QUICK_APPROVED_COMPLETE / RI-P_DOSSIER_SCOPE_COMPLETE / FULL_TRACK_OPEN`. Quick requires RI-02/03/04, Research requires
 RI-05/06, and Forward/APF consume applicable RI-07/09/10 results. Q121 links
 are [13](#q121-13), [14](#q121-14) and [16](#q121-16).
 
@@ -60490,7 +60490,7 @@ analysis, the existing APF routes and immutable exports remain available.
 <a id="ri-12"></a>
 ### RI-12 — Qualification And Handoff
 
-**Status / entry:** `PLANNED`. Requires mandatory track evidence, qualified
+**Status / entry:** `RI-P_LOCAL_QUALIFICATION_SCOPE_COMPLETE / FULL_TRACK_OPEN`. Requires mandatory track evidence, qualified
 delivery milestones and affected [Q121-15](#q121-15)/[16](#q121-16) gates.
 
 **Detailed guide:** [RI-12](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-12--independent-review-performance-qualification-and-handoff),
@@ -60534,12 +60534,13 @@ installed artifacts, backtests and performance gates are `NOT_RUN`.
 The owner accepted the scoped [RI-09 inventory](#ri-09) and explicitly
 approved steps 1–5 of the [continuous RI-P package](#ri-apf-five-work-items)
 on 28 November 2026 UTC. The approval covers each named scope and its exit
-gate. Review requests for outside-scope work separately.
+gate. All five scoped exits are complete. Review requests for outside-scope
+work separately. [Qualification and handoff](../docs/upgrades/ri/ri-p-05-qualification.md)
 
 <a id="ri-apf-five-work-items"></a>
 ### Proposed Five-Phase RI-P Implementation Package
 
-**Status** `OWNER_APPROVED / STEPS_1–4_COMPLETE / STEP_5_NEXT`. These are five sequential
+**Status** `OWNER_APPROVED / ALL_FIVE_SCOPED_EXITS_COMPLETE`. These are five sequential
 work items within the existing RI tracks. The proposed goal is a local,
 bounded APF delivery from qualified inputs through a causal allocation plan,
 an evidence-linked dossier and installed verification.
@@ -60722,6 +60723,25 @@ their own status.
 [RI-12 plan](#ri-12) ·
 [Acceptance register](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) ·
 [Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+**Admission.** Attempt `001` starts at `6a0381e`. Q121 `ed410fe` and
+detached `f2636b3` remain separately owned. The /34 source and installed
+results are recorded as pending terminal custody and local commit in
+the owner's handoff. Qualify this exact RI source and a local core wheel and
+sdist-rebuilt wheel using the previously verified offline tooling.
+Use matched result payloads for cold/warm measurements. The bounded APF
+consumer is core-only and needs no native owner. The sole cleanup candidate
+is `upgrade/private/ri/RI-12/apf-package-05/attempt-001/scratch`.
+
+**Exit.** The exact local core wheel, sdist and rebuilt wheel were verified.
+**438 source cases passed.** Source and both installations returned
+identical Python/directory/memory/CLI evidence and passed independent
+arithmetic, compatibility and causal access checks. The benchmark uses
+fixed retained output. Q121 advanced to `2429b23` with inherited custody
+still open, so integrated qualification remains separate. The local
+package and all five work items are complete against the approved scope.
+[Qualification and handoff](../docs/upgrades/ri/ri-p-05-qualification.md) ·
+[Artifact and cleanup evidence](../docs/upgrades/ri/ri-p-05-qualification.json)
 
 **Package approval and phase transitions.** Explicit approval naming steps
 1–5 of this package is advance approval for those five recorded scopes.
