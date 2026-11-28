@@ -61024,3 +61024,54 @@ retained, 1 GiB command RSS and 180 seconds per command. Pin exact inputs,
 commands and disposable scratch before execution. Record available bytes
 and inodes, and complete phase cleanup before advancing.
 [Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+<a id="ri-gap-synchronized-checkpoint"></a>
+#### RI follow-up — Synchronized checkpoint and retained external evidence
+
+**Admission.** The owner reopened the native, observer, actual-policy,
+independent-confirmation and Q121 synchronization gaps. Attempt `001`
+starts at RI `3935acc` and the committed Q121 /36 candidate `12daf01`.
+Detached capture remains `f2636b3`. The overlap is the unified plan,
+financial evidence and capture provenance. Q121 owns execution, risk,
+physical facts and the capture identity mapping. RI owns this read-side
+qualification. The /37 uncommitted work stays under its Q121 owner.
+Stage the exact committed Q121 candidate first, then layer the committed
+RI source in isolated scratch. Inherited Q121 custody remains open.
+Treat the synchronized experiment as candidate validation.
+
+Run targeted read-side, chronology and producer-contract regressions.
+Use a bounded offline core build and independent direct/rebuilt wheel
+consumers with the same retained RI request and default Quick/APF bytes.
+Cold-verify exact existing native receipts and relevant Mode 4 observer
+and actual-policy receipts before using any claim. Exercise one bounded
+public synthetic Mode 4 observer control under the existing configuration,
+with typed completed-result readback and denied access. Use the historical
+original accounts for the actual-policy comparison. Record registration,
+evidence role and cutoff requirements for independent confirmation. Authoritative
+native facts, reset labels and continuous policy outcomes retain their
+declared scopes.
+
+One worker, 384 MiB total including 64 MiB retained, 5 GiB reserve,
+1 GiB command RSS and 180 seconds per command. Scratch is
+`upgrade/private/ri/RI-12/synchronized-checkpoint-01/attempt-001/scratch`
+for staging, isolated installations, test fixtures and caches.
+Keep all previous evidence, exact artifacts, opened logs and offline
+tooling. Record hashes and the exact cleanup before exit.
+
+[RI-05 evidence scope](#ri-05) · [RI-07 origins](#ri-07) ·
+[RI-08 observer and execution](#ri-08) · [RI-12 qualification](#ri-12) ·
+[RI guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12)
+
+**Exit.** The exact Q121 /36 plus RI candidate passes **859 targeted source
+cases**, original accessor verification and the direct/rebuilt offline
+core checks. Both isolated core installs load the exact native18 ELF
+under the existing descriptor and match the original RI and default
+Quick/APF exports. Cold native evidence checks eight books and six fills.
+The synchronized Mode 4 observer produces six real endpoint revisions and
+32 evaluations on the bounded synthetic control. Historical E04 supplies
+459 observer evaluations and two reconciled actual continuous policy arms
+on its original exposed cohort. RI-native completed-account linkage,
+RI-aware policy execution and independent confirmation stay open.
+Q121 /37 remains under its owner. Rerun on the accepted base before
+adoption. [Scoped follow-up report](../docs/upgrades/ri/ri-followup-synchronized-checkpoint.md) ·
+[Machine evidence and cleanup](../docs/upgrades/ri/ri-followup-synchronized-checkpoint.json)
