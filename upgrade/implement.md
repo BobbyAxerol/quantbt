@@ -62932,8 +62932,10 @@ INT-01/03, ACC-01/02/06, V12-64.
 <a id="ri-next-local-goal-10x5"></a>
 ### RI additional local goal — Ten phases, fifty steps
 
-**Status** `PROPOSED / APPROVAL_PENDING`. Start after the [active
-conformance package](#ri-follow-on-ten-phases) reaches its handoff.
+**Status** `APPROVED / QUEUED`. The owner approved all ten phases and
+fifty steps, with phase 1 to start after the [active conformance
+package](#ri-follow-on-ten-phases) reaches its handoff. Holdout, new
+replay, CI, merge and release still need separate approvals.
 Reuse a receipt only where source, artifact, profile, clock, cohort,
 role and claimed output still match. The planning checkpoint is RI
 `2385440` and terminal Q121 /53 `c1992be`. The in-flight Q121 working
