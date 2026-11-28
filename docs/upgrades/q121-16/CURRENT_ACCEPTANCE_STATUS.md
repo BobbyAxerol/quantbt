@@ -1,5 +1,13 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**Observed FX for native package outcomes /43, 28 November 2026 UTC.**
+[Report](PACKAGE_ACTION_FX_REPORT.md), [result](package_action_fx_result.json) and [admission](PACKAGE_ACTION_FX_ADMISSION.md).
+Observed FX reporting now joins the actual native exchange fill dispatch
+to the before-bound V3 package owner. The two closed actions give +31.60
+and −47.60, with 50% win rate. Actual conversion at 30 stays open until the
+actor receives reports at 33, including after fresh-process restore. See the
+local artifacts and custody in the report. General acceptance remains OPEN.
+
 **Native delayed maintenance reduction /42, 28 November 2026 UTC.**
 [report](NATIVE_MAINTENANCE_LATENCY_REPORT.md), [result](native_maintenance_latency_result.json) and [admission](NATIVE_MAINTENANCE_LATENCY_ADMISSION.md).
 The opt-in Rust orders route now tests a configured two-unit submit latency

@@ -12357,6 +12357,15 @@
     "total_sdist_wheel_rebuilds": 3,
     "whole_requested_program_complete": false
   },
+  "package_action_fx": {
+    "full_inherited_custody_passed": false,
+    "report": "docs/upgrades/q121-16/PACKAGE_ACTION_FX_REPORT.md",
+    "result": "docs/upgrades/q121-16/package_action_fx_result.json",
+    "result_sha256": "43e16c4336664ed05e63ca1ff772acbcd15060900c90e0334d4cdf38009c7fe0",
+    "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "packet_a_native_qualification": {
     "allocated_file_bytes_removed": 2557935616,
     "cleanup_receipt": ".maturin/q121-16-5/attempt-001/packet-a-native-qualification-02/cleanup/receipt.json",

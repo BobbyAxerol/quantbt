@@ -1,5 +1,14 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Observed FX for native package outcomes /43, 28 November 2026 UTC.**
+[Report](PACKAGE_ACTION_FX_REPORT.md), [result](package_action_fx_result.json) and [admission](PACKAGE_ACTION_FX_ADMISSION.md).
+The before-change result has eight original fills and correct cash while
+the V2-only FX report rejects the V3 plan. The current lens reads its exact
+original book without financial replay. Physical conversion before final
+client receipt remains open. Fresh restore adds terminal knowledge, with
+zero new fills. The report and paired local software evidence identify the
+scoped acceptance. General outcome, restore and execution remain OPEN.
+
 **Native delayed maintenance reduction /42, 28 November 2026 UTC.**
 [report](NATIVE_MAINTENANCE_LATENCY_REPORT.md), [result](native_maintenance_latency_result.json) and [admission](NATIVE_MAINTENANCE_LATENCY_ADMISSION.md).
 The modeled maintenance check keeps the real submit and arrival clocks.

@@ -129,3 +129,12 @@ checking current committed authority and liquidity. Original pending state
 survives one fresh restore per lifetime. The controls include independent
 isolated accounts and same-market pooled cross. General venue async,
 hedge liquidation, FX settlement and outcome/restore remain OPEN.
+
+## Observed FX for native package outcomes /43
+
+[Report](PACKAGE_ACTION_FX_REPORT.md) and [result](package_action_fx_result.json) advance R2, R2B, R3, R5, R6, R8 and R10. Two client
+packages on disjoint physical owners reconcile actual partial fills, spot
+conversion and six fee fixings through the native dispatch clock. The restored
+stream includes pending actor knowledge and charges zero new fills when only
+feedback completes the action. General shared-account package and strategy
+authority, native FX margin and broader durable action state remain OPEN.

@@ -117,3 +117,28 @@ def test_current_zero_revisions_keep_original_fixing_proof_without_double_costs(
     original=[row for row in fx['fixings'] if row['kind']=='ORIGINAL_FEE_AUTHORITY_ONLY']
     assert [(row['operation_id'],row['value_hex']) for row in original]==[(1004,2.0.hex()),(1005,3.0.hex())]
     assert not any(row['kind']=='CURRENT_FEE' for row in fx['fixings'])
+
+
+@pytest.mark.parametrize(
+    "changed, value",
+    [('role', 'raw_financial'), ('actor', 'Client'), ('phase', 'Feedback'),
+     ('economic_at', 6), ('available_at', 6), ('owner', 8), ('order_id', 102)],
+)
+def test_generated_package_fx_requires_original_order_and_exchange_clock(changed, value):
+    knowledge = FinancialFxKnowledgeV1.__new__(FinancialFxKnowledgeV1)
+    knowledge.raw = {}
+    knowledge.bound = {}
+    knowledge.package_orders = frozenset({(7, 101)})
+    knowledge.events = {55: dict(event_id=55, role='order', actor='Exchange',
+                                 phase='Execution', economic_at=5, available_at=5)}
+    knowledge.roots = {10: dict(kind='SpotFill', revision=0, source_event_id=10,
+                                account=7, correlation_id=101, causation_id=55,
+                                economic_at=5, available_at=5)}
+    assert knowledge.root_dispatch(10)['event_id'] == 55
+    field = {'owner': 'account', 'order_id': 'correlation_id'}.get(changed)
+    if field is None:
+        knowledge.events[55][changed] = value
+    else:
+        knowledge.roots[10][field] = value
+    with pytest.raises(OutcomeUnavailable, match='qualified original native dispatch authority'):
+        knowledge.root_dispatch(10)

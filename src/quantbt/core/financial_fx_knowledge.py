@@ -5,6 +5,7 @@ import math
 from .financial_fx_fixing import FinancialFxQuoteV1
 from .financial_fx_source import FinancialActionFxSourceV1
 from .financial_action_cash import require
+from .financial_action_plan import FinancialActionPlanV3
 from .outcome_source import OutcomeUnavailable
 
 class FinancialFxKnowledgeV1:
@@ -19,6 +20,11 @@ class FinancialFxKnowledgeV1:
         require(len(self.raw)==len(component.operations),'distinct original raw FX operation identities required')
         self.carry={} if component.carry_bundle is None else {e.event_id:e for e in component.carry_bundle.events}
         self.trace={} if source.chronology is None else {r['event_id']:r for r in source.chronology.rows()}
+        self.package_orders = frozenset()
+        if type(source.segment.binding.plan) is FinancialActionPlanV3:
+            headers = {row['package_row']: row['account'] for row in source.pages.rows('package.headers')}
+            self.package_orders = frozenset((headers[row['package_row']], row['id'])
+                                            for row in source.pages.rows('package.orders'))
         self.initial={};self.updates={};self.derived={}
         for currency,price in enumerate(component.fx):
             if price is not None:
@@ -80,6 +86,14 @@ class FinancialFxKnowledgeV1:
         bound=self.bound.get(operation_id)
         if bound is not None and bound['event_id'] is not None:
             return self.events[bound['event_id']]
+        if (root['kind'] == 'SpotFill' and root['revision'] == 0
+                and root['source_event_id'] == operation_id
+                and (root['account'], root['correlation_id']) in self.package_orders):
+            cause = self.events.get(root['causation_id'])
+            if (cause is not None and cause['role'] == 'order' and cause['actor'] == 'Exchange'
+                    and cause['phase'] == 'Execution'
+                    and all(cause[key] == root[key] for key in ('economic_at', 'available_at'))):
+                return dict(cause, binding='NATIVE_PACKAGE_SPOT_FILL_CAUSE')
         # Carry funding explicitly records its economic event in correlation_id;
         # source_event_id identifies the derived financial operation instead.
         if root['kind']=='SettledCashflow' and root['channel']=='Funding':

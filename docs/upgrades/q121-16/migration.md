@@ -1,5 +1,15 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**Observed FX for native package outcomes /43, 28 November 2026 UTC.**
+[Report](PACKAGE_ACTION_FX_REPORT.md), [result](package_action_fx_result.json) and [admission](PACKAGE_ACTION_FX_ADMISSION.md).
+Use `FinancialActionPlanV3` with the existing audited Rust orders endpoint
+for disjoint sequential client packages. Call
+`result.with_action_fx_basis(original_request)` on a static result. For a
+finalized durable stream supply the exact ordered original request tuple.
+Read closed-action PnL and win rate after settlement and terminal client
+knowledge. Foreign cost roots need actual native dispatch evidence. Static
+imported histories continue to require `FinancialActionPlanV2`.
+
 **Native delayed maintenance reduction /42, 28 November 2026 UTC.**
 [report](NATIVE_MAINTENANCE_LATENCY_REPORT.md), [result](native_maintenance_latency_result.json) and [admission](NATIVE_MAINTENANCE_LATENCY_ADMISSION.md).
 For modeled delayed maintenance use the existing `maintenance_check`,

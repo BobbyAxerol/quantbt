@@ -57354,6 +57354,17 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Observed FX for native package outcomes /2026-11-28UTC.**
+[Admission](../docs/upgrades/q121-16/PACKAGE_ACTION_FX_ADMISSION.md),
+[report](../docs/upgrades/q121-16/PACKAGE_ACTION_FX_REPORT.md) and
+[result](../docs/upgrades/q121-16/package_action_fx_result.json).
+The existing V3 package plan and actual order dispatch jointly qualify the
+explicit FX reporting lens. The original failed-report ledger reads with
+two closed actions, aggregate −16 and 50% win rate. A restored stream adds
+terminal client knowledge to eight inherited fills with zero new execution.
+This advances R2/R2B/R3/R5/R6/R8/R10. Full 16.8 and general outcome/restore,
+shared allocation and native margin/partial/async/FX/hedge stay OPEN.
+
 **Native delayed maintenance reduction /2026-11-28UTC.**
 [Admission](../docs/upgrades/q121-16/NATIVE_MAINTENANCE_LATENCY_ADMISSION.md),
 [report](../docs/upgrades/q121-16/NATIVE_MAINTENANCE_LATENCY_REPORT.md) and

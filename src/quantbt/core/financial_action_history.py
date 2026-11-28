@@ -9,7 +9,7 @@ from types import MappingProxyType
 
 from .financial_action import FinancialActionBindingV1, _financial_action_context, _pending
 from .financial_action_cash import reconcile_action_cash, require
-from .financial_action_plan import FinancialActionPlanV2
+from .financial_action_plan import FinancialActionPlanV2, FinancialActionPlanV3
 from .financial_outcome_pages import FinancialAuditPagesV1, _encode, _decode
 from .outcome_source import OutcomeUnavailable
 
@@ -37,7 +37,7 @@ class FinancialActionSegmentV1:
 
     def __post_init__(self):
         require(type(self) is FinancialActionSegmentV1 and type(self.binding) is FinancialActionBindingV1
-                and type(self.binding.plan) is FinancialActionPlanV2
+                and type(self.binding.plan) in (FinancialActionPlanV2, FinancialActionPlanV3)
                 and type(self.pages) is FinancialAuditPagesV1, 'exact audited physical-owner action segment required')
         self.binding.validate()
         self.pages.validate()
@@ -80,12 +80,15 @@ class FinancialActionSegmentV1:
 
 def capture_action_segment(result, *, context=None):
     binding, pages = _financial_action_context(result) if context is None else context
-    require(type(binding.plan) is FinancialActionPlanV2,
-            'imported action history requires before-execution FinancialActionPlanV2')
+    plan = binding.plan
+    require(type(plan) in (FinancialActionPlanV2, FinancialActionPlanV3),
+            'action segment requires before-execution FinancialActionPlanV2 or V3')
     from .financial_action_orders import order_obligations
     facts = []
-    for scope in binding.plan.actions:
-        pending, identity = order_obligations(result, scope.accounts, all_accounts=binding.plan.accounts)
+    package_context = dict(package_plan=plan, pages=pages) if type(plan) is FinancialActionPlanV3 else {}
+    for scope in plan.actions:
+        pending, identity = order_obligations(result, scope.accounts, all_accounts=plan.accounts,
+                                              **package_context)
         facts.append((scope.action_id, tuple(sorted(set(pending))), identity))
     return FinancialActionSegmentV1(binding=binding, pages=pages, order_facts=tuple(facts))
 
@@ -103,6 +106,8 @@ class FinancialActionHistoryV1:
                 'one to64 complete immutable physical-owner action segments required')
         for segment in self.segments:
             segment.validate()
+            require(type(segment.binding.plan) is FinancialActionPlanV2,
+                    'imported action history requires before-execution FinancialActionPlanV2')
         require(len({s.binding.executed.result_identity for s in self.segments}) == len(self.segments),
                 'duplicate action history execution')
         size = sum(len(s.pages.metadata_json) + sum(len(r) for _, rows in s.pages.section_rows for r in rows)

@@ -1,5 +1,13 @@
 # Current OHLCV execution and reporting matrix
 
+**Observed FX for native package outcomes /43, 28 November 2026 UTC.**
+[Report](PACKAGE_ACTION_FX_REPORT.md), [result](package_action_fx_result.json) and [admission](PACKAGE_ACTION_FX_ADMISSION.md).
+| Endpoint/profile | Backend and owner | Retention and outcome | Availability |
+|---|---|---|---|
+| Event-driven orders, audit | Rust native-currency execution. Before-bound V3 client sequential packages with disjoint physical accounts. | Original match, native fee, cash, FX dispatch, package membership and client-receipt evidence. Finalized stream keeps its original admission chain and reports zero new fills on a feedback-only restore. | Explicit `with_action_fx_basis` reporting view. |
+
+General shared strategy ownership, native multi-currency margin and venue async remain OPEN.
+
 **Native delayed maintenance reduction /42, 28 November 2026 UTC.**
 [report](NATIVE_MAINTENANCE_LATENCY_REPORT.md), [result](native_maintenance_latency_result.json) and [admission](NATIVE_MAINTENANCE_LATENCY_ADMISSION.md).
 | Endpoint/profile | Backend and timing | Retention and outcome | Availability |
