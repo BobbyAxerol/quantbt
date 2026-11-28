@@ -63640,6 +63640,38 @@ additional approval and phase 7 has advance approval.
 [Guide §8.3–8.7](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08) ·
 RSK-01/03/04, ALC-05/06/07, V12-45–48.
 
+**Admission.** Steps 31–35 have advance approval. Verify the Q121-11
+recall and joint-scenario controls, Q121 /38 and /42 reservation and
+maintenance readbacks, and the existing /50–51 native package and risk
+evidence. Use independent dimensioned shock arithmetic and finite
+scenario bounds. Keep original resource protection distinct from a
+full-slot policy result. Check APF's existing size, cash and scope
+boundaries on the accepted source. Any missing matched original
+campaign, displacement or full-slot archive remains open.
+
+RI `6599004` and terminal Q121 `/61` (`7aacfe2`) were checked.
+The pending Q121 FX receipt changes touch the cash and action
+readback. Q121 owns physical risk, financing, fill and settlement
+authority. RI/APF own the downstream scope and verdict. Apply the
+accepted producer first in the isolated candidate. Budget one
+worker, 48 MiB incremental including 8 MiB retained, 1 GiB RSS,
+240 s per command and 5 GiB reserve. The reviewed scratch holds
+the candidate, test caches and temporary source pins. Retain all
+original evidence and failure logs. No account replay is admitted.
+
+**Local exit recorded 2026-11-28.** Steps 31–35 are `SCOPED_COMPLETE`.
+The original recall test proves NAV 59 versus a 91 settlement-currency
+shortfall. Its exact frontier packet remains open. Independent isolated
+mark arithmetic gives root 3/38, and observed native cases retain the
+scope of the actual hedge, partial reserve, expiry and maintenance
+fills. The matched full-slot policy and same-capital size/risk grid
+remain open under Q121 and the portfolio owner. Exact Q121 `/61`
+source passes 47 tests. Cleanup checked 82 paths and left zero scratch.
+RI-09/10 own the scenario and size bindings. Verified local acceptance
+requires no additional approval and phase 8 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-next-local-p07-risk-and-slots.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-next-local-p07-risk-and-slots.json)
+
 <a id="ri-next-local-p08-pilot-usability"></a>
 #### Phase 8 — RI-01/05/11 six-family scientific usability
 

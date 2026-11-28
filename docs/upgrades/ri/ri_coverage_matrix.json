@@ -1831,6 +1831,39 @@
         "steps.2.status": "SCOPED_PASS"
       },
       "level": "SCOPED"
+    },
+    "next-local-risk-and-slot-controls": {
+      "receipt": "docs/upgrades/ri/ri-next-local-p07-risk-and-slots.json",
+      "receipt_sha256": "dc5dfe67bde54077192bab518315ce48a63ab69b21b6317865df2e93a4a9eae7",
+      "source_artifact_pins": {
+        "baseline": {
+          "ri": "65990047b2339d8802b325ce17880d85de239ae3",
+          "q121": "7aacfe26674b6d2da1c411b4bee14dd981987b2f",
+          "source": "f78a3aa61913bc1b43b7a829fc9be08df517c3d3",
+          "tree": "f56b1e6967c414cea81ec427e172463d2b275c25",
+          "source_pack": {
+            "sha256": "d052eda4744424c8bf76ffd8f2c6db5b1dc333e43cc33eea30e83cc919238a02",
+            "bytes": 1405096,
+            "candidate_commit": "f78a3aa61913bc1b43b7a829fc9be08df517c3d3",
+            "candidate_tree": "f56b1e6967c414cea81ec427e172463d2b275c25",
+            "exact_parents": [
+              "7aacfe26674b6d2da1c411b4bee14dd981987b2f",
+              "65990047b2339d8802b325ce17880d85de239ae3"
+            ]
+          }
+        },
+        "cold": "e3ef54d7b860917e3bc1f1ac195698459383a7e2433342518a3373ae9635948d"
+      },
+      "path": "Readback of original Q121 risk, reservation and execution owners plus APF scope controls",
+      "contract_profile": "Native committed valuation, exact package and maintenance receipts and separately scoped APF sizes",
+      "data_role": "authorized retained development and finite synthetic shock",
+      "oracle": "NAV59 cash12 due103 shortfall91, partial reserve 82→41, one protected fill at60",
+      "observed": "47 source tests and zero new financial execution",
+      "exact_receipt_pointers": {
+        "steps.1.status": "SCOPED_PASS",
+        "steps.4.status": "SCOPED_PASS"
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -3922,11 +3955,12 @@
         "RI-09"
       ],
       "expected": "Positive NAV but insufficient currency, risk fields from Q121; no available margin as cash",
-      "status": "UPSTREAM_OR_BASELINE_ONLY",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "REUSE_REQUIRED",
       "evidence": [
-        "risk-inventory"
+        "risk-inventory",
+        "next-local-risk-and-slot-controls"
       ],
       "open_items": {
         "owners": [
@@ -3936,7 +3970,8 @@
           "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
         },
         "prior_open_receipts": []
-      }
+      },
+      "native_risk_slot_scope": "Bounded original risk, reserve and protective cases. Exact full-slot, same-capital or native shock matches remain open."
     },
     {
       "id": "RSK-02",
@@ -3971,10 +4006,12 @@
         "RI-09"
       ],
       "expected": "Simple isolated long root and exact coherent hedge price scenario, different basis stress",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "PROFILE_GATED",
-      "evidence": [],
+      "evidence": [
+        "next-local-risk-and-slot-controls"
+      ],
       "open_items": {
         "owners": [
           "RI-09"
@@ -3983,7 +4020,8 @@
           "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
         },
         "prior_open_receipts": []
-      }
+      },
+      "native_risk_slot_scope": "Bounded original risk, reserve and protective cases. Exact full-slot, same-capital or native shock matches remain open."
     },
     {
       "id": "RSK-04",
@@ -3993,10 +4031,12 @@
         "RI-09"
       ],
       "expected": "Nonmonotone/unsupported shock path returns bounds/status, no infinite safety; expected liquidation negative control",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "PROFILE_GATED",
-      "evidence": [],
+      "evidence": [
+        "next-local-risk-and-slot-controls"
+      ],
       "open_items": {
         "owners": [
           "RI-09"
@@ -4005,7 +4045,8 @@
           "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
         },
         "prior_open_receipts": []
-      }
+      },
+      "native_risk_slot_scope": "Bounded original risk, reserve and protective cases. Exact full-slot, same-capital or native shock matches remain open."
     },
     {
       "id": "ALC-01",
@@ -4123,7 +4164,9 @@
           "RI-10": "Matched slot replay and original resource feedback remain open."
         },
         "prior_open_receipts": []
-      }
+      },
+      "adjacent_receipt": "next-local-risk-and-slot-controls",
+      "native_risk_slot_scope": "Original GTD expiry and no subsequent fill are verified. The full-slot rejected-entry and no-midtrade roster remains unqualified."
     },
     {
       "id": "ALC-06",
@@ -4133,10 +4176,12 @@
         "RI-10"
       ],
       "expected": "Partial entry/cancel pending/reversal, actual campaign reservation and release; no overbook",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "next-local-risk-and-slot-controls"
+      ],
       "open_items": {
         "owners": [
           "RI-10"
@@ -4145,7 +4190,8 @@
           "RI-10": "Matched slot replay and original resource feedback remain open."
         },
         "prior_open_receipts": []
-      }
+      },
+      "native_risk_slot_scope": "Bounded original risk, reserve and protective cases. Exact full-slot, same-capital or native shock matches remain open."
     },
     {
       "id": "ALC-07",
@@ -4155,10 +4201,12 @@
         "RI-10"
       ],
       "expected": "Hedge/reduce-risk while full slots must remain eligible subject risk contract, no deadlock",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "next-local-risk-and-slot-controls"
+      ],
       "open_items": {
         "owners": [
           "RI-10"
@@ -4167,7 +4215,8 @@
           "RI-10": "Matched slot replay and original resource feedback remain open."
         },
         "prior_open_receipts": []
-      }
+      },
+      "native_risk_slot_scope": "Bounded original risk, reserve and protective cases. Exact full-slot, same-capital or native shock matches remain open."
     },
     {
       "id": "ALC-08",
@@ -7440,7 +7489,8 @@
         "apf-screen",
         "apf-multi-size",
         "sampled-native-risk-lifetimes",
-        "follow-on-apf-cohort-audit"
+        "follow-on-apf-cohort-audit",
+        "next-local-risk-and-slot-controls"
       ],
       "open_items": {
         "owners": [
@@ -7459,7 +7509,8 @@
         "apf_size_scope": "Same-capital modeled size grid qualified. Physical risk or actual slot evidence has separate gates.",
         "apf_cohort_scope": "Hypothetical funded sleeve screen and unavailable physical risk, collateral and venue fields have explicit distinct scopes."
       },
-      "guide_gate": "P1"
+      "guide_gate": "P1",
+      "native_risk_slot_scope": "Bounded original risk, reserve and protective cases. Exact full-slot, same-capital or native shock matches remain open."
     },
     {
       "id": "V12-46",
@@ -7475,7 +7526,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "apf-screen",
-        "apf-multi-size"
+        "apf-multi-size",
+        "next-local-risk-and-slot-controls"
       ],
       "open_items": {
         "owners": [
@@ -7489,7 +7541,8 @@
         "prior_open_receipts": [],
         "apf_size_scope": "Same-capital modeled size grid qualified. Physical risk or actual slot evidence has separate gates."
       },
-      "guide_gate": "P1"
+      "guide_gate": "P1",
+      "native_risk_slot_scope": "Bounded original risk, reserve and protective cases. Exact full-slot, same-capital or native shock matches remain open."
     },
     {
       "id": "V12-47",
@@ -7505,7 +7558,8 @@
       "scope_class": "PROFILE_GATED",
       "evidence": [
         "risk-inventory",
-        "apf-screen"
+        "apf-screen",
+        "next-local-risk-and-slot-controls"
       ],
       "open_items": {
         "owners": [
@@ -7518,7 +7572,8 @@
         },
         "prior_open_receipts": []
       },
-      "guide_gate": "P1"
+      "guide_gate": "P1",
+      "native_risk_slot_scope": "Bounded original risk, reserve and protective cases. Exact full-slot, same-capital or native shock matches remain open."
     },
     {
       "id": "V12-48",
@@ -7535,7 +7590,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "apf-screen",
-        "apf-multi-size"
+        "apf-multi-size",
+        "next-local-risk-and-slot-controls"
       ],
       "open_items": {
         "owners": [
@@ -7551,7 +7607,8 @@
         "prior_open_receipts": [],
         "apf_size_scope": "Same-capital modeled size grid qualified. Physical risk or actual slot evidence has separate gates."
       },
-      "guide_gate": "P1"
+      "guide_gate": "P1",
+      "native_risk_slot_scope": "Bounded original risk, reserve and protective cases. Exact full-slot, same-capital or native shock matches remain open."
     },
     {
       "id": "V12-49",
