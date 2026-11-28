@@ -1536,6 +1536,66 @@
         "coverage.2.status": "SCOPED_PASS"
       },
       "level": "SCOPED"
+    },
+    "follow-on-frozen-mode5-runtime": {
+      "receipt": "docs/upgrades/ri/ri-follow-on-p09-frozen-runtime.json",
+      "receipt_sha256": "a8ece94c2bfcd79534f3775cb3967c4ee3a2f65f155675bd8a942702e193e9b3",
+      "source_artifact_pins": {
+        "baseline": {
+          "ri": "bf166f3d1b6e42e6741f162444a328e2e5486856",
+          "q121": "2a4ddcc708910612cd3be2d3f5a47212cb050c25",
+          "candidate_commit": "05e9be9d6a95f497470416e561ce42e7f451c81d",
+          "candidate_tree": "f4fe89898342fec2002058b96a111c909e27969a",
+          "overlay_files": [
+            "src/quantbt/diagnostics/regime_mode5_continuous.py",
+            "src/quantbt/diagnostics/regime_mode5_reduction.py",
+            "tests/diagnostics/test_frozen_mode5_reduction.py"
+          ],
+          "source_pack": {
+            "sha256": "59826793582c3d172dc32bbc1a39179af0ad09316f6a4a12929810b5a0e868a6",
+            "bytes": 1410433,
+            "candidate_commit": "05e9be9d6a95f497470416e561ce42e7f451c81d",
+            "candidate_tree": "f4fe89898342fec2002058b96a111c909e27969a",
+            "exact_parents": [
+              "2a4ddcc708910612cd3be2d3f5a47212cb050c25",
+              "bf166f3d1b6e42e6741f162444a328e2e5486856"
+            ]
+          }
+        },
+        "original_tuple": {
+          "provider": {
+            "alpha": "a1c4e3ad2cc5d0a86e1bffa7b19e562f2453aed361c37b660b19da92adbab497",
+            "financial_provider": "a91016ccae142b54c6dccf32be8bd71f312b213790d387396c0cbc30b394d9db"
+          },
+          "evaluator": "legacy",
+          "original_schedule": "sequential_exact",
+          "sampler": "tpe_legacy",
+          "seed": 731,
+          "ask_tell_digest": "63825c83ae8115792249456a3165b41218220d446b8dbbc964be930393c6987c",
+          "retention": {
+            "effective_candidates": 3,
+            "elapsed_seconds": 8.948558358009905,
+            "equity_and_daily_inputs_retained": true,
+            "failed_cost_not_omitted_from_elapsed": true,
+            "heavy_trial_reports": 0,
+            "native_scalar_score_eligible": false,
+            "original_account_observations": 4,
+            "query_attempts": 4,
+            "successful_evaluation_seconds": 8.883065996691585
+          }
+        }
+      },
+      "path": "register_mode5_reduction/reduce_frozen_mode5/AlphaDiagnostics.qualify_regime_panel",
+      "contract_profile": "Immutable original legacy continuous Mode5 reducer with current grants and resumable read prefix",
+      "data_role": "synthetic",
+      "oracle": "Original 4 attempts and 3 paths, exact ask/tell hash, serial+parallel output, ordered resume and release",
+      "observed": "160 tests on each target; 2304 source marks and identical output, no financial callback or optimizer ask",
+      "exact_receipt_pointers": {
+        "coverage.0.status": "SCOPED_PASS",
+        "coverage.1.status": "SCOPED_PASS",
+        "coverage.2.status": "SCOPED_PASS"
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -4430,7 +4490,8 @@
           "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "frozen_runtime_scope": "Checkpoint and current rights controls pass for one bounded retained bank. Sparse long-horizon streams and full cache qualification remain open."
       }
     },
     {
@@ -4480,7 +4541,8 @@
       "evidence": [
         "research-package",
         "apf-package",
-        "current-controls"
+        "current-controls",
+        "follow-on-frozen-mode5-runtime"
       ],
       "open_items": {
         "owners": [
@@ -4489,7 +4551,8 @@
         "remaining": {
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "frozen_runtime_scope": "Matched read-only reducers retain identical work and output. Existing live fast-path overhead and whole WFO remain open."
       }
     },
     {
@@ -7450,11 +7513,12 @@
         "RI-12"
       ],
       "expected": "P1 | Frozen-bank concurrency | Reducer/frozen bank song song chỉ trên route admitted; state isolation và exact/tolerance policy được khai báo.",
-      "status": "UPSTREAM_OR_BASELINE_ONLY",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "REUSE_REQUIRED",
       "evidence": [
-        "baseline"
+        "baseline",
+        "follow-on-frozen-mode5-runtime"
       ],
       "open_items": {
         "owners": [
@@ -7469,7 +7533,8 @@
         },
         "prior_open_receipts": [
           "ri-06-evidence-report"
-        ]
+        ],
+        "frozen_runtime_scope": "Two admitted read-only workers process independent original paths and preserve exact ordered results."
       },
       "guide_gate": "P1"
     },
@@ -7489,7 +7554,8 @@
         "baseline",
         "mode5-inventory",
         "public-mode5-reset",
-        "public-mode5-continuous"
+        "public-mode5-continuous",
+        "follow-on-frozen-mode5-runtime"
       ],
       "open_items": {
         "owners": [
@@ -7501,7 +7567,8 @@
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
         "prior_open_receipts": [],
-        "mode5_scope": "Public descriptive reset and continuous legacy pct-equity readbacks are qualified. Additional providers and regime-conditioned selection remain open."
+        "mode5_scope": "Public descriptive reset and continuous legacy pct-equity readbacks are qualified. Additional providers and regime-conditioned selection remain open.",
+        "frozen_runtime_scope": "Original sequential TPE seed/order/digest and untouched reduction RNG; broader adaptive batches separate."
       },
       "guide_gate": "P1"
     },
@@ -7515,12 +7582,13 @@
         "RI-12"
       ],
       "expected": "P1 | Runtime resume | Provider/evaluator/sampler tuple qualify continuation; unsupported worker/resume reject trước execution.",
-      "status": "UPSTREAM_OR_BASELINE_ONLY",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "PROFILE_GATED",
       "evidence": [
         "baseline",
-        "mode5-inventory"
+        "mode5-inventory",
+        "follow-on-frozen-mode5-runtime"
       ],
       "open_items": {
         "owners": [
@@ -7533,7 +7601,8 @@
           "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open.",
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "frozen_runtime_scope": "Exact read-side checkpoint resumes only unprocessed attempts; full provider/evaluator/sampler runtime state needs its original owner."
       },
       "guide_gate": "P1"
     },
@@ -7554,7 +7623,8 @@
         "research-package",
         "apf-package",
         "current-controls",
-        "public-mode5-reset"
+        "public-mode5-reset",
+        "follow-on-frozen-mode5-runtime"
       ],
       "open_items": {
         "owners": [
@@ -7571,7 +7641,8 @@
           "ri-06-evidence-report",
           "ri-11-quick-report"
         ],
-        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
+        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open.",
+        "frozen_runtime_scope": "Same four attempts, 2304 marks and 4579 checkpoint bytes on both worker counts; observed RSS/time and stop/resume statuses retained."
       },
       "guide_gate": "P1"
     },

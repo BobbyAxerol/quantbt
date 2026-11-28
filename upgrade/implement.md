@@ -63157,6 +63157,29 @@ additional local approval is needed. Phase 9 has advance approval.
 <a id="ri-follow-on-p09-runtime"></a>
 #### Phase 9 — RI-03/06/08/12 bounded concurrency and runtime recovery
 
+**Entry** `IN_PROGRESS` after RI `bf166f3`. Pin the original four
+attempts and three daily retained account paths of the accepted
+continuous Mode 5 study. Its original producer uses the legacy
+pct-equity evaluator, the bound source and the sequential TPE
+recipe with seed 731. Qualify only the shared read-only daily
+reduction with one or two workers, ordered results, exact tuple
+checks and an immutable receipt for completed prefixes. Keep
+failed, pruned and missing original attempts in the roster.
+Verify current grants both when registering and resuming.
+Inspect the archived optimizer order and its exact trace digest.
+The original sampler declares in-process ownership for resume.
+Replay, fresh optimization and out-of-process financial or sampler
+continuation retain their separate gates. Q121 /57 `2a4ddcc` is
+terminal at entry. Pending Q121 financial receipt and clock code
+remains with Q121. RI owns its direct retained-study reduction
+and checkpoint; the original selector and sampler remain with
+Mode 5. Compose Q121 first. Reserve 192 MiB incremental including
+40 MiB retained and 5 GiB free, one build at a time, 2 GiB
+aggregate RSS and 480 seconds per command. The two reduction
+workers use only their independent inputs. Disposable paths are
+isolated Git, package and test staging, plus bounded cold controls.
+[Original continuous Mode 5 readback](../docs/upgrades/ri/ri-mode5-continuous-readback.md)
+
 41. Pin one frozen-bank reduction and its provider/evaluator/sampler
     tuple with declared checkpoints, retention and execution limits.
 42. Compare serial and admitted parallel frozen-bank completion on
@@ -63176,6 +63199,26 @@ results and retained attempts. Exact resume requires compatible
 provider, evaluator and sampler state under the current owner contract.
 [Workload, concurrency and retention](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10) ·
 ACC-03/05, V12-56–59.
+
+**Local exit and open evidence.** Serial and two-worker retained
+reduction preserve the exact four original attempts, the three
+continuous account paths and the original score/winner. The
+prefix interruption and resume consume only unprocessed attempts.
+Worker, tuple, rights and checkpoint errors fail before reduction.
+The original sequential seed 731 and ask/tell trace are verified.
+Cold and warmed readbacks add zero optimizer draws and zero financial
+calls. Source and both installations pass 160 cases on terminal /57.
+The five cold outputs are identical, with 2,304 source marks and a
+4,579-byte checkpoint. Cleanup verifies 100 protected paths, leaves
+zero scratch and observes +103,763,968 free bytes. The guide register
+has 172 scoped rows and 44 without qualified scope. **Debt** for
+other reducer tuples belongs to RI. **Gap** for portable evaluator,
+strategy and TPE state remains with Mode 5 and Q121. The initial
+array representation and test-support omissions are recorded with
+their corrected qualification. The local scope needs no additional
+approval. Phase 10 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-follow-on-p09-frozen-runtime.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-follow-on-p09-frozen-runtime.json)
 
 <a id="ri-follow-on-p10-handoff"></a>
 #### Phase 10 — RI-12 differential qualification and rollback rehearsal

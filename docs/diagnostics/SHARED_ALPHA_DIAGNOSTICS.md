@@ -290,6 +290,33 @@ The qualified legacy pct-equity profile uses the existing daily
 return reducer and keeps capital continuous across each year or
 regime boundary. [Qualification](../upgrades/ri/ri-mode5-continuous-readback.md)
 
+#### Bounded reduction of a retained Mode 5 bank
+
+Register `register_mode5_reduction(owner, study, archive_witness=...,
+cohort_witness=..., maximum_workers=2, maximum_bytes=...)` from
+`quantbt.diagnostics.regime_mode5_reduction`. The archive witness binds
+the canonical study bytes, original role and full preload through scored
+end. The cohort witness binds the exact scored output window. The plan
+captures the original source, evaluator, sampler trace, retention and
+attempt order.
+
+Call `reduce_frozen_mode5(owner, study, plan=plan, archive_witness=...,
+cohort_witness=..., workers=1)` for serial reduction. Two workers are
+supported for the same independent account paths and return an identical
+checkpoint in original order. A positive `attempt_limit` or a
+`RuntimeCancellationV1` gives a partial checkpoint at the next
+completed batch boundary. To continue, pass the sealed checkpoint and
+its independently reviewed `expected_checkpoint_id` with current
+diagnostic grants. A completed result exposes `observations` and
+`research` for `qualify_regime_panel`. A partial result exposes
+the checkpoint and its disposition.
+
+The checkpoint covers daily reduction over retained Mode 5 accounts.
+The original sampler has an in-process-only trajectory scope. The
+reducer preserves its trace and never starts an account, optimizer
+or resumed strategy.
+[Qualification](../upgrades/ri/ri-follow-on-p09-frozen-runtime.md)
+
 #### Design weights, signed probes and timeframe transfer
 
 Supply a cataloged `quantbt.ri.regime_geometry_plan.v2` to the existing

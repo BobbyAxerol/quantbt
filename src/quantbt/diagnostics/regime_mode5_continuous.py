@@ -119,7 +119,7 @@ def _original_daily(account, trial, point, bound, metrics, max_marks):
     return (returns.end_times_ns.tolist(), returns.values.tolist()), None
 
 
-def _study(owner, study):
+def _prepare_study(owner, study):
     if type(study) is not Record or owner.context != mode5_continuous_context(study):
         raise ValueError("exact source-bound continuous Mode 5 diagnostic context required")
     if len(study.payload.encode()) > owner.budget.max_account_bytes:
@@ -144,7 +144,6 @@ def _study(owner, study):
     paths = raw["accounts"]
     if len(runtime["trial_ledger"]) > owner.budget.max_observations:
         raise ValueError("continuous Mode 5 trial budget exceeded")
-    retained = []
     selected = next(row for row in runtime["trial_ledger"]
                     if row.get("candidate_id") == runtime["selected_params_digest"] and row["state"] == "COMPLETE")
     replay = raw["replay"]
@@ -152,19 +151,23 @@ def _study(owner, study):
             or replay["equity_id"] != selected["whole_observation"]["finance"]["equity"]
             or raw["final_account"]["scope"] != runtime["final_account_policy"]):
         raise ValueError("continuous selected replay or final account differs from its original scope")
-    matched = set()
-    for trial in runtime["trial_ledger"]:
-        key = str(trial["trial_id"])
-        account = paths.get(key)
-        if account is None:
-            retained.append((trial, None, "NO_ORIGINAL_OBSERVATION"))
-        else:
-            matched.add(key)
-            values, reason = _original_daily(account, trial, owner.geometry.resolve(trial["effective_params"]),
-                                             bound, metrics, owner.budget.max_observations)
-            retained.append((trial, values, reason))
-    if matched != paths.keys():
+    if not paths.keys() <= {str(row["trial_id"]) for row in runtime["trial_ledger"]}:
         raise ValueError("continuous Mode 5 path includes an unknown trial")
+    return raw, runtime, bound, window
+
+
+def _reduce_original_trial(owner, raw, bound, trial):
+    account = raw["accounts"].get(str(trial["trial_id"]))
+    if account is None:
+        return trial, None, "NO_ORIGINAL_OBSERVATION"
+    values, reason = _original_daily(account, trial, owner.geometry.resolve(trial["effective_params"]),
+                                     bound, raw["binding"]["metrics"], owner.budget.max_observations)
+    return trial, values, reason
+
+
+def _study(owner, study):
+    raw, runtime, bound, window = _prepare_study(owner, study)
+    retained = [_reduce_original_trial(owner, raw, bound, trial) for trial in runtime["trial_ledger"]]
     return raw, runtime, bound, window, retained
 
 
@@ -172,12 +175,16 @@ def mode5_continuous_inputs(owner, study, witness):
     """Match one paid-for continuous account window per original trial."""
     owner.access.require(witness)
     _, runtime, bound, window, retained = _study(owner, study)
+    _require_cohort(witness, bound, window)
+    return _mode5_inputs(owner, study.identity, _WHOLE, _PREFIX, witness, retained,
+                         runtime["sampler"]["requested_trials"])
+
+
+def _require_cohort(witness, bound, window):
     source = bound["witness"]
     if ((witness.start_ns, witness.end_ns, witness.role) != (window["start_ns"], window["end_ns"], source["role"])
             or witness.ready_ns < source["ready_ns"]):
         raise PermissionError("exact original continuous window and maturity required")
-    return _mode5_inputs(owner, study.identity, _WHOLE, _PREFIX, witness, retained,
-                         runtime["sampler"]["requested_trials"])
 
 
 def project_mode5_continuous(study, *, owner, admitted, rows, intervals):

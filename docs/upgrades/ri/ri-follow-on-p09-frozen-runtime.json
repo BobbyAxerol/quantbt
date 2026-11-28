@@ -1,0 +1,249 @@
+{
+  "schema": "quantbt.ri.follow_on_frozen_runtime.v1",
+  "phase": 9,
+  "status": "REVIEW_READY_LOCAL_SCOPE",
+  "source": {
+    "ri": "bf166f3d1b6e42e6741f162444a328e2e5486856",
+    "q121": "2a4ddcc708910612cd3be2d3f5a47212cb050c25",
+    "candidate_commit": "05e9be9d6a95f497470416e561ce42e7f451c81d",
+    "candidate_tree": "f4fe89898342fec2002058b96a111c909e27969a",
+    "overlay_files": [
+      "src/quantbt/diagnostics/regime_mode5_continuous.py",
+      "src/quantbt/diagnostics/regime_mode5_reduction.py",
+      "tests/diagnostics/test_frozen_mode5_reduction.py"
+    ],
+    "source_pack": {
+      "sha256": "59826793582c3d172dc32bbc1a39179af0ad09316f6a4a12929810b5a0e868a6",
+      "bytes": 1410433,
+      "candidate_commit": "05e9be9d6a95f497470416e561ce42e7f451c81d",
+      "candidate_tree": "f4fe89898342fec2002058b96a111c909e27969a",
+      "exact_parents": [
+        "2a4ddcc708910612cd3be2d3f5a47212cb050c25",
+        "bf166f3d1b6e42e6741f162444a328e2e5486856"
+      ]
+    }
+  },
+  "q121": {
+    "terminal_sha256": "84ff1b61eb19dd74fef79f0bed682be59a542581c2d43ae4d4b86b3252e22786",
+    "missing": 15988,
+    "changed": 3,
+    "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN"
+  },
+  "package_members": 808,
+  "artifacts": {
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-08/follow-on-frozen-runtime-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "20c771393f27aa9f73e7b6f0f3d36c6fa797704d3a88c1a77fa34fd884bdda82",
+      "bytes": 2509831
+    },
+    "sdist": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-08/follow-on-frozen-runtime-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "21d1ac3673078387bbd31ef4b56e17267b3e51c2fff2077c9e334231d17d341c",
+      "bytes": 2113788
+    },
+    "sdist-wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-08/follow-on-frozen-runtime-01/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "20c771393f27aa9f73e7b6f0f3d36c6fa797704d3a88c1a77fa34fd884bdda82",
+      "bytes": 2509831
+    }
+  },
+  "environments": {
+    "source": {
+      "tests": 160,
+      "test_wall_seconds": 11.75,
+      "test_max_rss_kib": 257720,
+      "test_log_sha256": "4781cc1a94e6097bc60336e146bad77165d843613f088a9f92fd7ee908218616",
+      "cold_log_sha256": "08d8b45e41a10a5736da4fa69e1a146d31649113d489a08c448501b8ca7f513f",
+      "readback": {
+        "checkpoint.json": "01c37cdb8b81cea18d30397efb48196196f425bbb22b1c5d3fc457a01997e559",
+        "controls.json": "ad93d572b93a4b87d40bbbe9ddeeaf8857dcf1f72ecd2711c7d2e3a4eb2dcef7",
+        "partial.json": "2adf8f588027da7cba895e9fa822d0e014f7760bb94fc214ad22c91202e8152f",
+        "plan.json": "828660938a8e80295329a227db52b26ee85f7605f378240a4ea3239df9a57e85",
+        "report.json": "2f7a7f1739ced24ef0ecb57044181d0b27576a576f955535840c69a1b1259e05"
+      },
+      "matched_timing": {
+        "serial_seconds": 0.03361975494772196,
+        "parallel_seconds": 0.033420446794480085,
+        "warm": {
+          "1": {
+            "median_seconds": 0.041149793192744255,
+            "repetitions": 5
+          },
+          "2": {
+            "median_seconds": 0.03277407633140683,
+            "repetitions": 5
+          }
+        },
+        "process_max_rss_kib": 184804
+      }
+    },
+    "wheel": {
+      "tests": 160,
+      "test_wall_seconds": 10.93,
+      "test_max_rss_kib": 258600,
+      "test_log_sha256": "4435317ccec2a6b05cc5d3968e811f5c783a060fd97cbff6f1a8d3a007a7f4fe",
+      "cold_log_sha256": "5f0034d64b083c8ba792e874b147e4a274e7af83ffd44bdc449f629d046b8567",
+      "readback": {
+        "checkpoint.json": "01c37cdb8b81cea18d30397efb48196196f425bbb22b1c5d3fc457a01997e559",
+        "controls.json": "ad93d572b93a4b87d40bbbe9ddeeaf8857dcf1f72ecd2711c7d2e3a4eb2dcef7",
+        "partial.json": "2adf8f588027da7cba895e9fa822d0e014f7760bb94fc214ad22c91202e8152f",
+        "plan.json": "828660938a8e80295329a227db52b26ee85f7605f378240a4ea3239df9a57e85",
+        "report.json": "2f7a7f1739ced24ef0ecb57044181d0b27576a576f955535840c69a1b1259e05"
+      },
+      "matched_timing": {
+        "serial_seconds": 0.03029666468501091,
+        "parallel_seconds": 0.03115352988243103,
+        "warm": {
+          "1": {
+            "median_seconds": 0.03397011710330844,
+            "repetitions": 5
+          },
+          "2": {
+            "median_seconds": 0.03489444497972727,
+            "repetitions": 5
+          }
+        },
+        "process_max_rss_kib": 184740
+      }
+    },
+    "sdist-wheel": {
+      "tests": 160,
+      "test_wall_seconds": 11.14,
+      "test_max_rss_kib": 258772,
+      "test_log_sha256": "6b8f9d4cf5750c15eb1a1fb6848b9a39c449171d7a04125aab629ab651cc8d30",
+      "cold_log_sha256": "05a4f0daa6e3b0d93ff29e6f7be52733fd889837b10a5b626826dc3379beadfe",
+      "readback": {
+        "checkpoint.json": "01c37cdb8b81cea18d30397efb48196196f425bbb22b1c5d3fc457a01997e559",
+        "controls.json": "ad93d572b93a4b87d40bbbe9ddeeaf8857dcf1f72ecd2711c7d2e3a4eb2dcef7",
+        "partial.json": "2adf8f588027da7cba895e9fa822d0e014f7760bb94fc214ad22c91202e8152f",
+        "plan.json": "828660938a8e80295329a227db52b26ee85f7605f378240a4ea3239df9a57e85",
+        "report.json": "2f7a7f1739ced24ef0ecb57044181d0b27576a576f955535840c69a1b1259e05"
+      },
+      "matched_timing": {
+        "serial_seconds": 0.03685932466760278,
+        "parallel_seconds": 0.03234130283817649,
+        "warm": {
+          "1": {
+            "median_seconds": 0.03582256380468607,
+            "repetitions": 5
+          },
+          "2": {
+            "median_seconds": 0.02997000701725483,
+            "repetitions": 5
+          }
+        },
+        "process_max_rss_kib": 184224
+      }
+    }
+  },
+  "original_tuple": {
+    "provider": {
+      "alpha": "a1c4e3ad2cc5d0a86e1bffa7b19e562f2453aed361c37b660b19da92adbab497",
+      "financial_provider": "a91016ccae142b54c6dccf32be8bd71f312b213790d387396c0cbc30b394d9db"
+    },
+    "evaluator": "legacy",
+    "original_schedule": "sequential_exact",
+    "sampler": "tpe_legacy",
+    "seed": 731,
+    "ask_tell_digest": "63825c83ae8115792249456a3165b41218220d446b8dbbc964be930393c6987c",
+    "retention": {
+      "effective_candidates": 3,
+      "elapsed_seconds": 8.948558358009905,
+      "equity_and_daily_inputs_retained": true,
+      "failed_cost_not_omitted_from_elapsed": true,
+      "heavy_trial_reports": 0,
+      "native_scalar_score_eligible": false,
+      "original_account_observations": 4,
+      "query_attempts": 4,
+      "successful_evaluation_seconds": 8.883065996691585
+    }
+  },
+  "control": {
+    "status": "COMPLETE",
+    "attempts": 4,
+    "original_accounts": 3,
+    "resumed_attempt_ids": [
+      2,
+      3
+    ],
+    "threads_released": true,
+    "concurrent_worker_count": 2,
+    "selected_candidate": "0d958f8511722cdaec446107b41d96f485f95a6511fc37797e43a3eecec7953c",
+    "original_trace": {
+      "geometry_rng_draws": 0,
+      "recipe": "tpe_legacy",
+      "schedule": "sequential_exact",
+      "seed": 731,
+      "trace_sha256": "63825c83ae8115792249456a3165b41218220d446b8dbbc964be930393c6987c",
+      "trajectory_scope": "owned_in_process_study_only"
+    },
+    "financial_calls": 0,
+    "optimizer_asks": 0,
+    "source_mark_count": 2304,
+    "retained_checkpoint_bytes": 4579
+  },
+  "failures": {
+    "source-reduction-tests": {
+      "log_sha256": "752701188d5459a4c1aa83fcf3715b05c3bbec4d0a9aea2734c1264ec7056c8e",
+      "reason": "Initial mocked observation kept a tuple while the reloaded prefix held JSON arrays."
+    },
+    "source-tests": {
+      "log_sha256": "4b789b15a00b8f2e0a7f11889e254a877e4cc4a09967e65d33603c629215d326",
+      "reason": "The base stage omitted three legacy pure test-support namespaces."
+    }
+  },
+  "coverage": [
+    {
+      "status": "SCOPED_PASS",
+      "steps": [
+        41,
+        42
+      ],
+      "scope": "One original Mode5 tuple, ordered serial+two-worker readback"
+    },
+    {
+      "status": "SCOPED_PASS",
+      "steps": [
+        43,
+        44
+      ],
+      "scope": "Exact prefix, stop/resume, worker/tuple refusal, current rights, original ask/tell trace and reducer RNG"
+    },
+    {
+      "status": "SCOPED_PASS",
+      "steps": [
+        45
+      ],
+      "scope": "Three installed/rebuilt source receipts with same work, output and observed timing/RSS"
+    }
+  ],
+  "debt": {
+    "RI": "Other observers, provider/reducer profiles and workers above two retain separate gates."
+  },
+  "gaps": {
+    "Mode5": "No original portable TPE state. Live evaluator, scheduler and strategy continuation require exact owners and separate approval.",
+    "Q121": "Physical action receipt changes and inherited artifact custody belong to Q121 and original custodians."
+  },
+  "approvals": {
+    "local": "RECORDED",
+    "next_phase": "PHASE_10_ADVANCE_APPROVAL",
+    "external": "SEPARATE"
+  },
+  "cleanup": {
+    "before": {
+      "bytes": 5627416576,
+      "inodes": 5557149
+    },
+    "after": {
+      "bytes": 5731180544,
+      "inodes": 5564053
+    },
+    "observed_free_bytes": 103763968,
+    "allocated_scratch_bytes": 103759872,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 100,
+    "retained_bytes": 9550064,
+    "reviewed_process_entries": 176,
+    "sha256": "ff51424d3ebc340af9b11bed15d898cf67e4d3e187f01768c67777b4ae7835c6"
+  }
+}
