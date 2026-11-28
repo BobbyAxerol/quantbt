@@ -1,5 +1,17 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**Native chronological callback source windows /48, 28 November 2026 UTC.**
+[Report](NATIVE_BAR_SOURCE_WINDOW_REPORT.md), [result](native_bar_source_window_result.json) and [admission](NATIVE_BAR_SOURCE_WINDOW_ADMISSION.md).
+For an audited V4/V5 stream in a fresh-flat source subwindow, pass
+`bar_input_policy=BarInputPolicyV1(maximum_bars, maximum_market_cells)`
+when constructing the existing `RustReactiveSessionAdapter` with its
+prepared source, explicit `start_bar` and optional `end_bar`. Restore with
+the exact same original constructor inputs and caller schema. Schedule
+commands and interpret callback bars in absolute source coordinates.
+The native input status reports committed work in window-local coordinates.
+For completed trade reporting, retain the fill ledger, request executed
+outcomes and finalize all admitted inputs.
+
 **Native working spot quantity corrections /47, 28 November 2026 UTC.**
 [Report](WORKING_RECORDED_QUANTITY_REPORT.md), [result](working_recorded_quantity_result.json) and [admission](WORKING_RECORDED_QUANTITY_ADMISSION.md).
 To require working quantity corrections on ordinary incremental recorded

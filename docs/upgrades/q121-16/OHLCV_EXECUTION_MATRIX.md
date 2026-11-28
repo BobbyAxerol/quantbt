@@ -1,5 +1,14 @@
 # Current OHLCV execution and reporting matrix
 
+**Native chronological callback source windows /48, 28 November 2026 UTC.**
+[Report](NATIVE_BAR_SOURCE_WINDOW_REPORT.md), [result](native_bar_source_window_result.json) and [admission](NATIVE_BAR_SOURCE_WINDOW_ADMISSION.md).
+| Endpoint/profile | Backend and authority | Retention and outcome | Availability |
+|---|---|---|---|
+| Native V4/V5 chronological callback stream, fresh-flat source window | Existing Rust owned matcher with native local scope and absolute source callback time. Declared OHLC and OLHC. | Memory audit. Absolute-source fills, fees and positions, durable local work and finalized trade outcome. | Explicit `bar_input_policy` at construction plus existing start/end window and audit options. |
+
+Later source data already in memory needs admission before execution.
+Explicit closeout and broader action or margin composition stay OPEN.
+
 **Native working spot quantity corrections /47, 28 November 2026 UTC.**
 [Report](WORKING_RECORDED_QUANTITY_REPORT.md), [result](working_recorded_quantity_result.json) and [admission](WORKING_RECORDED_QUANTITY_ADMISSION.md).
 | Endpoint/profile | Backend and authority | Retention and outcome | Availability |
@@ -31,7 +40,7 @@ General native FX collateral, partial/async and hedge execution remain OPEN.
 |---|---|---|---|
 | Rust V4/V5 chronological callback stream, audit memory | Owned native execution. Full start-zero prepared market with declared OHLC/OLHC and exact append receipts. | Original native fill, fee, funding and position rows. Fresh restore preserves the prefix, and finalized input binds closed trade episodes and win rate. | Explicit `capture_executed_outcomes` plus currency and retained fills. |
 
-General action closure and nonzero callback windows remain OPEN.
+Historical /44 evidence covers start-zero windows. General action closure remains OPEN.
 
 **Observed FX for native package outcomes /43, 28 November 2026 UTC.**
 [Report](PACKAGE_ACTION_FX_REPORT.md), [result](package_action_fx_result.json) and [admission](PACKAGE_ACTION_FX_ADMISSION.md).

@@ -189,6 +189,8 @@ def window_owner(inputs):
     session._projection = bridge._RustNativeProjection(np.zeros(2), session.initial_capital)
     session._full_contract = session._r2_capable = True
     session._chronology_projection = session._chronology_last_payload = None
+    session._owned_projection = None
+    session.native_order_ambiguity_capture_limit = None
     session.chronology = session.online_score = None
     session.closed = session.poisoned = False
     session.processed_bar = session.window.start - 1

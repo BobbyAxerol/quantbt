@@ -67,7 +67,8 @@ def initialize_capture(owner, *, requested, capabilities, currency):
     if not requested:
         return
     started = perf_counter_ns()
-    if owner.chronology is None or not owner.window.is_full:
+    if owner.chronology is None or (not owner.window.is_full
+            and not getattr(owner, "_bar_input_uses_native_window", False)):
         owner._executed_outcome_reason = "native outcomes require a full chronological account scope"
         return
     if capabilities.get(CAPABILITY) is not True:

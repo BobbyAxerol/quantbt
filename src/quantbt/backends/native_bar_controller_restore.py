@@ -37,16 +37,21 @@ def export_checkpoint(owner, caller_schema, caller_state):
 def _match_inspection(state, view):
     need(view['driver_scalar_fields_valid'] is True, "native driver scalars unavailable/invalid")
     owner = state['owner']; projection = owner['_projection']
-    at = -1 if view['committed_through'] is None else view['committed_through']
-    need(owner['processed_bar'] == at and view['market_range'][0] == 0, "native/controller source frontier")
+    start, end = view['market_range']
+    need(state.get('source_window_start', 0) == start, "native/controller window origin")
+    at = start - 1 if view['committed_through'] is None else start + view['committed_through']
+    need(owner['processed_bar'] == at, "native/controller source frontier")
     need(projection.equity == view['equity'] and tuple(projection.positions) == tuple(view['positions']), "native/controller actual account")
     need(projection.fill_count == view['cumulative_work']['original_nonzero_fills'], "native/controller original fill count")
     for key in ('liquidated', 'liquidation_bar', 'liquidation_reason'):
-        need(getattr(projection, key) == view[key], "native/controller liquidation state")
+        observed = view[key]
+        if key == 'liquidation_bar' and observed >= 0:
+            observed += start
+        need(getattr(projection, key) == observed, "native/controller liquidation state")
     for key in ('equity_path','pos_path','fee_path','turnover_path','funding_path','initial_margin_path',
                 'maintenance_margin_path','rejected_bar','canceled_bar'):
         path = owner[key]
-        need(path is None or len(path) == view['source_bars'], "complete admitted retention extent")
+        need(path is None or len(path) == end - start, "complete admitted retention extent")
     receipts = state['receipts']
     need(len(receipts) == view['generation'], "complete append receipt history")
     for generation, row in enumerate(receipts, 1):
@@ -57,17 +62,24 @@ def _match_inspection(state, view):
 
 def _restored_inputs(owner, columns, policy, signature):
     n, s = columns['source_bars'], columns['source_symbols']
-    need(s == len(owner.symbols) and tuple(columns['market_range']) == (0,n), "restored input shape")
+    start, end = columns['market_range']
+    need(s == len(owner.symbols) and start == owner.window.start and end >= owner.window.end,
+         "restored input shape")
     shape = (n,s)
     market = PreparedMarket(np.asarray(columns['timestamps_ns']), tuple(owner.symbols),
         *[np.asarray(columns[key]).reshape(shape) for key in ('opens','highs','lows','closes','volumes','funding')],
         np.asarray(columns['funding_mask']), signature)
     capacity = columns['capacity']
+    original = owner.chronology
     if capacity is not None:
-        capacity = CandleFillCapacityV1(tuple(tuple(map(float,row)) for row in np.asarray(capacity).reshape(shape)))
+        need(original.fill_capacity is not None, "restored capacity contract")
+        local = tuple(tuple(map(float,row)) for row in np.asarray(capacity).reshape((end-start,s)))
+        root = original.fill_capacity.quantities
+        capacity = CandleFillCapacityV1(root[:start] + local + root[end:n])
+    clock = original.opening_ns[:start] + tuple(map(int,columns['opening_ns'])) + original.opening_ns[end:n]
     profile = (CloseIngressOHLCV1 if columns['contract_code'] == 5 else ChronologicalOHLCV1)(
-        tuple(map(int,columns['opening_ns'])), columns['path'], fill_capacity=capacity)
-    return _prepare(owner, market, profile, policy)
+        clock, columns['path'], fill_capacity=capacity)
+    return _prepare(owner, market, profile, policy, end=end)
 
 
 def _install_projection(owner, state, native_payload):
@@ -96,7 +108,10 @@ def _native_projection_check(owner, state, inspection):
     projection = owner._projection
     for key in ('equity','initial_margin','maintenance_margin','total_fee','total_turnover','total_funding',
                 'liquidated','liquidation_bar','liquidation_reason'):
-        need(getattr(projection,key) == read(key), "restored native/controller readout " + key)
+        observed = read(key)
+        if key == 'liquidation_bar' and observed >= 0:
+            observed += owner.window.start
+        need(getattr(projection,key) == observed, "restored native/controller readout " + key)
     chronology = base['chronology']
     need(chronology['semantic_event_end'] == state['chronology']['native_cursor'], "restored semantic cursor")
     need(read('fill_end') == projection.fill_count, "restored native fill frontier")
@@ -135,8 +150,10 @@ def restore_checkpoint(cls, packet, expected_sha256, caller_schema, root_inputs)
     try:
         need(configuration_identity(owner) == state['configuration'], "known root economics/retention differs")
         need((state['score'] is not None) == owner.scalar_score, "root score-retention contract differs")
-        owner.begin_bar_inputs(state['policy'])
+        if owner._bar_input_controller is None:
+            owner.begin_bar_inputs(state['policy'])
         controller = require_controller(owner)
+        need(controller.policy == state['policy'], "original bar input policy differs")
         need(controller.root_identity == state['root_identity'], "known original root differs")
         need(state['chronology']['capacity_policy'] is owner._chronology_projection.capacity_policy,
              "known liquidation policy differs")
@@ -152,7 +169,7 @@ def restore_checkpoint(cls, packet, expected_sha256, caller_schema, root_inputs)
             from .native_event_outcomes import rebind_capture_inputs
             rebind_capture_inputs(owner)
         _install_projection(owner,state,None)
-        calendar = tuple(map(int,owner.idx.asi8)) if owner._chronology_projection.capacity_policy else None
+        calendar = tuple(map(int,owner.result_idx.asi8)) if owner._chronology_projection.capacity_policy else None
         need(owner._chronology_projection.calendar_ns == calendar, "restored capacity calendar differs")
         owner._chronology_last_payload = _native_projection_check(owner,state,inspection)
         controller.inputs = _join_restored_paths(owner,inputs); controller.receipts = state['receipts']

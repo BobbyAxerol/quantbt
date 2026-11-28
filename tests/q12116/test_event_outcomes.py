@@ -585,3 +585,31 @@ def test_native_stream_outcome_joins_its_finalized_admission_authority(cold, cha
         stream["input_finalized"] = False
     with pytest.raises(cold.Unavailable if change == "unsealed" else cold.Invalid):
         cold.reducer.produce_event_outcomes(result, source)
+
+
+@pytest.mark.parametrize("field,other", [
+    ("window_start_bar", 6), ("window_end_bar", 11),
+    ("prepared_market_total_bars", 11), ("window_account_policy", "carried"),
+])
+def test_native_stream_outcomes_bind_absolute_window_to_local_work(cold, field, other):
+    result, payload = round_trip(cold)
+    provider = importlib.import_module(cold.source.__package__ + '.generated_owned_execution_contracts')
+    binding = dict(source_binding_version=2, execution_contract_id="event_lifecycle_v4_chronological",
+                   owned_execution_fingerprint=provider.OWNED_EXECUTION_FINGERPRINT, quantity_steps=(1.,))
+    stream = stream_authority_fixture()
+    stream["source_window"] = "prepared_source_window_fresh_flat"
+    for receipt in stream["admissions"]:
+        for name in ("previous_range", "market_range"):
+            receipt[name] = tuple(bar + 7 for bar in receipt[name])
+    stream["native"].update(market_range=(7, 10), source_bars=10,
+                            last_admission=dict(stream["admissions"][-1]))
+    result.metadata.update(native_event_outcome_binding_v2=binding, native_bar_input_stream_v1=stream,
+                           window_start_bar=7, window_end_bar=10, prepared_market_total_bars=10,
+                           window_account_policy="fresh_reset_flat")
+    payload["header"].update(binding)
+    source = build(cold, result, payload)
+    assert cold.reducer.produce_event_outcomes(result, source).ledger.records[0].net_pnl == pytest.approx(19.58)
+
+    result.metadata[field] = other
+    with pytest.raises(cold.Invalid):
+        cold.reducer.produce_event_outcomes(result, source)

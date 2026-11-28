@@ -43,6 +43,9 @@ def configuration_identity(owner):
     digest.update(bytes(flags))
     digest.update(repr((tuple(owner.symbols), tuple(owner.constraints.symbols),
                         owner.event_contract.contract_code, owner.liquidation_execution)).encode())
+    if getattr(owner, "_bar_input_uses_native_window", False):
+        digest.update(b"quantbt.native_event.source_window.v1")
+        digest.update(owner.window.start.to_bytes(8, "little"))
     return digest.hexdigest()
 
 
@@ -61,14 +64,15 @@ class _Inputs:
     paths: dict
 
 
-def _prepare(owner, market, chronology, policy):
+def _prepare(owner, market, chronology, policy, *, end=None):
     if type(market) is not PreparedMarket:
         raise TypeError("bar continuation requires an existing PreparedMarket")
     if type(chronology) not in (ChronologicalOHLCV1, CloseIngressOHLCV1):
         raise TypeError("bar continuation requires an exact V4 or V5 profile")
     if tuple(market.symbols) != tuple(owner.symbols):
         raise ValueError("bar continuation cannot change symbol order")
-    if market.n_bars > policy.maximum_bars or market.n_bars * market.n_symbols > policy.maximum_market_cells:
+    window = ReactiveWindowV1.resolve(market.n_bars, start_bar=owner.window.start, end_bar=end)
+    if window.size > policy.maximum_bars or market.n_bars * market.n_symbols > policy.maximum_market_cells:
         raise ValueError("bar continuation exceeds its admitted input bounds")
     if type(chronology) is not type(owner.chronology) or chronology.path != owner.chronology.path:
         raise ValueError("bar continuation cannot change chronology contract/path")
@@ -92,14 +96,13 @@ def _prepare(owner, market, chronology, policy):
         if old is None:
             paths[name] = None
         else:
-            shape = (frozen.n_bars, *old.shape[1:])
-            if frozen.n_bars < old.shape[0]:
+            shape = (window.size, *old.shape[1:])
+            if window.size < old.shape[0]:
                 raise ValueError("bar continuation cannot shrink retained paths")
             value = np.zeros(shape, dtype=old.dtype)
             value[:old.shape[0]] = old
             paths[name] = value
-    return _Inputs(frozen, chronology, idx, arrays,
-                   ReactiveWindowV1.resolve(frozen.n_bars), paths)
+    return _Inputs(frozen, chronology, idx, arrays, window, paths)
 
 
 def _from_owner(owner):
@@ -115,9 +118,9 @@ def _same_bits(left, right):
 
 def _verify_columns(owner, inputs, policy):
     raw = owner._core.bar_input_columns_v1()
-    market = inputs.market
+    market, window = inputs.market, inputs.window
     if (raw["schema"] != "quantbt.native_event.bar_input_columns.v1"
-            or tuple(raw["market_range"]) != (0, market.n_bars)
+            or tuple(raw["market_range"]) != (window.start, window.end)
             or raw["source_bars"] != market.n_bars or raw["source_symbols"] != market.n_symbols
             or raw["maximum_bars"] != policy.maximum_bars
             or raw["maximum_market_cells"] != policy.maximum_market_cells
@@ -126,7 +129,7 @@ def _verify_columns(owner, inputs, policy):
         raise RuntimeError("native admitted input descriptor differs from callback projection")
     columns = {"timestamps_ns": market.timestamps_ns, "funding": market.funding_rates,
         "funding_mask": market.funding_event_mask,
-        "opening_ns": np.asarray(inputs.chronology.opening_ns, dtype=np.int64)}
+        "opening_ns": np.asarray(inputs.chronology.opening_ns[window.slice], dtype=np.int64)}
     columns.update({name: getattr(market, name) for name in _PRICES if name != "funding_rates"})
     for name, values in columns.items():
         if not _same_bits(np.asarray(raw[name]).reshape(values.shape), values):
@@ -136,13 +139,14 @@ def _verify_columns(owner, inputs, policy):
         if raw["capacity"] is not None:
             raise RuntimeError("native admitted unexpected capacity")
     elif raw["capacity"] is None or not _same_bits(np.asarray(raw["capacity"]).reshape(
-            market.n_bars, market.n_symbols), np.asarray(capacity.quantities, dtype=np.float64)):
+            window.size, market.n_symbols), np.asarray(capacity.quantities[window.slice], dtype=np.float64)):
         raise RuntimeError("native admitted capacity differs from callback projection")
 
 
 def _publish(owner, inputs, prepared_core):
-    owner.idx = owner.result_idx = inputs.index
+    owner.idx = inputs.index
     owner.window = inputs.window
+    owner.result_idx = owner.window.result_index(owner.idx)
     owner.market_arrays = inputs.arrays
     owner.opens_arr = inputs.market.opens
     owner.volumes_arr = inputs.market.volumes
@@ -153,7 +157,7 @@ def _publish(owner, inputs, prepared_core):
     owner._chronology_execution_fingerprint = inputs.chronology.fingerprint
     projection = owner._chronology_projection
     if projection.capacity_policy:
-        projection.calendar_ns = tuple(map(int, inputs.market.timestamps_ns))
+        projection.calendar_ns = tuple(map(int, owner.result_idx.asi8))
 
 
 class BarInputControllerV1:
@@ -173,9 +177,9 @@ class BarInputControllerV1:
     def status(self, owner):
         self.check(owner)
         status = decode_status(owner._core.bar_input_status_v1())
-        expected_at = None if owner.processed_bar < 0 else owner.processed_bar
+        expected_at = None if owner.processed_bar < owner.window.start else owner.window.local(owner.processed_bar)
         if (status.root_identity != self.root_identity
-                or status.market_range != (0, len(owner.idx))
+                or status.market_range != (owner.window.start, owner.window.end)
                 or status.source_bars != len(owner.idx) or status.source_symbols != len(owner.symbols)
                 or status.committed_through != expected_at):
             raise RuntimeError("native and callback input/committed frontiers disagree")
@@ -189,20 +193,33 @@ class BarInputControllerV1:
             from .native_event_outcomes import rebind_capture_inputs, validate_capture_binding
             validate_capture_binding(owner)
         staged = _prepare(owner, market, chronology, self.policy)
+        previous = self.inputs.chronology
+        old_bars = self.inputs.market.n_bars
+        if chronology.opening_ns[:old_bars] != previous.opening_ns:
+            raise ValueError("bar continuation changed an admitted opening clock")
+        old_capacity, new_capacity = previous.fill_capacity, chronology.fill_capacity
+        if (old_capacity is None) != (new_capacity is None) or (
+            old_capacity is not None and not _same_bits(
+                np.asarray(old_capacity.quantities, dtype=np.float64),
+                np.asarray(new_capacity.quantities[:old_bars], dtype=np.float64)
+            )
+        ):
+            raise ValueError("bar continuation changed an admitted capacity")
+        window = staged.window
         native = owner._module.FullPreparedMarketCore(staged.market.timestamps_ns,
             staged.market.opens, staged.market.highs, staged.market.lows, staged.market.closes,
             staged.market.volumes, staged.market.funding_rates, staged.market.funding_event_mask)
         _, _, bundle = wire_binding(chronology)
         capacity = None if chronology.fill_capacity is None else np.asarray(
-            chronology.fill_capacity.quantities, dtype=np.float64).ravel()
+            chronology.fill_capacity.quantities[window.slice], dtype=np.float64).ravel()
         # Native validation is atomic; pre-admission failures keep Python unchanged.
-        owner._core.append_bar_inputs_v1(native, np.asarray(chronology.opening_ns, dtype=np.int64),
-            chronology.path, owner.constraints.min_notional, bundle, staged.market.n_bars, capacity, generation)
+        owner._core.append_bar_inputs_v1(native, np.asarray(chronology.opening_ns[window.slice], dtype=np.int64),
+            chronology.path, owner.constraints.min_notional, bundle, window.end, capacity, generation)
         raw = None
         try:
             raw = owner._core.bar_input_status_v1()
             status = decode_status(raw)
-            if status.root_identity != self.root_identity or status.market_range != (0, staged.market.n_bars):
+            if status.root_identity != self.root_identity or status.market_range != (window.start, window.end):
                 raise RuntimeError("native append returned a foreign input receipt")
             _verify_columns(owner, staged, self.policy)
             _publish(owner, staged, native)
@@ -243,7 +260,9 @@ class BarInputControllerV1:
             input_finalized=status.finalized, financial_or_action_completion_inferred=False,
             durable_callback_restore=getattr(self, "restored_parent_sha256", None) is not None,
             automatic_closed_outcomes_certified=False,
-            native_authority="FullSession", source_window="full_prepared_source_start_zero")
+            native_authority="FullSession",
+            source_window=("prepared_source_window_fresh_flat" if getattr(owner, "_bar_input_uses_native_window", False)
+                           else "full_prepared_source_start_zero"))
 
 
 def begin(owner, policy):
@@ -252,7 +271,8 @@ def begin(owner, policy):
         raise TypeError("bar input controller requires BarInputPolicyV1")
     if getattr(owner, "_bar_input_controller", None) is not None:
         raise ValueError("callback bar input controller is already armed")
-    if not owner.window.is_full or owner.window.start != 0 or owner.processed_bar != -1:
+    native_window = getattr(owner, "_bar_input_uses_native_window", False)
+    if (not native_window and not owner.window.is_full) or owner.processed_bar != owner.window.start - 1:
         raise ValueError("callback bar input controller requires a pristine full source window starting at0")
     if owner.chronology is None or owner._chronology_projection is None:
         raise ValueError("callback bar input controller requires chronological V4/V5")
@@ -268,7 +288,7 @@ def begin(owner, policy):
     require_support(owner._module)
     controller = BarInputControllerV1(policy, owner._bar_input_configuration_identity)
     controller.check(owner)
-    inputs = _prepare(owner, _from_owner(owner), owner.chronology, policy)
+    inputs = _prepare(owner, _from_owner(owner), owner.chronology, policy, end=owner.window.end)
     owner._core.begin_bar_inputs_v1(policy.maximum_bars, policy.maximum_market_cells)
     raw = None
     try:
@@ -301,6 +321,6 @@ def prepare_result(owner):
     """Common result reduction must not manufacture unprocessed zero NAV rows."""
     controller = require_controller(owner)
     status = controller.status(owner)
-    if status.committed_through != len(owner.idx) - 1:
+    if status.committed_through != owner.window.size - 1:
         raise ValueError("process all admitted callback bars before reducing a stream result")
     return controller.metadata(owner)

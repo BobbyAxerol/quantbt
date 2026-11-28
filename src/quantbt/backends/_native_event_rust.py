@@ -2240,11 +2240,19 @@ class RustReactiveSessionAdapter:
         executed_outcome_currency: Optional[str] = None,
         native_order_ambiguity_capture_limit: int | None = None,
         liquidation_execution=None,
+        bar_input_policy=None,
     ) -> None:
         from ..core.liquidation_closeout import require_closeout_support
         require_closeout_support(liquidation_execution,chronology=chronology,native_backend='rust')
         self.liquidation_execution=liquidation_execution
         self.window = ReactiveWindowV1.resolve(len(idx), start_bar=start_bar, end_bar=end_bar)
+        if bar_input_policy is not None:
+            from ..core.bar_input_stream import BarInputPolicyV1
+            if type(bar_input_policy) is not BarInputPolicyV1 or chronology is None:
+                raise TypeError("initial bar input policy requires a BarInputPolicyV1 and a chronological profile")
+        self._bar_input_uses_native_window = bar_input_policy is not None and not self.window.is_full
+        if self._bar_input_uses_native_window and liquidation_execution is not None:
+            raise NotImplementedError("prepared source-window streams require their own explicit closeout witness")
         from ..core.order_ambiguity import validate_native_order_ambiguity_limit
         self.native_order_ambiguity_capture_limit = validate_native_order_ambiguity_limit(native_order_ambiguity_capture_limit)
         self._ambiguity_last_committed_output = None
@@ -2273,6 +2281,9 @@ class RustReactiveSessionAdapter:
                     "and FullReactiveSessionCore.begin_fresh_at; rebuild/install the native wheel "
                     "or use backend='python'"
                 )
+        if self._bar_input_uses_native_window and (not self.window.is_full
+                and not callable(getattr(full_core, "from_prepared_window_v1", None))):
+            raise NativeEventRustBackendError("nonzero bar input stream requires the native prepared window constructor")
         self._batch_chronology_capable = bool(extension_status.capabilities.get("native_event_chronological_batch_v1", False))
         self._owned_projection=None
         self._native_owned_configured=False
@@ -2457,8 +2468,13 @@ class RustReactiveSessionAdapter:
                     np.ascontiguousarray(market_arrays.funding, dtype=np.float64),
                     np.ascontiguousarray(market_arrays.is_funding_bar, dtype=np.bool_),
                 )
-            self._core = self._module.FullReactiveSessionCore.from_prepared(
-                self.prepared_market_core,
+            factory = self._module.FullReactiveSessionCore.from_prepared
+            market_args = (self.prepared_market_core,)
+            if self._bar_input_uses_native_window:
+                factory = self._module.FullReactiveSessionCore.from_prepared_window_v1
+                market_args += (self.window.start, self.window.end)
+            self._core = factory(
+                *market_args,
                 np.ascontiguousarray(self.contract_sizes, dtype=np.float64),
                 np.ascontiguousarray(self.leverages, dtype=np.float64),
                 np.ascontiguousarray(self.fee_rates, dtype=np.float64),
@@ -2471,8 +2487,9 @@ class RustReactiveSessionAdapter:
                 from ..core.generated_close_ingress_contracts import CLOSE_INGRESS_BUNDLE_FINGERPRINT
                 close=isinstance(chronology,CloseIngressOHLCV1)
                 configure=(self._core.set_close_ingress_ohlc_v1 if close else self._core.set_chronological_ohlc)
+                native_slice = self.window.slice if self._bar_input_uses_native_window else slice(None)
                 configure(
-                    np.asarray(chronology.opening_ns, dtype=np.int64), chronology.path,
+                    np.asarray(chronology.opening_ns[native_slice], dtype=np.int64), chronology.path,
                     np.ascontiguousarray(constraints.min_notional, dtype=np.float64),
                     CLOSE_INGRESS_BUNDLE_FINGERPRINT if close else CHRONOLOGY_BUNDLE_FINGERPRINT,
                 )
@@ -2480,7 +2497,7 @@ class RustReactiveSessionAdapter:
                     from .native_owned_execution import require_support
                     from ..core.generated_owned_execution_contracts import OWNED_EXECUTION_FINGERPRINT,DEFAULT_LIMIT
                     require_support(self._module)
-                    capacity=(None if chronology.fill_capacity is None else np.asarray(chronology.fill_capacity.quantities,dtype=np.float64).ravel())
+                    capacity=(None if chronology.fill_capacity is None else np.asarray(chronology.fill_capacity.quantities[native_slice],dtype=np.float64).ravel())
                     self._core.set_owned_execution_v1(np.ascontiguousarray(constraints.qty_step,dtype=np.float64),
                         np.ascontiguousarray(constraints.min_qty,dtype=np.float64),capacity,
                         bool(self.retain_terminal_orders),DEFAULT_LIMIT,OWNED_EXECUTION_FINGERPRINT)
@@ -2562,7 +2579,7 @@ class RustReactiveSessionAdapter:
             from .native_order_ambiguity_capture import configure_native_capture
             configure_native_capture(self._core, limit=self.native_order_ambiguity_capture_limit,
                 start=self.window.start, end=self.window.end, total_bars=len(idx))
-        if not self.window.is_full:
+        if not self.window.is_full and not self._bar_input_uses_native_window:
             # Clock configuration must precede the seek, which advances last_bar.
             self._core.begin_fresh_at(self.window.start)
         self.size_helper = self._size_order
@@ -2579,6 +2596,8 @@ class RustReactiveSessionAdapter:
         from .native_bar_controller import configuration_identity
         self._bar_input_configuration_identity = configuration_identity(self)
         self._bar_input_controller = None
+        if bar_input_policy is not None:
+            self.begin_bar_inputs(bar_input_policy)
 
     def begin_bar_inputs(self, policy):
         """Opt in to bounded prepared-input continuation before the first bar."""
@@ -3327,7 +3346,7 @@ class RustReactiveSessionAdapter:
         self._core.reset()
         self._bar_input_controller = None
         self._ambiguity_last_committed_output = None
-        if not self.window.is_full:
+        if not self.window.is_full and not getattr(self, "_bar_input_uses_native_window", False):
             self._core.begin_fresh_at(self.window.start)
         self._projection = _RustNativeProjection(
             positions=np.zeros(len(self.symbols), dtype=np.float64),

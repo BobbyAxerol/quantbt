@@ -176,3 +176,12 @@ quantity increase preserve original audit and reconcile closed action PnL.
 An insufficient reserve stops with the original fill and hold. General
 position margin, shared ownership, imported lineage and other execution
 requirements stay OPEN.
+
+## Chronological callback source windows /48
+
+[Report](NATIVE_BAR_SOURCE_WINDOW_REPORT.md) and [result](native_bar_source_window_result.json) advance R1B, R2, R2B, R8 and R10.
+An explicit fresh-flat V4/V5 window can extend prepared input, restore with
+the same original source root, and produce position episode outcomes. The
+OHLC and OLHC controls verify different allowed TP orderings. Explicit
+closeout, arbitrary imported inventory and the remaining general
+execution and action authority requirements stay OPEN.

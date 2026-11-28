@@ -43,7 +43,8 @@ class RustChronologyProjection:
         owner = self.owner
         from ..core.capacity_closeout import is_capacity_closeout
         self.capacity_policy=is_capacity_closeout(getattr(owner,'liquidation_execution',None))
-        self.calendar_ns=tuple(map(int,owner.idx.as_unit('ns').asi8)) if self.capacity_policy else None
+        calendar = owner.result_idx if getattr(owner, "_bar_input_uses_native_window", False) else owner.idx
+        self.calendar_ns=tuple(map(int,calendar.as_unit('ns').asi8)) if self.capacity_policy else None
         owner._capacity_closeout=None
         owner._chronology_execution_fingerprint=owner.chronology.fingerprint
         self.native_cursor = self.public_cursor = 0
@@ -73,12 +74,18 @@ class RustChronologyProjection:
         _need(code < len(self.owner._id_values), "native ID is outside the intern table")
         return self.owner._id_values[code]
 
+    def _native_bar(self, absolute_bar):
+        owner = self.owner
+        if getattr(owner, "_bar_input_uses_native_window", False):
+            return owner.window.local(absolute_bar)
+        return absolute_bar
+
     def step_native(self, core, bar, codes, values, expiry):
         options = {}
         if self.cancel_scope is not None:
             from .native_chronological_cancel_scope import scope_kwargs
             options = scope_kwargs(self.cancel_scope, self.owner._module)
-        payload = core.step_chronological_v1(bar, codes, values, expiry,
+        payload = core.step_chronological_v1(self._native_bar(bar), codes, values, expiry,
             **options)
         self.owner._chronology_last_payload = (payload, None, None)
         views = core.chronological_order_views_v1(True)
@@ -182,7 +189,8 @@ class RustChronologyProjection:
 
     def consume(self, bar, payload, views_payload, journal_payload):
         owner = self.owner
-        step = decode_chronological_step_v1(payload, bar_index=bar, path=owner.chronology.path,
+        native_bar = self._native_bar(bar)
+        step = decode_chronological_step_v1(payload, bar_index=native_bar, path=owner.chronology.path,
             opening_ns=int(owner.chronology.opening_ns[bar]), closing_ns=int(owner.idx.asi8[bar]),
             n_symbols=len(owner.symbols), semantic_event_begin=self.native_cursor, require_details=True,
             profile=owner.chronology,owned_policy=getattr(owner,'_owned_projection',None) is not None,
@@ -195,7 +203,7 @@ class RustChronologyProjection:
             else:
                 from .native_forced_closeout import register_system_orders
             register_system_orders(self,step)
-        unprocessed = base["liquidated"] and (base["liquidation_bar"] < bar
+        unprocessed = base["liquidated"] and (base["liquidation_bar"] < native_bar
             or any(row[0] == 3 and row[1] == 0 for row in step.records))
         ingress=None
         if getattr(owner,'_command_ingress_capable',False):
@@ -205,7 +213,7 @@ class RustChronologyProjection:
             owner.execution_counters['pyo3_calls']+=1
             ingress=decode_command_ingress_v1(raw_ingress,step=step,profile=owner.chronology,command_count=len(self.commands))
             unprocessed=not ingress
-        views = decode_chronological_order_views_v1(views_payload, bar_index=bar,
+        views = decode_chronological_order_views_v1(views_payload, bar_index=native_bar,
             n_symbols=len(owner.symbols), legacy_event_count=base["event_count"],
             command_count=len(self.commands), unprocessed_due_liquidation=unprocessed,profile=owner.chronology,
             owned_policy=getattr(owner,'_owned_projection',None) is not None,ingress_completed=ingress,
@@ -217,7 +225,7 @@ class RustChronologyProjection:
 
     def _consume_decoded(self, bar, step, views, journal):
         owner = self.owner
-        _need(step.bar_index == views.bar_index == journal.bar_index == bar,
+        _need(step.bar_index == views.bar_index == journal.bar_index == self._native_bar(bar),
               "decoded step/order frontiers disagree")
         base = step.base_values()
         for disposition in views.command_dispositions:
@@ -240,6 +248,8 @@ class RustChronologyProjection:
                 owner._chronology_command_outcomes.append((command, bar, row[5], row[6]))
         # Existing adapter owns scalar/path reduction, not another account.
         scalar = {**base, "fills": (), "events": (), "active_orders": ()}
+        if getattr(owner, "_bar_input_uses_native_window", False) and scalar["liquidation_bar"] >= 0:
+            scalar["liquidation_bar"] += owner.window.start
         owner._consume_legacy_step(bar, scalar)
         if getattr(owner,'_owned_projection',None) is not None:owner._owned_projection.prefetch()
         events, fills = self._project_events(bar, step, views, journal)

@@ -136,6 +136,15 @@ class NativeOwnedProjection:
                 raise ValueError('invalid actual native lot values')
         if not math.isclose(value['account_pnl'],self.owner.equity-self.owner.initial_capital,rel_tol=1e-10,abs_tol=1e-9):
             raise ValueError('native inventory/account frontier disagreement')
+        if getattr(self.owner, "_bar_input_uses_native_window", False) and self.owner.window.start:
+            offset = self.owner.window.start
+            def absolute_rows(rows, bar_column):
+                return tuple((*row[:bar_column], row[bar_column] + offset, *row[bar_column + 1:])
+                             for row in rows)
+            value = {**value, 'bar': value['bar'] + offset if value['bar'] is not None else None,
+                     'fills': absolute_rows(value['fills'], 0),
+                     'marks': absolute_rows(value['marks'], 0),
+                     'targets': absolute_rows(value['targets'], 1)}
         return value
     def prefetch(self):
         self.final_snapshot=None

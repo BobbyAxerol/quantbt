@@ -13,7 +13,7 @@ _CONFIG = set("""symbols symbols_tuple constraints contract_sizes leverages fee_
  retain_fill_ledger retain_event_ledger emit_context_fills emit_context_events emit_context_active_orders
  emit_context_positions emit_context_margin compact_score_state liquidation_execution native_order_ambiguity_capture_limit
  _full_contract _batch_chronology_capable _owned_capable _native_owned_configured _command_ingress_capable
- _parent_outcomes_capable _r2_capable _prepared_market_core_capable _bar_input_configuration_identity""".split())
+ _parent_outcomes_capable _r2_capable _prepared_market_core_capable _bar_input_configuration_identity _bar_input_uses_native_window""".split())
 _REBUILT = set("""_module _core _bar_input_controller _chronology_projection _owned_projection strategy_inventory
  size_helper _command_buffer _full_command_buffer idx result_idx market_arrays opens_arr volumes_arr chronology
  window prepared_market_core online_score _chronology_last_payload _chronology_last_ingress_witness
@@ -80,6 +80,8 @@ def capture(owner):
                                  commands_compiled=owner._full_command_buffer.commands_compiled,
                                  capacity=len(owner._full_command_buffer.codes)),
         command_buffer=dict(capacity=len(owner._command_buffer.codes)))
+    if getattr(owner, "_bar_input_uses_native_window", False):
+        state["source_window_start"] = owner.window.start
     validate(state)
     return encode_graph(state, registry())
 
@@ -98,7 +100,7 @@ def _count(value, minimum=0):
 def validate(state):
     from ._native_event_rust import _RustNativeProjection, _ScheduledPrimitiveBatch
     from ..core.orders import OrderCommand
-    need(type(state) is dict and set(state) == {"schema", "configuration", "policy", "root_identity", "receipts",
+    need(type(state) is dict and set(state) - {"source_window_start"} == {"schema", "configuration", "policy", "root_identity", "receipts",
         "owner", "chronology", "owners", "owned_targets", "parent_packets", "market_signature", "score", "full_command_buffer", "command_buffer"}
         and state["schema"] == SCHEMA, "exact state envelope")
     for name in ("configuration", "root_identity"):
@@ -118,7 +120,10 @@ def validate(state):
     need(type(capture) is bool and o.get('_executed_outcome_last_payload') is None
          and ((type(currency) is str and bool(currency.strip())) if capture else currency is None),
          "exact stream outcome capture/currency state")
-    at = o["processed_bar"]; need(type(at) is int and at >= -1, "exact processed frontier"); _count(at + 1)
+    start = _count(state.get("source_window_start", 0))
+    at = o["processed_bar"]
+    need(type(at) is int and at >= start - 1, "exact processed frontier")
+    local_at = _count(at - start + 1) - 1
     for name in ("generation", "reset_count"): _count(o[name])
     projection = o["_projection"]
     need(type(projection) is _RustNativeProjection and type(projection.positions) is np.ndarray
@@ -161,12 +166,13 @@ def validate(state):
         dtype = np.int64 if name in ('rejected_bar', 'canceled_bar') else np.float64
         need(type(value) is np.ndarray and value.ndim == (2 if name == "pos_path" else 1)
              and value.dtype == dtype and value.flags.writeable
-             and np.isfinite(value).all() and len(value) > at and not np.any(value[at+1:]), "finite complete retained path")
+             and np.isfinite(value).all() and len(value) > local_at
+             and not np.any(value[local_at+1:]), "finite complete retained path")
         if name == "pos_path": need(value.shape[1] == projection.positions.size, "position path width")
-        if at >= 0 and name in ("equity_path", "pos_path", "initial_margin_path", "maintenance_margin_path"):
+        if local_at >= 0 and name in ("equity_path", "pos_path", "initial_margin_path", "maintenance_margin_path"):
             expected = dict(equity_path=projection.equity, pos_path=projection.positions,
                 initial_margin_path=projection.initial_margin, maintenance_margin_path=projection.maintenance_margin)[name]
-            need(np.array_equal(value[at], expected), "last path/account projection differs")
+            need(np.array_equal(value[local_at], expected), "last path/account projection differs")
     owners = state["owners"]
     need(type(owners) is dict and owners.get("__account__") == 0 and all(type(k) is str and type(v) is int for k, v in owners.items())
          and set(owners.values()) == set(range(len(owners))), "native owner namespace")

@@ -57354,6 +57354,17 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native chronological callback source windows /2026-11-28UTC.**
+[Admission](../docs/upgrades/q121-16/NATIVE_BAR_SOURCE_WINDOW_ADMISSION.md),
+[report](../docs/upgrades/q121-16/NATIVE_BAR_SOURCE_WINDOW_REPORT.md) and
+[result](../docs/upgrades/q121-16/native_bar_source_window_result.json).
+An explicit fresh-flat V4/V5 callback window keeps absolute source clocks
+and local native work. Appended input and restore retain the original
+matching authority. Limit 95 follows the earlier high under OHLC and
+TP exits on the next bar at 106. OLHC permits a later same-bar exit 104.5.
+R1B/R2/R2B/R8/R10 advance in this scope. General outcome, restore and
+native execution remain OPEN.
+
 **Native working spot quantity corrections /2026-11-28UTC.**
 [Admission](../docs/upgrades/q121-16/WORKING_RECORDED_QUANTITY_ADMISSION.md),
 [report](../docs/upgrades/q121-16/WORKING_RECORDED_QUANTITY_REPORT.md) and

@@ -8,6 +8,7 @@ import pytest
 
 from quantbt.backends import native_bar_controller as c
 from quantbt.backends._native_event_rust import RustReactiveSessionAdapter
+from quantbt.backends.native_reactive_window import ReactiveWindowV1
 from quantbt.core.bar_input_stream import BarInputPolicyV1
 from quantbt.core.close_ingress import CloseIngressOHLCV1
 from quantbt.core.constraints import QuantityConstraints
@@ -105,6 +106,7 @@ def owner(monkeypatch):
     obj.scalar_score = False
     obj.native_order_ambiguity_capture_limit = None
     obj.processed_bar = -1
+    obj.window = ReactiveWindowV1.resolve(2)
     obj._chronology_projection = SimpleNamespace(capacity_policy=False)
     obj._module = SimpleNamespace(FullPreparedMarketCore=lambda *args: PreparedMarket(
         args[0], ("X",), *args[1:], "synthetic"))

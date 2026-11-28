@@ -1,5 +1,12 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Native chronological callback source windows /48, 28 November 2026 UTC.**
+[Report](NATIVE_BAR_SOURCE_WINDOW_REPORT.md), [result](native_bar_source_window_result.json) and [admission](NATIVE_BAR_SOURCE_WINDOW_ADMISSION.md).
+Compare the original fixed-window books and stream refusal with the
+current input controller. The source window begins at bar 2. Restore
+before entry or after one fill preserves local work and absolute callback
+clocks. Read the report for the exact artefacts and broader OPEN boundaries.
+
 **Native working spot quantity corrections /47, 28 November 2026 UTC.**
 [Report](WORKING_RECORDED_QUANTITY_REPORT.md), [result](working_recorded_quantity_result.json) and [admission](WORKING_RECORDED_QUANTITY_ADMISSION.md).
 The original provider refuses three working quantity corrections after

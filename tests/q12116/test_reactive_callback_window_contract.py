@@ -174,7 +174,7 @@ def test_stub_driver_preserves_committed_prefix_and_original_failure():
 
 
 def test_stub_schedule_drops_preload_and_suffix_without_touching_commands():
-    command = object()
+    command = NS(close_group_on_flat_fill=False, actual_fill_group=None, strategy_id=None)
     owner = NS(window=ReactiveWindowV1.resolve(8, 3, 6), chronology=None, scheduled={})
     for bar in (0, 2, 4, 6, 7, 8):
         native_event._NativeEventReactiveSession.schedule(owner, bar, [command])
@@ -184,7 +184,7 @@ def test_stub_schedule_drops_preload_and_suffix_without_touching_commands():
 def test_stub_chronology_schedule_uses_full_expiry_clock_after_opening():
     idx = pd.date_range("2026-01-01", periods=8, freq="h", tz="UTC")
     validations = []
-    command = object()
+    command = NS(close_group_on_flat_fill=False, actual_fill_group=None, strategy_id=None)
     owner = NS(window=ReactiveWindowV1.resolve(8, 3, 6), processed_bar=2, idx=idx,
         chronology=NS(validate_expiry=lambda clock, item: validations.append((clock, item))),
         scheduled={})
@@ -202,6 +202,7 @@ def test_stub_recording_is_local_but_score_observation_clock_is_absolute():
     observed = []
     owner = NS(window=ReactiveWindowV1.resolve(8, 3, 6), idx=idx,
         equity=100.0, current_pos=np.array([2.0]),
+        strategy_inventory=None,
         equity_path=np.zeros(3), pos_path=np.zeros((3, 1)),
         initial_margin_path=np.zeros(3), maintenance_margin_path=np.zeros(3),
         _refresh_close_margin=lambda bar: (3.0, 4.0),
@@ -251,7 +252,7 @@ def test_shared_chronological_funding_uses_local_buffer_not_absolute_source_bar(
     prices = np.full((8, 1), 100.0)
     records = []
     owner = NS(window=ReactiveWindowV1.resolve(8, 3, 6), idx=idx,
-        liquidated=False, chronology=NS(opening_ns=tuple(idx.asi8 - 1), path="OHLC"),
+        liquidated=False, chronology=NS(opening_ns=tuple(idx.asi8 - 1), path="OHLC", fill_capacity=None),
         _chronology_policy_fingerprint="test", opens_arr=prices,
         market_arrays=NS(highs=prices, lows=prices, closes=prices,
             funding=np.full((8, 1), 0.001), is_funding_bar=np.ones(8, dtype=bool)),

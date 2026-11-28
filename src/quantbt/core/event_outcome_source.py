@@ -47,7 +47,7 @@ def stream_outcome_identity(metadata, *, bars, fills):
         raise OutcomeInvalid("native event outcome stream authority is missing")
     if (stream.get("schema") != "quantbt.native_event.bar_controller.v1"
             or stream.get("native_authority") != "FullSession"
-            or stream.get("source_window") != "full_prepared_source_start_zero"
+            or stream.get("source_window") not in {"full_prepared_source_start_zero", "prepared_source_window_fresh_flat"}
             or type(stream.get("durable_callback_restore")) is not bool):
         raise OutcomeInvalid("exact native callback outcome stream authority required")
     if stream.get("input_finalized") is not True:
@@ -61,18 +61,30 @@ def stream_outcome_identity(metadata, *, bars, fills):
         admissions = tuple(BarInputAdmissionV1.from_payload(receipt) for receipt in raw_admissions)
     except (ValueError, TypeError, KeyError) as error:
         raise OutcomeInvalid("invalid native callback outcome stream receipts") from error
-    if (not status.finalized or status.market_range != (0, bars)
-            or status.source_bars != bars or status.committed_through != bars - 1
+    start, end = status.market_range
+    if stream["source_window"] == "full_prepared_source_start_zero":
+        coordinates_match = (start, end, status.source_bars) == (0, bars, bars)
+    else:
+        coordinates_match = (
+            (metadata.get("window_start_bar"), metadata.get("window_end_bar")) == (start, end)
+            and metadata.get("prepared_market_total_bars") == status.source_bars
+            and metadata.get("window_account_policy") == "fresh_reset_flat"
+        )
+    if (not status.finalized or not coordinates_match or end - start != bars
+            or status.committed_through != bars - 1
             or status.cumulative_work.original_nonzero_fills != fills
             or stream["durable_callback_restore"] is not (status.inherited_work is not None)):
         raise OutcomeInvalid("native outcome population, finalization or restore work differs from stream")
-    if ((admissions and (admissions[0].previous_range[0] != 0 or admissions[-1] != status.last_admission))
+    if ((admissions and (admissions[0].previous_range[0] != start or admissions[-1] != status.last_admission))
             or any(row.generation != idx for idx, row in enumerate(admissions, 1))
             or any(left.market_range != right.previous_range for left, right in zip(admissions, admissions[1:]))):
         raise OutcomeInvalid("native outcome stream admission chain differs")
-    return _digest(dict(schema="quantbt.native_event.outcome_stream_binding.v1",
-                        native=asdict(status), admissions=tuple(map(asdict, admissions)),
-                        restored=stream["durable_callback_restore"]))
+    identity = dict(schema="quantbt.native_event.outcome_stream_binding.v1",
+                    native=asdict(status), admissions=tuple(map(asdict, admissions)),
+                    restored=stream["durable_callback_restore"])
+    if stream["source_window"] == "prepared_source_window_fresh_flat":
+        identity["source_window"] = stream["source_window"]
+    return _digest(identity)
 
 
 def event_authority(result,source=None,*,binding=None):

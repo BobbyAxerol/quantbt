@@ -1,5 +1,12 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**Native chronological callback source windows /48, 28 November 2026 UTC.**
+[Report](NATIVE_BAR_SOURCE_WINDOW_REPORT.md), [result](native_bar_source_window_result.json) and [admission](NATIVE_BAR_SOURCE_WINDOW_ADMISSION.md).
+An explicit fresh-flat Rust V4/V5 callback source window now supports
+continued input and restore. Final audit binds the selected calendar and
+exact native fill and cost journal. The report gives the path-specific
+TP and limit controls and their accounting. General acceptance stays OPEN.
+
 **Native working spot quantity corrections /47, 28 November 2026 UTC.**
 [Report](WORKING_RECORDED_QUANTITY_REPORT.md), [result](working_recorded_quantity_result.json) and [admission](WORKING_RECORDED_QUANTITY_ADMISSION.md).
 Authorized recorded spot quantity corrections now preview and resize
