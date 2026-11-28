@@ -979,6 +979,33 @@
         "verification.targets.wheel.proof.financial_replays": 0
       },
       "level": "SCOPED"
+    },
+    "two-axis-checkpoint": {
+      "receipt": "docs/upgrades/ri/ri-goal-p02-axes.json",
+      "receipt_sha256": "d2e2e304c672fa2559b751369cc50f0ae1cc0c2bf73d3fec33f772e19ece60fb",
+      "source_artifact_pins": {
+        "q121": "170a59831d996d248edbf7f4f7bc715a3c8c3cf9",
+        "ri": "37c6af0be1c2299472c1193bcded5f460e0a0a82",
+        "candidate_commit": "0ef4b4047391ea44490ca8f25b7af745139be876",
+        "candidate_tree": "631055b349e7249a141730b71fd747e21bad5007",
+        "overlay_files": [
+          "src/quantbt/diagnostics/regime_axis.py",
+          "src/quantbt/diagnostics/regime_joint_context.py",
+          "src/quantbt/diagnostics/apf/service.py",
+          "src/quantbt/diagnostics/__init__.py",
+          "tests/diagnostics/test_regime_joint_context.py"
+        ]
+      },
+      "path": "RegimeConfirmationSession / QuantBTDiagnostics.qualify_regime_axes",
+      "contract_profile": "Four-hour hard state confirmation, descriptive eight-hour calendar, sealed account opening grid",
+      "data_role": "public synthetic development",
+      "oracle": "Explicit hour 12/13 microstep, 24-period expected roster, duplicate/stale controls, checkpoint and archive parity",
+      "observed": "80 tests per target, four byte-exact original Quick members, no new accounts",
+      "exact_receipt_pointers": {
+        "verification.targets.wheel.periods": 24,
+        "verification.targets.wheel.tests": 80
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -994,7 +1021,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "ri-02-quick-report:0"
+        "ri-02-quick-report:0",
+        "two-axis-checkpoint"
       ],
       "open_items": {
         "owners": [
@@ -1003,7 +1031,8 @@
         "remaining": {
           "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "axis_scope": "Four/eight-hour controls and two confirmations qualify. Remaining calendar/confirmation cases and wider provider tuples are open."
       }
     },
     {
@@ -1014,10 +1043,12 @@
         "RI-02"
       ],
       "expected": "8h/1D/irregular session/DST; true interval end and explicit latency, no +7h default",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "two-axis-checkpoint"
+      ],
       "open_items": {
         "owners": [
           "RI-02"
@@ -1025,7 +1056,8 @@
         "remaining": {
           "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "axis_scope": "Four/eight-hour controls and two confirmations qualify. Remaining calendar/confirmation cases and wider provider tuples are open."
       }
     },
     {
@@ -1041,7 +1073,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "ri-02-quick-report:0",
-        "transition"
+        "transition",
+        "two-axis-checkpoint"
       ],
       "open_items": {
         "owners": [
@@ -1050,7 +1083,8 @@
         "remaining": {
           "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "axis_scope": "Four/eight-hour controls and two confirmations qualify. Remaining calendar/confirmation cases and wider provider tuples are open."
       }
     },
     {
@@ -1092,7 +1126,8 @@
       "evidence": [
         "ri-02-quick-report:0",
         "ri-03-quick-report:1",
-        "mode4-application"
+        "mode4-application",
+        "two-axis-checkpoint"
       ],
       "open_items": {
         "owners": [
@@ -1103,7 +1138,8 @@
           "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
           "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "axis_scope": "Four/eight-hour calendar and hard-state confirmation qualify. Other state estimators and broader provider/resume tuples remain open."
       }
     },
     {
@@ -1144,7 +1180,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "ri-02-quick-report:0",
-        "ri-03-quick-report:0"
+        "ri-03-quick-report:0",
+        "two-axis-checkpoint"
       ],
       "open_items": {
         "owners": [
@@ -1153,7 +1190,8 @@
         "remaining": {
           "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "axis_scope": "Four/eight-hour calendar and hard-state confirmation qualify. Other state estimators and broader provider/resume tuples remain open."
       }
     },
     {
@@ -1192,10 +1230,12 @@
         "RI-03"
       ],
       "expected": "Calendar preset exact dates supplied, role descriptive; future episode end inaccessible to policy",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "two-axis-checkpoint"
+      ],
       "open_items": {
         "owners": [
           "RI-03"
@@ -1203,7 +1243,8 @@
         "remaining": {
           "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "axis_scope": "Four/eight-hour controls and two confirmations qualify. Remaining calendar/confirmation cases and wider provider tuples are open."
       }
     },
     {
@@ -1284,10 +1325,12 @@
         "RI-03"
       ],
       "expected": "Confirmation h=3; first two raw signals not backdated; effective transition third eligible",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "two-axis-checkpoint"
+      ],
       "open_items": {
         "owners": [
           "RI-03"
@@ -1295,7 +1338,8 @@
         "remaining": {
           "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "axis_scope": "Four/eight-hour controls and two confirmations qualify. Remaining calendar/confirmation cases and wider provider tuples are open."
       }
     },
     {
@@ -1306,10 +1350,12 @@
         "RI-03"
       ],
       "expected": "Multiple axes scopes and soft vectors; exclusive sum1 within axis, not across axes; unknown preserved",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "two-axis-checkpoint"
+      ],
       "open_items": {
         "owners": [
           "RI-03"
@@ -1317,7 +1363,8 @@
         "remaining": {
           "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "axis_scope": "Four/eight-hour calendar and hard-state confirmation qualify. Other state estimators and broader provider/resume tuples remain open."
       }
     },
     {
@@ -4075,10 +4122,12 @@
         "RI-04"
       ],
       "expected": "Regime mix weights produce registered means and total variance; invalid mass/overlap reject",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "two-axis-checkpoint"
+      ],
       "open_items": {
         "owners": [
           "RI-03",
@@ -4088,7 +4137,8 @@
           "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
           "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "axis_scope": "Four/eight-hour calendar and hard-state confirmation qualify. Other state estimators and broader provider/resume tuples remain open."
       }
     },
     {
@@ -5711,10 +5761,12 @@
         "RI-12"
       ],
       "expected": "P1 | Provider chunk equivalence | One-shot/chunk/checkpoint cùng spec có cùng emissions tại warmup và h-th confirmation boundary.",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "two-axis-checkpoint"
+      ],
       "open_items": {
         "owners": [
           "RI-03",
@@ -5726,7 +5778,8 @@
         },
         "prior_open_receipts": [
           "ri-03-quick-report"
-        ]
+        ],
+        "axis_scope": "Four/eight-hour calendar and hard-state confirmation qualify. Other state estimators and broader provider/resume tuples remain open."
       },
       "guide_gate": "P1"
     },
@@ -5742,7 +5795,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "ri-03-quick-report:1"
+        "ri-03-quick-report:1",
+        "two-axis-checkpoint"
       ],
       "open_items": {
         "owners": [
@@ -5751,7 +5805,8 @@
         "remaining": {
           "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "axis_scope": "Four/eight-hour calendar and hard-state confirmation qualify. Other state estimators and broader provider/resume tuples remain open."
       },
       "guide_gate": "P1"
     },
@@ -5769,7 +5824,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "ri-03-quick-report:1",
-        "ri-07-evidence-report:0"
+        "ri-07-evidence-report:0",
+        "two-axis-checkpoint"
       ],
       "open_items": {
         "owners": [
@@ -5780,7 +5836,8 @@
           "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
           "RI-07": "Forward population and inference outside synthetic/development scope remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "axis_scope": "Four/eight-hour calendar and hard-state confirmation qualify. Other state estimators and broader provider/resume tuples remain open."
       },
       "guide_gate": "P1"
     },
@@ -5794,10 +5851,12 @@
         "RI-12"
       ],
       "expected": "P1 | Snapshot compatibility | Provider/model/schema/watermark incompatible có typed blocker; không resume partial state rồi gọi exact.",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "two-axis-checkpoint"
+      ],
       "open_items": {
         "owners": [
           "RI-03",
@@ -5811,7 +5870,8 @@
         },
         "prior_open_receipts": [
           "ri-03-quick-report"
-        ]
+        ],
+        "axis_scope": "Four/eight-hour calendar and hard-state confirmation qualify. Other state estimators and broader provider/resume tuples remain open."
       },
       "guide_gate": "P1"
     },
@@ -6384,7 +6444,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "apf-screen"
+        "apf-screen",
+        "two-axis-checkpoint"
       ],
       "open_items": {
         "owners": [
@@ -6402,7 +6463,8 @@
         "prior_open_receipts": [
           "ri-02-quick-report",
           "ri-11-quick-report"
-        ]
+        ],
+        "axis_scope": "Four/eight-hour calendar and hard-state confirmation qualify. Other state estimators and broader provider/resume tuples remain open."
       },
       "guide_gate": "P1"
     },
@@ -6447,10 +6509,12 @@
         "RI-11"
       ],
       "expected": "P1 | Sealed watermark | Append/correction không trộn snapshots; deployment/source/account identity và common dates validate.",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "two-axis-checkpoint"
+      ],
       "open_items": {
         "owners": [
           "RI-02",
@@ -6465,7 +6529,8 @@
         "prior_open_receipts": [
           "ri-02-quick-report",
           "ri-11-quick-report"
-        ]
+        ],
+        "axis_scope": "Four/eight-hour calendar and hard-state confirmation qualify. Other state estimators and broader provider/resume tuples remain open."
       },
       "guide_gate": "P1"
     },

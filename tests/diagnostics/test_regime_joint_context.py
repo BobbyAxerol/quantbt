@@ -1,0 +1,160 @@
+"""Four/eight-hour evidence clocks, resumable confirmation and sealed axis support."""
+
+from dataclasses import replace
+import os
+from pathlib import Path
+
+import pytest
+
+from quantbt.diagnostics import (
+    AccessPolicy, AccessWitness, DirectoryEvidenceSource, InMemoryEvidenceSource, QuantBTDiagnostics,
+    QuickCloseV1, QuickContextV1, QuickEfficiencyRuleV1, RegimeAxisTapeV1,
+    RegimeConfirmationSession, RegimeConfirmationV1, build_quick_efficiency_tape,
+)
+from quantbt.diagnostics.apf import EvidenceError, export_evidence
+from quantbt.mode5.dossier.records import Record
+from tests.diagnostics.test_quick_preflight import HOUR, account, inputs, state
+
+
+ROLE = "diagnostic_development"
+RECIPE = "1" * 64
+
+
+def provider_fixture():
+    scope = "reference"
+    rule = QuickEfficiencyRuleV1(4 * HOUR, 1, .3, .6, 12 * HOUR)
+    # Each close has its own vintage and availability at its real close.
+    witnesses = tuple(AccessWitness(f"close-{i}", ROLE, (i-1)*4*HOUR, i*4*HOUR, i*4*HOUR)
+                      for i in range(1, 7))
+    bars = tuple(QuickCloseV1(ref.start_ns, ref.end_ns, ref.ready_ns, ref.ready_ns, 2, 100. + i, ref)
+                 for i, ref in enumerate(witnesses))
+    recipe_witness = AccessWitness(rule.identity, ROLE, -HOUR, 0, 0)
+    access = AccessPolicy("raw-efficiency", (ROLE,), (rule.identity, *(w.manifest_id for w in witnesses)),
+                          24*HOUR, "diagnostic")
+    original = build_quick_efficiency_tape(scope_id=scope, bars=bars, rule=rule,
+                                           rule_access=recipe_witness, access=access)
+    context = original.context
+    confirm = RegimeConfirmationV1(context.axis_id, "confirmed_efficiency", scope, 4*HOUR, 2, rule.identity)
+    witness = AccessWitness(confirm.identity, ROLE, -HOUR, 0, 0)
+    grants = (confirm.identity, *access.manifests, *(context.witness(row).manifest_id for row in context.observations))
+    policy = AccessPolicy("confirmation", (ROLE,), grants, 24*HOUR, "diagnostic")
+    return original, dict(rule=confirm, rule_witness=witness, access=policy)
+
+
+def test_confirmation_one_shot_chunk_and_cold_checkpoint_are_identical():
+    raw, registration = provider_fixture()
+    recipe = raw.audit.data["rule_id"]
+    rows = raw.context.observations
+    batch = RegimeConfirmationSession(**registration)
+    batch.append(rows, source_recipe_id=recipe)
+    assert [row.label for row in batch.tape().context.observations] == ["UNKNOWN", "UNKNOWN"] + ["EFFICIENT"] * 4
+    assert batch.tape().reasons[:3] == ("SOURCE_STATE_UNKNOWN", "CONFIRMATION_WARMUP", None)
+    chunk = RegimeConfirmationSession(**registration)
+    first = chunk.append(rows[:2], source_recipe_id=recipe)
+    checkpoint = chunk.checkpoint()
+    assert chunk.append(rows[:2], source_recipe_id=recipe) == ()
+    assert chunk.checkpoint() == checkpoint
+    resumed = RegimeConfirmationSession.resume(Record(checkpoint.payload), expected_id=checkpoint.identity, **registration)
+    assert resumed.append(rows[1:4], source_recipe_id=recipe) == tuple(batch.tape().context.observations[2:4])
+    resumed.append(rows[4:], source_recipe_id=recipe)
+    assert resumed.tape() == batch.tape()
+    assert resumed.tape().context.observations[:2] == first
+    assert resumed.checkpoint() == batch.checkpoint()
+    with pytest.raises(EvidenceError, match="incompatible"):
+        revised = registration | {"access": replace(registration["access"], cutoff_ns=25*HOUR)}
+        RegimeConfirmationSession.resume(checkpoint, expected_id=checkpoint.identity, **revised)
+    with pytest.raises(EvidenceError, match="registered confirmation checkpoint"):
+        RegimeConfirmationSession.resume(checkpoint, expected_id=RECIPE, **registration)
+
+
+def test_stale_and_corrected_inputs_cannot_advance_original_checkpoint():
+    raw, registration = provider_fixture()
+    a, b, c, *_ = raw.context.observations
+    stale = replace(b, expires_ns=9*HOUR, revision="stale-raw")
+    correction = replace(stale, sequence=3, revision="rewritten-while-running")
+    late = replace(c, known_ns=24*HOUR, available_ns=25*HOUR)
+    extra = tuple(raw.context.witness(row).manifest_id for row in (stale, correction, late))
+    allowed = replace(registration["access"], manifests=registration["access"].manifests + extra)
+    session = RegimeConfirmationSession(**(registration | {"access": allowed}))
+    recipe = raw.audit.data["rule_id"]
+    session.append((a, stale, c), source_recipe_id=recipe)
+    assert session.tape().reasons[-1] == "STALE_PENDING_RESET"
+    checkpoint = session.checkpoint()
+    with pytest.raises(EvidenceError, match="distinct tape vintage"):
+        session.append((correction,), source_recipe_id=recipe)
+    with pytest.raises(PermissionError, match="cutoff"):
+        session.append((late,), source_recipe_id=recipe)
+    with pytest.raises(EvidenceError, match="provider recipe"):
+        session.append((), source_recipe_id=RECIPE)
+    assert session.checkpoint() == checkpoint
+
+
+def test_joint_report_uses_original_opening_microsteps_and_separates_restated_vintage(tmp_path, monkeypatch):
+    original, registration = provider_fixture()
+    producer = RegimeConfirmationSession(**registration)
+    producer.append(original.context.observations, source_recipe_id=original.audit.data["rule_id"])
+    confirmed = producer.tape()
+    calendar_rows = (state(0,8,label="BEFORE",revision="calendar-1"), state(8,16,label="DURING",revision="calendar-2"),
+                     state(16,24,label="AFTER",revision="calendar-3",expires=32))
+    calendar_context = QuickContextV1("reviewed_calendar", "reference", calendar_rows)
+    calendar = RegimeAxisTapeV1(calendar_context, RECIPE, "DESCRIPTIVE_ONLY")
+    evidence = account(end=24)
+    options = inputs(evidence)
+    request = {key: options[key] for key in ("run","plan","source_dependencies","path_kind")}
+
+    def grant(*tapes):
+        original = options["access"]
+        dependencies = [identifier for tape in tapes for row in tape.context.observations
+                        if row.available_ns <= original.cutoff_ns
+                        for identifier in (tape.context.witness(row).manifest_id,
+                                           *(ref.manifest_id for ref in row.dependencies))]
+        return replace(original, manifests=tuple(dict.fromkeys((*original.manifests, *dependencies))))
+
+    memory = QuantBTDiagnostics(InMemoryEvidenceSource((evidence,)))
+    target = export_evidence(evidence, tmp_path/"account")
+    folder = QuantBTDiagnostics(DirectoryEvidenceSource(target))
+    access = grant(confirmed, calendar)
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("joint coverage attempted financial calculation")
+
+    monkeypatch.setattr(QuantBTDiagnostics, "prepare_returns", forbidden)
+    result = memory.qualify_regime_axes(**request, access=access, axes=(confirmed,calendar), min_periods=5)
+    sealed_axes = tuple(RegimeAxisTapeV1.from_record(Record(tape.seal().payload), expected_id=tape.identity)
+                        for tape in (confirmed, calendar))
+    assert result == folder.qualify_regime_axes(**request, access=access, axes=sealed_axes, min_periods=5)
+    expected = [("UNKNOWN", "BEFORE")]*8 + [("UNKNOWN","DURING")]*5
+    expected += [("EFFICIENT","DURING")]*3 + [("EFFICIENT","AFTER")]*8
+    assert [tuple(item["label"] for item in row["states"]) for row in result.data["periods"]] == expected
+    assert result.data["periods"][12]["states"][0]["provider_reason"] == "CONFIRMATION_WARMUP"
+    assert result.data["axes"][1]["alignment"] == "REVIEWED_INTERVAL"
+    assert {tuple(row["labels"]):row["status"] for row in result.data["cells"]} == {
+        ("UNKNOWN","BEFORE"):"UNKNOWN_COMPONENT", ("UNKNOWN","DURING"):"UNKNOWN_COMPONENT",
+        ("EFFICIENT","DURING"):"BELOW_MIN_SUPPORT", ("EFFICIENT","AFTER"):"SUPPORTED",
+    }
+    future = replace(calendar_rows[0], label="FUTURE", known_ns=25*HOUR, available_ns=25*HOUR,
+                     revision="later-correction")
+    extended = replace(calendar, context=replace(calendar_context, observations=(*calendar_rows, future)))
+    assert memory.qualify_regime_axes(**request, access=access, axes=(confirmed,extended), min_periods=5) == result
+    amended = replace(future, label="RESTATED_BEFORE", known_ns=21*HOUR, available_ns=21*HOUR)
+    corrected = RegimeAxisTapeV1.restate(calendar,
+        context=replace(calendar_context, observations=(*calendar_rows, amended)), recipe_id=RECIPE)
+    confirmed_review = RegimeAxisTapeV1.restate(confirmed, context=confirmed.context, recipe_id=confirmed.recipe_id)
+    with pytest.raises(EvidenceError, match="common vintage"):
+        memory.qualify_regime_axes(**request, access=grant(confirmed,corrected), axes=(confirmed,corrected))
+    restated = memory.qualify_regime_axes(**request, access=grant(confirmed_review,corrected),
+        axes=(confirmed_review,corrected), vintage="RESTATED")
+    with pytest.raises(EvidenceError, match="registered axis tape"):
+        RegimeAxisTapeV1.from_record(corrected.seal(), expected_id=calendar.identity)
+    assert restated.data["axes"][1]["predecessor_id"] == calendar.identity
+    assert restated.data["periods"][0]["states"][1]["label"] == "RESTATED_BEFORE"
+    assert result.data["periods"][0]["states"][1]["label"] == "BEFORE"
+    with pytest.raises(PermissionError, match="diagnostic access"):
+        memory.qualify_regime_axes(**request, access=replace(access,purpose="selection"), axes=(confirmed,calendar))
+    with pytest.raises(PermissionError, match="role/manifest"):
+        memory.qualify_regime_axes(**request, access=replace(access,manifests=options["access"].manifests),
+                                   axes=(confirmed,calendar))
+    assert memory.work["normalizations"] == memory.work["financial_replays"] == 0
+    path = os.environ.get("QUANTBT_RI_AXIS_QUALIFICATION")
+    if path:
+        Path(path).write_text(result.payload)

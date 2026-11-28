@@ -62055,6 +62055,18 @@ real-alpha coverage remain open. Phase 2 has advance approval.
 <a id="ri-next-p02-clocks"></a>
 #### Phase 2 — RI-02/03 clocks, regimes and independent axes
 
+**Admitted scope.** Reuse the immutable Quick efficiency provider and
+the public account clock qualification. Apply a versioned consecutive
+confirmation rule over fresh signed-off four-hour observations. Keep its
+checkpoint distinct from raw provider computation and financial engine
+state. The second axis is one eight-hour reviewed calendar with a
+descriptive-only policy and its own disclosure clock. Publish a two-axis
+opening-grid report with exact per-axis witnesses and separate
+as-known and restated tape identities. Start from RI `37c6af0` and
+Q121 /48 `170a598` in isolation. RI owns tape, confirmation and join;
+Q121 owns the original account and microstep clocks. Pending Q121
+financial risk work uses a different producer.
+
 6. Register one exact multi-timeframe clock control, including 4h/8h
    edges, observation, publication, available and decision timestamps,
    event microstep, expiry and per-output rights.
@@ -62077,6 +62089,17 @@ to their original tape and grants.
 [Clocks and evidence](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
 [State providers](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s03) ·
 CLK-01–08, TAG-01–10, V12-27–30, V12-49, V12-51.
+
+**Local exit complete.** All five steps passed with 80 checks on
+source and each of the two installed targets. The hour 12 same-microstep
+delivery first labels hour 13. The joint report keeps all 24 periods and
+the frozen single-axis dossier retains its four original bytestrings.
+The provider checkpoint, duplicate/stale, cutoff and restatement
+controls pass. Scratch is zero after checking 110 protected paths.
+Broader state representations and selection uses remain open. Phase 3
+has advance approval.
+[Phase report](../docs/upgrades/ri/ri-goal-p02-axes.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-goal-p02-axes.json)
 
 <a id="ri-next-p03-flow-metrics"></a>
 #### Phase 3 — RI-02/04 canonical flow, FX and economics

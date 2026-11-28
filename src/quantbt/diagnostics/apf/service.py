@@ -129,6 +129,15 @@ class QuantBTDiagnostics:
                              source_dependencies=source_dependencies, context=context,
                              path_kind=path_kind, outputs=outputs)
 
+    def qualify_regime_axes(self, *, run, plan, access, source_dependencies, axes, path_kind,
+                            vintage="AS_KNOWN", min_periods=1):
+        """Read joint support over the original account opening grid."""
+        from ..regime_joint_context import qualify_regime_axes
+
+        return qualify_regime_axes(self, run=run, plan=plan, access=access,
+            source_dependencies=source_dependencies, axes=axes, path_kind=path_kind,
+            vintage=vintage, min_periods=min_periods)
+
     def analyze_regime_mechanism(self, *, run, plan, access, source_dependencies, context, path_kind,
                                  catalog=None, evidence_ref=None, transition_plan_ref=None):
         """Read opted-in retained mechanism evidence on a qualified completed account."""
