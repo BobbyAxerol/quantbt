@@ -120,3 +120,12 @@ their own monetary roots. A real claim payable survives checkpoint restore
 and resolves before the remaining foreign cash is converted. General
 imported lifetime, shared strategy/package outcomes, FX and margin
 execution remain OPEN.
+
+## Native delayed maintenance reduction /42
+
+[report](NATIVE_MAINTENANCE_LATENCY_REPORT.md) and [result](native_maintenance_latency_result.json) advance R1, R2, R4, R5, R7, R8 and R10. The existing Rust
+matcher executes a bounded maintenance IOC at configured arrival, after
+checking current committed authority and liquidity. Original pending state
+survives one fresh restore per lifetime. The controls include independent
+isolated accounts and same-market pooled cross. General venue async,
+hedge liquidation, FX settlement and outcome/restore remain OPEN.

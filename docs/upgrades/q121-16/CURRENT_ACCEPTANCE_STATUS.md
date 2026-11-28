@@ -1,5 +1,14 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**Native delayed maintenance reduction /42, 28 November 2026 UTC.**
+[report](NATIVE_MAINTENANCE_LATENCY_REPORT.md), [result](native_maintenance_latency_result.json) and [admission](NATIVE_MAINTENANCE_LATENCY_ADMISSION.md).
+The opt-in Rust orders route now tests a configured two-unit submit latency
+with the actual arrival clock, fresh eligibility and current maintenance
+authority. The wheel and rebuilt sdist wheel match the source controls.
+Independent isolated and pooled cross retain their own cash and order facts.
+See the report for local artifact and terminal custody. General execution and
+outcome/restore remain OPEN.
+
 **Observed action FX after financial restore /41, 28 November 2026 UTC.**
 [Report](RESTORED_ACTION_FX_REPORT.md), [result](restored_action_fx_result.json)
 and [admission](RESTORED_ACTION_FX_ADMISSION.md). The explicit FX lens can

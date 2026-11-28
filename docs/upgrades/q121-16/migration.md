@@ -1,5 +1,17 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**Native delayed maintenance reduction /42, 28 November 2026 UTC.**
+[report](NATIVE_MAINTENANCE_LATENCY_REPORT.md), [result](native_maintenance_latency_result.json) and [admission](NATIVE_MAINTENANCE_LATENCY_ADMISSION.md).
+For modeled delayed maintenance use the existing `maintenance_check`,
+the audit orders route and committed gross V2 risk. Set the usual
+`OrderExecutionProfile.submit_latency_ns` for the modeled delay and require
+`order_maintenance_latency_v1` from the selected native provider.
+Continue to read the original request and arrival reports. At arrival the
+engine can reject the old maintenance authority with
+`MAINTENANCE_MANDATE_CHANGED`. A valid IOC can end without a fill when no
+current opportunity qualifies. Existing immediate checks use their original
+capability. Use local artifacts and refer to the current custody receipt.
+
 **Observed action FX after financial restore /41.**
 Call `result.with_action_fx_basis((root_request, first_append, ...))` on the
 finalized audited financial stream result. Pass the complete typed requests

@@ -11609,6 +11609,15 @@
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
+  "native_maintenance_latency": {
+    "full_inherited_custody_passed": false,
+    "report": "docs/upgrades/q121-16/NATIVE_MAINTENANCE_LATENCY_REPORT.md",
+    "result": "docs/upgrades/q121-16/native_maintenance_latency_result.json",
+    "result_sha256": "35afbe1a0dca8f9b6fbedf248f8a0df83fa38a55df9517f3580e3ffa2a5d43f1",
+    "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "native_margin_risk_scope": {
     "full_inherited_custody_passed": false,
     "report": "docs/upgrades/q121-16/NATIVE_MARGIN_RISK_SCOPE_REPORT.md",

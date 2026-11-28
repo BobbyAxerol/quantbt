@@ -1,5 +1,14 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Native delayed maintenance reduction /42, 28 November 2026 UTC.**
+[report](NATIVE_MAINTENANCE_LATENCY_REPORT.md), [result](native_maintenance_latency_result.json) and [admission](NATIVE_MAINTENANCE_LATENCY_ADMISSION.md).
+The modeled maintenance check keeps the real submit and arrival clocks.
+Eligible liquidity fills, expired liquidity ends IOC, and a recovered mark
+invalidates the old maintenance mandate at arrival. A cross pool admits one
+pending mandate in these controls. Fresh restores preserve the original two
+entry fills and charge ensuing work only. Consult the report for exact
+artifact, owner and cleanup evidence. Whole-program acceptance stays OPEN.
+
 **Observed action FX after financial restore /41, 28 November 2026 UTC.**
 [Report](RESTORED_ACTION_FX_REPORT.md), [result](restored_action_fx_result.json)
 and [admission](RESTORED_ACTION_FX_ADMISSION.md). The completed native suffix

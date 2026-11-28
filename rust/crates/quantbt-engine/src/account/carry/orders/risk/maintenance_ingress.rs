@@ -66,7 +66,7 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                 | OrderActionV1::Decision { .. }
                 | OrderActionV1::ObservedReport { .. },
             ) | CarryActionV1::Product(_) => {
-                return invalid("maintenance IOC requires static immediate modeled orders");
+                return invalid("maintenance IOC requires static modeled orders");
             }
             _ => {}
         }
@@ -74,14 +74,15 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
     let Some((started_at, profile, instruments, Some(risk))) = config else {
         return invalid("maintenance IOC requires a declared order risk owner");
     };
-    if !source_v2 || profile.submit_latency_ns != 0 || profile.report_mode != ReportModeV1::Incremental {
-        return invalid("maintenance IOC requires incremental immediate orders and live V2 risk");
+    if !source_v2 || profile.report_mode != ReportModeV1::Incremental {
+        return invalid("maintenance IOC requires incremental orders and live V2 risk");
     }
     let mut frontiers = BTreeSet::new();
     for (event, check) in checks.values() {
         if event.economic_at != event.available_at || event.available_at != event.received_at
             || event.available_at < started_at || event.revision != 0 || !event.fees.is_empty()
-            || check.order_id == 0 || check.task_id == 0 || check.command_id == 0
+            || check.order_id == 0 || check.order_id > i64::MAX as u64
+            || check.task_id == 0 || check.command_id == 0
             || check.maximum_lots <= 0 || check.limit_ticks <= 0
             || !request.plan.accounts.contains(&check.account)
         {

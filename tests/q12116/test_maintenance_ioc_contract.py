@@ -9,7 +9,7 @@ from quantbt.contracts._shared import ContractError
 from quantbt.core.carry import CarryBundle
 from quantbt.core.financial_replay import FinancialInstrument, native_financial_module
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
-from quantbt.core.order_maintenance import CAPABILITY, maintenance_check
+from quantbt.core.order_maintenance import CAPABILITY, LATENCY_CAPABILITY, maintenance_check
 from .test_live_order_risk_v2 import request
 
 
@@ -63,14 +63,25 @@ def test_old_provider_fails_before_financial_owner(route, monkeypatch):
     assert calls == []
 
 
-@pytest.mark.parametrize("kind", ["venue-delay","recorded","premium","noncausal"])
+def test_configured_delay_requests_a_distinct_native_capability(monkeypatch):
+    direct = root(check())
+    orders = direct.order_bundle
+    delayed = replace(direct, order_bundle=replace(orders,profile=replace(orders.profile,submit_latency_ns=2)))
+    assert LATENCY_CAPABILITY not in FinancialExecutionRequestV1(financial=direct).handshake.required_capabilities
+    envelope = FinancialExecutionRequestV1(financial=delayed)
+    assert LATENCY_CAPABILITY in envelope.handshake.required_capabilities
+    caps = tuple(c for c in envelope.handshake.required_capabilities if c != LATENCY_CAPABILITY)
+    monkeypatch.setitem(sys.modules,"_quantbt_native",SimpleNamespace(
+        q121_boundary_descriptor=lambda: asdict(replace(envelope.handshake,required_capabilities=caps))))
+    with pytest.raises(ContractError,match=f"MISSING_NATIVE_CAPABILITY.*{LATENCY_CAPABILITY}"):
+        native_financial_module(envelope)
+
+
+@pytest.mark.parametrize("kind", ["recorded","premium","noncausal"])
 def test_refuse_unqualified_producer_and_clocks(kind):
     row = check()
     base = root(row)
-    orders = base.order_bundle
-    if kind == "venue-delay":
-        base = replace(base, order_bundle=replace(orders,profile=replace(orders.profile,submit_latency_ns=1)))
-    elif kind == "recorded":
+    if kind == "recorded":
         base = replace(base, admission="recorded_fact")
     elif kind == "premium":
         base = replace(base, instruments=(FinancialInstrument(0,"1",product="premium"),))

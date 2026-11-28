@@ -1,5 +1,13 @@
 # Current OHLCV execution and reporting matrix
 
+**Native delayed maintenance reduction /42, 28 November 2026 UTC.**
+[report](NATIVE_MAINTENANCE_LATENCY_REPORT.md), [result](native_maintenance_latency_result.json) and [admission](NATIVE_MAINTENANCE_LATENCY_ADMISSION.md).
+| Endpoint/profile | Backend and timing | Retention and outcome | Availability |
+|---|---|---|---|
+| Event-driven orders, audit | Rust `native_currency_v1`, committed gross V2 risk, static linear reduce-only IOC, native request and delayed arrival | Original order reports and seven cash buckets. Prior pending order restores with exact caller state and incremental fill work. Open actions have zero closed count. | Explicit maintenance check and `order_maintenance_latency_v1` for configured nonzero latency. Same zero-latency contract. |
+
+General native FX settlement, liquidation, hedge and external async remain OPEN.
+
 **Observed action FX after financial restore /41.**
 [Report](RESTORED_ACTION_FX_REPORT.md), [result](restored_action_fx_result.json).
 

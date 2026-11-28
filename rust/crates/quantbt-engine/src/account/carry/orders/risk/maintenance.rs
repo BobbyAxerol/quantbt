@@ -46,11 +46,33 @@ impl CarrySessionV1 {
         let risk = orders.risk.as_ref().ok_or(FinancialErrorV1::InvalidInput(
             "maintenance IOC requires configured risk",
         ))?;
+        let margin_pool = pool_id(risk, authority.account);
+        if let Some(pool) = margin_pool.filter(|_| orders.profile.submit_latency_ns > 0) {
+            let outstanding = self.economic.values().any(|source| {
+                let CarryActionV1::Order(OrderActionV1::MaintenanceCheck(other)) = &source.action else {
+                    return false;
+                };
+                if source.available_at > at || authority.order_id == other.order_id
+                    || pool_id(risk, other.account) != Some(pool)
+                {
+                    return false;
+                }
+                orders.aliases.resolve(other.order_id as i64)
+                    .and_then(|handle| orders.orders.get(handle))
+                    .is_some_and(|order| {
+                        order.lifecycle.lifecycle().is_working()
+                            || order.lifecycle.pending_action().is_some()
+                    })
+            });
+            if outstanding {
+                return Ok(None);
+            }
+        }
         let request = self.current_order_risk_request(risk, at)?;
         let snapshot = assess_risk_v1(&self.account, &request, &self.liquidity_ladder()?)?.actual;
         let physical = snapshot.units.iter().find(|u| u.account == authority.account)
             .ok_or(FinancialErrorV1::UnknownAccount)?;
-        let (eligible, maintenance, deficit) = match pool_id(&request, authority.account) {
+        let (eligible, maintenance, deficit) = match margin_pool {
             Some(id) => {
                 let pool = find_pool(&snapshot, id)?;
                 (pool.eligible_collateral, pool.maintenance_margin, pool.maintenance_shortfall)

@@ -6,6 +6,7 @@ from .risk import CrossMarginRiskProfileV1
 
 KIND = "order_maintenance_ioc_v1"
 CAPABILITY = KIND
+LATENCY_CAPABILITY = "order_maintenance_latency_v1"
 
 
 def maintenance_check(*, event_id: int, source_id: int, source_sequence: int, at: int,
@@ -60,9 +61,9 @@ def required_capabilities(request):
             or request.admission != "model_proposal" or request.product_bundle is not None
             or orders.recorded_reports or orders.package_bundle is not None
             or orders.algorithm_bundle is not None or orders.business_response_plan is not None
-            or orders.decision_times or orders.profile.submit_latency_ns != 0
+            or orders.decision_times
             or orders.profile.report_mode != "incremental"):
-        raise ValueError("maintenance IOC requires static immediate modeled orders with live V2 gross risk")
+        raise ValueError("maintenance IOC requires static modeled incremental orders with live V2 gross risk")
     occupied_orders = {row.command.order_id for row in orders.scheduled_commands}
     occupied_tasks = {row.command.task_id for row in orders.scheduled_commands if row.command.action == "place"}
     occupied_commands = {row.command.command_id for row in orders.scheduled_commands}
@@ -94,4 +95,6 @@ def required_capabilities(request):
         occupied_orders.add(order)
         occupied_tasks.add(task)
         occupied_commands.add(command)
+    if orders.profile.submit_latency_ns:
+        return (CAPABILITY, LATENCY_CAPABILITY)
     return (CAPABILITY,)

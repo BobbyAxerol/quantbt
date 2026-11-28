@@ -57354,6 +57354,17 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native delayed maintenance reduction /2026-11-28UTC.**
+[Admission](../docs/upgrades/q121-16/NATIVE_MAINTENANCE_LATENCY_ADMISSION.md),
+[report](../docs/upgrades/q121-16/NATIVE_MAINTENANCE_LATENCY_REPORT.md) and
+[result](../docs/upgrades/q121-16/native_maintenance_latency_result.json).
+The current optional orders route reads committed maintenance and actual
+native arrival under configured submit latency. It qualifies an eligible
+match, missed liquidity, recovered marks, an outstanding mandate in one
+cross pool and independent isolated reductions. Retained pending state,
+PnL, fees and work survive fresh restore. This advances R1/R2/R4/R5/R7/R8/R10.
+General outcome, venue async, margin/FX/hedge and full 16.8 remain OPEN.
+
 **Observed action FX after financial restore /2026-11-28UTC.**
 [Admission](../docs/upgrades/q121-16/RESTORED_ACTION_FX_ADMISSION.md),
 [report](../docs/upgrades/q121-16/RESTORED_ACTION_FX_REPORT.md) and

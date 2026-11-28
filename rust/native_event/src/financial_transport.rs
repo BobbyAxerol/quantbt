@@ -37,6 +37,7 @@ const CAPABILITIES: &[&str] = &[
     "order_recorded_algorithms_v1",
     "order_account_close_all_v1",
     "order_maintenance_ioc_v1",
+    "order_maintenance_latency_v1",
     "package_execution_v1",
     "package_parent_control_v1",
     "historical_funding_entitlement_v1",
