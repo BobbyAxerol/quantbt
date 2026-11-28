@@ -1315,6 +1315,39 @@
         "coverage.2.status": "SCOPED_PASS"
       },
       "level": "SCOPED"
+    },
+    "follow-on-geometry-robustness": {
+      "receipt": "docs/upgrades/ri/ri-follow-on-p05-geometry-robustness.json",
+      "receipt_sha256": "801c4b819569eb26cda7da9ad07e4039949198aa846e6580b9476da6a712d46b",
+      "source_artifact_pins": {
+        "baseline": {
+          "ri": "6a0c4e7eb9cf6eeb95bf988cc54b0f57256633ad",
+          "q121": "cb9209de7e21191ae5b6a3eca3d6b0583b5a0494",
+          "candidate_commit": "ab281866171f479f96d47242f1cc7996e312542a",
+          "candidate_tree": "e4e380643a5d1e880f7aed3bbe39790ecd6fe982",
+          "source_pack": {
+            "sha256": "1c657a2718838a56bd21001c945df26dee6730d85c5a4276f6721e2e5265c842",
+            "bytes": 1411635,
+            "candidate_commit": "ab281866171f479f96d47242f1cc7996e312542a",
+            "candidate_tree": "e4e380643a5d1e880f7aed3bbe39790ecd6fe982",
+            "exact_parents": [
+              "cb9209de7e21191ae5b6a3eca3d6b0583b5a0494",
+              "6a0c4e7eb9cf6eeb95bf988cc54b0f57256633ad"
+            ]
+          }
+        }
+      },
+      "path": "AlphaDiagnostics.qualify_regime_panel(geometry_ref=...)",
+      "contract_profile": "Existing native continuous Mode5 bank plus mixed-schema mathematical engineering controls",
+      "data_role": "development",
+      "oracle": "Pinned original three accounts, four attempts and native uint64 mapping plus exact finite controls",
+      "observed": "203 pass per target; weighted design, signed probes, reference and transfer; preserved original score/winner",
+      "exact_receipt_pointers": {
+        "coverage.0.status": "SCOPED_PASS",
+        "coverage.1.status": "SCOPED_PASS",
+        "coverage.2.status": "SCOPED_PASS"
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -2416,7 +2449,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "original-mode5-common-bank-geometry"
+        "original-mode5-common-bank-geometry",
+        "follow-on-geometry-robustness"
       ],
       "open_items": {
         "owners": [
@@ -2428,7 +2462,8 @@
         "prior_open_receipts": [
           "ri-06-evidence-report"
         ],
-        "common_bank_geometry_scope": "One arithmetic return channel and original descriptive study. Cross-fit and other geometry remain open."
+        "common_bank_geometry_scope": "One arithmetic return channel and original descriptive study. Cross-fit and other geometry remain open.",
+        "weighted_geometry_scope": "Exact three-point original bank and separate mixed-schema controls. Actual additional geometries, forward transfer and regime-conditioned evaluator inputs retain their own gates."
       }
     },
     {
@@ -2469,7 +2504,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "ri-06-evidence-report:0"
+        "ri-06-evidence-report:0",
+        "follow-on-geometry-robustness"
       ],
       "open_items": {
         "owners": [
@@ -2478,7 +2514,8 @@
         "remaining": {
           "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "weighted_geometry_scope": "Exact three-point original bank and separate mixed-schema controls. Actual additional geometries, forward transfer and regime-conditioned evaluator inputs retain their own gates."
       }
     },
     {
@@ -2489,10 +2526,12 @@
         "RI-06"
       ],
       "expected": "Two basins with valley center; medoid/actual probes only; missing support",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-geometry-robustness"
+      ],
       "open_items": {
         "owners": [
           "RI-06"
@@ -2502,7 +2541,8 @@
         },
         "prior_open_receipts": [
           "ri-06-evidence-report"
-        ]
+        ],
+        "weighted_geometry_scope": "Exact three-point original bank and separate mixed-schema controls. Actual additional geometries, forward transfer and regime-conditioned evaluator inputs retain their own gates."
       }
     },
     {
@@ -2513,10 +2553,12 @@
         "RI-06"
       ],
       "expected": "Boundary optimum vs truncation/fragility; no hard auto penalty, expansion new dev revision",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-geometry-robustness"
+      ],
       "open_items": {
         "owners": [
           "RI-06"
@@ -2526,7 +2568,8 @@
         },
         "prior_open_receipts": [
           "ri-06-evidence-report"
-        ]
+        ],
+        "weighted_geometry_scope": "Exact three-point original bank and separate mixed-schema controls. Actual additional geometries, forward transfer and regime-conditioned evaluator inputs retain their own gates."
       }
     },
     {
@@ -2537,10 +2580,12 @@
         "RI-06"
       ],
       "expected": "Finite differences sign and cross interaction, infeasible perturbations flagged",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-geometry-robustness"
+      ],
       "open_items": {
         "owners": [
           "RI-06"
@@ -2550,7 +2595,8 @@
         },
         "prior_open_receipts": [
           "ri-06-evidence-report"
-        ]
+        ],
+        "weighted_geometry_scope": "Exact three-point original bank and separate mixed-schema controls. Actual additional geometries, forward transfer and regime-conditioned evaluator inputs retain their own gates."
       }
     },
     {
@@ -2561,10 +2607,12 @@
         "RI-06"
       ],
       "expected": "Singular covariance cloud misses active direction; independent schema probes catch sharp loss",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-geometry-robustness"
+      ],
       "open_items": {
         "owners": [
           "RI-06"
@@ -2574,7 +2622,8 @@
         },
         "prior_open_receipts": [
           "ri-06-evidence-report"
-        ]
+        ],
+        "weighted_geometry_scope": "Exact three-point original bank and separate mixed-schema controls. Actual additional geometries, forward transfer and regime-conditioned evaluator inputs retain their own gates."
       }
     },
     {
@@ -2585,10 +2634,12 @@
         "RI-06"
       ],
       "expected": "Lower-tail mean vs quantile and fixed reference regret; no candidate-specific regime dropping",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-geometry-robustness"
+      ],
       "open_items": {
         "owners": [
           "RI-06"
@@ -2598,7 +2649,8 @@
         },
         "prior_open_receipts": [
           "ri-06-evidence-report"
-        ]
+        ],
+        "weighted_geometry_scope": "Exact three-point original bank and separate mixed-schema controls. Actual additional geometries, forward transfer and regime-conditioned evaluator inputs retain their own gates."
       }
     },
     {
@@ -4815,10 +4867,12 @@
         "RI-07"
       ],
       "expected": "Sharpe/PF utility gap not PnL or bps; materiality/cost consistent and no auto selection",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-geometry-robustness"
+      ],
       "open_items": {
         "owners": [
           "RI-06",
@@ -4830,7 +4884,8 @@
         },
         "prior_open_receipts": [
           "ri-06-evidence-report"
-        ]
+        ],
+        "weighted_geometry_scope": "Exact three-point original bank and separate mixed-schema controls. Actual additional geometries, forward transfer and regime-conditioned evaluator inputs retain their own gates."
       }
     },
     {
@@ -4841,10 +4896,12 @@
         "RI-06"
       ],
       "expected": "Transfer across TF with incompatible bar lookback; typed transform/new identity or incompatible status",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-geometry-robustness"
+      ],
       "open_items": {
         "owners": [
           "RI-06"
@@ -4854,7 +4911,8 @@
         },
         "prior_open_receipts": [
           "ri-06-evidence-report"
-        ]
+        ],
+        "weighted_geometry_scope": "Exact three-point original bank and separate mixed-schema controls. Actual additional geometries, forward transfer and regime-conditioned evaluator inputs retain their own gates."
       }
     },
     {
@@ -4865,10 +4923,12 @@
         "RI-06"
       ],
       "expected": "Entry/exit probe and pair interaction computed on feasible common schema; boundary invalid guard",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-geometry-robustness"
+      ],
       "open_items": {
         "owners": [
           "RI-06"
@@ -4878,7 +4938,8 @@
         },
         "prior_open_receipts": [
           "ri-06-evidence-report"
-        ]
+        ],
+        "weighted_geometry_scope": "Exact three-point original bank and separate mixed-schema controls. Actual additional geometries, forward transfer and regime-conditioned evaluator inputs retain their own gates."
       }
     },
     {
@@ -7068,7 +7129,8 @@
         "apf-multi-size",
         "quick-headless",
         "apf-research-headless",
-        "original-mode5-common-bank-geometry"
+        "original-mode5-common-bank-geometry",
+        "follow-on-geometry-robustness"
       ],
       "open_items": {
         "owners": [
@@ -7084,7 +7146,8 @@
         "apf_size_scope": "Same-capital modeled size grid qualified. Physical risk or actual slot evidence has separate gates.",
         "quick_chart_scope": "Quick categorical charts qualify exact values, missingness, layout and opening availability. Broader dossier and diagnostic figures retain their gates.",
         "apf_research_chart_scope": "APF observed dependence and Research realized exposure qualify. Wider chart catalogue and real-alpha usability remain open.",
-        "common_bank_geometry_scope": "One arithmetic return channel and original descriptive study. Cross-fit and other geometry remain open."
+        "common_bank_geometry_scope": "One arithmetic return channel and original descriptive study. Cross-fit and other geometry remain open.",
+        "weighted_geometry_scope": "Exact three-point original bank and separate mixed-schema controls. Actual additional geometries, forward transfer and regime-conditioned evaluator inputs retain their own gates."
       },
       "guide_gate": "P1"
     },

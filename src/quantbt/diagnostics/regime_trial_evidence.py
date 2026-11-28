@@ -157,9 +157,12 @@ def qualify_regime_panel(owner, observations, *, research, catalog, bank_ref, le
     if geometry_ref is not None:
         from .geometry.regime import describe_regime_geometry
 
+        member_ids = set(members)
+        points = {row.point.identity: row.point for row in rows if row.point.identity in member_ids}
         result["geometry"] = describe_regime_geometry(result["panel"], catalog.require_ref(geometry_ref),
             bank_id=result["bank_id"], ledger_snapshot_id=result["ledger_snapshot_id"],
-            candidates=members, work_budget=owner.budget.max_observations)
+            candidates=members, work_budget=owner.budget.max_observations,
+            geometry=owner.geometry, points=points)
         result["geometry"]["plan_ref"] = geometry_ref
     result = Record.of(result)
     if len(result.payload.encode()) > owner.budget.max_report_bytes:

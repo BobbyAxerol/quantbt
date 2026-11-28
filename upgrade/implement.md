@@ -62891,6 +62891,24 @@ No new approval is required for this local result. Phase 5 is ready.
 <a id="ri-follow-on-p05-geometry-robustness"></a>
 #### Phase 5 — RI-06 feasible geometry probes and transfer
 
+**Entry** `IN_PROGRESS`. Phase 4 exited at `6a0c4e7` on Q121 /55
+`cb9209d`. The pending zero-hold correction shares the wider
+physical route but leaves geometry, prior scores and frozen original
+source identities with their existing owners. Use seven exact
+retained public continuous Mode 5 records and five exact native
+capture files. The continuous bank has one active integer lookback
+and three candidates. The existing reviewed conditional example and
+a registered mixed-schema mathematical control cover branches,
+separated basins, boundary and cross-direction probes. Synthetic
+control cells carry their own scope. Use existing effective schema,
+basin, neighborhood and fixed-reference reducers. The versioned
+geometry plan owns only projections on admitted cells and missing
+probes. No evaluation is authorized by the report. Reserve a 160 MiB
+peak including 32 MiB retained, keep a 5 GiB free reserve and use
+one worker with 1 GiB RSS and 240 seconds per command. Scratch is
+the isolated source/packaging/cached test and disposable catalog paths.
+[Prior original Mode 5 geometry proof](../docs/upgrades/ri/ri-goal-p05-regime-geometry.md)
+
 21. Freeze one mixed or conditional parameter schema and the existing
     bank, objective units, reference measure and admissible probes.
 22. Verify weighted basin overlap, feasible medoids and empty eligible
@@ -62909,6 +62927,24 @@ No new approval is required for this local result. Phase 5 is ready.
 bank and exact schema. Any new evaluator run has its own approved plan.
 [Geometry, sensitivity and transfer](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s06) ·
 PAR-04/06–11, V11-21–23, V12-54.
+
+**Phase report** `REVIEW_READY_LOCAL_SCOPE`. Steps 21–25 qualify
+the opt-in v2 plan on the original Mode 5 retained bank plus independent
+mixed-schema controls. The original attempt order, scores, selected
+winner and separate native ID capture remain intact. Fixed design
+weights, medoids, empty basins, signed and four-corner probes, transfer
+dispositions and reference utility reproduce on the authorized sample.
+Source and both installed routes each pass 203 tests on Q121 /55
+`cb9209d`. Original readbacks are byte-identical. Cleanup verified
+83 paths, left zero scratch and observed +104,009,728 free bytes.
+The initial synthetic missing-point fixture selected an observed
+point and is retained. Q121 owns the pending zero-hold correction
+and its wider economic contract. **Debt** remains for other utility
+and probe designs. **Gaps** remain for original mixed-bank and
+transferred-timeframe outcomes. Verified local scope needs no further
+approval. Phase 6 is ready for the admitted development harness.
+[Phase report](../docs/upgrades/ri/ri-follow-on-p05-geometry-robustness.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-follow-on-p05-geometry-robustness.json)
 
 <a id="ri-follow-on-p06-representation"></a>
 #### Phase 6 — RI-03/07 response estimators and information controls

@@ -5,11 +5,12 @@ from math import comb, fsum, isfinite
 
 
 REGIME_GEOMETRY_SCHEMA = "quantbt.ri.regime_geometry_plan.v1"
+REGIME_ROBUSTNESS_SCHEMA = "quantbt.ri.regime_geometry_plan.v2"
+_PLAN_FIELDS = {"schema", "binding", "minimum_periods", "rank_tolerance", "basin_floor", "basin_tolerance"}
 
 
 def _parameters(plan, binding):
-    required = {"schema", "binding", "minimum_periods", "rank_tolerance", "basin_floor", "basin_tolerance"}
-    if (type(plan) is not dict or plan.keys() != required or plan["schema"] != REGIME_GEOMETRY_SCHEMA
+    if (type(plan) is not dict or plan.keys() != _PLAN_FIELDS or plan["schema"] != REGIME_GEOMETRY_SCHEMA
             or plan["binding"] != binding):
         raise ValueError("geometry plan requires the exact bank, partition, ledger and metric")
     minimum = plan["minimum_periods"]
@@ -53,8 +54,25 @@ def _reversals(left, right, tolerance):
                 fraction=reversed_count / eligible if eligible else None)
 
 
-def describe_regime_geometry(panel, plan, *, bank_id, ledger_snapshot_id, candidates, work_budget):
+def describe_regime_geometry(panel, plan, *, bank_id, ledger_snapshot_id, candidates, work_budget,
+                             geometry=None, points=None):
     """Use exact comparable cells, registered thresholds and a fixed bank."""
+    if type(plan) is dict and plan.get("schema") == REGIME_ROBUSTNESS_SCHEMA:
+        from .regime_robustness import describe_robustness
+
+        if geometry is None or points is None or not _PLAN_FIELDS <= plan.keys():
+            raise ValueError("version-two geometry requires the source-bound effective points")
+        base = {name: plan[name] for name in _PLAN_FIELDS} | {"schema": REGIME_GEOMETRY_SCHEMA}
+        result = _describe_regime_geometry(panel, base, bank_id=bank_id, ledger_snapshot_id=ledger_snapshot_id,
+                                           candidates=candidates, work_budget=work_budget)
+        result["robustness"] = describe_robustness(panel, plan, result, geometry=geometry,
+                                                    points=points, work_budget=work_budget)
+        return result
+    return _describe_regime_geometry(panel, plan, bank_id=bank_id, ledger_snapshot_id=ledger_snapshot_id,
+                                     candidates=candidates, work_budget=work_budget)
+
+
+def _describe_regime_geometry(panel, plan, *, bank_id, ledger_snapshot_id, candidates, work_budget):
     binding = dict(bank_id=bank_id, ledger_snapshot_id=ledger_snapshot_id,
                    partition_id=panel["partition_id"], metric=panel["metric"])
     minimum, tolerance, floor, basin_tolerance = _parameters(plan, binding)

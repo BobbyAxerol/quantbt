@@ -289,3 +289,32 @@ remains provenance and contributes no returns to the panel.
 The qualified legacy pct-equity profile uses the existing daily
 return reducer and keeps capital continuous across each year or
 regime boundary. [Qualification](../upgrades/ri/ri-mode5-continuous-readback.md)
+
+#### Design weights, signed probes and timeframe transfer
+
+Supply a cataloged `quantbt.ri.regime_geometry_plan.v2` to the existing
+`geometry_ref` read. It uses the same frozen bank, trial ledger,
+partition and metric binding as v1. The `design` section records one
+positive normalized weight per bank candidate, a schema linkage radius
+and minimum basin membership. Weighted Jaccard uses the mass of the
+union. An empty union has an explicit unavailable reason. Finite
+connected components keep medoids among their observed members.
+
+Register one or two active numeric axes per center in `probes`, with
+the normalized radius and any separately declared local cloud.
+The read identifies the signed central pair or four-corner contrast.
+It reports infeasible directions, collapsed points, unavailable cells
+and feasible points outside the bank. Singular cloud status
+preserves the separate schema directions. A missing center or cloud
+leaves independent feasible requests visible. New points carry an
+explicit evaluation prerequisite.
+
+A `transfers` row names the source and target bar durations and
+the active elapsed-duration axes. `PRESERVE_ELAPSED_DURATION_V1`
+requires an exact positive target bar count and feasible target
+parameters. The resulting transfer has its own identity. A separate
+`reference` declaration pins the ordered state roster and utility
+units for lower-tail mean and regret. A missing required state keeps
+the candidate's result unavailable alongside the original attempt
+and selection metadata.
+[Phase plan and proof](../../upgrade/implement.md#ri-follow-on-p05-geometry-robustness)
