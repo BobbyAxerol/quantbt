@@ -61567,3 +61567,194 @@ keeps that phase open. Externally blocked historical custody and
 scientific confirmation remain recorded as existing dependencies and
 are outside these two technical exit gates. Wider financial profiles,
 policy changes or release require separate approval.
+
+<a id="ri-qualification-mode5-fifteen-steps"></a>
+### Proposed RI coverage qualification and Mode 5 readback — Two phases, fifteen steps
+
+**Status** `PROPOSED / OWNER_APPROVAL_PENDING`. Phase 1 covers steps
+1–8 and phase 2 covers steps 9–15. RI starts from `a0635bc` on
+`feat/regime-intelligence-v1.2`. The first phase reconciles the coverage
+register and qualifies the synthetic confirmation controls on installed
+artifacts. The second phase closes one Mode 5 evidence gap through
+the existing public reset calibration and the RI diagnostic reader.
+
+**Parallel checkpoint.** Q121 /45 `c409e74` is committed and has a
+terminal local receipt with inherited custody open and the unchanged
+native23 artifact. The /45 report is committed on the Q121 branch as
+`docs/upgrades/q121-16/NATIVE_SPOT_FX_REPORT.md`. In-flight /46 recorded working-order correction
+touches financial transport and native spot order reconciliation under
+Q121 ownership. Detached `f2636b3` owns its WFO capture evidence.
+The shared committed file is the unified plan. The current plan edits
+are in separate hunks. Shared contracts include evaluation and account
+identity, clock and permission rules, result retention, and finance
+reporting. Before admission, shared edits, synchronization and each
+commit, inspect Git and handoff by file, symbol and contract. Record any
+overlap, owner and integration order. Stage the then-applicable
+committed Q121 candidate with a terminal receipt first, then layer RI in
+isolation and rerun affected gates. RI owns the register, installed
+qualification and read-side adapters. Q121 and Mode 5 retain financial,
+calibration, scheduler and capture authority.
+[Q121 handoff](../docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md) ·
+[Prior RI exits](#ri-native-panel-transition-ten-steps)
+
+<a id="ri-qualification-coverage-phase"></a>
+#### Phase 1 — RI-12 evidence register and installed confirmation controls
+
+1. **Admit the qualification candidate.** Pin exact RI/Q121 source,
+   core and applicable native artifacts, handoff, clocks, imports and
+   protected originals. Freeze the scoped test list, expected outcomes,
+   budget, cleanup inventory and evidence owner for each shared
+   dependency. Work from an isolated synchronized candidate.
+2. **Inventory all 216 requirement IDs.** Reconcile the 112 V1, 40 V1.1
+   and 64 V1.2 records against the completed RI-Q, RI-R, RI-F and RI-P
+   reports, the native follow-ups and applicable upstream receipts.
+   Preserve the RI-01 planning snapshot in Git and keep the original
+   failed, unavailable and superseded receipts accessible.
+3. **Populate the existing coverage matrix.** Bind each evidence claim
+   to the actual public path, contract/profile/role, commit and artifact,
+   test or oracle, expected and actual, disposition and owner. Record
+   partial coverage and incompatible historical evidence explicitly.
+   Keep software conformance, scientific verdict, Q121 reuse and
+   optional/profile-gated work distinct.
+4. **Validate the register by machine and sample audit.** Check unique
+   IDs, exact guide census, resolvable receipts and owned gaps. Sample
+   every RI track back to source or a report. Reject a release-wide
+   pass inferred from a scoped synthetic result, missing artifact or
+   evidence on an incompatible contract.
+5. **Build and inspect the exact offline core package.** Compare package
+   source, wheel and sdist members. Verify import origin and digests on
+   one isolated direct-wheel consumer and one sdist-rebuilt consumer.
+   Reuse a compatible pinned native artifact for the retained native
+   readbacks.
+6. **Exercise the installed confirmation engineering scope.** Reuse
+   the existing `ConfirmationLedger` and synthetic controls for booked
+   look identity, exact reread, changed inputs, stale rights, concurrent
+   or second-look refusal and authenticated review binding. Use synthetic
+   temporary ledgers and retained eligible results. Scope the tests to
+   zero new account/optimizer runs and zero reads of independent
+   outcomes. Verify the numerical and forensic receipts separately.
+7. **Run affected regressions and bind the evidence.** Verify unchanged
+   Quick, Research, APF and retained native panel/transition readbacks
+   on source and both installed targets. Compare meaningful output digests
+   and record cold/warm timing and peak RSS for a matched read-only
+   workload. Verify the applicable Q121 terminal receipt and preserve
+   unresolved inherited items.
+8. **Publish the phase exit and commit.** Update the integrated register
+   and plan, record the evidence/candidate identities, verified claims,
+   remaining technical debt, external gaps, owners, cleanup and next
+   admission. Keep scope-level passes attached to their actual evidence.
+
+**Exit gate.** Every one of the 216 IDs has an honest disposition with an
+owner where work remains. Covered claims resolve to reviewable receipts.
+Both installed targets directly verify the synthetic confirmation
+engineering controls and the named compatibility readbacks. Final
+RI-12, release and scientific confirmation retain their own gates.
+[RI-12](#ri-12) · [Acceptance and test register](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) ·
+[Evidence classes](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#127-v12--ma-trận-từ-fixture-đến-quyết-định-sử-dụng) ·
+[Tracker schema](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#132-implementation-tracker-and-reports) ·
+[Existing confirmation gate](#ri-confirmation-phase-2)
+
+<a id="ri-mode5-reset-readback-phase"></a>
+#### Phase 2 — RI-06/08/11 actual Mode 5 reset calibration readback
+
+9. **Freeze one sealed public Mode 5 study.** Bind
+   `QuantBTEndpoint.walk_forward`, `Mode5Calibration`, the original
+   endpoint, `sequential_exact`, one existing selector and sampler,
+   exact strategy/data/economics, two eligible development reset-flat
+   windows and one opening-available regime axis. Use one bounded
+   public synthetic fixture derived from the existing public calibration
+   tests. Register at least three distinct feasible coordinates through
+   the existing frozen inputs and count them within the search budget.
+   Pin requested retention, ordered attempts, objective and support
+   rules, and one descriptive RI channel.
+10. **Qualify the producer and preserve original observations.** Inspect
+    retained output and official readbacks first. Existing
+    `Mode5MetricPolicy.observe` exposes daily returns and account
+    identities. The direct-target Rust capture is a different producer.
+    If the Mode 5 observation lacks per-period clock or outcome
+    provenance, retain only the missing source-owned fields under
+    explicit opt-in. Preserve each original attempt, complete or
+    unavailable outcome, and the distinct selected replay and final
+    full-development account. Verify retention and work counts.
+11. **Bind trial and candidate identity.** Join the existing Mode 5
+    `DecisionReport`, exact plan/binding, original attempt and
+    environment coordinates, effective-parameter digest, RI geometry,
+    reset role/window and observation identity. Revalidate current
+    content-bound access. Keep duplicate coordinates, failures and
+    missing paths observable without inflating the common bank.
+12. **Read one comparable regime panel through existing RI diagnostics.**
+    Use `AlphaDiagnostics.qualify_regime_panel` and the canonical
+    retained net simple return channel only when clock, return and
+    support are verified. Use the existing APF/RI return or Mode 5
+    observation authority, as applicable. Report each admitted reset
+    window separately. Preserve the Mode 5 selection objective and
+    effective winner as decision provenance. Keep unavailable cells
+    and abstain where comparable evidence is insufficient.
+13. **Verify the matched invariants and adverse controls.** Compare the
+    winner, ordered attempts/ask-tell, objectives, selected replay and
+    returned-account digests with the same study under the original
+    read path. If producer retention changes, exercise one matched
+    unmodified control. Use independent return/support values and
+    wrong candidate, scope, clock, source revision, grant and
+    incomplete or terminal-path controls. Reading the retained result
+    performs zero strategy, sampler or account work.
+14. **Qualify public readback on both installed targets.** Run the
+    admitted study and report on synchronized source and the direct
+    and sdist-rebuilt installations. Compare retained and public-readback
+    identities, verify affected Mode 4, Mode 5 and RI guards, and measure
+    bounded input, output and runtime on the same requested evidence.
+15. **Publish the phase exit and commit.** Update the RI-06/08/11/12
+    evidence, matrix and handoff. Record actual trials, observations,
+    unchanged-decision evidence, tested route, artifacts, cleanup,
+    unresolved debt, owner and next approval. Document rollback by
+    omitting the opt-in readback and retention request.
+
+**Exit gate.** Both isolated installed targets verify at least one
+source-linked comparable panel from an actual sealed public Mode 5
+development study on the admitted reset route. The original selection,
+trial chronology and returned-account authority remain verifiable.
+If the existing owner cannot supply the required evidence within the
+approved scope, retain the blocker and keep this gate open. Continuous
+Mode 5, regime-aware selection and deployment have separate gates.
+[RI-06](#ri-06) · [RI-08](#ri-08) · [RI-11](#ri-11) ·
+[Parameter and support guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s06) ·
+[Mode 4/5 integration guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-08--existing-mode4mode5-coupling-no-new-optimizer) ·
+[Schedule and retention](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#104-v12--concurrency-adaptive-trajectory-và-retention-safe-performance) ·
+[Public calibration](../docs/mode5/PUBLIC_CALIBRATION_V1.md) ·
+[Decision readback](../docs/mode5/DECISION_QUALIFICATION_V1.md)
+
+#### Technical debt and dependencies
+
+| Track or owner | Current gap and impact | Disposition for this package |
+|---|---|---|
+| RI-12 | The baseline coverage matrix lacks the later receipts. The confirmation reader lacks direct installed conformance evidence. | Steps 2–8 address both. Final integrated-candidate approval, broader matched benchmarks and real-alpha pilot usability stay open. |
+| RI-06/08/11 with Mode 5 | Existing RI reset evidence uses direct target. The public Mode 5 study and RI panel lack a joined original decision/path witness. | Steps 9–15 qualify one descriptive reset profile. Continuous Mode 5, additional channels, probes and regime-aware selection stay open. |
+| RI-02/03/04 | Quick is bounded to a single completed-account profile and one transparent axis. | Preserve qualified readbacks in step 7. Wider clocks, source/FX/flow profiles, providers, multiple axes and metric coverage need their own scope. |
+| RI-05/11 | Native mechanisms cover one modeled profile. Dossiers qualify selected numeric exports. | Preserve existing levels of evidence. Wider strategies, liquidation/settlement or counterfactuals, broader presets and headless charts stay open. |
+| RI-09/10 with Q121 | The APF comparison uses one size and one axis, and allocation is plan-only for this profile. | Multi-size/native timeline risk and actual matched slot admission, reservation, fill/cancel and protection remain separate gates. |
+| RI-07/12, data owner and independent reviewer | The frozen C0/C1 verdict needs an untouched holdout, exact read grant, UTC cutoff and independent review. | Keep confirmation step 9 open. Phase 1 installed synthetic work records engineering evidence only. |
+| Q121 and original custodians | /45 still lists 15,988 inherited missing paths and three changed paths, including the pending exact guide V1 and host-side originals. | Verify receipt linkage. Any recovery needs exact original bytes and the applicable owner disposition. |
+
+**Proposed resources and cleanup.** Run the phases serially with one
+worker, 1 GiB RSS and up to 240 seconds per command. Allow phase 1 up
+to 384 MiB and phase 2 up to 448 MiB incremental disk including up to
+64 MiB retained per phase. Check actual bytes and inodes before each
+admission and keep 5 GiB free beyond the forecast. Phase 1 permits zero
+new accounts and optimizer runs. Phase 2 permits at most two matched
+studies per target, eight requests per study, two reset windows, no
+local probes, and at most 24 original account observations per study
+including audits and the separate final account. Freeze the exact
+forecast and roster in step 9. Readback remains zero replay. Inventory
+and clean only reviewed inactive scratch under
+`upgrade/private/ri/RI-12/coverage-installed-01/attempt-001/scratch`
+and `upgrade/private/ri/RI-08/mode5-reset-readback-01/attempt-001/scratch`
+for the applicable phase. Preserve exact originals, artifacts and
+logs and verify protected hashes and actual free-space changes at
+each exit. [Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md#before-a-run)
+
+**Owner decision requested.** Approve phases 1–2 and all 15 steps as
+one sequential local goal on RI. Each phase ends with a verification
+report, technical debt, gaps and owners, cleanup and a separate
+commit. Phase 2 starts after the first gate passes under this
+advance approval. Wider profiles, independent confirmation,
+policy changes and promotion retain their separate gates.
