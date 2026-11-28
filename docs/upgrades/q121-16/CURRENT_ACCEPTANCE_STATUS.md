@@ -1,5 +1,12 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**Native working spot quantity corrections /47, 28 November 2026 UTC.**
+[Report](WORKING_RECORDED_QUANTITY_REPORT.md), [result](working_recorded_quantity_result.json) and [admission](WORKING_RECORDED_QUANTITY_ADMISSION.md).
+Authorized recorded spot quantity corrections now preview and resize
+the live reserve at the correction boundary. An increase and bust close
+at net +17 and +5 in the literal controls. An unfunded resize preserves
+the original state. General outcome, restore and execution remain OPEN.
+
 **Recorded working-order spot correction /46, 28 November 2026 UTC.**
 [Report](WORKING_RECORDED_CORRECTION_REPORT.md), [result](working_recorded_correction_result.json) and [admission](WORKING_RECORDED_CORRECTION_ADMISSION.md).
 Same-quantity native recorded spot corrections preserve the exact live

@@ -166,3 +166,13 @@ a partial order. Its original and revised ledgers, later reserve release
 and client clocks are verified through fresh restore. Working quantity
 changes, position-margin corrections, shared ownership and broader async
 execution and outcome/restore remain OPEN.
+
+## Recorded quantity correction and funded reserve /47
+
+[Report](WORKING_RECORDED_QUANTITY_REPORT.md) and [result](working_recorded_quantity_result.json) advance R1, R2, R2B, R3, R5, R8 and R10.
+Ordinary native incremental spot reports can revise a working quantity
+while funding the new live hold in the same transaction. A bust and a
+quantity increase preserve original audit and reconcile closed action PnL.
+An insufficient reserve stops with the original fill and hold. General
+position margin, shared ownership, imported lineage and other execution
+requirements stay OPEN.

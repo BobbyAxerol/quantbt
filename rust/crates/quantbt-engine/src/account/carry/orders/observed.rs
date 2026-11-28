@@ -95,12 +95,22 @@ impl CarrySessionV1 {
         let working_correction = correction && old.lifecycle.lifecycle().is_working();
         let delta = i64::try_from(effect.quantities.filled_delta)
             .map_err(|_| FinancialErrorV1::Overflow)?;
+        let resize_reserve = working_correction && delta != 0;
         if working_correction
-            && (delta != 0
-                || !matches!(self.order_binding(&old)?.kind, OrderInstrumentKindV1::Spot { .. }))
+            && !matches!(self.order_binding(&old)?.kind, OrderInstrumentKindV1::Spot { .. })
         {
             return Err(FinancialErrorV1::InvalidInput(
                 "working-order correction requires qualified reserve/action reconciliation",
+            ));
+        }
+        if resize_reserve
+            && (old.place.reduce_only || self.order_execution.as_ref().is_some_and(|state| {
+                state.liquidity.is_some() || !state.algorithms.is_empty() || !state.packages.is_empty()
+                    || state.risk.is_some() || state.risk_observations.is_some()
+            }))
+        {
+            return Err(FinancialErrorV1::InvalidInput(
+                "working-order quantity correction requires ordinary spot reserve authority",
             ));
         }
         next.actual_fill_lots = old
@@ -142,9 +152,48 @@ impl CarrySessionV1 {
                 "quantity-changing execution requires an actual financial fact",
             ));
         }
-        let packet =
+        let mut packet =
             self.prepare_order_financial(&operations, FinancialAdmissionV1::RecordedFact)?;
-        if working_correction {
+        let mut generated = 0;
+        if resize_reserve {
+            let id = old.reservation_id.ok_or(FinancialErrorV1::InvalidReservation)?;
+            let held = self.account.state().reservations.get(&id)
+                .ok_or(FinancialErrorV1::InvalidReservation)?;
+            let projected = packet.preview.projected_reservation(&self.account, id)?;
+            let boundary = CarryEventV1 {
+                economic_at: event.available_at,
+                ..event.clone()
+            };
+            if projected.is_some() {
+                operations.push(self.order_operation(
+                    generated, &boundary, FinancialOperationKindV1::Release { id },
+                )?);
+                generated += 1;
+            }
+            let remaining = if next.lifecycle.lifecycle().is_working() {
+                self.order_required_resources(&next, &boundary)?
+            } else {
+                vec![]
+            };
+            next.reservation_id = None;
+            if !remaining.is_empty() {
+                let mut reserve = held.clone();
+                reserve.remaining = remaining;
+                let mut op = self.order_operation(
+                    generated, &boundary, FinancialOperationKindV1::Reserve(reserve),
+                )?;
+                let FinancialOperationKindV1::Reserve(reservation) = &mut op.kind else {
+                    unreachable!("reserve operation variant")
+                };
+                reservation.id = op.operation_id;
+                next.reservation_id = Some(reservation.id);
+                operations.push(op);
+                generated += 1;
+            }
+            // The correction restates authoritative fills. The new hold is a
+            // current native decision and must pass normal spendability.
+            packet = self.prepare_order_financial(&operations, FinancialAdmissionV1::ModelProposal)?;
+        } else if working_correction {
             let id = old.reservation_id.ok_or(FinancialErrorV1::InvalidReservation)?;
             let before = self.account.state().reservations.get(&id);
             let after = packet.preview.projected_reservation(&self.account, id)?;
@@ -154,8 +203,17 @@ impl CarrySessionV1 {
                 ));
             }
         }
+        if correction {
+            super::reports::validate_effect_account(
+                &public, &packet.preview.effects(&self.account)?,
+            )?;
+        }
+        self.preflight_order_install(1, generated as usize)?;
         self.preflight_order_report(event.event_id, &public)?;
         let effects = self.commit_order_financial(packet)?;
+        if generated != 0 {
+            self.consume_order_operations(generated as usize)?;
+        }
         if next
             .reservation_id
             .is_some_and(|id| !self.account.state().reservations.contains_key(&id))

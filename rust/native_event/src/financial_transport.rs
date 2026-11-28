@@ -30,6 +30,7 @@ const CAPABILITIES: &[&str] = &[
     "order_execution_v1",
     "order_recorded_reports_v1",
     "order_recorded_working_spot_correction_v1",
+    "order_recorded_working_spot_quantity_correction_v1",
     "financial_observations_v1",
     "order_effective_rules_v1",
     "liquidity_execution_v1",

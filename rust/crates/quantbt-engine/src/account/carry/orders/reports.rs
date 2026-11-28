@@ -533,7 +533,7 @@ fn report_times(report: &OrderReportV1) -> EventTimesV1 {
     }
 }
 
-fn validate_effect_account(
+pub(super) fn validate_effect_account(
     report: &OrderReportV1,
     effects: &FinancialEffectsV1,
 ) -> FinancialResult<()> {

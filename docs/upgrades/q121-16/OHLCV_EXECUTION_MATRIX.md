@@ -1,12 +1,21 @@
 # Current OHLCV execution and reporting matrix
 
+**Native working spot quantity corrections /47, 28 November 2026 UTC.**
+[Report](WORKING_RECORDED_QUANTITY_REPORT.md), [result](working_recorded_quantity_result.json) and [admission](WORKING_RECORDED_QUANTITY_ADMISSION.md).
+| Endpoint/profile | Backend and authority | Retention and outcome | Availability |
+|---|---|---|---|
+| Native event-driven orders, ordinary recorded spot audit | Rust order owner applies an explicit incremental quantity revision and funds remaining lots at availability. | Original and revised audit, current reserve and delayed receipt. Fresh restore plus closed action checks net +17 and +5. | Require optional handshake capability `order_recorded_working_spot_quantity_correction_v1`. |
+
+The scoped spot quantity controls extend /46. Working position-margin,
+reduce-only and special-order quantity corrections remain OPEN.
+
 **Recorded working-order spot correction /46, 28 November 2026 UTC.**
 [Report](WORKING_RECORDED_CORRECTION_REPORT.md), [result](working_recorded_correction_result.json) and [admission](WORKING_RECORDED_CORRECTION_ADMISSION.md).
 | Endpoint/profile | Backend and authority | Retention and outcome | Availability |
 |---|---|---|---|
 | Rust event-driven orders, audit recorded spot | Existing native order lifecycle, observed correction and private account preview. Same lots and unchanged exact live reserve. | Original and revised audit, actual client clocks and complete restore work. Closed action reconciles both fills and corrected fee. | Additive `order_recorded_working_spot_correction_v1` on the exact local wheel. |
 
-Working-quantity and native position-margin correction remain OPEN.
+Historical /46 coverage is limited to unchanged quantities.
 
 **Native spot FX at actual execution /45, 28 November 2026 UTC.**
 [Report](NATIVE_SPOT_FX_REPORT.md), [result](native_spot_fx_result.json) and [admission](NATIVE_SPOT_FX_ADMISSION.md).

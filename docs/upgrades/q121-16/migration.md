@@ -1,5 +1,16 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**Native working spot quantity corrections /47, 28 November 2026 UTC.**
+[Report](WORKING_RECORDED_QUANTITY_REPORT.md), [result](working_recorded_quantity_result.json) and [admission](WORKING_RECORDED_QUANTITY_ADMISSION.md).
+To require working quantity corrections on ordinary incremental recorded
+spot orders, add `order_recorded_working_spot_quantity_correction_v1` to
+the existing financial transport handshake. Bind the correction to the
+original report and financial operation. Use `recorded_reports` for durable
+creation and restore. A corrected quantity can change available funds and
+the live reserve at exchange availability. A new hold that lacks native
+spendable funds fails atomically. Read the distinct received and revised
+audit views for the original and amended result.
+
 **Recorded working-order spot correction /46, 28 November 2026 UTC.**
 [Report](WORKING_RECORDED_CORRECTION_REPORT.md), [result](working_recorded_correction_result.json) and [admission](WORKING_RECORDED_CORRECTION_ADMISSION.md).
 For ordinary recorded spot fee/price corrections while the order is still

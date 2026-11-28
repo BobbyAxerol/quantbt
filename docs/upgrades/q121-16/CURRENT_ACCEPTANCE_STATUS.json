@@ -14639,5 +14639,14 @@
     "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
+  },
+  "working_recorded_quantity": {
+    "full_inherited_custody_passed": false,
+    "report": "docs/upgrades/q121-16/WORKING_RECORDED_QUANTITY_REPORT.md",
+    "result": "docs/upgrades/q121-16/working_recorded_quantity_result.json",
+    "result_sha256": "803023c8da259681ec6ef6196de466e3d081dcc712866f24a5a5f6bef19a48d2",
+    "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
   }
 }

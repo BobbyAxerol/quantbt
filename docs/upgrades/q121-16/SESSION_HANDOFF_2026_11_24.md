@@ -1,5 +1,13 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Native working spot quantity corrections /47, 28 November 2026 UTC.**
+[Report](WORKING_RECORDED_QUANTITY_REPORT.md), [result](working_recorded_quantity_result.json) and [admission](WORKING_RECORDED_QUANTITY_ADMISSION.md).
+The original provider refuses three working quantity corrections after
+their first fill. The candidate commits the exact correction and funded
+reserve together. Restore preserves the original fill, clock and full
+caller state. Read the report for the profiles and original books.
+General execution and outcome/restore remain OPEN.
+
 **Recorded working-order spot correction /46, 28 November 2026 UTC.**
 [Report](WORKING_RECORDED_CORRECTION_REPORT.md), [result](working_recorded_correction_result.json) and [admission](WORKING_RECORDED_CORRECTION_ADMISSION.md).
 The old engine refused a working correction after one original fill. The

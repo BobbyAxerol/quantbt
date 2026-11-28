@@ -57354,6 +57354,17 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native working spot quantity corrections /2026-11-28UTC.**
+[Admission](../docs/upgrades/q121-16/WORKING_RECORDED_QUANTITY_ADMISSION.md),
+[report](../docs/upgrades/q121-16/WORKING_RECORDED_QUANTITY_REPORT.md) and
+[result](../docs/upgrades/q121-16/working_recorded_quantity_result.json).
+The audited Rust spot orders route previews an incremental source quantity
+revision and funds the new reserve in the same transaction. Literal increase
+and bust cases reconcile net +17 and +5. The one-unit shortage retains the
+original fill and hold. Restore preserves one original fill and adds two.
+R1/R2/R2B/R3/R5/R8/R10 advance in this scope. General outcome, restore
+and native execution remain OPEN.
+
 **Recorded working-order spot correction /2026-11-28UTC.**
 [Admission](../docs/upgrades/q121-16/WORKING_RECORDED_CORRECTION_ADMISSION.md),
 [report](../docs/upgrades/q121-16/WORKING_RECORDED_CORRECTION_REPORT.md) and
