@@ -62697,6 +62697,22 @@ for these local checks, and phase 2 is ready under the package.
 <a id="ri-follow-on-p02-provider-vintages"></a>
 #### Phase 2 — RI-02/03 provider thresholds, namespaces and data vintages
 
+**Entry** `IN_PROGRESS`. RI phase 1 exited at `2385440`. Q121 /53
+`c1992be` was terminal at entry. Q121's pending working-linear
+correction has no file or symbol overlap with the RI provider. Any
+original native funding read will recheck its publication clock and
+semantics with the owner. Use existing axis tape and access contracts.
+The percentile recipe uses exact midranks and a trailing effective
+window on one supplied score basis, with availability at the original
+delivery microstep. Use the reviewed calendar route for calendar
+intervals. The original finance archive is limited to admitted
+metadata and cold witnesses. Freeze the fixtures and run one worker
+under a 160 MiB disk forecast including 32 MiB retained, 5 GiB reserve,
+1 GiB RSS and 240 seconds per process. Disposable paths are the isolated
+Git/source/build/package/test scratch under the admitted attempt.
+[Guide §2.2](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
+[Phase 1 receipt](../docs/upgrades/ri/ri-follow-on-p01-populations.md)
+
 6. Register one prior-only percentile threshold recipe and one
    descriptive calendar preset with its own role and revision.
 7. Verify tied observations, empty histories, future-extreme mutation
@@ -62714,6 +62730,22 @@ for these local checks, and phase 2 is ready under the package.
 distinguish a namespace revision from an observed market transition.
 [State tapes and transparent providers](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s03) ·
 TAG-01/04/07/09, V12-29.
+
+**Phase report** `REVIEW_READY_LOCAL_SCOPE`. Steps 6–10 qualify the
+past-only percentile, descriptive calendar, mapped modeled revisions
+and exact original native funding estimate/final control. All three
+targets pass 80 tests and reproduce the funding report identity on
+terminal Q121 /53 `c1992be`. The original request digest matches
+when reconstructed on the historical schema. The initial test
+import and current-schema request errors remain in the logs. Cleanup
+verified 79 paths, left zero scratch and observed +108,027,904 bytes
+free. The guide register now has 136 scoped and 80 unestablished rows.
+**Debt** remains for further provider bases and forecasts. **Gaps**
+remain for a fitted owner revision, PIT universe and unavailable
+quote/option controls. No further approval is needed for the local
+checks. Phase 3 is ready under the package.
+[Phase report](../docs/upgrades/ri/ri-follow-on-p02-provider-vintages.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-follow-on-p02-provider-vintages.json)
 
 <a id="ri-follow-on-p03-economic-risk"></a>
 #### Phase 3 — RI-04 conditional tails, concentration and regime mix

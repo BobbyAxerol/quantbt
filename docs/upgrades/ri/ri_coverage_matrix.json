@@ -1226,6 +1226,39 @@
         "coverage.1.status": "SCOPED_PASS"
       },
       "level": "SCOPED"
+    },
+    "follow-on-provider-vintages": {
+      "receipt": "docs/upgrades/ri/ri-follow-on-p02-provider-vintages.json",
+      "receipt_sha256": "5f6d42c5c71694ddbd7c832386ca05f7a653471839b2b2d902d3b82bb4cae359",
+      "source_artifact_pins": {
+        "baseline": {
+          "ri": "3d3fdb29067a6e574482404a8b506903b8cf2b2d",
+          "q121": "c1992befa7a6e9e3da340574efa4d2f0e80df27b",
+          "candidate_commit": "8e8fefa43761952098dd6030569cb0f959dad945",
+          "candidate_tree": "4ef4917c0e649bcf67d18f8fecff253961f40339",
+          "source_pack": {
+            "sha256": "1bcbb7f3a49a2a205ef8cdba83c645409d1f4d4e4d6a15104858e15eefccb09d",
+            "bytes": 1405222,
+            "candidate_commit": "8e8fefa43761952098dd6030569cb0f959dad945",
+            "candidate_tree": "4ef4917c0e649bcf67d18f8fecff253961f40339",
+            "exact_parents": [
+              "c1992befa7a6e9e3da340574efa4d2f0e80df27b",
+              "3d3fdb29067a6e574482404a8b506903b8cf2b2d"
+            ]
+          }
+        }
+      },
+      "path": "QuantBTDiagnostics.qualify_regime_axes / build_regime_percentile_tape / review_regime_namespaces / review_regime_funding_vintage",
+      "contract_profile": "Diagnostic single-axis trailing scores, reviewed intervals, and one public synthetic owner funding archive",
+      "data_role": "development and diagnostic_development",
+      "oracle": "Literal time/rank/permutation controls and exact Q121-12 funding request/output",
+      "observed": "Past-only ties, independent calendar, model/mapping boundaries and matching original funding cuts across three consumers",
+      "exact_receipt_pointers": {
+        "coverage.0.status": "SCOPED_PASS",
+        "coverage.1.status": "SCOPED_PASS",
+        "coverage.2.status": "SCOPED_PASS"
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -1457,7 +1490,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "two-axis-checkpoint"
+        "two-axis-checkpoint",
+        "follow-on-provider-vintages"
       ],
       "open_items": {
         "owners": [
@@ -1467,7 +1501,8 @@
           "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open."
         },
         "prior_open_receipts": [],
-        "axis_scope": "Four/eight-hour controls and two confirmations qualify. Remaining calendar/confirmation cases and wider provider tuples are open."
+        "axis_scope": "Four/eight-hour controls and two confirmations qualify. Remaining calendar/confirmation cases and wider provider tuples are open.",
+        "frozen_provider_scope": "One explicit calendar preset and one supplied score basis qualify. Wider providers and axes retain separate gates."
       }
     },
     {
@@ -1526,10 +1561,12 @@
         "RI-03"
       ],
       "expected": "Past percentile ties/empty support; changing future extreme doesn't alter threshold",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-provider-vintages"
+      ],
       "open_items": {
         "owners": [
           "RI-03"
@@ -1537,7 +1574,8 @@
         "remaining": {
           "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "frozen_provider_scope": "Exact midranks, same-time availability and one fixed-grid recipe qualify. Additional registered provider bases remain open."
       }
     },
     {
@@ -1598,10 +1636,12 @@
         "RI-03"
       ],
       "expected": "New model namespace permutes states; no false market transition; mapping revision explicit",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-provider-vintages"
+      ],
       "open_items": {
         "owners": [
           "RI-03"
@@ -1609,7 +1649,8 @@
         "remaining": {
           "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "frozen_provider_scope": "Exact modeled raw tape, label permutation and mapping reviews qualify. A retained fitted owner model and reviewed mapping remain open."
       }
     },
     {
@@ -1642,10 +1683,12 @@
         "RI-03"
       ],
       "expected": "Predicted funding vs final, PIT universe membership, missing quote/option marks",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "PROFILE_GATED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-provider-vintages"
+      ],
       "open_items": {
         "owners": [
           "RI-03"
@@ -1653,7 +1696,8 @@
         "remaining": {
           "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "frozen_provider_scope": "Predicted versus final vintage qualifies on one exact native public synthetic funding request, including stale and missing values. PIT universe and quote or options feeds remain open."
       }
     },
     {
@@ -6106,7 +6150,8 @@
       "evidence": [
         "ri-03-quick-report:1",
         "ri-07-evidence-report:0",
-        "two-axis-checkpoint"
+        "two-axis-checkpoint",
+        "follow-on-provider-vintages"
       ],
       "open_items": {
         "owners": [
@@ -6118,7 +6163,8 @@
           "RI-07": "Forward population and inference outside synthetic/development scope remain open."
         },
         "prior_open_receipts": [],
-        "axis_scope": "Four/eight-hour calendar and hard-state confirmation qualify. Other state estimators and broader provider/resume tuples remain open."
+        "axis_scope": "Four/eight-hour calendar and hard-state confirmation qualify. Other state estimators and broader provider/resume tuples remain open.",
+        "frozen_provider_scope": "Modeled separate model/mapping revisions qualify. Broader fitted model and data ownership remain open."
       },
       "guide_gate": "P1"
     },

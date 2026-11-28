@@ -72,3 +72,35 @@ witnesses. The audit provides identities for the existing registration
 workflow. The provider capability in this slice is `IMMUTABLE_TAPE`. State
 fitting, online updates, resume checkpoints and additional axes have later
 qualification gates. [RI-03 plan](../../upgrade/implement.md#ri-03)
+
+## Percentiles And Reviewed Vintages
+
+`RegimePercentileRuleV1` operates on one explicitly named score basis.
+`build_regime_percentile_tape` returns a sealed `RegimeAxisTapeV1` and
+a numeric audit. Use the tape in `qualify_regime_axes` or its context in
+the descriptive Quick preflight. The audit records each prior score
+identity, support count, exact midrank and any missing or stale reason.
+The lookback counts effective grid periods. A past score enters the
+reference only after its original delivery microstep. Thresholds apply
+to the rank of the current score among prior observations.
+
+`RegimeCalendarPresetV1` seals named, explicit intervals on a separate
+axis. Its exact revision and diagnostic-development witness identify the
+publication. Use the tape through `qualify_regime_axes` with current
+grants. The report exposes the `REVIEWED_INTERVAL` alignment and the
+`DESCRIPTIVE_ONLY` usage. Keep calendar intervals out of policy inputs.
+
+`RegimeNamespaceV1` binds a retained model tape and a versioned mapping
+to one semantic taxonomy. `review_regime_namespaces` preserves the raw
+and mapped label alongside the model, provider and mapping identities.
+Only a label change within a contiguous, eligible revision counts as a
+market transition. Model or mapping changes have separate dispositions.
+
+`review_regime_funding_vintage` reviews explicitly selected native owner
+estimate and final-rate events under current per-event grants and an
+inclusive publication cutoff. The later of the economic, available and
+received clocks governs readiness. The estimate uses its own age limit.
+Values are exact decimal strings copied from the source. The report
+keeps missing, stale and final states separate. Use the original funding
+journal for actual cash and economics.
+[Phase plan and proof](../../upgrade/implement.md#ri-follow-on-p02-provider-vintages)
