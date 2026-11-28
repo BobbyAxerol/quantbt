@@ -78,3 +78,14 @@ R2/R3/R4/R6/R7/R8/R10 advance through actual pooled collateral, independent
 position owners, common isolated counterfactuals, and preserved funding
 currency and action boundaries. General liquidation, cross-currency
 settlement, and the other general outcome and execution requirements stay OPEN.
+
+## Native linear close-order reservation /38
+
+[Report](NATIVE_CLOSE_RESERVE_REPORT.md) and [result](native_close_reserve_result.json)
+advance R2, R4, R5, R8 and R10. An actual close lost its eligible fill after a transfer
+spent funds the original order should have reserved. The corrected candidate
+protects native cash for the adverse eligible settlement price and uses the
+projected position for the remaining reduce-only quantity. Both isolated and
+pooled cross controls exercise that boundary across fresh-process restore.
+Automatic liquidation, broader
+partial and async behavior, FX, hedge and outcome/restore remain OPEN.

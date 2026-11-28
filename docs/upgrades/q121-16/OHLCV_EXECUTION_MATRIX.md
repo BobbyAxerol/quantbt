@@ -1,5 +1,12 @@
 # Current OHLCV execution and reporting matrix
 
+**Native linear close-order reservation /38.**
+[Report](NATIVE_CLOSE_RESERVE_REPORT.md), [result](native_close_reserve_result.json).
+
+| Surface | Authority | Qualified result |
+|---|---|---|
+| Native modeled event-driven orders, isolated and pooled gross risk | Effective limit/price band reserves the owned linear sell's potential settlement loss. Role-specific fees retain the independent upper bound. | Actual 60 fills and fees, two sequential partials, a rejected competing transfer, no eligible liquidity, and GTD expiry with reserve release. |
+
 **Cross gross margin with separate native inventories /37, 28 November 2026 UTC.**
 [Report](POOLED_CROSS_HEDGE_REPORT.md), [result](pooled_cross_hedge_result.json)
 and [admission](POOLED_CROSS_HEDGE_ADMISSION.md). The opt-in pooled policy uses

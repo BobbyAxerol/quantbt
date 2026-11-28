@@ -27,6 +27,39 @@ pub(in crate::account::carry::orders) fn risk_price_rejection(error: &FinancialE
 }
 
 impl CarrySessionV1 {
+    /// Lowest eligible sell price on the currently effective execution grid.
+    pub(in crate::account::carry::orders) fn lowest_sell_ticks(
+        &self,
+        order: &NativeOrderV1,
+        binding: &OrderInstrumentBindingV1,
+    ) -> FinancialResult<i64> {
+        let lower = match order.place.style {
+            OrderStyleV1::Limit { price_ticks } => binding
+                .lower_price_ticks
+                .map_or(price_ticks, |v| v.max(price_ticks)),
+            OrderStyleV1::Market => binding
+                .lower_price_ticks
+                .ok_or(FinancialErrorV1::InvalidInput("UNBOUNDED_SELL_RISK_PRICE"))?,
+        };
+        let multiple = *self
+            .order_execution
+            .as_ref()
+            .and_then(|state| state.price_tick_multiples.get(&binding.symbol))
+            .ok_or(FinancialErrorV1::InvalidInput("missing order risk price grid"))?;
+        if lower <= 0 || multiple <= 0 {
+            return invalid("invalid order risk price grid");
+        }
+        let ticks = lower
+            .checked_add((multiple - lower % multiple) % multiple)
+            .ok_or(FinancialErrorV1::Overflow)?;
+        if ticks > order.reserve_price_ticks
+            || binding.upper_price_ticks.is_some_and(|upper| ticks > upper)
+        {
+            return invalid("empty order risk execution price domain");
+        }
+        Ok(ticks)
+    }
+
     pub(in crate::account::carry::orders) fn order_risk_completion_witness(
         &self,
         order: &NativeOrderV1,
@@ -39,34 +72,13 @@ impl CarrySessionV1 {
         if order.place.side == 1 {
             return Ok(OrderRiskCompletionWitness::exact(order.reserve_price_ticks));
         }
-        let lower = match order.place.style {
-            OrderStyleV1::Limit { price_ticks } => binding
-                .lower_price_ticks
-                .map_or(price_ticks, |v| v.max(price_ticks)),
-            OrderStyleV1::Market => binding
-                .lower_price_ticks
-                .ok_or(FinancialErrorV1::InvalidInput("UNBOUNDED_SELL_RISK_PRICE"))?,
-        };
+        let ticks = self.lowest_sell_ticks(order, binding)?;
         let state = self
             .order_execution
             .as_ref()
             .ok_or(FinancialErrorV1::InvalidInput(
                 "order risk requires configured orders",
             ))?;
-        let multiple = *state.price_tick_multiples.get(&binding.symbol).ok_or(
-            FinancialErrorV1::InvalidInput("missing order risk price grid"),
-        )?;
-        if lower <= 0 || multiple <= 0 {
-            return invalid("invalid order risk price grid");
-        }
-        let ticks = lower
-            .checked_add((multiple - lower % multiple) % multiple)
-            .ok_or(FinancialErrorV1::Overflow)?;
-        if ticks > order.reserve_price_ticks
-            || binding.upper_price_ticks.is_some_and(|upper| ticks > upper)
-        {
-            return invalid("empty order risk execution price domain");
-        }
         if ticks == order.reserve_price_ticks {
             return Ok(OrderRiskCompletionWitness::exact(ticks));
         }
@@ -81,7 +93,7 @@ impl CarrySessionV1 {
             return invalid("SELL risk repricing with dynamic fee tiers unsupported");
         }
         let math = fill_math(binding, role, order.place.side, &self.account.plan)?;
-        let step_price = binding.price_quantum.amount(multiple)?;
+        let step_price = binding.price_quantum.amount(state.price_tick_multiples[&binding.symbol])?;
         if lots <= 0 || lots % math.exact_lot_multiple(step_price)? != 0 {
             return invalid("SELL risk repricing requires a price-invariant lot lattice");
         }

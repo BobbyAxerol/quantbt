@@ -173,6 +173,78 @@ fn reserve_covers_split_fee_rounding_when_one_lot_fee_rounds_to_zero() {
 }
 
 #[test]
+fn linear_sell_reserves_adverse_realized_loss_and_upper_price_fees() {
+    use crate::orders::budget_v1::{OrderFeeBasisV1, OrderFeeRuleV1};
+
+    let (mut session, _) = fixture(225, 4);
+    let binding = session.order_execution.as_mut().unwrap().bindings.get_mut(&0).unwrap();
+    binding.upper_price_ticks = Some(1000);
+    binding.maker_fees = vec![OrderFeeRuleV1 {
+        currency: 0,
+        basis: OrderFeeBasisV1::QuoteNotional,
+        rate: "0.01".parse().unwrap(),
+        minimum_count: 1,
+    }];
+    binding.taker_fees = vec![
+        OrderFeeRuleV1 {
+            currency: 0,
+            basis: OrderFeeBasisV1::NativePerLot,
+            rate: "1".parse().unwrap(),
+            minimum_count: 0,
+        },
+        OrderFeeRuleV1 {
+            currency: 1,
+            basis: OrderFeeBasisV1::NativePerLot,
+            rate: "3".parse().unwrap(),
+            minimum_count: 0,
+        },
+    ];
+    let mut order = working_order(777, -1, 1);
+    order.place.style = OrderStyleV1::Limit { price_ticks: 60 };
+    order.place.reduce_only = true;
+    order.reserve_price_ticks = 1000;
+    let resources = session.order_required_resources(&order, &reserve_event()).unwrap();
+    assert_eq!(resources, vec![
+        ResourceAmountV1 { currency: USD, count: 50 },
+        ResourceAmountV1 { currency: ALT, count: 3 },
+    ]);
+    assert_eq!(session.account.operation_count(), 0);
+}
+
+#[test]
+fn reduce_only_reserves_only_the_position_left_after_a_partial_fill() {
+    let (session, _) = fixture(225, 3);
+    let mut order = working_order(777, -1, 5);
+    order.place.style = OrderStyleV1::Limit { price_ticks: 60 };
+    order.place.reduce_only = true;
+    let binding = session.order_binding(&order).unwrap();
+    let prefix = [fill_operation(
+        binding, OrderLiquidityRoleV1::Taker, &session.account.plan,
+        A, -2, 60, 779, 100,
+    ).unwrap()];
+    let reserve = session.order_required_resources_after(&order, &reserve_event(), &prefix).unwrap();
+    assert_eq!(reserve, vec![ResourceAmountV1 { currency: USD, count: 40 }]);
+    assert_eq!(session.account.state().positions[&(A, InstrumentId(0))].lots, 3);
+    assert_eq!(session.account.operation_count(), 0);
+}
+
+fn reserve_event() -> crate::account::carry::CarryEventV1 {
+    crate::account::carry::CarryEventV1 {
+        event_id: 77,
+        source_id: 1,
+        source_sequence: 0,
+        economic_at: 100,
+        available_at: 100,
+        received_at: 100,
+        microstep: 0,
+        revision: 0,
+        causes: vec![],
+        fees: vec![],
+        action: crate::account::carry::CarryActionV1::Order(OrderActionV1::Decision { decision_id: 77 }),
+    }
+}
+
+#[test]
 fn close_under_initial_deficit_uses_risk_numeraire_and_does_not_mutate() {
     let (session, candidate) = fixture(70, 10);
     let operation = proposed(&session, &candidate, 100);

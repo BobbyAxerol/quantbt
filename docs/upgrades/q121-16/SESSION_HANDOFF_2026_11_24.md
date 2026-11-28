@@ -1,5 +1,14 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Native linear close-order reservation /38, 28 November 2026 UTC.**
+[Report](NATIVE_CLOSE_RESERVE_REPORT.md), [result](native_close_reserve_result.json)
+and [admission](NATIVE_CLOSE_RESERVE_ADMISSION.md). The existing Rust orders
+route reserves 41 against a limit close with potential realized loss 40 and
+fee 1. The competing transfer is refused and the later eligible match
+records the actual price, loss and fee. Isolated and pooled cross partials,
+absence of liquidity and limit/expiry use the exact paired artifact. See the
+report for the terminal cleanup status and remaining general requirements.
+
 **Cross gross margin with separate native inventories /37, 28 November 2026 UTC.**
 [Report](POOLED_CROSS_HEDGE_REPORT.md), [result](pooled_cross_hedge_result.json)
 and [admission](POOLED_CROSS_HEDGE_ADMISSION.md). The opt-in pooled policy uses

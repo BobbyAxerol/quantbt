@@ -34,6 +34,43 @@ impl CarrySessionV1 {
                 FinancialFaultV1::None,
             )?
             .effects(&self.account)?;
+        let projected_position = match binding.kind {
+            OrderInstrumentKindV1::Position { instrument } => {
+                let key = (order.place.account, instrument);
+                let position = before
+                    .positions
+                    .iter()
+                    .find(|row| row.key == key)
+                    .map(|row| row.after)
+                    .or_else(|| self.account.state().positions.get(&key).copied())
+                    .unwrap_or_default();
+                Some((instrument, position))
+            }
+            OrderInstrumentKindV1::Spot { .. } => None,
+        };
+        let cash_price = match projected_position {
+            Some((instrument, position))
+                if self.mode == FinancialAdmissionV1::ModelProposal
+                    && order.place.side == -1
+                    && position.lots > 0
+                    && self.account.plan.instruments[instrument.0 as usize].product
+                        == FinancialProductV1::Linear =>
+            {
+                Some(binding.price_quantum.amount(self.lowest_sell_ticks(order, &binding)?)?)
+            }
+            _ => None,
+        };
+        let cap = if order.place.reduce_only {
+            match projected_position {
+                Some((_, position)) if position.lots.signum() == -i64::from(order.place.side) => {
+                    position.lots.checked_abs().ok_or(FinancialErrorV1::Overflow)?
+                }
+                Some(_) => 0,
+                None => self.reducible_order_lots(order)?,
+            }
+        } else {
+            binding.maximum_lots
+        };
         for role in [OrderLiquidityRoleV1::Maker, OrderLiquidityRoleV1::Taker] {
             let math = crate::orders::execution_v1::financial::fill_math(
                 &binding,
@@ -42,11 +79,6 @@ impl CarrySessionV1 {
                 &self.account.plan,
             )?;
             let price = binding.price_quantum.amount(ticks)?;
-            let cap = if order.place.reduce_only {
-                self.reducible_order_lots(order)?
-            } else {
-                binding.maximum_lots
-            };
             let lots = self.demand_lots(order, ticks, role, cap)?;
             if lots == 0 {
                 continue;
@@ -68,6 +100,14 @@ impl CarrySessionV1 {
                 event.economic_at,
             )?;
             op.available_at = event.available_at;
+            // A linear sell can realize its largest loss at its lowest fill
+            // price. Fees still use the independent upper price and split
+            // bound. This mixed preview is never installed as a fill.
+            if let (Some(cash_price), FinancialOperationKindV1::PositionFill { price, .. }) =
+                (cash_price, &mut op.kind)
+            {
+                *price = cash_price;
+            }
             for (fee, (_, bound)) in op.fees.iter_mut().zip(fee_bounds) {
                 fee.count = fee.count.max(0).max(bound);
             }

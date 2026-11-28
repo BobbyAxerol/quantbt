@@ -57354,6 +57354,18 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native linear close-order reservation /2026-11-28UTC.**
+[Admission](../docs/upgrades/q121-16/NATIVE_CLOSE_RESERVE_ADMISSION.md),
+[report](../docs/upgrades/q121-16/NATIVE_CLOSE_RESERVE_REPORT.md) and
+[result](../docs/upgrades/q121-16/native_close_reserve_result.json).
+The native orders route now reserves modeled settlement cash at the adverse
+eligible sell price while retaining the separate fee bound. The competing
+transfer control restores the actual fill at 60, with loss 40 and fee 1.
+Isolated and cross gross partials, liquidity absence and expiry are tested
+on source and the two installed consumers. Six fresh-process restores retain
+the exact caller and the pending reserve. This advances R2, R4, R5, R8 and R10.
+General liquidation, outcomes, restore, partial/async, FX and hedge remain OPEN.
+
 **Native cross gross margin with separate inventories /2026-11-28UTC.**
 [Admission](../docs/upgrades/q121-16/POOLED_CROSS_HEDGE_ADMISSION.md),
 [report](../docs/upgrades/q121-16/POOLED_CROSS_HEDGE_REPORT.md) and

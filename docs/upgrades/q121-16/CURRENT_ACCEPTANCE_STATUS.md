@@ -1,5 +1,14 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**Native linear close-order reservation /38, 28 November 2026 UTC.**
+[Report](NATIVE_CLOSE_RESERVE_REPORT.md), [result](native_close_reserve_result.json)
+and [admission](NATIVE_CLOSE_RESERVE_ADMISSION.md). The event-driven Rust
+candidate uses the adverse eligible sell price to reserve settlement cash for
+an owned linear long, while fees retain their independent upper bound.
+Isolated and pooled cross accounts pass same-artifact partial fill controls.
+Six fresh-process restores preserve each outstanding reserve and exact caller
+payload. The general acceptance rows remain OPEN.
+
 **Cross gross margin with separate native inventories /37, 28 November 2026 UTC.**
 [Report](POOLED_CROSS_HEDGE_REPORT.md), [result](pooled_cross_hedge_result.json)
 and [admission](POOLED_CROSS_HEDGE_ADMISSION.md). The opt-in pooled policy uses

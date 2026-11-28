@@ -10806,6 +10806,15 @@
     "unchanged_rust_inputs": 510,
     "whole_requested_program_complete": false
   },
+  "native_close_reserve": {
+    "full_inherited_custody_passed": false,
+    "report": "docs/upgrades/q121-16/NATIVE_CLOSE_RESERVE_REPORT.md",
+    "result": "docs/upgrades/q121-16/native_close_reserve_result.json",
+    "result_sha256": "b2680df28ad9324c281bea5fc7be9443f73c9cce166dae2c0d6f96dcbdd600e5",
+    "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "native_committed_history_restore": {
     "actual_new_fills": 29,
     "artifacts": {

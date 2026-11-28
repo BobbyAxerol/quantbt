@@ -1,5 +1,13 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**Native linear close-order reservation /38.**
+Use the exact local native artifact in the [scope report](NATIVE_CLOSE_RESERVE_REPORT.md)
+with the existing event-driven orders request. A modeled resting sell that
+closes a linear long can hold more settlement currency until it fills,
+cancels or expires. Pending native funds can affect transfer admission and
+subsequent cash availability. Keep the original native artifact and checkpoint
+chain when reproducing earlier results.
+
 **Opt-in native cross gross margin /37.**
 [Report](POOLED_CROSS_HEDGE_REPORT.md) and [result](pooled_cross_hedge_result.json).
 Import `CrossMarginRiskProfileV1` from `quantbt.core.risk`. Assign the same
