@@ -1,5 +1,18 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Independent native margin risk scope /36, 28 November 2026 UTC.**
+[Report](NATIVE_MARGIN_RISK_SCOPE_REPORT.md), [machine result](native_margin_risk_scope_result.json)
+and [admission](NATIVE_MARGIN_RISK_SCOPE_ADMISSION.md). The live native gross
+V2 candidate isolates the order commitment budget and risk transition for
+each physical account. Eight orders of account A no longer block a funded
+fill of account B. A's own limit and stale FX still reject. Source and both
+installed core targets share one exact native artifact. Eight retained books,
+six actual fills and 92 Rust risk tests qualify this scope. Local scratch cleanup is complete. See the report for inherited custody status. The wider requirements, including independent hedge
+inventory with pooled collateral, stay OPEN.
+The private `native-margin-pool-36/exit-custody.json` joins terminal evidence.
+General outcome/restore and native margin/partial/async/FX/hedge remain
+OPEN. No CI, release, push, default promotion or main arbitrage/orderbook/FFI.
+
 **Financial stream action ownership /35, 28 November 2026 UTC.**
 [Report](STREAM_ACTION_OWNERSHIP_REPORT.md), [result](stream_action_ownership_result.json) and [admission](STREAM_ACTION_OWNERSHIP_ADMISSION.md).
 The existing native stream binds its action plan at the original admission.

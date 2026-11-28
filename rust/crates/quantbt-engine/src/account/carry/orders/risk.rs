@@ -131,6 +131,11 @@ impl CarrySessionV1 {
         };
 
         let mut request = self.current_order_risk_request(template, at)?;
+        // Live V2 declares independent gross policies per physical account.
+        // Other accounts' working orders cannot use this account's balances
+        // or positions and therefore do not enter its completion paths.
+        let account_scope = self.live_order_risk_v2().then_some(physical);
+        let in_scope = |account| account_scope.is_none_or(|selected| selected == account);
         let mut used_ids = BTreeSet::new();
         for operation in &operations {
             used_ids.insert(operation.operation_id);
@@ -149,6 +154,7 @@ impl CarrySessionV1 {
             if Some(pending.place.order_id) == excluded_order_id
                 || !pending.lifecycle.lifecycle().is_working()
                 || pending.lifecycle.quantities().working == 0
+                || !in_scope(pending.place.account)
             {
                 continue;
             }
@@ -276,9 +282,10 @@ impl CarrySessionV1 {
             let after = completion(&report, mask | candidate_bit)?;
             if repriced_pending
                 && before.units.iter().any(|unit| {
-                    unit.initial_shortfall != Some(0.0)
-                        || unit.maintenance_shortfall != Some(0.0)
-                        || unit.liquidity.iter().any(|row| row.shortfall_count != 0)
+                    in_scope(unit.account)
+                        && (unit.initial_shortfall != Some(0.0)
+                            || unit.maintenance_shortfall != Some(0.0)
+                            || unit.liquidity.iter().any(|row| row.shortfall_count != 0))
                 })
             {
                 // A better pending price can remove a pre-existing deficit,
@@ -286,7 +293,7 @@ impl CarrySessionV1 {
                 // a candidate. Cash dominance alone cannot certify that case.
                 return invalid("pending SELL risk repricing requires deficit-free baselines");
             }
-            check_transition(before, after)?;
+            check_transition(before, after, account_scope)?;
         }
         Ok(())
     }

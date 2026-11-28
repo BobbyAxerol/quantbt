@@ -10688,7 +10688,7 @@
   },
   "general_completion_requirement_register": {
     "path": "docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md",
-    "sha256": "1994653eab9bec68a3f60d4e703be82045ff120c3872fdfa01c5789cd5979498"
+    "sha256": "fd5e298ed8929a3f4ace154ce7eabde2c33df9eacc668ad1b9d7420942a02751"
   },
   "general_installed_qualification": {
     "ci_release": false,
@@ -11590,6 +11590,15 @@
     "unchanged_source_member_hashes": 703,
     "whole_requested_program_complete": false,
     "win_rate": 0.5
+  },
+  "native_margin_risk_scope": {
+    "full_inherited_custody_passed": false,
+    "report": "docs/upgrades/q121-16/NATIVE_MARGIN_RISK_SCOPE_REPORT.md",
+    "result": "docs/upgrades/q121-16/native_margin_risk_scope_result.json",
+    "result_sha256": "760ee1684fcdc4597c5ac6c4940d529e59fe07faf0942e6648a7cdb9a6aec477",
+    "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
   },
   "native_modeled_settlement_reprice": {
     "actual_cash_at_cut": 1043,

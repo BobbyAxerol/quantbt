@@ -1,5 +1,13 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**Independent gross risk admission /36.**
+Use the exact local native artifact in the [scope report](NATIVE_MARGIN_RISK_SCOPE_REPORT.md)
+for the corrected working-order and stale FX checks. The existing opt-in
+committed-price V2 request shape is unchanged. For exact reproduction of the
+earlier orders and books, choose the earlier tested native artifact. A package
+with independent accounts and one cross-margin owner still requires a separate
+declared collateral and settlement contract.
+
 **Financial stream action ownership /35, 28 November 2026 UTC.**
 [Report](STREAM_ACTION_OWNERSHIP_REPORT.md), [result](stream_action_ownership_result.json) and [admission](STREAM_ACTION_OWNERSHIP_ADMISSION.md).
 Opt in by passing the existing `outcome_plan` to

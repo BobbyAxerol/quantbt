@@ -57354,6 +57354,19 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Independent native margin risk scope /2026-11-28UTC.**
+[Admission](../docs/upgrades/q121-16/NATIVE_MARGIN_RISK_SCOPE_ADMISSION.md),
+[report](../docs/upgrades/q121-16/NATIVE_MARGIN_RISK_SCOPE_REPORT.md) and
+[result](../docs/upgrades/q121-16/native_margin_risk_scope_result.json).
+The live committed-price V2 gross order admission binds commitments, risk
+availability and transitions to the actual physical owner. The independent
+funded order of B executes at 100 despite A's eight working limits or stale
+FX. The same-owner commitment and stale collateral guards still apply.
+Eight original books, six fills and 92 Rust risk tests support this scope.
+Local scratch cleanup is complete. See the report for inherited custody status. Pooled collateral with independent
+hedge inventory, general native liquidation and the whole program remain OPEN.
+No CI, release, push or default promotion.
+
 **Financial stream action ownership /2026-11-28UTC.**
 [Admission](../docs/upgrades/q121-16/STREAM_ACTION_OWNERSHIP_ADMISSION.md),
 [report](../docs/upgrades/q121-16/STREAM_ACTION_OWNERSHIP_REPORT.md) and

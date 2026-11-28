@@ -1,20 +1,27 @@
 use super::invalid;
 use crate::account::{native_currency::*, risk::*};
+use quantbt_domain::ids::AccountId;
 use std::collections::BTreeSet;
 
 pub(super) fn check_transition(
     before: &RiskSnapshotV1,
     after: &RiskSnapshotV1,
+    account_scope: Option<AccountId>,
 ) -> FinancialResult<()> {
-    if before.flags.unavailable
-        || after.flags.unavailable
-        || before.units.len() != after.units.len()
+    if before.units.len() != after.units.len()
+        || (account_scope.is_none() && (before.flags.unavailable || after.flags.unavailable))
     {
         return invalid("order risk valuation/profile unavailable");
     }
     for (before, after) in before.units.iter().zip(&after.units) {
         if before.account != after.account {
             return invalid("order risk unit identity mismatch");
+        }
+        if account_scope.is_some_and(|selected| selected != before.account) {
+            continue;
+        }
+        if before.flags.unavailable || after.flags.unavailable {
+            return invalid("order risk valuation/profile unavailable");
         }
         let (
             Some(before_mm),

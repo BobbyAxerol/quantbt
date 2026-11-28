@@ -59,3 +59,13 @@ book. Current source, wheel and sdist software evidence is complete. Terminal
 custody remains separate. Shared physical-owner strategy/package membership,
 independent hedge/cross margin, general retention and broader product/FX
 combinations remain OPEN.
+
+
+## Independent native gross risk scope /36
+
+[Report](NATIVE_MARGIN_RISK_SCOPE_REPORT.md) and [machine result](native_margin_risk_scope_result.json).
+R4/R5/R6/R7/R8/R10 advance by assigning gross admission and pending commitment
+checks to their physical owners. This avoids two false native order rejections
+and retains actual same-owner guards. Independent position inventories
+under pooled collateral, native liquidation and broader async/FX/hedge
+compositions remain OPEN. Scope and default promotion are separate.
