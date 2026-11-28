@@ -131,6 +131,41 @@ mechanism blockers remain independent of PnL, returns and episode coverage.
 An out-of-scope account retains its account blocker and an empty inventory.
 [RI-05 plan](../../upgrade/implement.md#ri-05)
 
+### Registered opportunity lifecycle
+
+Use the existing mechanism reader for a catalog-bound
+`quantbt.ri.opportunity_lifecycle.v1` source with a current diagnostic grant.
+The producer registers the account, profile, price basis, per-leg units,
+reference and common horizon. It assigns immutable source event IDs and a
+sequence to lifecycle facts, and declares environment and policy eligibility
+independently.
+
+```python
+result = diagnostics.analyze_regime_mechanism(
+    access=access,
+    context=None,
+    catalog=catalog,
+    evidence_ref=catalog.ref("opportunities"),
+    opportunity_as_known_ns=decision_cutoff_ns,
+)
+```
+
+The report includes an event-availability view at the requested cutoff and
+a matured view at the current grant's cutoff. It counts registered roots
+once and preserves revisions, cancellations, replacement orders, fills and
+unwinds. Each leg retains its own unit. A fresh root can reopen a registered
+predecessor after expiry. Opportunity maturity and remaining financial
+obligations occupy separate fields. Missing or censored outcomes stay in
+the roster, with an explicit scored completion denominator.
+
+The producer supplies signed fee and carry amounts, authoritative net and
+cash settlements at the common horizon. The reader checks the economic
+residual and publishes a full-cohort net only when every origin reconciles.
+Arrival and decision estimates remain visible, with a decomposition blocker
+for the quote-to-cash difference. The registered comparison uses one
+declared currency, profile and horizon. The current development qualification
+and native source gaps are recorded in the [phase report](../upgrades/ri/ri-next-local-p03-opportunity-lineage.md).
+
 ### Completed native close-ingress accounts
 
 For one completed, no-flow, single-symbol linear account on the modeled

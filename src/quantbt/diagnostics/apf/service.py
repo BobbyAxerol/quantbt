@@ -145,8 +145,16 @@ class QuantBTDiagnostics:
 
     def analyze_regime_mechanism(self, *, access, context, run=None, plan=None, source_dependencies=(), path_kind=None,
                                  catalog=None, evidence_ref=None, transition_plan_ref=None, native_lifecycle_ref=None,
-                                 exposure_plan=None):
-        """Read opted-in retained mechanism evidence on a qualified completed account."""
+                                 exposure_plan=None, opportunity_as_known_ns=None):
+        """Read retained mechanism evidence under the selected profile and current grant."""
+        if opportunity_as_known_ns is not None:
+            if (any(value is not None for value in (context, run, plan, path_kind, transition_plan_ref,
+                                                    native_lifecycle_ref, exposure_plan)) or source_dependencies):
+                raise TypeError("opportunity evidence owns its registered account, horizon and basis")
+            from ..regime_opportunity import read_opportunity_lifecycle
+
+            return read_opportunity_lifecycle(catalog=catalog, evidence_ref=evidence_ref, access=access,
+                                              as_known_ns=opportunity_as_known_ns, budget=self.budget)
         if exposure_plan is not None:
             if transition_plan_ref is not None or native_lifecycle_ref is not None:
                 raise TypeError("exposure reference and lifecycle requests have distinct evidence scopes")

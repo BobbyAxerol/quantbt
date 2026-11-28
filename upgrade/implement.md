@@ -63447,6 +63447,42 @@ requires no further approval. Phase 3 has advance approval.
 [Guide §5.4.2–5.4.4](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05) ·
 V11-14/15, V12-33–38/40/41.
 
+**Admission.** Steps 11–15 have package approval. RI owns the opt-in readback of
+one registered lifecycle evidence profile and its development control. Original
+native opportunities, fills and funded outcomes remain under their respective
+producers. Use the existing diagnostics catalog and grant, retain the two
+eligibility cohorts separately, and report economic coverage at the registered
+horizon. Test duplicate cadence, child and replacement lineage, cutoff, maturity,
+unit checks, matched all-origin arithmetic and bridge residuals. Re-read existing
+original tapes within their own account, clock and profile contracts. An original
+joint funded origin roster and the allocation of accounts to several origins are
+separate evidence requirements. No replay is admitted.
+
+Q121 `/59` (`7303f3e`) was reviewed on entry. Its successor `/60` (`1450217`)
+reached terminal before execution and is the admitted baseline. Its
+`financial_action_plan.py` and `financial_action_receipts.py` changes share the
+physical action and economic recognition contracts. Q121 owns the producer and
+RI owns the reader. Stage terminal `/60` first, then verify the RI readback on
+the synchronized candidate. The branch plan sections are disjoint. One worker,
+176 MiB peak forecast and 5 GiB reserve. Only this phase's
+reviewed, inactive scratch may be cleaned. Retain original inputs, source,
+artifacts, command logs, outputs, the primary environment and offline dependencies.
+
+**Local exit recorded 2026-11-28.** Steps 11–15 are `SCOPED_COMPLETE`. The
+registered lifecycle control keeps 20 revisions and three child orders on one
+root. At maturity the synthetic environment cohort reconciles to −10 USD with
+the completed-only cohort at +10 USD. Original native archives verify the
+separate no-order, rejected, filled, canceled, partial and paid-funding cases.
+Source, wheel and sdist-rebuilt wheel pass 29 tests each and produce identical
+cold readbacks on terminal Q121 `/60`. Cleanup verified 84 protected paths
+and left zero scratch. The guide register has 182 scoped rows and 34 rows
+without established coverage. Q121 and the strategy producer own the open
+joint funded opportunity gate. Richer campaign attribution and a registered
+quote-to-cash decomposition remain RI-05/10 technical debt. The local exit
+requires no additional approval. Phase 4 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-next-local-p03-opportunity-lineage.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-next-local-p03-opportunity-lineage.json)
+
 <a id="ri-next-local-p04-first-divergence"></a>
 #### Phase 4 — RI-09/10/11 research–execution divergence
 

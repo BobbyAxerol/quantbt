@@ -1680,6 +1680,40 @@
         "coverage.3.status": "SCOPED_PASS"
       },
       "level": "SCOPED"
+    },
+    "next-local-opportunity-lineage": {
+      "receipt": "docs/upgrades/ri/ri-next-local-p03-opportunity-lineage.json",
+      "receipt_sha256": "1c872fdd3addbb0f4689ed19e549c8136d16ed5166868f268cdc2f24b7b4d3e9",
+      "source_artifact_pins": {
+        "baseline": {
+          "ri": "0e51c93a558f5449dc38539007e0fe4638ec44af",
+          "q121": "14502179d87713a8401256e911f0ae737d1ac58c",
+          "candidate_commit": "7b3eb213bcf43a8e80a480d0c8e04519b63c4672",
+          "candidate_tree": "ff4d457d34a5c3498a5f22ce87a7bfa1e8ae88d5",
+          "source_pack": {
+            "sha256": "dd76c00b12030508c2705caf77ba9709ee7433458f9006cf8a1d99e05c10da61",
+            "bytes": 1419191,
+            "candidate_commit": "7b3eb213bcf43a8e80a480d0c8e04519b63c4672",
+            "candidate_tree": "ff4d457d34a5c3498a5f22ce87a7bfa1e8ae88d5",
+            "exact_parents": [
+              "14502179d87713a8401256e911f0ae737d1ac58c",
+              "0e51c93a558f5449dc38539007e0fe4638ec44af"
+            ]
+          }
+        },
+        "original_registration": "66b566fb4b705aab2ea173e8c75835459e69c3f8ce44db2b16112093032f12cd",
+        "synthetic_registration": "a34edf73b1c74afb8828485affc2c06d29b4ab6fa4749b93d7f4fec80f3c825f"
+      },
+      "path": "QuantBTDiagnostics.analyze_regime_mechanism plus original native archived controls",
+      "contract_profile": "One registered lifecycle and common-horizon reference with independent original readbacks",
+      "data_role": "synthetic development and retained original modeled native controls",
+      "oracle": "20 unique observations with three orders/two fills, complete +10 versus all-origin −10, original three roots",
+      "observed": "29 regressions per format and byte-identical cold output; zero finance replay",
+      "exact_receipt_pointers": {
+        "steps.0.status": "SCOPED_PASS",
+        "steps.4.status": "SCOPED_PASS"
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -5062,10 +5096,12 @@
         "RI-10"
       ],
       "expected": "Multiple child orders per opportunity, unique funnel counts, separate quantity fulfillment; expired/unfilled retained",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "next-local-opportunity-lineage"
+      ],
       "open_items": {
         "owners": [
           "RI-05",
@@ -5076,7 +5112,8 @@
           "RI-10": "Matched slot replay and original resource feedback remain open."
         },
         "prior_open_receipts": []
-      }
+      },
+      "opportunity_lineage_scope": "Registered development graph and separately verified original accounts. Joint funded origins, campaign allocation and quote-to-cash benchmarks remain open."
     },
     {
       "id": "V11-15",
@@ -5086,10 +5123,12 @@
         "RI-05"
       ],
       "expected": "Missing opportunity tape no inferred opportunities from fills, typed remediation",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "next-local-opportunity-lineage"
+      ],
       "open_items": {
         "owners": [
           "RI-05"
@@ -5098,7 +5137,8 @@
           "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
         },
         "prior_open_receipts": []
-      }
+      },
+      "opportunity_lineage_scope": "Registered development graph and separately verified original accounts. Joint funded origins, campaign allocation and quote-to-cash benchmarks remain open."
     },
     {
       "id": "V11-16",
@@ -6839,10 +6879,12 @@
         "RI-05"
       ],
       "expected": "P1 | Opportunity lifecycle | Definition version khóa genesis/refresh/expiry/reopen và quantity unit; root/revision/intent/package refs distinct.",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "next-local-opportunity-lineage"
+      ],
       "open_items": {
         "owners": [
           "RI-02",
@@ -6857,7 +6899,8 @@
           "ri-05-evidence-report"
         ]
       },
-      "guide_gate": "P1"
+      "guide_gate": "P1",
+      "opportunity_lineage_scope": "Registered development graph and separately verified original accounts. Joint funded origins, campaign allocation and quote-to-cash benchmarks remain open."
     },
     {
       "id": "V12-34",
@@ -6871,7 +6914,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "native-capture"
+        "native-capture",
+        "next-local-opportunity-lineage"
       ],
       "open_items": {
         "owners": [
@@ -6884,7 +6928,8 @@
           "ri-05-evidence-report"
         ]
       },
-      "guide_gate": "P1"
+      "guide_gate": "P1",
+      "opportunity_lineage_scope": "Registered development graph and separately verified original accounts. Joint funded origins, campaign allocation and quote-to-cash benchmarks remain open."
     },
     {
       "id": "V12-35",
@@ -6899,7 +6944,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "native-capture"
+        "native-capture",
+        "next-local-opportunity-lineage"
       ],
       "open_items": {
         "owners": [
@@ -6914,7 +6960,8 @@
           "ri-05-evidence-report"
         ]
       },
-      "guide_gate": "P1"
+      "guide_gate": "P1",
+      "opportunity_lineage_scope": "Registered development graph and separately verified original accounts. Joint funded origins, campaign allocation and quote-to-cash benchmarks remain open."
     },
     {
       "id": "V12-36",
@@ -6929,7 +6976,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "native-capture"
+        "native-capture",
+        "next-local-opportunity-lineage"
       ],
       "open_items": {
         "owners": [
@@ -6944,7 +6992,8 @@
           "ri-05-evidence-report"
         ]
       },
-      "guide_gate": "P1"
+      "guide_gate": "P1",
+      "opportunity_lineage_scope": "Registered development graph and separately verified original accounts. Joint funded origins, campaign allocation and quote-to-cash benchmarks remain open."
     },
     {
       "id": "V12-37",
@@ -6961,7 +7010,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "native-capture",
-        "native-package-owned-lifecycle"
+        "native-package-owned-lifecycle",
+        "next-local-opportunity-lineage"
       ],
       "open_items": {
         "owners": [
@@ -6979,7 +7029,8 @@
           "ri-05-evidence-report"
         ]
       },
-      "guide_gate": "P1"
+      "guide_gate": "P1",
+      "opportunity_lineage_scope": "Registered development graph and separately verified original accounts. Joint funded origins, campaign allocation and quote-to-cash benchmarks remain open."
     },
     {
       "id": "V12-38",
@@ -6991,10 +7042,12 @@
         "RI-10"
       ],
       "expected": "P1 | Opportunity-to-outcome bridge | Decision/arrival/execution/economics/reference cùng origin/size/horizon, declared price/numeraire/profile basis.",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "next-local-opportunity-lineage"
+      ],
       "open_items": {
         "owners": [
           "RI-04",
@@ -7010,7 +7063,8 @@
           "ri-05-evidence-report"
         ]
       },
-      "guide_gate": "P1"
+      "guide_gate": "P1",
+      "opportunity_lineage_scope": "Registered development graph and separately verified original accounts. Joint funded origins, campaign allocation and quote-to-cash benchmarks remain open."
     },
     {
       "id": "V12-39",
@@ -7063,7 +7117,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "transition"
+        "transition",
+        "next-local-opportunity-lineage"
       ],
       "open_items": {
         "owners": [
@@ -7080,7 +7135,8 @@
           "ri-05-evidence-report"
         ]
       },
-      "guide_gate": "P0"
+      "guide_gate": "P0",
+      "opportunity_lineage_scope": "Registered development graph and separately verified original accounts. Joint funded origins, campaign allocation and quote-to-cash benchmarks remain open."
     },
     {
       "id": "V12-41",
@@ -7099,7 +7155,8 @@
         "research-mechanism",
         "transition",
         "funded-linear-settlement",
-        "next-local-original-economics"
+        "next-local-original-economics",
+        "next-local-opportunity-lineage"
       ],
       "open_items": {
         "owners": [
@@ -7114,7 +7171,8 @@
         "native_lifecycle_scope": "Original scoped controls. Joint funded opportunity and intent roster, corrected payments and broader profiles remain open.",
         "cost_size_scope": "Prepared 500/250 units match initial equity basis; native 500 original qualification is retained."
       },
-      "guide_gate": "P1"
+      "guide_gate": "P1",
+      "opportunity_lineage_scope": "Registered development graph and separately verified original accounts. Joint funded origins, campaign allocation and quote-to-cash benchmarks remain open."
     },
     {
       "id": "V12-42",
