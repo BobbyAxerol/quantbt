@@ -1,5 +1,13 @@
 # Current OHLCV execution and reporting matrix
 
+## Imported native action history and FX /55
+
+[Report](IMPORTED_ACTION_FX_HISTORY_REPORT.md), [result](imported_action_fx_history_result.json) and [admission](IMPORTED_ACTION_FX_HISTORY_ADMISSION.md).
+
+| Endpoint/profile | Backend and authority | Retention and outcome | Availability |
+| --- | --- | --- | --- |
+| Native financial audit, fill-replay prefix and recorded orders suffix | Actual prior entry and imported native owner. Same-instrument working correction, retained funding entitlement, claim payment and FX conversion. | Native original/revised books and actual client acknowledgement. Closed action net +60 at 29. The open control at 28 has undefined win rate. | Explicit action plan, complete original history and observed FX binding for each segment. |
+
 ## Native working linear reduction corrections /54
 
 [Report](WORKING_LINEAR_REDUCTION_CORRECTION_REPORT.md), [result](working_linear_reduction_correction_result.json) and [admission](WORKING_LINEAR_REDUCTION_CORRECTION_ADMISSION.md).

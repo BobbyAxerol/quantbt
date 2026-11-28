@@ -239,3 +239,11 @@ receipt clocks intact. The private `funded-hedge-maintenance-52/funded-hedge-evi
 binds 25 original books and the source, wheel and sdist-derived readers. R4,
 R5, R6 and R7 advance for the named controls. General hedge, margin and
 external execution remain OPEN.
+
+## Imported native action history with actual FX /55
+
+[Report](IMPORTED_ACTION_FX_HISTORY_REPORT.md) and [result](imported_action_fx_history_result.json) advance R2, R2B, R3, R5, R6, R8 and R10. The exact previous
+entry and FX source join the imported current book. Working correction, funding
+revision, expiry payment and original conversion reconcile together. The actual
+cash receipt controls closure after durable restoration. General imported
+liabilities, multiple package ownership and native risk stay OPEN.

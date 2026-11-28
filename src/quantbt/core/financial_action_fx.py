@@ -34,6 +34,18 @@ def action_fx_prefix(previous_results):
         values.append(source)
     return tuple(values) if any(v is not None for v in values) else None
 
+def validate_action_fx_prefix(sources, segments):
+    if sources is None:
+        raise OutcomeUnavailable('complete imported action FX sources are missing; attach each original request before joining')
+    require(type(sources) is tuple and len(sources) == len(segments)
+            and all(source is None or type(source) is FinancialActionFxSourceV1 for source in sources),
+            'exact complete imported FX source sequence required')
+    if any(source is None for source in sources):
+        raise OutcomeUnavailable('complete imported action FX sources are missing; attach each original request before joining')
+    for source, segment in zip(sources, segments, strict=True):
+        source.validate()
+        require(source.segment == segment, 'FX prefix differs from the actual imported native lifetime')
+
 def selected_action_fx_sources(result,history):
     source=result.metadata.get(FX_KEY)
     if source is None:return None
@@ -45,12 +57,5 @@ def selected_action_fx_sources(result,history):
     if history is None:
         require(old is None,'FX prefix without its complete native action history')
         return (source,)
-    if old is None:
-        raise OutcomeUnavailable('complete imported action FX sources are missing; attach each original request before joining')
-    require(type(old) is tuple and len(old)==len(history.segments)
-        and all(v is None or type(v) is FinancialActionFxSourceV1 for v in old),'exact complete imported FX source sequence required')
-    if any(v is None for v in old):
-        raise OutcomeUnavailable('complete imported action FX sources are missing; attach each original request before joining')
-    for fx,segment in zip(old,history.segments,strict=True):
-        fx.validate();require(fx.segment==segment,'FX prefix differs from the actual imported native lifetime')
+    validate_action_fx_prefix(old, history.segments)
     return (*old,source)

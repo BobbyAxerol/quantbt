@@ -1,5 +1,13 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**Imported native action history with actual FX /55, 28 November 2026 UTC.**
+[Report](IMPORTED_ACTION_FX_HISTORY_REPORT.md), [result](imported_action_fx_history_result.json) and [admission](IMPORTED_ACTION_FX_HISTORY_ADMISSION.md).
+Attach the exact original FX source to each prior result with
+`with_action_fx_basis`. Pass those results in order to
+`current.with_action_history(...)`. Attach the current original typed request
+or its exact finalized stream request chain using `with_action_fx_basis`.
+Keep exposed cash and pending receipt clocks separate from completed outcomes.
+
 **Native working linear reduction corrections /54, 28 November 2026 UTC.**
 [Report](WORKING_LINEAR_REDUCTION_CORRECTION_REPORT.md), [result](working_linear_reduction_correction_result.json) and [admission](WORKING_LINEAR_REDUCTION_CORRECTION_ADMISSION.md).
 Require `order_recorded_working_linear_reduction_correction_v1` in the

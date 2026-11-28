@@ -1,5 +1,11 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Imported native action history with actual FX /55, 28 November 2026 UTC.**
+[Report](IMPORTED_ACTION_FX_HISTORY_REPORT.md), [result](imported_action_fx_history_result.json) and [admission](IMPORTED_ACTION_FX_HISTORY_ADMISSION.md).
+Keep the before-bound prior entry, final recorded financial rooting and
+observed FX sources. The native conversion occurs at 23 and the scope remains
+open at 28. It closes at actual client receipt 29 after fresh restore.
+
 **Native working linear reduction corrections /54, 28 November 2026 UTC.**
 [Report](WORKING_LINEAR_REDUCTION_CORRECTION_REPORT.md), [result](working_linear_reduction_correction_result.json) and [admission](WORKING_LINEAR_REDUCTION_CORRECTION_ADMISSION.md).
 Keep the original and revised fill journals, the exchange/client clocks and

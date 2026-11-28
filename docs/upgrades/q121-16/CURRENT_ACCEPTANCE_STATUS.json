@@ -10753,6 +10753,15 @@
     "status": "SOURCE_CANDIDATE_UNBUILT_BROADER_PROGRAM_OPEN",
     "whole_requested_program_complete": false
   },
+  "imported_action_fx_history": {
+    "general_status": "OPEN",
+    "report": "IMPORTED_ACTION_FX_HISTORY_REPORT.md",
+    "result": "imported_action_fx_history_result.json",
+    "result_sha256": "31ef1fe7a9b1a09acc5ae14c323387a35a5cf7c1f648c1cbd2c2a6c2cb49579e",
+    "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "issue_refs": [
     68,
     69,

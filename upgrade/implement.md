@@ -57354,6 +57354,15 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Imported action history with actual FX /2026-11-28UTC.**
+[Admission](../docs/upgrades/q121-16/IMPORTED_ACTION_FX_HISTORY_ADMISSION.md),
+[report](../docs/upgrades/q121-16/IMPORTED_ACTION_FX_HISTORY_REPORT.md) and
+[result](../docs/upgrades/q121-16/imported_action_fx_history_result.json).
+The current native source/installed books match on correction, retained entitlement,
+funding revision, paid expiry and original conversion. A before-bound FX prefix
+qualifies the history join. The final actual cash report at 29 closes the action.
+General imported ownership and multi-strategy financial execution remain OPEN.
+
 **Working recorded linear reduction correction /2026-11-28UTC.**
 [Admission](../docs/upgrades/q121-16/WORKING_LINEAR_REDUCTION_CORRECTION_ADMISSION.md),
 [report](../docs/upgrades/q121-16/WORKING_LINEAR_REDUCTION_CORRECTION_REPORT.md) and

@@ -183,14 +183,17 @@ def with_financial_action_history(result, previous_results):
             segments.extend(prefix.segments)
         segments.append(capture_action_segment(prior))
     prefix = FinancialActionHistoryV1(segments=tuple(segments))
-    from .financial_action_fx import FX_KEY,FX_PREFIX_KEY,action_fx_prefix
+    from .financial_action_fx import FX_KEY, FX_PREFIX_KEY, action_fx_prefix, validate_action_fx_prefix
     fx_prefix=action_fx_prefix(previous_results)
     metadata={**result.metadata,'financial_action_history_v1':prefix}
     metadata.pop(FX_PREFIX_KEY,None)
     if fx_prefix is not None:metadata[FX_PREFIX_KEY]=fx_prefix
     view=replace(result,metadata=MappingProxyType(metadata))
     if result.metadata.get(FX_KEY) is None:
-        prefix.append(capture_action_segment(result)).reconcile()
+        has_complete_fx_prefix = fx_prefix is not None and all(source is not None for source in fx_prefix)
+        if has_complete_fx_prefix:
+            validate_action_fx_prefix(fx_prefix, prefix.segments)
+        prefix.append(capture_action_segment(result)).reconcile(_allow_foreign_opening=has_complete_fx_prefix)
     else:
         from .financial_action import financial_action_metrics
         financial_action_metrics(view)
