@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Mapping
+from typing import TYPE_CHECKING, Mapping
 
 from .common import MetaRecordError
 from .model import RidgeSettings
 from .numerics import NumericRuntime
+
+if TYPE_CHECKING:
+    from .regime_gate import Mode4EfficiencyGateV1
 
 
 @dataclass(frozen=True, slots=True)
@@ -133,6 +136,7 @@ class MetaHistoryContext:
     research_exposures: tuple[str, ...] = ("research_only",)
     clock: object = field(default=None, repr=False, compare=False)
     native_module: object = field(default=None, repr=False, compare=False)
+    regime_gate: Mode4EfficiencyGateV1 | None = None
 
     def __post_init__(self):
         from .common import token
@@ -142,6 +146,11 @@ class MetaHistoryContext:
             raise MetaRecordError(
                 "META_HISTORY_INCOMPATIBLE: MetaHistory instance required"
             )
+        if self.regime_gate is not None:
+            from .regime_gate import Mode4EfficiencyGateV1
+
+            if type(self.regime_gate) is not Mode4EfficiencyGateV1:
+                raise MetaRecordError("RI_REGIME_POLICY_UNSUPPORTED: typed efficiency gate required")
         for k in ("corpus_id", "instrument_id", "timeframe", "run_id"):
             token(getattr(self, k), k)
         if self.clock is not None and not callable(self.clock):

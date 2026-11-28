@@ -61075,3 +61075,68 @@ RI-aware policy execution and independent confirmation stay open.
 Q121 /37 remains under its owner. Rerun on the accepted base before
 adoption. [Scoped follow-up report](../docs/upgrades/ri/ri-followup-synchronized-checkpoint.md) ·
 [Machine evidence and cleanup](../docs/upgrades/ri/ri-followup-synchronized-checkpoint.json)
+
+<a id="ri-mode4-paired-policy"></a>
+#### RI-07/08 follow-up — Paired Mode 4 policy execution
+
+**Admission.** The owner approves one actual paired software experiment
+and full retention. RI starts from `b13060e`. Primary Q121 is `c489a72`
+(/38) with additional native settlement/reserve work in progress.
+Detached capture is `f2636b3`. Shared contracts include the unified plan,
+IS/observer capture and original financial result identity. Q121 owns
+execution, physical ledger and work capture. RI owns a bounded opt-in
+application gate at the existing QMS fold selection seam. The phase
+uses the current Python `order_commands` execution profile, one
+instrument and carry-position setup. Integrate accepted Q121 first,
+then requalify the RI choice and account checks. [Prior checkpoint](../docs/upgrades/ri/ri-followup-synchronized-checkpoint.md)
+
+Register two calendar-scheduled arms under Mode 4 `per_fold_causal`.
+C0 uses the existing active QMS policy. C1 applies the same proposal
+only when a frozen trend-efficiency state is `EFFICIENT`; it uses the
+fold's native anchor for CHOP_LIKE, MIXED and UNKNOWN. Both arms run the
+same legacy TPE search, objective, eligible bank, ridge fit, ranked
+proposal, and reset-label acquisition. The calibration history is
+common and cloned per arm. QuantBT's existing execution owner runs
+each original continuous carried account. Use the same synthetic daily
+market, 90D rolling train, monthly decisions, eight attempts per fold,
+seed 731, USD 20,000 base, leverage 2, one-way fee 0.0005, 1 bp slippage,
+and the fixture's original funding in both arms. Development scoring
+is the complete common May through September 2022 horizon. The v1
+state uses 20 changes on completed daily closes ending one full bar
+before the fold cutoff. Thresholds are 0.2 and 0.8. The time shift
+accounts for the route's bar timestamp contract. There is no timing
+trigger. Require source identities, identical ordered trial and raw
+observer bank, actual selected params, effective clocks, each
+original fill, both account outcomes, all origins, and a negative or
+missing outcome control. Preserve exact pre-run registration and
+the original sealed decisions and revisions. Verify mutation of future
+closes and fail-closed route/permissions. Independent holdout requires
+its own untouched manifest, grants, cutoff and reviewer.
+
+One worker, 256 MiB peak including 32 MiB retained, 1 GiB command RSS,
+120 seconds per command and 5 GiB free reserve. Only
+`upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/scratch`
+is disposable (reproducible test fixtures and caches). Keep original
+run files, logs, artifacts, exact input identities and research
+registrations. [Forward and policy guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+[RI-07](#ri-07) · [RI-08](#ri-08)
+
+**Recorded recovery.** The initial admitted command completed and sealed
+the common calibration and returned C0. Its report used the scalar
+account-authority marker for a typed execution-window result and stopped
+before saving C0's raw return. The same registration, bank, period and
+costs are retained. Restore the sealed calibration and run one replacement
+C0 execution for the missing record. C1 runs for the first time. Save
+original result bytes before readback checks. Preserve the failed log and
+calibration artifacts. The successor admits no outcome-driven tuning.
+
+**Exit.** Both registered arms returned all five origins on the original
+continuous-account route. The 40 ordered trial rows per arm, 19 observer
+evaluations per arm, 96 original fills per arm and full economic paths
+reconcile. One mixed origin uses the regime fallback and all applied
+parameters match. C1 minus C0 terminal equity is 0 USD. Stable preload
+is checked separately from the 153 scored rows. **153 targeted cases
+passed**, with cold controls for unreturned origins and access. The
+accepted Q121-base rerun, RI native and independent holdout remain
+open. [Phase report](../docs/upgrades/ri/ri-mode4-paired-policy.md) ·
+[Machine evidence](../docs/upgrades/ri/ri-mode4-paired-policy.json)

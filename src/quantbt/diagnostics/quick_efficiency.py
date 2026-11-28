@@ -2,12 +2,12 @@
 
 from collections import deque
 from dataclasses import asdict, dataclass
-from math import fsum
 
 from quantbt.mode5.diagnostics.access import AccessPolicy, AccessWitness
 from quantbt.mode5.diagnostics.identity import digest
 from quantbt.mode5.dossier.records import Record
 
+from ..core.trend_efficiency import classify_efficiency
 from .apf.contracts import EvidenceBudget, integer, number, text
 from .apf.errors import ResourceLimit
 from .quick_context import QuickContextV1, QuickStateV1
@@ -80,23 +80,9 @@ def _classify(window, rule):
     if len(window) < rule.lookback + 1:
         return "UNKNOWN", "WARMUP", None
 
-    values = [float(bar.close) for bar, _ in window]
-    changes = [abs(right - left) for left, right in zip(values, values[1:])]
-    distance = abs(values[-1] - values[0])
-    try:
-        path = fsum(changes)
-    except OverflowError:
-        scale = max(changes)
-        path = fsum(change / scale for change in changes)
-        distance /= scale
-    if path == 0:
-        return "UNKNOWN", "FLAT_UNDEFINED", None
-    score = min(1., distance / path)
-    if score <= rule.chop_at_or_below:
-        return "CHOP_LIKE", "VALID", score
-    if score >= rule.efficient_at_or_above:
-        return "EFFICIENT", "VALID", score
-    return "MIXED_EFFICIENCY", "VALID", score
+    return classify_efficiency([float(bar.close) for bar, _ in window],
+                               chop_at_or_below=rule.chop_at_or_below,
+                               efficient_at_or_above=rule.efficient_at_or_above)
 
 
 def build_quick_efficiency_tape(*, scope_id, bars, rule, rule_access, access, budget=None):
