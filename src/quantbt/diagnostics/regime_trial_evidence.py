@@ -99,15 +99,24 @@ def _coverage(rows, research, bank, metric):
     )
 
 
-def qualify_regime_panel(owner, observations, *, research, catalog, bank_ref, ledger_ref):
+def qualify_regime_panel(owner, observations, *, research, catalog, bank_ref, ledger_ref,
+                         partition_ref=None, paths_ref=None):
     from .researcher import require_research
 
     require_diagnostic_access(owner.access)
     if not isinstance(research, DiagnosticResearch) or research.context_id != owner.context.identity:
         raise ValueError("matching typed research context required")
     owner.access.require(research.witness)
-    bank_witness, ledger_witness = require_regime_catalog_sources(catalog, owner.access, bank_ref, ledger_ref)
+    if (partition_ref is None) != (paths_ref is None):
+        raise ValueError("regime partition and retained paths must be supplied together")
+    optional_refs = (partition_ref, paths_ref) if partition_ref is not None else ()
+    bank_witness, ledger_witness, *panel_witnesses = require_regime_catalog_sources(
+        catalog, owner.access, bank_ref, ledger_ref, *optional_refs,
+    )
     cohort = research.witness
+    if any((witness.role, witness.start_ns, witness.end_ns) != (cohort.role, cohort.start_ns, cohort.end_ns)
+           or witness.ready_ns < cohort.ready_ns for witness in panel_witnesses):
+        raise PermissionError("regime partition and paths must cover the exact role, window and availability")
     if bank_witness.ready_ns >= cohort.start_ns:
         raise PermissionError("common bank must be available before the scored window")
     if (ledger_witness.role != cohort.role or ledger_witness.start_ns > cohort.start_ns
@@ -126,7 +135,7 @@ def qualify_regime_panel(owner, observations, *, research, catalog, bank_ref, le
     if catalog.require_ref(ledger_ref) != frozen.data:
         raise ValueError("trial ledger or observations differ from the registered snapshot and evaluation path")
     coverage = _coverage(rows, ledger, members, owner.context.primary_metric)
-    result = Record.of(dict(
+    result = dict(
         schema="quantbt.ri.regime_panel_preflight.v1",
         context_id=owner.context.identity, geometry_id=owner.geometry.identity,
         objective=bank["objective"], path_kind=bank["path_kind"],
@@ -137,7 +146,12 @@ def qualify_regime_panel(owner, observations, *, research, catalog, bank_ref, le
         coverage=coverage,
         panel=dict(status="MISSING_PREREQUISITES",
                    reasons=["CANDIDATE_REGIME_CELLS_REQUIRED", "COMPARABLE_PATH_AND_PARTITION_EVIDENCE_REQUIRED"]),
-    ))
+    )
+    if optional_refs:
+        from .regime_parameter_panel import describe_regime_panel
+
+        result["panel"] = describe_regime_panel(owner, result, rows, catalog, *optional_refs)
+    result = Record.of(result)
     if len(result.payload.encode()) > owner.budget.max_report_bytes:
         raise ValueError("regime preflight report byte budget exceeded; evidence not truncated")
     catalog.verify_current()

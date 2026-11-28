@@ -187,12 +187,14 @@ class AlphaDiagnostics:
             raise ValueError("diagnostic report byte budget exceeded; evidence not truncated")
         return AlphaDiagnosticReport(record)
 
-    def qualify_regime_panel(self, observations, *, research, catalog, bank_ref, ledger_ref):
+    def qualify_regime_panel(self, observations, *, research, catalog, bank_ref, ledger_ref,
+                             partition_ref=None, paths_ref=None):
         """Check frozen trial and candidate-bank evidence through the diagnostic owners."""
         from .regime_trial_evidence import qualify_regime_panel
 
         return qualify_regime_panel(self, observations, research=research, catalog=catalog,
-                                    bank_ref=bank_ref, ledger_ref=ledger_ref)
+                                    bank_ref=bank_ref, ledger_ref=ledger_ref,
+                                    partition_ref=partition_ref, paths_ref=paths_ref)
 
     def _qualified_observations(self, observations):
         rows = tuple(islice(iter(observations), self.budget.max_observations + 1))

@@ -60861,7 +60861,30 @@ approval.
 6. Verify independent rank, tie, rank-reversal, adverse/empty and incompatible
    path/role/cutoff controls. Keep the panel descriptive and selection explicit.
 
-[RI-06 plan](#ri-06)
+[RI-06 plan](#ri-06) ·
+[Comparable panel and geometry](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s06)
+
+**Admission.** Attempt `001` opens steps 4–6 from RI `60e75e8` on
+Q121 `353fa51`. Primary `2f9a985` owns stream action and physical
+evidence. Detached `f2636b3` owns capture. The Q121 plan hunk is
+disjoint, and /35 reports inherited custody open. Use the existing
+diagnostic bank, trial and active parameter owners. Admit one sealed
+synthetic continuous-path cohort, one regime axis and one retained
+mean net return channel. Require exact path/partition, value and
+rank controls. Producer/capture changes and selectors remain out
+of this slice. Q121 integrates first when accepted. Apply the
+package budgets and use only
+`upgrade/private/ri/RI-06/research-package-02/attempt-001/scratch`
+for test fixtures and reproducible cache files.
+
+**Exit.** The frozen-bank diagnostics route reports exact-support
+retained cells and competition ranks, with sparse, adverse, tied and
+reversed controls. Active masks, duplicates and the original trial
+census remain traceable. **153 final source cases passed.** Capture
+mapping, production path retention and the Q121 integrated rerun
+remain open. RI-07/08 proceeds under advance approval.
+[Phase report](../docs/upgrades/ri/ri-r-02-parameter-panel.md) ·
+[Machine evidence and cleanup](../docs/upgrades/ri/ri-r-02-parameter-panel.json)
 
 <a id="ri-research-phase-3"></a>
 #### Phase 3 — RI-07/08 retained Forward comparison
