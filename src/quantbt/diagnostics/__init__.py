@@ -28,6 +28,7 @@ from .apf import (APF, APFPlan, APFResult, QuantBTDiagnostics, EvidenceBudget, E
 from .quick_context import QuickContextV1, QuickSourceAccessV1, QuickStateV1
 from .quick_dossier import QuickDossier
 from .regime_axis import RegimeAxisTapeV1, RegimeConfirmationSession, RegimeConfirmationV1
+from .regime_native_lifecycle import freeze_regime_funded_lifecycle, freeze_regime_liquidation_lifecycle
 from .quick_efficiency import (
     QuickCloseV1, QuickEfficiencyRuleV1, QuickEfficiencyTapeV1, build_quick_efficiency_tape,
 )
@@ -48,4 +49,5 @@ __all__ = ["AccessPolicy", "AccessWitness", "AlphaDiagnostics", "AlphaDiagnostic
     "ResolverEvidenceSource", "LegacyEvidenceAdapter", "evidence_from_backtest_result",
     "QuickContextV1", "QuickSourceAccessV1", "QuickStateV1", "QuickDossier",
     "RegimeAxisTapeV1", "RegimeConfirmationSession", "RegimeConfirmationV1",
+    "freeze_regime_funded_lifecycle", "freeze_regime_liquidation_lifecycle",
     "QuickCloseV1", "QuickEfficiencyRuleV1", "QuickEfficiencyTapeV1", "build_quick_efficiency_tape"]

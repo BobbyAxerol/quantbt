@@ -62195,6 +62195,24 @@ closeout authority records a blocker for the positive terminal gate.
 [RI-05](#ri-05) · [Mechanism guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05) ·
 [Original /48 review](#ri-open-evidence-48) · MEC-01–08, V12-33–42, V12-52, V12-55.
 
+**Local exit and open evidence.** Phase 4 is partial against the joint
+funded-opportunity gate. Steps 17, 18 and 20 have verified receipts.
+Step 19 qualifies separate original opportunity, cancel/partial and
+transition populations. Step 16 admits the funded account and payment
+originals and awaits the same-account opportunity and intent roster.
+On terminal Q121 /49 `4ec2901`, the /08 funding view places the −20
+event in A for entitlement and in B for booking and cash settlement.
+Net 1,466 native counts reconciles exactly. The original /12 forced
+closeout qualifies a completed native episode, and /48 retains its
+one fill, zero terminal NAV and unavailable position outcome. Source,
+direct wheel and sdist-rebuilt wheel each passed 43 tests and reproduced
+all four cold report hashes. Cleanup verified 154 paths and left zero
+scratch. Corrected payments and same-time sequence are open at the
+RI/Q121 boundary. No decision remains for the verified local slice.
+Phase 5 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-goal-p04-native-lifecycle.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-goal-p04-native-lifecycle.json)
+
 <a id="ri-next-p05-landscape"></a>
 #### Phase 5 — RI-06 geometry, support and parameter-path evidence
 

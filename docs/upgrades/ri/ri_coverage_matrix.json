@@ -1035,6 +1035,84 @@
         "q121_49_crosscheck.tests": 52
       },
       "level": "SCOPED"
+    },
+    "funded-linear-settlement": {
+      "receipt": "docs/upgrades/ri/ri-goal-p04-native-lifecycle.json",
+      "receipt_sha256": "e54650c98a3c4d423cf8f1247b3f0bb48b1ced60b7491a7a90117c8de47618a9",
+      "source_artifact_pins": {
+        "q121": "4ec2901b0b69cd62032924d42937c99c513481fd",
+        "ri": "24be82c601b51dff6afd3869dbb673de53d0f1ed",
+        "candidate_commit": "d8cdcf036074833ddf2b624d6267e37c9e7777df",
+        "candidate_tree": "c96e53ab5fd77753d36b80b0810667303f1b0a4e",
+        "overlay_files": [
+          "src/quantbt/diagnostics/regime_native_lifecycle.py",
+          "src/quantbt/diagnostics/apf/service.py",
+          "src/quantbt/diagnostics/__init__.py",
+          "tests/diagnostics/test_regime_mechanism.py"
+        ]
+      },
+      "path": "QuantBTDiagnostics.analyze_regime_mechanism",
+      "contract_profile": "funded-linear-settlement",
+      "data_role": "owner-sealed modeled originals for development engineering",
+      "oracle": "Original event IDs 2000 and 2001, known time 30, posting clock 31, 1466 net counts and zero residual",
+      "observed": "Original uncorrected funding, independent strict-before state clock, exact funding operation and conserved money",
+      "exact_receipt_pointers": {
+        "coverage.0.status": "ORIGINAL_READBACK_PASS",
+        "verification.targets.wheel.tests": 43
+      },
+      "level": "SCOPED"
+    },
+    "forced-closeout-positive-and-negative": {
+      "receipt": "docs/upgrades/ri/ri-goal-p04-native-lifecycle.json",
+      "receipt_sha256": "e54650c98a3c4d423cf8f1247b3f0bb48b1ced60b7491a7a90117c8de47618a9",
+      "source_artifact_pins": {
+        "q121": "4ec2901b0b69cd62032924d42937c99c513481fd",
+        "ri": "24be82c601b51dff6afd3869dbb673de53d0f1ed",
+        "candidate_commit": "d8cdcf036074833ddf2b624d6267e37c9e7777df",
+        "candidate_tree": "c96e53ab5fd77753d36b80b0810667303f1b0a4e",
+        "overlay_files": [
+          "src/quantbt/diagnostics/regime_native_lifecycle.py",
+          "src/quantbt/diagnostics/apf/service.py",
+          "src/quantbt/diagnostics/__init__.py",
+          "tests/diagnostics/test_regime_mechanism.py"
+        ]
+      },
+      "path": "QuantBTDiagnostics.analyze_regime_mechanism",
+      "contract_profile": "forced-closeout-positive-and-negative",
+      "data_role": "owner-sealed modeled originals for development engineering",
+      "oracle": "Two actual fills and -140 outcome for opted-in /12, one fill and unavailable position outcome for /48",
+      "observed": "Terminal account facts in both, only original admitted native /12 closes the liquidation episode",
+      "exact_receipt_pointers": {
+        "coverage.1.status": "ORIGINAL_READBACK_PASS",
+        "verification.targets.wheel.tests": 43
+      },
+      "level": "SCOPED"
+    },
+    "prior-opportunity-transition-and-partial": {
+      "receipt": "docs/upgrades/ri/ri-goal-p04-native-lifecycle.json",
+      "receipt_sha256": "e54650c98a3c4d423cf8f1247b3f0bb48b1ced60b7491a7a90117c8de47618a9",
+      "source_artifact_pins": {
+        "q121": "4ec2901b0b69cd62032924d42937c99c513481fd",
+        "ri": "24be82c601b51dff6afd3869dbb673de53d0f1ed",
+        "candidate_commit": "d8cdcf036074833ddf2b624d6267e37c9e7777df",
+        "candidate_tree": "c96e53ab5fd77753d36b80b0810667303f1b0a4e",
+        "overlay_files": [
+          "src/quantbt/diagnostics/regime_native_lifecycle.py",
+          "src/quantbt/diagnostics/apf/service.py",
+          "src/quantbt/diagnostics/__init__.py",
+          "tests/diagnostics/test_regime_mechanism.py"
+        ]
+      },
+      "path": "QuantBTDiagnostics.analyze_regime_mechanism",
+      "contract_profile": "prior-opportunity-transition-and-partial",
+      "data_role": "owner-sealed modeled originals for development engineering",
+      "oracle": "Existing opportunity report exact; one each rejected, skipped, entry fill and two transition terminal/censor categories",
+      "observed": "Three roots on RI modeled-close archive; separate original /39 cancel and partial-filled pair and V5 transition controls",
+      "exact_receipt_pointers": {
+        "coverage.2.status": "ORIGINAL_READBACK_PASS",
+        "verification.targets.wheel.tests": 43
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -1730,7 +1808,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "native-capture",
-        "transition"
+        "transition",
+        "funded-linear-settlement"
       ],
       "open_items": {
         "owners": [
@@ -1741,7 +1820,8 @@
         },
         "prior_open_receipts": [
           "ri-04-quick-report"
-        ]
+        ],
+        "native_lifecycle_scope": "Original scoped controls. Joint funded opportunity and intent roster, corrected payments and broader profiles remain open."
       }
     },
     {
@@ -1757,7 +1837,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "ri-02-quick-report:3",
-        "ri-04-quick-report:1"
+        "ri-04-quick-report:1",
+        "forced-closeout-positive-and-negative"
       ],
       "open_items": {
         "owners": [
@@ -1766,7 +1847,8 @@
         "remaining": {
           "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "native_lifecycle_scope": "Original scoped controls. Joint funded opportunity and intent roster, corrected payments and broader profiles remain open."
       }
     },
     {
@@ -1838,7 +1920,8 @@
         "ri-05-evidence-report:0",
         "research-mechanism",
         "native-capture",
-        "transition"
+        "transition",
+        "prior-opportunity-transition-and-partial"
       ],
       "open_items": {
         "owners": [
@@ -1847,7 +1930,8 @@
         "remaining": {
           "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "native_lifecycle_scope": "Original scoped controls. Joint funded opportunity and intent roster, corrected payments and broader profiles remain open."
       }
     },
     {
@@ -1938,7 +2022,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "transition"
+        "transition",
+        "prior-opportunity-transition-and-partial"
       ],
       "open_items": {
         "owners": [
@@ -1949,7 +2034,8 @@
         },
         "prior_open_receipts": [
           "ri-05-evidence-report"
-        ]
+        ],
+        "native_lifecycle_scope": "Original scoped controls. Joint funded opportunity and intent roster, corrected payments and broader profiles remain open."
       }
     },
     {
@@ -6178,7 +6264,8 @@
       "evidence": [
         "research-mechanism",
         "native-capture",
-        "transition"
+        "transition",
+        "funded-linear-settlement"
       ],
       "open_items": {
         "owners": [
@@ -6192,7 +6279,8 @@
         "prior_open_receipts": [
           "ri-04-quick-report",
           "ri-05-evidence-report"
-        ]
+        ],
+        "native_lifecycle_scope": "Original scoped controls. Joint funded opportunity and intent roster, corrected payments and broader profiles remain open."
       },
       "guide_gate": "P0"
     },
@@ -6244,7 +6332,8 @@
       "evidence": [
         "ri-05-evidence-report:0",
         "research-mechanism",
-        "transition"
+        "transition",
+        "funded-linear-settlement"
       ],
       "open_items": {
         "owners": [
@@ -6255,7 +6344,8 @@
           "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
           "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "native_lifecycle_scope": "Original scoped controls. Joint funded opportunity and intent roster, corrected payments and broader profiles remain open."
       },
       "guide_gate": "P1"
     },
@@ -6600,7 +6690,8 @@
       "evidence": [
         "ri-05-evidence-report:0",
         "ri-11-quick-report:2",
-        "research-mechanism"
+        "research-mechanism",
+        "funded-linear-settlement"
       ],
       "open_items": {
         "owners": [
@@ -6613,7 +6704,8 @@
           "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open.",
           "RI-11": "Broader report/render presets, plots and application coverage remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "native_lifecycle_scope": "Original scoped controls. Joint funded opportunity and intent roster, corrected payments and broader profiles remain open."
       },
       "guide_gate": "P1"
     },

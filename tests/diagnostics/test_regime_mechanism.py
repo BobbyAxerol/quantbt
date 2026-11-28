@@ -5,7 +5,12 @@ from dataclasses import replace
 import pytest
 
 from examples.ri_research_mechanism import HOUR, mechanism_example, mechanism_inputs, seal_mechanism
-from quantbt.diagnostics import InMemoryEvidenceSource, QuantBTDiagnostics
+from quantbt.diagnostics import (
+    AccessPolicy, AccessWitness, InMemoryEvidenceSource, QuantBTDiagnostics, QuickContextV1,
+    QuickStateV1, bind_regime_evidence_source,
+)
+from quantbt.mode5.dossier.evidence import EvidenceCatalog, Source
+from quantbt.mode5.dossier.records import Record
 
 
 def read_case(tmp_path, change=None):
@@ -15,6 +20,43 @@ def read_case(tmp_path, change=None):
     options = seal_mechanism(tmp_path / "mechanisms.json", request, source)
     owner = QuantBTDiagnostics(InMemoryEvidenceSource((account,)))
     return owner.analyze_regime_mechanism(**options).data
+
+
+def test_sealed_native_funding_uses_distinct_clocks_and_current_grants(tmp_path):
+    source = Record.of(dict(schema="quantbt.ri.native_mechanism_lifecycle.v1", scope_id="registered",
+        start_ns=0, end_ns=100, ready_ns=110, owner_id="native-capture", currency="unit",
+        profile="NATIVE_LINEAR_PAID_FUNDING", facts=dict(payments=[dict(
+            entitlement_ns=15, entitlement_available_ns=30, booking_ns=31, payment_ns=31,
+            payment_available_ns=31, amount_count=-20, payment_id="2001", entitlement_id="2000")])))
+    path = tmp_path / "lifecycle.json"
+    path.write_text(source.payload)
+    bound = bind_regime_evidence_source(source.identity, role="development", start_ns=0, end_ns=100, ready_ns=110)
+    earlier = AccessWitness("registered-market-source", "development", 0, 5, 5)
+    context = QuickContextV1("state", "registered", (
+        QuickStateV1(0, 5, 5, 5, 0, 120, "r1", "A", "development", (earlier,)),
+        QuickStateV1(5, 25, 25, 25, 0, 120, "r2", "B", "development", (earlier,)),
+        QuickStateV1(25, 31, 31, 31, 0, 120, "r3", "C", "development", (earlier,)),
+    ))
+    a, b, _ = (context.witness(row).manifest_id for row in context.observations)
+    grants = (bound.manifest_id, earlier.manifest_id, a, b)
+    rights = AccessPolicy("ri-lifecycle", ("development",), grants, 110, "diagnostic")
+    catalog = EvidenceCatalog((Source("native", str(path), source.identity, path.stat().st_size, bound),), rights)
+    owner = QuantBTDiagnostics(InMemoryEvidenceSource(()))
+    request = dict(context=context, catalog=catalog, native_lifecycle_ref=catalog.ref("native"), access=rights)
+    result = owner.analyze_regime_mechanism(**request).data
+    assert result["native_lifecycle"]["states"] == [
+        dict(label="A", entitled_count=-20, recognized_count=0, settled_count=0),
+        dict(label="B", entitled_count=0, recognized_count=-20, settled_count=-20),
+    ]
+    assert result["native_lifecycle"]["payments"][0]["entitlement_available_ns"] == 30
+    assert result["interpretation"]["hypotheses"][0]["id"] == "FUNDING_STATE_CLOCK_SENSITIVITY"
+    assert owner.work["normalizations"] == owner.work["financial_replays"] == 0
+    with pytest.raises(PermissionError, match="role/manifest"):
+        owner.analyze_regime_mechanism(**(request | dict(access=replace(rights, manifests=grants[:-1]))))
+    with pytest.raises(PermissionError, match="future or immature"):
+        owner.analyze_regime_mechanism(**(request | dict(access=replace(rights, cutoff_ns=109))))
+    with pytest.raises(TypeError, match="owns its source horizon"):
+        owner.analyze_regime_mechanism(**(request | dict(path_kind="CONTINUOUS_ACCOUNT_ATTRIBUTION")))
 
 
 def test_literal_funnel_duration_recognition_loss_and_archive_parity(tmp_path):

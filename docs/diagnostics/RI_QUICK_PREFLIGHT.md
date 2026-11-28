@@ -154,3 +154,37 @@ account's high-water mark strictly before the anchor. Calendar time and
 close states use the original mark and delivery ordering.
 The calculation is descriptive. The report abstains from a
 counterfactual claim. [Qualified fixture](../upgrades/ri/ri-native-transition.md)
+
+### Retained funding and terminal closeout
+
+`freeze_regime_funded_lifecycle` accepts an original paid linear native
+result with retained carry chronology and funding cash operations.
+`freeze_regime_liquidation_lifecycle` accepts an original completed Rust
+event result with terminal account facts. Pass the registered scope and
+publication clocks to the freezer, bind the saved record's exact bytes
+with `bind_regime_evidence_source`, and grant that source through an
+`EvidenceCatalog`.
+
+Use the existing mechanism reader with the matching regime context and
+the current diagnostic grant.
+
+```python
+report = diagnostics.analyze_regime_mechanism(
+    catalog=catalog,
+    native_lifecycle_ref=catalog.ref("owner-lifecycle"),
+    context=published_context,
+    access=current_access,
+)
+```
+
+The funding view retains entitlement, booking and cash settlement clocks.
+The entitlement view allocates the amount eventually paid for the original
+episode. Booked PnL records it once at settlement. The state lookup is
+strictly earlier than each event because the retained carry and state
+tapes have no shared intra-timestamp sequence. The report records exact
+native counts and unit quantum.
+
+An eligible forced-closeout source returns the validated completed
+liquidation episode. A non-fill termination retains actual fill count,
+terminal equity and an unavailable outcome reason. Participation and
+continuous exposure require their respective original rosters.

@@ -139,9 +139,16 @@ class QuantBTDiagnostics:
             source_dependencies=source_dependencies, axes=axes, path_kind=path_kind,
             vintage=vintage, min_periods=min_periods)
 
-    def analyze_regime_mechanism(self, *, run, plan, access, source_dependencies, context, path_kind,
-                                 catalog=None, evidence_ref=None, transition_plan_ref=None):
+    def analyze_regime_mechanism(self, *, access, context, run=None, plan=None, source_dependencies=(), path_kind=None,
+                                 catalog=None, evidence_ref=None, transition_plan_ref=None, native_lifecycle_ref=None):
         """Read opted-in retained mechanism evidence on a qualified completed account."""
+        if native_lifecycle_ref is not None:
+            if any(value is not None for value in (run, plan, path_kind, evidence_ref, transition_plan_ref)) or source_dependencies:
+                raise TypeError("native lifecycle evidence owns its source horizon and account scope")
+            from ..regime_native_lifecycle import analyze_native_lifecycle
+
+            return analyze_native_lifecycle(self, catalog=catalog, evidence_ref=native_lifecycle_ref,
+                                            context=context, access=access)
         from ..regime_mechanism import analyze_regime_mechanism
 
         return analyze_regime_mechanism(self, run=run, plan=plan, access=access,
