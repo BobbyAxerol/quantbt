@@ -60537,6 +60537,9 @@ on 28 November 2026 UTC. The approval covers each named scope and its exit
 gate. All five scoped exits are complete. Review requests for outside-scope
 work separately. [Qualification and handoff](../docs/upgrades/ri/ri-p-05-qualification.md)
 
+The [next five-phase RI-R package](#ri-research-five-phases) is proposed for
+explicit advance approval. The existing RI-P closeout remains recorded above.
+
 <a id="ri-apf-five-work-items"></a>
 ### Proposed Five-Phase RI-P Implementation Package
 
@@ -60779,3 +60782,123 @@ Continue under this approval through every passed exit. Complete when all
 five scoped exits have evidence and a clean handoff. Preserve missing
 optional native coverage explicitly and follow the documented plan-only gate.
 ```
+
+<a id="ri-research-five-phases"></a>
+### Proposed Five-Phase RI-R Implementation Package
+
+**Status** `PROPOSED / OWNER_APPROVAL_PENDING`. Five phases contain three
+numbered execution steps apiece, for a total of 15 steps. The proposed
+delivery is a local Research dossier. It includes a bounded, read-only
+Forward comparison of retained Mode 4 labels. The full RI-R and RI-F tracks
+keep their broader acceptance gates.
+
+**Starting point.** At proposal, RI `6be57d5` contains the delivered RI-P
+package and remains on Q121 `353fa51`. Parallel Q121 `2429b23` owns the
+live-risk and protection work and its in-progress stream-action successor.
+Detached `f2636b3` owns WFO work capture and retained account lineage.
+Treat event/ledger identity, QMS clocks and captures, and the unified plan
+as shared contracts. Compare the live Git and handoff state at admission
+and before a shared edit, base change or commit. Q121 retains execution
+and capture ownership. RI owns its read-side qualification. Requalify
+affected gates on an accepted synchronized base when applicable.
+[Q121 handoff](../docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md) ·
+[RI-P handoff](../docs/upgrades/ri/ri-p-05-qualification.md)
+
+<a id="ri-research-phase-1"></a>
+#### Phase 1 — RI-05 mechanism evidence and diagnostics
+
+1. Pin the completed-account revision, context axis, current grants, and
+   producer roster of eligible opportunities, attempts and fills. Register
+   one bounded sealed synthetic profile with available exposure and cost
+   facts, plus the existing sparse archive as an incomplete control.
+2. Add an opt-in mechanism view on the existing read-side owner. Show the
+   opportunity-to-fill funnel, covered realized exposure duration and
+   fee/carry contribution on the same account. Emit an evidence-linked
+   hypothesis or an explicit abstention.
+3. Verify independent counts, duration, monetary reconciliation, expiry,
+   late facts, missing versus true zero and archive/frame parity. Keep
+   unavailable components visible, including valid losses.
+
+[RI-05 plan](#ri-05)
+
+<a id="ri-research-phase-2"></a>
+#### Phase 2 — RI-06 candidate-by-regime panel
+
+4. Register a single fixed bank, immutable active-parameter schema, comparable
+   retained paths, one state axis and one declared metric/channel. Bind exact
+   scope, partition, scoring interval and current permissions.
+5. Use `AlphaDiagnostics.qualify_regime_panel` and existing geometry owners
+   to expose candidate-by-state support, the retained metric values and
+   within-state ranks. Preserve missing cells, failed/pruned attempts,
+   duplicate evaluations and inactive-parameter aliases.
+6. Verify independent rank, tie, rank-reversal, adverse/empty and incompatible
+   path/role/cutoff controls. Keep the panel descriptive and selection explicit.
+
+[RI-06 plan](#ri-06)
+
+<a id="ri-research-phase-3"></a>
+#### Phase 3 — RI-07/08 retained Forward comparison
+
+7. Freeze multiple synthetic Mode 4 origins with separately reviewed exact
+   decisions/revisions, native anchor, declared comparison arm, common
+   horizon and information/availability clocks. Register the origin-group
+   overlap and purge/embargo rules for this read-side slice.
+8. Extend the existing completed-decision reader with a matched diagnostic
+   summary over eligible observed, mature pairs. Preserve every planned
+   origin including pending, failed, missing, overlapping or same-evaluation
+   cases. Emit typed blockers for missing observer records and policy,
+   activation, confirmation or native evidence.
+9. Verify positive and null literal controls, late publication, overlap
+   refusal, future-suffix invariance and denied access in cold and warm
+   reads. Limit the verdict to retained development-label comparisons.
+
+[RI-07 plan](#ri-07) · [RI-08 plan](#ri-08)
+
+<a id="ri-research-phase-4"></a>
+#### Phase 4 — RI-11 Research dossier and public example
+
+10. Assemble the mechanism, parameter panel and retained Forward records
+    through one opt-in diagnostics workflow. Bind cohorts, clocks, numeric
+    fields, support, blockers and source refs. Render sealed results.
+11. Deliver a runnable synthetic example and a bounded Python/CLI transport
+    with strict JSON, Markdown and a commit-last manifest.
+12. Verify memory/directory/Python/CLI parity, tamper and failed-write
+    handling, unsupported fields and agreement with retained numbers.
+    Exercise the existing Quick and APF defaults.
+
+[RI-11 plan](#ri-11)
+
+<a id="ri-research-phase-5"></a>
+#### Phase 5 — RI-12 local qualification and handoff
+
+13. Run targeted final-source and unchanged-default regressions. Reconcile
+    the scoped coverage register, test IDs, independent numeric controls
+    and explicitly open claims.
+14. Build one offline local core wheel and sdist. Exercise the direct wheel
+    and the wheel rebuilt from the sdist in isolated consumers. Verify exact
+    member and output hashes, and record comparable cold/warm time and peak
+    RSS with the same requested output.
+15. Publish final artifact/source identities, evidence dispositions,
+    rollback, cleanup and handoff. Keep real-alpha/policy inference,
+    integrated-base and native coverage tied to their own receipts.
+
+[RI-12 plan](#ri-12)
+
+**Approval and transition.** One explicit owner approval naming phases 1–5
+and steps 1–15 authorizes these scopes in advance. Journal each admission.
+At each phase exit, record passed/failed checks, debt and gaps with their
+owner and impact, cleanup and a phase commit, then proceed to the next
+approved phase. Required synthetic and public-route gates must pass.
+Optional missing historical/native evidence produces a named blocker.
+Fresh financial execution, fitting, WFO optimization, scheduler/trigger
+wiring, default or methodology changes, and push, merge or release need a
+separate decision. Complete the goal when all five scoped exits and the
+local handoff have verified evidence.
+
+**Proposed resources.** One worker and 5 GiB free reserve. Phases 1–4 each
+admit 256 MiB peak including 32 MiB retained, 1 GiB command RSS and
+120 seconds per command. Phase 5 admits 1 GiB peak including 64 MiB
+retained, 1 GiB command RSS and 180 seconds per command. Pin exact inputs,
+commands and disposable scratch before execution. Record available bytes
+and inodes, and complete phase cleanup before advancing.
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
