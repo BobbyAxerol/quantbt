@@ -12857,6 +12857,15 @@
     "status": "PARTIAL_NO_EXCEPTION_APPROVED"
   },
   "phase_id": "Q121-16",
+  "physical_action_correction": {
+    "general_status": "OPEN",
+    "report": "PHYSICAL_ACTION_CORRECTION_REPORT.md",
+    "result": "physical_action_correction_result.json",
+    "result_sha256": "7820e5029b889ca3b17c78ed046e60e0f1e9a1b1aaedd584febe201d2135f0f6",
+    "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "physical_action_receipt": {
     "general_status": "OPEN",
     "report": "PHYSICAL_ACTION_RECEIPT_REPORT.md",

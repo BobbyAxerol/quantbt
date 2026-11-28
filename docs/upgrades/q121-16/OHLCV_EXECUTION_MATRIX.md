@@ -1,5 +1,14 @@
 # Current OHLCV execution and reporting matrix
 
+## Native corrected recorded action receipts
+
+Static native audit V6 accepts a recorded linear reduce-only correction
+under the existing native correction capability. The action uses the same
+financial ledger, effective fees and received physical-owner obligations.
+Separate cross and isolated controls qualify an outstanding correction
+receipt after the final exit and whole-lifetime/interval win rate.
+[Report](PHYSICAL_ACTION_CORRECTION_REPORT.md) and [result](physical_action_correction_result.json).
+
 ## Native physical action interval
 
 The V6 opt-in static recorded native audit control supports an inclusive

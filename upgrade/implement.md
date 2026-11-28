@@ -57354,6 +57354,15 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native recorded correction in the physical action population /2026-11-28UTC.**
+[Admission](../docs/upgrades/q121-16/PHYSICAL_ACTION_CORRECTION_ADMISSION.md),
+[report](../docs/upgrades/q121-16/PHYSICAL_ACTION_CORRECTION_REPORT.md) and
+[result](../docs/upgrades/q121-16/physical_action_correction_result.json).
+Native V6 correction authority joins each accepted fill revision to its
+original order, owner, costs and actual receipt. Isolated and cross cover
+normal and delayed correction timing, complete lifetime and explicit scope.
+General durable and multi-currency action completion remain OPEN.
+
 **Native physical action interval at an actual observation /2026-11-28UTC.**
 [Admission](../docs/upgrades/q121-16/PHYSICAL_ACTION_SCOPE_ADMISSION.md),
 [report](../docs/upgrades/q121-16/PHYSICAL_ACTION_SCOPE_REPORT.md) and

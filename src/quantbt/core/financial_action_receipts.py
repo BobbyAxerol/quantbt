@@ -40,6 +40,44 @@ class ActionReceipts:
         return pending, terminal
 
 
+def _recorded_roots(pages, clock):
+    operations = pages.rows('account.operations')
+    by_id = {row['operation_id']: row for row in operations if row['parent_row'] is None}
+    linked = {}
+    for row in pages.rows('carry.execution_links'):
+        identity = row['operation_id']
+        if identity is None:
+            continue
+        require(identity in by_id and identity not in linked
+                and row['source_id'] == by_id[identity]['source_event_id'],
+                'recorded monetary operation lacks its original unique order link')
+        linked[identity] = row['order_id']
+    recorded = {root['operation_id']: root for root in clock.roots() if root['binding'] == 'RECORDED_REPORT'}
+    require(linked.keys() == recorded.keys(), 'native order links and recorded causal roots differ')
+    owners = {}
+    for identity, root in recorded.items():
+        fact = by_id[identity]
+        order_id = linked[identity]
+        account = fact.get('account')
+        if fact['kind'] == 'Correction':
+            target = fact['target']
+            require(target in recorded and recorded[target]['kind'] == 'PositionFill'
+                    and recorded[target]['dispatch_ordinal'] < root['dispatch_ordinal']
+                    and linked[target] == order_id and fact['replacement_row'] < len(operations),
+                    'native recorded correction lacks its earlier original order fill')
+            original = by_id[target]
+            replacement = operations[fact['replacement_row']]
+            account = original['account']
+            require(replacement['parent_row'] == fact['row'] and replacement['kind'] == 'PositionFill'
+                    and replacement['operation_id'] == target and replacement['account'] == account
+                    and replacement['instrument'] == original['instrument'],
+                    'recorded correction replacement has different physical ownership')
+        event_id = root['event_id']
+        require(event_id not in owners, 'recorded event has ambiguous monetary roots')
+        owners[event_id] = (order_id, account, fact['kind'])
+    return owners
+
+
 def collect_action_receipts(result, executed, pages, accounts):
     reader = getattr(result.native, 'financial_action_receipt_frontier_v1', None)
     clock = result.metadata.get(METADATA_KEY)
@@ -67,12 +105,13 @@ def collect_action_receipts(result, executed, pages, accounts):
             and len(rows) == orders.report_count + orders.account_report_count,
             'complete native receipt roster required')
     events = {row['event_id']: row for row in clock.clock.events()}
-    exits = {row['event_id'] for row in clock.clock.roots() if row['binding'] == 'RECORDED_REPORT'}
+    recorded = _recorded_roots(pages, clock.clock)
     pending = {account: [] for account in accounts}
     latest = {}
     seen = set()
     report_keys = set()
     received_exits = set()
+    seen_monetary = set()
     delivered_account_reports = 0
     for row in rows:
         require(type(row) is tuple and len(row) == len(_COLUMNS), 'exact native receipt row required')
@@ -85,6 +124,11 @@ def collect_action_receipts(result, executed, pages, accounts):
                 'action receipt has an ambiguous owner, source or identity')
         seen.add(event_id)
         report_keys.add(report_key)
+        monetary = recorded.get(cause)
+        if monetary is not None:
+            require(cause not in seen_monetary and monetary[:2] == (order_id, account),
+                    'recorded monetary receipt does not match its order and physical account')
+            seen_monetary.add(cause)
         event = events.get(event_id)
         if dispatch is None:
             require(event is None, 'pending receipt already appears in the dispatched prefix')
@@ -95,8 +139,9 @@ def collect_action_receipts(result, executed, pages, accounts):
                 and dispatch > events[cause]['dispatch_ordinal'], 'receipt differs from the actual client dispatch')
         delivered_account_reports += order_id is None
         latest[account] = max(latest.get(account, (event['at_ns'], dispatch)), (event['at_ns'], dispatch))
-        if order_id is not None and cause in exits:
+        if monetary is not None and monetary[2] == 'PositionFill':
             received_exits.add(account)
+    require(seen_monetary == recorded.keys(), 'recorded monetary root has no actual client receipt')
     require(delivered_account_reports == orders.delivered_account_report_count,
             'actual receipt delivery count differs from native order/account output')
     unknown_pending = header['pending_events'] - sum(map(len, pending.values()))

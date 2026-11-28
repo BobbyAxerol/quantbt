@@ -1,5 +1,15 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native recorded correction in physical action reports
+
+V6 accepts authorized native recorded reduce-only linear corrections for
+disjoint physical accounts in one currency. Effective fees are reconciled
+against the original and replacement rows. Actual client dispatch gates
+action closure independently of exchange-flat inventory. Cross and isolated
+qualify on the same exact native artifact. General durable action restore,
+funding/product, imported history, FX and package completion remain OPEN.
+[Report](PHYSICAL_ACTION_CORRECTION_REPORT.md) and [result](physical_action_correction_result.json).
+
 ## Native physical action intervals
 
 The native V6 audit result supports explicit closed-action intervals ending

@@ -280,3 +280,12 @@ open count and Available-cash baseline are read from original owner facts.
 Full native ownership, general historical reconstruction, package intervals,
 multiple currency and durable restore remain OPEN.
 [Report](PHYSICAL_ACTION_SCOPE_REPORT.md) and [result](physical_action_scope_result.json).
+
+### Native recorded correction receipt composition
+
+The static V6 control joins native revised linear accounting to the original
+physical order and received actor frontier. An unreceived correction keeps
+the action open. The original and effective cost ledgers agree across source
+and both installed targets. Imported history, durable membership, funding,
+product, multi-currency and general async composition remain OPEN.
+[Report](PHYSICAL_ACTION_CORRECTION_REPORT.md) and [result](physical_action_correction_result.json).

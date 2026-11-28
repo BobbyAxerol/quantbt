@@ -130,9 +130,14 @@ class FinancialActionPlanV6:
                  and bundle.scheduled_commands and bundle.recorded_reports
                  and all(row.command.action == 'place' and row.command.reduce_only
                          for row in bundle.scheduled_commands)
-                 and all(row.operation is not None and row.operation.kind == 'position_fill'
+                 and all(row.operation is not None and (row.operation.kind == 'position_fill'
+                         or row.operation.kind == 'correction' and row.operation.replacement is not None
+                         and row.operation.replacement.kind == 'position_fill')
                          for row in bundle.recorded_reports),
-                 'V6 requires static reduce-only placements and original recorded exit fills')
+                 'V6 requires static reduce-only placements and recorded linear exit fills or their corrections')
+        if any(row.operation.kind == 'correction' for row in bundle.recorded_reports):
+            _require('order_recorded_working_linear_reduction_correction_v1' in request.handshake.required_capabilities,
+                     'V6 recorded corrections require the native linear reduction correction capability')
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

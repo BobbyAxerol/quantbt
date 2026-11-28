@@ -1,5 +1,14 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Native recorded correction receipts and action outcomes
+
+The original static native book is now used to report corrected actions in
+V6. A before-execution plan joins each original and corrected root to its
+physical owner, native order, and actual separately delivered client receipt.
+Effective fees, full life and interval populations are qualified under both
+cross and isolated. Stream-root durable action membership remains open.
+[Report](PHYSICAL_ACTION_CORRECTION_REPORT.md) and [result](physical_action_correction_result.json).
+
 ## Native physical action interval qualification
 
 V6 closes physical-owner static recorded linear actions within the requested

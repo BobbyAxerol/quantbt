@@ -1,5 +1,15 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## V6 recorded linear correction receipts
+
+Keep the receipt/clock handshake and add
+`order_recorded_working_linear_reduction_correction_v1` when a V6 input
+includes authorized recorded corrections. The exact original order and
+physical owner must be present. The current native book provides the
+effective corrected PnL and fee, and V6 uses the last received obligation
+for the action terminal boundary. Static same-currency scope applies.
+[Report](PHYSICAL_ACTION_CORRECTION_REPORT.md) and [result](physical_action_correction_result.json).
+
 ## Explicit V6 action scope
 
 A V6 native audit result supports
