@@ -59845,9 +59845,9 @@ matching the retained wheel pair, exact native identity and 52 existing nodes
 passing on each of source, installed wheel and installed sdist-wheel. A
 separate public literal control passes on all three targets. The initial local
 reader failure is retained. Cleanup rechecked 1,537 protected paths twice and
-leaves zero scratch. Counts are prerequisite evidence. The
-[216-record matrix](../docs/upgrades/ri/ri_coverage_matrix.json) marks RI
-implementation conformance as `NOT_RUN`.
+leaves zero scratch. Counts are prerequisite evidence. The RI-01 matrix marked implementation conformance as `NOT_RUN`.
+The [current 216-record matrix](../docs/upgrades/ri/ri_coverage_matrix.json)
+links later scope-specific receipts. Its baseline records the RI-01 preimage.
 
 **Debt / gaps:** The exact original RFC trials and authorized real-alpha inputs
 remain unavailable for RI. The [pilot registry](../docs/upgrades/ri/ri_pilot_registry.json)
@@ -61569,10 +61569,12 @@ are outside these two technical exit gates. Wider financial profiles,
 policy changes or release require separate approval.
 
 <a id="ri-qualification-mode5-fifteen-steps"></a>
-### Proposed RI coverage qualification and Mode 5 readback — Two phases, fifteen steps
+### RI coverage qualification and Mode 5 readback — Two phases, fifteen steps
 
-**Status** `PROPOSED / OWNER_APPROVAL_PENDING`. Phase 1 covers steps
-1–8 and phase 2 covers steps 9–15. RI starts from `a0635bc` on
+**Status** `APPROVED / PHASE_1_LOCAL_EXIT_COMPLETE`. The owner
+approved both phases and all 15 steps under plan commit `eb2daca`.
+Phase 1 covers steps 1–8 and phase 2 covers steps 9–15. The plan
+was proposed from `a0635bc` on
 `feat/regime-intelligence-v1.2`. The first phase reconciles the coverage
 register and qualifies the synthetic confirmation controls on installed
 artifacts. The second phase closes one Mode 5 evidence gap through
@@ -61653,6 +61655,18 @@ RI-12, release and scientific confirmation retain their own gates.
 [Evidence classes](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#127-v12--ma-trận-từ-fixture-đến-quyết-định-sử-dụng) ·
 [Tracker schema](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#132-implementation-tracker-and-reports) ·
 [Existing confirmation gate](#ri-confirmation-phase-2)
+
+**Phase 1 local exit.** All 216 requirement dispositions are reconciled
+against the guide and scope-bound receipts. Source and both installed
+core targets passed 132 cases each, reopened the retained synthetic
+confirmation and reproduced Quick, Research, APF, both reset panels
+and the native transition report. Q121 /46 `1894309` superseded /45
+before admission. The software receipts contain zero new optimizer
+runs, accounts or independent outcomes. The scientific and inherited
+custody gaps stay open. Phase 2 is already approved.
+[Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
+[Exit report](../docs/upgrades/ri/ri-coverage-installed.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-coverage-installed.json)
 
 <a id="ri-mode5-reset-readback-phase"></a>
 #### Phase 2 — RI-06/08/11 actual Mode 5 reset calibration readback
@@ -61752,7 +61766,7 @@ for the applicable phase. Preserve exact originals, artifacts and
 logs and verify protected hashes and actual free-space changes at
 each exit. [Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md#before-a-run)
 
-**Owner decision requested.** Approve phases 1–2 and all 15 steps as
+**Owner decision.** Both phases and all 15 steps are approved as
 one sequential local goal on RI. Each phase ends with a verification
 report, technical debt, gaps and owners, cleanup and a separate
 commit. Phase 2 starts after the first gate passes under this
