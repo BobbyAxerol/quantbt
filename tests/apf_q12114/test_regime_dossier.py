@@ -33,6 +33,53 @@ def test_example_memory_directory_and_actual_cli(tmp_path):
     assert dossier.data["comparison"]["cohort"]["unknown"] == 1
     for label, state in dossier.data["comparison"]["screen"]["surface"][1]["state_contribution"].items():
         assert label in dossier.markdown() and str(state["new_minus_cash_pnl"]) in dossier.markdown()
+    assert APFRegimeDossier.read_export(root/"cli", expected_id=dossier.identity) == dossier
+
+
+def test_headless_dependence_uses_exact_cells_support_and_bounds(tmp_path, monkeypatch):
+    import matplotlib
+    import matplotlib.pyplot as plt
+    import numpy as np
+    from quantbt.diagnostics.apf.errors import ArchiveSecurityError
+
+    root = tmp_path / "example"
+    dossier = run_example(root)
+    original = APFRegimeDossier.read_export(root / "dossier", expected_id=dossier.identity)
+    with pytest.raises(EvidenceError, match="expected identity"):
+        APFRegimeDossier.read_export(root / "dossier", expected_id="0" * 64)
+    with pytest.raises(ArchiveSecurityError, match="outside protected"):
+        original.plot_dependence(state="B", export=root / "dossier" / "inside.png")
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("a cold figure performed interactive or financial work")
+
+    monkeypatch.setattr(plt, "show", forbidden)
+    monkeypatch.setattr(QuantBTDiagnostics, "compare_regimes", forbidden)
+    monkeypatch.setattr(QuantBTDiagnostics, "prepare_returns", forbidden)
+    figure_numbers, backend = plt.get_fignums(), matplotlib.get_backend()
+    axis_theme = matplotlib.rcParams["axes.facecolor"]
+    png = tmp_path / "correlation.png"
+    figure = original.plot_dependence(state="B", export=png)
+    image, = figure.axes[0].images
+    assert image.get_clim() == (-1., 1.) and image.norm(0.) == .5
+    pairs = dossier.data["comparison"]["log_dependence"]["B"]["pairs"]
+    for pair in pairs:
+        left, right = pair["left"], pair["right"]
+        assert image.get_array()[left, right] == image.get_array()[right, left] == pair["pearson"]["value"]
+        assert figure.quantbt_dependence.data["cells"][left][right] == pair["pearson"]
+    np.testing.assert_array_equal(np.ma.getmaskarray(image.get_array()), np.eye(3, dtype=bool))
+    assert png.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+    assert figure.quantbt_dependence == dossier.plot_dependence(state="B").quantbt_dependence
+    with pytest.raises(FileExistsError):
+        original.plot_dependence(state="B", export=png)
+    with pytest.raises(EvidenceError, match="no retained dependence"):
+        original.plot_dependence(state="UNREGISTERED")
+    low_support = original.plot_dependence(state="UNKNOWN")
+    assert np.ma.getmaskarray(low_support.axes[0].images[0].get_array()).all()
+    assert len(low_support.axes[0].patches) == 9
+    assert any(text.get_text() == "INSUFFICIENT\nN=1" for text in low_support.axes[0].texts)
+    assert plt.get_fignums() == figure_numbers and matplotlib.get_backend() == backend
+    assert matplotlib.rcParams["axes.facecolor"] == axis_theme
 
 
 def test_renderer_reads_original_values_without_execution(monkeypatch, tmp_path):

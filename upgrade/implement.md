@@ -61947,8 +61947,10 @@ owners are recorded by gate.
 <a id="ri-next-ten-phases"></a>
 ### RI remaining qualification — Ten proposed phases, fifty steps
 
-**Status** `PROPOSED / PENDING_OWNER_APPROVAL`. The entry is RI
-`469a5f4`. In the current 216-item register, 113 items have scoped RI
+**Status** `APPROVED / IN_PROGRESS`. The owner approved all ten phases
+and all fifty steps in the active local goal. The proposal entry is RI
+`469a5f4` and execution starts from the plan commit `a51fe3f`.
+In the entry 216-item register, 113 items have scoped RI
 evidence, 12 have upstream or baseline evidence and 91 have no qualified
 receipt. The continuous Mode 5 readback, APF same-capital grid and Quick
 headless chart receipts remain accepted at their recorded scope. Each
@@ -62008,6 +62010,16 @@ and the remaining scratch at each exit.
 <a id="ri-next-p01-charts"></a>
 #### Phase 1 — RI-11 APF dependence and Research figures
 
+**Admitted scope.** Use the latest wheel/CLI dossiers retained by
+the existing RI-12 APF and Research package qualifications. Project
+the APF log-return Pearson cells from `log_dependence` and the
+Research mechanism's observed active time and gap support from
+`REALIZED_EXPOSURE_TIME`. Preserve exact run, comparison, section
+and cutoff references. RI owns these projections and the shared
+dossier readback. The common renderer, economic producers and Q121's
+pending committed risk changes stay under their current owners.
+Use the terminal /48 baseline and preserve the current archive bytes.
+
 1. Pin the last sealed APF comparison and Research dossier, their state,
    units, result pointers, public plotting owner and read-only work budget.
 2. Project the original state-conditioned APF Pearson matrix for a
@@ -62029,6 +62041,16 @@ for the admitted panels. Other chart families retain their coverage.
 [RI-11](#ri-11) ·
 [Guide §9.3 figures](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#93-visualization-set--institutional-reproducible-and-legible) ·
 [Quick reference](#ri-quick-headless-phase) · VIZ-01–06, V11-39, V12-54.
+
+**Local exit complete.** All five steps passed on source, the direct
+wheel and rebuilt sdist wheel with 65 cases per target. The APF and
+Research evidence projections match across targets and the sealed
+dossiers reproduce exactly. Twelve PNG pages were retained with zero
+rendering replays, fitting or optimization. Cleanup reverified 119
+protected paths and left zero scratch. Other chart families and
+real-alpha coverage remain open. Phase 2 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-goal-p01-charts.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-goal-p01-charts.json)
 
 <a id="ri-next-p02-clocks"></a>
 #### Phase 2 — RI-02/03 clocks, regimes and independent axes

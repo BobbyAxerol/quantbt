@@ -56,6 +56,44 @@ def test_public_example_and_cli_export_are_byte_identical(tmp_path, dossier):
     assert data["provenance"]["mechanism"]["refs"]["source"]["source"] == "mechanisms"
     assert data["provenance"]["forward"]["cutoff_ns"] != data["provenance"]["parameter_panel"]["cutoff_ns"]
     assert "INDEPENDENT_CONFIRMATION_REQUIRED" in report.markdown()
+    assert ResearchDossier.read_export(output, expected_id=report.identity) == report
+
+
+def test_headless_exposure_preserves_observed_extrema_and_coverage(dossier, tmp_path, monkeypatch):
+    import matplotlib.pyplot as plt
+
+    root, report, _ = dossier
+    prior_count = plt.get_fignums()
+    reopened = ResearchDossier.read_export(root / "dossier")
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("a cold exposure figure requested source work or display")
+
+    monkeypatch.setattr(plt, "show", forbidden)
+    monkeypatch.setattr(QuantBTDiagnostics, "analyze_regime_mechanism", forbidden)
+    figure = reopened.plot_exposure(export=tmp_path / "exposure.png")
+    panel, = figure.quantbt_view.panels
+    assert panel.series[0].labels == ("CHOP_LIKE", "EFFICIENT")
+    assert panel.series[0].y.tolist() == [1_800_000_000_000, 1_800_000_000_000]
+    assert [artist.get_height() for artist in figure.axes[0].patches] == panel.series[0].y.tolist()
+    metadata = dict(figure.quantbt_view.metadata)
+    assert metadata["dossier_id"] == report.identity and metadata["mechanism_id"] == report.data["section_ids"]["mechanism"]
+    assert metadata["table_ref"].endswith("/REALIZED_EXPOSURE_TIME")
+    assert len(figure.quantbt_export_paths) == len(figure.quantbt_pages)
+    assert all(path.read_bytes().startswith(b"\x89PNG\r\n\x1a\n") for path in figure.quantbt_export_paths)
+
+    data = report.data
+    sections = data["sections"]
+    exposure = sections["mechanism"]["components"]["REALIZED_EXPOSURE_TIME"]
+    exposure.update(status="PARTIAL", reason="REALIZED_EXPOSURE_COVERAGE_GAP")
+    last = exposure["states"][-1]
+    last.update(covered_ns=0, uncovered_ns=last["calendar_ns"], active_ns=None, inactive_ns=None)
+    partial = ResearchDossier.assemble(**{name: Record.of(value) for name, value in sections.items()})
+    partial_panel, = partial.plot_exposure().quantbt_view.panels
+    assert partial_panel.status == "PARTIAL"
+    assert partial_panel.series[0].valid.tolist() == [True, False]
+    assert partial_panel.facts[-1] == ("EFFICIENT", "0/7200000000000 ns observed; 7200000000000 ns unobserved")
+    assert plt.get_fignums() == prior_count
 
 
 def test_tamper_and_unknown_request_fields_fail_before_render(dossier):

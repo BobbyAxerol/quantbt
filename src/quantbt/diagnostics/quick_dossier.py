@@ -2,15 +2,12 @@
 
 from dataclasses import asdict, dataclass, field
 from hashlib import sha256
-from pathlib import Path
 
 from quantbt import __version__
 from quantbt.mode5.dossier.records import Record
 
-from .apf.contracts import integer
-from .apf.errors import ArchiveSecurityError, EvidenceError
-from .apf.exports import write_new_directory
-from .apf.safe_io import ByteBudget, open_root, root_path, strict_json
+from .apf.errors import EvidenceError
+from .apf.exports import read_dossier_export, require_dossier_plot_destination, write_new_directory
 from .research_render import cell
 
 
@@ -131,44 +128,18 @@ class QuickDossier:
     @classmethod
     def read_export(cls, output_root, *, max_bytes=64 * 1024**2):
         """Reopen a caller-authorized Quick export and verify its committed members."""
-        integer(max_bytes, "read byte limit", minimum=1)
-        root = root_path(output_root)
-        budget = ByteBudget(max_bytes)
-        with open_root(root) as directory:
-            marker = directory.read_bytes("COMMITTED", max_bytes=64, budget=budget, expected_bytes=64)
-            envelope = directory.read_bytes("ri_manifest.json", max_bytes=max_bytes, budget=budget)
-            if sha256(envelope).hexdigest().encode() != marker:
-                raise EvidenceError("Quick export manifest differs from the commit marker")
-            manifest = strict_json(envelope)
-            if (type(manifest) is not dict or manifest.get("schema") != _EXPORT_SCHEMA
-                    or manifest.get("dossier_schema") != _SCHEMA):
-                raise EvidenceError("versioned Quick export manifest required")
-            members = manifest.get("members")
-            if type(members) is not dict or set(members) != {"dossier.json", "report.md"}:
-                raise EvidenceError("Quick export must bind the dossier and report")
-            payloads = {}
-            for name, member in members.items():
-                if (type(member) is not dict or type(member.get("bytes")) is not int
-                        or type(member.get("sha256")) is not str):
-                    raise EvidenceError("Quick export member requires exact length and SHA256")
-                payloads[name] = directory.read_bytes(name, max_bytes=max_bytes, budget=budget,
-                    expected_bytes=member["bytes"], expected_sha256=member["sha256"])
-        data = strict_json(payloads["dossier.json"])
-        if type(data) is not dict or data.get("schema") != _SCHEMA or type(data.get("analysis")) is not dict:
-            raise EvidenceError("versioned Quick dossier with an analysis required")
-        dossier = cls(Record.of(data), (root,))
-        if (dossier.to_json().encode() != payloads["dossier.json"] or dossier.identity != manifest.get("dossier_id")
+        record, manifest, root = read_dossier_export(
+            output_root, export_schema=_EXPORT_SCHEMA, dossier_schema=_SCHEMA, max_bytes=max_bytes)
+        data = record.data
+        if (type(data.get("analysis")) is not dict
                 or Record.of(data["analysis"]).identity != data.get("analysis_id")
                 or data.get("analysis_id") != manifest.get("analysis_id")):
             raise EvidenceError("Quick export identities differ from the committed manifest")
-        return dossier
+        return cls(record, (root,))
 
     def plot(self, *, theme="dark", figsize=(14, 9), export=None):
         """Return caller-owned, headless pages of the original Quick state tables."""
-        if export is not None:
-            target = Path(export).resolve()
-            if any(target.is_relative_to(Path(root).resolve()) for root in self.protected_roots):
-                raise ArchiveSecurityError("plot export must be outside protected dossier and evidence roots")
+        require_dossier_plot_destination(export, self.protected_roots)
         from quantbt.viz.domain_renderer import render_domain_view
         from quantbt.viz.domain_ri_quick import quick_view
 

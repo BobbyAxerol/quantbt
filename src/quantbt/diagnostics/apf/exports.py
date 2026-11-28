@@ -6,8 +6,49 @@ from pathlib import Path
 from quantbt.mode5.dossier.records import Record
 
 from .contracts import EvidenceBundle, integer
-from .errors import ArchiveSecurityError, EvidenceConflict, ResourceLimit
-from .safe_io import open_root
+from .errors import ArchiveSecurityError, EvidenceConflict, EvidenceError, ResourceLimit
+from .safe_io import ByteBudget, open_root, root_path, strict_json
+
+
+def read_dossier_export(output_root, *, export_schema, dossier_schema, max_bytes, expected_id=None):
+    """Verify the committed dossier and report from a caller-authorized root."""
+    integer(max_bytes, "read byte limit", minimum=1)
+    root = root_path(output_root)
+    budget = ByteBudget(max_bytes)
+    with open_root(root) as directory:
+        marker = directory.read_bytes("COMMITTED", max_bytes=64, budget=budget, expected_bytes=64)
+        envelope = directory.read_bytes("ri_manifest.json", max_bytes=max_bytes, budget=budget)
+        if sha256(envelope).hexdigest().encode() != marker:
+            raise EvidenceError("dossier export manifest differs from the commit marker")
+        manifest = strict_json(envelope)
+        if (type(manifest) is not dict or manifest.get("schema") != export_schema
+                or manifest.get("dossier_schema") != dossier_schema):
+            raise EvidenceError("versioned dossier export manifest required")
+        members = manifest.get("members")
+        if type(members) is not dict or set(members) != {"dossier.json", "report.md"}:
+            raise EvidenceError("export must bind the dossier and report")
+        payloads = {}
+        for name, member in members.items():
+            if (type(member) is not dict or type(member.get("bytes")) is not int
+                    or type(member.get("sha256")) is not str):
+                raise EvidenceError("export member requires exact length and SHA256")
+            payloads[name] = directory.read_bytes(name, max_bytes=max_bytes, budget=budget,
+                expected_bytes=member["bytes"], expected_sha256=member["sha256"])
+    data = strict_json(payloads["dossier.json"])
+    if type(data) is not dict or data.get("schema") != dossier_schema:
+        raise EvidenceError("versioned dossier record required")
+    record = Record.of(data)
+    if (record.payload.encode() != payloads["dossier.json"] or record.identity != manifest.get("dossier_id")
+            or (expected_id is not None and record.identity != expected_id)):
+        raise EvidenceError("dossier identity differs from the committed or expected identity")
+    return record, manifest, root
+
+
+def require_dossier_plot_destination(export, protected_roots):
+    if export is not None:
+        target = Path(export).resolve()
+        if any(target.is_relative_to(Path(root).resolve()) for root in protected_roots):
+            raise ArchiveSecurityError("plot export must be outside protected dossier and evidence roots")
 
 
 def write_new_directory(output_root, files, *, marker, protected_roots=(), max_bytes=64*1024**2):

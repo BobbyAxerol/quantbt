@@ -37,3 +37,22 @@ Research slice. It can display evidence from the three different cohorts
 together while their metrics and clocks remain scoped to their own populations.
 Forward displays raw Sharpe-label differences; native execution, actual
 activation and independent confirmation require their own receipts.
+
+## Headless realized exposure
+
+Install the `viz` extra. The chart reads original active nanoseconds from
+the mechanism section and displays observed and unobserved interval
+support. A state without observed intervals has no bar value. The full
+mechanism and table identities remain in the chart metadata.
+
+```python
+from quantbt.diagnostics.apf.research_dossier import ResearchDossier
+
+dossier = ResearchDossier.read_export("./ri-research-cli")
+figure = dossier.plot_exposure(export="./realized-exposure.png")
+```
+
+The caller owns the returned figure and its pages in
+`figure.quantbt_pages`. Use `figure.quantbt_export_paths` to find all
+output files after pagination. The chart accepts up to 32 states and
+preserves the dossier bytes, original units and unobserved gaps.

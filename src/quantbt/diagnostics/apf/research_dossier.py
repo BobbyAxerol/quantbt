@@ -6,14 +6,15 @@ from hashlib import sha256
 from quantbt import __version__
 from quantbt.mode5.dossier.records import Record
 
-from .errors import EvidenceError
-from .exports import write_new_directory
+from .errors import EvidenceError, ResourceLimit
+from .exports import read_dossier_export, require_dossier_plot_destination, write_new_directory
 from .regime_dossier import _text
 from .safe_io import ByteBudget, open_root, strict_json
 from ..regime_catalog import _is_sha256
 
 
 _SCHEMA = "quantbt.ri.research_dossier.v1"
+_EXPORT_SCHEMA = "quantbt.ri.research_dossier_export.v1"
 _REQUEST = "quantbt.ri.research_dossier_request.v1"
 _SCOPE = "INDEPENDENT_DECLARED_RESEARCH_COHORTS"
 _SCHEMAS = {
@@ -118,6 +119,27 @@ class ResearchDossier:
     def to_json(self):
         return self.record.payload
 
+    @classmethod
+    def read_export(cls, output_root, *, expected_id=None, max_bytes=64 * 1024**2):
+        """Reopen a caller-authorized Research dossier with its original sections."""
+        record, manifest, root = read_dossier_export(output_root, export_schema=_EXPORT_SCHEMA,
+            dossier_schema=_SCHEMA, max_bytes=max_bytes, expected_id=expected_id)
+        dossier = cls(record, (root,))
+        if dossier.data["section_ids"] != manifest.get("section_ids"):
+            raise EvidenceError("Research sections differ from the committed export")
+        return dossier
+
+    def plot_exposure(self, *, theme="dark", figsize=(14, 9), export=None):
+        """Return headless pages of the realized exposure-time section."""
+        require_dossier_plot_destination(export, self.protected_roots)
+        if (len(figsize) != 2 or any(type(value) not in (int, float) for value in figsize)
+                or not 6 <= figsize[0] <= 20 or not 5 <= figsize[1] <= 16):
+            raise ResourceLimit("exposure figure requires width 6–20 and height 5–16 inches")
+        from quantbt.viz.domain_renderer import render_domain_view
+        from quantbt.viz.domain_ri_research import exposure_view
+
+        return render_domain_view(exposure_view(self), theme=theme, figsize=figsize, export=export)
+
     def markdown(self):
         data = self.data
         sections, sources = data["sections"], data["provenance"]
@@ -161,7 +183,7 @@ class ResearchDossier:
         return "\n".join(lines)
 
     def export(self, output_root, *, max_bytes=64 * 1024**2):
-        payload = dict(schema="quantbt.ri.research_dossier_export.v1", dossier_id=self.identity,
+        payload = dict(schema=_EXPORT_SCHEMA, dossier_id=self.identity,
                        dossier_schema=_SCHEMA, core_version=__version__, section_ids=self.data["section_ids"])
         files = {"dossier.json": self.to_json().encode("utf-8"), "report.md": self.markdown().encode("utf-8")}
         path, _ = _publish(output_root, files, "ri_manifest.json", payload,

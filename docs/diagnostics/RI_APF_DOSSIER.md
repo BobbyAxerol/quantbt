@@ -72,3 +72,23 @@ the blocker and the supported analytical results together. Whole-track
 replay, graphical views and broader presets have separate acceptance.
 [Existing joint account reader](APF_JOINT_REPLAY.md) ·
 [RI-P report](../upgrades/ri/ri-p-04-apf-dossier.md)
+
+## Headless state dependence
+
+Install the `viz` extra. Use a dossier in memory or reopen an authorized
+committed export, including one written by the CLI.
+
+```python
+from quantbt.diagnostics.apf import APFRegimeDossier
+
+dossier = APFRegimeDossier.read_export("./ri-apf-example/cli-dossier")
+figure = dossier.plot_dependence(state="B", export="./state-b-dependence.png")
+```
+
+The chart uses the original common-sample log-return Pearson cells for
+the requested state, with a fixed −1 to +1 range centered at zero. Hatched
+cells carry the original availability status and N. The self diagonal
+has no retained cell. Run keys, cohort, counts, full values and reasons
+are available in `figure.quantbt_dependence.data`. The chart accepts two
+to eight runs and the caller owns the returned figure. A supplied
+`expected_id` pins the reopened dossier to a separately reviewed ID.

@@ -8,9 +8,10 @@ from quantbt.mode5.diagnostics.identity import digest
 from quantbt.mode5.dossier.records import Record
 
 from .errors import EvidenceError
-from .exports import write_new_directory
+from .exports import read_dossier_export, require_dossier_plot_destination, write_new_directory
 
 SCHEMA = "quantbt.apf.regime_dossier.v1"
+_EXPORT_SCHEMA = "quantbt.apf.regime_export.v1"
 
 
 def _text(value):
@@ -57,6 +58,24 @@ class APFRegimeDossier:
 
     def to_json(self):
         return self.record.payload
+
+    @classmethod
+    def read_export(cls, output_root, *, expected_id=None, max_bytes=64 * 1024**2):
+        """Reopen a caller-authorized APF dossier without resolving portfolio sources."""
+        record, manifest, root = read_dossier_export(output_root, export_schema=_EXPORT_SCHEMA,
+            dossier_schema=SCHEMA, max_bytes=max_bytes, expected_id=expected_id)
+        dossier = cls(record, (root,))
+        data = dossier.data
+        if any(data[name] != manifest.get(name) for name in ("comparison_id", "allocation_id")):
+            raise EvidenceError("APF comparison and allocation differ from the committed export")
+        return dossier
+
+    def plot_dependence(self, *, state, theme="light", figsize=(9, 7), export=None):
+        """Return a headless figure of the retained log-return Pearson cells."""
+        require_dossier_plot_destination(export, self.protected_roots)
+        from quantbt.viz.domain_ri_apf import dependence_figure
+
+        return dependence_figure(self, state=state, theme=theme, figsize=figsize, export=export)
 
     def markdown(self):
         data = self.data
@@ -111,7 +130,7 @@ class APFRegimeDossier:
     def export(self, output_root, *, max_bytes=64 * 1024**2):
         files = {"dossier.json": self.to_json().encode(), "report.md": self.markdown().encode()}
         data = self.data
-        manifest = Record.of(dict(schema="quantbt.apf.regime_export.v1", core_version=__version__,
+        manifest = Record.of(dict(schema=_EXPORT_SCHEMA, core_version=__version__,
             dossier_id=self.identity, dossier_schema=SCHEMA, comparison_id=data["comparison_id"],
             allocation_id=data["allocation_id"], snapshot_id=data["comparison"]["snapshot_id"],
             training_snapshot_id=data["allocation"]["plan"]["training_snapshot_id"],

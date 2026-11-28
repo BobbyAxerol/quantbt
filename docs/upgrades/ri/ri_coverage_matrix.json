@@ -949,6 +949,36 @@
         "verification.targets.wheel.chart_proof.financial_replays": 0
       },
       "level": "SCOPED"
+    },
+    "apf-research-headless": {
+      "receipt": "docs/upgrades/ri/ri-goal-p01-charts.json",
+      "receipt_sha256": "0ac2e57f94c2f880f4f98cea16d8429507453a4f8a45e510f1a408f89555a299",
+      "source_artifact_pins": {
+        "q121": "170a59831d996d248edbf7f4f7bc715a3c8c3cf9",
+        "ri": "a51fe3fe419b87c2d5cfbbe3414fa9a33f63ad56",
+        "candidate_commit": "b58ea3f02eff3ade39676234dd8c492b77c76cef",
+        "candidate_tree": "bd8d9fcb317bbbf142ffad3ae511283e7d851213",
+        "overlay_files": [
+          "src/quantbt/diagnostics/apf/exports.py",
+          "src/quantbt/diagnostics/quick_dossier.py",
+          "src/quantbt/diagnostics/apf/regime_dossier.py",
+          "src/quantbt/diagnostics/apf/research_dossier.py",
+          "src/quantbt/viz/domain_ri_apf.py",
+          "src/quantbt/viz/domain_ri_research.py",
+          "tests/apf_q12114/test_regime_dossier.py",
+          "tests/apf_q12114/test_research_dossier.py"
+        ]
+      },
+      "path": "APFRegimeDossier.plot_dependence / ResearchDossier.plot_exposure",
+      "contract_profile": "State common-log Pearson and observed mechanism active-time charts",
+      "data_role": "public synthetic development",
+      "oracle": "Retained artist arrays, exact member and writer parity, −1..+1 midpoint, low support mask and exposure intervals",
+      "observed": "65 tests per source or installed target; 12 retained PNG pages; zero rendering replay, fit or normalization",
+      "exact_receipt_pointers": {
+        "verification.targets.wheel.tests": 65,
+        "verification.targets.wheel.proof.financial_replays": 0
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -3206,7 +3236,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "quick-headless"
+        "quick-headless",
+        "apf-research-headless"
       ],
       "open_items": {
         "owners": [
@@ -3218,7 +3249,8 @@
         "prior_open_receipts": [
           "ri-11-quick-report"
         ],
-        "quick_chart_scope": "Quick categorical charts qualify exact values, missingness, layout and opening availability. Broader dossier and diagnostic figures retain their gates."
+        "quick_chart_scope": "Quick categorical charts qualify exact values, missingness, layout and opening availability. Broader dossier and diagnostic figures retain their gates.",
+        "apf_research_chart_scope": "APF observed dependence and Research realized exposure qualify. Wider chart catalogue and real-alpha usability remain open."
       }
     },
     {
@@ -3229,10 +3261,12 @@
         "RI-11"
       ],
       "expected": "Correlation −1/+1 range, zero center and invalid hatch, no clipped contrast",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "apf-research-headless"
+      ],
       "open_items": {
         "owners": [
           "RI-11"
@@ -3242,7 +3276,8 @@
         },
         "prior_open_receipts": [
           "ri-11-quick-report"
-        ]
+        ],
+        "apf_research_chart_scope": "APF observed dependence and Research realized exposure qualify. Wider chart catalogue and real-alpha usability remain open."
       }
     },
     {
@@ -3311,7 +3346,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "quick-headless"
+        "quick-headless",
+        "apf-research-headless"
       ],
       "open_items": {
         "owners": [
@@ -3323,7 +3359,8 @@
         "prior_open_receipts": [
           "ri-11-quick-report"
         ],
-        "quick_chart_scope": "Quick categorical charts qualify exact values, missingness, layout and opening availability. Broader dossier and diagnostic figures retain their gates."
+        "quick_chart_scope": "Quick categorical charts qualify exact values, missingness, layout and opening availability. Broader dossier and diagnostic figures retain their gates.",
+        "apf_research_chart_scope": "APF observed dependence and Research realized exposure qualify. Wider chart catalogue and real-alpha usability remain open."
       }
     },
     {
@@ -3339,7 +3376,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "ri-11-quick-report:2",
-        "quick-headless"
+        "quick-headless",
+        "apf-research-headless"
       ],
       "open_items": {
         "owners": [
@@ -3349,7 +3387,8 @@
           "RI-11": "Broader report/render presets, plots and application coverage remain open."
         },
         "prior_open_receipts": [],
-        "quick_chart_scope": "Quick categorical charts qualify exact values, missingness, layout and opening availability. Broader dossier and diagnostic figures retain their gates."
+        "quick_chart_scope": "Quick categorical charts qualify exact values, missingness, layout and opening availability. Broader dossier and diagnostic figures retain their gates.",
+        "apf_research_chart_scope": "APF observed dependence and Research realized exposure qualify. Wider chart catalogue and real-alpha usability remain open."
       }
     },
     {
@@ -3624,7 +3663,8 @@
         "research-package",
         "apf-package",
         "current-controls",
-        "quick-headless"
+        "quick-headless",
+        "apf-research-headless"
       ],
       "open_items": {
         "owners": [
@@ -3636,7 +3676,8 @@
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
         "prior_open_receipts": [],
-        "quick_chart_scope": "Quick categorical charts qualify exact values, missingness, layout and opening availability. Broader dossier and diagnostic figures retain their gates."
+        "quick_chart_scope": "Quick categorical charts qualify exact values, missingness, layout and opening availability. Broader dossier and diagnostic figures retain their gates.",
+        "apf_research_chart_scope": "APF observed dependence and Research realized exposure qualify. Wider chart catalogue and real-alpha usability remain open."
       }
     },
     {
@@ -4783,7 +4824,8 @@
       "evidence": [
         "ri-11-quick-report:0",
         "research-package",
-        "quick-headless"
+        "quick-headless",
+        "apf-research-headless"
       ],
       "open_items": {
         "owners": [
@@ -4795,7 +4837,8 @@
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
         "prior_open_receipts": [],
-        "quick_chart_scope": "Quick categorical charts qualify exact values, missingness, layout and opening availability. Broader dossier and diagnostic figures retain their gates."
+        "quick_chart_scope": "Quick categorical charts qualify exact values, missingness, layout and opening availability. Broader dossier and diagnostic figures retain their gates.",
+        "apf_research_chart_scope": "APF observed dependence and Research realized exposure qualify. Wider chart catalogue and real-alpha usability remain open."
       }
     },
     {
@@ -6514,7 +6557,8 @@
         "public-mode5-reset",
         "public-mode5-continuous",
         "apf-multi-size",
-        "quick-headless"
+        "quick-headless",
+        "apf-research-headless"
       ],
       "open_items": {
         "owners": [
@@ -6528,7 +6572,8 @@
         "prior_open_receipts": [],
         "mode5_scope": "Public descriptive reset and continuous legacy pct-equity readbacks are qualified. Additional providers and regime-conditioned selection remain open.",
         "apf_size_scope": "Same-capital modeled size grid qualified. Physical risk or actual slot evidence has separate gates.",
-        "quick_chart_scope": "Quick categorical charts qualify exact values, missingness, layout and opening availability. Broader dossier and diagnostic figures retain their gates."
+        "quick_chart_scope": "Quick categorical charts qualify exact values, missingness, layout and opening availability. Broader dossier and diagnostic figures retain their gates.",
+        "apf_research_chart_scope": "APF observed dependence and Research realized exposure qualify. Wider chart catalogue and real-alpha usability remain open."
       },
       "guide_gate": "P1"
     },
