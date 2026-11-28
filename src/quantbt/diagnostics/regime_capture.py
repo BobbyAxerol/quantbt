@@ -86,7 +86,7 @@ class TargetCaptureRegistration:
                               rows=rows))
 
 
-def qualify_target_capture(registration, capture):
+def qualify_target_capture(registration, capture, *, include_path_score=False):
     """Cold join of a registered native roster, detached capture and returned metrics."""
     if type(registration) is not TargetCaptureRegistration:
         raise TypeError("typed frozen target-capture registration required")
@@ -119,9 +119,11 @@ def qualify_target_capture(registration, capture):
             raise ValueError("original native score matrix bound to the registered batch required")
         if {row.output_ordinal for row in snapshot.rows if row.output_ordinal is not None} != set(range(len(matrix.candidate_id))):
             raise ValueError("capture must account for every original output ordinal")
+    if type(include_path_score) is not bool:
+        raise TypeError("explicit boolean path score option required")
     rows = []
     for planned, captured in zip(frozen.data["rows"], snapshot.rows, strict=True):
-        value = terminal = matrix_status = None
+        value = terminal = matrix_status = path_score = None
         ordinal = captured.output_ordinal
         if matrix is not None and ordinal is not None:
             actual = (int(matrix.candidate_id[ordinal]), int(matrix.fold_id[ordinal]), int(matrix.scenario_id[ordinal]))
@@ -130,6 +132,18 @@ def qualify_target_capture(registration, capture):
             if captured.request_fingerprint is not None and matrix.request_fingerprint[ordinal] != captured.request_fingerprint:
                 raise ValueError("native output mixes request fingerprints")
             matrix_status = int(matrix.status[ordinal])
+            if include_path_score:
+                fields = dict(final_equity=matrix.final_equity, total_fee=matrix.total_fee,
+                              total_funding=matrix.total_funding, total_turnover=matrix.turnover)
+                numbers = {name: float(values[ordinal]) for name, values in fields.items()}
+                result_id = matrix.terminal_fingerprint[ordinal]
+                slot = int(matrix.error_slot[ordinal])
+                path_score = dict(
+                    result_id=result_id if _is_sha256(result_id) else None,
+                    liquidated=bool(matrix.liquidated[ordinal]),
+                    error=matrix.errors[slot] if 0 <= slot < len(matrix.errors) else None,
+                    **{name: number if isfinite(number) else None for name, number in numbers.items()},
+                )
             if captured.outcome == "NATIVE_SUCCESS" and matrix_status == 0:
                 terminal = matrix.terminal_fingerprint[ordinal]
                 if not _is_sha256(terminal):
@@ -138,7 +152,8 @@ def qualify_target_capture(registration, capture):
                 value = observed if isfinite(observed) and not matrix.liquidated[ordinal] else None
         rows.append(planned | dict(input_ordinal=captured.input_ordinal, output_ordinal=ordinal,
             received=captured.received, outcome=captured.outcome, request_fingerprint=captured.request_fingerprint,
-            result_fingerprint=terminal, output_status=matrix_status, objective=value))
+            result_fingerprint=terminal, output_status=matrix_status, objective=value)
+            | ({"path_score": path_score} if include_path_score else {}))
     return Record.of(dict(schema=_SCHEMA, registration_id=frozen.identity,
         plan_fingerprint=snapshot.plan_fingerprint, intent_fingerprint=snapshot.intent_fingerprint,
         runtime_id=str(snapshot.runtime_id), runtime_generation=str(snapshot.runtime_generation), call_id=str(snapshot.call_id),

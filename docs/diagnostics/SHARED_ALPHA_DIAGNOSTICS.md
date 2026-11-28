@@ -198,3 +198,21 @@ coverage = report.data["coverage"]
 New evaluations, geometry estimation, selector changes and forward decisions
 belong to separately authorized workflows.
 [RI-06 implementation and evidence](../../upgrade/implement.md#ri-06)
+
+### Native direct-target reset folds
+
+The existing `AlphaDiagnostics.qualify_regime_panel` reader also accepts
+`quantbt.ri.native_target_reset_paths.v1` for a bank declared as
+`INDEPENDENT_RESET_ENVIRONMENTS`. Request one registered fold per panel.
+The retained path source binds the original direct-target capture
+crosswalk, exact score and compact requests, common reset capital,
+market, artifact, close clock and economic profile. The score capture
+can retain the accounting parity fields through
+`qualify_target_capture(..., include_path_score=True)`.
+
+The reader reduces the original compact account marks through canonical
+no-flow unitization. Terminal, truncated and unavailable paths retain
+their dispositions and cannot receive comparable ranks. The ranking
+channel is descriptive development evidence and uses arithmetic mean net
+simple returns on each state's exact common clock support.
+[Qualified fixture and verification](../upgrades/ri/ri-native-reset-panel.md)

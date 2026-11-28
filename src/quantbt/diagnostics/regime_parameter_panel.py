@@ -1,10 +1,12 @@
-"""Bounded descriptive regime cells over a single frozen continuous-path bank."""
+"""Bounded descriptive regime cells over a frozen continuous bank or one native reset fold."""
 
 from collections import defaultdict
 from math import isclose, isfinite
 from statistics import mean
 
 from quantbt.mode5.dossier.records import Record, require_text
+
+from .regime_native_panel import RESET_PATH, RESET_SCHEMA, project_native_reset
 
 _SCHEMA = "quantbt.ri.regime_parameter_panel.v1"
 _PARTITION = "quantbt.ri.regime_scoring_partition.v1"
@@ -105,21 +107,28 @@ def _retained_path(path, observation, candidate_id, declared, intervals, metric_
     return measured
 
 
-def _paths(raw, *, admitted, rows, declared, intervals, partition_id, budget):
-    _fields(raw, ("schema", "binding", "partition_id", "ledger_snapshot_id", "metric", "paths"))
+def _paths(raw, *, admitted, rows, declared, intervals, partition_id, budget, context):
+    reset = admitted["path_kind"] == RESET_PATH
+    fields = ("schema", "binding", "partition_id", "ledger_snapshot_id", "metric")
+    _fields(raw, fields + (("registration", "capture", "members") if reset else ("paths",)))
     objective = admitted["objective"]
     metric = dict(objective, estimator=_ESTIMATOR, channel=_CHANNEL)
-    if (raw["schema"] != _PATHS or raw["binding"] != _binding(admitted)
+    if (raw["schema"] != (RESET_SCHEMA if reset else _PATHS) or raw["binding"] != _binding(admitted)
             or raw["partition_id"] != partition_id or raw["ledger_snapshot_id"] != admitted["ledger_snapshot_id"]
             or raw["metric"] != metric or (metric["metric_id"], metric["unit"]) != (_METRIC, "decimal_return")):
         raise ValueError("retained path metric, partition or trial ledger differs from its registered contract")
-    _bounded_rows(raw["paths"], budget)
+    if reset:
+        paths, provenance = project_native_reset(
+            raw, admitted=admitted, intervals=intervals, rows=rows, budget=budget, equal=_equal_metric, context=context)
+    else:
+        paths, provenance = raw["paths"], None
+    _bounded_rows(paths, budget)
     eligible = {row["evaluation_id"]: row["candidate_id"] for row in admitted["coverage"]["attempts"]
                 if row["eligibility"] == "ELIGIBLE_RETAINED_SCALAR"}
     observations = {row.evaluation_id: row for row in rows}
     retained = {}
     total = 0
-    for path in raw["paths"]:
+    for path in paths:
         evaluation = path.get("evaluation_id") if type(path) is dict else None
         if type(evaluation) is not str or evaluation not in eligible or evaluation in retained:
             raise ValueError("retained path requires a distinct eligible original evaluation")
@@ -129,7 +138,7 @@ def _paths(raw, *, admitted, rows, declared, intervals, partition_id, budget):
         if total > budget:
             raise ValueError("retained regime sample and cell budget exceeded")
         retained[evaluation] = dict(path_id=Record.of(path).identity, source_ref=path["source_ref"], measured=measured)
-    return retained, metric
+    return retained, metric, provenance
 
 
 def _cell(candidate, evaluation, state, expected, path):
@@ -164,14 +173,15 @@ def _ranks(cells, direction):
 
 
 def describe_regime_panel(owner, admitted, rows, catalog, partition_ref, paths_ref):
-    if admitted["path_kind"] != _PATH:
-        raise ValueError("retained regime cells require the registered continuous account path")
+    if admitted["path_kind"] not in (_PATH, RESET_PATH):
+        raise ValueError("retained regime cells require an explicit supported account path")
     partition = catalog.require_ref(partition_ref)
     budget = owner.budget.max_observations
     declared, intervals = _partition(partition, admitted, budget)
     partition_id = Record.of(partition).identity
-    retained, metric = _paths(catalog.require_ref(paths_ref), admitted=admitted, rows=rows,
-                              declared=declared, intervals=intervals, partition_id=partition_id, budget=budget)
+    retained, metric, provenance = _paths(catalog.require_ref(paths_ref), admitted=admitted, rows=rows,
+                              declared=declared, intervals=intervals, partition_id=partition_id, budget=budget,
+                              context=owner.context)
     members = admitted["coverage"]["candidate_ids"]
     if len(members) * len(declared) > budget:
         raise ValueError("candidate-by-regime grid exceeds the declared report row budget")
@@ -206,4 +216,4 @@ def describe_regime_panel(owner, admitted, rows, catalog, partition_ref, paths_r
                                    disposition="REPRESENTATIVE" if evaluation in representatives
                                    else "SECONDARY_EVALUATION")
                               for evaluation, path in retained.items()],
-                states=states)
+                states=states) | ({"native_reset": provenance} if provenance is not None else {})

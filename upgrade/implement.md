@@ -61410,9 +61410,10 @@ logs and exact artifact and source pins.
 <a id="ri-native-panel-transition-ten-steps"></a>
 ### Proposed RI native panel and transition qualification — Two phases, ten steps
 
-**Status** `PROPOSED / OWNER_APPROVAL_PENDING`. Phase 1 covers steps 1–5
-and phase 2 covers steps 6–10. Both use public synthetic development inputs
-and exact original native outputs. The two phases close specific evidence
+**Status** `APPROVED / PHASE_1_LOCAL_EXIT_COMPLETE`. The owner approved
+both phases and all ten steps on plan commit `3e25047`. Phase 1 covers
+steps 1–5 and phase 2 covers steps 6–10. Both use public synthetic
+development inputs and exact original native outputs. The two phases close specific evidence
 gaps in RI-06 and RI-05 and stop at local qualification.
 
 **Parallel checkpoint.** RI starts from `15636ce` on
@@ -61475,6 +61476,16 @@ and ranks only on comparable support. Full regime-driven selection,
 additional channels and broader profile qualification have their own
 gates. [RI-06](#ri-06) · [RI-12](#ri-12) ·
 [Panel, metric and support guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s06)
+
+**Phase 1 local exit.** Two bounded reset folds qualify through the
+existing panel on both installed targets, with 12 comparable cells.
+The source witness qualifies fold 20 and preserves one original
+materialization gap on fold 10. The synchronized owner is Q121 /43
+`a9f55ed`. RI owns the retained-path and diagnostics adapter.
+The historical and scientific gaps remain open with their respective
+owners. No additional approval is needed to enter phase 2.
+[Verification, debt, gaps and owners](../docs/upgrades/ri/ri-native-reset-panel.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-native-reset-panel.json)
 
 <a id="ri-native-transition-phase-2"></a>
 #### Phase 2 — RI-05/12 native transition costs and observed recovery
