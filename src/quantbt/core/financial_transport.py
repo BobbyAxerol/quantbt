@@ -27,6 +27,7 @@ from .order_financial_revision import CAPABILITY as _ORDER_REVISION_CAPABILITY, 
 from .financial_model_restatement import CAPABILITY as _MODEL_RESTATEMENT_CAPABILITY, required_capabilities as model_restatement_capabilities
 from .financial_claim_revision import CAPABILITY as _CLAIM_REVISION_CAPABILITY, required_capabilities as claim_revision_capabilities
 from .financial_actual_clock import CAPABILITY as _ACTUAL_CLOCK_CAPABILITY
+from .financial_action_receipts import CAPABILITY as _ACTION_RECEIPT_CAPABILITY
 from .order_bar_controller import (CAPABILITY as _BAR_CAPABILITY, AUDIT_CAPABILITY as _BAR_AUDIT_CAPABILITY,
                                    required_capabilities as controller_capabilities)
 from .order_contingent import (CAPABILITY as _CONTINGENT_CAPABILITY,
@@ -67,6 +68,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     _ORDER_REVISION_CAPABILITY,
     _CLAIM_REVISION_CAPABILITY,
     _ACTUAL_CLOCK_CAPABILITY,
+    _ACTION_RECEIPT_CAPABILITY,
     _MODEL_RESTATEMENT_CAPABILITY,
     _BAR_CAPABILITY,
     _BAR_AUDIT_CAPABILITY,

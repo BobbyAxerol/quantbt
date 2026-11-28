@@ -4,6 +4,36 @@ use pyo3::{prelude::*, exceptions::PyValueError, types::{PyDict,PyList}};
 use quantbt_engine::account::carry::FinancialExecutionClockV2;
 use std::sync::Arc;
 const SCHEMA: &str="quantbt.financial-actual-clock.v2";
+const ACTION_RECEIPT_SCHEMA: &str = "quantbt.financial-action-receipt-frontier.v1";
+
+pub(crate) fn action_receipt_frontier_v1<'py>(py: Python<'py>, clock: &FinancialExecutionClockV2)
+    -> PyResult<Option<Bound<'py, PyDict>>> {
+    let Some(receipts) = &clock.action_receipts else { return Ok(None); };
+    let rows = PyList::empty(py);
+    for r in receipts {
+        rows.append((r.event_id, r.source_event_id, r.report_id, r.order_id, r.account,
+            r.received_at, r.dispatch_ordinal))?;
+    }
+    let result = PyDict::new(py);
+    result.set_item("schema", ACTION_RECEIPT_SCHEMA)?;
+    result.set_item("account_owner", clock.account_owner)?;
+    result.set_item("account_generation", clock.account_generation)?;
+    result.set_item("observed_at", clock.observed_at)?;
+    result.set_item("pending_events", clock.pending_events)?;
+    result.set_item("rows", rows)?;
+    Ok(Some(result))
+}
+
+#[pyfunction]
+pub(crate) fn financial_action_receipt_descriptor_v1(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
+    let result = PyDict::new(py);
+    result.set_item("schema", ACTION_RECEIPT_SCHEMA)?;
+    result.set_item("authority", "CausalClock+OrderExecutionStateV1")?;
+    result.set_item("columns", ["event_id", "source_event_id", "report_id", "order_id", "account",
+        "received_at", "dispatch_ordinal"])?;
+    result.set_item("maximum_rows", 4096)?;
+    Ok(result)
+}
 
 pub(crate) fn metadata<'py>(py:Python<'py>, value:&Result<Arc<FinancialExecutionClockV2>,String>,
     status:&str, maximum_rows:usize) -> PyResult<Bound<'py,PyDict>> {

@@ -1,5 +1,17 @@
 # Current OHLCV execution and reporting matrix
 
+## Native recorded linear action receipt
+
+The audit profile for `event_driven(input_mode="orders", backend="rust",
+accounting_backend="native_currency_v1")` now has an opt-in V6 completion
+contract for ordinary recorded linear reduce-only exits on disjoint physical
+owners in one settlement currency. Matching and economic cash use the
+original native journal. Client feedback dispatch supplies terminal times
+and sequences. Physical obligations and unassigned pending work gate the
+closed action population. Its source, wheel and sdist agree. General
+multi-currency, package and shared-account completion remain OPEN.
+[Contract and artifact evidence](PHYSICAL_ACTION_RECEIPT_REPORT.md).
+
 ## Recorded working corrections with native cross and isolated margin /57
 
 [Report](RECORDED_WORKING_MARGIN_REPORT.md), [result](recorded_working_margin_result.json) and [admission](RECORDED_WORKING_MARGIN_ADMISSION.md).

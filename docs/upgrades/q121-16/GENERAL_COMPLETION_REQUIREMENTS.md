@@ -261,3 +261,13 @@ configured margin and multiple strategy ownership stay OPEN.
 correction and actual causal observations reconcile under separate isolated
 and pooled cross owners. General externally acknowledged execution, order
 strategies and package authority, maintenance and portfolio stay OPEN.
+
+### Native receipt-owned physical action timing
+
+The V6 native static single-currency controls strengthen action population,
+async receipt and exact artifact checks. Disjoint cross and isolated cases
+preserve owner-specific native fill, cash, cost and terminal dispatch. Unknown
+pending events, historical V2 boundaries and simultaneous receipt ordering
+are verified separately. General imported/restore, multi-currency package,
+shared-account and explicit interval closure remain OPEN.
+[Report](PHYSICAL_ACTION_RECEIPT_REPORT.md) and [result](physical_action_receipt_result.json).

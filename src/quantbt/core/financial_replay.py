@@ -190,6 +190,10 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
         validate_claim_revision_native(native)
     if type(envelope) is FinancialExecutionRequestV1 and ACTUAL_CLOCK_CAPABILITY in envelope.handshake.required_capabilities:
         validate_actual_clock_native(native)
+    if type(envelope) is FinancialExecutionRequestV1:
+        from .financial_action_receipts import CAPABILITY as RECEIPT_CAPABILITY, validate_native_descriptor as validate_receipt_native
+        if RECEIPT_CAPABILITY in envelope.handshake.required_capabilities:
+            validate_receipt_native(native)
     if model_restatement_requirements:
         validate_model_restatement_native(native)
 

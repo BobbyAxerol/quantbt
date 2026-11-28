@@ -352,6 +352,12 @@ impl CausalClock {
 
     pub(crate) fn registered_event_count_v2(&self) -> usize { self.entries.len() }
 
+    pub(crate) fn registered_dispatch_v1(&self, id: u64) -> Option<(&ClockEventV1, Option<usize>)> {
+        self.entries.get(&EventIdV1(id)).map(|entry| {
+            (&entry.event, entry.dispatched.then_some(entry.dispatch_order))
+        })
+    }
+
     pub const fn frontier(&self) -> Option<ClockInstantV1> {
         self.last
     }

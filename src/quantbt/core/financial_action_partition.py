@@ -11,7 +11,7 @@ OWNED_SPOT_CASH_RULE_V1 = 'OWNED_NATIVE_SPOT_CASH_AND_TERMINAL_RECEIPT_V1'
 OWNED_SPOT_CONVERSION_RULE_V1 = 'OWNED_NATIVE_SPOT_CONVERSION_AND_TERMINAL_RECEIPT_V1'
 
 
-def partition_pending(pages, scope, all_accounts, terminal, currency):
+def partition_pending(pages, scope, all_accounts, terminal, currency, *, assign_receipts=False):
     """Unattributed future work blocks completion; it is never silently assigned."""
     selected = set(scope.accounts)
     pending = []
@@ -42,7 +42,7 @@ def partition_pending(pages, scope, all_accounts, terminal, currency):
                 'transfer claim refers to an undeclared physical owner')
         if row['count'] and selected.intersection((row['from'], row['to'])):
             pending.append('transfer:' + str(row['claim_id']))
-    if 'carry.frontier' in sections and any(row['pending_events'] for row in pages.rows('carry.frontier')):
+    if not assign_receipts and 'carry.frontier' in sections and any(row['pending_events'] for row in pages.rows('carry.frontier')):
         pending.append('carry:unassigned-future-events')
     return pending
 
@@ -56,13 +56,20 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
     from ..metrics.reporting.ledger_inputs import LedgerObservations, RecordedOutcome
 
     plan, executed = binding.plan, binding.executed
-    from .financial_action_plan import FinancialActionPlanV3, FinancialActionPlanV4, FinancialActionPlanV5
+    from .financial_action_plan import FinancialActionPlanV3, FinancialActionPlanV4, FinancialActionPlanV5, FinancialActionPlanV6
     package_owned = type(plan) in (FinancialActionPlanV3, FinancialActionPlanV4, FinancialActionPlanV5)
     package_cash = None
     intermediate = type(plan) is FinancialActionPlanV5
+    receipt_authority = type(plan) is FinancialActionPlanV6
+    receipts = None
     validate_financial_units(result.metadata, pages, plan.reporting_currency)
     from .financial_action_fx import selected_action_fx_sources
     fx_sources = selected_action_fx_sources(result, history)
+    if receipt_authority:
+        if history is not None or fx_sources is not None:
+            raise OutcomeUnavailable('physical receipt actions require their original single-currency journal')
+        from .financial_action_receipts import collect_action_receipts
+        receipts = collect_action_receipts(result, executed, pages, plan.accounts)
     opening_ns = executed.request.opening_ns
     history_metadata = None
     if type(plan) in (FinancialActionPlanV4, FinancialActionPlanV5):
@@ -113,6 +120,8 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
         identity_parts.extend((authority, package_cash.order_identity))
     elif package_owned:
         identity_parts.append(PACKAGE_NET_PNL_RULE_V1)
+    if receipts is not None:
+        identity_parts.append(receipts.identity)
     if history_metadata is not None:
         identity_parts.append(history_metadata['identity'])
     if fx_metadata is not None:identity_parts.append(fx_metadata['identity'])
@@ -146,7 +155,13 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
                 fx_scope=fx.for_scope(scope.accounts)
                 reporting_net-=fx_scope['foreign_capital_count']+fx_scope['opening_foreign_count']
                 fee_cost=fx_scope['fee_count'];funding_cost=-fx_scope['funding_count']
-            pending = partition_pending(pages, scope, set(plan.accounts), terminal, currency)
+            pending = partition_pending(pages, scope, set(plan.accounts), terminal, currency,
+                                        assign_receipts=receipt_authority)
+            if receipts is not None:
+                receipt_pending, terminal_receipt = receipts.for_accounts(scope.accounts)
+                pending += receipt_pending
+                if terminal_receipt is not None:
+                    terminal_at, terminal_sequence = terminal_receipt
             if fx is None and foreign.requires_capital_basis(scope.accounts,currency):
                 pending.append('capital:foreign-flow-conversion-basis-unavailable')
             pending += order_pending[scope.action_id]
@@ -169,13 +184,14 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
             # quote cash spend is not a realized loss. V3 certifies whole-action
             # net only after native obligations and actor knowledge are complete.
             action_id=scope.action_id, net_pnl=_amount(reporting_net, quantum)
-                if completed or not package_owned and fx is None else None,
+                if completed or not (package_owned or receipt_authority) and fx is None else None,
             # Foreign fees are retained in their own native vector. Real conversion
             # already affects report-currency cash; a guessed FX fee is forbidden.
             allocated_fee=_amount(fee_cost,quantum) if fee_cost is not None else None,
             allocated_funding_cost=_amount(funding_cost,quantum) if funding_cost is not None else None,
             close_reason=('NATIVE_PACKAGE_SPOT_CASH_AND_TERMINAL_RECEIPT_COMPLETE' if package_cash is not None else
                 'NATIVE_OBLIGATIONS_AND_HISTORICAL_FX_BASIS_COMPLETE' if fx is not None else
+                'PHYSICAL_NATIVE_CASH_AND_ACTUAL_CLIENT_RECEIPT_COMPLETE' if receipt_authority else
                 'NATIVE_OBLIGATIONS_AND_ACTUAL_CONVERSION_COMPLETE') if completed else None))
         rosters.append(ActionRosterV2(
             action_id=scope.action_id, outcome_ids=(row_id,), shared_net_adjustment=0.,
@@ -195,7 +211,8 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
         producer='native_owned_spot_package_converted_actions_v1' if intermediate else
             'native_owned_spot_package_actions_v1' if package_cash is not None else
             'native_package_partitioned_actions_v2' if package_owned else
-            'native_partitioned_actions_with_fx_basis_v1' if fx is not None else 'native_partitioned_actions_v2',
+            'native_partitioned_actions_with_fx_basis_v1' if fx is not None else
+            'native_physical_action_receipts_v1' if receipt_authority else 'native_partitioned_actions_v2',
         profile='all_native_obligations_and_observed_fx_basis_v1' if fx is not None else plan.completion,
         ledger='complete', retained_rows=len(rows), dropped_rows=0)
     ledger = LedgerObservations(records=tuple(rows), coverage=coverage, matching='recorded_lot',
@@ -212,7 +229,8 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
     return dict(status='available', reason=None, population=(
         'predeclared_owned_native_spot_packages' if package_cash is not None else 'predeclared_physical_account_actions'),
         source_identity=source_identity, result_identity=source_identity,
-        source=dict(schema='quantbt.financial-action-source.v7' if intermediate else
+        source=dict(schema='quantbt.financial-action-source.v8' if receipt_authority else
+            'quantbt.financial-action-source.v7' if intermediate else
             'quantbt.financial-action-source.v6' if package_cash is not None else
             'quantbt.financial-action-source.v5' if package_owned else
             'quantbt.financial-action-source.v3' if fx is not None else 'quantbt.financial-action-source.v2', plan_identity=plan.identity,
@@ -226,6 +244,8 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
                 'ACTUAL_NATIVE_CONVERSION_FOREIGN_CASH_REMAINS_PENDING',
             costs='SIGNED_NATIVE_CASH_BUCKETS_ONCE_CAPITAL_EXCLUDED',
             funding_attribution=funding.to_metadata(),foreign_activity=foreign.to_metadata(),
+            **(dict(receipt_frontier_identity=receipts.identity, unassigned_pending_events=receipts.unknown_pending)
+               if receipts is not None else {}),
             **(dict(fx_basis=fx_metadata,fx_execution_sources=[s.to_metadata() for s in fx_sources]) if fx is not None else {}),
             **({'history': history_metadata} if history_metadata is not None else {}),
             membership='BEFORE_BOUND_PACKAGE_ORDER_AND_ACTUAL_RECEIPT' if package_cash is not None else

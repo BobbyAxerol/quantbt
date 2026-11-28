@@ -1,5 +1,15 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Native action receipt qualification
+
+The latest local receipt lane joins the original order/account feedback to
+the actual causal dispatch on disjoint physical accounts. V6 records the
+true terminal receipt and keeps unknown obligations conservative. V2 historical
+completion remains horizon-based. Use the report's separate exact source,
+wheel and sdist evidence before broadening support. The open general
+requirements and CI/release hold remain active.
+[Report](PHYSICAL_ACTION_RECEIPT_REPORT.md) and [result](physical_action_receipt_result.json).
+
 **Recorded working corrections with native cross and isolated margin /57, 28 November 2026 UTC.**
 [Report](RECORDED_WORKING_MARGIN_REPORT.md), [result](recorded_working_margin_result.json) and [admission](RECORDED_WORKING_MARGIN_ADMISSION.md).
 Keep the original fixed-risk refusal. The new recorded source composes

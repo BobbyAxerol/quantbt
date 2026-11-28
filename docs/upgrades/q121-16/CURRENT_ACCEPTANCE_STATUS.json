@@ -12857,6 +12857,15 @@
     "status": "PARTIAL_NO_EXCEPTION_APPROVED"
   },
   "phase_id": "Q121-16",
+  "physical_action_receipt": {
+    "general_status": "OPEN",
+    "report": "PHYSICAL_ACTION_RECEIPT_REPORT.md",
+    "result": "physical_action_receipt_result.json",
+    "result_sha256": "761c611e87980e698b1fe154e57295817f168f332fe632ac7c44d2c3f541fa8a",
+    "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "pooled_cross_hedge": {
     "full_inherited_custody_passed": false,
     "report": "docs/upgrades/q121-16/POOLED_CROSS_HEDGE_REPORT.md",

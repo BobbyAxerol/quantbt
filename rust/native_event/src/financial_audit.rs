@@ -121,6 +121,12 @@ impl FinancialAuditOutputV1 {
             crate::financial_clock::metadata(py,value,self.request_status,self.plan.maximum_auxiliary_rows)).transpose()
     }
 
+    pub(crate) fn action_receipt_frontier_v1<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
+        let clock = self.observed.clock.as_ref().and_then(|value| value.as_ref().ok());
+        clock.filter(|clock| clock.complete_owner && self.request_status == "COMPLETE")
+            .map_or(Ok(None), |clock| crate::financial_clock::action_receipt_frontier_v1(py, clock))
+    }
+
     pub(crate) fn actual_clock_page_v2<'py>(&self, py: Python<'py>, section: &Bound<'py, PyAny>,
         start: &Bound<'py, PyAny>, limit: &Bound<'py, PyAny>, cells: &Bound<'py, PyAny>) -> PyResult<Bound<'py, PyDict>> {
         let (section,start,limit,cells)=crate::financial_audit_request::page_arguments(section,start,limit,cells,self.plan)?;

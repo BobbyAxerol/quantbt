@@ -31,6 +31,17 @@ pub struct FinancialRootClockV2 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+pub struct FinancialActionReceiptV1 {
+    pub event_id: u64,
+    pub source_event_id: u64,
+    pub report_id: u64,
+    pub order_id: Option<u64>,
+    pub account: Option<u32>,
+    pub received_at: i64,
+    pub dispatch_ordinal: Option<usize>,
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub struct FinancialExecutionClockV2 {
     pub account_owner: u64,
     pub account_generation: u64,
@@ -43,9 +54,49 @@ pub struct FinancialExecutionClockV2 {
     pub root_mapping_complete: bool,
     pub events: Vec<FinancialClockEventV2>,
     pub roots: Vec<FinancialRootClockV2>,
+    pub action_receipts: Option<Vec<FinancialActionReceiptV1>>,
 }
 
 impl CarrySessionV1 {
+    fn capture_action_receipts_v1(&self, budget: usize) -> Option<Vec<FinancialActionReceiptV1>> {
+        let order = self.order_execution.as_ref()?;
+        if !matches!(order.risk_observations,
+            Some(crate::orders::execution_v1::OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1)) {
+            return None;
+        }
+        let count = order.reports.len().checked_add(order.account_reports.len())?;
+        if count > budget.min(4096) {
+            return None;
+        }
+        let receipt = |event_id, cause, report_id, order_id, account, received_at, delivered| {
+            let (event, dispatch_ordinal) = self.clock.registered_dispatch_v1(event_id)?;
+            if event.actor != ActorV1::Client || event.phase != ClockPhaseV1::Feedback
+                || event.times.received.0 != received_at || event.causes.as_slice() != [EventIdV1(cause)]
+                || delivered != dispatch_ordinal.is_some()
+            {
+                return None;
+            }
+            Some(FinancialActionReceiptV1 { event_id, source_event_id: cause, report_id,
+                order_id, account, received_at, dispatch_ordinal })
+        };
+        let mut rows = Vec::with_capacity(count);
+        for entry in order.reports.values() {
+            let report = &entry.report;
+            rows.push(receipt(entry.feedback_event_id, entry.cause, report.report_id,
+                Some(report.order_id), report.account.map(|account| account.0), report.received_at,
+                entry.delivered)?);
+        }
+        for entry in order.account_reports.values() {
+            let report = &entry.report;
+            let mut owners = entry.effects.balances.iter().map(|effect| effect.key.0)
+                .chain(entry.effects.positions.iter().map(|effect| effect.key.0));
+            let account = owners.next().filter(|first| owners.all(|owner| owner == *first));
+            rows.push(receipt(entry.feedback_event_id, report.source_event_id, report.report_id,
+                None, account.map(|account| account.0), report.received_at, entry.delivered)?);
+        }
+        Some(rows)
+    }
+
     pub fn capture_execution_clock_v2(&self, observed_at: i64, max_rows: usize)
         -> FinancialResult<Option<FinancialExecutionClockV2>> {
         if self.retention != FinancialRetentionV1::Audit { return Ok(None); }
@@ -129,10 +180,11 @@ impl CarrySessionV1 {
                 binding: bound.map_or("UNMAPPED",|row|row.2) });
         }
         let root_mapping_complete = roots.iter().all(|root| root.event_id.is_some());
+        let action_receipts = self.capture_action_receipts_v1(max_rows - registered - root_count - package_rows);
         Ok(Some(FinancialExecutionClockV2 { account_owner:self.account.owner,
             account_generation:self.account.generation,last_committed_operation:self.account.last_committed,
             last_available_at:self.account.last_available_at,observed_at,registered_events:registered,
             pending_events:self.clock.pending_len(),complete_owner:!self.poisoned && !self.account.poisoned(),
-            root_mapping_complete,events,roots }))
+            root_mapping_complete,events,roots,action_receipts }))
     }
 }

@@ -57354,6 +57354,16 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native physical action receipt boundary /2026-11-28UTC.**
+[Admission](../docs/upgrades/q121-16/PHYSICAL_ACTION_RECEIPT_ADMISSION.md),
+[report](../docs/upgrades/q121-16/PHYSICAL_ACTION_RECEIPT_REPORT.md) and
+[result](../docs/upgrades/q121-16/physical_action_receipt_result.json).
+The native V6 opt-in uses actual client dispatch and physical owner to close
+static ordinary linear actions in one currency. Exact isolated and cross
+controls retain economic fills, cash, fees and receipt chronology across
+source, installed wheel and sdist. General action intervals, async and
+shared/cross-currency owner composition remain OPEN.
+
 **Recorded working linear corrections under gross margin /2026-11-28UTC.**
 [Admission](../docs/upgrades/q121-16/RECORDED_WORKING_MARGIN_ADMISSION.md),
 [report](../docs/upgrades/q121-16/RECORDED_WORKING_MARGIN_REPORT.md) and

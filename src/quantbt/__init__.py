@@ -61,6 +61,7 @@ _LAZY_EXPORTS = {
     "FinancialActionPlanV3": (".core.financial_action_plan", "FinancialActionPlanV3"),
     "FinancialActionPlanV4": (".core.financial_action_plan", "FinancialActionPlanV4"),
     "FinancialActionPlanV5": (".core.financial_action_plan", "FinancialActionPlanV5"),
+    "FinancialActionPlanV6": (".core.financial_action_plan", "FinancialActionPlanV6"),
     "FinancialActionScopeV1": (".core.financial_action_plan", "FinancialActionScopeV1"),
     "FinancialActionFxPolicyV1": (".core.financial_fx_fixing", "FinancialActionFxPolicyV1"),
     "NautilusCandleExecutionV1": (".core.nautilus_candle", "NautilusCandleExecutionV1"),

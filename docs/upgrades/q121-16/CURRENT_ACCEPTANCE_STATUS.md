@@ -1,5 +1,16 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native physical action receipt boundary
+
+The opt-in `FinancialActionPlanV6` qualifies ordinary native recorded linear
+exits in one settlement currency. A pending Beta receipt leaves already
+received Alpha eligible. At horizon 17 Alpha closes at
+14 and Beta stays open. At horizon 35 the terminal times are 14 and 31. Equal receipt timestamps
+retain the actual native sequence. Independent cross and isolated controls
+and fee allocation are covered under the original cash journal. General
+async action composition and scoped intervals remain OPEN.
+[Report](PHYSICAL_ACTION_RECEIPT_REPORT.md) and [result](physical_action_receipt_result.json).
+
 **Recorded working corrections with native cross and isolated margin /57, 28 November 2026 UTC.**
 [Report](RECORDED_WORKING_MARGIN_REPORT.md), [result](recorded_working_margin_result.json) and [admission](RECORDED_WORKING_MARGIN_ADMISSION.md).
 The opt-in native recorded owner reports actual committed prices through

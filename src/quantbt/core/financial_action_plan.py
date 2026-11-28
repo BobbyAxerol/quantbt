@@ -76,6 +76,66 @@ class FinancialActionPlanV2:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class FinancialActionPlanV6:
+    """Disjoint linear recorded-order actions closed by actual client dispatch."""
+
+    actions: tuple[FinancialActionScopeV1, ...]
+    reporting_currency: int
+    completion: str = 'physical_cash_and_actual_client_receipt_v1'
+    schema: str = field(default='quantbt.financial-action-plan.v6', init=False)
+
+    def __post_init__(self):
+        _require(type(self) is FinancialActionPlanV6, 'exact financial action plan V6 required')
+        FinancialActionPlanV2(actions=self.actions, reporting_currency=self.reporting_currency)
+        _require(self.completion == 'physical_cash_and_actual_client_receipt_v1'
+                 and all(scope.package_id is None for scope in self.actions),
+                 'V6 requires physical account actions with actual client receipt')
+
+    @property
+    def accounts(self):
+        return tuple(account for scope in self.actions for account in scope.accounts)
+
+    @property
+    def identity(self):
+        self.__post_init__()
+        return hashlib.sha256(_encode(asdict(self))).hexdigest()
+
+    def validate_request(self, request):
+        from .financial_action_receipts import CAPABILITY
+        from .financial_actual_clock import CAPABILITY as CLOCK_CAPABILITY
+        from .financial_audit import FinancialAuditedReplayRequestV2
+        from .financial_transport import FinancialExecutionRequestV1
+        from .order_risk_observations import RecordedOrderRiskObservationPlanV1
+
+        self.__post_init__()
+        _require(type(request) is FinancialExecutionRequestV1
+                 and type(request.financial) is FinancialAuditedReplayRequestV2
+                 and {CAPABILITY, CLOCK_CAPABILITY}.issubset(request.handshake.required_capabilities),
+                 'V6 requires an audited typed native request with actual clock and receipt capabilities')
+        FinancialActionPlanV2(actions=self.actions, reporting_currency=self.reporting_currency).validate_request(request)
+        component = request.financial
+        bundle = component.order_bundle
+        _require(component.reporting_currency == 0 and len(component.currencies) == 1
+                 and all(instrument.product == 'linear' for instrument in component.instruments)
+                 and not (component.opening_positions or component.opening_reservations
+                          or component.opening_transfer_claims or component.product_bundle
+                          or component.observation_plan or component.risk_request
+                          or component.carry_bundle is not None and component.carry_bundle.events)
+                 and all(currency == 0 and counts[0] >= 0 and not any(counts[1:])
+                         for _, currency, counts in component.opening_balances)
+                 and all(op.kind == 'position_fill' for op in component.operations),
+                 'V6 requires one settlement currency, clean opening cash and position-fill-only accounting')
+        _require(bundle is not None and type(bundle.risk_observation_plan) is RecordedOrderRiskObservationPlanV1
+                 and not (bundle.decision_times or bundle.business_response_plan or bundle.fee_profiles or bundle.definition_events)
+                 and bundle.scheduled_commands and bundle.recorded_reports
+                 and all(row.command.action == 'place' and row.command.reduce_only
+                         for row in bundle.scheduled_commands)
+                 and all(row.operation is not None and row.operation.kind == 'position_fill'
+                         for row in bundle.recorded_reports),
+                 'V6 requires static reduce-only placements and original recorded exit fills')
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class FinancialActionPlanV3:
     """Native package and actor authority on disjoint physical accounts.
 

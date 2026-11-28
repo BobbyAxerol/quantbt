@@ -1,5 +1,19 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Opt in to native action completion at client receipt
+
+For typed audited static ordinary recorded linear exits in one settlement
+currency, use `FinancialActionPlanV6` as the endpoint's `outcome_plan`.
+Preserve the existing required capabilities and include
+`financial_actual_clock_v2` and `financial_action_receipt_frontier_v1` in the
+`FinancialExecutionRequestV1` handshake. Declare disjoint physical accounts
+with `FinancialActionScopeV1` and omit the package label. V6 uses the native
+receipt and causal dispatch sequence for the terminal boundary, and the
+selected horizon for observation and report availability. Historical V2
+results retain their original completion semantics. The before-execution
+V6 contract currently covers complete-lifetime results.
+[Contract, tested inputs and timing](PHYSICAL_ACTION_RECEIPT_REPORT.md).
+
 **Recorded working corrections with native cross and isolated margin /57, 28 November 2026 UTC.**
 [Report](RECORDED_WORKING_MARGIN_REPORT.md), [result](recorded_working_margin_result.json) and [admission](RECORDED_WORKING_MARGIN_ADMISSION.md).
 Use `RecordedOrderRiskObservationPlanV1` from `quantbt.core.order_risk_observations`
