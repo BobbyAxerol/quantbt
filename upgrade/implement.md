@@ -62286,6 +62286,25 @@ zero scratch. No further approval is needed for the verified slice.
 <a id="ri-next-p06-policy"></a>
 #### Phase 6 — RI-07/08 forward development and opt-in Mode 4/5 contract
 
+**Admission and owner scope.** Requalify the exact prior owner-approved
+Mode 4 C0/C1 recipe on its retained public Rust development pair.
+The setup uses the same five monthly origins, carried capital, cost
+profile and eight ordered attempts per fold. Keep the active observer,
+the completed-close efficiency rule and native IS anchor fallback.
+The original registration supplies the recipe decision. A prospective
+new recipe or forward cohort still requires methodology-owner
+admission. No new evaluator launch or held-out look is in this lane.
+Test the current source and exact core installations for cold original
+account and decision readback, future mutations and unmatched origins.
+Q121 /50 `fd2ab29` owns the native financial routes and the detached
+`f2636b3` checkout owns capture. The current package conversion work
+uses the spot financial paths. Mode 4 retains scheduling and QMS
+selection. RI owns the readback and coverage. Stage the terminal base
+first. Forecast 176 MiB total incremental disk, including 32 MiB
+retained, 5 GiB reserve, one worker, 1 GiB RSS and 240 seconds per
+command. Inventory applies only to the isolated source, exact
+reinstallations and test caches in the phase attempt scratch.
+
 26. Freeze a development-only recipe on one eligible public Mode 4 or
     Mode 5 route. Resolve the objective, anchor, activation, support,
     fallback, action scope and scheduler with the methodology owner.
@@ -62311,6 +62330,19 @@ methodology-owner decision in step 26 is required before execution.
 [Forward guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
 [Mode 4/5 guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-08--existing-mode4mode5-coupling-no-new-optimizer) ·
 V12-20–24, V12-26, V12-43, V12-57, V12-58, V12-62.
+
+**Local exit and open evidence.** Four local readback steps qualify
+the original approved recipe, five matched development origins,
+10 decision and observer revision pairs, 40 ordered trials and
+96 physical fills per arm. The original C1−C0 result is 0 USD on
+that synthetic cohort. Source and both exact installed targets on
+/50 passed 114 cases each. The /51 affected source rerun passed 114
+and reproduced the same report. The prospective launch in step 30
+remains open for methodology-owner selection and cohort admission.
+The independent protocol has zero outcome reads and zero looks.
+Phase 7 has advance approval.
+[Report](../docs/upgrades/ri/ri-goal-p06-forward-readback.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-goal-p06-forward-readback.json)
 
 <a id="ri-next-p07-risk"></a>
 #### Phase 7 — RI-09 APF native risk timeline
