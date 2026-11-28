@@ -868,6 +868,33 @@
         "verification.targets.sdist-wheel.qualifying_pytest_cases": 108
       },
       "level": "SCOPED"
+    },
+    "public-mode5-continuous": {
+      "receipt": "docs/upgrades/ri/ri-mode5-continuous-readback.json",
+      "receipt_sha256": "0f4ad2cbdb00230ead395b8272bf06d87cdaaeaf94d855ab2197c73e1004c0c6",
+      "source_artifact_pins": {
+        "q121": "4953139a4822fa2115da31b1fe3c504ab00a22f8",
+        "ri": "0acda561ac442be172f9cf825cd144d1370c7b8a",
+        "candidate_commit": "09c16c48c3aff48cd678648469bd205189b88e12",
+        "candidate_tree": "fae65f8468fb237e5895558c4b63359ac1def71f",
+        "overlay_files": [
+          "src/quantbt/diagnostics/regime_mode5_panel.py",
+          "src/quantbt/diagnostics/regime_mode5_continuous.py",
+          "src/quantbt/diagnostics/regime_parameter_panel.py",
+          "tests/mode5/test_ri_mode5_continuous_panel.py",
+          "tests/mode5/test_continuous_runtime.py"
+        ]
+      },
+      "path": "QuantBTEndpoint.walk_forward / ContinuousMode5Calibration / AlphaDiagnostics.qualify_regime_panel",
+      "contract_profile": "MODE5_ORIGINAL_ENDPOINT_DAILY_CONTINUOUS_V1, legacy pct-equity, sequential",
+      "data_role": "public synthetic full-development",
+      "oracle": "Daily ratios of original stored marks across the year boundary and control of exact preload scope",
+      "observed": "Three candidates, 32 scored days and 6 comparable cells; zero year resets and report financial replay",
+      "exact_receipt_pointers": {
+        "verification.scope.scored_bars": 768,
+        "verification.targets.wheel.comparable_cells": 6
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -1874,7 +1901,8 @@
         "research-panel",
         "native-capture",
         "reset-panel",
-        "public-mode5-reset"
+        "public-mode5-reset",
+        "public-mode5-continuous"
       ],
       "open_items": {
         "owners": [
@@ -1884,7 +1912,7 @@
           "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open."
         },
         "prior_open_receipts": [],
-        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
+        "mode5_scope": "Public descriptive reset and continuous legacy pct-equity readbacks are qualified. Additional providers and regime-conditioned selection remain open."
       }
     },
     {
@@ -2096,7 +2124,8 @@
         "ri-06-evidence-report:0",
         "research-panel",
         "reset-panel",
-        "public-mode5-reset"
+        "public-mode5-reset",
+        "public-mode5-continuous"
       ],
       "open_items": {
         "owners": [
@@ -2106,7 +2135,7 @@
           "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open."
         },
         "prior_open_receipts": [],
-        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
+        "mode5_scope": "Public descriptive reset and continuous legacy pct-equity readbacks are qualified. Additional providers and regime-conditioned selection remain open."
       }
     },
     {
@@ -2519,7 +2548,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "mode5-inventory",
-        "public-mode5-reset"
+        "public-mode5-reset",
+        "public-mode5-continuous"
       ],
       "open_items": {
         "owners": [
@@ -2529,7 +2559,7 @@
           "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
         },
         "prior_open_receipts": [],
-        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
+        "mode5_scope": "Public descriptive reset and continuous legacy pct-equity readbacks are qualified. Additional providers and regime-conditioned selection remain open."
       }
     },
     {
@@ -2594,7 +2624,8 @@
         "mode4-pair",
         "native-capture",
         "reset-panel",
-        "public-mode5-reset"
+        "public-mode5-reset",
+        "public-mode5-continuous"
       ],
       "open_items": {
         "owners": [
@@ -2604,7 +2635,7 @@
           "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
         },
         "prior_open_receipts": [],
-        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
+        "mode5_scope": "Public descriptive reset and continuous legacy pct-equity readbacks are qualified. Additional providers and regime-conditioned selection remain open."
       }
     },
     {
@@ -3464,7 +3495,8 @@
       "evidence": [
         "mode5-inventory",
         "mode4-pair",
-        "public-mode5-reset"
+        "public-mode5-reset",
+        "public-mode5-continuous"
       ],
       "open_items": {
         "owners": [
@@ -3474,7 +3506,7 @@
           "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
         },
         "prior_open_receipts": [],
-        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
+        "mode5_scope": "Public descriptive reset and continuous legacy pct-equity readbacks are qualified. Additional providers and regime-conditioned selection remain open."
       }
     },
     {
@@ -3692,7 +3724,8 @@
         "confirmation-engineering",
         "reset-panel",
         "current-controls",
-        "public-mode5-reset"
+        "public-mode5-reset",
+        "public-mode5-continuous"
       ],
       "open_items": {
         "owners": [
@@ -3702,7 +3735,7 @@
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
         "prior_open_receipts": [],
-        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
+        "mode5_scope": "Public descriptive reset and continuous legacy pct-equity readbacks are qualified. Additional providers and regime-conditioned selection remain open."
       }
     },
     {
@@ -4869,7 +4902,8 @@
         "ri-06-evidence-report:0",
         "research-panel",
         "reset-panel",
-        "public-mode5-reset"
+        "public-mode5-reset",
+        "public-mode5-continuous"
       ],
       "open_items": {
         "owners": [
@@ -4883,7 +4917,7 @@
           "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
         },
         "prior_open_receipts": [],
-        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
+        "mode5_scope": "Public descriptive reset and continuous legacy pct-equity readbacks are qualified. Additional providers and regime-conditioned selection remain open."
       },
       "guide_gate": "P0"
     },
@@ -4907,7 +4941,8 @@
         "ri-11-quick-report:1",
         "research-panel",
         "reset-panel",
-        "public-mode5-reset"
+        "public-mode5-reset",
+        "public-mode5-continuous"
       ],
       "open_items": {
         "owners": [
@@ -4923,7 +4958,7 @@
           "RI-11": "Broader report/render presets, plots and application coverage remain open."
         },
         "prior_open_receipts": [],
-        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
+        "mode5_scope": "Public descriptive reset and continuous legacy pct-equity readbacks are qualified. Additional providers and regime-conditioned selection remain open."
       },
       "guide_gate": "P0"
     },
@@ -4976,7 +5011,8 @@
         "research-panel",
         "native-capture",
         "reset-panel",
-        "public-mode5-reset"
+        "public-mode5-reset",
+        "public-mode5-continuous"
       ],
       "open_items": {
         "owners": [
@@ -4990,7 +5026,7 @@
           "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
         },
         "prior_open_receipts": [],
-        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
+        "mode5_scope": "Public descriptive reset and continuous legacy pct-equity readbacks are qualified. Additional providers and regime-conditioned selection remain open."
       },
       "guide_gate": "P0"
     },
@@ -5010,7 +5046,8 @@
         "ri-11-quick-report:1",
         "baseline",
         "mode5-inventory",
-        "public-mode5-reset"
+        "public-mode5-reset",
+        "public-mode5-continuous"
       ],
       "open_items": {
         "owners": [
@@ -5022,7 +5059,7 @@
           "RI-11": "Broader report/render presets, plots and application coverage remain open."
         },
         "prior_open_receipts": [],
-        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
+        "mode5_scope": "Public descriptive reset and continuous legacy pct-equity readbacks are qualified. Additional providers and regime-conditioned selection remain open."
       },
       "guide_gate": "P0",
       "ri01_evidence_refs": [
@@ -6392,7 +6429,8 @@
         "apf-package",
         "reset-panel",
         "current-controls",
-        "public-mode5-reset"
+        "public-mode5-reset",
+        "public-mode5-continuous"
       ],
       "open_items": {
         "owners": [
@@ -6404,7 +6442,7 @@
           "RI-11": "Broader report/render presets, plots and application coverage remain open."
         },
         "prior_open_receipts": [],
-        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
+        "mode5_scope": "Public descriptive reset and continuous legacy pct-equity readbacks are qualified. Additional providers and regime-conditioned selection remain open."
       },
       "guide_gate": "P1"
     },
@@ -6490,7 +6528,8 @@
       "evidence": [
         "baseline",
         "mode5-inventory",
-        "public-mode5-reset"
+        "public-mode5-reset",
+        "public-mode5-continuous"
       ],
       "open_items": {
         "owners": [
@@ -6502,7 +6541,7 @@
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
         "prior_open_receipts": [],
-        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
+        "mode5_scope": "Public descriptive reset and continuous legacy pct-equity readbacks are qualified. Additional providers and regime-conditioned selection remain open."
       },
       "guide_gate": "P1"
     },
@@ -6635,7 +6674,8 @@
         "research-panel",
         "research-package",
         "reset-panel",
-        "public-mode5-reset"
+        "public-mode5-reset",
+        "public-mode5-continuous"
       ],
       "open_items": {
         "owners": [
@@ -6651,7 +6691,7 @@
         "prior_open_receipts": [
           "ri-11-quick-report"
         ],
-        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
+        "mode5_scope": "Public descriptive reset and continuous legacy pct-equity readbacks are qualified. Additional providers and regime-conditioned selection remain open."
       },
       "guide_gate": "P1"
     },

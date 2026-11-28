@@ -244,3 +244,24 @@ and decision separately from its descriptive daily net simple returns.
 Incomplete or terminal daily evidence stays unavailable for comparable
 ranks. The verified profile uses `sequential_exact` with complete observed
 UTC days. [Public study and oracle](../upgrades/ri/ri-mode5-reset-readback.md)
+
+### Mode 5 continuous calibration
+
+Use `freeze_mode5_continuous_study(result, calibration)` from
+`quantbt.diagnostics.regime_mode5_continuous` to detach paid-for
+scored paths from the original `ContinuousAccountRetention`. The
+adapter verifies the original trial, effective point, execution and
+decision, and retains the selected replay and final account references
+separately. No additional calibration retention option is required.
+
+Use `mode5_continuous_context` and `mode5_continuous_inputs` to build
+the ledger input for the whole scored window. Admit a
+`CONTINUOUS_ACCOUNT_ATTRIBUTION` bank and a
+`quantbt.ri.mode5_continuous_paths.v1` catalog record with `binding`,
+`partition_id`, `ledger_snapshot_id`, `metric`, and detached `study`.
+Grant the matching role, window and readiness. The initial capital
+boundary precedes the first scored close by one bar. The preload
+remains provenance and contributes no returns to the panel.
+The qualified legacy pct-equity profile uses the existing daily
+return reducer and keeps capital continuous across each year or
+regime boundary. [Qualification](../upgrades/ri/ri-mode5-continuous-readback.md)

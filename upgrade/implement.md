@@ -61785,3 +61785,65 @@ report, technical debt, gaps and owners, cleanup and a separate
 commit. Phase 2 starts after the first gate passes under this
 advance approval. Wider profiles, independent confirmation,
 policy changes and promotion retain their separate gates.
+
+<a id="ri-remaining-track-closure"></a>
+### RI remaining track closure
+
+The owner requested continuation of the open RI work after `0acda56`.
+Admit the existing continuous Mode 5 readback as the first bounded
+technical exit. Later work records separate evidence gates and owners.
+
+<a id="ri-mode5-continuous-readback-phase"></a>
+#### RI-06/08/11 continuous Mode 5 account readback
+
+**Admission.** Apply the latest terminal-qualified Q121 snapshot before
+RI in isolation. At entry, /47 `4953139` is committed and the parallel
+/48 callback window work remains with Q121. The shared committed file
+is the unified plan. RI owns the read-side study adapter. Mode 5 retains
+the scorer, decision, account retention and scheduler. Use one
+public synthetic continuous legacy pct-equity study per target, with
+three fixed feasible coordinates, four requests at most, no local
+probes, a registered chronological preload and two calendar-year
+views of the same paid-for account. Read only whole scored accounts.
+Retain original decisions, selected audit, final account and failed
+attempts. Bind a single point-in-time state partition to actual
+observed daily boundaries. Use the existing return owner.
+
+**Checks and gate.** The public panel must read the original account
+across the year boundary without resetting capital or creating search,
+strategy or finance work. Verify original candidate identity, reset
+refusal, scoped preload, daily arithmetic, incomplete and terminal
+dispositions, wrong clock and grant refusal. Verify source and two
+isolated core installations. Recheck Q121 handoff and scratch custody
+before closing. One worker, 1 GiB RSS, 240 seconds per command and
+at most 320 MiB incremental disk with 5 GiB free reserve. The only
+cleanup candidate is
+`upgrade/private/ri/RI-08/mode5-continuous-readback-01/attempt-001/scratch`.
+[Evaluation path guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#24-v12--evaluation-path-và-decision-scope-là-một-phần-của-identity) ·
+[RI-06](#ri-06) · [RI-08](#ri-08) ·
+[Existing continuous provider](../docs/mode5/PUBLIC_CALIBRATION_V1.md#explicit-continuous-provider)
+
+**Local exit complete.** The public continuous study reads six comparable
+cells using 768 scored marks and 48 preload bars. Both installed pairs
+passed 108 tests each, and the retained reset results reproduce with
+zero replay on all three targets. The Q121 /47 terminal and current
+RI cleanup are verified. Scientific confirmation and inherited
+custody remain open.
+[Report and owners](../docs/upgrades/ri/ri-mode5-continuous-readback.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-mode5-continuous-readback.json)
+
+#### Remaining work after this exit
+
+| Gate | Work and acceptance | Owner or prerequisite |
+|---|---|---|
+| RI-02/03/04 | Extend clocks and evidence contracts, then qualify broader state providers, multiple axes, flow/FX and remaining metric outputs through canonical owners. | RI and APF/Q121. Require original clocks, flow boundaries and matching currency authority per profile. |
+| RI-05/11 | Extend mechanism and reporting populations, supported settlement and terminal cases, and headless dossier and plot parity. | RI with original execution owners. Unavailable populations keep explicit dispositions. |
+| RI-06/08 | Qualify remaining geometry, additional objective channels and opt-in selection against exact support and frozen controls. Freeze objective, reference, fallback, work budget and action scope at admission. | RI and Mode 5 methodology owner. |
+| RI-09/10 | Qualify multi-size APF risk evidence and original slot admission, reservation, fills/cancels, release and protection. | RI and Q121 resource and execution owners. |
+| RI-12 | Run remaining applicable controls and real-alpha usability pilots on the final integrated source and artifact tuple, and reconcile the acceptance register. | RI and Q121 qualification owners. Data and review owners supply eligible pilot evidence. |
+| RI-F | Execute frozen independent C0/C1 step 9. | Untouched manifest, exact grant, UTC cutoff and authenticated independent reviewer. |
+| Q121 inherited custody | Recover missing or changed originals and verify the pinned hashes. | Guide and workstation custodians. |
+
+[Requirements and acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) ·
+[Current matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
+[Independent gate](#ri-confirmation-phase-2)

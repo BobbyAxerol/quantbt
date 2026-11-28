@@ -12,6 +12,7 @@ _SCHEMA = "quantbt.ri.regime_parameter_panel.v1"
 _PARTITION = "quantbt.ri.regime_scoring_partition.v1"
 _PATHS = "quantbt.ri.regime_retained_candidate_paths.v1"
 MODE5_RESET_SCHEMA = "quantbt.ri.mode5_reset_paths.v1"
+MODE5_CONTINUOUS_SCHEMA = "quantbt.ri.mode5_continuous_paths.v1"
 _METRIC = "net_simple_mean.v1"
 _ESTIMATOR = "arithmetic_mean.v1"
 _CHANNEL = "RETAINED_PERIOD_NET_SIMPLE_RETURN"
@@ -111,12 +112,13 @@ def _retained_path(path, observation, candidate_id, declared, intervals, metric_
 def _paths(raw, *, admitted, rows, declared, intervals, partition_id, budget, owner):
     schema = raw.get("schema") if type(raw) is dict else None
     supported = {RESET_SCHEMA: ("registration", "capture", "members"),
-                 MODE5_RESET_SCHEMA: ("study", "environment_id"), _PATHS: ("paths",)}
+                 MODE5_RESET_SCHEMA: ("study", "environment_id"), MODE5_CONTINUOUS_SCHEMA: ("study",),
+                 _PATHS: ("paths",)}
     fields = ("schema", "binding", "partition_id", "ledger_snapshot_id", "metric")
     _fields(raw, fields + supported.get(schema, ()))
     objective = admitted["objective"]
     metric = dict(objective, estimator=_ESTIMATOR, channel=_CHANNEL)
-    allowed = (RESET_SCHEMA, MODE5_RESET_SCHEMA) if admitted["path_kind"] == RESET_PATH else (_PATHS,)
+    allowed = (RESET_SCHEMA, MODE5_RESET_SCHEMA) if admitted["path_kind"] == RESET_PATH else (_PATHS, MODE5_CONTINUOUS_SCHEMA)
     if (schema not in allowed or raw["binding"] != _binding(admitted)
             or raw["partition_id"] != partition_id or raw["ledger_snapshot_id"] != admitted["ledger_snapshot_id"]
             or raw["metric"] != metric or (metric["metric_id"], metric["unit"]) != (_METRIC, "decimal_return")):
@@ -133,6 +135,12 @@ def _paths(raw, *, admitted, rows, declared, intervals, partition_id, budget, ow
         paths, mode5 = project_mode5_reset(raw["study"], environment_id=raw["environment_id"],
             owner=owner, admitted=admitted, rows=rows, intervals=intervals)
         provenance["mode5_reset"] = mode5
+    elif schema == MODE5_CONTINUOUS_SCHEMA:
+        from .regime_mode5_continuous import project_mode5_continuous
+
+        paths, mode5 = project_mode5_continuous(raw["study"], owner=owner, admitted=admitted,
+                                               rows=rows, intervals=intervals)
+        provenance["mode5_continuous"] = mode5
     else:
         paths = raw["paths"]
     _bounded_rows(paths, budget)

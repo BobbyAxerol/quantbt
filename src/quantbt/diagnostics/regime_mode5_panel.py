@@ -144,6 +144,11 @@ def mode5_reset_inputs(owner, study, environment_id, witness):
     if ((witness.start_ns, witness.end_ns, witness.role) != (start, window["end_ns"], original["role"])
             or witness.ready_ns < original["ready_ns"]):
         raise PermissionError("exact role, clock and maturity of the original Mode 5 environment required")
+    return _mode5_inputs(owner, study.identity, environment_id, "mode5-reset", witness,
+                         retained, runtime["sampler"]["requested_trials"])
+
+
+def _mode5_inputs(owner, identity, environment_id, prefix, witness, retained, budget):
     rows, attempts = [], []
     for trial, path, reason in retained:
         ordinal = trial["trial_id"]
@@ -154,12 +159,12 @@ def mode5_reset_inputs(owner, study, environment_id, witness):
             rows.append(DiagnosticObservation.from_params(geometry=owner.geometry, params=trial["effective_params"],
                 metrics={_METRIC: mean(path[1]) if path is not None else None}, context_id=owner.context.identity,
                 evaluation_id=evaluation, witness=witness,
-                source_ref=f"mode5-reset:{study.identity}:{environment_id}:{trial['evaluation_ref']}"))
+                source_ref=f"{prefix}:{identity}:{environment_id}:{trial['evaluation_ref']}"))
         attempts.append(DiagnosticTrial(str(ordinal), ordinal, status, evaluation,
             (trial.get("reason") or trial.get("error_type") or reason or "ORIGINAL_ATTEMPT_UNAVAILABLE")
             if status != "COMPLETE" else None))
-    research = DiagnosticResearch(owner.context.identity, witness, study.identity, view="full_development",
-        trials=tuple(attempts), requested_trials=runtime["sampler"]["requested_trials"])
+    research = DiagnosticResearch(owner.context.identity, witness, identity, view="full_development",
+        trials=tuple(attempts), requested_trials=budget)
     return tuple(rows), research
 
 
@@ -177,6 +182,18 @@ def project_mode5_reset(study, *, environment_id, owner, admitted, rows, interva
     if (admitted["window"] != dict(start_ns=start, end_ns=window["end_ns"])
             or admitted["role"] != window["witness"]["role"] or admitted["view"] != "full_development"):
         raise ValueError("Mode 5 report scope differs from its original reset environment")
+    paths, dispositions = _project_mode5_paths(
+        frozen.identity, environment_id, "mode5-reset", window["witness"]["ready_ns"],
+        owner, admitted, rows, intervals, retained)
+    provenance = dict(profile=MODE5_RESET_PROFILE, study_id=frozen.identity, environment_id=environment_id,
+        decision_id=Record.of(raw["decision"]).identity, chosen_candidate_id=runtime["selected_params_digest"],
+        objective=dict(formula=runtime["decision"]["formula_identity"],
+                       selector=runtime["decision"]["resolved_selector"], channel=runtime["decision"]["channel"]),
+        selected_replay_id=Record.of(raw["selected_replay"]).identity, final_account=raw["final_account"], dispositions=dispositions)
+    return paths, provenance
+
+
+def _project_mode5_paths(identity, environment_id, prefix, ready, owner, admitted, rows, intervals, retained):
     clock = list(intervals.values())
     ends = [item["end_ns"] for item in clock]
     attempts = {item["trial_id"]: item for item in admitted["coverage"]["attempts"]}
@@ -198,8 +215,8 @@ def project_mode5_reset(study, *, environment_id, owner, admitted, rows, interva
         evaluation = attempt["evaluation_id"]
         if evaluation is not None:
             observation = observations[evaluation]
-            ref = f"mode5-reset:{frozen.identity}:{environment_id}:{trial['evaluation_ref']}"
-            if (observation.source_ref != ref or observation.witness.ready_ns < window["witness"]["ready_ns"]
+            ref = f"{prefix}:{identity}:{environment_id}:{trial['evaluation_ref']}"
+            if (observation.source_ref != ref or observation.witness.ready_ns < ready
                     or observation.metrics.data[_METRIC] != (mean(path[1]) if path is not None else None)):
                 raise ValueError("Mode 5 report differs from the original observation, maturity or metric")
         if path is not None and path[0] != ends:
@@ -219,9 +236,4 @@ def project_mode5_reset(study, *, environment_id, owner, admitted, rows, interva
         dispositions.append(dict(trial_id=ordinal, source_candidate_id=trial.get("candidate_id"),
             effective_candidate_id=candidate, state=trial["state"], reason=trial.get("reason") or trial.get("error_type"),
             observation_status=status, environment_id=environment_id))
-    provenance = dict(profile=MODE5_RESET_PROFILE, study_id=frozen.identity, environment_id=environment_id,
-        decision_id=Record.of(raw["decision"]).identity, chosen_candidate_id=runtime["selected_params_digest"],
-        objective=dict(formula=runtime["decision"]["formula_identity"],
-                       selector=runtime["decision"]["resolved_selector"], channel=runtime["decision"]["channel"]),
-        selected_replay_id=Record.of(raw["selected_replay"]).identity, final_account=raw["final_account"], dispositions=dispositions)
-    return paths, provenance
+    return paths, dispositions
