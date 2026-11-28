@@ -1,0 +1,383 @@
+{
+  "schema": "quantbt.ri.follow_on_exposure_reference_report.v1",
+  "phase": 4,
+  "status": "REVIEW_READY_LOCAL_SCOPE",
+  "qualification": {
+    "54": {
+      "source": {
+        "ri": "0c1b9bbf88a47e5412343aa28f65c28699b4d1fd",
+        "q121": "c8f46605213de56fb9f9853074d8ab7db3a9af0b",
+        "candidate_commit": "589d8e7afe7a4952ab2c697db2cebdbb63485ab2",
+        "candidate_tree": "1284e85abf1607252f9d58b4737a6f2299587e7a",
+        "pack": {
+          "sha256": "f43a5bb23cffe3251b7f773e6a5a4cf60a5a8e602ce1ac84e1f8bca75c95846b",
+          "bytes": 1415447,
+          "candidate_commit": "589d8e7afe7a4952ab2c697db2cebdbb63485ab2",
+          "candidate_tree": "1284e85abf1607252f9d58b4737a6f2299587e7a",
+          "exact_parents": [
+            "c8f46605213de56fb9f9853074d8ab7db3a9af0b",
+            "0c1b9bbf88a47e5412343aa28f65c28699b4d1fd"
+          ]
+        }
+      },
+      "environments": {
+        "source": {
+          "tests": 71,
+          "test_sha256": "2df56a48e4b7c0dd78a0b5063624b9f7e541d88ab88a2c7cdb83ba639dd67dbb",
+          "cold_log_sha256": "35c414d8f63d1c04d68a6d8fc863f891f1471cf5f822111bdbe7b29dac378a0d",
+          "originals_sha256": "5c209223891689db34fa41f35d1c427418fe45ea02bff01d3f0a93ad335c6784"
+        }
+      }
+    },
+    "55": {
+      "source": {
+        "ri": "0c1b9bbf88a47e5412343aa28f65c28699b4d1fd",
+        "q121": "cb9209de7e21191ae5b6a3eca3d6b0583b5a0494",
+        "candidate_commit": "13eb123f9eac5d7b6b5adbc16d3d07992c4431f6",
+        "candidate_tree": "571ff748d4e8c37df20ff0eae3bb21957f925800",
+        "pack": {
+          "sha256": "668d08b9ac5e03ef1eb73d9ca649bf63cce428dadd22bfe6ef42191e50aa9979",
+          "bytes": 1415603,
+          "candidate_commit": "13eb123f9eac5d7b6b5adbc16d3d07992c4431f6",
+          "candidate_tree": "571ff748d4e8c37df20ff0eae3bb21957f925800",
+          "exact_parents": [
+            "cb9209de7e21191ae5b6a3eca3d6b0583b5a0494",
+            "0c1b9bbf88a47e5412343aa28f65c28699b4d1fd"
+          ]
+        }
+      },
+      "environments": {
+        "source": {
+          "tests": 71,
+          "test_sha256": "3f73d69cc0d1e605c1c9f0722fe4023b17ceade80a96682fcd99c6f2d2b18198",
+          "cold_log_sha256": "0006bb6361be35b902c5dd05a338374705cd4358909514f9cf7984880c497805",
+          "originals_sha256": "5c209223891689db34fa41f35d1c427418fe45ea02bff01d3f0a93ad335c6784"
+        },
+        "wheel": {
+          "tests": 71,
+          "test_sha256": "a6539b8f1ef33d9bc78b965009d57d1ec251dc39b8ae9e14e441bc91cf971b10",
+          "cold_log_sha256": "a50a730fbd961781da24575d5d0b1928f829fd4f77d357eb861ab5291d76c3a6",
+          "originals_sha256": "5c209223891689db34fa41f35d1c427418fe45ea02bff01d3f0a93ad335c6784"
+        },
+        "sdist-wheel": {
+          "tests": 71,
+          "test_sha256": "1a9135b836d9b9c42a02cc7a1a7e5eb913f3d1f4d02885384abfdb08b5b54673",
+          "cold_log_sha256": "673de2e0bda3929509553f9d483f8bb68aeee93575e11695a724d694eb9a138a",
+          "originals_sha256": "5c209223891689db34fa41f35d1c427418fe45ea02bff01d3f0a93ad335c6784"
+        }
+      },
+      "artifacts": {
+        "wheel": {
+          "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-05/follow-on-exposure-reference-01/attempt-002/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "e637f81d1b67f177ee1b99cf1aad8bbcb0d8667c3cfc91a0d93c1988c0004604",
+          "bytes": 2483221
+        },
+        "sdist": {
+          "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-05/follow-on-exposure-reference-01/attempt-002/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+          "sha256": "cdd426140a526119961d7deeb2a82caae92cbf05ee6b0b218243b1891c66d187",
+          "bytes": 2091447
+        },
+        "sdist-wheel": {
+          "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-05/follow-on-exposure-reference-01/attempt-002/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "e637f81d1b67f177ee1b99cf1aad8bbcb0d8667c3cfc91a0d93c1988c0004604",
+          "bytes": 2483221
+        }
+      }
+    }
+  },
+  "original_inputs": {
+    "schema": "quantbt.ri.follow_on_exposure_reference.intake.v1",
+    "recorded_utc": "2026-11-28T18:55:06.267768+00:00",
+    "references": {
+      "family_index": "docs/upgrades/q121-12/economic_family_fixture_results-current.json",
+      "family_index_sha256": "5f6d50f64973d40d84fdc7b2f80e7ea2f3f7c68f6417705befe58e76ecd87686",
+      "original_index": ".maturin/q121-12/attempt-001/family-evidence-v3/manifest.json",
+      "original_index_sha256": "dfb250510858878b3fb0401db9e8fd504b80914f99d611e58223c269b64fc42b",
+      "mode4_owner_index": "docs/upgrades/ri/ri-mode4-native-integration.json",
+      "mode4_owner_index_sha256": "91501d2dbbe79c4985c3147ced85369929f6511072b29eabdb31b910aef19a00"
+    },
+    "source_cases": {
+      "funding": {
+        "actual_fills": 4,
+        "expected_nav": 992.0,
+        "family": "funding",
+        "first_divergence": null,
+        "id": "funding",
+        "nav": 992.0,
+        "path": ".maturin/q121-12/attempt-001/family-evidence-v3/funding.json",
+        "sha256": "0820333659c10e180273196629c928f559b662187e1d1cc46f320a1aff9a4099",
+        "request_digest": "468ae78615edf7088324c2bbc31462949e41ad952cfea4c0e3c831b4ea59fdc2",
+        "positive_fill_clock_positions": [
+          2,
+          3,
+          6,
+          7
+        ]
+      },
+      "financed_spot_perp": {
+        "actual_fills": 4,
+        "expected_nav": 988.0,
+        "family": "spot_perp_cash_carry",
+        "first_divergence": null,
+        "id": "financed_spot_perp",
+        "nav": 988.0,
+        "path": ".maturin/q121-12/attempt-001/family-evidence-v3/financed_spot_perp.json",
+        "sha256": "ae443a2031a734850d2d5a7430e369ec4a49652a4f6c7ed27b4615de12626558",
+        "request_digest": "4ff0e906c96c36a13cc62b0b0b700dad803ba1053e9b9aaf2b8bcae9d8d66a04",
+        "positive_fill_clock_positions": [
+          2,
+          3,
+          6,
+          7
+        ]
+      }
+    },
+    "equal_to_reference_controls": {
+      "C0": [
+        "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/mode4-native-integration-01/attempt-001/retained-control/native-originals/C0/original-continuous-account.npz",
+        "d1c41175ae79d54399be2a684b2a000df746f3c1428c79174cce00db07f955be"
+      ],
+      "C1": [
+        "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/mode4-native-integration-01/attempt-001/retained-control/native-originals/C1/original-continuous-account.npz",
+        "d1c41175ae79d54399be2a684b2a000df746f3c1428c79174cce00db07f955be"
+      ]
+    },
+    "scope": "historical synthetic development control",
+    "planned_output": [
+      "per-instrument position-time",
+      "cash and separate borrowing obligations",
+      "reference-relative net outcome on same economic/cost basis",
+      "matched C0/C1 equality"
+    ],
+    "separate_gap": "Modeled OHLCV fills sharing a bar end do not supply an elapsed in-bar exposure clock.",
+    "financial_executions": 0,
+    "holdout_looks": 0
+  },
+  "independent_originals": {
+    "capital_base_usd": 1000.0,
+    "coarse_bar_pnl_attribution": "UNALLOCATED",
+    "financial_executions": 0,
+    "holdout_looks": 0,
+    "net_usd_reference_delta": -4.0,
+    "note": "Retained owner clocks and lot deltas support quantity-time. Fine marked notional coverage requires its own observations.",
+    "original_arms": {
+      "financed_spot_perp": {
+        "closing_usd": 988.0,
+        "exposure": {
+          "0": {
+            "absolute_lot_ns": 50,
+            "end_ns": 30,
+            "fill_refs": [
+              3,
+              7
+            ],
+            "quantity_unit": "native_lot_symbol_0",
+            "signed_quantity": 2,
+            "start_ns": 5
+          },
+          "1": {
+            "absolute_lot_ns": 50,
+            "end_ns": 31,
+            "fill_refs": [
+              4,
+              8
+            ],
+            "quantity_unit": "native_lot_symbol_1",
+            "signed_quantity": -2,
+            "start_ns": 6
+          }
+        },
+        "fees_usd": 8.2,
+        "financing_obligation": {
+          "end_ns": 42,
+          "paid_interest_usd": 4.0,
+          "principal_usd": 100.0,
+          "start_ns": 2,
+          "unfilled_or_flat_debt_after_final_close_ns": 11
+        },
+        "funding_receipt_usd": 0.2,
+        "opening_usd": 1000.0,
+        "start_positions": "FLAT"
+      },
+      "funding": {
+        "closing_usd": 992.0,
+        "exposure": {
+          "0": {
+            "absolute_lot_ns": 50,
+            "end_ns": 30,
+            "fill_refs": [
+              3,
+              7
+            ],
+            "quantity_unit": "native_lot_symbol_0",
+            "signed_quantity": 2,
+            "start_ns": 5
+          },
+          "1": {
+            "absolute_lot_ns": 50,
+            "end_ns": 31,
+            "fill_refs": [
+              4,
+              8
+            ],
+            "quantity_unit": "native_lot_symbol_1",
+            "signed_quantity": -2,
+            "start_ns": 6
+          }
+        },
+        "fees_usd": 8.2,
+        "financing_obligation": null,
+        "funding_receipt_usd": 0.2,
+        "opening_usd": 1000.0,
+        "start_positions": "FLAT"
+      }
+    },
+    "schema": "quantbt.ri.phase4.original_exposure_control.v1",
+    "scope_end_ns": 50,
+    "simple_return_difference": -0.004
+  },
+  "matched": {
+    "w01": {
+      "booked_components": {
+        "deltas": {
+          "FEE": 0.0,
+          "FINANCING": -4.0,
+          "FUNDING": 0.0
+        },
+        "status": "MATCHED"
+      },
+      "matched_periods": 1,
+      "mean_period_return_difference": -0.0040000000000000036,
+      "periods": [
+        {
+          "candidate_return": -0.01200000000000001,
+          "difference": -0.0040000000000000036,
+          "end_ns": 50,
+          "reference_return": -0.008000000000000007,
+          "start_ns": 0
+        }
+      ],
+      "status": "MATCHED",
+      "terminal_net_wealth_difference": -4.0,
+      "terminal_return_difference": -0.004
+    },
+    "equal_mode4": {
+      "booked_components": {
+        "reason": "MATCHED_BOOKED_COMPONENTS_REQUIRED",
+        "status": "UNAVAILABLE"
+      },
+      "matched_periods": 153,
+      "mean_period_return_difference": 0.0,
+      "status": "MATCHED",
+      "terminal_net_wealth_difference": 0.0,
+      "terminal_return_difference": 0.0
+    },
+    "unallocated_candidate_pnl": -12.0,
+    "unallocated_reference_pnl": -8.0,
+    "retirement_of_intrabar_guess": "owner fill times only; precise marked-position time unavailable for W01"
+  },
+  "attestations": {
+    "falsification": "Reject a financing-only interpretation if position-time differs or the net difference exceeds booked financing.",
+    "scope": "original matched equal-capital account",
+    "interpretation": {
+      "reason": "DESCRIPTIVE_COMPARISON_ONLY",
+      "status": "ABSTAINED"
+    }
+  },
+  "cleanup": {
+    "54": {
+      "event": "CUSTODY",
+      "status": "PASS",
+      "utc": "2026-11-28T19:10:41.832733+00:00",
+      "admitted_ri": "0c1b9bbf88a47e5412343aa28f65c28699b4d1fd",
+      "workspace_head": "0c1b9bbf88a47e5412343aa28f65c28699b4d1fd",
+      "before": {
+        "bytes": 5642420224,
+        "inodes": 5559138
+      },
+      "after": {
+        "bytes": 5685932032,
+        "inodes": 5561336
+      },
+      "observed_free_bytes": 43511808,
+      "allocated_scratch_bytes": 43507712,
+      "remaining_scratch_bytes": 0,
+      "protected_paths": 62,
+      "reviewed_process_entries": 169,
+      "retained_bytes": 2127644,
+      "sha256": "baf92c657b88f3374736d1e975f2eaddf43e4d79986384c85303c3e4184bcf5a"
+    },
+    "55": {
+      "event": "CUSTODY",
+      "status": "PASS",
+      "utc": "2026-11-28T19:12:15.010998+00:00",
+      "admitted_ri": "0c1b9bbf88a47e5412343aa28f65c28699b4d1fd",
+      "workspace_head": "0c1b9bbf88a47e5412343aa28f65c28699b4d1fd",
+      "before": {
+        "bytes": 5567037440,
+        "inodes": 5554205
+      },
+      "after": {
+        "bytes": 5670105088,
+        "inodes": 5561271
+      },
+      "observed_free_bytes": 103067648,
+      "allocated_scratch_bytes": 103063552,
+      "remaining_scratch_bytes": 0,
+      "protected_paths": 74,
+      "reviewed_process_entries": 172,
+      "retained_bytes": 9973936,
+      "sha256": "114b5767d6697bb43881a13bf9065a0ffc4596498d97807a866363dfb20d41f6"
+    }
+  },
+  "coverage": [
+    {
+      "id": "OBSERVED_POSITION_TIME",
+      "status": "SCOPED_PASS",
+      "observed": [
+        "two original native fill clocks",
+        "lot nanoseconds per distinct instrument",
+        "opening flat versus carried position",
+        "separate financing and coverage"
+      ],
+      "gaps": [
+        "marked notional without owner interval marks",
+        "currency cash intervals beyond retained endpoints"
+      ]
+    },
+    {
+      "id": "MATCHED_FINANCING_REFERENCE",
+      "status": "SCOPED_PASS",
+      "observed": [
+        "-4 USD equals booked financing difference",
+        "original mode4 153 matched zero deltas",
+        "missing reference leaves candidate economics visible",
+        "explicit abstention with comparator and falsification"
+      ]
+    },
+    {
+      "id": "CONDITIONAL_BINS_AND_ALLOCATION",
+      "status": "SCOPED_PASS",
+      "observed": [
+        "mixed-label valuation kept unallocated",
+        "exact positive marked denominator synthetic control",
+        "development-fit sparse and out-of-range bins and grant revocation"
+      ]
+    }
+  ],
+  "financial_executions": 0,
+  "holdout_looks": 0,
+  "budget": {
+    "peak_bytes": 167772160,
+    "scratch_bytes": 134217728,
+    "retained_bytes": 33554432,
+    "reserve_bytes": 5368709120,
+    "rss_bytes": 1073741824,
+    "timeout_seconds": 240,
+    "workers": 1
+  },
+  "gap_owner": {
+    "Q121": "Fine interval marks, exact cash and direct gross history; upcoming zero-hold correction remains separate.",
+    "RI": "Further measurement bases, actual feature vintages, mechanism families and cross-currency application."
+  }
+}

@@ -208,3 +208,33 @@ An eligible forced-closeout source returns the validated completed
 liquidation episode. A non-fill termination retains actual fill count,
 terminal equity and an unavailable outcome reason. Participation and
 continuous exposure require their respective original rosters.
+
+### Matched exposure reference
+
+Pass a `RegimeExposureReferenceV1` as `exposure_plan` to
+`QuantBTDiagnostics.analyze_regime_mechanism` with an exact registered
+`EvidenceCatalog` reference. The plan names the mechanism, comparator,
+falsification criterion and optional original reference run with its
+valuation grants. The artifact binds both account evidence IDs, the
+plan, axis, scope and a common authoritative net cost basis. The
+reference comparison requires a common account clock, currency,
+opening capital and execution profile. Candidate observations remain
+visible when the reference is unavailable.
+
+Retain each position, cash, debt and claim as a separate series with
+its original units. The opening snapshot provides causal activity at
+the first period. Realized quantity-time integrates the covered
+intervals and records the missing duration. A positive
+`step_mark` declares an owner-observed quote mark that applies to a
+position interval. Use null for uncovered marks. PnL per quote-hour
+requires complete marked position coverage and an allocated canonical
+PnL amount. A period with multiple elapsed labels retains its full
+amount under unallocated PnL.
+
+`RegimeFeatureBinsV1` admits a separate development-only prefix. The
+median and support boundaries come from its retained feature values.
+Each evaluation feature must be available strictly before the period
+opens. The report retains sparse, stale, missing and out-of-range
+observations. This route reports an observational comparison and an
+explicit abstention for causal or deployment claims.
+[Phase plan and evidence](../../upgrade/implement.md#ri-follow-on-p04-exposure-reference)

@@ -1282,6 +1282,39 @@
         "coverage.2.status": "SCOPED_PASS"
       },
       "level": "SCOPED"
+    },
+    "follow-on-exposure-reference": {
+      "receipt": "docs/upgrades/ri/ri-follow-on-p04-exposure-reference.json",
+      "receipt_sha256": "3f24a78abab77723a419a7272d8355181a634cebfd5a29eec1a3616dc843998a",
+      "source_artifact_pins": {
+        "baseline": {
+          "ri": "0c1b9bbf88a47e5412343aa28f65c28699b4d1fd",
+          "q121": "cb9209de7e21191ae5b6a3eca3d6b0583b5a0494",
+          "candidate_commit": "13eb123f9eac5d7b6b5adbc16d3d07992c4431f6",
+          "candidate_tree": "571ff748d4e8c37df20ff0eae3bb21957f925800",
+          "pack": {
+            "sha256": "668d08b9ac5e03ef1eb73d9ca649bf63cce428dadd22bfe6ef42191e50aa9979",
+            "bytes": 1415603,
+            "candidate_commit": "13eb123f9eac5d7b6b5adbc16d3d07992c4431f6",
+            "candidate_tree": "571ff748d4e8c37df20ff0eae3bb21957f925800",
+            "exact_parents": [
+              "cb9209de7e21191ae5b6a3eca3d6b0583b5a0494",
+              "0c1b9bbf88a47e5412343aa28f65c28699b4d1fd"
+            ]
+          }
+        }
+      },
+      "path": "QuantBTDiagnostics.analyze_regime_mechanism(exposure_plan=...)",
+      "contract_profile": "same-currency exact W01 physical exposures and native Mode 4 original equal pair",
+      "data_role": "development",
+      "oracle": "Pinned W01 literal original requests and results, exact original 153-period Mode4 pair and independent synthetic marked/binned controls",
+      "observed": "71 tests per final target with exact W01 matched costs/durations, zero reference control and explicit loss attribution gaps",
+      "exact_receipt_pointers": {
+        "coverage.0.status": "SCOPED_PASS",
+        "coverage.1.status": "SCOPED_PASS",
+        "coverage.2.status": "SCOPED_PASS"
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -2141,7 +2174,8 @@
         "ri-05-evidence-report:0",
         "research-mechanism",
         "native-capture",
-        "transition"
+        "transition",
+        "follow-on-exposure-reference"
       ],
       "open_items": {
         "owners": [
@@ -2150,7 +2184,8 @@
         "remaining": {
           "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "exposure_reference_scope": "Same-currency original W01, matched Mode4 and separate marked/binned controls qualify. Original fine marks, further regimes and profile-specific causal evidence remain open."
       }
     },
     {
@@ -2186,10 +2221,12 @@
         "RI-05"
       ],
       "expected": "Continuous response bins fitted dev, out-of-range and sparse interaction flagged",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-exposure-reference"
+      ],
       "open_items": {
         "owners": [
           "RI-05"
@@ -2199,7 +2236,8 @@
         },
         "prior_open_receipts": [
           "ri-05-evidence-report"
-        ]
+        ],
+        "exposure_reference_scope": "Same-currency original W01, matched Mode4 and separate marked/binned controls qualify. Original fine marks, further regimes and profile-specific causal evidence remain open."
       }
     },
     {
@@ -4297,10 +4335,12 @@
         "RI-05"
       ],
       "expected": "Candidate same as feasible passive/exposure reference: relative mean0, profitable market not signal proof; reference missing status",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-exposure-reference"
+      ],
       "open_items": {
         "owners": [
           "RI-04",
@@ -4310,7 +4350,8 @@
           "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
           "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "exposure_reference_scope": "Same-currency original W01, matched Mode4 and separate marked/binned controls qualify. Original fine marks, further regimes and profile-specific causal evidence remain open."
       }
     },
     {
@@ -4322,10 +4363,12 @@
         "RI-05"
       ],
       "expected": "Mid-bar open/close: start-flat but realized exposure; exact actual exposure-time on known tape",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-exposure-reference"
+      ],
       "open_items": {
         "owners": [
           "RI-02",
@@ -4335,7 +4378,8 @@
           "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
           "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "exposure_reference_scope": "Same-currency original W01, matched Mode4 and separate marked/binned controls qualify. Original fine marks, further regimes and profile-specific causal evidence remain open."
       }
     },
     {
@@ -4348,10 +4392,12 @@
         "RI-05"
       ],
       "expected": "Debt/claim with flat positions, pending hedge not actual risk; currency/time units guarded",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-exposure-reference"
+      ],
       "open_items": {
         "owners": [
           "RI-02",
@@ -4363,7 +4409,8 @@
           "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
           "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "exposure_reference_scope": "Same-currency original W01, matched Mode4 and separate marked/binned controls qualify. Original fine marks, further regimes and profile-specific causal evidence remain open."
       }
     },
     {
@@ -4375,10 +4422,12 @@
         "RI-04"
       ],
       "expected": "Coarse marks or mixed-state return cannot prorate PnL by activity fraction; unallocated residual",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-exposure-reference"
+      ],
       "open_items": {
         "owners": [
           "RI-02",
@@ -4388,7 +4437,8 @@
           "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
           "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "exposure_reference_scope": "Same-currency original W01, matched Mode4 and separate marked/binned controls qualify. Original fine marks, further regimes and profile-specific causal evidence remain open."
       }
     },
     {
@@ -6937,7 +6987,8 @@
         "ri-05-evidence-report:0",
         "ri-11-quick-report:2",
         "research-mechanism",
-        "funded-linear-settlement"
+        "funded-linear-settlement",
+        "follow-on-exposure-reference"
       ],
       "open_items": {
         "owners": [
@@ -6951,7 +7002,8 @@
           "RI-11": "Broader report/render presets, plots and application coverage remain open."
         },
         "prior_open_receipts": [],
-        "native_lifecycle_scope": "Original scoped controls. Joint funded opportunity and intent roster, corrected payments and broader profiles remain open."
+        "native_lifecycle_scope": "Original scoped controls. Joint funded opportunity and intent roster, corrected payments and broader profiles remain open.",
+        "exposure_reference_scope": "Same-currency original W01, matched Mode4 and separate marked/binned controls qualify. Original fine marks, further regimes and profile-specific causal evidence remain open."
       },
       "guide_gate": "P1"
     },
@@ -7051,7 +7103,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "ri-05-evidence-report:0",
-        "research-mechanism"
+        "research-mechanism",
+        "follow-on-exposure-reference"
       ],
       "open_items": {
         "owners": [
@@ -7066,7 +7119,8 @@
         },
         "prior_open_receipts": [
           "ri-11-quick-report"
-        ]
+        ],
+        "exposure_reference_scope": "Same-currency original W01, matched Mode4 and separate marked/binned controls qualify. Original fine marks, further regimes and profile-specific causal evidence remain open."
       },
       "guide_gate": "P1"
     },

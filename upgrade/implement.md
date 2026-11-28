@@ -62811,6 +62811,44 @@ needs no new approval. Phase 4 is ready under the active package.
 <a id="ri-follow-on-p04-exposure-reference"></a>
 #### Phase 4 — RI-05 exposure efficiency and feasible reference
 
+**Entry** `IN_PROGRESS`. Phase 3 exited at RI `0c1b9bb` on
+terminal Q121 /54 `c8f4660`. The working-linear correction is now
+qualified under Q121. The next imported-action FX history update
+touches the joint economics via balances and posting units. Keep
+its pending scope under the Q121 owner and use only the original
+same-currency account results here. Compare the exact native W01
+cash-funded and financed spot/perp cases from Q121-12 v3, including
+their separate position, hedge and financing clocks. Reuse the
+exact original C0/C1 development pair for a same-outcome control.
+Bar-end-only intrabar fills have their own coarse-clock control.
+Use a 160 MiB admitted disk forecast including 32 MiB retained,
+5 GiB reserve, one worker, 1 GiB RSS and 240 seconds per command.
+Cleanup is limited to the isolated historical owner reconstruction,
+Git/source, build, installed and test scratch.
+[Native owner index](../docs/upgrades/q121-12/economic_family_fixture_results-current.json)
+· [Mode 4 source control](../docs/upgrades/ri/ri-mode4-native-integration.md)
+
+The cold original read compares complete historical request digests
+before inspecting the two results. Original order reports retain spot
+lots on [5, 30) and perpetual lots on [6, 31), giving 50 native
+lot-nanoseconds for each instrument. The financed case retains a
+100 USD principal from clock 2 to 42, including 11 ns after the last
+position closed. The two terminal values are 988 and 992 USD, with
+the 4 USD difference matching the booked interest paid. Keep each
+instrument's lot unit separate. The archived fill clocks establish
+elapsed quantity-time. Coarse mark data leaves finer monetary
+attribution and marked notional coverage open until independently
+supplied. The public reference projection and bin controls are still
+in progress.
+
+Q121 /55 `cb9209d` became terminal during the exposure checks. It
+changes how foreign FX evidence joins imported action history. Q121
+owns the joined history and RI owns the retained reference projection.
+The admitted W01 and Mode 4 accounts use a single currency and original
+paths. Rerun the affected source and installed reads on /55, retaining
+the earlier /54 source receipt and both finalized custody records.
+[Q121 release-side owner receipt](../docs/upgrades/q121-16/IMPORTED_ACTION_FX_HISTORY_REPORT.md)
+
 16. Register one alpha mechanism, realized position intervals, known
     marks, gross/net economics and a feasible reference on an opening
     capital, currency and cost basis shared by both arms.
@@ -62831,6 +62869,24 @@ efficiency for the admitted population. Missing marks or references
 leave the corresponding comparison open.
 [Exposure-adjusted edge and mechanism recipes](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05) ·
 MEC-03/05, V11-03–06, V12-52/55.
+
+**Phase report** `REVIEW_READY_LOCAL_SCOPE`. Steps 16–20 verify
+two original W01 native arms, a separate original 153-period zero
+contrast, and the marked, sparse and out-of-range controls.
+The public report exposes distinct position, cash and financing series.
+It retains mixed-state valuation in unallocated PnL and records an
+explicit abstention. The original −4 USD difference equals interest
+paid and both eligible instruments have 50 lot-ns. Source passes 71
+tests on /54. Source and both installed routes pass 71 each on terminal
+/55 `cb9209d`, preserving byte-identical original readbacks.
+Q121 owns the upcoming clean zero-hold correction, which shares
+booked cost, lifecycle and event-time semantics. It is outside
+this frozen original tuple. Both cleanups left no scratch.
+**Debt** remains for other bases and profile support. **Gaps** remain
+for original fine marks, cash intervals and direct gross allocation.
+No new approval is required for this local result. Phase 5 is ready.
+[Phase report](../docs/upgrades/ri/ri-follow-on-p04-exposure-reference.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-follow-on-p04-exposure-reference.json)
 
 <a id="ri-follow-on-p05-geometry-robustness"></a>
 #### Phase 5 — RI-06 feasible geometry probes and transfer

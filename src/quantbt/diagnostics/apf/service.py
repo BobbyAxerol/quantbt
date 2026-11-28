@@ -144,8 +144,17 @@ class QuantBTDiagnostics:
             vintage=vintage, min_periods=min_periods)
 
     def analyze_regime_mechanism(self, *, access, context, run=None, plan=None, source_dependencies=(), path_kind=None,
-                                 catalog=None, evidence_ref=None, transition_plan_ref=None, native_lifecycle_ref=None):
+                                 catalog=None, evidence_ref=None, transition_plan_ref=None, native_lifecycle_ref=None,
+                                 exposure_plan=None):
         """Read opted-in retained mechanism evidence on a qualified completed account."""
+        if exposure_plan is not None:
+            if transition_plan_ref is not None or native_lifecycle_ref is not None:
+                raise TypeError("exposure reference and lifecycle requests have distinct evidence scopes")
+            from ..regime_exposure import analyze_regime_exposure_reference
+
+            return analyze_regime_exposure_reference(self, exposure_plan=exposure_plan, catalog=catalog,
+                evidence_ref=evidence_ref, access=access, context=context, run=run, plan=plan,
+                source_dependencies=source_dependencies, path_kind=path_kind)
         if native_lifecycle_ref is not None:
             if any(value is not None for value in (run, plan, path_kind, evidence_ref, transition_plan_ref)) or source_dependencies:
                 raise TypeError("native lifecycle evidence owns its source horizon and account scope")
