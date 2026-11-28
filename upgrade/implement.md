@@ -61193,10 +61193,10 @@ cutoff and reviewer. [Native and synchronized report](../docs/upgrades/ri/ri-mod
 [Machine evidence and cleanup](../docs/upgrades/ri/ri-mode4-native-integration.json)
 
 <a id="ri-confirmation-ten-steps"></a>
-### Proposed RI qualification and confirmation package — Two phases, ten steps
+### RI qualification and confirmation package — Two phases, ten steps
 
-**Status** `PROPOSED / OWNER_APPROVAL_PENDING`. Steps 1–5 and 6–10
-form two sequential phases on the RI branch. The proposed scope is the
+**Status** `OWNER_APPROVED / PHASE_1_LOCAL_COMPLETE`. Steps 1–5 and 6–10
+form two sequential phases on the RI branch. The approved scope is the
 existing Mode 4 C0/C1 policy and one carried, single-symbol
 `order_commands` route.
 
@@ -61219,6 +61219,22 @@ and the candidate's final adoption status visible.
 
 <a id="ri-confirmation-phase-1"></a>
 #### Phase 1 — RI-08/12 synchronized source, native and decision qualification
+
+**Admission and result.** The owner approved both phases and all ten steps.
+RI `1d1b7fd` was layered over committed Q121 /40 `a07a778` in an isolated
+candidate. The /41 FX and detached `f2636b3` capture work were checked
+at admission and before publication. The shared plan hunks are disjoint.
+Q121 owns finance, risk and native capture. RI owns the opt-in gate,
+comparison and handoff. The original public route and decision/economic
+contracts were rechecked on the exact integrated tree and both installed
+targets. **845 source tests passed**. The registered native null pair
+reconciles at **0 USD**. The separate frozen control applied windows
+**9 and 3** through native execution and the original fill owners. Its
+future mutations preserve the earlier decisions and the cutoff-close
+guard. The initial reporting failure, cold successor and cleanup are
+part of the receipt. RI-05 and RI-06 owner witnesses remain open.
+[Phase 1 report](../docs/upgrades/ri/ri-confirmation-phase-1.md) ·
+[Machine evidence and custody](../docs/upgrades/ri/ri-confirmation-phase-1.json)
 
 1. **Register the exact integration inputs.** Bind the RI parent, the latest
    applicable committed Q121 candidate, its terminal and source/artifact
