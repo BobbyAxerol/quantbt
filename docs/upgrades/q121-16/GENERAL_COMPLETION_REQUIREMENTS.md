@@ -254,3 +254,10 @@ liabilities, multiple package ownership and native risk stay OPEN.
 in both directions. The funded transition and unfunded refusal verify the
 atomic correction with the correct resource projection. General reverse/hedge,
 configured margin and multiple strategy ownership stay OPEN.
+
+## Working recorded corrections with native gross margin /57
+
+[Report](RECORDED_WORKING_MARGIN_REPORT.md) and [result](recorded_working_margin_result.json) advance R2/R2B/R4/R5/R6/R7/R8/R10. The same recorded
+correction and actual causal observations reconcile under separate isolated
+and pooled cross owners. General externally acknowledged execution, order
+strategies and package authority, maintenance and portfolio stay OPEN.

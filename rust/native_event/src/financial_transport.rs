@@ -49,6 +49,7 @@ const CAPABILITIES: &[&str] = &[
     "historical_funding_entitlement_v1",
     "order_risk_observations_v1",
     "order_risk_observations_v2",
+    "order_recorded_gross_risk_v1",
     COMMITTED_STREAM_RISK,
     "financial_cross_margin_gross_v1",
     "order_protective_handoff_v2",

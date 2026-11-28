@@ -1,5 +1,13 @@
 # Current OHLCV execution and reporting matrix
 
+## Recorded working corrections with native cross and isolated margin /57
+
+[Report](RECORDED_WORKING_MARGIN_REPORT.md), [result](recorded_working_margin_result.json) and [admission](RECORDED_WORKING_MARGIN_ADMISSION.md).
+
+| Endpoint/profile | Backend and authority | Retained facts | Selection |
+| --- | --- | --- | --- |
+| Audited event-driven recorded orders and financial stream | Rust native recorded reduction, actual economic and received clocks, distinct physical books with isolated or pooled gross margin | Original/revised money and fills, actual committed mark and FX margin, native receipt and restore work | `RecordedOrderRiskObservationPlanV1` with a gross `initial_risk`. |
+
 ## Native working linear corrections without an original hold /56
 
 [Report](WORKING_LINEAR_NO_HOLD_CORRECTION_REPORT.md), [result](working_linear_no_hold_correction_result.json) and [admission](WORKING_LINEAR_NO_HOLD_CORRECTION_ADMISSION.md).

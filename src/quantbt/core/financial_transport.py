@@ -59,6 +59,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     "package_execution_v1", "historical_funding_entitlement_v1",
     "financial_stream_committed_risk_report_v1",
     "order_risk_observations_v1", "order_risk_observations_v2", "order_protective_handoff_v2", "financial_observation_budget_v2",
+    order_risk_observations.RECORDED_RISK_CAPABILITY,
     risk.CROSS_MARGIN_CAPABILITY,
     "order_business_responses_v1", "order_report_frontiers_v1", "order_protective_expiry_v1",
     _FX_INVALIDATION_CAPABILITY,
@@ -184,10 +185,12 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
             _root(orders.initial_risk, risk.RiskRequest, prefix + "initial_risk")
             required.add("financial_risk_v1")
         if orders.risk_observation_plan is not None:
-            v2 = type(orders.risk_observation_plan) is order_risk_observations.OrderRiskObservationPlanV2
-            _root(orders.risk_observation_plan, order_risk_observations.OrderRiskObservationPlanV2 if v2
-                  else order_risk_observations.OrderRiskObservationPlan, prefix + "risk_observation_plan")
-            required.add("order_risk_observations_v2" if v2 else "order_risk_observations_v1")
+            plan = orders.risk_observation_plan
+            capability = order_risk_observations.risk_observation_capability(plan)
+            if capability is None:
+                raise _error(prefix + "risk_observation_plan", "expected exact supported order-risk observation plan")
+            _root(plan, type(plan), prefix + "risk_observation_plan")
+            required.add(capability)
         if (_tuple(orders.fee_profiles, prefix + "fee_profiles")
                 or _tuple(orders.definition_events, prefix + "definition_events")):
             required.add("order_effective_rules_v1")

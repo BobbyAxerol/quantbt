@@ -57354,6 +57354,15 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Recorded working linear corrections under gross margin /2026-11-28UTC.**
+[Admission](../docs/upgrades/q121-16/RECORDED_WORKING_MARGIN_ADMISSION.md),
+[report](../docs/upgrades/q121-16/RECORDED_WORKING_MARGIN_REPORT.md) and
+[result](../docs/upgrades/q121-16/recorded_working_margin_result.json).
+A recorded working correction composes with the same committed prices and
+actual native resources for separate cross and isolated owners. The tested
+scopes preserve original facts, causal FX and client receipts across restore.
+General margin and execution remain OPEN.
+
 **Native working linear correction without a funded hold /2026-11-28UTC.**
 [Admission](../docs/upgrades/q121-16/WORKING_LINEAR_NO_HOLD_CORRECTION_ADMISSION.md),
 [report](../docs/upgrades/q121-16/WORKING_LINEAR_NO_HOLD_CORRECTION_REPORT.md) and

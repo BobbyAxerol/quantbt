@@ -25,7 +25,7 @@ if TYPE_CHECKING:
     from .risk import RiskRequest
     from .order_execution_rules import OrderExecutionFeeProfile, OrderExecutionDefinition
     from .order_recorded import OrderExecutionRecordedReport
-    from .order_risk_observations import OrderRiskObservationPlan, OrderRiskObservationPlanV2
+    from .order_risk_observations import OrderRiskObservationPlan, OrderRiskObservationPlanV2, RecordedOrderRiskObservationPlanV1
     from .order_business import OrderBusinessResponsePlan
 
 __all__ = [
@@ -348,7 +348,7 @@ class OrderExecutionBundle:
     max_events_per_timestamp: int = 4_096
     max_microstep: int = 1_024
     initial_risk: RiskRequest | None = None
-    risk_observation_plan: OrderRiskObservationPlan | OrderRiskObservationPlanV2 | None = None
+    risk_observation_plan: OrderRiskObservationPlan | OrderRiskObservationPlanV2 | RecordedOrderRiskObservationPlanV1 | None = None
     fee_profiles: tuple[OrderExecutionFeeProfile, ...] = ()
     definition_events: tuple[OrderExecutionDefinition, ...] = ()
     liquidity_bundle: LiquidityExecutionBundle | None = None
@@ -363,14 +363,14 @@ class OrderExecutionBundle:
         from .order_execution_rules import OrderExecutionFeeProfile, OrderExecutionDefinition
         from .liquidity_execution import LiquidityExecutionBundle
         from .order_recorded import OrderExecutionRecordedReport
-        from .order_risk_observations import OrderRiskObservationPlan, OrderRiskObservationPlanV2
+        from .order_risk_observations import risk_observation_capability
         from .order_business import OrderBusinessResponsePlan
         from .order_recorded_algorithms import validate_bundle as validate_recorded_bundle
         if self.business_response_plan is not None and type(self.business_response_plan) is not OrderBusinessResponsePlan:
             raise TypeError("business_response_plan must be OrderBusinessResponsePlan")
         if self.risk_observation_plan is not None:
-            if type(self.risk_observation_plan) not in (OrderRiskObservationPlan, OrderRiskObservationPlanV2):
-                raise TypeError("risk_observation_plan must be an exact OrderRiskObservationPlan or OrderRiskObservationPlanV2")
+            if risk_observation_capability(self.risk_observation_plan) is None:
+                raise TypeError("risk_observation_plan must be an exact supported order-risk observation plan")
             self.risk_observation_plan.validate_bundle(self)
         _tuple(self.recorded_reports, "recorded_reports", OrderExecutionRecordedReport)
         validate_recorded_bundle(self)

@@ -16,9 +16,11 @@ pub(super) fn source(
     let source = match (version, name.as_str()) {
         (1, "committed_carry_prices_v1") => OrderRiskObservationSourceV1::CommittedCarryPricesV1,
         (2, "committed_carry_prices_v2") => OrderRiskObservationSourceV1::CommittedCarryPricesV2,
+        (1, "recorded_committed_carry_prices_v1") => OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1,
         _ => return Err(error("unsupported order-risk observation schema/source")),
     };
-    let extended = source == OrderRiskObservationSourceV1::CommittedCarryPricesV2;
+    let extended = source != OrderRiskObservationSourceV1::CommittedCarryPricesV1;
+    let recorded = source == OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1;
     let risk = risk.ok_or_else(|| error("order-risk observations require initial_risk"))?;
     if risk.frame.reporting_currency != native.valuation.reporting_currency
         || risk.profiles.is_empty()
@@ -29,7 +31,7 @@ pub(super) fn source(
         return Err(error("order-risk observations require bounded gross risk in declared NAV numeraire"));
     }
     for field in ["liquidity_bundle", "algorithm_bundle", "package_bundle"] {
-        if (!extended || pooled && field != "liquidity_bundle")
+        if (!extended || recorded || pooled && field != "liquidity_bundle")
             && optional_attr(bundle, field)?.is_some_and(|v| !v.is_none())
         {
             if pooled {
@@ -38,7 +40,7 @@ pub(super) fn source(
             return Err(error("order-risk observations v1 require ordinary modeled orders"));
         }
     }
-    if optional_attr(bundle, "recorded_reports")?.is_some()
+    if !recorded && optional_attr(bundle, "recorded_reports")?.is_some()
         && !rows(bundle, "recorded_reports", 100_000)?.is_empty() {
         return Err(error("order-risk observations cannot reinterpret recorded facts"));
     }
@@ -48,10 +50,10 @@ pub(super) fn source(
 /// V1 used the package setup namespace while packages were refused at ingress.
 /// The opt-in composition must be distinct without renaming valid V1 roots.
 pub(super) fn setup_id(source: Option<OrderRiskObservationSourceV1>) -> u64 {
-    guards::SETUP_ID + if source == Some(OrderRiskObservationSourceV1::CommittedCarryPricesV2) {
-        1 << 50
-    } else {
-        1 << 52
+    guards::SETUP_ID + match source {
+        Some(OrderRiskObservationSourceV1::CommittedCarryPricesV2) => 1 << 50,
+        Some(OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1) => 1 << 49,
+        _ => 1 << 52,
     }
 }
 

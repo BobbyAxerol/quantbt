@@ -92,12 +92,13 @@ impl FinancialFeedbackOwner {
         let (text,source,clocks)=before_data(request,before,clocks,Some(expected),Some(parent),Some(&stream.metadata.execution_source))?;
         if retry && stream.metadata.admissions.last().unwrap().before_json!=text {return Err(error("conflicting admission retry witness"));}
         let crate::financial_replay::LoweredFinancialRequestV1 {
-            financial,carry,risk,committed_stream_risk,has_orders,observations,audit,
+            financial,carry,risk,committed_stream_risk,recorded_order_risk,has_orders,observations,audit,
         }=crate::financial_replay::lower_request(request)?;
         check_source(carry.as_ref(),&source)?;
         let algorithms=source=="recorded_reports" && carry.as_ref().is_some_and(|b|b.events.iter().any(|row|
             matches!(&row.action,CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(_)))));
-        if policy_identity(&risk,&audit,Some(observation_hash(&observations)?),has_orders,algorithms,
+        if recorded_order_risk != self.recorded_order_risk
+            || policy_identity(&risk,&audit,Some(observation_hash(&observations)?),has_orders,algorithms,
             &source,committed_stream_risk)?!=stream.metadata.root_driver_policy {
             return Err(error("changed immutable observation/risk/audit/execution policy"));
         }

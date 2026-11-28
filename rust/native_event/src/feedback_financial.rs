@@ -21,6 +21,7 @@ pub(super) struct FinancialFeedbackOwner {
     horizon: i64,
     final_risk: Option<RiskRequestV1>,
     committed_stream_risk: bool,
+    recorded_order_risk: bool,
     done: bool,
     failed: bool,
     recorded_reports: bool,
@@ -36,7 +37,7 @@ impl FinancialFeedbackOwner {
         #[cfg(feature = "runtime-profiling")]
         quantbt_engine::runtime_profile::reset();
         let crate::financial_replay::LoweredFinancialRequestV1 {
-            financial: native, carry, risk: final_risk, committed_stream_risk,
+            financial: native, carry, risk: final_risk, committed_stream_risk, recorded_order_risk,
             has_orders: orders, observations, audit,
         } = crate::financial_replay::lower_request(request)?;
         if committed_stream_risk && (stream_source != Some("native") || final_risk.is_none()
@@ -48,13 +49,16 @@ impl FinancialFeedbackOwner {
                 "committed risk reporting requires a native stream with live V2 order risk and an explicit report",
             ));
         }
+        if recorded_order_risk && stream_source.is_some_and(|source| source != "recorded_reports") {
+            return Err(PyValueError::new_err("recorded order risk requires the recorded_reports stream source"));
+        }
         if !orders && stream_source.is_none() {
             return Err(PyValueError::new_err(
                 "financial feedback requires an order_bundle",
             ));
         }
         let horizon = native.valuation.as_of;
-        let recorded_reports = carry.as_ref().is_some_and(|bundle| bundle.events.iter().any(|row|
+        let recorded_reports = recorded_order_risk || carry.as_ref().is_some_and(|bundle| bundle.events.iter().any(|row|
             matches!(&row.action, CarryActionV1::Order(OrderActionV1::ObservedReport { .. }))));
         let recorded_algorithms = recorded_reports && carry.as_ref().is_some_and(|bundle| bundle.events.iter().any(|row|
             matches!(&row.action, CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(_)))));
@@ -91,6 +95,7 @@ impl FinancialFeedbackOwner {
             horizon,
             final_risk,
             committed_stream_risk,
+            recorded_order_risk,
             done: false,
             failed: false,
             recorded_reports,
@@ -220,7 +225,8 @@ impl FinancialFeedbackOwner {
         );
         if self.done {
             if let Some(request) = &self.final_risk {
-                let risk = if self.committed_stream_risk {
+                let committed = self.committed_stream_risk || self.recorded_order_risk;
+                let risk = if committed {
                     self.session.assess_committed_order_risk_v2(request)
                 } else {
                     assess_risk_v1(
@@ -233,7 +239,7 @@ impl FinancialFeedbackOwner {
                     )
                 };
                 output.financial_risk = Some(risk.map_err(|error| self.error_with_partial(py, error))?);
-                output.financial_risk_uses_committed_prices = self.committed_stream_risk;
+                output.financial_risk_uses_committed_prices = committed;
             }
         }
         #[cfg(feature = "runtime-profiling")]

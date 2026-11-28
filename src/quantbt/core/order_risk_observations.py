@@ -2,6 +2,9 @@
 from dataclasses import dataclass, field
 from typing import Literal
 
+RECORDED_RISK_CAPABILITY = "order_recorded_gross_risk_v1"
+RECORDED_RISK_STATUS = "RECORDED_FACTS_WITH_COMMITTED_GROSS_MARGIN_V1"
+
 
 @dataclass(frozen=True, slots=True)
 class OrderRiskObservationPlan:
@@ -65,3 +68,34 @@ def _validate_v2_policy(risk, *, allow_cross=False):
             or risk.scenarios or risk.commitments or risk.planner is not None
             or risk.factor_bands):
         raise ValueError("order-risk observations V2 require native gross risk without scenario/factor/planner reinterpretation")
+
+
+@dataclass(frozen=True, slots=True)
+class RecordedOrderRiskObservationPlanV1:
+    """Use committed prices for gross risk on one recorded order owner."""
+
+    source: Literal["recorded_committed_carry_prices_v1"] = "recorded_committed_carry_prices_v1"
+    schema_version: int = field(default=1, init=False)
+
+    def __post_init__(self):
+        if type(self.source) is not str or self.source != "recorded_committed_carry_prices_v1":
+            raise ValueError("unsupported recorded order-risk observation source")
+
+    def validate_bundle(self, bundle):
+        self.__post_init__()
+        if bundle.initial_risk is None:
+            raise ValueError("recorded order risk requires initial_risk price and rule policies")
+        if (bundle.opportunities or bundle.liquidity_bundle is not None
+                or bundle.algorithm_bundle is not None or bundle.package_bundle is not None
+                or bundle.business_response_plan is not None or bundle.fee_profiles or bundle.definition_events):
+            raise ValueError("recorded order risk requires ordinary recorded execution as the sole order fill source")
+        from .risk import uses_cross_margin
+        _validate_v2_policy(bundle.initial_risk, allow_cross=uses_cross_margin(bundle.initial_risk))
+
+
+def risk_observation_capability(plan):
+    return {
+        OrderRiskObservationPlan: "order_risk_observations_v1",
+        OrderRiskObservationPlanV2: "order_risk_observations_v2",
+        RecordedOrderRiskObservationPlanV1: RECORDED_RISK_CAPABILITY,
+    }.get(type(plan))

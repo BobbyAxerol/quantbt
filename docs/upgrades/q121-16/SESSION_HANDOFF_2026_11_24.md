@@ -1,5 +1,11 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Recorded working corrections with native cross and isolated margin /57, 28 November 2026 UTC.**
+[Report](RECORDED_WORKING_MARGIN_REPORT.md), [result](recorded_working_margin_result.json) and [admission](RECORDED_WORKING_MARGIN_ADMISSION.md).
+Keep the original fixed-risk refusal. The new recorded source composes
+working corrections with committed gross risk across paired owners, without
+recording a second fill or advancing client knowledge before receipt.
+
 **Native working linear correction without an original hold /56, 28 November 2026 UTC.**
 [Report](WORKING_LINEAR_NO_HOLD_CORRECTION_REPORT.md), [result](working_linear_no_hold_correction_result.json) and [admission](WORKING_LINEAR_NO_HOLD_CORRECTION_ADMISSION.md).
 Recheck both sides, the native accounting role and the funded/unfunded transition

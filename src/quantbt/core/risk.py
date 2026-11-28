@@ -184,11 +184,12 @@ def required_cross_margin_capabilities(financial):
     orders = financial.order_bundle
     live = uses_cross_margin(None if orders is None else orders.initial_risk)
     if live:
-        from .order_risk_observations import OrderRiskObservationPlanV2
+        from .order_risk_observations import OrderRiskObservationPlanV2, RecordedOrderRiskObservationPlanV1
 
-        if (type(orders.risk_observation_plan) is not OrderRiskObservationPlanV2
+        recorded = type(orders.risk_observation_plan) is RecordedOrderRiskObservationPlanV1
+        if (not recorded and type(orders.risk_observation_plan) is not OrderRiskObservationPlanV2
                 or orders.package_bundle is not None or orders.algorithm_bundle is not None
-                or orders.recorded_reports):
+                or orders.recorded_reports and not recorded):
             raise ValueError("cross gross order margin requires live V2 ordinary or depth orders")
     if orders is not None and orders.package_bundle is not None:
         if any(uses_cross_margin(row.request) for row in orders.package_bundle.risk_updates):

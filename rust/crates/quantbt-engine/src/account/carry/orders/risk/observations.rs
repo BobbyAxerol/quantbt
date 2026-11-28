@@ -13,7 +13,7 @@ impl CarrySessionV1 {
         let risk = orders.risk.as_deref().ok_or(FinancialErrorV1::InvalidInput(
             "order-risk observations require initial risk policies",
         ))?;
-        let extended = source == OrderRiskObservationSourceV1::CommittedCarryPricesV2;
+        let extended = source != OrderRiskObservationSourceV1::CommittedCarryPricesV1;
         if orders.risk_observations.is_some() || risk.frame.as_of != at
             || !self.state.products.managed.is_empty()
             || self.account.operation_count() != 0

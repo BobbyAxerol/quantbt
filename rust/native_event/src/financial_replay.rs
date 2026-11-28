@@ -8,6 +8,7 @@ pub(crate) struct LoweredFinancialRequestV1 {
     pub carry: Option<quantbt_engine::account::carry::CarryBundleV1>,
     pub risk: Option<quantbt_engine::account::risk::RiskRequestV1>,
     pub committed_stream_risk: bool,
+    pub recorded_order_risk: bool,
     pub has_orders: bool,
     pub observations: Option<FinancialObservationPlan>,
     pub audit: Option<crate::financial_audit_request::FinancialAuditPlanV1>,
@@ -20,12 +21,22 @@ pub(crate) fn lower_request(request: &Bound<'_, PyAny>) -> PyResult<LoweredFinan
     let mut carry = carry_request::lower(request)?;
     let native = financial_request::lower(request)?;
     crate::product_request::merge(request, &native.valuation, &mut carry)?;
-    let risk = crate::risk_request::lower(request, &native.valuation, &native.plan)?;
+    let mut risk = crate::risk_request::lower(request, &native.valuation, &native.plan)?;
     let initial = crate::order_request::initial_risk(request, &native)?;
     let has_orders = crate::order_request::merge(request, &native, initial.as_ref(), &mut carry)?;
+    let recorded_order_risk = crate::order_request::has_recorded_risk(carry.as_ref());
+    if recorded_order_risk {
+        if risk.is_some() || committed_stream_risk {
+            return Err(PyValueError::new_err("recorded risk reports use the same initial_risk policy at the actual frontier"));
+        }
+        risk = initial.map(|mut initial| {
+            initial.frame.as_of = native.valuation.as_of;
+            initial
+        });
+    }
     let observations = crate::financial_observations::lower(request, native.valuation.as_of)?;
     Ok(LoweredFinancialRequestV1 {
-        financial: native, carry, risk, committed_stream_risk, has_orders, observations, audit,
+        financial: native, carry, risk, committed_stream_risk, recorded_order_risk, has_orders, observations, audit,
     })
 }
 
@@ -35,21 +46,28 @@ pub(crate) fn run_financial_account_v1(
     request: &Bound<'_, PyAny>,
 ) -> PyResult<FinancialReplayOutputCore> {
     let LoweredFinancialRequestV1 {
-        financial: request, carry, risk: risk_request, committed_stream_risk, observations, audit, ..
+        financial: request, carry, risk: risk_request, committed_stream_risk, recorded_order_risk, observations, audit, ..
     } = lower_request(request)?;
     if committed_stream_risk {
         return Err(PyValueError::new_err("committed risk reporting requires a native financial input stream"));
     }
     let (output, captured) = py.detach(|| {
-        let (executed, captured) = if let Some(bundle) = carry {
-            let (executed, captured) = if let Some(plan) = audit {
-                run_financial_carry_with_final_observer_v1(request, bundle, observations, |session| plan.observe_session(session))
+        let (executed, captured, observed_risk) = if let Some(bundle) = carry {
+            let (executed, observed) = if audit.is_some() || recorded_order_risk {
+                run_financial_carry_with_final_observer_v1(request, bundle, observations, |session| {
+                    let captured = audit.map(|plan| plan.observe_session(session));
+                    let risk = if recorded_order_risk {
+                        risk_request.as_ref().map(|risk| session.assess_committed_order_risk_v2(risk))
+                    } else { None };
+                    (captured, risk)
+                })
             } else {
                 (run_budgeted_financial_carry_v1(request, bundle, observations), None)
             };
+            let (captured, risk) = observed.unwrap_or_default();
             (executed
                 .map(|(output, report, ladder)| (output, Some((report, ladder))))
-                .map_err(|failure| (failure.financial, Some((failure.report, failure.ladder)))), captured)
+                .map_err(|failure| (failure.financial, Some((failure.report, failure.ladder)))), captured, risk)
         } else {
             let executed = run_budgeted_financial_replay_v1(request, observations);
             let captured = audit.and_then(|plan| match &executed {
@@ -58,15 +76,15 @@ pub(crate) fn run_financial_account_v1(
             });
             (executed
                 .map(|output| (output, None))
-                .map_err(|failure| (failure, None)), captured)
+                .map_err(|failure| (failure, None)), captured, None)
         };
         (executed.map(|(output, carry)| {
             let ladder = carry
                 .as_ref()
                 .map_or(&[][..], |(_, ladder)| ladder.as_slice());
-            let risk = risk_request.as_ref().map(|request| {
+            let risk = if recorded_order_risk { observed_risk } else { risk_request.as_ref().map(|request| {
                 quantbt_engine::account::risk::assess_risk_v1(&output.account, request, ladder)
-            });
+            }) };
             (output, carry, risk)
         }), captured)
     });
@@ -93,7 +111,10 @@ pub(crate) fn run_financial_account_v1(
                 _ => None,
             };
             match risk {
-                Some(Ok(risk)) => result.financial_risk = Some(risk),
+                Some(Ok(risk)) => {
+                    result.financial_risk = Some(risk);
+                    result.financial_risk_uses_committed_prices = recorded_order_risk;
+                }
                 Some(Err(error)) => {
                     let error = PyValueError::new_err(format!(
                         "risk assessment failed after financial replay: {error}"

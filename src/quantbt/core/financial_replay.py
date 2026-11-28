@@ -151,9 +151,10 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
                 raise TypeError("business_response_plan must be OrderBusinessResponsePlan")
             plan.validate_bundle(request.order_bundle)
         order_capabilities = required_order_capabilities(request.order_bundle)
-        from .order_risk_observations import OrderRiskObservationPlanV2
-        if type(request.order_bundle.risk_observation_plan) is OrderRiskObservationPlanV2:
-            order_capabilities = tuple(sorted(set(order_capabilities) | {"order_risk_observations_v2"}))
+        from .order_risk_observations import risk_observation_capability
+        risk_capability = risk_observation_capability(request.order_bundle.risk_observation_plan)
+        if risk_capability is not None:
+            order_capabilities = tuple(sorted(set(order_capabilities) | {risk_capability}))
     import _quantbt_native as native
 
     from .financial_actual_clock import CAPABILITY as ACTUAL_CLOCK_CAPABILITY, validate_native_descriptor as validate_actual_clock_native
@@ -233,8 +234,12 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
             raise ValueError("committed order-risk observations v1 do not support product-managed marks")
         if request.order_bundle.initial_risk.frame.risk_currency != request.reporting_currency:
             raise ValueError("committed order-risk prices require the declared risk/reporting numeraire to match")
-        from .order_risk_observations import OrderRiskObservationPlanV2
-        if type(request.order_bundle.risk_observation_plan) is OrderRiskObservationPlanV2:
+        from .order_risk_observations import OrderRiskObservationPlanV2, RecordedOrderRiskObservationPlanV1
+        plan_type = type(request.order_bundle.risk_observation_plan)
+        if plan_type is RecordedOrderRiskObservationPlanV1:
+            if request.risk_request is not None:
+                raise ValueError("recorded risk reports use the same initial_risk policy at the actual frontier")
+        elif plan_type is OrderRiskObservationPlanV2:
             if getattr(native, "ORDER_RISK_OBSERVATION_V2_SCHEMA_VERSION", 0) != 2:
                 raise RuntimeError("native wheel lacks order-risk observations v2; no fixed-price or timestamp fallback")
         elif getattr(native, "ORDER_RISK_OBSERVATION_SCHEMA_VERSION", 0) != 1:

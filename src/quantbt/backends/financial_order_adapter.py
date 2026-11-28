@@ -193,6 +193,8 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
                 **({"information_view": information_view} if information_view is not None else {}))
     bundle = component.order_bundle
     liquidity = bundle.liquidity_bundle
+    from ..core.order_risk_observations import RecordedOrderRiskObservationPlanV1, RECORDED_RISK_STATUS
+    recorded_risk = type(bundle.risk_observation_plan) is RecordedOrderRiskObservationPlanV1
     from ..core.order_recorded_algorithms import RecordedAlgorithmOrderBundleV2
     recorded_policy = {} if type(bundle) is not RecordedAlgorithmOrderBundleV2 else {
         "recorded_algorithm_schema": 2,
@@ -214,14 +216,15 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
         **recorded_policy,
         "engine_id": "native_currency_order_events_v1",
         "matching_certified": False,
-        "matching_status": "RECORDED_FACTS_NO_SYNTHETIC_MATCHING" if bundle.recorded_reports else "MODELED_ORDER_PROFILE_V1_CANDIDATE",
+        "matching_status": "RECORDED_FACTS_NO_SYNTHETIC_MATCHING" if bundle.recorded_reports or recorded_risk else "MODELED_ORDER_PROFILE_V1_CANDIDATE",
         "order_schema": bundle.schema_version,
         "order_profile_revision": bundle.profile.revision,
         "order_report_mode": bundle.profile.report_mode,
         "order_input_mode": input_mode,
         "callback_invocations": calls,
         "callback_ownership": "PYTHON_USER_LOGIC_RECEIVED_FACTS_ONLY" if callback is not None else "NO_USER_CALLBACK",
-        "risk_execution_status": "NATIVE_FUNDS_ONLY_NO_MARGIN_PROXY" if bundle.initial_risk is None else
+        "risk_execution_status": RECORDED_RISK_STATUS if recorded_risk else
+            "NATIVE_FUNDS_ONLY_NO_MARGIN_PROXY" if bundle.initial_risk is None else
             f"COMMITTED_CARRY_PRICES_COMPLETION_ENVELOPE_V{bundle.risk_observation_plan.schema_version}" if bundle.risk_observation_plan is not None
             else "FIXED_COMPLETION_ENVELOPE_PREFLIGHT_ONLY",
         "risk_observation_source": None if bundle.risk_observation_plan is None else bundle.risk_observation_plan.source,

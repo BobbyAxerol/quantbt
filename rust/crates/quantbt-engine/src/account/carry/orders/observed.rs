@@ -113,11 +113,12 @@ impl CarrySessionV1 {
         if (resize_reserve || linear_reduction.is_some())
             && (old.place.reduce_only && linear_reduction.is_none()
                 || self.order_execution.as_ref().is_some_and(|state| {
+                    let recorded_risk = linear_reduction.is_some() && state.risk_observations
+                        == Some(OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1);
                     state.liquidity.is_some()
                         || !state.algorithms.is_empty()
                         || !state.packages.is_empty()
-                        || state.risk.is_some()
-                        || state.risk_observations.is_some()
+                        || (!recorded_risk && (state.risk.is_some() || state.risk_observations.is_some()))
                 }))
         {
             return Err(FinancialErrorV1::InvalidInput(

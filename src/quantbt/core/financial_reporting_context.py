@@ -1,9 +1,12 @@
 """Pure immutable request context shared by execution provenance and reports."""
 import json
+from .order_risk_observations import RecordedOrderRiskObservationPlanV1, RECORDED_RISK_STATUS
 
 
 def risk_configuration_json(request):
-    risk = request.risk_request
+    orders = request.order_bundle
+    recorded = orders is not None and type(orders.risk_observation_plan) is RecordedOrderRiskObservationPlanV1
+    risk = orders.initial_risk if recorded else request.risk_request
     if risk is None:
         return None
     profiles = []
@@ -31,12 +34,12 @@ def risk_configuration_json(request):
     } for row in planner.actions]
     return json.dumps({
         "schema_version": 1, "source_role": "SUPPLIED_MODEL_NOT_VENUE_CERTIFICATE",
-        "risk_currency": int(risk.frame.risk_currency), "as_of": int(risk.frame.as_of),
+        "risk_currency": int(risk.frame.risk_currency), "as_of": int(request.as_of if recorded else risk.frame.as_of),
         "currency_quantum": [str(currency.quantum) for currency in request.currencies],
         "profiles": profiles, "scenario_ids": [int(s.scenario_id) for s in risk.scenarios],
         "action_definitions": actions, "retry_budget": None if planner is None else int(planner.retry_budget),
         "ranking": ["priority ascending", "maintenance deficit reduction descending", "currency shortfall reduction descending", "actual fee cost ascending", "action ID ascending"],
-        "actual_execution": "INTEGRATION_PENDING_Q121_08_11_12",
+        "actual_execution": RECORDED_RISK_STATUS if recorded else "INTEGRATION_PENDING_Q121_08_11_12",
     }, sort_keys=True, allow_nan=False)
 
 
@@ -69,6 +72,10 @@ def prepare_financial_reporting_context(request):
         "performance_status": "UNAVAILABLE_WITHOUT_CANONICAL_ACCOUNT_RETURN_PANEL",
     }
     from .financial_model_restatement import required_capabilities as model_restatement_capabilities
+    orders = request.order_bundle
+    if orders is not None and type(orders.risk_observation_plan) is RecordedOrderRiskObservationPlanV1:
+        metadata.update(risk_schema=orders.initial_risk.schema_version, risk_execution_status=RECORDED_RISK_STATUS,
+                        risk_observation_source=orders.risk_observation_plan.source)
     if model_restatement_capabilities(request):
         metadata.update({
             "correction_policy": "authorized_modeled_product_restatement_v3",

@@ -1,5 +1,12 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**Recorded working corrections with native cross and isolated margin /57, 28 November 2026 UTC.**
+[Report](RECORDED_WORKING_MARGIN_REPORT.md), [result](recorded_working_margin_result.json) and [admission](RECORDED_WORKING_MARGIN_ADMISSION.md).
+The opt-in native recorded owner reports actual committed prices through
+working correction and restore. Identical physical fills produce isolated
+maintenance shortfall 45 and pooled shortfall 0. Stale FX stays unavailable.
+General margin, settlement and execution remain OPEN.
+
 **Native working linear correction without an original hold /56, 28 November 2026 UTC.**
 [Report](WORKING_LINEAR_NO_HOLD_CORRECTION_REPORT.md), [result](working_linear_no_hold_correction_result.json) and [admission](WORKING_LINEAR_NO_HOLD_CORRECTION_ADMISSION.md).
 Native long and short working corrections now preserve a zero hold when no

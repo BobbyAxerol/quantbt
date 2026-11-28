@@ -1,5 +1,15 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**Recorded working corrections with native cross and isolated margin /57, 28 November 2026 UTC.**
+[Report](RECORDED_WORKING_MARGIN_REPORT.md), [result](recorded_working_margin_result.json) and [admission](RECORDED_WORKING_MARGIN_ADMISSION.md).
+Use `RecordedOrderRiskObservationPlanV1` from `quantbt.core.order_risk_observations`
+as `risk_observation_plan` on the ordinary recorded `OrderExecutionBundle`.
+The named controls use `admission="model_proposal"`. Provide gross isolated profiles or
+exact `CrossMarginRiskProfileV1` members in `initial_risk`. Final native
+`risk_summary()` uses that policy with the committed frame. For durable
+execution, create and restore with `execution_source="recorded_reports"`.
+The typed request requires `order_recorded_gross_risk_v1`.
+
 **Native working linear correction without an original hold /56, 28 November 2026 UTC.**
 [Report](WORKING_LINEAR_NO_HOLD_CORRECTION_REPORT.md), [result](working_linear_no_hold_correction_result.json) and [admission](WORKING_LINEAR_NO_HOLD_CORRECTION_ADMISSION.md).
 Require `order_recorded_working_linear_no_hold_correction_v1` in the

@@ -12938,6 +12938,15 @@
     "status": "PYTHON_SOURCE_VERIFIED_ARTIFACTS_NOT_BUILT"
   },
   "reconciliation_kind": "PACKET_A_SCOPED_COMPLETE_PACKET_B_SOURCE_APPROVED_ACTUAL_SHARED_EXECUTION_HELD",
+  "recorded_working_margin": {
+    "general_status": "OPEN",
+    "report": "RECORDED_WORKING_MARGIN_REPORT.md",
+    "result": "recorded_working_margin_result.json",
+    "result_sha256": "f90a89915fc00077061bac544285f2dfa9f7cc3566e8660ad0544e499d48f2b2",
+    "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "reference_unit_evidence_erratum": "docs/upgrades/q121-16/REFERENCE_UNIT_EVIDENCE_ERRATUM.md",
   "requested_quantity_boundary": {
     "accepted_scope": "PLACE/REPLACE and typed target sizing on explicit V4/V5 and chronological brackets; opt-in Nautilus preparation; V5 funding-triggered static capacity closeout",

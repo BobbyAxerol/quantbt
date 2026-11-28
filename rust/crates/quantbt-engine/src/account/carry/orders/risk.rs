@@ -131,7 +131,7 @@ impl CarrySessionV1 {
         };
 
         let mut request = self.current_order_risk_request(template, at)?;
-        let live = self.live_order_risk_v2();
+        let live = self.uses_committed_gross_order_risk();
         let pool = pool_admission::pool_id(template, physical);
         if pool.is_some() && !live {
             return invalid("cross gross orders require live V2 risk observations");

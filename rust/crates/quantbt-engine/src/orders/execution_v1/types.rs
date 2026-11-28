@@ -366,6 +366,8 @@ pub enum OrderRiskObservationSourceV1 {
     /// Explicit modeled depth/package/algorithm and due-currency composition.
     /// Appended after V1 so existing checkpoint enum discriminants stay stable.
     CommittedCarryPricesV2,
+    /// Ordinary recorded executions and committed gross margin reporting.
+    RecordedCommittedCarryPricesV1,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

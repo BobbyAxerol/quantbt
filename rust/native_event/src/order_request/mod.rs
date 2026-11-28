@@ -75,6 +75,12 @@ pub(crate) fn recorded_algorithm_callbacks_permitted(commands: &[OrderCommandV1]
     recorded_algorithms::callback_commands_permitted(commands)
 }
 
+pub(crate) fn has_recorded_risk(carry: Option<&CarryBundleV1>) -> bool {
+    carry.is_some_and(|bundle| bundle.events.iter().any(|event| matches!(event.action,
+        CarryActionV1::Order(OrderActionV1::ConfigureRiskObservations(
+            OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1)))))
+}
+
 fn internal(id: u64, at: i64, action: OrderActionV1) -> CarryEventV1 {
     CarryEventV1 {
         event_id: id,
@@ -174,6 +180,13 @@ pub(crate) fn merge(
         optional_attr(&bundle, "algorithm_bundle")?.filter(|value| !value.is_none());
     let package_bundle = optional_attr(&bundle, "package_bundle")?.filter(|value| !value.is_none());
     let recorded = reports.as_ref().is_some_and(|rows| !rows.is_empty());
+    if risk_observations == Some(OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1)
+        && (order_schema != 1 || !opportunities.is_empty() || !fee_profiles.is_empty() || !definitions.is_empty()
+            || business_plan.is_some() || carry.as_ref().is_some_and(|bundle| bundle.events.iter()
+                .any(|event| matches!(event.action, CarryActionV1::Order(_)))))
+    {
+        return Err(error("recorded order risk requires ordinary recorded execution as the sole order fill source"));
+    }
     if recorded
         && (!opportunities.is_empty()
             || liquidity_bundle.is_some()

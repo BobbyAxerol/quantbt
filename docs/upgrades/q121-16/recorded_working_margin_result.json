@@ -1,0 +1,351 @@
+{
+  "broader_open": [
+    "general native partial and async",
+    "multiple strategies and packages",
+    "portfolio and hedge liquidation",
+    "external acknowledgements"
+  ],
+  "capability": "order_recorded_gross_risk_v1",
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "5491c00f30ad08b2d06c3b5f7c8fae239336aa3cb51f96958cbad642fc3cd761",
+  "cold": {
+    "financial_owners": 0,
+    "fresh_restores": 12,
+    "inherited": 12,
+    "native_books": 44,
+    "original_physical_fills": 32
+  },
+  "constructor_cache_cleanup_sha256": "1e335f566e9acc6028d8f9e19119af5cd0c6026bae37614d5b0a6cddfe7eeb3a",
+  "default_promotion": false,
+  "exact_artifacts": {
+    "native-wheel": "0ddca1530832bc8ecb8ac2d31eb38e19cc18b4cfe3ef34600dc515b4eb4f283b",
+    "sdist": "04965406fb673523577f120be5aa113155f060171e91ba9598053e9cef4ba69e",
+    "sdist-wheel": "a02529a3c5891f66f4fc52488fb454cb2c885c6ee3722d12a595e00699a8d3da",
+    "wheel": "a02529a3c5891f66f4fc52488fb454cb2c885c6ee3722d12a595e00699a8d3da"
+  },
+  "general_status": "OPEN",
+  "maintained_native_per_target": 6,
+  "observed_free_delta_bytes": 138829824,
+  "oracle": {
+    "cross:bust:fresh": {
+      "pools": [
+        {
+          "eligible_collateral": -30.0,
+          "gross_exposure": 450.0,
+          "initial_margin": 45.0,
+          "initial_shortfall": 75.0,
+          "maintenance_margin": 22.5,
+          "maintenance_shortfall": 52.5,
+          "nav": -30.0,
+          "physical_accounts": [
+            0,
+            1
+          ],
+          "pool_id": 77
+        }
+      ],
+      "unavailable": false,
+      "units": [
+        {
+          "account": 0,
+          "eligible_collateral": -540.0,
+          "maintenance_margin": 18.0,
+          "maintenance_shortfall": 558.0,
+          "position_lots": [
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "account": 1,
+          "eligible_collateral": 510.0,
+          "maintenance_margin": 4.5,
+          "maintenance_shortfall": 0.0,
+          "position_lots": [
+            [
+              0,
+              -1
+            ]
+          ]
+        }
+      ]
+    },
+    "cross:increase:fresh": {
+      "pools": [
+        {
+          "eligible_collateral": 474.0,
+          "gross_exposure": 270.0,
+          "initial_margin": 27.0,
+          "initial_shortfall": 0.0,
+          "maintenance_margin": 13.5,
+          "maintenance_shortfall": 0.0,
+          "nav": 474.0,
+          "physical_accounts": [
+            0,
+            1
+          ],
+          "pool_id": 77
+        }
+      ],
+      "unavailable": false,
+      "units": [
+        {
+          "account": 0,
+          "eligible_collateral": -36.0,
+          "maintenance_margin": 9.0,
+          "maintenance_shortfall": 45.0,
+          "position_lots": [
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "account": 1,
+          "eligible_collateral": 510.0,
+          "maintenance_margin": 4.5,
+          "maintenance_shortfall": 0.0,
+          "position_lots": [
+            [
+              0,
+              -1
+            ]
+          ]
+        }
+      ]
+    },
+    "cross:increase:stale": {
+      "pools": [
+        {
+          "eligible_collateral": null,
+          "gross_exposure": null,
+          "initial_margin": null,
+          "initial_shortfall": null,
+          "maintenance_margin": null,
+          "maintenance_shortfall": null,
+          "nav": null,
+          "physical_accounts": [
+            0,
+            1
+          ],
+          "pool_id": 77
+        }
+      ],
+      "unavailable": true,
+      "units": [
+        {
+          "account": 0,
+          "eligible_collateral": null,
+          "maintenance_margin": null,
+          "maintenance_shortfall": null,
+          "position_lots": [
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "account": 1,
+          "eligible_collateral": null,
+          "maintenance_margin": null,
+          "maintenance_shortfall": null,
+          "position_lots": [
+            [
+              0,
+              -1
+            ]
+          ]
+        }
+      ]
+    },
+    "cross:prefix:fresh": {
+      "pools": [
+        {
+          "eligible_collateral": 430.0,
+          "gross_exposure": 800.0,
+          "initial_margin": 80.0,
+          "initial_shortfall": 0.0,
+          "maintenance_margin": 40.0,
+          "maintenance_shortfall": 0.0,
+          "nav": 430.0,
+          "physical_accounts": [
+            0,
+            1
+          ],
+          "pool_id": 77
+        }
+      ],
+      "unavailable": false,
+      "units": [
+        {
+          "account": 0,
+          "eligible_collateral": 230.0,
+          "maintenance_margin": 30.0,
+          "maintenance_shortfall": 0.0,
+          "position_lots": [
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "account": 1,
+          "eligible_collateral": 200.0,
+          "maintenance_margin": 10.0,
+          "maintenance_shortfall": 0.0,
+          "position_lots": [
+            [
+              0,
+              -1
+            ]
+          ]
+        }
+      ]
+    },
+    "isolated:bust:fresh": {
+      "pools": [],
+      "unavailable": false,
+      "units": [
+        {
+          "account": 0,
+          "eligible_collateral": -540.0,
+          "maintenance_margin": 18.0,
+          "maintenance_shortfall": 558.0,
+          "position_lots": [
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "account": 1,
+          "eligible_collateral": 510.0,
+          "maintenance_margin": 4.5,
+          "maintenance_shortfall": 0.0,
+          "position_lots": [
+            [
+              0,
+              -1
+            ]
+          ]
+        }
+      ]
+    },
+    "isolated:increase:fresh": {
+      "pools": [],
+      "unavailable": false,
+      "units": [
+        {
+          "account": 0,
+          "eligible_collateral": -36.0,
+          "maintenance_margin": 9.0,
+          "maintenance_shortfall": 45.0,
+          "position_lots": [
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "account": 1,
+          "eligible_collateral": 510.0,
+          "maintenance_margin": 4.5,
+          "maintenance_shortfall": 0.0,
+          "position_lots": [
+            [
+              0,
+              -1
+            ]
+          ]
+        }
+      ]
+    },
+    "isolated:increase:stale": {
+      "pools": [],
+      "unavailable": true,
+      "units": [
+        {
+          "account": 0,
+          "eligible_collateral": null,
+          "maintenance_margin": null,
+          "maintenance_shortfall": null,
+          "position_lots": [
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "account": 1,
+          "eligible_collateral": null,
+          "maintenance_margin": null,
+          "maintenance_shortfall": null,
+          "position_lots": [
+            [
+              0,
+              -1
+            ]
+          ]
+        }
+      ]
+    },
+    "isolated:prefix:fresh": {
+      "pools": [],
+      "unavailable": false,
+      "units": [
+        {
+          "account": 0,
+          "eligible_collateral": 230.0,
+          "maintenance_margin": 30.0,
+          "maintenance_shortfall": 0.0,
+          "position_lots": [
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "account": 1,
+          "eligible_collateral": 200.0,
+          "maintenance_margin": 10.0,
+          "maintenance_shortfall": 0.0,
+          "position_lots": [
+            [
+              0,
+              -1
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "receipt_clocks": {
+    "correction": 14,
+    "correction_available": 8,
+    "original": 11
+  },
+  "removed_scratch_logical_bytes": 109173756,
+  "retained_harness_failures": [
+    "public-recorded-gross-source-cross-prefix-fresh-01"
+  ],
+  "retired_core_extraction_logical_bytes": 16932232,
+  "rust_regression": {
+    "ignored": 12,
+    "passed": 1035
+  },
+  "scratch_cleanup_complete": true,
+  "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+  "strict_pytest_per_target": 3319,
+  "superseded_extraction_cleanup_sha256": "9502479601558ba6b7e3f30c1819e504e151d928b30bcdf208dc23430a6d09bf",
+  "whole_inherited_custody_repeated": false,
+  "whole_requested_program_complete": false
+}

@@ -8,7 +8,7 @@ impl CarrySessionV1 {
     pub fn assess_committed_order_risk_v2(
         &self, template: &RiskRequestV1,
     ) -> FinancialResult<RiskReportV1> {
-        if !self.live_order_risk_v2() || template.frame.as_of != self.frame.as_of {
+        if !self.uses_committed_gross_order_risk() || template.frame.as_of != self.frame.as_of {
             return invalid("committed risk report requires live V2 prices at the current frontier");
         }
         let mut request = template.clone();
@@ -21,6 +21,12 @@ impl CarrySessionV1 {
     pub(in crate::account::carry::orders) fn live_order_risk_v2(&self) -> bool {
         self.order_execution.as_ref().is_some_and(|order|
             order.risk_observations == Some(OrderRiskObservationSourceV1::CommittedCarryPricesV2))
+    }
+
+    pub(in crate::account::carry::orders) fn uses_committed_gross_order_risk(&self) -> bool {
+        self.order_execution.as_ref().is_some_and(|order| matches!(order.risk_observations,
+            Some(OrderRiskObservationSourceV1::CommittedCarryPricesV2
+                | OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1)))
     }
 
     pub(in crate::account::carry::orders) fn validate_live_order_risk_v2(
