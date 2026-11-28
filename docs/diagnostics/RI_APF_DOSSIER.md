@@ -50,7 +50,11 @@ The `APFRegimeComparisonV1` input binds one baseline-scope
 `QuickContextV1`, an incumbent opening clock, the exact run order and
 each run's source revision grants. The comparison plan declares a common
 currency, exact period frequency, role and stage. The mandate fixes
-same-capital funding and a grid of zero plus one nonzero size. Use
+same-capital funding and a fixed grid beginning with zero, with up to
+nine total sizes. When the request contains multiple nonzero sizes,
+`tails.by_size` preserves the tail estimates and blocked reasons in
+the registered order. The existing two-point request retains its
+single tail object. Use
 `APFRegimeAllocationV1` with the resulting comparison identity, a distinct
 IS prefix for each logical run, a decision cutoff, later effective time
 and explicit pretrade weights and cash. The prefix requires selection

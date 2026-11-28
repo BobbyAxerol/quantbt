@@ -184,3 +184,40 @@ def test_required_account_grant_checked_before_table_materialization(monkeypatch
     monkeypatch.setattr(Catalog, "snapshot", forbidden)
     with pytest.raises(PermissionError, match="role/manifest"):
         invoke(bundles, plan, request, narrower)
+
+
+def test_fixed_multi_size_surface_keeps_common_capital_and_per_size_tail_support(tmp_path):
+    from os import environ
+    from pathlib import Path
+
+    bundles, plan, request, access = setup()
+    sizes = (0., .1, .2, .7)
+    mandate = replace(request.mandate, sizes=sizes, candidate_cap=.5)
+    grid = replace(request, mandate=mandate)
+    service = QuantBTDiagnostics(InMemoryEvidenceSource(bundles))
+    result = service.compare_regimes(plan=plan, comparison=grid, access=access)
+    report = result.data
+    surface = report["screen"]["surface"]
+    assert [row["size"] for row in surface] == list(sizes)
+    assert surface[-1] == dict(size=.7, status="BLOCKED", reason="CANDIDATE_CAP")
+    assert report["tails"]["status"] == "PARTIAL"
+    tails = report["tails"]["by_size"]
+    assert [row["size"] for row in tails] == list(sizes[1:])
+    assert tails[-1] == dict(size=.7, status="UNAVAILABLE", reason="CANDIDATE_CAP")
+    for size, row, tail in zip(sizes[1:3], surface[1:3], tails[:2], strict=True):
+        isolated = invoke(bundles, plan, replace(grid, mandate=replace(mandate, sizes=(0., size))), access).data
+        assert isolated["screen"]["surface"][1] == row
+        assert tail == dict(size=size, **isolated["tails"])
+        expected = math.prod(1 + .5*(1-size)*(a+b) + size*c for a,b,c in zip(*SLEEVES, strict=True))
+        assert row["summaries"]["pnew"]["path"][-1]["unit_nav"] == pytest.approx(expected)
+        assert sum(cell["pnew_pnl"] for cell in row["state_contribution"].values()) == pytest.approx(100*(expected-1))
+    assert surface[0]["summaries"]["p0"] == surface[0]["summaries"]["pnew"]
+    assert report["risk"]["native"]["status"] == "UNAVAILABLE"
+    assert service.work["financial_replays"] == 0
+    for bundle in bundles:
+        export_evidence(bundle, tmp_path/bundle.manifest.key.run_id)
+    assert QuantBTDiagnostics(DirectoryEvidenceSource(tmp_path)).compare_regimes(
+        plan=plan, comparison=grid, access=access) == result
+    if "QUANTBT_RI_MULTI_SIZE_EVIDENCE" in environ:
+        with (Path(environ["QUANTBT_RI_MULTI_SIZE_EVIDENCE"])/"result.json").open("x") as out:
+            out.write(result.payload)

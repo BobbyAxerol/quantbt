@@ -61832,6 +61832,39 @@ custody remain open.
 [Report and owners](../docs/upgrades/ri/ri-mode5-continuous-readback.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-mode5-continuous-readback.json)
 
+<a id="ri-apf-multi-size-phase"></a>
+#### RI-09/10 same-capital APF size surface
+
+**Admission.** Reuse the existing one-axis point-in-time APF comparison,
+canonical aligned cohort, mandate and mixture owner. Admit a typed
+zero-first fixed size grid with the existing mandate cap of nine points.
+Use the existing P0, Pcash and Pnew work for every registered size.
+Preserve per-size support, exact common capital and explicit ineligibility.
+The existing two-point request must retain its report shape and bytes.
+Native risk and execution remain under their respective original owners.
+
+**Gate.** Independent arithmetic and current source plus both isolated
+core targets must verify a zero anchor, two eligible nonzero sizes and
+one blocked size on the same cohort. Require exact one-size compatibility,
+funding and contribution reconciliation, size-specific tail scope,
+archive parity and zero finance replay. Record budget, owners, cleanup
+and installed artifact identity. One worker, 1 GiB RSS, 240 seconds per
+command and at most 288 MiB incremental disk above the 5 GiB reserve.
+Review only upgrade/private/ri/RI-09/apf-multi-size-01/attempt-001/scratch.
+[RI-09](#ri-09) · [RI-10](#ri-10) ·
+[APF, risk and size guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08)
+
+**Local exit complete.** Source and both installed targets passed 61
+cases each. The three retained four-point reports have the same bytes.
+The zero anchor and the 10% and 20% estimates use 100 USD and eight
+common periods. The 70% case reports its mandate cap. All four original
+two-point dossier artifacts reproduce byte for byte on every target.
+No account was replayed. The isolated Q121 /47 integration and
+cleanup passed locally, with 76 protected paths retained. Native
+timeline risk and actual slot lifecycle evidence stay open with Q121.
+[Report and owners](../docs/upgrades/ri/ri-apf-multi-size.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-apf-multi-size.json)
+
 #### Remaining work after this exit
 
 | Gate | Work and acceptance | Owner or prerequisite |
@@ -61839,7 +61872,7 @@ custody remain open.
 | RI-02/03/04 | Extend clocks and evidence contracts, then qualify broader state providers, multiple axes, flow/FX and remaining metric outputs through canonical owners. | RI and APF/Q121. Require original clocks, flow boundaries and matching currency authority per profile. |
 | RI-05/11 | Extend mechanism and reporting populations, supported settlement and terminal cases, and headless dossier and plot parity. | RI with original execution owners. Unavailable populations keep explicit dispositions. |
 | RI-06/08 | Qualify remaining geometry, additional objective channels and opt-in selection against exact support and frozen controls. Freeze objective, reference, fallback, work budget and action scope at admission. | RI and Mode 5 methodology owner. |
-| RI-09/10 | Qualify multi-size APF risk evidence and original slot admission, reservation, fills/cancels, release and protection. | RI and Q121 resource and execution owners. |
+| RI-09/10 | Qualify original timeline risk across sizes and matched slot admission, reservation, fills/cancels, release and protection. | RI and Q121 resource and execution owners. |
 | RI-12 | Run remaining applicable controls and real-alpha usability pilots on the final integrated source and artifact tuple, and reconcile the acceptance register. | RI and Q121 qualification owners. Data and review owners supply eligible pilot evidence. |
 | RI-F | Execute frozen independent C0/C1 step 9. | Untouched manifest, exact grant, UTC cutoff and authenticated independent reviewer. |
 | Q121 inherited custody | Recover missing or changed originals and verify the pinned hashes. | Guide and workstation custodians. |

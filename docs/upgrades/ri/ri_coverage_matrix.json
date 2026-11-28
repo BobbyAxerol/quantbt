@@ -895,6 +895,35 @@
         "verification.targets.wheel.comparable_cells": 6
       },
       "level": "SCOPED"
+    },
+    "apf-multi-size": {
+      "receipt": "docs/upgrades/ri/ri-apf-multi-size.json",
+      "receipt_sha256": "195a8d723ce8624541a6122e201536ace63063779f39d229937aa47cdcb1fda7",
+      "source_artifact_pins": {
+        "q121": "4953139a4822fa2115da31b1fe3c504ab00a22f8",
+        "ri": "f0280c002f498c96af74c7e7ae314ec4163d7180",
+        "candidate_commit": "32e1b00c6e0817bf3c9ec27226d524f1805ca1b8",
+        "candidate_tree": "198c36e4b4e8d8487f11e28f001e7d20d6e33609",
+        "overlay_files": [
+          "src/quantbt/diagnostics/apf/regime_contracts.py",
+          "src/quantbt/diagnostics/apf/regime_comparison.py",
+          "tests/apf_q12114/test_regime_comparison.py"
+        ]
+      },
+      "path": "QuantBTDiagnostics.compare_regimes / APFRegimeComparisonV1",
+      "contract_profile": "Same-capital one-axis RETURN_MIXTURE, fixed zero-first APFMandate size grid",
+      "data_role": "public synthetic development",
+      "oracle": "Independent continuous compounding, scoped tails, sealed directory and byte-exact two-point control",
+      "observed": "Two nonzero sizes, zero baseline, one cap-blocked, three byte-matched targets and zero finance replay",
+      "exact_receipt_pointers": {
+        "verification.same_capital.active_sizes": [
+          0.1,
+          0.2
+        ],
+        "verification.same_capital.blocked_size": 0.7,
+        "verification.targets.wheel.tests": 61
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -2749,7 +2778,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "apf-screen"
+        "apf-screen",
+        "apf-multi-size"
       ],
       "open_items": {
         "owners": [
@@ -2760,7 +2790,8 @@
           "RI-09": "Additional risk, scale, vintages and resource coverage remain open.",
           "RI-10": "Matched slot replay and original resource feedback remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "apf_size_scope": "Same-capital modeled size grid qualified. Physical risk or actual slot evidence has separate gates."
       }
     },
     {
@@ -2824,7 +2855,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "apf-screen",
-        "apf-package"
+        "apf-package",
+        "apf-multi-size"
       ],
       "open_items": {
         "owners": [
@@ -2833,7 +2865,8 @@
         "remaining": {
           "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "apf_size_scope": "Same-capital modeled size grid qualified. Physical risk or actual slot evidence has separate gates."
       }
     },
     {
@@ -6137,7 +6170,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "apf-screen"
+        "apf-screen",
+        "apf-multi-size"
       ],
       "open_items": {
         "owners": [
@@ -6152,7 +6186,8 @@
         },
         "prior_open_receipts": [
           "ri-07-evidence-report"
-        ]
+        ],
+        "apf_size_scope": "Same-capital modeled size grid qualified. Physical risk or actual slot evidence has separate gates."
       },
       "guide_gate": "P1"
     },
@@ -6169,7 +6204,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "apf-screen"
+        "apf-screen",
+        "apf-multi-size"
       ],
       "open_items": {
         "owners": [
@@ -6180,7 +6216,8 @@
           "RI-09": "Additional risk, scale, vintages and resource coverage remain open.",
           "RI-10": "Matched slot replay and original resource feedback remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "apf_size_scope": "Same-capital modeled size grid qualified. Physical risk or actual slot evidence has separate gates."
       },
       "guide_gate": "P1"
     },
@@ -6227,7 +6264,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "apf-screen"
+        "apf-screen",
+        "apf-multi-size"
       ],
       "open_items": {
         "owners": [
@@ -6240,7 +6278,8 @@
           "RI-09": "Additional risk, scale, vintages and resource coverage remain open.",
           "RI-10": "Matched slot replay and original resource feedback remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "apf_size_scope": "Same-capital modeled size grid qualified. Physical risk or actual slot evidence has separate gates."
       },
       "guide_gate": "P1"
     },
@@ -6430,7 +6469,8 @@
         "reset-panel",
         "current-controls",
         "public-mode5-reset",
-        "public-mode5-continuous"
+        "public-mode5-continuous",
+        "apf-multi-size"
       ],
       "open_items": {
         "owners": [
@@ -6442,7 +6482,8 @@
           "RI-11": "Broader report/render presets, plots and application coverage remain open."
         },
         "prior_open_receipts": [],
-        "mode5_scope": "Public descriptive reset and continuous legacy pct-equity readbacks are qualified. Additional providers and regime-conditioned selection remain open."
+        "mode5_scope": "Public descriptive reset and continuous legacy pct-equity readbacks are qualified. Additional providers and regime-conditioned selection remain open.",
+        "apf_size_scope": "Same-capital modeled size grid qualified. Physical risk or actual slot evidence has separate gates."
       },
       "guide_gate": "P1"
     },

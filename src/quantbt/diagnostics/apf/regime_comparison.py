@@ -93,17 +93,21 @@ def _screen(result, panel, groups, request, plan, weights, cash):
         return (dict(status="BLOCKED", reasons=["NO_COMMON_RETURNS"], surface=[]),
                 dict(status="UNAVAILABLE", reasons=["NO_COMMON_RETURNS"]))
     base = sleeve_path(panel["values"], weights, cash, mandate)
-    surface, tails = [], dict(status="UNAVAILABLE", reasons=["FUNDING_OR_SUPPORT_UNAVAILABLE"])
+    surface, size_tails = [], []
+    tails = dict(status="UNAVAILABLE", reasons=["FUNDING_OR_SUPPORT_UNAVAILABLE"])
     for size in mandate.sizes:
         paths, reason = insertion_paths(panel["values"], weights, cash, panel["keys"],
                                         request.candidate, size, mandate)
         if paths is None:
             surface.append(dict(size=size, status="BLOCKED", reason=reason))
+            if size:
+                size_tails.append(dict(size=size, status="UNAVAILABLE", reason=reason))
             continue
         paths_by_name = dict(p0=base, pcash=paths["pcash"], pnew=paths["pnew"])
         if size:
             tails = describe_tails(base, paths["pnew"], groups, recipe)
             tails["status"] = "FULL_COMMON_COHORT" if panel["complete"] else "OBSERVED_COHORT_ONLY"
+            size_tails.append(dict(size=size, **tails))
         row = dict(size=size, status="BLOCKED", initial_capital=mandate.initial_capital,
                    portfolio_weights=dict(p0=weights.tolist(), pcash=paths["cash_weights"].tolist(),
                                           pnew=paths["new_weights"].tolist()),
@@ -130,6 +134,11 @@ def _screen(result, panel, groups, request, plan, weights, cash):
                 row["reason"] = "ONE_OR_MORE_MIXTURE_PATHS_UNAVAILABLE"
         surface.append(row)
     screen_status = "RETURN_MIXTURE" if all(row["status"] == "RETURN_MIXTURE" for row in surface) else "PARTIAL_OR_BLOCKED"
+    if len(size_tails) > 1:
+        supported = sum(row["status"] != "UNAVAILABLE" for row in size_tails)
+        tail_status = (tails["status"] if supported == len(size_tails)
+                       else "PARTIAL" if supported else "UNAVAILABLE")
+        tails = dict(status=tail_status, by_size=size_tails)
     return dict(status=screen_status, surface=surface, capital_currency=plan.reporting_currency,
                 convention="CONTINUOUS_HYPOTHETICAL_PRE_RETURN_REBALANCED_SLEEVES",
                 execution_status="REQUIRES_ACTUAL_JOINT_REPLAY"), tails
@@ -145,8 +154,12 @@ def compare_regimes(service, *, plan, comparison, access, risk_comparison=None):
     interval = comparison.recipe.evaluation_end_ns - comparison.recipe.evaluation_start_ns
     if interval % plan.frequency_ns:
         raise EvidenceError("evaluation boundaries must span complete declared periods")
-    if interval // plan.frequency_ns > 32768 or len(comparison.context.observations) > service.budget.max_rows:
+    period_count = interval // plan.frequency_ns
+    sizes = len(comparison.mandate.sizes)
+    if period_count > 32768 or len(comparison.context.observations) > service.budget.max_rows:
         raise ResourceLimit("regime cohort or context exceeds budget")
+    if sizes > 2 and period_count * sizes > service.budget.max_rows:
+        raise ResourceLimit("regime size-by-period grid exceeds budget")
     if type(service.source) not in (DirectoryEvidenceSource, InMemoryEvidenceSource, ResolverEvidenceSource):
         raise TypeError("built-in APF source with manifest-first authorization required")
 

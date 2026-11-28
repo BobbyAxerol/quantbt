@@ -57,9 +57,9 @@ class APFRegimeComparisonV1:
             raise EvidenceError("regime axis must be registered for the baseline scope")
         if baseline["available_at_ns"] > self.recipe.evaluation_start_ns:
             raise EvidenceError("baseline must be available by the declared comparison opening")
-        if (self.mandate.funding_rule == "new_capital" or len(self.mandate.sizes) != 2
-                or self.mandate.sizes[0] != 0 or self.mandate.sizes[1] <= 0):
-            raise EvidenceError("explicit same-capital funding and sizes (zero, one nonzero) required")
+        if (self.mandate.funding_rule == "new_capital" or len(self.mandate.sizes) < 2
+                or self.mandate.sizes[0] != 0):
+            raise EvidenceError("explicit same-capital funding and a zero-first size grid required")
 
 
 @dataclass(frozen=True, slots=True)
