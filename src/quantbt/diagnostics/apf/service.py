@@ -129,6 +129,15 @@ class QuantBTDiagnostics:
                              source_dependencies=source_dependencies, context=context,
                              path_kind=path_kind, outputs=outputs)
 
+    def analyze_regime_mechanism(self, *, run, plan, access, source_dependencies, context, path_kind,
+                                 catalog=None, evidence_ref=None):
+        """Read opted-in retained mechanism evidence on a qualified completed account."""
+        from ..regime_mechanism import analyze_regime_mechanism
+
+        return analyze_regime_mechanism(self, run=run, plan=plan, access=access,
+                                        source_dependencies=source_dependencies, context=context,
+                                        path_kind=path_kind, catalog=catalog, evidence_ref=evidence_ref)
+
     def quick_dossier(self, *, run, plan, access, source_dependencies, context, path_kind,
                       outputs=("STATE_NET_PNL", "STATE_PERIOD_RETURNS", "EPISODES")):
         """Assemble a detached report after the same Quick authorization and reduction."""

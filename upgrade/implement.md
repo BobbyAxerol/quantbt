@@ -60537,8 +60537,8 @@ on 28 November 2026 UTC. The approval covers each named scope and its exit
 gate. All five scoped exits are complete. Review requests for outside-scope
 work separately. [Qualification and handoff](../docs/upgrades/ri/ri-p-05-qualification.md)
 
-The [next five-phase RI-R package](#ri-research-five-phases) is proposed for
-explicit advance approval. The existing RI-P closeout remains recorded above.
+The owner advance-approved the [five-phase RI-R package](#ri-research-five-phases).
+The RI-P closeout is recorded above.
 
 <a id="ri-apf-five-work-items"></a>
 ### Proposed Five-Phase RI-P Implementation Package
@@ -60784,13 +60784,13 @@ optional native coverage explicitly and follow the documented plan-only gate.
 ```
 
 <a id="ri-research-five-phases"></a>
-### Proposed Five-Phase RI-R Implementation Package
+### Five-Phase RI-R Implementation Package
 
-**Status** `PROPOSED / OWNER_APPROVAL_PENDING`. Five phases contain three
-numbered execution steps apiece, for a total of 15 steps. The proposed
-delivery is a local Research dossier. It includes a bounded, read-only
-Forward comparison of retained Mode 4 labels. The full RI-R and RI-F tracks
-keep their broader acceptance gates.
+**Status** `OWNER_APPROVED / IN_PROGRESS`. The owner approved phases 1–5
+and steps 1–15 in the active goal on 28 November 2026 UTC. The scoped
+delivery is a local Research dossier with a bounded, read-only Forward
+comparison of retained Mode 4 labels. The full RI-R and RI-F tracks keep
+their broader acceptance gates.
 
 **Starting point.** At proposal, RI `6be57d5` contains the delivered RI-P
 package and remains on Q121 `353fa51`. Parallel Q121 `2429b23` owns the
@@ -60819,7 +60819,34 @@ affected gates on an accepted synchronized base when applicable.
    late facts, missing versus true zero and archive/frame parity. Keep
    unavailable components visible, including valid losses.
 
-[RI-05 plan](#ri-05)
+[RI-05 plan](#ri-05) ·
+[Mechanism evidence and lifecycle](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05)
+
+**Admission.** Attempt `001` opens steps 1–3 from RI `0c50c87` on Q121
+base `353fa51`. Primary `2429b23` has /35 stream and action ownership
+in progress. Detached `f2636b3` retains account/work capture ownership.
+The primary unified-plan dirt is outside this section. The shared
+account, event and ledger identities remain Q121-owned. RI joins a
+separately sealed synthetic producer roster on authorized Quick account
+and axis identities. Q121 integrates first when accepted, followed by
+affected RI regressions. The prior RI-Q archive is the sparse control.
+Reserve 256 MiB including 32 MiB retained, one worker, 1 GiB command RSS,
+120 seconds per command and 5 GiB free reserve. The single reviewed
+cleanup root is
+`upgrade/private/ri/RI-05/research-package-01/attempt-001/scratch`
+for fixtures, caches and command scratch. Preserve logs, inventories,
+evidence artifacts and the offline environment.
+
+**Exit.** The opt-in Quick mechanism join passed the independent
+opportunity, duration and money oracles, the retained sparse archive
+control and the existing Quick/APF regressions. The same account's
+recognized components reconcile and valid losses remain visible.
+Primary Q121 advanced to `2f9a985` during the phase. Its /35 local
+custody closed with inherited gaps. Native producer joins and the
+synchronized Q121 rerun remain open. RI-06 proceeds under advance
+approval.
+[Phase report](../docs/upgrades/ri/ri-r-01-mechanism.md) ·
+[Machine evidence and cleanup](../docs/upgrades/ri/ri-r-01-mechanism.json)
 
 <a id="ri-research-phase-2"></a>
 #### Phase 2 — RI-06 candidate-by-regime panel
