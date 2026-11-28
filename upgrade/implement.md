@@ -62216,6 +62216,36 @@ Phase 5 has advance approval.
 <a id="ri-next-p05-landscape"></a>
 #### Phase 5 — RI-06 geometry, support and parameter-path evidence
 
+**Admitted scope.** Read one retained continuous Mode 5 public study
+with three effective candidates, 32 daily periods across two known
+states, and one duplicate/pruned request. Preserve the original
+selected candidate, ordered attempts and scorer outputs. Use the
+existing `net_simple_mean.v1` reporting channel and one literal
+conditional-schema control. The separately sealed native capture
+crosswalk verifies exact uint64 IDs and independent reset scope.
+Add opt-in geometry to the current diagnostic reader with an exact
+bank, partition, ledger, support minimum and utility threshold.
+Registered additive, crossed, all-losing and missing controls cover
+dispersion, rank reversals and fixed-bank gap. Use chronological
+controls for the signed cross-fitted estimate. The retained Mode 5
+study qualifies descriptive geometry and supplies no independent
+confirmation cohort. Record exact missing inputs for probes.
+
+**Parallel checkpoint and budget.** RI starts at `ae3f37f` on
+terminal Q121 /50 `fd2ab29`, which qualified same-currency owned
+spot-package action reporting. Q121 owns that route and the
+in-flight native package conversion. Phase 5 consumes retained
+legacy pct-equity accounts. The detached `f2636b3` owner
+retains native capture identity. RI owns the projection, and Mode 5
+owns scorer, selection and scheduling. The shared plan hunks are
+disjoint. Stage terminal /50 first and then the RI delta, including
+the phase 4 mechanism regression. Use source, direct wheel and
+sdist-rebuilt wheel against retained archives with zero evaluation
+or optimizer runs. One worker, 320 MiB incremental disk and
+5 GiB reserve, 1 GiB per-command RSS and 240 seconds per command.
+Only the ignored `RI-06/goal-regime-geometry-01/attempt-001/scratch`
+under `upgrade/private/ri/` is eligible for reviewed cleanup.
+
 21. Admit a small retained common bank using one original public Mode 5
     or native capture producer. Bind conditional parameter schema,
     effective IDs, reset or continuous scope and at most two existing
@@ -62238,6 +62268,20 @@ leave the original decision and attempt ledger intact.
 [RI-06](#ri-06) · [Landscape and support guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s06) ·
 [Existing reset and continuous exits](#ri-mode5-continuous-readback-phase) ·
 PAR-01–12, V12-05–08, V12-17–20, V12-54, V12-61.
+
+**Local exit and open evidence.** On terminal Q121 /50 `fd2ab29`,
+the original continuous study qualifies six geometry cells across
+three candidates and two states. The original Mode 5 score, winner
+and ordered attempts reproduce. The separately scoped native capture
+preserves all six rows and the maximum uint64 candidate ID. Steps
+21–23 and 25 pass. Step 24 passes the fixed-bank, refinement, adverse
+and conditional schema controls and remains open for signed cross-fit
+on eligible chronological originals. Source and both installed
+targets pass 126 cases each with two exact cold report hashes and
+zero account or optimizer runs. Cleanup verified 87 paths and left
+zero scratch. No further approval is needed for the verified slice.
+[Report and remaining evidence](../docs/upgrades/ri/ri-goal-p05-regime-geometry.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-goal-p05-regime-geometry.json)
 
 <a id="ri-next-p06-policy"></a>
 #### Phase 6 — RI-07/08 forward development and opt-in Mode 4/5 contract

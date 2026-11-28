@@ -5,6 +5,7 @@ from dataclasses import replace
 import pytest
 
 from examples.ri_research_panel import panel_example, panel_inputs, seal_panel
+from quantbt.diagnostics.geometry.regime import describe_regime_geometry
 from quantbt.mode5.dossier.records import Record
 
 
@@ -88,3 +89,77 @@ def test_paths_must_be_supplied_with_partition_and_old_default_stays_sparse(tmp_
     request.pop("paths_ref")
     assert owner.qualify_regime_panel(rows, **request).data["panel"]["status"] == "MISSING_PREREQUISITES"
     assert partition["source"] == "partition"
+
+
+def geometry_plan(binding):
+    return Record.of(dict(schema="quantbt.ri.regime_geometry_plan.v1", binding=binding,
+                          minimum_periods=1, rank_tolerance=0, basin_floor=0, basin_tolerance=0))
+
+
+def test_geometry_with_partial_retained_paths_preserves_failed_conditional_cells(tmp_path):
+    owner, rows, research, records = panel_inputs()
+    binding = dict(bank_id=records["bank"].identity, partition_id=records["partition"].identity,
+                   ledger_snapshot_id=records["ledger"].data["snapshot_id"], metric=records["paths"].data["metric"])
+    records["geometry"] = geometry_plan(binding)
+    request = seal_panel(tmp_path / "geometry", owner, research, records,
+                         clocks={"geometry": (10, 16, 22)})
+    result = owner.qualify_regime_panel(rows, **request).data
+    assert result["geometry"]["status"] == "INSUFFICIENT_COMMON_SUPPORT"
+    assert result["geometry"]["dispersion"] is result["geometry"]["gap"] is None
+    assert {"UNKNOWN_STATE", "OBSERVED_SUBSET", "RETAINED_PATH_UNAVAILABLE"} <= {
+        row["reason"] for row in result["geometry"]["missing_probe_plan"]["requested_cells"]}
+    assert result["geometry"]["plan_ref"] == request["geometry_ref"]
+    assert result["coverage"]["status_counts"] == {"COMPLETE": 5, "PRUNED": 1, "FAILED": 1}
+    current = owner.access
+    owner.access = replace(current, manifests=current.manifests[:-1])
+    with pytest.raises(PermissionError, match="not authorized"):
+        owner.qualify_regime_panel(rows, **request)
+
+
+@pytest.mark.parametrize("values,expected", [
+    (((.125, .0625), (-.125, -.1875)), (0, 0, 0)),
+    (((.125, .0625), (-.1875, -.125)), (1, 1 / 1024, .03125)),
+    (((-.125, -.25), (-.25, -.125)), (1, 1 / 256, .0625)),
+    (((0., 0.), (0., 0.)), (None, 0, 0)),
+])
+def test_geometry_additive_crossed_all_losing_and_tied_controls(values, expected):
+    metric = dict(direction="maximize", estimator="arithmetic_mean.v1", unit="decimal_return")
+    candidates = ["first", "second"]
+    states = [dict(state=f"state-{index}", expected_ids=[f"period-{index}"], cells=[
+        dict(candidate_id=key, value=value, status="COMPARABLE") for key, value in zip(candidates, row, strict=True)])
+              for index, row in enumerate(values)]
+    panel = dict(partition_id="partition", metric=metric, states=states)
+    binding = dict(bank_id="bank", ledger_snapshot_id="ledger", partition_id="partition", metric=metric)
+    report = describe_regime_geometry(panel, geometry_plan(binding).data, bank_id="bank",
+                                     ledger_snapshot_id="ledger", candidates=candidates, work_budget=1)
+    assert report["pairs"][0]["fraction"] == expected[0]
+    assert report["dispersion"]["interaction"] == expected[1]
+    assert report["gap"]["value"] == expected[2]
+    assert report["gap"]["static_candidate"] == "first"
+    if all(value < 0 for row in values for value in row):
+        assert [basin["status"] for basin in report["basins"]] == ["NO_ADMISSIBLE_BASIN"] * 2
+    if expected[0] is None:
+        assert report["dispersion"]["interaction_share"] is None
+        assert report["pairs"][0]["excluded_pairs"] == 1
+
+
+def test_geometry_fixed_bank_refinement_preserves_static_and_may_enlarge_hindsight_gap():
+    metric = dict(direction="maximize", estimator="arithmetic_mean.v1", unit="decimal_return")
+    candidates = ["first", "second"]
+
+    def gap(partition, rows, members):
+        states = [dict(state=label, expected_ids=ids, cells=[
+            dict(candidate_id=key, value=value, status="COMPARABLE") for key, value in zip(members, values, strict=True)])
+            for label, ids, values in rows]
+        binding = dict(bank_id="bank", ledger_snapshot_id="ledger", partition_id=partition, metric=metric)
+        return describe_regime_geometry(dict(partition_id=partition, metric=metric, states=states),
+            geometry_plan(binding).data, bank_id="bank", ledger_snapshot_id="ledger", candidates=members,
+            work_budget=10)["gap"]
+
+    coarse = gap("coarse", [("mixed", ["p1", "p2"], [0, 0]), ("fixed", ["p3"], [0, 0])], candidates)
+    fine_rows = [("up", ["p1"], [.125, -.125]), ("down", ["p2"], [-.125, .125]), ("fixed", ["p3"], [0, 0])]
+    fine = gap("fine", fine_rows, candidates)
+    assert coarse["static"] == fine["static"] == 0
+    assert coarse["value"] == 0 and fine["value"] == pytest.approx(1 / 12)
+    augmented = [(label, ids, values + [.25]) for label, ids, values in fine_rows]
+    assert gap("fine", augmented, candidates + ["dominant"])["value"] == 0

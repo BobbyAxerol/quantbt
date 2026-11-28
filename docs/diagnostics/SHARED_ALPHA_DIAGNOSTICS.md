@@ -195,9 +195,33 @@ coverage = report.data["coverage"]
   path/partition provenance. The declared path family binds the request.
   Actual path equivalence requires matching source provenance.
 
-New evaluations, geometry estimation, selector changes and forward decisions
-belong to separately authorized workflows.
+New evaluations, selector changes and forward decisions belong to
+separately authorized workflows.
 [RI-06 implementation and evidence](../../upgrade/implement.md#ri-06)
+
+### Descriptive geometry on the retained bank
+
+To request a geometry read, pass `geometry_ref` alongside the exact
+`partition_ref` and `paths_ref`. Grant the geometry plan through the
+same evidence catalog with the panel's role and scored window. The
+`quantbt.ri.regime_geometry_plan.v1` record contains:
+
+- `binding` with the exact bank, trial ledger snapshot, partition and
+  panel metric as `bank_id`, `ledger_snapshot_id`, `partition_id`
+  and `metric`.
+- `minimum_periods`, `rank_tolerance`, `basin_floor` and
+  `basin_tolerance`, all on the declared return or support basis.
+
+The read uses equal weight over frozen effective candidates and
+period-occupancy weights across states. It reports parameter, state and
+interaction dispersion, material pair reversals, observed basin
+membership and a hindsight opportunity gap in net simple return units.
+Incomplete cells or occupied unknown states leave the common-bank
+calculation unavailable. Missing-cell entries identify the evidence
+needed for a separately registered probe. This view rechecks the current
+catalog grant and leaves the original observations, attempts and winner
+intact. The hindsight gap is descriptive.
+[Qualified Mode 5 scope](../upgrades/ri/ri-goal-p05-regime-geometry.md)
 
 ### Native direct-target reset folds
 

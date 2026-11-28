@@ -100,7 +100,7 @@ def _coverage(rows, research, bank, metric):
 
 
 def qualify_regime_panel(owner, observations, *, research, catalog, bank_ref, ledger_ref,
-                         partition_ref=None, paths_ref=None):
+                         partition_ref=None, paths_ref=None, geometry_ref=None):
     from .researcher import require_research
 
     require_diagnostic_access(owner.access)
@@ -109,7 +109,10 @@ def qualify_regime_panel(owner, observations, *, research, catalog, bank_ref, le
     owner.access.require(research.witness)
     if (partition_ref is None) != (paths_ref is None):
         raise ValueError("regime partition and retained paths must be supplied together")
-    optional_refs = (partition_ref, paths_ref) if partition_ref is not None else ()
+    if geometry_ref is not None and partition_ref is None:
+        raise ValueError("regime geometry requires the retained panel")
+    panel_refs = (partition_ref, paths_ref) if partition_ref is not None else ()
+    optional_refs = panel_refs + ((geometry_ref,) if geometry_ref is not None else ())
     bank_witness, ledger_witness, *panel_witnesses = require_regime_catalog_sources(
         catalog, owner.access, bank_ref, ledger_ref, *optional_refs,
     )
@@ -147,10 +150,17 @@ def qualify_regime_panel(owner, observations, *, research, catalog, bank_ref, le
         panel=dict(status="MISSING_PREREQUISITES",
                    reasons=["CANDIDATE_REGIME_CELLS_REQUIRED", "COMPARABLE_PATH_AND_PARTITION_EVIDENCE_REQUIRED"]),
     )
-    if optional_refs:
+    if panel_refs:
         from .regime_parameter_panel import describe_regime_panel
 
-        result["panel"] = describe_regime_panel(owner, result, rows, catalog, *optional_refs)
+        result["panel"] = describe_regime_panel(owner, result, rows, catalog, *panel_refs)
+    if geometry_ref is not None:
+        from .geometry.regime import describe_regime_geometry
+
+        result["geometry"] = describe_regime_geometry(result["panel"], catalog.require_ref(geometry_ref),
+            bank_id=result["bank_id"], ledger_snapshot_id=result["ledger_snapshot_id"],
+            candidates=members, work_budget=owner.budget.max_observations)
+        result["geometry"]["plan_ref"] = geometry_ref
     result = Record.of(result)
     if len(result.payload.encode()) > owner.budget.max_report_bytes:
         raise ValueError("regime preflight report byte budget exceeded; evidence not truncated")

@@ -83,7 +83,7 @@ def seal_panel(destination, owner, research, records, *, clocks=None):
         path = root / (name + ".json")
         content = record.payload.encode("utf-8")
         path.write_bytes(content)
-        start, end, ready = (clocks or {}).get(name, defaults[name])
+        start, end, ready = (defaults | (clocks or {}))[name]
         witness = bind_regime_evidence_source(record.identity, role=research.witness.role,
                                               start_ns=start, end_ns=end, ready_ns=ready)
         sources.append(Source(name, str(path), record.identity, len(content), witness))

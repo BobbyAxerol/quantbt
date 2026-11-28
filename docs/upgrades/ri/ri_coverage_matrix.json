@@ -1113,6 +1113,32 @@
         "verification.targets.wheel.tests": 43
       },
       "level": "SCOPED"
+    },
+    "original-mode5-common-bank-geometry": {
+      "receipt": "docs/upgrades/ri/ri-goal-p05-regime-geometry.json",
+      "receipt_sha256": "11982b59c2fe7ab141ed42a45e55776777fdb2b76fd040594b77350616aad41f",
+      "source_artifact_pins": {
+        "ri": "ae3f37fe68c93106b3fca9bfaedc444dcb0915c9",
+        "q121": "fd2ab2934cef17bf2b6054b40aba4730dc5485cc",
+        "candidate_commit": "d3df916d8f9df9666322d78ffd519078733f4b05",
+        "candidate_tree": "07b6b5bdf1f169e65fc3955f5b4026ca632f82ba",
+        "overlay_files": [
+          "src/quantbt/diagnostics/assessment.py",
+          "src/quantbt/diagnostics/regime_trial_evidence.py",
+          "src/quantbt/diagnostics/geometry/regime.py",
+          "tests/diagnostics/test_regime_parameter_panel.py"
+        ]
+      },
+      "path": "AlphaDiagnostics.qualify_regime_panel",
+      "contract_profile": "One original continuous Mode 5 bank",
+      "data_role": "registered synthetic development",
+      "oracle": "Exact source equity, literal variance, all losing and partition refinement controls",
+      "observed": "Uniform effective candidate and occupancy weighted dispersion, explicit ranks, nonnegative hindsight gap, refused incomplete common scope.",
+      "exact_receipt_pointers": {
+        "coverage.status": "SCOPED_INSTALLED_PASS",
+        "verification.targets.wheel.tests": 126
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -2097,10 +2123,12 @@
         "RI-06"
       ],
       "expected": "Additive panel S_I=0; rank stable despite state mean shift",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "original-mode5-common-bank-geometry"
+      ],
       "open_items": {
         "owners": [
           "RI-06"
@@ -2110,7 +2138,8 @@
         },
         "prior_open_receipts": [
           "ri-06-evidence-report"
-        ]
+        ],
+        "common_bank_geometry_scope": "One arithmetic return channel and original descriptive study. Cross-fit and other geometry remain open."
       }
     },
     {
@@ -2125,7 +2154,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "research-panel"
+        "research-panel",
+        "original-mode5-common-bank-geometry"
       ],
       "open_items": {
         "owners": [
@@ -2136,7 +2166,8 @@
         },
         "prior_open_receipts": [
           "ri-06-evidence-report"
-        ]
+        ],
+        "common_bank_geometry_scope": "One arithmetic return channel and original descriptive study. Cross-fit and other geometry remain open."
       }
     },
     {
@@ -2177,10 +2208,12 @@
         "RI-06"
       ],
       "expected": "Weighted Jaccard and empty-empty undefined; all losing top20% not robust basin",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "original-mode5-common-bank-geometry"
+      ],
       "open_items": {
         "owners": [
           "RI-06"
@@ -2190,7 +2223,8 @@
         },
         "prior_open_receipts": [
           "ri-06-evidence-report"
-        ]
+        ],
+        "common_bank_geometry_scope": "One arithmetic return channel and original descriptive study. Cross-fit and other geometry remain open."
       }
     },
     {
@@ -4491,10 +4525,12 @@
         "RI-06"
       ],
       "expected": "Common bank static mean6% oracle7% gap1pp; dominance gap0; nonnegative algebra only",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "original-mode5-common-bank-geometry"
+      ],
       "open_items": {
         "owners": [
           "RI-06"
@@ -4504,7 +4540,8 @@
         },
         "prior_open_receipts": [
           "ri-06-evidence-report"
-        ]
+        ],
+        "common_bank_geometry_scope": "One arithmetic return channel and original descriptive study. Cross-fit and other geometry remain open."
       }
     },
     {
@@ -4515,10 +4552,12 @@
         "RI-06"
       ],
       "expected": "Missing/invalid cells or common admissible set empty; no candidate-specific state omission",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "original-mode5-common-bank-geometry"
+      ],
       "open_items": {
         "owners": [
           "RI-06"
@@ -4528,7 +4567,8 @@
         },
         "prior_open_receipts": [
           "ri-06-evidence-report"
-        ]
+        ],
+        "common_bank_geometry_scope": "One arithmetic return channel and original descriptive study. Cross-fit and other geometry remain open."
       }
     },
     {
@@ -5590,10 +5630,12 @@
         "RI-07"
       ],
       "expected": "P1 | Partition refinement | Fixed bank/additive sample: finer partition có thể tăng raw oracle gap; không suy adaptive proof.",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "original-mode5-common-bank-geometry"
+      ],
       "open_items": {
         "owners": [
           "RI-06",
@@ -5605,7 +5647,8 @@
         },
         "prior_open_receipts": [
           "ri-06-evidence-report"
-        ]
+        ],
+        "common_bank_geometry_scope": "One arithmetic return channel and original descriptive study. Cross-fit and other geometry remain open."
       },
       "guide_gate": "P1"
     },
@@ -5645,10 +5688,12 @@
         "RI-06"
       ],
       "expected": "P1 | Candidate bank comparison | Thêm all-state dominant candidate có thể giảm gap về0; không khẳng định gap đơn điệu theo bank size.",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "original-mode5-common-bank-geometry"
+      ],
       "open_items": {
         "owners": [
           "RI-06"
@@ -5658,7 +5703,8 @@
         },
         "prior_open_receipts": [
           "ri-06-evidence-report"
-        ]
+        ],
+        "common_bank_geometry_scope": "One arithmetic return channel and original descriptive study. Cross-fit and other geometry remain open."
       },
       "guide_gate": "P1"
     },
@@ -6767,7 +6813,8 @@
         "public-mode5-continuous",
         "apf-multi-size",
         "quick-headless",
-        "apf-research-headless"
+        "apf-research-headless",
+        "original-mode5-common-bank-geometry"
       ],
       "open_items": {
         "owners": [
@@ -6782,7 +6829,8 @@
         "mode5_scope": "Public descriptive reset and continuous legacy pct-equity readbacks are qualified. Additional providers and regime-conditioned selection remain open.",
         "apf_size_scope": "Same-capital modeled size grid qualified. Physical risk or actual slot evidence has separate gates.",
         "quick_chart_scope": "Quick categorical charts qualify exact values, missingness, layout and opening availability. Broader dossier and diagnostic figures retain their gates.",
-        "apf_research_chart_scope": "APF observed dependence and Research realized exposure qualify. Wider chart catalogue and real-alpha usability remain open."
+        "apf_research_chart_scope": "APF observed dependence and Research realized exposure qualify. Wider chart catalogue and real-alpha usability remain open.",
+        "common_bank_geometry_scope": "One arithmetic return channel and original descriptive study. Cross-fit and other geometry remain open."
       },
       "guide_gate": "P1"
     },
@@ -7017,7 +7065,8 @@
         "research-package",
         "reset-panel",
         "public-mode5-reset",
-        "public-mode5-continuous"
+        "public-mode5-continuous",
+        "original-mode5-common-bank-geometry"
       ],
       "open_items": {
         "owners": [
@@ -7033,7 +7082,8 @@
         "prior_open_receipts": [
           "ri-11-quick-report"
         ],
-        "mode5_scope": "Public descriptive reset and continuous legacy pct-equity readbacks are qualified. Additional providers and regime-conditioned selection remain open."
+        "mode5_scope": "Public descriptive reset and continuous legacy pct-equity readbacks are qualified. Additional providers and regime-conditioned selection remain open.",
+        "common_bank_geometry_scope": "One arithmetic return channel and original descriptive study. Cross-fit and other geometry remain open."
       },
       "guide_gate": "P1"
     },
