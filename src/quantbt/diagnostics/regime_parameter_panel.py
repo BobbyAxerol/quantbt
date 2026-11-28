@@ -11,6 +11,7 @@ from .regime_native_panel import RESET_PATH, RESET_SCHEMA, project_native_reset
 _SCHEMA = "quantbt.ri.regime_parameter_panel.v1"
 _PARTITION = "quantbt.ri.regime_scoring_partition.v1"
 _PATHS = "quantbt.ri.regime_retained_candidate_paths.v1"
+MODE5_RESET_SCHEMA = "quantbt.ri.mode5_reset_paths.v1"
 _METRIC = "net_simple_mean.v1"
 _ESTIMATOR = "arithmetic_mean.v1"
 _CHANNEL = "RETAINED_PERIOD_NET_SIMPLE_RETURN"
@@ -107,21 +108,33 @@ def _retained_path(path, observation, candidate_id, declared, intervals, metric_
     return measured
 
 
-def _paths(raw, *, admitted, rows, declared, intervals, partition_id, budget, context):
-    reset = admitted["path_kind"] == RESET_PATH
+def _paths(raw, *, admitted, rows, declared, intervals, partition_id, budget, owner):
+    schema = raw.get("schema") if type(raw) is dict else None
+    supported = {RESET_SCHEMA: ("registration", "capture", "members"),
+                 MODE5_RESET_SCHEMA: ("study", "environment_id"), _PATHS: ("paths",)}
     fields = ("schema", "binding", "partition_id", "ledger_snapshot_id", "metric")
-    _fields(raw, fields + (("registration", "capture", "members") if reset else ("paths",)))
+    _fields(raw, fields + supported.get(schema, ()))
     objective = admitted["objective"]
     metric = dict(objective, estimator=_ESTIMATOR, channel=_CHANNEL)
-    if (raw["schema"] != (RESET_SCHEMA if reset else _PATHS) or raw["binding"] != _binding(admitted)
+    allowed = (RESET_SCHEMA, MODE5_RESET_SCHEMA) if admitted["path_kind"] == RESET_PATH else (_PATHS,)
+    if (schema not in allowed or raw["binding"] != _binding(admitted)
             or raw["partition_id"] != partition_id or raw["ledger_snapshot_id"] != admitted["ledger_snapshot_id"]
             or raw["metric"] != metric or (metric["metric_id"], metric["unit"]) != (_METRIC, "decimal_return")):
         raise ValueError("retained path metric, partition or trial ledger differs from its registered contract")
-    if reset:
-        paths, provenance = project_native_reset(
-            raw, admitted=admitted, intervals=intervals, rows=rows, budget=budget, equal=_equal_metric, context=context)
+    provenance = {}
+    if schema == RESET_SCHEMA:
+        paths, native = project_native_reset(
+            raw, admitted=admitted, intervals=intervals, rows=rows, budget=budget, equal=_equal_metric,
+            context=owner.context)
+        provenance["native_reset"] = native
+    elif schema == MODE5_RESET_SCHEMA:
+        from .regime_mode5_panel import project_mode5_reset
+
+        paths, mode5 = project_mode5_reset(raw["study"], environment_id=raw["environment_id"],
+            owner=owner, admitted=admitted, rows=rows, intervals=intervals)
+        provenance["mode5_reset"] = mode5
     else:
-        paths, provenance = raw["paths"], None
+        paths = raw["paths"]
     _bounded_rows(paths, budget)
     eligible = {row["evaluation_id"]: row["candidate_id"] for row in admitted["coverage"]["attempts"]
                 if row["eligibility"] == "ELIGIBLE_RETAINED_SCALAR"}
@@ -181,7 +194,7 @@ def describe_regime_panel(owner, admitted, rows, catalog, partition_ref, paths_r
     partition_id = Record.of(partition).identity
     retained, metric, provenance = _paths(catalog.require_ref(paths_ref), admitted=admitted, rows=rows,
                               declared=declared, intervals=intervals, partition_id=partition_id, budget=budget,
-                              context=owner.context)
+                              owner=owner)
     members = admitted["coverage"]["candidate_ids"]
     if len(members) * len(declared) > budget:
         raise ValueError("candidate-by-regime grid exceeds the declared report row budget")
@@ -216,4 +229,4 @@ def describe_regime_panel(owner, admitted, rows, catalog, partition_ref, paths_r
                                    disposition="REPRESENTATIVE" if evaluation in representatives
                                    else "SECONDARY_EVALUATION")
                               for evaluation, path in retained.items()],
-                states=states) | ({"native_reset": provenance} if provenance is not None else {})
+                states=states) | provenance

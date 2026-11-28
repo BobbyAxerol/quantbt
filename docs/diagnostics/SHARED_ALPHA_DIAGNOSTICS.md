@@ -216,3 +216,31 @@ their dispositions and cannot receive comparable ranks. The ranking
 channel is descriptive development evidence and uses arithmetic mean net
 simple returns on each state's exact common clock support.
 [Qualified fixture and verification](../upgrades/ri/ri-native-reset-panel.md)
+
+### Mode 5 reset calibration
+
+Before sealing the Mode 5 search, opt in to
+`observed_daily_utc_v1` in `recipe["retention"]["ri_reset_clock"]`.
+Use the existing public `Mode5Calibration` with registered reset windows
+and coordinate-only warm starts. Each panel window starts at the
+original account's opening capital boundary, one bar before its first
+scored mark. Its measured returns come from the Mode 5 account
+observation owner, including the first-day economics.
+
+Use `freeze_mode5_reset_study(result, calibration)` from
+`quantbt.diagnostics.regime_mode5_panel` to detach the original
+`DecisionReport`, account observations, selected replay and separately
+scoped final account. Derive the diagnostic context and one environment's
+ledger inputs with `mode5_reset_context` and `mode5_reset_inputs`. Use the
+same frozen bank, content-bound grant and opening-available state
+partition for every candidate in that environment.
+
+Give the panel an `INDEPENDENT_RESET_ENVIRONMENTS` bank and a
+`quantbt.ri.mode5_reset_paths.v1` source. The source contains the
+exact `binding`, `partition_id`, `ledger_snapshot_id`, panel `metric`,
+`environment_id`, and detached `study`. Seal these through the existing
+evidence catalog. The report identifies the original Mode 5 objective
+and decision separately from its descriptive daily net simple returns.
+Incomplete or terminal daily evidence stays unavailable for comparable
+ranks. The verified profile uses `sequential_exact` with complete observed
+UTC days. [Public study and oracle](../upgrades/ri/ri-mode5-reset-readback.md)

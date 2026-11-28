@@ -61571,7 +61571,7 @@ policy changes or release require separate approval.
 <a id="ri-qualification-mode5-fifteen-steps"></a>
 ### RI coverage qualification and Mode 5 readback — Two phases, fifteen steps
 
-**Status** `APPROVED / PHASE_1_LOCAL_EXIT_COMPLETE`. The owner
+**Status** `APPROVED / BOTH_LOCAL_EXITS_COMPLETE`. The owner
 approved both phases and all 15 steps under plan commit `eb2daca`.
 Phase 1 covers steps 1–8 and phase 2 covers steps 9–15. The plan
 was proposed from `a0635bc` on
@@ -61737,12 +61737,25 @@ Mode 5, regime-aware selection and deployment have separate gates.
 [Public calibration](../docs/mode5/PUBLIC_CALIBRATION_V1.md) ·
 [Decision readback](../docs/mode5/DECISION_QUALIFICATION_V1.md)
 
+**Phase 2 local exit.** The existing public Mode 5 reset route qualified
+the two-window descriptive panel on source and both installed targets.
+The matched studies preserve winner, objective, trial schedule, selected
+replay and final account. The installed targets each report 12 comparable
+cells. Source originals are preserved, and the cold reader completes
+their panel without a new study. The synchronized candidate uses Q121
+/46 `1894309` and RI `f4a284e`. Owners are RI for the report, Mode 5 for
+calibration and scheduling, and Q121 for financial execution and custody.
+The local scope requires no further approval. Wider Mode 5 qualification,
+RI-F confirmation and inherited Q121 custody stay open.
+[Phase report](../docs/upgrades/ri/ri-mode5-reset-readback.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-mode5-reset-readback.json)
+
 #### Technical debt and dependencies
 
 | Track or owner | Current gap and impact | Disposition for this package |
 |---|---|---|
-| RI-12 | The baseline coverage matrix lacks the later receipts. The confirmation reader lacks direct installed conformance evidence. | Steps 2–8 address both. Final integrated-candidate approval, broader matched benchmarks and real-alpha pilot usability stay open. |
-| RI-06/08/11 with Mode 5 | Existing RI reset evidence uses direct target. The public Mode 5 study and RI panel lack a joined original decision/path witness. | Steps 9–15 qualify one descriptive reset profile. Continuous Mode 5, additional channels, probes and regime-aware selection stay open. |
+| RI-12 | The matrix and installed confirmation controls are verified in phase 1. | Final integrated-candidate approval, broader matched benchmarks and real-alpha pilot usability stay open. |
+| RI-06/08/11 with Mode 5 | Phase 2 joins the original Mode 5 reset decision and path to the RI panel. | Continuous Mode 5, additional channels, probes and regime-aware selection stay open. |
 | RI-02/03/04 | Quick is bounded to a single completed-account profile and one transparent axis. | Preserve qualified readbacks in step 7. Wider clocks, source/FX/flow profiles, providers, multiple axes and metric coverage need their own scope. |
 | RI-05/11 | Native mechanisms cover one modeled profile. Dossiers qualify selected numeric exports. | Preserve existing levels of evidence. Wider strategies, liquidation/settlement or counterfactuals, broader presets and headless charts stay open. |
 | RI-09/10 with Q121 | The APF comparison uses one size and one axis, and allocation is plan-only for this profile. | Multi-size/native timeline risk and actual matched slot admission, reservation, fill/cancel and protection remain separate gates. |

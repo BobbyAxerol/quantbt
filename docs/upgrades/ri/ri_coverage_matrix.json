@@ -832,6 +832,42 @@
         "sdist": "7212a4e3e72f0c2c3d9f45ff71db559300f74cd0f53a931d47daab6b0b989a15",
         "sdist-wheel": "8314fa8f4d9775758930745786c6d33d54a1a198ffdbd015ccf689f5fc036775"
       }
+    },
+    "public-mode5-reset": {
+      "receipt": "docs/upgrades/ri/ri-mode5-reset-readback.json",
+      "receipt_sha256": "d062145d5c60aeec9d9b02aef936c239c9ca8de6cbb1bd327f5c099ee9a7bd58",
+      "source_artifact_pins": {
+        "candidate_commit": "02afce63cd85d7980fbc39875a928bb571b54133",
+        "candidate_tree": "50464eb9d744e5cdf96f857e0418fb953e8dac86",
+        "q121": "1894309b428827498c18ebc3b5914bf700edabbd",
+        "ri": "f4a284e7e5c4ba2ee6343898f1292866597370a4",
+        "merge_base": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+        "overlay_files": [
+          "src/quantbt/diagnostics/regime_parameter_panel.py",
+          "src/quantbt/diagnostics/regime_mode5_panel.py",
+          "src/quantbt/mode5/evaluation.py",
+          "src/quantbt/mode5/integration_contracts.py",
+          "src/quantbt/mode5/runtime.py",
+          "tests/mode5/test_ri_mode5_reset_panel.py"
+        ]
+      },
+      "package_sha256": {
+        "wheel": "bf05fbb59149e44f7d0ddd66b0ccdaf5528936ffa3abe2147f10f5d47ae453b5",
+        "sdist": "d87729335fa89ece68419961426102323a0dcda09451e42840b1ba74a7a3d3ca",
+        "sdist-wheel": "bf05fbb59149e44f7d0ddd66b0ccdaf5528936ffa3abe2147f10f5d47ae453b5"
+      },
+      "path": "QuantBTEndpoint.walk_forward / Mode5Calibration / DecisionReport / AlphaDiagnostics.qualify_regime_panel",
+      "contract_profile": "MODE5_ORIGINAL_ENDPOINT_DAILY_RESET_V1, sequential_exact, original pct-equity",
+      "data_role": "public synthetic full-development",
+      "oracle": "Independent ratios from original UTC closing balances, exact allowed support, matched read-only selector audit and full-development account",
+      "observed": "Three effective candidates, two 16-day independent reset windows, four original requests with a duplicate, 12 comparable cells per target and zero replay from panel readback",
+      "exact_receipt_pointers": {
+        "verification.paths_per_window": 3,
+        "verification.comparable_cells": 12,
+        "verification.targets.wheel.qualifying_pytest_cases": 108,
+        "verification.targets.sdist-wheel.qualifying_pytest_cases": 108
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -1837,7 +1873,8 @@
         "ri-06-evidence-report:0",
         "research-panel",
         "native-capture",
-        "reset-panel"
+        "reset-panel",
+        "public-mode5-reset"
       ],
       "open_items": {
         "owners": [
@@ -1846,7 +1883,8 @@
         "remaining": {
           "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
       }
     },
     {
@@ -2057,7 +2095,8 @@
       "evidence": [
         "ri-06-evidence-report:0",
         "research-panel",
-        "reset-panel"
+        "reset-panel",
+        "public-mode5-reset"
       ],
       "open_items": {
         "owners": [
@@ -2066,7 +2105,8 @@
         "remaining": {
           "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
       }
     },
     {
@@ -2474,11 +2514,12 @@
         "RI-08"
       ],
       "expected": "Mode5 allowed environment channel same frozen metrics, no full-sample holdout claim",
-      "status": "UPSTREAM_OR_BASELINE_ONLY",
-      "ri_conformance": "NOT_ESTABLISHED",
-      "scope_class": "REUSE_REQUIRED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
+      "scope_class": "RI_REQUIRED",
       "evidence": [
-        "mode5-inventory"
+        "mode5-inventory",
+        "public-mode5-reset"
       ],
       "open_items": {
         "owners": [
@@ -2487,7 +2528,8 @@
         "remaining": {
           "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
       }
     },
     {
@@ -2551,7 +2593,8 @@
       "evidence": [
         "mode4-pair",
         "native-capture",
-        "reset-panel"
+        "reset-panel",
+        "public-mode5-reset"
       ],
       "open_items": {
         "owners": [
@@ -2560,7 +2603,8 @@
         "remaining": {
           "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
       }
     },
     {
@@ -3419,7 +3463,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "mode5-inventory",
-        "mode4-pair"
+        "mode4-pair",
+        "public-mode5-reset"
       ],
       "open_items": {
         "owners": [
@@ -3428,7 +3473,8 @@
         "remaining": {
           "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
       }
     },
     {
@@ -3645,7 +3691,8 @@
         "apf-package",
         "confirmation-engineering",
         "reset-panel",
-        "current-controls"
+        "current-controls",
+        "public-mode5-reset"
       ],
       "open_items": {
         "owners": [
@@ -3654,7 +3701,8 @@
         "remaining": {
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
       }
     },
     {
@@ -4820,7 +4868,8 @@
         "ri-02-quick-report:2",
         "ri-06-evidence-report:0",
         "research-panel",
-        "reset-panel"
+        "reset-panel",
+        "public-mode5-reset"
       ],
       "open_items": {
         "owners": [
@@ -4833,7 +4882,8 @@
           "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open.",
           "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
       },
       "guide_gate": "P0"
     },
@@ -4856,7 +4906,8 @@
         "ri-06-evidence-report:0",
         "ri-11-quick-report:1",
         "research-panel",
-        "reset-panel"
+        "reset-panel",
+        "public-mode5-reset"
       ],
       "open_items": {
         "owners": [
@@ -4871,7 +4922,8 @@
           "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open.",
           "RI-11": "Broader report/render presets, plots and application coverage remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
       },
       "guide_gate": "P0"
     },
@@ -4923,7 +4975,8 @@
         "mode5-inventory",
         "research-panel",
         "native-capture",
-        "reset-panel"
+        "reset-panel",
+        "public-mode5-reset"
       ],
       "open_items": {
         "owners": [
@@ -4936,7 +4989,8 @@
           "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open.",
           "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
       },
       "guide_gate": "P0"
     },
@@ -4955,7 +5009,8 @@
       "evidence": [
         "ri-11-quick-report:1",
         "baseline",
-        "mode5-inventory"
+        "mode5-inventory",
+        "public-mode5-reset"
       ],
       "open_items": {
         "owners": [
@@ -4966,7 +5021,8 @@
           "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open.",
           "RI-11": "Broader report/render presets, plots and application coverage remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
       },
       "guide_gate": "P0",
       "ri01_evidence_refs": [
@@ -6335,7 +6391,8 @@
         "apf-allocation",
         "apf-package",
         "reset-panel",
-        "current-controls"
+        "current-controls",
+        "public-mode5-reset"
       ],
       "open_items": {
         "owners": [
@@ -6346,7 +6403,8 @@
           "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open.",
           "RI-11": "Broader report/render presets, plots and application coverage remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
       },
       "guide_gate": "P1"
     },
@@ -6426,12 +6484,13 @@
         "RI-12"
       ],
       "expected": "P1 | Adaptive schedule | Sequential_exact/fixed_batch giữ ask/tell semantics; seed equality không chứng minh candidate-sequence equivalence.",
-      "status": "UPSTREAM_OR_BASELINE_ONLY",
-      "ri_conformance": "NOT_ESTABLISHED",
-      "scope_class": "REUSE_REQUIRED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
+      "scope_class": "RI_REQUIRED",
       "evidence": [
         "baseline",
-        "mode5-inventory"
+        "mode5-inventory",
+        "public-mode5-reset"
       ],
       "open_items": {
         "owners": [
@@ -6442,7 +6501,8 @@
           "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open.",
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
       },
       "guide_gate": "P1"
     },
@@ -6494,7 +6554,8 @@
       "evidence": [
         "research-package",
         "apf-package",
-        "current-controls"
+        "current-controls",
+        "public-mode5-reset"
       ],
       "open_items": {
         "owners": [
@@ -6510,7 +6571,8 @@
         "prior_open_receipts": [
           "ri-06-evidence-report",
           "ri-11-quick-report"
-        ]
+        ],
+        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
       },
       "guide_gate": "P1"
     },
@@ -6572,7 +6634,8 @@
         "ri-06-evidence-report:0",
         "research-panel",
         "research-package",
-        "reset-panel"
+        "reset-panel",
+        "public-mode5-reset"
       ],
       "open_items": {
         "owners": [
@@ -6587,7 +6650,8 @@
         },
         "prior_open_receipts": [
           "ri-11-quick-report"
-        ]
+        ],
+        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
       },
       "guide_gate": "P1"
     },
@@ -6694,7 +6758,8 @@
         "research-package",
         "confirmation-engineering",
         "transition",
-        "current-controls"
+        "current-controls",
+        "public-mode5-reset"
       ],
       "open_items": {
         "owners": [
@@ -6707,7 +6772,8 @@
           "RI-11": "Broader report/render presets, plots and application coverage remain open.",
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open."
       },
       "guide_gate": "P1",
       "ri01_evidence_refs": [
