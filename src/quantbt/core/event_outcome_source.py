@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from datetime import datetime
 import hashlib
 import json
@@ -11,6 +11,7 @@ import math
 import numpy as np
 import pandas as pd
 
+from .bar_input_stream import BarInputAdmissionV1, BarInputStatusV1
 from .outcome_source import OutcomeInvalid, OutcomeUnavailable, completed_paths_identity
 from .schema import LiquiditySide, OrderSide
 
@@ -40,10 +41,44 @@ def _finite(value, label):
         raise OutcomeInvalid("finite native event amount required: " + label)
 
 
+def stream_outcome_identity(metadata, *, bars, fills):
+    stream = metadata.get("native_bar_input_stream_v1")
+    if not isinstance(stream, Mapping):
+        raise OutcomeInvalid("native event outcome stream authority is missing")
+    if (stream.get("schema") != "quantbt.native_event.bar_controller.v1"
+            or stream.get("native_authority") != "FullSession"
+            or stream.get("source_window") != "full_prepared_source_start_zero"
+            or type(stream.get("durable_callback_restore")) is not bool):
+        raise OutcomeInvalid("exact native callback outcome stream authority required")
+    if stream.get("input_finalized") is not True:
+        raise OutcomeUnavailable("native bar stream inputs must be finalized")
+    try:
+        native = stream["native"]
+        status = BarInputStatusV1.from_payload({"schema": "quantbt.native_event.bar_input_status.v1", **native})
+        raw_admissions = stream["admissions"]
+        if type(raw_admissions) not in (tuple, list) or len(raw_admissions) != status.generation:
+            raise ValueError("complete native outcome stream admission list required")
+        admissions = tuple(BarInputAdmissionV1.from_payload(receipt) for receipt in raw_admissions)
+    except (ValueError, TypeError, KeyError) as error:
+        raise OutcomeInvalid("invalid native callback outcome stream receipts") from error
+    if (not status.finalized or status.market_range != (0, bars)
+            or status.source_bars != bars or status.committed_through != bars - 1
+            or status.cumulative_work.original_nonzero_fills != fills
+            or stream["durable_callback_restore"] is not (status.inherited_work is not None)):
+        raise OutcomeInvalid("native outcome population, finalization or restore work differs from stream")
+    if ((admissions and (admissions[0].previous_range[0] != 0 or admissions[-1] != status.last_admission))
+            or any(row.generation != idx for idx, row in enumerate(admissions, 1))
+            or any(left.market_range != right.previous_range for left, right in zip(admissions, admissions[1:]))):
+        raise OutcomeInvalid("native outcome stream admission chain differs")
+    return _digest(dict(schema="quantbt.native_event.outcome_stream_binding.v1",
+                        native=asdict(status), admissions=tuple(map(asdict, admissions)),
+                        restored=stream["durable_callback_restore"]))
+
+
 def event_authority(result,source=None,*,binding=None):
     metadata = getattr(result, "metadata", None)
     authority=dict(_AUTHORITY)
-    if type(source) is EventOutcomeSourceV2:
+    if type(source) in (EventOutcomeSourceV2, EventOutcomeSourceV3):
         binding={k:getattr(source,k) for k in _RULE_BINDINGS_V2}
     if binding is not None:
         if (not isinstance(binding,Mapping) or set(binding)!=set(_RULE_BINDINGS_V2)
@@ -59,6 +94,11 @@ def event_authority(result,source=None,*,binding=None):
         raise OutcomeUnavailable("native event outcomes require matching Rust chronological memory audit authority")
     if metadata.get("audit_detail_truncated") is True:
         raise OutcomeUnavailable("native event actual fill detail is truncated")
+    if type(source) is EventOutcomeSourceV3:
+        if stream_outcome_identity(metadata, bars=source.bar_count, fills=source.fill_count) != source.stream_identity:
+            raise OutcomeInvalid("native event outcome stream identity differs from source")
+    elif source is not None and "native_bar_input_stream_v1" in metadata:
+        raise OutcomeInvalid("native event stream outcome cannot use a fixed-input source")
     return metadata
 
 
@@ -293,6 +333,19 @@ class EventOutcomeSourceV2(EventOutcomeSourceV1):
         EventOutcomeSourceV1.__post_init__(self)
 
 
+@dataclass(frozen=True, slots=True, kw_only=True)
+class EventOutcomeSourceV3(EventOutcomeSourceV2):
+    """Native outcome rows bound to the complete finalized input stream."""
+
+    stream_identity: str
+
+    def __post_init__(self):
+        if (type(self.stream_identity) is not str or len(self.stream_identity) != 64
+                or any(c not in "0123456789abcdef" for c in self.stream_identity)):
+            raise OutcomeInvalid("native outcome stream SHA256 identity required")
+        EventOutcomeSourceV2.__post_init__(self)
+
+
 def build_event_outcome_source(*, payload, result, currency, market_identity, policy_identity):
     """Bind a native snapshot, without importing an account or replaying prices."""
     if payload is None:
@@ -334,7 +387,13 @@ def build_event_outcome_source(*, payload, result, currency, market_identity, po
         if type(values[name]) not in (tuple, list):
             raise OutcomeInvalid("native event terminal header vectors required")
         values[name] = tuple(values[name])
-    source = (EventOutcomeSourceV2 if v2 else EventOutcomeSourceV1)(currency=currency, symbols=symbols, calendar_ns=calendar,
+    source_type = EventOutcomeSourceV2 if v2 else EventOutcomeSourceV1
+    if "native_bar_input_stream_v1" in metadata:
+        if not v2:
+            raise OutcomeUnavailable("native stream outcomes require owned execution rule binding")
+        values["stream_identity"] = stream_outcome_identity(metadata, bars=header["bar_count"], fills=header["fill_count"])
+        source_type = EventOutcomeSourceV3
+    source = source_type(currency=currency, symbols=symbols, calendar_ns=calendar,
         opening_ns=calendar[0], closing_ns=calendar[-1], **values,
         integer_data=integer.tobytes(order="C"), financial_data=financial.tobytes(order="C"),
         paths_identity=paths, closes_identity=closes, fills_identity=event_fills_identity(result),

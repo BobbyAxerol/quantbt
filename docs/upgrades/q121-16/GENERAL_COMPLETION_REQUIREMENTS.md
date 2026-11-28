@@ -138,3 +138,13 @@ conversion and six fee fixings through the native dispatch clock. The restored
 stream includes pending actor knowledge and charges zero new fills when only
 feedback completes the action. General shared-account package and strategy
 authority, native FX margin and broader durable action state remain OPEN.
+
+## Native chronological stream trade outcomes /44
+
+[Report](BAR_STREAM_OUTCOME_REPORT.md) and [result](bar_stream_outcome_result.json) advance R1B, R2, R2B, R8 and R10. Full start-zero
+audit V4/V5 binds the retained journal and complete input admission chain
+to actual position episode outcomes. Fresh restore inherits the exact
+open basis and fill work. V4 limit and TP controls reconcile price, costs
+and net PnL. V5 preserves open scope and unavailable win rate. General
+nonzero windows, imported and shared action authority and native margin,
+partial/async, FX and hedge remain OPEN.

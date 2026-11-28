@@ -1,5 +1,13 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**Native chronological stream trade outcomes /44, 28 November 2026 UTC.**
+[Report](BAR_STREAM_OUTCOME_REPORT.md), [result](bar_stream_outcome_result.json) and [admission](BAR_STREAM_OUTCOME_ADMISSION.md).
+The explicit Rust V4/V5 memory-audit stream binds its real outcome journal
+to the full original root, admitted inputs and durable work. The funded
+partial-limit case closes at net +44.60, and the causal TP case closes at
++8. The open V5 position retains an unavailable closed win rate. General
+acceptance remains OPEN.
+
 **Observed FX for native package outcomes /43, 28 November 2026 UTC.**
 [Report](PACKAGE_ACTION_FX_REPORT.md), [result](package_action_fx_result.json) and [admission](PACKAGE_ACTION_FX_ADMISSION.md).
 Observed FX reporting now joins the actual native exchange fill dispatch

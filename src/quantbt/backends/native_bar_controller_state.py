@@ -18,14 +18,15 @@ _REBUILT = set("""_module _core _bar_input_controller _chronology_projection _ow
  size_helper _command_buffer _full_command_buffer idx result_idx market_arrays opens_arr volumes_arr chronology
  window prepared_market_core online_score _chronology_last_payload _chronology_last_ingress_witness
  _chronology_execution_fingerprint owned_protection_groups actual_fill_groups closed_order_groups
- _capacity_total _chronology_prices""".split())
+ _capacity_total _chronology_prices _executed_outcome_policy_identity _executed_outcome_market_identity
+ _executed_outcome_scope_identity _executed_outcome_rule_binding _executed_outcome_prepare_ns""".split())
 _STATE = set("""_projection _id_to_code _id_values _commands_by_id scheduled _scheduled_primitive
  _writer_order_handles fills events fills_by_bar events_by_bar _active_snapshot_cache empty_fills empty_events
  empty_active_orders processed_bar generation closed poisoned reset_count execution_counters orders
  _chronology_source_commands _chronology_dropped_commands _chronology_command_outcomes _chronology_liquidation
  _chronology_last_batch _chronology_last_batch_input _chronology_last_cancel_scope _capacity_closeout expired_count
  _ambiguity_last_committed_output _requested_quantity_supported _executed_outcome_reason
- _executed_outcome_capture _executed_outcome_last_payload""".split()) | set(_PATHS)
+ _executed_outcome_capture _executed_outcome_last_payload _executed_outcome_currency""".split()) | set(_PATHS)
 _CHRONOLOGY = set("""capacity_policy calendar_ns native_cursor public_cursor sources system_ids creators states
  anonymous sequence commands cancel_scope raw_active defer_compaction""".split())
 
@@ -108,12 +109,15 @@ def validate(state):
     o, p = state["owner"], state["chronology"]
     need(type(o) is dict and set(o) <= _STATE and type(p) is dict and set(p) == _CHRONOLOGY, "declared controller fields")
     optional = {'_chronology_last_cancel_scope','_requested_quantity_supported',
-                '_executed_outcome_capture','_executed_outcome_last_payload'}
+                '_executed_outcome_capture','_executed_outcome_last_payload','_executed_outcome_currency'}
     mandatory = _STATE - optional
     need(mandatory <= set(o), "complete required controller fields")
     need(o["closed"] is False and o["poisoned"] is False, "live checkpoint owner required")
-    need(o.get('_executed_outcome_capture',False) is False
-         and o.get('_executed_outcome_last_payload') is None, "unsupported fixed-input outcome state")
+    capture = o.get('_executed_outcome_capture', False)
+    currency = o.get('_executed_outcome_currency')
+    need(type(capture) is bool and o.get('_executed_outcome_last_payload') is None
+         and ((type(currency) is str and bool(currency.strip())) if capture else currency is None),
+         "exact stream outcome capture/currency state")
     at = o["processed_bar"]; need(type(at) is int and at >= -1, "exact processed frontier"); _count(at + 1)
     for name in ("generation", "reset_count"): _count(o[name])
     projection = o["_projection"]

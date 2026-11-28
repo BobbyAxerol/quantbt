@@ -7,7 +7,7 @@ import numpy as np
 from ..metrics.report_contracts import ReportingContractV1, ReportingCoverageV1
 from ..metrics.reporting.ledger_inputs import LedgerObservations
 from .event_outcome_source import (
-    EventOutcomeSourceV1,EventOutcomeSourceV2, event_authority, event_calendar, event_fills_identity,
+    EventOutcomeSourceV1, EventOutcomeSourceV2, EventOutcomeSourceV3, event_authority, event_calendar, event_fills_identity,
     event_path_identities, fill_timestamp_ns,
 )
 from .outcome_source import OutcomeInvalid, OutcomeUnavailable
@@ -53,7 +53,7 @@ def _check_liquidation_clock(witness, calendar, bar):
 
 
 def produce_event_outcomes(result, source):
-    if type(source) not in (EventOutcomeSourceV1,EventOutcomeSourceV2):
+    if type(source) not in (EventOutcomeSourceV1, EventOutcomeSourceV2, EventOutcomeSourceV3):
         raise OutcomeInvalid("typed native event outcome source required")
     if source.invalid:
         raise OutcomeInvalid("native event outcome arithmetic is invalid")

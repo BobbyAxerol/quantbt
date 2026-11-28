@@ -1,5 +1,12 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Native chronological stream trade outcomes /44, 28 November 2026 UTC.**
+[Report](BAR_STREAM_OUTCOME_REPORT.md), [result](bar_stream_outcome_result.json) and [admission](BAR_STREAM_OUTCOME_ADMISSION.md).
+The compatible owned Rust bar stream can carry the outcome journal over
+append and fresh restore. Finalized inputs bind the native journal, original
+root, all admission receipts and actual work. See the result for independent
+cash/fill readback and software custody. General acceptance stays OPEN.
+
 **Observed FX for native package outcomes /43, 28 November 2026 UTC.**
 [Report](PACKAGE_ACTION_FX_REPORT.md), [result](package_action_fx_result.json) and [admission](PACKAGE_ACTION_FX_ADMISSION.md).
 The before-change result has eight original fills and correct cash while

@@ -45,6 +45,19 @@ def validate_capture_binding(owner):
         raise OutcomeInvalid("native event outcome source inputs or policy changed after preparation")
 
 
+def rebind_capture_inputs(owner, *, initialize=False):
+    policy = _policy(owner, owner._executed_outcome_currency)
+    market_identity = _market(owner, policy)
+    if initialize:
+        owner._core.set_executed_outcome_capture_v1(CAPTURE_LIMIT)
+    scope = owner._core.executed_outcome_scope_identity_v1()
+    if type(scope) is not str or len(scope) != 64 or any(c not in "0123456789abcdef" for c in scope):
+        raise RuntimeError("native outcome producer returned an invalid scope identity")
+    owner._executed_outcome_scope_identity = scope
+    owner._executed_outcome_policy_identity = hashlib.sha256(policy.encode()).hexdigest()
+    owner._executed_outcome_market_identity = market_identity
+
+
 def initialize_capture(owner, *, requested, capabilities, currency):
     if type(requested) is not bool:
         raise TypeError("executed-outcome capture request must be bool")
@@ -66,15 +79,8 @@ def initialize_capture(owner, *, requested, capabilities, currency):
         raise RuntimeError("native outcome capability is missing its versioned class methods")
     if type(currency) is not str or not currency.strip():
         raise ValueError("native outcomes require the declared account currency")
-    policy_json = _policy(owner,currency)
-    owner._executed_outcome_policy_identity = hashlib.sha256(policy_json.encode()).hexdigest()
-    owner._executed_outcome_market_identity = _market(owner,policy_json)
     owner._executed_outcome_currency = currency
-    owner._core.set_executed_outcome_capture_v1(CAPTURE_LIMIT)
-    scope = owner._core.executed_outcome_scope_identity_v1()
-    if type(scope) is not str or len(scope) != 64 or any(c not in "0123456789abcdef" for c in scope):
-        raise RuntimeError("native outcome producer returned an invalid scope identity")
-    owner._executed_outcome_scope_identity = scope
+    rebind_capture_inputs(owner, initialize=True)
     owner._executed_outcome_rule_binding=None
     if getattr(owner,'_native_owned_configured',False):
         binding=owner._core.owned_execution_binding_v1()
@@ -99,7 +105,14 @@ def attach_outcome_source(result, *, session):
         result.metadata["executed_outcome_unavailable_reason"] = getattr(session,
             "_executed_outcome_reason", "complete native event outcome facts were not retained")
         return
-    from ..core.event_outcome_source import EventOutcomeSourceV1,EventOutcomeSourceV2, build_event_outcome_source
+    from ..core.event_outcome_source import (
+        EventOutcomeSourceV1, EventOutcomeSourceV2, EventOutcomeSourceV3, build_event_outcome_source,
+    )
+    metadata = result.metadata
+    stream = metadata.get("native_bar_input_stream_v1")
+    if stream is not None and stream["input_finalized"] is not True:
+        metadata["executed_outcome_unavailable_reason"] = "native bar stream inputs must be finalized"
+        return
     started = perf_counter_ns()
     payload = session._core.executed_outcome_snapshot_v1()
     session._executed_outcome_last_payload = payload
@@ -109,7 +122,6 @@ def attach_outcome_source(result, *, session):
     if payload is None:
         raise RuntimeError("configured native event outcome capture returned no authority")
     validate_capture_binding(session)
-    metadata = result.metadata
     metadata["native_event_backend_resolved"] = "rust"
     metadata["native_account_currency"] = session._executed_outcome_currency
     metadata["native_event_outcome_market_identity"] = session._executed_outcome_market_identity
@@ -134,11 +146,13 @@ def attach_outcome_source(result, *, session):
     except OutcomeUnavailable as error:
         metadata["executed_outcome_unavailable_reason"] = str(error)
         source = getattr(error, "executed_outcome_source", None)
-        if type(source) in (EventOutcomeSourceV1,EventOutcomeSourceV2):
+        if type(source) in (EventOutcomeSourceV1, EventOutcomeSourceV2, EventOutcomeSourceV3):
             metadata["executed_outcome_source_v1"] = source
             metadata["native_event_executed_outcomes_v1"] = source.to_metadata()
             session._executed_outcome_last_payload = None
         return
     metadata["executed_outcome_source_v1"] = source
     metadata["native_event_executed_outcomes_v1"] = source.to_metadata()
+    if stream is not None:
+        stream["automatic_closed_outcomes_certified"] = True
     session._executed_outcome_last_payload = None

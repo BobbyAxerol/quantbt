@@ -1,5 +1,13 @@
 # Current OHLCV execution and reporting matrix
 
+**Native chronological stream trade outcomes /44, 28 November 2026 UTC.**
+[Report](BAR_STREAM_OUTCOME_REPORT.md), [result](bar_stream_outcome_result.json) and [admission](BAR_STREAM_OUTCOME_ADMISSION.md).
+| Endpoint/profile | Backend and modeled input | Retention and outcome | Availability |
+|---|---|---|---|
+| Rust V4/V5 chronological callback stream, audit memory | Owned native execution. Full start-zero prepared market with declared OHLC/OLHC and exact append receipts. | Original native fill, fee, funding and position rows. Fresh restore preserves the prefix, and finalized input binds closed trade episodes and win rate. | Explicit `capture_executed_outcomes` plus currency and retained fills. |
+
+General action closure and nonzero callback windows remain OPEN.
+
 **Observed FX for native package outcomes /43, 28 November 2026 UTC.**
 [Report](PACKAGE_ACTION_FX_REPORT.md), [result](package_action_fx_result.json) and [admission](PACKAGE_ACTION_FX_ADMISSION.md).
 | Endpoint/profile | Backend and owner | Retention and outcome | Availability |

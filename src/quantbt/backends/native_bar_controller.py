@@ -184,6 +184,10 @@ class BarInputControllerV1:
     def append(self, owner, market, chronology, expected_generation):
         self.check(owner)
         generation = _uint(expected_generation, "expected_generation")
+        capture = getattr(owner, "_executed_outcome_capture", False)
+        if capture:
+            from .native_event_outcomes import rebind_capture_inputs, validate_capture_binding
+            validate_capture_binding(owner)
         staged = _prepare(owner, market, chronology, self.policy)
         native = owner._module.FullPreparedMarketCore(staged.market.timestamps_ns,
             staged.market.opens, staged.market.highs, staged.market.lows, staged.market.closes,
@@ -202,6 +206,8 @@ class BarInputControllerV1:
                 raise RuntimeError("native append returned a foreign input receipt")
             _verify_columns(owner, staged, self.policy)
             _publish(owner, staged, native)
+            if capture:
+                rebind_capture_inputs(owner)
             self.inputs = staged
             if status.last_admission is not None and (not self.receipts or self.receipts[-1] != status.last_admission):
                 self.receipts = (*self.receipts, status.last_admission)
@@ -250,8 +256,15 @@ def begin(owner, policy):
         raise ValueError("callback bar input controller requires a pristine full source window starting at0")
     if owner.chronology is None or owner._chronology_projection is None:
         raise ValueError("callback bar input controller requires chronological V4/V5")
-    if getattr(owner, "_executed_outcome_capture", False) or owner.native_order_ambiguity_capture_limit is not None:
-        raise NotImplementedError("fixed-input outcome/ambiguity capture needs a stream-specific provenance contract")
+    if owner.native_order_ambiguity_capture_limit is not None:
+        raise NotImplementedError("fixed-input ambiguity capture needs a stream-specific provenance contract")
+    capture = getattr(owner, "_executed_outcome_capture", False)
+    if capture:
+        if (getattr(owner, "_executed_outcome_rule_binding", None) is None or owner.liquidation_execution is not None
+                or not owner.retain_fill_ledger):
+            raise NotImplementedError("bar stream outcome provenance requires owned execution and a retained fill ledger without an explicit closeout policy")
+        from .native_event_outcomes import validate_capture_binding
+        validate_capture_binding(owner)
     require_support(owner._module)
     controller = BarInputControllerV1(policy, owner._bar_input_configuration_identity)
     controller.check(owner)
@@ -267,7 +280,8 @@ def begin(owner, policy):
         controller.inputs = inputs
         owner._bar_input_controller = controller
         controller.status(owner)
-        owner._executed_outcome_reason = "callback input stream lacks a certified automatic closed-outcome binding"
+        if not capture:
+            owner._executed_outcome_reason = "callback input stream did not retain an executed outcome journal"
         return status
     except BaseException as error:
         owner.poisoned = True

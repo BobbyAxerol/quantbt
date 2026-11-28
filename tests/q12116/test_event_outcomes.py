@@ -538,3 +538,50 @@ def test_finish_mapping_is_additive_and_legacy_aggregate_behavior_unchanged(cold
     assert [r.open_unrealized_pnl for r in rows] == [10., 20.]
     with pytest.raises(cold.Invalid, match="per-symbol"):
         episodes.finish(final_sequence=2, terminal_unrealized={"ETH": 10.})
+
+
+def stream_authority_fixture():
+    root, first, current = ("1" * 64, "2" * 64, "3" * 64)
+    rows = (
+        dict(generation=1, previous_range=(0, 1), market_range=(0, 2), source_bars_added=1,
+             admitted_bars_added=1, committed_through=0, input_identity=first),
+        dict(generation=2, previous_range=(0, 2), market_range=(0, 3), source_bars_added=1,
+             admitted_bars_added=1, committed_through=1, input_identity=current),
+    )
+    work = dict(committed_bars=3, scored_bars=2, original_nonzero_fills=2,
+                committed_batch_submitted_commands=2)
+    status = dict(root_identity=root, input_identity=current, generation=2, market_range=(0, 3),
+                  source_bars=3, source_symbols=1, committed_through=2, finalized=True,
+                  cumulative_work=work, physical_suffix_work=dict(work), inherited_work=None,
+                  last_admission=dict(rows[-1]))
+    return dict(schema="quantbt.native_event.bar_controller.v1", native=status, admissions=rows,
+                native_authority="FullSession", source_window="full_prepared_source_start_zero",
+                input_finalized=True, durable_callback_restore=False)
+
+
+@pytest.mark.parametrize("change", ["root", "first-admission", "work", "remove", "unsealed"])
+def test_native_stream_outcome_joins_its_finalized_admission_authority(cold, change):
+    result, payload = round_trip(cold)
+    provider = importlib.import_module(cold.source.__package__ + '.generated_owned_execution_contracts')
+    binding = dict(source_binding_version=2, execution_contract_id="event_lifecycle_v4_chronological",
+                   owned_execution_fingerprint=provider.OWNED_EXECUTION_FINGERPRINT, quantity_steps=(1.,))
+    stream = stream_authority_fixture()
+    result.metadata.update(native_event_outcome_binding_v2=binding, native_bar_input_stream_v1=stream)
+    payload["header"].update(binding)
+    source = build(cold, result, payload)
+    assert type(source) is cold.source.EventOutcomeSourceV3
+    assert cold.reducer.produce_event_outcomes(result, source).ledger.records[0].net_pnl == pytest.approx(19.58)
+
+    if change == "root":
+        stream["native"]["root_identity"] = "4" * 64
+    elif change == "first-admission":
+        stream["admissions"][0]["input_identity"] = "4" * 64
+    elif change == "work":
+        stream["native"]["cumulative_work"]["original_nonzero_fills"] += 1
+        stream["native"]["physical_suffix_work"]["original_nonzero_fills"] += 1
+    elif change == "remove":
+        del result.metadata["native_bar_input_stream_v1"]
+    else:
+        stream["input_finalized"] = False
+    with pytest.raises(cold.Unavailable if change == "unsealed" else cold.Invalid):
+        cold.reducer.produce_event_outcomes(result, source)

@@ -57354,6 +57354,17 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native chronological stream trade outcomes /2026-11-28UTC.**
+[Admission](../docs/upgrades/q121-16/BAR_STREAM_OUTCOME_ADMISSION.md),
+[report](../docs/upgrades/q121-16/BAR_STREAM_OUTCOME_REPORT.md) and
+[result](../docs/upgrades/q121-16/bar_stream_outcome_result.json).
+Current start-zero V4/V5 memory audit joins the actual native outcome
+journal to admitted inputs and exact fresh restore. The funded limit
+round trip gives +44.60 and the causal TP gives +8. Finalized V5 open
+inventory does not close a trade. R1B/R2/R2B/R8/R10 advance in this scope.
+Whole 16.8 outcome, callback windows and native margin/async/FX/hedge
+remain OPEN.
+
 **Observed FX for native package outcomes /2026-11-28UTC.**
 [Admission](../docs/upgrades/q121-16/PACKAGE_ACTION_FX_ADMISSION.md),
 [report](../docs/upgrades/q121-16/PACKAGE_ACTION_FX_REPORT.md) and

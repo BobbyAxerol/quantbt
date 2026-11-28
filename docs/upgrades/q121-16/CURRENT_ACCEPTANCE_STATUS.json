@@ -58,6 +58,15 @@
     "scope": "LOW_LEVEL_NATIVE_BINDING_HIGH_LEVEL_ADAPTER_AND_GENERAL_PROGRAM_OPEN",
     "terminal_required": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/bar-stream-driver-31/exit-custody.json"
   },
+  "bar_stream_outcome": {
+    "full_inherited_custody_passed": false,
+    "report": "docs/upgrades/q121-16/BAR_STREAM_OUTCOME_REPORT.md",
+    "result": "docs/upgrades/q121-16/bar_stream_outcome_result.json",
+    "result_sha256": "d2b830c07e9dc5127a8c10c1e42672eb0ad8a26e0d444daa7645bf492b5c1a66",
+    "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "capacity_closeout": {
     "accepted_scope": "Python/Rust V4/V5 static linear perpetual with declared candle capacity and complete memory audit",
     "base_commit": "610107712418510c17624ca9c538c6e13bf8eb81",

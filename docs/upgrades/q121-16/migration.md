@@ -1,5 +1,15 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**Native chronological stream trade outcomes /44, 28 November 2026 UTC.**
+[Report](BAR_STREAM_OUTCOME_REPORT.md), [result](bar_stream_outcome_result.json) and [admission](BAR_STREAM_OUTCOME_ADMISSION.md).
+For closed-trade reporting on an owned native V4/V5 bar stream, construct
+the existing Rust callback owner with `capture_executed_outcomes=True`
+and the account currency. Begin inputs as before. Restore with the same
+capture setting, currency and original root. Process all admitted bars,
+finalize inputs, then use the normal memory-audit report. The emitted
+position episodes use native execution facts. Action authority remains
+explicit in its own contracts. See the local report for supported profiles.
+
 **Observed FX for native package outcomes /43, 28 November 2026 UTC.**
 [Report](PACKAGE_ACTION_FX_REPORT.md), [result](package_action_fx_result.json) and [admission](PACKAGE_ACTION_FX_ADMISSION.md).
 Use `FinancialActionPlanV3` with the existing audited Rust orders endpoint

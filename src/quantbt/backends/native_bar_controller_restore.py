@@ -23,6 +23,9 @@ def export_checkpoint(owner, caller_schema, caller_state):
     need(type(caller_schema) is str and bool(caller_schema) and type(caller_state) is bytes, "explicit caller schema/bytes")
     from .native_bar_controller_history import validate_history
     validate_history(owner)
+    if getattr(owner, "_executed_outcome_capture", False):
+        from .native_event_outcomes import validate_capture_binding
+        validate_capture_binding(owner)
     # Graph/resource/type errors precede any native checkpoint publication.
     projection = capture(owner)
     native = bytes(owner._core.bar_input_checkpoint_v1(caller_schema, caller_state))
@@ -114,8 +117,13 @@ def restore_checkpoint(cls, packet, expected_sha256, caller_schema, root_inputs)
     native, projection = unpack_controller_checkpoint(packet, expected_sha256)
     state = decode(projection)
     need(type(caller_schema) is str and bool(caller_schema), "explicit caller schema")
-    need(root_inputs.get('capture_executed_outcomes',False) is False
-         and root_inputs.get('native_order_ambiguity_capture_limit') is None, "stream outcome/ambiguity provenance unsupported")
+    capture = state['owner'].get('_executed_outcome_capture', False)
+    need(root_inputs.get('native_order_ambiguity_capture_limit') is None, "stream ambiguity provenance unsupported")
+    need(root_inputs.get('capture_executed_outcomes', False) is capture,
+         "known root outcome capture differs")
+    if capture:
+        need(root_inputs.get('executed_outcome_currency') == state['owner']['_executed_outcome_currency'],
+             "known root outcome currency differs")
     # Pure global native inspection is available before a financial owner exists.
     from ._native_event_rust import _require_r1_extension
     module = _require_r1_extension()
@@ -140,6 +148,9 @@ def restore_checkpoint(cls, packet, expected_sha256, caller_schema, root_inputs)
         prepared = owner._module.FullPreparedMarketCore(market.timestamps_ns,market.opens,market.highs,
             market.lows,market.closes,market.volumes,market.funding_rates,market.funding_event_mask)
         _publish(owner,inputs,prepared)
+        if capture:
+            from .native_event_outcomes import rebind_capture_inputs
+            rebind_capture_inputs(owner)
         _install_projection(owner,state,None)
         calendar = tuple(map(int,owner.idx.asi8)) if owner._chronology_projection.capacity_policy else None
         need(owner._chronology_projection.calendar_ns == calendar, "restored capacity calendar differs")
