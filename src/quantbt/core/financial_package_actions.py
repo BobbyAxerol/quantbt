@@ -2,7 +2,7 @@
 import hashlib
 
 from .financial_action_cash import require
-from .financial_action_plan import FinancialActionPlanV3, FinancialActionPlanV4
+from .financial_action_plan import FinancialActionPlanV3, FinancialActionPlanV4, FinancialActionPlanV5
 from .financial_execution_binding import executed_financial_binding
 from .financial_outcome_pages import _encode
 from .outcome_source import OutcomeInvalid, OutcomeUnavailable
@@ -15,9 +15,9 @@ def package_obligations(result, plan, pages, order_facts, order_schema):
     Physical completion and client knowledge are separate gates. Cash, costs
     and all non-package obligations still come from the common action reducer.
     """
-    require(type(plan) in (FinancialActionPlanV3, FinancialActionPlanV4) and pages is not None,
+    require(type(plan) in (FinancialActionPlanV3, FinancialActionPlanV4, FinancialActionPlanV5) and pages is not None,
             'native package actions require typed before-execution authority')
-    by_package = type(plan) is FinancialActionPlanV4
+    by_package = type(plan) in (FinancialActionPlanV4, FinancialActionPlanV5)
     plan.identity
     output = result.native.order_execution.packages
     if output is None or not output.audit_available:

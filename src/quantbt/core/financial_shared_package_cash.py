@@ -8,6 +8,7 @@ from ..contracts._shared import ContractError
 from ..contracts.numeric import RoundingMode, _rounded
 from .financial_action_cash import reconcile_action_cash, require
 from .financial_action_orders import _array_rows, order_obligations
+from .financial_action_plan import FinancialActionPlanV5
 from .financial_outcome_pages import _encode
 from .outcome_source import OutcomeInvalid, OutcomeUnavailable
 
@@ -123,7 +124,7 @@ def _fill_links(pages, roots, reports):
     return links
 
 
-def _quote_change(operation, quantum, rounding, fees):
+def _quote_notional(operation, quantum, rounding):
     try:
         price = Fraction(operation['price'])
         amount = -operation['base_count'] * price * quantum[operation['base']] / quantum[operation['quote']]
@@ -131,7 +132,7 @@ def _quote_change(operation, quantum, rounding, fees):
     except (ContractError, KeyError, TypeError, ValueError, ZeroDivisionError) as error:
         raise OutcomeInvalid('invalid exact math in original native spot fill') from error
     require(price > 0 and gross != 0, 'native spot fill must have a positive price and nonzero gross cash')
-    return gross - fees
+    return gross
 
 
 def owned_spot_package_cash(result, plan, pages):
@@ -157,15 +158,16 @@ def owned_spot_package_cash(result, plan, pages):
     links = _fill_links(pages, roots, reports)
     require(len(links) == orders.original_fill_count, 'native package original order fill count mismatch')
     postings = _operation_cash(pages, roots)
-    currency = plan.reporting_currency
-    definition = next(r for r in pages.rows('account.plan_currencies') if r['currency'] == currency)
-    rounding = _ROUNDING.get(definition['rounding'])
-    require(rounding is not None, 'original native reporting-currency rounding is unknown')
+    reporting = plan.reporting_currency
+    intermediate = type(plan) is FinancialActionPlanV5
+    rounding = {row['currency']: _ROUNDING.get(row['rounding'])
+                for row in pages.rows('account.plan_currencies')}
+    require(all(mode is not None for mode in rounding.values()), 'original native currency rounding is unknown')
     by_row = {r['row']: r for r in operations}
     fee_by_root = defaultdict(int)
     for row in pages.rows('account.fees'):
         root = by_row.get(row['operation_row'])
-        require(root is not None and root['operation_id'] in links and row['currency'] == currency,
+        require(root is not None and root['operation_id'] in links and row['currency'] == reporting,
                 'native package fee lacks a unique original reporting-currency fill owner')
         fee_by_root[root['operation_id']] += row['count']
 
@@ -182,20 +184,26 @@ def owned_spot_package_cash(result, plan, pages):
             continue
         order, report = links[identity]
         package, account, _ = members[order]
-        base = operation['base']
-        require(operation['account'] == account and operation['quote'] == currency and base != currency
-                and set(changes_here) <= {(account, base), (account, currency)}
-                and changes_here.get((account, base)) == operation['base_count']
-                and changes_here.get((account, currency), 0)
-                == _quote_change(operation, quantums, rounding, fee_by_root[identity]),
-                'owned package spot fill disagrees with its native base, cash or fee postings')
+        base, quote = operation['base'], operation['quote']
+        require(operation['account'] == account and base != quote and base in quantums and quote in quantums
+                and (intermediate or quote == reporting),
+                'owned package spot root has another owner or unsupported currencies')
+        gross = _quote_notional(operation, quantums, rounding[quote])
+        expected = {(account, base): operation['base_count'], (account, quote): gross}
+        fee_key = account, reporting
+        expected[fee_key] = expected.get(fee_key, 0) - fee_by_root[identity]
+        require(set(changes_here) <= set(expected)
+                and all(changes_here.get(key, 0) == count for key, count in expected.items()),
+                'owned package spot fill disagrees with its native base, quote or fee postings')
         for (_, c), change in changes_here.items():
             net[package][c] += change
             account_net[account, c] += change
-        if net[package][base] < 0:
-            raise OutcomeUnavailable('package sold another action’s spot inventory before acquiring its own')
+        if any(count < 0 for c, count in net[package].items() if c != reporting):
+            reason = ('package spent another action’s currency before acquiring its own' if intermediate
+                      else 'package sold another action’s spot inventory before acquiring its own')
+            raise OutcomeUnavailable(reason)
         costs[package] += fee_by_root[identity]
-        account_fees[account, currency] += fee_by_root[identity]
+        account_fees[account, reporting] += fee_by_root[identity]
         if report in received:
             receipt = reports[report][2]['received_at'], report
             previous = receipts[package]
@@ -206,7 +214,7 @@ def owned_spot_package_cash(result, plan, pages):
     require(account_net == changes and account_fees == fee_totals,
             'package net attribution does not reconcile the actual physical cash and fees once')
     for package, delta in net.items():
-        pending[package].extend(f'package-inventory:{c}' for c, count in delta.items() if c != currency and count)
+        pending[package].extend(f'package-inventory:{c}' for c, count in delta.items() if c != reporting and count)
         require(pending[package] or receipts[package] is not None,
                 'completed native spot package is missing actual fill receipts')
     witness = hashlib.sha256(_encode([order_identity, reports, links])).hexdigest()

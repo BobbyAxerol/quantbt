@@ -133,20 +133,11 @@ class FinancialActionPlanV3:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
-class FinancialActionPlanV4:
-    """Direct spot cash and received-report authority by native package.
-
-    Actions may share physical cash and liquidity. Each action needs its own
-    uniquely identified package and must discharge the inventory it acquired.
-    """
-
+class _OwnedSpotPackagePlan:
     actions: tuple[FinancialActionScopeV1, ...]
     reporting_currency: int
-    completion: str = 'owned_spot_package_and_terminal_receipt_v1'
-    schema: str = field(default='quantbt.financial-action-plan.v4', init=False)
 
-    def __post_init__(self):
-        _require(type(self) is FinancialActionPlanV4, 'exact financial action plan V4 required')
+    def _validate(self, completion):
         _require(type(self.actions) is tuple and 1 <= len(self.actions) <= 64
                  and all(type(a) is FinancialActionScopeV1 for a in self.actions),
                  'one to64 immutable action scopes required')
@@ -159,7 +150,7 @@ class FinancialActionPlanV4:
                  'distinct native package IDs required')
         _require(type(self.reporting_currency) is int and 0 <= self.reporting_currency < 1 << 16,
                  'exact reporting currency ID required')
-        _require(self.completion == 'owned_spot_package_and_terminal_receipt_v1',
+        _require(self.completion == completion,
                  'unsupported owned spot package completion contract')
 
     @property
@@ -203,10 +194,12 @@ class FinancialActionPlanV4:
         expected = {(a.package_id, a.accounts[0]) for a in self.actions}
         _require({(p.package_id, p.account) for p in packages.plans} == expected,
                  'V4 actions must match every actual requested package and physical owner')
+        intermediate_quotes = type(self) is FinancialActionPlanV5
         for asset in bundle.instruments:
-            _require(asset.kind == 'spot' and asset.quote == self.reporting_currency
+            _require(asset.kind == 'spot' and (intermediate_quotes or asset.quote == self.reporting_currency)
                      and all(fee.currency == self.reporting_currency for fee in (*asset.maker_fees, *asset.taker_fees)),
-                     'V4 requires direct reporting-currency spot trades and fees')
+                     'owned spot packages require reporting-currency fees'
+                     if intermediate_quotes else 'V4 requires direct reporting-currency spot trades and fees')
         for package in packages.plans:
             _require(package.policy == 'sequential' and package.locus == 'client'
                      and package.sweep_currency == self.reporting_currency
@@ -215,3 +208,31 @@ class FinancialActionPlanV4:
                      and all(type(n) is PackageTrade and not n.recovery and n.resource is None
                              and n.command.demand_unit == 'lots' for n in package.nodes),
                      'V4 requires sequential client spot packages with fixed lots and direct cash sweep')
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class FinancialActionPlanV4(_OwnedSpotPackagePlan):
+    """Direct spot cash and received-report authority by native package.
+
+    Actions may share physical cash and liquidity. Each action needs its own
+    uniquely identified package and must discharge the inventory it acquired.
+    """
+
+    completion: str = 'owned_spot_package_and_terminal_receipt_v1'
+    schema: str = field(default='quantbt.financial-action-plan.v4', init=False)
+
+    def __post_init__(self):
+        _require(type(self) is FinancialActionPlanV4, 'exact financial action plan V4 required')
+        self._validate('owned_spot_package_and_terminal_receipt_v1')
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class FinancialActionPlanV5(_OwnedSpotPackagePlan):
+    """Owned spot packages with actual conversion of their own native cash."""
+
+    completion: str = 'owned_spot_package_actual_conversion_and_terminal_receipt_v1'
+    schema: str = field(default='quantbt.financial-action-plan.v5', init=False)
+
+    def __post_init__(self):
+        _require(type(self) is FinancialActionPlanV5, 'exact financial action plan V5 required')
+        self._validate('owned_spot_package_actual_conversion_and_terminal_receipt_v1')

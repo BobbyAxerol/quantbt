@@ -1,5 +1,16 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**Native package spot conversion outcomes /51, 28 November 2026 UTC.**
+[Report](OWNED_SPOT_CONVERSION_REPORT.md), [result](owned_spot_conversion_result.json) and [admission](OWNED_SPOT_CONVERSION_ADMISSION.md).
+Use `FinancialActionPlanV5` when a sequential native spot package
+actually trades and discharges intermediate currencies. Declare its
+original package ID and account before execution and across restore.
+Start with reporting-currency cash and charge trading fees in that
+currency. Read `closed_outcomes()["closed_action"]` and check that
+`source.schema` is `quantbt.financial-action-source.v7`. A package
+that draws another package’s currency lacks owned outcome authority.
+The direct spot plan V4 continues to publish its source-v6 report.
+
 **Owned native spot package outcomes /50, 28 November 2026 UTC.**
 [Report](OWNED_SPOT_PACKAGE_ACTION_REPORT.md), [result](owned_spot_package_action_result.json) and [admission](OWNED_SPOT_PACKAGE_ACTION_ADMISSION.md).
 Pass `FinancialActionPlanV4` as `outcome_plan` to the existing audited

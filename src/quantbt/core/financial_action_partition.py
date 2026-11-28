@@ -8,6 +8,7 @@ from .outcome_source import OutcomeUnavailable
 
 PACKAGE_NET_PNL_RULE_V1 = 'CLOSED_NATIVE_PACKAGE_CASH_ONLY_V1'
 OWNED_SPOT_CASH_RULE_V1 = 'OWNED_NATIVE_SPOT_CASH_AND_TERMINAL_RECEIPT_V1'
+OWNED_SPOT_CONVERSION_RULE_V1 = 'OWNED_NATIVE_SPOT_CONVERSION_AND_TERMINAL_RECEIPT_V1'
 
 
 def partition_pending(pages, scope, all_accounts, terminal, currency):
@@ -55,15 +56,16 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
     from ..metrics.reporting.ledger_inputs import LedgerObservations, RecordedOutcome
 
     plan, executed = binding.plan, binding.executed
-    from .financial_action_plan import FinancialActionPlanV3, FinancialActionPlanV4
-    package_owned = type(plan) in (FinancialActionPlanV3, FinancialActionPlanV4)
+    from .financial_action_plan import FinancialActionPlanV3, FinancialActionPlanV4, FinancialActionPlanV5
+    package_owned = type(plan) in (FinancialActionPlanV3, FinancialActionPlanV4, FinancialActionPlanV5)
     package_cash = None
+    intermediate = type(plan) is FinancialActionPlanV5
     validate_financial_units(result.metadata, pages, plan.reporting_currency)
     from .financial_action_fx import selected_action_fx_sources
     fx_sources = selected_action_fx_sources(result, history)
     opening_ns = executed.request.opening_ns
     history_metadata = None
-    if type(plan) is FinancialActionPlanV4:
+    if type(plan) in (FinancialActionPlanV4, FinancialActionPlanV5):
         if history is not None or fx_sources is not None:
             raise OutcomeUnavailable('owned spot package needs its original journal without imported cash or FX')
         from .financial_shared_package_cash import owned_spot_package_cash
@@ -107,7 +109,8 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
             order_pending[scope.action_id], order_ids[scope.action_id] = extra, identity
     identity_parts = [plan.identity, executed.result_identity, pages.identity, order_ids]
     if package_cash is not None:
-        identity_parts.extend((OWNED_SPOT_CASH_RULE_V1, package_cash.order_identity))
+        authority = OWNED_SPOT_CONVERSION_RULE_V1 if intermediate else OWNED_SPOT_CASH_RULE_V1
+        identity_parts.extend((authority, package_cash.order_identity))
     elif package_owned:
         identity_parts.append(PACKAGE_NET_PNL_RULE_V1)
     if history_metadata is not None:
@@ -189,7 +192,8 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
                                    terminal_fill_receipt=package_cash.receipts[scope.package_id] if completed else None)
                               if package_cash is not None else {})))
     coverage = ReportingCoverageV1(result_identity=source_identity,
-        producer='native_owned_spot_package_actions_v1' if package_cash is not None else
+        producer='native_owned_spot_package_converted_actions_v1' if intermediate else
+            'native_owned_spot_package_actions_v1' if package_cash is not None else
             'native_package_partitioned_actions_v2' if package_owned else
             'native_partitioned_actions_with_fx_basis_v1' if fx is not None else 'native_partitioned_actions_v2',
         profile='all_native_obligations_and_observed_fx_basis_v1' if fx is not None else plan.completion,
@@ -208,14 +212,16 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
     return dict(status='available', reason=None, population=(
         'predeclared_owned_native_spot_packages' if package_cash is not None else 'predeclared_physical_account_actions'),
         source_identity=source_identity, result_identity=source_identity,
-        source=dict(schema='quantbt.financial-action-source.v6' if package_cash is not None else
+        source=dict(schema='quantbt.financial-action-source.v7' if intermediate else
+            'quantbt.financial-action-source.v6' if package_cash is not None else
             'quantbt.financial-action-source.v5' if package_owned else
             'quantbt.financial-action-source.v3' if fx is not None else 'quantbt.financial-action-source.v2', plan_identity=plan.identity,
             request_identity=executed.request.identity, audit_identity=pages.identity,
             currency_quantums={c: str(q) for c, q in quantums.items()}, actions=detail,
-            **(dict(net_pnl_authority=OWNED_SPOT_CASH_RULE_V1 if package_cash is not None
+            **(dict(net_pnl_authority=authority if package_cash is not None
                     else PACKAGE_NET_PNL_RULE_V1) if package_owned else {}),
-            conversion='ORIGINAL_REPORTING_CURRENCY_SPOT_CASH_AND_OWNED_INVENTORY_SWEEP' if package_cash is not None else
+            conversion='ACTUAL_OWNED_NATIVE_SPOT_CONVERSION' if intermediate else
+                'ORIGINAL_REPORTING_CURRENCY_SPOT_CASH_AND_OWNED_INVENTORY_SWEEP' if package_cash is not None else
                 'NATIVE_FOREIGN_CASH_ZERO_WITH_QUALIFIED_HISTORICAL_FX_BASIS' if fx is not None else
                 'ACTUAL_NATIVE_CONVERSION_FOREIGN_CASH_REMAINS_PENDING',
             costs='SIGNED_NATIVE_CASH_BUCKETS_ONCE_CAPITAL_EXCLUDED',

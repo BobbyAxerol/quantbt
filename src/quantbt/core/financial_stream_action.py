@@ -1,7 +1,7 @@
 """Action membership carried by the original financial stream admission."""
 from dataclasses import asdict
 
-from .financial_action_plan import FinancialActionPlanV2, FinancialActionPlanV3, FinancialActionPlanV4, FinancialActionScopeV1
+from .financial_action_plan import FinancialActionPlanV2, FinancialActionPlanV3, FinancialActionPlanV4, FinancialActionPlanV5, FinancialActionScopeV1
 from .financial_execution_binding import _component
 from .financial_outcome_pages import _encode
 from .outcome_source import OutcomeInvalid
@@ -11,13 +11,14 @@ _PARTITIONED_PLANS = {
     'quantbt.financial-action-plan.v2': FinancialActionPlanV2,
     'quantbt.financial-action-plan.v3': FinancialActionPlanV3,
     'quantbt.financial-action-plan.v4': FinancialActionPlanV4,
+    'quantbt.financial-action-plan.v5': FinancialActionPlanV5,
 }
 
 
 def validate_stream_action_plan(plan, request):
     from .financial_action import FinancialActionPlanV1
 
-    if type(plan) in (FinancialActionPlanV2, FinancialActionPlanV3, FinancialActionPlanV4):
+    if type(plan) in _PARTITIONED_PLANS.values():
         plan.validate_request(request)
     elif type(plan) is FinancialActionPlanV1:
         plan.identity

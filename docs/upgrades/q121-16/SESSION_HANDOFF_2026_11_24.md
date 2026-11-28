@@ -1,5 +1,12 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Native package spot conversion outcomes /51, 28 November 2026 UTC.**
+[Report](OWNED_SPOT_CONVERSION_REPORT.md), [result](owned_spot_conversion_result.json) and [admission](OWNED_SPOT_CONVERSION_ADMISSION.md).
+Use the explicit spot-conversion plan with original package order and
+fee membership. Recheck the 27/31 receipt boundaries, the shared-currency
+ownership refusal and the restored receipt-only suffix. General foreign
+charges, imported owner state and native execution remain OPEN.
+
 **Owned native spot package outcomes /50, 28 November 2026 UTC.**
 [Report](OWNED_SPOT_PACKAGE_ACTION_REPORT.md), [result](owned_spot_package_action_result.json) and [admission](OWNED_SPOT_PACKAGE_ACTION_ADMISSION.md).
 Recheck the exact before-bound plan and two-account comparator. The second

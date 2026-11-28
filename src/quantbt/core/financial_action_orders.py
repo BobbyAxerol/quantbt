@@ -100,12 +100,12 @@ def order_obligations(result, account, *, all_accounts=None, package_plan=None, 
         raise OutcomeUnavailable('failed callback cannot certify complete action membership')
     identity = [schema, enums, facts]
     if package_plan is not None:
-        from .financial_action_plan import FinancialActionPlanV4
+        from .financial_action_plan import FinancialActionPlanV4, FinancialActionPlanV5
         from .financial_package_actions import package_obligations
         package_pending, package_identity, members, received = package_obligations(
             result, package_plan, pages, facts, schema)
         identity.append(package_identity)
-        if type(package_plan) is FinancialActionPlanV4:
+        if type(package_plan) in (FinancialActionPlanV4, FinancialActionPlanV5):
             for order in working:
                 package_pending[members[order][0]].append('order:' + str(order))
             for order in {order for order, _ in reserves}:

@@ -1,5 +1,12 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**Native package spot conversion outcomes /51, 28 November 2026 UTC.**
+[Report](OWNED_SPOT_CONVERSION_REPORT.md), [result](owned_spot_conversion_result.json) and [admission](OWNED_SPOT_CONVERSION_ADMISSION.md).
+Actual intermediate spot currencies and reporting-currency fees
+are attributed to before-bound packages on one native account. Cash
+2,020 reconciles with net +64 and −44. Three restored suffixes book
+no new fills. General outcome, margin, partial, async, FX and hedge remain OPEN.
+
 **Owned native spot package outcomes /50, 28 November 2026 UTC.**
 [Report](OWNED_SPOT_PACKAGE_ACTION_REPORT.md), [result](owned_spot_package_action_result.json) and [admission](OWNED_SPOT_PACKAGE_ACTION_ADMISSION.md).
 Original package orders, spot cash and received reports prove action

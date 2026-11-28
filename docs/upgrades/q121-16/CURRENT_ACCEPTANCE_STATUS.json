@@ -12260,6 +12260,16 @@
     "source_tests": 1176,
     "status": "SOURCE_VERIFIED_ARTIFACTS_NOT_BUILT"
   },
+  "owned_spot_conversion": {
+    "full_inherited_custody_passed": false,
+    "general_status": "OPEN",
+    "report": "OWNED_SPOT_CONVERSION_REPORT.md",
+    "result": "owned_spot_conversion_result.json",
+    "result_sha256": "50efc1d9289ded1ef747715b92fd1a427e01f5c6ea7a413277505ffed872cc74",
+    "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "owned_spot_package_action": {
     "full_inherited_custody_passed": false,
     "general_status": "OPEN",

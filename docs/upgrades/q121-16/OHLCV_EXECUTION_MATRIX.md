@@ -1,5 +1,14 @@
 # Current OHLCV execution and reporting matrix
 
+**Native package spot conversion outcomes /51, 28 November 2026 UTC.**
+[Report](OWNED_SPOT_CONVERSION_REPORT.md), [result](owned_spot_conversion_result.json) and [admission](OWNED_SPOT_CONVERSION_ADMISSION.md).
+| Endpoint/profile | Backend and authority | Retention and outcome | Availability |
+|---|---|---|---|
+| Native event-driven orders and financial stream | Rust commits original spot cash for each before-bound package. The package converts currency through its own actual orders. | Audit joins order, execution, signed cash, native fees and actor receipts. Package PnL closes only when its currency inventory and resources discharge. | Explicit `FinancialActionPlanV5` with reporting-currency fees and finalized audited stream. |
+
+The FX package result uses the native cash actually converted. Missing
+scope for foreign fee valuation, correction and general settlement remains OPEN.
+
 **Owned native spot package outcomes /50, 28 November 2026 UTC.**
 [Report](OWNED_SPOT_PACKAGE_ACTION_REPORT.md), [result](owned_spot_package_action_result.json) and [admission](OWNED_SPOT_PACKAGE_ACTION_ADMISSION.md).
 | Endpoint/profile | Backend and authority | Retention and outcome | Availability |
@@ -745,7 +754,7 @@ and included in the current530-distinct-node qualification.
 |---|---|
 | Carry-in | Complete imported native linear funded/order/revision history V2 joins native cash/units/lots/basis/realization/frontiers and retains actual terminal order authority. Pending orders/future events/unpaid funding, opaque products, cross-owner corrections and incomplete lifetime remain unavailable. Explicit imported basis is not durable restore. |
 | Correction | Committed revised facts prove fill/order lineage; actual clock V2 qualifies corrected paid funding for the named flat-origin linear contract. Supplied/model V2/V3 claims have separate qualified action/account contracts. Broad product/FX trade composition is not certified by aggregate cash. |
-| Async completion | FinancialActionPlanV2 supplies predeclared disjoint physical-account action partitions and checks native pending obligations/actual conversion. V1 remains the single-account contract. Arbitrary shared-owner strategy/package attribution and earlier async snapshots remain work. |
+| Async completion | FinancialActionPlanV2 supplies disjoint physical-account action partitions. V3 adds native package membership for the disjoint profile. V4 direct spot and V5 spot conversion bind package orders and separate receipt frontiers on shared accounts. General shared-owner imported, corrected and margin action state remains OPEN. |
 | Scope | `closed_outcomes(start_ns=...,end_ns=...)` selects native lifetime closures and complete costs at the original knowledge horizon. It is not earlier as-of evaluation or an earlier async obligation snapshot. Missing lifetime or unmatched scope-end open valuation stays unavailable. |
 | Cost | Current native fees/funding once. Original foreign capital/fee/funding activity needs historical conversion authority even when offsetting or superseded to net0. Internal transfers within one action do not become external contributed capital. Native vectors/net remain exact; absent scalar FX basis stays unavailable. |
 

@@ -57354,6 +57354,16 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native package spot conversion outcomes /2026-11-28UTC.**
+[Admission](../docs/upgrades/q121-16/OWNED_SPOT_CONVERSION_ADMISSION.md).
+Retain original multi-currency spot cash and receipts per package. The
+original shared owner booked eight fills and finished with 2,020 reporting
+units. Net +64 and −44 close at actual receipts 27 and 31. Three fresh
+restores add zero new fills.
+[Report](../docs/upgrades/q121-16/OWNED_SPOT_CONVERSION_REPORT.md) and
+[result](../docs/upgrades/q121-16/owned_spot_conversion_result.json).
+R1/R2/R3/R6/R8/R10 advance. General action economics remain OPEN.
+
 **Owned native spot package outcomes /2026-11-28UTC.**
 [Admission](../docs/upgrades/q121-16/OWNED_SPOT_PACKAGE_ACTION_ADMISSION.md).
 Retain original native fills and receipt boundaries for simultaneous spot
