@@ -317,3 +317,11 @@ account receipts. Expired open exposure cannot use a live trading mark
 after its valuation boundary. Broader native execution, durable product
 composition, imported authority, package accounting and hedge remain OPEN.
 [Report](PHYSICAL_ACTION_PRODUCT_FUNDING_REPORT.md) and [result](physical_action_product_funding_result.json).
+
+### Durable funded product and actual FX receipt continuation /64
+
+R1/R2/R2B/R4/R5/R6/R8/R10 advance through independently restored physical
+actions with corrected recorded fills and funding, paid expiry, actual FX
+and final callback-only continuation in both margin laws. General imported
+ownership and package/venue execution remain OPEN.
+[Report](PHYSICAL_ACTION_PRODUCT_RESTORE_REPORT.md) and [result](physical_action_product_restore_result.json).

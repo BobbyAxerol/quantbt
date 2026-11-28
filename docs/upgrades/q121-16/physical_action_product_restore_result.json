@@ -1,0 +1,221 @@
+{
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "57e373dc1d661a91ebba26642bbc926675150d47ecf07bf9407c330b77ba23ea",
+  "cold": {
+    "cases": {
+      "cross": {
+        "0": {
+          "callbacks": [],
+          "finalized": false,
+          "inherited": 0,
+          "pending": 5,
+          "physical": 3
+        },
+        "1": {
+          "callbacks": [
+            7,
+            7,
+            8,
+            10
+          ],
+          "finalized": false,
+          "inherited": 3,
+          "pending": 5,
+          "physical": 1
+        },
+        "2": {
+          "callbacks": [
+            11,
+            13,
+            14,
+            15,
+            18,
+            18
+          ],
+          "finalized": false,
+          "inherited": 4,
+          "pending": 2,
+          "physical": 1
+        },
+        "3": {
+          "callbacks": [
+            21,
+            29
+          ],
+          "finalized": false,
+          "inherited": 5,
+          "pending": 2,
+          "physical": 2
+        },
+        "4": {
+          "action": [
+            [
+              "alpha",
+              60,
+              29
+            ],
+            [
+              "beta",
+              -96,
+              33
+            ]
+          ],
+          "audit_tables": 33,
+          "callbacks": [
+            31,
+            33
+          ],
+          "finalized": true,
+          "inherited": 7,
+          "pending": 0,
+          "physical": 0
+        },
+        "early": {
+          "action": [
+            [
+              "alpha",
+              60,
+              29
+            ],
+            [
+              "beta",
+              null,
+              null
+            ]
+          ],
+          "audit_tables": 33,
+          "callbacks": [
+            21,
+            29
+          ],
+          "finalized": true,
+          "inherited": 5,
+          "pending": 2,
+          "physical": 2
+        }
+      },
+      "isolated": {
+        "0": {
+          "callbacks": [],
+          "finalized": false,
+          "inherited": 0,
+          "pending": 5,
+          "physical": 3
+        },
+        "1": {
+          "callbacks": [
+            7,
+            7,
+            8,
+            10
+          ],
+          "finalized": false,
+          "inherited": 3,
+          "pending": 5,
+          "physical": 1
+        },
+        "2": {
+          "callbacks": [
+            11,
+            13,
+            14,
+            15,
+            18,
+            18
+          ],
+          "finalized": false,
+          "inherited": 4,
+          "pending": 2,
+          "physical": 1
+        },
+        "3": {
+          "callbacks": [
+            21,
+            29
+          ],
+          "finalized": false,
+          "inherited": 5,
+          "pending": 2,
+          "physical": 2
+        },
+        "4": {
+          "action": [
+            [
+              "alpha",
+              60,
+              29
+            ],
+            [
+              "beta",
+              -96,
+              33
+            ]
+          ],
+          "audit_tables": 33,
+          "callbacks": [
+            31,
+            33
+          ],
+          "finalized": true,
+          "inherited": 7,
+          "pending": 0,
+          "physical": 0
+        },
+        "early": {
+          "action": [
+            [
+              "alpha",
+              60,
+              29
+            ],
+            [
+              "beta",
+              null,
+              null
+            ]
+          ],
+          "audit_tables": 33,
+          "callbacks": [
+            21,
+            29
+          ],
+          "finalized": true,
+          "inherited": 5,
+          "pending": 2,
+          "physical": 2
+        }
+      }
+    },
+    "durable_books": 12,
+    "fresh_restores": 10,
+    "inherited_fill_observations": 48,
+    "physical_fills": 18,
+    "prior_static_books": 4,
+    "replayed_fills": 0,
+    "restarted_owners": 0,
+    "status": "PASS"
+  },
+  "exact_artifacts": {
+    "native-wheel": "34367765af5dd50e5639968bc7a05c75626288c1ee0edb03e3a25d32d75918de",
+    "sdist": "9bbd41551380b83ff571d1b7a6e01ccc8a26e4e3a27639282bcb120b2b3e32c5",
+    "sdist-wheel": "7eb32e9325bf72902b5b33567ae5359e702a2c8d2e689385f55a07a2ad0bb345",
+    "wheel": "7eb32e9325bf72902b5b33567ae5359e702a2c8d2e689385f55a07a2ad0bb345"
+  },
+  "final_validation_parent_sha256": "51d1e84e4a7b94e97476484945651c94423b369d5cde6da5e4b3ed1dd30ad10e",
+  "general_status": "OPEN",
+  "maintained_native_per_target": 57,
+  "rust_unchanged_artifact": {
+    "ignored": 12,
+    "passed": 1035
+  },
+  "scope": "recorded physical V6 two-owner linear product/funding/actual FX restore",
+  "scratch_cleanup_complete": true,
+  "software_gate_receipts": {
+    "maintained-sdist-wheel-01": "1cd81df98e4793008f24170afc4f00a967c9f574a709fd5c46f3db7d5d546c9d",
+    "maintained-source-02": "4c1d54aaeb1099ced0f7de20e585af5b3009731a41919325d93b479393fbdf3b",
+    "maintained-wheel-01": "36a818ea715937d6a71c476b550c2dff77a3d4902953cd8dfd62a89df86442bd"
+  },
+  "status": "SCOPED_RESTORE_AND_CLEANUP_PASS",
+  "strict_unchanged_artifact_per_target": 3319,
+  "whole_requested_program_complete": false
+}

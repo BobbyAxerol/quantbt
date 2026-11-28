@@ -12893,6 +12893,15 @@
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
+  "physical_action_product_restore": {
+    "general_status": "OPEN",
+    "report": "PHYSICAL_ACTION_PRODUCT_RESTORE_REPORT.md",
+    "result": "physical_action_product_restore_result.json",
+    "result_sha256": "58c276f4c526eb34bfcc983e026bde0486d6a7d25f313ea085299b4b3b9ab4a8",
+    "scope": "SCOPED_RESTORE_AND_CLEANUP_PASS",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "physical_action_receipt": {
     "general_status": "OPEN",
     "report": "PHYSICAL_ACTION_RECEIPT_REPORT.md",

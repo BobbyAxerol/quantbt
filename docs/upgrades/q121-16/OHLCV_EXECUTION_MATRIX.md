@@ -1,5 +1,12 @@
 # Current OHLCV execution and reporting matrix
 
+## Funded product receipt continuation
+
+The opt-in native recorded orders row now has fresh-process isolated and
+pooled cross proofs for the named linear expiry, funding correction and
+actual FX receipts. This does not alter a bar contract or method.
+[Report](PHYSICAL_ACTION_PRODUCT_RESTORE_REPORT.md) and [result](physical_action_product_restore_result.json).
+
 ## Funded linear product under native recorded margin
 
 The V6 audited event-driven recorded-orders profile composes working linear

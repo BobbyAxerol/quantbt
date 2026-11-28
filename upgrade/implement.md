@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Durable funded linear product settlement /2026-11-28UTC.**
+[Report](../docs/upgrades/q121-16/PHYSICAL_ACTION_PRODUCT_RESTORE_REPORT.md) and
+[result](../docs/upgrades/q121-16/physical_action_product_restore_result.json).
+Ten fresh restores retain corrected linear fills, revised funding, paid
+expiry and actual FX receipts under isolated and pooled cross margin. The
+last append receives both callbacks with zero new fills. General imported,
+package, venue and hedge execution remain OPEN.
+
 **Recorded gross margin with funded linear product settlement /2026-11-28UTC.**
 [Admission](../docs/upgrades/q121-16/PHYSICAL_ACTION_PRODUCT_FUNDING_ADMISSION.md),
 [report](../docs/upgrades/q121-16/PHYSICAL_ACTION_PRODUCT_FUNDING_REPORT.md) and

@@ -1,5 +1,14 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Restore a recorded funded product action
+
+Use `NativeFinancialStreamSessionV2` with `execution_source='recorded_reports'`
+and bind the same before-execution V6 plan at restore. Supply original
+request prefixes to `with_action_fx_basis` after finalization. A later FX
+fill admitted through `append` supplies its actual `FinancialInputClockV2`.
+The tested cross and isolated cases are in the
+[durable funded product report](PHYSICAL_ACTION_PRODUCT_RESTORE_REPORT.md).
+
 ## Native V6 recorded linear futures settlement
 
 A recorded gross-risk request carrying an ordinary linear future product

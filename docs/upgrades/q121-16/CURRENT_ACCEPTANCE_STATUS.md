@@ -1,5 +1,13 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Durable native funded linear product actions
+
+Fresh isolated and pooled cross restores preserve corrected fills, revised
+funding, paid expiry and actual FX receipts. The final observation brings
+zero new fills. General imported and shared-package lifetimes and arbitrary
+venue partial/async/FX/hedge execution remain OPEN.
+[Report](PHYSICAL_ACTION_PRODUCT_RESTORE_REPORT.md) and [result](physical_action_product_restore_result.json).
+
 ## Native recorded gross risk and funded linear product settlement
 
 The native opt-in now qualifies original and corrected linear fills, retained

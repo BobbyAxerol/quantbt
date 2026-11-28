@@ -1,5 +1,13 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Durable funded product checkpoint /64
+
+The current recorded-order artifacts pass fresh restore across the funded
+linear product and FX lifetime for both margin laws. The last append
+delivers two callbacks and creates no fill. The local qualification and
+remaining imported/package/margin limits are recorded in the
+[report](PHYSICAL_ACTION_PRODUCT_RESTORE_REPORT.md) and [result](physical_action_product_restore_result.json).
+
 ## Funded linear product action receipts
 
 The current native audited order route accepts the named recorded gross
