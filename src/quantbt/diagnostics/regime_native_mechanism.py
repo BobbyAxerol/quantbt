@@ -150,10 +150,10 @@ def register_native_opportunities(opportunities, *, lifecycle_only_ids, producer
         opportunities=[asdict(row) for row in opportunities], lifecycle_only_ids=list(lifecycle_only_ids)))
 
 
-def freeze_native_close_mechanism(result, *, bundle, context, registration):
+def freeze_native_close_mechanism(result, *, bundle, context, registration, include_transition_facts=False):
     """Read the original account, explicit opportunities and model clock without execution."""
-    if not isinstance(registration, Record):
-        raise TypeError("original frozen producer opportunity registration required")
+    if not isinstance(registration, Record) or type(include_transition_facts) is not bool:
+        raise TypeError("original frozen producer registration and explicit retention option required")
     plan = registration.data
     opportunities = tuple(NativeOpportunity(**(v | {"order_ids": tuple(v["order_ids"])}))
                           for v in plan["opportunities"])
@@ -168,7 +168,9 @@ def freeze_native_close_mechanism(result, *, bundle, context, registration):
     attempts, fills, by_time = _order_attempts(result, opportunities, lifecycle_only_ids, ready)
     rows = [dict(id=row.opportunity_id, observed_ns=row.observed_ns, available_ns=row.available_ns,
                  expires_ns=row.expires_ns) for row in opportunities]
-    costs, gross, exposure = [], [], []
+    costs, gross, exposure, close_facts = [], [], [], []
+    command_times = ({row.order_id: row.timestamp.value for row in result.metadata["command_report"].itertuples()}
+                     if include_transition_facts else {})
     position = 0.0
     times = [t.value for t in index]
     if set(by_time) - set(times[1:]):
@@ -189,6 +191,18 @@ def freeze_native_close_mechanism(result, *, bundle, context, registration):
                                       time_ns=time, available_ns=ready, amount=-float(amount)))
         elif row.fee or row.funding:
             raise ValueError("initial snapshot carries an unsupported fee or funding posting")
+        if include_transition_facts:
+            ordered = sorted(native_fills, key=lambda fill: fill.metadata["chronological_event_sequence"])
+            running = position
+            for fill in ordered:
+                after = fsum((running, fill.signed_qty))
+                seq = fill.metadata["chronological_event_sequence"]
+                close_facts.append(dict(id=f"native-fill-{seq}", order_id=fill.order_id,
+                    decision_ns=command_times[fill.order_id], time_ns=time, available_ns=ready, sequence=seq,
+                    fee=float(fill.fee), fee_id=f"native-fee-{i}" if row.fee else None,
+                    position_before=running, position_after=after,
+                    terminal_exit=fill.order_id in lifecycle_only_ids and running != 0. and after == 0.))
+                running = after
         position = fsum((position, *(fill.signed_qty for fill in native_fills)))
         if not isclose(position, result.positions.iat[i, 0], rel_tol=0, abs_tol=4*ulp(position)):
             raise ValueError("native close-phase position and original fill quantities differ")
@@ -200,8 +214,10 @@ def freeze_native_close_mechanism(result, *, bundle, context, registration):
     binding = dict(manifest_id=bundle.manifest.identity, evidence_id=bundle.identity,
         scope_id=context.scope_id, axis_id=context.axis_id, account_scope_id=metadata["scope"]["scope_id"],
         currency=metadata["economics"]["native_currency"])
+    native = dict(trace_id=source, registration_id=registration.identity, clock_contract=_CONTRACT)
+    if include_transition_facts:
+        native["transition_fills"] = close_facts
     return Record.of(dict(schema=SCHEMA, profile=NATIVE_CLOSE_PROFILE, binding=binding,
         producer=dict(id=plan["producer_id"], definition_revision=plan["definition_revision"], denominator="POLICY_ELIGIBLE",
-                      exposure_measure="ACTUAL_OPEN_POSITION"),
-        native=dict(trace_id=source, registration_id=registration.identity, clock_contract=_CONTRACT),
+                      exposure_measure="ACTUAL_OPEN_POSITION"), native=native,
         roster={name: [row["id"] for row in values] for name, values in tables.items()}, tables=tables))

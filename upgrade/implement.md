@@ -61408,9 +61408,9 @@ logs and exact artifact and source pins.
 [Machine evidence and cleanup](../docs/upgrades/ri/ri-native-capture-custody.json)
 
 <a id="ri-native-panel-transition-ten-steps"></a>
-### Proposed RI native panel and transition qualification — Two phases, ten steps
+### RI native panel and transition qualification — Two phases, ten steps
 
-**Status** `APPROVED / PHASE_1_LOCAL_EXIT_COMPLETE`. The owner approved
+**Status** `APPROVED / BOTH_LOCAL_EXITS_COMPLETE`. The owner approved
 both phases and all ten steps on plan commit `3e25047`. Phase 1 covers
 steps 1–5 and phase 2 covers steps 6–10. Both use public synthetic
 development inputs and exact original native outputs. The two phases close specific evidence
@@ -61535,7 +61535,19 @@ clock. Conclusions stay descriptive on the admitted fixture.
 [Transitions and recovery guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05) ·
 [Qualification register](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12)
 
-**Proposed resources and cleanup.** One worker, 1 GiB RSS, up to 240
+**Phase 2 local exit.** The existing native V5 mechanism reader
+reconciles fees and funding and preserves the five registered transition
+dispositions. Recovery, an earlier competing native exit and censored
+follow-up were verified on the direct wheel and rebuilt sdist wheel.
+The source snapshot applies committed Q121 /44 `df92e4e` first. RI
+owns the opt-in transition report and Q121 owns the financial inputs
+and custody. No technical debt blocks the approved local exit.
+Independent science, original guide V1 and workstation evidence
+remain open with their original owners.
+[Verification, debt, gaps and owners](../docs/upgrades/ri/ri-native-transition.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-native-transition.json)
+
+**Admitted resources and cleanup.** One worker, 1 GiB RSS, up to 240
 seconds per command and at least 5 GiB free reserve. Admit at most
 448 MiB incremental disk including 64 MiB retained per phase. Review
 only the exact ignored
@@ -61547,7 +61559,7 @@ originals, logs, offline tooling and exact core/native artifacts.
 Verify host inactivity and protected hashes and report actual filesystem
 changes and zero scratch at each exit. [Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
 
-**Owner decision.** Approve both phases and all ten steps together to
+**Owner decision.** Both phases and all ten steps were approved to
 run sequentially with one verified commit and progress report per phase.
 Each exit reports completed gates, debt, gaps, owner actions and any
 next approval. A mandatory witness lacking original account authority

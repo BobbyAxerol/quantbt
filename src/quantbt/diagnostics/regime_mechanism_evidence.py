@@ -73,7 +73,8 @@ def validate_mechanism_evidence(evidence, *, binding, witness, budget, limits, p
         raise ValueError("mechanism evidence does not bind the exact account and regime axis")
     if profile == NATIVE_CLOSE_PROFILE:
         native = evidence["native"]
-        _keys(native, ("trace_id", "registration_id", "clock_contract"))
+        fields = ("trace_id", "registration_id", "clock_contract")
+        _keys(native, fields + ("transition_fills",) if "transition_fills" in native else fields)
         if (not _is_sha256(native["trace_id"]) or not _is_sha256(native["registration_id"])
                 or native["clock_contract"] != "event_lifecycle_v5_close_chronological"):
             raise ValueError("original native trace, clock and registration required")

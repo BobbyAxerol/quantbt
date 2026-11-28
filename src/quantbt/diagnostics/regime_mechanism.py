@@ -217,18 +217,23 @@ def _hypothesis(components, source_ref):
                 reason=None if hypotheses else "NO_QUALIFIED_COST_SENSITIVE_PATTERN", hypotheses=hypotheses)
 
 
-def analyze_regime_mechanism(service, *, catalog=None, evidence_ref=None, **request):
+def analyze_regime_mechanism(service, *, catalog=None, evidence_ref=None, transition_plan_ref=None, **request):
     if (catalog is None) != (evidence_ref is None):
         raise ValueError("both mechanism catalog and exact evidence reference are required")
+    if transition_plan_ref is not None and catalog is None:
+        raise ValueError("transition assessment requires native mechanism evidence")
     plan, access = request["plan"], request["access"]
-    witness = None
+    witness = transition_witness = None
     if catalog is not None:
-        (witness,) = require_regime_catalog_sources(catalog, access, evidence_ref)
-        if witness.ready_ns > plan.asof_ns:
+        refs = (evidence_ref,) if transition_plan_ref is None else (evidence_ref, transition_plan_ref)
+        witness, *transition_witnesses = require_regime_catalog_sources(catalog, access, *refs)
+        transition_witness = transition_witnesses[0] if transition_witnesses else None
+        if any(source.ready_ns > plan.asof_ns for source in (witness, *transition_witnesses)):
             raise PermissionError("mechanism evidence unavailable at the account snapshot cutoff")
-        source_bytes = next(source["bytes"] for source in catalog.manifest.data["sources"]
-                            if source["source_id"] == evidence_ref["source"])
-        if source_bytes > min(service.budget.max_artifact_bytes, service.budget.max_total_bytes):
+        source_ids = {ref["source"] for ref in refs}
+        sizes = [source["bytes"] for source in catalog.manifest.data["sources"] if source["source_id"] in source_ids]
+        source_bytes = sum(sizes)
+        if max(sizes) > service.budget.max_artifact_bytes or source_bytes > service.budget.max_total_bytes:
             raise ResourceLimit("mechanism evidence byte budget exceeded")
     qualification, bundle = qualify_quick_snapshot(service, **request, outputs=_OUTPUTS)
     quick = qualification.data
@@ -277,6 +282,18 @@ def analyze_regime_mechanism(service, *, catalog=None, evidence_ref=None, **requ
         COST_ATTRIBUTION=_cost_attribution(tables, periods, panel["rows"][1:], exact["currency"], equity_precision),
     )
     statuses = {row["status"] for row in components.values()}
+    if transition_plan_ref is not None:
+        from .regime_transition import describe_native_transitions
+
+        if profile != NATIVE_CLOSE_PROFILE:
+            raise ValueError("observed transition recovery requires the native V5 close profile")
+        result["transitions"] = describe_native_transitions(
+            catalog.require_ref(transition_plan_ref), transition_witness=transition_witness,
+            evidence=evidence, evidence_witness=witness, mechanism=tables, context=request["context"],
+            periods=periods, marks=panel["rows"], attribution=components["COST_ATTRIBUTION"],
+            frequency_ns=plan.frequency_ns, account_key=meta["key"], budget=service.budget,
+            plan_ref=transition_plan_ref, mechanism_ref=evidence_ref)
+        catalog.verify_current()
     return Record.of(dict(result, status=next(iter(statuses)) if len(statuses) == 1 else "PARTIAL",
                           source_ref=evidence_ref, source_witness_id=witness.identity, profile=profile,
                           producer=evidence["producer"], canonical_panel_id=canonical.identity,

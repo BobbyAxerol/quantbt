@@ -74,3 +74,20 @@ their own admission. The RI-06 crosswalk qualifies the direct-target
 score producer. Other capture producers and comparable per-regime
 candidate paths remain open. Broader Q121 acceptance and independent
 holdout confirmation remain under their separate gates.
+
+## Native panel and transition follow-up
+
+The RI-06/12 extension qualifies two native direct-target reset folds
+on the fixed bank. The RI-05/12 extension qualifies the native V5
+event roster on the original modeled close account, including booked
+transition costs, observed recovery, a competing exit and right
+censoring. The bounded local witness for each phase has its own source,
+installed and custody receipts. Use the existing panel and mechanism
+readers with their respective explicit retained profiles.
+[RI-06 panel exit](ri-native-reset-panel.md) ·
+[RI-05 transition exit](ri-native-transition.md)
+
+Q121 /44 is the applicable committed baseline for the transition.
+Its inherited custody receipt and the independent study gate both
+remain open. Original guide V1 and workstation evidence are still
+under their custodians' ownership.

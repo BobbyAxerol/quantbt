@@ -132,3 +132,25 @@ scope requires immediate market order dispositions and one continuous
 account. Profiles with intrabar fills, active borrowing, liquidation or
 separate settlement economics need their own witnesses.
 [Original native witness and limits](../upgrades/ri/ri-native-capture-custody.md)
+
+### Native close transition and recovery
+
+Use `register_native_transitions` from
+`quantbt.diagnostics.regime_transition` to register the ordered event
+roster, account key, axis, role and common horizons before the first
+lookback. Retain the original V5 lifecycle fill facts with
+`freeze_native_close_mechanism(..., include_transition_facts=True)`.
+Grant the registration and the mechanism source by their exact digests
+and availability clocks. Pass the registration reference as
+`transition_plan_ref` to the existing
+`QuantBTDiagnostics.analyze_regime_mechanism` method.
+
+The reader uses the existing Quick state vintages, APF account marks
+and native recognition postings. It includes fees and funding once
+on `(opening, closing]`, preserves fill, fee and funding identities,
+and distinguishes overlapping windows, late states, competing exits,
+censored follow-up and missing marks. The recovery threshold is the
+account's high-water mark strictly before the anchor. Calendar time and
+close states use the original mark and delivery ordering.
+The calculation is descriptive. The report abstains from a
+counterfactual claim. [Qualified fixture](../upgrades/ri/ri-native-transition.md)
