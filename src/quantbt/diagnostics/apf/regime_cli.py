@@ -25,7 +25,8 @@ def _grants(values):
 
 def dossier_from_config(service, *, config, plan, runs):
     required = {"schema","comparison","access","training_plan","training_access","allocation"}
-    if (type(config) is not dict or not required <= config.keys() <= required | {"risk_comparison"}
+    if (type(config) is not dict
+            or not required <= config.keys() <= required | {"risk_comparison", "include_cohort_audit"}
             or config["schema"] != "quantbt.apf.regime_request.v1"):
         raise EvidenceError("exact versioned APF regime dossier request required")
     c = dict(config["comparison"])
@@ -40,7 +41,8 @@ def dossier_from_config(service, *, config, plan, runs):
         raise EvidenceError("CLI run order differs from the exact regime comparison roster")
     risk = config.get("risk_comparison")
     analysis = service.compare_regimes(plan=plan, comparison=request, access=decode_access(config["access"]),
-        risk_comparison=APFRiskComparisonV1(**risk) if risk is not None else None)
+        risk_comparison=APFRiskComparisonV1(**risk) if risk is not None else None,
+        include_cohort_audit=config.get("include_cohort_audit", False))
     a = dict(config["allocation"])
     if a.get("comparison_id", analysis.identity) != analysis.identity:
         raise EvidenceError("configured allocation comparison identity differs from current evidence")

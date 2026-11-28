@@ -63025,6 +63025,27 @@ confirmation ledger remains at zero looks. Phase 7 has advance approval.
 <a id="ri-follow-on-p07-apf-missingness"></a>
 #### Phase 7 — RI-09 APF missingness, crowding and tail comparison
 
+**Entry** `IN_PROGRESS` after RI `7b9f13c`. Admit the sealed
+APF phase 5 wheel archive with its exact run order, 100 USD
+capital, weights, context tape and existing dossier hashes. Keep
+the original request and output bytes as a compatibility control.
+Register a separate 100-period synthetic stress-outage control
+and a non-PSD pairwise counterexample. The public comparison
+exposes an opt-in cohort audit of joint eligibility, state and
+closing-exposure coverage, tail population semantics and owner
+lineage. Physical collateral and venue evidence remain separate.
+Q121 /56 `cfdb48f` is terminal at intake. Pending margin changes
+remain with Q121. There is no shared implementation file so far,
+and the common plan hunks are separate. Compose Q121 first and
+rerun APF on the synchronized source and offline installations.
+Allow 192 MiB incremental disk including 40 MiB retained, one
+worker, 1 GiB RSS, 240 seconds per command and a 5 GiB free
+reserve. Disposable paths are the single phase staging inventory
+of isolated Git copies, builds, consumers, control exports and
+caches. Account evidence and existing dossier archives remain
+pinned.
+[Sealed APF qualification](../docs/upgrades/ri/ri-p-05-qualification.md)
+
 31. Admit one existing portfolio archive on a registered common sample,
     with fixed weights, opening capital, state tape and control masks.
 32. Qualify within/between covariance and signed risk contributions on
@@ -63042,6 +63063,27 @@ confirmation ledger remains at zero looks. Phase 7 has advance approval.
 what the observed tail and crowding coverage can support.
 [APF conditional dependence and risk](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08) ·
 APX-02/03/05/06/08, V11-32–35, V12-44/45.
+
+**Local exit and open evidence.** The exact sealed archive gives
+eight matched returns, one unknown state, three declared lineages
+and no valid closing exposure values. The registered 100-period
+stress fixture gives 90 matched returns and preserves all ten stress
+outages, including the incumbent exposures and the candidate's
+stale marks. The common covariance reconciles and the adverse
+pairwise matrix is rejected. The tail outputs retain their separate
+thresholds and common sample. Source, wheel and the wheel rebuilt
+from sdist pass 89 tests each with four unchanged legacy members and
+identical audited archive and stress payloads. Cleanup verifies 108
+protected paths, leaves zero scratch and observes +120,311,808 free
+bytes. The guide register has 169 scoped rows and 47 without
+qualified scope. **Debt** for fractional states and factor joins
+belongs to RI/APF. **Gaps** for original stress returns,
+source-linked collateral and venue, actual joint execution and
+inherited evidence remain with the data, Q121 and custodian owners.
+The local scope needs no additional approval. Phase 8 has advance
+approval.
+[Phase report](../docs/upgrades/ri/ri-follow-on-p07-apf-missingness.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-follow-on-p07-apf-missingness.json)
 
 <a id="ri-follow-on-p08-dossier-publication"></a>
 #### Phase 8 — RI-11 recoverable dossier publication and failure review

@@ -1,0 +1,788 @@
+{
+  "schema": "quantbt.ri.follow_on_apf_cohort_audit.v1",
+  "status": "REVIEW_READY_LOCAL_SCOPE",
+  "phase": 7,
+  "source": {
+    "ri": "7b9f13c996689c4e6b24c45899cd4cd79c2789f7",
+    "q121": "cfdb48f375f00bf3832afe80edf5d1b0bd024523",
+    "candidate_commit": "adf2ef8ebe2d49da567daf9bb7b883ea5209cbcc",
+    "candidate_tree": "3f59637961b334bdbbe4f429b7367fa1b0f4fd19",
+    "overlay_files": [
+      "src/quantbt/diagnostics/apf/regime_cli.py",
+      "src/quantbt/diagnostics/apf/regime_cohort.py",
+      "src/quantbt/diagnostics/apf/regime_comparison.py",
+      "src/quantbt/diagnostics/apf/regime_dossier.py",
+      "src/quantbt/diagnostics/apf/service.py",
+      "tests/apf_q12114/test_regime_cohort_audit.py"
+    ],
+    "source_pack": {
+      "sha256": "62d62e2449223173160e491f381cd37dc55e1387db7a81253a07c2114de2b951",
+      "bytes": 1419707,
+      "candidate_commit": "adf2ef8ebe2d49da567daf9bb7b883ea5209cbcc",
+      "candidate_tree": "3f59637961b334bdbbe4f429b7367fa1b0f4fd19",
+      "exact_parents": [
+        "cfdb48f375f00bf3832afe80edf5d1b0bd024523",
+        "7b9f13c996689c4e6b24c45899cd4cd79c2789f7"
+      ]
+    }
+  },
+  "package_members": 805,
+  "artifacts": {
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-09/follow-on-missingness-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "bd01266d86e641b5e650bb10149371d18c7dd9034ab23aa3b66c382f429e0e4c",
+      "bytes": 2498564
+    },
+    "sdist": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-09/follow-on-missingness-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "b956c4b72f58c72fc5308e2661510fffdba5776d75d46acaf915a57d3f151e51",
+      "bytes": 2104439
+    },
+    "sdist-wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-09/follow-on-missingness-01/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "bd01266d86e641b5e650bb10149371d18c7dd9034ab23aa3b66c382f429e0e4c",
+      "bytes": 2498564
+    }
+  },
+  "environments": {
+    "source": {
+      "tests": 89,
+      "wall_seconds": 28.03,
+      "max_rss_kib": 259028,
+      "test_log_sha256": "5aa61be3dd1fc3e2c276f5db18d566a15cdfc5be10d06a4ccadd1e05b855f0e0",
+      "cold_log_sha256": "42aa37d250350bb20352858550f1226e5f2c0a21ac84e1dc5deb4256c19eea94",
+      "outputs": {
+        "audited-original.json": "d05bf1f90079b4ea119e3487ca819df44dfea8140f61a8ab9857b99fbb693133",
+        "stress-control.json": "24ae4416297fcf8d4d9fb4ee1a2d2019e65f51330c45e1d074aa6b5eed2699c7",
+        "cold-receipt.json": "f1b49760d430c21064dce0c54f91986b58d71f7bf0600cae0b1d958e94810b88"
+      }
+    },
+    "wheel": {
+      "tests": 89,
+      "wall_seconds": 26.4,
+      "max_rss_kib": 255328,
+      "test_log_sha256": "3a4baafd9b5e078608eac11a9a68c55480b6f6a0974d473951fcfdef256cc124",
+      "cold_log_sha256": "56b3c11f17a8cb78b83ca2de676775c56a45c03b8c00cd7ad1398742ad06596b",
+      "outputs": {
+        "audited-original.json": "d05bf1f90079b4ea119e3487ca819df44dfea8140f61a8ab9857b99fbb693133",
+        "stress-control.json": "24ae4416297fcf8d4d9fb4ee1a2d2019e65f51330c45e1d074aa6b5eed2699c7",
+        "cold-receipt.json": "f1b49760d430c21064dce0c54f91986b58d71f7bf0600cae0b1d958e94810b88"
+      }
+    },
+    "sdist-wheel": {
+      "tests": 89,
+      "wall_seconds": 26.62,
+      "max_rss_kib": 255544,
+      "test_log_sha256": "51250356a299111285df3256ff72d89d2199346f087e9f3691e39535612ae53d",
+      "cold_log_sha256": "4a7842026d8808beef3a5a393cd25afea17aabef1cfb690a2cdcce141ab12a42",
+      "outputs": {
+        "audited-original.json": "d05bf1f90079b4ea119e3487ca819df44dfea8140f61a8ab9857b99fbb693133",
+        "stress-control.json": "24ae4416297fcf8d4d9fb4ee1a2d2019e65f51330c45e1d074aa6b5eed2699c7",
+        "cold-receipt.json": "f1b49760d430c21064dce0c54f91986b58d71f7bf0600cae0b1d958e94810b88"
+      }
+    }
+  },
+  "original_archive": {
+    "audit": {
+      "by_state": {
+        "A": {
+          "excluded_returns": 0,
+          "exposure_by_sleeve": [
+            {
+              "active_samples": 0,
+              "column": 0,
+              "flat_samples": 0,
+              "matched_return_samples": 0,
+              "missing_reasons": {
+                "CLOSING_EXPOSURE_NOT_SUPPLIED": 4
+              },
+              "missing_samples": 4
+            },
+            {
+              "active_samples": 0,
+              "column": 1,
+              "flat_samples": 0,
+              "matched_return_samples": 0,
+              "missing_reasons": {
+                "CLOSING_EXPOSURE_NOT_SUPPLIED": 4
+              },
+              "missing_samples": 4
+            },
+            {
+              "active_samples": 0,
+              "column": 2,
+              "flat_samples": 0,
+              "matched_return_samples": 0,
+              "missing_reasons": {
+                "CLOSING_EXPOSURE_NOT_SUPPLIED": 4
+              },
+              "missing_samples": 4
+            }
+          ],
+          "matched_returns": 4,
+          "scheduled": 4,
+          "sleeve_exclusion_reasons": {}
+        },
+        "B": {
+          "excluded_returns": 0,
+          "exposure_by_sleeve": [
+            {
+              "active_samples": 0,
+              "column": 0,
+              "flat_samples": 0,
+              "matched_return_samples": 0,
+              "missing_reasons": {
+                "CLOSING_EXPOSURE_NOT_SUPPLIED": 3
+              },
+              "missing_samples": 3
+            },
+            {
+              "active_samples": 0,
+              "column": 1,
+              "flat_samples": 0,
+              "matched_return_samples": 0,
+              "missing_reasons": {
+                "CLOSING_EXPOSURE_NOT_SUPPLIED": 3
+              },
+              "missing_samples": 3
+            },
+            {
+              "active_samples": 0,
+              "column": 2,
+              "flat_samples": 0,
+              "matched_return_samples": 0,
+              "missing_reasons": {
+                "CLOSING_EXPOSURE_NOT_SUPPLIED": 3
+              },
+              "missing_samples": 3
+            }
+          ],
+          "matched_returns": 3,
+          "scheduled": 3,
+          "sleeve_exclusion_reasons": {}
+        },
+        "UNKNOWN": {
+          "excluded_returns": 0,
+          "exposure_by_sleeve": [
+            {
+              "active_samples": 0,
+              "column": 0,
+              "flat_samples": 0,
+              "matched_return_samples": 0,
+              "missing_reasons": {
+                "CLOSING_EXPOSURE_NOT_SUPPLIED": 1
+              },
+              "missing_samples": 1
+            },
+            {
+              "active_samples": 0,
+              "column": 1,
+              "flat_samples": 0,
+              "matched_return_samples": 0,
+              "missing_reasons": {
+                "CLOSING_EXPOSURE_NOT_SUPPLIED": 1
+              },
+              "missing_samples": 1
+            },
+            {
+              "active_samples": 0,
+              "column": 2,
+              "flat_samples": 0,
+              "matched_return_samples": 0,
+              "missing_reasons": {
+                "CLOSING_EXPOSURE_NOT_SUPPLIED": 1
+              },
+              "missing_samples": 1
+            }
+          ],
+          "matched_returns": 1,
+          "scheduled": 1,
+          "sleeve_exclusion_reasons": {}
+        }
+      },
+      "calendar": {
+        "excluded_returns": 0,
+        "mask_sha256": "f1fbf02a22ff2cc9117d34b1ae38e4724611f26b1a6a70c2f4af5d202d9aa2b3",
+        "matched_returns": 8,
+        "scheduled": 8,
+        "state_known": 7,
+        "states_unknown": 1
+      },
+      "covariance_population": "JOINT_ELIGIBLE_ARITHMETIC_RETURNS_DDOF0",
+      "crisis_inference": {
+        "reason": "JOINT_RETURN_OR_STATE_COVERAGE_MISSING",
+        "status": "UNAVAILABLE"
+      },
+      "crowding": {
+        "collateral": {
+          "reason": "AUTHORITATIVE_COMMON_COLLATERAL_SOURCE_REQUIRED",
+          "status": "UNAVAILABLE"
+        },
+        "lineage": {
+          "groups": [
+            {
+              "lineage_id": "incumbent-a",
+              "members": [
+                {
+                  "baseline_weight": 0.5,
+                  "column": 0,
+                  "manifest": "2f1ff2b2645307a04b4ec387be5d3869295dbdb793f9559b4044fdbe883362cf",
+                  "run": {
+                    "producer_id": "ri-apf-example",
+                    "revision": "full",
+                    "run_id": "incumbent-a",
+                    "source_namespace": "synthetic"
+                  }
+                }
+              ],
+              "summed_baseline_weight": 0.5
+            },
+            {
+              "lineage_id": "incumbent-b",
+              "members": [
+                {
+                  "baseline_weight": 0.5,
+                  "column": 1,
+                  "manifest": "789fd2b6dd264de1d2695f3fbff858342137ed510d05a6fb4a87d917850b20e8",
+                  "run": {
+                    "producer_id": "ri-apf-example",
+                    "revision": "full",
+                    "run_id": "incumbent-b",
+                    "source_namespace": "synthetic"
+                  }
+                }
+              ],
+              "summed_baseline_weight": 0.5
+            },
+            {
+              "lineage_id": "candidate",
+              "members": [
+                {
+                  "baseline_weight": 0.0,
+                  "column": 2,
+                  "manifest": "2f744b6dde5a2fb3cccf0ec2871aee589d4a54a9c94a34816c5c4b0cced61891",
+                  "run": {
+                    "producer_id": "ri-apf-example",
+                    "revision": "full",
+                    "run_id": "candidate",
+                    "source_namespace": "synthetic"
+                  }
+                }
+              ],
+              "summed_baseline_weight": 0.0
+            }
+          ],
+          "status": "DECLARED_MANIFEST_LINEAGE_ONLY"
+        },
+        "venue": {
+          "reason": "AUTHORITATIVE_COMMON_VENUE_SOURCE_REQUIRED",
+          "status": "UNAVAILABLE"
+        }
+      },
+      "exposure_clock": "AVAILABLE_VALID_EXACT_INTERVAL_CLOSING_MARK",
+      "physical_risk": {
+        "reason": "EXACT_SCOPE_NATIVE_TELEMETRY_REQUIRED",
+        "status": "UNAVAILABLE"
+      },
+      "portfolio_economics": "HYPOTHETICAL_FIXED_WEIGHT_SLEEVE_MIXTURE",
+      "schema": "quantbt.apf.regime_cohort_audit.v1",
+      "status": "OBSERVED_COHORT_ONLY",
+      "tail_populations": {
+        "common_return_rows": 8,
+        "fixed_baseline": {
+          "cohort": "COMMON_ELIGIBLE_ROWS",
+          "state_conditioning": "AFTER_FIXING_BASELINE_THRESHOLD",
+          "threshold": "FULL_OBSERVED_BASELINE_QUANTILE",
+          "ties": "INCLUSIVE"
+        },
+        "mass": 0.25,
+        "own_tail": {
+          "cohort": "COMMON_ELIGIBLE_ROWS",
+          "tail_weight": "FRACTIONAL_BOUNDARY_ATOM",
+          "threshold": "EACH_PATH_OWN_TAIL_MASS"
+        },
+        "within_state": {
+          "cohort": "COMMON_ELIGIBLE_ROWS_IN_STATE",
+          "counts_by_state": {
+            "A": 4,
+            "B": 3,
+            "UNKNOWN": 1
+          },
+          "threshold": "WITHIN_STATE_QUANTILE",
+          "ties": "INCLUSIVE"
+        }
+      }
+    },
+    "legacy": {
+      "COMMITTED": "67c842095c7b505a83aa565cfd2016342138c123a17edf17ba99a3a892a95842",
+      "dossier.json": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+      "report.md": "c5afc24581cdef85456d085ccf4d62122fb117e2c0e4cc64d8bb0f1622126775",
+      "ri_manifest.json": "ca5b7b044fd878d08daf29a6e200452af5ae11ebbc0542aed4f6eaf8f716b55d"
+    },
+    "dossier_id": "d05bf1f90079b4ea119e3487ca819df44dfea8140f61a8ab9857b99fbb693133",
+    "opening_capital": 100.0,
+    "baseline_weights": [
+      0.5,
+      0.5,
+      0.0
+    ],
+    "tails": {
+      "by_state": {
+        "A": {
+          "global_baseline_stress": {
+            "candidate_mean": {
+              "n": 2,
+              "reason": null,
+              "status": "VALID",
+              "unit": "decimal_return",
+              "value": -0.007703318986554264
+            },
+            "count": 2,
+            "threshold": -0.0035460903590782133
+          },
+          "within_state_tail": {
+            "definition": "P(right <= Q_right(q) | left <= Q_left(q)); finite sample, not asymptotic",
+            "joint_n": 1,
+            "left_n": 1,
+            "probability": {
+              "n": 1,
+              "reason": null,
+              "status": "VALID",
+              "unit": "ratio",
+              "value": 1.0
+            },
+            "quantile_method": "linear",
+            "right_n": 1,
+            "tail_mass": 0.25,
+            "threshold_left": {
+              "n": 4,
+              "reason": null,
+              "status": "VALID",
+              "unit": "decimal_return",
+              "value": -0.008529622159550082
+            },
+            "threshold_right": {
+              "n": 4,
+              "reason": null,
+              "status": "VALID",
+              "unit": "decimal_return",
+              "value": -0.006655939314831169
+            }
+          }
+        },
+        "B": {
+          "global_baseline_stress": {
+            "candidate_mean": {
+              "n": 0,
+              "reason": "INSUFFICIENT_BASELINE_STRESS_SUPPORT",
+              "status": "UNDEFINED",
+              "unit": "decimal_return",
+              "value": null
+            },
+            "count": 0,
+            "threshold": -0.0035460903590782133
+          },
+          "within_state_tail": {
+            "definition": "P(right <= Q_right(q) | left <= Q_left(q)); finite sample, not asymptotic",
+            "joint_n": 1,
+            "left_n": 1,
+            "probability": {
+              "n": 1,
+              "reason": null,
+              "status": "VALID",
+              "unit": "ratio",
+              "value": 1.0
+            },
+            "quantile_method": "linear",
+            "right_n": 1,
+            "tail_mass": 0.25,
+            "threshold_left": {
+              "n": 3,
+              "reason": null,
+              "status": "VALID",
+              "unit": "decimal_return",
+              "value": 0.007103264494139366
+            },
+            "threshold_right": {
+              "n": 3,
+              "reason": null,
+              "status": "VALID",
+              "unit": "decimal_return",
+              "value": 0.007912168813956202
+            }
+          }
+        },
+        "UNKNOWN": {
+          "global_baseline_stress": {
+            "candidate_mean": {
+              "n": 0,
+              "reason": "INSUFFICIENT_BASELINE_STRESS_SUPPORT",
+              "status": "UNDEFINED",
+              "unit": "decimal_return",
+              "value": null
+            },
+            "count": 0,
+            "threshold": -0.0035460903590782133
+          },
+          "within_state_tail": {
+            "definition": "P(right <= Q_right(q) | left <= Q_left(q)); finite sample, not asymptotic",
+            "joint_n": null,
+            "left_n": null,
+            "probability": {
+              "n": 1,
+              "reason": "BELOW_MIN_PAIR",
+              "status": "INSUFFICIENT",
+              "unit": "ratio",
+              "value": null
+            },
+            "quantile_method": "linear",
+            "right_n": null,
+            "tail_mass": 0.25,
+            "threshold_left": {
+              "n": 1,
+              "reason": "BELOW_MIN_PAIR",
+              "status": "INSUFFICIENT",
+              "unit": "decimal_return",
+              "value": null
+            },
+            "threshold_right": {
+              "n": 1,
+              "reason": "BELOW_MIN_PAIR",
+              "status": "INSUFFICIENT",
+              "unit": "decimal_return",
+              "value": null
+            }
+          }
+        }
+      },
+      "global_baseline_cutoff": -0.0035460903590782133,
+      "interpretation": "DESCRIPTIVE_OBSERVED_COMMON_COHORT",
+      "own_tail": {
+        "candidate_minus_baseline_es": -0.001978717023479659,
+        "definition": "canonical_upper_loss_mass_es_on_negated_returns",
+        "effective_tail_n": 2.0,
+        "es_left": {
+          "components": {
+            "alpha_mass": 0.25,
+            "confidence": 0.75,
+            "consumed_mass": 0.25,
+            "definition": "upper_daily_loss_probability_mass",
+            "largest_tail_mass_fraction": 0.5,
+            "positive_weight_observations": 8,
+            "tail_atoms": 2
+          },
+          "n": 8,
+          "reason": null,
+          "status": "VALID",
+          "unit": "decimal_return",
+          "value": 0.009682036010033923
+        },
+        "es_right": {
+          "components": {
+            "alpha_mass": 0.25,
+            "confidence": 0.75,
+            "consumed_mass": 0.25,
+            "definition": "upper_daily_loss_probability_mass",
+            "largest_tail_mass_fraction": 0.5,
+            "positive_weight_observations": 8,
+            "tail_atoms": 2
+          },
+          "n": 8,
+          "reason": null,
+          "status": "VALID",
+          "unit": "decimal_return",
+          "value": 0.007703318986554264
+        },
+        "tail_mass": 0.25
+      },
+      "rule": "FINITE_QUANTILES_LINEAR_THRESHOLDS_INCLUSIVE_TIES",
+      "status": "FULL_COMMON_COHORT"
+    }
+  },
+  "stress_control": {
+    "registration_sha256": "82160e791eb55b08e93c68a60f7933bee0c9c8c1e616e04f2a22b451afe24e22",
+    "coverage": {
+      "by_state": {
+        "CALM": {
+          "excluded_returns": 0,
+          "exposure_by_sleeve": [
+            {
+              "active_samples": 45,
+              "column": 0,
+              "flat_samples": 45,
+              "matched_return_samples": 90,
+              "missing_reasons": {},
+              "missing_samples": 0
+            },
+            {
+              "active_samples": 45,
+              "column": 1,
+              "flat_samples": 45,
+              "matched_return_samples": 90,
+              "missing_reasons": {},
+              "missing_samples": 0
+            },
+            {
+              "active_samples": 45,
+              "column": 2,
+              "flat_samples": 45,
+              "matched_return_samples": 90,
+              "missing_reasons": {},
+              "missing_samples": 0
+            }
+          ],
+          "matched_returns": 90,
+          "scheduled": 90,
+          "sleeve_exclusion_reasons": {}
+        },
+        "STRESS": {
+          "excluded_returns": 10,
+          "exposure_by_sleeve": [
+            {
+              "active_samples": 5,
+              "column": 0,
+              "flat_samples": 5,
+              "matched_return_samples": 0,
+              "missing_reasons": {},
+              "missing_samples": 0
+            },
+            {
+              "active_samples": 5,
+              "column": 1,
+              "flat_samples": 5,
+              "matched_return_samples": 0,
+              "missing_reasons": {},
+              "missing_samples": 0
+            },
+            {
+              "active_samples": 0,
+              "column": 2,
+              "flat_samples": 0,
+              "matched_return_samples": 0,
+              "missing_reasons": {
+                "CLOSING_VALUATION_STALE": 10
+              },
+              "missing_samples": 10
+            }
+          ],
+          "matched_returns": 0,
+          "scheduled": 10,
+          "sleeve_exclusion_reasons": {
+            "SIMPLE_RETURN_UNAVAILABLE": 10,
+            "UNIT_PATH_CONTINUITY_UNAVAILABLE": 9,
+            "VALUATION_STALE": 10
+          }
+        },
+        "UNKNOWN": {
+          "excluded_returns": 0,
+          "exposure_by_sleeve": [
+            {
+              "active_samples": 0,
+              "column": 0,
+              "flat_samples": 0,
+              "matched_return_samples": 0,
+              "missing_reasons": {},
+              "missing_samples": 0
+            },
+            {
+              "active_samples": 0,
+              "column": 1,
+              "flat_samples": 0,
+              "matched_return_samples": 0,
+              "missing_reasons": {},
+              "missing_samples": 0
+            },
+            {
+              "active_samples": 0,
+              "column": 2,
+              "flat_samples": 0,
+              "matched_return_samples": 0,
+              "missing_reasons": {},
+              "missing_samples": 0
+            }
+          ],
+          "matched_returns": 0,
+          "scheduled": 0,
+          "sleeve_exclusion_reasons": {}
+        }
+      },
+      "calendar": {
+        "excluded_returns": 10,
+        "mask_sha256": "f7ad29e26c45fe715403bc47673cbfae34202947ce7a975d57222d714e2ce7d2",
+        "matched_returns": 90,
+        "scheduled": 100,
+        "state_known": 100,
+        "states_unknown": 0
+      },
+      "covariance_population": "JOINT_ELIGIBLE_ARITHMETIC_RETURNS_DDOF0",
+      "crisis_inference": {
+        "reason": "JOINT_RETURN_OR_STATE_COVERAGE_MISSING",
+        "status": "UNAVAILABLE"
+      },
+      "crowding": {
+        "collateral": {
+          "reason": "AUTHORITATIVE_COMMON_COLLATERAL_SOURCE_REQUIRED",
+          "status": "UNAVAILABLE"
+        },
+        "lineage": {
+          "groups": [
+            {
+              "lineage_id": "shared-incumbent-lineage",
+              "members": [
+                {
+                  "baseline_weight": 0.5,
+                  "column": 0,
+                  "manifest": "856455877e90d4b9017b9890586b3403af8b91a1d24927d69ecac7b1f3588667",
+                  "run": {
+                    "producer_id": "q12113",
+                    "revision": "1",
+                    "run_id": "incumbent-a",
+                    "source_namespace": "synthetic"
+                  }
+                },
+                {
+                  "baseline_weight": 0.5,
+                  "column": 1,
+                  "manifest": "9397bba94a0a96b1269589d200fd62536b4402c20e8a46c47a30accb1e2f6b79",
+                  "run": {
+                    "producer_id": "q12113",
+                    "revision": "1",
+                    "run_id": "incumbent-b",
+                    "source_namespace": "synthetic"
+                  }
+                }
+              ],
+              "summed_baseline_weight": 1.0
+            },
+            {
+              "lineage_id": "candidate",
+              "members": [
+                {
+                  "baseline_weight": 0.0,
+                  "column": 2,
+                  "manifest": "40e54ba6584beade7ebed893dcfe204518bd053d0ff0ec0874aea0a1c8f54992",
+                  "run": {
+                    "producer_id": "q12113",
+                    "revision": "1",
+                    "run_id": "candidate",
+                    "source_namespace": "synthetic"
+                  }
+                }
+              ],
+              "summed_baseline_weight": 0.0
+            }
+          ],
+          "status": "DECLARED_MANIFEST_LINEAGE_ONLY"
+        },
+        "venue": {
+          "reason": "AUTHORITATIVE_COMMON_VENUE_SOURCE_REQUIRED",
+          "status": "UNAVAILABLE"
+        }
+      },
+      "exposure_clock": "AVAILABLE_VALID_EXACT_INTERVAL_CLOSING_MARK",
+      "physical_risk": {
+        "reason": "EXACT_SCOPE_NATIVE_TELEMETRY_REQUIRED",
+        "status": "UNAVAILABLE"
+      },
+      "portfolio_economics": "HYPOTHETICAL_FIXED_WEIGHT_SLEEVE_MIXTURE",
+      "schema": "quantbt.apf.regime_cohort_audit.v1",
+      "status": "OBSERVED_COHORT_ONLY",
+      "tail_populations": {
+        "common_return_rows": 90,
+        "fixed_baseline": {
+          "cohort": "COMMON_ELIGIBLE_ROWS",
+          "state_conditioning": "AFTER_FIXING_BASELINE_THRESHOLD",
+          "threshold": "FULL_OBSERVED_BASELINE_QUANTILE",
+          "ties": "INCLUSIVE"
+        },
+        "mass": 0.25,
+        "own_tail": {
+          "cohort": "COMMON_ELIGIBLE_ROWS",
+          "tail_weight": "FRACTIONAL_BOUNDARY_ATOM",
+          "threshold": "EACH_PATH_OWN_TAIL_MASS"
+        },
+        "within_state": {
+          "cohort": "COMMON_ELIGIBLE_ROWS_IN_STATE",
+          "counts_by_state": {
+            "CALM": 90,
+            "STRESS": 0,
+            "UNKNOWN": 0
+          },
+          "threshold": "WITHIN_STATE_QUANTILE",
+          "ties": "INCLUSIVE"
+        }
+      }
+    },
+    "tail_status": "OBSERVED_COHORT_ONLY",
+    "covariance_observations": 90
+  },
+  "coverage": [
+    {
+      "status": "SCOPED_PASS",
+      "steps": [
+        31,
+        32
+      ],
+      "scope": "Exact existing common archive and signed covariance controls"
+    },
+    {
+      "status": "SCOPED_PASS",
+      "steps": [
+        33,
+        34
+      ],
+      "scope": "Distinct observed tails and stress-outage cohort, retained lineage and missing physical fields"
+    },
+    {
+      "status": "SCOPED_PASS",
+      "steps": [
+        35
+      ],
+      "scope": "Source and installed dossier, schema and original archive parity"
+    }
+  ],
+  "original_intake_erratum": {
+    "event": "INTAKE_PATH_CORRECTED_BEFORE_EXECUTION",
+    "old": "docs/upgrades/ri/ri-apf-qualification.json",
+    "actual": "docs/upgrades/ri/ri-p-05-qualification.json",
+    "immutable_control_unchanged": true,
+    "test_and_build_attempts": 0
+  },
+  "q121": {
+    "terminal_sha256": "5d8239fe5e15eca9824340693ec240301c2777ba6455a0b545dfa676b73d1929",
+    "missing": 15988,
+    "changed": 3,
+    "terminal_status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN"
+  },
+  "debt": {
+    "RI_APF": "Fractional states and independently qualified collateral/venue factor inputs need their own contract."
+  },
+  "gaps": {
+    "data_owner": "Original stress-tail support, exact collateral and venue lineage require admitted sources.",
+    "Q121": "Actual joint execution and native risk are outside this archive and need separate authority.",
+    "inherited": "Q121 and original custodians own 15988 missing and 3 changed inherited paths."
+  },
+  "approvals": {
+    "local_scope": "RECORDED",
+    "next_phase": "PHASE_08_ADVANCE_APPROVAL",
+    "external": "SEPARATE"
+  },
+  "financial_replays": 0,
+  "cleanup": {
+    "before": {
+      "bytes": 5476556800,
+      "inodes": 5551041
+    },
+    "after": {
+      "bytes": 5596868608,
+      "inodes": 5560383
+    },
+    "observed_free_bytes": 120311808,
+    "allocated_scratch_bytes": 120307712,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 108,
+    "retained_bytes": 9966184,
+    "reviewed_process_entries": 176,
+    "sha256": "a3a3bcd5ad51d7896efd2cde1e98e0c64ea9a251f8edc6e88972dfc836942cb0"
+  }
+}

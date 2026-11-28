@@ -14,6 +14,7 @@ from .contracts import APFPlan
 from .contribution import baseline_weights, insertion_paths, sleeve_path
 from .errors import EvidenceError, ResourceLimit
 from .normalization_inputs import validate_points
+from .regime_cohort import describe_regime_cohort, interval_rows_by_run
 from .regime_contracts import APFRegimeComparisonV1
 from .regime_statistics import decompose_covariance, describe_tails, log_dependence
 from .research_inputs import aligned
@@ -49,11 +50,9 @@ def _grid_panel(panel, periods):
                 complete=len(exact) == len(periods))
 
 
-def _cohort(panel, periods, plan):
+def _cohort(panel, periods, plan, by_run):
     available = {key: index for index, key in enumerate(panel["intervals"])}
     indices = {key: [] for key in dict.fromkeys(["UNKNOWN", *(row["label"] for row in periods)])}
-    by_run = [{(row["period_start_ns"], row["period_end_ns"]): row
-               for row in s["panel"]["rows"]} for s in panel["series"]]
     for entry in periods:
         key = entry["start_ns"], entry["end_ns"]
         index = available.get(key)
@@ -144,9 +143,11 @@ def _screen(result, panel, groups, request, plan, weights, cash):
                 execution_status="REQUIRES_ACTUAL_JOINT_REPLAY"), tails
 
 
-def compare_regimes(service, *, plan, comparison, access, risk_comparison=None):
+def compare_regimes(service, *, plan, comparison, access, risk_comparison=None, include_cohort_audit=False):
     if type(plan) is not APFPlan or type(comparison) is not APFRegimeComparisonV1 or type(access) is not AccessPolicy:
         raise TypeError("typed APFPlan, APFRegimeComparisonV1 and AccessPolicy required")
+    if type(include_cohort_audit) is not bool:
+        raise TypeError("explicit regime cohort audit flag required")
     if access.purpose == "selection" or comparison.recipe.evaluation_end_ns > plan.asof_ns or plan.asof_ns > access.cutoff_ns:
         raise PermissionError("current descriptive access and a completed evaluation window required")
     if plan.purpose != "CONTRIBUTION" or plan.frequency_ns is None or plan.reporting_currency != plan.risk_numeraire:
@@ -183,11 +184,12 @@ def compare_regimes(service, *, plan, comparison, access, risk_comparison=None):
         raise EvidenceError("candidate family already exists in baseline")
     start, stop = comparison.recipe.evaluation_start_ns, comparison.recipe.evaluation_end_ns
     panel = _grid_panel(aligned(result, runs, start, stop), periods)
-    groups = _cohort(panel, periods, plan)
+    by_run = interval_rows_by_run(panel["series"])
+    groups = _cohort(panel, periods, plan, by_run)
     weights, cash = baseline_weights(comparison.baseline, runs, comparison.mandate.initial_capital)
     screen, tails = _screen(result, panel, groups, comparison, plan, weights, cash)
     role = "FULL_COMMON_COHORT" if panel["complete"] else "OBSERVED_COHORT_ONLY" if len(panel["values"]) else "UNAVAILABLE"
-    return Record.of(dict(schema="quantbt.apf.regime_comparison.v1", status=role,
+    report = dict(schema="quantbt.apf.regime_comparison.v1", status=role,
         asof_ns=plan.asof_ns, plan_id=plan.identity, normalization_plan=asdict(plan), evaluation=[start, stop],
         snapshot_id=source["snapshot_id"], normalized_result_id=result.identity, recipe_id=comparison.recipe.identity,
         baseline_id=comparison.baseline.record.identity, mandate=asdict(comparison.mandate),
@@ -207,4 +209,9 @@ def compare_regimes(service, *, plan, comparison, access, risk_comparison=None):
         tails=tails, screen=screen,
         risk=dict(declared_gross_sizing=source["comparability"].get("risk_comparison"),
                   native=dict(status="UNAVAILABLE", reason="NO_EXACT_NATIVE_TELEMETRY_FOR_COMPARISON_SCOPE")),
-        scope="DESCRIPTIVE_APF_SCREEN_WITH_EXPLICIT_AS_OF_RIGHTS"))
+        scope="DESCRIPTIVE_APF_SCREEN_WITH_EXPLICIT_AS_OF_RIGHTS")
+    if include_cohort_audit:
+        report["cohort_audit"] = describe_regime_cohort(
+            periods, panel["series"], by_run, plan, weights, comparison.recipe,
+        )
+    return Record.of(report)

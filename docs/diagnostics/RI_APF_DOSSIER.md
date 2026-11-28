@@ -61,6 +61,27 @@ and explicit pretrade weights and cash. The prefix requires selection
 rights separate from diagnostic report rights. The runnable example
 contains all raw CLI fields and their source bindings.
 
+### Common-sample coverage
+
+Set `include_cohort_audit=True` on `compare_regimes` or add
+`"include_cohort_audit": true` to the CLI request. The comparison
+then retains the exact calendar and joint-return mask identity,
+each state's matched and excluded periods, the counts of authorized
+valid closing exposure samples and their missing reasons, and the
+manifest lineage with each sleeve's funded baseline weight. This
+produces a distinct comparison identity for the allocation request.
+The Markdown includes the state counts and whether crisis inference
+is available. The full audit is available under `cohort_audit`.
+
+Within-state tails use that state's common observations. Baseline
+stress uses the full observed baseline threshold before conditioning
+on state. Each portfolio's own ES uses its own return path and the
+same eligible calendar. The report preserves unknown-state mass and
+separate return and exposure coverage. CRISIS inference and physical
+collateral or venue overlap require qualified evidence for their
+exact scope. The flag defaults to false for existing requests.
+[Qualification and controls](../upgrades/ri/ri-follow-on-p07-apf-missingness.md)
+
 The export commits `dossier.json`, `report.md`, a versioned manifest of
 member hashes and a `COMMITTED` marker. A failed write cannot certify the
 output. The output root must be new and outside input archives.

@@ -125,6 +125,17 @@ class APFRegimeDossier:
             *(f"| {_text(item['run']['run_id'])} | `{item['manifest']}` | `{item['bundle']}` |"
               for item in comparison["evidence"]), "",
             "The JSON retains the requested grid, exclusions, separate tail support, and original evidence IDs.", ""])
+        audit = comparison.get("cohort_audit")
+        if audit is not None:
+            lines.extend(["## Registered common sample", "",
+                f"Coverage **{_text(audit['status'])}** · "
+                f"{_text(audit['calendar']['states_unknown'])} unknown-state periods.", "",
+                "| State | Scheduled | Matched returns | Excluded returns |",
+                "| --- | ---: | ---: | ---: |",
+                *(f"| {_text(label)} | {_text(row['scheduled'])} | {_text(row['matched_returns'])} | "
+                  f"{_text(row['excluded_returns'])} |" for label, row in audit["by_state"].items()), "",
+                f"Crisis inference **{_text(audit['crisis_inference']['status'])}** · "
+                f"{_text(audit['crisis_inference']['reason'])}.", ""])
         return "\n".join(lines)
 
     def export(self, output_root, *, max_bytes=64 * 1024**2):
