@@ -63301,9 +63301,9 @@ gates keep their recorded dispositions.
 <a id="ri-next-local-goal-10x5"></a>
 ### RI additional local goal — Ten phases, fifty steps
 
-**Status** `APPROVED / QUEUED`. The owner approved all ten phases and
-fifty steps, with phase 1 to start after the [active conformance
-package](#ri-follow-on-ten-phases) reaches its handoff. Holdout, new
+**Status** `APPROVED / IN_PROGRESS`. The owner approved all ten phases and
+fifty steps. Phase 1 starts after the [conformance package](#ri-follow-on-ten-phases)
+local handoff `6b80297`. Holdout, new
 replay, CI, merge and release still need separate approvals.
 Reuse a receipt only where source, artifact, profile, clock, cohort,
 role and claimed output still match. The planning checkpoint is RI
@@ -63336,6 +63336,23 @@ the actual workload and exact cleanup inventory before running.
 <a id="ri-next-local-p01-contract-mapping"></a>
 #### Phase 1 — RI-01/12 current interfaces and historical regressions
 
+**Entry** `IN_PROGRESS` at RI `6b80297` and terminal Q121 /58
+`66b7ee5`. Pin the previous differential exit, exact core and
+native artifacts and a source-owner mapping for the 16 archived
+Regime Lab findings. The original lab archive and broader profiles
+keep explicit missing dispositions. Bind source, public symbols,
+fixture and archived receipts by exact ownership and scope. Use
+an independent stress-missingness control to verify A16 through
+an installed APF output and its crisis verdict. Q121 owns pending
+physical action scope and published receipt facts. RI owns the
+source map, diagnostics and verdict. The plan hunks are separate.
+Reuse the admitted /58 package after verifying its current source
+and install it into one disposable consumer. Reserve 64 MiB
+including 12 MiB retained, with one worker, 1 GiB RSS, 240 seconds
+per command and a 5 GiB reserve. The reviewed scratch paths contain
+just the isolated installation and cold controls.
+[Previous verified candidate](../docs/upgrades/ri/ri-follow-on-p10-differential-qualification.md)
+
 1. Pin the prior exit and latest qualified Q121 source, core and native artifacts.
 2. Map A01–A16 to current symbols, public routes, reproducers and owners.
 3. Reuse only exact current regression evidence, preserving original fixtures.
@@ -63346,6 +63363,24 @@ the actual workload and exact cleanup inventory before running.
 [Guide §2.1](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
 [Guide §13.1](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
 INT-01/02, V11-01.
+
+**Local exit and open evidence.** All 16 archive findings have
+an exact source binding, owner, public route and disposition.
+Thirteen have a qualified current scope and three require their
+original HMA branches, E/D schedule or materiality evidence.
+The 809 core members and terminal native wheel/ELF match /58.
+Applicable current fixtures retain exact source, wheel and
+sdist-rebuilt receipts. An independent installed A16 control
+retains eight of twelve matched returns, all four excluded stress
+periods and a blocked crisis verdict. A future grant is denied
+before further work. Cleanup verifies 53 protected paths, leaves
+zero scratch and observes +10,973,184 free bytes. **Debt** for
+wider route coverage belongs to RI-01/12. **Gaps** for the source
+lab archive and original cases belong to the study, Q121 and
+source owners. The local scope needs no further approval. Phase 2
+has advance approval.
+[Phase report](../docs/upgrades/ri/ri-next-local-p01-current-interfaces.md) ·
+[Machine ledger](../docs/upgrades/ri/ri-next-local-p01-current-interfaces.json)
 
 <a id="ri-next-local-p02-economics-controls"></a>
 #### Phase 2 — RI-02/04 fee, funding and sizing
