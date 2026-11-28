@@ -1348,6 +1348,48 @@
         "coverage.2.status": "SCOPED_PASS"
       },
       "level": "SCOPED"
+    },
+    "follow-on-response-representation": {
+      "receipt": "docs/upgrades/ri/ri-follow-on-p06-representation.json",
+      "receipt_sha256": "050501e0f8113593f76b10e8f945e8b0d3b323a2a8baea2af644f9b352537d50",
+      "source_artifact_pins": {
+        "baseline": {
+          "ri": "87e5d09e46b379547b892dc2b877dbb06f4a8a3c",
+          "q121": "cfdb48f375f00bf3832afe80edf5d1b0bd024523",
+          "candidate_commit": "3a778aa47218e391fb81381a72570dfec92ca11a",
+          "candidate_tree": "3953f795b69bc1061a67afabe326809b1e4117ba",
+          "overlay_files": [
+            "src/quantbt/diagnostics/decisions/report.py",
+            "src/quantbt/diagnostics/decisions/response_estimators.py",
+            "src/quantbt/diagnostics/decisions/response_study.py",
+            "tests/diagnostics/test_regime_response_estimators.py",
+            "tests/diagnostics/test_regime_response_study.py"
+          ],
+          "source_pack": {
+            "sha256": "72e5368bfbbad2c7d98325d78c46759095aeb8705a799e01733277802c9c153f",
+            "bytes": 1416472,
+            "candidate_commit": "3a778aa47218e391fb81381a72570dfec92ca11a",
+            "candidate_tree": "3953f795b69bc1061a67afabe326809b1e4117ba",
+            "exact_parents": [
+              "cfdb48f375f00bf3832afe80edf5d1b0bd024523",
+              "87e5d09e46b379547b892dc2b877dbb06f4a8a3c"
+            ]
+          }
+        },
+        "registration_sha256": "4a232fac4fc06550c63ce51474a6e9b6f969851778a80886f67cfe12068e501c"
+      },
+      "path": "ResearchDecisionReport.compare_regime_representations",
+      "contract_profile": "Frozen 48-group synthetic development response, exact Bernoulli control and separate scenario range",
+      "data_role": "synthetic",
+      "oracle": "Closed-form ridge interaction and grouped null; probability oracle 0.68/0.32/0.608 versus 0.8",
+      "observed": "160 scoped passes per target with three identical payloads, one exact source accessor proof and zero confirmation looks",
+      "exact_receipt_pointers": {
+        "coverage.0.status": "SCOPED_PASS",
+        "coverage.1.status": "SCOPED_PASS",
+        "coverage.2.status": "SCOPED_PASS",
+        "coverage.3.status": "SCOPED_PASS"
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -2716,10 +2758,12 @@
         "RI-07"
       ],
       "expected": "Known state predicts planted relative advantage with latency/cost; correct sign and units (synthetic)",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-response-representation"
+      ],
       "open_items": {
         "owners": [
           "RI-07"
@@ -2729,7 +2773,8 @@
         },
         "prior_open_receipts": [
           "ri-07-evidence-report"
-        ]
+        ],
+        "response_scope": "Planted signed interaction predicts matched synthetic relative targets after registered availability; realized switch-cost and policy outcomes remain open."
       }
     },
     {
@@ -2783,7 +2828,8 @@
         },
         "prior_open_receipts": [
           "ri-07-evidence-report"
-        ]
+        ],
+        "response_scope": "Matched full-source and label-response contrasts are verified for one fixed interaction; feature and response residual segmentation and similarity with original policy outcomes remain open."
       }
     },
     {
@@ -5849,10 +5895,12 @@
         "RI-07"
       ],
       "expected": "P1 | Soft estimator semantics | Fractional attribution, direct conditional response và latent-mixture response có estimator/usage identity riêng.",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-response-representation"
+      ],
       "open_items": {
         "owners": [
           "RI-03",
@@ -5866,7 +5914,8 @@
         },
         "prior_open_receipts": [
           "ri-04-quick-report"
-        ]
+        ],
+        "response_scope": "Fractional, finite exact-cell and explicit latent-component paths have independent semantics and units; further learned estimators remain open."
       },
       "guide_gate": "P1"
     },
@@ -5879,10 +5928,12 @@
         "RI-07"
       ],
       "expected": "P1 | Calibrated probability counterexample | p=.2/.8,Y=S cho soft means .68/.32 và naive forecast .608 tại p=.8; state calibration không đủ qualify economic response.",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-response-representation"
+      ],
       "open_items": {
         "owners": [
           "RI-03",
@@ -5892,7 +5943,8 @@
           "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
           "RI-07": "Forward population and inference outside synthetic/development scope remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "response_scope": "The exact Bernoulli control reproduces the weighted means, naive mixture and true conditional response. Other target and mixtures remain scoped."
       },
       "guide_gate": "P1"
     },
@@ -5910,7 +5962,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "ri-07-evidence-report:0",
-        "research-forward"
+        "research-forward",
+        "follow-on-response-representation"
       ],
       "open_items": {
         "owners": [
@@ -5921,7 +5974,8 @@
           "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
           "RI-07": "Forward population and inference outside synthetic/development scope remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "response_scope": "Fixed transform, mature training target, per-origin feature eligibility and prefix-only read controls are verified; learned transforms and outer original evaluation remain open."
       },
       "guide_gate": "P1"
     },
@@ -6022,10 +6076,12 @@
         "RI-12"
       ],
       "expected": "P1 | Registered null harness | Null/positive generators, seeds, budgets, blocking và rejection criteria đóng băng; không chọn seed để pass.",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-response-representation"
+      ],
       "open_items": {
         "owners": [
           "RI-06",
@@ -6039,7 +6095,8 @@
         },
         "prior_open_receipts": [
           "ri-06-evidence-report"
-        ]
+        ],
+        "response_scope": "Fixed synthetic seeds, roster, model penalty and block inference qualified before the first fitted response outputs; wider stochastic calibration stays open."
       },
       "guide_gate": "P1"
     },
@@ -6053,10 +6110,12 @@
         "RI-07"
       ],
       "expected": "P1 | Representation ablation | A no context/B full source features/C labels/D both có matched targets/origins; information vs representation value rõ.",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-response-representation"
+      ],
       "open_items": {
         "owners": [
           "RI-03",
@@ -6070,7 +6129,8 @@
         },
         "prior_open_receipts": [
           "ri-07-evidence-report"
-        ]
+        ],
+        "response_scope": "All four arms share one registered two-feature target study and paired cohort; true policy replicates remain open."
       },
       "guide_gate": "P1"
     },
@@ -6083,10 +6143,12 @@
         "RI-07"
       ],
       "expected": "P1 | Matched information | Toàn bộ funding/liquidity/breadth/vol/history tạo tagger khai báo ở full-feature comparator; readiness/capacity budget rõ.",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-response-representation"
+      ],
       "open_items": {
         "owners": [
           "RI-03",
@@ -6098,7 +6160,8 @@
         },
         "prior_open_receipts": [
           "ri-07-evidence-report"
-        ]
+        ],
+        "response_scope": "Both supplied source features are consumed by B and D at the exact origin cutoff. Other market input families and footprint comparisons remain open."
       },
       "guide_gate": "P1"
     },
@@ -6111,10 +6174,12 @@
         "RI-07"
       ],
       "expected": "P1 | Duplicate representation control | Duplicate/renamed label không thành nguồn thông tin mới; finite-sample representation benefit có test riêng.",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-response-representation"
+      ],
       "open_items": {
         "owners": [
           "RI-03",
@@ -6124,7 +6189,8 @@
           "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
           "RI-07": "Forward population and inference outside synthetic/development scope remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "response_scope": "Renaming and duplicating the fixed interaction alias preserve fit, predictions and metrics; other representations retain their gates."
       },
       "guide_gate": "P1"
     },
@@ -6714,10 +6780,12 @@
         "RI-09"
       ],
       "expected": "P1 | Model sensitivity vs CI | Delay/depth/profile có thể đảo dấu net delta; model range không là CI hoặc expectation thiếu scenario probabilities.",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-response-representation"
+      ],
       "open_items": {
         "owners": [
           "RI-05",
@@ -6731,7 +6799,8 @@
         },
         "prior_open_receipts": [
           "ri-07-evidence-report"
-        ]
+        ],
+        "response_scope": "Two admitted synthetic assumption scenarios reverse sign, a third remains unavailable, and the fixed-fit interval has a separate role. Actual execution profiles remain open."
       },
       "guide_gate": "P1"
     },

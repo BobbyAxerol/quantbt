@@ -180,6 +180,44 @@ new destination directory. It reloads the original QMS revision and
 decision and checks both catalog sources.
 [RI-07 scope](../../upgrade/implement.md#ri-07)
 
+## Develop A Regime Response Comparison
+
+`ResearchDecisionReport.compare_regime_representations` checks a fixed
+decision rule on completed development labels. Supply two separate
+content-bound catalog sources with the same development role and a
+current diagnostic access policy.
+
+```python
+response = ResearchDecisionReport.compare_regime_representations(
+    catalog=catalog, plan_ref=catalog.ref("registered-plan"),
+    evidence_ref=catalog.ref("development-labels"), access=current_access,
+    asof_ns=historical_evaluation_cutoff_ns,
+)
+scores = response.data["comparison"]
+```
+
+The version-one plan freezes the origin and forward windows, feature
+names, outcome unit, fit cutoff and readiness, minimum support, ridge
+penalty, block recipe and scenario register. The label archive binds the
+plan identity and keeps one disposition per group. Each observed
+outcome is a matched candidate return minus anchor return in decimal
+return units. Training uses features that were available at the origin
+cutoff and labels that had matured by the fit cutoff. `asof_ns` controls
+the historical evaluation, while `current_access` authorizes the complete
+archive used to reconstruct that view.
+
+The four arms use a centered fixed-penalty ridge learner with an
+unpenalized intercept. They receive zero columns, all source columns,
+the fixed signed interaction, and the joint representation respectively.
+Aliases name the same coordinate. The report contains the precise
+training roster, estimated coefficients, loss and ranking on matched
+groups, plus missing, immature and failed dispositions. Block intervals
+are conditional on the fitted arms and complete registered evaluation
+support. Sensitivity reports range across observed scenarios on the
+same groups and preserve unavailable scenarios. This operation has no
+financial execution and grants no selection or holdout access.
+[Qualified example and source schema](../upgrades/ri/ri-follow-on-p06-representation.md)
+
 ## Quantities And Masks
 
 For candidate `s` and native anchor `a`, all Sharpe values use the original raw

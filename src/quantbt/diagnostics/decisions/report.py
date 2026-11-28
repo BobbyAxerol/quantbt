@@ -120,6 +120,17 @@ class ResearchDecisionReport:
             cutoff_order=cutoff_order, max_origins=max_origins, max_report_bytes=max_report_bytes,
         )
 
+    @staticmethod
+    def compare_regime_representations(*, catalog, plan_ref, evidence_ref, access, asof_ns,
+                                       max_groups=128, max_report_bytes=4 * 1024**2):
+        """Compare four fixed response arms on authorized development evidence."""
+        from .response_study import compare_regime_representations
+
+        return compare_regime_representations(
+            catalog=catalog, plan_ref=plan_ref, evidence_ref=evidence_ref, access=access,
+            asof_ns=asof_ns, max_groups=max_groups, max_report_bytes=max_report_bytes,
+        )
+
     @classmethod
     def from_result(cls,result,*,access,source_ref,role='diagnostic_development',**options):
         """Read a completed public result; no automatic access or execution."""

@@ -62949,6 +62949,34 @@ approval. Phase 6 is ready for the admitted development harness.
 <a id="ri-follow-on-p06-representation"></a>
 #### Phase 6 — RI-03/07 response estimators and information controls
 
+**Entry** `IN_PROGRESS` after RI `87e5d09`. Q121 /55 remains
+the recorded terminal base. The pending native correction belongs to
+the order and resource owner. Scope the harness to development
+controls with four fixed comparison arms, one additive decimal-return
+target and 48 registered origin groups. Bind the two full-source
+features and the deterministic joint representation before evaluating
+any labels. Reuse the QMS numeric solve and existing diagnostic
+evidence grants. Register separate applicability for the probability
+toy and paired block uncertainty. Initial source check reserves
+32 MiB including 8 MiB retained, with 5 GiB reserve, one worker,
+1 GiB RSS and 480 seconds per command. Scratch is limited to the
+admitted source-test paths. Qualify the approved package forecast
+before installed verification. The sealed confirmation receipt
+retains zero looks and stays outside this development sample.
+[Previous Forward evidence](../docs/upgrades/ri/ri-goal-p06-forward-readback.md)
+· [Frozen confirmation metadata](../docs/upgrades/ri/ri-goal-p09-confirmation-admission.json)
+
+**Installed checkpoint.** Compose RI `87e5d09` with terminal Q121
+/56 `cfdb48f` in the isolated index. Intersect files, symbols and
+semantics before overlay. The only common file is this plan and its
+hunks are distinct. Q121 owns zero-hold native corrections; QMS and
+APF retain the numeric fit and paired-block primitives. RI owns the
+fixed report. The local integration applies Q121 before RI. The
+installed admission allows 160 MiB incremental disk including 32 MiB
+retained, with the 5 GiB reserve and one runner. Review only the
+phase's isolated index and sources, offline package staging and two
+installed targets, generated catalogue fixtures and test caches.
+
 26. Register a development-only null and positive harness with common
     origin groups, targets, maturity, availability, budgets and fixed
     seeds. Limit the harness to four named comparison arms.
@@ -62969,6 +62997,30 @@ reproduces the registered controls. A null or inconclusive development
 result is an admissible outcome.
 [Response estimators and representation ablation](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
 FWD-02/04, V12-14–16/20–23/42.
+
+**Local exit and open evidence.** The frozen evaluation uses 24
+eligible training and 24 matched evaluation groups. The labels-only
+and combined arms reduce positive control MSE by 0.0003999575
+relative to full features, with all null contrasts exactly zero.
+The probability control yields 0.68/0.32 attribution, 0.608
+naive mixture and 0.8 for both qualified conditional estimates.
+Scenario values span −0.003 to +0.002 with one unavailable scenario.
+Three development payloads match byte-for-byte on source, wheel and
+wheel rebuilt from sdist. Each completes 160 tests on terminal Q121
+/56. The historical Q121-16.2 source-pin case remains in the failure
+logs. A separate exact /56 check verifies the six affected public
+accessors. Cleanup verifies 39 and 90 protected paths, leaves zero
+scratch, and observes +552,960 and +117,071,872 free bytes. The
+guide register has 165 scoped rows and 51 without qualified scope.
+**Debt** remains for other feature families, estimands and fit
+procedures with RI-03/07. **Gaps** remain for policy outcomes
+and original execution assumptions with the study and Q121 owners,
+plus independent confirmation with the evidence owner and reviewer.
+The inherited custody gaps remain with Q121 and the original
+custodians. This phase closes the approved local scope. The
+confirmation ledger remains at zero looks. Phase 7 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-follow-on-p06-representation.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-follow-on-p06-representation.json)
 
 <a id="ri-follow-on-p07-apf-missingness"></a>
 #### Phase 7 — RI-09 APF missingness, crowding and tail comparison
