@@ -1,7 +1,7 @@
 {
   "schema": "quantbt.ri.pilot_registry.v1",
   "phase": "RI-01",
-  "state": "CANDIDATES_REGISTERED_PENDING_SCOPE_REVIEW",
+  "state": "SIX_FAMILIES_SCOPED_LOCAL_REVIEW_INDEPENDENT_GATES_OPEN",
   "empirical_gate": "Use exact authorized originals and separate RI conformance from efficacy. Samples below are generic controls or blocked sources, with zero new pilot executions.",
   "pilots": [
     {
@@ -121,5 +121,126 @@
       "q121_trace": "A121-08 modeled outage example supports calibration of a fixture only",
       "ri_status": "PROFILE_GATED"
     }
-  ]
+  ],
+  "current_local_review": {
+    "receipt": {
+      "path": "docs/upgrades/ri/ri-next-local-p08-pilot-usability.json",
+      "sha256": "91fcea9986c181b5d3b79bd3c557c3d2205e297157dd170c81ab45bd30fcd5e0"
+    },
+    "native_source": "04333d69a1866bab73e4eaa3765799fa541f2df6",
+    "review_cutoff_utc": "2026-11-28T23:04:45.479870+00:00",
+    "dispositions": [
+      {
+        "id": "RI-PILOT-01",
+        "status": "SCOPED_QUICK",
+        "owner": "Strategy and WFO archive owners",
+        "decision": {
+          "status": "ABSTAIN",
+          "basis": "Exact opening exposure, matched cost-adjusted comparator and independently recorded context"
+        },
+        "source": {
+          "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-3/attempt-001/public-study-ta-mode4-v2/archive.json",
+          "sha256": "0eb56d4bef7ad1fde37366b86ad6fa3715d030b03c3276301fda5c98afc08bb1"
+        },
+        "independent_review": "OPEN"
+      },
+      {
+        "id": "RI-PILOT-02",
+        "status": "BLOCKED_DATA",
+        "owner": "Reversion strategy owner",
+        "decision": {
+          "status": "ABSTAIN",
+          "basis": "Authorized original reversion family, campaign path and competing stop roster"
+        },
+        "source": {
+          "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/docs/upgrades/ri/ri-next-local-p06-recovery-cohorts.json",
+          "sha256": "57e5b4b487351b82bc7e117cd3698bf29171e8829611f9db042c3548409b3454"
+        },
+        "independent_review": "OPEN"
+      },
+      {
+        "id": "RI-PILOT-03",
+        "status": "SCOPED_CONTROL_ONLY",
+        "owner": "Q121 and dynamic grid strategy owner",
+        "decision": {
+          "status": "HYPOTHESIS",
+          "basis": "Freeze safety-size and a fixed-size incumbent on both paths; a nonnegative paired change under both paths falsifies deterioration."
+        },
+        "source": {
+          "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/dca-cycle-portfolio-01/cold-source.json",
+          "sha256": "f8d8fccd7cf5c2b757852c3c3752708013006e87258b2a964b572a3c9e41fdbe"
+        },
+        "independent_review": "OPEN"
+      },
+      {
+        "id": "RI-PILOT-04",
+        "status": "SCOPED_CONTROL_ONLY",
+        "owner": "Q121 and reactive strategy owner",
+        "decision": {
+          "status": "ABSTAIN",
+          "basis": "Exact unique opportunities, no-order cases and terminal feedback for a registered sparse strategy"
+        },
+        "source": {
+          "path": "/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/reactive_actual_control_result.json",
+          "sha256": "8368ca0e9365dd4baae6e9577ec163133c131df56fb16200e5f76c45b5530652"
+        },
+        "independent_review": "OPEN"
+      },
+      {
+        "id": "RI-PILOT-05",
+        "status": "SCOPED_NATIVE_ORACLE",
+        "owner": "Public carry strategy and Q121 owners",
+        "decision": {
+          "status": "HYPOTHESIS",
+          "basis": "Test financing-only attribution at fixed actual hedge/costs. Changed hedge exposure or unexplained residual falsifies the claim."
+        },
+        "source": {
+          "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/continuous-audit/result.json",
+          "sha256": "7f791dc3f5c68d012e8931b0768f2de45c41e740a60000f253a84598bb0b2725"
+        },
+        "independent_review": "OPEN"
+      },
+      {
+        "id": "RI-PILOT-06",
+        "status": "SCOPED_HISTORICAL_APF",
+        "owner": "APF and portfolio owners",
+        "decision": {
+          "status": "ABSTAIN",
+          "basis": "Registered common regime and same-account resource use before inferring displacement."
+        },
+        "source": {
+          "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-6/attempt-001/joint-economics-02/public-summary.json",
+          "sha256": "ac1ecde0ae99da571c429e30b39d30554e33158b19d6d2ad78f500ae32a3be96"
+        },
+        "independent_review": "OPEN"
+      }
+    ],
+    "critical_interactions": {
+      "cancel_hedge_late_report": {
+        "late_regime_join": "UNAVAILABLE_NO_SHARED_REGISTERED_ACTOR_TIMELINE",
+        "native_fills": 3,
+        "order_reports": 6,
+        "position_lots": [
+          -25000
+        ],
+        "scope": "CANCEL_EFFECTIVE_HEDGE_CONTROL"
+      },
+      "funding_partial_transition": {
+        "fees": 4.3,
+        "funding_cost": 1.1,
+        "gross": 50,
+        "native_fills": 3,
+        "original": "Q121 /32 funded-partial",
+        "regime_transition": "UNAVAILABLE_NO_REGISTERED_CONTEXT_ON_EXACT_OWNER",
+        "terminal": 1044.6
+      },
+      "receipt_debt_margin": {
+        "carry_shortfalls": 1,
+        "nav": 1045.846,
+        "original": "47972e7c8a6ad6e9c4524991f6bac278237e263682421050240b06b7bfa4d9e6",
+        "regime_scope": "NO_SAME_ACCOUNT_PEG_OR_LIQUIDITY_TAPE",
+        "scope": "ORIGINAL_RECEIPT_DEBT_RISK_CONTROL"
+      }
+    }
+  }
 }

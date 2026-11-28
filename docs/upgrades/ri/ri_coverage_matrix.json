@@ -1864,6 +1864,39 @@
         "steps.4.status": "SCOPED_PASS"
       },
       "level": "SCOPED"
+    },
+    "next-local-six-family-usability": {
+      "receipt": "docs/upgrades/ri/ri-next-local-p08-pilot-usability.json",
+      "receipt_sha256": "91fcea9986c181b5d3b79bd3c557c3d2205e297157dd170c81ab45bd30fcd5e0",
+      "source_artifact_pins": {
+        "baseline": {
+          "ri": "f6b4f6a937e58367653a95138b8ff8767d925072",
+          "q121": "04333d69a1866bab73e4eaa3765799fa541f2df6",
+          "source": "71752f9da68257f7d860fb50b73dce15f2cf6f39",
+          "tree": "0ca651dc752da79a3b9478bb3ca2e4adf380f242",
+          "source_pack": {
+            "sha256": "98a834aba18ae52792584c216d3629356ec2263a66c5473fc2a9ee6ea4d0079e",
+            "bytes": 1405754,
+            "candidate_commit": "71752f9da68257f7d860fb50b73dce15f2cf6f39",
+            "candidate_tree": "0ca651dc752da79a3b9478bb3ca2e4adf380f242",
+            "exact_parents": [
+              "04333d69a1866bab73e4eaa3765799fa541f2df6",
+              "f6b4f6a937e58367653a95138b8ff8767d925072"
+            ]
+          }
+        },
+        "cold": "c22e58492fc4b79907dec47cb07e63458fbbb348e173d22f2d617dad8aa81139"
+      },
+      "path": "QuantBTDiagnostics Quick, original Q121 native and APF reports, and the six-family register",
+      "contract_profile": "Two reviewed public trend slices and five explicit pilot dispositions with original or control authority",
+      "data_role": "historical development and technical execution controls",
+      "oracle": "Two 168-hour Quick PnL differences, exact debt/funding/hedge holdings, and 365-interval matched portfolio",
+      "observed": "41 current source tests plus bounded original Quick and native readback",
+      "exact_receipt_pointers": {
+        "steps.1.status": "SCOPED_PASS",
+        "steps.4.status": "SCOPED_PASS"
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -4936,11 +4969,12 @@
         "RI-12"
       ],
       "expected": "Freeze pilot registry and roles/coverage/bench budgets before confirm; missing profile separate",
-      "status": "UPSTREAM_OR_BASELINE_ONLY",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "REUSE_REQUIRED",
       "evidence": [
-        "baseline"
+        "baseline",
+        "next-local-six-family-usability"
       ],
       "open_items": {
         "owners": [
@@ -4955,7 +4989,8 @@
       },
       "ri01_evidence_refs": [
         "RI-01/PILOT_AND_BENCH_PROTOCOL"
-      ]
+      ],
+      "pilot_usability_scope": "All six are dispositioned with original or restricted control evidence. Real reversion, exact actor joins and independent review remain open."
     },
     {
       "id": "V11-03",
@@ -5976,10 +6011,12 @@
         "RI-12"
       ],
       "expected": "Scientific usability pilot per representative family: next controlled hypothesis or justified abstention; negative empirical result allowed, missing data not conformance pass",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "next-local-six-family-usability"
+      ],
       "open_items": {
         "owners": [
           "RI-12"
@@ -5988,7 +6025,8 @@
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
         "prior_open_receipts": []
-      }
+      },
+      "pilot_usability_scope": "All six are dispositioned with original or restricted control evidence. Real reversion, exact actor joins and independent review remain open."
     },
     {
       "id": "V12-01",
@@ -7862,7 +7900,8 @@
       "evidence": [
         "ri-05-evidence-report:0",
         "research-mechanism",
-        "follow-on-exposure-reference"
+        "follow-on-exposure-reference",
+        "next-local-six-family-usability"
       ],
       "open_items": {
         "owners": [
@@ -7880,7 +7919,8 @@
         ],
         "exposure_reference_scope": "Same-currency original W01, matched Mode4 and separate marked/binned controls qualify. Original fine marks, further regimes and profile-specific causal evidence remain open."
       },
-      "guide_gate": "P1"
+      "guide_gate": "P1",
+      "pilot_usability_scope": "All six are dispositioned with original or restricted control evidence. Real reversion, exact actor joins and independent review remain open."
     },
     {
       "id": "V12-56",
@@ -8171,7 +8211,8 @@
       "evidence": [
         "baseline",
         "risk-inventory",
-        "native-capture"
+        "native-capture",
+        "next-local-six-family-usability"
       ],
       "open_items": {
         "owners": [
@@ -8191,7 +8232,8 @@
       "guide_gate": "P1",
       "ri01_evidence_refs": [
         "RI-01/PILOT_AND_BENCH_PROTOCOL"
-      ]
+      ],
+      "pilot_usability_scope": "All six are dispositioned with original or restricted control evidence. Real reversion, exact actor joins and independent review remain open."
     },
     {
       "id": "V12-64",
@@ -8215,7 +8257,8 @@
         "current-controls",
         "public-mode5-reset",
         "follow-on-dossier-publication",
-        "follow-on-differential-local-qualification"
+        "follow-on-differential-local-qualification",
+        "next-local-six-family-usability"
       ],
       "open_items": {
         "owners": [
@@ -8236,7 +8279,8 @@
       "guide_gate": "P1",
       "ri01_evidence_refs": [
         "RI-01/QUICK_PROTOCOL"
-      ]
+      ],
+      "pilot_usability_scope": "All six are dispositioned with original or restricted control evidence. Real reversion, exact actor joins and independent review remain open."
     }
   ]
 }

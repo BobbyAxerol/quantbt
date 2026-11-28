@@ -63685,6 +63685,39 @@ requires no additional approval and phase 8 has advance approval.
 [Guide §12.4–12.4.1](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) ·
 V11-02/40, V12-55/63/64.
 
+**Admission.** Steps 36–40 have advance approval. Continue the six
+registered pilot categories with the exact public trade, carry and
+portfolio archives and the scoped V5, DCA and reactive controls.
+Use the current Quick entry point on an attested no-flow P-TA
+archive slice, and keep the remaining mechanisms and independent
+review gates specific to each family. Match the original
+funding/partial, physical receipt/debt and cancel/hedge interactions
+only where their owner rows and observation clocks support the join.
+Each verdict records a falsifiable follow-up or a source-specific
+abstention. No new financial runs are admitted.
+
+RI `f6b4f6a` and terminal Q121 `/62` (`04333d6`) were reviewed.
+Q121 owns the physical FX before using the shared economic and
+receipt contract. RI owns the read-only projection and pilot
+dispositions. Use producer-first staging, one worker, 48 MiB
+incremental including 8 MiB retained, 1 GiB RSS, 240 seconds per
+command and the 5 GiB reserve. Scratch contains just the isolated
+source/index and test output. Preserve exact original reports and
+the private upstream archive references.
+
+**Local exit recorded 2026-11-28.** Steps 36–40 are `SCOPED_COMPLETE`.
+The register retains six local dispositions, one fully missing real-alpha
+family, and independent review open. Quick independently reproduces two
+authorized 168-hour P-TA net PnL slices. Archived DCA, reactive, carry and
+portfolio outputs retain their observed numbers and distinct payout and
+claim scopes. The three original interaction controls have explicit
+missing same-account context or actor joins. Q121 `/62` source passed
+41 tests and the cold readback. Cleanup checked 75 paths and left zero
+scratch. Strategy, Q121 and portfolio owners retain original source gaps.
+RI-05/11 own the diagnostic joins. Phase 9 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-next-local-p08-pilot-usability.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-next-local-p08-pilot-usability.json)
+
 <a id="ri-next-local-p09-crossfit-and-confirmation"></a>
 #### Phase 9 — RI-06/07 signed cross-fit and confirmation admission
 
