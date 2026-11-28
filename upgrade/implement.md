@@ -62158,6 +62158,21 @@ separate zero-scratch receipt.
 <a id="ri-next-p04-mechanism"></a>
 #### Phase 4 — RI-05 native mechanism, settlement and terminal populations
 
+**Source admission in progress.** RI starts from `a06ca7b` on the
+terminal Q121 /49 `4ec2901`. Q121 owns separate in-flight shared
+spot-package outcomes. The RI work consumes retained funded linear
+facts and the established V4/V5 system closeout route. The pinned
+/08 original `entitlement-known-30` has one entitlement at
+economic time 15, known at 30, and its payment at 31, with
+−20 native counts on the same account. The exact /12 original
+funding closeout return supplies a positive control. The /48
+original supplies the default negative control with terminal NAV
+zero, one physical fill and unavailable position outcome. Adopting
+either closeout into RI requires the exact original report and
+profile witness. Q121 retains authority over each original.
+[Funded owner](../docs/upgrades/q121-16/FUNDED_REVISION_REPORT.md) ·
+[Original forced closeout owner](../docs/upgrades/q121-16/RUST_FORCED_CLOSEOUT_REPORT.md)
+
 16. Register one original Q121 lifecycle profile with opportunity,
     intent and fill IDs. Freeze expected recognition and settlement
     times, account window, eligible population and cutoff.
