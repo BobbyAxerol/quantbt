@@ -2,7 +2,7 @@
 import hashlib
 
 from .financial_action_cash import require
-from .financial_action_plan import FinancialActionPlanV3
+from .financial_action_plan import FinancialActionPlanV3, FinancialActionPlanV4
 from .financial_execution_binding import executed_financial_binding
 from .financial_outcome_pages import _encode
 from .outcome_source import OutcomeInvalid, OutcomeUnavailable
@@ -15,8 +15,9 @@ def package_obligations(result, plan, pages, order_facts, order_schema):
     Physical completion and client knowledge are separate gates. Cash, costs
     and all non-package obligations still come from the common action reducer.
     """
-    require(type(plan) is FinancialActionPlanV3 and pages is not None,
-            'native package actions require typed V3 before-execution authority')
+    require(type(plan) in (FinancialActionPlanV3, FinancialActionPlanV4) and pages is not None,
+            'native package actions require typed before-execution authority')
+    by_package = type(plan) is FinancialActionPlanV4
     plan.identity
     output = result.native.order_execution.packages
     if output is None or not output.audit_available:
@@ -49,8 +50,8 @@ def package_obligations(result, plan, pages, order_facts, order_schema):
     require(len({r['package_id'] for r in identities}) == len(identities)
             and {r['package_id']: r['account'] for r in identities} == expected,
             'native package IDs or physical owners differ from the action plan')
-    pending = {account: [] for account in expected.values()}
-    node_keys, owned_orders = set(), {}
+    pending = {package: [] for package in expected}
+    node_keys, order_members, received_members = set(), {}, {}
     header_map = {}
     for index, (identity, value, flag, header) in enumerate(zip(identities, values, flags, headers, strict=True)):
         package, account = identity['package_id'], identity['account']
@@ -60,21 +61,22 @@ def package_obligations(result, plan, pages, order_facts, order_schema):
         require(value['as_of'] == header['as_of'] == executed_financial_binding(result.metadata).request.closing_ns,
                 'native package action horizon mismatch')
         require(output.policies[index] == 'sequential' and output.loci[index] == 'client',
-                'native package execution differs from V3 supported policy/locus')
+                'native package execution differs from supported policy/locus')
         require(all(header[n] == flag[n] for n in ('failed', 'stopped', 'pending_atomic')),
                 'native package terminal flags disagree with original audit')
         header_map[index] = (package, account)
         prefix = 'package:' + str(package)
-        if not flag['quantity_complete'] or not flag['lifecycle_complete']:
-            pending[account].append(prefix + ':native-lifecycle')
-        if not flag['sweep_specified'] or not flag['sweep_complete']:
-            pending[account].append(prefix + ':currency-sweep')
+        if not flag['quantity_complete'] or (not by_package and not flag['lifecycle_complete']):
+            pending[package].append(prefix + ':native-lifecycle')
+        if not flag['sweep_specified'] or (not by_package and not flag['sweep_complete']):
+            pending[package].append(prefix + ':currency-sweep')
         # A fully discharged package can reach its declared deadline after
         # success. That timer stops scheduling; it is not another obligation.
         stopped_pending = flag['stopped'] and not (
-            header.get('reason') == 'PACKAGE_DEADLINE' and flag['lifecycle_complete'])
+            header.get('reason') == 'PACKAGE_DEADLINE'
+            and flag['quantity_complete' if by_package else 'lifecycle_complete'])
         if flag['failed'] or stopped_pending or flag['pending_atomic']:
-            pending[account].append(prefix + ':unqualified-terminal-state')
+            pending[package].append(prefix + ':unqualified-terminal-state')
         for node in audit['package.nodes']:
             if node['package_row'] != index:
                 continue
@@ -84,7 +86,7 @@ def package_obligations(result, plan, pages, order_facts, order_schema):
             # Client-locus FILLED requires receipt of the terminal report. A
             # physical fill or quantity-complete flag cannot manufacture it.
             if node['disposition'] != 'FILLED':
-                pending[account].append(prefix + ':actor-node:' + str(node['node_id']))
+                pending[package].append(prefix + ':actor-node:' + str(node['node_id']))
             if node['last_at'] is not None:
                 require(node['last_at'] <= header['as_of'], 'future package actor knowledge')
     require(all(r['package_row'] in header_map for r in audit['package.nodes']),
@@ -98,12 +100,14 @@ def package_obligations(result, plan, pages, order_facts, order_schema):
             'financial package nodes need separate action authority')
     for row in audit['package.orders']:
         key = (row['package_row'], row['node_id'])
-        require(key in node_keys and row['id'] not in owned_orders,
+        require(key in node_keys and row['id'] not in order_members,
                 'ambiguous native package order membership')
-        owned_orders[row['id']] = header_map[key[0]][1]
+        order_members[row['id']] = (*header_map[key[0]], key[1])
     for row in audit['package.received_reports']:
-        require((row['package_row'], row['node_id']) in node_keys,
-                'received package report has no original node')
+        key = row['package_row'], row['node_id']
+        require(key in node_keys and row['id'] not in received_members,
+                'received package report lacks a unique original node')
+        received_members[row['id']] = (*header_map[key[0]], key[1])
     ids = order_schema['order_ids'][2]
     owners = order_schema['order_keys'][2]
     actual_orders = {}
@@ -112,7 +116,8 @@ def package_obligations(result, plan, pages, order_facts, order_schema):
         account = dict(zip(owners, keys, strict=True))['account']
         require(order not in actual_orders, 'duplicate native order in package action')
         actual_orders[order] = account
-    require(actual_orders == owned_orders, 'unassigned or mismatched native package order owner')
+    require(actual_orders == {order: account for order, (_, account, _) in order_members.items()},
+            'unassigned or mismatched native package order owner')
     witness = [plan.identity, audit, identities, values, flags,
                rows('leg_ids'), rows('leg_values'), output.policies, output.loci]
-    return pending, hashlib.sha256(_encode(witness)).hexdigest()
+    return pending, hashlib.sha256(_encode(witness)).hexdigest(), order_members, received_members

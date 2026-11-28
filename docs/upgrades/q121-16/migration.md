@@ -1,5 +1,18 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**Owned native spot package outcomes /50, 28 November 2026 UTC.**
+[Report](OWNED_SPOT_PACKAGE_ACTION_REPORT.md), [result](owned_spot_package_action_result.json) and [admission](OWNED_SPOT_PACKAGE_ACTION_ADMISSION.md).
+Pass `FinancialActionPlanV4` as `outcome_plan` to the existing audited
+Rust orders endpoint. Declare one `FinancialActionScopeV1` per actual
+`package_id` and specify that package’s physical account in `accounts`.
+Use the same immutable plan at stream admission and restore. Read
+`result.closed_outcomes()["closed_action"]` and check
+`source.schema == "quantbt.financial-action-source.v6"`. Open packages
+expose no realized action net. Source v6 uses actual client receipt time
+for its terminal boundary. V3 remains available for prior disjoint
+reports. Shared reporting-currency cash and separate package ownership
+are supported here. General FX, margin and imported action state remain OPEN.
+
 **Committed FX for native financial stream risk /49, 28 November 2026 UTC.**
 [Report](COMMITTED_STREAM_RISK_REPORT.md), [result](committed_stream_risk_result.json) and [admission](COMMITTED_STREAM_RISK_ADMISSION.md).
 For a native audit stream with committed V2 order risk, require

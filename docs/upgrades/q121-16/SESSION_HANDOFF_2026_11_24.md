@@ -1,5 +1,12 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Owned native spot package outcomes /50, 28 November 2026 UTC.**
+[Report](OWNED_SPOT_PACKAGE_ACTION_REPORT.md), [result](owned_spot_package_action_result.json) and [admission](OWNED_SPOT_PACKAGE_ACTION_ADMISSION.md).
+Recheck the exact before-bound plan and two-account comparator. The second
+package has an actual fill at 21 and receives its report at 24. A fresh
+restore across that boundary adds zero fills. Keep unsupported shared FX,
+carry-in, margin, corrections and hedge outside the scoped gate.
+
 **Committed FX for native financial stream risk /49, 28 November 2026 UTC.**
 [Report](COMMITTED_STREAM_RISK_REPORT.md), [result](committed_stream_risk_result.json) and [admission](COMMITTED_STREAM_RISK_ADMISSION.md).
 A restored pending IOC used newly committed native FX while the previous

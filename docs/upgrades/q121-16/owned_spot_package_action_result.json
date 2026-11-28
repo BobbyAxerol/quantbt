@@ -1,0 +1,93 @@
+{
+  "caller_bytes": 1048576,
+  "ci_release_push_calls": 0,
+  "cold_receipts": {
+    "sdist-wheel": "263d6c7baf4ae0171cf5367d5d88f6440f48190105741a03a2277b4a0b95b0a6",
+    "source": "263d6c7baf4ae0171cf5367d5d88f6440f48190105741a03a2277b4a0b95b0a6",
+    "wheel": "263d6c7baf4ae0171cf5367d5d88f6440f48190105741a03a2277b4a0b95b0a6"
+  },
+  "default_promotion": false,
+  "external_changed_paths": 3,
+  "external_missing_paths": 15988,
+  "full_inherited_custody_passed": false,
+  "general_status": "OPEN",
+  "native_wheel_sha256": "acc5f59851fe52b40e87135c149189e9b61aae6c3fb524b98c40154e59c7c36e",
+  "negative_oracle": {
+    "action_report": "unavailable",
+    "physically_filled": 4,
+    "shared_cash": 1998
+  },
+  "observed_free_delta_bytes": -54562816,
+  "original_artifacts": {
+    "sdist": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/shared-package-actions-50/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "0e1ec6eca07cfb5b4cca96a8c3be53c0ee67835a89d7fd72e92d883f30359985"
+    },
+    "sdist-wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/shared-package-actions-50/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "f70f7a1ad86c8c858390a25196a465fe645dfc3b34d36be31fa68a11fca72cf8"
+    },
+    "wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/shared-package-actions-50/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "f70f7a1ad86c8c858390a25196a465fe645dfc3b34d36be31fa68a11fca72cf8"
+    }
+  },
+  "partial_oracle": {
+    "fee": 3,
+    "net": -9,
+    "receipt": 28,
+    "second_exit_prices": [
+      90,
+      104
+    ]
+  },
+  "plan_policy": "opt_in_actual_owned_direct_spot",
+  "removed_scratch_logical_bytes": 37282204,
+  "retained_failed_commands": [
+    "build-owned-package-core-01",
+    "public-original-package-isolated-22-01",
+    "public-original-package-isolated-22-02",
+    "public-original-package-isolated-35-01",
+    "public-original-package-isolated-35-02",
+    "public-original-package-shared-22-01",
+    "public-original-package-shared-35-01",
+    "public-owned-package-source-static-shared-17-01"
+  ],
+  "retired_consumer_files": 1520,
+  "retired_consumer_logical_bytes": 16880844,
+  "schema": "quantbt.q121.owned-spot-package-action.v1",
+  "scratch_cleanup_complete": true,
+  "scratch_remaining_bytes": 0,
+  "separate_process_restores": 6,
+  "static_oracle": {
+    "action_win_rate": 0.5,
+    "closed_net_counts": [
+      18,
+      -22
+    ],
+    "fees": [
+      2,
+      2
+    ],
+    "physical_fills": 4,
+    "shared_final_cash": 1996,
+    "terminal_receipts": [
+      18,
+      24
+    ]
+  },
+  "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+  "terminal_custody_sha256": "fe2814ad51b025e03fb543624e3d0d3eb0d86d91343fb0c80e5e0a9faf04c344",
+  "tests_per_target": {
+    "maintained_native": 12,
+    "strict_pure": 3319
+  },
+  "whole_requested_program_complete": false,
+  "work": {
+    "books": 40,
+    "financial_replays": 0,
+    "inherited": 24,
+    "physical": 124,
+    "restores": 6
+  }
+}

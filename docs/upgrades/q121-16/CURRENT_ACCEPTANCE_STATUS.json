@@ -12260,6 +12260,17 @@
     "source_tests": 1176,
     "status": "SOURCE_VERIFIED_ARTIFACTS_NOT_BUILT"
   },
+  "owned_spot_package_action": {
+    "full_inherited_custody_passed": false,
+    "general_status": "OPEN",
+    "original_native_scope": "CLIENT_SEQUENTIAL_DIRECT_SPOT_PACKAGE",
+    "report": "OWNED_SPOT_PACKAGE_ACTION_REPORT.md",
+    "result": "owned_spot_package_action_result.json",
+    "result_sha256": "5105ea81850e07922efa0161cc00b1139c019211e7278e4f25f1268bf96d9f9b",
+    "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "package_action_authority": {
     "additional_actual_request_guards": 7,
     "additional_financial_calls_for_guard": 0,

@@ -1,5 +1,12 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**Owned native spot package outcomes /50, 28 November 2026 UTC.**
+[Report](OWNED_SPOT_PACKAGE_ACTION_REPORT.md), [result](owned_spot_package_action_result.json) and [admission](OWNED_SPOT_PACKAGE_ACTION_ADMISSION.md).
+Original package orders, spot cash and received reports prove action
+completion while other packages remain active on the same account. Source,
+wheel and sdist-wheel agree on the +18 and −22 outcomes and exact restore
+frontiers. General outcomes, imported state and execution remain OPEN.
+
 **Committed FX for native financial stream risk /49, 28 November 2026 UTC.**
 [Report](COMMITTED_STREAM_RISK_REPORT.md), [result](committed_stream_risk_result.json) and [admission](COMMITTED_STREAM_RISK_ADMISSION.md).
 The opt-in risk report uses the stream's committed native marks and FX.

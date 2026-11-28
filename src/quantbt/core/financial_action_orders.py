@@ -30,14 +30,14 @@ def _array_rows(orders, schema, name):
     return value.reshape(-1, width).tolist()
 
 
-def _reserve_obligations(orders, schema, count_rows, order_owners, selected):
+def _reserve_obligations(orders, schema, count_rows, order_owners):
     if any(schema.get(name) != expected for name, expected in _RESERVE_LAYOUT.items()):
         raise OutcomeInvalid('exact native order resource layout required')
     columns = {name: _array_rows(orders, schema, name) for name in _RESERVE_LAYOUT
                if name != 'reserve_counts'}
     if any(len(rows) != len(count_rows) for rows in columns.values()):
         raise OutcomeInvalid('complete native order resource rows required')
-    owned_reserve = False
+    reserved_orders = {}
     seen = set()
     for ids, valid, currency, count in zip(columns['reserve_ids'], columns['reserve_ids_valid'],
                                           columns['reserve_currencies'], count_rows, strict=True):
@@ -48,8 +48,8 @@ def _reserve_obligations(orders, schema, count_rows, order_owners, selected):
                 or currency[0] >= 1 << 16 or count[0] <= 0 or key in seen):
             raise OutcomeInvalid('native order resource owner, identity or count is invalid')
         seen.add(key)
-        owned_reserve |= order[0] in selected
-    return owned_reserve, columns
+        reserved_orders[key] = (reservation_id, count[0])
+    return reserved_orders, columns
 
 
 def order_obligations(result, account, *, all_accounts=None, package_plan=None, pages=None):
@@ -70,7 +70,7 @@ def order_obligations(result, account, *, all_accounts=None, package_plan=None, 
     enums = {name: dict(values) for name, values in orders.enum_schema}
     selected = (account,) if type(account) is int else account
     known = set(selected if all_accounts is None else all_accounts)
-    pending = []
+    working = []
     owners = {}
     for i in range(orders.order_count):
         rows = {name: dict(zip(schema[name][2], facts[name][i], strict=True)) for name in _ORDER_FACTS}
@@ -90,20 +90,30 @@ def order_obligations(result, account, *, all_accounts=None, package_plan=None, 
         if lifecycle is None or action is None:
             raise OutcomeInvalid('unknown native lifecycle enum')
         owners[order_id] = (physical, ids.get('reservation_id') if valid_ids.get('reservation_id') else None)
-        if physical in selected and (q['working'] or q['pending_submission']
-                                     or lifecycle != 'Terminal' or action != 'None'):
-            pending.append('order:' + str(order_id))
-    owned_reserve, reserve_facts = _reserve_obligations(orders, schema, facts['reserve_counts'], owners, selected)
-    if owned_reserve:
+        if q['working'] or q['pending_submission'] or lifecycle != 'Terminal' or action != 'None':
+            working.append(order_id)
+    reserves, reserve_facts = _reserve_obligations(orders, schema, facts['reserve_counts'], owners)
+    pending = ['order:' + str(order) for order in working if owners[order][0] in selected]
+    if any(owners[order][0] in selected for order, _ in reserves):
         pending.append('orders:reserved-resources')
     if orders.callback_failed:
         raise OutcomeUnavailable('failed callback cannot certify complete action membership')
     identity = [schema, enums, facts]
     if package_plan is not None:
+        from .financial_action_plan import FinancialActionPlanV4
         from .financial_package_actions import package_obligations
-        package_pending, package_identity = package_obligations(result, package_plan, pages, facts, schema)
-        pending.extend(p for a in selected for p in package_pending[a])
+        package_pending, package_identity, members, received = package_obligations(
+            result, package_plan, pages, facts, schema)
         identity.append(package_identity)
+        if type(package_plan) is FinancialActionPlanV4:
+            for order in working:
+                package_pending[members[order][0]].append('order:' + str(order))
+            for order in {order for order, _ in reserves}:
+                package_pending[members[order][0]].append('order-reservation:' + str(order))
+            identity.append(('order_reserve_owner_v1', reserve_facts))
+            return package_pending, hashlib.sha256(_encode(identity)).hexdigest(), members, received, reserves
+        pending.extend(p for scope in package_plan.actions if scope.accounts[0] in selected
+                       for p in package_pending[scope.package_id])
     if facts['reserve_counts']:
         identity.append(('order_reserve_owner_v1', reserve_facts))
     return pending, hashlib.sha256(_encode(identity)).hexdigest()

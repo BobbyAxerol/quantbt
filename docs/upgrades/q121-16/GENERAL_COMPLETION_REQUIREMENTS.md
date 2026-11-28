@@ -12,7 +12,7 @@ No CI/release/push is authorized. Main arbitrage/orderbook/FFI phases remain hel
 |R1B OHLC/controller continuation|Extend owned bar/tape inputs with exact prefix/calendar/path/config identity; distinguish a stream boundary from a financial finalization; pending orders/liquidation continue without replay|OPEN;30/31native,32callback append and33durable callback cover bounded full-source start0 V4/V5 input/current reports, pending TP/partial/funding/liquidation and explicit input finalization without replay; nonzero windows, automatic stream outcomes and broader compositions remain|
 |R2 Durable owner/caller chains|Restore balances, units, basis, debt, claims, funding, orders, queue/report knowledge and explicit caller state across repeated processes/input generations; fresh authority and correct inherited/suffix debit|OPEN;29event and30/31native root restore,33fresh callback owner restore preserve typed command aliases/queued state/paths/reducers/owner names plus full1MiBcaller and work debit; boolean reducer and stale input-path views repaired. General imported/action/margin lifetimes, unsupported objects/large artifact-backed histories and nonzero stream windows remain|
 |R2B General outcome lineage|Full imported ownership/cost history, same-instrument correction/funding/product settlement, observed/revised vintage, scope and complete automatic outcome sources|OPEN beyond named15–23compositions;29adds common episode/funding/clock consumption of actual V2native admission/result chains|
-|R3 Strategy/package action authority|Before-execution ownership, shared-account allocations, explicit membership completion and async obligations, including future input generations|OPEN;27covers disjoint static package owners only|
+|R3 Strategy/package action authority|Before-execution ownership, shared-account allocations, explicit membership completion and async obligations, including future input generations|OPEN;27 covers disjoint static packages. /50 qualifies shared or disjoint direct spot packages, original receipts and durable receipt-only continuation. General action economics and authority remain|
 |R4 Native margin|Actual isolated and cross accounts, causal marks/FX/collateral, debt/interest, admission and liquidation under partial fills and async actions; independent literal money controls|OPEN; native gross shared collateral and isolated comparisons pass for the /37 controls. General liquidation and native settlement combinations remain|
 |R5 General partial/async execution|Declared liquidity, IOC/FOK/GTX/expiry, partial amend/cancel/fill races, report/revision knowledge and resources; retained raw matcher boundary and completed accounting books|OPEN beyond named native profiles|
 |R6 Native multi-currency economics|Actual conversion, capital, fees, funding/product costs and causal FX basis under correction and settlement; missing FX cannot become synthetic net0|OPEN beyond observed-action reporting lenses|
@@ -194,3 +194,12 @@ the actual committed native prices after append and fresh restore. Paired
 isolated and cross owners maintain independent inventory and use the same
 market and causal liquidity. General margin, venue execution, async
 settlement and imported attribution remain OPEN.
+
+## Owned direct spot package outcomes /50
+
+[Report](OWNED_SPOT_PACKAGE_ACTION_REPORT.md), [result](owned_spot_package_action_result.json) and [admission](OWNED_SPOT_PACKAGE_ACTION_ADMISSION.md).
+The profile reconciles each original package's spot fills, reporting
+cash, fees and independent receipt frontier in a shared native account.
+The six exact restores book no new fill during the receipt-only suffix.
+R1/R2/R3/R5/R8/R10 advance. General imported/corrected and multi-currency
+outcome, settlement, risk and hedge remain OPEN.

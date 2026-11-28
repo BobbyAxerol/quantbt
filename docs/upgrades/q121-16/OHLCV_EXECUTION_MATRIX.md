@@ -1,5 +1,15 @@
 # Current OHLCV execution and reporting matrix
 
+**Owned native spot package outcomes /50, 28 November 2026 UTC.**
+[Report](OWNED_SPOT_PACKAGE_ACTION_REPORT.md), [result](owned_spot_package_action_result.json) and [admission](OWNED_SPOT_PACKAGE_ACTION_ADMISSION.md).
+| Endpoint/profile | Backend and authority | Retention and outcome | Availability |
+|---|---|---|---|
+| Native event-driven orders and financial stream | Rust spot matcher and one before-bound client sequential package per action with shared or disjoint native owners. | Audit retains order membership, cash postings, fees and receipts. Whole-action PnL closes after the package's own obligations discharge. | Explicit `FinancialActionPlanV4` on audited orders or a finalized stream with its original root plan. |
+
+Native shared spot cash and package action reporting use this scope.
+General native liquidity, corrections, imported inventory, FX and hedge
+remain OPEN.
+
 **Committed FX for native financial stream risk /49, 28 November 2026 UTC.**
 [Report](COMMITTED_STREAM_RISK_REPORT.md), [result](committed_stream_risk_result.json) and [admission](COMMITTED_STREAM_RISK_ADMISSION.md).
 | Endpoint/profile | Backend and authority | Retention and outcome | Availability |

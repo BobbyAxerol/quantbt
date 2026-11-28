@@ -7,6 +7,7 @@ from .financial_outcome_source import validate_financial_units
 from .outcome_source import OutcomeUnavailable
 
 PACKAGE_NET_PNL_RULE_V1 = 'CLOSED_NATIVE_PACKAGE_CASH_ONLY_V1'
+OWNED_SPOT_CASH_RULE_V1 = 'OWNED_NATIVE_SPOT_CASH_AND_TERMINAL_RECEIPT_V1'
 
 
 def partition_pending(pages, scope, all_accounts, terminal, currency):
@@ -54,14 +55,22 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
     from ..metrics.reporting.ledger_inputs import LedgerObservations, RecordedOutcome
 
     plan, executed = binding.plan, binding.executed
-    from .financial_action_plan import FinancialActionPlanV3
-    package_owned = type(plan) is FinancialActionPlanV3
+    from .financial_action_plan import FinancialActionPlanV3, FinancialActionPlanV4
+    package_owned = type(plan) in (FinancialActionPlanV3, FinancialActionPlanV4)
+    package_cash = None
     validate_financial_units(result.metadata, pages, plan.reporting_currency)
     from .financial_action_fx import selected_action_fx_sources
-    fx_sources=selected_action_fx_sources(result,history)
+    fx_sources = selected_action_fx_sources(result, history)
     opening_ns = executed.request.opening_ns
     history_metadata = None
-    if history is None:
+    if type(plan) is FinancialActionPlanV4:
+        if history is not None or fx_sources is not None:
+            raise OutcomeUnavailable('owned spot package needs its original journal without imported cash or FX')
+        from .financial_shared_package_cash import owned_spot_package_cash
+        package_cash = owned_spot_package_cash(result, plan, pages)
+        opening, quantums = package_cash.opening, package_cash.quantums
+        funding_pages = (pages,)
+    elif history is None:
         opening, terminal, changes, capital, fees, quantums = reconcile_action_cash(pages, plan,
             _allow_foreign_opening=fx_sources is not None)
         funding_pages=(pages,)
@@ -91,12 +100,15 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
         fx_metadata=fx.to_metadata()
     horizon = executed.request.closing_ns
     order_pending, order_ids = {}, {}
-    for scope in plan.actions:
-        extra, identity = order_obligations(result, scope.accounts, all_accounts=plan.accounts,
-            **(dict(package_plan=plan,pages=pages) if package_owned else {}))
-        order_pending[scope.action_id], order_ids[scope.action_id] = extra, identity
+    if package_cash is None:
+        for scope in plan.actions:
+            extra, identity = order_obligations(result, scope.accounts, all_accounts=plan.accounts,
+                **(dict(package_plan=plan,pages=pages) if package_owned else {}))
+            order_pending[scope.action_id], order_ids[scope.action_id] = extra, identity
     identity_parts = [plan.identity, executed.result_identity, pages.identity, order_ids]
-    if package_owned:
+    if package_cash is not None:
+        identity_parts.extend((OWNED_SPOT_CASH_RULE_V1, package_cash.order_identity))
+    elif package_owned:
         identity_parts.append(PACKAGE_NET_PNL_RULE_V1)
     if history_metadata is not None:
         identity_parts.append(history_metadata['identity'])
@@ -104,36 +116,52 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
     source_identity = hashlib.sha256(_encode(identity_parts)).hexdigest()
     rows, rosters, detail = [], [], []
     for ordinal, scope in enumerate(plan.actions):
-        net = {c: sum(changes[a, c] - capital[a, c] for a in scope.accounts) for c in quantums}
-        costs = {c: sum(fees[a, c] for a in scope.accounts) for c in quantums}
-        flows = {c: sum(capital[a, c] for a in scope.accounts) for c in quantums}
-        paid_funding=funding.for_accounts(scope.accounts)
-        funding_cost=funding.reporting_cost_count(scope.accounts,currency)
-        fee_cost=costs[currency] if not foreign.requires_fee_basis(scope.accounts,currency) else None
-        reporting_net=net[currency]
-        fx_scope=None
-        if fx is not None:
-            fx_scope=fx.for_scope(scope.accounts)
-            reporting_net-=fx_scope['foreign_capital_count']+fx_scope['opening_foreign_count']
-            fee_cost=fx_scope['fee_count'];funding_cost=-fx_scope['funding_count']
-        pending = partition_pending(pages, scope, set(plan.accounts), terminal, currency)
-        if fx is None and foreign.requires_capital_basis(scope.accounts,currency):
-            pending.append('capital:foreign-flow-conversion-basis-unavailable')
-        pending = tuple(sorted(set(pending + order_pending[scope.action_id])))
+        terminal_at, terminal_sequence = horizon, ordinal
+        fx_scope = None
+        paid_funding = funding.for_accounts(scope.accounts)
+        if package_cash is not None:
+            package = scope.package_id
+            net = package_cash.net[package]
+            fee_cost = package_cash.fees[package]
+            costs = dict.fromkeys(quantums, 0)
+            costs[currency] = fee_cost
+            flows = dict.fromkeys(quantums, 0)
+            funding_cost = 0
+            reporting_net = net[currency]
+            pending = package_cash.pending[package]
+            if not pending:
+                terminal_at, terminal_sequence = package_cash.receipts[package]
+        else:
+            net = {c: sum(changes[a, c] - capital[a, c] for a in scope.accounts) for c in quantums}
+            costs = {c: sum(fees[a, c] for a in scope.accounts) for c in quantums}
+            flows = {c: sum(capital[a, c] for a in scope.accounts) for c in quantums}
+            funding_cost=funding.reporting_cost_count(scope.accounts,currency)
+            fee_cost=costs[currency] if not foreign.requires_fee_basis(scope.accounts,currency) else None
+            reporting_net=net[currency]
+            fx_scope=None
+            if fx is not None:
+                fx_scope=fx.for_scope(scope.accounts)
+                reporting_net-=fx_scope['foreign_capital_count']+fx_scope['opening_foreign_count']
+                fee_cost=fx_scope['fee_count'];funding_cost=-fx_scope['funding_count']
+            pending = partition_pending(pages, scope, set(plan.accounts), terminal, currency)
+            if fx is None and foreign.requires_capital_basis(scope.accounts,currency):
+                pending.append('capital:foreign-flow-conversion-basis-unavailable')
+            pending += order_pending[scope.action_id]
+        pending = tuple(sorted(set(pending)))
         completed = not pending
         completion = ActionCompletionV1(
             action_id=scope.action_id, source_identity=source_identity,
             request_identity=executed.request.identity, result_identity=source_identity,
             observed_at_ns=horizon, available_at_ns=horizon, membership_complete=True,
             status='closed' if completed else 'open', pending_obligation_ids=pending,
-            terminal_at_ns=horizon if completed else None,
-            terminal_sequence=ordinal if completed else None,
+            terminal_at_ns=terminal_at if completed else None,
+            terminal_sequence=terminal_sequence if completed else None,
             completion_witness=source_identity if completed else None)
         row_id = source_identity + ':' + str(ordinal)
         rows.append(RecordedOutcome(
             trade_id=row_id, symbol='physical-accounts:' + ','.join(map(str, scope.accounts)),
             side='mixed', currency=f'currency:{currency}', opened_at_ns=opening_ns,
-            closed_at_ns=horizon if completed else None, close_sequence=ordinal,
+            closed_at_ns=terminal_at if completed else None, close_sequence=terminal_sequence,
             # An open spot package can hold acquired foreign inventory: its
             # quote cash spend is not a realized loss. V3 certifies whole-action
             # net only after native obligations and actor knowledge are complete.
@@ -143,19 +171,26 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
             # already affects report-currency cash; a guessed FX fee is forbidden.
             allocated_fee=_amount(fee_cost,quantum) if fee_cost is not None else None,
             allocated_funding_cost=_amount(funding_cost,quantum) if funding_cost is not None else None,
-            close_reason=('NATIVE_OBLIGATIONS_AND_HISTORICAL_FX_BASIS_COMPLETE' if fx is not None else
+            close_reason=('NATIVE_PACKAGE_SPOT_CASH_AND_TERMINAL_RECEIPT_COMPLETE' if package_cash is not None else
+                'NATIVE_OBLIGATIONS_AND_HISTORICAL_FX_BASIS_COMPLETE' if fx is not None else
                 'NATIVE_OBLIGATIONS_AND_ACTUAL_CONVERSION_COMPLETE') if completed else None))
         rosters.append(ActionRosterV2(
             action_id=scope.action_id, outcome_ids=(row_id,), shared_net_adjustment=0.,
-            allocation_witness=source_identity + ':physical-cash-partition', completion=completion))
+            allocation_witness=source_identity + (
+                ':original-spot-package-ownership' if package_cash is not None else ':physical-cash-partition'),
+            completion=completion))
         detail.append(dict(action_id=scope.action_id, accounts=list(scope.accounts),
                            strategy_id=scope.strategy_id, package_id=scope.package_id,
                            completion=completion.to_metadata(), native_net_counts=net,
                            native_fee_counts=costs, native_capital_counts=flows,native_funding_counts=paid_funding,
                            **(dict(reporting_net_count=reporting_net if completed else None,fx_basis_counts=fx_scope)
-                              if fx is not None else {})))
+                              if fx is not None else {}),
+                           **(dict(reporting_net_count=reporting_net if completed else None,
+                                   terminal_fill_receipt=package_cash.receipts[scope.package_id] if completed else None)
+                              if package_cash is not None else {})))
     coverage = ReportingCoverageV1(result_identity=source_identity,
-        producer='native_package_partitioned_actions_v2' if package_owned else
+        producer='native_owned_spot_package_actions_v1' if package_cash is not None else
+            'native_package_partitioned_actions_v2' if package_owned else
             'native_partitioned_actions_with_fx_basis_v1' if fx is not None else 'native_partitioned_actions_v2',
         profile='all_native_obligations_and_observed_fx_basis_v1' if fx is not None else plan.completion,
         ledger='complete', retained_rows=len(rows), dropped_rows=0)
@@ -170,19 +205,24 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
         scope_end_ns=horizon, sampling='explicit_period_returns', annual_periods=365.,
         equity_clock='recorded_event', matching='recorded_lot', grouping='authoritative_action_id',
         ledger_scope='closed_in_scope_lifetime', cost_basis='authoritative_net', slippage_basis='included_in_fill_price')
-    return dict(status='available', reason=None, population='predeclared_physical_account_actions',
+    return dict(status='available', reason=None, population=(
+        'predeclared_owned_native_spot_packages' if package_cash is not None else 'predeclared_physical_account_actions'),
         source_identity=source_identity, result_identity=source_identity,
-        source=dict(schema='quantbt.financial-action-source.v5' if package_owned else
+        source=dict(schema='quantbt.financial-action-source.v6' if package_cash is not None else
+            'quantbt.financial-action-source.v5' if package_owned else
             'quantbt.financial-action-source.v3' if fx is not None else 'quantbt.financial-action-source.v2', plan_identity=plan.identity,
             request_identity=executed.request.identity, audit_identity=pages.identity,
             currency_quantums={c: str(q) for c, q in quantums.items()}, actions=detail,
-            **(dict(net_pnl_authority=PACKAGE_NET_PNL_RULE_V1) if package_owned else {}),
-            conversion='NATIVE_FOREIGN_CASH_ZERO_WITH_QUALIFIED_HISTORICAL_FX_BASIS' if fx is not None else
+            **(dict(net_pnl_authority=OWNED_SPOT_CASH_RULE_V1 if package_cash is not None
+                    else PACKAGE_NET_PNL_RULE_V1) if package_owned else {}),
+            conversion='ORIGINAL_REPORTING_CURRENCY_SPOT_CASH_AND_OWNED_INVENTORY_SWEEP' if package_cash is not None else
+                'NATIVE_FOREIGN_CASH_ZERO_WITH_QUALIFIED_HISTORICAL_FX_BASIS' if fx is not None else
                 'ACTUAL_NATIVE_CONVERSION_FOREIGN_CASH_REMAINS_PENDING',
             costs='SIGNED_NATIVE_CASH_BUCKETS_ONCE_CAPITAL_EXCLUDED',
             funding_attribution=funding.to_metadata(),foreign_activity=foreign.to_metadata(),
             **(dict(fx_basis=fx_metadata,fx_execution_sources=[s.to_metadata() for s in fx_sources]) if fx is not None else {}),
             **({'history': history_metadata} if history_metadata is not None else {}),
-            membership='BEFORE_BOUND_NATIVE_PACKAGE_DISJOINT_PHYSICAL_ACCOUNTS_AND_RECEIVED_KNOWLEDGE'
+            membership='BEFORE_BOUND_PACKAGE_ORDER_AND_ACTUAL_RECEIPT' if package_cash is not None else
+                'BEFORE_BOUND_NATIVE_PACKAGE_DISJOINT_PHYSICAL_ACCOUNTS_AND_RECEIVED_KNOWLEDGE'
                 if package_owned else 'DISJOINT_PHYSICAL_ACCOUNTS_LABELS_DO_NOT_PROVE_PACKAGE_LIFECYCLE'),
         contract=contract.to_metadata(), **reduce_ledger(ledger, contract).to_metadata())

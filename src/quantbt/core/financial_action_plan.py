@@ -130,3 +130,88 @@ class FinancialActionPlanV3:
                      and all(type(n) is PackageTrade and not n.recovery for n in package.nodes),
                      'V3 requires client sequential trade packages with reporting-currency sweep; '
                      'financial nodes, hedge and recovery need separate authority')
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class FinancialActionPlanV4:
+    """Direct spot cash and received-report authority by native package.
+
+    Actions may share physical cash and liquidity. Each action needs its own
+    uniquely identified package and must discharge the inventory it acquired.
+    """
+
+    actions: tuple[FinancialActionScopeV1, ...]
+    reporting_currency: int
+    completion: str = 'owned_spot_package_and_terminal_receipt_v1'
+    schema: str = field(default='quantbt.financial-action-plan.v4', init=False)
+
+    def __post_init__(self):
+        _require(type(self) is FinancialActionPlanV4, 'exact financial action plan V4 required')
+        _require(type(self.actions) is tuple and 1 <= len(self.actions) <= 64
+                 and all(type(a) is FinancialActionScopeV1 for a in self.actions),
+                 'one to64 immutable action scopes required')
+        for action in self.actions:
+            action.__post_init__()
+            _require(len(action.accounts) == 1 and action.package_id is not None,
+                     'V4 requires one physical account and explicit package ID per action')
+        _require(len({a.action_id for a in self.actions}) == len(self.actions), 'distinct action IDs required')
+        _require(len({a.package_id for a in self.actions}) == len(self.actions),
+                 'distinct native package IDs required')
+        _require(type(self.reporting_currency) is int and 0 <= self.reporting_currency < 1 << 16,
+                 'exact reporting currency ID required')
+        _require(self.completion == 'owned_spot_package_and_terminal_receipt_v1',
+                 'unsupported owned spot package completion contract')
+
+    @property
+    def identity(self):
+        self.__post_init__()
+        return hashlib.sha256(_encode(asdict(self))).hexdigest()
+
+    @property
+    def accounts(self):
+        return tuple(dict.fromkeys(scope.accounts[0] for scope in self.actions))
+
+    def validate_request(self, request):
+        from .financial_execution_binding import _component
+        from .order_execution import OrderExecutionBundle
+        from .package_execution import PackageExecutionBundle, PackageTrade
+
+        self.__post_init__()
+        component, _ = _component(request)
+        _require(component is not None and set(component.accounts) == set(self.accounts)
+                 and component.reporting_currency == self.reporting_currency,
+                 'V4 requires an explicit audited request with the declared owners and currency')
+        _require(not (component.operations or component.instruments or component.opening_positions
+                      or component.opening_reservations or component.opening_transfer_claims
+                      or component.product_bundle or component.risk_request
+                      or component.carry_bundle is not None and component.carry_bundle.events),
+                 'V4 requires original spot package orders with no external financial ingress or liabilities')
+        _require(all(currency == self.reporting_currency and counts[0] >= 0 and not any(counts[1:])
+                     for _, currency, counts in component.opening_balances)
+                 and all(currency.principal_limit == 0 for currency in component.currencies),
+                 'V4 requires opening cash in the reporting currency')
+        bundle = component.order_bundle
+        _require(type(bundle) is OrderExecutionBundle and type(bundle.package_bundle) is PackageExecutionBundle,
+                 'V4 requires an explicit native package bundle V1')
+        packages = bundle.package_bundle
+        _require(not (bundle.algorithm_bundle or bundle.liquidity_bundle or bundle.initial_risk
+                      or bundle.risk_observation_plan or bundle.business_response_plan
+                      or bundle.scheduled_commands or bundle.decision_times or bundle.recorded_reports
+                      or bundle.fee_profiles or bundle.definition_events or packages.quotes
+                      or packages.risk_updates or packages.hedge_updates),
+                 'V4 requires fixed spot definitions and package-owned order and feedback ingress')
+        expected = {(a.package_id, a.accounts[0]) for a in self.actions}
+        _require({(p.package_id, p.account) for p in packages.plans} == expected,
+                 'V4 actions must match every actual requested package and physical owner')
+        for asset in bundle.instruments:
+            _require(asset.kind == 'spot' and asset.quote == self.reporting_currency
+                     and all(fee.currency == self.reporting_currency for fee in (*asset.maker_fees, *asset.taker_fees)),
+                     'V4 requires direct reporting-currency spot trades and fees')
+        for package in packages.plans:
+            _require(package.policy == 'sequential' and package.locus == 'client'
+                     and package.sweep_currency == self.reporting_currency
+                     and package.hedge is None and not package.risk_recovery
+                     and package.recovery_policy == 'abandon'
+                     and all(type(n) is PackageTrade and not n.recovery and n.resource is None
+                             and n.command.demand_unit == 'lots' for n in package.nodes),
+                     'V4 requires sequential client spot packages with fixed lots and direct cash sweep')
