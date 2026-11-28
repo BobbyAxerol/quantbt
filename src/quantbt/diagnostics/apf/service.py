@@ -173,6 +173,13 @@ class QuantBTDiagnostics:
         return plan_regime_allocation(self, comparison=comparison, training_plan=training_plan,
                                       request=request, baseline=baseline, access=access)
 
+    def regime_dossier(self, *, comparison, allocation):
+        """Render two already qualified, linked APF records."""
+        from .regime_dossier import APFRegimeDossier
+
+        return APFRegimeDossier.assemble(comparison, allocation,
+                                        tuple(getattr(self.source, "protected_roots", ())))
+
     def apf(self, *, runs, plan, **options):
         """APF alias into the same service, not a second numerical implementation."""
         recipe = options.pop("analysis_recipe",None)

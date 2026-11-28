@@ -60539,7 +60539,7 @@ gate. Review requests for outside-scope work separately.
 <a id="ri-apf-five-work-items"></a>
 ### Proposed Five-Phase RI-P Implementation Package
 
-**Status** `OWNER_APPROVED / STEPS_1–3_COMPLETE / STEP_4_NEXT`. These are five sequential
+**Status** `OWNER_APPROVED / STEPS_1–4_COMPLETE / STEP_5_NEXT`. These are five sequential
 work items within the existing RI tracks. The proposed goal is a local,
 bounded APF delivery from qualified inputs through a causal allocation plan,
 an evidence-linked dossier and installed verification.
@@ -60687,6 +60687,22 @@ INT-10/ACC-04 dispositions. Optional plots and other dossier presets stay
 open.
 [RI-11 plan](#ri-11) ·
 [Dossier and public workflow guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s09)
+
+**Admission.** Attempt `001` starts at allocation commit `0f51afc`.
+Use the service's immutable comparison and plan with one read-only CLI
+option, bounded strict JSON/Markdown export and a runnable synthetic
+example. Verify source parity, malformed evidence, re-rendering and
+interrupted export. The only scratch candidate is
+`upgrade/private/ri/RI-11/apf-package-04/attempt-001/scratch`.
+
+**Exit.** The existing diagnostics and CLI expose a bounded APF dossier
+with numeric JSON, Markdown, an atomic export and the synthetic example.
+**56 source cases passed.** Identical public exports across source
+adapters, retained numbers, missing statuses and failed-write markers
+were verified. Step 5 proceeds under the recorded approval.
+[Public workflow](../docs/diagnostics/RI_APF_DOSSIER.md) ·
+[Phase report](../docs/upgrades/ri/ri-p-04-apf-dossier.md) ·
+[Machine evidence and cleanup](../docs/upgrades/ri/ri-p-04-apf-dossier.json)
 
 <a id="ri-apf-package-5"></a>
 #### 5. RI-12 — Qualify and hand off the exact local candidate

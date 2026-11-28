@@ -31,6 +31,7 @@ def main(argv=None):
     parser.add_argument("--run", action="append", required=True, help="RunKey JSON, repeat per run")
     parser.add_argument("--output", help="new report directory outside source roots")
     parser.add_argument("--quick-request", help="explicit RI Quick context and access JSON for one run")
+    parser.add_argument("--regime-request", help="explicit APF regime comparison and allocation JSON")
     parser.add_argument("--analysis-recipe",help="explicit APFRecipe JSON; no implicit research activation")
     parser.add_argument("--candidate",help="exact candidate RunKey JSON")
     parser.add_argument("--baseline",help="PortfolioBaseline JSON")
@@ -42,6 +43,19 @@ def main(argv=None):
     args = parser.parse_args(argv)
     research_options = (args.analysis_recipe, args.candidate, args.baseline, args.mandate, args.training,
                         args.constituent_action, args.research_registration, args.endpoint_weights)
+    if args.regime_request is not None:
+        if args.quick_request is not None or any(research_options):
+            parser.error("regime dossier requires its own request and no Quick or APF research options")
+        from .regime_cli import dossier_from_config
+        from .safe_io import strict_json
+
+        service = QuantBTDiagnostics(DirectoryEvidenceSource(args.root))
+        dossier = dossier_from_config(service, config=_config(args.regime_request), plan=_plan(_config(args.plan)),
+            runs=tuple(RunKey(**strict_json(raw.encode())) for raw in args.run))
+        if args.output:
+            dossier.export(args.output)
+        print(dossier.to_json())
+        return 0
     if args.quick_request is not None:
         if len(args.run) != 1 or any(research_options):
             parser.error("Quick requires exactly one --run and no APF research options")

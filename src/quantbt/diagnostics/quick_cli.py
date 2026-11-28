@@ -16,21 +16,31 @@ def _observation(value):
     }))
 
 
+def decode_access(value):
+    return AccessPolicy(**(value | {name: _array(value[name]) for name in ("roles", "manifests")}))
+
+
+def decode_context(value):
+    return QuickContextV1(**(value | {
+        "observations": tuple(_observation(row) for row in _array(value["observations"])),
+    }))
+
+
+def decode_source_grants(values):
+    return tuple(QuickSourceAccessV1(**(row | {"witness": AccessWitness(**row["witness"])}))
+                 for row in _array(values))
+
+
 def quick_options(config):
     required = {"schema", "access", "context", "path_kind", "source_dependencies"}
     if (type(config) is not dict or not required <= config.keys() <= required | {"outputs"}
             or config["schema"] != "quantbt.ri.quick_request.v1"):
         raise ValueError("versioned RI Quick request with explicit context and access required")
-    access = config["access"]
-    context = config["context"]
     options = dict(
         path_kind=config["path_kind"],
-        access=AccessPolicy(**(access | {name: _array(access[name]) for name in ("roles", "manifests")})),
-        context=QuickContextV1(**(context | {
-            "observations": tuple(_observation(row) for row in _array(context["observations"])),
-        })),
-        source_dependencies=tuple(QuickSourceAccessV1(**(row | {"witness": AccessWitness(**row["witness"])}))
-                                  for row in _array(config["source_dependencies"])),
+        access=decode_access(config["access"]),
+        context=decode_context(config["context"]),
+        source_dependencies=decode_source_grants(config["source_dependencies"]),
     )
     if "outputs" in config:
         options["outputs"] = _array(config["outputs"])
