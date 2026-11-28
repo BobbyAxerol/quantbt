@@ -61406,3 +61406,141 @@ logs and exact artifact and source pins.
 [RI-06 detailed guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s06) ·
 [Phase report](../docs/upgrades/ri/ri-native-capture-custody.md) ·
 [Machine evidence and cleanup](../docs/upgrades/ri/ri-native-capture-custody.json)
+
+<a id="ri-native-panel-transition-ten-steps"></a>
+### Proposed RI native panel and transition qualification — Two phases, ten steps
+
+**Status** `PROPOSED / OWNER_APPROVAL_PENDING`. Phase 1 covers steps 1–5
+and phase 2 covers steps 6–10. Both use public synthetic development inputs
+and exact original native outputs. The two phases close specific evidence
+gaps in RI-06 and RI-05 and stop at local qualification.
+
+**Parallel checkpoint.** RI starts from `15636ce` on
+`feat/regime-intelligence-v1.2`. At planning, committed Q121 /43
+`a9f55ed` has a terminal local receipt and pairs its core with the unchanged
+native23 artifact. Inherited custody is open. Pending Q121 /44 bar-controller
+restore and outcome reporting changes stay under their owner. The detached
+`f2636b3` checkout owns its work-capture evidence. The committed overlap
+is the unified plan, with independent hunks. Shared contracts include
+execution clocks and result identity, capture, and completed-account
+reporting. Before each admission, shared edit, synchronization and commit,
+record current Git and handoff, check overlapping files, symbols and
+contracts, agree on ownership and integration order where they intersect,
+and rerun affected gates. Apply the then-applicable committed and locally
+qualified Q121 candidate first and layer RI in isolation.
+[Prior native evidence](../docs/upgrades/ri/ri-native-capture-custody.md) ·
+[Q121 handoff](../docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md)
+
+<a id="ri-native-panel-phase-1"></a>
+#### Phase 1 — RI-06/12 native candidate paths and comparable regime cells
+
+1. **Freeze the native bank and cohort.** Register three canonical
+   effective candidates, two chronological reset folds, one causal regime
+   axis, common costs and opening capital, original account and clock
+   profiles, the existing mean net simple return channel, support rules,
+   and exact producer, artifact and grant identities. Bind the existing
+   RI-06 uint64 crosswalk to the new registered cohort.
+2. **Retain comparable candidate paths at the producer.** Inventory
+   existing score and audit outputs first. Use the existing target
+   account/materialization route for at most six valid candidate/fold
+   paths per target. Qualify any separately requested audit against the
+   score capture on exact clock, initial state, target intent, profile,
+   booked costs and terminal identity or the producer's existing parity
+   gate. Keep refusable, failed and missing attempts with their original
+   reasons, and seal complete available paths before reading the panel.
+3. **Join paths to the existing fixed-bank reader.** Extend
+   `AlphaDiagnostics.qualify_regime_panel` for the explicit native reset
+   profile. Bind each evaluation and effective candidate to its original
+   path and the shared point-in-time partition. Keep resetting folds as
+   separate windows, apply the existing return owner and retain
+   unsupported cells and ranks. A mismatched path or unqualified
+   accounting stays unavailable; the reader performs zero finance replay.
+4. **Verify path, support and ranks.** Use independent numerical
+   oracles and literal native traces to check original marks, returns
+   and costs, comparable ties and ranks on a common state mask, no-trade
+   zero, missing and failed attempts, and terminal or truncated paths.
+   Refuse future or revoked state grants and wrong candidate, fold,
+   clock or metric. Verify unchanged existing continuous-panel behavior,
+   then run the affected native and installed readbacks.
+5. **Publish and commit the local exit.** Report cell support, coverage,
+   source and installed verification, original path and crosswalk hashes,
+   cleanup and remaining gaps by owner. The qualified native witness
+   must traverse the existing panel reader on the synchronized candidate
+   and read back from both isolated core wheel targets.
+
+**Exit gate.** At least one bounded actual Rust fixed-bank cohort has
+source-linked native paths and independently verified regime cells on
+the correct reset folds. The reader preserves all declared dispositions
+and ranks only on comparable support. Full regime-driven selection,
+additional channels and broader profile qualification have their own
+gates. [RI-06](#ri-06) · [RI-12](#ri-12) ·
+[Panel, metric and support guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s06)
+
+<a id="ri-native-transition-phase-2"></a>
+#### Phase 2 — RI-05/12 native transition costs and observed recovery
+
+6. **Register transition and recovery windows in advance.** Freeze one
+   causal transition axis, event roster, overlap rule, common lookback
+   and follow-up horizon, a prior-high-water-mark recovery target and
+   evidence role. Use the qualified single-symbol Rust V5 close-ingress
+   account profile and its original opportunity and lifecycle contract.
+   Pin first-known, confirmation, decision, modeled fill and accounting
+   clocks. Plan at most two bounded public synthetic native accounts per
+   executing target and reuse suitable originals where their contract fits.
+7. **Bind native outcomes to the canonical account marks.** Join the
+   exact account and regime revision to owner-issued fills, position
+   intervals and fee/funding postings. Preserve flat versus carrying
+   exposure, actual booked costs, incomplete follow-up and original
+   terminal outcomes. The retained source or a new bounded owner run
+   must demonstrate actual transition costs and observed recovery.
+8. **Add the opt-in RI transition and recovery readback.** Use the
+   existing Quick/APF account clock and canonical account/drawdown
+   reduction. Report descriptive pre- and post-transition windows,
+   recognized costs with source IDs, and recovery, competing terminal
+   events, censoring and missingness under the frozen horizon. Provide
+   coverage and evidence-linked hypothesis or abstention. Any unsupported
+   counterfactual or separate settlement profile stays explicitly gated.
+9. **Qualify causality, coverage and installed behavior.** Check
+   same-boundary ordering and future or late state/fill facts, overlap
+   treatment, censoring versus a terminal loss, booked fee/funding
+   arithmetic and canonical net reconciliation. Use independent expected
+   values for the recovery and cost control, retain unsupported outcomes,
+   and verify memory/archive parity, installed results and the phase 1
+   panel's affected reader behavior.
+10. **Publish the local handoff and commit.** Record tests, source and
+    installed provenance, artifact and cleanup receipts, scope, debt
+    and gaps, impact and owners. Update the RI-05/06/12 handoff. Verify
+    the applicable Q121 custody receipt. Record the original guide V1
+    and host-side custody as open unless exact recovery evidence is
+    available. Keep real-data independent confirmation open until its
+    existing admission and review requirements are met.
+
+**Exit gate.** The current native V5 route and existing RI/APF reader
+produce at least one qualified transition/recovery witness with an
+independent expected result. The proof keeps loss, censored or missing
+outcomes in the roster and reconciles recognized costs at the account
+clock. Conclusions stay descriptive on the admitted fixture.
+[RI-05](#ri-05) · [RI-12](#ri-12) ·
+[Transitions and recovery guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05) ·
+[Qualification register](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12)
+
+**Proposed resources and cleanup.** One worker, 1 GiB RSS, up to 240
+seconds per command and at least 5 GiB free reserve. Admit at most
+448 MiB incremental disk including 64 MiB retained per phase. Review
+only the exact ignored
+`upgrade/private/ri/RI-06/native-panel-01/attempt-001/scratch` and
+`upgrade/private/ri/RI-05/native-transition-01/attempt-001/scratch` of the
+respective admitted lanes. Inventory the isolated source, test caches,
+fixture files and temporary installs before execution. Preserve sealed
+originals, logs, offline tooling and exact core/native artifacts.
+Verify host inactivity and protected hashes and report actual filesystem
+changes and zero scratch at each exit. [Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+**Owner decision.** Approve both phases and all ten steps together to
+run sequentially with one verified commit and progress report per phase.
+Each exit reports completed gates, debt, gaps, owner actions and any
+next approval. A mandatory witness lacking original account authority
+keeps that phase open. Externally blocked historical custody and
+scientific confirmation remain recorded as existing dependencies and
+are outside these two technical exit gates. Wider financial profiles,
+policy changes or release require separate approval.
