@@ -7,8 +7,8 @@ import os
 
 import pytest
 
-from quantbt.diagnostics import DirectoryEvidenceSource, InMemoryEvidenceSource, QuantBTDiagnostics
-from quantbt.diagnostics.apf import ArchiveSecurityError, ResourceLimit, export_evidence
+from quantbt.diagnostics import DirectoryEvidenceSource, InMemoryEvidenceSource, QuantBTDiagnostics, QuickDossier
+from quantbt.diagnostics.apf import ArchiveSecurityError, EvidenceError, ResourceLimit, export_evidence
 from quantbt.diagnostics.apf.__main__ import main
 from quantbt.mode5.dossier.records import Record, pointer
 from tests.diagnostics.test_quick_preflight import account, inputs, state
@@ -136,6 +136,90 @@ def test_export_interrupt_leaves_no_commit_and_a_fresh_destination_works(tmp_pat
     assert (scratch / "dossier.json").is_file()
     assert not (scratch / "COMMITTED").exists()
     assert (result.export(tmp_path / "successor") / "COMMITTED").is_file()
+
+
+def test_headless_chart_reopens_committed_quick_values_and_has_no_source_work(tmp_path, monkeypatch):
+    import matplotlib
+    import matplotlib.pyplot as plt
+    import numpy as np
+
+    evidence, request = dossier_request("STATE_NET_PNL", "STATE_PERIOD_RETURNS")
+    service = QuantBTDiagnostics(InMemoryEvidenceSource((evidence,)))
+    dossier = service.quick_dossier(**request)
+    before = dict(service.work)
+    root = dossier.export(tmp_path / "dossier")
+    reopened = QuickDossier.read_export(root)
+    assert reopened == dossier
+    with pytest.raises(ArchiveSecurityError, match="outside"):
+        reopened.plot(export=root / "chart.png")
+
+    original_figures = plt.get_fignums()
+    backend, theme = matplotlib.get_backend(), matplotlib.rcParams["axes.facecolor"]
+
+    def unexpected_work(*args, **kwargs):
+        pytest.fail("headless dossier rendering invoked interactive or financial work")
+
+    monkeypatch.setattr(plt, "show", unexpected_work)
+    monkeypatch.setattr(QuantBTDiagnostics, "analyze_quick", unexpected_work)
+    fresh = dossier.plot()
+    figure = reopened.plot(export=tmp_path / "chart.png")
+    assert figure.quantbt_export_paths
+    assert all(path.read_bytes().startswith(b"\x89PNG\r\n\x1a\n") for path in figure.quantbt_export_paths)
+    for expected, actual in zip(fresh.quantbt_view.panels, figure.quantbt_view.panels, strict=True):
+        np.testing.assert_array_equal(expected.series[0].y, actual.series[0].y)
+    states = figure.quantbt_view.panels
+    assert states[0].series[0].labels == ("A (2/2)", "UNKNOWN (1/1)")
+    np.testing.assert_allclose(states[0].series[0].y, (18.8, -22.))
+    np.testing.assert_allclose(states[1].series[0].y, (.1, -.2))
+    assert [panel.unit for panel in states] == ["USD", "fraction per period"]
+    assert service.work == before and service.work["financial_replays"] == 0
+    assert plt.get_fignums() == original_figures
+    assert (matplotlib.get_backend(), matplotlib.rcParams["axes.facecolor"]) == (backend, theme)
+    with pytest.raises(FileExistsError):
+        reopened.plot(export=tmp_path / "chart.png")
+
+
+def test_headless_chart_preserves_terminal_gap_and_unrequested_panel():
+    evidence, request = dossier_request("STATE_NET_PNL", labels=("A", "B"), values=(100., 0., 0.))
+    dossier = QuantBTDiagnostics(InMemoryEvidenceSource((evidence,))).quick_dossier(**request)
+    figure = dossier.plot()
+    pnl, returns = figure.quantbt_view.panels
+    assert pnl.status == "PARTIAL" and pnl.series[0].y[0] == -100.
+    assert pnl.series[0].valid.tolist() == [True, False]
+    assert ("B", "NO_OBSERVED_NET_PNL") in pnl.facts
+    assert returns.status == "UNAVAILABLE" and not returns.series
+    assert figure.axes[0].get_yscale() == "linear"
+
+
+def test_quick_categories_paginate_without_losing_values_or_support():
+    labels = tuple(f"State {index} with a long operator-defined regime label" for index in range(9))
+    values = (100., 110., 93., 96., 90., 121., 125., 123., 90., 120.)
+    evidence, request = dossier_request("STATE_NET_PNL", labels=labels, values=values)
+    dossier = QuantBTDiagnostics(InMemoryEvidenceSource((evidence,))).quick_dossier(**request)
+    figure = dossier.plot(figsize=(10, 7))
+    series = figure.quantbt_view.panels[0].series[0]
+    assert tuple(series.labels) == tuple(f"{label} (1/1)" for label in labels)
+    assert series.y.tolist() == [closing - opening for opening, closing in zip(values, values[1:])]
+    assert len(figure.quantbt_pages) > 1
+    detail = [row for page in figure.quantbt_pages for ax in page.axes
+              for row in getattr(ax, "quantbt_fact_rows", ()) if row.index >= 0]
+    assert set(series.labels) == {row.value_fragment for row in detail}
+
+
+def test_cold_dossier_rejects_budget_tampering_and_links(tmp_path):
+    evidence, request = dossier_request("STATE_NET_PNL")
+    dossier = QuantBTDiagnostics(InMemoryEvidenceSource((evidence,))).quick_dossier(**request)
+    root = dossier.export(tmp_path / "dossier")
+    with pytest.raises(ResourceLimit):
+        QuickDossier.read_export(root, max_bytes=63)
+    link = tmp_path / "linked"
+    link.symlink_to(root, target_is_directory=True)
+    with pytest.raises(ArchiveSecurityError, match="linked"):
+        QuickDossier.read_export(link)
+    report = root / "report.md"
+    report.write_bytes(b"!" + report.read_bytes()[1:])
+    with pytest.raises(EvidenceError, match="SHA256"):
+        QuickDossier.read_export(root)
 
 
 @pytest.mark.parametrize("extra", [("--run", "{}"), ("--analysis-recipe", "recipe.json")])

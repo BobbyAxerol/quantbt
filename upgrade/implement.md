@@ -61865,12 +61865,50 @@ timeline risk and actual slot lifecycle evidence stay open with Q121.
 [Report and owners](../docs/upgrades/ri/ri-apf-multi-size.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-apf-multi-size.json)
 
+<a id="ri-quick-headless-phase"></a>
+#### RI-11 headless Quick dossier charts
+
+**Admission.** Use the existing Quick dossier and domain chart renderer.
+Render observed state net PnL and conditional mean simple return on one
+completed-account axis, including coverage and unavailable states.
+Admit the current in-memory and committed Quick dossier representations.
+The cold reader accepts a caller-authorized dossier and verifies its
+bound members. Keep original dossier export, economics, clocks and
+renderer ownership intact. RI owns the new evidence projection. Q121
+owns the common renderer and native outputs. Shared renderer code
+stays at terminal Q121 /48 `170a598`, which landed before the
+admission. The unified plan uses disjoint hunks. The source-window
+producer change supplies original native clocks and liquidation
+evidence. This chart admission consumes the completed Quick dossier
+contract. The two are joined only through the read-side boundary.
+
+**Gate.** Verify exact source values, evidence pointers, terminal and
+missing observations, archive and CLI dossier parity, headless behavior,
+PNG publication, bounded display and legacy domain visualization.
+Rerun APF comparison controls because its prior exit was on /47.
+Use source and both installed core targets. One worker, 1 GiB RSS,
+240 seconds per command, 288 MiB incremental disk and a 5 GiB reserve.
+Review only upgrade/private/ri/RI-11/quick-headless-01/attempt-001/scratch.
+[RI-11](#ri-11) ·
+[Visualization guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#93-visualization-set--institutional-reproducible-and-legible)
+
+**Local exit complete.** Source, the direct wheel and sdist-rebuilt
+wheel each passed 87 cases, including APF comparison on /48.
+Both chart tables match the committed Quick and CLI dossiers. Original
+units, support, missingness, negative values and pagination are covered.
+The three targets retain their PNGs and zero financial replays,
+normalizations or optimizer calls. Cleanup verified 84 protected
+paths and removed only the admitted scratch. The wider chart
+catalogue and final acceptance gates remain open.
+[Report](../docs/upgrades/ri/ri-quick-headless.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-quick-headless.json)
+
 #### Remaining work after this exit
 
 | Gate | Work and acceptance | Owner or prerequisite |
 |---|---|---|
 | RI-02/03/04 | Extend clocks and evidence contracts, then qualify broader state providers, multiple axes, flow/FX and remaining metric outputs through canonical owners. | RI and APF/Q121. Require original clocks, flow boundaries and matching currency authority per profile. |
-| RI-05/11 | Extend mechanism and reporting populations, supported settlement and terminal cases, and headless dossier and plot parity. | RI with original execution owners. Unavailable populations keep explicit dispositions. |
+| RI-05/11 | Extend mechanism and reporting populations, supported settlement and terminal cases, and headless charts beyond the two qualified Quick panels. | RI with original execution owners. Unavailable populations keep explicit dispositions. |
 | RI-06/08 | Qualify remaining geometry, additional objective channels and opt-in selection against exact support and frozen controls. Freeze objective, reference, fallback, work budget and action scope at admission. | RI and Mode 5 methodology owner. |
 | RI-09/10 | Qualify original timeline risk across sizes and matched slot admission, reservation, fills/cancels, release and protection. | RI and Q121 resource and execution owners. |
 | RI-12 | Run remaining applicable controls and real-alpha usability pilots on the final integrated source and artifact tuple, and reconcile the acceptance register. | RI and Q121 qualification owners. Data and review owners supply eligible pilot evidence. |

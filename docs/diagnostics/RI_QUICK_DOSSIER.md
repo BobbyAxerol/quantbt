@@ -80,3 +80,27 @@ is absent.
 The initial installed proof covers JSON and Markdown, a synthetic completed
 account and the Python and CLI routes. See the [RI-11 Quick plan](../../upgrade/implement.md#ri-11)
 for the qualification evidence and scope of further formats and presets.
+
+## Headless charts
+
+Install the `viz` extra to plot a Quick dossier. Use the original
+`dossier` in memory, or reopen a caller-authorized sealed export from
+Python. The reader verifies the commit marker and both member hashes.
+
+```python
+from quantbt.diagnostics import QuickDossier
+
+dossier = QuickDossier.read_export("./ri-quick-demo/cli-dossier")
+figure = dossier.plot(theme="light", export="./ri-quick-states.png")
+```
+
+The two panels show observed state net PnL in its original currency
+and mean simple return per period as a fraction. Labels show eligible
+and total period counts. Missing values, unavailable outputs and
+opening availability are explicit. The renderer accepts up to
+32 states per panel and returns every page in `figure.quantbt_pages`.
+The caller owns the returned figures. Omit `export` for a figure only.
+PNG and SVG pages use numbered siblings when paginated. Use PDF for a
+single multipage file. Use a new destination outside the source archive
+and dossier directories. Reading or plotting an export invokes no
+simulation, normalization or optimizer and adds no files to the dossier.

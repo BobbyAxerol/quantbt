@@ -924,6 +924,31 @@
         "verification.targets.wheel.tests": 61
       },
       "level": "SCOPED"
+    },
+    "quick-headless": {
+      "receipt": "docs/upgrades/ri/ri-quick-headless.json",
+      "receipt_sha256": "0d9ab989475f0ce5a173aadc8c52f29a6c71c3f955d7d45618a70146c86de3b7",
+      "source_artifact_pins": {
+        "q121": "170a59831d996d248edbf7f4f7bc715a3c8c3cf9",
+        "ri": "9e8c67af6d18ac1b5697b5ced3c1b6b587a8d6ab",
+        "candidate_commit": "c1951d5dbd61f6e7d6779bf0a00e634848b87917",
+        "candidate_tree": "9cf1e627392aeecbbd0511907f136a7dd69a0feb",
+        "overlay_files": [
+          "src/quantbt/diagnostics/quick_dossier.py",
+          "src/quantbt/viz/domain_ri_quick.py",
+          "tests/diagnostics/test_quick_dossier.py"
+        ]
+      },
+      "path": "QuickDossier.read_export / QuickDossier.plot",
+      "contract_profile": "One Quick axis, two observed state panels in the shared headless domain renderer",
+      "data_role": "public synthetic development",
+      "oracle": "Exact sealed dossier and CLI inputs match the complete artist-facing values, support, null and pagination controls",
+      "observed": "Two original numeric tables; 87 tests per target; zero financial replay and optimizer work",
+      "exact_receipt_pointers": {
+        "verification.targets.wheel.tests": 87,
+        "verification.targets.wheel.chart_proof.financial_replays": 0
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -3177,10 +3202,12 @@
         "RI-11"
       ],
       "expected": "Headless save/return figure/show false and ownership close, no global backend/theme mutation",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "quick-headless"
+      ],
       "open_items": {
         "owners": [
           "RI-11"
@@ -3190,7 +3217,8 @@
         },
         "prior_open_receipts": [
           "ri-11-quick-report"
-        ]
+        ],
+        "quick_chart_scope": "Quick categorical charts qualify exact values, missingness, layout and opening availability. Broader dossier and diagnostic figures retain their gates."
       }
     },
     {
@@ -3225,10 +3253,12 @@
         "RI-11"
       ],
       "expected": "Nonpositive NAV/invalid metric visual shows warning; no epsilon or misleading log",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "quick-headless"
+      ],
       "open_items": {
         "owners": [
           "RI-11"
@@ -3238,7 +3268,8 @@
         },
         "prior_open_receipts": [
           "ri-11-quick-report"
-        ]
+        ],
+        "quick_chart_scope": "Quick categorical charts qualify exact values, missingness, layout and opening availability. Broader dossier and diagnostic figures retain their gates."
       }
     },
     {
@@ -3249,10 +3280,12 @@
         "RI-11"
       ],
       "expected": "Multiple axes/data roles/transition labels align availability, no future label presented causal",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "quick-headless"
+      ],
       "open_items": {
         "owners": [
           "RI-11"
@@ -3262,7 +3295,8 @@
         },
         "prior_open_receipts": [
           "ri-11-quick-report"
-        ]
+        ],
+        "quick_chart_scope": "Quick categorical charts qualify exact values, missingness, layout and opening availability. Broader dossier and diagnostic figures retain their gates."
       }
     },
     {
@@ -3273,10 +3307,12 @@
         "RI-11"
       ],
       "expected": "Auto layout long labels/large matrix pagination, figure budget and retained extrema",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "quick-headless"
+      ],
       "open_items": {
         "owners": [
           "RI-11"
@@ -3286,7 +3322,8 @@
         },
         "prior_open_receipts": [
           "ri-11-quick-report"
-        ]
+        ],
+        "quick_chart_scope": "Quick categorical charts qualify exact values, missingness, layout and opening availability. Broader dossier and diagnostic figures retain their gates."
       }
     },
     {
@@ -3301,7 +3338,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "ri-11-quick-report:2"
+        "ri-11-quick-report:2",
+        "quick-headless"
       ],
       "open_items": {
         "owners": [
@@ -3310,7 +3348,8 @@
         "remaining": {
           "RI-11": "Broader report/render presets, plots and application coverage remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "quick_chart_scope": "Quick categorical charts qualify exact values, missingness, layout and opening availability. Broader dossier and diagnostic figures retain their gates."
       }
     },
     {
@@ -3584,7 +3623,8 @@
         "quick-package",
         "research-package",
         "apf-package",
-        "current-controls"
+        "current-controls",
+        "quick-headless"
       ],
       "open_items": {
         "owners": [
@@ -3595,7 +3635,8 @@
           "RI-11": "Broader report/render presets, plots and application coverage remain open.",
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "quick_chart_scope": "Quick categorical charts qualify exact values, missingness, layout and opening availability. Broader dossier and diagnostic figures retain their gates."
       }
     },
     {
@@ -4741,7 +4782,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "ri-11-quick-report:0",
-        "research-package"
+        "research-package",
+        "quick-headless"
       ],
       "open_items": {
         "owners": [
@@ -4752,7 +4794,8 @@
           "RI-11": "Broader report/render presets, plots and application coverage remain open.",
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "quick_chart_scope": "Quick categorical charts qualify exact values, missingness, layout and opening availability. Broader dossier and diagnostic figures retain their gates."
       }
     },
     {
@@ -6470,7 +6513,8 @@
         "current-controls",
         "public-mode5-reset",
         "public-mode5-continuous",
-        "apf-multi-size"
+        "apf-multi-size",
+        "quick-headless"
       ],
       "open_items": {
         "owners": [
@@ -6483,7 +6527,8 @@
         },
         "prior_open_receipts": [],
         "mode5_scope": "Public descriptive reset and continuous legacy pct-equity readbacks are qualified. Additional providers and regime-conditioned selection remain open.",
-        "apf_size_scope": "Same-capital modeled size grid qualified. Physical risk or actual slot evidence has separate gates."
+        "apf_size_scope": "Same-capital modeled size grid qualified. Physical risk or actual slot evidence has separate gates.",
+        "quick_chart_scope": "Quick categorical charts qualify exact values, missingness, layout and opening availability. Broader dossier and diagnostic figures retain their gates."
       },
       "guide_gate": "P1"
     },
