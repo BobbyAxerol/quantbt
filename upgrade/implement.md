@@ -62575,15 +62575,14 @@ requires no further decision. Release requires its own approval.
 <a id="ri-follow-on-ten-phases"></a>
 ### RI follow-on conformance — Ten proposed phases, fifty steps
 
-**Status** `PROPOSED / OWNER_APPROVAL_PENDING`. This package begins after
-the active local package records its exit and any external blockers.
-At proposal, RI `24be82c` has verified commits for active phases 1–3
-and phase 4 in progress. The register has 216 rows, with 125 carrying
-scoped evidence and 91 without established conformance evidence. Refresh
-the applicable rows at each admission. Reuse existing exact receipts
-where they satisfy the same contract, and record the remaining assertion
-before adding a check.
-[Active package](#ri-next-ten-phases) ·
+**Status** `APPROVED / IN_PROGRESS`. The owner renewed the local
+10-phase and 50-step goal and requested that the new package follow
+the work already underway. The previous package records its exit at
+RI `01e175f`. Start this approved scope at phase 1. At entry, 132
+of the 216 guide rows carry scoped evidence and 84 lack established
+conformance evidence. Refresh applicable rows at every admission
+and reuse exact equivalent receipts.
+[Previous package](#ri-next-ten-phases) ·
 [Requirement register](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide delivery levels](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#v12-delivery)
 
@@ -62611,7 +62610,7 @@ separately. Continue independent approved steps when an original or
 owner decision is pending. Affected claims stay open. A new methodology
 or default, changed acceptance threshold, production policy activation,
 holdout access, CI, merge and publication require separate approval.
-The active package owns the frozen C0/C1 holdout, original physical
+The previous package retains the frozen C0/C1 holdout, original physical
 replay, native size risk, pilot admission and inherited custody gates.
 
 **Proposed budgets.** Keep 5 GiB free above each measured forecast and
@@ -62633,6 +62632,27 @@ the final affected artifacts in phase 10.
 <a id="ri-follow-on-p01-populations"></a>
 #### Phase 1 — RI-02/04/05 cross-output population and evidence lineage
 
+**Entry.** RI `01e175f` starts from the recorded local handoff.
+Initial intake used Q121 /51 `7ff1fe9`. Terminal /53 `c1992be`
+landed before the first engineering check. Its source-window
+closeout shares outcome and availability semantics with this phase.
+Q121 owns that producer. Stage /53 first and rerun the earlier RI
+funding and closeout readback alongside the new population checks.
+Use the original Q121-16.7 `long-partial-stop` public native MTP
+archive. Its original account, native execution, position episode and
+authoritative campaign all share the registered economics. The three
+actual fills close one episode and one action on 1,000 USD opening
+capital, with fees 0.776 and net loss 60.776 USD. The /12 closeout
+and /08 funded owners are separate alternatives with narrower
+population coverage. Never promote a closed group from either into
+the admitted account. The intake uses a 16 MiB forecast and no
+scratch deletion, account or optimizer launch, or holdout access.
+The integrated checks reserve 160 MiB including 32 MiB retained,
+5 GiB free reserve, 1 GiB RSS and 240 seconds per command. The
+cleanup inventory covers only the isolated Git, source, build,
+installation and test scratch in the phase attempt.
+[Original owner report](../docs/upgrades/q121-16/INTRABAR_ACTION_PUBLIC_REPORT.md)
+
 1. Freeze one completed account and its existing execution, campaign
    and action exports, with denominator, currency, owner and cutoff.
 2. Trace each output to its own eligible population through existing
@@ -62651,6 +62671,28 @@ from the admitted source, and each unavailable view has its own reason.
 [Canonical evidence and roles](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
 [Outcome validity](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s04) ·
 V12-02/04/05/07.
+
+**Phase report.** `REVIEW_READY_LOCAL_SCOPE`. Steps 1–5 pass on RI
+and terminal Q121 /53 `c1992be`, exact combined source `47e8dbe`.
+Source, wheel and sdist-rebuilt wheel each pass 65 tests and reproduce
+the four original Reporting V1 populations and the earlier native
+funding/closeout negative and positive checks. Missing, aliased and
+contradictory groups abstain independently. Current authorization is
+rechecked. The first cold harness failed on partial mask length and
+was retained; the exact owner check passes with baseline and observed
+period masks bound separately. Cleanup verified 88 protected paths,
+left zero scratch and observed 102,653,952 free bytes gained.
+The register has 133 scoped and 83 unestablished guide rows.
+Q121 owns the in-flight working-linear correction producer. Its
+pending diff shares lifecycle/economic-clock semantics but changes
+no RI product file. This receipt pins terminal /53 and awaits a
+fresh affected check if the correction enters the supported tuple.
+**Debt** remains for broader population profiles, explicit flows/FX
+and report presets. **Gaps** remain for recovery and original
+evidence registered elsewhere. **Approval** requires no new decision
+for these local checks, and phase 2 is ready under the package.
+[Phase report](../docs/upgrades/ri/ri-follow-on-p01-populations.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-follow-on-p01-populations.json)
 
 <a id="ri-follow-on-p02-provider-vintages"></a>
 #### Phase 2 — RI-02/03 provider thresholds, namespaces and data vintages

@@ -83,6 +83,26 @@ is −100. The terminal log return and the following zero-denominator return
 are unavailable. Preflight leaves those distinctions to the canonical owner.
 It never creates interim valuations, runs a strategy or changes retention.
 
+## Original Reporting Populations
+
+For one eligible no-flow account, `freeze_quick_report_populations` binds a
+completed `BacktestResultV2` and its explicit `ReportingRequest` to the
+authorized APF bundle. The reporting request can carry original typed
+execution observations. The existing completed-outcome owner supplies the
+closed trade and closed action groups. Set `ready_ns` to the actual earliest
+publication of the derived inventory, including the readiness of its sources.
+
+Register the resulting record in an `EvidenceCatalog`, bind its exact digest
+to the account role and publication clock with `bind_regime_evidence_source`,
+then supply `population_catalog` and `population_ref` to `preflight_quick`.
+The opt-in outputs are `REPORT_ACCOUNT_PERIOD`, `REPORT_EXECUTION`,
+`REPORT_CLOSED_TRADE` and `REPORT_CLOSED_ACTION`. Their metrics carry
+separate reporting contracts, input identities and sample counts. Missing or
+invalid populations receive their own disposition. A closed action count
+certifies its reporting population. Recovery analysis still requires its own
+eligible action and valuation evidence. The inventory supports descriptive
+preflight at its registered cutoff. [Phase evidence](../../upgrade/implement.md#ri-follow-on-p01-populations)
+
 ## Mechanism evidence
 
 Request any of the following output IDs to inventory evidence on the same

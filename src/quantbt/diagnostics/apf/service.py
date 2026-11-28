@@ -115,12 +115,13 @@ class QuantBTDiagnostics:
         return self.prepare_returns(runs=runs, plan=plan, **options)
 
     def preflight_quick(self, *, run, plan, access, source_dependencies, context, path_kind, outputs,
-                        economics_profile=None):
+                        economics_profile=None, population_catalog=None, population_ref=None):
         """Qualify requested RI Quick outputs from one sealed completed account."""
         from ..quick_preflight import preflight_quick
         return preflight_quick(self, run=run, plan=plan, access=access,
                                source_dependencies=source_dependencies, context=context,
-                               path_kind=path_kind, outputs=outputs, economics_profile=economics_profile)
+                               path_kind=path_kind, outputs=outputs, economics_profile=economics_profile,
+                               population_catalog=population_catalog, population_ref=population_ref)
 
     def analyze_quick(self, *, run, plan, access, source_dependencies, context, path_kind,
                       outputs=("STATE_NET_PNL", "STATE_PERIOD_RETURNS", "EPISODES"), economics_profile=None):

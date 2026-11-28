@@ -136,9 +136,17 @@ def _output(output, account_status, points, economics_profile, occupancy_status)
     return dict(output=output, status=status, reason=reason, required_fields=required_fields)
 
 
-def preflight_quick(service, **request):
-    qualification, _ = qualify_quick_snapshot(service, **request)
-    return qualification
+def preflight_quick(service, *, population_catalog=None, population_ref=None, **request):
+    if (population_catalog is None) != (population_ref is None):
+        raise TypeError("population catalog and exact reference must be supplied together")
+    qualification, bundle = qualify_quick_snapshot(service, **request)
+    if population_ref is None:
+        return qualification
+    from .quick_populations import qualify_population_inventory
+
+    return qualify_population_inventory(service, qualification, bundle, catalog=population_catalog,
+                                         ref=population_ref, access=request["access"], plan=request["plan"],
+                                         role=_ACCOUNT_ACCESS_ROLES[qualification.data["account_role"]])
 
 
 def qualify_quick_snapshot(service, *, run, plan, access, source_dependencies, context, path_kind, outputs,
