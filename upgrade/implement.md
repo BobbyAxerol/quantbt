@@ -62896,3 +62896,171 @@ qualified scope and inputs.
 [Qualification and handoff](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) ·
 [Governance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
 INT-01/03, ACC-01/02/06, V12-64.
+
+<a id="ri-next-local-goal-10x5"></a>
+### RI additional local goal — Ten phases, fifty steps
+
+**Status** `PROPOSED / APPROVAL_PENDING`. Start after the [active
+conformance package](#ri-follow-on-ten-phases) reaches its handoff.
+Reuse a receipt only where source, artifact, profile, clock, cohort,
+role and claimed output still match. The planning checkpoint is RI
+`2385440` and terminal Q121 /53 `c1992be`. The in-flight Q121 working
+linear reduction correction may affect phases 2, 4 and 5 across source
+clocks, native allocation and accounting. Q121 owns the native
+producer and transport. The WFO owner owns scheduling, selection and
+checkpoint state for phases 5 and 9. RI owns downstream evidence and
+verdicts. Check Git, handoffs, files, symbols and shared contracts
+before affected edits, synchronization or commit. Record owner and
+integration order, then rerun affected checks on the admitted base.
+[Q121 handoff](../docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md) ·
+[Guide register](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#v12-acceptance)
+
+One approval covers all fifty steps of local engineering, existing
+authorized archives and admitted independent controls. New holdout
+access, private data grants, native replay, optimizer launches, default
+changes, CI and promotion have separate gates. Continue independent
+work when original evidence is missing. At each exit record exact
+inputs, expected and observed results, debt, gaps with owners, further
+approval, next-phase readiness and the cleanup receipt. Commit verified
+work separately by phase. Budget one worker and one build at a time,
+320 MiB incremental including 64 MiB retained, 1 GiB RSS and 240 s
+per process. Phase 10 allows 448 MiB including 96 MiB retained, 2 GiB
+RSS and 600 s. Retain a 5 GiB free reserve, check inodes and record
+the actual workload and exact cleanup inventory before running.
+[Rules](../AGENTS.md#parallel-upgrades-and-phase-review) ·
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+<a id="ri-next-local-p01-contract-mapping"></a>
+#### Phase 1 — RI-01/12 current interfaces and historical regressions
+
+1. Pin the prior exit and latest qualified Q121 source, core and native artifacts.
+2. Map A01–A16 to current symbols, public routes, reproducers and owners.
+3. Reuse only exact current regression evidence, preserving original fixtures.
+4. Verify an affected finding with an independent adverse output-to-verdict control.
+5. Publish the ledger with a verified or explicit open disposition per finding.
+
+**Exit.** Each finding has a current binding and an evidence disposition.
+[Guide §2.1](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
+[Guide §13.1](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+INT-01/02, V11-01.
+
+<a id="ri-next-local-p02-economics-controls"></a>
+#### Phase 2 — RI-02/04 fee, funding and sizing
+
+6. Freeze the original public round-trip cost and typed sizing requests and journals.
+7. Check the 2,000 notional × 4 bps one-way fee and legacy alias against the owner.
+8. Trace 500 versus 250 through distinct typed fraction bases to actual fills.
+9. Verify one native funding journal by posting and economic clock, including repeated reads.
+10. Compare contract-matched endpoint facts and record declared route differences.
+
+**Exit.** Fee, sizing and booking reconcile on the declared basis.
+[Guide §2.3](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
+INT-04/05/06, V12-39/41.
+
+<a id="ri-next-local-p03-opportunity-lineage"></a>
+#### Phase 3 — RI-05/10 opportunity funnel and all-origin economics
+
+11. Freeze genesis, refresh, reopen, expiry, quantity units and the two eligibility denominators.
+12. Trace original no-order, child orders, cancellations and partial fills without multiplying roots.
+13. Compare as-known and matured cohorts, retaining no-trade, pending, failed and unwind rows.
+14. Join origin, arrival, execution and economics on matched costs, clocks and reference.
+15. Publish the funnel and outcome verdict, including residuals and missing joint funded evidence.
+
+**Exit.** Root counts, quantities and economics trace to the registered populations.
+[Guide §5.4.2–5.4.4](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05) ·
+V11-14/15, V12-33–38/40/41.
+
+<a id="ri-next-local-p04-first-divergence"></a>
+#### Phase 4 — RI-09/10/11 research–execution divergence
+
+16. Pin a retained comparison with matched deployment, sizing, cost and cohort.
+17. Join the original decision, admission, arrival, fill, carry and valuation references.
+18. Identify the first attributable divergence and verify an as-known/restated correction control.
+19. Exercise mismatched tuples and incomplete marks with scoped uncertainty.
+20. Export the linked comparison and verify the fill-reconciliation and policy-replay claims.
+
+**Exit.** First divergence has a source reference or a precise unavailable reason.
+[Guide §8.7](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08) ·
+[Guide §9](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s09) · V12-49/50/51.
+
+<a id="ri-next-local-p05-reactive-migration"></a>
+#### Phase 5 — RI-07/08 public route and reactive migration
+
+21. Resolve Mode 4/5 intrabar and controller routes and preserve the disabled/default baseline.
+22. Freeze a decision trace with incumbent, pending order, regime transition and expected activation.
+23. Verify wait-flat or replan, retaining actual fills, debt and failed activation.
+24. Test switching cost and delay, separating the supported fixed-intent and reactive scopes.
+25. Publish route, migration and unsupported-tuple verdicts with the owner of any new replay.
+
+**Exit.** The supported public lifecycle retains every activation and full-horizon outcome.
+[Guide §2.4](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
+[Guide §7.7](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+WFO-02/05, FWD-07, V11-18/26/29/31, V12-43.
+
+<a id="ri-next-local-p06-recovery-cohorts"></a>
+#### Phase 6 — RI-03/05 age, recovery and competing outcomes
+
+26. Register known-onset episodes and a native outcome cohort with an explicit recovery target and horizon.
+27. Verify age-conditioned remaining duration, unknown onset, sparse support and empty survivor handling.
+28. Reconcile recovered, stopped, pending and censored origins with original campaign and mark IDs.
+29. Check price recovery versus cost-adjusted cash recovery against independent expected dates.
+30. Publish recovery metrics, unavailable excursions and the evidence-linked action or abstention.
+
+**Exit.** Path, censor policy and denominator reproduce the result or blocker.
+[Guide §3.7](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s03) ·
+[Guide §5.3.1](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05) ·
+V11-12/13, V12-31/32.
+
+<a id="ri-next-local-p07-risk-and-slots"></a>
+#### Phase 7 — RI-09/10 native risk and physical slot controls
+
+31. Pin authoritative original prices, liability, collateral and account facts for eligible shock and capacity cases.
+32. Verify sufficient NAV with insufficient usable settlement currency and explicit unsupported shock bounds.
+33. Trace expired rejected entry, partial reservation and cancel/reversal through slot and campaign IDs.
+34. Verify risk-reducing orders under full capacity and identify pending versus executed hedges.
+35. Publish exact physical and native risk scope and plan-only gaps for missing size, shock or replay evidence.
+
+**Exit.** Each supported risk or capacity claim traces to its native case.
+[Guide §8.3–8.7](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08) ·
+RSK-01/03/04, ALC-05/06/07, V12-45–48.
+
+<a id="ri-next-local-p08-pilot-usability"></a>
+#### Phase 8 — RI-01/05/11 six-family scientific usability
+
+36. Bind each of six registered families to its actual Q121 route, version, cutoff, original evidence and reviewer.
+37. For eligible archives, qualify Quick, reproduce one metric and check each claimed mechanism.
+38. Verify applicable funding × partial fill, receipt/debt × margin and cancel × hedge × late-report interactions.
+39. Register one evidence-linked hypothesis and falsification test or a specific abstention per family.
+40. Publish the per-family usability disposition and each missing source, execution or review gate.
+
+**Exit.** Available families have reproducible outputs and decisions. The other family gates carry precise blockers.
+[Guide §12.4–12.4.1](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) ·
+V11-02/40, V12-55/63/64.
+
+<a id="ri-next-local-p09-crossfit-and-confirmation"></a>
+#### Phase 9 — RI-06/07 signed cross-fit and confirmation admission
+
+41. Pin original Mode 5 splits, candidate roster, typed capture IDs, objective and origin eligibility.
+42. Reproduce training-only selection and later evaluation, checking a negative signed gap with an independent oracle.
+43. Reconcile full-origin failures and terminal cases before any common-mask view. Recheck rights and vintages.
+44. Verify the frozen C0/C1 family, stopping policy and ten admission bindings through metadata.
+45. Publish signed readback or its original-data blocker and the confirmation admission disposition.
+
+**Exit.** Cross-fit and confirmation have separately admitted cohorts. Missing holdout evidence preserves zero looks.
+[Guide §6.8](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s06) ·
+[Guide §7.8](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+V12-13/18/24–26.
+
+<a id="ri-next-local-p10-acceptance-custody"></a>
+#### Phase 10 — RI-12 acceptance and inherited custody handoff
+
+46. Reconcile all 216 guide rows against exact current receipts and record invalidations.
+47. Requalify affected source and installed paths including their evidence-to-verdict edges.
+48. Verify inherited custody against original hashes and record custodian-owned missing or changed paths.
+49. Reproduce eligible matched local performance with fixed work, output retention and measured resource budget.
+50. Publish the differential decision, exact cleanup receipt and owner, impact and next decision for each open gate.
+
+**Exit.** The local handoff can be reproduced independently and remaining release prerequisites have owners.
+[Guide §12](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) ·
+[Guide §13](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+ACC-01/02/06, V12-59/62/64.
