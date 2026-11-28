@@ -1,5 +1,14 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Native linear split settlement reserve /39, 28 November 2026 UTC.**
+[Report](NATIVE_SPLIT_SETTLEMENT_REPORT.md), [result](native_split_settlement_result.json)
+and [admission](NATIVE_SPLIT_SETTLEMENT_ADMISSION.md). Four original long/short
+cases reproduce a reserve of one followed by a transfer and canceled
+closing fills. The corrected native code reserves the worst cash across the
+small fill partition and uses a conservative bound for larger quantities.
+Read the installed and terminal custody results before adopting the new
+local artifact. General outcome, restore and native execution stay OPEN.
+
 **Native linear close-order reservation /38, 28 November 2026 UTC.**
 [Report](NATIVE_CLOSE_RESERVE_REPORT.md), [result](native_close_reserve_result.json)
 and [admission](NATIVE_CLOSE_RESERVE_ADMISSION.md). The existing Rust orders

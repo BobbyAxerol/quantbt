@@ -89,3 +89,13 @@ projected position for the remaining reduce-only quantity. Both isolated and
 pooled cross controls exercise that boundary across fresh-process restore.
 Automatic liquidation, broader
 partial and async behavior, FX, hedge and outcome/restore remain OPEN.
+
+## Native linear split settlement reserve /39
+
+[Report](NATIVE_SPLIT_SETTLEMENT_REPORT.md) and [result](native_split_settlement_result.json)
+advance R2, R4, R5, R8 and R10. The current modeled reserve incorporates
+rounding of individual linear close fills. Four prior books preserve the
+actual cancellation after a competing transfer. The new qualification
+checks long and short settlement and related isolated/cross restore.
+General native liquidation and the wider outcome, restore, async, FX and
+hedge requirements remain OPEN.

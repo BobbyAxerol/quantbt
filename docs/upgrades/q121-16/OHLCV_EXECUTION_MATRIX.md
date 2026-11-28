@@ -1,5 +1,12 @@
 # Current OHLCV execution and reporting matrix
 
+**Native linear split settlement reserve /39.**
+[Report](NATIVE_SPLIT_SETTLEMENT_REPORT.md), [result](native_split_settlement_result.json).
+
+| Surface | Authority | Qualified result |
+|---|---|---|
+| Modeled native event-driven orders closing linear inventory | Independent adverse cash and upper fee bounds. Partitions use the position basis and native settlement rounding. | Long and short fixed-lot controls cover separate fills with a rounded loss and a rounded-to-zero gain with fees. |
+
 **Native linear close-order reservation /38.**
 [Report](NATIVE_CLOSE_RESERVE_REPORT.md), [result](native_close_reserve_result.json).
 

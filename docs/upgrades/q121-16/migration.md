@@ -1,5 +1,12 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**Native linear split settlement reserve /39.**
+Use the exact native artifact in the [scope report](NATIVE_SPLIT_SETTLEMENT_REPORT.md).
+The existing requests use a cash bound that accounts for per-fill rounding
+when a modeled order closes linear inventory. The changed available balance
+can affect competing transfers and order admission. Use the recorded artifact
+and original checkpoint chain to reproduce earlier pending orders.
+
 **Native linear close-order reservation /38.**
 Use the exact local native artifact in the [scope report](NATIVE_CLOSE_RESERVE_REPORT.md)
 with the existing event-driven orders request. A modeled resting sell that

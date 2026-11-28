@@ -11856,6 +11856,15 @@
     "unknown_failed_prefix_owners": 1,
     "whole_requested_program_complete": false
   },
+  "native_split_settlement": {
+    "full_inherited_custody_passed": false,
+    "report": "docs/upgrades/q121-16/NATIVE_SPLIT_SETTLEMENT_REPORT.md",
+    "result": "docs/upgrades/q121-16/native_split_settlement_result.json",
+    "result_sha256": "fccf3d42ff0fdbfdb979900d827a8e36df213b8a5f8a84659aece6cd21d8c29e",
+    "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "native_working_trigger": {
     "accepted_complete_returns": 6,
     "base_commit": "ac2bbc19d78fc61d1355c2edd90eccffb87dcf89",

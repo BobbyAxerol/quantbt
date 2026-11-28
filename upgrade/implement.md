@@ -57354,6 +57354,17 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native linear split settlement reserve /2026-11-28UTC.**
+[Admission](../docs/upgrades/q121-16/NATIVE_SPLIT_SETTLEMENT_ADMISSION.md),
+[report](../docs/upgrades/q121-16/NATIVE_SPLIT_SETTLEMENT_REPORT.md) and
+[result](../docs/upgrades/q121-16/native_split_settlement_result.json).
+The existing native route reserves enough cash for per-fill settlement
+rounding on modeled linear closes. The independent long/short controls bind
+actual quantities, price, cash, fee and PnL to their original books.
+Related integer-price and durable isolated/cross controls qualify the new
+local artifact. General outcome, restore, liquidation, partial/async, FX
+and hedge remain OPEN.
+
 **Native linear close-order reservation /2026-11-28UTC.**
 [Admission](../docs/upgrades/q121-16/NATIVE_CLOSE_RESERVE_ADMISSION.md),
 [report](../docs/upgrades/q121-16/NATIVE_CLOSE_RESERVE_REPORT.md) and

@@ -1,5 +1,13 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**Native linear split settlement reserve /39, 28 November 2026 UTC.**
+[Report](NATIVE_SPLIT_SETTLEMENT_REPORT.md), [result](native_split_settlement_result.json)
+and [admission](NATIVE_SPLIT_SETTLEMENT_ADMISSION.md). The event-driven native
+candidate accounts for per-fill rounding when reserving cash to close
+either side of a linear position. The matcher and actual postings retain
+the observed price and the declared currency rounding. General execution
+and outcome requirements remain OPEN.
+
 **Native linear close-order reservation /38, 28 November 2026 UTC.**
 [Report](NATIVE_CLOSE_RESERVE_REPORT.md), [result](native_close_reserve_result.json)
 and [admission](NATIVE_CLOSE_RESERVE_ADMISSION.md). The event-driven Rust

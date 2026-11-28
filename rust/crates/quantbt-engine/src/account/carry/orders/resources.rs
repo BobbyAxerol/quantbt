@@ -6,6 +6,8 @@ use crate::{
     orders::execution_v1::*,
 };
 
+mod linear;
+
 impl CarrySessionV1 {
     /// Conservative per-fill fee/rounding bound: every tradable exact lattice
     /// block can be a separate fill. Rebates cannot fund an acceptance reserve.
@@ -48,15 +50,25 @@ impl CarrySessionV1 {
             }
             OrderInstrumentKindV1::Spot { .. } => None,
         };
-        let cash_price = match projected_position {
+        let linear_close = match projected_position {
             Some((instrument, position))
                 if self.mode == FinancialAdmissionV1::ModelProposal
-                    && order.place.side == -1
-                    && position.lots > 0
+                    && position.lots.signum() == -i64::from(order.place.side)
                     && self.account.plan.instruments[instrument.0 as usize].product
                         == FinancialProductV1::Linear =>
             {
-                Some(binding.price_quantum.amount(self.lowest_sell_ticks(order, &binding)?)?)
+                let cash_ticks = if order.place.side == -1 {
+                    self.lowest_sell_ticks(order, &binding)?
+                } else {
+                    ticks
+                };
+                let definition = &self.account.plan.instruments[instrument.0 as usize];
+                Some(linear::LinearCloseCashBound {
+                    definition,
+                    position,
+                    price: binding.price_quantum.amount(cash_ticks)?,
+                    currency: &self.account.plan.currencies[definition.settlement.0 as usize],
+                })
             }
             _ => None,
         };
@@ -100,13 +112,12 @@ impl CarrySessionV1 {
                 event.economic_at,
             )?;
             op.available_at = event.available_at;
-            // A linear sell can realize its largest loss at its lowest fill
-            // price. Fees still use the independent upper price and split
-            // bound. This mixed preview is never installed as a fill.
-            if let (Some(cash_price), FinancialOperationKindV1::PositionFill { price, .. }) =
-                (cash_price, &mut op.kind)
+            // Project linear settlement at the adverse eligible price.
+            // Fees retain their independent upper price and split bound.
+            if let (Some(close), FinancialOperationKindV1::PositionFill { price, .. }) =
+                (&linear_close, &mut op.kind)
             {
-                *price = cash_price;
+                *price = close.price;
             }
             for (fee, (_, bound)) in op.fees.iter_mut().zip(fee_bounds) {
                 fee.count = fee.count.max(0).max(bound);
@@ -139,6 +150,23 @@ impl CarrySessionV1 {
                 }
             }
             let mut spending = required_spending(&effects)?;
+            if let Some(close) = &linear_close {
+                let correction = close.extra_for_partitions(lots)?;
+                if correction > 0 {
+                    let currency = close.definition.settlement;
+                    let already_projected = effects.balances.iter()
+                        .find(|effect| effect.key == (order.place.account, currency))
+                        .map_or(0, |effect| i128::from(effect.before.available)
+                            - i128::from(effect.after.available));
+                    let count = i64::try_from((already_projected + i128::from(correction)).max(0))
+                        .map_err(|_| FinancialErrorV1::Overflow)?;
+                    if let Some(amount) = spending.iter_mut().find(|a| a.currency == currency) {
+                        amount.count = count;
+                    } else if count > 0 {
+                        spending.push(ResourceAmountV1 { currency, count });
+                    }
+                }
+            }
             if math.quote_principal_sign < 0 {
                 let extra = math
                     .split_quote_principal_debit_bound(lots, price)?
