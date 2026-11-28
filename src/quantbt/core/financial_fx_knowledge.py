@@ -202,3 +202,15 @@ class FinancialFxKnowledgeV1:
             quote_economic_at=quote.economic_at,quote_available_at=quote.available_at,
             quote_revision=quote.revision,quote_maximum_age_ns=quote.maximum_age_ns,
             baseline='BEFORE_FIRST_NATIVE_DISPATCH')
+
+    def quote_before_scope(self, currency, start):
+        updates = self.updates.get(currency, ())
+        quote = next((row for row in reversed(updates) if self.events[row.event_id]['at_ns'] < start),
+                     self.initial.get(currency))
+        if quote is None:
+            raise OutcomeUnavailable('scope opening foreign cash lacks an original FX observation')
+        return quote.at(start), dict(currency=currency, fixing_at_ns=start, value_hex=quote.value_hex,
+            quote_event_id=quote.event_id, quote_dispatch_ordinal=quote.dispatch_ordinal,
+            quote_economic_at=quote.economic_at, quote_available_at=quote.available_at,
+            quote_revision=quote.revision, quote_maximum_age_ns=quote.maximum_age_ns,
+            baseline='BEFORE_FIRST_DISPATCH_AT_SCOPE_START')

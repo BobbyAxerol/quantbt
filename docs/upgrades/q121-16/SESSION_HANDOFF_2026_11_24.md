@@ -1,5 +1,15 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Native FX and corrected physical action receipts
+
+The current V6 native route composes independently recorded order
+correction, original FX basis, native cash conversion and delayed account
+feedback. It keeps actions open until their own receipts dispatch.
+Actual historical and scoped FX baselines qualify on source and both
+installed artifacts. General product, package and imported execution remain
+OPEN. The CI and release hold stays in force.
+[Report](PHYSICAL_ACTION_FX_RECEIPT_REPORT.md) and [result](physical_action_fx_receipt_result.json).
+
 ## Durable V6 recorded receipts
 
 The current native V6 entry can bind physical action membership before

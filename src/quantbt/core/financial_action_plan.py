@@ -117,16 +117,17 @@ class FinancialActionPlanV6:
         FinancialActionPlanV2(actions=self.actions, reporting_currency=self.reporting_currency).validate_request(request)
         component = request.financial
         bundle = component.order_bundle
-        _require(component.reporting_currency == 0 and len(component.currencies) == 1
-                 and all(instrument.product == 'linear' for instrument in component.instruments)
+        _require(all(instrument.product == 'linear' for instrument in component.instruments)
                  and not (component.opening_positions or component.opening_reservations
                           or component.opening_transfer_claims or component.product_bundle
-                          or component.observation_plan or component.risk_request
-                          or component.carry_bundle is not None and component.carry_bundle.events)
-                 and all(currency == 0 and counts[0] >= 0 and not any(counts[1:])
-                         for _, currency, counts in component.opening_balances)
-                 and all(op.kind == 'position_fill' for op in component.operations),
-                 'V6 requires one settlement currency, clean opening cash and position-fill-only accounting')
+                          or component.observation_plan or component.risk_request)
+                 and all(counts[0] >= 0 and not any(counts[1:])
+                         for _, _, counts in component.opening_balances)
+                 and all(op.kind in ('position_fill', 'spot_fill') for op in component.operations)
+                 and (component.carry_bundle is None or all(
+                     row.kind in ('mark', 'mark_invalidate', 'fx', 'fx_invalidate')
+                     for row in component.carry_bundle.events)),
+                 'V6 requires clean opening cash, ordinary native fills and committed price observations')
         _require(bundle is not None and type(bundle.risk_observation_plan) is RecordedOrderRiskObservationPlanV1
                  and not (bundle.decision_times or bundle.business_response_plan or bundle.fee_profiles or bundle.definition_events)
                  and (execution_source is not None or bundle.scheduled_commands and bundle.recorded_reports)

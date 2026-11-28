@@ -12875,6 +12875,15 @@
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
+  "physical_action_fx_receipt": {
+    "general_status": "OPEN",
+    "report": "PHYSICAL_ACTION_FX_RECEIPT_REPORT.md",
+    "result": "physical_action_fx_receipt_result.json",
+    "result_sha256": "ff4451dc0684889b188c10a9d0c8df90768d15d81a0065cab23ccb9bb8f79938",
+    "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "physical_action_receipt": {
     "general_status": "OPEN",
     "report": "PHYSICAL_ACTION_RECEIPT_REPORT.md",

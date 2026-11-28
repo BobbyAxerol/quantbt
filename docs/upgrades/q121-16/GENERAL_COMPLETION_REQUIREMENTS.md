@@ -299,3 +299,12 @@ finalization and receipt-only append retain the original audit and
 properly scoped statistics. General imported, package, multi-currency,
 arbitrary native and hedge restore remain OPEN.
 [Report](PHYSICAL_ACTION_DURABLE_REPORT.md) and [result](physical_action_durable_result.json).
+
+### Multi-currency native V6 receipt and correction composition
+
+The retained controls advance actual FX, correction cost, per-strategy
+receipt, repeated restore and matched interval scope. Native conversion
+prices and cash are independently reconciled before applying the explicit
+historical FX view. Multi-currency product, package, imported and
+arbitrary native liquidity/margin and hedge combinations remain OPEN.
+[Report](PHYSICAL_ACTION_FX_RECEIPT_REPORT.md) and [result](physical_action_fx_receipt_result.json).

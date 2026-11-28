@@ -1,5 +1,15 @@
 # Current OHLCV execution and reporting matrix
 
+## Native physical FX receipt action profile
+
+The native V6 audited recorded-order profile now covers the exercised
+two-currency correction and actual conversion composition for disjoint
+owners under isolated and cross. The original FX binding governs costs
+and baseline cash. The current owner receipts govern action closure.
+The exact restore includes the complete admitted input roster and
+the clock for each new conversion.
+[Report](PHYSICAL_ACTION_FX_RECEIPT_REPORT.md) and [result](physical_action_fx_receipt_result.json).
+
 ## Native durable corrected receipt actions
 
 The opt-in V6 recorded-order audit stream uses the original before-root

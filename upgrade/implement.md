@@ -57354,6 +57354,15 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native physical action receipts with FX /2026-11-28UTC.**
+[Admission](../docs/upgrades/q121-16/PHYSICAL_ACTION_FX_RECEIPT_ADMISSION.md),
+[report](../docs/upgrades/q121-16/PHYSICAL_ACTION_FX_RECEIPT_REPORT.md) and
+[result](../docs/upgrades/q121-16/physical_action_fx_receipt_result.json).
+The opt-in V6 contract binds actual FX conversion and fee basis to the
+same owner as each exit and correction. Cross and isolated agree on
+the reviewed money, client receipt, scoped FX and restore cases.
+General product, package and imported composition remain OPEN.
+
 **Durable native physical action receipts /2026-11-28UTC.**
 [Admission](../docs/upgrades/q121-16/PHYSICAL_ACTION_DURABLE_ADMISSION.md),
 [report](../docs/upgrades/q121-16/PHYSICAL_ACTION_DURABLE_REPORT.md) and

@@ -1,5 +1,15 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Multi-currency native physical receipt actions
+
+The V6 opt-in covers recorded linear correction, actual native FX
+conversion and owner-specific settlement receipt under both margin laws.
+An attached original historical FX basis qualifies the whole-lifetime and
+observed interval outcomes. Fresh restores retain the exact conversion
+and final receipt without repeating earlier fills. General product, package,
+imported and hedge composition remains OPEN.
+[Report](PHYSICAL_ACTION_FX_RECEIPT_REPORT.md) and [result](physical_action_fx_receipt_result.json).
+
 ## Durable native V6 physical action receipts
 
 The audited recorded-orders stream now accepts its original V6 physical

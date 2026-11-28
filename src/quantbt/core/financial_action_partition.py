@@ -66,8 +66,10 @@ def partitioned_action_metrics(result, binding, pages, *, history=None, interval
     from .financial_action_fx import selected_action_fx_sources
     fx_sources = selected_action_fx_sources(result, history)
     if receipt_authority:
-        if history is not None or fx_sources is not None:
-            raise OutcomeUnavailable('physical receipt actions require their original single-currency journal')
+        if history is not None:
+            raise OutcomeUnavailable('physical receipt actions require their original native owner journal')
+        if fx_sources is None and len(pages.rows('account.plan_currencies')) > 1:
+            raise OutcomeUnavailable('multi-currency physical receipt actions require the original historical FX basis')
         from .financial_action_receipts import collect_action_receipts
         receipts = collect_action_receipts(result, executed, pages, plan.accounts)
     opening_ns = executed.request.opening_ns
@@ -211,21 +213,27 @@ def partitioned_action_metrics(result, binding, pages, *, history=None, interval
         producer='native_owned_spot_package_converted_actions_v1' if intermediate else
             'native_owned_spot_package_actions_v1' if package_cash is not None else
             'native_package_partitioned_actions_v2' if package_owned else
+            'native_physical_action_receipts_fx_v1' if receipt_authority and fx is not None else
             'native_partitioned_actions_with_fx_basis_v1' if fx is not None else
             'native_physical_action_receipts_v1' if receipt_authority else 'native_partitioned_actions_v2',
-        profile='all_native_obligations_and_observed_fx_basis_v1' if fx is not None else plan.completion,
+        profile='all_native_obligations_and_observed_fx_basis_v1' if fx is not None and not receipt_authority else plan.completion,
         ledger='complete', retained_rows=len(rows), dropped_rows=0)
     ledger = LedgerObservations(records=tuple(rows), coverage=coverage, matching='recorded_lot',
                                 rosters=tuple(rosters), valuation_time_ns=horizon)
     baseline = sum(state['Available'] for (_, c), state in opening.items() if c == currency)
     if fx is not None:baseline+=sum(n for _,n in fx.opening_foreign)
     start = opening_ns
+    scope_fx = None
     if interval is not None:
         start, end = interval
         if start < opening_ns or end != horizon:
             raise OutcomeUnavailable('native action scope needs the original observation at scope end and a start within its lifetime')
-        baseline += sum(row['after_count'] - row['before_count'] for row in pages.rows('account.cash_postings')
-                        if row['currency'] == currency and row['bucket'] == 'Available' and row['available_at'] < start)
+        if fx_sources is not None:
+            from .financial_fx_attribution import scope_opening_fx_cash
+            baseline, scope_fx = scope_opening_fx_cash(fx_sources[0], opening, currency, start)
+        else:
+            baseline += sum(row['after_count'] - row['before_count'] for row in pages.rows('account.cash_postings')
+                            if row['currency'] == currency and row['bucket'] == 'Available' and row['available_at'] < start)
     if baseline <= 0:
         raise OutcomeUnavailable('Reporting V1 requires a positive reporting-currency opening baseline')
     contract = ReportingContractV1(scope='full' if interval is None else 'scoped', unit='closed_action', currency=f'currency:{currency}',
@@ -255,6 +263,7 @@ def partitioned_action_metrics(result, binding, pages, *, history=None, interval
                if receipts is not None else {}),
             **(dict(scope_authority='NATIVE_RECEIPT_LIFETIME_AT_ORIGINAL_OBSERVATION_END',
                     scope_opening_available_count=baseline) if interval is not None else {}),
+            **(dict(scope_opening_fx_basis=scope_fx) if scope_fx is not None else {}),
             **(dict(fx_basis=fx_metadata,fx_execution_sources=[s.to_metadata() for s in fx_sources]) if fx is not None else {}),
             **({'history': history_metadata} if history_metadata is not None else {}),
             membership='BEFORE_BOUND_PACKAGE_ORDER_AND_ACTUAL_RECEIPT' if package_cash is not None else

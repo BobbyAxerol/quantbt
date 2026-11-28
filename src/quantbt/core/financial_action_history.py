@@ -9,7 +9,9 @@ from types import MappingProxyType
 
 from .financial_action import FinancialActionBindingV1, _financial_action_context, _pending
 from .financial_action_cash import reconcile_action_cash, require
-from .financial_action_plan import FinancialActionPlanV2, FinancialActionPlanV3
+from .financial_action_plan import FinancialActionPlanV2, FinancialActionPlanV3, FinancialActionPlanV6
+
+_ACTION_SEGMENT_PLANS = (FinancialActionPlanV2, FinancialActionPlanV3, FinancialActionPlanV6)
 from .financial_outcome_pages import FinancialAuditPagesV1, _encode, _decode
 from .outcome_source import OutcomeUnavailable
 
@@ -37,7 +39,7 @@ class FinancialActionSegmentV1:
 
     def __post_init__(self):
         require(type(self) is FinancialActionSegmentV1 and type(self.binding) is FinancialActionBindingV1
-                and type(self.binding.plan) in (FinancialActionPlanV2, FinancialActionPlanV3)
+                and type(self.binding.plan) in _ACTION_SEGMENT_PLANS
                 and type(self.pages) is FinancialAuditPagesV1, 'exact audited physical-owner action segment required')
         self.binding.validate()
         self.pages.validate()
@@ -81,8 +83,7 @@ class FinancialActionSegmentV1:
 def capture_action_segment(result, *, context=None):
     binding, pages = _financial_action_context(result) if context is None else context
     plan = binding.plan
-    require(type(plan) in (FinancialActionPlanV2, FinancialActionPlanV3),
-            'action segment requires before-execution FinancialActionPlanV2 or V3')
+    require(type(plan) in _ACTION_SEGMENT_PLANS, 'action segment requires an exact before-execution physical plan')
     from .financial_action_orders import order_obligations
     facts = []
     package_context = dict(package_plan=plan, pages=pages) if type(plan) is FinancialActionPlanV3 else {}

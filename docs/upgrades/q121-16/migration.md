@@ -1,5 +1,17 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Historical FX with native V6 receipts
+
+For an audited multi-currency V6 action, attach
+`result.with_action_fx_basis(original_request)` to a static replay, or
+supply the exact original root and complete appended request tuple for a
+finalized recorded stream. A newly appended raw FX conversion requires
+`FinancialInputClockV2` in `financial_clocks`. Action timing uses actual
+native client receipts. Effective foreign fees use original monetary-root
+knowledge. An explicit interval uses the FX quote and Available cash
+before its start.
+[Report](PHYSICAL_ACTION_FX_RECEIPT_REPORT.md) and [result](physical_action_fx_receipt_result.json).
+
 ## Durable V6 action plan on the recorded stream
 
 Supply `outcome_plan=FinancialActionPlanV6(...)` when creating

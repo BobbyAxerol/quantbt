@@ -40,6 +40,31 @@ class FinancialActionFxAttributionV1:
             native_cash_or_matching_changed=False,capital_basis='PREDECLARED_PHYSICAL_ACTION_BOUNDARY')
         return dict(**payload,identity=_digest(payload))
 
+def scope_opening_fx_cash(source, opening, currency, start):
+    """Value native Available cash immediately before the inclusive start."""
+    values = {key: state['Available'] for key, state in opening.items()}
+    for posting in source.pages.rows('account.cash_postings'):
+        if posting['bucket'] == 'Available' and posting['available_at'] < start:
+            values[posting['account'], posting['currency']] = posting['after_count']
+    definitions = {row['currency']: row for row in source.pages.rows('account.plan_currencies')}
+    reporting = definitions[currency]
+    knowledge = FinancialFxKnowledgeV1(source)
+    quotes, witnesses = {}, []
+    baseline = 0
+    for (account, c), count in sorted(values.items()):
+        if c == currency:
+            baseline += count
+        elif count:
+            if c not in quotes:
+                quotes[c] = knowledge.quote_before_scope(c, start)
+            quote, witness = quotes[c]
+            amount = convert_fx_count(count, definitions[c]['quantum'], quote,
+                                      reporting['quantum'], reporting['rounding'])
+            baseline += amount
+            witnesses.append(dict(account=account, native_count=count, reporting_count=amount, **witness))
+    return baseline, witnesses
+
+
 def attribute_action_fx(sources,plan,*,opening,expected_capital,expected_fees,expected_funding):
     require(type(sources) is tuple and sources and all(type(s) is FinancialActionFxSourceV1 for s in sources),
         'complete immutable actual FX source sequence required')
