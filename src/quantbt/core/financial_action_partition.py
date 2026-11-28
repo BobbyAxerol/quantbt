@@ -47,7 +47,7 @@ def partition_pending(pages, scope, all_accounts, terminal, currency, *, assign_
     return pending
 
 
-def partitioned_action_metrics(result, binding, pages, *, history=None):
+def partitioned_action_metrics(result, binding, pages, *, history=None, interval=None):
     from .financial_action_orders import order_obligations
     from .financial_outcomes import _amount
     from ..metrics.report_contracts import ReportingContractV1, ReportingCoverageV1
@@ -217,12 +217,19 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
         ledger='complete', retained_rows=len(rows), dropped_rows=0)
     ledger = LedgerObservations(records=tuple(rows), coverage=coverage, matching='recorded_lot',
                                 rosters=tuple(rosters), valuation_time_ns=horizon)
-    baseline = sum(state['Available'] for (a, c), state in opening.items() if c == currency)
+    baseline = sum(state['Available'] for (_, c), state in opening.items() if c == currency)
     if fx is not None:baseline+=sum(n for _,n in fx.opening_foreign)
+    start = opening_ns
+    if interval is not None:
+        start, end = interval
+        if start < opening_ns or end != horizon:
+            raise OutcomeUnavailable('native action scope needs the original observation at scope end and a start within its lifetime')
+        baseline += sum(row['after_count'] - row['before_count'] for row in pages.rows('account.cash_postings')
+                        if row['currency'] == currency and row['bucket'] == 'Available' and row['available_at'] < start)
     if baseline <= 0:
         raise OutcomeUnavailable('Reporting V1 requires a positive reporting-currency opening baseline')
-    contract = ReportingContractV1(scope='full', unit='closed_action', currency=f'currency:{currency}',
-        baseline_equity=_amount(baseline, quantum), baseline_time_ns=opening_ns,
+    contract = ReportingContractV1(scope='full' if interval is None else 'scoped', unit='closed_action', currency=f'currency:{currency}',
+        baseline_equity=_amount(baseline, quantum), baseline_time_ns=start,
         scope_end_ns=horizon, sampling='explicit_period_returns', annual_periods=365.,
         equity_clock='recorded_event', matching='recorded_lot', grouping='authoritative_action_id',
         ledger_scope='closed_in_scope_lifetime', cost_basis='authoritative_net', slippage_basis='included_in_fill_price')
@@ -246,6 +253,8 @@ def partitioned_action_metrics(result, binding, pages, *, history=None):
             funding_attribution=funding.to_metadata(),foreign_activity=foreign.to_metadata(),
             **(dict(receipt_frontier_identity=receipts.identity, unassigned_pending_events=receipts.unknown_pending)
                if receipts is not None else {}),
+            **(dict(scope_authority='NATIVE_RECEIPT_LIFETIME_AT_ORIGINAL_OBSERVATION_END',
+                    scope_opening_available_count=baseline) if interval is not None else {}),
             **(dict(fx_basis=fx_metadata,fx_execution_sources=[s.to_metadata() for s in fx_sources]) if fx is not None else {}),
             **({'history': history_metadata} if history_metadata is not None else {}),
             membership='BEFORE_BOUND_PACKAGE_ORDER_AND_ACTUAL_RECEIPT' if package_cash is not None else

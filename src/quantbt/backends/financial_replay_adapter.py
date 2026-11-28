@@ -33,7 +33,7 @@ class NativeFinancialReplayResult:
         return with_action_fx_basis(self,original_request,policy=policy)
 
     def closed_outcomes(self, *, start_ns=None, end_ns=None):
-        """Closed net episodes/actions, or lifetime-cost episodes in an explicit interval."""
+        """Closed lifetime outcomes, optionally limited to an explicit interval."""
         if start_ns is None and end_ns is None:
             from ._financial_outcome_reporting import financial_completed_outcome_metrics
             return financial_completed_outcome_metrics(self)

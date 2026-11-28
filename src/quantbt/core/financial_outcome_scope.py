@@ -22,9 +22,10 @@ def financial_outcomes_in_scope(result,*,start_ns,end_ns):
     from ..metrics.reporting.completed_outcomes import _empty_group
     from ..metrics.reporting.ledger import reduce_ledger
     group=_empty_group()
+    if type(start_ns) is not int or type(end_ns) is not int or start_ns > end_ns:
+        group.update(status='invalid', reason='exact ordered integer report interval required')
+        return group
     try:
-        if type(start_ns) is not int or type(end_ns) is not int or start_ns>end_ns:
-            raise OutcomeInvalid('exact ordered integer report interval required')
         source=build_financial_outcome_source(result)
         from .financial_outcome_history import bound_history_source
         source=bound_history_source(result,source)
@@ -59,4 +60,14 @@ def financial_outcomes_in_scope(result,*,start_ns,end_ns):
         group.update(status='unavailable',reason=str(error))
     except (OutcomeInvalid,ValueError) as error:
         group.update(status='invalid',reason=str(error))
+    from .financial_action import FinancialActionBindingV1, financial_action_metrics
+    from .financial_action_plan import FinancialActionPlanV6
+    binding = result.metadata.get('financial_action_binding_v1')
+    if type(binding) is FinancialActionBindingV1 and type(binding.plan) is FinancialActionPlanV6:
+        try:
+            group['closed_action'] = financial_action_metrics(result, interval=(start_ns, end_ns))
+        except OutcomeUnavailable as error:
+            group['closed_action'].update(status='unavailable', reason=str(error), metrics=[])
+        except (OutcomeInvalid, ValueError) as error:
+            group['closed_action'].update(status='invalid', reason=str(error), metrics=[])
     return group

@@ -271,3 +271,12 @@ pending events, historical V2 boundaries and simultaneous receipt ordering
 are verified separately. General imported/restore, multi-currency package,
 shared-account and explicit interval closure remain OPEN.
 [Report](PHYSICAL_ACTION_RECEIPT_REPORT.md) and [result](physical_action_receipt_result.json).
+
+### V6 physical action interval at the observed end
+
+Closed-action intervals qualify when the native V6 result already covers
+the exact observation end. The selected closure times, lifetime costs,
+open count and Available-cash baseline are read from original owner facts.
+Full native ownership, general historical reconstruction, package intervals,
+multiple currency and durable restore remain OPEN.
+[Report](PHYSICAL_ACTION_SCOPE_REPORT.md) and [result](physical_action_scope_result.json).

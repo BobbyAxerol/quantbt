@@ -1,0 +1,166 @@
+{
+  "broader_open": [
+    "general imported history and restore",
+    "correction/funding/product composition",
+    "arbitrary earlier-end action reconstruction",
+    "multi-currency packages and shared ownership",
+    "general native margin/partial/async/FX/hedge"
+  ],
+  "capability": "financial_action_receipt_frontier_v1",
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "977cfdf042943fc7980810a03200f72b3a8da16a5752a29599d5cbddfe520b31",
+  "cold": {
+    "candidate_books": 12,
+    "financial_owners": 0,
+    "incumbent_books": 2,
+    "intervals": 30,
+    "original_order_fills": 24,
+    "replayed_fills": 0
+  },
+  "default_promotion": false,
+  "exact_artifacts": {
+    "native-wheel": "7bbd3c56c8d57eb393f441c1505bdd6207f86d7063755fd5ea0e48083e9ce531",
+    "sdist": "5203fc720f042a92c83683a8b8926d75c615fb086b165911c63000f48e7711ba",
+    "sdist-wheel": "571ad126091fe363a59256ebdd626354053df40cdd2965b3fb80dc41161a18a1",
+    "wheel": "571ad126091fe363a59256ebdd626354053df40cdd2965b3fb80dc41161a18a1"
+  },
+  "general_status": "OPEN",
+  "maintained_native_per_target": 22,
+  "observed_free_delta_bytes": 66678784,
+  "outcomes": {
+    "cross-17": {
+      "full": [
+        1.0,
+        8.0,
+        2.0,
+        1.0,
+        1.0
+      ],
+      "physical_recorded_exits": 2,
+      "scopes": {
+        "14": [
+          1.0,
+          8.0,
+          2.0,
+          1.0,
+          1.0
+        ],
+        "15": [
+          0.0,
+          0.0,
+          0.0,
+          null,
+          1.0
+        ]
+      }
+    },
+    "cross-35": {
+      "full": [
+        2.0,
+        0.0,
+        5.0,
+        0.5,
+        0.0
+      ],
+      "physical_recorded_exits": 2,
+      "scopes": {
+        "15": [
+          1.0,
+          -8.0,
+          3.0,
+          0.0,
+          0.0
+        ],
+        "31": [
+          1.0,
+          -8.0,
+          3.0,
+          0.0,
+          0.0
+        ],
+        "32": [
+          0.0,
+          0.0,
+          0.0,
+          null,
+          0.0
+        ]
+      }
+    },
+    "isolated-17": {
+      "full": [
+        1.0,
+        8.0,
+        2.0,
+        1.0,
+        1.0
+      ],
+      "physical_recorded_exits": 2,
+      "scopes": {
+        "14": [
+          1.0,
+          8.0,
+          2.0,
+          1.0,
+          1.0
+        ],
+        "15": [
+          0.0,
+          0.0,
+          0.0,
+          null,
+          1.0
+        ]
+      }
+    },
+    "isolated-35": {
+      "full": [
+        2.0,
+        0.0,
+        5.0,
+        0.5,
+        0.0
+      ],
+      "physical_recorded_exits": 2,
+      "scopes": {
+        "15": [
+          1.0,
+          -8.0,
+          3.0,
+          0.0,
+          0.0
+        ],
+        "31": [
+          1.0,
+          -8.0,
+          3.0,
+          0.0,
+          0.0
+        ],
+        "32": [
+          0.0,
+          0.0,
+          0.0,
+          null,
+          0.0
+        ]
+      }
+    }
+  },
+  "plan": "quantbt.financial-action-plan.v6",
+  "removed_scratch_logical_bytes": 37366228,
+  "retained_harness_stops": [
+    "strict-action-scope-wheel-01"
+  ],
+  "retired_core_extraction_logical_bytes": 16961626,
+  "scratch_cleanup_complete": true,
+  "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+  "strict_pytest_per_target": 3319,
+  "unchanged_native_regression": {
+    "ignored": 12,
+    "passed": 1035,
+    "producer_commit": "66b7ee5"
+  },
+  "whole_inherited_custody_repeated": false,
+  "whole_requested_program_complete": false
+}

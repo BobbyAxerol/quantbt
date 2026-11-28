@@ -12866,6 +12866,15 @@
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
+  "physical_action_scope": {
+    "general_status": "OPEN",
+    "report": "PHYSICAL_ACTION_SCOPE_REPORT.md",
+    "result": "physical_action_scope_result.json",
+    "result_sha256": "a70356125eb0ce0b7e5bdfc5c3dd926322a41a24e8af1aeba7b00315c780a1d5",
+    "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "pooled_cross_hedge": {
     "full_inherited_custody_passed": false,
     "report": "docs/upgrades/q121-16/POOLED_CROSS_HEDGE_REPORT.md",

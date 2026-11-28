@@ -57354,6 +57354,16 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native physical action interval at an actual observation /2026-11-28UTC.**
+[Admission](../docs/upgrades/q121-16/PHYSICAL_ACTION_SCOPE_ADMISSION.md),
+[report](../docs/upgrades/q121-16/PHYSICAL_ACTION_SCOPE_REPORT.md) and
+[result](../docs/upgrades/q121-16/physical_action_scope_result.json).
+The native V6 optional action population now selects actual receipt times
+inside the inclusive interval, with complete lifetime costs and original
+cash baseline. Cross and isolated agree across exact source and installed
+artifacts. Earlier-end reconstruction, shared ownership and general
+financial restore remain OPEN.
+
 **Native physical action receipt boundary /2026-11-28UTC.**
 [Admission](../docs/upgrades/q121-16/PHYSICAL_ACTION_RECEIPT_ADMISSION.md),
 [report](../docs/upgrades/q121-16/PHYSICAL_ACTION_RECEIPT_REPORT.md) and

@@ -1,5 +1,16 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Explicit V6 action scope
+
+A V6 native audit result supports
+`result.closed_outcomes(start_ns=<integer>, end_ns=<actual result horizon>)`.
+Read the independent `closed_action` population. Its terminal-receipt
+selection includes both bounds and preserves full-lifetime PnL and fees.
+Use an original result observed at the desired end for its independent
+open and closed rosters. The interval's baseline is reconciled native
+Available cash immediately before its start.
+[Examples and scope limits](PHYSICAL_ACTION_SCOPE_REPORT.md).
+
 ## Opt in to native action completion at client receipt
 
 For typed audited static ordinary recorded linear exits in one settlement

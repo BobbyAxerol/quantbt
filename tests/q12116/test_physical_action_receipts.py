@@ -145,3 +145,33 @@ def test_new_action_plan_requires_explicit_receipt_capability():
         cap for cap in request.handshake.required_capabilities if cap != CAPABILITY)))
     with pytest.raises(ValueError, match='actual clock and receipt capabilities'):
         prepare_financial_action(plan, request)
+
+
+def _assert_action_interval(result, start, end, expected):
+    action = result.closed_outcomes(start_ns=start, end_ns=end)['closed_action']
+    assert action['status'] == 'available', action
+    assert action['contract']['scope'] == 'scoped'
+    assert (action['contract']['baseline_time_ns'], action['contract']['scope_end_ns']) == (start, end)
+    assert action['source']['scope_opening_available_count'] == 200
+    metrics = {row['metric_id'].rsplit('.', 1)[-1]: row['value'] for row in action['metrics']}
+    assert tuple(metrics[key] for key in (
+        'closed_count', 'net_pnl', 'allocated_fee', 'win_rate', 'open_at_observation_end_count',
+    )) == expected
+
+
+@pytest.mark.parametrize('cross', (False, True), ids=('isolated', 'cross'))
+def test_action_interval_selects_by_actual_receipt_and_retains_lifetime_fee(cross):
+    result = _run(*_inputs(35, cross=cross, with_fees=True))
+    _assert_action_interval(result, 15, 35, (1, -8, 3, 0., 0))
+    _assert_action_interval(result, 31, 35, (1, -8, 3, 0., 0))
+    _assert_action_interval(result, 32, 35, (0, 0, 0, None, 0))
+    unsupported = result.closed_outcomes(start_ns=14, end_ns=17)['closed_action']
+    assert unsupported['status'] == 'unavailable' and not unsupported['metrics']
+    assert 'original observation at scope end' in unsupported['reason']
+
+
+@pytest.mark.parametrize('cross', (False, True), ids=('isolated', 'cross'))
+def test_action_interval_uses_the_matched_earlier_receipt_observation(cross):
+    result = _run(*_inputs(17, cross=cross, with_fees=True))
+    _assert_action_interval(result, 14, 17, (1, 8, 2, 1., 1))
+    _assert_action_interval(result, 15, 17, (0, 0, 0, None, 1))

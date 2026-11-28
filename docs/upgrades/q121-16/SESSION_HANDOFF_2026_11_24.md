@@ -1,5 +1,15 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Native physical action interval qualification
+
+V6 closes physical-owner static recorded linear actions within the requested
+inclusive receipt interval when its end matches the source observation.
+Closed outcomes preserve lifetime net and fees. The original Available
+cash prior to start supplies the scoped baseline. Earlier-end reconstruction,
+general restore and shared-owner async remain OPEN. Stay on the existing
+no-CI and no-release checkpoint.
+[Report](PHYSICAL_ACTION_SCOPE_REPORT.md) and [result](physical_action_scope_result.json).
+
 ## Native action receipt qualification
 
 The latest local receipt lane joins the original order/account feedback to

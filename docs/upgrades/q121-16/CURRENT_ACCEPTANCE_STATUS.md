@@ -1,5 +1,15 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native physical action intervals
+
+The native V6 audit result supports explicit closed-action intervals ending
+at its actual observation. Orders count by actual terminal client receipt.
+The two independent margin laws preserve the closed-action population,
+lifetime fees, request-end open actions and original execution facts. A later
+result cannot supply an earlier observation under this contract. General
+imported and shared-owner interval completion remains OPEN.
+[Report](PHYSICAL_ACTION_SCOPE_REPORT.md) and [result](physical_action_scope_result.json).
+
 ## Native physical action receipt boundary
 
 The opt-in `FinancialActionPlanV6` qualifies ordinary native recorded linear

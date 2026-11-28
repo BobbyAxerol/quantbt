@@ -1,5 +1,14 @@
 # Current OHLCV execution and reporting matrix
 
+## Native physical action interval
+
+The V6 opt-in static recorded native audit control supports an inclusive
+terminal-receipt interval whose end equals the actual source observation.
+Cross and isolated share the original financial facts and preserve complete
+lifetime cost attribution for each selected action. Earlier-end reconstruction
+from a later result, shared-account and multi-currency intervals remain OPEN.
+[Executed population and artifact evidence](PHYSICAL_ACTION_SCOPE_REPORT.md).
+
 ## Native recorded linear action receipt
 
 The audit profile for `event_driven(input_mode="orders", backend="rust",

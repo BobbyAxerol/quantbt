@@ -194,14 +194,16 @@ def _financial_action_context(result):
     return binding, pages
 
 
-def financial_action_metrics(result):
+def financial_action_metrics(result, *, interval=None):
     """Produce a closed-action report independently of episode availability."""
     binding, pages = _financial_action_context(result)
+    if interval is not None and type(binding.plan) is not FinancialActionPlanV6:
+        raise OutcomeUnavailable('explicit native action scope requires physical receipt authority V6')
     executed, metadata = binding.executed, result.metadata
     if type(binding.plan) in _PARTITIONED_PLANS:
         from .financial_action_partition import partitioned_action_metrics
         return partitioned_action_metrics(result, binding, pages,
-            history=result.metadata.get("financial_action_history_v1"))
+            history=result.metadata.get("financial_action_history_v1"), interval=interval)
     account,currency,quantum,opening,net,fee,capital=_cash(pages)
     validate_financial_units(metadata,pages,currency)
     from .financial_action_funding import native_action_funding
