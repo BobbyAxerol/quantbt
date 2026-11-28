@@ -1,5 +1,14 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Durable native V6 physical action receipts
+
+The audited recorded-orders stream now accepts its original V6 physical
+action plan and preserves it across fresh restores. The named cross and
+isolated cases cover original and corrected money, delayed receipts,
+unfinalized refusal, full and scoped results, and receipt-only append.
+General multi-currency, package, venue and imported restore remain OPEN.
+[Report](PHYSICAL_ACTION_DURABLE_REPORT.md) and [result](physical_action_durable_result.json).
+
 ## Native recorded correction in physical action reports
 
 V6 accepts authorized native recorded reduce-only linear corrections for

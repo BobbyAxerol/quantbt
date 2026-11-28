@@ -1,5 +1,18 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Durable V6 action plan on the recorded stream
+
+Supply `outcome_plan=FinancialActionPlanV6(...)` when creating
+`NativeFinancialStreamSessionV2(..., execution_source="recorded_reports")`,
+and use that same root request and action plan on restore. Both receipt
+and actual-clock handshake capabilities remain required, along with the
+native correction capability when an authorized revision is included.
+Each append includes the complete prior authored roster and the new
+horizon or suffix facts. Finalize an actual result before reading
+closed-action metrics. The tested stream uses one settlement currency
+and disjoint physical action accounts.
+[Report](PHYSICAL_ACTION_DURABLE_REPORT.md) and [result](physical_action_durable_result.json).
+
 ## V6 recorded linear correction receipts
 
 Keep the receipt/clock handshake and add

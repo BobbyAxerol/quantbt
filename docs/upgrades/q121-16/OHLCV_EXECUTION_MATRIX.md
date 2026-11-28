@@ -1,5 +1,14 @@
 # Current OHLCV execution and reporting matrix
 
+## Native durable corrected receipt actions
+
+The opt-in V6 recorded-order audit stream uses the original before-root
+plan and native causal receipt frontier. Its retained correction and
+receipt-only continuations preserve disjoint physical PnL and fees across
+fresh isolated and cross restores. General imported and multi-currency
+package and execution combinations remain OPEN.
+[Report](PHYSICAL_ACTION_DURABLE_REPORT.md) and [result](physical_action_durable_result.json).
+
 ## Native corrected recorded action receipts
 
 Static native audit V6 accepts a recorded linear reduce-only correction

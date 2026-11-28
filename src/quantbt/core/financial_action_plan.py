@@ -100,7 +100,7 @@ class FinancialActionPlanV6:
         self.__post_init__()
         return hashlib.sha256(_encode(asdict(self))).hexdigest()
 
-    def validate_request(self, request):
+    def validate_request(self, request, *, execution_source=None):
         from .financial_action_receipts import CAPABILITY
         from .financial_actual_clock import CAPABILITY as CLOCK_CAPABILITY
         from .financial_audit import FinancialAuditedReplayRequestV2
@@ -108,6 +108,8 @@ class FinancialActionPlanV6:
         from .order_risk_observations import RecordedOrderRiskObservationPlanV1
 
         self.__post_init__()
+        _require(execution_source is None or execution_source == 'recorded_reports',
+                 'V6 action streams require the recorded_reports execution source')
         _require(type(request) is FinancialExecutionRequestV1
                  and type(request.financial) is FinancialAuditedReplayRequestV2
                  and {CAPABILITY, CLOCK_CAPABILITY}.issubset(request.handshake.required_capabilities),
@@ -127,7 +129,7 @@ class FinancialActionPlanV6:
                  'V6 requires one settlement currency, clean opening cash and position-fill-only accounting')
         _require(bundle is not None and type(bundle.risk_observation_plan) is RecordedOrderRiskObservationPlanV1
                  and not (bundle.decision_times or bundle.business_response_plan or bundle.fee_profiles or bundle.definition_events)
-                 and bundle.scheduled_commands and bundle.recorded_reports
+                 and (execution_source is not None or bundle.scheduled_commands and bundle.recorded_reports)
                  and all(row.command.action == 'place' and row.command.reduce_only
                          for row in bundle.scheduled_commands)
                  and all(row.operation is not None and (row.operation.kind == 'position_fill'

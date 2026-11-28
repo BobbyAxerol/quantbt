@@ -111,7 +111,7 @@ def prepare_financial_stream_before(request,*,financial_clocks=(),expected_gener
     if outcome_plan is not None:
         if expected_generation is not None:
             raise OutcomeInvalid("stream action membership must be declared before original execution")
-        context[ACTION_PLAN_CONTEXT]=validate_stream_action_plan(outcome_plan,request)
+        context[ACTION_PLAN_CONTEXT]=validate_stream_action_plan(outcome_plan,request,execution_source=execution_source)
     if component.order_bundle is not None:
         context.update(order_schema=component.order_bundle.schema_version,order_execution_source=execution_source)
     return FinancialStreamBeforeV2(wire_json=_encode(dict(schema=SCHEMA,role=role,generation=generation,

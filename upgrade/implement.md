@@ -57354,6 +57354,15 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Durable native physical action receipts /2026-11-28UTC.**
+[Admission](../docs/upgrades/q121-16/PHYSICAL_ACTION_DURABLE_ADMISSION.md),
+[report](../docs/upgrades/q121-16/PHYSICAL_ACTION_DURABLE_REPORT.md) and
+[result](../docs/upgrades/q121-16/physical_action_durable_result.json).
+V6 binds the recorded stream root and requires the same action membership
+on each fresh restore. The isolated and cross controls reconcile corrected
+money, actual receipt-only append, caller bytes and interval outcomes.
+General imported, multi-currency and package restore remain OPEN.
+
 **Native recorded correction in the physical action population /2026-11-28UTC.**
 [Admission](../docs/upgrades/q121-16/PHYSICAL_ACTION_CORRECTION_ADMISSION.md),
 [report](../docs/upgrades/q121-16/PHYSICAL_ACTION_CORRECTION_REPORT.md) and

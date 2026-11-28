@@ -51,7 +51,7 @@ class NativeFinancialStreamSessionV2:
         _integer(expected_generation,"expected stream generation",0,(1<<64)-2)
         request=_request(request)
         if self._action_plan is not None:
-            validate_stream_action_plan(self._action_plan,request)
+            validate_stream_action_plan(self._action_plan,request,execution_source=self._source)
         if native_financial_module(request) is not self._module:
             raise RuntimeError("stream cannot move to a different native module")
         owner=self._open();previous=owner.financial_stream_admission_v2(expected_generation)

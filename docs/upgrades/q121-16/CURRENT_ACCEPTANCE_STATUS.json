@@ -12866,6 +12866,15 @@
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
+  "physical_action_durable": {
+    "general_status": "OPEN",
+    "report": "PHYSICAL_ACTION_DURABLE_REPORT.md",
+    "result": "physical_action_durable_result.json",
+    "result_sha256": "eccb6e51325ddb74c1a1ed27461e4c43babbfb289c96220e932eb928f76ac5c1",
+    "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "physical_action_receipt": {
     "general_status": "OPEN",
     "report": "PHYSICAL_ACTION_RECEIPT_REPORT.md",

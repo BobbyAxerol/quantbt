@@ -289,3 +289,13 @@ the action open. The original and effective cost ledgers agree across source
 and both installed targets. Imported history, durable membership, funding,
 product, multi-currency and general async composition remain OPEN.
 [Report](PHYSICAL_ACTION_CORRECTION_REPORT.md) and [result](physical_action_correction_result.json).
+
+### Durable V6 physical action membership and corrected receipt timing
+
+Before-root V6 physical action ownership, original input roster, actual
+correction, latest owner-specific receipt and full caller bytes qualify
+through repeated fresh restores under both gross margin laws. Early
+finalization and receipt-only append retain the original audit and
+properly scoped statistics. General imported, package, multi-currency,
+arbitrary native and hedge restore remain OPEN.
+[Report](PHYSICAL_ACTION_DURABLE_REPORT.md) and [result](physical_action_durable_result.json).

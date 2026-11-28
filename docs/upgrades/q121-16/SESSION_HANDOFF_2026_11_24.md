@@ -1,5 +1,14 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Durable V6 recorded receipts
+
+The current native V6 entry can bind physical action membership before
+the first order. Fresh restores preserve the original plan and caller bytes,
+reject altered membership, and keep delayed correction and exit receipts
+on their original owners. The exercised receipt-only continuation books
+zero physical fills. General restore remains open.
+[Report](PHYSICAL_ACTION_DURABLE_REPORT.md) and [result](physical_action_durable_result.json).
+
 ## Native recorded correction receipts and action outcomes
 
 The original static native book is now used to report corrected actions in
