@@ -7,7 +7,10 @@ from unittest.mock import Mock
 import pytest
 from .test_financial_execution_binding import audited,fake_header,FakeNative
 from quantbt.core.carry import CarryBundle
+from quantbt.core.financial_action import FinancialActionBindingV1, bind_stream_action
+from quantbt.core.financial_action_plan import FinancialActionPlanV2, FinancialActionScopeV1
 from quantbt.core.financial_stream_before import FinancialInputClockV2,FinancialStreamBeforeV2,prepare_financial_stream_before
+from quantbt.core.financial_stream_action import ACTION_PLAN_CONTEXT
 from quantbt.core.financial_stream_binding import FinancialExecutedBindingV2,FinancialStreamRequestBindingV2,complete_financial_stream_binding,_native_before_data
 from quantbt.core.financial_execution_binding import executed_financial_binding,is_executed_financial_binding
 from quantbt.core.financial_outcome_pages import _encode,_decode
@@ -21,8 +24,8 @@ def node(before,*,input_identity,generation,horizon):
         input_identity=input_identity,generation=generation,horizon=horizon,sealed_through=None,
         financial_events=None if generation==0 else 0,carry_events=None if generation==0 else 0,
         duplicate_inputs=None if generation==0 else 0)
-def output():
-    root=request();first=prepare_financial_stream_before(root)
+def output(outcome_plan=None):
+    root=request();first=prepare_financial_stream_before(root,outcome_plan=outcome_plan)
     a=node(first,input_identity="1"*64,generation=0,horizon=20)
     latest=replace(root,as_of=50)
     second=prepare_financial_stream_before(latest,expected_generation=0,previous=a)
@@ -33,6 +36,50 @@ def output():
     native=FakeNative(header)
     native.financial_stream_metadata_v2=lambda:deepcopy(data)
     return native,data,root,latest,first,second
+
+
+def action_plan(account=0):
+    return FinancialActionPlanV2(actions=(FinancialActionScopeV1(action_id='lifetime', accounts=(account,)),),
+                                 reporting_currency=0)
+
+
+def test_action_plan_is_bound_only_to_the_actual_original_admission():
+    plan = action_plan()
+    native, _, root, latest, first, second = output(outcome_plan=plan)
+    root_text, _, _ = _native_before_data(first, root, (), None, None, None, None)
+    assert root_text == first.wire_json.decode('ascii')
+    assert first.outcome_plan() == plan and ACTION_PLAN_CONTEXT not in second.context()[0]
+    bound = complete_financial_stream_binding(native)
+    assert bound.request.outcome_plan() == plan and bound.request.closing_ns == latest.as_of
+    assert pickle.loads(pickle.dumps(bound)).request.outcome_plan() == plan
+    context, observations = second.context()
+    result = _adapt_native_financial_context(native, context, bound=bound, observation_requested=observations)
+    view = bind_stream_action(result, bound, plan)
+    assert view.closed_outcomes()['closed_action']['reason'] == (
+        'closed actions require explicit finalization of the admitted financial stream'
+    )
+    with pytest.raises(OutcomeInvalid, match='original before-execution'):
+        FinancialActionBindingV1(plan=action_plan(1), executed=bound).validate()
+
+
+def test_action_plan_cannot_be_added_on_an_already_running_stream():
+    _, data, _, latest, first, second = output(outcome_plan=action_plan())
+    with pytest.raises(OutcomeInvalid, match='before original execution'):
+        prepare_financial_stream_before(latest, expected_generation=0, previous=data['admissions'][0],
+                                        outcome_plan=action_plan())
+    body = _decode(second.wire_json)
+    body['context_json'] = _encode({**second.context()[0], ACTION_PLAN_CONTEXT: first.context()[0][ACTION_PLAN_CONTEXT]}).decode('ascii')
+    with pytest.raises(OutcomeInvalid, match='before original execution'):
+        FinancialStreamBeforeV2(wire_json=_encode(body))
+
+
+def test_wrong_action_owner_is_rejected_before_any_native_owner(monkeypatch):
+    native_lookup = Mock()
+    monkeypatch.setattr(stream, 'native_financial_module', native_lookup)
+    with pytest.raises(OutcomeInvalid, match='partition every requested physical account'):
+        stream.NativeFinancialStreamSessionV2(request(), outcome_plan=action_plan(9))
+    native_lookup.assert_not_called()
+
 
 def test_root_and_suffix_keep_distinct_before_roles_and_native_predecessor():
     native,data,root,latest,first,second=output()

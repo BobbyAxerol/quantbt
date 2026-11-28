@@ -1,5 +1,23 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Financial stream action ownership /35, 28 November 2026 UTC.**
+[Report](STREAM_ACTION_OWNERSHIP_REPORT.md), [result](stream_action_ownership_result.json) and [admission](STREAM_ACTION_OWNERSHIP_ADMISSION.md).
+The existing native stream binds its action plan at the original admission.
+Restore retains that plan and full 1 MiB caller state. Final reporting follows
+the admitted input chain and outstanding client reports. Order reserves now
+block only the physical owner of their order. The saved two-owner native book
+reports the closed +18 action and the separate open reserve action.
+All three current software targets pass 3,174 strict pure tests. The six
+financial lifetimes use 30 original fills. The reserve counterexample adds two
+more fills. All 16 returns read cold on each target. Host scratch cleanup is complete. The inherited custody status is recorded in the report. General outcome, restore, margin, partial, async, FX and
+hedge remain OPEN. No CI, release, push or default promotion.
+See the private `stream-action-ownership-35/exit-custody.json` after terminal
+custody. Preserve the initial wrong reserve oracle, the stopped pre-append
+restores, the interrupted passive reader and all original raw books.
+Keep the earlier missing Rust boundaries, opt-in Nautilus owned stop and
+declared simulated OHLC/OLHC paths. The main arbitrage, orderbook and FFI phases
+remain held.
+
 **Latest live risk/protection /34, 28 November 2026 UTC, tests and scratch cleanup complete:**
 [report](LIVE_ORDER_RISK_V2_REPORT.md), [result](live_order_risk_v2_result.json)
 and [admission](LIVE_ORDER_RISK_V2_ADMISSION.md).753package/750Python/544native;

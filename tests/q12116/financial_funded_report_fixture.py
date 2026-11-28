@@ -199,8 +199,10 @@ def readonly_trace(rows):
 class FundedNativeDouble(OrderNativeDouble):
     """Read-only raw fact getters, not an account, order session or engine."""
 
-    def __init__(self, header, rows, trace, events):
+    def __init__(self, header, rows, trace, events, *, has_orders=False):
         super().__init__(header, rows, events)
+        if not has_orders:
+            self.order_execution = None
         self._trace_buffer = readonly_trace(trace)
         self._visited = len(trace)
         self.trace_calls = self.visited_calls = 0
@@ -351,7 +353,7 @@ def make_funded_case(
     def fake_delegate(actual_request):
         assert actual_request is request
         events.append("fake_delegate")
-        return FundedNativeDouble(header, rows, trace, events)
+        return FundedNativeDouble(header, rows, trace, events, has_orders=order)
 
     delegate = Mock(side_effect=fake_delegate)
     native = delegate(request)

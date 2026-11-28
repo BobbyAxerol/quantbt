@@ -3,16 +3,24 @@
 An action plan is supplied before execution. It does not infer strategy groups
 from inventory or turn account equity into a closed-trade population.
 """
+from __future__ import annotations
+
 from dataclasses import dataclass, field, replace
 from fractions import Fraction
 import hashlib
 from types import MappingProxyType
+from typing import TYPE_CHECKING
 
-from .financial_execution_binding import FinancialExecutedBindingV1, prepare_financial_binding
+from .financial_execution_binding import (
+    FinancialExecutedBindingV1, executed_financial_binding, is_executed_financial_binding, prepare_financial_binding,
+)
 from .financial_outcome_pages import collect_financial_audit_pages, _decode, _encode
 from .financial_outcome_source import validate_financial_units
 from .outcome_source import OutcomeInvalid, OutcomeUnavailable
 from .financial_action_plan import FinancialActionPlanV2, FinancialActionPlanV3
+
+if TYPE_CHECKING:
+    from .financial_stream_binding import FinancialExecutedBindingV2
 
 
 def require(value,message):
@@ -40,13 +48,17 @@ class FinancialActionPlanV1:
 @dataclass(frozen=True, slots=True, kw_only=True)
 class FinancialActionBindingV1:
     plan: FinancialActionPlanV1 | FinancialActionPlanV2 | FinancialActionPlanV3
-    executed: FinancialExecutedBindingV1
+    executed: FinancialExecutedBindingV1 | FinancialExecutedBindingV2
 
     def validate(self):
-        require(type(self.plan) in (FinancialActionPlanV1, FinancialActionPlanV2, FinancialActionPlanV3) and type(self.executed) is FinancialExecutedBindingV1,
+        require(type(self.plan) in (FinancialActionPlanV1, FinancialActionPlanV2, FinancialActionPlanV3)
+                and is_executed_financial_binding(self.executed),
                 'typed action plan and actual executed binding required')
         self.plan.identity
         self.executed.validate()
+        if type(self.executed) is not FinancialExecutedBindingV1:
+            require(self.executed.request.outcome_plan() == self.plan,
+                    'stream action plan differs from the original before-execution membership')
 
 
 def prepare_financial_action(plan,request):
@@ -69,6 +81,15 @@ def bind_financial_action(result,before):
     binding=FinancialActionBindingV1(plan=plan,executed=executed)
     binding.validate()
     return replace(result,metadata=MappingProxyType({**result.metadata,'financial_action_binding_v1':binding}))
+
+
+def bind_stream_action(result, executed, expected_plan):
+    """Publish only membership read from the actual native stream root."""
+    plan = executed.request.outcome_plan()
+    require(plan == expected_plan, 'native stream root lacks the submitted action membership')
+    binding = FinancialActionBindingV1(plan=plan, executed=executed)
+    binding.validate()
+    return replace(result, metadata=MappingProxyType({**result.metadata, 'financial_action_binding_v1': binding}))
 
 
 def _rows(pages,name):
@@ -149,9 +170,11 @@ def _financial_action_context(result):
     if binding is None: raise OutcomeUnavailable('explicit before-execution whole-request action plan is not present')
     require(type(binding) is FinancialActionBindingV1,'typed financial action binding required')
     binding.validate()
-    executed=result.metadata.get('financial_execution_binding_v1')
+    executed=executed_financial_binding(result.metadata)
     require(executed==binding.executed,'action execution binding mismatch')
     executed.validate_native(result.native)
+    if type(executed) is not FinancialExecutedBindingV1 and not executed.request.to_metadata()['finalized']:
+        raise OutcomeUnavailable('closed actions require explicit finalization of the admitted financial stream')
     metadata=result.metadata
     require(metadata.get('backend')=='rust' and metadata.get('financial_contract')=='native_currency_v1'
         and metadata.get('retention')=='audit' and metadata.get('valuation_asof_ns')==executed.request.closing_ns,

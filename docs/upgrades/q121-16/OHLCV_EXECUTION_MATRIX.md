@@ -1,5 +1,17 @@
 # Current OHLCV execution and reporting matrix
 
+**Financial stream action ownership /35, 28 November 2026 UTC.**
+[Report](STREAM_ACTION_OWNERSHIP_REPORT.md), [result](stream_action_ownership_result.json) and [admission](STREAM_ACTION_OWNERSHIP_ADMISSION.md).
+
+| Surface | Ownership and clock | Qualified result |
+|---|---|---|
+| Static native event-driven audited action plan | Explicit physical-account scope. Native order ID, reservation ID and currency join to the order owner. | A profitable flat account closes with net +18 while the other account has a working limit and reserve 2. |
+| Native financial stream with `outcome_plan` | Opt-in original root membership, durable checkpoint and explicit finalization. | Two separate financial owners keep correction and funding costs through append/restore. Two spot packages keep client receipt and physical settlement distinct. |
+
+This preserves the existing separate streams and default endpoint behaviors.
+Shared physical-account allocations, cross collateral with independent hedge
+inventory and broad automatic outcome authority remain OPEN. Local scratch cleanup is complete. See the report for the inherited custody status.
+
 **Current opt-in financial risk/protection candidate /34:**
 [report](LIVE_ORDER_RISK_V2_REPORT.md), [result](live_order_risk_v2_result.json).
 The following rows use the existing `event_driven(input_mode="orders",

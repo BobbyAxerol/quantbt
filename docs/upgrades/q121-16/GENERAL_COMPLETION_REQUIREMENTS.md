@@ -47,3 +47,15 @@ lineage remain OPEN, as do arbitrary partial/async/FX/product/durable compositio
 V2gross price observations do not add automatic liquidation or ownership laws.
 Historical failed/missing books and external inherited custody gaps are retained.
 Full program completion remains false; main arbitrage/orderbook/FFI stay held.
+
+## Scoped action stream progress /35
+
+[Report](STREAM_ACTION_OWNERSHIP_REPORT.md), [result](stream_action_ownership_result.json) and [admission](STREAM_ACTION_OWNERSHIP_ADMISSION.md).
+R2/R2B/R3/R5/R8/R10 advance through before-root action membership,
+fresh-process restore, late input admission, actual paid funding revision,
+corrected fill basis and asynchronous package terminal reporting. The
+physical order reserve scope bug is reproduced and repaired on one unchanged
+book. Current source, wheel and sdist software evidence is complete. Terminal
+custody remains separate. Shared physical-owner strategy/package membership,
+independent hedge/cross margin, general retention and broader product/FX
+combinations remain OPEN.

@@ -1,5 +1,21 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**Financial stream action ownership /35, 28 November 2026 UTC.**
+[Report](STREAM_ACTION_OWNERSHIP_REPORT.md), [result](stream_action_ownership_result.json) and [admission](STREAM_ACTION_OWNERSHIP_ADMISSION.md).
+Opt in by passing the existing `outcome_plan` to
+`NativeFinancialStreamSessionV2(root_request, outcome_plan=plan)`.
+When restoring, pass the same original root request, plan, full checkpoint SHA
+and caller codec. A plan cannot be attached using a later request or suffix.
+After admitting the intended scope, use `result(finalize=True)`. Order and
+financial obligations still determine whether an action is closed. Earlier
+chunks have no available closed-action population.
+
+The corrected reserve reporting reads existing audited native books. The
+order-level reserve ownership witness changes the report identity when reserve
+rows exist. Keep original reports when reproducing the old acceptance run.
+Legacy OHLCV endpoints and ordinary portfolio close-target keep their existing
+default contracts. CI and release are separate.
+
 **34 live-risk/protection local candidate:** [report](LIVE_ORDER_RISK_V2_REPORT.md)
 and [result](live_order_risk_v2_result.json) bind core3765a489/native17c0ea9c41b.
 Keep ordinary defaults; opt in with `OrderRiskObservationPlanV2` and a declared

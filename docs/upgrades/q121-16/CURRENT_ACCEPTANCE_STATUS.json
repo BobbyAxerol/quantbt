@@ -10688,7 +10688,7 @@
   },
   "general_completion_requirement_register": {
     "path": "docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md",
-    "sha256": "e474ad022ba3db14db3dd78b3d52f5b10930cf7ba8923a42957961b3290ec6e5"
+    "sha256": "1994653eab9bec68a3f60d4e703be82045ff120c3872fdfa01c5789cd5979498"
   },
   "general_installed_qualification": {
     "ci_release": false,
@@ -14489,6 +14489,15 @@
     "stopped_original_audit_authorities": 1,
     "total_original_packets_cold": 42,
     "whole_general_outcome_complete": false,
+    "whole_requested_program_complete": false
+  },
+  "stream_action_ownership": {
+    "full_inherited_custody_passed": false,
+    "report": "docs/upgrades/q121-16/STREAM_ACTION_OWNERSHIP_REPORT.md",
+    "result": "docs/upgrades/q121-16/stream_action_ownership_result.json",
+    "result_sha256": "91ebc8fcfff70429b7f75989a3f5a9e0a7c19612cca1ce8f65072ee99452e325",
+    "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
   "tests": {

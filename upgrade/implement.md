@@ -57354,6 +57354,23 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Financial stream action ownership /2026-11-28UTC.**
+[Admission](../docs/upgrades/q121-16/STREAM_ACTION_OWNERSHIP_ADMISSION.md),
+[report](../docs/upgrades/q121-16/STREAM_ACTION_OWNERSHIP_REPORT.md) and
+[result](../docs/upgrades/q121-16/stream_action_ownership_result.json).
+The native action reader now assigns working order reserves to the native
+order's owner. The original reserve control reports one closed account action
+with +18 net and one open account, using the same retained native book.
+Optional stream action membership is bound before execution and retained
+through fresh-process restore. Corrected linear fills and funding produce
++8/−22, and two client packages settle +22.50/−13.50 after received terminal
+reports. The source, wheel and rebuilt sdist wheel pass 3,174 pure tests each,
+16 cold original returns per target, 51 historical books and 153 checkpoint
+views. Terminal scratch cleanup is complete. The inherited custody gate stays
+separate. General outcome,
+restore, native margin, partial, async, FX and hedge remain OPEN.
+CI, release, push and default promotion remain held.
+
 **Live native risk and protective handoff /2026-11-28UTC, tests and scratch cleanup complete.**
 [Admission](../docs/upgrades/q121-16/LIVE_ORDER_RISK_V2_ADMISSION.md),
 [report](../docs/upgrades/q121-16/LIVE_ORDER_RISK_V2_REPORT.md),

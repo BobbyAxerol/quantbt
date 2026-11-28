@@ -4,6 +4,7 @@ import hashlib
 from .financial_execution_binding import _component,_request_identity,_sha,_integer
 from .financial_outcome_pages import _encode,_decode
 from .financial_reporting_context import prepare_financial_reporting_context
+from .financial_stream_action import ACTION_PLAN_CONTEXT,decode_stream_action_plan,validate_stream_action_plan
 from .outcome_source import OutcomeInvalid
 
 SCHEMA="quantbt.financial.stream_before.v2"
@@ -65,6 +66,10 @@ class FinancialStreamBeforeV2:
         if type(data["context_json"]) is not str:raise OutcomeInvalid("retained reporting context required")
         context=_decode(data["context_json"].encode("ascii"))
         if context.get("valuation_asof_ns")!=data["closing_ns"]:raise OutcomeInvalid("reporting context horizon mismatch")
+        if ACTION_PLAN_CONTEXT in context:
+            if data["generation"] != 0:
+                raise OutcomeInvalid("stream action membership must be declared before original execution")
+            decode_stream_action_plan(context[ACTION_PLAN_CONTEXT])
         return data
     def validate(self):
         self._fields();_sha(self.identity,"before witness")
@@ -74,6 +79,9 @@ class FinancialStreamBeforeV2:
         for key in ("currency_units","instrument_units"):context[key]=tuple(tuple(row) for row in context[key])
         if "financial_transport_capabilities" in context:context["financial_transport_capabilities"]=tuple(context["financial_transport_capabilities"])
         return context,data["observation_requested"]
+    def outcome_plan(self):
+        context,_=self.context()
+        return decode_stream_action_plan(context[ACTION_PLAN_CONTEXT]) if ACTION_PLAN_CONTEXT in context else None
     def __reduce__(self):
         self.validate();return _restore_before,(self.wire_json,self.identity)
 
@@ -82,7 +90,8 @@ def _restore_before(wire,identity):
     if value.identity!=identity:raise OutcomeInvalid("transported stream witness mismatch")
     return value
 
-def prepare_financial_stream_before(request,*,financial_clocks=(),expected_generation=None,previous=None,execution_source="native"):
+def prepare_financial_stream_before(request,*,financial_clocks=(),expected_generation=None,previous=None,
+                                    execution_source="native",outcome_plan=None):
     component,transport=_component(request)
     if component is None:raise OutcomeInvalid("financial stream requires exact audited native request")
     clocks=_clocks(financial_clocks)
@@ -99,6 +108,10 @@ def prepare_financial_stream_before(request,*,financial_clocks=(),expected_gener
         prior_before=previous.get("before_sha256");prior_input=previous.get("input_identity")
         _sha(prior_before,"predecessor before");_sha(prior_input,"predecessor input")
     context=prepare_financial_reporting_context(request)
+    if outcome_plan is not None:
+        if expected_generation is not None:
+            raise OutcomeInvalid("stream action membership must be declared before original execution")
+        context[ACTION_PLAN_CONTEXT]=validate_stream_action_plan(outcome_plan,request)
     if component.order_bundle is not None:
         context.update(order_schema=component.order_bundle.schema_version,order_execution_source=execution_source)
     return FinancialStreamBeforeV2(wire_json=_encode(dict(schema=SCHEMA,role=role,generation=generation,
@@ -113,6 +126,6 @@ def _native_before_data(before,request,clocks,expected_generation,parent_before,
     source=data["execution_source"] if execution_source is None else execution_source
     previous=None if expected_generation is None else dict(generation=expected_generation,before_sha256=parent_before,input_identity=parent_input)
     rebuilt=prepare_financial_stream_before(request,financial_clocks=clocks,expected_generation=expected_generation,
-        previous=previous,execution_source=source)
+        previous=previous,execution_source=source,outcome_plan=before.outcome_plan())
     if rebuilt!=before:raise OutcomeInvalid("stream request/context changed before native admission")
     return before.wire_json.decode("ascii"),source,_clocks(clocks)

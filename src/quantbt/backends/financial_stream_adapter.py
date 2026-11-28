@@ -4,6 +4,8 @@ import hashlib
 from ..core.financial_execution_binding import _component,_integer,_sha
 from ..core.financial_replay import native_financial_module
 from ..core.financial_stream_binding import prepare_financial_stream_before,complete_financial_stream_binding
+from ..core.financial_stream_action import validate_stream_action_plan
+from ..core.financial_action import bind_stream_action
 from ..core.financial_outcome_pages import _encode
 from .financial_replay_adapter import _adapt_native_financial_context
 
@@ -33,11 +35,11 @@ class NativeFinancialStreamSessionV2:
     their existing received-only native views. This object is not a strategy
     context and never replays a prefix to repair a reporting failure.
     """
-    def __init__(self,request,*,execution_source="native"):
+    def __init__(self,request,*,execution_source="native",outcome_plan=None):
         request=_request(request)
-        before=prepare_financial_stream_before(request,execution_source=execution_source)
+        before=prepare_financial_stream_before(request,execution_source=execution_source,outcome_plan=outcome_plan)
         module=native_financial_module(request);require_stream_support(module)
-        self._module=module;self._source=execution_source;self._last_native=None
+        self._module=module;self._source=execution_source;self._last_native=None;self._action_plan=before.outcome_plan()
         self._owner=module.NativeFeedbackSessionCore.from_financial_stream_v2(request,before)
         self._closed=False
     def _open(self):
@@ -48,6 +50,8 @@ class NativeFinancialStreamSessionV2:
     def append(self,request,*,financial_clocks=(),expected_generation):
         _integer(expected_generation,"expected stream generation",0,(1<<64)-2)
         request=_request(request)
+        if self._action_plan is not None:
+            validate_stream_action_plan(self._action_plan,request)
         if native_financial_module(request) is not self._module:
             raise RuntimeError("stream cannot move to a different native module")
         owner=self._open();previous=owner.financial_stream_admission_v2(expected_generation)
@@ -73,7 +77,8 @@ class NativeFinancialStreamSessionV2:
         context.update(financial_stream_schema=2,financial_stream_generation=len(data["admissions"])-1,
             financial_stream_finalized=data["finalized"],financial_stream_execution_source=data["execution_source"])
         try:
-            return _adapt_native_financial_context(native,context,bound=binding,observation_requested=observations)
+            result=_adapt_native_financial_context(native,context,bound=binding,observation_requested=observations)
+            return bind_stream_action(result,binding,self._action_plan) if self._action_plan is not None else result
         except BaseException as error:
             try:
                 if getattr(error,"quantbt_financial_partial",None) is None:error.quantbt_financial_partial=native
@@ -89,13 +94,13 @@ class NativeFinancialStreamSessionV2:
             raise ValueError("explicit caller codec and immutable payload <=1MiB required")
         return bytes(self._open().durable_financial_stream_checkpoint_v2(caller_schema,caller_state))
     @classmethod
-    def restore(cls,root_request,checkpoint,*,expected_sha256,caller_schema,execution_source="native"):
+    def restore(cls,root_request,checkpoint,*,expected_sha256,caller_schema,execution_source="native",outcome_plan=None):
         if cls is not NativeFinancialStreamSessionV2 or type(checkpoint) is not bytes:
             raise TypeError("exact stream class and immutable checkpoint bytes required")
         _sha(expected_sha256,"expected full stream checkpoint")
         if hashlib.sha256(checkpoint).hexdigest()!=expected_sha256:
             raise ValueError("financial stream checkpoint SHA mismatch; owner not started")
-        instance=cls(root_request,execution_source=execution_source)
+        instance=cls(root_request,execution_source=execution_source,outcome_plan=outcome_plan)
         try:
             caller=bytes(instance._owner.restore_financial_stream_checkpoint_v2(checkpoint,bytes.fromhex(expected_sha256),caller_schema))
             return instance,caller

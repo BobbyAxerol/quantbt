@@ -219,3 +219,13 @@ roots retain their original producer; do not patch packet bytes or claim a
 cross-producer restore. Earlier ordinary V1and bar formats retain their scoped
 contracts. Original failed append and locked-book lifetimes stay retained without
 invented terminal returns; broad durable outcome/margin/hedge lifetimes stay OPEN.
+
+### Optional financial stream action membership
+
+`NativeFinancialStreamSessionV2` records an optional `outcome_plan` inside its
+original admission witness. Restore takes the same original root request and
+typed plan, the full trusted checkpoint SHA and the caller codec. The plan is
+part of root identity and cannot be supplied for the first time at a suffix.
+A returned stream chunk does not qualify closed actions. A finalized stream
+joins the retained partition and applies the existing actual obligation rules.
+[Stream action report](upgrades/q121-16/STREAM_ACTION_OWNERSHIP_REPORT.md).

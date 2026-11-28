@@ -411,3 +411,17 @@ flat linear continuation can still have an entry and reserved fee. The native
 financial run being COMPLETE does not mean a parent mandate or action is closed.
 V2gross prices do not grant general carry-in/correction/product/shared-owner or
 hedge/margin outcome authority. Prior V5package open net remains unavailable.
+
+### Reserve ownership and stream actions
+
+The native audited action report attributes an order reserve through the
+native order ID and reservation ID to its physical owner. Invalid masks,
+unknown resource owners and absent order authority cannot satisfy completion.
+An unrelated owner's reserve leaves a completed action eligible for the
+closed-action denominator. Win rate uses that eligible population.
+
+An opt-in native stream records the action plan at its original admission and
+requires explicit finalization before it offers a closed-action report. The
+usual cash, inventory, outstanding order, funding and client knowledge
+conditions still apply.
+[Stream action report](upgrades/q121-16/STREAM_ACTION_OWNERSHIP_REPORT.md).

@@ -493,3 +493,13 @@ readback of prior outcomes do not create a general outcome population. Missing
 terminal returns, open inventory, pending orders, reserved fees and uncompleted
 actor obligations remain distinct. General imported/corrected/funding/product/
 FX/action ownership and durable compositions remain OPEN; full program false.
+
+**Financial stream action ownership /35, 28 November 2026 UTC.**
+[Report](STREAM_ACTION_OWNERSHIP_REPORT.md), [result](stream_action_ownership_result.json) and [admission](STREAM_ACTION_OWNERSHIP_ADMISSION.md).
+The native audited physical account partitions now keep another owner's
+working or reserved order out of a completed action. The native financial
+stream retains the original action plan through the admitted chain, including
+restore. Native books and timing remain authoritative for funding, fill
+correction and packages that still await client receipt. This advances the
+named singleton/physical partition/client package contracts. The full outcome,
+restore and general native execution requirements remain OPEN.

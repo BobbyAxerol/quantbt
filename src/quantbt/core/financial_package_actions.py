@@ -3,6 +3,7 @@ import hashlib
 
 from .financial_action_cash import require
 from .financial_action_plan import FinancialActionPlanV3
+from .financial_execution_binding import executed_financial_binding
 from .financial_outcome_pages import _encode
 from .outcome_source import OutcomeInvalid, OutcomeUnavailable
 from .package_observation import validate_package_layout
@@ -56,7 +57,7 @@ def package_obligations(result, plan, pages, order_facts, order_schema):
         require(header['package_row'] == index and all(header[n] == identity[n]
                 for n in ('package_id', 'profile_revision', 'account')),
                 'native package output and original audit membership disagree')
-        require(value['as_of'] == header['as_of'] == result.metadata['financial_execution_binding_v1'].request.closing_ns,
+        require(value['as_of'] == header['as_of'] == executed_financial_binding(result.metadata).request.closing_ns,
                 'native package action horizon mismatch')
         require(output.policies[index] == 'sequential' and output.loci[index] == 'client',
                 'native package execution differs from V3 supported policy/locus')

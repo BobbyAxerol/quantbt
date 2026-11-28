@@ -1,0 +1,183 @@
+{
+  "actual_public_work": {
+    "actual_new_original_fills": 32,
+    "attributed_physical_accounts_in_verified_native_returns": 26,
+    "evidence": [
+      {
+        "native_suffix_fills": 2,
+        "path": "originals/sdist-wheel/funding/prefix",
+        "physical_accounts": 2,
+        "restored": false
+      },
+      {
+        "native_suffix_fills": 2,
+        "path": "originals/sdist-wheel/funding/suffix",
+        "physical_accounts": 2,
+        "restored": true
+      },
+      {
+        "native_suffix_fills": 4,
+        "path": "originals/sdist-wheel/package/prefix",
+        "physical_accounts": 2,
+        "restored": false
+      },
+      {
+        "native_suffix_fills": 2,
+        "path": "originals/sdist-wheel/package/suffix",
+        "physical_accounts": 2,
+        "restored": true
+      },
+      {
+        "native_suffix_fills": 2,
+        "path": "originals/source/funding/prefix",
+        "physical_accounts": 2,
+        "restored": false
+      },
+      {
+        "native_suffix_fills": 2,
+        "path": "originals/source/funding/suffix-02",
+        "physical_accounts": 2,
+        "restored": true
+      },
+      {
+        "native_suffix_fills": 4,
+        "path": "originals/source/package/prefix",
+        "physical_accounts": 2,
+        "restored": false
+      },
+      {
+        "native_suffix_fills": 2,
+        "path": "originals/source/package/suffix-02",
+        "physical_accounts": 2,
+        "restored": true
+      },
+      {
+        "native_suffix_fills": 2,
+        "path": "originals/wheel/funding/prefix",
+        "physical_accounts": 2,
+        "restored": false
+      },
+      {
+        "native_suffix_fills": 2,
+        "path": "originals/wheel/funding/suffix",
+        "physical_accounts": 2,
+        "restored": true
+      },
+      {
+        "native_suffix_fills": 4,
+        "path": "originals/wheel/package/prefix",
+        "physical_accounts": 2,
+        "restored": false
+      },
+      {
+        "native_suffix_fills": 2,
+        "path": "originals/wheel/package/suffix",
+        "physical_accounts": 2,
+        "restored": true
+      }
+    ],
+    "failed_post_restore_pre_append_instances": 2,
+    "failed_restore_evidence": [
+      {
+        "inherited_fills": 2,
+        "native_suffix_fills": 0,
+        "new_append": false,
+        "path": "originals/source/funding/suffix",
+        "restored": true
+      },
+      {
+        "inherited_fills": 4,
+        "native_suffix_fills": 0,
+        "new_append": false,
+        "path": "originals/source/package/suffix",
+        "restored": true
+      }
+    ],
+    "native_owner_constructions": 15,
+    "native_return_observations": 16,
+    "restore_publications": 8,
+    "stream_logical_lifetimes": 6,
+    "successful_stream_process_instances": 12
+  },
+  "ci_release_push_calls": 0,
+  "current_cold_books_per_target": 16,
+  "default_promotion": false,
+  "exact_core_artifacts": {
+    "sdist": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/stream-action-ownership-35/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "a943173ca10bf67af14ef0f7585ca08e8e05747d3b661f49cbc93aca4d45eba0"
+    },
+    "sdist-wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/stream-action-ownership-35/producer/artifacts-sdist-wheel-recovery/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "29d2d9a2c0e5b31215da34f27f27dad7c259ff2b6e95b1686a9365ca78d7dca5"
+    },
+    "wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/stream-action-ownership-35/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "29d2d9a2c0e5b31215da34f27f27dad7c259ff2b6e95b1686a9365ca78d7dca5"
+    }
+  },
+  "exact_native_elf_sha256": "4a5f088fc80af81d10adcd6dd81b31206035576a612fc90bf8b8a10562115ffe",
+  "exact_native_wheel_sha256": "0ea9c41b20c25c32efd1b733a4dfcf643db020aaca2970de7f873be09be7ae68",
+  "exact_prior_native_inputs": 544,
+  "external_changed_paths": 3,
+  "external_missing_paths": 15988,
+  "full_inherited_custody_passed": false,
+  "historical_checkpoint_views": 153,
+  "historical_exact_stream_reports": 9,
+  "historical_native_books": 51,
+  "historical_package_v5_monetary_readbacks": 18,
+  "legacy_v2_v3_frozen": true,
+  "native_producers": 0,
+  "nautilus": "OPT_IN_OWNED_STOP",
+  "observed_free_delta_bytes": 60792832,
+  "ohlc_paths": "DECLARED_SIMULATED_OHLC_OR_OLHC",
+  "original_rust_boundaries_missing": true,
+  "required_passed_gates": [
+    "source-proof-01",
+    "source-stream-action-guards-01",
+    "source-architecture-01",
+    "source-pure-02",
+    "build-sdist-wheel-recovery-01",
+    "installed-stream-cold-sdist-wheel-02",
+    "public-source-funding-prefix-01",
+    "public-source-funding-suffix-02",
+    "public-source-package-prefix-01",
+    "public-source-package-suffix-02",
+    "installed-pure-wheel-01",
+    "installed-wheel-funding-prefix-01",
+    "installed-wheel-funding-suffix-01",
+    "installed-wheel-package-prefix-01",
+    "installed-wheel-package-suffix-01",
+    "installed-pure-sdist-wheel-01",
+    "installed-sdist-wheel-funding-prefix-01",
+    "installed-sdist-wheel-funding-suffix-01",
+    "installed-sdist-wheel-package-prefix-01",
+    "installed-sdist-wheel-package-suffix-01",
+    "installed-reserve-cold-source-01",
+    "installed-stream-cold-source-01",
+    "installed-reserve-cold-wheel-01",
+    "installed-stream-cold-wheel-01",
+    "installed-reserve-cold-sdist-wheel-01",
+    "installed-historical-cold-01"
+  ],
+  "retained_nonpass_commands": {
+    "build-core-pair-01": "FAIL_RETAINED",
+    "installed-stream-cold-sdist-wheel-01": "NO_TERMINAL",
+    "public-source-funding-suffix-01": "FAIL_RETAINED",
+    "public-source-package-suffix-01": "FAIL_RETAINED",
+    "public-source-reserve-baseline-01": "FAIL_RETAINED",
+    "publication-data-01": "NO_TERMINAL",
+    "source-cold-reserve-01": "NO_TERMINAL",
+    "source-pure-01": "FAIL_RETAINED",
+    "source-reserve-guards-01": "NO_TERMINAL",
+    "source-reserve-guards-02": "FAIL_RETAINED"
+  },
+  "schema": "quantbt.q12116.stream-action-ownership.v1",
+  "scratch_cleanup_complete": true,
+  "scratch_remaining_bytes": 0,
+  "source_package_inputs": 754,
+  "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+  "strict_pure_per_target": 3174,
+  "terminal_custody_sha256": "42feecf8e430a16ceb4cbd021b4f367ac6563f1a3914b061c74c2037a7f4d914",
+  "whole_requested_program_complete": false
+}
