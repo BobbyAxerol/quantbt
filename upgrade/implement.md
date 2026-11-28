@@ -61140,3 +61140,54 @@ passed**, with cold controls for unreturned origins and access. The
 accepted Q121-base rerun, RI native and independent holdout remain
 open. [Phase report](../docs/upgrades/ri/ri-mode4-paired-policy.md) ·
 [Machine evidence](../docs/upgrades/ri/ri-mode4-paired-policy.json)
+
+<a id="ri-mode4-native-integration"></a>
+#### RI-07/08 follow-up — Native policy and Q121 integration
+
+**Admission.** The owner asked to finish the remaining paired-policy
+checks. Attempt `001` uses committed RI `ea926ab` and Q121 /39
+`9c2f0d7` in isolated Git objects. Its local custody is closed and
+inherited custody remains open. Q121 /40 is a separate advancing
+candidate. Detached capture remains `f2636b3`. The only overlapping
+tracked path is the unified plan. Shared contracts include order
+execution and money, QMS observer receipts and candidate lineage.
+Q121 owns native finance and capture. RI owns gate application and
+its read-side evidence. Apply Q121 first, then RI, and keep the
+validated snapshot separate from both owners' working branches.
+
+Use the committed Q121 native21 wheel and the existing single-symbol
+Mode 4 carried `order_commands` route. Register one synthetic native
+C0/C1 pair using the same RI gate, clock, roster, market, fees, funding,
+candidate budget and metric as the Python pair. Keep native calibration
+and both study arms within the same native family. Record both
+continuous accounts and all original order/fill, decision, observer
+and trial records. Verify causality and independent arithmetic without
+outcome-driven tuning. Run affected source and isolated direct/rebuilt
+core consumer checks on the exact synchronized candidate. Independent
+confirmation still requires a reviewed untouched corpus, current grant,
+cutoff and an independent reviewer.
+
+One worker, 448 MiB peak including 64 MiB retained, 1 GiB command RSS,
+180 seconds per command and 5 GiB disk reserve. Only the exact ignored
+`upgrade/private/ri/RI-12/mode4-native-integration-01/attempt-001/scratch`
+is disposable. It contains temporary merge objects, isolated installs,
+source staging, fixtures and caches. Preserve prior receipts, exact
+artifacts, original account evidence and logs.
+[Previous RI pair](#ri-mode4-paired-policy) · [Forward guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+[Qualification](#ri-12)
+
+**Exit.** Both actual Rust policy arms returned all five registered
+origins, 40 aligned ordered attempts, 19 observer evaluations and
+96 original fills per arm. The original fill fees reconcile. The
+mixed-efficiency fallback leaves actual choices unchanged on this
+cohort and the terminal equity contrast is 0 USD. Cold comparison
+with the original Python pair preserves the recorded fill economics
+and complete account arrays within the registered numerical tolerance.
+**790 synchronized source tests passed.** The historic endpoint pin
+case is covered by exact synchronized file and accessor checks.
+Both isolated core consumers preserve the RI Research, Quick and APF
+outputs, load the exact native ELF and verify the installed gate.
+The Q121 /39 scope is local and inherited custody remains open.
+Independent confirmation is blocked on an untouched manifest, grant,
+cutoff and reviewer. [Native and synchronized report](../docs/upgrades/ri/ri-mode4-native-integration.md) ·
+[Machine evidence and cleanup](../docs/upgrades/ri/ri-mode4-native-integration.json)
