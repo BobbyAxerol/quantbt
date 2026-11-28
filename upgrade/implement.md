@@ -62575,7 +62575,7 @@ requires no further decision. Release requires its own approval.
 <a id="ri-follow-on-ten-phases"></a>
 ### RI follow-on conformance — Ten proposed phases, fifty steps
 
-**Status** `APPROVED / IN_PROGRESS`. The owner renewed the local
+**Status** `LOCAL_SCOPE_COMPLETE / ORIGINAL_EVIDENCE_OPEN`. The owner renewed the local
 10-phase and 50-step goal and requested that the new package follow
 the work already underway. The previous package records its exit at
 RI `01e175f`. Start this approved scope at phase 1. At entry, 132
@@ -62585,6 +62585,13 @@ and reuse exact equivalent receipts.
 [Previous package](#ri-next-ten-phases) ·
 [Requirement register](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide delivery levels](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#v12-delivery)
+
+The ten phases and fifty approved local steps have verified exits.
+The /58 handoff preserves 41 unestablished guide rows and the
+recorded external gates. The next approved package begins at its
+phase 1.
+[Final local handoff](#ri-follow-on-p10-handoff) ·
+[Next approved package](#ri-next-local-goal-10x5)
 
 **Parallel checkpoint.** At planning, Q121 /49 `4ec2901` is the latest
 terminal source checked. The pending shared spot package work touches the
@@ -63223,6 +63230,32 @@ approval. Phase 10 has advance approval.
 <a id="ri-follow-on-p10-handoff"></a>
 #### Phase 10 — RI-12 differential qualification and rollback rehearsal
 
+**Entry** `IN_PROGRESS` after RI `542d4c8`. Pin the prior accepted
+local handoff, all nine follow-on receipts and the current Q121
+terminal /57 `2a4ddcc`. Qualify the cumulative RI code in an
+isolated source candidate and exact local installations. Rerun
+affected pure diagnostics, archive and rights regressions, and cold
+the original Quick, Research, APF and frozen Mode 5 cases. Rehearse
+prior → candidate → prior through isolated wheel installations
+with default and opt-in read paths and exact import origins. Match
+evidence hashes and record historical receipts by the scope for
+which they remain qualified. Preserve missing original evidence
+and inherited Q121 open items. Native receipt and clock work in
+progress belongs to Q121. The common plan hunks are separate.
+Compose Q121 first. Reserve 224 MiB incremental including 56 MiB
+retained, one worker, 2 GiB RSS, 600 seconds per command and the
+5 GiB reserve. Disposable paths are the isolated Git/source, build
+and consumer directories, rollback rehearsal and test caches.
+[Prior local handoff](../docs/upgrades/ri/ri-goal-p10-final-local.md)
+
+**Terminal refresh.** Q121 /58 `66b7ee5` adds receipt-bound
+physical action closure and the public `FinancialActionPlanV6`
+export. Q121 owns these financial contracts. Compare the public
+import and clock boundaries before composing the same RI code.
+The /57 differential and rollback receipts remain intact. Rebuild
+and rerun the same local scope on /58 with a separately reviewed
+scratch inventory.
+
 46. Freeze the post-package candidate against the previous local
     handoff and identify the changed public contracts and invalidated
     prior receipts by tuple.
@@ -63244,6 +63277,26 @@ qualified scope and inputs.
 [Qualification and handoff](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) ·
 [Governance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
 INT-01/03, ACC-01/02/06, V12-64.
+
+**Local exit and open evidence.** The cumulative candidate on
+Q121 /58 preserves the twelve cold readbacks and three original
+legacy dossier identities across source, wheel and sdist-rebuilt
+wheel. All three environments pass 192 cases on each of /57 and
+/58. The current candidate imports the Q121-owned V6 action plan;
+the rollback reinstalls the older exact wheel and preserves the
+original dossier and WFO defaults. The guide audit checks 216
+bindings, 57 preceding receipts and 85 exact evidence assertions.
+The final register holds 175 scoped and 41 unestablished rows.
+Both cleanup passes leave zero scratch and verify 179 and 191
+protected paths. **Debt** for broader installed profiles and
+whole WFO belongs to RI/Q121. **Gaps** for holdout, physical
+execution, original observers, portable runtime state, pilot
+families and inherited custody retain their recorded owners.
+This closes the local follow-on scope. Begin the next approved
+10-phase package from phase 1. The separately approved external
+gates keep their recorded dispositions.
+[Phase report](../docs/upgrades/ri/ri-follow-on-p10-differential-qualification.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-follow-on-p10-differential-qualification.json)
 
 <a id="ri-next-local-goal-10x5"></a>
 ### RI additional local goal — Ten phases, fifty steps

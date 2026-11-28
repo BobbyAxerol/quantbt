@@ -1596,6 +1596,56 @@
         "coverage.2.status": "SCOPED_PASS"
       },
       "level": "SCOPED"
+    },
+    "follow-on-differential-local-qualification": {
+      "receipt": "docs/upgrades/ri/ri-follow-on-p10-differential-qualification.json",
+      "receipt_sha256": "746d4e8bc8e9f8e6774e9b0341cd258b7bc3ee8be187b16bc247c1b372a18f51",
+      "source_artifact_pins": {
+        "baseline": {
+          "ri": "542d4c8e4b3fab90e5216d52930718e77fda7cd4",
+          "q121": "66b7ee553ce70f01534f4f5e8ad169b58de80846",
+          "candidate_commit": "d0ad0ac7cdf3bf9f9f918c982894afeb3ca0aa02",
+          "candidate_tree": "09d02b93997b90cd8f04ece521cb1c488ba0dc0a",
+          "source_pack": {
+            "sha256": "bb3fa5a46203fa9fde9785dd289012f6cd7bd6c8a0deb87498c85afed5410a67",
+            "bytes": 1399845,
+            "candidate_commit": "d0ad0ac7cdf3bf9f9f918c982894afeb3ca0aa02",
+            "candidate_tree": "09d02b93997b90cd8f04ece521cb1c488ba0dc0a",
+            "exact_parents": [
+              "66b7ee553ce70f01534f4f5e8ad169b58de80846",
+              "542d4c8e4b3fab90e5216d52930718e77fda7cd4"
+            ]
+          }
+        },
+        "rollback": {
+          "prior": {
+            "module_count": 794,
+            "wheel_sha256": "356970bb49041e47ad01631c9a14ba8b0a04d3bb49804cdb0aa47f5a2f1a3e15",
+            "legacy_sha256": "10811d2aed0dcf9dfe37fd86f30b273b433a0f97587fb422aa36eedabc7ad428"
+          },
+          "candidate": {
+            "module_count": 809,
+            "wheel_sha256": "46d599e597b5f9837052bbf18875beed5fe83479f76d73d4aaed852abc5abac0",
+            "legacy_sha256": "10811d2aed0dcf9dfe37fd86f30b273b433a0f97587fb422aa36eedabc7ad428"
+          },
+          "rollback": {
+            "module_count": 794,
+            "wheel_sha256": "356970bb49041e47ad01631c9a14ba8b0a04d3bb49804cdb0aa47f5a2f1a3e15",
+            "legacy_sha256": "10811d2aed0dcf9dfe37fd86f30b273b433a0f97587fb422aa36eedabc7ad428"
+          }
+        }
+      },
+      "path": "QuantBT diagnostics public archive and installed rollback routes",
+      "contract_profile": "Two isolated Q121 baselines with exact source/wheel/sdist regressions and local reversal",
+      "data_role": "authorized engineering archives and separate synthetic controls",
+      "oracle": "216 assertions bound to guide and receipts; rollback reads original dossiers and default WFO config",
+      "observed": "192 cases per environment on Q121 /57 and /58; matching old dossier output, current failures and rollback",
+      "exact_receipt_pointers": {
+        "coverage.0.status": "SCOPED_PASS",
+        "coverage.1.status": "SCOPED_PASS",
+        "coverage.2.status": "SCOPED_PASS"
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -4126,11 +4176,12 @@
         "RI-12"
       ],
       "expected": "Approved baseline source/wheel/import mapping and actual symbols, no duplicate authority",
-      "status": "UPSTREAM_OR_BASELINE_ONLY",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "REUSE_REQUIRED",
       "evidence": [
-        "baseline"
+        "baseline",
+        "follow-on-differential-local-qualification"
       ],
       "open_items": {
         "owners": [
@@ -4142,7 +4193,8 @@
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
         "prior_open_receipts": [],
-        "scope_completion": "Admitted slice only"
+        "scope_completion": "Admitted slice only",
+        "differential_scope": "Differential mapped all 216 guide rows and verified 57 prior evidence references plus installed receipts. Historical finding-level remap is in the next approved package."
       },
       "ri01_evidence_refs": [
         "RI-01/ARTIFACTS",
@@ -4197,7 +4249,8 @@
         "quick-package",
         "research-package",
         "apf-package",
-        "current-controls"
+        "current-controls",
+        "follow-on-differential-local-qualification"
       ],
       "open_items": {
         "owners": [
@@ -4208,7 +4261,8 @@
           "RI-01": "Wider claim requires current owner/candidate linkage at RI-12.",
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "differential_scope": "Scope and public default routes verified with identical legacy artifacts across original/candidate/rollback. Native compatibility remains profile-specific."
       },
       "ri01_evidence_refs": [
         "RI-01/completed_reporting_apf_rights_and_information_vintages",
@@ -4417,11 +4471,12 @@
         "RI-12"
       ],
       "expected": "Acceptance-data & coverage manifest with opening state, valid scope, independent oracle and known limitations",
-      "status": "UPSTREAM_OR_BASELINE_ONLY",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "REUSE_REQUIRED",
       "evidence": [
-        "baseline"
+        "baseline",
+        "follow-on-differential-local-qualification"
       ],
       "open_items": {
         "owners": [
@@ -4432,7 +4487,8 @@
           "RI-01": "Wider claim requires current owner/candidate linkage at RI-12.",
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "differential_scope": "Source, wheel and rebuilt wheel exact across local supported profiles; release qualification requires broader scope."
       },
       "ri01_evidence_refs": [
         "RI-01/QUICK_PROTOCOL"
@@ -4447,11 +4503,12 @@
         "RI-12"
       ],
       "expected": "Test/benchmark budget frozen, no unapproved phase scope/default change",
-      "status": "UPSTREAM_OR_BASELINE_ONLY",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "REUSE_REQUIRED",
       "evidence": [
-        "baseline"
+        "baseline",
+        "follow-on-differential-local-qualification"
       ],
       "open_items": {
         "owners": [
@@ -4462,7 +4519,8 @@
           "RI-01": "Wider claim requires current owner/candidate linkage at RI-12.",
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "differential_scope": "Current default and optional local routes pass exact artifact and original archive comparison."
       },
       "ri01_evidence_refs": [
         "RI-01/ADMISSION_CUSTODY"
@@ -4573,7 +4631,8 @@
         "reset-panel",
         "current-controls",
         "public-mode5-reset",
-        "public-mode5-continuous"
+        "public-mode5-continuous",
+        "follow-on-differential-local-qualification"
       ],
       "open_items": {
         "owners": [
@@ -4583,7 +4642,8 @@
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
         "prior_open_receipts": [],
-        "mode5_scope": "Public descriptive reset and continuous legacy pct-equity readbacks are qualified. Additional providers and regime-conditioned selection remain open."
+        "mode5_scope": "Public descriptive reset and continuous legacy pct-equity readbacks are qualified. Additional providers and regime-conditioned selection remain open.",
+        "differential_scope": "Denied data rights, stale publication, incompatible checkpoint and missing stress data reach their scoped verdict gates."
       }
     },
     {
@@ -7835,7 +7895,8 @@
         "transition",
         "current-controls",
         "public-mode5-reset",
-        "follow-on-dossier-publication"
+        "follow-on-dossier-publication",
+        "follow-on-differential-local-qualification"
       ],
       "open_items": {
         "owners": [
@@ -7850,7 +7911,8 @@
         },
         "prior_open_receipts": [],
         "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open.",
-        "dossier_publication_scope": "Installed tables, digests and null reasoning all retained. Broader family scope remains open."
+        "dossier_publication_scope": "Installed tables, digests and null reasoning all retained. Broader family scope remains open.",
+        "differential_scope": "Output-to-verdict chain verified on installed Quick, Research, APF and frozen runtime fixtures; original families remain open."
       },
       "guide_gate": "P1",
       "ri01_evidence_refs": [
