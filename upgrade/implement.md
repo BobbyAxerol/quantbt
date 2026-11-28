@@ -61903,6 +61903,31 @@ catalogue and final acceptance gates remain open.
 [Report](../docs/upgrades/ri/ri-quick-headless.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-quick-headless.json)
 
+<a id="ri-open-evidence-48"></a>
+#### RI-05/09/10/12 open original-evidence review on Q121 /48
+
+**Admission.** Check the exact local /48 terminal and retained
+synthetic source-window books for adoption into the remaining RI
+liquidation, risk and slot gates. Inspect the frozen confirmation
+binding metadata only. Reconcile current RI machine receipts and
+owners before the final handoff. Use one worker, 240 seconds,
+16 MiB incremental disk, a 5 GiB reserve and zero scratch.
+No native account, optimizer, evaluation outcome or build is needed.
+Q121 retains source-window, resource and restoration ownership. RI
+owns scoped adoption and the eligibility decision for RI gates.
+[RI-05](#ri-05) · [RI-09](#ri-09) · [RI-10](#ri-10) · [RI-12](#ri-12)
+
+**Review complete.** Verified 249 paths, including 210 owner-retained
+original members, and the exact core and native artifacts. The liquidation
+book is eligible as a terminal coverage control. The position outcome
+remains unavailable in the original producer records. The archive does
+not supply the registered, matched slot-policy and full resource roster.
+Confirmation binding metadata still has zero opened outcomes and zero
+looks. No scratch was created. The evidence paydown and dependency
+owners are recorded by gate.
+[Original-evidence review](../docs/upgrades/ri/ri-open-evidence-q121-48.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-open-evidence-q121-48.json)
+
 #### Remaining work after this exit
 
 | Gate | Work and acceptance | Owner or prerequisite |
