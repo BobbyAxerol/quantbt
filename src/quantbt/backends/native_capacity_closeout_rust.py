@@ -34,6 +34,7 @@ def register_system_orders(projection,step):
     owner=projection.owner;w=step.closeout
     if w is None:return
     normalized=[]
+    offset = owner.window.start if getattr(owner, '_bar_input_uses_native_window', False) else 0
     for bar,execution,point in w['orders']:
         oid,actor,symbol,side,quantity,price,ordinary,additional,turnover=execution
         public=projection.system_ids.get(oid)
@@ -44,7 +45,7 @@ def register_system_orders(projection,step):
         actor=owner._owned_projection.name(actor)
         strategy=None if actor=='__account__' else actor
         if bar==step.bar_index:
-            projection.creators[oid]=OrderCommand(timestamp=owner.idx[bar],symbol=owner.symbols[symbol],
+            projection.creators[oid]=OrderCommand(timestamp=owner.idx[bar + offset],symbol=owner.symbols[symbol],
                 side=OrderSide.BUY if side>0 else OrderSide.SELL,order_type=OrderType.MARKET,
                 qty=quantity,tif=TimeInForce.IOC,reduce_only=True,order_id=public,strategy_id=strategy,
                 metadata=dict(system_execution='liquidation_closeout_v2',liquidation_reason=w['reason'],
@@ -52,10 +53,10 @@ def register_system_orders(projection,step):
                     additional_liquidation_fee=additional,fill_reason='liquidation'))
         normalized.append(dict(bar=bar,order_id=public,strategy_id=strategy,symbol=symbol,side=side,
             quantity=quantity,price=price,ordinary_fee=ordinary,additional_fee=additional,
-            turnover=turnover,point=_trace(owner,bar,point)))
+            turnover=turnover,point=_trace(owner,bar + offset,point)))
     owner._capacity_closeout=dict(schema='quantbt.capacity-closeout-progress.v2',
         native_origin='COMMITTED_FULLSESSION_V2',triggered_bar=w['triggered_bar'],reason=w['reason'],
-        trigger_point=_trace(owner,w['triggered_bar'],w['trigger_point']),
+        trigger_point=_trace(owner,w['triggered_bar'] + offset,w['trigger_point']),
         trigger_positions=w['trigger_positions'],trigger_prices=w['trigger_prices'],
         trigger_equity=w['trigger_equity'],trigger_fill_count=w['trigger_fill_count'],
         complete=w['complete'],completed_bar=w['completed_bar'],last_attempt_bar=w['last_attempt_bar'],

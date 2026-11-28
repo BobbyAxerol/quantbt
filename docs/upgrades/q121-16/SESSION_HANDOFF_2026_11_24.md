@@ -1,5 +1,12 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Explicit native OHLCV closeout in source windows /53, 28 November 2026 UTC.**
+[Report](EXPLICIT_BAR_SOURCE_WINDOW_CLOSEOUT_REPORT.md), [result](explicit_bar_source_window_closeout_result.json) and [admission](EXPLICIT_BAR_SOURCE_WINDOW_CLOSEOUT_ADMISSION.md).
+Keep the source-window timestamp mapping and result-local accounting
+index explicit. Verify finalized stream authority, original forced fills
+and the separate post-flat writeoff. The source, wheel and sdist-derived
+wheel preserve the old guard and failed decoder evidence.
+
 **Native package spot conversion outcomes /51, 28 November 2026 UTC.**
 [Report](OWNED_SPOT_CONVERSION_REPORT.md), [result](owned_spot_conversion_result.json) and [admission](OWNED_SPOT_CONVERSION_ADMISSION.md).
 Use the explicit spot-conversion plan with original package order and

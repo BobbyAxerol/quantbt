@@ -1,5 +1,14 @@
 # Current OHLCV execution and reporting matrix
 
+**Explicit native OHLCV closeout in source windows /53, 28 November 2026 UTC.**
+[Report](EXPLICIT_BAR_SOURCE_WINDOW_CLOSEOUT_REPORT.md), [result](explicit_bar_source_window_closeout_result.json) and [admission](EXPLICIT_BAR_SOURCE_WINDOW_CLOSEOUT_ADMISSION.md).
+| Endpoint/profile | Backend and authority | Retention and outcome | Availability |
+|---|---|---|---|
+| Chronological Rust callback input stream, prepared source window | Native FullSession with explicit V1 forced or V2 continuing capacity liquidation. | Audit retains actual system orders at source times, local capacity calculations, fees and independent post-flat writeoff. Finalized source binds the original work and restore boundary. | Explicit V4 OHLC or V5 OLHC, retained fills and a prepared bar input policy. |
+
+The scope is fresh-flat linear candle input. Native venue, imported
+inventory and general accounting/settlement remain OPEN.
+
 **Native package spot conversion outcomes /51, 28 November 2026 UTC.**
 [Report](OWNED_SPOT_CONVERSION_REPORT.md), [result](owned_spot_conversion_result.json) and [admission](OWNED_SPOT_CONVERSION_ADMISSION.md).
 | Endpoint/profile | Backend and authority | Retention and outcome | Availability |

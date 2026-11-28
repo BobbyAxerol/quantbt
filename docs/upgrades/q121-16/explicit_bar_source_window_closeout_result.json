@@ -1,0 +1,74 @@
+{
+  "artifacts": {
+    "sdist": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/explicit-closeout-source-window-53/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "a3546ce5724445e780c8f70f9b27c712dd3b45bd3930b0991211b5a86d239ef2"
+    },
+    "sdist-wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/explicit-closeout-source-window-53/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "b523394727e3f028f1ef740a807616f3d459f058ab3e5e1e0693782fa5972d6e"
+    },
+    "wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/explicit-closeout-source-window-53/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "b523394727e3f028f1ef740a807616f3d459f058ab3e5e1e0693782fa5972d6e"
+    }
+  },
+  "caller_bytes": 1048576,
+  "capacity": {
+    "equity": 0.0,
+    "exit_prices": [
+      85.0,
+      75.0
+    ],
+    "fee": 1.6,
+    "funding": 0.75,
+    "insolvency_credit": 12.35,
+    "net": -42.35,
+    "suffix_fills": 1
+  },
+  "ci_release_push_calls": 0,
+  "default_promotion": false,
+  "external_changed_paths": 3,
+  "external_missing_paths": 15988,
+  "forced": {
+    "equity": 17.0,
+    "net": -13.0,
+    "price": 94.44444444444444,
+    "suffix_fills": 0
+  },
+  "full_inherited_custody_passed": false,
+  "general_status": "OPEN",
+  "native_wheel_sha256": "acc5f59851fe52b40e87135c149189e9b61aae6c3fb524b98c40154e59c7c36e",
+  "observed_free_delta_bytes": 92704768,
+  "removed_scratch_logical_bytes": 37298692,
+  "retained_failed_commands": [
+    "public-closeout-window-candidate-capacity-prefix-01",
+    "public-closeout-window-candidate-capacity-prefix-02",
+    "public-closeout-window-candidate-capacity-prefix-03",
+    "public-closeout-window-candidate-forced-prefix-01",
+    "source-window-closeout-cold-01"
+  ],
+  "retired_consumer_files": 1522,
+  "retired_consumer_logical_bytes": 16927646,
+  "schema": "quantbt.q121.explicit-source-window-closeout.v1",
+  "scoped_profiles": [
+    "V4_OHLC",
+    "V5_OLHC"
+  ],
+  "scratch_cleanup_complete": true,
+  "scratch_remaining_bytes": 0,
+  "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+  "terminal_custody_sha256": "0cbe9d6ab94d5674ef6124a4bae0aa982ee4fb5370dd743929ff03237cd5ef3a",
+  "tests_per_target": {
+    "maintained_native": 2,
+    "strict_pure": 3319
+  },
+  "whole_requested_program_complete": false,
+  "work": {
+    "books": 26,
+    "financial_replays": 0,
+    "inherited": 24,
+    "physical": 35,
+    "restores": 12
+  }
+}

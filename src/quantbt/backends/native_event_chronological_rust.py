@@ -190,12 +190,14 @@ class RustChronologyProjection:
     def consume(self, bar, payload, views_payload, journal_payload):
         owner = self.owner
         native_bar = self._native_bar(bar)
+        opening_calendar = owner.chronology.opening_ns[owner.window.slice] if (
+            self.capacity_policy and getattr(owner, '_bar_input_uses_native_window', False)) else None
         step = decode_chronological_step_v1(payload, bar_index=native_bar, path=owner.chronology.path,
             opening_ns=int(owner.chronology.opening_ns[bar]), closing_ns=int(owner.idx.asi8[bar]),
             n_symbols=len(owner.symbols), semantic_event_begin=self.native_cursor, require_details=True,
             profile=owner.chronology,owned_policy=getattr(owner,'_owned_projection',None) is not None,
             liquidation_policy=getattr(owner,'liquidation_execution',None),multipliers=owner.contract_sizes,
-            calendar_ns=self.calendar_ns)
+            calendar_ns=self.calendar_ns, capacity_opening_ns=opening_calendar)
         base = step.base_values()
         if step.closeout is not None:
             if self.capacity_policy:

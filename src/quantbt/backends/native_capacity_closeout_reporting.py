@@ -6,9 +6,12 @@ from ..core.bar_outcome_source import bind_bar_outcome_source
 from ..core.position_episodes import near
 from ..core.outcome_source import OutcomeInvalid
 
-def attach_outcomes(result,owner,payload):
+def attach_outcomes(result,owner,payload,*,stream_identity=None):
+ openings = owner.chronology.opening_ns
+ if getattr(owner, '_bar_input_uses_native_window', False):
+  openings = openings[owner.window.slice]
  facts=NativeCapacityCloseoutFactsV2.from_payload(payload,symbols=owner.symbols,multipliers=owner.contract_sizes,
-  opening_ns=owner.chronology.opening_ns,calendar_ns=event_calendar(result))
+  opening_ns=openings,calendar_ns=event_calendar(result))
  h=json.loads(facts.header_json);w=h['capacity_closeout'];completed=w is not None and w['complete']
  if (h['native_scope_identity']!=owner._executed_outcome_scope_identity
    or h['native_calendar_identity']!=native_calendar_identity(event_calendar(result))
@@ -26,4 +29,5 @@ def attach_outcomes(result,owner,payload):
    execution_policy=owner._executed_outcome_policy_identity,market=owner._executed_outcome_market_identity,
    chronology=owner.chronology.to_metadata(),quantity_steps=tuple(map(float,owner.constraints.qty_step)),
    liquidation_execution_v1=owner.liquidation_execution.to_metadata(),
-   basis_arithmetic='stable_incremental_weighted_mean_v1'))
+   basis_arithmetic='stable_incremental_weighted_mean_v1',
+   **({'stream_identity': stream_identity} if stream_identity is not None else {})))

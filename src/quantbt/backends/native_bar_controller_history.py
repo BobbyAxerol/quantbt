@@ -55,13 +55,15 @@ def validate_history(owner):
             near(math.fsum(funding[bar]),float(owner.funding_path[bar]),'restored event/funding accounting bar')
     metadata = dict(observed_total_fill_count=owner.fill_count)
     if owner.liquidation_execution is not None:
-        from .native_capacity_closeout import snapshot
         from ..core.capacity_closeout import is_capacity_closeout
-        need(is_capacity_closeout(owner.liquidation_execution), "declared history-audit closeout contract")
-        metadata.update(liquidation_execution_v1=owner.liquidation_execution.to_metadata(),
-            capacity_liquidation_v2=snapshot(owner),candle_fill_capacity_v1=dict(
+        metadata['liquidation_execution_v1'] = owner.liquidation_execution.to_metadata()
+        if is_capacity_closeout(owner.liquidation_execution):
+            from .native_capacity_closeout import snapshot
+            metadata.update(capacity_liquidation_v2=snapshot(owner),candle_fill_capacity_v1=dict(
                 profile=dict(quantities=owner.chronology.fill_capacity.quantities[start:at+1]),
-                consumed_total_per_symbol=tuple(map(float,owner._capacity_total))))
+                consumed_total_per_symbol=tuple(map(float, owner._capacity_total))))
+        else:
+            metadata['chronological_liquidation_v1'] = owner._chronology_liquidation
     result = BacktestResultV2(equity=pd.Series(owner.equity_path[:n],index=idx),
         returns=pd.Series(np.zeros(n),index=idx),symbols=owner.symbols,initial_capital=owner.initial_capital,
         liquidated=owner.liquidated,

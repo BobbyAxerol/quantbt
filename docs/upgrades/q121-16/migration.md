@@ -1,5 +1,16 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**Explicit native OHLCV closeout in source windows /53, 28 November 2026 UTC.**
+[Report](EXPLICIT_BAR_SOURCE_WINDOW_CLOSEOUT_REPORT.md), [result](explicit_bar_source_window_closeout_result.json) and [admission](EXPLICIT_BAR_SOURCE_WINDOW_CLOSEOUT_ADMISSION.md).
+In the existing native chronological callback owner, pass an explicit
+`BarInputPolicyV1` at construction with `start_bar` and select the chosen
+`LiquidationCloseoutV1` or `LiquidationCloseoutV2`. V2 requires actual
+declared shared candle capacity and its retained fill ledger. Keep source
+calendar and economic policy fixed through append or restore. Finalize
+the input stream before requesting completed outcomes. Inspect
+`window_start_bar` alongside the report-local liquidation index and the
+absolute timestamps on system orders.
+
 **Native package spot conversion outcomes /51, 28 November 2026 UTC.**
 [Report](OWNED_SPOT_CONVERSION_REPORT.md), [result](owned_spot_conversion_result.json) and [admission](OWNED_SPOT_CONVERSION_ADMISSION.md).
 Use `FinancialActionPlanV5` when a sequential native spot package

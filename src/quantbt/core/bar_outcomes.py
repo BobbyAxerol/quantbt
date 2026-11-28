@@ -101,8 +101,14 @@ def produce_bar_outcomes(result, source):
                 or tuple(header['terminal_unrealized'])!=source.terminal_unrealized
                 or tuple(project_closeout_facts(facts).rows)!=source.rows):
             raise OutcomeInvalid('actual native closeout facts differ from committed bar source')
-    if digest(metadata.get("bar_outcome_policy_v1")) != source.policy_identity:
+    policy = metadata.get("bar_outcome_policy_v1")
+    if digest(policy) != source.policy_identity:
         raise OutcomeInvalid("committed bar execution policy identity mismatch")
+    if source.backend == 'rust' and ('stream_identity' in policy or 'native_bar_input_stream_v1' in metadata):
+        from .event_outcome_source import stream_outcome_identity
+        observed = stream_outcome_identity(metadata, bars=source.bar_count, fills=source.fill_count)
+        if policy.get('stream_identity') != observed:
+            raise OutcomeInvalid("committed native closeout stream identity mismatch")
     if (completed_paths_identity(result, source.symbols) != source.paths_identity
             or bar_closes_identity(result) != source.closes_identity or bar_fills_identity(result, source.family) != source.fills_identity):
         raise OutcomeInvalid("committed bar account/fill/price paths differ from source")

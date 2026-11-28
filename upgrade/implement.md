@@ -57354,6 +57354,16 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Explicit native OHLCV closeout in source windows /2026-11-28UTC.**
+[Admission](../docs/upgrades/q121-16/EXPLICIT_BAR_SOURCE_WINDOW_CLOSEOUT_ADMISSION.md).
+Check both forced and continuing capacity closeout at nonzero source origin.
+Retain actual closeout prices, fills, cash and source timestamps across
+append and restore. The named V4 OHLC and V5 OLHC cases agree on the exact
+native and installed artifacts.
+[Report](../docs/upgrades/q121-16/EXPLICIT_BAR_SOURCE_WINDOW_CLOSEOUT_REPORT.md) and
+[result](../docs/upgrades/q121-16/explicit_bar_source_window_closeout_result.json).
+R1B/R2/R2B/R5/R8/R10 advance. General acceptance remains OPEN.
+
 **Native package spot conversion outcomes /2026-11-28UTC.**
 [Admission](../docs/upgrades/q121-16/OWNED_SPOT_CONVERSION_ADMISSION.md).
 Retain original multi-currency spot cash and receipts per package. The

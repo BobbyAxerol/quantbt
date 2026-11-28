@@ -280,9 +280,8 @@ def begin(owner, policy):
         raise NotImplementedError("fixed-input ambiguity capture needs a stream-specific provenance contract")
     capture = getattr(owner, "_executed_outcome_capture", False)
     if capture:
-        if (getattr(owner, "_executed_outcome_rule_binding", None) is None or owner.liquidation_execution is not None
-                or not owner.retain_fill_ledger):
-            raise NotImplementedError("bar stream outcome provenance requires owned execution and a retained fill ledger without an explicit closeout policy")
+        if getattr(owner, "_executed_outcome_rule_binding", None) is None or not owner.retain_fill_ledger:
+            raise NotImplementedError("bar stream outcome provenance requires owned execution and a retained fill ledger")
         from .native_event_outcomes import validate_capture_binding
         validate_capture_binding(owner)
     require_support(owner._module)

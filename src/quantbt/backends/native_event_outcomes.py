@@ -136,7 +136,13 @@ def attach_outcome_source(result, *, session):
             from .native_capacity_closeout_reporting import attach_outcomes
         else:
             from .native_forced_closeout import attach_outcomes
-        attach_outcomes(result,session,payload)
+        stream_identity = None
+        if stream is not None:
+            from ..core.event_outcome_source import stream_outcome_identity
+            stream_identity = stream_outcome_identity(metadata, bars=len(result.equity), fills=len(result.fills))
+        attach_outcomes(result, session, payload, stream_identity=stream_identity)
+        if stream is not None:
+            stream['automatic_closed_outcomes_certified'] = True
         session._executed_outcome_last_payload=None
         return
     try:

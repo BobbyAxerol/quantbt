@@ -153,7 +153,10 @@ def project_result(result, *, session, commands, report_level):
                     for (symbol,strategy),lease in session.owned_protection_groups.items()],
             generated_protection_orders=sum('derived_from_order_id' in c.metadata for c in commands))
     if profile.fill_capacity is not None:
-        metadata['candle_fill_capacity_v1']=dict(profile=profile.fill_capacity.to_metadata(),
+        capacity = profile.fill_capacity.to_metadata()
+        if getattr(session, '_bar_input_uses_native_window', False):
+            capacity['quantities'] = capacity['quantities'][session.window.slice]
+        metadata['candle_fill_capacity_v1']=dict(profile=capacity,
             consumed_total_per_symbol=tuple(map(float,session._capacity_total)))
     if any(command.actual_fill_group is not None for command in commands):
         metadata['actual_fill_groups_v1']=dict(schema='actual-fill-groups-result-v1',

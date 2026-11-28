@@ -19,7 +19,7 @@ def require_support(native):
     from .native_event_chronology_orders import require_command_ingress_support
     require_command_ingress_support(native,required=True)
 
-def attach_outcomes(result,owner,payload):
+def attach_outcomes(result,owner,payload,*,stream_identity=None):
     from ..core.native_closeout_facts import NativeCloseoutFactsV1
     from ..core.event_outcome_source import native_calendar_identity,event_calendar
     from ..core.bar_outcome_source import bind_bar_outcome_source
@@ -43,7 +43,8 @@ def attach_outcomes(result,owner,payload):
             execution_policy=owner._executed_outcome_policy_identity,market=owner._executed_outcome_market_identity,
             chronology=owner.chronology.to_metadata(),quantity_steps=tuple(map(float,owner.constraints.qty_step)),
             liquidation_execution_v1=owner.liquidation_execution.to_metadata(),
-            basis_arithmetic='stable_incremental_weighted_mean_v1'))
+            basis_arithmetic='stable_incremental_weighted_mean_v1',
+            **({'stream_identity': stream_identity} if stream_identity is not None else {})))
 
 def register_system_orders(projection,step):
     """Create read-only public identities from actual native accepted system orders."""
@@ -52,12 +53,13 @@ def register_system_orders(projection,step):
     from ..core.schema import OrderType,OrderSide,TimeInForce
     owner=projection.owner;w=step.closeout
     if w['bar']!=step.bar_index:return
+    source_bar = w['bar'] + (owner.window.start if getattr(owner, '_bar_input_uses_native_window', False) else 0)
     for oid,actor,symbol,side,quantity,price,ordinary,additional,turnover in w['orders']:
         public=f'quantbt-liquidation-{owner.liquidation_execution.identity[:16]}-{w["bar"]}-{oid-SYSTEM_ID_BASE}'
         while public in owner._id_to_code or public in projection.system_ids.values():public+='-next'
         projection.system_ids[oid]=public
         actor=owner._owned_projection.name(actor)
-        command=OrderCommand(timestamp=owner.idx[w['bar']],symbol=owner.symbols[symbol],
+        command=OrderCommand(timestamp=owner.idx[source_bar],symbol=owner.symbols[symbol],
             side=OrderSide.BUY if side>0 else OrderSide.SELL,order_type=OrderType.MARKET,
             qty=quantity,tif=TimeInForce.IOC,reduce_only=True,order_id=public,
             strategy_id=None if actor=='__account__' else actor,

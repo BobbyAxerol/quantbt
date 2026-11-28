@@ -10307,6 +10307,16 @@
     "runtime_grant_renewed": false,
     "scope": "HISTORICAL_PACKET_A_V2_ONLY_NEW_PACKET_B_EXECUTION_RECORDED_SEPARATELY_ABOVE"
   },
+  "explicit_bar_source_window_closeout": {
+    "full_inherited_custody_passed": false,
+    "general_status": "OPEN",
+    "report": "EXPLICIT_BAR_SOURCE_WINDOW_CLOSEOUT_REPORT.md",
+    "result": "explicit_bar_source_window_closeout_result.json",
+    "result_sha256": "9a8110ddc92b6d8655a6b903e61528111a57619536dc493886a56b8a0f34e451",
+    "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "financial_actual_clock_authority": {
     "actual_dispatch_and_original_root_binding_qualified": true,
     "additional_raw_original_paths": 24,

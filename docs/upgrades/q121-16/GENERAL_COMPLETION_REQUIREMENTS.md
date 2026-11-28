@@ -9,7 +9,7 @@ No CI/release/push is authorized. Main arbitrage/orderbook/FFI phases remain hel
 | Requirement | Required implementation and evidence | Current disposition |
 |---|---|---|
 |R1 Native financial input continuation|Append newly known financial/carry/order/product/FX events to the existing owner; preserve all prior inputs, source ordering, seals, account facts and once-only costs; reject invalid batches atomically|OPEN;28engine and29opt-in public driver/artifact have literal funding/correction and partial/cancel controls; broader compositions remain|
-|R1B OHLC/controller continuation|Extend owned bar/tape inputs with exact prefix/calendar/path/config identity; distinguish a stream boundary from a financial finalization; pending orders/liquidation continue without replay|OPEN;30/31native,32callback append and33durable callback cover bounded full-source start0 V4/V5 input/current reports, pending TP/partial/funding/liquidation and explicit input finalization without replay; /44 qualifies zero-start stream outcomes and /48 covers nonzero admitted V4/V5 windows. General imported windows and nonzero explicit closeout authority remain|
+|R1B OHLC/controller continuation|Extend owned bar/tape inputs with exact prefix/calendar/path/config identity; distinguish a stream boundary from a financial finalization; pending orders/liquidation continue without replay|OPEN;30/31native,32callback append and33durable callback cover bounded full-source start0 V4/V5 input/current reports, pending TP/partial/funding/liquidation and explicit input finalization without replay; /44 qualifies zero-start outcomes, /48 nonzero windows and /53 both explicit closeout policies on tested V4/V5 paths. General imported and alternative endpoint composition remain|
 |R2 Durable owner/caller chains|Restore balances, units, basis, debt, claims, funding, orders, queue/report knowledge and explicit caller state across repeated processes/input generations; fresh authority and correct inherited/suffix debit|OPEN;29event and30/31native root restore,33fresh callback owner restore preserve typed command aliases/queued state/paths/reducers/owner names plus full1MiBcaller and work debit; boolean reducer and stale input-path views repaired. /48 verifies nonzero package-free bar windows, /49 covers committed FX in the named risk restore and /50–51 restore spot package receipts. General imported/margin lifetimes and unsupported objects remain|
 |R2B General outcome lineage|Full imported ownership/cost history, same-instrument correction/funding/product settlement, observed/revised vintage, scope and complete automatic outcome sources|OPEN beyond named15–23compositions;29adds common episode/funding/clock consumption of actual V2native admission/result chains|
 |R3 Strategy/package action authority|Before-execution ownership, shared-account allocations, explicit membership completion and async obligations, including future input generations|OPEN;27 covers disjoint native packages. /50 direct spot and /51 spot conversion qualify shared-account cash and receipt-only restore. General action economics and authority remain|
@@ -211,3 +211,11 @@ Eight original fills and real conversions reconcile the shared account
 to 2,020 from 2,000. Independent action receipts permit closure at 27
 and 31, with no physical suffix fills after the 29 checkpoint. R1/R2/R3/
 R6/R8/R10 advance. General action outcomes and execution remain OPEN.
+
+
+## Explicit native closeout in source windows /53
+
+[Report](EXPLICIT_BAR_SOURCE_WINDOW_CLOSEOUT_REPORT.md), [result](explicit_bar_source_window_closeout_result.json) and [admission](EXPLICIT_BAR_SOURCE_WINDOW_CLOSEOUT_ADMISSION.md).
+Both liquidation policies join local matching and account evidence to source
+timestamps and finalized restore work. R1B/R2/R2B/R5/R8/R10 advance.
+General financial execution and outcome requirements remain OPEN.

@@ -2251,8 +2251,6 @@ class RustReactiveSessionAdapter:
             if type(bar_input_policy) is not BarInputPolicyV1 or chronology is None:
                 raise TypeError("initial bar input policy requires a BarInputPolicyV1 and a chronological profile")
         self._bar_input_uses_native_window = bar_input_policy is not None and not self.window.is_full
-        if self._bar_input_uses_native_window and liquidation_execution is not None:
-            raise NotImplementedError("prepared source-window streams require their own explicit closeout witness")
         from ..core.order_ambiguity import validate_native_order_ambiguity_limit
         self.native_order_ambiguity_capture_limit = validate_native_order_ambiguity_limit(native_order_ambiguity_capture_limit)
         self._ambiguity_last_committed_output = None

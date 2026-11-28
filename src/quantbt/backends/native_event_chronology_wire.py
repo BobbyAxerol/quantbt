@@ -97,7 +97,8 @@ class ChronologyStepSnapshotV1:
 
 def decode_chronological_step_v1(payload, *, bar_index, path, opening_ns, closing_ns,
                                 n_symbols, semantic_event_begin=None, require_details=False,profile=None,owned_policy=False,
-                                liquidation_policy=None,multipliers=None,calendar_ns=None):
+                                liquidation_policy=None,multipliers=None,calendar_ns=None,
+                                capacity_opening_ns=None):
     """Validate one native snapshot against the caller's admitted exact clocks."""
     _integer(bar_index); _integer(n_symbols, 1)
     contract,_,bundle=wire_binding(profile)
@@ -244,7 +245,8 @@ def decode_chronological_step_v1(payload, *, bar_index, path, opening_ns, closin
         closeout=capacity_closeout_witness(wire['capacity_closeout'],symbols=n_symbols,multipliers=multipliers,
             fee_rate=liquidation_policy.additional_fee_rate,bar=bar_index,positions=base['positions'],equity=base['equity'],
             liquidated=base['liquidated'],liquidation_bar=base['liquidation_bar'],
-            opening_ns=tuple(map(int,profile.opening_ns)),calendar_ns=calendar_ns)
+            opening_ns=tuple(map(int, profile.opening_ns if capacity_opening_ns is None else capacity_opening_ns)),
+            calendar_ns=calendar_ns)
         system={} if closeout is None else {r[1][0]:r[1] for r in closeout['orders'] if r[0]==bar_index}
         if system:_need(fills is not None and events is not None,'actual capacity reductions require complete system fills')
         observed=[] if fills is None else [r for r in fills if r[0]>=SYSTEM_ID_BASE]
