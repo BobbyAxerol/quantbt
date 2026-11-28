@@ -92,13 +92,17 @@ impl CarrySessionV1 {
             return Err(FinancialErrorV1::Capacity);
         }
         let correction = matches!(admission, ReportAdmissionV1::AuthorizedCorrection { .. });
-        if correction && old.lifecycle.lifecycle().is_working() {
+        let working_correction = correction && old.lifecycle.lifecycle().is_working();
+        let delta = i64::try_from(effect.quantities.filled_delta)
+            .map_err(|_| FinancialErrorV1::Overflow)?;
+        if working_correction
+            && (delta != 0
+                || !matches!(self.order_binding(&old)?.kind, OrderInstrumentKindV1::Spot { .. }))
+        {
             return Err(FinancialErrorV1::InvalidInput(
                 "working-order correction requires qualified reserve/action reconciliation",
             ));
         }
-        let delta = i64::try_from(effect.quantities.filled_delta)
-            .map_err(|_| FinancialErrorV1::Overflow)?;
         next.actual_fill_lots = old
             .actual_fill_lots
             .checked_add(delta)
@@ -140,6 +144,16 @@ impl CarrySessionV1 {
         }
         let packet =
             self.prepare_order_financial(&operations, FinancialAdmissionV1::RecordedFact)?;
+        if working_correction {
+            let id = old.reservation_id.ok_or(FinancialErrorV1::InvalidReservation)?;
+            let before = self.account.state().reservations.get(&id);
+            let after = packet.preview.projected_reservation(&self.account, id)?;
+            if before.is_none() || before != after.as_ref() {
+                return Err(FinancialErrorV1::InvalidInput(
+                    "working-order correction changes live reservation",
+                ));
+            }
+        }
         self.preflight_order_report(event.event_id, &public)?;
         let effects = self.commit_order_financial(packet)?;
         if next

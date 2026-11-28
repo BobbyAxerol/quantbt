@@ -1,5 +1,14 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**Recorded working-order spot correction /46, 28 November 2026 UTC.**
+[Report](WORKING_RECORDED_CORRECTION_REPORT.md), [result](working_recorded_correction_result.json) and [admission](WORKING_RECORDED_CORRECTION_ADMISSION.md).
+For ordinary recorded spot fee/price corrections while the order is still
+working, require `order_recorded_working_spot_correction_v1` in the existing
+financial transport handshake. Use the original typed recorded correction
+and matching order revision. Only same-quantity corrections with exact
+current reservation continuity qualify. Use `recorded_reports` for both
+creation and restore. Read original and revised audit separately.
+
 **Native spot FX at actual execution /45, 28 November 2026 UTC.**
 [Report](NATIVE_SPOT_FX_REPORT.md), [result](native_spot_fx_result.json) and [admission](NATIVE_SPOT_FX_ADMISSION.md).
 Use `with_action_fx_basis` on the existing native audit orders result

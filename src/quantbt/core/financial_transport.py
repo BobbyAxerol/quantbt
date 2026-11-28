@@ -51,6 +51,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     "financial_carry_trace_rows_v1",
     "financial_carry_v1", "financial_products_v1", "financial_risk_v1",
     "order_execution_v1", "order_recorded_reports_v1", "financial_observations_v1",
+    "order_recorded_working_spot_correction_v1",
     "order_effective_rules_v1", "liquidity_execution_v1", "order_algorithms_v1",
     "package_execution_v1", "historical_funding_entitlement_v1",
     "order_risk_observations_v1", "order_risk_observations_v2", "order_protective_handoff_v2", "financial_observation_budget_v2",

@@ -57354,6 +57354,16 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Recorded working-order spot correction /2026-11-28UTC.**
+[Admission](../docs/upgrades/q121-16/WORKING_RECORDED_CORRECTION_ADMISSION.md),
+[report](../docs/upgrades/q121-16/WORKING_RECORDED_CORRECTION_REPORT.md) and
+[result](../docs/upgrades/q121-16/working_recorded_correction_result.json).
+The native recorded order accepts an exact same-quantity spot correction
+with unchanged live reservation. Original100/revised97 and receipt-time
+cash are separately audited. Restore preserves one inherited fill, adds
+two and closes at +10 net. R1/R2/R2B/R5/R8/R10 advance in this bounded scope.
+Full 16.8 and general execution and outcome/restore remain OPEN.
+
 **Native spot FX at actual execution /2026-11-28UTC.**
 [Admission](../docs/upgrades/q121-16/NATIVE_SPOT_FX_ADMISSION.md),
 [report](../docs/upgrades/q121-16/NATIVE_SPOT_FX_REPORT.md) and

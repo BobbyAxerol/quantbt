@@ -1,5 +1,13 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Recorded working-order spot correction /46, 28 November 2026 UTC.**
+[Report](WORKING_RECORDED_CORRECTION_REPORT.md), [result](working_recorded_correction_result.json) and [admission](WORKING_RECORDED_CORRECTION_ADMISSION.md).
+The old engine refused a working correction after one original fill. The
+current spot route permits same lots when the native preview preserves
+the exact live reservation. Independent before/after and receipt-time
+oracles check revised fees, fill price and terminal net. General execution
+and outcome/restore remain OPEN.
+
 **Native spot FX at actual execution /45, 28 November 2026 UTC.**
 [Report](NATIVE_SPOT_FX_REPORT.md), [result](native_spot_fx_result.json) and [admission](NATIVE_SPOT_FX_ADMISSION.md).
 Three original ordinary spot ledgers precede the reporting fix. The new

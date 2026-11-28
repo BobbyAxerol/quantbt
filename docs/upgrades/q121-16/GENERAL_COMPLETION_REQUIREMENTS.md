@@ -157,3 +157,12 @@ recorded fee correction joins the original rate, native posting and its
 receipt before a restored action closes. Absent eligibility at the original
 clock still withholds FX. General shared action, FX margin, hedge,
 liquidation and broader outcome/restore remain OPEN.
+
+## Recorded working-order spot correction /46
+
+[Report](WORKING_RECORDED_CORRECTION_REPORT.md) and [result](working_recorded_correction_result.json) advance R1, R2, R2B, R5, R8 and R10. Same lots and
+unchanged native reserve permit an explicit spot fee/price revision during
+a partial order. Its original and revised ledgers, later reserve release
+and client clocks are verified through fresh restore. Working quantity
+changes, position-margin corrections, shared ownership and broader async
+execution and outcome/restore remain OPEN.

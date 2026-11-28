@@ -1,5 +1,12 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**Recorded working-order spot correction /46, 28 November 2026 UTC.**
+[Report](WORKING_RECORDED_CORRECTION_REPORT.md), [result](working_recorded_correction_result.json) and [admission](WORKING_RECORDED_CORRECTION_ADMISSION.md).
+Same-quantity native recorded spot corrections preserve the exact live
+reservation. Original and revised price/fee are reflected in their own
+audits. Source and installed controls read the corrected cash only at
+client receipt. General execution and outcome/restore remain OPEN.
+
 **Native spot FX at actual execution /45, 28 November 2026 UTC.**
 [Report](NATIVE_SPOT_FX_REPORT.md), [result](native_spot_fx_result.json) and [admission](NATIVE_SPOT_FX_ADMISSION.md).
 Ordinary native spot reporting now reads foreign costs from the original

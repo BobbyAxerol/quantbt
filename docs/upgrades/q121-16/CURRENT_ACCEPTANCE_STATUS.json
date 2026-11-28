@@ -14630,5 +14630,14 @@
       "status": "PACKET_A_HISTORY_RETAINED_PACKET_B_SOURCE_NOW_APPROVED_OTHERS_NOT_ACTIVATED",
       "work": "owner scope decisions and completion design"
     }
-  ]
+  ],
+  "working_recorded_correction": {
+    "full_inherited_custody_passed": false,
+    "report": "docs/upgrades/q121-16/WORKING_RECORDED_CORRECTION_REPORT.md",
+    "result": "docs/upgrades/q121-16/working_recorded_correction_result.json",
+    "result_sha256": "913f34ee21d3b5a0df9d673e56bb8c5e7ab3e0c067b97b817be84c0da6e2130f",
+    "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  }
 }
