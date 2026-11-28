@@ -62408,6 +62408,26 @@ advance local approval.
 <a id="ri-next-p08-slots"></a>
 #### Phase 8 — RI-10 same-capital original slot replay
 
+**Admission.** Start with Q121 /51 `7ff1fe9` and the retained /50
+direct spot and /51 conversion controls. Pin their physical account,
+opening 2,000 reporting counts, exact package/order identities and
+original journals. Reconcile accepted orders, cash reservations and
+release, physical fills and delayed receipts. These registrations
+qualify package reporting and omit the matched slot-policy opportunity,
+admission, displacement and reduce-risk rosters. Keep the comparison
+`PLAN_ONLY` unless original matched policy arms and ownership are
+admitted. Do not schedule fresh account runs in this readback lane.
+
+Q121 owns package cash, execution and native journals. RI owns the
+APF plan-only response and original-evidence mapping. The new Q121
+chronological closeout work may affect the earlier forced-closeout
+route, and the slot controls use the distinct static order route.
+Check the unified plan and latest terminal before integration and
+commit. Forecast 128 MiB incremental disk including 16 MiB retained,
+5 GiB reserve, 240 seconds per command, 1 GiB RSS and one worker.
+Reuse the exact qualified /51 artifacts with fresh installations
+and delete only the reviewed ignored attempt scratch.
+
 36. Register one Q121-supported physical profile, exact shared opening
     account, capital, market and cost, request limits and campaign roster,
     with candidate and control arms and an explicit priority rule.
@@ -62431,6 +62451,20 @@ profiles require their own owner evidence.
 [Allocation and slot guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-10--causal-allocation-experiments-and-slot-aware-portfolio-replay) ·
 [Existing roster requirements](../docs/upgrades/ri/ri-p-01-slot-inventory.md) ·
 ALC-04–08, INT-06/09, V12-35–38, V12-40, V12-43, V12-46–50.
+
+**Local exit and open evidence.** The eight retained /50 and /51
+books reproduce the exact shared opening cash, physical fills,
+reservation and release identities and delivery clocks. /50 has
+four fills and 1,996 terminal cash. /51 has eight fills and 2,020
+terminal cash in its admitted conversion control. The first known
+differences between the original controls are registered profile,
+order roster and horizon. The phase retains `PLAN_ONLY` for matched
+slot-policy replay. The original paired opportunity/admission and
+resource-displacement roster remain open. Source and both
+installations pass 53 cases per target with identical cold output.
+No further approval is required for the verified readback.
+[Report](../docs/upgrades/ri/ri-goal-p08-native-slot-readback.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-goal-p08-native-slot-readback.json)
 
 <a id="ri-next-p09-confirmation"></a>
 #### Phase 9 — RI-F frozen independent C0/C1 confirmation
