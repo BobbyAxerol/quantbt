@@ -61943,3 +61943,332 @@ owners are recorded by gate.
 [Requirements and acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) ·
 [Current matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Independent gate](#ri-confirmation-phase-2)
+
+<a id="ri-next-ten-phases"></a>
+### RI remaining qualification — Ten proposed phases, fifty steps
+
+**Status** `PROPOSED / PENDING_OWNER_APPROVAL`. The entry is RI
+`469a5f4`. In the current 216-item register, 113 items have scoped RI
+evidence, 12 have upstream or baseline evidence and 91 have no qualified
+receipt. The continuous Mode 5 readback, APF same-capital grid and Quick
+headless chart receipts remain accepted at their recorded scope. Each
+phase below contains five new steps.
+[Current register](../docs/upgrades/ri/ri_coverage_matrix.json) ·
+[Q121 /48 dependency review](../docs/upgrades/ri/ri-open-evidence-q121-48.md) ·
+[Delivery gates in the detailed guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#v12-delivery)
+
+**Parallel checkpoint.** Q121 /48 `170a598` has a local terminal receipt.
+Pending Q121 live risk, native financial feedback and transport changes
+affect exposure, settlement, risk telemetry and slot outcome contracts in
+phases 3, 4, 7 and 8. The pending stream risk handoff identifies
+`financial_stream_committed_risk_report_v1` and committed mark/FX
+authority. Its installed and terminal gates are pending at planning.
+Q121 owns those producers. The detached `f2636b3`
+checkout retains its capture work. Mode 5 owns scoring, scheduling and
+selection. RI owns state providers, report projection, evidence joins and
+qualification. The committed branches share the unified plan with disjoint
+hunks. Before an affected edit, integration or commit, repeat the Git,
+handoff, file, symbol and contract comparison. Record overlap, owner and
+integration order. Stage the latest applicable terminal-qualified Q121
+source first in isolation, then layer RI and rerun affected tests. A
+guide-to-source mismatch requires the actual route and evidence to be
+recorded. Material methodology, scope or default changes require the
+owner's explicit decision.
+[Q121 handoff](../docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md) ·
+[Workspace rules](../AGENTS.md#parallel-upgrades-and-phase-review)
+
+**Execution and approval.** One explicit approval naming all ten phases
+and all fifty steps can authorize their local execution within the
+listed bounds. Every phase gets its own admission, source and applicable
+installed checks, oracle, machine receipt, limitations, cleanup receipt
+and verified commit. Phase reports record complete, partial or blocked
+status, open debt and evidence gaps with owners, and any decision still
+required. A blocked checkpoint leaves the capability gate open. Continue
+independent approved steps while a dependency is pending. A local goal
+may finish with verified external blockers recorded. Full scientific,
+custody and release acceptance requires the corresponding gates to pass.
+CI, publication, merge and default promotion require separate approval.
+
+**Proposed resource ceilings.** One numeric worker and one build or test
+command at a time. For phases 1–5 and 7, reserve up to 320 MiB incremental
+disk including 64 MiB retained, 1 GiB RSS and 240 s per command. For 6
+and 8, reserve up to 448 MiB including 96 MiB retained, 1 GiB RSS and
+480 s per command. Phase 9 begins with a metadata-only admission of at
+most 16 MiB and zero looks. Any eligible launch uses measured bounds and
+the existing frozen one-look protocol. Phase 10 proposes 448 MiB including
+96 MiB retained, 2 GiB RSS and 600 s per command. Pin measured exact
+forecasts, bytes, inodes, attempt counts and retained-output limits before
+each run, keeping a 5 GiB reserve above the forecast. Each admission names
+the exact ignored `upgrade/private/ri/` attempt scratch and lists disposable
+files and consumers. Preserve logs, failures, originals, exact artifacts
+and the current environment. Verify protected SHA-256, actual disk change
+and the remaining scratch at each exit.
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+<a id="ri-next-p01-charts"></a>
+#### Phase 1 — RI-11 APF dependence and Research figures
+
+1. Pin the last sealed APF comparison and Research dossier, their state,
+   units, result pointers, public plotting owner and read-only work budget.
+2. Project the original state-conditioned APF Pearson matrix for a
+   requested state, retaining run revisions, observation count, status
+   and missing or undefined values. Fix the color range at −1 to +1,
+   center it at zero and mark unsupported cells with hatching and N.
+3. Add one qualified Research panel over a retained mechanism or
+   parameter table, using its original evidence pointers, units, support
+   and censoring. Set explicit display limits and preserve extrema.
+4. Verify in-memory, archive and CLI-output inputs, noninteractive PNG,
+   figure ownership, output refusal and old dossier byte parity. Guard
+   rendering against optimization, fitting and financial replay.
+5. Qualify the named panels on source and both installed core targets,
+   publish figures and evidence, and close only the satisfied chart gates.
+
+**Exit.** Exact table-to-artist values and support, fixed correlation
+range, unsupported-cell handling and headless/atomic publication pass
+for the admitted panels. Other chart families retain their coverage.
+[RI-11](#ri-11) ·
+[Guide §9.3 figures](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#93-visualization-set--institutional-reproducible-and-legible) ·
+[Quick reference](#ri-quick-headless-phase) · VIZ-01–06, V11-39, V12-54.
+
+<a id="ri-next-p02-clocks"></a>
+#### Phase 2 — RI-02/03 clocks, regimes and independent axes
+
+6. Register one exact multi-timeframe clock control, including 4h/8h
+   edges, observation, publication, available and decision timestamps,
+   event microstep, expiry and per-output rights.
+7. Qualify one transparent causal provider and one explicitly descriptive
+   axis through the current environment and tape interfaces. Preserve
+   provider versions, warmup, stale/unknown and correction provenance.
+8. Build one two-axis joint table with explicit unknown cells, support
+   limits and sealed as-known/restated revisions. Expose descriptive
+   labels as such on archive and public readback.
+9. Verify one-shot/chunk/checkpoint equality, duplicate and stale
+   observations, incompatible resume, same-timestamp sequence, future
+   mutation, and late correction against an independent chronology.
+10. Qualify source and both installations. Record old single-axis
+    equivalence, output availability and all unsupported provider roles.
+
+**Exit.** Admitted dates and decisions are prefix-invariant, including
+the warmup and confirmation boundaries. As-known outputs remain bound
+to their original tape and grants.
+[RI-02](#ri-02) · [RI-03](#ri-03) ·
+[Clocks and evidence](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
+[State providers](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s03) ·
+CLK-01–08, TAG-01–10, V12-27–30, V12-49, V12-51.
+
+<a id="ri-next-p03-flow-metrics"></a>
+#### Phase 3 — RI-02/04 canonical flow, FX and economics
+
+11. Identify the actual financial owner for one flow-aware account and
+    one reporting-FX profile. Freeze native and reporting currency,
+    flow timing, mark revisions, path kind and conversion clocks.
+12. Bind eligible canonical monetary PnL and unitized returns to RI
+    output preflight. Reuse the account owner's flow/FX behavior for
+    deposits, withdrawals, current FX and stale or missing marks.
+13. Qualify the same-cohort occupancy, additive PnL, conditional
+    distribution and episode/global drawdown outputs. Keep terminal
+    simple loss, invalid log, post-terminal and recap segments explicit.
+14. Compare independent expected values for a mid-period deposit,
+    FX-only move, terminal −100%, deficit/recap and missing stress
+    observations. Check preset parity, conservation and grant refusal.
+15. Run source and both installed targets. Publish the adopted
+    producer tuple, units, denominators and per-output dispositions.
+
+**Exit.** The authorized flow/FX fixtures reproduce canonical
+financial values without an RI-owned return engine. Unsupported flow,
+FX or terminal contracts retain their exact blocker.
+[RI-02](#ri-02) · [RI-04](#ri-04) ·
+[Canonical evidence and FX](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
+[Path and metrics](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s04) ·
+V12-02–04, V12-10–13, V12-39, V12-41, V12-44, V12-53.
+
+<a id="ri-next-p04-mechanism"></a>
+#### Phase 4 — RI-05 native mechanism, settlement and terminal populations
+
+16. Register one original Q121 lifecycle profile with opportunity,
+    intent and fill IDs. Freeze expected recognition and settlement
+    times, account window, eligible population and cutoff.
+17. Join economic entitlement and cash settlement to the existing
+    mechanism report on a boundary where the states differ. Reconcile
+    booked PnL, fees, funding and residual.
+18. Use the /48 liquidation as a negative control. Expose terminal
+    account facts and censored or unavailable position outcomes. Enable
+    a completed liquidation outcome only from supported original
+    closeout authority and an admitted account profile.
+19. Verify opportunity cadence, partial/cancel and missed or rejected
+    outcomes, competing exit, right censoring and gross-to-net
+    reconciliation. Trace a falsifiable hypothesis to original facts.
+20. Qualify source and installed readback, preserve original dispositions,
+    and publish coverage, field owners and the next eligible profile.
+
+**Exit.** The original roster and economics reconcile across the
+admitted outcome and settlement clocks. A launch with unavailable
+closeout authority records a blocker for the positive terminal gate.
+[RI-05](#ri-05) · [Mechanism guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05) ·
+[Original /48 review](#ri-open-evidence-48) · MEC-01–08, V12-33–42, V12-52, V12-55.
+
+<a id="ri-next-p05-landscape"></a>
+#### Phase 5 — RI-06 geometry, support and parameter-path evidence
+
+21. Admit a small retained common bank using one original public Mode 5
+    or native capture producer. Bind conditional parameter schema,
+    effective IDs, reset or continuous scope and at most two existing
+    metric channels with their separate support rules.
+22. Project typed cells with original paths, duplicate/pruned/failure
+    dispositions and cross-fold rights. Verify producer IDs exactly,
+    including integer capture identifiers beyond binary64 precision.
+23. Add eligible interaction, support-aware ranking and common-bank
+    opportunity-gap diagnostics through the existing geometry API.
+    Register probe requests separately and preserve unavailable cells.
+24. Verify additive, interaction, all-losing/empty, conditional schema,
+    fixed-bank/refinement and signed cross-fit controls. Keep original
+    winner, order of attempts and scored economics verifiable.
+25. Run source and both installed cold paths, record replay and
+    cache behavior, and publish the panel, evidence and probe plan.
+
+**Exit.** At least one newly qualified geometry or channel output is
+bound to the exact bank and estimator. The descriptive diagnostics
+leave the original decision and attempt ledger intact.
+[RI-06](#ri-06) · [Landscape and support guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s06) ·
+[Existing reset and continuous exits](#ri-mode5-continuous-readback-phase) ·
+PAR-01–12, V12-05–08, V12-17–20, V12-54, V12-61.
+
+<a id="ri-next-p06-policy"></a>
+#### Phase 6 — RI-07/08 forward development and opt-in Mode 4/5 contract
+
+26. Freeze a development-only recipe on one eligible public Mode 4 or
+    Mode 5 route. Resolve the objective, anchor, activation, support,
+    fallback, action scope and scheduler with the methodology owner.
+    Keep the existing RI-F C0/C1 confirmation family frozen.
+27. Register equal-information controls, common forward origins,
+    horizon, cost model, maturity, purge/embargo, null/positive or delay
+    oracle and tolerances. Admit only one recipe and its finite attempts.
+28. Bind the approved opt-in decision to the existing public scheduler
+    and execution owners. Keep selected-review and actual deployed
+    account identities distinct. Preserve attempts, refusals, fills,
+    activation and costs.
+29. Check disabled parity, winner and ordered ask/tell on matched
+    controls, future-data mutation on cold/warm paths, and terminal and
+    missing origins against the predeclared estimator.
+30. Run the admitted development matrix on source and both installations.
+    Publish engineering conformance and the observed development
+    verdict, including null or inconclusive outcomes.
+
+**Exit.** One exact engineering recipe qualifies through current
+owners and receives its own original development receipts. A
+methodology-owner decision in step 26 is required before execution.
+[RI-07](#ri-07) · [RI-08](#ri-08) ·
+[Forward guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+[Mode 4/5 guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-08--existing-mode4mode5-coupling-no-new-optimizer) ·
+V12-20–24, V12-26, V12-43, V12-57, V12-58, V12-62.
+
+<a id="ri-next-p07-risk"></a>
+#### Phase 7 — RI-09 APF native risk timeline
+
+31. Inventory the latest terminal Q121 owner for one physical risk
+    profile. Pin account, capital base, profile revision, sampling clock,
+    marks/FX, currency, validity masks and per-size evidence.
+32. Join existing physical NAV, eligible collateral, free cash or
+    margin fields and supported shortfall to one authorized comparison
+    timeline. Keep every restatement and sampling gap explicit.
+33. Verify one observed native zero and one nonzero size where paired
+    telemetry exists, and an unavailable size/profile case. Maintain
+    the original modeled APF surface alongside the native evidence.
+34. Check sampled minima, shocks only on the exact supported profile,
+    stale/invalid masks, denominator, shortfall, adverse clocks and
+    missing stress rows with independent expected values.
+35. Run source and installed parity on retained originals. Publish
+    supported fields and unavailable sizes, with the Q121 source and
+    profile owner referenced for each outstanding field.
+
+**Exit.** Native evidence binds the admitted size and timeline to
+original physical fields. Realized native scope depends on the original
+telemetry roster. An exact missing-field or size disposition keeps that
+part of the gate open.
+[RI-09](#ri-09) · [APF and risk guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08) ·
+[APF size-grid exit](#ri-apf-multi-size-phase) · RSK-01–04, V12-44–49, V12-51.
+
+<a id="ri-next-p08-slots"></a>
+#### Phase 8 — RI-10 same-capital original slot replay
+
+36. Register one Q121-supported physical profile, exact shared opening
+    account, capital, market and cost, request limits and campaign roster,
+    with candidate and control arms and an explicit priority rule.
+37. Verify the source-owned join across opportunity, admission,
+    reserve/deny, partial fill, effective cancel, release and protection.
+    Register expected controls for rejected, missed and expired roots.
+38. Reuse exact eligible original arms where available. Where Q121 and
+    the owner admit a bounded public development run, execute each
+    registered arm via the existing endpoint and retain its originals.
+39. Verify exact costs, accounting, protected/reduce-risk handling and
+    resource displacement. Report first divergence along the registered
+    decision, intent, fill and valuation chain. Retain failed arms.
+40. Qualify the account/roster join on source and both installations
+    without repeat account work during reporting, and publish the
+    exact replay or the remaining `PLAN_ONLY` prerequisites.
+
+**Exit.** The matched original execution and resource lifecycles support
+claims for the admitted profile. General priorities and physical
+profiles require their own owner evidence.
+[RI-10](#ri-10) ·
+[Allocation and slot guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-10--causal-allocation-experiments-and-slot-aware-portfolio-replay) ·
+[Existing roster requirements](../docs/upgrades/ri/ri-p-01-slot-inventory.md) ·
+ALC-04–08, INT-06/09, V12-35–38, V12-40, V12-43, V12-46–50.
+
+<a id="ri-next-p09-confirmation"></a>
+#### Phase 9 — RI-F frozen independent C0/C1 confirmation
+
+41. Verify metadata for an untouched eligible manifest, source digest,
+    interval and origins, UTC cutoff, exact current grant and independent
+    reviewer admission. Check prior family looks and permission scope.
+42. Pin the original frozen C0/C1 plan, realized paired roles, horizon,
+    code and artifact identities. Revalidate deployment scope and
+    protected stopping rule using metadata before outcome access.
+43. After eligible attestation and reviewer admission, execute only the
+    existing registered one-look protocol. Preserve every missing,
+    failed and terminal origin, along with the original exact inputs.
+44. Verify the registered primary effect, uncertainty, risk and support
+    from exact outputs. The independent reviewer signs the bound
+    result and its admissible verdict.
+45. Publish approved-scope result provenance, look ledger and
+    disclosure boundary, or publish the precise metadata blocker with
+    zero opened outcomes and zero new looks.
+
+**Exit.** Scientific acceptance requires authenticated review of the
+exact registered result. The current protocol has ten empty bindings.
+Local goal approval alone cannot supply them.
+[Existing independent gate](#ri-confirmation-phase-2) ·
+[Frozen protocol](../docs/upgrades/ri/ri-confirmation-protocol.json) ·
+[Forward and confirmation guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+V12-24–26, V12-62.
+
+<a id="ri-next-p10-final"></a>
+#### Phase 10 — RI-12 final integrated qualification and handoff
+
+46. Freeze the final admitted RI/Q121 source, core/native artifacts,
+    operating profile, dependencies, audience and affected public routes.
+    Reconcile all 216 IDs against owner-provided exact evidence and
+    collect inherited guide and workstation custody status by original hash.
+47. Admit exact real-alpha sources for the six registered pilot families
+    where rights and original profile evidence exist. Verify required
+    Q121 critical pairs, and record owner and effect for each gap.
+48. Execute applicable installed regressions and matched performance
+    controls on the final tuple. Compare cold/warm, fresh/prepared,
+    same requested work, retention, timing and RSS. Preserve failed
+    studies and all required audit evidence.
+49. Run supported usability pilots and record output-to-verdict
+    review, migration and rollback. Reconcile engineering,
+    pilot science, independent review and Q121 custody separately.
+50. Publish the final local qualification report, available artifact
+    seals, cleanup and release decision request. Keep any unfulfilled
+    mandatory gate open with its impact, owner and exact prerequisite.
+
+**Exit.** Source, wheel and sdist-rebuilt wheel qualify the final admitted
+tuple. Mandatory open rows prevent a full acceptance claim. Reconcile
+15,988 missing and three changed inherited paths on the latest available
+Q121 terminal, adopting recovery only after exact original-hash verification
+or a separately approved owner disposition.
+[RI-12](#ri-12) · [Detailed qualification and pilots](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) ·
+[Pilot registry](../docs/upgrades/ri/ri_pilot_registry.json) ·
+[Requirement register](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#v12-acceptance) ·
+[Custody checkpoint](#ri-open-evidence-48).
