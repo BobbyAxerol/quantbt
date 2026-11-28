@@ -60786,7 +60786,7 @@ optional native coverage explicitly and follow the documented plan-only gate.
 <a id="ri-research-five-phases"></a>
 ### Five-Phase RI-R Implementation Package
 
-**Status** `OWNER_APPROVED / IN_PROGRESS`. The owner approved phases 1–5
+**Status** `OWNER_APPROVED / ALL_FIVE_SCOPED_EXITS_COMPLETE`. The owner approved phases 1–5
 and steps 1–15 in the active goal on 28 November 2026 UTC. The scoped
 delivery is a local Research dossier with a bounded, read-only Forward
 comparison of retained Mode 4 labels. The full RI-R and RI-F tracks keep
@@ -60977,7 +60977,34 @@ advance approval.
     rollback, cleanup and handoff. Keep real-alpha/policy inference,
     integrated-base and native coverage tied to their own receipts.
 
-[RI-12 plan](#ri-12)
+[RI-12 plan](#ri-12) ·
+[Acceptance register](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12)
+
+**Admission.** Attempt `001` opens steps 13–15 on production candidate
+`649c06d` and RI base `353fa51`. Primary `2f9a985` has /36
+native risk and inherited custody in its handoff. Detached `f2636b3`
+owns capture. Compare final source, direct core wheel and sdist-rebuilt
+wheel on the same sealed Research request. Bind each exact member,
+the legacy Quick/APF outputs, independent synthetic oracles and matched
+cold/warm time and RSS. Admit one offline core build chain, one worker,
+1 GiB peak including 64 MiB retained, 1 GiB command RSS and 180 seconds
+per command with 5 GiB free reserve. The only disposable root is
+`upgrade/private/ri/RI-12/research-package-05/attempt-001/scratch`
+for source staging, extracted sdist, installed targets, test fixtures,
+isolated working directories and reproducible cache. Preserve the
+actual wheels, sdist, evidence, logs and existing environments.
+
+**Exit.** **781 targeted source cases passed.** The historical
+transport fingerprint case is separately dispositioned with a
+matching admitted-source hash and AST control. Exact direct and rebuilt
+core wheels match byte for byte. Both isolated installed consumers and
+source match the retained Research dossier, unchanged Quick/APF outputs
+and independent arithmetic. Primary Q121 advanced to `12daf01`, with
+inherited custody open. The local Research package has five scoped
+verified exits. Broader native and scientific claims and the accepted
+Q121 integration rerun stay open.
+[Final handoff](../docs/upgrades/ri/ri-r-05-qualification.md) ·
+[Machine evidence, artifacts and cleanup](../docs/upgrades/ri/ri-r-05-qualification.json)
 
 **Approval and transition.** One explicit owner approval naming phases 1–5
 and steps 1–15 authorizes these scopes in advance. Journal each admission.
