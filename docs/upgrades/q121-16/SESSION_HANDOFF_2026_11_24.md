@@ -1,5 +1,13 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Native spot FX at actual execution /45, 28 November 2026 UTC.**
+[Report](NATIVE_SPOT_FX_REPORT.md), [result](native_spot_fx_result.json) and [admission](NATIVE_SPOT_FX_ADMISSION.md).
+Three original ordinary spot ledgers precede the reporting fix. The new
+readers join matcher or recorded report identity to actual dispatch,
+preserve stale-quote unavailability and use the original rate for the
+fee correction. A recorded restore retains six fills and adds two. General
+native execution and outcome/restore remain OPEN.
+
 **Native chronological stream trade outcomes /44, 28 November 2026 UTC.**
 [Report](BAR_STREAM_OUTCOME_REPORT.md), [result](bar_stream_outcome_result.json) and [admission](BAR_STREAM_OUTCOME_ADMISSION.md).
 The compatible owned Rust bar stream can carry the outcome journal over

@@ -11892,6 +11892,15 @@
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
+  "native_spot_fx": {
+    "full_inherited_custody_passed": false,
+    "report": "docs/upgrades/q121-16/NATIVE_SPOT_FX_REPORT.md",
+    "result": "docs/upgrades/q121-16/native_spot_fx_result.json",
+    "result_sha256": "931f94e82869586befe87f39e5dd7f201c5ba1b796c9c8d607e9252f31fa7b59",
+    "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "native_working_trigger": {
     "accepted_complete_returns": 6,
     "base_commit": "ac2bbc19d78fc61d1355c2edd90eccffb87dcf89",

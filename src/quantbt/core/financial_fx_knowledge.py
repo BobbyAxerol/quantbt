@@ -1,5 +1,6 @@
 """Read actual native FX knowledge; no scheduler, account or timestamp guess."""
 from bisect import bisect_left
+from decimal import Decimal
 import math
 
 from .financial_fx_fixing import FinancialFxQuoteV1
@@ -25,6 +26,21 @@ class FinancialFxKnowledgeV1:
             headers = {row['package_row']: row['account'] for row in source.pages.rows('package.headers')}
             self.package_orders = frozenset((headers[row['package_row']], row['id'])
                                             for row in source.pages.rows('package.orders'))
+        self.spot_links = self._spot_links(source.pages)
+        bundle = component.order_bundle
+        self.recorded_spot_reports = {}
+        self.original_spot_fees = {}
+        if bundle is not None:
+            for report in bundle.recorded_reports:
+                fact = report.operation
+                if report.report_revision == 0 and fact is not None and fact.kind == 'spot_fill':
+                    self.recorded_spot_reports.setdefault((report.order_id, report.report_id), []).append(report)
+        if self.recorded_spot_reports:
+            spot_rows = {root['row'] for root in self.roots.values() if root['kind'] == 'SpotFill'}
+            for fee in source.pages.rows('account.fees'):
+                if fee['operation_row'] in spot_rows:
+                    self.original_spot_fees.setdefault(fee['operation_row'], []).append(
+                        (fee['currency'], fee['count'], fee['source_id']))
         self.initial={};self.updates={};self.derived={}
         for currency,price in enumerate(component.fx):
             if price is not None:
@@ -68,6 +84,53 @@ class FinancialFxKnowledgeV1:
             and node['received_at']==(event.available_at if event.received_at is None else event.received_at),
             'original FX event differs from actual native clocks/source')
 
+    def _spot_links(self, pages):
+        if 'carry.execution_links' not in pages.metadata()['sections']:
+            return {}
+        by_operation = {}
+        for row in pages.rows('carry.execution_links'):
+            operation_id = row['operation_id']
+            root = self.roots.get(operation_id)
+            if root is not None and root['kind'] == 'SpotFill':
+                require(row['source_id'] == operation_id and operation_id not in by_operation,
+                        'native spot execution root does not have an exact unique report link')
+                by_operation[operation_id] = row['order_id'], row['report_id']
+        return by_operation
+
+    def _recorded_spot_dispatch(self, root, link):
+        candidates = []
+        for report in self.recorded_spot_reports.get(link, ()):
+            fact = report.operation
+            if fact.operation_id != root['operation_id']:
+                continue
+            node = self.events.get(report.event_id)
+            if node is None:
+                continue
+            self._event_identity(node, report)
+            require(node['role'] == 'recorded_report' and node['actor'] == 'Exchange'
+                    and node['phase'] == 'Execution',
+                    'recorded spot fill lacks its actual exchange execution dispatch')
+            native_payload = tuple(root[name] for name in ('account', 'base', 'quote', 'base_count'))
+            require(fact.payload == native_payload and Decimal(fact.price) == Decimal(root['price'])
+                    and all(getattr(fact, name) == root[name] for name in (
+                        'source_event_id', 'economic_at', 'available_at', 'definition_revision', 'revision'))
+                    and fact.fees == tuple(self.original_spot_fees.get(root['row'], ())),
+                    'recorded spot fill differs from the original native financial posting or fee')
+            candidates.append(node)
+        if candidates:
+            return dict(min(candidates, key=lambda node: node['dispatch_ordinal']),
+                        binding='RECORDED_REPORT')
+
+    def _generated_spot_dispatch(self, root, order_id, binding):
+        if (root['revision'] != 0 or root['source_event_id'] != root['operation_id']
+                or root['correlation_id'] != order_id):
+            return None
+        cause = self.events.get(root['causation_id'])
+        if (cause is not None and cause['role'] == 'order' and cause['actor'] == 'Exchange'
+                and cause['phase'] == 'Execution'
+                and all(cause[name] == root[name] for name in ('economic_at', 'available_at'))):
+            return dict(cause, binding=binding)
+
     def root_dispatch(self,operation_id):
         root=self.roots.get(operation_id)
         require(root is not None,'FX monetary root is absent from original native owner')
@@ -86,14 +149,20 @@ class FinancialFxKnowledgeV1:
         bound=self.bound.get(operation_id)
         if bound is not None and bound['event_id'] is not None:
             return self.events[bound['event_id']]
-        if (root['kind'] == 'SpotFill' and root['revision'] == 0
-                and root['source_event_id'] == operation_id
-                and (root['account'], root['correlation_id']) in self.package_orders):
-            cause = self.events.get(root['causation_id'])
-            if (cause is not None and cause['role'] == 'order' and cause['actor'] == 'Exchange'
-                    and cause['phase'] == 'Execution'
-                    and all(cause[key] == root[key] for key in ('economic_at', 'available_at'))):
-                return dict(cause, binding='NATIVE_PACKAGE_SPOT_FILL_CAUSE')
+        if root['kind'] == 'SpotFill':
+            package = root['account'], root['correlation_id']
+            if package in self.package_orders:
+                cause = self._generated_spot_dispatch(root, package[1], 'NATIVE_PACKAGE_SPOT_FILL_CAUSE')
+                if cause is not None:
+                    return cause
+            link = None if self.package_orders else self.spot_links.get(operation_id)
+            if link is not None:
+                recorded = self._recorded_spot_dispatch(root, link)
+                if recorded is not None:
+                    return recorded
+                cause = self._generated_spot_dispatch(root, link[0], 'NATIVE_ORDER_SPOT_FILL_CAUSE')
+                if cause is not None:
+                    return cause
         # Carry funding explicitly records its economic event in correlation_id;
         # source_event_id identifies the derived financial operation instead.
         if root['kind']=='SettledCashflow' and root['channel']=='Funding':

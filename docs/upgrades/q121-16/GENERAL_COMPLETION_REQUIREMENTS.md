@@ -148,3 +148,12 @@ open basis and fill work. V4 limit and TP controls reconcile price, costs
 and net PnL. V5 preserves open scope and unavailable win rate. General
 nonzero windows, imported and shared action authority and native margin,
 partial/async, FX and hedge remain OPEN.
+
+## Native spot FX at actual execution /45
+
+[Report](NATIVE_SPOT_FX_REPORT.md) and [result](native_spot_fx_result.json) advance R1, R2, R2B, R3, R5, R6, R8 and R10. Ordinary
+audited native spot fees use actual modeled or recorded execution roots. The
+recorded fee correction joins the original rate, native posting and its
+receipt before a restored action closes. Absent eligibility at the original
+clock still withholds FX. General shared action, FX margin, hedge,
+liquidation and broader outcome/restore remain OPEN.

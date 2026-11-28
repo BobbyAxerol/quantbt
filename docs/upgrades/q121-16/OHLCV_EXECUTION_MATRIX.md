@@ -1,5 +1,13 @@
 # Current OHLCV execution and reporting matrix
 
+**Native spot FX at actual execution /45, 28 November 2026 UTC.**
+[Report](NATIVE_SPOT_FX_REPORT.md), [result](native_spot_fx_result.json) and [admission](NATIVE_SPOT_FX_ADMISSION.md).
+| Endpoint/profile | Execution and cost authority | Retention and outcome | Availability |
+|---|---|---|---|
+| Rust event-driven orders, audit | Existing ordinary modeled spot and recorded spot. Exact original native order/report/operation links and exchange dispatch. | Native cash, per-fill and revised fee rows, timed FX, optional durable original request chain. Closed actions use whole-action completion. | Explicit `with_action_fx_basis`. |
+
+General native FX collateral, partial/async and hedge execution remain OPEN.
+
 **Native chronological stream trade outcomes /44, 28 November 2026 UTC.**
 [Report](BAR_STREAM_OUTCOME_REPORT.md), [result](bar_stream_outcome_result.json) and [admission](BAR_STREAM_OUTCOME_ADMISSION.md).
 | Endpoint/profile | Backend and modeled input | Retention and outcome | Availability |

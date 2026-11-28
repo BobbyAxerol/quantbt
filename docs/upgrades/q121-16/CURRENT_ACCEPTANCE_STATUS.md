@@ -1,5 +1,12 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**Native spot FX at actual execution /45, 28 November 2026 UTC.**
+[Report](NATIVE_SPOT_FX_REPORT.md), [result](native_spot_fx_result.json) and [admission](NATIVE_SPOT_FX_ADMISSION.md).
+Ordinary native spot reporting now reads foreign costs from the original
+modeled or recorded execution dispatch. An actual fee correction keeps
+the original FX fixing and reconciles the restored closed action with zero
+duplicate native work. Native margin and generalized outcome stay OPEN.
+
 **Native chronological stream trade outcomes /44, 28 November 2026 UTC.**
 [Report](BAR_STREAM_OUTCOME_REPORT.md), [result](bar_stream_outcome_result.json) and [admission](BAR_STREAM_OUTCOME_ADMISSION.md).
 The explicit Rust V4/V5 memory-audit stream binds its real outcome journal

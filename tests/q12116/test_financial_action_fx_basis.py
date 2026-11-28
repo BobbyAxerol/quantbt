@@ -131,7 +131,7 @@ def test_generated_package_fx_requires_original_order_and_exchange_clock(changed
     knowledge.package_orders = frozenset({(7, 101)})
     knowledge.events = {55: dict(event_id=55, role='order', actor='Exchange',
                                  phase='Execution', economic_at=5, available_at=5)}
-    knowledge.roots = {10: dict(kind='SpotFill', revision=0, source_event_id=10,
+    knowledge.roots = {10: dict(operation_id=10, kind='SpotFill', revision=0, source_event_id=10,
                                 account=7, correlation_id=101, causation_id=55,
                                 economic_at=5, available_at=5)}
     assert knowledge.root_dispatch(10)['event_id'] == 55
@@ -140,5 +140,42 @@ def test_generated_package_fx_requires_original_order_and_exchange_clock(changed
         knowledge.events[55][changed] = value
     else:
         knowledge.roots[10][field] = value
+    with pytest.raises(OutcomeUnavailable, match='qualified original native dispatch authority'):
+        knowledge.root_dispatch(10)
+
+
+@pytest.mark.parametrize("is_recorded", [False, True])
+def test_spot_fx_uses_exact_carry_order_report_link_and_committed_exchange_dispatch(is_recorded):
+    from quantbt.core.financial_replay import FinancialOperation
+    from quantbt.core.order_recorded import OrderExecutionRecordedReport
+
+    knowledge = FinancialFxKnowledgeV1.__new__(FinancialFxKnowledgeV1)
+    knowledge.raw = {}
+    knowledge.bound = {}
+    knowledge.package_orders = frozenset()
+    knowledge.spot_links = {10: (101, 80)}
+    knowledge.original_spot_fees = {4: [(1, 100, 7777)]}
+    knowledge.roots = {10: dict(operation_id=10, row=4, kind='SpotFill', revision=0,
+        source_event_id=10, account=7, base=2, quote=1, base_count=1, price='100',
+        definition_revision=1, correlation_id=101, causation_id=55, economic_at=5, available_at=5)}
+    clock = dict(event_id=55, actor='Exchange', phase='Execution', economic_at=5,
+        available_at=5, received_at=8 if is_recorded else 5, source_id=32, source_sequence=1,
+        dispatch_ordinal=8, role='recorded_report' if is_recorded else 'order')
+    knowledge.events = {55: clock}
+    knowledge.recorded_spot_reports = {}
+    if is_recorded:
+        fact = FinancialOperation(10, 10, 'spot_fill', (7, 2, 1, 1), 5, 5, price='100',
+            fees=((1, 100, 7777),), definition_revision=1)
+        report = OrderExecutionRecordedReport(event_id=55, source_id=32, source_sequence=1,
+            economic_at=5, available_at=5, received_at=8, order_id=101, report_id=80,
+            order_revision_id=1, mode='incremental', quantity_lots=1, fill_id=80, price_ticks=100,
+            operation=fact)
+        retry = replace(report, event_id=56, source_id=33)
+        knowledge.events[56] = dict(clock, event_id=56, source_id=33, dispatch_ordinal=9)
+        knowledge.recorded_spot_reports[(101, 80)] = [retry, report]
+    actual = knowledge.root_dispatch(10)
+    assert actual['event_id'] == 55 and actual['dispatch_ordinal'] == 8
+    assert actual['binding'] == ('RECORDED_REPORT' if is_recorded else 'NATIVE_ORDER_SPOT_FILL_CAUSE')
+    knowledge.spot_links[10] = (102, 80)
     with pytest.raises(OutcomeUnavailable, match='qualified original native dispatch authority'):
         knowledge.root_dispatch(10)

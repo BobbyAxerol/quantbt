@@ -1,5 +1,14 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**Native spot FX at actual execution /45, 28 November 2026 UTC.**
+[Report](NATIVE_SPOT_FX_REPORT.md), [result](native_spot_fx_result.json) and [admission](NATIVE_SPOT_FX_ADMISSION.md).
+Use `with_action_fx_basis` on the existing native audit orders result
+with its exact original request. For a restored recorded stream choose
+`execution_source="recorded_reports"` at construction and restore, then
+supply the complete original request tuple after finalization. Read fees
+at original native execution clocks. Missing or stale original FX still
+makes that explicit view unavailable.
+
 **Native chronological stream trade outcomes /44, 28 November 2026 UTC.**
 [Report](BAR_STREAM_OUTCOME_REPORT.md), [result](bar_stream_outcome_result.json) and [admission](BAR_STREAM_OUTCOME_ADMISSION.md).
 For closed-trade reporting on an owned native V4/V5 bar stream, construct

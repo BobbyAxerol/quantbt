@@ -57354,6 +57354,16 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native spot FX at actual execution /2026-11-28UTC.**
+[Admission](../docs/upgrades/q121-16/NATIVE_SPOT_FX_ADMISSION.md),
+[report](../docs/upgrades/q121-16/NATIVE_SPOT_FX_REPORT.md) and
+[result](../docs/upgrades/q121-16/native_spot_fx_result.json).
+Ordinary native spot cost basis binds its original modeled or recorded
+dispatch. An actual later fee correction uses the earlier qualified FX rate.
+The fresh recorded suffix inherits six fills and adds two conversions.
+R1/R2/R2B/R3/R5/R6/R8/R10 advance in this scope. Full 16.8 and general
+native execution and restore remain OPEN.
+
 **Native chronological stream trade outcomes /2026-11-28UTC.**
 [Admission](../docs/upgrades/q121-16/BAR_STREAM_OUTCOME_ADMISSION.md),
 [report](../docs/upgrades/q121-16/BAR_STREAM_OUTCOME_REPORT.md) and
