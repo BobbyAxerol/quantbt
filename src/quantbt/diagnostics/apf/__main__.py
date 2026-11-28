@@ -34,6 +34,10 @@ def main(argv=None):
     parser.add_argument("--regime-request", help="explicit APF regime comparison and allocation JSON")
     parser.add_argument("--research-dossier-request", help="sealed RI Research request directory")
     parser.add_argument("--research-dossier-request-id", help="reviewed Research request SHA-256")
+    parser.add_argument("--published-dossier", help="authorized Quick or Research publication root")
+    parser.add_argument("--publication-access", help="exact diagnostic audience AccessPolicy JSON")
+    parser.add_argument("--publication-stream", help="reviewed publication stream identity")
+    parser.add_argument("--publication-min-watermark", type=int, help="minimum accepted source watermark in ns")
     parser.add_argument("--analysis-recipe",help="explicit APFRecipe JSON; no implicit research activation")
     parser.add_argument("--candidate",help="exact candidate RunKey JSON")
     parser.add_argument("--baseline",help="PortfolioBaseline JSON")
@@ -45,6 +49,22 @@ def main(argv=None):
     args = parser.parse_args(argv)
     research_options = (args.analysis_recipe, args.candidate, args.baseline, args.mandate, args.training,
                         args.constituent_action, args.research_registration, args.endpoint_weights)
+    if args.published_dossier is not None:
+        if (args.publication_access is None or args.publication_stream is None
+                or any((args.root, args.plan, args.run, args.output, args.quick_request, args.regime_request,
+                        args.research_dossier_request, args.research_dossier_request_id, *research_options))):
+            parser.error("published dossier requires its stream and access policy with a read-only request")
+        from ..quick_cli import decode_access
+        from .dossier_publication import open_published_dossier
+
+        dossier = open_published_dossier(args.published_dossier,
+            access=decode_access(_config(args.publication_access)), expected_stream=args.publication_stream,
+            min_watermark_ns=args.publication_min_watermark)
+        print(dossier.to_json())
+        return 0
+    if any(value is not None for value in (args.publication_access, args.publication_stream,
+                                           args.publication_min_watermark)):
+        parser.error("publication options require a published dossier root")
     if args.research_dossier_request is not None:
         if args.research_dossier_request_id is None or any((args.root, args.plan, args.run, args.quick_request,
                                                              args.regime_request, *research_options)):

@@ -63088,6 +63088,33 @@ approval.
 <a id="ri-follow-on-p08-dossier-publication"></a>
 #### Phase 8 — RI-11 recoverable dossier publication and failure review
 
+**Entry** `IN_PROGRESS` after RI `4dcc926`. Admit one committed RI
+Quick and one Research dossier, including the existing JSON, Markdown,
+manifest and commit marker. Pin the Quick adverse episode to original
+NAV marks, and the Research failed origin and missing-observer
+abstention to their original roster and available revision. Use an
+opt-in publication root over the existing dossier export contract.
+Review each publication attempt at an explicit source watermark,
+cutoff and diagnostic grant. Verify an interrupted chunk, a short
+write, stale predecessor/watermark, retry and readback. Preserve
+existing single-export routes and evidence read-only. Q121 /56
+`cfdb48f` is terminal. Q121 owns the pending native margin and order
+ledger changes. RI/APF owns the dossier writer and reader, while QMS
+retains the original decision identity. Compose Q121 first and rerun
+affected source and installed readers. Allow 160 MiB incremental disk
+including 32 MiB retained, one worker, 1 GiB RSS, 240 seconds per
+command and a 5 GiB free reserve. Disposable paths are isolated Git,
+build, consumer, publication test and cache inputs listed in admission.
+[Quick seal](../docs/upgrades/ri/ri-11-quick-report.md) ·
+[Research seal](../docs/upgrades/ri/ri-r-05-qualification.md)
+
+**Installed checkpoint.** Q121 /57 `2a4ddcc` is terminal and replaces
+/56 for installed qualification. Q121 binds original gross margin to
+recorded working corrections. Dossier code uses the sealed account and
+revision archives, with no shared change to live execution, ownership
+or ledger semantics. The shared unified-plan hunks are disjoint.
+[Q121 /57 report](../docs/upgrades/q121-16/RECORDED_WORKING_MARGIN_REPORT.md)
+
 36. Freeze one committed Quick dossier and one Research or APF dossier,
     with expected table schemas, source watermarks and viewer scope.
 37. Add a failure/episode drill-down through existing report rendering
@@ -63105,6 +63132,27 @@ approval.
 qualified evidence. Reopened exports identify a single generation.
 [Dossier, visualization and artifact contract](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s09) ·
 ACC-04, INT-10, V11-38, V12-07/51/54/64.
+
+**Local exit and open evidence.** The two committed dossiers
+retain their eight original export members across Python and CLI.
+Quick links the 22 USD adverse episode to the original two
+marks. Research links the failed operand to the original QMS ledger
+and the no-observer abstention to its frozen roster. The chunk
+interruption, short write and failed pointer switch preserve the last
+committed generation. A fresh attempt with the reviewed predecessor
+publishes, and stale watermarks and denied rights fail closed. Source
+passes 57 cases and each installed target passes 56, with seven
+identical readback files. The original installed failure used a
+source-only absolute-path assertion. An exact installed import and
+byte comparison covers that reader. Cleanup verifies 124 paths,
+observes +127,762,432 free bytes and leaves zero scratch. The guide
+register has 170 scoped and 46 unestablished rows. **Debt** for other
+publication stores, schemas and longer event windows stays with
+RI-11. **Gaps** for the Quick event ledger, original observer and
+inherited artifacts remain with Q121, QMS and their custodians. No
+additional local approval is needed. Phase 9 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-follow-on-p08-dossier-publication.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-follow-on-p08-dossier-publication.json)
 
 <a id="ri-follow-on-p09-runtime"></a>
 #### Phase 9 — RI-03/06/08/12 bounded concurrency and runtime recovery

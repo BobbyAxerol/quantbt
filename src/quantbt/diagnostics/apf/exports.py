@@ -10,13 +10,16 @@ from .errors import ArchiveSecurityError, EvidenceConflict, EvidenceError, Resou
 from .safe_io import ByteBudget, open_root, root_path, strict_json
 
 
-def read_dossier_export(output_root, *, export_schema, dossier_schema, max_bytes, expected_id=None):
+def read_dossier_export(output_root, *, export_schema, dossier_schema, max_bytes, expected_id=None,
+                        expected_manifest_sha256=None):
     """Verify the committed dossier and report from a caller-authorized root."""
     integer(max_bytes, "read byte limit", minimum=1)
     root = root_path(output_root)
     budget = ByteBudget(max_bytes)
     with open_root(root) as directory:
         marker = directory.read_bytes("COMMITTED", max_bytes=64, budget=budget, expected_bytes=64)
+        if expected_manifest_sha256 is not None and marker != expected_manifest_sha256.encode("ascii"):
+            raise EvidenceError("dossier manifest differs from the expected publication hash")
         envelope = directory.read_bytes("ri_manifest.json", max_bytes=max_bytes, budget=budget)
         if sha256(envelope).hexdigest().encode() != marker:
             raise EvidenceError("dossier export manifest differs from the commit marker")
@@ -51,9 +54,21 @@ def require_dossier_plot_destination(export, protected_roots):
             raise ArchiveSecurityError("plot export must be outside protected dossier and evidence roots")
 
 
-def write_new_directory(output_root, files, *, marker, protected_roots=(), max_bytes=64*1024**2):
+def _write_export_member(stream, value, chunk_bytes):
+    view = memoryview(value)
+    for start in range(0, len(view), chunk_bytes):
+        block = view[start:start + chunk_bytes]
+        if stream.write(block) != len(block):
+            raise OSError("incomplete dossier member write")
+
+
+def write_new_directory(output_root, files, *, marker, protected_roots=(), max_bytes=64*1024**2,
+                        chunk_bytes=64*1024):
     target = Path(output_root).absolute()
     integer(max_bytes, "export byte limit", minimum=1)
+    integer(chunk_bytes, "export chunk size", minimum=1024)
+    if chunk_bytes > 1024**2:
+        raise ResourceLimit("export chunk size exceeds 1 MiB")
     if target.name in {"", ".", ".."} or any(Path(name).name != name for name in files):
         raise ArchiveSecurityError("flat named files in an explicit new output directory required")
     if any(target.is_relative_to(Path(root).absolute()) or Path(root).absolute().is_relative_to(target)
@@ -70,7 +85,7 @@ def write_new_directory(output_root, files, *, marker, protected_roots=(), max_b
                     fd = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
                                  0o600, dir_fd=directory._descriptor)
                     with os.fdopen(fd, "wb") as stream:
-                        stream.write(value)
+                        _write_export_member(stream, value, chunk_bytes)
                         stream.flush()
                         os.fsync(stream.fileno())
                 os.fsync(directory._descriptor)

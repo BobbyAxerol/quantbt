@@ -1,5 +1,9 @@
 # Regime Intelligence Quick Dossier
 
+The shared publication reader can reopen an authorized committed Quick
+generation and follow episode evidence back to the original account marks.
+[Publication and episode review](RI_DOSSIER_PUBLICATION.md)
+
 `QuantBTDiagnostics.quick_dossier` packages the same authorized
 [Quick analysis](RI_QUICK_METRICS.md) for Python, archive consumers and the
 existing diagnostics CLI. The Quick scope is one completed continuous capital

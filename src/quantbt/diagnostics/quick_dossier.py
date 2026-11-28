@@ -137,16 +137,24 @@ class QuickDossier:
         return self.record.payload
 
     @classmethod
-    def read_export(cls, output_root, *, max_bytes=64 * 1024**2):
+    def read_export(cls, output_root, *, max_bytes=64 * 1024**2, expected_manifest_sha256=None):
         """Reopen a caller-authorized Quick export and verify its committed members."""
         record, manifest, root = read_dossier_export(
-            output_root, export_schema=_EXPORT_SCHEMA, dossier_schema=_SCHEMA, max_bytes=max_bytes)
+            output_root, export_schema=_EXPORT_SCHEMA, dossier_schema=_SCHEMA, max_bytes=max_bytes,
+            expected_manifest_sha256=expected_manifest_sha256)
         data = record.data
         if (type(data.get("analysis")) is not dict
                 or Record.of(data["analysis"]).identity != data.get("analysis_id")
                 or data.get("analysis_id") != manifest.get("analysis_id")):
             raise EvidenceError("Quick export identities differ from the committed manifest")
         return cls(record, (root,))
+
+    def review_episode(self, index, *, bundle, plan, access, source_dependencies, max_marks=1024):
+        """Join a retained episode to its original authorized account observations."""
+        from .apf.dossier_review import review_quick_episode
+
+        return review_quick_episode(self, index, bundle=bundle, plan=plan, access=access,
+                                    source_dependencies=source_dependencies, max_marks=max_marks)
 
     def plot(self, *, theme="dark", figsize=(14, 9), export=None):
         """Return caller-owned, headless pages of the original Quick state tables."""
@@ -217,7 +225,7 @@ class QuickDossier:
                   "The JSON retains exact values, null reasons, counts and episode censoring.", ""]
         return "\n".join(lines)
 
-    def export(self, output_root, *, max_bytes=64 * 1024**2):
+    def export(self, output_root, *, max_bytes=64 * 1024**2, chunk_bytes=64 * 1024):
         """Commit a strict JSON dossier, Markdown and a hash-bound manifest."""
         data = self.data
         analysis = data["analysis"]
@@ -237,4 +245,5 @@ class QuickDossier:
         )).payload.encode()
         files["ri_manifest.json"] = manifest
         return write_new_directory(output_root, files, marker=sha256(manifest).hexdigest().encode(),
-                                   protected_roots=self.protected_roots, max_bytes=max_bytes)
+                                   protected_roots=self.protected_roots, max_bytes=max_bytes,
+                                   chunk_bytes=chunk_bytes)

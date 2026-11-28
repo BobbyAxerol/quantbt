@@ -75,12 +75,12 @@ def _members(files):
     return {name: dict(bytes=len(raw), sha256=_sha(raw)) for name, raw in files.items()}
 
 
-def _publish(output_root, files, manifest_name, metadata, *, protected_roots, max_bytes):
+def _publish(output_root, files, manifest_name, metadata, *, protected_roots, max_bytes, chunk_bytes=64 * 1024):
     manifest = Record.of(dict(metadata, members=_members(files))).payload.encode("utf-8")
     files[manifest_name] = manifest
     marker = _sha(manifest)
     path = write_new_directory(output_root, files, marker=marker.encode("ascii"),
-                               protected_roots=protected_roots, max_bytes=max_bytes)
+                               protected_roots=protected_roots, max_bytes=max_bytes, chunk_bytes=chunk_bytes)
     return path, marker
 
 
@@ -120,14 +120,21 @@ class ResearchDossier:
         return self.record.payload
 
     @classmethod
-    def read_export(cls, output_root, *, expected_id=None, max_bytes=64 * 1024**2):
+    def read_export(cls, output_root, *, expected_id=None, max_bytes=64 * 1024**2, expected_manifest_sha256=None):
         """Reopen a caller-authorized Research dossier with its original sections."""
         record, manifest, root = read_dossier_export(output_root, export_schema=_EXPORT_SCHEMA,
-            dossier_schema=_SCHEMA, max_bytes=max_bytes, expected_id=expected_id)
+            dossier_schema=_SCHEMA, max_bytes=max_bytes, expected_id=expected_id,
+            expected_manifest_sha256=expected_manifest_sha256)
         dossier = cls(record, (root,))
         if dossier.data["section_ids"] != manifest.get("section_ids"):
             raise EvidenceError("Research sections differ from the committed export")
         return dossier
+
+    def review_forward_origin(self, fold_id, *, catalog, access):
+        """Follow the retained failure or abstention to its registered sources."""
+        from .dossier_review import review_forward_origin
+
+        return review_forward_origin(self, fold_id, catalog=catalog, access=access)
 
     def plot_exposure(self, *, theme="dark", figsize=(14, 9), export=None):
         """Return headless pages of the realized exposure-time section."""
@@ -182,12 +189,12 @@ class ResearchDossier:
                       "The JSON retains numeric values, per-row support, dispositions and source references.", ""])
         return "\n".join(lines)
 
-    def export(self, output_root, *, max_bytes=64 * 1024**2):
+    def export(self, output_root, *, max_bytes=64 * 1024**2, chunk_bytes=64 * 1024):
         payload = dict(schema=_EXPORT_SCHEMA, dossier_id=self.identity,
                        dossier_schema=_SCHEMA, core_version=__version__, section_ids=self.data["section_ids"])
         files = {"dossier.json": self.to_json().encode("utf-8"), "report.md": self.markdown().encode("utf-8")}
         path, _ = _publish(output_root, files, "ri_manifest.json", payload,
-                           protected_roots=self.protected_roots, max_bytes=max_bytes)
+                           protected_roots=self.protected_roots, max_bytes=max_bytes, chunk_bytes=chunk_bytes)
         return path
 
     def write_request(self, output_root, *, max_bytes=64 * 1024**2):

@@ -1,5 +1,9 @@
 # Regime Intelligence Research dossier
 
+The shared publication reader can reopen an authorized committed Research
+generation and follow a failed or abstained Forward origin to its source.
+[Publication and Forward review](RI_DOSSIER_PUBLICATION.md)
+
 `QuantBTDiagnostics.research_dossier` assembles three immutable diagnostic
 records. It preserves each independently declared cohort, cutoff, permission
 identity and evidence reference. The JSON includes original numeric values,
