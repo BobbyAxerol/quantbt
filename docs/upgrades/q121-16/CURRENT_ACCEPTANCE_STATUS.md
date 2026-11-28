@@ -1,5 +1,12 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**Native working linear reduction corrections /54, 28 November 2026 UTC.**
+[Report](WORKING_LINEAR_REDUCTION_CORRECTION_REPORT.md), [result](working_linear_reduction_correction_result.json) and [admission](WORKING_LINEAR_REDUCTION_CORRECTION_ADMISSION.md).
+The recorded Rust reduce-only lane commits correction and current reserve
+together. An increase and a bust settle at native net −8 and −3. The insufficient
+reserve control preserves the original fill and cash. Fresh restores book only
+new fills. General lineage, margin and execution remain OPEN.
+
 **Explicit native OHLCV closeout in source windows /53, 28 November 2026 UTC.**
 [Report](EXPLICIT_BAR_SOURCE_WINDOW_CLOSEOUT_REPORT.md), [result](explicit_bar_source_window_closeout_result.json) and [admission](EXPLICIT_BAR_SOURCE_WINDOW_CLOSEOUT_ADMISSION.md).
 Both explicit native closeout routes now join source-window timestamps

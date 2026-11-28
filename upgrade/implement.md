@@ -57354,6 +57354,15 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Working recorded linear reduction correction /2026-11-28UTC.**
+[Admission](../docs/upgrades/q121-16/WORKING_LINEAR_REDUCTION_CORRECTION_ADMISSION.md),
+[report](../docs/upgrades/q121-16/WORKING_LINEAR_REDUCTION_CORRECTION_REPORT.md) and
+[result](../docs/upgrades/q121-16/working_linear_reduction_correction_result.json).
+The native owner uses the corrected position to install the revised active
+hold with the fill correction. The increase and bust reconcile through restore and
+installed readback. General margin, corrections across ownership and
+automatic closed outcomes remain OPEN.
+
 **Explicit native OHLCV closeout in source windows /2026-11-28UTC.**
 [Admission](../docs/upgrades/q121-16/EXPLICIT_BAR_SOURCE_WINDOW_CLOSEOUT_ADMISSION.md).
 Check both forced and continuing capacity closeout at nonzero source origin.

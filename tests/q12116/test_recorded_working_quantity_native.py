@@ -1,12 +1,18 @@
-"""Exercise native spot reserve resize when an exchange corrects a working fill."""
+"""Exercise native reserve reconciliation when an exchange corrects a working fill."""
 
 from dataclasses import replace
+from hashlib import sha256
 
 import pytest
 
 from quantbt import QuantBTEndpoint
+from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
+from quantbt.core.carry import CarryBundle
 from quantbt.core.financial_audit import FinancialAuditPlanV1, FinancialAuditedReplayRequestV2
-from quantbt.core.financial_replay import FinancialCurrency, FinancialOperation, FinancialPrice, FinancialReplayRequest
+from quantbt.core.financial_replay import (
+    FinancialCurrency, FinancialInstrument, FinancialOperation, FinancialPrice, FinancialReplayRequest,
+)
+from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from quantbt.core.order_execution import (
     OrderExecutionBundle, OrderExecutionCommand, OrderExecutionFee, OrderExecutionInstrument,
     OrderExecutionProfile, OrderExecutionScheduledCommand,
@@ -82,3 +88,131 @@ def test_unfunded_bust_leaves_original_fill_and_reserve_intact():
     assert balances(native) == (0, 202, 1)
     assert native.order_execution.original_fill_count == 1
     assert native.order_execution.correction_count == 0
+
+
+LINEAR_CORRECTION = "order_recorded_working_linear_reduction_correction_v1"
+
+
+def working_linear_request(lots, fee, *, horizon):
+    template = make_request(100, 3, lots, fee)
+    bundle = template.order_bundle
+    scheduled, = bundle.scheduled_commands
+    entry = replace(scheduled, command=replace(scheduled.command, side=-1,
+        price_ticks=90, reduce_only=True))
+    original, correction = bundle.recorded_reports
+    fill = replace(original.operation, kind="position_fill", payload=(0, 0, -1),
+        price="95", fees=((1, 1, 700),))
+    original = replace(original, operation=fill, price_ticks=95)
+    replacement = replace(correction.operation.replacement, kind="position_fill",
+        payload=(0, 0, -lots), price="96", fees=((1, fee, 700),) if fee else ())
+    correction = replace(correction, price_ticks=96,
+        operation=replace(correction.operation, replacement=replacement))
+    instrument = replace(bundle.instruments[0], kind="position", base=None, quote=None,
+        instrument=0, maker_fees=(replace(bundle.instruments[0].maker_fees[0], currency=1),),
+        taker_fees=(replace(bundle.instruments[0].taker_fees[0], currency=1),))
+    reports = [original]
+    commands = [entry]
+    if horizon >= 8:
+        reports.append(correction)
+    if horizon >= 12:
+        leaves = 3 - lots
+        remaining_fill = replace(fill, operation_id=23, source_event_id=23,
+            economic_at=12, available_at=12, price="98", payload=(0, 0, -leaves))
+        reports.append(replace(original, event_id=303, source_id=303, economic_at=12,
+            available_at=12, received_at=18, report_id=102, fill_id=102,
+            price_ticks=98, quantity_lots=leaves, operation=remaining_fill))
+    if horizon >= 15:
+        exit_command = replace(entry.command, command_id=20, order_id=20, task_id=20,
+            price_ticks=105, demand_count=1)
+        commands.append(replace(entry, command=exit_command, event_id=202, source_id=202,
+            economic_at=15, available_at=15, received_at=15))
+    if horizon >= 16:
+        final_fill = replace(fill, operation_id=24, source_event_id=24,
+            economic_at=16, available_at=16, price="105", correlation_id=20)
+        reports.append(replace(original, event_id=304, source_id=304, economic_at=16,
+            available_at=16, received_at=22, order_id=20, report_id=103, fill_id=103,
+            price_ticks=105, operation=final_fill))
+    request = replace(template, as_of=horizon, opening_balances=((0, 1, (100, 0, 0, 0, 0, 0, 0)),),
+        opening_positions=((0, 0, 4, 100., 0),), instruments=(FinancialInstrument(1, "1"),),
+        marks=(template.fx[1],), carry_bundle=CarryBundle(()),
+        order_bundle=replace(bundle, instruments=(instrument,), scheduled_commands=tuple(commands),
+            recorded_reports=tuple(reports)))
+    typed = FinancialExecutionRequestV1(financial=request)
+    return replace(typed, handshake=replace(typed.handshake, required_capabilities=(
+        *typed.handshake.required_capabilities, LINEAR_CORRECTION)))
+
+
+def linear_account(native):
+    positions = native.financial_audit_page_v1("account.terminal_positions", 0, 8, 32)["rows"]
+    balances = native.financial_audit_page_v1("account.terminal_balances", 0, 8, 32)["rows"]
+    holds = native.financial_audit_page_v1("account.terminal_reservation_resources", 0, 8, 32)["rows"]
+    position, = positions
+    cash, = (row for row in balances if row["currency"] == 1)
+    assert [(row["currency"], row["count"]) for row in holds] == (
+        [(1, cash["reserved"])] if cash["reserved"] else [])
+    return position["lots"], position["realized_native_count"], cash["available"], cash["reserved"]
+
+
+@pytest.mark.parametrize("lots,fee,expected", [
+    (2, 1, (2, -8, 80, 11)),
+    (0, 0, (4, 0, 67, 33)),
+    (1, 2, (3, -4, 72, 22)),
+])
+def test_linear_revision_reserves_the_corrected_reducible_remainder(lots, fee, expected):
+    native = simulate(working_linear_request(lots, fee, horizon=11)).native
+    assert linear_account(native) == expected
+    assert native.order_execution.original_fill_count == 1
+    assert native.order_execution.correction_count == 1
+    ops = native.financial_audit_page_v1("account.operations", 0, 16, 4096)["rows"]
+    original, = (row for row in ops if row["operation_id"] == 21 and row["parent_row"] is None)
+    revised, = (row for row in ops if row["operation_id"] == 21 and row["parent_row"] is not None)
+    assert (original["lots"], float(original["price"])) == (-1, 95)
+    assert (revised["lots"], float(revised["price"])) == (-lots, 96)
+
+
+def test_linear_revision_insufficient_cash_leaves_original_fill_and_hold():
+    with pytest.raises(ValueError, match="InsufficientSpendable") as error:
+        simulate(working_linear_request(2, 82, horizon=11))
+    native = error.value.quantbt_financial_partial
+    assert linear_account(native) == (3, -5, 72, 22)
+    assert native.order_execution.original_fill_count == 1
+    assert native.order_execution.correction_count == 0
+
+
+@pytest.mark.parametrize("lots,fee,terminal", [(2, 1, (0, -5, 92, 0)), (0, 0, (0, -1, 97, 0))])
+def test_linear_revision_restores_before_and_after_commit(lots, fee, terminal):
+    root = working_linear_request(lots, fee, horizon=5)
+    caller = b"linear-correction"
+    schema = "q121.test.working-linear.v1"
+    checkpoint = None
+    receipts = []
+    for generation, (end, physical_fills) in enumerate(((5, 1), (8, 0), (24, 2))):
+        if checkpoint is None:
+            session = NativeFinancialStreamSessionV2(root, execution_source="recorded_reports")
+        else:
+            session, restored = NativeFinancialStreamSessionV2.restore(root, checkpoint,
+                expected_sha256=sha256(checkpoint).hexdigest(), caller_schema=schema,
+                execution_source="recorded_reports")
+        with session:
+            if generation:
+                assert restored == caller
+                assert session.continuation_work()["inherited_nonzero_fills"] == 1
+                session.append(working_linear_request(lots, fee, horizon=end),
+                    expected_generation=generation - 1)
+            for _ in range(12):
+                feedback = session.advance_orders()
+                if feedback is None:
+                    break
+                receipts.append(feedback.received_at)
+                session.submit_orders(())
+            else:
+                pytest.fail("recorded order feedback queue did not drain")
+            native = session.result(finalize=(end == 24)).native
+            assert session.continuation_work()["physical_suffix"].original_nonzero_fills == physical_fills
+            if end < 24:
+                checkpoint = session.checkpoint(caller_schema=schema, caller_state=caller)
+            else:
+                assert linear_account(native) == terminal
+                assert native.order_execution.original_fill_count == 3
+                assert native.order_execution.correction_count == 1
+    assert {11, 14, 18, 22}.issubset(receipts)

@@ -1,5 +1,22 @@
 # Current OHLCV execution and reporting matrix
 
+## Native working linear reduction corrections /54
+
+[Report](WORKING_LINEAR_REDUCTION_CORRECTION_REPORT.md), [result](working_linear_reduction_correction_result.json) and [admission](WORKING_LINEAR_REDUCTION_CORRECTION_ADMISSION.md).
+
+| Endpoint/profile | Execution contract | Accounting and retained facts | Selection |
+| --- | --- | --- | --- |
+| Rust event-driven orders, audited incremental recorded reports | Ordinary reduce-only linear order with an active hold. A correction and any new hold are installed atomically with the report. | Original and revised native audits, native fee and settlement counts, exact receipt clocks, and distinct inherited and newly booked fills after durable restore. | Explicit handshake capability `order_recorded_working_linear_reduction_correction_v1`. |
+
+The recorded reports supply prices and quantities. General matching, margin,
+funding/correction and closed-outcome authority stay OPEN.
+
+**Funded hedge liquidation on identical input /52.**
+
+| Endpoint/profile | Execution contract | Accounting and retained facts | Selection |
+| --- | --- | --- | --- |
+| Native event-driven financial stream, gross risk | Cross and isolated owners consume the same native short and long market, committed FX and foreign funding. Both execute a partial IOC at 50. Only cross later offsets the separate short at 60. | Native risk and cash journals preserve separate inventories. Independent fresh restores retain original receipts, and take one new cross fill and zero isolated fills. | Explicit maintenance eligibility, partial liquidity and gross margin law. See the [requirements register](GENERAL_COMPLETION_REQUIREMENTS.md#funded-hedge-liquidation-on-identical-input-52). |
+
 **Explicit native OHLCV closeout in source windows /53, 28 November 2026 UTC.**
 [Report](EXPLICIT_BAR_SOURCE_WINDOW_CLOSEOUT_REPORT.md), [result](explicit_bar_source_window_closeout_result.json) and [admission](EXPLICIT_BAR_SOURCE_WINDOW_CLOSEOUT_ADMISSION.md).
 | Endpoint/profile | Backend and authority | Retention and outcome | Availability |

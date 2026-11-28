@@ -96,21 +96,36 @@ impl CarrySessionV1 {
         let delta = i64::try_from(effect.quantities.filled_delta)
             .map_err(|_| FinancialErrorV1::Overflow)?;
         let resize_reserve = working_correction && delta != 0;
-        if working_correction
-            && !matches!(self.order_binding(&old)?.kind, OrderInstrumentKindV1::Spot { .. })
+        let linear_reduction = if working_correction {
+            match self.order_binding(&old)?.kind {
+                OrderInstrumentKindV1::Spot { .. } => None,
+                OrderInstrumentKindV1::Position { instrument }
+                    if old.place.reduce_only
+                        && self.account.plan.instruments[instrument.0 as usize].product
+                            == FinancialProductV1::Linear => Some(instrument),
+                _ => return Err(FinancialErrorV1::InvalidInput(
+                    "working-order correction requires qualified reserve/action reconciliation",
+                )),
+            }
+        } else {
+            None
+        };
+        if (resize_reserve || linear_reduction.is_some())
+            && (old.place.reduce_only && linear_reduction.is_none()
+                || self.order_execution.as_ref().is_some_and(|state| {
+                    state.liquidity.is_some()
+                        || !state.algorithms.is_empty()
+                        || !state.packages.is_empty()
+                        || state.risk.is_some()
+                        || state.risk_observations.is_some()
+                }))
         {
             return Err(FinancialErrorV1::InvalidInput(
-                "working-order correction requires qualified reserve/action reconciliation",
-            ));
-        }
-        if resize_reserve
-            && (old.place.reduce_only || self.order_execution.as_ref().is_some_and(|state| {
-                state.liquidity.is_some() || !state.algorithms.is_empty() || !state.packages.is_empty()
-                    || state.risk.is_some() || state.risk_observations.is_some()
-            }))
-        {
-            return Err(FinancialErrorV1::InvalidInput(
-                "working-order quantity correction requires ordinary spot reserve authority",
+                if linear_reduction.is_some() {
+                    "working linear correction requires ordinary recorded position reserve authority"
+                } else {
+                    "working-order quantity correction requires ordinary spot reserve authority"
+                },
             ));
         }
         next.actual_fill_lots = old
@@ -154,6 +169,22 @@ impl CarrySessionV1 {
         }
         let mut packet =
             self.prepare_order_financial(&operations, FinancialAdmissionV1::RecordedFact)?;
+        if let Some(instrument) = linear_reduction {
+            let key = (old.place.account, instrument);
+            let effects = packet.preview.effects(&self.account)?;
+            let position = effects.positions.iter().find(|effect| effect.key == key)
+                .map(|effect| effect.after)
+                .or_else(|| self.account.state().positions.get(&key).copied())
+                .unwrap_or_default();
+            let leaves = next.lifecycle.quantities().leaves;
+            if (position.lots != 0 && position.lots.signum() == i64::from(old.place.side))
+                || position.lots.unsigned_abs() < leaves
+            {
+                return Err(FinancialErrorV1::InvalidInput(
+                    "working linear correction would reverse or over-reserve owned position",
+                ));
+            }
+        }
         let mut generated = 0;
         if resize_reserve {
             let id = old.reservation_id.ok_or(FinancialErrorV1::InvalidReservation)?;
@@ -170,10 +201,12 @@ impl CarrySessionV1 {
                 )?);
                 generated += 1;
             }
-            let remaining = if next.lifecycle.lifecycle().is_working() {
-                self.order_required_resources(&next, &boundary)?
-            } else {
+            let remaining = if !next.lifecycle.lifecycle().is_working() {
                 vec![]
+            } else if linear_reduction.is_some() {
+                self.order_required_resources_after(&next, &boundary, &operations[..1])?
+            } else {
+                self.order_required_resources(&next, &boundary)?
             };
             next.reservation_id = None;
             if !remaining.is_empty() {

@@ -1,5 +1,11 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Native working linear reduction corrections /54, 28 November 2026 UTC.**
+[Report](WORKING_LINEAR_REDUCTION_CORRECTION_REPORT.md), [result](working_linear_reduction_correction_result.json) and [admission](WORKING_LINEAR_REDUCTION_CORRECTION_ADMISSION.md).
+Keep the original and revised fill journals, the exchange/client clocks and
+the exact native hold. Preserve the old-provider refusal and recheck both
+restores without replay. Wider financial execution stays OPEN.
+
 **Explicit native OHLCV closeout in source windows /53, 28 November 2026 UTC.**
 [Report](EXPLICIT_BAR_SOURCE_WINDOW_CLOSEOUT_REPORT.md), [result](explicit_bar_source_window_closeout_result.json) and [admission](EXPLICIT_BAR_SOURCE_WINDOW_CLOSEOUT_ADMISSION.md).
 Keep the source-window timestamp mapping and result-local accounting

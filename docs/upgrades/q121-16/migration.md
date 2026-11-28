@@ -1,5 +1,15 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**Native working linear reduction corrections /54, 28 November 2026 UTC.**
+[Report](WORKING_LINEAR_REDUCTION_CORRECTION_REPORT.md), [result](working_linear_reduction_correction_result.json) and [admission](WORKING_LINEAR_REDUCTION_CORRECTION_ADMISSION.md).
+Require `order_recorded_working_linear_reduction_correction_v1` in the
+financial transport handshake for the recorded Rust orders route. Supply
+the original report and operation identity with the incremental correction,
+and use `recorded_reports` for the stream and its restore. Read original
+and revised financial audits together. Use native settlement counts for
+price PnL, fees and the current hold. The named scope uses an active hold
+and an ordinary reduce-only linear position without configured margin.
+
 **Explicit native OHLCV closeout in source windows /53, 28 November 2026 UTC.**
 [Report](EXPLICIT_BAR_SOURCE_WINDOW_CLOSEOUT_REPORT.md), [result](explicit_bar_source_window_closeout_result.json) and [admission](EXPLICIT_BAR_SOURCE_WINDOW_CLOSEOUT_ADMISSION.md).
 In the existing native chronological callback owner, pass an explicit

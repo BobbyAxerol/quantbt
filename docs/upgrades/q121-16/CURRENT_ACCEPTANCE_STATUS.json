@@ -14680,6 +14680,16 @@
       "work": "owner scope decisions and completion design"
     }
   ],
+  "working_linear_reduction_correction": {
+    "full_inherited_custody_passed": false,
+    "general_status": "OPEN",
+    "report": "WORKING_LINEAR_REDUCTION_CORRECTION_REPORT.md",
+    "result": "working_linear_reduction_correction_result.json",
+    "result_sha256": "da1f1282906f2352049720e16af50cef4510bf0b3f2ff31cbb0850d9ced338b7",
+    "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "working_recorded_correction": {
     "full_inherited_custody_passed": false,
     "report": "docs/upgrades/q121-16/WORKING_RECORDED_CORRECTION_REPORT.md",

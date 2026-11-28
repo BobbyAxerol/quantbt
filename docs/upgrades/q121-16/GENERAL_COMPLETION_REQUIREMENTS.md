@@ -219,3 +219,23 @@ R6/R8/R10 advance. General action outcomes and execution remain OPEN.
 Both liquidation policies join local matching and account evidence to source
 timestamps and finalized restore work. R1B/R2/R2B/R5/R8/R10 advance.
 General financial execution and outcome requirements remain OPEN.
+
+## Native working linear reduction correction /54
+
+[Report](WORKING_LINEAR_REDUCTION_CORRECTION_REPORT.md) and [result](working_linear_reduction_correction_result.json) advance R2B, R5, R6, R8 and R10. The native order owner maintains the original
+audit and updates the active hold against the corrected position in one
+operation. Corrections and delayed reports retain their actual clocks across
+restore. Broader funding, imported action ownership and native margin stay OPEN.
+
+## Funded hedge liquidation on identical input /52
+
+Independent pooled-cross and isolated native owners traded the same linear
+market side by side with separate long and short inventories, actual foreign
+funding, committed FX and delayed partial liquidation. Both filled one lot
+at 50 and canceled the IOC remainder. Cross later closed the short at 60,
+while isolated preserved that short. The restored cross and isolated suffixes
+added one and zero fills respectively, with original cash balances and
+receipt clocks intact. The private `funded-hedge-maintenance-52/funded-hedge-evidence.json`
+binds 25 original books and the source, wheel and sdist-derived readers. R4,
+R5, R6 and R7 advance for the named controls. General hedge, margin and
+external execution remain OPEN.
