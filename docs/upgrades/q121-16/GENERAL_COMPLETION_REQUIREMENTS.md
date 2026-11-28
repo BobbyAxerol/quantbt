@@ -247,3 +247,10 @@ entry and FX source join the imported current book. Working correction, funding
 revision, expiry payment and original conversion reconcile together. The actual
 cash receipt controls closure after durable restoration. General imported
 liabilities, multiple package ownership and native risk stay OPEN.
+
+## Working linear correction without an original hold /56
+
+[Report](WORKING_LINEAR_NO_HOLD_CORRECTION_REPORT.md) and [result](working_linear_no_hold_correction_result.json) advance R2, R2B, R5, R8 and R10. Native corrections support a real zero hold
+in both directions. The funded transition and unfunded refusal verify the
+atomic correction with the correct resource projection. General reverse/hedge,
+configured margin and multiple strategy ownership stay OPEN.

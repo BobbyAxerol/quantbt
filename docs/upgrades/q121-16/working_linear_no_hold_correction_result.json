@@ -1,0 +1,127 @@
+{
+  "broader_open": [
+    "portfolio mixed margin",
+    "multiple strategies and packages",
+    "configured native risk",
+    "external acknowledgements"
+  ],
+  "capability": "order_recorded_working_linear_no_hold_correction_v1",
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "6a9c3b5ebbcdefa7d613d080dcefe4a1b881bf833be21985a5e710ec51fa968e",
+  "cold": {
+    "financial_owners": 0,
+    "fresh_restores": 12,
+    "inherited_fills": 12,
+    "original_books": 50,
+    "original_physical_fills": 56
+  },
+  "constructor_cache_cleanup_sha256": "f8c48f1185289a3459659697e919f2397fd2ceeb0bd20fff8e6c369e36aa087a",
+  "default_promotion": false,
+  "exact_artifacts": {
+    "native-wheel": "9aa676483efd50868952e972a31bd0947983c4872a8b69e7296526bb37d9aa9b",
+    "sdist": "6d34a0c62bbb0aece384a597829ecad62526ce2982216af8564bf2b5544db1e0",
+    "sdist-wheel": "dc97a22b9666ba815e5bdb06d29ed21e74745de5b58104be15f73eb962ffa6c5",
+    "wheel": "dc97a22b9666ba815e5bdb06d29ed21e74745de5b58104be15f73eb962ffa6c5"
+  },
+  "general_status": "OPEN",
+  "maintained_native_per_target": 18,
+  "observed_free_delta_bytes": 138874880,
+  "oracle": {
+    "long:bust": [
+      4,
+      0,
+      100,
+      0,
+      1,
+      1
+    ],
+    "long:increase": [
+      2,
+      28,
+      128,
+      0,
+      1,
+      1
+    ],
+    "long:increase:closed": [
+      0,
+      45,
+      145,
+      0,
+      3,
+      1
+    ],
+    "long:new-hold": [
+      3,
+      28,
+      121,
+      7,
+      1,
+      1
+    ],
+    "long:reprice": [
+      3,
+      14,
+      114,
+      0,
+      1,
+      1
+    ],
+    "long:unfunded": [
+      4,
+      15,
+      15,
+      0,
+      1,
+      0
+    ],
+    "short:bust": [
+      4,
+      0,
+      100,
+      0,
+      1,
+      1
+    ],
+    "short:bust:closed": [
+      0,
+      41,
+      141,
+      0,
+      3,
+      1
+    ],
+    "short:increase": [
+      2,
+      28,
+      128,
+      0,
+      1,
+      1
+    ],
+    "short:reprice": [
+      3,
+      14,
+      114,
+      0,
+      1,
+      1
+    ]
+  },
+  "removed_scratch_logical_bytes": 109142273,
+  "retired_core_extraction_logical_bytes": 16932114,
+  "rust_regression": {
+    "ignored": 12,
+    "passed": 1035
+  },
+  "scratch_cleanup_complete": true,
+  "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+  "strict_pytest_per_target": 3319,
+  "superseded_extraction_cleanup_sha256": "2370e30509de37bdf6ec176fa9e30ef78b82644ae3dddc6ee1b70945104df108",
+  "verified_compatibility": {
+    "actual_imported_fx_net": 60,
+    "native_closeout_tests_per_target": 2
+  },
+  "whole_inherited_custody_repeated": false,
+  "whole_requested_program_complete": false
+}

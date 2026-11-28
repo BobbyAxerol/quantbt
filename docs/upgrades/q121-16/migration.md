@@ -1,5 +1,12 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**Native working linear correction without an original hold /56, 28 November 2026 UTC.**
+[Report](WORKING_LINEAR_NO_HOLD_CORRECTION_REPORT.md), [result](working_linear_no_hold_correction_result.json) and [admission](WORKING_LINEAR_NO_HOLD_CORRECTION_ADMISSION.md).
+Require `order_recorded_working_linear_no_hold_correction_v1` in the
+typed financial handshake. Bind corrections to the original incremental
+report. An empty native resource list represents zero hold. The
+corrected position determines whether a real new reserve is required.
+
 **Imported native action history with actual FX /55, 28 November 2026 UTC.**
 [Report](IMPORTED_ACTION_FX_HISTORY_REPORT.md), [result](imported_action_fx_history_result.json) and [admission](IMPORTED_ACTION_FX_HISTORY_ADMISSION.md).
 Attach the exact original FX source to each prior result with

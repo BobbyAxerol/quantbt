@@ -1,5 +1,13 @@
 # Current OHLCV execution and reporting matrix
 
+## Native working linear corrections without an original hold /56
+
+[Report](WORKING_LINEAR_NO_HOLD_CORRECTION_REPORT.md), [result](working_linear_no_hold_correction_result.json) and [admission](WORKING_LINEAR_NO_HOLD_CORRECTION_ADMISSION.md).
+
+| Endpoint/profile | Backend and authority | Retention and outcome | Availability |
+| --- | --- | --- | --- |
+| Rust audited event-driven orders, recorded ordinary linear reduction | Current native financial preview sets zero or a funded new hold after correction. Insufficient spendability preserves original state. | Native original and revised fills, resource rows, distinct receipt clocks and durable suffix debits. | Optional capability `order_recorded_working_linear_no_hold_correction_v1`. |
+
 ## Imported native action history and FX /55
 
 [Report](IMPORTED_ACTION_FX_HISTORY_REPORT.md), [result](imported_action_fx_history_result.json) and [admission](IMPORTED_ACTION_FX_HISTORY_ADMISSION.md).

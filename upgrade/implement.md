@@ -57354,6 +57354,15 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native working linear correction without a funded hold /2026-11-28UTC.**
+[Admission](../docs/upgrades/q121-16/WORKING_LINEAR_NO_HOLD_CORRECTION_ADMISSION.md),
+[report](../docs/upgrades/q121-16/WORKING_LINEAR_NO_HOLD_CORRECTION_REPORT.md) and
+[result](../docs/upgrades/q121-16/working_linear_no_hold_correction_result.json).
+Both ordinary reduce-only directions preserve an empty hold where appropriate.
+The corrected position can fund a new hold, and an unfunded case retains the
+original books. Current installed artifacts and durable restore reconcile.
+General configured margin, venue and multi-owner execution remain OPEN.
+
 **Imported action history with actual FX /2026-11-28UTC.**
 [Admission](../docs/upgrades/q121-16/IMPORTED_ACTION_FX_HISTORY_ADMISSION.md),
 [report](../docs/upgrades/q121-16/IMPORTED_ACTION_FX_HISTORY_REPORT.md) and

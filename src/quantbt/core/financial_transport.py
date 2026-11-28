@@ -54,6 +54,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     "order_recorded_working_spot_correction_v1",
     "order_recorded_working_spot_quantity_correction_v1",
     "order_recorded_working_linear_reduction_correction_v1",
+    "order_recorded_working_linear_no_hold_correction_v1",
     "order_effective_rules_v1", "liquidity_execution_v1", "order_algorithms_v1",
     "package_execution_v1", "historical_funding_entitlement_v1",
     "financial_stream_committed_risk_report_v1",

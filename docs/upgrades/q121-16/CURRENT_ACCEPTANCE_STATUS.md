@@ -1,5 +1,12 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**Native working linear correction without an original hold /56, 28 November 2026 UTC.**
+[Report](WORKING_LINEAR_NO_HOLD_CORRECTION_REPORT.md), [result](working_linear_no_hold_correction_result.json) and [admission](WORKING_LINEAR_NO_HOLD_CORRECTION_ADMISSION.md).
+Native long and short working corrections now preserve a zero hold when no
+resources are due. The corrected projection can fund a new hold atomically.
+An insufficient-funds control retains the original quantity and cash.
+General execution and outcome stay OPEN.
+
 **Imported native action history with actual FX /55, 28 November 2026 UTC.**
 [Report](IMPORTED_ACTION_FX_HISTORY_REPORT.md), [result](imported_action_fx_history_result.json) and [admission](IMPORTED_ACTION_FX_HISTORY_ADMISSION.md).
 Complete prior FX can accompany the native imported action history. The current

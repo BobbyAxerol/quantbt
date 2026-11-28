@@ -1,5 +1,11 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Native working linear correction without an original hold /56, 28 November 2026 UTC.**
+[Report](WORKING_LINEAR_NO_HOLD_CORRECTION_REPORT.md), [result](working_linear_no_hold_correction_result.json) and [admission](WORKING_LINEAR_NO_HOLD_CORRECTION_ADMISSION.md).
+Recheck both sides, the native accounting role and the funded/unfunded transition
+from no hold. In the durable controls the correction adds zero fills.
+The final suffix books two fills with distinct original and revised facts.
+
 **Imported native action history with actual FX /55, 28 November 2026 UTC.**
 [Report](IMPORTED_ACTION_FX_HISTORY_REPORT.md), [result](imported_action_fx_history_result.json) and [admission](IMPORTED_ACTION_FX_HISTORY_ADMISSION.md).
 Keep the before-bound prior entry, final recorded financial rooting and

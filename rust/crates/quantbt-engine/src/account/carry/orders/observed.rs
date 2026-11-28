@@ -186,18 +186,23 @@ impl CarrySessionV1 {
             }
         }
         let mut generated = 0;
-        if resize_reserve {
-            let id = old.reservation_id.ok_or(FinancialErrorV1::InvalidReservation)?;
-            let held = self.account.state().reservations.get(&id)
-                .ok_or(FinancialErrorV1::InvalidReservation)?;
-            let projected = packet.preview.projected_reservation(&self.account, id)?;
+        if resize_reserve || (linear_reduction.is_some() && old.reservation_id.is_none()) {
+            let held = old.reservation_id.map(|id| {
+                self.account.state().reservations.get(&id)
+                    .ok_or(FinancialErrorV1::InvalidReservation)
+            }).transpose()?;
+            if held.is_none() && linear_reduction.is_none() {
+                return Err(FinancialErrorV1::InvalidReservation);
+            }
             let boundary = CarryEventV1 {
                 economic_at: event.available_at,
                 ..event.clone()
             };
-            if projected.is_some() {
+            if let Some(held) = held
+                && packet.preview.projected_reservation(&self.account, held.id)?.is_some()
+            {
                 operations.push(self.order_operation(
-                    generated, &boundary, FinancialOperationKindV1::Release { id },
+                    generated, &boundary, FinancialOperationKindV1::Release { id: held.id },
                 )?);
                 generated += 1;
             }
@@ -210,8 +215,13 @@ impl CarrySessionV1 {
             };
             next.reservation_id = None;
             if !remaining.is_empty() {
-                let mut reserve = held.clone();
-                reserve.remaining = remaining;
+                let reserve = FinancialReservationV1 {
+                    id: 0,
+                    account: held.map_or(next.place.account, |reservation| reservation.account),
+                    parent_id: held.map_or(next.place.task_id, |reservation| reservation.parent_id),
+                    package_id: held.map_or(0, |reservation| reservation.package_id),
+                    remaining,
+                };
                 let mut op = self.order_operation(
                     generated, &boundary, FinancialOperationKindV1::Reserve(reserve),
                 )?;
@@ -223,9 +233,11 @@ impl CarrySessionV1 {
                 operations.push(op);
                 generated += 1;
             }
-            // The correction restates authoritative fills. The new hold is a
-            // current native decision and must pass normal spendability.
-            packet = self.prepare_order_financial(&operations, FinancialAdmissionV1::ModelProposal)?;
+            // A hold change must satisfy model spendability. When an ordinary
+            // correction still requires zero resources, retain its fact preview.
+            if generated != 0 || held.is_some() {
+                packet = self.prepare_order_financial(&operations, FinancialAdmissionV1::ModelProposal)?;
+            }
         } else if working_correction {
             let id = old.reservation_id.ok_or(FinancialErrorV1::InvalidReservation)?;
             let before = self.account.state().reservations.get(&id);
