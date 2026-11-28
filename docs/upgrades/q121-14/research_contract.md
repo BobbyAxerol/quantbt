@@ -104,6 +104,20 @@ QuantBT outside the analyzer. Changed account/fill state requires a fresh
 reactive policy instance; static tapes cannot substitute for it. Synthetic
 conformance, observed data and empirical calibration remain separate axes.
 
+RI can pass an `ExecutionStageReview` as `stage_review` to
+`reconcile_execution`. The review authorizes two sealed
+`quantbt.apf_execution_stages.v1` catalog sources and anchors each to its
+exact `ExecutionEvidence`. Matching requires deployment, account, sizing,
+cost, cohort, currency and observation window. Each stage fact keeps the
+origin, knowledge clock, decision context, source and superseded revision.
+
+The attached comparison carries an as-known view and a restated diagnostic
+view. With missing earlier stages, the earliest visible difference includes
+its source and the missing stage names and leaves first attribution
+unavailable. The scope is the origin of that visible difference. Existing
+accounting, fixed-intent and policy claims retain their own evidentiary
+requirements. [RI retained comparison](../ri/ri-next-local-p04-first-divergence.md)
+
 Representative light/dark views consume canonical paths and deltas, including
 all attempts and unavailable statuses. Final shared rendering/public WFO and
 installed release certification belong to Q121-15/16, not this notebook view.

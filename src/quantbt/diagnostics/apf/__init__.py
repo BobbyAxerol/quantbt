@@ -15,6 +15,7 @@ from .regime_dossier import APFRegimeDossier
 from .replay_contracts import APFJointReplayCase, APFJointReplayPlan
 from .attribution_contracts import APFAccountAttribution
 from .bridge import ExecutionEvidence, reconcile_execution, replay_request_manifest
+from .execution_stages import ExecutionStageReview
 from .execution_capture import FinancialExecutionWitness, capture_financial_execution
 from .service import QuantBTDiagnostics
 from .sources import DirectoryEvidenceSource, InMemoryEvidenceSource, ResolverEvidenceSource
@@ -28,4 +29,5 @@ __all__ = ["APF", "QuantBTDiagnostics", "APFPlan", "APFResult", "EvidenceBudget"
     "APFJointReplayCase", "APFJointReplayPlan", "APFAccountAttribution",
     "APFResearchRegistration", "APFEndpointWeights", "APFRiskComparisonV1",
     "APFRegimeAllocationV1", "APFRegimeComparisonV1", "APFRegimeDossier", "APFRegimeRunAccessV1",
-    "ExecutionEvidence", "reconcile_execution", "replay_request_manifest", "FinancialExecutionWitness", "capture_financial_execution"]
+    "ExecutionEvidence", "ExecutionStageReview", "reconcile_execution", "replay_request_manifest",
+    "FinancialExecutionWitness", "capture_financial_execution"]

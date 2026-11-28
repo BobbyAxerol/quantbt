@@ -63496,6 +63496,41 @@ requires no additional approval. Phase 4 has advance approval.
 [Guide §8.7](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08) ·
 [Guide §9](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s09) · V12-49/50/51.
 
+**Admission.** Steps 16–20 have advance approval. Extend the optional APF
+execution bridge with a sealed stage ledger. Bind the compared evidence,
+deployment, sizing, cost, account, cohort and window. Preserve actor-known
+vintages, revision links and missing stage coverage. For the retained control,
+read the Q121 `/60` ordinary and late physical correction receipts under the
+same cross-margin request family and horizon. The changed receipt dispatch is
+the experimental axis. Keep unavailable decision, arrival, carry and valuation
+fields explicit. Check mismatched scope and incomplete marks, and retain
+separate claim classes for accounting, fixed intent and policy replay.
+[Existing APF bridge](../docs/upgrades/q121-14/research_contract.md#execution-and-output) ·
+[Information vintages](../docs/contracts/information_vintages.md).
+
+RI entry is `939ce0a` and terminal producer entry is Q121 `/60` (`1450217`).
+Q121 owns in-flight durable restore and receipt dispatch in the financial
+stream. RI owns the downstream APF comparison and its current source grants.
+The unified-plan hunks are disjoint. Stage terminal producer first, followed by
+the RI reader. Recheck the handoff before package verification. Admit one worker,
+136 MiB incremental including 16 MiB retained, 1 GiB RSS and 240 s per process
+with 5 GiB reserved. Only this phase's isolated source, package extractions and
+test caches may be cleaned. Keep originals, failure logs and exact artifacts.
+
+**Local exit recorded 2026-11-28.** Steps 16–20 are `SCOPED_COMPLETE`.
+The original Q121 /60 correction receipts differ at actor clocks 14 and 32
+with the same quantity, execution price and fee. The earlier decision,
+admission and arrival sources are unavailable, so the report leaves first
+attribution open. The synthetic control verifies the late carry revision
+without changing the as-known view. Both installed formats and source passed
+30 tests each on Q121 /60; source passed 30 more after synchronizing terminal
+/61 `7aacfe2`. All four cold outputs match. Cleanup verified 110 protected
+paths and left zero scratch. Q121 and the deployment owner retain the joint
+actor, carry and valuation gaps. RI-09/11 retain the bounded stage ledger
+extensions. Local acceptance requires no additional approval and phase 5
+has advance approval. [Phase report](../docs/upgrades/ri/ri-next-local-p04-first-divergence.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-next-local-p04-first-divergence.json)
+
 <a id="ri-next-local-p05-reactive-migration"></a>
 #### Phase 5 — RI-07/08 public route and reactive migration
 

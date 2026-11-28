@@ -1714,6 +1714,57 @@
         "steps.4.status": "SCOPED_PASS"
       },
       "level": "SCOPED"
+    },
+    "next-local-stage-discrepancy": {
+      "receipt": "docs/upgrades/ri/ri-next-local-p04-first-divergence.json",
+      "receipt_sha256": "a425a6d2c8c9aa7cd177b835b209d3f482a78ab48e5b956ff6dadfe51be1ed31",
+      "source_artifact_pins": {
+        "installed": {
+          "ri": "939ce0a9b52dc1a165be8e5deaf161b4c1cc33be",
+          "q121": "14502179d87713a8401256e911f0ae737d1ac58c",
+          "source": "a2ce75fa9e9edc85f5cf6f21b6403c7b05271d19",
+          "tree": "5500e12762fba71c3bc66a7fabe1ad965518a18f",
+          "source_pack": {
+            "sha256": "3a424c2ca22e66b7b97daaffb79e257b84e7d2880c8fff677c8f328d93406069",
+            "bytes": 1416800,
+            "candidate_commit": "a2ce75fa9e9edc85f5cf6f21b6403c7b05271d19",
+            "candidate_tree": "5500e12762fba71c3bc66a7fabe1ad965518a18f",
+            "exact_parents": [
+              "14502179d87713a8401256e911f0ae737d1ac58c",
+              "939ce0a9b52dc1a165be8e5deaf161b4c1cc33be"
+            ]
+          }
+        },
+        "terminal_source": {
+          "q121": "7aacfe26674b6d2da1c411b4bee14dd981987b2f",
+          "prior_q121": "14502179d87713a8401256e911f0ae737d1ac58c",
+          "candidate_commit": "8a94e4432664b67c5690e46fb03470070eb77905",
+          "candidate_tree": "f2617ddae41f89610f0ae51d995e94d293d8807c",
+          "ri": "939ce0a9b52dc1a165be8e5deaf161b4c1cc33be",
+          "shared": [
+            "upgrade/implement.md"
+          ],
+          "new_source_paths": [
+            "src/quantbt/backends/financial_stream_adapter.py",
+            "src/quantbt/core/financial_action_plan.py",
+            "src/quantbt/core/financial_stream_action.py",
+            "src/quantbt/core/financial_stream_before.py"
+          ],
+          "retained_pack_sha256": "f5e8f052f1b85f3c80df10b8041a2610d2f72e31257fe783373322da185865bb",
+          "pin_count": 813
+        },
+        "cold": "2e7e1a28a81ad310b18a6f0d629ca960ef70eb6099d33c3014a0a87b9813da89"
+      },
+      "path": "APF reconcile_execution with an optional ExecutionStageReview and retained original Q121 receipt pair",
+      "contract_profile": "Retained same-family native cross correction and synthetic complete actor vintage",
+      "data_role": "authorized retained development",
+      "oracle": "native corrected receipt 14/32, Alpha 22/32, identical recorded fills and final net -3",
+      "observed": "30 tests per installed/source environment and 30 on Q121 terminal /61 source, all cold outputs identical",
+      "exact_receipt_pointers": {
+        "steps.2.status": "SCOPED_PASS",
+        "steps.4.status": "SCOPED_PASS"
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -7419,7 +7470,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "apf-screen",
-        "two-axis-checkpoint"
+        "two-axis-checkpoint",
+        "next-local-stage-discrepancy"
       ],
       "open_items": {
         "owners": [
@@ -7440,7 +7492,8 @@
         ],
         "axis_scope": "Four/eight-hour calendar and hard-state confirmation qualify. Other state estimators and broader provider/resume tuples remain open."
       },
-      "guide_gate": "P1"
+      "guide_gate": "P1",
+      "stage_bridge_scope": "Bounded retained native correction and synthetic full chain. Original actor decision and earlier telemetry, carry and marks remain open."
     },
     {
       "id": "V12-50",
@@ -7452,10 +7505,12 @@
         "RI-11"
       ],
       "expected": "P1 | First divergence | Decision/admission/arrival/fill/carry/valuation differences có refs; fill reconciliation và policy replay khác scope.",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "next-local-stage-discrepancy"
+      ],
       "open_items": {
         "owners": [
           "RI-09",
@@ -7471,7 +7526,8 @@
           "ri-11-quick-report"
         ]
       },
-      "guide_gate": "P1"
+      "guide_gate": "P1",
+      "stage_bridge_scope": "Bounded retained native correction and synthetic full chain. Original actor decision and earlier telemetry, carry and marks remain open."
     },
     {
       "id": "V12-51",
@@ -7488,7 +7544,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "two-axis-checkpoint",
-        "follow-on-dossier-publication"
+        "follow-on-dossier-publication",
+        "next-local-stage-discrepancy"
       ],
       "open_items": {
         "owners": [
@@ -7508,7 +7565,8 @@
         "axis_scope": "Four/eight-hour calendar and hard-state confirmation qualify. Other state estimators and broader provider/resume tuples remain open.",
         "dossier_publication_scope": "Stale watermark and predecessor controls prevent mixed local generations. Multi-source correction deployment remains independent."
       },
-      "guide_gate": "P1"
+      "guide_gate": "P1",
+      "stage_bridge_scope": "Bounded retained native correction and synthetic full chain. Original actor decision and earlier telemetry, carry and marks remain open."
     },
     {
       "id": "V12-52",

@@ -59,7 +59,7 @@ class ExecutionEvidence:
         return cls(Record.of(data))
 
 
-def reconcile_execution(expected, observed, *, mode, asof_ns):
+def reconcile_execution(expected, observed, *, mode, asof_ns, stage_review=None):
     if not isinstance(expected,ExecutionEvidence) or not isinstance(observed,ExecutionEvidence):
         raise TypeError("immutable execution evidence required")
     integer(asof_ns)
@@ -90,7 +90,7 @@ def reconcile_execution(expected, observed, *, mode, asof_ns):
             gaps.append(dict(event_id=key,expected=x,observed=y,deltas=delta,unexplained_or_unavailable=missing,
                 interpretation="EXPLANATORY_DISCREPANCY_NOT_IDENTIFIED_CAUSAL_ATTRIBUTION"))
     complete = bool(left) and all(all(row[name] is not None for name in MEASURES) for row in left.values())
-    return Record.of(dict(schema="quantbt.apf_execution_bridge.v1",status="BLOCKED" if blockers else "EXPLANATORY_COMPARISON",
+    out = dict(schema="quantbt.apf_execution_bridge.v1",status="BLOCKED" if blockers else "EXPLANATORY_COMPARISON",
         mode=mode,asof_ns=asof_ns,expected_id=expected.record.identity,observed_id=observed.record.identity,
         expected_bindings=a["bindings"],observed_bindings=b["bindings"],
         binding_differences=bound,blockers=sorted(set(blockers)),discrepancies=gaps,first_divergence=gaps[0] if gaps else None,
@@ -103,7 +103,18 @@ def reconcile_execution(expected, observed, *, mode, asof_ns):
         limitations=["Observed fills are retained, never removed to match a simulator.",
             "Accounting, fixed-intent matching and fresh reactive policy runs answer separate questions.",
             "Replay is explicitly requested outside the analyzer through QuantBT, not triggered by return normalization.",
-            "Missing event identifiers/fields remain unexplained; no residual is silently allocated."]))
+            "Missing event identifiers/fields remain unexplained; no residual is silently allocated."])
+    if stage_review is not None:
+        from .execution_stages import stage_comparison
+
+        stage_blockers = [*out["blockers"], *(f"EXECUTION_BINDING_MISMATCH:{key}" for key in bound)]
+        stages = stage_comparison(stage_review, expected_id=out["expected_id"], observed_id=out["observed_id"],
+                                  asof_ns=asof_ns, bridge_blockers=stage_blockers)
+        out["stage_comparison"] = stages
+        if stages["blockers"]:
+            out.update(status="BLOCKED", blockers=stages["blockers"])
+            out["claims"]["financial_reconciliation"] = False
+    return Record.of(out)
 
 
 def validate_execution_bridge(record):
@@ -137,6 +148,13 @@ def validate_execution_bridge(record):
         raise EvidenceError("policy claim must match the declared bridge question")
     if d["status"] != ("BLOCKED" if d["blockers"] else "EXPLANATORY_COMPARISON"):
         raise EvidenceError("bridge status contradicts blockers")
+    stages = d.get("stage_comparison")
+    if stages is not None:
+        if (stages["schema"] != "quantbt.apf_execution_stage_comparison.v1"
+                or stages["blockers"] != d["blockers"]
+                or any(stages[key] != d.get(key) for key in ("expected_id", "observed_id"))
+                or not integer(stages["as_known"]["cutoff_ns"]) <= integer(stages["restated_diagnostic"]["cutoff_ns"]) == d["asof_ns"]):
+            raise EvidenceError("stage comparison must bind the execution bridge and its cutoff")
     if claims["financial_reconciliation"] and (d["mode"] != "recorded_fill_accounting" or actual or d["blockers"] or d["discrepancies"] or not d["financial_fields_complete"] or d["observed_events_retained"]<=0):
         raise EvidenceError("positive financial bridge claim contradicts retained evidence")
     return d
