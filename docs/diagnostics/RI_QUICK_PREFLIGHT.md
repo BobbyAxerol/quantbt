@@ -210,6 +210,24 @@ close states use the original mark and delivery ordering.
 The calculation is descriptive. The report abstains from a
 counterfactual claim. [Qualified fixture](../upgrades/ri/ri-native-transition.md)
 
+### Age and competing recovery
+
+Pass `recovery_as_known_ns` and the current grant to
+`QuantBTDiagnostics.analyze_regime_mechanism` for an exact
+`quantbt.ri.recovery_cohort.v1` catalog reference. The evidence declares
+one account, regime axis and raw or confirmed onset clock. It carries
+the episode window, fixed mark cadence, registered price and cash targets
+and source references for each campaign and competing terminal event.
+
+The age summary conditions on the prior observed survivors at the known
+age. It reports empty and sparse cohorts, lower bounds for unknown onset,
+and descriptive probability bounds with censored support. Campaign recovery
+retains pending, missing, competing and censored outcomes. Market price can
+cross its reference after a campaign stops. A cash recovery crossing uses the
+original cost-adjusted path before the competing terminal event. Excursions
+require a qualified continuous campaign-mark source.
+[RI recovery qualification](../upgrades/ri/ri-next-local-p06-recovery-cohorts.md)
+
 ### Retained funding and terminal closeout
 
 `freeze_regime_funded_lifecycle` accepts an original paid linear native

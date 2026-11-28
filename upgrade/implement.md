@@ -63594,6 +63594,39 @@ requires no new approval. Phase 6 has advance approval.
 [Guide §5.3.1](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05) ·
 V11-12/13, V12-31/32.
 
+**Admission.** Steps 26–30 have advance approval. Use a declared age
+clock and register the reference cohort, price and cash targets, follow-up
+window and minimum support. Keep unknown onset, empty survivors, incomplete
+marks, competing stops and right-censoring explicit. Reconcile the retained
+V5 native transition owner and use a separate development control to verify
+price versus net cash crossing dates. Original campaign marks and fills
+remain with Q121. RI owns the conditional and recovery readback. No new
+finance, fits or optimizer are required.
+
+RI `e7efc25` and terminal Q121 `/61` (`7aacfe2`) were checked on entry.
+The in-flight FX receipt work touches correction cash and recognition
+clocks. Q121 owns those contracts. The locally admitted recovery comparison
+uses single-currency marks. Stage the accepted producer before the RI
+reader and verify the affected scopes. The plan hunks are disjoint. Admit
+one worker, 64 MiB incremental including 12 MiB retained, 1 GiB RSS,
+240 s per command and the 5 GiB reserve. Initial verification uses the
+exact isolated source and retained native archive. Its scratch inventory
+contains the isolated index, source and test/cache output.
+
+**Local exit recorded 2026-11-28.** Steps 26–30 are `SCOPED_COMPLETE`.
+The age-8 control has one survivor and one unit of remaining duration.
+Unknown onset, sparse support and empty survivors are explicit. The
+literal price and cash recovery clocks are 31 and 33. The original V5
+recovery report matches exactly and retains its competing native exit,
+right-censor and bounds of 1/3–2/3. Source passed 29 targeted tests on
+Q121 `/61`; installed qualification remains for the final package.
+Cleanup verified 63 protected paths and left zero scratch. RI-03/05
+own the broader age and excursion coverage. Q121 and the strategy
+owner retain original campaign-mark gaps. Local acceptance requires no
+additional approval and phase 7 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-next-local-p06-recovery-cohorts.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-next-local-p06-recovery-cohorts.json)
+
 <a id="ri-next-local-p07-risk-and-slots"></a>
 #### Phase 7 — RI-09/10 native risk and physical slot controls
 

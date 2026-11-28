@@ -145,8 +145,17 @@ class QuantBTDiagnostics:
 
     def analyze_regime_mechanism(self, *, access, context, run=None, plan=None, source_dependencies=(), path_kind=None,
                                  catalog=None, evidence_ref=None, transition_plan_ref=None, native_lifecycle_ref=None,
-                                 exposure_plan=None, opportunity_as_known_ns=None):
+                                 exposure_plan=None, opportunity_as_known_ns=None, recovery_as_known_ns=None):
         """Read retained mechanism evidence under the selected profile and current grant."""
+        if recovery_as_known_ns is not None:
+            if (any(value is not None for value in (context, run, plan, path_kind, transition_plan_ref,
+                                                    native_lifecycle_ref, exposure_plan, opportunity_as_known_ns))
+                    or source_dependencies):
+                raise TypeError("recovery evidence owns its registered cohort, path and clock")
+            from ..regime_recovery import read_recovery_cohort
+
+            return read_recovery_cohort(catalog=catalog, evidence_ref=evidence_ref, access=access,
+                                        as_known_ns=recovery_as_known_ns, budget=self.budget)
         if opportunity_as_known_ns is not None:
             if (any(value is not None for value in (context, run, plan, path_kind, transition_plan_ref,
                                                     native_lifecycle_ref, exposure_plan)) or source_dependencies):

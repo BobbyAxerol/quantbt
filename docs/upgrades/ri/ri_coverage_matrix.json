@@ -1798,6 +1798,39 @@
         "steps.4.status": "SCOPED_PASS"
       },
       "level": "SCOPED"
+    },
+    "next-local-recovery-cohorts": {
+      "receipt": "docs/upgrades/ri/ri-next-local-p06-recovery-cohorts.json",
+      "receipt_sha256": "57e5b4b487351b82bc7e117cd3698bf29171e8829611f9db042c3548409b3454",
+      "source_artifact_pins": {
+        "baseline": {
+          "ri": "e7efc25b5c089ae6f521e186333f0fd2720dc05d",
+          "q121": "7aacfe26674b6d2da1c411b4bee14dd981987b2f",
+          "source": "456e8d4fc0196cdc3c121126a9773ad17f1e924d",
+          "tree": "93408c5d86ed3a4a7636b224c2933cd8c229517e",
+          "source_pack": {
+            "sha256": "9309745c3c14c8b10bcb9f0df4667d12f70cd5b94f5e3ceaf2a92ff95abfa224",
+            "bytes": 1419869,
+            "candidate_commit": "456e8d4fc0196cdc3c121126a9773ad17f1e924d",
+            "candidate_tree": "93408c5d86ed3a4a7636b224c2933cd8c229517e",
+            "exact_parents": [
+              "7aacfe26674b6d2da1c411b4bee14dd981987b2f",
+              "e7efc25b5c089ae6f521e186333f0fd2720dc05d"
+            ]
+          }
+        },
+        "cold": "556a8369a7ed49177515d253be8b0a8e82e1ca20a46de065398adb1e3da32e5c"
+      },
+      "path": "QuantBTDiagnostics.analyze_regime_mechanism and the original V5 recovery path",
+      "contract_profile": "Exact V5 single account readback plus registered independent age, price and cash",
+      "data_role": "development and independent synthetic boundary controls",
+      "oracle": "age 8 leaves 1; price 31/cash 33; original competing fill and recovery 1/3–2/3",
+      "observed": "29 exact source tests and identical original V5 report",
+      "exact_receipt_pointers": {
+        "steps.1.status": "SCOPED_PASS",
+        "steps.2.status": "SCOPED_PASS"
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -5143,10 +5176,12 @@
         "RI-05"
       ],
       "expected": "Recovery target net of costs vs price recovery; stopped campaign competing failure, not recovered later",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "next-local-recovery-cohorts"
+      ],
       "open_items": {
         "owners": [
           "RI-05"
@@ -5155,7 +5190,8 @@
           "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
         },
         "prior_open_receipts": []
-      }
+      },
+      "recovery_cohort_scope": "Declared age and marked stop/recovery cohorts. Broader original campaign marks and installed package check remain open."
     },
     {
       "id": "V11-13",
@@ -5165,10 +5201,12 @@
         "RI-05"
       ],
       "expected": "Censored recovery bounds vs completed cohort; no survivor-only denominator/time-to-recovery",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "next-local-recovery-cohorts"
+      ],
       "open_items": {
         "owners": [
           "RI-05"
@@ -5177,7 +5215,8 @@
           "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
         },
         "prior_open_receipts": []
-      }
+      },
+      "recovery_cohort_scope": "Declared age and marked stop/recovery cohorts. Broader original campaign marks and installed package check remain open."
     },
     {
       "id": "V11-14",
@@ -6927,7 +6966,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "transition"
+        "transition",
+        "next-local-recovery-cohorts"
       ],
       "open_items": {
         "owners": [
@@ -6942,7 +6982,8 @@
           "ri-03-quick-report"
         ]
       },
-      "guide_gate": "P1"
+      "guide_gate": "P1",
+      "recovery_cohort_scope": "Declared age and marked stop/recovery cohorts. Broader original campaign marks and installed package check remain open."
     },
     {
       "id": "V12-32",
@@ -6957,7 +6998,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "transition"
+        "transition",
+        "next-local-recovery-cohorts"
       ],
       "open_items": {
         "owners": [
@@ -6972,7 +7014,8 @@
           "ri-03-quick-report"
         ]
       },
-      "guide_gate": "P1"
+      "guide_gate": "P1",
+      "recovery_cohort_scope": "Declared age and marked stop/recovery cohorts. Broader original campaign marks and installed package check remain open."
     },
     {
       "id": "V12-33",
