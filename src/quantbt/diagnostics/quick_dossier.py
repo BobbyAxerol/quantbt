@@ -18,6 +18,7 @@ _FIELDS = {
     "STATE_NET_PNL": "state_net_pnl",
     "STATE_PERIOD_RETURNS": "state_period_returns",
     "EPISODES": "episodes",
+    "OCCUPANCY": "occupancy",
 }
 
 
@@ -163,6 +164,13 @@ class QuickDossier:
             reference = row["data_ref"]
             pointer = "—" if reference is None else "`" + (reference or "/ (dossier root)") + "`"
             lines.append(f"| {_label(row['output'])} | {row['status']} | {', '.join(row['reasons']) or '—'} | {pointer} |")
+
+        if (occupancy := analysis.get("occupancy")) is not None:
+            lines += ["", "## Regime occupancy", "",
+                      "| State | Periods | Duration (ns) |",
+                      "| --- | ---: | ---: |"]
+            for row in occupancy["states"]:
+                lines.append(f"| {_label(row['label'])} | {row['periods']} | {row['duration_ns']} |")
 
         if (pnl := analysis["state_net_pnl"]) is not None:
             lines += ["", f"## Observed net PnL ({_label(pnl['currency'])})", "",

@@ -33,7 +33,7 @@ def decode_source_grants(values):
 
 def quick_options(config):
     required = {"schema", "access", "context", "path_kind", "source_dependencies"}
-    if (type(config) is not dict or not required <= config.keys() <= required | {"outputs"}
+    if (type(config) is not dict or not required <= config.keys() <= required | {"outputs", "economics_profile"}
             or config["schema"] != "quantbt.ri.quick_request.v1"):
         raise ValueError("versioned RI Quick request with explicit context and access required")
     options = dict(
@@ -44,4 +44,6 @@ def quick_options(config):
     )
     if "outputs" in config:
         options["outputs"] = _array(config["outputs"])
+    if "economics_profile" in config:
+        options["economics_profile"] = config["economics_profile"]
     return options

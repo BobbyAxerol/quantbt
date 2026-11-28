@@ -62104,6 +62104,19 @@ has advance approval.
 <a id="ri-next-p03-flow-metrics"></a>
 #### Phase 3 — RI-02/04 canonical flow, FX and economics
 
+**Admitted scope.** The Quick request retains its continuous account
+path and explicitly opts in to `CANONICAL_FLOW_FX_V1`. Use the existing
+APF `net_mtm_twr_v1` profile with the shared flow boundary reducer and
+point-in-time FX lookup. Qualify one USD explicit-flow fixture and one
+native EUR to reporting USD fixture with distinct source revisions.
+Use the same original opening states for occupancy, monetary PnL,
+period returns and episode metrics. Preserve invalid marks and named
+capital segments without stitching. RI owns the gated read-side
+adapter. APF and Q121 own original values, conversion and accounting.
+RI starts from `c7dbb06`; currently applicable terminal Q121 is /48
+`170a598`. Pending committed stream risk FX is a separate Q121
+native profile and will be rechecked before integration and commit.
+
 11. Identify the actual financial owner for one flow-aware account and
     one reporting-FX profile. Freeze native and reporting currency,
     flow timing, mark revisions, path kind and conversion clocks.
@@ -62126,6 +62139,21 @@ FX or terminal contracts retain their exact blocker.
 [Canonical evidence and FX](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
 [Path and metrics](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s04) ·
 V12-02–04, V12-10–13, V12-39, V12-41, V12-44, V12-53.
+
+**Local exit complete.** All five steps passed with 119 cases per
+target. The opted-in report uses the existing canonical APF flow and
+FX owner for three registered synthetic account controls. Occupancy,
+monetary and conditional results preserve exact eligible and missing
+populations. Direct and rebuilt wheels reproduce all three reports
+and the four original no-flow Quick files. Zero scratch remains after
+verifying 123 protected paths. Original settlement and action
+populations retain their separate gates. Phase 4 has advance approval.
+Q121 /49 `4ec2901` landed before the RI commit. Its native price
+authority does not change the APF valuation owner. The affected
+flow/FX source roster passed 52 cases on /49 with exact reports and a
+separate zero-scratch receipt.
+[Phase report](../docs/upgrades/ri/ri-goal-p03-flow-fx.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-goal-p03-flow-fx.json)
 
 <a id="ri-next-p04-mechanism"></a>
 #### Phase 4 — RI-05 native mechanism, settlement and terminal populations

@@ -1006,6 +1006,35 @@
         "verification.targets.wheel.tests": 80
       },
       "level": "SCOPED"
+    },
+    "quick-canonical-flow-fx": {
+      "receipt": "docs/upgrades/ri/ri-goal-p03-flow-fx.json",
+      "receipt_sha256": "9962c0865b45a037bf96fa4396486738f64e44f0dd1ab1a5d038d5e6461e61b5",
+      "source_artifact_pins": {
+        "q121": "170a59831d996d248edbf7f4f7bc715a3c8c3cf9",
+        "ri": "c7dbb06da2f598022146973e7b4ab689b7f69e6d",
+        "candidate_commit": "60705ea406e395904236d509e81226973fdac724",
+        "candidate_tree": "110fba8c7bdd03e51109e4a274f041bc48626687",
+        "overlay_files": [
+          "src/quantbt/diagnostics/quick_preflight.py",
+          "src/quantbt/diagnostics/quick_analysis.py",
+          "src/quantbt/diagnostics/quick_dossier.py",
+          "src/quantbt/diagnostics/quick_cli.py",
+          "src/quantbt/diagnostics/apf/service.py",
+          "tests/diagnostics/test_quick_flow_fx.py"
+        ]
+      },
+      "path": "QuantBTDiagnostics.preflight_quick / analyze_quick / quick_dossier / APF canonical panel",
+      "contract_profile": "Explicit external investor flows, native EUR to reporting USD, named capital segments",
+      "data_role": "public synthetic development",
+      "oracle": "Exact cash/FX/terminal arithmetic, observed and invalid population controls, original detail from APF and installed CLI parity",
+      "observed": "119 tests per target, three byte-exact reports and original four Quick files; zero financial replays",
+      "exact_receipt_pointers": {
+        "verification.targets.wheel.tests": 119,
+        "verification.targets.wheel.actual_financial_replays": 0,
+        "q121_49_crosscheck.tests": 52
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -1151,10 +1180,12 @@
         "RI-04"
       ],
       "expected": "Cashflow events exactly once across 1h/1D aggregation for the same event/state tape; no ffill funding amount",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "quick-canonical-flow-fx"
+      ],
       "open_items": {
         "owners": [
           "RI-02",
@@ -1164,7 +1195,8 @@
           "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
           "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "quick_economics_scope": "Canonical explicit flows, reporting FX and terminal/recap account cohorts qualify. Additional scope and population controls remain open."
       }
     },
     {
@@ -1470,7 +1502,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "ri-04-quick-report:0"
+        "ri-04-quick-report:0",
+        "quick-canonical-flow-fx"
       ],
       "open_items": {
         "owners": [
@@ -1479,7 +1512,8 @@
         "remaining": {
           "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "quick_economics_scope": "Canonical explicit flows, reporting FX and terminal/recap account cohorts qualify. Additional scope and population controls remain open."
       }
     },
     {
@@ -1514,10 +1548,12 @@
         "RI-04"
       ],
       "expected": "+10%,−20%,+10%; selected A growth21%, actual −3.2%, global MDD20%; no stitched curve as account",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "quick-canonical-flow-fx"
+      ],
       "open_items": {
         "owners": [
           "RI-04"
@@ -1527,7 +1563,8 @@
         },
         "prior_open_receipts": [
           "ri-04-quick-report"
-        ]
+        ],
+        "quick_economics_scope": "Canonical explicit flows, reporting FX and terminal/recap account cohorts qualify. Additional scope and population controls remain open."
       }
     },
     {
@@ -4969,7 +5006,8 @@
         "ri-02-quick-report:1",
         "ri-04-quick-report:1",
         "ri-11-quick-report:1",
-        "quick-package"
+        "quick-package",
+        "quick-canonical-flow-fx"
       ],
       "open_items": {
         "owners": [
@@ -4982,7 +5020,8 @@
           "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
           "RI-11": "Broader report/render presets, plots and application coverage remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "quick_economics_scope": "Canonical explicit flows, reporting FX and terminal/recap account cohorts qualify. Additional scope and population controls remain open."
       },
       "guide_gate": "P0"
     },
@@ -5000,7 +5039,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "ri-02-quick-report:1",
-        "baseline"
+        "baseline",
+        "quick-canonical-flow-fx"
       ],
       "open_items": {
         "owners": [
@@ -5011,7 +5051,8 @@
           "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
           "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "quick_economics_scope": "Canonical explicit flows, reporting FX and terminal/recap account cohorts qualify. Additional scope and population controls remain open."
       },
       "guide_gate": "P0",
       "ri01_evidence_refs": [
@@ -5250,7 +5291,8 @@
       "evidence": [
         "ri-02-quick-report:3",
         "ri-04-quick-report:1",
-        "baseline"
+        "baseline",
+        "quick-canonical-flow-fx"
       ],
       "open_items": {
         "owners": [
@@ -5261,7 +5303,8 @@
           "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
           "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "quick_economics_scope": "Canonical explicit flows, reporting FX and terminal/recap account cohorts qualify. Additional scope and population controls remain open."
       },
       "guide_gate": "P0",
       "ri01_evidence_refs": [
@@ -5281,7 +5324,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "ri-04-quick-report:1"
+        "ri-04-quick-report:1",
+        "quick-canonical-flow-fx"
       ],
       "open_items": {
         "owners": [
@@ -5292,7 +5336,8 @@
           "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
           "RI-07": "Forward population and inference outside synthetic/development scope remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "quick_economics_scope": "Canonical explicit flows, reporting FX and terminal/recap account cohorts qualify. Additional scope and population controls remain open."
       },
       "guide_gate": "P0"
     },
@@ -5310,7 +5355,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "ri-04-quick-report:1"
+        "ri-04-quick-report:1",
+        "quick-canonical-flow-fx"
       ],
       "open_items": {
         "owners": [
@@ -5323,7 +5369,8 @@
           "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
           "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "quick_economics_scope": "Canonical explicit flows, reporting FX and terminal/recap account cohorts qualify. Additional scope and population controls remain open."
       },
       "guide_gate": "P0",
       "ri01_evidence_refs": [
@@ -6281,10 +6328,12 @@
         "RI-09"
       ],
       "expected": "P1 | Informative missingness | Outage tập trung stress giữ missingness×state/exposure; observed correlation không certify crisis/whole-horizon benefit.",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "quick-canonical-flow-fx"
+      ],
       "open_items": {
         "owners": [
           "RI-02",
@@ -6298,7 +6347,8 @@
         },
         "prior_open_receipts": [
           "ri-02-quick-report"
-        ]
+        ],
+        "quick_economics_scope": "Canonical explicit flows, reporting FX and terminal/recap account cohorts qualify. Additional scope and population controls remain open."
       },
       "guide_gate": "P1"
     },
@@ -6582,7 +6632,8 @@
       "evidence": [
         "ri-11-quick-report:2",
         "quick-package",
-        "apf-package"
+        "apf-package",
+        "quick-canonical-flow-fx"
       ],
       "open_items": {
         "owners": [
@@ -6593,7 +6644,8 @@
           "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
           "RI-11": "Broader report/render presets, plots and application coverage remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "quick_economics_scope": "Canonical explicit flows, reporting FX and terminal/recap account cohorts qualify. Additional scope and population controls remain open."
       },
       "guide_gate": "P1"
     },
@@ -6828,7 +6880,8 @@
       "evidence": [
         "ri-11-quick-report:0",
         "quick-package",
-        "current-controls"
+        "current-controls",
+        "quick-canonical-flow-fx"
       ],
       "open_items": {
         "owners": [
@@ -6844,7 +6897,8 @@
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
         "prior_open_receipts": [],
-        "scope_completion": "Admitted slice only"
+        "scope_completion": "Admitted slice only",
+        "quick_economics_scope": "Canonical explicit flows, reporting FX and terminal/recap account cohorts qualify. Additional scope and population controls remain open."
       },
       "guide_gate": "P1",
       "ri01_evidence_refs": [

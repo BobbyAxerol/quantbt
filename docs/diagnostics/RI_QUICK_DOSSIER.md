@@ -104,3 +104,26 @@ PNG and SVG pages use numbered siblings when paginated. Use PDF for a
 single multipage file. Use a new destination outside the source archive
 and dossier directories. Reading or plotting an export invokes no
 simulation, normalization or optimizer and adds no files to the dossier.
+
+## Canonical flow and reporting FX
+
+For a completed account with explicit external events or a retained
+cross-currency valuation tape, opt in to
+`economics_profile="CANONICAL_FLOW_FX_V1"` on `preflight_quick`,
+`analyze_quick` or `quick_dossier`. The CLI accepts the same optional
+key in its Quick request. The evidence must bind every original source
+revision and use a common reporting currency and risk numeraire.
+
+The APF canonical return panel owns cash boundary valuation, FX
+availability, unit NAV and economic PnL. The opted-in report includes
+canonical period values and reasons, quartiles of observed simple
+returns, and original unit-path observations in episode drawdown. Named
+capital segments keep their separate investment paths. A missing FX or
+valuation observation remains visible under its state and contributes
+to coverage gaps.
+
+Request `OCCUPANCY` to count periods and durations from the admitted
+account opening grid. It can qualify independently of missing FX.
+Use the ordinary request without the option for the single-currency
+no-external-flow contract and its existing report format.
+[Phase proof](../upgrades/ri/ri-goal-p03-flow-fx.md)
