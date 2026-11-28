@@ -61947,8 +61947,9 @@ owners are recorded by gate.
 <a id="ri-next-ten-phases"></a>
 ### RI remaining qualification — Ten proposed phases, fifty steps
 
-**Status** `APPROVED / IN_PROGRESS`. The owner approved all ten phases
-and all fifty steps in the active local goal. The proposal entry is RI
+**Status** `LOCAL_QUALIFICATION_RECORDED / EXTERNAL_GATES_OPEN`. The
+owner approved all ten phases and all fifty steps in this local package.
+The proposal entry is RI
 `469a5f4` and execution starts from the plan commit `a51fe3f`.
 In the entry 216-item register, 113 items have scoped RI
 evidence, 12 have upstream or baseline evidence and 91 have no qualified
@@ -62506,6 +62507,26 @@ metadata slice. Phase 10 has advance local approval.
 <a id="ri-next-p10-final"></a>
 #### Phase 10 — RI-12 final integrated qualification and handoff
 
+**Admission.** Synchronize terminal Q121 /51 `7ff1fe9` with the
+verified RI branch. Its original native26 binary has its own exact
+owner receipt. Inspect the pending source-window closeout changes
+against RI-05 and record any newer terminal candidate before exit.
+Qualify the exact current core source and both installed artifacts
+from the /51 package with fresh consumers. Check the affected
+Quick, Research, Forward, APF and original mechanism readback
+contracts. Measure one fixed Quick request fresh and in its prepared
+service, with identical output retention. Exercise installed
+synthetic examples through actual output-to-verdict and readback.
+Do not launch real research or independent confirmation without
+the admitted original sources.
+
+Local forecast is 128 MiB including 16 MiB retained, 5 GiB
+workspace reserve, one worker, 1 GiB per command and 240 seconds.
+Reuse the exact prior package when every core member equals
+the current synchronized source. Check the native owner import
+and ELF identity. Remove only the reviewed attempt scratch
+with isolated source, install copies and reproducible caches.
+
 46. Freeze the final admitted RI/Q121 source, core/native artifacts,
     operating profile, dependencies, audience and affected public routes.
     Reconcile all 216 IDs against owner-provided exact evidence and
@@ -62533,6 +62554,23 @@ or a separately approved owner disposition.
 [Pilot registry](../docs/upgrades/ri/ri_pilot_registry.json) ·
 [Requirement register](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#v12-acceptance) ·
 [Custody checkpoint](#ri-open-evidence-48).
+
+**Local exit and open evidence.** The synchronized terminal /51
+candidate passed 119 checks on source and each installed artifact.
+Three synthetic dossiers and four original mechanism receipts
+reproduce byte for byte. The matched Quick read workload reports
+fresh, prepared and cold performance under identical retention.
+The 216 guide IDs and 48 referenced evidence entries have exact
+bindings. The register records 132 rows with scoped evidence and
+84 without established coverage. The original pilot, independent
+confirmation, native size/slot, performance and inherited custody
+gates remain open at their recorded scope. Q121 /51 records
+15,988 missing and three changed inherited paths. The pending
+source-window closeout work stays with Q121. Cleanup preserved
+the qualified artifacts and left zero scratch. Local engineering
+requires no further decision. Release requires its own approval.
+[Final report](../docs/upgrades/ri/ri-goal-p10-final-local.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-goal-p10-final-local.json)
 
 <a id="ri-follow-on-ten-phases"></a>
 ### RI follow-on conformance — Ten proposed phases, fifty steps

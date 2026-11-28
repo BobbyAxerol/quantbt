@@ -1139,6 +1139,60 @@
         "verification.targets.wheel.tests": 126
       },
       "level": "SCOPED"
+    },
+    "forward-final-owner-pair": {
+      "receipt": "docs/upgrades/ri/ri-goal-p06-forward-readback.json",
+      "receipt_sha256": "db3f6981988f2991129f940b09a58de51cd519cbbf9d690d60f706d906e9caa8",
+      "path": "Retained public route with exact admission",
+      "contract_profile": "forward-final-owner-pair",
+      "data_role": "original development or confirmation metadata only",
+      "oracle": "Independent expected controls and original owner receipts",
+      "observed": "Existing continuous Mode 4 native development pair, registered chronology and default route.",
+      "exact_receipt_pointers": {
+        "verification.original.observed_origins": 5,
+        "verification.original.observed_delta_usd": 0.0
+      },
+      "level": "SCOPED"
+    },
+    "sampled-native-risk-lifetimes": {
+      "receipt": "docs/upgrades/ri/ri-goal-p07-native-risk.json",
+      "receipt_sha256": "9732fc723d443a2d8ea88042c33ed24f2ef2255dc1c9e76ff23f034210a0d58a",
+      "path": "Retained public route with exact admission",
+      "contract_profile": "sampled-native-risk-lifetimes",
+      "data_role": "original development or confirmation metadata only",
+      "oracle": "Independent expected controls and original owner receipts",
+      "observed": "Eight original native snapshots, explicit stale fields, no interpolated risk or matched APF sizing.",
+      "exact_receipt_pointers": {
+        "verification.targets.wheel.tests": 25
+      },
+      "level": "SCOPED"
+    },
+    "native-package-owned-lifecycle": {
+      "receipt": "docs/upgrades/ri/ri-goal-p08-native-slot-readback.json",
+      "receipt_sha256": "ad0550cc1f5b78595cdb7e05eba7e7aeda11d834b76c4798a27fa137472b2479",
+      "path": "Retained public route with exact admission",
+      "contract_profile": "native-package-owned-lifecycle",
+      "data_role": "original development or confirmation metadata only",
+      "oracle": "Independent expected controls and original owner receipts",
+      "observed": "Eight original packages books preserve source order, reserve, fill and client receipt ownership.",
+      "exact_receipt_pointers": {
+        "verification.result.disposition": "PLAN_ONLY"
+      },
+      "level": "SCOPED"
+    },
+    "independent-frozen-metadata-only": {
+      "receipt": "docs/upgrades/ri/ri-goal-p09-confirmation-admission.json",
+      "receipt_sha256": "0d76a976aa10ebc0e005beae9da37245bdadeb2010ff06318435e1e520bc49f3",
+      "path": "Retained public route with exact admission",
+      "contract_profile": "independent-frozen-metadata-only",
+      "data_role": "original development or confirmation metadata only",
+      "oracle": "Independent expected controls and original owner receipts",
+      "observed": "Frozen family and fixed stopping rule verified with no independent outcome or look.",
+      "exact_receipt_pointers": {
+        "verification.external_outcomes_opened": 0,
+        "verification.looks_booked": 0
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -2620,7 +2674,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "ri-07-evidence-report:0",
-        "mode4-application"
+        "mode4-application",
+        "forward-final-owner-pair"
       ],
       "open_items": {
         "owners": [
@@ -2734,7 +2789,8 @@
         "ri-07-evidence-report:0",
         "research-forward",
         "confirmation-engineering",
-        "current-controls"
+        "current-controls",
+        "forward-final-owner-pair"
       ],
       "open_items": {
         "owners": [
@@ -2811,7 +2867,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "mode4-pair",
-        "mode4-application"
+        "mode4-application",
+        "forward-final-owner-pair"
       ],
       "open_items": {
         "owners": [
@@ -2940,7 +2997,8 @@
       "evidence": [
         "mode4-pair",
         "mode4-application",
-        "confirmation-engineering"
+        "confirmation-engineering",
+        "forward-final-owner-pair"
       ],
       "open_items": {
         "owners": [
@@ -3182,11 +3240,12 @@
         "RI-09"
       ],
       "expected": "Coarse sampled risk not exact hourly min; missing marks/coverage explicit",
-      "status": "UPSTREAM_OR_BASELINE_ONLY",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "REUSE_REQUIRED",
       "evidence": [
-        "risk-inventory"
+        "risk-inventory",
+        "sampled-native-risk-lifetimes"
       ],
       "open_items": {
         "owners": [
@@ -5842,7 +5901,8 @@
         "mode4-pair",
         "mode4-application",
         "confirmation-engineering",
-        "current-controls"
+        "current-controls",
+        "independent-frozen-metadata-only"
       ],
       "open_items": {
         "owners": [
@@ -5876,7 +5936,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "confirmation-engineering",
-        "current-controls"
+        "current-controls",
+        "independent-frozen-metadata-only"
       ],
       "open_items": {
         "owners": [
@@ -6244,7 +6305,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "native-capture"
+        "native-capture",
+        "native-package-owned-lifecycle"
       ],
       "open_items": {
         "owners": [
@@ -6468,7 +6530,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "quick-canonical-flow-fx"
+        "quick-canonical-flow-fx",
+        "sampled-native-risk-lifetimes"
       ],
       "open_items": {
         "owners": [
@@ -6503,7 +6566,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "apf-screen",
-        "apf-multi-size"
+        "apf-multi-size",
+        "sampled-native-risk-lifetimes"
       ],
       "open_items": {
         "owners": [
