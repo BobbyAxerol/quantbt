@@ -182,6 +182,13 @@ class QuantBTDiagnostics:
         return plan_regime_allocation(self, comparison=comparison, training_plan=training_plan,
                                       request=request, baseline=baseline, access=access)
 
+    def research_dossier(self, *, mechanism, parameter_panel, forward):
+        """Render three already qualified, sealed RI Research outputs."""
+        from .research_dossier import ResearchDossier
+
+        return ResearchDossier.assemble(mechanism=mechanism, parameter_panel=parameter_panel,
+                                        forward=forward, protected_roots=self.source.protected_roots)
+
     def regime_dossier(self, *, comparison, allocation):
         """Render two already qualified, linked APF records."""
         from .regime_dossier import APFRegimeDossier

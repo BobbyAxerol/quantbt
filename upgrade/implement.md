@@ -60939,7 +60939,29 @@ under advance approval.
     handling, unsupported fields and agreement with retained numbers.
     Exercise the existing Quick and APF defaults.
 
-[RI-11 plan](#ri-11)
+[RI-11 plan](#ri-11) ·
+[Public workflow and dossier contract](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s09)
+
+**Admission.** Attempt `001` opens steps 10–12 from RI `4e41f3c` on
+Q121 `353fa51`. Primary `2f9a985` and its pending /36 custody own
+the physical account and native producer work. Detached `f2636b3`
+owns capture. Shared CLI, service, archive and plan contracts were
+checked against both trees. RI owns the opt-in transport and its
+section. Render three sealed records from independently declared
+cohorts, with explicit scope and cutoffs. Use the existing checked
+read and commit-last directory owners. Q121 integrates first on an
+accepted base. Use
+`upgrade/private/ri/RI-11/research-package-04/attempt-001/scratch`
+within the package budgets.
+
+**Exit.** The public Research workflow binds three sealed records,
+independent cohorts and exact provenance. Its Python/frame/directory
+and CLI outputs agree byte for byte. **47 final source cases passed**,
+including tamper, unsupported fields, failed writes and existing
+dossiers. Installed qualification and handoff proceed in RI-12 under
+advance approval.
+[Phase report](../docs/upgrades/ri/ri-r-04-dossier.md) ·
+[Machine evidence and cleanup](../docs/upgrades/ri/ri-r-04-dossier.json)
 
 <a id="ri-research-phase-5"></a>
 #### Phase 5 — RI-12 local qualification and handoff

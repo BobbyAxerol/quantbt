@@ -26,12 +26,14 @@ def _plan(config):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Read-only APF evidence and exact canonical returns")
-    parser.add_argument("--root", action="append", required=True)
-    parser.add_argument("--plan", required=True, help="explicit APFPlan JSON")
-    parser.add_argument("--run", action="append", required=True, help="RunKey JSON, repeat per run")
+    parser.add_argument("--root", action="append")
+    parser.add_argument("--plan", help="explicit APFPlan JSON")
+    parser.add_argument("--run", action="append", help="RunKey JSON, repeat per run")
     parser.add_argument("--output", help="new report directory outside source roots")
     parser.add_argument("--quick-request", help="explicit RI Quick context and access JSON for one run")
     parser.add_argument("--regime-request", help="explicit APF regime comparison and allocation JSON")
+    parser.add_argument("--research-dossier-request", help="sealed RI Research request directory")
+    parser.add_argument("--research-dossier-request-id", help="reviewed Research request SHA-256")
     parser.add_argument("--analysis-recipe",help="explicit APFRecipe JSON; no implicit research activation")
     parser.add_argument("--candidate",help="exact candidate RunKey JSON")
     parser.add_argument("--baseline",help="PortfolioBaseline JSON")
@@ -43,6 +45,24 @@ def main(argv=None):
     args = parser.parse_args(argv)
     research_options = (args.analysis_recipe, args.candidate, args.baseline, args.mandate, args.training,
                         args.constituent_action, args.research_registration, args.endpoint_weights)
+    if args.research_dossier_request is not None:
+        if args.research_dossier_request_id is None or any((args.root, args.plan, args.run, args.quick_request,
+                                                             args.regime_request, *research_options)):
+            parser.error("Research dossier requires its exact request ID and its own transport")
+        from .research_dossier import read_research_request
+
+        root = args.research_dossier_request
+        service = QuantBTDiagnostics(DirectoryEvidenceSource(root))
+        records = read_research_request(root, args.research_dossier_request_id, service.budget)
+        dossier = service.research_dossier(**records)
+        if args.output:
+            dossier.export(args.output)
+        print(dossier.to_json())
+        return 0
+    if args.research_dossier_request_id is not None:
+        parser.error("Research request ID requires a Research request directory")
+    if not (args.root and args.plan and args.run):
+        parser.error("the following arguments are required: --root, --plan and --run")
     if args.regime_request is not None:
         if args.quick_request is not None or any(research_options):
             parser.error("regime dossier requires its own request and no Quick or APF research options")
