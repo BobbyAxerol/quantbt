@@ -59725,7 +59725,10 @@ journal/report contract, preserving failed and partial attempts.
 **Status:** `PLAN_APPROVED / RI-01_APPROVED_COMPLETE / RI-02_QUICK_APPROVED_COMPLETE / RI-03_QUICK_APPROVED_COMPLETE / RI-04_QUICK_APPROVED_COMPLETE / RI-11_QUICK_APPROVED_COMPLETE / RI-Q_SCOPED_APPROVED_COMPLETE / RI-05_EVIDENCE_APPROVED_COMPLETE / RI-06_EVIDENCE_APPROVED_COMPLETE / RI-07_EVIDENCE_APPROVED_COMPLETE / RI-08_INVENTORY_APPROVED_COMPLETE / RI-09_INVENTORY_REVIEW_READY`.
 The owner accepted the RI-08 inventory and approved the initial read-only
 RI-09 inventory on 27 November 2026 UTC. RI-10 and RI-12
-are `PLANNED`. The companion extends
+were planned at that checkpoint. On 28 November 2026 UTC, the owner accepted
+the scoped RI-09 inventory and approved the five scoped RI-P work items.
+See the [continuous package](#ri-apf-five-work-items) for current admissions.
+The companion extends
 the existing [16-phase Q121 plan](#q121-phase-map)
 and uses its execution, accounting, preparation, WFO, results, and audit owners.
 RI starts with read-only research diagnostics. Experiments use explicit requests
@@ -60312,7 +60315,7 @@ mode's admitted schedule and selectors. Retain all recorded decisions.
 <a id="ri-09"></a>
 ### RI-09 — APF Context And Risk Telemetry
 
-**Status / entry:** `INVENTORY_SCOPE_REVIEW_READY / FULL_TRACK_OPEN`. Requires RI-04 and the APF owners and canonical
+**Status / entry:** `INVENTORY_SCOPE_APPROVED_COMPLETE / FULL_TRACK_OPEN`. Requires RI-04 and the APF owners and canonical
 return paths from [Q121-13](#q121-13) and [14](#q121-14).
 
 **Detailed guide:** [RI-09](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-09--apf-contextual-analytics-and-risk-telemetry)
@@ -60370,7 +60373,7 @@ cohort risk decomposition, separate tail masks, time-series native
 telemetry, venue-/profile-specific shock distance, state/size/resource
 comparisons and cross-stage discrepancy coverage. The full native V2,
 integrated-base and installed-artifact gates remain with their owners.
-The scoped inventory is ready for owner review.
+The owner accepted the scoped inventory at `f7ee1d5` on 28 November 2026 UTC.
 
 **Rollback:** Disable the contextual APF extension and continue the existing
 APF path under its pinned comparators. Retain both report vintages.
@@ -60378,7 +60381,7 @@ APF path under its pinned comparators. Retain both report vintages.
 <a id="ri-10"></a>
 ### RI-10 — Causal Allocation And Slot-Aware Replay
 
-**Status / entry:** `PLANNED`. Requires RI-02/09 and the applicable joint
+**Status / entry:** `PREREQUISITE_INVENTORY_COMPLETE / FULL_TRACK_OPEN`. Requires RI-02/09 and the applicable joint
 replay contracts from Q121 [07](#q121-07), [08](#q121-08), [11](#q121-11),
 [12](#q121-12), [14](#q121-14) and [15](#q121-15).
 
@@ -60528,21 +60531,15 @@ installed artifacts, backtests and performance gates are `NOT_RUN`.
 <a id="ri-next-approval"></a>
 ### Next Owner Approval
 
-**Requested:** Accept the scoped [RI-09 inventory](#ri-09). Separately
-approve an initial [RI-10](#ri-10) read-only inventory of the existing
-allocation-plan, cutoff and funding contracts, and the required native
-joint-replay witnesses for slot admission, reservations, fills, cancel
-acknowledgements, reversals and resource displacement. This follows the
-RI-09 source and telemetry limits. New weight calculations or fitting,
-adapter changes, replay, account execution and installs require separate
-admission. RI-10 remains planned pending approval. For a continuous run,
-the owner can expressly approve the five scopes in the following package
-with one instruction.
+The owner accepted the scoped [RI-09 inventory](#ri-09) and explicitly
+approved steps 1–5 of the [continuous RI-P package](#ri-apf-five-work-items)
+on 28 November 2026 UTC. The approval covers each named scope and its exit
+gate. Review requests for outside-scope work separately.
 
 <a id="ri-apf-five-work-items"></a>
 ### Proposed Five-Phase RI-P Implementation Package
 
-**Status** `PROPOSED / OWNER_APPROVAL_PENDING`. These are five sequential
+**Status** `OWNER_APPROVED / STEP_1_COMPLETE / STEP_2_NEXT`. These are five sequential
 work items within the existing RI tracks. The proposed goal is a local,
 bounded APF delivery from qualified inputs through a causal allocation plan,
 an evidence-linked dossier and installed verification.
@@ -60576,6 +60573,23 @@ and evidence map with positive and fail-closed source/archive cases.
 Gate against the relevant evidence boundaries of ALC-04–08 and INT-06/09.
 [RI-10 guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-10--causal-allocation-experiments-and-slot-aware-portfolio-replay) ·
 [APF joint-replay contracts](../docs/diagnostics/APF_JOINT_REPLAY.md)
+
+**Admission.** Attempt `001` records the five approvals and opens step 1
+from `c9a4c40` on the pinned Q121 base. Q121 `ed410fe` and detached
+`f2636b3` retain execution and capture ownership. Use only passive source,
+existing receipts and the named read-only controls. Reserve 256 MiB total,
+including 32 MiB retained, one worker, 1 GiB command RSS and 120 seconds per
+command. The single cleanup candidate is
+`upgrade/private/ri/RI-10/apf-package-01/attempt-001/scratch`.
+
+**Exit.** Five original Q121-16.6 accounts and 31 retained receipt/artifact
+hashes verify the historical modeled joint-account profile. **92 existing
+cold source and archive tests passed.** The exact RI slot policy still lacks
+an authorized matched baseline/challenger and joined attempt/resource/
+feedback roster. Step 2 proceeds under advance approval, and step 3
+uses the `PLAN_ONLY` gate unless that exact evidence becomes applicable.
+[Phase report](../docs/upgrades/ri/ri-p-01-slot-inventory.md) ·
+[Machine evidence and cleanup](../docs/upgrades/ri/ri-p-01-slot-inventory.json)
 
 <a id="ri-apf-package-2"></a>
 #### 2. RI-09 / RI-P — Implement a bounded APF regime comparison
