@@ -60535,4 +60535,160 @@ joint-replay witnesses for slot admission, reservations, fills, cancel
 acknowledgements, reversals and resource displacement. This follows the
 RI-09 source and telemetry limits. New weight calculations or fitting,
 adapter changes, replay, account execution and installs require separate
-admission. RI-10 remains planned pending approval.
+admission. RI-10 remains planned pending approval. For a continuous run,
+the owner can expressly approve the five scopes in the following package
+with one instruction.
+
+<a id="ri-apf-five-work-items"></a>
+### Proposed Five-Phase RI-P Implementation Package
+
+**Status** `PROPOSED / OWNER_APPROVAL_PENDING`. These are five sequential
+work items within the existing RI tracks. The proposed goal is a local,
+bounded APF delivery from qualified inputs through a causal allocation plan,
+an evidence-linked dossier and installed verification.
+
+**Starting point.** Use `feat/regime-intelligence-v1.2` in
+`upgrade/local/ri-v1.2`, with RI-09 inventory commit `f7ee1d5` and original
+Q121 base `353fa51`. At planning on 28 November 2026 UTC, primary Q121 was
+`ed410fe` with /34 risk/protection and custody in progress. Detached
+`f2636b3` still owned retained WFO/account capture. The unified-plan edits
+occupy separate sections. Shared contracts include APF scope/normalization,
+physical risk transport, slot feedback, and retained account lineage.
+Recheck Git and both handoffs before shared work, base synchronization or
+commit. Q121 owns native execution, risk and capture. RI owns its opt-in
+APF consumers and evidence. Where an accepted Q121 integration base is
+available, use Q121 first in a separate RI checkout and rerun affected
+gates there. Otherwise qualify against the pinned base and record the exact
+integrated-base gap. [Q121 handoff](../docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md) ·
+[RI-09 inventory](../docs/upgrades/ri/ri-09-inventory-report.md)
+
+<a id="ri-apf-package-1"></a>
+#### 1. RI-10 — Inventory allocation and slot-replay prerequisites
+
+Record the owner's acceptance of the scoped RI-09 inventory. Pin the actual
+allocation, cutoff, funding and funding-constraint owners, and the producer,
+profile, clock, account and artifact for each available replay witness.
+Map entry intent and expiry, reservations, partial fill, cancel
+acknowledgement, reversal, protective orders and resource displacement.
+Identify the input contracts ready for the later analytical and plan-only
+work, plus precisely absent slot witnesses. Deliver a read-only capability
+and evidence map with positive and fail-closed source/archive cases.
+Gate against the relevant evidence boundaries of ALC-04–08 and INT-06/09.
+[RI-10 guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-10--causal-allocation-experiments-and-slot-aware-portfolio-replay) ·
+[APF joint-replay contracts](../docs/diagnostics/APF_JOINT_REPLAY.md)
+
+<a id="ri-apf-package-2"></a>
+#### 2. RI-09 / RI-P — Implement a bounded APF regime comparison
+
+Extend the existing APF read-side owner with an opt-in hard-state, single-axis
+comparison on one exact common cohort. Use a synthetic multi-sleeve fixture
+with a fixed capital basis, compatible currency, explicit no-flow or exact
+flow-qualified paths, and an `UNKNOWN` bucket. Bind the existing
+`P0/Pcash/Pnew` same-capital analytical screen to one predeclared nonzero
+size, with a zero-size identity control. Retain start-as-of memberships,
+eligible/excluded intervals and separate observed-subset status. Qualify
+common simple-return within/between covariance with signed fixed-weight
+contributions. Use the existing log eligibility for dependence. Retain
+separate within-state, global baseline-stress and own-tail support/status.
+Report qualified native risk fields from step 1 at their actual scope and
+surface missing coverage explicitly. Require independent arithmetic oracles,
+PSD and reconciliation checks, terminal-loss and sparse/stale cases,
+future-context mutation, and directory/frame parity. Map the bounded cases
+to APX-01–05/07, RSK-01/02, V11-32–35 and V12-46–49. Wider size grids,
+general resource displacement, live conclusions and shock-distance remain
+separate coverage.
+[RI-09 guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-09--apf-contextual-analytics-and-risk-telemetry) ·
+[Regime/APF contracts](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08)
+
+<a id="ri-apf-package-3"></a>
+#### 3. RI-10 — Implement causal allocation plans and slot-evidence gates
+
+Reuse the existing fixed-weight baseline and qualified APF equal-weight and
+inverse-volatility paths. Emit an opt-in, immutable plan for one declared
+rebalance using a separately available historical prefix, with explicit
+cash, limits, effective time, fallback and target-turnover convention.
+Bind the plan to step 2's evidence and check future-suffix invariance,
+dormant/zero-volatility sleeves, missing support and infeasible constraints.
+Consume original, already qualified joint replay through the existing
+readback only where step 1 supplies the exact account/capital/profile,
+availability and actual-event witnesses. Demonstrate an admitted
+plan-only case and a rejected replay request when witnesses are missing.
+Keep sleeve-mixture, plan-only and qualified replay claims distinct.
+The plan-only route remains runnable independently of Q121's pending profile.
+Map ALC-01–08 to direct checks, reused receipts or open gaps. ERC and
+new financial execution are outside this package.
+[RI-10 plan](#ri-10) ·
+[Allocation and slot rules](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08) ·
+[Replay qualification](../docs/diagnostics/APF_JOINT_REPLAY.md)
+
+<a id="ri-apf-package-4"></a>
+#### 4. RI-11 — Deliver the scoped APF dossier and public example
+
+Render one opt-in APF dossier through the existing diagnostics service and
+CLI. Include cohort and vintage IDs, the analytical comparison and its
+size/capital assumptions, causal plan, native coverage or explicit blockers,
+and evidence refs. Deliver one runnable synthetic example and strict
+numeric JSON plus Markdown with an atomic manifest. Verify source parity
+across memory, directory, Python and CLI, missing/invalid field visibility,
+failed-export handling, and identical retained numbers without render-time
+calculation. Keep Quick defaults compatible. Report the applicable
+INT-10/ACC-04 dispositions. Optional plots and other dossier presets stay
+open.
+[RI-11 plan](#ri-11) ·
+[Dossier and public workflow guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s09)
+
+<a id="ri-apf-package-5"></a>
+#### 5. RI-12 — Qualify and hand off the exact local candidate
+
+Run targeted source regressions and independent numeric, access/causality,
+unsupported-profile and RI-disabled controls. Build one local offline core
+wheel and sdist, verify the wheel rebuilt from that sdist, and exercise
+step 4 in an isolated consumer, pinning imports to the exact artifacts.
+Reuse an applicable retained native artifact only if the profile needs it.
+Measure matched-output cold/warm wall time and peak RSS on the synthetic
+workload. Deliver exact artifact and evidence hashes, scoped coverage
+dispositions, cleanup, rollback and an RI-P handoff. Resolve any in-scope
+correctness failure before accepting the package. An unavailable native
+profile remains a named open gate with the missing witness. This exit
+qualifies the bounded APF package, while whole-track and release gates keep
+their own status.
+[RI-12 plan](#ri-12) ·
+[Acceptance register](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) ·
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+**Package approval and phase transitions.** Explicit approval naming steps
+1–5 of this package is advance approval for those five recorded scopes.
+Journal the approval against every step, together with RI-09 inventory
+acceptance. At each boundary publish the step's Markdown and strict JSON
+phase receipts, coverage and actual checks, technical debt and gaps with
+impact/owner/disposition, cleanup, commit, and next step admission. Proceed
+automatically after that exit under the recorded approval. Investigate and
+repair an in-scope failure before advancing. A missing optional native
+witness follows the step 3 plan-only gate. Changes to economics, defaults,
+acceptance, the native engine or the Q121 branch, as well as fresh native or
+live execution, release, push or merge, require separate owner approval.
+Completion requires all five scoped exits and a final summary that keeps
+external gates open.
+
+**Proposed resource ceilings.** Run sequentially with one worker and 5 GiB
+free reserve. Steps 1–4 have 256 MiB peak per attempt, including 32 MiB
+retained, 1 GiB command RSS and 120 seconds per command. Step 5 has 1 GiB
+peak, including 64 MiB retained, 1 GiB command RSS and 180 seconds per
+command. Before each step freeze the exact ignored scratch root, expected
+outputs, input pins, commands and stops. Recheck current free bytes and
+inodes, keep one tooling environment, preserve exact artifacts/evidence, and
+record actual cleanup before starting the next step.
+
+**Suggested goal text**
+
+```text
+Approve the RI-09 read-only inventory and approve steps 1–5 of the
+Proposed Five-Phase RI-P Implementation Package in
+upgrade/local/ri-v1.2/upgrade/implement.md#ri-apf-five-work-items.
+Execute all five continuously in the RI worktree with the recorded scope,
+gates and resource ceilings. After each step report test results, debt,
+coverage gaps, approval status and the next step, and make a scoped commit.
+Continue under this approval through every passed exit. Complete when all
+five scoped exits have evidence and a clean handoff. Preserve missing
+optional native coverage explicitly and follow the documented plan-only gate.
+```
