@@ -62493,6 +62493,16 @@ Local goal approval alone cannot supply them.
 [Forward and confirmation guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
 V12-24–26, V12-62.
 
+**Metadata exit and external gate.** Steps 41, 42 and 45 record the
+same frozen plan and parent registration, with ten unfilled
+external bindings, zero accessed independent outcomes and zero looks.
+Steps 43 and 44 await authenticated corpus, exact current grant and
+cutoff, and independent reviewer admission. The scientific verdict
+remains open. No scratch or executable work was needed in this
+metadata slice. Phase 10 has advance local approval.
+[Report](../docs/upgrades/ri/ri-goal-p09-confirmation-admission.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-goal-p09-confirmation-admission.json)
+
 <a id="ri-next-p10-final"></a>
 #### Phase 10 — RI-12 final integrated qualification and handoff
 

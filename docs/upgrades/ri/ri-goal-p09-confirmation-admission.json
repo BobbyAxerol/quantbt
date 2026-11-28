@@ -1,0 +1,176 @@
+{
+  "schema": "quantbt.ri.goal_phase_09_confirmation_admission.v1",
+  "phase": 9,
+  "status": "BLOCKED_EXTERNAL_EVIDENCE",
+  "utc": "2026-11-28T17:58:21.783297+00:00",
+  "heads": {
+    "ri": "d5b89784c19c7748ff66850d1f416621512d0758",
+    "q121": "7ff1fe9e4b623e449875d5bcf7bedec499a45c9f"
+  },
+  "steps": {
+    "41": "METADATA_CHECKED_TEN_REQUIRED_BINDINGS_ABSENT",
+    "42": "FROZEN_PLAN_PARENT_AND_COHORT_CONTRACT_PINNED",
+    "43": "BLOCKED_NO_ELIGIBLE_HOLDOUT_OR_GRANT",
+    "44": "BLOCKED_NO_INDEPENDENT_OUTCOME_OR_REVIEW",
+    "45": "PASS_METADATA_DISPOSITION_ZERO_OUTCOMES_ZERO_LOOKS"
+  },
+  "frozen": {
+    "protocol_id": "6398f832dd9d79170fb992287e3663d8bfe282a1c27ba7ada635fdb87267ca05",
+    "family": "ri-mode4-calendar-efficiency-v1",
+    "parent": "aff4effcb0aab8d0a0fcd84f6522b453557c2562af278d836c3b019c4ef456b9",
+    "policy": {
+      "C0": "active QMS",
+      "C1": "same active QMS with frozen efficiency gate"
+    },
+    "execution": "MODE4_PER_FOLD_CAUSAL_RUST_ORDER_COMMANDS",
+    "stopping_rule": "Book one look after the frozen readiness and cutoff. Include terminal failure and all origin dispositions. Do not refresh or extend the registered cohort after opening.",
+    "horizon": "one fixed common continuous account, complete UTC calendar-month origin groups",
+    "support": {
+      "block_size": 3,
+      "confidence": 0.95,
+      "draws": 4096,
+      "method": "paired_nonwrapping_contiguous_monthly_group_bootstrap_on_net_equity_changes",
+      "min_blocks": 4,
+      "min_groups": 12,
+      "primary_hypotheses": 1,
+      "scope": "conditional on the frozen policy, not refit uncertainty",
+      "seed": 270611
+    }
+  },
+  "blocked_bindings": [
+    "evaluation_manifest_id",
+    "evaluation_source_sha256",
+    "covered_utc_interval",
+    "registered_origins",
+    "cutoff_utc",
+    "untouched_attestation_id",
+    "current_grant_id",
+    "permitted_development_manifests_and_eligible_revisions",
+    "independent_reviewer",
+    "reviewer_admission_id"
+  ],
+  "owners": {
+    "UNTOUCHED_MANIFEST_AND_ATTESTATION": "Data owner: corpus/version, exact hash, covered interval and affirmative unused/no-look lineage",
+    "CURRENT_MANIFEST_BOUND_GRANT": "Data owner or access authority: independent_validation role and exact source grant with issuance and expiry",
+    "FIXED_UTC_CUTOFF_AND_ORIGINS": "Data owner and reviewer: exact cutoff plus complete chronological horizon and original owner scope",
+    "INDEPENDENT_REVIEWER": "Review owner: independently authenticated reviewer identity, plan admission and later exact result receipt"
+  },
+  "inventory": {
+    "tracked_names": {
+      "ri": [
+        "docs/upgrades/q121-07/independent_review.json",
+        "docs/upgrades/q121-07/independent_review_reconciliation.json",
+        "docs/upgrades/ri/ri-confirmation-phase-1.json",
+        "docs/upgrades/ri/ri-confirmation-phase-1.md",
+        "docs/upgrades/ri/ri-confirmation-phase-2.json",
+        "docs/upgrades/ri/ri-confirmation-phase-2.md",
+        "docs/upgrades/ri/ri-confirmation-protocol.json"
+      ],
+      "q121": [
+        "docs/upgrades/q121-07/independent_review.json",
+        "docs/upgrades/q121-07/independent_review_reconciliation.json"
+      ]
+    },
+    "private_receipt_names": [
+      "upgrade/private/ri/RI-12/mode4-native-integration-01/attempt-001/confirmation_inventory.py",
+      "upgrade/private/ri/RI-12/mode4-native-integration-01/attempt-001/logs/holdout-inventory-v1.log",
+      "upgrade/private/ri/RI-12/mode4-native-integration-01/attempt-001/retained-control/confirmation-inventory.json"
+    ],
+    "known_ineligible": [
+      {
+        "path": "benchmarks/optimization/meta_selection/qms_e04_real_diagnostic_v2.json",
+        "sha256": "dc71436b02efe1437eab39fded6900b806ecb37c4a15a3633540532b6596047d",
+        "disposition": "RESEARCH_EXPOSED_DIFFERENT_POLICY"
+      },
+      {
+        "path": "docs/mode5/M5_11_6_FOUR_ALPHA_SUMMARY.json",
+        "sha256": "5f43c53f901714d77253af12b4218f887770beeb972d9e4135046557d8829d2d",
+        "disposition": "OTHER_POLICY_INCONCLUSIVE"
+      },
+      {
+        "path": "docs/meta_selection/M4_ML_07_FORWARD_DECISION_REPORT.md",
+        "sha256": "c6cfcd3bfdb90dcc791a0c0081b43c007b49ad6862a035c9760e29613e85e049",
+        "disposition": "REQUESTS_SEPARATE_CONFIRMATION"
+      },
+      {
+        "path": "docs/upgrades/q121-07/independent_review.json",
+        "sha256": "73b983ad6e6f8bb90a0dd4907d8453c147d7f1f31a9588554a4263359311ba49",
+        "disposition": "DIFFERENT_FINANCIAL_REVIEW_SCOPE"
+      },
+      {
+        "path": "docs/upgrades/q121-07/independent_review_reconciliation.json",
+        "sha256": "fc42cc381bbbb0f7cfcf1484d046abd2d4a36997dae620032c51640c98ae81c5",
+        "disposition": "DIFFERENT_FINANCIAL_REVIEW_SCOPE"
+      },
+      {
+        "path": "docs/upgrades/ri/ri-mode4-paired-policy.json",
+        "sha256": "65a008a98967310415bc159ba388422217443ba3a8bb314c26ef53fd844f1572",
+        "disposition": "REGISTERED_SYNTHETIC_DEVELOPMENT"
+      },
+      {
+        "path": "docs/upgrades/ri/ri-confirmation-phase-1.json",
+        "sha256": "cd0afaefb00be2914fa2107a0afd91da0d3292bacb1f565496c825d5dc372c9c",
+        "disposition": "SYNTHETIC_NATIVE_QUALIFICATION"
+      }
+    ],
+    "metadata_only": true
+  },
+  "verification": {
+    "input_sha256": {
+      "docs/upgrades/ri/ri-confirmation-protocol.json": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774",
+      "docs/upgrades/ri/ri-confirmation-phase-2.json": "db47e4b19c89ab6f0ea59b6bafa445c1ec4060475eb5969eecdc0bfd015e1b52",
+      "upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/preregistration.json": "aff4effcb0aab8d0a0fcd84f6522b453557c2562af278d836c3b019c4ef456b9",
+      "docs/upgrades/ri/ri-mode4-paired-policy.json": "65a008a98967310415bc159ba388422217443ba3a8bb314c26ef53fd844f1572",
+      "docs/upgrades/ri/ri-goal-p06-forward-readback.json": "db3f6981988f2991129f940b09a58de51cd519cbbf9d690d60f706d906e9caa8",
+      "docs/upgrades/ri/ri-mode4-native-integration.json": "91501d2dbbe79c4985c3147ced85369929f6511072b29eabdb31b910aef19a00",
+      "docs/upgrades/ri/ri-coverage-installed.json": "be8a65d067fb86c558a750978780fea0caa7a6b389cd286c3dbfdffec25b5f31",
+      "AGENTS.md": "313c9f939c1e6762d777db3b17f2e1fc59e0bbd426b67a8729367bebc0a16b42",
+      "docs/BUILD_TEST_CLEANUP.md": "1e8ad444bb1cb539578a82e1983270dc7cef0cceabffb2870296e01c23a4f086"
+    },
+    "external_outcomes_opened": 0,
+    "looks_booked": 0,
+    "new_accounts": 0
+  },
+  "cleanup": {
+    "status": "PASS_NO_SCRATCH_REQUIRED",
+    "budget": {
+      "reserve_bytes": 5368709120,
+      "peak_bytes": 16777216,
+      "scratch_inventory": [],
+      "independent_looks": 0
+    },
+    "before": {
+      "bytes": 5518012416,
+      "inodes": 5563196
+    },
+    "after": {
+      "bytes": 5518012416,
+      "inodes": 5563196
+    },
+    "disposable_paths": [],
+    "removed_bytes": 0,
+    "remaining_scratch_bytes": 0
+  },
+  "debt": [],
+  "gaps": {
+    "science": "OFFICIAL_INDEPENDENT_VERDICT_OPEN",
+    "external": [
+      "evaluation_manifest_id",
+      "evaluation_source_sha256",
+      "covered_utc_interval",
+      "registered_origins",
+      "cutoff_utc",
+      "untouched_attestation_id",
+      "current_grant_id",
+      "permitted_development_manifests_and_eligible_revisions",
+      "independent_reviewer",
+      "reviewer_admission_id"
+    ]
+  },
+  "approvals": {
+    "metadata_scope": null,
+    "unblock": "Authenticated data/access owner binding plus independently admitted reviewer.",
+    "next_phase": 10,
+    "next_phase_state": "ADVANCE_APPROVED"
+  }
+}
