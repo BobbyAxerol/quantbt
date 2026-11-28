@@ -1,5 +1,34 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**34 live-risk/protection local candidate:** [report](LIVE_ORDER_RISK_V2_REPORT.md)
+and [result](live_order_risk_v2_result.json) bind core3765a489/native17c0ea9c41b.
+Keep ordinary defaults; opt in with `OrderRiskObservationPlanV2` and a declared
+initial gross risk request for current mark/FX composition. Opt into protective
+handoff with `AlgorithmBracketV2` from `quantbt.core.order_algorithms`; its fields
+match the absolute bracket but its kind/identity are `bracket_handoff_v2`.
+This V2is an algorithm contract version, distinct from frozen legacy OHLCV2/V3.
+Old native wheels refuse the new capabilities before an owner; no fallback.
+
+Create a new request/study identity when changing policy. The old parallel
+bracket can have its TP cancelled by STPwhile an entry remains; its old result
+is retained. Native local commands use local clocks. For venue delay on a native
+policy, declare `OrderBusinessResponsePlan`; client policies retain profile
+submit/cancel/amend latency plus report receipt. Exit liquidity must exist after
+the required ACK, and partial entry/cancel races use cumulative actual fills.
+Actual-fill/trailing/adaptive and general conditional profiles are not certified
+by this absolute static handoff. Keep their explicit current boundaries.
+
+Financial stream restore accepts only the known original root and whole trusted
+checkpoint SHA, not a root preloaded with admitted suffix. Carry caller bytes
+unchanged and inspect inherited/physical suffix counters. Native17cbinds V2setup
+`as_of` to `started_at`, so extending the report horizon preserves immutable
+source events. Prototype17bV2checkpoints keep their exact archived producer and
+are not silently rewritten into17c. Earlier V1/ordinary/bar contracts retain
+identities. Clean4to20roots qualify bounded horizon continuation only; broader
+new input, imported ownership, general margin/hedge/FX/actions remain OPEN.
+No CI/release/default promotion; require34terminal custody before adoption.
+
+
 **33 durable callback candidate:** [report](BAR_CONTROLLER_RESTORE_REPORT.md) and
 [result](bar_controller_restore_result.json) use753package inputs/750Python/
 3resources with exact unchanged native16c. Existing fixed-tape/default calls keep

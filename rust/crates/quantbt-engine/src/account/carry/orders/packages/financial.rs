@@ -358,14 +358,15 @@ impl CarrySessionV1 {
     }
 
     fn package_borrow_request(&self, at: i64) -> FinancialResult<RiskRequestV1> {
-        let mut request = self
+        let template = self
             .order_execution
             .as_ref()
             .and_then(|order| order.risk.as_deref())
             .ok_or(FinancialErrorV1::InvalidInput(
                 "package borrowing requires configured account risk",
-            ))?
-            .clone();
+            ))?;
+        if let Some(request) = self.package_live_risk_v2(template, at, true)? { return Ok(request); }
+        let mut request = template.clone();
         let original_at = request.frame.as_of;
         if original_at > at {
             return invalid("package borrowing cannot rewind risk frontier");

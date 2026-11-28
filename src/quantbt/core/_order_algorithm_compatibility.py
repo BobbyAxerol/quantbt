@@ -3,13 +3,13 @@ from ..contracts.numeric import validate_rate
 
 
 def validate_algorithm_combinations(bundle):
-    from .order_algorithms import ActualFillBracket, AlgorithmBracket, AlgorithmTrailing
+    from .order_algorithms import ActualFillBracket, AlgorithmBracket, AlgorithmBracketV2, AlgorithmTrailing
     if bundle.algorithm_bundle is None:
         return
     for task in bundle.algorithm_bundle.tasks:
-        if type(task.policy) not in (AlgorithmBracket, AlgorithmTrailing, ActualFillBracket):
+        if type(task.policy) not in (AlgorithmBracket, AlgorithmBracketV2, AlgorithmTrailing, ActualFillBracket):
             continue
-        if (type(task.policy) in (AlgorithmBracket, ActualFillBracket)
+        if (type(task.policy) in (AlgorithmBracket, AlgorithmBracketV2, ActualFillBracket)
                 and len(task.policy.take_profits) + 2 > bundle.profile.maximum_commands_per_callback):
             raise ValueError("split protection exceeds command batch capacity; configure a larger explicit profile")
         bindings = [row for row in bundle.instruments if row.symbol == task.template.symbol]

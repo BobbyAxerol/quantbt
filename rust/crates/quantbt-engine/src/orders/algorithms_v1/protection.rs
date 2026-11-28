@@ -11,7 +11,8 @@ impl AlgorithmStateV1 {
     pub(super) fn reconcile_protection_activation(&mut self, at: i64) -> FinancialResult<()> {
         let (filled, lots, _) = self.entry_totals()?;
         let eligible = match self.spec.policy {
-            AlgorithmPolicyV1::Bracket { activation, .. } => match activation {
+            AlgorithmPolicyV1::Bracket { activation, .. }
+            | AlgorithmPolicyV1::BracketHandoffV2 { activation, .. } => match activation {
                 ProtectionActivationV1::PartialFill => lots > 0,
                 ProtectionActivationV1::FullFill => filled == count(self.spec.template.demand),
                 ProtectionActivationV1::ParentTerminalWithFill => {

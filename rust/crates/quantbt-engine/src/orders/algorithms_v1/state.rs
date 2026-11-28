@@ -4,8 +4,7 @@ use crate::account::native_currency::{FinancialErrorV1 as Error, FinancialResult
 use crate::orders::{execution_v1::*, liquidity_v1::LiquidityLevelViewV1};
 use std::collections::BTreeMap;
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub(super) struct Pending {
     pub kind: AlgorithmPendingV1,
     pub command_id: u64,
@@ -13,8 +12,7 @@ pub(super) struct Pending {
     pub revision: u64,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub(super) struct Child {
     pub place: OrderPlaceV1,
     pub role: AlgorithmChildRoleV1,
@@ -67,22 +65,19 @@ impl Child {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub(super) struct Observation {
     pub price: i64,
     pub at: i64,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub(super) enum ExitFamily {
     Stop,
     Profit,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub(super) struct Protection {
     pub activated: bool,
     pub stop_triggered: bool,
@@ -93,8 +88,7 @@ pub(super) struct Protection {
     pub revision: u64,
 }
 
-#[derive(Clone, Debug, PartialEq)]
-#[derive(serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct AlgorithmStateV1 {
     pub(super) external_cancels: BTreeMap<u64, u64>,
     pub(super) spec: AlgorithmSpecV1,
@@ -112,7 +106,7 @@ pub struct AlgorithmStateV1 {
     pub(super) submit_latency_ns: Option<i64>,
     pub(super) attempts: usize,
     pub(super) rng: Option<u64>,
-    #[serde(with="crate::checkpoint_codec::labels::optional") ]
+    #[serde(with = "crate::checkpoint_codec::labels::optional")]
     pub(super) stopped: Option<crate::checkpoint_codec::labels::Label>,
     pub(super) observations: [Option<Observation>; 3],
     pub(super) protection: Protection,
@@ -129,7 +123,8 @@ impl AlgorithmStateV1 {
             OrderDemandV1::Quote { mode, .. } => AlgorithmQuantityUnitV1::QuoteCount { mode },
         };
         let profit_count = match &spec.policy {
-            AlgorithmPolicyV1::Bracket { take_profits, .. } => take_profits.len(),
+            AlgorithmPolicyV1::Bracket { take_profits, .. }
+            | AlgorithmPolicyV1::BracketHandoffV2 { take_profits, .. } => take_profits.len(),
             AlgorithmPolicyV1::FillBracket { spec } => spec.take_profits.len(),
             _ => 0,
         };

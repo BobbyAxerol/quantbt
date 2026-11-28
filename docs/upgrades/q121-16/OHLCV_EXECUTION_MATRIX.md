@@ -1,5 +1,32 @@
 # Current OHLCV execution and reporting matrix
 
+**Current opt-in financial risk/protection candidate /34:**
+[report](LIVE_ORDER_RISK_V2_REPORT.md), [result](live_order_risk_v2_result.json).
+The following rows use the existing `event_driven(input_mode="orders",
+backend="rust", accounting_backend="native_currency_v1")` financial route and
+its existing opt-in stream owner. They do not change candle ordering or ordinary
+portfolio target execution. Require the exact local pair and terminal custody.
+
+| Contract/profile | Price, matching and authority | Qualified observations / boundary |
+|---|---|---|
+| `OrderRiskObservationPlanV2` | Committed mark/FX clocks, revisions and minimum source/policy ages; gross rules plus explicit obligations/horizons; ordinary/depth/package/algorithm models | Isolated physical accounts and pooled cross NETTING; no general hedge/margin liquidation or managed-product/scenario/recorded-fact conversion |
+| `AlgorithmBracketV2` / `bracket_handoff_v2` | Own crossing entry cancelled through real lifecycle; protection waits for actor-known terminal state and includes late fills; unchanged STP | Static long spot and long/short linear TP/stop; client latency versus declared native ACK; no exit fill without liquidity; not a full parent-demand completion certificate |
+| V2financial stream clean roots | Existing owner, original known root, whole checkpoint SHA and full1MiBcaller; native17cstable setup clock across4to20 | Fresh-process retained positions, pending fee reserve, rejected eligible residual, actual funding and suffix debit; root already includes the future tape; broader unseen input/outcome/strategy lifetimes OPEN |
+| Original parallel bracket | Legacy identity and shared STP retained | Original TPSTPcounterexample stays open/cash19700/BASE3; no retrospective recertification |
+
+31main financial roles per source/wheel/sdist and all7cash buckets are checked.
+95actual native returns include2retained counterexamples; two failed restores
+have no terminal book. Current-independent money oracle checks204retained fill
+links, native fees, spot legs, linear realized PnL, funding and debt/interest.
+Root prototype17bV2checkpoints are not rewritten into17c. Native local commands
+are immediate by contract; native async requires explicit business-response
+clocks. Resting limits require qualified prints, not later snapshots. Pending
+orders/reserved fees and marked equity do not establish action completion.
+Python V4/V5static linear certificates, frozen legacy, opt-in Nautilus owned stop,
+ordinary close-target portfolio and declared OHLC/OLHCremain unchanged. General
+rows stay OPEN; no automatic closed-outcome source is inferred from equity.
+
+
 **Durable callback restoration /33:** [report](BAR_CONTROLLER_RESTORE_REPORT.md) and
 [result](bar_controller_restore_result.json). The existing opt-in full-source
 start0 V4/V5 callback adapter now has a bounded fresh-owner QBTBC001 factory.

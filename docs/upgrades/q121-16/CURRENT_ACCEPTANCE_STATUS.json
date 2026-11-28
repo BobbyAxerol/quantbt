@@ -10688,7 +10688,7 @@
   },
   "general_completion_requirement_register": {
     "path": "docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md",
-    "sha256": "52730e5e71d1b7b63ae8cc9158d4bdeffc95c589a3405d40fcb141f16d003f6c"
+    "sha256": "e474ad022ba3db14db3dd78b3d52f5b10930cf7ba8923a42957961b3290ec6e5"
   },
   "general_installed_qualification": {
     "ci_release": false,
@@ -10735,6 +10735,18 @@
   "latest_requirement_register": {
     "path": "docs/upgrades/q121-16/effective_requirement_register_apf_reporting.json",
     "sha256": "c06212dc0c61f6ae2ada7d56eb7abd5ce00543d208a77c8a9802f52c8c0281ba"
+  },
+  "live_order_risk_v2": {
+    "core_wheel_sha256": "3765a4892c24e8e924de8935951b2dcba65a55ddee4f4e73a7125ae7cf41a346",
+    "full_inherited_custody_passed": false,
+    "host_final_validation_sha256": "ed9e69a574bb050e61ca1fc088d926b2d7c83194ced32c4d17d6d31063da1d5c",
+    "native_elf_sha256": "4a5f088fc80af81d10adcd6dd81b31206035576a612fc90bf8b8a10562115ffe",
+    "native_wheel_sha256": "0ea9c41b20c25c32efd1b733a4dfcf643db020aaca2970de7f873be09be7ae68",
+    "report": "docs/upgrades/q121-16/LIVE_ORDER_RISK_V2_REPORT.md",
+    "result": "docs/upgrades/q121-16/live_order_risk_v2_result.json",
+    "result_sha256": "7a9a63e03ad33f9ed96a8fd47fa5199c5d4253ed2dddb5b642a59b6e4c8e02a2",
+    "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "terminal_required": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/live-order-risk-34/exit-custody.json"
   },
   "native_action_funding_costs": {
     "available_views": 49,

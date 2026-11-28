@@ -265,6 +265,8 @@ pub enum OrderActionV1 {
         /// financial fact. Cumulative notices alone never invent a fill price.
         operation: Option<crate::account::native_currency::FinancialOperationV1>,
     },
+    /// Appended variant preserves all existing serialized action indices.
+    ConfigureRiskObservationsV2(Box<crate::account::native_currency::FinancialValuationFrameV1>),
 }
 
 impl OrderActionV1 {
@@ -291,6 +293,7 @@ impl OrderActionV1 {
             | Self::BarControllerRange(_)
             | Self::ConfigureBusinessResponses(_)
             | Self::ConfigureRiskObservations(_)
+            | Self::ConfigureRiskObservationsV2(_)
             | Self::ConfigureFees { .. }
             | Self::Definition { .. }
             | Self::ConfigureLiquidity(_)
@@ -347,6 +350,9 @@ impl OrderActionV1 {
 #[derive(serde::Serialize, serde::Deserialize)]
 pub enum OrderRiskObservationSourceV1 {
     CommittedCarryPricesV1,
+    /// Explicit modeled depth/package/algorithm and due-currency composition.
+    /// Appended after V1 so existing checkpoint enum discriminants stay stable.
+    CommittedCarryPricesV2,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

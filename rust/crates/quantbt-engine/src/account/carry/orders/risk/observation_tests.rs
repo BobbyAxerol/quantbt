@@ -135,3 +135,103 @@ fn advanced_risk_and_duplicate_configuration_fail_before_mutation() {
     assert!(session.configure_order_risk_observations(
         OrderRiskObservationSourceV1::CommittedCarryPricesV1, 100).is_err());
 }
+
+#[test]
+fn v2_live_due_horizons_preserve_policy_and_actual_price_clocks() {
+    let (mut session, candidate) = model(20000, 0);
+    let risk = session.order_execution.as_mut().unwrap().risk.as_mut().unwrap();
+    risk.horizons = vec![150, 200];
+    risk.obligations.push(RiskObligationV1 {
+        obligation_id: 19, account: A, currency: USD, count: 10,
+        due_at: 150, available_at: 100, kind: RiskObligationKindV1::ExternalOutflow,
+    });
+    session.configure_order_risk_observations(
+        OrderRiskObservationSourceV1::CommittedCarryPricesV2, 100).unwrap();
+    session.process(&observation(105., 120, 125)).unwrap();
+    let projected = current(&session, 130);
+    assert_eq!(projected.horizons, vec![150, 200]);
+    assert_eq!(projected.obligations[0].due_at, 150);
+    assert_eq!(projected.obligations[0].available_at, 100);
+    let price = projected.frame.instrument_marks[0].unwrap();
+    assert_eq!((price.value, price.economic_at, price.available_at, price.revision, price.maximum_age_ns),
+        (105., 120, 125, 9, 10));
+    assert_eq!(session.check_order_risk(&candidate, &[proposed(&session, &candidate, 130)], 130), Ok(()));
+    assert!(session.check_order_risk(&candidate, &[proposed(&session, &candidate, 131)], 131).is_err());
+    assert_eq!(current(&session, 201).horizons, vec![201]);
+    assert_eq!(session.account.operation_count(), 0);
+}
+
+#[test]
+fn v2_cannot_reinterpret_scenario_profiles_or_mutate_on_refusal() {
+    let (mut session, _) = model(20000, 0);
+    session.order_execution.as_mut().unwrap().risk.as_mut().unwrap().profiles[0].method = RiskMethodV1::Scenario;
+    let before = session.account.state().clone();
+    assert!(session.configure_order_risk_observations(
+        OrderRiskObservationSourceV1::CommittedCarryPricesV2, 100).is_err());
+    assert!(session.order_execution.as_ref().unwrap().risk_observations.is_none());
+    assert_eq!(session.account.state(), &before);
+}
+
+#[test]
+fn v1_and_v2_share_price_law_without_changing_existing_v1_state() {
+    let (mut legacy, _) = model(20000, 0);
+    let (mut extended, _) = model(20000, 0);
+    enable(&mut legacy);
+    extended.configure_order_risk_observations(
+        OrderRiskObservationSourceV1::CommittedCarryPricesV2, 100).unwrap();
+    legacy.process(&observation(99., 120, 125)).unwrap();
+    extended.process(&observation(99., 120, 125)).unwrap();
+    assert_eq!(current(&legacy, 130), current(&extended, 130));
+    let saved = extended.checkpoint().unwrap();
+    extended.process(&observation(80., 131, 132)).unwrap();
+    assert_eq!(current(&saved, 130), current(&legacy, 130));
+    assert_ne!(current(&saved, 132), current(&extended, 132));
+    assert_eq!(legacy.account.operation_count(), 0);
+    assert_eq!(extended.account.operation_count(), 0);
+}
+
+#[test]
+fn v2_package_native_and_received_prices_have_separate_authority() {
+    let (mut session, _) = model(20000, 0);
+    let original = session.frame.clone();
+    // A physical observation can precede package initialization while its
+    // receipt is still delayed. Initialization must use saved original inputs.
+    session.process(&observation(150., 120, 120)).unwrap();
+    session.configure_order_risk_observations_v2(&original, 100).unwrap();
+    let policy = session.order_execution.as_ref().unwrap().risk.as_ref().unwrap().as_ref().clone();
+    let native = session.package_live_risk_v2(&policy, 125, true).unwrap().unwrap();
+    let client = session.package_live_risk_v2(&policy, 125, false).unwrap().unwrap();
+    assert_eq!(native.frame.instrument_marks[0].unwrap().value, 150.);
+    assert_eq!(client.frame.instrument_marks[0].unwrap().value, 100.);
+    assert_eq!(client.frame.instrument_marks[0].unwrap().economic_at, 100);
+    assert_eq!(client.frame.instrument_marks[0].unwrap().maximum_age_ns, 10);
+    // Receiving the real source allows that same source quote, not hidden data.
+    session.order_execution.as_mut().unwrap().package_client_display_frame = Some(session.frame.clone());
+    let received = session.package_live_risk_v2(&policy, 125, false).unwrap().unwrap();
+    assert_eq!(received.frame, native.frame);
+    assert_eq!(session.order_execution.as_ref().unwrap().risk.as_ref().unwrap().as_ref(), &policy);
+    assert_eq!(session.account.operation_count(), 0);
+}
+
+#[test]
+fn v2_package_price_projection_never_overwrites_age_policy_or_due_horizons() {
+    let (mut session, _) = model(20000, 0);
+    let original = session.frame.clone();
+    session.order_execution.as_mut().unwrap().risk.as_mut().unwrap().horizons = vec![150, 200];
+    session.configure_order_risk_observations_v2(&original, 100).unwrap();
+    let policy = session.order_execution.as_ref().unwrap().risk.as_ref().unwrap().as_ref().clone();
+    let mut first = observation(105., 120, 120);
+    if let CarryActionV1::MarkObservation { ref mut maximum_age_ns, .. } = first.action { *maximum_age_ns = 2; }
+    session.process(&first).unwrap();
+    assert_eq!(session.package_live_risk_v2(&policy, 122, true).unwrap().unwrap()
+        .frame.instrument_marks[0].unwrap().maximum_age_ns, 2);
+    let mut next = observation(110., 123, 123); next.event_id = 78; next.source_sequence = 1;
+    session.process(&next).unwrap();
+    let current = session.package_live_risk_v2(&policy, 130, true).unwrap().unwrap();
+    assert_eq!(current.frame.instrument_marks[0].unwrap().maximum_age_ns, 10);
+    assert_eq!(current.horizons, vec![150, 200]);
+    assert_eq!(session.order_execution.as_ref().unwrap().risk.as_ref().unwrap().as_ref(), &policy);
+    let mut unsupported = policy.clone(); unsupported.profiles[0].method = RiskMethodV1::Scenario;
+    assert!(session.package_live_risk_v2(&unsupported, 130, true).is_err());
+    assert_eq!(session.account.operation_count(), 0);
+}

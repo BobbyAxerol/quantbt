@@ -222,7 +222,7 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
         "callback_invocations": calls,
         "callback_ownership": "PYTHON_USER_LOGIC_RECEIVED_FACTS_ONLY" if callback is not None else "NO_USER_CALLBACK",
         "risk_execution_status": "NATIVE_FUNDS_ONLY_NO_MARGIN_PROXY" if bundle.initial_risk is None else
-            "COMMITTED_CARRY_PRICES_COMPLETION_ENVELOPE_V1" if bundle.risk_observation_plan is not None
+            f"COMMITTED_CARRY_PRICES_COMPLETION_ENVELOPE_V{bundle.risk_observation_plan.schema_version}" if bundle.risk_observation_plan is not None
             else "FIXED_COMPLETION_ENVELOPE_PREFLIGHT_ONLY",
         "risk_observation_source": None if bundle.risk_observation_plan is None else bundle.risk_observation_plan.source,
         "economic_fidelity": "CALLER_RECORDED_FACTS_NOT_AUTHENTICATED_VENUE_DATA" if bundle.recorded_reports else

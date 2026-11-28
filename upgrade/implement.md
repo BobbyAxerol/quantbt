@@ -57354,6 +57354,34 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Live native risk and protective handoff /2026-11-28UTC, tests and scratch cleanup complete.**
+[Admission](../docs/upgrades/q121-16/LIVE_ORDER_RISK_V2_ADMISSION.md),
+[report](../docs/upgrades/q121-16/LIVE_ORDER_RISK_V2_REPORT.md),
+[result](../docs/upgrades/q121-16/live_order_risk_v2_result.json) and ADR34/35
+advance R1/R2/R4/R5/R6/R8/R10 through existing native owners. V2committed prices
+compose ordinary/depth/package/algorithm gross policies and obligations/horizons;
+setup IDs/dependencies and original received price authority are explicit. A real
+report-horizon setup mutation is fixed; clean financial roots restore/extend
+without prefix replay. BracketHandoffV2waits for owned crossing-entry ACKand
+includes late fills; unchanged STPand accounting. Static long spot/long-short
+linear TP/stop have actual client/native-ACKmoney controls. No-liquidity stays
+open despite matching marked NAV; pending fees/orders remain liabilities.
+Current753package/750Python/544native, core3765a489/native17c0ea9c41b. Source/
+wheel/sdist each3,163pure; final48Rust units.31financial profiles per target,
+95native returns,97public owners/8restores/101physical account instances and
+199known new fills; two failed restores have no terminal financial return.
+Independent Decimal204retained fill-money-clock links/48realizing PnLchecks;
+51historical books and153native checkpoint views read without finance replay.
+All original FAILs/counterexamples/unknown boundaries remain. Existing V5open
+package PnLis unavailable. General outcome/restore/shared-owner action/native
+margin/hedge/partial/async/FX/product remain OPEN, including independent hedge
+inventory and general liquidation. Isolated physical accounts and pooled cross
+NETTING are not the latter. Native17/17bextractions retired after exact successor/
+host proofs; all3native archives and the exact core pair remain. Exact inactive
+scratch cleanup recovered 360,779,776 bytes. Two complete inherited comparisons
+retain external custody gaps (15,988 missing and 3 changed in the final
+comparison). Local candidate only. No CI/release/push/default/main arb/book/FFI.
+
 **Durable callback controller /2026-11-27UTC, tests/cleanup complete; full custody OPEN.**
 [Admission](../docs/upgrades/q121-16/BAR_CONTROLLER_RESTORE_ADMISSION.md),
 [report](../docs/upgrades/q121-16/BAR_CONTROLLER_RESTORE_REPORT.md) and

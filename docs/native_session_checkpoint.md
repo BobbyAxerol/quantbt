@@ -209,3 +209,13 @@ general strategy serialization, shared-account hedge/margin and every product
 correction/settlement combination remain required separately. Consult the
 [financial report](upgrades/q121-16/FINANCIAL_OWNER_RESTORE_REPORT.md) for exact
 artifacts, controls, original failures and terminal custody.
+
+
+The [34native17c candidate](upgrades/q121-16/LIVE_ORDER_RISK_V2_REPORT.md) stabilizes
+the V2risk setup's copied frame clock at started_at; reporting-horizon changes
+cannot mutate that prior source event. Clean original-root financial lifetimes
+restore full1MiBcaller and actual inherited/prefix/suffix debit. Prototype17bV2
+roots retain their original producer; do not patch packet bytes or claim a
+cross-producer restore. Earlier ordinary V1and bar formats retain their scoped
+contracts. Original failed append and locked-book lifetimes stay retained without
+invented terminal returns; broad durable outcome/margin/hedge lifetimes stay OPEN.

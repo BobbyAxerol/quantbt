@@ -125,6 +125,8 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
     bar_capabilities = controller_capabilities(request)
     bracket_capabilities = contingent_capabilities(request)
     recorded_capabilities = recorded_algorithm_capabilities(request)
+    from .order_algorithms import protective_handoff_capabilities
+    handoff_capabilities = protective_handoff_capabilities(request)
     close_capabilities = close_all_capabilities(request)
     parent_requirements = parent_capabilities(request)
     from .financial_product_revision import required_capabilities as product_revision_capabilities, validate_native_descriptor as validate_product_revision_native
@@ -145,6 +147,9 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
                 raise TypeError("business_response_plan must be OrderBusinessResponsePlan")
             plan.validate_bundle(request.order_bundle)
         order_capabilities = required_order_capabilities(request.order_bundle)
+        from .order_risk_observations import OrderRiskObservationPlanV2
+        if type(request.order_bundle.risk_observation_plan) is OrderRiskObservationPlanV2:
+            order_capabilities = tuple(sorted(set(order_capabilities) | {"order_risk_observations_v2"}))
     import _quantbt_native as native
 
     from .financial_actual_clock import CAPABILITY as ACTUAL_CLOCK_CAPABILITY, validate_native_descriptor as validate_actual_clock_native
@@ -152,13 +157,14 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
     if type(envelope) is FinancialExecutionRequestV1:
         from ..contracts.compatibility import require_native_boundary
         require_native_boundary(envelope.handshake, native)
-    elif needs_fx_invalidation or order_capabilities or bar_capabilities or bracket_capabilities or recorded_capabilities or close_capabilities or audit_requirements or parent_requirements or product_revision_requirements or order_revision_requirements or claim_revision_requirements or model_restatement_requirements:
+    elif handoff_capabilities or needs_fx_invalidation or order_capabilities or bar_capabilities or bracket_capabilities or recorded_capabilities or close_capabilities or audit_requirements or parent_requirements or product_revision_requirements or order_revision_requirements or claim_revision_requirements or model_restatement_requirements:
         from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
         required = set(order_capabilities)
         if needs_fx_invalidation:
             required.add(CAPABILITY)
         required.update(bar_capabilities)
         required.update(bracket_capabilities)
+        required.update(handoff_capabilities)
         required.update(recorded_capabilities)
         required.update(close_capabilities)
         required.update(audit_requirements)
@@ -209,6 +215,9 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
     if request.risk_request is not None and getattr(native, "FINANCIAL_RISK_SCHEMA_VERSION", 0) != request.risk_request.schema_version:
         raise RuntimeError("native wheel lacks compatible financial-risk schema; no silent gross fallback")
     # V2 retains the base order ABI; its additional reader is capability-gated.
+    if handoff_capabilities and (type(getattr(native, "ORDER_PROTECTIVE_HANDOFF_SCHEMA_VERSION", None)) is not int
+                                 or native.ORDER_PROTECTIVE_HANDOFF_SCHEMA_VERSION != 2):
+        raise RuntimeError("native wheel lacks protective handoff v2; no parallel-exit fallback")
     order_schema = 1 if recorded_capabilities else (None if request.order_bundle is None else request.order_bundle.schema_version)
     if request.order_bundle is not None and getattr(native, "ORDER_EXECUTION_SCHEMA_VERSION", 0) != order_schema:
         raise RuntimeError("native wheel lacks compatible order-execution schema; no silent replay-only fallback")
@@ -218,7 +227,11 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
             raise ValueError("committed order-risk observations v1 do not support product-managed marks")
         if request.order_bundle.initial_risk.frame.risk_currency != request.reporting_currency:
             raise ValueError("committed order-risk prices require the declared risk/reporting numeraire to match")
-        if getattr(native, "ORDER_RISK_OBSERVATION_SCHEMA_VERSION", 0) != 1:
+        from .order_risk_observations import OrderRiskObservationPlanV2
+        if type(request.order_bundle.risk_observation_plan) is OrderRiskObservationPlanV2:
+            if getattr(native, "ORDER_RISK_OBSERVATION_V2_SCHEMA_VERSION", 0) != 2:
+                raise RuntimeError("native wheel lacks order-risk observations v2; no fixed-price or timestamp fallback")
+        elif getattr(native, "ORDER_RISK_OBSERVATION_SCHEMA_VERSION", 0) != 1:
             raise RuntimeError("native wheel lacks order-risk observations v1; no stale-frame or timestamp fallback")
     if (request.order_bundle is not None and request.order_bundle.recorded_reports
             and getattr(native, "ORDER_RECORDED_REPORT_SCHEMA_VERSION", 0) != 1):

@@ -50,7 +50,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     "order_execution_v1", "order_recorded_reports_v1", "financial_observations_v1",
     "order_effective_rules_v1", "liquidity_execution_v1", "order_algorithms_v1",
     "package_execution_v1", "historical_funding_entitlement_v1",
-    "order_risk_observations_v1", "financial_observation_budget_v2",
+    "order_risk_observations_v1", "order_risk_observations_v2", "order_protective_handoff_v2", "financial_observation_budget_v2",
     "order_business_responses_v1", "order_report_frontiers_v1", "order_protective_expiry_v1",
     _FX_INVALIDATION_CAPABILITY,
     _PRODUCT_REVISION_CAPABILITY,
@@ -92,6 +92,7 @@ def _schema(value: object, path: str) -> None:
     version = getattr(value, "schema_version", None)
     expected = 2 if type(value) in (financial_observations.FinancialObservationPlanV2,
                                    RecordedAlgorithmOrderBundleV2, ExecutionAlgorithmBundleV2,
+                                   order_risk_observations.OrderRiskObservationPlanV2,
                                    FinancialAuditedReplayRequestV2,
                                    package_execution.PackageExecutionBundleV2) else 1
     if type(version) is not int or version != expected:
@@ -130,6 +131,7 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
     required.update(controller_capabilities(financial))
     required.update(contingent_capabilities(financial))
     required.update(close_all_capabilities(financial))
+    required.update(order_algorithms.protective_handoff_capabilities(financial))
     for name, record_type, capability in (
         ("carry_bundle", carry.CarryBundle, "financial_carry_v1"),
         ("product_bundle", product_lifecycle.ProductBundle, "financial_products_v1"),
@@ -169,9 +171,10 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
             _root(orders.initial_risk, risk.RiskRequest, prefix + "initial_risk")
             required.add("financial_risk_v1")
         if orders.risk_observation_plan is not None:
-            _root(orders.risk_observation_plan, order_risk_observations.OrderRiskObservationPlan,
-                  prefix + "risk_observation_plan")
-            required.add("order_risk_observations_v1")
+            v2 = type(orders.risk_observation_plan) is order_risk_observations.OrderRiskObservationPlanV2
+            _root(orders.risk_observation_plan, order_risk_observations.OrderRiskObservationPlanV2 if v2
+                  else order_risk_observations.OrderRiskObservationPlan, prefix + "risk_observation_plan")
+            required.add("order_risk_observations_v2" if v2 else "order_risk_observations_v1")
         if (_tuple(orders.fee_profiles, prefix + "fee_profiles")
                 or _tuple(orders.definition_events, prefix + "definition_events")):
             required.add("order_effective_rules_v1")

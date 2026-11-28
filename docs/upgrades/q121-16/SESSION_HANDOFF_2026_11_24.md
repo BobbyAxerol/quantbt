@@ -1,5 +1,24 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Latest live risk/protection /34, 28 November 2026 UTC, tests and scratch cleanup complete:**
+[report](LIVE_ORDER_RISK_V2_REPORT.md), [result](live_order_risk_v2_result.json)
+and [admission](LIVE_ORDER_RISK_V2_ADMISSION.md).753package/750Python/544native;
+current local core3765a489 with native17c/0ea9c41b (ELF4a5f088f). Explicit risk
+V2composes current committed prices with modeled ordinary/depth/package/algorithm
+execution. `AlgorithmBracketV2` waits for owned crossing-entry terminal knowledge;
+static long spot and long/short linear TP/stop cover partial fills during delayed
+cancellation. Immutable setup clocks survive horizon extension. Source/wheel/
+sdist each pass3,163pure; final48Rust units;31financial profiles per target,
+95actual native returns,199known new fills and two failed restore lifetimes
+without terminal books. Independent Decimal checks204retained fill-money-clock
+links/48realizing-fill PnL calculations.51historical books/153checkpoint views
+are read without finance replay. Original failures/missing bytes remain.
+Exact inactive scratch cleanup and current installed import checks are complete.
+The private `live-order-risk-34/exit-custody.json` records the inherited custody
+disposition and local candidate identity. General acceptance stays OPEN.
+General outcome/restore/native margin/partial/async/FX/hedge stay OPEN. No CI/
+release/default/main arbitrage/orderbook/FFI. Older blocks below are scoped history.
+
 **Latest durable callback progress /33:** read the [report](BAR_CONTROLLER_RESTORE_REPORT.md),
 [result](bar_controller_restore_result.json), [admission](BAR_CONTROLLER_RESTORE_ADMISSION.md)
 and private `bar-controller-restore-33/exit-custody.json` plus its terminal/delta.

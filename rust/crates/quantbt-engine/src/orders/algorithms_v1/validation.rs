@@ -36,6 +36,7 @@ pub(super) fn protective(policy: &AlgorithmPolicyV1) -> bool {
     matches!(
         policy,
         AlgorithmPolicyV1::Bracket { .. }
+            | AlgorithmPolicyV1::BracketHandoffV2 { .. }
             | AlgorithmPolicyV1::FillBracket { .. }
             | AlgorithmPolicyV1::Trailing { .. }
     )
@@ -130,6 +131,13 @@ pub(super) fn validate(spec: &AlgorithmSpecV1) -> FinancialResult<()> {
                 .ok_or(Error::Overflow)?;
         }
         AlgorithmPolicyV1::Bracket {
+            stop_ticks,
+            stop_limit_ticks,
+            stop_expires_at,
+            take_profits,
+            ..
+        }
+        | AlgorithmPolicyV1::BracketHandoffV2 {
             stop_ticks,
             stop_limit_ticks,
             stop_expires_at,

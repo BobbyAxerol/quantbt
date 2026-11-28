@@ -26,10 +26,10 @@ impl CarrySessionV1 {
             .ok_or(FinancialErrorV1::InvalidInput("missing hedge"))?;
         let order = self.order_execution.as_ref().expect("orders");
         let mut frame = if native {
-            order
-                .risk
-                .as_deref()
-                .map_or_else(|| self.frame.clone(), |r| r.frame.clone())
+            if let Some(template) = order.risk.as_deref() {
+                self.package_live_risk_v2(template, at, true)?
+                    .map_or_else(|| template.frame.clone(), |request| request.frame)
+            } else { self.frame.clone() }
         } else {
             order
                 .package_client_frame
@@ -227,7 +227,7 @@ impl CarrySessionV1 {
             state.physical_actual_residual = delta.map(|d| d - h.target);
             state.physical_observed_at = Some(at);
             state.physical_valid_until = if delta.is_some() {
-                Some(self.package_factor_valid_until(&state)?)
+                Some(self.package_factor_valid_until(&state, at)?)
             } else {
                 None
             };
@@ -239,10 +239,13 @@ impl CarrySessionV1 {
         }
         Ok(())
     }
-    fn package_factor_valid_until(&self, state: &PackageStateV1) -> FinancialResult<i64> {
+    fn package_factor_valid_until(&self, state: &PackageStateV1, at: i64) -> FinancialResult<i64> {
         let h = state.spec.hedge.as_ref().expect("hedge");
         let order = self.order_execution.as_ref().expect("orders");
-        let frame = order.risk.as_deref().map_or(&self.frame, |r| &r.frame);
+        let frame = if let Some(template) = order.risk.as_deref() {
+            self.package_live_risk_v2(template, at, true)?
+                .map_or_else(|| template.frame.clone(), |request| request.frame)
+        } else { self.frame.clone() };
         let mut end = i128::from(h.factor.economic_at) + i128::from(h.factor.maximum_age_ns) + 1;
         let mut price = |p: Option<FinancialPriceV1>| -> FinancialResult<()> {
             let p = p.ok_or(FinancialErrorV1::InvalidInput(

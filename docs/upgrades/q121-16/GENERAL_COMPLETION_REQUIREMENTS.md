@@ -30,3 +30,20 @@ Every implementation lane must identify the rows it advances and what remains
 required in those rows. Completion requires a requirement-by-requirement audit
 against current authoritative state. Historical certificates remain scoped;
 neither unavailable outcomes nor equity statistics are closed-outcome evidence.
+
+
+## Latest scoped progress /34, 28 November 2026 UTC
+
+[Live-risk/protection report](LIVE_ORDER_RISK_V2_REPORT.md) and
+[result](live_order_risk_v2_result.json) advance R1/R2/R4/R5/R6/R8/R10with
+committed causal price composition, stable immutable setup clocks and owned
+crossing-entry handoff.31main profiles/source/per installed artifact, complete
+cash/position journals, independent fill/PnL/fee/funding/debt checks and passive
+historical joins are qualified only after terminal custody. Native long/short
+linear TP/stop now have actual money controls, not only command-state units.
+Pooled cross remains NETTING; isolated accounts remain separate physical units.
+R7independent hedge ownership/general margin and R2B/R3general imported/action
+lineage remain OPEN, as do arbitrary partial/async/FX/product/durable compositions.
+V2gross price observations do not add automatic liquidation or ownership laws.
+Historical failed/missing books and external inherited custody gaps are retained.
+Full program completion remains false; main arbitrage/orderbook/FFI stay held.

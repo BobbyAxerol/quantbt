@@ -23,6 +23,8 @@ mod parse;
 mod recorded;
 mod recorded_algorithms;
 mod risk_observations;
+mod setup_dependencies;
+use setup_dependencies::{LIQUIDITY_SETUP_ID, ALGORITHM_SETUP_ID};
 mod rules;
 
 use guards::{INTERNAL_SOURCE, SETUP_ID};
@@ -263,14 +265,19 @@ pub(crate) fn merge(
             risk: risk.map(|request| Box::new(request.clone())),
         },
     ));
-    const LIQUIDITY_SETUP_ID: u64 = SETUP_ID + (1 << 54);
-    const ALGORITHM_SETUP_ID: u64 = SETUP_ID + (1 << 53);
-    const RISK_OBSERVATIONS_SETUP_ID: u64 = SETUP_ID + (1 << 52);
+    let risk_observations_setup_id = risk_observations::setup_id(risk_observations);
     if let Some(source) = risk_observations {
         added.push(internal(
-            RISK_OBSERVATIONS_SETUP_ID,
+            risk_observations_setup_id,
             started_at,
-            OrderActionV1::ConfigureRiskObservations(source),
+            if source == OrderRiskObservationSourceV1::CommittedCarryPricesV2 {
+                // Reporting horizon is not an immutable setup-source clock.
+                // The receiver also binds this copy to started_at; keep raw
+                // price clocks, ages and revisions unchanged across append.
+                let mut opening = native.valuation.clone();
+                opening.as_of = started_at;
+                OrderActionV1::ConfigureRiskObservationsV2(Box::new(opening))
+            } else { OrderActionV1::ConfigureRiskObservations(source) },
         ));
     }
     if let Some(value) = &liquidity_bundle {
@@ -393,34 +400,9 @@ pub(crate) fn merge(
             &mut added,
         )?;
     }
-    if risk_observations.is_some() {
-        for event in &mut added {
-            if event.event_id != SETUP_ID && event.event_id != RISK_OBSERVATIONS_SETUP_ID {
-                event.causes.push(RISK_OBSERVATIONS_SETUP_ID);
-            }
-        }
-    }
-    if liquidity_bundle.is_some() {
-        for event in &mut added {
-            if event.event_id != SETUP_ID && event.event_id != LIQUIDITY_SETUP_ID {
-                if !event.causes.contains(&LIQUIDITY_SETUP_ID) {
-                    event.causes.push(LIQUIDITY_SETUP_ID);
-                }
-            }
-        }
-    }
-    if algorithm_bundle.is_some() {
-        for event in &mut added {
-            if event.event_id != SETUP_ID
-                && event.event_id != LIQUIDITY_SETUP_ID
-                && event.event_id != ALGORITHM_SETUP_ID
-            {
-                if !event.causes.contains(&ALGORITHM_SETUP_ID) {
-                    event.causes.push(ALGORITHM_SETUP_ID);
-                }
-            }
-        }
-    }
+    risk_observations::validate_updates(risk_observations, &added, native)?;
+    setup_dependencies::bind(&mut added, risk_observations,
+        liquidity_bundle.is_some(), algorithm_bundle.is_some());
     if let Some(specs) = added.iter().find_map(|row| match &row.action {
         CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(specs)) => Some(specs),
         _ => None,
@@ -450,7 +432,7 @@ pub(crate) fn merge(
     target.max_microstep = limits.max_microstep;
     let mut controller_setup = vec![SETUP_ID];
     if risk_observations.is_some() {
-        controller_setup.push(RISK_OBSERVATIONS_SETUP_ID);
+        controller_setup.push(risk_observations_setup_id);
     }
     guards::bind_controller_setup(&mut target.events, &controller_setup);
     target.events.extend(added);

@@ -436,13 +436,16 @@ fn external(
     Ok(event)
 }
 
-fn configuration(event: &CarryEventV1) -> bool {
+pub(super) fn configuration(event: &CarryEventV1) -> bool {
     matches!(
         &event.action,
         CarryActionV1::Order(
             OrderActionV1::Configure { .. }
                 | OrderActionV1::ConfigureLiquidity(_)
                 | OrderActionV1::ConfigureAlgorithms(_)
+                | OrderActionV1::ConfigureCloseAll(_)
+                | OrderActionV1::ConfigureRiskObservations(_)
+                | OrderActionV1::ConfigureRiskObservationsV2(_)
                 | OrderActionV1::ConfigureFees { .. }
         )
     )

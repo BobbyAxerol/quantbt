@@ -484,3 +484,12 @@ completed original accounts are reused. Four accepted public malformed-side
 guards start zero Python/Rust V4/V5 accounts. The named finite margin/current
 artifact gate remains qualified; general outcome/restore/native gaps below
 remain OPEN. Legacy reproduction and original register dispositions persist.
+
+
+Current34candidate: [report](LIVE_ORDER_RISK_V2_REPORT.md). Native risk V2and
+static owned protection improve actual execution composition, including long/
+short linear realized PnL. Independent accounting of95actual returns and current
+readback of prior outcomes do not create a general outcome population. Missing
+terminal returns, open inventory, pending orders, reserved fees and uncompleted
+actor obligations remain distinct. General imported/corrected/funding/product/
+FX/action ownership and durable compositions remain OPEN; full program false.

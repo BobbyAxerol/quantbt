@@ -18,7 +18,7 @@ from .order_execution import (
 
 __all__ = [
     "BboReference", "ProfitTarget", "TrailingDistance", "AlgorithmBbo",
-    "AlgorithmChase", "AlgorithmSlicing", "AlgorithmBracket", "AlgorithmTrailing",
+    "AlgorithmChase", "AlgorithmSlicing", "AlgorithmBracket", "AlgorithmBracketV2", "AlgorithmTrailing",
     "FillProfitTarget", "ActualFillBracket",
     "ExecutionAlgorithmTask", "ExecutionAlgorithmObservation", "ExecutionAlgorithmBundle",
 ]
@@ -160,6 +160,17 @@ class AlgorithmBracket:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class AlgorithmBracketV2(AlgorithmBracket):
+    """Cancel owned crossing entries and wait for terminal knowledge before exits.
+
+    Late entry fills remain protected. Cancellation latency and absent exit
+    liquidity can leave inventory open; no price or execution is guaranteed.
+    """
+
+    kind: Literal["bracket_handoff_v2"] = field(default="bracket_handoff_v2", init=False)
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class AlgorithmTrailing:
     source: Literal["last", "mark", "index"]
     distance: TrailingDistance
@@ -176,7 +187,7 @@ class AlgorithmTrailing:
             _integer(self.stop_limit_offset_ticks, "stop_limit_offset_ticks", high=_I64_MAX)
 
 
-_POLICY_TYPES = (AlgorithmBbo, AlgorithmChase, AlgorithmSlicing, AlgorithmBracket, AlgorithmTrailing,
+_POLICY_TYPES = (AlgorithmBbo, AlgorithmChase, AlgorithmSlicing, AlgorithmBracket, AlgorithmBracketV2, AlgorithmTrailing,
                  ActualFillBracket)
 
 
@@ -201,7 +212,7 @@ class ExecutionAlgorithmTask:
     maximum_actions: int
     command_id_base: int
     template: OrderExecutionCommand
-    policy: AlgorithmBbo | AlgorithmChase | AlgorithmSlicing | AlgorithmBracket | AlgorithmTrailing | ActualFillBracket
+    policy: AlgorithmBbo | AlgorithmChase | AlgorithmSlicing | AlgorithmBracket | AlgorithmBracketV2 | AlgorithmTrailing | ActualFillBracket
 
     def __post_init__(self) -> None:
         _integer(self.policy_id, "policy_id")
@@ -241,12 +252,12 @@ class ExecutionAlgorithmTask:
         if type(self.policy) is AlgorithmChase:
             if self.policy.max_attempts > self.maximum_actions - 1:
                 raise ValueError("max_attempts must not exceed maximum_actions - 1")
-        if type(self.policy) in (AlgorithmBracket, AlgorithmTrailing, ActualFillBracket):
+        if type(self.policy) in (AlgorithmBracket, AlgorithmBracketV2, AlgorithmTrailing, ActualFillBracket):
             if self.template.demand_unit != "lots":
                 raise ValueError("bracket and trailing policies require lots demand, not quote budgets")
             if self.template.reduce_only:
                 raise ValueError("protective policy requires an entry template, not reduce_only")
-        if type(self.policy) in (AlgorithmBracket, ActualFillBracket):
+        if type(self.policy) in (AlgorithmBracket, AlgorithmBracketV2, ActualFillBracket):
             expiry = self.policy.stop_expires_at
             if expiry is not None:
                 if not self.submit_at < expiry <= self.deadline_at:
@@ -256,7 +267,7 @@ class ExecutionAlgorithmTask:
         if type(self.policy) is ActualFillBracket:
             allocate_targets_v1(self.template.demand_count,
                                 tuple(target.quantity for target in self.policy.take_profits))
-        if type(self.policy) is AlgorithmBracket:
+        if type(self.policy) in (AlgorithmBracket, AlgorithmBracketV2):
             if sum(target.lots for target in self.policy.take_profits) > self.template.demand_count:
                 raise ValueError("sum of take_profits lots must not exceed template.demand_count")
             previous = self.policy.stop_ticks
@@ -320,3 +331,14 @@ class ExecutionAlgorithmBundle:
                 if (task.command_id_base <= earlier.command_id_base + earlier.maximum_actions
                         and earlier.command_id_base <= task.command_id_base + task.maximum_actions):
                     raise ValueError("tasks must have nonoverlapping command_id_base ranges")
+
+
+PROTECTIVE_HANDOFF_CAPABILITY = "order_protective_handoff_v2"
+
+
+def protective_handoff_capabilities(financial: object) -> tuple[str, ...]:
+    orders = getattr(financial, "order_bundle", None)
+    bundle = getattr(orders, "algorithm_bundle", None)
+    if bundle is not None and any(type(getattr(task, "policy", None)) is AlgorithmBracketV2 for task in bundle.tasks):
+        return (PROTECTIVE_HANDOFF_CAPABILITY,)
+    return ()

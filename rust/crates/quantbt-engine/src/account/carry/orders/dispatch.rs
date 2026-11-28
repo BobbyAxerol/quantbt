@@ -50,6 +50,9 @@ impl CarrySessionV1 {
             OrderActionV1::ConfigureRiskObservations(source) => {
                 self.configure_order_risk_observations(*source, event.available_at)?;
             }
+            OrderActionV1::ConfigureRiskObservationsV2(opening) => {
+                self.configure_order_risk_observations_v2(opening, event.available_at)?;
+            }
             OrderActionV1::Submit(command) => {
                 let at = event.available_at.max(event.received_at);
                 self.stage_order_commands(event.event_id, std::slice::from_ref(command), at)?;

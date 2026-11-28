@@ -39,6 +39,9 @@ impl CarrySessionV1 {
                 "missing completion risk profile",
             ))?
             .clone();
+        let live = self.package_live_risk_v2(&request, at, true)?;
+        let live_v2 = live.is_some();
+        if let Some(current) = live { request = current; }
         if request.frame.reporting_currency != h.risk_currency
             || !request.commitments.is_empty()
             || !orders.fee_rules.is_empty()
@@ -47,7 +50,7 @@ impl CarrySessionV1 {
         }
         request.frame.as_of = at;
         request.planner = None;
-        request.horizons.clear();
+        if !live_v2 { request.horizons.clear(); }
         request.factor_bands = vec![RiskFactorBandV1 {
             account: state.spec.account,
             factor: h.factor.clone(),

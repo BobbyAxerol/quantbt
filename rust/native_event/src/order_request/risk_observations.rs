@@ -9,21 +9,25 @@ pub(super) fn source(
     let Some(value) = optional_attr(bundle, "risk_observation_plan")?.filter(|v| !v.is_none()) else {
         return Ok(None);
     };
-    if unsigned(&value, "schema_version")? != 1
-        || value.getattr("source")?.extract::<String>()? != "committed_carry_prices_v1" {
-        return Err(error("unsupported order-risk observation schema/source"));
-    }
+    let version = unsigned(&value, "schema_version")?;
+    let name = value.getattr("source")?.extract::<String>()?;
+    let source = match (version, name.as_str()) {
+        (1, "committed_carry_prices_v1") => OrderRiskObservationSourceV1::CommittedCarryPricesV1,
+        (2, "committed_carry_prices_v2") => OrderRiskObservationSourceV1::CommittedCarryPricesV2,
+        _ => return Err(error("unsupported order-risk observation schema/source")),
+    };
+    let extended = source == OrderRiskObservationSourceV1::CommittedCarryPricesV2;
     let risk = risk.ok_or_else(|| error("order-risk observations require initial_risk"))?;
     if risk.frame.reporting_currency != native.valuation.reporting_currency
         || risk.profiles.is_empty()
         || risk.profiles.iter().any(|p| p.method != quantbt_engine::account::risk::RiskMethodV1::Gross)
-        || !risk.scenarios.is_empty() || !risk.obligations.is_empty()
-        || !risk.horizons.is_empty() || !risk.commitments.is_empty()
+        || !risk.scenarios.is_empty() || !risk.commitments.is_empty()
+        || (!extended && (!risk.obligations.is_empty() || !risk.horizons.is_empty()))
         || risk.planner.is_some() || !risk.factor_bands.is_empty() {
         return Err(error("order-risk observations require bounded gross risk in declared NAV numeraire"));
     }
     for field in ["liquidity_bundle", "algorithm_bundle", "package_bundle"] {
-        if optional_attr(bundle, field)?.is_some_and(|v| !v.is_none()) {
+        if !extended && optional_attr(bundle, field)?.is_some_and(|v| !v.is_none()) {
             return Err(error("order-risk observations v1 require ordinary modeled orders"));
         }
     }
@@ -31,5 +35,38 @@ pub(super) fn source(
         && !rows(bundle, "recorded_reports", 100_000)?.is_empty() {
         return Err(error("order-risk observations cannot reinterpret recorded facts"));
     }
-    Ok(Some(OrderRiskObservationSourceV1::CommittedCarryPricesV1))
+    Ok(Some(source))
+}
+
+/// V1 used the package setup namespace while packages were refused at ingress.
+/// The opt-in composition must be distinct without renaming valid V1 roots.
+pub(super) fn setup_id(source: Option<OrderRiskObservationSourceV1>) -> u64 {
+    guards::SETUP_ID + if source == Some(OrderRiskObservationSourceV1::CommittedCarryPricesV2) {
+        1 << 50
+    } else {
+        1 << 52
+    }
+}
+
+/// Check every submitted policy revision before a financial owner is built.
+pub(super) fn validate_updates(
+    source: Option<OrderRiskObservationSourceV1>, events: &[CarryEventV1], native: &FinancialReplayRequestV1,
+) -> PyResult<()> {
+    if source != Some(OrderRiskObservationSourceV1::CommittedCarryPricesV2) { return Ok(()); }
+    for event in events {
+        let CarryActionV1::Order(OrderActionV1::PackageRiskUpdate(request)) = &event.action else { continue; };
+        if request.frame.reporting_currency != native.valuation.reporting_currency
+            || request.frame.fx_to_reporting.len() != native.plan.currencies.len()
+            || request.frame.instrument_marks.len() != native.plan.instruments.len()
+            || request.profiles.is_empty()
+            || request.profiles.iter().any(|p| p.method != quantbt_engine::account::risk::RiskMethodV1::Gross)
+            || !request.scenarios.is_empty() || !request.commitments.is_empty()
+            || request.planner.is_some() || !request.factor_bands.is_empty()
+            || request.frame.fx_to_reporting.iter().chain(&request.frame.instrument_marks)
+                .flatten().any(|p| p.maximum_age_ns < 0)
+        {
+            return Err(error("live V2 policy update requires gross policies and original price dimensions"));
+        }
+    }
+    Ok(())
 }

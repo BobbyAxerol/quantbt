@@ -10495,8 +10495,10 @@ fn _quantbt_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     )?;
     module.add("ORDER_RECORDED_REPORT_SCHEMA_VERSION", 1u32)?;
     module.add("ORDER_RISK_OBSERVATION_SCHEMA_VERSION", 1u32)?;
+    module.add("ORDER_RISK_OBSERVATION_V2_SCHEMA_VERSION", 2u32)?;
     module.add("LIQUIDITY_EXECUTION_SCHEMA_VERSION", 1u32)?;
     module.add("ORDER_ALGORITHMS_SCHEMA_VERSION", 1u32)?;
+    module.add("ORDER_PROTECTIVE_HANDOFF_SCHEMA_VERSION", 2u32)?;
     module.add("PACKAGE_EXECUTION_SCHEMA_VERSION", 1u32)?;
     module.add(
         "PACKAGE_SCENARIO_ACTUAL_WORK_SCHEMA_VERSION",

@@ -13,6 +13,7 @@ impl CarrySessionV1 {
         let risk = orders.risk.as_deref().ok_or(FinancialErrorV1::InvalidInput(
             "order-risk observations require initial risk policies",
         ))?;
+        let extended = source == OrderRiskObservationSourceV1::CommittedCarryPricesV2;
         if orders.risk_observations.is_some() || risk.frame.as_of != at
             || !self.state.products.managed.is_empty()
             || self.account.operation_count() != 0
@@ -21,8 +22,8 @@ impl CarrySessionV1 {
             || risk.frame.instrument_marks.len() != self.frame.instrument_marks.len()
             || risk.profiles.is_empty()
             || risk.profiles.iter().any(|p| p.method != RiskMethodV1::Gross)
-            || !risk.scenarios.is_empty() || !risk.obligations.is_empty()
-            || !risk.horizons.is_empty() || !risk.commitments.is_empty()
+            || !risk.scenarios.is_empty() || !risk.commitments.is_empty()
+            || (!extended && (!risk.obligations.is_empty() || !risk.horizons.is_empty()))
             || risk.planner.is_some() || !risk.factor_bands.is_empty()
             || risk.frame.fx_to_reporting.iter().chain(&risk.frame.instrument_marks)
                 .flatten().any(|p| p.maximum_age_ns < 0)
@@ -53,7 +54,7 @@ impl CarrySessionV1 {
     }
 }
 
-fn project_prices(
+pub(super) fn project_prices(
     policies: &mut [Option<FinancialPriceV1>],
     observations: &[Option<FinancialPriceV1>],
 ) -> FinancialResult<()> {

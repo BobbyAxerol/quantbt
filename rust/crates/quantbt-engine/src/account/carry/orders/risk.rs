@@ -298,6 +298,7 @@ fn invalid<T>(message: &'static str) -> FinancialResult<T> {
 
 mod completion;
 mod observations;
+mod live_v2;
 mod pending;
 mod policy;
 mod price;

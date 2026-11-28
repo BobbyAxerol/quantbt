@@ -32,18 +32,24 @@ impl CarrySessionV1 {
                 times(spec.starts_at),
             ));
         }
+        let live_client_frame = order.risk.as_deref().map(|template|
+            self.package_live_risk_v2(template, event.available_at, false)).transpose()?.flatten()
+            .map(|request| request.frame);
         self.schedule_order_actions(ActorV1::Exchange, event.event_id, actions)?;
         let order = self.order_execution.as_mut().expect("orders");
-        order.package_client_frame = Some(
+        let live_v2 = live_client_frame.is_some();
+        order.package_client_frame = live_client_frame.or_else(|| Some(
             order
                 .risk
                 .as_deref()
                 .map_or_else(|| self.frame.clone(), |r| r.frame.clone()),
-        );
+        ));
         order.package_client_risk = order.risk.clone();
-        let mut display = self.frame.clone();
-        display.as_of = event.available_at;
-        order.package_client_display_frame = Some(display);
+        if !live_v2 {
+            let mut display = self.frame.clone();
+            display.as_of = event.available_at;
+            order.package_client_display_frame = Some(display);
+        }
         order
             .package_timers
             .extend(specs.iter().map(|s| (s.package_id, s.starts_at)));

@@ -401,3 +401,13 @@ prepared OHLC input generations and root-only restore. Its native facts and
 literal scalar checks do not certify a general automatic closed-outcome source.
 Input finalization may leave inventory open; it does not imply action completion.
 General imported/corrected/product/async/FX/hedge outcome lineage remains OPEN.
+
+
+The [34execution/reporting candidate](upgrades/q121-16/LIVE_ORDER_RISK_V2_REPORT.md)
+checks every retained fill against native operation clocks and Decimal spot/linear
+cash/PnL, fee, funding and debt legs. A no-exit spot case has the same NAV20040as
+a closed TPcase while cash19600/BASE4remain; no closed outcome is inferred. A
+flat linear continuation can still have an entry and reserved fee. The native
+financial run being COMPLETE does not mean a parent mandate or action is closed.
+V2gross prices do not grant general carry-in/correction/product/shared-owner or
+hedge/margin outcome authority. Prior V5package open net remains unavailable.

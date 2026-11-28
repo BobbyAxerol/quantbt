@@ -11,6 +11,7 @@ fn protective(spec: &AlgorithmSpecV1) -> bool {
     matches!(
         spec.policy,
         AlgorithmPolicyV1::Bracket { .. }
+            | AlgorithmPolicyV1::BracketHandoffV2 { .. }
             | AlgorithmPolicyV1::FillBracket { .. }
             | AlgorithmPolicyV1::Trailing { .. }
     )
@@ -51,7 +52,8 @@ impl CarrySessionV1 {
             .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
         for spec in specs.iter().filter(|spec| protective(spec)) {
             let targets = match &spec.policy {
-                AlgorithmPolicyV1::Bracket { take_profits, .. } => Some(take_profits.len()),
+                AlgorithmPolicyV1::Bracket { take_profits, .. }
+                | AlgorithmPolicyV1::BracketHandoffV2 { take_profits, .. } => Some(take_profits.len()),
                 AlgorithmPolicyV1::FillBracket { spec } => Some(spec.take_profits.len()),
                 _ => None,
             };

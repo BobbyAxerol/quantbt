@@ -42,7 +42,8 @@ impl AlgorithmStateV1 {
 
     pub(super) fn bracket_oco(&self) -> Option<OcoCancelV1> {
         match &self.spec.policy {
-            AlgorithmPolicyV1::Bracket { oco, .. } => Some(*oco),
+            AlgorithmPolicyV1::Bracket { oco, .. }
+            | AlgorithmPolicyV1::BracketHandoffV2 { oco, .. } => Some(*oco),
             AlgorithmPolicyV1::FillBracket { spec } => Some(spec.oco),
             _ => None,
         }
@@ -51,6 +52,7 @@ impl AlgorithmStateV1 {
     pub(super) fn bracket_source(&self) -> Option<TriggerSourceV1> {
         match &self.spec.policy {
             AlgorithmPolicyV1::Bracket { source, .. }
+            | AlgorithmPolicyV1::BracketHandoffV2 { source, .. }
             | AlgorithmPolicyV1::Trailing { source, .. } => Some(*source),
             AlgorithmPolicyV1::FillBracket { spec } => Some(spec.source),
             _ => None,
@@ -60,6 +62,13 @@ impl AlgorithmStateV1 {
     pub(super) fn bracket_rules(&self) -> Option<BracketRulesV1<'_>> {
         match &self.spec.policy {
             AlgorithmPolicyV1::Bracket {
+                source,
+                stop_ticks,
+                stop_limit_ticks,
+                take_profits,
+                ..
+            }
+            | AlgorithmPolicyV1::BracketHandoffV2 {
                 source,
                 stop_ticks,
                 stop_limit_ticks,

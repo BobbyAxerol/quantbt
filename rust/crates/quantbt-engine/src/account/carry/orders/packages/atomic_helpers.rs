@@ -270,6 +270,9 @@ impl CarrySessionV1 {
         let Some(template) = self.atomic_orders()?.risk.as_deref() else {
             return Ok(None);
         };
+        if let Some(request) = self.package_live_risk_v2(template, at, true)? {
+            return Ok(Some(assess_risk_v1(&self.account, &request, &self.liquidity_ladder()?)?.actual));
+        }
         let mut request: RiskRequestV1 = template.clone();
         if !request.commitments.is_empty()
             || request.frame.as_of > at

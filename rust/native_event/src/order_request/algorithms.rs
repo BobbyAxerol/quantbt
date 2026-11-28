@@ -58,35 +58,62 @@ fn policy(row: &Bound<'_, PyAny>) -> PyResult<AlgorithmPolicyV1> {
                 twap: flag(row, "twap")?,
             }
         }
-        "bracket" => AlgorithmPolicyV1::Bracket {
-            activation: match text(row, "activation")?.as_str() {
-                "incremental" => ProtectionActivationV1::PartialFill,
-                "full_or_cancel" => ProtectionActivationV1::ParentTerminalWithFill,
-                _ => return Err(error("unsupported protection activation")),
-            },
-            oco: match text(row, "oco")?.as_str() {
-                "fill" => OcoCancelV1::Fill,
-                "trigger" => OcoCancelV1::Trigger,
-                _ => return Err(error("OCO cause must be fill/trigger")),
-            },
-            source: source(row, "source")?,
-            stop_ticks: count(row, "stop_ticks", 1)?,
-            stop_limit_ticks: optional_count(row, "stop_limit_ticks", 1)?,
-            stop_expires_at: optional_attr(row, "stop_expires_at")?
-                .filter(|value| !value.is_none())
-                .map(|value| integer(&value, "stop_expires_at"))
-                .transpose()?,
-            take_profits: rows(row, "take_profits", 64)?
-                .iter()
-                .map(|target| {
-                    Ok(ProfitTargetV1 {
-                        trigger_ticks: count(&target, "trigger_ticks", 1)?,
-                        limit_ticks: count(&target, "limit_ticks", 1)?,
-                        lots: count(&target, "lots", 1)?,
+        "bracket" | "bracket_handoff_v2" => {
+            let legacy = AlgorithmPolicyV1::Bracket {
+                activation: match text(row, "activation")?.as_str() {
+                    "incremental" => ProtectionActivationV1::PartialFill,
+                    "full_or_cancel" => ProtectionActivationV1::ParentTerminalWithFill,
+                    _ => return Err(error("unsupported protection activation")),
+                },
+                oco: match text(row, "oco")?.as_str() {
+                    "fill" => OcoCancelV1::Fill,
+                    "trigger" => OcoCancelV1::Trigger,
+                    _ => return Err(error("OCO cause must be fill/trigger")),
+                },
+                source: source(row, "source")?,
+                stop_ticks: count(row, "stop_ticks", 1)?,
+                stop_limit_ticks: optional_count(row, "stop_limit_ticks", 1)?,
+                stop_expires_at: optional_attr(row, "stop_expires_at")?
+                    .filter(|value| !value.is_none())
+                    .map(|value| integer(&value, "stop_expires_at"))
+                    .transpose()?,
+                take_profits: rows(row, "take_profits", 64)?
+                    .iter()
+                    .map(|target| {
+                        Ok(ProfitTargetV1 {
+                            trigger_ticks: count(&target, "trigger_ticks", 1)?,
+                            limit_ticks: count(&target, "limit_ticks", 1)?,
+                            lots: count(&target, "lots", 1)?,
+                        })
                     })
-                })
-                .collect::<PyResult<Vec<_>>>()?,
-        },
+                    .collect::<PyResult<Vec<_>>>()?,
+            };
+            if text(row, "kind")? == "bracket_handoff_v2" {
+                let AlgorithmPolicyV1::Bracket {
+                    activation,
+                    oco,
+                    source,
+                    stop_ticks,
+                    stop_limit_ticks,
+                    stop_expires_at,
+                    take_profits,
+                } = legacy
+                else {
+                    unreachable!()
+                };
+                AlgorithmPolicyV1::BracketHandoffV2 {
+                    activation,
+                    oco,
+                    source,
+                    stop_ticks,
+                    stop_limit_ticks,
+                    stop_expires_at,
+                    take_profits,
+                }
+            } else {
+                legacy
+            }
+        }
         "bracket_actual_fill_v1" => AlgorithmPolicyV1::FillBracket {
             spec: contingent::policy(row)?,
         },
@@ -204,6 +231,7 @@ pub(super) fn financial_combinations(
         if !matches!(
             spec.policy,
             AlgorithmPolicyV1::Bracket { .. }
+                | AlgorithmPolicyV1::BracketHandoffV2 { .. }
                 | AlgorithmPolicyV1::FillBracket { .. }
                 | AlgorithmPolicyV1::Trailing { .. }
         ) {
@@ -219,7 +247,8 @@ pub(super) fn financial_combinations(
                         ..
                     } => {
                         let targets = match &spec.policy {
-                            AlgorithmPolicyV1::Bracket { take_profits, .. } => {
+                            AlgorithmPolicyV1::Bracket { take_profits, .. }
+                            | AlgorithmPolicyV1::BracketHandoffV2 { take_profits, .. } => {
                                 Some(take_profits.len())
                             }
                             AlgorithmPolicyV1::FillBracket { spec } => {

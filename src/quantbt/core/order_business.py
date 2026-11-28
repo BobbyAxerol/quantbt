@@ -189,7 +189,7 @@ class OrderBusinessResponsePlan:
 
 def required_order_capabilities(bundle: OrderExecutionBundle) -> tuple[str, ...]:
     """Additive Packet A requirements shared by direct and envelope ingress."""
-    from .order_algorithms import AlgorithmBracket
+    from .order_algorithms import AlgorithmBracket, AlgorithmBracketV2
 
     required = set()
     plan = bundle.business_response_plan
@@ -198,7 +198,7 @@ def required_order_capabilities(bundle: OrderExecutionBundle) -> tuple[str, ...]
         if plan.capture_frontiers:
             required.add("order_report_frontiers_v1")
     if bundle.algorithm_bundle is not None and any(
-        type(task.policy) is AlgorithmBracket and getattr(task.policy, "stop_expires_at", None) is not None
+        type(task.policy) in (AlgorithmBracket, AlgorithmBracketV2) and getattr(task.policy, "stop_expires_at", None) is not None
         for task in bundle.algorithm_bundle.tasks
     ):
         required.add("order_protective_expiry_v1")

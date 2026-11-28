@@ -128,6 +128,16 @@ pub enum AlgorithmPolicyV1 {
         /// Nonnegative adverse offset from the latched stop trigger price.
         stop_limit_offset_ticks: Option<i64>,
     },
+    /// Explicit owned-entry terminal handoff; legacy Bracket remains parallel.
+    BracketHandoffV2 {
+        activation: ProtectionActivationV1,
+        oco: OcoCancelV1,
+        source: TriggerSourceV1,
+        stop_ticks: i64,
+        stop_limit_ticks: Option<i64>,
+        stop_expires_at: Option<i64>,
+        take_profits: Vec<ProfitTargetV1>,
+    },
 }
 
 #[derive(Clone, Debug, PartialEq)]

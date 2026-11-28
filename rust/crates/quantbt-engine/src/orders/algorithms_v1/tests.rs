@@ -1163,3 +1163,6 @@ fn preflight_signed_time_id_ranges_and_unsupported_quote_protection() {
     };
     assert!(AlgorithmStateV1::new(invalid).is_err());
 }
+
+#[path = "handoff_tests.rs"]
+mod handoff_tests;

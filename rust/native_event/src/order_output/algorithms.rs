@@ -89,6 +89,7 @@ impl AlgorithmExecutionCore {
                 AlgorithmPolicyV1::Slicing { twap: true, .. } => "twap",
                 AlgorithmPolicyV1::Slicing { twap: false, .. } => "visible_slicing",
                 AlgorithmPolicyV1::Bracket { .. } => "bracket",
+                AlgorithmPolicyV1::BracketHandoffV2 { .. } => "bracket_handoff_v2",
                 AlgorithmPolicyV1::FillBracket { .. } => "bracket_actual_fill_v1",
                 AlgorithmPolicyV1::Trailing { .. } => "trailing",
             });

@@ -85,18 +85,16 @@ impl CarrySessionV1 {
         } else {
             order.package_client_risk.as_deref()
         };
-        let mut request = source
-            .ok_or(FinancialErrorV1::InvalidInput(
-                "package risk recovery requires configured risk",
-            ))?
-            .clone();
-        request.frame.as_of = at;
-        request.planner = None;
-        request.commitments.clear();
-        request.horizons.clear();
-        for s in &mut request.scenarios {
-            s.frame.as_of = at;
-        }
+        let template = source.ok_or(FinancialErrorV1::InvalidInput(
+            "package risk recovery requires configured risk"))?;
+        let live = self.package_live_risk_v2(template, at, state.spec.locus == AlgorithmLocusV1::Native)?;
+        let request = if let Some(request) = live { request } else {
+            let mut request = template.clone();
+            request.frame.as_of = at; request.planner = None;
+            request.commitments.clear(); request.horizons.clear();
+            for s in &mut request.scenarios { s.frame.as_of = at; }
+            request
+        };
         let snapshot = if state.spec.locus == AlgorithmLocusV1::Native {
             assess_risk_v1(&self.account, &request, &self.liquidity_ladder()?)?.actual
         } else {
@@ -123,12 +121,15 @@ impl CarrySessionV1 {
         {
             return invalid("risk update requires current fixed-state contract");
         }
-        let mut qualified = (self.fx_invalidation_enabled && !self.fx_validity.is_empty())
-            .then(|| request.clone());
-        if let Some(request) = &mut qualified {
-            super::super::super::fx::apply_authoritative_fx(
-                &self.frame, &mut request.frame, event.available_at,
-            )?;
+        let policy = request;
+        let mut qualified = self.package_live_risk_v2(request, event.available_at, true)?;
+        let live_v2 = qualified.is_some();
+        if !live_v2 {
+            qualified = (self.fx_invalidation_enabled && !self.fx_validity.is_empty()).then(|| request.clone());
+            if let Some(request) = &mut qualified {
+                super::super::super::fx::apply_authoritative_fx(
+                    &self.frame, &mut request.frame, event.available_at)?;
+            }
         }
         let request = qualified.as_ref().unwrap_or(request);
         assess_risk_v1(&self.account, request, &self.liquidity_ladder()?)?;
@@ -166,7 +167,7 @@ impl CarrySessionV1 {
             )],
         )?;
         let order = self.order_execution.as_mut().expect("orders");
-        order.risk = Some(Box::new(request.clone()));
+        order.risk = Some(Box::new(if live_v2 { policy.clone() } else { request.clone() }));
         order.package_risk_revision = revision;
         order
             .package_risk_revisions
@@ -242,6 +243,7 @@ impl CarrySessionV1 {
             .get(&source_id)
             .ok_or(FinancialErrorV1::InvalidInput("unknown valuation source"))?
             .clone();
+        let live_v2 = self.live_order_risk_v2();
         let order = self.order_execution.as_mut().expect("orders");
         let recall = match &source.action {
             CarryActionV1::Recall { account, currency } => Some((*account, *currency)),
@@ -262,6 +264,15 @@ impl CarrySessionV1 {
                 )?;
                 if revision > order.package_client_risk_revision {
                     let mut r = *r;
+                    if live_v2 {
+                        let display = order.package_client_display_frame.as_ref().ok_or(
+                            FinancialErrorV1::InvalidInput("live V2 received opening prices unavailable"))?;
+                        order.package_client_frame = Some(Self::project_live_risk_frame_v2(
+                            &r.frame, display, _event.received_at)?);
+                        order.package_client_risk = Some(Box::new(r));
+                        order.package_client_risk_revision = revision;
+                        return Ok(());
+                    }
                     if let Some(known) = &order.package_client_frame {
                         PackageFrameDeltaV1::preserve_newer_known(
                             &mut r.frame,
@@ -315,11 +326,15 @@ impl CarrySessionV1 {
                         FinancialErrorV1::InvalidInput("missing received risk frame"),
                     )?;
                     delta.apply_display(&mut display, _event.received_at)?;
-                    delta.apply_risk(&display, &mut risk, _event.received_at)?;
+                    if live_v2 {
+                        let policy = &order.package_client_risk.as_ref().ok_or(
+                            FinancialErrorV1::InvalidInput("live V2 received risk policy unavailable"))?.frame;
+                        risk = Self::project_live_risk_frame_v2(policy, &display, _event.received_at)?;
+                    } else { delta.apply_risk(&display, &mut risk, _event.received_at)?; }
                     order.package_client_display_frame = Some(display);
                     order.package_client_frame = Some(risk.clone());
-                    if let Some(request) = &mut order.package_client_risk {
-                        request.frame = risk;
+                    if !live_v2 {
+                        if let Some(request) = &mut order.package_client_risk { request.frame = risk; }
                     }
                     self.package_client_fx_versions = versions;
                 }
@@ -333,6 +348,7 @@ impl CarrySessionV1 {
         event: &CarryEventV1,
         delta: Option<PackageFrameDeltaV1>,
     ) -> FinancialResult<()> {
+        let live_v2 = self.live_order_risk_v2();
         let Some(order) = &self.order_execution else {
             return Ok(());
         };
@@ -385,8 +401,8 @@ impl CarrySessionV1 {
         self.schedule_order_actions(ActorV1::Exchange, event.event_id, actions)?;
         let order = self.order_execution.as_mut().expect("orders");
         order.package_frames.insert(event.event_id, delta);
-        if let Some(r) = &mut order.risk {
-            r.frame = frame;
+        if !live_v2 {
+            if let Some(r) = &mut order.risk { r.frame = frame; }
         }
         order
             .package_timers

@@ -375,6 +375,9 @@ impl AlgorithmStateV1 {
         at: i64,
         commands: &mut Vec<OrderCommandV1>,
     ) -> FinancialResult<bool> {
+        if role != AlgorithmChildRoleV1::Entry && self.await_crossing_entry_handoff(style, at) {
+            return Ok(false);
+        }
         if !self.can_discretionary_action(true) {
             self.stop(
                 "MAXIMUM_ACTIONS",
@@ -399,6 +402,13 @@ impl AlgorithmStateV1 {
             let expires_at = match (&self.spec.policy, role) {
                 (
                     AlgorithmPolicyV1::Bracket {
+                        stop_expires_at: Some(expiry),
+                        ..
+                    },
+                    AlgorithmChildRoleV1::Stop,
+                )
+                | (
+                    AlgorithmPolicyV1::BracketHandoffV2 {
                         stop_expires_at: Some(expiry),
                         ..
                     },
