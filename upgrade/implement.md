@@ -62347,6 +62347,26 @@ Phase 7 has advance approval.
 <a id="ri-next-p07-risk"></a>
 #### Phase 7 — RI-09 APF native risk timeline
 
+**Admission.** Read exact Q121 /49 committed-price snapshot prefixes
+and restored suffixes on the terminal /51 `7ff1fe9` source. Admit one
+gross linear risk family with pooled and isolated controls and stale-FX
+negative controls. Keep the physical-account, pool and currency
+denominators explicit. Join each original lifetime's sampled risk
+reports to its actual stream root and known clock. Compare the exact
+scope to the accepted modeled APF grid. A target weight or an observed
+zero shortfall alone supplies no native size point. Use only exact
+timestamped owner fields and leave missing valuations, stress requests
+and unmatched sizes unavailable. No physical replay.
+
+The shared source surfaces are Q121's risk transport, committed prices
+and action profiles, with RI's report and unified plan. /51 owns spot
+cash conversion and does not change the /49 resource-risk profile.
+Stage the accepted source first, then RI. Freeze 192 MiB incremental
+disk including 32 MiB retained, 5 GiB reserve, one numeric worker,
+1 GiB RSS and 240 seconds per command. The disposable inventory
+contains the isolated export, build trees, two installations and test
+caches in the ignored phase 7 scratch.
+
 31. Inventory the latest terminal Q121 owner for one physical risk
     profile. Pin account, capital base, profile revision, sampling clock,
     marks/FX, currency, validity masks and per-size evidence.
@@ -62369,6 +62389,21 @@ telemetry roster. An exact missing-field or size disposition keeps that
 part of the gate open.
 [RI-09](#ri-09) · [APF and risk guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08) ·
 [APF size-grid exit](#ri-apf-multi-size-phase) · RSK-01–04, V12-44–49, V12-51.
+
+**Local exit and open evidence.** Read eight exact /49 committed-price
+snapshots from four risk lifetimes on terminal Q121 /51. The pooled
+cross shortfall moves from 4 to an observed 0. The isolated account
+ends with shortfall 34. The two stale terminal samples show typed
+unavailability. Their sample clock, member account, reporting
+currency, profile and underlying source hashes are preserved.
+Source and both installations pass 25 cases each with an exact
+common sampled report and zero financial replays. The full APF
+size binding and supported original shocks remain open. Each
+modeled APF size and its existing cap keep their scoped status.
+The verified portion needs no additional approval. Phase 8 has
+advance local approval.
+[Report](../docs/upgrades/ri/ri-goal-p07-native-risk.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-goal-p07-native-risk.json)
 
 <a id="ri-next-p08-slots"></a>
 #### Phase 8 — RI-10 same-capital original slot replay
