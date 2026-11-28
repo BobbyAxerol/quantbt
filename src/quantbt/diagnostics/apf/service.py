@@ -166,6 +166,13 @@ class QuantBTDiagnostics:
         return compare_regimes(self, plan=plan, comparison=comparison, access=access,
                                risk_comparison=risk_comparison)
 
+    def plan_regime_allocation(self, *, comparison, training_plan, request, baseline, access):
+        """Return an authorized allocation plan with no account execution."""
+        from .regime_allocation import plan_regime_allocation
+
+        return plan_regime_allocation(self, comparison=comparison, training_plan=training_plan,
+                                      request=request, baseline=baseline, access=access)
+
     def apf(self, *, runs, plan, **options):
         """APF alias into the same service, not a second numerical implementation."""
         recipe = options.pop("analysis_recipe",None)

@@ -60539,7 +60539,7 @@ gate. Review requests for outside-scope work separately.
 <a id="ri-apf-five-work-items"></a>
 ### Proposed Five-Phase RI-P Implementation Package
 
-**Status** `OWNER_APPROVED / STEPS_1–2_COMPLETE / STEP_3_NEXT`. These are five sequential
+**Status** `OWNER_APPROVED / STEPS_1–3_COMPLETE / STEP_4_NEXT`. These are five sequential
 work items within the existing RI tracks. The proposed goal is a local,
 bounded APF delivery from qualified inputs through a causal allocation plan,
 an evidence-linked dossier and installed verification.
@@ -60653,6 +60653,24 @@ new financial execution are outside this package.
 [RI-10 plan](#ri-10) ·
 [Allocation and slot rules](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08) ·
 [Replay qualification](../docs/diagnostics/APF_JOINT_REPLAY.md)
+
+**Admission.** Attempt `001` starts at comparison commit `86487cc`.
+Use explicitly granted, separate research IS prefix manifests. Require a
+fixed, equal-weight or inverse-volatility decision under one declared
+rebalance and a typed plan-only or ineligible replay request. Step 1's
+historical archive lacks the exact RI slot witnesses. Read APF's existing
+weights and constraint owners, with a separate no-execution guard.
+Resources follow the package ceilings and the only scratch candidate is
+`upgrade/private/ri/RI-10/apf-package-03/attempt-001/scratch`.
+
+**Exit.** Fixed, equal-weight and inverse-volatility plans reuse the APF
+authority on separately sealed IS prefixes. **60 source cases passed**.
+Scoped cases cover independent weights, immutable future suffix, cash
+fallback, infeasible constraints and a joint replay refusal before account
+work. The gap remains the authorized matched slot and order/resource
+witnesses. Step 4 proceeds under recorded approval.
+[Phase report](../docs/upgrades/ri/ri-p-03-causal-allocation.md) ·
+[Machine evidence and cleanup](../docs/upgrades/ri/ri-p-03-causal-allocation.json)
 
 <a id="ri-apf-package-4"></a>
 #### 4. RI-11 — Deliver the scoped APF dossier and public example

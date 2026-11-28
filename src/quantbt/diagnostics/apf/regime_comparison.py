@@ -177,6 +177,7 @@ def compare_regimes(service, *, plan, comparison, access, risk_comparison=None):
     return Record.of(dict(schema="quantbt.apf.regime_comparison.v1", status=role,
         asof_ns=plan.asof_ns, plan_id=plan.identity, normalization_plan=asdict(plan), evaluation=[start, stop],
         snapshot_id=source["snapshot_id"], normalized_result_id=result.identity, recipe_id=comparison.recipe.identity,
+        baseline_id=comparison.baseline.record.identity, mandate=asdict(comparison.mandate),
         evidence=[dict(run=asdict(run), manifest=bundle.manifest.identity, bundle=bundle.identity,
                        alpha_economics_id=digest({field: series["manifest"][field] for field in ("alpha","economics")}),
                        grants=[w.identity for w in account_witnesses[run]])

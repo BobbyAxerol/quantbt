@@ -2,10 +2,11 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from math import fsum, isclose
 from typing import TYPE_CHECKING
 
 from .baseline import PortfolioBaseline
-from .contracts import RunKey
+from .contracts import RunKey, integer, number, sha
 from .errors import EvidenceError
 from .recipes import APFMandate, APFRecipe
 
@@ -59,3 +60,43 @@ class APFRegimeComparisonV1:
         if (self.mandate.funding_rule == "new_capital" or len(self.mandate.sizes) != 2
                 or self.mandate.sizes[0] != 0 or self.mandate.sizes[1] <= 0):
             raise EvidenceError("explicit same-capital funding and sizes (zero, one nonzero) required")
+
+
+@dataclass(frozen=True, slots=True)
+class APFRegimeAllocationV1:
+    """One predeclared decision using a separately available training prefix."""
+
+    comparison_id: str
+    training_grants: tuple[APFRegimeRunAccessV1, ...]
+    training_start_ns: int
+    training_end_ns: int
+    decision_cutoff_ns: int
+    effective_at_ns: int
+    pretrade_at_ns: int
+    pretrade_weights: tuple[float, ...]
+    pretrade_cash: float
+    fallback: str
+    policy: str
+    recipe: APFRecipe
+    mode: str = "plan_only"
+
+    def __post_init__(self):
+        sha(self.comparison_id)
+        for name in ("training_start_ns", "training_end_ns", "decision_cutoff_ns",
+                     "effective_at_ns", "pretrade_at_ns"):
+            integer(getattr(self, name), name)
+        if not (self.training_start_ns < self.training_end_ns <= self.decision_cutoff_ns < self.effective_at_ns
+                and self.pretrade_at_ns <= self.decision_cutoff_ns):
+            raise EvidenceError("ordered prefix, pretrade, decision and future effective clocks required")
+        if (type(self.recipe) is not APFRecipe or self.policy not in {"fixed",self.recipe.allocator}
+                or self.fallback not in {"cash","incumbent"} or self.mode not in {"plan_only","joint_replay"}):
+            raise EvidenceError("explicit qualified allocation policy, fallback and mode required")
+        if (type(self.training_grants) is not tuple or not 2 <= len(self.training_grants) <= 16
+                or any(type(row) is not APFRegimeRunAccessV1 for row in self.training_grants)):
+            raise EvidenceError("bounded exact immutable training grants required")
+        if type(self.pretrade_weights) is not tuple or len(self.pretrade_weights) != len(self.training_grants):
+            raise EvidenceError("pretrade sleeve order must match the comparison roster")
+        weights = (*self.pretrade_weights, self.pretrade_cash)
+        if any(not 0 <= number(value, "pretrade weight") <= 1 for value in weights) or not isclose(
+                fsum(weights), 1., rel_tol=0., abs_tol=1e-12):
+            raise EvidenceError("explicit funded pretrade weights and cash must sum to one")
