@@ -2,7 +2,7 @@
 use crate::financial_request::{
     currency, exact, int_attr, integer, operation, physical, price, unsigned,
 };
-use pyo3::{exceptions::PyValueError, prelude::*};
+use pyo3::{exceptions::PyValueError, prelude::*, types::PyInt};
 use quantbt_engine::account::{
     carry::{BorrowTermsV1, RateLawV1},
     native_currency::*,
@@ -58,6 +58,13 @@ fn profile(v: &Bound<'_, PyAny>, currencies: usize) -> PyResult<RiskProfileV1> {
         "gross" => RiskMethodV1::Gross,
         "scenario" => RiskMethodV1::Scenario,
         "venue_exact" => RiskMethodV1::VenueExact,
+        "cross_gross" => {
+            let id = v.getattr("pool_id")?;
+            if !id.is_exact_instance_of::<PyInt>() {
+                return Err(error("cross margin pool_id must be an exact unsigned integer"));
+            }
+            RiskMethodV1::CrossGross(id.extract()?)
+        }
         _ => return Err(error("unsupported risk method")),
     };
     let mut collateral = Vec::new();

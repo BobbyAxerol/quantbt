@@ -119,9 +119,11 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
     from .order_close_all import required_capabilities as close_all_capabilities
     from .financial_audit import required_capabilities as audit_capabilities
     from .package_parent_control import required_capabilities as parent_capabilities
+    from .risk import required_cross_margin_capabilities
     envelope = FinancialExecutionRequestV1.from_mapping(request) if type(request) is dict else request
     request = financial_component(envelope)
     audit_requirements = audit_capabilities(request)
+    cross_margin = required_cross_margin_capabilities(request)
     bar_capabilities = controller_capabilities(request)
     bracket_capabilities = contingent_capabilities(request)
     recorded_capabilities = recorded_algorithm_capabilities(request)
@@ -157,9 +159,10 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
     if type(envelope) is FinancialExecutionRequestV1:
         from ..contracts.compatibility import require_native_boundary
         require_native_boundary(envelope.handshake, native)
-    elif handoff_capabilities or needs_fx_invalidation or order_capabilities or bar_capabilities or bracket_capabilities or recorded_capabilities or close_capabilities or audit_requirements or parent_requirements or product_revision_requirements or order_revision_requirements or claim_revision_requirements or model_restatement_requirements:
+    elif cross_margin or handoff_capabilities or needs_fx_invalidation or order_capabilities or bar_capabilities or bracket_capabilities or recorded_capabilities or close_capabilities or audit_requirements or parent_requirements or product_revision_requirements or order_revision_requirements or claim_revision_requirements or model_restatement_requirements:
         from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
         required = set(order_capabilities)
+        required.update(cross_margin)
         if needs_fx_invalidation:
             required.add(CAPABILITY)
         required.update(bar_capabilities)

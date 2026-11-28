@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from ..metrics._financial_wfo_identity import request_identity
 from .financial_transport import financial_component
+from .risk import uses_cross_margin
 
 
 def _fixed_order_risk_contract(risk):
@@ -18,8 +19,11 @@ def _fixed_order_risk_contract(risk):
         raise NotImplementedError("FINANCIAL_WFO_PROFILE_UNSUPPORTED: dated order-risk rule history")
     profiles = tuple((p.account, p.profile_id, p.revision, p.maximum_age_ns,
         p.method, p.collateral, p.margin) for p in risk.profiles)
-    return ("fixed-opening-completion-envelope-v1", risk.schema_version,
-        risk.frame.risk_currency, profiles)
+    contract = ("fixed-opening-completion-envelope-v1", risk.schema_version,
+                risk.frame.risk_currency, profiles)
+    if uses_cross_margin(risk):
+        contract += (tuple((p.account, p.pool_id) for p in risk.profiles if p.method == 'cross_gross'),)
+    return contract
 
 
 def financial_wfo_economics_identity(value):

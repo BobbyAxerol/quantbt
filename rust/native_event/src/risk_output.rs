@@ -67,6 +67,10 @@ fn unit<'py>(py: Python<'py>, u: &RiskUnitReportV1) -> PyResult<Bound<'py, PyDic
     d.set_item("profile_id", u.profile_id)?;
     d.set_item("profile_revision", u.profile_revision)?;
     d.set_item("method", u.method.map(|m| format!("{m:?}")))?;
+    if let Some(RiskMethodV1::CrossGross(id)) = u.method {
+        d.set_item("margin_pool_id", id)?;
+        d.set_item("margin_numbers_scope", "PHYSICAL_MEMBER_BEFORE_POOLING")?;
+    }
     for (name, value) in [
         "nav",
         "eligible_collateral",
@@ -143,6 +147,27 @@ fn snapshot<'py>(py: Python<'py>, s: &RiskSnapshotV1) -> PyResult<Bound<'py, PyD
         units.append(unit(py, u)?)?;
     }
     d.set_item("units", units)?;
+    if !s.pools.is_empty() {
+        let pools = PyList::empty(py);
+        for pool in &s.pools {
+            let row = PyDict::new(py);
+            row.set_item("pool_id", pool.pool_id)?;
+            row.set_item("physical_accounts", pool.accounts.iter().map(|a| a.0).collect::<Vec<_>>())?;
+            for (name, value) in [
+                ("nav", pool.nav),
+                ("eligible_collateral", pool.eligible_collateral),
+                ("gross_exposure", pool.gross_exposure),
+                ("initial_margin", pool.initial_margin),
+                ("maintenance_margin", pool.maintenance_margin),
+                ("initial_shortfall", pool.initial_shortfall),
+                ("maintenance_shortfall", pool.maintenance_shortfall),
+            ] {
+                row.set_item(name, value)?;
+            }
+            pools.append(row)?;
+        }
+        d.set_item("margin_pools", pools)?;
+    }
     Ok(d)
 }
 fn path<'py>(py: Python<'py>, p: &RiskCompletionPathV1) -> PyResult<Bound<'py, PyDict>> {

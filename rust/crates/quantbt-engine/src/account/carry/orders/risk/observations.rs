@@ -21,7 +21,9 @@ impl CarrySessionV1 {
             || risk.frame.fx_to_reporting.len() != self.frame.fx_to_reporting.len()
             || risk.frame.instrument_marks.len() != self.frame.instrument_marks.len()
             || risk.profiles.is_empty()
-            || risk.profiles.iter().any(|p| p.method != RiskMethodV1::Gross)
+            || risk.profiles.iter().any(|p| {
+                p.method != RiskMethodV1::Gross && !(extended && p.method.is_gross())
+            })
             || !risk.scenarios.is_empty() || !risk.commitments.is_empty()
             || (!extended && (!risk.obligations.is_empty() || !risk.horizons.is_empty()))
             || risk.planner.is_some() || !risk.factor_bands.is_empty()

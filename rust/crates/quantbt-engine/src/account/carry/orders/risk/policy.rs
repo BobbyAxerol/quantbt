@@ -44,41 +44,11 @@ pub(super) fn check_transition(
         if after_mm > before_mm + tolerance(before_mm, after_mm) {
             return invalid("order risk worsens maintenance deficit");
         }
-        if before.liquidity.len() != after.liquidity.len() {
-            return invalid("order risk liquidity horizons differ");
-        }
-        for (a, b) in before.liquidity.iter().zip(&after.liquidity) {
-            if (a.account, a.currency, a.horizon) != (b.account, b.currency, b.horizon) {
-                return invalid("order risk liquidity identity mismatch");
-            }
-            if a.shortfall_count == 0 && b.shortfall_count > 0 {
-                return invalid("order risk introduces native currency shortfall");
-            }
-        }
+        check_native_liquidity_transition(before, after)?;
         if after_im <= tolerance(after_im, 0.0) {
             continue;
         }
-        let mut closes = false;
-        let mut changes = false;
-        let mut reverses = false;
-        let instruments: BTreeSet<_> = before
-            .position_lots
-            .iter()
-            .chain(&after.position_lots)
-            .map(|&(instrument, _)| instrument)
-            .collect();
-        for instrument in instruments {
-            let lots = |unit: &RiskUnitReportV1| {
-                unit.position_lots
-                    .iter()
-                    .find(|&&(id, _)| id == instrument)
-                    .map_or(0, |&(_, lots)| lots)
-            };
-            let (a, b) = (lots(before), lots(after));
-            changes |= a != b;
-            closes |= strict_close(a, i128::from(b));
-            reverses |= a != 0 && b != 0 && a.signum() != b.signum();
-        }
+        let (changes, closes, reverses) = position_transition(before, after);
         let requirement_improves = after_requirement
             < before_requirement - tolerance(before_requirement, after_requirement);
         let requirement_not_worse = after_requirement
@@ -93,12 +63,58 @@ pub(super) fn check_transition(
     Ok(())
 }
 
+pub(super) fn check_native_liquidity_transition(
+    before: &RiskUnitReportV1,
+    after: &RiskUnitReportV1,
+) -> FinancialResult<()> {
+    if before.liquidity.len() != after.liquidity.len() {
+        return invalid("order risk liquidity horizons differ");
+    }
+    for (a, b) in before.liquidity.iter().zip(&after.liquidity) {
+        if (a.account, a.currency, a.horizon) != (b.account, b.currency, b.horizon) {
+            return invalid("order risk liquidity identity mismatch");
+        }
+        if a.shortfall_count == 0 && b.shortfall_count > 0 {
+            return invalid("order risk introduces native currency shortfall");
+        }
+    }
+    Ok(())
+}
+
+pub(super) fn position_transition(
+    before: &RiskUnitReportV1,
+    after: &RiskUnitReportV1,
+) -> (bool, bool, bool) {
+    let mut closes = false;
+    let mut changes = false;
+    let mut reverses = false;
+    let instruments: BTreeSet<_> = before
+        .position_lots
+        .iter()
+        .chain(&after.position_lots)
+        .map(|&(instrument, _)| instrument)
+        .collect();
+    for instrument in instruments {
+        let lots = |unit: &RiskUnitReportV1| {
+            unit.position_lots
+                .iter()
+                .find(|&&(id, _)| id == instrument)
+                .map_or(0, |&(_, lots)| lots)
+        };
+        let (a, b) = (lots(before), lots(after));
+        changes |= a != b;
+        closes |= strict_close(a, i128::from(b));
+        reverses |= a != 0 && b != 0 && a.signum() != b.signum();
+    }
+    (changes, closes, reverses)
+}
+
 pub(super) fn strict_close(before: i64, after: i128) -> bool {
     before != 0
         && (after == 0 || after.signum() == i128::from(before.signum()))
         && after.abs() < i128::from(before).abs()
 }
 
-fn tolerance(a: f64, b: f64) -> f64 {
+pub(super) fn tolerance(a: f64, b: f64) -> f64 {
     1e-8 + 1e-12 * a.abs().max(b.abs())
 }

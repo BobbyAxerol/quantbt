@@ -1,5 +1,15 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**Opt-in native cross gross margin /37.**
+[Report](POOLED_CROSS_HEDGE_REPORT.md) and [result](pooled_cross_hedge_result.json).
+Import `CrossMarginRiskProfileV1` from `quantbt.core.risk`. Assign the same
+explicit pool ID to the intended physical account members in
+`OrderExecutionBundle.initial_risk`. Use the existing
+`OrderRiskObservationPlanV2`. Keep the ordinary gross template for the isolated
+counterpart. Use the same orders, execution clocks and native funding when
+comparing the two. Use the recorded exact local artifact for each replay and
+the original root request and SHA to restore a checkpoint.
+
 **Independent gross risk admission /36.**
 Use the exact local native artifact in the [scope report](NATIVE_MARGIN_RISK_SCOPE_REPORT.md)
 for the corrected working-order and stale FX checks. The existing opt-in

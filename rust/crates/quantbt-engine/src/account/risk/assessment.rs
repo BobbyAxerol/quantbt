@@ -1,4 +1,4 @@
-use super::{envelope, liquidity, planner, types::*, validation::*};
+use super::{envelope, liquidity, planner, pools, types::*, validation::*};
 use crate::account::{carry::LiquidityPointV1, native_currency::*};
 use quantbt_domain::ids::AccountId;
 
@@ -118,7 +118,7 @@ pub(super) fn snapshot(
             });
         }
         let basis = match usable.map(|p| p.method) {
-            Some(RiskMethodV1::Gross) => gross,
+            Some(RiskMethodV1::Gross | RiskMethodV1::CrossGross(_)) => gross,
             Some(RiskMethodV1::Scenario) if scenario_results.is_empty() => {
                 issues.push(RiskIssueV1::MissingScenarios(physical));
                 None
@@ -269,12 +269,26 @@ pub(super) fn snapshot(
             issues,
         });
     }
+    let margin_pools = pools::gross_margin_pools(&units)?;
     let mut flags = RiskFlagsV1::default();
+    for unit in &mut units {
+        if let Some(RiskMethodV1::CrossGross(id)) = unit.method {
+            let pool = margin_pools.iter().find(|pool| pool.pool_id == id)
+                .expect("every declared member was collected above");
+            unit.flags.unavailable |= pool.nav.is_none()
+                || pool.initial_shortfall.is_none() || pool.maintenance_shortfall.is_none();
+            unit.flags.negative_nav = pool.nav.is_some_and(|v| v < 0.0);
+            unit.flags.margin_breach = pool.initial_shortfall.is_some_and(|v| v > 0.0)
+                || pool.maintenance_shortfall.is_some_and(|v| v > 0.0);
+            unit.status = status(&unit.flags);
+        }
+    }
     for unit in &units {
         merge_flags(&mut flags, &unit.flags);
     }
     Ok(RiskSnapshotV1 {
         units,
+        pools: margin_pools,
         status: status(&flags),
         flags,
     })

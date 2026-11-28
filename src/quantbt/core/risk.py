@@ -59,6 +59,18 @@ class RiskProfile:
     margin: MarginParameters
 
 
+@dataclass(frozen=True, slots=True, kw_only=True)
+class CrossMarginRiskProfileV1(RiskProfile):
+    """One physical member of a shared gross collateral pool."""
+
+    pool_id: int
+    method: str = field(default="cross_gross", init=False)
+
+    def __post_init__(self):
+        if type(self.pool_id) is not int or not 0 <= self.pool_id < 1 << 64:
+            raise ValueError("cross margin pool_id must be an unsigned 64-bit integer")
+
+
 @dataclass(frozen=True, slots=True)
 class RiskScenario:
     scenario_id: int
@@ -139,7 +151,7 @@ class RiskFactorBand:
 @dataclass(frozen=True, slots=True)
 class RiskRequest:
     frame: RiskFrame
-    profiles: tuple[RiskProfile, ...]
+    profiles: tuple[RiskProfile | CrossMarginRiskProfileV1, ...]
     scenarios: tuple[RiskScenario, ...] = ()
     obligations: tuple[RiskObligation, ...] = ()
     horizons: tuple[int, ...] = ()
@@ -147,3 +159,38 @@ class RiskRequest:
     planner: RiskPlanner | None = None
     factor_bands: tuple[RiskFactorBand, ...] = ()
     schema_version: int = field(default=1, init=False)
+
+
+CROSS_MARGIN_CAPABILITY = "financial_cross_margin_gross_v1"
+
+
+def uses_cross_margin(request):
+    if request is None:
+        return False
+    pooled = False
+    for profile in request.profiles:
+        typed = type(profile) is CrossMarginRiskProfileV1
+        if typed != (profile.method == "cross_gross"):
+            raise ValueError("cross gross margin requires an exact CrossMarginRiskProfileV1")
+        if typed:
+            profile.__post_init__()
+            pooled = True
+    if pooled and (request.scenarios or request.planner is not None or request.factor_bands):
+        raise ValueError("cross gross margin requires gross policies without a scenario or recovery planner")
+    return pooled
+
+
+def required_cross_margin_capabilities(financial):
+    orders = financial.order_bundle
+    live = uses_cross_margin(None if orders is None else orders.initial_risk)
+    if live:
+        from .order_risk_observations import OrderRiskObservationPlanV2
+
+        if (type(orders.risk_observation_plan) is not OrderRiskObservationPlanV2
+                or orders.package_bundle is not None or orders.algorithm_bundle is not None
+                or orders.recorded_reports):
+            raise ValueError("cross gross order margin requires live V2 ordinary or depth orders")
+    if orders is not None and orders.package_bundle is not None:
+        if any(uses_cross_margin(row.request) for row in orders.package_bundle.risk_updates):
+            raise ValueError("cross gross package risk needs an explicit pooled package authority")
+    return (CROSS_MARGIN_CAPABILITY,) if live or uses_cross_margin(financial.risk_request) else ()

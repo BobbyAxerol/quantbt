@@ -19,6 +19,11 @@ pub fn validate_risk_request_v1(
         return Err(FinancialErrorV1::Capacity);
     }
     validate_frame(account, &request.frame)?;
+    if request.profiles.iter().any(|p| matches!(p.method, RiskMethodV1::CrossGross(_)))
+        && (!request.scenarios.is_empty() || request.planner.is_some() || !request.factor_bands.is_empty())
+    {
+        return invalid("cross gross margin has no scenario, factor or recovery planner authority");
+    }
     let mut factor_ids = BTreeSet::new();
     for band in &request.factor_bands {
         if !account.plan.accounts.contains(&band.account) {

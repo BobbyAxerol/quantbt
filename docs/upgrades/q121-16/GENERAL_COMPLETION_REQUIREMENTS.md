@@ -13,10 +13,10 @@ No CI/release/push is authorized. Main arbitrage/orderbook/FFI phases remain hel
 |R2 Durable owner/caller chains|Restore balances, units, basis, debt, claims, funding, orders, queue/report knowledge and explicit caller state across repeated processes/input generations; fresh authority and correct inherited/suffix debit|OPEN;29event and30/31native root restore,33fresh callback owner restore preserve typed command aliases/queued state/paths/reducers/owner names plus full1MiBcaller and work debit; boolean reducer and stale input-path views repaired. General imported/action/margin lifetimes, unsupported objects/large artifact-backed histories and nonzero stream windows remain|
 |R2B General outcome lineage|Full imported ownership/cost history, same-instrument correction/funding/product settlement, observed/revised vintage, scope and complete automatic outcome sources|OPEN beyond named15–23compositions;29adds common episode/funding/clock consumption of actual V2native admission/result chains|
 |R3 Strategy/package action authority|Before-execution ownership, shared-account allocations, explicit membership completion and async obligations, including future input generations|OPEN;27covers disjoint static package owners only|
-|R4 Native margin|Actual isolated and cross accounts, causal marks/FX/collateral, debt/interest, admission and liquidation under partial fills and async actions; independent literal money controls|OPEN; static Python V4/V5 and named Rust closeouts are insufficient|
+|R4 Native margin|Actual isolated and cross accounts, causal marks/FX/collateral, debt/interest, admission and liquidation under partial fills and async actions; independent literal money controls|OPEN; native gross shared collateral and isolated comparisons pass for the /37 controls. General liquidation and native settlement combinations remain|
 |R5 General partial/async execution|Declared liquidity, IOC/FOK/GTX/expiry, partial amend/cancel/fill races, report/revision knowledge and resources; retained raw matcher boundary and completed accounting books|OPEN beyond named native profiles|
 |R6 Native multi-currency economics|Actual conversion, capital, fees, funding/product costs and causal FX basis under correction and settlement; missing FX cannot become synthetic net0|OPEN beyond observed-action reporting lenses|
-|R7 Independent hedge ownership|Separate long/short inventory and strategy ownership on the same instrument, with explicit isolated/cross margin laws and liquidation; shared NETTING is insufficient|OPEN|
+|R7 Independent hedge ownership|Separate long/short inventory and strategy ownership on the same instrument, with explicit isolated/cross margin laws and liquidation; shared NETTING is insufficient|OPEN for general liquidation and hedge execution. /37 verifies separate same-instrument physical inventories with pooled gross admission and bounded restore|
 |R8 Endpoint composition|OHLCV/event/intrabar/net-lifecycle/conditional portfolio routes, profiles/defaults/retention, native capability errors, prepared/cache identity and current artifact joins|OPEN beyond existing named certificates;32adds opt-in callback input/common report composition and repairs live capacity decoding without optional outcome capture, with strict separate outcome authority|
 |R9 Historical dispositions|Keep old Rust missing boundary and other missing originals UNKNOWN; frozen V2/V3 reproduction and explicit V4/V5 migration; OHLC/OLHC remain declared simulated paths|Required invariant; no retrospective PASS or reconstruction|
 |R10 Final qualification|Meaningful independent controls, complete current source/native/installed/cold evidence, docs/migration/main plan, exact cleanup and commit; no CI/release|OPEN for the full program|
@@ -69,3 +69,12 @@ checks to their physical owners. This avoids two false native order rejections
 and retains actual same-owner guards. Independent position inventories
 under pooled collateral, native liquidation and broader async/FX/hedge
 compositions remain OPEN. Scope and default promotion are separate.
+
+
+## Native pooled cross gross margin /37
+
+[Report](POOLED_CROSS_HEDGE_REPORT.md) and [machine result](pooled_cross_hedge_result.json).
+R2/R3/R4/R6/R7/R8/R10 advance through actual pooled collateral, independent
+position owners, common isolated counterfactuals, and preserved funding
+currency and action boundaries. General liquidation, cross-currency
+settlement, and the other general outcome and execution requirements stay OPEN.

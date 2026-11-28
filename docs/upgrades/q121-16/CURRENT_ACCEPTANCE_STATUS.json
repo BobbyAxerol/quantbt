@@ -10688,7 +10688,7 @@
   },
   "general_completion_requirement_register": {
     "path": "docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md",
-    "sha256": "fd5e298ed8929a3f4ace154ce7eabde2c33df9eacc668ad1b9d7420942a02751"
+    "sha256": "35748d3c94a4dbcf796be5c67093f2f73d524af6656ebf48d1f6ec9d8b3591de"
   },
   "general_installed_qualification": {
     "ci_release": false,
@@ -12736,6 +12736,15 @@
     "status": "PARTIAL_NO_EXCEPTION_APPROVED"
   },
   "phase_id": "Q121-16",
+  "pooled_cross_hedge": {
+    "full_inherited_custody_passed": false,
+    "report": "docs/upgrades/q121-16/POOLED_CROSS_HEDGE_REPORT.md",
+    "result": "docs/upgrades/q121-16/pooled_cross_hedge_result.json",
+    "result_sha256": "7ab04289076f784281333dee4a3a7956adeee6c18fe5cd00e94c53aa8db30a31",
+    "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "prior_metadata_checks": {
     "artifact_references_checked": 5,
     "historical_documents_checked": 13,

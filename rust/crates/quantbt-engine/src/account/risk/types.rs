@@ -14,6 +14,13 @@ pub enum RiskMethodV1 {
     Gross,
     Scenario,
     VenueExact,
+    CrossGross(u64),
+}
+
+impl RiskMethodV1 {
+    pub const fn is_gross(self) -> bool {
+        matches!(self, Self::Gross | Self::CrossGross(_))
+    }
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -278,8 +285,22 @@ pub struct RiskUnitReportV1 {
 #[derive(Clone, Debug, PartialEq)]
 pub struct RiskSnapshotV1 {
     pub units: Vec<RiskUnitReportV1>,
+    pub pools: Vec<RiskMarginPoolV1>,
     pub status: RiskStatusV1,
     pub flags: RiskFlagsV1,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct RiskMarginPoolV1 {
+    pub pool_id: u64,
+    pub accounts: Vec<AccountId>,
+    pub nav: Option<f64>,
+    pub eligible_collateral: Option<f64>,
+    pub gross_exposure: Option<f64>,
+    pub initial_margin: Option<f64>,
+    pub maintenance_margin: Option<f64>,
+    pub initial_shortfall: Option<f64>,
+    pub maintenance_shortfall: Option<f64>,
 }
 
 #[derive(Clone, Debug, PartialEq)]

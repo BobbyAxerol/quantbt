@@ -4,6 +4,7 @@ mod cache;
 mod envelope;
 mod liquidity;
 mod planner;
+mod pools;
 mod types;
 mod validation;
 

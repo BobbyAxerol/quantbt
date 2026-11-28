@@ -131,11 +131,18 @@ impl CarrySessionV1 {
         };
 
         let mut request = self.current_order_risk_request(template, at)?;
-        // Live V2 declares independent gross policies per physical account.
-        // Other accounts' working orders cannot use this account's balances
-        // or positions and therefore do not enter its completion paths.
-        let account_scope = self.live_order_risk_v2().then_some(physical);
-        let in_scope = |account| account_scope.is_none_or(|selected| selected == account);
+        let live = self.live_order_risk_v2();
+        let pool = pool_admission::pool_id(template, physical);
+        if pool.is_some() && !live {
+            return invalid("cross gross orders require live V2 risk observations");
+        }
+        // The completion paths contain exactly the selected margin unit's
+        // orders. Monetary operations always keep their physical account.
+        let account_scope = live.then_some(physical);
+        let in_scope = |account| match pool {
+            Some(id) => pool_admission::pool_id(template, account) == Some(id),
+            None => account_scope.is_none_or(|selected| selected == account),
+        };
         let mut used_ids = BTreeSet::new();
         for operation in &operations {
             used_ids.insert(operation.operation_id);
@@ -280,20 +287,29 @@ impl CarrySessionV1 {
         for mask in 0..candidate_bit {
             let before = completion(&report, mask)?;
             let after = completion(&report, mask | candidate_bit)?;
-            if repriced_pending
-                && before.units.iter().any(|unit| {
-                    in_scope(unit.account)
-                        && (unit.initial_shortfall != Some(0.0)
-                            || unit.maintenance_shortfall != Some(0.0)
-                            || unit.liquidity.iter().any(|row| row.shortfall_count != 0))
-                })
-            {
+            if repriced_pending {
+                let standalone = pool.is_none();
+                let mut deficit = before.units.iter().filter(|unit| in_scope(unit.account)).any(|unit| {
+                    (standalone && (unit.initial_shortfall != Some(0.0)
+                        || unit.maintenance_shortfall != Some(0.0)))
+                        || unit.liquidity.iter().any(|row| row.shortfall_count != 0)
+                });
+                if let Some(id) = pool {
+                    let pooled = pool_admission::find_pool(before, id)?;
+                    deficit |= pooled.initial_shortfall != Some(0.0)
+                        || pooled.maintenance_shortfall != Some(0.0);
+                }
                 // A better pending price can remove a pre-existing deficit,
-                // changing whether the unchanged transition predicate allows
-                // a candidate. Cash dominance alone cannot certify that case.
-                return invalid("pending SELL risk repricing requires deficit-free baselines");
+                // changing whether the transition predicate admits a candidate.
+                if deficit {
+                    return invalid("pending SELL risk repricing requires deficit-free baselines");
+                }
             }
-            check_transition(before, after, account_scope)?;
+            if let Some(id) = pool {
+                pool_admission::check_pool_transition(before, after, id)?;
+            } else {
+                check_transition(before, after, account_scope)?;
+            }
         }
         Ok(())
     }
@@ -308,6 +324,7 @@ mod observations;
 mod live_v2;
 mod pending;
 mod policy;
+mod pool_admission;
 mod price;
 mod request;
 mod witness;

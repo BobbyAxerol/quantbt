@@ -1,5 +1,20 @@
 # Current OHLCV execution and reporting matrix
 
+**Cross gross margin with separate native inventories /37, 28 November 2026 UTC.**
+[Report](POOLED_CROSS_HEDGE_REPORT.md), [result](pooled_cross_hedge_result.json)
+and [admission](POOLED_CROSS_HEDGE_ADMISSION.md). The opt-in pooled policy uses
+the same native matcher and separate strategy books. The paired isolated and
+cross tests use the same market. Cross retains +2 and −3 at the same price,
+with gross exposure 500 and IM 250. Final net is −62/+88 and the bounded
+durable outcome keeps the exact action membership and suffix fills.
+The exact current artifacts and 17 native books pass scoped software checks.
+Local scratch cleanup is complete. See the report for inherited custody status. General liquidation and broader
+outcome/restore/partial/async/FX/hedge stay OPEN.
+
+| Contract | Authority | Verified outcome |
+|---|---|---|
+| Event-driven native orders, cross gross and committed-price V2 | Explicit pool ID. Separate strategy account ledgers and gross position values. | Same market and cash setup as isolated counterpart. Two opposite fills are retained through fresh-process restore. Pooled initial margin and separate fees are observed. |
+
 **Independent native margin risk scope /36, 28 November 2026 UTC.**
 [Report](NATIVE_MARGIN_RISK_SCOPE_REPORT.md), [machine result](native_margin_risk_scope_result.json)
 and [admission](NATIVE_MARGIN_RISK_SCOPE_ADMISSION.md). The live native gross

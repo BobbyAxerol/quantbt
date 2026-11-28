@@ -57354,6 +57354,19 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native cross gross margin with separate inventories /2026-11-28UTC.**
+[Admission](../docs/upgrades/q121-16/POOLED_CROSS_HEDGE_ADMISSION.md),
+[report](../docs/upgrades/q121-16/POOLED_CROSS_HEDGE_REPORT.md) and
+[result](../docs/upgrades/q121-16/pooled_cross_hedge_result.json).
+Same-market standalone and pooled counterfactuals preserve owned long and
+short positions, fee currency and cash. Cross gross keeps +2/−3 at 100 and
+requires IM 250, whereas the isolated long is refused. Closed scope produces
+−62/+88. Three process restores preserve the 1 MiB caller and two suffix
+closes per restored account lifetime. Cold reads 17 books and 42 retained
+fill observations, with 36 original executions. Local scratch cleanup is complete. See the report for inherited custody status.
+Wider outcome, liquidation, restore and async/partial/FX/hedge stay OPEN.
+No CI, release, push or default promotion.
+
 **Independent native margin risk scope /2026-11-28UTC.**
 [Admission](../docs/upgrades/q121-16/NATIVE_MARGIN_RISK_SCOPE_ADMISSION.md),
 [report](../docs/upgrades/q121-16/NATIVE_MARGIN_RISK_SCOPE_REPORT.md) and

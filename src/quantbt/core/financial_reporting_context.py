@@ -12,6 +12,7 @@ def risk_configuration_json(request):
         profiles.append({
             "account": int(profile.account), "profile_id": int(profile.profile_id),
             "revision": int(profile.revision), "method": str(profile.method),
+            **({"pool_id": profile.pool_id} if profile.method == "cross_gross" else {}),
             "effective_at": int(profile.effective_at), "available_at": int(profile.available_at),
             "maximum_age_ns": int(profile.maximum_age_ns),
             "margin": {key: float(getattr(margin, key)) for key in (

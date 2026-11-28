@@ -92,7 +92,7 @@ impl CarrySessionV1 {
             .ok_or(FinancialErrorV1::InvalidInput(
                 "linear fee witness requires configured gross risk",
             ))?;
-        if profile.method != RiskMethodV1::Gross {
+        if !profile.method.is_gross() {
             return invalid("linear fee witness requires configured gross risk");
         }
         let schedule = profile

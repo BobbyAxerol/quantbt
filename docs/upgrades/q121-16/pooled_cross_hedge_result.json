@@ -1,0 +1,91 @@
+{
+  "actual_public_work": {
+    "actual_fills": 36,
+    "books": 17,
+    "native19_actual_fills": 33,
+    "native19_owner_constructions": 15,
+    "native_owner_constructions": 17,
+    "prior_exact_isolated_books": 2,
+    "retained_fill_observations": 42,
+    "successful_financial_replays_to_repair_evidence": 0,
+    "successful_restores": 3
+  },
+  "ci_release_push_calls": 0,
+  "core_artifacts": {
+    "sdist": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/pooled-cross-hedge-37/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "451de619444866a8be8e24ddbbe77bfac339c6e62ac0a88d2ced8d9582fa9a54"
+    },
+    "sdist-wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/pooled-cross-hedge-37/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "cfe8baea359158b3125d9f8c4446709bf2f2e74bc753635e757ea488f71f30b0"
+    },
+    "wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/pooled-cross-hedge-37/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "cfe8baea359158b3125d9f8c4446709bf2f2e74bc753635e757ea488f71f30b0"
+    }
+  },
+  "core_package_inputs": 754,
+  "default_promotion": false,
+  "external_changed_paths": 3,
+  "external_missing_paths": 15988,
+  "full_inherited_custody_passed": false,
+  "general_cross_currency_settlement_complete": false,
+  "independent_physical_inventory": true,
+  "isolated_and_pooled_gross_same_market": true,
+  "legacy_v2_v3_frozen": true,
+  "native_elf_sha256": "6c63dd4b7dde24834d39f25eaecc32592436d29875b1e6420b46d34aaa01334e",
+  "native_general_liquidation_complete": false,
+  "native_source_inputs": 546,
+  "native_wheel_sha256": "0d857cc6def0b233b9011344836924cddb6a30902b36f2ea409c4b9d01013bcc",
+  "nautilus": "OPT_IN_OWNED_STOP",
+  "observed_free_delta_bytes": 429146112,
+  "ohlc_olhc": "DECLARED_SIMULATED_PATHS",
+  "old_rust_boundaries_missing": true,
+  "required_gate_names": [
+    "source-cross-risk-guards-02",
+    "source-architecture-01",
+    "native-pooled-margin-unit-01",
+    "native-order-risk-regression-01",
+    "native-cross-compile-02",
+    "build-core-01",
+    "build-native-01",
+    "public-source-pooled-open-01",
+    "public-source-pooled-final-01",
+    "public-source-pooled-tight-01",
+    "reference-isolated-final-run-02",
+    "public-source-stream-prefix-02",
+    "public-source-stream-suffix-02",
+    "public-wheel-pooled-open-01",
+    "public-wheel-pooled-final-01",
+    "public-wheel-pooled-tight-01",
+    "public-wheel-stream-prefix-02",
+    "public-wheel-stream-suffix-02",
+    "public-sdist-wheel-pooled-open-01",
+    "public-sdist-wheel-pooled-final-01",
+    "public-sdist-wheel-pooled-tight-01",
+    "public-sdist-wheel-stream-prefix-02",
+    "public-sdist-wheel-stream-suffix-02",
+    "installed-cold-book-02",
+    "installed-old-native-guard-01",
+    "source-pure-collect-01",
+    "source-pure-01",
+    "installed-pure-wheel-01",
+    "installed-pure-sdist-wheel-01"
+  ],
+  "retained_failed_commands": [
+    "native-cross-compile-01",
+    "public-source-stream-prefix-01",
+    "reference-isolated-open-run-01",
+    "source-cross-risk-guards-01"
+  ],
+  "rust_order_risk_units": 92,
+  "rust_risk_units": 26,
+  "schema": "quantbt.q12116.pooled-cross-hedge.v1",
+  "scratch_cleanup_complete": true,
+  "scratch_remaining_bytes": 0,
+  "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+  "strict_pure_per_target": 3183,
+  "terminal_custody_sha256": "a335821092c548bcea92221e9e22e83c42798561ca8bdf19b0c5c77b5019d645",
+  "whole_requested_program_complete": false
+}

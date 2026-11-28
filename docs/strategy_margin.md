@@ -1,5 +1,14 @@
 # Compare isolated strategy accounts and pooled cross margin
 
+The opt-in native financial orders route also supports gross cross collateral
+with independent account inventories via `CrossMarginRiskProfileV1`. Choose
+the same pool ID for the participating physical accounts and declare committed
+prices V2. Keep per-account settlement currency funded. The paired tests use
+the same tape and compare actual isolated and pooled books, including
+same-instrument opposing positions. The bar-based `StrategyMarginPlanV1`
+retains its existing isolated and pooled netting semantics. See the
+[native cross gross report](upgrades/q121-16/POOLED_CROSS_HEDGE_REPORT.md).
+
 **Native actual closeout / current:** the [scoped report](upgrades/q121-16/RUST_FORCED_CLOSEOUT_REPORT.md)
 qualifies explicit Python/current Rust V4/V5 synchronous full-quantity linear
 perpetual closeout through static, callback and conditional-portfolio owners.
