@@ -1,5 +1,13 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Native immediate maintenance reduction /40, 28 November 2026 UTC.**
+[Report](NATIVE_MAINTENANCE_IOC_REPORT.md), [result](native_maintenance_ioc_result.json)
+and [admission](NATIVE_MAINTENANCE_IOC_ADMISSION.md). The opt-in native check
+reads committed marks and FX before allowing one ordinary reduce-only IOC.
+Follow the report for current artifact, retained endpoint books and the
+terminal shutdown/cleanup. General liquidation with async or FX settlement,
+and broader outcome and restore, remain OPEN.
+
 **Native linear split settlement reserve /39, 28 November 2026 UTC.**
 [Report](NATIVE_SPLIT_SETTLEMENT_REPORT.md), [result](native_split_settlement_result.json)
 and [admission](NATIVE_SPLIT_SETTLEMENT_ADMISSION.md). Four original long/short

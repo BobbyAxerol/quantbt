@@ -11600,6 +11600,15 @@
     "whole_requested_program_complete": false,
     "win_rate": 0.5
   },
+  "native_maintenance_ioc": {
+    "full_inherited_custody_passed": false,
+    "report": "docs/upgrades/q121-16/NATIVE_MAINTENANCE_IOC_REPORT.md",
+    "result": "docs/upgrades/q121-16/native_maintenance_ioc_result.json",
+    "result_sha256": "988290eeb0af261bc8e578d435ed5a05b075b087cdb73c6903165fff7ce79ae9",
+    "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "native_margin_risk_scope": {
     "full_inherited_custody_passed": false,
     "report": "docs/upgrades/q121-16/NATIVE_MARGIN_RISK_SCOPE_REPORT.md",

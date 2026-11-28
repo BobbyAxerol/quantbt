@@ -74,6 +74,9 @@ impl CarrySessionV1 {
             _ => None,
         };
         if reason.is_none() {
+            reason = self.maintenance_arrival_refusal(event, command)?;
+        }
+        if reason.is_none() {
             if let OrderCommandKindV1::Amend {
                 total,
                 price_ticks,

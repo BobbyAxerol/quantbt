@@ -1,0 +1,115 @@
+//! Immediate native maintenance authority over one explicitly owned position.
+use super::{invalid, policy::tolerance, pool_admission::{find_pool, pool_id}};
+use crate::{
+    account::{
+        carry::{CarryActionV1, CarryEventV1, CarrySessionV1, CommandWorkOriginV1},
+        native_currency::{FinancialAdmissionV1, FinancialErrorV1, FinancialProductV1, FinancialResult},
+        risk::assess_risk_v1,
+    },
+    orders::execution_v1::*,
+    session::causal_clock::ActorV1,
+};
+
+impl CarrySessionV1 {
+    fn maintenance_place(
+        &self,
+        authority: &OrderMaintenanceCheckV1,
+        at: i64,
+    ) -> FinancialResult<Option<OrderPlaceV1>> {
+        if self.mode != FinancialAdmissionV1::ModelProposal || !self.live_order_risk_v2() {
+            return invalid("maintenance IOC requires live modeled gross order risk");
+        }
+        let orders = self.order_execution.as_ref().expect("live order risk owns a session");
+        let binding = orders.bindings.get(&authority.symbol)
+            .ok_or(FinancialErrorV1::InvalidInput("unknown maintenance IOC symbol"))?;
+        let OrderInstrumentKindV1::Position { instrument } = binding.kind else {
+            return invalid("maintenance IOC requires a native position");
+        };
+        if self.account.plan.instruments[instrument.0 as usize].product != FinancialProductV1::Linear {
+            return invalid("maintenance IOC requires a linear position");
+        }
+        let lots = self.account.state().positions.get(&(authority.account, instrument))
+            .map_or(0, |position| position.lots);
+        if lots == 0 {
+            return Ok(None);
+        }
+        let existing = orders.orders.iter().any(|(_, order)| {
+            order.place.order_id != authority.order_id
+                && order.place.account == authority.account
+                && orders.bindings.get(&order.place.symbol)
+                    .is_some_and(|binding| binding.kind == (OrderInstrumentKindV1::Position { instrument }))
+                && (order.lifecycle.lifecycle().is_working() || order.lifecycle.pending_action().is_some())
+        });
+        if existing {
+            return Ok(None);
+        }
+        let risk = orders.risk.as_ref().ok_or(FinancialErrorV1::InvalidInput(
+            "maintenance IOC requires configured risk",
+        ))?;
+        let request = self.current_order_risk_request(risk, at)?;
+        let snapshot = assess_risk_v1(&self.account, &request, &self.liquidity_ladder()?)?.actual;
+        let physical = snapshot.units.iter().find(|u| u.account == authority.account)
+            .ok_or(FinancialErrorV1::UnknownAccount)?;
+        let (eligible, maintenance, deficit) = match pool_id(&request, authority.account) {
+            Some(id) => {
+                let pool = find_pool(&snapshot, id)?;
+                (pool.eligible_collateral, pool.maintenance_margin, pool.maintenance_shortfall)
+            }
+            None => (physical.eligible_collateral, physical.maintenance_margin, physical.maintenance_shortfall),
+        };
+        let (Some(eligible), Some(maintenance), Some(deficit)) = (eligible, maintenance, deficit) else {
+            return Ok(None);
+        };
+        if physical.flags.unavailable || deficit <= tolerance(eligible, maintenance) {
+            return Ok(None);
+        }
+        let size = lots.checked_abs().ok_or(FinancialErrorV1::Overflow)?
+            .min(authority.maximum_lots).min(binding.maximum_lots);
+        Ok(Some(OrderPlaceV1 {
+            order_id: authority.order_id,
+            task_id: authority.task_id,
+            revision_id: 0,
+            account: authority.account,
+            symbol: authority.symbol,
+            side: -(lots.signum() as i8),
+            style: OrderStyleV1::Limit { price_ticks: authority.limit_ticks },
+            tif: OrderTimeInForceV1::Ioc,
+            demand: OrderDemandV1::Lots(size),
+            reduce_only: true,
+            post_only: false,
+        }))
+    }
+
+    pub(in crate::account::carry::orders) fn check_maintenance_ioc(
+        &mut self,
+        event: &CarryEventV1,
+        authority: &OrderMaintenanceCheckV1,
+    ) -> FinancialResult<()> {
+        let Some(place) = self.maintenance_place(authority, event.available_at)? else {
+            return Ok(());
+        };
+        let command = OrderCommandV1 {
+            command_id: authority.command_id,
+            kind: OrderCommandKindV1::Place(place),
+        };
+        self.stage_actor_order_step(event.event_id, &[command], event.available_at, ActorV1::Native,
+            false, Vec::new(), CommandWorkOriginV1::Algorithm)
+    }
+
+    pub(in crate::account::carry::orders) fn maintenance_arrival_refusal(
+        &self,
+        event: &CarryEventV1,
+        command: &OrderCommandV1,
+    ) -> FinancialResult<Option<&'static str>> {
+        let OrderCommandKindV1::Place(place) = &command.kind else {
+            return Ok(None);
+        };
+        let Some(CarryActionV1::Order(OrderActionV1::MaintenanceCheck(authority))) =
+            event.causes.first().and_then(|id| self.economic.get(id)).map(|row| &row.action)
+        else {
+            return Ok(None);
+        };
+        let actual = self.maintenance_place(authority, event.available_at)?;
+        Ok((actual.as_ref() != Some(place)).then_some("MAINTENANCE_MANDATE_CHANGED"))
+    }
+}

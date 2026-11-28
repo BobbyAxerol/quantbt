@@ -117,6 +117,7 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
     from .order_contingent import required_capabilities as contingent_capabilities
     from .order_recorded_algorithms import required_capabilities as recorded_algorithm_capabilities
     from .order_close_all import required_capabilities as close_all_capabilities
+    from .order_maintenance import required_capabilities as maintenance_capabilities
     from .financial_audit import required_capabilities as audit_capabilities
     from .package_parent_control import required_capabilities as parent_capabilities
     from .risk import required_cross_margin_capabilities
@@ -130,6 +131,7 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
     from .order_algorithms import protective_handoff_capabilities
     handoff_capabilities = protective_handoff_capabilities(request)
     close_capabilities = close_all_capabilities(request)
+    maintenance_requirements = maintenance_capabilities(request)
     parent_requirements = parent_capabilities(request)
     from .financial_product_revision import required_capabilities as product_revision_capabilities, validate_native_descriptor as validate_product_revision_native
     product_revision_requirements = product_revision_capabilities(request)
@@ -159,7 +161,7 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
     if type(envelope) is FinancialExecutionRequestV1:
         from ..contracts.compatibility import require_native_boundary
         require_native_boundary(envelope.handshake, native)
-    elif cross_margin or handoff_capabilities or needs_fx_invalidation or order_capabilities or bar_capabilities or bracket_capabilities or recorded_capabilities or close_capabilities or audit_requirements or parent_requirements or product_revision_requirements or order_revision_requirements or claim_revision_requirements or model_restatement_requirements:
+    elif cross_margin or handoff_capabilities or needs_fx_invalidation or order_capabilities or bar_capabilities or bracket_capabilities or recorded_capabilities or close_capabilities or maintenance_requirements or audit_requirements or parent_requirements or product_revision_requirements or order_revision_requirements or claim_revision_requirements or model_restatement_requirements:
         from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
         required = set(order_capabilities)
         required.update(cross_margin)
@@ -170,6 +172,7 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
         required.update(handoff_capabilities)
         required.update(recorded_capabilities)
         required.update(close_capabilities)
+        required.update(maintenance_requirements)
         required.update(audit_requirements)
         required.update(parent_requirements)
         required.update(product_revision_requirements)

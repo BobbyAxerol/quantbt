@@ -1,5 +1,12 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**Native immediate maintenance reduction /40, 28 November 2026 UTC.**
+[Report](NATIVE_MAINTENANCE_IOC_REPORT.md), [result](native_maintenance_ioc_result.json)
+and [admission](NATIVE_MAINTENANCE_IOC_ADMISSION.md). A declared maintenance
+check can submit a bounded reduce-only IOC using committed gross risk.
+Isolated and cross-gross owners use the same matcher and their physical
+settlement ledgers. Broader liquidation and outcome/restore remain OPEN.
+
 **Native linear split settlement reserve /39, 28 November 2026 UTC.**
 [Report](NATIVE_SPLIT_SETTLEMENT_REPORT.md), [result](native_split_settlement_result.json)
 and [admission](NATIVE_SPLIT_SETTLEMENT_ADMISSION.md). The event-driven native

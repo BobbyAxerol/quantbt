@@ -200,6 +200,18 @@ pub(crate) fn lower_event(row: &Bound<'_, PyAny>) -> PyResult<CarryEventV1> {
             value: reference.to_string().parse::<f64>().map_err(error)?,
             maximum_age_ns: *age,
         },
+        ("order_maintenance_ioc_v1", [a, symbol, order, task, command, lots, limit]) => {
+            use quantbt_engine::orders::execution_v1::{OrderActionV1, OrderMaintenanceCheckV1};
+            A::Order(OrderActionV1::MaintenanceCheck(OrderMaintenanceCheckV1 {
+                account: physical(*a)?,
+                symbol: u32::try_from(*symbol).map_err(error)?,
+                order_id: unsigned(*order)?,
+                task_id: unsigned(*task)?,
+                command_id: unsigned(*command)?,
+                maximum_lots: *lots,
+                limit_ticks: *limit,
+            }))
+        }
         (kind, values) if kind.starts_with("ta_bar_") => {
             if row.getattr("fees")?.len()? != 0 {
                 return Err(error("OHLC controller events cannot contain carry fees"));

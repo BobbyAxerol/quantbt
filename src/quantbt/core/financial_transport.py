@@ -36,6 +36,8 @@ from .order_recorded_algorithms import (CAPABILITY as _RECORDED_ALGORITHM_CAPABI
                                       required_capabilities as recorded_algorithm_capabilities)
 from .order_close_all import (CAPABILITY as _CLOSE_ALL_CAPABILITY, ExecutionAlgorithmBundleV2,
                              required_capabilities as close_all_capabilities)
+from .order_maintenance import (CAPABILITY as _MAINTENANCE_CAPABILITY,
+                                required_capabilities as maintenance_capabilities)
 from .package_parent_control import (CAPABILITY as _PARENT_CONTROL_CAPABILITY,
                                      PackageParentControlPlanV1)
 
@@ -64,6 +66,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     _CONTINGENT_CAPABILITY,
     _RECORDED_ALGORITHM_CAPABILITY,
     _CLOSE_ALL_CAPABILITY,
+    _MAINTENANCE_CAPABILITY,
     _AUDIT_CAPABILITY,
     _PARENT_CONTROL_CAPABILITY,
 ))
@@ -132,6 +135,7 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
     required.update(controller_capabilities(financial))
     required.update(contingent_capabilities(financial))
     required.update(close_all_capabilities(financial))
+    required.update(maintenance_capabilities(financial))
     required.update(risk.required_cross_margin_capabilities(financial))
     required.update(order_algorithms.protective_handoff_capabilities(financial))
     for name, record_type, capability in (

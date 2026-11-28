@@ -322,6 +322,8 @@ fn invalid<T>(message: &'static str) -> FinancialResult<T> {
 mod completion;
 mod observations;
 mod live_v2;
+mod maintenance;
+mod maintenance_ingress;
 mod pending;
 mod policy;
 mod pool_admission;
@@ -330,6 +332,7 @@ mod request;
 mod witness;
 
 use completion::{ReduceOnlyCompletion, check_reduce_only_completions, completion};
+pub(in crate::account::carry) use maintenance_ingress::validate_maintenance_ingress;
 use pending::PendingCompletion;
 use policy::{check_transition, strict_close};
 pub(super) use price::risk_price_rejection;

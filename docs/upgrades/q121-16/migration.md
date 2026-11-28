@@ -1,5 +1,15 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+**Native immediate maintenance reduction /40.**
+Use the exact local native/core pair in the [scope report](NATIVE_MAINTENANCE_IOC_REPORT.md).
+Import `maintenance_check` from `quantbt.core.order_maintenance` and include
+each explicitly authorized decision in the existing `CarryBundle`.
+Use `OrderRiskObservationPlanV2`, native modeled incremental orders and
+zero submit latency. Bind a physical linear position, a lot cap and a
+limit price. A check can send an IOC only at its declared availability.
+Older native artifacts reject the required capability before constructing
+an owner. Preserve the original request and artifact for historical replay.
+
 **Native linear split settlement reserve /39.**
 Use the exact native artifact in the [scope report](NATIVE_SPLIT_SETTLEMENT_REPORT.md).
 The existing requests use a cash bound that accounts for per-fill rounding

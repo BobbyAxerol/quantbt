@@ -57354,6 +57354,15 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native immediate maintenance reduction /2026-11-28UTC.**
+[Admission](../docs/upgrades/q121-16/NATIVE_MAINTENANCE_IOC_ADMISSION.md),
+[report](../docs/upgrades/q121-16/NATIVE_MAINTENANCE_IOC_REPORT.md) and
+[result](../docs/upgrades/q121-16/native_maintenance_ioc_result.json).
+Explicit checks use committed native risk to dispatch one bounded IOC for
+an owned linear position. Source and installed controls bind eligibility,
+real matched price, lots, cash, fees and deficit. The opt-in route keeps
+the general execution and outcome register OPEN.
+
 **Native linear split settlement reserve /2026-11-28UTC.**
 [Admission](../docs/upgrades/q121-16/NATIVE_SPLIT_SETTLEMENT_ADMISSION.md),
 [report](../docs/upgrades/q121-16/NATIVE_SPLIT_SETTLEMENT_REPORT.md) and

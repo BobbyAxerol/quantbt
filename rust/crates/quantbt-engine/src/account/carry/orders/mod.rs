@@ -26,5 +26,6 @@ mod quantities;
 mod reports;
 mod resources;
 mod risk;
+pub(in crate::account::carry) use risk::validate_maintenance_ingress;
 mod scheduling;
 pub(in crate::account::carry) mod ta_bar_controller;

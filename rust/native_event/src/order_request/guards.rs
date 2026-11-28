@@ -9,20 +9,21 @@ pub(super) const SETUP_ID: u64 = 1 << 56;
 pub(super) const INTERNAL_SOURCE: u64 = 1 << 63;
 const ORDER_OPERATION_BASE: u64 = 1 << 61;
 
-fn controller_source(action: &CarryActionV1) -> bool {
+fn external_order_source(action: &CarryActionV1) -> bool {
     matches!(action, CarryActionV1::Order(
         OrderActionV1::ConfigureBarController(_)
         | OrderActionV1::ConfigureBarControllerV2 { .. }
         | OrderActionV1::BarControllerOpen(_)
-        | OrderActionV1::BarControllerRange(_)))
+        | OrderActionV1::BarControllerRange(_)
+        | OrderActionV1::MaintenanceCheck(_)))
 }
 
 fn permitted_source_action(action: &CarryActionV1) -> bool {
-    !matches!(action, CarryActionV1::Order(_)) || controller_source(action)
+    !matches!(action, CarryActionV1::Order(_)) || external_order_source(action)
 }
 
-pub(super) fn bind_controller_setup(events: &mut [CarryEventV1], dependencies: &[u64]) {
-    for event in events.iter_mut().filter(|event| controller_source(&event.action)) {
+pub(super) fn bind_external_order_setup(events: &mut [CarryEventV1], dependencies: &[u64]) {
+    for event in events.iter_mut().filter(|event| external_order_source(&event.action)) {
         for dependency in dependencies {
             if !event.causes.contains(dependency) {
                 event.causes.push(*dependency);

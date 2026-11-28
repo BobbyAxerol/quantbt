@@ -24,6 +24,7 @@ pub(super) fn prepare_carry_inputs_v1(
     bundle: CarryBundleV1,
 ) -> FinancialResult<PreparedCarryInputsV1> {
     super::orders::close_all::validate_ingress(&request, &bundle)?;
+    super::orders::validate_maintenance_ingress(&request, &bundle)?;
     if request.version != 1 || bundle.version != CARRY_SCHEMA_V1 || bundle.maximum_events == 0 {
         return Err(FinancialErrorV1::InvalidInput(
             "carry/request version or capacity",

@@ -36,6 +36,7 @@ const CAPABILITIES: &[&str] = &[
     "order_contingent_bracket_v1",
     "order_recorded_algorithms_v1",
     "order_account_close_all_v1",
+    "order_maintenance_ioc_v1",
     "package_execution_v1",
     "package_parent_control_v1",
     "historical_funding_entitlement_v1",
@@ -100,6 +101,11 @@ pub(crate) fn component<'py>(request: &Bound<'py, PyAny>) -> PyResult<Bound<'py,
         request
             .py()
             .import("quantbt.core.order_close_all")?
+            .getattr("required_capabilities")?
+            .call1((request,))?;
+        request
+            .py()
+            .import("quantbt.core.order_maintenance")?
             .getattr("required_capabilities")?
             .call1((request,))?;
         return Ok(request.clone());

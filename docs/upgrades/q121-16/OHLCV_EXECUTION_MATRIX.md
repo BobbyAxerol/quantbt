@@ -1,5 +1,12 @@
 # Current OHLCV execution and reporting matrix
 
+**Native immediate maintenance reduction /40.**
+[Report](NATIVE_MAINTENANCE_IOC_REPORT.md), [result](native_maintenance_ioc_result.json).
+
+| Surface | Authority | Qualified result |
+|---|---|---|
+| Native modeled event-driven orders with `order_maintenance_ioc_v1` | Explicit physical owner and bounded limit IOC, committed risk V2 and isolated/cross gross policy. | The eligible 60 fill reduces maintenance deficit. No later liquidity creates a fill after IOC expiry. Delayed marks and stale FX are evaluated at their causal availability. |
+
 **Native linear split settlement reserve /39.**
 [Report](NATIVE_SPLIT_SETTLEMENT_REPORT.md), [result](native_split_settlement_result.json).
 

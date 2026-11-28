@@ -99,3 +99,13 @@ actual cancellation after a competing transfer. The new qualification
 checks long and short settlement and related isolated/cross restore.
 General native liquidation and the wider outcome, restore, async, FX and
 hedge requirements remain OPEN.
+
+## Native immediate maintenance reduction /40
+
+[Report](NATIVE_MAINTENANCE_IOC_REPORT.md) and [result](native_maintenance_ioc_result.json)
+advance R1, R2, R4, R5, R6, R7, R8 and R10. A bounded modeled check reacts
+to committed gross risk with one ordinary reduce-only IOC. Immediate
+partial fills and missed liquidity keep their actual native positions
+and cash effects. Unknown collateral can veto its own pool while leaving
+an independent isolated owner eligible. General liquidation, FX
+settlement, async behavior, hedge and outcome/restore remain OPEN.

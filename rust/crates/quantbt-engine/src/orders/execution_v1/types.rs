@@ -135,6 +135,18 @@ pub struct OrderOpportunityV1 {
     pub maximum_age_ns: i64,
 }
 
+/// Explicit bounded IOC authority on a physical linear account position.
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct OrderMaintenanceCheckV1 {
+    pub account: AccountId,
+    pub symbol: u32,
+    pub order_id: u64,
+    pub task_id: u64,
+    pub command_id: u64,
+    pub maximum_lots: i64,
+    pub limit_ticks: i64,
+}
+
 /// Events are dispatched by CarrySession's Q121-03 clock. Actor/phase mapping
 /// is explicit at the owner, not inferred from callback order or host timing.
 #[derive(Clone, Debug, PartialEq)]
@@ -267,6 +279,7 @@ pub enum OrderActionV1 {
     },
     /// Appended variant preserves all existing serialized action indices.
     ConfigureRiskObservationsV2(Box<crate::account::native_currency::FinancialValuationFrameV1>),
+    MaintenanceCheck(OrderMaintenanceCheckV1),
 }
 
 impl OrderActionV1 {
@@ -309,7 +322,7 @@ impl OrderActionV1 {
             | Self::Liquidity(_)
             | Self::Opportunity(_) => (Actor::Exchange, Phase::Observation),
             Self::Submit(_) | Self::Decision { .. } | Self::PackageParentRequest(_) => (Actor::Client, Phase::Decision),
-            Self::CloseAllWake { .. } => (Actor::Native, Phase::Decision),
+            Self::CloseAllWake { .. } | Self::MaintenanceCheck(_) => (Actor::Native, Phase::Decision),
             Self::AlgorithmWake { locus, .. } | Self::PackageWake { locus, .. } => (
                 match locus {
                     crate::orders::algorithms_v1::AlgorithmLocusV1::Client => Actor::Client,
