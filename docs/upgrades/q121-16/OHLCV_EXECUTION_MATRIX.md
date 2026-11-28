@@ -1,5 +1,12 @@
 # Current OHLCV execution and reporting matrix
 
+## Full expiry as a native physical exit
+
+The opt-in recorded orders outcome row uses the actual account receipt for
+a full linear settlement. Physical orders and accounting retain the same
+execution and clocks. This change is to the native action population.
+[Report](PHYSICAL_ACTION_EXPIRY_RECEIPTS_REPORT.md) and [result](physical_action_expiry_receipts_result.json).
+
 ## Funded product receipt continuation
 
 The opt-in native recorded orders row now has fresh-process isolated and

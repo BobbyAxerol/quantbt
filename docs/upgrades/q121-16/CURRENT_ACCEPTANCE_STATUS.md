@@ -1,5 +1,12 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Full linear expiry in native physical action reports
+
+V6 joins a nonzero position closed by expiry with the original claim and
+the physical account's feedback. Isolated and pooled cross prove closed
+PnL and win rate with a late-receipt and a flat-position guard.
+[Report](PHYSICAL_ACTION_EXPIRY_RECEIPTS_REPORT.md) and [result](physical_action_expiry_receipts_result.json).
+
 ## Durable native funded linear product actions
 
 Fresh isolated and pooled cross restores preserve corrected fills, revised

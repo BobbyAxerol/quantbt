@@ -12875,6 +12875,15 @@
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
+  "physical_action_expiry_receipts": {
+    "general_status": "OPEN",
+    "report": "PHYSICAL_ACTION_EXPIRY_RECEIPTS_REPORT.md",
+    "result": "physical_action_expiry_receipts_result.json",
+    "result_sha256": "02d517cdf0219e0ae5d5faba7f9a2d0a4a83c3344ae2dac1b0ed42f08f58ca2f",
+    "scope": "SCOPED_EXPIRY_REPORTING_AND_CLEANUP_PASS",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "physical_action_fx_receipt": {
     "general_status": "OPEN",
     "report": "PHYSICAL_ACTION_FX_RECEIPT_REPORT.md",

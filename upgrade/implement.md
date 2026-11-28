@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Full native linear expiry as physical exit evidence /2026-11-28UTC.**
+[Report](../docs/upgrades/q121-16/PHYSICAL_ACTION_EXPIRY_RECEIPTS_REPORT.md) and
+[result](../docs/upgrades/q121-16/physical_action_expiry_receipts_result.json).
+V6 now closes the reviewed isolated and cross actions on the original
+received product exit and actual currency conversion. An undelivered or
+flat-position expiry cannot finish an action. General outcome and venue
+requirements remain OPEN.
+
 **Durable funded linear product settlement /2026-11-28UTC.**
 [Report](../docs/upgrades/q121-16/PHYSICAL_ACTION_PRODUCT_RESTORE_REPORT.md) and
 [result](../docs/upgrades/q121-16/physical_action_product_restore_result.json).

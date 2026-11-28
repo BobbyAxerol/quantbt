@@ -325,3 +325,11 @@ actions with corrected recorded fills and funding, paid expiry, actual FX
 and final callback-only continuation in both margin laws. General imported
 ownership and package/venue execution remain OPEN.
 [Report](PHYSICAL_ACTION_PRODUCT_RESTORE_REPORT.md) and [result](physical_action_product_restore_result.json).
+
+### Full linear expiry evidence in native physical action reports /65
+
+R2B/R3/R5/R6/R8/R10 advance through matched original expiry, cash, actual
+FX and receipt evidence in both margin laws. All original monetary and
+order facts are preserved. General expiry-only admission, imported
+ownership, packages and arbitrary venue margin/liquidity remain OPEN.
+[Report](PHYSICAL_ACTION_EXPIRY_RECEIPTS_REPORT.md) and [result](physical_action_expiry_receipts_result.json).

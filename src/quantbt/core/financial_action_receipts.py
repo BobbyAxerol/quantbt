@@ -78,6 +78,38 @@ def _recorded_roots(pages, clock):
     return owners
 
 
+def _product_close_roots(pages, events):
+    """Keep actual linear-expiry position reductions as account-level exits."""
+    if 'carry.products.claims' not in pages.metadata()['sections']:
+        return {}
+    settlements = {row['operation_id']: row for row in pages.rows('account.operations')
+                   if row['parent_row'] is None and row['kind'] == 'PositionSettlement' and row['close']}
+    if not settlements:
+        return {}
+    claims = {row['claim_id']: row for row in pages.rows('carry.products.claims')}
+    profiles = {row['instrument']: row for row in pages.rows('carry.products.profiles') if row['kind'] == 'LinearFuture'}
+    closed = {(row['account'], row['instrument']) for row in pages.rows('carry.products.closed')}
+    exits = {}
+    for posting in pages.rows('account.position_postings'):
+        operation = settlements.get(posting['operation_id'])
+        if operation is None or not posting['before_lots']:
+            continue
+        cause = operation['correlation_id']
+        owner, instrument = operation['account'], operation['instrument']
+        claim, profile, event = claims.get(cause), profiles.get(instrument), events.get(cause)
+        require(cause not in exits and (owner, instrument) in closed
+                and (posting['account'], posting['instrument'], posting['after_lots']) == (owner, instrument, 0)
+                and posting['source_event_id'] == operation['source_event_id']
+                and claim is not None and (claim['account'], claim['instrument'], claim['currency'], claim['amount'])
+                    == (owner, instrument, operation['payout_currency'], operation['payout_count'])
+                and profile is not None and profile['expires_at'] <= operation['economic_at']
+                and event is not None and event['actor'] == 'Exchange'
+                and (event['economic_at'], event['available_at']) == (operation['economic_at'], operation['available_at']),
+                'native product close lacks its original expiry, position and claim authority')
+        exits[cause] = (None, owner, operation['kind'])
+    return exits
+
+
 def collect_action_receipts(result, executed, pages, accounts):
     reader = getattr(result.native, 'financial_action_receipt_frontier_v1', None)
     clock = result.metadata.get(METADATA_KEY)
@@ -105,7 +137,10 @@ def collect_action_receipts(result, executed, pages, accounts):
             and len(rows) == orders.report_count + orders.account_report_count,
             'complete native receipt roster required')
     events = {row['event_id']: row for row in clock.clock.events()}
-    recorded = _recorded_roots(pages, clock.clock)
+    order_roots = _recorded_roots(pages, clock.clock)
+    product_roots = _product_close_roots(pages, events)
+    require(order_roots.keys().isdisjoint(product_roots), 'native order and product roots share one causal event')
+    roots = order_roots | product_roots
     pending = {account: [] for account in accounts}
     latest = {}
     seen = set()
@@ -124,10 +159,10 @@ def collect_action_receipts(result, executed, pages, accounts):
                 'action receipt has an ambiguous owner, source or identity')
         seen.add(event_id)
         report_keys.add(report_key)
-        monetary = recorded.get(cause)
+        monetary = roots.get(cause)
         if monetary is not None:
             require(cause not in seen_monetary and monetary[:2] == (order_id, account),
-                    'recorded monetary receipt does not match its order and physical account')
+                    'monetary receipt does not match its original exit and physical account')
             seen_monetary.add(cause)
         event = events.get(event_id)
         if dispatch is None:
@@ -139,9 +174,9 @@ def collect_action_receipts(result, executed, pages, accounts):
                 and dispatch > events[cause]['dispatch_ordinal'], 'receipt differs from the actual client dispatch')
         delivered_account_reports += order_id is None
         latest[account] = max(latest.get(account, (event['at_ns'], dispatch)), (event['at_ns'], dispatch))
-        if monetary is not None and monetary[2] == 'PositionFill':
+        if monetary is not None and monetary[2] in ('PositionFill', 'PositionSettlement'):
             received_exits.add(account)
-    require(seen_monetary == recorded.keys(), 'recorded monetary root has no actual client receipt')
+    require(seen_monetary == roots.keys(), 'monetary root has no actual client receipt')
     require(delivered_account_reports == orders.delivered_account_report_count,
             'actual receipt delivery count differs from native order/account output')
     unknown_pending = header['pending_events'] - sum(map(len, pending.values()))

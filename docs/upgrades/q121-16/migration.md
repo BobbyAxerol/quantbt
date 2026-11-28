@@ -1,5 +1,13 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Include full linear expiry in the V6 closed-action population
+
+Use the original recorded V6 result and its actual FX basis where needed.
+The final product fixing, native close, claim and dispatched account receipt
+carry Alpha's exit evidence even when Alpha submits no reducing order.
+Native receipts that are pending still keep the action open.
+[Full expiry report](PHYSICAL_ACTION_EXPIRY_RECEIPTS_REPORT.md).
+
 ## Restore a recorded funded product action
 
 Use `NativeFinancialStreamSessionV2` with `execution_source='recorded_reports'`

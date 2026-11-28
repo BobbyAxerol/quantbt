@@ -1,5 +1,12 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Full-expiry outcome checkpoint /65
+
+The V6 reporting join now accepts a physically owned, received linear expiry
+as close evidence for the named recorded-orders profile. Exact controls
+keep accounting and matcher state unchanged across both margin laws.
+[Report](PHYSICAL_ACTION_EXPIRY_RECEIPTS_REPORT.md) and [result](physical_action_expiry_receipts_result.json).
+
 ## Durable funded product checkpoint /64
 
 The current recorded-order artifacts pass fresh restore across the funded
