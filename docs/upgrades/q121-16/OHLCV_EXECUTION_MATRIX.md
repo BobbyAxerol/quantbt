@@ -1,5 +1,14 @@
 # Current OHLCV execution and reporting matrix
 
+**Committed FX for native financial stream risk /49, 28 November 2026 UTC.**
+[Report](COMMITTED_STREAM_RISK_REPORT.md), [result](committed_stream_risk_result.json) and [admission](COMMITTED_STREAM_RISK_ADMISSION.md).
+| Endpoint/profile | Backend and authority | Retention and outcome | Availability |
+|---|---|---|---|
+| Native event-driven static orders, financial stream audit | Native committed V2 risk, foreign-settled linear position and delayed maintenance IOC. | Exact isolated and cross ledgers, clocks, active obligation, restored suffix and native diagnostic. | Require `financial_stream_committed_risk_report_v1` on the existing financial handshake. |
+
+The capability covers the risk price basis. General native partial venue
+liquidity, strategy callbacks and shared action settlement remain OPEN.
+
 **Native chronological callback source windows /48, 28 November 2026 UTC.**
 [Report](NATIVE_BAR_SOURCE_WINDOW_REPORT.md), [result](native_bar_source_window_result.json) and [admission](NATIVE_BAR_SOURCE_WINDOW_ADMISSION.md).
 | Endpoint/profile | Backend and authority | Retention and outcome | Availability |

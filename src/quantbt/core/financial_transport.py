@@ -55,6 +55,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     "order_recorded_working_spot_quantity_correction_v1",
     "order_effective_rules_v1", "liquidity_execution_v1", "order_algorithms_v1",
     "package_execution_v1", "historical_funding_entitlement_v1",
+    "financial_stream_committed_risk_report_v1",
     "order_risk_observations_v1", "order_risk_observations_v2", "order_protective_handoff_v2", "financial_observation_budget_v2",
     risk.CROSS_MARGIN_CAPABILITY,
     "order_business_responses_v1", "order_report_frontiers_v1", "order_protective_expiry_v1",

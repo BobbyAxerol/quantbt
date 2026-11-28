@@ -14,6 +14,8 @@ const VERSIONS: [(&str, &str); 7] = [
     ("native_api", crate::API_VERSION),
     ("core_abi", crate::INTERNAL_ABI_VERSION),
 ];
+const COMMITTED_STREAM_RISK: &str = "financial_stream_committed_risk_report_v1";
+
 const CAPABILITIES: &[&str] = &[
     "financial_actual_work_v1",
     "financial_bar_controller_actual_work_v1",
@@ -45,6 +47,7 @@ const CAPABILITIES: &[&str] = &[
     "historical_funding_entitlement_v1",
     "order_risk_observations_v1",
     "order_risk_observations_v2",
+    COMMITTED_STREAM_RISK,
     "financial_cross_margin_gross_v1",
     "order_protective_handoff_v2",
     "financial_observation_budget_v2",
@@ -73,7 +76,7 @@ pub(crate) fn q121_boundary_descriptor(py: Python<'_>) -> PyResult<Bound<'_, PyD
 }
 
 /// One cold component walk before lowering; no runtime or account exists here.
-pub(crate) fn component<'py>(request: &Bound<'py, PyAny>) -> PyResult<Bound<'py, PyAny>> {
+pub(crate) fn component<'py>(request: &Bound<'py, PyAny>) -> PyResult<(Bound<'py, PyAny>, bool)> {
     let module = request.py().import("quantbt.core.financial_transport")?;
     let class = module.getattr("FinancialExecutionRequestV1")?;
     let envelope = if request.is_exact_instance_of::<PyDict>() {
@@ -111,7 +114,7 @@ pub(crate) fn component<'py>(request: &Bound<'py, PyAny>) -> PyResult<Bound<'py,
             .import("quantbt.core.order_maintenance")?
             .getattr("required_capabilities")?
             .call1((request,))?;
-        return Ok(request.clone());
+        return Ok((request.clone(), false));
     };
     let schema = envelope.getattr("schema_version")?;
     if !schema.is_exact_instance_of::<PyInt>() || schema.extract::<u32>()? != 1 {
@@ -129,6 +132,7 @@ pub(crate) fn component<'py>(request: &Bound<'py, PyAny>) -> PyResult<Bound<'py,
     if !caps.is_exact_instance_of::<PyTuple>() {
         return Err(error("capabilities must be a tuple"));
     }
+    let mut committed_risk = false;
     for value in caps.cast::<PyTuple>()?.iter() {
         if !value.is_exact_instance_of::<PyString>() {
             return Err(error("invalid capability type"));
@@ -137,6 +141,7 @@ pub(crate) fn component<'py>(request: &Bound<'py, PyAny>) -> PyResult<Bound<'py,
         if !CAPABILITIES.contains(&cap.as_str()) {
             return Err(error(format!("unsupported capability {cap}")));
         }
+        committed_risk |= cap == COMMITTED_STREAM_RISK;
     }
-    envelope.getattr("financial")
+    Ok((envelope.getattr("financial")?, committed_risk))
 }

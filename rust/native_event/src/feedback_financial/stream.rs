@@ -28,13 +28,18 @@ pub(super) fn check_source(carry:Option<&CarryBundleV1>,source:&str)->PyResult<(
 }
 pub(super) fn policy_identity(
     risk:&Option<RiskRequestV1>,audit:&Option<crate::financial_audit_request::FinancialAuditPlanV1>,
-    observations:Option<[u8;32]>,orders:bool,algorithms:bool,source:&str,
+    observations:Option<[u8;32]>,orders:bool,algorithms:bool,source:&str,committed_risk:bool,
 )->PyResult<[u8;32]> {
     let mut risk=risk.clone();if let Some(risk)=&mut risk {risk.frame.as_of=0;}
     let audit=audit.map(|p|(p.opening_at,p.profile_revision,p.budget.maximum_operations(),
         p.budget.maximum_cash_postings(),p.budget.maximum_position_postings(),p.budget.maximum_state_cells(),
         p.maximum_auxiliary_rows,p.page_rows,p.maximum_page_cells));
-    configuration_hash(&(risk,audit,observations,orders,algorithms,source))
+    let base = configuration_hash(&(risk,audit,observations,orders,algorithms,source))?;
+    if committed_risk {
+        configuration_hash(&(base,"financial_stream_committed_risk_report_v1"))
+    } else {
+        Ok(base)
+    }
 }
 fn before_data(
     request:&Bound<'_,PyAny>,before:&Bound<'_,PyAny>,clocks:&Bound<'_,PyAny>,
@@ -86,11 +91,14 @@ impl FinancialFeedbackOwner {
         let parent=stream.metadata.admissions.get(expected as usize).ok_or_else(||error("missing admission parent"))?;
         let (text,source,clocks)=before_data(request,before,clocks,Some(expected),Some(parent),Some(&stream.metadata.execution_source))?;
         if retry && stream.metadata.admissions.last().unwrap().before_json!=text {return Err(error("conflicting admission retry witness"));}
-        let crate::financial_replay::LoweredFinancialRequestV1 {financial,carry,risk,has_orders,observations,audit}=crate::financial_replay::lower_request(request)?;
+        let crate::financial_replay::LoweredFinancialRequestV1 {
+            financial,carry,risk,committed_stream_risk,has_orders,observations,audit,
+        }=crate::financial_replay::lower_request(request)?;
         check_source(carry.as_ref(),&source)?;
         let algorithms=source=="recorded_reports" && carry.as_ref().is_some_and(|b|b.events.iter().any(|row|
             matches!(&row.action,CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(_)))));
-        if policy_identity(&risk,&audit,Some(observation_hash(&observations)?),has_orders,algorithms,&source)?!=stream.metadata.root_driver_policy {
+        if policy_identity(&risk,&audit,Some(observation_hash(&observations)?),has_orders,algorithms,
+            &source,committed_stream_risk)?!=stream.metadata.root_driver_policy {
             return Err(error("changed immutable observation/risk/audit/execution policy"));
         }
         let horizon=financial.valuation.as_of;

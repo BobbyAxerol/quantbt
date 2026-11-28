@@ -7,13 +7,14 @@ pub(crate) struct LoweredFinancialRequestV1 {
     pub financial: quantbt_engine::account::native_currency::FinancialReplayRequestV1,
     pub carry: Option<quantbt_engine::account::carry::CarryBundleV1>,
     pub risk: Option<quantbt_engine::account::risk::RiskRequestV1>,
+    pub committed_stream_risk: bool,
     pub has_orders: bool,
     pub observations: Option<FinancialObservationPlan>,
     pub audit: Option<crate::financial_audit_request::FinancialAuditPlanV1>,
 }
 
 pub(crate) fn lower_request(request: &Bound<'_, PyAny>) -> PyResult<LoweredFinancialRequestV1> {
-    let component = crate::financial_transport::component(request)?;
+    let (component, committed_stream_risk) = crate::financial_transport::component(request)?;
     let request = &component;
     let audit = crate::financial_audit_request::lower(request)?;
     let mut carry = carry_request::lower(request)?;
@@ -23,7 +24,9 @@ pub(crate) fn lower_request(request: &Bound<'_, PyAny>) -> PyResult<LoweredFinan
     let initial = crate::order_request::initial_risk(request, &native)?;
     let has_orders = crate::order_request::merge(request, &native, initial.as_ref(), &mut carry)?;
     let observations = crate::financial_observations::lower(request, native.valuation.as_of)?;
-    Ok(LoweredFinancialRequestV1 { financial: native, carry, risk, has_orders, observations, audit })
+    Ok(LoweredFinancialRequestV1 {
+        financial: native, carry, risk, committed_stream_risk, has_orders, observations, audit,
+    })
 }
 
 #[pyfunction]
@@ -31,7 +34,12 @@ pub(crate) fn run_financial_account_v1(
     py: Python<'_>,
     request: &Bound<'_, PyAny>,
 ) -> PyResult<FinancialReplayOutputCore> {
-    let LoweredFinancialRequestV1 { financial: request, carry, risk: risk_request, observations, audit, .. } = lower_request(request)?;
+    let LoweredFinancialRequestV1 {
+        financial: request, carry, risk: risk_request, committed_stream_risk, observations, audit, ..
+    } = lower_request(request)?;
+    if committed_stream_risk {
+        return Err(PyValueError::new_err("committed risk reporting requires a native financial input stream"));
+    }
     let (output, captured) = py.detach(|| {
         let (executed, captured) = if let Some(bundle) = carry {
             let (executed, captured) = if let Some(plan) = audit {

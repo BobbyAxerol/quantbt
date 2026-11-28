@@ -185,3 +185,12 @@ the same original source root, and produce position episode outcomes. The
 OHLC and OLHC controls verify different allowed TP orderings. Explicit
 closeout, arbitrary imported inventory and the remaining general
 execution and action authority requirements stay OPEN.
+
+## Committed FX in native risk reports after restore /49
+
+[Report](COMMITTED_STREAM_RISK_REPORT.md) and [result](committed_stream_risk_result.json)
+advance R1, R2, R4, R5, R6, R7, R8 and R10. An opted-in diagnostic reads
+the actual committed native prices after append and fresh restore. Paired
+isolated and cross owners maintain independent inventory and use the same
+market and causal liquidity. General margin, venue execution, async
+settlement and imported attribution remain OPEN.

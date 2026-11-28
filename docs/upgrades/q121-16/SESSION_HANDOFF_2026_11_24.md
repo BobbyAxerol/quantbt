@@ -1,5 +1,12 @@
 # Session Handoff: Q121 Local Acceptance
 
+**Committed FX for native financial stream risk /49, 28 November 2026 UTC.**
+[Report](COMMITTED_STREAM_RISK_REPORT.md), [result](committed_stream_risk_result.json) and [admission](COMMITTED_STREAM_RISK_ADMISSION.md).
+A restored pending IOC used newly committed native FX while the previous
+diagnostic retained an obsolete caller rate. The opted-in report now reads
+the same committed observation frontier. Compare fresh cross/isolated
+restores and the no-FX controls. General execution remains OPEN.
+
 **Native chronological callback source windows /48, 28 November 2026 UTC.**
 [Report](NATIVE_BAR_SOURCE_WINDOW_REPORT.md), [result](native_bar_source_window_result.json) and [admission](NATIVE_BAR_SOURCE_WINDOW_ADMISSION.md).
 Compare the original fixed-window books and stream refusal with the

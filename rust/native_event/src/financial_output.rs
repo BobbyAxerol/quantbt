@@ -101,6 +101,7 @@ pub struct FinancialReplayOutputCore {
     #[pyo3(get)]
     pub product_risk_base_nav: Option<f64>,
     pub(crate) financial_risk: Option<quantbt_engine::account::risk::RiskReportV1>,
+    pub(crate) financial_risk_uses_committed_prices: bool,
     pub(crate) order_execution: Option<quantbt_engine::orders::execution_v1::OrderExecutionOutputV1>,
 }
 
@@ -173,6 +174,7 @@ impl FinancialReplayOutputCore {
             product_risk_as_of:None,product_risk_event_id:None,product_risk_base_nav:None,
             product_profile_meta:vec![],product_profile_strike:vec![],
             financial_risk:None,
+            financial_risk_uses_committed_prices:false,
             order_execution:None,
         };
         if let Some(valuation) = valuation {
@@ -458,7 +460,13 @@ impl FinancialReplayOutputCore {
         readonly(py, self.liquidity_counts.clone())
     }
     fn risk_summary<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, pyo3::types::PyDict>>> {
-        self.financial_risk.as_ref().map(|risk| crate::risk_output::report(py, risk)).transpose()
+        self.financial_risk.as_ref().map(|risk| {
+            let report = crate::risk_output::report(py, risk)?;
+            if self.financial_risk_uses_committed_prices {
+                report.set_item("actual_price_basis", "committed_carry_prices_v2")?;
+            }
+            Ok(report)
+        }).transpose()
     }
     #[getter]
     fn risk_unit_keys<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<u32>> {

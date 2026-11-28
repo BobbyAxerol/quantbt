@@ -57354,6 +57354,16 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Committed FX for native financial stream risk /2026-11-28UTC.**
+[Admission](../docs/upgrades/q121-16/COMMITTED_STREAM_RISK_ADMISSION.md),
+[report](../docs/upgrades/q121-16/COMMITTED_STREAM_RISK_REPORT.md) and
+[result](../docs/upgrades/q121-16/committed_stream_risk_result.json).
+Opt-in native V2 reporting uses the owner's causally committed price basis.
+One restored pooled IOC rejects at appearance of FX recovery before actual
+arrival. Its isolated peer executes one lot at 60 and reconciles cash and
+positions in the settlement currency. R1/R2/R4/R5/R6/R7/R8/R10 advance.
+General outcome, restore and native execution remain OPEN.
+
 **Native chronological callback source windows /2026-11-28UTC.**
 [Admission](../docs/upgrades/q121-16/NATIVE_BAR_SOURCE_WINDOW_ADMISSION.md),
 [report](../docs/upgrades/q121-16/NATIVE_BAR_SOURCE_WINDOW_REPORT.md) and

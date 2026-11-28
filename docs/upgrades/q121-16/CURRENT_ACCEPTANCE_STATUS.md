@@ -1,5 +1,12 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+**Committed FX for native financial stream risk /49, 28 November 2026 UTC.**
+[Report](COMMITTED_STREAM_RISK_REPORT.md), [result](committed_stream_risk_result.json) and [admission](COMMITTED_STREAM_RISK_ADMISSION.md).
+The opt-in risk report uses the stream's committed native marks and FX.
+Isolated and pooled cross owners can run together against the same market
+and keep separate positions, settlement cash and results. General native
+margin and action authority remain OPEN.
+
 **Native chronological callback source windows /48, 28 November 2026 UTC.**
 [Report](NATIVE_BAR_SOURCE_WINDOW_REPORT.md), [result](native_bar_source_window_result.json) and [admission](NATIVE_BAR_SOURCE_WINDOW_ADMISSION.md).
 An explicit fresh-flat Rust V4/V5 callback source window now supports

@@ -253,6 +253,15 @@
       "status": "CLOSED_SCOPED_CURRENT_CAPABILITY_WITH_RETAINED_PROFILE_LIMITS"
     }
   ],
+  "committed_stream_risk": {
+    "full_inherited_custody_passed": false,
+    "report": "docs/upgrades/q121-16/COMMITTED_STREAM_RISK_REPORT.md",
+    "result": "docs/upgrades/q121-16/committed_stream_risk_result.json",
+    "result_sha256": "a3cd3bb094e04bce651e4d94a92b0844b2ee1a6e5a5c1d39588b9e74fd272226",
+    "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "completed_evidence": {
     "installed_rosters": {
       "currently_installed": false,

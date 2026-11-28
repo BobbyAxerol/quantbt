@@ -3,6 +3,21 @@ use super::*;
 use super::observations::project_prices;
 
 impl CarrySessionV1 {
+    /// Read risk against this owner's committed quotes at the report frontier.
+    /// The diagnostic template retains its own policies and price age limits.
+    pub fn assess_committed_order_risk_v2(
+        &self, template: &RiskRequestV1,
+    ) -> FinancialResult<RiskReportV1> {
+        if !self.live_order_risk_v2() || template.frame.as_of != self.frame.as_of {
+            return invalid("committed risk report requires live V2 prices at the current frontier");
+        }
+        let mut request = template.clone();
+        request.frame = Self::project_live_risk_frame_v2(
+            &template.frame, &self.frame, self.frame.as_of,
+        )?;
+        assess_risk_v1(&self.account, &request, &self.liquidity_ladder()?)
+    }
+
     pub(in crate::account::carry::orders) fn live_order_risk_v2(&self) -> bool {
         self.order_execution.as_ref().is_some_and(|order|
             order.risk_observations == Some(OrderRiskObservationSourceV1::CommittedCarryPricesV2))
