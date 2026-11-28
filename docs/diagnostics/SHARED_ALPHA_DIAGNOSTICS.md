@@ -290,6 +290,21 @@ The qualified legacy pct-equity profile uses the existing daily
 return reducer and keeps capital continuous across each year or
 regime boundary. [Qualification](../upgrades/ri/ri-mode5-continuous-readback.md)
 
+#### Chronological cross-fit of retained candidates
+
+`ResearchDecisionReport.compare_crossfit` reads an exact catalog-bound
+development plan and outcome roster. Register the ordered candidate bank,
+partition, disjoint origin windows and chronological split before the
+observations. The report chooses the static and state winners using only
+labels available strictly before the split, with the registered bank order
+breaking ties. It scores the frozen choices on later origins using the
+shared mean net simple return objective.
+
+The signed full-origin result retains terminal returns. Failed or absent
+operands block that result and remain visible beside any descriptive paired
+subset. This report uses the current grant and consumes zero confirmation
+looks. [RI cross-fit qualification](../upgrades/ri/ri-next-local-p09-crossfit-and-confirmation.md)
+
 #### Bounded reduction of a retained Mode 5 bank
 
 Register `register_mode5_reduction(owner, study, archive_witness=...,

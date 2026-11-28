@@ -1,0 +1,222 @@
+{
+  "schema": "quantbt.ri.next_local_crossfit_receipt.v1",
+  "phase": "ri-next-local-p09-crossfit-and-confirmation",
+  "status": "SCOPED_COMPLETE",
+  "recorded_at": "2026-11-28T23:14:20.494084+00:00",
+  "steps": [
+    {
+      "step": 41,
+      "status": "SCOPED_PASS",
+      "observed": "Exact Mode 5 continuous attempt, candidate, partition, objective and separately retained native capture joins."
+    },
+    {
+      "step": 42,
+      "status": "SCOPED_PASS",
+      "observed": "Independent Decimal oracle and causal frozen selector produce signed full-cohort mean -0.525."
+    },
+    {
+      "step": 43,
+      "status": "SCOPED_PASS",
+      "observed": "Terminal loss retained; failed outcome blocks full effect and common-mask result remains descriptive."
+    },
+    {
+      "step": 44,
+      "status": "SCOPED_PASS",
+      "observed": "Frozen C0/C1 protocol and one-look metadata verified, ten external bindings remain empty."
+    },
+    {
+      "step": 45,
+      "status": "SCOPED_PASS",
+      "observed": "Published original chronological support blocker and zero-look independent disposition."
+    }
+  ],
+  "approval": {
+    "local": "APPROVED",
+    "further_local": false,
+    "phase_10": "ADVANCE_APPROVED",
+    "separate": [
+      "fresh financial replay",
+      "holdout",
+      "CI",
+      "merge",
+      "release"
+    ]
+  },
+  "baseline": {
+    "ri": "4f571ebc956127ee7ea61873d56d0e49ffb98ced",
+    "q121": "04333d69a1866bab73e4eaa3765799fa541f2df6",
+    "source": "80d3431a6cb9ad45f5205bd82cfe4d37fa0deab8",
+    "tree": "6aea55e43156987a695d1f0e5b540bcef80a797f",
+    "source_pack": {
+      "sha256": "2de7c84c334ab94f6123a728d0d3a484fd607cda896156cf2957ec5821fa3b75",
+      "bytes": 1420285,
+      "candidate_commit": "80d3431a6cb9ad45f5205bd82cfe4d37fa0deab8",
+      "candidate_tree": "6aea55e43156987a695d1f0e5b540bcef80a797f",
+      "exact_parents": [
+        "04333d69a1866bab73e4eaa3765799fa541f2df6",
+        "4f571ebc956127ee7ea61873d56d0e49ffb98ced"
+      ]
+    }
+  },
+  "parallel": {
+    "terminal": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/physical-action-fx-receipts-62/exit-custody.json",
+      "sha256": "5651012d418d6c0edb5097f9db5f46a5957f90d4b4442364bc582f421e30ee87"
+    },
+    "shared_path": "upgrade/implement.md",
+    "hunks": "DISJOINT",
+    "owners": [
+      "Q121 native funding",
+      "WFO/Mode 5 original observations and schedule",
+      "RI read-side comparison"
+    ],
+    "inherited": {
+      "status": "OPEN",
+      "missing": 15988,
+      "changed": 3
+    }
+  },
+  "admission": {
+    "path": "upgrade/private/ri/RI-06/next-local-crossfit-01/attempt-001/admission.json",
+    "sha256": "76bcd9a07e64f8562c7081d2a3e45767db9e3b528c6d72fae60b3137636a8024"
+  },
+  "verification": {
+    "source_tests": 12,
+    "test_log": {
+      "path": "upgrade/private/ri/RI-06/next-local-crossfit-01/attempt-001/logs/source-tests-final.log",
+      "sha256": "d867aa2f05ae0888a4c860c62941e07ec54400fbb3ce5f1ca19b4c33f88c8fe4"
+    },
+    "cold": {
+      "path": "upgrade/private/ri/RI-06/next-local-crossfit-01/attempt-001/retained-control/source-crossfit.json",
+      "sha256": "ca45b54ca0da1c13720070e146a9922d044dcd10f41635b324e3709abf1abd59"
+    },
+    "failed_collection": {
+      "path": "upgrade/private/ri/RI-06/next-local-crossfit-01/attempt-001/logs/source-tests.log",
+      "sha256": "0cb94c55fa9c2aaff9bb016a4889ecfb7fbc5a40b6f824cd1e12195b028c6095"
+    },
+    "installed_status": "CARRY_TO_FINAL_PACKAGE",
+    "original": {
+      "bank": "add532990d79ff9e27ec532f2229b6b324513906400b01a8ddaf25c36a0a995d",
+      "duplicate_attempts": 1,
+      "evaluation_state": "later",
+      "evaluations": 3,
+      "ledger": "69bd0124c5fe66b0a0eba2dd1830d3250e92fce0e30bc0996f4990bdb9496861",
+      "objective": {
+        "direction": "maximize",
+        "metric_id": "net_simple_mean.v1",
+        "unit": "decimal_return"
+      },
+      "original_reduced_live": false,
+      "partition": "5c1f1991b26a1784a5be5f7e522724e0c52edd89512727b4c2e3e573656b9daa",
+      "source_cutoff_ns": 1610845200000000001,
+      "split_ns": 1609455600000000000,
+      "status": "UNAVAILABLE_ORIGINAL_CHRONOLOGICAL_SUPPORT",
+      "train_state": "earlier",
+      "training_and_evaluation_counts": [
+        16,
+        16
+      ],
+      "trial_attempts": 4,
+      "unqualified": [
+        "LATER_STATE_ABSENT_FROM_TRAINING",
+        "NO_ORIGINAL_PER_ORIGIN_MATURED_LABEL_ROSTER_FOR_CROSSFIT"
+      ]
+    },
+    "native_capture": {
+      "call": "2",
+      "candidate_ids": [
+        "18446744073709551615",
+        "9007199254740992",
+        "9007199254740993"
+      ],
+      "row_count": 6,
+      "switch_scope": "SEPARATE_RESET_BANK_FINAL_EQUITY"
+    },
+    "signed_control": "-0.525",
+    "confirmation": {
+      "disposition": "BLOCKED_EXTERNAL_EVIDENCE",
+      "distinct_synthetic_origins": 5,
+      "family": "ri-mode4-calendar-efficiency-v1",
+      "holdout_looks": 0,
+      "missing": [
+        "evaluation_manifest_id",
+        "evaluation_source_sha256",
+        "covered_utc_interval",
+        "registered_origins",
+        "cutoff_utc",
+        "untouched_attestation_id",
+        "current_grant_id",
+        "permitted_development_manifests_and_eligible_revisions",
+        "independent_reviewer",
+        "reviewer_admission_id"
+      ],
+      "outcomes": 0,
+      "protocol": "6398f832dd9d79170fb992287e3663d8bfe282a1c27ba7ada635fdb87267ca05"
+    },
+    "new_replay_runs": 0,
+    "new_optimizer_runs": 0
+  },
+  "cleanup": {
+    "receipt": {
+      "path": "upgrade/private/ri/RI-06/next-local-crossfit-01/attempt-001/custody.json",
+      "sha256": "482de2770186b402bdf4e00733a1496cd8055da82aad4f04412a5b7fa4b47527"
+    },
+    "status": "PASS",
+    "after": {
+      "bytes": 5439148032,
+      "inodes": 5559101
+    },
+    "observed_free_bytes": 40148992,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 66,
+    "retained_bytes": 1657078
+  },
+  "technical_debt": [
+    {
+      "owner": [
+        "RI-06",
+        "RI-07"
+      ],
+      "status": "OPEN",
+      "item": "Broader multi-block cross-fitting, refit uncertainty and procedure definition."
+    }
+  ],
+  "gaps": [
+    {
+      "owner": [
+        "WFO",
+        "Mode 5"
+      ],
+      "status": "OPEN",
+      "item": "Same-partition chronological label roster with overlapping state support and exact maturity."
+    },
+    {
+      "owner": [
+        "data owner",
+        "access owner",
+        "independent reviewer"
+      ],
+      "status": "OPEN",
+      "items": [
+        "evaluation_manifest_id",
+        "evaluation_source_sha256",
+        "covered_utc_interval",
+        "registered_origins",
+        "cutoff_utc",
+        "untouched_attestation_id",
+        "current_grant_id",
+        "permitted_development_manifests_and_eligible_revisions",
+        "independent_reviewer",
+        "reviewer_admission_id"
+      ]
+    },
+    {
+      "owner": [
+        "Q121"
+      ],
+      "status": "OPEN",
+      "item": "Inherited custody."
+    }
+  ],
+  "next_phase": "ri-next-local-p10-acceptance-custody"
+}

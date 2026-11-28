@@ -63732,6 +63732,38 @@ RI-05/11 own the diagnostic joins. Phase 9 has advance approval.
 [Guide §7.8](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
 V12-13/18/24–26.
 
+**Admission.** Steps 41–45 have advance approval. Read the exact
+original Mode 5 continuous bank, owner capture and partition. The
+recorded earlier/later partition may lack a trainable cell at the
+chronological split. Preserve that blocker and use a separate
+literal complete-cohort signed control, with an adverse terminal
+origin and a missing operand. Freeze the selection and its label
+cutoff, keep full-origin status independent of a common mask, and
+review all ten confirmation bindings as metadata only.
+
+RI `4f571eb` and terminal Q121 `/62` (`04333d6`) were reviewed.
+Q121 owns pending product funding, risk input and settlement clocks.
+Mode 5 and the WFO owner retain the exact observations and sampler.
+RI owns the read-side chronology and signed comparison. Stage Q121
+first and keep the unified plan hunks separate. One worker, 48 MiB
+incremental including 8 MiB retained, 1 GiB RSS, 240 s per command,
+5 GiB reserve. Scratch is isolated source, indexing and tests.
+No new optimizer, financial replay or confirmation look is admitted.
+
+**Local exit recorded 2026-11-28.** Steps 41–45 are `SCOPED_COMPLETE`.
+Original Mode 5 retains 16 earlier and 16 later intervals, three
+candidates and a duplicate. The missing training support leaves
+its signed result open. The separate registered control has a
+full-cohort gap of −0.525 and preserves a terminal loss. The
+failed-operand control leaves only a descriptive common pair.
+All ten C0/C1 confirmation bindings remain open. Source passed
+12 tests and its readback on Q121 `/62`. Installed verification
+carries to phase 10. Cleanup verified 66 paths and left zero
+scratch. WFO, data, access and reviewer owners retain the
+original and independent gates. Phase 10 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-next-local-p09-crossfit-and-confirmation.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-next-local-p09-crossfit-and-confirmation.json)
+
 <a id="ri-next-local-p10-acceptance-custody"></a>
 #### Phase 10 — RI-12 acceptance and inherited custody handoff
 

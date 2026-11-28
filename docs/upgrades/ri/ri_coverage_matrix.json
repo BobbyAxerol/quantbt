@@ -1897,6 +1897,39 @@
         "steps.4.status": "SCOPED_PASS"
       },
       "level": "SCOPED"
+    },
+    "next-local-chronological-crossfit": {
+      "receipt": "docs/upgrades/ri/ri-next-local-p09-crossfit-and-confirmation.json",
+      "receipt_sha256": "2953ac2dbceb774e1f81200fb7a7fa441427bf4543ae1cd9ac8a9f7832082f5b",
+      "source_artifact_pins": {
+        "baseline": {
+          "ri": "4f571ebc956127ee7ea61873d56d0e49ffb98ced",
+          "q121": "04333d69a1866bab73e4eaa3765799fa541f2df6",
+          "source": "80d3431a6cb9ad45f5205bd82cfe4d37fa0deab8",
+          "tree": "6aea55e43156987a695d1f0e5b540bcef80a797f",
+          "source_pack": {
+            "sha256": "2de7c84c334ab94f6123a728d0d3a484fd607cda896156cf2957ec5821fa3b75",
+            "bytes": 1420285,
+            "candidate_commit": "80d3431a6cb9ad45f5205bd82cfe4d37fa0deab8",
+            "candidate_tree": "6aea55e43156987a695d1f0e5b540bcef80a797f",
+            "exact_parents": [
+              "04333d69a1866bab73e4eaa3765799fa541f2df6",
+              "4f571ebc956127ee7ea61873d56d0e49ffb98ced"
+            ]
+          }
+        },
+        "cold": "ca45b54ca0da1c13720070e146a9922d044dcd10f41635b324e3709abf1abd59"
+      },
+      "path": "ResearchDecisionReport.compare_crossfit and read-only confirmation metadata",
+      "contract_profile": "Frozen synthetic and separate original Mode 5 bank/capture and C0/C1 metadata",
+      "data_role": "development only",
+      "oracle": "Two later origins -1.05 and 0, mean -0.525; missing keeps denominator; ten external confirmation bindings empty",
+      "observed": "12 current source tests and independent original identity readback, zero outcome/holdout access",
+      "exact_receipt_pointers": {
+        "steps.1.status": "SCOPED_PASS",
+        "steps.3.status": "SCOPED_PASS"
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -6480,7 +6513,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "ri-07-evidence-report:0",
-        "research-forward"
+        "research-forward",
+        "next-local-chronological-crossfit"
       ],
       "open_items": {
         "owners": [
@@ -6495,7 +6529,8 @@
         },
         "prior_open_receipts": []
       },
-      "guide_gate": "P0"
+      "guide_gate": "P0",
+      "crossfit_scope": "One frozen chronological development split. Authentic broader Mode 5 labels and separate confirmation remain open."
     },
     {
       "id": "V12-14",
@@ -6631,10 +6666,12 @@
         "RI-07"
       ],
       "expected": "P1 | Cross-fitted selection gap | Train-selected winners đánh giá later; quantity có thể âm và không bị clamp thành nonnegative oracle.",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "next-local-chronological-crossfit"
+      ],
       "open_items": {
         "owners": [
           "RI-06",
@@ -6648,7 +6685,8 @@
           "ri-06-evidence-report"
         ]
       },
-      "guide_gate": "P1"
+      "guide_gate": "P1",
+      "crossfit_scope": "One frozen chronological development split. Authentic broader Mode 5 labels and separate confirmation remain open."
     },
     {
       "id": "V12-19",
@@ -6825,7 +6863,8 @@
         "mode4-application",
         "confirmation-engineering",
         "current-controls",
-        "independent-frozen-metadata-only"
+        "independent-frozen-metadata-only",
+        "next-local-chronological-crossfit"
       ],
       "open_items": {
         "owners": [
@@ -6843,7 +6882,8 @@
           "ri-11-quick-report"
         ]
       },
-      "guide_gate": "P1"
+      "guide_gate": "P1",
+      "crossfit_scope": "One frozen chronological development split. Authentic broader Mode 5 labels and separate confirmation remain open."
     },
     {
       "id": "V12-25",
@@ -6860,7 +6900,8 @@
       "evidence": [
         "confirmation-engineering",
         "current-controls",
-        "independent-frozen-metadata-only"
+        "independent-frozen-metadata-only",
+        "next-local-chronological-crossfit"
       ],
       "open_items": {
         "owners": [
@@ -6876,7 +6917,8 @@
           "ri-11-quick-report"
         ]
       },
-      "guide_gate": "P1"
+      "guide_gate": "P1",
+      "crossfit_scope": "One frozen chronological development split. Authentic broader Mode 5 labels and separate confirmation remain open."
     },
     {
       "id": "V12-26",
@@ -6895,7 +6937,8 @@
         "observer",
         "mode4-pair",
         "mode4-application",
-        "confirmation-engineering"
+        "confirmation-engineering",
+        "next-local-chronological-crossfit"
       ],
       "open_items": {
         "owners": [
@@ -6913,7 +6956,8 @@
           "ri-11-quick-report"
         ]
       },
-      "guide_gate": "P1"
+      "guide_gate": "P1",
+      "crossfit_scope": "One frozen chronological development split. Authentic broader Mode 5 labels and separate confirmation remain open."
     },
     {
       "id": "V12-27",
