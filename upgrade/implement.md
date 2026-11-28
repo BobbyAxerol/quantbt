@@ -63301,8 +63301,8 @@ gates keep their recorded dispositions.
 <a id="ri-next-local-goal-10x5"></a>
 ### RI additional local goal — Ten phases, fifty steps
 
-**Status** `APPROVED / IN_PROGRESS`. The owner approved all ten phases and
-fifty steps. Phase 1 starts after the [conformance package](#ri-follow-on-ten-phases)
+**Status** `SCOPED_COMPLETE / ORIGINAL_GATES_OPEN`. All ten phases and
+fifty approved local steps have exact results and separate commits. Phase 1 starts after the [conformance package](#ri-follow-on-ten-phases)
 local handoff `6b80297`. Holdout, new
 replay, CI, merge and release still need separate approvals.
 Reuse a receipt only where source, artifact, profile, clock, cohort,
@@ -63777,3 +63777,51 @@ original and independent gates. Phase 10 has advance approval.
 [Guide §12](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) ·
 [Guide §13](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
 ACC-01/02/06, V12-59/62/64.
+
+**Admission.** Steps 46–50 have advance approval. Bind each guide row
+and historical machine receipt to the exact bytes and verify the
+public diagnostic changes across the integrated source, direct wheel
+and sdist-rebuilt wheel. Check default and rollback compatibility.
+Run a matched Quick readback with identical retention against the
+prior and new core wheels. Verify the inherited gap roster against
+the exact Q121 owner receipts inside the repository. The guide and
+workstation custodians retain the original missing bytes.
+
+RI `8f6b6d1` and terminal Q121 `/62` (`04333d6`) were reviewed.
+The active Q121 product-funding work shares transport, actor
+receipt and recognition contracts. Q121 owns those producer
+facts. RI owns the current read-side differential and coverage
+decisions. Stage the accepted Q121 base before the RI source.
+The only common tracked path is the unified plan, with disjoint
+hunks. Use serial disk-bounded source, producer and consumer lanes
+and keep the 5 GiB reserve. Candidate packages, logs and original
+artifacts remain protected. The reviewed scratch comprises the
+isolated Git index and source, build intermediates and retired
+isolated extractions. No replay, optimizer, holdout or CI is admitted.
+
+**Local exit recorded 2026-11-28.** Steps 46–50 are `SCOPED_COMPLETE`.
+All 50 steps have audited local dispositions. The exact Q121 /62
+candidate passed the same 136 checks on source and both installed
+core artifacts. Wheel and sdist-rebuilt wheel SHA-256 match. Recovery
+and cross-fit installed carry is closed. The exact prior core
+reopens the same three dossiers and WFO defaults. A fixed Quick
+trial retained 7,170 bytes with equal work and output hashes.
+The guide matrix has 201 scoped and 15 unestablished rows.
+
+Original custody recovery stays open for 15,988 missing and three
+changed paths. Native account and observer proofs, broader capture
+identity, the full reactive account and independent confirmation
+remain with their owners. The latter has zero looks. Q121 owns the
+in-flight product-funding producer contract. RI owns the local
+diagnostics handoff on terminal /62. At integration, proceed from
+the accepted Q121 producer before RI and requalify affected claims.
+
+Final cleanup verified 195 protected paths, recorded 29,216,768
+observed free bytes and left zero scratch. **Debt** remains for
+broader performance, clock, campaign and profile qualification.
+**Approvals** for holdout, fresh financial replay, optimizer, CI,
+merge and release are separate. There is no further approved
+local phase in this package.
+[Phase report](../docs/upgrades/ri/ri-next-local-p10-acceptance-custody.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-next-local-p10-acceptance-custody.json) ·
+[Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json)

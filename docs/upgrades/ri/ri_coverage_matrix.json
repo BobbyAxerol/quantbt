@@ -1930,6 +1930,35 @@
         "steps.3.status": "SCOPED_PASS"
       },
       "level": "SCOPED"
+    },
+    "next-local-acceptance-and-custody": {
+      "receipt": "docs/upgrades/ri/ri-next-local-p10-acceptance-custody.json",
+      "receipt_sha256": "6a45e42414305c7bc41082c9359fdb5d1842598092fbe7cdadbf1656b5f69d23",
+      "source_artifact_pins": {
+        "baseline": {
+          "q121": "04333d69a1866bab73e4eaa3765799fa541f2df6",
+          "source": "52a11fbdbcd69c4dbc41566e41a145afc75ba9f2",
+          "tree": "22505abdbe3af212358fdcba09b5796915bf2b84"
+        },
+        "sources": {
+          "wheel": "48979f6b4fed1d5548230bba246c48c8d0b5b465f47caec15b4a9da197e0c696",
+          "sdist": "27d5d80c4d92bdf36ca2e76befd78495bf674016d290b56a218fe4dc263a5faa",
+          "sdist-wheel": "48979f6b4fed1d5548230bba246c48c8d0b5b465f47caec15b4a9da197e0c696"
+        }
+      },
+      "path": "QuantBTDiagnostics quick, recovery, cross-fit and APF public diagnostic readbacks",
+      "contract_profile": "Affected integrated /62 local source/core consumers and exact prior core rollback",
+      "data_role": "development engineering, literal controls and previously authorized archive readback",
+      "oracle": "Three matched test-id rosters, canonical report bytes, legacy dossier digest and owner custody roster",
+      "observed": "136 tests on each source/install, byte-identical candidate wheels, matching bounded Quick retained output",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_COMPLETE",
+        "approved_steps.qualified_local": 50,
+        "verification.tests_each": 136,
+        "verification.byte_identical_wheels": true,
+        "verification.benchmark.output.retained_output_bytes": 7170
+      }
     }
   },
   "requirements": [
@@ -4793,7 +4822,8 @@
       "scope_class": "REUSE_REQUIRED",
       "evidence": [
         "baseline",
-        "follow-on-differential-local-qualification"
+        "follow-on-differential-local-qualification",
+        "next-local-acceptance-and-custody"
       ],
       "open_items": {
         "owners": [
@@ -4805,7 +4835,8 @@
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
         "prior_open_receipts": [],
-        "differential_scope": "Source, wheel and rebuilt wheel exact across local supported profiles; release qualification requires broader scope."
+        "differential_scope": "Source, wheel and rebuilt wheel exact across local supported profiles; release qualification requires broader scope.",
+        "next_local_acceptance_scope": "Exact /62 source, both offline core consumers and scoped owner custody documented. Broader release open."
       },
       "ri01_evidence_refs": [
         "RI-01/QUICK_PROTOCOL"
@@ -4825,7 +4856,8 @@
       "scope_class": "REUSE_REQUIRED",
       "evidence": [
         "baseline",
-        "follow-on-differential-local-qualification"
+        "follow-on-differential-local-qualification",
+        "next-local-acceptance-and-custody"
       ],
       "open_items": {
         "owners": [
@@ -4837,7 +4869,8 @@
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
         "prior_open_receipts": [],
-        "differential_scope": "Current default and optional local routes pass exact artifact and original archive comparison."
+        "differential_scope": "Current default and optional local routes pass exact artifact and original archive comparison.",
+        "next_local_acceptance_scope": "Exact serial admission, cleanup and measured local resource envelope; existing WFO defaults preserved."
       },
       "ri01_evidence_refs": [
         "RI-01/ADMISSION_CUSTODY"
@@ -4949,7 +4982,8 @@
         "current-controls",
         "public-mode5-reset",
         "public-mode5-continuous",
-        "follow-on-differential-local-qualification"
+        "follow-on-differential-local-qualification",
+        "next-local-acceptance-and-custody"
       ],
       "open_items": {
         "owners": [
@@ -4960,7 +4994,8 @@
         },
         "prior_open_receipts": [],
         "mode5_scope": "Public descriptive reset and continuous legacy pct-equity readbacks are qualified. Additional providers and regime-conditioned selection remain open.",
-        "differential_scope": "Denied data rights, stale publication, incompatible checkpoint and missing stress data reach their scoped verdict gates."
+        "differential_scope": "Denied data rights, stale publication, incompatible checkpoint and missing stress data reach their scoped verdict gates.",
+        "next_local_acceptance_scope": "Same 136 affected cases and outcome dispositions on source, wheel and rebuilt wheel; prior dossier bytes reopen."
       }
     },
     {
@@ -8087,7 +8122,8 @@
         "apf-package",
         "current-controls",
         "public-mode5-reset",
-        "follow-on-frozen-mode5-runtime"
+        "follow-on-frozen-mode5-runtime",
+        "next-local-acceptance-and-custody"
       ],
       "open_items": {
         "owners": [
@@ -8105,7 +8141,8 @@
           "ri-11-quick-report"
         ],
         "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open.",
-        "frozen_runtime_scope": "Same four attempts, 2304 marks and 4579 checkpoint bytes on both worker counts; observed RSS/time and stop/resume statuses retained."
+        "frozen_runtime_scope": "Same four attempts, 2304 marks and 4579 checkpoint bytes on both worker counts; observed RSS/time and stop/resume statuses retained.",
+        "next_local_acceptance_scope": "Fixed Quick workload keeps 7170 output bytes, one normalization, eleven cache hits and zero financial replays."
       },
       "guide_gate": "P1"
     },
@@ -8302,7 +8339,8 @@
         "public-mode5-reset",
         "follow-on-dossier-publication",
         "follow-on-differential-local-qualification",
-        "next-local-six-family-usability"
+        "next-local-six-family-usability",
+        "next-local-acceptance-and-custody"
       ],
       "open_items": {
         "owners": [
@@ -8318,7 +8356,8 @@
         "prior_open_receipts": [],
         "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open.",
         "dossier_publication_scope": "Installed tables, digests and null reasoning all retained. Broader family scope remains open.",
-        "differential_scope": "Output-to-verdict chain verified on installed Quick, Research, APF and frozen runtime fixtures; original families remain open."
+        "differential_scope": "Output-to-verdict chain verified on installed Quick, Research, APF and frozen runtime fixtures; original families remain open.",
+        "next_local_acceptance_scope": "Affected recovery, cross-fit, Quick and APF evidence-to-verdict tests verified on both installations."
       },
       "guide_gate": "P1",
       "ri01_evidence_refs": [
