@@ -62360,3 +62360,286 @@ or a separately approved owner disposition.
 [Pilot registry](../docs/upgrades/ri/ri_pilot_registry.json) ·
 [Requirement register](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#v12-acceptance) ·
 [Custody checkpoint](#ri-open-evidence-48).
+
+<a id="ri-follow-on-ten-phases"></a>
+### RI follow-on conformance — Ten proposed phases, fifty steps
+
+**Status** `PROPOSED / OWNER_APPROVAL_PENDING`. This package begins after
+the active local package records its exit and any external blockers.
+At proposal, RI `24be82c` has verified commits for active phases 1–3
+and phase 4 in progress. The register has 216 rows, with 125 carrying
+scoped evidence and 91 without established conformance evidence. Refresh
+the applicable rows at each admission. Reuse existing exact receipts
+where they satisfy the same contract, and record the remaining assertion
+before adding a check.
+[Active package](#ri-next-ten-phases) ·
+[Requirement register](../docs/upgrades/ri/ri_coverage_matrix.json) ·
+[Guide delivery levels](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#v12-delivery)
+
+**Parallel checkpoint.** At planning, Q121 /49 `4ec2901` is the latest
+terminal source checked. The pending shared spot package work touches the
+public exports, action/order/stream/package paths, and the unified plan.
+Its package ownership and committed account facts can affect phases 1,
+4, 7 and 10. Q121 owns those producers and the native artifact. The WFO
+owner owns scheduling, scoring and checkpoint semantics used in phases
+5, 6 and 9. RI owns evidence projection, report publication and the
+conformance receipts. Recheck file, symbol, contract and handoff overlap
+before editing, syncing or committing. Record the checkpoint, owner
+and integration order. Bring in the applicable terminal-qualified Q121
+changes first, layer RI, and rerun affected checks. Record guide/source
+differences with the exact binding and proposed adaptation.
+[Q121 handoff](../docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md) ·
+[Workspace rules](../AGENTS.md#parallel-upgrades-and-phase-review)
+
+**Approval and phase reports.** One approval may cover phases 1–10 and
+steps 1–50 of this package for local engineering. At each phase exit
+record scope, exact source and artifact IDs, expected and observed
+checks, status, debt and evidence gaps with owners, any approval still
+needed, and the next phase's readiness. Commit each verified phase
+separately. Continue independent approved steps when an original or
+owner decision is pending. Affected claims stay open. A new methodology
+or default, changed acceptance threshold, production policy activation,
+holdout access, CI, merge and publication require separate approval.
+The active package owns the frozen C0/C1 holdout, original physical
+replay, native size risk, pilot admission and inherited custody gates.
+
+**Proposed budgets.** Keep 5 GiB free above each measured forecast and
+check free inodes. Use one build at a time. Phases 1–5, 7 and 8 reserve
+up to 320 MiB incremental disk, including 64 MiB retained, with 1 GiB
+RSS and 240 s per command. Phase 6 allows at most four named arms,
+448 MiB including 96 MiB retained, 1 GiB RSS and 480 s per command.
+Phase 9 allows two workers only for its admitted comparison, with
+448 MiB including 96 MiB retained, 2 GiB aggregate RSS and 480 s.
+Phase 10 uses the same disk and RSS ceilings and 600 s per command.
+Use one numeric worker elsewhere. Freeze workload, exact fixtures,
+tolerances, attempts and cleanup inventory before execution. Retain
+logs, failures, exact artifacts and original evidence with verified
+hashes, and record actual free-space and inode changes. Use affected
+source and installed paths for public contract changes and cross-check
+the final affected artifacts in phase 10.
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+<a id="ri-follow-on-p01-populations"></a>
+#### Phase 1 — RI-02/04/05 cross-output population and evidence lineage
+
+1. Freeze one completed account and its existing execution, campaign
+   and action exports, with denominator, currency, owner and cutoff.
+2. Trace each output to its own eligible population through existing
+   preflight and catalog contracts. Preserve the common account ID
+   where the source proves it.
+3. Reconcile observed counts and amounts for account, execution,
+   closed-trade and action views using independent expected rows.
+4. Exercise archive omissions, cross-scope aliasing and contradictory
+   identifiers on cold and warm calls. Verify the affected output
+   abstains and eligible sibling outputs retain their values.
+5. Publish the source-to-output ledger, observed failure reasons and
+   applicable installed parity.
+
+**Exit.** Each supported denominator and output scope is reproducible
+from the admitted source, and each unavailable view has its own reason.
+[Canonical evidence and roles](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
+[Outcome validity](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s04) ·
+V12-02/04/05/07.
+
+<a id="ri-follow-on-p02-provider-vintages"></a>
+#### Phase 2 — RI-02/03 provider thresholds, namespaces and data vintages
+
+6. Register one prior-only percentile threshold recipe and one
+   descriptive calendar preset with its own role and revision.
+7. Verify tied observations, empty histories, future-extreme mutation
+   and the exact past sample used at each threshold.
+8. Verify an explicit namespace remapping across a retained model
+   revision. Keep provider revision, label mapping and actual state
+   transitions separately observable.
+9. Admit a retained point-in-time revision control for universe
+   membership or predicted versus final inputs. Verify missing or stale
+   values remain visible at the original cutoff.
+10. Check readback, disclosure and scope on admitted routes, then record
+    the threshold and vintage witnesses and unsupported provider inputs.
+
+**Exit.** Independent controls reproduce threshold eligibility and
+distinguish a namespace revision from an observed market transition.
+[State tapes and transparent providers](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s03) ·
+TAG-01/04/07/09, V12-29.
+
+<a id="ri-follow-on-p03-economic-risk"></a>
+#### Phase 3 — RI-04 conditional tails, concentration and regime mix
+
+11. Freeze canonical return and PnL inputs for one admitted continuous
+    account, with declared units, masks and state weights.
+12. Qualify conditional Sharpe, Sortino, Omega and eligible profit-factor
+    definitions through the existing metric contracts. Verify zero
+    variance, short support and denominator failures.
+13. Verify expected shortfall with tied values and fractional boundary
+    mass. Check positive and loss concentration on eligible
+    populations, including all-loss and unfinished controls.
+14. Evaluate one explicit composition scenario and one chronology
+    control. Reconcile mixture moments, preserve unknown mass and
+    compare path drawdown only when ordered return paths are available.
+15. Publish the numeric dictionary, source and installed results, and
+    cross-preset identity for the common fields.
+
+**Exit.** Hand-calculated expected values and null reasons reconcile
+on the same cohort. Each drawdown value identifies its ordered path.
+[Metric dictionary and regime mix stress](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s04) ·
+MET-06–09, V11-07–11, V12-53.
+
+<a id="ri-follow-on-p04-exposure-reference"></a>
+#### Phase 4 — RI-05 exposure efficiency and feasible reference
+
+16. Register one alpha mechanism, realized position intervals, known
+    marks, gross/net economics and a feasible reference on an opening
+    capital, currency and cost basis shared by both arms.
+17. Verify observed exposure-time for an intrabar open/close and a
+    carried position. Keep position exposure, cash and debt/claims
+    separately attributable.
+18. Reconcile matched reference-relative and exposure-normalized
+    components. Carry coverage and unallocated residual when marks
+    are coarse or regimes change inside the return interval.
+19. Test equal-to-reference, unavailable reference and sparse or
+    out-of-range bins using a development-fitted bin definition.
+20. Publish one evidence-linked mechanism hypothesis or an explicit
+    abstention, with a declared comparator, falsification criterion
+    and applicable readback.
+
+**Exit.** Source intervals and reference facts reproduce the reported
+efficiency for the admitted population. Missing marks or references
+leave the corresponding comparison open.
+[Exposure-adjusted edge and mechanism recipes](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05) ·
+MEC-03/05, V11-03–06, V12-52/55.
+
+<a id="ri-follow-on-p05-geometry-robustness"></a>
+#### Phase 5 — RI-06 feasible geometry probes and transfer
+
+21. Freeze one mixed or conditional parameter schema and the existing
+    bank, objective units, reference measure and admissible probes.
+22. Verify weighted basin overlap, feasible medoids and empty eligible
+    basins using separated-basin and all-losing controls.
+23. Check signed finite differences, pair interactions and a direction
+    missed by a singular observed search cloud with independently
+    specified test points.
+24. Verify local transfer to a declared timeframe with an explicit
+    typed transform or an incompatible verdict. Measure lower-tail
+    utility and regret on one fixed reference population.
+25. Export the missing and feasible probe plan through the existing
+    geometry report, and prove original trial order, score and winner
+    across the affected public reads.
+
+**Exit.** Basin and probe results can be recomputed from the frozen
+bank and exact schema. Any new evaluator run has its own approved plan.
+[Geometry, sensitivity and transfer](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s06) ·
+PAR-04/06–11, V11-21–23, V12-54.
+
+<a id="ri-follow-on-p06-representation"></a>
+#### Phase 6 — RI-03/07 response estimators and information controls
+
+26. Register a development-only null and positive harness with common
+    origin groups, targets, maturity, availability, budgets and fixed
+    seeds. Limit the harness to four named comparison arms.
+27. Verify no-context, full-source-feature, labels-only and combined
+    arms share targets, origins and eligible source information as
+    declared by each arm.
+28. Validate fractional attribution, direct conditional response and
+    latent-mixture semantics with the guide's calibrated probability
+    counterexample. Exercise duplicate and renamed label controls.
+29. Verify matured-label and future-suffix protections. Track grouped
+    support, failure rows and scenario sensitivity with their
+    corresponding statistical or scenario interpretations.
+30. Publish the bounded engineering and development verdict with
+    effect, support and uncertainty. Keep C0/C1 look count untouched.
+
+**Exit.** Each estimator and arm answers its declared question and
+reproduces the registered controls. A null or inconclusive development
+result is an admissible outcome.
+[Response estimators and representation ablation](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+FWD-02/04, V12-14–16/20–23/42.
+
+<a id="ri-follow-on-p07-apf-missingness"></a>
+#### Phase 7 — RI-09 APF missingness, crowding and tail comparison
+
+31. Admit one existing portfolio archive on a registered common sample,
+    with fixed weights, opening capital, state tape and control masks.
+32. Qualify within/between covariance and signed risk contributions on
+    the common sample, with a pairwise-missing or non-PSD control.
+33. Compare within-state tail, common baseline tail and own-tail
+    thresholds on their declared cohorts. Include an outage concentrated
+    in stress and expose lost state/exposure coverage.
+34. Attach source-backed lineage, collateral or venue crowding factors
+    where supplied. Verify absent factors produce scoped warnings or
+    unavailable fields and leave modeled and physical claims explicit.
+35. Publish the reviewed APF tables and source/archive parity with
+    population, threshold and availability provenance.
+
+**Exit.** Common-sample identities reconcile and the report identifies
+what the observed tail and crowding coverage can support.
+[APF conditional dependence and risk](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08) ·
+APX-02/03/05/06/08, V11-32–35, V12-44/45.
+
+<a id="ri-follow-on-p08-dossier-publication"></a>
+#### Phase 8 — RI-11 recoverable dossier publication and failure review
+
+36. Freeze one committed Quick dossier and one Research or APF dossier,
+    with expected table schemas, source watermarks and viewer scope.
+37. Add a failure/episode drill-down through existing report rendering
+    to original event and ledger references, with validity and cutoff.
+38. Exercise interrupted chunk export, partial write, retry and stale
+    watermark. Verify readers see a complete committed generation and
+    can diagnose an interrupted attempt.
+39. Reopen the committed dossiers through documented Python and CLI
+    routes. Compare table and verdict digests, null reasons, permissions
+    and read-only behavior across the supported sources.
+40. Publish the failure review path, export recovery instructions and
+    scoped installed evidence.
+
+**Exit.** A reviewer can trace one failure and one abstention to the
+qualified evidence. Reopened exports identify a single generation.
+[Dossier, visualization and artifact contract](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s09) ·
+ACC-04, INT-10, V11-38, V12-07/51/54/64.
+
+<a id="ri-follow-on-p09-runtime"></a>
+#### Phase 9 — RI-03/06/08/12 bounded concurrency and runtime recovery
+
+41. Pin one frozen-bank reduction and its provider/evaluator/sampler
+    tuple with declared checkpoints, retention and execution limits.
+42. Compare serial and admitted parallel frozen-bank completion on
+    identical inputs, work and retention. Verify per-task state isolation
+    and deterministic order at the public result boundary.
+43. Test interruption before and after a committed checkpoint, clean
+    continuation, and rejection of incompatible versions or workers
+    before they can start evaluator work.
+44. Verify adaptive optimizer order and RNG on its original admitted
+    schedule, plus cold and warm evidence rights and cancel/release
+    behavior at the owner boundary.
+45. Publish matched work, RSS, wall time, parity and exact supported
+    resume scope. Keep unsupported tuples visible.
+
+**Exit.** The admitted frozen-bank comparison preserves accepted
+results and retained attempts. Exact resume requires compatible
+provider, evaluator and sampler state under the current owner contract.
+[Workload, concurrency and retention](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10) ·
+ACC-03/05, V12-56–59.
+
+<a id="ri-follow-on-p10-handoff"></a>
+#### Phase 10 — RI-12 differential qualification and rollback rehearsal
+
+46. Freeze the post-package candidate against the previous local
+    handoff and identify the changed public contracts and invalidated
+    prior receipts by tuple.
+47. Run affected regressions from source, wheel and sdist-rebuilt wheel
+    with explicit import origin, retention and artifact digests.
+48. Verify representative failure injection in source rights, report
+    watermark and runtime checkpoint compatibility. Confirm each case
+    reaches its registered output-to-verdict control.
+49. Rehearse local consumer upgrade and rollback with pinned prior
+    and candidate artifacts. Check disabled/default routes and access
+    to sealed older dossiers under their documented compatibility.
+50. Publish the differential coverage audit, cleanup receipt and
+    local decision memo. Record owner, impact and next decision for
+    each remaining debt or open original-evidence gate.
+
+**Exit.** All applicable changes have qualified installed receipts or
+an exact outstanding disposition. Prior evidence stays bound to its
+qualified scope and inputs.
+[Qualification and handoff](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) ·
+[Governance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+INT-01/03, ACC-01/02/06, V12-64.
