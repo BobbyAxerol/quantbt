@@ -61371,3 +61371,38 @@ The owner may choose an engineering goal with a verified blocker
 disposition or an end-to-end goal that requires the scientific outcome
 and reviewer receipt. Keep this work local. Any broader methodology,
 optimizer/default change or promotion requires separate approval.
+
+<a id="ri-native-capture-custody"></a>
+### RI-05/06/12 — Native evidence, capture and inherited Q121 custody
+
+**Admission.** The owner requested closure of the three residual evidence
+gaps. Use the existing Rust close-ingress order owner for one completed
+continuous account and the existing native direct-target owner for one
+bounded prepared score batch. Reuse the RI account, catalog, exposure and
+geometry owners. Verify Q121 inherited receipts within repository scope.
+The isolated candidate applies committed Q121 /42 `cb2eb64` before RI
+`a7729d3`. Detached `f2636b3` retains its capture ownership. The Q121 /43
+financial history work and the RI diagnostic changes use separate files and
+unified plan hunks. Shared clocks, result identity and native capture were
+tested on the exact synchronized base.
+
+**Exit.** The scoped RI-05 native account joins the registered opportunity
+roster, the original close lifecycle, exact realized position intervals,
+and gross, fee and funding components on one account and regime axis.
+RI-06 joins the original native uint64 coordinates to effective-parameter
+SHA-256, trial, branch, fold windows, objective and result identity.
+Q121 /42 custody was verified from two exact owner passes. The historical
+V1 guide needs its original byte-for-byte preimage. The host-side VS Code
+Server files remain under their original owner. Full inherited custody
+remains open. Per-regime candidate values and other execution profiles
+retain their evidence gates.
+
+**Resources and evidence.** The lane admits one worker, 256 MiB incremental
+disk, 32 MiB retained, 1 GiB RSS and a 5 GiB free reserve. Scratch cleanup
+is limited to the admitted ignored attempt directory. Retain the original
+native witness files, the restored candidate pack, both failed and passing
+logs and exact artifact and source pins.
+[RI-05 detailed guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05) ·
+[RI-06 detailed guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s06) ·
+[Phase report](../docs/upgrades/ri/ri-native-capture-custody.md) ·
+[Machine evidence and cleanup](../docs/upgrades/ri/ri-native-capture-custody.json)

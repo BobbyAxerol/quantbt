@@ -3,10 +3,13 @@
 from math import isfinite
 
 from .apf.errors import ResourceLimit
+from .regime_catalog import _is_sha256
 
 
 SCHEMA = "quantbt.ri.mechanism_evidence.v1"
 PROFILE = "SYNTHETIC_COMPLETED_ACCOUNT_V1"
+NATIVE_CLOSE_PROFILE = "NATIVE_MODELED_CLOSE_INGRESS_V1"
+EXECUTION_PROFILES = {"synthetic": PROFILE, "native_modeled_close_ingress": NATIVE_CLOSE_PROFILE}
 TABLES = {
     "opportunities": ("observed_ns", "expires_ns"),
     "attempts": ("opportunity_id", "time_ns", "disposition"),
@@ -61,12 +64,19 @@ def _validate_row(name, row, start, end, ready):
         raise ValueError("unsupported opportunity attempt disposition")
 
 
-def validate_mechanism_evidence(evidence, *, binding, witness, budget, limits):
-    _keys(evidence, ("schema", "profile", "binding", "producer", "roster", "tables"))
-    if (evidence["schema"], evidence["profile"]) != (SCHEMA, PROFILE):
+def validate_mechanism_evidence(evidence, *, binding, witness, budget, limits, profile=PROFILE):
+    fields = ("schema", "profile", "binding", "producer", "roster", "tables")
+    _keys(evidence, fields + ("native",) if profile == NATIVE_CLOSE_PROFILE else fields)
+    if (evidence["schema"], evidence["profile"]) != (SCHEMA, profile):
         raise ValueError("unsupported mechanism producer profile")
     if evidence["binding"] != binding:
         raise ValueError("mechanism evidence does not bind the exact account and regime axis")
+    if profile == NATIVE_CLOSE_PROFILE:
+        native = evidence["native"]
+        _keys(native, ("trace_id", "registration_id", "clock_contract"))
+        if (not _is_sha256(native["trace_id"]) or not _is_sha256(native["registration_id"])
+                or native["clock_contract"] != "event_lifecycle_v5_close_chronological"):
+            raise ValueError("original native trace, clock and registration required")
     if (witness.role, witness.start_ns, witness.end_ns) != ("development", *limits):
         raise PermissionError("mechanism evidence must cover the exact development account interval")
     producer = evidence["producer"]

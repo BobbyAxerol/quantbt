@@ -141,6 +141,18 @@ private prose, parameter/state values and source identifiers.
 
 ## Regime trial evidence preflight
 
+For prepared native direct-target score batches, callers can register the
+producer's native candidate and fold coordinates with
+`TargetCaptureRegistration` in `quantbt.diagnostics.regime_capture`.
+Call `qualify_target_capture` with the same `TargetWfoWorkCapture` owner
+after the original invocation. The receipt binds the immutable plan and
+intent, effective parameter SHA-256, trial and branch, train and scored
+windows, original request and terminal result. Native candidate IDs are
+decimal strings in the portable report to preserve all 64 bits. This
+supplies a scalar identity bridge for this producer. Regime-conditioned
+values still require comparable path and partition witnesses.
+[Native capture witness](../upgrades/ri/ri-native-capture-custody.md)
+
 `AlphaDiagnostics.qualify_regime_panel` checks one retained study cohort
 against a separately registered candidate bank. It uses the same context,
 effective geometry, observation validation and attempt ledger as the shared

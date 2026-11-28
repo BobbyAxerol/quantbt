@@ -11,7 +11,7 @@ from .quick_analysis import _same_panel
 from .quick_mechanism import MECHANISM_REQUIREMENTS
 from .quick_preflight import qualify_quick_snapshot
 from .regime_catalog import require_regime_catalog_sources
-from .regime_mechanism_evidence import PROFILE, validate_mechanism_evidence
+from .regime_mechanism_evidence import EXECUTION_PROFILES, NATIVE_CLOSE_PROFILE, validate_mechanism_evidence
 
 
 OUTPUT_SCHEMA = "quantbt.ri.regime_mechanism.v1"
@@ -147,7 +147,7 @@ def _sum_costs(rows):
             for name in ("gross_before_fee_carry", "fee", "carry", "net_pnl")}
 
 
-def _cost_attribution(tables, periods, marks, currency):
+def _cost_attribution(tables, periods, marks, currency, equity_precision=0.0):
     if any(tables[name] is None for name in ("costs", "gross")):
         return dict(status="UNAVAILABLE", reason="RECONCILED_COST_POSTINGS_REQUIRED")
     period_keys = [(period["start_ns"], period["end_ns"]) for period in periods]
@@ -179,7 +179,8 @@ def _cost_attribution(tables, periods, marks, currency):
                           fee=fsum(row["amount"] for row in fee), carry=fsum(row["amount"] for row in carry))
         actual = fsum(components.values())
         residual = item["net_pnl"] - actual
-        tolerance = fsum(4 * ulp(value) for value in (*components.values(), item["net_pnl"], actual))
+        tolerance = fsum((equity_precision, *(4 * ulp(value)
+                         for value in (*components.values(), item["net_pnl"], actual))))
         if not isfinite(residual) or abs(residual) > tolerance:
             rows.append(dict(item, status="UNRECONCILED", reason="COMPONENTS_DO_NOT_RECONCILE"))
             continue
@@ -246,26 +247,37 @@ def analyze_regime_mechanism(service, *, catalog=None, evidence_ref=None, **requ
         return Record.of(dict(result, status="UNAVAILABLE", components=components,
                               interpretation=dict(status="ABSTAINED", reason="MECHANISM_COVERAGE_INCOMPLETE",
                                                   hypotheses=[])))
-    if meta["economics"]["execution_profile"] != "synthetic":
-        raise ValueError("retained mechanism profile requires a synthetic completed account")
+    profile = EXECUTION_PROFILES.get(meta["economics"]["execution_profile"])
+    if profile is None:
+        raise ValueError("unsupported retained mechanism execution profile")
     if source_bytes + len(bundle.record.payload.encode("utf-8")) > service.budget.max_total_bytes:
         raise ResourceLimit("mechanism and account snapshot byte budget exceeded")
     catalog.verify_current()
     evidence = catalog.require_ref(evidence_ref)
     start, end = quick["interval"]["start_ns"], quick["interval"]["end_ns"]
     tables = validate_mechanism_evidence(evidence, binding=exact, witness=witness,
-                                         budget=service.budget, limits=(start, end))
+                                         budget=service.budget, limits=(start, end), profile=profile)
+    if profile == NATIVE_CLOSE_PROFILE and not any(
+            row["kind"] == "valuation" and row["revision"] == evidence["native"]["trace_id"]
+            for row in meta["source_revisions"]):
+        raise ValueError("native mechanism source differs from the account trace")
     canonical = service._panel(bundle, plan)
     panel = canonical.data
     _same_panel(panel, binding)
     periods = binding["periods"]
+    # The owner posts gross and cash components separately. Subtraction of
+    # two full-account equity levels also carries their binary rounding.
+    equity_precision = 0.0
+    if profile == NATIVE_CLOSE_PROFILE:
+        equity_precision = 4 * max(ulp(row["equity"]) for row in bundle.record.data["tables"]["economic_path"]
+                                   if row["equity"] is not None)
     components = dict(
         PARTICIPATION=_participation(tables, periods, end, evidence["producer"]["denominator"]),
         REALIZED_EXPOSURE_TIME=_exposure(tables["exposure"], periods, evidence["producer"]["exposure_measure"]),
-        COST_ATTRIBUTION=_cost_attribution(tables, periods, panel["rows"][1:], exact["currency"]),
+        COST_ATTRIBUTION=_cost_attribution(tables, periods, panel["rows"][1:], exact["currency"], equity_precision),
     )
     statuses = {row["status"] for row in components.values()}
     return Record.of(dict(result, status=next(iter(statuses)) if len(statuses) == 1 else "PARTIAL",
-                          source_ref=evidence_ref, source_witness_id=witness.identity, profile=PROFILE,
+                          source_ref=evidence_ref, source_witness_id=witness.identity, profile=profile,
                           producer=evidence["producer"], canonical_panel_id=canonical.identity,
                           components=components, interpretation=_hypothesis(components, evidence_ref)))

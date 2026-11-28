@@ -110,3 +110,25 @@ Each inventory pointer is relative to the sealed bundle identified by
 mechanism blockers remain independent of PnL, returns and episode coverage.
 An out-of-scope account retains its account blocker and an empty inventory.
 [RI-05 plan](../../upgrade/implement.md#ri-05)
+
+### Completed native close-ingress accounts
+
+For one completed, no-flow, single-symbol linear account on the modeled
+Rust close-ingress route, use `native_close_account_bundle` to seal the
+original account marks. Bind the account manifest's valuation revision
+to the original native trace fingerprint. Seal the independent opportunity
+population with `register_native_opportunities` before executing the
+registered orders. Include opportunities with no order and identify
+reduce-only lifecycle orders separately.
+
+`freeze_native_close_mechanism` in
+`quantbt.diagnostics.regime_native_mechanism` joins the original completed
+account to that roster and the exact regime context. Authorize its bytes,
+interval and availability through the existing catalog, then call
+`QuantBTDiagnostics.analyze_regime_mechanism`. Modeled `CLOSE` events and
+booked position checkpoints certify interval exposure, while the original
+accounting ledger supplies gross PnL, fees and recognized funding. The
+scope requires immediate market order dispositions and one continuous
+account. Profiles with intrabar fills, active borrowing, liquidation or
+separate settlement economics need their own witnesses.
+[Original native witness and limits](../upgrades/ri/ri-native-capture-custody.md)
