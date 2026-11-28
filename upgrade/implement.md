@@ -63545,6 +63545,41 @@ has advance approval. [Phase report](../docs/upgrades/ri/ri-next-local-p04-first
 [Guide §7.7](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
 WFO-02/05, FWD-07, V11-18/26/29/31, V12-43.
 
+**Admission.** Steps 21–25 have advance approval. Resolve current public
+Mode 4 and Mode 5 route lowering, the disabled baseline and reset versus
+continuous account semantics. Review the original paired Mode 4 outcomes,
+Mode 5 decisions and Q121 reactive and durable receipt controls. Extend the
+existing Research Decision report with an optional catalog-bound migration
+trace. Check wait-flat with actual pending order and debt state, failed
+activation, attributable delay and a registered switching-cost control.
+Membership of the complete policy trace remains with the WFO and native
+owners. Any missing original reactive policy trace keeps its gate open.
+The reader starts no optimizer or replay.
+
+Terminal Q121 `/61` (`7aacfe2`) and RI `f9c98ed` are the admission
+checkpoints. Durable physical action receipts and any current FX receipt
+changes affect pending and terminal feedback. Q121 owns those events, WFO
+owns public routes and strategy activation, and RI owns the derivative
+readback and verdict. Stage the terminal Q121 producer first, then verify
+the RI overlay. The unified-plan sections are disjoint. One worker,
+136 MiB forecast including 16 MiB retained, 5 GiB reserve, 1 GiB RSS and
+240 s per command. Cleanup applies to the admitted isolated candidate,
+package consumers and test scratch. Preserve original outcomes and logs.
+
+**Local exit recorded 2026-11-28.** Steps 21–25 are `SCOPED_COMPLETE`.
+The current Mode 4/5 execution-route preparation and disabled defaults
+match their declared owners. The four original bar/callback runs preserve
+activation, actual fills and the delayed last-bar command. The local wait-flat
+test preserves pending orders, debt, failed activation and full-horizon
+loss. The 2 USD benefit and 3 USD incremental cost yield a keep decision.
+Three environments each pass 19 tests on Q121 /61 and produce the same
+cold payload. Cleanup verified 104 protected paths and left zero scratch.
+WFO and Q121 retain the original full-horizon reactive switch gate and
+RI-07/08 own the broader multi-instrument diagnostic. Local acceptance
+requires no new approval. Phase 6 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-next-local-p05-reactive-migration.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-next-local-p05-reactive-migration.json)
+
 <a id="ri-next-local-p06-recovery-cohorts"></a>
 #### Phase 6 — RI-03/05 age, recovery and competing outcomes
 

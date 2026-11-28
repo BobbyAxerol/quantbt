@@ -99,6 +99,13 @@ class ResearchDecisionReport:
     record: Record
 
     @staticmethod
+    def review_migration(*, catalog, evidence_ref, access, budget=None):
+        """Read a retained activation, its source-owned account and remaining constraints."""
+        from .migration import review_migration
+
+        return review_migration(catalog=catalog, evidence_ref=evidence_ref, access=access, budget=budget)
+
+    @staticmethod
     def qualify_forward_origin(evidence, *, access, catalog, registration_ref, evidence_ref,
                                cutoff_order=None, max_report_bytes=4 * 1024**2):
         """Read the registered origin, decision vintage and paired label readiness."""

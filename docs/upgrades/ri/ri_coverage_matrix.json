@@ -1765,6 +1765,39 @@
         "steps.4.status": "SCOPED_PASS"
       },
       "level": "SCOPED"
+    },
+    "next-local-reactive-migration": {
+      "receipt": "docs/upgrades/ri/ri-next-local-p05-reactive-migration.json",
+      "receipt_sha256": "b43361a41bd2f9636bcb0fb95609f4455eeeaed9006f7f8e04c37aacd0e110b2",
+      "source_artifact_pins": {
+        "baseline": {
+          "ri": "f9c98ed94766faf7eacca06752b7961673f9caa0",
+          "q121": "7aacfe26674b6d2da1c411b4bee14dd981987b2f",
+          "source": "7a8fe9445b136f414ff6b6a216c736b252fe01ae",
+          "tree": "9b3a267f5fbcf943e893c5cb8e359f67c4190496",
+          "source_pack": {
+            "sha256": "cdc0790530b31e09f21c4c955b93914d62890c2daed69efcf07fcf186e80d110",
+            "bytes": 1418409,
+            "candidate_commit": "7a8fe9445b136f414ff6b6a216c736b252fe01ae",
+            "candidate_tree": "9b3a267f5fbcf943e893c5cb8e359f67c4190496",
+            "exact_parents": [
+              "7aacfe26674b6d2da1c411b4bee14dd981987b2f",
+              "f9c98ed94766faf7eacca06752b7961673f9caa0"
+            ]
+          }
+        },
+        "cold": "c2f77b931dce6853ecd4e20f34dc2352e7ce3e79f218e8ea303fc8f2dfbceddc"
+      },
+      "path": "QuantBTEndpoint.walk_forward, ResearchDecisionReport.review_migration and existing Q121 bar/callback archive",
+      "contract_profile": "Bounded public Mode 4/5 route lowering and separate retained bar callbacks and synthetic migration trace",
+      "data_role": "authorized retained development and synthetic migration",
+      "oracle": "native activation 02:00/04:00, terminal 1029.82/1014.958; independent incremental benefit 2 less cost 3",
+      "observed": "19 tests per format and byte-identical cold output on Q121 /61, original decision and fill counts unchanged",
+      "exact_receipt_pointers": {
+        "steps.0.status": "SCOPED_PASS",
+        "steps.4.status": "SCOPED_PASS"
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -3267,10 +3300,12 @@
         "RI-07"
       ],
       "expected": "Transition cost > relative advantage -> keep; no double cost if already net",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "next-local-reactive-migration"
+      ],
       "open_items": {
         "owners": [
           "RI-07"
@@ -3281,7 +3316,8 @@
         "prior_open_receipts": [
           "ri-07-evidence-report"
         ]
-      }
+      },
+      "migration_scope": "Original public/bar callback and separately scoped synthetic wait-flat/replan. Original matched full-horizon regime/debt/feedback policy remains open."
     },
     {
       "id": "FWD-08",
@@ -3461,11 +3497,12 @@
         "RI-08"
       ],
       "expected": "Actual `intrabar` alias and public route lowering; unsupported combo explicit, no silent disable",
-      "status": "UPSTREAM_OR_BASELINE_ONLY",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "REUSE_REQUIRED",
       "evidence": [
-        "mode5-inventory"
+        "mode5-inventory",
+        "next-local-reactive-migration"
       ],
       "open_items": {
         "owners": [
@@ -3475,7 +3512,8 @@
           "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
         },
         "prior_open_receipts": []
-      }
+      },
+      "migration_scope": "Original public/bar callback and separately scoped synthetic wait-flat/replan. Original matched full-horizon regime/debt/feedback policy remains open."
     },
     {
       "id": "WFO-03",
@@ -3538,10 +3576,12 @@
         "RI-08"
       ],
       "expected": "Actual migration wait-flat/replan with pending orders, debt and fill feedback; no resets",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "next-local-reactive-migration"
+      ],
       "open_items": {
         "owners": [
           "RI-08"
@@ -3550,7 +3590,8 @@
           "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
         },
         "prior_open_receipts": []
-      }
+      },
+      "migration_scope": "Original public/bar callback and separately scoped synthetic wait-flat/replan. Original matched full-horizon regime/debt/feedback policy remains open."
     },
     {
       "id": "WFO-06",
@@ -5250,10 +5291,12 @@
         "RI-10"
       ],
       "expected": "Policy ablation changes one declared component, same controls; reactive rerun not stale intents; no dual cost",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "next-local-reactive-migration"
+      ],
       "open_items": {
         "owners": [
           "RI-05",
@@ -5264,7 +5307,8 @@
           "RI-10": "Matched slot replay and original resource feedback remain open."
         },
         "prior_open_receipts": []
-      }
+      },
+      "migration_scope": "Original public/bar callback and separately scoped synthetic wait-flat/replan. Original matched full-horizon regime/debt/feedback policy remains open."
     },
     {
       "id": "V11-19",
@@ -5468,10 +5512,12 @@
         "RI-10"
       ],
       "expected": "Delayed or failed activation included in full horizon with incumbent/wait policy and real costs",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "next-local-reactive-migration"
+      ],
       "open_items": {
         "owners": [
           "RI-07",
@@ -5484,7 +5530,8 @@
           "RI-10": "Matched slot replay and original resource feedback remain open."
         },
         "prior_open_receipts": []
-      }
+      },
+      "migration_scope": "Original public/bar callback and separately scoped synthetic wait-flat/replan. Original matched full-horizon regime/debt/feedback policy remains open."
     },
     {
       "id": "V11-27",
@@ -5546,10 +5593,12 @@
         "RI-10"
       ],
       "expected": "Known relative advantage can lose after switching costs; positive causal control separate, no double costs",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "next-local-reactive-migration"
+      ],
       "open_items": {
         "owners": [
           "RI-07",
@@ -5562,7 +5611,8 @@
           "RI-10": "Matched slot replay and original resource feedback remain open."
         },
         "prior_open_receipts": []
-      }
+      },
+      "migration_scope": "Original public/bar callback and separately scoped synthetic wait-flat/replan. Original matched full-horizon regime/debt/feedback policy remains open."
     },
     {
       "id": "V11-30",
@@ -5598,10 +5648,12 @@
         "RI-12"
       ],
       "expected": "Existing Mode4/5 objective/roles/defaults when RI disabled; exact optional bridge, no hidden optimization",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "next-local-reactive-migration"
+      ],
       "open_items": {
         "owners": [
           "RI-08",
@@ -5612,7 +5664,8 @@
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
         "prior_open_receipts": []
-      }
+      },
+      "migration_scope": "Original public/bar callback and separately scoped synthetic wait-flat/replan. Original matched full-horizon regime/debt/feedback policy remains open."
     },
     {
       "id": "V11-32",
@@ -7268,10 +7321,12 @@
         "RI-10"
       ],
       "expected": "P1 | Reactive model replay | Profile thay fills/account feedback dùng đúng policy replay; fixed-intent replay có exogeneity/scope phù hợp.",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "next-local-reactive-migration"
+      ],
       "open_items": {
         "owners": [
           "RI-07",
@@ -7285,7 +7340,8 @@
           "ri-07-evidence-report"
         ]
       },
-      "guide_gate": "P1"
+      "guide_gate": "P1",
+      "migration_scope": "Original public/bar callback and separately scoped synthetic wait-flat/replan. Original matched full-horizon regime/debt/feedback policy remains open."
     },
     {
       "id": "V12-44",

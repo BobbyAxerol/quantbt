@@ -1,0 +1,404 @@
+{
+  "schema": "quantbt.ri.next_local_policy_migration_receipt.v1",
+  "phase": "ri-next-local-p05-reactive-migration",
+  "status": "SCOPED_COMPLETE",
+  "recorded_at": "2026-11-28T21:17:44.550978+00:00",
+  "steps": [
+    {
+      "step": 21,
+      "status": "SCOPED_PASS",
+      "observed": "Public Mode 4/5 intrabar/event-driven lowering and disabled defaults; exact reset and continuous archived semantics."
+    },
+    {
+      "step": 22,
+      "status": "SCOPED_PASS",
+      "observed": "Original four native bar/callback accounts retain the activation, fill, incumbent, last-bar command and final account."
+    },
+    {
+      "step": 23,
+      "status": "SCOPED_PASS",
+      "observed": "Synthetic wait-flat, replan and failed activation with named debt, pending orders and full-horizon outcomes. Original durable receipt prefix tracked separately."
+    },
+    {
+      "step": 24,
+      "status": "SCOPED_PASS",
+      "observed": "Positive estimated advantage can lose after incremental switching cost. Fixed-intent result carries distinct scope."
+    },
+    {
+      "step": 25,
+      "status": "SCOPED_PASS",
+      "observed": "Route refusals, native original and synthetic verdict, and remaining joint reactive-policy authority."
+    }
+  ],
+  "approvals": {
+    "local": "APPROVED",
+    "further_local": false,
+    "phase_6": "ADVANCE_APPROVED",
+    "separate": [
+      "fresh financial replay",
+      "holdout",
+      "CI",
+      "merge",
+      "release"
+    ]
+  },
+  "baseline": {
+    "ri": "f9c98ed94766faf7eacca06752b7961673f9caa0",
+    "q121": "7aacfe26674b6d2da1c411b4bee14dd981987b2f",
+    "source": "7a8fe9445b136f414ff6b6a216c736b252fe01ae",
+    "tree": "9b3a267f5fbcf943e893c5cb8e359f67c4190496",
+    "source_pack": {
+      "sha256": "cdc0790530b31e09f21c4c955b93914d62890c2daed69efcf07fcf186e80d110",
+      "bytes": 1418409,
+      "candidate_commit": "7a8fe9445b136f414ff6b6a216c736b252fe01ae",
+      "candidate_tree": "9b3a267f5fbcf943e893c5cb8e359f67c4190496",
+      "exact_parents": [
+        "7aacfe26674b6d2da1c411b4bee14dd981987b2f",
+        "f9c98ed94766faf7eacca06752b7961673f9caa0"
+      ]
+    }
+  },
+  "parallel": {
+    "terminal": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/physical-action-durable-receipts-61/exit-custody.json",
+      "sha256": "902cf67c0e95b2ec9664c1991d2b2f66e7b7a36e7ac3acd779932b2445532217"
+    },
+    "shared_path": "upgrade/implement.md",
+    "hunks": "DISJOINT",
+    "owners": {
+      "Q121": "Native receipt and account outcomes",
+      "WFO": "Public route and active strategy",
+      "RI": "Readback and assessment"
+    },
+    "current_overlap": {
+      "path": "/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/PHYSICAL_ACTION_FX_RECEIPT_ADMISSION.md",
+      "sha256": "9c050bb4a9ef7302d4146bdc27ee1b8f57e7422788a5058cca29a2e4aa6fc5fd"
+    },
+    "integration_order": "Q121 terminal /61, then RI reader and package verification",
+    "inherited": {
+      "status": "OPEN",
+      "missing": 15988,
+      "changed": 3
+    }
+  },
+  "admission": {
+    "path": "upgrade/private/ri/RI-08/next-local-migration-01/attempt-001/admission.json",
+    "sha256": "5b92f9689067fee0ae0cbfce8e1c3f1ca1010564ae3da86122a2ca206c2e5883"
+  },
+  "verification": {
+    "tests_each": 19,
+    "formats": [
+      "source",
+      "wheel",
+      "sdist-wheel"
+    ],
+    "package_members": 812,
+    "reports": [
+      {
+        "path": "upgrade/private/ri/RI-08/next-local-migration-01/attempt-001/retained-control/source-migration.json",
+        "sha256": "c2f77b931dce6853ecd4e20f34dc2352e7ce3e79f218e8ea303fc8f2dfbceddc"
+      },
+      {
+        "path": "upgrade/private/ri/RI-08/next-local-migration-01/attempt-001/retained-control/wheel-migration.json",
+        "sha256": "c2f77b931dce6853ecd4e20f34dc2352e7ce3e79f218e8ea303fc8f2dfbceddc"
+      },
+      {
+        "path": "upgrade/private/ri/RI-08/next-local-migration-01/attempt-001/retained-control/sdist-wheel-migration.json",
+        "sha256": "c2f77b931dce6853ecd4e20f34dc2352e7ce3e79f218e8ea303fc8f2dfbceddc"
+      }
+    ],
+    "logs": [
+      {
+        "path": "upgrade/private/ri/RI-08/next-local-migration-01/attempt-001/logs/source-tests.log",
+        "sha256": "4018aeb5bc254ea7147297ea0c2ee52fd42b116beb3c59e3effba53866525593"
+      },
+      {
+        "path": "upgrade/private/ri/RI-08/next-local-migration-01/attempt-001/logs/wheel-tests.log",
+        "sha256": "1a0c849c3e0965a44524d1ae3c786c5fa1552743c4224b1b0959c1aef0c18aab"
+      },
+      {
+        "path": "upgrade/private/ri/RI-08/next-local-migration-01/attempt-001/logs/sdist-wheel-tests.log",
+        "sha256": "272264b3a6d7a771a5654c301c0351f5dd9090b09200d27c342e8789d519ef05"
+      }
+    ],
+    "synthetic_registration": {
+      "path": "upgrade/private/ri/RI-08/next-local-migration-01/attempt-001/retained-control/control-registration.json",
+      "sha256": "ba33bcb0f114723825db80acdeaff576ebb5d8602d9d9df92b9d6128da8eff81"
+    },
+    "public_routes": [
+      {
+        "account": "carry_position",
+        "calibration": "legacy_default",
+        "meta": "disabled",
+        "mode": "mode_4_is_only_robust",
+        "schedule": "global",
+        "source": "intrabar_bracket",
+        "target": "intrabar"
+      },
+      {
+        "account": "carry_position",
+        "calibration": "legacy_default",
+        "meta": "disabled",
+        "mode": "mode_5_full_robust",
+        "schedule": "global",
+        "source": "intrabar_bracket",
+        "target": "intrabar"
+      },
+      {
+        "account": "carry_position",
+        "calibration": "legacy_default",
+        "meta": "disabled",
+        "mode": "mode_4_is_only_robust",
+        "schedule": "global",
+        "source": "native_event_strategy",
+        "target": "event_driven"
+      },
+      {
+        "account": "carry_position",
+        "calibration": "legacy_default",
+        "meta": "disabled",
+        "mode": "mode_5_full_robust",
+        "schedule": "global",
+        "source": "native_event_strategy",
+        "target": "event_driven"
+      }
+    ],
+    "callback_cases": {
+      "base": {
+        "equity": 1029.82,
+        "fills": 2,
+        "activation": {
+          "account_state": "continuous_engine_owner_no_training_state_import",
+          "events": [
+            {
+              "account_state_imported": false,
+              "activated_at": "2026-01-02T00:00:00+00:00",
+              "decision_id": "5e55b4ea36b06b75285fd26fde20d2aed6679237b63571251eac449c553a6854",
+              "effective_at": "2026-01-02T00:00:00+00:00",
+              "fit_completed_at": null,
+              "handoff_id": "bebf6467da28db7332aff1db6cc4b1e2b4722b09c24514815ea6d8398dc7eaf0",
+              "information_as_of": "2026-01-01T20:00:00+00:00",
+              "mode": "active",
+              "params_digest": "92438ddd4266b3271fcebff491a7db7f0995332bade824c704f83596b7f36f74",
+              "ready_at": "2026-01-01T23:00:00+00:00",
+              "schema": "wfo-callback-activation-event-v1"
+            },
+            {
+              "account_state_imported": false,
+              "activated_at": "2026-01-02T02:00:00+00:00",
+              "decision_id": "4b76c438e3c3bb46537482f36aeb4fd5e7a278a40db091b793c36aec43ccdb28",
+              "effective_at": "2026-01-02T02:00:00+00:00",
+              "fit_completed_at": "2026-01-02T01:15:00+00:00",
+              "handoff_id": "6df11ae9c94d8f859c22e8fd94e80c2faa0741a229b5a6a51ed53210b3ffdefa",
+              "information_as_of": "2026-01-01T23:45:00+00:00",
+              "mode": "active",
+              "params_digest": "0fb24fa07a4a24da9a3ff773eac8e762f3fd262d6543983e7cd142dc45f70752",
+              "ready_at": "2026-01-02T01:30:00+00:00",
+              "schema": "wfo-callback-activation-event-v1"
+            }
+          ],
+          "schema": "wfo-callback-activation-v1"
+        }
+      },
+      "delayed-ready": {
+        "equity": 1014.958,
+        "fills": 1,
+        "activation": {
+          "account_state": "continuous_engine_owner_no_training_state_import",
+          "events": [
+            {
+              "account_state_imported": false,
+              "activated_at": "2026-01-02T00:00:00+00:00",
+              "decision_id": "5e55b4ea36b06b75285fd26fde20d2aed6679237b63571251eac449c553a6854",
+              "effective_at": "2026-01-02T00:00:00+00:00",
+              "fit_completed_at": null,
+              "handoff_id": "bebf6467da28db7332aff1db6cc4b1e2b4722b09c24514815ea6d8398dc7eaf0",
+              "information_as_of": "2026-01-01T20:00:00+00:00",
+              "mode": "active",
+              "params_digest": "92438ddd4266b3271fcebff491a7db7f0995332bade824c704f83596b7f36f74",
+              "ready_at": "2026-01-01T23:00:00+00:00",
+              "schema": "wfo-callback-activation-event-v1"
+            },
+            {
+              "account_state_imported": false,
+              "activated_at": "2026-01-02T04:00:00+00:00",
+              "decision_id": "6089280c2deb03f40e2845621212baaf33f930d413155779db45f79b2ede800e",
+              "effective_at": "2026-01-02T04:00:00+00:00",
+              "fit_completed_at": "2026-01-02T03:15:00+00:00",
+              "handoff_id": "b9487312fbdc918bb5a93f50f4345a485d112720cc94a247f210e93744ca06cc",
+              "information_as_of": "2026-01-01T23:45:00+00:00",
+              "mode": "active",
+              "params_digest": "0fb24fa07a4a24da9a3ff773eac8e762f3fd262d6543983e7cd142dc45f70752",
+              "ready_at": "2026-01-02T03:30:00+00:00",
+              "schema": "wfo-callback-activation-event-v1"
+            }
+          ],
+          "schema": "wfo-callback-activation-v1"
+        }
+      },
+      "pending-mutation": {
+        "equity": 1049.636,
+        "fills": 2,
+        "activation": {
+          "account_state": "continuous_engine_owner_no_training_state_import",
+          "events": [
+            {
+              "account_state_imported": false,
+              "activated_at": "2026-01-02T00:00:00+00:00",
+              "decision_id": "5e55b4ea36b06b75285fd26fde20d2aed6679237b63571251eac449c553a6854",
+              "effective_at": "2026-01-02T00:00:00+00:00",
+              "fit_completed_at": null,
+              "handoff_id": "bebf6467da28db7332aff1db6cc4b1e2b4722b09c24514815ea6d8398dc7eaf0",
+              "information_as_of": "2026-01-01T20:00:00+00:00",
+              "mode": "active",
+              "params_digest": "92438ddd4266b3271fcebff491a7db7f0995332bade824c704f83596b7f36f74",
+              "ready_at": "2026-01-01T23:00:00+00:00",
+              "schema": "wfo-callback-activation-event-v1"
+            },
+            {
+              "account_state_imported": false,
+              "activated_at": "2026-01-02T02:00:00+00:00",
+              "decision_id": "45fb5581f9f021e4645e1c3d65c92cd725def43a75bb50a08f33c429bbfc8265",
+              "effective_at": "2026-01-02T02:00:00+00:00",
+              "fit_completed_at": "2026-01-02T01:15:00+00:00",
+              "handoff_id": "b1303dae92af499e55f9914c11e7e6689c773d548f63881d97f9c1af13e9f424",
+              "information_as_of": "2026-01-01T23:45:00+00:00",
+              "mode": "active",
+              "params_digest": "95e603e761c3d43b3c4cfc383b4343b718ae8452746d78beb5a02582826463a6",
+              "ready_at": "2026-01-02T01:30:00+00:00",
+              "schema": "wfo-callback-activation-event-v1"
+            }
+          ],
+          "schema": "wfo-callback-activation-v1"
+        }
+      },
+      "unbound-default": {
+        "equity": 1029.82,
+        "fills": 2,
+        "activation": null
+      }
+    },
+    "durable_receipts": {
+      "finalized": true,
+      "inherited": 6,
+      "physical": 0,
+      "receipts": [
+        31,
+        32
+      ],
+      "timings": [
+        32,
+        31
+      ]
+    },
+    "original_mode4": {
+      "C0": {
+        "actual_fills": 96,
+        "fees": 2.7556277638496045,
+        "first_ns": 1577836800000000000,
+        "funding": 0.21864584664428327,
+        "initial_capital": 20000.0,
+        "last_ns": 1664496000000000000,
+        "liquidated": false,
+        "liquidation_bar": -1,
+        "retained_account_rows": 1004,
+        "terminal_equity": 20001.99218640028
+      },
+      "C1": {
+        "actual_fills": 96,
+        "fees": 2.7556277638496045,
+        "first_ns": 1577836800000000000,
+        "funding": 0.21864584664428327,
+        "initial_capital": 20000.0,
+        "last_ns": 1664496000000000000,
+        "liquidated": false,
+        "liquidation_bar": -1,
+        "retained_account_rows": 1004,
+        "terminal_equity": 20001.99218640028
+      }
+    },
+    "original_mode5": {
+      "continuous": {
+        "candidate_accounts": 3,
+        "opening": "CARRIED_WITHIN_CANDIDATE",
+        "schema": "quantbt.ri.mode5_continuous_study.v1",
+        "selected": {
+          "period": 9
+        }
+      },
+      "reset": {
+        "candidate_accounts": 3,
+        "opening": "RESET_PER_ENVIRONMENT",
+        "schema": "quantbt.ri.mode5_reset_study.v1",
+        "selected": {
+          "period": 9
+        }
+      }
+    },
+    "new_replays": 0,
+    "new_optimizers": 0,
+    "holdout_looks": 0
+  },
+  "artifacts": {
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-08/next-local-migration-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "b8a57d5d632307d6a7244c23c258026250004d1727e3363ce32e87c614922b64",
+      "bytes": 2525414
+    },
+    "sdist": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-08/next-local-migration-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "5fc3630e3bbc45f33dbf80cf9841478bd56195a41d5b42fb620858c6dbcb7a4b",
+      "bytes": 2126750
+    },
+    "sdist-wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-08/next-local-migration-01/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "b8a57d5d632307d6a7244c23c258026250004d1727e3363ce32e87c614922b64",
+      "bytes": 2525414
+    }
+  },
+  "cleanup": {
+    "receipt": {
+      "path": "upgrade/private/ri/RI-08/next-local-migration-01/attempt-001/custody.json",
+      "sha256": "67471fce84eeca6412356a1089219958743f20737a8ab733483605bcda7c184c"
+    },
+    "status": "PASS",
+    "after": {
+      "bytes": 5538705408,
+      "inodes": 5562526
+    },
+    "observed_free_bytes": 111501312,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 104,
+    "retained_bytes": 9528306
+  },
+  "technical_debt": [
+    {
+      "owner": [
+        "RI-07",
+        "RI-08",
+        "WFO"
+      ],
+      "status": "OPEN",
+      "item": "Multi-instrument state and exact source authority for order, loan and replan evidence."
+    }
+  ],
+  "gaps": [
+    {
+      "owner": [
+        "Q121",
+        "WFO",
+        "strategy producer"
+      ],
+      "status": "OPEN",
+      "item": "ORIGINAL_FULL_HORIZON_REGIME_SWITCH_WITH_JOINT_DEBT_AND_ORDER_FEEDBACK_REQUIRED"
+    },
+    {
+      "owner": [
+        "Q121"
+      ],
+      "status": "OPEN",
+      "item": "Inherited custody."
+    }
+  ],
+  "next_phase": "ri-next-local-p06-recovery-cohorts"
+}
