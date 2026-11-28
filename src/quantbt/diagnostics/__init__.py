@@ -29,6 +29,9 @@ from .quick_context import QuickContextV1, QuickSourceAccessV1, QuickStateV1
 from .quick_dossier import QuickDossier
 from .quick_populations import freeze_quick_report_populations
 from .regime_axis import RegimeAxisTapeV1, RegimeConfirmationSession, RegimeConfirmationV1
+from .regime_conditional_risk import (
+    RegimeConditionalRiskV1, campaign_concentration_witness, review_regime_campaign_concentration,
+)
 from .regime_funding_vintage import regime_funding_witness, review_regime_funding_vintage
 from .regime_native_lifecycle import freeze_regime_funded_lifecycle, freeze_regime_liquidation_lifecycle
 from .regime_percentile import RegimePercentileRuleV1, RegimeScoreV1, build_regime_percentile_tape
@@ -54,6 +57,7 @@ __all__ = ["AccessPolicy", "AccessWitness", "AlphaDiagnostics", "AlphaDiagnostic
     "QuickContextV1", "QuickSourceAccessV1", "QuickStateV1", "QuickDossier",
     "freeze_quick_report_populations",
     "RegimeAxisTapeV1", "RegimeConfirmationSession", "RegimeConfirmationV1",
+    "RegimeConditionalRiskV1", "campaign_concentration_witness", "review_regime_campaign_concentration",
     "RegimePercentileRuleV1", "RegimeScoreV1", "build_regime_percentile_tape",
     "RegimeCalendarPresetV1", "RegimeNamespaceV1", "review_regime_namespaces",
     "regime_funding_witness", "review_regime_funding_vintage",

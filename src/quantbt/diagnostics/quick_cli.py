@@ -2,6 +2,7 @@
 
 from .access import AccessPolicy, AccessWitness
 from .quick_context import QuickContextV1, QuickSourceAccessV1, QuickStateV1
+from .regime_conditional_risk import RegimeConditionalRiskV1
 
 
 def _array(values):
@@ -33,7 +34,7 @@ def decode_source_grants(values):
 
 def quick_options(config):
     required = {"schema", "access", "context", "path_kind", "source_dependencies"}
-    if (type(config) is not dict or not required <= config.keys() <= required | {"outputs", "economics_profile"}
+    if (type(config) is not dict or not required <= config.keys() <= required | {"outputs", "economics_profile", "conditional_plan"}
             or config["schema"] != "quantbt.ri.quick_request.v1"):
         raise ValueError("versioned RI Quick request with explicit context and access required")
     options = dict(
@@ -46,4 +47,11 @@ def quick_options(config):
         options["outputs"] = _array(config["outputs"])
     if "economics_profile" in config:
         options["economics_profile"] = config["economics_profile"]
+    if "conditional_plan" in config:
+        recipe = dict(config["conditional_plan"])
+        if "mixture" in recipe:
+            recipe["mixture"] = tuple(_array(row) for row in _array(recipe["mixture"]))
+        if "chronology_order" in recipe:
+            recipe["chronology_order"] = _array(recipe["chronology_order"])
+        options["conditional_plan"] = RegimeConditionalRiskV1(**recipe)
     return options

@@ -58,3 +58,38 @@ stay unavailable with their canonical reasons.
 All views are descriptive. The approved slice uses periodic moments, retains
 original valuation clocks and keeps financial execution and policy replay
 outside this interface. [RI-04 plan](../../upgrade/implement.md#ri-04)
+
+## Conditional Risk
+
+Request `CONDITIONAL_RISK` with an explicit `RegimeConditionalRiskV1`
+plan in Quick preflight, analysis or dossier. The view uses canonical
+simple net returns, monetary net PnL and opening-state labels. It
+preserves the `UNKNOWN` state, records observations per metric and
+keeps chronological periods separate from disconnected state samples.
+
+| Field | Population and convention |
+| --- | --- |
+| Sharpe | Periodic excess mean divided by population standard deviation. |
+| Sortino | Periodic excess over MAR divided by downside RMS across all eligible observations. |
+| Omega and return PF | Gain/loss mass above or below the registered Omega threshold, and positive/negative returns at zero for return PF. |
+| Loss ES | Empirical upper loss tail with fractional boundary probability mass. |
+| Daily PnL PF | Canonical monetary gain/loss mass on an observed UTC daily grid. |
+| Net concentration | Positive and negative shares of the state-level net monetary contribution, each with its own denominator. |
+
+Minimum support and zero denominators have explicit statuses. Measures
+on a disconnected period sample omit CAGR and Calmar. Use
+`review_regime_campaign_concentration` with a granted closed-action
+ledger and registered entry cohorts for campaign PF and gross positive
+or negative campaign mass. The ledger owner supplies net completed
+outcomes and unfinished action IDs. Unfinished actions remain visible
+alongside the separate completed denominator.
+
+An explicit mixture reweights supported conditional return populations.
+Its variance combines within-state and between-state terms. Include an
+explicit weight for `UNKNOWN` when the source contains that state.
+Mixture moments carry no drawdown estimate. An optional exact period
+permutation compares drawdown on two ordered growth paths with their
+original path identity. This arithmetic control has descriptive
+scope. Execution and policy claims require their corresponding owner
+evidence.
+[Phase plan and proof](../../upgrade/implement.md#ri-follow-on-p03-economic-risk)

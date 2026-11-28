@@ -10,6 +10,7 @@ from .apf.normalization_inputs import revision_reasons, validate_points
 from .apf.sources import DirectoryEvidenceSource, InMemoryEvidenceSource, ResolverEvidenceSource
 from .quick_context import QuickContextV1, QuickSourceAccessV1, align_start_asof
 from .quick_mechanism import MECHANISM_REQUIREMENTS, mechanism_inventory
+from .regime_conditional_risk import RegimeConditionalRiskV1
 
 
 _ACCOUNT_ACCESS_ROLES = {
@@ -28,6 +29,7 @@ _REQUIRED_FIELDS = {
     "EPISODES": ("unit_nav", "investment_drawdown", "reasons"),
     "OCCUPANCY": ("account_opening_clock", "state_observations"),
     "CLOSED_ACTION_RECOVERY": ("closed_action_roster",),
+    "CONDITIONAL_RISK": ("simple_net_return", "net_pnl", "conditional_risk_plan"),
     "DOSSIER": ("qualified_quick_outputs",),
 }
 
@@ -113,7 +115,7 @@ def _account_blocker(meta, tables, plan, path_kind, economics_profile, *, clock_
     return "compute_from_existing", None
 
 
-def _output(output, account_status, points, economics_profile, occupancy_status):
+def _output(output, account_status, points, economics_profile, occupancy_status, conditional_plan):
     required_fields = _REQUIRED_FIELDS.get(output, ())
     if output in MECHANISM_REQUIREMENTS:
         blocker, required_fields = MECHANISM_REQUIREMENTS[output]
@@ -129,6 +131,8 @@ def _output(output, account_status, points, economics_profile, occupancy_status)
             status, reason = occupancy_status
     elif output in _REQUIRED_FIELDS:
         status, reason = account_status
+        if status == "compute_from_existing" and output == "CONDITIONAL_RISK" and conditional_plan is None:
+            status, reason = "missing_evidence", "EXPLICIT_CONDITIONAL_RISK_PLAN_REQUIRED"
         if status == "compute_from_existing" and economics_profile is None and points[0]["equity"] <= 0:
             status, reason = "missing_evidence", "POSITIVE_OPENING_CAPITAL_REQUIRED"
     else:
@@ -150,7 +154,7 @@ def preflight_quick(service, *, population_catalog=None, population_ref=None, **
 
 
 def qualify_quick_snapshot(service, *, run, plan, access, source_dependencies, context, path_kind, outputs,
-                           economics_profile=None):
+                           economics_profile=None, conditional_plan=None):
     if (type(run) is not RunKey or type(plan) is not APFPlan or
             type(access) is not AccessPolicy or type(context) is not QuickContextV1):
         raise TypeError("Quick requires an exact RunKey, APFPlan, AccessPolicy and QuickContextV1")
@@ -165,6 +169,11 @@ def qualify_quick_snapshot(service, *, run, plan, access, source_dependencies, c
     text(path_kind, "declared evaluation path kind")
     if economics_profile is not None and economics_profile != CANONICAL_ECONOMICS_PROFILE:
         raise ValueError("unsupported Quick economics profile")
+    if conditional_plan is not None:
+        if type(conditional_plan) is not RegimeConditionalRiskV1 or "CONDITIONAL_RISK" not in outputs:
+            raise TypeError("typed plan applies only to the requested conditional risk output")
+        if len(conditional_plan.chronology_order) + len(conditional_plan.mixture) > service.budget.max_rows:
+            raise ResourceLimit("conditional risk plan exceeds the service row budget")
     if access.purpose == "selection" or plan.asof_ns > access.cutoff_ns:
         raise PermissionError("Quick is descriptive and requires a current cutoff")
     if len(context.observations) > service.budget.max_rows:
@@ -203,7 +212,8 @@ def qualify_quick_snapshot(service, *, run, plan, access, source_dependencies, c
     account_status = _account_blocker(meta, tables, plan, path_kind, economics_profile)
     occupancy_status = (_account_blocker(meta, tables, plan, path_kind, economics_profile, clock_only=True)
                         if economics_profile is not None and "OCCUPANCY" in outputs else None)
-    decisions = [_output(name, account_status, points, economics_profile, occupancy_status) for name in outputs]
+    decisions = [_output(name, account_status, points, economics_profile, occupancy_status, conditional_plan)
+                 for name in outputs]
     periods = []
     if any(row["status"] == "compute_from_existing" and row["output"] not in ("QUALIFICATION", "DOSSIER")
            for row in decisions):
@@ -219,6 +229,8 @@ def qualify_quick_snapshot(service, *, run, plan, access, source_dependencies, c
     if economics_profile is not None:
         binding["economics_profile"] = economics_profile
         binding["capital_segments"] = list(dict.fromkeys(point["segment_id"] for point in points))
+    if conditional_plan is not None:
+        binding["conditional_risk_plan_id"] = conditional_plan.identity
     qualification = dict(
         schema="quantbt.ri.quick_preflight.v1", binding=binding, content_id=digest(binding),
         usage_id=digest(dict(policy=access.identity, dependencies=dependencies, cutoff_ns=plan.asof_ns)),

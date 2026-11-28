@@ -19,6 +19,7 @@ _FIELDS = {
     "STATE_PERIOD_RETURNS": "state_period_returns",
     "EPISODES": "episodes",
     "OCCUPANCY": "occupancy",
+    "CONDITIONAL_RISK": "conditional_risk",
 }
 
 
@@ -48,6 +49,15 @@ def _observed_status(values, output):
             reasons.append("UNASSIGNED_OR_INVALID_EPISODE_PERIODS")
         if any(row["net_pnl"]["missing_periods"] for row in values["episodes"]):
             reasons.append("MISSING_EPISODE_NET_PNL")
+    elif output == "CONDITIONAL_RISK":
+        if not any(row["return_observations"] for row in values["states"]):
+            return "UNAVAILABLE", ["NO_OBSERVED_SIMPLE_RETURN"]
+        metrics = (metric for row in values["states"]
+                   for metric in (*row["ratios"].values(), row["loss_es"], row["daily_pnl_pf"], row["campaign_pf"]))
+        reasons = {metric["reason"] for metric in metrics if metric["reason"]}
+        comparisons = (values["composition"], values["composition"].get("scenario"), values["ordered_control"])
+        reasons.update(row["reason"] for row in comparisons if row and row.get("reason"))
+        reasons = sorted(reasons)
     else:
         reasons = []
     return ("PARTIAL" if reasons else "COMPLETE"), reasons
@@ -185,6 +195,15 @@ class QuickDossier:
                       "| --- | ---: | ---: | ---: |"]
             for row in returns["states"]:
                 lines.append(f"| {_label(row['label'])} | {_number(row['mean'])} | {_number(row['volatility'])} | {row['eligible_periods']} / {row['log_eligible_periods']} |")
+
+        if (risk := analysis.get("conditional_risk")) is not None:
+            lines += ["", "## Observed conditional risk per period", "",
+                      "| State | Returns | Sharpe | Sortino | Omega | Return PF | Loss ES | Daily PnL PF |",
+                      "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
+            for state in risk["states"]:
+                numbers = [_number(state["ratios"][key]["value"]) for key in ("sharpe", "sortino", "omega", "profit_factor")]
+                numbers.extend(_number(state[key]["value"]) for key in ("loss_es", "daily_pnl_pf"))
+                lines.append("| " + " | ".join((_label(state["label"]), str(state["return_observations"]), *numbers)) + " |")
 
         if (episodes := analysis["episodes"]) is not None:
             lines += ["", "## Observed known-state episodes", "",

@@ -114,11 +114,13 @@ def _statistics(builder, prefix, values, tolerance, backend):
     builder.add(prefix + "max_loss_streak", best_loss, unit="count", count=n)
 
 
-def reduce_ledger(observations, contract, *, backend="python", retain_population=False):
+def reduce_ledger(observations, contract, *, backend="python", retain_population=False, retain_campaign_economics=False):
     if backend not in {"python", "numba"}:
         raise NotImplementedError("only Python/Numba reporting V1 reducers are certified")
     if contract.unit not in {"closed_trade", "closed_action"}:
         raise ValueError("ledger reducer requires a closed-population contract")
+    if retain_campaign_economics and contract.unit != "closed_action":
+        raise ValueError("campaign economics require the closed-action population")
     if contract.matching != observations.matching:
         raise ValueError("executed matching witness differs from reporting policy")
     prefix = contract.unit + "."
@@ -243,6 +245,12 @@ def reduce_ledger(observations, contract, *, backend="python", retain_population
             symbol_pnl[row.symbol] = symbol_pnl.get(row.symbol, 0.) + recorded_net(row, contract.slippage_basis)
         if retain_population:
             metadata["closed_population_ids"] = [[row.trade_id for row in item[3]] for item in population]
+        if retain_campaign_economics:
+            metadata["campaign_economics"] = dict(
+                closed=[dict(action_id=members[0].action_id, net_pnl=value)
+                        for _, _, value, members in population],
+                unfinished_action_ids=sorted(open_action_ids) if open_observed else None,
+            )
         reason_counts = Counter(row.close_reason for row in selected_rows if row.close_reason is not None)
         with np.errstate(over="ignore", invalid="ignore"):
             population_net_sum = float(values.sum())

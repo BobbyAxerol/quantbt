@@ -1259,6 +1259,29 @@
         "coverage.2.status": "SCOPED_PASS"
       },
       "level": "SCOPED"
+    },
+    "follow-on-conditional-risk": {
+      "receipt": "docs/upgrades/ri/ri-follow-on-p03-conditional-risk.json",
+      "receipt_sha256": "dba8f3a8168e4a0381a5425cd18c5bab11b3b0477a222574723c857656d10585",
+      "source_artifact_pins": {
+        "baseline": {
+          "ri": "5c9612e0693767912e98fe54d29d9248ed3e45cc",
+          "q121": "c8f46605213de56fb9f9853074d8ab7db3a9af0b",
+          "candidate_commit": "b186a418f1264e4d9a026df7e67609436b4b92bb",
+          "candidate_tree": "ec8167f0bd39fc2e988d5d019b83a2b568489ff8"
+        }
+      },
+      "path": "QuantBTDiagnostics.analyze_quick / quick_dossier / Reporting V1 / review_regime_campaign_concentration",
+      "contract_profile": "Single authorized continuous development account and independent original closed campaign",
+      "data_role": "development",
+      "oracle": "Exact native C0 daily returns and original native MTP closed campaign; hand ratio and weighted tail cases",
+      "observed": "195 tests per target /53 and /54; matched Quick and full Reporting V1 on 153 samples with independent weighted tail and reordering checks",
+      "exact_receipt_pointers": {
+        "coverage.0.status": "SCOPED_PASS",
+        "coverage.1.status": "SCOPED_PASS",
+        "coverage.2.status": "SCOPED_PASS"
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -1862,10 +1885,12 @@
         "RI-04"
       ],
       "expected": "Conditional Sharpe zero variance and short sample; no disconnected CAGR/Calmar, no automatic VALID",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-conditional-risk"
+      ],
       "open_items": {
         "owners": [
           "RI-04"
@@ -1873,7 +1898,8 @@
         "remaining": {
           "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "conditional_risk_scope": "One hard exclusive state axis, canonical original UTC daily account and separate original action ledger. Soft state memberships, further owner profiles and cross-preset cohorts still require evidence."
       }
     },
     {
@@ -1884,10 +1910,12 @@
         "RI-04"
       ],
       "expected": "Sortino all observations denominator, Omega/PF denominator guard, daily vs campaign vs return PF distinct",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-conditional-risk"
+      ],
       "open_items": {
         "owners": [
           "RI-04"
@@ -1895,7 +1923,8 @@
         "remaining": {
           "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "conditional_risk_scope": "One hard exclusive state axis, canonical original UTC daily account and separate original action ledger. Soft state memberships, further owner profiles and cross-preset cohorts still require evidence."
       }
     },
     {
@@ -1907,10 +1936,12 @@
         "RI-09"
       ],
       "expected": "Weighted ES ties and fractional boundary mass, support flags",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-conditional-risk"
+      ],
       "open_items": {
         "owners": [
           "RI-04",
@@ -1922,7 +1953,8 @@
         },
         "prior_open_receipts": [
           "ri-04-quick-report"
-        ]
+        ],
+        "conditional_risk_scope": "One hard exclusive state axis, canonical original UTC daily account and separate original action ledger. Soft state memberships, further owner profiles and cross-preset cohorts still require evidence."
       }
     },
     {
@@ -1934,10 +1966,12 @@
         "RI-05"
       ],
       "expected": "All negative PnLs -> no positive concentration, signed loss shares; no profit label",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-conditional-risk"
+      ],
       "open_items": {
         "owners": [
           "RI-04",
@@ -1949,7 +1983,8 @@
         },
         "prior_open_receipts": [
           "ri-05-evidence-report"
-        ]
+        ],
+        "conditional_risk_scope": "One hard exclusive state axis, canonical original UTC daily account and separate original action ledger. Soft state memberships, further owner profiles and cross-preset cohorts still require evidence."
       }
     },
     {
@@ -4365,10 +4400,12 @@
         "RI-05"
       ],
       "expected": "Net regime positive share B=2/3 vs positive campaign B=1/6; keep cohorts distinct",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-conditional-risk"
+      ],
       "open_items": {
         "owners": [
           "RI-04",
@@ -4378,7 +4415,8 @@
           "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
           "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "conditional_risk_scope": "One hard exclusive state axis, canonical original UTC daily account and separate original action ledger. Soft state memberships, further owner profiles and cross-preset cohorts still require evidence."
       }
     },
     {
@@ -4390,10 +4428,12 @@
         "RI-05"
       ],
       "expected": "Loss-only/empty/unfinished cohorts and zero denominators, no fabricated concentration or closed outcome",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-conditional-risk"
+      ],
       "open_items": {
         "owners": [
           "RI-04",
@@ -4403,7 +4443,8 @@
           "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
           "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "conditional_risk_scope": "One hard exclusive state axis, canonical original UTC daily account and separate original action ledger. Soft state memberships, further owner profiles and cross-preset cohorts still require evidence."
       }
     },
     {
@@ -4419,7 +4460,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "two-axis-checkpoint"
+        "two-axis-checkpoint",
+        "follow-on-conditional-risk"
       ],
       "open_items": {
         "owners": [
@@ -4431,7 +4473,8 @@
           "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
         },
         "prior_open_receipts": [],
-        "axis_scope": "Four/eight-hour calendar and hard-state confirmation qualify. Other state estimators and broader provider/resume tuples remain open."
+        "axis_scope": "Four/eight-hour calendar and hard-state confirmation qualify. Other state estimators and broader provider/resume tuples remain open.",
+        "conditional_risk_scope": "One hard exclusive state axis, canonical original UTC daily account and separate original action ledger. Soft state memberships, further owner profiles and cross-preset cohorts still require evidence."
       }
     },
     {
@@ -4443,10 +4486,12 @@
         "RI-04"
       ],
       "expected": "Mix unknown/unseen state support and conditional uncertainty; no dropped bad state or renormalize silently",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-conditional-risk"
+      ],
       "open_items": {
         "owners": [
           "RI-03",
@@ -4456,7 +4501,8 @@
           "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
           "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "conditional_risk_scope": "One hard exclusive state axis, canonical original UTC daily account and separate original action ledger. Soft state memberships, further owner profiles and cross-preset cohorts still require evidence."
       }
     },
     {
@@ -4469,10 +4515,12 @@
         "RI-12"
       ],
       "expected": "Mix/persistence/order distinct; same mean but reordered path DD differs; no path metric from moments",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "follow-on-conditional-risk"
+      ],
       "open_items": {
         "owners": [
           "RI-03",
@@ -4484,7 +4532,8 @@
           "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "conditional_risk_scope": "One hard exclusive state axis, canonical original UTC daily account and separate original action ledger. Soft state memberships, further owner profiles and cross-preset cohorts still require evidence."
       }
     },
     {
@@ -6922,7 +6971,8 @@
         "ri-11-quick-report:2",
         "quick-package",
         "apf-package",
-        "quick-canonical-flow-fx"
+        "quick-canonical-flow-fx",
+        "follow-on-conditional-risk"
       ],
       "open_items": {
         "owners": [
@@ -6934,7 +6984,8 @@
           "RI-11": "Broader report/render presets, plots and application coverage remain open."
         },
         "prior_open_receipts": [],
-        "quick_economics_scope": "Canonical explicit flows, reporting FX and terminal/recap account cohorts qualify. Additional scope and population controls remain open."
+        "quick_economics_scope": "Canonical explicit flows, reporting FX and terminal/recap account cohorts qualify. Additional scope and population controls remain open.",
+        "conditional_risk_scope": "One hard exclusive state axis, canonical original UTC daily account and separate original action ledger. Soft state memberships, further owner profiles and cross-preset cohorts still require evidence."
       },
       "guide_gate": "P1"
     },

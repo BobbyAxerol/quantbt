@@ -10,6 +10,7 @@ from quantbt.mode5.dossier.records import Record
 
 from .apf.errors import EvidenceConflict, ResourceLimit
 from .quick_preflight import qualify_quick_snapshot
+from .regime_conditional_risk import conditional_account_risk
 
 
 def _coverage(eligible, periods):
@@ -178,10 +179,13 @@ def analyze_quick(service, **request):
     result = dict(schema="quantbt.ri.quick_analysis.v1", qualification=qualification,
                   canonical=None, state_net_pnl=None, state_period_returns=None, episodes=None)
     opted = request.get("economics_profile") is not None
+    risk = "CONDITIONAL_RISK" in request["outputs"]
+    if risk:
+        result["conditional_risk"] = None
     if opted:
         result["occupancy"] = _occupancy(qualification["binding"]["periods"]) if "OCCUPANCY" in requested else None
-    if not requested.intersection(("STATE_NET_PNL", "STATE_PERIOD_RETURNS", "EPISODES")):
-        return _seal_result(result, service, opted)
+    if not requested.intersection(("STATE_NET_PNL", "STATE_PERIOD_RETURNS", "EPISODES", "CONDITIONAL_RISK")):
+        return _seal_result(result, service, opted or risk)
 
     canonical = service._panel(bundle, request["plan"])
     panel, binding = canonical.data, qualification["binding"]
@@ -208,4 +212,9 @@ def analyze_quick(service, **request):
             result["state_period_returns"] = _state_returns(groups, include_distribution=opted)
     if "EPISODES" in requested:
         result["episodes"] = _episodes(periods, marks, unit_path=panel["unit_path"] if opted else None)
-    return _seal_result(result, service, opted)
+    if "CONDITIONAL_RISK" in requested:
+        plan = request["plan"]
+        result["conditional_risk"] = conditional_account_risk(
+            periods, panel, panel_id=canonical.identity, currency=plan.reporting_currency,
+            frequency_ns=plan.frequency_ns, recipe=request["conditional_plan"])
+    return _seal_result(result, service, opted or risk)

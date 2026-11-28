@@ -115,21 +115,24 @@ class QuantBTDiagnostics:
         return self.prepare_returns(runs=runs, plan=plan, **options)
 
     def preflight_quick(self, *, run, plan, access, source_dependencies, context, path_kind, outputs,
-                        economics_profile=None, population_catalog=None, population_ref=None):
+                        economics_profile=None, population_catalog=None, population_ref=None, conditional_plan=None):
         """Qualify requested RI Quick outputs from one sealed completed account."""
         from ..quick_preflight import preflight_quick
         return preflight_quick(self, run=run, plan=plan, access=access,
                                source_dependencies=source_dependencies, context=context,
                                path_kind=path_kind, outputs=outputs, economics_profile=economics_profile,
-                               population_catalog=population_catalog, population_ref=population_ref)
+                               population_catalog=population_catalog, population_ref=population_ref,
+                               conditional_plan=conditional_plan)
 
     def analyze_quick(self, *, run, plan, access, source_dependencies, context, path_kind,
-                      outputs=("STATE_NET_PNL", "STATE_PERIOD_RETURNS", "EPISODES"), economics_profile=None):
+                      outputs=("STATE_NET_PNL", "STATE_PERIOD_RETURNS", "EPISODES"), economics_profile=None,
+                      conditional_plan=None):
         """Reduce qualified regime outputs from the same authorized account snapshot."""
         from ..quick_analysis import analyze_quick
         return analyze_quick(self, run=run, plan=plan, access=access,
                              source_dependencies=source_dependencies, context=context,
-                             path_kind=path_kind, outputs=outputs, economics_profile=economics_profile)
+                             path_kind=path_kind, outputs=outputs, economics_profile=economics_profile,
+                             conditional_plan=conditional_plan)
 
     def qualify_regime_axes(self, *, run, plan, access, source_dependencies, axes, path_kind,
                             vintage="AS_KNOWN", min_periods=1):
@@ -158,13 +161,15 @@ class QuantBTDiagnostics:
                                         transition_plan_ref=transition_plan_ref)
 
     def quick_dossier(self, *, run, plan, access, source_dependencies, context, path_kind,
-                      outputs=("STATE_NET_PNL", "STATE_PERIOD_RETURNS", "EPISODES"), economics_profile=None):
+                      outputs=("STATE_NET_PNL", "STATE_PERIOD_RETURNS", "EPISODES"), economics_profile=None,
+                      conditional_plan=None):
         """Assemble a detached report after the same Quick authorization and reduction."""
         from ..quick_dossier import assemble_quick_dossier
 
         analysis = self.analyze_quick(run=run, plan=plan, access=access,
                                       source_dependencies=source_dependencies, context=context,
-                                      path_kind=path_kind, outputs=outputs, economics_profile=economics_profile)
+                                      path_kind=path_kind, outputs=outputs, economics_profile=economics_profile,
+                                      conditional_plan=conditional_plan)
         return assemble_quick_dossier(analysis, run=run, asof_ns=plan.asof_ns,
                                       access_cutoff_ns=access.cutoff_ns,
                                       protected_roots=self.source.protected_roots)

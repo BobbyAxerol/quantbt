@@ -62750,6 +62750,26 @@ checks. Phase 3 is ready under the package.
 <a id="ri-follow-on-p03-economic-risk"></a>
 #### Phase 3 — RI-04 conditional tails, concentration and regime mix
 
+**Entry** `IN_PROGRESS`. RI phase 2 exited at `b81f491`. The owner
+also queued the next package at `5c9612e`. Preserve its approved order.
+Use the already retained native C0 continuous development account
+and its original scored 153 daily returns. Baseline is the preceding
+20,000 USD mark and the close is 20,001.99218640028 USD. The preload
+provides the scope-entry mark. Use diagnostic calendar partitions and
+their unknown interval solely to test arithmetic and attribution.
+Separately use a pinned closed-action roster for entry cohorts and
+unfinished controls. APF and Reporting V1 own returns, periodic ratios,
+drawdown and executed closed-action economics. RI owns the projections
+onto qualified state and scenario populations. Confirm scope and rerun
+when a new Q121 candidate becomes terminal. The current in-flight
+working-linear correction touches booking and transport contracts,
+with no Reporting V1 ratio or ledger reducer file overlap. Use one
+worker and one offline build at a time with an initial 160 MiB peak
+forecast including 32 MiB retained, a 5 GiB reserve, 1 GiB RSS and
+240 seconds per command. Scratch consists of isolated Git/source,
+build, consumer and test paths under the phase attempt.
+[Original C0 owner receipt](../docs/upgrades/ri/ri-mode4-native-integration.md)
+
 11. Freeze canonical return and PnL inputs for one admitted continuous
     account, with declared units, masks and state weights.
 12. Qualify conditional Sharpe, Sortino, Omega and eligible profit-factor
@@ -62768,6 +62788,25 @@ checks. Phase 3 is ready under the package.
 on the same cohort. Each drawdown value identifies its ordered path.
 [Metric dictionary and regime mix stress](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s04) ·
 MET-06–09, V11-07–11, V12-53.
+
+**Phase report** `REVIEW_READY_LOCAL_SCOPE`. Steps 11–15 qualify
+the original 153 daily C0 periods and an independent native closed
+campaign. Quick and full Reporting V1 match on the shared periodic
+cohort. The mixture retains five unknown periods. The unequal-weight
+tail, all-loss and unfinished controls preserve separate denominators.
+The source and both installed targets pass 195 tests on /53 and again
+on terminal /54 `c8f4660`, with identical original account and campaign
+readbacks. Q121 owns the in-flight imported-action FX changes that
+could alter foreign-history campaign economics. They share the
+closed population contract and do not affect the pinned single-USD
+scope. Requalify affected FX consumers when the owner integrates that
+tuple. Cleanups verified 73 and 96 protected paths, left zero scratch
+and increased free space by 102,793,216 and 102,789,120 bytes.
+**Debt** remains for wider state/sample profiles and cross-preset
+cohorts. **Gaps** remain for foreign owner history. The local scope
+needs no new approval. Phase 4 is ready under the active package.
+[Phase report](../docs/upgrades/ri/ri-follow-on-p03-conditional-risk.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-follow-on-p03-conditional-risk.json)
 
 <a id="ri-follow-on-p04-exposure-reference"></a>
 #### Phase 4 — RI-05 exposure efficiency and feasible reference
