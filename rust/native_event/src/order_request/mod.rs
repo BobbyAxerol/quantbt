@@ -161,10 +161,17 @@ pub(crate) fn merge(
     let risk_observations = risk_observations::source(&bundle, risk, native)?;
     if risk_observations.is_some()
         && optional_attr(request, "product_bundle")?.is_some_and(|v| !v.is_none())
+        && risk_observations != Some(OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1)
     {
         return Err(error(
             "committed order-risk observations do not support product-managed marks",
         ));
+    }
+    if risk_observations == Some(OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1)
+        && carry.as_ref().is_some_and(|bundle| bundle.events.iter().any(|event| matches!(&event.action,
+            CarryActionV1::Product(action) if !action.supports_recorded_gross_margin())))
+    {
+        return Err(error("recorded order risk requires ordinary linear futures expiry and payment"));
     }
     let scheduled = rows(&bundle, "scheduled_commands", limits.maximum_events)?;
     let opportunities = rows(&bundle, "opportunities", limits.maximum_events)?;

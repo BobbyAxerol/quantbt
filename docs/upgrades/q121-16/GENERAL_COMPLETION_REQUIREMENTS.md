@@ -308,3 +308,12 @@ prices and cash are independently reconciled before applying the explicit
 historical FX view. Multi-currency product, package, imported and
 arbitrary native liquidity/margin and hedge combinations remain OPEN.
 [Report](PHYSICAL_ACTION_FX_RECEIPT_REPORT.md) and [result](physical_action_fx_receipt_result.json).
+
+### Recorded gross margin and funded linear product settlement
+
+The named static V6 control advances corrected funding and paid product
+claims with actual committed risk, multi-currency and separate physical
+account receipts. Expired open exposure cannot use a live trading mark
+after its valuation boundary. Broader native execution, durable product
+composition, imported authority, package accounting and hedge remain OPEN.
+[Report](PHYSICAL_ACTION_PRODUCT_FUNDING_REPORT.md) and [result](physical_action_product_funding_result.json).

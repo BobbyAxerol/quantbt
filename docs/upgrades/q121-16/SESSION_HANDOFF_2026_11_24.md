@@ -1,5 +1,15 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Funded linear product action receipts
+
+The current native audited order route accepts the named recorded gross
+linear futures composition. Settled expiry, original entitlement,
+funding revision, historical FX costs and individual receipts qualify under
+both margin laws. Native post-expiry risk uses the product valuation frame.
+General product continuation, imported, package and hedge work remains
+OPEN and CI and release remain held.
+[Report](PHYSICAL_ACTION_PRODUCT_FUNDING_REPORT.md) and [result](physical_action_product_funding_result.json).
+
 ## Native FX and corrected physical action receipts
 
 The current V6 native route composes independently recorded order

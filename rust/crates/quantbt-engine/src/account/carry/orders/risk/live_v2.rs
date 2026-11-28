@@ -15,6 +15,9 @@ impl CarrySessionV1 {
         request.frame = Self::project_live_risk_frame_v2(
             &template.frame, &self.frame, self.frame.as_of,
         )?;
+        if !self.state.products.managed.is_empty() {
+            request.frame = self.product_frame(&self.state, &request.frame, self.frame.as_of);
+        }
         assess_risk_v1(&self.account, &request, &self.liquidity_ladder()?)
     }
 

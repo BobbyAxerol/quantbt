@@ -69,6 +69,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     _CLAIM_REVISION_CAPABILITY,
     _ACTUAL_CLOCK_CAPABILITY,
     _ACTION_RECEIPT_CAPABILITY,
+    order_risk_observations.RECORDED_LINEAR_PRODUCT_RISK_CAPABILITY,
     _MODEL_RESTATEMENT_CAPABILITY,
     _BAR_CAPABILITY,
     _BAR_AUDIT_CAPABILITY,
@@ -147,6 +148,7 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
     required.update(close_all_capabilities(financial))
     required.update(maintenance_capabilities(financial))
     required.update(risk.required_cross_margin_capabilities(financial))
+    required.update(order_risk_observations.recorded_linear_product_risk_capabilities(financial))
     required.update(order_algorithms.protective_handoff_capabilities(financial))
     for name, record_type, capability in (
         ("carry_bundle", carry.CarryBundle, "financial_carry_v1"),

@@ -114,6 +114,17 @@ pub enum ProductActionV1 {
     /// Explicit source authority for one engine-derived settlement restatement.
     AuthorizeFillRestatementV3 { correction_operation_id: u64 },
 }
+
+impl ProductActionV1 {
+    pub fn supports_recorded_gross_margin(&self) -> bool {
+        match self {
+            Self::Define(profile) => profile.kind == ProductKindV1::LinearFuture,
+            Self::Fixing { .. } | Self::Expiry { .. } | Self::Payment { .. } => true,
+            _ => false,
+        }
+    }
+}
+
 use super::risk;
 #[derive(Clone, Debug, PartialEq)]
 #[derive(serde::Serialize, serde::Deserialize)]

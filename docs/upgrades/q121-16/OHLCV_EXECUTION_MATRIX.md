@@ -1,5 +1,13 @@
 # Current OHLCV execution and reporting matrix
 
+## Funded linear product under native recorded margin
+
+The V6 audited event-driven recorded-orders profile composes working linear
+correction, retained funding, paid expiry and actual independent conversion
+receipts. It uses the native valuation eligibility boundary under isolated
+and cross gross. The fixed-price historical control remains reproducible.
+[Report](PHYSICAL_ACTION_PRODUCT_FUNDING_REPORT.md) and [result](physical_action_product_funding_result.json).
+
 ## Native physical FX receipt action profile
 
 The native V6 audited recorded-order profile now covers the exercised

@@ -57354,6 +57354,15 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Recorded gross margin with funded linear product settlement /2026-11-28UTC.**
+[Admission](../docs/upgrades/q121-16/PHYSICAL_ACTION_PRODUCT_FUNDING_ADMISSION.md),
+[report](../docs/upgrades/q121-16/PHYSICAL_ACTION_PRODUCT_FUNDING_REPORT.md) and
+[result](../docs/upgrades/q121-16/physical_action_product_funding_result.json).
+The opt-in recorded native risk frame respects the linear futures expiry
+boundary. V6 reconciles retained funding, corrected costs, paid product
+claims, actual own-cash FX and each physical account's receipt under both
+margin laws. General native execution, imported and package restore remain OPEN.
+
 **Native physical action receipts with FX /2026-11-28UTC.**
 [Admission](../docs/upgrades/q121-16/PHYSICAL_ACTION_FX_RECEIPT_ADMISSION.md),
 [report](../docs/upgrades/q121-16/PHYSICAL_ACTION_FX_RECEIPT_REPORT.md) and

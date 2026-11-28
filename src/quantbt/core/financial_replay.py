@@ -151,10 +151,11 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
                 raise TypeError("business_response_plan must be OrderBusinessResponsePlan")
             plan.validate_bundle(request.order_bundle)
         order_capabilities = required_order_capabilities(request.order_bundle)
-        from .order_risk_observations import risk_observation_capability
+        from .order_risk_observations import recorded_linear_product_risk_capabilities, risk_observation_capability
         risk_capability = risk_observation_capability(request.order_bundle.risk_observation_plan)
         if risk_capability is not None:
-            order_capabilities = tuple(sorted(set(order_capabilities) | {risk_capability}))
+            order_capabilities = tuple(sorted(set(order_capabilities) | {risk_capability}
+                                              | set(recorded_linear_product_risk_capabilities(request))))
     import _quantbt_native as native
 
     from .financial_actual_clock import CAPABILITY as ACTUAL_CLOCK_CAPABILITY, validate_native_descriptor as validate_actual_clock_native
@@ -234,12 +235,12 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
         raise RuntimeError("native wheel lacks compatible order-execution schema; no silent replay-only fallback")
     if request.order_bundle is not None and request.order_bundle.risk_observation_plan is not None:
         request.order_bundle.risk_observation_plan.validate_bundle(request.order_bundle)
-        if request.product_bundle is not None:
-            raise ValueError("committed order-risk observations v1 do not support product-managed marks")
-        if request.order_bundle.initial_risk.frame.risk_currency != request.reporting_currency:
-            raise ValueError("committed order-risk prices require the declared risk/reporting numeraire to match")
         from .order_risk_observations import OrderRiskObservationPlanV2, RecordedOrderRiskObservationPlanV1
         plan_type = type(request.order_bundle.risk_observation_plan)
+        if request.product_bundle is not None and plan_type is not RecordedOrderRiskObservationPlanV1:
+            raise ValueError("modeled committed order-risk observations do not support product-managed marks")
+        if request.order_bundle.initial_risk.frame.risk_currency != request.reporting_currency:
+            raise ValueError("committed order-risk prices require the declared risk/reporting numeraire to match")
         if plan_type is RecordedOrderRiskObservationPlanV1:
             if request.risk_request is not None:
                 raise ValueError("recorded risk reports use the same initial_risk policy at the actual frontier")

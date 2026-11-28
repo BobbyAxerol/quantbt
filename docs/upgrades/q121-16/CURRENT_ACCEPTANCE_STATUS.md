@@ -1,5 +1,15 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native recorded gross risk and funded linear product settlement
+
+The native opt-in now qualifies original and corrected linear fills, retained
+funding and its revision, paid expiry and separate actual FX receipts on
+two disjoint owners. Cross and isolated preserve the same cash outcomes and
+their respective collateral rules. An unsettled expired position cannot use
+the old trading mark. General imported/restore, native venue, shared package
+and broader product/hedge execution remain OPEN.
+[Report](PHYSICAL_ACTION_PRODUCT_FUNDING_REPORT.md) and [result](physical_action_product_funding_result.json).
+
 ## Multi-currency native physical receipt actions
 
 The V6 opt-in covers recorded linear correction, actual native FX

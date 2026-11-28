@@ -28,6 +28,7 @@ const CAPABILITIES: &[&str] = &[
     "financial_product_model_restatement_v3",
     "financial_actual_clock_v2",
     "financial_action_receipt_frontier_v1",
+    "order_recorded_gross_linear_product_risk_v1",
     "order_raw_correction_authority_v1",
     "financial_risk_v1",
     "order_execution_v1",

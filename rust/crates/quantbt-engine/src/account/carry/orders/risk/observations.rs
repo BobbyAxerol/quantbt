@@ -14,8 +14,9 @@ impl CarrySessionV1 {
             "order-risk observations require initial risk policies",
         ))?;
         let extended = source != OrderRiskObservationSourceV1::CommittedCarryPricesV1;
+        let recorded = source == OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1;
         if orders.risk_observations.is_some() || risk.frame.as_of != at
-            || !self.state.products.managed.is_empty()
+            || (!recorded && !self.state.products.managed.is_empty())
             || self.account.operation_count() != 0
             || risk.frame.reporting_currency != self.frame.reporting_currency
             || risk.frame.fx_to_reporting.len() != self.frame.fx_to_reporting.len()
@@ -31,6 +32,10 @@ impl CarrySessionV1 {
                 .flatten().any(|p| p.maximum_age_ns < 0)
         {
             return invalid("unsupported committed order-risk observation contract");
+        }
+        if recorded && self.economic.values().any(|event| matches!(&event.action,
+            crate::account::carry::CarryActionV1::Product(action) if !action.supports_recorded_gross_margin())) {
+            return invalid("recorded order risk requires ordinary linear futures expiry and payment");
         }
         self.order_execution.as_mut().unwrap().risk_observations = Some(source);
         Ok(())
@@ -51,6 +56,9 @@ impl CarrySessionV1 {
             // clock is a price observation timestamp.
             project_prices(&mut request.frame.fx_to_reporting, &self.frame.fx_to_reporting)?;
             project_prices(&mut request.frame.instrument_marks, &self.frame.instrument_marks)?;
+            if !self.state.products.managed.is_empty() {
+                request.frame = self.product_frame(&self.state, &request.frame, at);
+            }
         }
         Ok(request)
     }

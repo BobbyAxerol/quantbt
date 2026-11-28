@@ -105,7 +105,7 @@ class FinancialActionPlanV6:
         from .financial_actual_clock import CAPABILITY as CLOCK_CAPABILITY
         from .financial_audit import FinancialAuditedReplayRequestV2
         from .financial_transport import FinancialExecutionRequestV1
-        from .order_risk_observations import RecordedOrderRiskObservationPlanV1
+        from .order_risk_observations import RecordedOrderRiskObservationPlanV1, recorded_linear_product_risk_capabilities
 
         self.__post_init__()
         _require(execution_source is None or execution_source == 'recorded_reports',
@@ -117,17 +117,21 @@ class FinancialActionPlanV6:
         FinancialActionPlanV2(actions=self.actions, reporting_currency=self.reporting_currency).validate_request(request)
         component = request.financial
         bundle = component.order_bundle
+        if component.product_bundle is not None:
+            _require(bool(recorded_linear_product_risk_capabilities(component)),
+                     'V6 product settlement requires recorded gross linear product risk authority')
         _require(all(instrument.product == 'linear' for instrument in component.instruments)
                  and not (component.opening_positions or component.opening_reservations
-                          or component.opening_transfer_claims or component.product_bundle
+                          or component.opening_transfer_claims
                           or component.observation_plan or component.risk_request)
                  and all(counts[0] >= 0 and not any(counts[1:])
                          for _, _, counts in component.opening_balances)
                  and all(op.kind in ('position_fill', 'spot_fill') for op in component.operations)
                  and (component.carry_bundle is None or all(
-                     row.kind in ('mark', 'mark_invalidate', 'fx', 'fx_invalidate')
+                     row.kind in ('mark', 'mark_invalidate', 'fx', 'fx_invalidate',
+                                  'funding_entitlement', 'funding_payment', 'funding_correction')
                      for row in component.carry_bundle.events)),
-                 'V6 requires clean opening cash, ordinary native fills and committed price observations')
+                 'V6 requires clean opening cash, ordinary native fills and supported carries')
         _require(bundle is not None and type(bundle.risk_observation_plan) is RecordedOrderRiskObservationPlanV1
                  and not (bundle.decision_times or bundle.business_response_plan or bundle.fee_profiles or bundle.definition_events)
                  and (execution_source is not None or bundle.scheduled_commands and bundle.recorded_reports)

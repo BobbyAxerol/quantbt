@@ -12884,6 +12884,15 @@
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
+  "physical_action_product_funding": {
+    "general_status": "OPEN",
+    "report": "PHYSICAL_ACTION_PRODUCT_FUNDING_REPORT.md",
+    "result": "physical_action_product_funding_result.json",
+    "result_sha256": "84474204f9d221a230facb4b5f3ec82b336ba55a7564895a2746c57c6e38666f",
+    "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "physical_action_receipt": {
     "general_status": "OPEN",
     "report": "PHYSICAL_ACTION_RECEIPT_REPORT.md",

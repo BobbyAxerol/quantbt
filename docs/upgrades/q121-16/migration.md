@@ -1,5 +1,15 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native V6 recorded linear futures settlement
+
+A recorded gross-risk request carrying an ordinary linear future product
+bundle now requires `order_recorded_gross_linear_product_risk_v1` in its
+native handshake. Current typed requests declare it automatically. Keep
+actual fixing, expiry and payment events and the original FX clock. Use
+the original FX attachment for multi-currency outcome reporting. Expired
+unsettled positions report unavailable committed risk.
+[Report](PHYSICAL_ACTION_PRODUCT_FUNDING_REPORT.md) and [result](physical_action_product_funding_result.json).
+
 ## Historical FX with native V6 receipts
 
 For an audited multi-currency V6 action, attach
