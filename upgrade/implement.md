@@ -64719,6 +64719,40 @@ outside the terminal tuple at this exit. Owner evidence, final freeze
 and steps 59–60 remain open. [Installed /74 successor](../docs/upgrades/ri/ri-full-closure-p12-installed-74.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-74.json)
 
+**Phase 12 Q121 /75 admission.** Compose RI `2c280d8` with eligible
+terminal Q121 `a94fd36`, after authenticating its spot-restatement
+handoff, original checkpoint evidence and owner window controls. Q121
+owns actual funded spot, revised cash, reservation and restore authority.
+RI/APF owns the corresponding capture and readers. Compare the two
+affected Python boundary paths and the disjoint unified-plan hunks.
+Rebuild the exact core wheel and sdist offline and rerun the same 204
+cases on synchronized source and both installed distributions. Require
+the exact /75 native ELF and exercise the typed spot-admission guard
+with the new capability present and with only that capability removed
+from the compatibility descriptor. This is a read-only check before
+execution. Preserve exact legacy and rollback contracts. Use one
+runner, 1 GiB RSS, 240 seconds per command and up to 64 MiB incremental
+disk including 10 MiB retained above the 5 GiB reserve. Inventory
+isolated Git and source, build and extraction, one core install, native
+target, pytest fixtures and caches. Retire stage scratch and preserve
+all artifacts and results. The existing local approval covers this
+successor. Owner evidence, final freeze and external approvals remain
+intact.
+
+**Phase 12 Q121 /75 exit.** Candidate `6a6c0a6` passed the same 204
+cases on synchronized source, direct wheel and sdist-rebuilt wheel.
+Both wheels are byte-identical, match 819 core members and load the
+exact /75 native 0.4.4 ELF. The typed spot admission passed in both
+installed environments. With only the new spot correction capability
+removed from the descriptor, admission failed before execution with
+`MISSING_NATIVE_CAPABILITY`. Reverified 25 original owner seals and
+four matching window controls across source and both owner installs.
+Legacy, response and Quick bytes matched the offline rollback. Cleanup
+reverified 156 protected paths and left zero scratch. This qualifies
+the local /75 artifacts. The owner freeze, original evidence and steps
+59–60 remain open. [Installed /75 successor](../docs/upgrades/ri/ri-full-closure-p12-installed-75.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-75.json)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
@@ -64749,9 +64783,9 @@ dossier consumers and six scoped original pilot handoffs. Remaining
 actual pilot evidence and independent usability stay at 48 and 50.
 Phase 11 qualifies the frozen metadata and local rehearsal, with zero
 real looks and steps 53–54 gated. Phase 12 qualifies all three local
-core consumers and the applicable native pair on the /74 tuple,
-along with the archived rollback and earlier /72 and /73 work. The
-final owner freeze, evidence and release remain open at steps 56–60.
+core consumers and the applicable native pair on the /75 tuple,
+along with the archived rollback and earlier /72–/74 work. The final
+owner freeze, evidence and release remain open at steps 56–60.
 The guide audit covers 216 requirements and 29 delivery checks. The
 current matrix has 210 scoped rows and six unestablished rows.
 [Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-baseline.md) ·
@@ -64768,6 +64802,7 @@ current matrix has 210 scoped rows and six unestablished rows.
 [Phase 12 report](../docs/upgrades/ri/ri-full-closure-p12-acceptance.md) ·
 [Phase 12 /73 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-73.md) ·
 [Phase 12 /74 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-74.md) ·
+[Phase 12 /75 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-75.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
@@ -64844,7 +64879,7 @@ each applicable gate.
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
-This proposed goal starts after the RI-12 /74 local exit. Approval covers
+This proposed goal starts after the RI-12 /75 local exit. Approval covers
 the coordination sequence, exact archive checks already granted and
 local verifier reruns. Each future data grant, replay, optimizer, RI-F
 look, CI, merge and publication has its recorded approval before use.
