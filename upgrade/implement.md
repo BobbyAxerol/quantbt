@@ -64032,7 +64032,7 @@ holdout, CI, merge and release require their separate approvals.
 <a id="ri-full-closure-12x5"></a>
 ### RI remaining acceptance — Twelve phases, sixty steps
 
-**Status** `APPROVED / PHASE_4_COMPLETE`. The owner approved all
+**Status** `APPROVED / PHASE_5_COMPLETE`. The owner approved all
 60 steps on 29 November 2026 UTC and requested sequential
 execution starting at Phase 1. This plan collects
 the remaining RI engineering, external evidence, scientific and final
@@ -64325,6 +64325,36 @@ expanding execution or original evidence scope.
 [Mechanism and transitions guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05) ·
 [Source-to-verdict guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12)
 
+**Phase 5 admission.** Start on RI `8096833` and the latest
+eligible Q121 terminal, currently /70 `55e0595`. Q121 owns recorded
+order and checkpoint evidence. RI uses the existing mechanism,
+opportunity and transition readers. Reopen the approved account and
+observer joins and verify the separately scoped DCA and native risk
+witnesses. A wider grid claim needs the same physical account, layer
+and fill linkage, margin profile and mark availability. Add an opt-in
+read of a separately sealed pre-event modeled shortfall for the same
+registered transition, window, economics basis and currency. Keep actual
+recognized fee and carry components, modeled amounts and any supported
+matched difference distinct. Preserve existing output bytes without
+the option. Verify transition and risk provenance, unmatched scopes,
+late evidence, partial and censored cohorts and dossier abstention.
+Use one worker, 64 MiB total incremental storage including 8 MiB
+retained, 1 GiB RSS, 240 seconds per command and a 5 GiB reserve. Admit
+only isolated Git, source, pack and test scratch and one fresh install
+of the exact native owner wheel, measured at 27,361,321 expanded bytes.
+This phase reads authorized originals and runs existing synthetic native
+integration and independent diagnostic controls.
+
+**Local exit recorded.** Steps 21–25 have scoped dispositions on
+candidate `665948c` with 52 cases on source and the exact /70 native
+wheel. The historical transition dossier cold-reads identically.
+`V11-17` has scoped evidence for actual recognized fee/carry and a
+separate supported pre-event modeled amount. `V11-16` remains blocked
+on a joint grid inventory and native margin source. The matrix records
+209 scoped and seven unestablished rows. Phase 6 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p05-mechanism.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p05-mechanism.json)
+
 <a id="ri-full-closure-p06"></a>
 #### Phase 6 — RI-06/07/08 geometry, chronology and actual policy evidence
 
@@ -64439,26 +64469,28 @@ applicable technical, evidence and approval exits above.
 ### RI remaining acceptance — Owner decisions and final verification
 
 **Checkpoint.** The approved [60-step goal](#ri-full-closure-12x5) has
-four recorded local exits. Phase 1 `5df2e2f` bound the requirements to
+five recorded local exits. Phase 1 `5df2e2f` bound the requirements to
 Q121 /69 and passed 40 affected source cases. Phase 2 `52a8223` verified
 the eligible archives and the inherited custody ledger. Phase 3 qualifies
 the forecast route and exact provider controls on Q121 /70. Phase 4
 qualifies the combined deposit, withdrawal and historical FX profile
-on /70. Steps 21–60 carry the remaining phase work. The earlier exact local handoff
+on /70. Phase 5 qualifies the archived native transition and the
+separate modeled cost comparison. Steps 26–60 carry the remaining
+phase work. The earlier exact local handoff
 passed 150 cases on each of source, direct wheel and sdist-rebuilt wheel
 on Q121 /67. Its integrated package evidence applies to that tuple.
 The guide audit covers 216 requirements and 29 delivery checks. The
-current matrix has 208 scoped rows and eight unestablished rows.
+current matrix has 209 scoped rows and seven unestablished rows.
 [Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-baseline.md) ·
 [Phase 2 report](../docs/upgrades/ri/ri-full-closure-p02-originals.md) ·
 [Phase 3 report](../docs/upgrades/ri/ri-full-closure-p03-providers.md) ·
 [Phase 4 report](../docs/upgrades/ri/ri-full-closure-p04-economics.md) ·
+[Phase 5 report](../docs/upgrades/ri/ri-full-closure-p05-mechanism.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
 | Remaining phase and steps | Acceptance work | Owner |
 | --- | --- | --- |
-| [5 · 21–25](#ri-full-closure-p05) | Original native and observer joins, fill-linked grid inventory and margin, activation and actual versus modeled costs. `V11-16`, `V11-17`. | RI-05/07, Q121, QMS and data owners |
 | [6 · 26–30](#ri-full-closure-p06) | Capture-to-trial joins, fixed-bank geometry, chronological multi-block cross-fit and distinct uncertainty claims, actual Mode 4/5 policy evidence and default parity. | RI-06/07/08, WFO/Mode 5 and QMS |
 | [7 · 31–35](#ri-full-closure-p07) | Authoritative venue/collateral, rejected and expired slot campaign, same-capital pair, public multi-timeframe capability. `APX-08`, `ALC-05`, `INT-09`. | RI-09/10, Q121 and portfolio owner |
 | [8 · 36–40](#ri-full-closure-p08) | Register and, with exact approval, execute only development pairs still needed after eligible archive reuse. | RI with the named execution or optimizer producer |
@@ -64491,7 +64523,7 @@ symbol and contract impact before staging or certifying final artifacts.
 [Q121 /68 and /69 receipt verification](../docs/upgrades/ri/ri-full-closure-p01-baseline.md) ·
 [Parallel workspace rules](../AGENTS.md#parallel-upgrades-and-phase-review)
 
-**Decision sequence for the existing goal.** Continue the 40 remaining
+**Decision sequence for the existing goal.** Continue the 35 remaining
 steps under the advance phase approval. The owner can approve this
 consolidated order and the additional controls together. The following
 gates retain their own exact authorization and evidence requirements.

@@ -2042,6 +2042,33 @@
         "coverage.MET_02": "SCOPED_COMBINED_FLOW_FX"
       },
       "level": "SCOPED"
+    },
+    "full-closure-p05-transition-cost": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p05-mechanism.json",
+      "receipt_sha256": "c73a292e2de4433f762f552c813bc9574100c01587c602f5e959d742b17bcbb7",
+      "source_artifact_pins": {
+        "baseline": {
+          "ri": "80968330fbca5c651f94b4768d5a4a31958d07fc",
+          "q121": "55e0595d7a20745abbfa4a466412e1121d2553b0",
+          "source": "665948c237bcf2256638db068f576658164ec85e",
+          "tree": "02b6474776314b42177bf257896ff67b6784e3d2"
+        },
+        "source_pack": "dafb412c95821f501791e4d28269f68569d0d9087fe1ae0a2f48ab1f36cc7e55",
+        "native_receipt": "4c588e23afb03652a67372377cde8ee3598ed88e8a8ada4bfc30723184e1b890"
+      },
+      "path": "QuantBTDiagnostics.analyze_regime_mechanism transition cost review and original native readback",
+      "contract_profile": "V5 modeled close in USD, replay-free observed archive and separate early sealed model of fee/carry",
+      "data_role": "authorized retained development and synthetic local controls",
+      "oracle": "5 registered transitions, 1 matched window, 1.008 versus 0.90 USD; uncertainty and causal exclusions preserved",
+      "observed": "52 matching-scope tests and identical cold original transition report",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_COMPLETE",
+        "steps.1.status": "BLOCKED_ORIGINAL_MATCHED_GRID_MARGIN",
+        "steps.2.status": "SCOPED_PASS",
+        "verification.tests_exact_source_native": 52,
+        "costs.matched": 1
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -5542,8 +5569,10 @@
           "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
           "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
         },
-        "prior_open_receipts": []
-      }
+        "prior_open_receipts": [],
+        "grid_margin_scope": "Authentic but distinct modeled grid fills and native margin/stale controls. Exact physical account, campaign and layer join remains unestablished."
+      },
+      "adjacent_receipt": "full-closure-p05-transition-cost"
     },
     {
       "id": "V11-17",
@@ -5554,10 +5583,12 @@
         "RI-07"
       ],
       "expected": "Transition delay + actual costs vs modeled shortfall; pre-confirmation cannot be decision",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "full-closure-p05-transition-cost"
+      ],
       "open_items": {
         "owners": [
           "RI-05",
@@ -5567,7 +5598,8 @@
           "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
           "RI-07": "Forward population and inference outside synthetic/development scope remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "transition_cost_scope": "Actual native fee and carry compared to an early sealed matched modeled cost. Broader physical arrival, activation and implied opportunity cost remain gated."
       }
     },
     {

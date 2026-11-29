@@ -210,6 +210,20 @@ close states use the original mark and delivery ordering.
 The calculation is descriptive. The report abstains from a
 counterfactual claim. [Qualified fixture](../upgrades/ri/ri-native-transition.md)
 
+Set the optional `transition_cost_model_ref` to compare booked fee and
+carry components with a pre-event model on that same post window. The
+separate catalog record `quantbt.ri.native_transition_cost_model.v1`
+binds the exact `transition_plan_id`, `model_id`, `currency`, and cost
+`basis="NET_RECOGNIZED_FEE_AND_CARRY"`. Its `rows` retain each
+`transition_id` in registered order, with `starts_ns`, `ends_ns`,
+`available_ns` and a signed `expected_cost` or null.
+
+The report uses the negative sum of the signed owner fees and carry as
+observed cost. It records that amount, the model estimate, and a
+difference only for supported matched windows. Stopped, overlap-excluded
+and censored windows keep their original dispositions. This comparison
+leaves account PnL, the recovery cohort and policy conclusions intact.
+
 ### Age and competing recovery
 
 Pass `recovery_as_known_ns` and the current grant to

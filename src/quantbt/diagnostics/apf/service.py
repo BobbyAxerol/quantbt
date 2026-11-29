@@ -145,8 +145,11 @@ class QuantBTDiagnostics:
 
     def analyze_regime_mechanism(self, *, access, context, run=None, plan=None, source_dependencies=(), path_kind=None,
                                  catalog=None, evidence_ref=None, transition_plan_ref=None, native_lifecycle_ref=None,
-                                 exposure_plan=None, opportunity_as_known_ns=None, recovery_as_known_ns=None):
+                                 exposure_plan=None, opportunity_as_known_ns=None, recovery_as_known_ns=None,
+                                 transition_cost_model_ref=None):
         """Read retained mechanism evidence under the selected profile and current grant."""
+        if transition_cost_model_ref is not None and transition_plan_ref is None:
+            raise TypeError("modeled cost comparison requires the original transition registration")
         if recovery_as_known_ns is not None:
             if (any(value is not None for value in (context, run, plan, path_kind, transition_plan_ref,
                                                     native_lifecycle_ref, exposure_plan, opportunity_as_known_ns))
@@ -184,7 +187,8 @@ class QuantBTDiagnostics:
         return analyze_regime_mechanism(self, run=run, plan=plan, access=access,
                                         source_dependencies=source_dependencies, context=context,
                                         path_kind=path_kind, catalog=catalog, evidence_ref=evidence_ref,
-                                        transition_plan_ref=transition_plan_ref)
+                                        transition_plan_ref=transition_plan_ref,
+                                        transition_cost_model_ref=transition_cost_model_ref)
 
     def quick_dossier(self, *, run, plan, access, source_dependencies, context, path_kind,
                       outputs=("STATE_NET_PNL", "STATE_PERIOD_RETURNS", "EPISODES"), economics_profile=None,

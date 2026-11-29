@@ -20,6 +20,7 @@ from quantbt.diagnostics.regime_native_mechanism import (
     NativeOpportunity, freeze_native_close_mechanism, native_close_account_bundle, register_native_opportunities,
 )
 from quantbt.diagnostics.regime_transition import NativeTransition, _recovery, register_native_transitions
+from quantbt.diagnostics.regime_transition_costs import POST_WINDOW_COST_BASIS, TRANSITION_COST_MODEL_SCHEMA
 from quantbt.mode5.dossier.evidence import EvidenceCatalog, Source
 from quantbt.mode5.dossier.records import Record
 from quantbt.optimization.meta_selection.common import wire
@@ -149,6 +150,52 @@ def test_v5_actual_transition_recovery_and_cost(tmp_path):
     assert events["interpretation"]["reason"] == "NO_REGISTERED_COUNTERFACTUAL"
     assert "transitions" not in memory.analyze_regime_mechanism(
         **{name: value for name, value in request.items() if name != "transition_plan_ref"}).data
+
+    model = dict(
+        schema=TRANSITION_COST_MODEL_SCHEMA, transition_plan_id=registration.identity,
+        currency="USD", basis=POST_WINDOW_COST_BASIS, model_id="independent-fixed-fee-and-carry-fixture",
+        rows=[dict(transition_id=event.transition_id, starts_ns=event.anchor_ns,
+                   ends_ns=event.anchor_ns + 3 * STEP, available_ns=published, expected_cost=expected)
+              for event, expected in zip(roster, (.90, None, None, None, .02), strict=True)],
+    )
+
+    def with_model(name, payload, clock=plan_clock):
+        options = _sources(out / name, (*sources, ("model", Record.of(payload), clock)), policy)
+        return base | options | {"transition_cost_model_ref": options["catalog"].ref("model")}
+
+    modeled_request = with_model("modeled-cost-grants", model)
+    modeled = memory.analyze_regime_mechanism(**modeled_request)
+    assert modeled == archive.analyze_regime_mechanism(**modeled_request)
+    modeled_data = modeled.data
+    costs = modeled_data["transitions"].pop("cost_comparison")
+    same_grant = {key: value for key, value in modeled_request.items() if key != "transition_cost_model_ref"}
+    assert modeled_data == memory.analyze_regime_mechanism(**same_grant).data
+    assert modeled_data["transitions"] == fields["transitions"]
+    assert modeled_data["usage_id"] != fields["usage_id"]
+    assert costs["registered"] == 5 and costs["matched"] == 1
+    first, overlap_cost, exit_cost, late_cost, censored_cost = costs["rows"]
+    assert first["status"] == "MATCHED_COST_COMPONENTS"
+    assert first["observed_fee"] == -.048 and first["observed_carry"] == -.96
+    assert first["observed_cost"] == pytest.approx(1.008)
+    assert first["modeled_cost"] == .90 and first["observed_minus_modeled"] == pytest.approx(.108)
+    assert first["fee_ids"] == recovered["post"]["fee_ids"] and first["carry_ids"] == ["native-carry-3"]
+    assert exit_cost["status"] == "MODELED_COST_UNAVAILABLE" and exit_cost["observed_cost"] == pytest.approx(.0475)
+    assert [row["observed_disposition"] for row in (overlap_cost, late_cost, censored_cost)] == [
+        "OVERLAP_EXCLUDED", "STATE_NOT_CONFIRMED_AT_BOUNDARY", "RIGHT_CENSORED",
+    ]
+    assert all(row["observed_minus_modeled"] is None for row in costs["rows"][1:])
+    save(out/"transition-modeled-cost-review.json", modeled)
+    with pytest.raises(PermissionError, match="before the registered"):
+        memory.analyze_regime_mechanism(**with_model("late-cost", model, (published, published + STEP, published + STEP)))
+    with pytest.raises(ValueError, match="currency and recognized cost basis"):
+        memory.analyze_regime_mechanism(**with_model("wrong-cost-currency", model | {"currency": "EUR"}))
+    with pytest.raises(ValueError, match="for every registered transition"):
+        memory.analyze_regime_mechanism(**with_model("missing-cost-origin", model | {"rows": model["rows"][:-1]}))
+    model_access = modeled_request["access"]
+    with pytest.raises(PermissionError, match="not authorized"):
+        memory.analyze_regime_mechanism(
+            **(modeled_request | {"access": replace(model_access, manifests=model_access.manifests[:-1])}),
+        )
 
     for fault, error, message in (
         ("future-fill", PermissionError, "unavailable at the evidence cutoff"),

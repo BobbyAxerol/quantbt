@@ -217,7 +217,8 @@ def _hypothesis(components, source_ref):
                 reason=None if hypotheses else "NO_QUALIFIED_COST_SENSITIVE_PATTERN", hypotheses=hypotheses)
 
 
-def analyze_regime_mechanism(service, *, catalog=None, evidence_ref=None, transition_plan_ref=None, **request):
+def analyze_regime_mechanism(service, *, catalog=None, evidence_ref=None, transition_plan_ref=None,
+                             transition_cost_model_ref=None, **request):
     if (catalog is None) != (evidence_ref is None):
         raise ValueError("both mechanism catalog and exact evidence reference are required")
     if transition_plan_ref is not None and catalog is None:
@@ -225,10 +226,12 @@ def analyze_regime_mechanism(service, *, catalog=None, evidence_ref=None, transi
     plan, access = request["plan"], request["access"]
     witness = transition_witness = None
     if catalog is not None:
-        refs = (evidence_ref,) if transition_plan_ref is None else (evidence_ref, transition_plan_ref)
-        witness, *transition_witnesses = require_regime_catalog_sources(catalog, access, *refs)
-        transition_witness = transition_witnesses[0] if transition_witnesses else None
-        if any(source.ready_ns > plan.asof_ns for source in (witness, *transition_witnesses)):
+        refs = (evidence_ref, *(ref for ref in (transition_plan_ref, transition_cost_model_ref) if ref is not None))
+        witnesses = require_regime_catalog_sources(catalog, access, *refs)
+        witness = witnesses[0]
+        if transition_plan_ref is not None:
+            transition_witness = witnesses[1]
+        if any(source.ready_ns > plan.asof_ns for source in witnesses):
             raise PermissionError("mechanism evidence unavailable at the account snapshot cutoff")
         source_ids = {ref["source"] for ref in refs}
         sizes = [source["bytes"] for source in catalog.manifest.data["sources"] if source["source_id"] in source_ids]
@@ -287,12 +290,21 @@ def analyze_regime_mechanism(service, *, catalog=None, evidence_ref=None, transi
 
         if profile != NATIVE_CLOSE_PROFILE:
             raise ValueError("observed transition recovery requires the native V5 close profile")
-        result["transitions"] = describe_native_transitions(
-            catalog.require_ref(transition_plan_ref), transition_witness=transition_witness,
+        registration = catalog.require_ref(transition_plan_ref)
+        transitions = describe_native_transitions(
+            registration, transition_witness=transition_witness,
             evidence=evidence, evidence_witness=witness, mechanism=tables, context=request["context"],
             periods=periods, marks=panel["rows"], attribution=components["COST_ATTRIBUTION"],
             frequency_ns=plan.frequency_ns, account_key=meta["key"], budget=service.budget,
             plan_ref=transition_plan_ref, mechanism_ref=evidence_ref)
+        if transition_cost_model_ref is not None:
+            from .regime_transition_costs import compare_transition_cost_model
+
+            transitions["cost_comparison"] = compare_transition_cost_model(
+                catalog.require_ref(transition_cost_model_ref), witness=witnesses[2],
+                registration=registration, transitions=transitions, source_ref=transition_cost_model_ref,
+            )
+        result["transitions"] = transitions
         catalog.verify_current()
     return Record.of(dict(result, status=next(iter(statuses)) if len(statuses) == 1 else "PARTIAL",
                           source_ref=evidence_ref, source_witness_id=witness.identity, profile=profile,
