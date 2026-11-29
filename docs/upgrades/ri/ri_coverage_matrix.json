@@ -2976,6 +2976,35 @@
         "native_exact_qualification_repeated": false,
         "cleanup.remaining_scratch_bytes": 0
       }
+    },
+    "q121-94-ri-apf-index-budget": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p09-apf-index-budget-94.json",
+      "receipt_sha256": "fb920af36111a9fb37d8cc15b0798ac07c3863c79006ef64c07802af0ee666aa",
+      "source_artifact_pins": {
+        "baseline": {
+          "q121": "c66928d48f149fa8768cfea95fdf9b2355d38597",
+          "ri": "90b0f64e2fcf6190d0f8b46426ad78007b466007"
+        },
+        "source": {
+          "src/quantbt/diagnostics/apf/inference.py": "5e9e7421ff3782031b950f600a6cf58914e8882ad519f32e0d55caaec9a363f1"
+        }
+      },
+      "path": "APF paired moving-block indices and public diagnostic fixture report",
+      "contract_profile": "Same RNG, block order, selected outcomes and 64 MiB requested-index admission",
+      "data_role": "Synthetic",
+      "oracle": "Retain the exact requested indices and preserve all ordered values and report bytes.",
+      "observed": "67,108,800 retained bytes, exact prior indices and byte-identical public report.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "LOCAL_SOURCE_INDEX_BUDGET_AND_PARITY_QUALIFIED",
+        "baseline.retained_index_bytes": 134086656,
+        "candidate.retained_index_bytes": 67108800,
+        "parity.index_bytes": true,
+        "parity.public_report_bytes": true,
+        "parity.over_limit_refusal": true,
+        "tests.passed": 27,
+        "cleanup.remaining_scratch_bytes": 0
+      }
     }
   },
   "requirements": [
@@ -9250,7 +9279,8 @@
         "q121-86-opening-frontier-and-refit",
         "q121-88-ri-canonical-record-identity",
         "q121-94-ri-catalog-buffer-lifetime",
-        "q121-94-ri-catalog-full-core-roster"
+        "q121-94-ri-catalog-full-core-roster",
+        "q121-94-ri-apf-index-budget"
       ],
       "open_items": {
         "owners": [
@@ -9275,7 +9305,8 @@
         "q121_86_frontier_refit_scope": "Two exact synthetic reports on all three consumers retain the main ledgers and drop only unused refit allocations. Wider workload performance remains open.",
         "q121_88_canonical_identity_scope": "The installed candidate reproduces the two complete report identities. The source-only identity benchmark preserves bytes. Wider workload and output limits remain open.",
         "catalog_raw_buffer_scope": "Both installed formats qualify the named raw-input allocation. Wider parsed-memory and workload gates stay open.",
-        "catalog_core_roster_scope": "The 209-case source and both offline core rosters qualify on the catalog successor. Exact native and full public workload admission retain their own gates."
+        "catalog_core_roster_scope": "The 209-case source and both offline core rosters qualify on the catalog successor. Exact native and full public workload admission retain their own gates.",
+        "apf_index_budget_scope": "Qualified on the named local source path. Installed and broader workload evidence remain open."
       },
       "guide_gate": "P1"
     },

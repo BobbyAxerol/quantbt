@@ -64722,6 +64722,41 @@ comparison dispositions. Phase 10 local dossier and pilot controls are
 approved in advance. [Phase report](../docs/upgrades/ri/ri-full-closure-p09-runtime.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-runtime.json)
 
+**Phase 9 APF index budget admission on /94.** Continue steps 41
+and 45 on RI `90b0f64` and terminal Q121 `c66928d`. Compare
+paired moving-block indices near the existing 64 MiB index limit.
+Measure retained backing memory when the last block is partial.
+If confirmed, retain only the requested indices using the same
+seeded draws and exact block order. Verify accepted and refused
+budgets, a byte-identical public APF fixture report, and the APF
+source suite. RI owns the diagnostic reducer. Q121 owns /95 native
+depth and restore work. The shared plan hunks are disjoint.
+Use one worker and existing tooling, 512 MiB RSS, 180 seconds per
+command, up to 12 MiB incremental disk and a 5 GiB reserve. The
+baseline report measured 2.54 MB. Keep that exact report and compare
+the candidate in memory, with a 4 MiB retained ceiling for the
+report and receipts. The only scratch is this run's pytest, font,
+Numba and tool cache directories. Retain logs, XML and source hashes
+and verify them before and after host-reviewed cleanup.
+[APF guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08) ·
+[Workload guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10)
+
+<a id="ri-full-closure-p09-apf-index-budget-94"></a>
+**Phase 9 APF index budget source exit on /94.** The paired
+moving-block reducer retains 67,108,800 bytes rather than
+134,086,656 on the registered near-limit fixture. All 8,388,600
+indices, the 2,538,750-byte public APF report and the typed limit
+refusal match the baseline. The final source run passed 27 cases.
+One optional Parquet export case failed the first run due to
+missing `pyarrow` and was excluded from the repeat. Both receipts
+are retained. Cleanup reverified 18 pins and left no scratch.
+The matrix validates 216 requirements, 95 receipts and 449
+assertions. Steps 41 and 45 gain scoped source evidence. RI-09/12
+owns the installed and Parquet reruns. The broader public workloads,
+Q121 /95 native qualification and separate approvals remain open.
+[APF regression report](../docs/upgrades/ri/ri-full-closure-p09-apf-index-budget-94.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-apf-index-budget-94.json)
+
 **Phase 9 multi-block output budget admission on /81.** Continue
 steps 41 and 45 with the step 28 read-side contract on RI `94b39e5`
 and Q121 terminal `5769c1e`. Compare the current public cross-fit
@@ -66651,6 +66686,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 9 /82 catalog allocation](../docs/upgrades/ri/ri-full-closure-p09-catalog-allocation-82.md) ·
 [Phase 9 cross-fit refit allocation](../docs/upgrades/ri/ri-full-closure-p09-crossfit-refit-allocation-85.md) ·
 [Phase 9 catalog raw-buffer lifetime](../docs/upgrades/ri/ri-full-closure-p09-catalog-buffer-94.md) ·
+[Phase 9 APF bootstrap index budget](../docs/upgrades/ri/ri-full-closure-p09-apf-index-budget-94.md) ·
 [Phase 10 report](../docs/upgrades/ri/ri-full-closure-p10-usability.md) ·
 [Phase 10 /81 recognition and settlement witness](../docs/upgrades/ri/ri-full-closure-p10-recognition-settlement-81.md) ·
 [Phase 11 report](../docs/upgrades/ri/ri-full-closure-p11-confirmation.md) ·

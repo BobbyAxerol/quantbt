@@ -11,9 +11,18 @@ def paired_indices(n, recipe):
     if n*recipe.draws > 8_388_608:
         raise ResourceLimit("bootstrap index budget exceeds 64MiB; narrow the declared request")
     rng = np.random.default_rng(recipe.seed)
-    blocks = (n+recipe.block_size-1)//recipe.block_size
-    starts = rng.integers(0,n-recipe.block_size+1,size=(recipe.draws,blocks))
-    return (starts[:,:,None]+np.arange(recipe.block_size)).reshape(recipe.draws,-1)[:,:n]
+    block_size = recipe.block_size
+    full_blocks, remainder = divmod(n, block_size)
+    starts = rng.integers(0, n - block_size + 1, size=(recipe.draws, full_blocks + bool(remainder)))
+    indices = np.empty((recipe.draws, n), dtype=starts.dtype)
+    offsets = np.arange(block_size)
+    full_length = full_blocks * block_size
+    full = indices[:, :full_length].reshape(recipe.draws, full_blocks, block_size)
+    np.add(starts[:, :full_blocks, None], offsets, out=full)
+    if remainder:
+        # Materialize only the needed prefix of the last block.
+        np.add(starts[:, -1, None], offsets[:remainder], out=indices[:, full_length:])
+    return indices
 
 
 def _risk(values, tail_mass):
