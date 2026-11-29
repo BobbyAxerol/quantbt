@@ -66536,6 +66536,40 @@ Original, independent and delivery approvals remain open.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-catalog-buffer-package-94.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-catalog-buffer-package-94.json)
 
+**Phase 12 broader core regression admission on /94.** Use the exact
+candidate `02a6093`, its retained source pack and its two qualified
+offline wheels. Replay the same 209 named controls from the preceding
+/94 candidate `45741bd` on source and both core installations.
+Verify test inputs against the candidate tree, all imported core
+modules against their selected root and the three complete case rosters
+against the original. Use one worker, 384 MiB RSS, 120 seconds per
+command, 24 MiB incremental disk including up to 1 MiB retained, and a
+5 GiB reserve. The reviewed scratch inventory is one source projection
+and temporary Git objects, or one offline core installation, plus that
+consumer's pytest, font and tool caches. Stage each consumer serially.
+Retain XML, logs, source and artifact hashes, disk observations and
+cleanup receipts. Q121 /95 owns the in-flight native liquidity and
+restore contract. The shared plan hunks are disjoint. This step
+qualifies core regressions on /94. Exact native producer qualification
+remains attached to the preceding candidate and the /95 reruns stay
+open. [Acceptance guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+<a id="ri-full-closure-p12-catalog-core-roster-94"></a>
+**Phase 12 broader core regression exit on /94.** Candidate `02a6093`
+passes the identical 209 named cases on source and each exact
+offline core wheel, with no failures or skips. The restored candidate
+verifies 88 test inputs and all 434 loaded core modules match across
+the three consumers. Q121 /95 still owns the in-flight native boundary.
+The 5 GiB reserve holds in all three runs. The sdist-wheel forecast is
+23 MiB, based on the measured scratch of the byte-identical direct
+wheel. Cleanup preserves receipts and artifacts and leaves zero
+scratch. The matrix validates 216 rows, 94 receipts and 441 assertions.
+Steps 56–58 gain scoped core evidence. Native proof stays attached
+to `45741bd`. Original evidence, broader runtime, independent
+review and the 29 final signoffs remain open.
+[Core regression report](../docs/upgrades/ri/ri-full-closure-p12-catalog-core-roster-94.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-catalog-core-roster-94.json)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
@@ -66656,6 +66690,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 12 /94 installed depth quote FOK](../docs/upgrades/ri/ri-full-closure-p12-installed-94.md) ·
 [Phase 12 /94 delivery review](../docs/upgrades/ri/ri-full-closure-p12-review-register-94.md) ·
 [Phase 12 /94 installed catalog buffer](../docs/upgrades/ri/ri-full-closure-p12-catalog-buffer-package-94.md) ·
+[Phase 12 /94 catalog candidate core roster](../docs/upgrades/ri/ri-full-closure-p12-catalog-core-roster-94.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
@@ -66814,9 +66849,10 @@ account and report contracts and preserve the qualified byte identities.
 [Runtime](../docs/upgrades/ri/ri-full-closure-p09-runtime.md) ·
 [Catalog intake](../docs/upgrades/ri/ri-full-closure-p09-catalog-payload-82.md)
 
-**Q121 handoff.** Full affected RI source, installed and native
-qualification is on /94 candidate `45741bd`. The later catalog-only
-candidate `02a6093` has its own 90-case source and package receipts.
+**Q121 handoff.** The exact /94 native qualification is on candidate
+`45741bd`. The later catalog candidate `02a6093` has the 90-case
+catalog receipt and the 209-case core regression receipt on source
+and both offline core wheels.
 At this review the Q121 /95 depth-definition epoch is still under
 producer ownership and has no terminal custody receipt. Its latest
 native build attempt failed the disk reservation check. The shared
@@ -66827,6 +66863,7 @@ including both depth quote units, stale-epoch refusal and the previous
 catalog checks on the composed candidate.
 [Full /94 qualification](../docs/upgrades/ri/ri-full-closure-p12-installed-94.md) ·
 [Catalog-only qualification](../docs/upgrades/ri/ri-full-closure-p12-catalog-buffer-package-94.md) ·
+[Broader core roster](../docs/upgrades/ri/ri-full-closure-p12-catalog-core-roster-94.md) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
 #### 1. Original evidence and archive custody — 4 steps

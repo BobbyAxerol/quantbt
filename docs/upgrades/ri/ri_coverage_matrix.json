@@ -2941,6 +2941,41 @@
         "cleanup.remaining_scratch_bytes": 0,
         "approval.independent_looks": 0
       }
+    },
+    "q121-94-ri-catalog-full-core-roster": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-catalog-core-roster-94.json",
+      "receipt_sha256": "2cad4024d55884da5c6cad9334f3c6b7c15d659f27ed45dd0ce30009c1c632a7",
+      "source_artifact_pins": {
+        "baseline": {
+          "q121": "c66928d48f149fa8768cfea95fdf9b2355d38597",
+          "source": "02a6093cbea71451da5c109244530d633fc34b64",
+          "tree": "3a757b604b13d54096197e369055ebf4518331ed"
+        },
+        "artifacts": {
+          "wheel": "c6f9fa48d8858476425a0f5477e5a44088060b2b427d4555aae03452e9d945e4",
+          "sdist": "f62fd6cb1c62d3421743028b3f698e1c5a8448809fee6ff42138ff0f2e70aa20",
+          "sdist-wheel": "c6f9fa48d8858476425a0f5477e5a44088060b2b427d4555aae03452e9d945e4"
+        }
+      },
+      "path": "Core regression roster on the synchronized source and both exact offline core distributions",
+      "contract_profile": "Prior 209 case identifiers on the catalog buffer candidate",
+      "data_role": "Local regression fixtures",
+      "oracle": "Identical all-pass case roster and byte-identical imported core modules across consumers.",
+      "observed": "209 passed on each consumer with no failures or skips.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "LOCAL_FULL_CORE_ROSTER_QUALIFIED_ON_CATALOG_CANDIDATE",
+        "tests.source.passed": 209,
+        "tests.wheel.passed": 209,
+        "tests.sdist-wheel.passed": 209,
+        "tests.source.roster_sha256": "170672a2ac83483662c25f15676835e22771d1b0e9b418d38f1516c537c3971c",
+        "tests.wheel.roster_sha256": "170672a2ac83483662c25f15676835e22771d1b0e9b418d38f1516c537c3971c",
+        "tests.sdist-wheel.roster_sha256": "170672a2ac83483662c25f15676835e22771d1b0e9b418d38f1516c537c3971c",
+        "source_test_paths_verified": 88,
+        "matching_imported_core_modules": 434,
+        "native_exact_qualification_repeated": false,
+        "cleanup.remaining_scratch_bytes": 0
+      }
     }
   },
   "requirements": [
@@ -9214,7 +9249,8 @@
         "q121-83-fx-opening-and-catalog-ordering",
         "q121-86-opening-frontier-and-refit",
         "q121-88-ri-canonical-record-identity",
-        "q121-94-ri-catalog-buffer-lifetime"
+        "q121-94-ri-catalog-buffer-lifetime",
+        "q121-94-ri-catalog-full-core-roster"
       ],
       "open_items": {
         "owners": [
@@ -9238,7 +9274,8 @@
         "q121_83_consumer_scope": "Exact diagnostic output and ordering coexist with the measured lower wide-object allocation. Wider retention, parse bounds and producer workloads remain open.",
         "q121_86_frontier_refit_scope": "Two exact synthetic reports on all three consumers retain the main ledgers and drop only unused refit allocations. Wider workload performance remains open.",
         "q121_88_canonical_identity_scope": "The installed candidate reproduces the two complete report identities. The source-only identity benchmark preserves bytes. Wider workload and output limits remain open.",
-        "catalog_raw_buffer_scope": "Both installed formats qualify the named raw-input allocation. Wider parsed-memory and workload gates stay open."
+        "catalog_raw_buffer_scope": "Both installed formats qualify the named raw-input allocation. Wider parsed-memory and workload gates stay open.",
+        "catalog_core_roster_scope": "The 209-case source and both offline core rosters qualify on the catalog successor. Exact native and full public workload admission retain their own gates."
       },
       "guide_gate": "P1"
     },
