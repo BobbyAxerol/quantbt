@@ -66121,6 +66121,50 @@ scratch. No account or optimizer ran.
 [Comparator report](../docs/upgrades/ri/ri-full-closure-p12-recorded-revision-baseline-89.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-recorded-revision-baseline-89.json)
 
+**Phase 12 /88 canonical identity package admission.** Continue steps
+56–58 on RI `921836f` and the exact qualified Q121 /88 terminal
+`b862add`. The sole RI executable delta is `Record.identity`.
+Compose the unchanged producer first. Verify that both offline wheels
+change only the intended module, reproduce the exact 209-case rosters,
+bind the two retained synthetic report identities and preserve the
+qualified risk, FX, native frontier, legacy and rollback scopes.
+Q121 /89 owns the separate recorded-order ingress and restore frontier.
+Plan, source and symbol checks are disjoint. Use the existing worker,
+1 GiB RSS, 240 seconds per command, 96 MiB incremental including
+16 MiB retained and a 5 GiB reserve. The exact ignored inventory
+covers isolated Git and source, build, test and installation paths
+and default runtime caches. Preserve artifact, log and custody pins
+and check host processes before retiring scratch.
+[Identity source check](../docs/upgrades/ri/ri-full-closure-p09-canonical-identity-88.md) ·
+[Qualification guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Phase 12 /88 canonical identity package exit.** Candidate
+`69abae8` passes 209 matched cases per environment. The direct and
+rebuilt wheels match byte for byte. Only the canonical record module
+changes among 821 core members. All three reproduce the two exact
+report bytes and identity hashes. Both installs preserve the native,
+legacy, Quick, refit and rollback results. The producer and its
+custody chain are unchanged. Cleanup reverified 507 files and left
+zero scratch. The composed source resolves 5,448 plan links and
+1,831 Markdown anchors. The scoped matrix verifies 216 requirements,
+87 receipts and 315 assertions. The preceding delivery register
+retains all 29 open release signoffs.
+[Installed identity report](../docs/upgrades/ri/ri-full-closure-p12-canonical-identity-package-88.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-canonical-identity-package-88.json)
+
+**Phase 12 /90 producer trigger.** Q121 published `e18b584` directly
+after /88 `b862add`. The terminal custody hash is
+`a5fad16c5082f9c484834c1e12886f32def28a6c429fa24a3b3298b75563c587`.
+The retained /89 comparator is a distinct preimage. The /90 terminal,
+committed result, core and native artifact hashes match. Q121 reports
+166 affected native cases and eight old checkpoint checks per role.
+The current-core and earlier-native control refuses both direct
+recorded execution and recorded-stream admission before execution.
+Q121 owns the recorded revision and checkpoint contract. Compose
+the qualified producer first and carry the RI identity correction
+forward. Native admission and restored roles need affected reruns
+before RI qualifies /90. Current source and plan diffs are disjoint.
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
@@ -66172,10 +66216,11 @@ Q121 /85 qualifies for installed FX source identity and sequence. The
 retention-safe refit allocation change. The /87 successor qualifies
 recorded risk, collateral and liquidity horizon continuity on the
 exact installed ELF. The /88 successor qualifies imported invalidated
-FX, its exact native capability and the sealed recovery. Q121 /89
-owns the in-flight recorded execution and checkpoint revision frontier.
-It shares the recorded account and restore contract and needs terminal
-admission and affected reruns. The parallel shared-plan hunks are disjoint.
+FX, its exact native capability and the sealed recovery. The /88
+identity carry-forward candidate adds the scoped RI record optimization.
+Q121 terminal /90 contains the recorded execution and checkpoint
+revision frontier. That recorded account contract needs affected RI
+reruns. The parallel shared-plan hunks are disjoint.
 The /80 producer evidence retains its /79 package equivalence.
 The archived rollback and earlier /72–/80 work remain bound. The final
 owner freeze, evidence and release remain open at steps 56–60.
@@ -66227,6 +66272,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 12 /86 installed opening frontier and refit](../docs/upgrades/ri/ri-full-closure-p12-installed-86.md) ·
 [Phase 12 /87 installed recorded risk and collateral](../docs/upgrades/ri/ri-full-closure-p12-installed-87.md) ·
 [Phase 12 /88 installed invalidated FX](../docs/upgrades/ri/ri-full-closure-p12-installed-88.md) ·
+[Phase 12 /88 installed canonical identity](../docs/upgrades/ri/ri-full-closure-p12-canonical-identity-package-88.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
@@ -66372,7 +66418,7 @@ operations are submitted when their exact prerequisites are ready.
 
 #### 5. Final RI-12 candidate and controlled delivery — 6 steps
 
-17. Reconcile the final eligible Q121 checkpoint with RI. Check file, symbol and contract overlap and rerun affected source, native and both installed distributions with the final exact artifacts. Carry forward the /84 mark and margin controls, /85 FX source and native controls, and /86 opening frontier and exact cross-fit retention. Carry forward /87 imported recorded risk and collateral continuity and its affected public and restored roles. Carry forward /88 invalidated FX authority, native capability and restored scope. When /89 qualifies, verify the accepted revision frontier and checkpoint admission.
+17. Reconcile the final eligible Q121 checkpoint with RI. Check file, symbol and contract overlap and rerun affected source, native and both installed distributions with the final exact artifacts. Carry forward the /84 mark and margin controls, /85 FX source and native controls, and /86 opening frontier and exact cross-fit retention. Carry forward /87 imported recorded risk and collateral continuity and its affected public and restored roles. Carry forward /88 invalidated FX authority, native capability and restored scope. Carry the canonical RI record identities forward. Verify the accepted revision frontier and checkpoint admission on Q121 terminal /90.
 18. Reconcile the 216 requirements, 29 delivery gates, custody, approved dispositions, rollback and shared owners. Bind candidate, artifact hashes and released scope.
 19. Request and run the exact approved CI workload on that candidate. Preserve hashes and failures.
 20. Request merge approval after CI and all mandatory checks qualify. Verify the exact integrated revision and rerun affected checks if it differs.

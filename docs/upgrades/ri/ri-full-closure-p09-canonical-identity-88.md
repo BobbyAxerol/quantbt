@@ -31,4 +31,5 @@ profiles. RI-12 will carry the exact source change into the next
 eligible installed candidate. Wider output bounds and runtime
 qualification retain their own gates. Q121 owns the in-flight /89
 recorded-order and restore contracts.
+[Installed identity qualification](ri-full-closure-p12-canonical-identity-package-88.md) ·
 [Unified plan](../../../upgrade/implement.md#ri-full-closure-p09)

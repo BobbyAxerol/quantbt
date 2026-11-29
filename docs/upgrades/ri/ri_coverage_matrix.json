@@ -2631,6 +2631,41 @@
         "inherited_custody.exact_gap_hashes": 15991,
         "approval.holdout_looks": 0
       }
+    },
+    "q121-88-ri-canonical-record-identity": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-canonical-identity-package-88.json",
+      "receipt_sha256": "8312eacd85dccbaae9849dfe880180d46a1da4d3f9ee40d9934a05641efaa99f",
+      "source_artifact_pins": {
+        "baseline": {
+          "q121": "b862add75714747b1c230d3f7a35d8601e8531a0",
+          "source": "69abae88fd44a243c9a8b8565dbfe5866f872dcb",
+          "tree": "82781fca5ab06d97cd457301201efa70d4f82bc5"
+        },
+        "artifacts": {
+          "wheel": "fd8fcf7d16f5beaad0fb66185e3f940830debad30c415b8200b1ba56054b9959",
+          "sdist": "8ea105b5fbd9af625fc31182c8ac338dcc743cdd66f1edfe19fc9824887d176d",
+          "sdist-wheel": "fd8fcf7d16f5beaad0fb66185e3f940830debad30c415b8200b1ba56054b9959"
+        }
+      },
+      "path": "Canonical identity of retained RI reports on the composed consumer",
+      "contract_profile": "Already constructed canonical records of the short and many-block cross-fit reports",
+      "data_role": "Exact retained synthetic inputs",
+      "oracle": "Hash identities equal the original canonical payload SHA-256 across source and both offline wheels.",
+      "observed": "Single RI package member changes. All three rosters and both exact report identities match.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "QUALIFIED_LOCAL_88_CANONICAL_RECORD_IDENTITY_RELEASE_GATED",
+        "tests.source.passed": 209,
+        "tests.wheel.passed": 209,
+        "tests.sdist-wheel.passed": 209,
+        "package.unchanged_members": 820,
+        "package.both_wheels_identical": true,
+        "record_identifiers.wheel.identities.many-block": "e2d227fd93c657e2afd0a55d5070565dc15ef2c73d4ec33edcb11c7a943e5c4a",
+        "record_identifiers.sdist-wheel.identities.short": "6e8d8e9400ea9fd01c930d54f2723ebac0231947f7631806ce9065bde19956c4",
+        "predecessor_review.open_signoffs": 29,
+        "cleanup.remaining_scratch_bytes": 0,
+        "approval.holdout_looks": 0
+      }
     }
   },
   "requirements": [
@@ -8902,7 +8937,8 @@
         "next-local-acceptance-and-custody",
         "ri-81-crossfit-package-output-budget",
         "q121-83-fx-opening-and-catalog-ordering",
-        "q121-86-opening-frontier-and-refit"
+        "q121-86-opening-frontier-and-refit",
+        "q121-88-ri-canonical-record-identity"
       ],
       "open_items": {
         "owners": [
@@ -8924,7 +8960,8 @@
         "next_local_acceptance_scope": "Fixed Quick workload keeps 7170 output bytes, one normalization, eleven cache hits and zero financial replays.",
         "crossfit_package_budget_scope": "The read-only multi-block training ledger fails early on the named oversize case. Wider parsed memory, benchmarks and producer work remain open.",
         "q121_83_consumer_scope": "Exact diagnostic output and ordering coexist with the measured lower wide-object allocation. Wider retention, parse bounds and producer workloads remain open.",
-        "q121_86_frontier_refit_scope": "Two exact synthetic reports on all three consumers retain the main ledgers and drop only unused refit allocations. Wider workload performance remains open."
+        "q121_86_frontier_refit_scope": "Two exact synthetic reports on all three consumers retain the main ledgers and drop only unused refit allocations. Wider workload performance remains open.",
+        "q121_88_canonical_identity_scope": "The installed candidate reproduces the two complete report identities. The source-only identity benchmark preserves bytes. Wider workload and output limits remain open."
       },
       "guide_gate": "P1"
     },
