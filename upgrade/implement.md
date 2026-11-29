@@ -65617,6 +65617,39 @@ review and steps 59–60 stay open.
 [Installed /84 report](../docs/upgrades/ri/ri-full-closure-p12-installed-84.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-84.json)
 
+**Phase 12 /84 review correction package admission.** Continue steps
+56–58 on RI `188424d` and the same eligible Q121 `/84` tree and native
+wheel. Only the RI confirmation ledger changes among core members.
+Rebuild the direct wheel and the offline sdist wheel. Verify exact
+source and test origins. Repeat the previous 206 cases plus all three
+replacement and exact-restore cases on source and both installs.
+Repeat the existing mark, FX, native, legacy and rollback controls.
+Use one worker, 1 GiB RSS, 240 seconds per command, 88 MiB peak disk
+including 12 MiB retained and a 5 GiB reserve. Inventory the isolated
+Git and source stage, package build and extraction, one core and one
+native consumer, pytest scratch and caches. Retire them serially.
+Q121 /85 is in flight and owns the independent FX source and native
+changes. The shared plan hunks are disjoint. Its affected rerun stays
+at its eligible terminal. Existing authority covers local fixtures and
+sealed owner readback. Real admission, CI and delivery stay gated.
+[Correction source evidence](../docs/upgrades/ri/ri-full-closure-p11-review-correction-84.md) ·
+[Acceptance guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Phase 12 /84 review correction package exit.** Candidate `f16bf7a`
+passed 209 matched cases on source and both byte-identical offline
+wheels. The three new regressions refuse a replaced directory, symlink
+and missing path, then verify exact restoration and exclusive review.
+The ledger is the only changed member among 821. Mark, FX, native
+compatibility, Quick, legacy and rollback checks reproduce the /84
+controls. The matrix verifies 216 requirements, 82 receipts and 234
+exact assertions, with scoped evidence for `V12-24` and `V12-25`.
+Cleanup reverified 288 paths and left zero scratch. The RI-F code fix
+qualifies locally. The actual operator, grant, holdout and independent
+review remain gated. The Q121 /85 terminal and affected native/FX run
+and the final delivery steps remain open.
+[Installed review correction](../docs/upgrades/ri/ri-full-closure-p12-review-package-84.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-package-84.json)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
@@ -65654,8 +65687,8 @@ independent usability stay at 48 and 50.
 Phase 11 qualifies the frozen metadata and local rehearsal, with zero
 real looks and steps 53–54 gated. The /84 fixture reproduces the
 separation of the review from its spent claim during store replacement.
-The one-descriptor correction passes the focused source controls and
-awaits the installed Phase 12 successor.
+The one-descriptor correction passes the source and both installed
+Phase 12 regressions. Real store authority and recovery remain open.
 Phase 12 qualifies the /81 cross-fit
 budget change. The /82 successor qualifies all three current consumers,
 the two native capability dispositions and 24 scoped owner checkpoints.
@@ -65710,6 +65743,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 12 /82 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-82.md) ·
 [Phase 12 /83 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-83.md) ·
 [Phase 12 /84 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-84.md) ·
+[Phase 12 /84 installed review correction](../docs/upgrades/ri/ri-full-closure-p12-review-package-84.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
@@ -65736,7 +65770,7 @@ decision where the guide permits a scope limit.
 | The shared catalog silently keeps the last duplicate JSON key and accepts `-1` and `01` as array indices. Beyond the /80 metadata audit, the /82 corpus verifies 91 strict-compatible JSON paths, 20 root resolutions and 44 derived canonical array paths. Wider archive grants and original non-root consumers remain open. | Steps 41, 45 and 58. Bind one unambiguous intake and array-pointer contract, verify exact source and installed parity and preserve accepted canonical dossier bytes. Shared dossier and RI-11/12 owners. [Payload audit](../docs/upgrades/ri/ri-full-closure-p09-catalog-payload-82.md) · [Pointer resolver](../src/quantbt/mode5/dossier/records.py) |
 | The ledger's exclusive booking is scoped to its operator directory. A single canonical ledger is an operating requirement. The exact booked grant also governs review readback and can expire before an independent reviewer seals the result. | Steps 51, 52 and 54. Bind the authoritative ledger and operator to the family and rehearse two workers, crash recovery and review after grant expiry. Verify the approved readback or expiry disposition without new outcome access or a second look. Data access owner, operator and independent reviewer. [Ledger source](../src/quantbt/diagnostics/decisions/confirmation.py) · [Prior operating contract](../docs/upgrades/ri/ri-confirmation-phase-2.md) |
 | The implementation reopens the ledger path for each operation. The /80 rehearsal preserved the exact spent claim after a synthetic restore and refused absent or changed recovery metadata through the fixture operator check. | Steps 51–52. The authenticated data and access owners and operator still need to pin the real store and claim authority, including who certifies the restore and how a missing or unverifiable original stays closed. [Recovery report](../docs/upgrades/ri/ri-full-closure-p11-recovery-80.md) · [Ledger source](../src/quantbt/diagnostics/decisions/confirmation.py) |
-| The /84 wheel could write a review in a replacement store while the original retained the spent claim and terminal. The RI source correction keeps one descriptor and refuses a path change observed after authentication. | Phase 11 steps 52 and 54 and Phase 12 step 57. The regression now passes on source. Repeat it on the exact installed successor. The authenticated operator still owns the real store identity, preservation of the spent claim across restored stores and its recovery disposition. [Correction report](../docs/upgrades/ri/ri-full-closure-p11-review-correction-84.md) |
+| The earlier /84 wheel could write a review in a replacement store while the original retained the spent claim and terminal. The RI correction keeps one descriptor and refuses a path change observed after authentication. | The Phase 11 step 52 and Phase 12 step 57 controls pass on source and both wheels. Step 54 awaits the real reviewer. The authenticated operator still owns the real store identity, preservation of the spent claim across restored stores and the recovery disposition. [Installed correction](../docs/upgrades/ri/ri-full-closure-p12-review-package-84.md) |
 | Five rows carry both a local scoped receipt and a full-gate status of `OPEN_NO_QUALIFIED_RECEIPT`. The /80 review register preserves both fields, the owner tracks and each scoped receipt. The rows are `FWD-04`, `ACC-03`, `V11-27`, `V11-28` and `V11-30`. | Steps 46 and 58. Verify the same fields and receipt identities on the final frozen scope. RI-11/12. [Review register](../docs/upgrades/ri/ri-full-closure-p12-review-register-80.md) |
 
 Phase 9 qualified the dense response byte guard and catalog intake

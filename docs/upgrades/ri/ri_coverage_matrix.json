@@ -2413,6 +2413,40 @@
         ],
         "owner_scope.owner_controls.physical_suffix_fills": 0
       }
+    },
+    "q121-84-ri-one-descriptor-review": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-review-package-84.json",
+      "receipt_sha256": "62331d6570363a355bdb93f90ae80be626c7c0e67cd72064ef6a61018848387a",
+      "source_artifact_pins": {
+        "baseline": {
+          "q121": "0027bacd5323f383e5691b4b8d713e9cedd78246",
+          "source": "f16bf7a732f728dc31089ea5afc8d166992c6fdb",
+          "tree": "49e35bc5bc6f1f67b15b1eaf71155e107990710e"
+        },
+        "artifacts": {
+          "wheel": "8a8c2dbba80cb43b5e943923e21e1aa65f4a46f2e5e521ea3784f09272385bea",
+          "sdist": "a7fdc322259b5a38cef24794401b36329fe244d0995a89fa5d48577877a8d00e",
+          "sdist-wheel": "8a8c2dbba80cb43b5e943923e21e1aa65f4a46f2e5e521ea3784f09272385bea"
+        }
+      },
+      "path": "ConfirmationLedger.read and seal_review on pinned source and offline packages",
+      "contract_profile": "Current exact grant, one booked look, immutable terminal, review write through verified directory",
+      "data_role": "Synthetic ledger metadata only. No independent data accessed.",
+      "oracle": "Refuse review on store replacement and preserve the original spent claim, exact readback and exclusive review after restore.",
+      "observed": "Three regression cases pass on each consumer for replacement directory, symlink and missing path. Both packages preserve matching native and legacy outputs.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "QUALIFIED_LOCAL_84_REVIEW_RELEASE_GATED",
+        "tests.source.passed": 209,
+        "tests.wheel.passed": 209,
+        "tests.sdist-wheel.passed": 209,
+        "package.unchanged_members": 820,
+        "package.both_wheels_identical": true,
+        "correction.installed_qualified": true,
+        "correction.exact_restore_regressions_per_consumer": 3,
+        "correction.missing_real_bindings": 10,
+        "approval.holdout_looks": 0
+      }
     }
   },
   "requirements": [
@@ -7401,7 +7435,8 @@
         "confirmation-engineering",
         "current-controls",
         "independent-frozen-metadata-only",
-        "next-local-chronological-crossfit"
+        "next-local-chronological-crossfit",
+        "q121-84-ri-one-descriptor-review"
       ],
       "open_items": {
         "owners": [
@@ -7417,7 +7452,8 @@
         "prior_open_receipts": [
           "ri-07-evidence-report",
           "ri-11-quick-report"
-        ]
+        ],
+        "q121_84_installed_review_scope": "The installed correction keeps the exact spent claim and terminal attached to review across the tested store-boundary changes. The real operator and authoritative restored store remain open."
       },
       "guide_gate": "P1",
       "crossfit_scope": "One frozen chronological development split. Authentic broader Mode 5 labels and separate confirmation remain open."
@@ -7438,7 +7474,8 @@
         "confirmation-engineering",
         "current-controls",
         "independent-frozen-metadata-only",
-        "next-local-chronological-crossfit"
+        "next-local-chronological-crossfit",
+        "q121-84-ri-one-descriptor-review"
       ],
       "open_items": {
         "owners": [
@@ -7452,7 +7489,8 @@
         "prior_open_receipts": [
           "ri-07-evidence-report",
           "ri-11-quick-report"
-        ]
+        ],
+        "q121_84_installed_review_scope": "The installed correction preserves exact current-grant readback and refuses repeated or unauthorized fixture use. Real independent admission and first-look approval remain open."
       },
       "guide_gate": "P1",
       "crossfit_scope": "One frozen chronological development split. Authentic broader Mode 5 labels and separate confirmation remain open."
