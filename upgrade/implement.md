@@ -65853,6 +65853,21 @@ remain open.
 [Installed /86 report](../docs/upgrades/ri/ri-full-closure-p12-installed-86.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-86.json)
 
+**Phase 12 /86 delivery register.** Step 58 now rebinds all 29
+delivery checks to candidate `906239a`. Two separate readbacks
+match all 216 guide rows, 84 receipt identities, 265 exact assertions
+and the exact three 209-case rosters. Four guide rows gain the scoped
+/86 evidence. Each readback verifies 265 retained pins with zero
+scratch. Existing authority covers local receipt and source readback.
+Use one worker, 384 MiB RSS, 120 seconds, 2 MiB of retained disk and a
+5 GiB reserve. There are no build, install or scratch paths. RI-12
+owns the register. The original owners retain their 29 unresolved
+signoffs and the security of the frozen RI-F store remains externally
+owned. The /86 local qualification advances the technical record.
+The final candidate, original evidence, RI-F and release remain open.
+[Delivery register /86](../docs/upgrades/ri/ri-full-closure-p12-review-register-86.md) ·
+[Machine register update](../docs/upgrades/ri/ri-full-closure-p12-review-register-86.json)
+
 **Phase 12 /87 recorded-risk readback.** Continue steps 56–58 from
 RI `1cf155e` and Q121 /86 terminal `4f114ba`. The in-flight /87
 `FinancialFxKnowledgeV1.validate_successor_opening` and
@@ -66088,7 +66103,7 @@ axes. All 29 final-release signoffs are open. Approval of this sequence
 admits coordination and the scoped local work. The presently gated
 operations are submitted when their exact prerequisites are ready.
 [Current matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
-[Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-85.json)
+[Delivery register /86](../docs/upgrades/ri/ri-full-closure-p12-review-register-86.json)
 
 #### 1. Original evidence and archive custody — 4 steps
 
