@@ -64757,6 +64757,29 @@ Q121 /95 native qualification and separate approvals remain open.
 [APF regression report](../docs/upgrades/ri/ri-full-closure-p09-apf-index-budget-94.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-apf-index-budget-94.json)
 
+**Disk maintenance admission.** Perform one user-approved maintenance
+pass to restore room for the existing 24 MiB serial core forecast above
+the 5 GiB reserve. Budget one worker, 1 MiB retained evidence and no
+build scratch. Inventory exact Python bytecode with tracked source
+in the two QuantBT worktrees, the listed historical Mode 5 Numba
+sidecars, and only the Carry native wheel extraction named by its
+terminal lane's cleanup inventory. Verify extracted bytes against the
+retained wheel. Check Git and protected evidence before and after
+host-verified retirement. Q121 owns its in-flight /95 work and the
+shared plan edits are disjoint. Record the measured delta and the
+remaining build requirements. This is a maintenance phase.
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md) ·
+[Acceptance guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Disk maintenance exit.** Retired 625 exact disposable files after
+verifying inactivity and the Carry extraction against its wheel.
+Observed 24,928,256 bytes recovered and 27.78 MiB above the 5 GiB
+reserve. Both worktree fingerprints, the current native import and
+356 protected hashes match. The serial core forecast qualified at
+exit. APF installed and Parquet tests and the Q121 /95 handoff retain
+their existing gates.
+[Cleanup report](../docs/upgrades/ri/ri-disk-maintenance-2026-11-29.md)
+
 **Phase 9 multi-block output budget admission on /81.** Continue
 steps 41 and 45 with the step 28 read-side contract on RI `94b39e5`
 and Q121 terminal `5769c1e`. Compare the current public cross-fit
