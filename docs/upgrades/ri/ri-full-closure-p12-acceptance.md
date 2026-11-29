@@ -5,7 +5,8 @@ candidate `56e50d6`. Steps 56–58 qualify the named local tuple and retain
 the remaining original evidence and release requirements. Steps 59–60
 await those requirements and their separate approvals.
 [Unified plan](../../../upgrade/implement.md#ri-full-closure-p12) ·
-[Machine receipt](ri-full-closure-p12-acceptance.json)
+[Machine receipt](ri-full-closure-p12-acceptance.json) ·
+[Subsequent /73 installed qualification](ri-full-closure-p12-installed-73.md)
 
 ## What qualified
 
@@ -28,8 +29,8 @@ await those requirements and their separate approvals.
   33 APF stage, bridge, flow/FX and mechanism cases. The original
   readback authenticated 144 seals, including 12 accepted restores
   and 12 refusals. The new checks qualify the affected source and
-  native boundary. The integrated /73 offline distributions still
-  require a build and installed test pass.
+  native boundary. The separate installed successor records the later
+  build and both offline qualification results.
 - The guide audit reconciles 216 requirement rows and 29 delivery
   checks, with 16 archived RFC findings, 31 logical operations and
   40 V1.1 records tied to exact current source or original evidence.
@@ -46,7 +47,7 @@ await those requirements and their separate approvals.
 | RI-10, route and grid | Portfolio and Q121 own the exact same-capital slot-policy comparison, no-midboarding, actual grid layers and same-account native margin. Exact public multi-timeframe tuples remain open. RI-10 remains `PLAN_ONLY`. |
 | Original lab and scientific review | Strategy owners need the original HMA and E/D trace and unresolved pilot profiles. The independent reviewer must authenticate acceptance of the six-family usability handoff. That review has a distinct scope from RI-F. |
 | Independent confirmation | Data and access owners must bind all ten fields, one authoritative operator and ledger, and a current grant covering review. Independent outcomes and looks remain zero. |
-| Q121 and inherited custody | The /73 owner receipt retains 15,988 missing and three changed paths. Q121 owns revised reduce-only fill authority and recorded checkpoint restore. RI must qualify both offline distributions on the current final shared tuple. |
+| Q121 and inherited custody | The /73 owner receipt retains 15,988 missing and three changed paths. Q121 owns revised reduce-only fill authority and recorded checkpoint restore. Rebind the final shared tuple when the owners freeze release scope. |
 | Final distribution | Release owner must approve the final scoped tuple after mandatory original and scientific evidence or an authorized disposition where permitted. CI, merge and publication are each gated separately. |
 
 The six unestablished rows are `TAG-08`, `ALC-05`, `INT-02`,
