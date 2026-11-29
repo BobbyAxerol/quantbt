@@ -1,0 +1,747 @@
+{
+  "schema": "quantbt.ri.full_closure_acceptance.v1",
+  "status": "QUALIFIED_LOCAL_72_WITH_73_IMPACT_EVIDENCE_RELEASE_OPEN",
+  "steps": {
+    "56": "LOCAL_TUPLE_BOUND_NEXT_TERMINAL_IMPACT_SCOPED",
+    "57": "THREE_72_CONSUMERS_73_AFFECTED_PROJECTION_DISTRIBUTIONS_PENDING",
+    "58": "GUIDE_RECONCILED_REQUIRED_EXTERNAL_AND_RELEASE_GATES_OPEN",
+    "59": "CI_AND_MERGE_APPROVAL_GATED",
+    "60": "RELEASE_APPROVAL_GATED"
+  },
+  "source_candidate": {
+    "sha256": "5027ef77f8bc6ec1784549732be20f29328c51dc449948cf30510fd2c8917578",
+    "bytes": 1429705,
+    "candidate_commit": "56e50d6a4880f568b1cc4ba41b1bdd4df91fbd4e",
+    "candidate_tree": "b1cc611c01ca9558c30f810f177a3680cc5854a3",
+    "exact_parents": [
+      "d0245b4e5ddb4a5ebeb4c195661460cc4588ce69",
+      "92452866480eca4e939cb914409461b8be4efa33"
+    ]
+  },
+  "ri": "92452866480eca4e939cb914409461b8be4efa33",
+  "q121_qualified": "d0245b4e5ddb4a5ebeb4c195661460cc4588ce69",
+  "q121_terminal_tail": {
+    "status": "EXACT_SOURCE_PROJECTION_AND_NATIVE_CAPABILITY_PASS",
+    "parent": "d0245b4e5ddb4a5ebeb4c195661460cc4588ce69",
+    "commit": "7dfef05eaaddccfa7a58c55087413e24d5a6cff2",
+    "source_projection_sha256": "a602a7af811a3bf0861d3168c0a63f0f097cb95ea03678f677492c4c07c6b49d",
+    "candidate_package_members": 819,
+    "changed_python": {
+      "src/quantbt/backends/financial_stream_adapter.py": "dc7c9fe1bdf2e7024ea1ffd3aabadcc7be9a8cd806c9efe42edcb3e517ba91e1",
+      "src/quantbt/core/financial_replay.py": "b48c0d24e5e9e162b9f1fa05b3f8914586190adf7780b203f3df5ff9a4a90c25"
+    },
+    "shared_paths": [
+      "upgrade/implement.md"
+    ],
+    "native_wheel_sha256": "2bda48bd8139ad80e49755a55a35f81220f693035d7a5ebafcc22ee8f146e548",
+    "native_elf_sha256": "36be5ff82cf1d75e895dde331b790c91fb19264cfa8d99eb41c43e56c203eceb",
+    "native_version": "0.4.4",
+    "native_api": "0.4",
+    "native_compatible": true,
+    "required_new_capability": "order_revised_reduce_integrity_v1",
+    "archive_candidate_books": 24,
+    "archive_seals": 144,
+    "archive_good_restores": 12,
+    "archive_refusals": 12,
+    "new_financial_runs": 0,
+    "source_projection_is_distribution": false
+  },
+  "package_members": 819,
+  "distribution_artifacts": {
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p10/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "7ef0cdc85317a4299f4abd8b34f574faf703ee4d957e0bbebbc5ed37caaaabaa",
+      "bytes": 2551305
+    },
+    "sdist": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p10/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "6b8f0cde0c979b58f927d79630830a8fe689e1b0717569324be6b541bd51d725",
+      "bytes": 2147109
+    },
+    "sdist-wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "7ef0cdc85317a4299f4abd8b34f574faf703ee4d957e0bbebbc5ed37caaaabaa",
+      "bytes": 2551305
+    }
+  },
+  "suites": {
+    "source": {
+      "passed": 204,
+      "elapsed_seconds": 61.212,
+      "sha256": "b7c56c88c5d8d0de6411e6f0ccdd86a7b362486cf0501e01deddfd5241647581"
+    },
+    "wheel": {
+      "passed": 204,
+      "elapsed_seconds": 60.542,
+      "sha256": "fdf4ef7cefb27dcec171bacf246d26290885288b97f14000e44ade8bf2252e85"
+    },
+    "sdist-wheel": {
+      "passed": 204,
+      "elapsed_seconds": 62.823,
+      "sha256": "7e66ac91ed2ebd5375d33b7edfc03724190d7bf79466a7de464bb4ee84c5d764"
+    }
+  },
+  "tail_suite": {
+    "passed": 33,
+    "elapsed_seconds": 7.75,
+    "sha256": "75d6b6f3d8bb550787810120dd87dd953caa462c1e23621f3563b86b2bf8572a"
+  },
+  "rollback": {
+    "previous": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/next-local-acceptance-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "48979f6b4fed1d5548230bba246c48c8d0b5b465f47caec15b4a9da197e0c696",
+      "bytes": 2533030
+    },
+    "fresh_exact_install": true,
+    "install_receipt": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p12/attempt-002/logs/install-prior-exact.log",
+      "sha256": "23f180fe1c06a37395c7717233c10604981b8c94712a6d2025c3be4c5c373a5b"
+    },
+    "legacy": {
+      "defaults": {
+        "meta_selection": null,
+        "optimization_mode": "none"
+      },
+      "financial_replays": 0,
+      "original_dossiers": {
+        "apf": "cbdc13b82e124b15d5d28249c767d9faae22934f79892fbaba147fa9c6e76249",
+        "quick": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+        "research": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511"
+      }
+    },
+    "response_v1": {
+      "bytes": 11374,
+      "result_sha256": "88377045760694fdd110ec922a33f4aed54c31af6b3dc1b5c9acaca3f9c4604f"
+    }
+  },
+  "quick_benchmarks": {
+    "source": {
+      "schema": "quantbt.ri.quick_differential_benchmark.v1",
+      "scope": "ONE_BOUNDED_CANONICAL_QUICK_ACCOUNT",
+      "fixed_work": {
+        "archives": 1,
+        "marks": 4,
+        "intervals": 3,
+        "repetitions": 11,
+        "workers": 1,
+        "outputs": [
+          "STATE_NET_PNL",
+          "STATE_PERIOD_RETURNS",
+          "EPISODES",
+          "CLOSED_ACTION_RECOVERY"
+        ]
+      },
+      "dossier_identity": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+      "report_sha256": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+      "retained_output_bytes": 7170,
+      "service_work": {
+        "normalizations": 1,
+        "cache_hits": 11,
+        "cache_evictions": 0,
+        "financial_replays": 0
+      },
+      "cold_compute_ns": 7967968,
+      "warm_samples_ns": [
+        4642165,
+        4733826,
+        4825324,
+        4367488,
+        4454827,
+        4332536,
+        4326100,
+        4424621,
+        4587342,
+        4243833,
+        4265186
+      ],
+      "warm_median_ns": 4424621,
+      "peak_rss_kib": 174000
+    },
+    "wheel": {
+      "schema": "quantbt.ri.quick_differential_benchmark.v1",
+      "scope": "ONE_BOUNDED_CANONICAL_QUICK_ACCOUNT",
+      "fixed_work": {
+        "archives": 1,
+        "marks": 4,
+        "intervals": 3,
+        "repetitions": 11,
+        "workers": 1,
+        "outputs": [
+          "STATE_NET_PNL",
+          "STATE_PERIOD_RETURNS",
+          "EPISODES",
+          "CLOSED_ACTION_RECOVERY"
+        ]
+      },
+      "dossier_identity": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+      "report_sha256": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+      "retained_output_bytes": 7170,
+      "service_work": {
+        "normalizations": 1,
+        "cache_hits": 11,
+        "cache_evictions": 0,
+        "financial_replays": 0
+      },
+      "cold_compute_ns": 7978629,
+      "warm_samples_ns": [
+        4564589,
+        4429004,
+        4509432,
+        4394950,
+        4473467,
+        4383280,
+        4530567,
+        4350518,
+        4599932,
+        4584448,
+        4456946
+      ],
+      "warm_median_ns": 4473467,
+      "peak_rss_kib": 174760
+    },
+    "sdist-wheel": {
+      "schema": "quantbt.ri.quick_differential_benchmark.v1",
+      "scope": "ONE_BOUNDED_CANONICAL_QUICK_ACCOUNT",
+      "fixed_work": {
+        "archives": 1,
+        "marks": 4,
+        "intervals": 3,
+        "repetitions": 11,
+        "workers": 1,
+        "outputs": [
+          "STATE_NET_PNL",
+          "STATE_PERIOD_RETURNS",
+          "EPISODES",
+          "CLOSED_ACTION_RECOVERY"
+        ]
+      },
+      "dossier_identity": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+      "report_sha256": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+      "retained_output_bytes": 7170,
+      "service_work": {
+        "normalizations": 1,
+        "cache_hits": 11,
+        "cache_evictions": 0,
+        "financial_replays": 0
+      },
+      "cold_compute_ns": 7878946,
+      "warm_samples_ns": [
+        4412317,
+        4736306,
+        4493936,
+        4427217,
+        4355066,
+        4756510,
+        4418647,
+        4391967,
+        4440493,
+        4297862,
+        4512704
+      ],
+      "warm_median_ns": 4427217,
+      "peak_rss_kib": 172116
+    },
+    "prior": {
+      "schema": "quantbt.ri.quick_differential_benchmark.v1",
+      "scope": "ONE_BOUNDED_CANONICAL_QUICK_ACCOUNT",
+      "fixed_work": {
+        "archives": 1,
+        "marks": 4,
+        "intervals": 3,
+        "repetitions": 11,
+        "workers": 1,
+        "outputs": [
+          "STATE_NET_PNL",
+          "STATE_PERIOD_RETURNS",
+          "EPISODES",
+          "CLOSED_ACTION_RECOVERY"
+        ]
+      },
+      "dossier_identity": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+      "report_sha256": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+      "retained_output_bytes": 7170,
+      "service_work": {
+        "normalizations": 1,
+        "cache_hits": 11,
+        "cache_evictions": 0,
+        "financial_replays": 0
+      },
+      "cold_compute_ns": 7709545,
+      "warm_samples_ns": [
+        4672328,
+        4979123,
+        4358707,
+        4354768,
+        4349408,
+        4415693,
+        4270585,
+        4641243,
+        4372769,
+        4511967,
+        4361401
+      ],
+      "warm_median_ns": 4372769,
+      "peak_rss_kib": 174192
+    }
+  },
+  "guide": {
+    "requirements": 216,
+    "scoped": 210,
+    "unestablished": [
+      "TAG-08",
+      "ALC-05",
+      "INT-02",
+      "INT-09",
+      "V11-01",
+      "V11-16"
+    ],
+    "dual_status_rows": [
+      "FWD-04",
+      "ACC-03",
+      "V11-27",
+      "V11-28",
+      "V11-30"
+    ],
+    "delivery_gate_checks": [
+      {
+        "guide_line": 3247,
+        "section": "V1",
+        "gate": "Current working source and package identity pinned; Q121 in-flight change map and approvals understood.",
+        "required_phase": 1,
+        "verdict": "QUALIFIED_LOCAL",
+        "evidence_summary": "Local synchronized source, package and owner checkpoint are exact."
+      },
+      {
+        "guide_line": 3248,
+        "section": "V1",
+        "gate": "All ten RFC findings dispositioned without treating reported returns as test targets.",
+        "required_phase": 1,
+        "verdict": "ORIGINAL_REPRODUCERS_OPEN",
+        "evidence_summary": "RFC and A01\u2013A16 mapped; exact HMA, E/D and older traces still require owners."
+      },
+      {
+        "guide_line": 3249,
+        "section": "V1",
+        "gate": "Core regime tape and time/availability/unknown semantics certified, no future mutation before cutoff.",
+        "required_phase": 3,
+        "verdict": "SCOPED",
+        "evidence_summary": "Exact immutable and consecutive-confirmation sources; optional HMM/filter remains disabled."
+      },
+      {
+        "guide_line": 3250,
+        "section": "V1",
+        "gate": "Five regime performance views, monetary conservation, support, event/entry and episode boundaries correct on public results.",
+        "required_phase": 4,
+        "verdict": "SCOPED",
+        "evidence_summary": "Canonical Quick and FX profile outputs qualify within named account, clock and roles."
+      },
+      {
+        "guide_line": 3251,
+        "section": "V1",
+        "gate": "Mechanism diagnostics can explain opportunity/participation/exposure/cost differences for representative alpha families; missing fields explicit.",
+        "required_phase": 5,
+        "verdict": "ORIGINAL_PILOTS_OPEN",
+        "evidence_summary": "Archived mechanism qualifies within its native/control population; exact grid and reversion needed."
+      },
+      {
+        "guide_line": 3252,
+        "section": "V1",
+        "gate": "Parameter panel and selectors reuse existing geometry, typed schema and metrics; common bank, interaction, basin and local probes correct; no auto boundary/Mode4 routing.",
+        "required_phase": 6,
+        "verdict": "SCOPED",
+        "evidence_summary": "Typed bank, geometry and explicit abstentions qualify; mapped producer capture IDs remain scoped."
+      },
+      {
+        "guide_line": 3253,
+        "section": "V1",
+        "gate": "Forward maturity, cost, state/model revision, comparative budget and activation semantics verified; no claims from retrospective dates or insufficient support.",
+        "required_phase": 6,
+        "verdict": "SCOPED_LIVE_PAIR_OPEN",
+        "evidence_summary": "Maturity and cost controls retain exact cutoffs; actual reactive comparison is pending."
+      },
+      {
+        "guide_line": 3254,
+        "section": "V1",
+        "gate": "Mode1/4/5 and sampler behavior preserved by default; opt-in integration with actual route, explicit path/decision scope, applicable label observer and complete trial audit. Continuous-account requirements apply to the declared estimand; reset-environment Mode5 remains intact (\u00a72.4).",
+        "required_phase": 6,
+        "verdict": "SCOPED_LIVE_WFO_OPEN",
+        "evidence_summary": "Disabled defaults and original banks preserved; current actual mode and observer tuples are pending."
+      },
+      {
+        "guide_line": 3255,
+        "section": "V1",
+        "gate": "APF conditional analysis, allocation and portfolio assembly use existing canonical authority, no separate accounting, no synthetic-NAV shared margin claim.",
+        "required_phase": 7,
+        "verdict": "SCOPED",
+        "evidence_summary": "APF same-capital controls and resource disclosure retained; observed joint native slot pair remains gated."
+      },
+      {
+        "guide_line": 3256,
+        "section": "V1",
+        "gate": "Headless plots and numeric dossier match; directory/frames/notebook/CLI/portal adapters same outputs; no silent score or capital mutation.",
+        "required_phase": 10,
+        "verdict": "SCOPED_OTHER_SURFACES_OPEN",
+        "evidence_summary": "Folder, frames, Python, CLI, local publication and headless pass; separate notebook/portal out of scope."
+      },
+      {
+        "guide_line": 3257,
+        "section": "V1",
+        "gate": "Installed candidate package tests, native/reference conformance, required Q121 regressions and performance pass or recorded owner-approved dispositions.",
+        "required_phase": 12,
+        "verdict": "LOCAL_PROOFS_CURRENT_LIVE_GAP",
+        "evidence_summary": "Three offline consumers and static owner native evidence; current full matched runtime not qualified."
+      },
+      {
+        "guide_line": 3258,
+        "section": "V1",
+        "gate": "All mandatory tracks have reviewed evidence; optional research unavailable explicitly guarded; release/merge/publish separately authorized.",
+        "required_phase": 12,
+        "verdict": "MANDATORY_GATES_OPEN",
+        "evidence_summary": "Originals, scientific review, holdout and release authorization remain open."
+      },
+      {
+        "guide_line": 3262,
+        "section": "V1.1",
+        "gate": "Both causal start and actual exposure-time, net/gross campaign concentrations, benchmark and mix views are correctly labelled and reconcile to evidence.",
+        "required_phase": 4,
+        "verdict": "SCOPED",
+        "evidence_summary": "Actual and declared clocks are distinct, source-backed broader cohorts remain open."
+      },
+      {
+        "guide_line": 3263,
+        "section": "V1.1",
+        "gate": "Family recipes produce appropriate hypothesis/abstention, recovery/competing risks, ID funnel, actual inventory and failure episode explorer with coverage; no hallucinated opportunity or PnL.",
+        "required_phase": 5,
+        "verdict": "ORIGINAL_PILOTS_OPEN",
+        "evidence_summary": "Recovery, funnel, risk and episode controls scoped; original family inputs absent."
+      },
+      {
+        "guide_line": 3264,
+        "section": "V1.1",
+        "gate": "Adaptive opportunity gap and parameter transfer use common feasible bank/units and known data roles; no automatic routing or hard boundary penalty.",
+        "required_phase": 6,
+        "verdict": "SCOPED",
+        "evidence_summary": "Common bank and dated transfer controls remain within named objective and clock."
+      },
+      {
+        "guide_line": 3265,
+        "section": "V1.1",
+        "gate": "Conditional quality and actual policy value have common comparison clocks; all origin groups mature/purge; response-first and null/cost controls pass framework tests.",
+        "required_phase": 6,
+        "verdict": "SCOPED_LIVE_PAIR_OPEN",
+        "evidence_summary": "Response, null and chronological fit controls qualified; actual matched live policy is pending."
+      },
+      {
+        "guide_line": 3266,
+        "section": "V1.1",
+        "gate": "APF within/between covariance and contribution reconcile; tail threshold scopes distinct; no independent margin calculator or changed score.",
+        "required_phase": 7,
+        "verdict": "SCOPED",
+        "evidence_summary": "Scoped APF contribution and tails remain bound to source authority."
+      },
+      {
+        "guide_line": 3267,
+        "section": "V1.1",
+        "gate": "All 40 V11 requirements mapped; six representative pilot categories dispositioned with source/public-route/claim evidence; independent review of scientific usability, negative result permitted.",
+        "required_phase": 10,
+        "verdict": "INDEPENDENT_REVIEW_OPEN",
+        "evidence_summary": "All 40 mapped, six handoffs exact, authenticated reviewer needed."
+      },
+      {
+        "guide_line": 3273,
+        "section": "V1.2",
+        "gate": "Owner matrix v\u00e0 per-output preflight map actual source; exact TWR/populations kh\u00f4ng \u0111\u01b0\u1ee3c RI t\u1ef1 t\u00e1i t\u1ea1o khi producer thi\u1ebfu capability.",
+        "required_phase": 3,
+        "verdict": "SCOPED",
+        "evidence_summary": "Owner-mapped output preflight and cutoff guards; producer-dependent populations are explicit."
+      },
+      {
+        "guide_line": 3274,
+        "section": "V1.2",
+        "gate": "Derived evidence, cache/reload v\u00e0 consumers ki\u1ec3m current access/cutoff; path scopes kh\u00f4ng b\u1ecb relabel.",
+        "required_phase": 9,
+        "verdict": "SCOPED",
+        "evidence_summary": "Current grant, cache risk and exact bounded snapshot tested."
+      },
+      {
+        "guide_line": 3275,
+        "section": "V1.2",
+        "gate": "Terminal loss, simple/log eligibility, deficit v\u00e0 post-terminal/recapitalization theo canonical contract.",
+        "required_phase": 4,
+        "verdict": "SCOPED",
+        "evidence_summary": "Terminal and canonical local economics qualify on declared profiles."
+      },
+      {
+        "guide_line": 3276,
+        "section": "V1.2",
+        "gate": "Soft estimators, oracle partition controls v\u00e0 full-feature comparisons c\u00f3 tests \u0111\u00fang assumptions.",
+        "required_phase": 6,
+        "verdict": "SCOPED",
+        "evidence_summary": "Soft and feature sensitivity within bounded fixtures; broader procedure-level uncertainty remains open."
+      },
+      {
+        "guide_line": 3277,
+        "section": "V1.2",
+        "gate": "Hypothesis family, repeated looks, stopping v\u00e0 confirmation feedback gi\u1eef xuy\u00ean report/run revisions.",
+        "required_phase": 11,
+        "verdict": "BLOCKED_ZERO_LOOKS",
+        "evidence_summary": "Frozen family and one-look mechanism verified; actual independent bindings absent."
+      },
+      {
+        "guide_line": 3278,
+        "section": "V1.2",
+        "gate": "Opportunity lifecycle/denominator, recognition/settlement v\u00e0 to\u00e0n origin/package outcomes c\u00f3 evidence\u2192claim trace.",
+        "required_phase": 5,
+        "verdict": "ORIGINAL_LIFECYCLE_OPEN",
+        "evidence_summary": "Scoped lifecycle joins support some outputs; exact concurrent recognition and settlement still open."
+      },
+      {
+        "guide_line": 3279,
+        "section": "V1.2",
+        "gate": "Model sensitivity kh\u00e1c sampling CI; missing stress observations gi\u1edbi h\u1ea1n verdict \u0111\u00fang scope.",
+        "required_phase": 6,
+        "verdict": "SCOPED",
+        "evidence_summary": "Sensitivity and observed support distinct; original stress cohort pending."
+      },
+      {
+        "guide_line": 3280,
+        "section": "V1.2",
+        "gate": "APF size/resource v\u00e0 research\u2013execution views d\u00f9ng authority hi\u1ec7n c\u00f3, common capital/horizon v\u00e0 pinned vintages.",
+        "required_phase": 7,
+        "verdict": "SCOPED",
+        "evidence_summary": "Common-capital resource data and owner guard tested; actual displacement requires producer."
+      },
+      {
+        "guide_line": 3281,
+        "section": "V1.2",
+        "gate": "Provider batch/chunk/resume, age/boundary statuses v\u00e0 concurrency \u0111\u01b0\u1ee3c qualify ri\u00eang.",
+        "required_phase": 9,
+        "verdict": "SCOPED",
+        "evidence_summary": "Deterministic provider and retained reducer lifecycle tested; general live continuation remains open."
+      },
+      {
+        "guide_line": 3282,
+        "section": "V1.2",
+        "gate": "Quick/Research/Forward/APF slices ch\u1ea1y end-to-end; hypotheses kh\u00f4ng thay researcher choice ho\u1eb7c actual winner.",
+        "required_phase": 10,
+        "verdict": "SCOPED",
+        "evidence_summary": "Installed and source dossier run across the four named read-only slices."
+      },
+      {
+        "guide_line": 3283,
+        "section": "V1.2",
+        "gate": "Q121 pilot/critical pairs \u0111\u01b0\u1ee3c reuse; 64 V12 records c\u00f3 implementation dispositions v\u00e0 source/wheel evidence tr\u01b0\u1edbc promotion.",
+        "required_phase": 12,
+        "verdict": "ORIGINAL_AND_RELEASE_GATES_OPEN",
+        "evidence_summary": "Exact required V12 rows and critical pair scopes recorded. Full promotion gates open."
+      }
+    ],
+    "archived_regressions": 16,
+    "logical_operations": 31,
+    "v11_records": 40,
+    "full_register": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/guide-reconciliation.json",
+      "sha256": "12ef09af8e99dca3d24ab813e06ff5cc94a0b2227ea0c33d301aeebe10f194bd"
+    }
+  },
+  "native_72": {
+    "q121": "d0245b4e5ddb4a5ebeb4c195661460cc4588ce69",
+    "native_wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/physical-action-recorded-checkpoint-integrity-71/native33/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "48afc8e59bff422e76fbfd220a1035274e303696d38d430e7c9634b5340ebb01",
+    "elf_sha256": "d13b807d60979458a4781247b93d0dcc517d741ed4098dc46e6cdd07b84b0de3",
+    "native_books": 24,
+    "original_books": 6,
+    "original_refusals": 6,
+    "native_wheel_members": 6,
+    "cold_original_seals": 54,
+    "inherited_missing": 15988,
+    "inherited_changed": 3,
+    "full_custody": false,
+    "financial_replays": 0,
+    "release_scope": "OWNER_STATIC_READBACK"
+  },
+  "cleanup": [
+    {
+      "event": "CUSTODY",
+      "status": "PASS",
+      "utc": "2026-11-29T09:35:14.072822+00:00",
+      "admitted_ri": "92452866480eca4e939cb914409461b8be4efa33",
+      "workspace_head": "92452866480eca4e939cb914409461b8be4efa33",
+      "before": {
+        "bytes": 5385900032,
+        "inodes": 5555699
+      },
+      "after": {
+        "bytes": 5388431360,
+        "inodes": 5555711
+      },
+      "observed_free_bytes": 2531328,
+      "allocated_scratch_bytes": 2527232,
+      "remaining_scratch_bytes": 0,
+      "protected_paths": 205,
+      "reviewed_process_entries": 177,
+      "retained_bytes": 4932685
+    },
+    {
+      "event": "CUSTODY",
+      "status": "PASS",
+      "utc": "2026-11-29T09:37:23.539743+00:00",
+      "admitted_ri": "92452866480eca4e939cb914409461b8be4efa33",
+      "workspace_head": "92452866480eca4e939cb914409461b8be4efa33",
+      "before": {
+        "bytes": 5372850176,
+        "inodes": 5554595
+      },
+      "after": {
+        "bytes": 5387259904,
+        "inodes": 5555676
+      },
+      "observed_free_bytes": 14409728,
+      "allocated_scratch_bytes": 14405632,
+      "remaining_scratch_bytes": 0,
+      "protected_paths": 312,
+      "reviewed_process_entries": 172,
+      "retained_bytes": 213395
+    }
+  ],
+  "parallel": {
+    "shared_tracked_path": "upgrade/implement.md",
+    "shared_contracts": [
+      "native replay and restore",
+      "source-bound RI-05 lifecycle",
+      "APF capture and stage review"
+    ],
+    "q121_owns_execution": true,
+    "dirty_q121_next_scope": "recorded spot reduce integrity; owner in flight"
+  },
+  "actual_look_count": 0,
+  "new_financial_runs": 0,
+  "new_optimizer_runs": 0,
+  "release": {
+    "ready": false,
+    "current_exact_offline_distributions": false,
+    "scientific_usability_receipt": null,
+    "remaining": [
+      "ORIGINAL_EVIDENCE_AND_INHERITED_CUSTODY",
+      "TARGETED_DEVELOPMENT_AND_WORKLOADS",
+      "INDEPENDENT_SCIENTIFIC_USABILITY",
+      "RI_F_TEN_BINDINGS_ZERO_LOOKS",
+      "FINAL_Q121_RI_TUPLE_WITH_TWO_INSTALLS",
+      "SEPARATE_CI_MERGE_RELEASE_APPROVALS"
+    ],
+    "ci_runs": 0,
+    "merges": 0,
+    "releases": 0
+  },
+  "proposed_goal": {
+    "id": "ri-owner-closure-22",
+    "phases": 5,
+    "steps": 22,
+    "is_approved": false
+  },
+  "receipt_hashes": {
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/admission.json": "fd8f9662bbb42db6a40800b0693a9cc0fcf709350269284723d776e878a8535a",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/audit-rollback.py": "67916ccdcd634ab7fcc3e6f3065018b5c0bd1f8990beab8ee71b0e251f2d935c",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/audit_native.py": "868ab31a95f40b6316df9112370b13c82a0e7133ce2a1ce1bb7906a814eebd9c",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/bench.py": "b7ddabcb8c93f275fd2bb694dacdadc2e295c591af97caa90c5f20b476db2c1e",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/check_test_origins.py": "2be6c5fda1bf5ba7e0e31d579f19e2fd5b8ca7bbb2d6bd76604389894d9adaae",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/consume.sh": "4b844fd0bca21829df59f98f157f08f2e5dd24f8fb6c7d3e4b86129545d44456",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/custody.json": "84f1b07d3d98d327b277e2707f0e4aa00cc97672c005013079cf000360bbfdeb",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/custody.py": "58bdb0d8ce312426ba0d1b23902e6a8db9a3df67fd94ad755041b585d83e8906",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/journal.jsonl": "219ecb368ad13eef552a354ee15278fa442478ba5fac825e3484d20315713e75",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/legacy-check.py": "e22175772037c73fb0ea5a07cada3ef4b5bcb71c9afe9e1b46d4c2573145829a",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/legacy-response.py": "65243c926cc22463bde51db9f400d9b9d3c8a5f375bb334a2c5367396f169569",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/logs/bench-sdist-wheel.log": "e2305c7e966c7978b25474498391c97f698d92b46543b331322a968344804ff0",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/logs/bench-source.log": "85059eb347b1072e18c877192e115a3892bce3b16c16a9833d2d3dcc5e953812",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/logs/bench-wheel.log": "0b77b72efaea68afa9dcfdb286f81156fef7496fb92e6c531b1c591aa8be154e",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/logs/bind-direct.log": "add7e664eba37f42dcf8c3f52de8fbf235f1ac6b19ec606a3d69200748217d8a",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/logs/defaults-rollback-archive.log": "9f24a87fb6cdc873e613dbb3232dedcaceef565c7c65da7dceb102e871ba2401",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/logs/defaults-sdist-wheel.log": "de046924a1a1db434aebaee21c1f3e895154cb0337bbfcfad57e09c34551c2f7",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/logs/defaults-source.log": "6f866a07f2804b20685a38dedddf06bef5f7a516b52b6f59e5a31877b5c35aca",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/logs/defaults-wheel.log": "161a0fea42f0a9038c7ca1da4a4d70b1279552e73a7d58eaf5fe11c8b979c1f7",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/logs/guide-matrix-reconciliation.log": "bc65470ed20e5f79fa97cd6d988a2ca5e27ab7d768cbb3b2a2cc3fed2d21d7b7",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/logs/install-sdist-wheel.log": "cd9def0c70564b681ae891227f27dd759072299d70d6a65a36424731c99eb4d2",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/logs/install-wheel.log": "a1694149c148bb20d5aa6ade55fb2447d2d289c0a1ea97cb443b904fc8d71e1b",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/logs/native-and-custody.log": "0e38f32425bf025016904a0c1d6874f0b474de6d8f33b675a7d127c0908c03dd",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/logs/rebuild-offline-sdist.log": "d8c39e569864d62057ee7d54da7fe177c7933858066eb854039bc84c71e8a0dc",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/logs/response-v1-sdist-wheel.log": "f9ee6385f4078d94ffea0ff02f101834091dd694417231a1ee1709eb3876affd",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/logs/response-v1-source.log": "92d06062604617ce6b6a7cd232cb3efaef02d1a5baad3d74aae19969f3e57dcd",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/logs/response-v1-wheel.log": "b9c32a03f383f2d597cbc57b115e4e58eacdccae7fa477c60b401e8ed8c29d32",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/logs/retain-candidate.log": "6c6237e56d30955f2fe06f46ff4f1ccc3382af46c255b690870804b3d262d7ee",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/logs/synchronize.log": "bada2f4d7d05b976895e555c7d0e4c64dd3aa3b4022047a1f9d7612141cc162d",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/logs/terminal-73-source-native-impact.log": "fffa6224813faf28b651754c5733d48196518d374c13079551e74d590d74c13e",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/logs/test-origin-pins.log": "c4357f63700fe0cf732706b879963610ee8b89bbdcba629831dbad717a946d41",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/logs/tests-sdist-wheel.log": "25aa95299de657ad52d266a626ce684c47a51b49c6d2e5f1f5075d43436799ea",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/logs/tests-source.log": "5fcd635ce22b153b04d9a7ae3767a3a0107637e644dc53f60f1c701b723723de",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/logs/tests-wheel.log": "5996532a899824335809d1efbfbd4f04b5f6f0acd895ae5976c7592f7eec475c",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/native-package-probe.py": "b18de32592293f3b09c5f95e26d84639ea662468c8e2d32ae663348cfb63e2b6",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/owner-goal.md": "f4c5ca9ef31211d65c83c0acdf0d38b73075097d0b5c0c538706def48b40870a",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/package.py": "c6fb29f416436571b49729b5a5133669c988b18873cd2d63b939dbc2447afd42",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/prior.py": "f834fa6de63036ad8342361ce2e86ddc1ee35077dba495456513ebd25ed41573",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/prune.py": "46a2c2a2801a50c76c40c76325529596ba7b0b065dfee5904dde98d304d17c4c",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/reconcile.py": "7fa88beb3c6fae6adaccc4b2ddba4e83cbe56608ad708afd082441159acb4c30",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/report.md": "6ac50f1299e6df8bf375423ff4c9b4ce5d3e1bb7c2b925a2100f0cfc3be13ff1",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retain_candidate.py": "335f9ac72a8d47246211a0bdc453fa44e74af4ebc1073c8e0e6f4d7b5c10a869",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/archived-rollback-identity.json": "b52e9c71afebe7c007cdb13b9a4295134cb8d0aa568d092ddb9a18cccf11ebf1",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/bench-sdist-wheel.json": "a3b8decc9e26c5cca811b4392a387eafe54ab30b4bbe705771256dbd00862216",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/bench-source.json": "8d4ca6c1612010bc284a802a048e73dbbc80a519e6f2abe465a84b9741d1c85a",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/bench-wheel.json": "18e4a9d4f32f873956c6ddb6dfd3f2d97972b3a7d544a00c3cb338e7a624a558",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/candidate-parent-relative.pack": "5027ef77f8bc6ec1784549732be20f29328c51dc449948cf30510fd2c8917578",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/candidate_pack.json": "9e6e4ed81f143ca054cf673ebe00fcb8369dcea30865f2ce96997793ee59beaa",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/direct-receipt.json": "2b20273ba70f8b4d9c1fece3b75d30d40f8e05455b6a43fbe1dae939f39cee41",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/guide-reconciliation.json": "12ef09af8e99dca3d24ab813e06ff5cc94a0b2227ea0c33d301aeebe10f194bd",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/inventory.json": "4866322ff6c57c32eb48c4de110fb8b5f0fdb445c34156a036fe41932755831b",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/late-tail-stopped-projection.json": "4e6137feae442c3085c02995b98ff274559ec5bc44ffa14123b0f4989c63c2df",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/legacy-sdist-wheel.json": "10811d2aed0dcf9dfe37fd86f30b273b433a0f97587fb422aa36eedabc7ad428",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/legacy-source.json": "10811d2aed0dcf9dfe37fd86f30b273b433a0f97587fb422aa36eedabc7ad428",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/legacy-wheel.json": "10811d2aed0dcf9dfe37fd86f30b273b433a0f97587fb422aa36eedabc7ad428",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/native-and-custody.json": "0d3dccd2b9bfc6572840fe0b0721e55a402d711eb3bb8b75fc03c71517fb2f79",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/package-source.json": "7e406dd265d2dd5cfeb8758d56d571c1143df7442b78a5bef263827de4393b45",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/plan-admission.patch": "619c3b7b59dd87865deb57d1ed8ae7f908b8c6b908b3cda1c3bf7423893c1285",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/producer.json": "b6dc4e59031ecbb04dbbf24a936342d22ccba5d17dd16f93040722424a8690ee",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/pytest-sdist-wheel.xml": "7e66ac91ed2ebd5375d33b7edfc03724190d7bf79466a7de464bb4ee84c5d764",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/pytest-source.xml": "b7c56c88c5d8d0de6411e6f0ccdd86a7b362486cf0501e01deddfd5241647581",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/pytest-wheel.xml": "fdf4ef7cefb27dcec171bacf246d26290885288b97f14000e44ade8bf2252e85",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/response-v1-sdist-wheel.json": "10aaf27af2c5272d7f3d40aad0748ca394868fe0ebe38d2e3d0428e88b1de98d",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/response-v1-source.json": "10aaf27af2c5272d7f3d40aad0748ca394868fe0ebe38d2e3d0428e88b1de98d",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/response-v1-wheel.json": "10aaf27af2c5272d7f3d40aad0748ca394868fe0ebe38d2e3d0428e88b1de98d",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/retirement-rebuilt.json": "e2381ae4c2c773076ab27601f79bbe56c97f49433a02cbc85ed4c0b987a843bd",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/retirement-sdist-tests.json": "4cf03d02facfe42b496c2e6ddc96ecf827c6aaf1922f1e8496e1d52b9d21c881",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/retirement-sdist-wheel.json": "e12b6c193588f24c5b9557fdd7a29a3e2c14684971732df0af90f5ec71408bea",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/retirement-source-stage.json": "7625cf56dface9f2858620672966f48d4e1bc43b3c49426eb4a73d5b888f3c38",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/retirement-wheel.json": "a0518ba7f1c3be5d76186a99a44a1c8c082711fa26cf1f40eecd2b38c2fd55a2",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/synchronization.json": "7e406dd265d2dd5cfeb8758d56d571c1143df7442b78a5bef263827de4393b45",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/retained-control/test-origin-pins.json": "133c4b31a570ee48e7a2ab7f484623770e85b6116c73d4792fedc4b1a6d537a9",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/run.py": "6a95dcf6e5d1ef824a08317fbec1912cb9c49e965abc483ba4d07d48e02a998d",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/stage_sync.py": "98667a2bc772a1600848170e57ee961f72f9640e4818dc3038b638959ff0ac19",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/suite.txt": "510c4387cb0c511a546571e96f7680716b562bdf71e31e2400bca8fa3ccd46da",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/tail-73-admission.json": "f12bcb02a31fbeb954e747b59602e6b432828099a2c6b4a224d16df3138aab54",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-001/tail-73.py": "e00ac10accfafc8fa27ad4fc5d39e28c1ec97a17b19b13a0d012f989c50cbd71",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-002/admission.json": "85911a67d9a4c621e62d887fc1ec76565042049fa522859c1e871731724715b2",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-002/bench.py": "b7ddabcb8c93f275fd2bb694dacdadc2e295c591af97caa90c5f20b476db2c1e",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-002/custody.json": "23b086f6bcafabdcd4fa131ca202ce6bef8c37071ad9dea572e19a0cfabd46ca",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-002/custody.py": "58bdb0d8ce312426ba0d1b23902e6a8db9a3df67fd94ad755041b585d83e8906",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-002/journal.jsonl": "7e069015d4cefa22836328788fb3c110237f8091a400dc83a0eb22f62c2ad0ea",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-002/legacy-check.py": "e22175772037c73fb0ea5a07cada3ef4b5bcb71c9afe9e1b46d4c2573145829a",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-002/legacy-response.py": "65243c926cc22463bde51db9f400d9b9d3c8a5f375bb334a2c5367396f169569",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-002/logs/bench-prior.log": "c9adf02dc4ea9e553e85511d4525015fb82181dce291cfb394ca3008c0a08e10",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-002/logs/defaults-prior.log": "7a5f6b367fbda29d3258e4014d796c7e71147b1fbe456335149e98e5c636e2e3",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-002/logs/install-prior-exact.log": "23f180fe1c06a37395c7717233c10604981b8c94712a6d2025c3be4c5c373a5b",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-002/logs/response-v1-prior.log": "859d112bae8a5bcf3b9a88bfbdc2f4085868a84e3863cace4e082511cafd0473",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-002/logs/terminal-73-source-native-impact-successor.log": "5e777b76a3d9b9939597b765042c371764e08b5fb37f36885c1fadd9bb8f148b",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-002/logs/terminal-73-source-native-impact.log": "d75b9b04e6559e425b34964409916533f523e02a50d36bc7a6012de3aa27cd69",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-002/prior.py": "f834fa6de63036ad8342361ce2e86ddc1ee35077dba495456513ebd25ed41573",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-002/report-draft.md": "8e83ed06e62432276e28ffe160e064f9b26fc3726425054ef73dad80f00eddc1",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-002/retained-control/bench-prior.json": "f2ec15576683d30a636f3126ec97d10ea2a8794a018f8f6f56e442112ad2fb70",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-002/retained-control/inventory.json": "1f57c71eb6276631ad7952ed419a30c8c42afc7a0c0df34dbb41afbaf2916e33",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-002/retained-control/legacy-prior.json": "10811d2aed0dcf9dfe37fd86f30b273b433a0f97587fb422aa36eedabc7ad428",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-002/retained-control/producer.json": "b6dc4e59031ecbb04dbbf24a936342d22ccba5d17dd16f93040722424a8690ee",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-002/retained-control/pytest-tail-73-successor.xml": "75d6b6f3d8bb550787810120dd87dd953caa462c1e23621f3563b86b2bf8572a",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-002/retained-control/pytest-tail-73.xml": "94d322ddb6e9bf1dffe45c5eb7f5455d2d43f2ff31ecf6420ffbdad61fb1e8f7",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-002/retained-control/response-v1-prior.json": "10aaf27af2c5272d7f3d40aad0748ca394868fe0ebe38d2e3d0428e88b1de98d",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-002/retained-control/tail-73-source-and-native.json": "129b71924784a384282430efc620adc09e7031ef37f815d0bb93685554c19e82",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-002/run.py": "6a95dcf6e5d1ef824a08317fbec1912cb9c49e965abc483ba4d07d48e02a998d",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-002/tail-73-admission.json": "f12bcb02a31fbeb954e747b59602e6b432828099a2c6b4a224d16df3138aab54",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-002/tail-73.py": "f7dd43816dbced4dfd0966369641f23c7f3c1f7cc432c2b362af0afc79175aa6"
+  }
+}

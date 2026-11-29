@@ -64629,6 +64629,39 @@ full closure open.
 [Qualification and acceptance guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
 [RI-12](#ri-12) · [Clean build and test](../docs/BUILD_TEST_CLEANUP.md)
 
+**Phase 12 local admission.** Start on RI `9245286` and qualified Q121
+/72 `d0245b4` or its next eligible terminal after owner impact review.
+Compose an exact disposable candidate and verify tracked sources and
+test origins. Reuse the Phase 10 direct wheel and sdist if the core
+and packaging pins match. Rebuild the sdist wheel offline and verify
+the exact members and digests. Test synchronized source and both
+isolated wheel installations serially. Verify historical dossier and
+disabled defaults on the exact prior rollback wheel, and reconcile the
+terminal Q121 native archive, original values and current native wheel.
+Reconcile 216 requirement rows and 29 guide delivery gates with owner,
+scope and evidence. Budget one runner, 1 GiB RSS, 240 seconds per
+command, 5 GiB reserve and up to 44 MiB incremental disk including
+7 MiB retained. Inventory source/Git, tests, build/extraction, one
+installation and cache scratch. Stage and retire serially to preserve
+the reserve. This admission covers local checks, artifact custody and
+rollback. Owner-eligible live execution, holdout, CI, merge and release
+keep their approval gates.
+
+**Phase 12 local exit.** The /72 candidate `56e50d6` passed 204 cases on
+each of synchronized source, direct wheel and sdist-rebuilt wheel. Both
+wheels are byte-identical and match 819 core source members. The exact
+prior wheel reinstalls with the same legacy dossiers, response and
+disabled defaults. Later terminal /73 `7dfef05` changes two Python
+boundary modules and the native reduce-only capability. Its exact
+affected source projection and owner ELF passed 33 tests. The /73
+owner archive retained 144 validated original seals. Q121 owns execution
+corrections and RI owns the corresponding capture/read-side controls.
+The shared plan hunks are disjoint. The integrated /73 offline packages
+and the final eligible successor still need affected qualification.
+Guide audit and both phased cleanups passed in their declared scopes.
+Steps 59–60 remain gated. [Phase report](../docs/upgrades/ri/ri-full-closure-p12-acceptance.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-acceptance.json)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
@@ -64642,7 +64675,7 @@ applicable technical, evidence and approval exits above.
 ### RI remaining acceptance — Owner decisions and final verification
 
 **Checkpoint.** The approved [60-step goal](#ri-full-closure-12x5) has
-eleven recorded local exits. Phase 1 `5df2e2f` bound the requirements to
+twelve recorded local checkpoints or exits. Phase 1 `5df2e2f` bound the requirements to
 Q121 /69 and passed 40 affected source cases. Phase 2 `52a8223` verified
 the eligible archives and the inherited custody ledger. Phase 3 qualifies
 the forecast route and exact provider controls on Q121 /70. Phase 4
@@ -64658,10 +64691,10 @@ workload qualification remains at 43–45. Phase 10 qualifies the installed
 dossier consumers and six scoped original pilot handoffs. Remaining
 actual pilot evidence and independent usability stay at 48 and 50.
 Phase 11 qualifies the frozen metadata and local rehearsal, with zero
-real looks and steps 53–54 gated. Steps 56–60 carry the next phase work.
-The earlier exact local handoff
-passed 150 cases on each of source, direct wheel and sdist-rebuilt wheel
-on Q121 /67. Its integrated package evidence applies to that tuple.
+real looks and steps 53–54 gated. Phase 12 qualifies the three /72 core
+consumers and rollback, plus the affected /73 source/native checks.
+Final installed distributions, owner evidence and release remain open
+at steps 56–60 as recorded in the scope-specific receipt.
 The guide audit covers 216 requirements and 29 delivery checks. The
 current matrix has 210 scoped rows and six unestablished rows.
 [Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-baseline.md) ·
@@ -64675,6 +64708,7 @@ current matrix has 210 scoped rows and six unestablished rows.
 [Phase 9 report](../docs/upgrades/ri/ri-full-closure-p09-runtime.md) ·
 [Phase 10 report](../docs/upgrades/ri/ri-full-closure-p10-usability.md) ·
 [Phase 11 report](../docs/upgrades/ri/ri-full-closure-p11-confirmation.md) ·
+[Phase 12 report](../docs/upgrades/ri/ri-full-closure-p12-acceptance.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
@@ -64684,7 +64718,7 @@ current matrix has 210 scoped rows and six unestablished rows.
 | [9 · 43–45](#ri-full-closure-p09) | Current full public Mode 1/4/5 and reactive/native workloads with matched retention, work counters, replay parity and admission. | RI-12, WFO and Q121 |
 | [10 · 48, 50](#ri-full-closure-p10) | Original artifacts for remaining pilot profiles and authenticated independent scientific-usability review of the exact six-family handoff. | RI-11, strategy owners and independent reviewer |
 | [11 · 53–54](#ri-full-closure-p11) | Ten original binding fields, authoritative current ledger and review window, one separately authorized independent look and exact signed acceptance. | Data custodian, access authority, operator and reviewer |
-| [12 · 56–60](#ri-full-closure-p12) | Final exact Q121/RI core and native tuple, two offline install paths, regressions, rollback and custody. Reconcile `INT-02`, `V11-01` and the route and guide gates. Approve CI, merge and release separately. | RI-12, Q121/WFO owners and release owner |
+| [12 · 56–60](#ri-full-closure-p12) | Rebind the final eligible Q121/RI core and native tuple. Complete both exact offline distributions and the remaining `INT-02`, `V11-01` and original route/guide gates. Approve CI, merge and release separately. | RI-12, Q121/WFO owners and release owner |
 
 **Additional source findings.** Each finding extends an existing step.
 Acceptance requires the corresponding control or a documented owner
@@ -64697,10 +64731,13 @@ decision where the guide permits a scope limit.
 | The ledger's exclusive booking is scoped to its operator directory. A single canonical ledger is an operating requirement. The exact booked grant also governs review readback and can expire before an independent reviewer seals the result. | Steps 51, 52 and 54. Bind the authoritative ledger and operator to the family and rehearse two workers, crash recovery and review after grant expiry. Verify the approved readback or expiry disposition without new outcome access or a second look. Data access owner, operator and independent reviewer. [Ledger source](../src/quantbt/diagnostics/decisions/confirmation.py) · [Prior operating contract](../docs/upgrades/ri/ri-confirmation-phase-2.md) |
 | Five rows carry both a local scoped receipt and a full-gate status of `OPEN_NO_QUALIFIED_RECEIPT`. A final consumer that reads either field alone loses the other scope. The rows are `FWD-04`, `ACC-03`, `V11-27`, `V11-28` and `V11-30`. | Steps 46 and 58. Assert both scoped and final verdicts and exact receipt identity in machine and human manifests. RI-11/12. [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) |
 
-Previously recorded debt also remains open for dense response budgets,
-statistical multi-block refit qualification and portable live continuation, wider source-backed
-flow/FX and physical resource profiles, and matched fresh/prepared
-WFO Mode 1/4/5, reactive and native performance. Phase 6 pins candidate
+Phase 9 qualified the dense response byte guard and catalog intake
+under its named workload. Parsed JSON, additional report fields and
+workload-specific RSS still require declared bounds. Remaining debt
+covers statistical multi-block refit qualification, portable live
+continuation, wider source-backed flow/FX and physical resource profiles,
+and matched fresh/prepared WFO Mode 1/4/5, reactive and native performance.
+Phase 6 pins candidate
 `6d7b54b` on Q121 terminal /71 `6a9eeff`. Q121 owns imported actions
 and historical FX from /68, native partial cancel from /69 and the /70
 recorded-order binding, transport and replay integrity. /71 adds the
@@ -64711,11 +64748,11 @@ symbol and contract impact before staging or certifying final artifacts.
 [Q121 /68 and /69 receipt verification](../docs/upgrades/ri/ri-full-closure-p01-baseline.md) ·
 [Parallel workspace rules](../AGENTS.md#parallel-upgrades-and-phase-review)
 
-**Decision sequence for the existing goal.** Continue the 20 steps in
-Phases 9–12 under the advance phase approval. The Phase 8 execution
-and comparison steps retain their conditions. The owner can approve this
-consolidated order and the additional controls together. The following
-gates retain their own exact authorization and evidence requirements.
+**Decision sequence for the existing goal.** The local checkpoints of
+Phases 9–12 are recorded above. The Phase 8 execution and comparison
+steps retain their conditions. The consolidated owner sequence below is
+ready for one goal approval, with exact authorization and evidence at
+each applicable gate.
 
 1. **Originals, grants and custody.** Intake the exact native 250 USD
    fill and raw actor frontier at cutoff 24; broader account, observer,
@@ -64744,3 +64781,51 @@ gates retain their own exact authorization and evidence requirements.
    with evidence or an approved disposition where permitted. Present the
    exact artifact identities and request CI, then merge, then publication
    as separate decisions. [Phase 12](#ri-full-closure-p12)
+
+<a id="ri-owner-closure-22"></a>
+### RI owner-gated closure — 5 phases and 22 steps
+
+This proposed goal starts after the RI-12 /72 local exit. Approval covers
+the coordination sequence, exact archive checks already granted and
+local verifier reruns. Each future data grant, replay, optimizer, RI-F
+look, CI, merge and publication has its recorded approval before use.
+Use the per-phase acceptance, debt, gap, owner, next approval and commit
+record. Keep still-blocked gates open and complete any eligible independent
+step. [Parallel upgrade and review rules](../AGENTS.md#parallel-upgrades-and-phase-review)
+
+#### 1. Original evidence and archive custody — 4 steps
+
+1. Bind Q121, WFO, portfolio and archive owners and exact manifest grants for the named account and observer runs, native 250 USD fill and cutoff-24 frontier, RI-06 capture ID join and RI-07/08 labels/decisions at cutoff.
+2. Intake same-capital slot-policy arms, actual grid layers and native margin, exact multi-timeframe routes, original Regime Lab/HMA and remaining pilot evidence. Preserve actual skipped, expired, denied, failed and partial origins.
+3. Recover or obtain signed dispositions for 15,988 missing and three changed inherited paths. Verify restored bytes and preserve original receipts.
+4. Reconcile exact route, clock, cutoff, role, owner, and artifact digests. Record every unresolved item and the guide provision for any approved scope change.
+
+#### 2. Targeted development and wider runtime — 4 steps
+
+5. Pick the minimum unresolved comparison per archive result. Bind the budget, parameters, market, account, costs, source/native tuple, horizon, support and retention. Use the three existing Phase 8 envelopes and API contracts.
+6. Obtain a separate exact run approval for each ready replay, optimizer or fresh workload. Record zero runs for archive-equivalent evidence.
+7. Execute only the approved development pairs. Preserve original economic and policy traces, work counters, owner reports and all unsuccessful attempts. Compare public Mode 1/4/5 and reactive/native workloads on matched fresh/prepared and RI-disabled inputs where approved.
+8. Reconcile economics, activation, sizing, expiry, no-midboarding and live continuation. Close or scope the remaining flow/FX, fit and selection uncertainty, callback/work counters and provider/cache limits with matching evidence.
+
+#### 3. Independent pilot usability and operational readiness — 4 steps
+
+9. Replay the dossier and source-to-decision checks from approved archives, including the seven critical interaction dispositions and supported presentation surfaces.
+10. Keep each of the six falsifiable hypotheses or specific abstentions tied to the exact authorized cohort, comparator, outcome, risk and owner. Resolve actual missing family and publication scopes where required.
+11. Obtain authenticated independent pilot review and the resulting scoped acceptance or precise evidence disposition. Record reviewer receipts with the six-family handoff.
+12. Confirm owner decisions on outstanding optional and scoped items, including the disabled HMM/filter, alternate report transports and portability of live continuation. Preserve optional guards and distinguish scoped versus mandatory results.
+
+#### 4. Frozen independent confirmation — 4 steps
+
+13. Verify all ten frozen source, use, origin, grant, cutoff and reviewer bindings, plus the authoritative operator/ledger and a booked grant window covering review.
+14. Submit the exact source/native/runner tuple, cohort and budget for separate first-look approval. Preserve zero looks until it is granted.
+15. Book the single look before reading outcomes, use the frozen C0/C1 protocol and retain the sealed or interrupted terminal disposition with all origins.
+16. Obtain the authenticated exact-result review of effect, support, uncertainty, materiality and risk. Publish only the reviewed conclusion or the explicit blocked or interrupted status.
+
+#### 5. Final RI-12 candidate and controlled delivery — 6 steps
+
+17. Reconcile the final eligible Q121 checkpoint with RI. Check file, symbol and contract overlap and rerun affected source, native and both installed distributions with the final exact artifacts.
+18. Reconcile the 216 requirements, 29 delivery gates, custody, approved dispositions, rollback and shared owners. Bind candidate, artifact hashes and released scope.
+19. Request and run the exact approved CI workload on that candidate. Preserve hashes and failures.
+20. Request merge approval after CI and all mandatory checks qualify. Verify the exact integrated revision and rerun affected checks if it differs.
+21. Request publication approval for the approved build, tag and distribution. Verify artifact identity and release evidence.
+22. Test the published readback and rollback handoff under the approved publication scope. Close only when every mandatory dependency has authenticated evidence or a permitted approved disposition.
