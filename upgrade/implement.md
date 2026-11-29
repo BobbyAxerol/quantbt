@@ -64172,6 +64172,41 @@ and zero scratch. Phase 2 has advance approval.
 [Phase report](../docs/upgrades/ri/ri-full-closure-p01-baseline.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-baseline.json)
 
+**Phase 1 binding requalification admission on /81.** Continue step 3
+and prepare the step 58 candidate binding on RI `e50f948` and Q121
+terminal `5769c1e`. Verify source symbols in both exact offline
+wheels against the synchronized source projection. Expand every
+V1.1 row to all sources in its logical operation. The /69 register
+stored only the first source for each operation in those rows.
+Carry the archived A01–A16 reproducers and original gaps forward,
+and join existing relevant regressions to the /81 test receipts
+with their actual tested scope. The pending /82 imported-product
+boundary is Q121-owned. RI owns source and evidence binding. The
+shared plan hunks are disjoint and /82 still needs a terminal before
+candidate composition. Use one worker, 256 MiB RSS, 90 seconds and
+8 MiB incremental disk with 5 GiB free reserve. Inventory zero test,
+install, extraction, build or scratch paths. Preserve wheel, source and
+test hashes and any check failures. Existing approval covers the exact
+read-side requalification. Original evidence and final release remain
+subject to their existing gates.
+[Baseline and regressions guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s01) ·
+[Public operation guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s09) ·
+[Governance guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Phase 1 binding requalification exit on /81.** Both offline wheels
+match 37 definitions in 21 synchronized source modules. All 31 guide
+operations, 40 V1.1 rows and 16 archived findings are linked to current
+source. The V1.1 projection adds 18 secondary source links to 14 rows.
+The existing three 204-case receipts contain 12 matching controls for
+13 findings. The A01 fee, A04 corrective-exit and A06 multi-timeframe
+original witnesses retain their gates. The current Q121 import preflight
+changes the producer boundary in separate files and still needs its
+terminal and affected reruns before integration. Cleanup reverified 18
+inputs with zero scratch. The final INT-02 and V11-01 verdicts remain open
+at step 58 with RI-01/12 and the original owners.
+[Binding report](../docs/upgrades/ri/ri-full-closure-p01-bindings-81.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-81.json)
+
 <a id="ri-full-closure-p02"></a>
 #### Phase 2 — Original archive, data rights and inherited custody
 
@@ -65201,7 +65236,9 @@ applicable technical, evidence and approval exits above.
 
 **Checkpoint.** The approved [60-step goal](#ri-full-closure-12x5) has
 twelve recorded local checkpoints or exits. Phase 1 `5df2e2f` bound the requirements to
-Q121 /69 and passed 40 affected source cases. Phase 2 `52a8223` verified
+Q121 /69 and passed 40 affected source cases. The /81 follow-up binds
+all 31 guide operations, 40 V1.1 rows and A01–A16 to the exact installed
+source. Phase 2 `52a8223` verified
 the eligible archives and the inherited custody ledger. The /81 custody
 follow-up verified 15,991 original digest entries across twelve successor
 layers. Phase 3 qualifies
@@ -65230,6 +65267,7 @@ current matrix has 210 scoped rows and six unestablished rows.
 The optional disabled HMM/filter is `TAG-08`. The other five are
 `ALC-05`, `INT-02`, `INT-09`, `V11-01` and `V11-16`.
 [Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-baseline.md) ·
+[Phase 1 /81 binding requalification](../docs/upgrades/ri/ri-full-closure-p01-bindings-81.md) ·
 [Phase 2 report](../docs/upgrades/ri/ri-full-closure-p02-originals.md) ·
 [Phase 3 report](../docs/upgrades/ri/ri-full-closure-p03-providers.md) ·
 [Phase 4 report](../docs/upgrades/ri/ri-full-closure-p04-economics.md) ·
