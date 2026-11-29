@@ -2334,6 +2334,45 @@
         "installed_native.sdist-wheel.imported_product_gate.old.imported_product_capability": "REJECTED_REQUIRED",
         "bindings.guide_delivery_checks": 29
       }
+    },
+    "q121-83-fx-opening-and-catalog-ordering": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-83.json",
+      "receipt_sha256": "c3c33991ac5d206d97927855ad4fc26def154ce81b54ba1676d50aeab2729cad",
+      "source_artifact_pins": {
+        "baseline": {
+          "q121": "3de606c8f27fbc845acc489c260bf54993f3f00e",
+          "source": "43801ccd17fb7eb3474498bc4407cf749dcdb0f9",
+          "tree": "f67d3c752ba9a4f27d8d10033a5857afad26534a"
+        },
+        "artifacts": {
+          "wheel": "927f7e86ababce4d5ad5b3ffda1c8fc3633251db101db45df47d039d3e51df7e",
+          "sdist": "f394331e04b9d42a62e02201a9d045b81f064407fd3ab1c25d0b27900c825020",
+          "sdist-wheel": "927f7e86ababce4d5ad5b3ffda1c8fc3633251db101db45df47d039d3e51df7e"
+        }
+      },
+      "path": "Imported V6 FX continuity and the RI EvidenceCatalog object ordering hook",
+      "contract_profile": "Recorded imported V6 predecessor with sealed opening quote, and canonical diagnostic JSON",
+      "data_role": "Sealed producer development archives and synthetic RI package and allocation controls",
+      "oracle": "Changed predecessor quote value, clocks, revision or age do not publish an imported owner. Existing diagnostic key ordering and last duplicate behavior remain deterministic.",
+      "observed": "Both identical packages pass the current RI roster, including catalog ordering, isolated FX frame checks and typed native capability checks.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "QUALIFIED_LOCAL_83_BOTH_DISTRIBUTIONS_RELEASE_GATED",
+        "tests.source.passed": 206,
+        "tests.wheel.passed": 206,
+        "tests.sdist-wheel.passed": 206,
+        "package.unchanged_members": 817,
+        "package.both_wheels_identical": true,
+        "owner_scope.original_checkpoint_identities": 8,
+        "owner_scope.changed_fx_refusals": 24,
+        "owner_scope.processed_live_suffix_fills": [
+          0,
+          0
+        ],
+        "installed_native.wheel.fx_gate.changed_fields_refused": 5,
+        "installed_native.sdist-wheel.fx_gate.invalidated_and_derived_require_restore": 2,
+        "catalog_benchmark.source_cases": 90
+      }
     }
   },
   "requirements": [
@@ -7523,7 +7562,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "two-axis-checkpoint",
-        "q121-82-imported-product-native-preflight"
+        "q121-82-imported-product-native-preflight",
+        "q121-83-fx-opening-and-catalog-ordering"
       ],
       "open_items": {
         "owners": [
@@ -7540,7 +7580,8 @@
           "ri-03-quick-report"
         ],
         "axis_scope": "Four/eight-hour calendar and hard-state confirmation qualify. Other state estimators and broader provider/resume tuples remain open.",
-        "imported_product_preflight_scope": "Scoped installed compatibility check refuses an older native descriptor before ownership starts. The current archive includes both safe restore and invalid product refusal."
+        "imported_product_preflight_scope": "Scoped installed compatibility check refuses an older native descriptor before ownership starts. The current archive includes both safe restore and invalid product refusal.",
+        "q121_83_consumer_scope": "The /83 imported FX preflight and native capability are checked on both packages. General FX observation lineage and runtime compatibility remain open."
       },
       "guide_gate": "P1"
     },
@@ -8180,7 +8221,8 @@
         "apf-screen",
         "two-axis-checkpoint",
         "next-local-stage-discrepancy",
-        "q121-81-authorized-late-linear-expiry-restatement"
+        "q121-81-authorized-late-linear-expiry-restatement",
+        "q121-83-fx-opening-and-catalog-ordering"
       ],
       "open_items": {
         "owners": [
@@ -8200,7 +8242,8 @@
           "ri-11-quick-report"
         ],
         "axis_scope": "Four/eight-hour calendar and hard-state confirmation qualify. Other state estimators and broader provider/resume tuples remain open.",
-        "late_linear_expiry_producer_scope": "The early and restated owner books preserve distinct evidence and clocks. Current RI endpoint and actual producer profiles beyond this scoped restatement remain open."
+        "late_linear_expiry_producer_scope": "The early and restated owner books preserve distinct evidence and clocks. Current RI endpoint and actual producer profiles beyond this scoped restatement remain open.",
+        "q121_83_consumer_scope": "The /83 owner preserves the exact known predecessor quote and allows a separately committed observation. Broader FX and actual producer profiles remain open."
       },
       "guide_gate": "P1",
       "stage_bridge_scope": "Bounded retained native correction and synthetic full chain. Original actor decision and earlier telemetry, carry and marks remain open."
@@ -8565,7 +8608,8 @@
         "public-mode5-reset",
         "follow-on-frozen-mode5-runtime",
         "next-local-acceptance-and-custody",
-        "ri-81-crossfit-package-output-budget"
+        "ri-81-crossfit-package-output-budget",
+        "q121-83-fx-opening-and-catalog-ordering"
       ],
       "open_items": {
         "owners": [
@@ -8585,7 +8629,8 @@
         "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open.",
         "frozen_runtime_scope": "Same four attempts, 2304 marks and 4579 checkpoint bytes on both worker counts; observed RSS/time and stop/resume statuses retained.",
         "next_local_acceptance_scope": "Fixed Quick workload keeps 7170 output bytes, one normalization, eleven cache hits and zero financial replays.",
-        "crossfit_package_budget_scope": "The read-only multi-block training ledger fails early on the named oversize case. Wider parsed memory, benchmarks and producer work remain open."
+        "crossfit_package_budget_scope": "The read-only multi-block training ledger fails early on the named oversize case. Wider parsed memory, benchmarks and producer work remain open.",
+        "q121_83_consumer_scope": "Exact diagnostic output and ordering coexist with the measured lower wide-object allocation. Wider retention, parse bounds and producer workloads remain open."
       },
       "guide_gate": "P1"
     },

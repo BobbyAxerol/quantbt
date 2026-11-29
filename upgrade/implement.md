@@ -65448,6 +65448,42 @@ FX boundary, final owner freeze and release gates remain open.
 [Installed /82 report](../docs/upgrades/ri/ri-full-closure-p12-installed-82.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-82.json)
 
+**Phase 12 /83 package admission.** Continue steps 56–58 with RI
+`dbae19d` and committed Q121 `3de606c`. Q121 owns initial FX,
+reporting joins and the imported stream warranty. RI owns catalog
+ordering and the diagnostic consumers. Only the unified plan overlaps
+in Git and its hunks are disjoint. Admit the publication chain and
+original Q121 FX and checkpoint evidence before composing /83 first.
+Rebuild both offline distributions. Verify three producer Python
+changes and one RI catalog change. Run the prior 205 cases plus the
+catalog ordering regression on each consumer. Reuse the exact native
+wheel and verify its existing boundary and the new FX validation with
+an isolated synthetic input. Recheck legacy readback and rollback.
+One worker, 1 GiB RSS, 240 seconds per command, 88 MiB incremental
+disk with 12 MiB retained and 5 GiB reserve. Inventory isolated Git,
+source, package build and extraction, one core and one native site,
+synthetic inputs, pytest and local command caches. Retire them
+serially. Original economic execution is read from sealed evidence.
+No new financial, optimizer or holdout work is admitted.
+[Acceptance guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+[Catalog source evidence](../docs/upgrades/ri/ri-full-closure-p09-catalog-allocation-82.md)
+
+**Phase 12 /83 package exit.** Candidate `43801cc` passes 206 cases
+on source and both byte-identical offline wheels. The four changed
+package members are three Q121 FX sources and the RI catalog hook.
+The unchanged /82 native passes the imported-product gate, while
+/81 native fails before the imported factory call. Both /83 core
+installs pass the FX quote and clock controls. Eight original
+checkpoint identities and 24 altered-FX refusals qualify in the
+owner archive. Legacy and rollback outputs match. The 216-row matrix
+links the new receipt to `V12-30`, `V12-49` and `V12-59`.
+Cleanup reverified 215 paths with zero scratch. Q121 /84 opening
+mark work overlaps producer FX knowledge and import. Those changes
+need terminal admission and an affected rerun. Original evidence,
+review and controlled delivery remain open.
+[Installed /83 report](../docs/upgrades/ri/ri-full-closure-p12-installed-83.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-83.json)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
@@ -65486,7 +65522,8 @@ Phase 11 qualifies the frozen metadata and local rehearsal, with zero
 real looks and steps 53–54 gated. Phase 12 qualifies the /81 cross-fit
 budget change. The /82 successor qualifies all three current consumers,
 the two native capability dispositions and 24 scoped owner checkpoints.
-The /83 FX changes remain in progress under Q121 ownership.
+The /83 package qualifies sealed opening FX and the RI catalog
+optimization. Q121 /84 opening mark work remains in progress.
 The /80 producer evidence retains its /79 package equivalence.
 The archived rollback and earlier /72–/80 work remain bound. The final
 owner freeze, evidence and release remain open at steps 56–60.
@@ -65524,6 +65561,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 12 /81 installed cross-fit successor](../docs/upgrades/ri/ri-full-closure-p12-crossfit-package-81.md) ·
 [Phase 12 /82 producer readback](../docs/upgrades/ri/ri-full-closure-p12-producer-82.md) ·
 [Phase 12 /82 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-82.md) ·
+[Phase 12 /83 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-83.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
@@ -65556,8 +65594,8 @@ Phase 9 qualified the dense response byte guard and catalog intake
 under its named workload. Its multi-block cross-fit guard now refuses a
 provably oversized training ledger before scoring, qualified on the
 /82 installations. The catalog ordering change reduces temporary
-wide-object allocation in source tests and awaits installed
-requalification. Wider parsed JSON, additional report fields and
+wide-object allocation in source measurements and preserves the
+ordering contract on /83 installations. Wider parsed JSON, additional report fields and
 workload-specific RSS still require declared bounds. Remaining debt
 covers statistical multi-block refit qualification, portable live
 continuation, wider source-backed flow/FX and physical resource profiles,
