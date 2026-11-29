@@ -2574,6 +2574,63 @@
         "inherited_custody.exact_gap_hashes": 15991,
         "approval.holdout_looks": 0
       }
+    },
+    "q121-88-invalidated-fx-source-and-restore": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-88.json",
+      "receipt_sha256": "bb724f264bc78fa4776ef1b7a2f94289386bb387d66e8be8614e1afb0abdef27",
+      "source_artifact_pins": {
+        "baseline": {
+          "q121": "b862add75714747b1c230d3f7a35d8601e8531a0",
+          "source": "3bc8499ef482ff1b2e55e35259b2be6c22283fdf",
+          "tree": "07020f2cbedfa0eb931d62a2e662b9e90570388b"
+        },
+        "artifacts": {
+          "wheel": "e6c715f5c277140d7587858327c04cff660f9ddb5efdb85914b693507dc06bf4",
+          "sdist": "a1f3fe15569a5766995e1dae0edaac91ff70a120f214dca021c5fddd7dd85d67",
+          "sdist-wheel": "e6c715f5c277140d7587858327c04cff660f9ddb5efdb85914b693507dc06bf4"
+        }
+      },
+      "path": "Imported native V6 invalidated FX source continuity on the composed RI candidate",
+      "contract_profile": "Sealed opening invalidation authority and native recovery under isolated and pooled-cross margin",
+      "data_role": "Sealed Q121 producer archives and isolated synthetic local FX authority controls",
+      "oracle": "Invalidated FX remains absent with the exact source. Matching later FX recovers it. Prior extension refuses before native factory admission.",
+      "observed": "Exact source and both wheels pass invalidation and recovery checks. Four original packets restore per producer role with no repeated processed fills.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "QUALIFIED_LOCAL_88_INVALIDATED_FX_RELEASE_GATED",
+        "tests.source.passed": 209,
+        "tests.wheel.passed": 209,
+        "tests.sdist-wheel.passed": 209,
+        "package.unchanged_members": 818,
+        "package.both_wheels_identical": true,
+        "invalidated_fx.source.opening.sealed_absence_accepted": true,
+        "invalidated_fx.wheel.opening.rejected_openings": 3,
+        "invalidated_fx.sdist-wheel.opening.refused_recoveries": 4,
+        "invalidated_fx.sdist-wheel.opening.derived_restore_only": true,
+        "installed_native.wheel.imported_product_gate.previous.imported.invalidated_fx.factory_calls": 0,
+        "installed_native.sdist-wheel.imported_product_gate.current.imported.invalidated_fx.factory_calls": 1,
+        "native_identity.exact_revised_elf_verified": true,
+        "owner_scope.packet_identities": 4,
+        "owner_scope.processed_new_fills": 0,
+        "owner_scope.pending_new_fills_each": 4,
+        "owner_scope.opening_invalidation": [
+          34,
+          34,
+          34,
+          5,
+          1
+        ],
+        "owner_scope.recovery": [
+          35,
+          38,
+          38,
+          6,
+          0
+        ],
+        "owner_scope.exit_fx_fee": 2,
+        "inherited_custody.exact_gap_hashes": 15991,
+        "approval.holdout_looks": 0
+      }
     }
   },
   "requirements": [
@@ -7772,7 +7829,8 @@
         "q121-84-mark-opening-consumer",
         "q121-85-imported-fx-source-consumer",
         "q121-86-opening-frontier-and-refit",
-        "q121-87-recorded-risk-and-collateral-continuity"
+        "q121-87-recorded-risk-and-collateral-continuity",
+        "q121-88-invalidated-fx-source-and-restore"
       ],
       "open_items": {
         "owners": [
@@ -7794,7 +7852,8 @@
         "q121_84_consumer_scope": "Exact /84 opening mark and native import compatibility qualify locally. General restoration and /85 FX source authority remain open.",
         "q121_85_installed_fx_source_scope": "The exact /85 native accepts the source-bound import. Prior native lacks the FX-source capability and original checkpoint migration remains gated.",
         "q121_86_frontier_refit_scope": "The /86 installed native bridge consumes the detached predecessor frontier authority. Older imports refuse before the factory. Broader restore cases remain open.",
-        "q121_87_recorded_risk_scope": "The /87 exact native tuple and the opening validator protect the named risk and collateral handoff. Other restore routes remain scoped by producer capability."
+        "q121_87_recorded_risk_scope": "The /87 exact native tuple and the opening validator protect the named risk and collateral handoff. Other restore routes remain scoped by producer capability.",
+        "q121_88_invalidated_fx_scope": "The /88 installed consumers verify native invalidated FX capability and the typed original authority gate."
       },
       "guide_gate": "P1"
     },
@@ -8482,7 +8541,8 @@
         "next-local-stage-discrepancy",
         "q121-80-ict-v13-order-chronology",
         "q121-86-opening-frontier-and-refit",
-        "q121-87-recorded-risk-and-collateral-continuity"
+        "q121-87-recorded-risk-and-collateral-continuity",
+        "q121-88-invalidated-fx-source-and-restore"
       ],
       "open_items": {
         "owners": [
@@ -8500,7 +8560,8 @@
         ],
         "ict_v13_chronology_producer_scope": "Observed exchange prints order the replacement timeline. The selected fills, callback actions and mark values are modeled. Full RI origin linkage, release cohort, native physical fills and matched resource or policy claims remain open.",
         "q121_86_frontier_refit_scope": "The sealed /86 owner control identifies the financial posting at the predecessor close as first divergence. Wider actual producer and policy scopes remain open.",
-        "q121_87_recorded_risk_scope": "The /87 original policy comparator isolates maintenance-margin divergence with unchanged cash, inventory and fill count."
+        "q121_87_recorded_risk_scope": "The /87 original policy comparator isolates maintenance-margin divergence with unchanged cash, inventory and fill count.",
+        "q121_88_invalidated_fx_scope": "The /88 original control binds a known invalidation, later source recovery and the fee fixing to their original clocks."
       },
       "guide_gate": "P1",
       "stage_bridge_scope": "Bounded retained native correction and synthetic full chain. Original actor decision and earlier telemetry, carry and marks remain open."
@@ -8525,7 +8586,8 @@
         "q121-84-mark-opening-consumer",
         "q121-85-imported-fx-source-consumer",
         "q121-86-opening-frontier-and-refit",
-        "q121-87-recorded-risk-and-collateral-continuity"
+        "q121-87-recorded-risk-and-collateral-continuity",
+        "q121-88-invalidated-fx-source-and-restore"
       ],
       "open_items": {
         "owners": [
@@ -8547,7 +8609,8 @@
         "q121_84_consumer_scope": "The /84 imported opening must bind the retained predecessor mark and cannot adopt an undispatched or future mark. Broader snapshot and account authority remain open.",
         "q121_85_installed_fx_source_scope": "The installed probes carry immutable source provenance through the simulated middle owner and the sealed owner receipts bind older and current checkpoint identities. Broader account and operational authority remain open.",
         "q121_86_frontier_refit_scope": "The /86 owner reuses exact valid original restores and refuses at-boundary invalid originals. More account shapes and asynchronous authority remain open.",
-        "q121_87_recorded_risk_scope": "Matching /87 producer and publication receipts preserve the original sealed roots, accepting valid packets and refusing changed policy before restore."
+        "q121_87_recorded_risk_scope": "Matching /87 producer and publication receipts preserve the original sealed roots, accepting valid packets and refusing changed policy before restore.",
+        "q121_88_invalidated_fx_scope": "The exact /88 owner restores four packets across each declared role. Processed packets produce zero new fills."
       },
       "guide_gate": "P1",
       "stage_bridge_scope": "Bounded retained native correction and synthetic full chain. Original actor decision and earlier telemetry, carry and marks remain open."

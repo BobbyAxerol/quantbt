@@ -64394,6 +64394,14 @@ with their custodians. Readback used zero external files, recoveries
 or signed dispositions.
 [Custody and installed /87 report](../docs/upgrades/ri/ri-full-closure-p12-installed-87.md)
 
+**Phase 2 custody continuation exit on /88.** The successor adds
+222 metadata paths, changes 12 and removes zero. The resulting index
+has 537,615 entries. Both original scans match all 15,991 expected
+digests. The 15,988 missing and three changed paths remain with the
+custodians. Readback opened zero external files and records zero
+recoveries and signed dispositions.
+[Custody and installed /88 report](../docs/upgrades/ri/ri-full-closure-p12-installed-88.md)
+
 <a id="ri-full-closure-p03"></a>
 #### Phase 3 — RI-02/03 clocks, providers and forecast qualification
 
@@ -66005,6 +66013,52 @@ the affected source and installed gates before advancing the candidate.
 [Invalidated FX preflight](../docs/upgrades/ri/ri-full-closure-p12-invalidated-fx-preflight-88.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-invalidated-fx-preflight-88.json)
 
+**Phase 12 /88 package admission.** Continue steps 56–58 from RI
+`a334133` and Q121 terminal `b862add`, custody SHA-256
+`a4eeaa412a1c8a6e94432fb441bddb310ff8251e7ece44788c5a37fc420add3b`.
+Q121 owns the opening validator, imported authority and native
+invalidation capability. RI owns the consumer admission and retained
+evidence. The shared plan hunks are disjoint. Compose Q121 first in
+an isolated Git index. Verify both offline distributions, the matched
+209-case source and installed rosters, original restoration outcomes,
+mark, FX and source clocks, opening frontier, recorded risk, collateral,
+refit, rollback and custody. Verify opening with absent invalidated FX,
+explicit authority errors, recovery order and the earlier derived-FX
+restore gate. Pin the /88 ELF and retain /87, /85 and /81 as capability
+controls. Use one worker, 1 GiB RSS, 240 seconds per command, 96 MiB
+incremental disk including 16 MiB retained and a 5 GiB reserve. Inventory
+isolated Git, source, build, one native and one core extraction at a
+time, pytest and local caches. Verify host processes before cleanup.
+Existing approval covers the scoped local checks and retained metadata.
+[Evidence guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
+[Acceptance guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+[Producer preflight](../docs/upgrades/ri/ri-full-closure-p12-invalidated-fx-preflight-88.md)
+
+**Phase 12 /88 package exit.** Candidate `3bc8499` passed 209 matched
+cases per source and offline wheel environment. Both wheels match by
+SHA-256 and 818 of 821 package members carry forward. Each role verifies
+the sealed invalidation and subsequent recovery, prior mark and FX
+checks, opening frontier, recorded risk, refit and rollback. Both
+installed consumers authenticate the exact /88 ELF and prove /87
+refusal before factory admission for invalidated FX. The earlier /85
+and /81 capability refusals carry forward. Original producer receipts
+prove four restores per role and zero new fills on processed packets.
+The matrix verifies 216 requirements, 86 receipts and 304 assertions.
+Cleanup reverified 294 files with zero scratch. The composed Git tree
+passes 5,433 plan links and 1,828 anchors with zero findings. The five
+Q121 targets absent on RI alone resolve on the composed tree. This
+read-side check created zero scratch, with a single worker, 384 MiB RSS,
+60 seconds and 2 MiB retained within the existing disk reserve.
+
+Q121 /89 owns recorded execution admission and checkpoint revision
+frontiers in `orders/observed.rs`, `orders/observed/checkpoint.rs`
+and the native descriptor. It shares the recorded account and restore
+contract. The parallel plan hunks are disjoint. RI-12 owns the next
+affected consumer reruns after terminal admission. Final originals,
+RI-F and delivery remain open.
+[Installed /88 report](../docs/upgrades/ri/ri-full-closure-p12-installed-88.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-88.json)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
@@ -66055,10 +66109,11 @@ Q121 /85 qualifies for installed FX source identity and sequence. The
 /86 qualified successor adds the imported opening frontier and RI's
 retention-safe refit allocation change. The /87 successor qualifies
 recorded risk, collateral and liquidity horizon continuity on the
-exact installed ELF. Q121 /88 owns the in-flight invalidated FX
-change. It shares the same opening validator and the native import
-capability and requires terminal admission and affected reruns.
-The parallel shared-plan hunks are disjoint.
+exact installed ELF. The /88 successor qualifies imported invalidated
+FX, its exact native capability and the sealed recovery. Q121 /89
+owns the in-flight recorded execution and checkpoint revision frontier.
+It shares the recorded account and restore contract and needs terminal
+admission and affected reruns. The parallel shared-plan hunks are disjoint.
 The /80 producer evidence retains its /79 package equivalence.
 The archived rollback and earlier /72–/80 work remain bound. The final
 owner freeze, evidence and release remain open at steps 56–60.
@@ -66109,6 +66164,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 12 /86 opening frontier preflight](../docs/upgrades/ri/ri-full-closure-p12-opening-frontier-preflight-86.md) ·
 [Phase 12 /86 installed opening frontier and refit](../docs/upgrades/ri/ri-full-closure-p12-installed-86.md) ·
 [Phase 12 /87 installed recorded risk and collateral](../docs/upgrades/ri/ri-full-closure-p12-installed-87.md) ·
+[Phase 12 /88 installed invalidated FX](../docs/upgrades/ri/ri-full-closure-p12-installed-88.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
@@ -66198,7 +66254,7 @@ each applicable gate.
 ### RI owner-gated closure — 5 phases and 22 steps
 
 This proposed goal starts from the latest admitted Q121 terminal.
-Its current qualified checkpoint is /87 `675bdba`. Approval covers
+Its current qualified checkpoint is /88 `b862add`. Approval covers
 the coordination sequence, exact archive checks already granted,
 local technical fixes and verifier reruns within the steps below.
 Each future data grant, replay, optimizer, fresh workload, RI-F
@@ -66213,7 +66269,7 @@ step. [Parallel upgrade and review rules](../AGENTS.md#parallel-upgrades-and-pha
 | 5–8 | Approved archive or exact individual development/workload execution. Fit and statistical uncertainty across cross-fit blocks, native flow/FX profiles, portable continuation and matched runtime remain scope debt. RI, WFO, portfolio and Q121 own these qualifications. |
 | 9–12 | Route and output parity, the six-family pilot and seven interaction dispositions, authenticated scientific usability, optional `TAG-08` and alternate transports. RI-03/11/12 and the applicable review and strategy owners sign scope. |
 | 13–16 | Authoritative RI-F store and operator, grant window and review-seal continuity, all ten frozen fields, separately approved look and signed result disposition. The data custodian, access authority, operator and independent reviewer own the bindings. |
-| 17–22 | Carry the qualified /84 marks, /85 FX source, /86 opening frontier and exact refit report, and /87 recorded risk and collateral into the final composed RI consumer. Verify final `INT-02` and `V11-01` on the frozen candidate and reconcile 29 delivery checks. RI-12 and producer owners verify scope. CI, merge and publication each require release-owner approval. |
+| 17–22 | Carry the qualified /84 marks, /85 FX source, /86 opening frontier and exact refit report, /87 recorded risk and collateral, and /88 invalidated FX into the final composed RI consumer. Verify final `INT-02` and `V11-01` on the frozen candidate and reconcile 29 delivery checks. RI-12 and producer owners verify scope. CI, merge and publication each require release-owner approval. |
 
 The current matrix contains 210 scoped requirements and six
 unestablished requirements. Five of the 210 have local controls and
@@ -66254,7 +66310,7 @@ operations are submitted when their exact prerequisites are ready.
 
 #### 5. Final RI-12 candidate and controlled delivery — 6 steps
 
-17. Reconcile the final eligible Q121 checkpoint with RI. Check file, symbol and contract overlap and rerun affected source, native and both installed distributions with the final exact artifacts. Carry forward the /84 mark and margin controls, /85 FX source and native controls, and /86 opening frontier and exact cross-fit retention. Carry forward /87 imported recorded risk and collateral continuity and its affected public and restored roles. When /88 qualifies, verify the invalidated FX authority, native capability and affected scope.
+17. Reconcile the final eligible Q121 checkpoint with RI. Check file, symbol and contract overlap and rerun affected source, native and both installed distributions with the final exact artifacts. Carry forward the /84 mark and margin controls, /85 FX source and native controls, and /86 opening frontier and exact cross-fit retention. Carry forward /87 imported recorded risk and collateral continuity and its affected public and restored roles. Carry forward /88 invalidated FX authority, native capability and restored scope. When /89 qualifies, verify the accepted revision frontier and checkpoint admission.
 18. Reconcile the 216 requirements, 29 delivery gates, custody, approved dispositions, rollback and shared owners. Bind candidate, artifact hashes and released scope.
 19. Request and run the exact approved CI workload on that candidate. Preserve hashes and failures.
 20. Request merge approval after CI and all mandatory checks qualify. Verify the exact integrated revision and rerun affected checks if it differs.
