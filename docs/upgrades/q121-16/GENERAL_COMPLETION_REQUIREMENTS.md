@@ -460,3 +460,8 @@ A recorded V6 stream checks the sealed predecessor’s product cutoff
 before opening, appending or publishing a restored checkpoint. The
 tested distinct live instrument retains original funding and receipts.
 [Report](IMPORTED_V6_PRODUCT_PREFLIGHT_REPORT.md) and [result](imported_v6_product_preflight_result.json).
+
+### Imported V6 opening FX continuity /83
+
+The sealed predecessor determines the initial FX quote, clocks, revision and age for an imported V6 stream. Isolated and pooled cross controls also exercised subsequent FX observations and cold restore. General FX authority and outcome restore remain open.
+[Report](IMPORTED_V6_FX_OPENING_CONTINUITY_REPORT.md) and [result](imported_v6_fx_opening_continuity_result.json).

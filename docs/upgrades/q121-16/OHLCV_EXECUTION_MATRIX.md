@@ -1,5 +1,10 @@
 # Current OHLCV execution and reporting matrix
 
+## Imported V6 opening FX continuity /83
+
+The sealed predecessor determines the initial FX quote, clocks, revision and age for an imported V6 stream. Isolated and pooled cross controls also exercised subsequent FX observations and cold restore. General FX authority and outcome restore remain open.
+[Report](IMPORTED_V6_FX_OPENING_CONTINUITY_REPORT.md) and [result](imported_v6_fx_opening_continuity_result.json).
+
 ## Native imported product trading boundary /82
 
 A recorded V6 stream checks the sealed predecessor’s product cutoff

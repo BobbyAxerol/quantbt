@@ -77,6 +77,28 @@ class FinancialFxKnowledgeV1:
             values.sort(key=lambda q:q.dispatch_ordinal)
         self.ordinals={c:tuple(q.dispatch_ordinal for q in values) for c,values in self.updates.items()}
 
+    def validate_successor_opening(self, component):
+        """Check the successor's initial frame against the last committed quotes."""
+        frontier = self.source.segment.binding.executed.request.closing_ns
+        require(len(component.fx) == len(self.source.component.fx),
+                'imported V6 opening FX currency dimensions changed')
+        for currency, opening in enumerate(component.fx):
+            if self.derived.get(currency):
+                raise OutcomeUnavailable('imported V6 derived FX requires full-state durable restore')
+            updates = self.updates.get(currency)
+            terminal = updates[-1] if updates else self.initial.get(currency)
+            if terminal is None:
+                require(opening is None, 'imported V6 opening FX differs from sealed predecessor')
+                continue
+            if terminal.value_hex is None:
+                raise OutcomeUnavailable('imported V6 invalidated FX requires full-state durable restore')
+            expected = (terminal.value_hex, terminal.economic_at, terminal.available_at,
+                        terminal.revision, terminal.maximum_age_ns)
+            require(terminal.available_at <= frontier and opening is not None
+                    and (float(opening.value).hex(), opening.economic_at, opening.available_at,
+                         opening.revision, opening.maximum_age_ns) == expected,
+                    'imported V6 opening FX differs from sealed predecessor')
+
     @staticmethod
     def _event_identity(node,event):
         require(all(node[k]==getattr(event,k) for k in

@@ -42,19 +42,22 @@ class FinancialActionImportV1:
                 and type(self.history.segments[0].binding.plan) is FinancialActionPlanV6,
                 'exact imported native V6 action history and receipt prefix required')
         imported_receipts({RECEIPT_HISTORY_KEY: self.receipts}, self.history.segments)
+        predecessor_fx = None
         if self.fx_sources is not None:
             from .financial_action_fx import validate_action_fx_prefix
-            validate_action_fx_prefix(self.fx_sources, self.history.segments)
+            predecessor_fx = validate_action_fx_prefix(self.fx_sources, self.history.segments)
         self.history.reconcile(_allow_foreign_opening=self.fx_sources is not None)
         if self.history.segments[-1].boundary_obligations():
             raise OutcomeUnavailable('unrestored order/carry authority at action history boundary; use full-state durable restore')
+        return predecessor_fx
 
     def validate(self):
         self._validate()
         require(self.identity == self._digest(), 'sealed imported action prefix changed')
 
     def preflight(self, request, plan):
-        self.validate()
+        predecessor_fx = self._validate()
+        require(self.identity == self._digest(), 'sealed imported action prefix changed')
         prior = self.history.segments[-1]
         component, _ = _component(request)
         require(type(plan) is FinancialActionPlanV6 and prior.binding.plan == plan and component is not None,
@@ -64,6 +67,10 @@ class FinancialActionImportV1:
         require(prior.pages.metadata()['profile_revision'] == component.profile_revision,
                 'action history financial profile revision changed')
         validate_financial_units(prepare_financial_reporting_context(request), prior.pages, plan.reporting_currency)
+        if predecessor_fx is not None:
+            predecessor_fx.validate_successor_opening(component)
+        elif len(component.currencies) > 1:
+            raise OutcomeUnavailable('imported V6 multicurrency opening requires sealed predecessor FX sources')
         require({row['currency']: row['principal_limit'] for row in prior.pages.rows('account.plan_currencies')}
                 == {i: definition.principal_limit for i, definition in enumerate(component.currencies)}
                 and {row['account']: row['maximum_operations'] for row in prior.pages.rows('account.plan_accounts')}

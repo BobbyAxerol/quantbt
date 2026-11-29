@@ -3,6 +3,7 @@ from dataclasses import replace
 from types import MappingProxyType
 
 from .financial_fx_source import FinancialActionFxSourceV1,capture_action_fx_source
+from .financial_action_plan import FinancialActionPlanV6
 from .financial_action_cash import require
 from .outcome_source import OutcomeUnavailable
 
@@ -42,9 +43,16 @@ def validate_action_fx_prefix(sources, segments):
             'exact complete imported FX source sequence required')
     if any(source is None for source in sources):
         raise OutcomeUnavailable('complete imported action FX sources are missing; attach each original request before joining')
+    predecessor = None
     for source, segment in zip(sources, segments, strict=True):
         source.validate()
         require(source.segment == segment, 'FX prefix differs from the actual imported native lifetime')
+        if predecessor is not None:
+            predecessor.validate_successor_opening(source.component)
+        if type(segment.binding.plan) is FinancialActionPlanV6:
+            from .financial_fx_knowledge import FinancialFxKnowledgeV1
+            predecessor = FinancialFxKnowledgeV1(source)
+    return predecessor
 
 def selected_action_fx_sources(result,history):
     source=result.metadata.get(FX_KEY)
@@ -57,5 +65,7 @@ def selected_action_fx_sources(result,history):
     if history is None:
         require(old is None,'FX prefix without its complete native action history')
         return (source,)
-    validate_action_fx_prefix(old, history.segments)
+    predecessor = validate_action_fx_prefix(old, history.segments)
+    if predecessor is not None:
+        predecessor.validate_successor_opening(source.component)
     return (*old,source)

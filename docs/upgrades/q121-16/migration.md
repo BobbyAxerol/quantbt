@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Imported V6 opening FX continuity /83
+
+Attach the predecessor’s original FX basis before sealing a multicurrency V6 import. Copy its terminal quote values, economic and availability stamps, revisions and maximum ages into the successor’s opening frame. Submit later rates as explicit observations. An inherited invalidation requires full-state restore.
+[Report](IMPORTED_V6_FX_OPENING_CONTINUITY_REPORT.md) and [result](imported_v6_fx_opening_continuity_result.json).
+
 ## Native imported product trading boundary /82
 
 Use the exact audited predecessor when opening or restoring an imported

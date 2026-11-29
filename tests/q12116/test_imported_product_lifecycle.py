@@ -29,7 +29,7 @@ def _pair(cross, *, distinct=False):
     old = first.order_bundle
     template = prototype.financial.order_bundle
     cash = tuple((a, c, (n, 0, 0, 0, 0, 0, 0)) for a, c, n in ((0, 0, 1335), (0, 1, 0), (1, 0, 1104), (1, 1, 0)))
-    fx = tuple(FinancialPrice(1., 26, 26, revision=4, maximum_age_ns=100) for _ in range(2))
+    fx = (first.fx[0], FinancialPrice(1., 26, 26, revision=4, maximum_age_ns=100))
     risk = replace(old.initial_risk, frame=replace(old.initial_risk.frame, as_of=35, fx=fx))
     instrument = int(distinct)
     placement = template.scheduled_commands[0]
