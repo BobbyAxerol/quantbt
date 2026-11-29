@@ -57354,6 +57354,13 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native opposite physical expiry and durable settlement /2026-11-29UTC.**
+[Report](../docs/upgrades/q121-16/PHYSICAL_ACTION_HEDGED_EXPIRY_REPORT.md) and
+[result](../docs/upgrades/q121-16/physical_action_hedged_expiry_result.json).
+Fresh isolated and pooled cross owners retain separate long and short
+positions through expiry, native settlement, FX and delayed receipts.
+General venue liquidation, hedge, package and imported lifetimes remain OPEN.
+
 **Native static dedicated linear expiry /2026-11-28UTC.**
 [Report](../docs/upgrades/q121-16/PHYSICAL_ACTION_EXPIRY_ADMISSION_REPORT.md) and
 [result](../docs/upgrades/q121-16/physical_action_expiry_admission_result.json).

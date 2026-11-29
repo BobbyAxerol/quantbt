@@ -1,5 +1,12 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Restore opposite physical positions through contractual expiry
+
+Use distinct native accounts with an explicit isolated or pooled gross
+profile. Bind V6 to the original audited recorded stream and retain the
+actual original requests and clocks for FX.
+[Report](PHYSICAL_ACTION_HEDGED_EXPIRY_REPORT.md).
+
 ## Use the V6 static dedicated expiry contract
 
 Supply the typed linear product and explicit expiry, the recorded gross

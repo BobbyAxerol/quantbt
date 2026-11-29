@@ -12902,6 +12902,15 @@
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
+  "physical_action_hedged_expiry": {
+    "general_status": "OPEN",
+    "report": "PHYSICAL_ACTION_HEDGED_EXPIRY_REPORT.md",
+    "result": "physical_action_hedged_expiry_result.json",
+    "result_sha256": "6ddd45c25631d747883dbdeda745a267337e2ff66b85c1479059ccf39d32ae8e",
+    "scope": "SCOPED_HEDGED_EXPIRY_RESTORE_AND_CLEANUP_PASS",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "physical_action_product_funding": {
     "general_status": "OPEN",
     "report": "PHYSICAL_ACTION_PRODUCT_FUNDING_REPORT.md",

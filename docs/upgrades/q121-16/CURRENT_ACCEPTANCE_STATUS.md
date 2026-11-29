@@ -1,5 +1,12 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native long/short physical expiry and restore
+
+Both margin laws preserve two opposite physical positions, independently
+settle a payable and receivable, and retain owned FX and delayed completion
+across fresh processes.
+[Report](PHYSICAL_ACTION_HEDGED_EXPIRY_REPORT.md) and [result](physical_action_hedged_expiry_result.json).
+
 ## Native dedicated linear expiry
 
 V6 static recorded gross admits a typed linear expiry request with empty

@@ -1,5 +1,12 @@
 # Current OHLCV execution and reporting matrix
 
+## Native opposite physical inventory settlement
+
+Recorded V6 independent same-instrument long and short positions qualify
+contractual expiry, native payment and FX receipt across restore in both
+margin laws.
+[Report](PHYSICAL_ACTION_HEDGED_EXPIRY_REPORT.md) and [result](physical_action_hedged_expiry_result.json).
+
 ## Dedicated expiry in the native recorded endpoint
 
 The V6 static recorded risk row includes its verified product-only request

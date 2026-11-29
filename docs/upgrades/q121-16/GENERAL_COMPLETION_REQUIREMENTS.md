@@ -341,3 +341,11 @@ admission. The action roles and FX receipts remain explicitly owned. The
 paired controls require zero simulated orders. General imported, package,
 venue and durable ownership stay OPEN.
 [Report](PHYSICAL_ACTION_EXPIRY_ADMISSION_REPORT.md) and [result](physical_action_expiry_admission_result.json).
+
+### Opposite physical positions through owned expiry /67
+
+R1/R2/R2B/R4/R5/R6/R7/R8/R10 advance through two separate same-instrument
+long and short owners, a receivable and a payable, actual conversion and
+callback-only finalization after restore. General venue hedge liquidation,
+shared package ownership and imported lifetimes remain OPEN.
+[Report](PHYSICAL_ACTION_HEDGED_EXPIRY_REPORT.md) and [result](physical_action_hedged_expiry_result.json).

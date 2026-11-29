@@ -1,5 +1,12 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Opposite physical expiry checkpoint /67
+
+The current native and core artifacts qualify funded long/short physical
+expiry with both receivable and payable. Final callback-only continuation
+adds zero physical fills across fresh restores.
+[Report](PHYSICAL_ACTION_HEDGED_EXPIRY_REPORT.md) and [result](physical_action_hedged_expiry_result.json).
+
 ## Dedicated linear expiry checkpoint /66
 
 Native V6 admits typed recorded-gross linear expiry when both command
