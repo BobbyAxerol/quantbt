@@ -66346,6 +66346,45 @@ remain subject to their recorded approvals.
 [Producer report](../docs/upgrades/ri/ri-full-closure-p12-producer-93.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-producer-93.json)
 
+**Phase 12 /93 candidate admission.** Compose Q121 `91a5ebc`
+then RI `46cb959` and compare against `4309b31`. Q121 owns both
+Python routes and the related Rust changes. Verify the exact core
+delta and 209-case source and wheel rosters. On both wheels probe
+modeled direct and stream admission with opportunities and with an
+empty modeled order root. Preserve the separate no-order default and
+the /92 recorded controls across current and predecessor binaries.
+Rerun V6, retained RI reports, FX, risk, older compatibility and
+rollback. Reuse the authenticated Q121 checkpoint evidence.
+Budget one worker, 1 GiB RSS, 240 seconds per command, 96 MiB peak
+including 16 MiB retained, and a 5 GiB reserve. Inventory only this
+lane's ignored Git index and objects, source, build trees, individual
+installs, test outputs and caches. Review host processes and reverify
+protected hashes before closing each retirement. No financial replay,
+optimizer, holdout or release operation is included.
+[Qualification guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+<a id="ri-full-closure-p12-installed-93"></a>
+**Phase 12 /93 scoped exit.** Candidate `9070c46` passes 209
+matching cases on source and both byte-identical offline wheels.
+Two Q121 ingress modules changed. Native /93 admits modeled direct,
+modeled stream and an empty modeled order root. /92, /91 and /88
+refuse those modeled paths with the exact capability. All four
+versions admit the no-order default stream. The recorded controls,
+V6 preflight, RI report identities, FX, risk and rollback match.
+Q121's 122-case producer evidence and six original checkpoint
+outcomes per format remain independently pinned.
+
+The 44-definition source map, 31 operations, 40 V1.1 bindings and
+16 archived findings are verified. Cleanup reverified 1,671 files
+and left zero scratch. The per-command disk forecast correction
+retains the stopped launch and the earlier risk preflight log.
+Custody retains 15,988 missing and three changed. The matrix
+verifies 216 requirements, 91 receipts and 393 assertions. All 29
+final signoffs and independent evidence and delivery decisions
+remain open. RI-12 owns the next installed rerun.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-93.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-93.json)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
@@ -66460,6 +66499,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 12 /92 producer terminal-order frontier](../docs/upgrades/ri/ri-full-closure-p12-producer-92.md) ·
 [Phase 12 /92 installed terminal-order frontier](../docs/upgrades/ri/ri-full-closure-p12-installed-92.md) ·
 [Phase 12 /93 producer modeled immediate frontier](../docs/upgrades/ri/ri-full-closure-p12-producer-93.md) ·
+[Phase 12 /93 installed modeled immediate frontier](../docs/upgrades/ri/ri-full-closure-p12-installed-93.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
@@ -66549,7 +66589,7 @@ each applicable gate.
 ### RI owner-gated closure — 5 phases and 22 steps
 
 This proposed goal starts from the latest admitted Q121 terminal.
-Its current qualified checkpoint is /92 `4f7adae`. Approval covers
+Its current qualified checkpoint is /93 `91a5ebc`. Approval covers
 the coordination sequence, exact archive checks already granted,
 local technical fixes and verifier reruns within the steps below.
 Each future data grant, replay, optimizer, fresh workload, RI-F
@@ -66564,7 +66604,7 @@ step. [Parallel upgrade and review rules](../AGENTS.md#parallel-upgrades-and-pha
 | 5–8 | Approved archive or exact individual development/workload execution. Fit and statistical uncertainty across cross-fit blocks, native flow/FX profiles, portable continuation and matched runtime remain scope debt. RI, WFO, portfolio and Q121 own these qualifications. |
 | 9–12 | Route and output parity, the six-family pilot and seven interaction dispositions, authenticated scientific usability, optional `TAG-08` and alternate transports. RI-03/11/12 and the applicable review and strategy owners sign scope. |
 | 13–16 | Authoritative RI-F store and operator, grant window and review-seal continuity, all ten frozen fields, separately approved look and signed result disposition. The data custodian, access authority, operator and independent reviewer own the bindings. |
-| 17–22 | Carry the qualified /84 marks, /85 FX source, /86 opening frontier and exact refit report, /87 recorded risk and collateral, /88 invalidated FX and canonical identities, /90 recorded revision, /91 V6 amendment and /92 terminal-order admission into the final composed RI consumer. Verify final `INT-02` and `V11-01` on the frozen candidate and reconcile 29 delivery checks. RI-12 and producer owners verify scope. CI, merge and publication each require release-owner approval. |
+| 17–22 | Carry the qualified /84 marks, /85 FX source, /86 opening frontier and exact refit report, /87 recorded risk and collateral, /88 invalidated FX and canonical identities, /90 recorded revision, /91 V6 amendment, /92 terminal-order admission and /93 modeled immediate admission into the final composed RI consumer. Verify final `INT-02` and `V11-01` on the frozen candidate and reconcile 29 delivery checks. RI-12 and producer owners verify scope. CI, merge and publication each require release-owner approval. |
 
 The current matrix contains 210 scoped requirements and six
 unestablished requirements. Five of the 210 have local controls and

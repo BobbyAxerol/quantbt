@@ -2797,6 +2797,61 @@
         "cleanup.remaining_scratch_bytes": 0,
         "approval.holdout_looks": 0
       }
+    },
+    "q121-93-modeled-immediate-match-frontier": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-93.json",
+      "receipt_sha256": "49f392f88273ed6f55085ad0349b3b525e898ce383f21166f584275fbfbc0464",
+      "source_artifact_pins": {
+        "baseline": {
+          "q121": "91a5ebccf49830969896bae35b88928801e90e32",
+          "source": "9070c46e105d124c303ee8e44b9cbecbf4e9db6a",
+          "tree": "b29fa6e887b634d6d3dcd7f61088e700eaa2168f"
+        },
+        "artifacts": {
+          "wheel": "516261600905858da7b0f620e33b85e7f437480a78a00f4e8fe878c237489f4c",
+          "sdist": "ef587970ff6389e825718e456f9a3dc7d69aac18246095caa07042a017a72acc",
+          "sdist-wheel": "516261600905858da7b0f620e33b85e7f437480a78a00f4e8fe878c237489f4c"
+        }
+      },
+      "path": "Native modeled immediate and recorded frontier preflight on both installed RI formats",
+      "contract_profile": "Modeled arrival opportunities and empty order-root admission, with four exact native versions",
+      "data_role": "Sealed Q121 producer outcomes and local admission fixtures with factory sentinels",
+      "oracle": "Native /93 accepts modeled ingress. Each predecessor reports the modeled capability independently of recorded and no-order admission.",
+      "observed": "Both wheels match exact four-version admission and unchanged no-order default, with six producer checkpoint outcomes separately authenticated.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "QUALIFIED_LOCAL_93_MODELED_IMMEDIATE_MATCH_FRONTIER_RELEASE_GATED",
+        "tests.source.passed": 209,
+        "tests.wheel.passed": 209,
+        "tests.sdist-wheel.passed": 209,
+        "package.unchanged_members": 819,
+        "package.both_wheels_identical": true,
+        "recorded_revision_admission.wheel.current.modeled.isolated.direct.factory_calls": 1,
+        "recorded_revision_admission.sdist-wheel.current.modeled.pooled-cross.stream.factory_calls": 1,
+        "recorded_revision_admission.sdist-wheel.predecessor.modeled.pooled-cross.direct.missing_capabilities": [
+          "order_modeled_immediate_match_frontier_v1"
+        ],
+        "recorded_revision_admission.wheel.predecessor.streams.default_empty_stream.missing_capabilities": [
+          "order_modeled_immediate_match_frontier_v1"
+        ],
+        "recorded_revision_admission.sdist-wheel.older.streams.default_no_order_stream.factory_calls": 1,
+        "recorded_revision_admission.wheel.predecessor.streams.empty_recorded_stream.factory_calls": 1,
+        "owner_scope.producer_tests.wheel": 122,
+        "owner_scope.checkpoint_count_per_role": 6,
+        "owner_scope.refused_prior_per_role": 4,
+        "owner_scope.successor_fills_after_valid_restore": {
+          "isolated": 0,
+          "cross": 1
+        },
+        "inherited_custody.exact_gap_hashes": 15991,
+        "predecessor_review.open_signoffs": 29,
+        "current_source_bindings.definitions": 44,
+        "current_source_bindings.operations": 31,
+        "current_source_bindings.v11_requirements": 40,
+        "current_source_bindings.archived_findings": 16,
+        "cleanup.remaining_scratch_bytes": 0,
+        "approval.holdout_looks": 0
+      }
     }
   },
   "requirements": [
@@ -9293,7 +9348,8 @@
         "next-local-acceptance-and-custody",
         "q121-90-recorded-revision-frontier",
         "q121-91-owned-amendment-preflight",
-        "q121-92-recorded-filled-terminal-frontier"
+        "q121-92-recorded-filled-terminal-frontier",
+        "q121-93-modeled-immediate-match-frontier"
       ],
       "open_items": {
         "owners": [
@@ -9313,7 +9369,8 @@
         "next_local_acceptance_scope": "Affected recovery, cross-fit, Quick and APF evidence-to-verdict tests verified on both installations.",
         "q121_90_recorded_revision_scope": "The two local installations preserve the named output and admission paths. Original observer and application scopes, broader historical equal-clock authority, and final review remain open.",
         "q121_91_amendment_scope": "V6 preflight preserves the named path and admits the qualified amendment. Broader actual producer paths and independent final review remain open.",
-        "q121_92_filled_terminal_scope": "Both recorded routes bind exact native chronological capability. Coarse history without original authority and independent review remain open."
+        "q121_92_filled_terminal_scope": "Both recorded routes bind exact native chronological capability. Coarse history without original authority and independent review remain open.",
+        "q121_93_modeled_immediate_scope": "Modeled arrival routes use exact capability admission alongside recorded and no-order compatibility. Broader actual producer paths and independent review remain open."
       },
       "guide_gate": "P1",
       "ri01_evidence_refs": [
