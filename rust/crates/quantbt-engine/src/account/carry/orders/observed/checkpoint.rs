@@ -10,6 +10,7 @@ impl CarrySessionV1 {
     pub(in crate::account::carry) fn validate_recorded_stream_checkpoint(&self) -> FinancialResult<()> {
         let Some(owner) = &self.order_execution else { return Ok(()); };
         let mut reductions = BTreeMap::new();
+        let mut spot_reductions = BTreeMap::new();
         for event in self.economic.values() {
             let CarryActionV1::Order(OrderActionV1::ObservedReport {
                 report, admission, operation: Some(operation),
@@ -30,10 +31,16 @@ impl CarrySessionV1 {
             let (lots, ticks) = self.recorded_lots(self.order_binding(order)?, order, fact)?;
             if lots == 0 { continue; }
             validate_recorded_limit(order, report, ticks)?;
-            if order.place.reduce_only && matches!(admission, ReportAdmissionV1::Original)
-                && let FinancialOperationKindV1::PositionFill { account, instrument, lots, .. } = fact.kind
-            {
-                reductions.insert(*committed, ((account, instrument), lots));
+            if order.place.reduce_only && matches!(admission, ReportAdmissionV1::Original) {
+                match fact.kind {
+                    FinancialOperationKindV1::PositionFill { account, instrument, lots, .. } => {
+                        reductions.insert(*committed, ((account, instrument), lots));
+                    }
+                    FinancialOperationKindV1::SpotFill { account, base, base_count, .. } if base_count < 0 => {
+                        spot_reductions.insert(*committed, (account, base));
+                    }
+                    _ => return Err(FinancialErrorV1::InvalidInput("recorded checkpoint lacks an owned inventory reduction")),
+                }
             }
         }
         for posting in &self.account.position_postings {
@@ -46,6 +53,13 @@ impl CarrySessionV1 {
         }
         if !reductions.is_empty() {
             return Err(FinancialErrorV1::InvalidInput("recorded reduce-only checkpoint execution lacks its position posting"));
+        }
+        for posting in &self.account.postings {
+            if spot_reductions.get(&posting.operation_id) == Some(&(posting.account, posting.currency))
+                && posting.bucket == BalanceBucketV1::Available && (posting.before_count < 0 || posting.after_count < 0)
+            {
+                return Err(FinancialErrorV1::InvalidInput("recorded spot reduce-only checkpoint execution exceeded owned base"));
+            }
         }
         self.validate_revised_reduce_only_checkpoint()
     }

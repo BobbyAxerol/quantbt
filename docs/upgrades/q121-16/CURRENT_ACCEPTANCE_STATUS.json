@@ -13073,6 +13073,15 @@
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
+  "recorded_spot_reduce_integrity": {
+    "general_status": "OPEN",
+    "report": "RECORDED_SPOT_REDUCE_INTEGRITY_REPORT.md",
+    "result": "recorded_spot_reduce_integrity_result.json",
+    "result_sha256": "400ae09050daffad179fdd1ff1e65caf2e95c8480373711078d8d592c7708c9f",
+    "scope": "SCOPED_NATIVE_RECORDED_SPOT_REDUCE_ONLY_INTEGRITY_PASS",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "recorded_working_margin": {
     "general_status": "OPEN",
     "report": "RECORDED_WORKING_MARGIN_REPORT.md",

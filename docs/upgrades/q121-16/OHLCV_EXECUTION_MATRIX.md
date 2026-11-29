@@ -1,6 +1,14 @@
 # Current OHLCV execution and reporting matrix
 
 
+## Native recorded spot reduce-only funding and restore /74
+
+Native recorded spot reduce-only execution requires actual base and its own
+reservation at commit, including any positive base fee. Audited restore
+checks the original base postings before publishing state.
+[Report](RECORDED_SPOT_REDUCE_INTEGRITY_REPORT.md) and [result](recorded_spot_reduce_integrity_result.json).
+
+
 ## Native corrected fills and owned reduce-only integrity /73
 
 Native position corrections validate all affected owned reduce-only fills at

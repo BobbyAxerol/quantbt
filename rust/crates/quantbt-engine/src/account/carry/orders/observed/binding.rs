@@ -130,17 +130,8 @@ impl CarrySessionV1 {
         }
         if lots > 0 {
             validate_recorded_limit(order, report, price_ticks)?;
-            if order.place.reduce_only && matches!(admission, ReportAdmissionV1::Original)
-                && let FinancialOperationKindV1::PositionFill { account, instrument, .. } = fact.kind
-            {
-                let position = self.account.state().positions.get(&(account, instrument))
-                    .map_or(0, |position| position.lots);
-                // Publication may lag the order's economic terminal boundary.
-                // An original reduce-only fill still cannot open or reverse
-                // the position at the native financial commit frontier.
-                if !reduction_fits(position, i64::from(order.place.side) * lots) {
-                    return invalid("recorded reduce-only execution exceeds the current owned position");
-                }
+            if order.place.reduce_only && matches!(admission, ReportAdmissionV1::Original) {
+                self.validate_recorded_reduction(order, fact)?;
             }
         }
         Ok((
@@ -148,6 +139,35 @@ impl CarrySessionV1 {
             fees.into_iter().filter(|(_, count)| *count != 0).collect(),
             root,
         ))
+    }
+
+    fn validate_recorded_reduction(&self, order: &NativeOrderV1, fact: &FinancialOperationV1) -> FinancialResult<()> {
+        match fact.kind {
+            FinancialOperationKindV1::PositionFill { account, instrument, lots, .. } => {
+                // Publication may lag the economic terminal boundary. The original
+                // reduce-only fill still needs owned inventory at the commit frontier.
+                let position = self.account.state().positions.get(&(account, instrument))
+                    .map_or(0, |position| position.lots);
+                if !reduction_fits(position, lots) {
+                    return invalid("recorded reduce-only execution exceeds the current owned position");
+                }
+            }
+            FinancialOperationKindV1::SpotFill { account, base, base_count, .. } => {
+                let state = self.account.state();
+                let available = state.balances.get(&(account, base)).map_or(0, |row| row.available);
+                let held = order.reservation_id.and_then(|id| state.reservations.get(&id))
+                    .filter(|reservation| reservation.account == account)
+                    .and_then(|reservation| reservation.remaining.iter().find(|row| row.currency == base))
+                    .map_or(0, |row| row.count);
+                let fee = fact.fees.iter().filter(|fee| fee.currency == base && fee.count > 0)
+                    .map(|fee| i128::from(fee.count)).sum::<i128>();
+                if base_count >= 0 || available < 0 || i128::from(available) + i128::from(held) < fee - i128::from(base_count) {
+                    return invalid("recorded spot reduce-only execution exceeds owned base and its reservation");
+                }
+            }
+            _ => return invalid("recorded reduce-only execution requires an inventory fill"),
+        }
+        Ok(())
     }
 
     pub(super) fn recorded_lots(

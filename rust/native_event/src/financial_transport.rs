@@ -36,6 +36,7 @@ const CAPABILITIES: &[&str] = &[
     "order_recorded_limit_and_reduce_integrity_v1",
         "order_recorded_checkpoint_integrity_v1",
         "order_revised_reduce_integrity_v1",
+        "order_recorded_spot_reduce_integrity_v1",
     "order_recorded_working_spot_correction_v1",
     "order_recorded_working_spot_quantity_correction_v1",
     "order_recorded_working_linear_reduction_correction_v1",

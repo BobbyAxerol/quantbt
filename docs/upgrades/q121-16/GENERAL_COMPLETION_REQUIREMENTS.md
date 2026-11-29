@@ -395,3 +395,10 @@ Native position corrections validate all affected owned reduce-only fills at
 their restated inventory before committing. The audited restore validates
 the revised position postings before publishing state.
 [Report](REVISED_REDUCE_ONLY_INTEGRITY_REPORT.md) and [result](revised_reduce_only_integrity_result.json).
+
+### Native recorded spot reduce-only funding and restore /74
+
+Native recorded spot reduce-only execution requires actual base and its own
+reservation at commit, including any positive base fee. Audited restore
+checks the original base postings before publishing state.
+[Report](RECORDED_SPOT_REDUCE_INTEGRITY_REPORT.md) and [result](recorded_spot_reduce_integrity_result.json).
