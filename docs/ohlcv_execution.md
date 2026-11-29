@@ -149,6 +149,46 @@ The default full report adds `ohlcv_execution_assumptions_v1`, and the default
 text formatter displays it. Explicit `legacy_v1` text reproduction is retained.
 See the [current TP/limit audit](upgrades/q121-16/TP_LIMIT_MATCHER_AUDIT_REPORT.md).
 
+### Own the TP and SL when migrating a callback
+
+A limit entry and independent reduce-only orders have separate lifecycles.
+A marketable reduce-only order can be canceled while the account is flat.
+For a fixed-size bracket, link both protective commands to the actual entry
+and give them the same OCO group. The full-fill activation policy starts
+protection at the committed entry, including during the same candle.
+
+```python
+from quantbt.core.orders import OrderCommand
+from quantbt.core.schema import OrderSide, OrderType
+
+
+def place_short_bracket(context, qty, entry_price, tp_price, sl_price):
+    # Call once for the signal. Use unique IDs for each bracket.
+    timestamp = context.timestamp
+    parent = "ict-entry-1"
+    bracket = {
+        "reduce_only": True,
+        "parent_order_id": parent,
+        "activation_policy": "on_parent_full_fill",
+        "oco_group_id": "ict-exit-1",
+    }
+    return [
+        OrderCommand(timestamp, symbol="BTCUSDT", side=OrderSide.SELL, order_type=OrderType.LIMIT,
+                     qty=qty, price=entry_price, order_id=parent),
+        OrderCommand(timestamp, symbol="BTCUSDT", side=OrderSide.BUY, order_type=OrderType.LIMIT,
+                     qty=qty, price=tp_price, order_id="ict-tp-1", **bracket),
+        OrderCommand(timestamp, symbol="BTCUSDT", side=OrderSide.BUY, order_type=OrderType.STOP_MARKET,
+                     qty=qty, trigger_price=sl_price, order_id="ict-sl-1", **bracket),
+    ]
+```
+
+Emit these from `on_bar_close` with the explicit V4 chronological strategy
+endpoint and real bar opening/closing clocks. Full-fill activation assumes the
+parent reaches the requested quantity. Partial fills and protection that must
+start on the first fill need their own declared quantity/activation policy.
+The BTCUSDT acceptance exercises this migration on Python and Rust.
+[Market replay](upgrades/q121-16/ICT_V13_MARKET_REPLAY_REPORT.md).
+
 ## Explicit chronological selection
 
 ```python

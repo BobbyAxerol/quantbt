@@ -57354,6 +57354,13 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**ICT V13 limit and TP market readback /80.**
+Replacement BTCUSDT spot and USDT-M data reproduce V3 pre-entry TP at
+actual ICT V13 levels. V4/V5 observed-order controls retain the entry
+and close only on an eligible later touch. OHLC/OLHC remain declared
+paths and can give opposite results on one candle.
+[Report](../docs/upgrades/q121-16/ICT_V13_MARKET_REPLAY_REPORT.md) and [result](../docs/upgrades/q121-16/ict_v13_market_replay_result.json).
+
 **Native imported V6 foreign debt and causal FX /79.**
 Audited imported V6 debt retains native currency balances and interest
 fixings at their original causal FX clocks through durable restore.

@@ -437,3 +437,11 @@ Audited imported V6 debt retains native currency balances and interest
 fixings at their original causal FX clocks through durable restore.
 The paid receipt gates closed PnL and win rate.
 [Report](IMPORTED_V6_FOREIGN_DEBT_RESTORE_REPORT.md) and [result](imported_v6_foreign_debt_restore_result.json).
+
+### ICT V13 limit and TP market readback /80
+
+Replacement BTCUSDT spot and USDT-M data reproduce V3 pre-entry TP at
+actual ICT V13 levels. V4/V5 observed-order controls retain the entry
+and close only on an eligible later touch. OHLC/OLHC remain declared
+paths and can give opposite results on one candle.
+[Report](ICT_V13_MARKET_REPLAY_REPORT.md) and [result](ict_v13_market_replay_result.json).

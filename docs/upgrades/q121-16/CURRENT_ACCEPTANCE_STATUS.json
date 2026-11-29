@@ -10753,6 +10753,15 @@
     "status": "SOURCE_CANDIDATE_UNBUILT_BROADER_PROGRAM_OPEN",
     "whole_requested_program_complete": false
   },
+  "ict_v13_market_replay": {
+    "general_status": "OPEN",
+    "report": "ICT_V13_MARKET_REPLAY_REPORT.md",
+    "result": "ict_v13_market_replay_result.json",
+    "result_sha256": "f4917af7140561a978e032dbf267157d82393c60df471da6ad6ca57c3a5aec8f",
+    "scope": "SCOPED_ICT_V13_REPLACEMENT_MARKET_MATCHER_READBACK_PASS",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "imported_action_fx_history": {
     "general_status": "OPEN",
     "report": "IMPORTED_ACTION_FX_HISTORY_REPORT.md",
