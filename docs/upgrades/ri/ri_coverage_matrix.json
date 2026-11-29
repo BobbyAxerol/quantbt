@@ -1988,6 +1988,34 @@
         "coverage.after.NOT_ESTABLISHED": 10,
         "verification.same_test_ids": true
       }
+    },
+    "full-closure-p03-forecast": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p03-providers.json",
+      "receipt_sha256": "bc8dcc82929829cdf226ae061c6da9fc0d875186972366da374dc07f8708bc9a",
+      "source_artifact_pins": {
+        "baseline": {
+          "ri": "c9730d6c9f57f008464f01587fc03b15b8ef9c15",
+          "q121": "55e0595d7a20745abbfa4a466412e1121d2553b0",
+          "source": "fb88cfea5216cbc606c965f8a8d2efdeb90499e7",
+          "tree": "fe47c3388cb6746b2e156e19cd4d8f9b5c4a3b52"
+        },
+        "direct": "98d728b72f569f43c727b00c96c943d91452d91603e605538d8fa9583996e98e",
+        "sdist": "777d5899a645444017ef938ed8689e10a1d96cfe915a405e66bafb161dcd9959",
+        "source_pack": "537bea8ceb66a267a96cec564525a07d96f88ef7b007de80d3003b6fd1f41175"
+      },
+      "path": "ResearchDecisionReport.review_regime_forecast and regime_provider_capabilities",
+      "contract_profile": "Fixed past model, retained point-in-time probabilities and independent observable target roster",
+      "data_role": "synthetic development qualification",
+      "oracle": "4 registered, 3 paired, Brier .735 versus 4/3, exact clipped log loss and reliability, future mutation",
+      "observed": "85 matching cases on source and exact installed core wheel on each of Q121 /69 and /70",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_COMPLETE",
+        "steps.2.status": "DISABLED_ADAPTER",
+        "steps.3.status": "SCOPED_PASS",
+        "verification.same_test_ids": true,
+        "oracle.paired": 3
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -2401,8 +2429,10 @@
         "remaining": {
           "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open."
         },
-        "prior_open_receipts": []
-      }
+        "prior_open_receipts": [],
+        "disabled_capability": "Explicit installed guard verified. Optional HMM/filter algorithm is disabled."
+      },
+      "adjacent_receipt": "full-closure-p03-forecast"
     },
     {
       "id": "TAG-09",
@@ -2438,10 +2468,12 @@
         "RI-07"
       ],
       "expected": "Forecast Brier/log loss and persistence control with matured targets, no latent self-label accuracy claim",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "PROFILE_GATED",
-      "evidence": [],
+      "evidence": [
+        "full-closure-p03-forecast"
+      ],
       "open_items": {
         "owners": [
           "RI-03",
@@ -2451,7 +2483,8 @@
           "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
           "RI-07": "Forward population and inference outside synthetic/development scope remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "forecast_scope": "Four registered synthetic development origins, three identical matched supports, matured independent observable labels, and persistence. Wider producer evidence remains open."
       }
     },
     {

@@ -146,6 +146,17 @@ class ResearchDecisionReport:
             asof_ns=asof_ns, max_groups=max_groups, max_report_bytes=max_report_bytes,
         )
 
+    @staticmethod
+    def review_regime_forecast(*, catalog, plan_ref, forecast_ref, target_ref, access, asof_ns,
+                               max_origins=512, max_bytes=4 * 1024**2):
+        """Review retained development probabilities against matured observable targets."""
+        from ..regime_forecast import review_regime_forecast
+
+        return review_regime_forecast(
+            catalog=catalog, plan_ref=plan_ref, forecast_ref=forecast_ref, target_ref=target_ref,
+            access=access, asof_ns=asof_ns, max_origins=max_origins, max_bytes=max_bytes,
+        )
+
     @classmethod
     def from_result(cls,result,*,access,source_ref,role='diagnostic_development',**options):
         """Read a completed public result; no automatic access or execution."""
