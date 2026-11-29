@@ -64209,6 +64209,31 @@ scratch. Phase 3 has advance approval.
 [Phase report](../docs/upgrades/ri/ri-full-closure-p02-originals.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-originals.json)
 
+**Phase 2 custody continuity admission on /81.** Continue steps 9–10
+on RI `3451403` and Q121 terminal `5769c1e`. Pin the previous Phase 2
+owner scans and verify the current publication chain against their
+exact expected SHA-256 values. Compare the /69 and /81 dispositions
+and inspect new layers for events that touch an original gap path.
+The in-flight imported product recovery work is owned by Q121.
+RI owns this metadata check. The shared plan hunks are disjoint.
+Use one worker, 1 GiB RSS, 240 seconds, up to 4 MiB retained output
+and a 5 GiB free reserve. Inventory zero scratch. Preserve the
+original scans, chain parents and failure receipts. Existing approval
+covers the retained metadata. Workstation and independent outcome
+reads need their own authority.
+[Evidence and clocks guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02)
+
+**Phase 2 custody continuity exit on /81.** The metadata check for
+steps 9–10 verified twelve successor layers and all 15,991 inherited
+expected hashes on Q121 `5769c1e`. No successor changes those entries.
+The historical scans record two different observed digests for one of
+the three changed workstation paths. The 15,988 missing and three changed
+paths still require exact originals or permitted signed dispositions
+from their custodians. No recovery, new original scope or independent
+access was recorded. Cleanup reverified the metadata pins with zero
+scratch. [Continuity report](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-81.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-81.json)
+
 <a id="ri-full-closure-p03"></a>
 #### Phase 3 — RI-02/03 clocks, providers and forecast qualification
 
@@ -65146,7 +65171,9 @@ applicable technical, evidence and approval exits above.
 **Checkpoint.** The approved [60-step goal](#ri-full-closure-12x5) has
 twelve recorded local checkpoints or exits. Phase 1 `5df2e2f` bound the requirements to
 Q121 /69 and passed 40 affected source cases. Phase 2 `52a8223` verified
-the eligible archives and the inherited custody ledger. Phase 3 qualifies
+the eligible archives and the inherited custody ledger. The /81 custody
+follow-up verified 15,991 original digest entries across twelve successor
+layers. Phase 3 qualifies
 the forecast route and exact provider controls on Q121 /70. Phase 4
 qualifies the combined deposit, withdrawal and historical FX profile
 on /70. Phase 5 qualifies the archived native transition and the
@@ -65248,7 +65275,8 @@ each applicable gate.
    custodians must recover or explicitly disposition 15,988 missing
    originals and three changed paths. Each new read needs its source
    identity, role, access and cutoff. RI-10 remains `PLAN_ONLY` until
-   producer evidence qualifies it. [Archive requests](../docs/upgrades/ri/ri-full-closure-p02-originals.md)
+   producer evidence qualifies it. [Archive requests](../docs/upgrades/ri/ri-full-closure-p02-originals.md) ·
+   [Custody continuity through /81](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-81.md)
 2. **Targeted development runs.** If eligible archives still leave a
    material question unanswered, submit the minimum pairs beginning with
    250 USD sizing parity, matched slots or reactive migration with shared
