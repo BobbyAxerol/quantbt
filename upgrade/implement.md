@@ -65256,6 +65256,45 @@ slice to `MET-10`, `V12-39` and `V12-49`.
 [Installed /81 successor](../docs/upgrades/ri/ri-full-closure-p12-installed-81.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-81.json)
 
+**Phase 12 cross-fit package admission on /81.** Continue steps
+56–58 with RI `1c5bb7c` and terminal Q121 `5769c1e`. The /82
+imported-product boundary is in progress and Q121-owned. The RI
+cross-fit reader and regression have disjoint files, symbols and
+contracts. The shared plan hunks are disjoint. Compose the pinned /81
+producer first in an isolated index. Verify the phase 9 source fix is
+the only changed core package member, then build the direct wheel,
+sdist and rebuilt wheel offline. Run the prior 204 cases plus the new
+cross-fit cap test on synchronized source and both installations.
+Reuse the exact /81 native wheel and check the capability and posting
+controls on both installs. Recheck original Quick, research, APF,
+response and defaults. Retain the exact artifacts, source pack, failing
+receipts and gate limits. Use one worker, 1 GiB RSS, 240 seconds per
+command and 80 MiB incremental disk including up to 12 MiB retained,
+with 5 GiB free reserve. The ignored scratch inventory includes the
+isolated Git/source trees, build and extraction, one core install,
+one native install, synthetic pytest and example inputs, and caches.
+Retire scratch serially as recorded. A later producer terminal requires
+its own impact check and affected reruns. Final evidence and delivery
+remain gated under the existing plan.
+[Cross-fit source receipt](../docs/upgrades/ri/ri-full-closure-p09-crossfit-budget-81.md) ·
+[Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Phase 12 cross-fit package exit on /81.** Exact candidate `a93d021`
+passes 205 tests on synchronized source, direct wheel and sdist-rebuilt
+wheel. Both offline wheels match byte for byte and only one of 821
+core members differs from the previous /81 package. Both installed
+consumers pass the exact /81 native capability and posting checks.
+Legacy dossiers, response-v1 and disabled WFO defaults reproduce on
+the candidate and rollback. The matrix verifies 78 receipt identities
+and 185 exact assertions across 216 rows. It binds this slice to
+`V12-18` and `V12-59`. Cleanup reverified 129 paths and left zero
+scratch. Q121 /82 terminal `2badecb` arrived during verification.
+Its imported root, append and restore boundaries need a separate
+affected rerun on the new source/native tuple under steps 56–58.
+Final release and original evidence gates remain open.
+[Cross-fit package report](../docs/upgrades/ri/ri-full-closure-p12-crossfit-package-81.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-crossfit-package-81.json)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
@@ -65292,7 +65331,9 @@ postings and receipt clocks. Remaining actual pilot evidence and
 independent usability stay at 48 and 50.
 Phase 11 qualifies the frozen metadata and local rehearsal, with zero
 real looks and steps 53–54 gated. Phase 12 qualifies all three local
-core consumers and the applicable native pair on the /81 tuple.
+core consumers and the applicable native pair on the /81 tuple. Its
+follow-up qualifies the cross-fit budget change on all three consumers.
+The /82 imported-product terminal is available for affected reruns.
 The /80 producer evidence retains its /79 package equivalence.
 The archived rollback and earlier /72–/80 work remain bound. The final
 owner freeze, evidence and release remain open at steps 56–60.
@@ -65324,6 +65365,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 12 /79 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-79.md) ·
 [Phase 12 /80 evidence successor](../docs/upgrades/ri/ri-full-closure-p12-evidence-80.md) ·
 [Phase 12 /81 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-81.md) ·
+[Phase 12 /81 installed cross-fit successor](../docs/upgrades/ri/ri-full-closure-p12-crossfit-package-81.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 

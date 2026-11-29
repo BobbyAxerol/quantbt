@@ -2259,6 +2259,40 @@
         "q121_native.wheel.receipt_controls.wrong_posting": "REJECTED",
         "q121_native.sdist-wheel.receipt_controls.wrong_posting": "REJECTED"
       }
+    },
+    "ri-81-crossfit-package-output-budget": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-crossfit-package-81.json",
+      "receipt_sha256": "53b05be5cbde9b136a2dde4deed3e31a7d0185837cbb9ddf32ce092f20e37e46",
+      "source_artifact_pins": {
+        "baseline": {
+          "q121": "5769c1e8d3d9916a9386fd337d10de88c75503b0",
+          "source": "a93d0212c1518fa66afe6d41b774e53ba94de725",
+          "tree": "384e941072c2a2d4f4128e82579a0536b0f81cff"
+        },
+        "artifacts": {
+          "wheel": "d9a9db46188a2d0ae2b61836332a7bc36f6fd45ad6693cf03993406ce9c8fbf2",
+          "sdist": "42420c72a60820ba7c1525c3e44801bdd254269eea48c03f7e39beba852fe739",
+          "sdist-wheel": "d9a9db46188a2d0ae2b61836332a7bc36f6fd45ad6693cf03993406ce9c8fbf2"
+        }
+      },
+      "path": "ResearchDecisionReport.compare_crossfit",
+      "contract_profile": "Multi-block cross-fit v2 with retained training and evaluation records",
+      "data_role": "Synthetic retained development fixtures on synchronized source and both exact offline installations",
+      "oracle": "With a matching byte cap the oversized training ledger fails before scoring. Accepted reports keep signed estimates and all retained rows and exact-cap behavior.",
+      "observed": "The prior 204 cases plus early and exact budget refusal pass on all three consumers. The source benchmark retains its 1,363,108-byte report exactly.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "QUALIFIED_LOCAL_81_CROSSFIT_BOTH_DISTRIBUTIONS_RELEASE_GATED",
+        "tests.source.passed": 205,
+        "tests.wheel.passed": 205,
+        "tests.sdist-wheel.passed": 205,
+        "package.unchanged_members": 820,
+        "package.wheels_identical": true,
+        "source_crossfit_control.report_bytes": 1363108,
+        "source_crossfit_control.oversized_baseline_score_calls": 64,
+        "source_crossfit_control.oversized_candidate_score_calls": 0,
+        "source_crossfit_control.exact_size_refusal": true
+      }
     }
   },
   "requirements": [
@@ -7048,7 +7082,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "next-local-chronological-crossfit",
-        "full-closure-p06-crossfit"
+        "full-closure-p06-crossfit",
+        "ri-81-crossfit-package-output-budget"
       ],
       "open_items": {
         "owners": [
@@ -7062,7 +7097,8 @@
         "prior_open_receipts": [
           "ri-06-evidence-report"
         ],
-        "current_chronology_scope": "Exact signed multi-block development cross-fit maintains terminal and missing origins, past maturity, embargo and predeclared common bank. Reports conditional and reselected ranges."
+        "current_chronology_scope": "Exact signed multi-block development cross-fit maintains terminal and missing origins, past maturity, embargo and predeclared common bank. Reports conditional and reselected ranges.",
+        "crossfit_package_budget_scope": "The installed multi-block reader retains signed and full-origin estimands at supported caps. Scientific multi-block refit and wider original evaluation remain open."
       },
       "guide_gate": "P1",
       "crossfit_scope": "One frozen chronological development split. Authentic broader Mode 5 labels and separate confirmation remain open."
@@ -8481,7 +8517,8 @@
         "current-controls",
         "public-mode5-reset",
         "follow-on-frozen-mode5-runtime",
-        "next-local-acceptance-and-custody"
+        "next-local-acceptance-and-custody",
+        "ri-81-crossfit-package-output-budget"
       ],
       "open_items": {
         "owners": [
@@ -8500,7 +8537,8 @@
         ],
         "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open.",
         "frozen_runtime_scope": "Same four attempts, 2304 marks and 4579 checkpoint bytes on both worker counts; observed RSS/time and stop/resume statuses retained.",
-        "next_local_acceptance_scope": "Fixed Quick workload keeps 7170 output bytes, one normalization, eleven cache hits and zero financial replays."
+        "next_local_acceptance_scope": "Fixed Quick workload keeps 7170 output bytes, one normalization, eleven cache hits and zero financial replays.",
+        "crossfit_package_budget_scope": "The read-only multi-block training ledger fails early on the named oversize case. Wider parsed memory, benchmarks and producer work remain open."
       },
       "guide_gate": "P1"
     },
