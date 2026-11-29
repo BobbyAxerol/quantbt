@@ -2153,6 +2153,39 @@
           36
         ]
       }
+    },
+    "q121-79-imported-foreign-debt": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-79.json",
+      "receipt_sha256": "ad923e8dba78fd4aa9800915596a6ba0d10b745af2b4d30671d4b8ca2939462a",
+      "source_artifact_pins": {
+        "baseline": {
+          "q121": "0bdf92bb6220b0c87f00e7d183fc1b48260b04fb",
+          "source": "17921407bfb47405f762d7043ad9e847e1fe0c3a",
+          "tree": "bd93e5b431e766dde4a4505a38c6e36b428ffb52"
+        },
+        "artifacts": {
+          "wheel": "689d5897d5040fa6488d571b03ff0a0605e24f91c9daab91441a005b801b239e",
+          "sdist": "08630ef80cd1eec5a4c8197d363294b4724ac13f581f6731538fa803703a22f6",
+          "sdist-wheel": "689d5897d5040fa6488d571b03ff0a0605e24f91c9daab91441a005b801b239e"
+        }
+      },
+      "path": "NativeFinancialReplayResult.closed_outcomes; NativeFinancialStreamSessionV2.restore",
+      "contract_profile": "Q121 /79 imported V6 foreign-denominated debt with historical FX and paid settlement",
+      "data_role": "Registered Q121 producer controls and small local synthetic posting checks",
+      "oracle": "Borrow and repay foreign principal 20, recognize 8 reporting counts of interest once, pay 4 at its own fixing, baseline 818, close receipt 36",
+      "observed": "Same six restored native books and 48 authenticated seals. Both installed RI wheels qualify debt posting authority, cutoff-sensitive synthetic FX scopes and rounding of native net cash.",
+      "level": "REUSE",
+      "exact_receipt_pointers": {
+        "status": "QUALIFIED_LOCAL_79_BOTH_DISTRIBUTIONS_RELEASE_GATED",
+        "tests.wheel.passed": 204,
+        "tests.sdist-wheel.passed": 204,
+        "owner_terminal.retained_seals": 48,
+        "owner_terminal.retained.terminal_restored_books": 6,
+        "owner_terminal.retained.physical_replays": 0,
+        "owner_terminal.retained.durable_terminal_receipts": [
+          36
+        ]
+      }
     }
   },
   "requirements": [
@@ -2881,7 +2914,8 @@
         "native-capture",
         "transition",
         "funded-linear-settlement",
-        "q121-78-imported-reporting-debt"
+        "q121-78-imported-reporting-debt",
+        "q121-79-imported-foreign-debt"
       ],
       "open_items": {
         "owners": [
@@ -2894,7 +2928,8 @@
           "ri-04-quick-report"
         ],
         "native_lifecycle_scope": "Original scoped controls. Joint funded opportunity and intent roster, corrected payments and broader profiles remain open.",
-        "imported_debt_owner_scope": "Owner-only reporting-currency principal/interest, paid receipt and opening baseline are authenticated. Other currencies, broader producer populations and exact RI source-bound review remain open."
+        "imported_debt_owner_scope": "Owner-only reporting-currency principal/interest, paid receipt and opening baseline are authenticated. Other currencies, broader producer populations and exact RI source-bound review remain open.",
+        "imported_foreign_debt_owner_scope": "The owner foreign-currency instrument and FX profile authenticates principal, accrued and paid interest, opening baseline and actual close receipt. Wider producer populations, actor-scoped cutoff-24 authority and other FX profiles remain open."
       }
     },
     {
@@ -7631,7 +7666,8 @@
         "transition",
         "funded-linear-settlement",
         "next-local-original-economics",
-        "q121-78-imported-reporting-debt"
+        "q121-78-imported-reporting-debt",
+        "q121-79-imported-foreign-debt"
       ],
       "open_items": {
         "owners": [
@@ -7648,7 +7684,8 @@
         ],
         "native_lifecycle_scope": "Original scoped controls. Joint funded opportunity and intent roster, corrected payments and broader profiles remain open.",
         "cost_size_scope": "Funding estimate, entitlement/receipt, final payment and original recognized currency counts stay separate.",
-        "imported_debt_owner_scope": "Owner-only reporting-currency principal/interest, paid receipt and opening baseline are authenticated. Other currencies, broader producer populations and exact RI source-bound review remain open."
+        "imported_debt_owner_scope": "Owner-only reporting-currency principal/interest, paid receipt and opening baseline are authenticated. Other currencies, broader producer populations and exact RI source-bound review remain open.",
+        "imported_foreign_debt_owner_scope": "The owner foreign-currency instrument and FX profile authenticates principal, accrued and paid interest, opening baseline and actual close receipt. Wider producer populations, actor-scoped cutoff-24 authority and other FX profiles remain open."
       },
       "guide_gate": "P0"
     },
