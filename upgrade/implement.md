@@ -66771,6 +66771,64 @@ operations are submitted when their exact prerequisites are ready.
 [Current matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Delivery register /94](../docs/upgrades/ri/ri-full-closure-p12-review-register-94.json)
 
+##### Approval and evidence checkpoint
+
+The approved `ri-full-closure-12x5` retains its recorded local exits.
+`ri-owner-closure-22` is proposed for one coordination approval. The
+following inputs determine when each individual gate can be submitted.
+
+| Goal steps | Inputs needed for the next decision | Decision owner |
+| --- | --- | --- |
+| 1–4 | For RI-05, supply native account and observer manifests with origin, account clocks and scope. For RI-06, supply the original capture → request → trial → result join. For RI-07/08, supply decision versions, maturity clocks, actual outcomes and all origin dispositions. Bind every new read to a manifest digest, role, current grant and cutoff. For custody, supply restored bytes matching the original digests or signed dispositions by path for the 15,988 missing and three changed paths. | Q121, WFO/Mode 5, QMS, account and archive custodians |
+| 5–8 | Resolve original evidence first. The 250 USD sizing proposal needs the exact 0.25-lot native fill or eligible owner inputs for obtaining it. The slot proposal needs one actual opportunity roster with identical opening capital, capacity, horizon and costs. The reactive proposal needs matched origin and activation clocks, pending orders, liabilities and terminal risk. Each required new execution needs a frozen run ID, exact route and artifacts, and output-byte and execution caps before individual approval. All three proposal envelopes lack a run ID and output-byte cap. | Q121 native/account, WFO/reactive, portfolio/QMS and the run approver |
+| 9–12 | Submit the exact six-family dossier and seven interaction dispositions to an authenticated scientific-usability reviewer. Attach original family outcomes where required and preserve specific abstentions and limits. Record owner dispositions for the disabled optional HMM/filter and any alternate transport or portable continuation scope. | RI-03/11/12, strategy and route producers, independent usability reviewer |
+| 13–16 | Supply the manifest ID and digest, covered UTC interval, registered origins, cutoff, untouched attestation, current grant, permitted development manifests and revisions, reviewer identity and admission. Bind the authoritative operator and ledger, recovery owner and a grant window covering review. Submit the single exact first look after admission. Obtain signed review of the exact result. Current count is zero booked looks and zero outcome reads. | Data custodian, access authority, operator and independent RI-F reviewer |
+| 17–22 | Freeze the eligible producer and RI tuple, verify affected native/source and both offline builds, and reconcile all 29 open final signoffs. Submit CI, merge and publication in order with separate approvals. Bind the exact CI revision and artifact hashes, and retain published readback and rollback evidence. | Q121 native and release owners, WFO and RI-12 |
+
+**Requirement disposition.** `ALC-05` needs the same-capital slot
+refusal, signal expiry and no-mid-trade-boarding evidence. RI-10 remains
+`PLAN_ONLY`. `V11-16` needs actual grid layers linked to a single native
+account, campaign, fill and margin clock. Profile-gated `INT-09` needs
+the exact supported mixed-cadence public route and original ordered
+outcomes. `INT-02` and `V11-01` stay open on the final tuple. The three
+archived witnesses still due for `INT-02` are A01 fee alias and actual
+fill on the registered prepared route, A04 actual corrective exit and
+feedback, and A06 matched resolution, funding and sizing. Optional
+`TAG-08` has a verified disabled guard. `ACC-03`, `FWD-04`, `V11-27`,
+`V11-28` and `V11-30` retain their scoped receipts and open full gates.
+[Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
+[Archived findings and witnesses](../docs/upgrades/ri/ri-full-closure-p01-bindings-87.md) ·
+[Development proposals](../docs/upgrades/ri/ri-full-closure-p08-admission.json) ·
+[Independent protocol](../docs/upgrades/ri/ri-confirmation-protocol.json)
+
+**Technical debt still in scope.** Verify statistical support and
+uncertainty for refit across multiple outer blocks, wider native
+cash-flow/FX and funding profiles, portable live continuation, sparse
+provider/cache invalidation and matched public WFO Mode 1/4/5 plus
+reactive/native workloads. Catalog intake still needs an owner decision
+on duplicate keys and array-pointer aliases and qualification of parsed
+memory and output bounds. Use the existing causal roles, canonical
+account and report contracts and preserve the qualified byte identities.
+[Original economics](../docs/upgrades/ri/ri-full-closure-p04-economics.md) ·
+[Cross-fit](../docs/upgrades/ri/ri-full-closure-p06-crossfit.md) ·
+[Runtime](../docs/upgrades/ri/ri-full-closure-p09-runtime.md) ·
+[Catalog intake](../docs/upgrades/ri/ri-full-closure-p09-catalog-payload-82.md)
+
+**Q121 handoff.** Full affected RI source, installed and native
+qualification is on /94 candidate `45741bd`. The later catalog-only
+candidate `02a6093` has its own 90-case source and package receipts.
+At this review the Q121 /95 depth-definition epoch is still under
+producer ownership and has no terminal custody receipt. Its latest
+native build attempt failed the disk reservation check. The shared
+plan edits are disjoint. The contract overlap is native liquidity
+admission at the shared `native_financial_module` boundary. After the
+Q121 terminal, RI owns the affected native and installed reruns,
+including both depth quote units, stale-epoch refusal and the previous
+catalog checks on the composed candidate.
+[Full /94 qualification](../docs/upgrades/ri/ri-full-closure-p12-installed-94.md) ·
+[Catalog-only qualification](../docs/upgrades/ri/ri-full-closure-p12-catalog-buffer-package-94.md) ·
+[Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
 #### 1. Original evidence and archive custody — 4 steps
 
 1. Bind Q121, WFO, portfolio and archive owners and exact manifest grants for the named account and observer runs, native 250 USD fill and cutoff-24 frontier, RI-06 capture ID join and RI-07/08 labels/decisions at cutoff.
