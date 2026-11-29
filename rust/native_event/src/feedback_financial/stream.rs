@@ -2,7 +2,7 @@
 use super::*;
 use crate::financial_stream::*;
 use pyo3::types::{PyBytes,PyDict,PyTuple};
-use quantbt_engine::{CallerStateV1,account::carry::{CarryBundleV1,FinancialInputClockV2,
+use quantbt_engine::{CallerStateV1,account::carry::{CarryBundleV1,FinancialInputClockV2,FxValidityV1,
     encode_financial_owner_metadata_v2 as encode,decode_financial_owner_metadata_v2 as decode,
     financial_checkpoint_sha256_v2 as digest}};
 
@@ -55,19 +55,29 @@ fn before_data(
         FinancialInputClockV2{operation_id,source_id,source_sequence}).collect()))
 }
 
-fn imported_product_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
-    prefix: Option<&Bound<'_, PyAny>>) -> PyResult<Option<ImportedProductBoundaryV1>> {
+fn imported_boundaries(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
+    prefix: Option<&Bound<'_, PyAny>>) -> PyResult<(Option<ImportedProductBoundaryV1>, Option<ImportedFxBoundaryV1>)> {
     if prefix.is_none() && before.call_method0("action_import_identity")?.is_none() {
-        return Ok(None);
+        return Ok((None, None));
     }
     let py = request.py();
     let result = py.import("quantbt.core.financial_action_import")?
-        .getattr("_native_imported_product_boundary")?.call1((before, request, prefix))?;
-    let (profiles, closed): (Bound<'_, PyTuple>, Vec<(i64,i64)>) = result.extract()?;
+        .getattr("_native_imported_financial_boundary")?.call1((before, request, prefix))?;
+    type FxRow = (i64, u64, u64, u64, i64, i64, i64, u32, Option<i64>);
+    let (profiles, closed, fx): (Bound<'_, PyTuple>, Vec<(i64,i64)>, Option<Vec<FxRow>>) = result.extract()?;
     let profiles = profiles.iter().map(|profile| crate::product_request::profile(&profile)).collect::<PyResult<_>>()?;
     let closed = closed.into_iter().map(|(account, instrument)| Ok((crate::financial_request::physical(account)?,
         crate::financial_request::instrument(instrument)?))).collect::<PyResult<_>>()?;
-    Ok(Some(ImportedProductBoundaryV1::new(profiles, closed).map_err(error)?))
+    let fx = if let Some(rows) = fx {
+        let seeds = rows.into_iter().map(|(asset,event_id,source_id,source_sequence,economic_at,available_at,
+            received_at,revision,invalid_reason)| {
+            Ok(FxValidityV1 { asset: crate::financial_request::currency(asset)?, event_id, source_id,
+                source_sequence, economic_at, available_at, received_at, revision,
+                invalid_reason: invalid_reason.map(TryInto::try_into).transpose().map_err(error)? })
+        }).collect::<PyResult<_>>()?;
+        Some(ImportedFxBoundaryV1::new(seeds).map_err(error)?)
+    } else { None };
+    Ok((Some(ImportedProductBoundaryV1::new(profiles, closed).map_err(error)?), fx))
 }
 #[derive(serde::Serialize,serde::Deserialize)]
 struct SavedDriverV2 {
@@ -80,8 +90,8 @@ impl FinancialFeedbackOwner {
         prefix:Option<&Bound<'_,PyAny>>)->PyResult<Self> {
         let clocks=PyTuple::empty(request.py());
         let (text,source,_)=before_data(request,before,clocks.as_any(),None,None,None)?;
-        let imported_products=imported_product_boundary(request,before,prefix)?;
-        let mut owner=Self::new_owner(request,Some(&source),imported_products.as_ref())?;
+        let (imported_products,imported_fx)=imported_boundaries(request,before,prefix)?;
+        let mut owner=Self::new_owner(request,Some(&source),imported_products.as_ref(),imported_fx.as_ref())?;
         let input=owner.session.begin_financial_input_stream_v2().map_err(error)?;
         let row=AdmissionV2 {before_sha256:digest(text.as_bytes()),before_json:text,generation:0,
             input_identity:input.current_input_identity(),horizon:input.horizon(),sealed_through:None,
@@ -89,7 +99,7 @@ impl FinancialFeedbackOwner {
         let metadata=StreamMetadataV2 {root_identity:input.root_identity(),
             root_driver_policy:owner.root_driver_policy.unwrap(),execution_source:source,admissions:vec![row],finalized:false};
         encode(&SavedDriverV2{metadata:metadata.clone(),done:false,callback_submissions:Some(0)}).map_err(error)?;
-        owner.stream=Some(FinancialStreamDriverV2{input,metadata,imported_products});Ok(owner)
+        owner.stream=Some(FinancialStreamDriverV2{input,metadata,imported_products,imported_fx});Ok(owner)
     }
 
     pub(crate) fn append_stream_v2<'py>(
@@ -133,6 +143,9 @@ impl FinancialFeedbackOwner {
         let carry=carry.ok_or_else(||error("stream requires an explicit causal clock budget"))?;
         if let Some(boundary) = &stream.imported_products {
             boundary.validate_inputs(financial.operations.iter(), carry.events.iter()).map_err(error)?;
+        }
+        if let Some(boundary) = &stream.imported_fx {
+            boundary.validate_inputs(carry.events.iter()).map_err(error)?;
         }
         let stream=self.stream.as_mut().unwrap();
         let receipt=self.session.append_financial_inputs_v2(&mut stream.input,financial,carry,&clocks,expected).map_err(error)?;
@@ -205,12 +218,17 @@ impl FinancialFeedbackOwner {
         if let Some(boundary) = &root.imported_products {
             checkpoint.validate_imported_product_boundary(boundary).map_err(error)?;
         }
+        if let Some(boundary) = &root.imported_fx {
+            checkpoint.validate_imported_fx_boundary(boundary, &self.session).map_err(error)?;
+        }
         let horizon=checkpoint.stream().horizon();
         let mut risk=self.final_risk.clone();if let Some(risk)=&mut risk {risk.frame.as_of=horizon;}
         let mut audit=self.audit;if let Some(audit)=&mut audit {audit.as_of=horizon;}
         let (caller,input)=self.session.restore_financial_stream_checkpoint_v2(&root.input,checkpoint,DRIVER_SCHEMA,schema).map_err(error)?;
-        let imported_products=self.stream.as_mut().unwrap().imported_products.take();
-        self.stream=Some(FinancialStreamDriverV2{input,metadata:state.metadata,imported_products});self.done=state.done;
+        let root=self.stream.as_mut().unwrap();
+        let imported_products=root.imported_products.take();
+        let imported_fx=root.imported_fx.take();
+        self.stream=Some(FinancialStreamDriverV2{input,metadata:state.metadata,imported_products,imported_fx});self.done=state.done;
         self.horizon=horizon;self.final_risk=risk;self.audit=audit;self.callback_submissions=state.callback_submissions;
         self.callback_work_baseline=state.callback_submissions;
         Ok(PyBytes::new(py,caller.bytes()))

@@ -85,7 +85,7 @@ impl CarrySessionV1 {
             .as_ref()
             .map(FinancialObservationHistoryV1::checkpoint_configuration)
             .transpose()?;
-        let bytes = codec::encode(&Seed {
+        let mut bytes = codec::encode(&Seed {
             plan: &self.account.plan,
             opening: &self.account.opening,
             retention: self.retention,
@@ -99,6 +99,11 @@ impl CarrySessionV1 {
             observations,
         })
         .map_err(|_| invalid())?;
+        if !self.fx_validity.is_empty() {
+            let provenance = codec::encode(&("imported_fx_source_v1", &self.fx_validity))
+                .map_err(|_| invalid())?;
+            bytes.extend_from_slice(&provenance);
+        }
         Ok(codec::digest(&bytes))
     }
 

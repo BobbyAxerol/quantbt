@@ -68,6 +68,11 @@ impl FinancialStreamCheckpointV2 {
         let session = &self.packet.session;
         boundary.validate_inputs(session.financial.values(), session.economic.values())
     }
+    pub fn validate_imported_fx_boundary(
+        &self, boundary: &super::ImportedFxBoundaryV1, root: &CarrySessionV1,
+    ) -> FinancialResult<()> {
+        boundary.validate_restored(root, &self.packet.session)
+    }
 }
 
 impl CarrySessionV1 {

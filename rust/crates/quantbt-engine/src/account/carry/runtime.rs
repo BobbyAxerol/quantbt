@@ -39,6 +39,17 @@ pub struct CarrySessionV1 {
 }
 
 impl CarrySessionV1 {
+    pub fn new_importing_fx(
+        request: FinancialReplayRequestV1,
+        bundle: CarryBundleV1,
+        boundary: &super::ImportedFxBoundaryV1,
+    ) -> FinancialResult<Self> {
+        boundary.validate_inputs(bundle.events.iter())?;
+        let mut session = Self::new(request, bundle)?;
+        boundary.activate(&mut session)?;
+        Ok(session)
+    }
+
     pub fn new(
         request: FinancialReplayRequestV1,
         bundle: CarryBundleV1,

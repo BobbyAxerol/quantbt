@@ -197,7 +197,9 @@ impl CarrySessionV1 {
             || prepared.request.valuation.as_of < stream.horizon
             || prepared.work_order_contract != self.work_order_contract
             || prepared.work_bar_controller_contract != self.work_bar_controller_contract
-            || prepared.fx_invalidation_enabled != self.fx_invalidation_enabled {
+            // A sealed predecessor may activate authority even when the new
+            // tape has no invalidation. Older local inputs are retained below.
+            || prepared.fx_invalidation_enabled && !self.fx_invalidation_enabled {
             return Err(invalid("financial stream changed immutable execution configuration"));
         }
         for (id, old) in &self.financial {

@@ -16,6 +16,7 @@ from .product_lifecycle import ProductProfile
 
 
 PRODUCT_BOUNDARY_CAPABILITY = 'financial_imported_product_boundary_v1'
+FX_BOUNDARY_CAPABILITY = 'financial_imported_fx_source_boundary_v1'
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -56,6 +57,10 @@ class FinancialActionImportV1:
         require(self.identity == self._digest(), 'sealed imported action prefix changed')
 
     def preflight(self, request, plan):
+        self._preflight_fx(request, plan)
+        return self.identity
+
+    def _preflight_fx(self, request, plan):
         predecessor_fx = self._validate()
         require(self.identity == self._digest(), 'sealed imported action prefix changed')
         prior = self.history.segments[-1]
@@ -91,7 +96,7 @@ class FinancialActionImportV1:
         require({key: value for key, value in prior_balances.items() if any(value)}
                 == {key: value for key, value in balances.items() if any(value)},
                 'action history seven-bucket opening continuity mismatch')
-        return self.identity
+        return predecessor_fx
 
 
 def prepare_action_import(previous_results):
@@ -102,14 +107,22 @@ def prepare_action_import(previous_results):
 
 
 def _native_imported_product_boundary(before, request, prefix):
+    """Fail closed when an older native bridge cannot carry the FX source."""
+    profiles, closed, fx = _native_imported_financial_boundary(before, request, prefix)
+    if fx is not None:
+        raise OutcomeUnavailable('native wheel lacks imported V6 FX source authority')
+    return profiles, closed
+
+
+def _native_imported_financial_boundary(before, request, prefix):
     """Lower the exact sealed predecessor, including products from earlier owners."""
     expected = before.action_import_identity()
     if expected is None:
         require(prefix is None, 'imported action history requires a sealed stream root')
-        return (), ()
+        return (), (), None
     require(type(prefix) is FinancialActionImportV1 and prefix.identity == expected,
             'native imported product boundary requires its sealed predecessor')
-    prefix.preflight(request, before.outcome_plan())
+    predecessor_fx = prefix._preflight_fx(request, before.outcome_plan())
     profiles, closed = {}, set()
     for segment in prefix.history.segments:
         pages = segment.pages
@@ -122,4 +135,5 @@ def _native_imported_product_boundary(before, request, prefix):
                 row['settlement'], row['last_trade'], row['fixing_start'], row['fixing_end'],
                 row['expires_at'], row['earliest_payment'], row['strike'], row['allow_early_termination'])
         closed.update((row['account'], row['instrument']) for row in pages.rows('carry.products.closed'))
-    return tuple(profiles.values()), tuple(sorted(closed))
+    fx = None if predecessor_fx is None else predecessor_fx.imported_source_rows()
+    return tuple(profiles.values()), tuple(sorted(closed)), fx

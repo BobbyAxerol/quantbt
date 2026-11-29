@@ -77,6 +77,35 @@ class FinancialFxKnowledgeV1:
         for currency,values in self.updates.items():
             values.sort(key=lambda q:q.dispatch_ordinal)
         self.ordinals={c:tuple(q.dispatch_ordinal for q in values) for c,values in self.updates.items()}
+        self.source_authority = None
+
+    def continue_source_authority(self, predecessor):
+        """Retain the native source clock even when an owner has no new FX."""
+        inherited = predecessor.source_authority if predecessor is not None else None
+        if inherited is None and not any(event.kind == 'fx_invalidate' for event in self.carry.values()):
+            return
+        authority = {} if inherited is None else inherited.copy()
+        for currency, updates in self.updates.items():
+            for quote in updates:
+                event = self.carry[quote.event_id]
+                prior = authority.get(currency)
+                if prior is not None:
+                    require(event.source_id == prior.source_id and event.source_sequence > prior.source_sequence
+                            and event.revision >= prior.revision and event.economic_at >= prior.economic_at
+                            and event.available_at >= prior.available_at
+                            and (prior.kind != 'fx_invalidate' or event.kind != 'fx'
+                                 or event.economic_at > prior.economic_at),
+                            'retrograde/conflicting FX witness across imported V6 owners')
+                authority[currency] = event
+        self.source_authority = authority
+
+    def imported_source_rows(self):
+        if self.source_authority is None:
+            return None
+        return tuple((currency, event.event_id, event.source_id, event.source_sequence, event.economic_at,
+                      event.available_at, event.received_at if event.received_at is not None else event.available_at,
+                      event.revision, event.payload[1] if event.kind == 'fx_invalidate' else None)
+                     for currency, event in sorted(self.source_authority.items()))
 
     def validate_successor_opening(self, component):
         """Check the successor's initial frame against committed prices."""

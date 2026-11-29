@@ -2,6 +2,34 @@
 use super::{types::*, CarrySessionV1};
 use crate::account::native_currency::*;
 
+impl FxValidityV1 {
+    pub(super) fn from_event(event: &CarryEventV1) -> Option<Self> {
+        let (asset, invalid_reason) = match event.action {
+            CarryActionV1::FxObservation { asset, .. } => (asset, None),
+            CarryActionV1::FxInvalidation { asset, reason } => (asset, Some(reason)),
+            _ => return None,
+        };
+        Some(Self {
+            asset, event_id: event.event_id, source_id: event.source_id,
+            source_sequence: event.source_sequence, economic_at: event.economic_at,
+            available_at: event.available_at, received_at: event.received_at,
+            revision: event.revision, invalid_reason,
+        })
+    }
+
+    pub(super) fn validate_successor(&self, next: &Self) -> FinancialResult<()> {
+        if next.source_id != self.source_id || next.source_sequence <= self.source_sequence
+            || next.revision < self.revision || next.economic_at < self.economic_at
+            || next.available_at < self.available_at
+            || self.invalid_reason.is_some() && next.invalid_reason.is_none()
+                && next.economic_at <= self.economic_at
+        {
+            return Err(FinancialErrorV1::InvalidInput("retrograde/conflicting FX witness"));
+        }
+        Ok(())
+    }
+}
+
 /// Reuse the existing cross-rate law, including missing-numeraire dependencies.
 pub(in crate::account::carry) fn apply_authoritative_fx(
     display: &FinancialValuationFrameV1,
@@ -52,23 +80,15 @@ pub(in crate::account::carry) fn append_fx_authority_rows(
 
 impl CarrySessionV1 {
     pub(super) fn process_fx_observation(&mut self, event: &CarryEventV1) -> FinancialResult<()> {
-        let (asset, invalid_reason) = match event.action {
-            CarryActionV1::FxObservation { asset, .. } => (asset, None),
-            CarryActionV1::FxInvalidation { asset, reason } => (asset, Some(reason)),
-            _ => return Err(FinancialErrorV1::InvalidInput("FX observation action")),
-        };
+        let next = FxValidityV1::from_event(event)
+            .ok_or(FinancialErrorV1::InvalidInput("FX observation action"))?;
+        let (asset, invalid_reason) = (next.asset, next.invalid_reason);
         self.spec(asset)?;
         if invalid_reason.is_some() && asset == self.frame.reporting_currency || !event.fees.is_empty()
             || event.available_at < event.economic_at || event.received_at < event.available_at
         {
             return Err(FinancialErrorV1::InvalidInput("FX observation currency/fees/clocks"));
         }
-        let next = FxValidityV1 {
-            asset, event_id: event.event_id, source_id: event.source_id,
-            source_sequence: event.source_sequence, economic_at: event.economic_at,
-            available_at: event.available_at, received_at: event.received_at,
-            revision: event.revision, invalid_reason,
-        };
         if let Some(old) = self.fx_validity.get(&asset) {
             if *old == next {
                 // Scheduler deduplicates complete events; direct same-ID mutation
@@ -76,14 +96,7 @@ impl CarrySessionV1 {
                 if self.economic.get(&event.event_id) == Some(event) { return Ok(()); }
                 return Err(FinancialErrorV1::DuplicateConflict);
             }
-            if next.source_id != old.source_id || next.source_sequence <= old.source_sequence
-                || next.revision < old.revision || next.economic_at < old.economic_at
-                || next.available_at < old.available_at
-                || old.invalid_reason.is_some() && invalid_reason.is_none()
-                    && next.economic_at <= old.economic_at
-            {
-                return Err(FinancialErrorV1::InvalidInput("retrograde/conflicting FX witness"));
-            }
+            old.validate_successor(&next)?;
         } else if self.frame.fx_to_reporting[asset.0 as usize]
             .is_some_and(|old| next.economic_at < old.economic_at)
         {

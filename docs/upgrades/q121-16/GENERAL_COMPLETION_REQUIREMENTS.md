@@ -470,3 +470,8 @@ The sealed predecessor determines the initial FX quote, clocks, revision and age
 
 A detached V6 opening frame uses the predecessor’s actual committed instrument marks. Isolated and pooled cross controls cover rejection, durable restore and later mark updates. General outcome and margin remain open.
 [Report](IMPORTED_V6_MARK_OPENING_CONTINUITY_REPORT.md) and [result](imported_v6_mark_opening_continuity_result.json).
+
+### Imported V6 FX source continuity /85
+
+An imported V6 book retains the committed FX source and revision rule from the sealed predecessor. Both margin laws cover atomic conflict rejection, valid later observations and durable restore. General outcome, restore and native FX remain open.
+[Report](IMPORTED_V6_FX_SOURCE_CONTINUITY_REPORT.md) and [result](imported_v6_fx_source_continuity_result.json).

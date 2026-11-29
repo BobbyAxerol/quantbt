@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Imported V6 FX source continuity /85
+
+Use the native capability `financial_imported_fx_source_boundary_v1` for an active source history. Resume source-bound checkpoints with the exact original predecessor. Reopen from original authorized inputs when an older packet lacks inherited source provenance.
+[Report](IMPORTED_V6_FX_SOURCE_CONTINUITY_REPORT.md) and [result](imported_v6_fx_source_continuity_result.json).
+
 ## Imported V6 opening mark continuity /84
 
 Attach the predecessor’s original request before sealing an imported V6 book. Carry exact initial FX and marks through the owner boundary. Provide later prices through their native observations.

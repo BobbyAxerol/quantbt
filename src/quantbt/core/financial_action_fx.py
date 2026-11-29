@@ -51,7 +51,9 @@ def validate_action_fx_prefix(sources, segments):
             predecessor.validate_successor_opening(source.component)
         if type(segment.binding.plan) is FinancialActionPlanV6:
             from .financial_fx_knowledge import FinancialFxKnowledgeV1
-            predecessor = FinancialFxKnowledgeV1(source)
+            current = FinancialFxKnowledgeV1(source)
+            current.continue_source_authority(predecessor)
+            predecessor = current
     return predecessor
 
 def selected_action_fx_sources(result,history):
@@ -68,4 +70,6 @@ def selected_action_fx_sources(result,history):
     predecessor = validate_action_fx_prefix(old, history.segments)
     if predecessor is not None:
         predecessor.validate_successor_opening(source.component)
+        from .financial_fx_knowledge import FinancialFxKnowledgeV1
+        FinancialFxKnowledgeV1(source).continue_source_authority(predecessor)
     return (*old,source)

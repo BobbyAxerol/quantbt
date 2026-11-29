@@ -5,7 +5,7 @@ use pyo3::{
     exceptions::{PyRuntimeError, PyValueError},
     prelude::*,
 };
-use quantbt_engine::account::{carry::{CarrySessionV1, ImportedProductBoundaryV1}, native_currency::*, risk::*};
+use quantbt_engine::account::{carry::{CarrySessionV1, ImportedFxBoundaryV1, ImportedProductBoundaryV1}, native_currency::*, risk::*};
 use quantbt_engine::{account::carry::CarryActionV1, orders::execution_v1::{OrderActionV1, OrderCommandKindV1, OrderDemandV1}};
 mod checkpoint;
 mod stream;
@@ -30,11 +30,12 @@ pub(super) struct FinancialFeedbackOwner {
 
 impl FinancialFeedbackOwner {
     pub fn new(request: &Bound<'_, PyAny>) -> PyResult<Self> {
-        Self::new_owner(request,None,None)
+        Self::new_owner(request,None,None,None)
     }
 
     fn new_owner(request: &Bound<'_, PyAny>, stream_source:Option<&str>,
-        imported_products:Option<&ImportedProductBoundaryV1>) -> PyResult<Self> {
+        imported_products:Option<&ImportedProductBoundaryV1>,
+        imported_fx:Option<&ImportedFxBoundaryV1>) -> PyResult<Self> {
         #[cfg(feature = "runtime-profiling")]
         quantbt_engine::runtime_profile::reset();
         let crate::financial_replay::LoweredFinancialRequestV1 {
@@ -78,11 +79,11 @@ impl FinancialFeedbackOwner {
         } else {None};
         let root_driver_policy=stream_source.map(|source|stream::policy_identity(
             &final_risk,&audit,observation_configuration,orders,recorded_algorithms,source,committed_stream_risk)).transpose()?;
-        let mut session = CarrySessionV1::new(
-            native,
-            carry.ok_or_else(|| PyValueError::new_err("missing order causal bundle"))?,
-        )
-        .map_err(|error| PyValueError::new_err(error.to_string()))?;
+        let carry = carry.ok_or_else(|| PyValueError::new_err("missing order causal bundle"))?;
+        let mut session = match imported_fx {
+            Some(boundary) => CarrySessionV1::new_importing_fx(native, carry, boundary),
+            None => CarrySessionV1::new(native, carry),
+        }.map_err(|error| PyValueError::new_err(error.to_string()))?;
         if let Some(plan) = observations {
             session.enable_budgeted_observations(plan).map_err(|e| PyValueError::new_err(e.to_string()))?;
         }
