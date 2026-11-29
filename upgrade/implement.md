@@ -64237,6 +64237,22 @@ native/FX requalification. RI-01 and RI-12 own the final source binding.
 [Binding report](../docs/upgrades/ri/ri-full-closure-p01-bindings-84.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-84.json)
 
+**Phase 1 installed binding audit on /87.** Steps 3–5 bind the 31
+guide operations, 40 V1.1 rows, 16 archived findings and 37 definitions
+to candidate `585e302`. Both exact wheels match source. The three
+209-case rosters retain 12 distinct controls for 13 findings. Four
+Q121 opening and ingress symbols and the native risk report bind
+to the exact owner and artifacts. A04 adds authenticated historical
+Q121 /61 control receipts of 37 cases per role. The test file is
+unchanged on /87 and the original corrective exit, venue and feedback
+scope remain due. Keep the A01 and A06 originals open. The readback
+used one worker, 384 MiB RSS, 120 seconds, 8 MiB retained and a 5 GiB
+reserve, with zero scratch. Cleanup reverified 44 pins. The shared
+plan hunks are disjoint. Q121 owns the /88 FX contract and RI-01/12
+owns the final `INT-02` and `V11-01` binding. All 29 signoffs stay open.
+[Binding report](../docs/upgrades/ri/ri-full-closure-p01-bindings-87.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-87.json)
+
 <a id="ri-full-closure-p02"></a>
 #### Phase 2 — Original archive, data rights and inherited custody
 
@@ -66053,6 +66069,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-baseline.md) ·
 [Phase 1 /81 binding requalification](../docs/upgrades/ri/ri-full-closure-p01-bindings-81.md) ·
 [Phase 1 /84 installed binding audit](../docs/upgrades/ri/ri-full-closure-p01-bindings-84.md) ·
+[Phase 1 /87 installed binding audit](../docs/upgrades/ri/ri-full-closure-p01-bindings-87.md) ·
 [Phase 2 report](../docs/upgrades/ri/ri-full-closure-p02-originals.md) ·
 [Phase 2 custody continuity through /84](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-84.md) ·
 [Phase 3 report](../docs/upgrades/ri/ri-full-closure-p03-providers.md) ·
