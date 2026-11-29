@@ -64954,6 +64954,38 @@ histories and current full WFO workloads remain owner-gated.
 [Refit allocation report](../docs/upgrades/ri/ri-full-closure-p09-crossfit-refit-allocation-85.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-crossfit-refit-allocation-85.json)
 
+**Phase 9 canonical record identity admission.** Continue steps 41
+and 45 on RI `9eca24f` and Q121 /88 `b862add`. Compare identity
+calculation on the two exact retained synthetic cross-fit reports.
+For an exact `Record` with a built-in canonical string, measure hashing
+the validated payload directly. Preserve the historical fallback for
+subclasses and specialized strings, the canonical-input checks, digest,
+payload, data, copy and pickle semantics. Run the full current RI roster
+once after the local change. Q121 /89 owns the separate native order
+frontier and financial adapter. RI owns the immutable report carrier.
+The plan, file and symbol checks show disjoint changes. Use one worker,
+512 MiB RSS, 180 seconds per command, 32 MiB incremental including
+4 MiB retained and a 5 GiB reserve. The exact ignored scratch is pytest,
+Numba and Matplotlib cache inside this lane. The benchmark reads
+existing fixture inputs and runs no financial, optimizer or RI-F work.
+[Workload guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10) ·
+[Prior retained profiles](../docs/upgrades/ri/ri-full-closure-p09-crossfit-refit-allocation-85.md)
+
+**Phase 9 canonical record identity source exit.** Steps 41 and 45
+qualify hashing a plain canonical `Record` payload directly. Public
+retained cross-fit reports of 27,185 and 434,376 bytes reproduce their
+original bytes and identities. The median identity time drops from
+0.962 to 0.079 ms and 14.608 to 1.234 ms. The larger traced peak
+drops from 3,263,325 to 434,441 bytes. The measurement covers identity
+calls on already built records. The historical digest path remains
+for subclasses and specialized strings. All 209 matched source
+cases pass. Cleanup verified 19 inputs and zero scratch. RI owns
+the carrier change and Q121 /89 owns the disjoint producer order
+frontier. Carry the exact new RI source into the next eligible
+installed candidate. Wider runtime and output bounds remain open.
+[Identity benchmark](../docs/upgrades/ri/ri-full-closure-p09-canonical-identity-88.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-canonical-identity-88.json)
+
 <a id="ri-full-closure-p10"></a>
 #### Phase 10 — RI-11 installed dossiers, six pilots and independent usability
 
