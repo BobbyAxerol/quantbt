@@ -64032,7 +64032,9 @@ holdout, CI, merge and release require their separate approvals.
 <a id="ri-full-closure-12x5"></a>
 ### RI remaining acceptance — Twelve phases, sixty steps
 
-**Status** `PROPOSED / AWAITING_OWNER_APPROVAL`. This proposal collects
+**Status** `APPROVED / PHASE_1_COMPLETE`. The owner approved all
+60 steps on 29 November 2026 UTC and requested sequential
+execution starting at Phase 1. This plan collects
 the remaining RI engineering, external evidence, scientific and final
 acceptance work in one goal. The latest [local exit](#ri-local-closure-4x5)
 is RI `4b19d67`, qualified against Q121 /67 `35f0eb8`. It has 150
@@ -64138,6 +64140,35 @@ observed free-space change. [Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
 rerun, narrow claim or unresolved item has an impact and owner.
 [Baseline and regressions guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s01) ·
 [Governance guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Phase 1 admission.** RI `62355a5` and terminal Q121 /69 `0f36ee6`
+are the admitted tuple. /68 `4f7cf20` owns imported physical action,
+original FX and scope boundaries. /69 landed before staging and
+qualifies recorded partial/cancel and durable receipt scope.
+Q121 owns both producers, including `FinancialActionPlanV6`.
+RI owns stage, funding, FX, cutoff and verdict
+consumption. Compose Q121 first in an isolated Git index, authenticate
+the owner wheel, sdist, native ELF and cold archive, and retest current
+RI reader and verdict contracts on the resulting source. Recheck
+the terminal and overlap before committing. Retain existing originals,
+matrix states and prior approvals. Advance phases in numeric order.
+One worker, 48 MiB incremental disk including up to 8 MiB retained,
+1 GiB maximum command RSS, 240 seconds per command and 5 GiB free
+reserve. The scratch inventory is the exact ignored Phase 1 attempt
+Git index/objects, integrated source, pytest scratch and caches.
+[Q121 /68 report](../docs/upgrades/q121-16/PHYSICAL_ACTION_IMPORTED_RECEIPTS_REPORT.md) ·
+[Q121 /69 report](../docs/upgrades/q121-16/PHYSICAL_ACTION_PARTIAL_CANCEL_REPORT.md)
+
+**Local exit recorded.** Steps 1–5 are `SCOPED_COMPLETE` on terminal
+/69. Candidate `7b303e4` retains the exact parent split. Forty RI source
+cases pass. The ledger pins 216 guide rows, 29 acceptance gates, 16
+archive findings, 31 logical operations, 40 V1.1 bindings and all 60
+step admissions. /68 and /69 owner economics and receipt scopes
+are authenticated without new replay. The 206/10 coverage split
+and original gates retain their status. Cleanup verified 309 paths
+and zero scratch. Phase 2 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p01-baseline.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-baseline.json)
 
 <a id="ri-full-closure-p02"></a>
 #### Phase 2 — Original archive, data rights and inherited custody
