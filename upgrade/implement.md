@@ -65753,6 +65753,35 @@ the candidate until its terminal and affected consumer validation.
 [Current review register](../docs/upgrades/ri/ri-full-closure-p12-review-register-85.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-85.json)
 
+**Phase 12 /86 read-side preflight admission.** Continue step 56 on RI
+`d286fc8` and the last admitted Q121 terminal `bb186b2`. Audit the /86
+working publication artifacts, its two opening-frontier Python changes,
+the retained predecessor comparative rows and all eight checkpoint
+packets by identity and exact disposition. Treat /86 as provisional until
+Q121 publishes its terminal. Check the actual role and cutoff scope in
+the retained metadata. Preserve the exact preflight pins for admission or
+invalidate it on any source or artifact change. Q121 owns native ingress,
+opening timing and the economic records. RI owns its metadata joins and
+consumer checks. Shared plan hunks are disjoint. Use one worker, 512 MiB
+RSS, 120 seconds, 8 MiB retained disk and a 5 GiB reserve. Inventory zero
+build, install or scratch paths. Existing authority covers the sealed
+local producer readback. No new native run or external outcome access.
+[Evidence and clocks guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
+[Qualification guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Phase 12 /86 read-side preflight exit.** The provisional producer
+artifacts match the frozen sources. Two Python package members change
+from /85, and the /86 producer direct and rebuilt wheels are identical.
+The original retained comparison covers opening timestamps 35 and 36
+under isolated and pooled-cross margin. Eight exact serialized packets
+and their sealed prefixes match each role's receipts. Four timestamp-35
+packets are refused before restore. Four later packets restore, with
+zero added fills for the two processed cases. Cleanup reverified 27
+inputs with zero scratch. The Q121 /86 terminal was absent at this
+checkpoint. RI package qualification and final release remain open.
+[Opening frontier preflight](../docs/upgrades/ri/ri-full-closure-p12-opening-frontier-preflight-86.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-opening-frontier-preflight-86.json)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
@@ -65850,6 +65879,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 12 /84 installed review correction](../docs/upgrades/ri/ri-full-closure-p12-review-package-84.md) ·
 [Phase 12 /85 installed FX source successor](../docs/upgrades/ri/ri-full-closure-p12-installed-85.md) ·
 [Phase 12 /85 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-85.md) ·
+[Phase 12 /86 opening frontier preflight](../docs/upgrades/ri/ri-full-closure-p12-opening-frontier-preflight-86.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
