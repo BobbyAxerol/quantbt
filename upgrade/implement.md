@@ -66321,6 +66321,31 @@ remain open.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-92.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-92.json)
 
+<a id="ri-full-closure-p12-producer-93"></a>
+**Phase 12 /93 producer handoff.** Q121 `91a5ebc` follows
+`4f7adae`. Modeled native IOC and FOK resolve at the latest
+eligible arrival match. Its ownership and checkpoint changes
+span Python admission and the native matching and maintenance
+contracts. The sealed Q121 evidence checks 122 cases and six
+original predecessor packets per environment. Two pending packets
+restore with their own suffixes. Four incompatible packets refuse
+publication. The /92 mixed pair refuses all three producer routes
+for `order_modeled_immediate_match_frontier_v1`. RI reverified 41
+paths using one worker, 256 MiB RSS, 60 seconds, 2 MiB retained, a
+5 GiB reserve and zero scratch.
+
+RI installed qualification remains open. Preserve /92 recorded
+admission, V6 preflight, original checkpoint dispositions, exact RI
+reports and rollback. The modeled direct path with opportunities
+and the default empty modeled order stream change admission against
+older native builds. A no-order default stream and explicitly scoped
+recorded paths need their own compatibility checks. Compose /93 first
+on a dedicated RI lane. Q121 owns actual economics and RI-12 owns
+installed consumer evidence. Original, independent and release gates
+remain subject to their recorded approvals.
+[Producer report](../docs/upgrades/ri/ri-full-closure-p12-producer-93.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-producer-93.json)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
@@ -66434,6 +66459,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 12 /91 installed amendment preflight](../docs/upgrades/ri/ri-full-closure-p12-installed-91.md) ·
 [Phase 12 /92 producer terminal-order frontier](../docs/upgrades/ri/ri-full-closure-p12-producer-92.md) ·
 [Phase 12 /92 installed terminal-order frontier](../docs/upgrades/ri/ri-full-closure-p12-installed-92.md) ·
+[Phase 12 /93 producer modeled immediate frontier](../docs/upgrades/ri/ri-full-closure-p12-producer-93.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
@@ -66579,7 +66605,7 @@ operations are submitted when their exact prerequisites are ready.
 
 #### 5. Final RI-12 candidate and controlled delivery — 6 steps
 
-17. Reconcile the final eligible Q121 checkpoint with RI. Check file, symbol and contract overlap and rerun affected source, native and both installed distributions with the final exact artifacts. Carry forward the /84 mark and margin controls, /85 FX source and native controls, and /86 opening frontier and exact cross-fit retention. Carry forward /87 imported recorded risk and collateral continuity and its affected public and restored roles. Carry forward /88 invalidated FX authority, native capability and restored scope. Carry the canonical RI record identities and /90 recorded revision and checkpoint controls forward. Verify the V6 amendment and client receipt contract from /91 and the /92 terminal-order frontier with its preceding native control.
+17. Reconcile the final eligible Q121 checkpoint with RI. Check file, symbol and contract overlap and rerun affected source, native and both installed distributions with the final exact artifacts. Carry forward the /84 mark and margin controls, /85 FX source and native controls, and /86 opening frontier and exact cross-fit retention. Carry forward /87 imported recorded risk and collateral continuity and its affected public and restored roles. Carry forward /88 invalidated FX authority, native capability and restored scope. Carry the canonical RI record identities and /90 recorded revision and checkpoint controls forward. Verify the V6 amendment and client receipt contract from /91, /92 recorded terminal-order admission, and /93 modeled immediate and default-stream admission with the corresponding earlier native controls.
 18. Reconcile the 216 requirements, 29 delivery gates, custody, approved dispositions, rollback and shared owners. Bind candidate, artifact hashes and released scope.
 19. Request and run the exact approved CI workload on that candidate. Preserve hashes and failures.
 20. Request merge approval after CI and all mandatory checks qualify. Verify the exact integrated revision and rerun affected checks if it differs.
