@@ -1,5 +1,14 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Bind a recorded partial-exit cancellation
+
+Use the existing static V6 recorded-gross route. Schedule the typed
+`OrderExecutionCommand` with `action='cancel'` and the earlier reduce-only
+placement's `order_id`. The native owner creates the exact cancellation
+receipt after arrival. Keep the original stream request and plan when
+restoring pending cancellation or its feedback.
+[Report](PHYSICAL_ACTION_PARTIAL_CANCEL_REPORT.md).
+
 ## Join audited V6 physical imports
 
 Bind the same V6 plan before each owner starts. Keep a complete prior actual

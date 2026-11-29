@@ -1,5 +1,12 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Native V6 partial exit and cancel checkpoint /69
+
+The native V6 route qualifies a recorded partial reduction followed by an
+owned scheduled cancellation. Both margin laws preserve money and exact
+receipt bounds. Fresh restore retains the pending cancel and final receipt.
+[Report](PHYSICAL_ACTION_PARTIAL_CANCEL_REPORT.md) and [result](physical_action_partial_cancel_result.json).
+
 ## V6 physical import checkpoint /68
 
 Original audited owners qualify matched position and cash import, actual FX

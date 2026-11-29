@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native V6 partial exit and owned cancellation /2026-11-29UTC.**
+[Report](../docs/upgrades/q121-16/PHYSICAL_ACTION_PARTIAL_CANCEL_REPORT.md) and
+[result](../docs/upgrades/q121-16/physical_action_partial_cancel_result.json).
+The recorded native route now admits a scheduled cancel whose reduce-only
+order was declared earlier. Isolated and cross retain original order fills,
+fees and actual receipt-only finalization through restore. General amendment
+and venue execution remain OPEN.
+
 **Native V6 physical action imports and receipts /2026-11-29UTC.**
 [Report](../docs/upgrades/q121-16/PHYSICAL_ACTION_IMPORTED_RECEIPTS_REPORT.md) and
 [result](../docs/upgrades/q121-16/physical_action_imported_receipts_result.json).

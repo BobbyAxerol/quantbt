@@ -358,3 +358,11 @@ control completes an action in the prior owner while another carries into
 the successor. General live native-state import, package and venue
 margin/hedge remain OPEN.
 [Report](PHYSICAL_ACTION_IMPORTED_RECEIPTS_REPORT.md) and [result](physical_action_imported_receipts_result.json).
+
+### Recorded V6 partial exit and cancellation /69
+
+R1/R2/R3/R4/R5/R8/R10 advance through native recorded partial fills, an
+owned cancel, actual dispatch receipt and paired margin restore. The
+late-fill guard is observed in the retained native stopped books. General
+amendment, venue response, package and hedge remain OPEN.
+[Report](PHYSICAL_ACTION_PARTIAL_CANCEL_REPORT.md) and [result](physical_action_partial_cancel_result.json).

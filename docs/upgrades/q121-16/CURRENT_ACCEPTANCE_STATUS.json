@@ -12920,6 +12920,15 @@
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
+  "physical_action_partial_cancel": {
+    "general_status": "OPEN",
+    "report": "PHYSICAL_ACTION_PARTIAL_CANCEL_REPORT.md",
+    "result": "physical_action_partial_cancel_result.json",
+    "result_sha256": "7232fe73353d6204fab6555cae1966ec2d0de17416fdd8fe8cc4f6c69be5aa21",
+    "scope": "SCOPED_PARTIAL_CANCEL_AND_CLEANUP_PASS",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "physical_action_product_funding": {
     "general_status": "OPEN",
     "report": "PHYSICAL_ACTION_PRODUCT_FUNDING_REPORT.md",

@@ -1,5 +1,12 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native V6 partial exits and owned cancellation
+
+The recorded V6 endpoint admits a scheduled cancel for an earlier declared
+reduce-only order. Isolated and cross prove native lifecycle, actual fills
+and client receipt-only finalization after restore.
+[Report](PHYSICAL_ACTION_PARTIAL_CANCEL_REPORT.md) and [result](physical_action_partial_cancel_result.json).
+
 ## Native V6 physical action history across audited owners
 
 The static recorded profile can join matched imported inventory, original cash

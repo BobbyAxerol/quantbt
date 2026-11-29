@@ -1,5 +1,11 @@
 # Current OHLCV execution and reporting matrix
 
+## Native recorded partial and cancel authority
+
+The recorded V6 partial-reduction row qualifies the actual cancel
+arrival, receipt, monetary scope and fresh restore under both margin laws.
+[Report](PHYSICAL_ACTION_PARTIAL_CANCEL_REPORT.md) and [result](physical_action_partial_cancel_result.json).
+
 ## Imported V6 receipts on the native recorded endpoint
 
 The physical recorded-orders row now has named original-lifetime proof
