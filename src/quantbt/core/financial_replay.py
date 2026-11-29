@@ -192,9 +192,12 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
         # Runtime capability checks leave the original envelope and retained
         # request identities usable for historical audit and result readback.
         integrity_capabilities = ('order_revised_reduce_integrity_v1',)
+        spot = any(instrument.kind == 'spot' for instrument in orders.instruments)
+        if spot:
+            integrity_capabilities = (*integrity_capabilities, 'order_revised_spot_reduce_integrity_v1')
         if recorded_orders:
             integrity_capabilities = ('order_recorded_limit_and_reduce_integrity_v1', *integrity_capabilities)
-            if any(instrument.kind == 'spot' for instrument in orders.instruments):
+            if spot:
                 integrity_capabilities = (*integrity_capabilities, 'order_recorded_spot_reduce_integrity_v1')
         require_native_boundary(BoundaryHandshakeV1(
             required_capabilities=integrity_capabilities), native)

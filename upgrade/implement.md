@@ -57354,6 +57354,12 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native revised spot reduce-only funding and restore /75.**
+Native corrections preserve the funding of linked spot reduce-only fills
+using native balances and each order’s reserve in the revised book. Audited
+restore checks the original and revised base postings before publication.
+[Report](../docs/upgrades/q121-16/REVISED_SPOT_REDUCE_INTEGRITY_REPORT.md) and [result](../docs/upgrades/q121-16/revised_spot_reduce_integrity_result.json).
+
 **Native recorded spot reduce-only funding and restore /74.**
 Native recorded spot reduce-only execution requires actual base and its own
 reservation at commit, including any positive base fee. Audited restore

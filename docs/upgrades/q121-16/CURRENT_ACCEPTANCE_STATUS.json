@@ -14179,6 +14179,15 @@
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
+  "revised_spot_reduce_integrity": {
+    "general_status": "OPEN",
+    "report": "REVISED_SPOT_REDUCE_INTEGRITY_REPORT.md",
+    "result": "revised_spot_reduce_integrity_result.json",
+    "result_sha256": "ddc0adba7259a533bcbd949b48455df86079f3af231abae7e3012576bf168d2b",
+    "scope": "SCOPED_NATIVE_REVISED_SPOT_REDUCE_ONLY_INTEGRITY_PASS",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "rust_owned_source_completion": {
     "actual_accounts": 40,
     "actual_stopped_prefixes": 5,

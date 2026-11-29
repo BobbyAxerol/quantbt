@@ -43,8 +43,8 @@ class NativeFinancialStreamSessionV2:
             from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
             required=("order_recorded_checkpoint_integrity_v1", "order_revised_reduce_integrity_v1")
             component,_=_component(request)
-            if component.order_bundle is not None and any(order.kind == "spot" for order in component.order_bundle.instruments):
-                required=(*required,"order_recorded_spot_reduce_integrity_v1")
+            if component.order_bundle is not None and any(instrument.kind == "spot" for instrument in component.order_bundle.instruments):
+                required=(*required,"order_recorded_spot_reduce_integrity_v1","order_revised_spot_reduce_integrity_v1")
             require_native_boundary(BoundaryHandshakeV1(
                 required_capabilities=required), module)
         self._module=module;self._source=execution_source;self._last_native=None;self._action_plan=before.outcome_plan()

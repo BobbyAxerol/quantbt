@@ -44,16 +44,16 @@ impl FinancialAccountV1 {
     pub(crate) fn modeled_fill_positions_v3<'p>(&self, preview: &'p FinancialPreviewV1)
         -> FinancialResult<&'p [(FinancialOperationV1, FinancialPositionV1)]> {
         self.check_modeled_preview_v3(preview)?;
-        self.restated_fill_positions(preview)
+        Ok(&preview.journal.restated_fill_positions)
     }
 
-    pub(crate) fn restated_fill_positions<'p>(&self, preview: &'p FinancialPreviewV1)
-        -> FinancialResult<&'p [(FinancialOperationV1, FinancialPositionV1)]> {
+    pub(crate) fn restated_reduction_evidence<'p>(&self, preview: &'p FinancialPreviewV1)
+        -> FinancialResult<(&'p [(FinancialOperationV1, FinancialPositionV1)], &'p [u64])> {
         if self.poisoned { return Err(FinancialErrorV1::Poisoned); }
         if preview.owner != self.owner || preview.generation != self.generation {
             return Err(FinancialErrorV1::StalePreview);
         }
-        Ok(&preview.journal.restated_fill_positions)
+        Ok((&preview.journal.restated_fill_positions, &preview.journal.restated_unfunded_spot_fills))
     }
 
     pub(crate) fn extend_modeled_correction_v3(

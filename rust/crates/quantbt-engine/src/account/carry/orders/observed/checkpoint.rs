@@ -1,5 +1,5 @@
 //! Check a recorded prefix using retained authority before publishing a restore.
-use super::{binding::validate_recorded_limit, super::quantities::reduction_fits};
+use super::{binding::validate_recorded_limit, super::{quantities::reduction_fits, revised_reductions::validate_spot_reduction_postings}};
 use crate::{
     account::{carry::*, native_currency::*},
     orders::{execution_v1::OrderActionV1, lifecycle_v1::ReportAdmissionV1},
@@ -54,13 +54,8 @@ impl CarrySessionV1 {
         if !reductions.is_empty() {
             return Err(FinancialErrorV1::InvalidInput("recorded reduce-only checkpoint execution lacks its position posting"));
         }
-        for posting in &self.account.postings {
-            if spot_reductions.get(&posting.operation_id) == Some(&(posting.account, posting.currency))
-                && posting.bucket == BalanceBucketV1::Available && (posting.before_count < 0 || posting.after_count < 0)
-            {
-                return Err(FinancialErrorV1::InvalidInput("recorded spot reduce-only checkpoint execution exceeded owned base"));
-            }
-        }
+        validate_spot_reduction_postings(&self.account,&spot_reductions,
+            "recorded spot reduce-only checkpoint execution exceeded owned base")?;
         self.validate_revised_reduce_only_checkpoint()
     }
 }

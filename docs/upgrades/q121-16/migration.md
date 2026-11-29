@@ -1,6 +1,14 @@
 # Q121 Candidate Migration And Capability Boundaries
 
 
+## Native revised spot reduce-only funding and restore /75
+
+Recorded spot and with-orders spot corrections require
+`order_revised_spot_reduce_integrity_v1`. Retain the original tape and
+correct any conflicting ownership or fee inputs before using a revised book.
+[Report](REVISED_SPOT_REDUCE_INTEGRITY_REPORT.md) and [result](revised_spot_reduce_integrity_result.json).
+
+
 ## Native recorded spot reduce-only funding and restore /74
 
 Recorded spot reports and recorded spot stream restore require

@@ -22,11 +22,16 @@ impl CarrySessionV1 {
     pub(super) fn validate_revised_reduce_only(
         &self, preview: &FinancialPreviewV1,
     ) -> FinancialResult<()> {
-        let fills = self.account.restated_fill_positions(preview)?;
-        if fills.is_empty() {
+        let (fills, unfunded_spot) = self.account.restated_reduction_evidence(preview)?;
+        if fills.is_empty() && unfunded_spot.is_empty() {
             return Ok(());
         }
         let roots = self.owned_reduction_roots();
+        if unfunded_spot.iter().any(|id| roots.contains(id)) {
+            return Err(FinancialErrorV1::InvalidInput(
+                "fill correction would invalidate an owned spot reduce-only execution",
+            ));
+        }
         for (fill, before) in fills {
             if let FinancialOperationKindV1::PositionFill { lots, .. } = fill.kind
                 && roots.contains(&fill.operation_id) && !reduction_fits(before.lots, lots)
@@ -61,6 +66,45 @@ impl CarrySessionV1 {
                 ));
             }
         }
-        Ok(())
+        let spots = revised.history.iter().filter_map(|operation| match operation.kind {
+            FinancialOperationKindV1::SpotFill { account, base, base_count, .. }
+                if base_count < 0 && roots.contains(&operation.operation_id) => {
+                    Some((operation.operation_id, (account, base)))
+                }
+            _ => None,
+        }).collect();
+        validate_spot_reduction_postings(revised, &spots,
+            "checkpoint restatement would invalidate an owned spot reduce-only execution")
     }
+}
+
+pub(super) fn validate_spot_reduction_postings(
+    account: &FinancialAccountV1, reductions: &BTreeMap<u64, BalanceKeyV1>, reason: &'static str,
+) -> FinancialResult<()> {
+    if reductions.is_empty() {
+        return Ok(());
+    }
+    let mut available: BTreeMap<_, _> = reductions.values().map(|&key| {
+        (key, account.opening.balances.get(&key).map_or(0, |balance| balance.available))
+    }).collect();
+    let mut seen = BTreeSet::new();
+    for posting in &account.postings {
+        let reduction = reductions.get(&posting.operation_id);
+        if let Some(key) = reduction
+            && seen.insert(posting.operation_id) && available[key] < 0
+        {
+            return Err(FinancialErrorV1::InvalidInput(reason));
+        }
+        let key = (posting.account, posting.currency);
+        if posting.bucket == BalanceBucketV1::Available && let Some(balance) = available.get_mut(&key) {
+            *balance = posting.after_count;
+            if reduction == Some(&key) && *balance < 0 {
+                return Err(FinancialErrorV1::InvalidInput(reason));
+            }
+        }
+    }
+    if seen.len() != reductions.len() {
+        return Err(FinancialErrorV1::InvalidInput("reduce-only checkpoint lacks native spot postings"));
+    }
+    Ok(())
 }

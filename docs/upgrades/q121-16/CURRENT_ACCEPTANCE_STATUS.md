@@ -1,6 +1,14 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
 
+## Native revised spot reduce-only funding and restore /75
+
+Native corrections preserve the funding of linked spot reduce-only fills
+using native balances and each order’s reserve in the revised book. Audited
+restore checks the original and revised base postings before publication.
+[Report](REVISED_SPOT_REDUCE_INTEGRITY_REPORT.md) and [result](revised_spot_reduce_integrity_result.json).
+
+
 ## Native recorded spot reduce-only funding and restore /74
 
 Native recorded spot reduce-only execution requires actual base and its own

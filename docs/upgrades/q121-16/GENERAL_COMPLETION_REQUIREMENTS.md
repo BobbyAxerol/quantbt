@@ -402,3 +402,10 @@ Native recorded spot reduce-only execution requires actual base and its own
 reservation at commit, including any positive base fee. Audited restore
 checks the original base postings before publishing state.
 [Report](RECORDED_SPOT_REDUCE_INTEGRITY_REPORT.md) and [result](recorded_spot_reduce_integrity_result.json).
+
+### Native revised spot reduce-only funding and restore /75
+
+Native corrections preserve the funding of linked spot reduce-only fills
+using native balances and each order’s reserve in the revised book. Audited
+restore checks the original and revised base postings before publication.
+[Report](REVISED_SPOT_REDUCE_INTEGRITY_REPORT.md) and [result](revised_spot_reduce_integrity_result.json).

@@ -152,16 +152,8 @@ impl CarrySessionV1 {
                     return invalid("recorded reduce-only execution exceeds the current owned position");
                 }
             }
-            FinancialOperationKindV1::SpotFill { account, base, base_count, .. } => {
-                let state = self.account.state();
-                let available = state.balances.get(&(account, base)).map_or(0, |row| row.available);
-                let held = order.reservation_id.and_then(|id| state.reservations.get(&id))
-                    .filter(|reservation| reservation.account == account)
-                    .and_then(|reservation| reservation.remaining.iter().find(|row| row.currency == base))
-                    .map_or(0, |row| row.count);
-                let fee = fact.fees.iter().filter(|fee| fee.currency == base && fee.count > 0)
-                    .map(|fee| i128::from(fee.count)).sum::<i128>();
-                if base_count >= 0 || available < 0 || i128::from(available) + i128::from(held) < fee - i128::from(base_count) {
+            FinancialOperationKindV1::SpotFill { .. } => {
+                if !self.account.spot_reduction_funded(fact, order.reservation_id) {
                     return invalid("recorded spot reduce-only execution exceeds owned base and its reservation");
                 }
             }

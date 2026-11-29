@@ -48,9 +48,11 @@ impl FinancialAccountV1 {
             return Err(FinancialErrorV1::UnsupportedCorrection);
         }
         replacements.insert(target, replacement.clone());
-        let position_key = match replacement.kind {
-            FinancialOperationKindV1::PositionFill { account, instrument, .. } => Some((account, instrument)),
-            _ => None,
+        let (position_key, affected_account) = match replacement.kind {
+            FinancialOperationKindV1::PositionFill { account, instrument, .. } => (Some((account, instrument)), Some(account)),
+            FinancialOperationKindV1::SpotFill { account, .. }
+            | FinancialOperationKindV1::Fee { account } => (None, Some(account)),
+            _ => (None, None),
         };
         let mut restated = FinancialAccountV1::new(
             Arc::clone(&self.plan),
@@ -91,6 +93,12 @@ impl FinancialAccountV1 {
             // observed parent resource/remainder decisions. A void must still
             // execute the original terminal release, including a zero-fee bust.
             fact.reservation = original.reservation.clone();
+            if matches!(fact.kind, FinancialOperationKindV1::SpotFill { account, base_count, .. }
+                if Some(account) == affected_account && base_count < 0)
+                && !restated.spot_reduction_funded(&fact, fact.reservation.as_ref().map(|reservation| reservation.id))
+            {
+                journal.restated_unfunded_spot_fills.push(fact.operation_id);
+            }
             // This is the restated accounting lens, not a synthetic historical
             // decision vintage. Only the immutable correction retains receive time.
             fact.available_at = original.available_at;

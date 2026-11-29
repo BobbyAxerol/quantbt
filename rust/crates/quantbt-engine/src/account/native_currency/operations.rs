@@ -511,6 +511,22 @@ impl FinancialAccountV1 {
         Ok(())
     }
 
+    pub(crate) fn spot_reduction_funded(
+        &self, operation: &FinancialOperationV1, reservation_id: Option<u64>,
+    ) -> bool {
+        let FinancialOperationKindV1::SpotFill { account, base, base_count, .. } = operation.kind else {
+            return false;
+        };
+        let available = self.state.balances.get(&(account, base)).map_or(0, |row| row.available);
+        let held = reservation_id.and_then(|id| self.state.reservations.get(&id))
+            .filter(|reservation| reservation.account == account)
+            .and_then(|reservation| reservation.remaining.iter().find(|row| row.currency == base))
+            .map_or(0, |row| row.count);
+        let fee = operation.fees.iter().filter(|fee| fee.currency == base && fee.count > 0)
+            .map(|fee| i128::from(fee.count)).sum::<i128>();
+        base_count < 0 && available >= 0 && i128::from(available) + i128::from(held) >= fee - i128::from(base_count)
+    }
+
     pub(super) fn spend(
         &self,
         journal: &mut FinancialJournalV1,
