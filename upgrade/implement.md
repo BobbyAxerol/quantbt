@@ -63829,8 +63829,8 @@ local phase in this package.
 <a id="ri-local-closure-4x5"></a>
 ### RI local closure follow-up — Four phases, twenty steps
 
-**Status** `APPROVED / IN_PROGRESS`. All four phases and twenty local
-steps have advance approval. Prior acceptance is RI `3674722` on
+**Status** `SCOPED_COMPLETE / ORIGINAL_GATES_OPEN`. All four phases and
+twenty approved local steps have verified dispositions and separate commits. Prior acceptance is RI `3674722` on
 Q121 /62. Use existing authorized source, retained archives and
 independent technical controls. Holdout, new rights, financial replay,
 optimizer, CI, merge and release each require separate approval.
@@ -63981,3 +63981,50 @@ Phase 4, which has advance approval.
 registered outputs. Submit further evidence, replay or optimizer,
 independent RI-F and final CI/merge/release decisions in the recorded
 approval order. [RI-12](#ri-12) · [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Admission.** RI `53b0588` and current Q121 terminal /66
+`b79e920`. Compare the next Q121 hedged-expiry work before baseline,
+verification and commit. It shares received-clock and native risk
+semantics. Q121 owns that producer. RI owns these five guide controls
+and the final local acceptance. Layer terminal Q121 first in an
+isolated index. Run the same affected tests and collect exact
+integrated and installed origins, legacy report identities, rollback
+and fixed Quick parity. Record the full 216-row disposition, exact
+evidence, measured resource use and exit gaps. One worker, 96 MiB
+incremental including at most 16 MiB retained, 1 GiB RSS, 240s per
+command and a 5 GiB reserve. Review only the current lane's isolated
+Git, source, build, offline extracts and test scratch.
+
+**Synchronized terminal tail.** During Phase 4, Q121 /67
+`35f0eb8` published verified opposite physical expiry and durable
+continuation. Its tail changes docs, a Q121 test file and the
+separate plan hunk. Verify unchanged executable and package blobs
+on the exact independently composed /67 tree. Reuse identical
+producer artifacts, rerun the affected RI suite and verify /67
+owner outcome and callback receipts. Next Q121 hedge and package
+claims remain with the producer.
+
+
+**Local exit recorded.** Steps 16–20 are `SCOPED_COMPLETE`. All
+20 approved local steps have audited dispositions. The exact /67
+candidate `cb60b2c` uses unchanged /66 executable source and
+artifacts. The same 150 cases passed on source and both exact offline
+installed targets. The direct/rebuilt wheels match by SHA-256.
+Rollback preserves the three prior dossier identities, version-one
+response and WFO defaults. Fixed Quick retains 7,170 identical
+bytes. The matrix carries 206 scoped and ten unestablished rows.
+Final cleanup reverified 298 protected paths and zero scratch.
+
+Original native and custody gaps, the joint slot gate and the
+ten zero-look RI-F bindings remain open. The Q121 imported history,
+partition, action receipt and FX edits are in flight on the parallel
+branch. Q121 owns those contracts. The shared plan hunks are disjoint.
+Stage the next accepted producer first and rerun affected RI checks.
+Broader public WFO/native,
+campaign and model qualification remain technical debt. The owner
+requests and approval order are in the handoff. No further local
+phase is part of this package. New data rights, replay, optimizer,
+holdout, CI, merge and release require their separate approvals.
+[Phase report](../docs/upgrades/ri/ri-local-closure-p04-acceptance.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-local-closure-p04-acceptance.json) ·
+[Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json)

@@ -1959,6 +1959,35 @@
         "verification.byte_identical_wheels": true,
         "verification.benchmark.output.retained_output_bytes": 7170
       }
+    },
+    "local-closure-4x5-installed": {
+      "receipt": "docs/upgrades/ri/ri-local-closure-p04-acceptance.json",
+      "receipt_sha256": "673493990269ba6ec474d84b5af700cdedcbf4a87e4b3176f5556899a7dea069",
+      "source_artifact_pins": {
+        "baseline": {
+          "q121": "35f0eb83f4470e3d46686c31c915cef0bad76997",
+          "source": "cb60b2ccebecd3a4fcccedb0de36cca9f9769f7f",
+          "tree": "93b9a3c2a9004790958dea09989d9aa760d98284"
+        },
+        "artifacts": {
+          "wheel": "b962b9b49032be05757a3658f2f5ee45312733349ca4d72429ba767eb07cb9bd",
+          "sdist": "eb5f532c95c7d485275434fd6442906134a0dc0aae73a03ee4130ebc26f21faf",
+          "sdist-wheel": "b962b9b49032be05757a3658f2f5ee45312733349ca4d72429ba767eb07cb9bd"
+        }
+      },
+      "path": "ResearchDecisionReport.compare_regime_representations and Quick/APF and regime geometry diagnostics",
+      "contract_profile": "Terminal /67 equivalent executable on development and sparse authorized calendar controls",
+      "data_role": "Registered local development controls and authorized historical owner readback",
+      "oracle": "Injected feature/response errors, literal variance and ridge estimates, three seeded null cohorts and exact sparse state roster",
+      "observed": "150 matching cases in three environments and exact legacy and retention parity",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_COMPLETE",
+        "package.final_test_count": 150,
+        "coverage.after.SCOPED": 206,
+        "coverage.after.NOT_ESTABLISHED": 10,
+        "verification.same_test_ids": true
+      }
     }
   },
   "requirements": [
@@ -3385,9 +3414,11 @@
       ],
       "expected": "Feature vs response residual injected error; similarity uses origin context",
       "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "local-closure-4x5-installed"
+      ],
       "open_items": {
         "owners": [
           "RI-07"
@@ -3398,7 +3429,8 @@
         "prior_open_receipts": [
           "ri-07-evidence-report"
         ],
-        "response_scope": "Matched full-source and label-response contrasts are verified for one fixed interaction; feature and response residual segmentation and similarity with original policy outcomes remain open."
+        "response_scope": "Matched full-source and label-response contrasts are verified for one fixed interaction; feature and response residual segmentation and similarity with original policy outcomes remain open.",
+        "installed_local_closure_scope": "Six feature-selected neighbors at weight .75, prediction .02. Injected target error .07 changes the mature residual and leaves weights and prediction invariant."
       }
     },
     {
@@ -4886,9 +4918,11 @@
       ],
       "expected": "Sparse long-horizon events, cached context invalidation on source/model/roles, no finance or state reset",
       "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "local-closure-4x5-installed"
+      ],
       "open_items": {
         "owners": [
           "RI-02",
@@ -4899,7 +4933,8 @@
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
         "prior_open_receipts": [],
-        "frozen_runtime_scope": "Checkpoint and current rights controls pass for one bounded retained bank. Sparse long-horizon streams and full cache qualification remain open."
+        "frozen_runtime_scope": "Checkpoint and current rights controls pass for one bounded retained bank. Sparse long-horizon streams and full cache qualification remain open.",
+        "installed_local_closure_scope": "156 weekly intervals across three years, four supported state periods and 152 unknown. Source revision invalidates cached monetary rows; model revision and role changes requalify context even with a warm canonical panel."
       }
     },
     {
@@ -5734,9 +5769,11 @@
       ],
       "expected": "Main state effect without rank reversal; predictive classifier can have zero adaptive value",
       "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "local-closure-4x5-installed"
+      ],
       "open_items": {
         "owners": [
           "RI-06",
@@ -5746,7 +5783,8 @@
           "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open.",
           "RI-07": "Forward population and inference outside synthetic/development scope remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "installed_local_closure_scope": "Two-state variance .01, zero interaction and rank reversals, zero hindsight switch gap. Known state and identical relative value across 24 later origins."
       }
     },
     {
@@ -5759,9 +5797,11 @@
       ],
       "expected": "Rank reversal in hindsight but origin context uninformative; no validated predictive edge; seeded aggregate control",
       "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "local-closure-4x5-installed"
+      ],
       "open_items": {
         "owners": [
           "RI-07",
@@ -5771,7 +5811,8 @@
           "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
           "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "installed_local_closure_scope": "Complete hindsight rank reversal and .025 hindsight gap. Three frozen balanced seeds each give 24 outer groups and .5 concordance in each active response arm."
       }
     },
     {
@@ -5815,9 +5856,11 @@
       ],
       "expected": "Origin context predicts relative outcome without future regime label; response-first workflow; no forced model",
       "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "local-closure-4x5-installed"
+      ],
       "open_items": {
         "owners": [
           "RI-05",
@@ -5827,7 +5870,8 @@
           "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
           "RI-07": "Forward population and inference outside synthetic/development scope remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "installed_local_closure_scope": "A known feature predicts the sign of a matched relative economic result without future state labels. Full-source concordance 1.0 and an independently computed shrinkage loss."
       }
     },
     {
