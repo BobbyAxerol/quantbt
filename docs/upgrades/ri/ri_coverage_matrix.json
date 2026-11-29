@@ -2293,6 +2293,47 @@
         "source_crossfit_control.oversized_candidate_score_calls": 0,
         "source_crossfit_control.exact_size_refusal": true
       }
+    },
+    "q121-82-imported-product-native-preflight": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-82.json",
+      "receipt_sha256": "8f516ca653f8e006f143b4b76d41afa587e86ec4fbba53b499ed07bbfced9233",
+      "source_artifact_pins": {
+        "baseline": {
+          "q121": "2badecb329f0c45b81a94850e29d6aea06cd75ca",
+          "source": "25cae83fc7fc2d334ee82dc8f1fe895e96ac6472",
+          "tree": "c76a10c870b3ddf3ca9e1e38aee5eed259a7e8b7"
+        },
+        "artifacts": {
+          "wheel": "93da95418227348690f88a09ed4c69be5006a645910ac822f9322096162697fe",
+          "sdist": "de4ec72a1a66d1c360ffe4764adccacc0492ed41716841944350ba2df92d0403",
+          "sdist-wheel": "93da95418227348690f88a09ed4c69be5006a645910ac822f9322096162697fe"
+        }
+      },
+      "path": "NativeFinancialStreamSessionV2 and sealed V6 product boundary",
+      "contract_profile": "Q121 /82 recorded imported-product root, append and restore",
+      "data_role": "Sealed owner development checkpoints and synthetic installed capability checks",
+      "oracle": "Reject expired imported-product execution before publication. Preserve valid continuation and reject the imported capability on old native before the factory is invoked.",
+      "observed": "Both installed packages enforce the validity of the exact descriptor. The owner archive preserves four early refusals and four restores per consumer.",
+      "level": "REUSE",
+      "exact_receipt_pointers": {
+        "status": "QUALIFIED_LOCAL_82_BOTH_DISTRIBUTIONS_RELEASE_GATED",
+        "tests.source.passed": 205,
+        "tests.wheel.passed": 205,
+        "tests.sdist-wheel.passed": 205,
+        "package.unchanged_members": 819,
+        "package.both_wheels_identical": true,
+        "owner_scope.original_checkpoint_identities": 8,
+        "owner_scope.total_dispositions": 24,
+        "owner_scope.processed_live_suffix_fills": [
+          0,
+          0
+        ],
+        "installed_native.wheel.imported_product_gate.new.imported_factory_calls": 1,
+        "installed_native.wheel.imported_product_gate.old.imported_factory_calls": 0,
+        "installed_native.sdist-wheel.imported_product_gate.new.imported_product_capability": "PASS",
+        "installed_native.sdist-wheel.imported_product_gate.old.imported_product_capability": "REJECTED_REQUIRED",
+        "bindings.guide_delivery_checks": 29
+      }
     }
   },
   "requirements": [
@@ -5061,7 +5102,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "mode4-pair",
-        "mode4-application"
+        "mode4-application",
+        "q121-82-imported-product-native-preflight"
       ],
       "open_items": {
         "owners": [
@@ -5072,7 +5114,8 @@
           "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open.",
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "imported_product_preflight_scope": "Scoped imported-product owner check preserves real receipts and fails early on invalid expired continuation. Wider original policy evidence remains open."
       }
     },
     {
@@ -7479,7 +7522,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "two-axis-checkpoint"
+        "two-axis-checkpoint",
+        "q121-82-imported-product-native-preflight"
       ],
       "open_items": {
         "owners": [
@@ -7495,7 +7539,8 @@
         "prior_open_receipts": [
           "ri-03-quick-report"
         ],
-        "axis_scope": "Four/eight-hour calendar and hard-state confirmation qualify. Other state estimators and broader provider/resume tuples remain open."
+        "axis_scope": "Four/eight-hour calendar and hard-state confirmation qualify. Other state estimators and broader provider/resume tuples remain open.",
+        "imported_product_preflight_scope": "Scoped installed compatibility check refuses an older native descriptor before ownership starts. The current archive includes both safe restore and invalid product refusal."
       },
       "guide_gate": "P1"
     },
@@ -8480,7 +8525,8 @@
       "evidence": [
         "baseline",
         "mode5-inventory",
-        "follow-on-frozen-mode5-runtime"
+        "follow-on-frozen-mode5-runtime",
+        "q121-82-imported-product-native-preflight"
       ],
       "open_items": {
         "owners": [
@@ -8494,7 +8540,8 @@
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
         "prior_open_receipts": [],
-        "frozen_runtime_scope": "Exact read-side checkpoint resumes only unprocessed attempts; full provider/evaluator/sampler runtime state needs its original owner."
+        "frozen_runtime_scope": "Exact read-side checkpoint resumes only unprocessed attempts; full provider/evaluator/sampler runtime state needs its original owner.",
+        "imported_product_preflight_scope": "Scoped native imported-product resume includes processed and pending cases and observable work. Independent provider and sampler tuple qualification remains open."
       },
       "guide_gate": "P1"
     },

@@ -65326,6 +65326,44 @@ native consumer reruns remain open on /82 under steps 56–58.
 [Producer report](../docs/upgrades/ri/ri-full-closure-p12-producer-82.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-producer-82.json)
 
+**Phase 12 /82 package admission.** Compose RI `2683a06` on the
+committed Q121 terminal `2badecb` in an isolated index. Q121's
+working FX changes overlap `financial_action_import.py` at the
+producer contract. They remain in the Q121 worktree. RI owns the
+consumer and evidence checks. The shared plan hunks are disjoint.
+Verify precisely the two producer Python deltas relative to the
+cross-fit-qualified /81 package. Build the direct wheel, sdist and
+rebuilt wheel offline. Rerun the 205-case roster on source and both
+installed packages. Check the new imported-product handshake, the
+existing /81 restatement controls and the /81 native mismatch on
+both installed packages with their exact binaries. Verify legacy
+dossiers, response and default parity, plus the prior rollback.
+Use one worker, 1 GiB RSS and 240 seconds per command. Allow
+88 MiB incremental disk including 12 MiB retained, with 5 GiB
+free reserve. Inventory the isolated index, object store and source,
+build and extraction, one core and one native installation at a time,
+pytest and synthetic evidence scratch, and command caches. Retire
+them serially and preserve exact artifacts, test and owner receipts.
+This work uses no new financial execution, optimizer or holdout.
+[Installed qualification guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+[Producer pins](../docs/upgrades/ri/ri-full-closure-p12-producer-82.json)
+
+**Phase 12 /82 package exit.** Candidate `25cae83` has the same
+205 passing cases on synchronized source, the direct wheel and the
+sdist-rebuilt wheel. Both wheels are byte-identical. Two of 821 core
+members change from the /81 cross-fit tuple. Both packages retain
+the previous restatement controls and forward the imported prefix
+through the /82 native descriptor. Both return a typed capability
+refusal with zero imported factory calls on /81 native. Recorded
+owner checkpoint evidence retains its exact scope. Legacy and
+rollback readbacks pass. The source map preserves 37 symbols,
+and 29 guide items retain open final signoffs. The 216-row matrix
+links the package evidence to `INT-07`, `V12-30` and `V12-58`.
+Cleanup reverified 181 paths and left zero scratch. The in-flight /83
+FX boundary, final owner freeze and release gates remain open.
+[Installed /82 report](../docs/upgrades/ri/ri-full-closure-p12-installed-82.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-82.json)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
@@ -65361,11 +65399,10 @@ follow-up binds the recognition and settlement control to exact native
 postings and receipt clocks. Remaining actual pilot evidence and
 independent usability stay at 48 and 50.
 Phase 11 qualifies the frozen metadata and local rehearsal, with zero
-real looks and steps 53–54 gated. Phase 12 qualifies all three local
-core consumers and the applicable native pair on the /81 tuple. Its
-follow-up qualifies the cross-fit budget change on all three consumers.
-The /82 imported-product terminal and 24 producer dispositions are
-verified for affected reruns.
+real looks and steps 53–54 gated. Phase 12 qualifies the /81 cross-fit
+budget change. The /82 successor qualifies all three current consumers,
+the two native capability dispositions and 24 scoped owner checkpoints.
+The /83 FX changes remain in progress under Q121 ownership.
 The /80 producer evidence retains its /79 package equivalence.
 The archived rollback and earlier /72–/80 work remain bound. The final
 owner freeze, evidence and release remain open at steps 56–60.
@@ -65399,6 +65436,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 12 /81 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-81.md) ·
 [Phase 12 /81 installed cross-fit successor](../docs/upgrades/ri/ri-full-closure-p12-crossfit-package-81.md) ·
 [Phase 12 /82 producer readback](../docs/upgrades/ri/ri-full-closure-p12-producer-82.md) ·
+[Phase 12 /82 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-82.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
