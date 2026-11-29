@@ -232,13 +232,7 @@ def test_tampered_archive_spends_attempt_and_receipt_detects_tamper(tmp_path):
         ledger.read(plan, rights, now_ns=plan.cutoff_ns)
 
 
-def test_independent_requires_authenticated_external_owner_and_reviewer(tmp_path):
-    archive = tmp_path / "archive"
-    plan, rights = freeze(archive, role="independent_holdout")
-    ledger = ConfirmationLedger(tmp_path)
-    now = plan.cutoff_ns
-    with pytest.raises(PermissionError, match="authenticated"):
-        ledger.run(plan, rights, now_ns=now, archive=archive, execute_arm=never_read)
+def _independent_fixture_grant(plan, rights):
     owner = Record.of(dict(schema="quantbt.ri.untouched_attestation.v1", signer=plan.owner,
         plan_id=plan.identity, source_id=plan.source.identity, untouched=True, prior_outcome_looks=0,
         no_development_selection=True))
@@ -246,7 +240,31 @@ def test_independent_requires_authenticated_external_owner_and_reviewer(tmp_path
         plan_id=plan.identity, source_id=plan.source.identity, grant_id=rights.access.identity,
         issued_ns=rights.issued_ns, expires_ns=rights.expires_ns, owner_receipt_id=owner.identity,
         independent_of_policy_selection_and_outcomes=True))
-    exact = replace(rights, owner_receipt=owner, reviewer_receipt=reviewer)
+    return replace(rights, owner_receipt=owner, reviewer_receipt=reviewer)
+
+
+def _seal_fixture_terminal(ledger, plan, rights):
+    # Seed fixture metadata directly. No archive or evaluator is involved.
+    name, booking = ledger._booking(plan, rights)
+    with ledger._store() as descriptor:
+        ledger._seal(descriptor, name + ".start.json", booking)
+        terminal = ledger._seal(descriptor, name + ".end.json", booking | {
+            "status": "SEALED", "scope": "INDEPENDENT_REVIEW_REQUIRED", "result": {"verdict": "INCONCLUSIVE"},
+        })
+    reviewed = Record.of(dict(schema="quantbt.ri.independent_confirmation_review.v1", signer=plan.reviewer,
+        plan_id=plan.identity, look_receipt_id=terminal.identity, verdict="INCONCLUSIVE"))
+    return name, terminal, reviewed
+
+
+def test_independent_requires_authenticated_external_owner_and_reviewer(tmp_path):
+    archive = tmp_path / "archive"
+    plan, rights = freeze(archive, role="independent_holdout")
+    ledger = ConfirmationLedger(tmp_path)
+    now = plan.cutoff_ns
+    with pytest.raises(PermissionError, match="authenticated"):
+        ledger.run(plan, rights, now_ns=now, archive=archive, execute_arm=never_read)
+    exact = _independent_fixture_grant(plan, rights)
+    owner, reviewer = exact.owner_receipt, exact.reviewer_receipt
     with pytest.raises(PermissionError, match="authenticated"):
         ledger.run(plan, exact, now_ns=now, archive=archive, execute_arm=never_read)
     trusted_fixture = {owner.identity: plan.owner, reviewer.identity: plan.reviewer}
@@ -265,14 +283,7 @@ def test_independent_requires_authenticated_external_owner_and_reviewer(tmp_path
 
     # Simulate an already-sealed metadata receipt to check signer binding.
     # This test leaves the fixture archive unopened.
-    name, booking = ledger._booking(plan, exact)
-    with ledger._store() as descriptor:
-        ledger._seal(descriptor, name + ".start.json", booking)
-        terminal = ledger._seal(descriptor, name + ".end.json", booking | {
-            "status": "SEALED", "scope": "INDEPENDENT_REVIEW_REQUIRED", "result": {"verdict": "INCONCLUSIVE"},
-        })
-    reviewed = Record.of(dict(schema="quantbt.ri.independent_confirmation_review.v1", signer=plan.reviewer,
-        plan_id=plan.identity, look_receipt_id=terminal.identity, verdict="INCONCLUSIVE"))
+    _, terminal, reviewed = _seal_fixture_terminal(ledger, plan, exact)
     altered = Record.of(reviewed.data | {"look_receipt_id": "b"*64})
     trusted_fixture[reviewed.identity] = plan.reviewer
     with pytest.raises(PermissionError, match="exact evaluation"):
@@ -291,6 +302,56 @@ def test_independent_requires_authenticated_external_owner_and_reviewer(tmp_path
     renewed.require(plan, exact.expires_ns, authenticate)
     with pytest.raises(PermissionError, match="bound to another plan, source or grant"):
         ledger.seal_review(plan, renewed, reviewed, now_ns=exact.expires_ns, authenticate=authenticate)
+
+
+@pytest.mark.parametrize("replacement", ("directory", "symlink", "absent"))
+def test_review_refuses_replaced_ledger_and_can_use_exact_restore(tmp_path, monkeypatch, replacement):
+    from quantbt.diagnostics.decisions import confirmation
+
+    monkeypatch.setattr(confirmation, "open_root", never_read)
+    archive = tmp_path / "archive"
+    plan, grant = freeze(archive, role="independent_holdout")
+    rights = _independent_fixture_grant(plan, grant)
+    directory, detached, alternate = (tmp_path / name for name in ("ledger", "detached", "alternate"))
+    directory.mkdir()
+    alternate.mkdir()
+    ledger = ConfirmationLedger(directory)
+    name, terminal, reviewed = _seal_fixture_terminal(ledger, plan, rights)
+    original = {path.name: path.read_bytes() for path in directory.iterdir()}
+    review_path = name + ".review.json"
+    trusted = {rights.owner_receipt.identity: plan.owner, rights.reviewer_receipt.identity: plan.reviewer,
+               reviewed.identity: plan.reviewer}
+
+    def authenticate_and_replace(receipt):
+        if receipt == reviewed:
+            directory.rename(detached)
+            if replacement == "directory":
+                directory.mkdir()
+            elif replacement == "symlink":
+                directory.symlink_to(alternate, target_is_directory=True)
+        return trusted.get(receipt.identity)
+
+    with pytest.raises(PermissionError, match="ledger directory changed during review"):
+        ledger.seal_review(plan, rights, reviewed, now_ns=plan.cutoff_ns, authenticate=authenticate_and_replace)
+    assert not (directory / review_path).exists() and not (alternate / review_path).exists()
+    assert {path.name: path.read_bytes() for path in detached.iterdir()} == original
+
+    if replacement == "directory":
+        directory.rmdir()
+    elif replacement == "symlink":
+        directory.unlink()
+    detached.rename(directory)
+    def authenticate(receipt):
+        return trusted.get(receipt.identity)
+
+    assert ledger.read(plan, rights, now_ns=plan.cutoff_ns, authenticate=authenticate) == terminal
+    with pytest.raises(PermissionError, match="already spent"):
+        ledger.run(plan, rights, now_ns=plan.cutoff_ns, archive=archive, execute_arm=never_read,
+                   authenticate=authenticate)
+    saved = ledger.seal_review(plan, rights, reviewed, now_ns=plan.cutoff_ns, authenticate=authenticate)
+    assert saved.data["look_receipt_id"] == terminal.identity and (directory / review_path).is_file()
+    with pytest.raises(FileExistsError):
+        ledger.seal_review(plan, rights, reviewed, now_ns=plan.cutoff_ns, authenticate=authenticate)
 
 
 def test_registered_net_uncertainty_uses_all_origin_groups(tmp_path):

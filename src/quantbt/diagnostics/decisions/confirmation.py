@@ -288,9 +288,12 @@ class ConfirmationLedger:
         rights.require(plan, now_ns, authenticate)
         name, booking = self._booking(plan, rights)
         with self._store() as fd:
-            if self._read(fd, name + ".start.json") != booking:
-                raise PermissionError("the stored look is bound to another plan, source or grant")
-            terminal = self._read(fd, name + ".end.json")
+            return self._read_booked_terminal(fd, name, booking)
+
+    def _read_booked_terminal(self, fd, name, booking):
+        if self._read(fd, name + ".start.json") != booking:
+            raise PermissionError("the stored look is bound to another plan, source or grant")
+        terminal = self._read(fd, name + ".end.json")
         if any(terminal.get(k) != v for k, v in booking.items()) or terminal.get("status") not in {"FAILED", "SEALED"}:
             raise ValueError("terminal confirmation receipt does not match the booked look")
         return Record.of(terminal)
@@ -299,15 +302,23 @@ class ConfirmationLedger:
         """Bind the external review to the exact result without reopening the archive."""
         if plan.synthetic:
             raise PermissionError("synthetic rehearsals are ineligible for independent review")
-        terminal = self.read(plan, rights, now_ns=now_ns, authenticate=authenticate)
-        result = terminal.data
-        if result["status"] != "SEALED":
-            raise ValueError("terminal evaluation result required before scientific review")
-        expected = dict(schema="quantbt.ri.independent_confirmation_review.v1", signer=plan.reviewer,
-            plan_id=plan.identity, look_receipt_id=terminal.identity, verdict=result["result"]["verdict"])
-        if (reviewer_receipt != Record.of(expected)
-                or authenticate(reviewer_receipt) != plan.reviewer):
-            raise PermissionError("authenticated independent review of the exact evaluation is required")
-        name, _ = self._booking(plan, rights)
+        rights.require(plan, now_ns, authenticate)
+        name, booking = self._booking(plan, rights)
         with self._store() as fd:
+            terminal = self._read_booked_terminal(fd, name, booking)
+            result = terminal.data
+            if result["status"] != "SEALED":
+                raise ValueError("terminal evaluation result required before scientific review")
+            expected = dict(schema="quantbt.ri.independent_confirmation_review.v1", signer=plan.reviewer,
+                plan_id=plan.identity, look_receipt_id=terminal.identity, verdict=result["result"]["verdict"])
+            if (reviewer_receipt != Record.of(expected)
+                    or authenticate(reviewer_receipt) != plan.reviewer):
+                raise PermissionError("authenticated independent review of the exact evaluation is required")
+            try:
+                current = self.directory.stat(follow_symlinks=False)
+            except (FileNotFoundError, NotADirectoryError) as exc:
+                raise PermissionError("ledger directory changed during review") from exc
+            if not os.path.samestat(current, os.fstat(fd)):
+                raise PermissionError("ledger directory changed during review")
+            # A later path replacement cannot redirect the write away from this descriptor.
             return self._seal(fd, name + ".review.json", expected | {"review_receipt_id": reviewer_receipt.identity})
