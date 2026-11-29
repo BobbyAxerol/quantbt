@@ -65295,6 +65295,37 @@ Final release and original evidence gates remain open.
 [Cross-fit package report](../docs/upgrades/ri/ri-full-closure-p12-crossfit-package-81.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-crossfit-package-81.json)
 
+**Phase 12 /82 producer admission.** Continue step 56 on RI `86b0d0b`
+and Q121 terminal `2badecb`. Verify the parent link, publication
+delta, native/core artifacts, eight original checkpoint identities,
+24 cross-consumer outcomes and old-native rejection from exact owner
+receipts. Q121 owns sealed predecessor product authority at root,
+append and restore, plus readback before finalization. Its in-flight
+FX work also touches `financial_action_import.py`. Use committed
+/82 bytes for producer source and package verification. RI owns
+evidence joins and diagnostic consumers. RI and Q121 executable
+surfaces are disjoint and the shared plan hunks are disjoint.
+Use one worker, 256 MiB RSS, 90 seconds and 4 MiB retained disk with
+5 GiB reserve. Inventory zero build, install or scratch. Treat binary
+checkpoints and prefix objects as bytes for verification. Preserve
+all original failures and holdout restrictions. The next package
+stage composes /82 first and reruns the 205-case suite, affected
+native handshakes, selected readback and rollback on exact artifacts.
+The Q121 owner report is `docs/upgrades/q121-16/IMPORTED_V6_PRODUCT_PREFLIGHT_REPORT.md`
+at `2badecb`.
+[Acceptance guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Phase 12 /82 producer readback exit.** Verified eight original
+checkpoint identities and 24 owner results across three consumers.
+Each consumer retains four early refusals and four restores. Valid
+processed checkpoints add zero fills and retain receipts 46 and 49.
+The older native module has two typed no-work capability refusals.
+The producer artifact and source pins qualify /82 for RI composition.
+Cleanup reverified 33 pins with zero scratch. The 205-case package and
+native consumer reruns remain open on /82 under steps 56–58.
+[Producer report](../docs/upgrades/ri/ri-full-closure-p12-producer-82.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-producer-82.json)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
@@ -65333,7 +65364,8 @@ Phase 11 qualifies the frozen metadata and local rehearsal, with zero
 real looks and steps 53–54 gated. Phase 12 qualifies all three local
 core consumers and the applicable native pair on the /81 tuple. Its
 follow-up qualifies the cross-fit budget change on all three consumers.
-The /82 imported-product terminal is available for affected reruns.
+The /82 imported-product terminal and 24 producer dispositions are
+verified for affected reruns.
 The /80 producer evidence retains its /79 package equivalence.
 The archived rollback and earlier /72–/80 work remain bound. The final
 owner freeze, evidence and release remain open at steps 56–60.
@@ -65366,6 +65398,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 12 /80 evidence successor](../docs/upgrades/ri/ri-full-closure-p12-evidence-80.md) ·
 [Phase 12 /81 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-81.md) ·
 [Phase 12 /81 installed cross-fit successor](../docs/upgrades/ri/ri-full-closure-p12-crossfit-package-81.md) ·
+[Phase 12 /82 producer readback](../docs/upgrades/ri/ri-full-closure-p12-producer-82.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
