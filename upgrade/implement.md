@@ -64032,7 +64032,7 @@ holdout, CI, merge and release require their separate approvals.
 <a id="ri-full-closure-12x5"></a>
 ### RI remaining acceptance — Twelve phases, sixty steps
 
-**Status** `APPROVED / PHASE_1_COMPLETE`. The owner approved all
+**Status** `APPROVED / PHASE_2_COMPLETE`. The owner approved all
 60 steps on 29 November 2026 UTC and requested sequential
 execution starting at Phase 1. This plan collects
 the remaining RI engineering, external evidence, scientific and final
@@ -64184,6 +64184,28 @@ Missing and changed originals retain custody status with correct owners.
 [Evidence and clocks guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
 [Prior custody](../docs/upgrades/ri/ri-native-capture-custody.md) ·
 [Owner evidence requests](../docs/upgrades/ri/ri-local-closure-p04-acceptance.md)
+
+**Phase 2 admission.** Start from RI `5df2e2f` and terminal Q121
+/69 with a pinned archive intake. Preserve the /68 imported and /69
+partial-cancel scopes as producer evidence. The parallel recorded-order
+integrity work owns its binding, transport and replay changes. RI owns
+clock-safe catalog and witness joins. Reopen authorized retained scope
+only. Compare exact held bytes and hashes, document blocked candidates
+and process the inherited manifest from artifact metadata inside the
+repository. Do not open independent outcomes or workstation files.
+Use one worker, 12 MiB incremental disk with 6 MiB retained, 1 GiB RSS,
+240 seconds per command and a 5 GiB reserve. Only the ignored attempt
+scratch is disposable. Preserve original reports, archive pins and logs.
+
+**Local exit recorded.** Steps 6–10 are `SCOPED_COMPLETE`. Verified
+the ten account windows, 38 observer labels, 12 exact capture rows,
+eight original resource books and six pilot seals. The original
+250 USD fill and raw cutoff-24 frontier still need their owners.
+The /69 custody chain retains all 15,991 dispositions. The matched
+slot gate stays `PLAN_ONLY`. Cleanup reverified 120 paths and zero
+scratch. Phase 3 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p02-originals.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-originals.json)
 
 <a id="ri-full-closure-p03"></a>
 #### Phase 3 — RI-02/03 clocks, providers and forecast qualification
