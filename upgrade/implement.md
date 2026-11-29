@@ -64540,6 +64540,41 @@ Keep its overall `INCONCLUSIVE` verdict and the distinct native
 identities. Steps 43–45 remain open for the current matched workloads.
 [Producer metadata and artifact pins](../docs/upgrades/ri/ri-full-closure-p12-installed-79.json)
 
+**Phase 9 catalog measurement admission on /79.** Continue step 41 on
+RI `a2939a1` with the exact qualified offline core wheel from Q121
+`0bdf92b`. RI and the shared dossier owner own this read-side selector
+and resource check. The Q121 handoff has no successor and the open
+unified-plan hunk is disjoint. Compare two synthetic catalogs with two
+2 MiB sources each, fixed access and cutoff, and the same 128-reference
+matrix. Run three serial fresh processes per profile. Record raw
+preflight, parse, current-hash verification, repeat matrix serialization
+and detached full reads independently. Check per-source and aggregate
+caps and immature evidence before source access. Verify exact matrix
+and source digests. Use one worker, 256 MiB RSS ceiling, 90 seconds
+per command, and up to 32 MiB incremental disk with 4 MiB retained
+and a 5 GiB reserve. Inventory only the one wheel target, two pairs
+of generated sources and any lane cache scratch. Preserve exact
+wheel, logs and measurements. This is the approved local read-only
+workload measurement. No finance, optimizer or holdout data is needed.
+[Workload guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10)
+
+**Phase 9 catalog measurement exit on /79.** Step 41 qualifies the
+installed 4 MiB synthetic slice. All six runs retained 128 ordered
+values in 42,502 matrix bytes per profile, with exact fresh and
+repeat identities. Three preflight denials stop before source reads.
+Peak RSS reached 181.2 MiB for strings and 235.9 MiB for records,
+within the 256 MiB ceiling. The record profile's median high-water
+increase over post-import baseline was 29.18 MiB at parse and
+63.61 MiB after detached reads. The first harness import assumption
+failed and its log is retained. Cleanup verified 28 protected paths
+with zero scratch. Shared dossier and RI-12 own parsed-memory and
+output limits beyond these shapes and the ambiguous-input contract.
+The matched current WFO and reactive/native workloads at steps 43–45
+still need the producer and applicable run approvals. The proposed
+owner closure sequence remains ready for review.
+[Measurement report](../docs/upgrades/ri/ri-full-closure-p09-installed-catalog-79.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-installed-catalog-79.json)
+
 <a id="ri-full-closure-p10"></a>
 #### Phase 10 — RI-11 installed dossiers, six pilots and independent usability
 
@@ -64988,7 +65023,7 @@ decision where the guide permits a scope limit.
 | Finding | Verification and owner |
 | --- | --- |
 | At the same review cutoff, the response reader previously disclosed the missing target status before its original availability. Phase 3 fixed the equivalent forecast case. Phase 6 verified absence and later observed status share the same earlier report, with missingness recorded when ready. | Repeat earlier-cutoff and completed legacy controls during final qualification. RI-03/07 owns the review clock. [Response source](../src/quantbt/diagnostics/decisions/response_study.py) |
-| Before Phase 9, the shared evidence catalog read and parsed full inputs before consumer-level byte checks. Phase 9 bounded raw intake and measured the response neighbor guard. | Steps 41 and 45. Broader parsed-memory and output bounds still need route-level measurement, with exact bytes and ordering preserved for supported outputs. Shared catalog and RI-12 owners. [Catalog source](../src/quantbt/mode5/dossier/evidence.py) |
+| Phase 9 bounded raw intake and measured the response neighbor guard. On /79, two installed 4 MiB profiles reach 181.2 and 235.9 MiB peak RSS. A full detached read adds a measurable cost for the record profile. | Steps 41 and 45. Broader parsed-memory and output limits still need route-level evidence, with exact bytes and ordering preserved for supported outputs. Shared catalog and RI-12 owners. [Installed catalog measurements](../docs/upgrades/ri/ri-full-closure-p09-installed-catalog-79.md) · [Catalog source](../src/quantbt/mode5/dossier/evidence.py) |
 | The shared catalog silently keeps the last duplicate JSON key. Its pointer resolver also accepts `-1` and `01` as array indices. A source audit reproduced both behaviors with in-memory rows and no disk writes. | Steps 41, 45 and 58. Bind one unambiguous intake and array-pointer contract, verify exact source and installed parity and preserve accepted canonical dossier bytes. Shared dossier and RI-11/12 owners. [Catalog parser](../src/quantbt/mode5/dossier/evidence.py) · [Pointer resolver](../src/quantbt/mode5/dossier/records.py) |
 | The ledger's exclusive booking is scoped to its operator directory. A single canonical ledger is an operating requirement. The exact booked grant also governs review readback and can expire before an independent reviewer seals the result. | Steps 51, 52 and 54. Bind the authoritative ledger and operator to the family and rehearse two workers, crash recovery and review after grant expiry. Verify the approved readback or expiry disposition without new outcome access or a second look. Data access owner, operator and independent reviewer. [Ledger source](../src/quantbt/diagnostics/decisions/confirmation.py) · [Prior operating contract](../docs/upgrades/ri/ri-confirmation-phase-2.md) |
 | The existing interruption control exercises two handles to the same directory. The implementation reopens the configured path for each operation and the booking only identifies its local file. Directory replacement or recovery therefore needs an externally pinned authoritative ledger identity and an exact continuity rule. | Steps 51–52. Qualify continuity across replacement and restoration using an isolated synthetic ledger. Bind who certifies the original claim and how an absent or unverifiable claim stays closed. Data and access owners and operator. [Ledger source](../src/quantbt/diagnostics/decisions/confirmation.py) · [Rehearsal report](../docs/upgrades/ri/ri-full-closure-p11-confirmation.md) |
