@@ -2666,6 +2666,48 @@
         "cleanup.remaining_scratch_bytes": 0,
         "approval.holdout_looks": 0
       }
+    },
+    "q121-90-recorded-revision-frontier": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-90.json",
+      "receipt_sha256": "5e79425a3f3000d40b29820ff33177749bd463a0c0e9c489f236896b3af29215",
+      "source_artifact_pins": {
+        "baseline": {
+          "q121": "e18b584025477ab946ad64d408e0d283b8c1bad1",
+          "source": "7b41af06d74d8ef62565a971118c1f792166b8cc",
+          "tree": "9b880d1336333515ce6c685f34582e9e096ce26e"
+        },
+        "artifacts": {
+          "wheel": "6b7394a645cbeaab027079ee55fc77ac5df181cc3c9136fde5f7bdba9cbd44f7",
+          "sdist": "03d647fe8d951df0bb77e4e31690a4c828ff0d60bf9acfd27c448ac026b2ddbb",
+          "sdist-wheel": "6b7394a645cbeaab027079ee55fc77ac5df181cc3c9136fde5f7bdba9cbd44f7"
+        }
+      },
+      "path": "Native recorded direct and empty stream admission on both installed RI formats",
+      "contract_profile": "Owned recorded linear orders, native revision ordering and predecessor checkpoint continuity",
+      "data_role": "Sealed Q121 producer fixtures and isolated public admission sentinels",
+      "oracle": "The exact predecessor native descriptor refuses recorded routes before a factory; default stream and current-native routes reach the expected sentinels.",
+      "observed": "Both installed formats match the admission decisions and retain exact canonical reports. The producer checkpoint outcomes are separately authenticated.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "QUALIFIED_LOCAL_90_RECORDED_REVISION_FRONTIER_RELEASE_GATED",
+        "tests.source.passed": 209,
+        "tests.wheel.passed": 209,
+        "tests.sdist-wheel.passed": 209,
+        "package.unchanged_members": 819,
+        "package.both_wheels_identical": true,
+        "recorded_revision_admission.wheel.current.direct.isolated.factory_calls": 1,
+        "recorded_revision_admission.wheel.predecessor.direct.isolated.factory_calls": 0,
+        "recorded_revision_admission.sdist-wheel.current.streams.empty_recorded_stream.factory_calls": 1,
+        "recorded_revision_admission.sdist-wheel.predecessor.streams.empty_recorded_stream.factory_calls": 0,
+        "recorded_revision_admission.sdist-wheel.predecessor.streams.default_empty_stream.factory_calls": 1,
+        "owner_scope.packets_per_producer_role.wheel": 8,
+        "owner_scope.processed_valid_replay_fills": 0,
+        "owner_scope.original_checkpoints_reexecuted": 0,
+        "inherited_custody.exact_gap_hashes": 15991,
+        "predecessor_review.open_signoffs": 29,
+        "cleanup.remaining_scratch_bytes": 0,
+        "approval.holdout_looks": 0
+      }
     }
   },
   "requirements": [
@@ -9159,7 +9201,8 @@
         "follow-on-dossier-publication",
         "follow-on-differential-local-qualification",
         "next-local-six-family-usability",
-        "next-local-acceptance-and-custody"
+        "next-local-acceptance-and-custody",
+        "q121-90-recorded-revision-frontier"
       ],
       "open_items": {
         "owners": [
@@ -9176,7 +9219,8 @@
         "mode5_scope": "Only sequential original-endpoint reset readback is qualified. Wider scope remains open.",
         "dossier_publication_scope": "Installed tables, digests and null reasoning all retained. Broader family scope remains open.",
         "differential_scope": "Output-to-verdict chain verified on installed Quick, Research, APF and frozen runtime fixtures; original families remain open.",
-        "next_local_acceptance_scope": "Affected recovery, cross-fit, Quick and APF evidence-to-verdict tests verified on both installations."
+        "next_local_acceptance_scope": "Affected recovery, cross-fit, Quick and APF evidence-to-verdict tests verified on both installations.",
+        "q121_90_recorded_revision_scope": "The two local installations preserve the named output and admission paths. Original observer and application scopes, broader historical equal-clock authority, and final review remain open."
       },
       "guide_gate": "P1",
       "ri01_evidence_refs": [
