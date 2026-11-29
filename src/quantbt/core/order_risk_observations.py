@@ -1,5 +1,5 @@
 """Explicit native order-risk price source; no valuation or timestamp refresh."""
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Literal
 
 RECORDED_RISK_CAPABILITY = "order_recorded_gross_risk_v1"
@@ -101,6 +101,39 @@ def risk_observation_capability(plan):
         OrderRiskObservationPlanV2: "order_risk_observations_v2",
         RecordedOrderRiskObservationPlanV1: RECORDED_RISK_CAPABILITY,
     }.get(type(plan))
+
+
+def validate_recorded_order_risk_continuity(predecessor, successor, opening_at):
+    """Compare the immutable policy as it applies at the successor's frontier."""
+    from .financial_action_cash import require
+
+    first, current = predecessor.order_bundle, successor.order_bundle
+    require(first is not None and current is not None
+            and type(first.risk_observation_plan) is type(current.risk_observation_plan)
+                is RecordedOrderRiskObservationPlanV1
+            and first.initial_risk is not None and current.initial_risk is not None,
+            'imported V6 requires the original recorded order risk policy')
+    require(_recorded_order_risk_policy(first.initial_risk, opening_at)
+            == _recorded_order_risk_policy(current.initial_risk, opening_at),
+            'imported V6 recorded risk policy differs from sealed predecessor')
+    require(_valuation_collateral(predecessor) == _valuation_collateral(successor),
+            'imported V6 valuation collateral policy differs from sealed predecessor')
+
+
+def _recorded_order_risk_policy(risk, at):
+    frame = risk.frame
+    # The engine projects committed prices and honors the template's presence
+    # mask and age caps. Elapsed due horizons collapse to the current time.
+    ages = tuple(tuple(None if price is None else price.maximum_age_ns for price in prices)
+                 for prices in (frame.fx, frame.marks))
+    horizons = tuple(dict.fromkeys(max(horizon, at) for horizon in risk.horizons))
+    rules = replace(risk, frame=replace(frame, as_of=0, fx=(), marks=()), horizons=horizons)
+    return rules, ages
+
+
+def _valuation_collateral(component):
+    count = len(component.currencies)
+    return (component.haircuts or (1.,) * count, component.locked_collateral or (False,) * count)
 
 
 def recorded_linear_product_risk_capabilities(request):

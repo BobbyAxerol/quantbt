@@ -11,9 +11,18 @@ impl CarrySessionV1 {
         if !self.uses_committed_gross_order_risk() || template.frame.as_of != self.frame.as_of {
             return invalid("committed risk report requires live V2 prices at the current frontier");
         }
-        let mut request = template.clone();
+        let mut request = match self.order_execution.as_ref() {
+            Some(orders) if orders.risk_observations
+                == Some(OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1) =>
+            {
+                let original = orders.risk.as_deref()
+                    .ok_or_else(|| FinancialErrorV1::InvalidInput("missing recorded order risk policy"))?;
+                order_risk_request(original, self.frame.as_of)?
+            }
+            _ => template.clone(),
+        };
         request.frame = Self::project_live_risk_frame_v2(
-            &template.frame, &self.frame, self.frame.as_of,
+            &request.frame, &self.frame, self.frame.as_of,
         )?;
         if !self.state.products.managed.is_empty() {
             request.frame = self.product_frame(&self.state, &request.frame, self.frame.as_of);

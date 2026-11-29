@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Imported V6 risk policy continuity /87
+
+Keep the recorded risk policy and its quote coverage when detaching a V6 owner. Use the actual native mark and FX observations to update prices. An older checkpoint with a changed opening policy is rejected.
+[Report](IMPORTED_V6_RISK_POLICY_CONTINUITY_REPORT.md) and [result](imported_v6_risk_policy_continuity_result.json).
+
 ## Imported V6 opening frontier /86
 
 Use a native wheel advertising `financial_imported_opening_frontier_v1`. Successor money events follow the sealed preceding close. Compatible old checkpoints are verified against their original admitted tape and journal.

@@ -1,5 +1,10 @@
 # Current OHLCV execution and reporting matrix
 
+## Imported V6 risk policy continuity /87
+
+The imported V6 stream checks the predecessor’s actual risk and collateral policy before admission. Both isolated and pooled cross controls preserve the sealed profile and read compatible historical checkpoints. General cross-owner risk policy changes remain open.
+[Report](IMPORTED_V6_RISK_POLICY_CONTINUITY_REPORT.md) and [result](imported_v6_risk_policy_continuity_result.json).
+
 ## Imported V6 opening frontier /86
 
 The imported V6 native stream checks the predecessor’s inclusive closing timestamp before a money event can enter or restore the successor. Both margin laws retain next-timestamp execution and compatible historical checkpoints. Same-time detached phasing remains open.

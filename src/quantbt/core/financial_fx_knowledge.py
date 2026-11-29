@@ -8,6 +8,7 @@ from .financial_fx_source import FinancialActionFxSourceV1
 from .financial_action_cash import require
 from .financial_action_plan import FinancialActionPlanV3
 from .financial_replay import FinancialPrice
+from .order_risk_observations import validate_recorded_order_risk_continuity
 from .outcome_source import OutcomeUnavailable
 
 class FinancialFxKnowledgeV1:
@@ -108,10 +109,11 @@ class FinancialFxKnowledgeV1:
                      for currency, event in sorted(self.source_authority.items()))
 
     def validate_successor_opening(self, component):
-        """Check the successor's initial frame against committed prices."""
+        """Check the successor's initial frame and policy against its predecessor."""
         self._validate_successor_marks(component.marks)
         frontier = self.source.segment.binding.executed.request.closing_ns
-        require(len(component.fx) == len(self.source.component.fx),
+        predecessor = self.source.component
+        require(len(component.fx) == len(predecessor.fx),
                 'imported V6 opening FX currency dimensions changed')
         for currency, opening in enumerate(component.fx):
             if self.derived.get(currency):
@@ -129,6 +131,7 @@ class FinancialFxKnowledgeV1:
                     and (float(opening.value).hex(), opening.economic_at, opening.available_at,
                          opening.revision, opening.maximum_age_ns) == expected,
                     'imported V6 opening FX differs from sealed predecessor')
+        validate_recorded_order_risk_continuity(predecessor, component, frontier)
 
     def _validate_successor_marks(self, opening_marks):
         terminal = list(self.source.component.marks)
