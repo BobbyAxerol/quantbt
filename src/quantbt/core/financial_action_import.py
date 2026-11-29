@@ -9,6 +9,8 @@ from .financial_action_receipts import ImportedActionReceiptsV1, RECEIPT_HISTORY
 from .financial_execution_binding import _component
 from .financial_fx_source import FinancialActionFxSourceV1
 from .financial_outcome_pages import _encode
+from .financial_outcome_source import validate_financial_units
+from .financial_reporting_context import prepare_financial_reporting_context
 from .outcome_source import OutcomeUnavailable
 
 
@@ -57,6 +59,12 @@ class FinancialActionImportV1:
                 'action history requires contiguous nonoverlapping frontiers')
         require(prior.pages.metadata()['profile_revision'] == component.profile_revision,
                 'action history financial profile revision changed')
+        validate_financial_units(prepare_financial_reporting_context(request), prior.pages, plan.reporting_currency)
+        require({row['currency']: row['principal_limit'] for row in prior.pages.rows('account.plan_currencies')}
+                == {i: definition.principal_limit for i, definition in enumerate(component.currencies)}
+                and {row['account']: row['maximum_operations'] for row in prior.pages.rows('account.plan_accounts')}
+                == dict.fromkeys(component.accounts, component.maximum_operations),
+                'action history native definition/unit/limit continuity mismatch')
         prior_positions = _positions(prior.pages, 'terminal')
         opening = {(account, instrument): (lots, float(price).hex(), realized)
                    for account, instrument, lots, price, realized in component.opening_positions}

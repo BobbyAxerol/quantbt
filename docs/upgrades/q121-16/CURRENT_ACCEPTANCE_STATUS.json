@@ -10771,6 +10771,15 @@
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
+  "imported_v6_debt_restore": {
+    "general_status": "OPEN",
+    "report": "IMPORTED_V6_DEBT_RESTORE_REPORT.md",
+    "result": "imported_v6_debt_restore_result.json",
+    "result_sha256": "cac83009aaeca2e8408c98f67d12a50c321a2cf41ae659f9218d2740fd105cd1",
+    "scope": "SCOPED_NATIVE_IMPORTED_V6_DEBT_RESTORE_PASS",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "imported_v6_root_restore": {
     "general_status": "OPEN",
     "report": "IMPORTED_V6_ROOT_RESTORE_REPORT.md",

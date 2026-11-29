@@ -1,5 +1,12 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Native imported V6 debt and durable close receipts /78
+
+The audited V6 route matches reporting-currency principal and interest
+to their original postings across sealed owner import and durable
+restore. The client payment receipt gates closed PnL and win rate.
+[Report](IMPORTED_V6_DEBT_RESTORE_REPORT.md) and [result](imported_v6_debt_restore_result.json).
+
 ## Native imported V6 root and durable action restore /77
 
 The audited recorded V6 stream binds its imported predecessor before

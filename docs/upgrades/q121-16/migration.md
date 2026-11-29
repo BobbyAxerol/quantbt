@@ -1,5 +1,12 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native imported V6 debt and durable close receipts /78
+
+Use the original sealed prefix for imported debt. The current
+V6 route qualifies raw reporting-currency principal and interest
+with actual receipt clocks and the original financial definitions.
+[Report](IMPORTED_V6_DEBT_RESTORE_REPORT.md) and [result](imported_v6_debt_restore_result.json).
+
 ## Native imported V6 root and durable action restore /77
 
 Create the detached predecessor with `action_prefix_for_import()`

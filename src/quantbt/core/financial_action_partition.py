@@ -105,6 +105,10 @@ def partitioned_action_metrics(result, binding, pages, *, history=None, interval
     foreign=native_action_foreign_activity(funding_pages,accounts=plan.accounts,currencies=tuple(quantums))
     currency = plan.reporting_currency
     quantum = quantums[currency]
+    debt = {}
+    if receipt_authority:
+        from .financial_action_debt import native_debt_counts, opening_reporting_debt
+        debt = native_debt_counts(funding_pages, plan.accounts, currency)
     fx=None;fx_metadata=None
     if fx_sources is not None:
         from .financial_fx_attribution import attribute_action_fx
@@ -213,6 +217,10 @@ def partitioned_action_metrics(result, binding, pages, *, history=None, interval
                            **(dict(reporting_net_count=reporting_net if completed else None,
                                    terminal_fill_receipt=package_cash.receipts[scope.package_id] if completed else None)
                               if package_cash is not None else {})))
+        scope_debt = [debt[account] for account in scope.accounts if account in debt]
+        if scope_debt:
+            detail[-1]['native_debt_counts'] = {name: sum(values[name] for values in scope_debt)
+                                                for name in scope_debt[0]}
     coverage = ReportingCoverageV1(result_identity=source_identity,
         producer='native_owned_spot_package_converted_actions_v1' if intermediate else
             'native_owned_spot_package_actions_v1' if package_cash is not None else
@@ -226,6 +234,7 @@ def partitioned_action_metrics(result, binding, pages, *, history=None, interval
                                 rosters=tuple(rosters), valuation_time_ns=horizon)
     baseline = sum(state['Available'] for (_, c), state in opening.items() if c == currency)
     if fx is not None:baseline+=sum(n for _,n in fx.opening_foreign)
+    baseline_debt = opening_reporting_debt(funding_pages[0], currency) if debt else 0
     start = opening_ns
     scope_fx = None
     if interval is not None:
@@ -233,19 +242,20 @@ def partitioned_action_metrics(result, binding, pages, *, history=None, interval
         if start < opening_ns or end != horizon:
             raise OutcomeUnavailable('native action scope needs the original observation at scope end and a start within its lifetime')
         scope_index = complete.before_scope(start) if history is not None else 0
+        scope_pages = funding_pages[scope_index]
         if fx_sources is not None:
             from .financial_fx_attribution import scope_opening_fx_cash
             baseline, scope_fx = scope_opening_fx_cash(fx_sources[scope_index], currency, start)
         else:
-            scope_pages = funding_pages[scope_index]
             baseline = sum(row['available'] for row in scope_pages.rows('account.opening_balances')
                            if row['currency'] == currency)
             baseline += sum(row['after_count'] - row['before_count'] for row in scope_pages.rows('account.cash_postings')
                             if row['currency'] == currency and row['bucket'] == 'Available' and row['available_at'] < start)
-    if baseline <= 0:
+        baseline_debt = opening_reporting_debt(scope_pages, currency, before=start) if debt else 0
+    if baseline - baseline_debt <= 0:
         raise OutcomeUnavailable('Reporting V1 requires a positive reporting-currency opening baseline')
     contract = ReportingContractV1(scope='full' if interval is None else 'scoped', unit='closed_action', currency=f'currency:{currency}',
-        baseline_equity=_amount(baseline, quantum), baseline_time_ns=start,
+        baseline_equity=_amount(baseline - baseline_debt, quantum), baseline_time_ns=start,
         scope_end_ns=horizon, sampling='explicit_period_returns', annual_periods=365.,
         equity_clock='recorded_event', matching='recorded_lot', grouping='authoritative_action_id',
         ledger_scope='closed_in_scope_lifetime', cost_basis='authoritative_net', slippage_basis='included_in_fill_price')
@@ -271,6 +281,7 @@ def partitioned_action_metrics(result, binding, pages, *, history=None, interval
                if receipts is not None else {}),
             **(dict(scope_authority='NATIVE_RECEIPT_LIFETIME_AT_ORIGINAL_OBSERVATION_END',
                     scope_opening_available_count=baseline) if interval is not None else {}),
+            **(dict(scope_opening_reporting_debt_count=baseline_debt) if debt and interval is not None else {}),
             **(dict(scope_opening_fx_basis=scope_fx) if scope_fx is not None else {}),
             **(dict(fx_basis=fx_metadata,fx_execution_sources=[s.to_metadata() for s in fx_sources]) if fx is not None else {}),
             **({'history': history_metadata} if history_metadata is not None else {}),

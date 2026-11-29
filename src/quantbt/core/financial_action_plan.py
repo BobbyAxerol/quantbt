@@ -116,6 +116,8 @@ class FinancialActionPlanV6:
                  'V6 requires an audited typed native request with actual clock and receipt capabilities')
         FinancialActionPlanV2(actions=self.actions, reporting_currency=self.reporting_currency).validate_request(request)
         component = request.financial
+        from .financial_action_debt import qualified_opening_balance, qualified_raw_operation
+        imported_debt = any(any(counts[3:5]) for _, _, counts in component.opening_balances)
         bundle = component.order_bundle
         products = component.product_bundle
         has_expiry = False
@@ -123,19 +125,19 @@ class FinancialActionPlanV6:
             _require(bool(recorded_linear_product_risk_capabilities(component)),
                      'V6 product settlement requires recorded gross linear product risk authority')
             has_expiry = any(row.kind == 'expiry' for row in products.events)
-        _require(execution_source is None or imported or not component.opening_positions,
-                 'imported positions require complete prior action history before opening a native action stream')
+        _require(execution_source is None or imported or not (component.opening_positions or imported_debt),
+                 'imported positions or debt require complete prior action history before opening a native action stream')
         _require(all(instrument.product == 'linear' for instrument in component.instruments)
                  and not (component.opening_reservations or component.opening_transfer_claims
                           or component.observation_plan or component.risk_request)
-                 and all(counts[0] >= 0 and not any(counts[1:])
-                         for _, _, counts in component.opening_balances)
-                 and all(op.kind in ('position_fill', 'spot_fill') for op in component.operations)
+                 and all(qualified_opening_balance(currency, counts, component.reporting_currency)
+                         for _, currency, counts in component.opening_balances)
+                 and all(qualified_raw_operation(op, component.reporting_currency) for op in component.operations)
                  and (component.carry_bundle is None or all(
                      row.kind in ('mark', 'mark_invalidate', 'fx', 'fx_invalidate',
                                   'funding_entitlement', 'funding_payment', 'funding_correction')
                      for row in component.carry_bundle.events)),
-                 'V6 requires clean cash buckets, ordinary native fills and supported carries')
+                 'V6 requires clean cash buckets or reporting-currency debt, ordinary native fills and supported carries')
         _require(bundle is not None and type(bundle.risk_observation_plan) is RecordedOrderRiskObservationPlanV1
                  and not (bundle.decision_times or bundle.business_response_plan or bundle.fee_profiles or bundle.definition_events)
                  and all(row.command.action == 'cancel'

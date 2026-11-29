@@ -1,9 +1,16 @@
 # Current OHLCV execution and reporting matrix
 
+## Native imported V6 debt and durable close receipts /78
+
+The audited V6 route matches reporting-currency principal and interest
+to their original postings across sealed owner import and durable
+restore. The client payment receipt gates closed PnL and win rate.
+[Report](IMPORTED_V6_DEBT_RESTORE_REPORT.md) and [result](imported_v6_debt_restore_result.json).
+
 ## Current contract and successor authority
 
 The current local core wheel, sdist, rebuilt wheel and exact native wheel are
-pinned in the [installed result](imported_v6_root_restore_result.json). The
+pinned in the [installed result](imported_v6_debt_restore_result.json). The
 sources in the last column identify the measured execution or readback for
 that profile. Each original artifact keeps its recorded scope.
 
@@ -17,7 +24,8 @@ that profile. Each original artifact keeps its recorded scope.
 | `portfolio` ordinary allocation, `signal_notional`, legacy `pct_equity` | Existing distinct close-target/close-allocation owners and sizing rules. Ordinary portfolio target rebalance has no TP/limit matcher. | Retained allocation and account statistics follow the selected contract. No automatic closed trade or action roster is derived from equity. | Ordinary portfolio defaults to `native_portfolio`. [Original endpoint selection](#endpoint-and-model-selection) |
 | `fill_replay` | Supplied fills, original currency/quantity definitions and declared funding phase drive accounting. | Audited V2 receipts can support net position episodes and scoped lifetime costs. | Explicit fill-replay input. [Executed outcomes](EXECUTED_OUTCOMES_REPORTING_REPORT.md) |
 | Native-currency Rust event-driven orders, modeled and recorded | Native financial journal commits available cash, debt, fees, reserves and positions. Modeled quantity follows the declared opportunity/depth rules. Recorded prices bind the original accepted revision. | Audit retains original money and optional committed revised facts. Spot reduce-only accounts for debt, payable, actual available/funded base and the base fee, including on restore. | Existing orders endpoint with explicit backend/accounting profile. [Recorded order guard](RECORDED_ORDER_INTEGRITY_REPORT.md), [spot guard](SPOT_LIQUID_OWNED_REDUCTION_REPORT.md) |
-| Native recorded V6 physical actions, static or durable stream | Two independent physical books can use isolated or pooled cross gross. Stream root binds the audited predecessor and native receipt clock. | Actual conversion and owned receipts determine verified scoped outcome, PnL, fees and win rate. General ownership, settlement and debt compositions remain OPEN in the requirements register. | Explicit V6 plan and original predecessor/FX evidence. [Durable import](IMPORTED_V6_ROOT_RESTORE_REPORT.md), [requirements](GENERAL_COMPLETION_REQUIREMENTS.md) |
+| Native recorded V6 physical actions, static or durable stream | Two independent physical books can use isolated or pooled cross gross. Stream root binds the audited predecessor and native receipt clock. | Actual conversion and owned receipts determine verified scoped outcome, PnL, fees and win rate. Reporting-currency principal and interest have a separate durable proof. General ownership, settlement and foreign debt remain OPEN. | Explicit V6 plan and original predecessor/FX evidence. [Durable import](IMPORTED_V6_ROOT_RESTORE_REPORT.md), [requirements](GENERAL_COMPLETION_REQUIREMENTS.md) |
+| Static strategy margin comparison, `StrategyMarginPlanV1` | Same immutable input tape and matching policy. Each strategy has its own isolated account. The cross comparison uses a pooled NETTING account. | Actual per-fill, cash, fee, funding and closeout evidence on the named cases. Independent hedged positions in pooled collateral use the separate native gross profile. | Explicit `strategy_margin_plan`, with `mode='both'` as its default. [Comparison](STRATEGY_MARGIN_PAIR_REPORT.md), [native pooled gross](POOLED_CROSS_HEDGE_REPORT.md) |
 | Nautilus owned stop | Explicit owned native quote/size profile using optional Nautilus. Candle vertices are modeled input. | Native fills, wallets and cancellation ACKs support the named controls. Arbitrary venue margin, partial capacity, async and FX remain OPEN. | Opt-in owned stop. [Source and limits](OWNED_NAUTILUS_SOURCE_REPORT.md), [installed execution](SIX_EXECUTION_FINAL_REPORT.md) |
 | Frozen V2/V3 and static legacy DCA | Original next-close/next-open or whole-bar estimator. Same-bar TP can reuse pre-entry extrema. | Historical reproduction keeps original behavior and original recorded evidence. The older Rust case with missing boundary remains unverified. | Use an explicit V4/V5 migration for new chronological checks. [TP/limit audit](TP_LIMIT_MATCHER_AUDIT_REPORT.md), [migration](migration.md) |
 
@@ -28,7 +36,7 @@ that profile. Each original artifact keeps its recorded scope.
 | P0 chronology, fee-inclusive entry and reducing exits | The declared paths have original opening/precedence controls, actual fill/fee/funding proofs, and current source-window closeout checks. [Chronology](EVENT_CHRONOLOGY_PUBLIC_RUST_REPORT.md), [current window](spot_liquid_owned_reduction_result.json) | Frozen legacy clocks and the old Rust missing-boundary case keep their evidence status. OHLC/OLHC are declared paths. |
 | P1 actual-fill protection, partial TP and runner | Audit rows retain executed quantities, fees, actual sizing and eligible remainder for the named lifecycle controls. [Single/multi-TP](INTRABAR_MULTI_TP_PUBLIC_REPORT.md), [installed owned cycles](SIX_EXECUTION_FINAL_REPORT.md) | General native partial/async/hedge composition stays OPEN. |
 | P2 venue, recorded lifecycle and account authority | Existing venue-attached, cancel/late-fill and Close-All controls retain their originals. Current accepted limits, spot funding and recorded restore have separate actual tests. [Attached](VENUE_ATTACHED_PUBLIC_REPORT.md), [lifecycle](RECORDED_LIFECYCLE_PUBLIC_REPORT.md), [spot funding](SPOT_LIQUID_OWNED_REDUCTION_REPORT.md) | General Binance/OKX venue calibration and arbitrary package/action joins are outside the named results. |
-| P3 installed, scope and reporting | The current source/wheel/sdist joins and cold readback are in the machine result. Trade episodes and closed actions expose separate denominators, complete lifetime PnL and receipt-defined selection. [Current result](imported_v6_root_restore_result.json), [saved gate reconciliation](#p0p3-gate-reconciliation) | General outcome, restore and native execution stay OPEN. R05 remains numerically INCONCLUSIVE. CI and release await approval. |
+| P3 installed, scope and reporting | The current source/wheel/sdist joins and cold readback are in the machine result. Trade episodes and closed actions expose separate denominators, complete lifetime PnL and receipt-defined selection. [Current result](imported_v6_debt_restore_result.json), [saved gate reconciliation](#p0p3-gate-reconciliation) | General outcome, restore and native execution stay OPEN. R05 remains numerically INCONCLUSIVE. CI and release await approval. |
 
 ### Closed outcome denominators
 
