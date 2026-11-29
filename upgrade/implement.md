@@ -64289,6 +64289,41 @@ with zero scratch and no external file or independent read.
 [Continuity report](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-82.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-82.json)
 
+**Phase 2 custody continuation admission on /83.** Continue steps
+9–10 on RI `17ad7de` and admitted Q121 `3de606c`. Anchor the /83
+terminal and delta to the exact /82 receipt. Read both original
+scans and verify every expected hash, observed disposition and
+previously disclosed observation difference. Verify that each new
+metadata path is genuinely new, each changed digest has the stated
+preimage and successor, and no event touches inherited gaps. Q121
+owns the imported FX and opening mark contracts. RI owns the
+custody projection and uses a disjoint shared-plan hunk. Existing
+authority covers metadata only. Use one worker, 512 MiB RSS, 120
+seconds and 4 MiB retained disk with a 5 GiB reserve. Inventory
+zero scratch and preserve both sealed scans and all receipts.
+[Evidence and clocks guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
+[Installed /83 receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-83.json)
+
+**Phase 2 admission extension on /84.** The Q121 terminal `0027bac`
+arrived before this checkout's custody exit. Use the same limits and
+inventory to repeat the metadata projection on its exact successor
+layer. Verify the /84 opening pin and committed source and result
+identities. Read the sealed original mark and margin comparison as
+producer evidence. Q121 owns the changed producer functions. RI's
+follow-up on the exact composed consumer remains at steps 56–58.
+
+**Phase 2 custody continuation exit through /84.** The /83 and /84
+layers add 343 paths, change 18 and remove zero. The exact preimage
+and successor checks cover 536,676 current metadata entries and all
+15,991 inherited gap hashes. Recovery and signed dispositions stay
+open with the custodians. The /84 sealed mark readback verifies four
+original rows across two margin modes plus ten committed file pins
+and the staged plan hunk. RI's installed rerun remains open. Cleanup
+reverified 24 inputs with zero scratch. No new financial execution
+or independent read was needed.
+[Custody and producer readback](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-84.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-84.json)
+
 <a id="ri-full-closure-p03"></a>
 #### Phase 3 — RI-02/03 clocks, providers and forecast qualification
 
@@ -65523,7 +65558,16 @@ real looks and steps 53–54 gated. Phase 12 qualifies the /81 cross-fit
 budget change. The /82 successor qualifies all three current consumers,
 the two native capability dispositions and 24 scoped owner checkpoints.
 The /83 package qualifies sealed opening FX and the RI catalog
-optimization. Q121 /84 opening mark work remains in progress.
+optimization. Q121 /84 opening mark work has a terminal and RI
+has verified the custody and sealed original readback. The affected
+RI source and installed consumer rerun on the composed /84 candidate
+remains open.
+Q121 /85 is in flight on FX source identity and sequence across imported
+owners. Its Python preflight, Rust carry/restore and native capability
+changes overlap the /84 import and valuation contract. Q121 owns those
+changes. RI retains /84 for local consumer qualification and
+admits /85 after its terminal, then reruns the affected contract on the
+exact final tuple. The parallel shared-plan hunks are disjoint.
 The /80 producer evidence retains its /79 package equivalence.
 The archived rollback and earlier /72–/80 work remain bound. The final
 owner freeze, evidence and release remain open at steps 56–60.
@@ -65534,7 +65578,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-baseline.md) ·
 [Phase 1 /81 binding requalification](../docs/upgrades/ri/ri-full-closure-p01-bindings-81.md) ·
 [Phase 2 report](../docs/upgrades/ri/ri-full-closure-p02-originals.md) ·
-[Phase 2 custody continuity through /82](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-82.md) ·
+[Phase 2 custody continuity through /84](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-84.md) ·
 [Phase 3 report](../docs/upgrades/ri/ri-full-closure-p03-providers.md) ·
 [Phase 4 report](../docs/upgrades/ri/ri-full-closure-p04-economics.md) ·
 [Phase 5 report](../docs/upgrades/ri/ri-full-closure-p05-mechanism.md) ·
@@ -65588,6 +65632,7 @@ decision where the guide permits a scope limit.
 | The shared catalog silently keeps the last duplicate JSON key and accepts `-1` and `01` as array indices. Beyond the /80 metadata audit, the /82 corpus verifies 91 strict-compatible JSON paths, 20 root resolutions and 44 derived canonical array paths. Wider archive grants and original non-root consumers remain open. | Steps 41, 45 and 58. Bind one unambiguous intake and array-pointer contract, verify exact source and installed parity and preserve accepted canonical dossier bytes. Shared dossier and RI-11/12 owners. [Payload audit](../docs/upgrades/ri/ri-full-closure-p09-catalog-payload-82.md) · [Pointer resolver](../src/quantbt/mode5/dossier/records.py) |
 | The ledger's exclusive booking is scoped to its operator directory. A single canonical ledger is an operating requirement. The exact booked grant also governs review readback and can expire before an independent reviewer seals the result. | Steps 51, 52 and 54. Bind the authoritative ledger and operator to the family and rehearse two workers, crash recovery and review after grant expiry. Verify the approved readback or expiry disposition without new outcome access or a second look. Data access owner, operator and independent reviewer. [Ledger source](../src/quantbt/diagnostics/decisions/confirmation.py) · [Prior operating contract](../docs/upgrades/ri/ri-confirmation-phase-2.md) |
 | The implementation reopens the ledger path for each operation. The /80 rehearsal preserved the exact spent claim after a synthetic restore and refused absent or changed recovery metadata through the fixture operator check. | Steps 51–52. The authenticated data and access owners and operator still need to pin the real store and claim authority, including who certifies the restore and how a missing or unverifiable original stays closed. [Recovery report](../docs/upgrades/ri/ri-full-closure-p11-recovery-80.md) · [Ledger source](../src/quantbt/diagnostics/decisions/confirmation.py) |
+| `seal_review` verifies booking and terminal through `read`, then opens the ledger again for the review write. The descriptor changes between verification and publication. The existing replacement rehearsal covers separate calls and does not exercise the gap inside `seal_review`. | Phase 11 steps 52 and 54. RI-11 and the ledger operator own an exact-store control across read, reviewer authentication and seal. Rehearse replacement at that boundary in a fixture and preserve the spent claim, result digest and approved expiry disposition. Do this before RI-F admission. [Review entry point](../src/quantbt/diagnostics/decisions/confirmation.py#L298) |
 | Five rows carry both a local scoped receipt and a full-gate status of `OPEN_NO_QUALIFIED_RECEIPT`. The /80 review register preserves both fields, the owner tracks and each scoped receipt. The rows are `FWD-04`, `ACC-03`, `V11-27`, `V11-28` and `V11-30`. | Steps 46 and 58. Verify the same fields and receipt identities on the final frozen scope. RI-11/12. [Review register](../docs/upgrades/ri/ri-full-closure-p12-review-register-80.md) |
 
 Phase 9 qualified the dense response byte guard and catalog intake
@@ -65625,7 +65670,7 @@ each applicable gate.
    originals and three changed paths. Each new read needs its source
    identity, role, access and cutoff. RI-10 remains `PLAN_ONLY` until
    producer evidence qualifies it. [Archive requests](../docs/upgrades/ri/ri-full-closure-p02-originals.md) ·
-   [Custody continuity through /82](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-82.md)
+   [Custody continuity through /84](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-84.md)
 2. **Targeted development runs.** If eligible archives still leave a
    material question unanswered, submit the minimum pairs beginning with
    250 USD sizing parity, matched slots or reactive migration with shared
@@ -65649,7 +65694,8 @@ each applicable gate.
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
-This proposed goal starts after the RI-12 /81 local exit. Approval covers
+This proposed goal starts from the latest admitted Q121 terminal. Its
+first checkpoint is /84 `0027bac`. Approval covers
 the coordination sequence, exact archive checks already granted,
 local technical fixes and verifier reruns within the steps below.
 Each future data grant, replay, optimizer, fresh workload, RI-F
@@ -65657,6 +65703,23 @@ look, CI, merge and publication has its recorded approval before use.
 Use the per-phase acceptance, debt, gap, owner, next approval and commit
 record. Keep still-blocked gates open and complete any eligible independent
 step. [Parallel upgrade and review rules](../AGENTS.md#parallel-upgrades-and-phase-review)
+
+| Goal steps | Remaining mandatory or scope decisions after the 60-step checkpoints |
+| --- | --- |
+| 1–4 | Original `ALC-05` and `V11-16` witnesses, the profile-gated `INT-09` actual multi-timeframe tuple, A01/A04/A06 originals, RI-05 native account and observer scope, RI-06 capture identity, RI-07/08 label maturity and actual policy results, and custody. Owners are Q121, WFO, QMS, portfolio, strategy and archive custodians. |
+| 5–8 | Approved archive or exact individual development/workload execution. Fit and statistical uncertainty across cross-fit blocks, native flow/FX profiles, portable continuation and matched runtime remain scope debt. RI, WFO, portfolio and Q121 own these qualifications. |
+| 9–12 | Route and output parity, the six-family pilot and seven interaction dispositions, authenticated scientific usability, optional `TAG-08` and alternate transports. RI-03/11/12 and the applicable review and strategy owners sign scope. |
+| 13–16 | Authoritative RI-F store and operator, grant window and review-seal continuity, all ten frozen fields, separately approved look and signed result disposition. The data custodian, access authority, operator and independent reviewer own the bindings. |
+| 17–22 | /84 marks and earlier FX/import invariants on the composed RI consumer, final `INT-02` and `V11-01` on the frozen candidate, and 29 delivery checks. RI-12 and producer owners verify scope. CI, merge and publication each require release-owner approval. |
+
+The current matrix contains 210 scoped requirements and six
+unestablished requirements. Five of the 210 have local controls and
+still carry `OPEN_NO_QUALIFIED_RECEIPT`. The register preserves both
+axes. All 29 final-release signoffs are open. Approval of this sequence
+admits coordination and the scoped local work. The presently gated
+operations are submitted when their exact prerequisites are ready.
+[Current matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
+[Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-80.json)
 
 #### 1. Original evidence and archive custody — 4 steps
 
@@ -65681,14 +65744,14 @@ step. [Parallel upgrade and review rules](../AGENTS.md#parallel-upgrades-and-pha
 
 #### 4. Frozen independent confirmation — 4 steps
 
-13. Verify all ten frozen source, use, origin, grant, cutoff and reviewer bindings, plus the authoritative operator/ledger and a booked grant window covering review. Qualify replacement and restoration continuity with a synthetic ledger and bind its separate operator decision.
+13. Verify all ten frozen source, use, origin, grant, cutoff and reviewer bindings, plus the authoritative operator/ledger and a booked grant window covering review. Qualify replacement and restoration continuity with a fixture ledger, including the interval between verifying an exact result and sealing its authenticated review. Bind the separate operator decision.
 14. Submit the exact source/native/runner tuple, cohort and budget for separate first-look approval. Preserve zero looks until it is granted.
 15. Book the single look before reading outcomes, use the frozen C0/C1 protocol and retain the sealed or interrupted terminal disposition with all origins.
 16. Obtain the authenticated exact-result review of effect, support, uncertainty, materiality and risk. Publish only the reviewed conclusion or the explicit blocked or interrupted status.
 
 #### 5. Final RI-12 candidate and controlled delivery — 6 steps
 
-17. Reconcile the final eligible Q121 checkpoint with RI. Check file, symbol and contract overlap and rerun affected source, native and both installed distributions with the final exact artifacts.
+17. Reconcile the final eligible Q121 checkpoint with RI. Check file, symbol and contract overlap and rerun affected source, native and both installed distributions with the final exact artifacts. On /84, verify the sealed predecessor requirement for instrument-bearing V6 imports, the unchanged FX contract, same-economic-time mark updates by dispatch and availability, isolated and pooled margin, and exact or refused public, restore, reporting and direct native entry points in their approved scope. If /85 qualifies, also check FX source identity and sequence across imported owners and the new native capability handshake on the final tuple.
 18. Reconcile the 216 requirements, 29 delivery gates, custody, approved dispositions, rollback and shared owners. Bind candidate, artifact hashes and released scope.
 19. Request and run the exact approved CI workload on that candidate. Preserve hashes and failures.
 20. Request merge approval after CI and all mandatory checks qualify. Verify the exact integrated revision and rerun affected checks if it differs.
