@@ -66456,6 +66456,20 @@ All 29 final signoffs and separate delivery approvals remain open.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-94.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-94.json)
 
+**Phase 12 /94 delivery review.** Steps 56 and 58 bind all 29
+guide signoffs to candidate `45741bd`, the 44 current definitions,
+the 209-case rosters and exact native and rollback evidence.
+All 216 guide rows, 92 receipt hashes and 419 literal assertions
+match. The six unestablished and five scoped rows with an open
+full gate retain their owner decisions. The read-only audit used
+one worker, 256 MiB RSS, 90 seconds, 2 MiB retained, 5 GiB reserve
+and no scratch. It reverified 382 protected paths. Q121 /95 owns
+the next depth rule epoch and restore changes on the shared replay
+contract. The plan hunks are disjoint. All 29 final signoffs and
+separate approvals remain open.
+[Delivery review](../docs/upgrades/ri/ri-full-closure-p12-review-register-94.md) ·
+[Machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-94.json)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
@@ -66573,6 +66587,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 12 /93 installed modeled immediate frontier](../docs/upgrades/ri/ri-full-closure-p12-installed-93.md) ·
 [Phase 12 /94 producer depth quote FOK](../docs/upgrades/ri/ri-full-closure-p12-producer-94.md) ·
 [Phase 12 /94 installed depth quote FOK](../docs/upgrades/ri/ri-full-closure-p12-installed-94.md) ·
+[Phase 12 /94 delivery review](../docs/upgrades/ri/ri-full-closure-p12-review-register-94.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
@@ -66686,7 +66701,7 @@ axes. All 29 final-release signoffs are open. Approval of this sequence
 admits coordination and the scoped local work. The presently gated
 operations are submitted when their exact prerequisites are ready.
 [Current matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
-[Delivery register /88](../docs/upgrades/ri/ri-full-closure-p12-review-register-88.json)
+[Delivery register /94](../docs/upgrades/ri/ri-full-closure-p12-review-register-94.json)
 
 #### 1. Original evidence and archive custody — 4 steps
 
