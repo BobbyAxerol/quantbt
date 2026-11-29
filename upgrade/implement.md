@@ -64587,6 +64587,33 @@ An unadmitted or interrupted study retains its own explicit state.
 [Frozen protocol](../docs/upgrades/ri/ri-confirmation-protocol.json) ·
 [Existing confirmation gate](#ri-confirmation-phase-2)
 
+**Phase 11 admission.** Begin on RI `57d3082` and terminal Q121 /72
+`d0245b4` or its next eligible successor. Reuse the exact verified /72
+offline core wheel and the earlier sealed synthetic receipt. Check the
+frozen protocol and parent registration and requalify the exact ledger
+before-source order, competing ledger handles, interrupted claim,
+same-grant review deadline and zero-real-look disposition with separate
+synthetic fixtures. Keep Q121 Mode 4 and native account contracts intact.
+Use one installation, one numerical worker, up to two synthetic ledger
+callers, 32 MiB total incremental disk including 4 MiB retained, 1 GiB
+RSS, 180 seconds per command and 5 GiB reserve. Inventory offline site,
+pytest, cache and synthetic scratch. No fresh financial execution,
+optimizer, access grant, signed-review substitution or independent outcome
+read is authorized by the local rehearsal.
+
+**Phase 11 exit.** The /72 installed wheel passed eight metadata and
+synthetic controls and the focused replacement-grant control. The exact
+frozen protocol and original parent matched. The original public
+synthetic pair, incomplete arms and terminal loss remain in their
+scopes. An interrupted fixture booking prevented both concurrent and
+later openings. Exact review requires the booked current grant. Record
+one authenticated operator and durable directory per real family before
+access. Steps 53–54 are gated. All ten external bindings remain absent
+and independent outcome reads and looks remain zero. Cleanup verified
+52 paths and left zero scratch. Phase 12 local qualification is approved
+in advance. [Phase report](../docs/upgrades/ri/ri-full-closure-p11-confirmation.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p11-confirmation.json)
+
 <a id="ri-full-closure-p12"></a>
 #### Phase 12 — RI-12 final tuple, release review and controlled delivery
 
@@ -64615,7 +64642,7 @@ applicable technical, evidence and approval exits above.
 ### RI remaining acceptance — Owner decisions and final verification
 
 **Checkpoint.** The approved [60-step goal](#ri-full-closure-12x5) has
-ten recorded local exits. Phase 1 `5df2e2f` bound the requirements to
+eleven recorded local exits. Phase 1 `5df2e2f` bound the requirements to
 Q121 /69 and passed 40 affected source cases. Phase 2 `52a8223` verified
 the eligible archives and the inherited custody ledger. Phase 3 qualifies
 the forecast route and exact provider controls on Q121 /70. Phase 4
@@ -64630,7 +64657,8 @@ response, diagnostic cache and frozen reducer controls. Current live
 workload qualification remains at 43–45. Phase 10 qualifies the installed
 dossier consumers and six scoped original pilot handoffs. Remaining
 actual pilot evidence and independent usability stay at 48 and 50.
-Steps 51–60 carry the next phase work.
+Phase 11 qualifies the frozen metadata and local rehearsal, with zero
+real looks and steps 53–54 gated. Steps 56–60 carry the next phase work.
 The earlier exact local handoff
 passed 150 cases on each of source, direct wheel and sdist-rebuilt wheel
 on Q121 /67. Its integrated package evidence applies to that tuple.
@@ -64646,6 +64674,7 @@ current matrix has 210 scoped rows and six unestablished rows.
 [Phase 8 report](../docs/upgrades/ri/ri-full-closure-p08-admission.md) ·
 [Phase 9 report](../docs/upgrades/ri/ri-full-closure-p09-runtime.md) ·
 [Phase 10 report](../docs/upgrades/ri/ri-full-closure-p10-usability.md) ·
+[Phase 11 report](../docs/upgrades/ri/ri-full-closure-p11-confirmation.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
@@ -64654,7 +64683,7 @@ current matrix has 210 scoped rows and six unestablished rows.
 | [8 · 38–39](#ri-full-closure-p08) | Execute and compare a development pair once its exact producer bindings, budget and individual approval qualify. | RI with the named execution or optimizer producer |
 | [9 · 43–45](#ri-full-closure-p09) | Current full public Mode 1/4/5 and reactive/native workloads with matched retention, work counters, replay parity and admission. | RI-12, WFO and Q121 |
 | [10 · 48, 50](#ri-full-closure-p10) | Original artifacts for remaining pilot profiles and authenticated independent scientific-usability review of the exact six-family handoff. | RI-11, strategy owners and independent reviewer |
-| [11 · 51–55](#ri-full-closure-p11) | Frozen C0/C1 admission, rehearsed durable look and readback, one separately authorized look and independent acceptance. | Data custodian, access authority, operator and reviewer |
+| [11 · 53–54](#ri-full-closure-p11) | Ten original binding fields, authoritative current ledger and review window, one separately authorized independent look and exact signed acceptance. | Data custodian, access authority, operator and reviewer |
 | [12 · 56–60](#ri-full-closure-p12) | Final exact Q121/RI core and native tuple, two offline install paths, regressions, rollback and custody. Reconcile `INT-02`, `V11-01` and the route and guide gates. Approve CI, merge and release separately. | RI-12, Q121/WFO owners and release owner |
 
 **Additional source findings.** Each finding extends an existing step.

@@ -1,10 +1,13 @@
 """Fixed-look RI engineering controls on synthetic evidence only."""
 
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from hashlib import sha256
 from io import BytesIO
+import json
 import os
 from pathlib import Path
+from threading import Event
 
 import numpy as np
 import pandas as pd
@@ -277,6 +280,17 @@ def test_independent_requires_authenticated_external_owner_and_reviewer(tmp_path
     seal = ledger.seal_review(plan, exact, reviewed, now_ns=now, authenticate=authenticate)
     assert seal.data["review_receipt_id"] == reviewed.identity
     assert seal.data["look_receipt_id"] == terminal.identity
+    with pytest.raises(PermissionError, match="expired"):
+        ledger.seal_review(plan, exact, reviewed, now_ns=exact.expires_ns, authenticate=authenticate)
+    replacement = replace(exact, expires_ns=exact.expires_ns + DAY_NS)
+    with pytest.raises(PermissionError, match="exact authenticated"):
+        ledger.seal_review(plan, replacement, reviewed, now_ns=exact.expires_ns, authenticate=authenticate)
+    renewed_admission = Record.of(reviewer.data | {"expires_ns": replacement.expires_ns})
+    trusted_fixture[renewed_admission.identity] = plan.reviewer
+    renewed = replace(replacement, reviewer_receipt=renewed_admission)
+    renewed.require(plan, exact.expires_ns, authenticate)
+    with pytest.raises(PermissionError, match="bound to another plan, source or grant"):
+        ledger.seal_review(plan, renewed, reviewed, now_ns=exact.expires_ns, authenticate=authenticate)
 
 
 def test_registered_net_uncertainty_uses_all_origin_groups(tmp_path):
@@ -323,6 +337,41 @@ def test_inflight_contender_cannot_open_the_same_look(tmp_path):
     result = ledger.run(plan, rights, now_ns=plan.cutoff_ns, archive=archive, execute_arm=run)
     assert arms == ["C0", "C1"]
     assert result.data["result"]["verdict"] == "NOT_EVALUABLE"
+
+
+def test_interrupted_booking_survives_another_ledger_handle(tmp_path):
+    archive = tmp_path / "archive"
+    plan, rights = freeze(archive)
+    ledger = ConfirmationLedger(tmp_path)
+    contender = ConfirmationLedger(tmp_path)
+    now = plan.cutoff_ns
+    running, interrupt = Event(), Event()
+
+    def fail_after_booking(arm, payload, history):
+        assert arm == "C0" and payload == b"registered synthetic archive"
+        assert len(tuple(tmp_path.glob("*.start.json"))) == 1
+        running.set()
+        assert interrupt.wait(timeout=10)
+        raise KeyboardInterrupt("simulated interruption before terminal receipt")
+
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        work = pool.submit(ledger.run, plan, rights, now_ns=now, archive=archive, execute_arm=fail_after_booking)
+        try:
+            assert running.wait(timeout=10)
+            with pytest.raises(PermissionError, match="already spent"):
+                contender.run(plan, rights, now_ns=now, archive=archive, execute_arm=never_read)
+        finally:
+            interrupt.set()
+        with pytest.raises(KeyboardInterrupt, match="simulated interruption"):
+            work.result(timeout=10)
+
+    with pytest.raises(PermissionError, match="already spent"):
+        contender.run(plan, rights, now_ns=now, archive=archive, execute_arm=never_read)
+    with pytest.raises(FileNotFoundError):
+        contender.read(plan, rights, now_ns=now)
+    claim, = tmp_path.glob("*.start.json")
+    retain("synthetic-spent-without-terminal", Record.of(dict(booking=json.loads(claim.read_bytes()),
+           terminal=None, same_directory_retry_refused=True)))
 
 
 def test_outcome_budget_failure_leaves_a_terminal_receipt(tmp_path, monkeypatch):
