@@ -82,6 +82,16 @@ collateral or venue overlap require qualified evidence for their
 exact scope. The flag defaults to false for existing requests.
 [Qualification and controls](../upgrades/ri/ri-follow-on-p07-apf-missingness.md)
 
+The Python comparison accepts an optional `resource_catalog` and
+`resource_ref` with the cohort audit. Register a role- and cutoff-bound
+`quantbt.apf.regime_resource_evidence.v1` record with an exact producer,
+portfolio binding and ordered account manifest and bundle revisions.
+Use a list of registered identities for each account's collateral and
+venue. An empty list attests none. Null records missing authority.
+The report warns when the candidate and a baseline member share an
+observed resource and retains the missing accounts. This membership
+evidence has no effect on risk estimates, capital or weights.
+
 The export commits `dossier.json`, `report.md`, a versioned manifest of
 member hashes and a `COMMITTED` marker. A failed write cannot certify the
 output. The output root must be new and outside input archives.

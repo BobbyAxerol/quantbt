@@ -2094,6 +2094,32 @@
         "crossfit.outer_blocks": 3
       },
       "level": "SCOPED"
+    },
+    "full-closure-p07-resources": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p07-resources.json",
+      "receipt_sha256": "7cf98fc5f37143c6b0b191db624823b4709f9498775ab39f5789ea0e82d8a241",
+      "source_artifact_pins": {
+        "baseline": {
+          "ri": "5a3e4dda9d5bdf664eb8dc8da2d12a0b63eebc38",
+          "q121": "6a9eeff08f0b7bb121ebd1e356eb326b800cb3c6",
+          "source": "dc3f32a7ac08f7c1c5f136913d2c5d0b7fb012e7",
+          "tree": "5aa5ef89ff9a37001e8e97c10da17efe2f9ab6e9"
+        },
+        "source_pack": "f48869321f0940fee257ccadd5263ebb995f0b14a7f9951be4420496c180db8f",
+        "literal_resource_source": "750a86369ff5522d3aff8e6acbc8484ca35c919032afd6aee8baee5b09a8b344"
+      },
+      "path": "QuantBTDiagnostics.compare_regimes with its opted-in cohort audit",
+      "contract_profile": "Exact resource membership bound to a registered same-capital portfolio return comparison",
+      "data_role": "synthetic development control, separately scoped original risk and slot populations",
+      "oracle": "Low log Pearson, shared pool-7 and venue X for candidate and incumbent, no changes to numeric returns or capital",
+      "observed": "99 source cases and 8 exact original slot books verified",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_COMPLETE",
+        "steps.1.status": "SCOPED_PASS",
+        "verification.tests": 99,
+        "verification.numeric_and_capital_parity": true
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -4175,10 +4201,12 @@
         "RI-09"
       ],
       "expected": "Candidate low corr but shared collateral/venue crowding warning, no auto capital or score mutation",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "full-closure-p07-resources"
+      ],
       "open_items": {
         "owners": [
           "RI-09"
@@ -4187,7 +4215,8 @@
           "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
         },
         "prior_open_receipts": [],
-        "apf_cohort_scope": "Manifest lineage and absence of authorized venue/collateral fields verified. Original shared collateral/venue crowding and its joint outcome stay open."
+        "apf_cohort_scope": "Manifest lineage and absence of authorized venue/collateral fields verified. Original shared collateral/venue crowding and its joint outcome stay open.",
+        "resource_scope": "Low-correlation shared venue and pool evidence on an exact development portfolio, with no numeric or capital change. Physical resource use and wider authorized original scope remain open."
       }
     },
     {
@@ -4406,9 +4435,10 @@
         "remaining": {
           "RI-10": "Matched slot replay and original resource feedback remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "current_slot_scope": "Separate original expiry and resource protections. Full slot rejection and no-midboarding remain gated."
       },
-      "adjacent_receipt": "next-local-risk-and-slot-controls",
+      "adjacent_receipt": "full-closure-p07-resources",
       "native_risk_slot_scope": "Original GTD expiry and no subsequent fill are verified. The full-slot rejected-entry and no-midtrade roster remains unqualified."
     },
     {
@@ -4916,8 +4946,10 @@
           "RI-10": "Matched slot replay and original resource feedback remain open.",
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
-        "prior_open_receipts": []
-      }
+        "prior_open_receipts": [],
+        "current_route_scope": "Public chronological order, portfolio, arbitrage and option guards verified. Matched multi-timeframe execution remains gated."
+      },
+      "adjacent_receipt": "full-closure-p07-resources"
     },
     {
       "id": "INT-10",

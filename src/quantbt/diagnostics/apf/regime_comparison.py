@@ -143,11 +143,14 @@ def _screen(result, panel, groups, request, plan, weights, cash):
                 execution_status="REQUIRES_ACTUAL_JOINT_REPLAY"), tails
 
 
-def compare_regimes(service, *, plan, comparison, access, risk_comparison=None, include_cohort_audit=False):
+def compare_regimes(service, *, plan, comparison, access, risk_comparison=None, include_cohort_audit=False,
+                    resource_catalog=None, resource_ref=None):
     if type(plan) is not APFPlan or type(comparison) is not APFRegimeComparisonV1 or type(access) is not AccessPolicy:
         raise TypeError("typed APFPlan, APFRegimeComparisonV1 and AccessPolicy required")
     if type(include_cohort_audit) is not bool:
         raise TypeError("explicit regime cohort audit flag required")
+    if (resource_catalog is None) != (resource_ref is None) or resource_ref is not None and not include_cohort_audit:
+        raise TypeError("resource evidence requires an exact catalog reference and the cohort audit")
     if access.purpose == "selection" or comparison.recipe.evaluation_end_ns > plan.asof_ns or plan.asof_ns > access.cutoff_ns:
         raise PermissionError("current descriptive access and a completed evaluation window required")
     if plan.purpose != "CONTRIBUTION" or plan.frequency_ns is None or plan.reporting_currency != plan.risk_numeraire:
@@ -163,6 +166,13 @@ def compare_regimes(service, *, plan, comparison, access, risk_comparison=None, 
         raise ResourceLimit("regime size-by-period grid exceeds budget")
     if type(service.source) not in (DirectoryEvidenceSource, InMemoryEvidenceSource, ResolverEvidenceSource):
         raise TypeError("built-in APF source with manifest-first authorization required")
+    if resource_ref is not None:
+        from .regime_resources import describe_resources, read_resource_evidence
+
+        resources, resource_witness = read_resource_evidence(
+            catalog=resource_catalog, resource_ref=resource_ref, access=access,
+            plan=plan, recipe=comparison.recipe, budget=service.budget,
+        )
 
     grants = {item.run: item.sources for item in comparison.grants}
     account_witnesses = {}
@@ -214,4 +224,12 @@ def compare_regimes(service, *, plan, comparison, access, risk_comparison=None, 
         report["cohort_audit"] = describe_regime_cohort(
             periods, panel["series"], by_run, plan, weights, comparison.recipe,
         )
-    return Record.of(report)
+        if resource_ref is not None:
+            report["cohort_audit"]["crowding"].update(describe_resources(
+                resources, resource_witness, ref=resource_ref, report=report,
+                candidate=asdict(comparison.candidate), budget=service.budget,
+            ))
+    record = Record.of(report)
+    if resource_ref is not None and len(record.payload.encode()) > service.budget.max_total_bytes:
+        raise ResourceLimit("APF resource and cohort report exceeds the output byte budget")
+    return record

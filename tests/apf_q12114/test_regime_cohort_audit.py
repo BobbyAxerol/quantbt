@@ -1,6 +1,6 @@
 """Joint APF state, exposure and tail coverage using retained mark inputs."""
 
-from dataclasses import asdict
+from dataclasses import asdict, replace
 import json
 from math import fsum
 import subprocess
@@ -9,14 +9,18 @@ import sys
 import pytest
 
 from examples.regime_intelligence_apf import run_example
+from quantbt.diagnostics import bind_regime_evidence_source
 from quantbt.diagnostics.apf import (
     APFMandate, APFPlan, APFRecipe, APFRegimeComparisonV1, APFRegimeRunAccessV1,
     EvidenceBundle, EvidenceError, InMemoryEvidenceSource, PortfolioBaseline, QuantBTDiagnostics,
 )
 from quantbt.diagnostics.apf.models import risk_components
 from quantbt.diagnostics.apf.regime_dossier import APFRegimeDossier
+from quantbt.diagnostics.apf.regime_resources import SCHEMA
 from quantbt.diagnostics.quick_context import QuickContextV1, QuickSourceAccessV1, QuickStateV1
 from quantbt.mode5.diagnostics.access import AccessPolicy, AccessWitness
+from quantbt.mode5.dossier.evidence import EvidenceCatalog, Source
+from quantbt.mode5.dossier.records import Record
 from tests.apf_q12113.fixtures import DAY, manifest, mark
 from tests.apf_q12114.test_regime_comparison import setup
 
@@ -149,6 +153,77 @@ def test_missing_decision_grid_retains_unknown_state_mass():
     assert coverage["by_state"]["UNKNOWN"]["matched_returns"] == 0
     assert coverage["by_state"]["UNKNOWN"]["exposure_by_sleeve"][0]["missing_samples"] == 2
     assert any(row["reason"] == "EXACT_DECISION_INTERVAL_MISSING" for row in result["cohort"]["periods"])
+
+
+def resource_input(path, result, request, access, *, mutation=None, horizon_shift=0, ready_shift=0):
+    candidate = asdict(request.candidate)
+    data = dict(
+        schema=SCHEMA, producer="registered-portfolios-authority",
+        binding=dict(plan_id=result["plan_id"], recipe_id=result["recipe_id"], baseline_id=result["baseline_id"],
+                     scope=result["context"]["scope"], evaluation=result["evaluation"],
+                     currency=result["cohort"]["currency"], initial_capital=result["mandate"]["initial_capital"],
+                     candidate=candidate),
+        rows=[dict(manifest=row["manifest"],bundle=row["bundle"],available_ns=access.cutoff_ns,
+                   collateral=collateral,venue=venue)
+              for row,collateral,venue in zip(result["evidence"],
+                  (["pool-7"], ["pool-8"], ["pool-7"]), (["X"], [], ["X"]), strict=True)],
+    )
+    if mutation:
+        mutation(data)
+    source = Record.of(data)
+    path.write_text(source.payload)
+    start, stop = result["evaluation"]
+    source_witness = bind_regime_evidence_source(
+        source.identity, role="development", start_ns=start+horizon_shift, end_ns=stop, ready_ns=stop+ready_shift,
+    )
+    current = replace(access, manifests=(*access.manifests,source_witness.manifest_id), cutoff_ns=stop+ready_shift)
+    catalog = EvidenceCatalog((Source("resources",str(path),source.identity,path.stat().st_size,source_witness),), current)
+    return current, dict(resource_catalog=catalog,resource_ref=catalog.ref("resources"))
+
+
+def test_low_return_correlation_keeps_exact_shared_resource_warning(tmp_path):
+    bundles, plan, request, access = outage_inputs(stale_closings=())
+    original = audit(bundles,plan,request,access,include_cohort_audit=True).data
+    pair = next(row for row in original["log_dependence"]["CALM"]["pairs"] if (row["left"],row["right"]) == (0,2))
+    assert abs(pair["pearson"]["value"]) < .12
+    current, opts = resource_input(tmp_path/"shared.json",original,request,access)
+    result = audit(bundles,plan,request,current,include_cohort_audit=True,**opts).data
+    warning = result["cohort_audit"].pop("crowding")
+    prior = original["cohort_audit"].pop("crowding")
+    assert result == original
+    assert warning["lineage"] == prior["lineage"]
+    for kind, resource in (("venue","X"),("collateral","pool-7")):
+        assert warning[kind]["status"] == "SHARED_RESOURCE"
+        assert warning[kind]["candidate_shared"] == [dict(resource_id=resource,columns=[0,2])]
+    assert warning["resource_evidence"]["producer"] == "registered-portfolios-authority"
+
+
+def test_resource_missing_and_invalid_witness_have_distinct_dispositions(tmp_path):
+    bundles, plan, request, access = setup()
+    original = audit(bundles,plan,request,access,include_cohort_audit=True).data
+
+    def resource_rows(data):
+        data["rows"][-1]["venue"] = None
+        data["rows"][-1]["collateral"] = []
+
+    current, opts = resource_input(tmp_path/"missing.json",original,request,access,mutation=resource_rows)
+    review = audit(bundles,plan,request,current,include_cohort_audit=True,**opts).data["cohort_audit"]["crowding"]
+    assert review["venue"]["status"] == "UNAVAILABLE" and review["venue"]["missing_columns"] == [2]
+    assert review["collateral"]["status"] == "NO_CANDIDATE_SHARING"
+    with pytest.raises(PermissionError,match="role/manifest"):
+        audit(bundles,plan,request,access,include_cohort_audit=True,**opts)
+    with pytest.raises(TypeError,match="requires an exact"):
+        audit(bundles,plan,request,current,**opts)
+    current, opts = resource_input(tmp_path/"late.json",original,request,access,ready_shift=1)
+    with pytest.raises(PermissionError,match="evaluation window and cutoff"):
+        audit(bundles,plan,request,current,include_cohort_audit=True,**opts)
+
+    def wrong_account(data):
+        data["rows"][0]["bundle"] = data["rows"][-1]["bundle"]
+
+    current, opts = resource_input(tmp_path/"revision.json",original,request,access,mutation=wrong_account)
+    with pytest.raises(EvidenceError,match="exact ordered account revisions"):
+        audit(bundles,plan,request,current,include_cohort_audit=True,**opts)
 
 
 def test_cli_keeps_audit_and_legacy_result_scope(tmp_path):

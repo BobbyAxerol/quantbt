@@ -222,12 +222,14 @@ class QuantBTDiagnostics:
             return reconcile_joint_attributions(compared, replays=replays, attributions=attributions)
         return compared
 
-    def compare_regimes(self, *, plan, comparison, access, risk_comparison=None, include_cohort_audit=False):
+    def compare_regimes(self, *, plan, comparison, access, risk_comparison=None, include_cohort_audit=False,
+                        resource_catalog=None, resource_ref=None):
         """Compare authorized same-capital APF inputs by one point-in-time axis."""
         from .regime_comparison import compare_regimes
 
         return compare_regimes(self, plan=plan, comparison=comparison, access=access,
-                               risk_comparison=risk_comparison, include_cohort_audit=include_cohort_audit)
+                               risk_comparison=risk_comparison, include_cohort_audit=include_cohort_audit,
+                               resource_catalog=resource_catalog, resource_ref=resource_ref)
 
     def plan_regime_allocation(self, *, comparison, training_plan, request, baseline, access):
         """Return an authorized allocation plan with no account execution."""

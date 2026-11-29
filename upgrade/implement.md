@@ -64032,7 +64032,7 @@ holdout, CI, merge and release require their separate approvals.
 <a id="ri-full-closure-12x5"></a>
 ### RI remaining acceptance — Twelve phases, sixty steps
 
-**Status** `APPROVED / PHASE_6_COMPLETE`. The owner approved all
+**Status** `APPROVED / PHASE_7_COMPLETE`. The owner approved all
 60 steps on 29 November 2026 UTC and requested sequential
 execution starting at Phase 1. This plan collects
 the remaining RI engineering, external evidence, scientific and final
@@ -64419,6 +64419,33 @@ facts. Unavailable shared-account profiles retain explicit gates.
 [APF and allocation guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08) ·
 [Existing slot gate](#ri-next-p08-slots)
 
+**Phase 7 admission.** Start on RI `5a3e4dd` and the eligible Q121
+/71 terminal `6a9eeff`. Q121 owns physical resources, campaign actions,
+multi-timeframe execution and any imported lifecycle changes. RI uses
+the existing APF cohort audit and the retained Q121 repositories of
+native facts. Add an opt-in read of a separately authorized resource
+record bound to the exact baseline, candidate, supported horizon, capital
+and account revisions. Verify shared venue and collateral under low
+return correlation, explicit missing coverage, unauthorized sources and
+unchanged economic results and score. Reopen the exact slot and public
+route receipts. A matching replay needs its registered original owner
+and independent admission. One worker, 44 MiB incremental including
+8 MiB retained, 1 GiB RSS, 240 seconds and a 5 GiB free reserve. Admit
+only isolated Git, source, pack restore, pytest and cache scratch.
+
+**Local exit recorded.** Steps 31–35 have scoped dispositions on
+candidate `dc3f32a` with 99 affected source cases on /71.
+`APX-08` has a low-correlation shared-venue and collateral control
+with exact numerical and capital parity. Existing independently scoped
+expiry and reserve evidence is retained. `ALC-05` and `INT-09` retain
+their owner evidence gates. Eight original slot books have common
+opening cash and incompatible mandates; RI-10 stays `PLAN_ONLY`.
+Coverage is 210 scoped and six unestablished rows. Phase 8 has advance
+approval for intake and run registrations. Q121 /72 landed after testing
+and changes the imported action history producer. It goes first in the
+next integrated admission. [Phase report](../docs/upgrades/ri/ri-full-closure-p07-resources.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p07-resources.json)
+
 <a id="ri-full-closure-p08"></a>
 #### Phase 8 — Targeted development replay or optimizer admission
 
@@ -64505,31 +64532,32 @@ applicable technical, evidence and approval exits above.
 ### RI remaining acceptance — Owner decisions and final verification
 
 **Checkpoint.** The approved [60-step goal](#ri-full-closure-12x5) has
-six recorded local exits. Phase 1 `5df2e2f` bound the requirements to
+seven recorded local exits. Phase 1 `5df2e2f` bound the requirements to
 Q121 /69 and passed 40 affected source cases. Phase 2 `52a8223` verified
 the eligible archives and the inherited custody ledger. Phase 3 qualifies
 the forecast route and exact provider controls on Q121 /70. Phase 4
 qualifies the combined deposit, withdrawal and historical FX profile
 on /70. Phase 5 qualifies the archived native transition and the
 separate modeled cost comparison. Phase 6 qualifies multi-block
-chronology and original study readback on /71. Steps 31–60 carry the
-remaining phase work. The earlier exact local handoff
+chronology and original study readback on /71. Phase 7 qualifies the
+resource disclosure with its exact source and capital. Steps 36–60 carry
+the remaining phase work. The earlier exact local handoff
 passed 150 cases on each of source, direct wheel and sdist-rebuilt wheel
 on Q121 /67. Its integrated package evidence applies to that tuple.
 The guide audit covers 216 requirements and 29 delivery checks. The
-current matrix has 209 scoped rows and seven unestablished rows.
+current matrix has 210 scoped rows and six unestablished rows.
 [Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-baseline.md) ·
 [Phase 2 report](../docs/upgrades/ri/ri-full-closure-p02-originals.md) ·
 [Phase 3 report](../docs/upgrades/ri/ri-full-closure-p03-providers.md) ·
 [Phase 4 report](../docs/upgrades/ri/ri-full-closure-p04-economics.md) ·
 [Phase 5 report](../docs/upgrades/ri/ri-full-closure-p05-mechanism.md) ·
 [Phase 6 report](../docs/upgrades/ri/ri-full-closure-p06-crossfit.md) ·
+[Phase 7 report](../docs/upgrades/ri/ri-full-closure-p07-resources.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
 | Remaining phase and steps | Acceptance work | Owner |
 | --- | --- | --- |
-| [7 · 31–35](#ri-full-closure-p07) | Authoritative venue/collateral, rejected and expired slot campaign, same-capital pair, public multi-timeframe capability. `APX-08`, `ALC-05`, `INT-09`. | RI-09/10, Q121 and portfolio owner |
 | [8 · 36–40](#ri-full-closure-p08) | Register and, with exact approval, execute only development pairs still needed after eligible archive reuse. | RI with the named execution or optimizer producer |
 | [9 · 41–45](#ri-full-closure-p09) | Bounded evidence admission and neighbor output, cache invalidation, cancel/restart/worker ordering and matched full workloads with retention. | RI-07/12, shared catalog owner, WFO and Q121 |
 | [10 · 46–50](#ri-full-closure-p10) | Installed dossiers and public surfaces, six pilot evidence dispositions and authenticated independent scientific-usability review. | RI-11, strategy owners and independent reviewer |
@@ -64561,7 +64589,7 @@ symbol and contract impact before staging or certifying final artifacts.
 [Q121 /68 and /69 receipt verification](../docs/upgrades/ri/ri-full-closure-p01-baseline.md) ·
 [Parallel workspace rules](../AGENTS.md#parallel-upgrades-and-phase-review)
 
-**Decision sequence for the existing goal.** Continue the 30 remaining
+**Decision sequence for the existing goal.** Continue the 25 remaining
 steps under the advance phase approval. The owner can approve this
 consolidated order and the additional controls together. The following
 gates retain their own exact authorization and evidence requirements.
