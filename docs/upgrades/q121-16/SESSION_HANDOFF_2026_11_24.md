@@ -1,5 +1,12 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Native imported V6 foreign debt and causal FX /79
+
+Audited imported V6 debt retains native currency balances and interest
+fixings at their original causal FX clocks through durable restore.
+The paid receipt gates closed PnL and win rate.
+[Report](IMPORTED_V6_FOREIGN_DEBT_RESTORE_REPORT.md) and [result](imported_v6_foreign_debt_restore_result.json).
+
 ## Native imported V6 debt and durable close receipts /78
 
 The audited V6 route matches reporting-currency principal and interest

@@ -20,6 +20,7 @@ class FinancialActionFxAttributionV1:
     fees:tuple
     funding:tuple
     opening_foreign:tuple
+    interest:tuple
     record_rows:tuple
     policy_json:bytes
 
@@ -27,10 +28,15 @@ class FinancialActionFxAttributionV1:
         require(type(accounts) is tuple and all(type(a) is int for a in accounts)
             and accounts in self.scopes,'exact predeclared FX action scope required')
         selected=set(accounts)
-        return dict(foreign_capital_count=sum(n for a,n in self.foreign_capital if a in selected),
+        result = dict(foreign_capital_count=sum(n for a,n in self.foreign_capital if a in selected),
             fee_count=sum(n for a,n in self.fees if a in selected),
             funding_count=sum(n for a,n in self.funding if a in selected),
             opening_foreign_count=sum(n for a,n in self.opening_foreign if a in selected))
+        owned_interest = [(accrued, paid) for a, accrued, paid in self.interest if a in selected]
+        if owned_interest:
+            result.update(accrued_interest_count=sum(a for a, _ in owned_interest),
+                          paid_interest_count=sum(p for _, p in owned_interest))
+        return result
     def to_metadata(self):
         payload=dict(schema='quantbt.financial-action-fx-attribution.v1',sources=self.source_identities,
             accounts=self.accounts,reporting_currency=self.currency,scopes=self.scopes,foreign_capital_counts=self.foreign_capital,
@@ -38,35 +44,53 @@ class FinancialActionFxAttributionV1:
             policy=_decode(self.policy_json),fixings=[_decode(r) for r in self.record_rows],
             rounding_scope='PER_MONETARY_ROOT',financial_executions=0,
             native_cash_or_matching_changed=False,capital_basis='PREDECLARED_PHYSICAL_ACTION_BOUNDARY')
+        if self.interest:
+            payload['interest_counts'] = self.interest
         return dict(**payload,identity=_digest(payload))
 
-def scope_opening_fx_cash(source, currency, start):
-    """Value native Available cash immediately before the inclusive start."""
-    values = {(row['account'], row['currency']): row['available']
-              for row in source.pages.rows('account.opening_balances')}
+def scope_opening_fx_cash(source, currency, start, *, include_debt=False):
+    """Read cash and its net debt adjustment just before the inclusive start."""
+    opening = source.pages.rows('account.opening_balances')
+    values = {(row['account'], row['currency']): row['available'] for row in opening}
+    liabilities = {(row['account'], row['currency']): row['principal'] + row['interest']
+                   for row in opening} if include_debt else {}
     for posting in source.pages.rows('account.cash_postings'):
-        if posting['bucket'] == 'Available' and posting['available_at'] < start:
-            values[posting['account'], posting['currency']] = posting['after_count']
+        if posting['available_at'] >= start:
+            continue
+        key = posting['account'], posting['currency']
+        if posting['bucket'] == 'Available':
+            values[key] = posting['after_count']
+        elif include_debt and posting['bucket'] in ('Principal', 'Interest'):
+            liabilities[key] = liabilities.get(key, 0) + posting['after_count'] - posting['before_count']
     definitions = {row['currency']: row for row in source.pages.rows('account.plan_currencies')}
     reporting = definitions[currency]
     knowledge = FinancialFxKnowledgeV1(source)
     quotes, witnesses = {}, []
-    baseline = 0
-    for (account, c), count in sorted(values.items()):
-        if c == currency:
+    baseline = debt_adjustment = 0
+    for account, denomination in sorted(values.keys() | liabilities.keys()):
+        count = values.get((account, denomination), 0)
+        owed = liabilities.get((account, denomination), 0)
+        if denomination == currency:
             baseline += count
-        elif count:
-            if c not in quotes:
-                quotes[c] = knowledge.quote_before_scope(c, start)
-            quote, witness = quotes[c]
-            amount = convert_fx_count(count, definitions[c]['quantum'], quote,
-                                      reporting['quantum'], reporting['rounding'])
+            debt_adjustment += owed
+        elif count or owed:
+            if denomination not in quotes:
+                quotes[denomination] = knowledge.quote_before_scope(denomination, start)
+            quote, witness = quotes[denomination]
+            terms = quote, reporting['quantum'], reporting['rounding']
+            quantum = definitions[denomination]['quantum']
+            amount = convert_fx_count(count, quantum, *terms)
+            details = dict(account=account, native_count=count, reporting_count=amount, **witness)
+            if owed:
+                net = convert_fx_count(count - owed, quantum, *terms)
+                debt_adjustment += amount - net
+                details.update(native_debt_count=owed, reporting_net_count=net)
             baseline += amount
-            witnesses.append(dict(account=account, native_count=count, reporting_count=amount, **witness))
-    return baseline, witnesses
+            witnesses.append(details)
+    return baseline, debt_adjustment, witnesses
 
 
-def attribute_action_fx(sources,plan,*,opening,expected_capital,expected_fees,expected_funding):
+def attribute_action_fx(sources,plan,*,opening,expected_capital,expected_fees,expected_funding,native_debt=None):
     require(type(sources) is tuple and sources and all(type(s) is FinancialActionFxSourceV1 for s in sources),
         'complete immutable actual FX source sequence required')
     require(len({s.segment.identity for s in sources})==len(sources),'duplicate actual FX source segment')
@@ -80,6 +104,8 @@ def attribute_action_fx(sources,plan,*,opening,expected_capital,expected_fees,ex
     keys={(a,c) for a in accounts for c in quantum}
     native_capital=dict.fromkeys(keys,0);native_fees=dict.fromkeys(keys,0);native_funding=dict.fromkeys(keys,0)
     capital=dict.fromkeys(accounts,0);fees=dict.fromkeys(accounts,0);funding=dict.fromkeys(accounts,0)
+    interest = {}
+    native_interest = {}
     opening_foreign=dict.fromkeys(accounts,0);records=[];bytes_used=0
     policy=sources[0].policy.to_metadata()
     def retain(row):
@@ -156,6 +182,15 @@ def attribute_action_fx(sources,plan,*,opening,expected_capital,expected_fees,ex
             native_fees[owner,c]+=row['count']
             fees[owner]+=value(op['operation_id'],c,row['count'],'CURRENT_FEE',owner)
         for op in effective.values():
+            if native_debt and op['kind'] in ('AccrueInterest', 'PayInterest'):
+                owner, denomination = op['account'], op['currency']
+                require((owner, denomination) in native_debt, 'FX interest lacks its actual native debt owner')
+                kind_index = 0 if op['kind'] == 'AccrueInterest' else 1
+                native_interest.setdefault((owner, denomination), [0, 0])[kind_index] += op['count']
+                label = 'NATIVE_ACCRUED_INTEREST' if kind_index == 0 else 'NATIVE_PAID_INTEREST'
+                interest.setdefault(owner, [0, 0])[kind_index] += value(
+                    op['operation_id'], denomination, op['count'], label, owner
+                )
             if op['kind']!='SettledCashflow' or op['channel']!='Funding':continue
             owner,c=op['account'],op['currency']
             require((owner,c) in native_funding,'FX funding lacks its current native owner/currency')
@@ -171,6 +206,9 @@ def attribute_action_fx(sources,plan,*,opening,expected_capital,expected_fees,ex
                     native_count=state['Available'],reporting_count=converted,**witness))
     require(native_capital==expected_capital and native_fees==expected_fees and native_funding==expected_funding,
         'FX current capital/fee/funding population differs from actual native reconciliation')
+    if native_debt:
+        require(all(native_interest.get(key, [0, 0]) == [counts['accrued_interest_count'], counts['paid_interest_count']]
+                    for key, counts in native_debt.items()), 'FX interest differs from the native cash and liability proof')
     return FinancialActionFxAttributionV1(tuple(s.identity for s in sources),accounts,currency,tuple(scope.accounts for scope in plan.actions),
         tuple(capital.items()),tuple(fees.items()),tuple(funding.items()),tuple(opening_foreign.items()),
-        tuple(records),_encode(policy))
+        tuple((owner, *values) for owner, values in sorted(interest.items())), tuple(records),_encode(policy))

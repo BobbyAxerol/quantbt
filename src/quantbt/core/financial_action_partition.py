@@ -108,14 +108,14 @@ def partitioned_action_metrics(result, binding, pages, *, history=None, interval
     debt = {}
     if receipt_authority:
         from .financial_action_debt import native_debt_counts, opening_reporting_debt
-        debt = native_debt_counts(funding_pages, plan.accounts, currency)
+        debt = native_debt_counts(funding_pages, plan.accounts, quantums)
     fx=None;fx_metadata=None
     if fx_sources is not None:
         from .financial_fx_attribution import attribute_action_fx
         require(tuple(s.pages.identity for s in fx_sources)==tuple(p.identity for p in funding_pages),
             'FX sources must own the exact complete native action population')
         fx=attribute_action_fx(fx_sources,plan,opening=opening,expected_capital=capital,expected_fees=fees,
-            expected_funding={(a,c):n for a,c,n in funding.counts})
+            expected_funding={(a,c):n for a,c,n in funding.counts}, native_debt=debt)
         fx_metadata=fx.to_metadata()
     horizon = executed.request.closing_ns
     order_pending, order_ids = {}, {}
@@ -217,10 +217,17 @@ def partitioned_action_metrics(result, binding, pages, *, history=None, interval
                            **(dict(reporting_net_count=reporting_net if completed else None,
                                    terminal_fill_receipt=package_cash.receipts[scope.package_id] if completed else None)
                               if package_cash is not None else {})))
-        scope_debt = [debt[account] for account in scope.accounts if account in debt]
-        if scope_debt:
-            detail[-1]['native_debt_counts'] = {name: sum(values[name] for values in scope_debt)
-                                                for name in scope_debt[0]}
+        scope_debt = {}
+        for (account, denomination), counts in debt.items():
+            if account not in scope.accounts:
+                continue
+            totals = scope_debt.setdefault(denomination, dict.fromkeys(counts, 0))
+            for name, count in counts.items():
+                totals[name] += count
+        if set(scope_debt) == {currency}:
+            detail[-1]['native_debt_counts'] = scope_debt[currency]
+        elif scope_debt:
+            detail[-1]['native_debt_by_currency'] = scope_debt
     coverage = ReportingCoverageV1(result_identity=source_identity,
         producer='native_owned_spot_package_converted_actions_v1' if intermediate else
             'native_owned_spot_package_actions_v1' if package_cash is not None else
@@ -245,13 +252,15 @@ def partitioned_action_metrics(result, binding, pages, *, history=None, interval
         scope_pages = funding_pages[scope_index]
         if fx_sources is not None:
             from .financial_fx_attribution import scope_opening_fx_cash
-            baseline, scope_fx = scope_opening_fx_cash(fx_sources[scope_index], currency, start)
+            baseline, baseline_debt, scope_fx = scope_opening_fx_cash(
+                fx_sources[scope_index], currency, start, include_debt=bool(debt),
+            )
         else:
             baseline = sum(row['available'] for row in scope_pages.rows('account.opening_balances')
                            if row['currency'] == currency)
             baseline += sum(row['after_count'] - row['before_count'] for row in scope_pages.rows('account.cash_postings')
                             if row['currency'] == currency and row['bucket'] == 'Available' and row['available_at'] < start)
-        baseline_debt = opening_reporting_debt(scope_pages, currency, before=start) if debt else 0
+            baseline_debt = opening_reporting_debt(scope_pages, currency, before=start) if debt else 0
     if baseline - baseline_debt <= 0:
         raise OutcomeUnavailable('Reporting V1 requires a positive reporting-currency opening baseline')
     contract = ReportingContractV1(scope='full' if interval is None else 'scoped', unit='closed_action', currency=f'currency:{currency}',

@@ -1,5 +1,12 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native imported V6 foreign debt and causal FX /79
+
+Use the original sealed prefix for imported debt. The current
+V6 route qualifies tested native foreign principal and interest
+with actual receipt clocks and the original financial definitions.
+[Report](IMPORTED_V6_FOREIGN_DEBT_RESTORE_REPORT.md) and [result](imported_v6_foreign_debt_restore_result.json).
+
 ## Native imported V6 debt and durable close receipts /78
 
 Use the original sealed prefix for imported debt. The current

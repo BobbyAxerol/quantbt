@@ -130,14 +130,14 @@ class FinancialActionPlanV6:
         _require(all(instrument.product == 'linear' for instrument in component.instruments)
                  and not (component.opening_reservations or component.opening_transfer_claims
                           or component.observation_plan or component.risk_request)
-                 and all(qualified_opening_balance(currency, counts, component.reporting_currency)
-                         for _, currency, counts in component.opening_balances)
-                 and all(qualified_raw_operation(op, component.reporting_currency) for op in component.operations)
+                 and all(qualified_opening_balance(counts)
+                         for _, _, counts in component.opening_balances)
+                 and all(qualified_raw_operation(op) for op in component.operations)
                  and (component.carry_bundle is None or all(
                      row.kind in ('mark', 'mark_invalidate', 'fx', 'fx_invalidate',
                                   'funding_entitlement', 'funding_payment', 'funding_correction')
                      for row in component.carry_bundle.events)),
-                 'V6 requires clean cash buckets or reporting-currency debt, ordinary native fills and supported carries')
+                 'V6 requires clean cash buckets or native currency debt, ordinary native fills and supported carries')
         _require(bundle is not None and type(bundle.risk_observation_plan) is RecordedOrderRiskObservationPlanV1
                  and not (bundle.decision_times or bundle.business_response_plan or bundle.fee_profiles or bundle.definition_events)
                  and all(row.command.action == 'cancel'

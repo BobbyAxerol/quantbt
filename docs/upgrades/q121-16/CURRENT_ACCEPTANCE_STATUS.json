@@ -10780,6 +10780,15 @@
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
+  "imported_v6_foreign_debt_restore": {
+    "general_status": "OPEN",
+    "report": "IMPORTED_V6_FOREIGN_DEBT_RESTORE_REPORT.md",
+    "result": "imported_v6_foreign_debt_restore_result.json",
+    "result_sha256": "19743a1759269b8a14e953a2e39a8571b633cbf64d7a14154aa7bed60c719715",
+    "scope": "SCOPED_NATIVE_IMPORTED_V6_FOREIGN_DEBT_RESTORE_PASS",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "imported_v6_root_restore": {
     "general_status": "OPEN",
     "report": "IMPORTED_V6_ROOT_RESTORE_REPORT.md",

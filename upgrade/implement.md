@@ -57354,6 +57354,12 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native imported V6 foreign debt and causal FX /79.**
+Audited imported V6 debt retains native currency balances and interest
+fixings at their original causal FX clocks through durable restore.
+The paid receipt gates closed PnL and win rate.
+[Report](../docs/upgrades/q121-16/IMPORTED_V6_FOREIGN_DEBT_RESTORE_REPORT.md) and [result](../docs/upgrades/q121-16/imported_v6_foreign_debt_restore_result.json).
+
 **Native imported V6 debt and durable close receipts /78.**
 The audited V6 route matches reporting-currency principal and interest
 to their original postings across sealed owner import and durable
