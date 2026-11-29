@@ -66073,6 +66073,22 @@ record zero scratch. No new execution or external access was needed.
 [Delivery register /88](../docs/upgrades/ri/ri-full-closure-p12-review-register-88.md) ·
 [Machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-88.json)
 
+**Phase 12 /89 predecessor comparator.** Continue step 56 from RI
+`a924475` and Q121 /88 `b862add`. Q121 /89 changes the recorded-order
+economic ordinal, rejected-order guard and restored report frontier.
+The prior exact /88 comparator records one fill at 40 when recovery
+is available at order admission 38. Availability at 39 preserves the
+partial rejected-order reason, two existing operations and zero new
+fills. Isolated and pooled cross results match the retained bytes and
+prefix hashes. The /89 revision and checkpoint behavior awaits the
+terminal and affected reruns. Q121 owns execution and restore and
+RI-12 owns the consumer checks. The shared plan hunks are disjoint.
+This readback used one worker, 256 MiB RSS, 60 seconds and 2 MiB
+retained with a 5 GiB reserve. Cleanup reverified 15 pins with zero
+scratch. No account or optimizer ran.
+[Comparator report](../docs/upgrades/ri/ri-full-closure-p12-recorded-revision-baseline-89.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-recorded-revision-baseline-89.json)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
