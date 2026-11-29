@@ -64728,6 +64728,37 @@ compatibility check. Step 41 has this scoped audit evidence.
 [Compatibility report](../docs/upgrades/ri/ri-full-closure-p09-catalog-compatibility-80.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-catalog-compatibility-80.json)
 
+**Phase 9 catalog payload admission on /82.** Continue steps 41,
+45 and 58 on RI `c06ff35` and terminal Q121 `2badecb`. Verify
+the exact archive hashes already admitted by RI for the Research
+and APF wheel fixtures and the named Phase 2 and Phase 6
+development archives. Compare the current catalog JSON and pointer
+helpers from the pinned /82 wheel with the independent strict
+controls. Resolve retained references by exact payload digest when
+available. Exercise derived non-root probes over the same admitted
+bytes and distinguish them from originally retained references.
+Q121 owns the in-flight FX opening work. RI owns this evidence audit.
+Only the shared plan has working hunks and they are disjoint.
+Use one worker, 384 MiB RSS, 90 seconds, up to 64 MiB read input and
+4 MiB retained with a 5 GiB reserve. Inventory zero scratch or
+installation. Preserve all prior originals and audit attempts.
+This check changes no catalog semantics and opens no unadmitted
+source, workstation file or independent outcome.
+[Runtime guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10)
+
+**Phase 9 catalog payload exit on /82.** The existing /82 helpers and
+the strict reader agree on 91 exact JSON paths across Research, APF
+and named development originals, with 82 distinct payloads. All 20
+retained root references in this corpus resolve against exact bytes.
+Forty-four derived canonical array paths agree and another 44
+confirm the current array alias behavior. A literal duplicate
+control confirms the current decoder keeps the last value.
+Cleanup reverified 103 inputs with zero scratch. Wider originals,
+production semantics and the compatibility transition remain with
+the shared catalog and dossier owners.
+[Payload report](../docs/upgrades/ri/ri-full-closure-p09-catalog-payload-82.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-catalog-payload-82.json)
+
 <a id="ri-full-closure-p10"></a>
 #### Phase 10 — RI-11 installed dossiers, six pilots and independent usability
 
@@ -65421,6 +65452,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 8 report](../docs/upgrades/ri/ri-full-closure-p08-admission.md) ·
 [Phase 9 report](../docs/upgrades/ri/ri-full-closure-p09-runtime.md) ·
 [Phase 9 /81 cross-fit output budget](../docs/upgrades/ri/ri-full-closure-p09-crossfit-budget-81.md) ·
+[Phase 9 /82 catalog payload comparison](../docs/upgrades/ri/ri-full-closure-p09-catalog-payload-82.md) ·
 [Phase 10 report](../docs/upgrades/ri/ri-full-closure-p10-usability.md) ·
 [Phase 10 /81 recognition and settlement witness](../docs/upgrades/ri/ri-full-closure-p10-recognition-settlement-81.md) ·
 [Phase 11 report](../docs/upgrades/ri/ri-full-closure-p11-confirmation.md) ·
@@ -65460,7 +65492,7 @@ decision where the guide permits a scope limit.
 | --- | --- |
 | At the same review cutoff, the response reader previously disclosed the missing target status before its original availability. Phase 3 fixed the equivalent forecast case. Phase 6 verified absence and later observed status share the same earlier report, with missingness recorded when ready. | Repeat earlier-cutoff and completed legacy controls during final qualification. RI-03/07 owns the review clock. [Response source](../src/quantbt/diagnostics/decisions/response_study.py) |
 | Phase 9 bounded raw intake and measured the response neighbor guard. On /79, two installed 4 MiB profiles reach 181.2 and 235.9 MiB peak RSS. A full detached read adds a measurable cost for the record profile. | Steps 41 and 45. Broader parsed-memory and output limits still need route-level evidence, with exact bytes and ordering preserved for supported outputs. Shared catalog and RI-12 owners. [Installed catalog measurements](../docs/upgrades/ri/ri-full-closure-p09-installed-catalog-79.md) · [Catalog source](../src/quantbt/mode5/dossier/evidence.py) |
-| The shared catalog silently keeps the last duplicate JSON key and accepts `-1` and `01` as array indices. The /80 audit found 74 strict-parse-compatible metadata files and 24 root references. Original source payloads and non-root references remain outside that corpus. | Steps 41, 45 and 58. Bind one unambiguous intake and array-pointer contract, verify exact source and installed parity and preserve accepted canonical dossier bytes. Shared dossier and RI-11/12 owners. [Compatibility audit](../docs/upgrades/ri/ri-full-closure-p09-catalog-compatibility-80.md) · [Pointer resolver](../src/quantbt/mode5/dossier/records.py) |
+| The shared catalog silently keeps the last duplicate JSON key and accepts `-1` and `01` as array indices. Beyond the /80 metadata audit, the /82 corpus verifies 91 strict-compatible JSON paths, 20 root resolutions and 44 derived canonical array paths. Wider archive grants and original non-root consumers remain open. | Steps 41, 45 and 58. Bind one unambiguous intake and array-pointer contract, verify exact source and installed parity and preserve accepted canonical dossier bytes. Shared dossier and RI-11/12 owners. [Payload audit](../docs/upgrades/ri/ri-full-closure-p09-catalog-payload-82.md) · [Pointer resolver](../src/quantbt/mode5/dossier/records.py) |
 | The ledger's exclusive booking is scoped to its operator directory. A single canonical ledger is an operating requirement. The exact booked grant also governs review readback and can expire before an independent reviewer seals the result. | Steps 51, 52 and 54. Bind the authoritative ledger and operator to the family and rehearse two workers, crash recovery and review after grant expiry. Verify the approved readback or expiry disposition without new outcome access or a second look. Data access owner, operator and independent reviewer. [Ledger source](../src/quantbt/diagnostics/decisions/confirmation.py) · [Prior operating contract](../docs/upgrades/ri/ri-confirmation-phase-2.md) |
 | The implementation reopens the ledger path for each operation. The /80 rehearsal preserved the exact spent claim after a synthetic restore and refused absent or changed recovery metadata through the fixture operator check. | Steps 51–52. The authenticated data and access owners and operator still need to pin the real store and claim authority, including who certifies the restore and how a missing or unverifiable original stays closed. [Recovery report](../docs/upgrades/ri/ri-full-closure-p11-recovery-80.md) · [Ledger source](../src/quantbt/diagnostics/decisions/confirmation.py) |
 | Five rows carry both a local scoped receipt and a full-gate status of `OPEN_NO_QUALIFIED_RECEIPT`. The /80 review register preserves both fields, the owner tracks and each scoped receipt. The rows are `FWD-04`, `ACC-03`, `V11-27`, `V11-28` and `V11-30`. | Steps 46 and 58. Verify the same fields and receipt identities on the final frozen scope. RI-11/12. [Review register](../docs/upgrades/ri/ri-full-closure-p12-review-register-80.md) |
