@@ -64496,6 +64496,37 @@ the named route. Cold and warm limits and failure outcomes are visible.
 [Workload and concurrency guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10) ·
 [Runtime qualification](../docs/upgrades/ri/ri-follow-on-p09-frozen-runtime.md)
 
+**Phase 9 admission.** Begin on RI `ffccb65` and Q121 /72
+`d0245b4` or its next eligible terminal. Q121 owns actual account,
+recorded corrections and order-resume semantics. WFO owns live search
+trajectory and scheduling. RI owns shared diagnostic intake and
+retained reductions. Verify aggregate and per-source catalog caps
+before parse, same-grant bounded snapshot copying and exact digests.
+Enforce retained neighbor bytes as rows are generated while keeping
+every row in a supported report. Use a matched dense response roster
+for cold baseline and candidate, including identical normal output
+and an early typed cap refusal. Requalify sparse reset/cache, frozen
+read-side recovery, worker ordering and selected broad public retained
+workloads. Record fresh financial or optimizer gaps without starting
+those workloads under this admission. One worker by default, up to
+two for the already qualified retained reader, 48 MiB total incremental
+disk including 8 MiB retained, 1 GiB RSS, 240 seconds per command and
+5 GiB reserve. Inventory isolated Git, source, pack restore, benchmark
+inputs and pytest/cache scratch before starting.
+
+**Phase 9 exit.** The synchronized /72 source passed 156 cases. Dense
+response kept all 65,536 neighbors and its exact 3,973,425-byte output.
+At a 512 KiB cap the early typed refusal reduced peak RSS in the named
+run by 42,664 KiB. Sparse Quick and cohort APF have matched fresh and
+warm results, and the four-attempt Mode 5 frozen reader reproduced its
+exact plan, checkpoints and report without financial or optimizer work.
+Cleanup reverified 196 paths and left zero scratch. Steps 43–45 keep the
+current full public WFO and reactive/native qualification open with WFO,
+Q121 and RI-12. Historical scope keeps its 6 PASS and 28 INCONCLUSIVE
+comparison dispositions. Phase 10 local dossier and pilot controls are
+approved in advance. [Phase report](../docs/upgrades/ri/ri-full-closure-p09-runtime.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-runtime.json)
+
 <a id="ri-full-closure-p10"></a>
 #### Phase 10 — RI-11 installed dossiers, six pilots and independent usability
 
@@ -64554,7 +64585,7 @@ applicable technical, evidence and approval exits above.
 ### RI remaining acceptance — Owner decisions and final verification
 
 **Checkpoint.** The approved [60-step goal](#ri-full-closure-12x5) has
-eight recorded local exits. Phase 1 `5df2e2f` bound the requirements to
+nine recorded local exits. Phase 1 `5df2e2f` bound the requirements to
 Q121 /69 and passed 40 affected source cases. Phase 2 `52a8223` verified
 the eligible archives and the inherited custody ledger. Phase 3 qualifies
 the forecast route and exact provider controls on Q121 /70. Phase 4
@@ -64564,7 +64595,10 @@ separate modeled cost comparison. Phase 6 qualifies multi-block
 chronology and original study readback on /71. Phase 7 qualifies the
 resource disclosure with its exact source and capital. Phase 8 retains
 three bounded development proposals. Steps 38–39 stay gated for exact
-evidence and approvals. Steps 41–60 carry the remaining phase work.
+evidence and approvals. Phase 9 qualifies bounded intake, retained
+response, diagnostic cache and frozen reducer controls. Current live
+workload qualification remains at 43–45. Steps 46–60 carry the next
+phase work.
 The earlier exact local handoff
 passed 150 cases on each of source, direct wheel and sdist-rebuilt wheel
 on Q121 /67. Its integrated package evidence applies to that tuple.
@@ -64578,13 +64612,14 @@ current matrix has 210 scoped rows and six unestablished rows.
 [Phase 6 report](../docs/upgrades/ri/ri-full-closure-p06-crossfit.md) ·
 [Phase 7 report](../docs/upgrades/ri/ri-full-closure-p07-resources.md) ·
 [Phase 8 report](../docs/upgrades/ri/ri-full-closure-p08-admission.md) ·
+[Phase 9 report](../docs/upgrades/ri/ri-full-closure-p09-runtime.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
 | Remaining phase and steps | Acceptance work | Owner |
 | --- | --- | --- |
 | [8 · 38–39](#ri-full-closure-p08) | Execute and compare a development pair once its exact producer bindings, budget and individual approval qualify. | RI with the named execution or optimizer producer |
-| [9 · 41–45](#ri-full-closure-p09) | Bounded evidence admission and neighbor output, cache invalidation, cancel/restart/worker ordering and matched full workloads with retention. | RI-07/12, shared catalog owner, WFO and Q121 |
+| [9 · 43–45](#ri-full-closure-p09) | Current full public Mode 1/4/5 and reactive/native workloads with matched retention, work counters, replay parity and admission. | RI-12, WFO and Q121 |
 | [10 · 46–50](#ri-full-closure-p10) | Installed dossiers and public surfaces, six pilot evidence dispositions and authenticated independent scientific-usability review. | RI-11, strategy owners and independent reviewer |
 | [11 · 51–55](#ri-full-closure-p11) | Frozen C0/C1 admission, rehearsed durable look and readback, one separately authorized look and independent acceptance. | Data custodian, access authority, operator and reviewer |
 | [12 · 56–60](#ri-full-closure-p12) | Final exact Q121/RI core and native tuple, two offline install paths, regressions, rollback and custody. Reconcile `INT-02`, `V11-01` and the route and guide gates. Approve CI, merge and release separately. | RI-12, Q121/WFO owners and release owner |

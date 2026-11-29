@@ -1,6 +1,7 @@
 """Public development response controls with independent loss and ranking oracles."""
 
 from copy import deepcopy
+from hashlib import sha256
 from itertools import product
 
 import pytest
@@ -192,3 +193,38 @@ def test_fail_closed_on_role_source_clock_and_budget(tmp_path):
     plan["draws"] = 1_000_000
     with pytest.raises(ValueError, match="work budget"):
         read_report(tmp_path / "work-budget", plan, rows, scenarios)
+
+
+def test_catalog_limits_stop_before_read_and_keep_canonical_snapshots(tmp_path, monkeypatch):
+    from quantbt.mode5.dossier import evidence
+
+    sources = []
+    for name, raw in (("plan", b'{"z":[2,1],"a":1}'), ("outcomes", b'{"y":2,"b":3}')):
+        path = tmp_path / (name + ".json")
+        path.write_bytes(raw)
+        digest = sha256(raw).hexdigest()
+        witness = bind_regime_evidence_source(digest,role="synthetic",start_ns=0,end_ns=1,ready_ns=1)
+        sources.append(Source(name,str(path),digest,len(raw),witness))
+    access = AccessPolicy("catalog-budget",("synthetic",),tuple(s.witness.manifest_id for s in sources),2,"diagnostic")
+
+    def unexpected_read(*args, **kwargs):
+        pytest.fail("catalog budget must reject before reading any source bytes")
+
+    maximum = max(source.bytes for source in sources)
+    total = sum(source.bytes for source in sources)
+    with monkeypatch.context() as patch:
+        patch.setattr(evidence,"_source_bytes",unexpected_read)
+        with pytest.raises(evidence.EvidenceCatalogLimit, match="source byte cap"):
+            EvidenceCatalog(sources,access,max_source_bytes=maximum-1)
+        with pytest.raises(evidence.EvidenceCatalogLimit, match="aggregate byte cap"):
+            EvidenceCatalog(sources,access,max_source_bytes=maximum,max_total_bytes=total-1)
+    catalog = EvidenceCatalog(sources,access,max_source_bytes=maximum,max_total_bytes=total)
+    data = catalog.require_ref(catalog.ref("plan"))
+    assert list(data) == ["a","z"]
+    data["z"].append(99)
+    assert catalog.read("plan","/z") == [2,1]
+    assert catalog.manifest.data["sources"][0]["sha256"] == sources[0].sha256
+    with (tmp_path/"plan.json").open("ab") as stream:
+        stream.write(b" ")
+    with pytest.raises(ValueError,match="source changed since the verified snapshot"):
+        catalog.verify_current()

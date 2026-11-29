@@ -69,6 +69,46 @@ def test_origin_similarity_support_budget_and_version_validation(tmp_path):
         }, rows, scenarios)
 
 
+def dense_similarity_inputs(size):
+    fixture = response_inputs()
+    slots = []
+    for i in range(size*2):
+        origin = (i+1)*10 + (20 if i>=size else 0)
+        x, y = (-1.,1.)[i%2], (-1.,1.)[(i//2)%2]
+        slots.append(dict(
+            group_id=f"sealed-market-origin-{i:04d}",role="train" if i<size else "development_evaluation",
+            origin_ns=origin,cutoff_ns=origin-1,start_ns=origin+1,end_ns=origin+9,maturity_ns=origin+9,
+            features_ready_ns=origin-2,source_features={"x":x,"y":y},positive_outcome=.02*x*y,anchor=0.,
+        ))
+    fixture.update(slots=slots,fit_cutoff_ns=size*10+10,fit_ready_ns=size*10+11)
+    study, rows, scenarios = report_inputs(fixture,"positive_outcome")
+    study.update(schema="quantbt.ri.response_study_plan.v2",
+                 origin_similarity=dict(bandwidth=100.,minimum_neighbors=4))
+    return study,rows,scenarios
+
+
+def test_dense_similarity_refuses_before_reducing_partial_output(tmp_path, monkeypatch):
+    from quantbt.diagnostics.apf.errors import ResourceLimit
+    from quantbt.diagnostics.decisions import response_study
+    from tests.diagnostics.test_regime_response_study import request
+
+    study, rows, scenarios = dense_similarity_inputs(64)
+    options = request(tmp_path/"dense",study,rows,scenarios)
+    complete = response_study.compare_regime_representations(**options).data
+    assert sum(len(row["origin_similarity"]["neighbors"]) for row in complete["evaluation"]) == 64**2
+    assert all(row["origin_similarity"]["neighbors"][0]["group_id"] == "sealed-market-origin-0000"
+               for row in complete["evaluation"])
+    cap = 64*1024
+    assert max(row["bytes"] for row in options["catalog"].manifest.data["sources"]) < cap
+
+    def unexpected_reduce(*args, **kwargs):
+        pytest.fail("neighbor cap must fail before reducing an oversized report")
+
+    monkeypatch.setattr(response_study,"_comparisons",unexpected_reduce)
+    with pytest.raises(ResourceLimit, match="output budget exceeded in retained neighbors"):
+        response_study.compare_regime_representations(**options,max_report_bytes=cap)
+
+
 def test_predictable_state_main_effect_has_zero_candidate_switching_value(tmp_path):
     schema = geometry()
     points = (resolved(schema), resolved(schema, .1))

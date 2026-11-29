@@ -12,7 +12,7 @@ from quantbt.optimization.meta_selection.numerics import NumericLimits, referenc
 from ..access import AccessPolicy, DEVELOPMENT_ROLES
 from ..apf.inference import paired_indices
 from ..regime_catalog import require_regime_catalog_sources
-from .response_similarity import origin_similarity, validate_similarity
+from .response_similarity import NeighborOutputBudget, origin_similarity, validate_similarity
 
 
 _PLAN = "quantbt.ri.response_study_plan.v1"
@@ -183,14 +183,16 @@ def _fit(training, plan):
     return arms
 
 
-def _evaluate(group, row, cutoff, label_seal, plan, models, training):
+def _evaluate(group, row, cutoff, label_seal, plan, models, training, neighbor_budget):
     similarity = plan.get("origin_similarity")
     group_id, origin = group["group_id"], group["origin_ns"]
     if origin > cutoff:
         pending = dict(group_id=group_id, origin_ns=origin, target=None, target_reason="ORIGIN_PENDING_AT_CUTOFF",
                        feature_reason="ORIGIN_PENDING_AT_CUTOFF", predictions={}, paired=False)
         if similarity is not None:
-            pending["origin_similarity"] = origin_similarity(similarity, None, (), None, pending["feature_reason"])
+            pending["origin_similarity"] = origin_similarity(
+                similarity, None, (), None, pending["feature_reason"], neighbor_budget,
+            )
         return pending
     features, issue = _features(row, plan, group["cutoff_ns"], label_seal)
     target, reason = _label(row, cutoff, group["end_ns"], label_seal)
@@ -206,7 +208,9 @@ def _evaluate(group, row, cutoff, label_seal, plan, models, training):
                   paired=target is not None and bool(predictions))
     if similarity is not None:
         source = features["source"] if features is not None else None
-        result["origin_similarity"] = origin_similarity(similarity, source, training if models else (), target, issue)
+        result["origin_similarity"] = origin_similarity(
+            similarity, source, training if models else (), target, issue, neighbor_budget,
+        )
     return result
 
 
@@ -331,14 +335,16 @@ def compare_regime_representations(*, catalog, plan_ref, evidence_ref, access, a
         if eligible:
             training.append(dict(group_id=group["group_id"],features=features,label=target))
     models=_fit(training,plan) if len(training)>=plan["min_train"] else {}
+    with_similarity = plan["schema"] == _SIMILARITY_PLAN
+    neighbor_budget = NeighborOutputBudget(max_report_bytes, training) if with_similarity else None
     evaluation_groups=[group for group in groups if group["role"]=="development_evaluation"]
-    evaluation=[_evaluate(group,rows[group["group_id"]],asof_ns,label_witness.ready_ns,plan,models,training)
+    evaluation=[_evaluate(group,rows[group["group_id"]],asof_ns,label_witness.ready_ns,plan,models,training,
+                          neighbor_budget)
                 for group in evaluation_groups]
     compared=_comparisons(evaluation,plan)
     representation=dict(semantic_id=digest({k:v for k,v in plan["representation"].items() if k!="labels"}),
                         aliases=plan["representation"]["labels"],full_source_features=plan["feature_ids"],
                         information_scope="SAME_SUPPLIED_SOURCE_INFORMATION")
-    with_similarity = plan["schema"] == _SIMILARITY_PLAN
     result=Record.of(dict(schema=("quantbt.ri.response_study_report.v2" if with_similarity
                                   else "quantbt.ri.response_study_report.v1"),unit=plan["unit"],
          scope="DEVELOPMENT_ONLY",asof_ns=asof_ns,plan=plan_ref,evidence=evidence_ref,arm_order=list(_ARM_FEATURES),

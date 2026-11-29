@@ -321,6 +321,16 @@ retain incomplete deletions and report ranges only with full support.
 These ranges summarize sensitivity to the registered deletions. The
 report does not assign coverage probabilities or claim policy outcomes.
 
+The shared `EvidenceCatalog` checks all registered source lengths and
+current grants before it reads or parses any source. The default caps
+are 64 MiB for one source and 64 MiB for the full catalog. Callers can
+register tighter limits through `max_source_bytes` and
+`max_total_bytes`. An exceeded cap raises `EvidenceCatalogLimit`.
+The response-v2 reader also charges each retained neighbor against its
+current output cap before retaining it. Complete reports preserve
+neighbor order and weights. The full receipt remains subject to
+`max_report_bytes`.
+
 #### Bounded reduction of a retained Mode 5 bank
 
 Register `register_mode5_reduction(owner, study, archive_witness=...,
