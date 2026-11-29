@@ -64779,6 +64779,39 @@ the shared catalog and dossier owners.
 [Payload report](../docs/upgrades/ri/ri-full-closure-p09-catalog-payload-82.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-catalog-payload-82.json)
 
+**Phase 9 catalog allocation admission on /82.** Continue steps
+41 and 45 on RI `d5339a4` and terminal Q121 `2badecb`.
+Measure wide objects and dense rows at the same two-source 4 MiB
+input budget. Reduce temporary allocations in the existing object
+ordering hook if measured. Preserve sorted object order, current
+last-value behavior, canonical outputs, pointer semantics, input
+caps and grant checks. Keep the strict-policy decision open.
+RI owns the shared catalog and Q121 owns the in-flight FX boundary.
+Their files, symbols and contracts are disjoint. Use one worker,
+512 MiB RSS, 120 seconds per command and 36 MiB incremental disk
+with 4 MiB retained and 5 GiB free reserve. Inventory only the
+phase-owned ignored test inputs, pytest scratch and plotting cache.
+Retain all benchmark and test receipts. Use synthetic inputs with
+zero financial, optimizer or holdout runs.
+[Workload and retention guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10) ·
+[Installed catalog baseline](../docs/upgrades/ri/ri-full-closure-p09-installed-catalog-79.md)
+
+**Phase 9 catalog allocation source exit on /82.** The current JSON
+ordering hook sorts the temporary key-pair list in place and makes
+one dictionary. Existing key order and duplicate values are preserved.
+On the exact 4 MiB wide shape, median parse peak growth falls from
+39.88 to 32.49 MiB. On the dense shape, it stays near 29.6 MiB.
+Twelve cold runs retain exact matrices, detached values, input
+caps and cutoff checks. Ninety source cases pass. Cleanup reverified
+49 paths with zero scratch. Installed requalification, wider parsed
+memory and the strict policy remain open with RI-11/12 and the
+shared catalog owner. Q121 /83 terminal `3de606c` arrived at this
+checkpoint. Its three producer Python paths are independent of the
+catalog change. Compose the committed /83 producer first for the
+affected package reruns.
+[Allocation report](../docs/upgrades/ri/ri-full-closure-p09-catalog-allocation-82.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-catalog-allocation-82.json)
+
 <a id="ri-full-closure-p10"></a>
 #### Phase 10 — RI-11 installed dossiers, six pilots and independent usability
 
@@ -65474,6 +65507,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 9 report](../docs/upgrades/ri/ri-full-closure-p09-runtime.md) ·
 [Phase 9 /81 cross-fit output budget](../docs/upgrades/ri/ri-full-closure-p09-crossfit-budget-81.md) ·
 [Phase 9 /82 catalog payload comparison](../docs/upgrades/ri/ri-full-closure-p09-catalog-payload-82.md) ·
+[Phase 9 /82 catalog allocation](../docs/upgrades/ri/ri-full-closure-p09-catalog-allocation-82.md) ·
 [Phase 10 report](../docs/upgrades/ri/ri-full-closure-p10-usability.md) ·
 [Phase 10 /81 recognition and settlement witness](../docs/upgrades/ri/ri-full-closure-p10-recognition-settlement-81.md) ·
 [Phase 11 report](../docs/upgrades/ri/ri-full-closure-p11-confirmation.md) ·
@@ -65520,8 +65554,10 @@ decision where the guide permits a scope limit.
 
 Phase 9 qualified the dense response byte guard and catalog intake
 under its named workload. Its multi-block cross-fit guard now refuses a
-provably oversized training ledger before scoring. It has exact source
-parity and awaits installed requalification. Parsed JSON, additional report fields and
+provably oversized training ledger before scoring, qualified on the
+/82 installations. The catalog ordering change reduces temporary
+wide-object allocation in source tests and awaits installed
+requalification. Wider parsed JSON, additional report fields and
 workload-specific RSS still require declared bounds. Remaining debt
 covers statistical multi-block refit qualification, portable live
 continuation, wider source-backed flow/FX and physical resource profiles,

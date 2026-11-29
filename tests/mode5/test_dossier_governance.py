@@ -1,11 +1,12 @@
 from copy import deepcopy
 from dataclasses import replace
+from hashlib import sha256
 import json
 import pickle
 
 import pytest
 
-from tools.mode5_diagnostics.access import AccessPolicy
+from tools.mode5_diagnostics.access import AccessPolicy, AccessWitness
 from tools.mode5_dossier.records import Record
 from tools.mode5_dossier.evidence import EvidenceCatalog, Source, Matrix, reconcile_rosters
 from tools.mode5_dossier.dossier import Dossier, ordered_advice, invalidation, DEPENDENCIES, radar_point
@@ -174,6 +175,23 @@ def test_json_roundtrip_and_no_nonfinite(tmp_path):
     Dossier(Record.of(json.loads(d.record.payload))).verify(cat)
     with pytest.raises(ValueError):
         Record.of({"bad": float("nan")})
+
+
+def test_catalog_preserves_sorted_keys_and_last_duplicate_value(tmp_path):
+    raw = b'{"z":{"b":1,"a":2},"first":[0],"a":["discard"],"a":{"01":"keep","-1":"key"}}'
+    path = tmp_path / "ordered.json"
+    path.write_bytes(raw)
+    digest = sha256(raw).hexdigest()
+    source = Source("registered", str(path), digest, len(raw), AccessWitness(digest, "synthetic", 0, 1, 1))
+    policy = AccessPolicy("diagnostic-order", ("synthetic",), (digest,), 1, "diagnostic")
+    catalog = EvidenceCatalog([source], policy)
+
+    document = catalog.require_ref(catalog.ref("registered"))
+    assert list(document) == ["a", "first", "z"]
+    assert list(document["z"]) == ["a", "b"]
+    assert list(document["a"]) == ["-1", "01"]
+    assert catalog.require_ref(catalog.ref("registered", "/a/01")) == "keep"
+    assert catalog.require_ref(catalog.ref("registered", "/first/0")) == 0
 
 
 @pytest.mark.parametrize("change", ["future", "holdout", "tamper", "wrong_ref"])

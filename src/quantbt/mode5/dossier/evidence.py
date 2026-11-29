@@ -4,6 +4,7 @@ from dataclasses import asdict, dataclass
 from hashlib import sha256
 import json
 from math import isfinite
+from operator import itemgetter
 import os
 from pathlib import Path
 import stat
@@ -33,7 +34,10 @@ def _finite_float(value):
 
 
 def _ordered_object(items):
-    return dict(sorted(dict(items).items()))
+    # The decoder owns this temporary list. Stable sorting keeps the last
+    # value for repeated keys while giving distinct keys deterministic order.
+    items.sort(key=itemgetter(0))
+    return dict(items)
 
 
 def _source_bytes(source, *, materialize):
