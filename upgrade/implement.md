@@ -63893,6 +63893,34 @@ rows and the slot `PLAN_ONLY` gate unless an eligible pair exists.
 [RI-05](#ri-05) · [RI-06](#ri-06) · [RI-09](#ri-09) · [RI-10](#ri-10) ·
 [Evidence-to-decision guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#127-v12--ma-trận-từ-fixture-đến-quyết-định-sử-dụng)
 
+**Admission.** Use RI `37732d6`, terminal Q121 /65 and exact prior
+owner hashes. Q121 retains native and resource producer authority.
+Mode 4/QMS owns original observer revisions and decision clocks.
+Mode 5 and the capture owner own registered request, trial and
+result identities. Compare the parallel action-plan change and keep
+original profiles separate. Read the admitted development Mode 4
+pair, RI-05 lifecycle archive, two capture registrations and original
+resource books. Recheck the latest admitted custody chain and
+historical missing roster using metadata only. One worker, 8 MiB
+incremental with 4 MiB retained, 1 GiB RSS, 240s per command and 5 GiB
+reserve. Only the current attempt's empty or import scratch may be
+retired. Retain raw archives, logs and proof hashes.
+[Mechanism guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05) ·
+[Geometry guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s06) ·
+[APF and slot guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08)
+
+**Local exit recorded.** Steps 6–10 are `SCOPED_COMPLETE` on /65.
+Ten authorized development account windows join to 38 owner observer
+labels and retain clock eligibility. Twelve exact request rows join
+across two native reset registrations. Eight original resource books
+retain distinct horizon, profile and order scope and the joint slot
+gate remains `PLAN_ONLY`. The 15,991 custody dispositions match /65.
+Cleanup reverified 100 protected paths and zero scratch. The broader
+producers, portfolio owner and custodians own remaining originals.
+Phase 3 has advance local approval.
+[Phase report](../docs/upgrades/ri/ri-local-closure-p02-originals.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-local-closure-p02-originals.json)
+
 <a id="ri-local-closure-p03"></a>
 #### Phase 3 — Five scoped local conformance checks
 

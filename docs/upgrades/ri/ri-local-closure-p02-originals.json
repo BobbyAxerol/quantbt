@@ -1,0 +1,457 @@
+{
+  "schema": "quantbt.ri.local_closure_phase.v1",
+  "phase": 2,
+  "status": "SCOPED_COMPLETE",
+  "baseline": {
+    "ri": "37732d6e21fa1cbc9e0e3dec5928dce42858c218",
+    "q121": "17de49b0671299d3251870f2e08dacf0bbf745b6"
+  },
+  "recorded_at": "2026-11-29T00:03:58.615297+00:00",
+  "steps": [
+    {
+      "step": 6,
+      "status": "SCOPED_PASS",
+      "observed": "Checked archive hashes, development roles, publication clocks and cutoff for authorized sources."
+    },
+    {
+      "step": 7,
+      "status": "SCOPED_PASS",
+      "observed": "Joined 10 RI-05 development account/origin records to 38 actual maturity-labelled observer records, plus the bounded native lifecycle archive."
+    },
+    {
+      "step": 8,
+      "status": "SCOPED_PASS",
+      "observed": "Mapped 12 request/trial/result rows over two exact reset registrations, preserving distinct request scope for compact readbacks."
+    },
+    {
+      "step": 9,
+      "status": "SCOPED_PASS",
+      "observed": "Verified eight original physical controls and identified the horizon, order roster and profile differences that retain PLAN_ONLY."
+    },
+    {
+      "step": 10,
+      "status": "SCOPED_PASS",
+      "observed": "Independently checked 15991 original gap entries against terminal /65 and published exact owner gates."
+    }
+  ],
+  "verification": {
+    "status": "SCOPED_PASS",
+    "source_roles": {
+      "native_lifecycle": "retained registered development control",
+      "mode4": "development",
+      "captures": "retained reset development controls",
+      "slot": "owner-retained physical controls",
+      "holdout": "unopened"
+    },
+    "lifecycle": {
+      "evidence_id": "53d7e9321e6be805d3d01b81320cff627781b53d76bded50fc542eac3f2e6d57",
+      "trace_id": "66b566fb4b705aab2ea173e8c75835459e69c3f8ce44db2b16112093032f12cd",
+      "opportunities": 3,
+      "attempted": 2,
+      "fills": 2,
+      "fees": 0.22,
+      "funding": 1.08,
+      "net_pnl": 10.7
+    },
+    "account_observers": {
+      "C0": {
+        "registered_role": "DEVELOPMENT",
+        "capital": 20000.0,
+        "rows": [
+          {
+            "fold": 0,
+            "decision": "d47206feca58d8328ca5b65f4379ab2a5307766b5648082149accdf45ae86596",
+            "revision": "1410041cb1095abccc2df7d4aab5dce13de62ab510f3fdd0def34fab9808e463",
+            "input_cutoff_ns": 1651276800000000000,
+            "outcome_available_ns": 1654041600226199562,
+            "account_start_ns": 1651363200000000000,
+            "account_end_ns": 1653955200000000000,
+            "fills": 20,
+            "labels": 3,
+            "development_only": true
+          },
+          {
+            "fold": 1,
+            "decision": "7cd3f6b6050398bd364f89905133e048fc0ffa387e4d4b42b410295317c3f846",
+            "revision": "7d14b389a88453604b2621ca4111b7e7bead4ad41a63cf1f2fc331d29241ea85",
+            "input_cutoff_ns": 1653955200000000000,
+            "outcome_available_ns": 1656633600293793450,
+            "account_start_ns": 1654041600000000000,
+            "account_end_ns": 1656547200000000000,
+            "fills": 18,
+            "labels": 4,
+            "development_only": true
+          },
+          {
+            "fold": 2,
+            "decision": "7e318f25a6390a0fc6d0b083633f75555db5d3ef41f45880d2fcc249eba5241f",
+            "revision": "e50e0f5c2d4027eb02a3185f066904671e4ae8a2cd9bb8d764e172a7a5bcd107",
+            "input_cutoff_ns": 1656547200000000000,
+            "outcome_available_ns": 1659312000292727767,
+            "account_start_ns": 1656633600000000000,
+            "account_end_ns": 1659225600000000000,
+            "fills": 20,
+            "labels": 4,
+            "development_only": true
+          },
+          {
+            "fold": 3,
+            "decision": "dbc2c98f751db0ac12f7b51e09744f1571f2f426fb38a8add1c56aa3f425824c",
+            "revision": "546752b57aa0d102abe2a37d8f1ef04625509106e11f92ff6bcd321cc54d11bb",
+            "input_cutoff_ns": 1659225600000000000,
+            "outcome_available_ns": 1661990400299646154,
+            "account_start_ns": 1659312000000000000,
+            "account_end_ns": 1661904000000000000,
+            "fills": 20,
+            "labels": 4,
+            "development_only": true
+          },
+          {
+            "fold": 4,
+            "decision": "76ec97045030b22a06d2ad20cfec76d6102c37dff90295468e5c448a5c2569f0",
+            "revision": "397c3210a28bfb1e12d9a94a40e7b87c52ed08e7833d1b93fc87d9a9f0a0df25",
+            "input_cutoff_ns": 1661904000000000000,
+            "outcome_available_ns": 1664582400281466373,
+            "account_start_ns": 1661990400000000000,
+            "account_end_ns": 1664496000000000000,
+            "fills": 18,
+            "labels": 4,
+            "development_only": true
+          }
+        ],
+        "fills": 96,
+        "labels": 19,
+        "total_fees": 2.7556277638496045,
+        "funding": 0.21864584664428327
+      },
+      "C1": {
+        "registered_role": "DEVELOPMENT",
+        "capital": 20000.0,
+        "rows": [
+          {
+            "fold": 0,
+            "decision": "58e9860f6de83b271690f32c6cafb00d17e16218fd774b7e315e01747f99d45d",
+            "revision": "76eceb1ef46a15fb108fd8d9c9add80387529a1a093bd0d5354d235a6fff9a8a",
+            "input_cutoff_ns": 1651276800000000000,
+            "outcome_available_ns": 1654041600252368478,
+            "account_start_ns": 1651363200000000000,
+            "account_end_ns": 1653955200000000000,
+            "fills": 20,
+            "labels": 3,
+            "development_only": true
+          },
+          {
+            "fold": 1,
+            "decision": "69d3f845c31d36b64073ce8bf433e6d0a8013549d87a969188351a11fc3baba9",
+            "revision": "2f4d613eae4aa60fa4bef5f5f8c3393bfea02d14f5c101e9a0f112806d13de47",
+            "input_cutoff_ns": 1653955200000000000,
+            "outcome_available_ns": 1656633600291258357,
+            "account_start_ns": 1654041600000000000,
+            "account_end_ns": 1656547200000000000,
+            "fills": 18,
+            "labels": 4,
+            "development_only": true
+          },
+          {
+            "fold": 2,
+            "decision": "57a9c61a0f757916d8b35cd23fb28ba6ec19f9d3e9aefc5037de5112629cb1a2",
+            "revision": "338f82d5d819e77c67fe9c4ade9d23f5a3d375edfd7a372c75d521cf2206e0a5",
+            "input_cutoff_ns": 1656547200000000000,
+            "outcome_available_ns": 1659312000331913142,
+            "account_start_ns": 1656633600000000000,
+            "account_end_ns": 1659225600000000000,
+            "fills": 20,
+            "labels": 4,
+            "development_only": true
+          },
+          {
+            "fold": 3,
+            "decision": "902980c7109ad606d0a9320314e7d2f73fa5976f7a6400d939820981baad32e3",
+            "revision": "fb155754af1ee4393ebeb106f1137483a42fb9b0db44582abe67b9e6484699db",
+            "input_cutoff_ns": 1659225600000000000,
+            "outcome_available_ns": 1661990400340100385,
+            "account_start_ns": 1659312000000000000,
+            "account_end_ns": 1661904000000000000,
+            "fills": 20,
+            "labels": 4,
+            "development_only": true
+          },
+          {
+            "fold": 4,
+            "decision": "71adf029328a16d2f739f7c2e00282159f53d29cbcd0499d4d45fcb096842833",
+            "revision": "0c2262bc20d42d92552fdf952a18de38d498fd7b2567a4c9b200a01d4c17c331",
+            "input_cutoff_ns": 1661904000000000000,
+            "outcome_available_ns": 1664582400332634156,
+            "account_start_ns": 1661990400000000000,
+            "account_end_ns": 1664496000000000000,
+            "fills": 18,
+            "labels": 4,
+            "development_only": true
+          }
+        ],
+        "fills": 96,
+        "labels": 19,
+        "total_fees": 2.7556277638496045,
+        "funding": 0.21864584664428327
+      }
+    },
+    "captures": {
+      "status": "QUALIFIED_SEPARATE_REGISTRATIONS",
+      "rows": [
+        {
+          "registration": "808ee0e215e62ca720c576f27491cd07bbbd432e06820ffe45ad4f9fe5a8ca7e",
+          "request": "3e08fd6a6a0081257be14ff09a2daeb3a6e680853817cb9bf64e13f1dc7082b4",
+          "fold": 10,
+          "candidate": "18446744073709551615",
+          "trial": "trial-0",
+          "result": "413e2d29534341e97cd86318f1b2d72971ac4437d689c57601bb1db388cc9979",
+          "objective": 10002.89393485
+        },
+        {
+          "registration": "808ee0e215e62ca720c576f27491cd07bbbd432e06820ffe45ad4f9fe5a8ca7e",
+          "request": "3e029604e2df42de7befaea34843706ba6940fcbe8c6057df6ce84cc34cbfc99",
+          "fold": 10,
+          "candidate": "9007199254740993",
+          "trial": "trial-1",
+          "result": "abb205580bd98004562d60b14b61ddf7eb4abf91bbc08d961bf4133821c4815f",
+          "objective": 9996.89396515
+        },
+        {
+          "registration": "808ee0e215e62ca720c576f27491cd07bbbd432e06820ffe45ad4f9fe5a8ca7e",
+          "request": "fe31e6055fb776259be1e02e73c0521ce6259bd332117030567578276baa6d94",
+          "fold": 10,
+          "candidate": "9007199254740992",
+          "trial": "trial-2",
+          "result": "37c563434d14bcb8a2dc21275d7014df0f27d2b378d6368b13db02e0b71e6d84",
+          "objective": 10000.0
+        },
+        {
+          "registration": "808ee0e215e62ca720c576f27491cd07bbbd432e06820ffe45ad4f9fe5a8ca7e",
+          "request": "68abfe00db32db0f098ac9ac6cb7518b00826a0046df1e40240c76640770601e",
+          "fold": 20,
+          "candidate": "18446744073709551615",
+          "trial": "trial-0",
+          "result": "0612fd8f691d4feffbab9c237fe7b9fd1ef0bef1e714a7485e3a92696ad7dca7",
+          "objective": 10004.394985
+        },
+        {
+          "registration": "808ee0e215e62ca720c576f27491cd07bbbd432e06820ffe45ad4f9fe5a8ca7e",
+          "request": "68c3107f21d5d29e09450dcd0c797a090088d166ceff5c87242bc11273f67d59",
+          "fold": 20,
+          "candidate": "9007199254740993",
+          "trial": "trial-1",
+          "result": "640684b964ddd0590905409ec5e00a29a4ac14a8acf0569c30cd5f9822c15619",
+          "objective": 9995.395015
+        },
+        {
+          "registration": "808ee0e215e62ca720c576f27491cd07bbbd432e06820ffe45ad4f9fe5a8ca7e",
+          "request": "6874c3fbf993e0e6a90b3aae25552bba40463cbf42d0f30084a724f4053a9ad1",
+          "fold": 20,
+          "candidate": "9007199254740992",
+          "trial": "trial-2",
+          "result": "37c563434d14bcb8a2dc21275d7014df0f27d2b378d6368b13db02e0b71e6d84",
+          "objective": 10000.0
+        },
+        {
+          "registration": "8c7d209e88ae883aa4dd6442cb04d93169920457080e5701c3b704c502879c12",
+          "request": "8f9e20886db61d1b2e50488f62bc345c97233f1046fbc7938b6ec2395b47bfa2",
+          "fold": 10,
+          "candidate": "18446744073709551615",
+          "trial": "trial-0",
+          "result": "413e2d29534341e97cd86318f1b2d72971ac4437d689c57601bb1db388cc9979",
+          "objective": 10002.89393485
+        },
+        {
+          "registration": "8c7d209e88ae883aa4dd6442cb04d93169920457080e5701c3b704c502879c12",
+          "request": "0f24290160e6c2c7ae6457e96ff8d0dc17f077e515e1f3b60bf4cab24d77644f",
+          "fold": 10,
+          "candidate": "9007199254740993",
+          "trial": "trial-1",
+          "result": "abb205580bd98004562d60b14b61ddf7eb4abf91bbc08d961bf4133821c4815f",
+          "objective": 9996.89396515
+        },
+        {
+          "registration": "8c7d209e88ae883aa4dd6442cb04d93169920457080e5701c3b704c502879c12",
+          "request": "fe31e6055fb776259be1e02e73c0521ce6259bd332117030567578276baa6d94",
+          "fold": 10,
+          "candidate": "9007199254740992",
+          "trial": "trial-2",
+          "result": "37c563434d14bcb8a2dc21275d7014df0f27d2b378d6368b13db02e0b71e6d84",
+          "objective": 10000.0
+        },
+        {
+          "registration": "8c7d209e88ae883aa4dd6442cb04d93169920457080e5701c3b704c502879c12",
+          "request": "152afe7b8b1760b9103699b6956407a2cdc06eae766e2173053904c28b2926b2",
+          "fold": 20,
+          "candidate": "18446744073709551615",
+          "trial": "trial-0",
+          "result": "0612fd8f691d4feffbab9c237fe7b9fd1ef0bef1e714a7485e3a92696ad7dca7",
+          "objective": 10004.394985
+        },
+        {
+          "registration": "8c7d209e88ae883aa4dd6442cb04d93169920457080e5701c3b704c502879c12",
+          "request": "95f6bb0899e7861390fc6db8a1c47e0d4d8da78346544d9685f11a705b7b5f09",
+          "fold": 20,
+          "candidate": "9007199254740993",
+          "trial": "trial-1",
+          "result": "640684b964ddd0590905409ec5e00a29a4ac14a8acf0569c30cd5f9822c15619",
+          "objective": 9995.395015
+        },
+        {
+          "registration": "8c7d209e88ae883aa4dd6442cb04d93169920457080e5701c3b704c502879c12",
+          "request": "6874c3fbf993e0e6a90b3aae25552bba40463cbf42d0f30084a724f4053a9ad1",
+          "fold": 20,
+          "candidate": "9007199254740992",
+          "trial": "trial-2",
+          "result": "37c563434d14bcb8a2dc21275d7014df0f27d2b378d6368b13db02e0b71e6d84",
+          "objective": 10000.0
+        }
+      ],
+      "missing": "Unregistered producers and original chronological maturity roster."
+    },
+    "risk_slot": {
+      "disposition": "PLAN_ONLY",
+      "original_books": 8,
+      "opening": {
+        "account_id": 7,
+        "opening_count": 2000,
+        "reporting_currency_id": 0
+      },
+      "first_difference": {
+        "fields": [
+          "package_order_roster",
+          "original_evaluation_horizon",
+          "native_spot_profile"
+        ],
+        "status": "INCOMPATIBLE_REGISTERED_CONTRACTS"
+      },
+      "missing": [
+        "SAME_CAPITAL_MATCHED_SLOT_POLICY_ARMS",
+        "EXACT_CAMPAIGN_OPPORTUNITY_AND_ADMISSION_ROSTER",
+        "REJECT_MISS_EXPIRY_ROSTER",
+        "PRIORITY_AND_RESOURCE_DISPLACEMENT",
+        "FULL_SLOT_PROTECTED_REDUCE_RISK"
+      ]
+    },
+    "custody": {
+      "rows": 15991,
+      "layers": 549,
+      "missing": 15988,
+      "changed": 3,
+      "external_files_opened": 0
+    },
+    "replay_calls": 0,
+    "optimizer_calls": 0,
+    "independent_looks": 0
+  },
+  "pins": {
+    "result": {
+      "path": "upgrade/private/ri/RI-12/closure-local-p02/attempt-001/retained-control/evidence.json",
+      "sha256": "ed7ffbddafa144cd1f3fab9e9085d0f73b1a997d9618b1166175941dd3a32b7c"
+    },
+    "inputs": {
+      "path": "upgrade/private/ri/RI-12/closure-local-p02/attempt-001/retained-control/inventory.json",
+      "sha256": "797fb61ead4907d146217c754a346107dd380d1982cce0dc328ffdfd419a078e"
+    },
+    "admission": {
+      "path": "upgrade/private/ri/RI-12/closure-local-p02/attempt-001/admission.json",
+      "sha256": "51e237159e50a2012e04557db84ca4bc5079a62b152620a4e922aa99d9be4f9a"
+    },
+    "operational_stop": {
+      "path": "upgrade/private/ri/RI-12/closure-local-p02/attempt-001/logs/evidence.log",
+      "sha256": "d235e81093ab8df68e004fd582de93211c1f2d79784ab410b5b5cc8f2261683b"
+    },
+    "passed": {
+      "path": "upgrade/private/ri/RI-12/closure-local-p02/attempt-001/logs/evidence-exact.log",
+      "sha256": "19bd81cda07ded8a4f970beb0649945665d936d4bb72fe75e94d49c6ff53b988"
+    }
+  },
+  "technical_debt": [
+    {
+      "owner": "RI-05/06 and QMS",
+      "item": "Generalized joined view requires producer-owned observer/economic identity on non-control profiles."
+    }
+  ],
+  "gaps": [
+    {
+      "owner": [
+        "Q121",
+        "account producer"
+      ],
+      "impact": "Coverage outside original bounded development RI-05",
+      "missing": "same-actor full position and observer frontier, original 250 fill and raw cutoff-24 cash-shortfall record"
+    },
+    {
+      "owner": [
+        "WFO",
+        "Mode 5",
+        "capture owner"
+      ],
+      "impact": "Original chronological effect and remaining target sources",
+      "missing": "producer-registered request/result crosswalk and same-partition label maturity/support"
+    },
+    {
+      "owner": [
+        "Q121",
+        "portfolio owner"
+      ],
+      "impact": "Matched joint slot and physical APF verdict",
+      "missing": [
+        "SAME_CAPITAL_MATCHED_SLOT_POLICY_ARMS",
+        "EXACT_CAMPAIGN_OPPORTUNITY_AND_ADMISSION_ROSTER",
+        "REJECT_MISS_EXPIRY_ROSTER",
+        "PRIORITY_AND_RESOURCE_DISPLACEMENT",
+        "FULL_SLOT_PROTECTED_REDUCE_RISK"
+      ]
+    },
+    {
+      "owner": [
+        "Q121",
+        "original guide and workstation custodians"
+      ],
+      "impact": "Inherited custody completion",
+      "missing": {
+        "rows": 15991,
+        "layers": 549,
+        "missing": 15988,
+        "changed": 3,
+        "external_files_opened": 0
+      }
+    }
+  ],
+  "approval": {
+    "further_local": false,
+    "next_phase": 3,
+    "separate": [
+      "new grants",
+      "holdout",
+      "financial replay",
+      "optimizer",
+      "CI",
+      "merge",
+      "release"
+    ]
+  },
+  "cleanup": {
+    "receipt": {
+      "path": "upgrade/private/ri/RI-12/closure-local-p02/attempt-001/custody.json",
+      "sha256": "763b1b8765b15622b147413d5b092e4e04dfbcec38e23e41f23551520bc4ef7c"
+    },
+    "status": "PASS",
+    "before": {
+      "bytes": 5672521728,
+      "inodes": 5559478
+    },
+    "after": {
+      "bytes": 5672525824,
+      "inodes": 5559479
+    },
+    "protected_paths": 100,
+    "observed_free_bytes": 4096,
+    "remaining_scratch_bytes": 0
+  },
+  "admission_plan_patch": {
+    "path": "upgrade/private/ri/RI-12/closure-local-p02/attempt-001/retained-control/plan-admission.patch",
+    "sha256": "49833fedf032683e8ea830da2872bdc188bd55d175ad277f48150a2698b1def9"
+  }
+}
