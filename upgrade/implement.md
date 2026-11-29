@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native accepted limits and recorded reduce-only inventory /2026-11-29UTC.**
+[Report](../docs/upgrades/q121-16/RECORDED_ORDER_INTEGRITY_REPORT.md) and
+[result](../docs/upgrades/q121-16/recorded_order_integrity_result.json).
+Native recorded fills use their original accepted revision price and actual
+signed inventory before commit. Both margin laws preserve legitimate late
+fills and reject conflicting price or quantity without new accounting.
+General restore, actor and venue execution remain OPEN.
+
 **Native V6 partial exit and owned cancellation /2026-11-29UTC.**
 [Report](../docs/upgrades/q121-16/PHYSICAL_ACTION_PARTIAL_CANCEL_REPORT.md) and
 [result](../docs/upgrades/q121-16/physical_action_partial_cancel_result.json).

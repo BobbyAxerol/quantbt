@@ -1,5 +1,14 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Load the recorded-order integrity capable native wheel
+
+Current recorded financial orders require a native provider with
+`order_recorded_limit_and_reduce_integrity_v1`. Preserve original input and
+revision identities. Supply a consistent monetary tape for recorded
+reduce-only reports. The partial journal exposes the exact stopped state
+when a report conflicts with an accepted price or owned inventory.
+[Report](RECORDED_ORDER_INTEGRITY_REPORT.md).
+
 ## Bind a recorded partial-exit cancellation
 
 Use the existing static V6 recorded-gross route. Schedule the typed

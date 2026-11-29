@@ -1,5 +1,12 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native recorded limit and reduce-only guards
+
+Recorded fill and correction prices now bind the accepted revision's limit.
+The native journal also protects actual signed inventory before an original
+reduce-only fill commits. The prior native provider fails current preflight.
+[Report](RECORDED_ORDER_INTEGRITY_REPORT.md) and [result](recorded_order_integrity_result.json).
+
 ## Native V6 partial exits and owned cancellation
 
 The recorded V6 endpoint admits a scheduled cancel for an earlier declared

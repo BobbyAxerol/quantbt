@@ -1,5 +1,12 @@
 # Current OHLCV execution and reporting matrix
 
+## Native recorded order integrity
+
+The recorded financial order row uses the accepted revision limit and actual
+physical inventory at commit. Isolated and pooled cross controls cover both
+price directions and delayed conflicting reports.
+[Report](RECORDED_ORDER_INTEGRITY_REPORT.md) and [result](recorded_order_integrity_result.json).
+
 ## Native recorded partial and cancel authority
 
 The recorded V6 partial-reduction row qualifies the actual cancel

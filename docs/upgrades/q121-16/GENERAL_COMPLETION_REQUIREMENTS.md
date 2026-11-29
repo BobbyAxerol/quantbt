@@ -366,3 +366,11 @@ owned cancel, actual dispatch receipt and paired margin restore. The
 late-fill guard is observed in the retained native stopped books. General
 amendment, venue response, package and hedge remain OPEN.
 [Report](PHYSICAL_ACTION_PARTIAL_CANCEL_REPORT.md) and [result](physical_action_partial_cancel_result.json).
+
+### Native recorded price and reduce-only integrity /70
+
+R1/R2B/R4/R5/R8/R10 advance through actual accepted revision limit checks and
+atomic refusal of a recorded reduce-only reversal in both margin laws.
+Arbitrary historical and venue reconciliation, package ownership and hedge
+remain OPEN.
+[Report](RECORDED_ORDER_INTEGRITY_REPORT.md) and [result](recorded_order_integrity_result.json).

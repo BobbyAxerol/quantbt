@@ -1,5 +1,12 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Native recorded order integrity checkpoint /70
+
+Original native recorded books reproduce worse-than-limit buys and sells and
+reduce-only reversals at the publication frontier. The new native artifact
+refuses these tapes and retains properly priced actual late fills.
+[Report](RECORDED_ORDER_INTEGRITY_REPORT.md) and [result](recorded_order_integrity_result.json).
+
 ## Native V6 partial exit and cancel checkpoint /69
 
 The native V6 route qualifies a recorded partial reduction followed by an

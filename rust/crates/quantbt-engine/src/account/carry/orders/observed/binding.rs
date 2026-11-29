@@ -127,6 +127,28 @@ impl CarrySessionV1 {
                 return invalid("incremental execution and financial price/quantity differ");
             }
         }
+        if lots > 0 {
+            let revision = order.lifecycle.revision_history().iter()
+                .find(|revision| revision.id == report.order_revision)
+                .ok_or(FinancialErrorV1::InvalidInput("recorded execution lacks its accepted order revision"))?;
+            if revision.terms.price_count.is_some_and(|limit| {
+                if order.place.side > 0 { price_ticks > limit } else { price_ticks < limit }
+            }) {
+                return invalid("recorded execution price violates accepted order limit");
+            }
+            if order.place.reduce_only && matches!(admission, ReportAdmissionV1::Original)
+                && let FinancialOperationKindV1::PositionFill { account, instrument, .. } = fact.kind
+            {
+                let position = self.account.state().positions.get(&(account, instrument))
+                    .map_or(0, |position| position.lots);
+                // Publication may lag the order's economic terminal boundary.
+                // An original reduce-only fill still cannot open or reverse
+                // the position at the native financial commit frontier.
+                if position.signum() != -i64::from(order.place.side) || position.unsigned_abs() < lots as u64 {
+                    return invalid("recorded reduce-only execution exceeds the current owned position");
+                }
+            }
+        }
         Ok((
             price_ticks,
             fees.into_iter().filter(|(_, count)| *count != 0).collect(),
