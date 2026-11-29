@@ -64780,6 +64780,27 @@ exit. APF installed and Parquet tests and the Q121 /95 handoff retain
 their existing gates.
 [Cleanup report](../docs/upgrades/ri/ri-disk-maintenance-2026-11-29.md)
 
+**Disk maintenance follow-up admission.** Review the 23 historical
+QMS setuptools `stage/build/lib` copies and the superseded Mode 5
+V4 native overlay. Verify every selected file against the retained
+wheel, and the core copies against the retained staged source.
+Reject protected paths in the current Q121 custody index and leave
+the installed regression environments and offline tooling available.
+Verify inactivity on the host and preserve original logs, artifacts,
+receipts and both worktree states. One worker, 512 MiB RSS, up to
+4 MiB retained evidence, no build scratch and a 5 GiB reserve.
+The Q121 /95 source and qualification lane remain with Q121.
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+**Disk maintenance follow-up exit.** Retired the 23 QMS build copies
+and the two-file Mode 5 V4 overlay after matching all bytes to
+retained originals. Removed 5,560 disposable files and recovered
+111,652,864 observed bytes. Verified 6,074 protected hashes and zero
+removed Q121 custody entries. The host exit has 129.11 MiB above
+the 5 GiB reserve. Both worktree checkpoints and the native import
+match. APF, Parquet and Q121 /95 keep their verification gates.
+[Follow-up cleanup report](../docs/upgrades/ri/ri-disk-maintenance-build-copies-2026-11-29.md)
+
 **Phase 9 multi-block output budget admission on /81.** Continue
 steps 41 and 45 with the step 28 read-side contract on RI `94b39e5`
 and Q121 terminal `5769c1e`. Compare the current public cross-fit
