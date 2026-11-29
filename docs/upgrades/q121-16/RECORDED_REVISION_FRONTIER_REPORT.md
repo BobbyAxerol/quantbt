@@ -23,7 +23,7 @@ available balances 108 and 92. Separate amended-order controls confirm that
 the previous revision's eligible fill survives a late delivery and a
 same-timestamp fill uses the amendment only after native acceptance. The
 amended controls verify the actual fill price and cash via the V2 action
-plan. The V6 action-plan preflight currently refuses amendments. The initial
+plan. The V6 action-plan preflight refused amendments at this checkpoint. The successor covers selected owned amendments. [Owned amendment receipts](OWNED_RECORDED_AMENDMENT_RECEIPTS_REPORT.md). The initial
 V6 test refusal remains in the retained evidence. A second regression found
 an older mock native descriptor missing its required limit and reduce-only
 capabilities. The predecessor wheel reproduces that failure. The refreshed

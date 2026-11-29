@@ -57354,6 +57354,10 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Owned recorded amendment receipts /91.**
+Recorded V6 outcomes accept owned linear reduce-only lot amendments. Native acceptance, actual money and independent client receipts determine completion after partial fills and fresh restore under isolated and pooled cross gross margin.
+[Report](../docs/upgrades/q121-16/OWNED_RECORDED_AMENDMENT_RECEIPTS_REPORT.md) and [result](../docs/upgrades/q121-16/owned_recorded_amendment_receipts_result.json).
+
 **Native recorded execution revision frontier /90.**
 The audited native recorded-order route verifies a same-timestamp execution against its accepted revision before booking money or restoring committed history. Isolated and pooled cross cases cover delayed, native-ordered and previously booked reports.
 [Report](../docs/upgrades/q121-16/RECORDED_REVISION_FRONTIER_REPORT.md) and [result](../docs/upgrades/q121-16/recorded_revision_frontier_result.json).

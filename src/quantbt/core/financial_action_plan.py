@@ -141,13 +141,14 @@ class FinancialActionPlanV6:
         _require(bundle is not None and type(bundle.risk_observation_plan) is RecordedOrderRiskObservationPlanV1
                  and not (bundle.decision_times or bundle.business_response_plan or bundle.fee_profiles or bundle.definition_events)
                  and all(row.command.action == 'cancel'
+                         or row.command.action == 'amend' and row.command.demand_unit == 'lots'
                          or row.command.action == 'place' and row.command.reduce_only
                          for row in bundle.scheduled_commands)
                  and all(row.operation is not None and (row.operation.kind == 'position_fill'
                          or row.operation.kind == 'correction' and row.operation.replacement is not None
                          and row.operation.replacement.kind == 'position_fill')
                          for row in bundle.recorded_reports),
-                 'V6 requires scheduled reduce-only placements or owned cancellations and recorded linear exit facts')
+                 'V6 requires scheduled reduce-only placements, owned lot amendments or cancellations, and recorded linear exit facts')
         placements = {}
         for row in bundle.scheduled_commands:
             if row.command.action == 'place':
@@ -155,10 +156,12 @@ class FinancialActionPlanV6:
                 instant = row.received_at, row.microstep
                 placements[order_id] = min(instant, placements.get(order_id, instant))
         for row in bundle.scheduled_commands:
-            if row.command.action == 'cancel':
+            action = row.command.action
+            if action in ('amend', 'cancel'):
                 earlier = placements.get(row.command.order_id)
+                command = 'amendment' if action == 'amend' else 'cancellation'
                 _require(earlier is not None and earlier < (row.received_at, row.microstep),
-                         'V6 cancellation requires the earlier declared reduce-only placement for that order')
+                         f'V6 {command} requires the earlier declared reduce-only placement for that order')
         if execution_source is None:
             _require((bundle.scheduled_commands and bundle.recorded_reports)
                      or (has_expiry and not bundle.scheduled_commands and not bundle.recorded_reports),

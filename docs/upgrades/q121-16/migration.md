@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Owned recorded amendment receipts /91
+
+Retain the earlier reduce-only placement, the owned lot amendment, the accepted revision on each execution and its original client receipt. Use the current core with the native recorded revision capability. The outcome clock follows actual completion and receipt delivery.
+[Report](OWNED_RECORDED_AMENDMENT_RECEIPTS_REPORT.md) and [result](owned_recorded_amendment_receipts_result.json).
+
 ## Native recorded execution revision frontier /90
 
 Require `order_recorded_revision_frontier_v1` when using the recorded-order acceptance check. A checkpoint with money booked on an uncertified tie requires authoritative source chronology and a new replay before it can serve as a current account.

@@ -12333,6 +12333,16 @@
     "source_tests": 1176,
     "status": "SOURCE_VERIFIED_ARTIFACTS_NOT_BUILT"
   },
+  "owned_recorded_amendment_receipts": {
+    "full_inherited_custody_passed": false,
+    "general_status": "OPEN",
+    "report": "OWNED_RECORDED_AMENDMENT_RECEIPTS_REPORT.md",
+    "result": "owned_recorded_amendment_receipts_result.json",
+    "result_sha256": "0664af8eb0b12970340b4e4c8988f7d0c14f7d79980f9c7498092b0f6f60c4da",
+    "scope": "SCOPED_NATIVE_V6_OWNED_RECORDED_AMENDMENT_RECEIPTS_PASS",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "owned_spot_conversion": {
     "full_inherited_custody_passed": false,
     "general_status": "OPEN",

@@ -495,3 +495,8 @@ An imported V6 stream carries an invalidated FX source with the quote absent. Is
 
 R1, R2, R2B, R4, R5, R8 and R10 receive scoped evidence. The audited native recorded-order route verifies a same-timestamp execution against its accepted revision before booking money or restoring committed history. Isolated and pooled cross cases cover delayed, native-ordered and previously booked reports.
 [Report](RECORDED_REVISION_FRONTIER_REPORT.md) and [result](recorded_revision_frontier_result.json).
+
+### Owned recorded amendment receipts /91
+
+R1, R2, R2B, R3, R5, R8 and R10 receive scoped evidence. Recorded V6 outcomes accept owned linear reduce-only lot amendments. Native acceptance, actual money and independent client receipts determine completion after partial fills and fresh restore under isolated and pooled cross gross margin.
+[Report](OWNED_RECORDED_AMENDMENT_RECEIPTS_REPORT.md) and [result](owned_recorded_amendment_receipts_result.json).
