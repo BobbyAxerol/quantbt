@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native modeled immediate match frontier /93
+
+Use the current core and native binary advertising `order_modeled_immediate_match_frontier_v1`. A prior checkpoint with an immediate order working beyond its arrival match or filled at a later timestamp requires rebuilding from an earlier valid checkpoint.
+[Report](MODELED_IMMEDIATE_MATCH_FRONTIER_REPORT.md) and [result](modeled_immediate_match_frontier_result.json).
+
 ## Native recorded filled-terminal frontier /92
 
 Use the current core and native binary advertising `order_recorded_filled_terminal_frontier_v1`. Keep original chronology for a fill received after completion. Previously booked ambiguous fills require authoritative source evidence before rebuilding a current ledger.

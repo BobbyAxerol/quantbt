@@ -3,7 +3,8 @@ from __future__ import annotations
 import hashlib
 from ..core.financial_execution_binding import _component,_integer,_sha
 from ..core.financial_replay import (
-    RECORDED_FILLED_TERMINAL_CAPABILITY, RECORDED_REVISION_FRONTIER_CAPABILITY, native_financial_module,
+    MODELED_IMMEDIATE_MATCH_CAPABILITY, RECORDED_FILLED_TERMINAL_CAPABILITY,
+    RECORDED_REVISION_FRONTIER_CAPABILITY, native_financial_module,
 )
 from ..core.financial_stream_binding import prepare_financial_stream_before,complete_financial_stream_binding
 from ..core.financial_stream_action import validate_stream_action_plan
@@ -61,15 +62,21 @@ class NativeFinancialStreamSessionV2:
         before=prepare_financial_stream_before(request,execution_source=execution_source,outcome_plan=outcome_plan,
             action_import_identity=import_identity)
         module=native_financial_module(request);require_stream_support(module)
+        component,_=_component(request)
+        orders=component.order_bundle
         if execution_source == "recorded_reports":
             from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
             required=("order_recorded_checkpoint_integrity_v1", "order_revised_reduce_integrity_v1",
                       RECORDED_REVISION_FRONTIER_CAPABILITY, RECORDED_FILLED_TERMINAL_CAPABILITY)
-            component,_=_component(request)
-            if component.order_bundle is not None and any(instrument.kind == "spot" for instrument in component.order_bundle.instruments):
+            if orders is not None and any(instrument.kind == "spot" for instrument in orders.instruments):
                 required=(*required,"order_recorded_spot_reduce_integrity_v1","order_revised_spot_reduce_integrity_v1")
             require_native_boundary(BoundaryHandshakeV1(
                 required_capabilities=required), module)
+        elif orders is not None and orders.liquidity_bundle is None and not orders.opportunities:
+            # An empty modeled stream can restore or append its first opportunity.
+            from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
+            require_native_boundary(BoundaryHandshakeV1(
+                required_capabilities=(MODELED_IMMEDIATE_MATCH_CAPABILITY,)), module)
         self._module=module;self._source=execution_source;self._last_native=None;self._action_plan=before.outcome_plan()
         factory=module.NativeFeedbackSessionCore.from_financial_stream_v2
         if imported_action_prefix is None:

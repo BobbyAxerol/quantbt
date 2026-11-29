@@ -57354,6 +57354,10 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native modeled immediate match frontier /93.**
+Modeled native IOC and FOK resolve against the latest eligible opportunity at their arrival match. A withdrawn price releases the order and its reserve before later liquidity. Earlier leaked orders and late fills are rejected on restore. Isolated and pooled cross preserve their own funded hedge books.
+[Report](../docs/upgrades/q121-16/MODELED_IMMEDIATE_MATCH_FRONTIER_REPORT.md) and [result](../docs/upgrades/q121-16/modeled_immediate_match_frontier_result.json).
+
 **Native recorded filled-terminal frontier /92.**
 Native recorded orders require proven economic priority for a new same-time fill after an order is filled. Restore rejects a previously booked uncertified tie after a bust. A known earlier fill and the authorized correction keep their actual accounting.
 [Report](../docs/upgrades/q121-16/RECORDED_FILLED_TERMINAL_FRONTIER_REPORT.md) and [result](../docs/upgrades/q121-16/recorded_filled_terminal_frontier_result.json).

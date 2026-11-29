@@ -505,3 +505,8 @@ R1, R2, R2B, R3, R5, R8 and R10 receive scoped evidence. Recorded V6 outcomes ac
 
 R1, R2, R2B, R3, R5, R8 and R10 receive scoped evidence. Native recorded orders require proven economic priority for a new same-time fill after an order is filled. Restore rejects a previously booked uncertified tie after a bust. A known earlier fill and the authorized correction keep their actual accounting.
 [Report](RECORDED_FILLED_TERMINAL_FRONTIER_REPORT.md) and [result](recorded_filled_terminal_frontier_result.json).
+
+### Native modeled immediate match frontier /93
+
+R1, R2, R4, R5, R6, R7, R8 and R10 receive scoped evidence. Modeled native IOC and FOK resolve against the latest eligible opportunity at their arrival match. A withdrawn price releases the order and its reserve before later liquidity. Earlier leaked orders and late fills are rejected on restore. Isolated and pooled cross preserve their own funded hedge books.
+[Report](MODELED_IMMEDIATE_MATCH_FRONTIER_REPORT.md) and [result](modeled_immediate_match_frontier_result.json).

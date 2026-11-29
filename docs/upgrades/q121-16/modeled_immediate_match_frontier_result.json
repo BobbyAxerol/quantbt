@@ -1,0 +1,74 @@
+{
+  "affected_native": {
+    "sdist-wheel": 122,
+    "source": 122,
+    "wheel": 122
+  },
+  "arrival_at": 11,
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "b9c43c4b98461c4b3090b48a87b16aa8becd70ed16b264f8092079428d3f6d3d",
+  "core_artifact_manifest_sha256": "4bd0c953f9708d8ca8bfe66fac5dcd73dfd2767a112514c26a313d9dcd66e47e",
+  "cross_short_exit": [
+    104,
+    1,
+    14,
+    1,
+    60
+  ],
+  "foreign_funding": [
+    -40,
+    10
+  ],
+  "general_status": "OPEN",
+  "inherited_global_custody_passed": false,
+  "long_cash_with_withdrawal": 177,
+  "long_limit": 48,
+  "margin_modes": [
+    "isolated",
+    "pooled cross"
+  ],
+  "native_wheel_sha256": "4f1a7ea249ddc675215784c9d84f1d3e9dfb77699cfc104869ae2f9288b354d6",
+  "original_packets_sha256": "4517843e522d9f4c1a2f9d2a5a4e5687c6580780d837087979a18de272d1580d",
+  "original_readback_sha256": "677a5b37f2e24627c6a59d9df76a717f6634333a36a1e642448b6a689518294c",
+  "predecessor_native_with_current_core": "REFUSED_BEFORE_DIRECT_OR_STREAM_EXECUTION",
+  "prior_invalid_late_fill": [
+    103,
+    0,
+    13,
+    -1,
+    51
+  ],
+  "rejected_prior_leaked_order_or_late_fill": true,
+  "replacement_price": 45,
+  "rust": {
+    "ignored": 12,
+    "product": 47,
+    "unit": 1035
+  },
+  "short_currency_cash_by_mode": {
+    "cross": 95,
+    "isolated": 56
+  },
+  "software_gate_receipts": {
+    "build-core-immediate-01": "68fe2b73886a912ab86de6f47e0480236bef1c13f4a3891ce77376a1e56e3c17",
+    "build-native-immediate-01": "3164b60754d0d63d92252b246fb3f88590e88803bf239564af376dbb14052745",
+    "focused-sdist-wheel-01": "f1d7cf683e1957d5cc05eaf3a25de9dadeefa92a96e680387c5cd70ea844f1fd",
+    "focused-source-01": "c6811bef318b0cb05dcddeac12d3bc9124db460dba347b5acf4dc0fad926cc83",
+    "focused-wheel-01": "ce9b35185669c8a66508bbed996b1eb2bad000dd7932a36546d1bcf951675bcb",
+    "native-immediate-rust-01": "64ef26b07425a294da98552a1ba8343da314520325c5de06ed79f9856bce54ae",
+    "public-cold-sdist-wheel-01": "e4427e4b75ed6277387fe94ea3b98dca90df4f5e8c7e8acde652d255b753bf12",
+    "public-cold-source-01": "f8e9a5c73dfe53d8fe730fa25b328709cbd6a9980c86f2c5aedaae14a9c7e22e",
+    "public-cold-wheel-01": "15aedf9ed7668d645140bc96c3f9b9b18c8340a7b8331c7a83461c24d7ae484e",
+    "public-immediate-smoke-01": "d21e1971cdb1aa0e2dd315fde1c0658784378e71b87ba127708d16b8002e183a",
+    "public-mixed-pair-01": "9560524823990c5905d540552cdd4aa5f85b3222d1f01c37f570594722b5eeee",
+    "strict-immediate-source-01": "639965295e0ac0e3430034e0a2aa3b5dbc6a62b20ab6336fbc455f3136e99d29"
+  },
+  "status": "SCOPED_NATIVE_MODELED_IMMEDIATE_MATCH_FRONTIER_PASS",
+  "strict_pure_source": 3319,
+  "successor_fills_after_valid_restore": {
+    "cross": 1,
+    "isolated": 0
+  },
+  "tested_predecessor_checkpoints_per_role": 6,
+  "whole_requested_program_complete": false
+}

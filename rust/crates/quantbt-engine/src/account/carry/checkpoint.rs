@@ -323,6 +323,7 @@ impl CarrySessionV1 {
         }
         if let Some(order) = &self.order_execution {
             order.validate_durable_checkpoint(&self.account)?;
+            self.validate_modeled_immediate_checkpoint()?;
             if order.paused_for_callback {
                 self.order_decision_view()?;
             }

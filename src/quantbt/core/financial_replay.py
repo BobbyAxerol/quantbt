@@ -20,6 +20,7 @@ if TYPE_CHECKING:
 
 RECORDED_REVISION_FRONTIER_CAPABILITY = "order_recorded_revision_frontier_v1"
 RECORDED_FILLED_TERMINAL_CAPABILITY = "order_recorded_filled_terminal_frontier_v1"
+MODELED_IMMEDIATE_MATCH_CAPABILITY = "order_modeled_immediate_match_frontier_v1"
 
 
 @dataclass(frozen=True, slots=True)
@@ -192,6 +193,10 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
     spot = orders is not None and any(instrument.kind == 'spot' for instrument in orders.instruments)
     recorded_orders = orders is not None and (bool(orders.recorded_reports)
         or type(orders.risk_observation_plan) is RecordedOrderRiskObservationPlanV1)
+    if orders is not None and orders.opportunities and not recorded_orders:
+        from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
+        require_native_boundary(BoundaryHandshakeV1(
+            required_capabilities=(MODELED_IMMEDIATE_MATCH_CAPABILITY,)), native)
     if orders is not None and (recorded_orders or any(op.kind == "correction" for op in request.operations)):
         from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
         # Runtime capability checks leave the original envelope and retained

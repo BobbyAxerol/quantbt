@@ -1,4 +1,4 @@
-use super::{metadata::*, quantities::price_eligible};
+use super::{immediate::is_immediate, metadata::*, quantities::price_eligible};
 use crate::{
     account::{carry::*, native_currency::*},
     orders::execution_v1::*,
@@ -94,11 +94,23 @@ impl CarrySessionV1 {
             .order_execution
             .as_ref()
             .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
-        let Some((&key, opportunity)) = state
-            .current_liquidity
-            .iter()
-            .find(|(_, row)| row.opportunity.liquidity_id == liquidity_id)
-        else {
+        let arrival = self.immediate_match_arrival(state, event)?;
+        let selected = if let Some(order) = arrival.as_ref() {
+            let key = (order.place.symbol, order.place.side);
+            // An opportunity may be replaced between arrival and this
+            // execution microstep. Its old price and capacity cease to exist.
+            state.current_liquidity.get(&key)
+                .filter(|row| price_eligible(order, &row.opportunity))
+                .map(|row| (key, row))
+        } else {
+            state.current_liquidity.iter()
+                .find(|(_, row)| row.opportunity.liquidity_id == liquidity_id)
+                .map(|(&key, row)| (key, row))
+        };
+        let Some((key, opportunity)) = selected else {
+            if let Some(order) = arrival {
+                return self.terminate_order(event, order.place.order_id, "NO_ELIGIBLE_IMMEDIATE_LIQUIDITY");
+            }
             return Ok(());
         };
         let opportunity = opportunity.clone();
@@ -117,10 +129,7 @@ impl CarrySessionV1 {
             if !price_eligible(&order, &opportunity.opportunity) {
                 continue;
             }
-            let immediate = matches!(
-                order.place.tif,
-                OrderTimeInForceV1::Ioc | OrderTimeInForceV1::Fok
-            );
+            let immediate = is_immediate(order.place.tif);
             let stale = i128::from(event.available_at) - i128::from(opportunity.available_at)
                 > i128::from(opportunity.opportunity.maximum_age_ns);
             if stale

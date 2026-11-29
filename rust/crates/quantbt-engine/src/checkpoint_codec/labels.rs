@@ -966,6 +966,8 @@ const LABELS: &[&str] = &[
     "missing received risk frame",
     "missing reduce-only risk unit",
     "missing residual mandate",
+    "modeled immediate fill after its arrival timestamp",
+    "modeled immediate order outlived its arrival match",
     "modeled opportunity units/price/age",
     "modeled quote package requires signed net constraint",
     "mul",

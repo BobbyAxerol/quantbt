@@ -12288,6 +12288,16 @@
     }
   ],
   "open_defects": [],
+  "modeled_immediate_match_frontier": {
+    "full_inherited_custody_passed": false,
+    "general_status": "OPEN",
+    "report": "MODELED_IMMEDIATE_MATCH_FRONTIER_REPORT.md",
+    "result": "modeled_immediate_match_frontier_result.json",
+    "result_sha256": "e221743696c6a36bd2e3dac4bb79acd4f49a131e60d6e4b140a0715eee31f059",
+    "scope": "SCOPED_NATIVE_MODELED_IMMEDIATE_MATCH_FRONTIER_PASS",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "owned_adaptive_source_completion": {
     "accepted_complete_accounts": 40,
     "ci_release_calls": 0,

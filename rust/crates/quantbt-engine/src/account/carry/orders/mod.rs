@@ -16,6 +16,7 @@ mod emission;
 mod fills;
 mod financial;
 mod frontiers;
+mod immediate;
 mod liquidity;
 mod liquidity_queue;
 mod matching;
