@@ -57354,6 +57354,10 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Imported V6 invalidated FX continuity /88.**
+An imported V6 stream carries an invalidated FX source with the quote absent. Isolated and pooled cross controls cover valid recovery and durable checkpoint restore. Reporting before recovery stays unavailable when it needs that quote.
+[Report](../docs/upgrades/q121-16/IMPORTED_V6_INVALIDATED_FX_CONTINUITY_REPORT.md) and [result](../docs/upgrades/q121-16/imported_v6_invalidated_fx_continuity_result.json).
+
 **Imported V6 risk policy continuity /87.**
 The imported V6 stream checks the predecessor’s actual risk and collateral policy before admission. Both isolated and pooled cross controls preserve the sealed profile and read compatible historical checkpoints. General cross-owner risk policy changes remain open.
 [Report](../docs/upgrades/q121-16/IMPORTED_V6_RISK_POLICY_CONTINUITY_REPORT.md) and [result](../docs/upgrades/q121-16/imported_v6_risk_policy_continuity_result.json).

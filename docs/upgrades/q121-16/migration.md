@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Imported V6 invalidated FX continuity /88
+
+Use a wheel advertising `financial_imported_fx_invalidation_boundary_v1` for a detached V6 root with invalidated FX. Keep the committed opening quote absent and retain the original risk price coverage. Reintroduce the rate through the original causal source.
+[Report](IMPORTED_V6_INVALIDATED_FX_CONTINUITY_REPORT.md) and [result](imported_v6_invalidated_fx_continuity_result.json).
+
 ## Imported V6 risk policy continuity /87
 
 Keep the recorded risk policy and its quote coverage when detaching a V6 owner. Use the actual native mark and FX observations to update prices. An older checkpoint with a changed opening policy is rejected.

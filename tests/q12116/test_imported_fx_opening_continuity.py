@@ -7,7 +7,7 @@ import pytest
 from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
 from quantbt.core.carry import CarryEvent
 from quantbt.core.financial_replay import FinancialCurrency, FinancialPrice, native_financial_module
-from quantbt.core.financial_stream_binding import prepare_financial_stream_before
+from quantbt.core.financial_stream_binding import FinancialInputClockV2, prepare_financial_stream_before
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from quantbt.core.fx_invalidation import CAPABILITY as FX_INVALIDATION
 from quantbt.core.outcome_source import OutcomeInvalid, OutcomeUnavailable
@@ -101,8 +101,9 @@ def test_unfunded_foreign_currency_still_requires_an_original_fx_source():
         assert owner.continuation_work()['physical_suffix'].original_nonzero_fills == 0
 
 
-def test_unrestored_fx_invalidation_cannot_be_replaced_with_an_opening_quote():
-    source, (root, _, _, _), plan = cases(False)
+@pytest.mark.parametrize('cross', (False, True), ids=('isolated', 'pooled-cross'))
+def test_sealed_fx_invalidation_survives_import_and_only_original_source_can_recover(cross):
+    source, (root, _, _, terminal), plan = cases(cross)
     component = source.financial
     events = tuple(replace(row, source_id=766, source_sequence=i) if row.kind == 'fx' else row
                    for i, row in enumerate(component.carry_bundle.events))
@@ -113,9 +114,50 @@ def test_unrestored_fx_invalidation_cannot_be_replaced_with_an_opening_quote():
     source = FinancialExecutionRequestV1(financial=replace(component, carry_bundle=carry), handshake=handshake)
     prefix = _run(source, plan).with_action_fx_basis(source).action_prefix_for_import()
     config = dict(execution_source='recorded_reports', outcome_plan=plan, imported_action_prefix=prefix)
-    for request in (root, _opening_fx(root, None)):
-        with pytest.raises(OutcomeUnavailable, match='invalidated FX requires full-state durable restore'):
-            NativeFinancialStreamSessionV2(request, **config)
+    with pytest.raises(OutcomeInvalid, match='invalidated FX must remain absent'):
+        NativeFinancialStreamSessionV2(root, **config)
+
+    component = root.financial
+    root = replace(root, financial=replace(component, as_of=component.audit_plan.opening_at,
+                                           fx=(component.fx[0], None), operations=()))
+    with NativeFinancialStreamSessionV2(root, **config) as owner:
+        _advance(owner)
+        opening = owner.result()
+        assert opening.native.fx_validity_ids.tolist() == [1, 766, 766, len(events)]
+        assert opening.native.fx_validity_metadata.tolist() == [34, 34, 34, 5, 1]
+        assert owner.continuation_work()['physical_suffix'].original_nonzero_fills == 0
+        checkpoint = owner.checkpoint(caller_schema=CALLER_SCHEMA, caller_state=CALLER_BYTES)
+
+    terminal = _foreign_fee(terminal)
+    component = terminal.financial
+    recovery = CarryEvent(767, 'fx', (1, 100), 35, 38, 766, len(events)+1, reference='2', revision=6)
+    clocks = (FinancialInputClockV2(operation_id=71, source_id=71, source_sequence=0), *CLOCKS)
+    def request(event):
+        return replace(terminal, financial=replace(component, fx=(component.fx[0], None),
+            carry_bundle=replace(component.carry_bundle, events=(event,))))
+
+    valid = request(recovery)
+    with _restore(root, checkpoint, config) as owner:
+        unchanged = owner.checkpoint(caller_schema=CALLER_SCHEMA, caller_state=CALLER_BYTES)
+        for wrong in (replace(recovery, source_id=999), replace(recovery, economic_at=34)):
+            with pytest.raises(ValueError, match='retrograde/conflicting FX witness'):
+                owner.append(request(wrong), financial_clocks=clocks, expected_generation=0)
+        assert owner.checkpoint(caller_schema=CALLER_SCHEMA, caller_state=CALLER_BYTES) == unchanged
+        owner.append(valid, financial_clocks=clocks, expected_generation=0)
+        pending = owner.checkpoint(caller_schema=CALLER_SCHEMA, caller_state=CALLER_BYTES)
+
+    with _restore(root, pending, config) as owner:
+        _advance(owner)
+        result = owner.result(finalize=True).with_action_fx_basis((root, valid))
+        assert result.native.fx_validity_ids.tolist() == [1, 767, 766, len(events)+1]
+        assert result.native.fx_validity_metadata.tolist() == [35, 38, 38, 6, 0]
+        group = result.closed_outcomes()['closed_action']
+        assert _values(group) == [2, -27, 14, .5]
+        fee, = (row for row in group['source']['fx_basis']['fixings']
+                if row['kind']=='CURRENT_FEE' and row['operation_id']==210)
+        assert (fee['fixing_at_ns'], fee['reporting_count'], fee['quote_event_id']) == (40, 2, 767)
+        cash = result.financial_audit_page('account.terminal_balances', 0)['rows']
+        assert [row['available'] for row in cash] == [1269, 0, 1104, 0]
 
 
 @pytest.mark.parametrize('cross', (False, True), ids=('isolated', 'cross'))

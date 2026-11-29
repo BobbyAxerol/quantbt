@@ -41,7 +41,8 @@ class NativeFinancialStreamSessionV2:
         import_capabilities=()
         if imported_action_prefix is not None:
             from ..core.financial_action_import import (
-                FinancialActionImportV1, FX_BOUNDARY_CAPABILITY, OPENING_FRONTIER_CAPABILITY,
+                FinancialActionImportV1, FX_BOUNDARY_CAPABILITY, FX_INVALIDATION_BOUNDARY_CAPABILITY,
+                OPENING_FRONTIER_CAPABILITY,
                 PRODUCT_BOUNDARY_CAPABILITY,
             )
             if type(imported_action_prefix) is not FinancialActionImportV1:
@@ -51,6 +52,8 @@ class NativeFinancialStreamSessionV2:
             import_capabilities=(PRODUCT_BOUNDARY_CAPABILITY,OPENING_FRONTIER_CAPABILITY)
             if fx is not None and fx.source_authority is not None:
                 import_capabilities=(*import_capabilities,FX_BOUNDARY_CAPABILITY)
+                if any(event.kind == 'fx_invalidate' for event in fx.source_authority.values()):
+                    import_capabilities=(*import_capabilities,FX_INVALIDATION_BOUNDARY_CAPABILITY)
         self._action_import=imported_action_prefix
         self._action_import_identity=import_identity
         before=prepare_financial_stream_before(request,execution_source=execution_source,outcome_plan=outcome_plan,

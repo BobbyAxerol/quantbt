@@ -124,7 +124,11 @@ class FinancialFxKnowledgeV1:
                 require(opening is None, 'imported V6 opening FX differs from sealed predecessor')
                 continue
             if terminal.value_hex is None:
-                raise OutcomeUnavailable('imported V6 invalidated FX requires full-state durable restore')
+                require(opening is None and self.source_authority is not None
+                        and currency in self.source_authority
+                        and self.source_authority[currency].event_id == terminal.event_id,
+                        'imported V6 invalidated FX must remain absent until native recovery')
+                continue
             expected = (terminal.value_hex, terminal.economic_at, terminal.available_at,
                         terminal.revision, terminal.maximum_age_ns)
             require(terminal.available_at <= frontier and opening is not None

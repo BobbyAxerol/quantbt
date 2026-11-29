@@ -16,7 +16,7 @@ impl ImportedFxBoundaryV1 {
         }
         let mut seeds = BTreeMap::new();
         for row in rows {
-            if row.invalid_reason.is_some() || row.source_id == 0
+            if row.source_id == 0
                 || row.economic_at > row.available_at || row.available_at > row.received_at
                 || seeds.insert(row.asset, row).is_some()
             {
@@ -29,10 +29,14 @@ impl ImportedFxBoundaryV1 {
     pub(super) fn activate(&self, session: &mut CarrySessionV1) -> FinancialResult<()> {
         let frame = &session.frame;
         for (asset, row) in &self.seeds {
-            let price = frame.fx_to_reporting.get(usize::from(asset.0)).copied().flatten();
-            if !price.is_some_and(|price| price.economic_at == row.economic_at
-                && price.available_at == row.available_at && price.revision == u64::from(row.revision)
-                && price.available_at <= frame.as_of)
+            let price = frame.fx_to_reporting.get(usize::from(asset.0)).ok_or(FinancialErrorV1::UnknownCurrency)?;
+            let matches = match (price, row.invalid_reason) {
+                (None, Some(_)) => *asset != frame.reporting_currency,
+                (Some(price), None) => price.economic_at == row.economic_at
+                    && price.available_at == row.available_at && price.revision == u64::from(row.revision),
+                _ => false,
+            };
+            if !matches || row.available_at > frame.as_of
             {
                 return Err(FinancialErrorV1::InvalidInput("imported FX source differs from opening valuation"));
             }

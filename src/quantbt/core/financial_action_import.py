@@ -17,6 +17,7 @@ from .product_lifecycle import ProductProfile
 
 PRODUCT_BOUNDARY_CAPABILITY = 'financial_imported_product_boundary_v1'
 FX_BOUNDARY_CAPABILITY = 'financial_imported_fx_source_boundary_v1'
+FX_INVALIDATION_BOUNDARY_CAPABILITY = 'financial_imported_fx_invalidation_boundary_v1'
 OPENING_FRONTIER_CAPABILITY = 'financial_imported_opening_frontier_v1'
 
 

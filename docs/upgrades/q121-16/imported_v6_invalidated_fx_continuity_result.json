@@ -1,0 +1,67 @@
+{
+  "allocated_fee": 14,
+  "available_cash": [
+    1269,
+    0,
+    1104,
+    0
+  ],
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "3e4d5ed40a2c98ba1b9cadeef520939e54a9198016f16b91a7ee60ae740afa7e",
+  "core_artifact_manifest_sha256": "e2d7d5f56504d0b3f797fa422600b57a493e5d71f1b4eb1a8ac03d314e3ca690",
+  "exit_at": 40,
+  "exit_fx_fee": 2,
+  "general_status": "OPEN",
+  "inherited_global_custody_passed": false,
+  "margin_modes": [
+    "isolated",
+    "pooled cross"
+  ],
+  "native_wheel_sha256": "8249bea3ef8a2e580c4dc8d19ea837f13f9ebce7af84a181552bc14e5195b055",
+  "net_closed_pnl": -27,
+  "opening_invalidation": [
+    34,
+    34,
+    34,
+    5,
+    1
+  ],
+  "original_readback_sha256": "bea039d64f79ce7b53210556c41559b064bbd78633dbc51e081bb4fafc004d8f",
+  "per_role": {
+    "affected_native": 69,
+    "original_current_packets_restored": 4,
+    "processed_new_fills": 0
+  },
+  "recovery": [
+    35,
+    38,
+    38,
+    6,
+    0
+  ],
+  "rust": {
+    "ignored": 12,
+    "product": 47,
+    "unit": 1035
+  },
+  "scope_before_fx": "UNAVAILABLE",
+  "scope_equity_after_fx": 2404,
+  "software_gate_receipts": {
+    "build-core-import-invalidated-fx-01": "3e2d7f3f532bb9a8eb50da457075490e2521c39d2ad876c8af2eda0447819f61",
+    "build-native-import-invalidated-fx-01": "abf67f855313f5749347bc63504a8d4ba3ffd71aa5cc019922551047b1ed5071",
+    "focused-sdist-wheel-02": "3f5b9749e601f83ef2a8ab49dd09dee068c807862b3030fe75640e5b4ef8635d",
+    "focused-source-03": "a6cb3604881dba180163b8ec9fac8876d28ab33fab91c01529964360b21a7311",
+    "focused-wheel-02": "670e2c842f7b5740d91605cb34a882812a024203c8612ed1ebe9c6293cf0e65c",
+    "native-invalidated-fx-rust-01": "28f30084010c65e75b8d9ba367ee1f1e1ca8996817a68722962e1e11c9f95282",
+    "public-cold-capture-01": "f761167235617d2b53722a5972820f215ba2c0cbe95d2a347cda9a997526211e",
+    "public-cold-sdist-wheel-01": "bc53bd5106731f60e692afb4b5c7e1823ecd10eceb88f7a3e4cf060b97a6dec2",
+    "public-cold-source-01": "0f318d5421f2e7e0c03d2906bf177517a06d093b1ce24d9b7f9a489d1678024a",
+    "public-cold-wheel-01": "530e8da7ccd4106e59bb564ecdc5574bcbcd7bdf31b14c1d61bc8b756fc02fbf",
+    "public-invalid-fx-smoke-03": "b45a1053a4ecdca9b54b621e90e782e8a08be4c09fdd6174a6028e347c48f997",
+    "strict-recorded-integrity-source-01": "4f8a6d81b33672a715c0c56fa1f43e3b2cb60579963dfd4509c2779e6d899f6c"
+  },
+  "status": "SCOPED_NATIVE_IMPORTED_V6_INVALIDATED_FX_CONTINUITY_PASS",
+  "strict_pure_source": 3319,
+  "whole_requested_program_complete": false,
+  "win_rate": 0.5
+}
