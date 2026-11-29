@@ -64662,6 +64662,36 @@ and independent outcome reads and looks remain zero. Cleanup verified
 in advance. [Phase report](../docs/upgrades/ri/ri-full-closure-p11-confirmation.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p11-confirmation.json)
 
+**Phase 11 recovery rehearsal admission on /80.** Continue step 52
+on RI `e9b3898` and Q121 `ea141a8`. Reuse the exact /79 core wheel
+inherited by /80. The shared plan has a disjoint Q121 worktree hunk
+and no executable delta. RI owns ledger behavior. The operator and
+data owner still own the real authoritative binding. Use an isolated
+synthetic claim with a crash before source access and an independent
+fixture checkpoint of its digest. Rehearse exact restore, absent or
+changed claim refusal and a spent result with a missing terminal.
+Verify the pinned plan and all ten real admission fields as metadata.
+Use one worker, 256 MiB RSS, 90 seconds per command and up to 24 MiB
+incremental disk with 4 MiB retained and a 5 GiB reserve. Inventory
+only the local install, fixture stores and cache. Preserve the
+rehearsal receipts and exact wheel. The existing approval covers the
+synthetic check. The operator and reviewer approvals remain gated.
+[Repeated-look guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07)
+
+**Phase 11 recovery rehearsal exit on /80.** The installed ledger
+durably booked one synthetic look before the simulated interruption.
+The fixture operator check refused absent or changed authority,
+including a changed claim with a valid internal digest. The exact
+restored claim kept its spent disposition. The installed ledger
+refused a repeat before archive access and preserved the missing
+terminal state. Five controls passed with zero archive openings,
+executed arms and independent looks. Cleanup verified 18 protected
+paths with zero scratch. The real operator and data-owner binding,
+current grant and independent reviewer remain outstanding. Steps
+53–54 and the real first-look approval stay gated.
+[Recovery report](../docs/upgrades/ri/ri-full-closure-p11-recovery-80.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p11-recovery-80.json)
+
 <a id="ri-full-closure-p12"></a>
 #### Phase 12 — RI-12 final tuple, release review and controlled delivery
 
@@ -65061,7 +65091,7 @@ decision where the guide permits a scope limit.
 | Phase 9 bounded raw intake and measured the response neighbor guard. On /79, two installed 4 MiB profiles reach 181.2 and 235.9 MiB peak RSS. A full detached read adds a measurable cost for the record profile. | Steps 41 and 45. Broader parsed-memory and output limits still need route-level evidence, with exact bytes and ordering preserved for supported outputs. Shared catalog and RI-12 owners. [Installed catalog measurements](../docs/upgrades/ri/ri-full-closure-p09-installed-catalog-79.md) · [Catalog source](../src/quantbt/mode5/dossier/evidence.py) |
 | The shared catalog silently keeps the last duplicate JSON key. Its pointer resolver also accepts `-1` and `01` as array indices. A source audit reproduced both behaviors with in-memory rows and no disk writes. | Steps 41, 45 and 58. Bind one unambiguous intake and array-pointer contract, verify exact source and installed parity and preserve accepted canonical dossier bytes. Shared dossier and RI-11/12 owners. [Catalog parser](../src/quantbt/mode5/dossier/evidence.py) · [Pointer resolver](../src/quantbt/mode5/dossier/records.py) |
 | The ledger's exclusive booking is scoped to its operator directory. A single canonical ledger is an operating requirement. The exact booked grant also governs review readback and can expire before an independent reviewer seals the result. | Steps 51, 52 and 54. Bind the authoritative ledger and operator to the family and rehearse two workers, crash recovery and review after grant expiry. Verify the approved readback or expiry disposition without new outcome access or a second look. Data access owner, operator and independent reviewer. [Ledger source](../src/quantbt/diagnostics/decisions/confirmation.py) · [Prior operating contract](../docs/upgrades/ri/ri-confirmation-phase-2.md) |
-| The existing interruption control exercises two handles to the same directory. The implementation reopens the configured path for each operation and the booking only identifies its local file. Directory replacement or recovery therefore needs an externally pinned authoritative ledger identity and an exact continuity rule. | Steps 51–52. Qualify continuity across replacement and restoration using an isolated synthetic ledger. Bind who certifies the original claim and how an absent or unverifiable claim stays closed. Data and access owners and operator. [Ledger source](../src/quantbt/diagnostics/decisions/confirmation.py) · [Rehearsal report](../docs/upgrades/ri/ri-full-closure-p11-confirmation.md) |
+| The implementation reopens the ledger path for each operation. The /80 rehearsal preserved the exact spent claim after a synthetic restore and refused absent or changed recovery metadata through the fixture operator check. | Steps 51–52. The authenticated data and access owners and operator still need to pin the real store and claim authority, including who certifies the restore and how a missing or unverifiable original stays closed. [Recovery report](../docs/upgrades/ri/ri-full-closure-p11-recovery-80.md) · [Ledger source](../src/quantbt/diagnostics/decisions/confirmation.py) |
 | Five rows carry both a local scoped receipt and a full-gate status of `OPEN_NO_QUALIFIED_RECEIPT`. A final consumer that reads either field alone loses the other scope. The rows are `FWD-04`, `ACC-03`, `V11-27`, `V11-28` and `V11-30`. | Steps 46 and 58. Assert both scoped and final verdicts and exact receipt identity in machine and human manifests. RI-11/12. [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) |
 
 Phase 9 qualified the dense response byte guard and catalog intake
