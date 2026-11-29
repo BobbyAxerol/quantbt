@@ -1,6 +1,14 @@
 # Q121 Candidate Migration And Capability Boundaries
 
 
+## Native V6 imported-product trading boundaries /72
+
+Use the original profile in the trading owner or a full-state restore.
+A later contract maturity requires its own instrument identity. V6 validates the
+actual archived profile when joining audited owner results.
+[Report](IMPORTED_PRODUCT_LIFECYCLE_REPORT.md) and [result](imported_product_lifecycle_result.json).
+
+
 ## Native recorded financial checkpoint integrity /71
 
 The current recorded input stream requires the native capability

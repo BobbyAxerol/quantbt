@@ -1,6 +1,14 @@
 # Current OHLCV execution and reporting matrix
 
 
+## Native V6 imported-product trading boundaries /72
+
+V6 imported action histories retain prior native product cutoffs and closed
+positions across owner boundaries. The report rejects an expired instrument fill
+and preserves calculation from a distinct live instrument.
+[Report](IMPORTED_PRODUCT_LIFECYCLE_REPORT.md) and [result](imported_product_lifecycle_result.json).
+
+
 ## Native recorded financial checkpoint integrity /71
 
 Audited recorded streams validate committed limit prices and original reduce-only

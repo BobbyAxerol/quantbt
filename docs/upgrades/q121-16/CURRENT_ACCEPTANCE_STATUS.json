@@ -10762,6 +10762,15 @@
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
+  "imported_product_lifecycle": {
+    "general_status": "OPEN",
+    "report": "IMPORTED_PRODUCT_LIFECYCLE_REPORT.md",
+    "result": "imported_product_lifecycle_result.json",
+    "result_sha256": "7c87c0476bb962d7330060466d3faad5f3a1179824583e2b11a5e99832007eef",
+    "scope": "SCOPED_V6_IMPORTED_PRODUCT_TRADING_BOUNDARY_PASS",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "issue_refs": [
     68,
     69,

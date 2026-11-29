@@ -30,6 +30,31 @@ def _positions(pages, side):
     return {key: values.get(key, (0, float(0.).hex(), 0)) for key in keys}
 
 
+def _reconcile_product_authority(pages, profiles, closed):
+    sections = pages.metadata()['sections']
+    current = ({row['instrument']: row for row in pages.rows('carry.products.profiles')}
+               if 'carry.products.profiles' in sections else {})
+    for instrument in profiles.keys() & current.keys():
+        require(profiles[instrument] == current[instrument],
+                'imported action history changed the native product lifecycle definition')
+    if profiles:
+        for row in pages.rows('account.operations'):
+            if row['kind'] != 'PositionFill' or not row['lots']:
+                continue
+            instrument = row['instrument']
+            if instrument not in profiles:
+                continue
+            require(row['economic_at'] < profiles[instrument]['last_trade']
+                    and (row['account'], instrument) not in closed,
+                    'imported action history contains a fill after the native product trading boundary')
+            if instrument not in current:
+                raise OutcomeUnavailable('imported action fill lacks original native product lifecycle authority; '
+                                         'use full-state durable restore')
+    profiles.update(current)
+    if 'carry.products.closed' in sections:
+        closed.update((row['account'], row['instrument']) for row in pages.rows('carry.products.closed'))
+
+
 @dataclass(frozen=True, slots=True, kw_only=True)
 class FinancialActionSegmentV1:
     binding: FinancialActionBindingV1
@@ -139,6 +164,7 @@ class FinancialActionHistoryV1:
         require(rebuilt.identity == self.identity, 'action history identity changed')
         plan = self.segments[0].binding.plan
         first = previous = aggregate = None
+        product_profiles, closed_products = {}, set()
         for index, segment in enumerate(self.segments):
             require(segment.binding.plan.identity == plan.identity,
                     'action history changed before-execution membership/strategy/package plan')
@@ -167,6 +193,8 @@ class FinancialActionHistoryV1:
                 roots = [r for r in segment.pages.rows('account.operations') if r['parent_row'] is None]
                 require(all(r['available_at'] > boundary for r in roots),
                         'same-frontier imported operations require explicit phase authority')
+            if type(plan) is FinancialActionPlanV6:
+                _reconcile_product_authority(segment.pages, product_profiles, closed_products)
             if first is None:
                 first = opening
                 aggregate = [dict(changes), dict(capital), dict(fees)]

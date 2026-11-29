@@ -381,3 +381,10 @@ Audited recorded streams validate committed limit prices and original reduce-onl
 position postings before restore. Qualifying historical checkpoints maintain their
 original accounting without new fills.
 [Report](RECORDED_CHECKPOINT_INTEGRITY_REPORT.md) and [result](recorded_checkpoint_integrity_result.json).
+
+### Native V6 imported-product trading boundaries /72
+
+V6 imported action histories retain prior native product cutoffs and closed
+positions across owner boundaries. The report rejects an expired instrument fill
+and preserves calculation from a distinct live instrument.
+[Report](IMPORTED_PRODUCT_LIFECYCLE_REPORT.md) and [result](imported_product_lifecycle_result.json).
