@@ -1,0 +1,276 @@
+{
+  "schema": "quantbt.ri.full_closure_q121_producer_readback.v1",
+  "preceding_ri_candidate": "9070c46e105d124c303ee8e44b9cbecbf4e9db6a",
+  "preceding_ri_receipt_sha256": "49f392f88273ed6f55085ad0349b3b525e898ce383f21166f584275fbfbc0464",
+  "status": "PRODUCER_94_AUTHENTICATED_RI_REQUALIFICATION_OPEN",
+  "commit": "c66928d48f149fa8768cfea95fdf9b2355d38597",
+  "parent": "91a5ebccf49830969896bae35b88928801e90e32",
+  "terminal_sha256": "03f253aea4f0afee2747496a3ef078561e8bb7b9ffa225989e28ea1987bb578a",
+  "capability": "order_depth_quote_fok_residual_v1",
+  "source_delta": [
+    "src/quantbt/core/financial_replay.py"
+  ],
+  "rust_delta": [
+    "rust/crates/quantbt-engine/src/account/carry/checkpoint.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/depth_fills.rs",
+    "rust/crates/quantbt-engine/src/checkpoint_codec/labels.rs",
+    "rust/native_event/src/financial_transport.rs"
+  ],
+  "producer_cases": {
+    "sdist-wheel": 105,
+    "source": 105,
+    "wheel": 105
+  },
+  "mixed_pair": {
+    "errors": [
+      "MISSING_NATIVE_CAPABILITY: required_capabilities: order_depth_quote_fok_residual_v1; Correct the declared inputs or request a supported contract",
+      "MISSING_NATIVE_CAPABILITY: required_capabilities: order_depth_quote_fok_residual_v1; Correct the declared inputs or request a supported contract"
+    ],
+    "native_elf_sha256": "6edd58169c3fb9afd479a7bd7f23d0a825c451ed783726dfb54a3f3e0a6a4058",
+    "scratch_removed": true,
+    "status": "REFUSED_PREDECESSOR"
+  },
+  "packet_outcomes": [
+    {
+      "at": 1,
+      "fills": [],
+      "outcome": "RESTORED",
+      "scenario": "shortage",
+      "sha256": "2459134f9ae3c17b6d12894e7ac30332009c9e9aaf656e82e599b22428f4a09f",
+      "suffix_fills": 1,
+      "unit": "quote_notional"
+    },
+    {
+      "at": 2,
+      "fills": [
+        [
+          10,
+          100,
+          1
+        ]
+      ],
+      "outcome": "REFUSED_INVALID_FILL",
+      "scenario": "shortage",
+      "sha256": "28abd498703e7a426cfd682f75ebf855c1420439ba29a096d01e753d89643f24",
+      "suffix_fills": 0,
+      "unit": "quote_notional"
+    },
+    {
+      "at": 1,
+      "fills": [],
+      "outcome": "RESTORED",
+      "scenario": "dust",
+      "sha256": "badf1b0898c75fdd57e64aa037fd31d4daedcf8c3be7e7127141782898bd0672",
+      "suffix_fills": 2,
+      "unit": "quote_notional"
+    },
+    {
+      "at": 2,
+      "fills": [
+        [
+          10,
+          100,
+          1
+        ],
+        [
+          10,
+          101,
+          1
+        ]
+      ],
+      "outcome": "RESTORED",
+      "scenario": "dust",
+      "sha256": "21bd63bbd8a593c578cca15d4d5c4c0a81fd3dd53cd227ad2f40bb50f37e0a03",
+      "suffix_fills": 0,
+      "unit": "quote_notional"
+    },
+    {
+      "at": 1,
+      "fills": [],
+      "outcome": "RESTORED",
+      "scenario": "shortage",
+      "sha256": "14310c1398ed3d94646c631ae722d6a7a5578c8e922b7c9de3f8c48671803293",
+      "suffix_fills": 1,
+      "unit": "quote_fee_inclusive"
+    },
+    {
+      "at": 2,
+      "fills": [
+        [
+          10,
+          100,
+          1
+        ]
+      ],
+      "outcome": "REFUSED_INVALID_FILL",
+      "scenario": "shortage",
+      "sha256": "456e0a08ba23a7310817b900e599674d45c8c409ae9d85e0d22a81f9ddbbed08",
+      "suffix_fills": 0,
+      "unit": "quote_fee_inclusive"
+    },
+    {
+      "at": 1,
+      "fills": [],
+      "outcome": "RESTORED",
+      "scenario": "dust",
+      "sha256": "10a20b8bc703143613294602b60dbb6054f2d695fa145e82591034a322cf9aa2",
+      "suffix_fills": 2,
+      "unit": "quote_fee_inclusive"
+    },
+    {
+      "at": 2,
+      "fills": [
+        [
+          10,
+          100,
+          1
+        ],
+        [
+          10,
+          101,
+          1
+        ]
+      ],
+      "outcome": "RESTORED",
+      "scenario": "dust",
+      "sha256": "fbb73f5454a715b315b8cc0866c78749b91f3ded7d0554823081ebb34879983c",
+      "suffix_fills": 0,
+      "unit": "quote_fee_inclusive"
+    }
+  ],
+  "owner_result": {
+    "affected_native": {
+      "sdist-wheel": 105,
+      "source": 105,
+      "wheel": 105
+    },
+    "ci_release_push_calls": 0,
+    "cleanup_sha256": "35445a66738746f44bf9b0224574aa799db2cbdd4c97c22e72db737d1bcda8d8",
+    "core_artifact_manifest_sha256": "9cf11676032aaa1602e7738e25fa00860d43ba52dc9fff7646013ebbef14d6bd",
+    "corrected_shortage_balances": [
+      [
+        19900,
+        1
+      ],
+      [
+        19899,
+        1
+      ]
+    ],
+    "corrected_shortage_depth": 1,
+    "corrected_shortage_fills": [
+      [
+        11,
+        100,
+        1
+      ]
+    ],
+    "demand_units": [
+      "quote_notional",
+      "quote_fee_inclusive"
+    ],
+    "general_status": "OPEN",
+    "inherited_global_custody_passed": false,
+    "lot_cap_rejects_affordable_residual": true,
+    "native_wheel_sha256": "9f265b181864e3d1013ccf8d4600fadc29d50c1a2330ae04ceac412b2972f684",
+    "old_shortage_fills": [
+      [
+        10,
+        100,
+        1
+      ]
+    ],
+    "original_packets_sha256": "5fc8b8116f0cbfbb30a9618f6fc551f43d82f8326035b19a3277af18f2e9d950",
+    "original_readback_sha256": "eeba1d8b70f2dfcb7b55bbd3c95f47e246a22fd64683fbe543df21cbcdefaa0c",
+    "predecessor_native_with_current_core": "REFUSED_BEFORE_OWNER",
+    "processed_valid_dust_suffix_fills": 0,
+    "refused_prior_bad_checkpoints_per_role": 2,
+    "rust": {
+      "ignored": 12,
+      "product": 47,
+      "unit": 1035
+    },
+    "software_gate_receipts": {
+      "build-core-depth-fok-01": "6071638baf577f3d0d869dd547817a3339209a24cd3a671a1089dd2aed070f90",
+      "build-native-depth-fok-01": "ff13557296dbea5f24342424173d4e102b6a08acfd44a2312da3928d2712a0ae",
+      "focused-sdist-wheel-01": "3145d79a054ac139aff6a682280afe48745590ef5661f3d66499fb769def309c",
+      "focused-source-01": "bed316c204117096aae53ec5ea21aa0f021caf63f81f985631fbb0dfe887d991",
+      "focused-wheel-01": "4f355b2da7694274839baf809b1ee04db83579e5eb59f3e356bcee573e522fbe",
+      "native-depth-fok-rust-01": "bb6b0a4a401a4b4578af73f8c0fba856b59ce82cc4335001548f26c8943d7e0a",
+      "public-cold-sdist-wheel-01": "1cf575d63f925a187f950b334556bc7409c133b83d51c67f344133549d5b9996",
+      "public-cold-source-01": "d30665f294ce2aa613c8871ed3d021c13bd6088345a518aea038e8726ff14f95",
+      "public-cold-wheel-01": "39efcf61455f068da2b93b30f1046090a7fbae337e88c62512e3b308561ab0de",
+      "public-depth-fok-smoke-01": "6041d8014b76f18566d78437879ed1913dbd9793513ffb186a7b369ae6ffdb54",
+      "public-mixed-pair-01": "a853be4f29371e96c9af3df7aa8baca273cd70c8685649832a65f384fd3eaa71",
+      "strict-depth-fok-source-01": "c86ce79ce8954946ac2f09774c3303b091883dd80d6c5eb534ef2704eda701a4"
+    },
+    "status": "SCOPED_NATIVE_DEPTH_QUOTE_FOK_RESIDUAL_PASS",
+    "strict_pure_source": 3319,
+    "tested_predecessor_checkpoints_per_role": 8,
+    "whole_requested_program_complete": false
+  },
+  "no_new_financial_runs": true,
+  "independent_looks": 0,
+  "cleanup": {
+    "scratch_paths": 0,
+    "pins_reverified": 43
+  },
+  "budget": {
+    "workers": 1,
+    "rss_bytes": 268435456,
+    "timeout_seconds": 60,
+    "retained_bytes": 2097152,
+    "reserve_bytes": 5368709120,
+    "scratch": []
+  },
+  "pins": {
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/exit-custody.json": "03f253aea4f0afee2747496a3ef078561e8bb7b9ffa225989e28ea1987bb578a",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/publication-delta.json": "c5bd458e9109e977edb8a0bb11736bee5cae892bc6e621c5651f2d2290f9e74d",
+    ".maturin/q121-16-8/attempt-002/maintenance-immediate-supersession-93/exit-custody.json": "9984e77463a7a0277df0d521fbfcb8e3ff5b00d4acec577ef044e4389f410721",
+    ".maturin/q121-16-8/attempt-002/maintenance-immediate-supersession-93/publication-delta.json": "613c88177b116089a5f426641795109e8248fb8409ed55779ca9c3230b1f570b",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/final-validation.json": "7810909575ea3a173d210d3e41c2ce49437201fbcf59178929380d55fdfca782",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/cleanup.json": "35445a66738746f44bf9b0224574aa799db2cbdd4c97c22e72db737d1bcda8d8",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/commit.log": "90d3c07bc172d2c0f695faed9668643c249bc0c5601e34628f90e80c60653da8",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/stage-receipt.json": "7edc552d3b94fca46ac4cc37a4d5312d4f1fbd3ebf3670c920fcd8e40874ef91",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/staged-plan.patch": "48e7d46b0a62d91a88ed6aa00d824e263a8c2e09a467308f427aefcc6f34417b",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/producer/core-artifacts.json": "9cf11676032aaa1602e7738e25fa00860d43ba52dc9fff7646013ebbef14d6bd",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz": "8c013f177f63dc756e57b227b0c0ed530bab0e5b19e8a0ec9cb400a9bff1349b",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "ff4ca46f267dc073d5419dd8ea11204e27d26f514dcca949379380160a11bc3e",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "ff4ca46f267dc073d5419dd8ea11204e27d26f514dcca949379380160a11bc3e",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/native36-wheel.json": "91ef32ef9f53deb6ca38bdda452ae95941a7930ae1cc129ed8cfaf13e679a0b2",
+    ".maturin/q121-16-8/attempt-002/maintenance-immediate-supersession-93/native36-wheel.json": "05ddb836628a2996cca0a49025567f091264ed06723c5e14364b5402df05d39b",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/native36/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "9f265b181864e3d1013ccf8d4600fadc29d50c1a2330ae04ceac412b2972f684",
+    ".maturin/q121-16-8/attempt-002/maintenance-immediate-supersession-93/native36/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "4f1a7ea249ddc675215784c9d84f1d3e9dfb77699cfc104869ae2f9288b354d6",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/commands/build-core-depth-fok-01/receipt.json": "6071638baf577f3d0d869dd547817a3339209a24cd3a671a1089dd2aed070f90",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/commands/build-native-depth-fok-01/receipt.json": "ff13557296dbea5f24342424173d4e102b6a08acfd44a2312da3928d2712a0ae",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/commands/focused-sdist-wheel-01/receipt.json": "3145d79a054ac139aff6a682280afe48745590ef5661f3d66499fb769def309c",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/commands/focused-source-01/receipt.json": "bed316c204117096aae53ec5ea21aa0f021caf63f81f985631fbb0dfe887d991",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/commands/focused-wheel-01/receipt.json": "4f355b2da7694274839baf809b1ee04db83579e5eb59f3e356bcee573e522fbe",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/commands/native-depth-fok-rust-01/receipt.json": "bb6b0a4a401a4b4578af73f8c0fba856b59ce82cc4335001548f26c8943d7e0a",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/commands/public-cold-sdist-wheel-01/receipt.json": "1cf575d63f925a187f950b334556bc7409c133b83d51c67f344133549d5b9996",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/commands/public-cold-source-01/receipt.json": "d30665f294ce2aa613c8871ed3d021c13bd6088345a518aea038e8726ff14f95",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/commands/public-cold-wheel-01/receipt.json": "39efcf61455f068da2b93b30f1046090a7fbae337e88c62512e3b308561ab0de",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/commands/public-depth-fok-smoke-01/receipt.json": "6041d8014b76f18566d78437879ed1913dbd9793513ffb186a7b369ae6ffdb54",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/commands/public-mixed-pair-01/receipt.json": "a853be4f29371e96c9af3df7aa8baca273cd70c8685649832a65f384fd3eaa71",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/commands/strict-depth-fok-source-01/receipt.json": "c86ce79ce8954946ac2f09774c3303b091883dd80d6c5eb534ef2704eda701a4",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/baseline.json": "eeba1d8b70f2dfcb7b55bbd3c95f47e246a22fd64683fbe543df21cbcdefaa0c",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/capture.json": "5fc8b8116f0cbfbb30a9618f6fc551f43d82f8326035b19a3277af18f2e9d950",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/quote_notional-shortage-1.bin": "2459134f9ae3c17b6d12894e7ac30332009c9e9aaf656e82e599b22428f4a09f",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/quote_notional-shortage-2.bin": "28abd498703e7a426cfd682f75ebf855c1420439ba29a096d01e753d89643f24",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/quote_notional-dust-1.bin": "badf1b0898c75fdd57e64aa037fd31d4daedcf8c3be7e7127141782898bd0672",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/quote_notional-dust-2.bin": "21bd63bbd8a593c578cca15d4d5c4c0a81fd3dd53cd227ad2f40bb50f37e0a03",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/quote_fee_inclusive-shortage-1.bin": "14310c1398ed3d94646c631ae722d6a7a5578c8e922b7c9de3f8c48671803293",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/quote_fee_inclusive-shortage-2.bin": "456e0a08ba23a7310817b900e599674d45c8c409ae9d85e0d22a81f9ddbbed08",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/quote_fee_inclusive-dust-1.bin": "10a20b8bc703143613294602b60dbb6054f2d695fa145e82591034a322cf9aa2",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/quote_fee_inclusive-dust-2.bin": "fbb73f5454a715b315b8cc0866c78749b91f3ded7d0554823081ebb34879983c",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/restore-source.json": "fc47af0ee7f5543e6b4a518658ad90e5d1eeabfff9a7ae77f293b3d3f772f108",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/restore-wheel.json": "6c23533fa97cfe9bff7fa622d73120ea62ba3bd75851da80c08e68467db78fbc",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/restore-sdist-wheel.json": "6e7007a733abc62ad0ac6f24e05f36984a0fd17c00ad087a69feabc93f095413",
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/mixed-pair-result.json": "b7ee4d26f55746824bd69df48268305dc45aced0183bd80af2ca4c50ee15c7fc"
+  },
+  "source_readback": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-032-producer-depth-fok-residual-94/verify-owner.py": "cbc152ba3a0cee1e9599b971ee23d0ea2dfdff5101ad2b22066a43890e4fd320",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-032-producer-depth-fok-residual-94/verify-owner-01.log": "781da089c5aa995ef80c3480438361d91291713f0dee45de36a78179400875ec",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-032-producer-depth-fok-residual-94/owner-verification.json": "a76567be423c373f6ea9fb1cb831a39a9b40e94eb8773269d4c17ad05e7a7439"
+  }
+}
