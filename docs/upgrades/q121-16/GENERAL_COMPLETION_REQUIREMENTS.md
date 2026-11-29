@@ -349,3 +349,12 @@ long and short owners, a receivable and a payable, actual conversion and
 callback-only finalization after restore. General venue hedge liquidation,
 shared package ownership and imported lifetimes remain OPEN.
 [Report](PHYSICAL_ACTION_HEDGED_EXPIRY_REPORT.md) and [result](physical_action_hedged_expiry_result.json).
+
+### Native V6 physical receipt import /68
+
+R2/R2B/R3/R5/R6/R8/R10 advance through independent audited owner boundaries
+with exact cash and inventory, historical FX and actual receipts. One
+control completes an action in the prior owner while another carries into
+the successor. General live native-state import, package and venue
+margin/hedge remain OPEN.
+[Report](PHYSICAL_ACTION_IMPORTED_RECEIPTS_REPORT.md) and [result](physical_action_imported_receipts_result.json).

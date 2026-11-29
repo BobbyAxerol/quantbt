@@ -57354,6 +57354,13 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native V6 physical action imports and receipts /2026-11-29UTC.**
+[Report](../docs/upgrades/q121-16/PHYSICAL_ACTION_IMPORTED_RECEIPTS_REPORT.md) and
+[result](../docs/upgrades/q121-16/physical_action_imported_receipts_result.json).
+V6 reconciles contiguous original owners across exact carry-in, FX and
+actual receipt cutoffs for isolated and cross. Actions already closed keep
+their original receipt. General opaque state and venue behavior remain OPEN.
+
 **Native opposite physical expiry and durable settlement /2026-11-29UTC.**
 [Report](../docs/upgrades/q121-16/PHYSICAL_ACTION_HEDGED_EXPIRY_REPORT.md) and
 [result](../docs/upgrades/q121-16/physical_action_hedged_expiry_result.json).

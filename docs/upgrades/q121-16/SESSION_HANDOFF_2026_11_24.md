@@ -1,5 +1,13 @@
 # Session Handoff: Q121 Local Acceptance
 
+## V6 physical import checkpoint /68
+
+Original audited owners qualify matched position and cash import, actual FX
+and receipt completion under both isolated and cross margin. V2 remains
+historical. Earlier completed receipts and explicit inclusive scope use the
+original owning segment.
+[Report](PHYSICAL_ACTION_IMPORTED_RECEIPTS_REPORT.md) and [result](physical_action_imported_receipts_result.json).
+
 ## Opposite physical expiry checkpoint /67
 
 The current native and core artifacts qualify funded long/short physical

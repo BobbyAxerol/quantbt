@@ -124,8 +124,8 @@ class FinancialActionPlanV6:
                      'V6 product settlement requires recorded gross linear product risk authority')
             has_expiry = any(row.kind == 'expiry' for row in products.events)
         _require(all(instrument.product == 'linear' for instrument in component.instruments)
-                 and not (component.opening_positions or component.opening_reservations
-                          or component.opening_transfer_claims
+                 and (execution_source is None or not component.opening_positions)
+                 and not (component.opening_reservations or component.opening_transfer_claims
                           or component.observation_plan or component.risk_request)
                  and all(counts[0] >= 0 and not any(counts[1:])
                          for _, _, counts in component.opening_balances)
@@ -134,7 +134,8 @@ class FinancialActionPlanV6:
                      row.kind in ('mark', 'mark_invalidate', 'fx', 'fx_invalidate',
                                   'funding_entitlement', 'funding_payment', 'funding_correction')
                      for row in component.carry_bundle.events)),
-                 'V6 requires clean opening cash, ordinary native fills and supported carries')
+                 'V6 requires clean cash buckets, ordinary native fills and supported carries; '
+                 'imported positions require the static endpoint and complete action history')
         _require(bundle is not None and type(bundle.risk_observation_plan) is RecordedOrderRiskObservationPlanV1
                  and not (bundle.decision_times or bundle.business_response_plan or bundle.fee_profiles or bundle.definition_events)
                  and all(row.command.action == 'place' and row.command.reduce_only

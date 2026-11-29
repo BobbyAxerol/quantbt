@@ -63,11 +63,12 @@ def partitioned_action_metrics(result, binding, pages, *, history=None, interval
     receipt_authority = type(plan) is FinancialActionPlanV6
     receipts = None
     validate_financial_units(result.metadata, pages, plan.reporting_currency)
+    if history is not None:
+        from .financial_action_history import FinancialActionHistoryV1
+        require(type(history) is FinancialActionHistoryV1, 'typed complete prior action history required')
     from .financial_action_fx import selected_action_fx_sources
     fx_sources = selected_action_fx_sources(result, history)
     if receipt_authority:
-        if history is not None:
-            raise OutcomeUnavailable('physical receipt actions require their original native owner journal')
         if fx_sources is None and len(pages.rows('account.plan_currencies')) > 1:
             raise OutcomeUnavailable('multi-currency physical receipt actions require the original historical FX basis')
         from .financial_action_receipts import collect_action_receipts
@@ -86,8 +87,7 @@ def partitioned_action_metrics(result, binding, pages, *, history=None, interval
             _allow_foreign_opening=fx_sources is not None)
         funding_pages=(pages,)
     else:
-        from .financial_action_history import FinancialActionHistoryV1, capture_action_segment
-        require(type(history) is FinancialActionHistoryV1, 'typed complete prior action history required')
+        from .financial_action_history import capture_action_segment
         current = capture_action_segment(result, context=(binding, pages))
         complete = history.append(current)
         opening, terminal, changes, capital, fees, quantums = complete.reconcile(
@@ -95,6 +95,10 @@ def partitioned_action_metrics(result, binding, pages, *, history=None, interval
         opening_ns = complete.segments[0].binding.executed.request.opening_ns
         history_metadata = complete.to_metadata()
         funding_pages=tuple(s.pages for s in complete.segments)
+        if receipt_authority:
+            from .financial_action_receipts import combine_action_receipts, imported_receipts
+            prefix = imported_receipts(result.metadata, history.segments)
+            receipts = combine_action_receipts((*[value for _, value in prefix.rows], receipts))
     from .financial_action_funding import native_action_funding
     funding=native_action_funding(funding_pages,accounts=plan.accounts,currencies=tuple(quantums))
     from .financial_action_foreign import native_action_foreign_activity
@@ -228,11 +232,15 @@ def partitioned_action_metrics(result, binding, pages, *, history=None, interval
         start, end = interval
         if start < opening_ns or end != horizon:
             raise OutcomeUnavailable('native action scope needs the original observation at scope end and a start within its lifetime')
+        scope_index = complete.before_scope(start) if history is not None else 0
         if fx_sources is not None:
             from .financial_fx_attribution import scope_opening_fx_cash
-            baseline, scope_fx = scope_opening_fx_cash(fx_sources[0], opening, currency, start)
+            baseline, scope_fx = scope_opening_fx_cash(fx_sources[scope_index], currency, start)
         else:
-            baseline += sum(row['after_count'] - row['before_count'] for row in pages.rows('account.cash_postings')
+            scope_pages = funding_pages[scope_index]
+            baseline = sum(row['available'] for row in scope_pages.rows('account.opening_balances')
+                           if row['currency'] == currency)
+            baseline += sum(row['after_count'] - row['before_count'] for row in scope_pages.rows('account.cash_postings')
                             if row['currency'] == currency and row['bucket'] == 'Available' and row['available_at'] < start)
     if baseline <= 0:
         raise OutcomeUnavailable('Reporting V1 requires a positive reporting-currency opening baseline')

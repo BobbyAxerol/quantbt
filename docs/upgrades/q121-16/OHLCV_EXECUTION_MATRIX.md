@@ -1,5 +1,12 @@
 # Current OHLCV execution and reporting matrix
 
+## Imported V6 receipts on the native recorded endpoint
+
+The physical recorded-orders row now has named original-lifetime proof
+across separate audited owners. Its completed metrics use the causal
+receipt clocks and exact side and cash continuity.
+[Report](PHYSICAL_ACTION_IMPORTED_RECEIPTS_REPORT.md) and [result](physical_action_imported_receipts_result.json).
+
 ## Native opposite physical inventory settlement
 
 Recorded V6 independent same-instrument long and short positions qualify

@@ -1,5 +1,12 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native V6 physical action history across audited owners
+
+The static recorded profile can join matched imported inventory, original cash
+and FX to actual completion receipts across independent owners. Live native
+orders and carry state still require full-state restore.
+[Report](PHYSICAL_ACTION_IMPORTED_RECEIPTS_REPORT.md) and [result](physical_action_imported_receipts_result.json).
+
 ## Native long/short physical expiry and restore
 
 Both margin laws preserve two opposite physical positions, independently

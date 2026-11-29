@@ -40,9 +40,10 @@ class FinancialActionFxAttributionV1:
             native_cash_or_matching_changed=False,capital_basis='PREDECLARED_PHYSICAL_ACTION_BOUNDARY')
         return dict(**payload,identity=_digest(payload))
 
-def scope_opening_fx_cash(source, opening, currency, start):
+def scope_opening_fx_cash(source, currency, start):
     """Value native Available cash immediately before the inclusive start."""
-    values = {key: state['Available'] for key, state in opening.items()}
+    values = {(row['account'], row['currency']): row['available']
+              for row in source.pages.rows('account.opening_balances')}
     for posting in source.pages.rows('account.cash_postings'):
         if posting['bucket'] == 'Available' and posting['available_at'] < start:
             values[posting['account'], posting['currency']] = posting['after_count']

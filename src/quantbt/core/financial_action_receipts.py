@@ -1,8 +1,9 @@
 """Join actual client receipt dispatch to the native action's physical owner."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from hashlib import sha256
 
 from .financial_actual_clock import FinancialClockBindingV2, METADATA_KEY, require
+from .financial_execution_binding import _sha
 from .financial_outcome_pages import _cell, _encode
 from .outcome_source import OutcomeUnavailable
 
@@ -10,6 +11,7 @@ CAPABILITY = 'financial_action_receipt_frontier_v1'
 SCHEMA = 'quantbt.financial-action-receipt-frontier.v1'
 _COLUMNS = ('event_id', 'source_event_id', 'report_id', 'order_id', 'account', 'received_at', 'dispatch_ordinal')
 _MAX_ROWS = 4096
+RECEIPT_HISTORY_KEY = 'financial_action_receipt_history_v1'
 
 
 def validate_native_descriptor(native):
@@ -25,19 +27,87 @@ def validate_native_descriptor(native):
 @dataclass(frozen=True, slots=True)
 class ActionReceipts:
     identity: str
-    pending: dict
-    terminal: dict
+    pending: tuple
+    terminal: tuple
     exit_accounts: frozenset
     unknown_pending: int
 
     def for_accounts(self, accounts):
-        pending = [f'client-receipt:{event_id}' for account in accounts for event_id in self.pending[account]]
+        pending = [f'client-receipt:{event_id}' for account, events in self.pending if account in accounts
+                   for event_id in events]
         if self.unknown_pending:
             pending.append('carry:unassigned-future-events')
-        terminal = max((self.terminal[a] for a in accounts if a in self.terminal), default=None)
+        terminal = max(((at, sequence) for account, at, sequence in self.terminal if account in accounts), default=None)
         if self.exit_accounts.isdisjoint(accounts):
             pending.append('orders:no-received-monetary-exit')
         return pending, terminal
+
+    def history_payload(self):
+        return [self.identity, self.pending, self.terminal, sorted(self.exit_accounts), self.unknown_pending]
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class ImportedActionReceiptsV1:
+    rows: tuple[tuple[str, ActionReceipts], ...]
+    identity: str = field(init=False)
+
+    def __post_init__(self):
+        require(type(self.rows) is tuple and 1 <= len(self.rows) <= 63
+                and all(type(row) is tuple and len(row) == 2 and type(row[0]) is str
+                        and type(row[1]) is ActionReceipts for row in self.rows),
+                'immutable native receipt prefix required')
+        object.__setattr__(self, 'identity', self._digest())
+
+    def _digest(self):
+        return sha256(_encode([(segment, receipts.history_payload()) for segment, receipts in self.rows])).hexdigest()
+
+
+def imported_receipts(metadata, segments):
+    """Validate the received prefix against the same immutable account segments."""
+    prefix = metadata.get(RECEIPT_HISTORY_KEY)
+    if prefix is None:
+        raise OutcomeUnavailable('complete prior V6 receipt history is required for imported actions')
+    require(type(prefix) is ImportedActionReceiptsV1 and len(prefix.rows) == len(segments)
+            and prefix.identity == prefix._digest(), 'invalid imported native receipt history')
+    for segment, (identity, receipts) in zip(segments, prefix.rows, strict=True):
+        require(segment.identity == identity, 'receipt history differs from the original account segment')
+        _sha(receipts.identity, 'native receipt frontier')
+        accounts = set(segment.binding.plan.accounts)
+        opening, closing = segment.binding.executed.request.opening_ns, segment.binding.executed.request.closing_ns
+        require(type(receipts.pending) is tuple and type(receipts.terminal) is tuple
+                and type(receipts.exit_accounts) is frozenset and type(receipts.unknown_pending) is int
+                and receipts.unknown_pending >= 0, 'invalid prior V6 receipt frontier shape')
+        require(tuple(a for a, _ in receipts.pending) == tuple(sorted(accounts))
+                and all(type(events) is tuple for _, events in receipts.pending), 'invalid prior V6 receipt owners')
+        terminal = set()
+        for account, at, dispatch in receipts.terminal:
+            require(type(account) is int and account in accounts and account not in terminal
+                    and type(at) is int and opening <= at <= closing
+                    and type(dispatch) is int and 0 < dispatch < 1 << 32, 'invalid prior V6 terminal receipt')
+            terminal.add(account)
+        frontier, = segment.pages.rows('carry.frontier')
+        pending = sum(len(events) for _, events in receipts.pending) + receipts.unknown_pending
+        require(receipts.exit_accounts <= terminal and pending == frontier['pending_events'],
+                'incomplete prior V6 receipt population')
+        if pending:
+            raise OutcomeUnavailable('unrestored client receipt authority at action history boundary; use full-state durable restore')
+    return prefix
+
+
+def combine_action_receipts(segments):
+    """Carry terminal client knowledge across independently dispatched clocks."""
+    last = segments[-1]
+    terminal = {}
+    for index, segment in enumerate(segments):
+        for account, received_at, dispatch in segment.terminal:
+            # Native clocks restart their ordinal in each owner. Preserve their
+            # local order and disambiguate dispatches at adjacent boundaries.
+            require(dispatch < 1 << 32, 'native receipt dispatch exceeds imported clock range')
+            value = received_at, (index << 32) + dispatch
+            terminal[account] = max(terminal.get(account, value), value)
+    return ActionReceipts(sha256(_encode([r.history_payload() for r in segments])).hexdigest(),
+        last.pending, tuple((a, *value) for a, value in sorted(terminal.items())),
+        frozenset().union(*(r.exit_accounts for r in segments)), last.unknown_pending)
 
 
 def _recorded_roots(pages, clock):
@@ -181,5 +251,7 @@ def collect_action_receipts(result, executed, pages, accounts):
             'actual receipt delivery count differs from native order/account output')
     unknown_pending = header['pending_events'] - sum(map(len, pending.values()))
     require(unknown_pending >= 0 and reader() == roster, 'action receipt roster changed or exceeds the pending frontier')
-    return ActionReceipts(sha256(_encode([clock.identity, roster])).hexdigest(), pending, latest,
+    return ActionReceipts(sha256(_encode([clock.identity, roster])).hexdigest(),
+                          tuple((a, tuple(events)) for a, events in sorted(pending.items())),
+                          tuple((a, *value) for a, value in sorted(latest.items())),
                           frozenset(received_exits), unknown_pending)

@@ -12911,6 +12911,15 @@
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
+  "physical_action_imported_receipts": {
+    "general_status": "OPEN",
+    "report": "PHYSICAL_ACTION_IMPORTED_RECEIPTS_REPORT.md",
+    "result": "physical_action_imported_receipts_result.json",
+    "result_sha256": "270d0377d750d8494a73b842210db4c96b1a26599b0c19dbb1ec2259a6f72d2b",
+    "scope": "SCOPED_IMPORTED_ACTION_RECEIPTS_AND_CLEANUP_PASS",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "physical_action_product_funding": {
     "general_status": "OPEN",
     "report": "PHYSICAL_ACTION_PRODUCT_FUNDING_REPORT.md",

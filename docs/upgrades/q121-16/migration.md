@@ -1,5 +1,15 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Join audited V6 physical imports
+
+Bind the same V6 plan before each owner starts. Keep a complete prior actual
+result and attach its FX source, where applicable, using the original request
+or original stream request tuple. Run the static recorded successor with the
+exact imported positions and cash. Attach prior results using
+`current.with_action_history(prior)` and then attach the successor FX basis.
+Open order or carry state requires the original durable stream.
+[Report](PHYSICAL_ACTION_IMPORTED_RECEIPTS_REPORT.md).
+
 ## Restore opposite physical positions through contractual expiry
 
 Use distinct native accounts with an explicit isolated or pooled gross
