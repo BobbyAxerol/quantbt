@@ -64032,7 +64032,7 @@ holdout, CI, merge and release require their separate approvals.
 <a id="ri-full-closure-12x5"></a>
 ### RI remaining acceptance — Twelve phases, sixty steps
 
-**Status** `APPROVED / PHASE_3_COMPLETE`. The owner approved all
+**Status** `APPROVED / PHASE_4_COMPLETE`. The owner approved all
 60 steps on 29 November 2026 UTC and requested sequential
 execution starting at Phase 1. This plan collects
 the remaining RI engineering, external evidence, scientific and final
@@ -64275,6 +64275,42 @@ exactly to each permitted output and limitation.
 [Economic metrics guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s04) ·
 [Authority and acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#v12-acceptance)
 
+**Phase 4 admission.** Start on RI `668cd34` and Q121 /70
+`55e0595`. The Q121 checkpoint-replay continuation currently touches
+recorded-order Rust state and serialization. Q121 owns native recognition,
+settlement, FX and action clocks. RI uses the canonical APF return panel
+and reporting unitization owner. Verify a single same-account path with
+external deposits, withdrawals, historical FX and terminal loss, including
+stale, late and conflicting fixes and missing flow marks. Preserve the
+distinction between an unavailable fix and conflicting same-clock
+revisions. Compare canonical, Quick and dossier values and declared output
+scopes. Include support, event/entry attribution, native funding receipts
+and post-terminal recapitalization. This phase uses retained authority
+readbacks and local oracles. One worker, 40 MiB total incremental space
+including 8 MiB retained, 1 GiB RSS, 240 seconds per command and a 5 GiB
+reserve. Scratch is limited to the isolated Git index and object store,
+source slice, pack restore, test base and temporary caches. Phase 12 owns
+final installed-format and native qualification.
+
+The initial source suite passed 246 cases, with two native cases stopped
+by the stale default tooling pair and one capture case skipped. Retain
+that JUnit and log. Use a fresh target for the exact Q121 /70 native
+artifact and rerun the economics roster. The capture case belongs to
+Phase 6. This correction admits a 64 MiB serial peak including 8 MiB
+retained and one native installation. The 5 GiB reserve, one worker,
+RSS and timeout are unchanged.
+
+**Local exit recorded.** Steps 16–20 are `SCOPED_COMPLETE` on candidate
+`820315d` with 248 cases on composed source and the exact Q121 /70
+native wheel. `MET-02` is scoped for the combined external flow and FX
+account. Conflicting revisions are reported separately from missing or
+stale FX. The public Research cost route still needs the applicable
+single-currency producer profile. Wider soft, selected-interval
+presentation and actual paired counterfactual gates remain open.
+The matrix has 208 scoped and eight unestablished rows. Phase 5 has
+advance approval. [Phase report](../docs/upgrades/ri/ri-full-closure-p04-economics.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p04-economics.json)
+
 <a id="ri-full-closure-p05"></a>
 #### Phase 5 — RI-05 mechanism, observer and transition economics
 
@@ -64403,24 +64439,25 @@ applicable technical, evidence and approval exits above.
 ### RI remaining acceptance — Owner decisions and final verification
 
 **Checkpoint.** The approved [60-step goal](#ri-full-closure-12x5) has
-three recorded local exits. Phase 1 `5df2e2f` bound the requirements to
+four recorded local exits. Phase 1 `5df2e2f` bound the requirements to
 Q121 /69 and passed 40 affected source cases. Phase 2 `52a8223` verified
 the eligible archives and the inherited custody ledger. Phase 3 qualifies
-the forecast route and exact provider controls on Q121 /70. Steps 16–60
-carry the remaining phase work. The earlier exact local handoff
+the forecast route and exact provider controls on Q121 /70. Phase 4
+qualifies the combined deposit, withdrawal and historical FX profile
+on /70. Steps 21–60 carry the remaining phase work. The earlier exact local handoff
 passed 150 cases on each of source, direct wheel and sdist-rebuilt wheel
 on Q121 /67. Its integrated package evidence applies to that tuple.
 The guide audit covers 216 requirements and 29 delivery checks. The
-current matrix has 207 scoped rows and nine unestablished rows.
+current matrix has 208 scoped rows and eight unestablished rows.
 [Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-baseline.md) ·
 [Phase 2 report](../docs/upgrades/ri/ri-full-closure-p02-originals.md) ·
 [Phase 3 report](../docs/upgrades/ri/ri-full-closure-p03-providers.md) ·
+[Phase 4 report](../docs/upgrades/ri/ri-full-closure-p04-economics.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
 | Remaining phase and steps | Acceptance work | Owner |
 | --- | --- | --- |
-| [4 · 16–20](#ri-full-closure-p04) | Exact split-at-flow TWR with deposits, withdrawals and historical FX, or explicit unavailability. Reconcile five economics views and settlement on supported profiles. `MET-02`. | RI-04/APF, Q121 and FX owner |
 | [5 · 21–25](#ri-full-closure-p05) | Original native and observer joins, fill-linked grid inventory and margin, activation and actual versus modeled costs. `V11-16`, `V11-17`. | RI-05/07, Q121, QMS and data owners |
 | [6 · 26–30](#ri-full-closure-p06) | Capture-to-trial joins, fixed-bank geometry, chronological multi-block cross-fit and distinct uncertainty claims, actual Mode 4/5 policy evidence and default parity. | RI-06/07/08, WFO/Mode 5 and QMS |
 | [7 · 31–35](#ri-full-closure-p07) | Authoritative venue/collateral, rejected and expired slot campaign, same-capital pair, public multi-timeframe capability. `APX-08`, `ALC-05`, `INT-09`. | RI-09/10, Q121 and portfolio owner |
@@ -64454,7 +64491,7 @@ symbol and contract impact before staging or certifying final artifacts.
 [Q121 /68 and /69 receipt verification](../docs/upgrades/ri/ri-full-closure-p01-baseline.md) ·
 [Parallel workspace rules](../AGENTS.md#parallel-upgrades-and-phase-review)
 
-**Decision sequence for the existing goal.** Continue the 45 remaining
+**Decision sequence for the existing goal.** Continue the 40 remaining
 steps under the advance phase approval. The owner can approve this
 consolidated order and the additional controls together. The following
 gates retain their own exact authorization and evidence requirements.

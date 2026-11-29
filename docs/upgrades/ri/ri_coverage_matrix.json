@@ -2016,6 +2016,32 @@
         "oracle.paired": 3
       },
       "level": "SCOPED"
+    },
+    "full-closure-p04-flow-fx": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p04-economics.json",
+      "receipt_sha256": "b54de7ce0e68d7c53cb42203c19c97c7024f3de25ff457aa10b236b6057c2f2a",
+      "source_artifact_pins": {
+        "baseline": {
+          "ri": "668cd341b053df5c33ceb00e98e48fedbf7052ea",
+          "q121": "55e0595d7a20745abbfa4a466412e1121d2553b0",
+          "source": "820315de0484dfb836ae0ba1fb7d47134e8bf0c3",
+          "tree": "7205fc576d66c58a4a80ae57daa1533899deb8f1"
+        },
+        "source_pack": "9fbc9efe4cc3481fdd082c7f8f7d386b6901542cd69b6fed82b82f79542c30b6",
+        "original_native": "1c8b436b7209e2b5c83e13d861f144aa088393268099b92d27d06a6708673f70"
+      },
+      "path": "QuantBTDiagnostics.prepare_returns, analyze_quick and quick_dossier",
+      "contract_profile": "Full same-account EUR history into USD. Exact split boundaries and eligible FX only.",
+      "data_role": "synthetic development with separate retained producer readback",
+      "oracle": "USD flow 62.5 and -20.4, return .32, 15/11-1 and -1, terminal net PnL -142.1",
+      "observed": "248 exact source/native cases, identical case-level Quick/APF and dossier fields and explicit failures",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_COMPLETE",
+        "steps.1.status": "SCOPED_PASS",
+        "verification.tests_exact_source_native": 248,
+        "coverage.MET_02": "SCOPED_COMBINED_FLOW_FX"
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -2521,10 +2547,12 @@
         "RI-04"
       ],
       "expected": "External deposits/withdrawals and FX; exact TWR or explicit approximation/blocked",
-      "status": "OPEN_NO_QUALIFIED_RECEIPT",
-      "ri_conformance": "NOT_ESTABLISHED",
+      "status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
-      "evidence": [],
+      "evidence": [
+        "full-closure-p04-flow-fx"
+      ],
       "open_items": {
         "owners": [
           "RI-04"
@@ -2534,7 +2562,8 @@
         },
         "prior_open_receipts": [
           "ri-04-quick-report"
-        ]
+        ],
+        "flow_fx_scope": "Same full-account path, both external flow directions, independent historical FX and exact TWR. Adverse flow and FX cases block invalid fields. Wider producer profiles remain open."
       }
     },
     {

@@ -2,6 +2,7 @@
 
 from dataclasses import asdict, replace
 import json
+from math import log
 import os
 from pathlib import Path
 import subprocess
@@ -122,6 +123,76 @@ def test_reporting_fx_keeps_stale_stress_rows_and_revalidates_warm_access():
     assert blocked["coverage"]["fulfilled"] == ["OCCUPANCY"]
     assert blocked["analysis"]["qualification"]["account_reason"] == "FX_SOURCE_REQUIRED"
     audit("fx",result)
+
+
+def _reporting_fx_fixture(defect):
+    m = flow_manifest(end=3*HOUR)
+    m["evidence_role"] = "IS"
+    m["economics"]["native_currency"] = "EUR"
+    m["source_revisions"].append(dict(source_id="fx", revision="1", kind="fx", depends_on=[], independent=True))
+    flows = [
+        flow(HOUR//2, 50., 120., 170.) | {"currency": "EUR"},
+        flow(3*HOUR//2, 17., 170., 153., source="account", target="investor", kind="WITHDRAWAL")
+        | {"flow_id": "f2", "currency": "EUR"},
+    ]
+    fx = [dict(time_ns=t, available_at_ns=t, rate=rate, max_age_ns=0, source_id="fx", revision="1",
+               native_currency="EUR", reporting_currency="USD")
+          for t, rate in ((0,1.), (HOUR//2,1.25), (HOUR,1.), (3*HOUR//2,1.2), (2*HOUR,1.5), (3*HOUR,1.4))]
+    if defect == "stale":
+        fx[3].update(time_ns=flows[1]["time_ns"] - 1, available_at_ns=flows[1]["time_ns"] - 1)
+    elif defect == "late":
+        fx[3]["available_at_ns"] += 1
+    elif defect == "missing_flow_marks":
+        flows[1]["post_equity"] = None
+    elif defect == "conflicting_close":
+        fx.append(fx[4] | {"rate": 1.6})
+    return bundle((100.,187.,153.,0.),times=(0,HOUR,2*HOUR,3*HOUR),meta=m,cashflows=flows,fx=fx)
+
+
+@pytest.mark.parametrize(("defect", "reason"), (
+    (None, None),
+    ("stale", "FX_MISSING_OR_STALE"),
+    ("late", "FX_MISSING_OR_STALE"),
+    ("missing_flow_marks", "finite amount required"),
+    ("conflicting_close", "FX_REVISION_CONFLICT"),
+))
+def test_deposit_withdrawal_and_fx_share_the_same_public_account(tmp_path, defect, reason):
+    evidence = _reporting_fx_fixture(defect)
+    states = (state(-1,0,label="OPEN",revision="first",expires=1),
+              state(0,1,label="AFTER",revision="second",expires=2))
+    request = inputs(evidence, states, outputs=OUTPUTS) | {"economics_profile": PROFILE}
+    memory = QuantBTDiagnostics(InMemoryEvidenceSource((evidence,)))
+    directory = QuantBTDiagnostics(DirectoryEvidenceSource(export_evidence(evidence, tmp_path/"evidence")))
+    result = memory.analyze_quick(**request)
+    assert result == directory.analyze_quick(**request)
+    analysis = result.data
+    canonical_parity(memory, request, analysis)
+    rows = analysis["canonical"]["periods"]
+    assert rows[0]["external_flow"] == 62.5
+    assert rows[0]["simple_net_return"] == pytest.approx((150/100)*(187/212.5)-1)
+    assert rows[0]["net_pnl"] == 24.5
+    assert memory.work["financial_replays"] == directory.work["financial_replays"] == 0
+    if reason:
+        assert rows[1]["simple_net_return"] is rows[1]["net_pnl"] is None
+        assert rows[1]["normalization"] == "BLOCKED" and reason in rows[1]["reasons"]
+        assert rows[2]["simple_net_return"] is None
+        if defect == "conflicting_close":
+            assert rows[1]["physical_equity"] is None
+        else:
+            assert rows[1]["physical_equity"] == 229.5
+        return
+    assert [row["physical_equity"] for row in rows] == [187.,229.5,0.]
+    assert [row["external_flow"] for row in rows] == pytest.approx([62.5,-20.4,0.])
+    assert [row["simple_net_return"] for row in rows] == pytest.approx([.32,15/11-1,-1.])
+    assert [row["net_pnl"] for row in rows] == pytest.approx([24.5,62.9,-229.5])
+    assert rows[0]["log_net_return"] == pytest.approx(log(1.32))
+    assert rows[1]["log_net_return"] == pytest.approx(log(15/11))
+    assert rows[2]["log_net_return"] is None and rows[2]["log_reason"] == "NONPOSITIVE_GROSS_RETURN"
+    by_label = {row["label"]: row["net_pnl"] for row in analysis["state_net_pnl"]["states"]}
+    assert by_label == pytest.approx({"OPEN":24.5,"AFTER":62.9,"UNKNOWN":-229.5})
+    assert analysis["state_net_pnl"]["account"]["net_pnl"] == pytest.approx(-142.1)
+    assert [item["label"] for item in analysis["episodes"]["episodes"]] == ["OPEN","AFTER"]
+    assert directory.quick_dossier(**request).data["analysis"] == analysis
 
 
 def test_deficit_and_recapitalization_keep_independent_segments():
