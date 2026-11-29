@@ -81,6 +81,24 @@
     "revised_refusals": 9,
     "wheel_installations": 0
   },
+  "native_descriptor_comparison": {
+    "cleanup_pins": 9,
+    "financial_runs": 0,
+    "financial_stream_descriptor_equal": true,
+    "native": {
+      "parent": {
+        "elf_sha256": "b97d076c53f2ed00f12073b84a47aa4d3c5e6d8d5cc7ce5c3642d060ebbf3b42",
+        "wheel_sha256": "97fadf9988e7a864c750e5ef827278481e26d35676e752ce1a594f6188c0de2d"
+      },
+      "revised": {
+        "elf_sha256": "391385983c485a5d9f1c98156c5c8851cab042874842896a48a6eead1f491ba0",
+        "wheel_sha256": "b1b1aa7e05bbbd311da1ba5818233d0a1ddb1d282960112847f7043156d48ae8"
+      }
+    },
+    "observed_free_bytes": 55627776,
+    "q121_boundary_equal": true,
+    "revised_native_requires_exact_elf": true
+  },
   "optimizer_runs": 0,
   "original_checkpoint_count": 4,
   "original_policy_comparator": {
@@ -191,6 +209,12 @@
   "verify_files": {
     "upgrade/private/ri/RI-12/full-closure-p12/attempt-019-risk-continuity-87/admission-opening-control-in-memory.json": "57c44b298e503c8d897fdf20514a0d638668dad5f7935baeff9d60ca6f1aabfe",
     "upgrade/private/ri/RI-12/full-closure-p12/attempt-019-risk-continuity-87/admission-opening-control.json": "7696c0efa75de3f2d509f497b895b82967b8a6d080fb35fe32efc687ec974d86",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-019-risk-continuity-87/native-descriptor-admission.json": "66a0a6453dea9199eac8185d677f6b80e45ff96bc6ccf3443de62d0bc0f97370",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-019-risk-continuity-87/native-descriptor-cleanup.json": "74b472d7bf651bb46c490eb6fd17751a4c1c0307819dd13edafdf8d20848bf12",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-019-risk-continuity-87/native-descriptor-cleanup.py": "d7a586ec4efd4c7c56255706cffa5fb7c13302802c0e366c60af08a8d0ae1dba",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-019-risk-continuity-87/native-descriptor-gate.log": "b47f7bb16b9f5d6c38daf232ed964a423baa38189d09badf38520d0d5c121666",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-019-risk-continuity-87/native-descriptor-gate.py": "df1b9b1d01fd6602e6e3982603c3ffc6b022d4b9d2fe1a33447eb984704c0321",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-019-risk-continuity-87/native-descriptor-result.json": "c948ef79365cdb9a119004e4655252043246e9049f42806dd190428df91224fa",
     "upgrade/private/ri/RI-12/full-closure-p12/attempt-019-risk-continuity-87/opening-control-parent.log": "7fc1c0a6b674e6ee9fab1c8ef45779ded27e294502c3aac6962890f3cbe05262",
     "upgrade/private/ri/RI-12/full-closure-p12/attempt-019-risk-continuity-87/opening-extracted-parent.json": "720440fbbc4a3c8f061c3c35961a7e7edb4cc4be4a76e6303fa1588575914928",
     "upgrade/private/ri/RI-12/full-closure-p12/attempt-019-risk-continuity-87/opening-extracted-revised.json": "7640a9684f4e761fb48af6f72ff9c146dc767430e877751ef7d0ac3793d4416a",

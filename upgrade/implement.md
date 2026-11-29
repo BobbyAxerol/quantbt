@@ -65905,6 +65905,19 @@ installed reruns. Q121 owns the producer and RI-12 owns the consumer
 control. The /87 terminal, affected package checks and delivery stay
 open. [Fixture evidence](../docs/upgrades/ri/ri-full-closure-p12-recorded-risk-preflight-87.md)
 
+**Phase 12 /87 native artifact identity.** The /86 and revised /87
+native wheels expose byte-equivalent Q121 and financial stream
+descriptors despite distinct ELF hashes. Pin the exact new native
+binary in each installed /87 consumer and retain /85 and /81 as the
+prior missing-capability controls. The /86 native cannot qualify the
+new report from a descriptor match. Q121 owns native report evidence.
+RI-12 owns the exact installed identity check. The local descriptor
+probe used one worker, 256 MiB RSS, 60 seconds, an 80 MiB disk budget
+and a 5 GiB reserve. Only the two ignored native extraction targets
+were disposable. Cleanup reverified nine pins, reclaimed 55,627,776
+observed bytes and left zero scratch. No new account ran.
+[Descriptor evidence](../docs/upgrades/ri/ri-full-closure-p12-recorded-risk-preflight-87.md)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new

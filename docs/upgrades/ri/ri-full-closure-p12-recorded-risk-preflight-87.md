@@ -30,6 +30,14 @@ Isolated extraction used the same verified members, made no installs
 or financial calls, and cleanup reverified 22 pins and reclaimed
 20,725,760 observed free bytes.
 
+The actual native extensions expose identical Q121 boundary and financial
+stream descriptors. Their ELF hashes differ. The installed /87 comparison
+must bind the exact native ELF to the producer receipt. Capability presence
+alone leaves the /86 native eligible at that metadata boundary. The Python
+policy guard and native report behavior retain separate evidence. The
+descriptor check started zero accounts and its cleanup verified nine pins,
+with 55,627,776 observed bytes reclaimed and zero scratch.
+
 The readback reverified 48 pins with zero scratch and zero installations,
 new financial runs, optimizer runs or independent looks. The Q121
 terminal was absent at close. Q121 owns the continuity rules and the
