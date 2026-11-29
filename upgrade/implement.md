@@ -64269,6 +64269,26 @@ access was recorded. Cleanup reverified the metadata pins with zero
 scratch. [Continuity report](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-81.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-81.json)
 
+**Phase 2 custody continuation admission on /82.** Continue steps
+9–10 on RI `7d70c15` and admitted Q121 `2badecb`. Join the exact
+/82 publication delta to the audited /81 parent. Check every
+added, changed and removed identity against the two sealed
+inherited-gap scans and verify the expected hashes through the
+canonical manifest reader. Q121's in-flight FX work is separate.
+Only the shared plan has disjoint working hunks. Use one worker,
+512 MiB RSS, 120 seconds, 4 MiB retained and a 5 GiB reserve.
+Inventory zero scratch. Workstation paths stay metadata-only.
+[Prior continuity audit](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-81.md)
+
+**Phase 2 custody continuation exit on /82.** The verified delta
+adds 234 paths and changes 17. It touches zero of the 15,991 known
+gap paths. All expected hashes match the current 536,333-path
+metadata index. The 15,988 missing and three changed paths stay
+open with their custodians. Cleanup reverified 12 metadata inputs
+with zero scratch and no external file or independent read.
+[Continuity report](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-82.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-82.json)
+
 <a id="ri-full-closure-p03"></a>
 #### Phase 3 — RI-02/03 clocks, providers and forecast qualification
 
@@ -65444,6 +65464,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-baseline.md) ·
 [Phase 1 /81 binding requalification](../docs/upgrades/ri/ri-full-closure-p01-bindings-81.md) ·
 [Phase 2 report](../docs/upgrades/ri/ri-full-closure-p02-originals.md) ·
+[Phase 2 custody continuity through /82](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-82.md) ·
 [Phase 3 report](../docs/upgrades/ri/ri-full-closure-p03-providers.md) ·
 [Phase 4 report](../docs/upgrades/ri/ri-full-closure-p04-economics.md) ·
 [Phase 5 report](../docs/upgrades/ri/ri-full-closure-p05-mechanism.md) ·
@@ -65530,7 +65551,7 @@ each applicable gate.
    originals and three changed paths. Each new read needs its source
    identity, role, access and cutoff. RI-10 remains `PLAN_ONLY` until
    producer evidence qualifies it. [Archive requests](../docs/upgrades/ri/ri-full-closure-p02-originals.md) ·
-   [Custody continuity through /81](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-81.md)
+   [Custody continuity through /82](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-82.md)
 2. **Targeted development runs.** If eligible archives still leave a
    material question unanswered, submit the minimum pairs beginning with
    250 USD sizing parity, matched slots or reactive migration with shared
