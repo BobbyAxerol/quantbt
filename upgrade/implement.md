@@ -65727,6 +65727,32 @@ remaining original evidence and controlled delivery stay open.
 [Installed /85 report](../docs/upgrades/ri/ri-full-closure-p12-installed-85.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-85.json)
 
+**Phase 12 /85 release register admission.** Continue step 58 on RI
+`f209e7d`, qualified candidate `b550139` and terminal Q121 `bb186b2`.
+Authenticate all current 216 rows, evidence receipt assertions, exact
+core and native artifacts and 29 guide delivery checks. Preserve each
+scope and signoff, and add the actual /81–/85 evidence where it
+applies. Record documentary owner, evidence needed and decision
+sequence for each delivery check. Q121 owns the in-flight /86 opening
+frontier. Its shared plan hunk is disjoint, and it requires separate
+terminal admission and affected reruns. Use one worker, 384 MiB RSS,
+120 seconds per command, up to 8 MiB retained disk and a 5 GiB reserve.
+Inventory zero scratch. This is a read-side local reconciliation.
+[Guide delivery](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#v12-delivery) ·
+[Prior register](../docs/upgrades/ri/ri-full-closure-p12-review-register-80.md)
+
+**Phase 12 /85 release register exit.** Two independent readbacks match
+all 216 requirement rows, 83 receipts and 249 exact assertions on
+candidate `b550139`. The 29 guide delivery checks now carry the current
+scoped evidence, accountable owners and exact remaining decisions.
+All final signoffs are open. Six requirement rows remain unestablished,
+and five scoped rows still lack full-gate evidence. The inherited
+custody, zero-look and ten external RI-F binding dispositions match.
+Cleanup reverified 95 inputs with zero scratch. Q121 /86 is still outside
+the candidate until its terminal and affected consumer validation.
+[Current review register](../docs/upgrades/ri/ri-full-closure-p12-review-register-85.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-85.json)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
@@ -65823,6 +65849,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 12 /84 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-84.md) ·
 [Phase 12 /84 installed review correction](../docs/upgrades/ri/ri-full-closure-p12-review-package-84.md) ·
 [Phase 12 /85 installed FX source successor](../docs/upgrades/ri/ri-full-closure-p12-installed-85.md) ·
+[Phase 12 /85 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-85.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
@@ -65936,7 +65963,7 @@ axes. All 29 final-release signoffs are open. Approval of this sequence
 admits coordination and the scoped local work. The presently gated
 operations are submitted when their exact prerequisites are ready.
 [Current matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
-[Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-80.json)
+[Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-85.json)
 
 #### 1. Original evidence and archive custody — 4 steps
 
