@@ -63825,3 +63825,100 @@ local phase in this package.
 [Phase report](../docs/upgrades/ri/ri-next-local-p10-acceptance-custody.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-next-local-p10-acceptance-custody.json) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json)
+
+<a id="ri-local-closure-4x5"></a>
+### RI local closure follow-up — Four phases, twenty steps
+
+**Status** `APPROVED / IN_PROGRESS`. All four phases and twenty local
+steps have advance approval. Prior acceptance is RI `3674722` on
+Q121 /62. Use existing authorized source, retained archives and
+independent technical controls. Holdout, new rights, financial replay,
+optimizer, CI, merge and release each require separate approval.
+Every phase records its verified scope, debt, gaps, owners, cleanup,
+next approvals and one separate commit. Keep original-evidence gates
+open and continue independent steps. [Prior local exit](#ri-next-local-p10-acceptance-custody) ·
+[Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+<a id="ri-local-closure-p01"></a>
+#### Phase 1 — Q121 synchronization and impact
+
+1. Pin RI, terminal Q121 and exact core and native artifact hashes.
+2. Review overlapping files, symbols and contracts with the parallel Q121 work.
+3. Assemble an isolated candidate with terminal Q121 first and RI layered second.
+4. Verify expiry, funding, FX and the affected RI read-side clocks.
+5. Publish scope-limited reuse, invalidations and owners.
+
+**Admission.** RI `3674722`. Q121 /63 `bffc298` owns funding and
+expiry risk, /64 `e5bd652` owns durable restore, and terminal /65
+`17de49b` owns received expiry action reports. Use /65 as the Q121
+parent and retain /63–65 provenance. The next Q121 action admission
+edit touches `FinancialActionPlanV6`; the active native contract stays
+with Q121. RI owns downstream stage, cutoff, funding and FX readers.
+Shared plan hunks have separate owners. Recheck Git and the terminal
+before committing or moving a baseline. Use one worker, 32 MiB
+incremental space with 4 MiB retained, 1 GiB RSS, 240s per command and
+a 5 GiB reserve. Review only this attempt's isolated Git objects/index,
+source extraction and test scratch. Existing producer and native
+artifacts remain protected. Gate on exact owner artifacts and cold
+receipts plus affected RI source checks; installed requalification
+follows in phase 4.
+[Cost and clock guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#23-cross-endpoint-cost-sizing-and-trial-integrity) ·
+[Risk and resource guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08) ·
+[Q121 handoff](../docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md)
+
+**Local exit recorded.** Steps 1–5 are `SCOPED_COMPLETE`. Candidate
+`1ca4fbd` composes RI `3674722` and terminal Q121 /65 `17de49b`.
+All three producer terminals and 141 cold original members match.
+Thirty-three RI source cases pass with retained zero-replay owner
+evidence. First-run failures remain recorded. Cleanup verifies 213
+paths and zero scratch. Installed verification carries to Phase 4.
+Q121 and the custodians retain native generalization and original
+custody gates. Phase 2 has advance local approval.
+[Phase report](../docs/upgrades/ri/ri-local-closure-p01-synchronization.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-local-closure-p01-synchronization.json)
+
+<a id="ri-local-closure-p02"></a>
+#### Phase 2 — Authorized original evidence
+
+6. Inventory retained archive identities, access roles and cutoffs.
+7. Join authorized original RI-05 account and observer evidence.
+8. Extend the RI-06 capture-to-trial crosswalk where exact producer keys exist.
+9. Review original APF and slot evidence against common opening capital and horizon.
+10. Reconcile inherited custody and state the exact outstanding owner inputs.
+
+**Gate.** Each original join carries authoritative member, role,
+availability and identity checks. Preserve uncovered origin or population
+rows and the slot `PLAN_ONLY` gate unless an eligible pair exists.
+[RI-05](#ri-05) · [RI-06](#ri-06) · [RI-09](#ri-09) · [RI-10](#ri-10) ·
+[Evidence-to-decision guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#127-v12--ma-trận-từ-fixture-đến-quyết-định-sử-dụng)
+
+<a id="ri-local-closure-p03"></a>
+#### Phase 3 — Five scoped local conformance checks
+
+11. Check FWD-04 feature and response residuals with an injected-error control.
+12. Check V11-27 state main effects with stable candidate ranks.
+13. Check V11-28 retrospective rank reversal with uninformative origin context.
+14. Check V11-30 relative outcome evidence using informative origin context.
+15. Check ACC-03 sparse long-horizon events and access-aware cache invalidation.
+
+**Gate.** Bind each exact guide assertion to existing public diagnostic
+ownership, independent expected values and adverse controls. Change
+conformance only where actual scope warrants it.
+[Forward guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+[Scientific controls](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#123-v11-scientific-interpretation-controls-and-numerical-oracles) ·
+[Detailed conformance register](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#v12-acceptance)
+
+<a id="ri-local-closure-p04"></a>
+#### Phase 4 — Local acceptance and handoff
+
+16. Requalify affected source on the exact synchronized baseline.
+17. Verify direct wheel and wheel rebuilt from sdist in fresh offline consumers.
+18. Verify defaults, rollback and fixed retained-output local performance.
+19. Reconcile the 216 guide rows and publish the exact cleanup record.
+20. Publish owner, impact, disposition and next approval for each open gate.
+
+**Gate.** Match test scope, executable source, package bytes and
+registered outputs. Submit further evidence, replay or optimizer,
+independent RI-F and final CI/merge/release decisions in the recorded
+approval order. [RI-12](#ri-12) · [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
