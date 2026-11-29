@@ -65889,6 +65889,22 @@ The /86 package remains current. No new run or delivery gate was opened.
 [Recorded-risk readback](../docs/upgrades/ri/ri-full-closure-p12-recorded-risk-preflight-87.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-recorded-risk-preflight-87.json)
 
+**Phase 12 /87 opening-validator fixture.** Bind the same sealed
+closing time, opening mark and FX data to typed risk and collateral
+rules. The exact /86 producer control accepts a changed margin rate.
+The revised /87 package refuses nine changes and preserves three
+existing mark, FX and restore-only errors. Both admit the equivalent
+liquidity horizon normalization. Use one worker, 512 MiB RSS, 60
+seconds per role, 48 MiB peak disk and a 5 GiB reserve. The only
+scratch was the two extracted wheel consumers and their isolated
+Numba and Matplotlib caches. The initial ZIP import failure is
+retained. Cleanup reverified 22 pins and reclaimed 20,725,760
+observed bytes with zero scratch. There were zero financial calls
+and installations. Preserve these probes for the final source and
+installed reruns. Q121 owns the producer and RI-12 owns the consumer
+control. The /87 terminal, affected package checks and delivery stay
+open. [Fixture evidence](../docs/upgrades/ri/ri-full-closure-p12-recorded-risk-preflight-87.md)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new

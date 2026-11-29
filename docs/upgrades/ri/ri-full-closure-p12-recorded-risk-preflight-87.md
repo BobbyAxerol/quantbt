@@ -20,6 +20,16 @@ source freeze. The Python 3.12 rerun used the separately retained revised
 artifacts and the matching role receipts. The two earlier Q121 smoke
 failures and the first focused source failure retain distinct receipts.
 
+A separate typed fixture exercises the actual opening validator from
+verified wheel members. Both versions preserve mark, FX and derived
+authority errors and accept elapsed horizons normalized to `[7, 10]`.
+The /86 control admits changed margin. The revised /87 wheel refuses
+nine policy, horizon, obligation, price-mask, collateral and missing
+authority changes. Direct ZIP import stopped at Numba's cache locator.
+Isolated extraction used the same verified members, made no installs
+or financial calls, and cleanup reverified 22 pins and reclaimed
+20,725,760 observed free bytes.
+
 The readback reverified 48 pins with zero scratch and zero installations,
 new financial runs, optimizer runs or independent looks. The Q121
 terminal was absent at close. Q121 owns the continuity rules and the
