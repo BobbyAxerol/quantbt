@@ -65008,6 +65008,35 @@ freeze and external owner gates remain open.
 [Evidence /80](../docs/upgrades/ri/ri-full-closure-p12-evidence-80.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-evidence-80.json)
 
+**Phase 12 review register admission on /80.** Continue step 58 on
+RI `5d06020` and Q121 terminal `ea141a8`. The in-flight Q121 late
+product restatement changes receipt, risk and native transport
+contracts. Q121 owns those changes. RI owns the acceptance readback
+and has no executable overlap. The shared working-plan edits are
+disjoint. Reconcile the immutable 216 requirement rows and the 29
+delivery checkboxes, preserve each scoped and final status, and verify
+every evidence receipt and exact pointer. Bind the current Phase 9,
+11 and 12 proof, artifact digests, review cutoff state, custody and
+separate approval gates. Use one process for a read-only check with
+a 128 MiB RSS ceiling and 60 seconds. No build, execution, new data
+access or scratch is needed. Record a pre-release review register for
+the exact qualified tuple, with final scope and current gaps open.
+[Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Phase 12 review register exit on /80.** Two read-only passes agree on
+216 guide rows, 29 delivery checks, 76 receipt digests and 162 exact
+assertions. The review register preserves both status fields on all
+rows, including the five scoped rows with open full gates. It binds
+the Phase 9 installed catalog, Phase 11 synthetic recovery and the
+equal /79 package inputs used by /80. The initial fragment check
+omitted the V1.1 heading anchor. Its failure is retained and both
+qualified passes cover all 40 rows. The audit left zero scratch.
+Step 58 has local review evidence on this tuple. Mandatory owner
+evidence, final candidate freeze and CI, merge and publication stay
+open with their assigned approvals.
+[Review report](../docs/upgrades/ri/ri-full-closure-p12-review-register-80.md) ·
+[Machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-80.json)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
@@ -65092,7 +65121,7 @@ decision where the guide permits a scope limit.
 | The shared catalog silently keeps the last duplicate JSON key. Its pointer resolver also accepts `-1` and `01` as array indices. A source audit reproduced both behaviors with in-memory rows and no disk writes. | Steps 41, 45 and 58. Bind one unambiguous intake and array-pointer contract, verify exact source and installed parity and preserve accepted canonical dossier bytes. Shared dossier and RI-11/12 owners. [Catalog parser](../src/quantbt/mode5/dossier/evidence.py) · [Pointer resolver](../src/quantbt/mode5/dossier/records.py) |
 | The ledger's exclusive booking is scoped to its operator directory. A single canonical ledger is an operating requirement. The exact booked grant also governs review readback and can expire before an independent reviewer seals the result. | Steps 51, 52 and 54. Bind the authoritative ledger and operator to the family and rehearse two workers, crash recovery and review after grant expiry. Verify the approved readback or expiry disposition without new outcome access or a second look. Data access owner, operator and independent reviewer. [Ledger source](../src/quantbt/diagnostics/decisions/confirmation.py) · [Prior operating contract](../docs/upgrades/ri/ri-confirmation-phase-2.md) |
 | The implementation reopens the ledger path for each operation. The /80 rehearsal preserved the exact spent claim after a synthetic restore and refused absent or changed recovery metadata through the fixture operator check. | Steps 51–52. The authenticated data and access owners and operator still need to pin the real store and claim authority, including who certifies the restore and how a missing or unverifiable original stays closed. [Recovery report](../docs/upgrades/ri/ri-full-closure-p11-recovery-80.md) · [Ledger source](../src/quantbt/diagnostics/decisions/confirmation.py) |
-| Five rows carry both a local scoped receipt and a full-gate status of `OPEN_NO_QUALIFIED_RECEIPT`. A final consumer that reads either field alone loses the other scope. The rows are `FWD-04`, `ACC-03`, `V11-27`, `V11-28` and `V11-30`. | Steps 46 and 58. Assert both scoped and final verdicts and exact receipt identity in machine and human manifests. RI-11/12. [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) |
+| Five rows carry both a local scoped receipt and a full-gate status of `OPEN_NO_QUALIFIED_RECEIPT`. The /80 review register preserves both fields, the owner tracks and each scoped receipt. The rows are `FWD-04`, `ACC-03`, `V11-27`, `V11-28` and `V11-30`. | Steps 46 and 58. Verify the same fields and receipt identities on the final frozen scope. RI-11/12. [Review register](../docs/upgrades/ri/ri-full-closure-p12-review-register-80.md) |
 
 Phase 9 qualified the dense response byte guard and catalog intake
 under its named workload. Parsed JSON, additional report fields and
