@@ -18,6 +18,9 @@ if TYPE_CHECKING:
     from .order_recorded_algorithms import RecordedAlgorithmOrderBundleV2
 
 
+RECORDED_REVISION_FRONTIER_CAPABILITY = "order_recorded_revision_frontier_v1"
+
+
 @dataclass(frozen=True, slots=True)
 class FinancialCurrency:
     quantum: str
@@ -196,7 +199,11 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
         if spot:
             integrity_capabilities = (*integrity_capabilities, 'order_revised_spot_reduce_integrity_v1')
         if recorded_orders:
-            integrity_capabilities = ('order_recorded_limit_and_reduce_integrity_v1', *integrity_capabilities)
+            integrity_capabilities = (
+                'order_recorded_limit_and_reduce_integrity_v1',
+                RECORDED_REVISION_FRONTIER_CAPABILITY,
+                *integrity_capabilities,
+            )
             if spot:
                 integrity_capabilities = (*integrity_capabilities, 'order_recorded_spot_reduce_integrity_v1')
         require_native_boundary(BoundaryHandshakeV1(

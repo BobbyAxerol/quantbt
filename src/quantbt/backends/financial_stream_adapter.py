@@ -2,7 +2,7 @@
 from __future__ import annotations
 import hashlib
 from ..core.financial_execution_binding import _component,_integer,_sha
-from ..core.financial_replay import native_financial_module
+from ..core.financial_replay import RECORDED_REVISION_FRONTIER_CAPABILITY, native_financial_module
 from ..core.financial_stream_binding import prepare_financial_stream_before,complete_financial_stream_binding
 from ..core.financial_stream_action import validate_stream_action_plan
 from ..core.financial_action import bind_stream_action
@@ -61,7 +61,8 @@ class NativeFinancialStreamSessionV2:
         module=native_financial_module(request);require_stream_support(module)
         if execution_source == "recorded_reports":
             from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
-            required=("order_recorded_checkpoint_integrity_v1", "order_revised_reduce_integrity_v1")
+            required=("order_recorded_checkpoint_integrity_v1", "order_revised_reduce_integrity_v1",
+                      RECORDED_REVISION_FRONTIER_CAPABILITY)
             component,_=_component(request)
             if component.order_bundle is not None and any(instrument.kind == "spot" for instrument in component.order_bundle.instruments):
                 required=(*required,"order_recorded_spot_reduce_integrity_v1","order_revised_spot_reduce_integrity_v1")

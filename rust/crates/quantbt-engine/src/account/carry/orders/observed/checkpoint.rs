@@ -23,6 +23,10 @@ impl CarrySessionV1 {
                 .and_then(|id| owner.aliases.resolve(id))
                 .and_then(|handle| owner.orders.get(handle))
                 .ok_or(FinancialErrorV1::InvalidInput("recorded checkpoint lacks the original order"))?;
+            let retained = order.lifecycle.report_history().iter()
+                .find(|row| row.report.id == report.id)
+                .ok_or(FinancialErrorV1::InvalidInput("recorded checkpoint lacks the original report"))?;
+            super::validate_recorded_revision_frontier(order, &retained.report)?;
             let fact = match &operation.kind {
                 FinancialOperationKindV1::Correction { replacement, .. } => replacement,
                 _ => operation,

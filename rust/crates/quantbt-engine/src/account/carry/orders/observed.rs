@@ -37,6 +37,13 @@ impl CarrySessionV1 {
             ));
         }
         let (handle, old) = self.order_snapshot(report.order.0)?;
+        if matches!(old.lifecycle.lifecycle(), LifecycleV1::Terminal(terminal)
+            if terminal.reason == TerminalReasonV1::Rejected)
+        {
+            return Err(FinancialErrorV1::InvalidInput(
+                "recorded execution refers to a rejected order",
+            ));
+        }
         if old.quote_budget.is_some() {
             return Err(FinancialErrorV1::InvalidInput(
                 "recorded quote-budget executions require a qualified source unit contract",
@@ -62,6 +69,7 @@ impl CarrySessionV1 {
             None if event.economic_at == event.available_at => Some(self.order_ordinal()?),
             None => None,
         };
+        validate_recorded_revision_frontier(&old, &native_report)?;
         let mut next = old.clone();
         let effect = next
             .lifecycle
@@ -373,4 +381,26 @@ impl CarrySessionV1 {
             .required_remainder = required;
         Ok(())
     }
+}
+
+fn validate_recorded_revision_frontier(
+    order: &NativeOrderV1,
+    report: &ExecutionReportV1,
+) -> FinancialResult<()> {
+    // A delayed source report cannot use its receipt edge as an execution edge.
+    let revision = order
+        .lifecycle
+        .revision_history()
+        .iter()
+        .find(|row| row.id == report.order_revision);
+    if let Some(revision) = revision
+        && report.times.economic == revision.effective_at
+        && !matches!((revision.economic_ordinal, report.economic_ordinal),
+            (Some(accepted), Some(executed)) if accepted < executed)
+    {
+        return Err(FinancialErrorV1::InvalidInput(
+            "recorded execution lacks order within the accepted revision timestamp",
+        ));
+    }
+    Ok(())
 }

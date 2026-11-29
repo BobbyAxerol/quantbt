@@ -490,3 +490,8 @@ The imported V6 stream checks the predecessor’s actual risk and collateral pol
 
 An imported V6 stream carries an invalidated FX source with the quote absent. Isolated and pooled cross controls cover valid recovery and durable checkpoint restore. Reporting before recovery stays unavailable when it needs that quote.
 [Report](IMPORTED_V6_INVALIDATED_FX_CONTINUITY_REPORT.md) and [result](imported_v6_invalidated_fx_continuity_result.json).
+
+### Native recorded execution revision frontier /90
+
+R1, R2, R2B, R4, R5, R8 and R10 receive scoped evidence. The audited native recorded-order route verifies a same-timestamp execution against its accepted revision before booking money or restoring committed history. Isolated and pooled cross cases cover delayed, native-ordered and previously booked reports.
+[Report](RECORDED_REVISION_FRONTIER_REPORT.md) and [result](recorded_revision_frontier_result.json).

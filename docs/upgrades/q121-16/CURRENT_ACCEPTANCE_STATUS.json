@@ -13127,6 +13127,16 @@
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
+  "recorded_revision_frontier": {
+    "full_inherited_custody_passed": false,
+    "general_status": "OPEN",
+    "report": "RECORDED_REVISION_FRONTIER_REPORT.md",
+    "result": "recorded_revision_frontier_result.json",
+    "result_sha256": "a06fc7b96f0ed9adc74b16fbd98b2094ca8244445c628c5b9bd58c9d40c15f6a",
+    "scope": "SCOPED_NATIVE_RECORDED_REVISION_FRONTIER_PASS",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "recorded_spot_reduce_integrity": {
     "general_status": "OPEN",
     "report": "RECORDED_SPOT_REDUCE_INTEGRITY_REPORT.md",

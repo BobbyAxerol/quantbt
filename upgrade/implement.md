@@ -57354,6 +57354,10 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native recorded execution revision frontier /90.**
+The audited native recorded-order route verifies a same-timestamp execution against its accepted revision before booking money or restoring committed history. Isolated and pooled cross cases cover delayed, native-ordered and previously booked reports.
+[Report](../docs/upgrades/q121-16/RECORDED_REVISION_FRONTIER_REPORT.md) and [result](../docs/upgrades/q121-16/recorded_revision_frontier_result.json).
+
 **Imported V6 invalidated FX continuity /88.**
 An imported V6 stream carries an invalidated FX source with the quote absent. Isolated and pooled cross controls cover valid recovery and durable checkpoint restore. Reporting before recovery stays unavailable when it needs that quote.
 [Report](../docs/upgrades/q121-16/IMPORTED_V6_INVALIDATED_FX_CONTINUITY_REPORT.md) and [result](../docs/upgrades/q121-16/imported_v6_invalidated_fx_continuity_result.json).

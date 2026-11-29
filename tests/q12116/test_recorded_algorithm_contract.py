@@ -10,7 +10,9 @@ import pytest
 
 from quantbt.contracts._shared import ContractError
 from quantbt.contracts.compatibility import BoundaryHandshakeV1
-from quantbt.core.financial_replay import FinancialOperation, native_financial_module
+from quantbt.core.financial_replay import (
+    RECORDED_REVISION_FRONTIER_CAPABILITY, FinancialOperation, native_financial_module,
+)
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from quantbt.core.order_algorithms import ExecutionAlgorithmBundle
 from quantbt.core.order_execution import OrderExecutionBundle, OrderExecutionScheduledCommand
@@ -164,12 +166,21 @@ def test_old_native_descriptor_rejected_before_finance(transport,monkeypatch):
 
 
 def test_base_order_abi_stays_one_for_capability_gated_v2(monkeypatch):
-    component=fixture.request(bundle());envelope=FinancialExecutionRequestV1(financial=component)
-    native=ModuleType("_quantbt_native");native.q121_boundary_descriptor=lambda:asdict(envelope.handshake)
-    native.ORDER_EXECUTION_SCHEMA_VERSION=1;native.ORDER_RECORDED_REPORT_SCHEMA_VERSION=1
-    native.ORDER_ALGORITHMS_SCHEMA_VERSION=1
-    native.run_financial_account_v1=lambda _:pytest.fail("source test must not execute")
-    monkeypatch.setitem(sys.modules,"_quantbt_native",native)
+    envelope = FinancialExecutionRequestV1(financial=fixture.request(bundle()))
+    descriptor = asdict(envelope.handshake)
+    descriptor['required_capabilities'] += (
+        'order_recorded_limit_and_reduce_integrity_v1', 'order_revised_reduce_integrity_v1',
+    )
+    native = ModuleType('_quantbt_native')
+    native.q121_boundary_descriptor = lambda: descriptor
+    native.ORDER_EXECUTION_SCHEMA_VERSION = 1
+    native.ORDER_RECORDED_REPORT_SCHEMA_VERSION = 1
+    native.ORDER_ALGORITHMS_SCHEMA_VERSION = 1
+    native.run_financial_account_v1 = lambda _: pytest.fail('source test must not execute')
+    monkeypatch.setitem(sys.modules, '_quantbt_native', native)
+    with pytest.raises(ContractError, match=RECORDED_REVISION_FRONTIER_CAPABILITY):
+        native_financial_module(envelope)
+    descriptor['required_capabilities'] += (RECORDED_REVISION_FRONTIER_CAPABILITY,)
     assert native_financial_module(envelope) is native
 
 

@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native recorded execution revision frontier /90
+
+Require `order_recorded_revision_frontier_v1` when using the recorded-order acceptance check. A checkpoint with money booked on an uncertified tie requires authoritative source chronology and a new replay before it can serve as a current account.
+[Report](RECORDED_REVISION_FRONTIER_REPORT.md) and [result](recorded_revision_frontier_result.json).
+
 ## Imported V6 invalidated FX continuity /88
 
 Use a wheel advertising `financial_imported_fx_invalidation_boundary_v1` for a detached V6 root with invalidated FX. Keep the committed opening quote absent and retain the original risk price coverage. Reintroduce the rate through the original causal source.

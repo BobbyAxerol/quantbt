@@ -1,0 +1,76 @@
+{
+  "affected_native": {
+    "sdist-wheel": 166,
+    "source": 166,
+    "wheel": 166
+  },
+  "ambiguous_fill_clock": {
+    "accepted_at": 4,
+    "available_at": 8,
+    "economic_at": 4
+  },
+  "ambiguous_fill_refused": true,
+  "checked_old_packets_per_role": 8,
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "3d24c0d8f4228045258901acf39a987cb5d62c1a7ffcbfdae5a7e243d2a9dc26",
+  "closed_metric_fields": [
+    "closed_count",
+    "net_pnl",
+    "allocated_fee",
+    "win_rate"
+  ],
+  "core_artifact_manifest_sha256": "069c905ac99ed8a8cbadb26ed0ae701f7b22a3e3339c356bed5d9b41b2edff91",
+  "fx_admission_diagnostics": "explicit terminal rejection, native accounting preserved",
+  "general_status": "OPEN",
+  "inherited_global_custody_passed": false,
+  "margin_modes": [
+    "isolated",
+    "pooled cross"
+  ],
+  "native_wheel_sha256": "ca3563cf3b5a710fe113c0f772fc13ff390fffb6e8306a5c7920f6bec2b407ac",
+  "original_packets_sha256": "92f5092b6ee91e44f60de21bdeebd2ceecc837a8a573a1fc5c8df0ca481db691",
+  "original_readback_sha256": "2e1341f5d3331a4d24684ba728c785a72b883c611e8c937b4997245a8d232afa",
+  "predecessor_native_with_current_core": "REFUSED_BEFORE_DIRECT_OR_STREAM_EXECUTION",
+  "prior_closed_metrics": [
+    2,
+    0,
+    5,
+    0.5
+  ],
+  "processed_valid_replay_fills": 0,
+  "rust": {
+    "ignored": 12,
+    "product": 47,
+    "unit": 1035
+  },
+  "software_gate_receipts": {
+    "build-core-revision-frontier-02": "6098e12049243aae86496f19e18bddc81a3eeaf86dd1fc5da4de2f5db6d2ef39",
+    "build-native-revision-frontier-01": "e02b433633726352e90448ddbf4c8b155340e7061ef2f3aee14276d391e8ccf4",
+    "focused-sdist-wheel-02": "dbb38656cd2f3fcdd73a6028e53bd3b2654197d53363cea063aad690b7400539",
+    "focused-source-02": "25ae5a34a588d0025e132dd8536d7c8df1df4a5e60881a0c5e55035e80589737",
+    "focused-wheel-02": "dd5f36f2f309a7140c176fde0724febb658722fa87f63dae17bdbbbc234bb205",
+    "native-revision-frontier-rust-01": "4f6e77dd8b6988c1e7ca5af58067415189a2acc600bc2822d4bb37ccac3f59a5",
+    "public-cold-capture-01": "e952332ca48eb67fcbdf5e78ff3716211599aee184b1a6fd8ebc630d385540a3",
+    "public-cold-sdist-wheel-02": "8e8869bcc7553b4d7ef7af52ca83697faf3de80bf81f0fef0eedad7c3d0457e5",
+    "public-cold-source-02": "aa1fd5a75a85b141f077ee3aad85c65fb5419ed4f0e787ad4980a899637755de",
+    "public-cold-wheel-02": "9a558b914f4c6ad54d7cd43449fcf9855de2e987e0ab8ce5c9129c83ad6f2769",
+    "public-fx-order-admission-02": "fcfc4b60bb72076389376a3b0983f1ad551cd4b533179e89ca694f56c01fd9df",
+    "public-mixed-pair-01": "55127e0cf5e9115ac806d18877b6840cd17e52958a58bcce552609397cb1b59d",
+    "public-old-algorithm-reader-01": "300a70345d59a7d75af0faf5fb8296838d115a48cdb18278a5150b2f33534ed7",
+    "public-revision-smoke-03": "4021e9b7fafe9b223f75d48a0ab36fd61a370fef71f1620c1ca84180528d5bed",
+    "strict-recorded-integrity-source-01": "fcec4c73a72f25299d438c1c0c65237869320bee7f51bfaa493207d5ef5c1600"
+  },
+  "status": "SCOPED_NATIVE_RECORDED_REVISION_FRONTIER_PASS",
+  "strict_pure_source": 3319,
+  "valid_available_balances": [
+    108,
+    92
+  ],
+  "valid_closed_metrics": [
+    2,
+    0,
+    5,
+    0.5
+  ],
+  "whole_requested_program_complete": false
+}
