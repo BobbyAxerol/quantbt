@@ -144,6 +144,7 @@ impl CarrySessionV1 {
         packet.caller = validated_caller(&packet.caller, caller_schema)?;
         self.validate_stream_checkpoint_source_v2(root, &packet)?;
         packet.session.validate_durable_state()?;
+        packet.session.validate_recorded_stream_checkpoint()?;
         Ok(FinancialStreamCheckpointV2 { packet, packet_sha256: expected_sha256 })
     }
 

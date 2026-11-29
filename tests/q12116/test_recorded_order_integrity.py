@@ -4,9 +4,11 @@ from dataclasses import replace
 import pytest
 
 from quantbt import FinancialActionPlanV2
+from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
 from quantbt.core.order_execution import OrderExecutionCommand
 
 from .test_physical_action_corrected_receipts import _corrected_request
+from .test_physical_action_durable_receipts import CALLER_BYTES, CALLER_SCHEMA, _advance, _restore
 from .test_physical_action_partial_cancel import _partial_cancel
 from .test_physical_action_receipts import _actions, _inputs, _run
 
@@ -124,3 +126,21 @@ def test_authorized_correction_keeps_original_fill_when_revised_price_violates_l
     recorded, = (r for r in rows if r['operation_id'] == first.operation.operation_id)
     assert recorded['price'] == first.operation.price
     assert correction.operation.operation_id not in {r['operation_id'] for r in rows}
+
+
+def test_restore_keeps_booked_fills_and_defers_an_uncommitted_report():
+    request, plan = _late_input(cross=True, short=True, conflict=False)
+    root = replace(request, financial=replace(request.financial, as_of=14, order_bundle=replace(
+        request.financial.order_bundle, recorded_reports=request.financial.order_bundle.recorded_reports[:-1])))
+    with NativeFinancialStreamSessionV2(root, execution_source='recorded_reports', outcome_plan=plan) as stream:
+        _advance(stream)
+        before = stream.result().financial_audit_page('account.position_postings', 0)['rows']
+        checkpoint = stream.checkpoint(caller_schema=CALLER_SCHEMA, caller_state=CALLER_BYTES)
+    with _restore(root, plan, checkpoint) as restored:
+        assert restored.result().financial_audit_page('account.position_postings', 0)['rows'] == before
+        assert restored.continuation_work()['physical_suffix'].original_nonzero_fills == 0
+        restored.append(request, expected_generation=0)
+        assert _advance(restored) == [17, 31, 34]
+        result = restored.result(finalize=True)
+        assert [row['completion']['terminal_at_ns'] for row in _actions(result).values()] == [34, 31]
+        assert restored.continuation_work()['physical_suffix'].original_nonzero_fills == 1

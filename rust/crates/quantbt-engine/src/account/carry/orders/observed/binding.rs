@@ -128,14 +128,7 @@ impl CarrySessionV1 {
             }
         }
         if lots > 0 {
-            let revision = order.lifecycle.revision_history().iter()
-                .find(|revision| revision.id == report.order_revision)
-                .ok_or(FinancialErrorV1::InvalidInput("recorded execution lacks its accepted order revision"))?;
-            if revision.terms.price_count.is_some_and(|limit| {
-                if order.place.side > 0 { price_ticks > limit } else { price_ticks < limit }
-            }) {
-                return invalid("recorded execution price violates accepted order limit");
-            }
+            validate_recorded_limit(order, report, price_ticks)?;
             if order.place.reduce_only && matches!(admission, ReportAdmissionV1::Original)
                 && let FinancialOperationKindV1::PositionFill { account, instrument, .. } = fact.kind
             {
@@ -144,7 +137,7 @@ impl CarrySessionV1 {
                 // Publication may lag the order's economic terminal boundary.
                 // An original reduce-only fill still cannot open or reverse
                 // the position at the native financial commit frontier.
-                if position.signum() != -i64::from(order.place.side) || position.unsigned_abs() < lots as u64 {
+                if !recorded_reduction_fits(position, i64::from(order.place.side) * lots) {
                     return invalid("recorded reduce-only execution exceeds the current owned position");
                 }
             }
@@ -156,7 +149,7 @@ impl CarrySessionV1 {
         ))
     }
 
-    fn recorded_lots(
+    pub(super) fn recorded_lots(
         &self,
         binding: &OrderInstrumentBindingV1,
         order: &NativeOrderV1,
@@ -211,6 +204,26 @@ impl CarrySessionV1 {
             ticks,
         ))
     }
+}
+
+pub(super) fn validate_recorded_limit(
+    order: &NativeOrderV1,
+    report: &ExecutionReportV1,
+    price_ticks: i64,
+) -> FinancialResult<()> {
+    let revision = order.lifecycle.revision_history().iter()
+        .find(|revision| revision.id == report.order_revision)
+        .ok_or(FinancialErrorV1::InvalidInput("recorded execution lacks its accepted order revision"))?;
+    if revision.terms.price_count.is_some_and(|limit| {
+        if order.place.side > 0 { price_ticks > limit } else { price_ticks < limit }
+    }) {
+        return invalid("recorded execution price violates accepted order limit");
+    }
+    Ok(())
+}
+
+pub(super) fn recorded_reduction_fits(before: i64, signed_lots: i64) -> bool {
+    before.signum() == -signed_lots.signum() && before.unsigned_abs() >= signed_lots.unsigned_abs()
 }
 
 fn fee_totals(fees: &[FinancialFeeV1]) -> FinancialResult<BTreeMap<CurrencyId, i64>> {

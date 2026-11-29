@@ -1,5 +1,13 @@
 # Current OHLCV execution and reporting matrix
 
+
+## Native recorded financial checkpoint integrity /71
+
+Audited recorded streams validate committed limit prices and original reduce-only
+position postings before restore. Qualifying historical checkpoints maintain their
+original accounting without new fills.
+[Report](RECORDED_CHECKPOINT_INTEGRITY_REPORT.md) and [result](recorded_checkpoint_integrity_result.json).
+
 ## Native recorded order integrity
 
 The recorded financial order row uses the accepted revision limit and actual

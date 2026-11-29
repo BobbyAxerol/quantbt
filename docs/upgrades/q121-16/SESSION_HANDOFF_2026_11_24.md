@@ -1,5 +1,13 @@
 # Session Handoff: Q121 Local Acceptance
 
+
+## Native recorded financial checkpoint integrity /71
+
+Audited recorded streams validate committed limit prices and original reduce-only
+position postings before restore. Qualifying historical checkpoints maintain their
+original accounting without new fills.
+[Report](RECORDED_CHECKPOINT_INTEGRITY_REPORT.md) and [result](recorded_checkpoint_integrity_result.json).
+
 ## Native recorded order integrity checkpoint /70
 
 Original native recorded books reproduce worse-than-limit buys and sells and

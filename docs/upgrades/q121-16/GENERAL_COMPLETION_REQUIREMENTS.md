@@ -374,3 +374,10 @@ atomic refusal of a recorded reduce-only reversal in both margin laws.
 Arbitrary historical and venue reconciliation, package ownership and hedge
 remain OPEN.
 [Report](RECORDED_ORDER_INTEGRITY_REPORT.md) and [result](recorded_order_integrity_result.json).
+
+### Native recorded financial checkpoint integrity /71
+
+Audited recorded streams validate committed limit prices and original reduce-only
+position postings before restore. Qualifying historical checkpoints maintain their
+original accounting without new fills.
+[Report](RECORDED_CHECKPOINT_INTEGRITY_REPORT.md) and [result](recorded_checkpoint_integrity_result.json).

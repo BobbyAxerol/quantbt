@@ -39,6 +39,10 @@ class NativeFinancialStreamSessionV2:
         request=_request(request)
         before=prepare_financial_stream_before(request,execution_source=execution_source,outcome_plan=outcome_plan)
         module=native_financial_module(request);require_stream_support(module)
+        if execution_source == "recorded_reports":
+            from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
+            require_native_boundary(BoundaryHandshakeV1(
+                required_capabilities=("order_recorded_checkpoint_integrity_v1",)), module)
         self._module=module;self._source=execution_source;self._last_native=None;self._action_plan=before.outcome_plan()
         self._owner=module.NativeFeedbackSessionCore.from_financial_stream_v2(request,before)
         self._closed=False

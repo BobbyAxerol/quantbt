@@ -1,5 +1,13 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+
+## Native recorded financial checkpoint integrity /71
+
+The current recorded input stream requires the native capability
+`order_recorded_checkpoint_integrity_v1`. Keep the original checkpoint and
+its digest for audit. Restore accepts matching recorded financial evidence.
+[Report](RECORDED_CHECKPOINT_INTEGRITY_REPORT.md) and [result](recorded_checkpoint_integrity_result.json).
+
 ## Load the recorded-order integrity capable native wheel
 
 Current recorded financial orders require a native provider with

@@ -1,6 +1,7 @@
 //! Recorded executions remain native financial facts, not risk proposals or
 //! reconstructed fills. Source quantity notices alone cannot invent cash.
 mod binding;
+mod checkpoint;
 use super::metadata::order_error;
 use crate::{
     account::{carry::*, native_currency::*},

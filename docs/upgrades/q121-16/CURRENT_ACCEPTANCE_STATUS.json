@@ -13046,6 +13046,15 @@
     "status": "PYTHON_SOURCE_VERIFIED_ARTIFACTS_NOT_BUILT"
   },
   "reconciliation_kind": "PACKET_A_SCOPED_COMPLETE_PACKET_B_SOURCE_APPROVED_ACTUAL_SHARED_EXECUTION_HELD",
+  "recorded_checkpoint_integrity": {
+    "general_status": "OPEN",
+    "report": "RECORDED_CHECKPOINT_INTEGRITY_REPORT.md",
+    "result": "recorded_checkpoint_integrity_result.json",
+    "result_sha256": "a424fecc171ad43009f522a5d6e9b762b7b220a5a058b613cdc3a417f498e3ce",
+    "scope": "SCOPED_RECORDED_STREAM_CHECKPOINT_INTEGRITY_PASS",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "recorded_order_integrity": {
     "general_status": "OPEN",
     "report": "RECORDED_ORDER_INTEGRITY_REPORT.md",
