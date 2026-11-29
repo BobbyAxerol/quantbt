@@ -64207,6 +64207,36 @@ at step 58 with RI-01/12 and the original owners.
 [Binding report](../docs/upgrades/ri/ri-full-closure-p01-bindings-81.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-81.json)
 
+**Phase 1 installed binding audit admission on /84.** Continue
+steps 3–5 on RI `7d4bb6a` and admitted Q121 `0027bac`. Resolve all
+37 previously audited definitions against current Git owners and
+each exact offline wheel for candidate `f16bf7a`. Reconcile the 31
+guide operations, 40 V1.1 rows, 16 archived findings, current test
+case origins and disabled defaults. Carry forward the original
+A01/A04/A06 prerequisites. Record neighboring current fixtures as
+preparation unless a qualified run receipt proves their exact
+scope. Q121 /85 owns the related FX/native contract and is outside
+this local binding until terminal admission. RI owns the source map.
+Shared-plan hunks are disjoint. Use one worker, 384 MiB RSS, 120
+seconds and 8 MiB incremental disk with 5 GiB reserve. Inventory
+zero scratch and preserve all exact inputs and audit results.
+[Baseline and regressions guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s01) ·
+[Public operation guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s09) ·
+[Governance guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Phase 1 installed binding audit exit on /84.** Candidate `f16bf7a`
+matches 37 definitions in 21 modules on both wheels and the owning Git
+parents. All 31 guide operations, 40 V1.1 rows and 16 archived findings
+remain bound. The 209 matched cases preserve the 12 distinct controls
+for 13 findings. Located neighboring source fixtures for A01, A04 and
+A06, with their precise scope and no new execution. Their original
+account, venue and funding/sizing witnesses remain open. The 29 final
+release signoffs stay open. Cleanup reverified 32 inputs with zero
+scratch. Q121 /85 landed during this audit and has its own affected
+native/FX requalification. RI-01 and RI-12 own the final source binding.
+[Binding report](../docs/upgrades/ri/ri-full-closure-p01-bindings-84.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-84.json)
+
 <a id="ri-full-closure-p02"></a>
 #### Phase 2 — Original archive, data rights and inherited custody
 
@@ -65711,6 +65741,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 `ALC-05`, `INT-02`, `INT-09`, `V11-01` and `V11-16`.
 [Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-baseline.md) ·
 [Phase 1 /81 binding requalification](../docs/upgrades/ri/ri-full-closure-p01-bindings-81.md) ·
+[Phase 1 /84 installed binding audit](../docs/upgrades/ri/ri-full-closure-p01-bindings-84.md) ·
 [Phase 2 report](../docs/upgrades/ri/ri-full-closure-p02-originals.md) ·
 [Phase 2 custody continuity through /84](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-84.md) ·
 [Phase 3 report](../docs/upgrades/ri/ri-full-closure-p03-providers.md) ·
