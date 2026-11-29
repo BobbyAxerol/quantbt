@@ -50,7 +50,7 @@ impl CarrySessionV1 {
             queue.cancel(order.place.order_id, event.available_at)?;
             return Ok(queue);
         }
-        let lots = self.demand_lots(
+        let lots = self.funded_demand_lots(
             order,
             price_ticks,
             OrderLiquidityRoleV1::Maker,
@@ -184,7 +184,7 @@ impl CarrySessionV1 {
                         queue.cancel(grant.order_id, event.available_at)?;
                         continue;
                     }
-                    let cap = self.demand_lots(
+                    let cap = self.funded_demand_lots(
                         &order,
                         grant.price_ticks,
                         OrderLiquidityRoleV1::Maker,

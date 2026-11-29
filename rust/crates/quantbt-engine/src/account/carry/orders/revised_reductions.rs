@@ -4,7 +4,7 @@ use crate::account::{carry::*, native_currency::*};
 use std::collections::{BTreeMap, BTreeSet};
 
 impl CarrySessionV1 {
-    fn owned_reduction_roots(&self) -> BTreeSet<u64> {
+    pub(super) fn owned_reduction_roots(&self) -> BTreeSet<u64> {
         let Some(owner) = &self.order_execution else {
             return BTreeSet::new();
         };
@@ -66,41 +66,46 @@ impl CarrySessionV1 {
                 ));
             }
         }
-        let spots = revised.history.iter().filter_map(|operation| match operation.kind {
-            FinancialOperationKindV1::SpotFill { account, base, base_count, .. }
-                if base_count < 0 && roots.contains(&operation.operation_id) => {
-                    Some((operation.operation_id, (account, base)))
-                }
-            _ => None,
-        }).collect();
-        validate_spot_reduction_postings(revised, &spots,
+        validate_spot_reduction_postings(revised, &roots,
             "checkpoint restatement would invalidate an owned spot reduce-only execution")
     }
 }
 
 pub(super) fn validate_spot_reduction_postings(
-    account: &FinancialAccountV1, reductions: &BTreeMap<u64, BalanceKeyV1>, reason: &'static str,
+    account: &FinancialAccountV1, roots: &BTreeSet<u64>, reason: &'static str,
 ) -> FinancialResult<()> {
+    let reductions: BTreeMap<_, _> = account.history.iter()
+        .filter(|operation| roots.contains(&operation.operation_id))
+        .filter_map(|operation| operation.spot_reduction_debit()
+            .map(|debit| (operation.operation_id, debit)))
+        .collect();
     if reductions.is_empty() {
         return Ok(());
     }
-    let mut available: BTreeMap<_, _> = reductions.values().map(|&key| {
-        (key, account.opening.balances.get(&key).map_or(0, |balance| balance.available))
+    let mut balances: BTreeMap<_, _> = reductions.values().map(|&(key, _)| {
+        (key, account.opening.balances.get(&key).copied().unwrap_or_default())
     }).collect();
     let mut seen = BTreeSet::new();
     for posting in &account.postings {
         let reduction = reductions.get(&posting.operation_id);
-        if let Some(key) = reduction
-            && seen.insert(posting.operation_id) && available[key] < 0
+        if let Some(&(key, debit)) = reduction
+            && seen.insert(posting.operation_id)
+            && (balances[&key].available < 0 || balances[&key].settled_liquid_inventory() < debit)
         {
             return Err(FinancialErrorV1::InvalidInput(reason));
         }
         let key = (posting.account, posting.currency);
-        if posting.bucket == BalanceBucketV1::Available && let Some(balance) = available.get_mut(&key) {
-            *balance = posting.after_count;
-            if reduction == Some(&key) && *balance < 0 {
-                return Err(FinancialErrorV1::InvalidInput(reason));
-            }
+        let Some(balance) = balances.get_mut(&key) else { continue; };
+        match posting.bucket {
+            BalanceBucketV1::Available => balance.available = posting.after_count,
+            BalanceBucketV1::Reserved => balance.reserved = posting.after_count,
+            BalanceBucketV1::Principal => balance.principal = posting.after_count,
+            BalanceBucketV1::Interest => balance.interest = posting.after_count,
+            BalanceBucketV1::Payable => balance.payable = posting.after_count,
+            BalanceBucketV1::Locked | BalanceBucketV1::Receivable => {}
+        }
+        if reduction.is_some_and(|&(base, _)| base == key) && balance.available < 0 {
+            return Err(FinancialErrorV1::InvalidInput(reason));
         }
     }
     if seen.len() != reductions.len() {

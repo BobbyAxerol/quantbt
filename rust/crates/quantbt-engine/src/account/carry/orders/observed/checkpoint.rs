@@ -10,7 +10,6 @@ impl CarrySessionV1 {
     pub(in crate::account::carry) fn validate_recorded_stream_checkpoint(&self) -> FinancialResult<()> {
         let Some(owner) = &self.order_execution else { return Ok(()); };
         let mut reductions = BTreeMap::new();
-        let mut spot_reductions = BTreeMap::new();
         for event in self.economic.values() {
             let CarryActionV1::Order(OrderActionV1::ObservedReport {
                 report, admission, operation: Some(operation),
@@ -36,9 +35,7 @@ impl CarrySessionV1 {
                     FinancialOperationKindV1::PositionFill { account, instrument, lots, .. } => {
                         reductions.insert(*committed, ((account, instrument), lots));
                     }
-                    FinancialOperationKindV1::SpotFill { account, base, base_count, .. } if base_count < 0 => {
-                        spot_reductions.insert(*committed, (account, base));
-                    }
+                    FinancialOperationKindV1::SpotFill { base_count, .. } if base_count < 0 => {}
                     _ => return Err(FinancialErrorV1::InvalidInput("recorded checkpoint lacks an owned inventory reduction")),
                 }
             }
@@ -54,7 +51,8 @@ impl CarrySessionV1 {
         if !reductions.is_empty() {
             return Err(FinancialErrorV1::InvalidInput("recorded reduce-only checkpoint execution lacks its position posting"));
         }
-        validate_spot_reduction_postings(&self.account,&spot_reductions,
+        let roots = self.owned_reduction_roots();
+        validate_spot_reduction_postings(&self.account, &roots,
             "recorded spot reduce-only checkpoint execution exceeded owned base")?;
         self.validate_revised_reduce_only_checkpoint()
     }

@@ -162,20 +162,7 @@ impl OrderFillMathV1 {
         let mut fees = Vec::with_capacity(self.fees.len());
         let mut quote_fee_debit_count = 0_i64;
         for fee in &self.fees {
-            let currency = &self.currencies[fee.currency as usize];
-            let factors = match fee.basis {
-                OrderFeeBasisV1::QuoteNotional => vec![quantity, price, self.multiplier, fee.rate],
-                OrderFeeBasisV1::BaseQuantity => vec![quantity, self.multiplier, fee.rate],
-                OrderFeeBasisV1::NativePerLot => vec![fee.rate],
-            };
-            let raw = currency
-                .quantum
-                .product_ratio_count(&factors, lots, 1, currency.rounding)?;
-            let count = if fee.rate.coefficient() < 0 {
-                raw.min(-fee.minimum_count)
-            } else {
-                raw.max(fee.minimum_count)
-            };
+            let count = self.fee_count(fee, lots, price)?;
             if fee.currency == self.quote_currency {
                 quote_fee_debit_count = quote_fee_debit_count
                     .checked_add(count.max(0))
@@ -189,6 +176,53 @@ impl OrderFillMathV1 {
             fees,
             quote_fee_debit_count,
         })
+    }
+
+    fn fee_count(
+        &self, fee: &OrderFeeRuleV1, lots: i64, price: ExactDecimalV1,
+    ) -> FinancialResult<i64> {
+        let currency = &self.currencies[fee.currency as usize];
+        let quantity = self.quantity_quantum.step();
+        let factors = match fee.basis {
+            OrderFeeBasisV1::QuoteNotional => vec![quantity, price, self.multiplier, fee.rate],
+            OrderFeeBasisV1::BaseQuantity => vec![quantity, self.multiplier, fee.rate],
+            OrderFeeBasisV1::NativePerLot => vec![fee.rate],
+        };
+        let raw = currency.quantum.product_ratio_count(&factors, lots, 1, currency.rounding)?;
+        Ok(if fee.rate.coefficient() < 0 { raw.min(-fee.minimum_count) } else { raw.max(fee.minimum_count) })
+    }
+
+    pub(crate) fn funded_spot_sell_lots(
+        &self, base: u32, price: ExactDecimalV1, lots: i64, capacity: i128, split_reserve: bool,
+    ) -> FinancialResult<i64> {
+        if lots == 0 || capacity <= 0 {
+            return Ok(0);
+        }
+        let spec = &self.currencies[base as usize];
+        let per_lot = i128::from(spec.quantum.count(self.quantity_quantum.step(), RoundingMode::Exact)?);
+        let step = self.exact_lot_multiple(price)?;
+        let principal_bound = (capacity / per_lot).min(i128::from(lots)) as i64 / step;
+        if !self.fees.iter().any(|fee| fee.currency == base && fee.rate.coefficient() >= 0) {
+            return Ok(principal_bound * step);
+        }
+        let (mut low, mut high) = (0, principal_bound);
+        while low < high {
+            let middle = high - (high - low) / 2;
+            let quantity = middle * step;
+            let fee = if split_reserve {
+                self.split_fee_debit_bounds(quantity, price).map(|bounds| bounds.into_iter()
+                    .filter(|(currency, _)| *currency == base).map(|(_, count)| i128::from(count)).sum::<i128>())
+            } else {
+                self.fees.iter().filter(|fee| fee.currency == base && fee.rate.coefficient() >= 0)
+                    .try_fold(0_i128, |sum, fee| Ok(sum + i128::from(self.fee_count(fee, quantity, price)?)))
+            };
+            match fee {
+                Ok(fee) if i128::from(quantity) * per_lot + fee <= capacity => low = middle,
+                Ok(_) | Err(FinancialErrorV1::Overflow) => high = middle - 1,
+                Err(error) => return Err(error),
+            }
+        }
+        Ok(low * step)
     }
 
     /// Exact posting policies can impose a coarser fill lattice than the

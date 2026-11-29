@@ -14698,6 +14698,15 @@
     "source_entry": ".maturin/q121-16-5/attempt-001/packet-a-source-02/entry.json",
     "source_pins": 1083
   },
+  "spot_liquid_owned_reduction": {
+    "general_status": "OPEN",
+    "report": "SPOT_LIQUID_OWNED_REDUCTION_REPORT.md",
+    "result": "spot_liquid_owned_reduction_result.json",
+    "result_sha256": "f415ac595ded0bd78f56a1a2a44e5f6452707f0a9f8f8a301e88193970b4e5af",
+    "scope": "SCOPED_NATIVE_SPOT_LIQUID_OWNED_REDUCTION_PASS",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "status": "PARTIAL_ACCEPTANCE_16_6_SCOPED_COMPLETE_16_7_AND_16_8_OPEN",
   "strategy_inventory_source_completion": {
     "all_six_broad_workstreams": "OPEN",

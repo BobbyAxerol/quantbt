@@ -36,6 +36,7 @@ impl CarrySessionV1 {
         let mut stages = Vec::new();
         let mut debits = Vec::new();
         let mut staged_volume = None;
+        let mut spot_reduction = self.spot_order_reduction_capacity(&old, None)?;
         let reducible = if old.place.reduce_only {
             self.reducible_order_lots(&old)?
         } else {
@@ -94,7 +95,7 @@ impl CarrySessionV1 {
                 .lots
                 .min(reducible - used)
                 .min(binding.maximum_lots - used);
-            let lots = if let Some(budget) = next.quote_budget {
+            let mut lots = if let Some(budget) = next.quote_budget {
                 math.affordable_lots(budget, bound.max(0), price)?
             } else {
                 let step = math.exact_lot_multiple(price)?;
@@ -104,6 +105,9 @@ impl CarrySessionV1 {
                     / step
                     * step
             };
+            if let Some((base, capacity)) = spot_reduction {
+                lots = math.funded_spot_sell_lots(u32::from(base.0), price, lots, capacity, false)?;
+            }
             if lots == 0 {
                 continue;
             }
@@ -181,6 +185,13 @@ impl CarrySessionV1 {
             fill.available_at = event.available_at;
             fill.causation_id = Some(event.event_id);
             fill.correlation_id = old.place.order_id;
+            if let Some((_, capacity)) = &mut spot_reduction
+                && let Some(((_, base), debit)) = fill.spot_reduction_debit()
+            {
+                let rebates = fill.fees.iter().filter(|fee| fee.currency == base && fee.count < 0)
+                    .map(|fee| i128::from(fee.count)).sum::<i128>();
+                *capacity -= debit + rebates;
+            }
             let opportunity = OrderOpportunityV1 {
                 liquidity_id: event.event_id,
                 symbol: old.place.symbol,
@@ -263,7 +274,8 @@ impl CarrySessionV1 {
             }
             return Ok(false);
         }
-        let reduce_done = next.actual_fill_lots - old.actual_fill_lots == reducible;
+        let reduce_done = next.actual_fill_lots - old.actual_fill_lots == reducible
+            || spot_reduction.is_some_and(|(_, capacity)| capacity == 0);
         let terminal = incomplete && (immediate || reduce_done);
         if terminal {
             next.lifecycle

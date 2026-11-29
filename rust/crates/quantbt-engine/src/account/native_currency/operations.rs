@@ -5,6 +5,20 @@ use super::{
 };
 use std::collections::{BTreeMap, BTreeSet};
 
+impl FinancialOperationV1 {
+    pub(crate) fn spot_reduction_debit(&self) -> Option<(BalanceKeyV1, i128)> {
+        let FinancialOperationKindV1::SpotFill { account, base, base_count, .. } = self.kind else {
+            return None;
+        };
+        if base_count >= 0 {
+            return None;
+        }
+        let fees = self.fees.iter().filter(|fee| fee.currency == base && fee.count > 0)
+            .map(|fee| i128::from(fee.count)).sum::<i128>();
+        Some(((account, base), fees - i128::from(base_count)))
+    }
+}
+
 impl FinancialAccountV1 {
     pub(crate) fn stage_operation(
         &self,
@@ -514,17 +528,12 @@ impl FinancialAccountV1 {
     pub(crate) fn spot_reduction_funded(
         &self, operation: &FinancialOperationV1, reservation_id: Option<u64>,
     ) -> bool {
-        let FinancialOperationKindV1::SpotFill { account, base, base_count, .. } = operation.kind else {
+        let Some((key, debit)) = operation.spot_reduction_debit() else {
             return false;
         };
-        let available = self.state.balances.get(&(account, base)).map_or(0, |row| row.available);
-        let held = reservation_id.and_then(|id| self.state.reservations.get(&id))
-            .filter(|reservation| reservation.account == account)
-            .and_then(|reservation| reservation.remaining.iter().find(|row| row.currency == base))
-            .map_or(0, |row| row.count);
-        let fee = operation.fees.iter().filter(|fee| fee.currency == base && fee.count > 0)
-            .map(|fee| i128::from(fee.count)).sum::<i128>();
-        base_count < 0 && available >= 0 && i128::from(available) + i128::from(held) >= fee - i128::from(base_count)
+        let balance = self.state.balances.get(&key).copied().unwrap_or_default();
+        let reservation = reservation_id.and_then(|id| self.state.reservations.get(&id));
+        spot_reduction_capacity(balance, key, reservation) >= debit
     }
 
     pub(super) fn spend(
@@ -692,6 +701,20 @@ impl FinancialAccountV1 {
         );
         Ok(())
     }
+}
+
+pub(crate) fn spot_reduction_capacity(
+    balance: NativeBalanceV1, (account, base): BalanceKeyV1,
+    reservation: Option<&FinancialReservationV1>,
+) -> i128 {
+    if balance.available < 0 {
+        return 0;
+    }
+    let held = reservation.filter(|reservation| reservation.account == account)
+        .and_then(|reservation| reservation.remaining.iter().find(|row| row.currency == base))
+        .map_or(0, |row| row.count);
+    let spendable = i128::from(balance.available) + i128::from(held);
+    spendable.min(balance.settled_liquid_inventory()).max(0)
 }
 
 fn operation_account(op: &FinancialOperationV1) -> FinancialResult<quantbt_domain::ids::AccountId> {

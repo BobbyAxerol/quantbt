@@ -28,14 +28,13 @@ impl CarrySessionV1 {
         let binding = self.effective_order_binding(order)?;
         let ticks = order.reserve_price_ticks;
         let mut worst = std::collections::BTreeMap::new();
-        let before = self
-            .account
-            .preview_batch(
+        let preview = self.account.preview_batch(
                 prefix,
                 FinancialAdmissionV1::RecordedFact,
                 FinancialFaultV1::None,
-            )?
-            .effects(&self.account)?;
+            )?;
+        let before = preview.effects(&self.account)?;
+        let spot_reduction = self.spot_order_reduction_capacity(order, Some((&preview, &before)))?;
         let projected_position = match binding.kind {
             OrderInstrumentKindV1::Position { instrument } => {
                 let key = (order.place.account, instrument);
@@ -78,7 +77,7 @@ impl CarrySessionV1 {
                     position.lots.checked_abs().ok_or(FinancialErrorV1::Overflow)?
                 }
                 Some(_) => 0,
-                None => self.reducible_order_lots(order)?,
+                None => binding.maximum_lots,
             }
         } else {
             binding.maximum_lots
@@ -91,7 +90,10 @@ impl CarrySessionV1 {
                 &self.account.plan,
             )?;
             let price = binding.price_quantum.amount(ticks)?;
-            let lots = self.demand_lots(order, ticks, role, cap)?;
+            let mut lots = self.demand_lots(order, ticks, role, cap)?;
+            if let Some((base, capacity)) = spot_reduction {
+                lots = math.funded_spot_sell_lots(u32::from(base.0), price, lots, capacity, true)?;
+            }
             if lots == 0 {
                 continue;
             }

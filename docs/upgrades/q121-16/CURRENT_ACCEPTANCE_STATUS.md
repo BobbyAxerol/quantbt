@@ -1,5 +1,12 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native spot liquid owned reduction and restore /76
+
+Native spot reduce-only includes base principal, interest, payable and
+positive base fees in its liquid inventory check. The audited restore
+rejects prior books whose recorded reduction exceeded that capacity.
+[Report](SPOT_LIQUID_OWNED_REDUCTION_REPORT.md) and [result](spot_liquid_owned_reduction_result.json).
+
 
 ## Native revised spot reduce-only funding and restore /75
 

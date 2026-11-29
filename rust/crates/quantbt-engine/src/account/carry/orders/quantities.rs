@@ -3,6 +3,7 @@ use crate::{
     account::{carry::*, native_currency::*},
     orders::execution_v1::*,
 };
+use quantbt_domain::ids::CurrencyId;
 
 pub(super) fn reduction_fits(before: i64, signed_lots: i64) -> bool {
     before.signum() == -signed_lots.signum() && before.unsigned_abs() >= signed_lots.unsigned_abs()
@@ -46,6 +47,50 @@ impl CarrySessionV1 {
         }
     }
 
+    pub(super) fn funded_demand_lots(
+        &self, order: &NativeOrderV1, ticks: i64, role: OrderLiquidityRoleV1, maximum: i64,
+    ) -> FinancialResult<i64> {
+        let desired = self.demand_lots(order, ticks, role, maximum)?;
+        let Some((base, capacity)) = self.spot_order_reduction_capacity(order, None)? else {
+            return Ok(desired);
+        };
+        let binding = self.effective_order_binding(order)?;
+        let math = crate::orders::execution_v1::financial::fill_math(
+            &binding, role, order.place.side, &self.account.plan,
+        )?;
+        math.funded_spot_sell_lots(u32::from(base.0), binding.price_quantum.amount(ticks)?,
+            desired, capacity, false)
+    }
+
+    pub(super) fn spot_order_reduction_capacity(
+        &self, order: &NativeOrderV1,
+        projection: Option<(&FinancialPreviewV1, &FinancialEffectsV1)>,
+    ) -> FinancialResult<Option<(CurrencyId, i128)>> {
+        if !order.place.reduce_only {
+            return Ok(None);
+        }
+        let OrderInstrumentKindV1::Spot { base, .. } = self.order_binding(order)?.kind else {
+            return Ok(None);
+        };
+        if order.place.side != -1 {
+            return Ok(Some((base, 0)));
+        }
+        let key = (order.place.account, base);
+        let mut balance = self.account.state().balances.get(&key).copied().unwrap_or_default();
+        let held = order.reservation_id.and_then(|id| self.account.state().reservations.get(&id));
+        let capacity = if let Some((preview, effects)) = projection {
+            if let Some(effect) = effects.balances.iter().find(|row| row.key == key) {
+                balance = effect.after;
+            }
+            let projected = order.reservation_id.map(|id| preview.projected_reservation(&self.account, id))
+                .transpose()?.flatten();
+            spot_reduction_capacity(balance, key, projected.as_ref())
+        } else {
+            spot_reduction_capacity(balance, key, held)
+        };
+        Ok(Some((base, capacity)))
+    }
+
     pub(super) fn reducible_order_lots(&self, order: &NativeOrderV1) -> FinancialResult<i64> {
         let binding = self.order_binding(order)?;
         match binding.kind {
@@ -63,27 +108,12 @@ impl CarrySessionV1 {
                 }
             }
             OrderInstrumentKindV1::Spot { base, .. } => {
-                // Spot has no synthetic short inventory; reducing means selling
-                // actually owned base, not an expected receipt or borrowed NAV.
-                if order.place.side != -1 {
-                    return Ok(0);
-                }
-                let count = self
-                    .account
-                    .state()
-                    .balances
-                    .get(&(order.place.account, base))
-                    .map_or(0, |v| v.available.saturating_add(v.reserved));
-                let amount = self.account.plan.currencies[base.0 as usize]
-                    .quantum
-                    .amount(count.max(0))?;
-                binding
-                    .quantity_quantum
-                    .count(
-                        amount,
-                        quantbt_domain::quantity_contract::RoundingMode::Floor,
-                    )
-                    .map_err(Into::into)
+                let (_, count) = self.spot_order_reduction_capacity(order, None)?.unwrap_or((base, 0));
+                let per_lot = self.account.plan.currencies[base.0 as usize].quantum.count(
+                    binding.quantity_quantum.step(), quantbt_domain::quantity_contract::RoundingMode::Exact,
+                )?;
+                i64::try_from((count / i128::from(per_lot)).min(i128::from(i64::MAX)))
+                    .map_err(|_| FinancialErrorV1::Overflow)
             }
         }
     }

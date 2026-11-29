@@ -185,6 +185,7 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
 
     from .order_risk_observations import RecordedOrderRiskObservationPlanV1
     orders = request.order_bundle
+    spot = orders is not None and any(instrument.kind == 'spot' for instrument in orders.instruments)
     recorded_orders = orders is not None and (bool(orders.recorded_reports)
         or type(orders.risk_observation_plan) is RecordedOrderRiskObservationPlanV1)
     if orders is not None and (recorded_orders or any(op.kind == "correction" for op in request.operations)):
@@ -192,7 +193,6 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
         # Runtime capability checks leave the original envelope and retained
         # request identities usable for historical audit and result readback.
         integrity_capabilities = ('order_revised_reduce_integrity_v1',)
-        spot = any(instrument.kind == 'spot' for instrument in orders.instruments)
         if spot:
             integrity_capabilities = (*integrity_capabilities, 'order_revised_spot_reduce_integrity_v1')
         if recorded_orders:
@@ -289,6 +289,10 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
             and request.order_bundle.package_bundle is not None
             and getattr(native, "PACKAGE_EXECUTION_SCHEMA_VERSION", 0) != 1):
         raise RuntimeError("native wheel lacks compatible package-execution schema; no per-leg or Python fallback")
+    if spot:
+        from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
+        require_native_boundary(BoundaryHandshakeV1(
+            required_capabilities=('order_spot_liquid_owned_reduction_v1',)), native)
     return native
 
 

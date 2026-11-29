@@ -104,10 +104,22 @@ impl CarrySessionV1 {
         fill.available_at = event.available_at;
         fill.causation_id = Some(event.event_id);
         fill.correlation_id = next.place.order_id;
+        let spot_reduction = self.spot_order_reduction_capacity(&old, None)?;
+        let spot_reduction_finished = if let (Some((_, capacity)), Some((_, debit))) =
+            (spot_reduction, fill.spot_reduction_debit())
+        {
+            if debit > capacity {
+                return self.terminate_order(event, old.place.order_id, "INSUFFICIENT_NATIVE_CURRENCY");
+            }
+            debit == capacity
+        } else {
+            false
+        };
         let financial_operation_id = fill.operation_id;
         let actual_fees = fill.fees.clone();
         operations.push(fill);
-        let reduce_finished = next.place.reduce_only && self.reducible_order_lots(&old)? == lots;
+        let reduce_finished = spot_reduction_finished
+            || (next.place.reduce_only && self.reducible_order_lots(&old)? == lots);
         let terminate = (immediate || reduce_finished) && next.lifecycle.lifecycle().is_working();
         if terminate {
             next.lifecycle

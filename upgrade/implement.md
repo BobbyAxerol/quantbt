@@ -57354,6 +57354,12 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native spot liquid owned reduction and restore /76.**
+Native spot reduce-only includes base principal, interest, payable and
+positive base fees in its liquid inventory check. The audited restore
+rejects prior books whose recorded reduction exceeded that capacity.
+[Report](../docs/upgrades/q121-16/SPOT_LIQUID_OWNED_REDUCTION_REPORT.md) and [result](../docs/upgrades/q121-16/spot_liquid_owned_reduction_result.json).
+
 **Native revised spot reduce-only funding and restore /75.**
 Native corrections preserve the funding of linked spot reduce-only fills
 using native balances and each order’s reserve in the revised book. Audited

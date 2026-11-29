@@ -1,5 +1,12 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native spot liquid owned reduction and restore /76
+
+Spot orders require `order_spot_liquid_owned_reduction_v1`.
+Keep the original tape for audit when restore reports a reduction
+that exceeded owned liquid base after debt and fees.
+[Report](SPOT_LIQUID_OWNED_REDUCTION_REPORT.md) and [result](spot_liquid_owned_reduction_result.json).
+
 
 ## Native revised spot reduce-only funding and restore /75
 

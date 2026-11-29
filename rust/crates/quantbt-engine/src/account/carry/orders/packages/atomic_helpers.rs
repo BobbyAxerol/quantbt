@@ -201,7 +201,7 @@ impl CarrySessionV1 {
         } else {
             i64::MAX
         };
-        let lots = self.demand_lots(
+        let lots = self.funded_demand_lots(
             &order,
             source.opportunity.price_ticks,
             source.opportunity.role,

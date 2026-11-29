@@ -113,6 +113,15 @@ pub struct NativeBalanceV1 {
     pub payable: i64,
 }
 impl NativeBalanceV1 {
+    /// Liquid base that a spot sell can reduce without increasing debt exposure.
+    /// Locked assets and unsettled receipts cannot back a liquid reduction.
+    pub(crate) fn settled_liquid_inventory(self) -> i128 {
+        i128::from(self.available) + i128::from(self.reserved)
+            - i128::from(self.principal)
+            - i128::from(self.interest)
+            - i128::from(self.payable)
+    }
+
     pub fn owned(self) -> FinancialResult<i64> {
         self.available
             .checked_add(self.reserved)
