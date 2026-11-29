@@ -100,7 +100,7 @@ class FinancialActionPlanV6:
         self.__post_init__()
         return hashlib.sha256(_encode(asdict(self))).hexdigest()
 
-    def validate_request(self, request, *, execution_source=None):
+    def validate_request(self, request, *, execution_source=None, imported=False):
         from .financial_action_receipts import CAPABILITY
         from .financial_actual_clock import CAPABILITY as CLOCK_CAPABILITY
         from .financial_audit import FinancialAuditedReplayRequestV2
@@ -123,8 +123,9 @@ class FinancialActionPlanV6:
             _require(bool(recorded_linear_product_risk_capabilities(component)),
                      'V6 product settlement requires recorded gross linear product risk authority')
             has_expiry = any(row.kind == 'expiry' for row in products.events)
+        _require(execution_source is None or imported or not component.opening_positions,
+                 'imported positions require complete prior action history before opening a native action stream')
         _require(all(instrument.product == 'linear' for instrument in component.instruments)
-                 and (execution_source is None or not component.opening_positions)
                  and not (component.opening_reservations or component.opening_transfer_claims
                           or component.observation_plan or component.risk_request)
                  and all(counts[0] >= 0 and not any(counts[1:])
@@ -134,8 +135,7 @@ class FinancialActionPlanV6:
                      row.kind in ('mark', 'mark_invalidate', 'fx', 'fx_invalidate',
                                   'funding_entitlement', 'funding_payment', 'funding_correction')
                      for row in component.carry_bundle.events)),
-                 'V6 requires clean cash buckets, ordinary native fills and supported carries; '
-                 'imported positions require the static endpoint and complete action history')
+                 'V6 requires clean cash buckets, ordinary native fills and supported carries')
         _require(bundle is not None and type(bundle.risk_observation_plan) is RecordedOrderRiskObservationPlanV1
                  and not (bundle.decision_times or bundle.business_response_plan or bundle.fee_profiles or bundle.definition_events)
                  and all(row.command.action == 'cancel'

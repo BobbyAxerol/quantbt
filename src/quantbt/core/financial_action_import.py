@@ -1,0 +1,80 @@
+"""Carry sealed, detached V6 history into a new native financial stream."""
+from dataclasses import dataclass, field
+from hashlib import sha256
+
+from .financial_action_cash import SIGNS, require
+from .financial_action_history import FinancialActionHistoryV1, _positions, collect_action_history
+from .financial_action_plan import FinancialActionPlanV6
+from .financial_action_receipts import ImportedActionReceiptsV1, RECEIPT_HISTORY_KEY, imported_receipts
+from .financial_execution_binding import _component
+from .financial_fx_source import FinancialActionFxSourceV1
+from .financial_outcome_pages import _encode
+from .outcome_source import OutcomeUnavailable
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class FinancialActionImportV1:
+    """Audited predecessor owned facts, independent of a live native owner."""
+
+    history: FinancialActionHistoryV1
+    receipts: ImportedActionReceiptsV1
+    fx_sources: tuple[FinancialActionFxSourceV1, ...] | None = None
+    identity: str = field(init=False)
+
+    def __post_init__(self):
+        self._validate()
+        object.__setattr__(self, 'identity', self._digest())
+
+    def _digest(self):
+        sources = None if self.fx_sources is None else [source.identity for source in self.fx_sources]
+        return sha256(_encode(['quantbt.financial-action-import.v1', self.history.identity,
+                               self.receipts.identity, sources])).hexdigest()
+
+    def _validate(self):
+        require(type(self) is FinancialActionImportV1 and type(self.history) is FinancialActionHistoryV1
+                and type(self.receipts) is ImportedActionReceiptsV1
+                and type(self.history.segments[0].binding.plan) is FinancialActionPlanV6,
+                'exact imported native V6 action history and receipt prefix required')
+        imported_receipts({RECEIPT_HISTORY_KEY: self.receipts}, self.history.segments)
+        if self.fx_sources is not None:
+            from .financial_action_fx import validate_action_fx_prefix
+            validate_action_fx_prefix(self.fx_sources, self.history.segments)
+        self.history.reconcile(_allow_foreign_opening=self.fx_sources is not None)
+        if self.history.segments[-1].boundary_obligations():
+            raise OutcomeUnavailable('unrestored order/carry authority at action history boundary; use full-state durable restore')
+
+    def validate(self):
+        self._validate()
+        require(self.identity == self._digest(), 'sealed imported action prefix changed')
+
+    def preflight(self, request, plan):
+        self.validate()
+        prior = self.history.segments[-1]
+        component, _ = _component(request)
+        require(type(plan) is FinancialActionPlanV6 and prior.binding.plan == plan and component is not None,
+                'imported action history changed before-execution membership/strategy/package plan')
+        require(prior.binding.executed.request.closing_ns == component.audit_plan.opening_at,
+                'action history requires contiguous nonoverlapping frontiers')
+        require(prior.pages.metadata()['profile_revision'] == component.profile_revision,
+                'action history financial profile revision changed')
+        prior_positions = _positions(prior.pages, 'terminal')
+        opening = {(account, instrument): (lots, float(price).hex(), realized)
+                   for account, instrument, lots, price, realized in component.opening_positions}
+        zero = (0, float(0.).hex(), 0)
+        require({key: value for key, value in prior_positions.items() if value != zero}
+                == {key: value for key, value in opening.items() if value != zero},
+                'action history position/basis/realized continuity mismatch')
+        prior_balances = {(row['account'], row['currency']): tuple(row[name.lower()] for name in SIGNS)
+                          for row in prior.pages.rows('account.terminal_balances')}
+        balances = {(account, currency): buckets for account, currency, buckets in component.opening_balances}
+        require({key: value for key, value in prior_balances.items() if any(value)}
+                == {key: value for key, value in balances.items() if any(value)},
+                'action history seven-bucket opening continuity mismatch')
+        return self.identity
+
+
+def prepare_action_import(previous_results):
+    history, receipts, fx_sources = collect_action_history(previous_results)
+    if len(history.segments) >= 64:
+        raise OutcomeUnavailable('no native action history capacity remains for an imported owner')
+    return FinancialActionImportV1(history=history, receipts=receipts, fx_sources=fx_sources)

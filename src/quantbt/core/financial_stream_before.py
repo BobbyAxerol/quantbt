@@ -4,7 +4,7 @@ import hashlib
 from .financial_execution_binding import _component,_request_identity,_sha,_integer
 from .financial_outcome_pages import _encode,_decode
 from .financial_reporting_context import prepare_financial_reporting_context
-from .financial_stream_action import ACTION_PLAN_CONTEXT,decode_stream_action_plan,validate_stream_action_plan
+from .financial_stream_action import (ACTION_IMPORT_CONTEXT,ACTION_PLAN_CONTEXT,decode_stream_action_plan,validate_stream_action_plan)
 from .outcome_source import OutcomeInvalid
 
 SCHEMA="quantbt.financial.stream_before.v2"
@@ -70,6 +70,11 @@ class FinancialStreamBeforeV2:
             if data["generation"] != 0:
                 raise OutcomeInvalid("stream action membership must be declared before original execution")
             decode_stream_action_plan(context[ACTION_PLAN_CONTEXT])
+        if ACTION_IMPORT_CONTEXT in context:
+            from .financial_action_plan import FinancialActionPlanV6
+            if data["generation"] != 0 or type(decode_stream_action_plan(context.get(ACTION_PLAN_CONTEXT))) is not FinancialActionPlanV6:
+                raise OutcomeInvalid("before-root imported history requires the exact V6 action plan")
+            _sha(context[ACTION_IMPORT_CONTEXT], "imported action history")
         return data
     def validate(self):
         self._fields();_sha(self.identity,"before witness")
@@ -82,6 +87,9 @@ class FinancialStreamBeforeV2:
     def outcome_plan(self):
         context,_=self.context()
         return decode_stream_action_plan(context[ACTION_PLAN_CONTEXT]) if ACTION_PLAN_CONTEXT in context else None
+    def action_import_identity(self):
+        context,_=self.context()
+        return context.get(ACTION_IMPORT_CONTEXT)
     def __reduce__(self):
         self.validate();return _restore_before,(self.wire_json,self.identity)
 
@@ -91,7 +99,7 @@ def _restore_before(wire,identity):
     return value
 
 def prepare_financial_stream_before(request,*,financial_clocks=(),expected_generation=None,previous=None,
-                                    execution_source="native",outcome_plan=None):
+                                    execution_source="native",outcome_plan=None,action_import_identity=None):
     component,transport=_component(request)
     if component is None:raise OutcomeInvalid("financial stream requires exact audited native request")
     clocks=_clocks(financial_clocks)
@@ -108,10 +116,14 @@ def prepare_financial_stream_before(request,*,financial_clocks=(),expected_gener
         prior_before=previous.get("before_sha256");prior_input=previous.get("input_identity")
         _sha(prior_before,"predecessor before");_sha(prior_input,"predecessor input")
     context=prepare_financial_reporting_context(request)
+    if action_import_identity is not None:
+        _sha(action_import_identity, "imported action history")
+        context[ACTION_IMPORT_CONTEXT]=action_import_identity
     if outcome_plan is not None:
         if expected_generation is not None:
             raise OutcomeInvalid("stream action membership must be declared before original execution")
-        context[ACTION_PLAN_CONTEXT]=validate_stream_action_plan(outcome_plan,request,execution_source=execution_source)
+        context[ACTION_PLAN_CONTEXT]=validate_stream_action_plan(outcome_plan,request,execution_source=execution_source,
+            action_import_identity=action_import_identity)
     if component.order_bundle is not None:
         context.update(order_schema=component.order_bundle.schema_version,order_execution_source=execution_source)
     return FinancialStreamBeforeV2(wire_json=_encode(dict(schema=SCHEMA,role=role,generation=generation,
@@ -126,6 +138,7 @@ def _native_before_data(before,request,clocks,expected_generation,parent_before,
     source=data["execution_source"] if execution_source is None else execution_source
     previous=None if expected_generation is None else dict(generation=expected_generation,before_sha256=parent_before,input_identity=parent_input)
     rebuilt=prepare_financial_stream_before(request,financial_clocks=clocks,expected_generation=expected_generation,
-        previous=previous,execution_source=source,outcome_plan=before.outcome_plan())
+        previous=previous,execution_source=source,outcome_plan=before.outcome_plan(),
+        action_import_identity=before.action_import_identity())
     if rebuilt!=before:raise OutcomeInvalid("stream request/context changed before native admission")
     return before.wire_json.decode("ascii"),source,_clocks(clocks)

@@ -10,6 +10,7 @@ from .financial_outcome_pages import _encode
 from .outcome_source import OutcomeInvalid
 
 ACTION_PLAN_CONTEXT = 'stream_root_action_plan'
+ACTION_IMPORT_CONTEXT = 'stream_root_action_import_sha256'
 _PARTITIONED_PLANS = {
     'quantbt.financial-action-plan.v2': FinancialActionPlanV2,
     'quantbt.financial-action-plan.v3': FinancialActionPlanV3,
@@ -19,11 +20,11 @@ _PARTITIONED_PLANS = {
 }
 
 
-def validate_stream_action_plan(plan, request, *, execution_source):
+def validate_stream_action_plan(plan, request, *, execution_source, action_import_identity=None):
     from .financial_action import FinancialActionPlanV1
 
     if type(plan) is FinancialActionPlanV6:
-        plan.validate_request(request, execution_source=execution_source)
+        plan.validate_request(request, execution_source=execution_source, imported=action_import_identity is not None)
     elif type(plan) in _PARTITIONED_PLANS.values():
         plan.validate_request(request)
     elif type(plan) is FinancialActionPlanV1:

@@ -35,9 +35,18 @@ class NativeFinancialStreamSessionV2:
     their existing received-only native views. This object is not a strategy
     context and never replays a prefix to repair a reporting failure.
     """
-    def __init__(self,request,*,execution_source="native",outcome_plan=None):
+    def __init__(self,request,*,execution_source="native",outcome_plan=None,imported_action_prefix=None):
         request=_request(request)
-        before=prepare_financial_stream_before(request,execution_source=execution_source,outcome_plan=outcome_plan)
+        import_identity=None
+        if imported_action_prefix is not None:
+            from ..core.financial_action_import import FinancialActionImportV1
+            if type(imported_action_prefix) is not FinancialActionImportV1:
+                raise TypeError("exact FinancialActionImportV1 required")
+            import_identity=imported_action_prefix.preflight(request,outcome_plan)
+        self._action_import=imported_action_prefix
+        self._action_import_identity=import_identity
+        before=prepare_financial_stream_before(request,execution_source=execution_source,outcome_plan=outcome_plan,
+            action_import_identity=import_identity)
         module=native_financial_module(request);require_stream_support(module)
         if execution_source == "recorded_reports":
             from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
@@ -59,7 +68,8 @@ class NativeFinancialStreamSessionV2:
         _integer(expected_generation,"expected stream generation",0,(1<<64)-2)
         request=_request(request)
         if self._action_plan is not None:
-            validate_stream_action_plan(self._action_plan,request,execution_source=self._source)
+            validate_stream_action_plan(self._action_plan,request,execution_source=self._source,
+                action_import_identity=self._action_import_identity)
         if native_financial_module(request) is not self._module:
             raise RuntimeError("stream cannot move to a different native module")
         owner=self._open();previous=owner.financial_stream_admission_v2(expected_generation)
@@ -86,7 +96,14 @@ class NativeFinancialStreamSessionV2:
             financial_stream_finalized=data["finalized"],financial_stream_execution_source=data["execution_source"])
         try:
             result=_adapt_native_financial_context(native,context,bound=binding,observation_requested=observations)
-            return bind_stream_action(result,binding,self._action_plan) if self._action_plan is not None else result
+            if self._action_plan is None:
+                return result
+            result=bind_stream_action(result,binding,self._action_plan)
+            if self._action_import is not None:
+                from ..core.financial_action_history import bind_action_history
+                prior=self._action_import
+                return bind_action_history(result,prior.history,prior.receipts,prior.fx_sources)
+            return result
         except BaseException as error:
             try:
                 if getattr(error,"quantbt_financial_partial",None) is None:error.quantbt_financial_partial=native
@@ -102,13 +119,14 @@ class NativeFinancialStreamSessionV2:
             raise ValueError("explicit caller codec and immutable payload <=1MiB required")
         return bytes(self._open().durable_financial_stream_checkpoint_v2(caller_schema,caller_state))
     @classmethod
-    def restore(cls,root_request,checkpoint,*,expected_sha256,caller_schema,execution_source="native",outcome_plan=None):
+    def restore(cls,root_request,checkpoint,*,expected_sha256,caller_schema,execution_source="native",outcome_plan=None,imported_action_prefix=None):
         if cls is not NativeFinancialStreamSessionV2 or type(checkpoint) is not bytes:
             raise TypeError("exact stream class and immutable checkpoint bytes required")
         _sha(expected_sha256,"expected full stream checkpoint")
         if hashlib.sha256(checkpoint).hexdigest()!=expected_sha256:
             raise ValueError("financial stream checkpoint SHA mismatch; owner not started")
-        instance=cls(root_request,execution_source=execution_source,outcome_plan=outcome_plan)
+        instance=cls(root_request,execution_source=execution_source,outcome_plan=outcome_plan,
+            imported_action_prefix=imported_action_prefix)
         try:
             caller=bytes(instance._owner.restore_financial_stream_checkpoint_v2(checkpoint,bytes.fromhex(expected_sha256),caller_schema))
             return instance,caller

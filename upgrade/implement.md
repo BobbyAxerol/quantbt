@@ -57354,6 +57354,12 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native imported V6 root and durable action restore /77.**
+The audited recorded V6 stream binds its imported predecessor before
+execution and preserves original FX and client receipts through durable
+continuation under both isolated and pooled cross gross margin.
+[Report](../docs/upgrades/q121-16/IMPORTED_V6_ROOT_RESTORE_REPORT.md) and [result](../docs/upgrades/q121-16/imported_v6_root_restore_result.json).
+
 **Native spot liquid owned reduction and restore /76.**
 Native spot reduce-only includes base principal, interest, payable and
 positive base fees in its liquid inventory check. The audited restore

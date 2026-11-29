@@ -207,7 +207,7 @@ class FinancialActionHistoryV1:
         return first, terminal, *aggregate, units
 
 
-def with_financial_action_history(result, previous_results):
+def collect_action_history(previous_results):
     if not previous_results:
         raise ValueError('actual prior financial action results required for imported lifetime history')
     from .financial_action_receipts import (
@@ -229,22 +229,41 @@ def with_financial_action_history(result, previous_results):
             receipts = collect_action_receipts(prior, binding.executed, segment.pages, binding.plan.accounts)
             receipt_rows.append((segment.identity, receipts))
     prefix = FinancialActionHistoryV1(segments=tuple(segments))
-    from .financial_action_fx import FX_KEY, FX_PREFIX_KEY, action_fx_prefix, validate_action_fx_prefix
-    fx_prefix=action_fx_prefix(previous_results)
-    metadata={**result.metadata,'financial_action_history_v1':prefix}
-    metadata.pop(FX_PREFIX_KEY,None)
+    from .financial_action_fx import action_fx_prefix
+    fx_prefix = action_fx_prefix(previous_results)
+    receipts = ImportedActionReceiptsV1(rows=tuple(receipt_rows)) if receipt_rows else None
+    if receipts is not None:
+        imported_receipts({RECEIPT_HISTORY_KEY: receipts}, prefix.segments)
+    return prefix, receipts, fx_prefix
+
+
+def bind_action_history(result, prefix, receipts, fx_prefix):
+    from .financial_action_fx import FX_KEY, FX_PREFIX_KEY, validate_action_fx_prefix
+    from .financial_action_receipts import RECEIPT_HISTORY_KEY
+    binding, pages = _financial_action_context(result)
+    sealed_import = getattr(binding.executed.request, 'action_import_identity', None)
+    if sealed_import is not None and (expected := sealed_import()) is not None:
+        from .financial_action_import import FinancialActionImportV1
+        imported = FinancialActionImportV1(history=prefix, receipts=receipts, fx_sources=fx_prefix)
+        require(imported.identity == expected, 'imported action history differs from sealed stream root')
+    metadata = {**result.metadata, 'financial_action_history_v1': prefix}
+    metadata.pop(FX_PREFIX_KEY, None)
     metadata.pop(RECEIPT_HISTORY_KEY, None)
-    if receipt_rows:
-        metadata[RECEIPT_HISTORY_KEY] = ImportedActionReceiptsV1(rows=tuple(receipt_rows))
-        imported_receipts(metadata, prefix.segments)
-    if fx_prefix is not None:metadata[FX_PREFIX_KEY]=fx_prefix
-    view=replace(result,metadata=MappingProxyType(metadata))
+    if receipts is not None:
+        metadata[RECEIPT_HISTORY_KEY] = receipts
+    if fx_prefix is not None:
+        metadata[FX_PREFIX_KEY] = fx_prefix
+    view = replace(result, metadata=MappingProxyType(metadata))
     if result.metadata.get(FX_KEY) is None:
         has_complete_fx_prefix = fx_prefix is not None and all(source is not None for source in fx_prefix)
         if has_complete_fx_prefix:
             validate_action_fx_prefix(fx_prefix, prefix.segments)
-        prefix.append(capture_action_segment(result)).reconcile(_allow_foreign_opening=has_complete_fx_prefix)
+        prefix.append(capture_action_segment(result, context=(binding, pages))).reconcile(_allow_foreign_opening=has_complete_fx_prefix)
     else:
         from .financial_action import financial_action_metrics
         financial_action_metrics(view)
     return view
+
+
+def with_financial_action_history(result, previous_results):
+    return bind_action_history(result, *collect_action_history(previous_results))

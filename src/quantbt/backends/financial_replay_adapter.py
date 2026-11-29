@@ -27,6 +27,11 @@ class NativeFinancialReplayResult:
         from ..core.financial_action_history import with_financial_action_history
         return with_financial_action_history(self, previous_results)
 
+    def action_prefix_for_import(self, *previous_results):
+        """Detach audited V6 predecessor facts for a new durable stream root."""
+        from ..core.financial_action_import import prepare_action_import
+        return prepare_action_import((*previous_results, self))
+
     def with_action_fx_basis(self,original_request,*,policy=None):
         """Attach qualified FX fixings from an original request or finalized stream request tuple."""
         from ..core.financial_action_fx import with_action_fx_basis

@@ -1,5 +1,53 @@
 # Current OHLCV execution and reporting matrix
 
+## Current contract and successor authority
+
+The current local core wheel, sdist, rebuilt wheel and exact native wheel are
+pinned in the [installed result](imported_v6_root_restore_result.json). The
+sources in the last column identify the measured execution or readback for
+that profile. Each original artifact keeps its recorded scope.
+
+| Endpoint and profile | Matcher, cash owner and clock | Retention and outcome authority | Selection and measured evidence |
+| --- | --- | --- | --- |
+| `event_driven_chronological`, `ChronologicalOHLCV1` and `CloseIngressOHLCV1`, static linear perpetual | Python or qualified Rust session. Explicit V4 open or V5 close eligibility and declared OHLC/OLHC path. Existing session determines fills, funding and liquidation. | Audit supports committed net-position episodes. Score omits the fill roster. | The chronological factory defaults to Python and audit. Rust is explicit. [Installed execution](SIX_EXECUTION_FINAL_REPORT.md) |
+| `native_event_lifecycle` and chronological strategy callback | Decisions use their declared input frontier. Rust source-window continuation retains local bar indices for execution and source timestamps for public fills and closeout. | Forced and continuing-capacity closeout have audit money, fill and restore evidence on both paths. Unretained facts leave outcomes unavailable. | Explicit chronological contract, verified window and closeout policy. [Source-window closeout](EXPLICIT_BAR_SOURCE_WINDOW_CLOSEOUT_REPORT.md), [current artifact controls](spot_liquid_owned_reduction_result.json) |
+| `intrabar_bracket_chronological`, reference, Numba, Rust | Shared declared OHLC/OLHC market-entry path for the named profiles. Rust multi-TP uses actual entry size, native target quotas, residual and runner. | Named audit contracts provide automatic net episodes. Closed multi-TP actions require a retained ownership roster. Score, missing or truncated audit facts leave the population unavailable. | The chronological bracket factory defaults to Rust, audit and no terminal flatten. [Outcome accounting](OUTCOME_ACCOUNTING_COMPLETION_REPORT.md), [Rust multi-TP](INTRABAR_MULTI_TP_PUBLIC_REPORT.md) |
+| `native_event_dca_grid`, explicit owned or cycle retirement profiles | Existing strategy/symbol netting owner. `cancel_pending_on_exit_v1` keeps the declared planned price. `actual_fill_vwap_v1` and `owned_actual_fill_v2` use the applicable actual-fill basis. Capacity and clock follow the chosen profile. | Audit keeps fills, fee, funding, owner lots and net episodes for the qualified controls. General async campaign/independent hedge authority stays OPEN. | Opt-in owned or cycle policy. [Installed execution](SIX_EXECUTION_FINAL_REPORT.md) |
+| `portfolio`, `PortfolioConditionalV1` | Python or Rust chronological target owner. Close-observed targets use the next eligible V4 open or V5 close. Limits, TP/SL, fees and re-entry share the actual portfolio account. | Audit retains actual target resolutions and net episodes for the named profiles. | Explicit conditional long/short profile. [Portfolio audit](PORTFOLIO_CONDITIONAL_AUDIT_REPORT.md), [installed execution](SIX_EXECUTION_FINAL_REPORT.md) |
+| `portfolio` ordinary allocation, `signal_notional`, legacy `pct_equity` | Existing distinct close-target/close-allocation owners and sizing rules. Ordinary portfolio target rebalance has no TP/limit matcher. | Retained allocation and account statistics follow the selected contract. No automatic closed trade or action roster is derived from equity. | Ordinary portfolio defaults to `native_portfolio`. [Original endpoint selection](#endpoint-and-model-selection) |
+| `fill_replay` | Supplied fills, original currency/quantity definitions and declared funding phase drive accounting. | Audited V2 receipts can support net position episodes and scoped lifetime costs. | Explicit fill-replay input. [Executed outcomes](EXECUTED_OUTCOMES_REPORTING_REPORT.md) |
+| Native-currency Rust event-driven orders, modeled and recorded | Native financial journal commits available cash, debt, fees, reserves and positions. Modeled quantity follows the declared opportunity/depth rules. Recorded prices bind the original accepted revision. | Audit retains original money and optional committed revised facts. Spot reduce-only accounts for debt, payable, actual available/funded base and the base fee, including on restore. | Existing orders endpoint with explicit backend/accounting profile. [Recorded order guard](RECORDED_ORDER_INTEGRITY_REPORT.md), [spot guard](SPOT_LIQUID_OWNED_REDUCTION_REPORT.md) |
+| Native recorded V6 physical actions, static or durable stream | Two independent physical books can use isolated or pooled cross gross. Stream root binds the audited predecessor and native receipt clock. | Actual conversion and owned receipts determine verified scoped outcome, PnL, fees and win rate. General ownership, settlement and debt compositions remain OPEN in the requirements register. | Explicit V6 plan and original predecessor/FX evidence. [Durable import](IMPORTED_V6_ROOT_RESTORE_REPORT.md), [requirements](GENERAL_COMPLETION_REQUIREMENTS.md) |
+| Nautilus owned stop | Explicit owned native quote/size profile using optional Nautilus. Candle vertices are modeled input. | Native fills, wallets and cancellation ACKs support the named controls. Arbitrary venue margin, partial capacity, async and FX remain OPEN. | Opt-in owned stop. [Source and limits](OWNED_NAUTILUS_SOURCE_REPORT.md), [installed execution](SIX_EXECUTION_FINAL_REPORT.md) |
+| Frozen V2/V3 and static legacy DCA | Original next-close/next-open or whole-bar estimator. Same-bar TP can reuse pre-entry extrema. | Historical reproduction keeps original behavior and original recorded evidence. The older Rust case with missing boundary remains unverified. | Use an explicit V4/V5 migration for new chronological checks. [TP/limit audit](TP_LIMIT_MATCHER_AUDIT_REPORT.md), [migration](migration.md) |
+
+### P0–P3 dispositions
+
+| Gate | Reconciled saved authority | Remaining boundary |
+| --- | --- | --- |
+| P0 chronology, fee-inclusive entry and reducing exits | The declared paths have original opening/precedence controls, actual fill/fee/funding proofs, and current source-window closeout checks. [Chronology](EVENT_CHRONOLOGY_PUBLIC_RUST_REPORT.md), [current window](spot_liquid_owned_reduction_result.json) | Frozen legacy clocks and the old Rust missing-boundary case keep their evidence status. OHLC/OLHC are declared paths. |
+| P1 actual-fill protection, partial TP and runner | Audit rows retain executed quantities, fees, actual sizing and eligible remainder for the named lifecycle controls. [Single/multi-TP](INTRABAR_MULTI_TP_PUBLIC_REPORT.md), [installed owned cycles](SIX_EXECUTION_FINAL_REPORT.md) | General native partial/async/hedge composition stays OPEN. |
+| P2 venue, recorded lifecycle and account authority | Existing venue-attached, cancel/late-fill and Close-All controls retain their originals. Current accepted limits, spot funding and recorded restore have separate actual tests. [Attached](VENUE_ATTACHED_PUBLIC_REPORT.md), [lifecycle](RECORDED_LIFECYCLE_PUBLIC_REPORT.md), [spot funding](SPOT_LIQUID_OWNED_REDUCTION_REPORT.md) | General Binance/OKX venue calibration and arbitrary package/action joins are outside the named results. |
+| P3 installed, scope and reporting | The current source/wheel/sdist joins and cold readback are in the machine result. Trade episodes and closed actions expose separate denominators, complete lifetime PnL and receipt-defined selection. [Current result](imported_v6_root_restore_result.json), [saved gate reconciliation](#p0p3-gate-reconciliation) | General outcome, restore and native execution stay OPEN. R05 remains numerically INCONCLUSIVE. CI and release await approval. |
+
+### Closed outcome denominators
+
+The closed-trade numerator counts winning net-position episodes. The
+closed-action numerator counts winning completed owner lifetimes. Both divide
+by their own closed population, including breakevens. PnL includes attributed
+fees and funding. A pending order, open inventory or unsettled owner receipt
+can keep an action open after an individual fill. Zero eligible closures leave
+win rate undefined. The imported V6 full interval gives 1 win out of 2
+completed actions. The 33–35 interval gives 0 wins out of 1 action and retains
+that action's full earlier costs. [Outcome contract](../../outcome_accounting.md)
+
+## Native imported V6 root and durable action restore /77
+
+The audited recorded V6 stream binds its imported predecessor before
+execution and preserves original FX and client receipts through durable
+continuation under both isolated and pooled cross gross margin.
+[Report](IMPORTED_V6_ROOT_RESTORE_REPORT.md) and [result](imported_v6_root_restore_result.json).
+
 ## Native spot liquid owned reduction and restore /76
 
 Native spot reduce-only includes base principal, interest, payable and
@@ -564,9 +612,9 @@ outcome/restore/native margin/partial/async/FX/hedge remain required. Require
 financial-clock-authority-19/exit-custody.json. Whole completion false; noCI/release.
 All earlier heads below are historical evidence, superseded only in named scope.
 
-## Current contract and successor authority
+## Historical core 737 and native 14 contract matrix
 
-The current737core/native14 pair is identified above and in the machine result.
+The historical core 737 and native 14 pair has its own scoped machine result.
 Rows name retained original controls, unchanged numeric source joins and current
 pure/installed gates; they do not represent a new replay of every old account.
 
@@ -584,8 +632,7 @@ pure/installed gates; they do not represent a new replay of every old account.
 P0–P3 retain the original saved gate/oracle joins below. Named native closeout,
 immutable-request restore and supplied/model revision successor reports replace
 their earlier narrow pending statements. Broad imported outcome, durable cross-
-feature and native execution obligations stay OPEN. The current artifact gate is
-the737core/native14 pair and2545strict-pure checks per target. Cold readers
+feature and native execution obligations stay OPEN. This checkpoint used the core 737/native 14 pair and 2,545 strict checks per target. Cold readers
 reuse original public execution facts; the earlier “pure” labels have the
 explicit reference-unit debit correction linked above. Earlier distribution
 rows are historical artifacts. General capabilities remain required.
@@ -922,7 +969,7 @@ report; prior installed counts below are not new executions on the latest pair.
 | Recorded callback/cancel/retry | [Lifecycle](RECORDED_LIFECYCLE_PUBLIC_REPORT.md), [algorithm](RECORDED_ALGORITHM_PUBLIC_REPORT.md) | Original complete output/error witnesses joined; pending policy/debt is preserved even when money is flat |
 | Selected WFO policy/holdout | INTRABAR_POLICY_HANDOFF_REPORT: 27 saved requests, two holdout accounts, identical audit/minimal money | Named reset-flat handoff done; continuous carried deployment is not supplied by this fixture |
 | Official episode/action display/export | [FillReplay](EXECUTED_OUTCOMES_REPORTING_REPORT.md), [callback](EVENT_OUTCOMES_CALLBACK_REPORT.md), [scope](WFO_OUTCOME_SCOPE_REPORT.md), [older installed pair](INSTALLED_EXECUTION_REPORT.md) | Unchanged producers/reducers and original complete saved witnesses joined; new Rust factory net counts/PnL/win rates verified on both current targets |
-| Current artifacts/migration | [Observed FX](OBSERVED_ACTION_FX_BASIS_REPORT.md), [result](observed_action_fx_basis_result.json), exact current installed/cold/host receipts |725core/reused native11;2383pure per target,12actual FX books+6old guarded+6old joined+52old action views;12COMPLETE calls/3spot fills/1149original paths. Earlier pairs retain named scopes. |
+| Historical artifacts/migration | [Observed FX](OBSERVED_ACTION_FX_BASIS_REPORT.md), [result](observed_action_fx_basis_result.json), exact current installed/cold/host receipts |725core/reused native11;2383pure per target,12actual FX books+6old guarded+6old joined+52old action views;12COMPLETE calls/3spot fills/1149original paths. Earlier pairs retain named scopes. |
 | Matched performance and broader continuity | Original 16.7 R04/R05 and per-record dispositions | Not closed by these tiny conformance controls. R05 stays numerical INCONCLUSIVE; no universal runtime, continuous carried deployment or arbitrary causal strategy claim |
 
 The 26 retained gate groups have two private join receipts:

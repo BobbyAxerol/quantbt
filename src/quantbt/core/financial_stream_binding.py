@@ -62,9 +62,11 @@ class FinancialStreamRequestBindingV2:
         if type(self) is not FinancialStreamRequestBindingV2:raise OutcomeInvalid("exact native stream request chain required")
         return _stream_fields(self.stream_json)
     def latest(self):return self._fields()[1]
-    def outcome_plan(self):
+    def _root(self):
         data,_=self._fields()
-        return FinancialStreamBeforeV2(wire_json=data["admissions"][0]["before_json"].encode("ascii")).outcome_plan()
+        return FinancialStreamBeforeV2(wire_json=data["admissions"][0]["before_json"].encode("ascii"))
+    def outcome_plan(self):return self._root().outcome_plan()
+    def action_import_identity(self):return self._root().action_import_identity()
     @property
     def request_identity(self):return self.latest()._fields()["request_identity"]
     @property

@@ -1,5 +1,12 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native imported V6 root and durable action restore /77
+
+Create the detached predecessor with `action_prefix_for_import()`
+and pass the same `imported_action_prefix` when opening and
+restoring the audited recorded V6 stream.
+[Report](IMPORTED_V6_ROOT_RESTORE_REPORT.md) and [result](imported_v6_root_restore_result.json).
+
 ## Native spot liquid owned reduction and restore /76
 
 Spot orders require `order_spot_liquid_owned_reduction_v1`.

@@ -1,5 +1,12 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native imported V6 root and durable action restore /77
+
+The audited recorded V6 stream binds its imported predecessor before
+execution and preserves original FX and client receipts through durable
+continuation under both isolated and pooled cross gross margin.
+[Report](IMPORTED_V6_ROOT_RESTORE_REPORT.md) and [result](imported_v6_root_restore_result.json).
+
 ## Native spot liquid owned reduction and restore /76
 
 Native spot reduce-only includes base principal, interest, payable and

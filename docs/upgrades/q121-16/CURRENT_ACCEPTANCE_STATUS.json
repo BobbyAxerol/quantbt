@@ -10771,6 +10771,15 @@
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
+  "imported_v6_root_restore": {
+    "general_status": "OPEN",
+    "report": "IMPORTED_V6_ROOT_RESTORE_REPORT.md",
+    "result": "imported_v6_root_restore_result.json",
+    "result_sha256": "33d1b1a62075b2197b6a03d713626dc23e1eb5f7715b6842ab51265865ee18b3",
+    "scope": "SCOPED_NATIVE_IMPORTED_V6_ROOT_RESTORE_PASS",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "issue_refs": [
     68,
     69,
