@@ -64945,6 +64945,39 @@ exit qualifies this tuple. Final freeze and owner gates remain open.
 [Installed /79 successor](../docs/upgrades/ri/ri-full-closure-p12-installed-79.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-79.json)
 
+**Phase 12 Q121 /80 evidence admission.** Compose RI `d5092cd` with
+terminal Q121 `ea141a8` and verify the guide and unified-plan contracts.
+The Q121 change is documentation and producer evidence. Q121 owns
+matcher behavior and original replay scope. RI owns cold evidence
+readback. The two unified-plan changes are disjoint. Compare all
+source and packaging paths to /79 before reusing the exact previous
+wheels, sdist, native artifact and regression receipts. Verify the
+owner terminal, publication, tracked seals and four selected timeline
+oracles as metadata. Check the two pre-entry and two post-entry
+cases, the modeled path split, the caller's parent/OCO ownership
+control and the limits of the replaced producer source.
+Use one worker, up to 32 MiB incremental disk including 4 MiB retained,
+a 5 GiB free reserve and 180 seconds per command. Inventory isolated Git
+objects, the transient source projection and pack verification scratch.
+Keep artifacts, Git pack and logs. Existing local approval covers this
+readback. The new admission needs no original market reads or replay.
+[Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Phase 12 Q121 /80 evidence exit.** Candidate `084eda9` matches /79
+on 823 source/build pins, 821 package members, five build metadata
+members and all test inputs. Reused 204 passing cases per consumer
+from exact /79 receipts. No executable package input changes in /80.
+Four owner chronology oracles verify pre-entry and post-entry TP
+separately and retain the fixed OHLC/OLHC and parent/OCO distinctions.
+RI opened the sealed metadata with zero raw market reads or new
+replays. Scoped upstream evidence is linked to `V12-42`, `V12-45`
+and `V12-50`. Cleanup verified 51 protected paths and zero scratch.
+The Q121 sealed working plan includes a separate unrelated line.
+RI preserved it and composed with the committed Q121 plan. Final
+freeze and external owner gates remain open.
+[Evidence /80](../docs/upgrades/ri/ri-full-closure-p12-evidence-80.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-evidence-80.json)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
@@ -64975,8 +65008,9 @@ dossier consumers and six scoped original pilot handoffs. Remaining
 actual pilot evidence and independent usability stay at 48 and 50.
 Phase 11 qualifies the frozen metadata and local rehearsal, with zero
 real looks and steps 53–54 gated. Phase 12 qualifies all three local
-core consumers and the applicable native pair on the /79 tuple,
-along with the archived rollback and earlier /72–/78 work. The final
+core consumers and the applicable native pair on the /79 tuple.
+The /80 producer evidence successor reuses those exact package proofs.
+The archived rollback and earlier /72–/78 work remain bound. The final
 owner freeze, evidence and release remain open at steps 56–60.
 The guide audit covers 216 requirements and 29 delivery checks. The
 current matrix has 210 scoped rows and six unestablished rows.
@@ -65001,6 +65035,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 12 /77 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-77.md) ·
 [Phase 12 /78 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-78.md) ·
 [Phase 12 /79 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-79.md) ·
+[Phase 12 /80 evidence successor](../docs/upgrades/ri/ri-full-closure-p12-evidence-80.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
@@ -65083,7 +65118,7 @@ each applicable gate.
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
-This proposed goal starts after the RI-12 /79 local exit. Approval covers
+This proposed goal starts after the RI-12 /80 evidence exit. Approval covers
 the coordination sequence, exact archive checks already granted,
 local technical fixes and verifier reruns within the steps below.
 Each future data grant, replay, optimizer, fresh workload, RI-F

@@ -2186,6 +2186,42 @@
           36
         ]
       }
+    },
+    "q121-80-ict-v13-order-chronology": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-evidence-80.json",
+      "receipt_sha256": "6e5d9b4201bd0db095273da0f2712a775060294115048cf30e8adfb8402b71f0",
+      "source_artifact_pins": {
+        "baseline": {
+          "q121": "ea141a80fc3906268b35084b45275d97a9b8cd6f",
+          "source": "084eda9790557daa77526ec9929cbad45c09fd6f",
+          "tree": "be9db3945a09b6f028b378401e4f030a437c9513"
+        },
+        "artifacts": {
+          "wheel": "689d5897d5040fa6488d571b03ff0a0605e24f91c9daab91441a005b801b239e",
+          "sdist": "08630ef80cd1eec5a4c8197d363294b4724ac13f581f6731538fa803703a22f6",
+          "sdist-wheel": "689d5897d5040fa6488d571b03ff0a0605e24f91c9daab91441a005b801b239e"
+        }
+      },
+      "path": "Public V3/V4/V5 order execution and exact owner market chronology readback",
+      "contract_profile": "Four replacement market timelines and modeled fixed-size owned/unowned brackets",
+      "data_role": "Upstream observed market-timing metadata and labeled simulation outputs",
+      "oracle": "Before-entry limit observations cannot close a position; paid post-entry scenario retains modeled fees and ending position.",
+      "observed": "Two pre-entry and two post-entry cases, OHLC and OLHC sensitivity and fixed callback ownership controls. Historical original strategy runs and actual customer fills are unavailable.",
+      "exact_receipt_pointers": {
+        "status": "QUALIFIED_LOCAL_80_EVIDENCE_REUSES_79_RELEASE_GATED",
+        "equivalence.source_or_packaging_changes": 0,
+        "equivalence.new_builds": 0,
+        "equivalence.reused_tests.wheel.passed": 204,
+        "owner.static_calls": 168,
+        "owner.caller_calls": 24,
+        "owner.owned_bracket_controls": 4,
+        "owner.retained_fills": 308,
+        "owner.retained_marks": 768,
+        "owner.selected_oracle_pins": 4,
+        "owner.original_342_snapshot_reproduced": false,
+        "owner.raw_market_archives_read_by_ri": 0
+      },
+      "level": "REUSE"
     }
   },
   "requirements": [
@@ -7774,7 +7810,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "follow-on-response-representation"
+        "follow-on-response-representation",
+        "q121-80-ict-v13-order-chronology"
       ],
       "open_items": {
         "owners": [
@@ -7790,7 +7827,8 @@
         "prior_open_receipts": [
           "ri-07-evidence-report"
         ],
-        "response_scope": "Two admitted synthetic assumption scenarios reverse sign, a third remains unavailable, and the fixed-fit interval has a separate role. Actual execution profiles remain open."
+        "response_scope": "Two admitted synthetic assumption scenarios reverse sign, a third remains unavailable, and the fixed-fit interval has a separate role. Actual execution profiles remain open.",
+        "ict_v13_chronology_producer_scope": "Observed exchange prints order the replacement timeline. The selected fills, callback actions and mark values are modeled. Full RI origin linkage, release cohort, native physical fills and matched resource or policy claims remain open."
       },
       "guide_gate": "P1"
     },
@@ -7880,7 +7918,8 @@
         "apf-multi-size",
         "sampled-native-risk-lifetimes",
         "follow-on-apf-cohort-audit",
-        "next-local-risk-and-slot-controls"
+        "next-local-risk-and-slot-controls",
+        "q121-80-ict-v13-order-chronology"
       ],
       "open_items": {
         "owners": [
@@ -7897,7 +7936,8 @@
           "ri-07-evidence-report"
         ],
         "apf_size_scope": "Same-capital modeled size grid qualified. Physical risk or actual slot evidence has separate gates.",
-        "apf_cohort_scope": "Hypothetical funded sleeve screen and unavailable physical risk, collateral and venue fields have explicit distinct scopes."
+        "apf_cohort_scope": "Hypothetical funded sleeve screen and unavailable physical risk, collateral and venue fields have explicit distinct scopes.",
+        "ict_v13_chronology_producer_scope": "Observed exchange prints order the replacement timeline. The selected fills, callback actions and mark values are modeled. Full RI origin linkage, release cohort, native physical fills and matched resource or policy claims remain open."
       },
       "guide_gate": "P1",
       "native_risk_slot_scope": "Bounded original risk, reserve and protective cases. Exact full-slot, same-capital or native shock matches remain open."
@@ -8055,7 +8095,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "next-local-stage-discrepancy"
+        "next-local-stage-discrepancy",
+        "q121-80-ict-v13-order-chronology"
       ],
       "open_items": {
         "owners": [
@@ -8070,7 +8111,8 @@
         },
         "prior_open_receipts": [
           "ri-11-quick-report"
-        ]
+        ],
+        "ict_v13_chronology_producer_scope": "Observed exchange prints order the replacement timeline. The selected fills, callback actions and mark values are modeled. Full RI origin linkage, release cohort, native physical fills and matched resource or policy claims remain open."
       },
       "guide_gate": "P1",
       "stage_bridge_scope": "Bounded retained native correction and synthetic full chain. Original actor decision and earlier telemetry, carry and marks remain open."
