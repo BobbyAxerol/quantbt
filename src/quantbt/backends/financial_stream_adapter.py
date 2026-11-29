@@ -39,7 +39,7 @@ class NativeFinancialStreamSessionV2:
         request=_request(request)
         import_identity=None
         if imported_action_prefix is not None:
-            from ..core.financial_action_import import FinancialActionImportV1
+            from ..core.financial_action_import import FinancialActionImportV1, PRODUCT_BOUNDARY_CAPABILITY
             if type(imported_action_prefix) is not FinancialActionImportV1:
                 raise TypeError("exact FinancialActionImportV1 required")
             import_identity=imported_action_prefix.preflight(request,outcome_plan)
@@ -57,7 +57,13 @@ class NativeFinancialStreamSessionV2:
             require_native_boundary(BoundaryHandshakeV1(
                 required_capabilities=required), module)
         self._module=module;self._source=execution_source;self._last_native=None;self._action_plan=before.outcome_plan()
-        self._owner=module.NativeFeedbackSessionCore.from_financial_stream_v2(request,before)
+        factory=module.NativeFeedbackSessionCore.from_financial_stream_v2
+        if imported_action_prefix is None:
+            self._owner=factory(request,before)
+        else:
+            from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
+            require_native_boundary(BoundaryHandshakeV1(required_capabilities=(PRODUCT_BOUNDARY_CAPABILITY,)), module)
+            self._owner=factory(request,before,imported_action_prefix)
         self._closed=False
     def _open(self):
         if self._closed:raise RuntimeError("financial stream is closed")
@@ -99,7 +105,7 @@ class NativeFinancialStreamSessionV2:
             if self._action_plan is None:
                 return result
             result=bind_stream_action(result,binding,self._action_plan)
-            if self._action_import is not None:
+            if self._action_import is not None and data["finalized"]:
                 from ..core.financial_action_history import bind_action_history
                 prior=self._action_import
                 return bind_action_history(result,prior.history,prior.receipts,prior.fx_sources)

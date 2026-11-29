@@ -12,6 +12,10 @@ from .financial_outcome_pages import _encode
 from .financial_outcome_source import validate_financial_units
 from .financial_reporting_context import prepare_financial_reporting_context
 from .outcome_source import OutcomeUnavailable
+from .product_lifecycle import ProductProfile
+
+
+PRODUCT_BOUNDARY_CAPABILITY = 'financial_imported_product_boundary_v1'
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -86,3 +90,27 @@ def prepare_action_import(previous_results):
     if len(history.segments) >= 64:
         raise OutcomeUnavailable('no native action history capacity remains for an imported owner')
     return FinancialActionImportV1(history=history, receipts=receipts, fx_sources=fx_sources)
+
+
+def _native_imported_product_boundary(before, request, prefix):
+    """Lower the exact sealed predecessor, including products from earlier owners."""
+    expected = before.action_import_identity()
+    if expected is None:
+        require(prefix is None, 'imported action history requires a sealed stream root')
+        return (), ()
+    require(type(prefix) is FinancialActionImportV1 and prefix.identity == expected,
+            'native imported product boundary requires its sealed predecessor')
+    prefix.preflight(request, before.outcome_plan())
+    profiles, closed = {}, set()
+    for segment in prefix.history.segments:
+        pages = segment.pages
+        if 'carry.products.profiles' not in pages.metadata()['sections']:
+            continue
+        for row in pages.rows('carry.products.profiles'):
+            instrument = row['instrument']
+            require(row['kind'] == 'LinearFuture', 'imported V6 product must be a native linear future')
+            profiles[instrument] = ProductProfile(instrument, 'linear_future', row['quote'],
+                row['settlement'], row['last_trade'], row['fixing_start'], row['fixing_end'],
+                row['expires_at'], row['earliest_payment'], row['strike'], row['allow_early_termination'])
+        closed.update((row['account'], row['instrument']) for row in pages.rows('carry.products.closed'))
+    return tuple(profiles.values()), tuple(sorted(closed))

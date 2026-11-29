@@ -10798,6 +10798,15 @@
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
+  "imported_v6_product_preflight": {
+    "general_status": "OPEN",
+    "report": "IMPORTED_V6_PRODUCT_PREFLIGHT_REPORT.md",
+    "result": "imported_v6_product_preflight_result.json",
+    "result_sha256": "a8c01ff53fa458a37d859eb9229aabc80e75c5f353b59388cda0cf8211ee07b9",
+    "scope": "SCOPED_NATIVE_IMPORTED_V6_PRODUCT_PREFLIGHT_PASS",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "imported_v6_root_restore": {
     "general_status": "OPEN",
     "report": "IMPORTED_V6_ROOT_RESTORE_REPORT.md",

@@ -18,6 +18,8 @@ mod work;
 mod controller_work;
 mod checkpoint;
 mod stream;
+mod imported_product_boundary;
+pub use imported_product_boundary::ImportedProductBoundaryV1;
 mod stream_checkpoint;
 pub use stream::{FinancialInputClockV2, FinancialInputReceiptV2, FinancialInputStreamV2};
 pub use stream_checkpoint::{FINANCIAL_CHECKPOINT_SCHEMA_V2, FinancialStreamCheckpointV2};

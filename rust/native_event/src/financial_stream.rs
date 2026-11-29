@@ -1,6 +1,6 @@
 //! Admission provenance, independent of financial mutation and outcome reduction.
 use pyo3::{prelude::*,types::{PyDict,PyList},exceptions::PyValueError};
-use quantbt_engine::account::carry::{FinancialInputStreamV2,FinancialInputReceiptV2};
+use quantbt_engine::account::carry::{FinancialInputStreamV2,FinancialInputReceiptV2,ImportedProductBoundaryV1};
 use serde::{Serialize,Deserialize};
 
 pub(crate) const DRIVER_SCHEMA: &str="quantbt.native_financial_stream_driver.v2";
@@ -77,6 +77,8 @@ impl StreamMetadataV2 {
 pub(crate) struct FinancialStreamDriverV2 {
     pub input:FinancialInputStreamV2,
     pub metadata:StreamMetadataV2,
+    // Rebuilt from the supplied predecessor bound to the root admission's SHA.
+    pub imported_products: Option<ImportedProductBoundaryV1>,
 }
 #[derive(Clone)]
 pub(crate) struct FinancialStreamObservationV2 {

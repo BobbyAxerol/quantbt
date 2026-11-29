@@ -1,5 +1,12 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native imported product trading boundary /82
+
+Use the exact audited predecessor when opening or restoring an imported
+V6 stream. The native module must advertise `financial_imported_product_boundary_v1`.
+The original product cutoff applies across an intervening owner.
+[Report](IMPORTED_V6_PRODUCT_PREFLIGHT_REPORT.md) and [result](imported_v6_product_preflight_result.json).
+
 ## Native recorded fill restatement after expiry /81
 
 A late recorded fill needs its typed existing report correction and

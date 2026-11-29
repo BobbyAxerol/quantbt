@@ -64,6 +64,10 @@ impl FinancialStreamCheckpointV2 {
     pub fn owner_metadata(&self) -> &[u8] { &self.packet.owner_metadata }
     pub fn stream(&self) -> &FinancialInputStreamV2 { &self.packet.stream }
     pub fn frontier(&self) -> Option<i64> { self.packet.session.frontier }
+    pub fn validate_imported_product_boundary(&self, boundary: &super::ImportedProductBoundaryV1) -> FinancialResult<()> {
+        let session = &self.packet.session;
+        boundary.validate_inputs(session.financial.values(), session.economic.values())
+    }
 }
 
 impl CarrySessionV1 {

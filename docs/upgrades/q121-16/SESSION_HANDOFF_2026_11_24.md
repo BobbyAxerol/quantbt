@@ -1,5 +1,12 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Native imported product trading boundary /82
+
+A recorded V6 stream checks the sealed predecessor’s product cutoff
+before opening, appending or publishing a restored checkpoint. The
+tested distinct live instrument retains original funding and receipts.
+[Report](IMPORTED_V6_PRODUCT_PREFLIGHT_REPORT.md) and [result](imported_v6_product_preflight_result.json).
+
 ## Native recorded fill restatement after expiry /81
 
 The recorded V6 route commits an authorized late fill, its outstanding

@@ -209,8 +209,10 @@ impl NativeFeedbackSessionCore {
 #[pymethods]
 impl NativeFeedbackSessionCore {
     #[classmethod]
-    fn from_financial_stream_v2(_cls:&Bound<'_,PyType>,request:&Bound<'_,PyAny>,before:&Bound<'_,PyAny>)->PyResult<Self> {
-        Ok(Self{session:Some(FeedbackOwner::Financial(FinancialFeedbackOwner::new_stream_v2(request,before)?)),buffers:StepBuffers::default()})
+    #[pyo3(signature=(request,before,imported_action_prefix=None))]
+    fn from_financial_stream_v2(_cls:&Bound<'_,PyType>,request:&Bound<'_,PyAny>,before:&Bound<'_,PyAny>,
+        imported_action_prefix:Option<&Bound<'_,PyAny>>)->PyResult<Self> {
+        Ok(Self{session:Some(FeedbackOwner::Financial(FinancialFeedbackOwner::new_stream_v2(request,before,imported_action_prefix)?)),buffers:StepBuffers::default()})
     }
 
     fn append_financial_inputs_v2<'py>(&mut self,py:Python<'py>,request:&Bound<'_,PyAny>,before:&Bound<'_,PyAny>,

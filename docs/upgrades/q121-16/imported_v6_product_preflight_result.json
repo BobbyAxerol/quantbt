@@ -1,0 +1,59 @@
+{
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "c4c6e392f5cafcdaa89ac5c69a5f2b04e050c0ac40e50e585370833535bb683a",
+  "cold": {
+    "by_artifact": {
+      "sdist-wheel": {
+        "already_processed_restore_new_fills": 0,
+        "physical_new_fills": 6,
+        "rejected": 4,
+        "restored": 4
+      },
+      "source": {
+        "already_processed_restore_new_fills": 0,
+        "physical_new_fills": 6,
+        "rejected": 4,
+        "restored": 4
+      },
+      "wheel": {
+        "already_processed_restore_new_fills": 0,
+        "physical_new_fills": 6,
+        "rejected": 4,
+        "restored": 4
+      }
+    },
+    "original_packets": 8,
+    "physical_replays": 0,
+    "status": "PASS"
+  },
+  "exact_artifacts": {
+    "native-wheel": "9c3aa3dd6cf43137bef2f370ec33310cbe5f34b2d7610300ece8b1dc31d2b250",
+    "sdist": "a6dd09aa9475e58f00a4c38bc82f3cce94e33989665d92a506177f26b2872115",
+    "sdist-wheel": "4624be2b8f0e88c817ef64721d067a80da20ad2765727769c5613adac542463c",
+    "wheel": "4624be2b8f0e88c817ef64721d067a80da20ad2765727769c5613adac542463c"
+  },
+  "final_validation_parent_sha256": "5e188fe882b807a199f58ee7aca78bf5d202b62ca5dc1758c922c98624aaca6f",
+  "general_status": "OPEN",
+  "interrupted_compiler_reclaimed_tmpfs_bytes": 32509952,
+  "native_maintained_per_target": 178,
+  "rust_lib_ignored": 12,
+  "rust_lib_passed": 1035,
+  "rust_product_passed": 47,
+  "scope": "audited imported V6 product boundary at native root, append and checkpoint restore with original funding and receipts",
+  "software_gate_receipts": {
+    "build-core-import-product-01": "f001d131ca0363440acca86241b6270f76064546bf3ef17793dbbed24cb40e7c",
+    "maintained-sdist-wheel-01": "a434de67c21c8844f97285d72dec06954bd5ff07a36c0eec579dad372ba68790",
+    "maintained-source-01": "d22e526d20bc085d697556467e644a5afb1dc415958f365592a48fafd000c587",
+    "maintained-wheel-01": "1c9fbeea3a4c013be009cd059981fb99b3508ed040c8bd6c8ec25c92fa5b2897",
+    "native-import-product-regression-02": "e655a58efd33b0709e34d64dcff2b3284cf929295f4bfda273f1b705110638c5",
+    "public-boundary-checkpoints-sdist-wheel-01": "c46d3abe7b6ebb0227531362b51a8396ca0e65c757719a508c44782b94bc056a",
+    "public-boundary-checkpoints-source-02": "bb636a97508fe901317c947eda4a7848685c710d08063730722440d18fb10f3e",
+    "public-boundary-checkpoints-wheel-01": "d81c4af509fa3e54f3e8afb6438f87ceab0b01ff20fe2a78c014fc0f2897b5d3",
+    "strict-recorded-integrity-sdist-wheel-01": "60e74e5478982b4085e265537938b26352095ce411701b382c72be0acd80820d",
+    "strict-recorded-integrity-source-01": "967330f19a10a28af5eab91c00ed6601b852fe0f539235217602888d7bfcd58f",
+    "strict-recorded-integrity-wheel-01": "75eb25d46befc0902cbaca3e0e879ee336876768988ed7ead26c063758937abc"
+  },
+  "status": "SCOPED_NATIVE_IMPORTED_V6_PRODUCT_PREFLIGHT_PASS",
+  "strict_per_target": 3319,
+  "whole_requested_program_complete": false
+}

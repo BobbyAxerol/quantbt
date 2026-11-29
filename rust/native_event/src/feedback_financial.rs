@@ -5,7 +5,7 @@ use pyo3::{
     exceptions::{PyRuntimeError, PyValueError},
     prelude::*,
 };
-use quantbt_engine::account::{carry::CarrySessionV1, native_currency::*, risk::*};
+use quantbt_engine::account::{carry::{CarrySessionV1, ImportedProductBoundaryV1}, native_currency::*, risk::*};
 use quantbt_engine::{account::carry::CarryActionV1, orders::execution_v1::{OrderActionV1, OrderCommandKindV1, OrderDemandV1}};
 mod checkpoint;
 mod stream;
@@ -30,16 +30,21 @@ pub(super) struct FinancialFeedbackOwner {
 
 impl FinancialFeedbackOwner {
     pub fn new(request: &Bound<'_, PyAny>) -> PyResult<Self> {
-        Self::new_owner(request,None)
+        Self::new_owner(request,None,None)
     }
 
-    fn new_owner(request: &Bound<'_, PyAny>, stream_source:Option<&str>) -> PyResult<Self> {
+    fn new_owner(request: &Bound<'_, PyAny>, stream_source:Option<&str>,
+        imported_products:Option<&ImportedProductBoundaryV1>) -> PyResult<Self> {
         #[cfg(feature = "runtime-profiling")]
         quantbt_engine::runtime_profile::reset();
         let crate::financial_replay::LoweredFinancialRequestV1 {
             financial: native, carry, risk: final_risk, committed_stream_risk, recorded_order_risk,
             has_orders: orders, observations, audit,
         } = crate::financial_replay::lower_request(request)?;
+        if let Some(boundary) = imported_products {
+            boundary.validate_inputs(native.operations.iter(), carry.iter().flat_map(|bundle| bundle.events.iter()))
+                .map_err(|error| PyValueError::new_err(error.to_string()))?;
+        }
         if committed_stream_risk && (stream_source != Some("native") || final_risk.is_none()
             || !carry.as_ref().is_some_and(|bundle| bundle.events.iter().any(|event| {
                 matches!(&event.action, CarryActionV1::Order(OrderActionV1::ConfigureRiskObservationsV2(_)))
@@ -159,6 +164,10 @@ impl FinancialFeedbackOwner {
         if self.recorded_algorithms && !crate::order_request::recorded_algorithm_callbacks_permitted(&commands) {
             self.stop_failed_callback();
             return Err(PyValueError::new_err("recorded algorithm v2 callback requires GTC/GTD lots without post-only; no funds reserved"));
+        }
+        if let Some(boundary) = self.stream.as_ref().and_then(|stream| stream.imported_products.as_ref()) {
+            boundary.validate_callback(&self.session, &commands)
+                .map_err(|error| PyValueError::new_err(error.to_string()))?;
         }
         match py.detach(|| self.session.submit_order_commands(&commands)) {
             Ok(()) => Ok(()),

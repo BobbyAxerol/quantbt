@@ -19,7 +19,7 @@ fn flag(v: i64) -> PyResult<bool> {
         _ => Err(err("flag must be0 or1")),
     }
 }
-fn profile(v: &Bound<'_, PyAny>) -> PyResult<ProductProfileV1> {
+pub(crate) fn profile(v: &Bound<'_, PyAny>) -> PyResult<ProductProfileV1> {
     if v.getattr("exercise_style")?.extract::<String>()? != "european"
         || v.getattr("delivery_style")?.extract::<String>()? != "cash"
     {
