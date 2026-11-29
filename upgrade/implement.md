@@ -65965,6 +65965,30 @@ and affected checks, original evidence, RI-F and delivery remain open.
 [Installed /87 report](../docs/upgrades/ri/ri-full-closure-p12-installed-87.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-87.json)
 
+**Phase 12 /88 invalidated FX preflight.** Continue steps 56–58 from
+RI `f5b2db5` and Q121 /87 `675bdba`. Q121 /88 owns
+`FinancialFxKnowledgeV1.validate_successor_opening`, the imported
+FX boundary and the public adapter capability for sealed invalidation.
+RI owns the readback and installed consumer gates. Shared plan hunks
+are disjoint. The provisional three Python and two Rust changes match
+the artifact source freeze. Four original packets match across all
+three producer roles. Pending cases add four fills each and processed
+cases add zero. The local validator binds absent FX to the exact
+invalidation authority and retains recovery order and the earlier
+derived-FX restore gate. The exact /87 extension refuses the
+invalidated case before a sentinel factory. The exact /88 extension
+reaches it. Other named controls match. No financial account ran.
+
+Readback used one worker, 512 MiB RSS, 120 seconds, 8 MiB retained and
+zero scratch. The adapter probe used one worker, 512 MiB RSS, 60 seconds
+per role, 96 MiB peak incremental and a 5 GiB reserve. Its scratch
+contained only exact extracted wheels and their caches. Cleanup verified
+47 metadata pins and 18 adapter pins with zero remaining scratch. The
+/88 terminal was absent. Admit Q121 first when eligible and rerun
+the affected source and installed gates before advancing the candidate.
+[Invalidated FX preflight](../docs/upgrades/ri/ri-full-closure-p12-invalidated-fx-preflight-88.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-invalidated-fx-preflight-88.json)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
