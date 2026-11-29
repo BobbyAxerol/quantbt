@@ -64575,6 +64575,38 @@ owner closure sequence remains ready for review.
 [Measurement report](../docs/upgrades/ri/ri-full-closure-p09-installed-catalog-79.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-installed-catalog-79.json)
 
+**Phase 9 common-panel admission on /80.** Continue steps 43–45 for the
+local read-only route on RI `93768ae` and Q121 terminal `ea141a8`.
+Reuse the exact /79 wheel linked by /80. The Q121 working changes
+own late product risk, transport and receipt semantics. RI owns the
+panel input binding and retained output. Working-plan hunks are
+disjoint. Use the existing public fixed bank and diagnostics APIs
+with 256 synthetic candidates, 64 intervals, four ranked states,
+an unknown state and a declared empty state. Keep failed, duplicate
+and partial support visible. Compare fresh catalog preparation and
+reused catalog calls across three serial processes. Verify exact
+retention, current cutoff, count and byte refusals, rank oracles and
+source hashes. Use one worker, 384 MiB RSS, 90 seconds per command,
+32 MiB incremental disk including 6 MiB retained and a 5 GiB reserve.
+Inventory one installed target, synthetic inputs and cache. Preserve
+the exact output, source and command digests. This diagnostic
+measurement uses no execution, optimizer or independent corpus.
+[Workload guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10)
+
+**Phase 9 common-panel exit on /80.** Three installed processes
+produced the same 932,167-byte report across fresh and reused
+catalog calls over 1,360,973 bytes of inputs. The public route
+retained 257 attempts, 16,319 path samples and 1,536 panel cells,
+including 1,020 independently checked ranks. Sample count, complete
+report bytes and immature cutoff refusals all passed. The maximum
+process peak was 194.9 MiB, below the 384 MiB cap. Cleanup verified
+21 protected paths and zero scratch. Steps 43–45 have exact installed
+evidence for this named common panel. Wider producer and report
+resources, matched WFO/reactive/native execution and owner approvals
+remain open with RI-06/12, WFO and Q121.
+[Common-panel report](../docs/upgrades/ri/ri-full-closure-p09-common-panel-80.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-common-panel-80.json)
+
 <a id="ri-full-closure-p10"></a>
 #### Phase 10 — RI-11 installed dossiers, six pilots and independent usability
 
