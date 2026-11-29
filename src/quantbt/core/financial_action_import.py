@@ -71,6 +71,8 @@ class FinancialActionImportV1:
             predecessor_fx.validate_successor_opening(component)
         elif len(component.currencies) > 1:
             raise OutcomeUnavailable('imported V6 multicurrency opening requires sealed predecessor FX sources')
+        elif component.instruments:
+            raise OutcomeUnavailable('imported V6 opening requires sealed predecessor mark sources')
         require({row['currency']: row['principal_limit'] for row in prior.pages.rows('account.plan_currencies')}
                 == {i: definition.principal_limit for i, definition in enumerate(component.currencies)}
                 and {row['account']: row['maximum_operations'] for row in prior.pages.rows('account.plan_accounts')}

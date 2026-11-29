@@ -465,3 +465,8 @@ tested distinct live instrument retains original funding and receipts.
 
 The sealed predecessor determines the initial FX quote, clocks, revision and age for an imported V6 stream. Isolated and pooled cross controls also exercised subsequent FX observations and cold restore. General FX authority and outcome restore remain open.
 [Report](IMPORTED_V6_FX_OPENING_CONTINUITY_REPORT.md) and [result](imported_v6_fx_opening_continuity_result.json).
+
+### Imported V6 opening mark continuity /84
+
+A detached V6 opening frame uses the predecessor’s actual committed instrument marks. Isolated and pooled cross controls cover rejection, durable restore and later mark updates. General outcome and margin remain open.
+[Report](IMPORTED_V6_MARK_OPENING_CONTINUITY_REPORT.md) and [result](imported_v6_mark_opening_continuity_result.json).

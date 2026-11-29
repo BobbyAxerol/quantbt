@@ -7,6 +7,7 @@ from .financial_fx_fixing import FinancialFxQuoteV1
 from .financial_fx_source import FinancialActionFxSourceV1
 from .financial_action_cash import require
 from .financial_action_plan import FinancialActionPlanV3
+from .financial_replay import FinancialPrice
 from .outcome_source import OutcomeUnavailable
 
 class FinancialFxKnowledgeV1:
@@ -78,7 +79,8 @@ class FinancialFxKnowledgeV1:
         self.ordinals={c:tuple(q.dispatch_ordinal for q in values) for c,values in self.updates.items()}
 
     def validate_successor_opening(self, component):
-        """Check the successor's initial frame against the last committed quotes."""
+        """Check the successor's initial frame against committed prices."""
+        self._validate_successor_marks(component.marks)
         frontier = self.source.segment.binding.executed.request.closing_ns
         require(len(component.fx) == len(self.source.component.fx),
                 'imported V6 opening FX currency dimensions changed')
@@ -98,6 +100,36 @@ class FinancialFxKnowledgeV1:
                     and (float(opening.value).hex(), opening.economic_at, opening.available_at,
                          opening.revision, opening.maximum_age_ns) == expected,
                     'imported V6 opening FX differs from sealed predecessor')
+
+    def _validate_successor_marks(self, opening_marks):
+        terminal = list(self.source.component.marks)
+        require(len(terminal) == len(opening_marks), 'imported V6 opening mark dimensions changed')
+        observed = sorted(
+            ((self.events[event.event_id]['dispatch_ordinal'], event)
+             for event in self.carry.values() if event.kind == 'mark' and event.event_id in self.events),
+            key=lambda pair: pair[0],
+        )
+        for _, event in observed:
+            node = self.events[event.event_id]
+            self._event_identity(node, event)
+            trace = self.trace.get(event.event_id)
+            require(node['role'] == 'other' and node['actor'] == 'Exchange' and node['phase'] == 'Observation'
+                    and trace is not None and trace['disposition'] == 1 and trace['currency'] is None
+                    and trace['economic_at'] == event.economic_at and trace['available_at'] == event.available_at,
+                    'mark lacks its actual retained native observation')
+            instrument, max_age = event.payload
+            require(0 <= instrument < len(terminal), 'observed mark has unknown instrument')
+            try:
+                value = float(event.reference)
+            except (ValueError, OverflowError) as error:
+                from .outcome_source import OutcomeInvalid
+                raise OutcomeInvalid('mark observation input is not a finite native price') from error
+            require(math.isfinite(value), 'finite observed native mark required')
+            terminal[instrument] = FinancialPrice(value, event.economic_at, event.available_at, event.revision, max_age)
+        frontier = self.source.segment.binding.executed.request.closing_ns
+        for opening, prior in zip(opening_marks, terminal, strict=True):
+            require(opening == prior and (prior is None or prior.available_at <= frontier),
+                    'imported V6 opening mark differs from sealed predecessor')
 
     @staticmethod
     def _event_identity(node,event):

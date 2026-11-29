@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Imported V6 opening mark continuity /84
+
+Attach the predecessor’s original request before sealing an imported V6 book. Carry exact initial FX and marks through the owner boundary. Provide later prices through their native observations.
+[Report](IMPORTED_V6_MARK_OPENING_CONTINUITY_REPORT.md) and [result](imported_v6_mark_opening_continuity_result.json).
+
 ## Imported V6 opening FX continuity /83
 
 Attach the predecessor’s original FX basis before sealing a multicurrency V6 import. Copy its terminal quote values, economic and availability stamps, revisions and maximum ages into the successor’s opening frame. Submit later rates as explicit observations. An inherited invalidation requires full-state restore.
