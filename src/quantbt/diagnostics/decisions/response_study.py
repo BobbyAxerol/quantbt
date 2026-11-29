@@ -12,9 +12,11 @@ from quantbt.optimization.meta_selection.numerics import NumericLimits, referenc
 from ..access import AccessPolicy, DEVELOPMENT_ROLES
 from ..apf.inference import paired_indices
 from ..regime_catalog import require_regime_catalog_sources
+from .response_similarity import origin_similarity, validate_similarity
 
 
 _PLAN = "quantbt.ri.response_study_plan.v1"
+_SIMILARITY_PLAN = "quantbt.ri.response_study_plan.v2"
 _EVIDENCE = "quantbt.ri.response_study_labels.v1"
 _ARM_FEATURES = {
     "A_NO_CONTEXT": (),
@@ -43,11 +45,13 @@ def _unique_names(values, *, minimum=1):
 
 
 def _validate_plan(plan, witness, max_groups):
+    with_similarity = type(plan) is dict and plan.get("schema") == _SIMILARITY_PLAN
     _fields(plan, "schema family_id economics_id unit feature_ids representation fit_cutoff_ns fit_ready_ns "
-                  "horizon_ns groups min_train min_evaluate ridge_penalty seed draws block_size confidence scenarios",
+                  "horizon_ns groups min_train min_evaluate ridge_penalty seed draws block_size confidence scenarios"
+                  + (" origin_similarity" if with_similarity else ""),
             "response plan")
     integers = ("fit_cutoff_ns", "fit_ready_ns", "horizon_ns", "min_train", "min_evaluate", "seed", "draws", "block_size")
-    if (plan["schema"] != _PLAN or plan["unit"] != "decimal_return"
+    if (plan["schema"] not in (_PLAN, _SIMILARITY_PLAN) or plan["unit"] != "decimal_return"
             or any(type(plan[key]) is not int for key in integers)
             or not witness.ready_ns < plan["fit_cutoff_ns"] <= plan["fit_ready_ns"]
             or min(plan["horizon_ns"], plan["draws"], plan["block_size"]) <= 0
@@ -97,6 +101,8 @@ def _validate_plan(plan, witness, max_groups):
         raise ValueError("distinct registered development train and evaluation groups required")
     if plan["draws"] * n_evaluate > 2_097_152:
         raise ValueError("response interval work budget exceeded")
+    if with_similarity:
+        validate_similarity(plan["origin_similarity"], n_train, n_evaluate)
     return groups
 
 
@@ -173,11 +179,15 @@ def _fit(training, plan):
     return arms
 
 
-def _evaluate(group, row, cutoff, label_seal, plan, models):
+def _evaluate(group, row, cutoff, label_seal, plan, models, training):
+    similarity = plan.get("origin_similarity")
     group_id, origin = group["group_id"], group["origin_ns"]
     if origin > cutoff:
-        return dict(group_id=group_id, origin_ns=origin, target=None, target_reason="ORIGIN_PENDING_AT_CUTOFF",
-                    feature_reason="ORIGIN_PENDING_AT_CUTOFF", predictions={}, paired=False)
+        pending = dict(group_id=group_id, origin_ns=origin, target=None, target_reason="ORIGIN_PENDING_AT_CUTOFF",
+                       feature_reason="ORIGIN_PENDING_AT_CUTOFF", predictions={}, paired=False)
+        if similarity is not None:
+            pending["origin_similarity"] = origin_similarity(similarity, None, (), None, pending["feature_reason"])
+        return pending
     features, issue = _features(row, plan, group["cutoff_ns"], label_seal)
     target, reason = _label(row, cutoff, group["end_ns"], label_seal)
     predictions = {}
@@ -187,9 +197,13 @@ def _evaluate(group, row, cutoff, label_seal, plan, models):
             predictions[arm] = model["intercept"] + float(np.dot(values, model["coefficients"]))
     if any(not _finite(value) for value in predictions.values()):
         raise ValueError("nonfinite development response estimates")
-    return dict(group_id=group_id, origin_ns=origin, target=target,
-                target_reason=reason, feature_reason=issue, predictions=predictions,
-                paired=target is not None and bool(predictions))
+    result = dict(group_id=group_id, origin_ns=origin, target=target,
+                  target_reason=reason, feature_reason=issue, predictions=predictions,
+                  paired=target is not None and bool(predictions))
+    if similarity is not None:
+        source = features["source"] if features is not None else None
+        result["origin_similarity"] = origin_similarity(similarity, source, training if models else (), target, issue)
+    return result
 
 
 def _paired_ranking(predictions, targets, names):
@@ -314,19 +328,24 @@ def compare_regime_representations(*, catalog, plan_ref, evidence_ref, access, a
             training.append(dict(group_id=group["group_id"],features=features,label=target))
     models=_fit(training,plan) if len(training)>=plan["min_train"] else {}
     evaluation_groups=[group for group in groups if group["role"]=="development_evaluation"]
-    evaluation=[_evaluate(group,rows[group["group_id"]],asof_ns,label_witness.ready_ns,plan,models)
+    evaluation=[_evaluate(group,rows[group["group_id"]],asof_ns,label_witness.ready_ns,plan,models,training)
                 for group in evaluation_groups]
     compared=_comparisons(evaluation,plan)
     representation=dict(semantic_id=digest({k:v for k,v in plan["representation"].items() if k!="labels"}),
                         aliases=plan["representation"]["labels"],full_source_features=plan["feature_ids"],
                         information_scope="SAME_SUPPLIED_SOURCE_INFORMATION")
-    result=Record.of(dict(schema="quantbt.ri.response_study_report.v1",unit=plan["unit"],
+    with_similarity = plan["schema"] == _SIMILARITY_PLAN
+    result=Record.of(dict(schema=("quantbt.ri.response_study_report.v2" if with_similarity
+                                  else "quantbt.ri.response_study_report.v1"),unit=plan["unit"],
          scope="DEVELOPMENT_ONLY",asof_ns=asof_ns,plan=plan_ref,evidence=evidence_ref,arm_order=list(_ARM_FEATURES),
          family_id=plan["family_id"],economics_id=plan["economics_id"],representation=representation,
          training=ledger,models=models,evaluation=evaluation,comparison=compared,
          model_sensitivity=_sensitivity(plan["scenarios"],data["scenario_deltas"],evaluation,evaluation_groups,
                                         asof_ns,label_witness.ready_ns),
-         verdict="DEVELOPMENT_CONTROL_ONLY",financial_executions=0,holdout_looks=0))
+         verdict="DEVELOPMENT_CONTROL_ONLY",financial_executions=0,holdout_looks=0)
+         | ({"origin_similarity": dict(contract="TRIANGULAR_EUCLIDEAN_ORIGIN_FEATURES_V1",
+                                       feature_ids=plan["feature_ids"], **plan["origin_similarity"])}
+            if with_similarity else {}))
     if len(result.payload.encode())>max_report_bytes:
         raise ValueError("response report output budget exceeded")
     return result

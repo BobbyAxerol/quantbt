@@ -63937,6 +63937,37 @@ conformance only where actual scope warrants it.
 [Scientific controls](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#123-v11-scientific-interpretation-controls-and-numerical-oracles) ·
 [Detailed conformance register](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#v12-acceptance)
 
+**Admission.** Start at RI `00cf4d3` and terminal Q121 /66
+`b79e920`. The /65 expiry-report and /63 funding receipts retain
+their original scopes. Dedicated /66 expiry admission changes
+`FinancialActionPlanV6`; Q121 owns that contract. The RI changes
+are disjoint from producer files. The five controls use development response,
+geometry and Quick read-side types. RI owns analytical fixtures and
+the opt-in origin-similarity report. Keep version one response bytes
+and defaults compatible. Version two accepts a preregistered
+bandwidth and exact finite origin feature vectors, and emits
+the weighted prediction and mature residual as separate fields.
+Require a held-out development fixture, known-input and late-input
+controls, literal variance and economic oracles, and a sparse
+multi-year Quick cache exercise including changed sources, model
+vintages and revoked rights. One worker, 48 MiB incremental with
+8 MiB retained, 1 GiB RSS, 240s per command and 5 GiB reserve.
+Review isolated index, source overlay and test/import scratch only.
+Package verification is deferred to Phase 4.
+[Response and similarity guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#73-response-target-relative-advantage-not-fit-residual-confused-with-feature) ·
+[Rank interaction guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#63-interaction-strength-and-rank-reversals-is-parameter-response-regime-dependent)
+
+**Local exit recorded.** Steps 11–15 are `SCOPED_COMPLETE`. The
+explicit version-two feature similarity plan predicts from training
+neighbors known at origin and preserves mature response residuals
+separately. Stable ranks, seeded hindsight-only reversal, response-first
+signal and 156-week sparse cache controls pass on terminal /66. The
+source suite passes 52 cases including eight new cases. Cleanup
+reverifies 43 paths and zero scratch. Installed parity carries to
+Phase 4, which has advance approval.
+[Phase report](../docs/upgrades/ri/ri-local-closure-p03-controls.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-local-closure-p03-controls.json)
+
 <a id="ri-local-closure-p04"></a>
 #### Phase 4 — Local acceptance and handoff
 

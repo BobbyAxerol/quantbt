@@ -360,3 +360,19 @@ units for lower-tail mean and regret. A missing required state keeps
 the candidate's result unavailable alongside the original attempt
 and selection metadata.
 [Phase plan and proof](../../upgrade/implement.md#ri-follow-on-p05-geometry-robustness)
+
+## Registered origin similarity for development response
+
+`ResearchDecisionReport.compare_regime_representations` accepts a
+`quantbt.ri.response_study_plan.v2` plan. Add `origin_similarity`
+with a positive finite `bandwidth` and integer `minimum_neighbors`.
+Supply the declared full-source features on a comparable scale fixed
+before evaluation. A training origin at Euclidean distance `d` below
+the bandwidth `h` contributes weight `1 - d/h`. The weighted response
+uses matured development training labels on the same registered
+economic basis. The report gives the training group weights and prediction
+using feature values known at the evaluation origin. The mature response
+residual is the observed relative outcome minus that prediction.
+Missing origin features, late features and insufficient neighbors are
+explicitly unavailable. Immature or absent outcomes leave the residual
+empty. Version one retains its original four arms and report shape.

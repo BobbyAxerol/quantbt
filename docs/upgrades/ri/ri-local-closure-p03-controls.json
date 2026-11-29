@@ -1,0 +1,160 @@
+{
+  "schema": "quantbt.ri.local_closure_phase.v1",
+  "phase": 3,
+  "status": "SCOPED_COMPLETE",
+  "recorded_at": "2026-11-29T00:08:57.066582+00:00",
+  "baseline": {
+    "ri": "00cf4d36d7140d0c19daeff1469b590db699aabf",
+    "q121": "b79e920dab41620230ddbbd14a4997d8627d8b74",
+    "pack": {
+      "sha256": "4c2d302b2e98c7b9cbb8e36bc6b07dffae794ce8f298fb69e20523857f660526",
+      "bytes": 1433570,
+      "candidate_commit": "250d19c45fc2e93ec365fd47cb75ba9ef51d0df4",
+      "candidate_tree": "61b0616c15fb474b67c7df5f13574905bc89f425",
+      "exact_parents": [
+        "b79e920dab41620230ddbbd14a4997d8627d8b74",
+        "00cf4d36d7140d0c19daeff1469b590db699aabf"
+      ]
+    },
+    "overlay_files": [
+      "src/quantbt/diagnostics/decisions/response_study.py",
+      "src/quantbt/diagnostics/decisions/response_similarity.py",
+      "tests/diagnostics/test_ri_closure_controls.py",
+      "docs/diagnostics/SHARED_ALPHA_DIAGNOSTICS.md"
+    ]
+  },
+  "steps": [
+    {
+      "step": 11,
+      "id": "FWD-04",
+      "status": "SCOPED_PASS",
+      "observed": "Six feature-selected neighbors at weight .75, prediction .02. Injected target error .07 changes the mature residual and leaves weights and prediction invariant.",
+      "tests": [
+        "test_origin_similarity_uses_features_and_separates_injected_response_error",
+        "test_origin_similarity_support_budget_and_version_validation"
+      ]
+    },
+    {
+      "step": 12,
+      "id": "V11-27",
+      "status": "SCOPED_PASS",
+      "observed": "Two-state variance .01, zero interaction and rank reversals, zero hindsight switch gap. Known state and identical relative value across 24 later origins.",
+      "tests": [
+        "test_predictable_state_main_effect_has_zero_candidate_switching_value"
+      ]
+    },
+    {
+      "step": 13,
+      "id": "V11-28",
+      "status": "SCOPED_PASS",
+      "observed": "Complete hindsight rank reversal and .025 hindsight gap. Three frozen balanced seeds each give 24 outer groups and .5 concordance in each active response arm.",
+      "tests": [
+        "test_hindsight_rank_reversal_has_no_seeded_origin_context_signal[1108]",
+        "test_hindsight_rank_reversal_has_no_seeded_origin_context_signal[7421]",
+        "test_hindsight_rank_reversal_has_no_seeded_origin_context_signal[9179]"
+      ]
+    },
+    {
+      "step": 14,
+      "id": "V11-30",
+      "status": "SCOPED_PASS",
+      "observed": "A known feature predicts the sign of a matched relative economic result without future state labels. Full-source concordance 1.0 and an independently computed shrinkage loss.",
+      "tests": [
+        "test_response_first_predicts_relative_outcome_without_future_state"
+      ]
+    },
+    {
+      "step": 15,
+      "id": "ACC-03",
+      "status": "SCOPED_PASS",
+      "observed": "156 weekly intervals across three years, four supported state periods and 152 unknown. Source revision invalidates cached monetary rows; model revision and role changes requalify context even with a warm canonical panel.",
+      "tests": [
+        "test_sparse_three_year_quick_context_and_warm_rights_invalidation"
+      ]
+    }
+  ],
+  "verification": {
+    "source_cases": 52,
+    "new_controls": 8,
+    "installed_carry_phase": 4,
+    "covered_guides": [
+      "FWD-04",
+      "V11-27",
+      "V11-28",
+      "V11-30",
+      "ACC-03"
+    ],
+    "tests": {
+      "path": "upgrade/private/ri/RI-12/closure-local-p03/attempt-001/retained-control/scientific-tests.xml",
+      "sha256": "27a5ec7f4bb89b7fca48859eb2bdaf15fe367993314de59dcf7eb414762b98fe"
+    },
+    "test_origins": {
+      "path": "upgrade/private/ri/RI-12/closure-local-p03/attempt-001/retained-control/test-origin-pins.json",
+      "sha256": "4b2db25c1a5a73e8615f292a6e7033b921c2e6bf96cafcdde0033fd70e10f7da"
+    },
+    "admission": {
+      "path": "upgrade/private/ri/RI-12/closure-local-p03/attempt-001/admission.json",
+      "sha256": "fa4c552e37827a337e5f0a17112b987caa84980598e813115cf1801f2aaa3efa"
+    },
+    "source": {
+      "path": "upgrade/private/ri/RI-12/closure-local-p03/attempt-001/retained-control/package-source.json",
+      "sha256": "8eb7865eb0f51d02000547bf77cf90d9ca07006454a8ce9c858d28a397f1fb91"
+    },
+    "replay_calls": 0,
+    "holdout_looks": 0
+  },
+  "technical_debt": [
+    {
+      "owner": "RI-07",
+      "item": "Multiblock refit, additional scaling/profile and original externally measured forward outcomes require separate qualification."
+    },
+    {
+      "owner": "RI-02/12",
+      "item": "Additional long-horizon producer/model profiles and the final installed differential remain outside this source receipt."
+    }
+  ],
+  "gaps": [
+    {
+      "owner": "WFO and strategy owners",
+      "item": "Independent or original forward/campaign evidence, not implied by synthetic controls."
+    },
+    {
+      "owner": "Q121",
+      "item": "Origin custody and native account scope carry from Phase 2."
+    }
+  ],
+  "approval": {
+    "further_local": false,
+    "next_phase": 4,
+    "separate": [
+      "holdout",
+      "replay",
+      "optimizer",
+      "CI",
+      "merge",
+      "release"
+    ]
+  },
+  "cleanup": {
+    "receipt": {
+      "path": "upgrade/private/ri/RI-12/closure-local-p03/attempt-001/custody.json",
+      "sha256": "ddb8e16728a2d4cfb26f458584ac3b7060c0c8977a8a0da5eee1e41b0a088098"
+    },
+    "status": "PASS",
+    "protected_paths": 43,
+    "before": {
+      "bytes": 5622476800,
+      "inodes": 5557593
+    },
+    "after": {
+      "bytes": 5641740288,
+      "inodes": 5559135
+    },
+    "observed_free_bytes": 19263488,
+    "remaining_scratch_bytes": 0
+  },
+  "admission_plan_patch": {
+    "path": "upgrade/private/ri/RI-12/closure-local-p03/attempt-001/retained-control/plan-admission.patch",
+    "sha256": "c60b840f2538fb0b916998e36f706cb066743335e9b9ea1f6071738ae23bb8fa"
+  }
+}
