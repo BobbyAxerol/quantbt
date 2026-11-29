@@ -105,6 +105,7 @@ class EvidenceCatalog:
             self._sources[source.source_id] = source
             self._records[source.source_id] = json.loads(payload, parse_constant=_invalid_constant,
                 parse_float=_finite_float, object_pairs_hook=_ordered_object)
+            del payload  # Release the consumed buffer before reading the next source.
 
     def read(self, source_id, path=""):
         return deepcopy(pointer(self._records[source_id], path))

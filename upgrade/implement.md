@@ -64986,6 +64986,38 @@ installed candidate. Wider runtime and output bounds remain open.
 [Identity benchmark](../docs/upgrades/ri/ri-full-closure-p09-canonical-identity-88.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-canonical-identity-88.json)
 
+**Phase 9 catalog raw-input lifetime admission on /94.** Continue
+steps 41 and 45 on RI `0dd4be7` and Q121 `c66928d`. Check whether
+the catalog retains the previous raw buffer when reading the next
+source. Compare the qualified /94 module with the worktree on two
+two-source, 4 MiB synthetic profiles. Measure raw intake and whole
+parse separately. Shorten only the consumed raw input lifetime if
+the allocation is confirmed. Keep exact reports, pointers, sorted
+keys, duplicate semantics, encoding, detached reads and preflight
+checks. Q121 /95 owns the shared replay and native depth epoch
+work. RI owns catalog intake. The source and plan patches are disjoint.
+Use one worker, 384 MiB RSS, 120 seconds per command, 28 MiB peak
+including 4 MiB retained, and a 5 GiB reserve. Inventory ignored
+synthetic inputs, pytest and runtime caches only. Preserve input
+hashes, expected values, exact scripts and logs. No financial,
+optimization, holdout or delivery runs are included.
+[Workload and retention guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10)
+
+**Phase 9 catalog raw-input lifetime source exit.** The constructor
+releases each raw buffer after parsing. Twelve matched cold samples
+show a 2,097,185-byte reduction in traced live memory at entry to
+the second source read on both 4 MiB profiles. The dense catalog
+construction peak remains 19,944,718 traced bytes. Canonical roots,
+matrix bytes, order and detached behavior match. Ninety source
+cases, eight encoding controls and three parser refusals pass.
+The initial test and compatibility probe overlapped and their
+logs are retained. Both acceptance commands pass on serial rerun.
+Cleanup reverified 50 protected paths and left no scratch.
+RI-11/12 owns wheel requalification. Broader parsed-output limits
+and the strict duplicate and pointer policy stay with their owners.
+[Measurement report](../docs/upgrades/ri/ri-full-closure-p09-catalog-buffer-94.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-catalog-buffer-94.json)
+
 <a id="ri-full-closure-p10"></a>
 #### Phase 10 — RI-11 installed dossiers, six pilots and independent usability
 
@@ -66550,6 +66582,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 9 /82 catalog payload comparison](../docs/upgrades/ri/ri-full-closure-p09-catalog-payload-82.md) ·
 [Phase 9 /82 catalog allocation](../docs/upgrades/ri/ri-full-closure-p09-catalog-allocation-82.md) ·
 [Phase 9 cross-fit refit allocation](../docs/upgrades/ri/ri-full-closure-p09-crossfit-refit-allocation-85.md) ·
+[Phase 9 catalog raw-buffer lifetime](../docs/upgrades/ri/ri-full-closure-p09-catalog-buffer-94.md) ·
 [Phase 10 report](../docs/upgrades/ri/ri-full-closure-p10-usability.md) ·
 [Phase 10 /81 recognition and settlement witness](../docs/upgrades/ri/ri-full-closure-p10-recognition-settlement-81.md) ·
 [Phase 11 report](../docs/upgrades/ri/ri-full-closure-p11-confirmation.md) ·
