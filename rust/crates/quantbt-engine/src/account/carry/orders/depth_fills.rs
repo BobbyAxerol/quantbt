@@ -3,7 +3,7 @@
 use super::{emission::empty_effects, metadata::*, quantities::business_error};
 use crate::{
     account::{carry::*, native_currency::*},
-    orders::{execution_v1::*, lifecycle_v1::*, liquidity_v1::*},
+    orders::{budget_v1::OrderQuoteBudgetV1, execution_v1::*, lifecycle_v1::*, liquidity_v1::*},
 };
 use quantbt_domain::ids::OrderHandle;
 
@@ -237,30 +237,21 @@ impl CarrySessionV1 {
             }
         }
         let incomplete = next.lifecycle.lifecycle().is_working();
-        // A residual quote budget that cannot purchase one exact lot is terminal
-        // dust for IOC, but it is not a fully executed FOK quote demand.
-        let quote_dust = if let (Some(budget), Some(last)) = (next.quote_budget, levels.last()) {
+        let mut fok_incomplete = old.place.tif == OrderTimeInForceV1::Fok && incomplete;
+        if fok_incomplete && !stages.is_empty()
+            && let Some(budget) = next.quote_budget
+        {
             let binding = self.order_binding_with_volume(
                 &old,
                 staged_volume.as_ref().map(|(_, volume)| volume),
             )?;
-            let math = crate::orders::execution_v1::financial::fill_math(
-                &binding,
-                role,
-                old.place.side,
-                &self.account.plan,
+            // Test affordability independently of consumed depth and the
+            // remaining per-order lot cap. Both can block affordable lots.
+            fok_incomplete = self.depth_quote_residual_affordable(
+                &binding, role, old.place.side, budget, levels.iter().map(|level| level.price_ticks),
             )?;
-            math.affordable_lots(
-                budget,
-                (binding.maximum_lots - (next.actual_fill_lots - old.actual_fill_lots)).max(0),
-                binding.price_quantum.amount(last.price_ticks)?,
-            )? == 0
-        } else {
-            false
-        };
-        if stages.is_empty()
-            || (old.place.tif == OrderTimeInForceV1::Fok && incomplete && !quote_dust)
-        {
+        }
+        if stages.is_empty() || fok_incomplete {
             if immediate || reducible == 0 {
                 self.terminate_order(
                     event,
@@ -392,6 +383,59 @@ impl CarrySessionV1 {
             self.publish_order_report(event.event_id, stage.report, effect)?;
         }
         Ok(true)
+    }
+
+    fn depth_quote_residual_affordable(
+        &self,
+        binding: &OrderInstrumentBindingV1,
+        role: OrderLiquidityRoleV1,
+        side: i8,
+        budget: OrderQuoteBudgetV1,
+        prices: impl IntoIterator<Item = i64>,
+    ) -> FinancialResult<bool> {
+        let math = crate::orders::execution_v1::financial::fill_math(
+            binding, role, side, &self.account.plan,
+        )?;
+        for ticks in prices {
+            let price = binding.price_quantum.amount(ticks)?;
+            if math.affordable_lots(budget, binding.maximum_lots, price)? > 0 {
+                return Ok(true);
+            }
+        }
+        Ok(false)
+    }
+
+    pub(in crate::account::carry) fn validate_depth_quote_fok_checkpoint(&self) -> FinancialResult<()> {
+        let Some(state) = &self.order_execution else { return Ok(()); };
+        // Retained execution prices are sufficient to disprove dust only
+        // when their original fee and definition tables are still in force.
+        if state.liquidity.is_none() || !state.fee_rules.is_empty()
+            || state.definition_history.len() != state.bindings.len()
+        {
+            return Ok(());
+        }
+        for (_, order) in state.orders.iter() {
+            if order.place.tif != OrderTimeInForceV1::Fok || order.actual_fill_lots == 0 {
+                continue;
+            }
+            let Some(budget) = order.quote_budget else { continue; };
+            if budget.remaining()? == 0 {
+                continue;
+            }
+            let binding = self.order_binding(order)?;
+            for id in state.report_ids_by_order.get(&order.place.order_id).into_iter().flatten() {
+                let report = &state.reports[id].report;
+                if report.kind == OrderReportKindV1::Filled
+                    && let (Some(role), Some(ticks)) = (report.liquidity_role, report.fill_price_ticks)
+                    && self.depth_quote_residual_affordable(binding, role, order.place.side, budget, [ticks])?
+                {
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "depth quote FOK checkpoint has affordable residue",
+                    ));
+                }
+            }
+        }
+        Ok(())
     }
 
     fn depth_business_rejection(

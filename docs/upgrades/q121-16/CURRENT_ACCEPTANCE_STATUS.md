@@ -1,5 +1,10 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native depth quote FOK residual /94
+
+Native depth quote FOK requires genuine unspendable dust at all eligible prices. An affordable residual caused by depth or the lot cap prevents any fill, fee or depletion. Static historical checkpoints with a provably affordable residual are rejected.
+[Report](DEPTH_QUOTE_FOK_RESIDUAL_REPORT.md) and [result](depth_quote_fok_residual_result.json).
+
 ## Native modeled immediate match frontier /93
 
 Modeled native IOC and FOK resolve against the latest eligible opportunity at their arrival match. A withdrawn price releases the order and its reserve before later liquidity. Earlier leaked orders and late fills are rejected on restore. Isolated and pooled cross preserve their own funded hedge books.

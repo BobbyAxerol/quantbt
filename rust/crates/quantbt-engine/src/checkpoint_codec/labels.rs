@@ -642,6 +642,7 @@ const LABELS: &[&str] = &[
     "depth fill revision",
     "depth fill violates accepted limit",
     "depth price/quantity/grid/band",
+    "depth quote FOK checkpoint has affordable residue",
     "deterministic_quantization_v1",
     "direct and derived interest require separate interval ownership",
     "duplicate fee source",

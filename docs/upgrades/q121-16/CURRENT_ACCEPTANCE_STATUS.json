@@ -12288,6 +12288,16 @@
     }
   ],
   "open_defects": [],
+  "depth_quote_fok_residual": {
+    "full_inherited_custody_passed": false,
+    "general_status": "OPEN",
+    "report": "DEPTH_QUOTE_FOK_RESIDUAL_REPORT.md",
+    "result": "depth_quote_fok_residual_result.json",
+    "result_sha256": "25b8a664895ad2528c81df9ed35cab5b0de8e9a7ef4894538743fcb6ffaa5512",
+    "scope": "SCOPED_NATIVE_DEPTH_QUOTE_FOK_RESIDUAL_PASS",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "modeled_immediate_match_frontier": {
     "full_inherited_custody_passed": false,
     "general_status": "OPEN",

@@ -510,3 +510,8 @@ R1, R2, R2B, R3, R5, R8 and R10 receive scoped evidence. Native recorded orders 
 
 R1, R2, R4, R5, R6, R7, R8 and R10 receive scoped evidence. Modeled native IOC and FOK resolve against the latest eligible opportunity at their arrival match. A withdrawn price releases the order and its reserve before later liquidity. Earlier leaked orders and late fills are rejected on restore. Isolated and pooled cross preserve their own funded hedge books.
 [Report](MODELED_IMMEDIATE_MATCH_FRONTIER_REPORT.md) and [result](modeled_immediate_match_frontier_result.json).
+
+### Native depth quote FOK residual /94
+
+R2, R5, R6, R8 and R10 receive scoped evidence. Native depth quote FOK requires genuine unspendable dust at all eligible prices. An affordable residual caused by depth or the lot cap prevents any fill, fee or depletion. Static historical checkpoints with a provably affordable residual are rejected.
+[Report](DEPTH_QUOTE_FOK_RESIDUAL_REPORT.md) and [result](depth_quote_fok_residual_result.json).

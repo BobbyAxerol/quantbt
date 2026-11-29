@@ -40,8 +40,11 @@ requires modeled passive print evidence and cannot become a fresh taker merely
 because a later observed quote moved. Price/size amendments update estimates at
 their effective boundary; cancellation/expiry takes priority before same-time
 execution. Unsupported queue prices remain working but unestimated/unfilled.
-FOK is per order, not a spread/package atomicity claim. Quote-budget dust retains
-its explicit native demand-unit classification rather than becoming extra lots.
+FOK applies to a single order. For depth orders sized in quote currency, the
+matcher accepts a residual only when it cannot fund a valid lot at any
+eligible price using native lot and fee rules. If depth or the order lot
+limit prevents spending an affordable residual, the whole FOK cancels.
+[Depth quote FOK accounting and restore](../q121-16/DEPTH_QUOTE_FOK_RESIDUAL_REPORT.md).
 
 For `bar_conditional`, declare `participation_ppm` explicitly. Volume capacity is
 known only at close and is shared across both sides. Orders must be eligible

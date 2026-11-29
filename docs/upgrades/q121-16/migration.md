@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native depth quote FOK residual /94
+
+Use the current core and native binary advertising `order_depth_quote_fok_residual_v1`. Rebuild a rejected checkpoint from its prior valid inputs. Historical changing fee or definition schedules still need their own causal audit evidence.
+[Report](DEPTH_QUOTE_FOK_RESIDUAL_REPORT.md) and [result](depth_quote_fok_residual_result.json).
+
 ## Native modeled immediate match frontier /93
 
 Use the current core and native binary advertising `order_modeled_immediate_match_frontier_v1`. A prior checkpoint with an immediate order working beyond its arrival match or filled at a later timestamp requires rebuilding from an earlier valid checkpoint.
