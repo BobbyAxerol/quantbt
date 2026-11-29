@@ -66201,6 +66201,27 @@ independent review and controlled delivery remain open.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-90.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-90.json)
 
+<a id="ri-full-closure-p12-producer-91"></a>
+**Phase 12 /91 producer handoff.** Q121 `3af7944` follows `e18b584`.
+Its single executable delta is `FinancialActionPlanV6.validate_request`.
+The route admits owned lot amendments under an earlier declared
+reduce-only placement. Q121 owns actual fill, receipt, risk and restore
+semantics and reuses the exact /90 native artifact. The sealed proof
+reports 108 affected cases and two predecessor checkpoint outcomes in
+each of source and both producer distributions. Actual receipts at
+17 and 31 restore without repeat fills. RI reverified 32 pins during
+metadata readback, with no scratch and no new executions. Scope uses
+one worker, 256 MiB RSS, 60 seconds, 2 MiB retained and a 5 GiB reserve.
+
+RI installed qualification remains open. Compose /91 first and then the
+latest verified RI branch. Compare the single package member against
+`7b41af0`, verify actual V6 preflight and /90 recorded admission on both
+offline formats, and retain refit, FX, Quick, dossier and rollback
+controls. The in-flight /92 change touches Q121's recorded admission
+and checkpoint symbols again. Admit it only from a verified terminal.
+[Producer report](../docs/upgrades/ri/ri-full-closure-p12-producer-91.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-producer-91.json)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
@@ -66310,6 +66331,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 12 /88 installed invalidated FX](../docs/upgrades/ri/ri-full-closure-p12-installed-88.md) ·
 [Phase 12 /88 installed canonical identity](../docs/upgrades/ri/ri-full-closure-p12-canonical-identity-package-88.md) ·
 [Phase 12 /90 installed recorded revision](../docs/upgrades/ri/ri-full-closure-p12-installed-90.md) ·
+[Phase 12 /91 producer amendment receipts](../docs/upgrades/ri/ri-full-closure-p12-producer-91.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
@@ -66455,7 +66477,7 @@ operations are submitted when their exact prerequisites are ready.
 
 #### 5. Final RI-12 candidate and controlled delivery — 6 steps
 
-17. Reconcile the final eligible Q121 checkpoint with RI. Check file, symbol and contract overlap and rerun affected source, native and both installed distributions with the final exact artifacts. Carry forward the /84 mark and margin controls, /85 FX source and native controls, and /86 opening frontier and exact cross-fit retention. Carry forward /87 imported recorded risk and collateral continuity and its affected public and restored roles. Carry forward /88 invalidated FX authority, native capability and restored scope. Carry the canonical RI record identities forward. Verify the accepted revision frontier and checkpoint admission on Q121 terminal /90.
+17. Reconcile the final eligible Q121 checkpoint with RI. Check file, symbol and contract overlap and rerun affected source, native and both installed distributions with the final exact artifacts. Carry forward the /84 mark and margin controls, /85 FX source and native controls, and /86 opening frontier and exact cross-fit retention. Carry forward /87 imported recorded risk and collateral continuity and its affected public and restored roles. Carry forward /88 invalidated FX authority, native capability and restored scope. Carry the canonical RI record identities and /90 recorded revision and checkpoint controls forward. Verify the affected V6 amendment and actual client receipt contract introduced in /91.
 18. Reconcile the 216 requirements, 29 delivery gates, custody, approved dispositions, rollback and shared owners. Bind candidate, artifact hashes and released scope.
 19. Request and run the exact approved CI workload on that candidate. Preserve hashes and failures.
 20. Request merge approval after CI and all mandatory checks qualify. Verify the exact integrated revision and rerun affected checks if it differs.
