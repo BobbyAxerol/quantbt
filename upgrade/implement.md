@@ -65519,6 +65519,46 @@ review and controlled delivery remain open.
 [Installed /83 report](../docs/upgrades/ri/ri-full-closure-p12-installed-83.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-83.json)
 
+**Phase 12 /84 package admission.** Continue steps 56–58 on RI
+`2bb0fb7` and admitted Q121 `0027bac`. Compose the committed Q121
+tree first. Q121 owns the imported V6 opening marks, FX, reporting
+join and native restoration contract. RI owns the package consumers.
+The trees share the unified plan with disjoint hunks. The in-flight
+/85 Python preflight, Rust carry and native capability overlap on
+the same contract, so consume only /84 commit and /84 terminal pins.
+Verify the direct wheel and exact offline sdist rebuild and the two
+producer member changes. Repeat the included 206-case RI roster and
+test committed marks with synthetic frames on source and both installs.
+Retain existing FX, native bridge, typed refusal and rollback controls.
+Read the sealed real original from the owner archive. Use one worker,
+1 GiB RSS, 240 seconds per command, 88 MiB peak incremental disk,
+12 MiB retained and a 5 GiB reserve. Inventory ignored isolated Git
+and source staging, build/extraction directories, one core and one
+native site, pytest and command caches. Retire serially after host
+process checks. Current authority covers local build, regression and
+sealed archive readback. No new account replay or independent look.
+[Acceptance guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+[Producer readback](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-84.md) ·
+[Prior qualification](../docs/upgrades/ri/ri-full-closure-p12-installed-83.md)
+
+**Phase 12 /84 package exit.** Exact candidate `a15e01d` passed
+206 cases on each of source, direct wheel and sdist-rebuilt wheel.
+The two wheels are byte-identical. Only the two declared producer
+modules changed among 821 core members. Mark and FX probes agree on
+all three consumers. The latest actually dispatched mark qualifies.
+The controls reject changed opening values and metadata, a future
+mark and missing or mismatched observation evidence. Both installs
+verify the existing native capability and posting controls. The /81
+native fails before the imported factory on both installs. The
+sealed owner records four original rows and 58 affected native cases
+in each owner environment. Legacy, default and rollback digests match.
+The 216-row matrix resolves 81 receipts and 224 exact assertions.
+Cleanup reverified 224 paths and zero scratch. Q121 /85 still needs
+its terminal and affected rerun. Final owner evidence, independent
+review and steps 59–60 stay open.
+[Installed /84 report](../docs/upgrades/ri/ri-full-closure-p12-installed-84.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-84.json)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
@@ -65558,10 +65598,9 @@ real looks and steps 53–54 gated. Phase 12 qualifies the /81 cross-fit
 budget change. The /82 successor qualifies all three current consumers,
 the two native capability dispositions and 24 scoped owner checkpoints.
 The /83 package qualifies sealed opening FX and the RI catalog
-optimization. Q121 /84 opening mark work has a terminal and RI
-has verified the custody and sealed original readback. The affected
-RI source and installed consumer rerun on the composed /84 candidate
-remains open.
+optimization. On Q121 /84, RI verified the custody and sealed original
+readback and qualified source and both offline consumer packages for
+opening mark continuity with the existing FX checks.
 Q121 /85 is in flight on FX source identity and sequence across imported
 owners. Its Python preflight, Rust carry/restore and native capability
 changes overlap the /84 import and valuation contract. Q121 owns those
@@ -65606,6 +65645,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 12 /82 producer readback](../docs/upgrades/ri/ri-full-closure-p12-producer-82.md) ·
 [Phase 12 /82 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-82.md) ·
 [Phase 12 /83 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-83.md) ·
+[Phase 12 /84 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-84.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
@@ -65710,7 +65750,7 @@ step. [Parallel upgrade and review rules](../AGENTS.md#parallel-upgrades-and-pha
 | 5–8 | Approved archive or exact individual development/workload execution. Fit and statistical uncertainty across cross-fit blocks, native flow/FX profiles, portable continuation and matched runtime remain scope debt. RI, WFO, portfolio and Q121 own these qualifications. |
 | 9–12 | Route and output parity, the six-family pilot and seven interaction dispositions, authenticated scientific usability, optional `TAG-08` and alternate transports. RI-03/11/12 and the applicable review and strategy owners sign scope. |
 | 13–16 | Authoritative RI-F store and operator, grant window and review-seal continuity, all ten frozen fields, separately approved look and signed result disposition. The data custodian, access authority, operator and independent reviewer own the bindings. |
-| 17–22 | /84 marks and earlier FX/import invariants on the composed RI consumer, final `INT-02` and `V11-01` on the frozen candidate, and 29 delivery checks. RI-12 and producer owners verify scope. CI, merge and publication each require release-owner approval. |
+| 17–22 | Carry the qualified /84 marks, FX and import invariants into the final composed RI consumer. Verify final `INT-02` and `V11-01` on the frozen candidate and reconcile 29 delivery checks. RI-12 and producer owners verify scope. CI, merge and publication each require release-owner approval. |
 
 The current matrix contains 210 scoped requirements and six
 unestablished requirements. Five of the 210 have local controls and
