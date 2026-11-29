@@ -117,7 +117,7 @@ def _observed(evidence, plan_id, plan, witness, cutoff):
     return {row["id"]: row for row in outcomes}
 
 
-def _fit(outcomes, plan, cutoff, omit=None):
+def _fit(outcomes, plan, cutoff, omit=None, *, retain_ledger=True):
     limit = cutoff - plan["embargo_ns"]
     bank = plan["candidates"]
     train, ledger, by_state = [], [], defaultdict(list)
@@ -135,7 +135,8 @@ def _fit(outcomes, plan, cutoff, omit=None):
             train.append(row)
             if row["state"] != "UNKNOWN":
                 by_state[row["state"]].append(row)
-        ledger.append(dict(origin_id=row["id"], status=status))
+        if retain_ledger:
+            ledger.append(dict(origin_id=row["id"], status=status))
     static = _train(train, bank) if len(train) >= plan["min_train"] else None
     winners = {state: _train(rows, bank) for state, rows in sorted(by_state.items()) if len(rows) >= plan["min_state"]}
     if plan["unknown_policy"] == "STATIC_BASELINE":
@@ -169,7 +170,8 @@ def _deletion(scores, outcomes, plan, omit, *, refit):
         if not eval_rows:
             continue
         if refit:
-            anchor, winners, _ = _fit(outcomes, plan, block["fit_cutoff_ns"], omit)
+            # Sensitivity publishes the deletion result, with no per-refit training ledger.
+            anchor, winners, _ = _fit(outcomes, plan, block["fit_cutoff_ns"], omit, retain_ledger=False)
             eval_rows = _evaluate([outcomes[row["id"]] for row in eval_rows], anchor, winners)
         selected.extend(eval_rows)
     return dict(omitted_market_block=omit, **_gaps(selected))

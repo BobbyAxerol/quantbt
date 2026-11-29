@@ -64886,6 +64886,35 @@ affected package reruns.
 [Allocation report](../docs/upgrades/ri/ri-full-closure-p09-catalog-allocation-82.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-catalog-allocation-82.json)
 
+**Phase 9 cross-fit refit allocation admission.** Continue steps 41
+and 45 on RI `482433b` and terminal Q121 `bb186b2`. Sensitivity
+refits currently construct and discard the per-origin training ledger.
+Keep the main fit ledger, training and evaluation rosters, order, causal
+gates, tie breaks, numeric results and both sensitivity outputs. Compare
+the exact source preimage and successor on a synthetic many-block
+report and the existing source suite. Optimize only the unretained
+allocation path. Q121 /86 owns the disjoint opening-frontier contract.
+Use one worker, 512 MiB RSS, 120 seconds per command, 16 MiB peak disk
+including 4 MiB retained and a 5 GiB reserve. Inventory the ignored
+pytest and cache scratch under this lane. Preserve previous receipts,
+both source hashes and measurements. No live account, optimizer,
+methodology change or independent look is admitted.
+[Workload and retention guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10) ·
+[Existing multi-block protocol](../docs/upgrades/ri/ri-full-closure-p06-crossfit.md)
+
+**Phase 9 cross-fit refit allocation source exit.** The private refit
+call no longer builds a training ledger that the sensitivity output
+never uses. The main-fit ledgers, reported scores and sensitivity
+results are byte-identical on both synthetic profiles. Discarded rows
+fall from 732 and 72,420 to zero while the public output retains all
+180 and 7,140 main-fit rows. Twelve focused source tests pass. Peak
+traced memory is essentially unchanged. Cleanup reverified 18 inputs
+with zero scratch. Installed reruns belong to RI-12 on the next
+synchronized tuple. Statistical qualification on broader original
+histories and current full WFO workloads remain owner-gated.
+[Refit allocation report](../docs/upgrades/ri/ri-full-closure-p09-crossfit-refit-allocation-85.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-crossfit-refit-allocation-85.json)
+
 <a id="ri-full-closure-p10"></a>
 #### Phase 10 — RI-11 installed dossiers, six pilots and independent usability
 
@@ -65856,6 +65885,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 9 /81 cross-fit output budget](../docs/upgrades/ri/ri-full-closure-p09-crossfit-budget-81.md) ·
 [Phase 9 /82 catalog payload comparison](../docs/upgrades/ri/ri-full-closure-p09-catalog-payload-82.md) ·
 [Phase 9 /82 catalog allocation](../docs/upgrades/ri/ri-full-closure-p09-catalog-allocation-82.md) ·
+[Phase 9 cross-fit refit allocation](../docs/upgrades/ri/ri-full-closure-p09-crossfit-refit-allocation-85.md) ·
 [Phase 10 report](../docs/upgrades/ri/ri-full-closure-p10-usability.md) ·
 [Phase 10 /81 recognition and settlement witness](../docs/upgrades/ri/ri-full-closure-p10-recognition-settlement-81.md) ·
 [Phase 11 report](../docs/upgrades/ri/ri-full-closure-p11-confirmation.md) ·
