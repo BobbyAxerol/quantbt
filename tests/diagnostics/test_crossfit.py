@@ -4,6 +4,7 @@ import pytest
 
 from quantbt.diagnostics import AccessPolicy, bind_regime_evidence_source
 from quantbt.diagnostics.apf.errors import EvidenceError, ResourceLimit
+from quantbt.diagnostics.decisions import crossfit_blocks
 from quantbt.diagnostics.decisions.crossfit import EVIDENCE, PLAN, PLAN_V2
 from quantbt.diagnostics.decisions.crossfit_blocks import EVIDENCE_V2
 from quantbt.diagnostics.decisions.report import ResearchDecisionReport
@@ -169,3 +170,40 @@ def test_multiblock_requires_exact_capital_cutoff_and_order(tmp_path):
     evidence["plan_id"] = Record.of(plan).identity
     with pytest.raises(EvidenceError,match="disjoint and follow"):
         read_blocks(tmp_path/"order",plan,evidence)
+
+
+def test_multiblock_refuses_oversized_training_ledger_before_scoring(tmp_path, monkeypatch):
+    plan, evidence = multiblock()
+    plan["origins"] = [
+        dict(id=str(i), start_ns=i*10, end_ns=i*10+8, market_block=f"market-{i//8}")
+        for i in range(80)
+    ]
+    plan["blocks"] = [
+        dict(id=f"outer-{i}", fit_cutoff_ns=i*10, evaluation_ids=[str(i), str(i+1)])
+        for i in range(32, 80, 2)
+    ]
+    prototype = evidence["outcomes"][0]
+    evidence["plan_id"] = Record.of(plan).identity
+    evidence["outcomes"] = [
+        dict(prototype, origin_id=origin["id"], state_known_ns=origin["start_ns"]-1,
+             candidates=[dict(row, available_ns=origin["end_ns"]) for row in prototype["candidates"]])
+        for origin in plan["origins"]
+    ]
+    request = query(tmp_path, plan, evidence, end=798, ready=800)
+    raw_bytes = sum(row["bytes"] for row in request["catalog"].manifest.data["sources"])
+
+    def forbid_scoring(*args, **kwargs):
+        pytest.fail("The retained training ledger alone exceeds the cap")
+
+    with monkeypatch.context() as context:
+        context.setattr(crossfit_blocks, "_score", forbid_scoring)
+        with pytest.raises(ResourceLimit, match="cross-fit report byte budget exceeded"):
+            ResearchDecisionReport.compare_crossfit(**request, maximum_bytes=raw_bytes)
+
+    report = ResearchDecisionReport.compare_crossfit(**request, maximum_bytes=1_000_000)
+    report_bytes = len(report.payload.encode())
+    assert ResearchDecisionReport.compare_crossfit(**request, maximum_bytes=report_bytes) == report
+    with pytest.raises(ResourceLimit, match="cross-fit report byte budget exceeded"):
+        ResearchDecisionReport.compare_crossfit(**request, maximum_bytes=report_bytes-1)
+    early = ResearchDecisionReport.compare_crossfit(**request, asof_ns=300, maximum_bytes=raw_bytes)
+    assert all(block["status"] == "FIT_PENDING" and not block["training"] for block in early.data["blocks"])

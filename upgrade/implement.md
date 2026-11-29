@@ -64589,6 +64589,40 @@ comparison dispositions. Phase 10 local dossier and pilot controls are
 approved in advance. [Phase report](../docs/upgrades/ri/ri-full-closure-p09-runtime.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-runtime.json)
 
+**Phase 9 multi-block output budget admission on /81.** Continue
+steps 41 and 45 with the step 28 read-side contract on RI `94b39e5`
+and Q121 terminal `5769c1e`. Compare the current public cross-fit
+route on an identical synthetic fixed bank with retained chronological
+training ledgers. Measure an oversized report that fits the input and
+refit budgets. If confirmed, refuse an inevitably oversized report
+from a provable byte lower bound before scoring or refit and retain
+the exact serialized cap for all other reports. Keep canonical bytes,
+causal eligibility, report completeness, signed outcomes and error
+type on the existing contract. Verify exact-cap success and refusal
+even when only the final check reaches the cap. RI owns this reader.
+Q121 owns the in-flight /82 import boundary, which has no symbol
+or execution overlap. The shared plan hunks are disjoint.
+Use one worker, 768 MiB RSS, 120 seconds per command and 20 MiB
+incremental disk including 5 MiB retained, with a 5 GiB reserve.
+Disposable roots are this admission's ignored synthetic input and
+pytest scratch. Preserve exact scripts, input and output pins, failed
+commands and timing logs. Run no financial, optimizer or holdout work.
+[Forward comparison guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+[Workload guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10)
+
+**Phase 9 multi-block output budget source exit on /81.** The training
+ledger bounds report size before scoring, with the existing exact
+serialized cap as the final check. At 193,071 input and cap bytes,
+the named 64-block workload goes from 64 score calls and two uncertainty
+passes to zero. Route peak traced Python bytes fall from 14,667,852 to
+981,559. With sufficient cap the accepted 1,363,108-byte report matches
+exactly and retains all 20,288 training statuses. Twenty-four affected
+source cases pass. Cleanup reverified 27 files and left zero scratch.
+Installed requalification belongs to RI-06/07 and RI-12 on the next
+eligible terminal. Wider workload, parsing and inference debts stay open.
+[Budget report](../docs/upgrades/ri/ri-full-closure-p09-crossfit-budget-81.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-crossfit-budget-81.json)
+
 **Phase 9 producer metadata readback on /79.** The Phase 12 receipt
 rebinds ten exact Q121 producer indexes and retained metadata records
 to their historical controls. One fixed Mode 1 invocation retains its
@@ -65276,6 +65310,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 7 report](../docs/upgrades/ri/ri-full-closure-p07-resources.md) ·
 [Phase 8 report](../docs/upgrades/ri/ri-full-closure-p08-admission.md) ·
 [Phase 9 report](../docs/upgrades/ri/ri-full-closure-p09-runtime.md) ·
+[Phase 9 /81 cross-fit output budget](../docs/upgrades/ri/ri-full-closure-p09-crossfit-budget-81.md) ·
 [Phase 10 report](../docs/upgrades/ri/ri-full-closure-p10-usability.md) ·
 [Phase 10 /81 recognition and settlement witness](../docs/upgrades/ri/ri-full-closure-p10-recognition-settlement-81.md) ·
 [Phase 11 report](../docs/upgrades/ri/ri-full-closure-p11-confirmation.md) ·
@@ -65318,7 +65353,9 @@ decision where the guide permits a scope limit.
 | Five rows carry both a local scoped receipt and a full-gate status of `OPEN_NO_QUALIFIED_RECEIPT`. The /80 review register preserves both fields, the owner tracks and each scoped receipt. The rows are `FWD-04`, `ACC-03`, `V11-27`, `V11-28` and `V11-30`. | Steps 46 and 58. Verify the same fields and receipt identities on the final frozen scope. RI-11/12. [Review register](../docs/upgrades/ri/ri-full-closure-p12-review-register-80.md) |
 
 Phase 9 qualified the dense response byte guard and catalog intake
-under its named workload. Parsed JSON, additional report fields and
+under its named workload. Its multi-block cross-fit guard now refuses a
+provably oversized training ledger before scoring. It has exact source
+parity and awaits installed requalification. Parsed JSON, additional report fields and
 workload-specific RSS still require declared bounds. Remaining debt
 covers statistical multi-block refit qualification, portable live
 continuation, wider source-backed flow/FX and physical resource profiles,

@@ -1,9 +1,11 @@
 """Chronological cross-fit across a frozen outer-block roster."""
 
+from bisect import bisect_right
 from collections import defaultdict
 from itertools import groupby
 from math import fsum
 
+from quantbt.mode5.diagnostics.identity import canonical
 from quantbt.mode5.dossier.records import Record
 
 from ..apf.contracts import integer, number, text
@@ -18,6 +20,7 @@ _ORIGIN = {"id", "start_ns", "end_ns", "market_block"}
 _BLOCK = {"id", "fit_cutoff_ns", "evaluation_ids"}
 _ECONOMICS = {"contract_id", "currency", "opening_capital", "horizon_ns"}
 _MAX_REFIT_CELLS = 2_097_152
+_MIN_TRAINING_ROW_BYTES = len(canonical({"origin_id": "", "status": ""}))
 
 
 def _plan(plan, plan_witness, evidence_witness, maximum_rows):
@@ -194,6 +197,16 @@ def compare_crossfit_blocks(plan, evidence, *, plan_ref, evidence_ref, plan_witn
     chunks = _plan(plan, plan_witness, evidence_witness, maximum_rows)
     plan_id = Record.of(plan).identity
     outcomes = _observed(evidence, plan_id, plan, evidence_witness, asof_ns)
+    # Each fitted block emits one training row per origin ending by its cutoff,
+    # including embargoed, immature and incomplete outcomes. Pending fits emit none.
+    origin_ends = [origin["end_ns"] for origin in plan["origins"]]
+    training_rows = sum(
+        bisect_right(origin_ends, block["fit_cutoff_ns"])
+        for block in plan["blocks"] if block["fit_cutoff_ns"] <= asof_ns
+    )
+    if training_rows * _MIN_TRAINING_ROW_BYTES > maximum_bytes:
+        raise ResourceLimit("cross-fit report byte budget exceeded")
+
     scores = [_score(block, outcomes, plan, asof_ns) for block in plan["blocks"]]
     summary = _gaps([row for score in scores for row in score["evaluation_rows"]])
     complete = summary["full_origin_signed_gap"] is not None
