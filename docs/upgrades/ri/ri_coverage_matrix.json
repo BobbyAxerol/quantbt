@@ -2486,6 +2486,46 @@
         "inherited_custody.exact_gap_hashes": 15991,
         "approval.holdout_looks": 0
       }
+    },
+    "q121-86-opening-frontier-and-refit": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-86.json",
+      "receipt_sha256": "fe751bd2c81cea431a1eb13757748e70fe90c66e49c5d8de0250330b91b71bf0",
+      "source_artifact_pins": {
+        "baseline": {
+          "q121": "4f114babbb7c946815ee93559da036913f4d8079",
+          "source": "906239a9aaea31d2059db5ff510dd5da51633e34",
+          "tree": "7f804bbdd4bcf440a0abc4fea153b2f70d661c61"
+        },
+        "artifacts": {
+          "wheel": "d35b4a9a3eb1efd8c7ed58c7be4caf716f6e60527abfaa2d30c50b07ab589d84",
+          "sdist": "44b62db6e2e6ff329c4d69ec6cc4046242613daa8f2a2c37b4533a1dbd2e106e",
+          "sdist-wheel": "d35b4a9a3eb1efd8c7ed58c7be4caf716f6e60527abfaa2d30c50b07ab589d84"
+        }
+      },
+      "path": "Imported native V6 opening frontier and retention-safe multi-block refit on the composed RI candidate",
+      "contract_profile": "Sealed predecessor close; imported native capability; public synthetic cross-fit sensitivity",
+      "data_role": "Sealed Q121 producer archives and isolated synthetic local read-side controls",
+      "oracle": "Latest predecessor close carries into native admission. Older bridges refuse imported owners. Refit omits discarded training entries with byte-identical report retention.",
+      "observed": "Exact source and both offline wheels pass the opening frontier and refit probes. Original timestamp-35 packets are refused before restore on each owner environment.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "QUALIFIED_LOCAL_86_FRONTIER_REFIT_RELEASE_GATED",
+        "tests.source.passed": 209,
+        "tests.wheel.passed": 209,
+        "tests.sdist-wheel.passed": 209,
+        "package.unchanged_members": 818,
+        "package.both_wheels_identical": true,
+        "frontier.source.includes_last_predecessor_closing_ns": 35,
+        "frontier.wheel.legacy_import_refusals": 6,
+        "installed_native.wheel.imported_product_gate.prior.imported.ordinary_import.factory_calls": 0,
+        "refit.sdist-wheel.profiles.many-block.observed.main_ledger_entries": 7140,
+        "refit.sdist-wheel.profiles.many-block.observed.refit_ledger_entries": 0,
+        "refit_source_evidence.many_block_discarded_rows_avoided": 72420,
+        "owner_scope.packet_identities": 8,
+        "owner_scope.refused_before_restore_per_role": 4,
+        "inherited_custody.exact_gap_hashes": 15991,
+        "approval.holdout_looks": 0
+      }
     }
   },
   "requirements": [
@@ -7682,7 +7722,8 @@
         "q121-82-imported-product-native-preflight",
         "q121-83-fx-opening-and-catalog-ordering",
         "q121-84-mark-opening-consumer",
-        "q121-85-imported-fx-source-consumer"
+        "q121-85-imported-fx-source-consumer",
+        "q121-86-opening-frontier-and-refit"
       ],
       "open_items": {
         "owners": [
@@ -7702,7 +7743,8 @@
         "imported_product_preflight_scope": "Scoped installed compatibility check refuses an older native descriptor before ownership starts. The current archive includes both safe restore and invalid product refusal.",
         "q121_83_consumer_scope": "The /83 imported FX preflight and native capability are checked on both packages. General FX observation lineage and runtime compatibility remain open.",
         "q121_84_consumer_scope": "Exact /84 opening mark and native import compatibility qualify locally. General restoration and /85 FX source authority remain open.",
-        "q121_85_installed_fx_source_scope": "The exact /85 native accepts the source-bound import. Prior native lacks the FX-source capability and original checkpoint migration remains gated."
+        "q121_85_installed_fx_source_scope": "The exact /85 native accepts the source-bound import. Prior native lacks the FX-source capability and original checkpoint migration remains gated.",
+        "q121_86_frontier_refit_scope": "The /86 installed native bridge consumes the detached predecessor frontier authority. Older imports refuse before the factory. Broader restore cases remain open."
       },
       "guide_gate": "P1"
     },
@@ -8388,7 +8430,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "next-local-stage-discrepancy",
-        "q121-80-ict-v13-order-chronology"
+        "q121-80-ict-v13-order-chronology",
+        "q121-86-opening-frontier-and-refit"
       ],
       "open_items": {
         "owners": [
@@ -8404,7 +8447,8 @@
         "prior_open_receipts": [
           "ri-11-quick-report"
         ],
-        "ict_v13_chronology_producer_scope": "Observed exchange prints order the replacement timeline. The selected fills, callback actions and mark values are modeled. Full RI origin linkage, release cohort, native physical fills and matched resource or policy claims remain open."
+        "ict_v13_chronology_producer_scope": "Observed exchange prints order the replacement timeline. The selected fills, callback actions and mark values are modeled. Full RI origin linkage, release cohort, native physical fills and matched resource or policy claims remain open.",
+        "q121_86_frontier_refit_scope": "The sealed /86 owner control identifies the financial posting at the predecessor close as first divergence. Wider actual producer and policy scopes remain open."
       },
       "guide_gate": "P1",
       "stage_bridge_scope": "Bounded retained native correction and synthetic full chain. Original actor decision and earlier telemetry, carry and marks remain open."
@@ -8427,7 +8471,8 @@
         "follow-on-dossier-publication",
         "next-local-stage-discrepancy",
         "q121-84-mark-opening-consumer",
-        "q121-85-imported-fx-source-consumer"
+        "q121-85-imported-fx-source-consumer",
+        "q121-86-opening-frontier-and-refit"
       ],
       "open_items": {
         "owners": [
@@ -8447,7 +8492,8 @@
         "axis_scope": "Four/eight-hour calendar and hard-state confirmation qualify. Other state estimators and broader provider/resume tuples remain open.",
         "dossier_publication_scope": "Stale watermark and predecessor controls prevent mixed local generations. Multi-source correction deployment remains independent.",
         "q121_84_consumer_scope": "The /84 imported opening must bind the retained predecessor mark and cannot adopt an undispatched or future mark. Broader snapshot and account authority remain open.",
-        "q121_85_installed_fx_source_scope": "The installed probes carry immutable source provenance through the simulated middle owner and the sealed owner receipts bind older and current checkpoint identities. Broader account and operational authority remain open."
+        "q121_85_installed_fx_source_scope": "The installed probes carry immutable source provenance through the simulated middle owner and the sealed owner receipts bind older and current checkpoint identities. Broader account and operational authority remain open.",
+        "q121_86_frontier_refit_scope": "The /86 owner reuses exact valid original restores and refuses at-boundary invalid originals. More account shapes and asynchronous authority remain open."
       },
       "guide_gate": "P1",
       "stage_bridge_scope": "Bounded retained native correction and synthetic full chain. Original actor decision and earlier telemetry, carry and marks remain open."
@@ -8738,7 +8784,8 @@
         "follow-on-frozen-mode5-runtime",
         "next-local-acceptance-and-custody",
         "ri-81-crossfit-package-output-budget",
-        "q121-83-fx-opening-and-catalog-ordering"
+        "q121-83-fx-opening-and-catalog-ordering",
+        "q121-86-opening-frontier-and-refit"
       ],
       "open_items": {
         "owners": [
@@ -8759,7 +8806,8 @@
         "frozen_runtime_scope": "Same four attempts, 2304 marks and 4579 checkpoint bytes on both worker counts; observed RSS/time and stop/resume statuses retained.",
         "next_local_acceptance_scope": "Fixed Quick workload keeps 7170 output bytes, one normalization, eleven cache hits and zero financial replays.",
         "crossfit_package_budget_scope": "The read-only multi-block training ledger fails early on the named oversize case. Wider parsed memory, benchmarks and producer work remain open.",
-        "q121_83_consumer_scope": "Exact diagnostic output and ordering coexist with the measured lower wide-object allocation. Wider retention, parse bounds and producer workloads remain open."
+        "q121_83_consumer_scope": "Exact diagnostic output and ordering coexist with the measured lower wide-object allocation. Wider retention, parse bounds and producer workloads remain open.",
+        "q121_86_frontier_refit_scope": "Two exact synthetic reports on all three consumers retain the main ledgers and drop only unused refit allocations. Wider workload performance remains open."
       },
       "guide_gate": "P1"
     },
