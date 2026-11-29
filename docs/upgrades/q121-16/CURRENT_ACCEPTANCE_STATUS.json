@@ -12875,6 +12875,15 @@
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
+  "physical_action_expiry_admission": {
+    "general_status": "OPEN",
+    "report": "PHYSICAL_ACTION_EXPIRY_ADMISSION_REPORT.md",
+    "result": "physical_action_expiry_admission_result.json",
+    "result_sha256": "bebbcf5484a7973e46e8bf30e347b010f9a037d53ec6137f27b4a283e72e9459",
+    "scope": "SCOPED_EXPIRY_ADMISSION_AND_CLEANUP_PASS",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "physical_action_expiry_receipts": {
     "general_status": "OPEN",
     "report": "PHYSICAL_ACTION_EXPIRY_RECEIPTS_REPORT.md",

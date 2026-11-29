@@ -1,5 +1,12 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native dedicated linear expiry
+
+V6 static recorded gross admits a typed linear expiry request with empty
+order ingress. The isolated and cross cases prove actual settlement and FX
+receipts, with zero submitted orders and zero matcher fills.
+[Report](PHYSICAL_ACTION_EXPIRY_ADMISSION_REPORT.md) and [result](physical_action_expiry_admission_result.json).
+
 ## Full linear expiry in native physical action reports
 
 V6 joins a nonzero position closed by expiry with the original claim and

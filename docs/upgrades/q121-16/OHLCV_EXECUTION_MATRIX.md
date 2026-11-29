@@ -1,5 +1,11 @@
 # Current OHLCV execution and reporting matrix
 
+## Dedicated expiry in the native recorded endpoint
+
+The V6 static recorded risk row includes its verified product-only request
+with two independent account settlements and FX receipts.
+[Report](PHYSICAL_ACTION_EXPIRY_ADMISSION_REPORT.md) and [result](physical_action_expiry_admission_result.json).
+
 ## Full expiry as a native physical exit
 
 The opt-in recorded orders outcome row uses the actual account receipt for

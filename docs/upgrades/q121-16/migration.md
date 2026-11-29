@@ -1,5 +1,12 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Use the V6 static dedicated expiry contract
+
+Supply the typed linear product and explicit expiry, the recorded gross
+risk configuration with empty command/report rosters, and the original
+physical V6 plan. Attach the actual FX basis for foreign settlement.
+[Report](PHYSICAL_ACTION_EXPIRY_ADMISSION_REPORT.md).
+
 ## Include full linear expiry in the V6 closed-action population
 
 Use the original recorded V6 result and its actual FX basis where needed.

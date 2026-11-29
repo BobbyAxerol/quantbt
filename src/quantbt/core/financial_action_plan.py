@@ -117,9 +117,12 @@ class FinancialActionPlanV6:
         FinancialActionPlanV2(actions=self.actions, reporting_currency=self.reporting_currency).validate_request(request)
         component = request.financial
         bundle = component.order_bundle
-        if component.product_bundle is not None:
+        products = component.product_bundle
+        has_expiry = False
+        if products is not None:
             _require(bool(recorded_linear_product_risk_capabilities(component)),
                      'V6 product settlement requires recorded gross linear product risk authority')
+            has_expiry = any(row.kind == 'expiry' for row in products.events)
         _require(all(instrument.product == 'linear' for instrument in component.instruments)
                  and not (component.opening_positions or component.opening_reservations
                           or component.opening_transfer_claims
@@ -134,7 +137,6 @@ class FinancialActionPlanV6:
                  'V6 requires clean opening cash, ordinary native fills and supported carries')
         _require(bundle is not None and type(bundle.risk_observation_plan) is RecordedOrderRiskObservationPlanV1
                  and not (bundle.decision_times or bundle.business_response_plan or bundle.fee_profiles or bundle.definition_events)
-                 and (execution_source is not None or bundle.scheduled_commands and bundle.recorded_reports)
                  and all(row.command.action == 'place' and row.command.reduce_only
                          for row in bundle.scheduled_commands)
                  and all(row.operation is not None and (row.operation.kind == 'position_fill'
@@ -142,6 +144,10 @@ class FinancialActionPlanV6:
                          and row.operation.replacement.kind == 'position_fill')
                          for row in bundle.recorded_reports),
                  'V6 requires static reduce-only placements and recorded linear exit fills or their corrections')
+        if execution_source is None:
+            _require((bundle.scheduled_commands and bundle.recorded_reports)
+                     or (has_expiry and not bundle.scheduled_commands and not bundle.recorded_reports),
+                     'V6 requires recorded order exits or a dedicated linear expiry without order ingress')
         if any(row.operation.kind == 'correction' for row in bundle.recorded_reports):
             _require('order_recorded_working_linear_reduction_correction_v1' in request.handshake.required_capabilities,
                      'V6 recorded corrections require the native linear reduction correction capability')

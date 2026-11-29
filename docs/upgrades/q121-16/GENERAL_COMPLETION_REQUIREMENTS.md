@@ -333,3 +333,11 @@ FX and receipt evidence in both margin laws. All original monetary and
 order facts are preserved. General expiry-only admission, imported
 ownership, packages and arbitrary venue margin/liquidity remain OPEN.
 [Report](PHYSICAL_ACTION_EXPIRY_RECEIPTS_REPORT.md) and [result](physical_action_expiry_receipts_result.json).
+
+### Native dedicated linear expiry /66
+
+R2B/R3/R5/R6/R8/R10 advance through static recorded gross expiry-only
+admission. The action roles and FX receipts remain explicitly owned. The
+paired controls require zero simulated orders. General imported, package,
+venue and durable ownership stay OPEN.
+[Report](PHYSICAL_ACTION_EXPIRY_ADMISSION_REPORT.md) and [result](physical_action_expiry_admission_result.json).

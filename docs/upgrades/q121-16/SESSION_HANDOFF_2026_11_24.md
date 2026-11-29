@@ -1,5 +1,13 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Dedicated linear expiry checkpoint /66
+
+Native V6 admits typed recorded-gross linear expiry when both command
+and report rosters are empty. Two accounts reconcile their final fixing,
+claim payments, historical FX and separate observed receipts in isolated
+and cross margin.
+[Report](PHYSICAL_ACTION_EXPIRY_ADMISSION_REPORT.md) and [result](physical_action_expiry_admission_result.json).
+
 ## Full-expiry outcome checkpoint /65
 
 The V6 reporting join now accepts a physically owned, received linear expiry

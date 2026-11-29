@@ -57354,6 +57354,13 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native static dedicated linear expiry /2026-11-28UTC.**
+[Report](../docs/upgrades/q121-16/PHYSICAL_ACTION_EXPIRY_ADMISSION_REPORT.md) and
+[result](../docs/upgrades/q121-16/physical_action_expiry_admission_result.json).
+V6 admits the verified typed expiry-only profile and reconciles two separate
+product and FX settlements without a submitted order. General venue and
+imported/package lifetimes remain OPEN.
+
 **Full native linear expiry as physical exit evidence /2026-11-28UTC.**
 [Report](../docs/upgrades/q121-16/PHYSICAL_ACTION_EXPIRY_RECEIPTS_REPORT.md) and
 [result](../docs/upgrades/q121-16/physical_action_expiry_receipts_result.json).
