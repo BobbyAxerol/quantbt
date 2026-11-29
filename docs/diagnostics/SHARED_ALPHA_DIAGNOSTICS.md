@@ -305,6 +305,22 @@ operands block that result and remain visible beside any descriptive paired
 subset. This report uses the current grant and consumes zero confirmation
 looks. [RI cross-fit qualification](../upgrades/ri/ri-next-local-p09-crossfit-and-confirmation.md)
 
+The same reader accepts `quantbt.ri.crossfit_plan.v2` with a sealed
+`quantbt.ri.crossfit_evidence.v2` roster. Register a common opening
+capital, cost contract, currency and outcome horizon, an origin calendar,
+ordered outer blocks and an embargo. The evidence records each state's
+original availability and every candidate's disposition. Training uses
+only complete common-bank origins available strictly before each fit
+cutoff. The `asof_ns` option projects the report within the current
+grant without changing the registered fits.
+
+The multi-block report measures paired deletion sensitivity over the
+registered market blocks. `fixed_fit` holds the original selections
+fixed. `refit` reselects from the eligible earlier common bank. Both
+retain incomplete deletions and report ranges only with full support.
+These ranges summarize sensitivity to the registered deletions. The
+report does not assign coverage probabilities or claim policy outcomes.
+
 #### Bounded reduction of a retained Mode 5 bank
 
 Register `register_mode5_reduction(owner, study, archive_witness=...,

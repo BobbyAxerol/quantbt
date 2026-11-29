@@ -11,6 +11,7 @@ from ..regime_catalog import require_regime_catalog_sources
 
 
 PLAN = "quantbt.ri.crossfit_plan.v1"
+PLAN_V2 = "quantbt.ri.crossfit_plan.v2"
 EVIDENCE = "quantbt.ri.crossfit_evidence.v1"
 _PLAN = {"schema", "bank", "ledger", "partition", "metric", "candidates", "origins", "split_ns", "end_ns"}
 _ORIGIN = {"id", "start_ns", "end_ns", "state", "state_known_ns"}
@@ -102,7 +103,8 @@ def _evaluate(rows, static, by_state):
     return values
 
 
-def compare_crossfit(*, catalog, plan_ref, evidence_ref, access, maximum_rows=65_536, maximum_bytes=8*1024**2):
+def compare_crossfit(*, catalog, plan_ref, evidence_ref, access, maximum_rows=65_536, maximum_bytes=8*1024**2,
+                     asof_ns=None):
     require_diagnostic_access(access)
     integer(maximum_rows, "cross-fit row cap", minimum=1)
     integer(maximum_bytes, "cross-fit byte cap", minimum=1)
@@ -113,6 +115,17 @@ def compare_crossfit(*, catalog, plan_ref, evidence_ref, access, maximum_rows=65
         raise ResourceLimit("cross-fit byte budget exceeded")
     catalog.verify_current()
     plan = catalog.require_ref(plan_ref)
+    if isinstance(plan, dict) and plan.get("schema") == PLAN_V2:
+        from .crossfit_blocks import compare_crossfit_blocks
+
+        cutoff = access.cutoff_ns if asof_ns is None else integer(asof_ns, "cross-fit review cutoff")
+        if not plan_witness.ready_ns <= cutoff <= access.cutoff_ns:
+            raise PermissionError("cross-fit review cutoff must follow the registered plan and fit inside the grant")
+        return compare_crossfit_blocks(plan, catalog.require_ref(evidence_ref),
+            plan_ref=plan_ref, evidence_ref=evidence_ref, plan_witness=plan_witness,
+            evidence_witness=evidence_witness, asof_ns=cutoff, maximum_rows=maximum_rows, maximum_bytes=maximum_bytes)
+    if asof_ns is not None:
+        raise EvidenceError("an explicit review cutoff requires the multi-block cross-fit contract")
     bank, roster = _roster(plan, plan_witness, evidence_witness, maximum_rows)
     plan_id = Record.of(plan).identity
     split = plan["split_ns"]

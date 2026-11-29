@@ -141,14 +141,18 @@ def _features(row, plan, cutoff, after_seal):
 
 
 def _label(row, cutoff, window_end, seal):
-    if row["target"] == "NOT_SUPPLIED":
-        return None, "TARGET_NOT_SUPPLIED"
-    if row["target"] not in ("OBSERVED","FAILED") or type(row["label_ready_ns"]) is not int or not (
-            window_end <= row["label_ready_ns"] <= seal):
+    target = row["target"]
+    ready = row["label_ready_ns"]
+    if target == "NOT_SUPPLIED" and ready is None:
+        ready = seal
+    if target not in ("OBSERVED", "FAILED", "NOT_SUPPLIED") or type(ready) is not int or not (
+            window_end <= ready <= seal):
         raise ValueError("target maturity must follow the exact registered outcome window")
-    if row["label_ready_ns"] > cutoff:
+    if ready > cutoff:
         return None, "IMMATURE_TARGET"
-    if row["target"] == "FAILED":
+    if target == "NOT_SUPPLIED":
+        return None, "TARGET_NOT_SUPPLIED"
+    if target == "FAILED":
         return None, "FAILED_TARGET"
     candidate, anchor = row["candidate_return"], row["anchor_return"]
     if not _finite(candidate) or not _finite(anchor) or not isfinite(candidate - anchor):

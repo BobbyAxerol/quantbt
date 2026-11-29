@@ -99,12 +99,13 @@ class ResearchDecisionReport:
     record: Record
 
     @staticmethod
-    def compare_crossfit(*, catalog, plan_ref, evidence_ref, access, maximum_rows=65_536, maximum_bytes=8*1024**2):
+    def compare_crossfit(*, catalog, plan_ref, evidence_ref, access, maximum_rows=65_536, maximum_bytes=8*1024**2,
+                         asof_ns=None):
         """Compare frozen training choices on chronologically later retained outcomes."""
         from .crossfit import compare_crossfit
 
         return compare_crossfit(catalog=catalog, plan_ref=plan_ref, evidence_ref=evidence_ref, access=access,
-                                maximum_rows=maximum_rows, maximum_bytes=maximum_bytes)
+                                maximum_rows=maximum_rows, maximum_bytes=maximum_bytes, asof_ns=asof_ns)
 
     @staticmethod
     def review_migration(*, catalog, evidence_ref, access, budget=None):

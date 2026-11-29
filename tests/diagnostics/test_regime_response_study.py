@@ -156,6 +156,7 @@ def test_future_targets_features_and_failure_rows_preserve_known_prefix(tmp_path
     prefix = read_report(tmp_path / "prefix", plan, rows, scenarios, asof=316).data
     mutated = deepcopy(rows)
     mutated[23]["candidate_return"] = 7.
+    mutated[27].update(target="OBSERVED", candidate_return=.025, label_ready_ns=320)
     for row in mutated[29:]:
         row.update(features={"not_known": 99.}, candidate_return=17.)
     changed = read_report(tmp_path / "mutated", plan, mutated, scenarios, asof=316).data
@@ -163,13 +164,15 @@ def test_future_targets_features_and_failure_rows_preserve_known_prefix(tmp_path
         assert prefix[key] == changed[key]
     assert prefix["training"][-1] == dict(group_id="group-23", admitted=False, reason="IMMATURE_TARGET")
     assert prefix["evaluation"][2]["target_reason"] == "FAILED_TARGET"
-    assert prefix["evaluation"][3]["target_reason"] == "TARGET_NOT_SUPPLIED"
+    assert prefix["evaluation"][3]["target_reason"] == "IMMATURE_TARGET"
     assert prefix["evaluation"][4]["feature_reason"] == "FEATURES_UNAVAILABLE_AT_ORIGIN"
     assert prefix["evaluation"][4]["target_reason"] == "IMMATURE_TARGET"
     assert prefix["evaluation"][5]["target_reason"] == "ORIGIN_PENDING_AT_CUTOFF"
     assert prefix["evaluation"][5]["predictions"] == {}
     assert prefix["comparison"]["uncertainty"]["status"] == "INSUFFICIENT"
     assert prefix["model_sensitivity"]["coverage"] == 0
+    sealed = read_report(tmp_path / "sealed", plan, rows, scenarios).data
+    assert sealed["evaluation"][3]["target_reason"] == "TARGET_NOT_SUPPLIED"
 
 
 def test_fail_closed_on_role_source_clock_and_budget(tmp_path):

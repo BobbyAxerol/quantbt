@@ -3,8 +3,9 @@ from dataclasses import replace
 import pytest
 
 from quantbt.diagnostics import AccessPolicy, bind_regime_evidence_source
-from quantbt.diagnostics.apf.errors import EvidenceError
-from quantbt.diagnostics.decisions.crossfit import EVIDENCE, PLAN
+from quantbt.diagnostics.apf.errors import EvidenceError, ResourceLimit
+from quantbt.diagnostics.decisions.crossfit import EVIDENCE, PLAN, PLAN_V2
+from quantbt.diagnostics.decisions.crossfit_blocks import EVIDENCE_V2
 from quantbt.diagnostics.decisions.report import ResearchDecisionReport
 from quantbt.mode5.dossier.evidence import EvidenceCatalog, Source
 from quantbt.mode5.dossier.records import Record
@@ -75,3 +76,96 @@ def test_future_training_labels_and_reordered_roster_fail_closed(tmp_path):
     evidence["outcomes"].reverse()
     with pytest.raises(EvidenceError,match="frozen origin"):
         ResearchDecisionReport.compare_crossfit(**query(tmp_path,plan,evidence))
+
+
+def multiblock():
+    plan = dict(
+        schema=PLAN_V2, bank="registered-bank", ledger="ordered-trials", partition="observed-state-v1",
+        metric="net_simple_mean.v1", unknown_policy="STATIC_BASELINE", embargo_ns=1, min_train=2, min_state=1,
+        economics=dict(contract_id="matched-carry-net-cost", currency="USD", opening_capital=100., horizon_ns=8),
+        candidates=["base", "specialist"],
+        origins=[dict(id=str(i), start_ns=i*10, end_ns=i*10+8, market_block=f"market-{i//2}")
+                 for i in range(10)],
+        blocks=[dict(id=f"outer-{i}",fit_cutoff_ns=i*10,evaluation_ids=[str(i),str(i+1)]) for i in (4,6,8)],
+    )
+    outcomes = []
+    deltas = (.25,-.375,.125,-.5,-1.,.5,.5,-.25,.375,.25)
+    for i, (origin, delta) in enumerate(zip(plan["origins"], deltas, strict=True)):
+        base = 0. if i == 4 else .125
+        outcomes.append(dict(
+            origin_id=origin["id"], state=("A","B")[i%2], state_known_ns=i*10+1 if i==9 else i*10-1,
+            candidates=[
+                dict(id="base",status="COMPLETE",utility=base,available_ns=origin["end_ns"],source="anchor"),
+                dict(id="specialist",status="TERMINAL" if i==4 else "COMPLETE",utility=base+delta,
+                     available_ns=origin["end_ns"],source="challenger"),
+            ],
+        ))
+    return plan, dict(schema=EVIDENCE_V2,plan_id=Record.of(plan).identity,
+                      economics=dict(plan["economics"]),outcomes=outcomes)
+
+
+def read_blocks(path, plan, evidence, **options):
+    path.mkdir()
+    req = query(path,plan,evidence,end=98,ready=100)
+    return ResearchDecisionReport.compare_crossfit(**req,**options).data
+
+
+def test_multiblock_signed_terminal_and_paired_refit_sensitivity(tmp_path):
+    report = read_blocks(tmp_path/"exact",*multiblock())
+    first, second, third = report["blocks"]
+    assert first["state_winners"]["A"] == "specialist"
+    assert second["state_winners"]["A"] == third["state_winners"]["A"] == "base"
+    assert first["evaluation_rows"][0]["terminal_disposition"] == "CANDIDATE_TERMINAL_ANCHOR_SURVIVED"
+    last = third["evaluation_rows"][-1]
+    assert last["state"] == "UNKNOWN" and last["state_known_ns"] is None
+    assert last["anchor"] == last["challenger"] == "base"
+    assert report["summary"] == pytest.approx(
+        dict(registered=6,matched=6,full_origin_signed_gap=-1/6,common_mask_signed_gap=-1/6),
+    )
+    assert report["fixed_fit"]["range"] == pytest.approx([-.25,0.])
+    assert report["refit"]["range"] == pytest.approx([-.25,7/32])
+    assert report["refit"]["deletions"][2]["omitted_market_block"] == "market-2"
+    assert report["refit"]["deletions"][2]["full_origin_signed_gap"] == pytest.approx(7/32)
+
+
+def test_multiblock_earlier_review_is_invariant_to_future_outcomes_and_state(tmp_path):
+    plan, evidence = multiblock()
+    first = read_blocks(tmp_path/"one",plan,evidence,asof_ns=47)
+    evidence["outcomes"][4]["candidates"][1].update(status="MISSING",utility=None)
+    evidence["outcomes"][8]["state"] = "other"
+    later_revision = read_blocks(tmp_path/"two",plan,evidence,asof_ns=47)
+    assert later_revision["evidence_ref"] != first["evidence_ref"]
+    assert later_revision["blocks"] == first["blocks"]
+    assert [b["status"] for b in first["blocks"]] == ["FIT_READ","FIT_PENDING","FIT_PENDING"]
+    later = read_blocks(tmp_path/"observed",plan,evidence)
+    assert later["summary"]["registered"] == 6 and later["summary"]["matched"] == 4
+    assert later["summary"]["full_origin_signed_gap"] is None and later["refit"]["range"] is None
+    assert later["blocks"][0]["evaluation_rows"][0]["candidates"]["specialist"]["status"] == "MISSING"
+
+
+def test_multiblock_embargo_and_label_maturity_are_independent(tmp_path):
+    plan, evidence = multiblock()
+    plan["embargo_ns"] = 3
+    evidence["plan_id"] = Record.of(plan).identity
+    evidence["outcomes"][2]["candidates"][1]["available_ns"] = 40
+    report = read_blocks(tmp_path/"regulated",plan,evidence)
+    ledger = {r["origin_id"]:r["status"] for r in report["blocks"][0]["training"]}
+    assert ledger == {"0":"MATURE_COMMON_BANK","1":"MATURE_COMMON_BANK","2":"IMMATURE","3":"EMBARGOED"}
+    assert report["blocks"][1]["training"][2]["status"] == "MATURE_COMMON_BANK"
+    assert report["refit"]["status"] == "UNAVAILABLE" and report["refit"]["deletions"]
+
+
+def test_multiblock_requires_exact_capital_cutoff_and_order(tmp_path):
+    plan, evidence = multiblock()
+    with pytest.raises(PermissionError,match="fit inside the grant"):
+        read_blocks(tmp_path/"cutoff",plan,evidence,asof_ns=101)
+    with pytest.raises(ResourceLimit,match="rectangular row budget"):
+        read_blocks(tmp_path/"budget",plan,evidence,maximum_rows=19)
+    evidence["economics"]["opening_capital"] = 101.
+    with pytest.raises(EvidenceError,match="frozen economics"):
+        read_blocks(tmp_path/"capital",plan,evidence)
+    plan["blocks"][1]["evaluation_ids"].reverse()
+    evidence["economics"] = dict(plan["economics"])
+    evidence["plan_id"] = Record.of(plan).identity
+    with pytest.raises(EvidenceError,match="disjoint and follow"):
+        read_blocks(tmp_path/"order",plan,evidence)

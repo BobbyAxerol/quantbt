@@ -2069,6 +2069,31 @@
         "costs.matched": 1
       },
       "level": "SCOPED"
+    },
+    "full-closure-p06-crossfit": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p06-crossfit.json",
+      "receipt_sha256": "207c095ed9afaf6e8c0022cef29fcea2d0f369272c166671f02ebfda9e6059e8",
+      "source_artifact_pins": {
+        "baseline": {
+          "ri": "f6a8769f1fd5e0ad558a5dfd1865423a0f60647c",
+          "q121": "6a9eeff08f0b7bb121ebd1e356eb326b800cb3c6",
+          "source": "6d7b54ba5f5a40dbaf80296dfe9481de6215bf43",
+          "tree": "4ac3c40fc089dcfd163580d630e2503335c024c1"
+        },
+        "source_pack": "6c910decba79d2d1a03fd0b96b32b8c7653dfdf66e5c4ecf65cb0cf6ebc27048"
+      },
+      "path": "ResearchDecisionReport.compare_crossfit and compare_regime_representations",
+      "contract_profile": "Three development fits, six registered evaluation origins and five contiguous market deletion blocks",
+      "data_role": "synthetic chronological controls and separate retained development evidence",
+      "oracle": "Full signed gap -1/6. Frozen choices [-.25, 0], reselected [-.25, .21875]; later archive mutation leaves earlier prefix",
+      "observed": "151 cases on current integrated source and exact owner restoration readback",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_COMPLETE",
+        "steps.2.status": "SCOPED_PASS",
+        "verification.tests": 151,
+        "crossfit.outer_blocks": 3
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -3506,7 +3531,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "local-closure-4x5-installed"
+        "local-closure-4x5-installed",
+        "full-closure-p06-crossfit"
       ],
       "open_items": {
         "owners": [
@@ -3519,7 +3545,8 @@
           "ri-07-evidence-report"
         ],
         "response_scope": "Matched full-source and label-response contrasts are verified for one fixed interaction; feature and response residual segmentation and similarity with original policy outcomes remain open.",
-        "installed_local_closure_scope": "Six feature-selected neighbors at weight .75, prediction .02. Injected target error .07 changes the mature residual and leaves weights and prediction invariant."
+        "installed_local_closure_scope": "Six feature-selected neighbors at weight .75, prediction .02. Injected target error .07 changes the mature residual and leaves weights and prediction invariant.",
+        "current_chronology_scope": "Missing response target status respects original availability. Missing-to-observed label revision with readiness after cutoff keeps the entire earlier semantic output."
       }
     },
     {
@@ -6843,7 +6870,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "next-local-chronological-crossfit"
+        "next-local-chronological-crossfit",
+        "full-closure-p06-crossfit"
       ],
       "open_items": {
         "owners": [
@@ -6856,7 +6884,8 @@
         },
         "prior_open_receipts": [
           "ri-06-evidence-report"
-        ]
+        ],
+        "current_chronology_scope": "Exact signed multi-block development cross-fit maintains terminal and missing origins, past maturity, embargo and predeclared common bank. Reports conditional and reselected ranges."
       },
       "guide_gate": "P1",
       "crossfit_scope": "One frozen chronological development split. Authentic broader Mode 5 labels and separate confirmation remain open."
