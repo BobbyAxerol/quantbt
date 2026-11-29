@@ -2222,6 +2222,43 @@
         "owner.raw_market_archives_read_by_ri": 0
       },
       "level": "REUSE"
+    },
+    "q121-81-authorized-late-linear-expiry-restatement": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-81.json",
+      "receipt_sha256": "52bfc1ff865dfee19227b278370f4860b0d1e8b20952bf4685f9a05073473911",
+      "source_artifact_pins": {
+        "baseline": {
+          "q121": "5769c1e8d3d9916a9386fd337d10de88c75503b0",
+          "source": "4b4f573cea11a57bb284a4941f96ff78964efd5f",
+          "tree": "e1dff1bd7e9005756bb24850bbb9a4db2d4536d5"
+        },
+        "artifacts": {
+          "wheel": "627516ffdf77fc9a906e7f75efe398ca52ae6b4b73ed0345ce74c92cc8c1b11f",
+          "sdist": "80cba11a881230868289b2cced6d6ec160d1e9bafdf532d92a3da815eaef2a05",
+          "sdist-wheel": "627516ffdf77fc9a906e7f75efe398ca52ae6b4b73ed0345ce74c92cc8c1b11f"
+        }
+      },
+      "path": "Recorded V6 linear expiry, native outstanding claim and authorized recorded fill correction",
+      "contract_profile": "Q121 /81 isolated and pooled cross linear product restatement",
+      "data_role": "Q121 producer-scope actual native test books and synthetic installed posting checks",
+      "oracle": "As-known claim 16 or 10 with payment 5 or 8 at 19. Authorized restatement at 22 leaves receivable 3 or payable 3; final payments reconcile to 8 or 5.",
+      "observed": "Twelve terminal books preserve original payments and funding. Both installed consumers enforce claim-bucket and capability rules.",
+      "level": "REUSE",
+      "exact_receipt_pointers": {
+        "status": "QUALIFIED_LOCAL_81_BOTH_DISTRIBUTIONS_RELEASE_GATED",
+        "tests.source.passed": 204,
+        "tests.wheel.passed": 204,
+        "tests.sdist-wheel.passed": 204,
+        "owner_terminal.retained.fresh_native_books": 48,
+        "owner_terminal.retained.terminal_restored_books": 12,
+        "owner_terminal.retained.physical_replays": 0,
+        "owner_terminal.payment_reconciliation_input_pins": 96,
+        "owner_terminal.payment_reconciliation.wheel/cross/receivable.final_signed_payment": 3,
+        "owner_terminal.payment_reconciliation.wheel/cross/payable.final_signed_payment": -3,
+        "owner_terminal.delayed_compensation.calls": 6,
+        "q121_native.wheel.receipt_controls.wrong_posting": "REJECTED",
+        "q121_native.sdist-wheel.receipt_controls.wrong_posting": "REJECTED"
+      }
     }
   },
   "requirements": [
@@ -2951,7 +2988,8 @@
         "transition",
         "funded-linear-settlement",
         "q121-78-imported-reporting-debt",
-        "q121-79-imported-foreign-debt"
+        "q121-79-imported-foreign-debt",
+        "q121-81-authorized-late-linear-expiry-restatement"
       ],
       "open_items": {
         "owners": [
@@ -2965,7 +3003,8 @@
         ],
         "native_lifecycle_scope": "Original scoped controls. Joint funded opportunity and intent roster, corrected payments and broader profiles remain open.",
         "imported_debt_owner_scope": "Owner-only reporting-currency principal/interest, paid receipt and opening baseline are authenticated. Other currencies, broader producer populations and exact RI source-bound review remain open.",
-        "imported_foreign_debt_owner_scope": "The owner foreign-currency instrument and FX profile authenticates principal, accrued and paid interest, opening baseline and actual close receipt. Wider producer populations, actor-scoped cutoff-24 authority and other FX profiles remain open."
+        "imported_foreign_debt_owner_scope": "The owner foreign-currency instrument and FX profile authenticates principal, accrued and paid interest, opening baseline and actual close receipt. Wider producer populations, actor-scoped cutoff-24 authority and other FX profiles remain open.",
+        "late_linear_expiry_producer_scope": "Original funding and product payment are retained while the scoped corrected claim clears once. Wider funding, debt and option treatment remains open."
       }
     },
     {
@@ -7703,7 +7742,8 @@
         "funded-linear-settlement",
         "next-local-original-economics",
         "q121-78-imported-reporting-debt",
-        "q121-79-imported-foreign-debt"
+        "q121-79-imported-foreign-debt",
+        "q121-81-authorized-late-linear-expiry-restatement"
       ],
       "open_items": {
         "owners": [
@@ -7721,7 +7761,8 @@
         "native_lifecycle_scope": "Original scoped controls. Joint funded opportunity and intent roster, corrected payments and broader profiles remain open.",
         "cost_size_scope": "Funding estimate, entitlement/receipt, final payment and original recognized currency counts stay separate.",
         "imported_debt_owner_scope": "Owner-only reporting-currency principal/interest, paid receipt and opening baseline are authenticated. Other currencies, broader producer populations and exact RI source-bound review remain open.",
-        "imported_foreign_debt_owner_scope": "The owner foreign-currency instrument and FX profile authenticates principal, accrued and paid interest, opening baseline and actual close receipt. Wider producer populations, actor-scoped cutoff-24 authority and other FX profiles remain open."
+        "imported_foreign_debt_owner_scope": "The owner foreign-currency instrument and FX profile authenticates principal, accrued and paid interest, opening baseline and actual close receipt. Wider producer populations, actor-scoped cutoff-24 authority and other FX profiles remain open.",
+        "late_linear_expiry_producer_scope": "Original recognition and partial payment stay fixed. Only the outstanding claim changes at correction, before the observed final payment. Broader RI settlement populations remain open."
       },
       "guide_gate": "P0"
     },
@@ -8057,7 +8098,8 @@
       "evidence": [
         "apf-screen",
         "two-axis-checkpoint",
-        "next-local-stage-discrepancy"
+        "next-local-stage-discrepancy",
+        "q121-81-authorized-late-linear-expiry-restatement"
       ],
       "open_items": {
         "owners": [
@@ -8076,7 +8118,8 @@
           "ri-02-quick-report",
           "ri-11-quick-report"
         ],
-        "axis_scope": "Four/eight-hour calendar and hard-state confirmation qualify. Other state estimators and broader provider/resume tuples remain open."
+        "axis_scope": "Four/eight-hour calendar and hard-state confirmation qualify. Other state estimators and broader provider/resume tuples remain open.",
+        "late_linear_expiry_producer_scope": "The early and restated owner books preserve distinct evidence and clocks. Current RI endpoint and actual producer profiles beyond this scoped restatement remain open."
       },
       "guide_gate": "P1",
       "stage_bridge_scope": "Bounded retained native correction and synthetic full chain. Original actor decision and earlier telemetry, carry and marks remain open."
