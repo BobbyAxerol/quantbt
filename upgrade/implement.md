@@ -64704,6 +64704,37 @@ scratch. Phase 11 local frozen-protocol rehearsal has advance approval.
 [Phase report](../docs/upgrades/ri/ri-full-closure-p10-usability.md) ·
 [Machine receipt and reviewer handoff](../docs/upgrades/ri/ri-full-closure-p10-usability.json)
 
+**Phase 10 recognition and settlement admission on /81.** Continue step
+48 on RI `f45e971` and Q121 terminal `5769c1e`. Use the Phase 12
+admitted owner books and delayed-receipt archive to build an exact
+reviewer witness for the recognition × settlement interaction. Verify
+the availability prefix, operation-level cash and realized PnL
+postings, and the distinct later closure clocks. Retain both balance
+signs, margin profiles and all three distribution consumers. Preserve
+the six-pilot handoff at its original scope and date. The in-flight
+imported-product recovery boundary remains Q121-owned. RI owns the
+reviewer witness and its evidence-to-claim join. The shared plan hunks
+are disjoint. Use one worker, 256 MiB RSS, 90 seconds per command,
+4 MiB incremental and retained disk, and a 5 GiB reserve. The cleanup
+inventory has zero install, extraction, build or scratch paths.
+Preserve exact archive bytes and both verification and failure logs.
+This archive check uses existing access. The real pilot comparator
+and independent review retain their owner gates.
+[Pilot interaction guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12)
+
+**Phase 10 recognition and settlement exit on /81.** The step 48 owner
+control witness passed 12 book chains, 96 availability-bound cash
+states and 18 delayed client-receipt rows. Recognition and revision
+change realized economics. Both payments move balances without a second
+realized posting. The late fill correction retains economic clock 5 and
+first appears at availability clock 22. The separate receipt control
+holds balances constant while reported actions close at 33 and 34.
+Cleanup reverified 106 inputs with zero scratch. The actual carry pilot
+account/context, same-hedge comparison and independent review remain
+open with Q121, the strategy owner and the reviewer.
+[Witness report](../docs/upgrades/ri/ri-full-closure-p10-recognition-settlement-81.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p10-recognition-settlement-81.json)
+
 <a id="ri-full-closure-p11"></a>
 #### Phase 11 — RI-F frozen independent confirmation
 
@@ -65184,8 +65215,10 @@ three bounded development proposals. Steps 38–39 stay gated for exact
 evidence and approvals. Phase 9 qualifies bounded intake, retained
 response, diagnostic cache and frozen reducer controls. Current live
 workload qualification remains at 43–45. Phase 10 qualifies the installed
-dossier consumers and six scoped original pilot handoffs. Remaining
-actual pilot evidence and independent usability stay at 48 and 50.
+dossier consumers and six scoped original pilot handoffs. The /81
+follow-up binds the recognition and settlement control to exact native
+postings and receipt clocks. Remaining actual pilot evidence and
+independent usability stay at 48 and 50.
 Phase 11 qualifies the frozen metadata and local rehearsal, with zero
 real looks and steps 53–54 gated. Phase 12 qualifies all three local
 core consumers and the applicable native pair on the /81 tuple.
@@ -65206,6 +65239,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 8 report](../docs/upgrades/ri/ri-full-closure-p08-admission.md) ·
 [Phase 9 report](../docs/upgrades/ri/ri-full-closure-p09-runtime.md) ·
 [Phase 10 report](../docs/upgrades/ri/ri-full-closure-p10-usability.md) ·
+[Phase 10 /81 recognition and settlement witness](../docs/upgrades/ri/ri-full-closure-p10-recognition-settlement-81.md) ·
 [Phase 11 report](../docs/upgrades/ri/ri-full-closure-p11-confirmation.md) ·
 [Phase 12 report](../docs/upgrades/ri/ri-full-closure-p12-acceptance.md) ·
 [Phase 12 /73 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-73.md) ·
