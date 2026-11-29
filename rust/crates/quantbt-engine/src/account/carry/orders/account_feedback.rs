@@ -35,6 +35,7 @@ impl CarrySessionV1 {
         if self.order_execution.is_none() {
             return self.account.commit(preview, FinancialFaultV1::None).map(|_| ());
         }
+        self.validate_revised_reduce_only(&preview)?;
         let effects = preview.effects(&self.account)?;
         if effects.balances.is_empty() && effects.positions.is_empty() {
             self.account.commit(preview, FinancialFaultV1::None)?;

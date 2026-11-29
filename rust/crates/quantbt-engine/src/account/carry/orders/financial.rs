@@ -143,6 +143,7 @@ impl CarrySessionV1 {
         if packet.clock_dispatches != self.clock.dispatched_count() {
             return Err(FinancialErrorV1::StalePreview);
         }
+        self.validate_revised_reduce_only(&packet.preview)?;
         let (_, effects) = self
             .account
             .commit_observed(packet.preview, FinancialFaultV1::None)?;

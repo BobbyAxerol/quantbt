@@ -185,13 +185,17 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
 
     from .order_risk_observations import RecordedOrderRiskObservationPlanV1
     orders = request.order_bundle
-    if orders is not None and (orders.recorded_reports
-            or type(orders.risk_observation_plan) is RecordedOrderRiskObservationPlanV1):
+    recorded_orders = orders is not None and (bool(orders.recorded_reports)
+        or type(orders.risk_observation_plan) is RecordedOrderRiskObservationPlanV1)
+    if orders is not None and (recorded_orders or any(op.kind == "correction" for op in request.operations)):
         from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
         # Runtime capability checks leave the original envelope and retained
         # request identities usable for historical audit and result readback.
+        integrity_capabilities = ('order_revised_reduce_integrity_v1',)
+        if recorded_orders:
+            integrity_capabilities = ('order_recorded_limit_and_reduce_integrity_v1', *integrity_capabilities)
         require_native_boundary(BoundaryHandshakeV1(
-            required_capabilities=('order_recorded_limit_and_reduce_integrity_v1',)), native)
+            required_capabilities=integrity_capabilities), native)
 
     if product_revision_requirements:
         validate_product_revision_native(native)

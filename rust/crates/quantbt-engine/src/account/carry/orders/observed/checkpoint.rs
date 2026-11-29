@@ -1,5 +1,5 @@
 //! Check a recorded prefix using retained authority before publishing a restore.
-use super::binding::{recorded_reduction_fits, validate_recorded_limit};
+use super::{binding::validate_recorded_limit, super::quantities::reduction_fits};
 use crate::{
     account::{carry::*, native_currency::*},
     orders::{execution_v1::OrderActionV1, lifecycle_v1::ReportAdmissionV1},
@@ -38,7 +38,7 @@ impl CarrySessionV1 {
         }
         for posting in &self.account.position_postings {
             if let Some((key, lots)) = reductions.remove(&posting.operation_id)
-                && (posting.key != key || !recorded_reduction_fits(posting.before.lots, lots)
+                && (posting.key != key || !reduction_fits(posting.before.lots, lots)
                     || posting.before.lots.checked_add(lots) != Some(posting.after.lots))
             {
                 return Err(FinancialErrorV1::InvalidInput("recorded reduce-only checkpoint execution exceeded the owned position"));
@@ -47,6 +47,6 @@ impl CarrySessionV1 {
         if !reductions.is_empty() {
             return Err(FinancialErrorV1::InvalidInput("recorded reduce-only checkpoint execution lacks its position posting"));
         }
-        Ok(())
+        self.validate_revised_reduce_only_checkpoint()
     }
 }

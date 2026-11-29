@@ -4,6 +4,10 @@ use crate::{
     orders::execution_v1::*,
 };
 
+pub(super) fn reduction_fits(before: i64, signed_lots: i64) -> bool {
+    before.signum() == -signed_lots.signum() && before.unsigned_abs() >= signed_lots.unsigned_abs()
+}
+
 impl CarrySessionV1 {
     pub(super) fn order_binding(
         &self,

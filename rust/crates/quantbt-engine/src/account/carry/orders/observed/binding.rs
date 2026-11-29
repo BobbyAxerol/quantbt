@@ -1,3 +1,4 @@
+use super::super::quantities::reduction_fits;
 use crate::{
     account::{carry::*, native_currency::*},
     orders::{execution_v1::*, lifecycle_v1::*},
@@ -137,7 +138,7 @@ impl CarrySessionV1 {
                 // Publication may lag the order's economic terminal boundary.
                 // An original reduce-only fill still cannot open or reverse
                 // the position at the native financial commit frontier.
-                if !recorded_reduction_fits(position, i64::from(order.place.side) * lots) {
+                if !reduction_fits(position, i64::from(order.place.side) * lots) {
                     return invalid("recorded reduce-only execution exceeds the current owned position");
                 }
             }
@@ -220,10 +221,6 @@ pub(super) fn validate_recorded_limit(
         return invalid("recorded execution price violates accepted order limit");
     }
     Ok(())
-}
-
-pub(super) fn recorded_reduction_fits(before: i64, signed_lots: i64) -> bool {
-    before.signum() == -signed_lots.signum() && before.unsigned_abs() >= signed_lots.unsigned_abs()
 }
 
 fn fee_totals(fees: &[FinancialFeeV1]) -> FinancialResult<BTreeMap<CurrencyId, i64>> {

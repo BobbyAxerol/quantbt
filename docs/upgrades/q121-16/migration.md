@@ -1,6 +1,14 @@
 # Q121 Candidate Migration And Capability Boundaries
 
 
+## Native corrected fills and owned reduce-only integrity /73
+
+Recorded order reports, recorded stream restore and raw correction
+with orders require `order_revised_reduce_integrity_v1`. Preserve the
+original tape and provide coherent ownership when corrections overlap exits.
+[Report](REVISED_REDUCE_ONLY_INTEGRITY_REPORT.md) and [result](revised_reduce_only_integrity_result.json).
+
+
 ## Native V6 imported-product trading boundaries /72
 
 Use the original profile in the trading owner or a full-state restore.

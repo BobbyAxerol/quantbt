@@ -57354,6 +57354,12 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native corrected fills and owned reduce-only integrity /73.**
+Native position corrections validate all affected owned reduce-only fills at
+their restated inventory before committing. The audited restore validates
+the revised position postings before publishing state.
+[Report](../docs/upgrades/q121-16/REVISED_REDUCE_ONLY_INTEGRITY_REPORT.md) and [result](../docs/upgrades/q121-16/revised_reduce_only_integrity_result.json).
+
 **Native V6 imported-product trading boundaries /72.**
 V6 imported action histories retain prior native product cutoffs and closed
 positions across owner boundaries. The report rejects an expired instrument fill

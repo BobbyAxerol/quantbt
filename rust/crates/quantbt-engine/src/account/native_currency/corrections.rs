@@ -48,6 +48,10 @@ impl FinancialAccountV1 {
             return Err(FinancialErrorV1::UnsupportedCorrection);
         }
         replacements.insert(target, replacement.clone());
+        let position_key = match replacement.kind {
+            FinancialOperationKindV1::PositionFill { account, instrument, .. } => Some((account, instrument)),
+            _ => None,
+        };
         let mut restated = FinancialAccountV1::new(
             Arc::clone(&self.plan),
             self.opening.clone(),
@@ -61,7 +65,7 @@ impl FinancialAccountV1 {
                 .get(&original.operation_id)
                 .unwrap_or(original)
                 .clone();
-            if let Some(key) = journal.settlement_reprice_key
+            if let Some(key) = position_key
                 && matches!(fact.kind, FinancialOperationKindV1::PositionFill { account, instrument, lots, .. }
                     if (account, instrument) == key && lots != 0) {
                 journal.restated_fill_positions.push((fact.clone(),

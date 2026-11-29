@@ -1,6 +1,14 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
 
+## Native corrected fills and owned reduce-only integrity /73
+
+Native position corrections validate all affected owned reduce-only fills at
+their restated inventory before committing. The audited restore validates
+the revised position postings before publishing state.
+[Report](REVISED_REDUCE_ONLY_INTEGRITY_REPORT.md) and [result](revised_reduce_only_integrity_result.json).
+
+
 ## Native V6 imported-product trading boundaries /72
 
 V6 imported action histories retain prior native product cutoffs and closed

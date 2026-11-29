@@ -388,3 +388,10 @@ V6 imported action histories retain prior native product cutoffs and closed
 positions across owner boundaries. The report rejects an expired instrument fill
 and preserves calculation from a distinct live instrument.
 [Report](IMPORTED_PRODUCT_LIFECYCLE_REPORT.md) and [result](imported_product_lifecycle_result.json).
+
+### Native corrected fills and owned reduce-only integrity /73
+
+Native position corrections validate all affected owned reduce-only fills at
+their restated inventory before committing. The audited restore validates
+the revised position postings before publishing state.
+[Report](REVISED_REDUCE_ONLY_INTEGRITY_REPORT.md) and [result](revised_reduce_only_integrity_result.json).
