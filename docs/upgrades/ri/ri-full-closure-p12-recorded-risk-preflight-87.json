@@ -1,0 +1,184 @@
+{
+  "budget": {
+    "max_seconds": 120,
+    "peak_rss_bytes": 536870912,
+    "reserve_bytes": 5368709120,
+    "retained_bytes": 8388608,
+    "workers": 1
+  },
+  "cleanup": {
+    "actual_free_delta_bytes": 0,
+    "after": {
+      "free_bytes": 5871398912,
+      "free_inodes": 5639900
+    },
+    "before": {
+      "free_bytes": 5871398912,
+      "free_inodes": 5639901
+    },
+    "inventory": [],
+    "peak_rss_bytes": 22851584,
+    "preserved_pins": 48,
+    "remaining_scratch_bytes": 0,
+    "removed": [],
+    "status": "PASS"
+  },
+  "direct_native": [
+    {
+      "cash": [
+        423,
+        0,
+        201,
+        0
+      ],
+      "cross": false,
+      "due": [
+        0,
+        7
+      ],
+      "horizons": [
+        35,
+        45
+      ],
+      "physical_fills": 2
+    },
+    {
+      "cash": [
+        423,
+        0,
+        201,
+        0
+      ],
+      "cross": true,
+      "due": [
+        0,
+        7
+      ],
+      "horizons": [
+        35,
+        45
+      ],
+      "physical_fills": 2
+    }
+  ],
+  "earlier_ri_attempts": [
+    "python3.10 missing hashlib.file_digest",
+    "earlier producer package freeze no longer matches source"
+  ],
+  "financial_runs": 0,
+  "independent_looks": 0,
+  "installs": 0,
+  "optimizer_runs": 0,
+  "original_checkpoint_count": 4,
+  "original_policy_comparator": {
+    "maintenance_per_account": [
+      10,
+      40
+    ],
+    "pooled_maintenance": [
+      20,
+      80
+    ]
+  },
+  "parent_terminal": "4f114babbb7c946815ee93559da036913f4d8079",
+  "producer_artifacts": {
+    "sdist": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/imported-risk-profile-continuity-87/producer-qualified/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "2b830cac55bd4447ba37e36851838fd4bdf5339e73426da9e401eb686cb88ccc"
+    },
+    "sdist-wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/imported-risk-profile-continuity-87/producer-qualified/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "fbf24e569f44f0d0344addd42fc740144d9e738f6fc36b6b91699c9d4a8810e4"
+    },
+    "wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/imported-risk-profile-continuity-87/producer-qualified/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "fbf24e569f44f0d0344addd42fc740144d9e738f6fc36b6b91699c9d4a8810e4"
+    }
+  },
+  "producer_native_elf": "391385983c485a5d9f1c98156c5c8851cab042874842896a48a6eead1f491ba0",
+  "producer_native_wheel": "b1b1aa7e05bbbd311da1ba5818233d0a1ddb1d282960112847f7043156d48ae8",
+  "producer_python_changes": {
+    "quantbt/core/financial_fx_knowledge.py": [
+      "7ae0628f3920e2012028923417e96b19d6a09fa68636d55a55e3922d6e523ff0",
+      "55f4728d6d3183d49bf4ef01a62f8afa797c090ac00b4397afe2e9cba1029342"
+    ],
+    "quantbt/core/order_risk_observations.py": [
+      "eb17adc5590fe9f722f0c92d4b02bed4ec7a8fb53a355cc326d769b2a091b0bf",
+      "fbab4a558e60d50301058fca230407295373f1d080937e7a25d4185a66496a38"
+    ]
+  },
+  "producer_receipt_statuses": {
+    "build-core-import-risk-policy-02": [
+      "PASS",
+      "PASS exact local core wheel/sdist/derived wheel"
+    ],
+    "focused-source-02": [
+      "FAIL_RETAINED",
+      "3 failed, 65 passed"
+    ],
+    "public-cold-sdist-wheel-02": [
+      "PASS",
+      "PASS four original imported margin checkpoint cases, sdist-wheel"
+    ],
+    "public-cold-source-02": [
+      "PASS",
+      "PASS four original imported margin checkpoint cases, source"
+    ],
+    "public-cold-wheel-02": [
+      "PASS",
+      "PASS four original imported margin checkpoint cases, wheel"
+    ],
+    "public-direct-risk-02": [
+      "PASS",
+      "PASS two native direct final-risk cases"
+    ],
+    "public-risk-smoke-01": [
+      "FAIL_RETAINED",
+      "1 failed, 2 passed"
+    ],
+    "public-risk-smoke-02": [
+      "FAIL_RETAINED",
+      "2 failed, 2 passed"
+    ],
+    "public-risk-smoke-03": [
+      "PASS",
+      "4 passed"
+    ],
+    "public-risk-smoke-04": [
+      "PASS",
+      "4 passed"
+    ]
+  },
+  "producer_rust_changes": [
+    "rust/crates/quantbt-engine/src/account/carry/orders/risk/live_v2.rs"
+  ],
+  "q121_after": "4f114babbb7c946815ee93559da036913f4d8079",
+  "q121_before": "4f114babbb7c946815ee93559da036913f4d8079",
+  "qualified_role_dispositions": {
+    "sdist-wheel": {
+      "new_fills_after_restore": 0,
+      "refused_before_restore": 2,
+      "restored": 2
+    },
+    "source": {
+      "new_fills_after_restore": 0,
+      "refused_before_restore": 2,
+      "restored": 2
+    },
+    "wheel": {
+      "new_fills_after_restore": 0,
+      "refused_before_restore": 2,
+      "restored": 2
+    }
+  },
+  "ri": "1cf155e19f0d3483fae2fa0febde4e1a15f1291b",
+  "schema": "quantbt.ri.phase12.recorded_risk_preflight87.v1",
+  "status": "PASS_SCOPED_READBACK_NO_TERMINAL_ADMISSION",
+  "terminal_present_at_close": false,
+  "verify_files": {
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-019-risk-continuity-87/preflight-312.log": "9c4eff69ac4d25c8384c94d9a332107a483d7d503682bf3fce93c64130a69952",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-019-risk-continuity-87/preflight-qualified.log": "b1795fa40ae63e7d8b2d3dde9437d8de3ebc2d70ae0ea6c8a6c5e7fc6f33542f",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-019-risk-continuity-87/preflight-result.json": "c529c30e06c15333599f3c23358718db58f342e9ad9cfc1bc30ae300fc0e6199",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-019-risk-continuity-87/preflight.log": "1fa8d1467d3f0f358ddff9f04e163b1c3474783859a8ad1757cb2fcb1c677624"
+  }
+}

@@ -65853,6 +65853,27 @@ remain open.
 [Installed /86 report](../docs/upgrades/ri/ri-full-closure-p12-installed-86.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-86.json)
 
+**Phase 12 /87 recorded-risk readback.** Continue steps 56–58 from
+RI `1cf155e` and Q121 /86 terminal `4f114ba`. The in-flight /87
+`FinancialFxKnowledgeV1.validate_successor_opening` and
+`validate_recorded_order_risk_continuity` change the producer opening
+contract. The native `live_v2.rs` report owns the elapsed liquidity
+horizons. Q121 owns those changes. RI owns the scoped metadata readback
+and later consumer checks. Shared plan hunks are disjoint. Admit Q121
+first after its terminal, then compose RI and rerun affected source
+and installed gates, including marks, FX, opening frontier, recorded
+risk, collateral, liquidity and prior controls. The readback used one
+worker, 512 MiB RSS, 120 seconds, 8 MiB retained disk, a 5 GiB reserve,
+and an empty scratch inventory. It verified the revised wheel and sdist
+members, the exact native ELF and four original packets across all
+three producer roles. Each role restored two and refused two, with
+zero new fills on the restored packets. Two direct native results
+retain their fills, seven-unit future liability and rolled horizons.
+Cleanup reverified 48 pins and zero scratch. The /87 terminal was absent.
+The /86 package remains current. No new run or delivery gate was opened.
+[Recorded-risk readback](../docs/upgrades/ri/ri-full-closure-p12-recorded-risk-preflight-87.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-recorded-risk-preflight-87.json)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
