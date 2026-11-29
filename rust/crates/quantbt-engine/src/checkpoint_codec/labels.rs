@@ -1393,6 +1393,7 @@ const LABELS: &[&str] = &[
     "recorded execution definition revision mismatch",
     "recorded execution financial identity/clock",
     "recorded execution lacks order within the accepted revision timestamp",
+    "recorded execution lacks order within the filled terminal timestamp",
     "recorded execution refers to a rejected order",
     "recorded executions require explicit fee-volume/definition revision reconciliation",
     "recorded quote-budget executions require a qualified source unit contract",

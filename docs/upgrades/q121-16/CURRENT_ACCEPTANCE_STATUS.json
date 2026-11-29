@@ -13119,6 +13119,16 @@
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
+  "recorded_filled_terminal_frontier": {
+    "full_inherited_custody_passed": false,
+    "general_status": "OPEN",
+    "report": "RECORDED_FILLED_TERMINAL_FRONTIER_REPORT.md",
+    "result": "recorded_filled_terminal_frontier_result.json",
+    "result_sha256": "96501bfe2150648b0856809bb9638940c811f484d8fb47a265cc088f28d1df60",
+    "scope": "SCOPED_NATIVE_RECORDED_FILLED_TERMINAL_FRONTIER_PASS",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "recorded_late_product_restatement": {
     "general_status": "OPEN",
     "report": "RECORDED_LATE_PRODUCT_RESTATEMENT_REPORT.md",

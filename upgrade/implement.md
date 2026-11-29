@@ -57354,6 +57354,10 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native recorded filled-terminal frontier /92.**
+Native recorded orders require proven economic priority for a new same-time fill after an order is filled. Restore rejects a previously booked uncertified tie after a bust. A known earlier fill and the authorized correction keep their actual accounting.
+[Report](../docs/upgrades/q121-16/RECORDED_FILLED_TERMINAL_FRONTIER_REPORT.md) and [result](../docs/upgrades/q121-16/recorded_filled_terminal_frontier_result.json).
+
 **Owned recorded amendment receipts /91.**
 Recorded V6 outcomes accept owned linear reduce-only lot amendments. Native acceptance, actual money and independent client receipts determine completion after partial fills and fresh restore under isolated and pooled cross gross margin.
 [Report](../docs/upgrades/q121-16/OWNED_RECORDED_AMENDMENT_RECEIPTS_REPORT.md) and [result](../docs/upgrades/q121-16/owned_recorded_amendment_receipts_result.json).

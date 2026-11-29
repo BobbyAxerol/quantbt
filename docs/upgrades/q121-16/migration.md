@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native recorded filled-terminal frontier /92
+
+Use the current core and native binary advertising `order_recorded_filled_terminal_frontier_v1`. Keep original chronology for a fill received after completion. Previously booked ambiguous fills require authoritative source evidence before rebuilding a current ledger.
+[Report](RECORDED_FILLED_TERMINAL_FRONTIER_REPORT.md) and [result](recorded_filled_terminal_frontier_result.json).
+
 ## Owned recorded amendment receipts /91
 
 Retain the earlier reduce-only placement, the owned lot amendment, the accepted revision on each execution and its original client receipt. Use the current core with the native recorded revision capability. The outcome clock follows actual completion and receipt delivery.

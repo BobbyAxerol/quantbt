@@ -59,17 +59,20 @@ impl CarrySessionV1 {
             ReportAdmissionV1::AuthorizedCorrection { previous } => previous,
             _ => report.id,
         };
-        native_report.economic_ordinal = match old
+        let previous = old
             .lifecycle
             .report_history()
             .iter()
-            .find(|row| row.report.id == ordinal_source)
-        {
+            .find(|row| row.report.id == ordinal_source);
+        native_report.economic_ordinal = match previous {
             Some(old) => old.report.economic_ordinal,
             None if event.economic_at == event.available_at => Some(self.order_ordinal()?),
             None => None,
         };
         validate_recorded_revision_frontier(&old, &native_report)?;
+        if matches!(admission, ReportAdmissionV1::Original) && previous.is_none() {
+            validate_recorded_filled_frontier(&old, &native_report)?;
+        }
         let mut next = old.clone();
         let effect = next
             .lifecycle
@@ -400,6 +403,23 @@ fn validate_recorded_revision_frontier(
     {
         return Err(FinancialErrorV1::InvalidInput(
             "recorded execution lacks order within the accepted revision timestamp",
+        ));
+    }
+    Ok(())
+}
+
+fn validate_recorded_filled_frontier(
+    order: &NativeOrderV1,
+    report: &ExecutionReportV1,
+) -> FinancialResult<()> {
+    if let LifecycleV1::Terminal(terminal) = order.lifecycle.lifecycle()
+        && terminal.reason == TerminalReasonV1::Filled
+        && report.times.economic == terminal.times.economic
+        && !matches!((report.economic_ordinal, terminal.economic_ordinal),
+            (Some(executed), Some(filled)) if executed < filled)
+    {
+        return Err(FinancialErrorV1::InvalidInput(
+            "recorded execution lacks order within the filled terminal timestamp",
         ));
     }
     Ok(())

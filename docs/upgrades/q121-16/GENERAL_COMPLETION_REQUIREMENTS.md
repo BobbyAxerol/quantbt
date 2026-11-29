@@ -500,3 +500,8 @@ R1, R2, R2B, R4, R5, R8 and R10 receive scoped evidence. The audited native reco
 
 R1, R2, R2B, R3, R5, R8 and R10 receive scoped evidence. Recorded V6 outcomes accept owned linear reduce-only lot amendments. Native acceptance, actual money and independent client receipts determine completion after partial fills and fresh restore under isolated and pooled cross gross margin.
 [Report](OWNED_RECORDED_AMENDMENT_RECEIPTS_REPORT.md) and [result](owned_recorded_amendment_receipts_result.json).
+
+### Native recorded filled-terminal frontier /92
+
+R1, R2, R2B, R3, R5, R8 and R10 receive scoped evidence. Native recorded orders require proven economic priority for a new same-time fill after an order is filled. Restore rejects a previously booked uncertified tie after a bust. A known earlier fill and the authorized correction keep their actual accounting.
+[Report](RECORDED_FILLED_TERMINAL_FRONTIER_REPORT.md) and [result](recorded_filled_terminal_frontier_result.json).

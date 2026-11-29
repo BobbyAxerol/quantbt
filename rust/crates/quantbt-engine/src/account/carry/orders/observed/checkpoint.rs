@@ -2,14 +2,30 @@
 use super::{binding::validate_recorded_limit, super::{quantities::reduction_fits, revised_reductions::validate_spot_reduction_postings}};
 use crate::{
     account::{carry::*, native_currency::*},
-    orders::{execution_v1::OrderActionV1, lifecycle_v1::ReportAdmissionV1},
+    orders::{execution_v1::{OrderActionV1, OrderReportKindV1}, lifecycle_v1::ReportAdmissionV1},
 };
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 impl CarrySessionV1 {
     pub(in crate::account::carry) fn validate_recorded_stream_checkpoint(&self) -> FinancialResult<()> {
         let Some(owner) = &self.order_execution else { return Ok(()); };
         let mut reductions = BTreeMap::new();
+        let mut filled = BTreeSet::new();
+        let mut after_filled = BTreeSet::new();
+        // Public report IDs follow commit order. The original fill or amend
+        // that exhausted the accepted quantity must not validate against itself.
+        for entry in owner.reports.values() {
+            let report = &entry.report;
+            if filled.contains(&report.order_id) {
+                after_filled.insert((report.order_id, entry.cause));
+            } else if matches!(report.kind, OrderReportKindV1::Filled | OrderReportKindV1::Amended
+                | OrderReportKindV1::Corrected | OrderReportKindV1::Reconciled)
+                && report.accepted_count > 0 && report.filled_count == report.accepted_count
+                && report.working_count == 0
+            {
+                filled.insert(report.order_id);
+            }
+        }
         for event in self.economic.values() {
             let CarryActionV1::Order(OrderActionV1::ObservedReport {
                 report, admission, operation: Some(operation),
@@ -27,6 +43,11 @@ impl CarrySessionV1 {
                 .find(|row| row.report.id == report.id)
                 .ok_or(FinancialErrorV1::InvalidInput("recorded checkpoint lacks the original report"))?;
             super::validate_recorded_revision_frontier(order, &retained.report)?;
+            if matches!(admission, ReportAdmissionV1::Original)
+                && after_filled.contains(&(report.order.0, event.event_id))
+            {
+                super::validate_recorded_filled_frontier(order, &retained.report)?;
+            }
             let fact = match &operation.kind {
                 FinancialOperationKindV1::Correction { replacement, .. } => replacement,
                 _ => operation,

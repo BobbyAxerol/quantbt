@@ -19,6 +19,7 @@ if TYPE_CHECKING:
 
 
 RECORDED_REVISION_FRONTIER_CAPABILITY = "order_recorded_revision_frontier_v1"
+RECORDED_FILLED_TERMINAL_CAPABILITY = "order_recorded_filled_terminal_frontier_v1"
 
 
 @dataclass(frozen=True, slots=True)
@@ -201,6 +202,7 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
         if recorded_orders:
             integrity_capabilities = (
                 'order_recorded_limit_and_reduce_integrity_v1',
+                RECORDED_FILLED_TERMINAL_CAPABILITY,
                 RECORDED_REVISION_FRONTIER_CAPABILITY,
                 *integrity_capabilities,
             )
