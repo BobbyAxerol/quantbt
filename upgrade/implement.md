@@ -64354,6 +64354,15 @@ or independent read was needed.
 [Custody and producer readback](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-84.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-84.json)
 
+**Phase 2 custody continuation exit on /85.** The successor adds
+217 paths, changes 20 and removes zero. The full metadata projection
+contains 536,893 paths. Both original scans still match all 15,991
+inherited expected hashes. There are zero recoveries or signed
+dispositions, and no external file was opened. The 15,988 missing
+and three changed paths stay with their custodians. Phase 12 retained
+and reverified the exact projection inputs and left zero scratch.
+[Custody and installed /85 report](../docs/upgrades/ri/ri-full-closure-p12-installed-85.md)
+
 <a id="ri-full-closure-p03"></a>
 #### Phase 3 — RI-02/03 clocks, providers and forecast qualification
 
@@ -65680,6 +65689,44 @@ and the final delivery steps remain open.
 [Installed review correction](../docs/upgrades/ri/ri-full-closure-p12-review-package-84.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-package-84.json)
 
+**Phase 12 /85 candidate admission.** Continue steps 56–58 and the
+Phase 2 custody check on RI `21ce5d0` and Q121 `bb186b2`. Q121 owns
+the four Python import and valuation modules, its Rust carry and
+restore changes, and the new native capability. RI owns the diagnostic
+consumers and reuses its qualified ledger correction and 209 cases.
+The shared plan hunks are disjoint. Compose Q121 first after checking
+the exact terminal, sealed originals and checkpoint dispositions.
+Rebuild both offline RI wheels. Check the previous mark and numeric
+FX probes and add synthetic source, sequence and dispatch controls.
+Verify native descriptor admission and refusal through the actual
+adapter with an isolated factory. Use new native, the /84 native
+for the missing FX-source capability, and the /81 native for the
+missing product capability. No new native account execution or
+optimizer or holdout run. Use one worker, 1 GiB RSS, 240 seconds per
+command, 96 MiB peak incremental disk including 13 MiB retained,
+and a 5 GiB reserve. Inventory isolated Git and source staging, build
+and extraction, one core and one native target, pytest and caches.
+Retire serially after host process checks. Original and delivery
+gates remain open pending their own evidence and decisions.
+[Qualification guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+[Previous composed consumer](../docs/upgrades/ri/ri-full-closure-p12-review-package-84.md)
+
+**Phase 12 /85 package exit.** Exact candidate `b550139` passed
+209 cases on source and both byte-identical offline wheels. Four
+of 821 core members changed. Each role passed the /84 opening
+mark and numeric FX checks and the new FX source and clock probes.
+Both installs verify the /85 active-source capability. The /84
+and /81 native controls fail before factory admission on their
+missing FX and product capabilities. Sealed owner evidence has
+four restored and eight reopen-required checkpoint identities per
+role, with zero suffix fills for the already processed restores.
+The matrix verifies 216 requirements, 83 receipts and 249 assertions.
+Cleanup reverified 224 files and left zero scratch. Q121 /86 owns
+the imported opening frontier. Its terminal and affected reruns,
+remaining original evidence and controlled delivery stay open.
+[Installed /85 report](../docs/upgrades/ri/ri-full-closure-p12-installed-85.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-85.json)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
@@ -65726,12 +65773,12 @@ The /83 package qualifies sealed opening FX and the RI catalog
 optimization. On Q121 /84, RI verified the custody and sealed original
 readback and qualified source and both offline consumer packages for
 opening mark continuity with the existing FX checks.
-Q121 /85 is in flight on FX source identity and sequence across imported
-owners. Its Python preflight, Rust carry/restore and native capability
-changes overlap the /84 import and valuation contract. Q121 owns those
-changes. RI retains /84 for local consumer qualification and
-admits /85 after its terminal, then reruns the affected contract on the
-exact final tuple. The parallel shared-plan hunks are disjoint.
+Q121 /85 qualifies locally for FX source identity and sequence across
+imported owners. RI verified the exact native and both installs. Q121
+/86 owns the in-flight imported opening frontier in the Python stream
+adapter, import boundary and Rust carry/restore. Those changes affect
+the same owner handoff and require a separate terminal and affected
+consumer rerun. The parallel shared-plan hunks are disjoint.
 The /80 producer evidence retains its /79 package equivalence.
 The archived rollback and earlier /72–/80 work remain bound. The final
 owner freeze, evidence and release remain open at steps 56–60.
@@ -65775,6 +65822,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 12 /83 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-83.md) ·
 [Phase 12 /84 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-84.md) ·
 [Phase 12 /84 installed review correction](../docs/upgrades/ri/ri-full-closure-p12-review-package-84.md) ·
+[Phase 12 /85 installed FX source successor](../docs/upgrades/ri/ri-full-closure-p12-installed-85.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
@@ -65863,8 +65911,8 @@ each applicable gate.
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
-This proposed goal starts from the latest admitted Q121 terminal. Its
-first checkpoint is /84 `0027bac`. Approval covers
+This proposed goal starts from the latest admitted Q121 terminal.
+Its current qualified checkpoint is /85 `bb186b2`. Approval covers
 the coordination sequence, exact archive checks already granted,
 local technical fixes and verifier reruns within the steps below.
 Each future data grant, replay, optimizer, fresh workload, RI-F
@@ -65879,7 +65927,7 @@ step. [Parallel upgrade and review rules](../AGENTS.md#parallel-upgrades-and-pha
 | 5–8 | Approved archive or exact individual development/workload execution. Fit and statistical uncertainty across cross-fit blocks, native flow/FX profiles, portable continuation and matched runtime remain scope debt. RI, WFO, portfolio and Q121 own these qualifications. |
 | 9–12 | Route and output parity, the six-family pilot and seven interaction dispositions, authenticated scientific usability, optional `TAG-08` and alternate transports. RI-03/11/12 and the applicable review and strategy owners sign scope. |
 | 13–16 | Authoritative RI-F store and operator, grant window and review-seal continuity, all ten frozen fields, separately approved look and signed result disposition. The data custodian, access authority, operator and independent reviewer own the bindings. |
-| 17–22 | Carry the qualified /84 marks, FX and import invariants into the final composed RI consumer. Verify final `INT-02` and `V11-01` on the frozen candidate and reconcile 29 delivery checks. RI-12 and producer owners verify scope. CI, merge and publication each require release-owner approval. |
+| 17–22 | Carry the qualified /84 marks, /85 FX source and import invariants into the final composed RI consumer. Verify final `INT-02` and `V11-01` on the frozen candidate and reconcile 29 delivery checks. RI-12 and producer owners verify scope. CI, merge and publication each require release-owner approval. |
 
 The current matrix contains 210 scoped requirements and six
 unestablished requirements. Five of the 210 have local controls and
@@ -65920,7 +65968,7 @@ operations are submitted when their exact prerequisites are ready.
 
 #### 5. Final RI-12 candidate and controlled delivery — 6 steps
 
-17. Reconcile the final eligible Q121 checkpoint with RI. Check file, symbol and contract overlap and rerun affected source, native and both installed distributions with the final exact artifacts. On /84, verify the sealed predecessor requirement for instrument-bearing V6 imports, the unchanged FX contract, same-economic-time mark updates by dispatch and availability, isolated and pooled margin, and exact or refused public, restore, reporting and direct native entry points in their approved scope. If /85 qualifies, also check FX source identity and sequence across imported owners and the new native capability handshake on the final tuple.
+17. Reconcile the final eligible Q121 checkpoint with RI. Check file, symbol and contract overlap and rerun affected source, native and both installed distributions with the final exact artifacts. Carry forward the /84 sealed predecessor mark and margin controls and /85 FX source, sequence and native capability controls. When /86 qualifies, also verify the changed imported opening frontier and affected public, restore, reporting and direct native entry points in their approved scope.
 18. Reconcile the 216 requirements, 29 delivery gates, custody, approved dispositions, rollback and shared owners. Bind candidate, artifact hashes and released scope.
 19. Request and run the exact approved CI workload on that candidate. Preserve hashes and failures.
 20. Request merge approval after CI and all mandatory checks qualify. Verify the exact integrated revision and rerun affected checks if it differs.

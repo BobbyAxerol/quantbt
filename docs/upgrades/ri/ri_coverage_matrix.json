@@ -2447,6 +2447,45 @@
         "correction.missing_real_bindings": 10,
         "approval.holdout_looks": 0
       }
+    },
+    "q121-85-imported-fx-source-consumer": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-85.json",
+      "receipt_sha256": "64421425bf1d3ba7d51d6352cb190779cde7c1f375dc7fe0c35e18544d2f96ec",
+      "source_artifact_pins": {
+        "baseline": {
+          "q121": "bb186b21d46ee9183f48b5b2ae54a99f9252db1d",
+          "source": "b5501390507c86274572609df145997d5bf5659e",
+          "tree": "948bdcc0e4e2b64a5871af6cdbb27f8464d6ffa2"
+        },
+        "artifacts": {
+          "wheel": "75395648818ddd233fd53a732ad882453c727d3f9dd39cef98284c5a877bbadf",
+          "sdist": "c15070246086687d8f49854de42404b0814d6e50445e54e22b030d13a6cd4e85",
+          "sdist-wheel": "75395648818ddd233fd53a732ad882453c727d3f9dd39cef98284c5a877bbadf"
+        }
+      },
+      "path": "FinancialFxKnowledgeV1 source continuity and installed NativeFinancialStreamSessionV2 handoff",
+      "contract_profile": "Sealed V6 predecessor, committed FX source and clocks, imported native account",
+      "data_role": "Sealed producer development archives and isolated synthetic RI installed read-side controls",
+      "oracle": "Carry the last committed source across an intermediate owner. Refuse incompatible source or clocks and the missing native capability before factory admission.",
+      "observed": "The two identical wheels preserve all RI regression outputs, verify active FX authority and distinguish current, prior and older native capability dispositions.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "QUALIFIED_LOCAL_85_FX_SOURCE_RELEASE_GATED",
+        "tests.source.passed": 209,
+        "tests.wheel.passed": 209,
+        "tests.sdist-wheel.passed": 209,
+        "package.unchanged_members": 817,
+        "package.both_wheels_identical": true,
+        "fx_source.source.intermediate_preserves_authority": true,
+        "fx_source.wheel.conflicting_or_regressed_refusals": 5,
+        "fx_source.sdist-wheel.dispatch_excludes_future": true,
+        "installed_native.wheel.imported_product_gate.prior.imported.source_bound_import.factory_calls": 0,
+        "installed_native.wheel.imported_product_gate.old.imported.ordinary_import.factory_calls": 0,
+        "owner_scope.restored_per_role": 4,
+        "owner_scope.reopen_required_per_role": 8,
+        "inherited_custody.exact_gap_hashes": 15991,
+        "approval.holdout_looks": 0
+      }
     }
   },
   "requirements": [
@@ -7642,7 +7681,8 @@
         "two-axis-checkpoint",
         "q121-82-imported-product-native-preflight",
         "q121-83-fx-opening-and-catalog-ordering",
-        "q121-84-mark-opening-consumer"
+        "q121-84-mark-opening-consumer",
+        "q121-85-imported-fx-source-consumer"
       ],
       "open_items": {
         "owners": [
@@ -7661,7 +7701,8 @@
         "axis_scope": "Four/eight-hour calendar and hard-state confirmation qualify. Other state estimators and broader provider/resume tuples remain open.",
         "imported_product_preflight_scope": "Scoped installed compatibility check refuses an older native descriptor before ownership starts. The current archive includes both safe restore and invalid product refusal.",
         "q121_83_consumer_scope": "The /83 imported FX preflight and native capability are checked on both packages. General FX observation lineage and runtime compatibility remain open.",
-        "q121_84_consumer_scope": "Exact /84 opening mark and native import compatibility qualify locally. General restoration and /85 FX source authority remain open."
+        "q121_84_consumer_scope": "Exact /84 opening mark and native import compatibility qualify locally. General restoration and /85 FX source authority remain open.",
+        "q121_85_installed_fx_source_scope": "The exact /85 native accepts the source-bound import. Prior native lacks the FX-source capability and original checkpoint migration remains gated."
       },
       "guide_gate": "P1"
     },
@@ -8303,7 +8344,8 @@
         "next-local-stage-discrepancy",
         "q121-81-authorized-late-linear-expiry-restatement",
         "q121-83-fx-opening-and-catalog-ordering",
-        "q121-84-mark-opening-consumer"
+        "q121-84-mark-opening-consumer",
+        "q121-85-imported-fx-source-consumer"
       ],
       "open_items": {
         "owners": [
@@ -8325,7 +8367,8 @@
         "axis_scope": "Four/eight-hour calendar and hard-state confirmation qualify. Other state estimators and broader provider/resume tuples remain open.",
         "late_linear_expiry_producer_scope": "The early and restated owner books preserve distinct evidence and clocks. Current RI endpoint and actual producer profiles beyond this scoped restatement remain open.",
         "q121_83_consumer_scope": "The /83 owner preserves the exact known predecessor quote and allows a separately committed observation. Broader FX and actual producer profiles remain open.",
-        "q121_84_consumer_scope": "A same-economic-time mark is admitted by actual dispatch and knowledge clocks on /84. Wider as-known and restated producer profiles remain open."
+        "q121_84_consumer_scope": "A same-economic-time mark is admitted by actual dispatch and knowledge clocks on /84. Wider as-known and restated producer profiles remain open.",
+        "q121_85_installed_fx_source_scope": "Exact committed source, sequence, revision and clocks qualify on /85. Wider producer profiles remain open."
       },
       "guide_gate": "P1",
       "stage_bridge_scope": "Bounded retained native correction and synthetic full chain. Original actor decision and earlier telemetry, carry and marks remain open."
@@ -8383,7 +8426,8 @@
         "two-axis-checkpoint",
         "follow-on-dossier-publication",
         "next-local-stage-discrepancy",
-        "q121-84-mark-opening-consumer"
+        "q121-84-mark-opening-consumer",
+        "q121-85-imported-fx-source-consumer"
       ],
       "open_items": {
         "owners": [
@@ -8402,7 +8446,8 @@
         ],
         "axis_scope": "Four/eight-hour calendar and hard-state confirmation qualify. Other state estimators and broader provider/resume tuples remain open.",
         "dossier_publication_scope": "Stale watermark and predecessor controls prevent mixed local generations. Multi-source correction deployment remains independent.",
-        "q121_84_consumer_scope": "The /84 imported opening must bind the retained predecessor mark and cannot adopt an undispatched or future mark. Broader snapshot and account authority remain open."
+        "q121_84_consumer_scope": "The /84 imported opening must bind the retained predecessor mark and cannot adopt an undispatched or future mark. Broader snapshot and account authority remain open.",
+        "q121_85_installed_fx_source_scope": "The installed probes carry immutable source provenance through the simulated middle owner and the sealed owner receipts bind older and current checkpoint identities. Broader account and operational authority remain open."
       },
       "guide_gate": "P1",
       "stage_bridge_scope": "Bounded retained native correction and synthetic full chain. Original actor decision and earlier telemetry, carry and marks remain open."
