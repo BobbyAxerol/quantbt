@@ -40,7 +40,7 @@ The composed Git tree resolves 5,433 plan links and 1,828 Markdown
 anchor checks with zero findings. It includes the five Q121 references
 previously absent from the standalone RI worktree.
 [Coverage matrix](ri_coverage_matrix.json) ·
-[Delivery decisions](ri-full-closure-p12-review-register-86.md)
+[Delivery decisions](ri-full-closure-p12-review-register-88.md)
 
 Steps 56–58 qualify in their local /88 scope. Q121 /89 owns the
 in-flight recorded order revision and checkpoint frontier work.

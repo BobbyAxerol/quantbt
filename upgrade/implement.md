@@ -66059,6 +66059,20 @@ RI-F and delivery remain open.
 [Installed /88 report](../docs/upgrades/ri/ri-full-closure-p12-installed-88.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-88.json)
 
+**Phase 12 /88 delivery register.** Step 58 rebinds the 29 guide
+delivery checks to candidate `3bc8499` without changing signoff status.
+Both readbacks verify 299 pins, the exact three 209-case rosters and
+the composed documentation links. The 216 requirements resolve 86
+receipts and 304 assertions. The six unestablished rows and five
+scoped rows with an open full gate retain their owners. RI-12 owns
+the register and the original owners retain their gates. Q121 owns
+the /89 recorded execution and restore boundary. The plan hunks are
+disjoint. The check used one worker, 384 MiB RSS, 120 seconds, 2 MiB
+of retained disk and a 5 GiB reserve. Inventory and cleanup both
+record zero scratch. No new execution or external access was needed.
+[Delivery register /88](../docs/upgrades/ri/ri-full-closure-p12-review-register-88.md) ·
+[Machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-88.json)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
@@ -66278,7 +66292,7 @@ axes. All 29 final-release signoffs are open. Approval of this sequence
 admits coordination and the scoped local work. The presently gated
 operations are submitted when their exact prerequisites are ready.
 [Current matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
-[Delivery register /86](../docs/upgrades/ri/ri-full-closure-p12-review-register-86.json)
+[Delivery register /88](../docs/upgrades/ri/ri-full-closure-p12-review-register-88.json)
 
 #### 1. Original evidence and archive custody — 4 steps
 
