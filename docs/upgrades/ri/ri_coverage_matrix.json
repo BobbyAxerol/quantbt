@@ -2852,6 +2852,60 @@
         "cleanup.remaining_scratch_bytes": 0,
         "approval.holdout_looks": 0
       }
+    },
+    "q121-94-depth-quote-fok-residual": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-94.json",
+      "receipt_sha256": "cb7c3230707897a47f8337ef0728e1f82e964218baf901ebac24a8f4c6e9c07e",
+      "source_artifact_pins": {
+        "baseline": {
+          "q121": "c66928d48f149fa8768cfea95fdf9b2355d38597",
+          "source": "45741bdfbd2a169c565e01cc96443936f90f41f0",
+          "tree": "2287c363c766c9b63c21f25536f3b79aad87aed9"
+        },
+        "artifacts": {
+          "wheel": "3ad00e693aed0b4598a59c7dfea8776cfcae0829be8f1678b9be9033d09a35e8",
+          "sdist": "4238a42467384ad14e4c42a5c166be6fc0589ac2beada04db24deedbb060b9ed",
+          "sdist-wheel": "3ad00e693aed0b4598a59c7dfea8776cfcae0829be8f1678b9be9033d09a35e8"
+        }
+      },
+      "path": "Native depth quote FOK admission on both installed RI formats",
+      "contract_profile": "Two exact depth quote demand units, with current and predecessor native controls",
+      "data_role": "Sealed Q121 producer outcomes and local admission fixtures with factory sentinels",
+      "oracle": "Both depth quote units reach their factory sentinels on /94; /93 refuses both routes before factory construction.",
+      "observed": "Both wheels preserve modeled, recorded, and no-order admission. Eight producer restore outcomes are authenticated separately.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "QUALIFIED_LOCAL_94_DEPTH_QUOTE_FOK_RESIDUAL_RELEASE_GATED",
+        "tests.source.passed": 209,
+        "tests.wheel.passed": 209,
+        "tests.sdist-wheel.passed": 209,
+        "package.unchanged_members": 820,
+        "package.both_wheels_identical": true,
+        "recorded_revision_admission.wheel.current.depth.quote_notional.direct.factory_calls": 1,
+        "recorded_revision_admission.sdist-wheel.current.depth.quote_fee_inclusive.stream.factory_calls": 1,
+        "recorded_revision_admission.sdist-wheel.predecessor.depth.quote_fee_inclusive.direct.missing_capabilities": [
+          "order_depth_quote_fok_residual_v1"
+        ],
+        "recorded_revision_admission.wheel.predecessor.depth.quote_notional.stream.missing_capabilities": [
+          "order_depth_quote_fok_residual_v1"
+        ],
+        "recorded_revision_admission.sdist-wheel.predecessor.streams.default_empty_stream.factory_calls": 1,
+        "recorded_revision_admission.sdist-wheel.older.streams.default_no_order_stream.factory_calls": 1,
+        "recorded_revision_admission.wheel.filled-only.streams.empty_recorded_stream.factory_calls": 1,
+        "native_root_staging.current.member_count": 6,
+        "owner_scope.producer_tests.wheel": 105,
+        "owner_scope.checkpoint_count_per_role": 8,
+        "owner_scope.refused_prior_per_role": 2,
+        "owner_scope.processed_valid_dust_suffix_fills": 0,
+        "inherited_custody.exact_gap_hashes": 15991,
+        "predecessor_review.open_signoffs": 29,
+        "current_source_bindings.definitions": 44,
+        "current_source_bindings.operations": 31,
+        "current_source_bindings.v11_requirements": 40,
+        "current_source_bindings.archived_findings": 16,
+        "cleanup.remaining_scratch_bytes": 0,
+        "approval.holdout_looks": 0
+      }
     }
   },
   "requirements": [
@@ -9349,7 +9403,8 @@
         "q121-90-recorded-revision-frontier",
         "q121-91-owned-amendment-preflight",
         "q121-92-recorded-filled-terminal-frontier",
-        "q121-93-modeled-immediate-match-frontier"
+        "q121-93-modeled-immediate-match-frontier",
+        "q121-94-depth-quote-fok-residual"
       ],
       "open_items": {
         "owners": [
@@ -9370,7 +9425,8 @@
         "q121_90_recorded_revision_scope": "The two local installations preserve the named output and admission paths. Original observer and application scopes, broader historical equal-clock authority, and final review remain open.",
         "q121_91_amendment_scope": "V6 preflight preserves the named path and admits the qualified amendment. Broader actual producer paths and independent final review remain open.",
         "q121_92_filled_terminal_scope": "Both recorded routes bind exact native chronological capability. Coarse history without original authority and independent review remain open.",
-        "q121_93_modeled_immediate_scope": "Modeled arrival routes use exact capability admission alongside recorded and no-order compatibility. Broader actual producer paths and independent review remain open."
+        "q121_93_modeled_immediate_scope": "Modeled arrival routes use exact capability admission alongside recorded and no-order compatibility. Broader actual producer paths and independent review remain open.",
+        "q121_94_depth_quote_scope": "Both quote units have exact installed depth admission controls. Broader native depth economies and independent review remain open."
       },
       "guide_gate": "P1",
       "ri01_evidence_refs": [
