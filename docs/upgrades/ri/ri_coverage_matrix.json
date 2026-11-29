@@ -2120,6 +2120,39 @@
         "verification.numeric_and_capital_parity": true
       },
       "level": "SCOPED"
+    },
+    "q121-78-imported-reporting-debt": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-78.json",
+      "receipt_sha256": "65c29513b3a4cba3ebe279dd6e77e4fdebf7b2642acbd4797d0510239adecd88",
+      "source_artifact_pins": {
+        "baseline": {
+          "q121": "91c84d9f210f274371e45b69a4c8374b033dfb39",
+          "source": "f1d6cd4f5eb4ec5cb1db7bccb9ecb6a0d1eecbd1",
+          "tree": "f336efa8a46fe8405897a211ec09e0cf06ff8b86"
+        },
+        "artifacts": {
+          "wheel": "2d4bb5856695de7fa8305ac6c9b3c9b1cf30da4fc9c208423ea4980fba44fa60",
+          "sdist": "fbe71ecf8bc8f7f3909af8da327ba63c4b53226305af0d94b2c488719faeee2a",
+          "sdist-wheel": "2d4bb5856695de7fa8305ac6c9b3c9b1cf30da4fc9c208423ea4980fba44fa60"
+        }
+      },
+      "path": "NativeFinancialReplayResult.closed_outcomes; NativeFinancialStreamSessionV2.restore",
+      "contract_profile": "Q121 /78 imported V6 reporting-currency debt and native posted settlement",
+      "data_role": "Registered Q121 producer controls and small local synthetic posting checks",
+      "oracle": "Borrow and repayment principal 20, four interest counts once, baseline 826 and actual close receipt 36",
+      "observed": "Same six restored native books and 48 authenticated seals. Both installed RI wheels preserve exact cutoffs and refuse a changed principal posting.",
+      "level": "REUSE",
+      "exact_receipt_pointers": {
+        "status": "QUALIFIED_LOCAL_78_BOTH_DISTRIBUTIONS_RELEASE_GATED",
+        "tests.wheel.passed": 204,
+        "tests.sdist-wheel.passed": 204,
+        "owner_terminal.retained_seals": 48,
+        "owner_terminal.retained.terminal_restored_books": 6,
+        "owner_terminal.retained.physical_replays": 0,
+        "owner_terminal.retained.durable_terminal_receipts": [
+          36
+        ]
+      }
     }
   },
   "requirements": [
@@ -2847,7 +2880,8 @@
       "evidence": [
         "native-capture",
         "transition",
-        "funded-linear-settlement"
+        "funded-linear-settlement",
+        "q121-78-imported-reporting-debt"
       ],
       "open_items": {
         "owners": [
@@ -2859,7 +2893,8 @@
         "prior_open_receipts": [
           "ri-04-quick-report"
         ],
-        "native_lifecycle_scope": "Original scoped controls. Joint funded opportunity and intent roster, corrected payments and broader profiles remain open."
+        "native_lifecycle_scope": "Original scoped controls. Joint funded opportunity and intent roster, corrected payments and broader profiles remain open.",
+        "imported_debt_owner_scope": "Owner-only reporting-currency principal/interest, paid receipt and opening baseline are authenticated. Other currencies, broader producer populations and exact RI source-bound review remain open."
       }
     },
     {
@@ -7595,7 +7630,8 @@
         "native-capture",
         "transition",
         "funded-linear-settlement",
-        "next-local-original-economics"
+        "next-local-original-economics",
+        "q121-78-imported-reporting-debt"
       ],
       "open_items": {
         "owners": [
@@ -7611,7 +7647,8 @@
           "ri-05-evidence-report"
         ],
         "native_lifecycle_scope": "Original scoped controls. Joint funded opportunity and intent roster, corrected payments and broader profiles remain open.",
-        "cost_size_scope": "Funding estimate, entitlement/receipt, final payment and original recognized currency counts stay separate."
+        "cost_size_scope": "Funding estimate, entitlement/receipt, final payment and original recognized currency counts stay separate.",
+        "imported_debt_owner_scope": "Owner-only reporting-currency principal/interest, paid receipt and opening baseline are authenticated. Other currencies, broader producer populations and exact RI source-bound review remain open."
       },
       "guide_gate": "P0"
     },

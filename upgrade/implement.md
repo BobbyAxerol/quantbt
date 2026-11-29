@@ -64032,20 +64032,21 @@ holdout, CI, merge and release require their separate approvals.
 <a id="ri-full-closure-12x5"></a>
 ### RI remaining acceptance — Twelve phases, sixty steps
 
-**Status** `APPROVED / PHASE_8_LOCAL_EXIT`. The owner approved all
+**Status** `APPROVED / TWELVE_LOCAL_CHECKPOINTS / OWNER_GATES_OPEN`. The owner approved all
 60 steps on 29 November 2026 UTC and requested sequential
 execution starting at Phase 1. This plan collects
 the remaining RI engineering, external evidence, scientific and final
-acceptance work in one goal. The latest [local exit](#ri-local-closure-4x5)
-is RI `4b19d67`, qualified against Q121 /67 `35f0eb8`. It has 150
+acceptance work in one goal. The [intake baseline](#ri-local-closure-4x5)
+was RI `4b19d67`, qualified against Q121 /67 `35f0eb8`. It had 150
 matching cases per target on integrated source, direct wheel and
-sdist-rebuilt wheel. Its [coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json)
-has 206 scoped and ten unestablished rows. The planning audit rechecked
+sdist-rebuilt wheel. Its matrix had 206 scoped and ten unestablished rows.
+The planning audit rechecked
 the locked guide, all 216 row identities, 68 receipt entries and 114
 evidence assertions. The 206 rows retain the profiles, owners, clocks
 and verdicts recorded in their receipts. The new release manifest must
 identify which claims apply to the final candidate and which remain
-restricted. [Previous handoff](../docs/upgrades/ri/ri-local-closure-p04-acceptance.md) ·
+restricted. See the [current checkpoint and owner decisions](#ri-full-closure-owner-decisions).
+[Previous handoff](../docs/upgrades/ri/ri-local-closure-p04-acceptance.md) ·
 [Guide delivery](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#v12-delivery) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
@@ -64069,9 +64070,10 @@ first in isolation and rerun every affected gate on that base.
 [Strategy boundary](../docs/adr/ADR-RP-002-strategy-engine-boundary.md) ·
 [WFO schedules](../docs/adr/ADR-RP-005-wfo-optimizer-schedules.md)
 
-**Unestablished requirement owners.** The row IDs below are exhaustive
-for the current unestablished set. The phase gates also cover remaining
-limitations on existing scoped rows and the delivery-level checks.
+**Intake priority requirements.** These requirements drove phase
+assignment. See the current unestablished set and remaining scoped
+limits in the [coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json)
+and [owner decisions](#ri-full-closure-owner-decisions).
 
 | Guide rows | Phase | Remaining acceptance |
 | --- | --- | --- |
@@ -64825,6 +64827,42 @@ final freeze, CI, merge and release remain gated.
 [Installed /77 successor](../docs/upgrades/ri/ri-full-closure-p12-installed-77.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-77.json)
 
+**Phase 12 Q121 /78 admission.** Compose RI `22c6e3d` with terminal Q121
+`91c84d9` after comparing file, symbol and contract ownership. Q121
+owns the four imported-action source changes and the recorded principal,
+interest, unit, limit and settlement contracts. RI owns source-bound
+capture and dossier readback. The shared plan hunks are disjoint.
+Verify the owner publication and original archive, reuse its unchanged
+exact native wheel and ELF, and run the same 204 cases on synchronized
+source, direct wheel and sdist-rebuilt wheel. Verify both installed
+preflights and cutoff controls before 24, 25, 30 and 31 on small
+synthetic posting rows. Check missing and untyped predecessors,
+inconsistent postings, prior rollback and disabled defaults.
+Use one runner, 1 GiB RSS, 240 seconds per command and up to 64 MiB
+incremental disk with 10 MiB retained and a 5 GiB reserve. Inventory
+isolated Git and source, build and extraction, one core install, native
+target, pytest and cache scratch. Retire scratch serially and preserve
+exact artifacts and receipts. This successor uses the existing local
+approval. External evidence and delivery approvals remain gated.
+[Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Phase 12 Q121 /78 exit.** Candidate `f1d6cd4` passed the same 204
+cases per consumer on synchronized source, direct wheel and sdist-rebuilt
+wheel. The two distributions share 821 verified core members and the
+wheels match byte for byte. Both installed consumers use the unchanged
+exact native wheel. They bind the archived isolated and cross root
+identities, reject missing or untyped predecessors before native owner
+creation, and verify posted principal and interest in scoped cutoff
+controls. Q121 authenticated 48 seals, six restored terminal books
+and zero final-generation fills. Legacy, response and Quick bodies
+match the rollback. Final cleanup verified 189 protected paths and
+left zero scratch. The matrix links the owner debt slice to `MET-10`
+and `V12-39` with their existing scoped verdicts. Local acceptance is
+complete for /78. Q121 owns the in-flight foreign-denominated debt
+changes. Final freeze and owner evidence remain open.
+[Installed /78 successor](../docs/upgrades/ri/ri-full-closure-p12-installed-78.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-78.json)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
@@ -64855,11 +64893,13 @@ dossier consumers and six scoped original pilot handoffs. Remaining
 actual pilot evidence and independent usability stay at 48 and 50.
 Phase 11 qualifies the frozen metadata and local rehearsal, with zero
 real looks and steps 53–54 gated. Phase 12 qualifies all three local
-core consumers and the applicable native pair on the /77 tuple,
-along with the archived rollback and earlier /72–/76 work. The final
+core consumers and the applicable native pair on the /78 tuple,
+along with the archived rollback and earlier /72–/77 work. The final
 owner freeze, evidence and release remain open at steps 56–60.
 The guide audit covers 216 requirements and 29 delivery checks. The
 current matrix has 210 scoped rows and six unestablished rows.
+The optional disabled HMM/filter is `TAG-08`. The other five are
+`ALC-05`, `INT-02`, `INT-09`, `V11-01` and `V11-16`.
 [Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-baseline.md) ·
 [Phase 2 report](../docs/upgrades/ri/ri-full-closure-p02-originals.md) ·
 [Phase 3 report](../docs/upgrades/ri/ri-full-closure-p03-providers.md) ·
@@ -64877,11 +64917,16 @@ current matrix has 210 scoped rows and six unestablished rows.
 [Phase 12 /75 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-75.md) ·
 [Phase 12 /76 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-76.md) ·
 [Phase 12 /77 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-77.md) ·
+[Phase 12 /78 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-78.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
 | Remaining phase and steps | Acceptance work | Owner |
 | --- | --- | --- |
+| [1 · 3](#ri-full-closure-p01) | Finish `INT-02` and `V11-01` on the final tuple using the current source map and original evidence or permitted dispositions. | RI-01/12 and original producers |
+| [2 · 6–9](#ri-full-closure-p02) | Recover or disposition inherited evidence and obtain exact original account, observer, capture, cutoff-24, slot and laboratory joins outside the admitted archive. | Q121, WFO, QMS, portfolio, strategy and archive custodians |
+| [3 · 11–15](#ri-full-closure-p03) and [4 · 16–20](#ri-full-closure-p04) | Extend clock, provider and causal cache qualification and resolve the optional disabled HMM disposition. Verify broader original cash-flow, FX, funding, settlement and public-view profiles. | RI-02/03/04, producer and account/valuation owners |
+| [5 · 21–25](#ri-full-closure-p05), [6 · 26–30](#ri-full-closure-p06) and [7 · 31–35](#ri-full-closure-p07) | Bind original physical exposure and grid layers to native margin, mature capture and live activation, refit uncertainty, qualified multi-timeframe routes and actual same-capital slot decisions. | RI-05/06/07/08/09/10, WFO, Q121 and portfolio producers |
 | [8 · 38–39](#ri-full-closure-p08) | Execute and compare a development pair once its exact producer bindings, budget and individual approval qualify. | RI with the named execution or optimizer producer |
 | [9 · 43–45](#ri-full-closure-p09) | Current full public Mode 1/4/5 and reactive/native workloads with matched retention, work counters, replay parity and admission. | RI-12, WFO and Q121 |
 | [10 · 48, 50](#ri-full-closure-p10) | Original artifacts for remaining pilot profiles and authenticated independent scientific-usability review of the exact six-family handoff. | RI-11, strategy owners and independent reviewer |
@@ -64896,7 +64941,9 @@ decision where the guide permits a scope limit.
 | --- | --- |
 | At the same review cutoff, the response reader previously disclosed the missing target status before its original availability. Phase 3 fixed the equivalent forecast case. Phase 6 verified absence and later observed status share the same earlier report, with missingness recorded when ready. | Repeat earlier-cutoff and completed legacy controls during final qualification. RI-03/07 owns the review clock. [Response source](../src/quantbt/diagnostics/decisions/response_study.py) |
 | Before Phase 9, the shared evidence catalog read and parsed full inputs before consumer-level byte checks. Phase 9 bounded raw intake and measured the response neighbor guard. | Steps 41 and 45. Broader parsed-memory and output bounds still need route-level measurement, with exact bytes and ordering preserved for supported outputs. Shared catalog and RI-12 owners. [Catalog source](../src/quantbt/mode5/dossier/evidence.py) |
+| The shared catalog silently keeps the last duplicate JSON key. Its pointer resolver also accepts `-1` and `01` as array indices. A source audit reproduced both behaviors with in-memory rows and no disk writes. | Steps 41, 45 and 58. Bind one unambiguous intake and array-pointer contract, verify exact source and installed parity and preserve accepted canonical dossier bytes. Shared dossier and RI-11/12 owners. [Catalog parser](../src/quantbt/mode5/dossier/evidence.py) · [Pointer resolver](../src/quantbt/mode5/dossier/records.py) |
 | The ledger's exclusive booking is scoped to its operator directory. A single canonical ledger is an operating requirement. The exact booked grant also governs review readback and can expire before an independent reviewer seals the result. | Steps 51, 52 and 54. Bind the authoritative ledger and operator to the family and rehearse two workers, crash recovery and review after grant expiry. Verify the approved readback or expiry disposition without new outcome access or a second look. Data access owner, operator and independent reviewer. [Ledger source](../src/quantbt/diagnostics/decisions/confirmation.py) · [Prior operating contract](../docs/upgrades/ri/ri-confirmation-phase-2.md) |
+| The existing interruption control exercises two handles to the same directory. The implementation reopens the configured path for each operation and the booking only identifies its local file. Directory replacement or recovery therefore needs an externally pinned authoritative ledger identity and an exact continuity rule. | Steps 51–52. Qualify continuity across replacement and restoration using an isolated synthetic ledger. Bind who certifies the original claim and how an absent or unverifiable claim stays closed. Data and access owners and operator. [Ledger source](../src/quantbt/diagnostics/decisions/confirmation.py) · [Rehearsal report](../docs/upgrades/ri/ri-full-closure-p11-confirmation.md) |
 | Five rows carry both a local scoped receipt and a full-gate status of `OPEN_NO_QUALIFIED_RECEIPT`. A final consumer that reads either field alone loses the other scope. The rows are `FWD-04`, `ACC-03`, `V11-27`, `V11-28` and `V11-30`. | Steps 46 and 58. Assert both scoped and final verdicts and exact receipt identity in machine and human manifests. RI-11/12. [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) |
 
 Phase 9 qualified the dense response byte guard and catalog intake
@@ -64953,9 +65000,10 @@ each applicable gate.
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
-This proposed goal starts after the RI-12 /77 local exit. Approval covers
-the coordination sequence, exact archive checks already granted and
-local verifier reruns. Each future data grant, replay, optimizer, RI-F
+This proposed goal starts after the RI-12 /78 local exit. Approval covers
+the coordination sequence, exact archive checks already granted,
+local technical fixes and verifier reruns within the steps below.
+Each future data grant, replay, optimizer, fresh workload, RI-F
 look, CI, merge and publication has its recorded approval before use.
 Use the per-phase acceptance, debt, gap, owner, next approval and commit
 record. Keep still-blocked gates open and complete any eligible independent
@@ -64973,7 +65021,7 @@ step. [Parallel upgrade and review rules](../AGENTS.md#parallel-upgrades-and-pha
 5. Pick the minimum unresolved comparison per archive result. Bind the budget, parameters, market, account, costs, source/native tuple, horizon, support and retention. Use the three existing Phase 8 envelopes and API contracts.
 6. Obtain a separate exact run approval for each ready replay, optimizer or fresh workload. Record zero runs for archive-equivalent evidence.
 7. Execute only the approved development pairs. Preserve original economic and policy traces, work counters, owner reports and all unsuccessful attempts. Compare public Mode 1/4/5 and reactive/native workloads on matched fresh/prepared and RI-disabled inputs where approved.
-8. Reconcile economics, activation, sizing, expiry, no-midboarding and live continuation. Close or scope the remaining flow/FX, fit and selection uncertainty, callback/work counters and provider/cache limits with matching evidence.
+8. Reconcile economics, activation, sizing, expiry, no-midboarding and live continuation. Qualify flow/FX, refit and selection uncertainty, callback/work counters and provider/cache limits. Reconcile the dossier catalog's duplicate-key and array-pointer cases and measure parsed-memory and output limits while preserving canonical output.
 
 #### 3. Independent pilot usability and operational readiness — 4 steps
 
@@ -64984,7 +65032,7 @@ step. [Parallel upgrade and review rules](../AGENTS.md#parallel-upgrades-and-pha
 
 #### 4. Frozen independent confirmation — 4 steps
 
-13. Verify all ten frozen source, use, origin, grant, cutoff and reviewer bindings, plus the authoritative operator/ledger and a booked grant window covering review.
+13. Verify all ten frozen source, use, origin, grant, cutoff and reviewer bindings, plus the authoritative operator/ledger and a booked grant window covering review. Qualify replacement and restoration continuity with a synthetic ledger and bind its separate operator decision.
 14. Submit the exact source/native/runner tuple, cohort and budget for separate first-look approval. Preserve zero looks until it is granted.
 15. Book the single look before reading outcomes, use the frozen C0/C1 protocol and retain the sealed or interrupted terminal disposition with all origins.
 16. Obtain the authenticated exact-result review of effect, support, uncertainty, materiality and risk. Publish only the reviewed conclusion or the explicit blocked or interrupted status.
