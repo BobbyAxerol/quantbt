@@ -64542,6 +64542,36 @@ evidence-to-verdict chain, with independent usability disposition.
 [Pilot and critical interaction guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) ·
 [Pilot registry](../docs/upgrades/ri/ri_pilot_registry.json)
 
+**Phase 10 admission.** Begin on RI `3f839ed` and qualified terminal Q121
+/72 `d0245b4` or its next eligible successor after an impact review. Use
+the synchronized core source and offline direct wheel to compare Python,
+folder, CLI, committed publication and headless dossiers. Exercise existing
+unsupported transport and format dispositions and replay-free rendering.
+Source and installed tests include the new provider and bounded readers.
+Authenticate eligible original pilot evidence, track all seven critical
+interaction scopes and document one falsifiable hypothesis or specific
+abstention per family, for independent reviewer handoff. No pilot reruns
+or new data grants. Inventory isolated Git/source and build tree, one
+offline target, test temp and plots with 5 GiB reserve, 48 MiB total
+incremental disk including 10 MiB retained, 1 GiB RSS and 240 seconds per
+command. A reviewed serial retirement frees the exact candidate build
+scratch before the installed test stage. RI owns report, guide and
+usability evidence. Q121 owns native account and replay contracts, WFO
+and strategy owners own the original evidence, and an independent reviewer
+owns the scientific usability verdict.
+
+**Phase 10 exit.** On Q121 /72, synchronized source and offline wheel
+each passed 63 cases. The 819 package members, three installed example
+commitments and six original pilot readbacks were matched. Qualified
+consumers cover public Python, folder/frames, CLI, local committed
+publication and headless PNG. Six reviewer handoffs cover two hypotheses,
+four abstentions and seven critical interaction dispositions. Actual
+unmatched profiles and the authenticated independent review remain open
+at steps 48 and 50. Cleanup verified 137 protected paths and left zero
+scratch. Phase 11 local frozen-protocol rehearsal has advance approval.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p10-usability.md) ·
+[Machine receipt and reviewer handoff](../docs/upgrades/ri/ri-full-closure-p10-usability.json)
+
 <a id="ri-full-closure-p11"></a>
 #### Phase 11 — RI-F frozen independent confirmation
 
@@ -64585,7 +64615,7 @@ applicable technical, evidence and approval exits above.
 ### RI remaining acceptance — Owner decisions and final verification
 
 **Checkpoint.** The approved [60-step goal](#ri-full-closure-12x5) has
-nine recorded local exits. Phase 1 `5df2e2f` bound the requirements to
+ten recorded local exits. Phase 1 `5df2e2f` bound the requirements to
 Q121 /69 and passed 40 affected source cases. Phase 2 `52a8223` verified
 the eligible archives and the inherited custody ledger. Phase 3 qualifies
 the forecast route and exact provider controls on Q121 /70. Phase 4
@@ -64597,8 +64627,10 @@ resource disclosure with its exact source and capital. Phase 8 retains
 three bounded development proposals. Steps 38–39 stay gated for exact
 evidence and approvals. Phase 9 qualifies bounded intake, retained
 response, diagnostic cache and frozen reducer controls. Current live
-workload qualification remains at 43–45. Steps 46–60 carry the next
-phase work.
+workload qualification remains at 43–45. Phase 10 qualifies the installed
+dossier consumers and six scoped original pilot handoffs. Remaining
+actual pilot evidence and independent usability stay at 48 and 50.
+Steps 51–60 carry the next phase work.
 The earlier exact local handoff
 passed 150 cases on each of source, direct wheel and sdist-rebuilt wheel
 on Q121 /67. Its integrated package evidence applies to that tuple.
@@ -64613,6 +64645,7 @@ current matrix has 210 scoped rows and six unestablished rows.
 [Phase 7 report](../docs/upgrades/ri/ri-full-closure-p07-resources.md) ·
 [Phase 8 report](../docs/upgrades/ri/ri-full-closure-p08-admission.md) ·
 [Phase 9 report](../docs/upgrades/ri/ri-full-closure-p09-runtime.md) ·
+[Phase 10 report](../docs/upgrades/ri/ri-full-closure-p10-usability.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
@@ -64620,7 +64653,7 @@ current matrix has 210 scoped rows and six unestablished rows.
 | --- | --- | --- |
 | [8 · 38–39](#ri-full-closure-p08) | Execute and compare a development pair once its exact producer bindings, budget and individual approval qualify. | RI with the named execution or optimizer producer |
 | [9 · 43–45](#ri-full-closure-p09) | Current full public Mode 1/4/5 and reactive/native workloads with matched retention, work counters, replay parity and admission. | RI-12, WFO and Q121 |
-| [10 · 46–50](#ri-full-closure-p10) | Installed dossiers and public surfaces, six pilot evidence dispositions and authenticated independent scientific-usability review. | RI-11, strategy owners and independent reviewer |
+| [10 · 48, 50](#ri-full-closure-p10) | Original artifacts for remaining pilot profiles and authenticated independent scientific-usability review of the exact six-family handoff. | RI-11, strategy owners and independent reviewer |
 | [11 · 51–55](#ri-full-closure-p11) | Frozen C0/C1 admission, rehearsed durable look and readback, one separately authorized look and independent acceptance. | Data custodian, access authority, operator and reviewer |
 | [12 · 56–60](#ri-full-closure-p12) | Final exact Q121/RI core and native tuple, two offline install paths, regressions, rollback and custody. Reconcile `INT-02`, `V11-01` and the route and guide gates. Approve CI, merge and release separately. | RI-12, Q121/WFO owners and release owner |
 

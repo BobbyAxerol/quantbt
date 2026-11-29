@@ -1,5 +1,29 @@
 # Publish and review a local RI dossier
 
+## Choose a dossier
+
+From the QuantBT checkout with QuantBT installed, run the examples with a
+fresh output path per invocation. Each uses bundled development fixtures.
+
+| View | Runnable example | Evidence and review |
+| --- | --- | --- |
+| Quick | `python -m examples.regime_intelligence_quick ./quick-example` | One completed account, state net PnL, returns and episodes. The committed dossier can reopen the exact values and review the source marks for an episode. |
+| Research and Forward | `python -m examples.regime_intelligence_research ./research-example` | Mechanism, parameter panel and forward origins have separate source references and cutoffs. Use the origin reviewer below for a failed or missing observation. |
+| APF | `python -m examples.regime_intelligence_apf ./apf-example` | Same-capital comparison and allocation plan with explicit native replay and resource blockers. |
+
+For immutable state and incremental confirmation capabilities, call
+`quantbt.diagnostics.regime_provider_capabilities()` and see the
+[regime axes and forecast contract](RI_REGIME_AXES.md). The
+[shared diagnostics guide](SHARED_ALPHA_DIAGNOSTICS.md) gives the
+catalog-bound cross-fit and response requests. Package and distribution
+scripts keep the archive and grant separate from any example output.
+
+Committed dossiers use JSON, Markdown and a hash manifest. The existing
+Python readers and figure handles also work in notebook cells. Supported
+headless plots are available through those readers. Portal installation,
+an independent notebook execution environment and per-table Parquet
+dossier exports are outside the qualified RI publication surface.
+
 Use a caller-owned, existing publication directory outside the evidence
 archives. The Quick and Research dossier objects export their existing
 JSON, Markdown, manifest and commit marker as a complete generation.
