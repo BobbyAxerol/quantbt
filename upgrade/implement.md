@@ -66502,6 +66502,40 @@ separate approvals remain open.
 [Delivery review](../docs/upgrades/ri/ri-full-closure-p12-review-register-94.md) ·
 [Machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-94.json)
 
+**Phase 12 catalog package admission on /94.** Compose the verified
+Q121 `c66928d` first and RI `853372c` second. Compare against
+`45741bd`. The sole executable delta is the RI catalog buffer
+lifetime. Q121 owns in-flight /95 replay and native depth changes
+outside this test. The plan hunks do not overlap. Build both
+offline core formats, verify the one-module delta, repeat the
+same 90 named catalog-dependent tests and the exact synthetic
+roots, matrices, and intake checks on each installed format.
+Use one worker, 384 MiB RSS, 120 seconds per command, up to 38 MiB
+incremental including 12 MiB retained, and a 5 GiB reserve. Stage
+source and build serially. Retire those exact ignored directories
+before staging fixtures or a consumer. The inventory is isolated
+Git/source, build scratch, one core install, fixtures, pytest and
+caches. Reverify artifacts and logs after host-reviewed cleanup.
+The already qualified /94 native reference is hash-checked.
+No new native execution, optimizer, holdout or delivery run is included.
+[Source measurement](../docs/upgrades/ri/ri-full-closure-p09-catalog-buffer-94.md) ·
+[Qualification guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Phase 12 catalog package exit on /94.** Candidate `02a6093`
+passes the same 90 catalog-dependent cases on source and each of
+two byte-identical offline wheels. Only the RI catalog module
+changes. Both installs reproduce the exact roots and matrix bytes
+for both 4 MiB profiles, their preflight controls, and the 2 MiB
+reduction at entry to the second read. The /94 native artifact
+remains pinned to its previously qualified `45741bd` scope.
+The initial build forecast stop and exact resumed build are
+retained. Cleanup reverified 126 files and left zero scratch.
+The matrix verifies 216 requirements, 93 receipts and 430
+assertions. RI-12 owns the next affected core/native qualification.
+Original, independent and delivery approvals remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-catalog-buffer-package-94.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-catalog-buffer-package-94.json)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
@@ -66621,6 +66655,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 12 /94 producer depth quote FOK](../docs/upgrades/ri/ri-full-closure-p12-producer-94.md) ·
 [Phase 12 /94 installed depth quote FOK](../docs/upgrades/ri/ri-full-closure-p12-installed-94.md) ·
 [Phase 12 /94 delivery review](../docs/upgrades/ri/ri-full-closure-p12-review-register-94.md) ·
+[Phase 12 /94 installed catalog buffer](../docs/upgrades/ri/ri-full-closure-p12-catalog-buffer-package-94.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
