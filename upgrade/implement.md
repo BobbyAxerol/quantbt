@@ -64032,7 +64032,7 @@ holdout, CI, merge and release require their separate approvals.
 <a id="ri-full-closure-12x5"></a>
 ### RI remaining acceptance — Twelve phases, sixty steps
 
-**Status** `APPROVED / PHASE_7_COMPLETE`. The owner approved all
+**Status** `APPROVED / PHASE_8_LOCAL_EXIT`. The owner approved all
 60 steps on 29 November 2026 UTC and requested sequential
 execution starting at Phase 1. This plan collects
 the remaining RI engineering, external evidence, scientific and final
@@ -64460,6 +64460,28 @@ evidence or an explicit open gate.
 [Study registration and scope](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
 [Native producer boundaries](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08)
 
+**Phase 8 admission.** Begin on RI `cdf42c3` and Q121 /72
+`d0245b4`. Authenticate the imported product lifecycle evidence and
+freeze exact one-question proposal envelopes for the 250 USD sizing
+control, matched slot comparison and reactive activation with liabilities.
+Keep planned scope, owner-bound prerequisites, authorization and observed
+results as separate facts. Compare exact archives before relaunching any
+prior leg. Reconcile grid-layer margin and mixed timeframe prerequisites
+as related owner intake. Register up to one passive 12 MiB intake lane
+including 8 MiB retained, one worker, 1 GiB RSS, 240 seconds and a 5 GiB
+reserve. The lane reads local receipts and hashes. Fresh financial or
+optimizer executions require individual approval after exact data, route,
+budget and retained source contracts are verified.
+
+**Local exit recorded.** Steps 36, 37 and 40 have scoped receipts.
+Steps 38 and 39 remain gated. Three complete proposal envelopes
+identify the missing original authority for 250 USD sizing, matched
+slots and reactive activation. /72 native and core receipts verify
+against the registered physical producer. Zero new financial, optimizer
+or holdout runs. The existing goal allows independent Phase 9 work.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p08-admission.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p08-admission.json)
+
 <a id="ri-full-closure-p09"></a>
 #### Phase 9 — Runtime stability, bounded evidence and full workload performance
 
@@ -64532,7 +64554,7 @@ applicable technical, evidence and approval exits above.
 ### RI remaining acceptance — Owner decisions and final verification
 
 **Checkpoint.** The approved [60-step goal](#ri-full-closure-12x5) has
-seven recorded local exits. Phase 1 `5df2e2f` bound the requirements to
+eight recorded local exits. Phase 1 `5df2e2f` bound the requirements to
 Q121 /69 and passed 40 affected source cases. Phase 2 `52a8223` verified
 the eligible archives and the inherited custody ledger. Phase 3 qualifies
 the forecast route and exact provider controls on Q121 /70. Phase 4
@@ -64540,8 +64562,10 @@ qualifies the combined deposit, withdrawal and historical FX profile
 on /70. Phase 5 qualifies the archived native transition and the
 separate modeled cost comparison. Phase 6 qualifies multi-block
 chronology and original study readback on /71. Phase 7 qualifies the
-resource disclosure with its exact source and capital. Steps 36–60 carry
-the remaining phase work. The earlier exact local handoff
+resource disclosure with its exact source and capital. Phase 8 retains
+three bounded development proposals. Steps 38–39 stay gated for exact
+evidence and approvals. Steps 41–60 carry the remaining phase work.
+The earlier exact local handoff
 passed 150 cases on each of source, direct wheel and sdist-rebuilt wheel
 on Q121 /67. Its integrated package evidence applies to that tuple.
 The guide audit covers 216 requirements and 29 delivery checks. The
@@ -64553,12 +64577,13 @@ current matrix has 210 scoped rows and six unestablished rows.
 [Phase 5 report](../docs/upgrades/ri/ri-full-closure-p05-mechanism.md) ·
 [Phase 6 report](../docs/upgrades/ri/ri-full-closure-p06-crossfit.md) ·
 [Phase 7 report](../docs/upgrades/ri/ri-full-closure-p07-resources.md) ·
+[Phase 8 report](../docs/upgrades/ri/ri-full-closure-p08-admission.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
 | Remaining phase and steps | Acceptance work | Owner |
 | --- | --- | --- |
-| [8 · 36–40](#ri-full-closure-p08) | Register and, with exact approval, execute only development pairs still needed after eligible archive reuse. | RI with the named execution or optimizer producer |
+| [8 · 38–39](#ri-full-closure-p08) | Execute and compare a development pair once its exact producer bindings, budget and individual approval qualify. | RI with the named execution or optimizer producer |
 | [9 · 41–45](#ri-full-closure-p09) | Bounded evidence admission and neighbor output, cache invalidation, cancel/restart/worker ordering and matched full workloads with retention. | RI-07/12, shared catalog owner, WFO and Q121 |
 | [10 · 46–50](#ri-full-closure-p10) | Installed dossiers and public surfaces, six pilot evidence dispositions and authenticated independent scientific-usability review. | RI-11, strategy owners and independent reviewer |
 | [11 · 51–55](#ri-full-closure-p11) | Frozen C0/C1 admission, rehearsed durable look and readback, one separately authorized look and independent acceptance. | Data custodian, access authority, operator and reviewer |
@@ -64589,8 +64614,9 @@ symbol and contract impact before staging or certifying final artifacts.
 [Q121 /68 and /69 receipt verification](../docs/upgrades/ri/ri-full-closure-p01-baseline.md) ·
 [Parallel workspace rules](../AGENTS.md#parallel-upgrades-and-phase-review)
 
-**Decision sequence for the existing goal.** Continue the 25 remaining
-steps under the advance phase approval. The owner can approve this
+**Decision sequence for the existing goal.** Continue the 20 steps in
+Phases 9–12 under the advance phase approval. The Phase 8 execution
+and comparison steps retain their conditions. The owner can approve this
 consolidated order and the additional controls together. The following
 gates retain their own exact authorization and evidence requirements.
 
