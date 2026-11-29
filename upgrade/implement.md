@@ -64995,6 +64995,34 @@ current grant and independent reviewer remain outstanding. Steps
 [Recovery report](../docs/upgrades/ri/ri-full-closure-p11-recovery-80.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p11-recovery-80.json)
 
+**Phase 11 review continuity rehearsal admission on /84.** Continue
+step 52 on RI `3b05b87` and Q121 `0027bac` using the exact qualified
+/84 direct wheel. Exercise exact review, expired grant, and a directory
+replacement during fixture reviewer authentication. Preserve observed
+review and spent-claim dispositions with zero outcome opens. RI owns
+the rehearsal. Q121 /85 owns disjoint FX and native import changes.
+Use one worker, 256 MiB RSS, 90 seconds, 24 MiB peak incremental disk
+including 4 MiB retained and a 5 GiB reserve. Inventory one offline
+consumer and the fixture and cache scratch. Existing approval covers
+the local fixture and metadata only. The real store, grant and review
+remain owner-gated.
+[Repeated-look guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+[Installed /84 report](../docs/upgrades/ri/ri-full-closure-p12-installed-84.md)
+
+**Phase 11 review continuity rehearsal exit on /84.** Step 52
+reproduces the review-store gap on the exact installed wheel. An
+unchanged fixture store saves the correct signed-result identity. The
+expired grant is refused. A replacement during reviewer authentication
+receives the review alone, while the original keeps its spent claim
+and terminal. Readback of the replacement has no booking. Running
+against the original again is refused before outcome access. The
+six fixture receipts and 20 input pins survive cleanup with zero
+scratch. Real outcomes read and looks booked remain zero. The RI
+ledger owner needs an exact-store implementation decision with the
+authenticated operator before the real admission at steps 53–54.
+[Review continuity report](../docs/upgrades/ri/ri-full-closure-p11-review-continuity-84.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p11-review-continuity-84.json)
+
 <a id="ri-full-closure-p12"></a>
 #### Phase 12 — RI-12 final tuple, release review and controlled delivery
 
@@ -65594,7 +65622,9 @@ follow-up binds the recognition and settlement control to exact native
 postings and receipt clocks. Remaining actual pilot evidence and
 independent usability stay at 48 and 50.
 Phase 11 qualifies the frozen metadata and local rehearsal, with zero
-real looks and steps 53–54 gated. Phase 12 qualifies the /81 cross-fit
+real looks and steps 53–54 gated. The /84 fixture reproduces the
+separation of the review from its spent claim during store replacement.
+Phase 12 qualifies the /81 cross-fit
 budget change. The /82 successor qualifies all three current consumers,
 the two native capability dispositions and 24 scoped owner checkpoints.
 The /83 package qualifies sealed opening FX and the RI catalog
@@ -65631,6 +65661,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 10 report](../docs/upgrades/ri/ri-full-closure-p10-usability.md) ·
 [Phase 10 /81 recognition and settlement witness](../docs/upgrades/ri/ri-full-closure-p10-recognition-settlement-81.md) ·
 [Phase 11 report](../docs/upgrades/ri/ri-full-closure-p11-confirmation.md) ·
+[Phase 11 /84 review continuity rehearsal](../docs/upgrades/ri/ri-full-closure-p11-review-continuity-84.md) ·
 [Phase 12 report](../docs/upgrades/ri/ri-full-closure-p12-acceptance.md) ·
 [Phase 12 /73 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-73.md) ·
 [Phase 12 /74 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-74.md) ·
@@ -65672,7 +65703,7 @@ decision where the guide permits a scope limit.
 | The shared catalog silently keeps the last duplicate JSON key and accepts `-1` and `01` as array indices. Beyond the /80 metadata audit, the /82 corpus verifies 91 strict-compatible JSON paths, 20 root resolutions and 44 derived canonical array paths. Wider archive grants and original non-root consumers remain open. | Steps 41, 45 and 58. Bind one unambiguous intake and array-pointer contract, verify exact source and installed parity and preserve accepted canonical dossier bytes. Shared dossier and RI-11/12 owners. [Payload audit](../docs/upgrades/ri/ri-full-closure-p09-catalog-payload-82.md) · [Pointer resolver](../src/quantbt/mode5/dossier/records.py) |
 | The ledger's exclusive booking is scoped to its operator directory. A single canonical ledger is an operating requirement. The exact booked grant also governs review readback and can expire before an independent reviewer seals the result. | Steps 51, 52 and 54. Bind the authoritative ledger and operator to the family and rehearse two workers, crash recovery and review after grant expiry. Verify the approved readback or expiry disposition without new outcome access or a second look. Data access owner, operator and independent reviewer. [Ledger source](../src/quantbt/diagnostics/decisions/confirmation.py) · [Prior operating contract](../docs/upgrades/ri/ri-confirmation-phase-2.md) |
 | The implementation reopens the ledger path for each operation. The /80 rehearsal preserved the exact spent claim after a synthetic restore and refused absent or changed recovery metadata through the fixture operator check. | Steps 51–52. The authenticated data and access owners and operator still need to pin the real store and claim authority, including who certifies the restore and how a missing or unverifiable original stays closed. [Recovery report](../docs/upgrades/ri/ri-full-closure-p11-recovery-80.md) · [Ledger source](../src/quantbt/diagnostics/decisions/confirmation.py) |
-| `seal_review` verifies booking and terminal through `read`, then opens the ledger again for the review write. The descriptor changes between verification and publication. The existing replacement rehearsal covers separate calls and does not exercise the gap inside `seal_review`. | Phase 11 steps 52 and 54. RI-11 and the ledger operator own an exact-store control across read, reviewer authentication and seal. Rehearse replacement at that boundary in a fixture and preserve the spent claim, result digest and approved expiry disposition. Do this before RI-F admission. [Review entry point](../src/quantbt/diagnostics/decisions/confirmation.py#L298) |
+| `seal_review` verifies booking and terminal through `read`, then opens the ledger again for the review write. The /84 fixture replaces the store during reviewer authentication and observes the review alone in the replacement, with the original spent claim and terminal intact. | Phase 11 steps 52 and 54. RI-11 and the authenticated operator own continuity from verifying the booked result through sealing the review. Require a regression that preserves claim and terminal identity across the write, with current grant and fail-closed recovery dispositions before real RI-F admission. [Review continuity report](../docs/upgrades/ri/ri-full-closure-p11-review-continuity-84.md) |
 | Five rows carry both a local scoped receipt and a full-gate status of `OPEN_NO_QUALIFIED_RECEIPT`. The /80 review register preserves both fields, the owner tracks and each scoped receipt. The rows are `FWD-04`, `ACC-03`, `V11-27`, `V11-28` and `V11-30`. | Steps 46 and 58. Verify the same fields and receipt identities on the final frozen scope. RI-11/12. [Review register](../docs/upgrades/ri/ri-full-closure-p12-review-register-80.md) |
 
 Phase 9 qualified the dense response byte guard and catalog intake
