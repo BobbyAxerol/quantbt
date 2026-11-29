@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Imported V6 opening frontier /86
+
+Use a native wheel advertising `financial_imported_opening_frontier_v1`. Successor money events follow the sealed preceding close. Compatible old checkpoints are verified against their original admitted tape and journal.
+[Report](IMPORTED_V6_OPENING_FRONTIER_REPORT.md) and [result](imported_v6_opening_frontier_result.json).
+
 ## Imported V6 FX source continuity /85
 
 Use the native capability `financial_imported_fx_source_boundary_v1` for an active source history. Resume source-bound checkpoints with the exact original predecessor. Reopen from original authorized inputs when an older packet lacks inherited source provenance.

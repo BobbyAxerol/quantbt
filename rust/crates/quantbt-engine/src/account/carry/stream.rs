@@ -43,6 +43,9 @@ impl FinancialInputStreamV2 {
     pub fn root_horizon(&self) -> i64 { self.root_horizon }
     pub fn horizon(&self) -> i64 { self.horizon }
     pub fn generation(&self) -> u64 { self.generation }
+    pub(super) fn external_carry_ids(&self) -> impl Iterator<Item = &u64> {
+        self.external_carry_ids.iter()
+    }
 
     pub(super) fn has_root(&self, root: &Self) -> bool {
         self.root_identity == root.root_identity

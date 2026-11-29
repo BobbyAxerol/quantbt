@@ -17,6 +17,7 @@ from .product_lifecycle import ProductProfile
 
 PRODUCT_BOUNDARY_CAPABILITY = 'financial_imported_product_boundary_v1'
 FX_BOUNDARY_CAPABILITY = 'financial_imported_fx_source_boundary_v1'
+OPENING_FRONTIER_CAPABILITY = 'financial_imported_opening_frontier_v1'
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -107,19 +108,23 @@ def prepare_action_import(previous_results):
 
 
 def _native_imported_product_boundary(before, request, prefix):
-    """Fail closed when an older native bridge cannot carry the FX source."""
-    profiles, closed, fx = _native_imported_financial_boundary(before, request, prefix)
-    if fx is not None:
-        raise OutcomeUnavailable('native wheel lacks imported V6 FX source authority')
-    return profiles, closed
+    _native_imported_financial_boundary(before, request, prefix)
+    return (), ()
 
 
 def _native_imported_financial_boundary(before, request, prefix):
+    """An older native bridge lacks the opening frontier admission rule."""
+    if prefix is not None or before.action_import_identity() is not None:
+        raise OutcomeUnavailable('native wheel lacks imported V6 opening frontier authority')
+    return (), (), None
+
+
+def _native_imported_owner_boundary(before, request, prefix):
     """Lower the exact sealed predecessor, including products from earlier owners."""
     expected = before.action_import_identity()
     if expected is None:
         require(prefix is None, 'imported action history requires a sealed stream root')
-        return (), (), None
+        return None, (), (), None
     require(type(prefix) is FinancialActionImportV1 and prefix.identity == expected,
             'native imported product boundary requires its sealed predecessor')
     predecessor_fx = prefix._preflight_fx(request, before.outcome_plan())
@@ -136,4 +141,5 @@ def _native_imported_financial_boundary(before, request, prefix):
                 row['expires_at'], row['earliest_payment'], row['strike'], row['allow_early_termination'])
         closed.update((row['account'], row['instrument']) for row in pages.rows('carry.products.closed'))
     fx = None if predecessor_fx is None else predecessor_fx.imported_source_rows()
-    return tuple(profiles.values()), tuple(sorted(closed)), fx
+    opening = prefix.history.segments[-1].binding.executed.request.closing_ns
+    return opening, tuple(profiles.values()), tuple(sorted(closed)), fx

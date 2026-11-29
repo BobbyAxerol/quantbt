@@ -1,5 +1,10 @@
 # Current OHLCV execution and reporting matrix
 
+## Imported V6 opening frontier /86
+
+The imported V6 native stream checks the predecessor’s inclusive closing timestamp before a money event can enter or restore the successor. Both margin laws retain next-timestamp execution and compatible historical checkpoints. Same-time detached phasing remains open.
+[Report](IMPORTED_V6_OPENING_FRONTIER_REPORT.md) and [result](imported_v6_opening_frontier_result.json).
+
 ## Imported V6 FX source continuity /85
 
 An imported V6 book retains the committed FX source and revision rule from the sealed predecessor. Both margin laws cover atomic conflict rejection, valid later observations and durable restore. General outcome, restore and native FX remain open.

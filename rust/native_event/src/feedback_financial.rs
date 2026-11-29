@@ -1,6 +1,7 @@
 //! Financial variant of the existing feedback binding. Committed facts cannot
 //! enter legacy tentative-bar retry, abort, checkpoint or dirty-strategy replay.
-use crate::{financial_output::FinancialReplayOutputCore, order_output::OrderDecisionCore};
+use crate::{financial_output::FinancialReplayOutputCore, financial_stream::ImportedFinancialBoundaryV1,
+    order_output::OrderDecisionCore};
 use pyo3::{
     exceptions::{PyRuntimeError, PyValueError},
     prelude::*,
@@ -30,20 +31,19 @@ pub(super) struct FinancialFeedbackOwner {
 
 impl FinancialFeedbackOwner {
     pub fn new(request: &Bound<'_, PyAny>) -> PyResult<Self> {
-        Self::new_owner(request,None,None,None)
+        Self::new_owner(request,None,None)
     }
 
     fn new_owner(request: &Bound<'_, PyAny>, stream_source:Option<&str>,
-        imported_products:Option<&ImportedProductBoundaryV1>,
-        imported_fx:Option<&ImportedFxBoundaryV1>) -> PyResult<Self> {
+        imported:Option<&ImportedFinancialBoundaryV1>) -> PyResult<Self> {
         #[cfg(feature = "runtime-profiling")]
         quantbt_engine::runtime_profile::reset();
         let crate::financial_replay::LoweredFinancialRequestV1 {
             financial: native, carry, risk: final_risk, committed_stream_risk, recorded_order_risk,
             has_orders: orders, observations, audit,
         } = crate::financial_replay::lower_request(request)?;
-        if let Some(boundary) = imported_products {
-            boundary.validate_inputs(native.operations.iter(), carry.iter().flat_map(|bundle| bundle.events.iter()))
+        if let Some(boundary) = imported {
+            boundary.validate_inputs(&native.operations, carry.as_ref().map_or(&[], |bundle| bundle.events.as_slice()))
                 .map_err(|error| PyValueError::new_err(error.to_string()))?;
         }
         if committed_stream_risk && (stream_source != Some("native") || final_risk.is_none()
@@ -80,7 +80,7 @@ impl FinancialFeedbackOwner {
         let root_driver_policy=stream_source.map(|source|stream::policy_identity(
             &final_risk,&audit,observation_configuration,orders,recorded_algorithms,source,committed_stream_risk)).transpose()?;
         let carry = carry.ok_or_else(|| PyValueError::new_err("missing order causal bundle"))?;
-        let mut session = match imported_fx {
+        let mut session = match imported.and_then(|boundary| boundary.fx.as_ref()) {
             Some(boundary) => CarrySessionV1::new_importing_fx(native, carry, boundary),
             None => CarrySessionV1::new(native, carry),
         }.map_err(|error| PyValueError::new_err(error.to_string()))?;
@@ -166,8 +166,8 @@ impl FinancialFeedbackOwner {
             self.stop_failed_callback();
             return Err(PyValueError::new_err("recorded algorithm v2 callback requires GTC/GTD lots without post-only; no funds reserved"));
         }
-        if let Some(boundary) = self.stream.as_ref().and_then(|stream| stream.imported_products.as_ref()) {
-            boundary.validate_callback(&self.session, &commands)
+        if let Some(boundary) = self.stream.as_ref().and_then(|stream| stream.imported.as_ref()) {
+            boundary.products.validate_callback(&self.session, &commands)
                 .map_err(|error| PyValueError::new_err(error.to_string()))?;
         }
         match py.detach(|| self.session.submit_order_commands(&commands)) {

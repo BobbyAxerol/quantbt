@@ -1,0 +1,44 @@
+//! The predecessor owns the inclusive closing timestamp of a detached V6 book.
+use super::{CarryActionV1, CarryEventV1};
+use crate::account::{native_currency::*, products::ProductActionV1};
+use crate::orders::execution_v1::OrderActionV1;
+
+pub fn validate_imported_opening_frontier<'a>(
+    opening_at: i64,
+    financial: impl Iterator<Item = &'a FinancialOperationV1>,
+    events: impl Iterator<Item = &'a CarryEventV1>,
+) -> FinancialResult<()> {
+    for operation in financial {
+        validate_owned_timestamp(opening_at, operation.available_at)?;
+    }
+    for event in events {
+        match &event.action {
+            CarryActionV1::FxObservation { .. }
+            | CarryActionV1::FxInvalidation { .. }
+            | CarryActionV1::MarkObservation { .. }
+            | CarryActionV1::Product(ProductActionV1::Define(_) | ProductActionV1::Fixing { .. }
+                | ProductActionV1::Halt { .. } | ProductActionV1::Risk(_)
+                | ProductActionV1::AuthorizeFillRestatementV3 { .. })
+            | CarryActionV1::Order(OrderActionV1::Configure { .. }
+                | OrderActionV1::ConfigureRiskObservations(_)) => {},
+            CarryActionV1::Order(OrderActionV1::ObservedReport { operation: Some(operation), .. }) => {
+                validate_owned_timestamp(opening_at, event.available_at)?;
+                validate_owned_timestamp(opening_at, operation.available_at)?;
+            }
+            CarryActionV1::Order(OrderActionV1::Submit(_) | OrderActionV1::Decision { .. }) => {
+                validate_owned_timestamp(opening_at, event.received_at)?;
+            }
+            _ => validate_owned_timestamp(opening_at, event.available_at)?,
+        }
+    }
+    Ok(())
+}
+
+fn validate_owned_timestamp(opening_at: i64, available_at: i64) -> FinancialResult<()> {
+    if available_at <= opening_at {
+        return Err(FinancialErrorV1::InvalidInput(
+            "imported V6 financial activity must follow its sealed predecessor frontier",
+        ));
+    }
+    Ok(())
+}

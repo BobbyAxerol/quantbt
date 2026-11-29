@@ -40,12 +40,15 @@ class NativeFinancialStreamSessionV2:
         import_identity=None
         import_capabilities=()
         if imported_action_prefix is not None:
-            from ..core.financial_action_import import FinancialActionImportV1, FX_BOUNDARY_CAPABILITY, PRODUCT_BOUNDARY_CAPABILITY
+            from ..core.financial_action_import import (
+                FinancialActionImportV1, FX_BOUNDARY_CAPABILITY, OPENING_FRONTIER_CAPABILITY,
+                PRODUCT_BOUNDARY_CAPABILITY,
+            )
             if type(imported_action_prefix) is not FinancialActionImportV1:
                 raise TypeError("exact FinancialActionImportV1 required")
             fx=imported_action_prefix._preflight_fx(request,outcome_plan)
             import_identity=imported_action_prefix.identity
-            import_capabilities=(PRODUCT_BOUNDARY_CAPABILITY,)
+            import_capabilities=(PRODUCT_BOUNDARY_CAPABILITY,OPENING_FRONTIER_CAPABILITY)
             if fx is not None and fx.source_authority is not None:
                 import_capabilities=(*import_capabilities,FX_BOUNDARY_CAPABILITY)
         self._action_import=imported_action_prefix

@@ -73,6 +73,12 @@ impl FinancialStreamCheckpointV2 {
     ) -> FinancialResult<()> {
         boundary.validate_restored(root, &self.packet.session)
     }
+    pub fn validate_imported_opening_frontier(&self, opening_at: i64) -> FinancialResult<()> {
+        let session = &self.packet.session;
+        super::validate_imported_opening_frontier(opening_at,
+            session.financial.values().chain(session.account.history.iter()),
+            self.packet.stream.external_carry_ids().filter_map(|id| session.economic.get(id)))
+    }
 }
 
 impl CarrySessionV1 {

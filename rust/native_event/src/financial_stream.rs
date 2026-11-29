@@ -1,6 +1,10 @@
 //! Admission provenance, independent of financial mutation and outcome reduction.
 use pyo3::{prelude::*,types::{PyDict,PyList},exceptions::PyValueError};
-use quantbt_engine::account::carry::{FinancialInputStreamV2,FinancialInputReceiptV2,ImportedFxBoundaryV1,ImportedProductBoundaryV1};
+use quantbt_engine::account::{
+    carry::{CarryEventV1, FinancialInputStreamV2, FinancialInputReceiptV2, ImportedFxBoundaryV1,
+        ImportedProductBoundaryV1, validate_imported_opening_frontier},
+    native_currency::{FinancialOperationV1, FinancialResult},
+};
 use serde::{Serialize,Deserialize};
 
 pub(crate) const DRIVER_SCHEMA: &str="quantbt.native_financial_stream_driver.v2";
@@ -78,8 +82,25 @@ pub(crate) struct FinancialStreamDriverV2 {
     pub input:FinancialInputStreamV2,
     pub metadata:StreamMetadataV2,
     // Rebuilt from the supplied predecessor bound to the root admission's SHA.
-    pub imported_products: Option<ImportedProductBoundaryV1>,
-    pub imported_fx: Option<ImportedFxBoundaryV1>,
+    pub imported: Option<ImportedFinancialBoundaryV1>,
+}
+
+pub(crate) struct ImportedFinancialBoundaryV1 {
+    pub opening_at: i64,
+    pub products: ImportedProductBoundaryV1,
+    pub fx: Option<ImportedFxBoundaryV1>,
+}
+
+impl ImportedFinancialBoundaryV1 {
+    pub fn validate_inputs(&self, financial: &[FinancialOperationV1], events: &[CarryEventV1])
+        -> FinancialResult<()> {
+        validate_imported_opening_frontier(self.opening_at, financial.iter(), events.iter())?;
+        self.products.validate_inputs(financial.iter(), events.iter())?;
+        if let Some(fx) = &self.fx {
+            fx.validate_inputs(events.iter())?;
+        }
+        Ok(())
+    }
 }
 #[derive(Clone)]
 pub(crate) struct FinancialStreamObservationV2 {
