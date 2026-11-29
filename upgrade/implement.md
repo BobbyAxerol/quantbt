@@ -57354,6 +57354,13 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native recorded fill restatement after expiry /81.**
+The recorded V6 route commits an authorized late fill, its outstanding
+linear-expiry claim and the released order hold in one native journal.
+Original payments and funding remain intact. Only observed cash and
+client receipts close actions across the restored generations.
+[Report](../docs/upgrades/q121-16/RECORDED_LATE_PRODUCT_RESTATEMENT_REPORT.md) and [result](../docs/upgrades/q121-16/recorded_late_product_restatement_result.json).
+
 **ICT V13 limit and TP market readback /80.**
 Replacement BTCUSDT spot and USDT-M data reproduce V3 pre-entry TP at
 actual ICT V13 levels. V4/V5 observed-order controls retain the entry

@@ -4,6 +4,7 @@ from typing import Literal
 
 RECORDED_RISK_CAPABILITY = "order_recorded_gross_risk_v1"
 RECORDED_LINEAR_PRODUCT_RISK_CAPABILITY = "order_recorded_gross_linear_product_risk_v1"
+RECORDED_LINEAR_PRODUCT_RESTATEMENT_CAPABILITY = "order_recorded_gross_linear_product_restatement_v1"
 RECORDED_RISK_STATUS = "RECORDED_FACTS_WITH_COMMITTED_GROSS_MARGIN_V1"
 
 
@@ -106,8 +107,11 @@ def recorded_linear_product_risk_capabilities(request):
     orders, products = request.order_bundle, request.product_bundle
     if products is None or orders is None or type(orders.risk_observation_plan) is not RecordedOrderRiskObservationPlanV1:
         return ()
-    if any(event.kind not in ('definition', 'fixing', 'expiry', 'payment')
+    if any(event.kind not in ('definition', 'fixing', 'expiry', 'payment', 'authorize_fill_restatement_v3')
            or event.kind == 'definition' and (event.profile is None or event.profile.kind != 'linear_future')
            for event in products.events):
         raise ValueError('recorded gross product risk requires ordinary linear futures expiry and payment')
-    return (RECORDED_LINEAR_PRODUCT_RISK_CAPABILITY,)
+    capabilities = (RECORDED_LINEAR_PRODUCT_RISK_CAPABILITY,)
+    if any(event.kind == 'authorize_fill_restatement_v3' for event in products.events):
+        return (*capabilities, RECORDED_LINEAR_PRODUCT_RESTATEMENT_CAPABILITY)
+    return capabilities

@@ -1,5 +1,13 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Native recorded fill restatement after expiry /81
+
+The recorded V6 route commits an authorized late fill, its outstanding
+linear-expiry claim and the released order hold in one native journal.
+Original payments and funding remain intact. Only observed cash and
+client receipts close actions across the restored generations.
+[Report](RECORDED_LATE_PRODUCT_RESTATEMENT_REPORT.md) and [result](recorded_late_product_restatement_result.json).
+
 ## ICT V13 limit and TP market readback /80
 
 Replacement BTCUSDT spot and USDT-M data reproduce V3 pre-entry TP at

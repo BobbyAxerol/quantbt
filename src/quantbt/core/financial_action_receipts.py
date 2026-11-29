@@ -148,14 +148,68 @@ def _recorded_roots(pages, clock):
     return owners
 
 
-def _product_close_roots(pages, events):
+def _revised_product_totals(pages, operation_rows, operations, settlements, clock, events):
+    totals = {identity: (row['payout_count'], row['revision']) for identity, row in settlements.items()}
+    revisions = {identity: row for identity, row in operations.items()
+                 if row['kind'] == 'ModeledSettlementRevisionV3'}
+    if not revisions:
+        return totals
+    recorded = {root['operation_id']: root for root in clock.roots()
+                if root['binding'] == 'RECORDED_REPORT' and root['kind'] == 'Correction'}
+    postings = {identity: [] for identity in revisions}
+    for row in pages.rows('account.cash_postings'):
+        if row['operation_id'] in postings:
+            postings[row['operation_id']].append(row)
+    for identity, row in revisions.items():
+        target = row['settlement_operation_id']
+        settlement = settlements.get(target)
+        correction = operations.get(row['causation_id'])
+        root = recorded.get(row['causation_id'])
+        require(settlement is not None and correction is not None and root is not None
+                and correction['kind'] == 'Correction',
+                'native product claim revision lacks its original expiry or recorded fill correction')
+        authorization = events.get(correction['causation_id'])
+        require(authorization is not None and authorization['actor'] == 'Exchange'
+                and authorization['phase'] == 'Observation'
+                and authorization['available_at'] == correction['available_at']
+                and authorization['dispatch_ordinal'] < root['dispatch_ordinal'],
+                'native product claim revision lacks observed correction authority')
+        require(correction['replacement_row'] < len(operation_rows), 'recorded product correction has no replacement row')
+        replacement = operation_rows[correction['replacement_row']]
+        owner, instrument, currency = row['account'], row['instrument'], row['currency']
+        prior, revision = totals[target]
+        require((owner, instrument, currency, row['settlement_id']) == (settlement['account'],
+                 settlement['instrument'], settlement['payout_currency'], settlement['correlation_id'])
+                and replacement['kind'] == 'PositionFill' and replacement['parent_row'] == correction['row']
+                and (owner, instrument) == (replacement['account'], replacement['instrument'])
+                and row['previous_total'] == prior and row['revision'] == revision + 1
+                and row['economic_at'] == row['available_at'] == correction['available_at']
+                and settlement['available_at'] <= row['available_at'] and row['source_event_id'] == identity
+                and row['revised_total'] - prior == row['revised_remaining'] - row['previous_remaining'],
+                'native product claim revision changes ownership, prior payments or knowledge clocks')
+        before, after = row['previous_remaining'], row['revised_remaining']
+        changes = {'Receivable': max(after, 0) - max(before, 0),
+                   'Payable': max(-after, 0) - max(-before, 0)}
+        expected = {bucket: delta for bucket, delta in changes.items() if delta}
+        actual = postings[identity]
+        require(len(actual) == len(expected) and all((p['account'], p['currency']) == (owner, currency) for p in actual)
+                and {p['bucket']: p['after_count'] - p['before_count'] for p in actual} == expected,
+                'native product claim revision must change only its outstanding receivable or payable')
+        totals[target] = row['revised_total'], row['revision']
+    return totals
+
+
+def _product_close_roots(pages, clock, events):
     """Keep actual linear-expiry position reductions as account-level exits."""
     if 'carry.products.claims' not in pages.metadata()['sections']:
         return {}
-    settlements = {row['operation_id']: row for row in pages.rows('account.operations')
-                   if row['parent_row'] is None and row['kind'] == 'PositionSettlement' and row['close']}
+    operation_rows = pages.rows('account.operations')
+    operations = {row['operation_id']: row for row in operation_rows if row['parent_row'] is None}
+    settlements = {identity: row for identity, row in operations.items()
+                   if row['kind'] == 'PositionSettlement' and row['close']}
     if not settlements:
         return {}
+    totals = _revised_product_totals(pages, operation_rows, operations, settlements, clock, events)
     claims = {row['claim_id']: row for row in pages.rows('carry.products.claims')}
     profiles = {row['instrument']: row for row in pages.rows('carry.products.profiles') if row['kind'] == 'LinearFuture'}
     closed = {(row['account'], row['instrument']) for row in pages.rows('carry.products.closed')}
@@ -167,11 +221,12 @@ def _product_close_roots(pages, events):
         cause = operation['correlation_id']
         owner, instrument = operation['account'], operation['instrument']
         claim, profile, event = claims.get(cause), profiles.get(instrument), events.get(cause)
+        total, revision = totals[operation['operation_id']]
         require(cause not in exits and (owner, instrument) in closed
                 and (posting['account'], posting['instrument'], posting['after_lots']) == (owner, instrument, 0)
                 and posting['source_event_id'] == operation['source_event_id']
-                and claim is not None and (claim['account'], claim['instrument'], claim['currency'], claim['amount'])
-                    == (owner, instrument, operation['payout_currency'], operation['payout_count'])
+                and claim is not None and (claim['account'], claim['instrument'], claim['currency'],
+                    claim['amount'], claim['revision']) == (owner, instrument, operation['payout_currency'], total, revision)
                 and profile is not None and profile['expires_at'] <= operation['economic_at']
                 and event is not None and event['actor'] == 'Exchange'
                 and (event['economic_at'], event['available_at']) == (operation['economic_at'], operation['available_at']),
@@ -208,7 +263,7 @@ def collect_action_receipts(result, executed, pages, accounts):
             'complete native receipt roster required')
     events = {row['event_id']: row for row in clock.clock.events()}
     order_roots = _recorded_roots(pages, clock.clock)
-    product_roots = _product_close_roots(pages, events)
+    product_roots = _product_close_roots(pages, clock.clock, events)
     require(order_roots.keys().isdisjoint(product_roots), 'native order and product roots share one causal event')
     roots = order_roots | product_roots
     pending = {account: [] for account in accounts}

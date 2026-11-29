@@ -119,7 +119,8 @@ impl ProductActionV1 {
     pub fn supports_recorded_gross_margin(&self) -> bool {
         match self {
             Self::Define(profile) => profile.kind == ProductKindV1::LinearFuture,
-            Self::Fixing { .. } | Self::Expiry { .. } | Self::Payment { .. } => true,
+            Self::Fixing { .. } | Self::Expiry { .. } | Self::Payment { .. }
+            | Self::AuthorizeFillRestatementV3 { .. } => true,
             _ => false,
         }
     }

@@ -13100,6 +13100,15 @@
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
+  "recorded_late_product_restatement": {
+    "general_status": "OPEN",
+    "report": "RECORDED_LATE_PRODUCT_RESTATEMENT_REPORT.md",
+    "result": "recorded_late_product_restatement_result.json",
+    "result_sha256": "c8b7bb2f68260501ee66fc16ecc2224ec7cba24463cfdc2be51ee810ff5a662f",
+    "scope": "SCOPED_NATIVE_RECORDED_LATE_PRODUCT_RESTATEMENT_PASS",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "recorded_order_integrity": {
     "general_status": "OPEN",
     "report": "RECORDED_ORDER_INTEGRITY_REPORT.md",

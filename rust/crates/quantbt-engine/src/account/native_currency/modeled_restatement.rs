@@ -77,6 +77,36 @@ impl FinancialAccountV1 {
         Ok(preview)
     }
 
+    /// Reconcile the working order's resources on its already restated book.
+    pub(crate) fn extend_modeled_order_reservations_v3(
+        &self, mut preview: FinancialPreviewV1, changes: &[FinancialOperationV1],
+    ) -> FinancialResult<FinancialPreviewV1> {
+        if self.poisoned { return Err(FinancialErrorV1::Poisoned); }
+        if preview.owner != self.owner || preview.generation != self.generation {
+            return Err(FinancialErrorV1::StalePreview);
+        }
+        let (account, _) = preview.journal.settlement_reprice_key
+            .ok_or(FinancialErrorV1::UnsupportedCorrection)?;
+        if preview.journal.settlement_positions.is_empty()
+            || preview.journal.operations.len() != 1 + preview.journal.settlement_positions.len()
+        {
+            return Err(FinancialErrorV1::UnsupportedCorrection);
+        }
+        for operation in changes {
+            let owned = match &operation.kind {
+                FinancialOperationKindV1::Reserve(reservation) => reservation.account == account,
+                FinancialOperationKindV1::Release { id } => preview.projected_reservation(self, *id)?
+                    .is_some_and(|reservation| reservation.account == account),
+                _ => false,
+            };
+            if !owned {
+                return Err(FinancialErrorV1::InvalidReservation);
+            }
+        }
+        self.extend_journal(&mut preview.journal, changes, FinancialAdmissionV1::ModelProposal, None)?;
+        Ok(preview)
+    }
+
     /// Re-apply a committed fact only in the private correction lens. Ordinary
     /// new settlements still reject nonzero payouts on zero inventory.
     pub(super) fn restate_modeled_fact_v3(&mut self, fact: &FinancialOperationV1, key: PositionKeyV1) -> FinancialResult<()> {

@@ -238,7 +238,13 @@ impl CarrySessionV1 {
             // A hold change must satisfy model spendability. When an ordinary
             // correction still requires zero resources, retain its fact preview.
             if generated != 0 || held.is_some() {
-                packet = self.prepare_order_financial(&operations, FinancialAdmissionV1::ModelProposal)?;
+                if self.modeled_correction_authority_v3(&operations[0])?.is_some() {
+                    packet.preview = self.account.extend_modeled_order_reservations_v3(
+                        packet.preview, &operations[1..],
+                    )?;
+                } else {
+                    packet = self.prepare_order_financial(&operations, FinancialAdmissionV1::ModelProposal)?;
+                }
             }
         } else if working_correction {
             let id = old.reservation_id.ok_or(FinancialErrorV1::InvalidReservation)?;

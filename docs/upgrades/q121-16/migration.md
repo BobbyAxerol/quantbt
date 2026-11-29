@@ -1,5 +1,12 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native recorded fill restatement after expiry /81
+
+A late recorded fill needs its typed existing report correction and
+a same-availability product restatement authorization. Preserve the
+original funding and payments, then append actual compensation and receipt facts.
+[Report](RECORDED_LATE_PRODUCT_RESTATEMENT_REPORT.md) and [result](recorded_late_product_restatement_result.json).
+
 ## ICT V13 limit and TP market readback /80
 
 Replacement BTCUSDT spot and USDT-M data reproduce V3 pre-entry TP at

@@ -1,0 +1,140 @@
+{
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "dd876ba5abaf226097df085fab991860b5b61e9d1ed37c567fe643a4057054d1",
+  "cold": {
+    "distinct_process_runs": 48,
+    "fresh_native_books": 48,
+    "old_pre_native_refusals": 2,
+    "original_native_books": 4,
+    "physical_replays": 0,
+    "proof": {
+      "cross-payable": {
+        "actions": [
+          [
+            60,
+            32
+          ],
+          [
+            -96,
+            33
+          ]
+        ],
+        "early_total": 10,
+        "fees": 12,
+        "funding": 14,
+        "net": -36.0,
+        "paid": 8,
+        "remaining_before_compensation": -3,
+        "restated_total": 5,
+        "terminal_cash": [
+          1260,
+          1104
+        ]
+      },
+      "cross-receivable": {
+        "actions": [
+          [
+            69,
+            32
+          ],
+          [
+            -96,
+            33
+          ]
+        ],
+        "early_total": 16,
+        "fees": 12,
+        "funding": 14,
+        "net": -27.0,
+        "paid": 5,
+        "remaining_before_compensation": 3,
+        "restated_total": 8,
+        "terminal_cash": [
+          1269,
+          1104
+        ]
+      },
+      "isolated-payable": {
+        "actions": [
+          [
+            60,
+            32
+          ],
+          [
+            -96,
+            33
+          ]
+        ],
+        "early_total": 10,
+        "fees": 12,
+        "funding": 14,
+        "net": -36.0,
+        "paid": 8,
+        "remaining_before_compensation": -3,
+        "restated_total": 5,
+        "terminal_cash": [
+          1260,
+          1104
+        ]
+      },
+      "isolated-receivable": {
+        "actions": [
+          [
+            69,
+            32
+          ],
+          [
+            -96,
+            33
+          ]
+        ],
+        "early_total": 16,
+        "fees": 12,
+        "funding": 14,
+        "net": -27.0,
+        "paid": 5,
+        "remaining_before_compensation": 3,
+        "restated_total": 8,
+        "terminal_cash": [
+          1269,
+          1104
+        ]
+      }
+    },
+    "status": "PASS",
+    "terminal_restored_books": 12
+  },
+  "delayed_compensation_receipt_per_target": 6,
+  "exact_artifacts": {
+    "native-wheel": "49636d2605a0313e72b4fec6d42e5548e12d6f3241a6aed444112a57c0753791",
+    "sdist": "69f4d2a1eb915d7e81f73c19456242e058ea0c62437cfc1d66b4f4a2ea43a296",
+    "sdist-wheel": "beff963e61c0beaaecece0b5a6f0c75bdbed8c27b687c62646262845eec6ff79",
+    "wheel": "beff963e61c0beaaecece0b5a6f0c75bdbed8c27b687c62646262845eec6ff79"
+  },
+  "final_validation_parent_sha256": "cf2b9cc756bb6646e6084d503612ae0d81fd0ffb35dba89137c0a091b54f727c",
+  "general_status": "OPEN",
+  "native_maintained_per_target": 168,
+  "rust_lib_ignored": 12,
+  "rust_lib_passed": 1035,
+  "rust_product_passed": 47,
+  "scope": "audited recorded V6 native linear expiry and an authorized late filled-order revision, original paid funding and product cash, isolated and pooled cross margin",
+  "software_gate_receipts": {
+    "build-core-late-product-01": "912cf027ff574ac66f410bbe2e47f6867c1078dc53afafaa0989677d2a9423da",
+    "maintained-sdist-wheel-01": "d5a1f55cf6e303b48c079edeb1c936a77c84254e3b194e1225645b8e11aadf93",
+    "maintained-source-01": "e201bea20c2463fe38ef582f5bfc43391cc20c352753695c636dc0815bed9aba",
+    "maintained-wheel-01": "81d2d3eea3d1e02095484559cb578cd30a2a7e25d5730ef689789c197a7d5503",
+    "native-late-product-regression-01": "2f7469a1de25a07d65ee8e56447c70b2a01706f25a93a196d8026dba429cd8c1",
+    "public-delayed-product-receipt-sdist-wheel-01": "bbaf23433c3fd27e8a1dd8999d81d67ed136ae2343902b61f38a8c408845b571",
+    "public-delayed-product-receipt-source-01": "526a32f07d08503f9498c0941392f221008c816ee260b6d83bf62434916b0c82",
+    "public-delayed-product-receipt-wheel-01": "811839c0f3737458a45a9e6aea2e195950f8d35d561c42fa49b8a49045c56558",
+    "public-fresh-late-product-sdist-wheel-01": "3a12c27390539b5bebe613d197e883805cd9a413cd87e32b03ddea916d1bc47e",
+    "public-fresh-late-product-source-02": "d2b74c0b6f3428570de9da0cb0041bbce799d9eba4b538705d7bbd0ca8220a49",
+    "public-fresh-late-product-wheel-01": "713323e4bfe6d4f6a5d789c9f62905a6712cfc22f440324f09ced27877675793",
+    "strict-recorded-integrity-sdist-wheel-01": "c0c2694a626317d958636c204d740d86a5febcc9bd376d238c61f22849629586",
+    "strict-recorded-integrity-source-01": "c70d6e137d20457c29ea639042922678aa6f59b75703798ad692614a2efdb103",
+    "strict-recorded-integrity-wheel-01": "e802cc9405844e00c0bd6fc8190e714ff36ac27f6e837cca6f876fc862d263a6"
+  },
+  "status": "SCOPED_NATIVE_RECORDED_LATE_PRODUCT_RESTATEMENT_PASS",
+  "strict_per_target": 3319,
+  "whole_requested_program_complete": false
+}
