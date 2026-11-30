@@ -1,5 +1,13 @@
 # Current OHLCV execution and reporting matrix
 
+## Imported native V6 transfer receipts /98
+
+Audited native V6 supports fee-free transfer initiation, partial settlement
+and return across disjoint physical action scopes. The successor supplies
+the exact opening claim and original prefix. Both actions wait for the
+shared client receipt, including when the native claim has already cleared.
+[Report](IMPORTED_V6_TRANSFER_RECEIPTS_REPORT.md) and [result](imported_action_transfer_receipts_result.json).
+
 ## Imported native V6 FX fixing lineage /97
 
 Imported native V6 fee and scoped cash reporting preserves the actual quote

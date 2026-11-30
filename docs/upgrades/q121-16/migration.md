@@ -1,5 +1,15 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Imported native V6 transfer receipts /98
+
+Use the updated core with the current native V6 receipt artifact. Bind each
+opening transfer claim to the sealed predecessor and include its remaining
+receivable in the original sender's opening balance. For simultaneous
+closures, read the original receipt ordinal from
+`terminal_receipt_dispatch_sequence`. The completion sequence also
+includes the action's declared reporting order. Checkpoint format is unchanged.
+[Report](IMPORTED_V6_TRANSFER_RECEIPTS_REPORT.md) and [result](imported_action_transfer_receipts_result.json).
+
 ## Imported native V6 FX fixing lineage /97
 
 Use the updated core with the existing native V6 artifact. An inherited

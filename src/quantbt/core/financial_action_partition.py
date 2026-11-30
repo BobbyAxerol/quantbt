@@ -1,5 +1,6 @@
 """Partitioned actions reduced from the one actual native financial journal."""
 import hashlib
+from dataclasses import replace
 
 from .financial_action_cash import reconcile_action_cash, require
 from .financial_outcome_pages import _encode
@@ -9,6 +10,23 @@ from .outcome_source import OutcomeUnavailable
 PACKAGE_NET_PNL_RULE_V1 = 'CLOSED_NATIVE_PACKAGE_CASH_ONLY_V1'
 OWNED_SPOT_CASH_RULE_V1 = 'OWNED_NATIVE_SPOT_CASH_AND_TERMINAL_RECEIPT_V1'
 OWNED_SPOT_CONVERSION_RULE_V1 = 'OWNED_NATIVE_SPOT_CONVERSION_AND_TERMINAL_RECEIPT_V1'
+
+
+def _order_simultaneous_action_closures(rows, rosters, detail):
+    closed = [(row.closed_at_ns, row.close_sequence) for row in rows if row.closed_at_ns is not None]
+    if len(set(closed)) == len(closed):
+        return
+    # One shared receipt can close several scopes at the same native dispatch.
+    # Preserve the dispatch coordinate and only add a stable reporting tie-break.
+    for ordinal, (row, roster, action) in enumerate(zip(rows, rosters, detail, strict=True)):
+        if row.closed_at_ns is None:
+            continue
+        sequence = row.close_sequence * len(rows) + ordinal
+        completion = replace(roster.completion, terminal_sequence=sequence)
+        rows[ordinal] = replace(row, close_sequence=sequence)
+        rosters[ordinal] = replace(roster, completion=completion)
+        action['terminal_receipt_dispatch_sequence'] = row.close_sequence
+        action['completion'] = completion.to_metadata()
 
 
 def partition_pending(pages, scope, all_accounts, terminal, currency, *, assign_receipts=False):
@@ -228,6 +246,8 @@ def partitioned_action_metrics(result, binding, pages, *, history=None, interval
             detail[-1]['native_debt_counts'] = scope_debt[currency]
         elif scope_debt:
             detail[-1]['native_debt_by_currency'] = scope_debt
+    if receipt_authority:
+        _order_simultaneous_action_closures(rows, rosters, detail)
     coverage = ReportingCoverageV1(result_identity=source_identity,
         producer='native_owned_spot_package_converted_actions_v1' if intermediate else
             'native_owned_spot_package_actions_v1' if package_cash is not None else

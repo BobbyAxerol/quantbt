@@ -6,6 +6,7 @@ from .financial_action_cash import SIGNS, require
 from .financial_action_history import FinancialActionHistoryV1, _positions, collect_action_history
 from .financial_action_plan import FinancialActionPlanV6
 from .financial_action_receipts import ImportedActionReceiptsV1, RECEIPT_HISTORY_KEY, imported_receipts
+from .financial_action_transfers import validate_imported_claims
 from .financial_execution_binding import _component
 from .financial_fx_source import FinancialActionFxSourceV1
 from .financial_outcome_pages import _encode
@@ -98,6 +99,7 @@ class FinancialActionImportV1:
         require({key: value for key, value in prior_balances.items() if any(value)}
                 == {key: value for key, value in balances.items() if any(value)},
                 'action history seven-bucket opening continuity mismatch')
+        validate_imported_claims(prior.pages, component)
         return predecessor_fx
 
 

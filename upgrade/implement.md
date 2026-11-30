@@ -57354,6 +57354,13 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Imported native V6 transfer receipts /98.**
+Reconcile an imported transfer claim and match both physical actions to the
+actual settlement or return receipt. The named isolated and pooled cross
+cases retain partial claim balances and actual client delivery during restore.
+[Report](../docs/upgrades/q121-16/IMPORTED_V6_TRANSFER_RECEIPTS_REPORT.md)
+and [result](../docs/upgrades/q121-16/imported_action_transfer_receipts_result.json).
+
 **Imported native V6 FX fixing lineage /97.**
 An inherited fee or scoped cash quote retains the original observed FX event
 and dispatch segment, including across an owner with no new FX. The named

@@ -537,3 +537,12 @@ attribution follows an inherited opening quote back to the original observed
 event and its owner clock. Both margin laws preserve the fee and scope
 witnesses across the tested owner chains and restored checkpoints.
 [Report](IMPORTED_V6_FX_FIXING_LINEAGE_REPORT.md) and [result](imported_fx_fixing_lineage_result.json).
+
+### Imported native V6 transfer receipts /98
+
+R1, R2, R2B, R3, R4, R5, R8 and R10 receive scoped evidence. An actual
+native transfer can settle partially across a sealed owner boundary.
+Original claim and cash lineage determine receipt membership for both
+physical actions. Partial claim and delayed receipt restore retain the
+accounting and closed-outcome population under both tested margin laws.
+[Report](IMPORTED_V6_TRANSFER_RECEIPTS_REPORT.md) and [result](imported_action_transfer_receipts_result.json).

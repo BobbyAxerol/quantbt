@@ -117,6 +117,10 @@ class FinancialActionPlanV6:
         FinancialActionPlanV2(actions=self.actions, reporting_currency=self.reporting_currency).validate_request(request)
         component = request.financial
         from .financial_action_debt import qualified_opening_balance, qualified_raw_operation
+        from .financial_action_transfers import opening_claim_receivables, qualified_transfer_operation
+        receivables = opening_claim_receivables(component)
+        opening_receivables = {(owner, currency): counts[5] for owner, currency, counts in component.opening_balances
+                               if counts[5]}
         imported_debt = any(any(counts[3:5]) for _, _, counts in component.opening_balances)
         bundle = component.order_bundle
         products = component.product_bundle
@@ -127,17 +131,19 @@ class FinancialActionPlanV6:
             has_expiry = any(row.kind == 'expiry' for row in products.events)
         _require(execution_source is None or imported or not (component.opening_positions or imported_debt),
                  'imported positions or debt require complete prior action history before opening a native action stream')
+        _require(execution_source is None or imported or not component.opening_transfer_claims,
+                 'imported transfer claims require complete prior action history before opening a native action stream')
         _require(all(instrument.product == 'linear' for instrument in component.instruments)
-                 and not (component.opening_reservations or component.opening_transfer_claims
-                          or component.observation_plan or component.risk_request)
-                 and all(qualified_opening_balance(counts)
-                         for _, _, counts in component.opening_balances)
-                 and all(qualified_raw_operation(op) for op in component.operations)
+                 and not (component.opening_reservations or component.observation_plan or component.risk_request)
+                 and all(qualified_opening_balance(counts, transfer_receivable=receivables.get((owner, currency), 0))
+                         for owner, currency, counts in component.opening_balances)
+                 and receivables == opening_receivables
+                 and all(qualified_raw_operation(op) or qualified_transfer_operation(op) for op in component.operations)
                  and (component.carry_bundle is None or all(
                      row.kind in ('mark', 'mark_invalidate', 'fx', 'fx_invalidate',
                                   'funding_entitlement', 'funding_payment', 'funding_correction')
                      for row in component.carry_bundle.events)),
-                 'V6 requires clean cash buckets or native currency debt, ordinary native fills and supported carries')
+                 'V6 requires qualified cash, debt or transfer claims, ordinary native fills and supported carries')
         _require(bundle is not None and type(bundle.risk_observation_plan) is RecordedOrderRiskObservationPlanV1
                  and not (bundle.decision_times or bundle.business_response_plan or bundle.fee_profiles or bundle.definition_events)
                  and all(row.command.action == 'cancel'

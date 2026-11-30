@@ -1,5 +1,13 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Imported native V6 transfer receipts /98
+
+The V6 action plan accepts sealed native transfer claims and checks the exact
+claim identity before admitting a successor. A shared settlement or return
+receipt gates both action scopes and counts once in the pending-event census.
+The tested partial claim survives durable restore under both margin laws.
+[Report](IMPORTED_V6_TRANSFER_RECEIPTS_REPORT.md) and [result](imported_action_transfer_receipts_result.json).
+
 ## Imported native V6 FX fixing lineage /97
 
 The native V6 outcome reducer retains the predecessor quote event, source,

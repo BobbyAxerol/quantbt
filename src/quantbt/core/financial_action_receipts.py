@@ -3,6 +3,7 @@ from dataclasses import dataclass, field
 from hashlib import sha256
 
 from .financial_actual_clock import FinancialClockBindingV2, METADATA_KEY, require
+from .financial_action_transfers import transfer_receipt_owners
 from .financial_execution_binding import _sha
 from .financial_outcome_pages import _cell, _encode
 from .outcome_source import OutcomeUnavailable
@@ -86,7 +87,7 @@ def imported_receipts(metadata, segments):
                     and type(dispatch) is int and 0 < dispatch < 1 << 32, 'invalid prior V6 terminal receipt')
             terminal.add(account)
         frontier, = segment.pages.rows('carry.frontier')
-        pending = sum(len(events) for _, events in receipts.pending) + receipts.unknown_pending
+        pending = len({event for _, events in receipts.pending for event in events}) + receipts.unknown_pending
         require(receipts.exit_accounts <= terminal and pending == frontier['pending_events'],
                 'incomplete prior V6 receipt population')
         if pending:
@@ -297,11 +298,13 @@ def collect_action_receipts(result, executed, pages, accounts):
     require(len(roots) == len(order_roots) + len(product_roots) + len(direct_exits),
             'native monetary roots share one causal event')
     pending = {account: [] for account in accounts}
+    transfers = transfer_receipt_owners(pages, events, pending)
     latest = {}
     seen = set()
     report_keys = set()
     received_exits = set()
     seen_monetary = set()
+    seen_transfers = set()
     delivered_account_reports = 0
     for row in rows:
         require(type(row) is tuple and len(row) == len(_COLUMNS), 'exact native receipt row required')
@@ -309,9 +312,18 @@ def collect_action_receipts(result, executed, pages, accounts):
             _cell(value, kind, key)
         event_id, cause, report_id, order_id, account, received_at, dispatch = row
         report_key = (order_id is None, report_id)
-        require(event_id not in seen and report_key not in report_keys and account in pending
+        require(event_id not in seen and report_key not in report_keys
                 and cause in events and events[cause]['actor'] == 'Exchange',
                 'action receipt has an ambiguous owner, source or identity')
+        transfer = transfers.get(cause)
+        if transfer is None:
+            require(account in pending, 'action receipt has an ambiguous physical owner')
+            affected = (account,)
+        else:
+            expected_account, affected = transfer
+            require(order_id is None and account == expected_account and cause not in seen_transfers,
+                    'action transfer receipt differs from its actual affected owners')
+            seen_transfers.add(cause)
         seen.add(event_id)
         report_keys.add(report_key)
         monetary = roots.get(cause)
@@ -322,23 +334,29 @@ def collect_action_receipts(result, executed, pages, accounts):
         event = events.get(event_id)
         if dispatch is None:
             require(event is None, 'pending receipt already appears in the dispatched prefix')
-            pending[account].append(event_id)
+            for owner in affected:
+                pending[owner].append(event_id)
             continue
         require(event is not None and event['actor'] == 'Client' and event['phase'] == 'Feedback'
                 and event['received_at'] == received_at and event['dispatch_ordinal'] == dispatch
                 and dispatch > events[cause]['dispatch_ordinal'], 'receipt differs from the actual client dispatch')
         delivered_account_reports += order_id is None
-        latest[account] = max(latest.get(account, (event['at_ns'], dispatch)), (event['at_ns'], dispatch))
+        stamp = event['at_ns'], dispatch
+        for owner in affected:
+            latest[owner] = max(latest.get(owner, stamp), stamp)
         if monetary is not None and monetary[2] in ('PositionFill', 'PositionSettlement'):
             received_exits.add(account)
     require(seen_monetary == roots.keys(), 'monetary root has no actual client receipt')
+    require(seen_transfers == transfers.keys(), 'native transfer has no actual client receipt')
     require(delivered_account_reports == orders.delivered_account_report_count,
             'actual receipt delivery count differs from native order/account output')
-    unknown_pending = header['pending_events'] - sum(map(len, pending.values()))
+    unknown_pending = header['pending_events'] - len({event for events in pending.values() for event in events})
     require(unknown_pending >= 0 and reader() == roster, 'action receipt roster changed or exceeds the pending frontier')
     authority = [clock.identity, roster]
     if direct_exits:
         authority.append(['raw_position_exit_v1', sorted(direct_exits.items())])
+    if transfers:
+        authority.append(['raw_transfer_receipt_owners_v1', sorted(transfers.items())])
     return ActionReceipts(sha256(_encode(authority)).hexdigest(),
                           tuple((a, tuple(events)) for a, events in sorted(pending.items())),
                           tuple((a, *value) for a, value in sorted(latest.items())),
