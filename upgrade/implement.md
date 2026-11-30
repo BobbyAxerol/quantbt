@@ -64619,6 +64619,14 @@ alias payload reads or independent looks. Custodians still own
 recovery and signed dispositions.
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-109.json)
 
+**Phase 2 custody inventory exit through /110.** The projection
+matches 540,545 entries, 44 additions, nine changed digests and
+zero removals. It preserves 15,988 missing and three changed
+originals with zero alternate indexed paths for the expected
+hashes. RI rehashes 16 metadata pins with zero scratch or independent
+access. Custodians still own recovery and signed dispositions.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-110.json)
+
 <a id="ri-full-closure-p03"></a>
 #### Phase 3 — RI-02/03 clocks, providers and forecast qualification
 
