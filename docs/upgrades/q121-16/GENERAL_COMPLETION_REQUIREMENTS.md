@@ -617,3 +617,12 @@ fees, cash and delayed receipt clocks. Historical reports with a different
 match cause are preserved for audit. General execution and restore
 remain open.
 [Report](NATIVE_IMMEDIATE_MATCH_OWNERSHIP_REPORT.md) and [result](native_immediate_match_ownership_result.json).
+
+### Recorded cumulative confirmation /107
+
+R1, R2, R2B, R5, R8 and R10 advance for admitted terminal cumulative
+receipts. A repeated filled total confirms client knowledge and keeps the
+latest economic execution available for a later authorized correction.
+Native spot controls reconcile fees, inventory, retained clocks and durable
+continuation. General outcome, margin and external execution remain open.
+[Report](RECORDED_CUMULATIVE_CONFIRMATION_REPORT.md) and [result](recorded_cumulative_confirmation_result.json).

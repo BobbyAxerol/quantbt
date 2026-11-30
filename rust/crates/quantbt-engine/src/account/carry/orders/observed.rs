@@ -54,6 +54,9 @@ impl CarrySessionV1 {
                 "external source cannot assign native economic ordinal",
             ));
         }
+        if admission == ReportAdmissionV1::CumulativeConfirmation {
+            return Err(FinancialErrorV1::InvalidInput("source cannot assign cumulative confirmation authority"));
+        }
         let mut native_report = *report;
         let ordinal_source = match admission {
             ReportAdmissionV1::AuthorizedCorrection { previous } => previous,
@@ -69,10 +72,18 @@ impl CarrySessionV1 {
             None if event.economic_at == event.available_at => Some(self.order_ordinal()?),
             None => None,
         };
-        validate_recorded_revision_frontier(&old, &native_report)?;
-        if matches!(admission, ReportAdmissionV1::Original) && previous.is_none() {
-            validate_recorded_filled_frontier(&old, &native_report)?;
-        }
+        let admission = if admission == ReportAdmissionV1::Original && operation.is_none()
+            && previous.map_or_else(|| old.lifecycle.confirms_filled_total(&native_report),
+                |row| row.admission == ReportAdmissionV1::CumulativeConfirmation)
+        {
+            ReportAdmissionV1::CumulativeConfirmation
+        } else {
+            validate_recorded_revision_frontier(&old, &native_report)?;
+            if admission == ReportAdmissionV1::Original && previous.is_none() {
+                validate_recorded_filled_frontier(&old, &native_report)?;
+            }
+            admission
+        };
         let mut next = old.clone();
         let effect = next
             .lifecycle
@@ -105,6 +116,9 @@ impl CarrySessionV1 {
         }
         let correction = matches!(admission, ReportAdmissionV1::AuthorizedCorrection { .. });
         let working_correction = correction && old.lifecycle.lifecycle().is_working();
+        if working_correction && old.lifecycle.report_mode() == ReportModeV1::Cumulative {
+            return Err(FinancialErrorV1::InvalidInput("cumulative correction requires a terminal order"));
+        }
         let delta = i64::try_from(effect.quantities.filled_delta)
             .map_err(|_| FinancialErrorV1::Overflow)?;
         let resize_reserve = working_correction && delta != 0;
@@ -161,6 +175,13 @@ impl CarrySessionV1 {
             correction.then_some("AUTHORIZED_EXECUTION_CORRECTION"),
         )?;
         public.received_at = report.times.received.0;
+        if admission == ReportAdmissionV1::CumulativeConfirmation {
+            self.preflight_order_install(1, 0)?;
+            self.preflight_order_report(event.event_id, &public)?;
+            self.install_order(handle, next)?;
+            self.order_execution.as_mut().expect("order owner").execution_operations.insert(key, None);
+            return self.publish_order_report(event.event_id, public, super::emission::empty_effects());
+        }
         let mut operations = Vec::new();
         let mut link = None;
         if let Some(operation) = operation {

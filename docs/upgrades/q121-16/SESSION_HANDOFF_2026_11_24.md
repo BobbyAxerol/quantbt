@@ -1,5 +1,12 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Recorded cumulative confirmation /107
+
+The recorded-order owner retains unchanged terminal cumulative totals as
+receipts with zero financial delta. The latest real fill remains the target
+of an authorized terminal cumulative correction.
+[Report](RECORDED_CUMULATIVE_CONFIRMATION_REPORT.md) and [result](recorded_cumulative_confirmation_result.json).
+
 ## Native immediate match ownership /106
 
 Native modeled IOC and FOK perform their own match after command

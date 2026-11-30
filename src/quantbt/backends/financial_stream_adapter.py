@@ -4,7 +4,8 @@ import hashlib
 from ..core.financial_execution_binding import _component,_integer,_sha
 from ..core.financial_replay import (
     MODELED_IMMEDIATE_MATCH_CAPABILITY, MODELED_IMMEDIATE_MATCH_OWNERSHIP_CAPABILITY,
-    MODELED_OPPORTUNITY_ELIGIBILITY_CAPABILITY, RECORDED_FILLED_TERMINAL_CAPABILITY,
+    MODELED_OPPORTUNITY_ELIGIBILITY_CAPABILITY, RECORDED_CUMULATIVE_CONFIRMATION_CAPABILITY,
+    RECORDED_FILLED_TERMINAL_CAPABILITY,
     RECORDED_REVISION_FRONTIER_CAPABILITY, native_financial_module,
 )
 from ..core.financial_stream_binding import prepare_financial_stream_before,complete_financial_stream_binding
@@ -68,7 +69,8 @@ class NativeFinancialStreamSessionV2:
         if execution_source == "recorded_reports":
             from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
             required=("order_recorded_checkpoint_integrity_v1", "order_revised_reduce_integrity_v1",
-                      RECORDED_REVISION_FRONTIER_CAPABILITY, RECORDED_FILLED_TERMINAL_CAPABILITY)
+                      RECORDED_REVISION_FRONTIER_CAPABILITY, RECORDED_FILLED_TERMINAL_CAPABILITY,
+                      RECORDED_CUMULATIVE_CONFIRMATION_CAPABILITY)
             if orders is not None and any(instrument.kind == "spot" for instrument in orders.instruments):
                 required=(*required,"order_recorded_spot_reduce_integrity_v1","order_revised_spot_reduce_integrity_v1")
             require_native_boundary(BoundaryHandshakeV1(

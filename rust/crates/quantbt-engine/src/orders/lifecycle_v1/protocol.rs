@@ -172,6 +172,9 @@ pub enum ReportAdmissionV1 {
     AuthorizedCorrection {
         previous: ReportIdV1,
     },
+    /// A higher source sequence confirms the filled total without a new
+    /// execution. The financial owner selects this only without a posting.
+    CumulativeConfirmation,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

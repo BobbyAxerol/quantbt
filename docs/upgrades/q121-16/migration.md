@@ -1,5 +1,16 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Recorded cumulative confirmation /107
+
+Use a core and native wheel declaring
+`order_recorded_cumulative_confirmation_v1` on the recorded-order route.
+A terminal cumulative correction must name the prior actual report, keep
+its source sequence and supply a typed financial correction. Reopen an
+affected failed replay from a valid checkpoint before the report rejection.
+Retain the original audit and restore a prefix containing a new confirmation
+with the current wheel.
+[Report](RECORDED_CUMULATIVE_CONFIRMATION_REPORT.md) and [result](recorded_cumulative_confirmation_result.json).
+
 ## Native immediate match ownership /106
 
 Pair the current core with a native wheel declaring

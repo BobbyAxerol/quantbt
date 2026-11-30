@@ -27,10 +27,7 @@ pub(super) fn action(row: &Bound<'_, PyAny>, mode: ReportModeV1) -> PyResult<Ord
             }
         }
         "cumulative" if mode == ReportModeV1::Cumulative => {
-            absent(row, &["fill_id", "price_ticks", "previous_report_id"])?;
-            if revision != 0 {
-                return Err(error("cumulative correction is not supported by this adapter"));
-            }
+            absent(row, &["fill_id", "price_ticks"])?;
             ExecutionValueV1::Cumulative {
                 sequence: unsigned(row, "cumulative_sequence")?,
                 quantity,

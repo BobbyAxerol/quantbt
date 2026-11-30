@@ -11,7 +11,7 @@ from quantbt.contracts._shared import ContractError
 from quantbt.contracts.compatibility import BoundaryHandshakeV1
 from quantbt.core import financial_transport
 from quantbt.core.financial_replay import (
-    FinancialCurrency, FinancialReplayRequest, native_financial_module, run_financial_replay,
+    FinancialCurrency, FinancialInstrument, FinancialReplayRequest, native_financial_module, run_financial_replay,
 )
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from quantbt.core.order_algorithms import (
@@ -493,14 +493,19 @@ def test_new_features_cannot_use_a_native_module_without_an_explicit_boundary_de
 def test_supported_reader_negotiation_is_cold_and_never_executes_an_account(monkeypatch, kind):
     request = financial(orders(business_response_plan=plan()))
     required = FinancialExecutionRequestV1(financial=request).handshake.required_capabilities
-    native, calls = reader(monkeypatch, required)
+    native, calls = reader(monkeypatch, (*required, "order_spot_liquid_owned_reduction_v1"))
     assert native_financial_module(ingress(request, kind)) is native
     assert calls == []
 
 
 def test_direct_legacy_defaults_do_not_gain_new_handshake_requirements(monkeypatch):
     native, calls = reader(monkeypatch, descriptor=False)
-    assert native_financial_module(financial(orders())) is native
-    assert native_financial_module(financial(orders(
-        scheduled_commands=(), algorithm_bundle=algorithms()))) is native
+    spot = orders()
+    with pytest.raises(ContractError, match="SCHEMA_HANDSHAKE_REQUIRED"):
+        native_financial_module(financial(spot))
+    linear = replace(spot.instruments[0], kind="position", base=None, quote=None, instrument=0)
+    for bundle in (replace(spot, instruments=(linear,)),
+                   orders(instruments=(linear,), scheduled_commands=(), algorithm_bundle=algorithms())):
+        request = replace(financial(bundle), instruments=(FinancialInstrument(0, "1"),))
+        assert native_financial_module(request) is native
     assert calls == []
