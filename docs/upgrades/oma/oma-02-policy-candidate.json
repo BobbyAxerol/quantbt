@@ -1,0 +1,245 @@
+{
+  "artifacts": {
+    "sdist": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-02-05-goal/oma-02/attempt-7/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "6444c8692ef8dc1381bb43264f3e4e4dca3ebdebf17ad25fceaf39c8f2c8f857"
+    },
+    "sdist-wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-02-05-goal/oma-02/attempt-7/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "f35774f495cbc87b59aa8d426f5c5e3ac6be738fdf329aa7be91168c717cf1aa"
+    },
+    "wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-02-05-goal/oma-02/attempt-7/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "f35774f495cbc87b59aa8d426f5c5e3ac6be738fdf329aa7be91168c717cf1aa"
+    }
+  },
+  "candidate": "e8bc26f5ff7e26c65663d22eab8f9db04a6131b3",
+  "cleanup": {
+    "active_owners": [],
+    "available_after": {
+      "bytes": 15272062976,
+      "inodes": 5646705
+    },
+    "available_before": {
+      "bytes": 15084347392,
+      "inodes": 5639414
+    },
+    "host_pid1": "systemd",
+    "host_pids_checked": 169,
+    "observed_free_bytes_delta": 187715584,
+    "observed_free_inodes_delta": 7291,
+    "protected_files": 66,
+    "retained_allocated_bytes": 8916992,
+    "scope": {
+      "build": {
+        "allocated_bytes": 46489600,
+        "entries": 3778
+      },
+      "cache": {
+        "allocated_bytes": 4931584,
+        "entries": 136
+      },
+      "pytest": {
+        "allocated_bytes": 3608576,
+        "entries": 104
+      },
+      "site": {
+        "allocated_bytes": 132661248,
+        "entries": 3267
+      },
+      "tmp": {
+        "allocated_bytes": 0,
+        "entries": 0
+      }
+    },
+    "scratch_absent": true,
+    "source": {
+      "rev-parse": "e8bc26f5ff7e26c65663d22eab8f9db04a6131b3",
+      "status": "?? docs/upgrades/oma/account_product_order_matrix.json\n?? docs/upgrades/oma/migration_matrix.json\n?? docs/upgrades/oma/rule_provenance_manifest.json\n?? docs/upgrades/oma/venue_api_field_map.json\n?? docs/upgrades/oma/venue_profile_specs/"
+    },
+    "status": "PASS",
+    "utc": "2026-11-30T18:49:27.195319+00:00"
+  },
+  "command_receipts": [
+    {
+      "command_sha256": "46f30789f5c0d82ac87d517c10dc4459a85fe00ee924bf970d2776e1c67a0889",
+      "exit_code": 0,
+      "free_bytes": 15237062656,
+      "free_inodes": 5643037,
+      "key": "build",
+      "log_sha256": "783118a84444142a5bf89152ed6788ee10a681aeeb28afa58207d7d47edf708c",
+      "rss_bytes": 71688192,
+      "scratch_bytes": 46510080,
+      "utc": "2026-11-30T18:47:38.480605+00:00",
+      "wall_seconds": 13.88
+    },
+    {
+      "command_sha256": "6ef5e37d55fe60f43dc85eafb2c7f2a1b38338e1f2c65f1916f9a3a2374cab64",
+      "exit_code": 0,
+      "free_bytes": 15208550400,
+      "free_inodes": 5643019,
+      "key": "source-install",
+      "log_sha256": "1744d10f9fbd4cf65c449f86e5dc56857a1ff4dd91de83206593f738f41dc355",
+      "rss_bytes": 55189504,
+      "scratch_bytes": 75010048,
+      "utc": "2026-11-30T18:47:40.155963+00:00",
+      "wall_seconds": 1.58
+    },
+    {
+      "command_sha256": "bb925f40cb58d82b06527418f506ba602fb0b4e8212da1774e46a8de73228adb",
+      "exit_code": 0,
+      "free_bytes": 15205232640,
+      "free_inodes": 5642936,
+      "key": "source",
+      "log_sha256": "0f28f4406828f5db585b92b4609ab36c0a6909988c3ebe00f21cabadffaa6aec",
+      "rss_bytes": 404889600,
+      "scratch_bytes": 77856768,
+      "utc": "2026-11-30T18:48:08.954943+00:00",
+      "wall_seconds": 28.73
+    },
+    {
+      "command_sha256": "af0b71e6b7fff6abeb135b5b83529e0bbef4497883f6f6fa674f47f5c2499c3e",
+      "exit_code": 0,
+      "free_bytes": 15152955392,
+      "free_inodes": 5641303,
+      "key": "direct-install",
+      "log_sha256": "c0df06cee146989ac5f72aad685ae4d9ecb5fec3b93e1df11f32d727a846cd90",
+      "rss_bytes": 68960256,
+      "scratch_bytes": 129937408,
+      "utc": "2026-11-30T18:48:13.208937+00:00",
+      "wall_seconds": 4.16
+    },
+    {
+      "command_sha256": "1f94aea25f32e35501d3918e991ab5b5b770f0aa3e048a3a78794f078987a494",
+      "exit_code": 0,
+      "free_bytes": 15147724800,
+      "free_inodes": 5641202,
+      "key": "direct",
+      "log_sha256": "ad5da1a5936d644f95270e174ad0ace109972d1bcd2fc10fcefce57dab18add6",
+      "rss_bytes": 408260608,
+      "scratch_bytes": 132784128,
+      "utc": "2026-11-30T18:48:40.488674+00:00",
+      "wall_seconds": 27.14
+    },
+    {
+      "command_sha256": "747db15ca6f75b43cc86c9ff466bf99cb6b5eb3661c0f0ccc5a0b64d28537589",
+      "exit_code": 0,
+      "free_bytes": 15095549952,
+      "free_inodes": 5639574,
+      "key": "rebuilt-install",
+      "log_sha256": "a3b7bfde78a7c7497e98845f4aeaa05a4674a342b601804b63d82729c3b036dc",
+      "rss_bytes": 68616192,
+      "scratch_bytes": 184864768,
+      "utc": "2026-11-30T18:48:44.560223+00:00",
+      "wall_seconds": 3.96
+    },
+    {
+      "command_sha256": "9ad60b004ff2235e9881ae0f13cffe60a7f544f4c51b7cd5cb2991ddd2445659",
+      "exit_code": 0,
+      "free_bytes": 15092736000,
+      "free_inodes": 5639477,
+      "key": "rebuilt",
+      "log_sha256": "8c8143409eb0997e7613c4137d0573726a5e7219876e91aefb2dfcf66e80564e",
+      "rss_bytes": 400588800,
+      "scratch_bytes": 187711488,
+      "utc": "2026-11-30T18:49:12.986045+00:00",
+      "wall_seconds": 28.29
+    }
+  ],
+  "lane": "upgrade/local/oma-02-05-goal/oma-02/attempt-7",
+  "manifest_sha256": {
+    "account_product_order_matrix.json": "aabdff9f8c24a76c80ae4327bf210bc6d2291cdf1e128d9147d4ca100aace2fd",
+    "migration_matrix.json": "daeda211e25c7948df6d3c3456e9d61357f22a704a1c168a95907d3c6aa233d4",
+    "rule_provenance_manifest.json": "c2f9573aa6c14b81ab221960b2666ccc8a83c7ee56ce74ebc584f912cdb3c99b",
+    "venue_api_field_map.json": "869f5e1d2419f2919a865bd988da4fcfe86f9cc7965a8ac13350a209723629e9",
+    "venue_profile_specs/synthetic.json": "9f41caf504ca5029a4f8e079cabf716191ff6af8a47e8eb9e099c20c0bced4c5"
+  },
+  "metrics": {
+    "peak_child_rss_bytes": 408260608,
+    "peak_observed_scratch_bytes": 187711488,
+    "sum_command_wall_seconds": 107.74
+  },
+  "native_producer": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "overlap": {
+    "at_admission": {
+      "Q121": "44d21cc1143cae410b1bddd71e90c38fee873440",
+      "RI": "409d8fa86886e14a5d5df27710d28f23f43bd195"
+    },
+    "q121_at_review": "293c9db20e2ccad10c6f35c9cd1626b88b03d823",
+    "ri_at_review": "0290f0e748dd31f24d66ae71b3974650af856675"
+  },
+  "retained_sha256": {
+    "admission.json": "8cfec5450276e29959e7e48abe305cc868dbeeddacff6adb6a076f3635e4e4a1",
+    "build.log": "783118a84444142a5bf89152ed6788ee10a681aeeb28afa58207d7d47edf708c",
+    "build.py": "4481279f4736be93d5bc522919ec454a4e4b8673d3a5ae378b3a5076cfc889c3",
+    "build.time": "9112ca9dd7e1603582541859ea739168aa9854eb451697e651f8202680823652",
+    "cleanup.json": "94497d07468a3b481abf6f23692de877dc9f129440bc5f1afb2194193cf3348d",
+    "cleanup.py": "1179fba9babbcb8160c174c3a054bd9a1e1baf304244a4188ca1e59e4e90ae3b",
+    "direct-install.log": "c0df06cee146989ac5f72aad685ae4d9ecb5fec3b93e1df11f32d727a846cd90",
+    "direct-install.time": "2e05b0182d902e462781e88200747a2d5452f52207e69a6dd9560522c7f75dab",
+    "direct-origins.json": "dcc2e1cd7c5fb319c51b1821be3fb39b57618bd5b5ea3d484ee299eeb2684940",
+    "direct.log": "ad5da1a5936d644f95270e174ad0ace109972d1bcd2fc10fcefce57dab18add6",
+    "direct.time": "f9d4871d6c1d932d03a26edd24ee86f330305f82541146ac5a8ec91a78385159",
+    "direct.xml": "c108c43bc1867ed4942ab269fa8fdbb0048a36cdc3c06056b4e5fd7f79c833a3",
+    "journal.jsonl": "6590a367f6395b892c08647b656bf3c0b14dd08ef0808148eba3935b26b282fa",
+    "nodes.json": "3d8c45d6247fa65e18a3a7b4f6b30f1a680c0f034420795825b7136d8904bedb",
+    "producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "f35774f495cbc87b59aa8d426f5c5e3ac6be738fdf329aa7be91168c717cf1aa",
+    "producer/artifacts-core/quantbt_engine-1.2.1.tar.gz": "6444c8692ef8dc1381bb43264f3e4e4dca3ebdebf17ad25fceaf39c8f2c8f857",
+    "producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "f35774f495cbc87b59aa8d426f5c5e3ac6be738fdf329aa7be91168c717cf1aa",
+    "producer/core-artifacts.json": "7ac716a08c2fdf7f6360b32898b0c16d42743ecf899d501d923bcaf59b13812c",
+    "producer/core-build-dependencies.json": "1594e30110ad987033a5f142b2f220feaf32930b50ade6035172cebd33c26955",
+    "producer/core-build-intent.json": "28e35240707911705014f2730b9e6c5f80b4bdd723b8ce972c17759c91531273",
+    "producer/core-build-logs/sdist-intent.json": "2a3e25331cc37c0a07bd362682adc355469daaa46b3f2c66ce7d751776df9be2",
+    "producer/core-build-logs/sdist-result.json": "f56f389e86ef386f3ea0a143d13a3da11f287a43890077b9741a42314f31f27e",
+    "producer/core-build-logs/sdist.stderr.log": "481ddf36a13d0129805ba5c3cc6f7988c3742364238b1c0b562bca532bc16e3d",
+    "producer/core-build-logs/sdist.stdout.log": "8a4ff2e203242d70c57ed2e9b2eea006b406cb58da3796d8ea852a99257f5d9e",
+    "producer/core-build-logs/wheel-from-sdist-intent.json": "608bcfb8c2ad105bf334e1d58068a7619809cfc5a13b9962dfc94dff456d0a13",
+    "producer/core-build-logs/wheel-from-sdist-result.json": "7480068133acc420934df6ee94106a25d105dcc2ee6655c3318129d925ea14cf",
+    "producer/core-build-logs/wheel-from-sdist.stderr.log": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+    "producer/core-build-logs/wheel-from-sdist.stdout.log": "a58c88c15261316faa32c325c0412274097f92f8c48cdb0856d04618026eb19b",
+    "producer/core-build-logs/wheel-intent.json": "f2eeb9ead49449f67d13f34a74a15b23ec9b831988d588bac2105ecd18002176",
+    "producer/core-build-logs/wheel-result.json": "5b377c4e157cea7709e1dd710cd5714e0677b9c6383b61d0f71065554452f3d1",
+    "producer/core-build-logs/wheel.stderr.log": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+    "producer/core-build-logs/wheel.stdout.log": "af1b88d642fc506e0f4cc161c73abc11f578f2e88db49625f07d6be7aa2c1875",
+    "producer/core-source-freeze.json": "44d2c4e282fb6101edba815b35c7896aa31f7abe6ca571735a009317dc535d77",
+    "qualify.py": "b21ab7cbcb425cc0b0445b4b899005c63e2232eee4b9685716f004a6d048ce95",
+    "rebuilt-install.log": "a3b7bfde78a7c7497e98845f4aeaa05a4674a342b601804b63d82729c3b036dc",
+    "rebuilt-install.time": "5678e9ff152f1ed4ba544de9ac9fa5d5d2f0ddda2672aa3c0b80ded78eb37075",
+    "rebuilt-origins.json": "601e2caa38c0b913526602f778ef55c1d4fecebe125be60ffa1e2de1c39ca13c",
+    "rebuilt.log": "8c8143409eb0997e7613c4137d0573726a5e7219876e91aefb2dfcf66e80564e",
+    "rebuilt.time": "23dd9ef488707c5056002b6fed9a5a4b4ed8e9632f97fe9591c546ce13982487",
+    "rebuilt.xml": "7635e292b64ab402eef9181184beb6a41c6ee9a7cbaab8fb0595eb4207938af6",
+    "source-install.log": "1744d10f9fbd4cf65c449f86e5dc56857a1ff4dd91de83206593f738f41dc355",
+    "source-install.time": "f49ec84aebb405261d3260f0e75e61b51762e08e907169b23ddf9f7e816ef8e1",
+    "source.log": "0f28f4406828f5db585b92b4609ab36c0a6909988c3ebe00f21cabadffaa6aec",
+    "source.time": "838d0e253178d3eef5d74dd9fddc0dbe2d093f0a3dc356303d44a4e35f1b08ae",
+    "source.xml": "42fa4cd240e005457083adecaf0cef009b5f406ac4c415078875742a8929a99a"
+  },
+  "roles": {
+    "direct": {
+      "core": "f35774f495cbc87b59aa8d426f5c5e3ac6be738fdf329aa7be91168c717cf1aa",
+      "junit": "direct.xml",
+      "native": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+      "passed": 731,
+      "verified_modules": 324
+    },
+    "rebuilt": {
+      "core": "f35774f495cbc87b59aa8d426f5c5e3ac6be738fdf329aa7be91168c717cf1aa",
+      "junit": "rebuilt.xml",
+      "native": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+      "passed": 731,
+      "verified_modules": 324
+    },
+    "source": {
+      "junit": "source.xml",
+      "passed": 731
+    }
+  },
+  "roster": {
+    "expected": 731,
+    "path": "upgrade/local/oma-02-05-goal/oma-02/attempt-7/nodes.json",
+    "sha256": "3d8c45d6247fa65e18a3a7b4f6b30f1a680c0f034420795825b7136d8904bedb"
+  },
+  "schema": "quantbt.oma.venue-policy-candidate.v1",
+  "status": "PASS_SYNTHETIC_ROUTE_AND_PACKAGE_SCOPE_PHASE_REVIEW_OPEN"
+}

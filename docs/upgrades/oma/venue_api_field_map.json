@@ -1,0 +1,61 @@
+{
+  "evidence_class": "existing_adapter_source_and_synthetic_payload",
+  "incoming_scope": {
+    "aggregation": "Use ledger scope once; currency rows and account-total rows have distinct owners",
+    "observed_account_fields": "BLOCKED_PROFILE/DATA",
+    "qualified_rule": "Unknown or absent required value is not numeric zero",
+    "synthetic_measured_zero": "Keep typed numeric zero only for a qualified role/unit and scope"
+  },
+  "rows": [
+    {
+      "raw": "instId",
+      "route": "/api/v5/trade/order",
+      "typed": "venue_symbol",
+      "unit": "instrument identifier",
+      "venue": "okx_swap"
+    },
+    {
+      "raw": "sz",
+      "route": "/api/v5/trade/order",
+      "typed": "lots \u00d7 quantity_step",
+      "unit": "contracts as exact decimal",
+      "venue": "okx_swap"
+    },
+    {
+      "raw": "px",
+      "route": "/api/v5/trade/order",
+      "typed": "limit_ticks \u00d7 price_tick",
+      "unit": "quote per base",
+      "venue": "okx_swap"
+    },
+    {
+      "raw": "tpTriggerPxType/slTriggerPxType",
+      "route": "/api/v5/trade/order-algo",
+      "typed": "trigger_source",
+      "unit": "last, mark or index; independent service",
+      "venue": "okx_swap"
+    },
+    {
+      "raw": "quantity",
+      "route": "/fapi/v1/order",
+      "typed": "lots \u00d7 quantity_step",
+      "unit": "base units as exact decimal",
+      "venue": "binance_usdm"
+    },
+    {
+      "raw": "price",
+      "route": "/fapi/v1/order",
+      "typed": "limit_ticks \u00d7 price_tick",
+      "unit": "quote per base",
+      "venue": "binance_usdm"
+    },
+    {
+      "raw": "workingType",
+      "route": "/fapi/v1/algoOrder",
+      "typed": "trigger_source",
+      "unit": "MARK_PRICE or CONTRACT_PRICE",
+      "venue": "binance_usdm"
+    }
+  ],
+  "schema": "quantbt.oma.venue-api-field-map.v1"
+}

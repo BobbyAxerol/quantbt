@@ -155,6 +155,23 @@ def test_counterfactual_consent_and_actual_authority_are_separate():
         BinanceUsdMExecutionAdapter(replace(ctx, profile=unqualified, allow_counterfactual=True))
 
 
+@pytest.mark.parametrize("change", [{"account_type": "portfolio_margin"}, {"collateral_mode": "multi_currency"}])
+def test_declared_advanced_account_is_refused_before_ordinary_translation(change):
+    ctx = context("okx_swap")
+    declared = profile(ctx, ctx.account_id, "ordinary")
+    advanced = replace(declared, policy=replace(declared.policy, scope=replace(declared.policy.scope, **change)))
+    with pytest.raises(ContractError, match="UNSUPPORTED_POLICY_ACCOUNT"):
+        OKXSwapExecutionAdapter(replace(ctx, profile=advanced))
+
+
+def test_zero_and_missing_minimum_are_distinct_in_the_declared_currency():
+    ctx = context("okx_swap", minimum_notional="0")
+    assert ctx.minimum_notional == "0"
+    for missing in (None, ""):
+        with pytest.raises((TypeError, ValueError)):
+            replace(ctx, minimum_notional=missing)
+
+
 def test_legacy_mapping_and_attached_fingerprints_keep_exact_serialization():
     attached = binding()
     mapped = attached.mapping

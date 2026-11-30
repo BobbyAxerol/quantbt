@@ -203,6 +203,9 @@ def validate_context(context, venue, quantity_unit):
         scope = policy.scope
         if context.allow_counterfactual != (policy.mode == "current_policy_counterfactual"):
             raise ContractError("POLICY_MODE_MISMATCH", "allow_counterfactual", "consent and policy mode must agree")
+        if scope.account_type != "ordinary" or scope.collateral_mode != "single_currency":
+            raise ContractError("UNSUPPORTED_POLICY_ACCOUNT", "account_type",
+                                "this route requires ordinary single-currency derivatives")
         for name, expected in (
             ("account_id", context.account_id), ("instrument_id", context.definition.instrument_id),
             ("venue_symbol", context.venue_symbol),

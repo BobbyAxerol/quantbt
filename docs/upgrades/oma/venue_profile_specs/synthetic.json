@@ -1,0 +1,52 @@
+{
+  "account_activation": {
+    "effective": "per account observed/declared fixture clock",
+    "historical_exact_authority": "BLOCKED_PROFILE/DATA",
+    "known": "RevisionWindowV1.known_at_ns",
+    "scheduled": "fixture event clock"
+  },
+  "adapters": [
+    {
+      "account_type": "ordinary",
+      "certification": "DECLARED_LINEAR_TRANSLATION",
+      "margin_mode": "cross",
+      "position_mode": "net",
+      "quantity": "contracts",
+      "service": [
+        "ordinary",
+        "conditional",
+        "attached"
+      ],
+      "settle": [
+        "USDT",
+        "USDC"
+      ],
+      "venue": "okx_swap"
+    },
+    {
+      "account_type": "ordinary",
+      "certification": "DECLARED_LINEAR_TRANSLATION",
+      "margin_mode": "cross",
+      "position_mode": "net",
+      "quantity": "base",
+      "service": [
+        "ordinary",
+        "conditional"
+      ],
+      "settle": [
+        "USDT",
+        "USDC"
+      ],
+      "venue": "binance_usdm"
+    }
+  ],
+  "cash_spot": {
+    "binding": "Q121 native instrument and funded working order, no derivative venue translation",
+    "profile": "synthetic_recorded_cash_spot",
+    "route": "QuantBTEndpoint.simulate(financial_request=...)"
+  },
+  "definition_source": "InstrumentDefinitionV1",
+  "evidence_class": "repo_authored_synthetic",
+  "native_producer": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "schema": "quantbt.oma.venue-profile-specs.v1"
+}
