@@ -2,6 +2,7 @@
 from dataclasses import replace
 from decimal import Decimal
 from hashlib import sha256
+from types import SimpleNamespace
 
 import pytest
 
@@ -85,6 +86,76 @@ def test_mark_2000_cannot_fill_a_limit_2000_child_at_ask_2005(later_eligible):
     else:
         assert fills(result) == []
         assert balances(result)[(0, 0)][:2] == (38000, 2000)
+
+
+@pytest.mark.parametrize("conflict", (False, True))
+def test_conditional_retransmission_before_ack_retains_one_command_and_reservation(conflict):
+    pending = condition(10, activation="cross")
+    view = InformationViewV1((KEY,), (revision("below", 1990, 1, 1, 1),
+        revision("cross", 2000, 4, 5, 10)), "oma06-retransmission-mark")
+
+    class Retransmit(ClientConditionalOrdersV1):
+        def on_order_event(self, context):
+            if context.received_at == 13:
+                assert context.known_balance_count(0, 0) == 40000
+                assert context.observations.received_report_ids.size == 0
+                order = replace(pending.order, price_ticks=1999) if conflict else pending.order
+                assert context.submit(order) is None
+                return None
+            return super().on_order_event(context)
+
+    strategy = Retransmit((pending,))
+    market = (opportunity(1, 14, 1, price=2000),)
+    if conflict:
+        with pytest.raises(ValueError, match="DuplicateConflict") as caught:
+            endpoint().simulate(financial_request=base_request(opportunities=market), strategy=strategy,
+                                information_view=view)
+        result = SimpleNamespace(native=caught.value.quantbt_financial_partial)
+        assert fills(result) == []
+        assert balances(result)[(0, 0)][:2] == (38000, 2000)
+    else:
+        result = endpoint().simulate(financial_request=base_request(opportunities=market), strategy=strategy,
+                                     information_view=view)
+        fill, = fills(result)
+        assert (fill["economic_at"], fill["fill_delta_lots"]) == (14, 1)
+        assert balances(result)[(0, 0)][:2] == (38000, 0)
+    submitted, = commands(result)
+    accepted, = [row for row in reports(result) if row["report_kind"] == 1]
+    assert (submitted["order_id"], submitted["requested_at"], submitted["price_ticks"]) == (10, 10, 2000)
+    assert (accepted["economic_at"], accepted["received_at"]) == (12, 15)
+
+
+@pytest.mark.parametrize("suffix_ask", (2000, 2005))
+def test_hourly_ready_clock_places_conditional_child_inside_declared_minute_suffix(suffix_ask):
+    minute = 60_000_000_000
+    opening = 60 * minute
+    ready = opening + 200_000_000
+    arrival = opening + 300_000_000
+    suffix = opening + 400_000_000
+    cutoff = opening + minute
+    key = replace(KEY, max_staleness_ns=minute)
+    mark = InformationRevisionV1(key=key, observation_id="hourly-mark", revision_id="hourly-mark",
+        revision=0, value=Decimal(2000), economic_ns=opening, effective_from_ns=opening,
+        effective_to_ns=cutoff, known_ns=ready, available_ns=ready, received_ns=ready,
+        observation="synthetic")
+    view = InformationViewV1((key,), (mark,), "oma06-hourly-literal-mark")
+    intent = replace(condition(10), key=key, starts_at=opening, expires_at=cutoff)
+    market = (opportunity(1, opening, 1, price=2000), opportunity(2, arrival - 1, 1, price=2000),
+              opportunity(3, arrival, 1, price=2005), opportunity(4, suffix, 1, price=suffix_ask))
+    raw = base_request(opportunities=market, decisions=(opening, ready))
+    bundle = replace(raw.order_bundle, profile=replace(raw.order_bundle.profile, submit_latency_ns=100_000_000))
+    raw = replace(raw, as_of=cutoff, order_bundle=bundle,
+                  fx=tuple(replace(price, maximum_age_ns=cutoff) for price in raw.fx))
+    result = endpoint().simulate(financial_request=raw, information_view=view, feedback_policy="SEALED_BATCH_FEEDBACK",
+                                 strategy=ClientConditionalOrdersV1((intent,)))
+    sent, = commands(result)
+    accepted, = [row for row in reports(result) if row["report_kind"] == 1]
+    assert (sent["requested_at"], sent["price_ticks"], accepted["economic_at"]) == (ready, 2000, arrival)
+    if suffix_ask == 2000:
+        fill, = fills(result)
+        assert (fill["economic_at"], fill["received_at"], fill["fill_price_ticks"]) == (suffix, suffix + 3, 2000)
+    else:
+        assert fills(result) == []
 
 
 def test_touch_initial_cross_and_expiry_each_keep_their_declared_policy():

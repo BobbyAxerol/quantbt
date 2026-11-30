@@ -193,3 +193,26 @@ took 109.33 seconds and peak RSS was 240,742,400 bytes. Cleanup rehashed
 664 files after checking 170 host processes and observed +179,830,784
 available bytes. Both core wheels, the sdist, the exact native wheel and
 all failed logs remain sealed. [Installed parity and cleanup receipt](oma-06-feedback-delivery-installed.json)
+
+## Retransmission before ACK and hourly release within a minute
+
+The synthetic client crosses at 10. Native accept at 12 reserves 2,000
+while the ACK is pending until 15. At 13 the client still sees 40,000 and
+has received zero order reports. An identical retransmission keeps the
+original command and results in one fill at 14. A changed price with the
+same command ID returns `DuplicateConflict`. The failed run retains the
+original accepted command and 2,000 hold with zero fills. The suite also
+rechecks prior recorded retry, partial cancellation and amendment controls.
+
+In a declared synthetic minute tape the hourly boundary is at the start
+of the minute. The selected mark becomes visible 200 ms later and the child
+arrives 300 ms after the boundary. Its limit of 2,000 cannot consume the
+opening or pre-arrival 2,000 quote, and the 2,005 ask at arrival leaves it
+working. A 2,000 ask in the eligible suffix at 400 ms fills; a 2,005 suffix
+leaves the command and acceptance unchanged with zero fills. This is the
+explicit event-tape suffix witness, with the separate close-capacity witness
+above. A full lower-bar OHLC path producer retains its own capability gate.
+
+The expanded source roster passed 755 nodes with the sealed native candidate.
+Cleanup rechecked 640 files and 168 host processes and observed
++28,553,216 available bytes. [Source and cleanup receipt](oma-06-retry-minute-source.json)
