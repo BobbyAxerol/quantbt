@@ -54,3 +54,25 @@ warning on an inherited replenishment test and the test passed. Cleanup
 rechecked 658 files and 169 host processes and observed +28,553,216
 available bytes. W2–W7 and the OMA-07 installed roles remain open.
 [Source and cleanup receipt](oma-07-literal-book-source.json)
+
+## Finite L1 and synthetic within-minute capacity
+
+A one-level test fixture shapes its book as L1. Level one creates a
+five-lot child and fill at 100. The corresponding level-five request
+creates zero accepted commands, fills or holds. This is a shape and
+capability test under synthetic authorship. The original observed slice
+continues to carry the observed claim for its own source.
+
+A synthetic minute assigns three lots to arrival at 10 seconds and 97 to
+a later eligible trade at 40 seconds. An IOC request for 10 fills three
+and retires seven, FOK fills zero, and GTC fills three at arrival and its
+remaining seven at the later print. A separate same-clock pair requests
+four each against a common five lots and fills four plus one. Both tapes
+use the same native book and preserve the source's `synthetic` identity.
+Path ambiguity, full BAR1M producer binding and the STP transaction matrix
+remain open.
+
+The source suite passed 126 nodes with the inherited exact native module.
+The lane used JUnit xunit1 for the existing property witness and reported
+zero collector warnings. Cleanup rechecked 659 files and 187 host
+processes and observed +28,553,216 free bytes. [Source receipt](oma-07-minute-depth-source.json)

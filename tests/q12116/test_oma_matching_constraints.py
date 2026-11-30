@@ -5,7 +5,10 @@ from fractions import Fraction
 import pytest
 
 from quantbt.core.order_execution import OrderExecutionFee
-from tests.algorithms_q12110.test_q12110_public import balances, reports
+from quantbt.core.order_algorithms import AlgorithmBbo
+from tests.algorithms_q12110.test_q12110_public import (
+    balances, book, commands, reference, reports, request as algorithm_request, task,
+)
 from tests.liquidity_q12109.test_public_depth import book_event, fills, place, request, run
 
 from .test_physical_action_partial_cancel import _order_state
@@ -61,3 +64,51 @@ def test_unexecutable_order_leaves_book_and_cash_for_the_exact_later_fok(tif, po
     assert_five_eligible_lots(actual, 11, 4)
     assert _order_state(actual, 10) == (0, 0, "Terminal", "None")
     assert _order_state(actual, 11) == (5, 0, "Terminal", "None")
+
+
+@pytest.mark.parametrize("level", (1, 5))
+def test_l1_shape_does_not_supply_a_fifth_observed_price_level(level):
+    raw = algorithm_request(task(AlgorithmBbo(reference=reference(level=level))), books=(book(1, 1),))
+    liquidity = raw.order_bundle.liquidity_bundle
+    liquidity = replace(liquidity, profile=replace(liquidity.profile, fidelity="observed_l1", maximum_levels=1))
+    result = run(replace(raw, order_bundle=replace(raw.order_bundle, liquidity_bundle=liquidity)))
+    assert result.metadata["economic_fidelity"] == "observed_l1"
+    if level == 1:
+        assert fills(result) == [(100, 100, 5)]
+    else:
+        assert commands(result) == []
+        assert fills(result) == []
+        assert balances(result)[(0, 0)][:2] == (20000, 0)
+
+
+@pytest.mark.parametrize("tif,expected", [
+    ("ioc", [(10, 100, 3)]), ("fok", []), ("gtc", [(10, 100, 3), (10, 100, 7)]),
+])
+def test_declared_minute_path_splits_arrival_and_later_passive_capacity(tif, expected):
+    second = 1_000_000_000
+    minute = 60 * second
+    arrival = 10 * second
+    print_at = 40 * second
+    tape = (
+        book_event(1, arrival, levels=((1, 99, 1), (-1, 100, 3)), received=minute),
+        book_event(2, 30 * second, levels=((1, 100, 1), (-1, 101, 97)), previous=1, received=minute),
+        book_event(3, print_at, kind="trade", trade_id=7, aggressor_side=-1, price_ticks=100,
+                   lots=97, previous=2, received=minute),
+    )
+    request_at_arrival = place(10, arrival, price=100, lots=10, tif=tif)
+    raw = request(tape, (request_at_arrival,), age=minute)
+    raw = replace(raw, as_of=minute, fx=tuple(replace(price, maximum_age_ns=minute) for price in raw.fx))
+    result = run(raw)
+    assert result.metadata["economic_fidelity"] == "synthetic"
+    assert fills(result) == expected
+    fill_clocks = [row["economic_at"] for row in reports(result) if row["report_kind"] == 3]
+    assert fill_clocks == {"ioc": [arrival], "fok": [], "gtc": [arrival, print_at]}[tif]
+    assert _order_state(result, 10)[1] == 0
+
+
+def test_two_same_clock_orders_share_one_five_lot_opportunity():
+    tape = (book_event(1, 1, levels=((-1, 100, 5),)),)
+    pair = (place(10, 2, price=100, lots=4, tif="ioc"), place(11, 2, price=100, lots=4, tif="ioc"))
+    result = run(request(tape, pair))
+    assert fills(result) == [(10, 100, 4), (11, 100, 1)]
+    assert balances(result)[(0, 0)][:2] == (19500, 0)
