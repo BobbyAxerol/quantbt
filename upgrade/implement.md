@@ -64543,6 +64543,19 @@ scratch. RI-12 can use the exact custody snapshot for step 58.
 [Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-96.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-96.json)
 
+<a id="ri-full-closure-p02-custody-recovery-inventory-102"></a>
+**Phase 2 custody and recovery inventory exit through /102.** Seven
+successor layers add 621 paths and change 59 digests, yielding the
+exact 539,731-entry index. All 15,991 inherited expected hashes
+and dispositions still match, and current repository metadata has
+zero alternate paths for the 15,927 distinct expected digests.
+Thirty-five metadata files were rehashed with zero scratch, new
+original reads or independent looks. Q121 owns the publication
+chain and its pending opportunity work. RI owns the metadata check.
+The original evidence and custodian dispositions stay open.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-102.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-102.json)
+
 <a id="ri-full-closure-p03"></a>
 #### Phase 3 — RI-02/03 clocks, providers and forecast qualification
 
