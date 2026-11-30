@@ -598,3 +598,12 @@ classifying a completed action. Native fixed-point cash supplies the oracle
 for full and carry-in reports. The 101 historical source guard failures stay
 open. General outcome authority and the rest of the qualification remain open.
 [Report](SIGNED_OUTCOME_ACCOUNTING_REPORT.md) and [result](signed_outcome_accounting_result.json).
+
+### Outcome scope cash boundary /105
+
+R2B, R8 and R10 advance for admitted native outcome histories. A posting
+at the inclusive start belongs to the report interval and is excluded
+from its starting Available cash. Fresh installed controls include the
+actual two-owner ledger and the funded history fixture. Other imported
+ownership, async settlement and multi-currency reporting remain open.
+[Report](OUTCOME_SCOPE_CASH_BOUNDARY_REPORT.md) and [result](outcome_scope_cash_boundary_result.json).

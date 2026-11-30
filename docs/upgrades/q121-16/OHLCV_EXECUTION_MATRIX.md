@@ -1,5 +1,12 @@
 # Current OHLCV execution and reporting matrix
 
+## Native outcome scope cash boundary /105
+
+For admitted native history profiles, the report at an inclusive import
+frontier now uses cash before the timestamp. The successor opens with its
+own committed cash and the outcome interval includes its eligible closes.
+[Report](OUTCOME_SCOPE_CASH_BOUNDARY_REPORT.md) and [result](outcome_scope_cash_boundary_result.json).
+
 ## Shared signed outcome accounting /104
 
 Python and Numba closed-trade and closed-action reporting preserve the

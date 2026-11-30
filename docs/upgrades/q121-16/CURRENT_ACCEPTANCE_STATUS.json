@@ -12490,6 +12490,21 @@
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
+  "outcome_scope_cash_boundary": {
+    "affected_rows": [
+      "R2B",
+      "R8",
+      "R10"
+    ],
+    "ci_release": false,
+    "general_complete": false,
+    "native_artifact_reused": true,
+    "report": "docs/upgrades/q121-16/OUTCOME_SCOPE_CASH_BOUNDARY_REPORT.md",
+    "result": "docs/upgrades/q121-16/outcome_scope_cash_boundary_result.json",
+    "result_sha256": "59c202bd1b6ddfac17ba19fa63ede15aafdea04c102c97a0024f50b7e0e0bcbf",
+    "scope": "SCOPED_OUTCOME_SCOPE_CASH_BOUNDARY_PASS",
+    "selected_source_and_each_installed_artifact_passes": 271
+  },
   "package_action_authority": {
     "additional_actual_request_guards": 7,
     "additional_financial_calls_for_guard": 0,

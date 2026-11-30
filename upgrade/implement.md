@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Outcome scope cash boundary /105.**
+Establish Available strictly before the inclusive reporting start for
+admitted native history profiles. Verify closes and funding at the import
+frontier against the original ledger. Include a zero default baseline
+and independently valid explicit windows.
+[Report](../docs/upgrades/q121-16/OUTCOME_SCOPE_CASH_BOUNDARY_REPORT.md)
+and [result](../docs/upgrades/q121-16/outcome_scope_cash_boundary_result.json).
+
 **Signed outcome accounting /104.**
 Reconcile signed PnL, costs and action adjustments before classifying the
 population. Compare the full and carry-in views with actual native cash

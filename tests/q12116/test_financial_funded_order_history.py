@@ -14,20 +14,21 @@ from .financial_funded_report_fixture import raw_funded_case,FundedNativeDouble,
 from .financial_outcome_report_fixture import synthetic_request,SyntheticNativeDouble
 from .test_financial_funding_attribution import _trace
 
-def pair():
+def pair(*, funding_at=12):
     header,rows,_=raw_funded_case()
     # Authored entry2, gross2000 at close, fees3+5, paid funding17.
     # Split before the close; no simulated account supplies these oracles.
     prefix=deepcopy(rows);suffix=deepcopy(rows)
     prefix['account.operations']=[deepcopy(rows['account.operations'][i]) for i in (0,2)]
-    prefix['account.operations'][1].update(row=1,root_row=1,economic_at=12,available_at=12)
+    prefix['account.operations'][1].update(row=1,root_row=1,economic_at=funding_at,available_at=funding_at)
     prefix['account.fees']=[deepcopy(rows['account.fees'][0])]
     prefix['account.position_postings']=[deepcopy(rows['account.position_postings'][0])]
     prefix['account.cash_postings']=[deepcopy(rows['account.cash_postings'][i]) for i in (0,3)]
-    prefix['account.cash_postings'][1].update(row=1,economic_at=12,available_at=12,before_count=99997,after_count=99980)
+    prefix['account.cash_postings'][1].update(row=1,economic_at=funding_at,available_at=funding_at,
+        before_count=99997,after_count=99980)
     prefix['account.terminal_balances'][0]['available']=99980
     prefix['account.terminal_positions'][0].update(lots=2,average_entry=100.,realized_native_count=0)
-    trace=(_trace(101,11,11,2),_trace(201,12,12,2,-17))
+    trace=(_trace(101,11,11,2),_trace(201,funding_at,funding_at,2,-17))
     for k in tuple(suffix):
         if not k.startswith('account.'):del suffix[k]
     for name in ('operations','fees','position_postings'):
@@ -59,7 +60,7 @@ def pair():
         if not index:
             h.update(carry_account_owner=100,carry_account_generation=2)
             r['carry.frontier'][0].update(account_owner=100,account_generation=2,observed_at=15,frontier=15,
-                last_committed_operation=last['operation_id'],last_available_at=12,
+                last_committed_operation=last['operation_id'],last_available_at=funding_at,
                 clock_frontier_at=15,exchange_frontier_at=15,native_frontier_at=15,client_frontier_at=15)
         else:
             h['groups']['carry_package']=dict(status='NOT_APPLICABLE',reason=None)
@@ -85,6 +86,16 @@ def test_paid_prefix_funding_and_entry_fee_follow_imported_episode_once():
     scoped=result.closed_outcomes(start_ns=16,end_ns=100)
     assert scoped['status']=='available' and metrics(scoped)['net_pnl']==pytest.approx(19.75)
     assert scoped['contract']['baseline_equity']==999.8
+
+
+@pytest.mark.parametrize("start,baseline", [(None, 999.97), (15, 999.97), (16, 999.80)])
+def test_prefix_funding_at_import_is_excluded_from_inclusive_baseline(start, baseline):
+    prefix, suffix = pair(funding_at=15)
+    result = suffix.with_outcome_history(prefix)
+    report = result.closed_outcomes() if start is None else result.closed_outcomes(start_ns=start, end_ns=100)
+    assert report['status'] == 'available', report['reason']
+    assert report['contract']['baseline_equity'] == baseline
+    assert metrics(report)['net_pnl'] == 19.75
 
 def test_complete_immutable_history_transport_and_identity():
     a,b=pair();history=FinancialOutcomeHistoryV2(segments=(capture_segment(a),capture_segment(b)))

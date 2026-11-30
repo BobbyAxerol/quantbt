@@ -1,5 +1,15 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Outcome scope cash boundary /105
+
+Regenerate affected reports from the original admitted native audit
+segments. The core reconstructs starting Available strictly before the
+inclusive report timestamp. The baseline can change even when the selected
+closes and their lifetime PnL agree with the earlier report. The existing
+requirement for positive observed starting Available applies to each
+requested window.
+[Report](OUTCOME_SCOPE_CASH_BOUNDARY_REPORT.md) and [result](outcome_scope_cash_boundary_result.json).
+
 ## Signed outcome accounting /104
 
 Use the updated core to regenerate outcome reports for retained ledgers.

@@ -155,7 +155,8 @@ def _projection(source):
     return projection, first, last
 
 
-def produce_financial_history_outcomes(result, source):
+def produce_financial_history_outcomes(result, source, *, scope=None):
+    from .financial_outcome_scope import available_before_scope
     from .financial_outcome_source import validate_financial_result, validate_financial_facts, validate_financial_units
     from ..metrics.report_contracts import ReportingContractV1, ReportingCoverageV1
     from ..metrics.reporting.ledger_inputs import RecordedOutcome, LedgerObservations
@@ -175,13 +176,16 @@ def produce_financial_history_outcomes(result, source):
         profile='native-count-carry-history-v1', ledger='complete', retained_rows=len(rows), dropped_rows=0)
     ledger = LedgerObservations(records=rows, coverage=coverage, matching='position_episode',
         valuation_time_ns=last[0]['requested_as_of'])
-    contract = ReportingContractV1(scope='full', unit='closed_trade', currency=source.currency,
-        baseline_equity=_amount(last[-2], quantum), baseline_time_ns=last[0]['declared_opening_at'],
-        scope_end_ns=last[0]['requested_as_of'], sampling='explicit_period_returns', annual_periods=365.,
+    start, end = (last[0]['declared_opening_at'], last[0]['requested_as_of']) if scope is None else scope
+    baseline = available_before_scope(tuple(segment.pages for segment in source.segments), start)
+    contract = ReportingContractV1(scope='full' if scope is None else 'scoped',
+        unit='closed_trade', currency=source.currency,
+        baseline_equity=_amount(baseline, quantum), baseline_time_ns=start,
+        scope_end_ns=end, sampling='explicit_period_returns', annual_periods=365.,
         equity_clock='recorded_event', matching='position_episode', ledger_scope='closed_in_scope_lifetime',
         cost_basis='authoritative_net', slippage_basis='included_in_fill_price')
     from .executed_outcomes import ProducedOutcomesV1
     return ProducedOutcomesV1(ledger, contract, source, tuple(dict(native_count_history=projection.to_metadata(),
-        current_opening_available_count=last[-2], terminal_available_count=last[-1],
+        current_opening_available_count=last[-2], scope_opening_available_count=baseline, terminal_available_count=last[-1],
         history_opening_available_count=first[-2], history_net_count=str(projection.net_count),
         actual_segments=len(source.segments), cost_scope='COMPLETE_LIFETIME_CLOSED_IN_CURRENT_SCOPE').items()))

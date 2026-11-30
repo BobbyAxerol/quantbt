@@ -1,5 +1,12 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Outcome scope cash boundary /105
+
+Report Available cash strictly before the inclusive start of an admitted
+native outcome history. The native two-owner and funded cases demonstrate
+the difference between the report baseline and the successor's opening state.
+[Report](OUTCOME_SCOPE_CASH_BOUNDARY_REPORT.md) and [result](outcome_scope_cash_boundary_result.json).
+
 ## Signed outcome accounting /104
 
 The current core preserves signed recorded PnL and cost residuals, including

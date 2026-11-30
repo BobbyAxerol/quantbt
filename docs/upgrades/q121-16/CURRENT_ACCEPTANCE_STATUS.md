@@ -1,5 +1,13 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Outcome scope cash boundary /105
+
+Default and explicit inclusive outcome reports use native Available
+strictly before their start, including an imported-owner boundary.
+The audited replay and funded history distinguish the report baseline
+from successor opening cash. General imported authority remains open.
+[Report](OUTCOME_SCOPE_CASH_BOUNDARY_REPORT.md) and [result](outcome_scope_cash_boundary_result.json).
+
 ## Signed outcome accounting /104
 
 The common Python/Numba reducer preserves signed PnL and cost residuals
