@@ -373,7 +373,13 @@ impl OrderExecutionStateV1 {
             || matches!(
                 report.kind,
                 OrderReportKindV1::Filled | OrderReportKindV1::Corrected
-            ) && report.fill_price_ticks.is_none_or(|price| price <= 0)
+            ) && (if report.kind == OrderReportKindV1::Corrected
+                && report.reason == Some(RECORDED_CORRECTION_GROUP_REASON)
+            {
+                report.fill_price_ticks.is_some() || report.liquidity_role.is_some()
+            } else {
+                report.fill_price_ticks.is_none_or(|price| price <= 0)
+            })
         {
             return Err(FinancialErrorV1::InvalidInput(
                 "order execution detail attribution",

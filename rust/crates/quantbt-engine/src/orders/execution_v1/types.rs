@@ -280,6 +280,20 @@ pub enum OrderActionV1 {
     /// Appended variant preserves all existing serialized action indices.
     ConfigureRiskObservationsV2(Box<crate::account::native_currency::FinancialValuationFrameV1>),
     MaintenanceCheck(OrderMaintenanceCheckV1),
+    ObservedCorrectionGroup(RecordedCorrectionGroupV1),
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct RecordedCorrectionGroupV1 {
+    pub frontier: crate::orders::lifecycle_v1::CumulativeCorrectionFrontierV1,
+    pub members: Vec<RecordedCorrectionMemberV1>,
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct RecordedCorrectionMemberV1 {
+    pub report: crate::orders::lifecycle_v1::ExecutionReportV1,
+    pub previous: crate::orders::lifecycle_v1::ReportIdV1,
+    pub operation: crate::account::native_currency::FinancialOperationV1,
 }
 
 impl OrderActionV1 {
@@ -352,11 +366,14 @@ impl OrderActionV1 {
             | Self::LiquidityMatch { .. }
             | Self::LiquidityPrint { .. }
             | Self::ObservedReport { .. }
+            | Self::ObservedCorrectionGroup(_)
             | Self::BusinessResponse { .. } => (Actor::Exchange, Phase::Execution),
             Self::Expire { .. } => (Actor::Exchange, Phase::ExpiryBoundary),
         }
     }
 }
+
+pub(crate) const RECORDED_CORRECTION_GROUP_REASON: &str = "AUTHORIZED_EXECUTION_CORRECTION_GROUP";
 
 /// Opt-in schema 1; prices come only from the existing committed carry frame.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

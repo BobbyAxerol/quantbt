@@ -129,7 +129,8 @@ impl CarrySessionV1 {
             let role = if self.financial.contains_key(&event.id.0) { "raw_financial" }
                 else { match self.economic.get(&event.id.0).map(|e| &e.action) {
                     Some(CarryActionV1::FundingEntitlement { .. }) => "funding_entitlement",
-                    Some(CarryActionV1::Order(OrderActionV1::ObservedReport { .. })) => "recorded_report",
+                    Some(CarryActionV1::Order(OrderActionV1::ObservedReport { .. }
+                        | OrderActionV1::ObservedCorrectionGroup(_))) => "recorded_report",
                     Some(CarryActionV1::Order(_)) => "order",
                     _ => "other",
                 }};
@@ -142,11 +143,22 @@ impl CarrySessionV1 {
             return Err(FinancialErrorV1::InvalidInput("financial clock dispatch ordinals"));
         }
         let by_event: BTreeMap<_,_> = events.iter().map(|event| (event.event_id,event)).collect();
-        let mut recorded: BTreeMap<u64, Vec<(u64, &FinancialOperationV1)>> = BTreeMap::new();
+        let mut recorded: BTreeMap<u64, Vec<(u64, &FinancialOperationV1, bool)>> = BTreeMap::new();
         for event in self.economic.values() {
-            if by_event.contains_key(&event.event_id)
-                && let CarryActionV1::Order(OrderActionV1::ObservedReport { operation: Some(op), .. }) = &event.action {
-                recorded.entry(op.operation_id).or_default().push((event.event_id,op));
+            if !by_event.contains_key(&event.event_id) {
+                continue;
+            }
+            match &event.action {
+                CarryActionV1::Order(OrderActionV1::ObservedReport { operation: Some(op), .. }) => {
+                    recorded.entry(op.operation_id).or_default().push((event.event_id, op, false));
+                }
+                CarryActionV1::Order(OrderActionV1::ObservedCorrectionGroup(group)) => {
+                    for member in &group.members {
+                        let op = &member.operation;
+                        recorded.entry(op.operation_id).or_default().push((event.event_id, op, true));
+                    }
+                }
+                _ => {}
             }
         }
         let mut roots = Vec::with_capacity(root_count);
@@ -163,9 +175,16 @@ impl CarrySessionV1 {
                 // A retry can repeat one immutable report. The actual first
                 // successful publication owns this already committed root.
                 let mut body = op.clone(); body.reservation = None;
-                source = candidates.iter().filter(|(_, original)| **original == body)
-                    .min_by_key(|(id,_)| by_event[id].dispatch_ordinal)
-                    .map(|(id,_)| (*id,"RECORDED_REPORT"));
+                source = candidates.iter().filter(|(id, original, grouped)| {
+                    if *grouped {
+                        let mut member = body.clone();
+                        member.causation_id = None;
+                        body.causation_id == Some(*id) && **original == member
+                    } else {
+                        **original == body
+                    }
+                }).min_by_key(|(id, _, _)| by_event[id].dispatch_ordinal)
+                    .map(|(id, _, _)| (*id, "RECORDED_REPORT"));
             }
             if source.is_none() && let Some(cause) = op.causation_id
                 && self.economic.get(&cause).is_some_and(|event|

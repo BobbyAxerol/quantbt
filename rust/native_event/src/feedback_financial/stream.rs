@@ -20,7 +20,7 @@ pub(super) fn observation_hash(plan:&Option<FinancialObservationPlan>)->PyResult
 pub(super) fn check_source(carry:Option<&CarryBundleV1>,source:&str)->PyResult<()> {
     if !matches!(source,"native"|"recorded_reports") {return Err(error("unknown declared order execution source"));}
     if carry.is_some_and(|bundle|bundle.events.iter().any(|row|match &row.action {
-        CarryActionV1::Order(OrderActionV1::ObservedReport{..})=>source=="native",
+        CarryActionV1::Order(OrderActionV1::ObservedReport{..}|OrderActionV1::ObservedCorrectionGroup(_))=>source=="native",
         CarryActionV1::Order(OrderActionV1::Opportunity(_)|OrderActionV1::Liquidity(_))=>source=="recorded_reports",
         _=>false,
     })) {return Err(error("recorded execution and native liquidity cannot mix"));}

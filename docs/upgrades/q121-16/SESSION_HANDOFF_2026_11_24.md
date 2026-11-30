@@ -1,5 +1,22 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Recorded correction groups /111
+
+Use one source receipt for several actual cumulative corrections on the
+same order. The native owner checks the final quantity, remaining reserve,
+member prices, monetary lineage and client delivery as one transaction.
+The physical V6 witnesses cover isolated and pooled cross.
+[Report](RECORDED_CORRECTION_GROUP_REPORT.md) and [result](recorded_correction_group_result.json).
+
+## Atomic financial corrections /110
+
+Use one native financial preview for actual corrections to multiple roots
+with a shared source cause. Validate the final inventory, PnL and funding
+of reservation adjustments before committing. The record for this lane
+covers the financial-account boundary. The recorded-order group ingress
+and actual group receipt still need their own validation.
+[Report](ATOMIC_FINANCIAL_CORRECTIONS_REPORT.md) and [result](atomic_financial_corrections_result.json).
+
 ## Recorded cumulative restatement /109
 
 Use the typed downstream frontier for an authoritative correction of one

@@ -150,6 +150,21 @@ impl CarrySessionV1 {
         self.state = packet.state;
         Ok(effects)
     }
+
+    pub(super) fn prepare_order_correction_group(
+        &self, corrections: &[FinancialOperationV1], reservations: &[FinancialOperationV1],
+    ) -> FinancialResult<PreparedOrderFinancialV1> {
+        for operation in corrections.iter().chain(reservations) {
+            self.validate_financial_dependency(operation)?;
+        }
+        let preview = self.account.preview_correction_group(corrections, reservations, FinancialFaultV1::None)?;
+        let projected = preview.effects(&self.account)?;
+        let mut state = self.state.clone();
+        self.bind_corrected_product_trade_basis(&mut state, corrections, Some(&projected));
+        Ok(PreparedOrderFinancialV1 {
+            preview, operation_effects: Vec::new(), state, clock_dispatches: self.clock.dispatched_count(),
+        })
+    }
 }
 
 /// Required native spending is derived from the very same financial preview,

@@ -1,5 +1,21 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Recorded correction groups /111
+
+The admitted public recorded-orders route accepts one group of actual
+fill corrections for a cumulative order. It reconciles the order and
+financial journal before publishing one received report. General
+acceptance remains open.
+[Report](RECORDED_CORRECTION_GROUP_REPORT.md) and [result](recorded_correction_group_result.json).
+
+## Atomic financial corrections /110
+
+The native financial account can preview and commit a group of immutable
+actual corrections and its funded reserve adjustments together. The
+recorded-order lifecycle and client receipt for a grouped correction
+remain open.
+[Report](ATOMIC_FINANCIAL_CORRECTIONS_REPORT.md) and [result](atomic_financial_corrections_result.json).
+
 ## Recorded cumulative restatement /109
 
 The admitted Rust recorded spot and linear reduction profiles can revise

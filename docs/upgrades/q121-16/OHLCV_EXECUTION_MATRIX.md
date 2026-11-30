@@ -1,5 +1,13 @@
 # Current OHLCV execution and reporting matrix
 
+## Recorded correction groups /111
+
+The Rust recorded-orders route supports one typed cumulative correction
+group with several actual monetary roots. The final order and reserve
+commit together. A single receipt binds all member roots and preserves
+the source clocks for the V6 outcome on isolated and pooled cross.
+[Report](RECORDED_CORRECTION_GROUP_REPORT.md) and [result](recorded_correction_group_result.json).
+
 ## Recorded cumulative restatement /109
 
 The Rust recorded-orders route supports an explicit historical quantity

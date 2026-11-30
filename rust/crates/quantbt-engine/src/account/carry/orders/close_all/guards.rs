@@ -20,7 +20,8 @@ impl CarrySessionV1 {
             | OrderActionV1::ConfigureBarController(_)
             | OrderActionV1::ConfigureBarControllerV2 { .. }
             | OrderActionV1::ConfigureBusinessResponses(_)
-            | OrderActionV1::ObservedReport { .. } => {
+            | OrderActionV1::ObservedReport { .. }
+            | OrderActionV1::ObservedCorrectionGroup(_) => {
                 invalid("close-all exclusive modeled execution authority")
             }
             OrderActionV1::Definition { definition, .. }

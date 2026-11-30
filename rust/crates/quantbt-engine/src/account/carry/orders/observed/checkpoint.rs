@@ -6,7 +6,7 @@ use super::{
 use crate::{
     account::{carry::*, native_currency::*},
     orders::{
-        execution_v1::{OrderActionV1, OrderReportKindV1},
+        execution_v1::{OrderActionV1, OrderReportKindV1, RECORDED_CORRECTION_GROUP_REASON},
         lifecycle_v1::{ExecutionValueV1, ReportAdmissionV1},
     },
 };
@@ -19,11 +19,17 @@ impl CarrySessionV1 {
         let invalid_restatement = || FinancialErrorV1::InvalidInput("invalid durable cumulative restatement");
         let mut pending = BTreeMap::new();
         let mut restatements = BTreeMap::new();
+        let mut grouped = BTreeMap::new();
         for (_, order) in owner.orders.iter() {
             order.lifecycle.validate_cumulative_restatements().map_err(|_| invalid_restatement())?;
             let mut frontier = None;
             let mut last_confirmation = None;
             for row in order.lifecycle.report_history() {
+                if matches!(row.admission, ReportAdmissionV1::AuthorizedCumulativeGroup { .. })
+                    && grouped.insert((row.report.order.0, row.report.id.0), row).is_some()
+                {
+                    return Err(invalid_restatement());
+                }
                 if matches!(row.admission, ReportAdmissionV1::AuthorizedCumulativeRestatement { .. })
                     && restatements.insert((row.report.order.0, row.report.id.0), row).is_some()
                 {
@@ -61,7 +67,7 @@ impl CarrySessionV1 {
                     )));
             }
         }
-        if pending.is_empty() && restatements.is_empty() {
+        if pending.is_empty() && restatements.is_empty() && grouped.is_empty() {
             return Ok(());
         }
         let mut previous = BTreeMap::new();
@@ -69,6 +75,43 @@ impl CarrySessionV1 {
             let receipt = &entry.report;
             let prior = previous.insert(receipt.order_id, receipt);
             let Some(event) = self.economic.get(&entry.cause) else { continue; };
+            if let CarryActionV1::Order(OrderActionV1::ObservedCorrectionGroup(group)) = &event.action {
+                let [first, _, ..] = group.members.as_slice() else { return Err(invalid_restatement()); };
+                if receipt.kind != OrderReportKindV1::Corrected || receipt.reason != Some(RECORDED_CORRECTION_GROUP_REASON)
+                    || receipt.fill_price_ticks.is_some() || receipt.order_id != first.report.order.0
+                    || (receipt.economic_at, receipt.available_at, receipt.received_at)
+                        != (event.economic_at, event.available_at, event.received_at)
+                    || u64::try_from(receipt.filled_count).ok() != Some(group.frontier.quantity)
+                    || receipt.actual_fill_lots != receipt.filled_count
+                    || prior.is_none_or(|prior|
+                        receipt.filled_count.checked_sub(prior.filled_count) != Some(receipt.fill_delta_lots))
+                {
+                    return Err(invalid_restatement());
+                }
+                for member in &group.members {
+                    let key = (member.report.order.0, member.report.id.0);
+                    let Some(row) = grouped.remove(&key) else { return Err(invalid_restatement()); };
+                    let ReportAdmissionV1::AuthorizedCumulativeGroup { previous, first: group_first, count, frontier } =
+                        row.admission else { return Err(invalid_restatement()); };
+                    let FinancialOperationKindV1::Correction { target, .. } = member.operation.kind
+                        else { return Err(invalid_restatement()); };
+                    let mut source = member.report;
+                    source.economic_ordinal = row.report.economic_ordinal;
+                    let mut operation = member.operation.clone();
+                    operation.causation_id = Some(event.event_id);
+                    if previous != member.previous || group_first != first.report.id || usize::from(count) != group.members.len()
+                        || frontier != group.frontier || member.report.economic_ordinal.is_some()
+                        || member.operation.causation_id.is_some() || source != row.report
+                        || owner.execution_operations.get(&key) != Some(&Some((operation.operation_id, target)))
+                        || !matches!(owner.execution_operations.get(&(source.order.0, previous.0)),
+                            Some(Some((_, root))) if *root == target)
+                    {
+                        return Err(invalid_restatement());
+                    }
+                    self.validate_execution_retry(key, Some(&operation)).map_err(|_| invalid_restatement())?;
+                }
+                continue;
+            }
             let CarryActionV1::Order(OrderActionV1::ObservedReport { report, admission, operation }) =
                 &event.action else { continue; };
             let key = (report.order.0, report.id.0);
@@ -123,7 +166,7 @@ impl CarrySessionV1 {
         if !pending.is_empty() {
             return Err(invalid());
         }
-        if !restatements.is_empty() {
+        if !restatements.is_empty() || !grouped.is_empty() {
             return Err(invalid_restatement());
         }
         Ok(())

@@ -12,16 +12,22 @@ impl FinancialAccountV1 {
         &self,
         journal: &mut FinancialJournalV1,
         correction: &FinancialOperationV1,
-        target: u64,
-        replacement: &FinancialOperationV1,
     ) -> FinancialResult<()> {
         if !journal.operations.is_empty() {
             return Err(FinancialErrorV1::UnsupportedCorrection);
         }
-        let original = self
-            .applied
-            .get(&target)
-            .ok_or(FinancialErrorV1::UnsupportedCorrection)?;
+        self.stage_correction_set(journal, std::slice::from_ref(correction), 1)
+    }
+
+    pub(super) fn stage_correction_set(
+        &self,
+        journal: &mut FinancialJournalV1,
+        corrections: &[FinancialOperationV1],
+        suffix_start: usize,
+    ) -> FinancialResult<()> {
+        // As-observed net effects are posted once on the final member of the
+        // source group. Every original operation and replacement remains auditable.
+        let anchor = corrections.last().ok_or(FinancialErrorV1::UnsupportedCorrection)?;
         let mut replacements: BTreeMap<u64, FinancialOperationV1> = BTreeMap::new();
         for operation in &self.history {
             if let FinancialOperationKindV1::Correction {
@@ -32,28 +38,37 @@ impl FinancialAccountV1 {
                 replacements.insert(*target, (**replacement).clone());
             }
         }
-        let previous = replacements.get(&target).unwrap_or(original);
-        if replacement.operation_id != target
-            || replacement.source_event_id != original.source_event_id
-            || replacement.economic_at != original.economic_at
-            || replacement.definition_revision != original.definition_revision
-            || replacement.revision
-                != previous
-                    .revision
-                    .checked_add(1)
-                    .ok_or(FinancialErrorV1::Overflow)?
-            || replacement.available_at != correction.available_at
-            || !same_fill_scope(&original.kind, &replacement.kind)
-        {
-            return Err(FinancialErrorV1::UnsupportedCorrection);
+        let mut restated_positions = BTreeSet::new();
+        let mut restated_spot_accounts = BTreeSet::new();
+        for correction in corrections {
+            let FinancialOperationKindV1::Correction { target, replacement } = &correction.kind else {
+                return Err(FinancialErrorV1::UnsupportedCorrection);
+            };
+            let original = self.applied.get(target).ok_or(FinancialErrorV1::UnsupportedCorrection)?;
+            let previous = replacements.get(target).unwrap_or(original);
+            if !correction.fees.is_empty() || correction.reservation.is_some()
+                || replacement.operation_id != *target
+                || replacement.source_event_id != original.source_event_id
+                || replacement.economic_at != original.economic_at
+                || replacement.definition_revision != original.definition_revision
+                || replacement.revision != previous.revision.checked_add(1).ok_or(FinancialErrorV1::Overflow)?
+                || replacement.available_at != correction.available_at
+                || !same_fill_scope(&original.kind, &replacement.kind)
+            {
+                return Err(FinancialErrorV1::UnsupportedCorrection);
+            }
+            match replacement.kind {
+                FinancialOperationKindV1::PositionFill { account, instrument, .. } => {
+                    restated_positions.insert((account, instrument));
+                }
+                FinancialOperationKindV1::SpotFill { account, .. }
+                | FinancialOperationKindV1::Fee { account } => {
+                    restated_spot_accounts.insert(account);
+                }
+                _ => {}
+            }
+            replacements.insert(*target, replacement.as_ref().clone());
         }
-        replacements.insert(target, replacement.clone());
-        let (position_key, affected_account) = match replacement.kind {
-            FinancialOperationKindV1::PositionFill { account, instrument, .. } => (Some((account, instrument)), Some(account)),
-            FinancialOperationKindV1::SpotFill { account, .. }
-            | FinancialOperationKindV1::Fee { account } => (None, Some(account)),
-            _ => (None, None),
-        };
         let mut restated = FinancialAccountV1::new(
             Arc::clone(&self.plan),
             self.opening.clone(),
@@ -67,9 +82,10 @@ impl FinancialAccountV1 {
                 .get(&original.operation_id)
                 .unwrap_or(original)
                 .clone();
-            if let Some(key) = position_key
-                && matches!(fact.kind, FinancialOperationKindV1::PositionFill { account, instrument, lots, .. }
-                    if (account, instrument) == key && lots != 0) {
+            if let FinancialOperationKindV1::PositionFill { account, instrument, lots, .. } = fact.kind
+                && lots != 0 && restated_positions.contains(&(account, instrument))
+            {
+                let key = (account, instrument);
                 journal.restated_fill_positions.push((fact.clone(),
                     restated.state.positions.get(&key).copied().unwrap_or_default()));
             }
@@ -94,7 +110,7 @@ impl FinancialAccountV1 {
             // execute the original terminal release, including a zero-fee bust.
             fact.reservation = original.reservation.clone();
             if matches!(fact.kind, FinancialOperationKindV1::SpotFill { account, base_count, .. }
-                if Some(account) == affected_account && base_count < 0)
+                if restated_spot_accounts.contains(&account) && base_count < 0)
                 && !restated.spot_reduction_funded(&fact, fact.reservation.as_ref().map(|reservation| reservation.id))
             {
                 journal.restated_unfunded_spot_fills.push(fact.operation_id);
@@ -155,7 +171,7 @@ impl FinancialAccountV1 {
             for ((old, new), bucket) in old.fields().into_iter().zip(new.fields()).zip(buckets) {
                 let delta = i64::try_from(i128::from(new) - i128::from(old))
                     .map_err(|_| FinancialErrorV1::Overflow)?;
-                journal.change(self, correction, key, bucket, delta)?;
+                journal.change(self, anchor, key, bucket, delta)?;
             }
         }
         let position_keys: BTreeSet<_> = self
@@ -177,10 +193,10 @@ impl FinancialAccountV1 {
                 journal.positions.insert(key, after);
                 if journal.retention == FinancialRetentionV1::Audit {
                     journal.position_postings.push(PositionPostingV1 {
-                        operation_id: correction.operation_id,
-                        source_event_id: correction.source_event_id,
-                        economic_at: correction.economic_at,
-                        available_at: correction.available_at,
+                        operation_id: anchor.operation_id,
+                        source_event_id: anchor.source_event_id,
+                        economic_at: anchor.economic_at,
+                        available_at: anchor.available_at,
                         key,
                         before,
                         after,
@@ -212,7 +228,7 @@ impl FinancialAccountV1 {
         if self.retention == FinancialRetentionV1::Audit {
             journal.revised_audit = Some(super::revised_audit::RevisedAuditStageV1 {
                 account: Box::new(restated),
-                starts: [journal.operations.len() + 1, journal.postings.len(),
+                starts: [suffix_start, journal.postings.len(),
                     journal.position_postings.len(), journal.flows.len(), journal.discrepancies.len()],
             });
         }
