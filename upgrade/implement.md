@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Imported pending product claim settlement /118.**
+Seed the recorded V6 successor with exact unpaid closed linear expiry
+claims from its sealed predecessor. Reconcile the native balance buckets,
+validate successive payments and restore their actual receipt authority
+under isolated and pooled cross.
+[Report](../docs/upgrades/q121-16/IMPORTED_PRODUCT_CLAIM_SETTLEMENT_REPORT.md)
+and [result](../docs/upgrades/q121-16/imported_product_claim_settlement_result.json).
+
 **Recorded correction with foreign claims and imported cash /117.**
 Qualify the existing /116 pair for original foreign fee and funding
 fixings, same-instrument long/short physical ownership, actual FX

@@ -9,6 +9,7 @@ from .financial_action_receipts import ImportedActionReceiptsV1, RECEIPT_HISTORY
 from .financial_action_transfers import validate_imported_claims
 from .financial_execution_binding import _component
 from .financial_fx_source import FinancialActionFxSourceV1
+from .financial_imported_product_claims import pending_product_claims
 from .financial_outcome_pages import _encode
 from .financial_outcome_source import validate_financial_units
 from .financial_reporting_context import prepare_financial_reporting_context
@@ -51,9 +52,22 @@ class FinancialActionImportV1:
             from .financial_action_fx import validate_action_fx_prefix
             predecessor_fx = validate_action_fx_prefix(self.fx_sources, self.history.segments)
         self.history.reconcile(_allow_foreign_opening=self.fx_sources is not None)
-        if self.history.segments[-1].boundary_obligations():
+        if self.history.segments[-1].boundary_obligations(product_claims=bool(self.product_claims())):
             raise OutcomeUnavailable('unrestored order/carry authority at action history boundary; use full-state durable restore')
         return predecessor_fx
+
+    def product_claims(self):
+        rows = pending_product_claims(self.history.segments[-1].pages)
+        if rows:
+            ids = {row[0] for row in rows}
+            expected = {(claim, account, instrument, currency) for claim, account, instrument, currency, *_ in rows}
+            roots = [(op['correlation_id'], op['account'], op['instrument'], op['payout_currency'])
+                     for segment in self.history.segments for op in segment.pages.rows('account.operations')
+                     if op['parent_row'] is None and op['kind'] == 'PositionSettlement'
+                     and op['close'] and op['pending'] and op['correlation_id'] in ids]
+            require(len(roots) == len(expected) and set(roots) == expected,
+                    'imported product claim lacks its exact original native expiry')
+        return rows
 
     def validate(self):
         self._validate()
@@ -123,11 +137,19 @@ def _native_imported_financial_boundary(before, request, prefix):
 
 
 def _native_imported_owner_boundary(before, request, prefix):
+    """Compatibility boundary for native wheels predating product claim carry."""
+    opening, profiles, closed, fx, claims = _native_imported_owner_boundary_v2(before, request, prefix)
+    if claims:
+        raise OutcomeUnavailable('native wheel lacks imported product claim authority')
+    return opening, profiles, closed, fx
+
+
+def _native_imported_owner_boundary_v2(before, request, prefix):
     """Lower the exact sealed predecessor, including products from earlier owners."""
     expected = before.action_import_identity()
     if expected is None:
         require(prefix is None, 'imported action history requires a sealed stream root')
-        return None, (), (), None
+        return None, (), (), None, ()
     require(type(prefix) is FinancialActionImportV1 and prefix.identity == expected,
             'native imported product boundary requires its sealed predecessor')
     predecessor_fx = prefix._preflight_fx(request, before.outcome_plan())
@@ -145,4 +167,4 @@ def _native_imported_owner_boundary(before, request, prefix):
         closed.update((row['account'], row['instrument']) for row in pages.rows('carry.products.closed'))
     fx = None if predecessor_fx is None else predecessor_fx.imported_source_rows()
     opening = prefix.history.segments[-1].binding.executed.request.closing_ns
-    return opening, tuple(profiles.values()), tuple(sorted(closed)), fx
+    return opening, tuple(profiles.values()), tuple(sorted(closed)), fx, prefix.product_claims()

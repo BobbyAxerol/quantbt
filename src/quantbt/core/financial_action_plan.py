@@ -135,9 +135,11 @@ class FinancialActionPlanV6:
                  'imported transfer claims require complete prior action history before opening a native action stream')
         _require(all(instrument.product == 'linear' for instrument in component.instruments)
                  and not (component.opening_reservations or component.observation_plan or component.risk_request)
-                 and all(qualified_opening_balance(counts, transfer_receivable=receivables.get((owner, currency), 0))
+                 and all(qualified_opening_balance(counts, transfer_receivable=receivables.get((owner, currency), 0),
+                                                   imported=imported)
                          for owner, currency, counts in component.opening_balances)
-                 and receivables == opening_receivables
+                 and (all(opening_receivables.get(key, 0) >= amount for key, amount in receivables.items())
+                      if imported else receivables == opening_receivables)
                  and all(qualified_raw_operation(op) or qualified_transfer_operation(op) for op in component.operations)
                  and (component.carry_bundle is None or all(
                      row.kind in ('mark', 'mark_invalidate', 'fx', 'fx_invalidate',

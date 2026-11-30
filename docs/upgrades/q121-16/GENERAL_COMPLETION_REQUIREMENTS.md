@@ -721,3 +721,13 @@ past an imported boundary after prior receipts. Shared-account strategy and
 package partition, unresolved imported product obligations and general
 native execution remain open.
 [Report](PRODUCT_CLAIM_CORRECTION_FX_REPORT.md) and [result](product_claim_correction_fx_result.json).
+
+### Imported pending product claim settlement /118
+
+R1, R2, R2B, R3, R4, R5, R6, R7, R8 and R10 advance for sealed
+closed linear expiry receivables and payables on distinct physical owners.
+The successor restores original terms, validates payment admission,
+reconciles signed native cash and resolves actual receipts across two
+detached boundaries. Unreceived predecessor receipts, other unsettled
+product rights, shared strategy ownership and global execution remain open.
+[Report](IMPORTED_PRODUCT_CLAIM_SETTLEMENT_REPORT.md) and [result](imported_product_claim_settlement_result.json).

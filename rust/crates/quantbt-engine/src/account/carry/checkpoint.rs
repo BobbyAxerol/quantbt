@@ -104,6 +104,11 @@ impl CarrySessionV1 {
                 .map_err(|_| invalid())?;
             bytes.extend_from_slice(&provenance);
         }
+        if !self.state.products.claims.is_empty() {
+            let provenance = codec::encode(&("imported_product_claims_v1", &self.state.products))
+                .map_err(|_| invalid())?;
+            bytes.extend_from_slice(&provenance);
+        }
         Ok(codec::digest(&bytes))
     }
 

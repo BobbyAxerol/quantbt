@@ -1,5 +1,13 @@
 # Current OHLCV execution and reporting matrix
 
+## Imported pending product claim settlement /118
+
+Rust `recorded_orders` with V6 physical-account outcomes accepts an
+audited detached successor for an unpaid closed linear expiry claim.
+This uses `financial_imported_product_claims_v1`, original native FX and
+actual payments and receipts under isolated and pooled cross.
+[Report](IMPORTED_PRODUCT_CLAIM_SETTLEMENT_REPORT.md) and [result](imported_product_claim_settlement_result.json).
+
 ## Recorded correction with foreign claims and imported cash /117
 
 Rust `recorded_orders` with V6 physical-account outcomes has literal

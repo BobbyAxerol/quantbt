@@ -85,6 +85,10 @@ impl FinancialFeedbackOwner {
             Some(boundary) => CarrySessionV1::new_importing_fx(native, carry, boundary),
             None => CarrySessionV1::new(native, carry),
         }.map_err(|error| PyValueError::new_err(error.to_string()))?;
+        if let Some(boundary) = imported {
+            boundary.products.activate_claims(&mut session)
+                .map_err(|error| PyValueError::new_err(error.to_string()))?;
+        }
         if let Some(plan) = observations {
             session.enable_budgeted_observations(plan).map_err(|e| PyValueError::new_err(e.to_string()))?;
         }

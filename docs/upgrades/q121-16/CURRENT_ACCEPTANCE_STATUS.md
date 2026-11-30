@@ -1,5 +1,13 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Imported pending product claim settlement /118
+
+The paired core and native recorded V6 boundary can open with sealed
+linear expiry claims and pay them under either margin law. It checks
+opening buckets, original terms and actual payments on restore. General
+ownership and product coverage remain open.
+[Report](IMPORTED_PRODUCT_CLAIM_SETTLEMENT_REPORT.md) and [result](imported_product_claim_settlement_result.json).
+
 ## Recorded correction with foreign claims and imported cash /117
 
 The /116 artifact pair also handles the named two-currency controls with

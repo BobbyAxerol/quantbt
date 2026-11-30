@@ -1,0 +1,53 @@
+"""Exact closed linear expiry claims at a detached V6 owner boundary."""
+from collections import defaultdict
+
+from .financial_action_cash import require
+
+CAPABILITY = 'financial_imported_product_claims_v1'
+_CLAIMS = 'carry.products.claims'
+_FIELDS = ('account', 'instrument', 'currency', 'remaining', 'amount', 'earliest_payment', 'revision')
+
+
+def pending_product_claims(pages):
+    if _CLAIMS not in pages.metadata()['sections']:
+        return ()
+    rows = tuple(row for row in pages.rows(_CLAIMS) if row['remaining'])
+    if not rows:
+        return ()
+    closed = {(row['account'], row['instrument']) for row in pages.rows('carry.products.closed')}
+    profiles = {row['instrument']: row for row in pages.rows('carry.products.profiles')}
+    require(len({row['claim_id'] for row in rows}) == len(rows), 'duplicate imported product claim')
+    liabilities = defaultdict(lambda: [0, 0])
+    for row in rows:
+        owner, instrument, currency, remaining, _, due, _ = (row[k] for k in _FIELDS)
+        profile = profiles.get(instrument)
+        require((owner, instrument) in closed and profile is not None and profile['kind'] == 'LinearFuture'
+                and (profile['settlement'], profile['earliest_payment']) == (currency, due),
+                'imported product claim requires a closed linear expiry and its original settlement terms')
+        liabilities[owner, currency][int(remaining < 0)] += abs(remaining)
+    for row in pages.rows('account.terminal_transfer_claims'):
+        liabilities[row['from'], row['currency']][0] += row['count']
+    observed = {(row['account'], row['currency']): [row['receivable'], row['payable']]
+                for row in pages.rows('account.terminal_balances') if row['receivable'] or row['payable']}
+    require(dict(liabilities) == observed, 'imported product claims do not reconcile to native settlement buckets')
+    return tuple((row['claim_id'], *(row[k] for k in _FIELDS)) for row in rows)
+
+
+def validate_product_claim_transition(prior, segment):
+    inherited = pending_product_claims(prior)
+    if not inherited:
+        return False
+    request = segment.binding.executed.request
+    root_import = getattr(request, 'action_import_identity', None)
+    require(callable(root_import) and root_import() is not None,
+            'outstanding product claims require a sealed native stream handoff')
+    pages = segment.pages
+    require(_CLAIMS in pages.metadata()['sections'], 'imported native product claim rows are missing')
+    terminal = {row['claim_id']: row for row in pages.rows(_CLAIMS)}
+    for identity, owner, instrument, currency, initial, total, due, revision in inherited:
+        row = terminal.get(identity)
+        require(row is not None and (row['account'], row['instrument'], row['currency'], row['amount'],
+                row['earliest_payment'], row['revision']) == (owner, instrument, currency, total, due, revision)
+                and min(initial, 0) <= row['remaining'] <= max(initial, 0),
+                'imported native product claim identity or outstanding amount changed')
+    return True

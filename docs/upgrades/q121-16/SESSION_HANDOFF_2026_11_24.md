@@ -1,5 +1,13 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Imported pending product claim settlement /118
+
+The recorded V6 owner can carry the signed unpaid amount of a sealed
+closed linear expiry claim. The current validation covers both margin
+laws, early overpayment refusal, partial payment and fresh restore, and a
+second detached owner after the prior feedback frontier.
+[Report](IMPORTED_PRODUCT_CLAIM_SETTLEMENT_REPORT.md) and [result](imported_product_claim_settlement_result.json).
+
 ## Recorded correction with foreign claims and imported cash /117
 
 The existing /116 pair passes combined funding, revised foreign fees,

@@ -1,5 +1,15 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Imported pending product claim settlement /118
+
+Use a pair advertising `financial_imported_product_claims_v1`. Seal the
+prior finalized V6 result with `action_prefix_for_import()` after its
+receipts have been delivered. Carry its exact opening balance and position
+vectors into the successor. Submit later `payment` events against the
+original `claim_id` with a positive absolute native amount. Keep the prefix
+for successor restore and use the original request chain for FX reporting.
+[Report](IMPORTED_PRODUCT_CLAIM_SETTLEMENT_REPORT.md) and [result](imported_product_claim_settlement_result.json).
+
 ## Recorded correction with foreign claims and imported cash /117
 
 The /116 core and native wheel already support these inputs. Bind the exact

@@ -62,11 +62,18 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
         return Ok(None);
     }
     let py = request.py();
-    let result = py.import("quantbt.core.financial_action_import")?
-        .getattr("_native_imported_owner_boundary")?.call1((before, request, prefix))?;
+    let bridge = py.import("quantbt.core.financial_action_import")?;
     type FxRow = (i64, u64, u64, u64, i64, i64, i64, u32, Option<i64>);
-    let (opening_at, profiles, closed, fx): (i64, Bound<'_, PyTuple>, Vec<(i64,i64)>, Option<Vec<FxRow>>) =
-        result.extract()?;
+    type ClaimRow = (u64, i64, i64, i64, i64, i64, i64, u32);
+    type LegacyBoundary<'py> = (i64, Bound<'py, PyTuple>, Vec<(i64,i64)>, Option<Vec<FxRow>>);
+    let (opening_at, profiles, closed, fx, claims) = if bridge.hasattr("_native_imported_owner_boundary_v2")? {
+        let result = bridge.getattr("_native_imported_owner_boundary_v2")?.call1((before, request, prefix))?;
+        result.extract::<(i64, Bound<'_, PyTuple>, Vec<(i64,i64)>, Option<Vec<FxRow>>, Vec<ClaimRow>)>()?
+    } else {
+        let (opening_at, profiles, closed, fx): LegacyBoundary<'_> = bridge
+            .getattr("_native_imported_owner_boundary")?.call1((before, request, prefix))?.extract()?;
+        (opening_at, profiles, closed, fx, Vec::new())
+    };
     let profiles = profiles.iter().map(|profile| crate::product_request::profile(&profile)).collect::<PyResult<_>>()?;
     let closed = closed.into_iter().map(|(account, instrument)| Ok((crate::financial_request::physical(account)?,
         crate::financial_request::instrument(instrument)?))).collect::<PyResult<_>>()?;
@@ -79,7 +86,14 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
         }).collect::<PyResult<_>>()?;
         Some(ImportedFxBoundaryV1::new(seeds).map_err(error)?)
     } else { None };
-    let products = ImportedProductBoundaryV1::new(profiles, closed).map_err(error)?;
+    let claims = claims.into_iter().map(|(id, account, instrument, currency, remaining, amount, earliest_payment, revision)| {
+        Ok((id, quantbt_engine::account::products::ProductClaimV1 {
+            account: crate::financial_request::physical(account)?, instrument: crate::financial_request::instrument(instrument)?,
+            currency: crate::financial_request::currency(currency)?, remaining, amount, earliest_payment, revision,
+        }))
+    }).collect::<PyResult<_>>()?;
+    let products = ImportedProductBoundaryV1::new(profiles, closed)
+        .and_then(|boundary| boundary.with_claims(claims, opening_at)).map_err(error)?;
     Ok(Some(ImportedFinancialBoundaryV1 { opening_at, products, fx }))
 }
 #[derive(serde::Serialize,serde::Deserialize)]

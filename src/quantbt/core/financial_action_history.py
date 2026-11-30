@@ -85,12 +85,13 @@ class FinancialActionSegmentV1:
         rebuilt = FinancialActionSegmentV1(binding=self.binding, pages=self.pages, order_facts=self.order_facts)
         require(rebuilt.identity == self.identity, 'action history segment identity changed')
 
-    def boundary_obligations(self):
+    def boundary_obligations(self, *, product_claims=False):
         # Position/balance/resource carry is explicitly compared at import.
         # Opaque order/clock/entitlement state cannot be reconstructed from it.
         blocked = [p for _, pending, _ in self.order_facts for p in pending]
         blocked += [p for p in _pending(self.pages)
-                    if p.startswith(('carry:', 'carry.', 'funding:', 'redemption:'))]
+                    if p.startswith(('carry:', 'carry.', 'funding:', 'redemption:'))
+                    and not (product_claims and p.startswith('carry.products.claims:'))]
         sections = self.pages.metadata()['sections']
         if 'carry.borrow' in sections:
             terminal = {(r['account'], r['currency']): r for r in self.pages.rows('account.terminal_balances')}
@@ -188,7 +189,11 @@ class FinancialActionHistoryV1:
                             'action history native definition/unit/limit continuity mismatch')
                 require(prior.pages.metadata()['profile_revision'] == segment.pages.metadata()['profile_revision'],
                         'action history financial profile revision changed')
-                if prior.boundary_obligations():
+                product_claims = False
+                if type(plan) is FinancialActionPlanV6:
+                    from .financial_imported_product_claims import validate_product_claim_transition
+                    product_claims = validate_product_claim_transition(prior.pages, segment)
+                if prior.boundary_obligations(product_claims=product_claims):
                     raise OutcomeUnavailable('unrestored order/carry authority at action history boundary; use full-state durable restore')
                 roots = [r for r in segment.pages.rows('account.operations') if r['parent_row'] is None]
                 require(all(r['available_at'] > boundary for r in roots),

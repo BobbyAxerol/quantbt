@@ -56,6 +56,9 @@ class NativeFinancialStreamSessionV2:
             fx=imported_action_prefix._preflight_fx(request,outcome_plan)
             import_identity=imported_action_prefix.identity
             import_capabilities=(PRODUCT_BOUNDARY_CAPABILITY,OPENING_FRONTIER_CAPABILITY)
+            if imported_action_prefix.product_claims():
+                from ..core.financial_imported_product_claims import CAPABILITY as CLAIMS_CAPABILITY
+                import_capabilities=(*import_capabilities,CLAIMS_CAPABILITY)
             if fx is not None and fx.source_authority is not None:
                 import_capabilities=(*import_capabilities,FX_BOUNDARY_CAPABILITY)
                 if any(event.kind == 'fx_invalidate' for event in fx.source_authority.values()):

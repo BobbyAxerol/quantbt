@@ -66,7 +66,8 @@ impl FinancialStreamCheckpointV2 {
     pub fn frontier(&self) -> Option<i64> { self.packet.session.frontier }
     pub fn validate_imported_product_boundary(&self, boundary: &super::ImportedProductBoundaryV1) -> FinancialResult<()> {
         let session = &self.packet.session;
-        boundary.validate_inputs(session.financial.values(), session.economic.values())
+        boundary.validate_inputs(session.financial.values(), session.economic.values())?;
+        boundary.validate_restored_claims(session)
     }
     pub fn validate_imported_fx_boundary(
         &self, boundary: &super::ImportedFxBoundaryV1, root: &CarrySessionV1,
