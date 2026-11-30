@@ -69154,6 +69154,33 @@ new exact tuple and reruns affected readers.
 [Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-product-claim-correction-batch-116.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-product-claim-correction-batch-116.json)
 
+**Phase 12 /116 installed claim-batch and completion exit.**
+Steps 56–57 verify candidate `268c8bb` with exact producer
+`0f3b018` and RI `c93456d`. The direct and sdist-derived wheels
+match. Source and both installs pass 187 cases each. The prior
+184 readers, registered cross-fit report streams and three CLI
+origins per role remain exact. Three new cases qualify the
+opportunity completion-clock fix.
+
+Four core/native pairs verify 16 producer fixture source pins
+and both literal APF projections. Matching product authority
+requires the new claim-batch capability for both margin laws and
+all three public ingress forms. Unrelated and absent authority
+keep ordinary capability negotiation. The predecessor rejects
+the 12 matching requests before dispatch. The combined valid
+and compatibility cases give 204 admissions and 12 expected
+capability refusals. Q121 owns all actual economic effects.
+
+The 12 earlier bare-component expiry admission failures recur.
+Q121 owns the sealed repair and RI the synchronized regression.
+OMA `e41caf9` retains separate ordinary-margin scope. Cleanup
+reverifies 125 digests and recovers 279,732,224 tmpfs bytes with
+zero scratch, financial runs, restores or independent reads.
+Source binding, Step 58 and the original and release gates retain
+their own exits.
+[Scoped installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-claim-batch-116.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-claim-batch-116.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
