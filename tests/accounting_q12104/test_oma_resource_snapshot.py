@@ -62,6 +62,20 @@ def test_borrow_principal_accrual_and_payment_keep_exact_currency_lineage():
     base = [next(row for row in state.wallets if row.currency == 1) for state in states[1:]]
     assert [(row.available, row.principal, row.interest) for row in base] == [(100, 100, 0), (100, 100, 5), (95, 100, 0)]
     assert [row.quantum for row in base] == ["1"] * 3
+    assert all(state.potential_credit_status == "UNAVAILABLE_WITHOUT_QUALIFIED_CREDIT_POLICY" for state in states)
+
+
+@pytest.mark.parametrize("haircut,collateral", [(0.8, 800.), (0.5, 500.)])
+def test_haircut_changes_native_eligibility_without_cash_or_pnl(haircut, collateral):
+    request = FinancialReplayRequest((0,), (FinancialCurrency("1"), FinancialCurrency("1")),
+        (), 1, 0, (FinancialPrice(1., 0, 0, maximum_age_ns=10), FinancialPrice(10., 0, 0, maximum_age_ns=10)),
+        haircuts=(1., haircut), opening_balances=((0, 1, (100, 0, 0, 0, 0, 0, 0)),),
+        retention="audit", observation_plan=FinancialObservationPlan(opening_at=0))
+    result = endpoint().simulate(financial_request=request)
+    snapshot = result.resource_snapshot(account=0)
+    assert snapshot.e_econ == 1000.
+    assert result.native.collateral_adjusted_value == collateral
+    assert snapshot.wallets[0].available == 100 and result.native.posting_count == 0
 
 
 def test_unavailable_mark_negative_equity_and_absent_history_are_separate():

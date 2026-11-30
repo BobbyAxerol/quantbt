@@ -87,3 +87,24 @@ def test_fixed_fact_gaps_retain_the_requested_clock_and_missing_value():
     assert valued.economic_nav == (10000., 10000., None, None)
     assert valued.status == "UNAVAILABLE" and "StaleMark" in valued.reason
     assert valued.drawdown_depth is None and valued.unit_drawdown_depth is None
+
+
+@pytest.mark.parametrize("side,expected", [(1, 600.), (-1, 1000.)])
+def test_inverse_fixed_fact_marks_keep_coin_pnl_and_reporting_fx_distinct(side, expected):
+    max_age = 5 * MINUTE
+    changes = CarryBundle((
+        CarryEvent(1, "mark", (0, max_age), MINUTE, MINUTE, 1, 1, reference="8000"),
+        CarryEvent(2, "fx", (1, max_age), MINUTE, MINUTE, 1, 2, reference="8000", revision=2),
+    ))
+    request = audited(FinancialReplayRequest((0,), (FinancialCurrency("0.01"), FinancialCurrency("0.001")),
+        (), 2 * MINUTE, 0, (FinancialPrice(1., 0, 0, maximum_age_ns=max_age),
+                             FinancialPrice(10000., 0, 0, maximum_age_ns=max_age)),
+        instruments=(FinancialInstrument(1, "1", multiplier="1000", product="inverse"),),
+        opening_balances=((0, 1, (100, 0, 0, 0, 0, 0, 0)),), opening_positions=((0, 0, side, 10000., 0),),
+        marks=(FinancialPrice(10000., 0, 0, maximum_age_ns=max_age),), carry_bundle=changes, retention="audit",
+        observation_plan=FinancialObservationPlan(opening_at=0, grid_times=(MINUTE,), capture_events=False)))
+    result = execute(request)
+    valuable = result.fixed_fact_valuation(request, sample_times_ns=(MINUTE,), reporting=BASIS)
+    assert valuable.status == "VALID" and valuable.economic_nav == pytest.approx((1000., expected, expected))
+    assert valuable.capital_operation_count == result.native.posting_count == 0
+    assert result.resource_snapshot(account=0).wallets[0].available == 100

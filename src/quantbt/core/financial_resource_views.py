@@ -53,6 +53,7 @@ class FinancialResourceSnapshotV1:
     e_econ: float | None
     e_econ_status: str
     valuation_issues: tuple[str, ...]
+    potential_credit_status: str
     withdrawable_status: str
     risk: FinancialResourceRiskV1
     schema: str = "quantbt.financial-resource-snapshot.v1"
@@ -137,4 +138,5 @@ def financial_resource_snapshot(result, *, account, observation=-1, include_risk
         event_identity=tuple(map(int, b["identities"][index])), history_complete=history.complete,
         reporting_numeraire=result.metadata["reporting_numeraire"], wallets=tuple(wallets),
         e_econ=e_econ, e_econ_status=status, valuation_issues=history.issues[index],
+        potential_credit_status="UNAVAILABLE_WITHOUT_QUALIFIED_CREDIT_POLICY",
         withdrawable_status="UNAVAILABLE_WITHOUT_QUALIFIED_WITHDRAWAL_POLICY", risk=risk)
