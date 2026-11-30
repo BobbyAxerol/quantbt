@@ -60299,3 +60299,71 @@ and executed after the planning checkpoint. The candidate pair is frozen, not
 built/published. No following phase or remote/release action starts automatically. Subsequent
 approvals, scope changes and actual receipts remain append-only under the shared
 journal/report contract, preserving failed and partial attempts.
+
+<a id="oma-institutional-exchange-simulation-v12"></a>
+## QuantBT OMA Institutional Exchange Simulation V1.2
+
+Guide `QBT-OMA-UPGRADE-V1.2` is pending maintainer handoff. The OMA
+worktree starts from Q121 terminal /102
+`f97613b6e73bb62ad6e60395e5575af1aa0d3c54`. When the guide arrives,
+record its exact hash and bind its 12 tracks here. Q121 retains its 16
+phases and RI retains its 12 tracks. The operational phase below is
+independent of those tracks.
+
+At the 2026-11-30 UTC setup checkpoint, Q121 was at /103
+`9ebc46e4673b1702073c08ca120d1f286471895d` and RI was at
+`73834d57a8eb0d4313821760913bfacbd6751f8a`. RI's parallel-upgrade rules
+and handoff are recorded at `521625232cb6208d34662faf5f11239bff494a79`,
+`AGENTS.md` and `upgrade/QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md`.
+Before a shared edit, base sync or commit, check all three worktrees'
+heads and pending changes, including overlaps in files, symbols and
+contracts. Record the producer owner, integration order and affected
+tests. Q121 owns shared execution/account producers, RI owns its
+result consumers and OMA owns profile bindings and acceptance oracles.
+
+<a id="oma-resource-cleanup"></a>
+### OMA operational phase — Resource cleanup and recovery
+
+**Status:** Initial inventory and scoped artifact verification complete.
+Resource recovery remains open. OMA owns its scratch. Q121 and RI retain
+ownership of their active lanes, shared resources and evidence.
+
+1. Before each planned build/test lane, measure available bytes and
+   inodes on its filesystem. Record peak additional bytes and keep
+   at least 5 GiB beyond that peak. Itemize exact scratch, retained
+   outputs, environment reuse, offline dependencies and required
+   artifacts using the [cleanup runbook](../docs/BUILD_TEST_CLEANUP.md#before-a-run)
+   and the [shared cleanup gate](#mandatory-buildtest-cleanup-gate).
+2. Prioritize the paths with the largest estimated reclaimable blocks.
+   For each candidate, record the exact resolved path, Git ignore
+   status, owner, regeneration source and evidence references. Check
+   shared ownership and host processes, including cwd, open files
+   and mappings, immediately before deletion. Hold paths with an
+   active user, sealed reference or uncertain ownership. Keep source,
+   Git, private data, scientific and failure evidence, exact wheel and
+   sdist artifacts, current tooling and required offline caches.
+   Remove only individually reviewed, inactive, reproducible scratch.
+3. At exit, record exact removed and retained paths, verified source
+   state, artifact/log hashes and measured byte and inode changes.
+   Report observed free-space change separately from apparent cache
+   size and account for hard links. Record any consumer environment
+   requiring a fresh install. Carry unresolved candidates with their
+   owner and next decision. Admit a build/test only when its own peak
+   and reserve fit. Cleanup receipts preserve the original outcome
+   of every build and test.
+
+**Initial inventory and cleanup receipt (2026-11-30 UTC).** Full OMA
+checkout from /102 created no build/test scratch or consumer environment.
+The sampled Rust incremental directories under `rust/target` were
+empty. The root `.pytest_cache` is shared with Q121 and is referenced
+by the [APF archive-format receipt](../docs/upgrades/q121-16/apf_archive_format_assertion_result.json).
+The inspected Q121-16.8 bytecode stays in its evidence lanes, including
+the bytecode pinned by the [work-package receipt](../docs/upgrades/q121-16/literal_work_package_adjudication.json).
+Hold larger historical lanes pending exact scratch inventories and
+owner clearance. The /102 and /103 receipts independently supplied
+expected hashes for 49 exact wheels, sdists and logs, all of which
+matched. No paths were removed or environments released. Free space
+measured 5,336,489,984 bytes with 5,631,068 available inodes. The
+5 GiB build/test reserve still has a shortfall before any new
+build/test peak. Source binding and guide review can proceed using
+the existing checkout when the guide is received.
