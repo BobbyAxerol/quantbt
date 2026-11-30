@@ -67891,6 +67891,18 @@ independently admitted runtime remain open.
 [Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-own-match-106.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-own-match-106.json)
 
+**Phase 1 /106 guide and source binding exit.** The exact
+`ad926cf` source rebinds 47 definitions in 29 modules to the
+guide's 31 operations, 40 V1.1 rows and 16 archived findings.
+Two of the bound modules changed from /102. Q121's new
+ownership capability is linked to both modeled replay and the
+initially empty stream preflight and is confirmed by the scoped
+installed descriptor controls. All 216 row identities and 29 open
+signoffs match the register. The audit rehashed 13 metadata
+inputs with zero staging. A01/A04/A06 and the full `INT-02`
+and `V11-01` gates remain open.
+[Binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-106.json)
+
 **Phase 12 /106 static composition exit.** Candidate `ad926cf`
 reproduces the exact tree and both Git parents. The streamed
 source verifies 827 inputs with two changed Python members, and
