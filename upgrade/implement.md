@@ -64996,6 +64996,36 @@ temporary build, test and PyArrow lifecycles.
 [Cleanup report](../docs/upgrades/ri/ri-disk-maintenance-test-build-2026-11-30.md) ·
 [Phase 12 /95 cleanup](#ri-full-closure-p12-installed-95)
 
+<a id="ri-disk-maintenance-custody-sweep-2026-11-30"></a>
+**Disk maintenance custody sweep.** Recheck the exact Q121 producer
+handoff at `049f39e` and RI storage at `f6d8285`. Inventory local Docker
+references, test fixtures and renders, old installed targets, Rust
+outputs, and generated test and interpreter caches. The in-flight Q121
+imported-FX tests and producer directories remain with Q121. RI owns
+this maintenance receipt. Admit only ignored reproducible files outside
+the current and applicable historical custody records, with source or
+pinned artifact inputs where needed. Keep original data, report and
+failure evidence, tool environments and offline dependencies.
+Use serial inspection, a 768 MiB RSS ceiling, at most 8 MiB retained
+metadata and zero build or test scratch. Check the 5 GiB reserve and
+inodes, exact host references, evidence hashes and worktree fingerprints
+before and after removal. Measure actual free bytes.
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+**Disk maintenance custody sweep exit.** Retired 55 installed
+XGBoost files backed by the exact offline wheel, 26 Python
+bytecode files and 12 Numba cache files. The removal interval
+returned 17,846,272 free bytes and 101 inodes. All 49 protected
+hashes, three worktree states and the current native import
+verified after a 171-process host review. Docker build cache was
+0 B and every listed image had a container reference. Sealed
+market, account, test, render and failed-install evidence remain
+under their existing owners. The historical XGBoost target
+requires fresh extraction before reuse. The storage sweep is
+closed and the existing source and installed validation gates
+continue on the admitted producer.
+[Cleanup report](../docs/upgrades/ri/ri-disk-maintenance-custody-sweep-2026-11-30.md)
+
 **Phase 9 multi-block output budget admission on /81.** Continue
 steps 41 and 45 with the step 28 read-side contract on RI `94b39e5`
 and Q121 terminal `5769c1e`. Compare the current public cross-fit
