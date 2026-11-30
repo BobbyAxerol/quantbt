@@ -520,7 +520,7 @@ pub(super) fn merge(
                 "package risk updates require fixed-state snapshots without commitments/planner",
             ));
         }
-        super::guards::external_inputs(native, Some(&request), None, started_at)?;
+        super::guards::external_inputs(native, Some(&request), None, started_at, None)?;
         events.push(external(
             &row,
             OrderActionV1::PackageRiskUpdate(Box::new(request)),

@@ -134,9 +134,10 @@ class FinancialActionPlanV6:
         _require(execution_source is None or imported or not component.opening_transfer_claims,
                  'imported transfer claims require complete prior action history before opening a native action stream')
         _require(all(instrument.product == 'linear' for instrument in component.instruments)
-                 and not (component.opening_reservations or component.observation_plan or component.risk_request)
+                 and not (component.observation_plan or component.risk_request)
+                 and (imported or not component.opening_reservations)
                  and all(qualified_opening_balance(counts, transfer_receivable=receivables.get((owner, currency), 0),
-                                                   imported=imported)
+                                                   imported=imported, allow_reserved=imported and bool(component.opening_reservations))
                          for owner, currency, counts in component.opening_balances)
                  and (all(opening_receivables.get(key, 0) >= amount for key, amount in receivables.items())
                       if imported else receivables == opening_receivables)
@@ -171,7 +172,7 @@ class FinancialActionPlanV6:
             if action in ('amend', 'cancel'):
                 earlier = placements.get(row.command.order_id)
                 command = 'amendment' if action == 'amend' else 'cancellation'
-                _require(earlier is not None and earlier < (row.received_at, row.microstep),
+                _require((earlier is None and imported) or earlier is not None and earlier < (row.received_at, row.microstep),
                          f'V6 {command} requires the earlier declared reduce-only placement for that order')
         if execution_source is None:
             _require((bundle.scheduled_commands and bundle.recorded_reports)

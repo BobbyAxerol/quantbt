@@ -6,7 +6,7 @@ use quantbt_engine::account::{
     native_currency::{FinancialErrorV1, FinancialOperationV1, FinancialResult},
 };
 use quantbt_engine::orders::execution_v1::{ImportedCashReceiptV1, ImportedProductReceiptV1,
-    IMPORTED_RECEIPT_SETUP_ID, OrderActionV1, TerminalOrderFeedbackV1};
+    IMPORTED_RECEIPT_SETUP_ID, OrderActionV1, TerminalOrderFeedbackV1, WorkingOrderHandoffV1};
 use serde::{Serialize,Deserialize};
 
 pub(crate) const DRIVER_SCHEMA: &str="quantbt.native_financial_stream_driver.v2";
@@ -94,29 +94,34 @@ pub(crate) struct ImportedFinancialBoundaryV1 {
     pub receipts: Vec<ImportedProductReceiptV1>,
     pub cash_receipts: Vec<ImportedCashReceiptV1>,
     pub terminal_orders: Option<TerminalOrderFeedbackV1>,
+    pub working_orders: Option<WorkingOrderHandoffV1>,
 }
 
 impl ImportedFinancialBoundaryV1 {
     pub fn attach_receipts(&self, carry: &mut CarryBundleV1) -> FinancialResult<()> {
-        if self.receipts.is_empty() && self.cash_receipts.is_empty() && self.terminal_orders.is_none() { return Ok(()); }
+        if self.receipts.is_empty() && self.cash_receipts.is_empty() && self.terminal_orders.is_none() && self.working_orders.is_none() { return Ok(()); }
         let mut configuration = carry.events.iter().filter(|event|
             matches!(event.action, CarryActionV1::Order(OrderActionV1::Configure { .. })));
         let setup = configuration.next().ok_or(FinancialErrorV1::InvalidInput("imported receipt order setup"))?;
         if configuration.next().is_some() || setup.available_at != self.opening_at
             || self.receipts.len() + self.cash_receipts.len() > 4096
-            || !self.receipts.is_empty() && (!self.cash_receipts.is_empty() || self.terminal_orders.is_some())
+            || !self.receipts.is_empty() && (!self.cash_receipts.is_empty() || self.terminal_orders.is_some() || self.working_orders.is_some())
+            || self.terminal_orders.is_some() && self.working_orders.is_some()
         {
             return Err(FinancialErrorV1::InvalidInput("imported receipt order setup"));
         }
         if carry.events.iter().any(|event| event.event_id == IMPORTED_RECEIPT_SETUP_ID) {
             return Err(FinancialErrorV1::DuplicateConflict);
         }
-        let action = match &self.terminal_orders {
-            Some(order_reports) => OrderActionV1::ImportTerminalOrderReceiptsV1 {
+        let action = match (&self.terminal_orders, &self.working_orders) {
+            (_, Some(handoff)) => OrderActionV1::ImportWorkingOrdersV1 {
+                handoff: Box::new(handoff.clone()), cash: self.cash_receipts.clone(),
+            },
+            (Some(order_reports), None) => OrderActionV1::ImportTerminalOrderReceiptsV1 {
                 order_reports: order_reports.clone(), cash: self.cash_receipts.clone(),
             },
-            None if self.cash_receipts.is_empty() => OrderActionV1::ImportProductReceiptsV1(self.receipts.clone()),
-            None => OrderActionV1::ImportCashReceiptsV1(self.cash_receipts.clone()),
+            (None, None) if self.cash_receipts.is_empty() => OrderActionV1::ImportProductReceiptsV1(self.receipts.clone()),
+            (None, None) => OrderActionV1::ImportCashReceiptsV1(self.cash_receipts.clone()),
         };
         carry.events.push(CarryEventV1 {
             event_id: IMPORTED_RECEIPT_SETUP_ID, source_id: (1 << 63) | IMPORTED_RECEIPT_SETUP_ID, source_sequence: 0,

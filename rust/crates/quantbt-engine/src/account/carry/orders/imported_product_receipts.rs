@@ -37,7 +37,7 @@ fn effects(receipt: &ImportedCashReceiptV1) -> FinancialEffectsV1 {
 
 impl CarrySessionV1 {
     fn imported_received_opening(&self, opening_at: i64, receipts: &[ImportedCashReceiptV1],
-        terminal: Option<&TerminalOrderFeedbackV1>) -> FinancialResult<FinancialStateV1> {
+        terminal: Option<&TerminalOrderFeedbackV1>, working: Option<&WorkingOrderHandoffV1>) -> FinancialResult<FinancialStateV1> {
         if (receipts.is_empty() && terminal.is_none()) || receipts.len() > 4096 { return Err(invalid()); }
         let mut known = self.account.opening.clone();
         let mut unseen = BTreeMap::<BalanceKeyV1, [i128; 7]>::new();
@@ -89,7 +89,7 @@ impl CarrySessionV1 {
         }
         let mut unseen_positions = BTreeMap::<PositionKeyV1, i128>::new();
         if let Some(terminal) = terminal {
-            terminal.validate()?;
+            if let Some(working) = working { working.validate()?; } else { terminal.validate()?; }
             if terminal.observed_at != opening_at { return Err(invalid()); }
             let order = self.order_execution.as_ref().ok_or_else(invalid)?;
             for row in &terminal.rows {
@@ -134,17 +134,22 @@ impl CarrySessionV1 {
     }
 
     pub(super) fn import_cash_receipts(&mut self, event: &CarryEventV1, receipts: &[ImportedCashReceiptV1]) -> FinancialResult<()> {
-        self.import_received_receipts(event, receipts, None)
+        self.import_received_receipts(event, receipts, None, None)
     }
 
     pub(super) fn import_terminal_order_receipts(&mut self, event: &CarryEventV1, terminal: &TerminalOrderFeedbackV1,
         receipts: &[ImportedCashReceiptV1]) -> FinancialResult<()> {
-        self.import_received_receipts(event, receipts, Some(terminal))
+        self.import_received_receipts(event, receipts, Some(terminal), None)
+    }
+
+    pub(super) fn import_working_orders(&mut self, event: &CarryEventV1, working: &WorkingOrderHandoffV1,
+        receipts: &[ImportedCashReceiptV1]) -> FinancialResult<()> {
+        self.import_received_receipts(event, receipts, Some(&working.feedback), Some(working))
     }
 
     fn import_received_receipts(&mut self, event: &CarryEventV1, receipts: &[ImportedCashReceiptV1],
-        terminal: Option<&TerminalOrderFeedbackV1>) -> FinancialResult<()> {
-        let opening = self.imported_received_opening(event.available_at, receipts, terminal)?;
+        terminal: Option<&TerminalOrderFeedbackV1>, working: Option<&WorkingOrderHandoffV1>) -> FinancialResult<()> {
+        let opening = self.imported_received_opening(event.available_at, receipts, terminal, working)?;
         let order = self.order_execution.as_ref().ok_or_else(invalid)?;
         let limit = order.profile.maximum_orders * order.profile.maximum_reports_per_order;
         let all_rows = receipts.len() + terminal.map_or(0, |packet| packet.rows.len());
@@ -152,6 +157,7 @@ impl CarrySessionV1 {
         if !order.reports.is_empty() || !order.account_reports.is_empty() || self.account.operation_count() != 0
             || order.received.delivered_count() != 0 || all_rows > limit.min(4096) || !order.orders.is_empty()
         { return Err(invalid()); }
+        let staged = working.map(|working| working.stage(&self.account, order)).transpose()?;
         let received = ReceivedProjectionV1::new(&opening, event.available_at, limit)?;
         let start = order.next_account_report;
         let next_report = start.checked_add(receipts.len() as u64).ok_or(FinancialErrorV1::Overflow)?;
@@ -166,14 +172,23 @@ impl CarrySessionV1 {
         }
         chronology.sort_unstable_by_key(|row| (row.0, row.1));
         let mut feedback = BTreeMap::new();
-        let actions = chronology.into_iter().enumerate().map(|(index, (_, _, report_id, times))| {
+        let mut actions: Vec<_> = chronology.into_iter().enumerate().map(|(index, (_, _, report_id, times))| {
             feedback.insert(report_id, order.next_event + index as u64);
             let action = if report_id >= 1 << 63 { OrderActionV1::AccountFeedback { report_id } }
                 else { OrderActionV1::Feedback { report_id } };
             (action, times)
         }).collect();
+        if let Some(working) = working { actions.extend(working.scheduled_order_actions()); }
         self.schedule_order_actions(ActorV1::Exchange, event.event_id, actions)?;
         let order = self.order_execution.as_mut().expect("validated order owner");
+        if let Some(staged) = staged {
+            order.orders = staged.orders;
+            order.aliases = staged.aliases;
+            order.indexes = staged.indexes;
+            order.commands = staged.commands;
+            order.next_priority = staged.next_priority;
+            order.next_operation = staged.next_operation;
+        }
         order.received_opening = opening;
         order.received = received;
         for (index, receipt) in receipts.iter().enumerate() {
@@ -205,19 +220,21 @@ impl CarrySessionV1 {
     pub(in crate::account::carry) fn validate_imported_product_receipt_checkpoint(&self) -> FinancialResult<()> {
         let mut seeds = self.economic.values().filter_map(|event| match &event.action {
             CarryActionV1::Order(OrderActionV1::ImportProductReceiptsV1(receipts)) =>
-                Some((event, Cow::Owned(legacy_product_receipts(receipts)), None)),
+                Some((event, Cow::Owned(legacy_product_receipts(receipts)), None, None)),
             CarryActionV1::Order(OrderActionV1::ImportCashReceiptsV1(receipts)) =>
-                Some((event, Cow::Borrowed(receipts.as_slice()), None)),
+                Some((event, Cow::Borrowed(receipts.as_slice()), None, None)),
             CarryActionV1::Order(OrderActionV1::ImportTerminalOrderReceiptsV1 { order_reports, cash }) =>
-                Some((event, Cow::Borrowed(cash.as_slice()), Some(order_reports))),
+                Some((event, Cow::Borrowed(cash.as_slice()), Some(order_reports), None)),
+            CarryActionV1::Order(OrderActionV1::ImportWorkingOrdersV1 { handoff, cash }) =>
+                Some((event, Cow::Borrowed(cash.as_slice()), Some(&handoff.feedback), Some(handoff.as_ref()))),
             _ => None,
         });
-        let Some((seed, receipts, terminal)) = seeds.next() else { return Ok(()); };
+        let Some((seed, receipts, terminal, working)) = seeds.next() else { return Ok(()); };
         if seeds.next().is_some() { return Err(invalid()); }
         let (_, seed_dispatch) = self.clock.registered_dispatch_v1(seed.event_id).ok_or_else(invalid)?;
         if seed_dispatch.is_none() { return Ok(()); }
         let order = self.order_execution.as_ref().ok_or_else(invalid)?;
-        let opening = self.imported_received_opening(seed.available_at, &receipts, terminal)?;
+        let opening = self.imported_received_opening(seed.available_at, &receipts, terminal, working)?;
         let entries: Vec<_> = order.account_reports.values()
             .filter(|entry| entry.report.source_event_id == seed.event_id).collect();
         if entries.len() != receipts.len() || opening != order.received_opening { return Err(invalid()); }
@@ -237,6 +254,17 @@ impl CarrySessionV1 {
                     || node.phase != ClockPhaseV1::Feedback || node.times != report_times(&row.report)
                     || node.causes != [EventIdV1(seed.event_id)] || entry.delivered != dispatch.is_some()
                 { return Err(invalid()); }
+            }
+        }
+        if let Some(working) = working {
+            let active: Vec<_> = self.economic.values().filter(|event| event.causes == [seed.event_id]
+                && matches!(event.action, CarryActionV1::Order(OrderActionV1::CommandArrival(_) | OrderActionV1::Expire { .. })))
+                .collect();
+            let scheduled = working.scheduled_order_actions();
+            if active.len() != scheduled.len() || active.iter().zip(scheduled).any(|(event, (action, times))|
+                event.action != CarryActionV1::Order(action) || (event.economic_at, event.available_at, event.received_at)
+                    != (times.economic.0, times.available.0, times.received.0)) {
+                return Err(invalid());
             }
         }
         let mut delivered = BTreeMap::new();

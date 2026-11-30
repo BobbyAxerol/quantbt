@@ -68,29 +68,35 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
     type ReceiptRow = (u64, u64, u64, i64, i64, i64, i64, Vec<u64>, Vec<(i64, [i64; 7])>);
     type CashRow = (u64, u64, u64, String, Option<i64>, Vec<i64>, i64, i64, i64, Vec<u64>, Vec<(i64, i64, [i64; 7])>);
     type LegacyBoundary<'py> = (i64, Bound<'py, PyTuple>, Vec<(i64,i64)>, Option<Vec<FxRow>>);
-    let (opening_at, profiles, closed, fx, claims, receipts, cash, orders) = if bridge.hasattr("_native_imported_owner_boundary_v5")? {
-        let result = bridge.getattr("_native_imported_owner_boundary_v5")?.call1((before, request, prefix))?;
+    let (opening_at, profiles, closed, fx, claims, receipts, cash, orders, working) = if bridge.hasattr("_native_imported_owner_boundary_v6")? {
+        let result = bridge.getattr("_native_imported_owner_boundary_v6")?.call1((before, request, prefix))?;
         result.extract::<(i64, Bound<'_, PyTuple>, Vec<(i64,i64)>, Option<Vec<FxRow>>, Vec<ClaimRow>,
-            Vec<ReceiptRow>, Vec<CashRow>, Option<Bound<'_, PyBytes>>)>()?
+            Vec<ReceiptRow>, Vec<CashRow>, Option<Bound<'_, PyBytes>>, Option<Bound<'_, PyBytes>>)>()?
+    } else if bridge.hasattr("_native_imported_owner_boundary_v5")? {
+        let result = bridge.getattr("_native_imported_owner_boundary_v5")?.call1((before, request, prefix))?;
+        let (opening, profiles, closed, fx, claims, receipts, cash, orders) =
+            result.extract::<(i64, Bound<'_, PyTuple>, Vec<(i64,i64)>, Option<Vec<FxRow>>, Vec<ClaimRow>,
+                Vec<ReceiptRow>, Vec<CashRow>, Option<Bound<'_, PyBytes>>)>()?;
+        (opening, profiles, closed, fx, claims, receipts, cash, orders, None)
     } else if bridge.hasattr("_native_imported_owner_boundary_v4")? {
         let result = bridge.getattr("_native_imported_owner_boundary_v4")?.call1((before, request, prefix))?;
         let (opening, profiles, closed, fx, claims, receipts, cash) =
             result.extract::<(i64, Bound<'_, PyTuple>, Vec<(i64,i64)>, Option<Vec<FxRow>>, Vec<ClaimRow>, Vec<ReceiptRow>, Vec<CashRow>)>()?;
-        (opening, profiles, closed, fx, claims, receipts, cash, None)
+        (opening, profiles, closed, fx, claims, receipts, cash, None, None)
     } else if bridge.hasattr("_native_imported_owner_boundary_v3")? {
         let result = bridge.getattr("_native_imported_owner_boundary_v3")?.call1((before, request, prefix))?;
         let (opening, profiles, closed, fx, claims, receipts) =
             result.extract::<(i64, Bound<'_, PyTuple>, Vec<(i64,i64)>, Option<Vec<FxRow>>, Vec<ClaimRow>, Vec<ReceiptRow>)>()?;
-        (opening, profiles, closed, fx, claims, receipts, Vec::new(), None)
+        (opening, profiles, closed, fx, claims, receipts, Vec::new(), None, None)
     } else if bridge.hasattr("_native_imported_owner_boundary_v2")? {
         let result = bridge.getattr("_native_imported_owner_boundary_v2")?.call1((before, request, prefix))?;
         let (opening, profiles, closed, fx, claims) =
             result.extract::<(i64, Bound<'_, PyTuple>, Vec<(i64,i64)>, Option<Vec<FxRow>>, Vec<ClaimRow>)>()?;
-        (opening, profiles, closed, fx, claims, Vec::new(), Vec::new(), None)
+        (opening, profiles, closed, fx, claims, Vec::new(), Vec::new(), None, None)
     } else {
         let (opening_at, profiles, closed, fx): LegacyBoundary<'_> = bridge
             .getattr("_native_imported_owner_boundary")?.call1((before, request, prefix))?.extract()?;
-        (opening_at, profiles, closed, fx, Vec::new(), Vec::new(), Vec::new(), None)
+        (opening_at, profiles, closed, fx, Vec::new(), Vec::new(), Vec::new(), None, None)
     };
     let profiles = profiles.iter().map(|profile| crate::product_request::profile(&profile)).collect::<PyResult<_>>()?;
     let closed = closed.into_iter().map(|(account, instrument)| Ok((crate::financial_request::physical(account)?,
@@ -138,7 +144,9 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
     }).collect::<PyResult<_>>()?;
     let terminal_orders = orders.map(|body|
         quantbt_engine::orders::execution_v1::TerminalOrderFeedbackV1::decode(body.as_bytes()).map_err(error)).transpose()?;
-    Ok(Some(ImportedFinancialBoundaryV1 { opening_at, products, fx, receipts, cash_receipts, terminal_orders }))
+    let working_orders = working.map(|body|
+        quantbt_engine::orders::execution_v1::WorkingOrderHandoffV1::decode(body.as_bytes()).map_err(error)).transpose()?;
+    Ok(Some(ImportedFinancialBoundaryV1 { opening_at, products, fx, receipts, cash_receipts, terminal_orders, working_orders }))
 }
 
 fn receipt_effect(account: quantbt_domain::ids::AccountId, currency: i64,
@@ -188,7 +196,8 @@ impl FinancialFeedbackOwner {
         if retry && stream.metadata.admissions.last().unwrap().before_json!=text {return Err(error("conflicting admission retry witness"));}
         let crate::financial_replay::LoweredFinancialRequestV1 {
             financial,carry,risk,committed_stream_risk,recorded_order_risk,has_orders,observations,audit,
-        }=crate::financial_replay::lower_request(request)?;
+        }=crate::financial_replay::lower_request(request,
+            stream.imported.as_ref().and_then(|boundary| boundary.working_orders.as_ref()))?;
         check_source(carry.as_ref(),&source)?;
         let algorithms=source=="recorded_reports" && carry.as_ref().is_some_and(|b|b.events.iter().any(|row|
             matches!(&row.action,CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(_)))));

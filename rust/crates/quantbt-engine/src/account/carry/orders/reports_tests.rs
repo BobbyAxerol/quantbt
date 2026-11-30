@@ -563,7 +563,7 @@ fn multi_level_report_metadata_matches_sequential_publication() {
     }
     let input = packet.clone();
     let normalized: Vec<_> = {
-        let mut cursor = OrderReportCursorV1::new(order(&s), cause.event_id);
+        let mut cursor = OrderReportCursorV1::new(order(&s), cause.event_id, None);
         packet
             .iter()
             .map(|row| {
@@ -912,7 +912,7 @@ fn packet_retries_of_earlier_staged_reports_are_exact_and_do_not_rewind_metadata
         report(0, OrderReportKindV1::Canceled, 10, 12, 10),
     ];
     let normalized: Vec<_> = {
-        let mut cursor = OrderReportCursorV1::new(order(&s), cause.event_id);
+        let mut cursor = OrderReportCursorV1::new(order(&s), cause.event_id, None);
         packet
             .iter()
             .map(|row| cursor.prepare(row).unwrap())

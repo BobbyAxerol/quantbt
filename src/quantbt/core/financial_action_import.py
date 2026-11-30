@@ -57,7 +57,8 @@ class FinancialActionImportV1:
         self.history.reconcile(_allow_foreign_opening=self.fx_sources is not None)
         if self.history.segments[-1].boundary_obligations(product_claims=bool(self.product_claims()),
                                                          product_receipts=bool(self.product_receipts() or self.cash_receipts()
-                                                                               or self.terminal_order_receipts())):
+                                                                               or self.terminal_order_receipts()),
+                                                         working_orders=bool(self.working_order_ids())):
             raise OutcomeUnavailable('unrestored order/carry authority at action history boundary; use full-state durable restore')
         return predecessor_fx
 
@@ -69,6 +70,28 @@ class FinancialActionImportV1:
 
     def terminal_order_receipts(self):
         return self.receipts.rows[-1][1].terminal_order_feedback
+
+    def working_order_ids(self):
+        feedback = self.terminal_order_receipts()
+        return () if feedback is None else feedback.working
+
+    def validate_order_commands(self, component):
+        bundle = component.order_bundle
+        if bundle is None:
+            return
+        placements = {}
+        working = set(self.working_order_ids())
+        for row in bundle.scheduled_commands:
+            if row.command.action == 'place':
+                instant = row.received_at, row.microstep
+                identity = row.command.order_id
+                placements[identity] = min(placements.get(identity, instant), instant)
+        for row in bundle.scheduled_commands:
+            if row.command.action in ('cancel', 'amend'):
+                identity = row.command.order_id
+                earlier = placements.get(identity)
+                require(identity in working or earlier is not None and earlier < (row.received_at, row.microstep),
+                        'V6 cancel or amend requires an imported working order or an earlier declared reduce-only placement')
 
     def product_claims(self):
         rows = pending_product_claims(self.history.segments[-1].pages)
@@ -102,6 +125,9 @@ class FinancialActionImportV1:
             original = self.fx_sources[-1].component.order_bundle
             require(component.order_bundle is not None and original.instruments == component.order_bundle.instruments,
                     'imported terminal order definitions changed across the handoff')
+            if self.working_order_ids():
+                require(original.profile == component.order_bundle.profile, 'imported working order profile changed across the handoff')
+        self.validate_order_commands(component)
         require(prior.binding.executed.request.closing_ns == component.audit_plan.opening_at,
                 'action history requires contiguous nonoverlapping frontiers')
         require(prior.pages.metadata()['profile_revision'] == component.profile_revision,
@@ -131,6 +157,15 @@ class FinancialActionImportV1:
         require({key: value for key, value in prior_balances.items() if any(value)}
                 == {key: value for key, value in balances.items() if any(value)},
                 'action history seven-bucket opening continuity mismatch')
+        resources = {}
+        for row in prior.pages.rows('account.terminal_reservation_resources'):
+            resources.setdefault(row['reservation_id'], []).append((row['currency'], row['count']))
+        expected = {row['reservation_id']: (row['account'], row['parent_id'], row['package_id'], tuple(resources[row['reservation_id']]))
+                    for row in prior.pages.rows('account.terminal_reservations')}
+        actual = {row.reservation_id: (row.account, row.parent_id, row.package_id, row.resources)
+                  for row in component.opening_reservations}
+        require(len(actual) == len(component.opening_reservations) and actual == expected and (not actual or self.working_order_ids()),
+                'imported working order reservation differs from the original native book')
         validate_imported_claims(prior.pages, component)
         return predecessor_fx
 
@@ -184,11 +219,18 @@ def _native_imported_owner_boundary_v4(before, request, prefix):
 
 
 def _native_imported_owner_boundary_v5(before, request, prefix):
+    *boundary, working = _native_imported_owner_boundary_v6(before, request, prefix)
+    if working is not None:
+        raise OutcomeUnavailable('native wheel lacks imported working order authority')
+    return tuple(boundary)
+
+
+def _native_imported_owner_boundary_v6(before, request, prefix):
     """Lower the exact sealed predecessor, including products from earlier owners."""
     expected = before.action_import_identity()
     if expected is None:
         require(prefix is None, 'imported action history requires a sealed stream root')
-        return None, (), (), None, (), (), (), None
+        return None, (), (), None, (), (), (), None, None
     require(type(prefix) is FinancialActionImportV1 and prefix.identity == expected,
             'native imported product boundary requires its sealed predecessor')
     predecessor_fx = prefix._preflight_fx(request, before.outcome_plan())
@@ -210,6 +252,7 @@ def _native_imported_owner_boundary_v5(before, request, prefix):
     orders = prefix.terminal_order_receipts()
     if cash or orders is not None:
         unified = tuple(unified_receipt_wire(row) for row in ordered_product_receipts((*products, *cash)))
-        return opening, tuple(profiles.values()), tuple(sorted(closed)), fx, prefix.product_claims(), (), unified, (
-            orders.body if orders is not None else None)
-    return opening, tuple(profiles.values()), tuple(sorted(closed)), fx, prefix.product_claims(), tuple(row.wire() for row in products), (), None
+        terminal = orders.body if orders is not None and not orders.working else None
+        working = orders.body if orders is not None and orders.working else None
+        return opening, tuple(profiles.values()), tuple(sorted(closed)), fx, prefix.product_claims(), (), unified, terminal, working
+    return opening, tuple(profiles.values()), tuple(sorted(closed)), fx, prefix.product_claims(), tuple(row.wire() for row in products), (), None, None

@@ -2,7 +2,7 @@
 use super::{limits::Limits, parse::error};
 use pyo3::prelude::*;
 use quantbt_engine::account::{carry::*, native_currency::*, risk::RiskRequestV1};
-use quantbt_engine::orders::execution_v1::OrderActionV1;
+use quantbt_engine::orders::execution_v1::{OrderActionV1, WorkingOrderHandoffV1};
 use std::collections::BTreeMap;
 
 pub(super) const SETUP_ID: u64 = 1 << 56;
@@ -95,12 +95,19 @@ pub(super) fn external_inputs(
     risk: Option<&RiskRequestV1>,
     carry: Option<&CarryBundleV1>,
     started_at: i64,
+    working: Option<&WorkingOrderHandoffV1>,
 ) -> PyResult<()> {
     if native.version != 1 || native.valuation.as_of < started_at {
         return Err(error("financial version/horizon precedes order setup"));
     }
-    for value in native.opening.reservations.values() {
-        reservation(value.id)?;
+    if let Some(working) = working {
+        if !working.matches_opening_reservations(&native.opening) {
+            return Err(error("opening reservation differs from the sealed native book"));
+        }
+    } else {
+        for value in native.opening.reservations.values() {
+            reservation(value.id)?;
+        }
     }
     for op in &native.operations {
         operation(op, 0)?;

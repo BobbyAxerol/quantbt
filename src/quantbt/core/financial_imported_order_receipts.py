@@ -1,5 +1,5 @@
 """Bind native terminal order report context to its original executed segment."""
-from dataclasses import dataclass
+from dataclasses import dataclass, fields
 from hashlib import sha256
 
 from .financial_actual_clock import require
@@ -8,10 +8,15 @@ from .outcome_source import OutcomeUnavailable
 
 CAPABILITY = 'financial_imported_terminal_order_receipts_v1'
 SEED_ROLE = 'imported_terminal_order_receipts'
+WORKING_CAPABILITY = 'financial_imported_working_orders_v1'
+WORKING_SEED_ROLE = 'imported_working_orders'
 
 
-def feedback_digest(body, pending):
-    return sha256(_encode([sha256(body).hexdigest(), pending])).hexdigest()
+def feedback_digest(body, pending, working=(), scheduled=()):
+    payload = [sha256(body).hexdigest(), pending]
+    if working:
+        payload.extend((working, scheduled))
+    return sha256(_encode(payload)).hexdigest()
 
 
 @dataclass(frozen=True, slots=True)
@@ -19,23 +24,43 @@ class TerminalOrderFeedback:
     body: bytes
     pending: tuple
     monetary_exit_reports: tuple
+    working: tuple = ()
+    scheduled: tuple = ()
+
+    def __setstate__(self, state):
+        if len(state) == 3:
+            state = (*state, (), ())
+        for member, value in zip(fields(self), state, strict=True):
+            object.__setattr__(self, member.name, value)
 
     def digest(self):
-        return feedback_digest(self.body, self.pending)
+        return feedback_digest(self.body, self.pending, self.working, self.scheduled)
 
     def history_payload(self):
         return self.digest(), self.monetary_exit_reports
 
 
-def read_terminal_order_feedback(native, roster=None):
-    reader = getattr(native, 'financial_terminal_order_feedback_v1', None)
+def read_order_feedback(native, roster=None):
+    reader = getattr(native, 'financial_working_order_handoff_v1', None)
     packet = reader() if callable(reader) else None
     if packet is None:
-        return None
-    require(type(packet) is tuple and len(packet) == 2, 'exact native terminal order feedback required')
-    body, ids = packet
+        reader = getattr(native, 'financial_terminal_order_feedback_v1', None)
+        packet = reader() if callable(reader) else None
+        if packet is None:
+            return None
+        require(type(packet) is tuple and len(packet) == 2, 'exact native terminal order feedback required')
+        body, ids = packet
+        working = scheduled = ()
+    else:
+        require(type(packet) is tuple and len(packet) == 4, 'exact native working order handoff required')
+        body, ids, working, scheduled = packet
+        require(type(working) is list and 0 < len(working) <= 4096 and all(type(order) is int for order in working)
+                and len(set(working)) == len(working) and type(scheduled) is list and len(scheduled) <= 4096
+                and all(type(row) is tuple and len(row) == 3 and all(type(cell) is int for cell in row) for row in scheduled),
+                'invalid native working order roster')
+        working, scheduled = tuple(sorted(working)), tuple(scheduled)
     require(type(body) is bytes and 0 < len(body) <= 2 * 1024**2 and type(ids) is list
-            and 0 < len(ids) <= 4096 and all(type(event) is int for event in ids)
+            and (working or ids) and len(ids) <= 4096 and all(type(event) is int for event in ids)
             and len(set(ids)) == len(ids), 'invalid native terminal order feedback envelope')
     if roster is None:
         roster = native.financial_action_receipt_frontier_v1()['rows']
@@ -43,13 +68,13 @@ def read_terminal_order_feedback(native, roster=None):
     pending = tuple(row[:6] for row in roster if row[0] in expected and row[3] is not None and row[-1] is None)
     require(tuple(row[0] for row in pending) == tuple(ids) and reader() == packet,
             'terminal feedback differs from the native pending order roster')
-    return body, pending
+    return body, pending, working, scheduled
 
 
 def match_imported_order_receipts(roster, events, previous):
     pending = previous.pending if previous is not None else ()
     inherited = {row[2]: row for row in pending}
-    actual = [row for row in roster if row[3] is not None and events.get(row[1], {}).get('role') == SEED_ROLE]
+    actual = [row for row in roster if row[3] is not None and events.get(row[1], {}).get('role') in (SEED_ROLE, WORKING_SEED_ROLE)]
     require(len(actual) == len(inherited), 'terminal order receipt seed differs from the predecessor')
     expected_exits = previous.monetary_exit_reports if previous is not None else ()
     exits = set(expected_exits)
@@ -69,8 +94,11 @@ def validate_pending_order_receipts(segment, packet, predecessor, source):
         return ()
     require(type(packet) is TerminalOrderFeedback and type(packet.body) is bytes
             and 0 < len(packet.body) <= 2 * 1024**2 and type(packet.pending) is tuple
-            and 0 < len(packet.pending) <= 4096 and all(type(row) is tuple and len(row) == 6
-                and all(type(cell) is int for cell in row) for row in packet.pending)
+            and (packet.pending or packet.working) and len(packet.pending) <= 4096
+            and type(packet.working) is tuple and packet.working == segment.working_order_ids
+            and type(packet.scheduled) is tuple and len(packet.scheduled) <= 4096 and (packet.working or not packet.scheduled)
+            and all(type(row) is tuple and len(row) == width and all(type(cell) is int for cell in row)
+                    for rows, width in ((packet.pending, 6), (packet.scheduled, 3)) for row in rows)
             and packet.digest() == expected, 'terminal order feedback differs from the original native segment')
     from .financial_fx_source import FinancialActionFxSourceV1
     if type(source) is not FinancialActionFxSourceV1 or source.clock_binding is None:
@@ -81,6 +109,10 @@ def validate_pending_order_receipts(segment, packet, predecessor, source):
     closing = segment.binding.executed.request.closing_ns
     accounts = segment.binding.plan.accounts
     events = {row['event_id']: row for row in clock.events()}
+    scheduled = {row[0] for row in packet.scheduled}
+    require(len(scheduled) == len(packet.scheduled) and scheduled.isdisjoint(events)
+            and all(order in packet.working and account in accounts for _, order, account in packet.scheduled),
+            'working order scheduled actions changed owner or dispatch state')
     order_ids = {row['operation_id']: row['order_id'] for row in segment.pages.rows('carry.execution_links')
                  if row['operation_id'] is not None}
     exits = {(row['event_id'], order_ids[row['operation_id']]) for row in clock.roots()
@@ -96,7 +128,7 @@ def validate_pending_order_receipts(segment, packet, predecessor, source):
                 and report not in report_ids and account in accounts and at > closing,
                 'invalid sealed pending terminal order clock or ownership')
         report_ids.add(report)
-        if origin['role'] == SEED_ROLE:
+        if origin['role'] in (SEED_ROLE, WORKING_SEED_ROLE):
             original = earlier.get(report)
             require(original is not None and original[3:] == (order, account, at),
                     'terminal order receipt lacks its sealed predecessor')

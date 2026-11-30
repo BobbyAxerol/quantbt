@@ -758,3 +758,12 @@ cash and order quantities follow the original feedback. Only the existing
 owner's ledger can record its fills. Working orders, shared strategy
 authority and cross-owner monetary restatement remain open.
 [Report](IMPORTED_TERMINAL_ORDER_RECEIPTS_REPORT.md) and [result](imported_terminal_order_receipts_result.json).
+
+### Imported working order handoff /122
+
+R1, R2, R2B, R3, R4, R5, R8 and R10 advance for the bounded native working
+order and reservation contract. Partial fills, pending actions and GTD
+expiry retain their original authority, deadlines and received effects.
+Other live queues, owner types and cross-owner monetary restatement remain
+open.
+[Report](IMPORTED_WORKING_ORDER_HANDOFF_REPORT.md) and [result](imported_working_order_handoff_result.json).

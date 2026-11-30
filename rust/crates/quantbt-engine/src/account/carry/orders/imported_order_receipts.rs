@@ -42,7 +42,11 @@ impl TerminalOrderFeedbackV1 {
     }
 
     pub(super) fn validate(&self) -> FinancialResult<()> {
-        if self.rows.len() > MAX_ROWS || self.pending_rows().next().is_none() {
+        self.validate_with_working(&BTreeSet::new())
+    }
+
+    pub(super) fn validate_with_working(&self, working: &BTreeSet<u64>) -> FinancialResult<()> {
+        if self.rows.len() > MAX_ROWS || (working.is_empty() && self.pending_rows().next().is_none()) {
             return Err(invalid());
         }
         let mut known = BTreeMap::new();
@@ -86,7 +90,7 @@ impl TerminalOrderFeedbackV1 {
             }
             last_receive = received;
         }
-        if !known.is_empty() || latest.values().any(|row| row.working_count != 0) {
+        if !known.is_empty() || latest.values().any(|row| (row.working_count != 0) != working.contains(&row.order_id)) {
             return Err(invalid());
         }
         Ok(())
@@ -97,6 +101,7 @@ impl CarrySessionV1 {
     pub(in crate::account::carry) fn inherited_terminal_order_feedback(&self) -> Option<&TerminalOrderFeedbackV1> {
         match &self.economic.get(&IMPORTED_RECEIPT_SETUP_ID)?.action {
             CarryActionV1::Order(OrderActionV1::ImportTerminalOrderReceiptsV1 { order_reports, .. }) => Some(order_reports),
+            CarryActionV1::Order(OrderActionV1::ImportWorkingOrdersV1 { handoff, .. }) => Some(&handoff.feedback),
             _ => None,
         }
     }
@@ -112,6 +117,14 @@ impl CarrySessionV1 {
             }) {
             return None;
         }
+        let packet = self.capture_order_feedback_context(observed_at, budget)?;
+        packet.validate().ok()?;
+        Some(packet)
+    }
+
+    pub(super) fn capture_order_feedback_context(&self, observed_at: i64,
+        budget: usize) -> Option<TerminalOrderFeedbackV1> {
+        let owner = self.order_execution.as_ref()?;
         let prior = self.inherited_terminal_order_feedback();
         let known_count = prior.map_or(0, |row| row.known_report_ids.len());
         if known_count.checked_add(owner.reports.len())? > budget.min(MAX_ROWS) {
@@ -130,9 +143,7 @@ impl CarrySessionV1 {
         }));
         rows.sort_unstable_by_key(|row| row.report.report_id);
         known_report_ids.extend_from_slice(&owner.received_report_ids);
-        let packet = TerminalOrderFeedbackV1 { observed_at, rows, known_report_ids };
-        packet.validate().ok()?;
-        Some(packet)
+        Some(TerminalOrderFeedbackV1 { observed_at, rows, known_report_ids })
     }
 
     pub(super) fn guard_imported_terminal_order_ids(&self, commands: &[OrderCommandV1]) -> FinancialResult<()> {
@@ -143,6 +154,10 @@ impl CarrySessionV1 {
                 OrderCommandKindV1::Cancel { order_id } | OrderCommandKindV1::Amend { order_id, .. } => *order_id,
             };
             if prior.rows.iter().any(|row| row.report.order_id == order_id) {
+                if !matches!(command.kind, OrderCommandKindV1::Place(_)) && self.order_snapshot(order_id)
+                    .is_ok_and(|(_, order)| order.lifecycle.lifecycle().is_working()) {
+                    continue;
+                }
                 return Err(FinancialErrorV1::InvalidInput("imported terminal order ID is already owned"));
             }
         }

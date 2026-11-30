@@ -94,6 +94,7 @@ impl CarrySessionV1 {
     ) -> FinancialResult<crate::orders::lifecycle_v1::EconomicOrdinalV1> {
         u64::try_from(self.clock.dispatched_count())
             .ok()
+            .and_then(|n| n.checked_add(self.imported_working_orders().map_or(0, |value| value.ordinal_offset)))
             .and_then(|n| {
                 n.checked_mul(
                     if self

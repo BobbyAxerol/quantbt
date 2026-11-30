@@ -37,7 +37,8 @@ impl CarrySessionV1 {
             .order_execution
             .as_ref()
             .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
-        let mut cursor = OrderReportCursorV1::new(order, cause);
+        let known = self.imported_working_orders().map(|row| &row.feedback);
+        let mut cursor = OrderReportCursorV1::new(order, cause, known);
         let mut next_event = order.next_event;
         let mut nodes = Vec::new();
         if let Some(node) = account {
@@ -110,7 +111,8 @@ impl CarrySessionV1 {
             .order_execution
             .as_ref()
             .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
-        let new = order.prepare_report_metadata(cause, &mut report)?;
+        let known = self.imported_working_orders().map(|row| &row.feedback);
+        let new = order.prepare_report_metadata(cause, &mut report, known)?;
         if !new {
             return if order.reports[&report.report_id].effects == effects {
                 Ok(())
@@ -280,8 +282,9 @@ impl OrderExecutionStateV1 {
         &self,
         cause: u64,
         report: &mut OrderReportV1,
+        known: Option<&TerminalOrderFeedbackV1>,
     ) -> FinancialResult<bool> {
-        let (new, normalized) = OrderReportCursorV1::new(self, cause).prepare(report)?;
+        let (new, normalized) = OrderReportCursorV1::new(self, cause, known).prepare(report)?;
         *report = normalized;
         Ok(new)
     }
@@ -415,6 +418,7 @@ struct TouchedOrderReportsV1<'a> {
 
 struct OrderReportCursorV1<'a> {
     state: &'a OrderExecutionStateV1,
+    known: Option<&'a TerminalOrderFeedbackV1>,
     cause: u64,
     next_report: u64,
     generation: u64,
@@ -427,9 +431,10 @@ struct OrderReportCursorV1<'a> {
 }
 
 impl<'a> OrderReportCursorV1<'a> {
-    fn new(state: &'a OrderExecutionStateV1, cause: u64) -> Self {
+    fn new(state: &'a OrderExecutionStateV1, cause: u64, known: Option<&'a TerminalOrderFeedbackV1>) -> Self {
         Self {
             state,
+            known,
             cause,
             next_report: state.next_report,
             generation: state.generation,
@@ -469,12 +474,15 @@ impl<'a> OrderReportCursorV1<'a> {
             .ok_or(FinancialErrorV1::Overflow)?;
         let ids = self.state.report_ids_by_order.get(&report.order_id);
         let touched = self.touched.get(&report.order_id);
-        let count = touched.map_or_else(|| ids.map_or(0, Vec::len), |row| row.count);
+        let known = self.known.into_iter().flat_map(|packet| packet.rows.iter().filter(|row|
+            row.report.order_id == report.order_id && row.report.received_at <= packet.observed_at));
+        let count = touched.map_or_else(|| ids.map_or(0, Vec::len) + known.clone().count(), |row| row.count);
         let total = self
             .state
             .reports
             .len()
-            .checked_add(self.state.account_reports.len())
+            .checked_add(self.known.map_or(0, |packet| packet.known_report_ids.len()))
+            .and_then(|count| count.checked_add(self.state.account_reports.len()))
             .and_then(|count| count.checked_add(self.additional_account_reports))
             .and_then(|count| count.checked_add(self.staged.len()))
             .ok_or(FinancialErrorV1::Capacity)?;
@@ -485,13 +493,13 @@ impl<'a> OrderReportCursorV1<'a> {
         }
         let previous = match touched {
             Some(row) => row.last_bound,
-            None => ids
-                .into_iter()
-                .flatten()
-                .rev()
-                .map(|id| &self.state.reports[id].report)
-                .find(|old| bound_identity(old))
-                .map(|old| OrderReportMetadataV1::new(old, old)),
+            None => {
+                let current = ids.into_iter().flatten().rev().map(|id| &self.state.reports[id].report)
+                    .find(|old| bound_identity(old));
+                let earlier = known.last().map(|row| &row.report);
+                current.into_iter().chain(earlier).max_by_key(|old| old.report_id)
+                    .map(|old| OrderReportMetadataV1::new(old, old))
+            }
         };
         self.state.validate_report_metadata(&mut report, previous)?;
         let metadata = OrderReportMetadataV1::new(input, &report);

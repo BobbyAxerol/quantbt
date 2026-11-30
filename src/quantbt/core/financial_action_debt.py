@@ -12,11 +12,12 @@ _DEBT_POSTINGS = {
 }
 
 
-def qualified_opening_balance(counts, *, transfer_receivable=0, imported=False):
+def qualified_opening_balance(counts, *, transfer_receivable=0, imported=False, allow_reserved=False):
     if len(counts) != 7 or counts[0] < 0:
         return False
     _, reserve, locked, principal, interest, receivable, payable = counts
-    return (not (reserve or locked) and principal >= 0 and interest >= 0 and transfer_receivable >= 0
+    return ((reserve >= 0 if allow_reserved else reserve == 0) and not locked
+            and principal >= 0 and interest >= 0 and transfer_receivable >= 0
             and (receivable >= transfer_receivable and payable >= 0 if imported
                  else receivable == transfer_receivable and payable == 0))
 

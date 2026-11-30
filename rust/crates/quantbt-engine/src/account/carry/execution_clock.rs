@@ -1,7 +1,7 @@
 //! Detached facts from the same actual clock/account, never a replay or sort
 //! inference. This output-only data adds no serialized owner/checkpoint field.
 use super::*;
-use crate::{account::native_currency::*, orders::execution_v1::{OrderActionV1, TerminalOrderFeedbackV1},
+use crate::{account::native_currency::*, orders::execution_v1::{OrderActionV1, TerminalOrderFeedbackV1, WorkingOrderHandoffV1},
     session::causal_clock::*};
 use std::collections::BTreeMap;
 
@@ -56,6 +56,7 @@ pub struct FinancialExecutionClockV2 {
     pub roots: Vec<FinancialRootClockV2>,
     pub action_receipts: Option<Vec<FinancialActionReceiptV1>>,
     pub terminal_order_feedback: Option<TerminalOrderFeedbackV1>,
+    pub working_order_handoff: Option<WorkingOrderHandoffV1>,
 }
 
 impl CarrySessionV1 {
@@ -111,6 +112,11 @@ impl CarrySessionV1 {
                         if row.operation_ids != report.operation_ids || !row.effects.is_empty() { return None; }
                         row.account
                     }
+                    CarryActionV1::Order(OrderActionV1::ImportWorkingOrdersV1 { cash, .. }) => {
+                        let row = cash.get(index)?;
+                        if row.operation_ids != report.operation_ids || !row.effects.is_empty() { return None; }
+                        row.account
+                    }
                     _ => None,
                 },
             };
@@ -155,6 +161,7 @@ impl CarrySessionV1 {
                     Some(CarryActionV1::Order(OrderActionV1::ImportProductReceiptsV1(_))) => "imported_product_receipts",
                     Some(CarryActionV1::Order(OrderActionV1::ImportCashReceiptsV1(_))) => "imported_cash_receipts",
                     Some(CarryActionV1::Order(OrderActionV1::ImportTerminalOrderReceiptsV1 { .. })) => "imported_terminal_order_receipts",
+                    Some(CarryActionV1::Order(OrderActionV1::ImportWorkingOrdersV1 { .. })) => "imported_working_orders",
                     Some(CarryActionV1::Order(OrderActionV1::ObservedReport { .. }
                         | OrderActionV1::ObservedCorrectionGroup(_)
                         | OrderActionV1::ObservedCorrectionBatch(_))) => "recorded_report",
@@ -236,10 +243,12 @@ impl CarrySessionV1 {
         let action_receipts = self.capture_action_receipts_v1(remaining);
         let terminal_order_feedback = action_receipts.as_ref().and_then(|rows|
             self.capture_terminal_order_feedback(observed_at, remaining - rows.len()));
+        let working_order_handoff = action_receipts.as_ref().filter(|_| terminal_order_feedback.is_none()).and_then(|rows|
+            self.capture_working_orders(observed_at, remaining - rows.len()));
         Ok(Some(FinancialExecutionClockV2 { account_owner:self.account.owner,
             account_generation:self.account.generation,last_committed_operation:self.account.last_committed,
             last_available_at:self.account.last_available_at,observed_at,registered_events:registered,
             pending_events:self.clock.pending_len(),complete_owner:!self.poisoned && !self.account.poisoned(),
-            root_mapping_complete,events,roots,action_receipts,terminal_order_feedback }))
+            root_mapping_complete,events,roots,action_receipts,terminal_order_feedback,working_order_handoff }))
     }
 }

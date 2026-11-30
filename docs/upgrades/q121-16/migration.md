@@ -1,5 +1,19 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Imported working order handoff /122
+
+Use a core and native pair advertising `financial_imported_working_orders_v1`
+with `recorded_reports` and a V6 physical-account plan. Bind the predecessor's
+original request chain using `with_action_fx_basis()` and pass its sealed
+`action_prefix_for_import()` when opening or restoring the successor. Use
+its exact terminal balances, position basis and `opening_reservations`,
+including reservation IDs, owner, task and currency counts. Keep the order
+profile and instrument definitions. Send only new commands and reports from
+after the cut. Cancel, amend and expiry already scheduled in the sealed
+snapshot continue on their original clocks. Use full-state restore for
+working orders outside this profile.
+[Report](IMPORTED_WORKING_ORDER_HANDOFF_REPORT.md) and [result](imported_working_order_handoff_result.json).
+
 ## Imported terminal order receipts /121
 
 Use the paired `financial_imported_terminal_order_receipts_v1` capability
@@ -9,8 +23,7 @@ predecessor input chain with `with_action_fx_basis`, create
 restore. Keep the original native order instrument definitions. Archived
 order IDs remain owned by the predecessor. Its published fill and cancel
 reports are visible to the successor strategy on the original receive
-clock. Use full-state restore for working orders or other unfinished
-execution authority.
+clock. The /122 capability separately covers the named working-order profile.
 [Report](IMPORTED_TERMINAL_ORDER_RECEIPTS_REPORT.md) and [result](imported_terminal_order_receipts_result.json).
 
 ## Imported funding and transfer receipts /120

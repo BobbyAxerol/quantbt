@@ -33,6 +33,7 @@ const CAPABILITIES: &[&str] = &[
     "financial_imported_product_receipts_v1",
     "financial_imported_cash_receipts_v1",
     "financial_imported_terminal_order_receipts_v1",
+    "financial_imported_working_orders_v1",
     "financial_imported_fx_source_boundary_v1",
     "financial_imported_fx_invalidation_boundary_v1",
     "financial_imported_opening_frontier_v1",

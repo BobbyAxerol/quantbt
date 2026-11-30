@@ -42,6 +42,7 @@ from .financial_imported_product_claims import CAPABILITY as _IMPORTED_PRODUCT_C
 from .financial_imported_product_receipts import CAPABILITY as _IMPORTED_PRODUCT_RECEIPTS_CAPABILITY
 from .financial_imported_cash_receipts import CAPABILITY as _IMPORTED_CASH_RECEIPTS_CAPABILITY
 from .financial_imported_order_receipts import CAPABILITY as _IMPORTED_ORDER_RECEIPTS_CAPABILITY
+from .financial_imported_order_receipts import WORKING_CAPABILITY as _IMPORTED_WORKING_ORDERS_CAPABILITY
 from .order_bar_controller import (CAPABILITY as _BAR_CAPABILITY, AUDIT_CAPABILITY as _BAR_AUDIT_CAPABILITY,
                                    required_capabilities as controller_capabilities)
 from .order_contingent import (CAPABILITY as _CONTINGENT_CAPABILITY,
@@ -94,6 +95,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     _IMPORTED_PRODUCT_RECEIPTS_CAPABILITY,
     _IMPORTED_CASH_RECEIPTS_CAPABILITY,
     _IMPORTED_ORDER_RECEIPTS_CAPABILITY,
+    _IMPORTED_WORKING_ORDERS_CAPABILITY,
     order_risk_observations.RECORDED_LINEAR_PRODUCT_RISK_CAPABILITY,
     order_risk_observations.RECORDED_LINEAR_PRODUCT_RESTATEMENT_CAPABILITY,
     order_risk_observations.RECORDED_LINEAR_PRODUCT_RETIREMENT_CAPABILITY,

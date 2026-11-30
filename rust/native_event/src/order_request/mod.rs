@@ -142,6 +142,7 @@ pub(crate) fn merge(
     native: &FinancialReplayRequestV1,
     risk: Option<&RiskRequestV1>,
     carry: &mut Option<CarryBundleV1>,
+    working: Option<&WorkingOrderHandoffV1>,
 ) -> PyResult<bool> {
     let Some(bundle) = optional_attr(request, "order_bundle")? else {
         return Ok(false);
@@ -240,7 +241,7 @@ pub(crate) fn merge(
         algorithm_rows.as_ref().map_or(0, |value| value.len() + 1),
     ])?;
     let started_at = signed(&bundle, "started_at")?;
-    guards::external_inputs(native, risk, carry.as_ref(), started_at)?;
+    guards::external_inputs(native, risk, carry.as_ref(), started_at, working)?;
     let profile = model::profile(&bundle.getattr("profile")?)?;
     let instruments = model::instruments(&bundle, &native.plan)?;
     let close_all_specs = if let Some(value) = &algorithm_bundle {

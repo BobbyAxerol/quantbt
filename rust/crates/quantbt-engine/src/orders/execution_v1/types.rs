@@ -291,6 +291,10 @@ pub enum OrderActionV1 {
         order_reports: TerminalOrderFeedbackV1,
         cash: Vec<ImportedCashReceiptV1>,
     },
+    ImportWorkingOrdersV1 {
+        handoff: Box<WorkingOrderHandoffV1>,
+        cash: Vec<ImportedCashReceiptV1>,
+    },
 }
 
 pub const IMPORTED_RECEIPT_SETUP_ID: u64 = (1 << 56) + (1 << 48);
@@ -307,6 +311,18 @@ pub struct TerminalOrderFeedbackRowV1 {
     pub predecessor_event: u64,
     pub report: OrderReportV1,
     pub effects: crate::account::native_currency::FinancialEffectsV1,
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct WorkingOrderHandoffV1 {
+    pub feedback: TerminalOrderFeedbackV1,
+    pub(crate) orders: Vec<super::NativeOrderV1>,
+    pub(crate) commands: Vec<super::SubmittedCommandV1>,
+    pub(crate) scheduled: Vec<crate::account::carry::CarryEventV1>,
+    pub(crate) reservations: Vec<crate::account::native_currency::FinancialReservationV1>,
+    pub(crate) next_priority: u64,
+    pub(crate) next_operation: u64,
+    pub(crate) ordinal_offset: u64,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
@@ -374,6 +390,7 @@ impl OrderActionV1 {
             | Self::ImportProductReceiptsV1(_)
             | Self::ImportCashReceiptsV1(_)
             | Self::ImportTerminalOrderReceiptsV1 { .. }
+            | Self::ImportWorkingOrdersV1 { .. }
             | Self::ConfigureBarController(_)
             | Self::ConfigureBarControllerV2 { .. }
             | Self::BarControllerOpen(_)

@@ -54,8 +54,10 @@ byte-identical core wheels. Historical custody remains incomplete.
 ## Remaining scope
 
 The terminal feedback contract requires bounded complete native context and
-an identical order instrument binding at the handoff. Working orders and
-other unfinished execution authority use the full-state checkpoint. Live
+an identical order instrument binding at the handoff. The /122 successor
+covers bounded working orders with its own authority. Other unfinished
+execution authority uses the full-state checkpoint.
+[Working-order successor](IMPORTED_WORKING_ORDER_HANDOFF_REPORT.md). Live
 product imports, cross-owner monetary correction, shared-account strategy
 and package ownership, and general outcome, restore, margin, partial fills,
 async, FX and hedging remain open. The historical Rust run still lacks

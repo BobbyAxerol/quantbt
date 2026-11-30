@@ -1,5 +1,14 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Imported working order handoff /122
+
+The native V6 `recorded_reports` owner carries bounded working reduce-only
+position orders and their original reservations through a sealed detached
+boundary. The local controls compare partial fill, cancel, amend, expiry,
+client feedback and closed outcomes under isolated and pooled cross.
+General acceptance remains open.
+[Report](IMPORTED_WORKING_ORDER_HANDOFF_REPORT.md) and [result](imported_working_order_handoff_result.json).
+
 ## Imported terminal order receipts /121
 
 The recorded V6 boundary carries sealed feedback from fully terminal orders.

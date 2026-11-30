@@ -1,12 +1,21 @@
 # Current OHLCV execution and reporting matrix
 
+## Imported working order handoff /122
+
+Rust `recorded_orders` with V6 physical-account outcomes carries bounded
+working reduce-only lot orders and their native reservations through
+`financial_imported_working_orders_v1`. The isolated and pooled cross
+controls compare actual callbacks and fills across detached owners. The
+order inputs are recorded reports and the OHLC/OLHC paths stay declared.
+[Report](IMPORTED_WORKING_ORDER_HANDOFF_REPORT.md) and [result](imported_working_order_handoff_result.json).
+
 ## Imported terminal order receipts /121
 
 Rust `recorded_orders` with V6 physical-account outcomes supports detached
 delivery of sealed terminal order reports through
 `financial_imported_terminal_order_receipts_v1`. The controls retain delayed
 fill and cancel knowledge, isolated and pooled cross, and mixed order,
-funding or product feedback. Working orders use full-state restore.
+funding or product feedback. See the /122 row for sealed working-order continuation.
 [Report](IMPORTED_TERMINAL_ORDER_RECEIPTS_REPORT.md) and [result](imported_terminal_order_receipts_result.json).
 
 ## Imported funding and transfer receipts /120

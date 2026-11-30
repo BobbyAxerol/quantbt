@@ -13,7 +13,7 @@ from .financial_imported_cash_receipts import (
     PendingCashReceipt, capture_cash_receipts, match_imported_receipts, validate_pending_cash_receipts,
 )
 from .financial_imported_order_receipts import (
-    TerminalOrderFeedback, match_imported_order_receipts, read_terminal_order_feedback, validate_pending_order_receipts,
+    TerminalOrderFeedback, match_imported_order_receipts, read_order_feedback, validate_pending_order_receipts,
 )
 from .financial_outcome_pages import _cell, _encode
 from .outcome_source import OutcomeUnavailable
@@ -58,6 +58,9 @@ class ActionReceipts:
                    for event_id in events]
         if self.unknown_pending:
             pending.append('carry:unassigned-future-events')
+        if self.terminal_order_feedback is not None:
+            pending.extend(f'order:pending-event:{event}' for event, _, account in self.terminal_order_feedback.scheduled
+                           if account in accounts)
         terminal = max(((at, sequence) for account, at, sequence in self.terminal if account in accounts), default=None)
         if self.exit_accounts.isdisjoint(accounts):
             pending.append('orders:no-received-monetary-exit')
@@ -121,13 +124,15 @@ def imported_receipts(metadata, segments):
                     and type(dispatch) is int and 0 < dispatch < 1 << 32, 'invalid prior V6 terminal receipt')
             terminal.add(account)
         frontier, = segment.pages.rows('carry.frontier')
+        terminal_orders = receipts.terminal_order_feedback
+        scheduled = {row[0] for row in terminal_orders.scheduled} if terminal_orders is not None else set()
         pending = len({event for _, events in receipts.pending for event in events}) + receipts.unknown_pending
+        pending += len(scheduled)
         require(receipts.exit_accounts <= terminal and pending == frontier['pending_events'],
                 'incomplete prior V6 receipt population')
         source = sources[index] if type(sources) is tuple and len(sources) == len(segments) else None
         validate_pending_product_receipts(segment, receipts.product_payments, predecessor_products, source)
         validate_pending_cash_receipts(segment, receipts.cash_payments, predecessor_cash, source)
-        terminal_orders = receipts.terminal_order_feedback
         order_ids = set(validate_pending_order_receipts(segment, terminal_orders, previous_orders, source))
         product_ids = {(row.account, row.event_id) for row in receipts.product_payments}
         cash_ids = {(owner, row.event_id) for row in receipts.cash_payments for owner in row.affected}
@@ -135,7 +140,8 @@ def imported_receipts(metadata, segments):
         receipt_ids.extend(event for _, event in order_ids)
         pending_ids = {(account, event) for account, events in receipts.pending for event in events}
         supported = product_ids | cash_ids | order_ids
-        require(len(receipt_ids) == len(set(receipt_ids)) and supported <= pending_ids,
+        require(len(receipt_ids) == len(set(receipt_ids)) and supported <= pending_ids
+                and scheduled.isdisjoint({event for _, event in pending_ids}),
                 'receipt is outside its sealed pending owner roster')
         if pending and (receipts.unknown_pending or supported != pending_ids):
             raise OutcomeUnavailable('unrestored client receipt authority at action history boundary; use full-state durable restore')
@@ -194,7 +200,8 @@ def combine_action_receipts(segments):
             terminal[account] = max(terminal.get(account, value), value)
     return ActionReceipts(sha256(_encode([r.history_payload() for r in segments])).hexdigest(),
         last.pending, tuple((a, *value) for a, value in sorted(terminal.items())),
-        frozenset().union(*(r.exit_accounts for r in segments)), last.unknown_pending)
+        frozenset().union(*(r.exit_accounts for r in segments)), last.unknown_pending,
+        terminal_order_feedback=last.terminal_order_feedback)
 
 
 def _recorded_roots(pages, clock):
@@ -436,7 +443,8 @@ def collect_action_receipts(result, executed, pages, accounts):
     transfers = transfer_receipt_owners(pages, events, pending)
     posted_funding, unposted_funding = funding_payment_owners(pages, pending)
     imported = match_imported_receipts(rows, events, prior.product_payments if prior else (),
-                                       prior.cash_payments if prior else (), terminal=prior_orders is not None)
+                                       prior.cash_payments if prior else (), terminal=prior_orders is not None,
+                                       working=prior_orders is not None and bool(prior_orders.working))
     imported_orders = match_imported_order_receipts(rows, events, prior_orders)
     latest = {}
     seen = set()
@@ -512,7 +520,11 @@ def collect_action_receipts(result, executed, pages, accounts):
     require(seen_funding == posted_funding.keys(), 'native funding payment has no actual account receipt')
     require(delivered_account_reports == orders.delivered_account_report_count,
             'actual receipt delivery count differs from native order/account output')
-    unknown_pending = header['pending_events'] - len({event for events in pending.values() for event in events})
+    packet = read_order_feedback(result.native, rows)
+    pending_events = {event for events in pending.values() for event in events}
+    if packet is not None:
+        pending_events.update(row[0] for row in packet[3])
+    unknown_pending = header['pending_events'] - len(pending_events)
     require(unknown_pending >= 0 and reader() == roster, 'action receipt roster changed or exceeds the pending frontier')
     authority = [clock.identity, roster]
     if direct_exits:
@@ -527,12 +539,12 @@ def collect_action_receipts(result, executed, pages, accounts):
     product_payments = capture_product_receipts(result.native, pages, rows, events, imported)
     from .financial_action_fx import FX_KEY
     cash_payments = capture_cash_receipts(pages, rows, events, imported, transfers, posted_funding, result.metadata.get(FX_KEY))
-    packet = read_terminal_order_feedback(result.native, rows)
     terminal_orders = None
     if packet is not None:
-        body, order_feedback = packet
+        body, order_feedback, working, scheduled = packet
         terminal_orders = TerminalOrderFeedback(body, order_feedback,
-                                               tuple(row[2] for row in order_feedback if row[2] in pending_exit_reports))
+                                               tuple(row[2] for row in order_feedback if row[2] in pending_exit_reports),
+                                               working, scheduled)
         authority.append(['pending_terminal_order_feedback_v1', terminal_orders.history_payload()])
     if product_payments:
         authority.append(['pending_product_payments_v1', [row.wire() for row in product_payments]])

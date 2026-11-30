@@ -12468,6 +12468,27 @@
     "scratch_cleanup_complete": true,
     "selected_source_and_each_installed_artifact_passes": 138
   },
+  "imported_working_order_handoff": {
+    "affected_rows": [
+      "R1",
+      "R2",
+      "R2B",
+      "R3",
+      "R4",
+      "R5",
+      "R8",
+      "R10"
+    ],
+    "checkpoint_restore_count": 5,
+    "ci_release": false,
+    "general_complete": false,
+    "report": "docs/upgrades/q121-16/IMPORTED_WORKING_ORDER_HANDOFF_REPORT.md",
+    "result": "docs/upgrades/q121-16/imported_working_order_handoff_result.json",
+    "result_sha256": "ce9a19a5bfd9f09222dd074a24461d552399a2fe0d704d206ed4d922384bb68f",
+    "scope": "SCOPED_IMPORTED_WORKING_ORDER_HANDOFF_PASS",
+    "scratch_cleanup_complete": true,
+    "selected_source_and_each_installed_artifact_passes": 149
+  },
   "imported_transfer_fx_fees": {
     "general_status": "OPEN",
     "report": "IMPORTED_V6_TRANSFER_FX_FEES_REPORT.md",

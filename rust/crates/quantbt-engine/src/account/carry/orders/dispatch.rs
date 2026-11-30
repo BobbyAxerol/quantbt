@@ -59,6 +59,9 @@ impl CarrySessionV1 {
             OrderActionV1::ImportTerminalOrderReceiptsV1 { order_reports, cash } => {
                 self.import_terminal_order_receipts(event, order_reports, cash)?;
             }
+            OrderActionV1::ImportWorkingOrdersV1 { handoff, cash } => {
+                self.import_working_orders(event, handoff, cash)?;
+            }
             OrderActionV1::ConfigureRiskObservationsV2(opening) => {
                 self.configure_order_risk_observations_v2(opening, event.available_at)?;
             }

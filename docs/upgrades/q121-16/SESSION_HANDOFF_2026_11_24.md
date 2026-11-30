@@ -1,5 +1,14 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Imported working order handoff /122
+
+The V6 recorded owner restores exact working order and reserve state at a
+sealed cut, including a cancel or amend in flight and a pending GTD expiry.
+The successor continues the original receive schedule and journals only
+its own financial work. Keep the full-state checkpoint for other working
+execution authorities. CI and release still await approval.
+[Report](IMPORTED_WORKING_ORDER_HANDOFF_REPORT.md) and [result](imported_working_order_handoff_result.json).
+
 ## Imported terminal order receipts /121
 
 The detached recorded V6 owner carries the received report history and

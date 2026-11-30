@@ -65,7 +65,10 @@ class NativeFinancialStreamSessionV2:
             if imported_action_prefix.cash_receipts():
                 from ..core.financial_imported_cash_receipts import CAPABILITY as CASH_RECEIPTS_CAPABILITY
                 import_capabilities=(*import_capabilities,CASH_RECEIPTS_CAPABILITY)
-            if imported_action_prefix.terminal_order_receipts() is not None:
+            if imported_action_prefix.working_order_ids():
+                from ..core.financial_imported_order_receipts import WORKING_CAPABILITY
+                import_capabilities=(*import_capabilities,WORKING_CAPABILITY)
+            elif imported_action_prefix.terminal_order_receipts() is not None:
                 from ..core.financial_imported_order_receipts import CAPABILITY as ORDER_RECEIPTS_CAPABILITY
                 import_capabilities=(*import_capabilities,ORDER_RECEIPTS_CAPABILITY)
             if fx is not None and fx.source_authority is not None:
@@ -115,6 +118,8 @@ class NativeFinancialStreamSessionV2:
         if self._action_plan is not None:
             validate_stream_action_plan(self._action_plan,request,execution_source=self._source,
                 action_import_identity=self._action_import_identity)
+        if self._action_import is not None:
+            self._action_import.validate_order_commands(_component(request)[0])
         if native_financial_module(request) is not self._module:
             raise RuntimeError("stream cannot move to a different native module")
         owner=self._open();previous=owner.financial_stream_admission_v2(expected_generation)

@@ -10,7 +10,7 @@ _HEAD={'schema','schema_version','financial_status','capture_status','reason','a
 _EVENT={'event_id':'u','dispatch_ordinal':'u','at_ns':'s','microstep':'u','economic_at':'s','available_at':'s','received_at':'s','actor':'t','phase':'t','source_id':'u','source_sequence':'u','role':'t','row':'u'}
 _ROOT={'operation_id':'u','kind':'t','event_id':'u?','dispatch_ordinal':'u?','binding':'t'}
 _PHASES={'Observation','Scheduled','FundingBoundary','ExpiryBoundary','CancelEffective','CommandArrival','Execution','Feedback','Decision','Auction'}
-_RECEIPT_ROLES = {'imported_product_receipts', 'imported_cash_receipts', 'imported_terminal_order_receipts'}
+_RECEIPT_ROLES = {'imported_product_receipts', 'imported_cash_receipts', 'imported_terminal_order_receipts', 'imported_working_orders'}
 _ROLES = _RECEIPT_ROLES | {'raw_financial', 'funding_entitlement', 'recorded_report', 'order', 'other'}
 def require(value,message):
     if not value:raise OutcomeInvalid(message)

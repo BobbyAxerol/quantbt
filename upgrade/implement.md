@@ -57354,6 +57354,15 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Imported working order handoff /122.**
+Move bounded working recorded orders and native reservations across sealed
+V6 owners. Verify partial fills, cancel, amend, expiry and quantity feedback
+with uninterrupted controls under both margin laws. Confirm fresh installed
+restore, suffix-only financial accounting and cleanup. General acceptance
+and authorization to run CI or release remain open.
+[Report](../docs/upgrades/q121-16/IMPORTED_WORKING_ORDER_HANDOFF_REPORT.md)
+and [result](../docs/upgrades/q121-16/imported_working_order_handoff_result.json).
+
 **Imported terminal order receipts /121.**
 Preserve the native terminal order's already-received context, pending
 fills and cancel reports across a sealed V6 handoff. Compare client cash,

@@ -62,6 +62,7 @@ class FinancialActionSegmentV1:
     order_facts: tuple  # (action_id, pending tuple, immutable observation identity)
     identity: str = field(init=False)
     terminal_feedback_digest: str | None = None
+    working_order_ids: tuple[int, ...] = ()
 
     def __post_init__(self):
         require(type(self) is FinancialActionSegmentV1 and type(self.binding) is FinancialActionBindingV1
@@ -85,23 +86,36 @@ class FinancialActionSegmentV1:
             from .financial_execution_binding import _sha
             _sha(self.terminal_feedback_digest, 'terminal order feedback')
             authority.append(self.terminal_feedback_digest)
+        require(type(self.working_order_ids) is tuple and all(type(order) is int for order in self.working_order_ids)
+                and self.working_order_ids == tuple(sorted(set(self.working_order_ids))), 'invalid native working order IDs')
+        if self.working_order_ids:
+            declared = {f'order:{order}' for order in self.working_order_ids}
+            observed = {label for _, pending, _ in self.order_facts for label in pending if label.startswith('order:')}
+            require(declared == observed and self.terminal_feedback_digest is not None, 'working order snapshot differs from native obligations')
+            authority.append(self.working_order_ids)
         object.__setattr__(self, 'identity', hashlib.sha256(_encode(authority)).hexdigest())
 
     def __setstate__(self, state):
         if len(state) == 4:
             state = (*state, None)
+        if len(state) == 5:
+            state = (*state, ())
         for member, value in zip(fields(self), state, strict=True):
             object.__setattr__(self, member.name, value)
 
     def validate(self):
         rebuilt = FinancialActionSegmentV1(binding=self.binding, pages=self.pages, order_facts=self.order_facts,
-                                           terminal_feedback_digest=self.terminal_feedback_digest)
+                                           terminal_feedback_digest=self.terminal_feedback_digest,
+                                           working_order_ids=self.working_order_ids)
         require(rebuilt.identity == self.identity, 'action history segment identity changed')
 
-    def boundary_obligations(self, *, product_claims=False, product_receipts=False):
+    def boundary_obligations(self, *, product_claims=False, product_receipts=False, working_orders=False):
         # Position/balance/resource carry is explicitly compared at import.
         # Opaque order/clock/entitlement state cannot be reconstructed from it.
-        blocked = [p for _, pending, _ in self.order_facts for p in pending]
+        adopted = {f'order:{order}' for order in self.working_order_ids} if working_orders else set()
+        if adopted:
+            adopted.add('orders:reserved-resources')
+        blocked = [p for _, pending, _ in self.order_facts for p in pending if p not in adopted]
         blocked += [p for p in _pending(self.pages)
                     if p.startswith(('carry:', 'carry.', 'funding:', 'redemption:'))
                     and not (product_claims and p.startswith('carry.products.claims:'))
@@ -132,12 +146,15 @@ def capture_action_segment(result, *, context=None):
                                               **package_context)
         facts.append((scope.action_id, tuple(sorted(set(pending))), identity))
     digest = None
+    working = ()
     if type(plan) is FinancialActionPlanV6:
-        from .financial_imported_order_receipts import feedback_digest, read_terminal_order_feedback
-        packet = read_terminal_order_feedback(result.native)
+        from .financial_imported_order_receipts import feedback_digest, read_order_feedback
+        packet = read_order_feedback(result.native)
         if packet is not None:
             digest = feedback_digest(*packet)
-    return FinancialActionSegmentV1(binding=binding, pages=pages, order_facts=tuple(facts), terminal_feedback_digest=digest)
+            working = packet[2]
+    return FinancialActionSegmentV1(binding=binding, pages=pages, order_facts=tuple(facts),
+                                   terminal_feedback_digest=digest, working_order_ids=working)
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -216,7 +233,8 @@ class FinancialActionHistoryV1:
                     product_claims = validate_product_claim_transition(prior.pages, segment)
                     import_identity = getattr(segment.binding.executed.request, 'action_import_identity', None)
                     product_receipts = callable(import_identity) and import_identity() is not None
-                if prior.boundary_obligations(product_claims=product_claims, product_receipts=product_receipts):
+                if prior.boundary_obligations(product_claims=product_claims, product_receipts=product_receipts,
+                                              working_orders=product_receipts):
                     raise OutcomeUnavailable('unrestored order/carry authority at action history boundary; use full-state durable restore')
                 roots = [r for r in segment.pages.rows('account.operations') if r['parent_row'] is None]
                 require(all(r['available_at'] > boundary for r in roots),

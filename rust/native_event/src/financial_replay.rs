@@ -2,6 +2,7 @@ use crate::{carry_request, financial_output::FinancialReplayOutputCore, financia
 use pyo3::{exceptions::PyValueError, prelude::*};
 use quantbt_engine::account::carry::{run_budgeted_financial_carry_v1, run_financial_carry_with_final_observer_v1};
 use quantbt_engine::account::native_currency::{run_budgeted_financial_replay_v1, FinancialObservationPlan};
+use quantbt_engine::orders::execution_v1::WorkingOrderHandoffV1;
 
 pub(crate) struct LoweredFinancialRequestV1 {
     pub financial: quantbt_engine::account::native_currency::FinancialReplayRequestV1,
@@ -14,7 +15,10 @@ pub(crate) struct LoweredFinancialRequestV1 {
     pub audit: Option<crate::financial_audit_request::FinancialAuditPlanV1>,
 }
 
-pub(crate) fn lower_request(request: &Bound<'_, PyAny>) -> PyResult<LoweredFinancialRequestV1> {
+pub(crate) fn lower_request(
+    request: &Bound<'_, PyAny>,
+    working: Option<&WorkingOrderHandoffV1>,
+) -> PyResult<LoweredFinancialRequestV1> {
     let (component, committed_stream_risk) = crate::financial_transport::component(request)?;
     let request = &component;
     let audit = crate::financial_audit_request::lower(request)?;
@@ -23,7 +27,7 @@ pub(crate) fn lower_request(request: &Bound<'_, PyAny>) -> PyResult<LoweredFinan
     crate::product_request::merge(request, &native.valuation, &mut carry)?;
     let mut risk = crate::risk_request::lower(request, &native.valuation, &native.plan)?;
     let initial = crate::order_request::initial_risk(request, &native)?;
-    let has_orders = crate::order_request::merge(request, &native, initial.as_ref(), &mut carry)?;
+    let has_orders = crate::order_request::merge(request, &native, initial.as_ref(), &mut carry, working)?;
     let recorded_order_risk = crate::order_request::has_recorded_risk(carry.as_ref());
     if recorded_order_risk {
         if risk.is_some() || committed_stream_risk {
@@ -47,7 +51,7 @@ pub(crate) fn run_financial_account_v1(
 ) -> PyResult<FinancialReplayOutputCore> {
     let LoweredFinancialRequestV1 {
         financial: request, carry, risk: risk_request, committed_stream_risk, recorded_order_risk, observations, audit, ..
-    } = lower_request(request)?;
+    } = lower_request(request, None)?;
     if committed_stream_risk {
         return Err(PyValueError::new_err("committed risk reporting requires a native financial input stream"));
     }

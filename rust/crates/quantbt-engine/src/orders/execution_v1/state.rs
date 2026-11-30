@@ -14,7 +14,7 @@ use crate::{
 };
 use std::collections::BTreeMap;
 
-#[derive(Clone)]
+#[derive(Clone, Debug, PartialEq)]
 #[derive(serde::Serialize, serde::Deserialize)]
 pub(crate) struct NativeOrderV1 {
     pub place: OrderPlaceV1,

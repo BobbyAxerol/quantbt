@@ -6,7 +6,6 @@ import pytest
 from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
 from quantbt.core.carry import CarryBundle, CarryEvent
 from quantbt.core.financial_action_receipts import ImportedActionReceiptsV1
-from quantbt.core.outcome_source import OutcomeUnavailable
 
 from .test_imported_product_claim_settlement import config
 from .test_imported_product_receipts import receipt_successor
@@ -131,12 +130,11 @@ def test_terminal_order_packet_preserves_original_bytes_and_monetary_lineage(cha
         replace(prefix, receipts=receipts)
 
 
-def test_working_order_still_requires_the_full_owner_checkpoint():
+def test_working_order_uses_its_distinct_native_handoff():
     request, plan = _delayed_cancel(10, False)
     prior = _first_owner(request, plan).with_action_fx_basis((request,))
     assert prior.native.financial_terminal_order_feedback_v1() is None
-    with pytest.raises(OutcomeUnavailable, match='full-state durable restore'):
-        prior.action_prefix_for_import()
+    assert prior.action_prefix_for_import().working_order_ids() == (10, 20)
 
 
 def test_terminal_order_price_ticks_require_the_original_symbol_definition():
