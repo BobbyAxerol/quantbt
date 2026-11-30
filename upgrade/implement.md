@@ -65481,6 +65481,31 @@ and the strict duplicate and pointer policy stay with their owners.
 [Measurement report](../docs/upgrades/ri/ri-full-closure-p09-catalog-buffer-94.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-catalog-buffer-94.json)
 
+<a id="ri-full-closure-p09-forecast-reliability-110"></a>
+**Phase 9 forecast reliability admission and source exit.** Steps 41
+and 45 cover the RI-owned, read-only forecast reducer. The /110
+admission used one worker, 90 seconds per command, 512 MiB RSS,
+16 MiB disposable test capacity, 1 MiB retained and a 5 GiB reserve.
+The reducer retains only one class of probabilities at a time and
+preserves the four bins, origin order and normalized summation. At
+32 classes, the 512-origin fixture drops from 1,123,256 to 79,208
+traced peak bytes and the 4,096-origin fixture drops from 8,537,028 to
+195,460. Both reducer payloads match byte for byte. Three public
+forecast reports match at the mature and partial cutoffs and at all
+bin edges. Each exact byte cap accepts and a one-byte reduction
+returns the same typed refusal. Sixty focused source cases pass.
+Cleanup recovers 917,504 tmpfs bytes, reverifies 24 file digests and
+leaves zero scratch. The initial disk-inode preflight error was
+corrected before the baseline and its log is retained.
+
+Q121 sealed /111 during this slice. Its grouped-order producer and
+OMA's /109 runtime scope have no forecast file overlap. RI-12 owns
+composed source and wheel requalification. Whole-workload runtime,
+catalog policy, original evidence and independent gates remain open.
+[Forecast and provider guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s03) ·
+[Runtime guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-forecast-reliability-110.json)
+
 <a id="ri-full-closure-p10"></a>
 #### Phase 10 — RI-11 installed dossiers, six pilots and independent usability
 

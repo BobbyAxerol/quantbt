@@ -169,6 +169,29 @@ def _observation(origin, forecast, outcome, context):
     return result
 
 
+def _reliability(rows, classes, arm):
+    vectors = [row[arm] for row in rows]
+    actuals = [row["actual"] for row in rows]
+    result = {}
+    for index, label in enumerate(classes):
+        # Only one class needs retained probabilities at a time. Keep the
+        # origin order and divide each value before summing as before.
+        bins = [[], [], [], []]
+        positives = [0, 0, 0, 0]
+        for vector, actual in zip(vectors, actuals):
+            probability = vector[index]
+            bucket = min(int(probability * 4), 3)
+            bins[bucket].append(probability)
+            positives[bucket] += actual == label
+        result[label] = [
+            dict(lower=_BINS[bucket], upper=_BINS[bucket + 1], count=len(cell),
+                 mean_probability=fsum(p / len(cell) for p in cell) if cell else None,
+                 observed_frequency=positives[bucket] / len(cell) if cell else None)
+            for bucket, cell in enumerate(bins)
+        ]
+    return result
+
+
 def _summarize(rows, classes, minimum):
     matched = [row for row in rows if row["loss"] is not None]
     count = len(matched)
@@ -179,17 +202,7 @@ def _summarize(rows, classes, minimum):
         scores[arm] = {key: fsum(row["loss"][arm][key] / count for row in matched)
                        for key in ("brier", "log_loss")}
         scores[arm]["log_clipped"] = sum(row["loss"][arm]["log_clipped"] for row in matched)
-        bins = [[[] for _ in (0, 1, 2, 3)] for _ in classes]
-        for row in matched:
-            for i, probability in enumerate(row[arm]):
-                bins[i][min(int(probability * 4), 3)].append((probability, row["actual"] == classes[i]))
-        reliability[arm] = {
-            label: [dict(lower=_BINS[j], upper=_BINS[j+1], count=len(cell),
-                         mean_probability=fsum(p/len(cell) for p, _ in cell) if cell else None,
-                         observed_frequency=sum(y for _, y in cell)/len(cell) if cell else None)
-                    for j, cell in enumerate(bins[i])]
-            for i, label in enumerate(classes)
-        }
+        reliability[arm] = _reliability(matched, classes, arm)
     return dict(status="MATCHED_DEVELOPMENT_FORECAST_SCORES", paired=count, scores=scores, reliability=reliability)
 
 

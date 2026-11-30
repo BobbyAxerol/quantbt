@@ -104,6 +104,28 @@ def test_future_revision_cannot_change_the_semantic_prefix(tmp_path):
     assert sealed["rows"][1]["target_status"] == "TARGET_MISSING"
 
 
+def test_reliability_keeps_each_class_and_exact_bin_edges(tmp_path):
+    plan, forecasts, targets = _inputs()
+    for row, up in zip(forecasts, (.25, .5, .75, 1.0), strict=True):
+        row["probabilities"] = [1.0 - up, up]
+        row["issued"][1] = 1
+    comparison = _review(tmp_path / "edges", plan, forecasts, targets)["comparison"]
+    assert comparison["paired"] == 4
+
+    def bins(arm, label):
+        cells = comparison["reliability"][arm][label]
+        assert [(cell["lower"], cell["upper"]) for cell in cells] == [
+            (0.0, .25), (.25, .5), (.5, .75), (.75, 1.0),
+        ]
+        return [(cell["count"], cell["mean_probability"], cell["observed_frequency"]) for cell in cells]
+
+    empty = (0, None, None)
+    assert bins("forecast", "down") == [(1, 0.0, 0.0), (1, .25, 1.0), (1, .5, 1.0), (1, .75, 0.0)]
+    assert bins("forecast", "up") == [empty, (1, .25, 1.0), (1, .5, 0.0), (2, .875, .5)]
+    assert bins("persistence", "down") == [(1, 0.0, 1.0), empty, empty, (3, 1.0, 1 / 3)]
+    assert bins("persistence", "up") == [(3, 0.0, 2 / 3), empty, empty, (1, 1.0, 0.0)]
+
+
 def test_fallback_for_unknown_state_and_no_eligible_issue(tmp_path):
     plan, forecasts, targets = _inputs()
     without_issue = _review(tmp_path / "late", plan, forecasts, targets)
