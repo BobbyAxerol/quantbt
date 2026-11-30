@@ -68380,6 +68380,17 @@ independent runtime gates remain open. Build the current RI sdist,
 direct wheel and sdist-derived wheel before installed qualification.
 [Static candidate receipt](../docs/upgrades/ri/ri-full-closure-p12-static-recorded-correction-group-111.json)
 
+**Phase 12 /111 exact offline distributions.** The candidate
+`198457e` yields the current sdist, direct wheel and wheel rebuilt
+from that sdist. All 825 package member digests and all 830 wheel
+RECORD rows match the checked source and metadata. The two wheels
+match byte for byte and retain both build roles. The build uses one
+worker and the pinned offline backend. Cleanup recovers 58,507,264
+observed tmpfs bytes across three serial retirements, with zero
+scratch and both mounts inactive. RI owns the installed reader and
+ingress checks on this core and Q121's current and predecessor ELF.
+[Distribution receipts](../docs/upgrades/ri/ri-full-closure-p12-packages-recorded-correction-group-111.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
