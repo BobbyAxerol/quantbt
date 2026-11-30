@@ -68187,6 +68187,18 @@ gates remain open.
 [Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-restatement-109.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-restatement-109.json)
 
+**Phase 12 /109 static composition exit.** The parent-relative
+pack reconstructs `bcadd2b`, the exact tree and both parents
+with no extracted source tree. The comparison checks 827 source
+identities, four changed Python and ten changed Rust paths, the
+new native ELF and 5,738 local links with 1,866 anchors. The
+merged native-account reporting arithmetic and RI campaign
+retention have the same shared ledger digest as /108. Cleanup
+rehashes 27 inputs and outputs, reclaims 4,796,416 observed
+tmpfs bytes and leaves empty, unmounted staging. New installed,
+native and independent gates retain their own evidentiary scope.
+[Static /109 receipt](../docs/upgrades/ri/ri-full-closure-p12-static-cumulative-restatement-109.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
