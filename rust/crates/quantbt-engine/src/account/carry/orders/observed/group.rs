@@ -31,9 +31,6 @@ impl CarrySessionV1 {
                 => Some(instrument),
             _ => return Err(invalid()),
         };
-        if linear.is_none() && old.place.reduce_only && old.lifecycle.lifecycle().is_working() {
-            return Err(invalid());
-        }
         let mut members = Vec::with_capacity(group.members.len());
         for member in &group.members {
             let mut report = member.report;
@@ -133,19 +130,23 @@ impl CarrySessionV1 {
                 adjustments.push(self.order_operation(0, &boundary, FinancialOperationKindV1::Release { id })?);
             }
         }
+        // Include only this order's projected token when sizing the remainder.
+        // The adjustment journal releases it before funding the replacement.
+        let remaining = if next.lifecycle.lifecycle().is_working() {
+            self.order_required_resources_after_group(next, &boundary, corrections)?
+        } else {
+            Vec::new()
+        };
         next.reservation_id = None;
-        if next.lifecycle.lifecycle().is_working() {
-            let remaining = self.order_required_resources_after_group(next, &boundary, corrections)?;
-            if !remaining.is_empty() {
-                let mut reserve = self.order_operation(adjustments.len() as u64, &boundary,
-                    FinancialOperationKindV1::Reserve(FinancialReservationV1 {
-                        id: 0, account: old.place.account, parent_id: old.place.task_id, package_id: 0, remaining,
-                    }))?;
-                let FinancialOperationKindV1::Reserve(reservation) = &mut reserve.kind else { unreachable!() };
-                reservation.id = reserve.operation_id;
-                next.reservation_id = Some(reserve.operation_id);
-                adjustments.push(reserve);
-            }
+        if !remaining.is_empty() {
+            let mut reserve = self.order_operation(adjustments.len() as u64, &boundary,
+                FinancialOperationKindV1::Reserve(FinancialReservationV1 {
+                    id: 0, account: old.place.account, parent_id: old.place.task_id, package_id: 0, remaining,
+                }))?;
+            let FinancialOperationKindV1::Reserve(reservation) = &mut reserve.kind else { unreachable!() };
+            reservation.id = reserve.operation_id;
+            next.reservation_id = Some(reserve.operation_id);
+            adjustments.push(reserve);
         }
         Ok(adjustments)
     }

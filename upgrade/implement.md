@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Owned spot reduction correction groups /112.**
+Reconcile working spot reduce-only inventory and remaining reservation
+in the same transaction as a cumulative correction group. Verify the
+maker/taker fee bound, invalid custody, fresh restore and actual suffix
+fill on the current installed artifacts.
+[Report](../docs/upgrades/q121-16/RECORDED_SPOT_REDUCTION_GROUP_REPORT.md)
+and [result](../docs/upgrades/q121-16/recorded_spot_reduction_group_result.json).
+
 **Recorded correction groups /111.**
 Verify that the public recorded-orders route binds several actual
 correction roots in one cumulative order transaction and publishes one

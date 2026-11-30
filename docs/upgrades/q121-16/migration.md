@@ -1,5 +1,16 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Owned spot reduction correction groups /112
+
+A working spot reduce-only sell uses the existing cumulative
+`OrderExecutionRecordedCorrectionGroupV1` input. To require support
+before starting a typed run, pin
+`order_recorded_working_spot_reduction_group_v1` in its handshake.
+The corrected book must fund the entire working remainder with the
+declared fee and lot grid. A group that exceeds available owned base or
+leaves an off-grid remainder is rejected before publishing effects.
+[Report](RECORDED_SPOT_REDUCTION_GROUP_REPORT.md) and [result](recorded_spot_reduction_group_result.json).
+
 ## Recorded correction groups /111
 
 For several cumulative corrections on one order, use
