@@ -67866,6 +67866,21 @@ capability and RI owns the installed admission monitor. Fresh
 execution and cold qualification stay open.
 [Descriptor receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-native-descriptor-105.json)
 
+**Phase 1 /106 modeled match ownership handoff.** RI authenticated
+Q121 `ea03f7a`, two Python and four Rust changes, the new ELF and
+540,147 indexed entries. The owner results retain 237 source and
+19 cases per wheel, 23 broad failures shared with the predecessor,
+four checkpoint restores and two refusals. RI verified the six
+stored packets without restoring them. Q121 owns the match and
+receipt clocks. RI owns composed artifact and consumer checks.
+The Q121/RI plan and ledger merge cleanly in memory. The RI/OMA
+plan and scoped guide attribute overlaps have additive dry-run
+resolutions. The handoff rehashed 166 files with zero staging
+and zero new financial executions. The /106 integration and
+independently admitted runtime remain open.
+[Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-own-match-106.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-own-match-106.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
