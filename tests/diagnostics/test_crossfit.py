@@ -156,6 +156,35 @@ def test_multiblock_embargo_and_label_maturity_are_independent(tmp_path):
     assert report["refit"]["status"] == "UNAVAILABLE" and report["refit"]["deletions"]
 
 
+def test_refit_only_when_deletion_removes_a_mature_common_bank_row(tmp_path, monkeypatch):
+    plan, evidence = multiblock()
+    delayed, incomplete = evidence["outcomes"][2:4]
+    delayed.update(state="UNKNOWN", state_known_ns=None)
+    delayed["candidates"][1]["available_ns"] = 40
+    incomplete["candidates"][1].update(status="FAILED", utility=None)
+    calls = []
+    fit = crossfit_blocks._fit
+
+    def tracked_fit(outcomes, plan, cutoff, omit=None, **options):
+        if omit is not None:
+            calls.append((cutoff, omit))
+        return fit(outcomes, plan, cutoff, omit, **options)
+
+    monkeypatch.setattr(crossfit_blocks, "_fit", tracked_fit)
+    report = read_blocks(tmp_path / "eligible", plan, evidence)
+    assert report["summary"]["matched"] == report["summary"]["registered"] == 6
+    assert report["blocks"][0]["training"][2:] == [
+        {"origin_id": "2", "status": "IMMATURE"},
+        {"origin_id": "3", "status": "INCOMPLETE_BANK"},
+    ]
+    assert calls == [
+        (40, "market-0"), (60, "market-0"), (80, "market-0"),
+        (60, "market-1"), (80, "market-1"), (60, "market-2"),
+        (80, "market-2"), (80, "market-3"),
+    ]
+    assert [row["registered"] for row in report["refit"]["deletions"]] == [6, 6, 4, 4, 4]
+
+
 def test_multiblock_requires_exact_capital_cutoff_and_order(tmp_path):
     plan, evidence = multiblock()
     with pytest.raises(PermissionError,match="fit inside the grant"):

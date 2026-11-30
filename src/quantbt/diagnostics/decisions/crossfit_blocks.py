@@ -163,13 +163,13 @@ def _gaps(rows):
                 full_origin_signed_gap=paired if len(values) == len(rows) else None)
 
 
-def _deletion(scores, outcomes, plan, omit, *, refit):
+def _deletion(scores, outcomes, plan, omit, *, fit_markets):
     selected = []
     for block in scores:
         eval_rows = [row for row in block["evaluation_rows"] if row["market_block"] != omit]
         if not eval_rows:
             continue
-        if refit:
+        if omit in fit_markets.get(block["id"], ()):
             # Sensitivity publishes the deletion result, with no per-refit training ledger.
             anchor, winners, _ = _fit(outcomes, plan, block["fit_cutoff_ns"], omit, retain_ledger=False)
             eval_rows = _evaluate([outcomes[row["id"]] for row in eval_rows], anchor, winners)
@@ -186,7 +186,13 @@ def _uncertainty(scores, outcomes, plan, chunks, *, complete, refit):
     if not complete or len(chunks) < 3:
         return dict(assumptions, status="UNAVAILABLE", reason="COMPLETE_OUTER_ROSTER_AND_THREE_MARKET_BLOCKS_REQUIRED",
                     range=None, deletions=[])
-    deletions = [_deletion(scores, outcomes, plan, omit, refit=refit) for omit in chunks]
+    # Removing a market with no eligible training rows leaves the full fit intact.
+    fit_markets = {
+        block["id"]: {outcomes[row["origin_id"]]["market_block"] for row in block["training"]
+                      if row["status"] == "MATURE_COMMON_BANK"}
+        for block in scores
+    } if refit else {}
+    deletions = [_deletion(scores, outcomes, plan, omit, fit_markets=fit_markets) for omit in chunks]
     values = [row["full_origin_signed_gap"] for row in deletions]
     defined = all(value is not None for value in values)
     return dict(assumptions, status="OBSERVED" if defined else "UNAVAILABLE",

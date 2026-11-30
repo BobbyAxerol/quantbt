@@ -65515,6 +65515,25 @@ catalog policy, original evidence and independent gates remain open.
 [Runtime guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-forecast-reliability-110.json)
 
+**Phase 9 inactive cross-fit deletions.** Steps 41 and 45 retain
+both deletion rosters and the main-fit training ledger. The refit
+branch reuses an outer fit when the omitted market contributed no
+mature common-bank rows. It still removes that market's evaluation
+origins. The two registered synthetic reports match byte for byte.
+Refits fall from 40 to 28 on 36 origins and from 444 to 342 on 240
+origins. The 23 source tests include a block with immature and failed
+rows at its first cutoff and a mature unknown-state row later. Test
+cleanup verifies 17 pins and reclaims 917,504 tmpfs bytes. The lane
+uses one worker, 512 MiB RSS, 120 seconds per command, 16 MiB scratch,
+2 MiB retained and a 5 GiB reserve.
+
+Q121 `/112` seals a disjoint recorded working-spot reduction during
+this slice. RI owns the cross-fit calculation and needs the installed
+rerun on the next composition. Statistical procedure qualification
+and live workload parity retain their evidence and authorization gates.
+[Existing cross-fit qualification](../docs/upgrades/ri/ri-full-closure-p06-crossfit.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-crossfit-inactive-deletions-111.json)
+
 <a id="ri-full-closure-p10"></a>
 #### Phase 10 — RI-11 installed dossiers, six pilots and independent usability
 
