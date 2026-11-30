@@ -61820,7 +61820,9 @@ every pilot arm. Revert to the qualified named protection policy for future runs
 **Status and goal.** `PROPOSED / AWAITING_OWNER_APPROVAL` for
 `oma-09-11-portfolio-risk-sdk`. The [approval package](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md)
 defines one approval, W1–W7 and the fixtures, owners and limits for three phase exits.
-Execution depends on the [OMA-06–08 closeout](#oma-06-08-goal). Follow the
+The owner may approve the full package before entry. Execution depends on the
+[OMA-06–08 closeout](#oma-06-08-goal), with OMA-06 locally closed, OMA-07 in
+progress and OMA-08 waiting at the approval checkpoint. Follow the
 [detailed guide](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma16)
 and [acceptance register](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17)
 with phase-qualified evidence and namespaced acceptance IDs.
@@ -61831,7 +61833,7 @@ with phase-qualified evidence and namespaced acceptance IDs.
 | [OMA-09](#oma-09) | Account and package eligibility, contention and committed reconciliation through signed readback. Requires OMA-03/04/06/07/08, applicable OMA-05 and Q121-04/11/12/14. [Scope, WPs and exit](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md#goi-oma-09) |
 | [OMA-10](#oma-10) | Risk trigger to cancel/partial/stall/terminal accounting on supported channels. Follow OMA-09 and verify OMA-03/04/07, applicable OMA-05/09 and Q121-05/07/12. [Scope, WPs and exit](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md#goi-oma-10) |
 | [OMA-11](#oma-11) | Stable SDK, typed opt-ins, canonical metrics/telemetry and causal WFO/RI/APF reads with default-off counters. Follow OMA-09/10 and verify applicable Q121-13…16 and RI reader contracts. [Scope, WPs and exit](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md#goi-oma-11) |
-| Goal closeout | Three phase exits, exact source/two-wheel regression, affected readback, retained evidence, verified cleanup and local commits. Submit [OMA-12](#oma-12) for independent review separately. |
+| Goal closeout | Three phase exits, exact source/two-wheel regression, affected readback, retained evidence, verified cleanup of goal-owned scratch and local commits. Submit [OMA-12](#oma-12) for independent review separately. |
 
 **Approval boundary and resources.** One approval admits in-scope implementation,
 gap repair and affected regression for all three phases once dependencies pass.
@@ -61844,9 +61846,13 @@ evidence, extra resources, cross-branch integration and promotion require their
 own decisions. [Budget and approval text](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md#duyet-goal)
 
 **Journal and review.** Recheck Q121 and RI across files, symbols, clock/schema,
-population and rights before each phase, shared edit and commit. Report each
-phase, preserve failed attempts, append JSON and Markdown receipts, and follow
-the [journal contract](#oma-journal-contract) and [cleanup gate](#oma-resource-cleanup).
+population and rights before each phase, shared edit and commit. The proposal's
+checkpoint records the sealed Q121 `/121`, pending `/122` and RI installed
+readbacks, including the working-order handoff vs synthetic STP overlap and
+owner-specific tests. Report and commit each phase, then start the next approved
+phase when its dependency passes. Preserve failed attempts, append JSON and Markdown
+receipts, and follow the [journal contract](#oma-journal-contract) and
+[cleanup gate](#oma-resource-cleanup).
 Link each open item to owner, impact, actual evidence and closure test. Complete
 in-scope remedies under the same approval. Mandatory unresolved gates keep the
 phase open. Preserve the exact candidate, raw outcomes and rollback artifacts.
@@ -61897,7 +61903,7 @@ physical accounts. Keep APF mixture and joint-account evidence distinct.
 inventory, pending hedge and remaining obligations at their own clocks. Separate matched
 ratio, accounting transaction and settlement finality.
 
-**Tests / Acceptance.** PAK-01…08, INT-05…07, COR-03/05/06/15, END-07/R1M-04/05 plus
+**Tests / Acceptance.** PAK-01…08, INT-03…08, COR-03/05/06/15, END-07/R1M-04/05 plus
 Q121 atomic, joint-risk, leg/carry and affected RI-09/10 controls.
 
 **Charts / Researcher Output.** Package graph and scoped cash, reserve, completed legs,
@@ -61920,8 +61926,9 @@ source remain gated. Q121 owns physical/FFI gaps and RI owns signed reader parit
 
 **Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
 Record the exact expected and actual evidence for each WP and exit gate, outstanding
-items with owners and the named next decision. Complete in-scope closeout under
-the phase approval, then submit the next phase when review-ready.
+items with owners and the named next decision. Complete in-scope closeout,
+report and commit, then continue to OMA-10 when its dependency passes under the
+approved goal.
 
 **Commit Boundary / Rollback.** Keep prior package and replay contract identities and
 signed ledgers. Already-committed fills and obligations retain their provenance.
@@ -61973,7 +61980,7 @@ for broader native, async, FX and profile claims.
 eligibility, actual reduction, fee and terminal obligation retain separate references.
 Use risk-action-specific and partial solvency checks.
 
-**Tests / Acceptance.** LIQ-01…08, R1M-06…08, COR-07/08/13/14 and affected Q121
+**Tests / Acceptance.** LIQ-01…08, INT-04/08, R1M-06…08, COR-07/08/13/14 and affected Q121
 maintenance, native output/fee boundary, funded history and restore controls.
 
 **Charts / Researcher Output.** Risk-action timeline linking breach, channel, actual
@@ -61997,8 +62004,9 @@ venue owners pending proof.
 
 **Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
 Record the exact expected and actual evidence for each WP and exit gate, outstanding
-items with owners and the named next decision. Complete in-scope closeout under
-the phase approval, then submit the next phase when review-ready.
+items with owners and the named next decision. Complete in-scope closeout,
+report and commit, then continue to OMA-11 when its dependency passes under the
+approved goal.
 
 **Commit Boundary / Rollback.** Restore an earlier eligible versioned route and prior
 artifact by identity. Preserve all completed postings and deficit evidence.
@@ -62050,8 +62058,10 @@ behavior per supported route.
 data work. Archive analysis performs zero engine replay. Fine audit or selection gets
 its own run/metric identity when semantics change.
 
-**Tests / Acceptance.** ECOA-01…08, END-01…08, MET-01…06, SDK-02…15 and COR-12/14/16
-plus affected Q121 evaluator and RI reader/parity checks.
+**Tests / Acceptance.** ECOA-01…08, INT-10…12, END-01…08, MET-01…06, SDK-02…15 and
+COR-12/14/16 plus affected Q121 evaluator and RI reader/parity checks. INT-12
+requires local producer/reader compatibility here and integrated qualification
+in OMA-12. WFO regressions use frozen synthetic candidates, seed and schedule.
 
 **Charts / Researcher Output.** Canonical MDD grid, capital-time and
 actual/working/projected results with scope, flow and as-of lineage. Shortlist and loss
@@ -62075,8 +62085,9 @@ Endpoint/RI owners keep these gates open.
 
 **Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
 Record the exact expected and actual evidence for each WP and exit gate, outstanding
-items with owners and the named next decision. Complete in-scope closeout under
-the phase approval, then submit the next phase when review-ready.
+items with owners and the named next decision. Complete in-scope closeout,
+report and commit, then run the three-phase closeout and submit OMA-12 for
+separate approval.
 
 **Commit Boundary / Rollback.** Keep the previous public default and old artifact
 readers. Disable the named optional contract without changing previously committed
