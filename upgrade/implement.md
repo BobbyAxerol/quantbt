@@ -70096,6 +70096,19 @@ owns original custody and Phase 12 owns the consumer proof.
 [Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-working-order-handoff-122.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-working-order-handoff-122.json)
 
+**Phase 2 custody inventory exit through /122.** Steps 9–10
+verify the authenticated `fd80034` publication against
+/121. The projection has 542,125 paths. The layer adds
+166 paths, changes 41 and
+removes 0. None of these events touches known
+original gaps. The 15,988 missing and 3
+changed originals retain 15,927 distinct expected
+digests and 0 repository
+metadata aliases. Custodians own recovery or signed disposition.
+RI rechecks 16 local pins with zero scratch, original
+payload reads or independent looks.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-122.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
