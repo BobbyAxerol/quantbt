@@ -5414,6 +5414,88 @@
         "cleanup.scratch": 0,
         "authority_preflight_open.owner": "Q121"
       }
+    },
+    "q121-117-ri-foreign-claim-evidence": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-handoff-product-claim-fx-117.json",
+      "receipt_sha256": "ee86deda89114cfc6f5a77eb4af6170fd67fdb7a8913027d13d01be4f8f79c45",
+      "receipt_commit": "664b2237ca36bf3946a2690828e494638a833af3",
+      "source_artifact_pins": {
+        "q121": "377d983edab31eb91224482aa291f88c70f9166e",
+        "prior_q121": "0f3b018a6e9837ffebfb5242fb0758748f70bf42",
+        "native_wheel_sha256": "c66d1f96520d0b351ab8b0806d928014e8e0a7d9c480e5cf14baed8f1b6ff9d2"
+      },
+      "path": "Q121 /117 foreign claim and detached cash evidence",
+      "contract_profile": "Recorded product claims with original FX and actual suffix receipts",
+      "data_role": "Sealed local producer source and installed evidence",
+      "oracle": "Independent physical long/short claims, conversion receipt gates and detached opening scopes",
+      "observed": "97 selected producer cases per role. Six packets and four sealed restore results. Exact production artifacts reused from /116.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "tests.qualified-source.passed": 97,
+        "tests.direct-wheel.passed": 97,
+        "tests.sdist-wheel.passed": 97,
+        "evidence_prior_overlap": 64,
+        "additional_retained_case_ids": 23,
+        "stored_packets": 6,
+        "qualified_roles_reused": true,
+        "new_financial_executions": 0,
+        "new_restore_executions": 0,
+        "holdout_looks": 0
+      }
+    },
+    "q121-117-ri-custody": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-117.json",
+      "receipt_sha256": "1325ffa930c9a39fd583a1aa114aa478d5f35ea57dba7eb56cd821f09202ff40",
+      "receipt_commit": "539e68fe78adbe99128b66af34cd6b1a7ff5f2fe",
+      "source_artifact_pins": {
+        "q121": "377d983edab31eb91224482aa291f88c70f9166e",
+        "prior_q121": "0f3b018a6e9837ffebfb5242fb0758748f70bf42"
+      },
+      "path": "Inherited metadata after /117 foreign claim extension",
+      "contract_profile": "Content-addressed Q121 custody",
+      "data_role": "Admitted archive metadata only",
+      "oracle": "Exact prior digest index, sole successor and original gap roster",
+      "observed": "541354 projected paths. All 15991 original gaps persist. Custodians own receipts and disposition.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "index_paths": 541354,
+        "missing_paths": 15988,
+        "changed_paths": 3,
+        "recovered_paths": 0,
+        "external_file_reads": 0,
+        "alias_payload_reads": 0
+      }
+    },
+    "q121-117-ri-exact-evidence-carry": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-evidence-fx-117.json",
+      "receipt_sha256": "1f91d924dbd1736e0740839ed0040ae1ce9922b997bec5be2192aae509b4ec89",
+      "receipt_commit": "440a64bdce15c78e0b246abb8dfd60e891fb308b",
+      "source_artifact_pins": {
+        "q121": "377d983edab31eb91224482aa291f88c70f9166e",
+        "candidate": "99cf4a288fa5aeffd9be137aa60e0c3f3c782fd7",
+        "installed_candidate": "8251fb9482556896247ea24adcde9a8e24c16709"
+      },
+      "path": "RI-12 /117 installed evidence carry-forward",
+      "contract_profile": "Exact source and fixture continuity",
+      "data_role": "Pinned composed source, carried installed and archived native tuples",
+      "oracle": "Source, package, fixture and JUnit hash equivalence over an evidence-only producer successor",
+      "observed": "202 verified reader cases per role remain bound to the installed /116 candidate. The /117 source candidate has exact carried package and fixture inputs.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "carried_reader_cases_per_role": 202,
+        "producer_selected_cases_per_role": 97,
+        "source_pins": 827,
+        "reader_fixtures": 40,
+        "claim_fixtures": 16,
+        "invalid_authority_admissions": 12,
+        "new_account_runs": 0,
+        "new_restores": 0,
+        "new_reader_runs": 0,
+        "holdout_looks": 0,
+        "independent_outcome_reads": 0,
+        "open_signoffs": 29,
+        "ready_for_release": false
+      }
     }
   },
   "requirements": [
@@ -8085,7 +8167,9 @@
         "q121-115-ri-bindings",
         "q121-116-ri-producer",
         "q121-116-ri-installed",
-        "q121-116-ri-bindings"
+        "q121-116-ri-bindings",
+        "q121-117-ri-foreign-claim-evidence",
+        "q121-117-ri-exact-evidence-carry"
       ],
       "open_items": {
         "owners": [
@@ -8391,7 +8475,9 @@
         "q121-115-ri-producer",
         "q121-115-ri-custody",
         "q121-116-ri-producer",
-        "q121-116-ri-custody"
+        "q121-116-ri-custody",
+        "q121-117-ri-foreign-claim-evidence",
+        "q121-117-ri-custody"
       ],
       "open_items": {
         "owners": [
@@ -11445,7 +11531,8 @@
         "q121-87-recorded-risk-and-collateral-continuity",
         "q121-88-invalidated-fx-source-and-restore",
         "ri-116-stage-chronology-source",
-        "q121-116-ri-stage-installed"
+        "q121-116-ri-stage-installed",
+        "q121-117-ri-exact-evidence-carry"
       ],
       "open_items": {
         "owners": [
@@ -11496,7 +11583,9 @@
         "q121-113-ri-installed",
         "q121-114-ri-installed",
         "q121-115-ri-installed",
-        "q121-116-ri-installed"
+        "q121-116-ri-installed",
+        "q121-117-ri-foreign-claim-evidence",
+        "q121-117-ri-exact-evidence-carry"
       ],
       "open_items": {
         "owners": [
@@ -12089,7 +12178,8 @@
         "q121-114-ri-installed",
         "q121-115-ri-installed",
         "q121-116-ri-installed",
-        "q121-116-ri-stage-installed"
+        "q121-116-ri-stage-installed",
+        "q121-117-ri-exact-evidence-carry"
       ],
       "open_items": {
         "owners": [

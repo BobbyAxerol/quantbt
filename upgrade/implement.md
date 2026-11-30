@@ -69324,6 +69324,23 @@ workload, independent and delivery gates remain open.
 [Evidence carry-forward report](../docs/upgrades/ri/ri-full-closure-p12-evidence-fx-117.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-evidence-fx-117.json)
 
+**Phase 12 /117 delivery register refresh.** Step 58 verifies
+216 requirements, 182 receipts and 1,266 literal assertions.
+Three receipts bind the sealed FX evidence, inherited custody
+and exact installed carry-forward. The `99cf4a2` source
+candidate and executed `8251fb9` installed candidate retain
+their separate identities. The 210 scoped and six unestablished
+rows and 29 open delivery signoffs keep their dispositions.
+
+The 541,354-path custody projection retains all 15,991
+original gaps. Q121 owns the missing-authority component
+expiry defect. Source owners retain original account, actor
+and matched workload evidence. RI-F has ten absent bindings
+and zero independent looks. Final owner freeze, CI, merge and
+release remain gated. This scoped refresh verifies carried
+artifacts and does no new economic or independent work.
+[Updated machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-117-fx.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
