@@ -5784,6 +5784,62 @@
         "cleanup.scratch": 0,
         "authority_preflight_open.owner": "Q121"
       }
+    },
+    "ri-119-lifecycle-budget-source": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p09-native-lifecycle-catalog-budget.json",
+      "receipt_sha256": "982f783b780449f371c428ba16507f6158ea7dda5800b73195e9c4cea179feba",
+      "receipt_commit": "349a49fbb9ae4cd619254b29f4eb160655c5b5bc",
+      "source_artifact_pins": {
+        "q121": "9b72c21047ca31b3e770733f15a966af27998471",
+        "ri": "349a49fbb9ae4cd619254b29f4eb160655c5b5bc"
+      },
+      "path": "RI native lifecycle aggregate and per-file input byte limits",
+      "contract_profile": "Public retained mechanism lifecycle",
+      "data_role": "Synthetic granted lifecycle and auxiliary evidence",
+      "oracle": "Typed refusal before rehash and exact preserved accepted report bytes",
+      "observed": "Two source failures reproduced; 40 passing cases after the whole-catalog cap.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "regression.red.passed": 1,
+        "regression.red.failed": 2,
+        "regression.green.passed": 40,
+        "regression.over_limit": [
+          "per_source",
+          "aggregate"
+        ],
+        "regression.at_limit": "BYTE_IDENTICAL_TO_SELECTED_ONLY",
+        "regression.financial_executions": 0,
+        "regression.holdout_reads": 0,
+        "cleanup.scratch_remaining": 0
+      }
+    },
+    "ri-119-lifecycle-budget-installed": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-lifecycle-budget-119.json",
+      "receipt_sha256": "fcc8a034281863cc1ec083cce6c748e314c746c2ed4b99872d3d6fc9448face6",
+      "receipt_commit": "386ed643efbb443a5251c75a80a744c81dcc134d",
+      "source_artifact_pins": {
+        "q121": "9b72c21047ca31b3e770733f15a966af27998471",
+        "candidate": "366fd6c79ff6cae6f1462c43a2d1a07663336b0c",
+        "core_wheel_sha256": "ca76aa733372ea9eda16d7b87feb8a6d0adff9a6db6a10c5d344a7d3f4dd29da"
+      },
+      "path": "RI installed /119 native lifecycle byte limits",
+      "contract_profile": "Exact source/direct/sdist-derived consumer",
+      "data_role": "Synthetic reader regressions and prior native receipts on their original tuple",
+      "oracle": "218 ordered reader cases per role, exact wheels and 41 carried plus one additional fixture",
+      "observed": "The three new cases qualify only the affected read-side cap. Existing native evidence retains its original tuple.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "prior_reader_cases_per_role": 215,
+        "lifecycle_budget_cases_per_role": 3,
+        "reader_cases_per_role": 218,
+        "fixture_files": 42,
+        "unchanged_native_evidence.carried_only": true,
+        "unchanged_native_evidence.new_ingress_invocations": 0,
+        "unchanged_native_evidence.affected_producer_scope": 12,
+        "new_financial_executions": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch": 0
+      }
     }
   },
   "requirements": [
@@ -12225,7 +12281,9 @@
         "q121-111-ri-forecast",
         "q121-112-ri-crossfit",
         "ri-118-recovery-budget-source",
-        "ri-118-recovery-budget-installed"
+        "ri-118-recovery-budget-installed",
+        "ri-119-lifecycle-budget-source",
+        "ri-119-lifecycle-budget-installed"
       ],
       "open_items": {
         "owners": [
@@ -12495,7 +12553,8 @@
         "q121-117-ri-apf-bridge-installed",
         "q121-118-ri-installed-claims",
         "ri-118-recovery-budget-installed",
-        "q121-119-ri-installed-receipts"
+        "q121-119-ri-installed-receipts",
+        "ri-119-lifecycle-budget-installed"
       ],
       "open_items": {
         "owners": [

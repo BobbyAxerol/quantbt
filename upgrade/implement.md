@@ -69698,6 +69698,17 @@ zero. The original and release gates remain open.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-lifecycle-budget-119.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-lifecycle-budget-119.json)
 
+**Phase 12 /119 lifecycle budget delivery register.** Step 58
+checks 216 requirements, 194 receipts and 1,386 literal pointers.
+The admitted source and installed receipts add bounded read-side
+evidence for `V12-59` and `V12-64`. Classifications stay at 210
+scoped and six unestablished. Custody still has 15,988 missing
+and three changed originals. RI-F has ten open bindings, zero
+looks and zero independent outcome reads. Q121 owns the expiry
+component guard and RI-12 owns the downstream rerun. All 29
+signoffs and the separate approval for steps 59–60 remain open.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-lifecycle-budget-119.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
