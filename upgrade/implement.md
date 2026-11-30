@@ -68568,6 +68568,25 @@ with zero staging. A01, A04, A06, full `INT-02` and `V11-01` still
 need the exact producers or authorized dispositions.
 [Source binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-112.json)
 
+**Phase 12 /112 booking continuity qualification.** Candidate
+`1f68ae7` composes the same sealed Q121 terminal and RI `cd65e5c`.
+Only `confirmation.py` changes among 827 package inputs. The exact
+sdist and both offline wheel roles bind that source and both wheel
+digests match. The two wheel installations and source each pass the
+171-case roster. It preserves 158 read-only cases and adds all 13
+fixture ledger cases. Three CLI children per role load the respective
+exact package. The native ingress evidence stays with its original
+`0f603ea` tuple. This check dispatches zero financial work and reads
+zero independent outcomes. Static, build and reader cleanup recover
+118,145,024 tmpfs bytes and leave all staging mounts inactive.
+
+Q121 retains `/112` as its sealed source. OMA `fb61e6a` owns its
+separate /111 runtime and deferred-evidence closeout. The Q121–RI
+and Q121–OMA plan previews pass and RI–OMA retains the known append
+conflict. The RI-F authoritative store, original bindings, actual
+look and delivery approvals remain owner-gated.
+[Installed booking continuity receipts](../docs/upgrades/ri/ri-full-closure-p12-booking-continuity-112.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
