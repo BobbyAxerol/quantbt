@@ -67893,6 +67893,16 @@ package and affected downstream checks. Runtime and final gates
 remain open.
 [Static /106 receipt](../docs/upgrades/ri/ri-full-closure-p12-static-modeled-own-match-106.json)
 
+**Phase 12 /106 offline package exit.** The sdist and two wheel
+roles for `ad926cf` match all 825 package member digests. Wheel
+bytes agree exactly and each wheel has 830 RECORD rows. The
+independent build from sdist uses the exact retained archive.
+The exit rechecked 42 files and retired only the admitted scratch.
+The two private staging mounts are inactive. RI owns the
+installed source and descriptor checks. The fresh runtime and
+final gates remain open.
+[Offline /106 package receipt](../docs/upgrades/ri/ri-full-closure-p12-packages-modeled-own-match-106.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
