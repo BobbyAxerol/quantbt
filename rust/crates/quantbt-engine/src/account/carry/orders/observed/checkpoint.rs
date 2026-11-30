@@ -120,7 +120,10 @@ impl CarrySessionV1 {
                     operation.causation_id = Some(event.event_id);
                     if previous != member.previous || group_first != first.report.id || usize::from(count) != group.members.len()
                         || frontier != group.frontier || member.report.economic_ordinal.is_some()
-                        || member.operation.causation_id.is_some() || source != row.report
+                        || (member.operation.causation_id.is_some()
+                            && (!matches!(event.action, CarryActionV1::Order(OrderActionV1::ObservedCorrectionBatch(_)))
+                                || self.modeled_correction_authority_v3(&operation)? != member.operation.causation_id))
+                        || source != row.report
                         || owner.execution_operations.get(&key) != Some(&Some((operation.operation_id, target)))
                         || !matches!(owner.execution_operations.get(&(source.order.0, previous.0)),
                             Some(Some((_, root))) if *root == target)

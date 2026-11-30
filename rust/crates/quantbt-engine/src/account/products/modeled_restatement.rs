@@ -1,6 +1,7 @@
 //! Product metadata composes an existing native correction and claim journal.
 use super::*;
 use crate::account::{carry::*, native_currency::*};
+use std::collections::{BTreeMap, BTreeSet};
 
 pub(crate) struct ModeledCorrectionPacketV3 {
     pub preview: FinancialPreviewV1,
@@ -13,37 +14,84 @@ impl CarrySessionV1 {
         &self, op: &FinancialOperationV1, mode: FinancialAdmissionV1,
     ) -> FinancialResult<Option<ModeledCorrectionPacketV3>> {
         if self.modeled_correction_authority_v3(op)?.is_none() { return Ok(None); }
-        let FinancialOperationKindV1::Correction { replacement, .. } = &op.kind else {
+        let key = self.modeled_product_position(op)?;
+        let preview = self.account.preview_modeled_correction_v3(op, key, mode, FinancialFaultV1::None)?;
+        let (preview, state, tail) = self.reprice_modeled_claims(preview, &BTreeMap::from([(key, op)]), mode)?;
+        let mut operations = vec![op.clone()];
+        operations.extend(tail);
+        Ok(Some(ModeledCorrectionPacketV3 { preview, state, operations }))
+    }
+
+    pub(crate) fn prepare_modeled_product_correction_group_v3(
+        &self, corrections: &[FinancialOperationV1], reservations: &[FinancialOperationV1],
+    ) -> FinancialResult<Option<(FinancialPreviewV1, CarryStateV1)>> {
+        let mut owners = BTreeMap::new();
+        for op in corrections {
+            if self.modeled_correction_authority_v3(op)?.is_some() {
+                // The last authorized member for a physical position names
+                // the claim tail. Every fill root remains linked to the batch.
+                owners.insert(self.modeled_product_position(op)?, op);
+            }
+        }
+        if owners.is_empty() { return Ok(None); }
+        let preview = self.account.preview_modeled_correction_group_v3(corrections, owners.keys().copied().collect())?;
+        let (preview, state, _) = self.reprice_modeled_claims(preview, &owners, FinancialAdmissionV1::RecordedFact)?;
+        let preview = self.account.extend_modeled_group_reservations_v3(preview, reservations)?;
+        Ok(Some((preview, state)))
+    }
+
+    fn modeled_product_position(&self, operation: &FinancialOperationV1) -> FinancialResult<PositionKeyV1> {
+        let FinancialOperationKindV1::Correction { replacement, .. } = &operation.kind else {
             return Err(FinancialErrorV1::UnsupportedCorrection);
         };
         let FinancialOperationKindV1::PositionFill { account, instrument, .. } = replacement.kind else {
             return Err(FinancialErrorV1::UnsupportedCorrection);
         };
-        let key = (account, instrument);
         let p = self.state.products.profiles.get(&instrument).ok_or(FinancialErrorV1::UnsupportedCorrection)?;
         if !self.state.products.managed.contains(&instrument) || replacement.economic_at >= p.last_trade {
             return Err(FinancialErrorV1::UnsupportedCorrection);
         }
-        let preview = self.account.preview_modeled_correction_v3(op, key, mode, FinancialFaultV1::None)?;
+        Ok((account, instrument))
+    }
+
+    fn reprice_modeled_claims(
+        &self, preview: FinancialPreviewV1, owners: &BTreeMap<PositionKeyV1, &FinancialOperationV1>,
+        mode: FinancialAdmissionV1,
+    ) -> FinancialResult<(FinancialPreviewV1, CarryStateV1, Vec<FinancialOperationV1>)> {
         let positions = self.account.modeled_settlement_positions_v3(&preview)?;
         if positions.is_empty() { return Err(FinancialErrorV1::UnsupportedCorrection); }
         let mut state = self.state.clone();
-        // Feed native pre-fill positions through the existing product basis
-        // owner. This also covers additions/reversals after earlier variation.
-        let changed_at = state.products.position_changed_at.get(&key).copied();
-        state.products.trade_basis.insert(key, self.account.opening.positions.get(&key).map_or(0.0, |pos| pos.average_entry));
-        for (fill, before) in self.account.modeled_fill_positions_v3(&preview)? {
-            self.update_trade_basis_from_position(&mut state, fill, *before)?;
+        // The original economic ordering remains in the native position replay.
+        for key in owners.keys() {
+            state.products.trade_basis.insert(*key, self.account.opening.positions.get(key)
+                .map_or(0.0, |position| position.average_entry));
         }
-        if let Some(at) = changed_at { state.products.position_changed_at.insert(key, at); }
-        else { state.products.position_changed_at.remove(&key); }
+        for (fill, before) in self.account.modeled_fill_positions_v3(&preview)? {
+            if let FinancialOperationKindV1::PositionFill { account, instrument, .. } = fill.kind
+                && owners.contains_key(&(account, instrument))
+            {
+                self.update_trade_basis_from_position(&mut state, fill, *before)?;
+            }
+        }
+        for key in owners.keys() {
+            if let Some(&at) = self.state.products.position_changed_at.get(key) {
+                state.products.position_changed_at.insert(*key, at);
+            } else {
+                state.products.position_changed_at.remove(key);
+            }
+        }
         let mut ordinal = self.account.next_modeled_claim_ordinal_v3()?;
-        let mut operations = vec![op.clone()];
+        let mut tail = Vec::with_capacity(positions.len());
+        let mut revised_owners = BTreeSet::new();
         for (root_id, before) in positions {
             let root = self.account.applied.get(root_id).ok_or(FinancialErrorV1::UnsupportedCorrection)?;
-            let FinancialOperationKindV1::PositionSettlement { price, payout, close, .. } = root.kind else {
+            let FinancialOperationKindV1::PositionSettlement { account, instrument, price, payout, close, .. } = root.kind else {
                 return Err(FinancialErrorV1::UnsupportedCorrection);
             };
+            let key = (account, instrument);
+            let op = owners.get(&key).ok_or(FinancialErrorV1::UnsupportedCorrection)?;
+            let p = self.state.products.profiles.get(&instrument).ok_or(FinancialErrorV1::UnsupportedCorrection)?;
+            revised_owners.insert(key);
             let settlement = root.correlation_id;
             let claim = state.products.claims.get_mut(&settlement).ok_or(FinancialErrorV1::UnsupportedCorrection)?;
             if (claim.account, claim.instrument, claim.currency) != (account, instrument, payout.currency)
@@ -64,7 +112,7 @@ impl CarrySessionV1 {
                 .ok_or(FinancialErrorV1::Capacity)?;
             ordinal = ordinal.checked_add(1).ok_or(FinancialErrorV1::Capacity)?;
             let revision = claim.revision.checked_add(1).ok_or(FinancialErrorV1::Overflow)?;
-            operations.push(FinancialOperationV1 { operation_id: id, source_event_id: id,
+            tail.push(FinancialOperationV1 { operation_id: id, source_event_id: id,
                 causation_id: Some(op.operation_id), correlation_id: settlement,
                 economic_at: op.available_at, available_at: op.available_at, definition_revision: 0,
                 revision, fees: vec![], reservation: None,
@@ -77,7 +125,10 @@ impl CarrySessionV1 {
             claim.remaining = remaining;
             claim.revision = revision;
         }
-        let preview = self.account.extend_modeled_correction_v3(preview, &operations[1..], mode)?;
-        Ok(Some(ModeledCorrectionPacketV3 { preview, state, operations }))
+        if revised_owners.len() != owners.len() {
+            return Err(FinancialErrorV1::UnsupportedCorrection);
+        }
+        let preview = self.account.extend_modeled_correction_v3(preview, &tail, mode)?;
+        Ok((preview, state, tail))
     }
 }

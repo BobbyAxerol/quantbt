@@ -700,3 +700,12 @@ capacity. Both margin laws verify historical fill and claim restatement
 with actual funding, compensation and FX. General imported rights,
 cross-order product restatement and broader execution remain open.
 [Report](PRODUCT_ORDER_EXPIRY_RETIREMENT_REPORT.md) and [result](product_order_expiry_retirement_result.json).
+
+### Recorded product claim correction batches /116
+
+R1, R2, R2B, R3, R4, R5, R8 and R10 advance through distinct linear
+physical owners under one correction event. Both claim tails are derived
+from the single revised journal. Paid settlement and observed funding
+hold their original attribution and each actual receipt gates closure.
+General currency, import, product and execution compositions remain open.
+[Report](PRODUCT_CLAIM_CORRECTION_BATCH_REPORT.md) and [result](product_claim_correction_batch_result.json).

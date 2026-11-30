@@ -16,7 +16,7 @@ impl FinancialAccountV1 {
             return Err(FinancialErrorV1::UnsupportedCorrection);
         }
         if matches!(op.kind, K::ModeledSettlementRevisionV3 { .. })
-            && journal.settlement_reprice_key != Some((account, instrument)) {
+            && !journal.settlement_reprice_keys.contains(&(account, instrument)) {
             return Err(FinancialErrorV1::UnsupportedCorrection);
         }
         self.validate_position(account, instrument)?;

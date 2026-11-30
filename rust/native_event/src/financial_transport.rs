@@ -35,6 +35,7 @@ const CAPABILITIES: &[&str] = &[
     "order_recorded_gross_linear_product_risk_v1",
     "order_recorded_gross_linear_product_restatement_v1",
     "order_recorded_linear_product_expiry_retirement_v1",
+    "order_recorded_product_claim_correction_batch_v1",
     "order_raw_correction_authority_v1",
     "financial_risk_v1",
     "order_execution_v1",

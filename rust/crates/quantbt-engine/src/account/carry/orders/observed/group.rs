@@ -157,7 +157,10 @@ impl CarrySessionV1 {
         let mut members = Vec::with_capacity(group.members.len());
         for member in &group.members {
             let mut report = member.report;
-            if report.economic_ordinal.is_some() || member.operation.causation_id.is_some()
+            let authored = member.operation.causation_id.is_some();
+            if report.economic_ordinal.is_some() || (authored
+                && (!matches!(event.action, CarryActionV1::Order(OrderActionV1::ObservedCorrectionBatch(_)))
+                    || self.modeled_correction_authority_v3(&member.operation)?.is_none()))
                 || (report.times.available.0, report.times.received.0) != (event.available_at, event.received_at)
             {
                 return Err(invalid());

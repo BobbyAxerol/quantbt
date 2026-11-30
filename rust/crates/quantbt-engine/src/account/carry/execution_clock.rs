@@ -185,7 +185,7 @@ impl CarrySessionV1 {
                 source = candidates.iter().filter(|(id, original, grouped)| {
                     if *grouped {
                         let mut member = body.clone();
-                        member.causation_id = None;
+                        member.causation_id = original.causation_id;
                         body.causation_id == Some(*id) && **original == member
                     } else {
                         **original == body

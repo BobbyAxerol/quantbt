@@ -45,7 +45,7 @@ pub struct FinancialAccountV1 {
 
 pub(crate) struct FinancialJournalV1 {
     // Transient, private V3 composition context. No checkpoint layout change.
-    pub settlement_reprice_key: Option<PositionKeyV1>,
+    pub settlement_reprice_keys: BTreeSet<PositionKeyV1>,
     pub settlement_positions: Vec<(u64, FinancialPositionV1)>,
     pub restated_fill_positions: Vec<(FinancialOperationV1, FinancialPositionV1)>,
     pub restated_unfunded_spot_fills: Vec<u64>,
@@ -223,6 +223,13 @@ impl FinancialAccountV1 {
         reservation_adjustments: &[FinancialOperationV1],
         fault: FinancialFaultV1,
     ) -> FinancialResult<FinancialPreviewV1> {
+        self.preview_correction_group_with_keys(corrections, reservation_adjustments, BTreeSet::new(), fault)
+    }
+
+    pub(super) fn preview_correction_group_with_keys(
+        &self, corrections: &[FinancialOperationV1], reservation_adjustments: &[FinancialOperationV1],
+        settlement_reprice_keys: BTreeSet<PositionKeyV1>, fault: FinancialFaultV1,
+    ) -> FinancialResult<FinancialPreviewV1> {
         if self.poisoned {
             return Err(FinancialErrorV1::Poisoned);
         }
@@ -249,6 +256,7 @@ impl FinancialAccountV1 {
             return Err(FinancialErrorV1::InvalidInput("unknown cause"));
         }
         let mut journal = FinancialJournalV1::new(self.retention, fault);
+        journal.settlement_reprice_keys = settlement_reprice_keys;
         let mut prior = self.history.iter().filter(|op| op.causation_id == Some(cause)).peekable();
         if prior.peek().is_some() {
             if !prior.eq(corrections.iter().chain(reservation_adjustments)) {
@@ -275,9 +283,12 @@ impl FinancialAccountV1 {
     }
 
     pub(crate) fn probe_after_correction_group(
-        &self, corrections: &[FinancialOperationV1], adjustments: &[FinancialOperationV1], probe: FinancialOperationV1,
+        &self, mut preview: FinancialPreviewV1, probe: FinancialOperationV1,
     ) -> FinancialResult<FinancialPreviewV1> {
-        let mut preview = self.preview_correction_group(corrections, adjustments, FinancialFaultV1::None)?;
+        if self.poisoned { return Err(FinancialErrorV1::Poisoned); }
+        if preview.owner != self.owner || preview.generation != self.generation {
+            return Err(FinancialErrorV1::StalePreview);
+        }
         self.extend_journal(&mut preview.journal, &[probe], FinancialAdmissionV1::RecordedFact, None)?;
         Ok(preview)
     }
@@ -659,7 +670,7 @@ fn count_original_nonzero_fills(
 impl FinancialJournalV1 {
     pub(super) fn new(retention: FinancialRetentionV1, fault: FinancialFaultV1) -> Self {
         Self {
-            settlement_reprice_key: None,
+            settlement_reprice_keys: BTreeSet::new(),
             settlement_positions: Vec::new(),
             restated_fill_positions: Vec::new(),
             restated_unfunded_spot_fills: Vec::new(),

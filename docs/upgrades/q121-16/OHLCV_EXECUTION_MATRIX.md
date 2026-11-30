@@ -1,5 +1,13 @@
 # Current OHLCV execution and reporting matrix
 
+## Recorded product claim correction batches /116
+
+The Rust recorded-orders route admits separate product authorizations
+on members of one recorded correction batch. Native order quantities and
+dependent claims commit together, while observed funding and actual
+payments retain their original evidence. Client receipts still gate V6 closure.
+[Report](PRODUCT_CLAIM_CORRECTION_BATCH_REPORT.md) and [result](product_claim_correction_batch_result.json).
+
 ## Recorded linear product expiry and order retirement /115
 
 The Rust recorded-orders route accepts `expiry_retire_orders_v1` under

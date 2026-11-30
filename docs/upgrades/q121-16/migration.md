@@ -1,5 +1,16 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Recorded product claim correction batches /116
+
+Use `OrderExecutionRecordedCorrectionBatchV1` with one `ProductEvent`
+of kind `authorize_fill_restatement_v3` for each dependent correction.
+Name that event in the member operation's `causation_id` and preserve the
+original group order on retries. The typed handshake derives
+`order_recorded_product_claim_correction_batch_v1` when an authorization
+names a batch member. The audit joins the shared correction event with the
+individual authorization and claim-payment receipts.
+[Report](PRODUCT_CLAIM_CORRECTION_BATCH_REPORT.md) and [result](product_claim_correction_batch_result.json).
+
 ## Recorded linear product expiry and order retirement /115
 
 Use `ProductEvent.kind="expiry_retire_orders_v1"` with the ordinary

@@ -1,5 +1,12 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Recorded product claim correction batches /116
+
+A recorded batch can restate separately authorized linear futures claims
+with one native journal. The original fixing, paid cash, funding and
+physical-owner receipts have literal controls under isolated and pooled cross.
+[Report](PRODUCT_CLAIM_CORRECTION_BATCH_REPORT.md) and [result](product_claim_correction_batch_result.json).
+
 ## Recorded linear product expiry and order retirement /115
 
 The explicit expiry event closes the native position and its own recorded
@@ -43,9 +50,9 @@ acceptance remains open.
 ## Atomic financial corrections /110
 
 The native financial account can preview and commit a group of immutable
-actual corrections and its funded reserve adjustments together. The
-recorded-order lifecycle and client receipt for a grouped correction
-remain open.
+actual corrections and its funded reserve adjustments together. The /111
+and /114 certificates subsequently covered recorded-order lifecycle and
+client receipt for their admitted group profiles.
 [Report](ATOMIC_FINANCIAL_CORRECTIONS_REPORT.md) and [result](atomic_financial_corrections_result.json).
 
 ## Recorded cumulative restatement /109

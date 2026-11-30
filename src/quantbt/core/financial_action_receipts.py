@@ -238,7 +238,7 @@ def _direct_position_exits(pages, clock):
     return exits
 
 
-def _revised_product_totals(pages, operation_rows, operations, settlements, clock, events):
+def _revised_product_totals(pages, operation_rows, operations, settlements, clock, events, native):
     totals = {identity: (row['payout_count'], row['revision']) for identity, row in settlements.items()}
     revisions = {identity: row for identity, row in operations.items()
                  if row['kind'] == 'ModeledSettlementRevisionV3'}
@@ -250,6 +250,7 @@ def _revised_product_totals(pages, operation_rows, operations, settlements, cloc
     for row in pages.rows('account.cash_postings'):
         if row['operation_id'] in postings:
             postings[row['operation_id']].append(row)
+    batch_authorizations = None
     for identity, row in revisions.items():
         target = row['settlement_operation_id']
         settlement = settlements.get(target)
@@ -259,6 +260,17 @@ def _revised_product_totals(pages, operation_rows, operations, settlements, cloc
                 and correction['kind'] == 'Correction',
                 'native product claim revision lacks its original expiry or recorded fill correction')
         authorization = events.get(correction['causation_id'])
+        if correction['causation_id'] == root['event_id']:
+            # A shared execution event owns the monetary batch. The separate
+            # product trace preserves each original source authorization.
+            if batch_authorizations is None:
+                batch_authorizations = {}
+                for trace in native.product_trace_metadata.reshape(-1, 10):
+                    if int(trace[3]) == 9:
+                        operation, event = int(trace[4]), int(trace[0])
+                        require(operation not in batch_authorizations, 'ambiguous product correction authorization')
+                        batch_authorizations[operation] = event
+            authorization = events.get(batch_authorizations.get(correction['operation_id']))
         require(authorization is not None and authorization['actor'] == 'Exchange'
                 and authorization['phase'] == 'Observation'
                 and authorization['available_at'] == correction['available_at']
@@ -289,7 +301,7 @@ def _revised_product_totals(pages, operation_rows, operations, settlements, cloc
     return totals
 
 
-def _product_close_roots(pages, clock, events):
+def _product_close_roots(pages, clock, events, native):
     """Keep actual linear-expiry position reductions as account-level exits."""
     if 'carry.products.claims' not in pages.metadata()['sections']:
         return {}
@@ -299,7 +311,7 @@ def _product_close_roots(pages, clock, events):
                    if row['kind'] == 'PositionSettlement' and row['close']}
     if not settlements:
         return {}
-    totals = _revised_product_totals(pages, operation_rows, operations, settlements, clock, events)
+    totals = _revised_product_totals(pages, operation_rows, operations, settlements, clock, events, native)
     claims = {row['claim_id']: row for row in pages.rows('carry.products.claims')}
     profiles = {row['instrument']: row for row in pages.rows('carry.products.profiles') if row['kind'] == 'LinearFuture'}
     closed = {(row['account'], row['instrument']) for row in pages.rows('carry.products.closed')}
@@ -371,7 +383,7 @@ def collect_action_receipts(result, executed, pages, accounts):
             'complete native receipt roster required')
     events = {row['event_id']: row for row in clock.clock.events()}
     order_roots = _recorded_roots(pages, clock.clock)
-    product_roots = _product_close_roots(pages, clock.clock, events)
+    product_roots = _product_close_roots(pages, clock.clock, events, result.native)
     direct_exits = _direct_position_exits(pages, clock.clock)
     order_causes = {cause for cause, _ in order_roots}
     require(order_causes.isdisjoint(product_roots) and order_causes.isdisjoint(direct_exits)

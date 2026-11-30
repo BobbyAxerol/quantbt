@@ -6,6 +6,7 @@ RECORDED_RISK_CAPABILITY = "order_recorded_gross_risk_v1"
 RECORDED_LINEAR_PRODUCT_RISK_CAPABILITY = "order_recorded_gross_linear_product_risk_v1"
 RECORDED_LINEAR_PRODUCT_RESTATEMENT_CAPABILITY = "order_recorded_gross_linear_product_restatement_v1"
 RECORDED_LINEAR_PRODUCT_RETIREMENT_CAPABILITY = "order_recorded_linear_product_expiry_retirement_v1"
+RECORDED_PRODUCT_CLAIM_BATCH_CAPABILITY = "order_recorded_product_claim_correction_batch_v1"
 RECORDED_RISK_STATUS = "RECORDED_FACTS_WITH_COMMITTED_GROSS_MARGIN_V1"
 
 
@@ -152,8 +153,16 @@ def recorded_linear_product_risk_capabilities(request):
            for event in products.events):
         raise ValueError('recorded gross product risk requires ordinary linear futures expiry and payment')
     capabilities = (RECORDED_LINEAR_PRODUCT_RISK_CAPABILITY,)
-    if any(event.kind == 'authorize_fill_restatement_v3' for event in products.events):
+    authorizations = tuple(event for event in products.events if event.kind == 'authorize_fill_restatement_v3')
+    if authorizations:
         capabilities += (RECORDED_LINEAR_PRODUCT_RESTATEMENT_CAPABILITY,)
+        from .order_recorded import OrderExecutionRecordedCorrectionBatchV1
+        targets = {event.payload[0] for event in authorizations
+                   if type(event.payload) is tuple and len(event.payload) == 1 and type(event.payload[0]) is int}
+        if any(member.operation.operation_id in targets for report in orders.recorded_reports
+               if type(report) is OrderExecutionRecordedCorrectionBatchV1
+               for leg in report.legs for member in leg.members):
+            capabilities += (RECORDED_PRODUCT_CLAIM_BATCH_CAPABILITY,)
     if retires_orders:
         capabilities += (RECORDED_LINEAR_PRODUCT_RETIREMENT_CAPABILITY,)
     return capabilities

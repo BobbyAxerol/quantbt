@@ -157,9 +157,12 @@ impl CarrySessionV1 {
         for operation in corrections.iter().chain(reservations) {
             self.validate_financial_dependency(operation)?;
         }
-        let preview = self.account.preview_correction_group(corrections, reservations, FinancialFaultV1::None)?;
+        let (preview, mut state) = match self.prepare_modeled_product_correction_group_v3(corrections, reservations)? {
+            Some(prepared) => prepared,
+            None => (self.account.preview_correction_group(corrections, reservations, FinancialFaultV1::None)?,
+                self.state.clone()),
+        };
         let projected = preview.effects(&self.account)?;
-        let mut state = self.state.clone();
         self.bind_corrected_product_trade_basis(&mut state, corrections, Some(&projected));
         Ok(PreparedOrderFinancialV1 {
             preview, operation_effects: Vec::new(), state, clock_dispatches: self.clock.dispatched_count(),

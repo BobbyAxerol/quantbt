@@ -122,19 +122,18 @@ impl FinancialAccountV1 {
             // omitted only in this mathematical restatement lens, so a fact
             // caused by one must not be rejected as a new historical decision.
             fact.causation_id = None;
-            if let Some(key) = journal.settlement_reprice_key {
-                if matches!(fact.kind, FinancialOperationKindV1::PositionSettlement { account, instrument, .. }
-                    if (account, instrument) == key) {
-                    journal.settlement_positions.push((original.operation_id,
-                        restated.state.positions.get(&key).copied().unwrap_or_default()));
-                }
+            if let FinancialOperationKindV1::PositionSettlement { account, instrument, .. } = fact.kind
+                && journal.settlement_reprice_keys.contains(&(account, instrument))
+            {
+                journal.settlement_positions.push((original.operation_id,
+                    restated.state.positions.get(&(account, instrument)).copied().unwrap_or_default()));
             }
             let fact_key = match fact.kind {
                 FinancialOperationKindV1::PositionSettlement { account, instrument, .. }
                 | FinancialOperationKindV1::ModeledSettlementRevisionV3 { account, instrument, .. } => Some((account, instrument)),
                 _ => None,
             };
-            let modeled_key = fact_key.filter(|key| journal.settlement_reprice_key == Some(*key)
+            let modeled_key = fact_key.filter(|key| journal.settlement_reprice_keys.contains(key)
                 || self.history.iter().any(|op| matches!(op.kind,
                     FinancialOperationKindV1::ModeledSettlementRevisionV3 { account, instrument, .. }
                         if (account, instrument) == *key)));

@@ -1,5 +1,13 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Recorded product claim correction batches /116
+
+Verify a single recorded order batch with separate product authorizations
+and a single native fill-and-claim transaction. Preserve original funding,
+paid amounts, independent receipts and terminal remainders through fresh
+restore under isolated and pooled cross.
+[Report](PRODUCT_CLAIM_CORRECTION_BATCH_REPORT.md) and [result](product_claim_correction_batch_result.json).
+
 ## Recorded linear product expiry and order retirement /115
 
 Verify atomic native settlement, release and retirement for the explicit
@@ -44,9 +52,9 @@ The physical V6 witnesses cover isolated and pooled cross.
 
 Use one native financial preview for actual corrections to multiple roots
 with a shared source cause. Validate the final inventory, PnL and funding
-of reservation adjustments before committing. The record for this lane
-covers the financial-account boundary. The recorded-order group ingress
-and actual group receipt still need their own validation.
+of reservation adjustments before committing. This lane covers the
+financial-account boundary. The /111 and /114 certificates cover
+recorded-order ingress and actual receipts for their admitted groups.
 [Report](ATOMIC_FINANCIAL_CORRECTIONS_REPORT.md) and [result](atomic_financial_corrections_result.json).
 
 ## Recorded cumulative restatement /109

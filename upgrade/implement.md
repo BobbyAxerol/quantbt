@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Recorded product claim correction batches /116.**
+Bind individually authorized recorded corrections to one native
+multi-position preview and commit dependent claims with their order
+frontiers. Reconcile observed funding, paid settlement, atomic rejection
+and actual client receipts in both margin laws and fresh restore.
+[Report](../docs/upgrades/q121-16/PRODUCT_CLAIM_CORRECTION_BATCH_REPORT.md)
+and [result](../docs/upgrades/q121-16/product_claim_correction_batch_result.json).
+
 **Recorded linear product expiry and order retirement /115.**
 Atomically settle the position and release its recorded working holds
 when the supplied expiry explicitly retires its orders. Qualify the

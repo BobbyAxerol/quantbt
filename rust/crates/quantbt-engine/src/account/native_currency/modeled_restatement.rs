@@ -1,6 +1,7 @@
 //! One private preview for a fill correction and its modeled claim tail.
 //! The product owner supplies authority; the account keeps all numeric law.
 use super::{transaction::FinancialJournalV1, *};
+use std::collections::{BTreeMap, BTreeSet};
 
 impl FinancialAccountV1 {
     pub(crate) fn preview_modeled_correction_v3(
@@ -16,9 +17,15 @@ impl FinancialAccountV1 {
             return Err(FinancialErrorV1::UnsupportedCorrection);
         }
         let mut journal = FinancialJournalV1::new(self.retention, fault);
-        journal.settlement_reprice_key = Some(key);
+        journal.settlement_reprice_keys.insert(key);
         self.extend_journal(&mut journal, std::slice::from_ref(operation), mode, None)?;
         Ok(FinancialPreviewV1 { owner: self.owner, generation: self.generation, journal })
+    }
+
+    pub(crate) fn preview_modeled_correction_group_v3(
+        &self, corrections: &[FinancialOperationV1], keys: BTreeSet<PositionKeyV1>,
+    ) -> FinancialResult<FinancialPreviewV1> {
+        self.preview_correction_group_with_keys(corrections, &[], keys, FinancialFaultV1::None)
     }
 
     pub(crate) fn modeled_settlement_positions_v3<'p>(
@@ -33,9 +40,9 @@ impl FinancialAccountV1 {
         if preview.owner != self.owner || preview.generation != self.generation {
             return Err(FinancialErrorV1::StalePreview);
         }
-        if preview.journal.settlement_reprice_key.is_none()
-            || preview.journal.operations.len() != 1
-            || !matches!(preview.journal.operations[0].kind, FinancialOperationKindV1::Correction { .. }) {
+        if preview.journal.settlement_reprice_keys.is_empty() || preview.journal.operations.is_empty()
+            || preview.journal.operations.iter()
+                .any(|op| !matches!(op.kind, FinancialOperationKindV1::Correction { .. })) {
             return Err(FinancialErrorV1::UnsupportedCorrection);
         }
         Ok(())
@@ -60,16 +67,21 @@ impl FinancialAccountV1 {
         &self, mut preview: FinancialPreviewV1, tail: &[FinancialOperationV1], mode: FinancialAdmissionV1,
     ) -> FinancialResult<FinancialPreviewV1> {
         self.check_modeled_preview_v3(&preview)?;
-        let correction = &preview.journal.operations[0];
-        let key = preview.journal.settlement_reprice_key.expect("checked context");
-        let mut roots = std::collections::BTreeSet::new();
+        let corrections: BTreeMap<_, _> = preview.journal.operations.iter().filter_map(|op| {
+            let FinancialOperationKindV1::Correction { replacement, .. } = &op.kind else { return None; };
+            let FinancialOperationKindV1::PositionFill { account, instrument, .. } = replacement.kind else { return None; };
+            Some((op.operation_id, ((account, instrument), op.available_at)))
+        }).collect();
+        let mut roots = BTreeSet::new();
         if tail.len() != preview.journal.settlement_positions.len() || tail.iter().any(|op| {
             let FinancialOperationKindV1::ModeledSettlementRevisionV3 { account, instrument, settlement_operation_id, .. } = op.kind else { return true; };
-            (account, instrument) != key || !roots.insert(settlement_operation_id)
+            let key = (account, instrument);
+            !preview.journal.settlement_reprice_keys.contains(&key) || !roots.insert(settlement_operation_id)
                 || !preview.journal.settlement_positions.iter().any(|(id,_)| *id == settlement_operation_id)
-                || op.causation_id != Some(correction.operation_id) || op.source_event_id != op.operation_id
+                || op.causation_id.and_then(|id| corrections.get(&id)) != Some(&(key, op.available_at))
+                || op.source_event_id != op.operation_id
                 || op.operation_id < (1 << 62) || op.operation_id > i64::MAX as u64 || op.operation_id % 16 != 15
-                || op.economic_at != correction.available_at || op.available_at != correction.available_at
+                || op.economic_at != op.available_at
         }) {
             return Err(FinancialErrorV1::UnsupportedCorrection);
         }
@@ -85,8 +97,10 @@ impl FinancialAccountV1 {
         if preview.owner != self.owner || preview.generation != self.generation {
             return Err(FinancialErrorV1::StalePreview);
         }
-        let (account, _) = preview.journal.settlement_reprice_key
-            .ok_or(FinancialErrorV1::UnsupportedCorrection)?;
+        if preview.journal.settlement_reprice_keys.len() != 1 {
+            return Err(FinancialErrorV1::UnsupportedCorrection);
+        }
+        let &(account, _) = preview.journal.settlement_reprice_keys.first().expect("one position key");
         if preview.journal.settlement_positions.is_empty()
             || preview.journal.operations.len() != 1 + preview.journal.settlement_positions.len()
         {
@@ -107,11 +121,30 @@ impl FinancialAccountV1 {
         Ok(preview)
     }
 
+    pub(crate) fn extend_modeled_group_reservations_v3(
+        &self, mut preview: FinancialPreviewV1, changes: &[FinancialOperationV1],
+    ) -> FinancialResult<FinancialPreviewV1> {
+        if self.poisoned { return Err(FinancialErrorV1::Poisoned); }
+        if preview.owner != self.owner || preview.generation != self.generation {
+            return Err(FinancialErrorV1::StalePreview);
+        }
+        let first = preview.journal.operations.first().ok_or(FinancialErrorV1::UnsupportedCorrection)?;
+        if preview.journal.settlement_positions.is_empty() || changes.iter().any(|op|
+            !matches!(op.kind, FinancialOperationKindV1::Reserve(_) | FinancialOperationKindV1::Release { .. })
+                || op.causation_id != first.causation_id || op.economic_at != first.available_at
+                || op.available_at != first.available_at)
+        {
+            return Err(FinancialErrorV1::UnsupportedCorrection);
+        }
+        self.extend_journal(&mut preview.journal, changes, FinancialAdmissionV1::ModelProposal, None)?;
+        Ok(preview)
+    }
+
     /// Re-apply a committed fact only in the private correction lens. Ordinary
     /// new settlements still reject nonzero payouts on zero inventory.
     pub(super) fn restate_modeled_fact_v3(&mut self, fact: &FinancialOperationV1, key: PositionKeyV1) -> FinancialResult<()> {
         let mut journal = FinancialJournalV1::new(self.retention, FinancialFaultV1::None);
-        journal.settlement_reprice_key = Some(key);
+        journal.settlement_reprice_keys.insert(key);
         self.extend_journal(&mut journal, std::slice::from_ref(fact), FinancialAdmissionV1::RecordedFact, None)?;
         let preview = FinancialPreviewV1 { owner: self.owner, generation: self.generation, journal };
         self.commit(preview, FinancialFaultV1::None).map(|_| ())

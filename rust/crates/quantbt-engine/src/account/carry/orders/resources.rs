@@ -63,7 +63,7 @@ impl CarrySessionV1 {
         let ticks = order.reserve_price_ticks;
         let mut worst = std::collections::BTreeMap::new();
         let preview = if grouped {
-            self.account.preview_correction_group(prefix, prior, FinancialFaultV1::None)?
+            self.prepare_order_correction_group(prefix, prior)?.preview
         } else {
             self.account.preview_batch(
                 prefix,
@@ -195,7 +195,8 @@ impl CarrySessionV1 {
             // RecordedFact is a noncommitting calculation here: the proposed
             // reservation below still has to pass ModelProposal spendability.
             let preview = if grouped {
-                self.account.probe_after_correction_group(prefix, prior, op)?
+                let group = self.prepare_order_correction_group(prefix, prior)?;
+                self.account.probe_after_correction_group(group.preview, op)?
             } else {
                 let mut operations = prefix.to_vec();
                 operations.push(op);
