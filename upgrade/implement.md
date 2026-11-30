@@ -69365,6 +69365,27 @@ release remain gated. This scoped refresh verifies carried
 artifacts and does no new economic or independent work.
 [Updated machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-117-fx.json)
 
+**Phase 12 /117 installed APF bridge unit comparability.**
+Steps 56–57 qualify `d5c39a6` from Q121 `377d983` and RI
+`4e6bb28`. The sole packaged change against `99cf4a2` is the
+RI bridge unit check. Both wheels match byte for byte.
+Source and both offline installs pass 207 readers each.
+The 202 prior case IDs and calibration streams stay exact.
+Five new controls verify unavailable incompatible deltas and
+preserve compatible signed arithmetic. One of 40 fixture
+digests changes.
+
+Four exact native pairings preserve 204 expected admissions,
+12 predecessor capability refusals and 12 invalid expiry
+component admissions. Cleanup verifies 127 digests, recovers
+280,072,192 measured tmpfs bytes and leaves zero active scratch.
+RI owns installed bridge parity and Q121 owns the expiry
+authority repair. OMA `867e8c6` retains separate foundation
+scope. No fresh account or restore ran and no independent
+outcomes were read. Original and final delivery gates stay open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-bridge-units-117.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-bridge-units-117.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
