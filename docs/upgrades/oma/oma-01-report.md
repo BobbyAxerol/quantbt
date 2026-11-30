@@ -228,3 +228,41 @@ OMA-01 remains open at the owner gate. The proposed
 is exact local /107 source integration for the recorded work, with
 its own approval. Active recorded/restore tests and OMA-02 have
 separate admissions.
+
+<a id="oma-01-action-d1-result"></a>
+## Action D1 — Exact /107 integration
+
+The maintainer approved D1. OMA merge
+`c44340823ce7490431fb65c5243b0ad22f1eef40` has parents OMA
+`2afa445e68e68334dd593e313a91aace92cfd76e` and Q121 /107
+`bb3b74dfae594f21b8a58f73ca5733f31cbd102a`. The [D1 receipt](oma-01-107-action-d1.json)
+records the exact tree, overlap, producer and RI receipt identities
+and 26 artifact/log hashes. Only the plan overlapped incoming Q121
+and OMA changes. The staged plan matched the three-way prediction,
+with exact guide and scoped Git attributes, unchanged A/B/C receipts
+and matching Q121 source for all shared execution files. The link,
+anchor and whitespace checks passed. Q121 and RI worktree
+observations were unchanged across integration.
+
+Public SDK source and the compatibility contract were unchanged
+from /106. Native API `0.4`, core ABI `0.5` and the stream V2
+declaration are preserved. The added recorded capability is
+`order_recorded_cumulative_confirmation_v1`. The D1 receipt pins
+the sealed /107 direct and sdist-derived roles, native wheel/ELF,
+the five routed requirement groups and five test sources. Working
+recorded-correction changes stayed with the Q121 owner. OMA's
+installed qualification remains the /106 pre-session result from B.
+RI's /107 installed result remains scoped to its own candidate.
+
+The integration completed in 3.028 seconds. Expected checkout
+payload was 5,795,035 bytes against the 64 MiB disk budget, with
+5 GiB reserve. Free space went from 15,865,413,632 to
+15,863,681,024 bytes and free inodes from 5,650,396 to 5,650,381
+over the operation. No build/test scratch was created or deleted.
+The filesystem delta is an observation during concurrent work.
+
+**Owner review.** The /107 source alignment gate is closed. The
+[D2 proposal](../../../upgrade/implement.md#oma-01-action-d2)
+scopes the outstanding active recorded boundary and cold restore
+proof. Original Dynamic Grid, exact venue/comparator reference and
+broader active runtime keep their own open items.
