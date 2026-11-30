@@ -69275,6 +69275,28 @@ producer evidence and separately authorized final reviews
 retain their own gates.
 [Updated machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-116-stage.json)
 
+**Phase 1 /117 foreign claims and imported cash handoff.** RI
+authenticates `377d983`, ten changed test/documentation paths
+and exact reuse of Q121 /116 production artifacts. The same
+97 case IDs pass per producer role with 64 overlaps against
+529 /116 cases, 23 older retained IDs and 10 focused controls.
+Six retained synthetic packet hashes verify. Four producer
+restore receipts preserve physical ownership, original FX and
+funding, and actual conversion receipt times. The source readback
+keeps the six initial fixture failures. No new producer behavior
+or RI account was executed in this verification.
+
+The Q121 /116 expiry authority defect persists. Q121 owns
+financial and detached-account authority, RI owns package and
+cutoff verification, and OMA owns venue feasibility.
+The Q121–RI and Q121–OMA plan previews are clean and RI–OMA
+retains the known append hunk. The projected custody includes
+541,354 paths and 90 hashes reverify. Phase 2 authenticates the
+successor inventory. Phase 12 compares exact source, artifact
+and fixture inputs before reusing the installed 202-case receipt.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-product-claim-fx-117.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-product-claim-fx-117.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
