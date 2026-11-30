@@ -65316,6 +65316,23 @@ capacity design and matched workload admission.
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-catalog-parsed-memory-120.json) ·
 [Workload guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10)
 
+<a id="ri-full-closure-p09-opportunity-output-budget"></a>
+**Phase 9 opportunity output byte admission.** Steps 41 and 45
+enforce the existing report cap before immutable Record validation.
+The source fits at 13,596 bytes. Cap 25,914 rejects the 25,915-byte
+result before validation. At the exact size, the accepted payload and
+schema remain byte-identical. The 63 passing source cases preserve the
+red failure, current grants and opportunity economics. The report's
+initial serialization and wider route memory limits remain open.
+
+RI owns output admission. The Q121 /121 receipt path and OMA
+conditional path have disjoint source edits from this reader.
+Use the next exact Phase 12 composition for installed coverage.
+Cleanup rechecks nine hashes and leaves zero scratch. Activity
+and independent access counts are zero.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p09-opportunity-output-budget.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-opportunity-output-budget.json)
+
 <a id="ri-full-closure-p09-apf-index-budget-94"></a>
 **Phase 9 APF index budget source exit on /94.** The paired
 moving-block reducer retains 67,108,800 bytes rather than

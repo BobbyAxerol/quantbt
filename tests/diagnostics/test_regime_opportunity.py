@@ -235,3 +235,29 @@ def test_grant_before_read_resource_limits_and_conflicting_duplicate(tmp_path):
     source["events"].append(dict(source["events"][0], source="conflict"))
     with pytest.raises(ValueError, match="conflicting duplicate"):
         service.analyze_regime_mechanism(**request(tmp_path, source))
+
+
+def test_opportunity_output_budget_precedes_record_validation(tmp_path, monkeypatch):
+    from quantbt.diagnostics import regime_opportunity
+
+    service = QuantBTDiagnostics(InMemoryEvidenceSource(()))
+    query = request(tmp_path, control(duplicate=True))
+    baseline = service.analyze_regime_mechanism(**query)
+    size = len(baseline.payload.encode())
+    assert size == 25915
+    assert baseline.identity == "02074d92d29b5b415284f8f80a34dabbd1a7d8027d20496eca4f4f7b3961a4f2"
+    assert sum(row["bytes"] for row in query["catalog"].manifest.data["sources"]) < size - 1
+    service.budget = replace(service.budget, max_total_bytes=size)
+    assert service.analyze_regime_mechanism(**query) == baseline
+
+    def unexpected_validation(*args, **kwargs):
+        pytest.fail("over-budget opportunity report reached Record validation")
+
+    class UnexpectedRecord:
+        __new__ = staticmethod(unexpected_validation)
+        of = staticmethod(unexpected_validation)
+
+    monkeypatch.setattr(regime_opportunity, "Record", UnexpectedRecord)
+    service.budget = replace(service.budget, max_total_bytes=size - 1)
+    with pytest.raises(ResourceLimit, match="opportunity lifecycle output byte budget exceeded"):
+        service.analyze_regime_mechanism(**query)

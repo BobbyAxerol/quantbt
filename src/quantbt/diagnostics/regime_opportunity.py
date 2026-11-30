@@ -3,6 +3,7 @@
 from collections import defaultdict
 from math import fsum, isclose
 
+from quantbt.mode5.diagnostics.identity import canonical
 from quantbt.mode5.dossier.records import Record
 
 from .access import AccessPolicy
@@ -299,10 +300,10 @@ def read_opportunity_lifecycle(*, catalog, evidence_ref, access, as_known_ns, bu
         raise ResourceLimit("opportunity lifecycle byte budget exceeded")
     catalog.verify_current()
     definition, events = _events(catalog.require_ref(evidence_ref), witness, budget)
-    report = Record.of(dict(schema="quantbt.ri.opportunity_lifecycle_report.v1", role=witness.role,
-                            definition=definition, source_ref=evidence_ref, source_witness_id=witness.identity,
-                            as_known=_view(events, definition, as_known_ns),
-                            matured=_view(events, definition, access.cutoff_ns)))
-    if len(report.payload.encode()) > budget.max_total_bytes:
+    payload = canonical(dict(schema="quantbt.ri.opportunity_lifecycle_report.v1", role=witness.role,
+                             definition=definition, source_ref=evidence_ref, source_witness_id=witness.identity,
+                             as_known=_view(events, definition, as_known_ns),
+                             matured=_view(events, definition, access.cutoff_ns)))
+    if len(payload.encode("utf-8")) > budget.max_total_bytes:
         raise ResourceLimit("opportunity lifecycle output byte budget exceeded")
-    return report
+    return Record(payload)
