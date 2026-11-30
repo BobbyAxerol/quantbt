@@ -664,3 +664,85 @@ to OMA-08, exact venue evidence to OMA-02 and Nautilus to OMA-12, retaining
 their blocked claim statuses and owners. The W1–W7 and SRC-01…08 phase
 exit can close in its approved scope after technical gates pass and the
 owner accepts those dispositions. OMA-02 is the next separate phase.
+
+<a id="oma-01-111-closeout-result"></a>
+## OMA-01 closeout — Exact `/111` source and named offline runtime
+
+The maintainer approved the whole completion package, including the three
+external evidence dispositions. OMA-01 reached
+`COMPLETE_SCOPED_WITH_DEFERRED_EVIDENCE` on Q121 `/111`
+`2627438ead2dd4daf1f91e1528f0783f0bc944e0` at OMA merge
+`c0cafa6184153853cb13f1210a39e5645546d54e`. The first parent is
+`d8abadac89bc773af7e38b46cfbf17a2a9d33355`, the exact `/109` rollback
+preimage. The second parent is the sealed `/111` source, including `/110`
+by ancestry. The tree is `ec1b8f00341bf7f0754093f9a24ba40fd8eec57e`.
+[Phase receipt](oma-01-111-closeout.json) · [Runtime and cleanup receipt](oma-01-111-closeout-runtime.json).
+
+The merge checks kept both Q121 closeouts, the exact OMA guide and
+its attributes, and all predecessor evidence. Only `implement.md`
+overlapped OMA changes. The staged and committed `src`, `rust` and
+`tests` match sealed `/111`. Q121's `/112` grouped spot reduction
+and follow-up source remain outside this exact one-order scope.
+RI's `/111` installed-reader receipt `4cb8c3f` covers 157 named cases
+per role and its own grouped ingress pairing, with zero financial
+executions and checkpoint reads. Those are RI-owned results. The
+later `/112` checkpoint is comparison evidence.
+
+### Named runtime results
+
+| Gate | Actual exit |
+| --- | --- |
+| Current `/111` source, direct core wheel and sdist-derived core wheel | 58/58 per role. Eight group cases plus all 50 F2 cases. Each checked 312 loaded origins, native API `0.4`, core ABI `0.5`, stream V2 and 70 capabilities. |
+| `/110` ELF guard | Typed and component grouped requests refuse before native work. An existing compatible session refuses grouped append and preserves state, generation and cumulative/suffix work. All three return `MISSING_NATIVE_CAPABILITY`. |
+| Grouped spot cold packets | `spot-11` emits `[12, 13, 29]` and `spot-20` emits `[29]`. Both retain two inherited fills, run zero suffix fills, and finish with quote available 97,193, reserve 1,000 and base 200. Two monetary roots join one client receipt and fee adjustment −13. |
+| Grouped linear cold packets | Isolated and pooled cross each emit `[18, 21, 22, 31, 32, 38]`, with five inherited and one suffix fill. Terminal quote balances are 90 and 105 with zero reserves. Two closed actions yield net −5, allocated fees 6 and win rate 0.5. |
+| `/109` predecessor single packet | Emits `[22, 27, 32]`, with two inherited and one suffix fill. Quote available 95,050, reserve 2,000 and base 300. |
+| Public member-limit and unfunded-reserve oracles | Both refuse at operation 30. The first returns the accepted-limit error with `(97,000, 980, 200)` for quote available, held quote and base. The second returns `InsufficientSpendable` with `(20, 980, 200)`. Both preserve committed roots `1000` and `1001`, account operations, original fills, balances and public report history. |
+
+The original receipt wrapper stopped on an outdated guide key after
+the merge committed. A post-check validated that same commit and tree.
+Two public probe attempts exposed a reserve literal error and the
+fail-stop carry audit guard. Twenty counts of fees had reduced the
+original hold to 980. The corrected probes compare committed account
+operations and public order history after refusal. A poisoned carry
+audit page remains guarded, and the healthy grouped spot proof checks
+both linked roots. The census also moved two RI-owned symbols to RI's
+sealed reader ref after an initial lookup in Q121. Failed attempts
+are retained. All nine previously passed processes were preserved.
+
+Three timed runtime invocations totaled 136.229 seconds. Runtime exit
+was 412.474 seconds from the phase's conservative timing reference,
+before the final documentation checks. Peak child RSS was 278,401,024
+bytes, peak scratch was 38,920,192 bytes and retained lane evidence
+occupied 1,261,568 bytes at measurement. Six disposable target
+generations were removed after reviewing host processes, FDs and maps.
+The final pass rehashed 99 protected paths, including prior attempts.
+The three scratch roots are absent. Immediate free-space observations
+over the six removals totaled +222,949,376 bytes. Available disk at
+last runtime exit was 15,425,527,808 bytes with 5,647,999 free inodes.
+Rerunning needs a fresh offline target.
+
+### Guide exit and evidence carried forward
+
+| Work package | Closing disposition |
+| --- | --- |
+| W1 · Baseline and toolchain | Exact merge, matching wheel and ELF origins and the `/109` rollback are sealed. |
+| W2 · Public route census and reproduction | Seventeen public signatures, the source-bound scope and historical probe register are retained. Exact D0 reproduction remains input-gated in OMA-08. |
+| W3 · Shared sources and owners | Rebound 35 symbols across the 12 tracks, with separate Q121 producer, OMA acceptance and RI consumer provenance. Affected source references and executed tests have distinct evidence labels. |
+| W4 · Profiles and reference | Scoped synthetic spot purchase and isolated/pooled-cross linear reduction profiles are fixed. Exact venue evidence carries to OMA-02 and the Nautilus common-contract differential to OMA-12. |
+| W5 · Fixtures, budget and rollback | Twelve fixture registrations and the matched executed roster retain their evidence classes. Approved runtime, resource and cleanup exits passed. |
+| W6 · BAR1M | Source binds the fixed-fact `reduce_unit_path` reducer and declared intrabar paths. There is no full BAR1M route on `/111`. Minute producer, eligibility, data and feedback remain capability and data gates. |
+| W7 · Stable SDK | Factory shape, existing defaults, compatibility source, package versions and ABI are pinned. Grouped ingress extends the named typed capability and has current/predecessor evidence. |
+
+The phase receipt records `OMA:SRC-01` through `OMA:SRC-08` and retains
+all 188 registered requirement IDs and 65 historical probes in their
+original evidence classes. The owner-approved transfers preserve
+`BLOCKED_SOURCE/DATA` for D0, `BLOCKED_PROFILE/DATA` for exact venue
+applicability, and `BLOCKED_SOURCE/PROFILE` for Nautilus. The alpha/data,
+venue/account and comparator/license owners retain the corresponding
+input and closure requirements. Broader margin, partial liquidity, async,
+FX, hedge and general restore remain profile or coverage gates.
+[External owners, rights and exits](#oma-01-action-e-scope-decisions).
+
+**Next phase.** OMA-02 is `NOT_STARTED`. Its phase approval and dated,
+account-effective venue evidence remain entry decisions.
