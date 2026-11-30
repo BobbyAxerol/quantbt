@@ -5360,6 +5360,60 @@
         "final_signoffs_open": 29,
         "independent_looks": 0
       }
+    },
+    "ri-116-stage-chronology-source": {
+      "receipt": "docs/upgrades/ri/ri-apf-stage-chronology-116.json",
+      "receipt_sha256": "6556918a49f27036acba203d86488bfc92e78f20347401796445a3dc434d9f71",
+      "receipt_commit": "2247cf9f602e3cb523d211d903c144f3123d885a",
+      "source_artifact_pins": {
+        "q121": "0f3b018a6e9837ffebfb5242fb0758748f70bf42",
+        "ri": "2247cf9f602e3cb523d211d903c144f3123d885a"
+      },
+      "path": "RI execution-stage comparison",
+      "contract_profile": "Sealed APF stage ledger V1 conditional on exact read grant",
+      "data_role": "Pinned synthetic economic and receipt clock cases",
+      "oracle": "Two independent order failures on preimage and same-clock late-receipt control",
+      "observed": "20 corrected source passes, preserving observed differences and withholding unsupported first attribution.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "attempts.baseline.failed": 2,
+        "attempts.candidate.passed": 20,
+        "attempts.candidate.failed": 0,
+        "new_financial_runs": 0,
+        "original_reads": 0,
+        "holdout_looks": 0,
+        "scratch": 0
+      }
+    },
+    "q121-116-ri-stage-installed": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-stage-116.json",
+      "receipt_sha256": "4c38d59d2cb9ecc3c90e16d885d46f96c5ec6150b961f8c3678cbbe1a3c9083a",
+      "receipt_commit": "f07b6b3e2b165a44759ba091cba6878a4603bb64",
+      "source_artifact_pins": {
+        "q121": "0f3b018a6e9837ffebfb5242fb0758748f70bf42",
+        "candidate": "8251fb9482556896247ea24adcde9a8e24c16709",
+        "core_wheel_sha256": "3af178398a5eb0573e735c831c7dd76d6cbd709fad76bbb96f09f9b85acc3eec"
+      },
+      "path": "RI installed /116 stage chronology",
+      "contract_profile": "Public sealed stage comparison and retained APF bridge scope",
+      "data_role": "Exact synchronized source and two tested installed wheel roles with prior native artifacts",
+      "oracle": "202 named cases and fixed source/pack pins plus carried native receipts",
+      "observed": "15 stage and bridge cases added to 187 prior cases. Negotiation differs by package identity only. Original actor evidence and expiry owner gates stay open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "reader_cases_per_role": 202,
+        "prior_reader_cases_per_role": 187,
+        "new_stage_and_bridge_cases": 15,
+        "fixture_files": 40,
+        "pre_session_decisions.ACCEPTED": 204,
+        "pre_session_decisions.MISSING_NATIVE_CAPABILITY": 12,
+        "new_financial_executions": 0,
+        "new_restore_executions": 0,
+        "holdout_looks": 0,
+        "independent_outcome_reads": 0,
+        "cleanup.scratch": 0,
+        "authority_preflight_open.owner": "Q121"
+      }
     }
   },
   "requirements": [
@@ -11389,7 +11443,9 @@
         "q121-80-ict-v13-order-chronology",
         "q121-86-opening-frontier-and-refit",
         "q121-87-recorded-risk-and-collateral-continuity",
-        "q121-88-invalidated-fx-source-and-restore"
+        "q121-88-invalidated-fx-source-and-restore",
+        "ri-116-stage-chronology-source",
+        "q121-116-ri-stage-installed"
       ],
       "open_items": {
         "owners": [
@@ -12032,7 +12088,8 @@
         "q121-113-ri-installed",
         "q121-114-ri-installed",
         "q121-115-ri-installed",
-        "q121-116-ri-installed"
+        "q121-116-ri-installed",
+        "q121-116-ri-stage-installed"
       ],
       "open_items": {
         "owners": [

@@ -69261,6 +69261,20 @@ producer seal remain separate.
 [Scoped installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-stage-116.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-stage-116.json)
 
+**Phase 12 /116 stage delivery register refresh.** Step 58
+verifies 216 requirements, 179 receipts and 1,237 literal
+assertions. The source and installed stage receipts extend
+`V12-50` and `V12-64` for candidate `8251fb9`. All previous
+coverage classifications and the 29 open delivery signoffs
+retain their dispositions. The original actor/account,
+custody, workload and independent scopes remain open. Q121
+continues to own the expiry component repair, with 12 invalid
+admissions reproduced on the current tuple. There were zero
+holdout looks or independent outcomes read. The next signed
+producer evidence and separately authorized final reviews
+retain their own gates.
+[Updated machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-116-stage.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
