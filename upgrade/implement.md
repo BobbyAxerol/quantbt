@@ -67705,6 +67705,17 @@ delivery gates remain open.
 [Report](../docs/upgrades/ri/ri-full-closure-p12-packages-modeled-opportunity-103.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-packages-modeled-opportunity-103.json)
 
+**Phase 12 /103 installed catalog exit.** The direct wheel and
+sdist-rebuilt wheel each passed the same nine dossier/catalog and
+synthetic access cases after independent offline installation. Each
+installed member matches the 824-member source projection and the
+catalog loads from the tested wheel. Each cleanup recovered
+11,026,432 observed tmpfs bytes. The exit rechecked test and artifact
+hashes, found both staging targets retired and confirmed the private
+mount is inactive. RI owns downstream parity. The native financial,
+separately authorized cold, original evidence and release gates stay open.
+[Installed catalog receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-catalog-103.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
