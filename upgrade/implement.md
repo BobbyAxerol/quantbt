@@ -68760,6 +68760,18 @@ original evidence, workloads, RI-F and release retain separate gates.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-single-spot-113.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-single-spot-113.json)
 
+**Phase 1 /113 current guide binding.** Steps 1–5 map 31 guide
+operations, 40 V1.1 requirements and 16 historical findings to
+47 definitions in 29 modules of candidate `590c26f`. The verified
+source and installed descriptors agree on the opt-in single
+working-spot correction pin. The existing typed V1/V2 and grouped
+guards retain their mapped symbols. Forecast and cross-fit sources
+remain tied to exact package inputs. A01, A04, A06 and the full
+`INT-02` and `V11-01` requirements retain their original gates.
+The binding is read-only with no new financial run, restore or
+independent look.
+[Guide binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-113.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
