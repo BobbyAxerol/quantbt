@@ -64664,6 +64664,15 @@ pins reverify with zero scratch. Exact recovery and signed
 dispositions stay with the archive custodians.
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-114.json)
 
+**Phase 2 custody inventory exit through /115.** The explicit
+expiry layer adds 117 entries, changes 22 and removes zero. The
+541,159-entry index preserves all 15,988 missing and three changed
+originals. There is no registered alternate path for any of the
+15,927 distinct expected digests in this metadata projection.
+Sixteen pins reverify with zero scratch or original payload reads.
+Archive custodians retain original recovery and disposition.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-115.json)
+
 <a id="ri-full-closure-p03"></a>
 #### Phase 3 — RI-02/03 clocks, providers and forecast qualification
 
