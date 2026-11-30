@@ -65167,6 +65167,20 @@ owner closure sequence remains ready for review.
 [Measurement report](../docs/upgrades/ri/ri-full-closure-p09-installed-catalog-79.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-installed-catalog-79.json)
 
+**Phase 9 detached catalog copy qualification on /100.** Steps 41
+and 45 used generated JSON, a fixed diagnostic cutoff and twelve
+serial fresh processes on RI `364bcf6`. Copying JSON containers
+without alias memoization cut the nested detached-read traced peak
+from 33,408,208 to 22,273,848 bytes. Both profiles reproduced all
+detached and matrix digests. Nine focused source tests passed.
+Cleanup rehashed 22 files, reclaimed 12,689,408 observed bytes and
+left zero scratch. RI and the shared dossier owner own this change.
+Q121 owns the parallel imported-funding contract and has no catalog
+file overlap. The installed rerun, broader parse and output limits,
+and strict key/pointer policy remain open.
+[Report](../docs/upgrades/ri/ri-full-closure-p09-catalog-detached-copy-100.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-catalog-detached-copy-100.json)
+
 **Phase 9 common-panel admission on /80.** Continue steps 43–45 for the
 local read-only route on RI `93768ae` and Q121 terminal `ea141a8`.
 Reuse the exact /79 wheel linked by /80. The Q121 working changes

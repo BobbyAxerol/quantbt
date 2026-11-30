@@ -1,5 +1,4 @@
 """Verified source snapshots and exact, independently registered matrix rosters."""
-from copy import deepcopy
 from dataclasses import asdict, dataclass
 from hashlib import sha256
 import json
@@ -38,6 +37,17 @@ def _ordered_object(items):
     # value for repeated keys while giving distinct keys deterministic order.
     items.sort(key=itemgetter(0))
     return dict(items)
+
+
+def _detach_json(value):
+    # Decoding creates a tree of built-in JSON values. Only containers
+    # need copying, and they have no shared children to memoize.
+    kind = type(value)
+    if kind is dict:
+        return {key: _detach_json(item) for key, item in value.items()}
+    if kind is list:
+        return [_detach_json(item) for item in value]
+    return value
 
 
 def _source_bytes(source, *, materialize):
@@ -108,7 +118,7 @@ class EvidenceCatalog:
             del payload  # Release the consumed buffer before reading the next source.
 
     def read(self, source_id, path=""):
-        return deepcopy(pointer(self._records[source_id], path))
+        return _detach_json(pointer(self._records[source_id], path))
 
     def verify_current(self):
         for source in self._sources.values():

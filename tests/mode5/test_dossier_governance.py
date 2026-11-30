@@ -246,6 +246,16 @@ def test_catalog_returned_values_do_not_mutate_snapshot(tmp_path):
     value = cat.read("registered", "/cells")
     value[0]["utility"] = 99
     assert cat.read("registered", "/cells/0/utility") == .2
+    ref = cat.ref("registered")
+    snapshot = cat.require_ref(ref)
+    other = cat.require_ref(ref)
+    snapshot["cells"][0]["utility"] = 99
+    snapshot["inventory"]["candidate_environment"].append("unregistered")
+    assert cat.require_ref(ref) == other
+    assert other["cells"][0]["utility"] == .2
+    assert other["inventory"]["candidate_environment"] == [
+        "candidate_environment/0", "candidate_environment/1"
+    ]
 
 
 @pytest.mark.parametrize("change", ["channel", "reference", "schema", "budget", "deploy", "rng", "rights"])
