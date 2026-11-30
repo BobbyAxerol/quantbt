@@ -65295,6 +65295,27 @@ rights, matched workload and final acceptance remain with their owners.
 [Phase report](../docs/upgrades/ri/ri-full-closure-p09-native-lifecycle-catalog-budget.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-native-lifecycle-catalog-budget.json)
 
+<a id="ri-full-closure-p09-catalog-parsed-memory-120"></a>
+**Phase 9 /120 parsed catalog memory evidence.** Steps 41 and 45
+compare four synthetic capacity shapes over the exact source pack
+and installed wheel. At 4 MiB raw, the dense object roster reaches
+482.9 MiB installed high-water RSS through report validation, and the
+long string reaches 191.7 MiB. Parsers and detached reads produce
+identical bytes across artifact roles. Rehash adds no new measured
+high-water mark. Both byte-limit refusals stop before opening the
+source. This qualifies the named capacity controls and keeps the
+wider parsed-memory and output budget open with the catalog owner.
+
+Cleanup verifies 12 protected inputs and eight child logs and
+reclaims 34,287,616 tmpfs bytes. There are no
+native imports, financial calls or independent reads. The compared
+Q121 and OMA source deltas are outside the catalog and diagnostic
+evidence modules. Use the measured amplification in route-level
+capacity design and matched workload admission.
+[Measurement report](../docs/upgrades/ri/ri-full-closure-p09-catalog-parsed-memory-120.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-catalog-parsed-memory-120.json) ·
+[Workload guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10)
+
 <a id="ri-full-closure-p09-apf-index-budget-94"></a>
 **Phase 9 APF index budget source exit on /94.** The paired
 moving-block reducer retains 67,108,800 bytes rather than
