@@ -69428,6 +69428,31 @@ affected verification. External data, real evaluation and final
 delivery approvals remain separately gated.
 [Updated machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-117-units.json)
 
+**Phase 1 /118 detached V6 pending-claim handoff.** RI
+authenticates Q121 `f0253b99063c92bc6f9e3cf5751955d1bf40af10`
+against its /117 parent, 23 committed paths and the exact core
+and native artifacts. The three producer roles agree on 78 case
+IDs, including nine new controls. The predecessor failure,
+the first passing fixture, the final receipt assertion and all
+eight stored packet seals are retained. The old native pair refuses
+the new claim import at both the adapter and direct factory.
+
+Q121 owns the inherited claim, admission, actual payments and
+feedback clock. RI owns the affected consumer, chronology and
+scope check on the new composition. OMA remains on its /112
+Foundation. The plan joins Q121–RI and Q121–OMA cleanly. RI–OMA
+retains its known append and guide attribute conflicts, with the
+section-based preview preserving all three work tracks. Q121's
+canonical ledger and component expiry guard do not change in
+/118. The authority gap remains open. Requalification proceeds
+through custody and installed checks on the exact /118 tuple.
+The authenticated publication adds 114 paths and changes 19.
+Cleanup reverified 129 pins with zero RI scratch, dispatch,
+restore or independent reads. Original and delivery gates retain
+their approvals.
+[Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-product-claim-settlement-118.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-product-claim-settlement-118.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
