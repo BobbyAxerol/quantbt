@@ -67694,13 +67694,19 @@ affected downstream qualification, which retain their gates.
 [Static receipt](../docs/upgrades/ri/ri-full-closure-p12-static-modeled-opportunity-103.json)
 
 <a id="quantbt-parallel-oma-handoff-v12"></a>
-**Parallel Q121, RI and OMA handoff.** Reviewed commit histories
-and both unified plans at Q121 `f97613b` and RI `ed8b5c7`.
-The shared plan was the sole changed-file intersection and its
-three-way textual check passed. The handoff records the owner
-contract intersection and the integration order and proposes Q121
-/102 as OMA's base. OMA branch creation and implementation await
-the requested guide and maintainer admission.
+**Parallel Q121, RI and OMA handoff.** The initial handoff compared
+Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
+has its own worktree and baseline/cleanup commit `8bd3491` on /102.
+The refreshed check uses Q121 /103 `9ebc46e`, RI `4d700e6` and
+OMA `8bd3491`. The Q121/RI tracker joins cleanly, including the
+observed local plan edit. The RI/OMA tracker has one append hunk
+conflict. A dry resolution preserved the Q121/RI plan and the
+entire OMA block with the six required markers. The Q121 ACC-01
+worktree edit and RI campaign economics also share `reduce_ledger`.
+Q121 owns the canonical reducer and RI owns downstream parity.
+The handoff proposes /103 for OMA after maintainer approval. The
+V1.2 guide is present in the OMA worktree. Its source binding and
+engine qualification remain open.
 [Branch summary, coordination and OMA prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
 
 <a id="ri-owner-closure-22"></a>
