@@ -67368,6 +67368,43 @@ sdist-rebuilt wheel checks and Parquet remain open.
 [Sdist report](../docs/upgrades/ri/ri-full-closure-p12-sdist-transfer-fx-99.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-sdist-transfer-fx-99.json)
 
+<a id="ri-full-closure-p12-wheels-transfer-fx-99"></a>
+**Phase 12 transfer FX /99 wheel build admission.** Build the
+direct wheel from the retained candidate Git tree and build the
+second wheel from the exact retained offline sdist for `2fbb357`.
+Use the original setuptools 82.0.1 PEP 517 hook. A first disk
+guard stopped before restoring source. Use a sealed anonymous
+descriptor for each verified package member and keep metadata on
+disk. Source, build and installation scratch aliases may share
+inodes only within one build. Bound all package images to 16 MiB
+and require 1 GiB of available RAM before projection.
+Verify inode scope, source SHA-256, package member hashes, RECORD,
+metadata and byte identity of the two wheel artifacts. The copy
+override is local to the build command. Q121 owns receipt and FX
+semantics. RI owns the composition, packaging and consumer gates.
+
+Run one role at a time with 10 MiB peak incremental disk across
+the build lane, at most 7 MiB retained, 768 MiB RSS and 90 seconds
+per command over a 5 GiB reserve. Inventory only exact role
+source, Git objects, backend temporary files and descendants of
+these roots. Retire each role after checking active host references
+and verifying both retained and staged hashes. Installation and
+Parquet require their own disk budgets and receipts.
+[Composed source](#ri-full-closure-p12-source-transfer-fx-99) ·
+[Exact sdist](#ri-full-closure-p12-sdist-transfer-fx-99) ·
+[Build and test cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
+**Phase 12 transfer FX /99 wheel build exit.** The direct and
+sdist-rebuilt wheels for `2fbb357` are byte-identical with all
+823 package members and 828 RECORD rows verified. The two
+ordinary PEP 517 hooks used a local sealed staging copy policy.
+Keep the exact artifacts, preflight stop, initial failed logs
+and cleanup receipts. Three host checks retired all scratch.
+Installed runtime qualification and Parquet remain open, as do
+mandatory originals and final owner signoffs.
+[Wheel build report](../docs/upgrades/ri/ri-full-closure-p12-wheels-transfer-fx-99.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-wheels-transfer-fx-99.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
