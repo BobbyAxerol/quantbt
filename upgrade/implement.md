@@ -69466,6 +69466,30 @@ payload reads and independent looks. This clears the metadata
 entry for the exact /118 RI composition.
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-118.json)
 
+**Phase 12 /118 exact composed source and installed exit.**
+Steps 56–57 qualify `6460e65ad2e8a0de2d110afade553ba1df76d075`,
+with producer `f0253b9` and RI `43a6526`. The pack reopens both
+parents, 828 source/build pins and the exact tree. One packaged
+module is added and six are replaced. Both offline wheels match
+with 826 package members and 831 RECORD rows. Source and both
+installed roles pass the same 207 reader cases as /117. All
+40 fixture identities and five calibration streams are retained.
+
+Six core/native pairings preserve the prior pre-session controls.
+They record 312 expected admissions and 12 expected refusals.
+The new detached claim descriptor records eight expected
+admissions and four predecessor refusals. The existing expiry
+component guard still admits 12 invalid requests across /118 and
+/117, plus six on /115. Q121 owns its repair and actual producer
+behavior. RI owns the affected readers and preflight. OMA retains
+its separate foundation tuple. No fresh accounts, restores or
+independent outcomes were used. Cleanup reverified 135 pins,
+reclaimed 360,488,960 tmpfs bytes and left zero active scratch.
+Step 58 binds the three /118 receipts while the original and
+delivery gates remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-imported-claims-118.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-imported-claims-118.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
