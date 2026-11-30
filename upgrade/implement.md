@@ -68793,6 +68793,27 @@ whole-workload evidence, RI-F and Step 59–60 approvals remain open.
 [Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-113.md) ·
 [Machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-113.json)
 
+**Phase 1 /114 recorded correction batch handoff.** RI
+authenticates exact Q121 `293c9db`, the 33 changed Git paths, core
+and native artifacts, the 461 identical producer cases per role
+and the eight original fixture failures. All five stored and raw
+checkpoint digests reverify. The prior native wheel refuses batch
+component, typed and existing-session append ingress. RI launches
+zero financial or restore sessions. The projected custody index
+has 541,042 entries. Cleanup reverifies 128 digests with no scratch.
+
+The Q121 monetary ownership key is source event and order. RI's
+APF event/fee projection uses the separate engine report ID and
+the native column schema stays byte-identical on /114. The affected
+consumer gate must preserve distinct receipts at the same client
+clock and apply the shared-account delta just once. Q121 owns the
+batch, receipt and canonical journal, OMA owns venue applicability,
+and RI owns the projection and installed check. The Q121–RI and
+Q121–OMA plan previews pass. RI–OMA retains the known append hunk.
+The /114 installed and evidence gates remain open.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-correction-batch-114.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-correction-batch-114.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
