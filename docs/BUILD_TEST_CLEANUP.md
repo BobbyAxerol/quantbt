@@ -1,5 +1,31 @@
 # Build And Test Cleanup
 
+## Reusing local Q121 artifacts
+
+`tools.q121_runtime.artifact_regression.reusable_core_artifacts()` checks a
+prior core producer before another build. Reuse the three retained artifacts
+when the core sources, packaging inputs, build dependencies, archive hashes
+and member inventories all match. A change to those inputs calls for a new
+core build. The native artifact still needs current native build provenance.
+
+For a local round with byte-identical direct and sdist-built wheels, capture
+`regression_inputs()` before and after the full direct-wheel run. Include
+the pinned harness, fixtures, roster and runtime dependency evidence. Record
+the successful JUnit with `installed_regression_receipt()` and pass that
+receipt to `join_rebuilt_wheel()`. The join checks both wheel hashes, the
+native pair, interpreter and regression inputs. It installs the rebuilt
+wheel from its own path offline, checks the installed RECORD and members,
+and verifies imports in a fresh isolated process. The receipt links to the
+full direct-wheel regression and records the rebuilt-wheel smoke separately.
+Run the full rebuilt-wheel regression when the exact inputs differ. Keep
+the source, cold checkpoint and scoped Rust gates for the affected change.
+
+On the Q121 `/122` artifacts, the original full rebuilt-wheel run took
+about 7 minutes 14 seconds. The reuse check took about 2 seconds, and the
+separate rebuilt-wheel install and import check took about 6–8 seconds on the
+same workspace. The `/122` result retains all three complete runs.
+[Working-order qualification](upgrades/q121-16/IMPORTED_WORKING_ORDER_HANDOFF_REPORT.md).
+
 Current Q121-16.8 [DCA cycle/portfolio continuation](upgrades/q121-16/DCA_CYCLE_PORTFOLIO_REPORT.md):
 1058source/architecture,399pure+7actual accounts per exact installed target,
 42complete original returns/72retained fills/168marks cold checked. All8FAILs
