@@ -68857,6 +68857,25 @@ A01, A04, A06, `INT-02` and `V11-01` retain the original
 evidence gates. RI made zero financial or independent dispatches.
 [Guide binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-114.json)
 
+**Phase 12 /114 delivery register exit.** Step 58 verifies 216
+guide requirements, 166 receipts and 1,099 exact assertions.
+Four /114 receipts extend `ACC-01`, `INT-02`, `V11-01`, `V12-51`
+and `V12-64`. All original classifications and the 29 open final
+signoffs remain intact. The local candidate is `db48aaa` for
+the /114 reader, APF literal-column and exact ingress scope.
+Prior /112 and /113 qualification roles retain their exact
+artifact identities. The repository custody projection has
+541,042 entries and the same 15,991 unresolved originals.
+
+RI-F still has ten missing independent bindings with zero
+real looks and outcome reads. Original custodians and WFO,
+QMS and portfolio owners retain their required evidence. The
+actual matched workload, scientific usability, independent
+review, final frozen release scope and Step 59–60 decisions
+remain open on the approved 60-step goal.
+[Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-114.md) ·
+[Machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-114.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 

@@ -4917,6 +4917,133 @@
         ],
         "final_signoffs_open": 29
       }
+    },
+    "q121-114-ri-producer": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-correction-batch-114.json",
+      "receipt_sha256": "74a2b8887d50e495cc7fb4d51b19396597d3da8265dcc64fcba374b514426a53",
+      "receipt_commit": "782d751e76b5f95a68527376194259320365d706",
+      "source_artifact_pins": {
+        "q121": "293c9db20e2ccad10c6f35c9cd1626b88b03d823",
+        "candidate": "db48aaa67fb88788d1c0280aee5f7c90c4cdd0a3",
+        "prior_q121": "44d21cc1143cae410b1bddd71e90c38fee873440",
+        "core_wheel_sha256": "0d9595d65bdc633ba8995346fdd85c37a62f171ec272b82ff660c1aac0a8071b",
+        "previous_native": "590c26ff6b5cf41b3d78ad75caf3d5395a9356e7"
+      },
+      "path": "Q121 /114 exact batch producer source and artifacts",
+      "contract_profile": "Multi-order recorded batch scoped spot and linear producer",
+      "data_role": "Previously sealed synthetic producer evidence",
+      "oracle": "Exact source, distributions, 461 cases per role and five stored checkpoints",
+      "observed": "Per-order receipts are distinct and same-clock. The account delta is present once. Historical fixture failures retain their evidence.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "predecessor_cases_per_role": 446,
+        "current_focused_cases": 15,
+        "tests.direct-wheel.passed": 461,
+        "tests.qualified-source.passed": 461,
+        "tests.sdist-wheel.passed": 461,
+        "initial_fixture.failed": 8,
+        "new_financial_executions": 0,
+        "new_restore_executions": 0,
+        "predecessor_refusals.component": "REFUSED_PREDECESSOR",
+        "consumer_contract.projected_fee_and_event_key": "engine_report_id"
+      }
+    },
+    "q121-114-ri-custody": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-114.json",
+      "receipt_sha256": "ee9e100659d370d0b746523a9568d0c54d2fcae19eb87ce15ceac96099ced9d0",
+      "receipt_commit": "d39a773f03086b17d94e880063b21930b612e694",
+      "source_artifact_pins": {
+        "q121": "293c9db20e2ccad10c6f35c9cd1626b88b03d823",
+        "candidate": "db48aaa67fb88788d1c0280aee5f7c90c4cdd0a3",
+        "prior_q121": "44d21cc1143cae410b1bddd71e90c38fee873440",
+        "core_wheel_sha256": "0d9595d65bdc633ba8995346fdd85c37a62f171ec272b82ff660c1aac0a8071b",
+        "previous_native": "590c26ff6b5cf41b3d78ad75caf3d5395a9356e7"
+      },
+      "path": "Q121 /114 original evidence continuity",
+      "contract_profile": "Authenticated layer and original owner observation scans",
+      "data_role": "Metadata only",
+      "oracle": "15,991 original expected digests",
+      "observed": "Zero candidate repository aliases. Missing and changed entries preserve custodian ownership.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "index_paths": 541042,
+        "missing_paths": 15988,
+        "changed_paths": 3,
+        "recovered_paths": 0,
+        "events_on_known_gaps": 0,
+        "metadata_aliases.repository_metadata_alias_paths": 0,
+        "external_file_reads": 0
+      }
+    },
+    "q121-114-ri-installed": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-batch-114.json",
+      "receipt_sha256": "6755975855ebdc8a813aa287c1c4122b7a59e7457364e2c2c2a91d84a69df2db",
+      "receipt_commit": "2d333154b103015c55f0e59eba449f4ae0b6f5d1",
+      "source_artifact_pins": {
+        "q121": "293c9db20e2ccad10c6f35c9cd1626b88b03d823",
+        "candidate": "db48aaa67fb88788d1c0280aee5f7c90c4cdd0a3",
+        "prior_q121": "44d21cc1143cae410b1bddd71e90c38fee873440",
+        "core_wheel_sha256": "0d9595d65bdc633ba8995346fdd85c37a62f171ec272b82ff660c1aac0a8071b",
+        "previous_native": "590c26ff6b5cf41b3d78ad75caf3d5395a9356e7"
+      },
+      "path": "RI /114 installed readers, batch ingress and APF columns",
+      "contract_profile": "Exact installed roles and literal per-report same-clock projections",
+      "data_role": "Offline synthetic requests and column-read fixtures",
+      "oracle": "Same 173 readers, 36 fixture pins and all four native descriptor pairings",
+      "observed": "The two report IDs, cutoff and fees project independently on every pairing. Predecessor refuses the batch before dispatch.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "reader_cases_per_role": 173,
+        "fixture_files": 36,
+        "apf_projection_roles": 4,
+        "native_boundary_roles.direct-current.apf_projection.observed_counts": [
+          0,
+          2,
+          3
+        ],
+        "native_boundary_roles.rebuilt-predecessor.apf_projection.expected_fee_counts": [
+          3,
+          2
+        ],
+        "pre_session_decisions.ACCEPTED": 90,
+        "pre_session_decisions.MISSING_NATIVE_CAPABILITY": 6,
+        "new_financial_executions": 0,
+        "new_restore_executions": 0,
+        "cleanup.mounts_inactive": true,
+        "cleanup.scratch": 0,
+        "holdout_looks": 0
+      }
+    },
+    "q121-114-ri-bindings": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-bindings-114.json",
+      "receipt_sha256": "30c26d31de29bd37d166525292a2c1f2fa5e2b53427039172e807a5e2201bbf8",
+      "receipt_commit": "8367c513659ef4e21e22dcd80b27f9f2a315d985",
+      "source_artifact_pins": {
+        "q121": "293c9db20e2ccad10c6f35c9cd1626b88b03d823",
+        "candidate": "db48aaa67fb88788d1c0280aee5f7c90c4cdd0a3",
+        "prior_q121": "44d21cc1143cae410b1bddd71e90c38fee873440",
+        "core_wheel_sha256": "0d9595d65bdc633ba8995346fdd85c37a62f171ec272b82ff660c1aac0a8071b",
+        "previous_native": "590c26ff6b5cf41b3d78ad75caf3d5395a9356e7"
+      },
+      "path": "RI /114 guide and source operation mapping",
+      "contract_profile": "Existing public contracts including automatic batch requirement",
+      "data_role": "Guide, tracked source and installed receipts",
+      "oracle": "31 operations, 40 V1.1 rows, 16 historical findings, 47 definitions",
+      "observed": "Batch and older contracts bind the exact symbols. The mandatory original reproductions remain open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "guide_operation_count": 31,
+        "v11_count": 40,
+        "archived_finding_count": 16,
+        "batch_capability": "order_recorded_correction_batch_v1",
+        "scoped_installed_ingress_accepted": 90,
+        "scoped_expected_predecessor_refusals": 6,
+        "requirements_open": [
+          "INT-02",
+          "V11-01"
+        ],
+        "final_signoffs_open": 29
+      }
     }
   },
   "requirements": [
@@ -7579,7 +7706,10 @@
         "q121-112-ri-installed",
         "q121-113-ri-producer",
         "q121-113-ri-installed",
-        "q121-113-ri-bindings"
+        "q121-113-ri-bindings",
+        "q121-114-ri-producer",
+        "q121-114-ri-installed",
+        "q121-114-ri-bindings"
       ],
       "open_items": {
         "owners": [
@@ -7879,7 +8009,9 @@
         "q121-112-ri-owner",
         "q121-112-ri-custody",
         "q121-113-ri-producer",
-        "q121-113-ri-custody"
+        "q121-113-ri-custody",
+        "q121-114-ri-producer",
+        "q121-114-ri-custody"
       ],
       "open_items": {
         "owners": [
@@ -8073,7 +8205,8 @@
         "baseline",
         "q121-95-ri-current-source-bindings",
         "q121-102-ri-current-source-bindings",
-        "q121-113-ri-bindings"
+        "q121-113-ri-bindings",
+        "q121-114-ri-bindings"
       ],
       "open_items": {
         "owners": [
@@ -10964,7 +11097,8 @@
         "q121-88-invalidated-fx-source-and-restore",
         "q121-112-ri-publication-source",
         "q121-112-ri-publication-installed",
-        "q121-113-ri-installed"
+        "q121-113-ri-installed",
+        "q121-114-ri-installed"
       ],
       "open_items": {
         "owners": [
@@ -11553,7 +11687,8 @@
         "q121-112-ri-installed",
         "q121-112-booking-ri-installed",
         "q121-112-ri-publication-installed",
-        "q121-113-ri-installed"
+        "q121-113-ri-installed",
+        "q121-114-ri-installed"
       ],
       "open_items": {
         "owners": [
