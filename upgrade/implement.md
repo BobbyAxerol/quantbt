@@ -68118,6 +68118,21 @@ their /106 scope. Current installed verification, financial runtime
 and final delivery remain open.
 [Offline /108 package receipt](../docs/upgrades/ri/ri-full-closure-p12-packages-cumulative-working-correction-108.json)
 
+**Phase 12 /108 source, installed and descriptor exit.** Exact
+source and both offline wheels pass the same 83 named cases and
+verify 453 import origins per role. Both wheel roles accept the
+working-correction capability on /108 native and refuse it on
+/107 native. The shared versions, stream V2 descriptor and prior
+capabilities match. The verifier rehashed 102 inputs and outputs,
+including the two retained pre-test failures for interpreter and
+artifact selection. Both failures ran zero tests. The three successful
+staging mounts are empty and inactive. No native session, checkpoint
+read or fresh financial execution took place. Q121 owns the runtime
+contract. RI owns the scoped installed evidence and final register.
+Original and runtime coverage, independent review and delivery remain
+open.
+[Installed /108 receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-cumulative-working-correction-108.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
