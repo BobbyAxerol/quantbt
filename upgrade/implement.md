@@ -70086,6 +70086,16 @@ The checkpoint was a document and merge review with zero build
 or runtime scratch. No cross-worktree integration was performed.
 [Worktree summaries, guide maps and session prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
 
+**Phase 1 /122 detached V6 working-order handoff.**
+RI verifies Q121 fd80034017df, matching 149 cases in each of
+three roles, eight stored packet hashes and five retained restore rows.
+Working order reservation and cancel, amend and expiry clocks preserve
+their original authority. Suffix fill operation IDs remain 220 and 255.
+The previous native wheel refuses both working-handoff routes. Phase 2
+owns original custody and Phase 12 owns the consumer proof.
+[Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-working-order-handoff-122.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-working-order-handoff-122.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
