@@ -93,3 +93,31 @@ The source lane passed 371 nodes across the new privacy oracle, native depth
 and request contracts and OMA-06 trigger/continuation tests. Cleanup checked
 171 host processes and 50 protected files with +28,532,736 available bytes.
 [Source and cleanup receipt](oma-06-minute-feedback-source.json)
+
+## Client registration and exact conditional limit
+
+The optional client registration uses the existing strategy callback,
+`InformationViewV1`, and `OrderExecutionCommand`. It stores dormant intent
+and one-shot trigger state. The existing native owner remains responsible for
+all accepted orders, liquidity and financial effects. Trigger information has
+an explicit last/mark/index role and positive native integer ticks. Touch and
+cross are distinct controls, with a bounded active window and freshness from
+the bound information selection. A stale gap clears the comparison needed by
+cross. An emitted command keeps the same identity across later callbacks.
+
+Fifteen dormant conditions leave quote available 40,000 and hold 0, with
+zero native commands. Fifteen ordinary GTC orders on the corresponding
+synthetic account leave 10,000 available and 30,000 held, with 15 accepts.
+The literal mark 2000 is available at 5 and received at 10. The cross requests
+one buy limit 2000 at 10, accepts at 12, and receives ACK at 15. The pre-arrival
+2000 opportunities and the 2005 ask at arrival produce zero fills. A fresh
+2000 ask at 14 fills exactly one unit. The touch arm can activate on its
+first eligible sample. Initial-cross and expired controls preserve
+their separate rules. This is a synthetic client policy. Exact venue
+standalone and conditional-service equivalence still requires its qualified
+account, channel and producer.
+
+The source roster passed 270 nodes including the new client conditions,
+historical information vintages and native callback ingress. Cleanup verified
+57 files after checking 179 host processes and observed +28,532,736 free bytes.
+[Client scope source receipt](oma-06-client-conditional-source.json)

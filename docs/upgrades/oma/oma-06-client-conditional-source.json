@@ -1,0 +1,53 @@
+{
+  "base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "candidate_parent": "dffd081ac8be0ee50f6f69469486db0712b1aaab",
+  "cleanup": {
+    "host_pids_checked": 179,
+    "observed_free_bytes_delta": 28532736,
+    "observed_free_inodes_delta": 23,
+    "protected_files": 57,
+    "scratch_absent": true,
+    "status": "PASS"
+  },
+  "evidence_root": "upgrade/local/oma-06-08-goal/oma-06/attempt-7",
+  "literals": {
+    "15_gtc_cash": [
+      10000,
+      30000
+    ],
+    "accept": 12,
+    "ack_receive": 15,
+    "arrival_ask": 2005,
+    "dormant_cash": [
+      40000,
+      0
+    ],
+    "order_limit": 2000,
+    "request": 10,
+    "trigger_mark": 2000,
+    "valid_fill": 14
+  },
+  "measured_seconds": 18.81,
+  "native": {
+    "elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+    "path": ".maturin/q121-16-8/attempt-002/recorded-spot-reduction-group-112/native48/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "afb5564f019a0cf250d7dd4d98983827c9c9fbee2dd41ce689162f372ce01cc8"
+  },
+  "passed": 270,
+  "peak_rss_bytes": 228323328,
+  "phase": "OMA-06",
+  "schema": "quantbt.oma.source-slice.v1",
+  "seals": {
+    "admission.json": "2c774eefcdd18fa91ebd15adb60f915e1757e6841aa0d952b680d83ceaf1c28b",
+    "cleanup.json": "f0a3b8d33da82a39dd30b5e09338b6e07c2b8c99a21fa07870f7762dc3fe425d",
+    "journal.jsonl": "9449108302efd092356d0c01f23a0603b395a5dd9ff41ff07dc5f0005c5caa40",
+    "nodes.json": "b91b268c31c4f4a6ce856fd0341d148461e1ca2f60a2e3e27faf31a9b97d9d6d",
+    "source.log": "b2e5dbf48744f9ceb066c94b2fe951071a6d8060fbf717c630c2a3ecacd3b57a",
+    "source.xml": "e1f7921745c8746699a7d008451eae3d646507a5854262e2e599b415cd362683"
+  },
+  "siblings": {
+    "Q121": "5a850c09368c3005a6bad65a9d25866de9192b78",
+    "RI": "6d532cae01898a09ff10ab85e7c62ad00895a4f0"
+  },
+  "status": "SOURCE_PASS_CLIENT_CONDITIONAL_REGISTRY"
+}
