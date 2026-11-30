@@ -67796,6 +67796,18 @@ bytes. The isolated Git staging is empty and unmounted. RI owns
 affected consumer checks and the artifact gates stay open.
 [Static /105 receipt](../docs/upgrades/ri/ri-full-closure-p12-static-outcome-scope-cash-105.json)
 
+**Phase 12 /105 synthetic consumer exit.** Exact source
+`09a160d` passes 63 cases. This includes the 40 signed-accounting
+and RI campaign/conditional-risk checks carried forward from /104
+and 23 authored funded-history controls. The cash boundary cases
+reconcile 999.97 at import and 999.80 later with the same lifetime
+closed episode. All 451 imports came from the staged source. The
+fixtures use native doubles. Cleanup rehashed 21 inputs and
+outputs, reclaimed 12,906,496 observed tmpfs bytes and left no
+mount or scratch. RI owns the installed and affected consumer gates.
+The fresh native/runtime and owner gates remain open.
+[Synthetic /105 receipt](../docs/upgrades/ri/ri-full-closure-p12-synthetic-outcome-scope-cash-105.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
