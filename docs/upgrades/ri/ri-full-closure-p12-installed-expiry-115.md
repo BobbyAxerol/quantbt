@@ -61,6 +61,28 @@ OMA owns profile applicability and can use its approved /112 tuple
 for independent resource work. The last sealed RI ingress baseline
 for the earlier scope remains /114.
 
+### Isolated producer repair proof
+
+RI tested the proposed producer change against copies of both exact
+installed core roles. In `native_financial_module`, compute
+`product_order_capabilities = recorded_linear_product_risk_capabilities(request)`
+after the existing cross-margin preflight and before testing
+`request.order_bundle`. Reuse that value where the recognized
+order risk plan assembles `order_capabilities`. The proof changes
+one Python file in disposable install copies and pins both file
+digests and the exact patch digest.
+
+The four matched pairs now refuse all 16 component omissions,
+including the 12 previously accepted. Typed, mapping and product
+guard responses are identical to the sealed preimage. All other
+observed fields match across the two interventions, including
+native descriptor and predecessor capability negotiation, valid
+legacy and retirement ingress, and the APF receipt projections.
+The proof verifies 48 digests and recovers 158,670,848 tmpfs bytes.
+The Q121 source owner retains integration and artifact qualification.
+RI-12 will recheck the selected sealed successor.
+[Isolated repair proof](ri-full-closure-p12-expiry-guard-proof-115.json)
+
 ## Evidence and cleanup
 
 Two failed ingress attempts remain pinned. The first expected a

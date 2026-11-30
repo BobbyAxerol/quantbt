@@ -69079,6 +69079,21 @@ inputs or workloads, the real RI-F look and Steps 59–60 keep
 their explicit prerequisite and approval gates.
 [Updated machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-115-expiry.json)
 
+**Phase 12 /115 isolated producer guard proof.** RI evaluates the
+existing shared product-authority helper before the optional
+order-bundle branch in disposable exact install copies, after
+the existing cross-margin guard. All four pairs refuse every
+authority omission. The 16 component refusals replace 12 invalid accepts
+and retain the four prior refusals. Typed, mapping, qualified
+ingress, predecessor and APF results match the pinned preimage.
+The proof changes only one isolated Python file and retains its
+before, after and patch digests. Cleanup verifies 48 digests,
+recovers 158,670,848 tmpfs bytes and leaves zero active scratch.
+Q121 owns integration and exact release artifact qualification.
+RI reruns the affected checks on the sealed producer successor.
+OMA `43ca1c3` remains on its own /112 resource/sizing scope.
+[Isolated repair proof](../docs/upgrades/ri/ri-full-closure-p12-expiry-guard-proof-115.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
