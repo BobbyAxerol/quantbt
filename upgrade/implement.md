@@ -67405,6 +67405,49 @@ mandatory originals and final owner signoffs.
 [Wheel build report](../docs/upgrades/ri/ri-full-closure-p12-wheels-transfer-fx-99.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-wheels-transfer-fx-99.json)
 
+<a id="ri-full-closure-p12-installed-transfer-fx-99"></a>
+**Phase 12 transfer FX /99 installed and Parquet admission.**
+Continue steps 56–58 on the exact candidate `2fbb357`. Verify
+both normally installed offline wheels and the exact native wheel
+against their sealed hashes. Run 276 RI/APF cases, 37 Q121 cases,
+eight cold restores, seven depth controls and APF content parity
+for each installed role. Recheck the optional Parquet case on
+candidate source and both installed wheels against the exact
+PyArrow wheel and mapped libraries. Q121 owns the transfer, fee
+and FX contracts. RI owns the consumer, report and origin checks.
+
+Use a private mount namespace with tmpfs at the exact ignored
+lane scratch path. Mount size 6 GiB, 256 MiB scratch forecast,
+768 MiB RSS per job, available RAM at least 1 GiB, 240 seconds
+per command, one worker, and 2 MiB retained on the workspace.
+Retain 5 GiB free on the workspace and scratch filesystems.
+Check mount isolation and before/after disk and RAM. Inventory
+only the installed role paths, native and PyArrow wheels'
+extractions, checked source tree, Git objects, pytest roots and
+caches inside the private scratch. Retire each after its worker
+exits and its evidence hashes verify. Unmount before exit.
+[Wheel artifacts](#ri-full-closure-p12-wheels-transfer-fx-99) ·
+[Guide governance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+[Build and test cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
+**Phase 12 transfer FX /99 installed and Parquet exit.** Q121
+`2e93c71` and RI candidate `2fbb357` qualify in both independent
+offline install roles. Each passed 313 pytest, eight cold restores,
+seven depth controls and APF content parity. Source and both
+installs passed Parquet with matching PyArrow native mappings.
+A receipt filename collision stopped the last control. Both
+reinstalls and all outstanding controls passed after the repair.
+Retained exact artifacts, 90 hashed files, failure log and
+role-specific cleanup receipts. The private mount exited empty
+and unmounted. During the run, lossless survey compression and
+storage deduplication of six closed equal wheel pairs recovered
+18,743,296 observed workspace bytes in two removal windows while
+preserving their retained byte identities. Broader debt, mandatory
+originals, independent review and 29 release signoffs stay open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-transfer-fx-99.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-transfer-fx-99.json) ·
+[Storage recovery](../docs/upgrades/ri/ri-full-closure-storage-recovery-99.md)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
@@ -67496,8 +67539,9 @@ changes, including `collect_action_receipts` and
 `partitioned_action_metrics`. RI owns the next composed account
 and report reruns. Q121 /99 `2e93c71` authenticates sender fees,
 same-owner receipt timing and inherited FX in the same transfer
-module. Its composed candidate remains due. The final owner
-decision depends on the eligible frozen tuple and evidence.
+module. Candidate `2fbb357` carries /99 through exact source,
+native, both normally installed wheels and Parquet. Final owner
+decisions still depend on the eligible tuple and required evidence.
 [Full /94 qualification](../docs/upgrades/ri/ri-full-closure-p12-installed-94.md) ·
 [Catalog-only qualification](../docs/upgrades/ri/ri-full-closure-p12-catalog-buffer-package-94.md) ·
 [Broader core roster](../docs/upgrades/ri/ri-full-closure-p12-catalog-core-roster-94.md) ·
