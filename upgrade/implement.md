@@ -68367,6 +68367,19 @@ stay open.
 [Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-correction-group-111.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-correction-group-111.json)
 
+**Phase 12 /111 static composition.** Step 56 builds one exact Git
+candidate `198457e` from sealed Q121 `2627438` and RI `103b335` using
+an isolated index and object store. The pack reproduces the tree and
+both parents. Of 827 streamed package inputs, ten change from RI's
+/110 composition. Nine belong to the Q121 producer and one is RI's
+Phase 9 forecast reducer. The plan and shared ledger merge cleanly.
+The static reader checks 5,761 local links and 1,868 Markdown anchors.
+It reverifies 28 cleanup pins and reclaims 4,808,704 tmpfs bytes.
+The mount is empty and inactive. CI, release, original evidence and
+independent runtime gates remain open. Build the current RI sdist,
+direct wheel and sdist-derived wheel before installed qualification.
+[Static candidate receipt](../docs/upgrades/ri/ri-full-closure-p12-static-recorded-correction-group-111.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
