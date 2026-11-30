@@ -1,0 +1,226 @@
+{
+  "cleanup": {
+    "after": {
+      "bytes": 5408428032,
+      "inodes": 5641344
+    },
+    "before": {
+      "bytes": 5408432128,
+      "inodes": 5641344
+    },
+    "hashes_checked_twice": 95,
+    "peak_rss_bytes": 232869888,
+    "scratch": 0
+  },
+  "cold": {
+    "core_wheel_sha256": "f169f968c3ff7a521bbe4b76cc70b70c16e3271873635a6c2bd784b18ca73be0",
+    "native_binary_sha256": "eea191cfdfa4d54ba3fbde4e7a93783b331fe83e2d1a8cd73f0762621e2c306c",
+    "publisher_pid": 1399671,
+    "rows": {
+      "cross": {
+        "new_conversion_fills": 2,
+        "new_position_fills": 0,
+        "packet": {
+          "compressed_sha256": "70f1f8df5249f87980499610f57ed1b2f1b350d0a2de24e2461a1eeea24f0bf1",
+          "sha256": "c18f404c028121d175f468ced3e8346274c33f313cb8bc40161cd7fd94fc5960"
+        },
+        "pending_return_receipt": 36,
+        "prefix": {
+          "compressed_sha256": "238514c075c32e0c118ead1deaf746f761966677be2829408694d9789f4be430",
+          "sha256": "93aaa755e5419f23fc5136fe839ce7cedc24c8d5334670d9c60c2d8c6eb529c2"
+        },
+        "receipts": [
+          36,
+          40,
+          41
+        ]
+      },
+      "isolated": {
+        "new_conversion_fills": 2,
+        "new_position_fills": 0,
+        "packet": {
+          "compressed_sha256": "2830b888e6b9720458c39add00429fdcddddeede4380af45177a035d79819057",
+          "sha256": "35a91f77ca4dccabf723013328e707cf4c812a7b990165a7e9b9454c3511150b"
+        },
+        "pending_return_receipt": 36,
+        "prefix": {
+          "compressed_sha256": "2cd9f0b491e0e31814bff0bbe87759561375a65646d4e5f1897ab27944dc1eac",
+          "sha256": "9705f599492357c83baac3fa7120de017aed8909aecb60394f0d7a1fb6c2447e"
+        },
+        "receipts": [
+          36,
+          40,
+          41
+        ]
+      }
+    },
+    "scratch_absent": true
+  },
+  "commit": "2e93c71b02c237f56b262c8153584aa3e17d4813",
+  "core": {
+    "sdist": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "c0d4d62b3a1a65688fb905951de3e1de0f2be6f902405391535897207ac3b687"
+    },
+    "sdist-wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "f169f968c3ff7a521bbe4b76cc70b70c16e3271873635a6c2bd784b18ca73be0"
+    },
+    "wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "f169f968c3ff7a521bbe4b76cc70b70c16e3271873635a6c2bd784b18ca73be0"
+    }
+  },
+  "custody_paths": 539456,
+  "economics": {
+    "closed_action_aggregate": {
+      "count": 2,
+      "fees": 18,
+      "net_pnl": 580,
+      "win_rate": 1.0
+    },
+    "reporting_action_capital": [
+      -30,
+      30
+    ],
+    "reporting_transfer_fees": [
+      2,
+      6,
+      3
+    ],
+    "scope_opening_available_count": 908,
+    "terminal_available": [
+      539,
+      0,
+      641,
+      0
+    ]
+  },
+  "original_gap_counts": {
+    "EXTERNAL_CHANGED": 3,
+    "MISSING": 15988
+  },
+  "owner_cleanup": {
+    "hashes_verified_twice": 1370,
+    "host_processes_checked": 181,
+    "scratch_paths": [
+      "/dev/shm/quantbt-transfer-fx-fees99-qtlk8hdq",
+      "/dev/shm/quantbt-transfer-fx-fees99-571lq069",
+      "/dev/shm/quantbt-transfer-fx-fees99-e4luklmf",
+      "/dev/shm/quantbt-transfer-fx-fees99-e39wnvcp",
+      "/dev/shm/quantbt-transfer-fx-fees99-ipu7v94b",
+      "/dev/shm/quantbt-transfer-fx-fees99-cold-v08azv26",
+      "/dev/shm/quantbt-transfer-fx-fees99-cold-jj46j4kd",
+      "/dev/shm/quantbt-transfer-fx-fees99-core-jraioate"
+    ],
+    "scratch_remaining_bytes": 0,
+    "status": "PASS"
+  },
+  "parent": "0ef8357819cff7dd21d51503d002a65fb1e7da9c",
+  "pins": {
+    ".maturin/q121-16-8/attempt-002/depth-definition-epoch-95/native37-wheel.json": "10aedd137a30a793b4747543199fefdb6287919ac4dc469195c4dc00d3426d1a",
+    ".maturin/q121-16-8/attempt-002/depth-definition-epoch-95/native37/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "fda5ef5920e6b6ea4f36cec6dab0178bdccbeaaadd31463e91877a4ec34018b1",
+    ".maturin/q121-16-8/attempt-002/imported-action-transfer-receipts-98/publication-delta.json": "8be97b90ddbcde3b4d09899ed74b4c7fcbb3e3299e0b5796e70b7a4d64ffb6c2",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/architecture.log": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/build-entry.json": "1f6de2ec6591d3898531c1a70b8ff2461be923a7b35cd7c453148a7747fe18a2",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/build.log": "64fecb87ca9b515bd6310db51270f60f441a01bf3035e49fb813071e6bf93d5e",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/build.py": "27ae976e3091fd399d18a64c05d4cd3deaa284cb52eb56e99f1090768391a70d",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/build_bound.py": "2cc8539b360b285cbf5ab9c2d6add2db49c664b93ee7e63916d02ee0b2e293d0",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/cleanup.json": "f18817e89e00983baff459f5b70229b84aeb3b4bd98104ec5d06cac43607e04c",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/cold-capture-scratch.json": "fbe3e78cf8ce5dcb33a2e28e3779fc6db1d0e101645675d84b3fe0f8222c7b35",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/cold-capture.json": "453b12c6dbec86d3893ff2fea0e119ff40ea45ffe3f67f23179577b39abdb0c2",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/cold-capture.log": "5c2bd4030a952ae420a3f35ff4dbe0156cb3ea57709546e8a14d6bb6ac33df80",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/cold-entry.json": "b04be163aaa673f95d87625d582128d0163a95ec3d24ad2c2372d7ebac3718f2",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/cold-restore-scratch.json": "b8fa43e2bf4330106ef97168adedb85188b783fed98a5245c141d3a135cdb408",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/cold-restore.json": "4345eabc3acc800e89ce61b4f98da58fba99026a80f6afb91429325b89554b66",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/cold-restore.log": "58fd1f24c4e84be6fc388310280c2e6a8f246e937e31a93d6f7e03919da0f322",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/cold.py": "03d42bf53310a8de690645bf7e86671c5cd5abc84eb0b5fc573428db7c3c5ce5",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/cross-checkpoint.bin.gz": "70f1f8df5249f87980499610f57ed1b2f1b350d0a2de24e2461a1eeea24f0bf1",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/cross-prefix.bin.gz": "238514c075c32e0c118ead1deaf746f761966677be2829408694d9789f4be430",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/direct-wheel-entry.json": "41af744fa413956e7acde63bff18f1a0745599a294b9558d8301bced8b5ab5ea",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/direct-wheel-result.json": "1641543ce429148523701d65b96eabc85abd6107ac6dbca75e540e375438aac1",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/direct-wheel-scratch.json": "75e2f04e7d1750534a6bd8decbd4ab7d0c6467235d4ea65e574c754b09dd724f",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/direct-wheel.log": "6c4acebabca51342da85024a23c10d36ec93d0f77e8ff0c535632bac8abc3f02",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/direct-wheel.xml": "a07f037f928a68b6b139e437acae2b5791c26eb8ecf64a26add967dd6b78cd18",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/documentation.log": "ca65673fe8e5ae9128f3a0a12340394b038214ee063c2dd91edfa61638439868",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/exit-custody.json": "ebce7d4795c7f437d644c6a81a0da6d2e9077ebe74038864a528a08371bf9aca",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/final-validation.json": "bc76ac91e115abd9f066950e7019fba3f5956c08b20ea98fbb761f28611aebfb",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/green-entry.json": "be91acd87167b8edebb76764fcaee85109c9db3db827efe9c96eaad0869a0723",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/green-freeze.json": "1286ed89c54295b0cf2321af87ad9ac268fe272817c223dd232d730d1064d4e2",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/green-result.json": "1641543ce429148523701d65b96eabc85abd6107ac6dbca75e540e375438aac1",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/green-scratch.json": "ac9e70e2b25ae01ec8157b5e4e094e01826c9abb90e5599bab6bad713ded4486",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/green.log": "296b374c317f1ede2a566519e36847951ab916cc58c1d7705b07cf4461266f15",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/green.xml": "487764bbc874d20147c2b5821a63834312fcea581b39299630b83b06e50e04f5",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/isolated-checkpoint.bin.gz": "2830b888e6b9720458c39add00429fdcddddeede4380af45177a035d79819057",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/isolated-prefix.bin.gz": "2cd9f0b491e0e31814bff0bbe87759561375a65646d4e5f1897ab27944dc1eac",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json": "ed11a3726361ecfb029796072746d63fbd36a8ceabe07ab213f5b254e3ccd2a4",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md": "712f4c137401f6bbafe90a263f68302092bab9e25b47d83c4fbfac1f9781b080",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/preimages/docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md": "b331b40ba6faa62033ff5e5fde51131eb5fc112e4153987038b4eee6b9b3edbf",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/preimages/docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md": "26a158047fd4261f96df0e703a3218ede7f070fe77bcaa118c28935f3b22a04f",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/preimages/docs/upgrades/q121-16/migration.md": "8387c628d79fbacec80fa707d5082b044197bbbec40993a4680e10b144d3a929",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/preimages/src/quantbt/core/financial_action_transfers.py": "b31b08afd201f669248af9a74ed5b8a1ff5f7ad38e54e33bf90e6f1ab6450a9e",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/preimages/upgrade/implement.md": "70d7d0e31687f730b540cad8a54a6bb9bece8a25d2f5779f9395e9974f0de41d",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "f169f968c3ff7a521bbe4b76cc70b70c16e3271873635a6c2bd784b18ca73be0",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz": "c0d4d62b3a1a65688fb905951de3e1de0f2be6f902405391535897207ac3b687",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "f169f968c3ff7a521bbe4b76cc70b70c16e3271873635a6c2bd784b18ca73be0",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/producer/core-artifacts.json": "2fa666e74734b1871d893d819256d768103a3dc3a6a20ff8fbc41a9781b6c827",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/producer/core-build-dependencies.json": "24471427c125c2f9f3b6da645e91935ee650dfa429dce35135010ba6b3a1eba1",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/producer/core-build-intent.json": "28e35240707911705014f2730b9e6c5f80b4bdd723b8ce972c17759c91531273",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/producer/core-build-logs/sdist-intent.json": "fc4c72c4a4d859e4e6bb6283e4a071b4e0dcf4bf570db1debc43a1e5396fffa9",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/producer/core-build-logs/sdist-result.json": "946fd61ff2f74370df4f93a4a37d79f235fd66847fcc385c19799edc4e38b4ae",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/producer/core-build-logs/sdist.stderr.log": "481ddf36a13d0129805ba5c3cc6f7988c3742364238b1c0b562bca532bc16e3d",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/producer/core-build-logs/sdist.stdout.log": "4f33b493c5bb0e6fe7aee291bd71a82b136e810eeed0c5b74a8ecc203d88f90f",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/producer/core-build-logs/wheel-from-sdist-intent.json": "4916312e1b57d3e6d7025209f2e5d09f412d90fb006f8ea03a2227c571f243f7",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/producer/core-build-logs/wheel-from-sdist-result.json": "545c208a65a45d427cd2cd4b47ae6454e3dacb677538ead0c64d148b26914ba3",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/producer/core-build-logs/wheel-from-sdist.stderr.log": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/producer/core-build-logs/wheel-from-sdist.stdout.log": "0fbf9612a388d9a62140ea43763c34e00000c2fa55eaa771ac27d9be74319d28",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/producer/core-build-logs/wheel-intent.json": "77882d277f43a75344321ba42f8f0195b34ca940e7f25e026423a5c78dce5a87",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/producer/core-build-logs/wheel-result.json": "31d86deac4b58dd6730f274290d9a6f0b347c7040e93b00825f837ed6b06577a",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/producer/core-build-logs/wheel.stderr.log": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/producer/core-build-logs/wheel.stdout.log": "492ad7281aee922610bcebe8658c026960c8cb032030a0912ef5bc527ed26664",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/producer/core-source-freeze.json": "c0653bff2ef4795d2b938d2146251c9775e491810a517e011a66bce366ccb7af",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/publication-delta.json": "ca7c69e4c01be431cf9c602cb6822c9ff280877de06779c55a8a7126bdc0b4f4",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/publish_and_commit.py": "6bc272d4c4a35a1c0c097b539494d99b59e640579023c9295f9ec98e9171e5bf",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/qualified-freeze.json": "08aafbca7edaf1e398cb0c4a84f2e8f6314c57cb952bcefa2964f7496d29af1c",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/red-entry.json": "974162aa080cef99875035237396d35926efc7cfdba14dbb264af64d3b2eacae",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/red-result.json": "7f0811969a01bae047b0ca60f2ee4cdb2ecd38e07ea499c53c207af5da20db4b",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/red-scratch.json": "437e14e6aef37b56d25ce9868ae50cd7a3716445ab233accd40df8c34e2cf9f5",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/red.log": "eac63699010205d3cca9a716d02c085d5635a4d842ebb5682abc412ff561229c",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/red.xml": "4312c8d05cfac6ba5e65b5b01948ab07e31708f837f1999561c94a900efe4736",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/run.py": "b34f8557a889704a5c7638d0d09a6842867b0c45e7142568a9b6ce85848095cc",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/run_green.py": "7cecb36cb13353f8a2a655e9bd3daeb49a5f55134e838b2e49783ace248f5706",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/sdist-wheel-entry.json": "41af744fa413956e7acde63bff18f1a0745599a294b9558d8301bced8b5ab5ea",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/sdist-wheel-result.json": "1641543ce429148523701d65b96eabc85abd6107ac6dbca75e540e375438aac1",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/sdist-wheel-scratch.json": "321d80d0d4846f63c860d21c72f5471980fb9031fbc8dd1d62f11f240ca573b9",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/sdist-wheel.log": "7e3d87174a4a14d36e675a906c4fa05dbdf89f4bf3e466d49c62b69e5b5c7dd8",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/sdist-wheel.xml": "393c11ddb1a787dfc5dc505ff83c53d632c627b736260926ef9bb50b2404f00e",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/source-02-entry.json": "82fb8973d1cbea110903a592c71ab915e59a859376da376b0748060dcc3a6958",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/source-02-result.json": "1641543ce429148523701d65b96eabc85abd6107ac6dbca75e540e375438aac1",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/source-02-scratch.json": "d27856212d9e64df99cc6cbc9d89741ecd790ed76e7ff4576c9b5793188b6456",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/source-02.log": "955a9a5d685d78b580fc65924e2f955d0fa3963f504335158837817f98edd201",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/source-02.xml": "6b362ec597ecefc5f4e4f63de7157a86e429e22e39ff691b426c7d7529145370",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/source-freeze.json": "1286ed89c54295b0cf2321af87ad9ac268fe272817c223dd232d730d1064d4e2",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/staged-plan.patch": "f34fcfe554c2c9c602649c00e7b7c25021b9abf74197cf7946661da48e7bd431",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/temporary-core-cleanup.json": "3ea9d84d147bf830baac06ce85fb95cfc42e2df68d129dbb44723a7a913471e7",
+    ".maturin/q121-16-8/attempt-002/imported-transfer-fx-fees-99/verify.py": "e68654907dbfbdfcfc178fa2fb9e6baa7d422fb3f04a73a8f4ab4efa4dde0fd4",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-1.json.gz": "79b48cb8169ba9e4fb35ef2154cc25256ea586c3dcfd0be51a2aefc8f7b1d4b6",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-2.json.gz": "fd8fac11259f1a2b4aa115f0212ddbf207f6b13033e916b8fa12754ff3817050",
+    "docs/upgrades/q121-16/IMPORTED_V6_TRANSFER_FX_FEES_REPORT.md": "f664231d8098ee021b3a7e3a2cf4abf9bcf9c56b987255267224557710cbd5aa",
+    "docs/upgrades/q121-16/imported_transfer_fx_fees_result.json": "14c88f3dcc8cd2fc0f914e0cb6fc62e098de7f173591f0dd22f3a0405d1febc4",
+    "src/quantbt/core/financial_action_transfers.py": "6dd5ce9b68a4b1b9c5ae68ef2a96d753fc2bd5cd5f9d0f5e215e1f5e651b10bb",
+    "tests/q12116/test_imported_action_transfer_fx_fees.py": "9d8e81df1cb20720326d2d7de17d7226ecf490df20266a524840823c1dd1486d",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-imported-transfer-98.json": "70f343c99dacd82ea1611225d18a3b2f50869aa579f090cf86d3aef3516a4f01",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-next-local-p10-acceptance-custody.json": "6a45e42414305c7bc41082c9359fdb5d1842598092fbe7cdadbf1656b5f69d23",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/handoff-imported-transfer-fx-fees-99/admission.md": "a9d9cac8827715bc1aa72da60fa8ad1bd8baacee09f466446320b362e89e2243",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/handoff-imported-transfer-fx-fees-99/verify.py": "e5403548ac933aeb4f77c3c066b20defdbf08593e2f434498bcbc129937c5d05"
+  },
+  "source": [
+    "src/quantbt/core/financial_action_transfers.py"
+  ],
+  "status": "LOCAL_PRODUCER_HANDOFF_AUTHENTICATED",
+  "tests": {
+    "direct-wheel": 2,
+    "sdist-wheel": 2,
+    "source-02": 30
+  }
+}

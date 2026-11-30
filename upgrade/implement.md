@@ -64232,6 +64232,21 @@ A04 and A06 and all 29 final signoffs remain open.
 [Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-transfer-98.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-transfer-98.json)
 
+<a id="ri-full-closure-p01-handoff-transfer-fx-99"></a>
+**Phase 1 transfer FX fees handoff.** Q121 `2e93c71` adds actual
+sender fee postings and original FX fixing to the transfer-claim
+path. Q121 owns the shared receipt, native cash and historical
+FX contract. RI owns the consumer reruns on the integrated tuple.
+Both owner wheels and the sdist verify on the unchanged native
+wheel. The owner passed 30 source and two cases per wheel role.
+Both compressed checkpoints and prefixes retain the exact raw
+hashes and restored delivery sequence. Custody grew to 539,456,
+with all 15,991 external gaps retained. The bounded read-only check
+verified 95 files twice and left zero scratch. Scoped handoff is
+complete. Composed validation and mandatory originals stay open.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-transfer-fx-99.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-transfer-fx-99.json)
+
 **Phase 1 binding requalification admission on /81.** Continue step 3
 and prepare the step 58 candidate binding on RI `e50f948` and Q121
 terminal `5769c1e`. Verify source symbols in both exact offline
@@ -67378,9 +67393,10 @@ Q121 /98 `0ef8357` has a verified producer terminal for imported
 transfer claims and shared native client receipts. Q121 owns those
 changes, including `collect_action_receipts` and
 `partitioned_action_metrics`. RI owns the next composed account
-and report reruns. Q121 transfer FX-fee work has started in the
-same transfer module. The final owner decision depends on the
-eligible frozen tuple and evidence.
+and report reruns. Q121 /99 `2e93c71` authenticates sender fees,
+same-owner receipt timing and inherited FX in the same transfer
+module. Its composed candidate remains due. The final owner
+decision depends on the eligible frozen tuple and evidence.
 [Full /94 qualification](../docs/upgrades/ri/ri-full-closure-p12-installed-94.md) ·
 [Catalog-only qualification](../docs/upgrades/ri/ri-full-closure-p12-catalog-buffer-package-94.md) ·
 [Broader core roster](../docs/upgrades/ri/ri-full-closure-p12-catalog-core-roster-94.md) ·
@@ -67389,6 +67405,7 @@ eligible frozen tuple and evidence.
 [Phase 12 /96 qualification](../docs/upgrades/ri/ri-full-closure-p12-percentile-package-96.md) ·
 [Phase 12 /97 core qualification](../docs/upgrades/ri/ri-full-closure-p12-installed-direct-fx-growth-97.md) ·
 [Phase 1 /98 handoff](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-transfer-98.md) ·
+[Phase 1 /99 handoff](../docs/upgrades/ri/ri-full-closure-p01-handoff-transfer-fx-99.md) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
 #### 1. Original evidence and archive custody — 4 steps
