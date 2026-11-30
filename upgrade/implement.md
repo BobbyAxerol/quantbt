@@ -67943,6 +67943,17 @@ started. Original data, RI-F, affected native runtime and final
 review remain open.
 [Installed /106 receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-own-match-106.json)
 
+**Phase 12 /106 APF Parquet exit.** The same synthetic dossier
+export case passes on the exact source and both independently
+installed core wheels. The four-row allocation table reconciles
+the cash contrast with the public report. Every consumer uses the
+same 25 verified PyArrow library mappings and the same 753-member
+offline wheel. The exit rehashed 35 retained files and recovered
+200,622,080 observed tmpfs bytes. Scratch is empty and unmounted.
+This qualifies the scoped APF output. Fresh native runtime, actual
+slot evidence and final review remain open.
+[Parquet /106 receipt](../docs/upgrades/ri/ri-full-closure-p12-parquet-106.json)
+
 **Phase 12 /106 delivery register refresh.** Step 58 rechecked
 216 guide rows, 120 immutable receipts and 707 literal assertions.
 Five new receipts supplement four rows while preserving all
