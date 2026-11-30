@@ -69942,6 +69942,31 @@ RI rechecks 16 local pins with zero scratch, original
 payload reads or independent looks.
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-121.json)
 
+**Phase 12 /121 exact composed source and installed exit.**
+Steps 56–57 qualify `99baa65a7c382f903588f499980e323f05f58687` on Q121 `c9c170f`.
+Both offline wheels match with 829 members and 834 RECORD
+rows. All three roles pass 224 readers, retain 222 earlier cases,
+and verify the output byte cap and exact accepted report.
+
+Twelve descriptor pairings keep 636 historical admissions and 12
+expected refusals. Terminal order-receipt negotiation keeps 14
+admissions and ten older-native refusals. The synthetic envelope
+witness preserves timing and monetary exit lineage before any
+financial dispatch. Q121's bare expiry authority gate remains open
+with 36 invalid admissions. Cleanup checks 158 hashes
+and 604,459,008 observed reclaimed tmpfs bytes. No new
+financial execution, restore or holdout access. Original and final
+delivery gates remain open.
+
+The final verifier first checked the /120 custody filename and
+refused the revision mismatch. Its successor verifies the /121
+custody proof, preserves the first failure and checks the same
+build and runtime outputs. Q121's next working-order handoff
+retains producer ownership over reservations and received state.
+OMA owns publication policy and RI owns the affected readers.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-imported-terminal-order-receipts-121.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-imported-terminal-order-receipts-121.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
