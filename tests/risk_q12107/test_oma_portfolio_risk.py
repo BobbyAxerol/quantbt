@@ -7,7 +7,7 @@ from quantbt.contracts._shared import ContractError
 from quantbt.core.carry import CarryBundle, CarryEvent
 from quantbt.core.financial_observations import FinancialObservationPlan
 from quantbt.core.financial_replay import FinancialCurrency, FinancialInstrument, FinancialPrice, FinancialReplayRequest
-from quantbt.core.risk import MarginParameters, RiskCommitment
+from quantbt.core.risk import CrossMarginRiskProfileV1, MarginParameters, RiskCommitment
 from tests.accounting_q12104.test_oma_fixed_valuation import BASIS, MINUTE, audited, execute
 
 from .support import balance, endpoint, fill, operation, price, profile, public, request, scenario, schedule
@@ -177,3 +177,30 @@ def test_physical_risk_identity_changes_with_owned_currency_mark_fx_and_policy()
     assert original.actual.eligible_collateral == 160. and changed[-1].actual.eligible_collateral == 100.
     assert changed[-1].model_configuration_fingerprint != original.model_configuration_fingerprint
     assert result.portfolio_risk_snapshot(account=0).fingerprint == original.fingerprint
+
+
+def test_joint_scenario_retains_basis_loss_when_its_coherent_price_shock_is_neutral():
+    req = request(fx=(1., 100.), marks=(100.,), instruments=(FinancialInstrument(0, "1"),),
+        opening_balances=(balance(currency=1, available=1),), opening_positions=((0, 0, -1, 100., 0),),
+        profiles=(profile(currencies=2, method="scenario", margin=MarginParameters(1.3, 1.)),),
+        scenarios=(scenario(1, (110.,), fx=(1., 110.)), scenario(2, (115.,), fx=(1., 110.))))
+    result, _ = public(req)
+    risk = result.portfolio_risk_snapshot(account=0)
+    assert risk.actual.economic_nav == 100.
+    assert risk.actual.scenario_losses == ((1, 0.), (2, 5.))
+    assert risk.actual.maintenance_margin == 5.
+    assert result.native.position_lots.tolist() == [-1] and result.native.posting_count == 0
+
+
+def test_gross_pool_scope_keeps_each_members_currency_and_no_physical_pool_headroom():
+    profiles = tuple(CrossMarginRiskProfileV1(account=account, profile_id=41, revision=1,
+        effective_at=0, available_at=0, maximum_age_ns=100, collateral=(schedule(),),
+        margin=MarginParameters(.2, .1), pool_id=77) for account in (0, 1))
+    req = request(accounts=(0, 1), opening_balances=(balance(0, available=100), balance(1, available=50)),
+        instruments=(FinancialInstrument(0, "1"),), marks=(100.,), opening_positions=((1, 0, 1, 100., 0),),
+        profiles=profiles)
+    result, _ = public(req)
+    views = [result.portfolio_risk_snapshot(account=account, required_profile="gross") for account in (0, 1)]
+    assert [view.actual.economic_nav for view in views] == [100., 50.]
+    assert [view.actual.position_lots for view in views] == [(), ((0, 1),)]
+    assert all(view.actual.margin_pool_id == 77 and view.actual.liquidation_headroom is None for view in views)
