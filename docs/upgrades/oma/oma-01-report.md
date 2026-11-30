@@ -418,3 +418,71 @@ submits the bounded `/108` versus `/109` source-baseline decision. The
 exact `/108` integration option, budget and rollback preimage. Source
 integration, runtime, the two scope decisions and OMA-02 require
 approval. OMA-01 keeps the whole-phase gate open.
+
+<a id="oma-01-action-f0-result"></a>
+## Action F0 — Recorded-runtime baseline recommendation
+
+F0 passed on OMA documentation preimage
+`e209d9728a9aed3370a550c91112f33b64cea144` with the active `/107`
+source. The maintainer approved the read-only comparison of Q121
+`/108` `d0c44df61c159d778f53349b2227f4ab62b96016` and its direct
+successor `/109` `1bbaffb1bc8f74ee36f225edde0a76606d7050c5`.
+**Recommend `/109` for OMA's next source integration.** Its producer
+roster preserves all three `/108` role rosters and adds V2 authority
+needed for a correction to one older monetary fill after later
+cumulative reports. `/108` remains the separately pinned V1-only
+alternative. [Machine receipt](oma-01-109-action-f0.json).
+
+| Comparison | `/108` working correction | `/109` typed historical restatement |
+| --- | --- | --- |
+| Exact producer scope | V1 working spot and ordinary linear reductions. When correcting behind the cumulative frontier, price and fee changes keep the earlier quantity and declared total. | Adds V2 with explicit `through_report_id` and `through_quantity_lots`. Downstream actual fills and their monetary roots remain intact, and revised snapshots must fit the applicable accepted order revision. |
+| Inherited verification | 377 producer cases on each source/direct/sdist-derived role. Six sealed cold packets with V1 chronology. | 398 on each role. The three JUnit differences all equal the same 21 new V2 case IDs. The first focused result retains four fixture expectation mismatches from 19 initial cases. The final focused roster passes all 21. |
+| OMA source join from `/107` | 20 incoming paths, 10 production files, clean plan-only overlap. Estimated 9,784,688 checkout bytes including the full text preview. | 29 incoming paths, 16 production files, clean plan-only overlap. Estimated 9,856,093 checkout bytes. Both Q121 closeouts and the exact OMA section survive the in-memory preview. |
+| RI consumer evidence | Separate composed core artifacts, 83 named installed/boundary cases per role, and a later 73-case reader roster per role. | Intake `1aaf6b5`, custody `2fbabca`, static compose `f04279a` and offline packages `21c8f8c` bind RI's separate candidate `bcadd2b`. RI owns its installed, runtime and restored attribution gates. |
+
+Q121 `/109` keeps native API `0.4`, core ABI `0.5`, stream V2 descriptor,
+core version `1.2.1` and native version `0.4.4` in the compared source
+and metadata. The descriptor initializer adds exactly
+`order_recorded_cumulative_restatement_v2`. Both producer core wheels
+hash to `e7e60866f26bed6cbe2690e94b330236ea7845677092fd2b9a6a1b2c4c2857ca`.
+The sdist hashes to `8333184db9fe6adec638c458b40c6cee71a4cfff78bd50717c1b56b45be565f4`.
+The native wheel hashes to `bc7b1635741047aa4f85ad2935b8ced0b9f2f7fddc221f8845f0a225cf9ad63f`
+and the ELF to `d4ee8d1301aec60b8711c9990c8559f81449f2cf5c227910e4a7689ce8a48252`.
+RI's `/109` wheel roles hash to a distinct digest with the same producer
+native ELF. The Q121–RI preview joins the plan and ledger cleanly.
+The RI–OMA preview retains one plan hunk and one `.gitattributes` hunk
+for separately approved joint integration. The ledger text preview
+is clean. Q121 owns execution and transaction semantics, OMA owns the
+profile and literal account/clock oracles, and RI owns reader attribution.
+
+| Guide and public boundary | Affected exact source contract | Required OMA evidence |
+| --- | --- | --- |
+| `OMA:SDK-02/09/11/15`. Existing `event_driven` / `simulate(financial_request=...)` typed and component ingress | `OrderExecutionRecordedRestatementV2` is an explicit typed choice. `FinancialExecutionRequestV1`, `native_financial_module` and Rust `order_request::recorded::action` negotiate the capability. Factory, endpoint and stream adapter source are byte-identical across `/108` and `/109`. | Source and both producer wheel roles with current native, V1 compatibility and `/108` typed/component V2 refusal. Keep SDK signatures and existing defaults. |
+| `OMA:ECOA-08`, `OMA:INT-01`, `OMA:VAL-01`. Recorded lifecycle and account | `AuthorizedCumulativeRestatement`, `CumulativeBook::apply` and `validate_revised_limits` validate the one-root amount change and every affected accepted revision. The native account owner commits fees, cash, inventory and live reserve. Terminal lifecycle and time-at-knowledge rules remain observable. | Working increase, bust, terminal bust, chained changes and later fee-only revision, with exact quantity/money/reserve assertions. Invalid authority and conflicts leave the committed state intact. |
+| `OMA:VAL-05`, `OMA:ECOA-08`. Stream append and restore | `NativeFinancialStreamSessionV2.append` applies the per-request V2 guard before native append. `validate_cumulative_restatements` and checkpoint validation bind original authority and effective quantities. | `/108` can start the existing V1 stream. A V2 append refusal preserves the V1 session state and generation. Restore five new and one predecessor packet independently after approval. |
+| `OMA:ECOA-03/06/08`, `OMA:VAL-08`. V6 physical outcomes and RI readers | The existing V6 and canonical reducer consume the actual monetary root, later fills and client receipt clock. RI retains its attribution, cohort and APF read model. | Compare isolated/pooled-cross actions and signed amounts at cutoffs 35 and 38. Preserve source receipt identities, as-known versus settled results and stable opportunity count. RI owns its separate joined consumer proof. |
+
+F0 verifies stored and raw hashes only for the six synthetic packets.
+Expected frontiers are `[22, 27, 32]` for `spot-13` and `spot-20`,
+`[27, 32]` for `spot-25`, `[18, 21, 22, 31, 32, 38]` for both physical
+linear packets, and `[11, 14, 18, 20]` for the `/108` `predecessor-working`.
+Their inherited/suffix counts are respectively `2/1`, `2/1`, `3/0`,
+`5/1`, `5/1` and `1/1`. The exact packet identities and candidate
+runtime case lists are in the receipt. D2 remains OMA's executed `/107`
+proof. Broader financial corrections, general outcome import or restore,
+and joint margin, partial, async, FX and hedge remain open.
+
+F0 reverified 106 Git, archive/member, receipt, packet and log hashes.
+The first static capability count omitted a named constant. The final
+static pass checks complete descriptor entries and the exact capability
+delta. The main pass took 3.331 seconds in one worker. Available disk
+went from 15,763,476,480 to 15,763,468,288 bytes and 5,649,485 free inodes
+at both check points. The work used in-memory previews, zero installs,
+zero native sessions, zero checkpoint restores and no scratch or deletions.
+
+**Owner review.** [F1 /109](../../../upgrade/implement.md#oma-01-action-f1-109)
+requests the exact local source merge and cites its 64 MiB budget and
+rollback preimage. The F2 draft is for separate approval after F1.
+Both [evidence decisions](#oma-01-action-e-scope-decisions) remain open.
+The latest Q121 working atomic financial corrections need their own
+producer receipt, and OMA-02 remains at its owner entry gate.
