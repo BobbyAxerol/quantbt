@@ -69830,6 +69830,14 @@ signoffs and the separate approvals for steps 59–60 remain
 open. The local receipts and artifact custody are verified.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-120.json)
 
+**Phase 12 /120 catalog capacity register.** Step 58 now checks
+216 requirements, 199 receipts and 1,450 literal assertions.
+The only new link is scoped `V12-59` evidence for the eight
+catalog shape measurements on the exact /120 reader candidate.
+The reader candidate, classifications, custody, producer guard,
+ten RI-F bindings and 29 delivery gates retain their status.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-120-catalog-memory.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 

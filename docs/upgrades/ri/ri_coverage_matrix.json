@@ -5978,6 +5978,37 @@
         "cleanup.scratch": 0,
         "authority_preflight_open.owner": "Q121"
       }
+    },
+    "ri-120-catalog-parsed-shape": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p09-catalog-parsed-memory-120.json",
+      "receipt_sha256": "4773defdef1fa3b604ccb1b45fcc99df7a3d83bcfc36b3f2100170d1d675f56e",
+      "receipt_commit": "3c6f3fa646e5834eac4fea85150dd2c56136857f",
+      "source_artifact_pins": {
+        "q121": "5a850c09368c3005a6bad65a9d25866de9192b78",
+        "candidate": "ab2e8909e1ac210258141df5d5c02f3d2ee6199f",
+        "core_wheel_sha256": "24f2f97a7e37f9670f7bc7dc509481abad43f38e8f36a8b266714ce31a3b830d"
+      },
+      "path": "RI catalog parsed-memory and output validation shape sensitivity",
+      "contract_profile": "Exact /120 source and installed wheel",
+      "data_role": "Fresh synthetic catalog cases at 1 MiB and 4 MiB",
+      "oracle": "Matched raw size, canonical report parity, pre-open refusal and process RSS",
+      "observed": "Eight named cases show measured shape amplification; route-level parsed memory and output bounds remain open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_CATALOG_SHAPE_MEASUREMENT",
+        "results.objects-4194304-installed.input_bytes": 4194304,
+        "results.objects-4194304-installed.parse.high_water_rss_bytes": 297267200,
+        "results.objects-4194304-installed.rehash.high_water_rss_bytes": 297267200,
+        "results.objects-4194304-installed.detach.high_water_rss_bytes": 392540160,
+        "results.objects-4194304-installed.report.high_water_rss_bytes": 506351616,
+        "results.string-4194304-installed.report.high_water_rss_bytes": 200966144,
+        "results.objects-4194304-installed.aggregate_refusal_before_read": true,
+        "results.objects-4194304-installed.source_refusal_before_read": true,
+        "cleanup.scratch": 0,
+        "cleanup.reclaimed_bytes": 34287616,
+        "holdout_reads": 0,
+        "native_invocations": 0
+      }
     }
   },
   "requirements": [
@@ -12432,7 +12463,8 @@
         "ri-118-recovery-budget-source",
         "ri-118-recovery-budget-installed",
         "ri-119-lifecycle-budget-source",
-        "ri-119-lifecycle-budget-installed"
+        "ri-119-lifecycle-budget-installed",
+        "ri-120-catalog-parsed-shape"
       ],
       "open_items": {
         "owners": [
