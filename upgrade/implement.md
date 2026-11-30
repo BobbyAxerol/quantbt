@@ -67633,6 +67633,16 @@ Q121's in-flight modeled opportunity contract remains separate.
 [Phase report](../docs/upgrades/ri/ri-full-closure-p12-static-native-grid-102.md) ·
 [Machine result](../docs/upgrades/ri/ri-full-closure-p12-static-native-grid-102.json)
 
+**Phase 1 /102 source binding exit.** The exact source parents
+rebind 47 definitions, 29 modules, 31 guide operations, 40 V1.1
+rows and 16 archived findings. The audit confirms the /102 grid
+capability guard and existing WFO defaults. It reconciles all
+216 row identities and 29 open signoffs without scratch or new
+execution. `INT-02`, `V11-01`, A01/A04/A06 originals and the
+installed /102 consumer checks remain open.
+[Report](../docs/upgrades/ri/ri-full-closure-p01-bindings-102.md) ·
+[Binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-102.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** Reviewed commit histories
 and both unified plans at Q121 `f97613b` and RI `ed8b5c7`.
