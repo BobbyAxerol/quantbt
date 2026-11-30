@@ -68416,6 +68416,19 @@ RI owns installed reader parity and delivery reconciliation. Original
 evidence, live workloads, RI-F and final signoffs stay open.
 [Installed receipts](../docs/upgrades/ri/ri-full-closure-p12-installed-recorded-correction-group-111.json)
 
+**Phase 12 /111 delivery register exit.** Step 58 verifies 216
+guide requirements, 148 receipt identities and 954 literal
+assertions. The six new receipts extend eight rows without changing
+any evidence classification or the 29 open final signoffs. The
+register binds the exact composed source, the fresh offline package
+roles, 157 reader cases per role, the current/predecessor ingress
+matrix, forecast parity and custody. RI-F retains zero independent
+looks and ten missing authoritative bindings. Local reconciliation
+is complete. Scientific, workload, original evidence and final
+delivery gates stay open with the assigned owners.
+[Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-111.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-111.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
