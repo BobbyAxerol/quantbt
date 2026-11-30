@@ -67600,6 +67600,15 @@ runtime, separately authorized cold restores and mandatory originals
 remain open.
 [Parquet and cleanup receipt](../docs/upgrades/ri/ri-full-closure-p12-parquet-101.json)
 
+**Phase 12 /101 read-side rollback exit.** A fresh isolated /99
+wheel install and all three /101 roles reproduced exact synthetic
+APF and response-v1 report hashes, the partial-block index hash,
+typed budget refusal and disabled WFO defaults. Core origins were
+verified per candidate, and scratch exited empty and unmounted.
+The consumer probe covers report and configuration compatibility.
+Separate owner and affected financial runtime gates remain open.
+[Rollback and parity receipt](../docs/upgrades/ri/ri-full-closure-p12-apf-rollback-101.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 

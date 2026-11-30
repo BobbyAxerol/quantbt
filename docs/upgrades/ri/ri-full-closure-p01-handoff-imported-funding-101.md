@@ -106,3 +106,16 @@ projection, runtime logs and installed wheel identities were
 verified in the final receipt.
 
 [Parquet and cleanup receipt](ri-full-closure-p12-parquet-101.json)
+
+## Phase 12 read-side rollback check
+
+The three /101 roles and a fresh reinstall of the exact /99 wheel
+reproduced the archived APF report hash, partial-block index hash,
+typed index-budget refusal and version-one response report hash.
+WFO defaults remained `optimization_mode="none"` and
+`meta_selection=None`. Each import was verified against its own
+candidate. The four disposable roles returned 45,244,416 bytes
+cumulatively to the private tmpfs and exited empty and unmounted.
+The check covers these report and configuration contracts.
+
+[Rollback and parity receipt](ri-full-closure-p12-apf-rollback-101.json)
