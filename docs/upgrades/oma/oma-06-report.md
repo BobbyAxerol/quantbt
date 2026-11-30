@@ -121,3 +121,21 @@ The source roster passed 270 nodes including the new client conditions,
 historical information vintages and native callback ingress. Cleanup verified
 57 files after checking 179 host processes and observed +28,532,736 free bytes.
 [Client scope source receipt](oma-06-client-conditional-source.json)
+
+## Client conditional checkpoint and in-flight child
+
+The existing stream checkpoint carries a versioned caller payload. It binds
+the exact conditional plan, previous eligible ticks and emitted order IDs.
+The cold restore rejected a changed activation policy and reproduced the
+original bytes for the exact plan. The checkpoint at 11 contained child 10,
+requested at 10 with native arrival still pending. Appending the eligible
+opportunity produced a single one-lot fill at 2000 and clock 14. Native suffix
+work recorded one original fill and zero new callback submissions. This
+supports one-shot continuation of the registered intent through the same
+stream owner. Sealed multi-fill publication is a separate open gate.
+
+The source roster passed 271 tests on `/112`. Cleanup rechecked 61 files and
+173 host processes and observed +28,532,736 available bytes. The cleanup guard
+verified the exact preimage of the plan and the later documentation-only
+commit for OMA-09–11 before release of the lane scratch. The OMA-06–08 section
+and every source/test pin still matched the admission. [Source and cleanup receipt](oma-06-client-checkpoint-source.json)

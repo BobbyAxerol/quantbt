@@ -1,12 +1,18 @@
 """Public strategy conditional registration and exact child-admission tape."""
 from dataclasses import replace
 from decimal import Decimal
+from hashlib import sha256
 
 import pytest
 
 from quantbt.adapters.client_conditional import ClientConditionalOrderV1, ClientConditionalOrdersV1
+from quantbt.backends.financial_order_adapter import FinancialOrderContext
+from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
 from quantbt.contracts._shared import ContractError
 from quantbt.contracts.information import InformationKeyV1, InformationRevisionV1, InformationViewV1
+from quantbt.core.carry import CarryBundle
+from quantbt.core.financial_transport import FinancialExecutionRequestV1
+from tests.accounting_q12104.test_oma_fixed_valuation import audited
 from tests.algorithms_q12110.test_q12110_public import (
     balances, commands, fills, opportunity, protection, reports, request, run, task, template,
 )
@@ -93,3 +99,43 @@ def test_touch_initial_cross_and_expiry_each_keep_their_declared_policy():
 def test_trigger_information_requires_exact_positive_native_price_ticks(dirty_value):
     with pytest.raises(ContractError, match="INVALID_NUMBER"):
         revision("invalid", dirty_value, 1, 1, 1)
+
+
+def advance(owner, strategy, view):
+    while (observation := owner.advance_orders()) is not None:
+        received = view.bind_client(received_at_ns=observation.received_at,
+            decision_id=observation.decision_id, event_id=observation.event_id)
+        context = FinancialOrderContext(observation, 8, _information=received)
+        owner.submit_orders(strategy.on_order_event(context))
+
+
+def test_client_trigger_checkpoint_keeps_inflight_child_identity_through_append_and_resume():
+    view = InformationViewV1((KEY,), (revision("below", 1990, 1, 1, 1),
+        revision("cross", 2000, 4, 5, 10)), "oma06-literal-mark")
+    conditions = (condition(10, activation="cross"),)
+    initial = replace(base_request(decisions=(2, 9, 10)), as_of=11, carry_bundle=CarryBundle(()))
+    later = replace(base_request(opportunities=(opportunity(1, 14, 1, price=2000),)), carry_bundle=CarryBundle(()))
+    root = FinancialExecutionRequestV1(financial=audited(initial))
+    full = FinancialExecutionRequestV1(financial=audited(later))
+    strategy = ClientConditionalOrdersV1(conditions)
+    with NativeFinancialStreamSessionV2(root) as owner:
+        advance(owner, strategy, view)
+        payload = strategy.checkpoint()
+        saved = owner.checkpoint(caller_schema=strategy.caller_schema, caller_state=payload)
+    with pytest.raises(ValueError, match="conditional checkpoint plan mismatch"):
+        ClientConditionalOrdersV1.restore((condition(10, activation="touch"),), payload)
+
+    owner, caller = NativeFinancialStreamSessionV2.restore(root, saved, expected_sha256=sha256(saved).hexdigest(),
+        caller_schema=ClientConditionalOrdersV1.caller_schema)
+    with owner:
+        restored = ClientConditionalOrdersV1.restore(conditions, caller)
+        assert restored.checkpoint() == payload
+        owner.append(full, expected_generation=0)
+        advance(owner, restored, view)
+        result = owner.result(finalize=True)
+        suffix = owner.continuation_work()["physical_suffix"]
+        assert suffix.original_nonzero_fills == 1 and suffix.callback_submissions == 0
+    sent, = commands(result)
+    assert (sent["order_id"], sent["requested_at"]) == (10, 10)
+    fill, = fills(result)
+    assert (fill["economic_at"], fill["fill_price_ticks"], fill["fill_delta_lots"]) == (14, 2000, 1)

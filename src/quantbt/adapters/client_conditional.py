@@ -1,6 +1,8 @@
 """Declared one-shot client orders driven by received strategy information."""
 from dataclasses import dataclass
+import json
 
+from ..contracts._shared import canonical_json, content_digest
 from ..contracts.information import InformationKeyV1
 from ..core.order_execution import OrderExecutionCommand, _I64_MAX, _I64_MIN, _choice, _integer, _tuple
 
@@ -38,6 +40,8 @@ class ClientConditionalOrdersV1:
     state. Submitted intents remain latched through unknown or rejected outcomes.
     """
 
+    caller_schema = "quantbt.client-conditional-state.v1"
+
     def __init__(self, conditions: tuple[ClientConditionalOrderV1, ...]):
         _tuple(conditions, "conditions", ClientConditionalOrderV1, 64)
         for identity in ("command_id", "order_id"):
@@ -46,6 +50,46 @@ class ClientConditionalOrdersV1:
         self._conditions = conditions
         self._previous: dict[int, int] = {}
         self._submitted: set[int] = set()
+
+    def checkpoint(self) -> bytes:
+        """Return bounded caller state for the existing financial checkpoint."""
+        return canonical_json({
+            "plan": content_digest(self._conditions),
+            "previous": sorted(self._previous.items()),
+            "submitted": sorted(self._submitted),
+        }).encode()
+
+    @classmethod
+    def restore(cls, conditions: tuple[ClientConditionalOrderV1, ...], payload: bytes):
+        """Restore the exact dormant and emitted intents on a sealed caller state."""
+        if type(payload) is not bytes or len(payload) > 16_384:
+            raise ValueError("conditional checkpoint requires bounded bytes")
+        state = json.loads(payload)
+        owner = cls(conditions)
+        if (type(state) is not dict or set(state) != {"plan", "previous", "submitted"}
+                or state["plan"] != content_digest(conditions)):
+            raise ValueError("conditional checkpoint plan mismatch")
+        eligible = {condition.order.order_id for condition in conditions}
+        previous, submitted = state["previous"], state["submitted"]
+        if type(previous) is not list or type(submitted) is not list or max(len(previous), len(submitted)) > len(eligible):
+            raise ValueError("invalid conditional checkpoint state bounds")
+        for pair in previous:
+            if type(pair) is not list or len(pair) != 2:
+                raise ValueError("invalid conditional checkpoint observation")
+            order_id, price = pair
+            _integer(order_id, "order_id", high=_I64_MAX)
+            _integer(price, "price", 1, _I64_MAX)
+            if order_id not in eligible or order_id in owner._previous:
+                raise ValueError("invalid conditional checkpoint observation identity")
+            owner._previous[order_id] = price
+        for order_id in submitted:
+            _integer(order_id, "order_id", high=_I64_MAX)
+            if order_id not in owner._previous or order_id in owner._submitted:
+                raise ValueError("invalid conditional checkpoint submitted identity")
+            owner._submitted.add(order_id)
+        if owner.checkpoint() != payload:
+            raise ValueError("conditional checkpoint requires canonical encoding")
+        return owner
 
     def on_order_event(self, context) -> tuple[OrderExecutionCommand, ...]:
         """Stage triggered commands. The financial owner admits their actual orders."""
