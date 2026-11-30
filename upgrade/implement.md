@@ -69057,6 +69057,28 @@ Read-only verification completed with zero scratch, accounts,
 restores and independent looks.
 [Guide binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-115.json)
 
+**Phase 12 /115 delivery register refresh.** Step 58 verifies all
+216 requirements, 172 receipts and 1,165 literal assertions.
+Five scoped receipts extend the opportunity lifecycle, custody
+and producer record, installed calibration and receipt clocks,
+and Q121/RI source binding. The 210 scoped and six unestablished
+classifications, all prior receipts and 29 open delivery signoffs
+retain their exact dispositions. The candidate is `fd155c42` for
+the declared reader and ingress scope, with 12 observed invalid
+bare-component admissions registered as Q121 debt. RI-12 owns
+the installed rerun after producer repair. The exact /114
+qualified boundary stays pinned for its earlier scope.
+
+The custody projection has 541,159 metadata entries and 15,991
+original gaps. Data, WFO, portfolio and archive owners retain
+original custody, policy and actual workload authority. The
+data and access owners and independent reviewer retain the ten
+RI-F bindings. Independent looks remain zero. The local register
+refresh required no new approvals or scratch. New external
+inputs or workloads, the real RI-F look and Steps 59–60 keep
+their explicit prerequisite and approval gates.
+[Updated machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-115-expiry.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
