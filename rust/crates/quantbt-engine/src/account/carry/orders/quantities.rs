@@ -1,7 +1,7 @@
 //! Integer quantities and modeled eligibility; no financial posting or margins.
 use crate::{
     account::{carry::*, native_currency::*},
-    orders::execution_v1::*,
+    orders::{budget_v1::OrderQuoteBudgetV1, execution_v1::*},
 };
 use quantbt_domain::ids::CurrencyId;
 
@@ -10,6 +10,26 @@ pub(super) fn reduction_fits(before: i64, signed_lots: i64) -> bool {
 }
 
 impl CarrySessionV1 {
+    pub(super) fn quote_residual_affordable(
+        &self,
+        binding: &OrderInstrumentBindingV1,
+        role: OrderLiquidityRoleV1,
+        side: i8,
+        budget: OrderQuoteBudgetV1,
+        prices: impl IntoIterator<Item = i64>,
+    ) -> FinancialResult<bool> {
+        let math = crate::orders::execution_v1::financial::fill_math(
+            binding, role, side, &self.account.plan,
+        )?;
+        for ticks in prices {
+            let price = binding.price_quantum.amount(ticks)?;
+            if math.affordable_lots(budget, binding.maximum_lots, price)? > 0 {
+                return Ok(true);
+            }
+        }
+        Ok(false)
+    }
+
     pub(super) fn order_binding(
         &self,
         order: &NativeOrderV1,

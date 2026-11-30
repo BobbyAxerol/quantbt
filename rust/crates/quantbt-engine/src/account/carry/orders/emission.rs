@@ -23,6 +23,8 @@ impl CarrySessionV1 {
         } else {
             event.available_at.checked_add(state.profile.feedback_latency_ns)
                 .ok_or(FinancialErrorV1::Overflow)?
+                // A modeled child cannot reach the client before its cause.
+                .max(event.received_at)
         };
         let quantities = order
             .map(|row| row.lifecycle.quantities())

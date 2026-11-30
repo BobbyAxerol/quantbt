@@ -1,5 +1,46 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native immediate match ownership /106
+
+Pair the current core with a native wheel declaring
+`order_modeled_immediate_match_ownership_v1` for modeled opportunities.
+Restore from before the affected match when a predecessor checkpoint
+contains an IOC/FOK fill or cancellation attributed to a different
+match event. Keep the original audit for comparison. Compatible
+checkpoints preserve their inherited balances and fill work.
+[Report](NATIVE_IMMEDIATE_MATCH_OWNERSHIP_REPORT.md) and [result](native_immediate_match_ownership_result.json).
+
+## Outcome scope cash boundary /105
+
+Regenerate affected reports from the original admitted native audit
+segments. The core reconstructs starting Available strictly before the
+inclusive report timestamp. The baseline can change even when the selected
+closes and their lifetime PnL agree with the earlier report. The existing
+requirement for positive observed starting Available applies to each
+requested window.
+[Report](OUTCOME_SCOPE_CASH_BOUNDARY_REPORT.md) and [result](outcome_scope_cash_boundary_result.json).
+
+## Signed outcome accounting /104
+
+Use the updated core to regenerate outcome reports for retained ledgers.
+The correction can change net and mean PnL, signed cost subtotals
+and win rates where a shared adjustment previously rounded an action to
+breakeven. Use the same native wheel and original audit for the supported
+audited fill-replay source. Upgrade eligibility for other outcome sources
+continues to follow their published profile.
+[Report](SIGNED_OUTCOME_ACCOUNTING_REPORT.md) and [result](signed_outcome_accounting_result.json).
+
+## Native modeled opportunity eligibility /103
+
+Use a current core and a native wheel declaring
+`order_modeled_opportunity_eligibility_v1` for the modeled opportunity
+route or its initially empty native stream. An old pending order can
+continue on the new matcher. A historical static quote FOK with a provably
+affordable remainder requires a checkpoint from before that match. Preserve
+the original historical audit. Dynamic fee and definition histories still
+require their own evidence for earlier execution decisions.
+[Report](NATIVE_MODELED_OPPORTUNITY_ELIGIBILITY_REPORT.md) and [result](native_modeled_opportunity_eligibility_result.json).
+
 ## Native modeled reserve price grid /102
 
 Use a native wheel declaring `order_modeled_price_grid_reserve_v1` for a

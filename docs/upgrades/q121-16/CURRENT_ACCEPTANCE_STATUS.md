@@ -1,5 +1,38 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native immediate match ownership /106
+
+The modeled IOC/FOK uses its own execution event after arrival or
+declared acceptance. The native book checks replacement price, shared lots,
+receipts and cash under isolated and pooled cross margin.
+[Report](NATIVE_IMMEDIATE_MATCH_OWNERSHIP_REPORT.md) and [result](native_immediate_match_ownership_result.json).
+
+## Outcome scope cash boundary /105
+
+Default and explicit inclusive outcome reports use native Available
+strictly before their start, including an imported-owner boundary.
+The audited replay and funded history distinguish the report baseline
+from successor opening cash. General imported authority remains open.
+[Report](OUTCOME_SCOPE_CASH_BOUNDARY_REPORT.md) and [result](outcome_scope_cash_boundary_result.json).
+
+## Signed outcome accounting /104
+
+The common Python/Numba reducer preserves signed PnL and cost residuals
+and applies shared action adjustments before classifying the action.
+The native fill-replay control reconciles exactly one cent to the audit
+for the full report and an interval with carry-in. Source and both
+installed core artifacts pass the selected controls. The wider source
+guard sweep remains open.
+[Report](SIGNED_OUTCOME_ACCOUNTING_REPORT.md) and [result](signed_outcome_accounting_result.json).
+
+## Native modeled opportunity eligibility /103
+
+The explicit native synthetic opportunity route requires quote FOK residuals
+to be unspendable and uses the same exchange-time freshness check for
+post-only admission and matching. The controls reconcile shared lots,
+native cash, fee tiers and checkpoints from the preceding native wheel.
+[Report](NATIVE_MODELED_OPPORTUNITY_ELIGIBILITY_REPORT.md) and [result](native_modeled_opportunity_eligibility_result.json).
+
 ## Native modeled reserve price grid /102
 
 Modeled admission uses the highest executable tick inside the current

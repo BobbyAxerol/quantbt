@@ -1,0 +1,69 @@
+{
+  "architecture_gate": "PASS",
+  "base_commit": "7b10c5e7f53a310a03cda75bb2426636f1d6ebed",
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "528bf6458bfc29d62bf1cf4ca87e9f40225b369fc6c91e07b7b04e05ca94bebd",
+  "core_artifacts": {
+    "sdist": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/outcome-scope-cash-105/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "7cd0e016ad851b74abc5c94727d8022e6586ee8c96656d7460028960c4b918c2"
+    },
+    "sdist-wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/outcome-scope-cash-105/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "0eec653c051b5c35cbbaff87a69e499b5773765217c026151c9be2649a528a65"
+    },
+    "wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/outcome-scope-cash-105/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "0eec653c051b5c35cbbaff87a69e499b5773765217c026151c9be2649a528a65"
+    }
+  },
+  "core_manifest_sha256": "cf268bee0c23a6494bbf2d32b039d0294123ff6252de5e694e9e5e0e639c225a",
+  "funded_literal_control": {
+    "closes": 1,
+    "exact_boundary_baseline": 999.97,
+    "first_later_baseline": 999.8,
+    "import_ns": 15,
+    "net_pnl": 19.75,
+    "prior_exact_boundary_baseline": 999.8
+  },
+  "native_control": {
+    "exact_boundary_baseline": 1000,
+    "exact_boundary_closed_count": 2,
+    "first_later_baseline": 1010,
+    "first_later_closed_count": 1,
+    "import_ns": 2,
+    "imported_available": 1010,
+    "independent_explicit_scopes": "available",
+    "opening_available": 1000,
+    "prior_exact_boundary_baseline": 1010,
+    "terminal_available": 1000,
+    "zero_default_exact_scope": "unavailable"
+  },
+  "phase_16_7": "OPEN",
+  "phase_16_8": "OPEN",
+  "red": {
+    "failed": 5,
+    "junit_sha256": "509b25f177c68854ddac7da951a37654ac69cf13d801998b72158c628fe0400f",
+    "passed": 3
+  },
+  "status": "SCOPED_OUTCOME_SCOPE_CASH_BOUNDARY_PASS",
+  "tests": {
+    "direct-wheel": {
+      "junit_sha256": "a15f62d5375572dee5360ce4a93602d55818fcaf40555c57e956b2b7c1b1d9ac",
+      "passed": 271
+    },
+    "green": {
+      "junit_sha256": "de3162c9fad34d55d303e6154d868706c3ee911d7352272bf37a1e8bf3cd2d21",
+      "passed": 271
+    },
+    "sdist-wheel": {
+      "junit_sha256": "f1330bf6d15df41780ede66be4c8601ce39e6db886401ce1954d63cd410884a0",
+      "passed": 271
+    }
+  },
+  "unchanged_native": {
+    "elf_sha256": "ddf8f2faecada9c4eab33a1b7da1e21751d7c4a03d8a9637f45db1f86f619850",
+    "wheel_sha256": "c24f499909a50d1c7ee910a3bfacc5c6e5014468dfb72db8ca307a68ffba9f64"
+  },
+  "whole_requested_program_complete": false
+}

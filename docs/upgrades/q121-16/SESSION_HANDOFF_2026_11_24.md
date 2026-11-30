@@ -1,5 +1,27 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Native immediate match ownership /106
+
+Native modeled IOC and FOK perform their own match after command
+arrival or declared acceptance. Actual isolated and pooled cross books
+verify quote replacement, partial maintenance quantities and receipts.
+[Report](NATIVE_IMMEDIATE_MATCH_OWNERSHIP_REPORT.md) and [result](native_immediate_match_ownership_result.json).
+
+## Outcome scope cash boundary /105
+
+Report Available cash strictly before the inclusive start of an admitted
+native outcome history. The native two-owner and funded cases demonstrate
+the difference between the report baseline and the successor's opening state.
+[Report](OUTCOME_SCOPE_CASH_BOUNDARY_REPORT.md) and [result](outcome_scope_cash_boundary_result.json).
+
+## Signed outcome accounting /104
+
+The current core preserves signed recorded PnL and cost residuals, including
+shared action adjustments. The public audited native replay agrees with cash
+for the full scope and carry-in scope. Both installed core artifacts were
+verified against the same native wheel.
+[Report](SIGNED_OUTCOME_ACCOUNTING_REPORT.md) and [result](signed_outcome_accounting_result.json).
+
 ## Native depth definition epoch /95
 
 Tick and price-band activation invalidates the affected native execution book until an explicit new epoch reset. Source prices are checked before admission, and restore compares the known reset to historical fill causes. Alias-only changes retain depth authority.

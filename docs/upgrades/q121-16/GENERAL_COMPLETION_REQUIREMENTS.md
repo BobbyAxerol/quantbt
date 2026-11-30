@@ -581,3 +581,39 @@ Tradable price bands determine admissible fee bounds, including when an
 exchange price cap lies between two ticks. The other general requirements
 retain their open status.
 [Report](NATIVE_MODELED_PRICE_GRID_RESERVE_REPORT.md) and [result](native_modeled_price_grid_reserve_result.json).
+
+### Native modeled opportunity eligibility /103
+
+The shared synthetic opportunity, quote FOK and post-only controls advance
+R2, R5, R8 and R10. Independent cash and lot oracles cover both quote budget
+types, actual fee tier advancement, freshness and historical checkpoints.
+The other general requirements remain open.
+[Report](NATIVE_MODELED_OPPORTUNITY_ELIGIBILITY_REPORT.md) and [result](native_modeled_opportunity_eligibility_result.json).
+
+### Signed outcome accounting /104
+
+R2B, R3, R8 and R10 advance in the shared reducer. Signed PnL and costs
+reconcile after cancellation. A recorded adjustment is included before
+classifying a completed action. Native fixed-point cash supplies the oracle
+for full and carry-in reports. The 101 historical source guard failures stay
+open. General outcome authority and the rest of the qualification remain open.
+[Report](SIGNED_OUTCOME_ACCOUNTING_REPORT.md) and [result](signed_outcome_accounting_result.json).
+
+### Outcome scope cash boundary /105
+
+R2B, R8 and R10 advance for admitted native outcome histories. A posting
+at the inclusive start belongs to the report interval and is excluded
+from its starting Available cash. Fresh installed controls include the
+actual two-owner ledger and the funded history fixture. Other imported
+ownership, async settlement and multi-currency reporting remain open.
+[Report](OUTCOME_SCOPE_CASH_BOUNDARY_REPORT.md) and [result](outcome_scope_cash_boundary_result.json).
+
+### Native immediate match ownership /106
+
+R2, R4, R5, R6, R7, R8 and R10 advance for declared native opportunities.
+At an IOC/FOK execution event, the order owns its match and uses the latest
+eligible book. Isolation and pooled cross both reconcile funded inventory,
+fees, cash and delayed receipt clocks. Historical reports with a different
+match cause are preserved for audit. General execution and restore
+remain open.
+[Report](NATIVE_IMMEDIATE_MATCH_OWNERSHIP_REPORT.md) and [result](native_immediate_match_ownership_result.json).

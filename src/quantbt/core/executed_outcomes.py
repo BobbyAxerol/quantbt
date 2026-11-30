@@ -36,7 +36,7 @@ def produce_completed_actions(result, produced):
     return produce_intrabar_actions(result, produced)
 
 
-def produce_completed_outcomes(result):
+def produce_completed_outcomes(result, *, history_scope=None):
     metadata = getattr(result, "metadata", {}) or {}
     source = metadata.get("executed_outcome_source_v1")
     if source is None:
@@ -52,10 +52,10 @@ def produce_completed_outcomes(result):
         from .financial_outcome_history import FinancialOutcomeHistoryV1
         from .financial_outcome_history_v2 import FinancialOutcomeHistoryV2,produce_history_outcomes
         if type(source) is FinancialOutcomeHistoryV2:
-            return produce_history_outcomes(result,source)
+            return produce_history_outcomes(result, source, scope=history_scope)
         if type(source) is FinancialOutcomeHistoryV1:
             from .financial_outcome_history import produce_financial_history_outcomes
-            return produce_financial_history_outcomes(result, source)
+            return produce_financial_history_outcomes(result, source, scope=history_scope)
         from .bar_outcome_source import BarOutcomeSourceV1
         if type(source) is BarOutcomeSourceV1:
             from .bar_outcomes import produce_bar_outcomes

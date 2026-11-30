@@ -17,9 +17,14 @@ def test_old_order_capability_cannot_silently_ignore_effective_rule_inputs(monke
     from types import SimpleNamespace
     import sys
     from quantbt.contracts.compatibility import BoundaryHandshakeV1
-    from quantbt.core.financial_replay import MODELED_IMMEDIATE_MATCH_CAPABILITY, native_financial_module
+    from quantbt.core.financial_replay import (
+        MODELED_IMMEDIATE_MATCH_CAPABILITY, MODELED_IMMEDIATE_MATCH_OWNERSHIP_CAPABILITY,
+        MODELED_OPPORTUNITY_ELIGIBILITY_CAPABILITY, native_financial_module,
+    )
 
-    descriptor = asdict(BoundaryHandshakeV1(required_capabilities=(MODELED_IMMEDIATE_MATCH_CAPABILITY,)))
+    descriptor = asdict(BoundaryHandshakeV1(required_capabilities=(
+        MODELED_IMMEDIATE_MATCH_CAPABILITY, MODELED_OPPORTUNITY_ELIGIBILITY_CAPABILITY,
+        MODELED_IMMEDIATE_MATCH_OWNERSHIP_CAPABILITY)))
     monkeypatch.setitem(sys.modules, "_quantbt_native", SimpleNamespace(
         q121_boundary_descriptor=lambda: descriptor,
         run_financial_account_v1=lambda *_: pytest.fail("must reject before execution"),

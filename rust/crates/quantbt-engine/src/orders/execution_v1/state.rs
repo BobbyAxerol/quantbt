@@ -35,6 +35,14 @@ pub(crate) struct OpportunityStateV1 {
     pub remaining_lots: i64,
 }
 
+impl OpportunityStateV1 {
+    pub(crate) fn is_fresh_at(&self, at: i64) -> bool {
+        at >= self.available_at
+            && i128::from(at) - i128::from(self.available_at)
+                <= i128::from(self.opportunity.maximum_age_ns)
+    }
+}
+
 #[derive(Clone)]
 #[derive(serde::Serialize, serde::Deserialize)]
 pub(crate) struct PendingOrderReportV1 {

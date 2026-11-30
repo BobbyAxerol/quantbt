@@ -57354,6 +57354,37 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native immediate match ownership /106.**
+Resolve modeled IOC/FOK at the execution event for its own acceptance.
+Reconcile quote replacement, funded partial maintenance, gross margin,
+client-delivery order and predecessor checkpoint causation.
+[Report](../docs/upgrades/q121-16/NATIVE_IMMEDIATE_MATCH_OWNERSHIP_REPORT.md)
+and [result](../docs/upgrades/q121-16/native_immediate_match_ownership_result.json).
+
+**Outcome scope cash boundary /105.**
+Establish Available strictly before the inclusive reporting start for
+admitted native history profiles. Verify closes and funding at the import
+frontier against the original ledger. Include a zero default baseline
+and independently valid explicit windows.
+[Report](../docs/upgrades/q121-16/OUTCOME_SCOPE_CASH_BOUNDARY_REPORT.md)
+and [result](../docs/upgrades/q121-16/outcome_scope_cash_boundary_result.json).
+
+**Signed outcome accounting /104.**
+Reconcile signed PnL, costs and action adjustments before classifying the
+population. Compare the full and carry-in views with actual native cash
+and verify the same tests on source, direct wheel and sdist-derived wheel.
+Keep the historical source guard failures visible.
+[Report](../docs/upgrades/q121-16/SIGNED_OUTCOME_ACCOUNTING_REPORT.md)
+and [result](../docs/upgrades/q121-16/signed_outcome_accounting_result.json).
+
+**Native modeled opportunity eligibility /103.**
+Verify FOK spends the declared quote budget down to genuine dust, with shared
+lots and fees conserved on rejection. Use the same overflow-safe exchange
+age calculation for post-only, public matching and atomic opportunity use.
+Read actual predecessor checkpoint cases under the new native artifact.
+[Report](../docs/upgrades/q121-16/NATIVE_MODELED_OPPORTUNITY_ELIGIBILITY_REPORT.md)
+and [result](../docs/upgrades/q121-16/native_modeled_opportunity_eligibility_result.json).
+
 **Native modeled reserve price grid /102.**
 Use the last tradable tick inside the active band for modeled admission.
 Verify committed FX, per-fill fees and actual IOC and market settlement on

@@ -183,9 +183,7 @@ impl CarrySessionV1 {
                 "ATOMIC_NO_IMMEDIATE_LIQUIDITY",
             ))?
             .clone();
-        if source.available_at > event.available_at
-            || i128::from(event.available_at) - i128::from(source.available_at)
-                > i128::from(source.opportunity.maximum_age_ns)
+        if !source.is_fresh_at(event.available_at)
             || !crate::account::carry::orders::quantities::price_eligible(
                 &order,
                 &source.opportunity,

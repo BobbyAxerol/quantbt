@@ -1,0 +1,172 @@
+{
+  "base_commit": "f97613b6e73bb62ad6e60395e5575af1aa0d3c54",
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "a5c52d71066b8ba6a76e477ab7fd519cbc9d7fcf5e6eaec853fe69205c8a8499",
+  "cold_packet_readback": {
+    "core_wheel_sha256": "45381be0be8c2de4e9e3e822012450608f153625c9c313223966c247f9185958",
+    "native_elf_sha256": "ddf8f2faecada9c4eab33a1b7da1e21751d7c4a03d8a9637f45db1f86f619850",
+    "pid": 1491261,
+    "rows": {
+      "post-only-wide-clock-gap": {
+        "fills": [
+          [
+            10,
+            0,
+            1
+          ]
+        ],
+        "historical_fills": [],
+        "packet": {
+          "raw_sha256": "ed86e74545f22521f721c8c4915495727c86cd464d2babf0c31a377f7b8d3d04",
+          "stored_sha256": "25daa884ff7845c57fbe2425adeb22ea4457957d916e856b927e4b4961689812"
+        },
+        "status": "RESTORED",
+        "suffix_fills": 1
+      },
+      "quote_fee_inclusive-affordable-residual": {
+        "historical_fills": [
+          [
+            10,
+            0,
+            2
+          ]
+        ],
+        "packet": {
+          "raw_sha256": "ce8c2551dbe39df699c403054dce91b2bb6978ad4136ffe7b72a1efef715dfe6",
+          "stored_sha256": "c5a34901456820cef974de49cf8f4f4ac2721f300724f719dca0af7a8a395bf7"
+        },
+        "status": "REFUSED_AFFORDABLE_RESIDUAL"
+      },
+      "quote_fee_inclusive-pending": {
+        "fills": [
+          [
+            11,
+            1,
+            1
+          ]
+        ],
+        "historical_fills": [],
+        "packet": {
+          "raw_sha256": "5c70d41a02177cef2748832d792a68ca4b4fd4bb597ed721d3e167898d4c0858",
+          "stored_sha256": "88d4347e5bb9fe686fd586861e384c9bb5320cdf8904f236f79ef4ed04145f00"
+        },
+        "status": "RESTORED",
+        "suffix_fills": 1
+      },
+      "quote_fee_inclusive-true-dust": {
+        "fills": [
+          [
+            10,
+            0,
+            2
+          ]
+        ],
+        "historical_fills": [
+          [
+            10,
+            0,
+            2
+          ]
+        ],
+        "packet": {
+          "raw_sha256": "b130292251236d255ef045cf0057abe583de68023c97541ee26ae392c4b2c788",
+          "stored_sha256": "4f35fb357885b4111dbe547fad279968568f0c3bb60a8b7d97a834b1e05200b5"
+        },
+        "status": "RESTORED",
+        "suffix_fills": 0
+      },
+      "quote_notional-affordable-residual": {
+        "historical_fills": [
+          [
+            10,
+            0,
+            2
+          ]
+        ],
+        "packet": {
+          "raw_sha256": "c1f3a6d7ee96fab6175bc7535aaa4a38f77944502e50239729e6b3baacd02cfd",
+          "stored_sha256": "86560fc0f865070891775642cd264fc9826ebb997caebd807dd6249582b7a894"
+        },
+        "status": "REFUSED_AFFORDABLE_RESIDUAL"
+      },
+      "quote_notional-pending": {
+        "fills": [
+          [
+            11,
+            1,
+            1
+          ]
+        ],
+        "historical_fills": [],
+        "packet": {
+          "raw_sha256": "a63856105fa8254ce1c9e7eace3eef0a2ce83845f0a77fd47c6869cedf1edddf",
+          "stored_sha256": "ba027e194361cc79f05de9e6f7d85bc01cda00455637c23e9bc36d119354651e"
+        },
+        "status": "RESTORED",
+        "suffix_fills": 1
+      },
+      "quote_notional-true-dust": {
+        "fills": [
+          [
+            10,
+            0,
+            2
+          ]
+        ],
+        "historical_fills": [
+          [
+            10,
+            0,
+            2
+          ]
+        ],
+        "packet": {
+          "raw_sha256": "b464d9079b49401d63f763be5714790b205479653a0d0dea4608a145340ccc8b",
+          "stored_sha256": "89c2f268a49ab1c0878f32a3b9c4dd6990e809ea78ebb6b969631cb81580ba63"
+        },
+        "status": "RESTORED",
+        "suffix_fills": 0
+      }
+    },
+    "scratch_absent": true
+  },
+  "core_sdist_sha256": "00813bb350137bd9abe202375a63575b2a8105ccc519bf2854f8628474577baa",
+  "core_wheel_sha256": "45381be0be8c2de4e9e3e822012450608f153625c9c313223966c247f9185958",
+  "junit_sha256": {
+    "direct-wheel": "d42c7cfcbe74ad5ce9bfd1d2d2b7dce50bb2a090f11beb3a0e94ab339abc78ae",
+    "green": "d273997c86fc1d47b4d450793cc013cdfe08d580135523ed1e3080b52d169213",
+    "sdist-wheel": "a737aa9b7adb657dd4ff36282b9064415626599c68ed79f97a583f8c5e0dcea7"
+  },
+  "mixed_pair": {
+    "core_wheel_sha256": "45381be0be8c2de4e9e3e822012450608f153625c9c313223966c247f9185958",
+    "native_elf_sha256": "b48e5a6e704bce8e15f6a436bbb511c682c61992a6197f661df053aa5da99332",
+    "pid": 1491422,
+    "rows": {
+      "component": "REFUSED_PREDECESSOR",
+      "envelope": "REFUSED_PREDECESSOR",
+      "initially-empty-stream": "REFUSED_PREDECESSOR"
+    },
+    "scratch_absent": true
+  },
+  "native_elf_sha256": "ddf8f2faecada9c4eab33a1b7da1e21751d7c4a03d8a9637f45db1f86f619850",
+  "native_wheel_sha256": "c24f499909a50d1c7ee910a3bfacc5c6e5014468dfb72db8ca307a68ffba9f64",
+  "phase_16_7": "OPEN",
+  "phase_16_8": "OPEN",
+  "predecessor_tests": {
+    "failed": 5,
+    "junit_sha256": "540ed54d2402a54b9f74bf40ff307fb353d3edd0c2cc95d03edf8fd0d7d87d01",
+    "passed": 10
+  },
+  "qualified_tests": {
+    "direct-wheel": 16,
+    "green": 158,
+    "sdist-wheel": 16
+  },
+  "rust_qualification": {
+    "engine_ignored": 12,
+    "engine_passed": 1035,
+    "product_passed": 47
+  },
+  "status": "SCOPED_NATIVE_MODELED_OPPORTUNITY_ELIGIBILITY_PASS",
+  "whole_requested_program_complete": false
+}

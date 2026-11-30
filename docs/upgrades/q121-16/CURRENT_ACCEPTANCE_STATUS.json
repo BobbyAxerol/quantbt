@@ -11713,6 +11713,28 @@
     "whole_requested_program_complete": false,
     "win_rate": 0.5
   },
+  "native_immediate_match_ownership": {
+    "affected_rows": [
+      "R2",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R10"
+    ],
+    "broad_predecessor_failures_retained": 23,
+    "checkpoint_refused": 2,
+    "checkpoint_restored": 4,
+    "ci_release": false,
+    "each_installed_artifact_passed": 19,
+    "general_complete": false,
+    "report": "docs/upgrades/q121-16/NATIVE_IMMEDIATE_MATCH_OWNERSHIP_REPORT.md",
+    "result": "docs/upgrades/q121-16/native_immediate_match_ownership_result.json",
+    "result_sha256": "130e14e3dd8035952d808886136c465ab15a81d2f60c0fd527d965a0e60636d4",
+    "scope": "SCOPED_NATIVE_IMMEDIATE_MATCH_OWNERSHIP_PASS",
+    "source_passed": 237
+  },
   "native_maintenance_ioc": {
     "full_inherited_custody_passed": false,
     "report": "docs/upgrades/q121-16/NATIVE_MAINTENANCE_IOC_REPORT.md",
@@ -11738,6 +11760,19 @@
     "result_sha256": "760ee1684fcdc4597c5ac6c4940d529e59fe07faf0942e6648a7cdb9a6aec477",
     "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
     "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
+  "native_modeled_opportunity_eligibility": {
+    "core_sdist_sha256": "00813bb350137bd9abe202375a63575b2a8105ccc519bf2854f8628474577baa",
+    "core_wheel_sha256": "45381be0be8c2de4e9e3e822012450608f153625c9c313223966c247f9185958",
+    "full_inherited_custody_passed": false,
+    "native_elf_sha256": "ddf8f2faecada9c4eab33a1b7da1e21751d7c4a03d8a9637f45db1f86f619850",
+    "native_wheel_sha256": "c24f499909a50d1c7ee910a3bfacc5c6e5014468dfb72db8ca307a68ffba9f64",
+    "report": "docs/upgrades/q121-16/NATIVE_MODELED_OPPORTUNITY_ELIGIBILITY_REPORT.md",
+    "result": "docs/upgrades/q121-16/native_modeled_opportunity_eligibility_result.json",
+    "result_sha256": "7d950269de5aa5c6dc2ebb16ec9eee55185f4e61e1e7d0a301c50e3db99c83ff",
+    "scope": "SCOPED_NATIVE_MODELED_OPPORTUNITY_ELIGIBILITY_PASS",
+    "terminal_required": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/modeled-opportunity-eligibility-103/exit-custody.json",
     "whole_requested_program_complete": false
   },
   "native_modeled_price_grid_reserve": {
@@ -12476,6 +12511,21 @@
     "scope": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
+  },
+  "outcome_scope_cash_boundary": {
+    "affected_rows": [
+      "R2B",
+      "R8",
+      "R10"
+    ],
+    "ci_release": false,
+    "general_complete": false,
+    "native_artifact_reused": true,
+    "report": "docs/upgrades/q121-16/OUTCOME_SCOPE_CASH_BOUNDARY_REPORT.md",
+    "result": "docs/upgrades/q121-16/outcome_scope_cash_boundary_result.json",
+    "result_sha256": "59c202bd1b6ddfac17ba19fa63ede15aafdea04c102c97a0024f50b7e0e0bcbf",
+    "scope": "SCOPED_OUTCOME_SCOPE_CASH_BOUNDARY_PASS",
+    "selected_source_and_each_installed_artifact_passes": 271
   },
   "package_action_authority": {
     "additional_actual_request_guards": 7,
@@ -14439,6 +14489,23 @@
       "public_financial_calls": 0
     }
   ],
+  "signed_outcome_accounting": {
+    "affected_rows": [
+      "R2B",
+      "R3",
+      "R8",
+      "R10"
+    ],
+    "broad_source_guards_failed": 101,
+    "ci_release": false,
+    "general_complete": false,
+    "native_artifact_reused": true,
+    "report": "docs/upgrades/q121-16/SIGNED_OUTCOME_ACCOUNTING_REPORT.md",
+    "result": "docs/upgrades/q121-16/signed_outcome_accounting_result.json",
+    "result_sha256": "f99a6be9f5b4feb313e9f7e63791fc303c49b2c104602ef1ecd0be98686627f5",
+    "scope": "SCOPED_SIGNED_OUTCOME_ACCOUNTING_PASS",
+    "selected_source_and_each_installed_artifact_passes": 414
+  },
   "six_workstream_final_completion": {
     "ci_release": false,
     "cleanup": {

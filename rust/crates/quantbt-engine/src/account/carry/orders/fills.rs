@@ -184,6 +184,19 @@ impl CarrySessionV1 {
         self.preflight_order_install(1, operations.len())?;
         self.preflight_order_report(event.event_id, &report)?;
         let next_volume = self.prepare_fee_volume(&old, amounts.notional_count)?;
+        if old.place.tif == OrderTimeInForceV1::Fok
+            && let Some(budget) = next.quote_budget
+            && budget.remaining()? > 0
+        {
+            let residual_binding = self.order_binding_with_volume(
+                &old, next_volume.as_ref().map(|(_, volume)| volume),
+            )?;
+            if self.quote_residual_affordable(
+                &residual_binding, opportunity.role, old.place.side, budget, [opportunity.price_ticks],
+            )? {
+                return self.terminate_order(event, old.place.order_id, "FOK_INSUFFICIENT_ELIGIBLE_QUANTITY");
+            }
+        }
         // No liquidity, order or money changes until all native accounting
         // operations (including the actual per-fill fee) have previewed.
         let effects = self.commit_order_financial(prepared)?;

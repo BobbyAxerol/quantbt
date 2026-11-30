@@ -1,5 +1,37 @@
 # Current OHLCV execution and reporting matrix
 
+## Native immediate match ownership /106
+
+Modeled IOC/FOK admission, execution and client receipt follow their
+own causal events. The actual maintenance controls reconcile one
+partial fill and the later hedge-side result under isolated and
+pooled cross. The profiles retain their declared synthetic market path.
+[Report](NATIVE_IMMEDIATE_MATCH_OWNERSHIP_REPORT.md) and [result](native_immediate_match_ownership_result.json).
+
+## Native outcome scope cash boundary /105
+
+For admitted native history profiles, the report at an inclusive import
+frontier now uses cash before the timestamp. The successor opens with its
+own committed cash and the outcome interval includes its eligible closes.
+[Report](OUTCOME_SCOPE_CASH_BOUNDARY_REPORT.md) and [result](outcome_scope_cash_boundary_result.json).
+
+## Shared signed outcome accounting /104
+
+Python and Numba closed-trade and closed-action reporting preserve the
+remainder of mixed signed outcomes, costs and recorded action adjustments.
+The native audited fill-replay test checks both a full report and a
+carry-in interval against native cash. The existing fill and scope
+authority of each OHLCV profile continues to govern its available outcomes.
+[Report](SIGNED_OUTCOME_ACCOUNTING_REPORT.md) and [result](signed_outcome_accounting_result.json).
+
+## Native modeled opportunity eligibility /103
+
+The native event-driven orders profile checks the remaining quote FOK
+budget at its eligible price before committing a fill. Post-only admission
+and matching use the exchange availability clock across the signed timestamp
+range. An ordinary IOC can still fill the actual available partial lots.
+[Report](NATIVE_MODELED_OPPORTUNITY_ELIGIBILITY_REPORT.md) and [result](native_modeled_opportunity_eligibility_result.json).
+
 ## Native modeled reserve price grid /102
 
 The event-driven native orders audit profile uses the active trading grid
