@@ -64589,6 +64589,16 @@ payload reads or independent looks. Original recovery and signed
 disposition remain with the source and data custodians.
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-106.json)
 
+**Phase 2 custody and recovery inventory exit through /107.** One
+authenticated successor adds 118 paths, authorizes 22 digest changes
+and removes zero. The independent projection matches all 540,265
+indexed entries. The 15,988 missing and three changed originals retain
+their expected hashes and dispositions. The index provides zero alternate
+paths for the 15,927 distinct expected gap hashes. RI rehashed 16
+metadata inputs with zero scratch, original payload reads or independent
+looks. Recovery and signed dispositions remain with the custodians.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-107.json)
+
 <a id="ri-full-closure-p03"></a>
 #### Phase 3 — RI-02/03 clocks, providers and forecast qualification
 
