@@ -106,8 +106,16 @@ def _view(left, right, cutoff, blockers):
     first = min(different, default=None, key=lambda pair: (
         min(pair["expected"]["economic_ns"], pair["observed"]["economic_ns"]),
         STAGES.index(pair["stage"]), pair["origin"]))
-    prior_gaps = [] if first is None else [stage for stage in STAGES[:STAGES.index(first["stage"])]
-            if status_by_key.get((first["origin"], stage)) != "MATCH"]
+    prior_gaps = []
+    if first is not None:
+        frontier = min(first["expected"]["economic_ns"], first["observed"]["economic_ns"])
+        for stage in reversed(STAGES[:STAGES.index(first["stage"])]):
+            key = first["origin"], stage
+            if status_by_key.get(key) != "MATCH" or left[key]["economic_ns"] > frontier:
+                prior_gaps.append(stage)
+            else:
+                frontier = left[key]["economic_ns"]
+        prior_gaps.reverse()
     if blockers:
         verdict = "TUPLE_UNMATCHED"
     elif first and prior_gaps:

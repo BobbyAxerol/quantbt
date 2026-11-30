@@ -84,6 +84,37 @@ def test_missing_stage_retains_visible_difference_and_withholds_earliest_claim(t
     assert stages["first_attributable"] is None
 
 
+@pytest.mark.parametrize(("predecessor", "clock"), [("FILL", 6), ("DECISION", 3)])
+def test_matched_predecessors_must_be_in_economic_order(tmp_path, predecessor, clock):
+    expected, observed = evidence(), evidence("observed_record")
+    left, right = synthetic(expected, observed)
+    for record in (left, right):
+        row = next(row for row in record["facts"] if row["stage"] == predecessor)
+        row.update(economic_ns=clock, known_ns=clock)
+    result = reconcile_execution(expected, observed, mode="recorded_fill_accounting", asof_ns=35,
+                                 stage_review=review(tmp_path, left, right)).data
+    stages = result["stage_comparison"]["restated_diagnostic"]
+    assert next(row["status"] for row in stages["stage_rows"] if row["stage"] == predecessor) == "MATCH"
+    assert stages["first_observed_difference"]["stage"] == "CARRY"
+    assert stages["earlier_stage_gaps"] == [predecessor]
+    assert stages["first_attributable"] is None
+    assert stages["verdict"] == "EARLIER_STAGE_COVERAGE_INCOMPLETE"
+
+
+def test_equal_economic_clock_with_late_receipts_can_support_restated_attribution(tmp_path):
+    expected, observed = evidence(), evidence("observed_record")
+    left, right = synthetic(expected, observed)
+    for record in (left, right):
+        row = next(row for row in record["facts"] if row["stage"] == "FILL")
+        row.update(economic_ns=5, known_ns=27)
+    result = reconcile_execution(expected, observed, mode="recorded_fill_accounting", asof_ns=35,
+                                 stage_review=review(tmp_path, left, right)).data["stage_comparison"]
+    assert all(row["stage"] != "FILL" for row in result["as_known"]["stage_rows"])
+    assert result["as_known"]["first_attributable"] is None
+    assert result["restated_diagnostic"]["earlier_stage_gaps"] == []
+    assert result["restated_diagnostic"]["first_attributable"]["stage"] == "CARRY"
+
+
 def test_mismatch_blocks_paired_claim_and_policy_scope_stays_separate(tmp_path):
     expected = evidence("policy_replay")
     observed = evidence("observed_record", bindings=bindings(capital_policy_digest="f"*64))

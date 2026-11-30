@@ -1,0 +1,78 @@
+{
+  "applicable_requirement": "V12-50",
+  "attempts": {
+    "baseline": {
+      "cleanup": {
+        "checked_processes": 179,
+        "pins": 9,
+        "reclaimed_tmpfs_bytes": 81920,
+        "scratch": 0
+      },
+      "code": "bf9bca60db01ca55e23b0effe03a73b8cad022dd",
+      "failed": 2,
+      "failures": [
+        "test_matched_predecessors_must_be_in_economic_order[FILL-6]",
+        "test_matched_predecessors_must_be_in_economic_order[DECISION-3]"
+      ],
+      "holdout_looks": 0,
+      "max_rss_bytes": 188379136,
+      "new_financial_runs": 0,
+      "passed": 5,
+      "protected_pins": {
+        "src/quantbt/diagnostics/apf/execution_stages.py": "4d1390c3ed605a962eb1ab2644974e68fb15d47df1b7344584886ab3b3a55f4b",
+        "tests/apf_q12114/test_execution_stages.py": "5691ffe8ec54160660a9085e1c990256b55a1891ae6375b45e84b8c74aee6f7f",
+        "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+        "upgrade/implement.md": "b67bb6cb82c66840b549631a728e83d90d92b9636051ba09cbadc72e3acbb5db",
+        "upgrade/private/ri/RI-12/stage-time-verification/baseline/admission.json": "214b02b5354df9074d4d9aa6dbd1e516d1debe9166ccd49329b5ba4e09dce2cc",
+        "upgrade/private/ri/RI-12/stage-time-verification/baseline/pytest.log": "761f3f4782fdbc567d93fdae447fefb7f779560a2f2cc137d90551b4362acb56",
+        "upgrade/private/ri/RI-12/stage-time-verification/baseline/pytest.xml": "a5647211462c39085eb8d1d47ffddd8aa63fd6f2f32523a503230d951c082b96",
+        "upgrade/private/ri/RI-12/stage-time-verification/run.py": "ed4c6dc004ec5fb084262f39742951b62cd97ce7fc5bf7ca038643f470dcbaeb",
+        "upgrade/private/ri/RI-12/stage-time-verification/run.sh": "1e6254eb21c72b9ed09148a7b4962fa032332f3c84168561d6d3dc29802596e8"
+      },
+      "status": "EXPECTED_REGRESSION_FAILURES",
+      "wall_seconds": 5.68
+    },
+    "candidate": {
+      "cleanup": {
+        "checked_processes": 180,
+        "pins": 9,
+        "reclaimed_tmpfs_bytes": 1470464,
+        "scratch": 0
+      },
+      "code": "bf9bca60db01ca55e23b0effe03a73b8cad022dd",
+      "failed": 0,
+      "failures": [],
+      "holdout_looks": 0,
+      "max_rss_bytes": 244707328,
+      "new_financial_runs": 0,
+      "passed": 20,
+      "protected_pins": {
+        "src/quantbt/diagnostics/apf/execution_stages.py": "93d267ea91e0bbedf210784cd01ab2ccc4b9bee72d4aa9f88a73f26a28dd6294",
+        "tests/apf_q12114/test_execution_stages.py": "5691ffe8ec54160660a9085e1c990256b55a1891ae6375b45e84b8c74aee6f7f",
+        "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+        "upgrade/implement.md": "b67bb6cb82c66840b549631a728e83d90d92b9636051ba09cbadc72e3acbb5db",
+        "upgrade/private/ri/RI-12/stage-time-verification/candidate/admission.json": "3d3e53389cd4e8189721cae71703a96298e8dee6e5029f0de74219ad3a8ff3f7",
+        "upgrade/private/ri/RI-12/stage-time-verification/candidate/pytest.log": "369901d4928040b205e5376dc8aa511a2a6ba8d31d85d736beb8e17c11910bae",
+        "upgrade/private/ri/RI-12/stage-time-verification/candidate/pytest.xml": "245e21a4b6da5cd5fc1e9f5326897c8505060153282d105975c3bf4b6d61fec2",
+        "upgrade/private/ri/RI-12/stage-time-verification/run.py": "ed4c6dc004ec5fb084262f39742951b62cd97ce7fc5bf7ca038643f470dcbaeb",
+        "upgrade/private/ri/RI-12/stage-time-verification/run.sh": "1e6254eb21c72b9ed09148a7b4962fa032332f3c84168561d6d3dc29802596e8"
+      },
+      "status": "FOCUSED_SOURCE_PASS",
+      "wall_seconds": 15.02
+    }
+  },
+  "draft_fixture_failure": {
+    "upgrade/private/ri/RI-12/stage-time-verification/baseline-fixture-assertion/admission.json": "fa79a146879b3156a746b11d39b2d6c7fecf6b7d3cd635281f2e97a441c440c6",
+    "upgrade/private/ri/RI-12/stage-time-verification/baseline-fixture-assertion/pytest.log": "130ba5d3b84021d1ab11b25ad7fba7e1706e15efd3800f6ffc3a3ac14406dcb2",
+    "upgrade/private/ri/RI-12/stage-time-verification/baseline-fixture-assertion/pytest.xml": "3268ab4bca6a228f3b3acd7dcd02b9086632b917ebadb273fbbfa9a25cb0e912",
+    "upgrade/private/ri/RI-12/stage-time-verification/draft-test-preimage.py": "20ae1cc02f8a0c7e9cfacc07451df0da427a79b11bd24aa7473ad0f2bd7b616b"
+  },
+  "holdout_looks": 0,
+  "independent_reads": 0,
+  "new_financial_runs": 0,
+  "original_reads": 0,
+  "reclaimed_tmpfs_bytes": 1552384,
+  "scratch": 0,
+  "sealed_producer": "0f3b018a6e9837ffebfb5242fb0758748f70bf42",
+  "status": "SCOPED_STAGE_ECONOMIC_CHRONOLOGY_SOURCE_PASS"
+}

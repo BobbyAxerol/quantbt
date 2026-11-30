@@ -63531,6 +63531,34 @@ extensions. Local acceptance requires no additional approval and phase 5
 has advance approval. [Phase report](../docs/upgrades/ri/ri-next-local-p04-first-divergence.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-next-local-p04-first-divergence.json)
 
+**RI-09 stage chronology admission.** Continue the verified-first
+comparison under `V12-50` and Phase 12 affected regression. Test
+an equal-value stage after its supposed successor and after the first
+visible divergence on an exact sealed synthetic pair. Qualify economic
+predecessor order without replacing the source-owned knowledge cutoff,
+the visible stage pair or the independent bridge claims. RI owns stage
+readback, Q121 owns execution and receipt economics, and OMA owns venue
+policy and feasibility. Use one worker, 90 seconds, 512 MiB RSS,
+32 MiB private scratch, 2 MiB retained and a 5 GiB reserve. The exact
+inventory is the pytest base and cache roots. Preserve both result
+logs, source, test fixtures and exact sealed artifacts. Zero execution,
+original data and holdout reads. [Stage guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08)
+
+**RI-09 stage chronology source exit.** The scoped `V12-50`
+reader retains equal-value predecessor observations but
+withholds first attribution when their economic clocks break
+the stage sequence. Both violations reproduce on the preimage.
+All 20 stage, bridge and dossier cases pass on corrected source.
+Same-clock stages and such receipts learned after the historical
+cutoff retain their supported restated outcome. The draft failed
+fixture and exact assertions are retained. Cleanup recovers
+1,552,384 measured tmpfs bytes with zero active scratch, account
+execution or independent reads. Q121 and deployment owners
+retain original actor/account evidence. Phase 12 owns installed
+readback on the next exact candidate.
+[Scoped report](../docs/upgrades/ri/ri-apf-stage-chronology-116.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-apf-stage-chronology-116.json)
+
 <a id="ri-next-local-p05-reactive-migration"></a>
 #### Phase 5 — RI-07/08 public route and reactive migration
 

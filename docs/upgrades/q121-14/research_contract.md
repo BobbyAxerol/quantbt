@@ -112,8 +112,10 @@ cost, cohort, currency and observation window. Each stage fact keeps the
 origin, knowledge clock, decision context, source and superseded revision.
 
 The attached comparison carries an as-known view and a restated diagnostic
-view. With missing earlier stages, the earliest visible difference includes
-its source and the missing stage names and leaves first attribution
+view. First attribution requires matching predecessor stages in economic
+order through the earlier clock of the divergent pair. An unavailable or
+out-of-order predecessor remains listed in the earlier-stage gaps. The
+visible difference retains its source and first attribution stays
 unavailable. The scope is the origin of that visible difference. Existing
 accounting, fixed-intent and policy claims retain their own evidentiary
 requirements. [RI retained comparison](../ri/ri-next-local-p04-first-divergence.md)
