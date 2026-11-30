@@ -10,7 +10,7 @@ from quantbt.core.financial_replay import FinancialCurrency, FinancialInstrument
 from quantbt.core.risk import MarginParameters, RiskCommitment
 from tests.accounting_q12104.test_oma_fixed_valuation import BASIS, MINUTE, audited, execute
 
-from .support import balance, endpoint, fill, profile, public, request, scenario, schedule
+from .support import balance, endpoint, fill, operation, price, profile, public, request, scenario, schedule
 
 
 def test_declared_scenario_loss_and_explicit_borrowing_charges_reconcile():
@@ -136,3 +136,44 @@ def test_premium_accounting_is_separate_from_option_side_margin_eligibility(side
     assert view.actual.initial_margin == 20.
     with pytest.raises(ContractError, match="PORTFOLIO_VENUE_PROFILE_REQUIRED"):
         result.portfolio_risk_snapshot(account=0, required_profile="venue_pm")
+
+
+def test_adverse_component_envelope_preserves_an_unfundable_joint_branch_and_the_actual_wallet():
+    req = request(fx=(1., 1.), opening_balances=(balance(available=100), balance(currency=1, available=0)),
+        commitments=tuple(RiskCommitment(i, 0, (operation(i + 100, "spot_fill", (0, 1, 0, 6000), price_value=1),))
+                          for i in (11, 12)))
+    result, raw = public(req)
+    view = result.portfolio_risk_snapshot(account=0)
+    assert [(p.mask, p.commitment_ids) for p in view.declared_completion_paths] == [
+        (0, ()), (1, (11,)), (2, (12,)), (3, (11, 12))]
+    rejected = view.declared_all_completed
+    assert rejected.mask == 3 and "InsufficientSpendable" in rejected.rejection and rejected.values is None
+    assert view.completion_coverage == "EXACT_DECLARED_COMPLETION_SUBSETS"
+    assert view.adverse_components.status == raw["adverse"][0]["status"]
+    assert view.adverse_components.minimum_nav == 100.
+    assert view.actual.economic_nav == 100. and view.actual.position_lots == ()
+    assert result.native.posting_count == 0
+
+
+def test_physical_risk_identity_changes_with_owned_currency_mark_fx_and_policy():
+    instrument = FinancialInstrument(1, "1")
+    policy = profile(collateral=(schedule(0), schedule(1, factor=.8)))
+    base = request(fx=(1., 2.), marks=(100.,), instruments=(instrument,), profiles=(policy,),
+        opening_balances=(balance(currency=1, available=100),), opening_positions=((0, 0, 1, 100., 0),))
+    result, _ = public(base)
+    original = result.portfolio_risk_snapshot(account=0)
+    risk = base.risk_request
+    revisions = (
+        replace(base, opening_balances=(balance(currency=1, available=101),)),
+        replace(base, risk_request=replace(risk, frame=replace(risk.frame, marks=(price(110),)))),
+        replace(base, risk_request=replace(risk, frame=replace(risk.frame, fx=(price(1), price(3))))),
+        replace(base, risk_request=replace(risk, profiles=(replace(policy, revision=2,
+            collateral=(schedule(0), schedule(1, factor=.5))),))),
+    )
+    changed = tuple(public(req)[0].portfolio_risk_snapshot(account=0) for req in revisions)
+    assert len({view.fingerprint for view in (original, *changed)}) == 5
+    assert [view.actual.economic_nav for view in (original, *changed)] == [200., 202., 220., 300., 200.]
+    assert original.actual.currency_exposures == changed[-1].actual.currency_exposures
+    assert original.actual.eligible_collateral == 160. and changed[-1].actual.eligible_collateral == 100.
+    assert changed[-1].model_configuration_fingerprint != original.model_configuration_fingerprint
+    assert result.portfolio_risk_snapshot(account=0).fingerprint == original.fingerprint

@@ -42,15 +42,30 @@ class FinancialPortfolioCompletionV1:
 
 
 @dataclass(frozen=True, slots=True)
+class FinancialPortfolioAdverseComponentsV1:
+    """Native componentwise extrema over the declared completion family."""
+
+    status: str
+    minimum_nav: float | None
+    minimum_collateral: float | None
+    maximum_initial_shortfall: float | None
+    maximum_maintenance_shortfall: float | None
+    maximum_currency_shortfall: float | None
+
+
+@dataclass(frozen=True, slots=True)
 class FinancialPortfolioRiskSnapshotV1:
     account: int
     as_of_ns: int
+    valuation_as_of_ns: int | None
     risk_currency: int
     actual_price_basis: str
     source_sha256: str
+    model_configuration_fingerprint: str | None
     actual: FinancialPortfolioRiskPointV1
     declared_all_completed: FinancialPortfolioCompletionV1
     declared_completion_paths: tuple[FinancialPortfolioCompletionV1, ...]
+    adverse_components: FinancialPortfolioAdverseComponentsV1 | None
     completion_coverage: str
     venue_order_inclusive_status: str = "UNAVAILABLE_WITHOUT_QUALIFIED_VENUE_RULE"
     target_projected_status: str = "UNAVAILABLE_WITHOUT_EXECUTABLE_TARGET_EVIDENCE"
@@ -82,6 +97,15 @@ def _completion(path, account):
         None if snapshot is None else _point(snapshot, account), path["rejection"])
 
 
+def _adverse(report, account):
+    row = next((entry for entry in report["adverse"] if entry["account"] == account), None)
+    if row is None:
+        return None
+    return FinancialPortfolioAdverseComponentsV1(row["status"], row["minimum_nav"], row["minimum_collateral"],
+        row["maximum_initial_shortfall"], row["maximum_maintenance_shortfall"],
+        row["maximum_currency_shortfall_risk_value"])
+
+
 def financial_portfolio_risk_snapshot(result, *, account, required_profile=None):
     """Project the stored native report with exact account and risk frontier."""
     if type(account) is not int or not 0 <= account < 2**32:
@@ -107,7 +131,11 @@ def financial_portfolio_risk_snapshot(result, *, account, required_profile=None)
         coverage = "EXACT_DECLARED_COMPLETION_SUBSETS"
     else:
         coverage = "UNAVAILABLE_COMPLETION_PATHS"
+    model_configuration = result.metadata.get("risk_configuration_json")
     return FinancialPortfolioRiskSnapshotV1(account=account, as_of_ns=report["as_of"],
+        valuation_as_of_ns=result.metadata.get("valuation_asof_ns"),
         risk_currency=report["risk_currency"], actual_price_basis=report.get("actual_price_basis", "declared_risk_frame_v1"),
-        source_sha256=content_digest(report), actual=actual, declared_all_completed=_completion(report["projected"], account),
-        declared_completion_paths=paths, completion_coverage=coverage)
+        source_sha256=content_digest(report),
+        model_configuration_fingerprint=None if model_configuration is None else content_digest(model_configuration),
+        actual=actual, declared_all_completed=_completion(report["projected"], account),
+        declared_completion_paths=paths, adverse_components=_adverse(report, account), completion_coverage=coverage)

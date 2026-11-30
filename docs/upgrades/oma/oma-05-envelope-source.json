@@ -1,0 +1,73 @@
+{
+  "base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "candidate_parent": "ef185fe70e3cd8e7505501ebb0d26eeb8afe154c",
+  "native": {
+    "elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+    "path": ".maturin/q121-16-8/attempt-002/recorded-spot-reduction-group-112/native48/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "afb5564f019a0cf250d7dd4d98983827c9c9fbee2dd41ce689162f372ce01cc8"
+  },
+  "phase": "OMA-05",
+  "proof": {
+    "PMR-01": {
+      "distinct_fingerprints": 5,
+      "nav": [
+        200,
+        202,
+        220,
+        300,
+        200
+      ],
+      "original_and_revised_collateral": [
+        160,
+        100
+      ],
+      "probe": [
+        "baseline",
+        "wallet",
+        "mark",
+        "fx",
+        "profile"
+      ]
+    },
+    "PMR-08": {
+      "actual_nav": 100,
+      "actual_postings": 0,
+      "joint_rejected": "InsufficientSpendable",
+      "masks": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "schema": "quantbt.oma.source-slice.v1",
+  "siblings": {
+    "Q121": "0f3b018a6e9837ffebfb5242fb0758748f70bf42",
+    "RI": "8c6368c91d4feb8732e1d1538773848659d5cbbc"
+  },
+  "source": {
+    "cleanup": {
+      "host_pids_checked": 172,
+      "observed_free_bytes_delta": 28532736,
+      "observed_free_inodes_delta": 23,
+      "protected_files": 43,
+      "scratch_absent": true,
+      "status": "PASS"
+    },
+    "elapsed_seconds": 15.31,
+    "passed": 199,
+    "path": "upgrade/local/oma-02-05-goal/oma-05/attempt-3",
+    "peak_rss_bytes": 214200320,
+    "seals": {
+      "admission.json": "ef0cf98d60c1719feb59f948e9d4e6303e2297683c0523a922ebd919e2b32a04",
+      "cleanup.json": "c820db400d4599be5ca759ea1b4cee8c72cc06f861686db32881f39e61aaac0a",
+      "journal.jsonl": "4b351dfc83328a6b1ea9b95a32c5a25164758ad5fb6811656aebb589d11ac7a1",
+      "nodes.json": "5922d2d96bab3a581fdeef4a0aafafa61ccc27d9712a2a0e4d511893e2d2cfce",
+      "source.log": "f8752b94bde2cdd3454e03da33baa98f7085cec9b3fee4d7f2d165040399a8f5",
+      "source.xml": "a28aa0e29b356ddba9fd57d394e1429493dbb11680c953493c15adb14d7fd1b3"
+    },
+    "status": "PASS"
+  },
+  "status": "NATIVE_ENVELOPE_AND_EVIDENCE_SOURCE_PASS"
+}
