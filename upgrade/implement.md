@@ -67569,6 +67569,14 @@ retained files and left zero scratch. Runtime and installed
 qualification keep their subsequent gates.
 [Static result](../docs/upgrades/ri/ri-full-closure-p12-static-imported-funding-101.json)
 
+**Phase 12 /101 source distribution exit.** The standard offline
+Setuptools hook built candidate `d8d4532` with 824 exact package
+members. The archive digest and metadata match the retained staged
+source. Cleanup rehashed 17 files, reclaimed 13,094,912 observed
+bytes and left zero scratch. Wheel construction, installed
+checks and runtime gates remain pending.
+[Sdist result](../docs/upgrades/ri/ri-full-closure-p12-sdist-imported-funding-101.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 

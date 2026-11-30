@@ -56,3 +56,15 @@ static handoff. Runtime and package consumers require their own
 receipts.
 
 [Static composition receipt](ri-full-closure-p12-static-imported-funding-101.json)
+
+## Phase 12 source distribution
+
+The standard offline Setuptools 82.0.1 hook produced an exact
+sdist for `d8d4532`. All 824 packaged source members and five
+packaging input files matched the candidate. Archive checks
+verified type, path and privacy boundaries. Cleanup verified 17
+files and recovered 13,094,912 observed bytes. Build and source
+staging exited empty. The two wheel roles and runtime
+qualification remain pending.
+
+[Sdist and cleanup receipt](ri-full-closure-p12-sdist-imported-funding-101.json)
