@@ -67228,6 +67228,51 @@ each applicable gate.
    exact artifact identities and request CI, then merge, then publication
    as separate decisions. [Phase 12](#ri-full-closure-p12)
 
+<a id="ri-full-closure-p12-installed-direct-fx-growth-97"></a>
+**Phase 12 direct receipts, FX lineage and selected growth admission.**
+Continue steps 56–58 on Q121 `dc38f79` and RI `90d6e28`.
+Authenticate the two producer handoffs, apply Q121 before RI in
+isolated Git objects and verify the composed plan, core wheel, sdist
+and wheel built from that sdist. Run the inherited 236-case RI/APF
+roster and the new selected-interval growth and economics controls
+on source and both offline consumers. Use the exact unchanged Q121
+native wheel. Recheck depth, direct-position receipts, carried-FX
+fixings and original account/APF parity in each role. The old
+direct-receipt code and the carried-FX reducer are Q121-owned and
+touch shared account economics used by RI. RI owns this composition
+and its Quick output. The new Q121 transfer receipt currently has
+an owner-side source test and remains outside this pinned candidate.
+
+Use one worker, 240 seconds and 768 MiB RSS per command, with
+88 MiB incremental disk, at most 14 MiB retained and 5 GiB free
+reserve. Retire build/Git staging before extracting native and one
+consumer before installing the other. The exact ignored scratch
+is the isolated index/objects, integrated source, sdist staging,
+native and two installed targets, pytest, font and Numba caches.
+The optional Parquet stage requires separate disk admission. The
+previous exact Parquet result remains on its original tuple.
+No release action, new research or holdout is part of the replay
+of synthetic regression controls.
+[Phase 1 handoff](#ri-full-closure-p01-handoff-direct-and-fx-97) ·
+[Selected growth](#ri-full-closure-p04-selected-growth-96) ·
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+**Phase 12 direct receipts, FX lineage and selected growth exit.**
+Candidate `0a05460` preserves the exact `dc38f79` and `90d6e28`
+parent split. Each of source, wheel and sdist-derived wheel passed
+276 RI/APF cases, 33 Q121 cases, four direct/FX cold restores,
+and all seven depth route/checkpoint controls. The two core wheels
+are byte-identical. APF report and index bytes agree across roles.
+Seven host-checked retirements recovered 138,326,016 bytes over
+their individual intervals and left zero scratch. The initial
+manifest-path and terminal observation failures remain retained.
+The Q121 transfer-receipt handoff `0ef8357` landed during this
+qualification and requires a successor candidate for the overlapping
+contracts. The latest exact Parquet result is still on `56e41d3`.
+The original evidence, wider native and release gates stay open.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p12-installed-direct-fx-growth-97.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-direct-fx-growth-97.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
