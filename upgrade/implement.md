@@ -69755,6 +69755,19 @@ readers and ingress on the composed tuple.
 [Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-cash-receipts-120.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-cash-receipts-120.json)
 
+**Phase 2 custody inventory exit through /120.** Steps 9–10
+verify the authenticated `5a850c0` publication against
+/119. The projection has 541,807 paths. The layer adds
+211 paths, changes 24 and
+removes 0. None of these events touches known
+original gaps. The 15,988 missing and 3
+changed originals retain 15,927 distinct expected
+digests and 0 repository
+metadata aliases. Custodians own recovery or signed disposition.
+RI rechecks 16 local pins with zero scratch, original
+payload reads or independent looks.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-120.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
