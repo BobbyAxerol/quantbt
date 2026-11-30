@@ -64216,6 +64216,22 @@ with the RI selected-interval growth source checkpoint.
 [Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-direct-and-fx-97.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-direct-and-fx-97.json)
 
+<a id="ri-full-closure-p01-handoff-imported-transfer-98"></a>
+**Phase 1 imported transfer receipts handoff.** The successor
+`0ef8357` binds claims and shared client receipts to native action
+plans, account postings, closing dispatch order and external cash
+flows. Q121 owns those six source modules and their shared
+`collect_action_receipts` and `partitioned_action_metrics` contracts.
+RI owns the report, APF and installed reruns after Q121 first.
+The 39/2/2 owner cases, core artifacts and two cold readbacks
+verify. The custody projection adds 90 items to 539,373, retains
+all 15,991 unresolved gap keys and has zero removals. The bounded
+read-only run pinned 106 files twice and left zero scratch.
+The next integrated run still requires its disk admission. A01,
+A04 and A06 and all 29 final signoffs remain open.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-transfer-98.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-transfer-98.json)
+
 **Phase 1 binding requalification admission on /81.** Continue step 3
 and prepare the step 58 candidate binding on RI `e50f948` and Q121
 terminal `5769c1e`. Verify source symbols in both exact offline
@@ -67354,20 +67370,25 @@ admission and restoration at the shared `native_financial_module`
 boundary. RI owns the composed checks, APF and optional export. The
 shared plan edits are disjoint. Q121 /96 `45817ef` carries the /95
 native producer artifacts forward. RI candidate `56e41d3` qualifies
-the signed replenishment ledger and percentile budget on exact
-source and both installed roles. The parallel Q121 work changes
-`collect_action_receipts`, a Phase 1 source binding, and exercises
-direct V6 reduction and restore through the shared
-`NativeFinancialStreamSessionV2` boundary. Q121 owns that checkpoint,
-which lacks a producer terminal. RI owns the source-binding and
-composed consumer reruns after a new terminal. Final owner acceptance
-still depends on the eligible frozen tuple and evidence.
+signed replenishment, the percentile budget and optional Parquet.
+RI candidate `0a05460` then qualifies the core on `dc38f79`, carrying
+the direct receipt and imported FX lineage checkpoints and RI
+selected-interval growth across source and both installed roles.
+Q121 /98 `0ef8357` has a verified producer terminal for imported
+transfer claims and shared native client receipts. Q121 owns those
+changes, including `collect_action_receipts` and
+`partitioned_action_metrics`. RI owns the next composed account
+and report reruns. Q121 transfer FX-fee work has started in the
+same transfer module. The final owner decision depends on the
+eligible frozen tuple and evidence.
 [Full /94 qualification](../docs/upgrades/ri/ri-full-closure-p12-installed-94.md) ·
 [Catalog-only qualification](../docs/upgrades/ri/ri-full-closure-p12-catalog-buffer-package-94.md) ·
 [Broader core roster](../docs/upgrades/ri/ri-full-closure-p12-catalog-core-roster-94.md) ·
 [Phase 1 /95 handoff](../docs/upgrades/ri/ri-full-closure-p01-handoff-95.md) ·
 [Phase 12 /95 qualification](../docs/upgrades/ri/ri-full-closure-p12-installed-95.md) ·
 [Phase 12 /96 qualification](../docs/upgrades/ri/ri-full-closure-p12-percentile-package-96.md) ·
+[Phase 12 /97 core qualification](../docs/upgrades/ri/ri-full-closure-p12-installed-direct-fx-growth-97.md) ·
+[Phase 1 /98 handoff](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-transfer-98.md) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
 #### 1. Original evidence and archive custody — 4 steps
