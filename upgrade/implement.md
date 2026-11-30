@@ -64801,6 +64801,24 @@ the 5 GiB reserve. Both worktree checkpoints and the native import
 match. APF, Parquet and Q121 /95 keep their verification gates.
 [Follow-up cleanup report](../docs/upgrades/ri/ri-disk-maintenance-build-copies-2026-11-29.md)
 
+**Disk maintenance data, image and cache review.** Inventory exact
+Docker references, retained market/test data and reproducible local
+build sidecars. Admit only the enumerated old Numba, font and Python
+bytecode files outside the Q121 custody index and the exact historical
+Mode 5 package extraction backed by its retained wheel. Check both
+worktrees and host liveness, preserve evidence and record observed
+bytes. One worker, 512 MiB RSS, 1 MiB retained metadata and no build
+scratch. The in-flight Q121 /95 files stay within their owner lane.
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+**Disk maintenance data, image and cache exit.** Removed 93
+reproducible files and recovered 6,508,544 observed bytes. Verified
+29 protected hashes and both worktree states. Docker reported 0 B of
+build cache and all four listed images had container references.
+The market, visual and failed-test evidence remain in custody.
+Available space at exit is 119.24 MiB above the 5 GiB reserve.
+[Data and cache review](../docs/upgrades/ri/ri-disk-maintenance-data-images-2026-11-30.md)
+
 **Phase 9 multi-block output budget admission on /81.** Continue
 steps 41 and 45 with the step 28 read-side contract on RI `94b39e5`
 and Q121 terminal `5769c1e`. Compare the current public cross-fit
