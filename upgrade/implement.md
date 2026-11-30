@@ -67817,6 +67817,18 @@ Independent installed and affected authorized runtime gates
 remain open.
 [Offline packages receipt](../docs/upgrades/ri/ri-full-closure-p12-packages-outcome-scope-cash-105.json)
 
+**Phase 12 /105 installed consumer exit.** The direct and
+sdist-derived wheels were installed independently offline. Each
+contains the exact 825-member payload and passes the same 63 named
+cases as source, with all 451 QuantBT imports from its installed
+site. This completes the affected synthetic reporting and funded
+read-side scope across all three roles. Three cleanup windows
+rechecked protected inputs and left no scratch or active mount.
+The affected fresh native/runtime, separately authorized cold
+restore, original evidence, independent review and release gates
+retain their open status.
+[Installed test receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-outcome-scope-cash-105.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
