@@ -209,6 +209,15 @@ class ConfirmationLedger:
         finally:
             os.close(fd)
 
+    def _require_current_store(self, fd, when):
+        message = f"ledger directory changed {when}"
+        try:
+            current = self.directory.stat(follow_symlinks=False)
+        except (FileNotFoundError, NotADirectoryError) as exc:
+            raise PermissionError(message) from exc
+        if not os.path.samestat(current, os.fstat(fd)):
+            raise PermissionError(message)
+
     @staticmethod
     def _read(fd, file):
         handle = os.open(file, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=fd)
@@ -254,15 +263,17 @@ class ConfirmationLedger:
         """Spend one look before the first verified source read and retain any failure."""
         from .confirmation_results import analyze_pair, read_arm
 
-        rights.require(plan, now_ns, authenticate)
-        name, booking = self._booking(plan, rights)
-        histories = {arm: FrozenConfirmationHistory(plan, training) for arm in ("C0", "C1")}
         with self._store() as fd:
+            rights.require(plan, now_ns, authenticate)
+            name, booking = self._booking(plan, rights)
+            histories = {arm: FrozenConfirmationHistory(plan, training) for arm in ("C0", "C1")}
+            self._require_current_store(fd, "during booking")
             try:
                 self._seal(fd, name + ".start.json", booking)
             except FileExistsError as exc:
                 raise PermissionError("look already spent or in progress; use verified readback") from exc
             try:
+                self._require_current_store(fd, "before confirmation source read")
                 source = plan.source
                 with open_root(archive) as root:
                     payload = root.read_bytes(source.member, max_bytes=source.bytes, budget=ByteBudget(source.bytes),
@@ -314,11 +325,6 @@ class ConfirmationLedger:
             if (reviewer_receipt != Record.of(expected)
                     or authenticate(reviewer_receipt) != plan.reviewer):
                 raise PermissionError("authenticated independent review of the exact evaluation is required")
-            try:
-                current = self.directory.stat(follow_symlinks=False)
-            except (FileNotFoundError, NotADirectoryError) as exc:
-                raise PermissionError("ledger directory changed during review") from exc
-            if not os.path.samestat(current, os.fstat(fd)):
-                raise PermissionError("ledger directory changed during review")
+            self._require_current_store(fd, "during review")
             # A later path replacement cannot redirect the write away from this descriptor.
             return self._seal(fd, name + ".review.json", expected | {"review_receipt_id": reviewer_receipt.identity})

@@ -304,6 +304,66 @@ def test_independent_requires_authenticated_external_owner_and_reviewer(tmp_path
         ledger.seal_review(plan, renewed, reviewed, now_ns=exact.expires_ns, authenticate=authenticate)
 
 
+def test_booking_refuses_ledger_replacement_during_authentication(tmp_path, monkeypatch):
+    from quantbt.diagnostics.decisions import confirmation
+
+    monkeypatch.setattr(confirmation, "open_root", never_read)
+    archive = tmp_path / "archive"
+    plan, grant = freeze(archive, role="independent_holdout")
+    rights = _independent_fixture_grant(plan, grant)
+    directory, detached = tmp_path / "ledger", tmp_path / "detached"
+    directory.mkdir()
+    ledger = ConfirmationLedger(directory)
+    _seal_fixture_terminal(ledger, plan, rights)
+    original = {path.name: path.read_bytes() for path in directory.iterdir()}
+
+    def authenticate_and_replace(receipt):
+        if receipt == rights.owner_receipt:
+            directory.rename(detached)
+            directory.mkdir()
+            return plan.owner
+        assert receipt == rights.reviewer_receipt
+        return plan.reviewer
+
+    with pytest.raises(PermissionError, match="ledger directory changed during booking"):
+        ledger.run(plan, rights, now_ns=plan.cutoff_ns, archive=archive, execute_arm=never_read,
+                   authenticate=authenticate_and_replace)
+    assert not list(directory.iterdir())
+    assert {path.name: path.read_bytes() for path in detached.iterdir()} == original
+
+
+def test_booking_preserves_spent_claim_when_ledger_replaced_before_source_read(tmp_path, monkeypatch):
+    from quantbt.diagnostics.decisions import confirmation
+
+    monkeypatch.setattr(confirmation, "open_root", never_read)
+    archive = tmp_path / "archive"
+    plan, rights = freeze(archive)
+    directory, detached = tmp_path / "ledger", tmp_path / "detached"
+    directory.mkdir()
+    ledger = ConfirmationLedger(directory)
+    seal = ledger._seal
+
+    def seal_and_replace(descriptor, name, data):
+        result = seal(descriptor, name, data)
+        if name.endswith(".start.json"):
+            directory.rename(detached)
+            directory.mkdir()
+        return result
+
+    monkeypatch.setattr(ledger, "_seal", seal_and_replace)
+    with pytest.raises(PermissionError, match="ledger directory changed before confirmation source read"):
+        ledger.run(plan, rights, now_ns=plan.cutoff_ns, archive=archive, execute_arm=never_read)
+    assert not list(directory.iterdir())
+    assert len(list(detached.glob("*.start.json"))) == 1
+    assert len(list(detached.glob("*.end.json"))) == 1
+
+    directory.rmdir()
+    detached.rename(directory)
+    assert ledger.read(plan, rights, now_ns=plan.cutoff_ns).data["status"] == "FAILED"
+    with pytest.raises(PermissionError, match="already spent"):
+        ledger.run(plan, rights, now_ns=plan.cutoff_ns, archive=archive, execute_arm=never_read)
+
+
 @pytest.mark.parametrize("replacement", ("directory", "symlink", "absent"))
 def test_review_refuses_replaced_ledger_and_can_use_exact_restore(tmp_path, monkeypatch, replacement):
     from quantbt.diagnostics.decisions import confirmation

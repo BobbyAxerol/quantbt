@@ -65764,6 +65764,27 @@ reviewer acceptance remain open. Real looks and outcomes read stay zero.
 [Correction report](../docs/upgrades/ri/ri-full-closure-p11-review-correction-84.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p11-review-correction-84.json)
 
+**Phase 11 booking continuity source exit on /112.** Step 52
+reproduces two fixture failures where a ledger directory replacement
+reaches the blocked outcome reader. The source change holds the same
+directory descriptor during grant authentication and booking. It
+refuses a replacement observed before booking and checks again after
+the durable claim, before source access. If the directory changed
+after booking, the original store retains the spent claim and a failed
+terminal receipt. Same-store readback and repeat refusal still pass.
+The 13 selected fixture cases pass. Five native-account cases remain
+deselected under this admission. Cleanup preserves both baseline
+failures and the passing receipt and recovers 225,280 tmpfs bytes.
+
+RI owns the same-invocation continuity check. Q121 owns its separate
+recorded order changes and OMA retains its /111 runtime scope. The
+real operator still owns the canonical store across invocations and
+authorized recovery. Ten authoritative bindings, separate first-look
+approval, independent review and final delivery remain open. This
+slice reads zero real outcomes and books zero independent looks.
+[Repeated-look guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+[Booking continuity receipt](../docs/upgrades/ri/ri-full-closure-p11-booking-continuity-112.json)
+
 <a id="ri-full-closure-p12"></a>
 #### Phase 12 — RI-12 final tuple, release review and controlled delivery
 
