@@ -69678,6 +69678,26 @@ All 29 final signoffs and the separate Step 59–60 approvals
 remain open. The approved goal covers this local evidence refresh.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-119.json)
 
+<a id="ri-full-closure-p12-installed-lifecycle-budget-119"></a>
+**Phase 12 /119 installed native lifecycle budget.** Steps 56–57
+compose `366fd6c79ff6cae6f1462c43a2d1a07663336b0c` from sealed
+Q121 `9b72c21` and RI `349a49f`. Only the RI lifecycle reader
+changes in the package. Both offline wheels match byte for byte
+with 827 members and 832 RECORD rows. All 218 cases pass on each
+source and installed role, including 215 carried and three new cases,
+with 42 fixture identities and five unchanged calibration streams.
+
+The cleanup verifies 105 hashes, observes 120,885,248 tmpfs bytes
+reclaimed and confirms inactive scratch mounts. The first verifier's
+outer-log mismatch is retained. The final check binds the cleanup
+prefix and appended PASS footer separately to the exact static run.
+Prior native ingress evidence keeps its original /119 tuple. RI
+owns the reader. Q121 owns the expiry component guard. New native
+imports, financial execution, fresh restore and holdout counts are
+zero. The original and release gates remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-lifecycle-budget-119.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-lifecycle-budget-119.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
