@@ -64953,6 +64953,29 @@ never dispatches accounts, native work, replays or independent looks.
 [Frozen registration](../docs/upgrades/ri/ri-crossfit-calibration-registration.json) ·
 [Cross-fit guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s06)
 
+**Phase 6 registered chronological calibration exit on /114.**
+The generator, seeds and decision rule were committed at
+`3a587e1` before any outcomes. Exact candidate `db48aaa` passes
+512 synthetic paths and the independent 4,096-vector null
+enumeration in each of source and both installed wheel roles.
+All original decisions, fixed-fit and reselected deletion
+estimates match the independent fractional reference. The
+registered rule selects 2/128 null, 29/128 weak and 128/128
+strong paths. The exhaustive null reference selects 102/4,096.
+An added dominant candidate gives zero in every full and deletion
+fit. The report streams match between all three roles.
+
+The source checks passed before an output-parser failure. Both
+installed roles and the final source adoption preserve the
+original outcome and JUnit. Cleanup confirms 31 protected hashes,
+34,795,520 measured tmpfs bytes in the continuation and zero
+scratch. RI ran zero accounts, optimizer asks or independent
+looks. This qualifies the declared finite synthetic V12-18,
+V12-19 and V12-20 controls. Wider source-backed refit, actual
+policy evidence and independent review stay open.
+[Calibration report](../docs/upgrades/ri/ri-crossfit-calibration-114.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-crossfit-calibration-114.json)
+
 <a id="ri-full-closure-p07"></a>
 #### Phase 7 — RI-09/10 APF resources, slots and route qualification
 
