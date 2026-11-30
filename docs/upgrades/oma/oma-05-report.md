@@ -1,5 +1,7 @@
 # OMA-05 portfolio margin and reachable risk
 
+**Status** CLOSED / QUALIFIED_LOCAL_SYNTHETIC on candidate `d8e1d6f` with native `/112`.
+
 The approved local scope is the exact /112 generic gross or declared joint-scenario result, with separate data and model eligibility. Q121-06 provides locally qualified product lifecycle within its declared products. Q121-07 provides fixed-state risk and Q121-12 provides its declared payoff and family scope. Q121 retains native finance, repricing, payoff, execution and risk ownership. OMA binds research input and profile authority and supplies independent literals. RI consumes actual and projected evidence only at matching source, account and price identity. [Phase and detailed guide](../../../upgrade/QUANTBT_OMA_02_05_GOAL_APPROVAL_V1_2_VI.md#goi-oma-05) · [Unified plan](../../../upgrade/implement.md#oma-05) · [Q121-06 product report](../q121-06/phase-report.md) · [Q121-07 risk ADR](../../adr/ADR-Q121-007-risk-liquidity-and-planning.md) · [Q121-12 scope](../q121-12/late_entitlement_report.md)
 
 | Guide | Public route | Source and owner | Clock and capability | Evidence and exit | Gap |
@@ -41,3 +43,15 @@ A declared spot and perpetual scenario with matched price shocks kept losses at 
 | Independent local literals | Scenario loss and IM/MM, actual/declared quantities, signed headroom, basis risk and premium and fee counts | Synthetic expected-value oracles with fixed inputs, no authority to certify a live account or venue. |
 
 The final source qualification passed 303 nodes, including the full Q121-07 public risk tests for validation, liquidity, factors, planner, vintages and default safety. Cleanup checked 179 host processes and 50 hashes and observed +28,532,736 free bytes. The final combined installed lane includes these nodes and the earlier phase rosters. [Source receipt](oma-05-joint-scope-source.json) · [Guide portfolio risk](../../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma07)
+
+## Installed exit and remaining authority
+
+The final local source, offline direct core wheel and wheel rebuilt from sdist each passed 1,417 exact nodes, spanning the 303 OMA-05 and affected cases plus 1,155 inherited nodes with 41 duplicates removed. Both installed roles used the pinned `/112` native ELF, shared the same core wheel digest and verified 398 module origins per role. The seven measured commands took 239.04 seconds with peak RSS 466,960,384 bytes. The 29 inherited unordered-OHLCV warnings are retained in each role. Cleanup checked 175 host processes and 156 hashes and observed +191,381,504 free bytes and +7,354 inodes. [Exact role and cleanup receipts](oma-05-closeout.json)
+
+| Scope gap | Status and owner | Required exit evidence |
+| --- | --- | --- |
+| `OMA-05/venue-pm/spot-in-use-and-mr` | `BLOCKED_PROFILE/DATA`. OMA venue and Q121 risk owners. | Dated account eligibility, spot-in-use, MR1–MR9, borrowing basis and venue-order variant, checked against independent literal account values. |
+| `OMA-05/option-scope/exact-side-exemption` | `BLOCKED_PROFILE/DATA`. OMA option policy and Q121 payoff/account owners. | Qualified long and short controls giving option value, direct requirement and liquidation eligibility on the exact account and period. |
+| `OMA-05/reachable/continuing-execution` | `BLOCKED_SOURCE`. Q121 execution and OMA risk owners with RI read scope. | Executable target or continuation proof beyond the native finite declaration, with qualified reachability bounds and stable account ownership. |
+
+Q121 `377d983` advanced its product-claim receipt, and RI `9f40cf7` advanced its matching consumer register. The current overlap within OMA-05 is the unified plan. Q121 continues to own actual account and risk output, and RI continues to require a qualified source and profile for derived evidence. A future synchronization must rerun affected posted fees, grouped product claims and risk/outcome readers. The scoped rollback uses the previously sealed OMA-04 core and the same pinned native. The next phase is OMA-06 under separate owner approval. [Unified plan](../../../upgrade/implement.md#oma-06)

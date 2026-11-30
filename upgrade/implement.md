@@ -61429,9 +61429,13 @@ policy-versioned opt-in. Preserve all reported actual fills and failure traces.
 <a id="oma-05"></a>
 #### OMA-05 — Portfolio margin and reachable risk
 
-**Status.** APPROVED / IN_PROGRESS for bounded synthetic gross and declared
-scenario risk on `/112`, after the OMA-02/03/04 synthetic exits.
-[Exact entry and source register](../docs/upgrades/oma/oma-05-report.md).
+**Status.** CLOSED / QUALIFIED_LOCAL_SYNTHETIC on candidate `d8e1d6f`
+with native `/112`. Source and both installed core roles passed 1,417
+distinct nodes, including the earlier phase regressions. Venue PM, spot-in-use,
+MR1–MR9 and option-side exemption retain their exact profile/data gates.
+Wider target or continuation reachability retains its source gate.
+[Phase report](../docs/upgrades/oma/oma-05-report.md) ·
+[Installed and cleanup receipts](../docs/upgrades/oma/oma-05-closeout.json).
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and
