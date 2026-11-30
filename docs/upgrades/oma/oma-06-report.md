@@ -216,3 +216,22 @@ above. A full lower-bar OHLC path producer retains its own capability gate.
 The expanded source roster passed 755 nodes with the sealed native candidate.
 Cleanup rechecked 640 files and 168 host processes and observed
 +28,553,216 available bytes. [Source and cleanup receipt](oma-06-retry-minute-source.json)
+
+## Child capacity and price-band revalidation
+
+The strategy requested 25 lots at 1,000 at clock 10 in all three arms.
+On the positive tape the 25,000 request filled at 14. In the competing
+order arm, the standing GTC consumed 16,000 of the 40,000 quote balance.
+The arrival at 12 returned `INSUFFICIENT_NATIVE_CURRENCY`, committing
+neither child hold nor fill. In the band arm, the venue definition changed
+at availability clock 11, with the definition received at 16. The child
+and a separate ordinary GTC with limit 1,000 both reported `PRICE_BAND`
+under the new cap of 999. A later executable price of 999 produced zero
+fills because the requests had been rejected. Client receipt for the child
+arrived at 15. This witnesses the existing generic risk and matcher owner.
+Venue-specific resizing and exact field mapping retain the scope gate.
+
+The source lane passed 135 nodes, including the venue-policy scope controls
+and effective-definition regressions. Two failed fixture attempts remain
+sealed. Cleanup rechecked 644 files and 178 host processes and observed
++28,553,216 available bytes. [Source and cleanup receipt](oma-06-arrival-revalidation-source.json)

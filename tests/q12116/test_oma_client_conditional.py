@@ -13,9 +13,10 @@ from quantbt.contracts._shared import ContractError
 from quantbt.contracts.information import InformationKeyV1, InformationRevisionV1, InformationViewV1
 from quantbt.core.carry import CarryBundle
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
+from quantbt.core.order_execution_rules import OrderExecutionDefinition
 from tests.accounting_q12104.test_oma_fixed_valuation import audited
 from tests.algorithms_q12110.test_q12110_public import (
-    balances, commands, fills, opportunity, protection, reports, request, run, task, template,
+    balances, commands, fills, opportunity, protection, reports, request, run, scheduled, task, template,
 )
 from tests.orders_q12108.test_public_financial_orders import endpoint
 
@@ -123,6 +124,47 @@ def test_conditional_retransmission_before_ack_retains_one_command_and_reservati
     accepted, = [row for row in reports(result) if row["report_kind"] == 1]
     assert (submitted["order_id"], submitted["requested_at"], submitted["price_ticks"]) == (10, 10, 2000)
     assert (accepted["economic_at"], accepted["received_at"]) == (12, 15)
+
+
+@pytest.mark.parametrize("restriction", (None, "cash", "band"))
+def test_activation_rechecks_cash_and_price_band_at_child_arrival(restriction):
+    intent = condition(10, activation="cross")
+    intent = replace(intent, order=replace(intent.order, price_ticks=1000, demand_count=25))
+    view = InformationViewV1((KEY,), (revision("below", 1990, 1, 1, 1),
+        revision("cross", 2000, 4, 5, 10)), "oma06-activation-guard-mark")
+    prior = ()
+    if restriction == "cash":
+        ordinary = template(order_id=30, command_id=30, task_id=30, price_ticks=800, demand_count=20)
+        prior = (scheduled(ordinary, 2),)
+    elif restriction == "band":
+        ordinary = replace(intent.order, order_id=30, command_id=30, task_id=30)
+        prior = (scheduled(ordinary, 13),)
+    quote = opportunity(1, 14, 25, price=999 if restriction == "band" else 1000)
+    raw = base_request(opportunities=(quote,), scheduled=prior)
+    if restriction == "band":
+        binding, = raw.order_bundle.instruments
+        definition = OrderExecutionDefinition(event_id=60, source_id=601, source_sequence=0,
+            economic_at=11, available_at=11, received_at=16,
+            binding=replace(binding, definition_revision=2, upper_price_ticks=999), display_alias="X",
+            price_tick_multiple=1)
+        raw = replace(raw, order_bundle=replace(raw.order_bundle, definition_events=(definition,)))
+    result = endpoint().simulate(financial_request=raw,
+        strategy=ClientConditionalOrdersV1((intent,)), information_view=view)
+    sent, = [row for row in commands(result) if row["order_id"] == 10]
+    assert (sent["requested_at"], sent["demand_count"], sent["price_ticks"]) == (10, 25, 1000)
+    if restriction is None:
+        fill, = fills(result)
+        assert (fill["economic_at"], fill["fill_delta_lots"], fill["fill_price_ticks"]) == (14, 25, 1000)
+        assert balances(result)[(0, 0)][:2] == (15000, 0)
+    else:
+        rejected, = [row for row in reports(result) if row["order_id"] == 10 and row["report_kind"] == 2]
+        assert (rejected["economic_at"], rejected["received_at"]) == (12, 15)
+        assert rejected["reason"] == ("INSUFFICIENT_NATIVE_CURRENCY" if restriction == "cash" else "PRICE_BAND")
+        assert fills(result) == []
+        assert balances(result)[(0, 0)][:2] == ((24000, 16000) if restriction == "cash" else (40000, 0))
+        if restriction == "band":
+            other, = [row for row in reports(result) if row["order_id"] == 30 and row["report_kind"] == 2]
+            assert other["reason"] == "PRICE_BAND"
 
 
 @pytest.mark.parametrize("suffix_ask", (2000, 2005))
