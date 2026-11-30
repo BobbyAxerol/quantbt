@@ -67808,6 +67808,15 @@ mount or scratch. RI owns the installed and affected consumer gates.
 The fresh native/runtime and owner gates remain open.
 [Synthetic /105 receipt](../docs/upgrades/ri/ri-full-closure-p12-synthetic-outcome-scope-cash-105.json)
 
+**Phase 12 /105 offline distribution exit.** Candidate `09a160d`
+has one verified sdist and two byte-identical wheel roles. The
+three packages match all 825 package members. Each wheel verifies
+830 RECORD rows and the four scoped changes against Git. The
+exit verified 43 files and rechecked empty, inactive staging.
+Independent installed and affected authorized runtime gates
+remain open.
+[Offline packages receipt](../docs/upgrades/ri/ri-full-closure-p12-packages-outcome-scope-cash-105.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now

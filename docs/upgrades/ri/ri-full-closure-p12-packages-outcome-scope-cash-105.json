@@ -1,0 +1,190 @@
+{
+  "candidate": "09a160d4df7c15f54f8d77ce11f1eba46125b9ae",
+  "cleanup": {
+    "direct": {
+      "after": {
+        "bytes": 6442450944,
+        "inodes": 1274046
+      },
+      "before": {
+        "bytes": 6418788352,
+        "inodes": 1272274
+      },
+      "checked_host_processes": 174,
+      "observed_scratch_reclaimed_bytes": 23662592,
+      "phase": "direct",
+      "remaining_paths": [],
+      "removed": [
+        "git-objects",
+        "source",
+        "backend-tmp"
+      ],
+      "verified_hashes": 25
+    },
+    "rebuilt": {
+      "after": {
+        "bytes": 6442450944,
+        "inodes": 1274046
+      },
+      "before": {
+        "bytes": 6420566016,
+        "inodes": 1272298
+      },
+      "checked_host_processes": 176,
+      "observed_scratch_reclaimed_bytes": 21884928,
+      "phase": "rebuilt",
+      "remaining_paths": [],
+      "removed": [
+        "sdist",
+        "backend-tmp"
+      ],
+      "verified_hashes": 29
+    },
+    "sdist": {
+      "after": {
+        "bytes": 6442450944,
+        "inodes": 1274046
+      },
+      "before": {
+        "bytes": 6429577216,
+        "inodes": 1273141
+      },
+      "checked_host_processes": 173,
+      "observed_scratch_reclaimed_bytes": 12873728,
+      "phase": "package",
+      "remaining_paths": [],
+      "removed": [
+        "git-objects",
+        "source",
+        "backend-tmp"
+      ],
+      "verified_hashes": 21
+    }
+  },
+  "cleanup_mounts_inactive": true,
+  "native_identity": {
+    "elf_sha256": "ddf8f2faecada9c4eab33a1b7da1e21751d7c4a03d8a9637f45db1f86f619850",
+    "wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/modeled-opportunity-eligibility-103/native39/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "c24f499909a50d1c7ee910a3bfacc5c6e5014468dfb72db8ca307a68ffba9f64"
+  },
+  "parents": [
+    "1bbbcbf0af94724f31919729f4d8bb5d8840b7e6",
+    "74c0acc92940251eb7f798ddf6e1393bd39de720"
+  ],
+  "phase12_step": 57,
+  "pinned_inputs_and_outputs": {
+    ".maturin/q121-16-8/attempt-002/modeled-opportunity-eligibility-103/native39/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "c24f499909a50d1c7ee910a3bfacc5c6e5014468dfb72db8ca307a68ffba9f64",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-outcome-scope-cash-105.json": "67deb9f2bbe3cc7b895934e4b910542a79aa01a36d170ef3395f21a5941d2a66",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-static-outcome-scope-cash-105.json": "641bf1029034e02bcaba77a2ea00e377712de644535d7e5ed1a0a844b8279f8d",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-synthetic-outcome-scope-cash-105.json": "a9e74a11c124f04670438f0155708183aca9549f0dac1a9997ca050e3cdcdbce",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-055-static-ledger-signed-pnl-104/retained-control/synchronization.json": "e77116782e109532ef80face18da8b4073b4fb803394f9aca78bab4f013e4e0c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-057-static-outcome-scope-cash-105/retained-control/candidate-parent-relative.pack": "d5bffa9ac6954b46a03296b8aab5dcf4a92082ce4d2db414a1223554fa56eec2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-057-static-outcome-scope-cash-105/retained-control/candidate_pack.json": "4d395989ada9c494c2eb110f5a445bfe4a7c866d7ea0e803442ccaca4df24f04",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-057-static-outcome-scope-cash-105/retained-control/synchronization.json": "5629d3df96825e4cf47f1efa0e88dad7cf9b3469ec9c20c66d993a857c72e731",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-059-sdist-outcome-scope-cash-105/admission.json": "2c55a3561915647e579eee332a3cdd91d041709deaad4e223fb7730761782e67",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-059-sdist-outcome-scope-cash-105/admission.md": "2b456cd23b81593957acf132a17ecbf9d6f90bbc4a760396354a5ab99bc44813",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-059-sdist-outcome-scope-cash-105/artifacts/quantbt_engine-1.2.1.tar.gz": "abcf4ab4a6a02168e5860b4bd9041beb3f44c8916ef7e1365468a733c9bce7ba",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-059-sdist-outcome-scope-cash-105/candidate-sdist.py": "6f80b02274462db93b6f0d21faf4ea15cd82ddd3b5e9e5dd632d335def0ffc71",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-059-sdist-outcome-scope-cash-105/journal.jsonl": "130d8b338123644daf542069f8461c7eaa2afccf4af5fbee9dfefa72aead8a67",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-059-sdist-outcome-scope-cash-105/logs/build.log": "15663fc63cae12ed99c69b5185e29951c38613326840622cbf5c0ce368fb59f2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-059-sdist-outcome-scope-cash-105/logs/restore.log": "1942b9c7713865a2cff3545453d145677a9bed19777525f96f9c074e39cabffd",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-059-sdist-outcome-scope-cash-105/mount.sh": "aa189a33e382e1551eb4581b29922cf7055e33488705d781f613fe25b85f995b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-059-sdist-outcome-scope-cash-105/package.sh": "1f3aa3e86bc7ae7637c0a6103646970884d7a09c265985d5f52c9a6fc61e2180",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-059-sdist-outcome-scope-cash-105/retained-control/mount.log": "b96966ed39269b1dcf16dd2c94b24af5214aa6db3e63f5a6c62cd5fea5069344",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-059-sdist-outcome-scope-cash-105/retained-control/restored.json": "6bd7b86b92fbd8e00b56e81fea90454aef48a56d48753ccaf0840fa39485753e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-059-sdist-outcome-scope-cash-105/retained-control/retire-package.json": "4b8926622ad8ec0cc95554f8ba341f53682fdbfcc814e2b536d8626b6a86e6ef",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-059-sdist-outcome-scope-cash-105/retained-control/sdist.json": "cf479c63f3c97f0083c7bb32296c81fff923ffdca2992b0f6ec59fca8c8af8ca",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-059-sdist-outcome-scope-cash-105/retire.py": "f16db1122169c2d27b74b833d97482da6d1292860bd7d46857304ebb00df6156",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-059-sdist-outcome-scope-cash-105/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-060-wheels-outcome-scope-cash-105/admission.json": "56131ba446b97742715901ffd43c3d6ea5bbbbc9622a8de0b2b6c292b0e9c320",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-060-wheels-outcome-scope-cash-105/admission.md": "971a39153096470a0900d39d89b7b311fb4bb33f56cf0eea9d64d655b421b413",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-060-wheels-outcome-scope-cash-105/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl": "646bef99e23c54a0992383f5301f6f157f206e856f790235145063b2dd052d45",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-060-wheels-outcome-scope-cash-105/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": "646bef99e23c54a0992383f5301f6f157f206e856f790235145063b2dd052d45",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-060-wheels-outcome-scope-cash-105/candidate-sdist.py": "6f80b02274462db93b6f0d21faf4ea15cd82ddd3b5e9e5dd632d335def0ffc71",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-060-wheels-outcome-scope-cash-105/journal.jsonl": "523abaa1d20c2fc75becce5604a1b15d4b385ac2d7723524e5edb278fcfe51ed",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-060-wheels-outcome-scope-cash-105/logs/direct.log": "729185a38ae3b187b23a8015bfde2b4f665482b65b8e044aa79e5c818bff5331",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-060-wheels-outcome-scope-cash-105/logs/rebuilt.log": "e667af2c7f34fa128f7cc3a7cd5f61a9a0fd3bfa31cb12ac8dc2b57327de1407",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-060-wheels-outcome-scope-cash-105/logs/restore.log": "21cf8f2776c11b55ec3d98c243e1a297ac5119086da0a3c493bdaf4438759ceb",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-060-wheels-outcome-scope-cash-105/mount.sh": "da65ce04107d88bf3e61c220bcc95418682e2b418fd7360c5ed9faa1ab51e398",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-060-wheels-outcome-scope-cash-105/package.sh": "a16b0b80a326d64ec8dca4d7b2a84dc2f2acdcf1d0655ecebc9167ba08e3c11d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-060-wheels-outcome-scope-cash-105/retained-control/direct.json": "57f2926917eb9e1d6d19665a07c2e994c2bbf5dbc399a1818ef83a67b506f52e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-060-wheels-outcome-scope-cash-105/retained-control/mount.log": "1622046bd1efd084a4f2e5e3f3834c38b6444b3f2b61e90396cd938198cc5c70",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-060-wheels-outcome-scope-cash-105/retained-control/rebuilt.json": "c8ee0d3c977183e062e6e85263999ad92428a358aea1ed63b0ec92cdb1475317",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-060-wheels-outcome-scope-cash-105/retained-control/restored.json": "6bd7b86b92fbd8e00b56e81fea90454aef48a56d48753ccaf0840fa39485753e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-060-wheels-outcome-scope-cash-105/retained-control/retire-direct.json": "1d28d97e6c6465793ff1f44e4dcb9f5fa942d31433cf3c02fc04f3c91d9b2ace",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-060-wheels-outcome-scope-cash-105/retained-control/retire-rebuilt.json": "3872b4005640fddace73ac648fe49165e7ee9c08f1aeae2437e252dcfb15d487",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-060-wheels-outcome-scope-cash-105/retire.py": "3d7604a137d60e46dd63cc533a7272243534dd51b445f7882cdfbd0fe49b1c0b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-060-wheels-outcome-scope-cash-105/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-060-wheels-outcome-scope-cash-105/wheel.py": "46ba6fa134c7e2836d35733a9a73db5be65289fe752042ab9f205b5f931582e9"
+  },
+  "remaining": [
+    "independent installed controls",
+    "affected authorized native/runtime",
+    "original evidence and final review and release gates"
+  ],
+  "sdist": {
+    "added": [],
+    "artifact": {
+      "bytes": 2163430,
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-059-sdist-outcome-scope-cash-105/artifacts/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "abcf4ab4a6a02168e5860b4bd9041beb3f44c8916ef7e1365468a733c9bce7ba"
+    },
+    "backend": "setuptools 82.0.1 build_meta.build_sdist",
+    "candidate": "09a160d4df7c15f54f8d77ce11f1eba46125b9ae",
+    "metadata": {
+      "CHANGELOG.md": "839939257a3d51e3ebae3c86cd4b038073fa676b289fd55a98d541b33bcee4bf",
+      "LICENSE": "de4547bb06fe67e03ed7f367f0b35be5803d842814c672b3f42fd108b80c8dc1",
+      "MANIFEST.in": "fb2a92df196d3391a1fa99c22c745a2a864becdd7d571bf392e2703359bd72a3",
+      "README.md": "54abf256ff55d79092321659a3050381db597119c8eead37a6f929d67e145871",
+      "pyproject.toml": "53079d65a14039a2cf7c2cec65fea817146c6d4940f657b83f6016131b00d404"
+    },
+    "other_members": 12,
+    "package_members": 825,
+    "replaced": [
+      "src/quantbt/core/executed_outcomes.py",
+      "src/quantbt/core/financial_outcome_history.py",
+      "src/quantbt/core/financial_outcome_history_v2.py",
+      "src/quantbt/core/financial_outcome_scope.py"
+    ]
+  },
+  "source_pack_sha256": "d5bffa9ac6954b46a03296b8aab5dcf4a92082ce4d2db414a1223554fa56eec2",
+  "status": "SCOPED_OFFLINE_DISTRIBUTION_PASS",
+  "tree": "36c13bbb408f66363864768dee934d1b1244657c",
+  "wheel_bytes_equal": true,
+  "wheel_roles": {
+    "direct": {
+      "artifact": {
+        "bytes": 2570743,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-060-wheels-outcome-scope-cash-105/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "646bef99e23c54a0992383f5301f6f157f206e856f790235145063b2dd052d45"
+      },
+      "backend_requirements": {
+        "setuptools": "82.0.1",
+        "wheel": "0.46.3"
+      },
+      "candidate": "09a160d4df7c15f54f8d77ce11f1eba46125b9ae",
+      "members": 825,
+      "record_rows": 830,
+      "role": "direct",
+      "sdist_sha256": "abcf4ab4a6a02168e5860b4bd9041beb3f44c8916ef7e1365468a733c9bce7ba",
+      "tree": "36c13bbb408f66363864768dee934d1b1244657c"
+    },
+    "rebuilt": {
+      "artifact": {
+        "bytes": 2570743,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-060-wheels-outcome-scope-cash-105/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "646bef99e23c54a0992383f5301f6f157f206e856f790235145063b2dd052d45"
+      },
+      "backend_requirements": {
+        "setuptools": "82.0.1",
+        "wheel": "0.46.3"
+      },
+      "candidate": "09a160d4df7c15f54f8d77ce11f1eba46125b9ae",
+      "members": 825,
+      "record_rows": 830,
+      "role": "rebuilt",
+      "sdist_sha256": "abcf4ab4a6a02168e5860b4bd9041beb3f44c8916ef7e1365468a733c9bce7ba",
+      "tree": "36c13bbb408f66363864768dee934d1b1244657c"
+    }
+  }
+}
