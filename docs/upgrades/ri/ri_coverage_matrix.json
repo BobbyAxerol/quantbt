@@ -3352,6 +3352,261 @@
         "independent_looks": 0,
         "current_owner": "f97613b6e73bb62ad6e60395e5575af1aa0d3c54"
       }
+    },
+    "q121-103-ri-installed-catalog": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-catalog-103.json",
+      "receipt_sha256": "94584446ed400100470179794d647e29f9668635e42ec2f8366b493df598564e",
+      "receipt_commit": "3572eaaeceb815b12afd1a8675cd7b75eedac698",
+      "source_artifact_pins": {
+        "candidate": "82084e689269c24befe46249b34f9c1387999a99",
+        "q121": "9ebc46e4673b1702073c08ca120d1f286471895d",
+        "core_wheel_sha256": "6f053ea872b4815bcf525c2ae4e7486c16443fc737204cf9b232480a23eef9db"
+      },
+      "path": "Two offline installed catalog consumers",
+      "contract_profile": "Named synthetic catalog and access cases",
+      "data_role": "Synthetic tests",
+      "oracle": "Same nine test IDs on both wheels",
+      "observed": "Both installations pass the nine named cases and revalidate the imported catalog.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_INSTALLED_CATALOG_PASS",
+        "tests_per_role": 9,
+        "holdout_looks": 0,
+        "roles.direct.catalog.tests": 9,
+        "roles.rebuilt.catalog.tests": 9,
+        "scratch_empty_unmounted": true,
+        "candidate": "82084e689269c24befe46249b34f9c1387999a99"
+      }
+    },
+    "q121-104-ri-signed-outcome-owner": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-handoff-ledger-signed-pnl-104.json",
+      "receipt_sha256": "5e057b83362ef437dfd392b2ace124dc692d37bb937d075301892b267f999366",
+      "receipt_commit": "294967be70984ce3e08683f7ed9fda72c171123b",
+      "source_artifact_pins": {
+        "candidate": "6a2e695ef0355921a772d6daeced2fb8e0fb96d9",
+        "q121": "7b10c5e7f53a310a03cda75bb2426636f1d6ebed",
+        "merged_ledger_sha256": "1da5097eed5d82ca9bdeb05c1ba02ca279c6c37477963a503afab1af5e1ae89a"
+      },
+      "path": "Owner archive, prior green and red receipts, and native small-value residual",
+      "contract_profile": "Exact Q121 signed-outcome proof",
+      "data_role": "Published producer receipts",
+      "oracle": "Native realized cents and qualified focused control population",
+      "observed": "The owner scope has 414 passes per role and 14 predecessor failures. The broad source run retains 101 failures.",
+      "level": "REUSE",
+      "exact_receipt_pointers": {
+        "native_control.corrected_report": 0.01,
+        "native_control.opening_available_cents": 1600,
+        "native_control.closing_available_cents": 1601,
+        "tests.focused-source": 414,
+        "tests.direct-wheel": 414,
+        "tests.sdist-wheel": 414,
+        "red.failed": 14,
+        "broad.failed": 101,
+        "new_financial_executions": 0,
+        "commit": "7b10c5e7f53a310a03cda75bb2426636f1d6ebed",
+        "merge.ledger_sha256": "1da5097eed5d82ca9bdeb05c1ba02ca279c6c37477963a503afab1af5e1ae89a"
+      }
+    },
+    "q121-104-ri-campaign-residual": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-synthetic-campaign-104.json",
+      "receipt_sha256": "e396da781b8e28859906e893592acc082b07fc4ddc18b1f5f2d102a4bf15b894",
+      "receipt_commit": "d3ceb9944cb41b062fba7587b2f8aa5cc086e11f",
+      "source_artifact_pins": {
+        "candidate": "6a2e695ef0355921a772d6daeced2fb8e0fb96d9",
+        "q121": "7b10c5e7f53a310a03cda75bb2426636f1d6ebed",
+        "merged_ledger_sha256": "1da5097eed5d82ca9bdeb05c1ba02ca279c6c37477963a503afab1af5e1ae89a"
+      },
+      "path": "RI campaign consumer with signed arithmetic",
+      "contract_profile": "Synthetic shared action residual and conditional-risk reporting",
+      "data_role": "Development-only fixtures",
+      "oracle": "Independent positive/negative action PnL and profit factor",
+      "observed": "The winner is one, loser minus two, total minus one and campaign profit factor one half.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "test_count": 40,
+        "campaign_oracle.winner_net": 1,
+        "campaign_oracle.loser_net": -2,
+        "campaign_oracle.closed_net": -1,
+        "campaign_oracle.profit_factor": 0.5,
+        "financial_executions": 0,
+        "candidate": "6a2e695ef0355921a772d6daeced2fb8e0fb96d9",
+        "junit_sha256": "0f6557c18dab3f6157471426bd0be21c7e17e3784d5dc3f57637afebb279b038"
+      }
+    },
+    "q121-105-ri-scope-cash-owner": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-handoff-outcome-scope-cash-105.json",
+      "receipt_sha256": "67deb9f2bbe3cc7b895934e4b910542a79aa01a36d170ef3395f21a5941d2a66",
+      "receipt_commit": "74c0acc92940251eb7f798ddf6e1393bd39de720",
+      "source_artifact_pins": {
+        "candidate": "09a160d4df7c15f54f8d77ce11f1eba46125b9ae",
+        "q121": "1bbbcbf0af94724f31919729f4d8bb5d8840b7e6",
+        "native_elf_sha256": "ddf8f2faecada9c4eab33a1b7da1e21751d7c4a03d8a9637f45db1f86f619850",
+        "core_wheel_sha256": "646bef99e23c54a0992383f5301f6f157f206e856f790235145063b2dd052d45"
+      },
+      "path": "Owner native inclusive-start and funded cash boundary controls",
+      "contract_profile": "Single-account and currency native outcome scope",
+      "data_role": "Published producer receipts",
+      "oracle": "Available cash before boundary and complete closed episode population",
+      "observed": "Original owner controls distinguish 1000 and 1010 pre-start cash and keep boundary closes.",
+      "level": "REUSE",
+      "exact_receipt_pointers": {
+        "native_control.exact_boundary_baseline": 1000,
+        "native_control.first_later_baseline": 1010,
+        "native_control.exact_boundary_closed_count": 2,
+        "native_control.first_later_closed_count": 1,
+        "tests.green": 271,
+        "tests.direct-wheel": 271,
+        "tests.sdist-wheel": 271,
+        "red.failed": 5,
+        "funded_literal_control.net_pnl": 19.75,
+        "new_financial_executions": 0,
+        "commit": "1bbbcbf0af94724f31919729f4d8bb5d8840b7e6",
+        "affected_ri_consumer.symbol": "produce_completed_outcomes"
+      }
+    },
+    "q121-105-ri-current-source": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-static-outcome-scope-cash-105.json",
+      "receipt_sha256": "641bf1029034e02bcaba77a2ea00e377712de644535d7e5ed1a0a844b8279f8d",
+      "receipt_commit": "02128d322e773e45ab069866ea4f0b1d5986c367",
+      "source_artifact_pins": {
+        "candidate": "09a160d4df7c15f54f8d77ce11f1eba46125b9ae",
+        "q121": "1bbbcbf0af94724f31919729f4d8bb5d8840b7e6",
+        "native_elf_sha256": "ddf8f2faecada9c4eab33a1b7da1e21751d7c4a03d8a9637f45db1f86f619850",
+        "core_wheel_sha256": "646bef99e23c54a0992383f5301f6f157f206e856f790235145063b2dd052d45"
+      },
+      "path": "Exact composed source and frozen Q121 overlap",
+      "contract_profile": "Static Git and producer binding",
+      "data_role": "Source and artifact metadata",
+      "oracle": "Source hashes against exact merge tree and native pin",
+      "observed": "The compose verifies four changed scoped files, no native changes, exact ledger merge and 827 inputs.",
+      "level": "REUSE",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_COMPOSED_STATIC_PASS",
+        "source_files": 827,
+        "runtime_checks": "GATES_OPEN",
+        "materialized_source_trees": 0,
+        "rust_changed": [],
+        "cleanup.mount_inactive": true,
+        "pack_sha256": "d5bffa9ac6954b46a03296b8aab5dcf4a92082ce4d2db414a1223554fa56eec2",
+        "parents": [
+          "1bbbcbf0af94724f31919729f4d8bb5d8840b7e6",
+          "74c0acc92940251eb7f798ddf6e1393bd39de720"
+        ],
+        "native.elf_sha256": "ddf8f2faecada9c4eab33a1b7da1e21751d7c4a03d8a9637f45db1f86f619850"
+      }
+    },
+    "q121-105-ri-custody-recovery-inventory": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-105.json",
+      "receipt_sha256": "2cc345773be2c26f24fc360f1e23e16965b08ca855508bd23bfce9722d2fea0f",
+      "receipt_commit": "aafeeb8bf04cf6daec636bcd653e584144bcf049",
+      "source_artifact_pins": {
+        "candidate": "09a160d4df7c15f54f8d77ce11f1eba46125b9ae",
+        "q121": "1bbbcbf0af94724f31919729f4d8bb5d8840b7e6",
+        "native_elf_sha256": "ddf8f2faecada9c4eab33a1b7da1e21751d7c4a03d8a9637f45db1f86f619850",
+        "core_wheel_sha256": "646bef99e23c54a0992383f5301f6f157f206e856f790235145063b2dd052d45"
+      },
+      "path": "Phase 2 inherited custody through two Q121 terminals",
+      "contract_profile": "Exact /103-to-/105 custody",
+      "data_role": "Custody metadata only",
+      "oracle": "Full index and alternate hash alias census",
+      "observed": "The 15991 original gaps retain their dispositions and have no indexed alternate path.",
+      "level": "REUSE",
+      "exact_receipt_pointers": {
+        "verified_expected_sha256": 15991,
+        "missing_paths": 15988,
+        "changed_paths": 3,
+        "index_paths": 540005,
+        "events_on_known_gaps": 0,
+        "metadata_aliases.repository_metadata_alias_paths": 0,
+        "alias_payload_reads": 0,
+        "independent_looks": 0,
+        "current_owner": "1bbbcbf0af94724f31919729f4d8bb5d8840b7e6"
+      }
+    },
+    "q121-105-ri-synthetic-consumer": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-synthetic-outcome-scope-cash-105.json",
+      "receipt_sha256": "a9e74a11c124f04670438f0155708183aca9549f0dac1a9997ca050e3cdcdbce",
+      "receipt_commit": "f7593f7ab78cf17db22210df4c4ff1314fd660bb",
+      "source_artifact_pins": {
+        "candidate": "09a160d4df7c15f54f8d77ce11f1eba46125b9ae",
+        "q121": "1bbbcbf0af94724f31919729f4d8bb5d8840b7e6",
+        "native_elf_sha256": "ddf8f2faecada9c4eab33a1b7da1e21751d7c4a03d8a9637f45db1f86f619850",
+        "core_wheel_sha256": "646bef99e23c54a0992383f5301f6f157f206e856f790235145063b2dd052d45"
+      },
+      "path": "Exact source conditional risk, signed arithmetic and funded history",
+      "contract_profile": "Synthetic funded boundary and campaign reports",
+      "data_role": "Development-only fixtures",
+      "oracle": "Public funded read-side output and independent campaign oracles",
+      "observed": "The 63 named controls verify cash and closed net/conditional outcomes on scope.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "tests": 63,
+        "counts.test_financial_funded_order_history": 23,
+        "consumer_checks.funded_baseline_at_import": 999.97,
+        "consumer_checks.funded_baseline_after_import": 999.8,
+        "consumer_checks.funded_closure_net": 19.75,
+        "consumer_checks.signed_campaign_pf": 0.5,
+        "financial_executions": 0,
+        "candidate": "09a160d4df7c15f54f8d77ce11f1eba46125b9ae",
+        "junit_sha256": "19edb8613046a0ca6a330ba1985fb49808bde6ce46f097a1e966fdedc9b5277e"
+      }
+    },
+    "q121-105-ri-offline-distributions": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-packages-outcome-scope-cash-105.json",
+      "receipt_sha256": "33e277f4d0883567ce1dc616f55a0c73abcc56a8320f67c89901245fdf46e9ed",
+      "receipt_commit": "44a3b248583191c38040ee403d400cbe8fd156e2",
+      "source_artifact_pins": {
+        "candidate": "09a160d4df7c15f54f8d77ce11f1eba46125b9ae",
+        "q121": "1bbbcbf0af94724f31919729f4d8bb5d8840b7e6",
+        "native_elf_sha256": "ddf8f2faecada9c4eab33a1b7da1e21751d7c4a03d8a9637f45db1f86f619850",
+        "core_wheel_sha256": "646bef99e23c54a0992383f5301f6f157f206e856f790235145063b2dd052d45"
+      },
+      "path": "Sdist, direct wheel and sdist-rebuilt wheel",
+      "contract_profile": "Exact offline artifacts for installed synthetic parity",
+      "data_role": "Deterministic artifacts",
+      "oracle": "Package roster, wheel RECORD and byte equality",
+      "observed": "The archive and wheels match 825 package members and both wheel manifests contain 830 RECORD rows.",
+      "level": "REUSE",
+      "exact_receipt_pointers": {
+        "wheel_bytes_equal": true,
+        "sdist.package_members": 825,
+        "wheel_roles.direct.record_rows": 830,
+        "wheel_roles.rebuilt.record_rows": 830,
+        "cleanup_mounts_inactive": true,
+        "candidate": "09a160d4df7c15f54f8d77ce11f1eba46125b9ae",
+        "wheel_roles.direct.artifact.sha256": "646bef99e23c54a0992383f5301f6f157f206e856f790235145063b2dd052d45",
+        "sdist.artifact.sha256": "abcf4ab4a6a02168e5860b4bd9041beb3f44c8916ef7e1365468a733c9bce7ba"
+      }
+    },
+    "q121-105-ri-installed-consumer": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-outcome-scope-cash-105.json",
+      "receipt_sha256": "6eae761eca78da7a44bcfa1ce398b028aa6c69eb3a937b8aefde24fcc25f15d7",
+      "receipt_commit": "9b2975de72d4326673b24d7306fbce989dcb0b2c",
+      "source_artifact_pins": {
+        "candidate": "09a160d4df7c15f54f8d77ce11f1eba46125b9ae",
+        "q121": "1bbbcbf0af94724f31919729f4d8bb5d8840b7e6",
+        "native_elf_sha256": "ddf8f2faecada9c4eab33a1b7da1e21751d7c4a03d8a9637f45db1f86f619850",
+        "core_wheel_sha256": "646bef99e23c54a0992383f5301f6f157f206e856f790235145063b2dd052d45"
+      },
+      "path": "Direct and sdist-derived installed synthetic consumers",
+      "contract_profile": "Exact 63-case source-to-installed funded and report parity",
+      "data_role": "Development-only fixtures",
+      "oracle": "Same test IDs, wheel hashes and imported installed origins",
+      "observed": "Both offline installed roles pass the same 63 source cases. Fresh native and release gates remain open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "wheel_roles.direct.tests": 63,
+        "wheel_roles.rebuilt.tests": 63,
+        "wheel_roles.direct.source_imports": 451,
+        "wheel_roles.rebuilt.source_imports": 451,
+        "same_named_tests_with_source": true,
+        "cleanup_mount_inactive": true,
+        "financial_executions": 0,
+        "holdout_looks": 0,
+        "candidate": "09a160d4df7c15f54f8d77ce11f1eba46125b9ae",
+        "wheel_roles.direct.junit_sha256": "64c464e3d31aeb73bbbe29ffa4b66cda1a1b5b01f970d947011f3950a54f277a",
+        "wheel_roles.rebuilt.junit_sha256": "a9fa5a57804ca976efa0ecd47e487005edc86791b4727a79e561368e3399ce23"
+      }
     }
   },
   "requirements": [
@@ -3998,7 +4253,10 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "follow-on-conditional-risk"
+        "follow-on-conditional-risk",
+        "q121-104-ri-campaign-residual",
+        "q121-105-ri-synthetic-consumer",
+        "q121-105-ri-installed-consumer"
       ],
       "open_items": {
         "owners": [
@@ -5975,7 +6233,10 @@
       "evidence": [
         "baseline",
         "q121-95-ri-current-source-bindings",
-        "q121-102-ri-current-source-bindings"
+        "q121-102-ri-current-source-bindings",
+        "q121-104-ri-signed-outcome-owner",
+        "q121-105-ri-scope-cash-owner",
+        "q121-105-ri-current-source"
       ],
       "open_items": {
         "owners": [
@@ -6253,7 +6514,8 @@
         "baseline",
         "follow-on-differential-local-qualification",
         "next-local-acceptance-and-custody",
-        "q121-102-ri-custody-recovery-inventory"
+        "q121-102-ri-custody-recovery-inventory",
+        "q121-105-ri-custody-recovery-inventory"
       ],
       "open_items": {
         "owners": [
@@ -9646,7 +9908,8 @@
         "q121-99-ri-installed-growth-transfer-parquet",
         "ri-catalog-detached-copy-100",
         "q121-101-ri-installed-catalog",
-        "q121-101-ri-apf-and-read-side-rollback"
+        "q121-101-ri-apf-and-read-side-rollback",
+        "q121-103-ri-installed-catalog"
       ],
       "open_items": {
         "owners": [
@@ -9881,7 +10144,10 @@
         "q121-94-depth-quote-fok-residual",
         "q121-99-ri-installed-growth-transfer-parquet",
         "q121-101-ri-parquet-export",
-        "q121-101-ri-apf-and-read-side-rollback"
+        "q121-101-ri-apf-and-read-side-rollback",
+        "q121-105-ri-synthetic-consumer",
+        "q121-105-ri-offline-distributions",
+        "q121-105-ri-installed-consumer"
       ],
       "open_items": {
         "owners": [

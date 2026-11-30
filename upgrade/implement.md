@@ -67839,6 +67839,19 @@ restore, original evidence, independent review and release gates
 retain their open status.
 [Installed test receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-outcome-scope-cash-105.json)
 
+**Phase 12 /105 delivery register refresh.** Step 58 rechecked
+216 guide rows, 115 exact receipts and 657 literal assertions.
+Nine new receipts supplement five requirements and preserve all
+row dispositions and 29 open signoffs. The register binds the
+same 63 synthetic cases across /105 source and both installed
+roles, the unchanged native wheel and the 540,005-entry custody
+index. The audit rehashed 122 files with zero staging. Q121
+owns the producer and RI owns scope and coverage. Native/runtime,
+separately authorized cold restore, mandatory original evidence,
+independent confirmation and release remain open.
+[Report](../docs/upgrades/ri/ri-full-closure-p12-review-register-105.md) ·
+[Register receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-105.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
