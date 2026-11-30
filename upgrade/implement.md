@@ -65539,6 +65539,21 @@ open with Q121, the strategy owner and the reviewer.
 [Witness report](../docs/upgrades/ri/ri-full-closure-p10-recognition-settlement-81.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p10-recognition-settlement-81.json)
 
+**Phase 10 reader-surface exit on /108.** Exact composed source
+and both offline wheels pass the same 73 named cases across the
+authored Quick, Research/Forward, APF, chronological, lifecycle
+and publication suites. The roster is disjoint from the /108
+83-case reporting and boundary roster. Each role verifies 417
+parent import origins and three exact fresh CLI readbacks. All
+native import attempts and independent looks are zero. The
+initial pre-test helper import failure stays sealed. Cleanup
+rehashes 51 retained inputs and outputs and releases 53,735,424
+observed tmpfs bytes. RI owns this surface. The original pilot
+evidence, independent usability review and additional transport
+gates remain open.
+[Reader report](../docs/upgrades/ri/ri-full-closure-p10-reader-surfaces-108.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p10-reader-surfaces-108.json)
+
 <a id="ri-full-closure-p11"></a>
 #### Phase 11 — RI-F frozen independent confirmation
 
