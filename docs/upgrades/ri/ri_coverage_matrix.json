@@ -6256,6 +6256,42 @@
         "new_financial_executions": 0,
         "cleanup.scratch": 0
       }
+    },
+    "ri-121-unitization-investment-boundary-source": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p04-investment-boundary-domain-121.json",
+      "receipt_sha256": "ec2a0340f88f725afc2c2198c59c1ec42b2af183387263dea5a8ee027c633e3e",
+      "receipt_commit": "2dc48b617a8290657ce27abce5457e2bc05eb8e8",
+      "source_artifact_pins": {
+        "q121": "c9c170f70bef623b7d05b4a371a40adc7bcb6dbe",
+        "source": "2dc48b617a8290657ce27abce5457e2bc05eb8e8",
+        "unitization_sha256": "6df09d8897579491eb3f26d41f7b397cca8a258267eebf10f0d9d276edb41bf5"
+      },
+      "path": "Investment boundary numeric-domain admission",
+      "contract_profile": "Existing APF exact-boundary TWR and public Quick",
+      "data_role": "Three finite synthetic NAV and funding boundary controls",
+      "oracle": "Blocked overflow and positive underflow with physical NAV and earlier return/drawdown retained",
+      "observed": "Preserves the difference between a terminal economic move and an unrepresentable intermediate investment unit mark.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "LOCAL_SOURCE_PASS",
+        "controls.reasons": [
+          "UNITIZATION_NUMERIC_DOMAIN"
+        ],
+        "controls.cases": [
+          "positive-overflow",
+          "deficit-overflow",
+          "positive-underflow"
+        ],
+        "controls.retains_physical_nav": true,
+        "controls.retains_prior_interval_and_drawdown_prefix": true,
+        "controls.financial_executions": 0,
+        "controls.holdout_reads": 0,
+        "regression.red.failure": 3,
+        "regression.green.passed": 144,
+        "regression.deselected_historical_inventory": 1,
+        "regression.warning_count": 1,
+        "cleanup.scratch_remaining": 0
+      }
     }
   },
   "requirements": [
@@ -6771,7 +6807,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "full-closure-p04-flow-fx"
+        "full-closure-p04-flow-fx",
+        "ri-121-unitization-investment-boundary-source"
       ],
       "open_items": {
         "owners": [
@@ -10914,7 +10951,8 @@
         "ri-02-quick-report:3",
         "ri-04-quick-report:1",
         "baseline",
-        "quick-canonical-flow-fx"
+        "quick-canonical-flow-fx",
+        "ri-121-unitization-investment-boundary-source"
       ],
       "open_items": {
         "owners": [

@@ -70045,6 +70045,16 @@ gaps, expiry guard, ten RI-F bindings, zero independent looks and
 29 delivery signoffs retain their status.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-121-namespace-identity.json)
 
+**Phase 12 investment boundary source register.** Step 58 verifies
+216 requirements, 207 receipts and 1,558 literal assertions. The new
+receipt links the three Phase 4 adverse funding boundary controls to
+MET-02 and V12-10 at source scope. The exact Q121 /121 installed
+candidate remains 22fee8302924.
+Its replacement needs installed unitization regression. Original
+custody, the Q121 expiry guard, 10 RI-F bindings, zero independent
+looks and 29 final signoffs remain open.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-121-investment-boundary.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
