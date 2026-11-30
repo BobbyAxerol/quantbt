@@ -70055,6 +70055,37 @@ custody, the Q121 expiry guard, 10 RI-F bindings, zero independent
 looks and 29 final signoffs remain open.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-121-investment-boundary.json)
 
+<a id="quantbt-parallel-oma-handoff-121"></a>
+**Parallel handoff on sealed Q121 /121 (2026-11-30 23:29–23:33 UTC).**
+The checkpoint compares Q121 `c9c170f` with pending /122, RI
+`3ca46bb` and OMA `29063e8`. Q121 and RI have merge base
+`353fa519`. Q121 and OMA have merge base `320cc4a`, the
+approved OMA-06–08 producer /112. The current OMA worktree
+already carries scoped OMA-06 closeout and OMA-07 group STP
+source evidence. A new session continuing this guide should
+receive the existing OMA worktree from its owner. The sealed
+/121 is the proposed reference for impact review or a separately
+scoped new branch. Syncing OMA beyond /112 needs its own decision.
+
+The read-only comparison joined Q121–RI and Q121–OMA plans
+without conflict, including pending /122. The RI–OMA append
+and guide-attribute conflicts have a dry resolution by section.
+The check preserves both exact guides and 337 unique explicit
+anchors. It verifies 40 handoff links and the retained RI pack digest.
+Two source conflicts remain between pending /122 and OMA in
+`orders/execution_v1/types.rs` and `core/order_execution.py`.
+Q121 owns imported working action, reserves, receipt clock and
+shared codec. OMA owns opt-in group STP, its matching oracle
+and publication policy. Prepare a joint resolution after the
+producer seals. Preserve action indices, old-bundle defaults,
+typed predecessor refusals, FOK rollback, hold release, and
+no double counting across detached owners. RI verifies cutoff
+and reader negotiation on the resulting tuple. The handoff
+records the affected call sites, test roster and decision order.
+The checkpoint was a document and merge review with zero build
+or runtime scratch. No cross-worktree integration was performed.
+[Worktree summaries, guide maps and session prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
