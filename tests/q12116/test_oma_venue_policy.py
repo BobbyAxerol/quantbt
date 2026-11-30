@@ -10,6 +10,7 @@ from quantbt.adapters.venue_execution import VenueOrderSpecV1
 from quantbt.adapters.venue_policy import VenuePolicyRevisionV1, VenuePolicyScopeV1, resolve_venue_policy
 from quantbt.contracts._shared import ContractError, canonical_json
 from quantbt.contracts.profiles import RevisionWindowV1
+from quantbt.endpoint import QuantBTEndpoint
 from tests.q12116.test_venue_attached_binding import binding
 from tests.q12116.venue_profile_fixtures import context, execution_config, execution_index
 
@@ -113,6 +114,28 @@ def test_order_lowering_requires_rebinding_after_account_policy_expires():
     with pytest.raises(ContractError, match="POLICY_CHANGED_BEFORE_OPEN"):
         mapped.to_order_command(pd.Timestamp("2026-11-19T01:00:00Z"),
             execution_config=execution_config(scoped), execution_index=execution_index(), allow_modeled_execution=True)
+
+
+@pytest.mark.parametrize("venue,adapter,quantity", [
+    ("okx_swap", OKXSwapExecutionAdapter, 10), ("binance_usdm", BinanceUsdMExecutionAdapter, 0.01),
+])
+def test_public_order_simulation_preserves_policy_and_actual_fill(venue, adapter, quantity):
+    index = execution_index()
+    opening = int(index.asi8[0])
+    ctx = context(venue, decision_ns=opening, known_at_ns=opening)
+    declared = profile(ctx, ctx.account_id, "public", activation=opening, known=opening)
+    scoped = replace(ctx, profile=declared)
+    config = replace(execution_config(scoped), native_backend="rust", report_level="audit")
+    raw = adapter(scoped).translate(VenueOrderSpecV1(1, "limit", 10, limit_ticks=1000, client_id="policy1"))
+    command = raw.to_order_command(index[1], execution_config=config, execution_index=index,
+        allow_modeled_execution=True)
+    data = pd.DataFrame({"open": 100., "low": 100., "high": 100., "close": 100., "volume": 50.}, index=index)
+    result = QuantBTEndpoint(config).simulate(data=data, order_commands=(command,))
+    fill, = result.fills
+    assert fill.order_id == "policy1" and fill.qty == pytest.approx(quantity) and fill.price == 100
+    mapped = fill.metadata["venue_execution_mapping_v1"]
+    assert mapped["profile_fingerprint"] == declared.fingerprint
+    assert mapped["venue_policy_v1"]["account_effective_at_ns"] == opening
 
 
 def test_counterfactual_consent_and_actual_authority_are_separate():
