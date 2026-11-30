@@ -68537,6 +68537,16 @@ Original, workload, scientific and delivery gates remain open.
 [Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-112.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-112.json)
 
+**Phase 1 /112 current guide binding.** Candidate `0f603ea` pins
+47 definitions across 29 source modules, 31 guide operations, 40
+V1.1 rows and A01–A16. The explicit working-spot capability is in
+the typed supported set. The ordinary recorded request requirements
+keep the previous grouped behavior. The verifier also binds the
+exact cross-fit and forecast functions. All input digests match
+with zero staging. A01, A04, A06, full `INT-02` and `V11-01` still
+need the exact producers or authorized dispositions.
+[Source binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-112.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
