@@ -68710,6 +68710,26 @@ oracles, and RI owns result consumers. Each party requalifies its
 affected evidence on the approved synchronized tuple.
 [Updated handoff and session prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
 
+**Phase 1 /113 single working spot correction handoff.** RI
+authenticates sealed Q121 `44d21cc`, its /112 parent, 17 changed Git
+paths, exact core wheels and sdist, and the native wheel and ELF.
+Each producer role has the same 446 applied case IDs, including
+the previous 432 and 14 new cases. Seven predecessor red cases
+and the initial Rust label-order failure retain their evidence.
+Two current packet digests and the /112 packet reverify against
+the producer restore receipts. The predecessor rejects the new
+explicit capability in preflight and append. The 540,921-entry
+custody projection and 149 input digests reverify with zero RI
+scratch, financial execution or restore launches.
+
+Q121 owns the reserve and receipts. OMA owns venue applicability
+and RI owns the affected consumer checks. Q121–RI and Q121–OMA
+plan previews are clean. RI–OMA retains one append hunk. RI-12
+still needs the exact /113 composition and installed ingress
+and reader verification. Originals, RI-F and release stay gated.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-single-spot-reduction-113.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-single-spot-reduction-113.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
