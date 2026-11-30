@@ -13,7 +13,7 @@ from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from tests.orders_q12108.test_public_recorded_reports import balances, endpoint, request as spot_request
 
 
-def spot_binding(request, *, cutoff=None, evidence=True):
+def spot_binding(request, *, cutoff=None, evidence=True, account=0):
     venue = "synthetic_cash_spot"
     window = RevisionWindowV1(0, 0, cutoff)
     def_ref = tuple(ProfileRefV1(kind, kind + "-spot", "1")
@@ -30,7 +30,7 @@ def spot_binding(request, *, cutoff=None, evidence=True):
     context = VenueExecutionContextV1(resolved, definition, "ETHUSD", "spot-a", 0, 0, 1, "0", margin_mode="cash")
     raw = (CashSpotBalanceEvidenceV1(asset="ETH", custody_scope="wallet-a", available="0", reserved="0"),
            CashSpotBalanceEvidenceV1(asset="USD", custody_scope="wallet-a", available="1000.00", reserved="0"))
-    return CashSpotVenueBindingV1(context=context, account=0, instrument=request.order_bundle.instruments[0],
+    return CashSpotVenueBindingV1(context=context, account=account, instrument=request.order_bundle.instruments[0],
         order_profile=request.order_bundle.profile, currencies=request.currencies, opening_evidence=raw if evidence else ())
 
 
@@ -56,6 +56,22 @@ def test_native_cash_spot_policy_binds_raw_units_and_keeps_committed_execution()
     }
     assert bound.native.order_execution.original_fill_count == default.native.order_execution.original_fill_count == 3
     assert "venue_cash_spot_binding_v1" not in default.metadata
+
+
+def test_cash_spot_policy_preserves_the_full_native_account_id():
+    account = 2**32 - 1
+    request = spot_request()
+    bundle = request.order_bundle
+    commands = tuple(replace(row, command=replace(row.command, account=account)) for row in bundle.scheduled_commands)
+    reports = tuple(replace(row, operation=replace(row.operation, payload=(account, *row.operation.payload[1:])))
+                    if row.operation is not None else row for row in bundle.recorded_reports)
+    opening = tuple((account, currency, counts) for _, currency, counts in request.opening_balances)
+    request = replace(request, accounts=(account,), opening_balances=opening,
+        order_bundle=replace(bundle, scheduled_commands=commands, recorded_reports=reports))
+    binding = spot_binding(request, account=account)
+    result = endpoint().simulate(financial_request=FinancialExecutionRequestV1(financial=request), venue_binding=binding)
+    assert result.metadata["venue_cash_spot_binding_v1"]["native_account"] == account
+    assert balances(result.native) == {(account, 0): (97000, 0, 0, 0, 0, 0, 0), (account, 1): (300, 0, 0, 0, 0, 0, 0)}
 
 
 @pytest.mark.parametrize("value", [None, "", "0", "999.999"])

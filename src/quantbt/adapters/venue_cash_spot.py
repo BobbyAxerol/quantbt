@@ -53,8 +53,8 @@ class CashSpotVenueBindingV1:
             "cash", "owned_cash", "ordinary", "net",
         ):
             raise ContractError("UNSUPPORTED_POLICY_ACCOUNT", "account_type", "declare ordinary owned cash spot")
-        if type(self.account) is not int or not 0 <= self.account < 2**16:
-            raise ValueError("native account requires a uint16 identifier")
+        if type(self.account) is not int or not 0 <= self.account < 2**32:
+            raise ValueError("native account requires a uint32 identifier")
         if type(self.instrument) is not OrderExecutionInstrument or self.instrument.kind != "spot":
             raise TypeError("exact native spot order instrument required")
         if type(self.order_profile) is not OrderExecutionProfile:
@@ -130,13 +130,16 @@ class CashSpotVenueBindingV1:
 
     def to_metadata(self):
         context = self.context
+        evidence = []
+        for row, index in self._balances_by_currency():
+            available, reserved = row.counts(self.currencies[index])
+            evidence.append(dict(asset=row.asset, currency=index, custody_scope=row.custody_scope,
+                                 available_count=available, reserved_count=reserved))
         return dict(schema="quantbt.venue-cash-spot-binding.v1", fingerprint=self.fingerprint,
                     profile_fingerprint=context.profile.fingerprint, definition_fingerprint=context.definition.fingerprint,
                     venue_policy_v1=asdict(context.profile.policy), decision_ns=context.decision_ns, known_at_ns=context.known_at_ns,
                     native_account=self.account, native_symbol=self.instrument.symbol, native_base=self.instrument.base,
                     native_quote=self.instrument.quote, native_definition_revision=self.instrument.definition_revision,
                     native_order_profile_revision=self.order_profile.revision,
-                    balance_evidence=tuple(dict(asset=row.asset, currency=index, custody_scope=row.custody_scope,
-                        available_count=counts[0], reserved_count=counts[1])
-                        for row, index in self._balances_by_currency() for counts in (row.counts(self.currencies[index]),)),
+                    balance_evidence=tuple(evidence),
                     evidence_scope="DECLARED_SYNTHETIC_CASH_SPOT")
