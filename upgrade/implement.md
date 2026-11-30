@@ -67695,6 +67695,22 @@ retain their own gates.
 [Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-opportunity-103.md) ·
 [Receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-opportunity-103.json)
 
+**Phase 1 /104 signed outcome producer handoff.** RI authenticated
+`7b10c5e`, its core artifact and unchanged /103 native ELF. The
+retained owner suite has 414 scoped passes per role. The broad
+source run has 1,290 passes and 101 retained predecessor-byte
+guard failures. The projected custody index has 539,926 entries
+with the same 15,991 original gaps. The committed plan and
+`reduce_ledger` overlap both join without text conflict. The
+static reducer retained Q121 signed sums and RI campaign payloads.
+Q121 owns the canonical arithmetic. RI owns consumer validation
+of campaign economics and reporting on the composed /104 tuple.
+The handoff reverified 116 files with zero scratch and zero fresh
+financial executions. Source/native/runtime and final gates retain
+their applicable approvals.
+[Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-ledger-signed-pnl-104.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-ledger-signed-pnl-104.json)
+
 **Phase 12 /103 static composition exit.** Candidate `82084e6`
 binds 826 Python and build inputs, both new opportunity capability
 checks and the exact Q121 wheel and ELF. The /102-to-/103 delta
