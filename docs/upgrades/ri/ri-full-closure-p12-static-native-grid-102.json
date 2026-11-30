@@ -1,0 +1,87 @@
+{
+  "added": [],
+  "after": {
+    "bytes": 6442450944,
+    "inodes": 1274046
+  },
+  "before": {
+    "bytes": 6431559680,
+    "inodes": 1273176
+  },
+  "candidate": "cc64797c2c2d43ef0114a81cc03d3ce5a1a935e2",
+  "changed": {
+    "src/quantbt/core/financial_replay.py": [
+      "af0accb5a78409d149b45580a07ce274818e7d53490f5fbfb5355487c4bbf0e1",
+      "f025678850f7471ecd237760dce8d51f49fc1b36c150cbfd26fb9a264b3b6c62"
+    ]
+  },
+  "cleanup": {
+    "files_verified_twice": 21,
+    "private_mount_unmounted": true,
+    "remaining_paths": [],
+    "scratch_bytes_reclaimed": 15634432
+  },
+  "durable_after": {
+    "bytes": 5394878464,
+    "inodes": 5640168
+  },
+  "durable_before": {
+    "bytes": 5394878464,
+    "inodes": 5640168
+  },
+  "host_count": 178,
+  "links": {
+    "local_links": 5659,
+    "markdown_anchors": 1866
+  },
+  "native": {
+    "elf_sha256": "b48e5a6e704bce8e15f6a436bbb511c682c61992a6197f661df053aa5da99332",
+    "wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/native-maintenance-price-grid-102/native38/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "b2918e57bf6e17d57d6fcf4cc672148860c9e09c61660f535c49787a07d859ab"
+  },
+  "overlap": [
+    "upgrade/implement.md"
+  ],
+  "pack_sha256": "744c4cce112ca157b0c50d04d9fd2865fd6b67296ffeab65fb973f7ce7e05c03",
+  "parents": [
+    "f97613b6e73bb62ad6e60395e5575af1aa0d3c54",
+    "521625232cb6208d34662faf5f11239bff494a79"
+  ],
+  "peak_rss_bytes": 19591168,
+  "pins": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-050-static-native-grid-102/admission.json": "2a194b8b8ec94277540ef996aaf851972d0f27cc2e6ec584198cde6c5a622482",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-050-static-native-grid-102/admission.md": "b8c80ca27ac7eda5670074490d3f9eda48e1222b5b82982cf6f8ca22054be22a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-050-static-native-grid-102/check-composed-links.py": "0563320cff0acb89b50a1b597641943c59fa3a931db9391387f9993d7b783227",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-050-static-native-grid-102/journal.jsonl": "6636a1efb54400b1bd18315a6b28b01cdf9588c90fc9bd3cdbc657487a1e1e32",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-050-static-native-grid-102/logs/links.log": "92fe4f1a76f8f7ea45a1d4d27cd2d04291ca63a0a45dd97665dbaea797097ff8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-050-static-native-grid-102/logs/pack.log": "ed3f878e1c9bdd18e396a5d5c62c0da272b2a5f8858c8e30144b5a01ab41d883",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-050-static-native-grid-102/logs/sync.log": "583f4a57677b8fb5bf40e9136c9915b5048a690c740edf20672ddca6101b8e3e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-050-static-native-grid-102/mount.sh": "c259769f23f38267cccd975ab6d71cf6d6c9849a40553fd1538ba8ec124a0f11",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-050-static-native-grid-102/retain_candidate.py": "335f9ac72a8d47246211a0bdc453fa44e74af4ebc1073c8e0e6f4d7b5c10a869",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-050-static-native-grid-102/retained-control/candidate-parent-relative.pack": "744c4cce112ca157b0c50d04d9fd2865fd6b67296ffeab65fb973f7ce7e05c03",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-050-static-native-grid-102/retained-control/candidate_pack.json": "c039ed63f9fd5cd14fbf74e9711c69031d87f01257baec33d7d3814e27dd7199",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-050-static-native-grid-102/retained-control/composed-links.json": "23db233c472deb8d0a93c52a27b5d307a5d264f9580587976b09008bc3509ca5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-050-static-native-grid-102/retained-control/mount.log": "a4e3185da4aab8e776786a5946deef2af2d997312af7d6a5f65a2b41c549dc04",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-050-static-native-grid-102/retained-control/package-source.json": "5276579bfa548e3bf2b30995899bcf5cf70f7acc376a218cb85f2a4d769e64a4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-050-static-native-grid-102/retained-control/retire-composition.json": "ecb387a9c4dfd28e138b6c7b379c4a8f8a4820957088fa6b882265059a364095",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-050-static-native-grid-102/retained-control/synchronization.json": "5276579bfa548e3bf2b30995899bcf5cf70f7acc376a218cb85f2a4d769e64a4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-050-static-native-grid-102/retire.py": "461fcd33be76a2137be8f633f738adb052db12574a39cb56f5f06473ddef72d7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-050-static-native-grid-102/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-050-static-native-grid-102/stage_sync.py": "98667a2bc772a1600848170e57ee961f72f9640e4818dc3038b638959ff0ac19",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-050-static-native-grid-102/static-exit.py": "e4366fda061ed0dd13f8bcf7f764ac24d31cbebe76fc9aab9fbc67ac9fc1fa7e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-050-static-native-grid-102/static.sh": "c12b39e7690dbc0bc1b37f444687a536449e8ed7bc23333f93b2c713fcb83052"
+  },
+  "q121_at_exit": "f97613b6e73bb62ad6e60395e5575af1aa0d3c54",
+  "runtime_checks": "PENDING_SEPARATE_APPROVAL",
+  "rust_changed": [
+    "rust/crates/quantbt-engine/src/account/carry/checkpoint.rs",
+    "rust/crates/quantbt-engine/src/account/carry/orders/admission.rs",
+    "rust/native_event/src/financial_transport.rs"
+  ],
+  "scratch_empty": true,
+  "scratch_kind": "private_tmpfs",
+  "source_files": 826,
+  "staged_files": 829,
+  "status": "SCOPED_COMPOSED_STATIC_PASS",
+  "tree": "933f330c88db79b6820b11106b8aada1970b0281"
+}
