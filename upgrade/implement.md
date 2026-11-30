@@ -61346,9 +61346,12 @@ actual historical postings.
 <a id="oma-04"></a>
 #### OMA-04 — Ordinary margin and admission
 
-**Status.** APPROVED / IN_PROGRESS for bounded synthetic ordinary native
-admission on `/112`, following the OMA-02 and OMA-03 scoped exits.
-[Exact entry, source owners and tests](../docs/upgrades/oma/oma-04-report.md).
+**Status.** CLOSED / QUALIFIED_LOCAL_SYNTHETIC on candidate `9d98e0b`
+with native `/112`. Source and both installed core roles passed 1,155 exact
+nodes each. Exact venue tiers, hedge and liquidation remain profile and data
+gates. Path-dependent concurrent reduce-only clipping remains a producer gap
+with a verified fail-closed disposition. [Phase report](../docs/upgrades/oma/oma-04-report.md) ·
+[Installed and cleanup receipts](../docs/upgrades/oma/oma-04-closeout.json).
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and
