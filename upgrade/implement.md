@@ -69121,6 +69121,29 @@ RI reruns the affected checks on the sealed producer successor.
 OMA `43ca1c3` remains on its own /112 resource/sizing scope.
 [Isolated repair proof](../docs/upgrades/ri/ri-full-closure-p12-expiry-guard-proof-115.json)
 
+**Phase 1 /116 grouped product-claim handoff.** RI authenticates
+sealed Q121 `0f3b018`, its 26 changed paths and 529 case IDs
+per exact producer role. Four new synthetic checkpoint files
+and one predecessor file match stored and raw digests. Native
+claim reclassification retains per-root authorization, the
+original funding and paid amounts, and two received correction
+events. The named /115 native pair refuses the new capability
+for the recorded batch. A separate unrelated authorization
+keeps the ordinary-batch requirement.
+
+Q121 owns native economic and order facts. RI owns cutoff and
+current/predecessor consumer checks. OMA owns venue and
+feasibility scope. The /115 bare-component expiry guard remains
+open because its producer ingress file is unchanged in /116.
+The projected custody contains 541,281 paths. The two read-only
+plan previews with Q121 are clean. RI–OMA retains one append
+hunk. RI verified 134 hashes and reused archived producer
+proof with zero scratch or fresh account/restore runs. Phase 2
+reconciles the custody successor, then Phase 12 composes the
+new exact tuple and reruns affected readers.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-product-claim-correction-batch-116.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-product-claim-correction-batch-116.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
