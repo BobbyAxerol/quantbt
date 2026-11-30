@@ -64711,6 +64711,15 @@ or independent outcome access. Archive custodians own recovery
 or signed disposition. Phase 12 consumes this pinned projection.
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-116.json)
 
+**Phase 2 custody inventory exit through /117.** Exact successor
+metadata adds 73 paths, changes seven and removes zero. The
+541,354-path projection retains 15,988 missing and three changed
+originals. None of the 15,927 distinct expected digests has a
+registered alternate in the admitted index. Sixteen hashes
+reverify. Archive custodians own recovery or signed disposition.
+The verification uses zero scratch, original payload or holdout reads.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-117.json)
+
 <a id="ri-full-closure-p03"></a>
 #### Phase 3 — RI-02/03 clocks, providers and forecast qualification
 
