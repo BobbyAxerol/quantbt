@@ -1,0 +1,271 @@
+{
+  "budget": {
+    "entry_bytes": 14762328064,
+    "entry_inodes": 5641795,
+    "incremental_disk_bytes": 536870912,
+    "reserve_bytes": 5368709120,
+    "retained_bytes": 25165824,
+    "rss_bytes": 2147483648,
+    "wall_seconds": 1800,
+    "worker_count": 1
+  },
+  "candidate": "7fcca19e82c58939ea99b63734320770cac78df9",
+  "cleanup": {
+    "available_after": {
+      "bytes": 14760624128,
+      "inodes": 5641750
+    },
+    "available_before": {
+      "bytes": 14575464448,
+      "inodes": 5636809
+    },
+    "host_pids_checked": 173,
+    "observed_free_bytes_delta": 185159680,
+    "observed_free_inodes_delta": 4941,
+    "protected_files": 72,
+    "scratch_absent": true,
+    "status": "PASS"
+  },
+  "core": {
+    "sdist": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-02-05-goal/oma-05/attempt-6/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "1f81cc9a8d58acef5f8a3191a6994d934915a9ca0186c7397f35c710289fd94e"
+    },
+    "sdist-wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-02-05-goal/oma-05/attempt-6/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "aec0b19df39638ee87f11a38ea49423ae9fb755b5307cc158bcfeaba7079c531"
+    },
+    "wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-02-05-goal/oma-05/attempt-6/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "aec0b19df39638ee87f11a38ea49423ae9fb755b5307cc158bcfeaba7079c531"
+    }
+  },
+  "descriptor": {
+    "core_abi": "0.5",
+    "data_schema": "quantbt.data_capability_manifest.v1",
+    "instrument_schema": "quantbt.instrument_definition.v1",
+    "native_api": "0.4",
+    "numeric_policy": "quantbt.numeric_policy.v1",
+    "request_schema": "quantbt.execution_request.q121.v1",
+    "result_schema": "quantbt.execution_result.q121.v1"
+  },
+  "elapsed_seconds": 120.78,
+  "evidence_root": "upgrade/local/oma-06-08-goal/baseline/attempt-1",
+  "goal": "oma-06-08-conditional-execution",
+  "native": {
+    "current": {
+      "elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+      "path": ".maturin/q121-16-8/attempt-002/recorded-spot-reduction-group-112/native48/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+      "wheel_sha256": "afb5564f019a0cf250d7dd4d98983827c9c9fbee2dd41ce689162f372ce01cc8"
+    },
+    "predecessor": {
+      "elf_sha256": "5cd90c5281075164d0f14a1f282160c75a7881f34360e40d41855689ec3004ae",
+      "path": ".maturin/q121-16-8/attempt-002/recorded-order-correction-group-111/native47/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+      "wheel_sha256": "00f8a2372d6defeba79453bb7a7e92bf6ba72a0f9f6b82058646dd7e4484a15b"
+    }
+  },
+  "oracles": {
+    "member-limit": {
+      "origins_sha256": "300b13000910ccf09d0470af65a6919811e3f41e0baae0c0dc008c3954d18202",
+      "prefix_unchanged": true,
+      "refusal": "InvalidInput(\"recorded execution price violates accepted order limit\"); failed_operation=Some(30)"
+    },
+    "unfunded-reserve": {
+      "origins_sha256": "300b13000910ccf09d0470af65a6919811e3f41e0baae0c0dc008c3954d18202",
+      "prefix_unchanged": true,
+      "refusal": "InsufficientSpendable; failed_operation=Some(30)"
+    }
+  },
+  "peak_rss_bytes": 279302144,
+  "peak_scratch_bytes": 185155584,
+  "predecessor_refusal": {
+    "guards": {
+      "append": "MISSING_NATIVE_CAPABILITY",
+      "typed": "MISSING_NATIVE_CAPABILITY"
+    },
+    "origins_sha256": "14606c31032e448b9790f0048bb48fc2e9d03dbf62c43474f79a4743a0197efc",
+    "state_and_work_unchanged": true
+  },
+  "producer": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "restores": {
+    "owned-19": {
+      "cash_and_reserves": [
+        [
+          0,
+          0,
+          103400,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "inherited_original_fills": 2,
+      "origins_sha256": "03215b51cf35181e31bb364f57b7cf556653877158c406c638b68fb0a73d636d",
+      "raw_sha256": "d79aa8a53ae660339fc2b9d4dd6405114729378adcef626718fd69f0937948c5",
+      "receive_clocks": [
+        29,
+        34
+      ],
+      "stored_sha256": "c4d385d80fb5b4314f87c1fa0147329ec8828650fa1ea77e994563983734be8a",
+      "suffix_original_fills": 1
+    },
+    "owned-20": {
+      "cash_and_reserves": [
+        [
+          0,
+          0,
+          103400,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "inherited_original_fills": 2,
+      "origins_sha256": "03215b51cf35181e31bb364f57b7cf556653877158c406c638b68fb0a73d636d",
+      "raw_sha256": "179c5162415e2d9f95e01ce3dc0e480c6efab5333b8fd65ab48753495d115dd7",
+      "receive_clocks": [
+        29,
+        34
+      ],
+      "stored_sha256": "f41144a3b626a24fb1ef5424fcc02aa1e330822f98d65ef8e3b15e67661b4ce1",
+      "suffix_original_fills": 1
+    },
+    "predecessor-group": {
+      "cash_and_reserves": [
+        [
+          0,
+          0,
+          97193,
+          1000
+        ],
+        [
+          0,
+          1,
+          200,
+          0
+        ]
+      ],
+      "inherited_original_fills": 2,
+      "origins_sha256": "03215b51cf35181e31bb364f57b7cf556653877158c406c638b68fb0a73d636d",
+      "raw_sha256": "c74d353e2395b0fb996d72f83233ec3618e548ee2ed9fed1b575e5c0385ab075",
+      "receive_clocks": [
+        29
+      ],
+      "stored_sha256": "e8b034532367c85b52f151d7b5414d22f1b368f18bddd964460f0d52d839895f",
+      "suffix_original_fills": 0
+    }
+  },
+  "roles": {
+    "direct": {
+      "junit_sha256": "a5a3fbcaf6fe996918d5e668285a0b9932cae1d296d7ad8ea8c1c2c6e3621a94",
+      "module_counts": {
+        "test_recorded_correction_group": 8,
+        "test_recorded_cumulative_confirmation": 9,
+        "test_recorded_cumulative_restatement": 21,
+        "test_recorded_cumulative_working_correction": 20,
+        "test_recorded_spot_reduction_group": 11
+      },
+      "origins_count": 312,
+      "origins_sha256": "85e8ba8cb277bb74ec5e98fb723042619d592682a833923aa0b892d9539429b6",
+      "passed": 69
+    },
+    "rebuilt": {
+      "junit_sha256": "36e0707563b830b22cded48d47d469dac68743267a7a5bc06b5d5c28ba228f4d",
+      "module_counts": {
+        "test_recorded_correction_group": 8,
+        "test_recorded_cumulative_confirmation": 9,
+        "test_recorded_cumulative_restatement": 21,
+        "test_recorded_cumulative_working_correction": 20,
+        "test_recorded_spot_reduction_group": 11
+      },
+      "origins_count": 312,
+      "origins_sha256": "85e8ba8cb277bb74ec5e98fb723042619d592682a833923aa0b892d9539429b6",
+      "passed": 69
+    },
+    "source": {
+      "junit_sha256": "075d263a80ddf6acf2a1db0cf449ad2be82be94e45185b56bd6cbff9d8f93ba9",
+      "module_counts": {
+        "test_recorded_correction_group": 8,
+        "test_recorded_cumulative_confirmation": 9,
+        "test_recorded_cumulative_restatement": 21,
+        "test_recorded_cumulative_working_correction": 20,
+        "test_recorded_spot_reduction_group": 11
+      },
+      "origins_count": 312,
+      "origins_sha256": "85e8ba8cb277bb74ec5e98fb723042619d592682a833923aa0b892d9539429b6",
+      "passed": 69
+    }
+  },
+  "schema": "quantbt.oma.conditional-foundation.v1",
+  "seals": {
+    "admission.json": "b73b5a2360d64dd83d04968566a959c3c07a18b5f5271dae5991607630770685",
+    "cleanup.json": "8791b0f7e4c6b86fe41f15cee209764c39f95f5f45096f4fd56d8337ab749be7",
+    "cleanup.py": "a0208435dddd3faa8b5979592725b5fdd74034d638ce11b14bdf37cf14d2725f",
+    "direct-focused-origins.json": "85e8ba8cb277bb74ec5e98fb723042619d592682a833923aa0b892d9539429b6",
+    "direct-focused.log": "e0f32cc8784dad7cd968fb196fc4518051f384f6670d339916460e3e53c9a53e",
+    "direct-focused.time": "e8bb1409feee7587cfc407ffb6f86eeb36260229ac3ba0406d29529f9d39ade9",
+    "direct-focused.xml": "a5a3fbcaf6fe996918d5e668285a0b9932cae1d296d7ad8ea8c1c2c6e3621a94",
+    "direct-install.log": "3faa46da816d3ec777798b5efc3397edf7c4806dae3cdf630a5012a12193b269",
+    "direct-install.time": "fd19293efff603ca5b16be037225936ad19e44fe1cd9be4f40e4c434bc80e846",
+    "direct-oracle-member-limit-origins.json": "300b13000910ccf09d0470af65a6919811e3f41e0baae0c0dc008c3954d18202",
+    "direct-oracle-member-limit.log": "eae4a016f7bc538d8c4e72867dd7fd408ed2008c82210dffaeb6e74979f49f3b",
+    "direct-oracle-member-limit.time": "afa8b1c90f978469028311414c261c3abe91ac77085fd27954fd40bb9c2e2587",
+    "direct-oracle-unfunded-reserve-origins.json": "300b13000910ccf09d0470af65a6919811e3f41e0baae0c0dc008c3954d18202",
+    "direct-oracle-unfunded-reserve.log": "a5fbacc9a1f753b60dd9d112edae67513697b2a3b90d07d4ecb4fa25b7f86f15",
+    "direct-oracle-unfunded-reserve.time": "c20e0ec188016be45442b97eb551dcd9c4901ff91299384f1f76b868d5ff69cf",
+    "direct-owned-19-origins.json": "03215b51cf35181e31bb364f57b7cf556653877158c406c638b68fb0a73d636d",
+    "direct-owned-19.log": "414bdea245110e3d192ad4544c05e946ea7ad913550e294bc291cf5a8480361f",
+    "direct-owned-19.time": "64843e76c86afa4c5cf14ff3b2edbdc3b8c9e1513eca00e5067943deac293800",
+    "direct-owned-20-origins.json": "03215b51cf35181e31bb364f57b7cf556653877158c406c638b68fb0a73d636d",
+    "direct-owned-20.log": "31c2fbf969a6527f3a682008a1cd187a0e7ea751df390a1fba4eb2ed44ac16b8",
+    "direct-owned-20.time": "1a4650a812efac41302396274218403fd228dad9b3d89baf8ac9dadb3992d5df",
+    "direct-predecessor-group-origins.json": "03215b51cf35181e31bb364f57b7cf556653877158c406c638b68fb0a73d636d",
+    "direct-predecessor-group.log": "d7748d6e3cf35a31214c8c0af1bbfb5fd3e3e91a15642f0c38d66a3809c7d4df",
+    "direct-predecessor-group.time": "72d2edb42dcd7a3fd7abc33b1ec5a59a62dd3a227c4d8bba63d00b824bf9d77e",
+    "journal.jsonl": "99416ae8a751926944bd498c75a81d4396d2d5fd035c3b7436cc00dc965bca20",
+    "predecessor-install.log": "22f306d3eb57f373513b984e616b5d3670c78e13f64b56054db8152af7587f2d",
+    "predecessor-install.time": "8b1b2c4aac95914c044dfd59129c5bece4e6710f58c12950f1694c1fc15e5db2",
+    "predecessor-negative-origins.json": "14606c31032e448b9790f0048bb48fc2e9d03dbf62c43474f79a4743a0197efc",
+    "predecessor-negative.log": "d48be52ac116ee5a666a42b8e68900ada8289ebfb5e4ec677d45d708c6d571ec",
+    "predecessor-negative.time": "032ad10cb4cc17c5cb4dffe07072b1a2ac9d651dcf832e13b6f1a6ec113bb1ea",
+    "probe.py": "397c4aacd7e01d9395c05c1fe7c37d62df37a770f9fe33abe80cd1a5d7b330b6",
+    "rebuilt-focused-origins.json": "85e8ba8cb277bb74ec5e98fb723042619d592682a833923aa0b892d9539429b6",
+    "rebuilt-focused.log": "7a58930b6710d7d30c06ed9a9c7cdb679e145205f7012c1eab1c979485af09fd",
+    "rebuilt-focused.time": "1b44a5cfc74a1d5c9f606f2dec65767661475b0492121eebbe04d781b2c2bca0",
+    "rebuilt-focused.xml": "36e0707563b830b22cded48d47d469dac68743267a7a5bc06b5d5c28ba228f4d",
+    "rebuilt-install.log": "e449ca376b085d079024164ac025c15cb73b35054c6b3b413818b1961e90d1a9",
+    "rebuilt-install.time": "15591c2dd10f3a6fa2d045bf0312c4f7eb17c909588517c6aeaaa5e97e08df63",
+    "run.py": "4c6d48056332d477d4b28ec8991c565a977467161afd8a1bf4396839bcb6712e",
+    "source-focused-origins.json": "85e8ba8cb277bb74ec5e98fb723042619d592682a833923aa0b892d9539429b6",
+    "source-focused.log": "1e687f64a4a50b0108f182ab4f40ee9de36422c8ec7ba151b302107e567ee2d1",
+    "source-focused.time": "84b95c71bc76f4649a5ec628bfbbd854a9c34be98e07df6c164816cc2c4c429b",
+    "source-focused.xml": "075d263a80ddf6acf2a1db0cf449ad2be82be94e45185b56bd6cbff9d8f93ba9",
+    "source-install.log": "1744d10f9fbd4cf65c449f86e5dc56857a1ff4dd91de83206593f738f41dc355",
+    "source-install.time": "ccb0dfbea779ce45cfcdeb9b37430949cc0109e5e1ab1fdb4c5c4becb896dd19"
+  },
+  "sibling_heads": {
+    "Q121": "9b72c21047ca31b3e770733f15a966af27998471",
+    "RI": "a105a0814dd8cd0e4a23516cb119591c355d291a"
+  },
+  "status": "PASS_SCOPED_112",
+  "stream_descriptor": {
+    "append_binding": "BEFORE_SUFFIX_ADMISSION",
+    "before_witness_max_bytes": 262144,
+    "caller_max_bytes": 1048576,
+    "checkpoint_magic": "QBTFC002",
+    "chunk_finalizes_observations": false,
+    "default_promotion": false,
+    "maximum_admissions": 4096,
+    "owner_metadata_max_bytes": 4194304,
+    "root_binding": "BEFORE_ORIGINAL_EXECUTION",
+    "schema": "quantbt.financial_input_stream_descriptor.v2"
+  }
+}

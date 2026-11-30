@@ -61524,8 +61524,8 @@ earlier policy when applicable.
 <a id="oma-06-08-goal"></a>
 #### OMA-06 through OMA-08 — Conditional execution goal approval
 
-**Status and goal.** `PROPOSED / AWAITING_OWNER_APPROVAL` for
-`oma-06-08-conditional-execution`. One package proposes three scoped exits
+**Status and goal.** `APPROVED / ACTIVE` for
+`oma-06-08-conditional-execution`. The maintainer approved three scoped exits
 on the existing OMA worktree, with exact entry, W1–W7, evidence, budget and
 approval text in the [approval package](QUANTBT_OMA_06_08_GOAL_APPROVAL_V1_2_VI.md).
 Use the [detailed guide](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma16)
@@ -61538,6 +61538,14 @@ and [acceptance catalogue](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE
 | [OMA-07](#oma-07) | Bounded matching, market eligibility and shared consumption with atomic FOK/STP behavior and fee/role evidence. Requires OMA-06 and applicable Q121-08/09 receipts. |
 | [OMA-08](#oma-08) | Actual-fill protection, bounded child budgets and hard-slot witnesses through race and restore. Requires OMA-06/07 and applicable Q121-10/11 receipts. |
 | Final | Three scoped exits, cross-phase regression on exact source and both installed roles, verified artifacts, cleanup, reports and commits. Review OMA-09 separately. |
+
+**Baseline exit.** `PASS_SCOPED_112` at OMA `7fcca19`. Qualified source
+and both sealed OMA foundation core roles passed the same 69 cases. The exact
+predecessor refused typed and append ingress without mutating its state or
+work. Three cold restores preserved inherited and suffix fills, receive clocks
+and cash/holds. Two grouped-failure controls preserved the committed prefix.
+Cleanup rehashed 72 protected files and observed +185,159,680 available bytes.
+[Exact foundation receipt](../docs/upgrades/oma/oma-06-08-baseline-112.json).
 
 **Approval boundary.** Keep producer `/112`. Q121 `/119`, its in-progress
 `/120` and RI's corresponding readback are coordination inputs. The package
@@ -61557,7 +61565,9 @@ consumers and rollback before changes and commits. Apply the
 <a id="oma-06"></a>
 #### OMA-06 — Conditional lifecycle and feedback
 
-**Status.** PLANNED / NOT_STARTED. Await explicit phase approval and the listed dependency gates.
+**Status.** APPROVED / IN_PROGRESS under the three-phase goal, with the
+`/112` baseline sealed. Working scope starts with named synthetic native and
+client algorithm routes and retains the per-tuple capability checks.
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and
@@ -61635,7 +61645,8 @@ failed receipts.
 <a id="oma-07"></a>
 #### OMA-07 — Matching and market constraints
 
-**Status.** PLANNED / NOT_STARTED. Await explicit phase approval and the listed dependency gates.
+**Status.** APPROVED / WAITING_FOR_DEPENDENCIES. Starts after the OMA-06 exit
+and matching producer checks recorded by the approved package.
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and
@@ -61715,7 +61726,8 @@ refusal for incompatible restores.
 <a id="oma-08"></a>
 #### OMA-08 — Bracket, grid and hard slots
 
-**Status.** PLANNED / NOT_STARTED. Await explicit phase approval and the listed dependency gates.
+**Status.** APPROVED / WAITING_FOR_DEPENDENCIES. Starts after OMA-06/07
+and the scoped lifecycle and package checks.
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and
