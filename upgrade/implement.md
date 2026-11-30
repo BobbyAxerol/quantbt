@@ -61751,8 +61751,9 @@ refusal for incompatible restores.
 <a id="oma-08"></a>
 #### OMA-08 — Bracket, grid and hard slots
 
-**Status.** APPROVED / WAITING_FOR_DEPENDENCIES. Starts after OMA-06/07
-and the scoped lifecycle and package checks.
+**Status.** `APPROVED / IN_PROGRESS`. OMA-06 and OMA-07 passed their scoped
+exits. Q121-10 and Q121-11 lifecycle/package evidence binds the declared
+scope on the retained `/112` candidate. [Entry and journal](../docs/upgrades/oma/oma-08-report.md)
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and

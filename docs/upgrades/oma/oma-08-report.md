@@ -1,0 +1,40 @@
+# OMA-08 bracket, grid and hard slots
+
+**Entry.** `APPROVED / IN_PROGRESS`. OMA-06 scoped closeout and OMA-07
+closeout `fe7b37b` admit the same `/112` producer
+`320cc4a80213502a13287531f893ad76754d2fe2`. Run the first actual-account
+controls with the OMA-07 wheel and ELF named in its sealed receipt. Use
+Q121-10 algorithm and Q121-11 package reports for their existing scopes.
+The OMA guide SHA-256 is
+`931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e`.
+[Approval](../../../upgrade/QUANTBT_OMA_06_08_GOAL_APPROVAL_V1_2_VI.md#goi-oma-08) · [Guide §11](../../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma11) · [Guide §13](../../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma13) · [Unified plan](../../../upgrade/implement.md#oma-08) · [OMA-06 receipt](oma-06-closeout.json) · [OMA-07 receipt](oma-07-closeout.json) · [Q121-10](../q121-10/phase-report.json) · [Q121-11](../q121-11/phase-report.json)
+
+| Guide and WP | Public route and source | Owner and clock/capability | Evidence, exit test and gap |
+| --- | --- | --- | --- |
+| ALG-01, W1 | Static/feedback `simulate` and financial stream, `ActualFillBracket`, `AlgorithmStateV1`, `FillBracketStateV1` | OMA owns activation policy. Q121 owns entry report frontier, child admission and account postings. `order_contingent_bracket_v1` gates the typed fill-anchored policy. | Existing first/full/terminal-with-fill typed contracts and Q121-10 policy traces. Add actual parent fill, cancel with remaining lots and zero-fill cancel cases. Exact venue attachment keeps its separate qualification. |
+| ALG-02/03, W2 | Native bracket output, parent and child reports, `protection.rs` and business response route | Q121 owns fill basis, reserve, stop/sibling commitments and effect/receipt clock. OMA provides literal allocation and failed protection oracles. | Parent 100 with actual 40, four ten-lot TP quotas and a 40-lot alternate stop. After actual TP10 prove position 30. Keep missed/slipped/late outcomes and explicit unprotected residual when a child fails. |
+| ALG-05/06, INT-03, W3 | Existing order intent/strategy route, `OrderExecutionScheduledCommand`, `FinancialOrderContext`, native admission and checkpoint | OMA owns the voluntary campaign slot cap and fixture. Q121 owns actual resources and order state. Gate before send with live and as-known frontier evidence. | Exercise a cap of two across 15 opportunities and a valid uncoordinated overshoot. One campaign with fills and live leaves occupies one slot, and pending cancel or unknown outcome remains a commitment. Native exclusivity for unrelated external conditions is source-gated. |
+| ALG-07, W4 | `AlgorithmSlicing`, `AlgorithmChase`, native child commitments and Q121-11 parent controls | Q121 owns accepted/live/terminal transitions. OMA qualifies synthetic bounded retry and changes at effective or received clock. | Target100, actual40 and live30 permits 30 new lots. Rerun after late fill and at deadline. Record original demand, matched quantity and remaining obligations. |
+| DG-E0…E7 and DG-R0…R3, W5 | Existing policy/factory, financial result, candidate registry and synthetic first divergence | OMA owns conformance fixtures and registered treatments. Alpha/data owner supplies exact Original authority and logs. | Register all guide arms with inputs held fixed, actual route and support. Carry the existing `OMA-01/original-grid` decision for D0/DG-E0 and the corresponding Original DG-R0; synthetic controls carry their own identities. |
+| ALG-04/08, EX1-08 and W6 | Native ledger and event grids, ordered opportunities and `ActualFillBracket`; physical reduce-only and separate campaign policy | Q121 owns physical long/close posting, OMA owns attributed parent budget and minute path rule. | A10+B10 then two protective closes at 90 and 89 gives physical zero and loss210 before fees. Test alternative parent cap and additional late entry, plus explicit competing same-minute paths. |
+| COR-09/10/12/15, W7 | `MinuteResolutionV1`, fixed-fact reporting, native admission and existing controller | OMA owns D0–D5 controls, Q121 owns producer and correct financial account clocks, RI reads eligible incidents and scopes. | Keep D1 fixed facts, D2 admission, D3 modeled execution and D4 policy separated on matched fixture identities. D5 registers literal feasibility controls. Larger research or new capital needs its own authorization. |
+
+Initial source admission uses one worker, a 20-minute lane cap, 2 GiB test
+RSS, 512 MiB scratch and 5 GiB reserve beyond expected growth. Phase
+ceilings remain six hours, 2 GiB peak scratch, 4 GiB offline build RSS and
+144 MiB retained. Inventory only `oma-08/attempt-N/scratch/{site,tmp,cache,pytest,predecessor}`
+for source, with build and installed scopes admitted separately. Seal node
+IDs, fixture hashes, origins, exact artifact lineage, then retire eligible
+scratch after PID/FD/maps and custody checks. [Cleanup](../../../upgrade/implement.md#oma-resource-cleanup)
+
+At each shared change, pin the latest Q121 and RI working diffs in addition
+to their committed tips. Q121 `/122` working-order handoff and RI installed
+readback are impact references. Shared action indices, parent/cancel
+identity, inherited reports, reserve and client cutoff require compatible
+producer/consumer regression before a separately approved integration.
+
+`OMA-08/venue/native-hard-slots` stays open for exact native exclusivity.
+Owner is Q121 with the venue/profile authority. Closure needs an authorized
+concurrent-activation source, a before-send cap witness, accepted working
+commitments, cancel reconciliation and original fill counts. The voluntary
+synthetic slot case has a separate mandatory exit within this phase.
