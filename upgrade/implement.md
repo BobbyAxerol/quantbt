@@ -64172,6 +64172,20 @@ and zero scratch. Phase 2 has advance approval.
 [Phase report](../docs/upgrades/ri/ri-full-closure-p01-baseline.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-baseline.json)
 
+<a id="ri-full-closure-p01-handoff-95"></a>
+**Phase 1 /95 producer recheck.** Q121 `1f159c5` is the next
+admitted terminal. Its core artifacts, native ELF, 124 affected
+cases per role, five original checkpoints per role and two mixed
+/94 refusals verify against the producer's receipts. The /95
+custody index contains 539,084 paths and no removals. Q121 owns
+depth reset, rule and checkpoint semantics. RI owns APF and the
+consumer reruns. The shared plan differs in disjoint hunks. The
+terminal plan hash pins the working copy with the separate owner
+hunk, and the committed plan is pinned independently. A01, A04,
+A06, `INT-02`, `V11-01` and 29 signoffs remain open.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-95.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-95.json)
+
 **Phase 1 binding requalification admission on /81.** Continue step 3
 and prepare the step 58 candidate binding on RI `e50f948` and Q121
 terminal `5769c1e`. Verify source symbols in both exact offline
