@@ -69996,6 +69996,19 @@ signoffs and approvals for CI, merge and release retain their gates.
 RI-F has zero independent looks.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-121.json)
 
+**Phase 12 /121 namespace identity installed exit.**
+Steps 56–57 qualify 22fee8302924 on the same Q121 /121 revision.
+The sole changed package module is the RI namespace reader. Both offline
+wheels match, with 829 package members and 834 RECORD rows. All three
+roles pass 225 readers, including the namespace one-seal and current
+grant checks, with exact earlier calibration and CLI source receipts.
+The 12 prior native pairings stay bound to their earlier candidate.
+New financial, native ingress, restore and holdout counts are zero.
+The scratch inventory comes back empty and the first static preflight
+failure remains retained.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-namespace-identity-121.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-namespace-identity-121.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
