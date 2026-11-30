@@ -61802,15 +61802,53 @@ the phase approval, then submit the next phase when review-ready.
 **Commit Boundary / Rollback.** Preserve original strategy inputs, sizing/parameters and
 every pilot arm. Revert to the qualified named protection policy for future runs.
 
+<a id="oma-09-11-goal"></a>
+#### OMA-09 through OMA-11 — Shared portfolio, risk and SDK goal approval
+
+**Status and goal.** `PROPOSED / AWAITING_OWNER_APPROVAL` for
+`oma-09-11-portfolio-risk-sdk`. The [approval package](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md)
+defines one approval, W1–W7 and the fixtures, owners and limits for three phase exits.
+Execution depends on the [OMA-06–08 closeout](#oma-06-08-goal). Follow the
+[detailed guide](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma16)
+and [acceptance register](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17)
+with phase-qualified evidence and namespaced acceptance IDs.
+
+| Stage | Proposed exit and dependency |
+| --- | --- |
+| Entry | Verify all three conditional-execution exits, closeout receipts, exact OMA source, direct and sdist-derived core roles and native derived from Q121 `/112` (`320cc4a80213502a13287531f893ad76754d2fe2`). Recheck import origin, ABI, predecessor refusal and cold restore. |
+| [OMA-09](#oma-09) | Account and package eligibility, contention and committed reconciliation through signed readback. Requires OMA-03/04/06/07/08, applicable OMA-05 and Q121-04/11/12/14. [Scope, WPs and exit](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md#goi-oma-09) |
+| [OMA-10](#oma-10) | Risk trigger to cancel/partial/stall/terminal accounting on supported channels. Follow OMA-09 and verify OMA-03/04/07, applicable OMA-05/09 and Q121-05/07/12. [Scope, WPs and exit](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md#goi-oma-10) |
+| [OMA-11](#oma-11) | Stable SDK, typed opt-ins, canonical metrics/telemetry and causal WFO/RI/APF reads with default-off counters. Follow OMA-09/10 and verify applicable Q121-13…16 and RI reader contracts. [Scope, WPs and exit](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md#goi-oma-11) |
+| Goal closeout | Three phase exits, exact source/two-wheel regression, affected readback, retained evidence, verified cleanup and local commits. Submit [OMA-12](#oma-12) for independent review separately. |
+
+**Approval boundary and resources.** One approval admits in-scope implementation,
+gap repair and affected regression for all three phases once dependencies pass.
+Keep the producer base at `/112`, profiles and data rights within the named tuple,
+and existing SDK and economic owners. The proposal allows 20 hours, one serial
+worker, up to 2 GiB test RSS, 4 GiB offline build RSS, 2 GiB peak stage scratch,
+472 MiB total newly retained evidence and a 5 GiB free reserve beyond each lane
+estimate. A changed base, additional rights or scope, unqualified external
+evidence, extra resources, cross-branch integration and promotion require their
+own decisions. [Budget and approval text](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md#duyet-goal)
+
+**Journal and review.** Recheck Q121 and RI across files, symbols, clock/schema,
+population and rights before each phase, shared edit and commit. Report each
+phase, preserve failed attempts, append JSON and Markdown receipts, and follow
+the [journal contract](#oma-journal-contract) and [cleanup gate](#oma-resource-cleanup).
+Link each open item to owner, impact, actual evidence and closure test. Complete
+in-scope remedies under the same approval. Mandatory unresolved gates keep the
+phase open. Preserve the exact candidate, raw outcomes and rollback artifacts.
+
 <a id="oma-09"></a>
 #### OMA-09 — Shared portfolio and multi-leg feasibility
 
-**Status.** PLANNED / NOT_STARTED. Await explicit phase approval and the listed dependency gates.
+**Status.** PLANNED / NOT_STARTED. Await [goal approval](#oma-09-11-goal) and its
+closeout dependency.
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
-exact base/candidate, deliverable, profiles, input rights, test roster and
-CPU/RSS/time/disk budgets. Record the approval and scratch inventory in the phase
-journal.
+scope in the [approval package](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md#goi-oma-09).
+Bind the exact closeout candidate, profiles, input rights, test roster and budget.
+Record the approval and scratch inventory in the phase journal.
 
 **Goal.** Make shared account, multi-leg and hedging feasibility observable at the
 correct physical scope from admission through settlement.
@@ -61879,12 +61917,13 @@ signed ledgers. Already-committed fills and obligations retain their provenance.
 <a id="oma-10"></a>
 #### OMA-10 — Risk actions, liquidation and terminal state
 
-**Status.** PLANNED / NOT_STARTED. Await explicit phase approval and the listed dependency gates.
+**Status.** PLANNED / NOT_STARTED. Await [goal approval](#oma-09-11-goal) and
+the OMA-09 exit.
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
-exact base/candidate, deliverable, profiles, input rights, test roster and
-CPU/RSS/time/disk budgets. Record the approval and scratch inventory in the phase
-journal.
+scope in the [approval package](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md#goi-oma-10).
+Bind the exact OMA-09 exit candidate, profiles, input rights, test roster and budget.
+Record the approval and scratch inventory in the phase journal.
 
 **Goal.** Apply risk recovery and terminal accounting at the actual decision, execution
 and settlement clocks for each selected channel.
@@ -61955,12 +61994,13 @@ artifact by identity. Preserve all completed postings and deficit evidence.
 <a id="oma-11"></a>
 #### OMA-11 — SDK, telemetry and research integration
 
-**Status.** PLANNED / NOT_STARTED. Await explicit phase approval and the listed dependency gates.
+**Status.** PLANNED / NOT_STARTED. Await [goal approval](#oma-09-11-goal) and
+the OMA-09/10 exits.
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
-exact base/candidate, deliverable, profiles, input rights, test roster and
-CPU/RSS/time/disk budgets. Record the approval and scratch inventory in the phase
-journal.
+scope in the [approval package](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md#goi-oma-11).
+Bind the exact OMA-10 exit candidate, profiles, input rights, test roster and budget.
+Record the approval and scratch inventory in the phase journal.
 
 **Goal.** Expose optional OMA behavior on existing public endpoints with canonical
 results, default performance and research causality preserved.
