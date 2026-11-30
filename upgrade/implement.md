@@ -67979,6 +67979,21 @@ original evidence, RI-F and release gates stay open.
 [Report](../docs/upgrades/ri/ri-full-closure-p12-review-register-106.md) ·
 [Register receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-106.json)
 
+**Phase 1 /107 recorded cumulative confirmation handoff.** RI
+authenticated `bb3b74d`, its four Python and nine Rust changes and
+the new native ELF. Each producer role passed 230 cases, including
+the same 23 test IDs that failed in the /106 broad audit. RI
+verified three stored checkpoint packets, three inherited fills
+and zero suffix fills per packet. The exact custody projection has
+540,265 keys and the same 15,991 inherited gaps. The handoff
+rehashed 151 files with zero staging and no new execution.
+OMA has integrated /106 and the /107 Q121 plan merges cleanly
+with both branches. The RI/OMA append and attribute overlaps keep
+their in-memory resolution. Q121 owns recorded receipts and
+financial correction authority. RI owns the /107 consumer checks.
+[Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-confirmation-107.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-confirmation-107.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
