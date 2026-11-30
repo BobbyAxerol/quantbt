@@ -68324,7 +68324,7 @@ worktree edit and RI campaign economics also share `reduce_ledger`.
 Q121 owns the canonical reducer and RI owns downstream parity.
 That checkpoint proposed /103 for OMA.
 
-**Current coordination snapshot, 30 November 2026 UTC.** Q121
+**Earlier coordination snapshot, 30 November 2026 UTC.** Q121
 terminal /107 is `bb3b74d`. Its worktree has owner changes for /108.
 RI `fcdc7cd` qualifies the scoped /107 consumer on composed
 `6ece518`. OMA `2afa445` has approved /106 integration, installed
@@ -68338,6 +68338,25 @@ account and canonical metrics. OMA owns the feasibility/profile
 bindings and acceptance oracle. RI owns the scoped readers and
 parity. Record the three worktree checkpoint, any working overlap,
 owner and affected checks again before a shared edit, sync or commit.
+
+**Coordination checkpoint through Q121 /110.** Q121 sealed
+`ec558eaa43bf092ff3f4e4d45c54a99893506428`. The producer worktree has
+pending `/111` grouped recorded orders, lifecycle and receipt changes.
+RI `fcb536e` binds /110 on a separate composed candidate. OMA
+`11e7aa8` keeps its existing worktree, has integrated Q121 /109 via
+`03b49ee` and proposes the /109 F2 runtime and cold-restore gate.
+Use the OMA worktree for the next OMA session. Consider /110 or a
+later sealed Q121 successor through an explicit source-impact review.
+
+The Q121–RI and Q121–OMA plan previews include the pending /111 plan
+section and merge cleanly. RI–OMA has one plan append hunk and one
+guide attribute hunk. The trial section join preserves the Q121 map,
+RI goal and handoff, and OMA F1/F2 anchors. Both RI and OMA guide
+attributes belong in any approved combined tree. Q121 owns grouped
+recorded execution, ledger and receipt production. OMA checks profile
+and runtime oracles. RI checks consumers, population and chronology.
+Recheck all three worktrees before an affected commit or sync, record
+the owner order and rerun affected gates on the approved tuple.
 [Branch summary, coordination and OMA prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
 
 <a id="ri-owner-closure-22"></a>

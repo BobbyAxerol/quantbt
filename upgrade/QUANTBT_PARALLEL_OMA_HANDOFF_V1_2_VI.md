@@ -1,179 +1,168 @@
 # Bàn giao song song QuantBT Q121, RI và OMA V1.2
 
-Ngày đối chiếu 30/11/2026 UTC. Các SHA dưới đây ghim bằng chứng tại thời
-điểm kiểm tra. Đọc lại refs và trạng thái worktree khi mở session hoặc
-chuẩn bị thay đổi hợp đồng dùng chung.
+Snapshot Git ngày 30/11/2026 UTC. Các SHA xác định nội dung đã đối chiếu trước
+commit cập nhật handoff này. Đọc lại refs và trạng thái worktree trước khi mở
+scope, đồng bộ nền hoặc commit thay đổi dùng chung.
 
 ## 1. Nhánh, worktree và nền tích hợp
 
-| Chương trình | Nhánh và worktree | Mốc đối chiếu |
+| Chương trình | Nhánh và worktree | Mốc đã kiểm |
 | --- | --- | --- |
-| Regime Intelligence V1.2 (RI) | `feat/regime-intelligence-v1.2` · `/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2` | `fcdc7cd36d43620ebb0ad980dee171803df99e53` trước cập nhật handoff. Ứng viên RI ghép với Q121 /107 là `6ece518d7f7d9bf9df714be6c12039d65cc96edf`, tách khỏi tip phát triển RI. |
-| QuantBT 1.2.1 (Q121) | `feat/v1.2.1-economics-apf` · `/root/bobby/pool_alpha/quantbt` | Terminal /107 `bb3b74dfae594f21b8a58f73ca5733f31cbd102a`. Thấy thay đổi của owner cho /108 trong worktree tại lúc kiểm tra. |
-| OMA Institutional Exchange Simulation V1.2 | `feat/oma-institutional-simulation-v1.2` · `/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2` | `2afa445e68e68334dd593e313a91aace92cfd76e` ghi nghiệm thu C và đề xuất D1. Merge `8e6d84c79f5224af1aecbcdc96b9d9b7325e9163` đã tích hợp Q121 /106 `ea03f7aa4b909f406fccc6c8e7ed246fbe825d72`. |
+| QuantBT 1.2.1 (Q121) | `feat/v1.2.1-economics-apf` · `/root/bobby/pool_alpha/quantbt` | Terminal `/110` tại `ec558eaa43bf092ff3f4e4d45c54a99893506428`. Worktree đang có thay đổi của owner cho `/111`, gồm source, test và unified plan. |
+| Regime Intelligence V1.2 (RI) | `feat/regime-intelligence-v1.2` · `/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2` | Tip trước cập nhật `fcb536e905048b2f08250b1e227bec87d716693f`. Ứng viên RI ghép riêng trên Q121 `/110` là `0ba2b233e21601e4de978a5763d01e2f56372166` theo receipt. Hai file forecast Phase 9 đang sửa trong worktree. |
+| OMA Institutional Exchange Simulation V1.2 | `feat/oma-institutional-simulation-v1.2` · `/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2` | Tip `11e7aa8bdeb445478dd6c7498da34fd9e1814d3e`, worktree sạch. F1 đã tích hợp Q121 `/109` bằng merge `03b49eeecb2be20cb8bbe78f88211b69238bc45e`. |
 
-Worktree detached `upgrade/local/q121-16-7-owner-followup` là lane
-hỗ trợ Q121-16.7. Worktree gốc là đầu mối producer. Mỗi nhánh có
-bản `upgrade/implement.md` riêng. Dùng bản tại đúng worktree để xem
-tiến độ và `git show <SHA>:upgrade/implement.md` để kiểm chứng mốc đã
-commit. Lịch sử handoff bắt đầu ở `5216252`.
+**Mở session OMA tại worktree OMA hiện có.** Nền thực hiện F2 do OMA đề xuất
+là `/109` tại `1bbaffb1bc8f74ee36f225edde0a76606d7050c5`, cũng là tổ tiên
+chung của Q121 và OMA tại snapshot này. Nền producer mới nhất đã chốt là
+Q121 `/110`, dùng để đánh giá tác động và trình phương án đồng bộ nếu cần.
+Giữ lịch sử OMA và dùng RI để kiểm hợp đồng phía đọc. Nếu có lý do cần một
+nhánh mới tinh, lấy SHA Q121 đã chốt và được maintainer chỉ định. Tại
+snapshot này ứng viên producer cho trường hợp đó là `/110`.
 
-**Mở session OMA tại worktree đã có và tiếp tục trên nhánh OMA hiện
-tại.** Nền producer đề xuất cho lần đồng bộ kế tiếp là Q121 /107
-`bb3b74dfae594f21b8a58f73ca5733f31cbd102a`, qua D1 đã ghi trong plan
-OMA. Q121 /106 là tổ tiên chung trực tiếp của OMA và Q121 tại các mốc
-trên. Tổ tiên chung của RI và mỗi nhánh kia là
-`353fa519fdd9aaa49270c758d783a00d9a39d949`. Dùng SHA này để so
-lịch sử phân kỳ. Ưu tiên lịch sử riêng của OMA trên nền Q121 và dùng
-RI để kiểm hợp đồng phía đọc. Nếu Q121 xuất bản terminal mới, kiểm
-phạm vi và artifact trước khi trình một thay đổi nền khác.
+Tổ tiên Git chung của RI với mỗi nhánh kia là
+`353fa519fdd9aaa49270c758d783a00d9a39d949`. RI ghép source Q121 trong lane
+kiểm chứng riêng nên phải đọc cả receipt để biết producer nào đã được
+kiểm trên ứng viên RI. Worktree detached
+`upgrade/local/q121-16-7-owner-followup` là lane hỗ trợ Q121-16.7. Đọc
+`upgrade/implement.md` tại đúng worktree và dùng
+`git show <SHA>:upgrade/implement.md` để kiểm phần đã commit.
 
 ## 2. RI — Mục tiêu, tiến độ và phạm vi còn lại
 
-Goal đã duyệt `ri-full-closure-12x5` gồm 12 phase và 60 bước.
-Mục tiêu là đưa facts của tài khoản, trial và quyết định vào bốn luồng
-của guide §11.1 theo quyền, nguồn gốc và cutoff. RI-Q tạo Quick
-attribution và dossier. RI-R phân tích trial đóng băng và tập ứng viên
-chung. RI-F đánh giá forward và xác nhận độc lập. RI-P dùng APF để
-đánh giá đóng góp, rủi ro và chính sách phân bổ. Q121 cung cấp
-facts của execution/account, owner WFO giữ evaluator và lịch, RI
-chịu trách nhiệm về cách nối bằng chứng, tính toán và kết luận phía đọc.
+Goal đã duyệt [`ri-full-closure-12x5`](implement.md#ri-full-closure-12x5)
+gồm 12 phase và 60 bước. Mục tiêu là đưa facts của account, trial và quyết
+định vào bốn luồng của guide theo provenance, quyền và cutoff. RI-Q làm
+Quick attribution và dossier. RI-R phân tích trial đóng băng và tập ứng
+viên chung. RI-F đánh giá forward và chuẩn bị xác nhận độc lập. RI-P dùng
+APF để đánh giá đóng góp, rủi ro và phân bổ. Q121 cung cấp facts từ
+execution/account. WFO sở hữu evaluator và lịch. RI sở hữu nối bằng chứng,
+phép tính và kết luận phía đọc. [RI Guide §11.1](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#v12-delivery)
 
-| Phase goal | Track và tiến độ đã có | Phần còn mở |
+| Phase goal | Phần đã có và liên kết guide RI V1.2 | Phần còn mở |
 | --- | --- | --- |
-| 1 | RI-01/12. Có map source, 31 thao tác guide, 40 mục V1.1 và A01–A16. Xác thực producer /107 tại `e7fab96`. | Originals A01/A04/A06, `INT-02` và `V11-01` trên tuple cuối. |
-| 2 | RI-02/12. Handoff /107 kiểm projection 540.265 đường dẫn. | Custodian khôi phục nội dung gốc hoặc xác nhận disposition cho 15.988 đường dẫn thiếu và 3 đường dẫn đổi. |
-| 3 | RI-02/03. Quick clock, cutoff, tape bất biến dựa trên quy tắc, kiểm forecast theo phạm vi. | `TAG-08` giữ disabled; kiểm causality và bảo toàn clock trên candidate cuối. |
-| 4 | RI-04. Quick attribution, returns, episode, các profile flow/FX/canonical growth đã kiểm. | Profile native cash flow, funding, FX rộng hơn và kiểm dependency bị ảnh hưởng. |
-| 5 | RI-05. Có chẩn đoán exposure, transition, chi phí và recovery theo population đã kiểm. | Bằng chứng native account/observer, layer gắn actual fill, terminal population và stale extrema. |
-| 6 | RI-06/07/08. Có frozen common bank, geometry, lát cắt cross-fit và Mode 4/5. | Capture → request → trial → result, nhãn mature theo cutoff, policy/activation thực, cross-fit nhiều block và độ bất định refit. |
-| 7 | RI-09/10. Có APF read-side, resource/capacity và dossier theo phạm vi. | Cặp slot/policy cùng vốn, horizon và chi phí, multi-timeframe `INT-09` và no-midboarding `ALC-05`. RI-10 giữ `PLAN_ONLY`. |
-| 8 | RI-07/08/10. Đã đăng ký các đề xuất workload có giới hạn và quyền cần xin. | Từng replay/optimizer chỉ thực hiện sau khi xác định archive thiếu và có duyệt riêng. |
-| 9 | RI-12. Có frozen reducer, catalog, APF index và các giới hạn đầu vào đã đo. | Chính sách duplicate key/pointer, bộ nhớ parse/output, Mode 1/4/5 và reactive/native workload với tập output tương ứng. |
-| 10 | RI-11. Có dossier trên bản cài và sáu bàn giao pilot theo phạm vi. | Originals, kết quả family/interaction và nghiệm thu usability độc lập. |
-| 11 | RI-F. Protocol đóng băng, đã rehearse local. | 10 binding holdout, người duyệt độc lập và quyền xem. Hiện **0 lần xem, 0 lần đọc outcome độc lập**. |
-| 12 | RI-12. /106 có APF Parquet, response parity và rollback /99. /107 có ứng viên ghép, sdist, hai wheel giống byte, 83 ca trên mỗi trong ba vai trò và 4 phép kiểm descriptor hiện hành/liền trước. | Native/runtime và cold có phạm vi trên tuple cuối, originals, 29 signoff, CI, merge và phát hành. |
+| [1](implement.md#ri-full-closure-p01) | RI-01/12. Source binding cho 31 thao tác guide, 40 mục V1.1 và A01–A16. `fcb536e` cập nhật source binding theo `/110`. [§11–12](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s11) | Original A01/A04/A06. `INT-02` và `V11-01` trên ứng viên cuối. |
+| [2](implement.md#ri-full-closure-p02) | RI-02/12. `6c71d96` kiểm custody và 540.545 đường dẫn qua `/110`. [§2](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) | Custodian khôi phục originals hoặc có disposition cho 15.988 đường dẫn thiếu và 3 đã đổi. |
+| [3](implement.md#ri-full-closure-p03) | RI-02/03. `625994e`, `c7b4bc7` đưa vào preflight, clock, cutoff và tape bất biến. Đã kiểm provider/forecast theo phạm vi. [§3](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s03) | `TAG-08` được giữ disabled. Kiểm lại clock, retention và causality trên ứng viên cuối. |
+| [4](implement.md#ri-full-closure-p04) | RI-04. `852f9f5` đưa vào attribution, conditional returns và episode. Đã kiểm một số profile flow, FX và canonical growth. [§4](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s04) | Native cash flow, funding và FX ngoài các profile đã kiểm. |
+| [5](implement.md#ri-full-closure-p05) | RI-05. `60e75e8` đưa vào exposure, transition, cost và recovery trên population đã kiểm. [§5](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05) | Native account/observer, liên kết actual fills, terminal population và stale extrema. |
+| [6](implement.md#ri-full-closure-p06) | RI-06/07/08. `c2cebd8` có frozen common bank và panel. `ea926ab` có cặp Mode 4 development. `f0280c0` kiểm Mode 5 continuous readback. [§6–7](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s06) | Capture → request → trial → result, nhãn đã mature theo cutoff, activation/actual policy rộng hơn và độ bất định khi cross-fit nhiều block. |
+| [7](implement.md#ri-full-closure-p07) | RI-09/10. `86487cc`, `0f51afc` có APF và causal allocation plan, kèm evidence gate. [§8](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08) | RI-10 giữ `PLAN_ONLY`. Cần cặp slot/policy cùng vốn, thời hạn và chi phí, multi-timeframe `INT-09` và no-midboarding `ALC-05`. |
+| [8](implement.md#ri-full-closure-p08) | RI-07/08/10. Có ba đề xuất workload development được khoanh phạm vi. [§7–8](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) | Chốt archive, run ID, artifact và output cap trước khi xin duyệt từng replay hoặc optimizer cần thiết. |
+| [9](implement.md#ri-full-closure-p09) | RI-03/06/08/12. Có frozen reducer, catalog, APF index và giới hạn đầu vào đã đo. Tối ưu bộ nhớ forecast đang ở worktree. [§10](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10) | Nghiệm thu patch forecast, chính sách duplicate key/pointer, bộ nhớ parse/output và workload Mode 1/4/5, reactive/native có cùng output. |
+| [10](implement.md#ri-full-closure-p10) | RI-11. `c3e9691`, `649c06d` có Quick/Research dossier, Python/CLI và sáu handoff pilot theo phạm vi. [§9](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s09) | Original family/interaction outcomes và nghiệm thu usability độc lập. |
+| [11](implement.md#ri-full-closure-p11) | RI-F. Protocol đóng băng, đã tập dượt local. **0 lần xem và 0 lần đọc outcome độc lập.** [§7](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) | 10 binding holdout, quyền, operator và reviewer độc lập trước khi trình duyệt một lần xem. |
+| [12](implement.md#ri-full-closure-p12) | RI-12. `5f3ce37`, `538c17a`, `c267eef` ghi composition, kiểm cài đặt và reconciliation `/110`. [§12–13](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) | Bằng chứng original và 29 signoff, native/workload bị ảnh hưởng trên ứng viên cuối, CI, merge và phát hành. |
 
-Có checkpoint local cho cả 12 phase. Register đã commit qua /106 có
-216 yêu cầu, 120 biên nhận và 707 đối chiếu. 210 mục có bằng chứng
-trong phạm vi, sáu mục chưa xác lập gồm `TAG-08`, `ALC-05`, `INT-02`,
-`INT-09`, `V11-01` và `V11-16`. Handoff, build và kiểm cài đặt /107 có
-biên nhận riêng. Roster runtime tài chính/native RI đầy đủ gần nhất
-theo register là /99. Trên /107, toàn bộ hash dependency được quan sát
-ở phép chạy APF /106 trùng khớp. Biên nhận APF chạy thật vẫn thuộc /106.
-[Unified plan RI](implement.md#ri-full-closure-12x5) ·
-[Guide RI §11.1](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#v12-delivery) ·
-[Owner và quyết định](implement.md#ri-full-closure-owner-decisions) ·
-[Register /106](../docs/upgrades/ri/ri-full-closure-p12-review-register-106.md) ·
-[Biên nhận cài đặt /107](../docs/upgrades/ri/ri-full-closure-p12-installed-cumulative-confirmation-107.json) ·
+Cả 12 phase có checkpoint hoặc exit local. Register `/110` có 216 yêu cầu,
+142 receipts và 909 đối chiếu, gồm 210 mục có bằng chứng theo phạm vi và
+sáu mục chưa xác lập (`TAG-08`, `ALC-05`, `INT-02`, `INT-09`, `V11-01`,
+`V11-16`). RI xác minh lại exact core artifacts từ `/109` vì 830 package
+inputs và 35 fixtures giữ nguyên. Bộ 156 case mỗi vai trò giữ mốc chạy
+`/109`. Phép kiểm mới trên `/110` là 24 quyết định ingress V1/V2 ở bốn
+cặp core/native, trước khi tạo phiên native. Đóng tiếp theo thứ tự
+originals/custody, workload thực sự cần thiết, screening/usability và
+RI-F theo quyền, rồi frozen tuple và delivery. [Register /110](../docs/upgrades/ri/ri-full-closure-p12-review-register-110.md) ·
+[Guide acceptance register](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#v12-acceptance) ·
+[Owner gates](implement.md#ri-full-closure-owner-decisions) ·
 [Protocol RI-F](../docs/upgrades/ri/ri-confirmation-protocol.json)
 
 ## 3. Q121 — Mục tiêu, tiến độ và phạm vi còn lại
 
-Q121 V1.4 giữ 16 phase và 96 work packages gốc. Mục tiêu là cung cấp
-economics nhất quán cho order, account, fill, package nhiều chân,
-metrics và APF trên các endpoint được hỗ trợ. Guide §33 và §43 ánh xạ
-các phase, yêu cầu và delta V1.4. Phase 01–07 đặt nền typed contracts,
-FFI, ledger, funding, product và margin. Phase 08–12 phụ trách order,
-liquidity, lifecycle và Arb. Phase 13–15 nối APF, WFO và metrics.
-Phase 16 giữ qualification của source, bản cài và release candidate.
-Unified plan ghi nghiệm thu local theo phạm vi, với cost review ở
-Q121-03, disposition hiệu năng ở Q121-15 và các profile vẫn có giới
-hạn theo phase.
+Q121 V1.4 giữ 16 phase, 96 work packages và 310 acceptance records. Mục
+tiêu là economics nhất quán cho order, fill, account, package nhiều chân,
+metrics, APF và WFO trên các public routes được hỗ trợ. Guide §33 là phase
+map. §36–42 bổ sung handoff/risk, khớp lệnh, atomicity, causality, public
+integration và verification. §43 gắn các yêu cầu bổ sung vào 16 phase.
+Đọc guide và plan tại worktree gốc. [Q121 Guide §33](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#chapter-33) ·
+[Q121 Guide §43](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#chapter-43)
 
-| Phạm vi trong guide | Minh chứng trong commit | Phần còn mở |
+| Phạm vi Q121 V1.4 | Commit và bằng chứng theo lát cắt | Phần còn mở |
 | --- | --- | --- |
-| Q121-08–10 · Orderbook, matching, lifecycle | `1f159c5` depth epoch theo tick/band, `45817ef` signed replenishment, `c66928d` depth quote FOK, `9ebc46e` freshness và atomicity. `ea03f7a` (/106) gắn modeled IOC/FOK vào match event và receipt clock riêng. | Queue/latency và calibration, venue profile, partial/async ngoài các tuple đã kiểm. |
-| Q121-03/15/16 · Rust, FFI, WFO | `9141dd8` target-WFO parity, prefix và snapshot ownership, `14b4760` FFI của package trên wheel, `1be353f` recorded-policy native. /107 có capability và mixed-native guard tương ứng. | R04 đối chiếu output/scoring/work của whole public WFO, R05 strict `INCONCLUSIVE`, R07 ownership/applicability, R08 final artifact/handoff. |
-| Q121-11/12 · Arb package, spread, RFQ, hedge | `ce4068a` harden package, `6f67fa3` package execution và FFI hold, `7ff1fe9` outcome của spot conversion từ fill sở hữu. | Từng profile cho family, native spread/RFQ, hedge/margin, thanh khoản và toàn bộ joined account. |
-| Q121-04–07/13–15 · Metrics và endpoint | `7b45d1e` native executed outcomes vào official metrics, `ac2bbc1` kiểm accounting/matching cross-endpoint, `7b10c5e` giữ signed PnL/cost, `1bbbcbf` chốt cash ngay trước đầu cửa sổ inclusive. | Outcome population và restore tổng quát, FX/funding/hedge ngoài các profile đã chứng minh, performance theo workload và output tương ứng. |
-| Q121-16.7/16.8 · Nghiệm thu cuối | Follow-up 16.1–16.6 có disposition local được chấp nhận. /107 `bb3b74d` giữ zero-delta confirmation và correction của fill gốc. Mỗi vai trò source/direct/sdist-built qua 230 ca, gồm 23 test ID từng lỗi trên /106. | 16.7 và 16.8 vẫn mở. Tiếp tục đóng correctness, portfolio margin, partial execution, async, FX, hedge, checkpoint và các yêu cầu final manifests/docs/privacy/migration. CI, merge, phát hành cần duyệt riêng. |
+| 01–07 · Typed contracts, Rust/FFI, ledger, funding, product, margin | `9141dd8` kiểm native target-WFO/FFI, prefix và snapshot ownership. `ec558ea` (/110) xử lý nguyên tử nhóm correction và điều chỉnh reserve tại native account. | General account/import/restore, margin, FX, hedge và hồ sơ cost/ownership theo profile. |
+| 08–10 · Order, orderbook, liquidity và matching | `45817ef` kiểm signed depth replenishment. `9ebc46e` kiểm freshness và quote FOK. `ea03f7a` gắn IOC/FOK vào match/receipt clock. `d0c44df` và `1bbaffb` đối soát correction đang working và restatement lịch sử. | Calibrated queue/latency, venue/fidelity, partial/async rộng hơn. `/111` đang thêm public grouped recorded orders, lifecycle và client receipt. |
+| 11–12 · Arb package, spread, RFQ và hedge | `ce4068a` harden package. `6f67fa3` kiểm package execution và giữ FFI capacity holds. `14b4760` kiểm package FFI trên exact wheel. `7ff1fe9` nối cash conversion từ actual fill của package. | Từng family/profile của package, native spread/RFQ, hedge/margin, shared liquidity và joined account. |
+| 13–15 · APF, WFO, metrics và public routes | `7b45d1e` nối native executed outcomes vào official metrics. `ac2bbc1` kiểm accounting/matching giữa endpoint. `7b10c5e` giữ signed PnL/cost. `1bbbcbf` sửa opening-cash boundary trong report inclusive. | Whole public WFO matching, outcome/restore tổng quát và R05 numerical `INCONCLUSIVE` theo disposition hiện hành. |
+| 16 · Acceptance và artifact | 16.1–16.6 có disposition local được chấp nhận trong phạm vi. `/110` ghi 398 ca installed, Rust 1.039 library + 47 product + 6 recorded-order ca đạt và sáu checkpoint readback sẵn có. | 16.7/P0–P3 và 16.8 còn mở. Chốt correctness và applicability trên các profile đã chọn, final manifests, privacy, migration, docs, handoff và các quyết định release. |
 
-Xem bản `upgrade/implement.md` tại worktree Q121, phần phase map và
-Q121-16.7/16.8. Dùng `docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md`,
-`GENERAL_COMPLETION_REQUIREMENTS.md`, `OHLCV_EXECUTION_MATRIX.md` và
-`SESSION_HANDOFF_2026_11_24.md` trên chính nhánh Q121 để đối chiếu
-trạng thái, profile và hồ sơ nghiệm thu.
-/108 là phần đang được owner kiểm chứng tại snapshot. Lần chọn nền
-tiếp theo phải xác định commit, receipt và phạm vi liên quan.
-[Guide Q121 V1.4 §33](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#chapter-33) ·
-[RI xác thực terminal Q121 /107](../docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-confirmation-107.md)
+Tra tại worktree Q121 theo `upgrade/implement.md#q121-phase-map`,
+`#q121-16-7` và `#q121-16-8`. Các hồ sơ cùng nhánh nằm dưới
+`docs/upgrades/q121-16/`, bắt đầu từ `CURRENT_ACCEPTANCE_STATUS.md`,
+`GENERAL_COMPLETION_REQUIREMENTS.md`, `OHLCV_EXECUTION_MATRIX.md`,
+`SESSION_HANDOFF_2026_11_24.md` và `ATOMIC_FINANCIAL_CORRECTIONS_REPORT.md`.
+Đọc bản commit `/110` khi kiểm bằng chứng đã chốt. Các mục `/111` trong
+plan và handoff Q121 hiện là nội dung worktree đang làm.
 
-## 4. OMA — Đã có gì và bắt đầu ở đâu
+## 4. OMA — Điểm vào session và trạng thái
 
-Guide `QBT-OMA-UPGRADE-V1.2` đã được track trong worktree OMA tại
+Guide `QBT-OMA-UPGRADE-V1.2` đã có tại worktree OMA, đường dẫn
 `upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md`.
 SHA-256 `931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e`.
-Guide §16.3, §17 và §19 gắn 12 track, 84 work packages và 188 yêu cầu
-vào kế hoạch và gates. Đọc guide tại chính worktree OMA, kèm
-`upgrade/implement.md` từ mục OMA và
+Guide §14–15 giữ SDK và runtime contracts. §16–19 gắn 12 OMA track,
+84 work packages và 188 requirement records vào gates. Q121 giữ 16 phase
+và RI giữ 12 track riêng. Đầu mối tại worktree OMA là
+`upgrade/implement.md#oma-institutional-exchange-simulation-v12` và
 `docs/upgrades/oma/oma-01-report.md`.
 
-- `8bd3491` đăng ký worktree và cleanup. `de82b20` làm source
-  binding và census. `ef2424a` hoàn thiện kế hoạch cho 12 track.
-  Census ghi 17 method, 35 symbol, 22 tham chiếu test và 12 fixture
-  synthetic. BAR1M vẫn cần binding tùy chọn vào public route hiện hữu.
-- `8e6d84c` tích hợp nguồn Q121 /106. `8ab79ce` ghi nghiệm thu
-  A/B, gồm bốn cấu hình cài kiểm origin, SDK, ABI, stream V2 và
-  current/predecessor guard ở phạm vi trước khi tạo phiên native.
-- `2afa445` hoàn tất Action C đọc tĩnh trên nền OMA /106. C dùng
-  /107 để định phạm vi ảnh hưởng tới confirmation, reject, correction,
-  checkpoint và consumer. Biên nhận ghim 26 digest, năm nhóm route
-  và năm file test. Journal đề xuất D1 tích hợp source /107.
-  OMA-01 toàn phạm vi còn mở.
-- Ba cổng còn lại cần đúng owner và bằng chứng. Dynamic Grid cần
-  source, params, data grant và trace original D0 hoặc disposition
-  được chấp thuận. Venue/comparator cần profile OKX/Binance hiệu lực
-  theo ngày và Nautilus source/wheel/license cho giao hợp đồng.
-  Active recorded/runtime và restore cần định danh bộ artifact và
-  được duyệt theo phạm vi riêng. OMA-02 có quyết định mở phase riêng.
+- `8bd3491` mở worktree trên Q121 `/102`. `ef2424a` hoàn thiện plan 12
+  track. `8ab79ce` lưu A/B với installed pre-session proof cho `/106`.
+- `352de2b` nghiệm thu D2 runtime và cold restore theo phạm vi `/107`.
+  `1bbaffb` là Q121 producer của `/109`. `03b49ee` đưa đúng source này
+  vào OMA. F1 tại `11e7aa8` ghi 106 pin được kiểm lại, capability
+  `order_recorded_cumulative_restatement_v2` và rollback về nền `/107`.
+- F2 hiện là đề xuất trên `/109` cho 50 case mỗi vai trò source/direct/
+  sdist-built, ba predecessor V2 refusals và sáu cold restores. Đọc
+  `upgrade/implement.md#oma-01-action-f2-109`. Trình duyệt F2 với đúng
+  artifacts/packets, hoặc xin chọn lại nền bằng impact review nếu Q121 có
+  terminal thích hợp hơn. `/110` hiện là bằng chứng so sánh account-layer.
+- OMA-01 còn original Dynamic Grid, nguồn policy lịch sử OKX/Binance,
+  Nautilus source/wheel/license cho phần common contract và F2. OMA-02
+  có scope và quyết định mở phase riêng.
 
-Nếu maintainer duyệt D1, tích hợp terminal /107 lên nhánh OMA hiện
-có theo lịch sử đã ghi và kiểm lại source/ABI cùng ba unified plan.
-Giữ /106 A/B làm biên nhận và mốc rollback. Duy trì SDK ổn định,
-BAR1M opt-in trên route hiện có và ba phạm vi valuation, execution/risk,
-diagnostics theo guide. OKX giữ thẩm quyền cho policy OKX, Binance
-là profile thứ hai, Nautilus là tham chiếu kiến trúc/lifecycle và
-differential trong giao hợp đồng.
+Mục tiêu OMA là định nghĩa feasibility và venue/risk policy rồi nối
+vào public SDK, matcher, ledger và outcome producers hiện hành. Chuỗi
+trigger, admission, match, posting và receipt có clock riêng. Actual
+fill, reject, missed fill, partial, liquidation, debt và failure cần
+đi đúng sổ. BAR1M là tùy chọn độ phân giải trên route hiện có. Legacy
+default và lịch chiến lược giữ contract đã đăng ký. OKX là authority
+cho policy OKX, Binance là venue profile thứ hai, NautilusTrader dùng
+cho kiến trúc, lifecycle và differential ở phần hợp đồng chung.
 
 ## 5. Giao thức phối hợp ba nhánh
 
-| Cặp mốc đã đối chiếu | Phần giao Git và kết quả ghép thử |
+| Cặp đã đối chiếu | Kết quả ghép ba chiều và tác động đang làm |
 | --- | --- |
-| Q121 /107 ↔ RI `fcdc7cd` | `upgrade/implement.md` và `src/quantbt/metrics/reporting/ledger.py` ghép ba chiều sạch. Unified plan Q121 có chỉnh sửa đang làm và bản RI guide chưa track bên Q121 cùng hash với RI. |
-| Q121 /107 ↔ OMA `2afa445` | Chỉ giao `upgrade/implement.md` trên committed tips từ /106. Ghép plan thử sạch và giữ section OMA, gồm Action C và D1. Chụp lại phần Q121 đang làm ở checkpoint tiếp theo. |
-| RI `fcdc7cd` ↔ OMA `2afa445` | Ledger ghép sạch. Có một hunk conflict ở phần thêm cuối `upgrade/implement.md` và một hunk ở `.gitattributes`. Cách ghép đã thử giữ kế hoạch Q121+RI, chèn nguyên section OMA theo anchor, giữ mỗi thuộc tính guide đúng một lần. Các anchor mẫu kiểm được duy nhất cùng mục Q121 /107. |
+| Q121 `/110` ↔ RI `fcb536e` | `upgrade/implement.md` và `src/quantbt/metrics/reporting/ledger.py` ghép sạch. Plan thử giữ thêm mục `/111` đang làm. Bản RI guide untracked ở Q121 có bytes trùng bản RI tracked. Hai file forecast RI không giao path Q121. |
+| Q121 `/110` ↔ OMA `11e7aa8` | Path hai phía cùng sửa là `upgrade/implement.md`. Ghép sạch trên nền `/109`, kể cả mục `/111` đang làm. Phần recorded ingress và account `/111` vẫn giao với OMA F2 theo contract. |
+| RI `fcb536e` ↔ OMA `11e7aa8` | Ledger ghép sạch. Có một hunk append conflict trong plan và một trong `.gitattributes`. Ghép thử theo section giữ Q121, RI và OMA, với RI goal/handoff và OMA F1/F2 xuất hiện một lần. Khi ghép artifact tree, giữ mỗi dòng attribute guide RI và OMA đúng một lần cùng nguyên bytes từng guide. |
 
-| Hợp đồng giao nhau | Owner, thứ tự và ca cần kiểm trên đúng artifact |
+| Hợp đồng giao nhau | Owner, thứ tự và kiểm tra sau khi đồng bộ |
 | --- | --- |
-| `reduce_ledger`, `produce_completed_outcomes`, `retain_campaign_economics`, cutoff và opening cash | Q121 sở hữu facts, canonical reducer và cách phân loại action theo ACC-01. RI sở hữu conditional risk, dossier/APF và downstream parity. OMA sở hữu oracle đối chiếu actual fill/fee/debt. Chốt producer trước rồi kiểm signed totals, cùng population, reporting window/carry-in, Python/Numba và parity phía đọc. |
-| `ExecutionPlan`, `run_financial_replay`, `NativeFinancialStreamSessionV2`, checkpoint và native capability | Q121 sở hữu ABI, matcher và facts của execution/receipt/correction. OMA sở hữu profile, binding, feasibility và oracle. RI sở hữu reader và provenance. Kiểm current/predecessor, empty stream, IOC/FOK, confirmation, reject, delayed correction, no double counting và restore được duyệt. |
-| Account resources, margin, phí/FX, hedge, Arb và slot | Q121 sở hữu ledger, physical reserves, fill và settlement của package. OMA đặc tả venue/risk và kiểm hard constraint qua đường gọi hiện có. RI tiêu thụ facts theo quyền và cutoff. Dùng cùng vốn, horizon, chi phí và attempt set cho kiểm chứng downstream. |
-| BAR1M, public SDK, prepared WFO/reactive | OMA sở hữu yêu cầu opt-in, ambiguity và oracle. Q121/endpoint và WFO owners sở hữu route, clock, cache identity và scheduler/evaluator. RI đọc bằng chứng đã có. Kiểm default, opt-in, thiếu dữ liệu/capability, timing, retention/output và chi phí đối sánh theo phạm vi duyệt. |
+| `reduce_ledger`, outcome population, cutoff và opening cash | Q121 sở hữu canonical reducer và facts. RI sở hữu conditional risk, attribution và dossier/APF. OMA sở hữu oracle actual-fill/fee/debt. Chốt producer rồi kiểm signed totals, matching population, carry-in, Python/Numba và parity của phía đọc. |
+| Public recorded orders, NativeFinancialStreamSessionV2, Rust lifecycle và checkpoint | Q121 sở hữu ingress, ABI, matcher, transaction và receipt. OMA kiểm profile/feasibility và runtime oracle, RI kiểm reader/provenance. Đối chiếu `/111` khi chốt `OrderExecutionRecordedCorrectionGroupV1`, grouped roots, reserve, report clock và checkpoints. Chạy các ca previous/current, retry/no double counting và restore theo scope duyệt. |
+| Account resources, margin, phí/FX, hedge, Arb và slot | Q121 sở hữu ledger, reserves, actual fill và settlement. OMA xác minh hard constraints và venue policy qua route hiện có. RI đọc facts theo quyền/cutoff. Kiểm cùng vốn, thời hạn, chi phí và opportunity set trước khi so downstream outcomes. |
+| BAR1M, SDK, prepared WFO/reactive | OMA sở hữu yêu cầu opt-in, ambiguity và oracle. Q121/endpoint và WFO owners sở hữu route, clock, cache identity, scheduler và evaluator. RI đọc bằng chứng đã có. Kiểm default, opt-in, dữ liệu thiếu, chronology, retention và matched cost. |
 
 1. Trước khi sửa vùng dùng chung, đồng bộ nền hoặc commit, đọc ba bản
-   `AGENTS.md`, handoff và các section `upgrade/implement.md` liên quan.
-   Ghi refs, SHA, working/staged/untracked paths, terminal receipt và
-   artifact identities. Đối chiếu với các owner đang làm.
-2. So từng cặp qua merge base và đối chiếu cả những thay đổi đang làm.
-   Ghi phần giao theo file, symbol, schema/capability, clock,
-   population và quyền data. Đưa checkpoint và các test bị ảnh hưởng
-   vào plan hoặc phase report. Chốt một owner sửa producer và thứ tự.
-3. Khi có conflict, ghi base/left/right và giữ preimage. Thử ghép trong
-   lane tích hợp riêng sau khi được duyệt. Với tracker, ghép theo
-   anchor và kiểm link/checkpoint. Với guide, giữ nguyên bytes và
-   thuộc tính whitespace với đúng đường dẫn. Với source, thống nhất
-   hợp đồng trước, giữ test của cả hai phía và kiểm staged diff.
-4. Thứ tự thông thường là Q121 chốt producer, OMA/RI đồng bộ riêng
-   trên mốc đã duyệt, rồi kiểm test bị ảnh hưởng theo từng owner.
-   Hợp đồng joint cần parity trên tuple đã đồng bộ. Tiếp tục phần
-   độc lập trong scope đã duyệt. Bản ghép thử trong handoff chỉ kiểm
-   văn bản và các marker; nghiệm thu hành vi dùng biên nhận riêng.
-5. Mỗi phase ghi commit, scope, expected/observed evidence, nghiệm
-   thu, debt, gap, owner, cleanup và quyết định tiếp theo. Quy tắc
-   đã có trong AGENTS của RI và unified plan OMA. Khi chuẩn bị phase
-   giao nhau, ghi xác nhận của owner Q121 vào phase report và đề
-   nghị session Q121 dẫn lại cùng checkpoint trong bản plan của họ.
+   `AGENTS.md`, phần liên quan trong ba unified plan và handoff của owner.
+   Chụp refs, SHA, staged/working/untracked paths, receipt và artifact
+   identities. Chốt checkpoint mới nếu một mốc đã thay đổi.
+2. So từng cặp qua merge base. So cả file, symbol và hợp đồng dù ở khác
+   file, gồm schema/capability, clock, population và quyền data. Ghi phần
+   giao, một owner chịu trách nhiệm sửa producer, thứ tự tích hợp và
+   danh sách test bị ảnh hưởng vào plan hoặc phase report của từng owner.
+3. Nếu có conflict, ghim base/left/right và giữ preimage. Thử giải trong
+   lane tích hợp riêng khi được duyệt. Ghép tracker theo anchor, giữ hai
+   guide và hai attribute, kiểm links và staged diff. Với source, thống
+   nhất contract trước và giữ regression của cả hai phía.
+4. Q121 chốt producer trước. OMA và RI đồng bộ riêng trên SHA được duyệt,
+   rồi từng owner chạy lại test bị ảnh hưởng trên source/artifact tương ứng.
+   Joint parity cần tuple đồng bộ. Các phần độc lập tiếp tục trong scope.
+5. Mỗi phase công bố commit, phạm vi đã nghiệm thu, tests, debt, gap, owner,
+   cleanup receipt và quyết định tiếp theo. RI đã có rule trong `AGENTS.md`,
+   OMA ghi quy tắc trong unified plan. Owner Q121 cần dẫn lại cùng checkpoint
+   trong plan/handoff Q121 trước thay đổi giao nhau để cả ba session đọc
+   cùng một quyết định.
 
 ```bash
 repo=/root/bobby/pool_alpha/quantbt
@@ -182,7 +171,7 @@ oma="$repo/upgrade/local/oma-v1.2"
 git -C "$repo" worktree list --porcelain
 for wt in "$repo" "$ri" "$oma"; do
     git -C "$wt" status --short --branch
-    git -C "$wt" log -8 --oneline
+    git -C "$wt" log -8 --format='%h %s'
     git -C "$wt" diff HEAD --name-status
 done
 q_ref=refs/heads/feat/v1.2.1-economics-apf
@@ -191,7 +180,7 @@ oma_ref=refs/heads/feat/oma-institutional-simulation-v1.2
 for pair in "$q_ref $ri_ref" "$q_ref $oma_ref" "$ri_ref $oma_ref"; do
     read -r left right <<< "$pair"
     base=$(git -C "$repo" merge-base "$left" "$right")
-    git -C "$repo" log --left-right --oneline "$left...$right"
+    git -C "$repo" log --left-right --oneline -16 "$left...$right"
     git -C "$repo" diff --name-status "$base" "$left"
     git -C "$repo" diff --name-status "$base" "$right"
 done
@@ -205,39 +194,34 @@ done
 
 ## 6. Prompt dán vào session OMA
 
-> Bạn phụ trách **QuantBT OMA Institutional Exchange Simulation Upgrade
-> Guide V1.2**, Document ID `QBT-OMA-UPGRADE-V1.2`. Tiếp tục tại
-> `/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2` trên
-> `feat/oma-institutional-simulation-v1.2`. Đọc guide tôi bàn giao và
+> Bạn phụ trách **QuantBT OMA Institutional Exchange Simulation V1.2**,
+> Document ID `QBT-OMA-UPGRADE-V1.2`. Mở worktree
+> `/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2` trên nhánh đã
+> có `feat/oma-institutional-simulation-v1.2`. Đọc guide tôi bàn giao và
 > đối chiếu SHA-256 ở §4. Đọc handoff tại
-> `/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md`
-> cùng ba unified plan, AGENTS, docs ownership và runbook cleanup.
+> `/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md`,
+> ba unified plan, AGENTS, docs ownership và runbook cleanup.
 >
-> Trước tiên, kiểm tra HEAD và working/staged/untracked paths của cả
-> ba worktree. Báo kết quả OMA-01 đã có và các gate còn mở. OMA đã
-> được gắn nền /106 với nghiệm thu A/B/C theo phạm vi. Đọc Action C và D1 trong
-> plan OMA. Nền đề xuất cho D1 là Q121 /107
-> `bb3b74dfae594f21b8a58f73ca5733f31cbd102a`. Đối chiếu terminal
-> mới hơn nếu đã xuất bản. Trình SHA và phạm vi đồng bộ cụ thể
-> trước khi thực hiện. Scope D1 là tích hợp nguồn local, giữ
-> history OMA, xử lý plan/guide theo §5, xác thực source/ABI và
-> cập nhật ma trận test bị ảnh hưởng.
+> Trước tiên chụp lại HEAD, staged/working/untracked paths và receipt
+> của cả ba worktree theo §5. Báo trạng thái OMA-01 từ mốc mới nhất.
+> Tại snapshot bàn giao, OMA ở `11e7aa8`, đã tích hợp Q121 `/109`
+> bằng F1 `03b49ee`, và F2 đang chờ duyệt. Q121 `/110` ở
+> `ec558eaa43bf092ff3f4e4d45c54a99893506428` là mốc so sánh
+> producer, còn `/111` đang làm. Kiểm terminal mới nếu có. Chốt
+> quyết định với maintainer về F2 trên nền đã gắn hoặc trình một lần
+> đồng bộ riêng có exact SHA, artifact, impact, owners và rollback.
 >
-> Mục tiêu là gắn institutional policy và feasibility vào
-> `ExecutionPlan`, SDK, matcher, margin/account ledger và
-> outcome producers hiện có. Chứng minh chuỗi trigger, admission,
-> match, posting và receipt theo từng clock. Giữ actual fill,
-> reject, missed fill, partial, liquidation, debt và failure
-> trong kết quả đã hạch toán. Giữ BAR1M opt-in cùng quyền dữ liệu,
-> path/ambiguity, venue profile và legacy default theo guide.
-> Dùng Q121 cho facts/ABI và RI cho hợp đồng consumer.
+> Bám 12 OMA track và giữ 16 Q121 phase cùng 12 RI track. Với mỗi
+> phase được mở, ánh xạ requirement → public route → source/symbol →
+> owner → clock/capability → evidence/gap → test/exit. Bind vào API,
+> `ExecutionPlan`, matcher, ledger và outcome producer thực tế. Ghi
+> sai khác của guide với source và cách đáp ứng mục tiêu qua contract
+> hiện có. Giữ BAR1M opt-in, causal timing, venue authority và legacy
+> defaults theo guide. Khi chạm vùng dùng chung, chốt owner và thứ tự
+> trước, rồi rerun affected tests trên nền đã duyệt.
 >
-> Giữ 12 track OMA, 16 phase Q121 và 12 track RI. Với mỗi scope
-> được mở, lập map requirement → public route → source/symbol →
-> owner → clock/capability → evidence/gap → test/exit. Kiểm nội dung
-> codebase thực trước khi triển khai. Ghi sai khác giữa guide và
-> source, đề xuất phương án tái sử dụng, budget và cleanup inventory.
-> Mỗi phase ghi commit, nghiệm thu, debt, gap, owner và phần cần
-> duyệt tiếp. Active runtime/restore, dữ liệu mới, replay/optimizer,
-> OMA-02, thay default/version, account mode/leverage, vay, live
-> trading, CI, merge và phát hành cần quyết định riêng theo phạm vi.
+> Chạy scope đã được duyệt và ghi commit, nghiệm thu, debt, gap,
+> owner, disk budget, cleanup inventory/receipt và phần cần duyệt
+> tiếp. Runtime/restore, dữ liệu mới, replay/optimizer, OMA-02,
+> đổi defaults/version hay account mode/leverage, vay, live trading, CI,
+> merge và phát hành có quyết định riêng theo phạm vi.
