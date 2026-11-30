@@ -38,3 +38,21 @@ open on the RI tuple.
 [Machine receipt](ri-full-closure-p01-handoff-imported-funding-101.json) ·
 [Predecessor handoff](ri-full-closure-p01-handoff-funding-clock-100.md) ·
 [Owner report](../../../../../../docs/upgrades/q121-16/IMPORTED_V6_FUNDING_DISCHARGE_REPORT.md)
+
+## Phase 12 composed source
+
+Candidate `d8d4532f30a862700f685e3b01d9718de8cfd07f` combines the
+Q121 /101 terminal with RI `faf5c3b`. The unified plan was the
+only jointly changed file. The source projection contains 826
+verified files, including one added and three changed relative to
+the RI /100 static candidate. They are the Q121 funding-clock,
+receipt and partition changes and the RI catalog change described
+above.
+
+All 5,650 local links and 1,866 anchors resolved. The retained
+Git pack reproduced the exact tree and parents, and the cleanup
+verified 19 retained files with zero scratch. This qualifies the
+static handoff. Runtime and package consumers require their own
+receipts.
+
+[Static composition receipt](ri-full-closure-p12-static-imported-funding-101.json)

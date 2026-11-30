@@ -67559,6 +67559,16 @@ originals. New cold restores retain their separate approval gate.
 [Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-funding-101.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-funding-101.json)
 
+**Phase 12 /101 static composition exit.** Candidate `d8d4532`
+includes the Q121 imported funding and RI detached catalog
+changes. Only the unified plan overlapped; source impact
+is one added and three changed files across 826 source hashes.
+All 5,650 local links and 1,866 anchors resolved. The exact
+parent-relative pack restored the tree. Cleanup rehashed 19
+retained files and left zero scratch. Runtime and installed
+qualification keep their subsequent gates.
+[Static result](../docs/upgrades/ri/ri-full-closure-p12-static-imported-funding-101.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
