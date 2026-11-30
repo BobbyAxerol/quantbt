@@ -60650,9 +60650,9 @@ The current OMA source and installed result remain pinned to /106.
 | --- | --- | --- | --- |
 | OMA-01/baseline, integration | SRC-01/04/06, SDK-01. Source and wheel/ELF tuple for OMA-04/06/07/10/11. | OMA `8e6d84c` integrates /106. Q121 owns the producer, OMA owns integration and RI owns read-side verification. | Closed for /106 per [A receipt](../docs/upgrades/oma/oma-01-106-action-a.json). |
 | OMA-01/installed-origin, evidence | SRC-01/02/08, SDK-02/09/15. B0/current core/native origin, public imports and modeled-order descriptor. | Both exact /106 core roles and the current and predecessor ELF combinations have installed import, ABI, stream and guard evidence. Endpoint/native owners review. | Closed for installed pre-session scope per [B receipt](../docs/upgrades/oma/oma-01-106-action-b.json). Other installed examples and active runtime remain separate gates. |
-| OMA-01/original-grid, external dependency | SRC-03/05/08, original strategy and matched baseline. | Guide values and registered synthetic literals exist. OMA and the alpha/data owner lack an approved original source, params, data and baseline outcome tuple for repro. | Obtain exact source and data grants and reproducible baseline identity, then submit a bounded repro or owner disposition. Use the declared synthetic fixture for its limited claim. |
-| OMA-01/venue-reference, evidence and external dependency | SRC-07/08 and W4. Account-effective profile, independent comparator and license. | The guide and source expose modeled adapters. OMA and the venue/data owners still need applicable venue receipts and a pinned Nautilus source/wheel/license for the common contract. | Keep exact claims guarded. Submit a source/reference proof action when inputs are identified and OMA-01 scope disposition is reviewed. |
-| OMA-01/affected-runtime, coverage | Q121 /106 and dependent OMA-04/06/07/10/11 and RI readers. | /106 retains the 23 earlier failures. The /107 owner reports all 23 passing in its scoped source and installed roles. Q121 retains ownership of producer tests and RI of downstream results. | Keep the /106 failures and /107 owner receipts separately. Current OMA scope is pre-session. Submit relevant fresh session/restore qualification only under a separate bounded approval. |
+| OMA-01/original-grid, external dependency | SRC-03/05/08, original strategy and matched baseline. | C binds guide, separate Packet B TA and RI slot evidence. The exact original D0 source-to-run join is missing. Owner is alpha/data with OMA binding. | Supply exact granted inputs and original trace for a bounded D0 first-divergence check, or explicitly approve deferral to OMA-08. |
+| OMA-01/venue-reference, evidence and external dependency | SRC-07/08 and W4. Account-effective profile, independent comparator and license. | Existing modeled adapters and Q121 Nautilus 1.230.0 owned-route receipts have limited claims. OMA, Q121 and venue/data owners still need dated account applicability and exact comparator source/wheel/license. | Supply exact credential-free profile and legal comparator pins, then demonstrate independent same-contract oracles. Preserve guards in the meantime. |
+| OMA-01/affected-runtime, coverage | SDK-09/11, ECOA-08, VAL-05, related OMA-04/06/07/10/11 and RI readers. | /106 retains the 23 earlier failures. Q121 /107 reports all 23 passing in its scoped source and installed roles. RI /107 has 83 scoped cases per role and current/predecessor descriptor evidence. OMA /106 installed evidence is pre-session. | Select and verify the exact baseline, then separately admit scoped recorded active/runtime and restore if required. Q121 owns execution semantics, OMA its route/tests and RI its reader. |
 
 **Action A — Local OMA source synchronization, approved and passed.** Admit
 Q121 /106 `ea03f7aa4b909f406fccc6c8e7ed246fbe825d72` into
@@ -60698,10 +60698,11 @@ or matching identities are unavailable.
 the [A receipt](../docs/upgrades/oma/oma-01-106-action-a.json) and
 the [B receipt](../docs/upgrades/oma/oma-01-106-action-b.json).
 Four isolated installs passed. The approved source and installed
-baseline items are closed. Three items remain for disposition.
+baseline items are closed. C records the dispositions of the three
+remaining items without closing their proof gates.
 
 <a id="oma-01-action-c"></a>
-**Next action C — Read-only OMA-01 gap disposition, proposed.** Keep
+**Action C — Read-only OMA-01 gap disposition, approved and passed.** Keep
 the exact OMA /106 integration as the baseline. Compare sealed
 Q121 /107 and the authenticated RI receipt for impact on confirmation,
 reject, correction, checkpoint, native capability and affected
@@ -60716,7 +60717,31 @@ dispositions, owner and a scoped closure test/input request for
 each gap, plus the next owner decision. Reuse existing pinned /106
 evidence and preserve all three worktrees' source. Synchronization,
 new installed/runtime, original-alpha replay and OMA-02 retain
-separate approvals.
+separate approvals. The [C report](../docs/upgrades/oma/oma-01-report.md#oma-01-action-c-result)
+and [C receipt](../docs/upgrades/oma/oma-01-106-action-c.json)
+pin five affected route groups, five test sources and 26 artifact/log
+digests. Q121's /107 capability and RI's installed scope are distinct
+from OMA's /106 proof. A/B remain closed on /106 and the separate
+external and active-runtime gates stay open.
+
+<a id="oma-01-action-d1"></a>
+**Next action D1 — Local /107 source integration, proposed.** If the
+maintainer chooses /107 for the affected recorded path, integrate only
+sealed Q121 `bb3b74dfae594f21b8a58f73ca5733f31cbd102a` into
+`feat/oma-institutional-simulation-v1.2` at
+`upgrade/local/oma-v1.2`, from the documented /106 state. Verify the
+exact core/native and owner receipts, current dirty scopes, predicted
+plan and exact guide, and source/SDK/recorded ABI delta. Preserve
+both A/B historical evidence, the C receipt on /106 and the OMA
+predecessor commit. Treat RI as dependency evidence and keep Q121/RI
+working paths under their owners. One worker, 120 seconds, 64 MiB
+incremental disk and 5 GiB reserve. Exit is exact integrated SHA,
+the overlap and source/ABI receipt, unchanged guide/legacy plan and
+working ownership, and review of affected requirements/tests. Stop
+on unexpected identity, scope or budget divergence. A separate
+offline action would test the nine focused recorded cases, predecessor
+guards and allowed restore cuts on the admitted pair. Original Grid,
+venue/comparator inputs and OMA-02 retain independent decisions.
 
 <a id="oma-02"></a>
 #### OMA-02 — Venue rules and historical policy

@@ -179,3 +179,52 @@ the cumulative-confirmation and correction changes. /107 is a
 comparison checkpoint, with OMA A/B results pinned to /106.
 Original Grid, venue/comparator reference and affected active
 runtime remain open. See the [next OMA-01 owner action](../../../upgrade/implement.md#oma-01-action-c).
+
+<a id="oma-01-action-c-result"></a>
+## Action C — Static /107 impact and gap disposition
+
+The maintainer approved static review from OMA on /106. The
+[C receipt](oma-01-106-action-c.json) compares exact Q121 /107
+`bb3b74dfae594f21b8a58f73ca5733f31cbd102a` and RI
+`fcdc7cd36d43620ebb0ad980dee171803df99e53`. Across Q121 /107
+and OMA changes since /106, only the plan intersects. The receipt
+pins 26 artifact/log digests, source and ABI values, five affected
+route groups and five test source files. Two initial static lookups
+stopped while resolving a symbol from successor working source.
+The successful check resolves symbols at the sealed Git refs.
+
+### Recorded-route impact
+
+| Route or proof | Finding at /107 | Required verification for a future admitted OMA candidate |
+| --- | --- | --- |
+| Explicit native-currency recorded batch through `event_driven`/orders | `native_financial_module` needs `order_recorded_cumulative_confirmation_v1` on recorded input. `FinancialExecutionRequestV1` adds the capability for typed cumulative corrections. Public factories and compatibility defaults have the same source. | Typed component and envelope guard. Keep the older native failure before owner creation. |
+| `NativeFinancialStreamSessionV2` in recorded mode | New capability is required even for an empty opening. The stream V2 declaration and native API/core ABI remain `0.4`/`0.5`. Core/native package versions remain `1.2.1`/`0.4.4`, with new artifact and ELF hashes. | Current and predecessor descriptor controls and three distinct restore cuts. Keep one-shot and resumed order, ledger and received clocks matched. |
+| Confirmation, rejection and correction | A qualifying higher-sequence report on a fully filled order schedules one zero-delta receipt. A retry deduplicates. Correction targets the actual fill. Changed totals, ambiguous financial facts and correction of a confirmation follow their explicit rejection paths. | Five focused functions and nine parametrized producer cases in `test_recorded_cumulative_confirmation.py`. Check exact fill IDs, fees, cash, reserve and receipts at the recorded event and client-delivery boundaries, including before and after restore. |
+| Modeled and canonical reporting boundaries | The OMA /106 installed evidence still covers the modeled immediate-match contract. Q121's current recorded changes are a separate capability. | Check impacted legacy negotiation and typed input via `test_order_business_contract.py` and `test_q121_recorded_contract.py`. Retain scoped modeled, boundary cash and canonical outcome regressions where impacted. |
+| RI consumers | Composed RI `6ece518` has 83 scoped cases on source and each installed role, with the /107 descriptor and /106 refusal. Active native/runtime and cold remain owner gates. | RI owns downstream effect of the confirmation and correction on action/fill counts, opportunity denominator, as-known/settled paths and APF result provenance. |
+
+Q121 reports 230 selected cases per source/installed role, including
+23 /106 failures that pass on /107, and three checkpoint receipts.
+These remain inherited producer results. C rechecked the exact
+wheel, ELF and receipt identities from disk. Local installed or
+active runtime claims remain on the approved /106 proof from A/B.
+
+### Remaining gap disposition
+
+| Gap | Source and disposition | Owner, required input and exit |
+| --- | --- | --- |
+| Original Dynamic Grid | OMA guide D0 values and synthetic tests retain their labels. Q121 Packet B is an opt-in TA variant with different declared economics. The available RI slot reports and pilot registry lack a source-to-run join for the original D0 within this review. | Alpha/data owner supplies a sanitized exact strategy digest and route, parameter and input snapshot, grant, opening capital/positions/reserves, fee/sizing/slot conventions and original run/trace ID. OMA binds the tuple, then proposes a separately approved replay to compare first divergence and intent/reservation/fill/slot/fee/equity. The maintainer can explicitly defer the original repro to OMA-08 with its limited claim. |
+| Venue and Nautilus reference | Existing source covers modeled OKX SWAP and Binance USD-M adapter bindings. Q121 has Nautilus 1.230.0 evidence for the owned route and particular partial-liquidity/task contracts. The two reviewed offline dependency roots have no Nautilus dist-info. The historical receipts can guide the model comparison. | OMA policy and venue/data owners supply credential-free dated applicability, effective/known times, account/product/position mode, price unit and fee/margin receipts. Q121 risk/ledger owner checks independent account-level expected values. Comparator owner pins exact Nautilus source/wheel/ELF and license and uses a common-contract differential. Exact venue claims retain their guards until the corresponding proof. |
+| Active recorded runtime | /107 makes a clear scoped improvement to the producer contract. RI has a separate installed/pre-session qualification. Public modifiers and recorded restore need OMA-compatible source and artifacts under a named follow-up. | Q121 owns producer semantics, OMA the route and oracle, RI the retained results. Select the /107 tuple before any OMA run. Then adopt the bounded test list and permitted synthesized checkpoint prefixes. Exit requires exact-once receipt and correction provenance, preserved balance/fee and state chronology, negative guards, scoped checkpoint proof and downstream checks when applicable. |
+
+C reached its static exit with one worker and the 120-second,
+32 MiB documentation/metadata budget plus 5 GiB reserve. The
+successful source scan took under one second. It created zero
+build/test scratch, installs, sessions, checkpoint reads and data
+grants. Filesystem free space before the receipt was 15,881,842,688
+bytes with 5,650,461 free inodes. Reclaimed bytes were zero.
+OMA-01 remains open at the owner gate. The proposed
+[next action D1](../../../upgrade/implement.md#oma-01-action-d1)
+is exact local /107 source integration for the recorded work, with
+its own approval. Active recorded/restore tests and OMA-02 have
+separate admissions.
