@@ -177,9 +177,9 @@ def analyze_native_lifecycle(service, *, catalog, evidence_ref, context, access)
     if len(context.observations) > service.budget.max_rows:
         raise ResourceLimit("native lifecycle context exceeds evidence row budget")
     (witness,) = require_regime_catalog_sources(catalog, access, evidence_ref)
-    size = next(row["bytes"] for row in catalog.manifest.data["sources"] if row["source_id"] == evidence_ref["source"])
-    if size > min(service.budget.max_artifact_bytes, service.budget.max_total_bytes):
-        raise ResourceLimit("native lifecycle source exceeds evidence byte budget")
+    sizes = [row["bytes"] for row in catalog.manifest.data["sources"]]
+    if max(sizes) > service.budget.max_artifact_bytes or sum(sizes) > service.budget.max_total_bytes:
+        raise ResourceLimit("native lifecycle catalog exceeds evidence byte budget")
     catalog.verify_current()
     source = catalog.require_ref(evidence_ref)
     if (source["schema"] != SCHEMA or source["scope_id"] != context.scope_id

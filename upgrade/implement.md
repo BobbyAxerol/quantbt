@@ -65256,6 +65256,25 @@ and verify them before and after host-reviewed cleanup.
 [APF guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08) ·
 [Workload guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10)
 
+<a id="ri-full-closure-p09-native-lifecycle-catalog-budget"></a>
+**Phase 9 native lifecycle catalog byte guard.** Steps 41 and 45
+reproduce two violations in the public retained native lifecycle reader.
+The reader used to check just the selected file before rehashing the
+whole catalog. It now checks per-source and aggregate byte caps before
+rehash. The allowed report is byte-identical at exact limits. Forty
+source tests pass, including the existing mechanism, recovery and
+opportunity readers. Cleanup keeps the red receipts and confirms zero
+scratch, eight reverified hashes and no financial executions or holdout.
+
+RI owns the changed reader and its budget. Before the edit, the
+three-worktree review found no Q121 or OMA competing changes in the
+reader, catalog or its tests. Q121 /119 `9b72c21` remains the sealed
+producer at the source checkpoint. OMA `867e8c6` remains on /112.
+Use the next exact composition for installed readback. Original source
+rights, matched workload and final acceptance remain with their owners.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p09-native-lifecycle-catalog-budget.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-native-lifecycle-catalog-budget.json)
+
 <a id="ri-full-closure-p09-apf-index-budget-94"></a>
 **Phase 9 APF index budget source exit on /94.** The paired
 moving-block reducer retains 67,108,800 bytes rather than
