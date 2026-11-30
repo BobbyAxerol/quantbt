@@ -64673,6 +64673,16 @@ Sixteen pins reverify with zero scratch or original payload reads.
 Archive custodians retain original recovery and disposition.
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-115.json)
 
+**Phase 2 custody inventory exit through /116.** The grouped
+claim layer adds 122 metadata entries, changes 23 and removes zero.
+The 541,281-entry projection preserves all 15,988 missing and
+three changed originals. None of the 15,927 distinct expected
+digests has an alternate path in the admitted index. Sixteen
+metadata pins reverify with zero scratch, alias payload reads
+or independent outcome access. Archive custodians own recovery
+or signed disposition. Phase 12 consumes this pinned projection.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-116.json)
+
 <a id="ri-full-closure-p03"></a>
 #### Phase 3 — RI-02/03 clocks, providers and forecast qualification
 
