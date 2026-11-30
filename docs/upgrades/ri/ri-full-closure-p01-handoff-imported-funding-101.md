@@ -83,7 +83,26 @@ admission and its checkpoint and transport handshake. That
 contract overlaps RI's depth and account validation at the
 runtime level. Q121 owns the producer change. RI will rebind
 affected consumer checks after the successor terminal. The
-affected financial runtime, cold restores and Parquet for
-the /101 candidate remain open.
+affected financial runtime and cold restores for the /101
+candidate remain open.
 
 [Wheel and installed catalog receipt](ri-full-closure-p12-wheels-catalog-101.json)
+
+## Phase 12 Parquet export
+
+The existing synthetic APF report test passed on the exact source,
+the direct wheel and the wheel rebuilt from sdist. In all three
+roles the exported Parquet table contained four rows, and the
+cash-comparison value matched the report. The dependency stage
+verified 753 members of the pinned PyArrow 25.0.0 wheel. Each
+process mapped the same 25 verified PyArrow libraries.
+
+The largest observed scratch sample was 173,551,616 bytes.
+Four cleanups reclaimed 200,585,216 bytes cumulatively on the
+private tmpfs. This was temporary capacity and the mount exited
+empty. The final audit checked the filesystem mount status after
+the first audit assumed the wrong utility exit code. The source
+projection, runtime logs and installed wheel identities were
+verified in the final receipt.
+
+[Parquet and cleanup receipt](ri-full-closure-p12-parquet-101.json)

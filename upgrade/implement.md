@@ -67585,8 +67585,20 @@ installed source. Four cleanup windows verified retained hashes
 and left zero scratch. Q121 owns the in-flight native maintenance
 price-grid contract and checkpoint handshake. RI owns the affected
 depth, account and report consumer checks. The /101 financial
-runtime, cold restores and Parquet retain their gates.
+runtime and cold restores retain their gates.
 [Machine result](../docs/upgrades/ri/ri-full-closure-p12-wheels-catalog-101.json)
+
+**Phase 12 /101 Parquet export exit.** The existing synthetic APF
+export case passed on source, the direct wheel and the wheel
+rebuilt from sdist, including the four-row table and cash comparison.
+The pinned PyArrow 25.0.0 wheel supplied 753 verified members and
+the same 25 mapped libraries in each role. Exact core import and
+artifact hashes rechecked. Four cleanups reclaimed 200,585,216
+bytes cumulatively on the private tmpfs, which exited empty and
+unmounted. The scope is the export case. Affected financial
+runtime, separately authorized cold restores and mandatory originals
+remain open.
+[Parquet and cleanup receipt](../docs/upgrades/ri/ri-full-closure-p12-parquet-101.json)
 
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
