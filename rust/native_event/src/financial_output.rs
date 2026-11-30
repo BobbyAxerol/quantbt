@@ -333,6 +333,10 @@ impl FinancialReplayOutputCore {
     fn financial_action_receipt_frontier_v1<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, pyo3::types::PyDict>>> {
         self.audit_facts.as_ref().map_or(Ok(None), |facts| facts.action_receipt_frontier_v1(py))
     }
+    fn financial_terminal_order_feedback_v1<'py>(&self, py: Python<'py>)
+        -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<u64>)> {
+        self.audit_facts.as_ref()?.terminal_order_feedback_v1(py)
+    }
     fn financial_actual_clock_page_v2<'py>(&self, py: Python<'py>, section: &Bound<'py, PyAny>, start: &Bound<'py, PyAny>,
         limit: &Bound<'py, PyAny>, maximum_cells: &Bound<'py, PyAny>) -> PyResult<Bound<'py, pyo3::types::PyDict>> {
         self.audit_facts.as_ref().ok_or_else(||pyo3::exceptions::PyValueError::new_err("financial audit was not requested"))?

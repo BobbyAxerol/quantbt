@@ -749,3 +749,12 @@ cost attribution, both transfer participants, original receive times and
 exact balance effects across detached owners and fresh restore. Pending
 order feedback, generalized ownership and broader native execution remain open.
 [Report](IMPORTED_CASH_RECEIPTS_REPORT.md) and [result](imported_cash_receipts_result.json).
+
+### Imported terminal order receipts /121
+
+R1, R2, R2B, R3, R4, R5, R8 and R10 advance for recorded terminal
+order feedback across a sealed detached boundary. Known position lots,
+cash and order quantities follow the original feedback. Only the existing
+owner's ledger can record its fills. Working orders, shared strategy
+authority and cross-owner monetary restatement remain open.
+[Report](IMPORTED_TERMINAL_ORDER_RECEIPTS_REPORT.md) and [result](imported_terminal_order_receipts_result.json).

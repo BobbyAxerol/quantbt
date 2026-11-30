@@ -3,7 +3,7 @@
 This joins audit observations. It never constructs, advances or restores an
 account, invents FX rates, or turns mixed actions into position episodes.
 """
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field, fields, replace
 import hashlib
 from types import MappingProxyType
 
@@ -61,6 +61,7 @@ class FinancialActionSegmentV1:
     pages: FinancialAuditPagesV1
     order_facts: tuple  # (action_id, pending tuple, immutable observation identity)
     identity: str = field(init=False)
+    terminal_feedback_digest: str | None = None
 
     def __post_init__(self):
         require(type(self) is FinancialActionSegmentV1 and type(self.binding) is FinancialActionBindingV1
@@ -77,12 +78,24 @@ class FinancialActionSegmentV1:
                     and type(fact[1]) is tuple and all(type(p) is str for p in fact[1])
                     and (fact[2] is None or type(fact[2]) is str and len(fact[2]) == 64),
                     'invalid action history order authority')
-        object.__setattr__(self, 'identity', hashlib.sha256(_encode([
+        authority = [
             self.binding.plan.identity, self.binding.executed.result_identity,
-            self.pages.identity, self.order_facts])).hexdigest())
+            self.pages.identity, self.order_facts]
+        if self.terminal_feedback_digest is not None:
+            from .financial_execution_binding import _sha
+            _sha(self.terminal_feedback_digest, 'terminal order feedback')
+            authority.append(self.terminal_feedback_digest)
+        object.__setattr__(self, 'identity', hashlib.sha256(_encode(authority)).hexdigest())
+
+    def __setstate__(self, state):
+        if len(state) == 4:
+            state = (*state, None)
+        for member, value in zip(fields(self), state, strict=True):
+            object.__setattr__(self, member.name, value)
 
     def validate(self):
-        rebuilt = FinancialActionSegmentV1(binding=self.binding, pages=self.pages, order_facts=self.order_facts)
+        rebuilt = FinancialActionSegmentV1(binding=self.binding, pages=self.pages, order_facts=self.order_facts,
+                                           terminal_feedback_digest=self.terminal_feedback_digest)
         require(rebuilt.identity == self.identity, 'action history segment identity changed')
 
     def boundary_obligations(self, *, product_claims=False, product_receipts=False):
@@ -118,7 +131,13 @@ def capture_action_segment(result, *, context=None):
         pending, identity = order_obligations(result, scope.accounts, all_accounts=plan.accounts,
                                               **package_context)
         facts.append((scope.action_id, tuple(sorted(set(pending))), identity))
-    return FinancialActionSegmentV1(binding=binding, pages=pages, order_facts=tuple(facts))
+    digest = None
+    if type(plan) is FinancialActionPlanV6:
+        from .financial_imported_order_receipts import feedback_digest, read_terminal_order_feedback
+        packet = read_terminal_order_feedback(result.native)
+        if packet is not None:
+            digest = feedback_digest(*packet)
+    return FinancialActionSegmentV1(binding=binding, pages=pages, order_facts=tuple(facts), terminal_feedback_digest=digest)
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -256,6 +275,8 @@ def bind_action_history(result, prefix, receipts, fx_prefix):
         prior = receipts.rows[-1][1]
         if prior.product_payments or prior.cash_payments:
             raise OutcomeUnavailable('pending account receipts require a sealed native stream handoff')
+        if prior.terminal_order_feedback:
+            raise OutcomeUnavailable('pending order receipts require a sealed native stream handoff')
     if expected is not None:
         from .financial_action_import import FinancialActionImportV1
         imported = FinancialActionImportV1(history=prefix, receipts=receipts, fx_sources=fx_prefix)

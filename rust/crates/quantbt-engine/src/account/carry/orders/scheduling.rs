@@ -178,6 +178,7 @@ impl CarrySessionV1 {
         extra: Vec<(OrderActionV1, EventTimesV1)>,
         work_origin: CommandWorkOriginV1,
     ) -> FinancialResult<()> {
+        self.guard_imported_terminal_order_ids(commands)?;
         self.observe_submitted_commands(work_origin, commands.len());
         let order = self
             .order_execution

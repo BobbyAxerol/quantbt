@@ -9,7 +9,6 @@ from quantbt.core.financial_action_receipts import ImportedActionReceiptsV1
 from quantbt.core.financial_replay import FinancialOperation
 from quantbt.core.financial_stream_binding import FinancialInputClockV2
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
-from quantbt.core.outcome_source import OutcomeUnavailable
 
 from .test_imported_product_claim_settlement import config
 from .test_physical_action_durable_receipts import CALLER_BYTES, CALLER_SCHEMA, _advance
@@ -137,10 +136,20 @@ def test_an_inherited_receipt_can_be_forwarded_before_delivery():
     assert _rows(result, 'account.operations') == []
 
 
-def test_pending_order_feedback_still_requires_its_original_owner():
-    _, prior, _ = previous_receipts(horizon=30)
-    with pytest.raises(OutcomeUnavailable, match='unrestored client receipt authority'):
-        prior.action_prefix_for_import()
+def test_pending_terminal_order_feedback_can_share_product_receipt_handoff():
+    request, prior, plan = previous_receipts(horizon=30)
+    options = config(prior, plan)
+    prefix = options['imported_action_prefix']
+    assert any(row[-1] == 31 for row in prefix.terminal_order_receipts().pending)
+    assert [row.received_at for row in prefix.product_receipts()] == [40, 43]
+    current = receipt_successor(prior, request, opening=30, horizon=44)
+    with NativeFinancialStreamSessionV2(current, **options) as owner:
+        views = received_balances(owner)
+        assert [row[0] for row in views][-2:] == [40, 43]
+        result = owner.result(finalize=True).with_action_fx_basis((current,))
+    assert result.native.order_execution.original_fill_count == 0
+    assert _rows(result, 'account.operations') == []
+    assert_receipt_outcome(result, 44)
 
 
 @pytest.mark.parametrize('change', ('clock', 'effects'))

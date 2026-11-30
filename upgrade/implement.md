@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Imported terminal order receipts /121.**
+Preserve the native terminal order's already-received context, pending
+fills and cancel reports across a sealed V6 handoff. Compare client cash,
+positions and masked quantities with a continuous owner under both
+margin laws. Verify fresh restore and local execution activity.
+[Report](../docs/upgrades/q121-16/IMPORTED_TERMINAL_ORDER_RECEIPTS_REPORT.md)
+and [result](../docs/upgrades/q121-16/imported_terminal_order_receipts_result.json).
+
 **Imported funding and transfer receipts /120.**
 Carry sealed booked funding, funding correction and transfer feedback
 alongside product receipts. Verify actual client cash, both transfer

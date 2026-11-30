@@ -72,6 +72,16 @@ impl OrderExecutionStateV1 {
         retention: FinancialRetentionV1,
         as_of: i64,
     ) -> FinancialResult<OrderExecutionOutputV1> {
+        self.output_with_receipt_source(account, retention, as_of, None)
+    }
+
+    pub(crate) fn output_with_receipt_source(
+        &self,
+        account: &FinancialAccountV1,
+        retention: FinancialRetentionV1,
+        as_of: i64,
+        imported_source: Option<u64>,
+    ) -> FinancialResult<OrderExecutionOutputV1> {
         if account.owner != self.owner {
             return Err(FinancialErrorV1::StalePreview);
         }
@@ -91,12 +101,13 @@ impl OrderExecutionStateV1 {
                     .map_or_else(Vec::new, |row| row.remaining.clone()),
             })
             .collect();
-        let report_count = self.reports.len();
+        // Adopted reports belong to the original journal. They travel through
+        // client feedback and the causal receipt roster, never local activity.
+        let local = |row: &&PendingOrderReportV1| Some(row.cause) != imported_source;
+        let reports = || self.reports.values().filter(local);
+        let report_count = reports().count();
         let count = |kind| {
-            self.reports
-                .values()
-                .filter(|row| row.report.kind == kind)
-                .count()
+            reports().filter(|row| row.report.kind == kind).count()
         };
         Ok(OrderExecutionOutputV1 {
             business_responses: self.business_plan.as_ref().map(|plan| {
@@ -123,6 +134,7 @@ impl OrderExecutionStateV1 {
             report_definitions: (retention == FinancialRetentionV1::Audit).then(|| {
                 self.report_definitions
                     .iter()
+                    .filter(|&(&report, _)| self.reports.get(&report).is_none_or(|row| local(&row)))
                     .map(|(&report, &definition)| (report, definition))
                     .collect()
             }),
@@ -146,10 +158,7 @@ impl OrderExecutionStateV1 {
             correction_count: count(OrderReportKindV1::Corrected),
             rejected_count: count(OrderReportKindV1::Rejected),
             reports: (retention == FinancialRetentionV1::Audit).then(|| {
-                self.reports
-                    .values()
-                    .map(|row| row.report.clone())
-                    .collect()
+                reports().map(|row| row.report.clone()).collect()
             }),
             account_report_count: self.account_reports.len(),
             delivered_account_report_count: self.received_account_report_ids.len(),

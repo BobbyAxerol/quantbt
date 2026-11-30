@@ -10,6 +10,8 @@ _HEAD={'schema','schema_version','financial_status','capture_status','reason','a
 _EVENT={'event_id':'u','dispatch_ordinal':'u','at_ns':'s','microstep':'u','economic_at':'s','available_at':'s','received_at':'s','actor':'t','phase':'t','source_id':'u','source_sequence':'u','role':'t','row':'u'}
 _ROOT={'operation_id':'u','kind':'t','event_id':'u?','dispatch_ordinal':'u?','binding':'t'}
 _PHASES={'Observation','Scheduled','FundingBoundary','ExpiryBoundary','CancelEffective','CommandArrival','Execution','Feedback','Decision','Auction'}
+_RECEIPT_ROLES = {'imported_product_receipts', 'imported_cash_receipts', 'imported_terminal_order_receipts'}
+_ROLES = _RECEIPT_ROLES | {'raw_financial', 'funding_entitlement', 'recorded_report', 'order', 'other'}
 def require(value,message):
     if not value:raise OutcomeInvalid(message)
 def expected_descriptor():
@@ -57,11 +59,11 @@ class FinancialActualClockV2:
         events={};previous=None
         for index,event in enumerate(self.events()):
             _row(event,_EVENT);require(event['row']==index and event['dispatch_ordinal']==index+1 and event['event_id']not in events,'actual dispatch row/ordinal/identity mismatch')
-            require(event['microstep']<2**32 and event['actor']in ('Exchange','Native','Client') and event['phase']in _PHASES and event['role']in ('raw_financial','funding_entitlement','recorded_report','order','other','imported_product_receipts','imported_cash_receipts'),'unknown actual clock actor/phase/role')
+            require(event['microstep']<2**32 and event['actor']in ('Exchange','Native','Client') and event['phase']in _PHASES and event['role']in _ROLES,'unknown actual clock actor/phase/role')
             require(event['economic_at']<=event['available_at']<=event['received_at'] and event['at_ns']>=event['received_at' if event['actor']=='Client' else 'available_at'] and event['at_ns']<=h['observed_at'],'actual clock knowledge boundary mismatch')
             at=event['at_ns'],event['microstep'];require(previous is None or previous<=at,'actual dispatch frontier regressed');previous=at
             if event['role']=='funding_entitlement':require(event['actor']=='Exchange' and event['phase']=='FundingBoundary','funding dispatch role mismatch')
-            if event['role'] in ('imported_product_receipts', 'imported_cash_receipts'):
+            if event['role'] in _RECEIPT_ROLES:
                 require(event['actor']=='Exchange' and event['phase']=='Observation','imported receipt seed role mismatch')
             events[event['event_id']]=event
         ids=set();ordinal=0;mapped=True

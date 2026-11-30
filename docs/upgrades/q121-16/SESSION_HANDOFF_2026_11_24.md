@@ -1,5 +1,13 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Imported terminal order receipts /121
+
+The detached recorded V6 owner carries the received report history and
+booked feedback of terminal orders. A cancel response keeps its quantities
+masked until the earlier fill detail arrives. Imported reports stay out
+of the successor's execution activity and financial journal.
+[Report](IMPORTED_TERMINAL_ORDER_RECEIPTS_REPORT.md) and [result](imported_terminal_order_receipts_result.json).
+
 ## Imported funding and transfer receipts /120
 
 The detached native V6 owner delivers sealed receipts for booked funding,

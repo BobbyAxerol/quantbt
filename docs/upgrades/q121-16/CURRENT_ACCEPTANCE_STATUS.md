@@ -1,5 +1,13 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Imported terminal order receipts /121
+
+The recorded V6 boundary carries sealed feedback from fully terminal orders.
+Pending reports preserve received cash, lot and order detail across restore
+and a further detached owner. A local audit counts execution activity from
+its own owner. Working order migration and general acceptance remain open.
+[Report](IMPORTED_TERMINAL_ORDER_RECEIPTS_REPORT.md) and [result](imported_terminal_order_receipts_result.json).
+
 ## Imported funding and transfer receipts /120
 
 The recorded V6 boundary carries sealed booked funding and transfer receipts

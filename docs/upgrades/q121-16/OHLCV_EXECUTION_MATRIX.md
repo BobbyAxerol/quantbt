@@ -1,5 +1,14 @@
 # Current OHLCV execution and reporting matrix
 
+## Imported terminal order receipts /121
+
+Rust `recorded_orders` with V6 physical-account outcomes supports detached
+delivery of sealed terminal order reports through
+`financial_imported_terminal_order_receipts_v1`. The controls retain delayed
+fill and cancel knowledge, isolated and pooled cross, and mixed order,
+funding or product feedback. Working orders use full-state restore.
+[Report](IMPORTED_TERMINAL_ORDER_RECEIPTS_REPORT.md) and [result](imported_terminal_order_receipts_result.json).
+
 ## Imported funding and transfer receipts /120
 
 Rust `recorded_orders` with V6 physical-account outcomes supports detached

@@ -1,5 +1,18 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Imported terminal order receipts /121
+
+Use the paired `financial_imported_terminal_order_receipts_v1` capability
+with `recorded_reports` and a V6 physical-account plan. Bind the exact
+predecessor input chain with `with_action_fx_basis`, create
+`action_prefix_for_import()`, and pass it at the contiguous opening or
+restore. Keep the original native order instrument definitions. Archived
+order IDs remain owned by the predecessor. Its published fill and cancel
+reports are visible to the successor strategy on the original receive
+clock. Use full-state restore for working orders or other unfinished
+execution authority.
+[Report](IMPORTED_TERMINAL_ORDER_RECEIPTS_REPORT.md) and [result](imported_terminal_order_receipts_result.json).
+
 ## Imported funding and transfer receipts /120
 
 Use a core and native pair advertising
@@ -8,7 +21,7 @@ original request chain with `with_action_fx_basis` and pass its sealed
 `action_prefix_for_import()` when opening or restoring the successor. Open
 at the predecessor's close with its exact actual balances and positions.
 The original feedback drives client knowledge and gates outcome completion.
-Use full-state restore for outstanding order feedback.
+The /121 contract above covers pending receipts from fully terminal orders.
 [Report](IMPORTED_CASH_RECEIPTS_REPORT.md) and [result](imported_cash_receipts_result.json).
 
 ## Imported pending product payment receipts /119

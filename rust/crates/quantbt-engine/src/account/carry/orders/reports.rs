@@ -271,33 +271,7 @@ impl OrderExecutionStateV1 {
                     && report.execution_detail_watermark.is_none_or(|watermark| {
                         prefixes[&report.order_id].is_some_and(|id| id >= watermark)
                     });
-                ReceivedOrderReportV1 {
-                    report_id: report.report_id,
-                    order_id: report.order_id,
-                    task_id: report.task_id,
-                    command_id: report.command_id,
-                    revision_id: report.revision_id,
-                    kind: report.kind,
-                    economic_at: report.economic_at,
-                    available_at: report.available_at,
-                    received_at: report.received_at,
-                    symbol: report.symbol,
-                    account: report.account,
-                    side: report.side,
-                    known_quantities: complete.then_some(OrderReportQuantitiesV1 {
-                        accepted_count: report.accepted_count,
-                        filled_count: report.filled_count,
-                        working_count: report.working_count,
-                        terminal_unfilled_count: report.terminal_unfilled_count,
-                        actual_fill_lots: report.actual_fill_lots,
-                    }),
-                    fill_delta_lots: report.fill_delta_lots,
-                    execution_detail_watermark: report.execution_detail_watermark,
-                    fill_price_ticks: report.fill_price_ticks,
-                    liquidity_role: report.liquidity_role,
-                    fees: report.fees.clone(),
-                    reason: report.reason,
-                }
+                received_order_report(report, complete)
             })
             .collect()
     }
@@ -539,14 +513,44 @@ impl<'a> OrderReportCursorV1<'a> {
     }
 }
 
-fn bound_identity(report: &OrderReportV1) -> bool {
+pub(super) fn received_order_report(report: &OrderReportV1, complete: bool) -> ReceivedOrderReportV1 {
+    ReceivedOrderReportV1 {
+        report_id: report.report_id,
+        order_id: report.order_id,
+        task_id: report.task_id,
+        command_id: report.command_id,
+        revision_id: report.revision_id,
+        kind: report.kind,
+        economic_at: report.economic_at,
+        available_at: report.available_at,
+        received_at: report.received_at,
+        symbol: report.symbol,
+        account: report.account,
+        side: report.side,
+        known_quantities: complete.then_some(OrderReportQuantitiesV1 {
+            accepted_count: report.accepted_count,
+            filled_count: report.filled_count,
+            working_count: report.working_count,
+            terminal_unfilled_count: report.terminal_unfilled_count,
+            actual_fill_lots: report.actual_fill_lots,
+        }),
+        fill_delta_lots: report.fill_delta_lots,
+        execution_detail_watermark: report.execution_detail_watermark,
+        fill_price_ticks: report.fill_price_ticks,
+        liquidity_role: report.liquidity_role,
+        fees: report.fees.clone(),
+        reason: report.reason,
+    }
+}
+
+pub(super) fn bound_identity(report: &OrderReportV1) -> bool {
     report.task_id.is_some()
         && report.account.is_some()
         && report.symbol.is_some()
         && report.side.is_some()
 }
 
-fn report_times(report: &OrderReportV1) -> EventTimesV1 {
+pub(super) fn report_times(report: &OrderReportV1) -> EventTimesV1 {
     EventTimesV1 {
         economic: TimestampNs(report.economic_at),
         available: TimestampNs(report.available_at),

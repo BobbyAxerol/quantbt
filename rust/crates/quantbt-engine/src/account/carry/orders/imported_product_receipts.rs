@@ -6,6 +6,7 @@ use crate::{
 };
 use quantbt_domain::ids::TimestampNs;
 use std::{borrow::Cow, collections::{BTreeMap, BTreeSet}};
+use super::reports::report_times;
 
 fn invalid() -> FinancialErrorV1 {
     FinancialErrorV1::InvalidInput("imported account receipt differs from sealed predecessor")
@@ -35,8 +36,9 @@ fn effects(receipt: &ImportedCashReceiptV1) -> FinancialEffectsV1 {
 }
 
 impl CarrySessionV1 {
-    fn imported_received_opening(&self, opening_at: i64, receipts: &[ImportedCashReceiptV1]) -> FinancialResult<FinancialStateV1> {
-        if receipts.is_empty() || receipts.len() > 4096 { return Err(invalid()); }
+    fn imported_received_opening(&self, opening_at: i64, receipts: &[ImportedCashReceiptV1],
+        terminal: Option<&TerminalOrderFeedbackV1>) -> FinancialResult<FinancialStateV1> {
+        if (receipts.is_empty() && terminal.is_none()) || receipts.len() > 4096 { return Err(invalid()); }
         let mut known = self.account.opening.clone();
         let mut unseen = BTreeMap::<BalanceKeyV1, [i128; 7]>::new();
         let mut seen = BTreeSet::new();
@@ -85,6 +87,36 @@ impl CarrySessionV1 {
             }
             if settled != usize::from(row.kind != Kind::Funding) { return Err(invalid()); }
         }
+        let mut unseen_positions = BTreeMap::<PositionKeyV1, i128>::new();
+        if let Some(terminal) = terminal {
+            terminal.validate()?;
+            if terminal.observed_at != opening_at { return Err(invalid()); }
+            let order = self.order_execution.as_ref().ok_or_else(invalid)?;
+            for row in &terminal.rows {
+                if row.report.account.is_none_or(|owner| !self.account.plan.accounts.contains(&owner))
+                    || row.report.symbol.is_none_or(|symbol| !order.bindings.contains_key(&symbol))
+                { return Err(invalid()); }
+            }
+            for row in terminal.pending_rows() {
+                if !seen.insert(row.predecessor_event) { return Err(invalid()); }
+                let mut keys = BTreeSet::new();
+                for cell in &row.effects.balances {
+                    self.account.validate_key(cell.key)?;
+                    if !keys.insert(cell.key) { return Err(invalid()); }
+                    let values = unseen.entry(cell.key).or_default();
+                    for ((sum, before), after) in values.iter_mut().zip(cell.before.fields()).zip(cell.after.fields()) {
+                        *sum += i128::from(after) - i128::from(before);
+                    }
+                }
+                let mut keys = BTreeSet::new();
+                for cell in &row.effects.positions {
+                    if !keys.insert(cell.key) || self.account.plan.instruments.get(cell.key.1.0 as usize).is_none() {
+                        return Err(invalid());
+                    }
+                    *unseen_positions.entry(cell.key).or_default() += i128::from(cell.after.lots) - i128::from(cell.before.lots);
+                }
+            }
+        }
         for (key, deltas) in unseen {
             let actual = known.balances.get(&key).copied().unwrap_or_default().fields();
             let mut counts = [0i64; 7];
@@ -94,23 +126,52 @@ impl CarrySessionV1 {
             let [available, reserved, locked, principal, interest, receivable, payable] = counts;
             known.balances.insert(key, NativeBalanceV1 { available, reserved, locked, principal, interest, receivable, payable });
         }
+        for (key, delta) in unseen_positions {
+            let row = known.positions.entry(key).or_default();
+            row.lots = i64::try_from(i128::from(row.lots) - delta).map_err(|_| FinancialErrorV1::Overflow)?;
+        }
         Ok(known)
     }
 
     pub(super) fn import_cash_receipts(&mut self, event: &CarryEventV1, receipts: &[ImportedCashReceiptV1]) -> FinancialResult<()> {
-        let opening = self.imported_received_opening(event.available_at, receipts)?;
+        self.import_received_receipts(event, receipts, None)
+    }
+
+    pub(super) fn import_terminal_order_receipts(&mut self, event: &CarryEventV1, terminal: &TerminalOrderFeedbackV1,
+        receipts: &[ImportedCashReceiptV1]) -> FinancialResult<()> {
+        self.import_received_receipts(event, receipts, Some(terminal))
+    }
+
+    fn import_received_receipts(&mut self, event: &CarryEventV1, receipts: &[ImportedCashReceiptV1],
+        terminal: Option<&TerminalOrderFeedbackV1>) -> FinancialResult<()> {
+        let opening = self.imported_received_opening(event.available_at, receipts, terminal)?;
         let order = self.order_execution.as_ref().ok_or_else(invalid)?;
         let limit = order.profile.maximum_orders * order.profile.maximum_reports_per_order;
+        let all_rows = receipts.len() + terminal.map_or(0, |packet| packet.rows.len());
+        let pending_count = receipts.len() + terminal.map_or(0, |packet| packet.pending_rows().count());
         if !order.reports.is_empty() || !order.account_reports.is_empty() || self.account.operation_count() != 0
-            || order.received.delivered_count() != 0 || receipts.len() > limit
+            || order.received.delivered_count() != 0 || all_rows > limit.min(4096) || !order.orders.is_empty()
         { return Err(invalid()); }
         let received = ReceivedProjectionV1::new(&opening, event.available_at, limit)?;
         let start = order.next_account_report;
         let next_report = start.checked_add(receipts.len() as u64).ok_or(FinancialErrorV1::Overflow)?;
-        let generation = order.generation.checked_add(receipts.len() as u64).ok_or(FinancialErrorV1::Overflow)?;
-        let feedback = order.next_event;
-        let actions = receipts.iter().enumerate().map(|(index, receipt)|
-            (OrderActionV1::AccountFeedback { report_id: start + index as u64 }, times(receipt))).collect();
+        let generation = order.generation.checked_add(pending_count as u64).ok_or(FinancialErrorV1::Overflow)?;
+        let mut chronology = Vec::with_capacity(pending_count);
+        for (index, receipt) in receipts.iter().enumerate() {
+            chronology.push((receipt.received_at, receipt.predecessor_event, start + index as u64, times(receipt)));
+        }
+        if let Some(terminal) = terminal {
+            chronology.extend(terminal.pending_rows().map(|row| (row.report.received_at,
+                row.predecessor_event, row.report.report_id, report_times(&row.report))));
+        }
+        chronology.sort_unstable_by_key(|row| (row.0, row.1));
+        let mut feedback = BTreeMap::new();
+        let actions = chronology.into_iter().enumerate().map(|(index, (_, _, report_id, times))| {
+            feedback.insert(report_id, order.next_event + index as u64);
+            let action = if report_id >= 1 << 63 { OrderActionV1::AccountFeedback { report_id } }
+                else { OrderActionV1::Feedback { report_id } };
+            (action, times)
+        }).collect();
         self.schedule_order_actions(ActorV1::Exchange, event.event_id, actions)?;
         let order = self.order_execution.as_mut().expect("validated order owner");
         order.received_opening = opening;
@@ -119,8 +180,22 @@ impl CarrySessionV1 {
             let local = start + index as u64;
             order.account_reports.insert(local, PendingAccountReportV1 {
                 report: report(receipt, event.event_id, local), effects: effects(receipt),
-                feedback_event_id: feedback + index as u64, delivered: false,
+                feedback_event_id: feedback[&local], delivered: false,
             });
+        }
+        if let Some(terminal) = terminal {
+            order.next_report = terminal.rows.last().ok_or_else(invalid)?.report.report_id + 1;
+            for row in terminal.pending_rows() {
+                let id = row.report.report_id;
+                order.report_ids_by_order.entry(row.report.order_id).or_default().push(id);
+                if let Some(binding) = row.report.symbol.and_then(|symbol| order.bindings.get(&symbol)) {
+                    order.report_definitions.insert(id, binding.definition_revision);
+                }
+                order.reports.insert(id, PendingOrderReportV1 {
+                    report: row.report.clone(), effects: row.effects.clone(), cause: event.event_id,
+                    feedback_event_id: feedback[&id], delivered: false,
+                });
+            }
         }
         order.next_account_report = next_report;
         order.generation = generation;
@@ -130,17 +205,19 @@ impl CarrySessionV1 {
     pub(in crate::account::carry) fn validate_imported_product_receipt_checkpoint(&self) -> FinancialResult<()> {
         let mut seeds = self.economic.values().filter_map(|event| match &event.action {
             CarryActionV1::Order(OrderActionV1::ImportProductReceiptsV1(receipts)) =>
-                Some((event, Cow::Owned(legacy_product_receipts(receipts)))),
+                Some((event, Cow::Owned(legacy_product_receipts(receipts)), None)),
             CarryActionV1::Order(OrderActionV1::ImportCashReceiptsV1(receipts)) =>
-                Some((event, Cow::Borrowed(receipts.as_slice()))),
+                Some((event, Cow::Borrowed(receipts.as_slice()), None)),
+            CarryActionV1::Order(OrderActionV1::ImportTerminalOrderReceiptsV1 { order_reports, cash }) =>
+                Some((event, Cow::Borrowed(cash.as_slice()), Some(order_reports))),
             _ => None,
         });
-        let Some((seed, receipts)) = seeds.next() else { return Ok(()); };
+        let Some((seed, receipts, terminal)) = seeds.next() else { return Ok(()); };
         if seeds.next().is_some() { return Err(invalid()); }
         let (_, seed_dispatch) = self.clock.registered_dispatch_v1(seed.event_id).ok_or_else(invalid)?;
         if seed_dispatch.is_none() { return Ok(()); }
         let order = self.order_execution.as_ref().ok_or_else(invalid)?;
-        let opening = self.imported_received_opening(seed.available_at, &receipts)?;
+        let opening = self.imported_received_opening(seed.available_at, &receipts, terminal)?;
         let entries: Vec<_> = order.account_reports.values()
             .filter(|entry| entry.report.source_event_id == seed.event_id).collect();
         if entries.len() != receipts.len() || opening != order.received_opening { return Err(invalid()); }
@@ -150,6 +227,17 @@ impl CarrySessionV1 {
                 || node.actor != ActorV1::Client || node.phase != ClockPhaseV1::Feedback || node.times != times(receipt)
                 || node.causes != [EventIdV1(seed.event_id)] || entry.delivered != dispatch.is_some()
             { return Err(invalid()); }
+        }
+        if let Some(terminal) = terminal {
+            let entries = order.reports.values().filter(|entry| entry.cause == seed.event_id);
+            if entries.clone().count() != terminal.pending_rows().count() { return Err(invalid()); }
+            for (entry, row) in entries.zip(terminal.pending_rows()) {
+                let (node, dispatch) = self.clock.registered_dispatch_v1(entry.feedback_event_id).ok_or_else(invalid)?;
+                if entry.report != row.report || entry.effects != row.effects || node.actor != ActorV1::Client
+                    || node.phase != ClockPhaseV1::Feedback || node.times != report_times(&row.report)
+                    || node.causes != [EventIdV1(seed.event_id)] || entry.delivered != dispatch.is_some()
+                { return Err(invalid()); }
+            }
         }
         let mut delivered = BTreeMap::new();
         for (id, fact) in order.reports.values().filter(|row| row.delivered).map(|row| {

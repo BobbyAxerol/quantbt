@@ -79,3 +79,6 @@ margin, partial fills, async, FX and hedging remain open. The old Rust run
 still lacks boundary evidence. Nautilus remains opt-in for owned stops.
 OHLC/OLHC remain declared simulated paths. Q121-16.7 and 16.8 remain open.
 CI and release await approval. [Structured result](imported_cash_receipts_result.json).
+
+The /121 successor covers still-pending feedback from terminal orders.
+[Successor report](IMPORTED_TERMINAL_ORDER_RECEIPTS_REPORT.md).

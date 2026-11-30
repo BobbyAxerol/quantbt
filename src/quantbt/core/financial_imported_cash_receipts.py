@@ -4,6 +4,7 @@ from dataclasses import astuple, dataclass, replace
 from .financial_action_cash import SIGNS, require
 from .financial_action_transfers import transfer_receipt_owners
 from .financial_imported_product_receipts import SEED_ROLE, _ledger, ordered_product_receipts
+from .financial_imported_order_receipts import SEED_ROLE as ORDER_SEED_ROLE
 from .outcome_source import OutcomeUnavailable
 
 CAPABILITY = 'financial_imported_cash_receipts_v1'
@@ -42,10 +43,11 @@ def unified_receipt_wire(receipt):
             tuple((owner, currency, counts) for currency, counts in effects))
 
 
-def match_imported_receipts(roster, events, products, cash):
+def match_imported_receipts(roster, events, products, cash, *, terminal=False):
     inherited = ordered_product_receipts((*products, *cash))
-    expected_role = CASH_SEED_ROLE if cash else SEED_ROLE
-    seeded = [row for row in roster if events.get(row[1], {}).get('role') in (SEED_ROLE, CASH_SEED_ROLE)]
+    expected_role = ORDER_SEED_ROLE if terminal else CASH_SEED_ROLE if cash else SEED_ROLE
+    seeded = [row for row in roster if row[3] is None
+              and events.get(row[1], {}).get('role') in (SEED_ROLE, CASH_SEED_ROLE, ORDER_SEED_ROLE)]
     require(len(seeded) == len(inherited), 'native receipt seed differs from sealed predecessor')
     matched = {}
     for row, receipt in zip(seeded, inherited, strict=True):

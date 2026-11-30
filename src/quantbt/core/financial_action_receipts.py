@@ -12,6 +12,9 @@ from .financial_imported_product_receipts import capture_product_receipts, valid
 from .financial_imported_cash_receipts import (
     PendingCashReceipt, capture_cash_receipts, match_imported_receipts, validate_pending_cash_receipts,
 )
+from .financial_imported_order_receipts import (
+    TerminalOrderFeedback, match_imported_order_receipts, read_terminal_order_feedback, validate_pending_order_receipts,
+)
 from .financial_outcome_pages import _cell, _encode
 from .outcome_source import OutcomeUnavailable
 
@@ -42,10 +45,11 @@ class ActionReceipts:
     funding_discharges: tuple[tuple[int, int, int, int], ...] = ()
     product_payments: tuple = ()
     cash_payments: tuple = ()
+    terminal_order_feedback: TerminalOrderFeedback | None = None
 
     def __setstate__(self, state):
-        if len(state) in (5, 6, 7):  # Older sealed prefixes omit optional sidecars.
-            state = (*state, *((),) * (8 - len(state)))
+        if len(state) in (5, 6, 7, 8):  # Older sealed prefixes omit optional sidecars.
+            state = (*state, *((),) * (8 - len(state)), None)
         for member, value in zip(fields(self), state, strict=True):
             object.__setattr__(self, member.name, value)
 
@@ -67,6 +71,8 @@ class ActionReceipts:
             payload.append({'product_payments': [row.wire() for row in self.product_payments]})
         if self.cash_payments:
             payload.append({'cash_payments': [row.wire() for row in self.cash_payments]})
+        if self.terminal_order_feedback is not None:
+            payload.append({'terminal_order_feedback': self.terminal_order_feedback.history_payload()})
         return payload
 
 
@@ -96,6 +102,7 @@ def imported_receipts(metadata, segments):
     require(type(prefix) is ImportedActionReceiptsV1 and len(prefix.rows) == len(segments)
             and prefix.identity == prefix._digest(), 'invalid imported native receipt history')
     predecessor_products = predecessor_cash = ()
+    previous_orders = None
     sources = metadata.get(FX_PREFIX_KEY)
     for index, (segment, (identity, receipts)) in enumerate(zip(segments, prefix.rows, strict=True)):
         require(segment.identity == identity, 'receipt history differs from the original account segment')
@@ -120,15 +127,20 @@ def imported_receipts(metadata, segments):
         source = sources[index] if type(sources) is tuple and len(sources) == len(segments) else None
         validate_pending_product_receipts(segment, receipts.product_payments, predecessor_products, source)
         validate_pending_cash_receipts(segment, receipts.cash_payments, predecessor_cash, source)
+        terminal_orders = receipts.terminal_order_feedback
+        order_ids = set(validate_pending_order_receipts(segment, terminal_orders, previous_orders, source))
         product_ids = {(row.account, row.event_id) for row in receipts.product_payments}
         cash_ids = {(owner, row.event_id) for row in receipts.cash_payments for owner in row.affected}
         receipt_ids = [row.event_id for row in (*receipts.product_payments, *receipts.cash_payments)]
+        receipt_ids.extend(event for _, event in order_ids)
         pending_ids = {(account, event) for account, events in receipts.pending for event in events}
-        require(len(receipt_ids) == len(set(receipt_ids)) and product_ids | cash_ids <= pending_ids,
-                'payment receipt is outside its sealed pending owner roster')
-        if pending and (receipts.unknown_pending or product_ids | cash_ids != pending_ids):
+        supported = product_ids | cash_ids | order_ids
+        require(len(receipt_ids) == len(set(receipt_ids)) and supported <= pending_ids,
+                'receipt is outside its sealed pending owner roster')
+        if pending and (receipts.unknown_pending or supported != pending_ids):
             raise OutcomeUnavailable('unrestored client receipt authority at action history boundary; use full-state durable restore')
         predecessor_products, predecessor_cash = receipts.product_payments, receipts.cash_payments
+        previous_orders = terminal_orders
     return prefix
 
 
@@ -402,8 +414,12 @@ def collect_action_receipts(result, executed, pages, accounts):
             'native receipt and carry pending populations differ')
     orders = result.native.order_execution
     rows = roster['rows']
+    prefix = result.metadata.get(RECEIPT_HISTORY_KEY)
+    prior = prefix.rows[-1][1] if type(prefix) is ImportedActionReceiptsV1 else None
+    prior_orders = prior.terminal_order_feedback if prior else None
+    inherited_report_count = len(prior_orders.pending) if prior_orders is not None else 0
     require(type(rows) is list and len(rows) <= _MAX_ROWS
-            and len(rows) == orders.report_count + orders.account_report_count,
+            and len(rows) == orders.report_count + orders.account_report_count + inherited_report_count,
             'complete native receipt roster required')
     events = {row['event_id']: row for row in clock.clock.events()}
     order_roots = _recorded_roots(pages, clock.clock)
@@ -419,9 +435,9 @@ def collect_action_receipts(result, executed, pages, accounts):
     pending = {account: [] for account in accounts}
     transfers = transfer_receipt_owners(pages, events, pending)
     posted_funding, unposted_funding = funding_payment_owners(pages, pending)
-    prefix = result.metadata.get(RECEIPT_HISTORY_KEY)
-    prior = prefix.rows[-1][1] if type(prefix) is ImportedActionReceiptsV1 else None
-    imported = match_imported_receipts(rows, events, prior.product_payments if prior else (), prior.cash_payments if prior else ())
+    imported = match_imported_receipts(rows, events, prior.product_payments if prior else (),
+                                       prior.cash_payments if prior else (), terminal=prior_orders is not None)
+    imported_orders = match_imported_order_receipts(rows, events, prior_orders)
     latest = {}
     seen = set()
     report_keys = set()
@@ -429,6 +445,7 @@ def collect_action_receipts(result, executed, pages, accounts):
     seen_monetary = set()
     seen_transfers = set()
     seen_funding = set()
+    pending_exit_reports = set()
     delivered_account_reports = 0
     for row in rows:
         require(type(row) is tuple and len(row) == len(_COLUMNS), 'exact native receipt row required')
@@ -470,9 +487,13 @@ def collect_action_receipts(result, executed, pages, accounts):
             require(monetary_key not in seen_monetary and monetary[:2] == (order_id, account),
                     'monetary receipt does not match its original exit and physical account')
             seen_monetary.add(monetary_key)
+        exit_receipt = imported_orders.get(event_id, False) or (
+            monetary is not None and monetary[2] in ('PositionFill', 'PositionSettlement'))
         event = events.get(event_id)
         if dispatch is None:
             require(event is None, 'pending receipt already appears in the dispatched prefix')
+            if order_id is not None and exit_receipt:
+                pending_exit_reports.add(report_id)
             for owner in affected:
                 pending[owner].append(event_id)
             continue
@@ -483,7 +504,7 @@ def collect_action_receipts(result, executed, pages, accounts):
         stamp = event['at_ns'], dispatch
         for owner in affected:
             latest[owner] = max(latest.get(owner, stamp), stamp)
-        if monetary is not None and monetary[2] in ('PositionFill', 'PositionSettlement'):
+        if exit_receipt:
             received_exits.add(account)
     require(seen_monetary == roots.keys(), 'monetary root has no actual client receipt')
     require(not retirements, 'expired product order has no actual retirement receipt')
@@ -506,6 +527,13 @@ def collect_action_receipts(result, executed, pages, accounts):
     product_payments = capture_product_receipts(result.native, pages, rows, events, imported)
     from .financial_action_fx import FX_KEY
     cash_payments = capture_cash_receipts(pages, rows, events, imported, transfers, posted_funding, result.metadata.get(FX_KEY))
+    packet = read_terminal_order_feedback(result.native, rows)
+    terminal_orders = None
+    if packet is not None:
+        body, order_feedback = packet
+        terminal_orders = TerminalOrderFeedback(body, order_feedback,
+                                               tuple(row[2] for row in order_feedback if row[2] in pending_exit_reports))
+        authority.append(['pending_terminal_order_feedback_v1', terminal_orders.history_payload()])
     if product_payments:
         authority.append(['pending_product_payments_v1', [row.wire() for row in product_payments]])
     if cash_payments:
@@ -513,4 +541,5 @@ def collect_action_receipts(result, executed, pages, accounts):
     return ActionReceipts(sha256(_encode(authority)).hexdigest(),
                           tuple((a, tuple(events)) for a, events in sorted(pending.items())),
                           terminal_with_funding_discharges(terminal, discharges) if discharges else terminal,
-                          frozenset(received_exits), unknown_pending, discharges, product_payments, cash_payments)
+                          frozenset(received_exits), unknown_pending, discharges, product_payments, cash_payments,
+                          terminal_orders)

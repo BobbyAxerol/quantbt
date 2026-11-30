@@ -56,7 +56,8 @@ class FinancialActionImportV1:
             predecessor_fx = validate_action_fx_prefix(self.fx_sources, self.history.segments)
         self.history.reconcile(_allow_foreign_opening=self.fx_sources is not None)
         if self.history.segments[-1].boundary_obligations(product_claims=bool(self.product_claims()),
-                                                         product_receipts=bool(self.product_receipts() or self.cash_receipts())):
+                                                         product_receipts=bool(self.product_receipts() or self.cash_receipts()
+                                                                               or self.terminal_order_receipts())):
             raise OutcomeUnavailable('unrestored order/carry authority at action history boundary; use full-state durable restore')
         return predecessor_fx
 
@@ -65,6 +66,9 @@ class FinancialActionImportV1:
 
     def cash_receipts(self):
         return self.receipts.rows[-1][1].cash_payments
+
+    def terminal_order_receipts(self):
+        return self.receipts.rows[-1][1].terminal_order_feedback
 
     def product_claims(self):
         rows = pending_product_claims(self.history.segments[-1].pages)
@@ -94,6 +98,10 @@ class FinancialActionImportV1:
         component, _ = _component(request)
         require(type(plan) is FinancialActionPlanV6 and prior.binding.plan == plan and component is not None,
                 'imported action history changed before-execution membership/strategy/package plan')
+        if self.terminal_order_receipts() is not None:
+            original = self.fx_sources[-1].component.order_bundle
+            require(component.order_bundle is not None and original.instruments == component.order_bundle.instruments,
+                    'imported terminal order definitions changed across the handoff')
         require(prior.binding.executed.request.closing_ns == component.audit_plan.opening_at,
                 'action history requires contiguous nonoverlapping frontiers')
         require(prior.pages.metadata()['profile_revision'] == component.profile_revision,
@@ -169,11 +177,18 @@ def _native_imported_owner_boundary_v3(before, request, prefix):
 
 
 def _native_imported_owner_boundary_v4(before, request, prefix):
+    opening, profiles, closed, fx, claims, products, cash, orders = _native_imported_owner_boundary_v5(before, request, prefix)
+    if orders is not None:
+        raise OutcomeUnavailable('native wheel lacks imported terminal order receipt authority')
+    return opening, profiles, closed, fx, claims, products, cash
+
+
+def _native_imported_owner_boundary_v5(before, request, prefix):
     """Lower the exact sealed predecessor, including products from earlier owners."""
     expected = before.action_import_identity()
     if expected is None:
         require(prefix is None, 'imported action history requires a sealed stream root')
-        return None, (), (), None, (), (), ()
+        return None, (), (), None, (), (), (), None
     require(type(prefix) is FinancialActionImportV1 and prefix.identity == expected,
             'native imported product boundary requires its sealed predecessor')
     predecessor_fx = prefix._preflight_fx(request, before.outcome_plan())
@@ -192,7 +207,9 @@ def _native_imported_owner_boundary_v4(before, request, prefix):
     fx = None if predecessor_fx is None else predecessor_fx.imported_source_rows()
     opening = prefix.history.segments[-1].binding.executed.request.closing_ns
     products, cash = prefix.product_receipts(), prefix.cash_receipts()
-    if cash:
+    orders = prefix.terminal_order_receipts()
+    if cash or orders is not None:
         unified = tuple(unified_receipt_wire(row) for row in ordered_product_receipts((*products, *cash)))
-        return opening, tuple(profiles.values()), tuple(sorted(closed)), fx, prefix.product_claims(), (), unified
-    return opening, tuple(profiles.values()), tuple(sorted(closed)), fx, prefix.product_claims(), tuple(row.wire() for row in products), ()
+        return opening, tuple(profiles.values()), tuple(sorted(closed)), fx, prefix.product_claims(), (), unified, (
+            orders.body if orders is not None else None)
+    return opening, tuple(profiles.values()), tuple(sorted(closed)), fx, prefix.product_claims(), tuple(row.wire() for row in products), (), None

@@ -3,6 +3,7 @@
 
 mod account_feedback;
 mod imported_product_receipts;
+mod imported_order_receipts;
 mod product_expiry;
 mod admission;
 mod algorithm_guards;

@@ -286,6 +286,27 @@ pub enum OrderActionV1 {
     ImportProductReceiptsV1(Vec<ImportedProductReceiptV1>),
     /// Mixed funding, transfer and product feedback from a sealed predecessor.
     ImportCashReceiptsV1(Vec<ImportedCashReceiptV1>),
+    /// The historical order report context and all pending effects share one opening.
+    ImportTerminalOrderReceiptsV1 {
+        order_reports: TerminalOrderFeedbackV1,
+        cash: Vec<ImportedCashReceiptV1>,
+    },
+}
+
+pub const IMPORTED_RECEIPT_SETUP_ID: u64 = (1 << 56) + (1 << 48);
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct TerminalOrderFeedbackV1 {
+    pub observed_at: i64,
+    pub rows: Vec<TerminalOrderFeedbackRowV1>,
+    pub known_report_ids: Vec<u64>,
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct TerminalOrderFeedbackRowV1 {
+    pub predecessor_event: u64,
+    pub report: OrderReportV1,
+    pub effects: crate::account::native_currency::FinancialEffectsV1,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
@@ -352,6 +373,7 @@ impl OrderActionV1 {
             Self::Configure { .. }
             | Self::ImportProductReceiptsV1(_)
             | Self::ImportCashReceiptsV1(_)
+            | Self::ImportTerminalOrderReceiptsV1 { .. }
             | Self::ConfigureBarController(_)
             | Self::ConfigureBarControllerV2 { .. }
             | Self::BarControllerOpen(_)

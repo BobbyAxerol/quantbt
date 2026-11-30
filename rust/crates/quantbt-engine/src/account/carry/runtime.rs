@@ -294,7 +294,9 @@ impl CarrySessionV1 {
         report.bar_controller_work = self.bar_controller_actual_work_snapshot();
         report.fx_validity = self.fx_validity.values().cloned().collect();
         if let Some(orders) = &self.order_execution {
-            match orders.output(&self.account, self.retention, self.frame.as_of) {
+            let receipt_source = self.inherited_terminal_order_feedback()
+                .map(|_| crate::orders::execution_v1::IMPORTED_RECEIPT_SETUP_ID);
+            match orders.output_with_receipt_source(&self.account, self.retention, self.frame.as_of, receipt_source) {
                 Ok(mut output) => {
                     let mut matches = self.package_match_sources();
                     for row in &mut output.packages {
