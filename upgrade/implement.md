@@ -68814,6 +68814,28 @@ oracles, and RI owns result consumers. Each party requalifies its
 affected evidence on the approved synchronized tuple.
 [Updated handoff and session prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
 
+**Coordination checkpoint through Q121 /115.** Q121 sealed
+`66e1ba2`. The root worktree has separate in-flight product-claim
+corrections. RI `6f18f1a` authenticates /115 and verifies custody.
+The last sealed combined reader and ingress receipt is /114.
+The separate /115 candidate has 184 reader cases per role. Its
+unsealed ingress attempt stopped at a fixture assertion for the
+missing-authority case. Keep the ingress and final review gates open.
+
+OMA `81b0037` is in OMA-03 on Q121 /112 after the scoped OMA-02
+exit, with source proofs for resource snapshots and fixed-fact
+valuation. Use its existing worktree for the OMA session. Q121 /115
+is the producer to review for a separately approved base update.
+The Q121–RI and Q121–OMA plan previews are clean, including the
+observed Q121 working hunk. RI–OMA retains one plan append hunk
+and one guide attribute hunk. A dry section join keeps all three
+plan areas and both exact guide attributes. Q121 owns expiry,
+account postings and transport. OMA owns venue applicability and
+resource oracles. RI owns the cutoff, output projection and consumer
+verification. Recheck all three worktrees and confirm impact and
+test ownership before any shared patch, base sync or commit.
+[Updated worktree handoff and OMA prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
 **Phase 1 /113 single working spot correction handoff.** RI
 authenticates sealed Q121 `44d21cc`, its /112 parent, 17 changed Git
 paths, exact core wheels and sdist, and the native wheel and ELF.
