@@ -1,0 +1,110 @@
+{
+  "base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "candidate_parent": "e41caf99c55d0d6c2393474a2e542988a0d20439",
+  "native": {
+    "elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+    "path": ".maturin/q121-16-8/attempt-002/recorded-spot-reduction-group-112/native48/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "afb5564f019a0cf250d7dd4d98983827c9c9fbee2dd41ce689162f372ce01cc8"
+  },
+  "phase": "OMA-04",
+  "prior": {
+    "cleanup": {
+      "host_pids_checked": 184,
+      "observed_free_bytes_delta": 30162944,
+      "observed_free_inodes_delta": 65,
+      "protected_files": 39,
+      "scratch_absent": true,
+      "status": "PASS"
+    },
+    "elapsed_seconds": 51.01,
+    "failed": 1,
+    "passed": 160,
+    "path": "upgrade/local/oma-02-05-goal/oma-04/attempt-3",
+    "peak_rss_bytes": 398979072,
+    "seals": {
+      "admission.json": "2c37060bf1c12dc4469144a1f49b61ad93b496ecb9eb3be3ecb4d1eabb8c43de",
+      "cleanup.json": "50c7846ab8f2be115a9f62392c6f16df7746ef4c944f5e516767e1d510b70308",
+      "journal.jsonl": "c3af6ac3418313607a9c17b43c84a5c6023ab20d519eecf9d5707e83cb37bc3e",
+      "nodes.json": "ead09760f724d1df2f5453497e2a78f0f302792ab3a7c11a4dc45648b47f469b",
+      "source.log": "4da61bf804b0555dfa035e402bd1b809e0f56048d1d74116680dc1887f5da60e",
+      "source.xml": "16bb4fc10f6947c84e1d7528515dfdbbb45c0e2d8f9612786cea770e65e24309"
+    },
+    "status": "FAIL_UNQUALIFIED_STATIC_STREAM_CONTRACT"
+  },
+  "proof": {
+    "MAR-02": {
+      "actual_postings": 0,
+      "collateral": 20000,
+      "opposing_orders": 2,
+      "order_notional_each": 100000
+    },
+    "MAR-05": {
+      "actual_fee_count": 2,
+      "actual_nav": 19748,
+      "estimated_nav": 19750,
+      "order_loss": 250
+    },
+    "MAR-06": {
+      "equity_coin": 0.075,
+      "exposure_coin": 0.125,
+      "initial_margin_coin": 0.025
+    },
+    "W6": {
+      "arrival_offset_ns": 2,
+      "feedback_offset_ns": 5,
+      "mark_availability_offsets_ns": [
+        1,
+        3
+      ],
+      "outcomes": [
+        "Rejected",
+        "Accepted"
+      ]
+    },
+    "W7": {
+      "collateral": [
+        240,
+        120
+      ],
+      "maintenance_margin": [
+        270,
+        135
+      ],
+      "native_fee": 50,
+      "shortfall": [
+        30,
+        15
+      ]
+    }
+  },
+  "schema": "quantbt.oma.source-slice.v1",
+  "siblings": {
+    "Q121": "0f3b018a6e9837ffebfb5242fb0758748f70bf42",
+    "RI": "c93456d7698fac97efef73c395a5579d09022216"
+  },
+  "source": {
+    "cleanup": {
+      "host_pids_checked": 173,
+      "observed_free_bytes_delta": 30162944,
+      "observed_free_inodes_delta": 65,
+      "protected_files": 42,
+      "scratch_absent": true,
+      "status": "PASS"
+    },
+    "elapsed_seconds": 51.27,
+    "failed": 0,
+    "passed": 195,
+    "path": "upgrade/local/oma-02-05-goal/oma-04/attempt-4",
+    "peak_rss_bytes": 398000128,
+    "seals": {
+      "admission.json": "3263366a543fb4f20077fa87574d7704179888ced50115597fc6795d54be5d36",
+      "cleanup.json": "5ceee10aef9bdeca47e742e6fe4ddbe47cce7774aeb6239a3dc2bf969b321874",
+      "journal.jsonl": "69c478180364956a57672d42c96b70b3638c0fe41cfc6016c8c1834cbd9fd23b",
+      "nodes.json": "cd2d822bf4497eeafd79e0b7508856e983f5c99a1577994c8f73514680147cea",
+      "source.log": "a1bbe6807b79bab04f79711d9c0571b395c29798750c4e15165345443d26480b",
+      "source.xml": "e7cbf9abeac2c52a9c5d26ea8058d0856ea3e3718a1f0d5fae3c9303c250de96"
+    },
+    "status": "PASS"
+  },
+  "status": "NATIVE_ACTION_CLOCK_AND_RECOVERY_SOURCE_PASS"
+}
