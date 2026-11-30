@@ -68159,6 +68159,24 @@ runtime, independent and delivery gates remain open.
 [Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-108.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-108.json)
 
+**Phase 1 /109 recorded cumulative restatement handoff.** RI
+authenticates `1bbaffb`, four Python and ten Rust changes, the
+producer core artifacts and the new native ELF. The exact 377
+predecessor IDs and 21 new IDs are the same 398-case roster in
+each producer role. The initial 19-case attempt retains four
+fixture expectation failures. RI verifies six sealed packet byte
+identities and the producer's client clock and physical suffix
+readback. Three wrong-native V2 paths are refused. The 540,501
+entry projection keeps all inherited gap dispositions. The
+verification rehashes 127 filesystem pins and 20 changed Git blobs
+with zero new execution, restore or staging. Q121 owns the V2
+monetary and clock semantics. RI owns the composed consumer check.
+Q121–RI ledger and plan join cleanly. OMA keeps its independent
+source and runtime scope. Consumer verification and final owner
+gates remain open.
+[Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-restatement-109.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-restatement-109.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
