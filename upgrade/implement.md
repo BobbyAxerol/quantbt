@@ -69794,6 +69794,21 @@ reader and ingress proof after the next authenticated handoff.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-imported-cash-receipts-120.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-imported-cash-receipts-120.json)
 
+**Phase 12 /120 delivery register.** Step 58 verifies
+216 requirements, 198 receipts and 1,437 literal pointers. The
+handoff, custody, installed reader and current grant-purpose
+receipts extend scoped evidence on seven rows. Both 210 scoped
+and six unestablished classifications are retained. The Q121
+bare expiry component guard still remains open. RI-12 will
+recheck the affected ingress on the next eligible exact tuple.
+
+The original custody gaps remain 15,988 missing and three
+changed paths. RI-F has ten unbound external requirements,
+zero looks and zero independent outcome reads. All 29 final
+signoffs and the separate approvals for steps 59–60 remain
+open. The local receipts and artifact custody are verified.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-120.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
