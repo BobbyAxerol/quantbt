@@ -68259,6 +68259,20 @@ core reuse and installed native boundary verification.
 [Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-atomic-financial-corrections-110.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-atomic-financial-corrections-110.json)
 
+**Phase 12 /110 static composition and core reuse.** The retained
+pack reproduces `0ba2b23` and both parents. Four Rust account files
+change while all 827 streamed source inputs match /109. Comparing
+both exact trees verifies identical modes and blobs at all 830
+package input paths and all 35 staged fixture paths. The /109
+sdist and both wheel hashes reverify and remain the /110 core
+artifacts by exact input reuse. The 156-case reader receipt remains
+at the original /109 execution with unchanged inputs. The static
+check verifies 5,748 local links and 1,866 anchors, rehashes 38
+paths and reclaims 6,631,424 observed tmpfs bytes. The private
+staging is empty and unmounted. The new ELF needs its own
+installed boundary proof. Runtime and final owner gates remain.
+[Composition and reuse](../docs/upgrades/ri/ri-full-closure-p12-static-core-reuse-110.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
