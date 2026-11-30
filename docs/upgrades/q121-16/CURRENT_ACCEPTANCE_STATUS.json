@@ -11740,6 +11740,19 @@
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
+  "native_modeled_opportunity_eligibility": {
+    "core_sdist_sha256": "00813bb350137bd9abe202375a63575b2a8105ccc519bf2854f8628474577baa",
+    "core_wheel_sha256": "45381be0be8c2de4e9e3e822012450608f153625c9c313223966c247f9185958",
+    "full_inherited_custody_passed": false,
+    "native_elf_sha256": "ddf8f2faecada9c4eab33a1b7da1e21751d7c4a03d8a9637f45db1f86f619850",
+    "native_wheel_sha256": "c24f499909a50d1c7ee910a3bfacc5c6e5014468dfb72db8ca307a68ffba9f64",
+    "report": "docs/upgrades/q121-16/NATIVE_MODELED_OPPORTUNITY_ELIGIBILITY_REPORT.md",
+    "result": "docs/upgrades/q121-16/native_modeled_opportunity_eligibility_result.json",
+    "result_sha256": "7d950269de5aa5c6dc2ebb16ec9eee55185f4e61e1e7d0a301c50e3db99c83ff",
+    "scope": "SCOPED_NATIVE_MODELED_OPPORTUNITY_ELIGIBILITY_PASS",
+    "terminal_required": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/modeled-opportunity-eligibility-103/exit-custody.json",
+    "whole_requested_program_complete": false
+  },
   "native_modeled_price_grid_reserve": {
     "core_sdist_sha256": "8be07d82141054c18a87a9e6730dc40df347df1a95a3ba6af1f0d73f5a58a6c3",
     "core_wheel_sha256": "c6ed3edf7e140f5bfe6a8e4f61eb6bbf9076dbd306050f0c03a7ce8865d32f80",

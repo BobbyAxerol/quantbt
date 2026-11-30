@@ -360,8 +360,7 @@ impl CarrySessionV1 {
                     .any(|row| {
                         row.opportunity.role == OrderLiquidityRoleV1::Taker
                             && row.remaining_lots > 0
-                            && event.available_at - row.available_at
-                                <= row.opportunity.maximum_age_ns
+                            && row.is_fresh_at(event.available_at)
                             && price_eligible(order, &row.opportunity)
                     }))
         {

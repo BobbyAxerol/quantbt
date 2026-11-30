@@ -1,5 +1,13 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native modeled opportunity eligibility /103
+
+The explicit native synthetic opportunity route requires quote FOK residuals
+to be unspendable and uses the same exchange-time freshness check for
+post-only admission and matching. The controls reconcile shared lots,
+native cash, fee tiers and checkpoints from the preceding native wheel.
+[Report](NATIVE_MODELED_OPPORTUNITY_ELIGIBILITY_REPORT.md) and [result](native_modeled_opportunity_eligibility_result.json).
+
 ## Native modeled reserve price grid /102
 
 Modeled admission uses the highest executable tick inside the current

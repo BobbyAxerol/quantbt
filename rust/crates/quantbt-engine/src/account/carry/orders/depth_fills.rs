@@ -3,7 +3,7 @@
 use super::{emission::empty_effects, metadata::*, quantities::business_error};
 use crate::{
     account::{carry::*, native_currency::*},
-    orders::{budget_v1::OrderQuoteBudgetV1, execution_v1::*, lifecycle_v1::*, liquidity_v1::*},
+    orders::{execution_v1::*, lifecycle_v1::*, liquidity_v1::*},
 };
 use quantbt_domain::ids::OrderHandle;
 
@@ -247,7 +247,7 @@ impl CarrySessionV1 {
             )?;
             // Test affordability independently of consumed depth and the
             // remaining per-order lot cap. Both can block affordable lots.
-            fok_incomplete = self.depth_quote_residual_affordable(
+            fok_incomplete = self.quote_residual_affordable(
                 &binding, role, old.place.side, budget, levels.iter().map(|level| level.price_ticks),
             )?;
         }
@@ -385,33 +385,11 @@ impl CarrySessionV1 {
         Ok(true)
     }
 
-    fn depth_quote_residual_affordable(
-        &self,
-        binding: &OrderInstrumentBindingV1,
-        role: OrderLiquidityRoleV1,
-        side: i8,
-        budget: OrderQuoteBudgetV1,
-        prices: impl IntoIterator<Item = i64>,
-    ) -> FinancialResult<bool> {
-        let math = crate::orders::execution_v1::financial::fill_math(
-            binding, role, side, &self.account.plan,
-        )?;
-        for ticks in prices {
-            let price = binding.price_quantum.amount(ticks)?;
-            if math.affordable_lots(budget, binding.maximum_lots, price)? > 0 {
-                return Ok(true);
-            }
-        }
-        Ok(false)
-    }
-
-    pub(in crate::account::carry) fn validate_depth_quote_fok_checkpoint(&self) -> FinancialResult<()> {
+    pub(in crate::account::carry) fn validate_modeled_quote_fok_checkpoint(&self) -> FinancialResult<()> {
         let Some(state) = &self.order_execution else { return Ok(()); };
         // Retained execution prices are sufficient to disprove dust only
         // when their original fee and definition tables are still in force.
-        if state.liquidity.is_none() || !state.fee_rules.is_empty()
-            || state.definition_history.len() != state.bindings.len()
-        {
+        if !state.fee_rules.is_empty() || state.definition_history.len() != state.bindings.len() {
             return Ok(());
         }
         for (_, order) in state.orders.iter() {
@@ -424,14 +402,21 @@ impl CarrySessionV1 {
             }
             let binding = self.order_binding(order)?;
             for id in state.report_ids_by_order.get(&order.place.order_id).into_iter().flatten() {
-                let report = &state.reports[id].report;
+                let entry = &state.reports[id];
+                let report = &entry.report;
+                let opportunity = self.economic.get(&entry.cause).is_some_and(|event| {
+                    matches!(event.action, CarryActionV1::Order(OrderActionV1::Match { .. }))
+                });
                 if report.kind == OrderReportKindV1::Filled
+                    && (state.liquidity.is_some() || opportunity)
                     && let (Some(role), Some(ticks)) = (report.liquidity_role, report.fill_price_ticks)
-                    && self.depth_quote_residual_affordable(binding, role, order.place.side, budget, [ticks])?
+                    && self.quote_residual_affordable(binding, role, order.place.side, budget, [ticks])?
                 {
-                    return Err(FinancialErrorV1::InvalidInput(
-                        "depth quote FOK checkpoint has affordable residue",
-                    ));
+                    return Err(FinancialErrorV1::InvalidInput(if opportunity {
+                        "opportunity quote FOK checkpoint has affordable residue"
+                    } else {
+                        "depth quote FOK checkpoint has affordable residue"
+                    }));
                 }
             }
         }

@@ -1,5 +1,13 @@
 # Current OHLCV execution and reporting matrix
 
+## Native modeled opportunity eligibility /103
+
+The native event-driven orders profile checks the remaining quote FOK
+budget at its eligible price before committing a fill. Post-only admission
+and matching use the exchange availability clock across the signed timestamp
+range. An ordinary IOC can still fill the actual available partial lots.
+[Report](NATIVE_MODELED_OPPORTUNITY_ELIGIBILITY_REPORT.md) and [result](native_modeled_opportunity_eligibility_result.json).
+
 ## Native modeled reserve price grid /102
 
 The event-driven native orders audit profile uses the active trading grid

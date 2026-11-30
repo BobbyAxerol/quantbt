@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native modeled opportunity eligibility /103.**
+Verify FOK spends the declared quote budget down to genuine dust, with shared
+lots and fees conserved on rejection. Use the same overflow-safe exchange
+age calculation for post-only, public matching and atomic opportunity use.
+Read actual predecessor checkpoint cases under the new native artifact.
+[Report](../docs/upgrades/q121-16/NATIVE_MODELED_OPPORTUNITY_ELIGIBILITY_REPORT.md)
+and [result](../docs/upgrades/q121-16/native_modeled_opportunity_eligibility_result.json).
+
 **Native modeled reserve price grid /102.**
 Use the last tradable tick inside the active band for modeled admission.
 Verify committed FX, per-fill fees and actual IOC and market settlement on

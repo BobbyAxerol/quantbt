@@ -63,6 +63,7 @@ const CAPABILITIES: &[&str] = &[
     "order_depth_quote_fok_residual_v1",
     "order_depth_definition_epoch_v1",
     "order_modeled_price_grid_reserve_v1",
+    "order_modeled_opportunity_eligibility_v1",
     "package_execution_v1",
     "package_parent_control_v1",
     "historical_funding_entitlement_v1",

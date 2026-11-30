@@ -1,5 +1,16 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native modeled opportunity eligibility /103
+
+Use a current core and a native wheel declaring
+`order_modeled_opportunity_eligibility_v1` for the modeled opportunity
+route or its initially empty native stream. An old pending order can
+continue on the new matcher. A historical static quote FOK with a provably
+affordable remainder requires a checkpoint from before that match. Preserve
+the original historical audit. Dynamic fee and definition histories still
+require their own evidence for earlier execution decisions.
+[Report](NATIVE_MODELED_OPPORTUNITY_ELIGIBILITY_REPORT.md) and [result](native_modeled_opportunity_eligibility_result.json).
+
 ## Native modeled reserve price grid /102
 
 Use a native wheel declaring `order_modeled_price_grid_reserve_v1` for a

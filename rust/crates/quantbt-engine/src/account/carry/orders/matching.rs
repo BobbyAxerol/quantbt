@@ -130,9 +130,7 @@ impl CarrySessionV1 {
                 continue;
             }
             let immediate = is_immediate(order.place.tif);
-            let stale = i128::from(event.available_at) - i128::from(opportunity.available_at)
-                > i128::from(opportunity.opportunity.maximum_age_ns);
-            if stale
+            if !opportunity.is_fresh_at(event.available_at)
                 || (order.place.post_only
                     && opportunity.opportunity.role == OrderLiquidityRoleV1::Taker)
             {

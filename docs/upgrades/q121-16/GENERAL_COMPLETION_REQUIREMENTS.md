@@ -581,3 +581,11 @@ Tradable price bands determine admissible fee bounds, including when an
 exchange price cap lies between two ticks. The other general requirements
 retain their open status.
 [Report](NATIVE_MODELED_PRICE_GRID_RESERVE_REPORT.md) and [result](native_modeled_price_grid_reserve_result.json).
+
+### Native modeled opportunity eligibility /103
+
+The shared synthetic opportunity, quote FOK and post-only controls advance
+R2, R5, R8 and R10. Independent cash and lot oracles cover both quote budget
+types, actual fee tier advancement, freshness and historical checkpoints.
+The other general requirements remain open.
+[Report](NATIVE_MODELED_OPPORTUNITY_ELIGIBILITY_REPORT.md) and [result](native_modeled_opportunity_eligibility_result.json).
