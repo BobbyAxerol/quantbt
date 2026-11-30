@@ -68963,6 +68963,26 @@ stay open, with zero independent looks and ten absent bindings.
 [Calibration results](../docs/upgrades/ri/ri-crossfit-calibration-114.md) ·
 [Updated machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-114-crossfit-calibration.json)
 
+**Phase 1 /115 explicit product expiry handoff.** RI authenticates
+sealed Q121 `66e1ba2`, 26 changed Git paths, exact core/native
+artifacts, 514 producer cases per role and five synthetic stored
+packets. The first seven fixture failures retain their evidence.
+The producer's physical order expiry gives an account receipt
+and distinct order retirement receipts. The predecessor refuses
+component, typed and append dispatch before work. Q121 owns the
+settlement and physical order journal, RI owns clock and projection
+checks, and OMA owns venue applicability. RI reverified 123 input
+digests twice with zero scratch, accounts or restores.
+
+Q121–RI and Q121–OMA plan previews are clean. RI–OMA has the
+known append hunk. The /115 original custody projection has
+541,159 entries. The expiry receipt validates an economic
+instrument event and a client knowledge clock. Opportunity and
+slot admission remain separate. `ALC-05`, actual workload and
+independent evidence retain their owner gates.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-product-order-expiry-115.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-product-order-expiry-115.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
