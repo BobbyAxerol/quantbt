@@ -69306,6 +69306,24 @@ and fixture inputs before reusing the installed 202-case receipt.
 [Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-product-claim-fx-117.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-product-claim-fx-117.json)
 
+**Phase 12 /117 exact FX evidence carry-forward.** Steps 56–57
+compose `99cf4a2` from Q121 `377d983` and RI `539e68f`.
+The parent-relative pack verifies 827 unchanged package and
+build inputs, all 40 reader and 16 native fixture hashes,
+and exact wheel, sdist, ELF and JUnit identities. Reader,
+ingress and APF evidence stays tied to executed candidate
+`8251fb9`, with 202 reader cases per role. The separate 97
+producer tests per role verify /117 FX and detached receipts.
+
+Cleanup verifies 154 hashes and recovers 4,861,952 measured
+tmpfs bytes with zero active scratch. No fresh reader, account,
+restore, data or independent look was run in the carry-forward.
+Q121 owns the current expiry component debt. RI owns the
+scope-qualified reuse and rerun after repair. Original actor,
+workload, independent and delivery gates remain open.
+[Evidence carry-forward report](../docs/upgrades/ri/ri-full-closure-p12-evidence-fx-117.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-evidence-fx-117.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
