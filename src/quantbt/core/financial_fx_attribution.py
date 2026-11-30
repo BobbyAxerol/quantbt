@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 
 from .financial_action_cash import require,_effective_operations,_fee_owner
+from .financial_action_plan import FinancialActionPlanV6
 from .financial_fx_source import FinancialActionFxSourceV1
 from .financial_fx_knowledge import FinancialFxKnowledgeV1
 from .financial_fx_fixing import convert_fx_count
@@ -48,8 +49,21 @@ class FinancialActionFxAttributionV1:
             payload['interest_counts'] = self.interest
         return dict(**payload,identity=_digest(payload))
 
-def scope_opening_fx_cash(source, currency, start, *, include_debt=False):
+def _fx_knowledge(source, predecessor):
+    knowledge = FinancialFxKnowledgeV1(source)
+    if type(source.segment.binding.plan) is FinancialActionPlanV6:
+        if predecessor is not None:
+            knowledge.inherit_quote_witnesses(predecessor)
+        knowledge.continue_source_authority(predecessor)
+    return knowledge
+
+
+def scope_opening_fx_cash(sources, currency, start, *, include_debt=False):
     """Read cash and its net debt adjustment just before the inclusive start."""
+    source = sources[-1]
+    knowledge = None
+    for segment in sources:
+        knowledge = _fx_knowledge(segment, knowledge)
     opening = source.pages.rows('account.opening_balances')
     values = {(row['account'], row['currency']): row['available'] for row in opening}
     liabilities = {(row['account'], row['currency']): row['principal'] + row['interest']
@@ -64,7 +78,6 @@ def scope_opening_fx_cash(source, currency, start, *, include_debt=False):
             liabilities[key] = liabilities.get(key, 0) + posting['after_count'] - posting['before_count']
     definitions = {row['currency']: row for row in source.pages.rows('account.plan_currencies')}
     reporting = definitions[currency]
-    knowledge = FinancialFxKnowledgeV1(source)
     quotes, witnesses = {}, []
     baseline = debt_adjustment = 0
     for account, denomination in sorted(values.keys() | liabilities.keys()):
@@ -114,12 +127,13 @@ def attribute_action_fx(sources,plan,*,opening,expected_capital,expected_fees,ex
         if bytes_used>16*1024**2 or len(records)>=200_000:
             raise OutcomeUnavailable('FX attribution exceeds16MiB/200000fixing records')
         records.append(encoded)
+    knowledge = None
     for index,source in enumerate(sources):
         source.validate()
         require(source.segment.binding.plan.identity==plan.identity and source.policy.to_metadata()==policy,
             'FX sources changed before-execution action membership or fixing policy')
         require(source.pages.rows('account.plan_currencies')==definitions,'FX history currency definitions differ')
-        knowledge=FinancialFxKnowledgeV1(source)
+        knowledge = _fx_knowledge(source, knowledge)
         original=source.pages.rows('account.operations')
         aliases={r['operation_id']:r['operation_id'] for r in original if r['parent_row'] is None and r['kind']!='Correction'}
         for r in original:

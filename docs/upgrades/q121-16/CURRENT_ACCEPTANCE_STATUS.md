@@ -1,5 +1,13 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Imported native V6 FX fixing lineage /97
+
+The native V6 outcome reducer retains the predecessor quote event, source,
+sequence and dispatch segment for inherited fee fixings and scoped opening
+cash. The controls include an intermediate owner with no FX update and
+independent restore on isolated and pooled cross.
+[Report](IMPORTED_V6_FX_FIXING_LINEAGE_REPORT.md) and [result](imported_fx_fixing_lineage_result.json).
+
 ## Native V6 direct position exit receipts /96
 
 A direct native position reduction can close its physical action once the

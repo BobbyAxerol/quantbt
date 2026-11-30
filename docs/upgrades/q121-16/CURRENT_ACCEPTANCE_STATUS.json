@@ -12288,6 +12288,15 @@
     }
   ],
   "open_defects": [],
+  "imported_fx_fixing_lineage": {
+    "general_status": "OPEN",
+    "report": "IMPORTED_V6_FX_FIXING_LINEAGE_REPORT.md",
+    "result": "imported_fx_fixing_lineage_result.json",
+    "result_sha256": "39abca45a083d5cb8179857b74de198767646ec7c68adb53739ff1143bff1671",
+    "scope": "SCOPED_IMPORTED_V6_FX_FIXING_LINEAGE_PASS",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "direct_position_action_receipt": {
     "general_status": "OPEN",
     "report": "DIRECT_POSITION_ACTION_RECEIPT_REPORT.md",

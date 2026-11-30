@@ -1,5 +1,15 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Imported native V6 FX fixing lineage /97
+
+Use the updated core with the existing native V6 artifact. An inherited
+fixing can now include the original quote event, owner segment, source and
+source sequence. Read a quote dispatch ordinal in the clock of its quote
+segment. Keep the original sealed FX prefix when restoring a checkpoint or
+regenerating a report. The added evidence changes applicable reporting
+identities. Checkpoint bytes retain their original format.
+[Report](IMPORTED_V6_FX_FIXING_LINEAGE_REPORT.md) and [result](imported_fx_fixing_lineage_result.json).
+
 ## Native V6 direct position exit receipts /96
 
 Use the updated core with the existing native V6 receipt capability. The

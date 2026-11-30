@@ -79,6 +79,28 @@ class FinancialFxKnowledgeV1:
             values.sort(key=lambda q:q.dispatch_ordinal)
         self.ordinals={c:tuple(q.dispatch_ordinal for q in values) for c,values in self.updates.items()}
         self.source_authority = None
+        self.inherited_quote_witnesses = {}
+
+    def inherit_quote_witnesses(self, predecessor):
+        """Retain exact predecessor dispatch evidence for carried opening quotes."""
+        predecessor.validate_successor_opening(self.source.component)
+        for currency in self.initial:
+            updates = predecessor.updates.get(currency)
+            if updates:
+                quote = updates[-1]
+                node = predecessor.events[quote.event_id]
+                self.inherited_quote_witnesses[currency] = dict(
+                    quote_event_id=quote.event_id, quote_dispatch_ordinal=quote.dispatch_ordinal,
+                    quote_segment_identity=predecessor.source.segment.identity,
+                    quote_source_id=node['source_id'], quote_source_sequence=node['source_sequence'],
+                )
+            elif currency in predecessor.inherited_quote_witnesses:
+                self.inherited_quote_witnesses[currency] = predecessor.inherited_quote_witnesses[currency]
+
+    def _quote_dispatch_witness(self, quote):
+        if quote.event_id is None and quote.currency in self.inherited_quote_witnesses:
+            return self.inherited_quote_witnesses[quote.currency]
+        return dict(quote_event_id=quote.event_id, quote_dispatch_ordinal=quote.dispatch_ordinal)
 
     def continue_source_authority(self, predecessor):
         """Retain the native source clock even when an owner has no new FX."""
@@ -278,10 +300,10 @@ class FinancialFxKnowledgeV1:
         value=quote.at(node['at_ns'])
         return value,dict(operation_id=operation_id,root_event_id=node['event_id'],root_dispatch_ordinal=ordinal,
             fixing_at_ns=node['at_ns'],currency=currency,value_hex=quote.value_hex,
-            quote_event_id=quote.event_id,quote_dispatch_ordinal=quote.dispatch_ordinal,
             root_binding=node.get('binding','ACTUAL_NATIVE_CLOCK'),journal_root_row=node.get('journal_root_row'),
             quote_economic_at=quote.economic_at,quote_available_at=quote.available_at,
-            quote_revision=quote.revision,quote_maximum_age_ns=quote.maximum_age_ns)
+            quote_revision=quote.revision,quote_maximum_age_ns=quote.maximum_age_ns,
+            **self._quote_dispatch_witness(quote))
 
     def quote_at_opening(self,currency):
         quote=self.initial.get(currency)
@@ -300,7 +322,6 @@ class FinancialFxKnowledgeV1:
         if quote is None:
             raise OutcomeUnavailable('scope opening foreign cash lacks an original FX observation')
         return quote.at(start), dict(currency=currency, fixing_at_ns=start, value_hex=quote.value_hex,
-            quote_event_id=quote.event_id, quote_dispatch_ordinal=quote.dispatch_ordinal,
             quote_economic_at=quote.economic_at, quote_available_at=quote.available_at,
             quote_revision=quote.revision, quote_maximum_age_ns=quote.maximum_age_ns,
-            baseline='BEFORE_FIRST_DISPATCH_AT_SCOPE_START')
+            baseline='BEFORE_FIRST_DISPATCH_AT_SCOPE_START', **self._quote_dispatch_witness(quote))

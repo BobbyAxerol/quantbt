@@ -253,7 +253,7 @@ def partitioned_action_metrics(result, binding, pages, *, history=None, interval
         if fx_sources is not None:
             from .financial_fx_attribution import scope_opening_fx_cash
             baseline, baseline_debt, scope_fx = scope_opening_fx_cash(
-                fx_sources[scope_index], currency, start, include_debt=bool(debt),
+                fx_sources[:scope_index + 1], currency, start, include_debt=bool(debt),
             )
         else:
             baseline = sum(row['available'] for row in scope_pages.rows('account.opening_balances')

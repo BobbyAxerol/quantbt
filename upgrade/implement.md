@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Imported native V6 FX fixing lineage /97.**
+An inherited fee or scoped cash quote retains the original observed FX event
+and dispatch segment, including across an owner with no new FX. The named
+isolated and pooled cross accounts preserve cash, fees and outcome through
+cold restore on the current artifact.
+[Report](../docs/upgrades/q121-16/IMPORTED_V6_FX_FIXING_LINEAGE_REPORT.md)
+and [result](../docs/upgrades/q121-16/imported_fx_fixing_lineage_result.json).
+
 **Native V6 direct position exit receipts /96.**
 Join a direct native position reduction to the posted lot change and actual
 account receipt before recognizing closed-action PnL and win rate. The tested

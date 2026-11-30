@@ -529,3 +529,11 @@ and received account reports. The tested two physical hedged inventories and
 their receipt-only restores preserve the native books under isolated and
 pooled cross gross margin.
 [Report](DIRECT_POSITION_ACTION_RECEIPT_REPORT.md) and [result](direct_position_action_receipt_result.json).
+
+### Imported native V6 FX fixing lineage /97
+
+R2, R2B, R4, R6, R7, R8 and R10 receive scoped evidence. The actual FX
+attribution follows an inherited opening quote back to the original observed
+event and its owner clock. Both margin laws preserve the fee and scope
+witnesses across the tested owner chains and restored checkpoints.
+[Report](IMPORTED_V6_FX_FIXING_LINEAGE_REPORT.md) and [result](imported_fx_fixing_lineage_result.json).

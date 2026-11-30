@@ -1,5 +1,13 @@
 # Current OHLCV execution and reporting matrix
 
+## Imported native V6 FX fixing lineage /97
+
+Imported native V6 fee and scoped cash reporting preserves the actual quote
+event when the quote came from a sealed predecessor. The quote segment
+identifies its native dispatch clock, including when one owner had no FX
+update. Current fees use local observations once those become eligible.
+[Report](IMPORTED_V6_FX_FIXING_LINEAGE_REPORT.md) and [result](imported_fx_fixing_lineage_result.json).
+
 ## Native V6 direct position exit receipts /96
 
 The audited native recorded-orders profile includes direct position reductions
