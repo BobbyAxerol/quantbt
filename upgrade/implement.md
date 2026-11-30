@@ -69067,6 +69067,29 @@ Record the refreshed worktree checkpoint, agreement and test
 roster before the next shared edit, sync or commit.
 [Current parallel handoff, guide map and OMA prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
 
+<a id="quantbt-parallel-oma-handoff-120"></a>
+**Coordination checkpoint through Q121 /120.** Q121 producer
+`5a850c09368c3005a6bad65a9d25866de9192b78` has a sealed cash-receipt
+handoff. `/121` is in the producer worktree at this checkpoint.
+RI `f6725fee2cba32cd8314969e1a1dcf62ece9bfa4` records `/120` scoped
+evidence and has a separate Phase 9 working change. OMA
+`6d254f435c7145cb75f7fb9ea8af3a54b5dc1113` has approved OMA-06–08 on
+`/112`. OMA-06 is in progress. The existing OMA worktree is the
+continuation entry after writer handoff. Use `/120` to review
+producer impact. A different qualification base needs approval.
+
+Three-way dry inspection joins both Q121 pairs with zero plan
+conflict hunks. RI–OMA has one plan append hunk and one guide
+attribute hunk. The dry section resolution retains every explicit
+plan anchor and both guide attributes. Q121 owns native feedback,
+terminal receipt authority and local execution counts. OMA owns
+conditional policy and BAR1M observation witnesses. RI owns
+authorized evidence and clock/readback checks. Refresh the Git and
+handoff checkpoint across files, symbols and contracts before any
+shared edit, base sync or commit. Record owner, integration order
+and affected tests. The dry result is a documentation check.
+[Three-worktree handoff and session prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
 **Phase 1 /113 single working spot correction handoff.** RI
 authenticates sealed Q121 `44d21cc`, its /112 parent, 17 changed Git
 paths, exact core wheels and sdist, and the native wheel and ELF.
