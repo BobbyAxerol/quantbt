@@ -124,6 +124,54 @@ def test_duplicate_and_future_report_leave_past_view_unchanged(tmp_path):
     assert future["matured"]["roots"][1]["economics"]["residual"] == 2
 
 
+@pytest.mark.parametrize("cancel_clock", [22, 23])
+@pytest.mark.parametrize("cancel_first", [True, False], ids=["cancel-known-first", "fill-known-first"])
+def test_fill_at_or_after_effective_cancel_is_rejected(tmp_path, cancel_clock, cancel_first):
+    source = control()
+    cancel = next(row for row in source["events"] if row["kind"] == "CANCEL"
+                  and row["facts"]["order"] == "spot-partial")
+    fill = next(row for row in source["events"] if row["kind"] == "FILL"
+                and row["facts"]["order"] == "spot-partial")
+    cancel.update(observed_ns=cancel_clock, available_ns=24 if cancel_first else 26)
+    fill["available_ns"] = 26 if cancel_first else 23
+    service = QuantBTDiagnostics(InMemoryEvidenceSource(()))
+    with pytest.raises(ValueError, match="cancel|valid prior same-root child order"):
+        service.analyze_regime_mechanism(**request(tmp_path, source))
+
+
+def test_distinct_earlier_cancel_cannot_overwrite_known_cancel(tmp_path):
+    source = control()
+    cancel = next(row for row in source["events"] if row["kind"] == "CANCEL"
+                  and row["facts"]["order"] == "spot-1")
+    source["events"].append(dict(cancel, id="other-cancel", source="other-cancel", sequence=len(source["events"]),
+                                 observed_ns=4, available_ns=9))
+    service = QuantBTDiagnostics(InMemoryEvidenceSource(()))
+    with pytest.raises(ValueError, match="distinct cancel"):
+        service.analyze_regime_mechanism(**request(tmp_path, source))
+
+
+def test_pre_cancel_fill_can_be_known_after_cancel_receipt(tmp_path):
+    source = control()
+    cancel = next(row for row in source["events"] if row["kind"] == "CANCEL"
+                  and row["facts"]["order"] == "spot-partial")
+    # An identical retry is one evidence event, even for a cancel.
+    source["events"].append(dict(cancel))
+    fill = next(row for row in source["events"] if row["kind"] == "FILL"
+                and row["facts"]["order"] == "spot-partial")
+    fill["available_ns"] = 27
+    service = QuantBTDiagnostics(InMemoryEvidenceSource(()))
+    report = service.analyze_regime_mechanism(**request(tmp_path, source, known=25)).data
+    early, mature = (next(root for root in report[view]["roots"] if root["id"] == "unwound")
+                     for view in ("as_known", "matured"))
+    assert early["orders"][0]["cancel"] == cancel
+    assert not early["fills"]
+    assert early["quantities"]["spot"]["filled"] == 0
+    assert mature["fills"][0]["id"] == fill["id"]
+    assert mature["orders"][0]["cancel"] == cancel
+    assert mature["quantities"]["spot"]["filled"] == 1
+    assert mature["disposition"] == "UNWOUND"
+
+
 @pytest.mark.parametrize(("event_match", "update", "error"), [
     (("reopened", "REOPEN"), {"observed_ns": 19}, "expired predecessor"),
     (("winner", "FILL"), {"facts": {"order": "spot-2", "quantity": 3}}, "exceeds"),

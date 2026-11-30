@@ -64882,6 +64882,38 @@ on a joint grid inventory and native margin source. The matrix records
 [Phase report](../docs/upgrades/ri/ri-full-closure-p05-mechanism.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p05-mechanism.json)
 
+**Phase 5 late-cancel chronology admission.** Steps 21 and 24
+and V12-33 exercise the existing opportunity reader on branch
+`deb2691` with sealed Q121 /114 as the known producer checkpoint.
+The reader applies events in availability order. Verify the same
+effective fill/cancel ordering whether the cancel arrives first or
+last, including the exact clock boundary. Preserve a pre-cancel
+fill when its availability is later and deduplicate identical
+events. Refuse conflicting second cancels rather than silently
+replacing the schedule. The public API and output fields retain
+their existing formats. Q121 owns the separate in-flight product
+expiry and OMA owns its separate venue execution binding.
+Use one worker, 90 seconds per role, 512 MiB RSS, 32 MiB scratch,
+2 MiB retained and a 5 GiB reserve. Inventory pytest and its caches
+in the private tmpfs only. Preserve preimage and candidate logs,
+fixtures, source and exact packages. No new execution, native
+session, original access or holdout work.
+[Opportunity lifecycle guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05)
+
+**Phase 5 late-cancel chronology source exit.** Three preimage
+cases fail on late knowledge of contradictory cancels and a distinct
+second cancel. The current opportunity reader checks the latest
+economic fill time per child and refuses a contradiction in either
+availability order. It preserves valid earlier fills learned after
+cancel, exact event retry, existing output and access gates. The
+33 opportunity, Quick dossier and publication cases pass. An initial
+stale CLI-child-origin failure remains recorded. Cleanup reverifies
+the evidence and recovers 1,581,056 tmpfs bytes with zero scratch.
+Q121 owns actual execution. Original slot, grid and observer gates
+remain separate from the qualified V12-33 reader boundary.
+[Report](../docs/upgrades/ri/ri-opportunity-cancel-ordering-114.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-opportunity-cancel-ordering-114.json)
+
 <a id="ri-full-closure-p06"></a>
 #### Phase 6 — RI-06/07/08 geometry, chronology and actual policy evidence
 

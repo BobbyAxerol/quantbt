@@ -108,14 +108,14 @@ def _root(row, roots, legs):
                 revisions={facts["revision"]: row}, arrival=[], orders={}, fills=[], terminal=None, economics=None)
 
 
-def _order(root, row, legs, owners):
+def _order(root, row, legs, latest_fill_by_order):
     facts = row["facts"]
     order, leg, quantity = (facts[key] for key in ("order", "leg", "quantity"))
     _text(order)
     _text(leg)
     _money(quantity)
     unwind = row["kind"] == "UNWIND_ORDER"
-    if (leg not in legs or quantity <= 0 or order in owners
+    if (leg not in legs or quantity <= 0 or order in latest_fill_by_order
             or row["observed_ns"] < root["available_ns"]
             or (not unwind and row["observed_ns"] >= root["expires_ns"])):
         raise ValueError("invalid child order identity, quantity or clock")
@@ -126,12 +126,12 @@ def _order(root, row, legs, owners):
         if (previous is None or previous["leg"] != leg or previous["unwind"] != unwind or previous["cancel"] is None
                 or row["observed_ns"] < previous["cancel"]["observed_ns"]):
             raise ValueError("replacement requires a canceled same-root order on the same leg")
-    owners.add(order)
+    latest_fill_by_order[order] = None
     root["orders"][order] = dict(facts, unwind=unwind, opened_ns=row["observed_ns"],
                                 source=row["source"], filled=0.0, fill_ids=[], cancel=None)
 
 
-def _apply(root, row, legs, owners, horizon):
+def _apply(root, row, legs, latest_fill_by_order, horizon):
     kind, facts = row["kind"], row["facts"]
     observed, available = row["observed_ns"], row["available_ns"]
     if observed < root["genesis_ns"]:
@@ -149,16 +149,25 @@ def _apply(root, row, legs, owners, horizon):
             raise ValueError("arrival outside the eligible window")
         root["arrival"].append(row)
     elif kind in {"ORDER", "UNWIND_ORDER"}:
-        _order(root, row, legs, owners)
+        _order(root, row, legs, latest_fill_by_order)
     elif kind in {"CANCEL", "FILL", "UNWIND_FILL"}:
-        _text(facts["order"])
-        order = root["orders"].get(facts["order"])
-        if (order is None or observed < order["opened_ns"]
-                or (order["cancel"] is not None and observed >= order["cancel"]["observed_ns"])):
+        order_id = facts["order"]
+        _text(order_id)
+        order = root["orders"].get(order_id)
+        if order is None or observed < order["opened_ns"]:
             raise ValueError("event requires a valid prior same-root child order")
+        cancel = order["cancel"]
+        latest_fill = latest_fill_by_order[order_id]
         if kind == "CANCEL":
+            if cancel is not None:
+                raise ValueError("one distinct cancel per child order required")
+            # A cancel can become available after a fill it contradicts.
+            if latest_fill is not None and latest_fill >= observed:
+                raise ValueError("cancel conflicts with a fill at or after its effective clock")
             order["cancel"] = row
         else:
+            if cancel is not None and observed >= cancel["observed_ns"]:
+                raise ValueError("fill at or after the effective cancel clock")
             quantity = facts["quantity"]
             _money(quantity)
             if order["unwind"] != (kind == "UNWIND_FILL"):
@@ -167,6 +176,8 @@ def _apply(root, row, legs, owners, horizon):
             if quantity <= 0 or (order["filled"] > order["quantity"]
                                  and not isclose(order["filled"], order["quantity"], rel_tol=1e-12)):
                 raise ValueError("fill exceeds registered child quantity")
+            if latest_fill is None or observed > latest_fill:
+                latest_fill_by_order[order_id] = observed
             order["fill_ids"].append(row["id"])
             root["fills"].append(dict(row, leg=order["leg"]))
     elif kind == "TERMINAL":
@@ -243,7 +254,7 @@ def _cohort(rows):
 
 
 def _view(events, definition, cutoff):
-    roots, owners = {}, set()
+    roots, latest_fill_by_order = {}, {}
     for row in events:
         if row["available_ns"] > cutoff:
             break
@@ -251,7 +262,7 @@ def _view(events, definition, cutoff):
         if row["kind"] in {"GENESIS", "REOPEN"}:
             roots[key] = _root(row, roots, definition["leg_units"])
         elif key in roots:
-            _apply(roots[key], row, definition["leg_units"], owners, definition["horizon_ns"])
+            _apply(roots[key], row, definition["leg_units"], latest_fill_by_order, definition["horizon_ns"])
         else:
             raise ValueError("event has no causally registered opportunity")
     rows = [_outcome(root, cutoff, definition["horizon_ns"]) for root in roots.values()]

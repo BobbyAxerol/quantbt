@@ -1,0 +1,76 @@
+{
+  "attempts": {
+    "baseline": {
+      "cleanup": {
+        "checked_processes": 184,
+        "pins": 9,
+        "reclaimed_tmpfs_bytes": 192512,
+        "scratch": 0
+      },
+      "code": "deb2691a9592ecd4b4ce43757fc9bb6a44c373a2",
+      "failed": 3,
+      "failures": [
+        "test_fill_at_or_after_effective_cancel_is_rejected[fill-known-first-22]",
+        "test_fill_at_or_after_effective_cancel_is_rejected[fill-known-first-23]",
+        "test_distinct_earlier_cancel_cannot_overwrite_known_cancel"
+      ],
+      "holdout_looks": 0,
+      "max_rss_bytes": 187506688,
+      "new_financial_runs": 0,
+      "passed": 10,
+      "protected_pins": {
+        "src/quantbt/diagnostics/regime_opportunity.py": "fd180a24d40dc6cb366523ec09a6b9179fdce8d36ad19ca8dcf1d57ba51681e9",
+        "tests/diagnostics/test_regime_opportunity.py": "542310b40701b72b479424e842998dd5a19cc7630281783a1679fbed2f723322",
+        "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+        "upgrade/implement.md": "1684e1ffa4f95ccc35ecbd1a536c35908e0967aaa76707c46cedef60054cdaec",
+        "upgrade/private/ri/RI-12/full-closure-p05/opportunity-cancel-ordering-114/baseline/admission.json": "65b6ed5d8918ac9525f34e1ab75d9fc39a0372857da32ec319e5e9a432beb91d",
+        "upgrade/private/ri/RI-12/full-closure-p05/opportunity-cancel-ordering-114/baseline/pytest.log": "c33aa5406a713191cc9ce17050e7d1cbbf5d422b92d0ec6825ca29084bd9ece9",
+        "upgrade/private/ri/RI-12/full-closure-p05/opportunity-cancel-ordering-114/baseline/pytest.xml": "5de54cadff9cefe55a0713be7ee29c2f7f98616d250d7ae2da95a5a3dd91c053",
+        "upgrade/private/ri/RI-12/full-closure-p05/opportunity-cancel-ordering-114/run.py": "d512398c808725135cc347de4e1db5f06d5b062c68a3834b12a64ce41fd537eb",
+        "upgrade/private/ri/RI-12/full-closure-p05/opportunity-cancel-ordering-114/run.sh": "12b65a7437c6936420e242676c97983591a043c78f1e0e1a83e4d4542b26ee08"
+      },
+      "status": "EXPECTED_REGRESSION_FAILURES",
+      "wall_seconds": 8.17
+    },
+    "candidate": {
+      "cleanup": {
+        "checked_processes": 170,
+        "pins": 9,
+        "reclaimed_tmpfs_bytes": 1388544,
+        "scratch": 0
+      },
+      "code": "deb2691a9592ecd4b4ce43757fc9bb6a44c373a2",
+      "failed": 0,
+      "failures": [],
+      "holdout_looks": 0,
+      "max_rss_bytes": 248840192,
+      "new_financial_runs": 0,
+      "passed": 33,
+      "protected_pins": {
+        "src/quantbt/diagnostics/regime_opportunity.py": "1cfc0becd31a25efb173870538e9372314237f07d2d96e11eb1e4235c52409cd",
+        "tests/diagnostics/test_regime_opportunity.py": "542310b40701b72b479424e842998dd5a19cc7630281783a1679fbed2f723322",
+        "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+        "upgrade/implement.md": "1684e1ffa4f95ccc35ecbd1a536c35908e0967aaa76707c46cedef60054cdaec",
+        "upgrade/private/ri/RI-12/full-closure-p05/opportunity-cancel-ordering-114/candidate/admission.json": "80e2856d296223c661253a4d92d35d0ecfd01167ddf6ab615fbc5b5f2184a00f",
+        "upgrade/private/ri/RI-12/full-closure-p05/opportunity-cancel-ordering-114/candidate/pytest.log": "d0dbbf68aff122ec5b34b90ea0e28edcc7cfc15e8709c1f205b15bc44c159f8f",
+        "upgrade/private/ri/RI-12/full-closure-p05/opportunity-cancel-ordering-114/candidate/pytest.xml": "29d59a74cb1097fcd36d764379cef727c3861e6a16e485d2f3f1ccd6546c6f25",
+        "upgrade/private/ri/RI-12/full-closure-p05/opportunity-cancel-ordering-114/run.py": "4e80805719c54d0f49c937f1cab54ec961d6dcfc7591d29c60f0383896062698",
+        "upgrade/private/ri/RI-12/full-closure-p05/opportunity-cancel-ordering-114/run.sh": "12b65a7437c6936420e242676c97983591a043c78f1e0e1a83e4d4542b26ee08"
+      },
+      "status": "FOCUSED_SOURCE_PASS",
+      "wall_seconds": 14.09
+    }
+  },
+  "contract": "quantbt.ri.opportunity_lifecycle.v1",
+  "failed_cli_origin": {
+    "upgrade/private/ri/RI-12/full-closure-p05/opportunity-cancel-ordering-114/candidate-wrong-cli-origin/admission.json": "08b84563300b2a2cb216b3620441f16d62e281800b991856988b33aea6a4ad09",
+    "upgrade/private/ri/RI-12/full-closure-p05/opportunity-cancel-ordering-114/candidate-wrong-cli-origin/pytest.log": "87ac535e2b8b3fb4adf93729ccb720facf69af62799c3fd23109995d60108d48",
+    "upgrade/private/ri/RI-12/full-closure-p05/opportunity-cancel-ordering-114/candidate-wrong-cli-origin/pytest.xml": "563d20c3f0108459e38fdd45ad028e677b44e9b4a8d46e10dc1c8973a2525311"
+  },
+  "holdout_looks": 0,
+  "new_financial_runs": 0,
+  "q121_admission": "293c9db20e2ccad10c6f35c9cd1626b88b03d823",
+  "reclaimed_tmpfs_bytes": 1581056,
+  "scratch": 0,
+  "status": "SCOPED_OPPORTUNITY_CANCEL_CHRONOLOGY_SOURCE_PASS"
+}
