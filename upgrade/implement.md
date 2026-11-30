@@ -68096,6 +68096,18 @@ final owner gates remain open.
 [Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-working-correction-108.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-working-correction-108.json)
 
+**Phase 12 /108 static composition exit.** The parent-relative
+pack reconstructs candidate `3e10762`, its exact tree and both
+parents. The streamed source audit verifies 827 inputs, four
+changed Python members, six affected Rust files and the new
+native ELF pin. The merged ledger digest equals /107 and the
+plan resolves 5,726 local links and 1,866 anchors. Cleanup
+reverified 27 hashes and released 4,796,416 observed tmpfs bytes.
+The private staging is empty and unmounted. Q121 owns the recorded
+execution contract. RI owns the /108 package and consumer evidence.
+No financial execution or restore was performed in this check.
+[Static /108 receipt](../docs/upgrades/ri/ri-full-closure-p12-static-cumulative-working-correction-108.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
