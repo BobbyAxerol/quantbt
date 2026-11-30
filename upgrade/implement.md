@@ -69915,6 +69915,20 @@ tuple where both capabilities are approved. RI verifies the reader
 cutoff and typed capability negotiation afterward.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-120-opportunity-output-budget.json)
 
+**Phase 1 /121 detached V6 terminal order-receipt handoff.**
+RI authenticates Q121 `c9c170f70bef623b7d05b4a371a40adc7bcb6dbe` against /120. Each of the three
+provider roles passes 138 cases including 10 terminal controls.
+The cancel at 17 withholds fill quantities until 23. Retained
+restores under both margin laws preserve actual order detail and
+receive clocks with zero inherited executions counted as new.
+The older wheel refuses both ingress routes. Eight packet identities
+and 164 local pins verify. The intermediate activity failures and
+their preimages remain in custody. RI has zero scratch or new account,
+restore or holdout work. Q121 owns the producer contract. Phase 2
+rechecks inherited custody and Phase 12 qualifies affected consumers.
+[Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-terminal-order-receipts-121.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-terminal-order-receipts-121.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
