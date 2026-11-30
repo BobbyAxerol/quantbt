@@ -66,6 +66,13 @@ def _positive_unit_log(unit_nav, opening_unit_nav):
     return math.log(gross) if gross > 0 else math.log(unit_nav) - math.log(opening_unit_nav)
 
 
+def _boundary_unit_nav(equity, units):
+    nav = equity / units
+    if not math.isfinite(nav) or equity > 0 and nav <= 0:
+        raise ValueError("UNITIZATION_NUMERIC_DOMAIN")
+    return nav
+
+
 def exact_interval(units, opening_unit_nav, closing_equity, boundaries):
     """Boundaries are ordered (pre-flow NAV, post-flow NAV, external amount).
 
@@ -87,15 +94,13 @@ denominator. Further intervals require an explicit recapitalization segment.
             raise ValueError("NONFINITE_FLOW_BOUNDARY")
         if not boundary.investment_event and not math.isclose(post, pre + flow, rel_tol=1e-12, abs_tol=0.):
             raise ValueError("FLOW_VALUATION_RECONCILIATION_FAILED")
-        unit_nav = pre / units
-        if not math.isfinite(unit_nav) or pre > 0 and unit_nav <= 0:
-            raise ValueError("UNITIZATION_NUMERIC_DOMAIN")
+        unit_nav = _boundary_unit_nav(pre, units)
         if pre <= 0:
             observed.append((unit_nav, None))
             return UnitInterval(units, unit_nav, unit_nav/opening_unit_nav-1, None,
                 "NONPOSITIVE_GROSS_RETURN", tuple(observed), index, "NONPOSITIVE_FLOW_BOUNDARY_REQUIRES_NEW_SEGMENT")
         if boundary.investment_event:
-            post_nav = post / units
+            post_nav = _boundary_unit_nav(post, units)
             observed.append((unit_nav, post_nav))
             if post <= 0:
                 return UnitInterval(units, post_nav, post_nav/opening_unit_nav-1, None,
@@ -109,7 +114,7 @@ denominator. Further intervals require an explicit recapitalization segment.
         units += flow / unit_nav
         if not math.isfinite(units) or units <= 0:
             raise ValueError("INVALID_UNIT_COUNT")
-        observed.append((unit_nav, post / units))
+        observed.append((unit_nav, _boundary_unit_nav(post, units)))
     unit_nav = closing_equity / units
     if closing_equity > 0 and unit_nav <= 0:
         raise ValueError("UNITIZATION_NUMERIC_DOMAIN")

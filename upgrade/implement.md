@@ -64953,6 +64953,32 @@ The broader producer, soft and policy evidence gates stay open.
 [Source report](../docs/upgrades/ri/ri-full-closure-p04-selected-growth-96.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p04-selected-growth-96.json)
 
+<a id="ri-full-closure-p04-investment-boundary-domain-121"></a>
+**Phase 4 investment boundary numeric-domain exit.** Steps 17–20
+block overflow and positive underflow in the canonical unit value of
+a finite funding boundary. Public Quick and its APF panel retain
+physical NAV and the earlier valid investment prefix. Three red
+controls reproduce two report failures and one incorrectly exact
+interval. The corrected source passes 144 cases. The frozen Q121
+working-tree inventory failure is kept, with that unrelated inventory
+assertion deselected for the RI rerun. The extreme deficit still has
+a separate physical drawdown numeric warning. Cleanup verifies 12
+pins and leaves zero scratch. The shared reporting owner supplies these
+checks to RI and the installed Phase 12 rerun. Producer and OMA paths
+are disjoint. Original and wider profile gates retain their status.
+
+The parallel checkpoint finds working Q121 `/122` and OMA STP overlap
+in the Rust `OrderActionV1` enum and the Python order bundle contract.
+The three-way check finds a hunk in each type path. Q121 owns recorded
+working-order serialization, scheduled events and reservation restoration.
+OMA owns the opt-in synthetic STP policy. Stage the sealed Q121 version
+first and compare action discriminants and retained checkpoints before
+applying the STP type delta. Re-run predecessor refusal, exact working
+reservation and default-off STP controls on the approved shared tuple.
+RI owns unitization and the affected installed consumer proof.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p04-investment-boundary-domain-121.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p04-investment-boundary-domain-121.json)
+
 <a id="ri-full-closure-p05"></a>
 #### Phase 5 — RI-05 mechanism, observer and transition economics
 
