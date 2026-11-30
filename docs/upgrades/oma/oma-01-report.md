@@ -122,3 +122,60 @@ checkpoint records no new engine, venue, optimizer, empirical or
 release result. Restore the predecessor route/artifact by its
 retained identity if a later authorized candidate fails. Report
 the first divergence and keep every rejected or failed receipt.
+
+## Approved /106 source and installed closeout
+
+The maintainer approved A and B in sequence. A reached its exit
+at OMA merge `8e6d84c79f5224af1aecbcdc96b9d9b7325e9163`, with
+parents OMA `ef2424a` and Q121 /106
+`ea03f7aa4b909f406fccc6c8e7ed246fbe825d72`. The merge matches
+the predicted plan, preserves the guide hash and has the exact
+Q121 execution source. The [A receipt](oma-01-106-action-a.json)
+binds the compared refs, overlap, 32 retained artifact/log hashes,
+source and native capability and four inherited restore successes
+and two refusals. The first static verification stopped before
+commit because it searched for the literal capability in a file
+that imports the constant. The correction verified the same staged
+merge. The dependency worktree observations remained unchanged
+through the resumed validation.
+
+B used the two approved Q121 /106 core wheel roles. Four serial
+installs used one disposable target and the existing offline
+tooling/dependencies. The old ELF is the /105-paired native that
+was originally published on /103. Both current and predecessor
+checks verified all installed package files except the installer's
+rewritten RECORD and checked all loaded QuantBT and native paths.
+
+| Core artifact role | /106 ELF | /105-paired ELF | Origins and interfaces |
+| --- | --- | --- | --- |
+| Direct wheel | Descriptor and typed modeled request accepted | Both guards return `MISSING_NATIVE_CAPABILITY` for `order_modeled_immediate_match_ownership_v1` | 273 module origins and 17 SDK signatures per install. API 0.4, core ABI 0.5 and exact stream V2. |
+| Sdist-derived wheel | Descriptor and typed modeled request accepted | Same two pre-session refusal checks | 273 module origins and 17 SDK signatures per install. API 0.4, core ABI 0.5 and exact stream V2. |
+
+The sole native capability difference is owned immediate match
+(66 current, 65 predecessor), with identical shared descriptor
+fields and stream V2 schema. The [B receipt](oma-01-106-action-b.json)
+includes per-role SDK signatures, loaded ELF and core paths, artifact,
+command, log and cleanup hashes. Runtime counters are zero native
+sessions, financial executions and checkpoint reads.
+
+B took 24.897 seconds with peak child RSS 217,206,784 bytes and
+peak observed scratch allocation 38,555,648 bytes against the
+approved 300 seconds, 1 GiB RSS and 256 MiB disk. Before each
+deletion the host scan covered 170–172 processes. Only the four
+exact scratch subdirectories were removed per install. Artifact,
+source and retained-log checks passed and no scratch remains.
+The four immediate post-deletion free-space deltas total
+154,116,096 bytes across repeated installations. The filesystem
+as a whole went from 15,924,424,704 to 15,923,281,920 free bytes
+and from 5,650,796 to 5,650,775 free inodes over B. Those are
+separate measurements. Rerun requires a fresh target install
+from the preserved wheel tuple.
+
+**Owner review.** Close the baseline and installed-origin items in
+the approved scopes. Q121 has since published /107
+`bb3b74dfae594f21b8a58f73ca5733f31cbd102a`, and RI authenticated
+it at `e7fab96710e715a95c5283e8dc760ec770ed3d1a`. Q121 owns
+the cumulative-confirmation and correction changes. /107 is a
+comparison checkpoint, with OMA A/B results pinned to /106.
+Original Grid, venue/comparator reference and affected active
+runtime remain open. See the [next OMA-01 owner action](../../../upgrade/implement.md#oma-01-action-c).
