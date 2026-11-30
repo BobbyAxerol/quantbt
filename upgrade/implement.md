@@ -69181,6 +69181,18 @@ their own exits.
 [Scoped installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-claim-batch-116.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-claim-batch-116.json)
 
+**Phase 1 /116 current guide and product-claim binding.** Steps
+1–5 bind 31 guide operations, 40 V1.1 requirements and 16 historic
+findings to 47 definitions in 29 modules on exact `268c8bb`.
+The new descriptor capability, per-member product authority,
+receipt trace and independent opportunity completion-clock fix
+are source-pinned. Core component expiry still skips the product
+helper for missing authority and remains Q121-owned debt.
+A01, A04, A06, `INT-02` and `V11-01` retain their broader
+evidence gates. Read-only qualification used zero scratch or
+fresh execution and booked zero holdout looks.
+[Guide binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-116.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
