@@ -64536,6 +64536,40 @@ final release checks remain open with their owners. Phase 4 has advance
 approval. [Phase report](../docs/upgrades/ri/ri-full-closure-p03-providers.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p03-providers.json)
 
+**Phase 3 percentile budget admission on Q121 /95.** Continue steps
+12 and 15 and the related Phase 9 step 41 on RI `2600fa6`. The
+percentile preflight counts dense potential pairs before checking
+effective gaps, missing values or earlier delivery, so sparse tapes
+can be refused below their actual output limit. Reproduce at the
+public provider with synthetic authorized inputs. Count actual
+prior references before retaining them and preserve the exact final
+combined tape/audit byte cap, ranks, statuses, source identities and
+ordering. Compare sparse, missing, late and dense inputs and the
+existing provider and clock roster. RI owns the provider, Q121 /95
+owns native ingress, and the current /96 owner qualification keeps
+the same packaged code. Shared plan changes are disjoint. Use one
+worker, 768 MiB RSS, 180 seconds per command, 16 MiB incremental disk
+including 4 MiB retained, and a 5 GiB reserve for the source lane.
+Inventory only this attempt's ignored pytest and runtime cache
+scratch. Retain exact source, logs, regression oracles and cleanup.
+The offline distribution recheck belongs to Phase 12.
+[Provider guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s03) ·
+[Workload guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10)
+
+<a id="ri-full-closure-p03-percentile-budget-95"></a>
+**Phase 3 percentile budget source exit.** Reproduced three false
+refusals for sparse, missing and delayed score histories. The updated
+provider charges actual earlier-delivered references before retention
+and verifies exact combined output bytes at seal. The four literal
+profiles preserve each audit and tape hash and every history reference.
+The 57-case source roster passes, including exact-cap success, one-byte
+refusal and a dense early guard. Cleanup verified 26 retained pins and
+left zero scratch. Steps 12 and 15 and the related step 41 gain scoped
+evidence. Phase 12 owns the two installed reruns. Broader current
+provider populations and retention-memory qualification remain open.
+[Source report](../docs/upgrades/ri/ri-full-closure-p03-percentile-budget-95.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p03-percentile-budget-95.json)
+
 <a id="ri-full-closure-p04"></a>
 #### Phase 4 — RI-04 canonical economics, flow and FX
 

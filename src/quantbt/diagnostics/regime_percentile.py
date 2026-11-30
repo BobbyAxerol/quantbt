@@ -85,6 +85,41 @@ def _state(row, history, rule, expiry):
     return label, None, rank
 
 
+class _PriorScores:
+    """Index valid scores by effective time and skip undelivered ranges."""
+
+    def __init__(self, pinned):
+        self.rows = [entry for entry in pinned if entry[0].value is not None]
+        self.ends = [row.end_ns for row, _ in self.rows]
+        self.width = 1 << (max(1, len(self.rows)) - 1).bit_length()
+        self.delivery_bounds = [None] * (2 * self.width)
+        for index, (row, _) in enumerate(self.rows, self.width):
+            self.delivery_bounds[index] = (row.delivery_key, row.delivery_key)
+        for index in range(self.width - 1, 0, -1):
+            left, right = self.delivery_bounds[2 * index:2 * index + 2]
+            self.delivery_bounds[index] = left if right is None else (
+                min(left[0], right[0]), max(left[1], right[1]),
+            )
+
+    def delivered_before(self, row, lookback_ns):
+        first = bisect_left(self.ends, row.end_ns - lookback_ns)
+        stop = bisect_left(self.ends, row.end_ns, first)
+        if first < stop:
+            yield from self._range(1, 0, self.width, first, stop, row.delivery_key)
+
+    def _range(self, node, start, end, first, stop, delivery):
+        bounds = self.delivery_bounds[node]
+        if start >= stop or end <= first or bounds is None or bounds[0] >= delivery:
+            return
+        if bounds[1] < delivery:
+            for index in range(max(start, first), min(end, stop)):
+                yield self.rows[index]
+            return
+        middle = (start + end) // 2
+        yield from self._range(2 * node, start, middle, first, stop, delivery)
+        yield from self._range(2 * node + 1, middle, end, first, stop, delivery)
+
+
 def build_regime_percentile_tape(*, scope_id, scores, rule, rule_witness, access, budget=None):
     """Return the immutable axis tape and its separately sealed numeric audit."""
     if (type(rule) is not RegimePercentileRuleV1 or type(rule_witness) is not AccessWitness
@@ -110,9 +145,11 @@ def build_regime_percentile_tape(*, scope_id, scores, rule, rule_witness, access
     if eligible and any(row.end_ns - row.start_ns != rule.frequency_ns or row.basis_id != rule.basis_id
                         or (row.end_ns - ends[0]) % rule.frequency_ns for row in eligible):
         raise ValueError("score interval, grid or basis differs from the registered rule")
-    possible_refs = sum(min(index, rule.window_periods) for index in range(len(eligible)))
-    if 64 * possible_refs > budget.max_total_bytes:
-        raise ResourceLimit("percentile window references exceed the evidence byte budget")
+    # Each emitted row retains the source, state and revision SHA-256 digests.
+    emitted_rows = sum(row.available_ns >= rule_witness.ready_ns for row in eligible)
+    remaining_bytes = budget.max_total_bytes - 3 * 64 * emitted_rows
+    if remaining_bytes < 0:
+        raise ResourceLimit("percentile tape and audit exceed the evidence byte budget")
 
     witnesses = {rule_witness.manifest_id: rule_witness}
     for row in eligible:
@@ -120,13 +157,18 @@ def build_regime_percentile_tape(*, scope_id, scores, rule, rule_witness, access
             raise PermissionError("score sources carry contradictory access witnesses")
         access.require(row.source)
     pinned = [(row, digest(asdict(row))) for row in eligible]
+    prior_scores = _PriorScores(pinned)
+    lookback_ns = rule.window_periods * rule.frequency_ns
     emissions = []
-    for index, (row, input_id) in enumerate(pinned):
+    for row, input_id in pinned:
         if row.available_ns < rule_witness.ready_ns:
             continue
-        first = bisect_left(ends, row.end_ns - rule.window_periods * rule.frequency_ns, 0, index)
-        history = [(old, ref) for old, ref in pinned[first:index]
-                   if old.delivery_key < row.delivery_key and old.value is not None]
+        history = []
+        for entry in prior_scores.delivered_before(row, lookback_ns):
+            remaining_bytes -= 64
+            if remaining_bytes < 0:
+                raise ResourceLimit("percentile window references exceed the evidence byte budget")
+            history.append(entry)
         expiry = row.end_ns + rule.max_age_ns
         label, reason, rank = _state(row, history, rule, expiry)
         refs = [ref for _, ref in history]
@@ -144,8 +186,9 @@ def build_regime_percentile_tape(*, scope_id, scores, rule, rule_witness, access
     audit_rows = [audit | {"state_ref": context.witness(state).manifest_id} for state, audit in emissions]
     tape = RegimeAxisTapeV1(context, rule.identity, "ASOF_ELIGIBLE",
                            reasons=tuple(row["reason"] for row in audit_rows))
+    sealed_tape = tape.seal()
     audit = Record.of(dict(schema=_SCHEMA, scope_id=scope_id, rule=asdict(rule), rule_id=rule.identity,
-                           tape_id=tape.identity, cutoff_ns=access.cutoff_ns, observations=audit_rows))
-    if len(audit.payload.encode()) + len(tape.seal().payload.encode()) > budget.max_total_bytes:
+                           tape_id=sealed_tape.identity, cutoff_ns=access.cutoff_ns, observations=audit_rows))
+    if len(audit.payload.encode()) + len(sealed_tape.payload.encode()) > budget.max_total_bytes:
         raise ResourceLimit("percentile tape and audit exceed the evidence byte budget")
     return tape, audit

@@ -5,6 +5,8 @@ from dataclasses import replace
 import pytest
 
 from quantbt.diagnostics import AccessPolicy, AccessWitness, RegimeAxisTapeV1
+from quantbt.diagnostics.apf.contracts import EvidenceBudget
+from quantbt.diagnostics.apf.errors import ResourceLimit
 from quantbt.diagnostics.regime_percentile import (
     RegimePercentileRuleV1, RegimeScoreV1, build_regime_percentile_tape,
 )
@@ -54,3 +56,43 @@ def test_threshold_refuses_cross_basis_and_ambiguous_revisions():
         build_regime_percentile_tape(**request, scores=(replace(row, basis_id="base-risk"),))
     with pytest.raises(ValueError, match="revision"):
         build_regime_percentile_tape(**request, scores=(row, replace(row, sequence=2)))
+
+
+@pytest.mark.parametrize("layout", ("sparse", "missing", "late"))
+def test_percentile_budget_tracks_actual_predecessors_and_exact_output_bytes(layout):
+    rule = RegimePercentileRuleV1("relative-risk", "quote-risk", 1, 128, 2, .2, .8, 256)
+    witness = AccessWitness(rule.identity, "development", -1, 0, 0)
+    if layout == "sparse":
+        scores = tuple(score(129 * index, 1.) for index in range(1, 97))
+    elif layout == "missing":
+        scores = tuple(score(index, None) for index in range(1, 97))
+    else:
+        scores = tuple(score(index, 1., available=200 - index) for index in range(1, 97))
+    access = AccessPolicy("budget", ("development",),
+                          (rule.identity, *(row.source.manifest_id for row in scores)),
+                          max(row.available_ns for row in scores), "diagnostic")
+    request = dict(scope_id="one-market", rule=rule, rule_witness=witness, scores=scores, access=access)
+    tape, audit = build_regime_percentile_tape(**request)
+    assert len(audit.data["observations"]) == 96
+    assert all(row["prior_score_ids"] == [] for row in audit.data["observations"])
+    exact_size = len(tape.seal().payload.encode()) + len(audit.payload.encode())
+    assert exact_size < 64 * 95 * 96 // 2
+    assert build_regime_percentile_tape(**request, budget=EvidenceBudget(max_total_bytes=exact_size)) == (tape, audit)
+    with pytest.raises(ResourceLimit, match="tape and audit exceed"):
+        build_regime_percentile_tape(**request, budget=EvidenceBudget(max_total_bytes=exact_size - 1))
+
+
+def test_percentile_refuses_dense_references_before_sealing(monkeypatch):
+    rule = RegimePercentileRuleV1("relative-risk", "quote-risk", 1, 64, 2, .2, .8, 128)
+    witness = AccessWitness(rule.identity, "development", -1, 0, 0)
+    scores = tuple(score(index, 1.) for index in range(1, 33))
+    access = AccessPolicy("budget", ("development",),
+                          (rule.identity, *(row.source.manifest_id for row in scores)), 32, "diagnostic")
+
+    def seal_forbidden(*args):
+        pytest.fail("the reference lower bound should refuse before tape serialization")
+
+    monkeypatch.setattr(RegimeAxisTapeV1, "seal", seal_forbidden)
+    with pytest.raises(ResourceLimit, match="window references exceed"):
+        build_regime_percentile_tape(scope_id="one-market", rule=rule, rule_witness=witness,
+                                     scores=scores, access=access, budget=EvidenceBudget(max_total_bytes=8192))
