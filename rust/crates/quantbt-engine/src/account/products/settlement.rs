@@ -26,6 +26,7 @@ impl CarrySessionV1 {
                 fixing,
                 pending,
             }
+            | A::ExpiryRetireOrdersV1 { account, instrument, fixing, pending }
             | A::Terminate {
                 account,
                 instrument,

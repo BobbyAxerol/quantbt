@@ -101,7 +101,8 @@ impl ImportedProductBoundaryV1 {
                 CarryActionV1::Order(OrderActionV1::Submit(command) | OrderActionV1::CommandArrival(command)) => {
                     self.check_command(command, event.available_at, &symbols, &definitions)?;
                 }
-                CarryActionV1::Product(ProductActionV1::Expiry { account, instrument, .. })
+                CarryActionV1::Product(ProductActionV1::Expiry { account, instrument, .. }
+                    | ProductActionV1::ExpiryRetireOrdersV1 { account, instrument, .. })
                     if self.closed.contains(&(*account, *instrument)) => {
                     return Err(FinancialErrorV1::InvalidInput("imported native product is already closed"));
                 }

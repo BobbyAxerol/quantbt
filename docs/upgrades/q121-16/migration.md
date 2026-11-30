@@ -1,5 +1,16 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Recorded linear product expiry and order retirement /115
+
+Use `ProductEvent.kind="expiry_retire_orders_v1"` with the ordinary
+`(account, instrument, fixing, pending)` payload when the supplied expiry
+also retires that physical owner's outstanding recorded orders. The typed
+handshake requires `order_recorded_linear_product_expiry_retirement_v1`.
+Authorized pre-expiry corrections retain the expired lifecycle. Keep
+the original `expiry` event for historical and separately timed order
+lifecycle replay.
+[Report](PRODUCT_ORDER_EXPIRY_RETIREMENT_REPORT.md) and [result](product_order_expiry_retirement_result.json).
+
 ## Recorded correction batches across orders /114
 
 Use `OrderExecutionRecordedCorrectionBatchV1` when the exchange source

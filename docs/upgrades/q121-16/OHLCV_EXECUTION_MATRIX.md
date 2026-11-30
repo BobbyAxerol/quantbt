@@ -1,5 +1,13 @@
 # Current OHLCV execution and reporting matrix
 
+## Recorded linear product expiry and order retirement /115
+
+The Rust recorded-orders route accepts `expiry_retire_orders_v1` under
+recorded gross linear risk. It publishes separate account and order receipts
+for a single native expiry and release transaction. A verified historical
+correction preserves the terminal remainder and revised outcome.
+[Report](PRODUCT_ORDER_EXPIRY_RETIREMENT_REPORT.md) and [result](product_order_expiry_retirement_result.json).
+
 ## Recorded correction batches across orders /114
 
 The Rust recorded-orders route admits a multi-order cumulative correction

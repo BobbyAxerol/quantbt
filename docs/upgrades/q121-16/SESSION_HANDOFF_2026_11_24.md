@@ -1,5 +1,13 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Recorded linear product expiry and order retirement /115
+
+Verify atomic native settlement, release and retirement for the explicit
+linear expiry event. Preserve the original funding and paid claims through
+an authorized historical correction and verify the actual expiry, order
+and compensation receipts after fresh restore in both margin laws.
+[Report](PRODUCT_ORDER_EXPIRY_RETIREMENT_REPORT.md) and [result](product_order_expiry_retirement_result.json).
+
 ## Recorded correction batches across orders /114
 
 Verify that independently witnessed cumulative orders can share one

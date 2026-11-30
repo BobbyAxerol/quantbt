@@ -181,6 +181,9 @@ pub(crate) fn merge(
                 fixing: unsigned(*f)?,
                 pending: flag(*pending)?,
             },
+            ("expiry_retire_orders_v1", [a, i, f, pending]) => ProductActionV1::ExpiryRetireOrdersV1 {
+                account: physical(*a)?, instrument: instrument(*i)?, fixing: unsigned(*f)?, pending: flag(*pending)?,
+            },
             ("terminate", [a, i, f, pending]) => ProductActionV1::Terminate {
                 account: physical(*a)?,
                 instrument: instrument(*i)?,

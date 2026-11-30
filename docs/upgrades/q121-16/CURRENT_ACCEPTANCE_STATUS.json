@@ -13258,6 +13258,28 @@
     "reviewer": "one bounded read-only sidecar; parent independently checked ingress and fidelity sources",
     "scope": "exact G01-G03 versus N02 variants and observed/calibration evidence, not final artifact requalification"
   },
+  "product_order_expiry_retirement": {
+    "affected_rows": [
+      "R1",
+      "R2",
+      "R2B",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R8",
+      "R10"
+    ],
+    "checkpoint_restore_count": 5,
+    "ci_release": false,
+    "general_complete": false,
+    "report": "docs/upgrades/q121-16/PRODUCT_ORDER_EXPIRY_RETIREMENT_REPORT.md",
+    "result": "docs/upgrades/q121-16/product_order_expiry_retirement_result.json",
+    "result_sha256": "85f54b5557619f3656ad8db396ca07f77f65d62e42791b5771924d21e695a0e7",
+    "scope": "SCOPED_PRODUCT_ORDER_EXPIRY_RETIREMENT_PASS",
+    "scratch_cleanup_complete": true,
+    "selected_source_and_each_installed_artifact_passes": 514
+  },
   "quantity_legacy_source_completion": {
     "actual_python_accounts": 44,
     "all_six_broad_workstreams": "OPEN",

@@ -7,6 +7,12 @@ use crate::{
 };
 use quantbt_domain::ids::TimestampNs;
 
+pub(super) struct AccountFeedbackPlanV1 {
+    pub(super) node: ClockEventV1,
+    report: ReceivedAccountReportV1,
+    effects: FinancialEffectsV1,
+}
+
 impl CarrySessionV1 {
     /// Carry events supply their real receive clock. Direct recorded financial
     /// operations have no receive field, so this modeled order profile uses its
@@ -36,10 +42,26 @@ impl CarrySessionV1 {
             return self.account.commit(preview, FinancialFaultV1::None).map(|_| ());
         }
         self.validate_revised_reduce_only(&preview)?;
+        let feedback = self.prepare_account_feedback(source_event_id, economic_at, available_at,
+            received_at, operations, &preview)?;
+        if let Some(feedback) = &feedback {
+            self.clock.preflight_generated_batch(ActorV1::Exchange, std::slice::from_ref(&feedback.node))
+                .map_err(|_| FinancialErrorV1::InvalidInput("account feedback causal batch"))?;
+        }
+        self.account.commit(preview, FinancialFaultV1::None)?;
+        if let Some(feedback) = feedback {
+            self.publish_account_feedback(feedback)?;
+        }
+        Ok(())
+    }
+
+    pub(super) fn prepare_account_feedback(
+        &self, source_event_id: u64, economic_at: i64, available_at: i64, received_at: Option<i64>,
+        operations: &[FinancialOperationV1], preview: &FinancialPreviewV1,
+    ) -> FinancialResult<Option<AccountFeedbackPlanV1>> {
         let effects = preview.effects(&self.account)?;
         if effects.balances.is_empty() && effects.positions.is_empty() {
-            self.account.commit(preview, FinancialFaultV1::None)?;
-            return Ok(());
+            return Ok(None);
         }
         let order = self
             .order_execution
@@ -52,11 +74,8 @@ impl CarrySessionV1 {
                 .ok_or(FinancialErrorV1::Overflow)?,
         };
         let report_id = order.next_account_report;
-        let next_id = report_id.checked_add(1).ok_or(FinancialErrorV1::Overflow)?;
-        let generation = order
-            .generation
-            .checked_add(1)
-            .ok_or(FinancialErrorV1::Overflow)?;
+        report_id.checked_add(1).ok_or(FinancialErrorV1::Overflow)?;
+        order.generation.checked_add(1).ok_or(FinancialErrorV1::Overflow)?;
         if order.reports.len() + order.account_reports.len()
             >= order.profile.maximum_orders * order.profile.maximum_reports_per_order
         {
@@ -105,39 +124,24 @@ impl CarrySessionV1 {
             phase: ClockPhaseV1::Feedback,
             causes: vec![EventIdV1(source_event_id)],
         };
-        self.clock.preflight_generated_batch(ActorV1::Exchange, &[node])
-            .map_err(|_| FinancialErrorV1::InvalidInput("account feedback causal batch"))?;
-        let (_, effects) = self
-            .account
-            .commit_observed(preview, FinancialFaultV1::None)?;
-        // No scheduler mutation occurs between the preflight and this publish.
-        self.schedule_order_actions(
-            ActorV1::Exchange,
-            source_event_id,
-            vec![(OrderActionV1::AccountFeedback { report_id }, times)],
-        )?;
-        let order = self
-            .order_execution
-            .as_mut()
-            .expect("configured order owner");
-        order.account_reports.insert(
-            report_id,
-            PendingAccountReportV1 {
-                report: ReceivedAccountReportV1 {
-                    report_id,
-                    source_event_id,
-                    operation_ids: operations.iter().map(|op| op.operation_id).collect(),
-                    economic_at,
-                    available_at,
-                    received_at,
-                },
-                effects,
-                feedback_event_id,
-                delivered: false,
+        Ok(Some(AccountFeedbackPlanV1 { node, effects,
+            report: ReceivedAccountReportV1 {
+                report_id, source_event_id, operation_ids: operations.iter().map(|op| op.operation_id).collect(),
+                economic_at, available_at, received_at,
             },
-        );
-        order.next_account_report = next_id;
-        order.generation = generation;
+        }))
+    }
+
+    pub(super) fn publish_account_feedback(&mut self, plan: AccountFeedbackPlanV1) -> FinancialResult<()> {
+        let report_id = plan.report.report_id;
+        self.schedule_order_actions(ActorV1::Exchange, plan.report.source_event_id,
+            vec![(OrderActionV1::AccountFeedback { report_id }, plan.node.times)])?;
+        let order = self.order_execution.as_mut().expect("configured order owner");
+        order.account_reports.insert(report_id, PendingAccountReportV1 {
+            report: plan.report, effects: plan.effects, feedback_event_id: plan.node.id.0, delivered: false,
+        });
+        order.next_account_report = report_id + 1;
+        order.generation += 1;
         Ok(())
     }
 

@@ -691,3 +691,12 @@ pooled inventory, debts and holds atomically. The V6 linear controls verify
 actual receipt authority and outcomes under both margin laws. General
 product, package, imported outcome and native execution remain open.
 [Report](RECORDED_CORRECTION_BATCH_REPORT.md) and [result](recorded_correction_batch_result.json).
+
+### Recorded linear product expiry and order retirement /115
+
+R1, R2, R2B, R3, R4, R5, R6, R8 and R10 advance through one expiry
+journal joining position, outstanding order hold and account/order receipt
+capacity. Both margin laws verify historical fill and claim restatement
+with actual funding, compensation and FX. General imported rights,
+cross-order product restatement and broader execution remain open.
+[Report](PRODUCT_ORDER_EXPIRY_RETIREMENT_REPORT.md) and [result](product_order_expiry_retirement_result.json).

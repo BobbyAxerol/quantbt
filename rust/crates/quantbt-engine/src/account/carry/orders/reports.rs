@@ -27,6 +27,12 @@ impl CarrySessionV1 {
         cause: u64,
         reports: &[OrderReportV1],
     ) -> FinancialResult<()> {
+        self.preflight_joined_receipts(cause, reports, None)
+    }
+
+    pub(super) fn preflight_joined_receipts(
+        &self, cause: u64, reports: &[OrderReportV1], account: Option<&ClockEventV1>,
+    ) -> FinancialResult<()> {
         let order = self
             .order_execution
             .as_ref()
@@ -34,6 +40,12 @@ impl CarrySessionV1 {
         let mut cursor = OrderReportCursorV1::new(order, cause);
         let mut next_event = order.next_event;
         let mut nodes = Vec::new();
+        if let Some(node) = account {
+            nodes.push(node.clone());
+            next_event += 1; // The account plan already validated this ID.
+            cursor.generation = cursor.generation.checked_add(1).ok_or(FinancialErrorV1::Overflow)?;
+            cursor.additional_account_reports = 1;
+        }
         let mut prospective = Vec::new();
         for input in reports {
             let (new, report) = cursor.prepare(input)?;
@@ -432,6 +444,7 @@ struct OrderReportCursorV1<'a> {
     cause: u64,
     next_report: u64,
     generation: u64,
+    additional_account_reports: usize,
     touched: BTreeMap<u64, TouchedOrderReportsV1<'a>>,
     // Only this packet's inputs are borrowed, with publisher-assigned outputs.
     // Retain earlier packet IDs for exact retries even after a later same-order
@@ -446,6 +459,7 @@ impl<'a> OrderReportCursorV1<'a> {
             cause,
             next_report: state.next_report,
             generation: state.generation,
+            additional_account_reports: 0,
             touched: BTreeMap::new(),
             staged: BTreeMap::new(),
         }
@@ -487,6 +501,7 @@ impl<'a> OrderReportCursorV1<'a> {
             .reports
             .len()
             .checked_add(self.state.account_reports.len())
+            .and_then(|count| count.checked_add(self.additional_account_reports))
             .and_then(|count| count.checked_add(self.staged.len()))
             .ok_or(FinancialErrorV1::Capacity)?;
         if total >= self.state.profile.maximum_orders * self.state.profile.maximum_reports_per_order

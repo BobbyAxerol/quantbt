@@ -113,6 +113,8 @@ pub enum ProductActionV1 {
     },
     /// Explicit source authority for one engine-derived settlement restatement.
     AuthorizeFillRestatementV3 { correction_operation_id: u64 },
+    /// The expiry also retires working orders belonging to this position owner.
+    ExpiryRetireOrdersV1 { account: AccountId, instrument: InstrumentId, fixing: u64, pending: bool },
 }
 
 impl ProductActionV1 {
@@ -120,7 +122,7 @@ impl ProductActionV1 {
         match self {
             Self::Define(profile) => profile.kind == ProductKindV1::LinearFuture,
             Self::Fixing { .. } | Self::Expiry { .. } | Self::Payment { .. }
-            | Self::AuthorizeFillRestatementV3 { .. } => true,
+            | Self::AuthorizeFillRestatementV3 { .. } | Self::ExpiryRetireOrdersV1 { .. } => true,
             _ => false,
         }
     }

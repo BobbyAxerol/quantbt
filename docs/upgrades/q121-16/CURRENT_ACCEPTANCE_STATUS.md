@@ -1,5 +1,13 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Recorded linear product expiry and order retirement /115
+
+The explicit expiry event closes the native position and its own recorded
+orders in one financial transaction. A later authorized pre-expiry fill
+correction can revise the outstanding claim while the order stays terminal.
+The named controls cover isolated and pooled cross with actual receipts.
+[Report](PRODUCT_ORDER_EXPIRY_RETIREMENT_REPORT.md) and [result](product_order_expiry_retirement_result.json).
+
 ## Recorded correction batches across orders /114
 
 The recorded-orders route can correct a set of cumulative order histories

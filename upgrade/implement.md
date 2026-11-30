@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Recorded linear product expiry and order retirement /115.**
+Atomically settle the position and release its recorded working holds
+when the supplied expiry explicitly retires its orders. Qualify the
+historical correction and actual paid funding, FX, receipt capacity and
+durable restore under isolated and pooled cross.
+[Report](../docs/upgrades/q121-16/PRODUCT_ORDER_EXPIRY_RETIREMENT_REPORT.md)
+and [result](../docs/upgrades/q121-16/product_order_expiry_retirement_result.json).
+
 **Recorded correction batches across orders /114.**
 Commit distinct cumulative order frontiers and actual monetary replacements
 under one source event. Qualify shared spot reserves and rollback, separate

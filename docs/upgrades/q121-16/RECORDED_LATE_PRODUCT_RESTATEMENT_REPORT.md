@@ -40,8 +40,10 @@ processes restore the book before the correction, after the claim revision and
 after settlement. The final continuation dispatches only the two receipts and
 makes no new fills. Cold readback reconciles native position and cash rows and
 checkpoint joins without starting an account. These controls cover a recorded
-reduce-only order whose corrected fills exhaust its leaves. General working
-amendments, mixed products, shared action membership, liquidation and broader
+reduce-only order whose corrected fills exhaust its leaves. The explicit
+expiry retirement successor covers a corrected order with terminal unfilled
+lots. [Expiry retirement qualification](PRODUCT_ORDER_EXPIRY_RETIREMENT_REPORT.md).
+General working amendments, mixed products, shared action membership, liquidation and broader
 native margin/partial/async/FX/hedge combinations remain OPEN.
 
 The initial local build exceeded its scratch budget. The local successor used

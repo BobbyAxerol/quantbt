@@ -618,7 +618,11 @@ impl CarrySessionV1 {
             fee.fees = event.fees.clone();
             operations.push(fee);
         }
-        if !operations.is_empty() {
+        if let CarryActionV1::Product(crate::account::products::ProductActionV1::ExpiryRetireOrdersV1 {
+            account, instrument, ..
+        }) = event.action {
+            self.commit_product_expiry_and_orders(event, account, instrument, &mut operations)?;
+        } else if !operations.is_empty() {
             self.commit_account_effects(
                 event.event_id,
                 event.economic_at,

@@ -1,0 +1,183 @@
+{
+  "architecture_gate": "PASS",
+  "base_commit": "293c9db20e2ccad10c6f35c9cd1626b88b03d823",
+  "baseline_probe_sha256": "b0a07b6918ed05f785354e6c948319c9af90a61253f1d8ea0fb3be668a776e19",
+  "checkpoints": {
+    "cross-17": {
+      "client_clocks": [
+        18,
+        18,
+        18,
+        21,
+        24,
+        28,
+        31,
+        32,
+        33
+      ],
+      "expiry_receipts": 2,
+      "inherited": 5,
+      "physical_suffix": 2
+    },
+    "cross-23": {
+      "client_clocks": [
+        24,
+        28,
+        31,
+        32,
+        33
+      ],
+      "expiry_receipts": 2,
+      "inherited": 5,
+      "physical_suffix": 2
+    },
+    "isolated-17": {
+      "client_clocks": [
+        18,
+        18,
+        18,
+        21,
+        24,
+        28,
+        31,
+        32,
+        33
+      ],
+      "expiry_receipts": 2,
+      "inherited": 5,
+      "physical_suffix": 2
+    },
+    "isolated-23": {
+      "client_clocks": [
+        24,
+        28,
+        31,
+        32,
+        33
+      ],
+      "expiry_receipts": 2,
+      "inherited": 5,
+      "physical_suffix": 2
+    },
+    "predecessor-batch": {
+      "client_clocks": [
+        29,
+        29,
+        34,
+        36
+      ],
+      "inherited": 3,
+      "packet": {
+        "client_clocks": [
+          3,
+          4,
+          12,
+          13,
+          14
+        ],
+        "physical_fills": 3,
+        "raw_sha256": "57be6614ab9ab2fc4c994835776004c631cd8c9ca8710912ce0f64bc388d08ca",
+        "stored_sha256": "552257d103c97cb1312403646e908880e2b648a51929b095ef8362c4835b3755"
+      },
+      "physical_suffix": 2
+    }
+  },
+  "ci_release_push_calls": 0,
+  "cleanup": {
+    "duplicate_bytes": 2367488,
+    "observed_delta": 2367488,
+    "verified_hashes_twice": 1446
+  },
+  "cleanup_sha256": "16af4a022f8b920fad69cdf6ec85eea79b54490446ad76b0155c21808fbe668a",
+  "core_artifacts": {
+    "sdist": {
+      "path": ".maturin/q121-16-8/attempt-002/product-order-expiry-115/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "d003e935c9b1f5c6e5f96f3be8f4cac1d73fa77924cb73eaeb184a95a3b3bda2"
+    },
+    "sdist-wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/product-order-expiry-115/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "143f414eface4a8ff97b4bba1337479e1bcb465ef24c00e864053fc96e23dd14"
+    },
+    "wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/product-order-expiry-115/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "143f414eface4a8ff97b4bba1337479e1bcb465ef24c00e864053fc96e23dd14"
+    }
+  },
+  "core_manifest_sha256": "4a8e547104c3f00dcaad1ba083762506afffd30ee200d9e8b6083fa8a5dad034",
+  "endpoint_limits": {
+    "Nautilus": "opt-in owned stop",
+    "OHLC/OLHC": "declared simulated paths"
+  },
+  "focused": {
+    "junit_sha256": "a9498b3b5ab88f19667f6fb70fe54790ae2c10819a301c0ae98e382df68f5692",
+    "passed": 13
+  },
+  "full_inherited_custody_passed": false,
+  "initial_fixture": {
+    "failed": 7,
+    "fixture_sha256": "6313bc683faf694ecd807c3b67b726264d30489fbf79f2c5fa5068dc3bd13771",
+    "junit_sha256": "37196d4173cfc47a34dd3ed9a4f4f2c2290a140328f653051970d0e8eb4a5cd4"
+  },
+  "mixed_pair": {
+    "append": "REFUSED_PREDECESSOR",
+    "component": "REFUSED_PREDECESSOR",
+    "typed": "REFUSED_PREDECESSOR"
+  },
+  "native": {
+    "elf_sha256": "2d06a4187b6a237b1b4f0cc60cf5c41f615bf405fdaf31594509293061f6fe3b",
+    "wheel_sha256": "db9c899bc34830e6695fe51c4c227094575cc3c0d6d81287185fe51c93edf4de"
+  },
+  "native_manifest_sha256": "21922a866813ad00a3a7a25c910bed0e8d32983c3b4b5450c410e32dee62fa47",
+  "open_scope": [
+    "general product-claim revisions across orders and shared action ownership",
+    "general outcome imports and durable restore",
+    "general native margin, partial liquidity, async, FX and hedge",
+    "old Rust boundary evidence"
+  ],
+  "phase_16_7": "OPEN",
+  "phase_16_8": "OPEN",
+  "predecessor_regression_count": 461,
+  "rust": {
+    "engine": {
+      "ignored": 12,
+      "passed": 1039
+    },
+    "log_sha256": "cd076570dac44c83761c276b60cc1a878e67cc88d804ae368427876ce7891705",
+    "product": {
+      "passed": 47
+    },
+    "recorded": {
+      "passed": 8
+    }
+  },
+  "source_freeze_sha256": "1e107521b3567ea042b029e92a1e725752f6b53cd27c212435f89e54a9da6e88",
+  "status": "SCOPED_PRODUCT_ORDER_EXPIRY_RETIREMENT_PASS",
+  "supplementary": {
+    "same_account_open_orders": {
+      "available": 90,
+      "receipts": 3,
+      "released_holds": 2
+    }
+  },
+  "supported_scope": [
+    "explicit recorded linear futures expiry with native retirement of its physical order owner",
+    "atomic native settlement and reserve release after combined account and order receipt preflight",
+    "authorized historical fill and claim restatement preserving the terminal order remainder and paid funding",
+    "actual isolated and pooled cross outcomes with FX and compensation receipt clocks"
+  ],
+  "tests": {
+    "direct-wheel": {
+      "junit_sha256": "a5d50c36883505c9ecc0b764d5917ead986cdf667b8563cc25d5ec2e55a918d6",
+      "passed": 514
+    },
+    "qualified-source": {
+      "junit_sha256": "c5c12dc5f31884e1fffbdcb1f86ff4742358c28eaedcb886f71935ac79d49c13",
+      "passed": 514
+    },
+    "sdist-wheel": {
+      "junit_sha256": "ce9bd7cf9e9c7dbc02cac27c462afcd6a4ab8670da5479ce4c8c0ac49fc86c88",
+      "passed": 514
+    }
+  },
+  "whole_requested_program_complete": false
+}

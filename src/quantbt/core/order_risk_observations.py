@@ -5,6 +5,7 @@ from typing import Literal
 RECORDED_RISK_CAPABILITY = "order_recorded_gross_risk_v1"
 RECORDED_LINEAR_PRODUCT_RISK_CAPABILITY = "order_recorded_gross_linear_product_risk_v1"
 RECORDED_LINEAR_PRODUCT_RESTATEMENT_CAPABILITY = "order_recorded_gross_linear_product_restatement_v1"
+RECORDED_LINEAR_PRODUCT_RETIREMENT_CAPABILITY = "order_recorded_linear_product_expiry_retirement_v1"
 RECORDED_RISK_STATUS = "RECORDED_FACTS_WITH_COMMITTED_GROSS_MARGIN_V1"
 
 
@@ -138,13 +139,21 @@ def _valuation_collateral(component):
 
 def recorded_linear_product_risk_capabilities(request):
     orders, products = request.order_bundle, request.product_bundle
-    if products is None or orders is None or type(orders.risk_observation_plan) is not RecordedOrderRiskObservationPlanV1:
+    if products is None:
         return ()
-    if any(event.kind not in ('definition', 'fixing', 'expiry', 'payment', 'authorize_fill_restatement_v3')
+    retires_orders = any(event.kind == 'expiry_retire_orders_v1' for event in products.events)
+    if orders is None or type(orders.risk_observation_plan) is not RecordedOrderRiskObservationPlanV1:
+        if retires_orders:
+            raise ValueError('product expiry retirement requires recorded gross order risk authority')
+        return ()
+    if any(event.kind not in ('definition', 'fixing', 'expiry', 'payment', 'authorize_fill_restatement_v3',
+                              'expiry_retire_orders_v1')
            or event.kind == 'definition' and (event.profile is None or event.profile.kind != 'linear_future')
            for event in products.events):
         raise ValueError('recorded gross product risk requires ordinary linear futures expiry and payment')
     capabilities = (RECORDED_LINEAR_PRODUCT_RISK_CAPABILITY,)
     if any(event.kind == 'authorize_fill_restatement_v3' for event in products.events):
-        return (*capabilities, RECORDED_LINEAR_PRODUCT_RESTATEMENT_CAPABILITY)
+        capabilities += (RECORDED_LINEAR_PRODUCT_RESTATEMENT_CAPABILITY,)
+    if retires_orders:
+        capabilities += (RECORDED_LINEAR_PRODUCT_RETIREMENT_CAPABILITY,)
     return capabilities

@@ -325,6 +325,24 @@ def _product_close_roots(pages, clock, events):
     return exits
 
 
+def _product_order_retirements(orders, pages):
+    reasons = orders.report_reasons
+    if reasons is None or 'PRODUCT_EXPIRY_RETIREMENT' not in reasons:
+        return {}, {}
+    expected_kind = dict(next(values for key, values in orders.enum_schema if key == 'report_kind'))
+    retirements = {}
+    for reason, ids, keys, times, codes in zip(reasons, orders.report_ids.reshape(-1, 6),
+            orders.report_keys.reshape(-1, 2), orders.report_times.reshape(-1, 3),
+            orders.report_codes.reshape(-1, 2), strict=True):
+        if reason == 'PRODUCT_EXPIRY_RETIREMENT':
+            require(expected_kind.get(int(codes[0])) == 'Expired' and int(ids[0]) not in retirements,
+                    'invalid native product order retirement')
+            retirements[int(ids[0])] = int(ids[1]), int(keys[1]), int(times[2])
+    causes = {row['correlation_id']: row['account'] for row in pages.rows('account.operations')
+              if row['parent_row'] is None and row['kind'] == 'PositionSettlement' and row['close']}
+    return retirements, causes
+
+
 def collect_action_receipts(result, executed, pages, accounts):
     reader = getattr(result.native, 'financial_action_receipt_frontier_v1', None)
     clock = result.metadata.get(METADATA_KEY)
@@ -361,6 +379,7 @@ def collect_action_receipts(result, executed, pages, accounts):
             'native monetary roots share one causal event')
     roots = order_roots | {(cause, None): owner for cause, owner in (product_roots | direct_exits).items()}
     root_causes = order_causes | product_roots.keys() | direct_exits.keys()
+    retirements, retirement_causes = _product_order_retirements(orders, pages)
     pending = {account: [] for account in accounts}
     transfers = transfer_receipt_owners(pages, events, pending)
     posted_funding, unposted_funding = funding_payment_owners(pages, pending)
@@ -398,7 +417,11 @@ def collect_action_receipts(result, executed, pages, accounts):
             seen_funding.add(cause)
         monetary_key = cause, order_id
         monetary = roots.get(monetary_key)
-        require(cause not in root_causes or monetary is not None,
+        retirement = retirements.pop(report_id, None) if order_id is not None else None
+        if retirement is not None:
+            require(retirement == (order_id, account, received_at) and retirement_causes.get(cause) == account,
+                    'product order retirement lacks its actual expiry and physical owner')
+        require(cause not in root_causes or monetary is not None or retirement is not None,
                 'monetary receipt was generated for a different order')
         if monetary is not None:
             require(monetary_key not in seen_monetary and monetary[:2] == (order_id, account),
@@ -420,6 +443,7 @@ def collect_action_receipts(result, executed, pages, accounts):
         if monetary is not None and monetary[2] in ('PositionFill', 'PositionSettlement'):
             received_exits.add(account)
     require(seen_monetary == roots.keys(), 'monetary root has no actual client receipt')
+    require(not retirements, 'expired product order has no actual retirement receipt')
     require(seen_transfers == transfers.keys(), 'native transfer has no actual client receipt')
     require(seen_funding == posted_funding.keys(), 'native funding payment has no actual account receipt')
     require(delivered_account_reports == orders.delivered_account_report_count,
