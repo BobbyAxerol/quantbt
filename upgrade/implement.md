@@ -69014,6 +69014,34 @@ independent evidence retain their owner gates.
 [Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-product-order-expiry-115.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-product-order-expiry-115.json)
 
+**Phase 12 /115 installed expiry scope and open preflight.**
+Steps 56–57 verify candidate `fd155c42` with RI `6f18f1a` and
+Q121 `66e1ba2`. The exact direct and sdist-derived wheels match.
+Source and both installs pass 184 named readers each, including
+cancellation chronology and the registered cross-fit calibration.
+Four native pairings give 132 authorized accepts and 12 expected
+predecessor capability refusals. The literal expiry and correction
+columns preserve receipt cutoffs `[17,18,23,24,35]` with
+`[0,1,1,2,3]` records. The producer retains cash authority.
+
+Q121 owns an open bare-component preflight defect. All four
+pairings accept a retirement request missing its isolated
+recorded plan or missing its whole order bundle. The typed and
+mapping routes refuse every such omission. The component
+computes product authority only beneath the recognized order-risk
+plan branch. Q121 should extend the existing validation to the
+missing inputs. RI owns synchronized ingress and APF regression
+after the owner repair. OMA owns venue applicability and has its
+separate authorized /112 resource work at `ee431a9`.
+
+Two failed attempts retain their logs. Qualified lanes reverify
+130 digests, recover 278,482,944 measured tmpfs bytes and leave
+no active scratch. RI ran zero accounts or restores and read
+no independent outcomes. Exact guide binding and Step 58 continue
+with the component guard and final delivery explicitly open.
+[Scoped /115 installed report and debt](../docs/upgrades/ri/ri-full-closure-p12-installed-expiry-115.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-expiry-115.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
