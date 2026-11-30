@@ -43,3 +43,23 @@ reports. The expanded source roster passed 273 cases and cleanup checked
 169 host processes and 38 protected files with +28,532,736 available bytes.
 The remaining phase gates include standalone/registered conditional scope,
 retry and restore, minute publication and paired feedback. [Source and cleanup receipt](oma-06-trigger-clocks-source.json)
+
+## Trailing continuation and sequential callback
+
+A cold checkpoint retains a native trailing high-water mark of 110 with
+distance 5 after the original five-lot entry. The appended observation at 105
+triggers the selected sell, filling at clock 8 and price 104. The native work
+counters prove one inherited fill and one suffix fill, and the resumed fills
+match the one-shot ledger with quote 20,020 and base 0. The initial fixture
+claimed an ordinary request where this ingress requires an audited request
+and an explicit carry budget. The corrected lane reused the established
+financial audit and stream contracts.
+
+The existing public strategy callback receives the position snapshots 10, 6
+and 0 on the three fill receipts at clocks 8, 13 and 18. Mutating only the
+final liquidity observation preserves both earlier snapshots and leaves six
+actual lots in the modified run. This is the sequential arm of COR-12.
+The paired sealed-batch publication and its pending feedback checkpoint
+remain open. Source, including all previous conditional controls, passed
+275 tests. Cleanup verified 44 files after checking 177 host processes and
+observed +28,532,736 available bytes. [Exact source receipt](oma-06-continuation-source.json)
