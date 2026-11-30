@@ -7,6 +7,7 @@ from quantbt.mode5.dossier.records import Record
 
 from .access import AccessPolicy
 from .apf.errors import ResourceLimit
+from .contracts import require_diagnostic_access
 from .regime_catalog import require_regime_catalog_sources
 from .regime_mechanism_evidence import _clock, _keys, _money, _text
 
@@ -288,6 +289,7 @@ def _view(events, definition, cutoff):
 def read_opportunity_lifecycle(*, catalog, evidence_ref, access, as_known_ns, budget):
     if not isinstance(access, AccessPolicy):
         raise TypeError("current AccessPolicy required")
+    require_diagnostic_access(access)
     witness, = require_regime_catalog_sources(catalog, access, evidence_ref)
     if not witness.start_ns <= _clock(as_known_ns) <= access.cutoff_ns:
         raise ValueError("as-known cutoff outside the grant or prior to observation")

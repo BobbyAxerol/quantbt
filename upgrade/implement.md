@@ -64580,6 +64580,26 @@ zero scratch, installs, builds or financial runs.
 [Evidence and clocks guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
 [Prior /84 custody](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-84.md)
 
+<a id="ri-full-closure-p02-opportunity-grant-purpose"></a>
+**Phase 2 current opportunity grant purpose.** The documented
+public reader reuses the shared diagnostic-purpose check before
+rehash or payload access. Four synthetic controls reproduce and
+then refuse selection and independent-validation purposes on cold
+and warm calls under the same role, manifest and cutoff. A valid
+diagnostic report remains byte-identical on reuse, and invalid
+non-policy input retains its type error. The affected source
+roster passes 62 cases. No financial or holdout work occurred.
+Cleanup keeps the four red receipts and all eight input hashes.
+
+RI owns the diagnostic route. The checkpoint compared sealed
+Q121 /119 `9b72c21`, the /120 work in progress and OMA `7fcca19`.
+Their receipt and venue contracts have disjoint source scope.
+Recheck the four cases on both installed roles in Phase 12.
+Original evidence custody and RI-F admission remain open.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p02-opportunity-grant-purpose.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-opportunity-grant-purpose.json) ·
+[Evidence and clocks guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02)
+
 <a id="ri-full-closure-p02-custody-recovery-inventory-96"></a>
 **Phase 2 custody and recovery inventory exit through /96.** Eleven
 exact successor layers add 2,434 paths, change 141 digests and remove
