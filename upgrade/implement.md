@@ -60303,12 +60303,25 @@ journal/report contract, preserving failed and partial attempts.
 <a id="oma-institutional-exchange-simulation-v12"></a>
 ## QuantBT OMA Institutional Exchange Simulation V1.2
 
-Guide `QBT-OMA-UPGRADE-V1.2` is pending maintainer handoff. The OMA
-worktree starts from Q121 terminal /102
-`f97613b6e73bb62ad6e60395e5575af1aa0d3c54`. When the guide arrives,
-record its exact hash and bind its 12 tracks here. Q121 retains its 16
-phases and RI retains its 12 tracks. The operational phase below is
-independent of those tracks.
+The maintainer supplied and approved the
+[OMA V1.2 guide](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma16)
+for planning and OMA-01 source binding and scope freeze. Its SHA-256 is
+`931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e`.
+OMA registers 12 tracks and 84 logical packages (W1–W7 per track).
+Q121 retains 16 phases and RI retains 12 tracks. The operational
+cleanup phase is separate. The guide's 188 requirement records and
+65 historical reference probes retain their original evidence classes.
+
+The OMA source baseline is Q121 /102
+`f97613b6e73bb62ad6e60395e5575af1aa0d3c54`, checked out with
+OMA setup commit `8bd349107eecd76eb10d35280e7588dba2bc8e79`.
+During Phase 01 review Q121 /105
+`1bbbcbf0af94724f31919729f4d8bb5d8840b7e6` had superseded /103.
+The [Phase 01 report](../docs/upgrades/oma/oma-01-report.md) pins the
+baseline and the newer comparison tuples, including RI checkout and
+receipts. A synchronization decision uses the explicitly approved
+terminal after rechecking the moving upstream refs. OMA source
+review uses the checked-out baseline and the exact comparison blobs.
 
 At the 2026-11-30 UTC setup checkpoint, Q121 was at /103
 `9ebc46e4673b1702073c08ca120d1f286471895d` and RI was at
@@ -60367,3 +60380,203 @@ measured 5,336,489,984 bytes with 5,631,068 available inodes. The
 5 GiB build/test reserve still has a shortfall before any new
 build/test peak. Source binding and guide review can proceed using
 the existing checkout when the guide is received.
+
+### OMA phase gates
+
+Each phase uses the [guide work packages](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma16),
+[acceptance register](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17)
+and [report and release rules](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma19).
+Qualify matching, account economics, venue policy, observed-data
+integration, empirical calibration and public runtime separately.
+Record expected and actual per-event facts, first divergence, source
+and artifact digests, test IDs, unused or failed evidence, owner,
+resource budget, cleanup, debt, migration and rollback. In shared
+registries use the guide namespace, such as `OMA:INT-02` and
+`RI:INT-02`, with the original guide ID preserved.
+
+The delivery order is M0 source and SDK freeze, M1 ordinary account
+and executable orders, M2 conditional and complex orders, M3 joint
+account and risk, then M4 research and integrated qualification.
+Fixed-fact `VALUATION_ONLY` can qualify on its own, with supporting
+canonical valuation and reporting. Full BAR1M requires eligible
+execution, risk and feedback clocks and a declared lower-bar model.
+Existing factory calls, route defaults, sizing/leverage conventions,
+Mode 1/4/5 chronology and selection, and RI/APF archive reads are the
+compatibility baseline. Policy or behavior changes need their own
+versioned owner decision. Each planned phase requires approval before
+its work begins. See the [resource cleanup phase](#oma-resource-cleanup)
+for the per-lane build/test admission and exit receipt.
+
+<a id="oma-01"></a>
+#### OMA-01 — Source binding and scope freeze
+
+**Approval and status.** Approved for static source binding and scope
+freeze. The static inventory is recorded, with baseline synchronization
+and runtime or venue claims still open.
+[Report](../docs/upgrades/oma/oma-01-report.md) ·
+[Binding receipt](../docs/upgrades/oma/oma-01-report.json).
+
+**Scope and owners.** OMA owns the route and profile census and the
+golden-fixture registration. Q121 confirms producer, result and ABI
+ownership. RI confirms the consumers and evidence boundaries. W1–W7
+cover repo rules, exact source/artifact, SDK/defaults, test and receipt
+reuse, approved profile scope, synthetic fixture and budget manifests,
+BAR1M clocks and release compatibility.
+
+**Exit.** Bind every requested public route family to actual symbols,
+owner, clock/capability, evidence, affected checks and gaps. Freeze
+source/core/native identity, profile scopes, fixture literals and budget.
+Check the guide structure, link/anchor integrity, source and wheel
+identity and three-branch overlap. Track SRC-01…08, W6 route audit and
+SDK-01/02/14/15. New runtime evidence, provider-specific proof and any
+Dynamic Grid reproduction keep their own admissions.
+
+<a id="oma-02"></a>
+#### OMA-02 — Venue rules and historical policy
+
+**Planned.** Depends on OMA-01 and Q121-02/06. OMA owns policy inputs
+and venue qualification. Q121 owns instrument and effective-rule
+application. W1–W7 cover account/product mapping, effective and known
+times, policy transitions, native request units, error dispositions,
+minute input roles and applicability of transition fixtures.
+Use the existing venue adapters and effective-rule capability.
+**Exit.** POL-01…08, applicable DAT and COR-01…04 verify boundary and
+unknown-time cases, unchanged committed state on rule-only events,
+and explicit unsupported tuples. Preserve the old qualified revision
+for comparison and rollback.
+
+<a id="oma-03"></a>
+#### OMA-03 — Resource ledger, balance scopes and sizing
+
+**Planned.** Depends on OMA-01/02 and Q121-04/05. Q121 owns postings,
+valuation and sizing primitives. OMA owns the profile field binding.
+W1–W7 cover native balances/debt/claims, reserve versus fees and
+potential borrowing, units and sizing cadence, reconciliation,
+fixed-facts MTM and distinct equity/resource views.
+**Exit.** RES-01…08, applicable R1M, COR and SDK controls check exact
+currency conservation, repayment, actual fees, native scope and
+flow-aware telemetry from committed state. Reuse legacy scope with
+its explicit identity for rollback.
+
+<a id="oma-04"></a>
+#### OMA-04 — Ordinary margin and admission
+
+**Planned.** Depends on OMA-02/03 and Q121-07/08. OMA owns effective
+OKX and Binance policy fixtures. Q121 owns native risk preview,
+reserve/commit and order admission. W1–W7 cover net/hedge and
+cross/isolated, price basis and tiers, state revision checks,
+reduce-only, cancel/replace and fill order, minute risk checkpoints
+and action-aware partial recovery.
+**Exit.** MAR-01…08, INT-01/07/09 and relevant COR tests assert
+before/after reserve, actual cash, fee, PnL and leaves, including
+both MAR-08 fill orderings. Scope exact venue claims by profile.
+
+<a id="oma-05"></a>
+#### OMA-05 — Portfolio margin and reachable risk
+
+**Planned.** Depends on OMA-02/03/04 and Q121-06/07/12. OMA owns
+venue risk-unit evidence and oracles. Q121 owns shared payoff,
+valuation and risk state. W1–W7 cover grouping, joint repricing,
+order-inclusive risk, borrowing, reachable states, joint mark/FX
+and option-side eligibility. Generic gross, declared scenarios
+and exact PM carry their own capabilities.
+**Exit.** PMR-01…08, INT-05 and affected COR/DAT/R1M distinguish
+actual, order-inclusive, projected and reachable risk. Qualify MR
+components and required account inputs on the stated profile.
+Missing parameters keep the exact tuple guarded.
+
+<a id="oma-06"></a>
+#### OMA-06 — Conditional lifecycle and feedback
+
+**Planned.** Depends on OMA-02/03/04 and Q121-03/08/10. OMA owns
+native versus client policy. Q121 owns scheduler, task/order
+state and feedback. W1–W7 cover reference price roles, conditions,
+child normalization, arrival, retries and cancel races, trace,
+BAR1M suffix eligibility and sequential or sealed-batch delivery.
+**Exit.** TRG-01…08, CLK, INT-02/10 and COR-12 keep trigger,
+child admission, match and publication distinct. Future data or
+unpublished state cannot change the earlier client prefix.
+
+<a id="oma-07"></a>
+#### OMA-07 — Matching and market constraints
+
+**Planned.** Depends on OMA-02/04 and Q121-08/09 with OMA-06
+integration. Q121 owns the matcher, depth overlay, native capacity
+and checkpoints. OMA owns the profile and market model tests.
+W1–W7 cover TIF/STP, effective rules and fee roles, arrival and
+priority, cancellation, recorded versus modeled data, minute
+volume bounds and atomic rejected attempts.
+**Exit.** MTX-01…08, COR-05/06/09…11 and relevant EX1 validate
+eligible liquidity, exact fill/reject/fee histories, shared
+consumption and restore of spent capacity. Check changed Q121
+market/depth/quote-FOK controls on the integrated native tuple.
+
+<a id="oma-08"></a>
+#### OMA-08 — Bracket, grid and hard slots
+
+**Planned.** Depends on OMA-06/07 and Q121-10/11. Q121 owns
+execution algorithms and applicable parent/child state. OMA
+owns protection/slot policy validation. W1–W7 cover attached
+orders, partial parent activation and 4TP, chase/TWAP/remainder,
+internal slots, Dynamic Grid and minute clock/feasibility pairs.
+**Exit.** ALG-01…08, INT-03/04, DG and relevant EX1 assert actual
+protected quantity, late fills, pending cancels, exposure cap
+and recovery. Original alpha sources and matched pilot inputs
+need separate grants. Preserve all arms and the original contract.
+
+<a id="oma-09"></a>
+#### OMA-09 — Shared portfolio and multi-leg feasibility
+
+**Planned.** Depends on OMA-03/04/06/07/08, OMA-05 for PM,
+and Q121-04/11/12/14. Q121 owns physical account contention and
+package execution. OMA owns scoped feasibility tests and RI owns
+read-side comparison. W1–W7 cover allocation scopes, intermediate
+state/hedge/currency resources, atomicity by channel, APF reads,
+coherent marks and concurrent contention.
+**Exit.** PAK-01…08, INT-05…07 and COR-15 show separate match,
+account and settlement results, actual remaining obligations and
+no duplicate collateral. Preserve mixture and joint replay identities.
+
+<a id="oma-10"></a>
+#### OMA-10 — Risk actions, liquidation and terminal state
+
+**Planned.** Depends on OMA-03/04/07, applicable OMA-05/09 and
+Q121-05/07/12. Q121 owns risk scheduling, reduction and postings.
+OMA owns channel-specific expected traces and evidence.
+W1–W7 cover thresholds, cancellation/partial recovery, actual
+fees, repayment, residual obligations, sparse horizons and
+takeover/settlement where supported.
+**Exit.** LIQ-01…08, COR-07/08/13/14 and relevant R1M track
+breach, authorized action, quantity, money, settlement and
+stall or deficit. Preserve channel and price provenance on
+rollback and limit claims to tested policy tuples.
+
+<a id="oma-11"></a>
+#### OMA-11 — SDK, telemetry and research integration
+
+**Planned.** Depends on the relevant qualified producers and
+Q121-13…16. Q121/endpoint owners control plans, preparation,
+runtime and canonical reporting. OMA owns optional contract
+and profile bindings. RI owns its read models and access rules.
+W1–W7 cover preflight, shared result fields and schemas, RI/APF,
+WFO Mode 1/4/5, examples, minute lineage and frozen defaults.
+**Exit.** ECOA-01…08, END/MET and applicable COR/SDK check exact
+requested/resolved route, compatible absence of BAR1M, zero
+implicit fine-data work and zero replay for archive reads, with
+unchanged trial identity for the same contract. Keep old artifacts
+readable and preserve explicit fallback and unsupported status.
+
+<a id="oma-12"></a>
+#### OMA-12 — Independent review and integrated qualification
+
+**Planned.** Depends on all required OMA tuples and affected Q121/RI
+gates. OMA coordinates independent review with the producer,
+consumer, native and release owners. W1–W7 cover literal oracles,
+common-contract Nautilus comparison, scoped venue pilots, reset/
+resume and matched performance, clean installed packages, and
+integrated rollback and review.
+**Exit.** VAL-01…08, all applicable OMA rows and affected Q121/RI
+controls are dispositioned on the integrated artifact. Keep separate
+default-off and explicit-use performance lanes, old evidence and
+all unsupported/profile gaps. Owner decisions for CI, merge,
+version, publish and live access remain independent.

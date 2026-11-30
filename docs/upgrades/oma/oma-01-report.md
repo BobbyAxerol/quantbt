@@ -1,0 +1,124 @@
+# OMA-01 source binding and scope freeze
+
+The maintainer approved the 12-track plan and static OMA-01 work.
+The [source binding receipt](oma-01-report.json) records exact symbols,
+Git blobs, artifact hashes, affected tests, fixtures and requirements.
+The [OMA guide](../../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma02)
+and [unified plan](../../../upgrade/implement.md#oma-01) own the scope.
+
+## Source and artifact checkpoint
+
+| Role | Exact source | Evidence available |
+| --- | --- | --- |
+| OMA worktree | Setup `8bd349107eecd76eb10d35280e7588dba2bc8e79` on Q121 /102 `f97613b6e73bb62ad6e60395e5575af1aa0d3c54` | Source and offline core/native package identity. The /102 report covers executable price-grid reserve with bounded IOC and restore controls. |
+| Q121 comparison | /103 `9ebc46e4673b1702073c08ca120d1f286471895d`, /104 `7b10c5e7f53a310a03cda75bb2426636f1d6ebed`, /105 `1bbbcbf0af94724f31919729f4d8bb5d8840b7e6` | /103 qualifies modeled quote FOK, freshness and bounded restore. /104 changes canonical signed outcome arithmetic. /105 uses native cash strictly before an inclusive report start while retaining qualifying closes at the boundary. /104 and /105 inherit the /103 native ELF. |
+| RI comparison | `aafeeb8bf04cf6daec636bcd653e584144bcf049` through custody on /105, candidate `09a160d4df7c15f54f8d77ce11f1eba46125b9ae`. | RI passed 63 synthetic reporting/consumer and authored funded-history cases on exact source and independently on both installed core wheels. Fresh native/runtime and authorized cold restore remain open. |
+
+The OMA guide is preserved byte for byte. Both companion guide hashes
+match its source register. Applicable sources include local
+`AGENTS.md`, `CONTRIBUTING.md`, the two planning ADRs and
+[ExecutionPlan ownership](../../architecture/execution-plan.md).
+The Git and configuration snapshots in the JSON bind the relevant
+rules, SDK docs, packaging and dependency locks. The Python core
+package is `quantbt-engine 1.2.1` and the paired native package is
+`quantbt-native 0.4.4`. Existing producer receipts are used at
+their exact source/core/native tuples. This phase reads wheel
+metadata and archive members without installation or imports.
+
+## Track and public route binding
+
+Source symbols below refer to /102 unless another checkpoint is named.
+Tests are exit candidates. Their presence is a source finding, with
+execution status recorded separately. Each OMA phase keeps W1–W7
+and the cross-references in the guide. The JSON also records the exact
+symbols of the factory/run routes and all 188 namespaced requirement IDs.
+
+| Guide | Public route | Source and symbol | Owner | Clock and capability | Evidence | Exit test | Gap |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| OMA-01 §§2, 14, 16 | Existing factories, `backtest`, `simulate`, `walk_forward` | `QuantBTEndpoint`, `ExecutionPlan` | OMA census, endpoint owner SDK | Route/backend/retention and preparation identity | Source and pinned artifact metadata | SRC-01…08 and SDK-01/02/14/15, including installed origin at the runtime gate | Sync decision, installed OMA smoke, original Dynamic Grid grant and repro |
+| OMA-02 §§3–4 | Static native-currency orders through `venue_binding` | `VenueExecutionProfileV1`, `VenueAttachedBindingV1`, OKX SWAP and Binance USD-M adapters | OMA policy, Q121 effective-rule application | Definition effective/available clocks, attached subset only | `test_venue_attached_binding.py`, `test_public_effective_rules.py` | POL-01…08, DAT and COR-01…04 pre/post and unknown effective-time fixtures | Source-bound profile transition and venue/account applicability receipts |
+| OMA-03 §§5, 12.5, 12.9 | Native-currency FillReplay, target and shared portfolio | `FinancialReplayRequest`, `CarrySessionV1`, `reduce_unit_path` | Q121 ledger and reducer, OMA field policy | Actual postings, due flows and committed valuation. FillReplay uses supplied facts | /104 signed accounting and /105 inclusive boundary receipts are newer comparison evidence | RES-01…08, R1M and COR-14/15, fee/borrow/release and fixed-facts flow test | Profile-specific withdrawable and credit views, integrated /105 consumer evidence |
+| OMA-04 §§6, 8 | Native orders, ordinary/depth and bounded maintenance | `order_command_arrival`, `OrderRiskObservationPlanV2`, `CrossMarginRiskProfileV1` | Q121 admission/risk, OMA ordinary policy | Arrival preview against current revision, matching/posting later | /102 reserve grid, scoped gross margin and `test_live_order_risk_v2.py` | MAR-01…08, INT-01/07/09, both actual fill orders and partial recovery | Qualified net/hedge profile tables, eligible order loss and tier portions |
+| OMA-05 §§7, 12.7 | Typed native risk, option/package routes | `RiskRequest`, `assess_risk_v1` | Q121 shared risk, OMA exact profile/fixtures | As-of mark/FX and risk scope. Generic gross and declared scenario capabilities | Source and joint-risk/package fixtures | PMR-01…08, INT-05, joint marks, option risk numerator and missing-input guards | Exact risk units, account eligibility, spot-in-use and MR components |
+| OMA-06 §§8–10 | Static lifecycle and native reactive orders | `InformationViewV1`, `run_native_financial_orders`, `NativeFinancialStreamSessionV2` | Q121 scheduler/feedback, OMA trigger policy | V2 next-bar close, V3 next open, V4/V5 declared path and received view | Event chronology and stream binding tests. Narrow attached route | TRG, CLK, INT-02/10 and COR-12 pair sequential/sealed-batch and verify client prefix | BAR1M suffix, receive frontier, native transition and retry combinations |
+| OMA-07 §10 | Explicit orders, native order/depth replay | `order_match`, `fill_depth_order`, `would_self_trade` | Q121 matcher, OMA profile oracle | Eligibility, one opportunity budget and modeled/observed evidence classes | /103 receipt, Q121-09 journal and native eligibility tests on /103 onward | MTX, EX1 and COR-05/06/09…11 including STP × FOK, arrival liquidity and restore | Master-group STP modes, side effects by profile and tested feedback scope |
+| OMA-08 §§11, 13 | Intrabar brackets, native algorithms and Grid/DCA routes | `AlgorithmBracketV2`, `ExecutionAlgorithmTask`, `prepare_intrabar_request` | Q121 task state, OMA slots/pilot | Activation, commitment, effective cancel and fill-relative anchors | Q121 bracket journal, 12 scoped public partial-parent accounts and 31 actual fills | ALG, INT-03/04, locked DG treatment and post-late-fill protection controls | Native vs synthetic parent scope, hard cap proof, original user alpha evidence |
+| OMA-09 §12 | Portfolio/basket/arbitrage and APF comparisons | `QuantBTEndpoint.portfolio`, `family_config_values`, RI `compare_joint_replays` | Q121 account/package, OMA contention, RI reads | Serialized physical resources, actual package legs and independent settlement clock | Public atomic and joint-risk tests. RI resource evidence and RI-10 PLAN_ONLY | PAK, INT-05…07 and COR-15, concurrent resource and failure/finality controls | Same-scope full replay, coherent lower marks and exact native RFQ/spread applicability |
+| OMA-10 §§12.3, 12.6 | Native maintenance/close and outcome reporting | `maintenance_place`, `restore_financial_stream_checkpoint_v2`, `produce_completed_outcomes` | Q121 action/posting, OMA channel proof | Breach vs authorized execution versus settlement and terminal report | /102 and /105 scoped receipts | LIQ, COR-07/08/13/14 and R1M, cancel/partial/stall and exact fee/debt traces | Venue takeover, forced repay, broader native margin/async/FX and general restore |
+| OMA-11 §§14–15 | Existing SDK, WFO Mode 1/4/5, RI/APF reads | `FinancialWfoEndpointScorerV1`, `build_completed_report`, RI `read_opportunity_lifecycle` | Endpoint and Q121 producers, OMA opt-in, RI readers | Existing schedule and data roles. Report options do not authorize finer execution | Q121-15/16 journals and RI synthetic campaign parity | END, ECOA, MET and SDK default/off, explicit opt-in, unsupported, and retention/cutoff parity | Source-bound optional resolution and consumer replay-free evidence on final artifact |
+| OMA-12 §§15, 17–20 | Installed public routes and opt-in Nautilus differential | Native handshake `native_financial_module`, `QuantBTEndpoint.nautilus_validation` | OMA reviewer, Q121/RI and release owners | Exact source/ABI, common execution contract, fixed comparison budgets | Q121 /102 and /105 artifacts and RI static receipt | VAL and affected Q121/RI suites plus independent oracles, exact-wheel install and rollback | Approved integrated artifact, comparator version/license, venue authority and review |
+
+The route census includes signal/target, default and native brackets,
+legacy and explicit lifecycle, reactive, fill replay, portfolio/basket,
+arbitrage/options, WFO and Nautilus. The native-currency order route
+requires the typed financial request. Its static venue binding has
+different preconditions from the reactive information view, and
+those are distinct from the fill replay/accounting-only route.
+The current event clock registry also distinguishes V2 close from
+V3 next-open and V4/V5 chronological contracts. The census found
+no dedicated BAR1M public option in the inspected source.
+
+## Frozen scope and fixture admission
+
+| Profile | Binding disposition |
+| --- | --- |
+| Legacy/default research | Preserve existing endpoint, sizing, leverage, route and WFO selection identity. Explicit request plus data is required for BAR1M preparation. |
+| Generic synthetic cash spot and ordinary linear | First literal fixtures for reserves, fees, physical scopes and funded admission. Existing producer proof applies only to its tested contracts. |
+| OKX first, Binance USD-M second | Bind actual venue adapters and independently check cash, cross/isolated, net/hedge and order semantics per applicable tuple. Freeze policy mode and account-effective evidence before exact historical qualification. |
+| Spot margin, inverse, expiry, receipt assets/claims and options | Retain Q121 product/ownership contracts. Native maturity, settlements, borrow and profile inputs remain explicit per tuple. |
+| Exact PM, special native channels, calibrated queue/impact | Profile-gated. Declared model and historical-exact claims have separate status. Nautilus differential applies only to common supported semantics. |
+| BAR1M valuation, execution/risk and scenarios | Fixed-fact valuation can qualify independently. Execution/risk uses causal eligibility, shared liquidity and feedback. Scenario observations retain their registered assumptions and identities. |
+
+Use the guide's synthetic fixture families with the literal cases in
+the JSON. Initial packs cover parent/lower completeness and late arrival,
+admission and reservation, finite modeled liquidity, closing-side race,
+sequential/sealed feedback, fixed-fact flow/MDD, risk gap, shared
+capacity and the inclusive outcome boundary. Preserve separate
+signal, execution, mark/index/FX and due-event inputs. The rows freeze
+small synthetic acceptance inputs and expected facts. New observed
+data, alpha runs and calibration have their own gates.
+
+## Concurrent work and affected checks
+
+Review uses Q121 /105, RI's /105 results and the OMA setup tip.
+The pairwise inventory in the JSON distinguishes Git changes and
+working changes. Q121–RI and Q121–OMA committed plans merge
+cleanly in memory. RI–OMA has one append conflict. Q121 and RI
+now also share the committed canonical reducer. Preserve both
+checkpoints and the current working changes on integration.
+
+Q121 owns the /103 matcher/checkpoint changes, /104 signed ledger
+and /105 cash scope. RI owns the campaign and native lifecycle
+consumers, including `produce_completed_outcomes` input/clock parity.
+OMA owns binding and the profile-specific literal oracle. Q121's
+immediate-match ownership follow-up touches matching, transport,
+capability and tests in its worktree. Its owner terminal is pending
+at the pin. On an approved successor, repeat the native effective-rule, price-grid, FOK,
+checkpoint, ACC-01, outcome-boundary/funded history and affected
+RI campaign/resource/native-lifecycle controls using the matching
+wheel/profile/retention. The detached Q121-16.7 controller work
+is an additional WFO/reactive dependency to check at runtime admission.
+
+## Budget, verification and open exit gates
+
+The static checkout review used a 32 MiB incremental disk budget for
+plan, receipt and Git objects and kept the 5 GiB operational reserve.
+The inventory has zero build/test scratch, extra environments, mounted
+consumers, generated data and deletes. Byte and inode readings, exact
+retained evidence and no-deletion disposition are in the JSON. Report
+the observed filesystem delta independently of any task reclaim.
+The [cleanup phase](../../../upgrade/implement.md#oma-resource-cleanup)
+applies to every later build/test lane. Runtime budgets and
+performance tolerances use a paired existing baseline, qualified
+workload and real preflight. They remain pending until those lanes
+are admitted.
+
+The scoped source binding is ready for review. The remaining gates
+are the explicit integration baseline, installed smoke/import
+evidence, independent comparator attribution and license,
+authorized original Dynamic Grid input/reproduction, venue
+applicability evidence and integrated runtime. The source/metadata
+checkpoint records no new engine, venue, optimizer, empirical or
+release result. Restore the predecessor route/artifact by its
+retained identity if a later authorized candidate fails. Report
+the first divergence and keep every rejected or failed receipt.
