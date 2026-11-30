@@ -266,3 +266,73 @@ The filesystem delta is an observation during concurrent work.
 scopes the outstanding active recorded boundary and cold restore
 proof. Original Dynamic Grid, exact venue/comparator reference and
 broader active runtime keep their own open items.
+
+<a id="oma-01-action-d2-result"></a>
+## Action D2 — Offline recorded runtime and cold restore on /107
+
+The maintainer approved the [D2 scope](../../../upgrade/implement.md#oma-01-action-d2).
+D2 passed on OMA source `58dcde628a35325841cc042c24159d765d10cc05`,
+integration `c44340823ce7490431fb65c5243b0ad22f1eef40` and Q121 /107
+`bb3b74dfae594f21b8a58f73ca5733f31cbd102a`. The [machine receipt](oma-01-107-action-d2.json)
+binds the loaded ELF, each core artifact role, test IDs, import origin maps,
+JUnit reports, stored/raw fixture hashes and attempt logs. The successful
+/107 observations verified native API `0.4`, core ABI `0.5`, stream V2 and
+`order_recorded_cumulative_confirmation_v1`.
+
+| Role or guard | Observed exit |
+| --- | --- |
+| OMA source and /107 native | 9/9 named focused cases. 291 imported core/native origins recorded against the source tuple and native wheel. |
+| Direct /107 core wheel and /107 native | The same 9/9 cases. 291 loaded origins verified against the two archives. |
+| Sdist-derived /107 core wheel and /107 native | The same 9/9 cases. 291 loaded origins verified against the two archives, with a separate install and provenance for this role. |
+| Direct /107 core with predecessor /106 ELF | Component, envelope and empty recorded stream each returned `MISSING_NATIVE_CAPABILITY`. Owner factory and batch calls were zero. |
+
+Three fresh processes restored the exact sealed packets with verified
+caller state and imported files. The receipt records the client frontiers
+emitted after each restore.
+
+| Packet | Client frontiers | Inherited / suffix original fills |
+| --- | --- | --- |
+| `preceding-fill` | `[13, 14, 15, 22]` | 3 / 0 |
+| `current-undelivered` | `[14, 15, 22]` | 3 / 0 |
+| `current-corrected` | `[]` | 3 / 0 |
+
+All three ended with one zero-delta confirmation `[12, 13, 15, 0]`,
+one authorized correction, quote/base balances of 97,980 and 200 with
+zero reserve, and report fee counts `[10, 10, 10, -10]`. The focused
+controls also checked the original 96,970 quote and 300 base, duplicate
+confirmation and refusal when the target or attached financial fact is
+invalid.
+
+The first attempt stopped after the OMA probe advanced an already completed
+native chunk. The driver restores the saved completion bit and rejects
+that call. The producer harness reads the result directly for this packet.
+The continued probe verified an absent pending decision, healthy finalization
+and the same exact result at generation zero on the completed chunk. It then
+ran the sdist-derived and predecessor roles. The first stop, log and machine
+receipt remain sealed as `INCOMPLETE`. The joined exit uses seven successful
+fresh processes, with zero repetitions of completed checks.
+
+Execution used one worker and 58.807 seconds across the two timed invocations.
+Peak child RSS was 271,314,944 bytes, peak allocated scratch was 38,633,472
+bytes, and both lanes initially retained 671,744 allocated bytes of supporting
+evidence at measurement. The host PID, FD and map checks cleared all five
+disposable target generations. The final cleanup rechecked 57 protected
+paths, and both scratch roots are absent. Immediate filesystem observations
+across the five removals totaled +182,685,696 available bytes. Entry to final
+exit on the shared filesystem went from 15,846,801,408 to 15,837,933,568
+available bytes and from 5,650,251 to 5,650,138 free inodes. A rerun requires
+a fresh offline install.
+
+**Owner review.** The named /107 recorded runtime and cold cuts are closed.
+Q121 sealed /108 `d0c44df61c159d778f53349b2227f4ab62b96016` while D2 ran.
+Its working cumulative correction contract touches recorded ingress, the
+live reserve and fee transaction, checkpoint and action attribution. RI
+authenticated producer evidence and custody by `7da971ad14f413a1b000ed80ae681aac5225c669`.
+Its static composition receipt at `fc149e55db8a2d3fa0f84c443609c5bef9f58956`
+validates source and plan identities. RI runtime and restore qualification
+for that candidate remain separate gates.
+Q121 owns these execution semantics, OMA the feasibility tests and RI the
+consumer evidence. D2 qualifies /107. General restore, broader profiles,
+original Dynamic Grid, venue and Nautilus source authority and OMA-02 remain
+open. [Proposed Action E](../../../upgrade/implement.md#oma-01-action-e)
+reviews the /108 intersection and prepares the remaining owner decisions.
