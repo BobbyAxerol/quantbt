@@ -64932,6 +64932,27 @@ qualification remain open. Phase 7 has advance approval.
 [Phase report](../docs/upgrades/ri/ri-full-closure-p06-crossfit.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p06-crossfit.json)
 
+**Phase 6 registered chronological calibration admission.** Step 28
+and `V12-18`, `V12-19`, `V12-20` cover the existing Research reader
+on exact /114 `db48aaa`. Freeze the paired 12-market generator,
+128 seed identities, null, weak, strong and dominant cells, full
+oracle, thresholds and three-role budget before the first outcome.
+Run the public retained-outcome route for every registered path,
+with an independent integer/fraction oracle and exhaustive null
+enumeration for the fixed synthetic model. Hold original market,
+policy, WFO and independent outcome gates at their recorded scope.
+RI owns test and diagnostics. Q121 owns the in-flight product
+expiry and action-receipt changes. OMA owns its separate cash-spot
+binding. The scopes meet at public execution and research contracts
+and have disjoint changed code. Use one worker, a 5 GiB reserve,
+64 MiB private staging, 2 MiB retained, 768 MiB RSS and 180 seconds
+per role. Only disposable installs, tests, caches and fixtures
+staged in the private tmpfs can be retired. Preserve logs, wheels,
+registration, oracles and cleanup receipts. The local diagnostic
+never dispatches accounts, native work, replays or independent looks.
+[Frozen registration](../docs/upgrades/ri/ri-crossfit-calibration-registration.json) ·
+[Cross-fit guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s06)
+
 <a id="ri-full-closure-p07"></a>
 #### Phase 7 — RI-09/10 APF resources, slots and route qualification
 
