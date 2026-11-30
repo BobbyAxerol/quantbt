@@ -68070,6 +68070,22 @@ the guide mapping and reader. The A01/A04/A06 original witnesses,
 full `INT-02` and `V11-01`, and final 29 signoffs remain open.
 [Binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-107.json)
 
+**Phase 1 /108 working cumulative correction handoff.** RI
+authenticated Q121 `d0c44df`, four Python and six Rust changes, the
+new native ELF and the exact core artifacts. All 230 prior test IDs
+and all 18 predecessor failure IDs pass on the three 377-case owner
+rosters. Six sealed checkpoint readbacks preserve inherited and suffix
+fills at the exact client clocks. Three mismatched native roles
+refuse the missing capability. The 540,390-entry custody projection
+preserves all 15,991 inherited gaps. RI rehashed 161 pins with zero
+staging, new financial execution or checkpoint restore. Q121 owns
+correction, working reserves and client time. RI owns the /108
+composition and affected lifecycle, attribution and cutoff checks.
+OMA remains on its admitted /107 source. The broader runtime and
+final owner gates remain open.
+[Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-working-correction-108.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-working-correction-108.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
