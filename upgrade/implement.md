@@ -61429,7 +61429,9 @@ policy-versioned opt-in. Preserve all reported actual fills and failure traces.
 <a id="oma-05"></a>
 #### OMA-05 — Portfolio margin and reachable risk
 
-**Status.** APPROVED / NOT_STARTED. Await listed dependency gates.
+**Status.** APPROVED / IN_PROGRESS for bounded synthetic gross and declared
+scenario risk on `/112`, after the OMA-02/03/04 synthetic exits.
+[Exact entry and source register](../docs/upgrades/oma/oma-05-report.md).
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and

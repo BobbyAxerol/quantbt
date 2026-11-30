@@ -1,0 +1,138 @@
+"""Check scoped portfolio-risk projections on the public native result."""
+from dataclasses import replace
+
+import pytest
+
+from quantbt.contracts._shared import ContractError
+from quantbt.core.carry import CarryBundle, CarryEvent
+from quantbt.core.financial_observations import FinancialObservationPlan
+from quantbt.core.financial_replay import FinancialCurrency, FinancialInstrument, FinancialPrice, FinancialReplayRequest
+from quantbt.core.risk import MarginParameters, RiskCommitment
+from tests.accounting_q12104.test_oma_fixed_valuation import BASIS, MINUTE, audited, execute
+
+from .support import balance, endpoint, fill, profile, public, request, scenario, schedule
+
+
+def test_declared_scenario_loss_and_explicit_borrowing_charges_reconcile():
+    req = request(instruments=(FinancialInstrument(0, "1"),), marks=(100.,),
+        opening_balances=(balance(available=1000, principal=100),), opening_positions=((0, 0, 4, 100., 0),),
+        profiles=(profile(method="scenario", margin=MarginParameters(1.3, 1., initial_addon=60., maintenance_addon=30.)),),
+        scenarios=(scenario(5, (50.,)),))
+    result, _ = public(req)
+    sample = result.portfolio_risk_snapshot(account=0, required_profile="scenario")
+    assert sample.as_of_ns == req.as_of and sample.risk_currency == 0
+    assert sample.actual.scenario_losses == ((5, 200.),)
+    assert (sample.actual.initial_margin, sample.actual.maintenance_margin) == (320., 230.)
+    assert sample.actual.economic_nav == 900. and sample.actual.liquidation_headroom == 670.
+    assert result.native.balance_counts.reshape(-1, 7)[0].tolist() == [100000, 0, 0, 10000, 0, 0, 0]
+    assert result.native.posting_count == 0
+
+
+def test_executed_partial_and_remaining_completion_subsets_are_separate(monkeypatch):
+    req = request(instruments=(FinancialInstrument(0, "1"),), marks=(1000.,),
+        opening_balances=(balance(available=100000),), opening_positions=((0, 0, 100, 1000., 0),),
+        operations=(fill(41, 0, -40, at_price=1000),),
+        commitments=(RiskCommitment(100, 0, (fill(42, 0, -20, at_price=1000),)),
+                     RiskCommitment(101, 0, (fill(43, 0, -40, at_price=1000),))))
+    result, _ = public(req)
+    import quantbt.backends.financial_replay_adapter as adapter
+    monkeypatch.setattr(adapter, "run_financial_replay", lambda *args: pytest.fail("risk views consume the retained owner"))
+    sample = result.portfolio_risk_snapshot(account=0, required_profile="gross")
+    assert sample.actual.position_lots == ((0, 60),)
+    assert sample.declared_all_completed.commitment_ids == (100, 101)
+    assert sample.declared_all_completed.values.position_lots == ((0, 0),)
+    assert [path.values.position_lots for path in sample.declared_completion_paths] == [
+        ((0, 60),), ((0, 40),), ((0, 20),), ((0, 0),)]
+    assert sample.completion_coverage == "EXACT_DECLARED_COMPLETION_SUBSETS"
+    assert sample.venue_order_inclusive_status == "UNAVAILABLE_WITHOUT_QUALIFIED_VENUE_RULE"
+    assert sample.target_projected_status == "UNAVAILABLE_WITHOUT_EXECUTABLE_TARGET_EVIDENCE"
+    assert sample.fingerprint == result.portfolio_risk_snapshot(account=0).fingerprint
+    assert result.native.position_lots.tolist() == [60]
+
+
+def test_signed_headroom_and_typed_venue_scope_guard():
+    req = request(opening_balances=(balance(available=1000),),
+        profiles=(profile(collateral=(schedule(factor=.4),),
+                          margin=MarginParameters(.2, .1, initial_floor=500., maintenance_floor=500.)),))
+    result, _ = public(req)
+    sample = result.portfolio_risk_snapshot(account=0, required_profile="gross")
+    assert sample.actual.economic_nav == 1000.
+    assert sample.actual.eligible_collateral == 400. and sample.actual.maintenance_margin == 500.
+    assert sample.actual.liquidation_headroom == -100.
+    with pytest.raises(ContractError, match="PORTFOLIO_VENUE_PROFILE_REQUIRED"):
+        result.portfolio_risk_snapshot(account=0, required_profile="venue_pm")
+    with pytest.raises(ContractError, match="PORTFOLIO_RISK_PROFILE_MISMATCH"):
+        result.portfolio_risk_snapshot(account=0, required_profile="scenario")
+    with pytest.raises(ContractError, match="PORTFOLIO_RISK_SCOPE_MISSING"):
+        result.portfolio_risk_snapshot(account=7)
+
+
+def test_stale_mark_keeps_unavailable_risk_and_prices_at_the_original_frontier():
+    req = request(instruments=(FinancialInstrument(0, "1"),),
+        marks=(FinancialPrice(100., 0, 0, maximum_age_ns=2),), opening_positions=((0, 0, 1, 100., 0),))
+    result, _ = public(req)
+    sample = result.portfolio_risk_snapshot(account=0)
+    assert sample.as_of_ns == req.as_of
+    assert sample.actual.liquidation_headroom is None and sample.actual.economic_nav is None
+    assert sample.completion_coverage == "UNAVAILABLE_OBSERVATIONS"
+    assert any("StaleMark" in issue for issue in sample.actual.issues)
+    no_risk = endpoint().simulate(financial_request=replace(req, risk_request=None))
+    with pytest.raises(ContractError, match="PORTFOLIO_RISK_REPORT_REQUIRED"):
+        no_risk.portfolio_risk_snapshot(account=0)
+
+
+@pytest.mark.parametrize("late", [False, True])
+def test_coherent_minute_spot_and_perpetual_use_one_fixed_fact_owner(late):
+    price_age = MINUTE - 1
+    events = []
+    for index, price in enumerate((110, 90, 100), start=1):
+        at = index * MINUTE
+        mark_available_at = at + 1 if late and index == 2 else at
+        events.extend((
+            CarryEvent(index * 2, "mark", (0, price_age), at, mark_available_at, 100, index, reference=str(price)),
+            CarryEvent(index * 2 + 1, "fx", (1, price_age), at, at, 101, index, reference=str(price), revision=index),
+        ))
+    interval = (MINUTE, 2 * MINUTE)
+    native_request = audited(FinancialReplayRequest((0,), (FinancialCurrency("1"), FinancialCurrency("1")), (),
+        3 * MINUTE, 0, (FinancialPrice(1., 0, 0, maximum_age_ns=4 * MINUTE),
+                       FinancialPrice(100., 0, 0, maximum_age_ns=price_age)),
+        instruments=(FinancialInstrument(0, "1"),), opening_balances=((0, 1, (1, 0, 0, 0, 0, 0, 0)),),
+        opening_positions=((0, 0, -1, 100., 0),), marks=(FinancialPrice(100., 0, 0, maximum_age_ns=price_age),),
+        carry_bundle=CarryBundle(tuple(events)), retention="audit",
+        observation_plan=FinancialObservationPlan(opening_at=0, grid_times=interval, capture_events=False)))
+    result = execute(native_request)
+    value = result.fixed_fact_valuation(native_request, sample_times_ns=interval, reporting=BASIS)
+    assert value.sampled_at_ns == (0, MINUTE, 2 * MINUTE, 3 * MINUTE)
+    assert value.economic_nav == (100., 100., None if late else 100., 100.)
+    assert value.drawdown_depth == (None if late else 0.)
+    assert result.native.posting_count == 0 and result.native.position_lots.tolist() == [-1]
+
+
+@pytest.mark.parametrize("mark,headroom", [(81., 1.9), (8000 / 99, 0.), (80., -8.)])
+def test_declared_risk_marks_produce_signed_headroom_without_changing_held_facts(mark, headroom):
+    req = request(instruments=(FinancialInstrument(0, "1"),), marks=(100.,),
+        opening_balances=(balance(available=200),), opening_positions=((0, 0, 10, 100., 0),),
+        profiles=(profile(margin=MarginParameters(.05, .01)),))
+    risk = replace(req.risk_request, frame=replace(req.risk_request.frame,
+        marks=(FinancialPrice(mark, req.as_of, req.as_of, maximum_age_ns=1),)))
+    result, _ = public(replace(req, risk_request=risk))
+    view = result.portfolio_risk_snapshot(account=0)
+    assert view.actual_price_basis == "declared_risk_frame_v1"
+    assert view.actual.liquidation_headroom == pytest.approx(headroom, abs=1e-10)
+    assert result.nav == 200. and result.native.position_lots.tolist() == [10]
+    assert result.native.posting_count == 0
+
+
+@pytest.mark.parametrize("side,cash", [(1, 89800), (-1, 109800)])
+def test_premium_accounting_is_separate_from_option_side_margin_eligibility(side, cash):
+    req = request(instruments=(FinancialInstrument(0, "1", product="premium", price_domain="nonnegative"),),
+        marks=(100.,), opening_balances=(balance(available=1000),),
+        operations=(fill(41, 0, side, at_price=100, fees=((0, 200, 7),)),))
+    result, _ = public(req)
+    view = result.portfolio_risk_snapshot(account=0, required_profile="gross")
+    assert result.native.balance_counts.reshape(-1, 7)[0, 0] == cash
+    assert view.actual.economic_nav == 998.
+    assert view.actual.position_lots == ((0, side),)
+    assert view.actual.initial_margin == 20.
+    with pytest.raises(ContractError, match="PORTFOLIO_VENUE_PROFILE_REQUIRED"):
+        result.portfolio_risk_snapshot(account=0, required_profile="venue_pm")
