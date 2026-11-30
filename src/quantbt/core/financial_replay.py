@@ -23,6 +23,7 @@ RECORDED_FILLED_TERMINAL_CAPABILITY = "order_recorded_filled_terminal_frontier_v
 MODELED_IMMEDIATE_MATCH_CAPABILITY = "order_modeled_immediate_match_frontier_v1"
 DEPTH_QUOTE_FOK_CAPABILITY = "order_depth_quote_fok_residual_v1"
 DEPTH_DEFINITION_EPOCH_CAPABILITY = "order_depth_definition_epoch_v1"
+MODELED_PRICE_GRID_RESERVE_CAPABILITY = "order_modeled_price_grid_reserve_v1"
 
 
 @dataclass(frozen=True, slots=True)
@@ -203,6 +204,13 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
         from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
         require_native_boundary(BoundaryHandshakeV1(
             required_capabilities=(DEPTH_QUOTE_FOK_CAPABILITY, DEPTH_DEFINITION_EPOCH_CAPABILITY)), native)
+    if orders is not None and request.admission == "model_proposal" and any(
+        rule.binding.upper_price_ticks is not None
+        and rule.binding.upper_price_ticks % rule.price_tick_multiple for rule in orders.definition_events
+    ):
+        from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
+        require_native_boundary(BoundaryHandshakeV1(
+            required_capabilities=(MODELED_PRICE_GRID_RESERVE_CAPABILITY,)), native)
     if orders is not None and (recorded_orders or any(op.kind == "correction" for op in request.operations)):
         from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
         # Runtime capability checks leave the original envelope and retained

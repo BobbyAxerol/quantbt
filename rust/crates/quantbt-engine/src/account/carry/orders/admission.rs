@@ -277,12 +277,9 @@ impl CarrySessionV1 {
         {
             return Ok(Some("POST_ONLY_STYLE_TIF_UNSUPPORTED"));
         }
+        let multiple = self.order_execution.as_ref().expect("order owner")
+            .price_tick_multiples[&order.place.symbol];
         if let OrderStyleV1::Limit { price_ticks } = order.place.style {
-            let multiple = self
-                .order_execution
-                .as_ref()
-                .expect("order owner")
-                .price_tick_multiples[&order.place.symbol];
             if price_ticks % multiple != 0 {
                 return Ok(Some("PRICE_TICK_GRID"));
             }
@@ -292,7 +289,7 @@ impl CarrySessionV1 {
                 return Ok(Some("PRICE_BAND"));
             }
         }
-        order.reserve_price_ticks = match (
+        let upper_bound = match (
             order.place.side,
             order.place.style,
             binding.upper_price_ticks,
@@ -308,6 +305,18 @@ impl CarrySessionV1 {
             }
             _ => return Ok(Some("UNBOUNDED_ORDER_PRICE")),
         };
+        // A price band can end between tradable ticks. Quantity, margin and
+        // fee reserves all use the highest executable price inside the band.
+        order.reserve_price_ticks = if self.mode == FinancialAdmissionV1::ModelProposal {
+            upper_bound - upper_bound % multiple
+        } else {
+            upper_bound
+        };
+        if order.reserve_price_ticks <= 0
+            || binding.lower_price_ticks.is_some_and(|lower| order.reserve_price_ticks < lower)
+        {
+            return Ok(Some("NO_TRADABLE_PRICE_IN_BAND"));
+        }
         let lots = self.demand_lots(
             order,
             order.reserve_price_ticks,
@@ -359,6 +368,18 @@ impl CarrySessionV1 {
             return Ok(Some("POST_ONLY_WOULD_TAKE"));
         }
         Ok(None)
+    }
+
+    pub(in crate::account::carry) fn validate_modeled_price_grid_checkpoint(&self) -> FinancialResult<()> {
+        if self.mode == FinancialAdmissionV1::ModelProposal
+            && let Some(state) = &self.order_execution
+            && state.orders.iter().any(|(_, order)| order.lifecycle.lifecycle().is_working()
+                && state.price_tick_multiples.get(&order.place.symbol).is_none_or(|&multiple|
+                    multiple <= 0 || order.reserve_price_ticks <= 0 || order.reserve_price_ticks % multiple != 0))
+        {
+            return Err(FinancialErrorV1::InvalidInput("modeled working order has an off-grid reservation price"));
+        }
+        Ok(())
     }
 
     pub(super) fn order_completion_proposal(

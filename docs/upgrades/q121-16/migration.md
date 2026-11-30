@@ -1,5 +1,15 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native modeled reserve price grid /102
+
+Use a native wheel declaring `order_modeled_price_grid_reserve_v1` for a
+modeled order definition whose upper limit falls between tradable ticks. A
+checkpoint before affected order admission can continue with the corrected
+reserve. If a checkpoint contains a working modeled order with an off-grid
+reserve price, resume from a checkpoint before that admission and replay the
+original suffix for requalification. Keep the original historical audit.
+[Report](NATIVE_MODELED_PRICE_GRID_RESERVE_REPORT.md) and [result](native_modeled_price_grid_reserve_result.json).
+
 ## Imported native V6 funding discharge /101
 
 Restore affected V6 imports using the original sealed receipt prefix and

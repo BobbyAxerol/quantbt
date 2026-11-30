@@ -1,5 +1,13 @@
 # Current OHLCV execution and reporting matrix
 
+## Native modeled reserve price grid /102
+
+The event-driven native orders audit profile uses the active trading grid
+for modeled admission and cash reserves. IOC partials retain their actual
+prices and fees under isolated and pooled cross. The declared direct risk
+frame and the opt-in committed stream report expose their respective FX basis.
+[Report](NATIVE_MODELED_PRICE_GRID_RESERVE_REPORT.md) and [result](native_modeled_price_grid_reserve_result.json).
+
 ## Imported native V6 funding discharge /101
 
 The explicit recorded-orders audit profile preserves native checkpoint

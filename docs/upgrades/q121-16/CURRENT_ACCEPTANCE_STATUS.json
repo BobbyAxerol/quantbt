@@ -11740,6 +11740,19 @@
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
+  "native_modeled_price_grid_reserve": {
+    "core_sdist_sha256": "8be07d82141054c18a87a9e6730dc40df347df1a95a3ba6af1f0d73f5a58a6c3",
+    "core_wheel_sha256": "c6ed3edf7e140f5bfe6a8e4f61eb6bbf9076dbd306050f0c03a7ce8865d32f80",
+    "full_inherited_custody_passed": false,
+    "native_elf_sha256": "b48e5a6e704bce8e15f6a436bbb511c682c61992a6197f661df053aa5da99332",
+    "native_wheel_sha256": "b2918e57bf6e17d57d6fcf4cc672148860c9e09c61660f535c49787a07d859ab",
+    "report": "docs/upgrades/q121-16/NATIVE_MODELED_PRICE_GRID_RESERVE_REPORT.md",
+    "result": "docs/upgrades/q121-16/native_modeled_price_grid_reserve_result.json",
+    "result_sha256": "f0e2834a59f9c0bf848297ecf9947416a37d5dff34047b30dbec73378eec8a9c",
+    "scope": "SCOPED_NATIVE_MODELED_PRICE_GRID_RESERVE_PASS",
+    "terminal_required": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/native-maintenance-price-grid-102/exit-custody.json",
+    "whole_requested_program_complete": false
+  },
   "native_modeled_settlement_reprice": {
     "actual_cash_at_cut": 1043,
     "actual_payout_payment_and_funding_history_immutable": true,

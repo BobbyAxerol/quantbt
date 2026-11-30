@@ -323,6 +323,7 @@ impl CarrySessionV1 {
         }
         if let Some(order) = &self.order_execution {
             order.validate_durable_checkpoint(&self.account)?;
+            self.validate_modeled_price_grid_checkpoint()?;
             self.validate_modeled_immediate_checkpoint()?;
             self.validate_depth_definition_checkpoint()?;
             self.validate_depth_quote_fok_checkpoint()?;

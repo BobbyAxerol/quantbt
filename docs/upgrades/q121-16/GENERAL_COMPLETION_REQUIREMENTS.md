@@ -572,3 +572,12 @@ the scoped closed-action denominator, fees and native available cash under
 isolated and pooled cross. The detached-history guard requires dispatch
 evidence before it reports closed-action metrics.
 [Report](IMPORTED_V6_FUNDING_DISCHARGE_REPORT.md) and [result](imported_v6_funding_discharge_result.json).
+
+### Native modeled reserve price grid /102
+
+The named controls advance R2, R4, R5, R6, R7, R8 and R10. Both margin laws
+exercise the same partial fills, position journals, fees and updated FX.
+Tradable price bands determine admissible fee bounds, including when an
+exchange price cap lies between two ticks. The other general requirements
+retain their open status.
+[Report](NATIVE_MODELED_PRICE_GRID_RESERVE_REPORT.md) and [result](native_modeled_price_grid_reserve_result.json).

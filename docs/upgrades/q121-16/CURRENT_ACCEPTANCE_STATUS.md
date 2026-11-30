@@ -1,5 +1,13 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native modeled reserve price grid /102
+
+Modeled admission uses the highest executable tick inside the current
+price band for fee, quantity and reserve calculations. The isolated and
+pooled-cross controls reconcile two authorized IOC reductions, an ordinary
+market purchase and a band with no tradable tick.
+[Report](NATIVE_MODELED_PRICE_GRID_RESERVE_REPORT.md) and [result](native_modeled_price_grid_reserve_result.json).
+
 ## Imported native V6 funding discharge /101
 
 An old sealed V6 import can report the original zero-booking funding dispatch

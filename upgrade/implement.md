@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native modeled reserve price grid /102.**
+Use the last tradable tick inside the active band for modeled admission.
+Verify committed FX, per-fill fees and actual IOC and market settlement on
+independent physical accounts under both margin laws. Exercise supported
+predecessor restore and the explicit old-reserve rejection.
+[Report](../docs/upgrades/q121-16/NATIVE_MODELED_PRICE_GRID_RESERVE_REPORT.md)
+and [result](../docs/upgrades/q121-16/native_modeled_price_grid_reserve_result.json).
+
 **Imported native V6 funding discharge /101.**
 Restore an original sealed import and checkpoint under both margin laws.
 Recover the original zero-booking dispatch from the matching predecessor
