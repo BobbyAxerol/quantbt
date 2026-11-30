@@ -68846,6 +68846,17 @@ Step 58, original evidence and the final gates remain separate.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-batch-114.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-batch-114.json)
 
+**Phase 1 /114 current guide binding.** Steps 1–5 bind 31 guide
+operations, 40 V1.1 requirements and 16 historical findings to
+47 definitions in 29 modules on exact candidate `db48aaa`.
+The source check binds both batch classes and automatic
+requirements in component and typed envelopes. Existing opt-in
+single-correction negotiation retains its prior contract. The
+installed evidence also binds the four APF column controls.
+A01, A04, A06, `INT-02` and `V11-01` retain the original
+evidence gates. RI made zero financial or independent dispatches.
+[Guide binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-114.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
