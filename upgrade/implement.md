@@ -67489,6 +67489,16 @@ signoffs remain open.
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-storage-recovery-99-continuation.json) ·
 [Build and test cleanup](../docs/BUILD_TEST_CLEANUP.md)
 
+**Phase 12 deeper build and test-image storage sweep.** Consolidated
+48 further closed core-wheel pairs and four three-role PNG groups.
+The measured window recovered 119,889,920 bytes and 56 inodes.
+All 108 evidence paths and 105 additional pins rehashed. Original
+data and archived evidence remain under their owners. Docker reported
+zero build cache and a container reference for every listed image.
+Q121 /100 remains a separate terminal handoff; RI owns this cleanup.
+[Report](../docs/upgrades/ri/ri-storage-wheel-test-image-sweep-99.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-storage-wheel-test-image-sweep-99.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
