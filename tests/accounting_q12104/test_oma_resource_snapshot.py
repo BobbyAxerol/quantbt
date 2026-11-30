@@ -6,7 +6,10 @@ from quantbt import QuantBTEndpoint
 from quantbt.contracts._shared import ContractError
 from quantbt.core.financial_observations import FinancialObservationPlan
 from quantbt.core.financial_replay import FinancialCurrency, FinancialOperation, FinancialPrice, FinancialReplayRequest
+from quantbt.core.financial_transport import FinancialExecutionRequestV1
+from quantbt.core.risk import MarginParameters
 from tests.accounting_q12104.test_public_observation_history import request as priced_account
+from tests.q12116.test_recorded_gross_margin_native import request as risk_request, simulate as simulate_risk
 
 
 def endpoint():
@@ -73,3 +76,39 @@ def test_unavailable_mark_negative_equity_and_absent_history_are_separate():
     assert (snapshot.e_econ, snapshot.e_econ_status, snapshot.wallets[0].available) == (-200., "NEGATIVE", -200)
     with pytest.raises(ContractError, match="RESOURCE_HISTORY_REQUIRED"):
         endpoint().simulate(financial_request=replace(negative, observation_plan=None)).resource_snapshot(account=0)
+
+
+@pytest.mark.parametrize("law,stale,expected", [("isolated", False, "QUALIFIED_PHYSICAL_GROSS"),
+    ("cross", False, "POOL_REQUIREMENTS_ARE_SEPARATE"), ("isolated", True, "ACTUAL_GROSS_RISK_UNAVAILABLE")])
+def test_terminal_resource_risk_uses_actual_native_scope_and_price_clock(law, stale, expected):
+    component = risk_request(law, 2, stale=stale).financial
+    request = FinancialExecutionRequestV1(financial=replace(component,
+        observation_plan=FinancialObservationPlan(opening_at=0, grid_times=(5, 10))))
+    result = simulate_risk(request)
+    early = result.resource_snapshot(account=0, observation=0, include_risk=True)
+    last = result.resource_snapshot(account=0, include_risk=True)
+    assert early.risk.status == "TERMINAL_ACTUAL_RISK_REQUIRED" and early.risk.e_liq is None
+    assert last.risk.status == expected and last.risk.profile_revision == 1
+    assert last.wallets[0].available == 128 and last.wallets[0].currency == 1
+    if law == "cross":
+        assert last.risk.margin_pool == 77 and last.risk.e_collateral == -36
+        assert last.risk.e_admit is None and last.risk.liquidation_headroom is None
+    elif stale:
+        assert last.risk.e_liq is None and last.risk.liquidation_ratio is None
+    else:
+        assert last.e_econ == -36 and last.risk.e_collateral == -36
+        assert (last.risk.e_admit, last.risk.e_liq, last.risk.initial_requirement,
+                last.risk.maintenance_requirement, last.risk.liquidation_headroom) == (-36, -36, 18, 9, -45)
+        assert last.risk.liquidation_ratio == -4 and last.risk.ratio_status == "VALID"
+
+
+def test_zero_maintenance_is_a_distinct_ratio_case():
+    component = risk_request("isolated", 2, stale=False).financial
+    risk = component.order_bundle.initial_risk
+    profiles = tuple(replace(item, margin=MarginParameters(0., 0.)) for item in risk.profiles)
+    orders = replace(component.order_bundle, initial_risk=replace(risk, profiles=profiles))
+    request = FinancialExecutionRequestV1(financial=replace(component, order_bundle=orders,
+        observation_plan=FinancialObservationPlan(opening_at=0)))
+    values = simulate_risk(request).resource_snapshot(account=1, include_risk=True).risk
+    assert (values.e_liq, values.maintenance_requirement, values.liquidation_headroom) == (510, 0, 510)
+    assert values.liquidation_ratio is None and values.ratio_status == "ZERO_REQUIREMENT"

@@ -49,10 +49,10 @@ class NativeFinancialReplayResult:
     def nav(self):
         return self.native.nav
 
-    def resource_snapshot(self, *, account, observation=-1):
+    def resource_snapshot(self, *, account, observation=-1, include_risk=False):
         """Read one account from the exact retained financial observation owner."""
         from ..core.financial_resource_views import financial_resource_snapshot
-        return financial_resource_snapshot(self, account=account, observation=observation)
+        return financial_resource_snapshot(self, account=account, observation=observation, include_risk=include_risk)
 
     def fixed_fact_valuation(self, original_request, *, sample_times_ns, reporting):
         """Project retained valuations and exact capital marks over a nested grid."""
