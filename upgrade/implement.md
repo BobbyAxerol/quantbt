@@ -67499,6 +67499,13 @@ Q121 /100 remains a separate terminal handoff; RI owns this cleanup.
 [Report](../docs/upgrades/ri/ri-storage-wheel-test-image-sweep-99.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-storage-wheel-test-image-sweep-99.json)
 
+**Final fixture-cache cleanup.** After Q121 /100 published, RI used
+the new custody index to retire one byte-for-byte reproducible QMS
+bytecode file and five inactive pytest cache files from a closed
+Mode 5 native gate. This recovered 53,248 observed bytes and ten
+inodes, with 27 protected source, receipt and log hashes verified.
+[Machine receipt](../docs/upgrades/ri/ri-storage-fixture-cache-followup-100.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
