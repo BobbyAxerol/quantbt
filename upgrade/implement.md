@@ -64186,6 +64186,36 @@ A06, `INT-02`, `V11-01` and 29 signoffs remain open.
 [Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-95.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-95.json)
 
+<a id="ri-full-closure-p01-handoff-direct-and-fx-97"></a>
+**Phase 1 direct receipt and imported FX handoff admission.** Advance
+steps 1–5 on RI `91e9683`. Confirm Q121 `049f39e` direct position
+receipts and its successor `dc38f79` imported FX fixing lineage, in
+that order. Compare source paths, symbols, outcome and cutoff contracts.
+Q121 owns the shared native V6 result and carried FX lineage. RI owns
+the affected attribution and report checks. Bind exact source to the
+producer wheels and sdists, native, qualification and cold receipts,
+and project both custody deltas on the admitted previous index. The
+synthetic direct-position control adds scope beside A04. The original
+corrective exit and venue feedback witnesses retain their gates.
+Use one worker, 768 MiB RSS, 180 seconds, 4 MiB retained metadata,
+5 GiB reserve and zero build, install or test scratch. The producer
+precedes RI in the isolated Phase 12 candidate. Final release,
+originals, new replay and holdout retain their owners and gates.
+[Baseline and regressions guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s01) ·
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+**Phase 1 handoff exit.** Authenticated two sequential owner
+checkpoints, their exact source and core artifacts, the unchanged
+native wheel, source and installed JUnit results, and both sets of
+cold predecessor packets. The custody chain grows from 539,110 to
+539,283 paths with no removals and all 15,991 external gaps retained.
+The zero-scratch verifier checked 192 hashes twice. A01, original
+A04 and A06, the full INT-02 and V11-01 gates and 29 owner signoffs
+remain open. The affected Phase 12 composition now uses `dc38f79`
+with the RI selected-interval growth source checkpoint.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-direct-and-fx-97.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-direct-and-fx-97.json)
+
 **Phase 1 binding requalification admission on /81.** Continue step 3
 and prepare the step 58 candidate binding on RI `e50f948` and Q121
 terminal `5769c1e`. Verify source symbols in both exact offline
