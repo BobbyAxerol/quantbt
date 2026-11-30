@@ -68979,6 +68979,34 @@ and contract overlap, owners, ordering and affected tests
 before shared changes, synchronization or commit.
 [Branch snapshot, guide map and OMA session prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
 
+<a id="quantbt-parallel-oma-handoff-119"></a>
+**Coordination checkpoint through Q121 /119.** Producer
+`9b72c21047ca31b3e770733f15a966af27998471` is sealed. Its working
+/120 changes span Rust/Python transport, recorded funding and
+transfer receipts, regression fixtures, docs and the Q121 plan.
+RI pre-update HEAD `fc3295d6223e983ed5abac0a2cba7a8fd40531e9`
+registers /119 composed source and installed evidence. OMA
+`867e8c6a9484adbffcb99d82d4cfc7f2d57a4801` retains its approved
+/112 foundation and the proposed OMA-06 W1–W7 gate. Use the
+existing OMA worktree for continuation and Q121 /119 for producer
+impact review. Sync, fresh validation outside the approved phase,
+and delivery decisions remain separate.
+
+The Q121–RI and Q121–OMA plan dry merges have zero conflict hunks,
+including the Q121 working plan. RI–OMA has one append hunk and
+one guide attribute hunk. A section-based dry resolution preserves
+all three plan areas, both guide attributes and the source guide
+hashes. Q121's untracked RI guide has the same bytes as RI's tracked
+guide. The shared `reduce_ledger` hunk joins textually. Review the
+received/actual account state, both participants of a transfer,
+receipt and expiry clocks, and OMA risk/admission under the
+appropriate owner even when the edited paths are disjoint. Q121
+seals shared producers first; RI and OMA recheck their affected
+readers, route/restore and policy oracles on the approved tuple.
+Record the refreshed worktree checkpoint, agreement and test
+roster before the next shared edit, sync or commit.
+[Current parallel handoff, guide map and OMA prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
 **Phase 1 /113 single working spot correction handoff.** RI
 authenticates sealed Q121 `44d21cc`, its /112 parent, 17 changed Git
 paths, exact core wheels and sdist, and the native wheel and ELF.
