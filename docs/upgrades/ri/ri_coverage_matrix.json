@@ -3083,6 +3083,46 @@
         "current_regressions_per_role.sdist-wheel": 230
       },
       "level": "REUSE"
+    },
+    "q121-96-ri-installed-percentile": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-percentile-package-96.json",
+      "receipt_sha256": "757d90d4cd980c73324054ff179af945149568d9f6cb16dbb992aa77458f9edb",
+      "source_artifact_pins": {
+        "source": "56e41d326a4a5339c0cee6d52456541653c61985",
+        "tree": "a18bfc485638677fc8b701ebe14470ab2c649800",
+        "q121": "45817efba6ff64a4519d95c1b29617b57080420b",
+        "artifacts": {
+          "wheel": "974facc716de06940fa85c42eb7d142cb35c8e5a6891428e1f8b7127a29279e1",
+          "sdist": "d17da7512be3b74afb1a6185dd75028542c808ddb2b3d9b0942e8927ee382d98",
+          "sdist-wheel": "974facc716de06940fa85c42eb7d142cb35c8e5a6891428e1f8b7127a29279e1"
+        }
+      },
+      "path": "RI-12 composed source, direct offline wheel and wheel rebuilt from sdist",
+      "contract_profile": "Past-only percentile reference budget and exact output without pruning",
+      "data_role": "Synthetic provider and depth controls and exact retained package identities",
+      "oracle": "Identical canonical reports, exact cap and retained prior membership on all roles",
+      "observed": "Sparse, missing and delayed cases pass on the current /96 tuple and depth, APF and export parity holds.",
+      "exact_receipt_pointers": {
+        "status": "LOCAL_PERCENTILE_BUDGET_AND_DEPTH_ON_96_QUALIFIED",
+        "unchanged_core_members": 820,
+        "native_and_apf_parity_to_95": true,
+        "mixed_refusals_equal": true,
+        "depth_replenishment_ledger.lots_consumed": 9,
+        "holdout_looks": 0,
+        "cleanup.remaining_scratch_bytes": 0,
+        "pyarrow_codec.member_files": 753,
+        "final_signoffs_open": 29,
+        "tests.source.ri_passed": 236,
+        "tests.source.q121_passed": 21,
+        "tests.source.parquet_passed": 1,
+        "tests.wheel.ri_passed": 236,
+        "tests.wheel.q121_passed": 21,
+        "tests.wheel.parquet_passed": 1,
+        "tests.sdist-wheel.ri_passed": 236,
+        "tests.sdist-wheel.q121_passed": 21,
+        "tests.sdist-wheel.parquet_passed": 1
+      },
+      "level": "SCOPED"
     }
   },
   "requirements": [
@@ -3389,7 +3429,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "follow-on-provider-vintages"
+        "follow-on-provider-vintages",
+        "q121-96-ri-installed-percentile"
       ],
       "open_items": {
         "owners": [
@@ -3399,7 +3440,8 @@
           "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open."
         },
         "prior_open_receipts": [],
-        "frozen_provider_scope": "Exact midranks, same-time availability and one fixed-grid recipe qualify. Additional registered provider bases remain open."
+        "frozen_provider_scope": "Exact midranks, same-time availability and one fixed-grid recipe qualify. Additional registered provider bases remain open.",
+        "installed_percentile_budget_scope": "Exact byte limits qualify for registered sparse, missing and delayed percentile histories. Broader provider populations and workload resource limits remain open."
       }
     },
     {
@@ -9363,7 +9405,8 @@
         "q121-94-ri-catalog-buffer-lifetime",
         "q121-94-ri-catalog-full-core-roster",
         "q121-94-ri-apf-index-budget",
-        "q121-95-ri-installed-depth-apf"
+        "q121-95-ri-installed-depth-apf",
+        "q121-96-ri-installed-percentile"
       ],
       "open_items": {
         "owners": [
@@ -9390,7 +9433,8 @@
         "catalog_raw_buffer_scope": "Both installed formats qualify the named raw-input allocation. Wider parsed-memory and workload gates stay open.",
         "catalog_core_roster_scope": "The 209-case source and both offline core rosters qualify on the catalog successor. Exact native and full public workload admission retain their own gates.",
         "apf_index_budget_scope": "Qualified on the named local source path. Installed and broader workload evidence remain open.",
-        "installed_apf_index_scope": "The exact APF byte cap, report parity and optional Parquet export qualify in both offline distributions. Broader current public workloads remain open."
+        "installed_apf_index_scope": "The exact APF byte cap, report parity and optional Parquet export qualify in both offline distributions. Broader current public workloads remain open.",
+        "installed_percentile_budget_scope": "Exact byte limits qualify for registered sparse, missing and delayed percentile histories. Broader provider populations and workload resource limits remain open."
       },
       "guide_gate": "P1"
     },

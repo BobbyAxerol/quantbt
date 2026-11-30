@@ -66880,6 +66880,45 @@ CI, merge and publication each retain their separate approval.
 [Delivery register report](../docs/upgrades/ri/ri-full-closure-p12-review-register-95.md) ·
 [Machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-95.json)
 
+**Phase 12 /96 percentile successor admission.** Compose Q121
+`45817ef` first and RI `545879e` second, with only disjoint changes
+in the shared plan. The expected core package delta from /95 is the
+percentile provider. Q121 owns the unchanged native definition epoch
+and the signed replenishment control. RI owns the provider and the
+composed consumers. Rebuild the direct wheel and the wheel from
+sdist offline. Repeat the /95 RI roster with the percentile module,
+both existing Q121 depth modules and the selected /96 replenishment
+control on synchronized source and both installed wheels. Verify
+unchanged public APF and depth controls, the prior mixed-native
+refusals and the existing optional Parquet case on each exact role.
+Use one worker, 768 MiB RSS, 240 seconds per command, up to 104 MiB
+peak including 12 MiB retained for the core stage, and a 5 GiB reserve.
+Admit the separate serial PyArrow stage at 192 MiB after retiring
+the core/native scratch. Inventory exact isolated Git/source/build,
+staging, consumer, pytest and cache roots. Preserve exact artifacts,
+failed and passing controls and host-checked cleanup receipts.
+The original owner evidence and separate delivery approvals stay
+open.
+[Phase 3 source receipt](../docs/upgrades/ri/ri-full-closure-p03-percentile-budget-95.md) ·
+[Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+<a id="ri-full-closure-p12-percentile-package-96"></a>
+**Phase 12 /96 percentile successor exit.** Candidate `56e41d3`
+passes 236 RI, 21 Q121 depth and one optional Parquet case on
+each exact role. The wheels match byte for byte and only the
+percentile provider changed from /95. The appended /96 case
+reproduces the owner replenishment ledger. All earlier depth,
+mixed-native and APF controls agree, and the exact plan passes
+5,573 link and 1,853 anchor checks. The final Parquet role qualifies
+after retirement of one Flight-only dependency copy. Its 25 mapped
+ELFs match the exact wheel. Thirteen cleanup intervals observed
+388,583,424 bytes returned, and the last retirement reverified 129
+pins with zero scratch. Steps 56–58 gain scoped evidence. The matrix
+verifies 216 requirements, 98 receipts and 499 assertions. The 29
+signoffs and separate owner decisions remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-percentile-package-96.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-percentile-package-96.json)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
@@ -67007,6 +67046,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 12 /94 catalog candidate core roster](../docs/upgrades/ri/ri-full-closure-p12-catalog-core-roster-94.md) ·
 [Phase 12 /95 installed depth and Parquet](../docs/upgrades/ri/ri-full-closure-p12-installed-95.md) ·
 [Phase 12 /95 delivery register with /96 custody](../docs/upgrades/ri/ri-full-closure-p12-review-register-95.md) ·
+[Phase 12 /96 installed percentile and depth](../docs/upgrades/ri/ri-full-closure-p12-percentile-package-96.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
@@ -67172,14 +67212,21 @@ affected source, native and two installed consumers. Q121 owns
 admission and restoration at the shared `native_financial_module`
 boundary. RI owns the composed checks, APF and optional export. The
 shared plan edits are disjoint. Q121 /96 `45817ef` carries the /95
-producer artifacts forward with an additional owner ledger witness
-and identical packaged code. Final owner acceptance still depends
-on the eligible frozen tuple and evidence.
+native producer artifacts forward. RI candidate `56e41d3` qualifies
+the signed replenishment ledger and percentile budget on exact
+source and both installed roles. The parallel Q121 work changes
+`collect_action_receipts`, a Phase 1 source binding, and exercises
+direct V6 reduction and restore through the shared
+`NativeFinancialStreamSessionV2` boundary. Q121 owns that checkpoint,
+which lacks a producer terminal. RI owns the source-binding and
+composed consumer reruns after a new terminal. Final owner acceptance
+still depends on the eligible frozen tuple and evidence.
 [Full /94 qualification](../docs/upgrades/ri/ri-full-closure-p12-installed-94.md) ·
 [Catalog-only qualification](../docs/upgrades/ri/ri-full-closure-p12-catalog-buffer-package-94.md) ·
 [Broader core roster](../docs/upgrades/ri/ri-full-closure-p12-catalog-core-roster-94.md) ·
 [Phase 1 /95 handoff](../docs/upgrades/ri/ri-full-closure-p01-handoff-95.md) ·
 [Phase 12 /95 qualification](../docs/upgrades/ri/ri-full-closure-p12-installed-95.md) ·
+[Phase 12 /96 qualification](../docs/upgrades/ri/ri-full-closure-p12-percentile-package-96.md) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
 #### 1. Original evidence and archive custody — 4 steps
