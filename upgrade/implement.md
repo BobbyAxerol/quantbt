@@ -67342,6 +67342,32 @@ remain due, along with mandatory originals and 29 signoffs.
 [Source report](../docs/upgrades/ri/ri-full-closure-p12-source-transfer-fx-99.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-source-transfer-fx-99.json)
 
+<a id="ri-full-closure-p12-sdist-transfer-fx-99"></a>
+**Phase 12 transfer FX /99 sdist admission.** Rehydrate the verified
+source of `2fbb357` from the retained parent-relative pack and
+build its exact source distribution with the original offline
+setuptools backend. Compare archive members with the candidate
+source, package metadata and unaffected /97 members. RI owns
+composition and archive integrity. Q121 owns transfer economics.
+Budget one worker, 768 MiB RSS, 90 seconds per stage, 25 MiB
+incremental and at most 4 MiB retained over a 5 GiB reserve.
+The only scratch roots are the temporary Git objects, source
+staging and backend temporary directory. Retain the pack, source
+distribution, logs and hashes. Standard wheel consumers and
+Parquet remain due.
+[Composed source](#ri-full-closure-p12-source-transfer-fx-99) ·
+[Build and test cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
+**Phase 12 transfer FX /99 sdist exit.** The standard offline
+backend produced the exact candidate archive. All 823 package
+members and five metadata documents match the staged source.
+Cleanup removed three registered scratch roots, reverified 15
+pins, and reclaimed 13,295,616 bytes over its interval. Retained
+the exact source archive and build logs. Standard direct and
+sdist-rebuilt wheel checks and Parquet remain open.
+[Sdist report](../docs/upgrades/ri/ri-full-closure-p12-sdist-transfer-fx-99.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-sdist-transfer-fx-99.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
