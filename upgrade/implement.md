@@ -64267,6 +64267,39 @@ owns the final `INT-02` and `V11-01` binding. All 29 signoffs stay open.
 [Binding report](../docs/upgrades/ri/ri-full-closure-p01-bindings-87.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-87.json)
 
+**Phase 1 /95 source and regression binding admission.** Continue
+steps 3–5 on RI `2111b18`, Q121 `1f159c5` and installed candidate
+`3e0fec2`. Q121 /96 `45817ef` owns the new depth replenishment
+witness and keeps the same packaged source and native artifact. The
+shared plan edits are disjoint. Verify the 31 guide operations, all
+40 V1.1 rows and A01–A16 against the current owning source and both
+retained distributions. Rebind the named historical regression
+controls to the three exact /95 rosters. Identify each module observed
+in the test processes and each source-only binding. RI-01/12 owns
+this read-side audit. Q121 owns native depth ingress and restoration.
+One worker, 384 MiB RSS, 120 seconds, up to 4 MiB retained and a 5 GiB
+reserve. Inventory zero scratch, rebuilds or new research runs.
+The three open original witnesses and final owner review keep their
+existing gates.
+[Installed /95](../docs/upgrades/ri/ri-full-closure-p12-installed-95.md) ·
+[Guide regressions](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+[Guide operations](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s09)
+
+<a id="ri-full-closure-p01-bindings-95"></a>
+**Phase 1 /95 source and regression binding exit.** The source and
+both exact wheels match 47 definitions in 29 modules. All 31 logical
+operations, 40 V1.1 rows and A01–A16 carry exact bindings. The three
+230-case rosters retest 12 named controls across 13 findings. The
+current A15 test definition matches the historical literal definition
+with a separately recorded newer file hash. WFO defaults remain
+bound to the endpoint and typed config. RI-01/12 own final linkage and
+the original producers retain A01, A04 and A06. The matrix verifies
+216 requirements, 97 receipts and 481 assertions, with both full
+gates and 29 signoffs open. Cleanup verifies 42 pins and zero scratch.
+Phase 2 metadata continuity can proceed under the existing approval.
+[Binding report](../docs/upgrades/ri/ri-full-closure-p01-bindings-95.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-95.json)
+
 <a id="ri-full-closure-p02"></a>
 #### Phase 2 — Original archive, data rights and inherited custody
 
@@ -66816,6 +66849,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 1 /84 installed binding audit](../docs/upgrades/ri/ri-full-closure-p01-bindings-84.md) ·
 [Phase 1 /87 installed binding audit](../docs/upgrades/ri/ri-full-closure-p01-bindings-87.md) ·
 [Phase 1 /95 producer handoff](../docs/upgrades/ri/ri-full-closure-p01-handoff-95.md) ·
+[Phase 1 /95 source and regression bindings](../docs/upgrades/ri/ri-full-closure-p01-bindings-95.md) ·
 [Phase 2 report](../docs/upgrades/ri/ri-full-closure-p02-originals.md) ·
 [Phase 2 custody continuity through /84](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-84.md) ·
 [Phase 3 report](../docs/upgrades/ri/ri-full-closure-p03-providers.md) ·

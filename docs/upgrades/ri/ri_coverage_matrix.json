@@ -3044,6 +3044,45 @@
         "parquet.tests.wheel.passed": 1,
         "parquet.tests.sdist-wheel.passed": 1
       }
+    },
+    "q121-95-ri-current-source-bindings": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-bindings-95.json",
+      "receipt_sha256": "b97a877d1020564a5f0b31bc8cccafb2a56f476c1fbfdce894abb7cf112c1efe",
+      "source_artifact_pins": {
+        "source": "3e0fec2dd27f8e11101790f3f4c3f7679b8b7e7a",
+        "tree": "3a72aafe9e0ed950a358bb53393653097ad815bf",
+        "q121": "1f159c5c220e9596ea458bd32a8f74924354dabe",
+        "artifacts": {
+          "wheel": "15d11353de967a32ea8f8e58622937f633d4ba0e722efd867f75537a25014519",
+          "sdist": "fa78978f0193122cdaf25d443cb87b07dd32fd3bf4ab5497d22b6fd8fac6d79c",
+          "sdist-wheel": "15d11353de967a32ea8f8e58622937f633d4ba0e722efd867f75537a25014519"
+        }
+      },
+      "path": "RI-01/12 installed /95 owner bindings and exact /95 JUnit readback",
+      "contract_profile": "Guide source/API reuse, default metadata routing and bounded A01–A16 regression evidence",
+      "data_role": "Repository source, retained local regression and producer receipt metadata",
+      "oracle": "Exact owner and package member bytes, guide identities and matched named control source",
+      "observed": "47 definitions on both installed distributions, with 12 current scoped controls and three open originals",
+      "exact_receipt_pointers": {
+        "summary.modules": 29,
+        "summary.definitions": 47,
+        "summary.operations": 31,
+        "summary.v11_rows": 40,
+        "summary.archive_findings": 16,
+        "summary.modules_loaded_in_all_ri_test_roles": 21,
+        "summary.findings_with_scoped_current_controls": 13,
+        "scoped_regression_controls": 12,
+        "open_originals.0": "A01",
+        "open_originals.1": "A04",
+        "open_originals.2": "A06",
+        "open_final_signoffs": 29,
+        "independent_looks": 0,
+        "cleanup.source_state_equal": true,
+        "current_regressions_per_role.source": 230,
+        "current_regressions_per_role.wheel": 230,
+        "current_regressions_per_role.sdist-wheel": 230
+      },
+      "level": "REUSE"
     }
   },
   "requirements": [
@@ -5659,7 +5698,8 @@
       "ri_conformance": "NOT_ESTABLISHED",
       "scope_class": "REUSE_REQUIRED",
       "evidence": [
-        "baseline"
+        "baseline",
+        "q121-95-ri-current-source-bindings"
       ],
       "open_items": {
         "owners": [
@@ -5671,7 +5711,8 @@
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
         "prior_open_receipts": [],
-        "scope_completion": "Admitted slice only"
+        "scope_completion": "Admitted slice only",
+        "installed_95_binding_scope": "Exact local /95 source, package and scoped archive controls are bound. Final owner approvals and original witnesses retain their open dispositions."
       },
       "ri01_evidence_refs": [
         "RI-01/RFC_SOURCE_DISPOSITION"
@@ -6126,7 +6167,8 @@
       "ri_conformance": "NOT_ESTABLISHED",
       "scope_class": "REUSE_REQUIRED",
       "evidence": [
-        "baseline"
+        "baseline",
+        "q121-95-ri-current-source-bindings"
       ],
       "open_items": {
         "owners": [
@@ -6137,7 +6179,8 @@
           "RI-01": "Wider claim requires current owner/candidate linkage at RI-12.",
           "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
         },
-        "prior_open_receipts": []
+        "prior_open_receipts": [],
+        "installed_95_binding_scope": "Exact local /95 source, package and scoped archive controls are bound. Final owner approvals and original witnesses retain their open dispositions."
       },
       "ri01_evidence_refs": [
         "RI-01/OWNER_IMPORTS"
