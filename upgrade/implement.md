@@ -68299,6 +68299,18 @@ runtime, independent and final delivery gates remain open.
 [Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-110.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-110.json)
 
+**Phase 1 /110 current source and guide binding.** The audit
+maps 31 operations, 40 V1.1 requirements and 16 archived
+findings to 47 existing definitions in 29 modules on the exact
+composed source. It verifies the V2 restatement subtype,
+envelope, order bundle and batch ingress against retained /109
+Python bytes and the 24 scoped /110 ingress decisions. The
+grouped account contract remains Q121-owned with public ingress,
+lifecycle and receipt open. A01, A04, A06 and the full `INT-02`
+and `V11-01` gates still need original or owner evidence. The
+source-only audit retains zero staging or independent access.
+[Source binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-110.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
