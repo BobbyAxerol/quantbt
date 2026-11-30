@@ -261,3 +261,31 @@ def test_opportunity_output_budget_precedes_record_validation(tmp_path, monkeypa
     service.budget = replace(service.budget, max_total_bytes=size - 1)
     with pytest.raises(ResourceLimit, match="opportunity lifecycle output byte budget exceeded"):
         service.analyze_regime_mechanism(**query)
+
+
+def test_opportunity_view_bytes_are_admitted_before_building_the_next_view(tmp_path, monkeypatch):
+    from quantbt.diagnostics import regime_opportunity
+
+    source = control()
+    seed = source["events"][0]
+    source["events"] = [dict(seed, id=f"i{number}", root=f"r{number}", sequence=number, source="b",
+                             facts=dict(seed["facts"], revision="r", regime="đ")) for number in range(32)]
+    source["definition"]["account"] = "tài khoản"
+    query = request(tmp_path, source)
+    service = QuantBTDiagnostics(InMemoryEvidenceSource(()))
+    service.budget = replace(service.budget, max_total_bytes=62216)
+    baseline = service.analyze_regime_mechanism(**query)
+    assert len(baseline.payload.encode("utf-8")) == 62216
+    assert baseline.identity == "6b2ed8e2d5f6fe9ea4e7c944d9e41e3f628d26c9229ef55f7f41a69bcac7146d"
+    assert len(baseline.data["as_known"]["roots"]) == len(baseline.data["matured"]["roots"]) == 32
+
+    view = regime_opportunity._view
+
+    def known_view_only(events, definition, cutoff):
+        assert cutoff == 19, "an over-budget first view must not build the matured view"
+        return view(events, definition, cutoff)
+
+    monkeypatch.setattr(regime_opportunity, "_view", known_view_only)
+    service.budget = replace(service.budget, max_total_bytes=30000)
+    with pytest.raises(ResourceLimit, match="opportunity lifecycle output byte budget exceeded"):
+        service.analyze_regime_mechanism(**query)

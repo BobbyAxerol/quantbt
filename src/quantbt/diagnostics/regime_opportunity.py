@@ -1,6 +1,7 @@
 """Read a registered opportunity graph and its owner's retained outcome facts."""
 
 from collections import defaultdict
+from io import StringIO
 from math import fsum, isclose
 
 from quantbt.mode5.diagnostics.identity import canonical
@@ -287,6 +288,27 @@ def _view(events, definition, cutoff):
                                                 ("policy_only", (False, True)), ("neither", (False, False)))})
 
 
+def _report_payload(metadata, events, cutoffs, max_bytes):
+    with StringIO() as output:
+        output.write("{")
+        used = 2  # Include the closing brace in each admission check.
+        for index, name in enumerate(sorted(metadata.keys() | cutoffs.keys())):
+            header = ("," if index else "") + canonical(name) + ":"
+            if name in cutoffs:
+                section = canonical(_view(events, metadata["definition"], cutoffs[name]))
+            else:
+                section = canonical(metadata[name])
+            section_bytes = len(section) if section.isascii() else len(section.encode("utf-8"))
+            used += len(header) + section_bytes
+            if used > max_bytes:
+                raise ResourceLimit("opportunity lifecycle output byte budget exceeded")
+            output.write(header)
+            output.write(section)
+            del section
+        output.write("}")
+        return output.getvalue()
+
+
 def read_opportunity_lifecycle(*, catalog, evidence_ref, access, as_known_ns, budget):
     if not isinstance(access, AccessPolicy):
         raise TypeError("current AccessPolicy required")
@@ -300,10 +322,8 @@ def read_opportunity_lifecycle(*, catalog, evidence_ref, access, as_known_ns, bu
         raise ResourceLimit("opportunity lifecycle byte budget exceeded")
     catalog.verify_current()
     definition, events = _events(catalog.require_ref(evidence_ref), witness, budget)
-    payload = canonical(dict(schema="quantbt.ri.opportunity_lifecycle_report.v1", role=witness.role,
-                             definition=definition, source_ref=evidence_ref, source_witness_id=witness.identity,
-                             as_known=_view(events, definition, as_known_ns),
-                             matured=_view(events, definition, access.cutoff_ns)))
-    if len(payload.encode("utf-8")) > budget.max_total_bytes:
-        raise ResourceLimit("opportunity lifecycle output byte budget exceeded")
+    metadata = dict(schema="quantbt.ri.opportunity_lifecycle_report.v1", role=witness.role,
+                    definition=definition, source_ref=evidence_ref, source_witness_id=witness.identity)
+    cutoffs = {"as_known": as_known_ns, "matured": access.cutoff_ns}
+    payload = _report_payload(metadata, events, cutoffs, budget.max_total_bytes)
     return Record(payload)

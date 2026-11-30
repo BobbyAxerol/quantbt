@@ -65333,6 +65333,20 @@ and independent access counts are zero.
 [Phase report](../docs/upgrades/ri/ri-full-closure-p09-opportunity-output-budget.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-opportunity-output-budget.json)
 
+<a id="ri-full-closure-p09-opportunity-section-budget"></a>
+**Phase 9 opportunity output section admission.** Steps 41 and 45
+apply the existing cap as each canonical report section is retained.
+The 32-origin non-ASCII case denies 30,000 bytes after the first view
+and preserves the 62,216-byte accepted report exactly. All 64 source
+cases pass. On the named 1,500-origin fixture the denial now builds one
+view. Fresh-process refusal RSS is 179,336 versus 187,676 KiB. The
+accepted 2,804,030-byte result remains identical and its observed
+peak RSS is 2,608 KiB higher. Each view and final Record still require
+their own materialization. Cleanup preserves 15 hashes and leaves
+zero scratch. RI owns the installed rerun on the next composition.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p09-opportunity-section-budget.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-opportunity-section-budget.json)
+
 <a id="ri-full-closure-p09-apf-index-budget-94"></a>
 **Phase 9 APF index budget source exit on /94.** The paired
 moving-block reducer retains 67,108,800 bytes rather than

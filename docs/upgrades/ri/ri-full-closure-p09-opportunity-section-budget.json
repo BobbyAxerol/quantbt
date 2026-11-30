@@ -1,0 +1,156 @@
+{
+  "capacity": {
+    "current-accepted": {
+      "before_kib": 178084,
+      "cap": 16777216,
+      "case": "accepted",
+      "holdout_reads": 0,
+      "native_calls": 0,
+      "peak_kib": 191916,
+      "reader_sha256": "d176ce8db6beb74b04450edeef06760ced717b3e77577930d9c26f966563ab92",
+      "result": {
+        "bytes": 2804030,
+        "decision": "ACCEPTED",
+        "sha256": "96d0ad1cf746ee63f9026e63df33d02bef2d47f30c74f5bd1e10019069214adf"
+      },
+      "source_bytes": 393143,
+      "source_sha256": "b67d9e7e278a74e059c947992a1069ee61cc992dad6aceef8065721e40aa081a",
+      "variant": "current",
+      "views": [
+        19,
+        65
+      ],
+      "wall_seconds": 0.24845460196956992
+    },
+    "current-refused": {
+      "before_kib": 175052,
+      "cap": 1048576,
+      "case": "refused",
+      "holdout_reads": 0,
+      "native_calls": 0,
+      "peak_kib": 179336,
+      "reader_sha256": "d176ce8db6beb74b04450edeef06760ced717b3e77577930d9c26f966563ab92",
+      "result": {
+        "decision": "REFUSED_OUTPUT_LIMIT"
+      },
+      "source_bytes": 393143,
+      "source_sha256": "b67d9e7e278a74e059c947992a1069ee61cc992dad6aceef8065721e40aa081a",
+      "variant": "current",
+      "views": [
+        19
+      ],
+      "wall_seconds": 0.07050953432917595
+    },
+    "prior-accepted": {
+      "before_kib": 175236,
+      "cap": 16777216,
+      "case": "accepted",
+      "holdout_reads": 0,
+      "native_calls": 0,
+      "peak_kib": 189308,
+      "reader_sha256": "ca97999de6718fec3eab928e41eaeb73351fba8d3a68af10a5e84220cc2cf2f6",
+      "result": {
+        "bytes": 2804030,
+        "decision": "ACCEPTED",
+        "sha256": "96d0ad1cf746ee63f9026e63df33d02bef2d47f30c74f5bd1e10019069214adf"
+      },
+      "source_bytes": 393143,
+      "source_sha256": "b67d9e7e278a74e059c947992a1069ee61cc992dad6aceef8065721e40aa081a",
+      "variant": "prior",
+      "views": [
+        19,
+        65
+      ],
+      "wall_seconds": 0.2520761853083968
+    },
+    "prior-refused": {
+      "before_kib": 176844,
+      "cap": 1048576,
+      "case": "refused",
+      "holdout_reads": 0,
+      "native_calls": 0,
+      "peak_kib": 187676,
+      "reader_sha256": "ca97999de6718fec3eab928e41eaeb73351fba8d3a68af10a5e84220cc2cf2f6",
+      "result": {
+        "decision": "REFUSED_OUTPUT_LIMIT"
+      },
+      "source_bytes": 393143,
+      "source_sha256": "b67d9e7e278a74e059c947992a1069ee61cc992dad6aceef8065721e40aa081a",
+      "variant": "prior",
+      "views": [
+        19,
+        65
+      ],
+      "wall_seconds": 0.12907031690701842
+    }
+  },
+  "cleanup": {
+    "after": {
+      "bytes": 14736699392,
+      "inodes": 5640560
+    },
+    "before": {
+      "bytes": 14735310848,
+      "inodes": 5640360
+    },
+    "host_processes": 169,
+    "inventory": {
+      "directories": 66,
+      "files": 91,
+      "internal_links": 38
+    },
+    "observed_free_delta_bytes": 1388544,
+    "removed": [
+      "upgrade/private/ri/RI-12/full-closure-p09/opportunity-report-section-admission/scratch/baseline",
+      "upgrade/private/ri/RI-12/full-closure-p09/opportunity-report-section-admission/scratch/red",
+      "upgrade/private/ri/RI-12/full-closure-p09/opportunity-report-section-admission/scratch/green",
+      "upgrade/private/ri/RI-12/full-closure-p09/opportunity-report-section-admission/scratch/capacity"
+    ],
+    "scratch_remaining": 0
+  },
+  "regression": {
+    "accepted": {
+      "first_view_bytes": 30760,
+      "origins": 32,
+      "output_bytes": 62216,
+      "payload_sha256": "6b2ed8e2d5f6fe9ea4e7c944d9e41e3f628d26c9229ef55f7f41a69bcac7146d",
+      "source_bytes": 8699
+    },
+    "denied_cap_bytes": 30000,
+    "financial_executions": 0,
+    "green": {
+      "passed": 64
+    },
+    "green_peak_rss_bytes": 192839680,
+    "holdout_reads": 0,
+    "red": {
+      "failed": 1
+    },
+    "refused_view_calls": [
+      19
+    ]
+  },
+  "sha256": {
+    "src/quantbt/diagnostics/regime_opportunity.py": "d176ce8db6beb74b04450edeef06760ced717b3e77577930d9c26f966563ab92",
+    "tests/diagnostics/test_regime_opportunity.py": "776190c1c1466423b718ecd9718d39840eabcccfb90628c1f6097ae974d4ec45",
+    "upgrade/private/ri/RI-12/full-closure-p09/opportunity-report-section-admission/admission.md": "e6dec42ebf23d7df1587b6045079e8a12d7aaf331c6a01dc800829eb6448f560",
+    "upgrade/private/ri/RI-12/full-closure-p09/opportunity-report-section-admission/baseline.json": "a6ae9e18ed578f8436fef7393c142b4d21cff4903a289ceea46255caf09325bc",
+    "upgrade/private/ri/RI-12/full-closure-p09/opportunity-report-section-admission/capacity.py": "5a09f98f0ca7b5d6ec3d49dbf22c97cb01cd38132d3392dbccb07dc93157cca2",
+    "upgrade/private/ri/RI-12/full-closure-p09/opportunity-report-section-admission/cleanup.py": "670b03fedad051642fc45817ebeda80b96bdaaf634d2381df93bec8c32a90552",
+    "upgrade/private/ri/RI-12/full-closure-p09/opportunity-report-section-admission/current-accepted.json": "6739d02fca81988ce66a67ef74033f0fd09f09860495da66cd9ead641ccdd486",
+    "upgrade/private/ri/RI-12/full-closure-p09/opportunity-report-section-admission/current-refused.json": "8e3e9a9e1406620cabd27dfd8b6c475cff613b8b5f094b539e2d89eba6a7b2c6",
+    "upgrade/private/ri/RI-12/full-closure-p09/opportunity-report-section-admission/green.log": "6254c7e0d8a7b4d0aadd981d9ddac652ec4d6192f664b0c3292792d76b6ee91c",
+    "upgrade/private/ri/RI-12/full-closure-p09/opportunity-report-section-admission/green.peak-kib": "b89b3984bcec0a5e5756591d80ffd97ecc30ea3c87f4c5b37393cdedca73a02b",
+    "upgrade/private/ri/RI-12/full-closure-p09/opportunity-report-section-admission/green.xml": "df4db2ecb5b45c874332db80f0f9b70e6872d8aa264152e133bddf70671606de",
+    "upgrade/private/ri/RI-12/full-closure-p09/opportunity-report-section-admission/prior-accepted.json": "384c0bce50e690cce74bd3eefd15de4f54da23883e8a55a205dcbf72c1853c64",
+    "upgrade/private/ri/RI-12/full-closure-p09/opportunity-report-section-admission/prior-refused.json": "2d1ec71662beac18dc3fab9e60398ffac877522cd6232ff69d97f901ba19c67b",
+    "upgrade/private/ri/RI-12/full-closure-p09/opportunity-report-section-admission/red.log": "dc2ccef8e7a4bb05265a2546cfa28cec2dce3db30880d067e567b946c880618b",
+    "upgrade/private/ri/RI-12/full-closure-p09/opportunity-report-section-admission/red.xml": "bfc5684eb67e368f7faa9fc7c8862a06b4bbb4df391c3ae41b7761a867d08dad"
+  },
+  "status": "LOCAL_SOURCE_PASS",
+  "worktrees": {
+    "oma": "419085561d099f480381983b050c947c06cfff97",
+    "q121": "c9c170f70bef623b7d05b4a371a40adc7bcb6dbe",
+    "ri": "ddabc6496a704a150dfa598e6196bf329c95e0e7"
+  }
+}
