@@ -76,3 +76,27 @@ The source suite passed 126 nodes with the inherited exact native module.
 The lane used JUnit xunit1 for the existing property witness and reported
 zero collector warnings. Cleanup rechecked 659 files and 187 host
 processes and observed +28,553,216 free bytes. [Source receipt](oma-07-minute-depth-source.json)
+
+## Current STP behavior and the group transaction gap
+
+The controlled book has external asks 100×2 and 102×3 and an independent
+resting maker with two lots at 101. With the same physical account, the
+existing IOC and FOK each report `STP_CANCEL_TAKER` before external depth
+consumption. The maker retains both held base lots. With a different
+physical account, both versions consume the five external lots and leave
+the maker's holds in its own account. The buyer ends with 19,494 quote and
+five base. This pins the compatibility behavior of the existing admission
+and matcher on the exact native candidate.
+
+`OMA-07/stp/group-transaction` is open for `OMA:COR-05/06`. The matcher
+currently compares `account` inside `would_self_trade`. The guide's scoped
+synthetic model needs separate STP groups, execution up to own priority,
+mode-specific effective cancellation and atomic precommit for FOK. Q121
+owns the physical book and ledger path. OMA owns the optional policy and
+literal external2/own2/external3 oracle. A passing extension must preserve
+this default control and show explicit group-separated custody, allowed
+side effects, unchanged failed-preview resources and exact cold restore.
+
+The full source cohort passed 130 nodes. Cleanup checked 168 host
+processes and 660 protected files and observed +28,553,216 free bytes.
+[Current STP and cleanup receipt](oma-07-stp-baseline-source.json)

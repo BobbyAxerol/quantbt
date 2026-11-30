@@ -112,3 +112,29 @@ def test_two_same_clock_orders_share_one_five_lot_opportunity():
     result = run(request(tape, pair))
     assert fills(result) == [(10, 100, 4), (11, 100, 1)]
     assert balances(result)[(0, 0)][:2] == (19500, 0)
+
+
+@pytest.mark.parametrize("tif", ("ioc", "fok"))
+@pytest.mark.parametrize("same_account", (True, False))
+def test_legacy_stp_uses_physical_account_identity_before_external_depth(tif, same_account):
+    tape = (book_event(1, 1, levels=((1, 99, 1), (-1, 100, 2), (-1, 102, 3))),)
+    maker = place(10, 2, side=-1, price=101, lots=2, post_only=True)
+    taker = place(20, 3, price=102, lots=5, tif=tif)
+    if not same_account:
+        taker = replace(taker, command=replace(taker.command, account=1))
+    raw = request(tape, (maker, taker))
+    opening = (*raw.opening_balances, (0, 1, (2, 0, 0, 0, 0, 0, 0)),
+               (1, 0, (20000, 0, 0, 0, 0, 0, 0)))
+    result = run(replace(raw, accounts=(0, 1), opening_balances=opening))
+    assert _order_state(result, 10) == (0, 2, "Working", "None")
+    resources = balances(result)
+    assert resources[(0, 1)][:2] == (0, 2)
+    assert resources[(0, 0)][:2] == (20000, 0)
+    if same_account:
+        assert fills(result) == []
+        assert "STP_CANCEL_TAKER" in result.native.order_execution.report_reasons
+        assert resources[(1, 0)][:2] == (20000, 0)
+    else:
+        assert fills(result) == [(20, 100, 2), (20, 102, 3)]
+        assert resources[(1, 0)][:2] == (19494, 0)
+        assert resources[(1, 1)][0] == 5
