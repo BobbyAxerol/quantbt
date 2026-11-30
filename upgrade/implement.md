@@ -67903,6 +67903,24 @@ installed source and descriptor checks. The fresh runtime and
 final gates remain open.
 [Offline /106 package receipt](../docs/upgrades/ri/ri-full-closure-p12-packages-modeled-own-match-106.json)
 
+**Phase 12 /106 source, installed and descriptor exit.** Exact
+`ad926cf` passes the same 63 named synthetic cases on source and
+both independently installed wheel roles. All 451 imports resolve
+to the selected core and the synthetic runner checks both native
+module namespaces for absence. The separate four-installation
+descriptor matrix verifies the loaded ELF and every installed core
+file. Each current ELF exposes 66 capabilities and accepts the
+owned immediate match requirement. The two predecessor combinations
+expose 65 capabilities and return `MISSING_NATIVE_CAPABILITY`.
+Shared schema fields and stream V2 agree. The exit rehashed 72
+protected and retained files and verified all three staging mounts
+inactive and empty. RI owns downstream runtime qualification and
+Q121 owns the native execution and historical checkpoint semantics.
+No native session, checkpoint or fresh financial execution was
+started. Original data, RI-F, affected native runtime and final
+review remain open.
+[Installed /106 receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-own-match-106.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
