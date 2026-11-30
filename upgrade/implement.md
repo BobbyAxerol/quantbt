@@ -68209,6 +68209,22 @@ and empty. Current installed verification, native and workload
 runtime, and final delivery remain open.
 [Offline /109 package receipt](../docs/upgrades/ri/ri-full-closure-p12-packages-cumulative-restatement-109.json)
 
+**Phase 12 /109 installed readers and typed ingress exit.** Exact
+source and both offline wheel roles pass the same 156 cases, the
+disjoint union of 73 reader and 83 reporting cases. Three fresh
+CLI processes per role verify their selected package origins.
+On each wheel, the public boundary accepts V1 through component,
+typed and mapping ingress with either ELF. V2 accepts /109
+native and refuses /108 at all three ingresses. The descriptor
+matrix records 18 accepted and six refused ingress calls, five
+V2 shape refusals per pair and zero financial dispatch, sessions
+or checkpoint reads. Cleanup rehashes 63 retained pins, records
+211,021,824 observed tmpfs bytes across serial retirements and
+leaves both mounts empty and inactive. Q121 owns producer behavior.
+RI owns scoped reader and ingress verification. Current full
+workloads, original evidence, independent review and delivery are open.
+[Installed /109 receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-cumulative-restatement-109.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
