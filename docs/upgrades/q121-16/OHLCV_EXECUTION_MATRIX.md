@@ -1,5 +1,13 @@
 # Current OHLCV execution and reporting matrix
 
+## Native immediate match ownership /106
+
+Modeled IOC/FOK admission, execution and client receipt follow their
+own causal events. The actual maintenance controls reconcile one
+partial fill and the later hedge-side result under isolated and
+pooled cross. The profiles retain their declared synthetic market path.
+[Report](NATIVE_IMMEDIATE_MATCH_OWNERSHIP_REPORT.md) and [result](native_immediate_match_ownership_result.json).
+
 ## Native outcome scope cash boundary /105
 
 For admitted native history profiles, the report at an inclusive import

@@ -11713,6 +11713,28 @@
     "whole_requested_program_complete": false,
     "win_rate": 0.5
   },
+  "native_immediate_match_ownership": {
+    "affected_rows": [
+      "R2",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R10"
+    ],
+    "broad_predecessor_failures_retained": 23,
+    "checkpoint_refused": 2,
+    "checkpoint_restored": 4,
+    "ci_release": false,
+    "each_installed_artifact_passed": 19,
+    "general_complete": false,
+    "report": "docs/upgrades/q121-16/NATIVE_IMMEDIATE_MATCH_OWNERSHIP_REPORT.md",
+    "result": "docs/upgrades/q121-16/native_immediate_match_ownership_result.json",
+    "result_sha256": "130e14e3dd8035952d808886136c465ab15a81d2f60c0fd527d965a0e60636d4",
+    "scope": "SCOPED_NATIVE_IMMEDIATE_MATCH_OWNERSHIP_PASS",
+    "source_passed": 237
+  },
   "native_maintenance_ioc": {
     "full_inherited_custody_passed": false,
     "report": "docs/upgrades/q121-16/NATIVE_MAINTENANCE_IOC_REPORT.md",

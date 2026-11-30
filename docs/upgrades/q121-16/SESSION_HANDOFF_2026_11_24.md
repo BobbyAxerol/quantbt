@@ -1,5 +1,12 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Native immediate match ownership /106
+
+Native modeled IOC and FOK perform their own match after command
+arrival or declared acceptance. Actual isolated and pooled cross books
+verify quote replacement, partial maintenance quantities and receipts.
+[Report](NATIVE_IMMEDIATE_MATCH_OWNERSHIP_REPORT.md) and [result](native_immediate_match_ownership_result.json).
+
 ## Outcome scope cash boundary /105
 
 Report Available cash strictly before the inclusive start of an admitted

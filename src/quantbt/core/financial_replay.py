@@ -22,6 +22,7 @@ RECORDED_REVISION_FRONTIER_CAPABILITY = "order_recorded_revision_frontier_v1"
 RECORDED_FILLED_TERMINAL_CAPABILITY = "order_recorded_filled_terminal_frontier_v1"
 MODELED_IMMEDIATE_MATCH_CAPABILITY = "order_modeled_immediate_match_frontier_v1"
 MODELED_OPPORTUNITY_ELIGIBILITY_CAPABILITY = "order_modeled_opportunity_eligibility_v1"
+MODELED_IMMEDIATE_MATCH_OWNERSHIP_CAPABILITY = "order_modeled_immediate_match_ownership_v1"
 DEPTH_QUOTE_FOK_CAPABILITY = "order_depth_quote_fok_residual_v1"
 DEPTH_DEFINITION_EPOCH_CAPABILITY = "order_depth_definition_epoch_v1"
 MODELED_PRICE_GRID_RESERVE_CAPABILITY = "order_modeled_price_grid_reserve_v1"
@@ -200,7 +201,8 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
     if orders is not None and orders.opportunities and not recorded_orders:
         from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
         require_native_boundary(BoundaryHandshakeV1(
-            required_capabilities=(MODELED_IMMEDIATE_MATCH_CAPABILITY, MODELED_OPPORTUNITY_ELIGIBILITY_CAPABILITY)), native)
+            required_capabilities=(MODELED_IMMEDIATE_MATCH_CAPABILITY, MODELED_OPPORTUNITY_ELIGIBILITY_CAPABILITY,
+                                   MODELED_IMMEDIATE_MATCH_OWNERSHIP_CAPABILITY)), native)
     if orders is not None and orders.liquidity_bundle is not None:
         from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
         require_native_boundary(BoundaryHandshakeV1(

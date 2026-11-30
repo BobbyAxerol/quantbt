@@ -114,6 +114,7 @@ impl CarrySessionV1 {
             return Ok(());
         };
         let opportunity = opportunity.clone();
+        let arrival_order_id = arrival.map(|order| order.place.order_id);
         let handles = state.indexes.active_priority_handles();
         for handle in handles {
             let Some(order) = self
@@ -126,10 +127,14 @@ impl CarrySessionV1 {
             else {
                 continue;
             };
-            if !price_eligible(&order, &opportunity.opportunity) {
+            let immediate = is_immediate(order.place.tif);
+            // An observation or another order's arrival can dispatch a match
+            // before this immediate order's own execution microstep.
+            if (immediate && arrival_order_id != Some(order.place.order_id))
+                || !price_eligible(&order, &opportunity.opportunity)
+            {
                 continue;
             }
-            let immediate = is_immediate(order.place.tif);
             if !opportunity.is_fresh_at(event.available_at)
                 || (order.place.post_only
                     && opportunity.opportunity.role == OrderLiquidityRoleV1::Taker)

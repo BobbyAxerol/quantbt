@@ -3,7 +3,8 @@ from __future__ import annotations
 import hashlib
 from ..core.financial_execution_binding import _component,_integer,_sha
 from ..core.financial_replay import (
-    MODELED_IMMEDIATE_MATCH_CAPABILITY, MODELED_OPPORTUNITY_ELIGIBILITY_CAPABILITY, RECORDED_FILLED_TERMINAL_CAPABILITY,
+    MODELED_IMMEDIATE_MATCH_CAPABILITY, MODELED_IMMEDIATE_MATCH_OWNERSHIP_CAPABILITY,
+    MODELED_OPPORTUNITY_ELIGIBILITY_CAPABILITY, RECORDED_FILLED_TERMINAL_CAPABILITY,
     RECORDED_REVISION_FRONTIER_CAPABILITY, native_financial_module,
 )
 from ..core.financial_stream_binding import prepare_financial_stream_before,complete_financial_stream_binding
@@ -76,7 +77,8 @@ class NativeFinancialStreamSessionV2:
             # An empty modeled stream can restore or append its first opportunity.
             from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
             require_native_boundary(BoundaryHandshakeV1(
-                required_capabilities=(MODELED_IMMEDIATE_MATCH_CAPABILITY, MODELED_OPPORTUNITY_ELIGIBILITY_CAPABILITY)), module)
+                required_capabilities=(MODELED_IMMEDIATE_MATCH_CAPABILITY, MODELED_OPPORTUNITY_ELIGIBILITY_CAPABILITY,
+                                       MODELED_IMMEDIATE_MATCH_OWNERSHIP_CAPABILITY)), module)
         self._module=module;self._source=execution_source;self._last_native=None;self._action_plan=before.outcome_plan()
         factory=module.NativeFeedbackSessionCore.from_financial_stream_v2
         if imported_action_prefix is None:

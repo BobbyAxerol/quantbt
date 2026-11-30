@@ -1,5 +1,12 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native immediate match ownership /106
+
+The modeled IOC/FOK uses its own execution event after arrival or
+declared acceptance. The native book checks replacement price, shared lots,
+receipts and cash under isolated and pooled cross margin.
+[Report](NATIVE_IMMEDIATE_MATCH_OWNERSHIP_REPORT.md) and [result](native_immediate_match_ownership_result.json).
+
 ## Outcome scope cash boundary /105
 
 Default and explicit inclusive outcome reports use native Available

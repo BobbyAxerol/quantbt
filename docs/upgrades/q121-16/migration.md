@@ -1,5 +1,15 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native immediate match ownership /106
+
+Pair the current core with a native wheel declaring
+`order_modeled_immediate_match_ownership_v1` for modeled opportunities.
+Restore from before the affected match when a predecessor checkpoint
+contains an IOC/FOK fill or cancellation attributed to a different
+match event. Keep the original audit for comparison. Compatible
+checkpoints preserve their inherited balances and fill work.
+[Report](NATIVE_IMMEDIATE_MATCH_OWNERSHIP_REPORT.md) and [result](native_immediate_match_ownership_result.json).
+
 ## Outcome scope cash boundary /105
 
 Regenerate affected reports from the original admitted native audit

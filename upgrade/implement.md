@@ -57354,6 +57354,13 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native immediate match ownership /106.**
+Resolve modeled IOC/FOK at the execution event for its own acceptance.
+Reconcile quote replacement, funded partial maintenance, gross margin,
+client-delivery order and predecessor checkpoint causation.
+[Report](../docs/upgrades/q121-16/NATIVE_IMMEDIATE_MATCH_OWNERSHIP_REPORT.md)
+and [result](../docs/upgrades/q121-16/native_immediate_match_ownership_result.json).
+
 **Outcome scope cash boundary /105.**
 Establish Available strictly before the inclusive reporting start for
 admitted native history profiles. Verify closes and funding at the import
