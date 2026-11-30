@@ -66814,6 +66814,38 @@ final signoffs remain open.
 [Local report](../docs/upgrades/ri/ri-full-closure-p12-installed-95.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-95.json)
 
+**Phase 12 /95 delivery register admission with /96 custody.**
+Continue steps 56 and 58 on RI `6d465fe`, Q121 /96 `45817ef` and
+the retained installed /95 candidate `3e0fec2`. Verify every matrix
+receipt and assertion, the 29 owner decisions, current producer
+artifacts, Phase 1 source linkage, Phase 2 custody and real RI-F
+admission counts. Reopen the candidate Git objects in an isolated
+ignored scratch root to verify the exact unified plan's links and
+anchors. The Q121 /96 qualification keeps the /95 packaged code.
+RI owns the isolated package and docs check. Q121 owns native
+admission, depth and custody, and shared plan edits are disjoint.
+Use one worker, 384 MiB RSS, 120 seconds and 12 MiB incremental disk
+including up to 4 MiB retained, with a 5 GiB reserve. Inventory only
+the isolated Git pack objects and index. Verify all retained hashes
+around host-reviewed retirement. The full 29 signoffs and separate
+approvals remain gated.
+[Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+[Preceding delivery review](../docs/upgrades/ri/ri-full-closure-p12-review-register-94.md)
+
+<a id="ri-full-closure-p12-review-register-95"></a>
+**Phase 12 /95 delivery register exit with /96 custody.** Verify
+the exact /95 package and composed plan, 5,540 links and 1,844
+anchors, 47 definitions, and the /96 custody envelope. The matrix
+validates 216 rows, 97 receipt hashes and 481 assertions. The
+register carries forward all 29 open owner signoffs and separates
+scoped readback from the full release decision. Scratch is empty
+after host retirement and 300 retained input hashes reverify.
+External originals, current wider workloads and independent
+review remain open. Holdout looks and outcomes read remain zero.
+CI, merge and publication each retain their separate approval.
+[Delivery register report](../docs/upgrades/ri/ri-full-closure-p12-review-register-95.md) ·
+[Machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-95.json)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
@@ -66940,6 +66972,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 12 /94 installed catalog buffer](../docs/upgrades/ri/ri-full-closure-p12-catalog-buffer-package-94.md) ·
 [Phase 12 /94 catalog candidate core roster](../docs/upgrades/ri/ri-full-closure-p12-catalog-core-roster-94.md) ·
 [Phase 12 /95 installed depth and Parquet](../docs/upgrades/ri/ri-full-closure-p12-installed-95.md) ·
+[Phase 12 /95 delivery register with /96 custody](../docs/upgrades/ri/ri-full-closure-p12-review-register-95.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
@@ -67053,7 +67086,7 @@ axes. All 29 final-release signoffs are open. Approval of this sequence
 admits coordination and the scoped local work. The presently gated
 operations are submitted when their exact prerequisites are ready.
 [Current matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
-[Delivery register /94](../docs/upgrades/ri/ri-full-closure-p12-review-register-94.json)
+[Delivery register /95 with /96 custody](../docs/upgrades/ri/ri-full-closure-p12-review-register-95.json)
 
 ##### Approval and evidence checkpoint
 
