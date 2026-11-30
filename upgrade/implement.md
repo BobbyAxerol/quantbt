@@ -69547,11 +69547,23 @@ delivery gates remain open.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-recovery-budget-118.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-recovery-budget-118.json)
 
+**Phase 12 /118 recovery budget register refresh.** Step 58
+verifies 216 requirements, 189 receipts and 1,334 literal
+pointers. The source and installed receipts extend the scoped
+`V11-12/13` and `V12-59/64` evidence. The earlier candidate
+`6460e65` remains the native ingress witness. The current
+recovery reader candidate is `e7bd25b`. All 216 row
+dispositions, 29 open signoffs and zero RI-F looks are preserved.
+Q121 owns the expiry component gate. RI-12 owns the next
+affected rerun after the sealed producer handoff.
+[Step 58 register](../docs/upgrades/ri/ri-full-closure-p12-review-register-118-recovery-budget.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
 This proposed goal starts from the latest admitted Q121 terminal.
-Its current qualified checkpoint is /94 `c66928d`. Approval covers
+The initial proposal used /94 `c66928d`. Current qualified evidence
+is recorded in the Phase 12 register above. Approval covers
 the coordination sequence, exact archive checks already granted,
 local technical fixes and verifier reruns within the steps below.
 Each future data grant, replay, optimizer, fresh workload, RI-F

@@ -5632,6 +5632,59 @@
         "cleanup.scratch": 0,
         "authority_preflight_open.owner": "Q121"
       }
+    },
+    "ri-118-recovery-budget-source": {
+      "receipt": "docs/upgrades/ri/ri-recovery-cohort-budget-118.json",
+      "receipt_sha256": "0030e48dc283602bd8e15a60f601d45544d9bedc1d9cc468c8a409c846ade005",
+      "receipt_commit": "79f3d06bea6f1d84f332f9a36dae1e97baf4809b",
+      "source_artifact_pins": {
+        "q121": "f0253b99063c92bc6f9e3cf5751955d1bf40af10",
+        "ri": "79f3d06bea6f1d84f332f9a36dae1e97baf4809b"
+      },
+      "path": "RI recovery cohort row and output byte limits",
+      "contract_profile": "Public retained mechanism recovery",
+      "data_role": "Synthetic observed and censored paths and bounded cohort",
+      "oracle": "Typed aggregate cap before mark validation and exact UTF-8 byte limit",
+      "observed": "Nine scoped passes. Over-budget refusal and exact-fit payload preserve prior complete report identities.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "attempts.baseline_focused.passed": 7,
+        "attempts.baseline_focused.failed": 2,
+        "attempts.candidate.passed": 9,
+        "attempts.candidate.failed": 0,
+        "scope.row_cap_before_mark_validation": true,
+        "scope.report_cap_before_record_retention": true,
+        "scope.valid_output_byte_identical": true,
+        "cleanup.scratch": 0
+      }
+    },
+    "ri-118-recovery-budget-installed": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-recovery-budget-118.json",
+      "receipt_sha256": "c5310873d8ca6db068368477d60af92c510bd0c66b6f2a204638c6f51aa38618",
+      "receipt_commit": "0f3d7b6b78dceab0510dda882c4fda2310d2d564",
+      "source_artifact_pins": {
+        "q121": "f0253b99063c92bc6f9e3cf5751955d1bf40af10",
+        "candidate": "e7bd25bbde061c2030696b27a9de42d5281ec595",
+        "core_wheel_sha256": "971c380f262d466d1b2f6a6ec23872c9f9095d52a7875a7f6fc04ea99110568f"
+      },
+      "path": "RI installed /118 recovery cohort budget",
+      "contract_profile": "Exact source/direct/sdist-derived consumer",
+      "data_role": "Synthetic reader regressions and prior native receipts on their original tuple",
+      "oracle": "215 ordered reader cases on each role, exact wheels and unchanged earlier fixture population",
+      "observed": "The eight recovery cases qualify the affected read-only behavior. Native guard and original evidence gates remain open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "prior_reader_cases_per_role": 207,
+        "recovery_cases_per_role": 8,
+        "reader_cases_per_role": 215,
+        "fixture_files": 41,
+        "unchanged_native_evidence.carried_only": true,
+        "unchanged_native_evidence.new_ingress_invocations": 0,
+        "unchanged_native_evidence.affected_producer_scope": 12,
+        "new_financial_executions": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch": 0
+      }
     }
   },
   "requirements": [
@@ -9134,7 +9187,9 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "next-local-recovery-cohorts"
+        "next-local-recovery-cohorts",
+        "ri-118-recovery-budget-source",
+        "ri-118-recovery-budget-installed"
       ],
       "open_items": {
         "owners": [
@@ -9159,7 +9214,9 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "next-local-recovery-cohorts"
+        "next-local-recovery-cohorts",
+        "ri-118-recovery-budget-source",
+        "ri-118-recovery-budget-installed"
       ],
       "open_items": {
         "owners": [
@@ -12060,7 +12117,9 @@
         "q121-101-ri-apf-and-read-side-rollback",
         "q121-103-ri-installed-catalog",
         "q121-111-ri-forecast",
-        "q121-112-ri-crossfit"
+        "q121-112-ri-crossfit",
+        "ri-118-recovery-budget-source",
+        "ri-118-recovery-budget-installed"
       ],
       "open_items": {
         "owners": [
@@ -12328,7 +12387,8 @@
         "q121-116-ri-stage-installed",
         "q121-117-ri-exact-evidence-carry",
         "q121-117-ri-apf-bridge-installed",
-        "q121-118-ri-installed-claims"
+        "q121-118-ri-installed-claims",
+        "ri-118-recovery-budget-installed"
       ],
       "open_items": {
         "owners": [
