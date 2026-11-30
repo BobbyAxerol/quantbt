@@ -18,7 +18,7 @@ def profile(ctx, account, label, *, activation=0, known=0, scheduled=0, until=No
             mode="historical_as_of", environment="synthetic"):
     scope = VenuePolicyScopeV1(ctx.profile.venue, environment, "fixture-region", "fixture-entity",
         account, "ordinary", "single_currency", "custody", "margin", "stp", "net", "cross",
-        ctx.definition.instrument_id, ctx.definition.units.settlement_asset, ctx.profile.venue, service)
+        ctx.definition.instrument_id, ctx.venue_symbol, ctx.definition.units.settlement_asset, ctx.profile.venue, service)
     policy = VenuePolicyRevisionV1(scope, mode, sha256(label.encode()).hexdigest(), ctx.definition.fingerprint,
         scheduled, activation)
     basis = "current_rules_counterfactual" if mode == "current_policy_counterfactual" else "historical_vintage"
@@ -56,6 +56,17 @@ def test_unknown_and_conflicting_transitions_are_typed():
         resolve((old, conflict), old.policy.scope, 25, 25)
 
 
+def test_later_confirmation_only_resolves_unknown_at_its_knowledge_clock():
+    ctx = context("okx_swap")
+    old = profile(ctx, "a", "old", until=25)
+    pending = profile(ctx, "a", "rollout", activation=None, known=10, scheduled=20)
+    confirmed = profile(ctx, "a", "rollout", activation=25, known=30, scheduled=20)
+    timeline = old, pending, confirmed
+    with pytest.raises(ContractError, match="POLICY_ACTIVATION_UNKNOWN"):
+        resolve(timeline, old.policy.scope, 26, 26)
+    assert resolve(timeline, old.policy.scope, 30, 30) == confirmed
+
+
 @pytest.mark.parametrize("venue,adapter,quantity_key,expected", [
     ("okx_swap", OKXSwapExecutionAdapter, "sz", "10"),
     ("binance_usdm", BinanceUsdMExecutionAdapter, "quantity", "0.010"),
@@ -76,6 +87,8 @@ def test_adapter_and_existing_order_command_preserve_resolved_policy(venue, adap
     assert metadata["decision_ns"] == metadata["known_at_ns"] == opening
     with pytest.raises(ContractError, match="POLICY_SCOPE_MISMATCH.*account_id"):
         adapter(replace(scoped, account_id="other-account"))
+    with pytest.raises(ContractError, match="POLICY_SCOPE_MISMATCH.*venue_symbol"):
+        adapter(replace(scoped, venue_symbol=scoped.venue_symbol.replace("ETH", "BTC")))
 
 
 def test_binance_conditional_service_has_distinct_policy_scope():
@@ -91,9 +104,20 @@ def test_binance_conditional_service_has_distinct_policy_scope():
     assert mapped.to_metadata()["venue_policy_v1"]["scope"]["service"] == "conditional"
 
 
+def test_order_lowering_requires_rebinding_after_account_policy_expires():
+    opening = pd.Timestamp("2026-11-19T00:00:00Z").value
+    ctx = context(decision_ns=opening - 2, known_at_ns=opening - 2)
+    declared = profile(ctx, ctx.account_id, "old", until=opening)
+    scoped = replace(ctx, profile=declared)
+    mapped = BinanceUsdMExecutionAdapter(scoped).translate(VenueOrderSpecV1(1, "limit", 10, limit_ticks=1000))
+    with pytest.raises(ContractError, match="POLICY_CHANGED_BEFORE_OPEN"):
+        mapped.to_order_command(pd.Timestamp("2026-11-19T01:00:00Z"),
+            execution_config=execution_config(scoped), execution_index=execution_index(), allow_modeled_execution=True)
+
+
 def test_counterfactual_consent_and_actual_authority_are_separate():
     ctx = context()
-    declared = profile(ctx, ctx.account_id, "scenario", known=ctx.decision_ns + 1,
+    declared = profile(ctx, ctx.account_id, "scenario", activation=None, known=ctx.decision_ns + 1,
         mode="current_policy_counterfactual")
     assert resolve((declared,), declared.policy.scope, ctx.decision_ns, ctx.known_at_ns,
         mode="current_policy_counterfactual") == declared

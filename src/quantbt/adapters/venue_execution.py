@@ -205,6 +205,7 @@ def validate_context(context, venue, quantity_unit):
             raise ContractError("POLICY_MODE_MISMATCH", "allow_counterfactual", "consent and policy mode must agree")
         for name, expected in (
             ("account_id", context.account_id), ("instrument_id", context.definition.instrument_id),
+            ("venue_symbol", context.venue_symbol),
             ("position_mode", context.position_mode), ("margin_mode", context.margin_mode),
             ("settlement_currency", context.definition.units.settlement_asset),
             ("product_family", venue),
@@ -213,7 +214,7 @@ def validate_context(context, venue, quantity_unit):
                 raise ContractError("POLICY_SCOPE_MISMATCH", name, "context does not match declared policy scope")
         if policy.definition_sha256 != context.definition.fingerprint:
             raise ContractError("POLICY_DEFINITION_MISMATCH", "definition_sha256", "policy names another definition")
-        if policy.account_effective_at_ns is None:
+        if policy.mode == "historical_as_of" and policy.account_effective_at_ns is None:
             raise ContractError("POLICY_ACTIVATION_UNKNOWN", "account_effective_at_ns", "account activation is unresolved")
         if scope.environment != "synthetic":
             raise ContractError("POLICY_AUTHORITY_REQUIRED", "environment", "account-effective evidence is required")
@@ -383,6 +384,14 @@ class VenueOrderMappingV1:
         opening=int(profile.opening_ns[row])
         if opening<self.context.decision_ns:
             raise ValueError("mapped decision is after the actual opening; command cannot be backdated")
+        context = self.context
+        if context.profile.policy is not None and any(
+            not record.window.permits(opening, context.known_at_ns,
+                                      allow_counterfactual=context.allow_counterfactual)
+            for record in (context.profile, context.definition)
+        ):
+            raise ContractError("POLICY_CHANGED_BEFORE_OPEN", "effective_opening_ns",
+                                "resolve the applicable policy and definition again before lowering")
         expiry=self.order.expires_at_ns
         if expiry is not None:
             if expiry<=opening:

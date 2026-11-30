@@ -21,6 +21,7 @@ class VenuePolicyScopeV1:
     position_mode: str
     margin_mode: str
     instrument_id: str
+    venue_symbol: str
     settlement_currency: str
     product_family: str
     service: str
@@ -79,12 +80,19 @@ def resolve_venue_policy(profiles, *, scope, mode, effective_at, known_at):
     matching = tuple(profile for profile in profiles if profile.policy.scope == scope and profile.policy.mode == mode)
     if not matching:
         raise ContractError("UNSUPPORTED_POLICY_SCOPE", "scope", "no policy in the declared mode for this scope")
-    if mode == "historical_as_of" and any(
-        profile.policy.account_effective_at_ns is None and profile.policy.scheduled_at_ns <= effective
-        and profile.window.known_at_ns <= knowledge
-        for profile in matching
-    ):
-        raise ContractError("POLICY_ACTIVATION_UNKNOWN", "account_effective_at_ns", "account activation is unresolved")
-
-    eligible = tuple(profile for profile in matching if profile.policy.account_effective_at_ns is not None)
-    return resolve_revision(eligible, effective_at=effective, known_at=knowledge, allow_counterfactual=counterfactual)
+    if mode == "historical_as_of":
+        resolved = tuple(profile for profile in matching if profile.policy.account_effective_at_ns is not None)
+        confirmed_at = {}
+        for profile in resolved:
+            published = profile.window.known_at_ns
+            if published <= knowledge:
+                confirmed_at[profile.revision] = max(confirmed_at.get(profile.revision, published), published)
+        for profile in matching:
+            pending = profile.policy.account_effective_at_ns is None
+            published = profile.window.known_at_ns
+            confirmation = confirmed_at.get(profile.revision)
+            if (pending and profile.policy.scheduled_at_ns <= effective and published <= knowledge
+                    and (confirmation is None or confirmation <= published)):
+                raise ContractError("POLICY_ACTIVATION_UNKNOWN", "account_effective_at_ns", "account activation is unresolved")
+        matching = resolved
+    return resolve_revision(matching, effective_at=effective, known_at=knowledge, allow_counterfactual=counterfactual)

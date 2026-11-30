@@ -29,3 +29,13 @@ Attempt 1 stopped during collection. An inherited effective-rule test imports it
 The phase remains `IN_PROGRESS`. OMA owns the remaining raw field and minute-role evidence and final requirement dispositions. Q121 owns native policy/ledger implementation. Exact venue-account authority stays `BLOCKED_PROFILE/DATA`. The source receipt alone leaves the installed core roles and final public exit open.
 
 At commit review RI `06f4659` updated the shared handoff and its plan only. Its `/112` consumer evidence remains on `b73ccfa`. Q121 `44d21cc` has additional uncommitted recorded batch/transport work. The adapter changes in this slice are outside those edited source paths; the financial schema and execution clocks remain Q121-owned.
+
+## Installed policy slice and source refinement
+
+The exact `0dbe774` core direct-wheel and sdist-wheel passed the same 723-node roster per role with the pinned `/112` ELF. The wheels share a digest. Each consumer verified 294 imported package modules. Cleanup rehashed 59 protected files after checking 181 host processes, with an observed free-space gain of 156,340,224 bytes. [Two-role receipt](oma-02-policy-installed.json)
+
+Source review found two additional failure paths. A bound policy could be applied to a different raw venue symbol for the same canonical instrument, or expire before the selected execution opening. Both now produce typed errors before lowering. The resolver preserves unknown rollout status until an authoritative synthetic confirmation becomes knowable, and a consented counterfactual accepts an independently pinned scenario even when historical activation is unknown.
+
+`QualifiedMiniBundle.confirmed_minute_bars` extends the existing byte-verified bundle with a bounded preflight check of exact parent opening/closing membership, requested role and data cutoff. Duplicate and unfinished observations remain errors, missing intervals and late bars have distinct typed errors, and zero volume is retained. The read preserves its parent signal authority and provides coverage for the declared role, with BAR1M execution still held to its separate gate. The source roster passed 728 before the late opening guard and 729 after it, each with host-aware cleanup. These revisions require new core artifacts and replay on both installed roles before phase exit. [Source refinement receipt](oma-02-policy-refinement.json)
+
+At this checkpoint RI `5acb9f2` started qualifying `/113`. Q121 `44d21cc` remains the sibling producer head. OMA preserves the authorized `/112` base and checks Q121 data and RI readback contracts if minute evidence is exported. Work remaining includes final route/result witnesses, raw field/unit and authority dispositions, and installed qualification for the new source.
