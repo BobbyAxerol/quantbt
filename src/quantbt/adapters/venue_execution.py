@@ -5,9 +5,10 @@ from dataclasses import dataclass, asdict
 import hashlib
 from urllib.parse import urlsplit
 
-from ..contracts._shared import canonical_json, require_identifier, strict_json, timestamp_ns
+from ..contracts._shared import ContractError, canonical_json, require_identifier, strict_json, timestamp_ns
 from ..contracts.numeric import checked_count, PriceDomain, QuantityUnit, validate_rate
 from ..contracts.profiles import InstrumentDefinitionV1, RevisionWindowV1
+from .venue_policy import VenuePolicyRevisionV1
 
 
 def _positive(value, name):
@@ -37,6 +38,7 @@ class VenueExecutionProfileV1:
     revision: str
     window: RevisionWindowV1
     source_urls: tuple[str, ...]
+    policy: VenuePolicyRevisionV1 | None = None
 
     def __post_init__(self):
         _choice(self.venue, "venue", ("binance_usdm", "okx_swap"))
@@ -55,10 +57,24 @@ class VenueExecutionProfileV1:
             if (parsed.scheme != "https" or not parsed.netloc
                     or parsed.username is not None or parsed.password is not None or parsed.query):
                 raise ValueError("explicit HTTPS source without credentials or query parameters required")
+        if self.policy is not None:
+            if type(self.policy) is not VenuePolicyRevisionV1:
+                raise TypeError("exact VenuePolicyRevisionV1 required")
+            if self.policy.scope.venue != self.venue:
+                raise ContractError("POLICY_SCOPE_MISMATCH", "venue", "profile and policy venues differ")
+            counterfactual = self.policy.mode == "current_policy_counterfactual"
+            if counterfactual != (self.window.basis == "current_rules_counterfactual"):
+                raise ContractError("POLICY_MODE_MISMATCH", "basis", "profile window and policy mode differ")
+            activation = self.policy.account_effective_at_ns
+            if self.policy.mode == "historical_as_of" and activation is not None and activation != self.window.effective_from_ns:
+                raise ContractError("POLICY_ACTIVATION_MISMATCH", "effective_from_ns", "window must start at account activation")
 
     @property
     def fingerprint(self):
-        return hashlib.sha256(canonical_json(asdict(self)).encode()).hexdigest()
+        fields = asdict(self)
+        if self.policy is None:
+            del fields["policy"]
+        return hashlib.sha256(canonical_json(fields).encode()).hexdigest()
 
 
 @dataclass(frozen=True, slots=True)
@@ -183,6 +199,24 @@ def validate_context(context, venue, quantity_unit):
         raise TypeError("exact VenueExecutionContextV1 required")
     if context.profile.venue != venue:
         raise ValueError("venue profile does not match adapter")
+    if (policy := context.profile.policy) is not None:
+        scope = policy.scope
+        if context.allow_counterfactual != (policy.mode == "current_policy_counterfactual"):
+            raise ContractError("POLICY_MODE_MISMATCH", "allow_counterfactual", "consent and policy mode must agree")
+        for name, expected in (
+            ("account_id", context.account_id), ("instrument_id", context.definition.instrument_id),
+            ("position_mode", context.position_mode), ("margin_mode", context.margin_mode),
+            ("settlement_currency", context.definition.units.settlement_asset),
+            ("product_family", venue),
+        ):
+            if getattr(scope, name) != expected:
+                raise ContractError("POLICY_SCOPE_MISMATCH", name, "context does not match declared policy scope")
+        if policy.definition_sha256 != context.definition.fingerprint:
+            raise ContractError("POLICY_DEFINITION_MISMATCH", "definition_sha256", "policy names another definition")
+        if policy.account_effective_at_ns is None:
+            raise ContractError("POLICY_ACTIVATION_UNKNOWN", "account_effective_at_ns", "account activation is unresolved")
+        if scope.environment != "synthetic":
+            raise ContractError("POLICY_AUTHORITY_REQUIRED", "environment", "account-effective evidence is required")
     for record in (context.profile, context.definition):
         if not record.window.permits(context.decision_ns, context.known_at_ns,
                 allow_counterfactual=context.allow_counterfactual):
@@ -230,6 +264,11 @@ class VenueOrderMappingV1:
             raise TypeError("attached exits must be an exact immutable typed tuple")
         if type(self.route) is not str or not self.route.startswith("/"):
             raise ValueError("relative venue route required")
+        if (policy := self.context.profile.policy) is not None:
+            ordinary = self.order.kind in {"market", "limit"}
+            service = "attached" if self.attached else "ordinary" if ordinary else "conditional"
+            if policy.scope.service != service:
+                raise ContractError("POLICY_SERVICE_MISMATCH", "service", "policy does not cover this order channel")
         if type(self.payload_json) is not str or len(self.payload_json.encode("utf-8")) > 65536:
             raise ValueError("venue mapping payload must be bounded UTF-8 JSON at most 64 KiB")
         parsed = strict_json(self.payload_json)
@@ -243,14 +282,21 @@ class VenueOrderMappingV1:
 
     @property
     def fingerprint(self):
-        return hashlib.sha256(canonical_json(dict(context=asdict(self.context),
-            order=asdict(self.order), route=self.route, payload=self.payload,
-            attached=[asdict(item) for item in self.attached])).encode()).hexdigest()
+        identity = self._identity()
+        identity["payload"] = self.payload
+        del identity["payload_json"]
+        return hashlib.sha256(canonical_json(identity).encode()).hexdigest()
+
+    def _identity(self):
+        fields = asdict(self)
+        if self.context.profile.policy is None:
+            del fields["context"]["profile"]["policy"]
+        return fields
 
     def to_metadata(self):
         self._validate_binding()
         units = self.context.definition.units
-        return dict(schema="quantbt.venue-order-mapping.v1", fingerprint=self.fingerprint,
+        result = dict(schema="quantbt.venue-order-mapping.v1", fingerprint=self.fingerprint,
             venue=self.context.profile.venue, profile_revision=self.context.profile.revision,
             profile_fingerprint=self.context.profile.fingerprint,
             definition_fingerprint=self.context.definition.fingerprint,
@@ -264,6 +310,9 @@ class VenueOrderMappingV1:
             known_at_ns=self.context.known_at_ns, counterfactual=self.context.allow_counterfactual,
             route=self.route, payload=self.payload, venue_execution_equivalence=False,
             attached_activation="NOT_QUALIFIED" if self.attached else "not_applicable")
+        if self.context.profile.policy is not None:
+            result["venue_policy_v1"] = asdict(self.context.profile.policy)
+        return result
 
     def _validate_binding(self):
         if self.context.profile.venue == "binance_usdm":

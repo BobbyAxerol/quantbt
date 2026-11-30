@@ -61170,8 +61170,8 @@ deferred evidence claims retain their existing owners and destinations.
 <a id="oma-02"></a>
 #### OMA-02 — Venue rules and historical policy
 
-**Status.** APPROVED. Foundation `/112` passed; verify selected Q121-02/06
-prerequisites during source binding.
+**Status.** APPROVED / IN_PROGRESS. Foundation `/112` and selected Q121-02/06
+entry boundaries verified. [Phase report and source binding](../docs/upgrades/oma/oma-02-report.md).
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and
