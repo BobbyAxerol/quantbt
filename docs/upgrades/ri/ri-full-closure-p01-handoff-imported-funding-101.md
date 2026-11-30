@@ -1,0 +1,40 @@
+# RI Phase 1 — Q121 /101 imported funding discharge
+
+RI authenticated Q121 `f4df279eb95d06ecaa6f05f1106abe9764748f35`
+against predecessor /100, its exact core sdist and both wheel roles,
+and the unchanged /95 native wheel and ELF. The owner receipts show
+94 source cases and 10 cases on each installed role. The predecessor
+control had four failures in eight cases.
+
+Two cold receipts bind separately running capture and restore
+processes in isolated and pooled-cross margin. The capture uses the
+/99 owner wheel, and restore uses the /101 sdist-rebuilt owner wheel.
+The four compressed checkpoint and prefix files retain their raw
+hashes and identities. The scoped legacy action completion advances
+from 14 to 24. Both restores retain the separate action at 49,
+one receipt at 49, zero new position fills, and terminal balances
+of 108 and 92. RI authenticated the retained receipts and packets
+as inert bytes.
+
+Q121 owns funding-payment effects and original exchange discharge
+clocks in `financial_action_funding_clock.py`, receipt partition and
+legacy prefix recovery. RI owns the downstream cutoff, attribution,
+APF and delivery qualification on the composed candidate. The
+detached catalog copy change in RI `af5b6e3` is independent and
+should join the next composed candidate with its own installed
+reader controls.
+
+The verifier checked 103 hashes twice and left zero scratch.
+Its initial attempt used the native ELF field name from the older
+/99 cold receipt. The successful run bound the /100 field and
+retained the initial transcript. The custody projection has 539,623
+keys with 15,988 missing and three changed original paths.
+
+The scoped producer handoff is complete. RI cold restore executions
+await separate approval. Installed, Parquet, external original
+evidence, independent confirmation and final delivery gates remain
+open on the RI tuple.
+
+[Machine receipt](ri-full-closure-p01-handoff-imported-funding-101.json) ·
+[Predecessor handoff](ri-full-closure-p01-handoff-funding-clock-100.md) ·
+[Owner report](../../../../../../docs/upgrades/q121-16/IMPORTED_V6_FUNDING_DISCHARGE_REPORT.md)

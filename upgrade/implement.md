@@ -67544,6 +67544,21 @@ executions. RI runtime, both installed roles and Parquet remain
 pending on this checkpoint.
 [Static result](../docs/upgrades/ri/ri-full-closure-p12-static-funding-clock-100.json)
 
+<a id="ri-full-closure-p01-handoff-imported-funding-101"></a>
+**Phase 1 step 5, Q121 /101 terminal handoff.** The producer
+`f4df279` binds original exchange funding discharge to the
+imported owner receipt and partition contract. The exact artifacts,
+94 source and 10 cases per installed role, two cold receipts
+and 103 hashes verify. The two margin scopes retain their imported
+identities and restore legacy action completion from 14 to 24.
+Q121 owns these contracts. RI owns the cutoff, attribution,
+APF and delivery checks after /101 is staged first. The RI catalog
+allocation change is independent and joins the following composition.
+Custody grows to 539,623 entries with the same 15,991 unresolved
+originals. New cold restores retain their separate approval gate.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-funding-101.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-funding-101.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
@@ -67639,7 +67654,10 @@ module. Candidate `2fbb357` carries /99 through exact source,
 native, both normally installed wheels and Parquet. Final owner
 decisions still depend on the eligible tuple and required evidence.
 Q121 /100 `80c1221` has its authenticated funding-completion
-terminal. The RI composed /100 rerun follows that owner handoff.
+terminal and a static composition. Its successor /101 `f4df279`
+has an authenticated imported-funding-discharge terminal. Current
+RI qualification follows the /101 handoff and includes the Phase 9
+detached catalog change.
 [Full /94 qualification](../docs/upgrades/ri/ri-full-closure-p12-installed-94.md) ·
 [Catalog-only qualification](../docs/upgrades/ri/ri-full-closure-p12-catalog-buffer-package-94.md) ·
 [Broader core roster](../docs/upgrades/ri/ri-full-closure-p12-catalog-core-roster-94.md) ·
