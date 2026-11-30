@@ -219,6 +219,14 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
                 **({"feedback_policy": feedback_policy} if feedback_policy is not None else {}))
     bundle = component.order_bundle
     liquidity = bundle.liquidity_bundle
+    from ..core.liquidity_execution import SyntheticDepthStpBundleV1
+    stp_metadata = {} if type(liquidity) is not SyntheticDepthStpBundleV1 else {
+        "synthetic_depth_stp_v1": {
+            "accounts": tuple((row.account, row.group, row.mode) for row in liquidity.stp_accounts),
+            "same_price_priority": "OWN_BEFORE_EXTERNAL",
+            "cancel_maker_fok": "ATOMIC_ROLLBACK",
+        },
+    }
     from ..core.order_risk_observations import RecordedOrderRiskObservationPlanV1, RECORDED_RISK_STATUS
     recorded_risk = type(bundle.risk_observation_plan) is RecordedOrderRiskObservationPlanV1
     from ..core.order_recorded_algorithms import RecordedAlgorithmOrderBundleV2
@@ -236,6 +244,7 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
             "information_source_authentication": "CALLER_DECLARED_NOT_VENUE_CERTIFIED"}
            if information_view is not None else {}),
         **venue_metadata,
+        **stp_metadata,
         **({"account_position_close_all_v1": native.order_execution.close_all_states(),
             "close_all_quantity_authority": "COMMITTED_NATIVE_POSITION_AT_TRIGGER",
             "close_all_scope": "MODELED_WHOLE_NET_POSITION_NOT_CAMPAIGN_OWNERSHIP",

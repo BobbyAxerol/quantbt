@@ -260,6 +260,9 @@ impl CarrySessionV1 {
         if !self.account.plan.accounts.contains(&order.place.account) {
             return Ok(Some("UNKNOWN_ACCOUNT"));
         }
+        if let Some(reason) = self.synthetic_stp_admission_rejection(order) {
+            return Ok(Some(reason));
+        }
         let binding = match self.order_binding(order) {
             Ok(value) => value,
             Err(_) => return Ok(Some("UNKNOWN_SYMBOL")),
@@ -351,6 +354,7 @@ impl CarrySessionV1 {
         }
         if order.place.post_only
             && (self.book_would_take(order, event.available_at)?
+                || self.synthetic_stp_crosses_maker(order)
                 || self
                     .order_execution
                     .as_ref()

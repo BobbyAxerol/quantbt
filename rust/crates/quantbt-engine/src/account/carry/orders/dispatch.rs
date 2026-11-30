@@ -79,6 +79,10 @@ impl CarrySessionV1 {
             OrderActionV1::Decision { decision_id } => self.record_order_decision(event, *decision_id)?,
             OrderActionV1::CommandArrival(command) => self.order_command_arrival(event, command)?,
             OrderActionV1::ConfigureLiquidity(spec) => self.configure_liquidity(spec)?,
+            OrderActionV1::ConfigureSyntheticDepthStp { liquidity, accounts } => {
+                self.validate_synthetic_depth_stp(event.event_id, liquidity, accounts)?;
+                self.configure_liquidity(liquidity)?;
+            }
             OrderActionV1::ConfigureAlgorithms(specs) => self.configure_algorithms(event, specs)?,
             OrderActionV1::ConfigureCloseAll(specs) => self.configure_close_all(event, specs)?,
             OrderActionV1::CloseAllWake { policy_id } => self.close_all_wake(event, *policy_id)?,

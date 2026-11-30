@@ -1,17 +1,25 @@
 """Literal OMA matching cases through the existing native account owner."""
 from dataclasses import replace
 from fractions import Fraction
+from hashlib import sha256
+from types import SimpleNamespace
 
 import pytest
 
 from quantbt.core.order_execution import OrderExecutionFee
 from quantbt.core.order_algorithms import AlgorithmBbo
+from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
+from quantbt.core.carry import CarryBundle
+from quantbt.core.financial_transport import FinancialExecutionRequestV1
+from quantbt.core.liquidity_execution import SyntheticDepthStpBundleV1, SyntheticStpAccountV1
+from tests.accounting_q12104.test_oma_fixed_valuation import audited
 from tests.algorithms_q12110.test_q12110_public import (
     balances, book, commands, reference, reports, request as algorithm_request, task,
 )
 from tests.liquidity_q12109.test_public_depth import book_event, fills, place, request, run
 
 from .test_physical_action_partial_cancel import _order_state
+from .test_physical_action_durable_receipts import _advance
 
 
 def three_level_book(commands):
@@ -138,3 +146,126 @@ def test_legacy_stp_uses_physical_account_identity_before_external_depth(tif, sa
         assert fills(result) == [(20, 100, 2), (20, 102, 3)]
         assert resources[(1, 0)][:2] == (19494, 0)
         assert resources[(1, 1)][0] == 5
+
+
+def grouped_book(mode, tif, *, same_group=True, later_lots=3, wanted=5, control=False):
+    tape = (book_event(1, 1, levels=((1, 99, 1), (-1, 100, 2), (-1, 102, later_lots))),)
+    maker = place(10, 2, side=-1, price=101, lots=2, post_only=True)
+    taker = place(20, 3, price=102, lots=wanted, tif=tif)
+    taker = replace(taker, command=replace(taker.command, account=1))
+    scheduled = (maker, taker)
+    if control:
+        later = place(30, 4, price=102, lots=2 + later_lots, tif="fok")
+        scheduled += (replace(later, command=replace(later.command, account=2)),)
+    raw = request(tape, scheduled, feedback_latency=1)
+    liquidity = raw.order_bundle.liquidity_bundle
+    accounts = (SyntheticStpAccountV1(account=0, group=7, mode="cancel_taker"),
+                SyntheticStpAccountV1(account=1, group=7 if same_group else 8, mode=mode))
+    opening = (*raw.opening_balances, (0, 1, (2, 0, 0, 0, 0, 0, 0)),
+               (1, 0, (20000, 0, 0, 0, 0, 0, 0)))
+    if control:
+        accounts += (SyntheticStpAccountV1(account=2, group=9, mode="cancel_taker"),)
+        opening += ((2, 0, (20000, 0, 0, 0, 0, 0, 0)),)
+    policy = SyntheticDepthStpBundleV1(profile=liquidity.profile, events=liquidity.events, stp_accounts=accounts)
+    return replace(raw, accounts=tuple(row.account for row in accounts), opening_balances=opening,
+                   order_bundle=replace(raw.order_bundle, liquidity_bundle=policy))
+
+
+@pytest.mark.parametrize("mode,tif,expected,maker_held,reason", [
+    ("cancel_taker", "ioc", [(20, 100, 2)], 2, "STP_CANCEL_TAKER"),
+    ("cancel_taker", "gtc", [(20, 100, 2)], 2, "STP_CANCEL_TAKER"),
+    ("cancel_taker", "fok", [], 2, "STP_CANCEL_TAKER"),
+    ("cancel_both", "ioc", [(20, 100, 2)], 0, "STP_CANCEL_BOTH"),
+    ("cancel_both", "fok", [], 2, "STP_CANCEL_BOTH_FOK_UNSUPPORTED"),
+    ("cancel_maker", "ioc", [(20, 100, 2), (20, 102, 3)], 0, "STP_CANCEL_MAKER"),
+    ("cancel_maker", "fok", [(20, 100, 2), (20, 102, 3)], 0, "STP_CANCEL_MAKER"),
+])
+def test_synthetic_stp_modes_apply_at_the_own_maker_price(mode, tif, expected, maker_held, reason):
+    raw = grouped_book(mode, tif)
+    result = run(raw)
+    assert fills(result) == expected
+    assert reason in result.native.order_execution.report_reasons
+    assert _order_state(result, 20)[:3] == (sum(lots for _, _, lots in expected), 0, "Terminal")
+    assert _order_state(result, 10)[1] == maker_held
+    cash = balances(result)
+    assert cash[(0, 0)][:2] == (20000, 0)
+    assert cash[(0, 1)][:2] == (2 - maker_held, maker_held)
+    assert cash[(1, 0)][:2] == (20000 - sum(price * lots for _, price, lots in expected), 0)
+    assert cash.get((1, 1), (0,))[0] == sum(lots for _, _, lots in expected)
+    if reason == "STP_CANCEL_BOTH_FOK_UNSUPPORTED":
+        assert not [row for row in reports(result) if row["order_id"] == 20 and row["report_kind"] == 1]
+    policy = result.metadata["synthetic_depth_stp_v1"]
+    assert policy["accounts"] == ((0, 7, "cancel_taker"), (1, 7, mode))
+
+
+def test_distinct_group_and_full_prefix_each_avoid_maker_cancellation():
+    other = run(grouped_book("cancel_maker", "fok", same_group=False))
+    prefix = run(grouped_book("cancel_maker", "fok", wanted=2))
+    assert fills(other) == [(20, 100, 2), (20, 102, 3)]
+    assert fills(prefix) == [(20, 100, 2)]
+    for result in (other, prefix):
+        assert balances(result)[(0, 1)][:2] == (0, 2)
+        assert "STP_CANCEL_MAKER" not in result.native.order_execution.report_reasons
+
+
+def test_post_only_rejects_a_same_group_maker_even_without_crossing_external_quotes():
+    raw = grouped_book("cancel_maker", "gtc")
+    rest, incoming = raw.order_bundle.scheduled_commands
+    incoming = replace(incoming, command=replace(incoming.command, price_ticks=101, post_only=True))
+    liquidity = raw.order_bundle.liquidity_bundle
+    book_without_cross = book_event(1, 1, levels=((1, 99, 1), (-1, 102, 3)))
+    bundle = replace(raw.order_bundle, scheduled_commands=(rest, incoming),
+                     liquidity_bundle=replace(liquidity, events=(book_without_cross,)))
+    result = run(replace(raw, order_bundle=bundle))
+    assert fills(result) == []
+    assert "POST_ONLY_WOULD_TAKE" in result.native.order_execution.report_reasons
+    assert balances(result)[(0, 1)][:2] == (0, 2)
+
+
+def test_opt_in_stp_own_maker_has_priority_at_an_equal_external_price():
+    raw = grouped_book("cancel_taker", "ioc")
+    rest, incoming = raw.order_bundle.scheduled_commands
+    rest = replace(rest, command=replace(rest.command, price_ticks=100))
+    result = run(replace(raw, order_bundle=replace(raw.order_bundle, scheduled_commands=(rest, incoming))))
+    assert fills(result) == []
+    assert "STP_CANCEL_TAKER" in result.native.order_execution.report_reasons
+    assert balances(result)[(0, 1)][:2] == (0, 2)
+
+
+def test_cancel_maker_fok_shortfall_rolls_back_maker_and_preserves_book_for_other_group():
+    result = run(grouped_book("cancel_maker", "fok", later_lots=2, control=True))
+    assert fills(result) == [(30, 100, 2), (30, 102, 2)]
+    assert "FOK_INSUFFICIENT_ELIGIBLE_QUANTITY" in result.native.order_execution.report_reasons
+    assert "STP_CANCEL_MAKER" not in result.native.order_execution.report_reasons
+    assert balances(result)[(0, 1)][:2] == (0, 2)
+    assert balances(result)[(1, 0)][:2] == (20000, 0)
+
+
+def test_cancel_maker_fok_precommit_failure_preserves_original_holds_and_fills():
+    raw = replace(grouped_book("cancel_maker", "fok"), maximum_operations=5)
+    with pytest.raises(ValueError, match="Capacity") as failure:
+        run(raw)
+    partial = SimpleNamespace(native=failure.value.quantbt_financial_partial)
+    assert fills(partial) == []
+    assert balances(partial)[(0, 1)][:2] == (0, 2)
+    assert not [row for row in reports(partial) if row["reason"] == "STP_CANCEL_MAKER"]
+
+
+def test_grouped_fok_consumption_and_effective_cancel_survive_cold_restore():
+    raw = replace(grouped_book("cancel_maker", "fok"), carry_bundle=CarryBundle(()))
+    maker, _ = raw.order_bundle.scheduled_commands
+    prefix = replace(raw, as_of=2, order_bundle=replace(raw.order_bundle, scheduled_commands=(maker,)))
+    root = FinancialExecutionRequestV1(financial=audited(prefix))
+    full = FinancialExecutionRequestV1(financial=audited(raw))
+    with NativeFinancialStreamSessionV2(root) as owner:
+        _advance(owner)
+        owner.append(full, expected_generation=0)
+        _advance(owner)
+        checkpoint = owner.checkpoint(caller_schema="oma.stp.test.v1", caller_state=b"book")
+    restored, caller = NativeFinancialStreamSessionV2.restore(root, checkpoint,
+        expected_sha256=sha256(checkpoint).hexdigest(), caller_schema="oma.stp.test.v1")
+    with restored:
+        assert caller == b"book"
+        result = restored.result(finalize=True)
+    assert fills(result) == [(20, 100, 2), (20, 102, 3)]
+    assert balances(result)[(0, 1)][:2] == (2, 0)

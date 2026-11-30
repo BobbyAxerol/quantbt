@@ -100,3 +100,45 @@ side effects, unchanged failed-preview resources and exact cold restore.
 The full source cohort passed 130 nodes. Cleanup checked 168 host
 processes and 660 protected files and observed +28,553,216 free bytes.
 [Current STP and cleanup receipt](oma-07-stp-baseline-source.json)
+
+## Synthetic group STP and the FOK transaction
+
+On the existing native `simulate` and financial stream routes, use
+`SyntheticDepthStpBundleV1` in `OrderExecutionBundle.liquidity_bundle`.
+Declare one `SyntheticStpAccountV1` per physical account, in account order.
+Its group determines own-order eligibility and its mode determines the
+taker action. The result carries the account-to-group mapping, the explicit
+own-before-external tie convention and atomic rollback for cancel-maker FOK.
+This capability covers declared synthetic depth with ordinary lots and fixed
+fees. Unsupported order shapes are refused before matching. The original
+bundle retains the established physical-account STP and quote-FOK contract.
+
+The independent external2 / own2 / external3 oracle gives IOC and GTC
+cancel-taker two external lots before the taker remainder cancellation.
+FOK cancel-taker gives zero. Cancel-both IOC consumes the first two and
+releases only the affected maker hold. Cancel-both FOK is rejected before
+acceptance. Cancel-maker IOC and FOK consume the five external lots while
+releasing the reached maker. A distinct group or fully fillable better
+prefix leaves that maker unchanged. Post-only rejects a crossing same-group
+maker even when the external ask is higher.
+
+An undersized cancel-maker FOK preserves the original maker hold and leaves
+the original book available to an unrelated group's later request. A native
+operation-capacity fault after the maker release is staged preserves the
+original hold and zero committed fills. The staged work uses the existing
+ledger, clock and book, followed by one successful publication. This small
+group-interaction path incurs a native workspace fork. Core default matching
+keeps its established path. The cold restore reproduces the successful maker
+cancellation and both fills; the first failed checkpoint attempt remains
+retained with its unregistered diagnostic label. The codec now carries the
+finite STP labels, retaining the prior default action indices.
+
+Source passed 393 cases on the offline native candidate. Three exact
+predecessor controls validated the unchanged default and refusal before
+public or stream execution for explicit groups. The successful native build
+took 109.012 seconds and peaked at 322,404,352 allocated scratch bytes.
+Build and source cleanup reverified 660 and 674 hashes, respectively. The
+group matching and checkpoint evidence closes the synthetic source part of
+`OMA-07/stp/group-transaction`. Installed roles and any exact venue-specific
+priority and FOK side-effect claims retain their qualification scope.
+[Native, source and predecessor receipt](oma-07-stp-transaction-source.json)

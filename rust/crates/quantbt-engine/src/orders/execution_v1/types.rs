@@ -281,6 +281,26 @@ pub enum OrderActionV1 {
     ConfigureRiskObservationsV2(Box<crate::account::native_currency::FinancialValuationFrameV1>),
     MaintenanceCheck(OrderMaintenanceCheckV1),
     ObservedCorrectionGroup(RecordedCorrectionGroupV1),
+    ConfigureSyntheticDepthStp {
+        liquidity: crate::orders::liquidity_v1::LiquiditySpecV1,
+        accounts: Vec<SyntheticStpAccountV1>,
+    },
+}
+
+pub const LIQUIDITY_SETUP_EVENT_ID: u64 = (1 << 56) + (1 << 54);
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
+pub enum SyntheticStpModeV1 {
+    CancelTaker,
+    CancelMaker,
+    CancelBoth,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct SyntheticStpAccountV1 {
+    pub account: quantbt_domain::ids::AccountId,
+    pub group: u64,
+    pub mode: SyntheticStpModeV1,
 }
 
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
@@ -324,6 +344,7 @@ impl OrderActionV1 {
             | Self::ConfigureFees { .. }
             | Self::Definition { .. }
             | Self::ConfigureLiquidity(_)
+            | Self::ConfigureSyntheticDepthStp { .. }
             | Self::ConfigureAlgorithms(_)
             | Self::ConfigureCloseAll(_)
             | Self::ConfigurePackages(_)

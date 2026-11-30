@@ -21,7 +21,7 @@ if TYPE_CHECKING:
     from .package_execution import PackageExecutionBundle, PackageExecutionBundleV2
     from .order_algorithms import ExecutionAlgorithmBundle
     from .order_close_all import ExecutionAlgorithmBundleV2
-    from .liquidity_execution import LiquidityExecutionBundle
+    from .liquidity_execution import LiquidityExecutionBundle, SyntheticDepthStpBundleV1
     from .risk import RiskRequest
     from .order_execution_rules import OrderExecutionFeeProfile, OrderExecutionDefinition
     from .order_recorded import (OrderExecutionRecordedCorrectionGroupV1, OrderExecutionRecordedReport,
@@ -352,7 +352,7 @@ class OrderExecutionBundle:
     risk_observation_plan: OrderRiskObservationPlan | OrderRiskObservationPlanV2 | RecordedOrderRiskObservationPlanV1 | None = None
     fee_profiles: tuple[OrderExecutionFeeProfile, ...] = ()
     definition_events: tuple[OrderExecutionDefinition, ...] = ()
-    liquidity_bundle: LiquidityExecutionBundle | None = None
+    liquidity_bundle: LiquidityExecutionBundle | SyntheticDepthStpBundleV1 | None = None
     algorithm_bundle: ExecutionAlgorithmBundle | ExecutionAlgorithmBundleV2 | None = None
     package_bundle: PackageExecutionBundle | PackageExecutionBundleV2 | None = None
     recorded_reports: tuple[OrderExecutionRecordedReport | OrderExecutionRecordedRestatementV2
@@ -363,7 +363,7 @@ class OrderExecutionBundle:
     def __post_init__(self) -> None:
         from .order_algorithms import ExecutionAlgorithmBundle
         from .order_execution_rules import OrderExecutionFeeProfile, OrderExecutionDefinition
-        from .liquidity_execution import LiquidityExecutionBundle
+        from .liquidity_execution import LiquidityExecutionBundle, SyntheticDepthStpBundleV1
         from .order_recorded import OrderExecutionRecordedCorrectionGroupV1, OrderExecutionRecordedReport
         from .order_risk_observations import risk_observation_capability
         from .order_business import OrderBusinessResponsePlan
@@ -408,6 +408,8 @@ class OrderExecutionBundle:
                 raise TypeError("liquidity_bundle must be a LiquidityExecutionBundle")
             if self.opportunities:
                 raise ValueError("liquidity_bundle cannot mix with legacy opportunities")
+            if type(self.liquidity_bundle) is SyntheticDepthStpBundleV1 and self.package_bundle is not None:
+                raise ValueError("synthetic depth STP policy requires the ordinary matching route")
             liquidity_events = self.liquidity_bundle.events
         _tuple(self.fee_profiles, "fee_profiles", OrderExecutionFeeProfile, 16)
         _tuple(self.definition_events, "definition_events", OrderExecutionDefinition, 4096)

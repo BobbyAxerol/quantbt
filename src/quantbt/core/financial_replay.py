@@ -210,8 +210,13 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
                                    MODELED_IMMEDIATE_MATCH_OWNERSHIP_CAPABILITY)), native)
     if orders is not None and orders.liquidity_bundle is not None:
         from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
+        from .liquidity_execution import SYNTHETIC_DEPTH_STP_CAPABILITY, SyntheticDepthStpBundleV1
+        required = (DEPTH_QUOTE_FOK_CAPABILITY, DEPTH_DEFINITION_EPOCH_CAPABILITY)
+        if type(orders.liquidity_bundle) is SyntheticDepthStpBundleV1:
+            orders.liquidity_bundle.__post_init__()
+            required += (SYNTHETIC_DEPTH_STP_CAPABILITY,)
         require_native_boundary(BoundaryHandshakeV1(
-            required_capabilities=(DEPTH_QUOTE_FOK_CAPABILITY, DEPTH_DEFINITION_EPOCH_CAPABILITY)), native)
+            required_capabilities=required), native)
     if orders is not None and request.admission == "model_proposal" and any(
         rule.binding.upper_price_ticks is not None
         and rule.binding.upper_price_ticks % rule.price_tick_multiple for rule in orders.definition_events

@@ -177,3 +177,40 @@ class LiquidityExecutionBundle:
                 raise ValueError("bar events require bar_conditional fidelity")
             if self.profile.participation_ppm is None:
                 raise ValueError("bar events require explicit participation_ppm")
+
+
+SYNTHETIC_DEPTH_STP_CAPABILITY = "order_synthetic_depth_stp_v1"
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class SyntheticStpAccountV1:
+    """Physical account, independent STP group and taker-selected policy."""
+
+    account: int
+    group: int
+    mode: Literal["cancel_taker", "cancel_maker", "cancel_both"]
+
+    def __post_init__(self) -> None:
+        _integer(self.account, "STP account", high=(1 << 32) - 1)
+        _integer(self.group, "STP group")
+        _choice(self.mode, "STP mode", ("cancel_taker", "cancel_maker", "cancel_both"))
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class SyntheticDepthStpBundleV1(LiquidityExecutionBundle):
+    """Explicit own-before-external ties and all-or-none FOK side effects.
+
+    External observations do not contain the simulator's own resting orders.
+    Every physical account has its own mapping. Equal groups only control STP.
+    """
+
+    stp_accounts: tuple[SyntheticStpAccountV1, ...]
+
+    def __post_init__(self) -> None:
+        LiquidityExecutionBundle.__post_init__(self)
+        _tuple(self.stp_accounts, "stp_accounts", SyntheticStpAccountV1, 256)
+        if self.profile.fidelity != "synthetic":
+            raise ValueError("STP policy requires declared synthetic depth")
+        accounts = tuple(entry.account for entry in self.stp_accounts)
+        if not accounts or tuple(sorted(set(accounts))) != accounts:
+            raise ValueError("STP accounts must be unique and sorted")

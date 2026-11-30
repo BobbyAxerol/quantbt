@@ -301,10 +301,32 @@ pub(crate) fn merge(
         ));
     }
     if let Some(value) = &liquidity_bundle {
+        let liquidity = liquidity::spec(&value.getattr("profile")?)?;
+        let action = if optional_attr(value, "stp_accounts")?.is_some() {
+            if package_bundle.is_some() {
+                return Err(error("synthetic depth STP policy requires the ordinary matching route"));
+            }
+            let accounts = rows(value, "stp_accounts", 256)?.iter().map(|row| {
+                let mode = match row.getattr("mode")?.extract::<&str>()? {
+                    "cancel_taker" => SyntheticStpModeV1::CancelTaker,
+                    "cancel_maker" => SyntheticStpModeV1::CancelMaker,
+                    "cancel_both" => SyntheticStpModeV1::CancelBoth,
+                    _ => return Err(error("unknown synthetic depth STP mode")),
+                };
+                Ok(SyntheticStpAccountV1 {
+                    account: crate::financial_request::physical(bounded(&row, "account", 0, u64::from(u32::MAX))? as i64)?,
+                    group: bounded(&row, "group", 0, u64::MAX)?,
+                    mode,
+                })
+            }).collect::<PyResult<Vec<_>>>()?;
+            OrderActionV1::ConfigureSyntheticDepthStp { liquidity, accounts }
+        } else {
+            OrderActionV1::ConfigureLiquidity(liquidity)
+        };
         added.push(internal(
             LIQUIDITY_SETUP_ID,
             started_at,
-            OrderActionV1::ConfigureLiquidity(liquidity::spec(&value.getattr("profile")?)?),
+            action,
         ));
     }
     if let Some(value) = &algorithm_bundle {

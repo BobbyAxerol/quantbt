@@ -68,6 +68,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     "order_recorded_working_linear_reduction_correction_v1",
     "order_recorded_working_linear_no_hold_correction_v1",
     "order_effective_rules_v1", "liquidity_execution_v1", "order_algorithms_v1",
+    liquidity_execution.SYNTHETIC_DEPTH_STP_CAPABILITY,
     "package_execution_v1", "historical_funding_entitlement_v1",
     "financial_stream_committed_risk_report_v1",
     "order_risk_observations_v1", "order_risk_observations_v2", "order_protective_handoff_v2", "financial_observation_budget_v2",
@@ -224,7 +225,9 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
             if any(type(report) is OrderExecutionRecordedCorrectionGroupV1 for report in reports):
                 required.add(RECORDED_CORRECTION_GROUP_CAPABILITY)
         for name, record_type, capability in (
-            ("liquidity_bundle", liquidity_execution.LiquidityExecutionBundle, "liquidity_execution_v1"),
+            ("liquidity_bundle", liquidity_execution.SyntheticDepthStpBundleV1
+             if type(orders.liquidity_bundle) is liquidity_execution.SyntheticDepthStpBundleV1
+             else liquidity_execution.LiquidityExecutionBundle, "liquidity_execution_v1"),
             ("algorithm_bundle", ExecutionAlgorithmBundleV2 if type(orders.algorithm_bundle) is ExecutionAlgorithmBundleV2
              else order_algorithms.ExecutionAlgorithmBundle, "order_algorithms_v1"),
             ("package_bundle", package_execution.PackageExecutionBundleV2
@@ -235,6 +238,8 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
             if component is not None:
                 _root(component, record_type, prefix + name)
                 required.add(capability)
+        if type(orders.liquidity_bundle) is liquidity_execution.SyntheticDepthStpBundleV1:
+            required.add(liquidity_execution.SYNTHETIC_DEPTH_STP_CAPABILITY)
         if type(orders.package_bundle) is package_execution.PackageExecutionBundleV2:
             _root(orders.package_bundle.parent_controls, PackageParentControlPlanV1,
                   prefix + "package_bundle.parent_controls")
