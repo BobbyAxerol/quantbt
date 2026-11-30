@@ -68273,6 +68273,19 @@ staging is empty and unmounted. The new ELF needs its own
 installed boundary proof. Runtime and final owner gates remain.
 [Composition and reuse](../docs/upgrades/ri/ri-full-closure-p12-static-core-reuse-110.json)
 
+**Phase 12 /110 installed retained-core and native parity.** Two
+exact RI core wheel roles with /110 and /109 ELF yield four valid
+pairings. Public V1 and V2 component, typed and mapping ingress
+return the same 24 accepted decisions. The 69 capabilities and
+stream descriptor agree with /109. The grouped account remains
+an internal owner operation with public ingress and receipt
+gates open. RI performs zero financial dispatches, sessions,
+checkpoint reads and looks. Cleanup rehashes 31 pins and reclaims
+157,212,672 observed tmpfs bytes across serial retirements.
+The mount is empty and inactive. The 156-reader evidence keeps
+its original /109 execution identity.
+[Installed /110 receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-retained-core-110.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
