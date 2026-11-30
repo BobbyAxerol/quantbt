@@ -89,6 +89,10 @@ scope/units, source revisions and observation vintage. Accounting-from-fills,
 observed-intent execution and policy rerun are different questions. The bridge
 reports first divergence and unexplained quantities/costs; it never removes
 observed facts or forces an explanatory residual into a causal allocation.
+For a paired event with incompatible instrument or quantity units the bridge
+leaves quantity and price deltas unavailable. Incompatible reporting currency
+or risk numeraire leaves price and monetary deltas unavailable. The output
+retains the original facts, affected field names and identity or unit blocker.
 
 Native projection requires `FinancialExecutionWitness` from the explicitly
 requested `capture_financial_execution(endpoint, request, strategy=...)` call.

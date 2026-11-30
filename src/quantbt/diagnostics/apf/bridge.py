@@ -79,16 +79,24 @@ def reconcile_execution(expected, observed, *, mode, asof_ns, stage_review=None)
         blockers.append("IDENTITY_OR_UNIT_MISMATCH")
     left = {r["event_id"]:r for r in a["events"] if r["available_at_ns"] <= asof_ns}
     right = {r["event_id"]:r for r in b["events"] if r["available_at_ns"] <= asof_ns}
+    incompatible_money = set(MEASURES) - {"quantity"} if {"currency", "risk_numeraire"} & bound.keys() else set()
     gaps = []
     for key in sorted(set(left)|set(right),key=lambda k:(min(left.get(k,right.get(k))["economic_at_ns"],right.get(k,left.get(k))["economic_at_ns"]),k)):
         x,y = left.get(key),right.get(key)
+        if x == y:
+            continue
+        incompatible = incompatible_money
         if x and y and (x["instrument_id"],x["quantity_unit"]) != (y["instrument_id"],y["quantity_unit"]):
             blockers.append("EVENT_INSTRUMENT_OR_QUANTITY_UNIT_MISMATCH")
-        delta = {name:(y[name]-x[name] if x and y and x[name] is not None and y[name] is not None else None) for name in MEASURES}
-        missing = [name for name in MEASURES if not x or not y or x[name] is None or y[name] is None]
-        if x != y:
-            gaps.append(dict(event_id=key,expected=x,observed=y,deltas=delta,unexplained_or_unavailable=missing,
-                interpretation="EXPLANATORY_DISCREPANCY_NOT_IDENTIFIED_CAUSAL_ATTRIBUTION"))
+            incompatible = incompatible_money | {"quantity", "fill_price"}
+        delta = {
+            name: y[name] - x[name]
+            if name not in incompatible and x and y and x[name] is not None and y[name] is not None else None
+            for name in MEASURES
+        }
+        unavailable = [name for name, value in delta.items() if value is None]
+        gaps.append(dict(event_id=key,expected=x,observed=y,deltas=delta,unexplained_or_unavailable=unavailable,
+            interpretation="EXPLANATORY_DISCREPANCY_NOT_IDENTIFIED_CAUSAL_ATTRIBUTION"))
     complete = bool(left) and all(all(row[name] is not None for name in MEASURES) for row in left.values())
     out = dict(schema="quantbt.apf_execution_bridge.v1",status="BLOCKED" if blockers else "EXPLANATORY_COMPARISON",
         mode=mode,asof_ns=asof_ns,expected_id=expected.record.identity,observed_id=observed.record.identity,

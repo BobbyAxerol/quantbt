@@ -1,0 +1,85 @@
+{
+  "attempts": {
+    "baseline": {
+      "cleanup": {
+        "checked_processes": 178,
+        "pins": 9,
+        "reclaimed_tmpfs_bytes": 0,
+        "scratch": 0
+      },
+      "code": "9f40cf7caf550c6560105d6beedd2ef8401b7176",
+      "failed": 4,
+      "failures": [
+        "test_incompatible_native_units_leave_quantity_and_price_unavailable[instrument]",
+        "test_incompatible_native_units_leave_quantity_and_price_unavailable[quantity-unit]",
+        "test_incompatible_monetary_units_leave_each_cash_delta_unavailable[currency]",
+        "test_incompatible_monetary_units_leave_each_cash_delta_unavailable[risk_numeraire]"
+      ],
+      "holdout_looks": 0,
+      "max_rss_bytes": 187269120,
+      "new_financial_runs": 0,
+      "passed": 9,
+      "protected_pins": {
+        "src/quantbt/diagnostics/apf/bridge.py": "06eaeebc984978ba25775b2b7ec26656690a012f3eeadd78c9b2044e3f084ab0",
+        "tests/apf_q12114/test_bridge.py": "9ebdd22cc9fafff84c1a08ab5c65eee0585292ceb123325294e5a90a1fb3a6ff",
+        "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+        "upgrade/implement.md": "bfdb7265b7164cd8b0fd9ac74f75957fc10719ad238c6c8cd8f59dccae7b5799",
+        "upgrade/private/ri/RI-12/bridge-unit-verification-117/baseline/admission.json": "1134d7081386d373cc51388e8f4f99a3d7a3bbbb42a863dbdaf1287ff6563a59",
+        "upgrade/private/ri/RI-12/bridge-unit-verification-117/baseline/pytest.log": "ba4e1be7d6fe2dddef759a4373454d0f8418b2d8610332fd593efbfd07fe3905",
+        "upgrade/private/ri/RI-12/bridge-unit-verification-117/baseline/pytest.xml": "7c144d4eb357b1e12bdbba40817e9524f93f2777db534b8c91a83d5457085732",
+        "upgrade/private/ri/RI-12/bridge-unit-verification-117/run.py": "093f407f32add729ab4b3a027fca3fa2322856ef9e56576fcc290ebb21d8e1e7",
+        "upgrade/private/ri/RI-12/bridge-unit-verification-117/run.sh": "5d9722d643eec0cd4e03b447f43d207f83b47903ae94c0db1db7b3048b21e7ab"
+      },
+      "status": "EXPECTED_REGRESSION_FAILURES",
+      "wall_seconds": 6.47
+    },
+    "candidate": {
+      "cleanup": {
+        "checked_processes": 171,
+        "pins": 9,
+        "reclaimed_tmpfs_bytes": 1470464,
+        "scratch": 0
+      },
+      "code": "9f40cf7caf550c6560105d6beedd2ef8401b7176",
+      "failed": 0,
+      "failures": [],
+      "holdout_looks": 0,
+      "max_rss_bytes": 246431744,
+      "new_financial_runs": 0,
+      "passed": 25,
+      "protected_pins": {
+        "src/quantbt/diagnostics/apf/bridge.py": "384923925fa2c5eafefc92b22e2564e7fbfa9761e59dd0a4441eccb796cfbe5f",
+        "tests/apf_q12114/test_bridge.py": "9ebdd22cc9fafff84c1a08ab5c65eee0585292ceb123325294e5a90a1fb3a6ff",
+        "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+        "upgrade/implement.md": "bfdb7265b7164cd8b0fd9ac74f75957fc10719ad238c6c8cd8f59dccae7b5799",
+        "upgrade/private/ri/RI-12/bridge-unit-verification-117/candidate/admission.json": "2e7df167741f72c731531814b062fb556d2b2a8869909b8481182b24aa90b67c",
+        "upgrade/private/ri/RI-12/bridge-unit-verification-117/candidate/pytest.log": "383056bdca7811836e95edd9c0829691f9c04dbf45155e0090c47a821c2d0a74",
+        "upgrade/private/ri/RI-12/bridge-unit-verification-117/candidate/pytest.xml": "065fa8c6577d4545ee14f5d7672df98a77718621cb9ed26139edfbe71a8d4e80",
+        "upgrade/private/ri/RI-12/bridge-unit-verification-117/run.py": "093f407f32add729ab4b3a027fca3fa2322856ef9e56576fcc290ebb21d8e1e7",
+        "upgrade/private/ri/RI-12/bridge-unit-verification-117/run.sh": "5d9722d643eec0cd4e03b447f43d207f83b47903ae94c0db1db7b3048b21e7ab"
+      },
+      "status": "FOCUSED_SOURCE_PASS",
+      "wall_seconds": 15.39
+    }
+  },
+  "blocked_cases": [
+    "instrument",
+    "quantity-unit",
+    "currency",
+    "risk_numeraire"
+  ],
+  "holdout_looks": 0,
+  "independent_reads": 0,
+  "new_financial_runs": 0,
+  "new_restores": 0,
+  "original_reads": 0,
+  "reclaimed_tmpfs_bytes": 1470464,
+  "requirements": [
+    "V12-50",
+    "V12-51"
+  ],
+  "scratch": 0,
+  "sealed_producer": "377d983edab31eb91224482aa291f88c70f9166e",
+  "signed_comparable_control": true,
+  "status": "SCOPED_APF_BRIDGE_UNIT_COMPARABILITY_SOURCE_PASS"
+}

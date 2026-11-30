@@ -63559,6 +63559,30 @@ readback on the next exact candidate.
 [Scoped report](../docs/upgrades/ri/ri-apf-stage-chronology-116.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-apf-stage-chronology-116.json)
 
+**RI-09 discrepancy unit admission.** Continue `V12-50/51`
+within the existing discrepancy contract. Exercise same-ID
+events with changed instrument, quantity units, reporting
+currency and risk numeraire. Keep source rows and exact
+blockers. Publish the signed deltas that retain compatible units.
+Q121 owns producer economic amounts and RI owns report arithmetic.
+Use one worker, 90 seconds per role, 512 MiB RSS, 32 MiB private
+scratch, 2 MiB retained and a 5 GiB reserve. Inventory pytest
+and its caches. Preserve preimage and corrected receipts and
+all historical sources. Zero fresh financial execution, original
+payload or holdout reads. [Stage guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08)
+
+**RI-09 discrepancy unit source exit.** Four preimage cases reproduce
+invalid subtraction in blocked APF rows. Corrected output retains
+both facts and marks incompatible quantity, price or monetary
+delta fields unavailable. Compatible fields retain signed arithmetic.
+All 25 bridge, stage and dossier cases pass. Cleanup recovers
+1,470,464 measured tmpfs bytes and leaves zero active scratch.
+Zero execution, original payload or holdout reads. RI owns the
+output change for `V12-50/51`. Producer truth, actual actor
+coverage and installed reproduction remain separately bound.
+[Scoped report](../docs/upgrades/ri/ri-apf-bridge-units-117.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-apf-bridge-units-117.json)
+
 <a id="ri-next-local-p05-reactive-migration"></a>
 #### Phase 5 — RI-07/08 public route and reactive migration
 
