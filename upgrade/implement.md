@@ -69193,6 +69193,25 @@ evidence gates. Read-only qualification used zero scratch or
 fresh execution and booked zero holdout looks.
 [Guide binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-116.json)
 
+**Phase 12 /116 delivery register refresh.** Step 58 verifies
+216 requirements, 177 receipts and 1,218 literal assertions.
+Five scoped receipts cover opportunity completion, the Q121
+producer, inherited custody, installed claim negotiation and
+guide binding. Every prior row disposition and receipt stays
+intact, including 210 scoped and six unestablished rows. The
+187-case reader and declared ingress scope is `268c8bb`.
+Q121 still owns the 12 observed bare-component expiry
+admission failures and RI owns the rerun after a sealed repair.
+
+Custody retains 15,991 gaps across the 541,281-path projection.
+WFO, portfolio, strategy, Q121 and custodians retain the
+applicable original and matched workload gates. The ten RI-F
+bindings and all 29 delivery signoffs remain open. Zero looks,
+independent reads, new financial/optimizer runs and disposal
+paths. Exact external data, workload, real holdout, CI, merge
+and release decisions remain separately gated.
+[Updated machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-116-claim.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 

@@ -5218,6 +5218,148 @@
         "final_signoffs_open": 29,
         "independent_looks": 0
       }
+    },
+    "ri-115-opportunity-completion-clock": {
+      "receipt": "docs/upgrades/ri/ri-opportunity-completion-clock-115.json",
+      "receipt_sha256": "169f50057648fb2159e1351458fff2f2d78bd26b7d0fe9f68304d17890939fff",
+      "receipt_commit": "eab9fe9bb7b94cf112c733615b956cc95a68b92e",
+      "source_artifact_pins": {
+        "q121": "66e1ba2fd420bf0b89cc5de5d57a9c40f5351b6e",
+        "ri": "eab9fe9bb7b94cf112c733615b956cc95a68b92e"
+      },
+      "path": "RI public opportunity maturity",
+      "contract_profile": "quantbt.ri.opportunity_lifecycle.v1",
+      "data_role": "Bounded synthetic opportunity origins",
+      "oracle": "Two independent economic/availability orders and same-clock legitimate completion with later protective unwind",
+      "observed": "Two failing preimage controls and 36 source passes. Keeps cutoff, deadline eligibility and separate unwind. Original ALC-05 remains unestablished.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "attempts.baseline.failed": 2,
+        "attempts.candidate.failed": 0,
+        "attempts.candidate.passed": 36,
+        "new_financial_runs": 0,
+        "holdout_looks": 0,
+        "scratch": 0
+      }
+    },
+    "q121-116-ri-producer": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-handoff-product-claim-correction-batch-116.json",
+      "receipt_sha256": "6d38ba283169e8d4cb248c5ba972f14baa2e1e3d31bb582fc25f014463ee195c",
+      "receipt_commit": "d13465411296e259c869cc439e1efbf5f87a738e",
+      "source_artifact_pins": {
+        "q121": "0f3b018a6e9837ffebfb5242fb0758748f70bf42",
+        "native_wheel_sha256": "c66d1f96520d0b351ab8b0806d928014e8e0a7d9c480e5cf14baed8f1b6ff9d2"
+      },
+      "path": "Sealed Q121 /116 producer roles and archive",
+      "contract_profile": "order_recorded_product_claim_correction_batch_v1",
+      "data_role": "Sealed local producer packets",
+      "oracle": "Atomic separately authorized product-claim corrections, isolated and pooled cross, exact checkpoint digests",
+      "observed": "529 tests per producer role. Four new checkpoints and one predecessor, with two correction receipts and funding retained. RI used admitted read-only evidence.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "tests.qualified-source.passed": 529,
+        "tests.direct-wheel.passed": 529,
+        "tests.sdist-wheel.passed": 529,
+        "current_focused_cases": 15,
+        "predecessor_refusals.component": "REFUSED_PREDECESSOR",
+        "predecessor_refusals.typed": "REFUSED_PREDECESSOR",
+        "predecessor_refusals.append": "REFUSED_PREDECESSOR",
+        "native_capability": "order_recorded_product_claim_correction_batch_v1",
+        "new_financial_executions": 0,
+        "new_restore_executions": 0,
+        "holdout_looks": 0
+      }
+    },
+    "q121-116-ri-custody": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-116.json",
+      "receipt_sha256": "ce315788b66c230f0ae0c6c733c2cbc859cff3c699b58e3fa9367e8e447f47ce",
+      "receipt_commit": "c93456d7698fac97efef73c395a5579d09022216",
+      "source_artifact_pins": {
+        "q121": "0f3b018a6e9837ffebfb5242fb0758748f70bf42",
+        "previous_q121": "66e1ba2fd420bf0b89cc5de5d57a9c40f5351b6e"
+      },
+      "path": "Inherited original custody read-only catalog",
+      "contract_profile": "Q121 /116 content-addressed custody projection",
+      "data_role": "Archive metadata only",
+      "oracle": "Exact prior and successor inventory, recorded expected original hashes",
+      "observed": "541281 current metadata entries. There are 15988 absent paths and 3 changed. Owner recovery and signed dispositions remain open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "index_paths": 541281,
+        "verified_expected_sha256": 15991,
+        "missing_paths": 15988,
+        "changed_paths": 3,
+        "recovered_paths": 0,
+        "signed_dispositions": 0,
+        "external_file_reads": 0,
+        "independent_looks": 0
+      }
+    },
+    "q121-116-ri-installed": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-claim-batch-116.json",
+      "receipt_sha256": "8b9fa81321da6f6bb9586fa3aef6a78aab190b3111fd1d57717986960e75ab9f",
+      "receipt_commit": "a89c43c1987370f85a178492320cb5329b302f3e",
+      "source_artifact_pins": {
+        "q121": "0f3b018a6e9837ffebfb5242fb0758748f70bf42",
+        "candidate": "268c8bb9b1d7b6571451c9e981000b8809ca6897",
+        "core_wheel_sha256": "0375db98e7d852bda2901905a28e4901155e6205d77d07975bf2b25dedb93738"
+      },
+      "path": "Exact /116 source and both installed RI roles",
+      "contract_profile": "RI-12 synthetic readers and native pre-session ingress",
+      "data_role": "Pinned current and predecessor core/native packages and literal synthetic columns",
+      "oracle": "Identical named reader rosters, calibration report digests, capability negotiation and receipt cutoffs",
+      "observed": "187 readers per role. 204 preflight admissions, 12 expected claim capability refusals and 12 invalid expiry component admissions. The Q121 guard remains open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "reader_cases_per_role": 187,
+        "opportunity_completion_regression_cases": 3,
+        "calibration_nodes": 5,
+        "pre_session_decisions.ACCEPTED": 204,
+        "pre_session_decisions.MISSING_NATIVE_CAPABILITY": 12,
+        "authority_preflight_open.owner": "Q121",
+        "authority_preflight_open.native_mutations_exercised": 0,
+        "apf_projection_roles": 4,
+        "expiry_projection_roles": 4,
+        "calibration_report_streams.null.promotions": 2,
+        "calibration_report_streams.weak.promotions": 29,
+        "calibration_report_streams.strong.promotions": 128,
+        "calibration_report_streams.dominant.promotions": 0,
+        "calibration_report_streams.exact-null.promotions": 102,
+        "cleanup.scratch": 0,
+        "new_financial_executions": 0,
+        "new_restore_executions": 0,
+        "holdout_looks": 0,
+        "independent_outcome_reads": 0
+      }
+    },
+    "q121-116-ri-bindings": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-bindings-116.json",
+      "receipt_sha256": "a83752796e1b0e456262499155e0a73c56f0b0efa6d98cfb01a771bef885624c",
+      "receipt_commit": "5b5ba16a65d25922829476fe9048a6b2e21d98c2",
+      "source_artifact_pins": {
+        "q121": "0f3b018a6e9837ffebfb5242fb0758748f70bf42",
+        "candidate": "268c8bb9b1d7b6571451c9e981000b8809ca6897"
+      },
+      "path": "Exact /116 guide and source binding",
+      "contract_profile": "RI-01 and RI-12 actual source/descriptor scope",
+      "data_role": "Pinned guide, source AST and installed receipts",
+      "oracle": "Named definitions, verified source member hashes, and typed plus bare-component path comparison",
+      "observed": "31 service operations, 40 supplementary requirements and 16 archived findings. Retirement guard and mandatory originals remain open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "guide_operation_count": 31,
+        "v11_count": 40,
+        "archived_finding_count": 16,
+        "claim_batch_capability": "order_recorded_product_claim_correction_batch_v1",
+        "requirements_open": [
+          "INT-02",
+          "V11-01"
+        ],
+        "scoped_installed_ingress_accepted": 204,
+        "scoped_expected_predecessor_refusals": 12,
+        "final_signoffs_open": 29,
+        "independent_looks": 0
+      }
     }
   },
   "requirements": [
@@ -7886,7 +8028,10 @@
         "q121-114-ri-bindings",
         "q121-115-ri-producer",
         "q121-115-ri-installed",
-        "q121-115-ri-bindings"
+        "q121-115-ri-bindings",
+        "q121-116-ri-producer",
+        "q121-116-ri-installed",
+        "q121-116-ri-bindings"
       ],
       "open_items": {
         "owners": [
@@ -8190,7 +8335,9 @@
         "q121-114-ri-producer",
         "q121-114-ri-custody",
         "q121-115-ri-producer",
-        "q121-115-ri-custody"
+        "q121-115-ri-custody",
+        "q121-116-ri-producer",
+        "q121-116-ri-custody"
       ],
       "open_items": {
         "owners": [
@@ -8386,7 +8533,8 @@
         "q121-102-ri-current-source-bindings",
         "q121-113-ri-bindings",
         "q121-114-ri-bindings",
-        "q121-115-ri-bindings"
+        "q121-115-ri-bindings",
+        "q121-116-ri-bindings"
       ],
       "open_items": {
         "owners": [
@@ -10108,7 +10256,8 @@
         "q121-112-ri-packages",
         "q121-112-ri-installed",
         "ri-114-registered-crossfit-calibration",
-        "q121-115-ri-installed"
+        "q121-115-ri-installed",
+        "q121-116-ri-installed"
       ],
       "open_items": {
         "owners": [
@@ -10142,7 +10291,8 @@
       "evidence": [
         "original-mode5-common-bank-geometry",
         "ri-114-registered-crossfit-calibration",
-        "q121-115-ri-installed"
+        "q121-115-ri-installed",
+        "q121-116-ri-installed"
       ],
       "open_items": {
         "owners": [
@@ -10174,7 +10324,8 @@
       "evidence": [
         "follow-on-response-representation",
         "ri-114-registered-crossfit-calibration",
-        "q121-115-ri-installed"
+        "q121-115-ri-installed",
+        "q121-116-ri-installed"
       ],
       "open_items": {
         "owners": [
@@ -10722,7 +10873,9 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "native-capture",
-        "next-local-opportunity-lineage"
+        "next-local-opportunity-lineage",
+        "ri-115-opportunity-completion-clock",
+        "q121-116-ri-installed"
       ],
       "open_items": {
         "owners": [
@@ -11286,7 +11439,8 @@
         "q121-112-ri-publication-installed",
         "q121-113-ri-installed",
         "q121-114-ri-installed",
-        "q121-115-ri-installed"
+        "q121-115-ri-installed",
+        "q121-116-ri-installed"
       ],
       "open_items": {
         "owners": [
@@ -11877,7 +12031,8 @@
         "q121-112-ri-publication-installed",
         "q121-113-ri-installed",
         "q121-114-ri-installed",
-        "q121-115-ri-installed"
+        "q121-115-ri-installed",
+        "q121-116-ri-installed"
       ],
       "open_items": {
         "owners": [
