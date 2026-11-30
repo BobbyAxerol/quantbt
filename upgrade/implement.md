@@ -69593,6 +69593,29 @@ independent looks. This verifies custody metadata for the /119
 consumer composition.
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-119.json)
 
+**Phase 12 /119 exact composed source and installed exit.**
+Steps 56–57 verify `687a5e6cdcf8491de1a3615df7cb579c4e5125c3`
+with Q121 `9b72c21` and RI `864157c`. The composition adds one
+package module and replaces six. The two offline wheels match
+byte for byte with 827 members and 832 RECORD rows. Source and
+both installations each retain the exact 215 reader cases and
+41 fixture identities.
+
+Eight core/native pairings retain 420 expected pre-session
+admissions and 12 capability refusals. The separate pending
+receipt descriptor records ten expected admissions and six
+older-wheel refusals. Earlier claim import records 12 expected
+admissions and four refusals. The expiry component gap recurs
+12 times on /119 and /118, plus 12 times on /117 and /115.
+Q121 owns the guard and monetary facts. RI owns the affected
+readers and preflight. OMA remains on its foundation tuple.
+Cleanup verifies 138 inputs, recovers 441,540,608 private tmpfs
+bytes and leaves zero scratch. New account execution, restore
+and independent outcome counts are zero. Step 58 binds the
+scoped proof while original and delivery gates remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-imported-receipts-119.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-imported-receipts-119.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
