@@ -336,3 +336,85 @@ consumer evidence. D2 qualifies /107. General restore, broader profiles,
 original Dynamic Grid, venue and Nautilus source authority and OMA-02 remain
 open. [Proposed Action E](../../../upgrade/implement.md#oma-01-action-e)
 reviews the /108 intersection and prepares the remaining owner decisions.
+
+<a id="oma-01-action-e-result"></a>
+## Action E — /108 static impact and OMA-01 scope review
+
+The maintainers' Action E approval covered a read-only comparison and
+this documentation. The [E receipt](oma-01-108-action-e.json) joins Q121
+`d0c44df61c159d778f53349b2227f4ab62b96016`, RI custody
+`7da971ad14f413a1b000ed80ae681aac5225c669` and RI static composition
+`fc149e55db8a2d3fa0f84c443609c5bef9f58956` to the OMA /107 and D1/D2
+receipts. It verifies all 20 changed files from the sealed Q121 source,
+including four Python and six Rust production paths. The guide and OMA
+history retain their exact hashes. The public factories and endpoint
+source are byte-identical across the two producer commits.
+
+| Reviewed pair | Common base and overlap | Owner and integration order |
+| --- | --- | --- |
+| Q121 `/108` and OMA `/107` | `/107` `bb3b74d`. Only `upgrade/implement.md` overlaps. The in-memory dry join preserves the Q121 `/108` closeout and the exact OMA section. | Q121 seals the producer, OMA can integrate `/108` locally after approval. Then run OMA's named consumers. |
+| Q121 `/108` and RI static docs | `353fa51`. The plan and `metrics/reporting/ledger.py` merge cleanly in the text preview. | RI owns its composed candidate, reader and retained population tests. Its private composition, wheels and OMA's possible source integration have distinct identities. |
+| RI static or installed docs and OMA `/107` | `353fa51`. The ledger text merges cleanly. The plan and `.gitattributes` each have one conflict hunk. | A separately approved joint merge must preserve both guide attributes and plan sections by anchor, then verify links, ledger attribution and downstream tests. |
+
+At entry Q121 had working restatement V2 edits on eight `/108` source
+paths and additional report ingress paths. Before the documentation gate
+Q121 sealed `/109` `1bbaffb1bc8f74ee36f225edde0a76606d7050c5`, adding
+typed authority for quantity changes after later cumulative reports.
+The `/109` producer report records 398 cases per role, including all
+377 from `/108`, and the V2 stream-append predecessor refusal. This
+successor observation leaves its exact cross-branch qualification for
+[F0](../../../upgrade/implement.md#oma-01-action-f0). RI sealed offline
+packages at `cf8d590` and consumer/descriptor evidence at `d1d3bf1`.
+RI's later delivery register `18fc9fb` keeps its original, runtime,
+independent and delivery gates open. These are observations of owner
+worktrees. Action E leaves OMA source on `/107`.
+
+### Public route, owner and required exit tests
+
+| Guide / public route | Exact owner and contract | Current evidence and next exit |
+| --- | --- | --- |
+| `OMA:SDK-02/09/11/15`. `event_driven`, `simulate(financial_request=...)`, typed and component ingress | Q121 owns `native_financial_module`, the support list in `financial_transport.py` and `q121_boundary_descriptor`. The new requirement is `order_recorded_cumulative_working_correction_v1`. Original typed request identity is retained. OMA owns acceptance of the exact loaded paths and SDK signatures. | Q121 and RI have separate artifact and guard receipts. For OMA, check source and both installed roles, typed and component guards, the empty recorded stream, API/ABI, and native refusal before owner creation. |
+| `OMA:ECOA-08`, `OMA:INT-01`. Recorded lifecycle | Q121 owns `SingleOrderV1::confirms_cumulative_total` and `validate_recorded_after_confirmation`. A working or eligible terminal confirmation can publish a zero-delta receipt. Later original monetary events must follow its sequence and economic-time frontier. | OMA's proposed checks verify time and sequence refusals, confirmation deduplication and the actual correction target. Preserve economic, available and received times independently. |
+| `OMA:ECOA-01/08`, `OMA:INT-01`, `OMA:VAL-01`. Recorded correction, fee posting and working hold | Q121 owns `CarrySessionV1::order_observed_report` and `prepare_order_financial` / `commit_order_financial`. The account change and refreshed reserve commit together using availability at the correction boundary. OMA owns literal oracles and profile applicability. | Working spot increase/bust/completion and atomic unfunded refusal, older price/fee corrections with fixed quantities, ordinary reduce-only linear isolated and pooled cross. Broader risk, liquidity, packages and venue authority need their own proofs. |
+| `OMA:ECOA-08`, `OMA:VAL-05`. `NativeFinancialStreamSessionV2.restore` | Q121 owns `validate_recorded_confirmations` and `validate_recorded_stream_checkpoint`. V2 retains recorded identity, clocks, correction authority and exact prefix facts. OMA owns independent receipt/restore checks. | Verify five current packets and one predecessor by packed/raw hashes and independently restore on the approved `/108` tuple. Compare the client frontiers and inherited and physical suffix fill counts. |
+| `OMA:ECOA-03/06/08`, `OMA:VAL-08`. V6 outcomes and retained RI reports | Q121 owns `FinancialActionPlanV6.validate_request`, `bind_stream_action` and `produce_completed_outcomes`. A confirmation without a financial operation preserves its receipt and has zero monetary effect. RI owns `reduce_ledger` and retained research/APF witnesses. OMA owns the account and action-level oracle. | Cover the known-versus-settled cutoff and signed fees, completion and opportunity count. The physical producer fixture has only one closed action at receive cutoff 35, then two after receipt 38. The scoped final aggregate is net −3, fees 6 and win rate 50%. Re-run exact RI consumers under their admission when joint evidence is required. |
+
+Q121 `/108` preserves native API `0.4`, core ABI `0.5`, stream V2
+descriptor and package versions `1.2.1`/`0.4.4`. Both Q121 core wheel
+paths hash to `cd79d9be741ac87c3cbf601ae8efe68a2a14f1f120c6c4a7786e0ee27b98964e`.
+The sdist hashes to `7ffbec135bff306130ca4d3f426dd16792b45510bc3f07440e23fa1e6a9383a2`,
+the native wheel to `0698aa2c779736df0a4ee408e596e8e2298219d875b6c0e8309836f744e3133c`,
+and the ELF to `b0d50020159ec9319279e2230d44aaf8c8d71f6baaaea5f8acbd350f9d14dd86`.
+RI's composed wheels have their own hash and share the exact native.
+Q121 reports 377 selected cases per role, including 20 named affected
+cases and the nine D2 cases. The recorded `/107` negative roster had
+18 failures among the 20. RI reports 83 cases per role, verified
+origins and the capability matrix, with zero fresh financial sessions
+and zero checkpoint reads in that installed receipt. E rehashed
+existing sealed archives, JUnit reports and synthetic packets. OMA's
+directly executed runtime receipt is the scoped `/107` D2 result.
+
+<a id="oma-01-action-e-scope-decisions"></a>
+### Open evidence and owner decisions
+
+| Item and status | Owner, exact input and permitted use | Exit and disposition for approval |
+| --- | --- | --- |
+| `OMA-01/original-grid` · `BLOCKED_SOURCE/DATA` | The alpha/data owner supplies a sanitized strategy digest and route, parameters, exact data snapshot/range/calendar and grant, original trace/run digest, starting capital/positions/reserve, and original fee/sizing/slot rules. OMA binds the tuple. Packet B TA and the synthetic fixtures retain their labels. | Admit a bounded D0/DG-E0 control, match the original and record the first divergent intent, admission, reserve, fill, cancel, slot, fee or equity. Supply authorized inputs for OMA-01 or explicitly carry the blocked reproduction to OMA-08. Original and legacy parity claims wait for the receipt. |
+| `OMA-01/venue-reference` · `BLOCKED_PROFILE/DATA` | Venue/data owner supplies credential-free snapshots for the applicable date, venue, account/product/position mode and region when material. Record effective and known-at times, rule and raw receipt digests, fee and margin units and lawful access. OMA owns scope and Q121 ledger owner checks the literal oracle. | `POL-01…08` and `VAL-03` use primary OKX and eligible Binance USD-M controls for raw field units, independent IM/MM and fee/reserve values, and uncertainty/refusal. Supply inputs for OMA-01 or explicitly carry the evidence as a gated OMA-02 item. Exact historical and account claims remain blocked. |
+| `OMA-01/venue-reference/Nautilus` · `BLOCKED_SOURCE/PROFILE` | Comparator owner and license reviewer pin exact release source, wheel and ELF, toolchain/license and reuse rights. Use the same tape and declared costs/assumptions within common owned contracts. Existing Q121 1.230.0 opt-in receipts guide the design. | `SRC-07` / `VAL-02` compare independent status, fills, fees and positions and record the first divergence. Supply the authorized pins for OMA-01 or explicitly carry the comparison gate to OMA-12. OKX authority remains the profile and literal ledger evidence. |
+
+Resource exit used one worker. The successful static core took 3.115
+seconds. Preliminary checks stopped on distinguishing the working and
+sealed plan hashes, matching flat versus nested receipt counts and
+locating the Q121 plan closeout heading. The machine receipt records the
+stops and gives the exact completed checks. Free disk at static exit was
+15,799,062,528 bytes with 5,649,784 free inodes. The review used in-memory
+merge previews and produced zero installs, build/test scratch, sessions,
+restores and deletions. Reclaimed bytes were zero.
+
+**Owner review.** E is complete. [F0](../../../upgrade/implement.md#oma-01-action-f0)
+submits the bounded `/108` versus `/109` source-baseline decision. The
+[F1 draft](../../../upgrade/implement.md#oma-01-action-f1) preserves the
+exact `/108` integration option, budget and rollback preimage. Source
+integration, runtime, the two scope decisions and OMA-02 require
+approval. OMA-01 keeps the whole-phase gate open.

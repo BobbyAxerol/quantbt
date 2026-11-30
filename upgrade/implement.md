@@ -60561,14 +60561,15 @@ remain the basis of the proposed owner decisions below.
 #### OMA-01 — Source binding and scope freeze
 
 **Status.** Static source binding, /106 installed pre-session proof,
-/107 source integration and scoped /107 recorded runtime passed. Whole-guide OMA-01 remains
-open for the claim and evidence gaps in the [owner register](#oma-01-next-action).
+/107 source and recorded runtime, and the /108 impact review passed.
+Whole-guide OMA-01 remains open at the [owner register](#oma-01-next-action).
 
 **Execution Admission.** The recorded approval covers static source binding
 on /102, action A for exact local /106 integration and action B for the
 offline pre-session proof after A. C, D1 and D2 reached their approved
-static, source integration and scoped recorded runtime exits. The
-[next action](#oma-01-action-e) requires its own owner decision.
+static, source integration and scoped recorded runtime exits. E reached
+its read-only exit. [F0](#oma-01-action-f0) and the two evidence scope
+decisions require explicit owner approval.
 
 **Goal.** Freeze the exact SDK, execution and evidence baseline. Map each OMA route onto
 the existing owner and separate verified reuse, new policy, reproduction and missing
@@ -60669,7 +60670,7 @@ its original comparison baseline.
 | OMA-01/original-grid, external dependency | SRC-03/05/08, original strategy and matched baseline. | C binds guide, separate Packet B TA and RI slot evidence. The exact original D0 source-to-run join is missing. Owner is alpha/data with OMA binding. | Supply exact granted inputs and original trace for a bounded D0 first-divergence check, or explicitly approve deferral to OMA-08. |
 | OMA-01/venue-reference, evidence and external dependency | SRC-07/08 and W4. Account-effective profile, independent comparator and license. | Existing modeled adapters and Q121 Nautilus 1.230.0 owned-route receipts have limited claims. OMA, Q121 and venue/data owners still need dated account applicability and exact comparator source/wheel/license. | Supply exact credential-free profile and legal comparator pins, then demonstrate independent same-contract oracles. Preserve guards in the meantime. |
 | OMA-01/affected-runtime, coverage | SDK-09/11, ECOA-08, VAL-05, related OMA-04/06/07/10/11 and RI readers. | D2 passes nine focused cases on source and both core wheel roles, three predecessor refusals and three sealed restores on OMA /107. Q121 owns the broader producer run and RI owns its 83-case-per-role consumer evidence. | Closed for the named recorded /107 route and restore cuts per the [D2 report](../docs/upgrades/oma/oma-01-report.md#oma-01-action-d2-result). General restore and broader margin, partial, async, FX and hedge profiles remain open. |
-| OMA-01/successor-108, integration dependency | SDK-09/11, OMA-03/04/06/07/10/11 and RI lifecycle, attribution and retained results. | Q121 /108 adds the working cumulative correction capability and applies monetary corrections and live reserve changes together. RI authenticated producer receipts and custody and verified static composition. D2 remains a /107 receipt. Q121 owns execution semantics, OMA account-feasibility oracles and RI its readers. | Proposed [Action E](#oma-01-action-e) reviews the exact /108 contract impact and brings back the next candidate and missing evidence decisions. |
+| OMA-01/successor-108, integration dependency | SDK-09/11, OMA-03/04/06/07/10/11 and RI lifecycle, attribution and retained results. | [E](../docs/upgrades/oma/oma-01-108-action-e.json) verified the working-correction capability and affected account, clock, checkpoint and V6 contracts. RI independently owns the static and installed consumer receipts. D2 covers /107. Q121 subsequently sealed /109 with a typed cumulative restatement. | [F0](#oma-01-action-f0) proposes the /108 versus /109 baseline decision. Source integration and offline runtime each need a separate admission with exact case IDs and archive roles. |
 
 **Action A — Local OMA source synchronization, approved and passed.** Admit
 Q121 /106 `ea03f7aa4b909f406fccc6c8e7ed246fbe825d72` into
@@ -60805,7 +60806,7 @@ retained. The continuation used the completed-chunk result contract and
 ran only the incomplete checks. Both attempts reached their cleanup exits.
 
 <a id="oma-01-action-e"></a>
-**Next action E — Read-only /108 impact and OMA-01 disposition review, proposed.**
+**Action E — Read-only /108 impact and OMA-01 disposition review, approved and passed.**
 Keep OMA on /107. Compare sealed Q121 /108
 `d0c44df61c159d778f53349b2227f4ab62b96016`, RI custody
 `7da971ad14f413a1b000ed80ae681aac5225c669` and RI static composition
@@ -60828,6 +60829,77 @@ plan review. One worker, 120 seconds, 32 MiB incremental documentation and
 evidence and an owner-ready decision on the candidate and both missing
 inputs. Integration, runtime, any change to phase exit scope and OMA-02
 require their own approvals.
+
+The [E report](../docs/upgrades/oma/oma-01-report.md#oma-01-action-e-result)
+and [machine receipt](../docs/upgrades/oma/oma-01-108-action-e.json)
+record 62 checked pins, the three-way text probes, both wheel identities,
+exact affected test IDs and six synthetic packet seals. Q121–OMA overlaps
+only this plan and the in-memory join preserves the entire OMA section.
+With the RI documentation branch, the plan and `.gitattributes` require
+section-aware merges. The ledger preview is clean and its downstream
+behavior remains owned by RI. OMA's active baseline remains /107. The
+Q121 restatement successor `/109` and RI's newer verification have
+their respective evidence scopes.
+
+<a id="oma-01-action-f0"></a>
+**Next action F0 — Select the recorded-runtime baseline, proposed.**
+Keep OMA on `/107`. During E review Q121 sealed `/109`
+`1bbaffb1bc8f74ee36f225edde0a76606d7050c5`, the direct successor of `/108`.
+The producer introduces `OrderExecutionRecordedRestatementV2` with
+downstream cumulative authority. It reports 398 selected cases per role,
+including all 377 from `/108`, and a V2 negative guard on stream append.
+Compare these exact two successor commits and their sealed producer/RI
+receipts. Verify overlap and source, typed/runtime capability and ABI
+impact, exact artifact roles, checkpoint and test inventory, and the
+cost of integrating each path. Recommend one exact source baseline and
+state which runtime and owner approvals it needs. Carry the `/108`
+receipt and draft as the alternative if the owner needs that baseline.
+One worker, 120 seconds, 32 MiB incremental documentation and 5 GiB
+disk reserve. Exit with a source/ABI, overlap and test matrix, an exact
+candidate decision ready for review, and preserved OMA `/107` evidence.
+Integration and runtime require subsequent approval.
+
+<a id="oma-01-action-f1"></a>
+**F1 draft — Integrate exact Q121 /108 source into OMA, if selected.**
+On `feat/oma-institutional-simulation-v1.2` in `upgrade/local/oma-v1.2`,
+recheck the latest heads and working changes of all three owners, then
+resolve and freeze the exact OMA docs tip and sealed Q121
+`d0c44df61c159d778f53349b2227f4ab62b96016`. Re-run the /107-based
+three-way plan preview with current OMA preimage, verify the E artifact
+pins and approved producer source delta, then perform a local,
+history-preserving source integration of this single Q121 commit.
+Recheck public signature and runtime-capability source, the exact OMA
+guide and its Git attributes, all OMA plan anchors and prior receipts.
+Record incoming/source overlap and the candidate SHA for a later runtime
+admission. One worker, 120 seconds, 64 MiB incremental disk and 5 GiB
+reserve. Exit with exact two parents, verified tree/links/whitespace,
+source and rollback evidence. Stop on unexpected identity, ownership,
+overlap or budget divergence. Retain the exact pre-integration OMA
+ref and /107 A–E evidence as the predecessor witness. Scope is source
+and documentation integration on OMA.
+
+**F2 draft, separate runtime admission after F1.** The proposed scope
+is 20 focused /108 cases and nine D2 regressions on the exact source
+and both /108 producer core wheel roles, three pre-session /107 native
+refusals and six cold synthetic checkpoints. The [E receipt](../docs/upgrades/oma/oma-01-108-action-e.json)
+pins test IDs, core/sdist/native paths and hashes, and the expected client
+clocks and inherited/physical fill counts. Re-pin candidate, module
+origins and exact scratch before requesting runtime approval. Proposed
+one worker, 300 seconds, 1 GiB RSS, 256 MiB incremental disk, 16 MiB
+retained and 5 GiB reserve. Exit on matched ledger/fees/reserve, V6
+client-cutoff oracles, and host-aware cleanup and rehash. RI consumer
+qualification remains on its exact candidate under the RI owner.
+
+**Owner scope decisions following E.** `OMA-01/original-grid` needs
+the exact authorized D0 packet for OMA-01 or explicit deferral of the
+reproduction gate to OMA-08. `OMA-01/venue-reference` needs the exact
+account-effective snapshots and legal comparator pins for OMA-01 or
+explicit deferral to OMA-02 and OMA-12. In the deferred routes the
+corresponding original, exact venue and comparator claims remain gated.
+Reference input rights, owner and closure oracles are recorded in the
+[E report](../docs/upgrades/oma/oma-01-report.md#oma-01-action-e-scope-decisions).
+Any change to the OMA-01 exit and the OMA-02 start require written
+approval.
 
 <a id="oma-02"></a>
 #### OMA-02 — Venue rules and historical policy
