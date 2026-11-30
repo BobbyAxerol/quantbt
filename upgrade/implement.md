@@ -64569,6 +64569,16 @@ handoff gate.
 [Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-103.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-103.json)
 
+**Phase 2 custody and recovery inventory exit through /105.** Two
+authenticated successors from /103 add 171 paths, authorize 22 digest
+changes and remove zero. RI independently projects the exact 540,005
+entries. The 15,988 missing and three changed originals retain their
+expected hashes and dispositions. The index supplies zero alternate
+repository paths for the 15,927 distinct gap digests. Cleanup
+rehashed 19 metadata inputs with zero scratch, payload reads or
+independent looks. Custodians own original recovery and dispositions.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-105.json)
+
 <a id="ri-full-closure-p03"></a>
 #### Phase 3 — RI-02/03 clocks, providers and forecast qualification
 
