@@ -60334,12 +60334,44 @@ contracts. Record the producer owner, integration order and affected
 tests. Q121 owns shared execution/account producers, RI owns its
 result consumers and OMA owns profile bindings and acceptance oracles.
 
+**Plan review checkpoint (2026-11-30 UTC).** Q121 terminal /106
+`ea03f7aa4b909f406fccc6c8e7ed246fbe825d72` qualifies modeled immediate
+execution at the order's own match event and publishes the report
+on its causal receipt clock. RI `fafd95e10bbf89e60facece6cad0e6e4929973b7`
+has static /106 composition. OMA's source base is still /102.
+The Q121 owner is working on recorded cumulative confirmations.
+At these heads and OMA `de82b20`, dry three-way checks found
+clean Q121–RI plan and ledger joins and a clean Q121–OMA plan join.
+RI–OMA has one append conflict in this plan and one in `.gitattributes`.
+Integrate plans by section and retain both exact guide attributes.
+This review verified 32 /106 artifact and log hashes against
+RI's `ri-full-closure-p01-handoff-modeled-own-match-106.json` receipt
+and used zero build/test scratch.
+
+The RI review advanced to `de0a32bb3c06389c966280caad69becb08ccfcee`
+through installed descriptor and custody checks. The installed
+`ri-full-closure-p12-installed-modeled-own-match-106.json` receipt
+establishes the RI candidate's 63 synthetic cases in each of three
+roles and the pre-session current/predecessor descriptor matrix.
+Fresh native execution and cold restore retain their admission gates.
+
 <a id="oma-resource-cleanup"></a>
 ### OMA operational phase — Resource cleanup and recovery
 
-**Status:** Initial inventory and scoped artifact verification complete.
+**Status.** Initial inventory and scoped artifact verification complete.
 Resource recovery remains open. OMA owns its scratch. Q121 and RI retain
 ownership of their active lanes, shared resources and evidence.
+
+**Goal.** Recover provably unused workspace resources while retaining
+source and the evidence and tooling needed by the three worktrees.
+
+**Detailed Guide.** [Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md),
+[shared cleanup gate](#mandatory-buildtest-cleanup-gate) and
+[OMA runtime qualification](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma15).
+
+**Entry / Dependencies.** Record the filesystem, available bytes and
+inodes, retained hashes, scratch inventory and reserve. Obtain release
+of shared paths from their responsible owner and verify inactivity.
 
 1. Before each planned build/test lane, measure available bytes and
    inodes on its filesystem. Record peak additional bytes and keep
@@ -60381,6 +60413,26 @@ measured 5,336,489,984 bytes with 5,631,068 available inodes. The
 build/test peak. Source binding and guide review can proceed using
 the existing checkout when the guide is received.
 
+**Tests / Acceptance and Exit Gate.** Review resolved path, Git ignore
+status, ownership and process evidence for each candidate. Verify
+remaining source and protected hashes and record removed and retained
+paths, reinstall requirements, actual free-byte and inode changes and
+reclaimed blocks. A zero-deletion receipt can close an inventory
+attempt. Resource recovery stays open while eligible capacity is
+unproved or the next lane's budget fails.
+
+**Deliverables / Technical Debt.** Append a scoped inventory and
+cleanup receipt. The shared root cache and large historical staging
+need owner-specific evidence before claiming reclaimable blocks.
+Record each candidate's impact, owner and disposition under the
+[OMA journal contract](#oma-journal-contract).
+
+**Journal / Approval / Rollback.** Report the scoped result and seek
+approval for any next shared recovery operation with exact paths,
+protected hashes, expected recovery and rebuild/reinstall method.
+Retain the exact artifacts, tooling and past receipts for rollback.
+
+<a id="oma-journal-contract"></a>
 ### OMA phase gates
 
 Each phase uses the [guide work packages](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma16),
@@ -60407,176 +60459,1050 @@ versioned owner decision. Each planned phase requires approval before
 its work begins. See the [resource cleanup phase](#oma-resource-cleanup)
 for the per-lane build/test admission and exit receipt.
 
+#### Phase journal, technical debt and owner review
+
+Apply the [Q121 journal contract](#q121-journal-contract) and the
+[OMA guide report rules](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma19).
+Keep an append-only Markdown report and strict JSON receipt per phase,
+with per-attempt evidence under its approved root. Before work record
+the approval, B0 installed baseline, B1 source, B2 candidate, exact
+refs and wheel/ELF hashes, guide and input identities, rules, schema/ABI,
+owners, expected values, source versus installed routes, named test
+roster, data scope, budgets, scratch inventory and protected evidence.
+Keep pending fields explicit and reuse the existing evidence registries.
+
+During execution record the actual commands, exit status, first
+divergence with units and event/knowledge clocks, resource counters,
+outcome and provenance. Keep failed, blocked, skipped and partial
+results. At review reconcile planned versus executed W1–W7, give the
+observed status and evidence class for every applicable exit gate, and
+show matched performance and retention where measured. Link actual
+artifacts, migration, rollback and verified cleanup.
+
+For every open item, record a stable phase-qualified ID, classification
+(correctness debt, coverage/evidence gap, documented limitation or
+external dependency), requirement and affected route/profile/source,
+expected versus observed state, evidence pointer, impact, owner,
+disposition, closure test and next approval. State explicitly if there
+are no open items in the reviewed scope. Mandatory gaps keep the gate
+open. Optional and external limits retain their named owner and limited
+claim. Changes to accepted scope or semantics need a separate owner
+decision. Close an item by linking a new receipt and preserving its
+original record.
+
+After each completed or stopped attempt, send the maintainer the
+status, verified evidence, debt and gaps, technical impact and cleanup.
+Request a named next action with prerequisites, exact SHA/worktree,
+scope, inputs, tests, resources, exit and rollback. Submit a bounded
+closeout first when a mandatory current-phase gap remains. Submit a
+new phase when the relevant exit and dependency gates have been
+reviewed. Wait for explicit owner approval for the submitted action.
+Keep review-ready, approved complete and release authorization distinct.
+Commit each coherent verified scope with its journal on the approved
+branch, preserving unrelated work.
+
+**Plan amendment review (2026-11-30 UTC).** The maintainer requested
+the Q121 phase format and explicit closeout approval. Static checks
+verified 16 planning fields and seven ordered WPs in each of the
+12 technical phases, guide/plan links and anchors, unchanged guide
+hash and inherited plan bytes, and scoped whitespace. The 32 MiB
+documentation budget required no environment, build/test scratch or
+deletion. Observed free space moved from 15,978,176,512 bytes and
+5,651,252 inodes to 15,947,833,344 bytes and 5,651,057 inodes at
+the review checkpoint. This phase-plan change reclaimed zero bytes.
+The existing OMA-01 execution receipt and its outstanding gates
+remain the basis of the proposed owner decisions below.
+
 <a id="oma-01"></a>
 #### OMA-01 — Source binding and scope freeze
 
-**Approval and status.** Approved for static source binding and scope
-freeze. The static inventory is recorded, with baseline synchronization
-and runtime or venue claims still open.
-[Report](../docs/upgrades/oma/oma-01-report.md) ·
-[Binding receipt](../docs/upgrades/oma/oma-01-report.json).
+**Status.** STATIC_SCOPE_READY_FOR_REVIEW. The maintainer approved the static attempt.
+Whole-guide OMA-01 remains open.
 
-**Scope and owners.** OMA owns the route and profile census and the
-golden-fixture registration. Q121 confirms producer, result and ABI
-ownership. RI confirms the consumers and evidence boundaries. W1–W7
-cover repo rules, exact source/artifact, SDK/defaults, test and receipt
-reuse, approved profile scope, synthetic fixture and budget manifests,
-BAR1M clocks and release compatibility.
+**Execution Admission.** The recorded work authorizes source binding and scope freeze on
+/102. Further work is bounded by the named proposals and owner decisions below.
 
-**Exit.** Bind every requested public route family to actual symbols,
-owner, clock/capability, evidence, affected checks and gaps. Freeze
-source/core/native identity, profile scopes, fixture literals and budget.
-Check the guide structure, link/anchor integrity, source and wheel
-identity and three-branch overlap. Track SRC-01…08, W6 route audit and
-SDK-01/02/14/15. New runtime evidence, provider-specific proof and any
-Dynamic Grid reproduction keep their own admissions.
+**Goal.** Freeze the exact SDK, execution and evidence baseline. Map each OMA route onto
+the existing owner and separate verified reuse, new policy, reproduction and missing
+evidence.
+
+**Entry / Dependencies.** Maintainer-approved OMA worktree and the pinned guide. OMA
+owns the census and fixture registration. Q121 confirms producer, reporting and ABI
+authority. RI confirms consumer and evidence scope. Dependencies include
+Q121-01/02/15/16.
+
+**Detailed Guide.** [OMA-01
+W1–W5](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma-01--source-audit-baseline-reuse-and-scope-lock),
+[W6](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#162-bar1m-và-audit-corrections--w6-gắn-vào-12-tracks-hiện-hữu),
+[W7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#163-v12--w7-final-interaction--stable-sdk-amendments-12-tracks-84-logical-wps)
+and [§2](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma02),
+[§14](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma14),
+[§16](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma16).
+
+**Scope / Boundaries.** The approved attempt covers static binding and scope freeze on
+/102 and read-only successor comparison. Original Dynamic Grid inputs, an upstream
+synchronization, installed execution and independent venue or comparator evidence each
+require an admitted follow-up.
+
+**To-Do / Guide Work Packages.**
+
+| ID | Work | Expected acceptance evidence |
+| --- | --- | --- |
+| OMA-01/W1 | Pin source, rules, toolchain and artifacts. | Exact worktree, source and owner receipt. Core/native hashes and installed origins have their own entries. |
+| OMA-01/W2 | Census the public routes and bind minimal repros. | Signature and owner map. Exact original Dynamic Grid inputs and run receipt remain pending. |
+| OMA-01/W3 | Bind Q121 and RI source, tests and artifacts. | Three-way overlap and affected-test matrix with scope/digest per reused receipt. |
+| OMA-01/W4 | Freeze venue tuples and Nautilus comparison scope. | OKX and Binance applicability matrix. Comparator commit/wheel/license and exact venue proofs tracked separately. |
+| OMA-01/W5 | Freeze synthetic fixtures, budget and migration boundaries. | Manifest for literals, source/data roles, legacy policy and planned lanes. |
+| OMA-01/W6 | Audit actual BAR1M route families and clocks. | Route bindings and DATA/CAPABILITY dispositions for each supported shape. |
+| OMA-01/W7 | Snapshot stable SDK contracts and documentation. | Rules, exports, defaults, error/ABI identities, affected docs and tests per SDK-01/02/14/15. |
+
+**Domain Decisions / Owner Amendments.** Keep the existing SDK, default behavior and
+leverage. Distinguish a verified input or artifact identity from a reproduced engine
+behavior. Pin any blocking differences in route or evidence.
+
+**Tests / Acceptance.** SRC-01…08, guide W6/END-01…08 and SDK-01/02/14/15. Check exact
+guide bytes, hashes, source symbols, API signatures, owner overlap, artifact metadata
+and fixture arithmetic. Installed import and zero-session descriptor checks are proposed
+below. Keep historical issue and repro evidence distinct.
+
+**Charts / Researcher Output.** A route, capability and claim table with
+source/provenance fields. Display expected and actual as separate values and record
+missing coverage explicitly.
+
+**Deliverables.** The existing [phase report](../docs/upgrades/oma/oma-01-report.md) and
+[strict JSON](../docs/upgrades/oma/oma-01-report.json) bind source, rules, docs, 17
+methods, 35 symbols, 22 test references, 12 synthetic fixture registrations and guide
+identities. Append any successor evidence with its own pinned receipt.
+
+**Performance / Resources / Cleanup.** The finished static attempt used a 32 MiB
+documentation budget, at least 5 GiB reserve and no build/test scratch. Later installed
+or runtime attempts require their own budget and cleanup inventory. Apply the
+[operational cleanup gate](#oma-resource-cleanup) to each admitted test/build lane.
+
+**Exit Gate.** The approved static checklist passes on the recorded tuple with exact
+guide and artifact identities, route bindings, test and fixture registers,
+owner/dependency disposition and cleanup. Whole-guide exit requires the approved
+synchronized tuple, installed origin evidence and explicit owner disposition for any
+mandatory repro, comparator or profile gap.
+
+**Technical Debt / Limits.** See the [open item register and proposed
+closeout](#oma-01-next-action). OMA-01 is ready for review of the static attempt. It
+remains open for whole-guide signoff.
+
+**Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
+Record the exact expected and actual evidence for each WP and exit gate, outstanding
+items with owners and the named next decision. Request separate approval for any
+mandatory closeout and for the next phase when review-ready.
+
+**Commit Boundary / Rollback.** The static change is the plan, guide and receipt on the
+OMA worktree. Preserve the /102 baseline and the checked artifact paths. An approved
+successor integration keeps its preimage and leaves Q121 and RI working changes intact.
+
+<a id="oma-01-next-action"></a>
+##### OMA-01 open items and next owner decisions
+
+The static binding and scope freeze has reviewable evidence on /102.
+The [source-binding receipt](../docs/upgrades/oma/oma-01-report.json)
+and /106 owner checkpoint above define what was inspected. The latter
+also resolves the old immediate-match producer availability gap for
+the scoped modeled route. It leaves the newly pending recorded
+cumulative-confirmation work with Q121.
+
+| Open item and type | Requirement and affected scope | Evidence, impact and owner | Disposition and closure |
+| --- | --- | --- | --- |
+| OMA-01/baseline, integration | SRC-01/04/06, SDK-01. Source and wheel/ELF tuple for OMA-04/06/07/10/11. | OMA /102 is still the checkout. Q121 /106 changes IOC/FOK clock ownership and native capability. Q121 owns the producer, OMA owns integration and RI owns read-side verification. | Approve the named local /106 sync below. Close with the integrated SHA, scoped source/ABI and overlap receipt. |
+| OMA-01/installed-origin, evidence | SRC-01/02/08, SDK-02/09/15. B0/current core/native origin, public imports and modeled-order descriptor. | Static RECORD/hash checks verify bytes. The Q121 and RI receipts establish their respective installed scopes. OMA needs its own bound import and pre-session guard evidence. Endpoint/native owners review. | Approve the offline descriptor lane below after the sync. Close with loaded origins, descriptor, negative guard and cleanup. |
+| OMA-01/original-grid, external dependency | SRC-03/05/08, original strategy and matched baseline. | Guide values and registered synthetic literals exist. OMA and the alpha/data owner lack an approved original source, params, data and baseline outcome tuple for repro. | Obtain exact source and data grants and reproducible baseline identity, then submit a bounded repro or owner disposition. Use the declared synthetic fixture for its limited claim. |
+| OMA-01/venue-reference, evidence and external dependency | SRC-07/08 and W4. Account-effective profile, independent comparator and license. | The guide and source expose modeled adapters. OMA and the venue/data owners still need applicable venue receipts and a pinned Nautilus source/wheel/license for the common contract. | Keep exact claims guarded. Submit a source/reference proof action when inputs are identified and OMA-01 scope disposition is reviewed. |
+| OMA-01/affected-runtime, coverage | Q121 /106 and dependent OMA-04/06/07/10/11 and RI readers. | The producer has scoped runtime evidence. RI has a scoped installed descriptor result. The 23 predecessor-shared failures and current recorded-confirmation work remain Q121-owned. | Retain original failures and submit any needed active session, restore, or recorded/native test as a separate bounded action after compatible artifact admission. |
+
+**Next action A — Local OMA source synchronization, proposed.** Admit
+Q121 /106 `ea03f7aa4b909f406fccc6c8e7ed246fbe825d72` into
+`feat/oma-institutional-simulation-v1.2` in `upgrade/local/oma-v1.2`
+through a local, history-preserving integration. Start by rechecking refs,
+exact core/native/artifact pins, Git and owner working changes and plan
+preimages. Use the sealed /106 commit. Treat newer upstream work as
+comparison evidence and return to the owner if it changes the requested
+tuple. Preserve all Q121 and OMA plan sections and the exact OMA guide
+attribute. Use RI for comparison and dependency binding. Verify
+source/SDK and capability deltas, plan/guide links, staged diff and
+unchanged Q121/RI trees. Record the new SHA, source and overlap mapping,
+four scope-bound /106 restore successes and two refusals as inherited
+evidence, and rerun requirement decisions. Target one process, at most
+120 seconds and 64 MiB incremental Git/docs plus 5 GiB reserve. Keep the
+previous OMA tip/guide and stop on identity, scope or budget divergence.
+Approval concerns this named phase closeout and the OMA local branch.
+
+**Next action B — Offline installed origin and descriptor proof, proposed.**
+After action A and owner approval, verify exact /106 Q121 core
+`3d4e84bc2962adb013e6ad4d60eb98cb5b8b778ecc1a47c9c3ff9071b8cee61a`
+and native wheel
+`8ac63858cbd5d164bd0a0d1751268dff01f43727e875b351bed4b6d608711eb5`,
+ELF `fdeec1f4d7d8b55d67a7879a189ebbf4f30da4d1e8fd2bf7cc3a3fd4ccd60887`.
+Use one disposable, serial offline consumer lane and currently retained
+dependencies. Record clean import locations, public SDK signatures,
+native descriptor/schema and stream V2 compatibility, and capability
+`order_modeled_immediate_match_ownership_v1`. Exercise the exact
+/105 predecessor native refusal before session creation and verify
+current core/native origins from the selected locations. Both named
+core wheel roles retain their own provenance. Data inputs are the
+sealed artifact files plus inert preflight fixtures. Scope covers
+installed imports and descriptor/pre-session guards. Budget one worker,
+1 GiB RSS, 300 seconds, 256 MiB peak incremental with 5 GiB reserve
+and at most 16 MiB retained. Admit exact scratch and protected pins
+before running. Exit with per-role PASS/FAIL or blocked evidence,
+cleanup receipt, hash/source recheck, and retained artifacts available
+for rollback. Stop if existing offline dependencies, disk reserve
+or matching identities are unavailable.
+
+**Owner review after A and B.** Report per-action execution, evidence
+and remaining gaps, including the original Grid and venue-reference
+decisions. Request approval for the exact required follow-up or for
+OMA-02 only after the maintainer reviews the full OMA-01 gate.
 
 <a id="oma-02"></a>
 #### OMA-02 — Venue rules and historical policy
 
-**Planned.** Depends on OMA-01 and Q121-02/06. OMA owns policy inputs
-and venue qualification. Q121 owns instrument and effective-rule
-application. W1–W7 cover account/product mapping, effective and known
-times, policy transitions, native request units, error dispositions,
-minute input roles and applicability of transition fixtures.
-Use the existing venue adapters and effective-rule capability.
-**Exit.** POL-01…08, applicable DAT and COR-01…04 verify boundary and
-unknown-time cases, unchanged committed state on rule-only events,
-and explicit unsupported tuples. Preserve the old qualified revision
-for comparison and rollback.
+**Status.** PLANNED / NOT_STARTED. Await explicit phase approval and the listed dependency gates.
+
+**Execution Admission.** Before execution, obtain the maintainer's approval for the
+exact base/candidate, deliverable, profiles, input rights, test roster and
+CPU/RSS/time/disk budgets. Record the approval and scratch inventory in the phase
+journal.
+
+**Goal.** Resolve one deterministic, applicable policy per venue, product, account and
+clock, and surface uncertain or unsupported policy without weakening the declared
+contract.
+
+**Entry / Dependencies.** Owner-approved OMA-01 exit and shared schema baseline, plus
+Q121-02/06. OMA owns venue scope and proof. Q121 owns instrument revisions and
+effective-rule application.
+
+**Detailed Guide.** [OMA-02
+W1–W5](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma-02--venue-rules-profile-registry-and-historical-lifecycle),
+[W6](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#162-bar1m-và-audit-corrections--w6-gắn-vào-12-tracks-hiện-hữu),
+[W7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#163-v12--w7-final-interaction--stable-sdk-amendments-12-tracks-84-logical-wps)
+and [§3](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma03),
+[§4](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma04),
+[§15](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma15).
+
+**Scope / Boundaries.** Start with cash spot and ordinary linear OKX and Binance USD-M
+tuples admitted by the capability matrix. Keep distinct historical-as-of, current
+counterfactual, generic and legacy lanes.
+
+**To-Do / Guide Work Packages.**
+
+| ID | Work | Expected acceptance evidence |
+| --- | --- | --- |
+| OMA-02/W1 | Bind account, position and instrument policy. | Two same-ticker different-account controls resolve distinct tuples. |
+| OMA-02/W2 | Bind effective-dated rule inputs and provenance. | Rule digest, tick/lot/fee and availability witnesses. |
+| OMA-02/W3 | Handle dated policy changes and conflicting sources. | Pre/post/uncertain activation traces with state retained. |
+| OMA-02/W4 | Map raw venue request/response scopes and units. | Exact quantity, charge and null-versus-zero controls. |
+| OMA-02/W5 | Report unsupported, missing or conflicting inputs. | Actionable preflight and typed guard receipts. |
+| OMA-02/W6 | Extend minute data and clock admission. | Role manifest, calendar alignment and missing-mark controls. |
+| OMA-02/W7 | Qualify policy transition and option-side eligibility. | COR pre/post controls, explicit scheduled versus actual effect and unaffected-account control. |
+
+**Domain Decisions / Owner Amendments.** Keep effective and known times separate and
+qualify account-effective activation. Map custody, margin and STP scopes independently.
+Treat venue field names as scope-dependent raw evidence.
+
+**Tests / Acceptance.** POL-01…08, applicable DAT and COR-01…04, inherited Q121
+effective-rule, CAU, adapter and identity controls.
+
+**Charts / Researcher Output.** Effective and known-time policy timeline with old/new
+rule version, reason, profile and affected order IDs.
+
+**Deliverables.** Versioned profile and transition manifest, raw field/unit map,
+affected data capability rows, independent expected traces, compatibility and migration
+record.
+
+**Performance / Resources / Cleanup.** Resolve rule tables at preparation and effective
+update points. Record cache invalidation, stale and missing inputs and measured bytes.
+Admit only named fixtures and bounded reuse of existing sources. Apply the [operational
+cleanup gate](#oma-resource-cleanup) to each admitted test/build lane.
+
+**Exit Gate.** Each admitted tuple resolves the same rule across covered routes.
+Revisions preserve instrument identity and committed financial history. Unknown
+account-effective times and inapplicable combinations produce explicit scope results.
+Applicable negative controls and cleanup pass.
+
+**Technical Debt / Limits.** Exact rollout, historical eligibility and special
+options/borrow rules need evidence by venue/account/date. OMA policy and the data owner
+record those bounds and keep the affected exact claim open.
+
+**Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
+Record the exact expected and actual evidence for each WP and exit gate, outstanding
+items with owners and the named next decision. Request separate approval for any
+mandatory closeout and for the next phase when review-ready.
+
+**Commit Boundary / Rollback.** Keep immutable older profiles and readers. Select the
+approved earlier policy identity for replay and retain the transition/guard receipts.
 
 <a id="oma-03"></a>
 #### OMA-03 — Resource ledger, balance scopes and sizing
 
-**Planned.** Depends on OMA-01/02 and Q121-04/05. Q121 owns postings,
-valuation and sizing primitives. OMA owns the profile field binding.
-W1–W7 cover native balances/debt/claims, reserve versus fees and
-potential borrowing, units and sizing cadence, reconciliation,
-fixed-facts MTM and distinct equity/resource views.
-**Exit.** RES-01…08, applicable R1M, COR and SDK controls check exact
-currency conservation, repayment, actual fees, native scope and
-flow-aware telemetry from committed state. Reuse legacy scope with
-its explicit identity for rollback.
+**Status.** PLANNED / NOT_STARTED. Await explicit phase approval and the listed dependency gates.
+
+**Execution Admission.** Before execution, obtain the maintainer's approval for the
+exact base/candidate, deliverable, profiles, input rights, test roster and
+CPU/RSS/time/disk budgets. Record the approval and scratch inventory in the phase
+journal.
+
+**Goal.** Represent feasibility as typed currency and scope resources from the same
+committed ledger used for actual economics.
+
+**Entry / Dependencies.** Owner approval after OMA-01/02 deliverables and Q121-04/05
+shared ledger access. Q121 owns balances, posts, sizing and valuation. OMA owns profile
+field and scope bindings.
+
+**Detailed Guide.** [OMA-03
+W1–W5](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma-03--resource-ledger-balance-scopes-and-sizing),
+[W6](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#162-bar1m-và-audit-corrections--w6-gắn-vào-12-tracks-hiện-hữu),
+[W7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#163-v12--w7-final-interaction--stable-sdk-amendments-12-tracks-84-logical-wps)
+and [§5](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma05),
+[§12](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma12),
+[§14](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma14).
+
+**Scope / Boundaries.** Use existing FillReplay, native currency and target/portfolio
+primitives for scoped facts. Treat `VALUATION_ONLY` as a fixed-fact valuation lane with
+roles and exposure coverage.
+
+**To-Do / Guide Work Packages.**
+
+| ID | Work | Expected acceptance evidence |
+| --- | --- | --- |
+| OMA-03/W1 | Bind physical account, valuation and snapshot witnesses. | Replay/reducer references reconcile to exact committed state. |
+| OMA-03/W2 | Map currency, inventory, debt, claims and account partitions. | Cross/isolated and no-double-collateral controls. |
+| OMA-03/W3 | Model potential credit, fees and accepted commitments. | Cancel releases quota, actual debt and cost accrue and post once. |
+| OMA-03/W4 | Map sizing units, leverage and allocation roles. | Exact lot rounding, fixed quantities between valid decisions and legacy compatibility. |
+| OMA-03/W5 | Reconcile reservations, release and reporting projections. | Before/after native and reporting currency golden trace. |
+| OMA-03/W6 | Bind fixed-fact minute MTM, flows and sizing cadence. | Same actual flows and trades, authorized marks and nested-grid MDD. |
+| OMA-03/W7 | Map committed equity/resource views and scope. | COR allocation, atomic posting and headroom evidence. |
+
+**Domain Decisions / Owner Amendments.** Keep the economic, collateral, admission,
+liquidation and withdrawable views distinct. Potential borrow, actual debt and estimated
+versus paid fee have separate identities. Preserve existing sizing cadence and typed
+leverage semantics.
+
+**Tests / Acceptance.** RES-01…08, R1M-01/03/05, COR-02/03/14/15, SDK-03/10/11 and
+affected Q121 ledger, FillReplay, carry and flow reducers.
+
+**Charts / Researcher Output.** Native cash, reserved quantity, debt and capital-time by
+currency and physical scope, with flow basis and committed snapshot IDs.
+
+**Deliverables.** Resource and equity field mapping, sizing compatibility and golden
+posting traces, fixed-fact valuation schema/fixture and shared result links.
+
+**Performance / Resources / Cleanup.** Prepare immutable inputs once and run bounded
+synthetic ledgers first. Compare retained valuation outputs and reducer costs at the
+same flow basis and horizon. Apply the [operational cleanup gate](#oma-resource-cleanup)
+to each admitted test/build lane.
+
+**Exit Gate.** Per-currency conservation, exact postings and release, supported
+after-state resource views, sizing parity and explicit missing or negative status are
+demonstrated. If admitted separately, fixed-fact valuation preserves all executions and
+contractual cashflows, with MTM/metric lineage verified.
+
+**Technical Debt / Limits.** Withdrawable, potential credit and broad profile resource
+views need source-backed rules. OMA profile and Q121 ledger owners retain per-tuple gaps
+and unsupported guards.
+
+**Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
+Record the exact expected and actual evidence for each WP and exit gate, outstanding
+items with owners and the named next decision. Request separate approval for any
+mandatory closeout and for the next phase when review-ready.
+
+**Commit Boundary / Rollback.** Preserve versioned valuation, unit and flow semantics
+and older artifacts. A rollback changes the selected contract for later runs and retains
+actual historical postings.
 
 <a id="oma-04"></a>
 #### OMA-04 — Ordinary margin and admission
 
-**Planned.** Depends on OMA-02/03 and Q121-07/08. OMA owns effective
-OKX and Binance policy fixtures. Q121 owns native risk preview,
-reserve/commit and order admission. W1–W7 cover net/hedge and
-cross/isolated, price basis and tiers, state revision checks,
-reduce-only, cancel/replace and fill order, minute risk checkpoints
-and action-aware partial recovery.
-**Exit.** MAR-01…08, INT-01/07/09 and relevant COR tests assert
-before/after reserve, actual cash, fee, PnL and leaves, including
-both MAR-08 fill orderings. Scope exact venue claims by profile.
+**Status.** PLANNED / NOT_STARTED. Await explicit phase approval and the listed dependency gates.
+
+**Execution Admission.** Before execution, obtain the maintainer's approval for the
+exact base/candidate, deliverable, profiles, input rights, test roster and
+CPU/RSS/time/disk budgets. Record the approval and scratch inventory in the phase
+journal.
+
+**Goal.** Enforce ordinary margin and resource feasibility before an order reaches the
+executable book, with chronological, coherent reserve/commit.
+
+**Entry / Dependencies.** Owner approval after OMA-02/03 and Q121-07/08 gates for the
+selected route. OMA owns ordinary policy fixtures. Q121 owns native precheck, risk,
+order state and reserve/commit.
+
+**Detailed Guide.** [OMA-04
+W1–W5](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma-04--ordinary-margin-tiers-order-loss-and-atomic-admission),
+[W6](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#162-bar1m-và-audit-corrections--w6-gắn-vào-12-tracks-hiện-hữu),
+[W7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#163-v12--w7-final-interaction--stable-sdk-amendments-12-tracks-84-logical-wps)
+and [§6](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma06),
+[§8](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma08),
+[§12](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma12).
+
+**Scope / Boundaries.** Admit explicit venue, margin model, position-side, currency and
+order tuples. Reuse existing gross/native paths only where the route declares matching
+semantics.
+
+**To-Do / Guide Work Packages.**
+
+| ID | Work | Expected acceptance evidence |
+| --- | --- | --- |
+| OMA-04/W1 | Bind ordinary net/hedge and cross/isolated price bases. | Dated profile controls with position and orders in correct units. |
+| OMA-04/W2 | Bind leverage tiers, fee and order-loss rules. | Boundary vectors and before/after margin requirements. |
+| OMA-04/W3 | Join resource preview to native revisioned commit. | Stale preview rejected or recomputed with recorded reason. |
+| OMA-04/W4 | Check reduce-only capacity and reversal. | Both chronological branches of MAR-08 produce their own actual postings. |
+| OMA-04/W5 | Cover cancel, replace, partial and ordinary liquidation boundary. | Leaves and fee/position conservation at effective events. |
+| OMA-04/W6 | Bind minute risk checkpoints and action-aware admission. | Risk events run at their eligible clock even when periodic sampling is coarser. |
+| OMA-04/W7 | Check policy update and partial recovery. | A valid partial recovery commits and retains residual deficit. |
+
+**Domain Decisions / Owner Amendments.** Distinguish opening exposure from reducing or
+canceling obligations. Preserve actual fills, source reason, order revisions, price
+basis, fee reserves and order loss.
+
+**Tests / Acceptance.** MAR-01…08, INT-01/07/09, EX1-04 and COR-01/03/04/13. Recheck
+Q121 native grid reserve and scoped gross margin, descriptor guards and funded IOC with
+an affected tuple.
+
+**Charts / Researcher Output.** Before/after reserve and used/free resource trace, order
+loss, accepted quantity, leaves, actual fees and rejection reason.
+
+**Deliverables.** Ordinary margin and action scope matrix, admission transition table,
+literal position/cost/cash tapes and compatibility decision.
+
+**Performance / Resources / Cleanup.** Use the declared native numeric path for
+preview/commit. Measure repeated-preview work, resource snapshots and no unintended
+Python/per-minute work on default paths. Apply the [operational cleanup
+gate](#oma-resource-cleanup) to each admitted test/build lane.
+
+**Exit Gate.** Each admitted route proves feasible accept/reject, no double spend,
+actual fill order and posted costs, reserve release and partial recovery. Owner confirms
+exact venue proof by policy and account tuple.
+
+**Technical Debt / Limits.** Ordinary hedge, leverage tiers and subtleties of native
+liquidation are not established by the current gross controls. Q121 owns producer gaps
+and OMA owns venue expected values. Required tuples stay open.
+
+**Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
+Record the exact expected and actual evidence for each WP and exit gate, outstanding
+items with owners and the named next decision. Request separate approval for any
+mandatory closeout and for the next phase when review-ready.
+
+**Commit Boundary / Rollback.** Keep existing declared margin contracts and a
+policy-versioned opt-in. Preserve all reported actual fills and failure traces.
 
 <a id="oma-05"></a>
 #### OMA-05 — Portfolio margin and reachable risk
 
-**Planned.** Depends on OMA-02/03/04 and Q121-06/07/12. OMA owns
-venue risk-unit evidence and oracles. Q121 owns shared payoff,
-valuation and risk state. W1–W7 cover grouping, joint repricing,
-order-inclusive risk, borrowing, reachable states, joint mark/FX
-and option-side eligibility. Generic gross, declared scenarios
-and exact PM carry their own capabilities.
-**Exit.** PMR-01…08, INT-05 and affected COR/DAT/R1M distinguish
-actual, order-inclusive, projected and reachable risk. Qualify MR
-components and required account inputs on the stated profile.
-Missing parameters keep the exact tuple guarded.
+**Status.** PLANNED / NOT_STARTED. Await explicit phase approval and the listed dependency gates.
+
+**Execution Admission.** Before execution, obtain the maintainer's approval for the
+exact base/candidate, deliverable, profiles, input rights, test roster and
+CPU/RSS/time/disk budgets. Record the approval and scratch inventory in the phase
+journal.
+
+**Goal.** Evaluate admitted risk-unit or scenario profiles from shared, committed
+positions, obligations, market roles and eligible open orders.
+
+**Entry / Dependencies.** Owner approval after OMA-02/03/04 and Q121-06/07/12 payoff and
+risk gates. OMA owns venue risk-unit formulas and proof. Q121 owns shared risk, ledger,
+repricing and payoff contracts.
+
+**Detailed Guide.** [OMA-05
+W1–W5](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma-05--portfolio-margin-risk-unit-policies-and-pending-risk),
+[W6](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#162-bar1m-và-audit-corrections--w6-gắn-vào-12-tracks-hiện-hữu),
+[W7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#163-v12--w7-final-interaction--stable-sdk-amendments-12-tracks-84-logical-wps)
+and [§7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma07),
+[§12](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma12),
+[§15](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma15).
+
+**Scope / Boundaries.** Separate generic gross, declared scenario and exact venue PM
+capability and evidence. Bind option/borrow work only where the matching version and
+source inputs are available.
+
+**To-Do / Guide Work Packages.**
+
+| ID | Work | Expected acceptance evidence |
+| --- | --- | --- |
+| OMA-05/W1 | Bind risk-unit eligibility and spot-in-use. | Actual positions, debt and offset membership reconcile per scope. |
+| OMA-05/W2 | Specify profile scenario and payoff repricing. | Joint risk literal, min charge and cross-market factors. |
+| OMA-05/W3 | Separate pending order and borrowing variants. | MR components and numerator/threshold basis reconcile. |
+| OMA-05/W4 | Bound risk envelopes and invalidate dependent caches. | Exact or explicitly modeled bound with staleness/mutation control. |
+| OMA-05/W5 | Qualify independent reference snapshots. | Account and profile applicability and limitations recorded. |
+| OMA-05/W6 | Bind coherent 1m marks, FX and coverage. | Joint-mark versus missing/stale time controls and uncertainty labels. |
+| OMA-05/W7 | Check option eligibility and mode transitions. | Actual, pending and projected side projections stay distinct. |
+
+**Domain Decisions / Owner Amendments.** Distinguish actual, order-inclusive, projected
+and reachable risk. Preserve coherent mark/FX, debt, option-side and eligibility inputs
+and signed unknowns.
+
+**Tests / Acceptance.** PMR-01…08, INT-05, DAT-04/08, R1M-04/06, COR-02/04/07/13 and
+affected payoff, option, FX and joint-risk controls.
+
+**Charts / Researcher Output.** Scoped risk-component rows, coverage, before/after
+portfolio headroom, scenario assumptions and held/working exposures.
+
+**Deliverables.** PM profile applicability, risk-unit map, MR component/borrowing and
+joint-risk fixtures, reachable-bound evidence and guard list.
+
+**Performance / Resources / Cleanup.** Measure declared scenario counts, update set,
+cache cost and exact retained outputs. Use small account traces before any independent
+observed/profile work. Apply the [operational cleanup gate](#oma-resource-cleanup) to
+each admitted test/build lane.
+
+**Exit Gate.** All selected profile components reconcile to independent expected values
+with scope, as-of and numerator stated. Blocked exact inputs retain typed guards and
+scoped claims. Integrated valuation and risk ownership is demonstrated.
+
+**Technical Debt / Limits.** Exact OKX account eligibility, MR1–MR9 and reference
+snapshots need venue and data-owner proof. Q121/OMA record any broad
+native/borrow/option integration gap separately from declared scenario conformance.
+
+**Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
+Record the exact expected and actual evidence for each WP and exit gate, outstanding
+items with owners and the named next decision. Request separate approval for any
+mandatory closeout and for the next phase when review-ready.
+
+**Commit Boundary / Rollback.** Keep prior risk profiles and ordinary gross
+qualification. Preserve profile identity in archived results and restore approved
+earlier policy when applicable.
 
 <a id="oma-06"></a>
 #### OMA-06 — Conditional lifecycle and feedback
 
-**Planned.** Depends on OMA-02/03/04 and Q121-03/08/10. OMA owns
-native versus client policy. Q121 owns scheduler, task/order
-state and feedback. W1–W7 cover reference price roles, conditions,
-child normalization, arrival, retries and cancel races, trace,
-BAR1M suffix eligibility and sequential or sealed-batch delivery.
-**Exit.** TRG-01…08, CLK, INT-02/10 and COR-12 keep trigger,
-child admission, match and publication distinct. Future data or
-unpublished state cannot change the earlier client prefix.
+**Status.** PLANNED / NOT_STARTED. Await explicit phase approval and the listed dependency gates.
+
+**Execution Admission.** Before execution, obtain the maintainer's approval for the
+exact base/candidate, deliverable, profiles, input rights, test roster and
+CPU/RSS/time/disk budgets. Record the approval and scratch inventory in the phase
+journal.
+
+**Goal.** Separate registration, activation, child arrival, admission, execution,
+posting and strategy knowledge, including native and client conditional paths.
+
+**Entry / Dependencies.** Owner approval after OMA-02/03/04 and applicable Q121-03/08/10
+clock/algorithm gates. Q121 owns scheduler, task/order state and feedback. OMA owns
+trigger and profile semantics.
+
+**Detailed Guide.** [OMA-06
+W1–W5](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma-06--trigger-registry-conditional-clocks-and-child-lifecycle),
+[W6](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#162-bar1m-và-audit-corrections--w6-gắn-vào-12-tracks-hiện-hữu),
+[W7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#163-v12--w7-final-interaction--stable-sdk-amendments-12-tracks-84-logical-wps)
+and [§8](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma08),
+[§9](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma09),
+[§10](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma10),
+[§14](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma14).
+
+**Scope / Boundaries.** Bind existing native/explicit order and reactive routes. Keep
+registered child assumptions, role-specific marks and exact published feedback for the
+supported contract.
+
+**To-Do / Guide Work Packages.**
+
+| ID | Work | Expected acceptance evidence |
+| --- | --- | --- |
+| OMA-06/W1 | Bind venue-native versus client registration lifecycle. | Distinct pre-trigger commitments and ownership trace. |
+| OMA-06/W2 | Choose mark/index/last condition roles and activation rules. | Boundary, stale and causal prefix witnesses. |
+| OMA-06/W3 | Normalize, submit and admit the child at its own clock. | Requested and accepted prices/quantity, before/after arrival liquidity. |
+| OMA-06/W4 | Control cancel races, retries, dedup and unknown reports. | One eligible committed effect, with failure and pending obligations visible. |
+| OMA-06/W5 | Bind per-product conditional transitions and trace. | Exact task/order IDs and report evidence. |
+| OMA-06/W6 | Bind BAR1M suffix, clock and callback causality. | No retrofill and declared signal, execution and receive clocks. |
+| OMA-06/W7 | Prove sequential and sealed feedback contracts. | Paired snapshots, ACK/reject/getter controls and resume frontier. |
+
+**Domain Decisions / Owner Amendments.** Use the accepted executable child limit as the
+match constraint, record request and normalization, and evaluate only eligible
+opportunity after arrival. Pin sequential versus sealed-batch feedback separately.
+
+**Tests / Acceptance.** TRG-01…08, CLK-02…07, INT-02/10, EX1-03/07 and COR-01/12/13.
+Recheck V2/V3/V4/V5, stream restore and /106 delayed report guards when affected.
+
+**Charts / Researcher Output.** Event/receive timeline with trigger source, child
+revisions, actual fill, posting, callback and missing-data status.
+
+**Deliverables.** Conditional policy matrix, transition table, parent/child route
+bindings, timeline/provenance fixtures and compatibility/rollback notes.
+
+**Performance / Resources / Cleanup.** Bound trigger index and callback work. Measure
+selected runtime latency/retention under same event profile, with no hidden default
+minute callbacks. Apply the [operational cleanup gate](#oma-resource-cleanup) to each
+admitted test/build lane.
+
+**Exit Gate.** Public and native traces prove distinct transitions and rejected/unknown
+dispositions. Future data and private current-minute state cannot change earlier client
+decisions. Matching authority receives only admitted work.
+
+**Technical Debt / Limits.** Exact native child retry/normalization and availability on
+each tuple remain venue/profile evidence gaps. Q121 clock owner tracks restore and prior
+checkpoint compatibility.
+
+**Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
+Record the exact expected and actual evidence for each WP and exit gate, outstanding
+items with owners and the named next decision. Request separate approval for any
+mandatory closeout and for the next phase when review-ready.
+
+**Commit Boundary / Rollback.** Keep legacy lifecycle and feedback identities. Disable
+the versioned new profile for future runs when necessary and keep actual traces and
+failed receipts.
 
 <a id="oma-07"></a>
 #### OMA-07 — Matching and market constraints
 
-**Planned.** Depends on OMA-02/04 and Q121-08/09 with OMA-06
-integration. Q121 owns the matcher, depth overlay, native capacity
-and checkpoints. OMA owns the profile and market model tests.
-W1–W7 cover TIF/STP, effective rules and fee roles, arrival and
-priority, cancellation, recorded versus modeled data, minute
-volume bounds and atomic rejected attempts.
-**Exit.** MTX-01…08, COR-05/06/09…11 and relevant EX1 validate
-eligible liquidity, exact fill/reject/fee histories, shared
-consumption and restore of spent capacity. Check changed Q121
-market/depth/quote-FOK controls on the integrated native tuple.
+**Status.** PLANNED / NOT_STARTED. Await explicit phase approval and the listed dependency gates.
+
+**Execution Admission.** Before execution, obtain the maintainer's approval for the
+exact base/candidate, deliverable, profiles, input rights, test roster and
+CPU/RSS/time/disk budgets. Record the approval and scratch inventory in the phase
+journal.
+
+**Goal.** Extend the existing matcher with source-bound market eligibility and venue
+interaction policy while preserving actual money, liquidity and checkpoint ownership.
+
+**Entry / Dependencies.** Owner approval after OMA-02/04 and applicable Q121-08/09
+gates, with OMA-06 available for conditional interaction. Q121 owns matching/depth and
+capability. OMA owns profile policy, oracles and declared model.
+
+**Detailed Guide.** [OMA-07
+W1–W5](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma-07--matching-environment-priority-execution-constraints),
+[W6](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#162-bar1m-và-audit-corrections--w6-gắn-vào-12-tracks-hiện-hữu),
+[W7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#163-v12--w7-final-interaction--stable-sdk-amendments-12-tracks-84-logical-wps)
+and [§8](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma08),
+[§10](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma10),
+[§15](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma15).
+
+**Scope / Boundaries.** Keep synthetic OHLC, sampled trade/BBO and observed-depth
+evidence separate. Match validation covers admitted policy tuples and explicitly named
+BAR1M model behavior.
+
+**To-Do / Guide Work Packages.**
+
+| ID | Work | Expected acceptance evidence |
+| --- | --- | --- |
+| OMA-07/W1 | Bind TIF, price limits, filters and STP. | Reject, fill, cancel and fee/role trace for exact profile. |
+| OMA-07/W2 | Bind market source, depth and shared consumption. | Positive/negative witnessed liquidity and capacity. |
+| OMA-07/W3 | Bind queue, latency, priority and amend/cancel rules. | Eligible arrival and revision-mutated counterparts. |
+| OMA-07/W4 | Preserve halt, expiry, unknown and rate dispositions. | Explicit terminal and reconciliation states. |
+| OMA-07/W5 | Compare source, installed and qualified observations. | Native/reference first divergence and stated fidelity. |
+| OMA-07/W6 | Bind minute model path and volume budgets. | One consumption across repeat touches and only eligible volume at arrival. |
+| OMA-07/W7 | Prove STP × FOK and bounded liquidity interactions. | Precommit rollback and policy-specific cancellations, exact fees and no ghost volume. |
+
+**Domain Decisions / Owner Amendments.** Preserve same-timestamp event ownership and
+receipt clocks. Own-order STP, FOK, fee role, remaining liquidity and cancellation side
+effects use the active policy and resources.
+
+**Tests / Acceptance.** MTX-01…08, applicable EX1, COR-05/06/09…11, Q121 effective
+rule/depth/restore and /103–/106 FOK and immediate-match/receipt controls. Add source
+mutations of arrival quote and ticks.
+
+**Charts / Researcher Output.** Orders, opportunities and consumed quantities by source,
+clock, rule and evidence class. Preserve matched and missed events.
+
+**Deliverables.** Matcher/profile matrix, books/clock provenance, eligibility and
+priority traces, BAR1M assumptions and per-profile test readiness.
+
+**Performance / Resources / Cleanup.** Measure matching/depth and active-order work,
+retained bytes and fresh versus prepared comparable runs. Inventory scratch for a pinned
+native build only if required and admitted. Apply the [operational cleanup
+gate](#oma-resource-cleanup) to each admitted test/build lane.
+
+**Exit Gate.** Eligible quantity and actual money reconcile in matched/rejected
+conditions, including shared liquidity and exact quote-FOK remainder. Validate derived
+report clocks and predecessors on the admitted native tuple. Label strict observed and
+modeled claims correctly.
+
+**Technical Debt / Limits.** Group-wide STP plus venue-specific FOK side effects, exact
+queue/impact and recorded cumulative follow-up need scoped proof. Q121 owns producer
+fixes and OMA owns profile conformance.
+
+**Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
+Record the exact expected and actual evidence for each WP and exit gate, outstanding
+items with owners and the named next decision. Request separate approval for any
+mandatory closeout and for the next phase when review-ready.
+
+**Commit Boundary / Rollback.** Preserve native/core compatibility guards and
+predecessor checkpoints. Keep earlier policy versions, report traces and explicit
+refusal for incompatible restores.
 
 <a id="oma-08"></a>
 #### OMA-08 — Bracket, grid and hard slots
 
-**Planned.** Depends on OMA-06/07 and Q121-10/11. Q121 owns
-execution algorithms and applicable parent/child state. OMA
-owns protection/slot policy validation. W1–W7 cover attached
-orders, partial parent activation and 4TP, chase/TWAP/remainder,
-internal slots, Dynamic Grid and minute clock/feasibility pairs.
-**Exit.** ALG-01…08, INT-03/04, DG and relevant EX1 assert actual
-protected quantity, late fills, pending cancels, exposure cap
-and recovery. Original alpha sources and matched pilot inputs
-need separate grants. Preserve all arms and the original contract.
+**Status.** PLANNED / NOT_STARTED. Await explicit phase approval and the listed dependency gates.
+
+**Execution Admission.** Before execution, obtain the maintainer's approval for the
+exact base/candidate, deliverable, profiles, input rights, test roster and
+CPU/RSS/time/disk budgets. Record the approval and scratch inventory in the phase
+journal.
+
+**Goal.** Preserve actual parent/child protection and hard-slot feasibility across
+working, in-flight, filled and unresolved order states.
+
+**Entry / Dependencies.** Owner approval after OMA-06/07 and Q121-10/11
+lifecycle/package checks. Q121 owns algorithm and physical account state. OMA owns
+policy/slot oracles and registered pilot design.
+
+**Detailed Guide.** [OMA-08
+W1–W5](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma-08--ocobracketalgorithmsgrid-and-hard-constraints),
+[W6](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#162-bar1m-và-audit-corrections--w6-gắn-vào-12-tracks-hiện-hữu),
+[W7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#163-v12--w7-final-interaction--stable-sdk-amendments-12-tracks-84-logical-wps)
+and [§11](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma11),
+[§13](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma13),
+[§17](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17).
+
+**Scope / Boundaries.** Reuse typed brackets, four-TP and actual-fill parent fixtures.
+Bind original Dynamic Grid as a separate, authorized matched cohort with fixed params,
+inputs and cost basis.
+
+**To-Do / Guide Work Packages.**
+
+| ID | Work | Expected acceptance evidence |
+| --- | --- | --- |
+| OMA-08/W1 | Bind OTO/OCO/OUO activation and protection. | Readiness and actual opening/closing allocations. |
+| OMA-08/W2 | Model partial fills, four TP levels, stop and late/current state. | Protection remains coherent after late fills, rejection and effective cancel. |
+| OMA-08/W3 | Bind hard slots, remaining parent quantity and resources. | Competition and unknown-commitment capacity tests. |
+| OMA-08/W4 | Cover chase, bounded TWAP and recovery. | Remainder and bounded continuation with reason codes. |
+| OMA-08/W5 | Register original and controlled Dynamic Grid/4TP pilot. | Matched input/params, first divergence and separate treatment arms. |
+| OMA-08/W6 | Bind bracket/grid/trailing minute clocks. | Original schedule and actual size/cost preserved when specified. |
+| OMA-08/W7 | Qualify the feasibility ladder. | Hold account and model treatment fixed as specified. Retain adverse arms. |
+
+**Domain Decisions / Owner Amendments.** Track physical reduce-only capacity separately
+from a synthetic parent's budget. Keep promised protection, still-live siblings,
+requested exposure and actual fills as different facts.
+
+**Tests / Acceptance.** ALG-01…08, INT-03/04, DG registered controls, EX1-08,
+COR-09/10/12/15 and scoped Q121 bracket/4TP actual account receipts.
+
+**Charts / Researcher Output.** Parent/child exposure, actual protection and
+failed/partial/missed opportunity traces with per-arm cost and cohort.
+
+**Deliverables.** Contingency/scope matrix, slot spec, native/synthetic protection
+oracles and Dynamic Grid admission and evidence registry.
+
+**Performance / Resources / Cleanup.** Use small synthetic race tapes first. A
+real-alpha pilot needs exact rights, time range, CPU/disk budget and paired controls
+before replay. Apply the [operational cleanup gate](#oma-resource-cleanup) to each
+admitted test/build lane.
+
+**Exit Gate.** Actual position coverage and slot usage remain reconciled through
+partial, cancel, retry and late fill. Supported synthetic and native parent guarantees
+are verified separately. Pilot and protections have bounded evidence and explicit gaps.
+
+**Technical Debt / Limits.** Original Dynamic Grid source/data, matched baseline and
+native hard-slot proof remain gated. OMA and the data/alpha owner track the missing
+artifacts and authorized repro scope.
+
+**Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
+Record the exact expected and actual evidence for each WP and exit gate, outstanding
+items with owners and the named next decision. Request separate approval for any
+mandatory closeout and for the next phase when review-ready.
+
+**Commit Boundary / Rollback.** Preserve original strategy inputs, sizing/parameters and
+every pilot arm. Revert to the qualified named protection policy for future runs.
 
 <a id="oma-09"></a>
 #### OMA-09 — Shared portfolio and multi-leg feasibility
 
-**Planned.** Depends on OMA-03/04/06/07/08, OMA-05 for PM,
-and Q121-04/11/12/14. Q121 owns physical account contention and
-package execution. OMA owns scoped feasibility tests and RI owns
-read-side comparison. W1–W7 cover allocation scopes, intermediate
-state/hedge/currency resources, atomicity by channel, APF reads,
-coherent marks and concurrent contention.
-**Exit.** PAK-01…08, INT-05…07 and COR-15 show separate match,
-account and settlement results, actual remaining obligations and
-no duplicate collateral. Preserve mixture and joint replay identities.
+**Status.** PLANNED / NOT_STARTED. Await explicit phase approval and the listed dependency gates.
+
+**Execution Admission.** Before execution, obtain the maintainer's approval for the
+exact base/candidate, deliverable, profiles, input rights, test roster and
+CPU/RSS/time/disk budgets. Record the approval and scratch inventory in the phase
+journal.
+
+**Goal.** Make shared account, multi-leg and hedging feasibility observable at the
+correct physical scope from admission through settlement.
+
+**Entry / Dependencies.** Owner approval after OMA-03/04/06/07/08, OMA-05 for PM, and
+Q121-04/11/12/14. Q121 owns physical resources and package execution. OMA owns
+contention oracles and RI owns read-side analysis.
+
+**Detailed Guide.** [OMA-09
+W1–W5](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma-09--shared-portfolio-and-multi-leg-admission),
+[W6](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#162-bar1m-và-audit-corrections--w6-gắn-vào-12-tracks-hiện-hữu),
+[W7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#163-v12--w7-final-interaction--stable-sdk-amendments-12-tracks-84-logical-wps)
+and [§7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma07),
+[§11](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma11),
+[§12](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma12),
+[§14](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma14).
+
+**Scope / Boundaries.** Use existing portfolio/basket/arbitrage packages and eligible
+physical accounts. Keep APF mixture and joint-account evidence distinct.
+
+**To-Do / Guide Work Packages.**
+
+| ID | Work | Expected acceptance evidence |
+| --- | --- | --- |
+| OMA-09/W1 | Bind physical account and internal allocation boundaries. | Conservation with separate book/task and account scope. |
+| OMA-09/W2 | Model sequential and competing package admissions. | Intermediate limits and deterministic contention. |
+| OMA-09/W3 | Trace shared netting, currency, hedge and compensation. | Actual net filled legs and residual obligations. |
+| OMA-09/W4 | Qualify supported native spread/RFQ finality. | Verified ratio, quote eligibility and distinct settlement evidence. |
+| OMA-09/W5 | Bind APF replay and ledger read-side witnesses. | Same facts and scope identity, unsupported tuples stay explicit. |
+| OMA-09/W6 | Prove coherent multi-symbol minute snapshots. | Union timeline and exposure with correct missing/age status. |
+| OMA-09/W7 | Separate scopes and arbitration with contention. | STP group and margin/custody remain independent. |
+
+**Domain Decisions / Owner Amendments.** Account for actual fees, net received
+inventory, pending hedge and remaining obligations at their own clocks. Separate matched
+ratio, accounting transaction and settlement finality.
+
+**Tests / Acceptance.** PAK-01…08, INT-05…07, COR-03/05/06/15, END-07/R1M-04/05 plus
+Q121 atomic, joint-risk, leg/carry and affected RI-09/10 controls.
+
+**Charts / Researcher Output.** Package graph and scoped cash, reserve, completed legs,
+working commitments and unresolved settlement with reproducible time basis.
+
+**Deliverables.** Scope/policy bindings, contention and atomicity traces,
+shared-resource and replay certificates with RI evidence references.
+
+**Performance / Resources / Cleanup.** Use bounded shared accounts and registered legs
+before public studies. Report both prepared and execution costs with same package and
+retained outputs. Apply the [operational cleanup gate](#oma-resource-cleanup) to each
+admitted test/build lane.
+
+**Exit Gate.** Per-phase account and package state reconcile once. Partial, adverse,
+rejected and pending outcomes are preserved, with exact scope and claimed atomicity at
+each boundary. Read-side parity is wired to the integrated producer.
+
+**Technical Debt / Limits.** RI-10 same-capital original replay and exact RFQ/settlement
+source remain gated. Q121 owns physical/FFI gaps and RI owns signed reader parity.
+
+**Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
+Record the exact expected and actual evidence for each WP and exit gate, outstanding
+items with owners and the named next decision. Request separate approval for any
+mandatory closeout and for the next phase when review-ready.
+
+**Commit Boundary / Rollback.** Keep prior package and replay contract identities and
+signed ledgers. Already-committed fills and obligations retain their provenance.
 
 <a id="oma-10"></a>
 #### OMA-10 — Risk actions, liquidation and terminal state
 
-**Planned.** Depends on OMA-03/04/07, applicable OMA-05/09 and
-Q121-05/07/12. Q121 owns risk scheduling, reduction and postings.
-OMA owns channel-specific expected traces and evidence.
-W1–W7 cover thresholds, cancellation/partial recovery, actual
-fees, repayment, residual obligations, sparse horizons and
-takeover/settlement where supported.
-**Exit.** LIQ-01…08, COR-07/08/13/14 and relevant R1M track
-breach, authorized action, quantity, money, settlement and
-stall or deficit. Preserve channel and price provenance on
-rollback and limit claims to tested policy tuples.
+**Status.** PLANNED / NOT_STARTED. Await explicit phase approval and the listed dependency gates.
+
+**Execution Admission.** Before execution, obtain the maintainer's approval for the
+exact base/candidate, deliverable, profiles, input rights, test roster and
+CPU/RSS/time/disk budgets. Record the approval and scratch inventory in the phase
+journal.
+
+**Goal.** Apply risk recovery and terminal accounting at the actual decision, execution
+and settlement clocks for each selected channel.
+
+**Entry / Dependencies.** Owner approval after OMA-03/04/07 and applicable OMA-05/09,
+with Q121-05/07/12 producer support. Q121 owns risk scheduling, native actions and
+ledger. OMA owns policy channels and independent expected traces.
+
+**Detailed Guide.** [OMA-10
+W1–W5](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma-10--risk-actions-forced-repayment-liquidation-terminal),
+[W6](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#162-bar1m-và-audit-corrections--w6-gắn-vào-12-tracks-hiện-hữu),
+[W7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#163-v12--w7-final-interaction--stable-sdk-amendments-12-tracks-84-logical-wps)
+and [§6](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma06),
+[§7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma07),
+[§12](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma12),
+[§15](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma15).
+
+**Scope / Boundaries.** Bind ordinary cancellation, account checks and bounded reduction
+before venue takeover/settlement and forced conversion where supported. Maintain gaps
+for broader native, async, FX and profile claims.
+
+**To-Do / Guide Work Packages.**
+
+| ID | Work | Expected acceptance evidence |
+| --- | --- | --- |
+| OMA-10/W1 | Bind risk predicate, scopes and clocks. | Threshold governs detection on the declared mark basis. |
+| OMA-10/W2 | Bind restriction, cancel-effective and partial recovery. | Recovery progress and remaining collateral state. |
+| OMA-10/W3 | Trace actual reduce/repay/convert actions and costs. | Eligible fill or settlement and posted charge matched once. |
+| OMA-10/W4 | Represent stall, bankruptcy and outstanding claims. | Explicit remaining risks, debt, residual positions and unsupported channel. |
+| OMA-10/W5 | Test registered sparse-horizon and path scenarios. | Event-driven accrual/mark/collateral with causal risk state. |
+| OMA-10/W6 | Separate minute sampled versus interval/scenario risk. | Gap through threshold and event lineage without invented book fill. |
+| OMA-10/W7 | Dispatch and qualify profile-specific channels. | Distinct takeover versus matcher result and actual fees/settlement. |
+
+**Domain Decisions / Owner Amendments.** Theoretical threshold, observed breach,
+eligibility, actual reduction, fee and terminal obligation retain separate references.
+Use risk-action-specific and partial solvency checks.
+
+**Tests / Acceptance.** LIQ-01…08, R1M-06…08, COR-07/08/13/14 and affected Q121
+maintenance, native output/fee boundary, funded history and restore controls.
+
+**Charts / Researcher Output.** Risk-action timeline linking breach, channel, actual
+quantity, cash, debt, fees and terminal status under the chosen evidence class.
+
+**Deliverables.** Risk-action channel matrix, state table, independent money/debt trace,
+unsupported capability and restore dispositions.
+
+**Performance / Resources / Cleanup.** Start with tiny due-event and synthetic tapes.
+Preserve time and resource caps for each separately authorized native replay or
+installed readback. Apply the [operational cleanup gate](#oma-resource-cleanup) to each
+admitted test/build lane.
+
+**Exit Gate.** The named profile produces exact outcomes and resource postings through
+eligible actions, including cancel-only, partial, stalled and deficit branches. Restore
+and terminal outputs are scoped to proven contracts.
+
+**Technical Debt / Limits.** Exact venue takeover, forced repayment, special settlement,
+broader async FX and unresolved historical restores stay with the relevant Q121 and
+venue owners pending proof.
+
+**Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
+Record the exact expected and actual evidence for each WP and exit gate, outstanding
+items with owners and the named next decision. Request separate approval for any
+mandatory closeout and for the next phase when review-ready.
+
+**Commit Boundary / Rollback.** Restore an earlier eligible versioned route and prior
+artifact by identity. Preserve all completed postings and deficit evidence.
 
 <a id="oma-11"></a>
 #### OMA-11 — SDK, telemetry and research integration
 
-**Planned.** Depends on the relevant qualified producers and
-Q121-13…16. Q121/endpoint owners control plans, preparation,
-runtime and canonical reporting. OMA owns optional contract
-and profile bindings. RI owns its read models and access rules.
-W1–W7 cover preflight, shared result fields and schemas, RI/APF,
-WFO Mode 1/4/5, examples, minute lineage and frozen defaults.
-**Exit.** ECOA-01…08, END/MET and applicable COR/SDK check exact
-requested/resolved route, compatible absence of BAR1M, zero
-implicit fine-data work and zero replay for archive reads, with
-unchanged trial identity for the same contract. Keep old artifacts
-readable and preserve explicit fallback and unsupported status.
+**Status.** PLANNED / NOT_STARTED. Await explicit phase approval and the listed dependency gates.
+
+**Execution Admission.** Before execution, obtain the maintainer's approval for the
+exact base/candidate, deliverable, profiles, input rights, test roster and
+CPU/RSS/time/disk budgets. Record the approval and scratch inventory in the phase
+journal.
+
+**Goal.** Expose optional OMA behavior on existing public endpoints with canonical
+results, default performance and research causality preserved.
+
+**Entry / Dependencies.** Owner approval after relevant producer/route scopes and
+Q121-13…16. Endpoint/Q121 owners control SDK, preparation, reporting and evaluators. OMA
+owns opt-in policy. RI owns archive consumers and data roles.
+
+**Detailed Guide.** [OMA-11
+W1–W5](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma-11--public-api-result-telemetry-and-research-integration),
+[W6](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#162-bar1m-và-audit-corrections--w6-gắn-vào-12-tracks-hiện-hữu),
+[W7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#163-v12--w7-final-interaction--stable-sdk-amendments-12-tracks-84-logical-wps)
+and [§12](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma12),
+[§14](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma14),
+[§15](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma15),
+[§19](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma19).
+
+**Scope / Boundaries.** Keep the existing factory and run surfaces, original Mode 1/4/5
+method and stable output readers. Qualify valuation-only, execution/risk and scenario
+behavior per supported route.
+
+**To-Do / Guide Work Packages.**
+
+| ID | Work | Expected acceptance evidence |
+| --- | --- | --- |
+| OMA-11/W1 | Bind existing public ingress, explicit capabilities and errors. | Legacy/explicit route and requested/resolved identities. |
+| OMA-11/W2 | Bind authoritative economic and lifecycle result fields. | Schema and readers retain original defaults and source evidence. |
+| OMA-11/W3 | Bind RI/APF resource, risk and opportunity inputs. | Role/cutoff and unsupported coverage with intent/outcome provenance. |
+| OMA-11/W4 | Verify WFO Mode 1/4/5 evaluator and retention parity. | No silent method, score, schedule, callback or default change. |
+| OMA-11/W5 | Update migration examples and public docs. | Installed examples from pinned candidate and old input reader. |
+| OMA-11/W6 | Qualify declared BAR1M route scopes and valuation. | Positive, missing-input and unsupported cases, prepared reuse. |
+| OMA-11/W7 | Assert stable SDK and default fast path. | Zero implicit minute work and archive replay with matched comparable receipts. |
+
+**Domain Decisions / Owner Amendments.** Omitted or off resolution performs zero BAR1M
+data work. Archive analysis performs zero engine replay. Fine audit or selection gets
+its own run/metric identity when semantics change.
+
+**Tests / Acceptance.** ECOA-01…08, END-01…08, MET-01…06, SDK-02…15 and COR-12/14/16
+plus affected Q121 evaluator and RI reader/parity checks.
+
+**Charts / Researcher Output.** Canonical MDD grid, capital-time and
+actual/working/projected results with scope, flow and as-of lineage. Shortlist and loss
+data stay visible.
+
+**Deliverables.** Public capability/result matrix, code-bound docs examples,
+schema/migration changes, installed WFO and RI/APF receipts.
+
+**Performance / Resources / Cleanup.** Benchmark default/off, explicit valuation and
+full BAR1M separately, retaining equal outputs on matched cohorts. Measure loads,
+prepared bytes, callbacks, wall time and RSS with frozen tolerances and all costs. Apply
+the [operational cleanup gate](#oma-resource-cleanup) to each admitted test/build lane.
+
+**Exit Gate.** Supported public route, compatibility reader, API diff, default-off
+counters and explicit scopes pass with source/installed and eligible data witnesses.
+Research consumers keep their allowed cutoff and produce no hidden evaluation.
+
+**Technical Debt / Limits.** Opt-in preparation API, integrated schema, final installed
+consumers and full matched WFO/RSS require producer acceptance and named budget.
+Endpoint/RI owners keep these gates open.
+
+**Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
+Record the exact expected and actual evidence for each WP and exit gate, outstanding
+items with owners and the named next decision. Request separate approval for any
+mandatory closeout and for the next phase when review-ready.
+
+**Commit Boundary / Rollback.** Keep the previous public default and old artifact
+readers. Disable the named optional contract without changing previously committed
+result provenance.
 
 <a id="oma-12"></a>
 #### OMA-12 — Independent review and integrated qualification
 
-**Planned.** Depends on all required OMA tuples and affected Q121/RI
-gates. OMA coordinates independent review with the producer,
-consumer, native and release owners. W1–W7 cover literal oracles,
-common-contract Nautilus comparison, scoped venue pilots, reset/
-resume and matched performance, clean installed packages, and
-integrated rollback and review.
-**Exit.** VAL-01…08, all applicable OMA rows and affected Q121/RI
-controls are dispositioned on the integrated artifact. Keep separate
-default-off and explicit-use performance lanes, old evidence and
-all unsupported/profile gaps. Owner decisions for CI, merge,
-version, publish and live access remain independent.
+**Status.** PLANNED / NOT_STARTED. Await explicit phase approval and the listed dependency gates.
+
+**Execution Admission.** Before execution, obtain the maintainer's approval for the
+exact base/candidate, deliverable, profiles, input rights, test roster and
+CPU/RSS/time/disk budgets. Record the approval and scratch inventory in the phase
+journal.
+
+**Goal.** Qualify one exact candidate by evidence axis with independent oracles,
+integrated public routes, compatibility, performance and rollback proof.
+
+**Entry / Dependencies.** Owner approval after required OMA tuples and affected Q121/RI
+milestones. OMA coordinates independent review. Q121 owns producer/artifact
+verification, RI downstream witness and maintainer release decisions.
+
+**Detailed Guide.** [OMA-12
+W1–W5](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma-12--independent-review-performance-qualification-and-handoff),
+[W6](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#162-bar1m-và-audit-corrections--w6-gắn-vào-12-tracks-hiện-hữu),
+[W7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#163-v12--w7-final-interaction--stable-sdk-amendments-12-tracks-84-logical-wps)
+and [§15](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma15),
+[§17](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17),
+[§18](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma18),
+[§19](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma19),
+[§20](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma20).
+
+**Scope / Boundaries.** Run only separately admitted families, installed roles, matched
+performance and common-contract differential. Carry all required and profile-gated rows
+with explicit evidence and owner.
+
+**To-Do / Guide Work Packages.**
+
+| ID | Work | Expected acceptance evidence |
+| --- | --- | --- |
+| OMA-12/W1 | Run independent math, fault and common-contract comparisons. | Literal per-event expectations with comparator identity and difference classification. |
+| OMA-12/W2 | Qualify permitted venue/profile and family pilots. | Matched scope, coverage and retained adverse outcomes. |
+| OMA-12/W3 | Verify reset/resume, FFI and measured resource budget. | One-shot versus segmented and fresh versus prepared with complete witnesses. |
+| OMA-12/W4 | Verify exact offline core/native packages and public routes. | Clean installed import/ABI, existing and new public examples and errors. |
+| OMA-12/W5 | Integrate and verify affected Q121/RI/OMA contracts and rollback. | Three-branch pinned manifests, dependency tests and reviewer receipt. |
+| OMA-12/W6 | Qualify optional minute scopes and performance. | All applicable BAR1M requirements have case dispositions on the candidate. |
+| OMA-12/W7 | Audit default-off SDK and final release checklist. | Required COR/SDK and affected inherited cases, explicit approval status. |
+
+**Domain Decisions / Owner Amendments.** Give each domain, public-runtime,
+observed-data, independent-review and release claim its own status. Preserve inherited
+failures, unavailable profiles and unknowns.
+
+**Tests / Acceptance.** VAL-01…08, applicable OMA namespace IDs including all COR/SDK
+rows and affected Q121/RI checks. Verify source and installed artifacts, guards,
+cleanup, rollback and independent signoff.
+
+**Charts / Researcher Output.** Candidate coverage matrix, provenance report, matched
+performance/retention and explicit unqualified tuple/debt register.
+
+**Deliverables.** Signed candidate and independent review receipts, exact artifacts,
+coverage/performance/certification/rollback matrices and remaining owner decisions.
+
+**Performance / Resources / Cleanup.** Use the approved matched release matrix and exact
+budgets per lane. Keep CPU/RSS, fresh/prepared, retained byte and scratch receipts.
+Verify full workload and independent consumers only on admitted profiles. Apply the
+[operational cleanup gate](#oma-resource-cleanup) to each admitted test/build lane.
+
+**Exit Gate.** Exact integrated tuple and installed identities are verified. Required
+approved gates pass with actual independent evidence. All remaining limitations, prior
+failures, cleanup and rollback are documented and reviewed. The maintainer decides
+release separately.
+
+**Technical Debt / Limits.** Before final review, reconcile all mandatory open gates
+including general producer and consumer scopes, original evidence, reviewer
+authorization and exact registry. Keep every accepted exception scoped to its signed
+decision.
+
+**Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
+Record the exact expected and actual evidence for each WP and exit gate, outstanding
+items with owners and the named next decision. Submit any remaining acceptance closeout
+or release decision to the maintainer.
+
+**Commit Boundary / Rollback.** Verify the approved predecessor wheel/core/native tuple
+and reader under an exact local rollback procedure. Final CI, merge, version,
+publication and live release decisions belong to the maintainer.
