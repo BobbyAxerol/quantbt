@@ -68238,6 +68238,19 @@ frozen tuple and delivery remain open.
 [Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-109.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-109.json)
 
+**Phase 1 /110 native atomic correction handoff.** RI authenticates
+`ec558ea`, four changed Rust account paths and the unchanged
+762-pin producer core. The exact 398 prior installed IDs, four new
+Rust account controls and six existing checkpoint readbacks are
+bound to the producer artifacts. Public grouped order ingress,
+lifecycle and receipt remain open. The custody projection verifies
+540,545 paths with the same original dispositions. RI rehashes
+67 filesystem pins and nine committed changes with no scratch or
+new execution. Q121 owns the transaction. RI owns the exact
+core reuse and installed native boundary verification.
+[Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-atomic-financial-corrections-110.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-atomic-financial-corrections-110.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
