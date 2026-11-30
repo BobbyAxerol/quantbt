@@ -66681,6 +66681,46 @@ review and the 29 final signoffs remain open.
 [Core regression report](../docs/upgrades/ri/ri-full-closure-p12-catalog-core-roster-94.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-catalog-core-roster-94.json)
 
+**Phase 12 /95 candidate admission.** Compose Q121 `1f159c5`
+then RI `a029beb`. The shared plan hunks are disjoint. Since
+`02a6093`, the core delta is Q121 financial replay and RI APF
+bootstrap inference. Rebuild both offline distributions. Compare
+the 209-case RI roster, affected APF cases and Q121 epoch fixture
+on source and each core wheel with the exact /95 native artifact.
+Verify the five retained predecessor checkpoints, both quote units,
+current direct and streaming admission and /94 mixed-pair refusals.
+Recheck the guide and actual source and route ownership. The existing
+Parquet case requires the optional dependency in an eligible consumer.
+One worker, 768 MiB RSS, 240 seconds per command, up to 88 MiB peak
+including 12 MiB retained, and a 5 GiB free reserve. Inventory isolated
+Git and source staging, offline build scratch, one core and one
+native install, pytest, and runtime caches. Preserve Q121 and RI
+evidence and review exact scratch on the host before removal.
+[Phase 1 handoff](../docs/upgrades/ri/ri-full-closure-p01-handoff-95.md) ·
+[Acceptance guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+<a id="ri-full-closure-p12-installed-95"></a>
+**Phase 12 /95 local qualification exit.** Candidate `3e0fec2`
+passes 230 RI cases, 20 Q121 depth cases and one optional Parquet
+case on the exact source and both offline wheel consumers. Both
+wheel builds have the same bytes. The compiled /95 artifact admits
+the direct and streaming routes, restores two predecessor checkpoints
+and refuses three stale or invalid prefixes. Both installed /94-native
+pairs refuse the new route. APF preserves its bounded index allocation
+and public report bytes. The Parquet substage used a single verified
+offline PyArrow installation, a 192 MiB forecast and the same 5 GiB
+reserve. The host retired the isolated builds, installations, fixture
+data and caches with zero scratch at exit. Twelve separate retirement
+intervals observed 388,431,872 bytes recovered, including 159,014,912
+bytes at final PyArrow and cache cleanup. The matrix verifies 216 rows,
+96 receipts and 464 assertions. The Q121 /96 owner evidence uses the
+same producer code and artifacts and independently retains its signed
+depth replenishment results. Steps 56–58 gain scoped evidence.
+Originals, broader current workloads, independent review and all 29
+final signoffs remain open.
+[Local report](../docs/upgrades/ri/ri-full-closure-p12-installed-95.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-95.json)
+
 **Execution order after approval.** Phase 1 freezes the baseline and
 owner register. Phase 2 owner intake and custody can continue alongside
 eligible Phases 3–7. Phase 8 is the entry for separately authorized new
@@ -66748,6 +66788,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 1 /81 binding requalification](../docs/upgrades/ri/ri-full-closure-p01-bindings-81.md) ·
 [Phase 1 /84 installed binding audit](../docs/upgrades/ri/ri-full-closure-p01-bindings-84.md) ·
 [Phase 1 /87 installed binding audit](../docs/upgrades/ri/ri-full-closure-p01-bindings-87.md) ·
+[Phase 1 /95 producer handoff](../docs/upgrades/ri/ri-full-closure-p01-handoff-95.md) ·
 [Phase 2 report](../docs/upgrades/ri/ri-full-closure-p02-originals.md) ·
 [Phase 2 custody continuity through /84](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-84.md) ·
 [Phase 3 report](../docs/upgrades/ri/ri-full-closure-p03-providers.md) ·
@@ -66803,6 +66844,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 12 /94 delivery review](../docs/upgrades/ri/ri-full-closure-p12-review-register-94.md) ·
 [Phase 12 /94 installed catalog buffer](../docs/upgrades/ri/ri-full-closure-p12-catalog-buffer-package-94.md) ·
 [Phase 12 /94 catalog candidate core roster](../docs/upgrades/ri/ri-full-closure-p12-catalog-core-roster-94.md) ·
+[Phase 12 /95 installed depth and Parquet](../docs/upgrades/ri/ri-full-closure-p12-installed-95.md) ·
 [Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
@@ -66961,21 +67003,21 @@ account and report contracts and preserve the qualified byte identities.
 [Runtime](../docs/upgrades/ri/ri-full-closure-p09-runtime.md) ·
 [Catalog intake](../docs/upgrades/ri/ri-full-closure-p09-catalog-payload-82.md)
 
-**Q121 handoff.** The exact /94 native qualification is on candidate
-`45741bd`. The later catalog candidate `02a6093` has the 90-case
-catalog receipt and the 209-case core regression receipt on source
-and both offline core wheels.
-At this review the Q121 /95 depth-definition epoch is still under
-producer ownership and has no terminal custody receipt. Its latest
-native build attempt failed the disk reservation check. The shared
-plan edits are disjoint. The contract overlap is native liquidity
-admission at the shared `native_financial_module` boundary. After the
-Q121 terminal, RI owns the affected native and installed reruns,
-including both depth quote units, stale-epoch refusal and the previous
-catalog checks on the composed candidate.
+**Q121 handoff.** The /94 native and catalog qualifications remain on
+`45741bd` and `02a6093` respectively. Q121 /95 `1f159c5` has a
+verified producer terminal. RI candidate `3e0fec2` qualifies the
+affected source, native and two installed consumers. Q121 owns
+admission and restoration at the shared `native_financial_module`
+boundary. RI owns the composed checks, APF and optional export. The
+shared plan edits are disjoint. Q121 /96 `45817ef` carries the /95
+producer artifacts forward with an additional owner ledger witness
+and identical packaged code. Final owner acceptance still depends
+on the eligible frozen tuple and evidence.
 [Full /94 qualification](../docs/upgrades/ri/ri-full-closure-p12-installed-94.md) ·
 [Catalog-only qualification](../docs/upgrades/ri/ri-full-closure-p12-catalog-buffer-package-94.md) ·
 [Broader core roster](../docs/upgrades/ri/ri-full-closure-p12-catalog-core-roster-94.md) ·
+[Phase 1 /95 handoff](../docs/upgrades/ri/ri-full-closure-p01-handoff-95.md) ·
+[Phase 12 /95 qualification](../docs/upgrades/ri/ri-full-closure-p12-installed-95.md) ·
 [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
 #### 1. Original evidence and archive custody — 4 steps

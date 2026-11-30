@@ -3005,6 +3005,45 @@
         "tests.passed": 27,
         "cleanup.remaining_scratch_bytes": 0
       }
+    },
+    "q121-95-ri-installed-depth-apf": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-95.json",
+      "receipt_sha256": "6bae165b5c45660b635289ab87ff37c4189c41b40e9c1fa8b7611f179bebabbd",
+      "source_artifact_pins": {
+        "baseline": {
+          "q121": "1f159c5c220e9596ea458bd32a8f74924354dabe",
+          "source": "3e0fec2dd27f8e11101790f3f4c3f7679b8b7e7a",
+          "tree": "3a72aafe9e0ed950a358bb53393653097ad815bf"
+        },
+        "artifacts": {
+          "wheel": "15d11353de967a32ea8f8e58622937f633d4ba0e722efd867f75537a25014519",
+          "sdist": "fa78978f0193122cdaf25d443cb87b07dd32fd3bf4ab5497d22b6fd8fac6d79c",
+          "sdist-wheel": "15d11353de967a32ea8f8e58622937f633d4ba0e722efd867f75537a25014519"
+        }
+      },
+      "path": "RI-12 composed source, direct offline wheel and offline sdist wheel",
+      "contract_profile": "APF index budget and depth-definition epoch under pinned native 0.4.4",
+      "data_role": "Synthetic recorded controls and admitted producer checkpoint archive",
+      "oracle": "Exact retained APF index bytes and digest, current depth clocks and prior restore dispositions.",
+      "observed": "Both core installations preserve the APF report and refuse the obsolete native depth contract.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "LOCAL_CORE_NATIVE_AND_APF_ON_DEPTH_EPOCH_QUALIFIED",
+        "unchanged_core_members": 819,
+        "tests.source.ri_passed": 230,
+        "tests.wheel.ri_passed": 230,
+        "tests.sdist-wheel.ri_passed": 230,
+        "native_depth.wheel.current_routes": 2,
+        "native_depth.sdist-wheel.current_routes": 2,
+        "apf.wheel.retained_index_bytes": 67108800,
+        "apf.sdist-wheel.report_sha256": "70a40af17000653eb6e873acd3646bafa72884cc3617b6f26331e11963dffe1a",
+        "cleanup.remaining_scratch_bytes": 0,
+        "q121_96_carry_forward.producer_code_changes": 0,
+        "holdout_looks": 0,
+        "parquet.tests.source.passed": 1,
+        "parquet.tests.wheel.passed": 1,
+        "parquet.tests.sdist-wheel.passed": 1
+      }
     }
   },
   "requirements": [
@@ -9280,7 +9319,8 @@
         "q121-88-ri-canonical-record-identity",
         "q121-94-ri-catalog-buffer-lifetime",
         "q121-94-ri-catalog-full-core-roster",
-        "q121-94-ri-apf-index-budget"
+        "q121-94-ri-apf-index-budget",
+        "q121-95-ri-installed-depth-apf"
       ],
       "open_items": {
         "owners": [
@@ -9306,7 +9346,8 @@
         "q121_88_canonical_identity_scope": "The installed candidate reproduces the two complete report identities. The source-only identity benchmark preserves bytes. Wider workload and output limits remain open.",
         "catalog_raw_buffer_scope": "Both installed formats qualify the named raw-input allocation. Wider parsed-memory and workload gates stay open.",
         "catalog_core_roster_scope": "The 209-case source and both offline core rosters qualify on the catalog successor. Exact native and full public workload admission retain their own gates.",
-        "apf_index_budget_scope": "Qualified on the named local source path. Installed and broader workload evidence remain open."
+        "apf_index_budget_scope": "Qualified on the named local source path. Installed and broader workload evidence remain open.",
+        "installed_apf_index_scope": "The exact APF byte cap, report parity and optional Parquet export qualify in both offline distributions. Broader current public workloads remain open."
       },
       "guide_gate": "P1"
     },
