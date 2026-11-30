@@ -68006,6 +68006,17 @@ recorded confirmation, execution and correction boundaries.
 Fresh runtime, cold and owner gates remain open.
 [Static /107 receipt](../docs/upgrades/ri/ri-full-closure-p12-static-cumulative-confirmation-107.json)
 
+**Phase 12 /107 offline package exit.** The verified sdist and
+both wheel roles for `6ece518` match 825 package members. Both
+wheels are byte-identical and verify 830 RECORD rows. The exit
+rehashed 50 files and confirmed both isolated staging mounts
+inactive and empty. For each /106 APF role, all 384 Parquet and
+385 report/response imported-source hashes match /107. That
+comparison preserves the /106 evidence scope and records no new
+APF runtime on /107. RI owns the installed /107 checks. Fresh
+native runtime and final gates remain open.
+[Offline /107 packages receipt](../docs/upgrades/ri/ri-full-closure-p12-packages-cumulative-confirmation-107.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
