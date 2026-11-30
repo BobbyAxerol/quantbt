@@ -210,9 +210,19 @@ def _outcome(root, cutoff, horizon):
         unwind = fsum(row["facts"]["quantity"] for row in fills if row["kind"] == "UNWIND_FILL")
         completion[leg] = dict(requested=target, filled=filled, by_deadline=deadline_filled,
                                remaining=max(0.0, target - filled), unwound=unwind)
-    if disposition == "COMPLETE" and any(not isclose(row["by_deadline"], row["requested"], rel_tol=1e-12)
-                                         for row in completion.values()):
-        raise ValueError("complete disposition requires the registered leg ratios by deadline")
+    if disposition == "COMPLETE":
+        if any(not isclose(row["by_deadline"], row["requested"], rel_tol=1e-12)
+               for row in completion.values()):
+            raise ValueError("complete disposition requires the registered leg ratios by deadline")
+        completed_at = terminal["observed_ns"]
+        if completed_at < root["expires_ns"]:
+            for leg, target in root["target"].items():
+                filled_at_completion = fsum(
+                    row["facts"]["quantity"] for row in by_leg[leg]
+                    if row["kind"] == "FILL" and row["observed_ns"] <= completed_at
+                )
+                if not isclose(filled_at_completion, target, rel_tol=1e-12):
+                    raise ValueError("complete disposition requires the registered leg ratios at its completion clock")
     if ((disposition == "NO_TRADE" and root["orders"])
             or (disposition in {"NO_FILL", "REJECTED"} and root["fills"])):
         raise ValueError("terminal disposition contradicts observed orders or fills")

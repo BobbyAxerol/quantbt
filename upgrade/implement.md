@@ -64923,6 +64923,33 @@ remain separate from the qualified V12-33 reader boundary.
 [Report](../docs/upgrades/ri/ri-opportunity-cancel-ordering-114.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-opportunity-cancel-ordering-114.json)
 
+**Phase 5 completion-clock admission.** Steps 21 and 24 and
+`V12-36` qualify the existing opportunity reader on RI `8006f38`.
+Check both receipt orders and reject a `COMPLETE` claim that needs
+a fill after the terminal economic clock. Preserve exact-clock
+completion, cutoff-aware receipts, registered by-deadline ratios
+and the separate later protective unwind facts. Use one worker,
+90 seconds per role, 512 MiB RSS, 32 MiB scratch, 2 MiB retained
+and a 5 GiB reserve. Inventory only the private pytest and cache
+roots. Preserve original source, fixtures and both attempt logs.
+Q121 /115 remains the producer; /116 is in flight. OMA owns its
+separate venue rules. Zero financial, native or holdout work.
+[Opportunity maturity guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05)
+
+**Phase 5 completion-clock source exit.** Two preimage cases
+reproduce a declared `COMPLETE` event whose last required primary
+fill happened later, under both receipt orders. The corrected reader
+requires the registered leg ratios at the claim's economic clock
+and by expiry. Same-clock completion, cutoffs and separate
+protective unwind facts remain observable. All 36 source cases
+pass. Cleanup recovers 1,671,168 measured tmpfs bytes, leaving
+zero scratch, financial executions or holdout looks. `V12-36`
+has scoped reader evidence. Native observer, original slot and
+grid evidence remain with their owners. Recheck the installed
+boundary on Q121 /116 `0f3b018`.
+[Report](../docs/upgrades/ri/ri-opportunity-completion-clock-115.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-opportunity-completion-clock-115.json)
+
 <a id="ri-full-closure-p06"></a>
 #### Phase 6 — RI-06/07/08 geometry, chronology and actual policy evidence
 

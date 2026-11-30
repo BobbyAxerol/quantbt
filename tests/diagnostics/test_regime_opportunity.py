@@ -172,6 +172,39 @@ def test_pre_cancel_fill_can_be_known_after_cancel_receipt(tmp_path):
     assert mature["disposition"] == "UNWOUND"
 
 
+@pytest.mark.parametrize("terminal_ready", [23, 25], ids=["terminal-known-first", "fill-known-first"])
+def test_complete_cannot_use_a_post_terminal_fill(tmp_path, terminal_ready):
+    source = control()
+    terminal = next(row for row in source["events"] if row["root"] == "winner" and row["kind"] == "TERMINAL")
+    terminal.update(observed_ns=14, available_ns=terminal_ready)
+    service = QuantBTDiagnostics(InMemoryEvidenceSource(()))
+    with pytest.raises(ValueError, match="completion clock"):
+        service.analyze_regime_mechanism(**request(tmp_path, source, known=26))
+
+
+def test_same_clock_completion_retains_a_later_protective_unwind(tmp_path):
+    source = control()
+    rows = source["events"]
+    terminal = next(row for row in rows if row["root"] == "winner" and row["kind"] == "TERMINAL")
+    terminal["observed_ns"] = 15
+    rows.append(dict(id="winner-protection", sequence=len(rows), root="winner", kind="UNWIND_ORDER",
+                     observed_ns=36, available_ns=36, source="protection-order",
+                     facts=dict(order="winner-protective-order", leg="spot", quantity=1, replaces=None)))
+    rows.append(dict(id="winner-protected", sequence=len(rows), root="winner", kind="UNWIND_FILL",
+                     observed_ns=37, available_ns=38, source="protection-fill",
+                     facts=dict(order="winner-protective-order", quantity=1)))
+    service = QuantBTDiagnostics(InMemoryEvidenceSource(()))
+    report = service.analyze_regime_mechanism(**request(tmp_path, source, known=23)).data
+    past = report["as_known"]["roots"][0]
+    final = report["matured"]["roots"][0]
+    assert past["disposition"] == "PENDING"
+    assert final["disposition"] == "COMPLETE"
+    assert final["quantities"]["hedge"]["by_deadline"] == 20
+    assert final["quantities"]["spot"]["unwound"] == 1
+    assert final["fills"][-1]["id"] == "winner-protected"
+    assert service.work["financial_replays"] == 0
+
+
 @pytest.mark.parametrize(("event_match", "update", "error"), [
     (("reopened", "REOPEN"), {"observed_ns": 19}, "expired predecessor"),
     (("winner", "FILL"), {"facts": {"order": "spot-2", "quantity": 3}}, "exceeds"),
