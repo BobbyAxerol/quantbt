@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native depth replenishment E121-38.**
+One public literal control passed on each of source, wheel and sdist-derived
+wheel with the /95 native artifact. Duplicate and repeated snapshots did not
+refill consumed lots. Absolute and signed depth updates, a broken predecessor
+and explicit reset reconcile with source fills, fees, balances and depletion.
+[Profile evidence](../docs/upgrades/q121-16/PUBLISHED_PROFILE_ACCEPTANCE_REPORT.md#native-depth-replenishment)
+and [result](../docs/upgrades/q121-16/depth_replenishment_e121_38_result.json).
+
 **Native depth definition epoch /95.**
 Tick and price-band activation invalidates the affected native execution book until an explicit new epoch reset. Source prices are checked before admission, and restore compares the known reset to historical fill causes. Alias-only changes retain depth authority. [Published-profile acceptance checkpoint](../docs/upgrades/q121-16/PUBLISHED_PROFILE_ACCEPTANCE_REPORT.md).
 [Report](../docs/upgrades/q121-16/DEPTH_DEFINITION_EPOCH_REPORT.md) and [result](../docs/upgrades/q121-16/depth_definition_epoch_result.json).

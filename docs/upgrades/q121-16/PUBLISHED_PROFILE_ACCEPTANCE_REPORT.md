@@ -24,6 +24,28 @@ scope of the original routes, inputs and artifacts. The /95 source, native,
 installed and cold gates qualify the affected matcher and restore boundary on
 the current candidate.
 
+## Native depth replenishment
+
+E121-38 now has an actual public control on the existing synthetic depth
+profile. A duplicate snapshot and a repeated depth observation replenish
+zero lots. The absolute increase releases two. A signed positive delta
+adds three, one then fills, and the signed negative delta leaves one lot
+available to fill. A broken predecessor blocks matching until a new
+epoch reset releases two lots at the new price.
+
+Source, wheel and sdist-derived wheel produced the same five fills,
+nine base units, 910 quote units of fill cost, five quote units of fees,
+19,085 quote units of closing cash and no reserves. The cold ledger
+check independently recalculated cash and position and rejected five
+mutated copies of the stored ledger. Host checks found no remaining
+test scratch. No engine rebuild was needed.
+
+This successor changes the disposition of one selected profile to
+qualified. The effective register now has **182 qualifications, three
+accepted limits and 125 open decisions**. The original register and
+its saved count remain available below.
+[E121-38 readback](depth_replenishment_e121_38_result.json)
+
 ## Phase disposition
 
 | Gate | Result and remaining evidence |

@@ -12288,6 +12288,14 @@
     }
   ],
   "open_defects": [],
+  "depth_replenishment_e121_38": {
+    "report": "PUBLISHED_PROFILE_ACCEPTANCE_REPORT.md",
+    "result": "depth_replenishment_e121_38_result.json",
+    "result_sha256": "b2c79dbb5cd504f0422f58194d8ffaf4ea67e7a42a2e0a332c625af9b068b252",
+    "scope": "PASS_E121_38_SELECTED_LITERAL_PROFILE",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "depth_definition_epoch": {
     "full_inherited_custody_passed": false,
     "general_status": "OPEN",

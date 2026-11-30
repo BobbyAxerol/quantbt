@@ -1,5 +1,15 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native depth replenishment E121-38
+
+The existing synthetic depth route passed the duplicate snapshot, absolute
+increase, positive/negative delta, sequence gap and reset control on source,
+wheel and sdist-derived wheel with the same /95 native artifact. Five fills
+total nine base units and five fee counts. The saved ledgers all close with
+19,085 quote units and zero reserves. This adopts the selected E121-38 profile.
+[Current profile report](PUBLISHED_PROFILE_ACCEPTANCE_REPORT.md#native-depth-replenishment)
+and [result](depth_replenishment_e121_38_result.json).
+
 ## Native depth definition epoch /95
 
 Tick and price-band activation invalidates the affected native execution book until an explicit new epoch reset. Source prices are checked before admission, and restore compares the known reset to historical fill causes. Alias-only changes retain depth authority. [Published-profile acceptance checkpoint](PUBLISHED_PROFILE_ACCEPTANCE_REPORT.md).
