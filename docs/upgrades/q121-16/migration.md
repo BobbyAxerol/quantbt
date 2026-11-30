@@ -1,5 +1,17 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Recorded cumulative restatement /109
+
+For an older cumulative amount correction, use
+`quantbt.core.order_recorded.OrderExecutionRecordedRestatementV2` in
+`OrderExecutionBundle.recorded_reports`, with a native wheel advertising
+`order_recorded_cumulative_restatement_v2`. Provide the earlier report
+identity and actual financial correction, `through_report_id` for the
+latest committed quantity-bearing snapshot, and its revised total in
+`through_quantity_lots`. Client confirmations retain their own receipt
+clocks. Existing V1 inputs keep their schema and request identities.
+[Report](RECORDED_CUMULATIVE_RESTATEMENT_REPORT.md) and [result](recorded_cumulative_restatement_result.json).
+
 ## Recorded cumulative working correction /108
 
 Pair the current core with a native wheel advertising

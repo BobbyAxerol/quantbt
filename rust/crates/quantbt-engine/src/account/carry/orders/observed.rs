@@ -58,10 +58,7 @@ impl CarrySessionV1 {
             return Err(FinancialErrorV1::InvalidInput("source cannot assign cumulative confirmation authority"));
         }
         let mut native_report = *report;
-        let ordinal_source = match admission {
-            ReportAdmissionV1::AuthorizedCorrection { previous } => previous,
-            _ => report.id,
-        };
+        let ordinal_source = admission.correction_target().unwrap_or(report.id);
         let previous = old
             .lifecycle
             .report_history()
@@ -114,7 +111,7 @@ impl CarrySessionV1 {
         {
             return Err(FinancialErrorV1::Capacity);
         }
-        let correction = matches!(admission, ReportAdmissionV1::AuthorizedCorrection { .. });
+        let correction = admission.correction_target().is_some();
         let working_correction = correction && old.lifecycle.lifecycle().is_working();
         let delta = i64::try_from(effect.quantities.filled_delta)
             .map_err(|_| FinancialErrorV1::Overflow)?;

@@ -11,7 +11,7 @@ from typing import Literal
 from .financial_replay import FinancialOperation
 from .order_execution import _choice, _event, _integer, _I64_MAX
 
-__all__ = ["OrderExecutionRecordedReport"]
+__all__ = ["OrderExecutionRecordedReport", "OrderExecutionRecordedRestatementV2"]
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -73,3 +73,26 @@ class OrderExecutionRecordedReport:
             raise ValueError("original report cannot contain previous_report_id")
         elif self.operation is not None and self.operation.kind not in ("spot_fill", "position_fill"):
             raise ValueError("original report requires an actual spot_fill or position_fill")
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class OrderExecutionRecordedRestatementV2(OrderExecutionRecordedReport):
+    """Replace one cumulative fill while preserving the later actual fills.
+
+    The source names the last committed quantity-bearing report and declares
+    the new total through that report. The native owner checks the amount
+    against the revised fill and keeps every earlier receipt unchanged.
+    """
+
+    through_report_id: int
+    through_quantity_lots: int
+    schema_version: int = field(default=2, init=False)
+
+    def __post_init__(self) -> None:
+        OrderExecutionRecordedReport.__post_init__(self)
+        if self.mode != "cumulative" or self.report_revision == 0:
+            raise ValueError("restatement requires an authorized cumulative correction")
+        _integer(self.through_report_id, "through_report_id")
+        _integer(self.through_quantity_lots, "through_quantity_lots", high=_I64_MAX)
+        if self.through_report_id in (self.previous_report_id, self.report_id):
+            raise ValueError("restatement requires a distinct downstream report")

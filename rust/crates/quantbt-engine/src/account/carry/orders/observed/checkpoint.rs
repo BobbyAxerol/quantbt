@@ -16,11 +16,19 @@ impl CarrySessionV1 {
     pub(in crate::account::carry) fn validate_recorded_confirmations(&self) -> FinancialResult<()> {
         let Some(owner) = &self.order_execution else { return Ok(()); };
         let invalid = || FinancialErrorV1::InvalidInput("invalid durable cumulative confirmation");
+        let invalid_restatement = || FinancialErrorV1::InvalidInput("invalid durable cumulative restatement");
         let mut pending = BTreeMap::new();
+        let mut restatements = BTreeMap::new();
         for (_, order) in owner.orders.iter() {
+            order.lifecycle.validate_cumulative_restatements().map_err(|_| invalid_restatement())?;
             let mut frontier = None;
             let mut last_confirmation = None;
             for row in order.lifecycle.report_history() {
+                if matches!(row.admission, ReportAdmissionV1::AuthorizedCumulativeRestatement { .. })
+                    && restatements.insert((row.report.order.0, row.report.id.0), row).is_some()
+                {
+                    return Err(invalid_restatement());
+                }
                 let ExecutionValueV1::Cumulative { sequence, quantity } = row.report.value else {
                     if row.admission == ReportAdmissionV1::CumulativeConfirmation {
                         return Err(invalid());
@@ -53,7 +61,7 @@ impl CarrySessionV1 {
                     )));
             }
         }
-        if pending.is_empty() {
+        if pending.is_empty() && restatements.is_empty() {
             return Ok(());
         }
         let mut previous = BTreeMap::new();
@@ -64,6 +72,30 @@ impl CarrySessionV1 {
             let CarryActionV1::Order(OrderActionV1::ObservedReport { report, admission, operation }) =
                 &event.action else { continue; };
             let key = (report.order.0, report.id.0);
+            if let Some(row) = restatements.remove(&key) {
+                let ReportAdmissionV1::AuthorizedCumulativeRestatement { previous, through_quantity, .. } = row.admission
+                    else { return Err(invalid_restatement()); };
+                let Some(operation) = operation else { return Err(invalid_restatement()); };
+                let FinancialOperationKindV1::Correction { target, .. } = &operation.kind
+                    else { return Err(invalid_restatement()); };
+                let mut source = *report;
+                source.economic_ordinal = row.report.economic_ordinal;
+                if *admission != row.admission || source != row.report || report.economic_ordinal.is_some()
+                    || owner.execution_operations.get(&key) != Some(&Some((operation.operation_id, *target)))
+                    || !matches!(owner.execution_operations.get(&(report.order.0, previous.0)),
+                        Some(Some((_, root))) if root == target)
+                    || (receipt.economic_at, receipt.available_at, receipt.received_at)
+                        != (report.times.economic.0, report.times.available.0, report.times.received.0)
+                    || receipt.order_id != report.order.0 || receipt.kind != OrderReportKindV1::Corrected
+                    || u64::try_from(receipt.filled_count).ok() != Some(through_quantity)
+                    || receipt.actual_fill_lots != receipt.filled_count
+                    || prior.is_none_or(|before|
+                        receipt.filled_count.checked_sub(before.filled_count) != Some(receipt.fill_delta_lots))
+                {
+                    return Err(invalid_restatement());
+                }
+                self.validate_execution_retry(key, Some(operation)).map_err(|_| invalid_restatement())?;
+            }
             let Some((marked, total)) = pending.remove(&key) else { continue; };
             let mut source = *report;
             source.economic_ordinal = marked.economic_ordinal;
@@ -90,6 +122,9 @@ impl CarrySessionV1 {
         }
         if !pending.is_empty() {
             return Err(invalid());
+        }
+        if !restatements.is_empty() {
+            return Err(invalid_restatement());
         }
         Ok(())
     }

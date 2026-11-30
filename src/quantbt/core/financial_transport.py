@@ -20,8 +20,9 @@ from . import carry, financial_observations, liquidity_execution
 from . import order_algorithms, order_business, order_execution, order_risk_observations, package_execution, product_lifecycle, risk
 from .financial_replay import (
     FinancialReplayRequest, RECORDED_CUMULATIVE_CONFIRMATION_CAPABILITY,
-    RECORDED_CUMULATIVE_WORKING_CORRECTION_CAPABILITY,
+    RECORDED_CUMULATIVE_RESTATEMENT_CAPABILITY, RECORDED_CUMULATIVE_WORKING_CORRECTION_CAPABILITY,
 )
+from .order_recorded import OrderExecutionRecordedReport, OrderExecutionRecordedRestatementV2
 from .financial_audit import (CAPABILITY as _AUDIT_CAPABILITY, FinancialAuditedReplayRequestV2,
                              required_capabilities as audit_capabilities)
 from .fx_invalidation import CAPABILITY as _FX_INVALIDATION_CAPABILITY, validate_fx_invalidation
@@ -57,6 +58,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     "order_execution_v1", "order_recorded_reports_v1", "financial_observations_v1",
     RECORDED_CUMULATIVE_CONFIRMATION_CAPABILITY,
     RECORDED_CUMULATIVE_WORKING_CORRECTION_CAPABILITY,
+    RECORDED_CUMULATIVE_RESTATEMENT_CAPABILITY,
     "order_recorded_working_spot_correction_v1",
     "order_recorded_working_spot_quantity_correction_v1",
     "order_recorded_working_linear_reduction_correction_v1",
@@ -115,6 +117,7 @@ def _schema(value: object, path: str) -> None:
                                    RecordedAlgorithmOrderBundleV2, ExecutionAlgorithmBundleV2,
                                    order_risk_observations.OrderRiskObservationPlanV2,
                                    FinancialAuditedReplayRequestV2,
+                                   OrderExecutionRecordedRestatementV2,
                                    package_execution.PackageExecutionBundleV2) else 1
     if type(version) is not int or version != expected:
         raise ContractError("SCHEMA_VERSION_MISMATCH", path + ".schema_version", f"expected version {expected}")
@@ -207,11 +210,13 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
         reports = _tuple(getattr(orders, "recorded_reports", ()), prefix + "recorded_reports")
         if reports:
             required.add("order_recorded_reports_v1")
-            from .order_recorded import OrderExecutionRecordedReport
-            if any(type(report) is OrderExecutionRecordedReport and type(report.mode) is str
+            if any(type(report) in (OrderExecutionRecordedReport, OrderExecutionRecordedRestatementV2)
+                   and type(report.mode) is str
                    and report.mode == "cumulative" and type(report.report_revision) is int
                    and report.report_revision > 0 for report in reports):
                 required.add(RECORDED_CUMULATIVE_CONFIRMATION_CAPABILITY)
+            if any(type(report) is OrderExecutionRecordedRestatementV2 for report in reports):
+                required.add(RECORDED_CUMULATIVE_RESTATEMENT_CAPABILITY)
         for name, record_type, capability in (
             ("liquidity_bundle", liquidity_execution.LiquidityExecutionBundle, "liquidity_execution_v1"),
             ("algorithm_bundle", ExecutionAlgorithmBundleV2 if type(orders.algorithm_bundle) is ExecutionAlgorithmBundleV2

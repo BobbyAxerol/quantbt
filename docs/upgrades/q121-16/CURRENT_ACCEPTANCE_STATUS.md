@@ -1,5 +1,13 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Recorded cumulative restatement /109
+
+The admitted Rust recorded spot and linear reduction profiles can revise
+one historical fill quantity against an explicit downstream cumulative
+frontier. The original later fills and receipts remain joined to their
+sources. General acceptance remains open.
+[Report](RECORDED_CUMULATIVE_RESTATEMENT_REPORT.md) and [result](recorded_cumulative_restatement_result.json).
+
 ## Recorded cumulative working correction /108
 
 The admitted native recorded-orders paths reconcile corrections while the

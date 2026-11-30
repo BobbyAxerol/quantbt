@@ -2,6 +2,7 @@
 //! Storage, causal dispatch, matching and financial posting remain owner duties.
 
 mod commands;
+mod cumulative;
 mod ordering;
 mod protocol;
 mod reports;

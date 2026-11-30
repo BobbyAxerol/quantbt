@@ -175,6 +175,23 @@ pub enum ReportAdmissionV1 {
     /// A higher source sequence confirms the filled total without a new
     /// execution. The financial owner selects this only without a posting.
     CumulativeConfirmation,
+    /// The source replaces one actual fill and attests to the new total
+    /// through the last retained quantity-bearing snapshot.
+    AuthorizedCumulativeRestatement {
+        previous: ReportIdV1,
+        through: ReportIdV1,
+        through_quantity: u64,
+    },
+}
+
+impl ReportAdmissionV1 {
+    pub fn correction_target(self) -> Option<ReportIdV1> {
+        match self {
+            Self::AuthorizedCorrection { previous }
+            | Self::AuthorizedCumulativeRestatement { previous, .. } => Some(previous),
+            Self::Original | Self::CumulativeConfirmation => None,
+        }
+    }
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

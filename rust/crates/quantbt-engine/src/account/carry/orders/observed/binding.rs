@@ -24,7 +24,7 @@ impl CarrySessionV1 {
             return invalid("recorded execution financial identity/clock");
         }
         let binding = self.order_binding(order)?;
-        if !matches!(admission, ReportAdmissionV1::AuthorizedCorrection { .. })
+        if admission.correction_target().is_none()
             && operation.definition_revision != binding.definition_revision
         {
             return invalid("recorded execution definition revision mismatch");
@@ -48,7 +48,8 @@ impl CarrySessionV1 {
                     fee_totals(&operation.fees)?,
                 )
             }
-            ReportAdmissionV1::AuthorizedCorrection { previous } => {
+            ReportAdmissionV1::AuthorizedCorrection { previous }
+            | ReportAdmissionV1::AuthorizedCumulativeRestatement { previous, .. } => {
                 let Some(Some((_, root))) = self
                     .order_execution
                     .as_ref()
@@ -93,15 +94,17 @@ impl CarrySessionV1 {
                 if expected < 0 {
                     return invalid("correction would create a negative execution magnitude");
                 }
-                if order.lifecycle.report_mode() == ReportModeV1::Cumulative {
+                if order.lifecycle.report_mode() == ReportModeV1::Cumulative
+                    && matches!(admission, ReportAdmissionV1::AuthorizedCorrection { .. })
+                {
                     let previous = order
                         .lifecycle
                         .report_history()
                         .iter()
                         .find(|row| row.report.id == previous)
                         .ok_or(FinancialErrorV1::UnsupportedCorrection)?;
-                    let (sequence, previous_total) = match previous.report.value {
-                        ExecutionValueV1::Cumulative { sequence, quantity } => (sequence, quantity),
+                    let sequence = match previous.report.value {
+                        ExecutionValueV1::Cumulative { sequence, .. } => sequence,
                         _ => return invalid("cumulative correction source mode"),
                     };
                     let has_later_total = order.lifecycle.report_history().iter().any(|row| {
@@ -110,7 +113,8 @@ impl CarrySessionV1 {
                     });
                     // Later economic snapshots fix the total. An earlier fact
                     // can only be repriced with its original quantity intact.
-                    if has_later_total && (report.value.quantity() != previous_total
+                    if has_later_total && (order.lifecycle.effective_cumulative_quantity(sequence).ok()
+                            != Some(report.value.quantity())
                         || self.recorded_lots(binding, order, replacement)?.0 != old_lots)
                     {
                         return invalid(

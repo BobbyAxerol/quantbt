@@ -864,6 +864,7 @@ const LABELS: &[&str] = &[
     "invalid committed owner policy history",
     "invalid displayed-overlay invariant",
     "invalid durable cumulative confirmation",
+    "invalid durable cumulative restatement",
     "invalid full command tape ABI 0.4 input",
     "invalid full-contract account or execution parameters",
     "invalid identity-map length",

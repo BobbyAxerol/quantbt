@@ -13301,6 +13301,26 @@
     "scope": "SCOPED_RECORDED_CUMULATIVE_CONFIRMATION_PASS",
     "selected_source_and_each_installed_artifact_passes": 230
   },
+  "recorded_cumulative_restatement": {
+    "affected_rows": [
+      "R1",
+      "R2",
+      "R2B",
+      "R4",
+      "R5",
+      "R8",
+      "R10"
+    ],
+    "checkpoint_restore_count": 6,
+    "ci_release": false,
+    "general_complete": false,
+    "report": "docs/upgrades/q121-16/RECORDED_CUMULATIVE_RESTATEMENT_REPORT.md",
+    "result": "docs/upgrades/q121-16/recorded_cumulative_restatement_result.json",
+    "result_sha256": "27699a9d88b1339eafb657d5693d4620c7f7d88c28c86eb53df2cf86eeba57ed",
+    "scope": "SCOPED_RECORDED_CUMULATIVE_RESTATEMENT_PASS",
+    "scratch_cleanup_complete": true,
+    "selected_source_and_each_installed_artifact_passes": 398
+  },
   "recorded_cumulative_working_correction": {
     "affected_rows": [
       "R1",
