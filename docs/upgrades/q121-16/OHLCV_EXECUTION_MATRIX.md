@@ -1,5 +1,13 @@
 # Current OHLCV execution and reporting matrix
 
+## Recorded correction with foreign claims and imported cash /117
+
+Rust `recorded_orders` with V6 physical-account outcomes has literal
+controls for two settlement-currency signs, recorded conversion prices,
+isolated and pooled cross, and actual action receipts. A detached successor
+uses sealed history after prior receipts complete and restores its own stream.
+[Report](PRODUCT_CLAIM_CORRECTION_FX_REPORT.md) and [result](product_claim_correction_fx_result.json).
+
 ## Recorded product claim correction batches /116
 
 The Rust recorded-orders route admits separate product authorizations

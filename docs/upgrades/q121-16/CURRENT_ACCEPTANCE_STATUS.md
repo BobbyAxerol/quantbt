@@ -1,5 +1,13 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Recorded correction with foreign claims and imported cash /117
+
+The /116 artifact pair also handles the named two-currency controls with
+independent long/short physical inventories and receipt-based outcomes.
+Settled foreign cash and its full product/funding history carry across the
+verified detached boundary and resume actual conversion after restore.
+[Report](PRODUCT_CLAIM_CORRECTION_FX_REPORT.md) and [result](product_claim_correction_fx_result.json).
+
 ## Recorded product claim correction batches /116
 
 A recorded batch can restate separately authorized linear futures claims

@@ -1,5 +1,14 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Recorded correction with foreign claims and imported cash /117
+
+The /116 core and native wheel already support these inputs. Bind the exact
+original request or admitted request chain with `with_action_fx_basis`.
+For detached continuation, wait for the prior product receipts, seal
+`action_prefix_for_import()` and pass that prefix when opening or restoring
+the successor. Use full-state durable restore when prior receipts are pending.
+[Report](PRODUCT_CLAIM_CORRECTION_FX_REPORT.md) and [result](product_claim_correction_fx_result.json).
+
 ## Recorded product claim correction batches /116
 
 Use `OrderExecutionRecordedCorrectionBatchV1` with one `ProductEvent`

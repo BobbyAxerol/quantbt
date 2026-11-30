@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Recorded correction with foreign claims and imported cash /117.**
+Qualify the existing /116 pair for original foreign fee and funding
+fixings, same-instrument long/short physical ownership, actual FX
+conversion and a detached successor after receipt completion. Compare
+the full lifetime and scoped outcome against the uninterrupted book.
+[Report](../docs/upgrades/q121-16/PRODUCT_CLAIM_CORRECTION_FX_REPORT.md)
+and [result](../docs/upgrades/q121-16/product_claim_correction_fx_result.json).
+
 **Recorded product claim correction batches /116.**
 Bind individually authorized recorded corrections to one native
 multi-position preview and commit dependent claims with their order

@@ -1,5 +1,13 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Recorded correction with foreign claims and imported cash /117
+
+The existing /116 pair passes combined funding, revised foreign fees,
+product compensation, real FX conversions and delayed receipts in isolated
+and pooled cross. Check the same-instrument long/short books and the
+detached import after the last prior receipt.
+[Report](PRODUCT_CLAIM_CORRECTION_FX_REPORT.md) and [result](product_claim_correction_fx_result.json).
+
 ## Recorded product claim correction batches /116
 
 Verify a single recorded order batch with separate product authorizations

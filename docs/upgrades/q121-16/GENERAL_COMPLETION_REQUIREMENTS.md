@@ -697,8 +697,9 @@ product, package, imported outcome and native execution remain open.
 R1, R2, R2B, R3, R4, R5, R6, R8 and R10 advance through one expiry
 journal joining position, outstanding order hold and account/order receipt
 capacity. Both margin laws verify historical fill and claim restatement
-with actual funding, compensation and FX. General imported rights,
-cross-order product restatement and broader execution remain open.
+with actual funding, compensation and FX. The /116 successor verifies
+cross-order restatement for distinct linear positions. General imported
+rights and broader execution remain open.
 [Report](PRODUCT_ORDER_EXPIRY_RETIREMENT_REPORT.md) and [result](product_order_expiry_retirement_result.json).
 
 ### Recorded product claim correction batches /116
@@ -709,3 +710,14 @@ from the single revised journal. Paid settlement and observed funding
 hold their original attribution and each actual receipt gates closure.
 General currency, import, product and execution compositions remain open.
 [Report](PRODUCT_CLAIM_CORRECTION_BATCH_REPORT.md) and [result](product_claim_correction_batch_result.json).
+
+### Recorded correction with foreign claims and imported cash /117
+
+R1, R2, R2B, R3, R4, R5, R6, R7, R8 and R10 have new controls for
+grouped linear product corrections with foreign fees and funding, two
+distinct long/short inventories, actual conversions and receipt-gated
+durable and detached-owner continuation. The same product lineage carries
+past an imported boundary after prior receipts. Shared-account strategy and
+package partition, unresolved imported product obligations and general
+native execution remain open.
+[Report](PRODUCT_CLAIM_CORRECTION_FX_REPORT.md) and [result](product_claim_correction_fx_result.json).
