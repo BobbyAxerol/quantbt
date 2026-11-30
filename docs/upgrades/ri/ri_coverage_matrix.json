@@ -4271,6 +4271,118 @@
         "holdout_looks": 0,
         "cleanup.mount_inactive": true
       }
+    },
+    "q121-110-ri-owner": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-handoff-atomic-financial-corrections-110.json",
+      "receipt_sha256": "9f1d59bdc7268a183f23fd9ff7f7c6575b6257ac593aaebef9ee0f74216d0ebd",
+      "receipt_commit": "610d11c40e250fb3df4214a7c6b12a114d2009fe",
+      "source_artifact_pins": {
+        "q121": "ec558eaa43bf092ff3f4e4d45c54a99893506428",
+        "candidate": "0ba2b233e21601e4de978a5763d01e2f56372166",
+        "native_elf_sha256": "f0537352b0e77ed9f91f2526adcfe7524942c03ff29f360270fd4417602b6abc",
+        "core_wheel_sha256": "e446b45a9c4e945729dccd8d020c9cc21968b5233eba588c69a1935a2ba0771d"
+      },
+      "path": "Atomic multi-root account correction owner handoff",
+      "contract_profile": "Exact Rust delta, installed and stored checkpoint evidence",
+      "data_role": "Producer controls and verified inherited packets",
+      "oracle": "398 exact prior ordered test IDs and four named new Rust controls",
+      "observed": "Four Rust account paths change. Public grouped order ingress, lifecycle and shared receipt stay gated.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "predecessor_qualification.matched_direct_wheel_case_ids": 398,
+        "tests.direct-wheel": 398,
+        "rust_qualification.engine.passed": 1039,
+        "rust_qualification.engine.ignored": 12,
+        "rust_qualification.product.passed": 47,
+        "rust_qualification.recorded.passed": 6,
+        "native_capability_added_by_producer": false,
+        "source": [],
+        "new_financial_executions": 0
+      }
+    },
+    "q121-110-ri-custody": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-110.json",
+      "receipt_sha256": "5f94f8c8fcc4717355410e6a508afaa315eafec4069dc5d07dc02708a5d70d54",
+      "receipt_commit": "6c71d969008f91427aa22484140470e3047d22aa",
+      "source_artifact_pins": {
+        "q121": "ec558eaa43bf092ff3f4e4d45c54a99893506428",
+        "candidate": "0ba2b233e21601e4de978a5763d01e2f56372166",
+        "native_elf_sha256": "f0537352b0e77ed9f91f2526adcfe7524942c03ff29f360270fd4417602b6abc",
+        "core_wheel_sha256": "e446b45a9c4e945729dccd8d020c9cc21968b5233eba588c69a1935a2ba0771d"
+      },
+      "path": "Custody continuity through /110",
+      "contract_profile": "Original path digest and repository index proof",
+      "data_role": "Metadata only",
+      "oracle": "Exact authorized successor delta and alternate metadata path census",
+      "observed": "All inherited original dispositions remain open and no alternate repository index entry matches.",
+      "level": "REUSE",
+      "exact_receipt_pointers": {
+        "index_paths": 540545,
+        "missing_paths": 15988,
+        "changed_paths": 3,
+        "recovered_paths": 0,
+        "events_on_known_gaps": 0,
+        "metadata_aliases.repository_metadata_alias_paths": 0,
+        "alias_payload_reads": 0
+      }
+    },
+    "q121-110-ri-reuse": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-static-core-reuse-110.json",
+      "receipt_sha256": "0ce556306ee8207de979d8c06d347b19a7056ebc6a59ea62dcb720b88f8f68ac",
+      "receipt_commit": "5f3ce37eb5112751859627b8202ad51d9f37d633",
+      "source_artifact_pins": {
+        "q121": "ec558eaa43bf092ff3f4e4d45c54a99893506428",
+        "candidate": "0ba2b233e21601e4de978a5763d01e2f56372166",
+        "native_elf_sha256": "f0537352b0e77ed9f91f2526adcfe7524942c03ff29f360270fd4417602b6abc",
+        "core_wheel_sha256": "e446b45a9c4e945729dccd8d020c9cc21968b5233eba588c69a1935a2ba0771d"
+      },
+      "path": "Composed /110 static and exact artifact input reuse",
+      "contract_profile": "Current source pack and first-class retained /109 packages",
+      "data_role": "Git source tree and preserved package artifacts",
+      "oracle": "Exact blob and file mode equality plus staged fixture and artifact hashes",
+      "observed": "Same 830 package inputs and 35 fixture paths justify reuse of the existing sdist and both wheels.",
+      "level": "REUSE",
+      "exact_receipt_pointers": {
+        "candidate": "0ba2b233e21601e4de978a5763d01e2f56372166",
+        "source_files": 827,
+        "changed": {},
+        "core_reuse.package_entries": 830,
+        "core_reuse.fixture_entries": 35,
+        "core_reuse.artifact_hashes_reverified": true,
+        "core_reuse.original_artifact_candidate": "bcadd2b07c4bfd13bc947d64cd542d83c0aea589",
+        "core_reuse.unchanged_reader_roster_per_role": 156,
+        "core_reuse.new_builds": 0,
+        "core_reuse.new_reader_runs": 0,
+        "cleanup.mount_inactive": true
+      }
+    },
+    "q121-110-ri-installed": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-retained-core-110.json",
+      "receipt_sha256": "199da10e9899315ea43aef570ecb5cfa255150198ecc59ca7a0d324b40d245f7",
+      "receipt_commit": "538c17af76ba07826da0515c2b88ff4b43fedff2",
+      "source_artifact_pins": {
+        "q121": "ec558eaa43bf092ff3f4e4d45c54a99893506428",
+        "candidate": "0ba2b233e21601e4de978a5763d01e2f56372166",
+        "native_elf_sha256": "f0537352b0e77ed9f91f2526adcfe7524942c03ff29f360270fd4417602b6abc",
+        "core_wheel_sha256": "e446b45a9c4e945729dccd8d020c9cc21968b5233eba588c69a1935a2ba0771d"
+      },
+      "path": "Current /110 native ELF with preserved exact RI core roles",
+      "contract_profile": "V1/V2 component, typed and mapping negotiation on current and prior ELF",
+      "data_role": "Generated pre-session cases and actual installed descriptors",
+      "oracle": "Four exact core/native pairings, full descriptor parity and 24 native boundary decisions",
+      "observed": "Both ELF pairs retain identical public V1/V2 capabilities on the exact wheel. Producer grouping stays internal.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "ingress_decisions.ACCEPTED": 24,
+        "capability_delta": [],
+        "stream_descriptor_unchanged": true,
+        "financial_dispatches": 0,
+        "native_sessions_started": 0,
+        "checkpoint_reads": 0,
+        "cleanup.mount_inactive": true,
+        "retained_reader_cases_per_role": 156,
+        "new_reader_runs": 0
+      }
     }
   },
   "requirements": [
@@ -4924,7 +5036,8 @@
         "q121-106-ri-installed-consumer-and-native-descriptor",
         "q121-107-ri-installed-consumer-and-recorded-abi",
         "q121-108-ri-installed",
-        "q121-109-ri-installed"
+        "q121-109-ri-installed",
+        "q121-110-ri-installed"
       ],
       "open_items": {
         "owners": [
@@ -6916,7 +7029,10 @@
         "q121-108-ri-installed",
         "q121-109-ri-owner",
         "q121-109-ri-static",
-        "q121-109-ri-installed"
+        "q121-109-ri-installed",
+        "q121-110-ri-owner",
+        "q121-110-ri-reuse",
+        "q121-110-ri-installed"
       ],
       "open_items": {
         "owners": [
@@ -7163,7 +7279,8 @@
         "apf-research-headless",
         "follow-on-dossier-publication",
         "q121-109-ri-installed",
-        "q121-108-ri-reader-surfaces"
+        "q121-108-ri-reader-surfaces",
+        "q121-110-ri-reuse"
       ],
       "open_items": {
         "owners": [
@@ -7203,7 +7320,9 @@
         "q121-108-ri-owner",
         "q121-108-ri-custody",
         "q121-109-ri-owner",
-        "q121-109-ri-custody"
+        "q121-109-ri-custody",
+        "q121-110-ri-owner",
+        "q121-110-ri-custody"
       ],
       "open_items": {
         "owners": [
@@ -9109,7 +9228,8 @@
         "full-closure-p06-crossfit",
         "ri-81-crossfit-package-output-budget",
         "q121-109-ri-installed",
-        "q121-108-ri-reader-surfaces"
+        "q121-108-ri-reader-surfaces",
+        "q121-110-ri-reuse"
       ],
       "open_items": {
         "owners": [
@@ -10849,7 +10969,9 @@
         "q121-108-ri-installed",
         "q121-109-ri-static",
         "q121-109-ri-package",
-        "q121-109-ri-installed"
+        "q121-109-ri-installed",
+        "q121-110-ri-reuse",
+        "q121-110-ri-installed"
       ],
       "open_items": {
         "owners": [

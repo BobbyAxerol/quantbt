@@ -68286,6 +68286,19 @@ The mount is empty and inactive. The 156-reader evidence keeps
 its original /109 execution identity.
 [Installed /110 receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-retained-core-110.json)
 
+**Phase 12 /110 delivery register exit.** Step 58 verifies 216
+requirements, 142 receipts and 909 literal assertions. Four
+receipts extend six scoped requirements and preserve every
+classification, historical Git receipt and open delivery signoff.
+Candidate `0ba2b23` binds the unchanged packaged core to the /110
+owner and current installed native fit. The 156 reader results
+retain their /109 execution. The /110 24 ingress decisions and
+540,545-path custody projection have their own receipts. The
+register verifies 137 pins with zero scratch. Original, full
+runtime, independent and final delivery gates remain open.
+[Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-110.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-110.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
