@@ -64852,6 +64852,21 @@ provider populations and retention-memory qualification remain open.
 [Source report](../docs/upgrades/ri/ri-full-closure-p03-percentile-budget-95.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p03-percentile-budget-95.json)
 
+<a id="ri-full-closure-p03-namespace-identity-work-121"></a>
+**Phase 3 and Phase 9 retained namespace identity work.** Steps
+12, 15, 41 and 45 reuse the exact tape and mapping digests already
+bound to each recording's witness. The public namespace review needs
+two full seals for two recordings. The 512-observation control formerly
+needed 514. Both versions produce the same 359,900-byte report and
+1,026 dependency identities. Current grant and mapping checks remain
+active, including refusal of an ungranted transitive dependency.
+All 48 source cases pass. The first scratch setup errors remain in
+custody. Cleanup verifies 18 pins and leaves zero scratch. This adds
+scoped TAG-07, V12-29 and V12-59 proof. Phase 12 owns installed
+readback, and broader provider profiles and grant scaling remain open.
+[Report](../docs/upgrades/ri/ri-full-closure-p03-namespace-identity-work-121.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p03-namespace-identity-work-121.json)
+
 <a id="ri-full-closure-p04"></a>
 #### Phase 4 — RI-04 canonical economics, flow and FX
 

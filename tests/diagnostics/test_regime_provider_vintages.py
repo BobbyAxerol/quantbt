@@ -93,6 +93,38 @@ def test_namespace_permutation_and_mapping_revision_do_not_inflate_transitions()
         review_regime_namespaces(recordings=((old, new_map, models[0][2]),), access=rights)
 
 
+def test_namespace_review_seals_each_retained_tape_once(monkeypatch):
+    first = model_tape(RECIPE, 0, ("0", "1") * 4)
+    second = model_tape("4" * 64, 8, ("0", "1") * 6)
+    first_map = RegimeNamespaceV1("first", "one", "reviewed", "orig", (("0", "LOW"), ("1", "HIGH")))
+    second_map = RegimeNamespaceV1("second", "two", "reviewed", "orig", (("0", "HIGH"), ("1", "LOW")))
+    recordings = ((first, first_map, first_map.witness(first, role=ROLE, ready_ns=8)),
+                  (second, second_map, second_map.witness(second, role=ROLE, ready_ns=20)))
+    rights = policy(*(witness.manifest_id for _, _, witness in recordings), *tape_grants(first), *tape_grants(second))
+    seals, mapping_hashes = [], []
+    seal = RegimeAxisTapeV1.seal
+    mapping_identity = RegimeNamespaceV1.identity.fget
+
+    def tracked_seal(tape):
+        seals.append(tape.recipe_id)
+        return seal(tape)
+
+    def tracked_mapping_identity(mapping):
+        mapping_hashes.append(mapping.namespace_id)
+        return mapping_identity(mapping)
+
+    monkeypatch.setattr(RegimeAxisTapeV1, "seal", tracked_seal)
+    monkeypatch.setattr(RegimeNamespaceV1, "identity", property(tracked_mapping_identity))
+    report = review_regime_namespaces(recordings=recordings, access=rights)
+    assert report.identity == "d0bc98dd6529feb33dd1f487e508b4c9cd9bca5c05ce2deebf222ffbf398f50a"
+    assert seals == [first.recipe_id, second.recipe_id]
+    assert mapping_hashes == [first_map.namespace_id, second_map.namespace_id]
+
+    missing_dependency = replace(rights, manifests=rights.manifests[:-1])
+    with pytest.raises(PermissionError, match="role/manifest not authorized"):
+        review_regime_namespaces(recordings=recordings, access=missing_dependency)
+
+
 def test_funding_uses_inclusive_publication_cutoff_and_separate_rate_vintages():
     request_id = "9" * 64
     estimate = CarryEvent(1, "funding_estimate", (0, 0), 5, 6, 11, 0, rate=".005", received_at=7)

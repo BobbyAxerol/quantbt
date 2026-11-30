@@ -97,14 +97,20 @@ class RegimeNamespaceV1:
         return digest(dict(schema="quantbt.ri.namespace_mapping.v1", **asdict(self)))
 
     def witness(self, tape, *, role, ready_ns):
+        witness, _, _ = self._review_binding(tape, role=role, ready_ns=ready_ns)
+        return witness
+
+    def _review_binding(self, tape, *, role, ready_ns):
         if type(tape) is not RegimeAxisTapeV1 or tape.vintage != "AS_KNOWN" or not tape.context.observations:
             raise EvidenceError("exact retained as-known tape required for namespace mapping")
         start = min(row.start_ns for row in tape.context.observations)
         end = max(row.end_ns for row in tape.context.observations)
         if ready_ns < max(row.available_ns for row in tape.context.observations):
             raise EvidenceError("namespace review precedes its retained observations")
-        return bind_regime_evidence_source(digest(dict(mapping=self.identity, tape=tape.identity)),
-                                           role=role, start_ns=start, end_ns=end, ready_ns=ready_ns)
+        mapping_id, tape_id = self.identity, tape.identity
+        witness = bind_regime_evidence_source(digest(dict(mapping=mapping_id, tape=tape_id)),
+                                             role=role, start_ns=start, end_ns=end, ready_ns=ready_ns)
+        return witness, tape_id, mapping_id
 
 
 def _boundary(previous, current):
@@ -142,7 +148,10 @@ def review_regime_namespaces(*, recordings, access, budget=None):
     for tape, namespace, witness in recordings:
         if (tape.context.axis_id, tape.context.scope_id, namespace.semantic_namespace) != (axis, scope, semantic_namespace):
             raise EvidenceError("provider revisions must share axis, scope and reviewed semantic namespace")
-        if witness != namespace.witness(tape, role=witness.role, ready_ns=witness.ready_ns):
+        expected_witness, tape_id, mapping_id = namespace._review_binding(
+            tape, role=witness.role, ready_ns=witness.ready_ns,
+        )
+        if witness != expected_witness:
             raise PermissionError("namespace grant must bind the exact retained tape and reviewed mapping")
         access.require(witness)
         dependencies.add(witness.identity)
@@ -160,8 +169,8 @@ def review_regime_namespaces(*, recordings, access, budget=None):
             current = dict(start_ns=row.start_ns, end_ns=row.end_ns, available_ns=row.available_ns,
                            sequence=row.sequence, expires_ns=row.expires_ns, native_label=row.label,
                            semantic_label=mapped, namespace=namespace.namespace_id, model_revision=namespace.model_revision,
-                           mapping_revision=namespace.mapping_revision, mapping_id=namespace.identity, state_ref=publication.manifest_id,
-                           provider_recipe_id=tape.recipe_id, tape_id=tape.identity,
+                           mapping_revision=namespace.mapping_revision, mapping_id=mapping_id, state_ref=publication.manifest_id,
+                           provider_recipe_id=tape.recipe_id, tape_id=tape_id,
                            label_status="STALE" if not unexpired else "VALID" if mapped != "UNKNOWN"
                            else "SOURCE_UNKNOWN" if row.label == "UNKNOWN" else "UNMAPPED")
             current["boundary"] = _boundary(previous, current)
