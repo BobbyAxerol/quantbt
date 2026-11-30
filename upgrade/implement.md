@@ -67881,6 +67881,18 @@ independently admitted runtime remain open.
 [Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-own-match-106.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-own-match-106.json)
 
+**Phase 12 /106 static composition exit.** Candidate `ad926cf`
+reproduces the exact tree and both Git parents. The streamed
+source verifies 827 inputs with two changed Python members, and
+the Q121 boundary has four changed Rust files and the new pinned
+ELF. The signed ledger merge matches /105. All 5,701 local links
+and 1,866 anchors resolve. Cleanup rehashed 26 files, retired
+4,784,128 observed tmpfs bytes and left empty, inactive staging.
+Q121 owns immediate matching and receipt timing. RI owns offline
+package and affected downstream checks. Runtime and final gates
+remain open.
+[Static /106 receipt](../docs/upgrades/ri/ri-full-closure-p12-static-modeled-own-match-106.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
