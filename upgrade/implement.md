@@ -68823,6 +68823,29 @@ The /114 installed and evidence gates remain open.
 [Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-correction-batch-114.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-correction-batch-114.json)
 
+**Phase 12 /114 installed batch and APF exit.** Steps 56–57
+qualify candidate `db48aaa` with Q121 `293c9db` and RI
+`d39a773`. The exact pack restores both parents with 827 input
+identities, 5,804 local links and 1,869 anchors. The two wheel
+digests match. Source and both offline installs each pass all
+173 readers and the same three CLI origin checks. The two core
+roles paired with native /114 and /113 give 90 accepts and
+six expected predecessor refusals. Component, typed and mapping
+all enforce the automatic new batch capability.
+
+The separate literal APF column fixture keeps the two report IDs,
+signed quantities and fees distinct at receipt clock 29 across
+four pairs. Cutoffs 28, 29 and 40 expose zero, two and three
+events including one terminal NAV. The actual shared-account
+delta remains Q121-owned and bound to its sealed report. RI
+launches zero accounts or restore sessions and reads no
+independent outcome. Cleanup reverifies 121 input and output
+digests and recovers 277,528,576 tmpfs bytes with no active scratch.
+OMA `0a1315f` retains its own venue policy scope. Source binding,
+Step 58, original evidence and the final gates remain separate.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-batch-114.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-batch-114.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
