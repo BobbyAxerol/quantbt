@@ -183,3 +183,13 @@ rerun terminal receipt, detached append, restore, account projections and
 callback provenance on the exact combined artifact. `OMA-06/feedback/installed`
 requires both clean core-wheel roles on this candidate. The broader
 producer and fidelity gates remain tied to their specific BAR1M/profile tuples.
+
+The package lane closed `OMA-06/feedback/installed` for candidate `4c93288`.
+Source, the direct core wheel and the sdist-derived core wheel each passed
+the same 571 nodes with the exact OMA native ELF. Each installed role
+verified 337 import origins by wheel member hash, including the endpoint,
+financial adapters and conditional adapters. The seven measured commands
+took 109.33 seconds and peak RSS was 240,742,400 bytes. Cleanup rehashed
+664 files after checking 170 host processes and observed +179,830,784
+available bytes. Both core wheels, the sdist, the exact native wheel and
+all failed logs remain sealed. [Installed parity and cleanup receipt](oma-06-feedback-delivery-installed.json)
