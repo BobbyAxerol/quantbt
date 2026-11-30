@@ -68934,6 +68934,31 @@ verification. Recheck all three worktrees and confirm impact and
 test ownership before any shared patch, base sync or commit.
 [Updated worktree handoff and OMA prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
 
+<a id="quantbt-parallel-oma-handoff-117"></a>
+**Coordination checkpoint through Q121 /117.** Q121 sealed
+`377d983edab31eb91224482aa291f88c70f9166e`. Its worktree has
+producer changes for /118 imported pending claims and received
+settlement across detached V6 owners. RI `5bb9d85` records
+207 reader cases per role on the /117 composition and keeps
+the producer expiry authority, original evidence and signoffs open.
+OMA `867e8c6a9484adbffcb99d82d4cfc7f2d57a4801` closed its
+four-phase Foundation on /112. An OMA handoff uses that worktree
+and proposes OMA-06 for separate approval. A separate worktree
+for the same scope starts from the handed-off OMA terminal.
+Q121 /117 is the common producer proposed for an independent
+scope or an OMA impact review. Sync approval names the exact tuple.
+
+The Q121–RI and Q121–OMA plan previews are clean through the
+observed Q121 /118 plan edit. RI–OMA has one append hunk and
+one guide attribute hunk. The section-based preview preserves
+the three owner blocks and both guide attributes. The shared
+`reduce_ledger` changes compose textually. Q121 owns canonical
+accounting and transport, OMA owns feasibility and profile
+oracles, and RI owns causal consumers. Record file, symbol
+and contract overlap, owners, ordering and affected tests
+before shared changes, synchronization or commit.
+[Branch snapshot, guide map and OMA session prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
 **Phase 1 /113 single working spot correction handoff.** RI
 authenticates sealed Q121 `44d21cc`, its /112 parent, 17 changed Git
 paths, exact core wheels and sdist, and the native wheel and ELF.
