@@ -82,6 +82,19 @@ def test_reduce_only_after_first_fill_cannot_sell_more_than_remaining_physical_l
     assert terminal["realized_native_count"] == first_lots * 10 + (10 - first_lots) * 20
 
 
+@pytest.mark.parametrize("first_lots,second_lots", [(5, 8), (8, 5)])
+def test_native_rejects_concurrent_reduce_only_when_full_completion_would_reverse(first_lots, second_lots):
+    commands = (_command(10, 2, 0, -1, first_lots, 110, reduce_only=True),
+                _command(11, 3, 0, -1, second_lots, 120, reduce_only=True))
+    quotes = (_quote(1, 7, -1, first_lots, 110), _quote(2, 10, -1, second_lots, 120))
+    result = _simulate(gross(commands, quotes, opening_lots=10))
+    assert _order_state(result, 11)[:3] == (0, 0, "Terminal")
+    assert "pending reduce-only completion requires path-dependent sizing" in result.native.order_execution.report_reasons
+    assert _fills(result) == [(10, 0, 7, -first_lots, "110")]
+    terminal, = result.financial_audit_page("account.terminal_positions", 0)["rows"]
+    assert terminal["lots"] == 10 - first_lots
+
+
 @pytest.mark.parametrize("stage,admission_time,allowed_lots", [
     ("working", 5, 500), ("partial", 9, 500), ("cancel-pending", 11, 500),
     ("cancel-effective", 14, 650), ("other-filled", 20, 650),
