@@ -1,5 +1,14 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Imported native V6 funding discharge /101
+
+An old sealed V6 import can report the original zero-booking funding dispatch
+from its retained predecessor clock with the same native checkpoint identity.
+The tested isolated and pooled-cross accounts keep their accounting and
+recover the correct closed-action window. An old detached view without the
+dispatch evidence reports the affected metrics as unavailable.
+[Report](IMPORTED_V6_FUNDING_DISCHARGE_REPORT.md) and [result](imported_v6_funding_discharge_result.json).
+
 ## Native V6 rounded-zero funding completion /100
 
 The native recorded-orders V6 action reducer uses the actual exchange

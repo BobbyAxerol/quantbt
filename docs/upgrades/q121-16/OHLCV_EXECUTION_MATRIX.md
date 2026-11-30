@@ -1,5 +1,13 @@
 # Current OHLCV execution and reporting matrix
 
+## Imported native V6 funding discharge /101
+
+The explicit recorded-orders audit profile preserves native checkpoint
+identity and reads zero-booking funding dispatches in the predecessor's
+clock. Account effects from monetary funding or a fee still use their native
+client receipt. Both margin laws pass the named two-owner controls.
+[Report](IMPORTED_V6_FUNDING_DISCHARGE_REPORT.md) and [result](imported_v6_funding_discharge_result.json).
+
 ## Native V6 rounded-zero funding completion /100
 
 The explicit native recorded-orders audit profile requires an original

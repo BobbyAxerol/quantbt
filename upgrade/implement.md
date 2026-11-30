@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Imported native V6 funding discharge /101.**
+Restore an original sealed import and checkpoint under both margin laws.
+Recover the original zero-booking dispatch from the matching predecessor
+clock and verify the scoped denominator, fees and terminal cash. Preserve
+client receipt gating for posted funding or fees.
+[Report](../docs/upgrades/q121-16/IMPORTED_V6_FUNDING_DISCHARGE_REPORT.md)
+and [result](../docs/upgrades/q121-16/imported_v6_funding_discharge_result.json).
+
 **Native V6 rounded-zero funding completion /100.**
 Use exchange dispatch for a paid entitlement with zero original booking.
 Keep actual client receipt gating when native funding posts money. Verify

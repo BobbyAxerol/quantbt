@@ -562,3 +562,13 @@ its actual discharge. The isolated and pooled-cross controls reconcile the
 closing clock, scoped denominator and full native funding counts across
 initial payment, rate correction and durable restore.
 [Report](NATIVE_V6_FUNDING_COMPLETION_REPORT.md) and [result](native_v6_funding_completion_result.json).
+
+### Imported native V6 funding discharge /101
+
+R2, R2B, R8 and R10 receive scoped evidence. The two-owner control restores
+the original sealed checkpoint and rebuilds
+the inherited funding completion clock from the retained source. It verifies
+the scoped closed-action denominator, fees and native available cash under
+isolated and pooled cross. The detached-history guard requires dispatch
+evidence before it reports closed-action metrics.
+[Report](IMPORTED_V6_FUNDING_DISCHARGE_REPORT.md) and [result](imported_v6_funding_discharge_result.json).

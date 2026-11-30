@@ -114,9 +114,9 @@ def partitioned_action_metrics(result, binding, pages, *, history=None, interval
         history_metadata = complete.to_metadata()
         funding_pages=tuple(s.pages for s in complete.segments)
         if receipt_authority:
-            from .financial_action_receipts import combine_action_receipts, imported_receipts
-            prefix = imported_receipts(result.metadata, history.segments)
-            receipts = combine_action_receipts((*[value for _, value in prefix.rows], receipts))
+            from .financial_action_receipts import combine_action_receipts, qualified_imported_receipts
+            prefix = qualified_imported_receipts(result.metadata, history.segments)
+            receipts = combine_action_receipts((*prefix, receipts))
     from .financial_action_funding import native_action_funding
     funding=native_action_funding(funding_pages,accounts=plan.accounts,currencies=tuple(quantums))
     from .financial_action_foreign import native_action_foreign_activity

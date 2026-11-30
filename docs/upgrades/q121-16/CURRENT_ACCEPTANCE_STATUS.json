@@ -10798,6 +10798,19 @@
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
+  "imported_v6_funding_discharge": {
+    "core_sdist_sha256": "50ec9eb011dde8c22a7f1423cbf1b3947e8cb427b07b7c254a01bcd3943a6ff2",
+    "core_wheel_sha256": "05f6139e8cc0465d536568322732f5ef46611d89f1435acf8dfbbd9464b15c06",
+    "full_inherited_custody_passed": false,
+    "native_elf_sha256": "eea191cfdfa4d54ba3fbde4e7a93783b331fe83e2d1a8cd73f0762621e2c306c",
+    "native_wheel_sha256": "fda5ef5920e6b6ea4f36cec6dab0178bdccbeaaadd31463e91877a4ec34018b1",
+    "report": "docs/upgrades/q121-16/IMPORTED_V6_FUNDING_DISCHARGE_REPORT.md",
+    "result": "docs/upgrades/q121-16/imported_v6_funding_discharge_result.json",
+    "result_sha256": "3c7072f7c5e1fda3d79d741489f9a559e0cb91516e84e757286336fa12ce8a1b",
+    "scope": "SCOPED_IMPORTED_NATIVE_V6_FUNDING_DISCHARGE_PASS",
+    "terminal_required": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/imported-funding-discharge-101/exit-custody.json",
+    "whole_requested_program_complete": false
+  },
   "imported_v6_product_preflight": {
     "general_status": "OPEN",
     "report": "IMPORTED_V6_PRODUCT_PREFLIGHT_REPORT.md",

@@ -1,8 +1,11 @@
 """Join native action completion evidence to its physical owner."""
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields, replace
 from hashlib import sha256
 
 from .financial_actual_clock import FinancialClockBindingV2, METADATA_KEY, require
+from .financial_action_funding_clock import (
+    funding_discharge_clocks, funding_payment_owners, terminal_with_funding_discharges,
+)
 from .financial_action_transfers import transfer_receipt_owners
 from .financial_execution_binding import _sha
 from .financial_outcome_pages import _cell, _encode
@@ -32,6 +35,13 @@ class ActionReceipts:
     terminal: tuple
     exit_accounts: frozenset
     unknown_pending: int
+    funding_discharges: tuple[tuple[int, int, int, int], ...] = ()
+
+    def __setstate__(self, state):
+        if len(state) == 5:  # Older sealed prefixes contain only receipt fields.
+            state = (*state, ())
+        for member, value in zip(fields(self), state, strict=True):
+            object.__setattr__(self, member.name, value)
 
     def for_accounts(self, accounts):
         pending = [f'client-receipt:{event_id}' for account, events in self.pending if account in accounts
@@ -44,7 +54,10 @@ class ActionReceipts:
         return pending, terminal
 
     def history_payload(self):
-        return [self.identity, self.pending, self.terminal, sorted(self.exit_accounts), self.unknown_pending]
+        payload = [self.identity, self.pending, self.terminal, sorted(self.exit_accounts), self.unknown_pending]
+        if self.funding_discharges:
+            payload.append(self.funding_discharges)
+        return payload
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -93,6 +106,43 @@ def imported_receipts(metadata, segments):
         if pending:
             raise OutcomeUnavailable('unrestored client receipt authority at action history boundary; use full-state durable restore')
     return prefix
+
+
+def qualified_imported_receipts(metadata, segments):
+    """Read prior funding dispatches without changing the sealed restore input."""
+    from .financial_action_fx import FX_PREFIX_KEY
+    from .financial_fx_source import FinancialActionFxSourceV1
+
+    prefix = imported_receipts(metadata, segments)
+    sources = metadata.get(FX_PREFIX_KEY)
+    qualified = []
+    for index, (segment, (_, receipts)) in enumerate(zip(segments, prefix.rows, strict=True)):
+        _, unposted = funding_payment_owners(segment.pages, segment.binding.plan.accounts)
+        discharges = receipts.funding_discharges
+        if discharges:
+            opening = segment.binding.executed.request.opening_ns
+            closing = segment.binding.executed.request.closing_ns
+            require(type(discharges) is tuple and all(type(row) is tuple and len(row) == 4
+                    and all(type(cell) is int for cell in row)
+                    and opening <= row[2] <= closing and 0 < row[3] < 1 << 32 for row in discharges)
+                    and tuple((identity, owner) for identity, owner, _, _ in discharges)
+                    == tuple((identity, owner) for identity, (owner, _) in sorted(unposted.items()))
+                    and terminal_with_funding_discharges(receipts.terminal, discharges) == receipts.terminal,
+                    'prior funding discharge evidence differs from its sealed account or terminal clock')
+        elif unposted:
+            source = sources[index] if type(sources) is tuple and len(sources) == len(segments) else None
+            if type(source) is not FinancialActionFxSourceV1 or source.clock_binding is None:
+                raise OutcomeUnavailable('original funding discharge clock is required for the imported action')
+            source.validate()
+            require(source.segment == segment, 'funding discharge clock belongs to a different prior owner')
+            clock = source.clock_binding.clock
+            events = {row['event_id']: row for row in clock.events()}
+            discharges = funding_discharge_clocks(unposted, events)
+            identity = sha256(_encode([receipts.identity, clock.identity, discharges])).hexdigest()
+            receipts = replace(receipts, identity=identity, funding_discharges=discharges,
+                terminal=terminal_with_funding_discharges(receipts.terminal, discharges))
+        qualified.append(receipts)
+    return tuple(qualified)
 
 
 def combine_action_receipts(segments):
@@ -264,36 +314,6 @@ def _product_close_roots(pages, clock, events):
     return exits
 
 
-def _unposted_funding_discharges(pages, events, accounts, account_receipt_sources):
-    """Find paid entitlements whose original payment produced no client receipt."""
-    if 'carry.funding_payments' not in pages.metadata()['sections']:
-        return {}
-    payments = [row for row in pages.rows('carry.funding_payments')
-                if row['payment_id'] not in account_receipt_sources]
-    if not payments:
-        return {}
-    entitlements = {row['entitlement_id']: row for row in pages.rows('carry.entitlements')}
-    monetary_funding = {row['correlation_id'] for row in pages.rows('account.operations')
-                        if row['parent_row'] is None and row['kind'] == 'SettledCashflow'
-                        and row['channel'] == 'Funding' and row['count']}
-    discharges = {}
-    for payment in payments:
-        identity, entitlement_id = payment['payment_id'], payment['entitlement']
-        entitlement, boundary = entitlements.get(entitlement_id), events.get(entitlement_id)
-        event = events.get(identity)
-        require(entitlement is not None and entitlement['paid'] and entitlement['account'] in accounts
-                and boundary is not None and boundary['role'] == 'funding_entitlement'
-                and event is not None and (event['actor'], event['phase'], event['role']) == ('Exchange', 'Scheduled', 'other')
-                and boundary['dispatch_ordinal'] < event['dispatch_ordinal'],
-                'funding discharge lacks its paid entitlement and actual exchange dispatch')
-        # The payment row stores the current vintage. A later revision can post
-        # cash even when the original payment had nothing to book.
-        require(identity not in monetary_funding and (payment['amount'] == 0 or payment['revision'] > 0),
-                'monetary funding payment lacks its native account receipt')
-        discharges[identity] = (entitlement['account'], event['at_ns'], event['dispatch_ordinal'])
-    return discharges
-
-
 def collect_action_receipts(result, executed, pages, accounts):
     reader = getattr(result.native, 'financial_action_receipt_frontier_v1', None)
     clock = result.metadata.get(METADATA_KEY)
@@ -329,13 +349,14 @@ def collect_action_receipts(result, executed, pages, accounts):
             'native monetary roots share one causal event')
     pending = {account: [] for account in accounts}
     transfers = transfer_receipt_owners(pages, events, pending)
+    posted_funding, unposted_funding = funding_payment_owners(pages, pending)
     latest = {}
     seen = set()
     report_keys = set()
     received_exits = set()
     seen_monetary = set()
     seen_transfers = set()
-    account_receipt_sources = set()
+    seen_funding = set()
     delivered_account_reports = 0
     for row in rows:
         require(type(row) is tuple and len(row) == len(_COLUMNS), 'exact native receipt row required')
@@ -357,8 +378,10 @@ def collect_action_receipts(result, executed, pages, accounts):
             seen_transfers.add(cause)
         seen.add(event_id)
         report_keys.add(report_key)
-        if order_id is None:
-            account_receipt_sources.add(cause)
+        if cause in posted_funding:
+            require(order_id is None and account == posted_funding[cause] and cause not in seen_funding,
+                    'native funding payment receipt has the wrong physical owner')
+            seen_funding.add(cause)
         monetary = roots.get(cause)
         if monetary is not None:
             require(cause not in seen_monetary and monetary[:2] == (order_id, account),
@@ -381,6 +404,7 @@ def collect_action_receipts(result, executed, pages, accounts):
             received_exits.add(account)
     require(seen_monetary == roots.keys(), 'monetary root has no actual client receipt')
     require(seen_transfers == transfers.keys(), 'native transfer has no actual client receipt')
+    require(seen_funding == posted_funding.keys(), 'native funding payment has no actual account receipt')
     require(delivered_account_reports == orders.delivered_account_report_count,
             'actual receipt delivery count differs from native order/account output')
     unknown_pending = header['pending_events'] - len({event for events in pending.values() for event in events})
@@ -390,13 +414,12 @@ def collect_action_receipts(result, executed, pages, accounts):
         authority.append(['raw_position_exit_v1', sorted(direct_exits.items())])
     if transfers:
         authority.append(['raw_transfer_receipt_owners_v1', sorted(transfers.items())])
-    discharges = _unposted_funding_discharges(pages, events, pending, account_receipt_sources)
+    discharges = funding_discharge_clocks(unposted_funding, events)
     if discharges:
-        authority.append(['unposted_funding_discharge_v1', sorted(discharges.items())])
-        for account, at, dispatch in discharges.values():
-            stamp = at, dispatch
-            latest[account] = max(latest.get(account, stamp), stamp)
+        authority.append(['unposted_funding_discharge_v1', [(identity, (account, at, dispatch))
+                          for identity, account, at, dispatch in discharges]])
+    terminal = tuple((a, *value) for a, value in sorted(latest.items()))
     return ActionReceipts(sha256(_encode(authority)).hexdigest(),
                           tuple((a, tuple(events)) for a, events in sorted(pending.items())),
-                          tuple((a, *value) for a, value in sorted(latest.items())),
-                          frozenset(received_exits), unknown_pending)
+                          terminal_with_funding_discharges(terminal, discharges) if discharges else terminal,
+                          frozenset(received_exits), unknown_pending, discharges)

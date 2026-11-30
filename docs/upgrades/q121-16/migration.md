@@ -1,5 +1,16 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Imported native V6 funding discharge /101
+
+Restore affected V6 imports using the original sealed receipt prefix and
+checkpoint. The updated core reads the original exchange dispatch from the
+clock already carried by the matching predecessor FX source. The resulting
+closed-action window can change. Newly exported receipt prefixes carry the
+zero-booking dispatch evidence directly. An older detached prefix missing
+both sources needs to be regenerated from the original native result before
+its closed-action metrics are available.
+[Report](IMPORTED_V6_FUNDING_DISCHARGE_REPORT.md) and [result](imported_v6_funding_discharge_result.json).
+
 ## Native V6 rounded-zero funding completion /100
 
 Regenerate affected V6 closed-action reports on the updated core with the
@@ -8,9 +19,8 @@ action's completion into a later reporting window. The reporting identity
 binds the native discharge event. For this case the existing
 `terminal_receipt_dispatch_sequence` field carries the ordered completion
 sequence derived from that exchange dispatch. Checkpoints retain their
-existing format. For an affected V6 imported history, regenerate the sealed
-receipt prefix from the original retained native results before qualifying a
-new imported owner. A previously sealed prefix can retain the earlier clock.
+existing format. This core can still retain the earlier clock in an old
+imported prefix. The /101 core reads the predecessor evidence during reporting.
 [Report](NATIVE_V6_FUNDING_COMPLETION_REPORT.md) and [result](native_v6_funding_completion_result.json).
 
 ## Imported native V6 transfer FX fees /99
