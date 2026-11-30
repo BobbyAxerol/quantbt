@@ -18,7 +18,7 @@ from ..contracts.contingent import LevelSpecV1, QuantitySpecV1
 from ..contracts.numeric import RoundingMode
 from . import carry, financial_observations, liquidity_execution
 from . import order_algorithms, order_business, order_execution, order_risk_observations, package_execution, product_lifecycle, risk
-from .financial_replay import FinancialReplayRequest
+from .financial_replay import FinancialReplayRequest, RECORDED_CUMULATIVE_CONFIRMATION_CAPABILITY
 from .financial_audit import (CAPABILITY as _AUDIT_CAPABILITY, FinancialAuditedReplayRequestV2,
                              required_capabilities as audit_capabilities)
 from .fx_invalidation import CAPABILITY as _FX_INVALIDATION_CAPABILITY, validate_fx_invalidation
@@ -52,6 +52,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     "financial_carry_trace_rows_v1",
     "financial_carry_v1", "financial_products_v1", "financial_risk_v1",
     "order_execution_v1", "order_recorded_reports_v1", "financial_observations_v1",
+    RECORDED_CUMULATIVE_CONFIRMATION_CAPABILITY,
     "order_recorded_working_spot_correction_v1",
     "order_recorded_working_spot_quantity_correction_v1",
     "order_recorded_working_linear_reduction_correction_v1",
@@ -199,8 +200,14 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
         if (_tuple(orders.fee_profiles, prefix + "fee_profiles")
                 or _tuple(orders.definition_events, prefix + "definition_events")):
             required.add("order_effective_rules_v1")
-        if _tuple(getattr(orders, "recorded_reports", ()), prefix + "recorded_reports"):
+        reports = _tuple(getattr(orders, "recorded_reports", ()), prefix + "recorded_reports")
+        if reports:
             required.add("order_recorded_reports_v1")
+            from .order_recorded import OrderExecutionRecordedReport
+            if any(type(report) is OrderExecutionRecordedReport and type(report.mode) is str
+                   and report.mode == "cumulative" and type(report.report_revision) is int
+                   and report.report_revision > 0 for report in reports):
+                required.add(RECORDED_CUMULATIVE_CONFIRMATION_CAPABILITY)
         for name, record_type, capability in (
             ("liquidity_bundle", liquidity_execution.LiquidityExecutionBundle, "liquidity_execution_v1"),
             ("algorithm_bundle", ExecutionAlgorithmBundleV2 if type(orders.algorithm_bundle) is ExecutionAlgorithmBundleV2

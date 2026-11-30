@@ -19,9 +19,9 @@ class OrderExecutionRecordedReport:
     """One actual report with explicit clocks, identity and financial fact.
 
     Cumulative increases require the actual incremental operation. Identical
-    logical retries retain report and operation identity. An incremental
-    correction references the prior report and an explicit correction operation;
-    native authority validates amount, revision, terminal state and accounting.
+    logical retries retain report and operation identity. A correction
+    references the prior report and an explicit correction operation.
+    Native authority verifies amount, revision, terminal state and accounting.
     """
 
     event_id: int
@@ -65,8 +65,6 @@ class OrderExecutionRecordedReport:
             _integer(self.cumulative_sequence, "cumulative_sequence")
             if self.fill_id is not None or self.price_ticks is not None:
                 raise ValueError("cumulative report cannot contain fill_id/price_ticks")
-            if self.report_revision or self.previous_report_id is not None:
-                raise ValueError("cumulative correction is not supported by this adapter")
         if self.report_revision:
             _integer(self.previous_report_id, "previous_report_id")
             if self.operation is None or self.operation.kind != "correction":

@@ -1,5 +1,12 @@
 # Current OHLCV execution and reporting matrix
 
+## Recorded cumulative confirmation /107
+
+The native recorded-orders profile retains a zero-delta confirmation of
+an already filled total. The explicit terminal correction path uses the
+actual execution lineage and supports the admitted durable prefixes.
+[Report](RECORDED_CUMULATIVE_CONFIRMATION_REPORT.md) and [result](recorded_cumulative_confirmation_result.json).
+
 ## Native immediate match ownership /106
 
 Modeled IOC/FOK admission, execution and client receipt follow their

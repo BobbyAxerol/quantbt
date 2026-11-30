@@ -17,7 +17,7 @@ impl SingleOrderV1 {
                 return Err(OrderErrorV1::ReportConflict(report.id));
             }
             let previous = match admission {
-                ReportAdmissionV1::Original => None,
+                ReportAdmissionV1::Original | ReportAdmissionV1::CumulativeConfirmation => None,
                 ReportAdmissionV1::AuthorizedCorrection { previous } => self
                     .reports
                     .iter()
@@ -43,7 +43,8 @@ impl SingleOrderV1 {
             .find(|row| row.report.value.same_key(report.value))
             .map(|row| row.report);
         self.validate_correction(report, admission, previous)?;
-        self.validate_report_boundary(report)?;
+        let confirmation = admission == ReportAdmissionV1::CumulativeConfirmation;
+        self.validate_report_boundary(report, confirmation)?;
         let filled = match report.value {
             ExecutionValueV1::Incremental { quantity, .. } => {
                 if quantity == 0 && previous.is_none() {
@@ -56,6 +57,7 @@ impl SingleOrderV1 {
                     .checked_add(quantity)
                     .ok_or(OrderErrorV1::ArithmeticOverflow)?
             }
+            ExecutionValueV1::Cumulative { .. } if confirmation => self.quantities.filled,
             ExecutionValueV1::Cumulative { .. } => self.cumulative_total(report)?,
         };
         let lifecycle = if self.lifecycle.is_working() {
@@ -90,6 +92,21 @@ impl SingleOrderV1 {
         })
     }
 
+    pub(crate) fn confirms_filled_total(&self, report: &ExecutionReportV1) -> bool {
+        let LifecycleV1::Terminal(terminal) = self.lifecycle else { return false; };
+        let ExecutionValueV1::Cumulative { sequence, quantity } = report.value else { return false; };
+        self.mode == ReportModeV1::Cumulative
+            && terminal.reason == TerminalReasonV1::Filled
+            && quantity > 0
+            && quantity == self.quantities.filled
+            && quantity == self.quantities.accepted_total
+            && self.current_revision().is_some_and(|revision| revision.id == report.order_revision)
+            && report.times.economic >= terminal.times.economic
+            && report.times.available >= terminal.times.available
+            && self.reports.iter().all(|row| matches!(row.report.value,
+                ExecutionValueV1::Cumulative { sequence: prior, .. } if prior < sequence))
+    }
+
     fn validate_correction(
         &self,
         report: ExecutionReportV1,
@@ -102,11 +119,19 @@ impl SingleOrderV1 {
                     return Err(OrderErrorV1::CorrectionRequired);
                 }
             }
+            ReportAdmissionV1::CumulativeConfirmation => {
+                if latest.is_some() || report.revision != ReportRevisionV1(0)
+                    || !self.confirms_filled_total(&report)
+                {
+                    return Err(OrderErrorV1::InvalidTotal);
+                }
+            }
             ReportAdmissionV1::AuthorizedCorrection { previous } => {
                 let target = self
                     .reports
                     .iter()
-                    .find(|row| row.report.id == previous)
+                    .find(|row| row.report.id == previous
+                        && row.admission != ReportAdmissionV1::CumulativeConfirmation)
                     .ok_or(OrderErrorV1::UnknownCorrectionTarget(previous))?
                     .report;
                 if latest != Some(target)
@@ -126,7 +151,7 @@ impl SingleOrderV1 {
         Ok(())
     }
 
-    fn validate_report_boundary(&self, report: ExecutionReportV1) -> OrderResultV1<()> {
+    fn validate_report_boundary(&self, report: ExecutionReportV1, confirmation: bool) -> OrderResultV1<()> {
         let index = self
             .revisions
             .iter()
@@ -164,7 +189,7 @@ impl SingleOrderV1 {
                         terminal.economic_ordinal,
                     ),
                     TerminalReasonV1::Filled => {
-                        compare_economic(
+                        confirmation || compare_economic(
                             report.times.economic,
                             report.economic_ordinal,
                             terminal.times.economic,
@@ -190,6 +215,9 @@ impl SingleOrderV1 {
         let mut highest_sequence = sequence;
         let mut total = quantity;
         for row in &self.reports {
+            if row.admission == ReportAdmissionV1::CumulativeConfirmation {
+                continue;
+            }
             let old = row.report;
             if old.value.same_key(report.value) {
                 continue;

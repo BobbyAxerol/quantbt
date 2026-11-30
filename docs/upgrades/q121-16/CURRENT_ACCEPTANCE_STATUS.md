@@ -1,5 +1,12 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Recorded cumulative confirmation /107
+
+The audited recorded-order route accepts a higher-sequence confirmation of a
+filled total and retains its client time. The same book can still correct its
+latest economic fill, with cash, inventory and fees reconciled separately.
+[Report](RECORDED_CUMULATIVE_CONFIRMATION_REPORT.md) and [result](recorded_cumulative_confirmation_result.json).
+
 ## Native immediate match ownership /106
 
 The modeled IOC/FOK uses its own execution event after arrival or

@@ -24,7 +24,7 @@ def test_invalid_report_shape_rejects(changes):
     with pytest.raises((TypeError,ValueError)): report(**changes)
 
 
-def test_cumulative_shapes_cannot_smuggle_incremental_fields_or_corrections():
+def test_cumulative_shapes_require_explicit_correction_and_refuse_incremental_fields():
     row=report(mode="cumulative",fill_id=None,price_ticks=None,cumulative_sequence=1)
     for changes in ({"fill_id":1},{"price_ticks":1},{"report_revision":1},
                     {"previous_report_id":1},{"cumulative_sequence":None}):

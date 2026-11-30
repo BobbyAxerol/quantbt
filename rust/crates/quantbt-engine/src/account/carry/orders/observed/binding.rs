@@ -30,6 +30,9 @@ impl CarrySessionV1 {
             return invalid("recorded execution definition revision mismatch");
         }
         let (fact, root, expected, fees) = match admission {
+            ReportAdmissionV1::CumulativeConfirmation => {
+                return invalid("cumulative confirmation cannot carry a financial fact");
+            }
             ReportAdmissionV1::Original => {
                 if matches!(operation.kind, FinancialOperationKindV1::Correction { .. }) {
                     return invalid("original execution cannot carry a correction");
@@ -98,7 +101,7 @@ impl CarrySessionV1 {
                         _ => return invalid("cumulative correction source mode"),
                     };
                     if order.lifecycle.report_history().iter().any(|row| {
-                        matches!(row.report.value,
+                        row.admission != ReportAdmissionV1::CumulativeConfirmation && matches!(row.report.value,
                         ExecutionValueV1::Cumulative {sequence: later, ..} if later > sequence)
                     }) {
                         return invalid(

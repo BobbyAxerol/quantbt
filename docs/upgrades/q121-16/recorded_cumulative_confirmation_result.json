@@ -1,0 +1,149 @@
+{
+  "architecture_gate": "PASS",
+  "base_commit": "ea03f7aa4b909f406fccc6c8e7ed246fbe825d72",
+  "checkpoint_readback": {
+    "current-corrected": {
+      "client_frontiers": [],
+      "corrections": 1,
+      "inherited_fills": 3,
+      "original": {
+        "client_frontiers": [
+          3,
+          12,
+          13,
+          14,
+          15,
+          22
+        ],
+        "packet": {
+          "raw_sha256": "b94bf4ac5c59e1db7071d194e5994e489301a4bbd3a3404d10b5d1d526d4a549",
+          "stored_sha256": "4769adc368141875b59b3abe033b705b9e83cdc61030df8d4ec20f90596f7de1"
+        },
+        "reconciled": [
+          [
+            12,
+            13,
+            15,
+            0
+          ]
+        ]
+      },
+      "suffix_fills": 0
+    },
+    "current-undelivered": {
+      "client_frontiers": [
+        14,
+        15,
+        22
+      ],
+      "corrections": 1,
+      "inherited_fills": 3,
+      "original": {
+        "client_frontiers": [
+          3,
+          12,
+          13
+        ],
+        "packet": {
+          "raw_sha256": "44296350a6727424f3692c6172dd817f7e52d855d5fb03e1d7359681ad4a5e29",
+          "stored_sha256": "619cd2bf62e3630065b4eb440bba0d9c48bec135e9ed9d17a0d996b617f74b75"
+        },
+        "reconciled": [
+          [
+            12,
+            13,
+            15,
+            0
+          ]
+        ]
+      },
+      "suffix_fills": 0
+    },
+    "preceding-fill": {
+      "client_frontiers": [
+        13,
+        14,
+        15,
+        22
+      ],
+      "corrections": 1,
+      "inherited_fills": 3,
+      "original": {
+        "client_frontiers": [
+          3,
+          12
+        ],
+        "packet": {
+          "raw_sha256": "36321da0555584005a5ebae8674d6f901767726a4428ed98ffc2295e04cc1234",
+          "stored_sha256": "e7473a7fbfb6f91f10e6de73ee9f8a933e7ac4a6018c83494a2649835b2aaf2f"
+        },
+        "reconciled": []
+      },
+      "suffix_fills": 0
+    }
+  },
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "febadc6dc76845e3b08a72ae01129ae889643965591d85006cb20e15d9feebaf",
+  "core_artifacts": {
+    "sdist": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "515be70b8907f8b88cb65e18b4e3e5f3f9bcdb1bcc5f0c03a32b6a96fd094928"
+    },
+    "sdist-wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "dc6f28c6896d40babd9d56529bd32d4a9acd37c3105995a0a59519bd57acd588"
+    },
+    "wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/recorded-cumulative-confirmation-107/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "dc6f28c6896d40babd9d56529bd32d4a9acd37c3105995a0a59519bd57acd588"
+    }
+  },
+  "core_manifest_sha256": "ca26a8aaa3ec7a4705cbec15268432c328cd3d557678a14f826d0b9eaf39daf7",
+  "initial_fixture_run": {
+    "failed": 2,
+    "junit_sha256": "adc1369ea10e3cbb2a76f4c72bdb80429e6d0e15cda24359a95848dc29c56af8"
+  },
+  "mixed_native": {
+    "component": "REFUSED_PREDECESSOR",
+    "empty-recorded-stream": "REFUSED_PREDECESSOR",
+    "envelope": "REFUSED_PREDECESSOR"
+  },
+  "native": {
+    "elf_sha256": "5546c060b6e16e157fdea95bc0ff80bdf4b2a51ddae787239c587291d453f977",
+    "wheel_sha256": "4405ea04ab30143e9b237bd9630f465b80f7a15d6cdef399361244ca51aa1240"
+  },
+  "phase_16_7": "OPEN",
+  "phase_16_8": "OPEN",
+  "predecessors": {
+    "corrected_current_source_and_each_installed": 23,
+    "previously_failing": 23,
+    "roster_sha256": "5bdfc2bfc8a2084ce0cf17b3f4a7795e4f0755f90b6ba0cbc4f47ee9fc55282d"
+  },
+  "red": {
+    "failed": 6,
+    "junit_sha256": "63dd2c8183d80d2de25a074a43a1fb94cb39ea3e9b7fd6e35c0888ada27d090a",
+    "passed": 3
+  },
+  "rust": {
+    "engine_ignored": 12,
+    "engine_passed": 1035,
+    "log_sha256": "31968e24327d0ff1258f8a6a8c54ef2a1616fddd84d2dca39ab2641b9fb1fb16",
+    "product_passed": 47
+  },
+  "status": "SCOPED_RECORDED_CUMULATIVE_CONFIRMATION_PASS",
+  "tests": {
+    "direct-wheel": {
+      "junit_sha256": "71bdbe9ab1aacd75d103e4caec3bfa2d23fa6184989d3ee7a741da2853edf4ce",
+      "passed": 230
+    },
+    "qualified-source": {
+      "junit_sha256": "81905253e8f139dd57d959d34a249bfea511e980ec8507ea64ff5e6b895626eb",
+      "passed": 230
+    },
+    "sdist-wheel": {
+      "junit_sha256": "f5593993fe9cd8fe2a6e8209036d49c307cf8613e653b3ee99b8003abd49f245",
+      "passed": 230
+    }
+  },
+  "whole_requested_program_complete": false
+}
