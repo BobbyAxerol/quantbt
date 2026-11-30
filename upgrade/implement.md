@@ -69042,6 +69042,21 @@ with the component guard and final delivery explicitly open.
 [Scoped /115 installed report and debt](../docs/upgrades/ri/ri-full-closure-p12-installed-expiry-115.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-expiry-115.json)
 
+**Phase 1 /115 current guide and authority binding.** Steps 1–5
+bind 31 guide operations, 40 V1.1 requirements and 16 historic
+findings to 47 definitions in 29 modules of `fd155c42`.
+The exact package pins link the receipt owner, typed envelope,
+bare-component capability check, APF projection and opportunity
+chronology. The native descriptor adds only the explicit product
+retirement capability. The source binding locates the skipped
+authority call when a bare component lacks an order bundle or
+recognized plan. Q121 owns the repair and RI owns parity and
+regression on the sealed successor. A01, A04, A06, `INT-02`
+and `V11-01` remain open for original and final-route evidence.
+Read-only verification completed with zero scratch, accounts,
+restores and independent looks.
+[Guide binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-115.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
