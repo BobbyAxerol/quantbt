@@ -67852,6 +67852,20 @@ independent confirmation and release remain open.
 [Report](../docs/upgrades/ri/ri-full-closure-p12-review-register-105.md) ·
 [Register receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-105.json)
 
+**Phase 12 /105 installed native descriptor exit.** Both installed
+core roles load the pinned native ELF and the stream V2 descriptor.
+Each current ELF accepts the modeled opportunity capability, and
+each predecessor rejects it with `MISSING_NATIVE_CAPABILITY`.
+The shared baseline, API/ABI schema fields and stream descriptor
+agree across the four installations. The sole capability delta is
+`order_modeled_opportunity_eligibility_v1`. The check verifies
+each installed core file and the loaded ELF. It starts no session
+and reads no checkpoint. The four cleanup windows preserved the
+artifact hashes and left empty, inactive staging. Q121 owns the
+capability and RI owns the installed admission monitor. Fresh
+execution and cold qualification stay open.
+[Descriptor receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-native-descriptor-105.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
