@@ -61521,27 +61521,49 @@ separate review when ready.
 qualification. Preserve profile identity in archived results and restore approved
 earlier policy when applicable.
 
+<a id="oma-06-08-goal"></a>
+#### OMA-06 through OMA-08 — Conditional execution goal approval
+
+**Status and goal.** `PROPOSED / AWAITING_OWNER_APPROVAL` for
+`oma-06-08-conditional-execution`. One package proposes three scoped exits
+on the existing OMA worktree, with exact entry, W1–W7, evidence, budget and
+approval text in the [approval package](QUANTBT_OMA_06_08_GOAL_APPROVAL_V1_2_VI.md).
+Use the [detailed guide](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma16)
+and [acceptance catalogue](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17).
+
+| Stage | Admitted exit and dependency |
+| --- | --- |
+| Foundation | OMA `867e8c6` on Q121 `/112` `320cc4a`. Pin exact source, core and native roles, producer/ABI, predecessor refusal and focused restore. [Foundation receipt](../docs/upgrades/oma/oma-02-05-foundation-closeout.json) |
+| [OMA-06](#oma-06) | Source-bound separate trigger, child, admission, matching, posting and feedback clocks. Requires OMA-02/03/04 and applicable Q121-03/08/10 receipts. |
+| [OMA-07](#oma-07) | Bounded matching, market eligibility and shared consumption with atomic FOK/STP behavior and fee/role evidence. Requires OMA-06 and applicable Q121-08/09 receipts. |
+| [OMA-08](#oma-08) | Actual-fill protection, bounded child budgets and hard-slot witnesses through race and restore. Requires OMA-06/07 and applicable Q121-10/11 receipts. |
+| Final | Three scoped exits, cross-phase regression on exact source and both installed roles, verified artifacts, cleanup, reports and commits. Review OMA-09 separately. |
+
+**Approval boundary.** Keep producer `/112`. Q121 `/119`, its in-progress
+`/120` and RI's corresponding readback are coordination inputs. The package
+proposes 19 hours, one sequential worker, 2 GiB test RSS, 4 GiB offline build
+RSS, at most 2 GiB phase scratch and 456 MiB total retained, with a 5 GiB free
+reserve beyond the lane estimate. [Budget, scope and approval text](QUANTBT_OMA_06_08_GOAL_APPROVAL_V1_2_VI.md#duyet-goal)
+
+**Journal and exit.** After approval, resolve every in-scope gap and rerun affected
+checks within the approved inputs and budget. Report and commit each phase, then
+continue the next named phase as soon as its dependency is evidenced. Keep mandatory
+failures open, register per-tuple debt with owner and closing test, and preserve
+`OMA-01/original-grid` D0, exact venue/account evidence and Nautilus under their
+existing gates. Recheck Q121/RI working diffs, file/symbol/contract overlap,
+consumers and rollback before changes and commits. Apply the
+[journal contract](#oma-journal-contract) and [cleanup gate](#oma-resource-cleanup).
+
 <a id="oma-06"></a>
 #### OMA-06 — Conditional lifecycle and feedback
 
 **Status.** PLANNED / NOT_STARTED. Await explicit phase approval and the listed dependency gates.
 
-**Proposed next approval.** Approve W1–W7 as one phase on the qualified foundation
-and native `/112`, with synthetic fixtures and the applicable Q121-03/08/10
-clock, scheduling and order-lifecycle prerequisites. Prove end-to-end trigger,
-child normalization and admission, match, posting and feedback at their own
-clocks, plus retry, pending cancel, stale inputs and checkpoint continuation.
-Use the tests and exit below, qualified source and both installed core roles
-when the public or transport path changes, and retain a cleanup receipt and a
-per-scope debt register. Proposed limits are five hours, one worker, 2 GiB test
-RSS, 4 GiB offline build RSS, 1 GiB scratch, 128 MiB retained and 5 GiB free
-reserve. A missing producer, account-specific venue authority or another base
-requires its own scoped decision.
-
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and
 CPU/RSS/time/disk budgets. Record the approval and scratch inventory in the phase
-journal.
+journal. [Proposed three-phase approval](#oma-06-08-goal) can admit this phase
+after its entry checks. [Scope, roster and exit](QUANTBT_OMA_06_08_GOAL_APPROVAL_V1_2_VI.md#goi-oma-06)
 
 **Goal.** Separate registration, activation, child arrival, admission, execution,
 posting and strategy knowledge, including native and client conditional paths.
@@ -61618,7 +61640,9 @@ failed receipts.
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and
 CPU/RSS/time/disk budgets. Record the approval and scratch inventory in the phase
-journal.
+journal. [Proposed three-phase approval](#oma-06-08-goal) can admit this phase
+after the OMA-06 exit and its own entry checks.
+[Scope, roster and exit](QUANTBT_OMA_06_08_GOAL_APPROVAL_V1_2_VI.md#goi-oma-07)
 
 **Goal.** Extend the existing matcher with source-bound market eligibility and venue
 interaction policy while preserving actual money, liquidity and checkpoint ownership.
@@ -61696,7 +61720,9 @@ refusal for incompatible restores.
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and
 CPU/RSS/time/disk budgets. Record the approval and scratch inventory in the phase
-journal.
+journal. [Proposed three-phase approval](#oma-06-08-goal) can admit this phase
+after the OMA-06/07 exits and its own entry checks.
+[Scope, roster and exit](QUANTBT_OMA_06_08_GOAL_APPROVAL_V1_2_VI.md#goi-oma-08)
 
 **Goal.** Preserve actual parent/child protection and hard-slot feasibility across
 working, in-flight, filled and unresolved order states.
