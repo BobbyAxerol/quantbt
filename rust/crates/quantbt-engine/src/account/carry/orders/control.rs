@@ -36,6 +36,14 @@ impl CarrySessionV1 {
         &mut self,
         horizon: i64,
     ) -> FinancialResult<Option<OrderDecisionViewV1>> {
+        self.advance_to_order_decision_with_feedback(horizon, OrderFeedbackDeliveryV1::Legacy)
+    }
+
+    pub fn advance_to_order_decision_with_feedback(
+        &mut self,
+        horizon: i64,
+        delivery: OrderFeedbackDeliveryV1,
+    ) -> FinancialResult<Option<OrderDecisionViewV1>> {
         if self.poisoned || !self.order_callbacks {
             return Err(FinancialErrorV1::InvalidInput(
                 "order callback session not ready",
@@ -61,12 +69,19 @@ impl CarrySessionV1 {
             .pop_next()
             .map_err(|_| FinancialErrorV1::InvalidInput("order clock dispatch"))?
         {
-            self.dispatch_node(&node)?;
+            self.dispatch_node_with_feedback(&node, delivery)?;
             if self
                 .order_execution
                 .as_ref()
                 .is_some_and(|order| order.paused_for_callback)
             {
+                // Drain eligible work at this clock before exposing a sealed view.
+                // The next receive timestamp must still belong to the inbox.
+                if delivery == OrderFeedbackDeliveryV1::SealedBatch
+                    && self.clock.next_ready_time() == Some(node.at.ts)
+                {
+                    continue;
+                }
                 self.frame.as_of = node.at.ts.0;
                 self.refresh_share_values()?;
                 return self.order_decision_view().map(Some);

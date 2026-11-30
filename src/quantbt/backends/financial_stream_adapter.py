@@ -13,6 +13,7 @@ from ..core.financial_stream_binding import prepare_financial_stream_before,comp
 from ..core.financial_stream_action import validate_stream_action_plan
 from ..core.financial_action import bind_stream_action
 from ..core.financial_outcome_pages import _encode
+from .financial_order_adapter import require_feedback_delivery
 from .financial_replay_adapter import _adapt_native_financial_context
 
 DESCRIPTOR={"schema":"quantbt.financial_input_stream_descriptor.v2","checkpoint_magic":"QBTFC002",
@@ -41,7 +42,7 @@ class NativeFinancialStreamSessionV2:
     their existing received-only native views. This object is not a strategy
     context and never replays a prefix to repair a reporting failure.
     """
-    def __init__(self,request,*,execution_source="native",outcome_plan=None,imported_action_prefix=None):
+    def __init__(self,request,*,execution_source="native",outcome_plan=None,imported_action_prefix=None,feedback_policy=None):
         request=_request(request)
         import_identity=None
         import_capabilities=()
@@ -67,6 +68,9 @@ class NativeFinancialStreamSessionV2:
         module=native_financial_module(request);require_stream_support(module)
         component,_=_component(request)
         orders=component.order_bundle
+        if feedback_policy is not None and orders is None:
+            raise ValueError("feedback_policy requires native-currency strategy callbacks")
+        require_feedback_delivery(module.NativeFeedbackSessionCore,feedback_policy)
         if execution_source == "recorded_reports":
             from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
             required=("order_recorded_checkpoint_integrity_v1", "order_revised_reduce_integrity_v1",
@@ -84,13 +88,15 @@ class NativeFinancialStreamSessionV2:
                 required_capabilities=(MODELED_IMMEDIATE_MATCH_CAPABILITY, MODELED_OPPORTUNITY_ELIGIBILITY_CAPABILITY,
                                        MODELED_IMMEDIATE_MATCH_OWNERSHIP_CAPABILITY)), module)
         self._module=module;self._source=execution_source;self._last_native=None;self._action_plan=before.outcome_plan()
+        self._feedback_policy=feedback_policy
+        options={} if feedback_policy is None else {"feedback_policy":feedback_policy}
         factory=module.NativeFeedbackSessionCore.from_financial_stream_v2
         if imported_action_prefix is None:
-            self._owner=factory(request,before)
+            self._owner=factory(request,before,**options)
         else:
             from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
             require_native_boundary(BoundaryHandshakeV1(required_capabilities=import_capabilities), module)
-            self._owner=factory(request,before,imported_action_prefix)
+            self._owner=factory(request,before,imported_action_prefix,**options)
         self._closed=False
     def _open(self):
         if self._closed:raise RuntimeError("financial stream is closed")
@@ -127,6 +133,8 @@ class NativeFinancialStreamSessionV2:
         data,_=binding.request._fields()
         context.update(financial_stream_schema=2,financial_stream_generation=len(data["admissions"])-1,
             financial_stream_finalized=data["finalized"],financial_stream_execution_source=data["execution_source"])
+        if self._feedback_policy is not None:
+            context["financial_feedback_delivery_v1"]=self._feedback_policy
         try:
             result=_adapt_native_financial_context(native,context,bound=binding,observation_requested=observations)
             if self._action_plan is None:
@@ -152,14 +160,15 @@ class NativeFinancialStreamSessionV2:
             raise ValueError("explicit caller codec and immutable payload <=1MiB required")
         return bytes(self._open().durable_financial_stream_checkpoint_v2(caller_schema,caller_state))
     @classmethod
-    def restore(cls,root_request,checkpoint,*,expected_sha256,caller_schema,execution_source="native",outcome_plan=None,imported_action_prefix=None):
+    def restore(cls,root_request,checkpoint,*,expected_sha256,caller_schema,execution_source="native",outcome_plan=None,
+                imported_action_prefix=None,feedback_policy=None):
         if cls is not NativeFinancialStreamSessionV2 or type(checkpoint) is not bytes:
             raise TypeError("exact stream class and immutable checkpoint bytes required")
         _sha(expected_sha256,"expected full stream checkpoint")
         if hashlib.sha256(checkpoint).hexdigest()!=expected_sha256:
             raise ValueError("financial stream checkpoint SHA mismatch; owner not started")
         instance=cls(root_request,execution_source=execution_source,outcome_plan=outcome_plan,
-            imported_action_prefix=imported_action_prefix)
+            imported_action_prefix=imported_action_prefix,feedback_policy=feedback_policy)
         try:
             caller=bytes(instance._owner.restore_financial_stream_checkpoint_v2(checkpoint,bytes.fromhex(expected_sha256),caller_schema))
             return instance,caller

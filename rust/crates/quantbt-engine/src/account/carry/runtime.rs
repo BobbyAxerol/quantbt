@@ -136,6 +136,14 @@ impl CarrySessionV1 {
     /// One existing economic dispatch boundary, shared by whole-run execution
     /// and actor-paused session adapters. Neither owner replays prior finance.
     pub(super) fn dispatch_node(&mut self, node: &ClockEventV1) -> FinancialResult<()> {
+        self.dispatch_node_with_feedback(node, OrderFeedbackDeliveryV1::Legacy)
+    }
+
+    pub(super) fn dispatch_node_with_feedback(
+        &mut self,
+        node: &ClockEventV1,
+        delivery: OrderFeedbackDeliveryV1,
+    ) -> FinancialResult<()> {
         if self.economic.get(&node.id.0).is_some_and(|event| {
             matches!(
                 &event.action,
@@ -160,7 +168,7 @@ impl CarrySessionV1 {
                 session.process_financial(operation)
             } else {
                 let event = session.economic[&node.id.0].clone();
-                session.process(&event)
+                session.process_with_feedback(&event, delivery)
             }
         });
         if let Err(error) = result {
@@ -541,6 +549,14 @@ impl CarrySessionV1 {
         &mut self,
         event: &CarryEventV1,
     ) -> FinancialResult<()> {
+        self.process_with_feedback(event, OrderFeedbackDeliveryV1::Legacy)
+    }
+
+    fn process_with_feedback(
+        &mut self,
+        event: &CarryEventV1,
+        delivery: OrderFeedbackDeliveryV1,
+    ) -> FinancialResult<()> {
         if self.fx_invalidation_enabled
             && matches!(
                 event.action,
@@ -550,7 +566,7 @@ impl CarrySessionV1 {
             return self.process_fx_observation(event);
         }
         if let CarryActionV1::Order(action) = &event.action {
-            return self.order_event(event, action);
+            return self.order_event(event, action, delivery);
         }
         let state = match &event.action {
             CarryActionV1::FxObservation { .. } | CarryActionV1::MarkObservation { .. } => None,

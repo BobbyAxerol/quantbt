@@ -139,3 +139,47 @@ The source roster passed 271 tests on `/112`. Cleanup rechecked 61 files and
 verified the exact preimage of the plan and the later documentation-only
 commit for OMA-09–11 before release of the lane scratch. The OMA-06–08 section
 and every source/test pin still matched the admission. [Source and cleanup receipt](oma-06-client-checkpoint-source.json)
+
+## Same-clock sequential and sealed delivery
+
+This optional contract uses the existing native financial strategy endpoint
+and stream. `SEQUENTIAL_FEEDBACK` gives a callback immediately after each
+eligible order or account receipt is applied. `SEALED_BATCH_FEEDBACK` gives
+one view after clock-ready work at that receive timestamp is drained. A
+command submitted from either callback uses the existing arrival and
+matching scheduler. Commands and later receipts keep their own clocks.
+The default keeps the original delivery schedule. The native factory reports
+its supported policies before an opt-in owner is constructed, and the stream
+checkpoint binds the selected policy in the driver identity.
+
+The exact `/112` control committed position changes +10, −4 and −6 at 5,
+10 and 15. Its three callbacks at receive clock 18 all saw the final received
+view, and only the first exposed new report IDs. The candidate preserved those
+physical postings under both policies. Sequential callbacks at 18 saw one
+new fill each and known positions 10, 6 and 0. The sealed policy delivered
+one callback with all three report IDs and position 0. Moving the third
+receive clock to 19 left the sealed snapshot at 18 with two IDs and position
+6. A command submitted at publication could fill only on the later eligible
+opportunity in the modeled-arm control. The clock-16 checkpoint left all
+three receipts pending. Cold append delivered them once, a pending callback
+restored at the same event, and a different requested policy was refused.
+
+The offline native candidate uses the `/112` source base with the OMA delta.
+Build took 110.987 seconds with peak group RSS 1,361,207,296 bytes and
+326,086,656 bytes of compiler scratch. Build cleanup observed +291,741,696
+free bytes after rechecking 614 files. Source passed 571 tests and the exact
+predecessor passed three controls, including refusal before construction on
+public and stream routes. Source cleanup observed +57,053,184 free bytes
+after 175 host checks and rehashing 633 files. Four failed attempts remain
+sealed as the original fixture, `/112` red oracle, compile and Python adapter
+failures. [Native build, source and predecessor receipt](oma-06-feedback-delivery-source.json)
+
+`OMA-06/feedback/parallel-owner` remains an integration check. Q121's current
+receipt work and this delta touch six of the same files. The in-memory
+three-way text check was clean against that snapshot. Q121 retains booked and
+received native lifecycle ownership. OMA owns delivery-policy conformance and
+RI owns the dependent read-side claims. After an authorized integration,
+rerun terminal receipt, detached append, restore, account projections and
+callback provenance on the exact combined artifact. `OMA-06/feedback/installed`
+requires both clean core-wheel roles on this candidate. The broader
+producer and fidelity gates remain tied to their specific BAR1M/profile tuples.

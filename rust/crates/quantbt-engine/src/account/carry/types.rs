@@ -10,6 +10,15 @@ pub const FUNDING_ENTITLEMENT_HISTORY_SCHEMA_V1: u32 = 1;
 pub const FINANCIAL_FX_INVALIDATION_SCHEMA_V1: u32 = 1;
 pub const CARRY_OPERATION_BASE: u64 = 1 << 62;
 
+/// Publication semantics for the existing financial strategy callback.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum OrderFeedbackDeliveryV1 {
+    #[default]
+    Legacy,
+    Sequential,
+    SealedBatch,
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 #[derive(serde::Serialize, serde::Deserialize)]
 pub enum RateLawV1 {

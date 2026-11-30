@@ -8,6 +8,7 @@ impl CarrySessionV1 {
         &mut self,
         event: &CarryEventV1,
         action: &OrderActionV1,
+        delivery: OrderFeedbackDeliveryV1,
     ) -> FinancialResult<()> {
         self.preflight_order_frontier(action)?;
         self.guard_bar_controller_action(action)?;
@@ -75,19 +76,7 @@ impl CarrySessionV1 {
                 self.check_algorithm_definition(&definition.binding)?;
                 self.replace_order_definition(event, definition, *price_tick_multiple)?;
             }
-            OrderActionV1::Decision { decision_id } => {
-                let order = self
-                    .order_execution
-                    .as_mut()
-                    .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
-                if order.callback_failed {
-                    return Err(FinancialErrorV1::Poisoned);
-                }
-                order.last_decision =
-                    Some((*decision_id, event.available_at.max(event.received_at)));
-                order.last_decision_event = Some(event.event_id);
-                order.paused_for_callback = self.order_callbacks;
-            }
+            OrderActionV1::Decision { decision_id } => self.record_order_decision(event, *decision_id)?,
             OrderActionV1::CommandArrival(command) => self.order_command_arrival(event, command)?,
             OrderActionV1::ConfigureLiquidity(spec) => self.configure_liquidity(spec)?,
             OrderActionV1::ConfigureAlgorithms(specs) => self.configure_algorithms(event, specs)?,
@@ -169,33 +158,11 @@ impl CarrySessionV1 {
             }
             OrderActionV1::Feedback { report_id } => {
                 self.receive_order_report(*report_id, event)?;
-                if self.order_callbacks {
-                    self.schedule_order_actions(
-                        crate::session::causal_clock::ActorV1::Client,
-                        event.event_id,
-                        vec![(
-                            OrderActionV1::Decision {
-                                decision_id: event.event_id,
-                            },
-                            super::metadata::event_times(event),
-                        )],
-                    )?;
-                }
+                self.wake_for_order_receipt(event, delivery)?;
             }
             OrderActionV1::AccountFeedback { report_id } => {
                 self.receive_account_report(*report_id, event)?;
-                if self.order_callbacks {
-                    self.schedule_order_actions(
-                        crate::session::causal_clock::ActorV1::Client,
-                        event.event_id,
-                        vec![(
-                            OrderActionV1::Decision {
-                                decision_id: event.event_id,
-                            },
-                            super::metadata::event_times(event),
-                        )],
-                    )?;
-                }
+                self.wake_for_order_receipt(event, delivery)?;
             }
             OrderActionV1::ObservedReport {
                 report,
@@ -211,6 +178,36 @@ impl CarrySessionV1 {
         self.capture_report_frontier(event, action)?;
         self.report.visited += 1;
         self.report.last_event = Some(event.event_id);
+        Ok(())
+    }
+
+    fn wake_for_order_receipt(
+        &mut self,
+        event: &CarryEventV1,
+        delivery: OrderFeedbackDeliveryV1,
+    ) -> FinancialResult<()> {
+        if !self.order_callbacks {
+            return Ok(());
+        }
+        if delivery != OrderFeedbackDeliveryV1::Legacy {
+            return self.record_order_decision(event, event.event_id);
+        }
+        self.schedule_order_actions(
+            crate::session::causal_clock::ActorV1::Client,
+            event.event_id,
+            vec![(OrderActionV1::Decision { decision_id: event.event_id }, super::metadata::event_times(event))],
+        )
+    }
+
+    fn record_order_decision(&mut self, event: &CarryEventV1, decision_id: u64) -> FinancialResult<()> {
+        let order = self.order_execution.as_mut()
+            .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
+        if order.callback_failed {
+            return Err(FinancialErrorV1::Poisoned);
+        }
+        order.last_decision = Some((decision_id, event.available_at.max(event.received_at)));
+        order.last_decision_event = Some(event.event_id);
+        order.paused_for_callback = self.order_callbacks;
         Ok(())
     }
 }

@@ -118,11 +118,17 @@ impl CarrySessionV1 {
     pub fn advance_financial_input_stream_v2(
         &mut self, stream: &FinancialInputStreamV2, cutoff: i64,
     ) -> FinancialResult<Option<crate::orders::execution_v1::OrderDecisionViewV1>> {
+        self.advance_financial_input_stream_with_feedback_v2(stream, cutoff, super::OrderFeedbackDeliveryV1::Legacy)
+    }
+
+    pub fn advance_financial_input_stream_with_feedback_v2(
+        &mut self, stream: &FinancialInputStreamV2, cutoff: i64, delivery: super::OrderFeedbackDeliveryV1,
+    ) -> FinancialResult<Option<crate::orders::execution_v1::OrderDecisionViewV1>> {
         self.validate_financial_input_stream_v2(stream)?;
         if cutoff > stream.horizon {
             return Err(invalid("financial stream advance exceeds admitted horizon"));
         }
-        if self.order_callbacks { self.advance_to_order_decision(cutoff) }
+        if self.order_callbacks { self.advance_to_order_decision_with_feedback(cutoff, delivery) }
         else { self.advance_through(cutoff)?; Ok(None) }
     }
 

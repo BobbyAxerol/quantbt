@@ -2588,6 +2588,7 @@ class QuantBTEndpoint:
         venue_binding=None,
         information_view=None,
         strategy_margin_plan=None,
+        feedback_policy=None,
     ):
         """
         Run the configured backtest and store the result.
@@ -2627,6 +2628,11 @@ class QuantBTEndpoint:
             Optional exact ``InformationViewV1`` on native-currency strategy
             callbacks only. Each query is bound to received time; supplying a
             view does not schedule a new observation or authenticate its source.
+        feedback_policy:
+            Optional ``SEQUENTIAL_FEEDBACK`` or ``SEALED_BATCH_FEEDBACK`` on
+            isolated native-currency strategy callbacks. Sequential delivers
+            each eligible order or account report. Sealed delivery publishes
+            the eligible same-clock view before consuming the next timestamp.
         """
         mode = self.config.mode.lower().strip()
         _validate_native_order_ambiguity_config(self.config)
@@ -2637,7 +2643,7 @@ class QuantBTEndpoint:
                     funding_event_timestamps, funding_event_rates, fill_replay, funding_replay,
                     underlying, hedge_policy, net_option_delta, settlement_events, conversion_rates,
                     prepared_cache, prepared_market, prepared_instruments, meta_history, financial_request,
-                    outcome_plan, venue_binding, information_view)) or calendar_contract != 'legacy_v1':
+                    outcome_plan, venue_binding, information_view, feedback_policy)) or calendar_contract != 'legacy_v1':
                 raise ValueError('strategy margin accepts only data, symbols, explicit order_commands and its typed plan')
             if any(self.config.metadata.get(key) is not None for key in
                    ('financial_contract', 'event_accounting_backend', 'fill_replay_accounting_backend')):
@@ -2663,6 +2669,10 @@ class QuantBTEndpoint:
                 or self.config.metadata.get("financial_family_spec") is not None
                 or self.config.metadata.get("financial_order_input_mode") != "strategy"):
             raise ValueError("information_view requires isolated native-currency strategy callbacks, not static/family/WFO/bar execution")
+        if feedback_policy is not None and (not financial_orders
+                or self.config.metadata.get("financial_family_spec") is not None
+                or self.config.metadata.get("financial_order_input_mode") != "strategy"):
+            raise ValueError("feedback_policy requires isolated native-currency strategy callbacks")
         if financial_orders:
             if outcome_plan is not None and self.config.metadata.get("financial_family_spec") is not None:
                 raise ValueError("outcome_plan requires a single explicit native request")
@@ -2686,7 +2696,8 @@ class QuantBTEndpoint:
                 self.result = run_native_financial_orders(financial_request, strategy=strategy,
                     input_mode=self.config.metadata["financial_order_input_mode"], report_level=self.config.report_level,
                     venue_binding=venue_binding,
-                    **({"information_view": information_view} if information_view is not None else {}))
+                    **({"information_view": information_view} if information_view is not None else {}),
+                    **({"feedback_policy": feedback_policy} if feedback_policy is not None else {}))
             self.result = bind_financial_action(self.result, action_before)
             return self.result
         if financial_request is not None or financial_backend:
