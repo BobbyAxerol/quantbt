@@ -554,3 +554,11 @@ fee-bearing transfer chain crosses three owners and retains the actual
 fee payer, currency, inherited FX and receipt frontier. The tested
 isolated and pooled cross cases reconcile the post-restore conversions.
 [Report](IMPORTED_V6_TRANSFER_FX_FEES_REPORT.md) and [result](imported_transfer_fx_fees_result.json).
+
+### Native V6 rounded-zero funding completion /100
+
+The named physical accounts keep their past funding entitlement open up to
+its actual discharge. The isolated and pooled-cross controls reconcile the
+closing clock, scoped denominator and full native funding counts across
+initial payment, rate correction and durable restore.
+[Report](NATIVE_V6_FUNDING_COMPLETION_REPORT.md) and [result](native_v6_funding_completion_result.json).

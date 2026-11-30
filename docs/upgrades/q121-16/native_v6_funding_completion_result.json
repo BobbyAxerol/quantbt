@@ -1,0 +1,193 @@
+{
+  "base_commit": "2e93c71b02c237f56b262c8153584aa3e17d4813",
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "3d70010574797c86de4aafeb6ded944e7aa461a23f88e6055f8b4fda8c5ab343",
+  "cold_readback": {
+    "core_wheel_sha256": "cb3227ad64634485bd38f6ced5f425f904f06e488c108d71a79f119e2fd06b48",
+    "native_elf_sha256": "eea191cfdfa4d54ba3fbde4e7a93783b331fe83e2d1a8cd73f0762621e2c306c",
+    "pid": 1460178,
+    "role": "sdist-wheel",
+    "rows": {
+      "isolated-23": {
+        "capture_horizon": 23,
+        "closed_at": [
+          24,
+          31
+        ],
+        "new_position_fills": 0,
+        "new_receipts": [
+          31
+        ],
+        "original_payment_dispatched": false,
+        "payment": {
+          "actor": "Exchange",
+          "at_ns": 24,
+          "available_at": 24,
+          "dispatch_ordinal": 22,
+          "economic_at": 24,
+          "event_id": 1002,
+          "microstep": 0,
+          "phase": "Scheduled",
+          "received_at": 30,
+          "role": "other",
+          "row": 21,
+          "source_id": 1002,
+          "source_sequence": 0
+        },
+        "raw_sha256": "8d713ec008fe43493ab02e721cad3d933e01580af989287486e66792d51ec2ef",
+        "scoped_counts": [
+          2.0,
+          0.0,
+          5.0,
+          0.5
+        ],
+        "stored_sha256": "48b6bd210903b3534960b01662c6ebaf91ffa27b043c07a13ab649180a5b54a5"
+      },
+      "isolated-24": {
+        "capture_horizon": 24,
+        "closed_at": [
+          24,
+          31
+        ],
+        "new_position_fills": 0,
+        "new_receipts": [
+          31
+        ],
+        "original_payment_dispatched": true,
+        "payment": {
+          "actor": "Exchange",
+          "at_ns": 24,
+          "available_at": 24,
+          "dispatch_ordinal": 22,
+          "economic_at": 24,
+          "event_id": 1002,
+          "microstep": 0,
+          "phase": "Scheduled",
+          "received_at": 30,
+          "role": "other",
+          "row": 21,
+          "source_id": 1002,
+          "source_sequence": 0
+        },
+        "raw_sha256": "6f7667ba9482c97cf40aa8391b51c5d179d468a5fd9bf4fc63ac6b86e92e6fd0",
+        "scoped_counts": [
+          2.0,
+          0.0,
+          5.0,
+          0.5
+        ],
+        "stored_sha256": "7de801e52ffd2705b39b768207cc1a87fcb1858b05ae36da3a73b62df8ee70de"
+      },
+      "pooled-cross-23": {
+        "capture_horizon": 23,
+        "closed_at": [
+          24,
+          31
+        ],
+        "new_position_fills": 0,
+        "new_receipts": [
+          31
+        ],
+        "original_payment_dispatched": false,
+        "payment": {
+          "actor": "Exchange",
+          "at_ns": 24,
+          "available_at": 24,
+          "dispatch_ordinal": 22,
+          "economic_at": 24,
+          "event_id": 1002,
+          "microstep": 0,
+          "phase": "Scheduled",
+          "received_at": 30,
+          "role": "other",
+          "row": 21,
+          "source_id": 1002,
+          "source_sequence": 0
+        },
+        "raw_sha256": "0927479a900f98fa367c247c728034018a5a8bc1c090ed4ffa8e24a62b295aab",
+        "scoped_counts": [
+          2.0,
+          0.0,
+          5.0,
+          0.5
+        ],
+        "stored_sha256": "e6344f0f23ba9f127747b63b98c03b240c4495271690010aae064e864f7029d3"
+      },
+      "pooled-cross-24": {
+        "capture_horizon": 24,
+        "closed_at": [
+          24,
+          31
+        ],
+        "new_position_fills": 0,
+        "new_receipts": [
+          31
+        ],
+        "original_payment_dispatched": true,
+        "payment": {
+          "actor": "Exchange",
+          "at_ns": 24,
+          "available_at": 24,
+          "dispatch_ordinal": 22,
+          "economic_at": 24,
+          "event_id": 1002,
+          "microstep": 0,
+          "phase": "Scheduled",
+          "received_at": 30,
+          "role": "other",
+          "row": 21,
+          "source_id": 1002,
+          "source_sequence": 0
+        },
+        "raw_sha256": "c4d2047f7151356ee84ec67f77b7994590e27028e682666162b5e3e73287ea3a",
+        "scoped_counts": [
+          2.0,
+          0.0,
+          5.0,
+          0.5
+        ],
+        "stored_sha256": "c43e500d4801b765a069bcef5cd5cda0f10e198b1ec4dd069722e25c2be1b53b"
+      }
+    },
+    "scratch_absent": true
+  },
+  "controls": {
+    "correction_client_receipt_at": 33,
+    "funding_zero_dispatch_at": 24,
+    "initial_exit_receipt_at": 14,
+    "monetary_funding_client_receipt_at": 30,
+    "native_obligation_pending_at": 23,
+    "separate_action_complete_at": 31,
+    "zero_funding_scope": {
+      "closed_count": 2,
+      "end": 35,
+      "fees": 5,
+      "net_pnl": 0,
+      "start": 24,
+      "win_rate": 0.5
+    }
+  },
+  "core_sdist_sha256": "9b33ff27ed6552761a312a506d2a6325aeabcfb567cbc56da6c25211212d6d2f",
+  "core_wheel_sha256": "cb3227ad64634485bd38f6ced5f425f904f06e488c108d71a79f119e2fd06b48",
+  "junit_sha256": {
+    "direct-wheel": "9085fc36b77b8ba6630e153591901754d53b02d45bc25df24a5ec9a95cfe5707",
+    "green": "97799ace3992ebdce45105e0913835c8d6582b97fbf1684c692fea562763a26e",
+    "sdist-wheel": "02d3e887416785fbb2765ede246282b419db8ef01ec617ccbfe48abc0a3bff37"
+  },
+  "native_elf_sha256": "eea191cfdfa4d54ba3fbde4e7a93783b331fe83e2d1a8cd73f0762621e2c306c",
+  "native_wheel_sha256": "fda5ef5920e6b6ea4f36cec6dab0178bdccbeaaadd31463e91877a4ec34018b1",
+  "phase_16_7": "OPEN",
+  "phase_16_8": "OPEN",
+  "predecessor_tests": {
+    "failed_at_completion_clock": 8,
+    "junit_sha256": "fa4b705390203049aeda611d534bfbbde0eb6e0281723423385cd61516e1ce8a",
+    "passed": 4
+  },
+  "qualified_tests": {
+    "direct-wheel": 12,
+    "green": 72,
+    "sdist-wheel": 12
+  },
+  "status": "SCOPED_NATIVE_V6_ROUNDED_ZERO_FUNDING_COMPLETION_PASS",
+  "whole_requested_program_complete": false
+}

@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native V6 rounded-zero funding completion /100.**
+Use exchange dispatch for a paid entitlement with zero original booking.
+Keep actual client receipt gating when native funding posts money. Verify
+the scoped closed-action population and checkpoint restore on both margin
+laws with independent original and corrected funding controls.
+[Report](../docs/upgrades/q121-16/NATIVE_V6_FUNDING_COMPLETION_REPORT.md)
+and [result](../docs/upgrades/q121-16/native_v6_funding_completion_result.json).
+
 **Imported native V6 transfer FX fees /99.**
 Retain the sender's actual charges, original FX observations and shared
 receipt through initiation, partial settlement and residual return across

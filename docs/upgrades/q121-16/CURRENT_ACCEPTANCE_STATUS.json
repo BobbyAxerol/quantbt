@@ -11992,6 +11992,19 @@
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
+  "native_v6_rounded_zero_funding_completion": {
+    "core_sdist_sha256": "9b33ff27ed6552761a312a506d2a6325aeabcfb567cbc56da6c25211212d6d2f",
+    "core_wheel_sha256": "cb3227ad64634485bd38f6ced5f425f904f06e488c108d71a79f119e2fd06b48",
+    "full_inherited_custody_passed": false,
+    "native_elf_sha256": "eea191cfdfa4d54ba3fbde4e7a93783b331fe83e2d1a8cd73f0762621e2c306c",
+    "native_wheel_sha256": "fda5ef5920e6b6ea4f36cec6dab0178bdccbeaaadd31463e91877a4ec34018b1",
+    "report": "docs/upgrades/q121-16/NATIVE_V6_FUNDING_COMPLETION_REPORT.md",
+    "result": "docs/upgrades/q121-16/native_v6_funding_completion_result.json",
+    "result_sha256": "83130ec16cb06d8c6cb5e36cffe527ab87f71f74c9a596abd68052a34905b9e0",
+    "scope": "SCOPED_NATIVE_V6_ROUNDED_ZERO_FUNDING_COMPLETION_PASS",
+    "terminal_required": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/zero-funding-action-clock-100/exit-custody.json",
+    "whole_requested_program_complete": false
+  },
   "native_working_trigger": {
     "accepted_complete_returns": 6,
     "base_commit": "ac2bbc19d78fc61d1355c2edd90eccffb87dcf89",

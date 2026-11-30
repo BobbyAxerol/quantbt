@@ -1,5 +1,18 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native V6 rounded-zero funding completion /100
+
+Regenerate affected V6 closed-action reports on the updated core with the
+existing native artifact. A zero-booking funding payment can move the
+action's completion into a later reporting window. The reporting identity
+binds the native discharge event. For this case the existing
+`terminal_receipt_dispatch_sequence` field carries the ordered completion
+sequence derived from that exchange dispatch. Checkpoints retain their
+existing format. For an affected V6 imported history, regenerate the sealed
+receipt prefix from the original retained native results before qualifying a
+new imported owner. A previously sealed prefix can retain the earlier clock.
+[Report](NATIVE_V6_FUNDING_COMPLETION_REPORT.md) and [result](native_v6_funding_completion_result.json).
+
 ## Imported native V6 transfer FX fees /99
 
 Use the updated core with the existing native V6 artifact. Supply explicit

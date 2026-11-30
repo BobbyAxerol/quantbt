@@ -1,4 +1,4 @@
-"""Join actual client receipt dispatch to the native action's physical owner."""
+"""Join native action completion evidence to its physical owner."""
 from dataclasses import dataclass, field
 from hashlib import sha256
 
@@ -96,7 +96,7 @@ def imported_receipts(metadata, segments):
 
 
 def combine_action_receipts(segments):
-    """Carry terminal client knowledge across independently dispatched clocks."""
+    """Carry completion evidence across independently dispatched clocks."""
     last = segments[-1]
     terminal = {}
     for index, segment in enumerate(segments):
@@ -264,6 +264,36 @@ def _product_close_roots(pages, clock, events):
     return exits
 
 
+def _unposted_funding_discharges(pages, events, accounts, account_receipt_sources):
+    """Find paid entitlements whose original payment produced no client receipt."""
+    if 'carry.funding_payments' not in pages.metadata()['sections']:
+        return {}
+    payments = [row for row in pages.rows('carry.funding_payments')
+                if row['payment_id'] not in account_receipt_sources]
+    if not payments:
+        return {}
+    entitlements = {row['entitlement_id']: row for row in pages.rows('carry.entitlements')}
+    monetary_funding = {row['correlation_id'] for row in pages.rows('account.operations')
+                        if row['parent_row'] is None and row['kind'] == 'SettledCashflow'
+                        and row['channel'] == 'Funding' and row['count']}
+    discharges = {}
+    for payment in payments:
+        identity, entitlement_id = payment['payment_id'], payment['entitlement']
+        entitlement, boundary = entitlements.get(entitlement_id), events.get(entitlement_id)
+        event = events.get(identity)
+        require(entitlement is not None and entitlement['paid'] and entitlement['account'] in accounts
+                and boundary is not None and boundary['role'] == 'funding_entitlement'
+                and event is not None and (event['actor'], event['phase'], event['role']) == ('Exchange', 'Scheduled', 'other')
+                and boundary['dispatch_ordinal'] < event['dispatch_ordinal'],
+                'funding discharge lacks its paid entitlement and actual exchange dispatch')
+        # The payment row stores the current vintage. A later revision can post
+        # cash even when the original payment had nothing to book.
+        require(identity not in monetary_funding and (payment['amount'] == 0 or payment['revision'] > 0),
+                'monetary funding payment lacks its native account receipt')
+        discharges[identity] = (entitlement['account'], event['at_ns'], event['dispatch_ordinal'])
+    return discharges
+
+
 def collect_action_receipts(result, executed, pages, accounts):
     reader = getattr(result.native, 'financial_action_receipt_frontier_v1', None)
     clock = result.metadata.get(METADATA_KEY)
@@ -305,6 +335,7 @@ def collect_action_receipts(result, executed, pages, accounts):
     received_exits = set()
     seen_monetary = set()
     seen_transfers = set()
+    account_receipt_sources = set()
     delivered_account_reports = 0
     for row in rows:
         require(type(row) is tuple and len(row) == len(_COLUMNS), 'exact native receipt row required')
@@ -326,6 +357,8 @@ def collect_action_receipts(result, executed, pages, accounts):
             seen_transfers.add(cause)
         seen.add(event_id)
         report_keys.add(report_key)
+        if order_id is None:
+            account_receipt_sources.add(cause)
         monetary = roots.get(cause)
         if monetary is not None:
             require(cause not in seen_monetary and monetary[:2] == (order_id, account),
@@ -357,6 +390,12 @@ def collect_action_receipts(result, executed, pages, accounts):
         authority.append(['raw_position_exit_v1', sorted(direct_exits.items())])
     if transfers:
         authority.append(['raw_transfer_receipt_owners_v1', sorted(transfers.items())])
+    discharges = _unposted_funding_discharges(pages, events, pending, account_receipt_sources)
+    if discharges:
+        authority.append(['unposted_funding_discharge_v1', sorted(discharges.items())])
+        for account, at, dispatch in discharges.values():
+            stamp = at, dispatch
+            latest[account] = max(latest.get(account, stamp), stamp)
     return ActionReceipts(sha256(_encode(authority)).hexdigest(),
                           tuple((a, tuple(events)) for a, events in sorted(pending.items())),
                           tuple((a, *value) for a, value in sorted(latest.items())),

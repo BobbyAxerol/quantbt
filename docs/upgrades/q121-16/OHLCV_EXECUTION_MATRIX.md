@@ -1,5 +1,14 @@
 # Current OHLCV execution and reporting matrix
 
+## Native V6 rounded-zero funding completion /100
+
+The explicit native recorded-orders audit profile requires an original
+monetary exit receipt plus completion of the action's other obligations.
+A rounded-zero funding payment supplies its native exchange dispatch as
+discharge evidence. A monetary funding payment uses its actual client
+receipt. The cases exercise isolated and pooled cross.
+[Report](NATIVE_V6_FUNDING_COMPLETION_REPORT.md) and [result](native_v6_funding_completion_result.json).
+
 ## Imported native V6 transfer FX fees /99
 
 The audited disjoint physical actions accept native transfer fees on

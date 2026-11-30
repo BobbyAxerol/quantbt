@@ -1,5 +1,13 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native V6 rounded-zero funding completion /100
+
+The native recorded-orders V6 action reducer uses the actual exchange
+dispatch when a funding payment discharges an entitlement without a cash
+posting or client receipt. The isolated and pooled-cross controls cover
+scoped closed-action PnL, fees, win rate and durable restore.
+[Report](NATIVE_V6_FUNDING_COMPLETION_REPORT.md) and [result](native_v6_funding_completion_result.json).
+
 ## Imported native V6 transfer FX fees /99
 
 V6 retains the native sender, currency, charge and actual receipt for each
