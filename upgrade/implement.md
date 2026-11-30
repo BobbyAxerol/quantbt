@@ -68055,6 +68055,21 @@ the final tuple and delivery gates remain open.
 [Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-107.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-107.json)
 
+**Phase 1 /107 guide and source binding exit.** The exact
+`6ece518` candidate binds 47 definitions across 29 guide modules
+to 31 operations, 40 V1.1 rows and 16 archived findings. Six
+recorded-interface definitions span the four /107 Python files,
+including the two additional report and envelope modules. The
+recorded stream checks the capability before creating its native
+owner and the envelope declares it for a revised cumulative report.
+RI reverified the exact 16 schema and four negotiation cases in
+the source and both installed receipts, plus the current/predecessor
+descriptor dispositions. All 16 input pins match with zero staging.
+Q121 owns the schema, lifecycle and reporting semantics. RI owns
+the guide mapping and reader. The A01/A04/A06 original witnesses,
+full `INT-02` and `V11-01`, and final 29 signoffs remain open.
+[Binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-107.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
