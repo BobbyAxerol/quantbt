@@ -4,11 +4,14 @@ use pyo3::prelude::*;
 use quantbt_domain::ids::TimestampNs;
 use quantbt_engine::{
     account::native_currency::FinancialOperationKindV1,
-    orders::{execution_v1::OrderActionV1, lifecycle_v1::*},
+    orders::{execution_v1::{OrderActionV1, RecordedCorrectionGroupV1, RecordedCorrectionMemberV1}, lifecycle_v1::*},
     session::causal_clock::EventTimesV1,
 };
 
 pub(super) fn action(row: &Bound<'_, PyAny>, mode: ReportModeV1) -> PyResult<OrderActionV1> {
+    if optional_attr(row, "members")?.is_some() {
+        return correction_group(row, mode);
+    }
     let schema = unsigned(row, "schema_version")?;
     if !matches!(schema, 1 | 2) {
         return Err(error("unsupported recorded report schema_version"));
@@ -87,4 +90,46 @@ pub(super) fn action(row: &Bound<'_, PyAny>, mode: ReportModeV1) -> PyResult<Ord
         admission,
         operation,
     })
+}
+
+fn correction_group(row: &Bound<'_, PyAny>, mode: ReportModeV1) -> PyResult<OrderActionV1> {
+    if unsigned(row, "schema_version")? != 1 || mode != ReportModeV1::Cumulative
+        || text(row, "mode")? != "cumulative"
+    {
+        return Err(error("recorded correction group requires cumulative source schema"));
+    }
+    let available = TimestampNs(signed(row, "available_at")?);
+    let received = TimestampNs(signed(row, "received_at")?);
+    let mut members = Vec::new();
+    for member in rows(row, "members", 4096)? {
+        let value = ExecutionValueV1::Cumulative {
+            sequence: unsigned(&member, "cumulative_sequence")?,
+            quantity: bounded(&member, "quantity_lots", 0, i64::MAX as u64)?,
+        };
+        let operation = crate::financial_request::operation(&member.getattr("operation")?, 0)?;
+        guards::operation(&operation, 0)?;
+        members.push(RecordedCorrectionMemberV1 {
+            previous: ReportIdV1(unsigned(&member, "previous_report_id")?),
+            report: ExecutionReportV1 {
+                order: OrderIdV1(bounded(&member, "order_id", 0, i64::MAX as u64)?),
+                id: ReportIdV1(unsigned(&member, "report_id")?),
+                revision: ReportRevisionV1(small(&member, "report_revision")?),
+                order_revision: OrderRevisionIdV1(unsigned(&member, "order_revision_id")?),
+                times: EventTimesV1 { economic: TimestampNs(signed(&member, "economic_at")?), available, received },
+                economic_ordinal: None,
+                value,
+            },
+            operation,
+        });
+    }
+    if members.len() < 2 {
+        return Err(error("recorded correction group requires several members"));
+    }
+    Ok(OrderActionV1::ObservedCorrectionGroup(RecordedCorrectionGroupV1 {
+        frontier: CumulativeCorrectionFrontierV1 {
+            through: ReportIdV1(unsigned(row, "through_report_id")?),
+            quantity: bounded(row, "through_quantity_lots", 0, i64::MAX as u64)?,
+        },
+        members,
+    }))
 }

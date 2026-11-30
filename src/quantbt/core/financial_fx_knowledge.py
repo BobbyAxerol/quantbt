@@ -8,6 +8,7 @@ from .financial_fx_source import FinancialActionFxSourceV1
 from .financial_action_cash import require
 from .financial_action_plan import FinancialActionPlanV3
 from .financial_replay import FinancialPrice
+from .order_recorded import recorded_fill_rows
 from .order_risk_observations import validate_recorded_order_risk_continuity
 from .outcome_source import OutcomeUnavailable
 
@@ -33,7 +34,7 @@ class FinancialFxKnowledgeV1:
         self.recorded_spot_reports = {}
         self.original_spot_fees = {}
         if bundle is not None:
-            for report in bundle.recorded_reports:
+            for report in recorded_fill_rows(bundle.recorded_reports):
                 fact = report.operation
                 if report.report_revision == 0 and fact is not None and fact.kind == 'spot_fill':
                     self.recorded_spot_reports.setdefault((report.order_id, report.report_id), []).append(report)

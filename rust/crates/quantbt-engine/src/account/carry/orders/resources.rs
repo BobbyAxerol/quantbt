@@ -25,14 +25,30 @@ impl CarrySessionV1 {
         event: &CarryEventV1,
         prefix: &[FinancialOperationV1],
     ) -> FinancialResult<Vec<ResourceAmountV1>> {
+        self.order_required_resources_at_prefix(order, event, prefix, false)
+    }
+
+    pub(super) fn order_required_resources_after_group(
+        &self, order: &NativeOrderV1, event: &CarryEventV1, corrections: &[FinancialOperationV1],
+    ) -> FinancialResult<Vec<ResourceAmountV1>> {
+        self.order_required_resources_at_prefix(order, event, corrections, true)
+    }
+
+    fn order_required_resources_at_prefix(
+        &self, order: &NativeOrderV1, event: &CarryEventV1, prefix: &[FinancialOperationV1], grouped: bool,
+    ) -> FinancialResult<Vec<ResourceAmountV1>> {
         let binding = self.effective_order_binding(order)?;
         let ticks = order.reserve_price_ticks;
         let mut worst = std::collections::BTreeMap::new();
-        let preview = self.account.preview_batch(
+        let preview = if grouped {
+            self.account.preview_correction_group(prefix, &[], FinancialFaultV1::None)?
+        } else {
+            self.account.preview_batch(
                 prefix,
                 FinancialAdmissionV1::RecordedFact,
                 FinancialFaultV1::None,
-            )?;
+            )?
+        };
         let before = preview.effects(&self.account)?;
         let spot_reduction = self.spot_order_reduction_capacity(order, Some((&preview, &before)))?;
         let projected_position = match binding.kind {
@@ -126,13 +142,15 @@ impl CarrySessionV1 {
             }
             // RecordedFact is a noncommitting calculation here: the proposed
             // reservation below still has to pass ModelProposal spendability.
-            let mut operations = prefix.to_vec();
-            operations.push(op);
-            let preview = self.account.preview_batch(
-                &operations,
-                FinancialAdmissionV1::RecordedFact,
-                FinancialFaultV1::None,
-            )?;
+            let preview = if grouped {
+                self.account.probe_after_correction_group(prefix, op)?
+            } else {
+                let mut operations = prefix.to_vec();
+                operations.push(op);
+                self.account.preview_batch(
+                    &operations, FinancialAdmissionV1::RecordedFact, FinancialFaultV1::None,
+                )?
+            };
             let mut effects = preview.effects(&self.account)?;
             // A suffix can bring a touched balance back to its original value;
             // the whole preview then omits it. Restore that key before taking

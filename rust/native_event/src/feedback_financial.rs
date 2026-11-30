@@ -65,7 +65,8 @@ impl FinancialFeedbackOwner {
         }
         let horizon = native.valuation.as_of;
         let recorded_reports = recorded_order_risk || carry.as_ref().is_some_and(|bundle| bundle.events.iter().any(|row|
-            matches!(&row.action, CarryActionV1::Order(OrderActionV1::ObservedReport { .. }))));
+            matches!(&row.action, CarryActionV1::Order(OrderActionV1::ObservedReport { .. }
+                | OrderActionV1::ObservedCorrectionGroup(_)))));
         let recorded_algorithms = recorded_reports && carry.as_ref().is_some_and(|bundle| bundle.events.iter().any(|row|
             matches!(&row.action, CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(_)))));
         let (recorded_reports,recorded_algorithms)=if let Some(source)=stream_source {

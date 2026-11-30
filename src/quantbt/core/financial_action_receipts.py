@@ -176,6 +176,7 @@ def _recorded_roots(pages, clock):
     recorded = {root['operation_id']: root for root in clock.roots() if root['binding'] == 'RECORDED_REPORT'}
     require(linked.keys() == recorded.keys(), 'native order links and recorded causal roots differ')
     owners = {}
+    explicit_causes = set()
     for identity, root in recorded.items():
         fact = by_id[identity]
         order_id = linked[identity]
@@ -194,7 +195,12 @@ def _recorded_roots(pages, clock):
                     and replacement['instrument'] == original['instrument'],
                     'recorded correction replacement has different physical ownership')
         event_id = root['event_id']
-        require(event_id not in owners, 'recorded event has ambiguous monetary roots')
+        if event_id in owners:
+            require(owners[event_id] == (order_id, account, 'Correction') and fact['kind'] == 'Correction'
+                    and event_id in explicit_causes and fact['causation_id'] == event_id,
+                    'recorded event has ambiguous monetary roots')
+        if fact['causation_id'] == event_id:
+            explicit_causes.add(event_id)
         owners[event_id] = (order_id, account, fact['kind'])
     return owners
 

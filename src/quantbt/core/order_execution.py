@@ -24,7 +24,8 @@ if TYPE_CHECKING:
     from .liquidity_execution import LiquidityExecutionBundle
     from .risk import RiskRequest
     from .order_execution_rules import OrderExecutionFeeProfile, OrderExecutionDefinition
-    from .order_recorded import OrderExecutionRecordedReport, OrderExecutionRecordedRestatementV2
+    from .order_recorded import (OrderExecutionRecordedCorrectionGroupV1, OrderExecutionRecordedReport,
+                                 OrderExecutionRecordedRestatementV2)
     from .order_risk_observations import OrderRiskObservationPlan, OrderRiskObservationPlanV2, RecordedOrderRiskObservationPlanV1
     from .order_business import OrderBusinessResponsePlan
 
@@ -354,7 +355,8 @@ class OrderExecutionBundle:
     liquidity_bundle: LiquidityExecutionBundle | None = None
     algorithm_bundle: ExecutionAlgorithmBundle | ExecutionAlgorithmBundleV2 | None = None
     package_bundle: PackageExecutionBundle | PackageExecutionBundleV2 | None = None
-    recorded_reports: tuple[OrderExecutionRecordedReport | OrderExecutionRecordedRestatementV2, ...] = ()
+    recorded_reports: tuple[OrderExecutionRecordedReport | OrderExecutionRecordedRestatementV2
+                            | OrderExecutionRecordedCorrectionGroupV1, ...] = ()
     business_response_plan: OrderBusinessResponsePlan | None = None
     schema_version: int = field(default=1, init=False)
 
@@ -362,7 +364,7 @@ class OrderExecutionBundle:
         from .order_algorithms import ExecutionAlgorithmBundle
         from .order_execution_rules import OrderExecutionFeeProfile, OrderExecutionDefinition
         from .liquidity_execution import LiquidityExecutionBundle
-        from .order_recorded import OrderExecutionRecordedReport
+        from .order_recorded import OrderExecutionRecordedCorrectionGroupV1, OrderExecutionRecordedReport
         from .order_risk_observations import risk_observation_capability
         from .order_business import OrderBusinessResponsePlan
         from .order_recorded_algorithms import validate_bundle as validate_recorded_bundle
@@ -372,7 +374,11 @@ class OrderExecutionBundle:
             if risk_observation_capability(self.risk_observation_plan) is None:
                 raise TypeError("risk_observation_plan must be an exact supported order-risk observation plan")
             self.risk_observation_plan.validate_bundle(self)
-        _tuple(self.recorded_reports, "recorded_reports", OrderExecutionRecordedReport)
+        if type(self.recorded_reports) is not tuple or any(
+            not isinstance(row, (OrderExecutionRecordedReport, OrderExecutionRecordedCorrectionGroupV1))
+            for row in self.recorded_reports
+        ):
+            raise TypeError("recorded_reports must be an immutable tuple of recorded source facts")
         validate_recorded_bundle(self)
         liquidity_events = ()
         algorithm_events = ()

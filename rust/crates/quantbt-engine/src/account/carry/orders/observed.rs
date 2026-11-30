@@ -2,6 +2,7 @@
 //! reconstructed fills. Source quantity notices alone cannot invent cash.
 mod binding;
 mod checkpoint;
+mod group;
 use super::metadata::order_error;
 use crate::{
     account::{carry::*, native_currency::*},

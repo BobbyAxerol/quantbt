@@ -182,16 +182,31 @@ pub enum ReportAdmissionV1 {
         through: ReportIdV1,
         through_quantity: u64,
     },
+    /// Membership of a single committed source group. The reducer reconstructs
+    /// all members together when reading the effective cumulative history.
+    AuthorizedCumulativeGroup {
+        previous: ReportIdV1,
+        first: ReportIdV1,
+        count: u16,
+        frontier: CumulativeCorrectionFrontierV1,
+    },
 }
 
 impl ReportAdmissionV1 {
     pub fn correction_target(self) -> Option<ReportIdV1> {
         match self {
             Self::AuthorizedCorrection { previous }
-            | Self::AuthorizedCumulativeRestatement { previous, .. } => Some(previous),
+            | Self::AuthorizedCumulativeRestatement { previous, .. }
+            | Self::AuthorizedCumulativeGroup { previous, .. } => Some(previous),
             Self::Original | Self::CumulativeConfirmation => None,
         }
     }
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct CumulativeCorrectionFrontierV1 {
+    pub through: ReportIdV1,
+    pub quantity: u64,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

@@ -23,6 +23,7 @@ RECORDED_FILLED_TERMINAL_CAPABILITY = "order_recorded_filled_terminal_frontier_v
 RECORDED_CUMULATIVE_CONFIRMATION_CAPABILITY = "order_recorded_cumulative_confirmation_v1"
 RECORDED_CUMULATIVE_WORKING_CORRECTION_CAPABILITY = "order_recorded_cumulative_working_correction_v1"
 RECORDED_CUMULATIVE_RESTATEMENT_CAPABILITY = "order_recorded_cumulative_restatement_v2"
+RECORDED_CORRECTION_GROUP_CAPABILITY = "order_recorded_correction_group_v1"
 MODELED_IMMEDIATE_MATCH_CAPABILITY = "order_modeled_immediate_match_frontier_v1"
 MODELED_OPPORTUNITY_ELIGIBILITY_CAPABILITY = "order_modeled_opportunity_eligibility_v1"
 MODELED_IMMEDIATE_MATCH_OWNERSHIP_CAPABILITY = "order_modeled_immediate_match_ownership_v1"
@@ -219,7 +220,7 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
             required_capabilities=(MODELED_PRICE_GRID_RESERVE_CAPABILITY,)), native)
     if orders is not None and (recorded_orders or any(op.kind == "correction" for op in request.operations)):
         from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
-        from .order_recorded import OrderExecutionRecordedRestatementV2
+        from .order_recorded import OrderExecutionRecordedCorrectionGroupV1, OrderExecutionRecordedRestatementV2
         # Runtime capability checks leave the original envelope and retained
         # request identities usable for historical audit and result readback.
         integrity_capabilities = ('order_revised_reduce_integrity_v1',)
@@ -238,6 +239,8 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
                 integrity_capabilities = (*integrity_capabilities, 'order_recorded_spot_reduce_integrity_v1')
             if any(type(report) is OrderExecutionRecordedRestatementV2 for report in orders.recorded_reports):
                 integrity_capabilities = (*integrity_capabilities, RECORDED_CUMULATIVE_RESTATEMENT_CAPABILITY)
+            if any(type(report) is OrderExecutionRecordedCorrectionGroupV1 for report in orders.recorded_reports):
+                integrity_capabilities = (*integrity_capabilities, RECORDED_CORRECTION_GROUP_CAPABILITY)
         require_native_boundary(BoundaryHandshakeV1(
             required_capabilities=integrity_capabilities), native)
 

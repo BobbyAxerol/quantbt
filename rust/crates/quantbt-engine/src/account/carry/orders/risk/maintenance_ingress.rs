@@ -64,7 +64,8 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                 | OrderActionV1::ConfigurePackages(_)
                 | OrderActionV1::ConfigurePackagesControlled { .. }
                 | OrderActionV1::Decision { .. }
-                | OrderActionV1::ObservedReport { .. },
+                | OrderActionV1::ObservedReport { .. }
+                | OrderActionV1::ObservedCorrectionGroup(_),
             ) | CarryActionV1::Product(_) => {
                 return invalid("maintenance IOC requires static modeled orders");
             }

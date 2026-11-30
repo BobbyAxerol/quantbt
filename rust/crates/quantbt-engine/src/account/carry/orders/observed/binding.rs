@@ -49,7 +49,8 @@ impl CarrySessionV1 {
                 )
             }
             ReportAdmissionV1::AuthorizedCorrection { previous }
-            | ReportAdmissionV1::AuthorizedCumulativeRestatement { previous, .. } => {
+            | ReportAdmissionV1::AuthorizedCumulativeRestatement { previous, .. }
+            | ReportAdmissionV1::AuthorizedCumulativeGroup { previous, .. } => {
                 let Some(Some((_, root))) = self
                     .order_execution
                     .as_ref()

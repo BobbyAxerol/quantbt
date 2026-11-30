@@ -144,6 +144,8 @@ class FinancialActionPlanV6:
                                   'funding_entitlement', 'funding_payment', 'funding_correction')
                      for row in component.carry_bundle.events)),
                  'V6 requires qualified cash, debt or transfer claims, ordinary native fills and supported carries')
+        from .order_recorded import recorded_fill_rows
+        reports = tuple(recorded_fill_rows(bundle.recorded_reports)) if bundle is not None else ()
         _require(bundle is not None and type(bundle.risk_observation_plan) is RecordedOrderRiskObservationPlanV1
                  and not (bundle.decision_times or bundle.business_response_plan or bundle.fee_profiles or bundle.definition_events)
                  and all(row.command.action == 'cancel'
@@ -154,7 +156,7 @@ class FinancialActionPlanV6:
                          if row.operation is None else
                          (row.operation.kind == 'position_fill' or row.operation.kind == 'correction'
                           and row.operation.replacement is not None and row.operation.replacement.kind == 'position_fill')
-                         for row in bundle.recorded_reports),
+                         for row in reports),
                  'V6 requires scheduled reduce-only placements, owned lot amendments or cancellations, and recorded linear exit facts')
         placements = {}
         for row in bundle.scheduled_commands:
@@ -173,7 +175,7 @@ class FinancialActionPlanV6:
             _require((bundle.scheduled_commands and bundle.recorded_reports)
                      or (has_expiry and not bundle.scheduled_commands and not bundle.recorded_reports),
                      'V6 requires recorded order exits or a dedicated linear expiry without order ingress')
-        if any(row.operation is not None and row.operation.kind == 'correction' for row in bundle.recorded_reports):
+        if any(row.operation is not None and row.operation.kind == 'correction' for row in reports):
             _require('order_recorded_working_linear_reduction_correction_v1' in request.handshake.required_capabilities,
                      'V6 recorded corrections require the native linear reduction correction capability')
 

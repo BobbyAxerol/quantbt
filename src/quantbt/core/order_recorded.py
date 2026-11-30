@@ -11,7 +11,8 @@ from typing import Literal
 from .financial_replay import FinancialOperation
 from .order_execution import _choice, _event, _integer, _I64_MAX
 
-__all__ = ["OrderExecutionRecordedReport", "OrderExecutionRecordedRestatementV2"]
+__all__ = ["OrderExecutionRecordedReport", "OrderExecutionRecordedRestatementV2",
+           "OrderExecutionRecordedCorrectionGroupV1", "OrderExecutionRecordedCorrectionMemberV1"]
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -96,3 +97,65 @@ class OrderExecutionRecordedRestatementV2(OrderExecutionRecordedReport):
         _integer(self.through_quantity_lots, "through_quantity_lots", high=_I64_MAX)
         if self.through_report_id in (self.previous_report_id, self.report_id):
             raise ValueError("restatement requires a distinct downstream report")
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class OrderExecutionRecordedCorrectionMemberV1:
+    order_id: int
+    report_id: int
+    order_revision_id: int
+    report_revision: int
+    previous_report_id: int
+    economic_at: int
+    cumulative_sequence: int
+    quantity_lots: int
+    operation: FinancialOperation
+
+    def __post_init__(self) -> None:
+        _integer(self.order_id, "order_id", high=_I64_MAX)
+        for name in ("report_id", "order_revision_id", "previous_report_id", "cumulative_sequence"):
+            _integer(getattr(self, name), name)
+        _integer(self.report_revision, "report_revision", 1, (1 << 32) - 1)
+        _integer(self.economic_at, "economic_at", -(1 << 63), _I64_MAX)
+        _integer(self.quantity_lots, "quantity_lots", high=_I64_MAX)
+        if type(self.operation) is not FinancialOperation or self.operation.kind != "correction":
+            raise ValueError("recorded correction member requires an explicit financial correction")
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class OrderExecutionRecordedCorrectionGroupV1:
+    """One source receipt for several cumulative fill corrections on one order."""
+
+    event_id: int
+    source_id: int
+    source_sequence: int
+    economic_at: int
+    available_at: int
+    received_at: int
+    through_report_id: int
+    through_quantity_lots: int
+    members: tuple[OrderExecutionRecordedCorrectionMemberV1, ...]
+    microstep: int = 0
+    mode: Literal["cumulative"] = field(default="cumulative", init=False)
+    schema_version: int = field(default=1, init=False)
+
+    def __post_init__(self) -> None:
+        _event(self)
+        _integer(self.through_report_id, "through_report_id")
+        _integer(self.through_quantity_lots, "through_quantity_lots", high=_I64_MAX)
+        if (type(self.members) is not tuple or not 2 <= len(self.members) <= 4096
+                or any(type(row) is not OrderExecutionRecordedCorrectionMemberV1 for row in self.members)):
+            raise ValueError("recorded correction group requires two or more exact immutable members")
+        if (any(row.order_id != self.members[0].order_id for row in self.members)
+                or any(left.cumulative_sequence >= right.cumulative_sequence
+                       for left, right in zip(self.members, self.members[1:]))
+                or max(row.economic_at for row in self.members) != self.economic_at):
+            raise ValueError("recorded correction group requires one order and increasing cumulative sequences")
+
+
+def recorded_fill_rows(reports):
+    for report in reports:
+        if type(report) is OrderExecutionRecordedCorrectionGroupV1:
+            yield from report.members
+        else:
+            yield report

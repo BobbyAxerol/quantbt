@@ -1,5 +1,17 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Recorded correction groups /111
+
+For several cumulative corrections on one order, use
+`quantbt.core.order_recorded.OrderExecutionRecordedCorrectionGroupV1` in
+`OrderExecutionBundle.recorded_reports` with a native wheel advertising
+`order_recorded_correction_group_v1`. Provide ordered
+`OrderExecutionRecordedCorrectionMemberV1` records, the original
+quantity-bearing frontier ID, the final total and the actual receipt
+clocks. The aggregate receipt exposes the lot and fee effects. The
+linked operations retain the member prices.
+[Report](RECORDED_CORRECTION_GROUP_REPORT.md) and [result](recorded_correction_group_result.json).
+
 ## Recorded cumulative restatement /109
 
 For an older cumulative amount correction, use

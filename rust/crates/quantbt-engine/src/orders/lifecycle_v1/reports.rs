@@ -14,6 +14,9 @@ impl SingleOrderV1 {
         admission: ReportAdmissionV1,
     ) -> OrderResultV1<ReportEffectV1> {
         self.validate_order(report.order)?;
+        if matches!(admission, ReportAdmissionV1::AuthorizedCumulativeGroup { .. }) {
+            return Err(OrderErrorV1::InvalidCorrection);
+        }
         if let Some(old) = self.reports.iter().find(|row| row.report.id == report.id) {
             if old.report != report || old.admission != admission {
                 return Err(OrderErrorV1::ReportConflict(report.id));
@@ -68,21 +71,7 @@ impl SingleOrderV1 {
                 (total, filled_by)
             }
         };
-        let lifecycle = if self.lifecycle.is_working() {
-            if filled == self.quantities.accepted_total {
-                LifecycleV1::Terminal(TerminalStateV1 {
-                    reason: TerminalReasonV1::Filled,
-                    times: EventTimesV1 { economic: filled_by.times.economic, ..report.times },
-                    economic_ordinal: filled_by.economic_ordinal,
-                })
-            } else if filled == 0 {
-                LifecycleV1::Working
-            } else {
-                LifecycleV1::PartiallyFilled
-            }
-        } else {
-            self.lifecycle
-        };
+        let lifecycle = self.lifecycle_after_report(filled, filled_by, report.times);
         let after = self.with_quantity(lifecycle, self.quantities.accepted_total, filled)?;
         let quantities = QuantityChangeV1::new(self.quantities, after, true)?;
         reserve_slot(
@@ -98,6 +87,80 @@ impl SingleOrderV1 {
             previous,
             current: report,
         })
+    }
+
+    /// Reconcile several snapshots under a single source declaration. The
+    /// returned per-member deltas bind the distinct revised financial fills.
+    pub fn apply_cumulative_corrections(
+        &mut self,
+        members: &[(ExecutionReportV1, ReportIdV1)],
+        frontier: CumulativeCorrectionFrontierV1,
+    ) -> OrderResultV1<(QuantityChangeV1, Vec<i128>)> {
+        if self.mode != ReportModeV1::Cumulative {
+            return Err(OrderErrorV1::ReportModeMismatch);
+        }
+        let [(first, _), _, ..] = members else { return Err(OrderErrorV1::InvalidCorrection); };
+        let first = *first;
+        let count = u16::try_from(members.len()).map_err(|_| OrderErrorV1::InvalidCorrection)?;
+        let rows: Vec<_> = members.iter().map(|&(report, previous)| ReportRecordV1 {
+            report, admission: ReportAdmissionV1::AuthorizedCumulativeGroup {
+                previous, first: first.id, count, frontier,
+            },
+        }).collect();
+        if let Some(index) = self.reports.iter().position(|row| row.report.id == first.id) {
+            let end = index.checked_add(rows.len()).ok_or(OrderErrorV1::ArithmeticOverflow)?;
+            if self.reports.get(index..end) != Some(rows.as_slice()) {
+                return Err(OrderErrorV1::ReportConflict(first.id));
+            }
+            return Ok((self.unchanged()?, Vec::new()));
+        }
+        let mut identities = std::collections::BTreeSet::new();
+        for row in &rows {
+            let report = row.report;
+            self.validate_order(report.order)?;
+            validate_times(report.times)?;
+            self.validate_report_boundary(report, false)?;
+            if !identities.insert(report.id) || self.reports.iter().any(|old| old.report.id == report.id) {
+                return Err(OrderErrorV1::ReportConflict(report.id));
+            }
+        }
+        let mut book = CumulativeBook::before(&self.reports)?;
+        let deltas = book.apply_group(&rows, frontier)?;
+        let ExecutionValueV1::Cumulative { sequence, .. } = first.value
+            else { return Err(OrderErrorV1::ReportModeMismatch); };
+        book.validate_revised_limits(sequence, &self.revisions)?;
+        let (filled_by, total) = book.latest().ok_or(OrderErrorV1::InvalidTotal)?;
+        let lifecycle = self.lifecycle_after_report(total, filled_by, first.times);
+        let after = self.with_quantity(lifecycle, self.quantities.accepted_total, total)?;
+        let quantities = QuantityChangeV1::new(self.quantities, after, true)?;
+        if self.reports.len().checked_add(rows.len()).is_none_or(|n| n > self.limits.reports) {
+            return Err(OrderErrorV1::CapacityExceeded(RetentionKindV1::Reports));
+        }
+        self.reports.try_reserve(rows.len())
+            .map_err(|_| OrderErrorV1::AllocationFailed(RetentionKindV1::Reports))?;
+        self.reports.extend(rows);
+        self.lifecycle = lifecycle;
+        self.quantities = after;
+        Ok((quantities, deltas))
+    }
+
+    fn lifecycle_after_report(
+        &self, filled: u64, filled_by: ExecutionReportV1, knowledge: EventTimesV1,
+    ) -> LifecycleV1 {
+        if !self.lifecycle.is_working() {
+            return self.lifecycle;
+        }
+        if filled == self.quantities.accepted_total {
+            LifecycleV1::Terminal(TerminalStateV1 {
+                reason: TerminalReasonV1::Filled,
+                times: EventTimesV1 { economic: filled_by.times.economic, ..knowledge },
+                economic_ordinal: filled_by.economic_ordinal,
+            })
+        } else if filled == 0 {
+            LifecycleV1::Working
+        } else {
+            LifecycleV1::PartiallyFilled
+        }
     }
 
     pub(crate) fn confirms_cumulative_total(&self, report: &ExecutionReportV1) -> bool {
@@ -169,6 +232,7 @@ impl SingleOrderV1 {
                     return Err(OrderErrorV1::NonIncreasingCorrectionRevision);
                 }
             }
+            ReportAdmissionV1::AuthorizedCumulativeGroup { .. } => return Err(OrderErrorV1::InvalidCorrection),
         }
         Ok(())
     }
@@ -237,6 +301,8 @@ impl SingleOrderV1 {
     pub(crate) fn validate_cumulative_restatements(&self) -> OrderResultV1<()> {
         let first = self.reports.iter().filter_map(|row| match (row.admission, row.report.value) {
             (ReportAdmissionV1::AuthorizedCumulativeRestatement { .. },
+                ExecutionValueV1::Cumulative { sequence, .. })
+            | (ReportAdmissionV1::AuthorizedCumulativeGroup { .. },
                 ExecutionValueV1::Cumulative { sequence, .. }) => Some(sequence),
             _ => None,
         }).min();

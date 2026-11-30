@@ -20,7 +20,8 @@ def required_capabilities(request):
         return ()
     operations = list(request.operations)
     if request.order_bundle is not None:
-        operations.extend(row.operation for row in request.order_bundle.recorded_reports
+        from .order_recorded import recorded_fill_rows
+        operations.extend(row.operation for row in recorded_fill_rows(request.order_bundle.recorded_reports)
                           if row.operation is not None)
     return (CAPABILITY,) if any(op.kind == 'correction' for op in operations) else ()
 
