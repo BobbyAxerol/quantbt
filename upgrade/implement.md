@@ -68506,6 +68506,26 @@ tmpfs bytes across three retirements and leaves zero scratch. The
 installed read-side and explicit spot capability checks follow.
 [Distribution receipts](../docs/upgrades/ri/ri-full-closure-p12-packages-working-spot-reduction-112.json)
 
+**Phase 12 /112 installed reader and ingress exit.** Source and
+both wheel roles pass the same 158 reader cases. The 35 staged
+fixtures differ from /111 only in the cross-fit regression. Three
+CLI children per role load the exact admitted package. The two new
+wheel roles and both ELF releases yield 44 accepted pre-session
+decisions and four expected refusals. The latter are typed and
+mapping requests with the explicit working-spot capability on
+the predecessor. V1/V2 and original group paths remain compatible.
+The capability rises from 70 to 71 and the descriptor and ABI
+remain stable. The probe starts zero sessions and reads zero
+checkpoints. Eight serial scratch retirements recover 212,033,536
+tmpfs bytes and leave both mounts inactive.
+
+OMA `c0cafa6` owns the separate /111 source and runtime scope.
+Q121's working single-spot successor touches the transport and
+reserve contract. The Q121–RI and Q121–OMA plan previews pass.
+RI–OMA retains the known append conflict. Original evidence, live
+workloads, independent review and final signoffs stay open.
+[Installed receipts](../docs/upgrades/ri/ri-full-closure-p12-installed-working-spot-reduction-112.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
