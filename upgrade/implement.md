@@ -67682,6 +67682,17 @@ retain their own gates.
 [Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-opportunity-103.md) ·
 [Receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-opportunity-103.json)
 
+**Phase 12 /103 static composition exit.** Candidate `82084e6`
+binds 826 Python and build inputs, both new opportunity capability
+checks and the exact Q121 wheel and ELF. The /102-to-/103 delta
+contains two Python and nine Rust changes. All 5,671 local links
+and 1,866 anchors resolved, and the exact tree and parents were
+restored. The exit rehashed 21 files and unmounted empty scratch.
+Q121 owns the changed producer contract. RI owns packaging and
+affected downstream qualification, which retain their gates.
+[Report](../docs/upgrades/ri/ri-full-closure-p12-static-modeled-opportunity-103.md) ·
+[Static receipt](../docs/upgrades/ri/ri-full-closure-p12-static-modeled-opportunity-103.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** Reviewed commit histories
 and both unified plans at Q121 `f97613b` and RI `ed8b5c7`.
