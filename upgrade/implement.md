@@ -68587,6 +68587,19 @@ conflict. The RI-F authoritative store, original bindings, actual
 look and delivery approvals remain owner-gated.
 [Installed booking continuity receipts](../docs/upgrades/ri/ri-full-closure-p12-booking-continuity-112.json)
 
+**Phase 12 /112 booking continuity register exit.** Step 58 now
+verifies 216 requirements, 156 receipts and 1,016 literal assertions.
+Two receipts extend `V12-24`, `V12-25` and `V12-64` with no change
+to their evidence classification or the 29 open signoffs. The
+current read-side candidate is `1f68ae7`. Prior native ingress
+remains scoped to `0f603ea`. Local reconciliation is complete.
+The real store operator still owns cross-invocation authority and
+recovery. The protocol retains ten missing external bindings and
+zero real looks or outcome reads. Original, workload, independent
+review and release gates remain open.
+[Booking register](../docs/upgrades/ri/ri-full-closure-p12-review-register-112-booking.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-112-booking.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now

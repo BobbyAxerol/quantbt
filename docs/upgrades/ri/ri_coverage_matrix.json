@@ -4702,6 +4702,58 @@
         "checkpoint_reads": 0,
         "cleanup.mounts_inactive": true
       }
+    },
+    "q121-112-booking-ri-source": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p11-booking-continuity-112.json",
+      "receipt_sha256": "5ebcace1b7841475a8bc11e9a41cb264205fdc87cd5ee44d1f2eac7bf68654a2",
+      "receipt_commit": "cd65e5c728394fa5ff4d157de020c5c6f27747d5",
+      "source_artifact_pins": {
+        "ri_preimage": "762df277fb0cd65b9c90fad3494bc12831889993",
+        "source_after": "27c61f7fc0a6fc1e0004ef941ac5a0d4e5db4a6dfff8c06e8ffed377f1236304"
+      },
+      "path": "Confirmation booking continuity",
+      "contract_profile": "Per-invocation directory ownership during fixture authorization",
+      "data_role": "Metadata and synthetic fixture only",
+      "oracle": "Two preimage reader-attempt failures and 13 passing local controls",
+      "observed": "Replacement before booking refuses on the active invocation. Replacement after booking leaves a spent claim and failure in the original store.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "phase_step": 52,
+        "attempts.baseline.failed": 2,
+        "attempts.candidate.passed": 13,
+        "independent_looks": 0,
+        "independent_outcome_reads": 0,
+        "external_bindings_open": 10
+      }
+    },
+    "q121-112-booking-ri-installed": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-booking-continuity-112.json",
+      "receipt_sha256": "8be2a45e78f91568a51b87d24f6414ca722bf2c2e5ae5ea1287e858c457081c5",
+      "receipt_commit": "f98af6c2e24d9324e97a742c4149d150f106a181",
+      "source_artifact_pins": {
+        "q121": "320cc4a80213502a13287531f893ad76754d2fe2",
+        "candidate": "1f68ae781f28f6994c90fbe27237e9dc87a28b98",
+        "core_wheel_sha256": "7784c3d10b2dbbe8e00f552bce2111439dd82fc22f5cad09a11d1292f318806d",
+        "previous_native_scope": "0f603ea9e65e4236094b75431b2ea58b48247f7d"
+      },
+      "path": "Exact /112 booking continuity reader qualification",
+      "contract_profile": "Source and both installed core wheel roles",
+      "data_role": "Offline installed reader fixtures",
+      "oracle": "Same 171 reader and ledger fixture nodes across three roles",
+      "observed": "All 13 fixture cases repeat on the exact consumer with unchanged legacy reader roster.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "previous_reader_cases_per_role": 158,
+        "fixture_cases_per_role": 13,
+        "reader_cases_per_role": 171,
+        "roles.source.total": 171,
+        "roles.direct.total": 171,
+        "roles.rebuilt.total": 171,
+        "cleanup.mounts_inactive": true,
+        "cleanup.scratch": 0,
+        "independent_looks": 0,
+        "independent_outcome_reads": 0
+      }
     }
   },
   "requirements": [
@@ -9769,7 +9821,9 @@
         "current-controls",
         "independent-frozen-metadata-only",
         "next-local-chronological-crossfit",
-        "q121-84-ri-one-descriptor-review"
+        "q121-84-ri-one-descriptor-review",
+        "q121-112-booking-ri-source",
+        "q121-112-booking-ri-installed"
       ],
       "open_items": {
         "owners": [
@@ -9808,7 +9862,9 @@
         "current-controls",
         "independent-frozen-metadata-only",
         "next-local-chronological-crossfit",
-        "q121-84-ri-one-descriptor-review"
+        "q121-84-ri-one-descriptor-review",
+        "q121-112-booking-ri-source",
+        "q121-112-booking-ri-installed"
       ],
       "open_items": {
         "owners": [
@@ -11322,7 +11378,8 @@
         "q121-111-ri-installed",
         "q121-112-ri-static",
         "q121-112-ri-packages",
-        "q121-112-ri-installed"
+        "q121-112-ri-installed",
+        "q121-112-booking-ri-installed"
       ],
       "open_items": {
         "owners": [
