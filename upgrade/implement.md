@@ -67577,6 +67577,17 @@ bytes and left zero scratch. Wheel construction, installed
 checks and runtime gates remain pending.
 [Sdist result](../docs/upgrades/ri/ri-full-closure-p12-sdist-imported-funding-101.json)
 
+**Phase 12 /101 wheels and installed catalog exit.** Both offline
+wheel roles have identical bytes and the same 824 package
+members and 829 RECORD rows. Each independently installed role
+passed nine catalog cases and resolved the catalog to the exact
+installed source. Four cleanup windows verified retained hashes
+and left zero scratch. Q121 owns the in-flight native maintenance
+price-grid contract and checkpoint handshake. RI owns the affected
+depth, account and report consumer checks. The /101 financial
+runtime, cold restores and Parquet retain their gates.
+[Machine result](../docs/upgrades/ri/ri-full-closure-p12-wheels-catalog-101.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 

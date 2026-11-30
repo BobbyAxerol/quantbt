@@ -64,7 +64,26 @@ sdist for `d8d4532`. All 824 packaged source members and five
 packaging input files matched the candidate. Archive checks
 verified type, path and privacy boundaries. Cleanup verified 17
 files and recovered 13,094,912 observed bytes. Build and source
-staging exited empty. The two wheel roles and runtime
-qualification remain pending.
+staging exited empty.
 
 [Sdist and cleanup receipt](ri-full-closure-p12-sdist-imported-funding-101.json)
+
+## Phase 12 wheel and installed catalog checks
+
+The standard offline direct and sdist-rebuilt wheels are
+byte-identical. Each matches 824 source members and 829 RECORD
+rows. Fresh offline UV installations each passed all nine
+catalog tests with the catalog import traced to the exact
+installed target. Cleanup recovered 46,313,472 observed bytes
+from build staging and 22,544,384 bytes from installed consumers
+across the four measured windows. Scratch exited empty.
+
+The Q121 branch is working on native maintenance price-grid
+admission and its checkpoint and transport handshake. That
+contract overlaps RI's depth and account validation at the
+runtime level. Q121 owns the producer change. RI will rebind
+affected consumer checks after the successor terminal. The
+affected financial runtime, cold restores and Parquet for
+the /101 candidate remain open.
+
+[Wheel and installed catalog receipt](ri-full-closure-p12-wheels-catalog-101.json)

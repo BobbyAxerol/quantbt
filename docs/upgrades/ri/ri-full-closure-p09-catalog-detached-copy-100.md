@@ -30,11 +30,13 @@ binary. It recovered 12,689,408 observed bytes and left zero scratch.
 **Phase status.** The Phase 9 steps 41 and 45 detached-read slice
 is source-qualified. The shared dossier and RI owners own the
 change. The Q121 imported-funding follow-up is on a separate
-provider contract. Installed readback on the next authorized
-composed tuple remains due. Wider parse and output caps, duplicate-key
-and pointer policy, and matched WFO/reactive/native workloads remain
-open with their recorded owners.
+provider contract. Both independently installed core wheel roles
+passed the nine catalog tests on the /101 composed candidate.
+Wider parse and output caps, duplicate-key and pointer policy,
+and matched WFO/reactive/native workloads remain open with their
+recorded owners.
 
 [Machine receipt](ri-full-closure-p09-catalog-detached-copy-100.json) ·
+[Installed catalog receipt](ri-full-closure-p12-wheels-catalog-101.json) ·
 [Phase 9](../../../upgrade/implement.md#ri-full-closure-p09) ·
 [Earlier catalog limit measurement](ri-full-closure-p09-installed-catalog-79.md)
