@@ -2620,9 +2620,9 @@ class QuantBTEndpoint:
         symbols:
             Optional symbol override for this run.
         venue_binding:
-            Optional exact ``VenueAttachedBindingV1`` or ``CashSpotVenueBindingV1``
-            for isolated static native-currency orders. The binding records the
-            declared modeled scope and source policy identity.
+            Optional exact ``VenueAttachedBindingV1``, ``CashSpotVenueBindingV1``,
+            or ``ConditionalTriggerBindingV1`` for static native-currency orders.
+            The binding records the declared scope and source policy identity.
         information_view:
             Optional exact ``InformationViewV1`` on native-currency strategy
             callbacks only. Each query is bound to received time; supplying a

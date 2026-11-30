@@ -1,0 +1,45 @@
+# OMA-06 conditional lifecycle and feedback
+
+**Status** APPROVED / IN_PROGRESS on OMA `14b2209`, using the frozen Q121 `/112` ABI and native artifact. The OMA-02/03/04 scoped exits and the renewed foundation qualify the selected synthetic order lifecycle. Q121-03 supplies qualified causal transport on the existing route. Q121-08 supplies static, callback and native order contracts. Q121-10 supplies scoped bracket and algorithm receipts. OMA owns mapping and literal oracles. Q121 owns admission, posting, scheduler and feedback. RI owns downstream evidence at the matching identity and cutoff. [Phase approval and guide](../../../upgrade/QUANTBT_OMA_06_08_GOAL_APPROVAL_V1_2_VI.md#goi-oma-06) · [Unified plan](../../../upgrade/implement.md#oma-06) · [Exact foundation](oma-06-08-baseline-112.json)
+
+| Guide and WP | Public route and source | Owner, clock and capability | Evidence and exit test | Gap at entry |
+| --- | --- | --- | --- | --- |
+| W1, TRG-01/02/03 | Financial event orders and `VenueAttachedBindingV1`, `ExecutionAlgorithmBundle`, `order_close_all.py` | OMA scope mapping; Q121 registration/acceptance, independent actor horizons | Held cash, declared registry and task identity before trigger, GTC control and fail-closed unsupported channel | Standalone, hedge-open and Binance Conditional service each need exact scoped authority. A protective bracket and an account close-all mandate have distinct scopes. |
+| W2, TRG-05/08 and CLK-02 | Event orders with `ExecutionAlgorithmObservation` and `algorithms.rs::feed_algorithm_observation` | Q121 native uses availability, client uses receive; OMA binds mark/index/last and freshness | Price-source mutations, selected-vs-wrong source, stale/missing behavior, trailing and expiry | Exact data-role and age provenance on the public order request needs a bounded binding. |
+| W3, TRG-04/06 and EX1-07 | Native generated child through `order_command_arrival`, matcher and order reports | Q121 owns eligibility and financing; OMA owns requested/accepted/actual oracle | Compatible price before arrival, incompatible price at arrival, eligible later fill, two actor clocks and posting | Native venue-specific normalization and same-action resize require their own exact authority. |
+| W4, TRG-07 | Feedback/static order routes and `NativeFinancialStreamSessionV2` | Q121 admission generation, pending cancel and report ownership | Stable IDs, exact retry and refusal, late ACK and shared task remainder; retained failed attempts | Retry/split rules, cancel release and proof for remaining/unknown children stay scoped to named owners. |
+| W5, TRG-08 | Financial stream, actual clock and retained order trace | Q121 checkpoints/FFI; OMA provenance; RI read cutoff | One-shot and timed resume, type/ABI refusal and fill, fee, reserve, report parity | Checkpoint eligibility follows the exact algorithm and frontier. |
+| W6, CLK-02…07 and EX1-03/07 | Explicit minute inputs and native event/callback/eligible path | Q121 owns executable path and actual feedback; OMA owns roles and declared BAR1M boundary | No pre-arrival or pre-publication use, stale/gap/late inputs, plus future-data mutation across eligible minute boundaries | Minute tape and client publication capability require their own exact proof. |
+| W7, COR-12 and SDK-04 | Order callback context, native feedback owner and original audit packet | Q121 owns economic/knowledge order; OMA supplies separate sequential and sealed-batch literals | On entry +10, exits −4 and −6, sequential snapshots 10/6/0 versus one sealed snapshot 0, with pending feedback/checkpoint invariants | No sealed-batch receipt at the entry gate. Identify compatible implementation and predecessor behavior before declaring support. |
+
+Initial OMA-06 cases use synthetic spot holdings with one native owner and no borrow, live data or external I/O. The first source lane pins position, task and contract identity, arrival/receive lags and cash counts on the attached-protection tape. It uses one worker, 2 GiB RSS, at most 256 MiB extra scratch and at least 5 GiB free reserve inside the approved five-hour phase. Keep failed logs and exact inputs. Inventory source probe, native site, temporary results and test caches before execution, then record cleanup hashes and observed bytes/inodes.
+
+## Conditional input binding and native clock evidence
+
+The existing static financial `simulate` route accepts an opt-in
+`ConditionalTriggerBindingV1` for the exact native bracket and trailing task
+bundle. The binding pins symbol, price role, source ID and maximum observation
+age before native execution. It checks age at exchange availability for native
+tasks and at receive time for client-locus tasks. Unbound sources, stale
+values and substituted tapes fail with typed errors. The cold metadata records
+caller-declared provenance. The same task bundle is passed to the original
+native owner and the unbound compatibility run retains identical fills.
+
+An observation with economic/available/receive clocks 4/5/10 reaches the
+native algorithm at 5. Its child is accepted at 5, fills at 8 and is received at
+11. An equivalent client-locus task requests at 10, arrives and is accepted at
+12, fills at 13 and is received at 16. The two direct/native child clocks
+follow the existing scheduler's native submission law and explicit client
+latency of two. Eligible fills keep limit 94 and close five actual spot lots,
+with ending quote 19,970. A better, expired opportunity before eligibility or
+an incompatible 90 bid does not execute the accepted limit. Last/index-only
+inputs leave the selected mark unavailable and the five lots still held.
+
+Attempt 1 retained one failed fixture expectation, which applied external
+client submit latency to a native generated command. The existing
+`algorithms.rs::algorithm_wake` dispatch declares native-local submission, and
+the corrected oracle proved each separate clock from the resulting native
+reports. The expanded source roster passed 273 cases and cleanup checked
+169 host processes and 38 protected files with +28,532,736 available bytes.
+The remaining phase gates include standalone/registered conditional scope,
+retry and restore, minute publication and paired feedback. [Source and cleanup receipt](oma-06-trigger-clocks-source.json)

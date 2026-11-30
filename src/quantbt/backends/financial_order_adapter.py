@@ -172,15 +172,18 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
         raise NotImplementedError("close-all v1 requires static native-currency orders")
     venue_metadata = {}
     if venue_binding is not None:
+        from ..adapters.conditional_trigger import ConditionalTriggerBindingV1
         from ..adapters.venue_attached import VenueAttachedBindingV1
         from ..adapters.venue_cash_spot import CashSpotVenueBindingV1
-        binding_type = type(venue_binding)
-        if binding_type not in (VenueAttachedBindingV1, CashSpotVenueBindingV1):
-            raise TypeError("venue_binding must be exact VenueAttachedBindingV1 or CashSpotVenueBindingV1")
+        keys = {VenueAttachedBindingV1: "venue_attached_binding_v1",
+                CashSpotVenueBindingV1: "venue_cash_spot_binding_v1",
+                ConditionalTriggerBindingV1: "conditional_trigger_binding_v1"}
+        key = keys.get(type(venue_binding))
+        if key is None:
+            raise TypeError("venue_binding must be exact VenueAttachedBindingV1, CashSpotVenueBindingV1 or ConditionalTriggerBindingV1")
         if input_mode != "orders":
             raise NotImplementedError("venue binding requires static financial orders")
         venue_binding.validate_request(request)
-        key = "venue_attached_binding_v1" if binding_type is VenueAttachedBindingV1 else "venue_cash_spot_binding_v1"
         venue_metadata = {key: venue_binding.to_metadata()}
     from ..core.financial_execution_binding import prepare_financial_binding
     binding = prepare_financial_binding(request)
