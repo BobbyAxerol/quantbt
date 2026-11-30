@@ -68199,6 +68199,16 @@ tmpfs bytes and leaves empty, unmounted staging. New installed,
 native and independent gates retain their own evidentiary scope.
 [Static /109 receipt](../docs/upgrades/ri/ri-full-closure-p12-static-cumulative-restatement-109.json)
 
+**Phase 12 /109 offline package exit.** The verified sdist and
+two independent, byte-identical wheel builds cover all 825 package
+members and 830 wheel RECORD rows. The /106 APF Parquet and
+report/response source import hashes remain unchanged in /109.
+The APF runtime keeps its /106 evidence scope. The package audit
+rehashes 51 pins and leaves both private staging mounts inactive
+and empty. Current installed verification, native and workload
+runtime, and final delivery remain open.
+[Offline /109 package receipt](../docs/upgrades/ri/ri-full-closure-p12-packages-cumulative-restatement-109.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
