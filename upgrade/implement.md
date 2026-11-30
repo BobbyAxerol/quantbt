@@ -69967,6 +69967,20 @@ OMA owns publication policy and RI owns the affected readers.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-imported-terminal-order-receipts-121.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-imported-terminal-order-receipts-121.json)
 
+**Phase 12 /121 delivery register.** Step 58 verifies 216
+requirements, 204 receipts and 1,521 literal assertions. Authenticated
+handoff, custody, installed reader and source section-cap evidence add
+scoped support to eight requirement rows. The scoped installed
+candidate is 99baa65a7c38.
+The register retains the 210 scoped and six unestablished dispositions.
+
+Q121 owns the bare expiry authority guard. Across the twelve scoped
+native pairings there are 36 inadmissible component cases. The 15,988
+missing and three changed original paths, ten RI-F bindings, 29 final
+signoffs and approvals for CI, merge and release retain their gates.
+RI-F has zero independent looks.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-121.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 

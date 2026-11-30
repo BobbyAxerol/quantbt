@@ -6041,6 +6041,161 @@
         "cleanup.scratch_remaining": 0,
         "cleanup.observed_free_delta_bytes": 958464
       }
+    },
+    "q121-121-ri-terminal-order-handoff": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-handoff-imported-terminal-order-receipts-121.json",
+      "receipt_sha256": "ff1f967a8b17e89e3a95c76a97483bf1ed44078342fed9ff00b4770641039e2b",
+      "receipt_commit": "6ed386ab070f1a1d3e989d47f591d1637b6dbb6d",
+      "source_artifact_pins": {
+        "q121": "c9c170f70bef623b7d05b4a371a40adc7bcb6dbe",
+        "native_elf": "f621a627294cd1ef5c91ab398c94c1c906eaa26b861f0ca2619bfe5597f642bd"
+      },
+      "path": "Authenticated terminal order reports in detached V6",
+      "contract_profile": "Isolated and pooled-cross recorded profiles",
+      "data_role": "Sealed retained producer artifacts and cold checkpoint results",
+      "oracle": "All three roles, explicit legacy refusal, separate provisional activity failure and receipt clocks",
+      "observed": "Client receives cancel before its fill detail is known. Preserved reports count no duplicate local execution activity.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "tests.qualified-source.passed": 138,
+        "tests.direct-wheel.passed": 138,
+        "tests.sdist-wheel.passed": 138,
+        "stored_packets": 8,
+        "predecessor_refusals.adapter": "REFUSED_PREDECESSOR",
+        "predecessor_refusals.direct": "REFUSED_PREDECESSOR",
+        "literal_controls.cancel_received_at": 17,
+        "literal_controls.cancel_known_quantities_before_fill": null,
+        "literal_controls.fill_detail_received_at": 23,
+        "literal_controls.cancel_known_quantities_after_fill": [
+          2,
+          1,
+          0,
+          1,
+          1
+        ],
+        "literal_controls.net_pnl": {
+          "ordinary": 6,
+          "with_funding": 5,
+          "with_new_local_fill": 14
+        },
+        "literal_controls.receipt_only_new_fills": 0,
+        "literal_controls.receipt_only_new_operations": 0,
+        "new_financial_executions": 0,
+        "new_restore_executions": 0,
+        "holdout_looks": 0
+      }
+    },
+    "q121-121-ri-custody": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-121.json",
+      "receipt_sha256": "dccb45111caec1d3a41a8afb792262d2e863b7283b36bffb6fa6ef41e2ddb153",
+      "receipt_commit": "12325b2b2f04c0e9e8bee94083a599a314e1ea37",
+      "source_artifact_pins": {
+        "q121": "c9c170f70bef623b7d05b4a371a40adc7bcb6dbe"
+      },
+      "path": "Inherited original custody digest projection",
+      "contract_profile": "Q121 /121 metadata",
+      "data_role": "Existing authorized digest metadata",
+      "oracle": "Compare the new authenticated layer and both original gap scans",
+      "observed": "Unresolved path identities and their exact expected digests retain their status.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "index_paths": 541959,
+        "verified_expected_sha256": 15991,
+        "missing_paths": 15988,
+        "changed_paths": 3,
+        "recovered_paths": 0,
+        "events_on_known_gaps": 0,
+        "metadata_aliases.digests_with_repository_metadata_alias": 0,
+        "external_file_reads": 0,
+        "independent_looks": 0
+      }
+    },
+    "q121-121-ri-installed-receipts": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-imported-terminal-order-receipts-121.json",
+      "receipt_sha256": "8d97b961bc1a05f509d3b3e02f48445a66a0df3bd47bd66a8d076a6ba22a4d2c",
+      "receipt_commit": "14a9cf303a49052a3b7d7c75f53bc777105c0609",
+      "source_artifact_pins": {
+        "q121": "c9c170f70bef623b7d05b4a371a40adc7bcb6dbe",
+        "candidate": "99baa65a7c382f903588f499980e323f05f58687",
+        "core_wheel_sha256": "76b082baaf0b52534986d94f1533b424f59b7676a4a21f74919fcf5e3d7f86c6"
+      },
+      "path": "RI installed /121 receipt capability and consumer",
+      "contract_profile": "Exact source, direct and sdist wheels",
+      "data_role": "Synthetic readers and descriptor-only native boundary verification",
+      "oracle": "Replicate the complete reader roster and the exact one-byte refusal at the named report threshold",
+      "observed": "Both matching wheels retain prior cases and authority refusals. Expiry component guard remains open with Q121.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "reader_cases_per_role": 224,
+        "prior_reader_cases_per_role": 222,
+        "opportunity_output_cases_per_role": 1,
+        "opportunity_section_cases_per_role": 1,
+        "fixture_files": 43,
+        "changed_fixture_count": 1,
+        "added_fixture_count": 0,
+        "pre_session_decisions.ACCEPTED": 636,
+        "pre_session_decisions.MISSING_NATIVE_CAPABILITY": 12,
+        "order_receipt_boundary_decisions": {
+          "ACCEPTED": 14,
+          "MISSING_NATIVE_CAPABILITY": 10
+        },
+        "cash_receipt_boundary_decisions": {
+          "ACCEPTED": 16,
+          "MISSING_NATIVE_CAPABILITY": 8
+        },
+        "pending_receipt_boundary_decisions": {
+          "ACCEPTED": 18,
+          "MISSING_NATIVE_CAPABILITY": 6
+        },
+        "detached_claim_boundary_decisions": {
+          "ACCEPTED": 20,
+          "MISSING_NATIVE_CAPABILITY": 4
+        },
+        "current_and_predecessor_invalid_expiry_component_admissions": 12,
+        "new_financial_executions": 0,
+        "new_restore_executions": 0,
+        "holdout_looks": 0,
+        "independent_outcome_reads": 0,
+        "cleanup.scratch": 0,
+        "authority_preflight_open.owner": "Q121"
+      }
+    },
+    "ri-121-opportunity-section-budget-source": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p09-opportunity-section-budget.json",
+      "receipt_sha256": "519c02379ee09fc4b47131b43ebaeecf2544026d60d23c43b1d4eeba5170f6e5",
+      "receipt_commit": "369b5d10587e78689b0d4cea3ebbe3c7de7ae9df",
+      "source_artifact_pins": {
+        "source": "369b5d10587e78689b0d4cea3ebbe3c7de7ae9df",
+        "reader_blob_sha256": "d176ce8db6beb74b04450edeef06760ced717b3e77577930d9c26f966563ab92"
+      },
+      "path": "Opportunity output cap before building a later view",
+      "contract_profile": "Local source and two matched capacity decisions",
+      "data_role": "Synthetic retained opportunity facts",
+      "oracle": "One denied view at the named threshold and the accepted canonical report at its exact limit",
+      "observed": "Denied report skips the second view. Complete report and 64 source cases retain exact behavior.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "LOCAL_SOURCE_PASS",
+        "regression.denied_cap_bytes": 30000,
+        "regression.accepted.output_bytes": 62216,
+        "regression.accepted.first_view_bytes": 30760,
+        "regression.red.failed": 1,
+        "regression.green.passed": 64,
+        "regression.refused_view_calls": [
+          19
+        ],
+        "capacity.prior-refused.views": [
+          19,
+          65
+        ],
+        "capacity.current-refused.views": [
+          19
+        ],
+        "capacity.current-accepted.result.bytes": 2804030,
+        "capacity.current-accepted.result.sha256": "96d0ad1cf746ee63f9026e63df33d02bef2d47f30c74f5bd1e10019069214adf",
+        "cleanup.scratch_remaining": 0,
+        "regression.holdout_reads": 0
+      }
     }
   },
   "requirements": [
@@ -9028,7 +9183,9 @@
         "q121-119-ri-imported-receipt-handoff",
         "q121-119-ri-custody",
         "q121-120-ri-imported-receipt-handoff",
-        "q121-120-ri-custody"
+        "q121-120-ri-custody",
+        "q121-121-ri-terminal-order-handoff",
+        "q121-121-ri-custody"
       ],
       "open_items": {
         "owners": [
@@ -10351,7 +10508,9 @@
         "q121-119-ri-imported-receipt-handoff",
         "q121-119-ri-installed-receipts",
         "q121-120-ri-imported-receipt-handoff",
-        "q121-120-ri-installed-receipts"
+        "q121-120-ri-installed-receipts",
+        "q121-121-ri-terminal-order-handoff",
+        "q121-121-ri-installed-receipts"
       ],
       "open_items": {
         "owners": [
@@ -10505,7 +10664,8 @@
         "public-mode5-continuous",
         "follow-on-population-report",
         "ri-120-opportunity-current-purpose-source",
-        "q121-120-ri-installed-receipts"
+        "q121-120-ri-installed-receipts",
+        "q121-121-ri-installed-receipts"
       ],
       "open_items": {
         "owners": [
@@ -10547,7 +10707,8 @@
         "public-mode5-reset",
         "public-mode5-continuous",
         "ri-120-opportunity-current-purpose-source",
-        "q121-120-ri-installed-receipts"
+        "q121-120-ri-installed-receipts",
+        "q121-121-ri-installed-receipts"
       ],
       "open_items": {
         "owners": [
@@ -12102,7 +12263,8 @@
         "q121-117-ri-apf-bridge-installed",
         "q121-118-ri-installed-claims",
         "q121-119-ri-installed-receipts",
-        "q121-120-ri-installed-receipts"
+        "q121-120-ri-installed-receipts",
+        "q121-121-ri-installed-receipts"
       ],
       "open_items": {
         "owners": [
@@ -12163,7 +12325,9 @@
         "q121-119-ri-imported-receipt-handoff",
         "q121-119-ri-installed-receipts",
         "q121-120-ri-imported-receipt-handoff",
-        "q121-120-ri-installed-receipts"
+        "q121-120-ri-installed-receipts",
+        "q121-121-ri-terminal-order-handoff",
+        "q121-121-ri-installed-receipts"
       ],
       "open_items": {
         "owners": [
@@ -12497,7 +12661,9 @@
         "ri-119-lifecycle-budget-source",
         "ri-119-lifecycle-budget-installed",
         "ri-120-catalog-parsed-shape",
-        "ri-120-opportunity-output-admission-source"
+        "ri-120-opportunity-output-admission-source",
+        "q121-121-ri-installed-receipts",
+        "ri-121-opportunity-section-budget-source"
       ],
       "open_items": {
         "owners": [
@@ -12769,7 +12935,8 @@
         "ri-118-recovery-budget-installed",
         "q121-119-ri-installed-receipts",
         "ri-119-lifecycle-budget-installed",
-        "q121-120-ri-installed-receipts"
+        "q121-120-ri-installed-receipts",
+        "q121-121-ri-installed-receipts"
       ],
       "open_items": {
         "owners": [
