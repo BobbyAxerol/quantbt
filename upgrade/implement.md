@@ -68225,6 +68225,19 @@ RI owns scoped reader and ingress verification. Current full
 workloads, original evidence, independent review and delivery are open.
 [Installed /109 receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-cumulative-restatement-109.json)
 
+**Phase 12 /109 delivery register exit.** Step 58 verifies 216
+guide rows, 138 receipts and 873 literal assertions. Six receipts
+extend six existing requirements without changing their
+classifications, original Git provenance or the 29 open delivery
+signoffs. The register binds the source, both wheels, measured
+readers, actual V1/V2 pre-session negotiation and custody through
+`bcadd2b`. It retains the /106 APF and /99 full local runtime
+scopes. Cleanup rehashes 133 retained inputs and leaves zero
+scratch. Independent confirmation, original evidence, the final
+frozen tuple and delivery remain open.
+[Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-109.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-109.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
