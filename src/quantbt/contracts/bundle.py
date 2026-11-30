@@ -388,6 +388,32 @@ def _verified_content(manifest_bytes, rows_bytes, request):
     return manifest, rows, declared, witness
 
 
+def _confirmed_minute_bars(rows, request, *, instrument_id, role, parent, known_at_ns):
+    if type(parent) is not DataIntervalV1:
+        raise TypeError("parent must be an exact DataIntervalV1")
+    require_identifier(instrument_id, "instrument_id")
+    require_identifier(role, "role")
+    cutoff = _instant(known_at_ns, "known_at_ns")
+    minute = 60_000_000_000
+    size, remainder = divmod(parent.end_ns - parent.start_ns, minute)
+    _check(remainder == 0 and 0 < size <= MAX_MINI_ROWS,
+           "UNSUPPORTED_MINUTE_GRID", "parent", "parent requires a positive bounded whole-minute span")
+    key = instrument_id, "ohlcv", role
+    _check(any((need.instrument_id, need.kind, need.role) == key for need in request.requirements),
+           "MINUTE_ROLE_NOT_REQUESTED", "role", "the minute data role must be qualified by the request")
+    first = request.interval.start_ns - request.warmup_ns
+    bars = tuple(row for row in rows if row.key == key
+                 and parent.start_ns < row.event_ns <= parent.end_ns
+                 and first <= row.event_ns < request.interval.end_ns)
+    for closing, row in zip(range(parent.start_ns + minute, parent.end_ns + 1, minute), bars):
+        _check(row.event_ns == closing and row.payload["open_ns"] == closing - minute,
+               "MINUTE_COVERAGE_GAP", "parent", "confirmed bars must match every explicit minute interval")
+        _check(row.known_ns <= cutoff and row.available_ns is not None and row.available_ns <= cutoff,
+               "MINUTE_UNAVAILABLE", "known_at_ns", "confirmed bar is outside the declared availability cutoff")
+    _check(len(bars) == size, "MINUTE_COVERAGE_GAP", "parent", "missing or additional confirmed minute intervals")
+    return bars
+
+
 @dataclass(frozen=True, slots=True)
 class QualifiedMiniBundle:
     """Owned byte snapshot; construction and every prepare verify actual content.
@@ -426,27 +452,9 @@ class QualifiedMiniBundle:
 
     def confirmed_minute_bars(self, *, instrument_id, role, parent, known_at_ns):
         """Read one explicit data role on the exact UTC opening/closing grid of a parent bar."""
-        if type(parent) is not DataIntervalV1:
-            raise TypeError("parent must be an exact DataIntervalV1")
-        require_identifier(instrument_id, "instrument_id")
-        require_identifier(role, "role")
-        cutoff = _instant(known_at_ns, "known_at_ns")
-        minute = 60_000_000_000
-        size, remainder = divmod(parent.end_ns - parent.start_ns, minute)
-        _check(remainder == 0 and 0 < size <= MAX_MINI_ROWS,
-               "UNSUPPORTED_MINUTE_GRID", "parent", "parent requires a positive bounded whole-minute span")
         _, rows, _, _ = _verified_content(self.manifest_bytes, self.rows_bytes, self.request)
-        key = instrument_id, "ohlcv", role
-        _check(any((need.instrument_id, need.kind, need.role) == key for need in self.request.requirements),
-               "MINUTE_ROLE_NOT_REQUESTED", "role", "the minute data role must be qualified by the request")
-        bars = tuple(row for row in rows if row.key == key and parent.start_ns < row.event_ns <= parent.end_ns)
-        for closing, row in zip(range(parent.start_ns + minute, parent.end_ns + 1, minute), bars):
-            _check(row.event_ns == closing and row.payload["open_ns"] == closing - minute,
-                   "MINUTE_COVERAGE_GAP", "parent", "confirmed bars must match every explicit minute interval")
-            _check(row.known_ns <= cutoff and row.available_ns is not None and row.available_ns <= cutoff,
-                   "MINUTE_UNAVAILABLE", "known_at_ns", "confirmed bar is outside the declared availability cutoff")
-        _check(len(bars) == size, "MINUTE_COVERAGE_GAP", "parent", "missing or additional confirmed minute intervals")
-        return bars
+        return _confirmed_minute_bars(rows, self.request, instrument_id=instrument_id, role=role,
+                                      parent=parent, known_at_ns=known_at_ns)
 
     def market_frames(self):
         """Fresh OHLCV frames keyed by stable IDs, in witness column order.

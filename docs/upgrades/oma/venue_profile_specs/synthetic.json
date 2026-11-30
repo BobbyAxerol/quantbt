@@ -41,9 +41,9 @@
     }
   ],
   "cash_spot": {
-    "binding": "Q121 native instrument and funded working order, no derivative venue translation",
+    "binding": "CashSpotVenueBindingV1 with exact Q121 native instrument, rules and currency table",
     "profile": "synthetic_recorded_cash_spot",
-    "route": "QuantBTEndpoint.simulate(financial_request=...)"
+    "route": "QuantBTEndpoint.simulate(financial_request=..., venue_binding=...)"
   },
   "definition_source": "InstrumentDefinitionV1",
   "evidence_class": "repo_authored_synthetic",

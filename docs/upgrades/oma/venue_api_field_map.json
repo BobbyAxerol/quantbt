@@ -4,6 +4,28 @@
     "aggregation": "Use ledger scope once; currency rows and account-total rows have distinct owners",
     "observed_account_fields": "BLOCKED_PROFILE/DATA",
     "qualified_rule": "Unknown or absent required value is not numeric zero",
+    "synthetic_cash_spot": [
+      {
+        "missing": "POLICY_BALANCE_MISSING",
+        "native": "opening_balances[available]",
+        "raw": "available",
+        "unit": "exact decimal / native currency quantum",
+        "zero": "preserved as count 0"
+      },
+      {
+        "missing": "POLICY_BALANCE_MISSING",
+        "native": "opening_balances[reserved]",
+        "raw": "reserved",
+        "unit": "exact decimal / native currency quantum",
+        "zero": "preserved as count 0"
+      },
+      {
+        "invalid": "POLICY_BALANCE_SCOPE",
+        "native": "spot base/quote index and bound account",
+        "raw": "asset and custody_scope",
+        "unit": "one row per declared currency in the declared wallet"
+      }
+    ],
     "synthetic_measured_zero": "Keep typed numeric zero only for a qualified role/unit and scope"
   },
   "rows": [
