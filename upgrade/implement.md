@@ -67711,6 +67711,21 @@ their applicable approvals.
 [Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-ledger-signed-pnl-104.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-ledger-signed-pnl-104.json)
 
+**Phase 1 /105 outcome cash boundary handoff.** RI authenticated
+Q121 `1bbbcbf`, four changed core files and the same native ELF.
+There are 271 scoped producer passes per role. The native scope
+starting at import uses pre-start cash and still includes the
+boundary closes. The funded control keeps its separate cash
+provenance. The publication index matches all 540,005 entries
+with the same 15,991 inherited gaps. Q121 owns scope arithmetic.
+RI owns validation of the native lifecycle consumer calling
+`produce_completed_outcomes` and the resulting population
+and reports. The overlap checks preserve /104 ledger bytes.
+The handoff rehashed 103 files with zero scratch and zero fresh
+financial executions. The composed /105 consumer gates stay open.
+[Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-outcome-scope-cash-105.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-outcome-scope-cash-105.json)
+
 **Phase 12 /103 static composition exit.** Candidate `82084e6`
 binds 826 Python and build inputs, both new opportunity capability
 checks and the exact Q121 wheel and ELF. The /102-to-/103 delta
