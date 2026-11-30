@@ -41,7 +41,7 @@ class VenueExecutionProfileV1:
     policy: VenuePolicyRevisionV1 | None = None
 
     def __post_init__(self):
-        _choice(self.venue, "venue", ("binance_usdm", "okx_swap"))
+        _choice(self.venue, "venue", ("binance_usdm", "okx_swap", "synthetic_cash_spot"))
         require_identifier(self.revision, "revision")
         if type(self.window) is not RevisionWindowV1:
             raise TypeError("profile window must be an exact RevisionWindowV1")
@@ -57,6 +57,8 @@ class VenueExecutionProfileV1:
             if (parsed.scheme != "https" or not parsed.netloc
                     or parsed.username is not None or parsed.password is not None or parsed.query):
                 raise ValueError("explicit HTTPS source without credentials or query parameters required")
+        if self.venue == "synthetic_cash_spot" and self.policy is None:
+            raise ContractError("POLICY_AUTHORITY_REQUIRED", "policy", "cash spot requires an explicit scope and revision")
         if self.policy is not None:
             if type(self.policy) is not VenuePolicyRevisionV1:
                 raise TypeError("exact VenuePolicyRevisionV1 required")
@@ -106,7 +108,8 @@ class VenueExecutionContextV1:
             raise TypeError("minimum_notional must be an explicit exact decimal string")
         object.__setattr__(self, "minimum_notional", format(validate_rate(self.minimum_notional), "f"))
         _choice(self.position_mode, "position_mode", ("net", "hedge"))
-        _choice(self.margin_mode, "margin_mode", ("cross", "isolated"))
+        margin_modes = ("cash",) if self.profile.venue == "synthetic_cash_spot" else ("cross", "isolated")
+        _choice(self.margin_mode, "margin_mode", margin_modes)
         if self.known_at_ns > self.decision_ns and not self.allow_counterfactual:
             raise ValueError("future knowledge requires explicit counterfactual consent")
 
@@ -194,7 +197,7 @@ class VenueAttachedExitV1:
             raise ValueError("attached SL has no independent size")
 
 
-def validate_context(context, venue, quantity_unit):
+def validate_policy_context(context, venue):
     if type(context) is not VenueExecutionContextV1:
         raise TypeError("exact VenueExecutionContextV1 required")
     if context.profile.venue != venue:
@@ -203,9 +206,6 @@ def validate_context(context, venue, quantity_unit):
         scope = policy.scope
         if context.allow_counterfactual != (policy.mode == "current_policy_counterfactual"):
             raise ContractError("POLICY_MODE_MISMATCH", "allow_counterfactual", "consent and policy mode must agree")
-        if scope.account_type != "ordinary" or scope.collateral_mode != "single_currency":
-            raise ContractError("UNSUPPORTED_POLICY_ACCOUNT", "account_type",
-                                "this route requires ordinary single-currency derivatives")
         for name, expected in (
             ("account_id", context.account_id), ("instrument_id", context.definition.instrument_id),
             ("venue_symbol", context.venue_symbol),
@@ -225,6 +225,14 @@ def validate_context(context, venue, quantity_unit):
         if not record.window.permits(context.decision_ns, context.known_at_ns,
                 allow_counterfactual=context.allow_counterfactual):
             raise ValueError("profile/definition not available at effective and knowledge cutoffs")
+
+
+def validate_context(context, venue, quantity_unit):
+    validate_policy_context(context, venue)
+    policy = context.profile.policy
+    if policy is not None and (policy.scope.account_type != "ordinary" or policy.scope.collateral_mode != "single_currency"):
+        raise ContractError("UNSUPPORTED_POLICY_ACCOUNT", "account_type",
+                            "this route requires ordinary single-currency derivatives")
     if context.position_mode != "net" or context.margin_mode != "cross":
         raise NotImplementedError("venue translation currently admits net/cross accounts only")
     units = context.definition.units

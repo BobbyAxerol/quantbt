@@ -173,12 +173,15 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
     venue_metadata = {}
     if venue_binding is not None:
         from ..adapters.venue_attached import VenueAttachedBindingV1
-        if type(venue_binding) is not VenueAttachedBindingV1:
-            raise TypeError("venue_binding must be exact VenueAttachedBindingV1")
+        from ..adapters.venue_cash_spot import CashSpotVenueBindingV1
+        binding_type = type(venue_binding)
+        if binding_type not in (VenueAttachedBindingV1, CashSpotVenueBindingV1):
+            raise TypeError("venue_binding must be exact VenueAttachedBindingV1 or CashSpotVenueBindingV1")
         if input_mode != "orders":
-            raise NotImplementedError("attached binding requires static financial orders")
+            raise NotImplementedError("venue binding requires static financial orders")
         venue_binding.validate_request(request)
-        venue_metadata = {"venue_attached_binding_v1": venue_binding.to_metadata()}
+        key = "venue_attached_binding_v1" if binding_type is VenueAttachedBindingV1 else "venue_cash_spot_binding_v1"
+        venue_metadata = {key: venue_binding.to_metadata()}
     from ..core.financial_execution_binding import prepare_financial_binding
     binding = prepare_financial_binding(request)
     calls = 0
