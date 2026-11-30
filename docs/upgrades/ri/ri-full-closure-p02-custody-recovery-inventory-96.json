@@ -1,0 +1,394 @@
+{
+  "schema": "quantbt.ri.phase2.custody_recovery_inventory96.v1",
+  "status": "CUSTODY_CHAIN_VERIFIED_RECOVERY_AND_OWNER_DISPOSITIONS_OPEN",
+  "checkpoints": {
+    "ri": {
+      "head": "084d874d406ba752e63ee55f6e684231a4690193",
+      "status": " M upgrade/implement.md\n",
+      "diff_sha256": "1a292af3d1d7c42aeb83a19d14a2a5addcd368b544d572984e39897ad4a396e5"
+    },
+    "q121": {
+      "head": "45817efba6ff64a4519d95c1b29617b57080420b",
+      "status": " M upgrade/implement.md\n?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md\n",
+      "diff_sha256": "96957dd6d1b5938b020b573b16444b8aadfa15d1b175a5f03a489f1727c1924e"
+    }
+  },
+  "starting_owner": "0027bacd5323f383e5691b4b8d713e9cedd78246",
+  "current_owner": "45817efba6ff64a4519d95c1b29617b57080420b",
+  "verified_expected_sha256": 15991,
+  "historical_observation_differences": 1,
+  "missing_paths": 15988,
+  "changed_paths": 3,
+  "recovered_paths": 0,
+  "signed_dispositions": 0,
+  "external_file_reads": 0,
+  "alias_payload_reads": 0,
+  "independent_looks": 0,
+  "outcome_reads": 0,
+  "new_financial_executions": 0,
+  "successor_layers": [
+    {
+      "commit": "bb186b21d46ee9183f48b5b2ae54a99f9252db1d",
+      "parent": "0027bacd5323f383e5691b4b8d713e9cedd78246",
+      "custody_delta": ".maturin/q121-16-8/attempt-002/imported-fx-source-continuity-85/publication-delta.json",
+      "sha256": "99cf67599e5b0d4faa2f1159347cd1376d6e2db8d26964af8e4ee32f536e7d2f",
+      "added": 217,
+      "changed": 20,
+      "removed": 0,
+      "indexed_paths": 536893
+    },
+    {
+      "commit": "4f114babbb7c946815ee93559da036913f4d8079",
+      "parent": "bb186b21d46ee9183f48b5b2ae54a99f9252db1d",
+      "custody_delta": ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/publication-delta.json",
+      "sha256": "daad1e32e38c00cc2fecadb8b07265573998ae092691535840b197a551c31791",
+      "added": 218,
+      "changed": 15,
+      "removed": 0,
+      "indexed_paths": 537111
+    },
+    {
+      "commit": "675bdba9ce40b8077254e8be65ba1b7ddf8f694a",
+      "parent": "4f114babbb7c946815ee93559da036913f4d8079",
+      "custody_delta": ".maturin/q121-16-8/attempt-002/imported-risk-profile-continuity-87/publication-delta.json",
+      "sha256": "d4ef2968f5787319f6c1077865b19e25bcd83890363a21cdbca5659f87320c36",
+      "added": 282,
+      "changed": 9,
+      "removed": 0,
+      "indexed_paths": 537393
+    },
+    {
+      "commit": "b862add75714747b1c230d3f7a35d8601e8531a0",
+      "parent": "675bdba9ce40b8077254e8be65ba1b7ddf8f694a",
+      "custody_delta": ".maturin/q121-16-8/attempt-002/imported-invalidated-fx-continuity-88/publication-delta.json",
+      "sha256": "5de9d6cb3ee9c6363187fe36a240766210c7d8372ad99f57713e2759c69bb8e0",
+      "added": 222,
+      "changed": 12,
+      "removed": 0,
+      "indexed_paths": 537615
+    },
+    {
+      "commit": "e18b584025477ab946ad64d408e0d283b8c1bad1",
+      "parent": "b862add75714747b1c230d3f7a35d8601e8531a0",
+      "custody_delta": ".maturin/q121-16-8/attempt-002/recorded-execution-revision-frontier-90/publication-delta.json",
+      "sha256": "97643b183e61752f8174277d6e056ef0ae71d69bb88a9d225005011b13d12890",
+      "added": 306,
+      "changed": 14,
+      "removed": 0,
+      "indexed_paths": 537921
+    },
+    {
+      "commit": "3af7944ea731a01e9e61dd707164789e91955c98",
+      "parent": "e18b584025477ab946ad64d408e0d283b8c1bad1",
+      "custody_delta": ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/publication-delta.json",
+      "sha256": "740e712beab2b50816c22fb79e497ce6ff884d8e78d33fb4cebeb7689118bc95",
+      "added": 192,
+      "changed": 9,
+      "removed": 0,
+      "indexed_paths": 538113
+    },
+    {
+      "commit": "4f7adae8c718754d47b3b33bbf214ba57624338e",
+      "parent": "3af7944ea731a01e9e61dd707164789e91955c98",
+      "custody_delta": ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/publication-delta.json",
+      "sha256": "d4529de6a41fe1ac850e6c4216729fff107fa6219f3ca6e3e69e8729bc794e19",
+      "added": 235,
+      "changed": 14,
+      "removed": 0,
+      "indexed_paths": 538348
+    },
+    {
+      "commit": "91a5ebccf49830969896bae35b88928801e90e32",
+      "parent": "4f7adae8c718754d47b3b33bbf214ba57624338e",
+      "custody_delta": ".maturin/q121-16-8/attempt-002/maintenance-immediate-supersession-93/publication-delta.json",
+      "sha256": "613c88177b116089a5f426641795109e8248fb8409ed55779ca9c3230b1f570b",
+      "added": 227,
+      "changed": 14,
+      "removed": 0,
+      "indexed_paths": 538575
+    },
+    {
+      "commit": "c66928d48f149fa8768cfea95fdf9b2355d38597",
+      "parent": "91a5ebccf49830969896bae35b88928801e90e32",
+      "custody_delta": ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/publication-delta.json",
+      "sha256": "c5bd458e9109e977edb8a0bb11736bee5cae892bc6e621c5651f2d2290f9e74d",
+      "added": 226,
+      "changed": 13,
+      "removed": 0,
+      "indexed_paths": 538801
+    },
+    {
+      "commit": "1f159c5c220e9596ea458bd32a8f74924354dabe",
+      "parent": "c66928d48f149fa8768cfea95fdf9b2355d38597",
+      "custody_delta": ".maturin/q121-16-8/attempt-002/depth-definition-epoch-95/publication-delta.json",
+      "sha256": "4a010b6c309db0979e363fbe962bbf325c6d5462c740a6a45d9a75681b88e695",
+      "added": 283,
+      "changed": 17,
+      "removed": 0,
+      "indexed_paths": 539084
+    },
+    {
+      "commit": "45817efba6ff64a4519d95c1b29617b57080420b",
+      "parent": "1f159c5c220e9596ea458bd32a8f74924354dabe",
+      "custody_delta": ".maturin/q121-16-8/attempt-002/depth-replenishment-e121-38-01/publication-delta.json",
+      "sha256": "266663f8d0f4ce19587f8114d5ff4cc03c793a65baba21d444979af76fff0e9a",
+      "added": 26,
+      "changed": 4,
+      "removed": 0,
+      "indexed_paths": 539110
+    }
+  ],
+  "index_paths": 539110,
+  "events": {
+    "added": 2434,
+    "changed": 141,
+    "removed": 0
+  },
+  "events_on_known_gaps": 0,
+  "guide": {
+    "workspace_path": "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_VI.md",
+    "expected_sha256": "2f6390fac60b1271888e905d2cc6d00102150b90cdafb9981cd42577b992352e",
+    "recovered": false,
+    "exact_name_git_revisions": 0,
+    "reachable_named_blob_sha256": {
+      "7d7435a98de254bacfb641c504066d2d4abbe95c:upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96"
+    },
+    "repository_index_aliases": [],
+    "matching_named_git_blobs": []
+  },
+  "metadata_aliases": {
+    "expected_gap_digests": 15927,
+    "digests_with_repository_metadata_alias": 0,
+    "gaps_with_repository_metadata_alias": 0,
+    "repository_metadata_alias_paths": 0
+  },
+  "candidate_alias_roster": {
+    "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-recovery-inventory-96/candidate-aliases.json.gz",
+    "sha256": "2ca4529576310b626c1bd48352d283b521d029d54f195d8416536872d826e4c6",
+    "bytes": 23
+  },
+  "budget": {
+    "workers": 1,
+    "rss_bytes": 805306368,
+    "timeout_seconds": 180,
+    "retained_bytes": 4194304,
+    "reserve_bytes": 5368709120,
+    "scratch": []
+  },
+  "max_rss_bytes": 409628672,
+  "pins": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-recovery-inventory-96/admission-plan.patch": {
+      "sha256": "1a292af3d1d7c42aeb83a19d14a2a5addcd368b544d572984e39897ad4a396e5",
+      "bytes": 1635
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-recovery-inventory-96/verify.py": {
+      "sha256": "9988d59a057d03d25934dd95102ab4a05a1f5289c52b01301441d49faa4d1643",
+      "bytes": 12493
+    },
+    "upgrade/local/ri-v1.2/upgrade/implement.md": {
+      "sha256": "b45e5c45f9d84eb5c711897454c99bf5c722f1e5cf347cc9aaf8b94787c230eb",
+      "bytes": 4442739
+    },
+    "upgrade/implement.md": {
+      "sha256": "07676be7abbd4e8da6846f604f22a7d7c2ae217a469ad29f3e1882e5179ac64e",
+      "bytes": 3994375
+    },
+    "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": {
+      "sha256": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+      "bytes": 339528
+    },
+    "upgrade/local/ri-v1.2/tools/q121_runtime/protected_custody.py": {
+      "sha256": "c7275bccb827d455f61d0637a0241aa8f8049182bc44e23376c8642a1e8c8412",
+      "bytes": 2563
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-continuity-84.json": {
+      "sha256": "e9ddb2808b414caacff4a94943deb570807e1abe80d9140f192fed6a22be985b",
+      "bytes": 9316
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-95.json": {
+      "sha256": "6bae165b5c45660b635289ab87ff37c4189c41b40e9c1fa8b7611f179bebabbd",
+      "bytes": 57588
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-next-local-p10-acceptance-custody.json": {
+      "sha256": "6a45e42414305c7bc41082c9359fdb5d1842598092fbe7cdadbf1656b5f69d23",
+      "bytes": 38140
+    },
+    ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-1.json.gz": {
+      "sha256": "79b48cb8169ba9e4fb35ef2154cc25256ea586c3dcfd0be51a2aefc8f7b1d4b6",
+      "bytes": 876258
+    },
+    ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-2.json.gz": {
+      "sha256": "fd8fac11259f1a2b4aa115f0212ddbf207f6b13033e916b8fa12754ff3817050",
+      "bytes": 876255
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-confirmation-protocol.json": {
+      "sha256": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774",
+      "bytes": 3537
+    },
+    ".maturin/q121-16-8/attempt-002/imported-mark-opening-continuity-84/exit-custody.json": {
+      "sha256": "956df6984fe5391764cc0253c29b1ad45d147bc06e689244bafd6aa8f557f815",
+      "bytes": 1832
+    },
+    ".maturin/q121-16-8/attempt-002/imported-mark-opening-continuity-84/publication-delta.json": {
+      "sha256": "d422142b84aeecbe39be663b28da4033fc77a569f2b3f1071cdeced107afb204",
+      "bytes": 38527
+    },
+    ".maturin/q121-16-8/attempt-002/depth-replenishment-e121-38-01/exit-custody.json": {
+      "sha256": "a57946e369142d217c70b040f7331837781a533aac17b52f73af3f7b1244ba95",
+      "bytes": 815
+    },
+    ".maturin/q121-16-8/attempt-002/depth-replenishment-e121-38-01/publication-delta.json": {
+      "sha256": "266663f8d0f4ce19587f8114d5ff4cc03c793a65baba21d444979af76fff0e9a",
+      "bytes": 7068
+    },
+    ".maturin/q121-16-8/attempt-002/depth-replenishment-e121-38-01/final-validation.json": {
+      "sha256": "b97f8badbd67f22b22d6517fc4c141656cfbc28c791a6f28f6bba5f4efbdaff2",
+      "bytes": 313
+    },
+    ".maturin/q121-16-8/attempt-002/depth-definition-epoch-95/publication-delta.json": {
+      "sha256": "4a010b6c309db0979e363fbe962bbf325c6d5462c740a6a45d9a75681b88e695",
+      "bytes": 68276
+    },
+    ".maturin/q121-16-8/attempt-002/depth-definition-epoch-95/exit-custody.json": {
+      "sha256": "4dbd0a37272d8c31feff39aab851ee1ecefb2ac8d3acb940e99eb9a7873183e4",
+      "bytes": 1749
+    },
+    ".maturin/q121-16-8/attempt-002/depth-definition-epoch-95/final-validation.json": {
+      "sha256": "9b5747dd24d01380b83cfc8512beaec4ecd086a6322d7c09a65565f82f1e2f51",
+      "bytes": 3209
+    },
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/publication-delta.json": {
+      "sha256": "c5bd458e9109e977edb8a0bb11736bee5cae892bc6e621c5651f2d2290f9e74d",
+      "bytes": 54300
+    },
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/exit-custody.json": {
+      "sha256": "03f253aea4f0afee2747496a3ef078561e8bb7b9ffa225989e28ea1987bb578a",
+      "bytes": 1737
+    },
+    ".maturin/q121-16-8/attempt-002/depth-fok-quote-dust-94/final-validation.json": {
+      "sha256": "7810909575ea3a173d210d3e41c2ce49437201fbcf59178929380d55fdfca782",
+      "bytes": 2254
+    },
+    ".maturin/q121-16-8/attempt-002/maintenance-immediate-supersession-93/publication-delta.json": {
+      "sha256": "613c88177b116089a5f426641795109e8248fb8409ed55779ca9c3230b1f570b",
+      "bytes": 58204
+    },
+    ".maturin/q121-16-8/attempt-002/maintenance-immediate-supersession-93/exit-custody.json": {
+      "sha256": "9984e77463a7a0277df0d521fbfcb8e3ff5b00d4acec577ef044e4389f410721",
+      "bytes": 1843
+    },
+    ".maturin/q121-16-8/attempt-002/maintenance-immediate-supersession-93/final-validation.json": {
+      "sha256": "0c0520fb07bd67b822b78b24fe152a2048a20f7b898ddeb024f2bf8228f40e83",
+      "bytes": 2575
+    },
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/publication-delta.json": {
+      "sha256": "d4529de6a41fe1ac850e6c4216729fff107fa6219f3ca6e3e69e8729bc794e19",
+      "bytes": 59129
+    },
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/exit-custody.json": {
+      "sha256": "bfdc165d41e6d2a1e58192255f9700ee486ebf0482d62d5e73dde1ea53bf32c5",
+      "bytes": 1816
+    },
+    ".maturin/q121-16-8/attempt-002/recorded-filled-terminal-order-92/final-validation.json": {
+      "sha256": "d9c56d9ecbcd1e3101db3332908492e1aefbb1367b5c4a7edcadea15417bce03",
+      "bytes": 2445
+    },
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/publication-delta.json": {
+      "sha256": "740e712beab2b50816c22fb79e497ce6ff884d8e78d33fb4cebeb7689118bc95",
+      "bytes": 48214
+    },
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/exit-custody.json": {
+      "sha256": "1d32f1f24701b5d9e36b4cddd848b4849f1939a638acb53716fa55c0858e4062",
+      "bytes": 1843
+    },
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/final-validation.json": {
+      "sha256": "61b56d3995c8d49e556fb019bca9329e4f9e75156113996da832abd8ec9612dc",
+      "bytes": 1794
+    },
+    ".maturin/q121-16-8/attempt-002/recorded-execution-revision-frontier-90/publication-delta.json": {
+      "sha256": "97643b183e61752f8174277d6e056ef0ae71d69bb88a9d225005011b13d12890",
+      "bytes": 76725
+    },
+    ".maturin/q121-16-8/attempt-002/recorded-execution-revision-frontier-90/exit-custody.json": {
+      "sha256": "a5fad16c5082f9c484834c1e12886f32def28a6c429fa24a3b3298b75563c587",
+      "bytes": 1859
+    },
+    ".maturin/q121-16-8/attempt-002/recorded-execution-revision-frontier-90/final-validation.json": {
+      "sha256": "f2927f1fb7d2af51a39cc8c7de1657e9f91548e8ff0f3cb0ac409e02b175dfcd",
+      "bytes": 2417
+    },
+    ".maturin/q121-16-8/attempt-002/imported-invalidated-fx-continuity-88/publication-delta.json": {
+      "sha256": "5de9d6cb3ee9c6363187fe36a240766210c7d8372ad99f57713e2759c69bb8e0",
+      "bytes": 56417
+    },
+    ".maturin/q121-16-8/attempt-002/imported-invalidated-fx-continuity-88/exit-custody.json": {
+      "sha256": "a4eeaa412a1c8a6e94432fb441bddb310ff8251e7ece44788c5a37fc420add3b",
+      "bytes": 1848
+    },
+    ".maturin/q121-16-8/attempt-002/imported-invalidated-fx-continuity-88/final-validation.json": {
+      "sha256": "710db26a51ae6d192ddb567fd1f83e3d8b96a708d1e2aab80a0141fc68e4209e",
+      "bytes": 2049
+    },
+    ".maturin/q121-16-8/attempt-002/imported-risk-profile-continuity-87/publication-delta.json": {
+      "sha256": "d4ef2968f5787319f6c1077865b19e25bcd83890363a21cdbca5659f87320c36",
+      "bytes": 67362
+    },
+    ".maturin/q121-16-8/attempt-002/imported-risk-profile-continuity-87/exit-custody.json": {
+      "sha256": "4aa648370299e01f63cdf094b42496d495f566f24b3ce9b6ccf8605a6338e024",
+      "bytes": 1841
+    },
+    ".maturin/q121-16-8/attempt-002/imported-risk-profile-continuity-87/final-validation.json": {
+      "sha256": "6762b83651513612c9822a4e65b12ac1a30881f2dd8553baaa02af81157a68e4",
+      "bytes": 1796
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/publication-delta.json": {
+      "sha256": "daad1e32e38c00cc2fecadb8b07265573998ae092691535840b197a551c31791",
+      "bytes": 55338
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/exit-custody.json": {
+      "sha256": "cde964328d949ff2670fedb22ee43255663130e5408464eb7316d628c2fc778b",
+      "bytes": 1797
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/final-validation.json": {
+      "sha256": "719eda2cc7506e4d070c1dbb0830e6ad4a393de2520b222c5e8dbe020ee7fc23",
+      "bytes": 2664
+    },
+    ".maturin/q121-16-8/attempt-002/imported-fx-source-continuity-85/publication-delta.json": {
+      "sha256": "99cf67599e5b0d4faa2f1159347cd1376d6e2db8d26964af8e4ee32f536e7d2f",
+      "bytes": 56908
+    },
+    ".maturin/q121-16-8/attempt-002/imported-fx-source-continuity-85/exit-custody.json": {
+      "sha256": "0767f473cbe7f6f45c860cf021aa50d8b3f90c5107465d97d5d4d4464465c52c",
+      "bytes": 1808
+    },
+    ".maturin/q121-16-8/attempt-002/imported-fx-source-continuity-85/final-validation.json": {
+      "sha256": "19645107c8e83e8b4eb23505d08184a6683a119416823f8d8c5f2aeda4a9504e",
+      "bytes": 3298
+    }
+  },
+  "cleanup": {
+    "before": {
+      "free_bytes": 5644898304,
+      "free_inodes": 5642213
+    },
+    "after": {
+      "free_bytes": 5644877824,
+      "free_inodes": 5642212
+    },
+    "scratch_paths": [],
+    "verified_pins": 47,
+    "source_states_equal": true
+  },
+  "verification_run": {
+    "verify.log": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-recovery-inventory-96/verify.log",
+      "sha256": "b2e9b841521106a43fb52e39c19198dfb11dbce5f10e9754c4f226c86ed1106b",
+      "bytes": 406
+    },
+    "verified.json": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-recovery-inventory-96/verified.json",
+      "sha256": "840491166201704e8fdb6bd894ac30fbd38375791a3c2c498c292d5c9d05ba6a",
+      "bytes": 16959
+    }
+  }
+}

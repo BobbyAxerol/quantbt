@@ -64449,6 +64449,39 @@ custodians. Readback opened zero external files and records zero
 recoveries and signed dispositions.
 [Custody and installed /88 report](../docs/upgrades/ri/ri-full-closure-p12-installed-88.md)
 
+**Phase 2 custody and recovery inventory admission through /96.**
+Continue steps 9–10 on RI `084d874` and Q121 `45817ef`. Anchor the
+current custody metadata to the audited /84 checkpoint and verify
+the exact successor chain through /96. Join the 15,991 expected
+digests from both inherited scans and identify candidate repository
+paths with those digests in the current metadata index. Report path
+identity, digest and original disposition without reading candidate
+payloads, workstation files or independent outcomes. Check the
+missing V1 guide name in repository Git history and compare named
+project guide blobs if found. A matching metadata digest, by itself,
+leaves owner verification and the signed disposition open. Q121
+owns publication metadata and RI owns the read-side inventory.
+The shared plan hunks are disjoint. One worker, 768 MiB RSS,
+180 seconds, up to 4 MiB retained and a 5 GiB reserve. Inventory
+zero scratch, installs, builds or financial runs.
+[Evidence and clocks guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
+[Prior /84 custody](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-84.md)
+
+<a id="ri-full-closure-p02-custody-recovery-inventory-96"></a>
+**Phase 2 custody and recovery inventory exit through /96.** Eleven
+exact successor layers add 2,434 paths, change 141 digests and remove
+zero. The canonical current index has 539,110 entries and verifies
+all 15,991 expected gap hashes from the two owner scans. No event
+touches them and no expected digest has an alternate repository
+path in the current index. The missing V1 guide has no exact-name
+reachable Git revision or matching named guide blob. Custodians
+retain the 15,988 missing and three changed paths. The audit records
+zero recoveries, signed dispositions, external payload reads and
+independent looks. Cleanup reverified 47 metadata inputs with zero
+scratch. RI-12 can use the exact custody snapshot for step 58.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-96.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-96.json)
+
 <a id="ri-full-closure-p03"></a>
 #### Phase 3 — RI-02/03 clocks, providers and forecast qualification
 
@@ -66852,6 +66885,7 @@ The optional disabled HMM/filter is `TAG-08`. The other five are
 [Phase 1 /95 source and regression bindings](../docs/upgrades/ri/ri-full-closure-p01-bindings-95.md) ·
 [Phase 2 report](../docs/upgrades/ri/ri-full-closure-p02-originals.md) ·
 [Phase 2 custody continuity through /84](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-84.md) ·
+[Phase 2 custody and recovery inventory through /96](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-96.md) ·
 [Phase 3 report](../docs/upgrades/ri/ri-full-closure-p03-providers.md) ·
 [Phase 4 report](../docs/upgrades/ri/ri-full-closure-p04-economics.md) ·
 [Phase 5 report](../docs/upgrades/ri/ri-full-closure-p05-mechanism.md) ·
