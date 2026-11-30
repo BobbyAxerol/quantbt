@@ -46,6 +46,11 @@ eligible price using native lot and fee rules. If depth or the order lot
 limit prevents spending an affordable residual, the whole FOK cancels.
 [Depth quote FOK accounting and restore](../q121-16/DEPTH_QUOTE_FOK_RESIDUAL_REPORT.md).
 
+A native tick or price-band activation invalidates the executable book for the
+affected symbol. Use an explicit higher-epoch reset snapshot to resume
+matching. Existing alias-only definition changes preserve current depth.
+[Depth definition epoch and restore](../q121-16/DEPTH_DEFINITION_EPOCH_REPORT.md).
+
 For `bar_conditional`, declare `participation_ppm` explicitly. Volume capacity is
 known only at close and is shared across both sides. Orders must be eligible
 strictly before close. An IOC arriving before an unavailable close cannot wait

@@ -1,6 +1,6 @@
 //! Native reconstruction and causal source projections over the shared order
 //! owner. A received book is a source-only view, never a second execution book.
-use super::metadata::*;
+use super::{depth_definition::DepthPriceRules, metadata::*};
 use crate::{
     account::{carry::*, native_currency::*},
     orders::{execution_v1::*, liquidity_v1::*},
@@ -36,14 +36,16 @@ impl CarrySessionV1 {
             .order_execution
             .as_ref()
             .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
-        if !state.bindings.contains_key(&row.symbol) {
-            return Err(FinancialErrorV1::InvalidInput("liquidity symbol binding"));
-        }
+        let binding = state.bindings.get(&row.symbol)
+            .ok_or(FinancialErrorV1::InvalidInput("liquidity symbol binding"))?;
         let mut book = state
             .liquidity
             .clone()
             .ok_or(FinancialErrorV1::InvalidInput("liquidity not configured"))?;
         let applied = book.apply(row, event.available_at)?;
+        if applied == LiquidityApplyV1::Applied {
+            DepthPriceRules::new(binding, state.price_tick_multiples[&row.symbol]).validate_source(row)?;
+        }
         let mut queue = state.liquidity_queue.clone();
         if applied == LiquidityApplyV1::Gap {
             queue.invalidate(row.symbol, event.available_at)?;

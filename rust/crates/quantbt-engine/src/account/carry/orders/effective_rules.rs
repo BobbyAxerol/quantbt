@@ -1,4 +1,5 @@
 //! Effective rule metadata over the existing order/financial mutation owner.
+use super::depth_definition::DepthPriceRules;
 use crate::{
     account::{carry::*, native_currency::*},
     orders::execution_v1::{effective_rules::*, *},
@@ -178,6 +179,8 @@ impl CarrySessionV1 {
         if state.definition_history.len() >= 4096 {
             return Err(FinancialErrorV1::Capacity);
         }
+        let depth_rule_changed = DepthPriceRules::new(&old.binding, state.price_tick_multiples[&symbol])
+            != DepthPriceRules::new(&definition.binding, price_tick_multiple);
         let working: Vec<_> = state
             .indexes
             .active_priority_iter()
@@ -215,6 +218,10 @@ impl CarrySessionV1 {
             self.terminate_order(&activation, id, "DEFINITION_CHANGED_CANCEL_ALL")?;
         }
         let state = self.order_execution.as_mut().expect("order owner");
+        if depth_rule_changed && let Some(book) = &mut state.liquidity {
+            book.invalidate_symbol_at(symbol, event.available_at)?;
+            state.liquidity_queue.invalidate(symbol, event.available_at)?;
+        }
         state.bindings.insert(symbol, definition.binding.clone());
         state
             .price_tick_multiples

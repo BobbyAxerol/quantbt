@@ -57354,6 +57354,10 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native depth definition epoch /95.**
+Tick and price-band activation invalidates the affected native execution book until an explicit new epoch reset. Source prices are checked before admission, and restore compares the known reset to historical fill causes. Alias-only changes retain depth authority. [Published-profile acceptance checkpoint](../docs/upgrades/q121-16/PUBLISHED_PROFILE_ACCEPTANCE_REPORT.md).
+[Report](../docs/upgrades/q121-16/DEPTH_DEFINITION_EPOCH_REPORT.md) and [result](../docs/upgrades/q121-16/depth_definition_epoch_result.json).
+
 **Native depth quote FOK residual /94.**
 Native depth quote FOK requires genuine unspendable dust at all eligible prices. An affordable residual caused by depth or the lot cap prevents any fill, fee or depletion. Static historical checkpoints with a provably affordable residual are rejected.
 [Report](../docs/upgrades/q121-16/DEPTH_QUOTE_FOK_RESIDUAL_REPORT.md) and [result](../docs/upgrades/q121-16/depth_quote_fok_residual_result.json).

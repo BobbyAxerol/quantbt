@@ -12288,6 +12288,16 @@
     }
   ],
   "open_defects": [],
+  "depth_definition_epoch": {
+    "full_inherited_custody_passed": false,
+    "general_status": "OPEN",
+    "report": "DEPTH_DEFINITION_EPOCH_REPORT.md",
+    "result": "depth_definition_epoch_result.json",
+    "result_sha256": "0ff2bccbcd21f8d73d62e984c2ace93e3351f9bbf696ca693daebb2af622720e",
+    "scope": "SCOPED_NATIVE_DEPTH_DEFINITION_EPOCH_PASS",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "depth_quote_fok_residual": {
     "full_inherited_custody_passed": false,
     "general_status": "OPEN",

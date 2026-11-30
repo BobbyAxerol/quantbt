@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native depth definition epoch /95
+
+Use `order_depth_definition_epoch_v1` on the current native binary. After changing tick or price bands, send an explicit higher-epoch reset before using this depth for new executions. Rebuild rejected historical checkpoints from the earlier valid source state.
+[Report](DEPTH_DEFINITION_EPOCH_REPORT.md) and [result](depth_definition_epoch_result.json).
+
 ## Native depth quote FOK residual /94
 
 Use the current core and native binary advertising `order_depth_quote_fok_residual_v1`. Rebuild a rejected checkpoint from its prior valid inputs. Historical changing fee or definition schedules still need their own causal audit evidence.

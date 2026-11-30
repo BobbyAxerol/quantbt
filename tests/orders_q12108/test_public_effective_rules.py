@@ -13,10 +13,15 @@ from test_public_financial_orders import S, endpoint, fixture_request, command
 
 
 def test_old_order_capability_cannot_silently_ignore_effective_rule_inputs(monkeypatch):
+    from dataclasses import asdict
     from types import SimpleNamespace
     import sys
-    from quantbt.core.financial_replay import native_financial_module
+    from quantbt.contracts.compatibility import BoundaryHandshakeV1
+    from quantbt.core.financial_replay import MODELED_IMMEDIATE_MATCH_CAPABILITY, native_financial_module
+
+    descriptor = asdict(BoundaryHandshakeV1(required_capabilities=(MODELED_IMMEDIATE_MATCH_CAPABILITY,)))
     monkeypatch.setitem(sys.modules, "_quantbt_native", SimpleNamespace(
+        q121_boundary_descriptor=lambda: descriptor,
         run_financial_account_v1=lambda *_: pytest.fail("must reject before execution"),
         ORDER_EXECUTION_SCHEMA_VERSION=1, FINANCIAL_RISK_SCHEMA_VERSION=1))
     with pytest.raises(RuntimeError, match="effective order-rule schema"):

@@ -1,5 +1,10 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native depth definition epoch /95
+
+Tick and price-band activation invalidates the affected native execution book until an explicit new epoch reset. Source prices are checked before admission, and restore compares the known reset to historical fill causes. Alias-only changes retain depth authority. [Published-profile acceptance checkpoint](PUBLISHED_PROFILE_ACCEPTANCE_REPORT.md).
+[Report](DEPTH_DEFINITION_EPOCH_REPORT.md) and [result](depth_definition_epoch_result.json).
+
 ## Native depth quote FOK residual /94
 
 Native depth quote FOK requires genuine unspendable dust at all eligible prices. An affordable residual caused by depth or the lot cap prevents any fill, fee or depletion. Static historical checkpoints with a provably affordable residual are rejected.

@@ -4,6 +4,23 @@ use std::collections::BTreeSet;
 use std::sync::Arc;
 
 impl LiquidityStateV1 {
+    /// Price-rule activation invalidates matching without erasing source facts.
+    pub(crate) fn invalidate_symbol_at(&mut self, symbol: u32, at: i64) -> FinancialResult<()> {
+        let Some(book) = self.symbols.get_mut(&symbol) else { return Ok(()); };
+        if at < book.known_at {
+            return invalid("liquidity query precedes current source frontier");
+        }
+        if book.valid {
+            let gaps = self.counters.gaps.checked_add(1).ok_or(FinancialErrorV1::Overflow)?;
+            increment(&mut self.generation, 1)?;
+            self.counters.gaps = gaps;
+        }
+        book.valid = false;
+        book.known_at = at;
+        book.invalidated_at = Some(at);
+        Ok(())
+    }
+
     /// Arithmetic/shape errors are atomic. Identity conflicts deliberately
     /// invalidate matching AND return DuplicateConflict; a caller must not
     /// catch that error and continue using the formerly valid book.
