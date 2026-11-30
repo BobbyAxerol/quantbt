@@ -1,0 +1,56 @@
+# OMA-07 matching and market constraints
+
+**Entry.** `APPROVED / IN_PROGRESS` after the OMA-06 scoped exit at
+`edd0b50`. Keep Q121 `/112` source `320cc4a80213502a13287531f893ad76754d2fe2`
+with the sealed OMA feedback native wheel and both exact core roles. The
+Q121-08 role/fee witness and Q121-09 local report qualify their existing
+producer scopes. The quote-FOK residual and definition-epoch receipts pin
+the inherited source and ABI checks. The separate historical observed
+receipt covers one already captured Binance Spot ETHUSDT taker-book slice.
+It retains its original instrument, source vintage and claim.
+[Approval and detailed guide](../../../upgrade/QUANTBT_OMA_06_08_GOAL_APPROVAL_V1_2_VI.md#goi-oma-07) · [Unified plan](../../../upgrade/implement.md#oma-07) · [OMA-06 closeout](oma-06-closeout.json) · [Q121-08 fees](../q121-08/fee_liquidity_role_tests.json) · [Q121-09](../q121-09/phase-report.json) · [Observed scope](../q121-09/observed_mini_slice_qualification.json)
+
+| WP and guide | Public route and source | Owner, clock and capability | Existing evidence and exit | Gap at entry |
+| --- | --- | --- | --- | --- |
+| W1, MTX-01/02/03/07 | Native orders/callback `simulate`, `OrderExecutionBundle`, `liquidity.rs::match_liquidity`, `depth_fills.rs::fill_depth_order` | Q121 owns eligible depth, fee/asset accounting and effective admission. OMA pins policy and price/quantity lattice at arrival. | Exact asks 100×2, 101×3, 103×4. Rest or cancel one lot, failed FOK consumes zero, follow-up FOK uses the preserved five, post-only control and role/fees. | Venue-specific protective behavior stays profile-gated. |
+| W2, MTX-04/05 | `LiquidityExecutionBundle`, native book/queue overlay and `LiquidityExecutionProfile` | Q121 owns source sequence, market receipt and consumption. OMA owns fidelity and declared source rights. | Existing duplicate, absolute replenish, stale/gap/new epoch and L1 depth cap. Recheck BBO-level refusal and shared consumption under this exact native. | Observed authority is bounded by the original spot slice; queue/impact claims need independent evidence. |
+| W3, MTX-06 | Effective definition, order and revision reports on the existing native route | Q121 owns `replace_order_definition`, working state, reservation and effective cancel. OMA owns the price/time trace. | Check pending and effective cancel, rejected amend keeping old revision and holds, book priority and actual fees. | Clone the exact affected working/cancel states into the new regression roster. |
+| W4, MTX-07/08 | Book/source guards, order expiry and recorded feedback/restore | Q121 owns expiry, ack and financial lifecycle; OMA qualifies halt/stale and reconciliation status by route. | Native no-liquidity/stale controls, expiry receipt and cutoff state. Preserve carry while match unavailable. | Gate exact rate limits, unsupported halt policy and unresolved report producer by tuple. |
+| W5, VAL-01/03 | Public results and installed artifacts, independent literal tapes | OMA compares cash, quantities, clocks, and first divergence. Q121 owns producer and RI owns downstream readback. | Rerun independent expected arithmetic on source and both core roles. Qualify only the recorded observed-slice claims supported by the inherited receipt. | Nautilus and queue calibration retain the separate approvals. |
+| W6, EX1-01…06 and COR-09…11 | `bar_conditional` or explicit phased synthetic opportunities into the same matcher | Q121 owns eligible moment and shared capacity. OMA declares synthetic path, ambiguity and participation rights. | Arrival budget three out of 100, immediate IOC/FOK and later GTC; repeated shared budget five; two predeclared ambiguous paths. | Bind full BAR1M producer separately from an explicit tape or close-capacity path. |
+| W7, COR-05/06 and PAK-07 | Native own-order guard, depth precommit, `matching.rs::would_self_trade` and stream checkpoint | Q121 owns matcher and actual settlement. OMA qualifies STP policy. RI reads signed report population. | Existing guard is same physical account with `STP_CANCEL_TAKER`. Exit needs external2/own2/external3 interaction, policy-specific precommit/rollback, resource and checkpoint controls. | Explicit STP group/mode interaction is open. Shared margin and custody identity stay separate. |
+
+Initial tests use synthetic one-symbol spot books in audit retention with
+integer ticks/lots, quote fees and one native owner. Keep static input,
+admission, match, publication and observation identities. Benchmarks and
+later requalification use matched retention and declared workload scope.
+The first lane admits one worker, 2 GiB RSS, 256 MiB scratch with 5 GiB
+reserve, and known exact native/core artifacts. Its cleanup inventory
+contains only that lane's site, temp, cache and pytest roots. Source and two
+installed consumers retain separate cold preflight and rollback evidence.
+
+Q121 `/121` terminal-receipt work and the RI `/121` installed consumer
+receipt are context for owner coordination. The matching edit stays on the
+approved `/112` source line. The live journal pins both sibling HEADs, their
+working paths, the merge bases and the scoped Q121 producer receipts. Before
+changes to matching or transport, reread file, symbol, scope, clock and
+capability overlap and record the affected business/restore/reader controls.
+
+## Three-level limit, FOK and post-only source evidence
+
+With asks 100×2, 101×3 and 103×4, a buy limit 101 for six fills two lots at
+100 and three at 101. The exact VWAP is 503/5, or 100.6. Both are taker fills
+with one quote fee count each and receipt three clocks after the economic
+fill. Total quote is 19,495 and actual base is five. The GTC remains
+`PartiallyFilled` with one working lot. The IOC is terminal with zero working
+lots and no retained hold. Oversized FOK and crossing post-only controls
+consume zero liquidity and fees and leave 20,000 quote unreserved. A later
+five-lot FOK consumes the preserved book once at the same two prices.
+
+The source lane passed 120 nodes on the exact OMA native candidate. It
+retains the first failed fixture, which expected the coarser `Working`
+state. The test collector reported one JUnit record-property compatibility
+warning on an inherited replenishment test and the test passed. Cleanup
+rechecked 658 files and 169 host processes and observed +28,553,216
+available bytes. W2–W7 and the OMA-07 installed roles remain open.
+[Source and cleanup receipt](oma-07-literal-book-source.json)

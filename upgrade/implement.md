@@ -61655,9 +61655,10 @@ failed receipts.
 <a id="oma-07"></a>
 #### OMA-07 — Matching and market constraints
 
-**Status.** `APPROVED / ENTRY_REVIEW`. The OMA-06 scoped exit is recorded.
-Verify the applicable matching producer receipts, profile inputs and affected
-regression roster under the already approved goal before execution.
+**Status.** `APPROVED / IN_PROGRESS`. The OMA-06 scoped exit, Q121-08/09
+producer bindings and the inherited scoped FOK/definition receipts were
+verified for the declared synthetic spot and native matching lanes.
+[Phase source binding and evidence](../docs/upgrades/oma/oma-07-report.md)
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and
