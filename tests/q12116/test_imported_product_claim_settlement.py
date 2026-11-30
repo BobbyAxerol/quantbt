@@ -8,7 +8,6 @@ from quantbt.core.carry import CarryBundle
 from quantbt.core.financial_replay import FinancialPrice
 from quantbt.core.financial_stream_binding import FinancialInputClockV2
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
-from quantbt.core.outcome_source import OutcomeUnavailable
 from quantbt.core.product_lifecycle import ProductBundle
 
 from .test_physical_action_durable_receipts import CALLER_BYTES, CALLER_SCHEMA, _advance
@@ -128,8 +127,8 @@ def test_second_detached_owner_carries_only_the_unpaid_remainder(cross):
     with NativeFinancialStreamSessionV2(waiting, **config(prior, plan)) as owner:
         assert _advance(owner) == [41]
         before = owner.result(finalize=True).with_action_fx_basis((waiting,))
-        with pytest.raises(OutcomeUnavailable, match='unrestored client receipt authority'):
-            before.action_prefix_for_import()
+        pending, = before.action_prefix_for_import().product_receipts()
+        assert (pending.account, pending.source_event, pending.received_at) == (1, 2053, 42)
     with NativeFinancialStreamSessionV2(middle, **config(prior, plan)) as owner:
         assert _advance(owner) == [41, 42]
         current = owner.result(finalize=True).with_action_fx_basis((middle,))

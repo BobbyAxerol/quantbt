@@ -1,5 +1,13 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Imported pending product payment receipts /119
+
+The native V6 successor separates economic opening cash from values known
+to the client. It delivers sealed product payment receipts at their original
+receive times, supports another detached handoff before delivery, and
+restores the pending state. Both margin laws have literal controls.
+[Report](IMPORTED_PRODUCT_RECEIPTS_REPORT.md) and [result](imported_product_receipts_result.json).
+
 ## Imported pending product claim settlement /118
 
 The recorded V6 owner can carry the signed unpaid amount of a sealed

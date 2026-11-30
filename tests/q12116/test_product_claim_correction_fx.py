@@ -9,7 +9,6 @@ from quantbt.core.financial_replay import FinancialCurrency, FinancialOperation,
 from quantbt.core.financial_stream_binding import FinancialInputClockV2
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from quantbt.core.order_recorded import OrderExecutionRecordedReport
-from quantbt.core.outcome_source import OutcomeUnavailable
 from quantbt.core.risk import CollateralSchedule, CollateralTier
 
 from .test_physical_action_durable_receipts import CALLER_BYTES, CALLER_SCHEMA, _advance, _restore
@@ -163,8 +162,8 @@ def test_imported_foreign_claim_carry_preserves_two_action_lifetimes(cross):
     delay = 8
     unreceived, plan = foreign_claim_batch(31, cross=cross, conversion_delay=delay)
     waiting = _first_owner(unreceived, plan).with_action_fx_basis((unreceived,))
-    with pytest.raises(OutcomeUnavailable, match='unrestored client receipt authority'):
-        waiting.action_prefix_for_import()
+    pending, = waiting.action_prefix_for_import().product_receipts()
+    assert (pending.account, pending.source_event, pending.received_at) == (1, 2053, 32)
     prior_request, _ = foreign_claim_batch(32, cross=cross, conversion_delay=delay)
     prior = _first_owner(prior_request, plan).with_action_fx_basis((prior_request,))
     assert_claims_and_funding(prior)

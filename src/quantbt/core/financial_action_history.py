@@ -85,13 +85,14 @@ class FinancialActionSegmentV1:
         rebuilt = FinancialActionSegmentV1(binding=self.binding, pages=self.pages, order_facts=self.order_facts)
         require(rebuilt.identity == self.identity, 'action history segment identity changed')
 
-    def boundary_obligations(self, *, product_claims=False):
+    def boundary_obligations(self, *, product_claims=False, product_receipts=False):
         # Position/balance/resource carry is explicitly compared at import.
         # Opaque order/clock/entitlement state cannot be reconstructed from it.
         blocked = [p for _, pending, _ in self.order_facts for p in pending]
         blocked += [p for p in _pending(self.pages)
                     if p.startswith(('carry:', 'carry.', 'funding:', 'redemption:'))
-                    and not (product_claims and p.startswith('carry.products.claims:'))]
+                    and not (product_claims and p.startswith('carry.products.claims:'))
+                    and not (product_receipts and p == 'carry:pending-events')]
         sections = self.pages.metadata()['sections']
         if 'carry.borrow' in sections:
             terminal = {(r['account'], r['currency']): r for r in self.pages.rows('account.terminal_balances')}
@@ -190,10 +191,13 @@ class FinancialActionHistoryV1:
                 require(prior.pages.metadata()['profile_revision'] == segment.pages.metadata()['profile_revision'],
                         'action history financial profile revision changed')
                 product_claims = False
+                product_receipts = False
                 if type(plan) is FinancialActionPlanV6:
                     from .financial_imported_product_claims import validate_product_claim_transition
                     product_claims = validate_product_claim_transition(prior.pages, segment)
-                if prior.boundary_obligations(product_claims=product_claims):
+                    import_identity = getattr(segment.binding.executed.request, 'action_import_identity', None)
+                    product_receipts = callable(import_identity) and import_identity() is not None
+                if prior.boundary_obligations(product_claims=product_claims, product_receipts=product_receipts):
                     raise OutcomeUnavailable('unrestored order/carry authority at action history boundary; use full-state durable restore')
                 roots = [r for r in segment.pages.rows('account.operations') if r['parent_row'] is None]
                 require(all(r['available_at'] > boundary for r in roots),
@@ -234,11 +238,11 @@ def collect_action_history(previous_results):
             receipts = collect_action_receipts(prior, binding.executed, segment.pages, binding.plan.accounts)
             receipt_rows.append((segment.identity, receipts))
     prefix = FinancialActionHistoryV1(segments=tuple(segments))
-    from .financial_action_fx import action_fx_prefix
+    from .financial_action_fx import FX_PREFIX_KEY, action_fx_prefix
     fx_prefix = action_fx_prefix(previous_results)
     receipts = ImportedActionReceiptsV1(rows=tuple(receipt_rows)) if receipt_rows else None
     if receipts is not None:
-        imported_receipts({RECEIPT_HISTORY_KEY: receipts}, prefix.segments)
+        imported_receipts({RECEIPT_HISTORY_KEY: receipts, FX_PREFIX_KEY: fx_prefix}, prefix.segments)
     return prefix, receipts, fx_prefix
 
 
@@ -247,7 +251,10 @@ def bind_action_history(result, prefix, receipts, fx_prefix):
     from .financial_action_receipts import RECEIPT_HISTORY_KEY
     binding, pages = _financial_action_context(result)
     sealed_import = getattr(binding.executed.request, 'action_import_identity', None)
-    if sealed_import is not None and (expected := sealed_import()) is not None:
+    expected = sealed_import() if callable(sealed_import) else None
+    if receipts is not None and receipts.rows[-1][1].product_payments and expected is None:
+        raise OutcomeUnavailable('pending product receipts require a sealed native stream handoff')
+    if expected is not None:
         from .financial_action_import import FinancialActionImportV1
         imported = FinancialActionImportV1(history=prefix, receipts=receipts, fx_sources=fx_prefix)
         require(imported.identity == expected, 'imported action history differs from sealed stream root')

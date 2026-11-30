@@ -282,6 +282,21 @@ pub enum OrderActionV1 {
     MaintenanceCheck(OrderMaintenanceCheckV1),
     ObservedCorrectionGroup(RecordedCorrectionGroupV1),
     ObservedCorrectionBatch(Vec<RecordedCorrectionGroupV1>),
+    /// Driver-derived from the sealed predecessor. There is no user order input of this kind.
+    ImportProductReceiptsV1(Vec<ImportedProductReceiptV1>),
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct ImportedProductReceiptV1 {
+    pub predecessor_event: u64,
+    pub original_event: u64,
+    pub source_event: u64,
+    pub account: AccountId,
+    pub economic_at: i64,
+    pub available_at: i64,
+    pub received_at: i64,
+    pub operation_ids: Vec<u64>,
+    pub effects: Vec<crate::account::native_currency::FinancialBalanceEffectV1>,
 }
 
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
@@ -315,6 +330,7 @@ impl OrderActionV1 {
         use crate::session::causal_clock::{ActorV1 as Actor, ClockPhaseV1 as Phase};
         match self {
             Self::Configure { .. }
+            | Self::ImportProductReceiptsV1(_)
             | Self::ConfigureBarController(_)
             | Self::ConfigureBarControllerV2 { .. }
             | Self::BarControllerOpen(_)

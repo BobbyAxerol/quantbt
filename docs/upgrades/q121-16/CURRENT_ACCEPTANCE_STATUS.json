@@ -12403,6 +12403,28 @@
     }
   ],
   "open_defects": [],
+  "imported_product_receipts": {
+    "affected_rows": [
+      "R1",
+      "R2",
+      "R2B",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R8",
+      "R10"
+    ],
+    "checkpoint_restore_count": 5,
+    "ci_release": false,
+    "general_complete": false,
+    "report": "docs/upgrades/q121-16/IMPORTED_PRODUCT_RECEIPTS_REPORT.md",
+    "result": "docs/upgrades/q121-16/imported_product_receipts_result.json",
+    "result_sha256": "e83f9aeb3fc5d421c015ee3fecefb49eb4b840bb89aaa532d89ea2f242eb9de7",
+    "scope": "SCOPED_IMPORTED_PRODUCT_RECEIPTS_PASS",
+    "scratch_cleanup_complete": true,
+    "selected_source_and_each_installed_artifact_passes": 78
+  },
   "imported_transfer_fx_fees": {
     "general_status": "OPEN",
     "report": "IMPORTED_V6_TRANSFER_FX_FEES_REPORT.md",

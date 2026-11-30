@@ -42,3 +42,6 @@ outcome/restore remain open. Q121-16.7 and 16.8 remain open. Older Rust
 boundary evidence remains unavailable. Nautilus remains opt-in for owned
 stops. OHLC/OLHC remain declared simulation paths. CI and release await
 approval. [Structured result](product_claim_correction_fx_result.json)
+
+The /119 successor covers the pending product payment receipt boundary
+that the /116 artifact refused in this report. [Successor report](IMPORTED_PRODUCT_RECEIPTS_REPORT.md)

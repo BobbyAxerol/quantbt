@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Imported pending product payment receipts /119.**
+Move already-booked settlement feedback across a sealed V6 handoff.
+Expose the exact received balance before and after each payment receipt
+under both margin laws and verify delayed action completion after restore
+and further detached continuation.
+[Report](../docs/upgrades/q121-16/IMPORTED_PRODUCT_RECEIPTS_REPORT.md)
+and [result](../docs/upgrades/q121-16/imported_product_receipts_result.json).
+
 **Imported pending product claim settlement /118.**
 Seed the recorded V6 successor with exact unpaid closed linear expiry
 claims from its sealed predecessor. Reconcile the native balance buckets,

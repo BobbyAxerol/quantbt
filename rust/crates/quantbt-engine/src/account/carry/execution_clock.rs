@@ -129,6 +129,7 @@ impl CarrySessionV1 {
             let role = if self.financial.contains_key(&event.id.0) { "raw_financial" }
                 else { match self.economic.get(&event.id.0).map(|e| &e.action) {
                     Some(CarryActionV1::FundingEntitlement { .. }) => "funding_entitlement",
+                    Some(CarryActionV1::Order(OrderActionV1::ImportProductReceiptsV1(_))) => "imported_product_receipts",
                     Some(CarryActionV1::Order(OrderActionV1::ObservedReport { .. }
                         | OrderActionV1::ObservedCorrectionGroup(_)
                         | OrderActionV1::ObservedCorrectionBatch(_))) => "recorded_report",

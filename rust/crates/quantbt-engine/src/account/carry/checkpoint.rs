@@ -323,6 +323,7 @@ impl CarrySessionV1 {
         }
         self.clock.validate_checkpoint().map_err(|_| invalid())?;
         self.account.validate_durable_checkpoint()?;
+        self.validate_imported_product_receipt_checkpoint()?;
         if let Some(history) = &self.observations {
             history.validate_checkpoint_cells(&self.account.plan)?;
         }

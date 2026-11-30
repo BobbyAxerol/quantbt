@@ -1,5 +1,13 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Imported pending product payment receipts /119
+
+The recorded V6 successor now accepts pending product payment receipts
+from a sealed book. Actual payments remain in the preceding journal, while
+the successor publishes the client knowledge and outcome completion on
+the original receive clock.
+[Report](IMPORTED_PRODUCT_RECEIPTS_REPORT.md) and [result](imported_product_receipts_result.json).
+
 ## Imported pending product claim settlement /118
 
 The paired core and native recorded V6 boundary can open with sealed

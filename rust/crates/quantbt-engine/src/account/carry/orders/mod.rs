@@ -2,6 +2,7 @@
 //! scheduler, cash book, venue service or callback-side matching loop.
 
 mod account_feedback;
+mod imported_product_receipts;
 mod product_expiry;
 mod admission;
 mod algorithm_guards;

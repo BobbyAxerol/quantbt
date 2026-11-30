@@ -65,14 +65,20 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
     let bridge = py.import("quantbt.core.financial_action_import")?;
     type FxRow = (i64, u64, u64, u64, i64, i64, i64, u32, Option<i64>);
     type ClaimRow = (u64, i64, i64, i64, i64, i64, i64, u32);
+    type ReceiptRow = (u64, u64, u64, i64, i64, i64, i64, Vec<u64>, Vec<(i64, [i64; 7])>);
     type LegacyBoundary<'py> = (i64, Bound<'py, PyTuple>, Vec<(i64,i64)>, Option<Vec<FxRow>>);
-    let (opening_at, profiles, closed, fx, claims) = if bridge.hasattr("_native_imported_owner_boundary_v2")? {
+    let (opening_at, profiles, closed, fx, claims, receipts) = if bridge.hasattr("_native_imported_owner_boundary_v3")? {
+        let result = bridge.getattr("_native_imported_owner_boundary_v3")?.call1((before, request, prefix))?;
+        result.extract::<(i64, Bound<'_, PyTuple>, Vec<(i64,i64)>, Option<Vec<FxRow>>, Vec<ClaimRow>, Vec<ReceiptRow>)>()?
+    } else if bridge.hasattr("_native_imported_owner_boundary_v2")? {
         let result = bridge.getattr("_native_imported_owner_boundary_v2")?.call1((before, request, prefix))?;
-        result.extract::<(i64, Bound<'_, PyTuple>, Vec<(i64,i64)>, Option<Vec<FxRow>>, Vec<ClaimRow>)>()?
+        let (opening, profiles, closed, fx, claims) =
+            result.extract::<(i64, Bound<'_, PyTuple>, Vec<(i64,i64)>, Option<Vec<FxRow>>, Vec<ClaimRow>)>()?;
+        (opening, profiles, closed, fx, claims, Vec::new())
     } else {
         let (opening_at, profiles, closed, fx): LegacyBoundary<'_> = bridge
             .getattr("_native_imported_owner_boundary")?.call1((before, request, prefix))?.extract()?;
-        (opening_at, profiles, closed, fx, Vec::new())
+        (opening_at, profiles, closed, fx, Vec::new(), Vec::new())
     };
     let profiles = profiles.iter().map(|profile| crate::product_request::profile(&profile)).collect::<PyResult<_>>()?;
     let closed = closed.into_iter().map(|(account, instrument)| Ok((crate::financial_request::physical(account)?,
@@ -94,7 +100,20 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
     }).collect::<PyResult<_>>()?;
     let products = ImportedProductBoundaryV1::new(profiles, closed)
         .and_then(|boundary| boundary.with_claims(claims, opening_at)).map_err(error)?;
-    Ok(Some(ImportedFinancialBoundaryV1 { opening_at, products, fx }))
+    let receipts = receipts.into_iter().map(|(predecessor_event, original_event, source_event, owner, economic_at,
+        available_at, received_at, operation_ids, rows)| {
+        let account = crate::financial_request::physical(owner)?;
+        let effects = rows.into_iter().map(|(currency, [available, reserved, locked, principal, interest, receivable, payable])| {
+            Ok(FinancialBalanceEffectV1 { key: (account, crate::financial_request::currency(currency)?),
+                before: NativeBalanceV1::default(),
+                after: NativeBalanceV1 { available, reserved, locked, principal, interest, receivable, payable } })
+        }).collect::<PyResult<_>>()?;
+        Ok(quantbt_engine::orders::execution_v1::ImportedProductReceiptV1 {
+            predecessor_event, original_event, source_event, account, economic_at, available_at,
+            received_at, operation_ids, effects,
+        })
+    }).collect::<PyResult<_>>()?;
+    Ok(Some(ImportedFinancialBoundaryV1 { opening_at, products, fx, receipts }))
 }
 #[derive(serde::Serialize,serde::Deserialize)]
 struct SavedDriverV2 {
@@ -157,8 +176,9 @@ impl FinancialFeedbackOwner {
             // admission. No financial work or target mutation has occurred.
             encode(&SavedDriverV2{metadata:staged.clone(),done:false,callback_submissions:self.callback_submissions}).map_err(error)?;
         }
-        let carry=carry.ok_or_else(||error("stream requires an explicit causal clock budget"))?;
+        let mut carry=carry.ok_or_else(||error("stream requires an explicit causal clock budget"))?;
         if let Some(boundary) = &stream.imported {
+            boundary.attach_receipts(&mut carry).map_err(error)?;
             boundary.validate_inputs(&financial.operations, &carry.events).map_err(error)?;
         }
         let stream=self.stream.as_mut().unwrap();

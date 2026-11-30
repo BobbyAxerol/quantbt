@@ -1,5 +1,15 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Imported pending product payment receipts /119
+
+Use a pair advertising `financial_imported_product_receipts_v1`. Attach
+the exact original request chain with `with_action_fx_basis` before sealing
+`action_prefix_for_import()`. Open the new V6 stream at the predecessor's
+closing time with the sealed actual balances and scope. The owner schedules
+the original product payment feedback. Use the full-state checkpoint for
+other outstanding feedback types.
+[Report](IMPORTED_PRODUCT_RECEIPTS_REPORT.md) and [result](imported_product_receipts_result.json).
+
 ## Imported pending product claim settlement /118
 
 Use a pair advertising `financial_imported_product_claims_v1`. Seal the

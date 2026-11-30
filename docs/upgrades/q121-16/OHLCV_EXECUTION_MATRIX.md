@@ -1,5 +1,13 @@
 # Current OHLCV execution and reporting matrix
 
+## Imported pending product payment receipts /119
+
+Rust `recorded_orders` with V6 physical-account outcomes supports detached
+delivery of audited pending product payment receipts through
+`financial_imported_product_receipts_v1`. Named controls cover fee-bearing
+payments, delayed client knowledge, multi-hop continuation and restore.
+[Report](IMPORTED_PRODUCT_RECEIPTS_REPORT.md) and [result](imported_product_receipts_result.json).
+
 ## Imported pending product claim settlement /118
 
 Rust `recorded_orders` with V6 physical-account outcomes accepts an
