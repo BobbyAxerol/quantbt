@@ -69558,6 +69558,29 @@ Q121 owns the expiry component gate. RI-12 owns the next
 affected rerun after the sealed producer handoff.
 [Step 58 register](../docs/upgrades/ri/ri-full-closure-p12-review-register-118-recovery-budget.json)
 
+**Phase 1 /119 detached V6 pending-receipt handoff.** RI
+authenticates Q121 `9b72c21047ca31b3e770733f15a966af27998471`
+against /118. The current source and two installed producer roles
+agree on 78 cases, including 12 focused. RI verifies 32 committed
+paths, exact core/native and eight stored packet seals. The old
+wheel refuses the pending-receipt prefix at adapter and factory.
+
+The tied time-40 receipt events keep distinct dispatch sequence.
+Both callbacks see cash 124 and 108 after the shared Feedback
+phase. The first RI check expected an intermediate callback view.
+The retained actual receipt and unchanged phase priority support
+the corrected expectation. Q121 owns actual and received cash
+and expiry authority. RI owns the affected consumers. OMA remains
+on its separate foundation tuple.
+
+The custody layer adds 128 paths, changes 27 and removes zero.
+RI reverified 139 pins with zero scratch, new execution or
+independent access. Phase 2 verifies the inherited original
+dispositions. Phase 12 reruns affected checks on the exact /119
+consumer composition.
+[Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-product-receipts-119.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-product-receipts-119.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
