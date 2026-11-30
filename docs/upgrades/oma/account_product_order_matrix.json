@@ -21,8 +21,8 @@
       "attached": "unsupported",
       "conditional": "separate lifecycle qualification",
       "margin": "own settled cash and inventory",
-      "ordinary": "Q121 /112 funded recorded cash spot",
-      "route": "QuantBTEndpoint.simulate(financial_request=...)",
+      "ordinary": "CashSpotVenueBindingV1 with Q121 /112 funded recorded cash spot; full uint32 account identity",
+      "route": "QuantBTEndpoint.simulate(financial_request=..., venue_binding=...)",
       "scope": "synthetic cash spot owned inventory"
     },
     {

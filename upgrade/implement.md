@@ -61170,11 +61170,13 @@ deferred evidence claims retain their existing owners and destinations.
 <a id="oma-02"></a>
 #### OMA-02 — Venue rules and historical policy
 
-**Status.** APPROVED / IN_PROGRESS. Foundation `/112` and selected Q121-02/06
-entry boundaries verified. `4bc20f2` passed 734 cases per source and installed
-core role, including the advanced-account guards. The native public financial
-policy binding and remaining field/data witnesses stay open.
-[Phase report and gate register](../docs/upgrades/oma/oma-02-report.md).
+**Status.** `COMPLETE_SCOPED_WITH_DEFERRED_EVIDENCE`. Candidate `d4072d4`
+passed 779 cases per source and installed core role on `/112`. The verified
+scope includes static native cash spot, modeled ordinary derivatives, static
+attached policy and minute-input preparation. Exact account-effective venue
+authority remains `BLOCKED_PROFILE/DATA`; financial interactions retain their
+later gates. [Phase report](../docs/upgrades/oma/oma-02-report.md) and
+[machine closeout](../docs/upgrades/oma/oma-02-closeout.json).
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and
@@ -61257,7 +61259,9 @@ approved earlier policy identity for replay and retain the transition/guard rece
 <a id="oma-03"></a>
 #### OMA-03 — Resource ledger, balance scopes and sizing
 
-**Status.** APPROVED / NOT_STARTED. Await listed dependency gates.
+**Status.** APPROVED / ENTRY_READY for the scoped Q121-04/05 ledger and the
+completed synthetic OMA-02 profile scope. The Q121-05 mixed-integration gate
+retains its recorded status. [OMA-02 prerequisite](../docs/upgrades/oma/oma-02-closeout.json).
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and
