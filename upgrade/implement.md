@@ -67518,6 +67518,18 @@ The inherited 15,988 missing and three changed paths remain open.
 [Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-funding-clock-100.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-funding-clock-100.json)
 
+**Phase 12 /100 static composition exit.** Candidate `de32861`
+reconciles the unified plan and 825 source hashes with one changed
+source file compared with /99. All 5,643 local links and 1,866
+Markdown anchors passed. The parent-relative pack restores the
+exact tree. The cleanup pin was re-bound to the committed RI plan
+and scratch exited empty. Q121's live follow-up overlaps the
+funding receipt and partition contract. The automatic approval
+review requires separate approval for the proposed cold restore
+executions. RI runtime, both installed roles and Parquet remain
+pending on this checkpoint.
+[Static result](../docs/upgrades/ri/ri-full-closure-p12-static-funding-clock-100.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
