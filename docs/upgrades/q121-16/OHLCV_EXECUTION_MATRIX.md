@@ -1,5 +1,22 @@
 # Current OHLCV execution and reporting matrix
 
+## Recorded cumulative restatement /109
+
+The Rust recorded-orders route supports an explicit historical quantity
+restatement for one actual fill. It joins the remaining fill amounts,
+the native account and the real received clock. The audited V6 profile
+checks both isolated and pooled cross physical owners.
+[Report](RECORDED_CUMULATIVE_RESTATEMENT_REPORT.md) and [result](recorded_cumulative_restatement_result.json).
+
+## Recorded cumulative working correction /108
+
+The native recorded-orders route updates actual fill quantity, fees and
+working-order reserves for the admitted spot and linear reduction profiles.
+A cumulative confirmation keeps its receipt clock. The V6 action profile
+uses the received clock and its original monetary execution authority
+under isolated and pooled cross.
+[Report](RECORDED_CUMULATIVE_WORKING_CORRECTION_REPORT.md) and [result](recorded_cumulative_working_correction_result.json).
+
 ## Recorded cumulative confirmation /107
 
 The native recorded-orders profile retains a zero-delta confirmation of

@@ -24,7 +24,7 @@ if TYPE_CHECKING:
     from .liquidity_execution import LiquidityExecutionBundle
     from .risk import RiskRequest
     from .order_execution_rules import OrderExecutionFeeProfile, OrderExecutionDefinition
-    from .order_recorded import OrderExecutionRecordedReport
+    from .order_recorded import OrderExecutionRecordedReport, OrderExecutionRecordedRestatementV2
     from .order_risk_observations import OrderRiskObservationPlan, OrderRiskObservationPlanV2, RecordedOrderRiskObservationPlanV1
     from .order_business import OrderBusinessResponsePlan
 
@@ -354,7 +354,7 @@ class OrderExecutionBundle:
     liquidity_bundle: LiquidityExecutionBundle | None = None
     algorithm_bundle: ExecutionAlgorithmBundle | ExecutionAlgorithmBundleV2 | None = None
     package_bundle: PackageExecutionBundle | PackageExecutionBundleV2 | None = None
-    recorded_reports: tuple[OrderExecutionRecordedReport, ...] = ()
+    recorded_reports: tuple[OrderExecutionRecordedReport | OrderExecutionRecordedRestatementV2, ...] = ()
     business_response_plan: OrderBusinessResponsePlan | None = None
     schema_version: int = field(default=1, init=False)
 

@@ -1,0 +1,161 @@
+{
+  "architecture_gate": "PASS",
+  "base_commit": "d0c44df61c159d778f53349b2227f4ab62b96016",
+  "checkpoints": {
+    "linear-cross": {
+      "client_clocks": [
+        18,
+        21,
+        22,
+        31,
+        32,
+        38
+      ],
+      "inherited": 5,
+      "physical_suffix": 1
+    },
+    "linear-isolated": {
+      "client_clocks": [
+        18,
+        21,
+        22,
+        31,
+        32,
+        38
+      ],
+      "inherited": 5,
+      "physical_suffix": 1
+    },
+    "predecessor-working": {
+      "client_clocks": [
+        11,
+        14,
+        18,
+        20
+      ],
+      "inherited": 1,
+      "packet": {
+        "client_clocks": [
+          7
+        ],
+        "raw_sha256": "7e0b7981dd0bd382f4df0ebc0f682658eef2b4ae8f531d18bb3ea83d53f81286",
+        "stored_sha256": "aae1368ee7246d88fcc1b08d3e0b166728b41b05dd88a4c03f9d226bdeac7f3e"
+      },
+      "physical_suffix": 1
+    },
+    "spot-13": {
+      "client_clocks": [
+        22,
+        27,
+        32
+      ],
+      "inherited": 2,
+      "physical_suffix": 1
+    },
+    "spot-20": {
+      "client_clocks": [
+        22,
+        27,
+        32
+      ],
+      "inherited": 2,
+      "physical_suffix": 1
+    },
+    "spot-25": {
+      "client_clocks": [
+        27,
+        32
+      ],
+      "inherited": 3,
+      "physical_suffix": 0
+    }
+  },
+  "ci_release_push_calls": 0,
+  "cleanup": {
+    "duplicate_bytes": 2363392,
+    "observed_delta": 2363392,
+    "verified_hashes_twice": 1431
+  },
+  "cleanup_sha256": "de90eed0ef0d329988e012e9fedbc68f3ff7cffc182b14ea82f529139823a74f",
+  "core_artifacts": {
+    "sdist": {
+      "path": ".maturin/q121-16-8/attempt-002/recorded-cumulative-restatement-109/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "8333184db9fe6adec638c458b40c6cee71a4cfff78bd50717c1b56b45be565f4"
+    },
+    "sdist-wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/recorded-cumulative-restatement-109/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "e7e60866f26bed6cbe2690e94b330236ea7845677092fd2b9a6a1b2c4c2857ca"
+    },
+    "wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/recorded-cumulative-restatement-109/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "e7e60866f26bed6cbe2690e94b330236ea7845677092fd2b9a6a1b2c4c2857ca"
+    }
+  },
+  "core_manifest_sha256": "8cb5008604f833b661b0d96d12289c1b1803084eae64c8688082ac447ffab5c8",
+  "endpoint_limits": {
+    "Nautilus": "opt-in owned stop",
+    "OHLC/OLHC": "declared simulated paths"
+  },
+  "focused": {
+    "initial_junit_sha256": "76dfb24eb356e806a74573216acf9afe74c0d12734f3a0ac97dc620c0cbe9113",
+    "initial_oracle_mismatches": 4,
+    "junit_sha256": "0a15b7bf99bdc16c0fedcc133dcff556798a2818c3abc33c2b2c08661f4c7564",
+    "passed": 21
+  },
+  "full_inherited_custody_passed": false,
+  "mixed_pair": {
+    "append": "REFUSED_PREDECESSOR",
+    "component": "REFUSED_PREDECESSOR",
+    "typed": "REFUSED_PREDECESSOR"
+  },
+  "native": {
+    "elf_sha256": "d4ee8d1301aec60b8711c9990c8559f81449f2cf5c227910e4a7689ce8a48252",
+    "wheel_sha256": "bc7b1635741047aa4f85ad2935b8ced0b9f2f7fddc221f8845f0a225cf9ad63f"
+  },
+  "native_manifest_sha256": "1a08ec1eade6f79415226b051d20bd76104263a717f0001bf4e940590f7d96ac",
+  "open_scope": [
+    "multi-root cumulative restatements under one atomic source declaration",
+    "general outcome imports, action ownership and durable restore",
+    "general native margin, partial liquidity, async, FX and hedge",
+    "old Rust boundary evidence"
+  ],
+  "phase_16_7": "OPEN",
+  "phase_16_8": "OPEN",
+  "predecessor_regression_count": 377,
+  "rust": {
+    "engine": {
+      "ignored": 12,
+      "passed": 1035
+    },
+    "log_sha256": "e2a76c416957eaa0058597f8b2865d569ef0153391f8d362060928422f76f586",
+    "product": {
+      "passed": 47
+    },
+    "recorded": {
+      "passed": 6
+    }
+  },
+  "source_freeze_sha256": "a8c8b3fb519707628d3f78c2c7a24326184d9a2d117e390ea623a2fafcdccb43",
+  "status": "SCOPED_RECORDED_CUMULATIVE_RESTATEMENT_PASS",
+  "supported_scope": [
+    "historical recorded cumulative spot fill quantity correction with explicit downstream amount",
+    "one monetary root with later actual fills preserved",
+    "isolated and pooled cross V6 linear reduction with actual client receipt",
+    "successive sequenced quantity corrections and checkpoint restore"
+  ],
+  "tests": {
+    "direct-wheel": {
+      "junit_sha256": "8669f68105a5007a477f2f22c574888a5e6b09002468bc6f9a4b1c6008a3de57",
+      "passed": 398
+    },
+    "qualified-source": {
+      "junit_sha256": "b990a1f96e4cdca4073488ab5e3c49cdcd51c748691cbe991c21e3a1b1d61826",
+      "passed": 398
+    },
+    "sdist-wheel": {
+      "junit_sha256": "c9a3f9b1f21cbc29d6dc87c73d586dfe64a70ca082dd4332122190e3f3a6ecaf",
+      "passed": 398
+    }
+  },
+  "whole_requested_program_complete": false
+}

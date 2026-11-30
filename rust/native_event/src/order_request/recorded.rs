@@ -9,7 +9,8 @@ use quantbt_engine::{
 };
 
 pub(super) fn action(row: &Bound<'_, PyAny>, mode: ReportModeV1) -> PyResult<OrderActionV1> {
-    if unsigned(row, "schema_version")? != 1 {
+    let schema = unsigned(row, "schema_version")?;
+    if !matches!(schema, 1 | 2) {
         return Err(error("unsupported recorded report schema_version"));
     }
     let revision = small(row, "report_revision")?;
@@ -35,6 +36,9 @@ pub(super) fn action(row: &Bound<'_, PyAny>, mode: ReportModeV1) -> PyResult<Ord
         }
         _ => return Err(error("recorded report mode must match profile.report_mode")),
     };
+    if schema == 2 && (mode != ReportModeV1::Cumulative || revision == 0) {
+        return Err(error("restatement requires an authorized cumulative correction"));
+    }
     let raw = row.getattr("operation")?;
     let operation = if raw.is_none() { None } else {
         let op = crate::financial_request::operation(&raw, 0)?;
@@ -55,7 +59,16 @@ pub(super) fn action(row: &Bound<'_, PyAny>, mode: ReportModeV1) -> PyResult<Ord
         if !operation.as_ref().is_some_and(|op| matches!(op.kind, FinancialOperationKindV1::Correction { .. })) {
             return Err(error("report correction requires explicit financial correction"));
         }
-        ReportAdmissionV1::AuthorizedCorrection { previous: ReportIdV1(unsigned(row, "previous_report_id")?) }
+        let previous = ReportIdV1(unsigned(row, "previous_report_id")?);
+        if schema == 2 {
+            ReportAdmissionV1::AuthorizedCumulativeRestatement {
+                previous,
+                through: ReportIdV1(unsigned(row, "through_report_id")?),
+                through_quantity: bounded(row, "through_quantity_lots", 0, i64::MAX as u64)?,
+            }
+        } else {
+            ReportAdmissionV1::AuthorizedCorrection { previous }
+        }
     };
     Ok(OrderActionV1::ObservedReport {
         report: ExecutionReportV1 {

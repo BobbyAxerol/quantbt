@@ -626,3 +626,23 @@ latest economic execution available for a later authorized correction.
 Native spot controls reconcile fees, inventory, retained clocks and durable
 continuation. General outcome, margin and external execution remain open.
 [Report](RECORDED_CUMULATIVE_CONFIRMATION_REPORT.md) and [result](recorded_cumulative_confirmation_result.json).
+
+### Recorded cumulative working correction /108
+
+R1, R2, R2B, R4, R5, R8 and R10 advance for ordinary recorded spot and
+linear reduce-only orders with cumulative quantities. The native owner
+reconciles the current hold and exposes the actual confirmation and
+correction clocks. Fresh restores verify isolated and pooled cross V6
+outcomes as well as spot continuation. General imported ownership,
+downstream quantity restatement and other optional profiles remain open.
+[Report](RECORDED_CUMULATIVE_WORKING_CORRECTION_REPORT.md) and [result](recorded_cumulative_working_correction_result.json).
+
+### Recorded cumulative restatement /109
+
+R1, R2, R2B, R4, R5, R8 and R10 advance for a correction of one
+historical recorded cumulative fill with explicit downstream evidence.
+The native owner checks the declared quantity, unchanged later actual
+fills, working reserve and committed receipt. Fresh restore verifies the
+spot books and both linear margin laws. General imports, multi-root
+correction and other execution profiles remain open.
+[Report](RECORDED_CUMULATIVE_RESTATEMENT_REPORT.md) and [result](recorded_cumulative_restatement_result.json).

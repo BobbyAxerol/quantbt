@@ -1,5 +1,22 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Recorded cumulative restatement /109
+
+Use the typed downstream frontier for an authoritative correction of one
+older economic fill after later cumulative snapshots. Verify the amended
+order quantity, the unchanged later fills, the native reserve and the
+actual client receipt on restore under both margin laws.
+[Report](RECORDED_CUMULATIVE_RESTATEMENT_REPORT.md) and [result](recorded_cumulative_restatement_result.json).
+
+## Recorded cumulative working correction /108
+
+Audit the native recorded spot and linear reduction paths with a partially
+filled cumulative order. Reconcile the current reserve, effective price
+and fees, and the real client receipt after restore under isolated and
+pooled cross. Historical quantity changes require reconciliation of the
+later economic snapshots.
+[Report](RECORDED_CUMULATIVE_WORKING_CORRECTION_REPORT.md) and [result](recorded_cumulative_working_correction_result.json).
+
 ## Recorded cumulative confirmation /107
 
 The recorded-order owner retains unchanged terminal cumulative totals as

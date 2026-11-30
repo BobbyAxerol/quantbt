@@ -150,9 +150,10 @@ class FinancialActionPlanV6:
                          or row.command.action == 'amend' and row.command.demand_unit == 'lots'
                          or row.command.action == 'place' and row.command.reduce_only
                          for row in bundle.scheduled_commands)
-                 and all(row.operation is not None and (row.operation.kind == 'position_fill'
-                         or row.operation.kind == 'correction' and row.operation.replacement is not None
-                         and row.operation.replacement.kind == 'position_fill')
+                 and all((row.mode == 'cumulative' and row.report_revision == 0 and row.quantity_lots > 0)
+                         if row.operation is None else
+                         (row.operation.kind == 'position_fill' or row.operation.kind == 'correction'
+                          and row.operation.replacement is not None and row.operation.replacement.kind == 'position_fill')
                          for row in bundle.recorded_reports),
                  'V6 requires scheduled reduce-only placements, owned lot amendments or cancellations, and recorded linear exit facts')
         placements = {}
@@ -172,7 +173,7 @@ class FinancialActionPlanV6:
             _require((bundle.scheduled_commands and bundle.recorded_reports)
                      or (has_expiry and not bundle.scheduled_commands and not bundle.recorded_reports),
                      'V6 requires recorded order exits or a dedicated linear expiry without order ingress')
-        if any(row.operation.kind == 'correction' for row in bundle.recorded_reports):
+        if any(row.operation is not None and row.operation.kind == 'correction' for row in bundle.recorded_reports):
             _require('order_recorded_working_linear_reduction_correction_v1' in request.handshake.required_capabilities,
                      'V6 recorded corrections require the native linear reduction correction capability')
 
