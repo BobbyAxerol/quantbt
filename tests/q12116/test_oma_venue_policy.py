@@ -10,8 +10,12 @@ from quantbt.adapters.venue_execution import VenueOrderSpecV1
 from quantbt.adapters.venue_policy import VenuePolicyRevisionV1, VenuePolicyScopeV1, resolve_venue_policy
 from quantbt.contracts._shared import ContractError, canonical_json
 from quantbt.contracts.profiles import RevisionWindowV1
+from quantbt.core.financial_replay import FinancialPrice
+from quantbt.core.order_execution import OrderExecutionOpportunity
+from quantbt.core.risk import CollateralSchedule, CollateralTier, MarginParameters, RiskFrame, RiskProfile, RiskRequest
 from quantbt.endpoint import QuantBTEndpoint
-from tests.q12116.test_venue_attached_binding import binding
+from tests.q12116.test_venue_attached_binding import binding, request as attached_request
+from tests.orders_q12108.test_public_recorded_reports import endpoint as financial_endpoint
 from tests.q12116.venue_profile_fixtures import context, execution_config, execution_index
 
 
@@ -136,6 +140,37 @@ def test_public_order_simulation_preserves_policy_and_actual_fill(venue, adapter
     mapped = fill.metadata["venue_execution_mapping_v1"]
     assert mapped["profile_fingerprint"] == declared.fingerprint
     assert mapped["venue_policy_v1"]["account_effective_at_ns"] == opening
+
+
+def test_public_native_attached_order_preserves_account_effective_policy():
+    original = binding()
+    ctx = original.mapping.context
+    declared = profile(ctx, ctx.account_id, "attached", activation=1, scheduled=0, known=1, service="attached")
+    adapter = OKXSwapExecutionAdapter(replace(ctx, profile=declared))
+    mapping = adapter.translate(original.mapping.order, attached=original.mapping.attached)
+    attached = replace(original, mapping=mapping,
+        rule=replace(original.rule, profile_fingerprint=declared.fingerprint))
+    request = attached_request(attached)
+    quote = OrderExecutionOpportunity(event_id=3, source_id=103, source_sequence=0, economic_at=6,
+        available_at=6, received_at=7, liquidity_id=20, symbol=0, side=1, price_ticks=1000,
+        lots=5, role="taker", maximum_age_ns=10)
+    fx = (FinancialPrice(1., 0, 0, maximum_age_ns=100),)
+    marks = (FinancialPrice(100., 0, 0, maximum_age_ns=100),)
+    risk = RiskRequest(frame=RiskFrame(0, 0, fx, marks), profiles=(RiskProfile(account=0, profile_id=1,
+        revision=1, effective_at=0, available_at=0, maximum_age_ns=100, method="gross",
+        collateral=(CollateralSchedule(0, (CollateralTier(None, 1.),)),), margin=MarginParameters(0.1, 0.005)),))
+    request = replace(request, retention="audit", admission="model_proposal", fx=fx, marks=marks,
+        opening_balances=((0, 0, (5000, 0, 0, 0, 0, 0, 0)),),
+        order_bundle=replace(request.order_bundle, opportunities=(quote,), initial_risk=risk))
+    result = financial_endpoint().simulate(financial_request=request, venue_binding=attached)
+    observed = result.metadata["venue_attached_binding_v1"]
+    assert observed["fingerprint"] == attached.fingerprint
+    assert observed["mapping"]["profile_fingerprint"] == declared.fingerprint
+    assert observed["mapping"]["venue_policy_v1"]["account_effective_at_ns"] == 1
+    assert result.native.order_execution.original_fill_count == 1
+    with pytest.raises(ValueError, match="one declared account"):
+        financial_endpoint().simulate(financial_request=replace(request, accounts=(1,), opening_balances=()),
+                                     venue_binding=attached)
 
 
 def test_counterfactual_consent_and_actual_authority_are_separate():
