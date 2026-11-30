@@ -532,3 +532,75 @@ requests a separate offline runtime gate on 50 named cases per role,
 three predecessor V2 refusals and six cold restores, with the exact
 cleanup inventory and budget. Original Dynamic Grid, venue/Nautilus
 authority and OMA-02 remain open pending their explicit decisions.
+
+<a id="oma-01-action-f2-109-result"></a>
+## Action F2 — Offline `/109` recorded runtime and cold restore
+
+The maintainer approved the [F2 scope](../../../upgrade/implement.md#oma-01-action-f2-109).
+The local checkout at `11e7aa8bdeb445478dd6c7498da34fd9e1814d3e`
+uses OMA integration `03b49eeecb2be20cb8bbe78f88211b69238bc45e` and
+Q121 `/109` `1bbaffb1bc8f74ee36f225edde0a76606d7050c5`. The
+[F2 receipt](oma-01-109-action-f2.json) binds each test ID, archive and
+ELF, loaded module map, process, packet hash and actual result. All three
+roles matched the 69-capability `/109` descriptor, stream V2, native API
+`0.4` and core ABI `0.5`. Each verifies 312 imported package origins.
+
+| Exact role | Result |
+| --- | --- |
+| OMA source plus `/109` native | 50/50 named cases. 21 V2 restatements, 20 V1 working corrections and nine D2 regression cases. |
+| Direct `/109` core wheel plus `/109` native | The same 50/50 cases. Six fresh-process sealed packet restores on this wheel role. |
+| Sdist-derived `/109` core wheel plus `/109` native | The same 50/50 cases in a separate target, with its distinct artifact-role provenance. |
+| Direct `/109` core wheel plus `/108` native | Typed, component and append each returned `MISSING_NATIVE_CAPABILITY` for V2. The typed and component calls started zero native work. The V1 session reached client clocks `[3, 12, 13]`. Its state, generation zero and cumulative/suffix work remained identical after the refused append. |
+
+The cold restore probes matched the stored/raw packet seals and caller
+state, then checked exact client receive clocks and original fill
+partitioning. The five current packets and one predecessor were each
+restored in their own fresh process.
+
+| Packet | Client receive clocks after restore | Inherited / physical suffix original fills |
+| --- | --- | --- |
+| `spot-13`, `spot-20` | `[22, 27, 32]` on each | 2 / 1 on each |
+| `spot-25` | `[27, 32]` | 3 / 0 |
+| `linear-isolated`, `linear-cross` | `[18, 21, 22, 31, 32, 38]` on each | 5 / 1 on each |
+| `/108` `predecessor-working` | `[11, 14, 18, 20]` | 1 / 1 |
+
+The three `/109` spot cuts ended with 95,050 quote available, 2,000
+reserved, 300 base, two corrections and report fee counts
+`[10, 10, -5, 3, 2]`. Both linear cuts ended with 92 and 105 quote
+available, zero reserve on either account, signed action net −8 and +5,
+fees 3 per action and completion at 38 and 31 respectively. The final
+metric tuple is two closed actions, net −3, allocated fees 6 and win
+rate 0.5. The focused 35/40 controls verify the cutoff before and after
+receipt 38. The predecessor spot cut ended with 604 quote available,
+zero reserve, four base and total report fees 4. The receipt preserves
+orders and client clocks separately from signed financial counts.
+
+The preliminary admission stopped before execution while converting
+the existing interpreter's resolved host path to a repository-relative
+name. The continuation pinned the same interpreter through
+`.venv/bin/python`. The attempt is retained and ran zero installs or
+runtime cases. Total measured time including that stop was 104.562
+seconds with one worker. Peak child RSS was 278,638,592 bytes, peak
+scratch was 38,764,544 allocated bytes and retained proof occupied
+860,160 allocated bytes at measurement. Host PID, FD and map checks
+cleared all four disposable installs. All 31 protected paths were
+rehash-verified and the scratch root is absent. The four immediate
+filesystem observations totaled +144,519,168 available bytes. On the
+shared filesystem available bytes went from 15,533,174,784 to
+15,531,450,368, with 5,648,901 and 5,648,846 free inodes respectively.
+A future rerun needs fresh offline installation.
+
+**Owner review.** The named `/109` recorded runtime and six synthetic
+restore cuts are closed. Q121 sealed `/111`
+`2627438ead2dd4daf1f91e1528f0783f0bc944e0` before the admitted run.
+It moves the `/110` multi-root operation into public cumulative order
+groups with one client receipt. Its producer result blob SHA-256 is
+`5ce532616b2cd7ba2a09572157fe6b4cc6327e54bfcdaf4e3204277e72aa5af3`.
+The producer reports 406 cases per role, including eight group cases,
+four current checkpoint cuts and one predecessor. RI handoff `91b584b`
+records `/110` and flags grouped ingress and account as shared contract
+areas. OMA source and runtime evidence stay on `/109` while [G](../../../upgrade/implement.md#oma-01-action-g-111)
+proposes the `/111` impact and candidate review. Q121 owns the public
+producer and financial facts, OMA owns literal feasibility/runtime
+proof and RI its downstream readers. Original Dynamic Grid, venue and
+Nautilus evidence, general runtime and OMA-02 remain gated.
