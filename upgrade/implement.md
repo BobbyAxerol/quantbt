@@ -67954,6 +67954,18 @@ This qualifies the scoped APF output. Fresh native runtime, actual
 slot evidence and final review remain open.
 [Parquet /106 receipt](../docs/upgrades/ri/ri-full-closure-p12-parquet-106.json)
 
+**Phase 12 /106 APF read-side rollback exit.** Exact source,
+direct and rebuilt wheels and a fresh /99 fallback installation
+produce the same canonical APF and response-v1 bytes and retain
+the same disabled WFO/meta defaults. Each role preserves the
+64 MiB index result and the explicit over-limit refusal. The
+/99 fallback is qualified for the named read-side output scope.
+Four cleanups recovered 45,281,280 observed tmpfs bytes with all
+29 retained artifacts rehashed. No native module loaded and no
+replay or holdout was used. Broader rollback and final delivery
+remain open.
+[Read-side rollback receipt](../docs/upgrades/ri/ri-full-closure-p12-apf-rollback-106.json)
+
 **Phase 12 /106 delivery register refresh.** Step 58 rechecked
 216 guide rows, 120 immutable receipts and 707 literal assertions.
 Five new receipts supplement four rows while preserving all
