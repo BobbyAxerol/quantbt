@@ -68526,6 +68526,17 @@ RI–OMA retains the known append conflict. Original evidence, live
 workloads, independent review and final signoffs stay open.
 [Installed receipts](../docs/upgrades/ri/ri-full-closure-p12-installed-working-spot-reduction-112.json)
 
+**Phase 12 /112 delivery register exit.** Step 58 verifies 216
+requirements, 154 receipts and 1,000 literal assertions. Six
+new receipts extend seven rows while preserving all classifications
+and 29 open final signoffs. The register binds three exact reader
+roles, the 48 ingress decisions, new core artifacts, exact cross-fit
+parity and /112 custody. RI-F retains ten missing authoritative
+bindings and zero independent looks. Local reconciliation is complete.
+Original, workload, scientific and delivery gates remain open.
+[Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-112.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-112.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now

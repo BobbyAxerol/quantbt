@@ -4542,6 +4542,166 @@
         "checkpoint_reads": 0,
         "cleanup.mounts_inactive": true
       }
+    },
+    "q121-112-ri-owner": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-spot-reduction-group-112.json",
+      "receipt_sha256": "2656a550c1b3bd3666cddfdc7735dd54261427929f076c2bd94672adfe12c065",
+      "receipt_commit": "1d63d14b6b21b50f459d74be75b0d66efc7a7b08",
+      "source_artifact_pins": {
+        "q121": "320cc4a80213502a13287531f893ad76754d2fe2",
+        "candidate": "0f603ea9e65e4236094b75431b2ea58b48247f7d",
+        "native_elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+        "core_wheel_sha256": "d58c062869cb11bc3ab65dfa06166d2a2b1971db724a0c2b6a12ceea1911b557"
+      },
+      "path": "Working spot group owner handoff",
+      "contract_profile": "Public recorded orders with owned spot reduction",
+      "data_role": "Producer artifacts and verified captured packet digests",
+      "oracle": "432 exact case IDs in three producer roles and three stored packets",
+      "observed": "The revised working order holds full backed reserve and emits one correction receipt.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "predecessor_cases_per_role": 406,
+        "current_focused_cases": 11,
+        "new_tests_per_role": 26,
+        "tests.direct-wheel.passed": 432,
+        "tests.sdist-wheel.passed": 432,
+        "tests.qualified-source.passed": 432,
+        "predecessor_red.failed": 4,
+        "new_financial_executions": 0,
+        "native_capability": "order_recorded_working_spot_reduction_group_v1"
+      }
+    },
+    "q121-112-ri-custody": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-112.json",
+      "receipt_sha256": "17b1f84a434a086ddc41d61f07a143e3e8559ce2704e6a1c80659a93cee5048d",
+      "receipt_commit": "2a1ca54d92a929a93f3b19174fd1dcc15f455ae5",
+      "source_artifact_pins": {
+        "q121": "320cc4a80213502a13287531f893ad76754d2fe2",
+        "candidate": "0f603ea9e65e4236094b75431b2ea58b48247f7d",
+        "native_elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+        "core_wheel_sha256": "d58c062869cb11bc3ab65dfa06166d2a2b1971db724a0c2b6a12ceea1911b557"
+      },
+      "path": "Custody continuity through /112",
+      "contract_profile": "Original path digest and repository index proof",
+      "data_role": "Metadata only",
+      "oracle": "Exact authorized successor delta and alternate metadata path census",
+      "observed": "Inherited original dispositions stay open and no alternate indexed path matches.",
+      "level": "REUSE",
+      "exact_receipt_pointers": {
+        "index_paths": 540779,
+        "missing_paths": 15988,
+        "changed_paths": 3,
+        "recovered_paths": 0,
+        "events_on_known_gaps": 0,
+        "metadata_aliases.repository_metadata_alias_paths": 0,
+        "alias_payload_reads": 0
+      }
+    },
+    "q121-112-ri-crossfit": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p09-crossfit-inactive-deletions-111.json",
+      "receipt_sha256": "bc2b2405c98dbb47cee99ada8e959f05316fbcabff26eced4740633b311a2926",
+      "receipt_commit": "a239f4d347777cdd6dba86fcce4963b5e5aebfcc",
+      "source_artifact_pins": {
+        "phase9_baseline": "ab79e66085a534dd34738e45c76da2b161f89ce8",
+        "source_after": "1f2fcb9be7e834b8486c953f4c62c6bbc5bdc9ef40b1d499f4337ffec8e4c0a5"
+      },
+      "path": "Cross-fit active deletion refit",
+      "contract_profile": "Paired chronological development sensitivity",
+      "data_role": "Reproducible synthetic source fixtures",
+      "oracle": "Public payload equality and exact outer re-fit counts",
+      "observed": "Deletion removes evaluation rows and re-fits only when the training population changes.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "profiles.short.exact_report": true,
+        "profiles.many-block.exact_report": true,
+        "profiles.short.allocations.before.refits": 40,
+        "profiles.short.allocations.after.refits": 28,
+        "profiles.many-block.allocations.before.refits": 444,
+        "profiles.many-block.allocations.after.refits": 342,
+        "tests.focused_pass": 23,
+        "physical_account_runs": 0
+      }
+    },
+    "q121-112-ri-static": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-static-working-spot-reduction-112.json",
+      "receipt_sha256": "3b15808b0fd5227ce5611b6b8042ecf8bace519ff363f47eeb365e7b96567e87",
+      "receipt_commit": "858d240e997485718ed628344ea47e67a7deac4a",
+      "source_artifact_pins": {
+        "q121": "320cc4a80213502a13287531f893ad76754d2fe2",
+        "candidate": "0f603ea9e65e4236094b75431b2ea58b48247f7d",
+        "native_elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+        "core_wheel_sha256": "d58c062869cb11bc3ab65dfa06166d2a2b1971db724a0c2b6a12ceea1911b557"
+      },
+      "path": "Composed /112 static source",
+      "contract_profile": "Exact Q121/RI pack and merged ownership",
+      "data_role": "Git source tuple",
+      "oracle": "Pack readback, all streamed source identities and guide link audit",
+      "observed": "The /112 producer and the RI cross-fit change bind exact package inputs.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "candidate": "0f603ea9e65e4236094b75431b2ea58b48247f7d",
+        "source_files": 827,
+        "staged_files": 830,
+        "links.local_links": 5774,
+        "links.markdown_anchors": 1868,
+        "cleanup.mount_inactive": true
+      }
+    },
+    "q121-112-ri-packages": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-packages-working-spot-reduction-112.json",
+      "receipt_sha256": "8df8732083cc8f15d56ab8b1979412933ed7b27f9f48d2519ab165908cd4618b",
+      "receipt_commit": "5df785e2cf23b8ddbf22a8ef1b348960620eb8ea",
+      "source_artifact_pins": {
+        "q121": "320cc4a80213502a13287531f893ad76754d2fe2",
+        "candidate": "0f603ea9e65e4236094b75431b2ea58b48247f7d",
+        "native_elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+        "core_wheel_sha256": "d58c062869cb11bc3ab65dfa06166d2a2b1971db724a0c2b6a12ceea1911b557"
+      },
+      "path": "Fresh offline /112 core distributions",
+      "contract_profile": "Exact sdist and two wheel roles",
+      "data_role": "Local offline artifact build",
+      "oracle": "All bytes match the composed source and the wheels match byte for byte",
+      "observed": "Both core build roles and exact source distribution are retained.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "candidate": "0f603ea9e65e4236094b75431b2ea58b48247f7d",
+        "distributions.sdist.package_members": 825,
+        "distributions.direct.record_rows": 830,
+        "distributions.rebuilt.record_rows": 830,
+        "distributions.direct.artifact.sha256": "d58c062869cb11bc3ab65dfa06166d2a2b1971db724a0c2b6a12ceea1911b557",
+        "distributions.rebuilt.artifact.sha256": "d58c062869cb11bc3ab65dfa06166d2a2b1971db724a0c2b6a12ceea1911b557",
+        "native_builds": 0,
+        "mounts_empty_and_inactive": true
+      }
+    },
+    "q121-112-ri-installed": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-working-spot-reduction-112.json",
+      "receipt_sha256": "c5ac78bed59cb3bd8316372b81c5ba1ffb79876d8cf08d378447ecb87e2dca7c",
+      "receipt_commit": "c77870b31e80c4d71f38b44b587ed07198502e80",
+      "source_artifact_pins": {
+        "q121": "320cc4a80213502a13287531f893ad76754d2fe2",
+        "candidate": "0f603ea9e65e4236094b75431b2ea58b48247f7d",
+        "native_elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+        "core_wheel_sha256": "d58c062869cb11bc3ab65dfa06166d2a2b1971db724a0c2b6a12ceea1911b557"
+      },
+      "path": "Current /112 readers and working spot capability negotiation",
+      "contract_profile": "Current core roles, current and predecessor native ingress",
+      "data_role": "Synthetic installed reader and pre-session literal cases",
+      "oracle": "Same 158-case reader roster and 48 boundary decisions",
+      "observed": "Legacy and group routes pass. Working spot pin refuses on the predecessor before a session.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "reader_cases_per_role": 158,
+        "ingress_decisions.ACCEPTED": 44,
+        "ingress_decisions.MISSING_NATIVE_CAPABILITY": 4,
+        "capability_delta": [
+          "order_recorded_working_spot_reduction_group_v1"
+        ],
+        "financial_executions": 0,
+        "native_sessions": 0,
+        "checkpoint_reads": 0,
+        "cleanup.mounts_inactive": true
+      }
     }
   },
   "requirements": [
@@ -5199,7 +5359,8 @@
         "q121-108-ri-installed",
         "q121-109-ri-installed",
         "q121-110-ri-installed",
-        "q121-111-ri-installed"
+        "q121-111-ri-installed",
+        "q121-112-ri-installed"
       ],
       "open_items": {
         "owners": [
@@ -7197,7 +7358,10 @@
         "q121-110-ri-installed",
         "q121-111-ri-owner",
         "q121-111-ri-static",
-        "q121-111-ri-installed"
+        "q121-111-ri-installed",
+        "q121-112-ri-owner",
+        "q121-112-ri-static",
+        "q121-112-ri-installed"
       ],
       "open_items": {
         "owners": [
@@ -7447,7 +7611,9 @@
         "q121-108-ri-reader-surfaces",
         "q121-110-ri-reuse",
         "q121-111-ri-static",
-        "q121-111-ri-packages"
+        "q121-111-ri-packages",
+        "q121-112-ri-static",
+        "q121-112-ri-packages"
       ],
       "open_items": {
         "owners": [
@@ -7491,7 +7657,9 @@
         "q121-110-ri-owner",
         "q121-110-ri-custody",
         "q121-111-ri-owner",
-        "q121-111-ri-custody"
+        "q121-111-ri-custody",
+        "q121-112-ri-owner",
+        "q121-112-ri-custody"
       ],
       "open_items": {
         "owners": [
@@ -9400,7 +9568,11 @@
         "q121-108-ri-reader-surfaces",
         "q121-110-ri-reuse",
         "q121-111-ri-static",
-        "q121-111-ri-packages"
+        "q121-111-ri-packages",
+        "q121-112-ri-crossfit",
+        "q121-112-ri-static",
+        "q121-112-ri-packages",
+        "q121-112-ri-installed"
       ],
       "open_items": {
         "owners": [
@@ -10891,7 +11063,8 @@
         "q121-101-ri-installed-catalog",
         "q121-101-ri-apf-and-read-side-rollback",
         "q121-103-ri-installed-catalog",
-        "q121-111-ri-forecast"
+        "q121-111-ri-forecast",
+        "q121-112-ri-crossfit"
       ],
       "open_items": {
         "owners": [
@@ -11146,7 +11319,10 @@
         "q121-110-ri-installed",
         "q121-111-ri-static",
         "q121-111-ri-packages",
-        "q121-111-ri-installed"
+        "q121-111-ri-installed",
+        "q121-112-ri-static",
+        "q121-112-ri-packages",
+        "q121-112-ri-installed"
       ],
       "open_items": {
         "owners": [
