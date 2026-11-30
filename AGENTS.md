@@ -15,7 +15,8 @@
   different files. Record the checkpoint and overlap in the plan or phase
   report, agree on who owns the change and the integration order, and rerun
   affected tests on the synchronized base. Continue independent work within
-  its approved scope.
+  its approved scope. Use the [Q121, RI and OMA handoff](upgrade/QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh)
+  for the three-worktree check and conflict resolution procedure.
 - If a detailed guide differs from the codebase, document the actual source
   and behavior, explain the mismatch, and propose a binding or adaptation that
   meets the guide's objective. Reuse an equivalent existing contract when
