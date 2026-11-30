@@ -67476,6 +67476,19 @@ originals, signoffs, and separate CI, merge and release approvals.
 [Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-99.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-99.json)
 
+<a id="ri-full-closure-storage-recovery-99-continuation"></a>
+**Phase 12 storage continuation.** RI closed a second storage window
+covering twelve exact, inactive direct and sdist-rebuilt wheel pairs
+outside the pinned Q121 custody index. It recovered 30,785,536
+observed bytes and rehashed all 24 wheel paths and twelve original
+producer receipts. Q121 owns the pending funding completion on the
+shared financial-action receipt contract. RI will rerun the affected
+checks after that terminal handoff. Original-evidence and release
+signoffs remain open.
+[Cleanup report](../docs/upgrades/ri/ri-full-closure-storage-recovery-99-continuation.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-storage-recovery-99-continuation.json) ·
+[Build and test cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
