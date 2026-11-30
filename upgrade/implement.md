@@ -64556,6 +64556,19 @@ The original evidence and custodian dispositions stay open.
 [Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-102.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-102.json)
 
+<a id="ri-full-closure-p02-custody-recovery-inventory-103"></a>
+**Phase 2 custody and recovery inventory exit through /103.** One
+authenticated successor adds 103 paths, authorizes 18 digest changes
+and removes zero. The independent projection matches all 539,834
+indexed paths. All 15,991 inherited gaps retain their expected
+hashes and zero alternate repository paths are indexed for those
+hashes. RI rehashed 16 metadata inputs with zero scratch, payload
+reads or independent looks. Custodians own originals and signed
+dispositions. Q121 /104 arrived during the audit and has its own
+handoff gate.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-103.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-103.json)
+
 <a id="ri-full-closure-p03"></a>
 #### Phase 3 — RI-02/03 clocks, providers and forecast qualification
 
