@@ -68044,9 +68044,22 @@ conflict. A dry resolution preserved the Q121/RI plan and the
 entire OMA block with the six required markers. The Q121 ACC-01
 worktree edit and RI campaign economics also share `reduce_ledger`.
 Q121 owns the canonical reducer and RI owns downstream parity.
-The handoff proposes /103 for OMA after maintainer approval. The
-V1.2 guide is present in the OMA worktree. Its source binding and
-engine qualification remain open.
+That checkpoint proposed /103 for OMA.
+
+**Current coordination snapshot, 30 November 2026 UTC.** Q121
+terminal /107 is `bb3b74d`. Its worktree has owner changes for /108.
+RI `fcdc7cd` qualifies the scoped /107 consumer on composed
+`6ece518`. OMA `2afa445` has approved /106 integration, installed
+pre-session and static /107 impact receipts. OMA keeps its existing
+worktree and branch. Its proposed D1 pins /107, subject to maintainer
+approval. The dry plan joins Q121–RI and Q121–OMA cleanly. RI–OMA
+has one append hunk and one guide attribute hunk. The trial resolution
+keeps the Q121 and RI sections, the full OMA section including C and
+D1, and both exact guide attributes. Q121 owns shared execution,
+account and canonical metrics. OMA owns the feasibility/profile
+bindings and acceptance oracle. RI owns the scoped readers and
+parity. Record the three worktree checkpoint, any working overlap,
+owner and affected checks again before a shared edit, sync or commit.
 [Branch summary, coordination and OMA prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
 
 <a id="ri-owner-closure-22"></a>
