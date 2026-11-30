@@ -69929,6 +69929,19 @@ rechecks inherited custody and Phase 12 qualifies affected consumers.
 [Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-terminal-order-receipts-121.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-terminal-order-receipts-121.json)
 
+**Phase 2 custody inventory exit through /121.** Steps 9–10
+verify the authenticated `c9c170f` publication against
+/120. The projection has 541,959 paths. The layer adds
+152 paths, changes 32 and
+removes 0. None of these events touches known
+original gaps. The 15,988 missing and 3
+changed originals retain 15,927 distinct expected
+digests and 0 repository
+metadata aliases. Custodians own recovery or signed disposition.
+RI rechecks 16 local pins with zero scratch, original
+payload reads or independent looks.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-121.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
