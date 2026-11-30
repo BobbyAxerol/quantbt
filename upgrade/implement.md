@@ -67745,6 +67745,19 @@ mount is inactive. RI owns downstream parity. The native financial,
 separately authorized cold, original evidence and release gates stay open.
 [Installed catalog receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-catalog-103.json)
 
+**Phase 12 /104 static composition exit.** Candidate `6a2e695`
+preserves both owner changes in `ledger.py` and both plan sections.
+The retained pack restores the exact tree and parents. Streaming
+from Git verified 827 source/build inputs, 5,682 local links and
+1,866 anchors without staging an extracted source tree. The source
+changes add one reporting module and change two. The native wheel
+and ELF stay bound to /103. Cleanup rehashed 26 files, recovered
+4,771,840 observed tmpfs bytes and unmounted empty staging.
+Q121 owns canonical arithmetic and RI owns the campaign consumer
+checks. Runtime, installation and final qualification remain open.
+[Report](../docs/upgrades/ri/ri-full-closure-p12-static-ledger-signed-pnl-104.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-static-ledger-signed-pnl-104.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
