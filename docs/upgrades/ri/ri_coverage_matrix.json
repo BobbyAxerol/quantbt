@@ -4754,6 +4754,169 @@
         "independent_looks": 0,
         "independent_outcome_reads": 0
       }
+    },
+    "q121-112-ri-publication-source": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p10-publication-generation-112.json",
+      "receipt_sha256": "5bf41749b05324e617134777f893f47f8f2c75da5a03aeb63600ee5988372e2b",
+      "receipt_commit": "533f47c5296ac0572759773c2e9df2c6e32f9ec3",
+      "source_artifact_pins": {
+        "q121": "320cc4a80213502a13287531f893ad76754d2fe2",
+        "candidate": "b73ccfa59df17b17a4060209a8549329e341b85a"
+      },
+      "path": "RI publication directory continuity",
+      "contract_profile": "Exact writer descriptor and existing public export signature",
+      "data_role": "Synthetic publication fixture",
+      "oracle": "Two preimage failures and 27 passing local controls",
+      "observed": "Replacement generation receives no writes and the prior committed snapshot reopens.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "attempts.baseline.failed": 2,
+        "attempts.candidate.passed": 27,
+        "public_export_method_signatures_match": true,
+        "independent_looks": 0,
+        "external_publications": 0
+      }
+    },
+    "q121-112-ri-publication-installed": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-publication-generation-112.json",
+      "receipt_sha256": "9cc5b411eb1528550ac273dc1bf092c9ef7100d24c62ff5f5c9b4edf7218d8ca",
+      "receipt_commit": "7dbe9fa3a6fa3a87b21ce720d8c3b5826011e9ca",
+      "source_artifact_pins": {
+        "q121": "320cc4a80213502a13287531f893ad76754d2fe2",
+        "candidate": "b73ccfa59df17b17a4060209a8549329e341b85a"
+      },
+      "path": "RI publication continuity on /112",
+      "contract_profile": "Exact source and both installed wheel roles",
+      "data_role": "Synthetic reader, booking and publication fixtures",
+      "oracle": "173 named readers per role",
+      "observed": "Both continuity controls pass alongside the 171 prior tests and exact import origin checks.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "previous_reader_cases_per_role": 171,
+        "fixture_cases_per_role": 2,
+        "reader_cases_per_role": 173,
+        "cleanup.mounts_inactive": true,
+        "cleanup.scratch": 0,
+        "selected_native_or_financial_cases": 0
+      }
+    },
+    "q121-113-ri-producer": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-single-spot-reduction-113.json",
+      "receipt_sha256": "3c7ccf7d4d9c4443887c1f639277d5efde800426e50df86585529ca3e5e192f1",
+      "receipt_commit": "409d8fa86886e14a5d5df27710d28f23f43bd195",
+      "source_artifact_pins": {
+        "q121": "44d21cc1143cae410b1bddd71e90c38fee873440",
+        "candidate": "590c26ff6b5cf41b3d78ad75caf3d5395a9356e7",
+        "core_wheel_sha256": "6710426dd3a5b5d44388d4b9025cd2c71a4c9eb752c0f402e2d7db5bca7f8961",
+        "prior_reader": "b73ccfa59df17b17a4060209a8549329e341b85a",
+        "previous_native": "0f603ea9e65e4236094b75431b2ea58b48247f7d"
+      },
+      "path": "Q121 /113 scoped source and producer evidence",
+      "contract_profile": "Single correction on a working spot reduce-only sale",
+      "data_role": "Previously sealed synthetic producer evidence",
+      "oracle": "Exact Git paths, distributions and 446 cases by role",
+      "observed": "Prior preflight failure and first native label failure retain status. The current and predecessor capability identities are exact.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "predecessor_cases_per_role": 432,
+        "current_focused_cases": 14,
+        "tests.direct-wheel.passed": 446,
+        "tests.qualified-source.passed": 446,
+        "tests.sdist-wheel.passed": 446,
+        "predecessor_red.failed": 7,
+        "initial_rust_failure.failed": 1,
+        "new_financial_executions": 0,
+        "new_restore_executions": 0
+      }
+    },
+    "q121-113-ri-custody": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-113.json",
+      "receipt_sha256": "a808fb94b59ffa3a00dba2ba422ac587314b9d5af3b3b0e4ef23c215d83c1213",
+      "receipt_commit": "5acb9f2115d1efcf31bd8371ce645705d5cc6125",
+      "source_artifact_pins": {
+        "q121": "44d21cc1143cae410b1bddd71e90c38fee873440",
+        "candidate": "590c26ff6b5cf41b3d78ad75caf3d5395a9356e7",
+        "core_wheel_sha256": "6710426dd3a5b5d44388d4b9025cd2c71a4c9eb752c0f402e2d7db5bca7f8961",
+        "prior_reader": "b73ccfa59df17b17a4060209a8549329e341b85a",
+        "previous_native": "0f603ea9e65e4236094b75431b2ea58b48247f7d"
+      },
+      "path": "Q121 /113 original evidence continuity",
+      "contract_profile": "Authenticated latest layer and two original owner observation scans",
+      "data_role": "Metadata only",
+      "oracle": "15,991 original expected digests on the exact projected chain",
+      "observed": "All missing and changed entries persist. Zero candidate repository aliases.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "index_paths": 540921,
+        "missing_paths": 15988,
+        "changed_paths": 3,
+        "recovered_paths": 0,
+        "events_on_known_gaps": 0,
+        "metadata_aliases.repository_metadata_alias_paths": 0,
+        "external_file_reads": 0
+      }
+    },
+    "q121-113-ri-installed": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-single-spot-113.json",
+      "receipt_sha256": "b4ae49a1d99295d70c3fa02ac3d0ff3a589a3f622b4cde63f543620a1e031f27",
+      "receipt_commit": "a33cdec2792253d1124fd705fdfd74193ac8f124",
+      "source_artifact_pins": {
+        "q121": "44d21cc1143cae410b1bddd71e90c38fee873440",
+        "candidate": "590c26ff6b5cf41b3d78ad75caf3d5395a9356e7",
+        "core_wheel_sha256": "6710426dd3a5b5d44388d4b9025cd2c71a4c9eb752c0f402e2d7db5bca7f8961",
+        "prior_reader": "b73ccfa59df17b17a4060209a8549329e341b85a",
+        "previous_native": "0f603ea9e65e4236094b75431b2ea58b48247f7d"
+      },
+      "path": "RI /113 exact installed source and ingress",
+      "contract_profile": "Same named reader roster plus four scoped pre-session pairings",
+      "data_role": "Offline metadata and synthetic request literals",
+      "oracle": "Exact pack, wheel members and unaffected fixture input digests",
+      "observed": "All readers pass. Only the predecessor refuses explicit single-correction capability pins. No new native account or restore.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "reader_cases_per_role": 173,
+        "fixture_files": 36,
+        "distributions.sdist.package_members": 825,
+        "distributions.direct.record_rows": 830,
+        "distributions.rebuilt.record_rows": 830,
+        "pre_session_decisions.ACCEPTED": 72,
+        "pre_session_decisions.MISSING_NATIVE_CAPABILITY": 12,
+        "new_financial_executions": 0,
+        "new_restore_executions": 0,
+        "cleanup.mounts_inactive": true,
+        "cleanup.scratch": 0,
+        "holdout_looks": 0
+      }
+    },
+    "q121-113-ri-bindings": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-bindings-113.json",
+      "receipt_sha256": "28d4d4ffb076164b6fb0055d3f14462a6c7419c8f0b355783a893959def453f3",
+      "receipt_commit": "0290f0e748dd31f24d66ae71b3974650af856675",
+      "source_artifact_pins": {
+        "q121": "44d21cc1143cae410b1bddd71e90c38fee873440",
+        "candidate": "590c26ff6b5cf41b3d78ad75caf3d5395a9356e7",
+        "core_wheel_sha256": "6710426dd3a5b5d44388d4b9025cd2c71a4c9eb752c0f402e2d7db5bca7f8961",
+        "prior_reader": "b73ccfa59df17b17a4060209a8549329e341b85a",
+        "previous_native": "0f603ea9e65e4236094b75431b2ea58b48247f7d"
+      },
+      "path": "RI exact /113 guide and source operation mapping",
+      "contract_profile": "Existing Source/SDK consumers and conditional typed capability",
+      "data_role": "Guide, tracked source and installed evidence",
+      "oracle": "31 operations, 40 V1.1 rows, 16 historic findings, 47 definitions",
+      "observed": "Current source and capability contracts are mapped. Required original reproductions and overall integration remain open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "guide_operation_count": 31,
+        "v11_count": 40,
+        "archived_finding_count": 16,
+        "scoped_installed_ingress_accepted": 72,
+        "scoped_expected_predecessor_refusals": 12,
+        "requirements_open": [
+          "INT-02",
+          "V11-01"
+        ],
+        "final_signoffs_open": 29
+      }
     }
   },
   "requirements": [
@@ -7413,7 +7576,10 @@
         "q121-111-ri-installed",
         "q121-112-ri-owner",
         "q121-112-ri-static",
-        "q121-112-ri-installed"
+        "q121-112-ri-installed",
+        "q121-113-ri-producer",
+        "q121-113-ri-installed",
+        "q121-113-ri-bindings"
       ],
       "open_items": {
         "owners": [
@@ -7711,7 +7877,9 @@
         "q121-111-ri-owner",
         "q121-111-ri-custody",
         "q121-112-ri-owner",
-        "q121-112-ri-custody"
+        "q121-112-ri-custody",
+        "q121-113-ri-producer",
+        "q121-113-ri-custody"
       ],
       "open_items": {
         "owners": [
@@ -7904,7 +8072,8 @@
       "evidence": [
         "baseline",
         "q121-95-ri-current-source-bindings",
-        "q121-102-ri-current-source-bindings"
+        "q121-102-ri-current-source-bindings",
+        "q121-113-ri-bindings"
       ],
       "open_items": {
         "owners": [
@@ -10792,7 +10961,10 @@
         "q121-85-imported-fx-source-consumer",
         "q121-86-opening-frontier-and-refit",
         "q121-87-recorded-risk-and-collateral-continuity",
-        "q121-88-invalidated-fx-source-and-restore"
+        "q121-88-invalidated-fx-source-and-restore",
+        "q121-112-ri-publication-source",
+        "q121-112-ri-publication-installed",
+        "q121-113-ri-installed"
       ],
       "open_items": {
         "owners": [
@@ -11379,7 +11551,9 @@
         "q121-112-ri-static",
         "q121-112-ri-packages",
         "q121-112-ri-installed",
-        "q121-112-booking-ri-installed"
+        "q121-112-booking-ri-installed",
+        "q121-112-ri-publication-installed",
+        "q121-113-ri-installed"
       ],
       "open_items": {
         "owners": [

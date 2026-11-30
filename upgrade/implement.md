@@ -68772,6 +68772,27 @@ The binding is read-only with no new financial run, restore or
 independent look.
 [Guide binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-113.json)
 
+**Phase 12 /113 delivery register exit.** Step 58 verifies all
+216 guide requirements, 162 receipts and 1,062 literal assertions.
+Six receipts extend `ACC-01`, `INT-02`, `V11-01`, `V12-51` and
+`V12-64`. The 210 scoped and six unestablished classifications,
+29 open signoffs and ten empty RI-F bindings retain their exact
+status. The /112 publication remains bound to `b73ccfa`; the
+current scoped /113 readers, ingress and binding use `590c26f`.
+The custody projection has 540,921 entries and the same 15,991
+unresolved originals. The recorded RI-F counts are zero real
+looks and zero independent outcome reads.
+
+Q121 sealed /114 `293c9db` after /113 installed verification.
+Q121 owns the introduced multi-order batch, reserve journal and
+client/V6 receipt contracts. RI owns downstream compatibility,
+population and clock checks. OMA owns venue applicability. The
+/114 handoff, custody, candidate composition and affected consumers
+need their own receipts. An updated frozen tuple, original owners,
+whole-workload evidence, RI-F and Step 59–60 approvals remain open.
+[Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-113.md) ·
+[Machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-113.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
