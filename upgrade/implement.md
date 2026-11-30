@@ -68740,6 +68740,26 @@ and reader verification. Originals, RI-F and release stay gated.
 [Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-single-spot-reduction-113.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-single-spot-reduction-113.json)
 
+**Phase 12 /113 installed source and ingress exit.** Steps 56–57
+qualify composed candidate `590c26f` with Q121 `44d21cc` and RI
+`5acb9f2`. The exact parent-relative pack reopens and verifies
+827 packaged source identities, 5,794 local links and 1,869 anchors.
+The direct and sdist-derived wheel digests match. Source and both
+installed roles pass the same 173 cases and three exact CLI origin
+checks per role. Both wheel roles paired with native /113 and /112
+record 72 accepts and 12 expected predecessor refusals for the
+scoped pre-session boundary. Explicit single-correction ingress
+covers incremental, cumulative and restatement forms. RI makes
+zero financial or restore launches and reads zero independent
+outcomes. Cleanup reverifies 136 digests and records
+264,224,768 tmpfs bytes recovered with zero scratch or active
+mounts. The failed sdist closeout and reader environment attempt
+retain independent records. The Q121 producer and OMA policy owners
+retain their separate scopes. Guide binding and Step 58 registration,
+original evidence, workloads, RI-F and release retain separate gates.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-single-spot-113.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-single-spot-113.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
