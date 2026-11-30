@@ -68391,6 +68391,31 @@ scratch and both mounts inactive. RI owns the installed reader and
 ingress checks on this core and Q121's current and predecessor ELF.
 [Distribution receipts](../docs/upgrades/ri/ri-full-closure-p12-packages-recorded-correction-group-111.json)
 
+**Phase 12 /111 installed reader and ingress exit.** Source, direct
+wheel and sdist-derived wheel pass the same 157 cases. The 35 test
+inputs change only in the forecast bin-edge regression. Three CLI
+children per role load the exact admitted package. The verifier
+normalizes the changed scratch prefix in the prior JUnit names and
+retains its first comparison log. The three reader runs import no
+native module and launch no financial execution.
+
+Four core/native pairings verify 30 accepted decisions and six
+expected predecessor refusals. V1/V2 ingress passes throughout.
+Grouped typed, component and mapping ingress requires the new 70th
+capability. The descriptor, ABI and legacy capabilities remain
+stable. The probe starts no sessions and reads no checkpoints.
+Eight serial scratch retirements reclaim 211,648,512 tmpfs bytes.
+Both mounts are empty and inactive.
+
+OMA `d8abada` retains its /109 F2 runtime and proposes its own /111
+gate after Action G. Q121's working spot-reduction successor touches
+the grouped transport and reserve contract. The Q121–RI and Q121–OMA
+plan previews remain clean. RI–OMA retains the known append hunk.
+Q121 owns the producer and OMA owns its separate runtime decision.
+RI owns installed reader parity and delivery reconciliation. Original
+evidence, live workloads, RI-F and final signoffs stay open.
+[Installed receipts](../docs/upgrades/ri/ri-full-closure-p12-installed-recorded-correction-group-111.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now

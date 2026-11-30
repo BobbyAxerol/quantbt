@@ -1,0 +1,1150 @@
+{
+  "candidate": "198457effee4cb19f2f36bccbb9c09ac914d174f",
+  "capability_delta": [
+    "order_recorded_correction_group_v1"
+  ],
+  "changed_fixture_files": [
+    "tests/diagnostics/test_regime_forecast.py"
+  ],
+  "checkpoint_reads": 0,
+  "cleanup": {
+    "mounts_inactive": true,
+    "native_ingress": {
+      "direct-current": {
+        "after": {
+          "bytes": 6442450944,
+          "inodes": 1274046
+        },
+        "before": {
+          "bytes": 6402994176,
+          "inodes": 1273152
+        },
+        "host_processes": 187,
+        "observed_tmpfs_reclaimed": 39456768,
+        "scope": [
+          "numba-cache",
+          "site"
+        ],
+        "verified_pins": 21
+      },
+      "direct-predecessor": {
+        "after": {
+          "bytes": 6442450944,
+          "inodes": 1274046
+        },
+        "before": {
+          "bytes": 6403145728,
+          "inodes": 1273152
+        },
+        "host_processes": 179,
+        "observed_tmpfs_reclaimed": 39305216,
+        "scope": [
+          "numba-cache",
+          "site"
+        ],
+        "verified_pins": 24
+      },
+      "rebuilt-current": {
+        "after": {
+          "bytes": 6442450944,
+          "inodes": 1274046
+        },
+        "before": {
+          "bytes": 6402994176,
+          "inodes": 1273152
+        },
+        "host_processes": 176,
+        "observed_tmpfs_reclaimed": 39456768,
+        "scope": [
+          "numba-cache",
+          "site"
+        ],
+        "verified_pins": 27
+      },
+      "rebuilt-predecessor": {
+        "after": {
+          "bytes": 6442450944,
+          "inodes": 1274046
+        },
+        "before": {
+          "bytes": 6403145728,
+          "inodes": 1273152
+        },
+        "host_processes": 176,
+        "observed_tmpfs_reclaimed": 39305216,
+        "scope": [
+          "numba-cache",
+          "site"
+        ],
+        "verified_pins": 30
+      }
+    },
+    "reader": {
+      "direct": {
+        "after": {
+          "bytes": 6429323264,
+          "inodes": 1273110
+        },
+        "before": {
+          "bytes": 6411997184,
+          "inodes": 1271030
+        },
+        "host_processes": 176,
+        "observed_tmpfs_reclaimed": 17326080,
+        "removed": [
+          "child-origin",
+          "mpl",
+          "numba-cache",
+          "pytest",
+          "site"
+        ],
+        "verified_pins": 31
+      },
+      "rebuilt": {
+        "after": {
+          "bytes": 6429323264,
+          "inodes": 1273110
+        },
+        "before": {
+          "bytes": 6411997184,
+          "inodes": 1271030
+        },
+        "host_processes": 177,
+        "observed_tmpfs_reclaimed": 17326080,
+        "removed": [
+          "child-origin",
+          "mpl",
+          "numba-cache",
+          "pytest",
+          "site"
+        ],
+        "verified_pins": 35
+      },
+      "source": {
+        "after": {
+          "bytes": 6429323264,
+          "inodes": 1273110
+        },
+        "before": {
+          "bytes": 6422978560,
+          "inodes": 1271907
+        },
+        "host_processes": 175,
+        "observed_tmpfs_reclaimed": 6344704,
+        "removed": [
+          "child-origin",
+          "mpl",
+          "numba-cache",
+          "pytest"
+        ],
+        "verified_pins": 27
+      },
+      "terminal": {
+        "after": {
+          "bytes": 6442450944,
+          "inodes": 1274046
+        },
+        "before": {
+          "bytes": 6429323264,
+          "inodes": 1273110
+        },
+        "host_processes": 177,
+        "observed_tmpfs_reclaimed": 13127680,
+        "removed": [
+          "git-objects",
+          "source"
+        ],
+        "verified_pins": 36
+      }
+    },
+    "retained_pins": {
+      "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-correction-group-111.json": "1e7a43f3c92fd61ab2b351396e69208148ab6992c153c447abbef7640b3b128e",
+      "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-packages-recorded-correction-group-111.json": "1b52c246bf23e153634f2f63b40a65229169640b836ac471b6875a6f07dedf01",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-091-reader-and-reporting-109/retained-control/restore.json": "143d274706221bcb8b11b9481fe59e4827227dbedd44773650b10bfdd6255f51",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-091-reader-and-reporting-109/retained-control/source.json": "6806137db5c1bc0746014826590f1c21f02d3010399284112dad2bcc9deb8b99",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-097-reader-and-reporting-111/admission.json": "78cf8800601cf704f54cd2da556df2f32faa770f82daa62d4f1a4d6b48e0e127",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-097-reader-and-reporting-111/admission.md": "41c1e317643c85b0cbe5ef359df84936c082139eebb99b715d9dc8a578f722e9",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-097-reader-and-reporting-111/cleanup.py": "a719e0b953f0fce766e7d51b0f4e9b73d0ca3da6525fdf096fad78f0f3e0da9e",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-097-reader-and-reporting-111/execute.sh": "2b8f33f72da0e5d8b8485da2d8b94018cbb2a8e9b28686c32865f160d3c2386d",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-097-reader-and-reporting-111/journal.jsonl": "5617b9adebdb588dda34120ef18cc7c53cc5f57e0c4b07573567185c8ab9528a",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-097-reader-and-reporting-111/logs/direct.log": "72390c37b2e3e5edf2d7e2dce81896144ce3418cc66c8cfe8d3224c618c6e755",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-097-reader-and-reporting-111/logs/rebuilt.log": "51db87d7409c78a4b1bbd7d0397ba00a46268c39dc4f9509ca7f394379e5d2aa",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-097-reader-and-reporting-111/logs/restore.log": "6b766dbb5f6842d5b04e974e20e30418dfcfde7b7eef8ac7e5eaa725cd5099c9",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-097-reader-and-reporting-111/logs/source.log": "cf695349dff1b96950fb1c88803cc9a86db0f49b60682292f2154b654a649dea",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-097-reader-and-reporting-111/mount.sh": "73d09ddf4bd5da187b7621e75b1d0a6b16d62058010b19109c6213beba3ddde1",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-097-reader-and-reporting-111/probe.py": "a91de319020aacf4666d67cd25a8ff9d331d03052170a4447be77e8f87baa31e",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-097-reader-and-reporting-111/restore.py": "417aaf8f900e5c4bae21cd8a235ab0289d561e82d2d26f82a247f0a9f216a439",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-097-reader-and-reporting-111/retained-control/cleanup-direct.json": "4629be27828565160b73aa1512e1068f73aea1d27d1fee82937604f572cf77bd",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-097-reader-and-reporting-111/retained-control/cleanup-rebuilt.json": "69c636365cffd69030816faee98aa96222d8eaf88b6ab9608399dbbfa322135a",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-097-reader-and-reporting-111/retained-control/cleanup-source.json": "246940bf43f1214659b1bf453627dc72a820c8d66f932ff0aea89537ee8a5fd8",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-097-reader-and-reporting-111/retained-control/cleanup-terminal.json": "156c5e52a9654763e7dfdecae3794da16d2b43dbd7d55c65d136e47f24e9ac1a",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-097-reader-and-reporting-111/retained-control/direct.json": "fd3ec7054100a801ce73a26d5ea64516e6dbc6ffd89e656d479818c08da5c7ae",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-097-reader-and-reporting-111/retained-control/mount.log": "2859f1ff3cafd41b967f21b87e698e9fff51d1c610ae2d7708981b6702d8b559",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-097-reader-and-reporting-111/retained-control/readers-direct.xml": "dce7ba286b472a5ecd6b939c7d71a2b4d46ccdb0be71a3d0048a7f3ef84feb9e",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-097-reader-and-reporting-111/retained-control/readers-rebuilt.xml": "f12d3f8dc5f2252083cb6fc0fc6c5a0bc8754fc416e38fc1a9ea83e559833dcf",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-097-reader-and-reporting-111/retained-control/readers-source.xml": "e0d0c73cbdcdc51433e7645dd2927f0f111fdb8ef2f6cd38cc1c93e1ba595b1a",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-097-reader-and-reporting-111/retained-control/rebuilt.json": "dd8223a362b13731e6560c8529b49c27b7a8071c2763afd47410ba4874570a87",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-097-reader-and-reporting-111/retained-control/restore.json": "321eb1c1a664f75b0a2ea77939e48bfdfddd13f1bf2affcd3c4558d6af3ecd22",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-097-reader-and-reporting-111/retained-control/source.json": "edf77d74fca1a305f19c9486dd15f5d1d7559aa720b3a8b83e0cb999e6e18a45",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-097-reader-and-reporting-111/ri_reader_guard.py": "7186826918e2a57bfe50b57786df6020623a8d61040cdbc8f4f997f05bb3a767",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-097-reader-and-reporting-111/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-097-reader-and-reporting-111/sitecustomize.py": "e362b2bbc871860770ec441b89ceb504fbd82719df593a3d58470d9cb6a8c69b",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-097-reader-and-reporting-111/test_campaign_residual.py": "cb35eaff787866404e667da4838db09cde4136617df39dce81a657e4d93870d7",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-098-installed-group-ingress-111/admission.json": "6e38d428aed028f327308be4f6ff93338d911998fc8805b208ce918e61121d35",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-098-installed-group-ingress-111/admission.md": "5910360ebd9c4803d1bb0e81b4e6b0795b653db1074f8148f848cc56fd3e44a8",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-098-installed-group-ingress-111/cleanup.py": "5f6e869d57d31c83cb0cd305aee22a9ffaf00affe8a3841a9608d5fce82f5ffd",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-098-installed-group-ingress-111/execute.sh": "da98d8a50afd548cd337b0bb1571674552d4d4f75655206d320f777c4720bd9b",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-098-installed-group-ingress-111/journal.jsonl": "088feb340bc5365f301556ef162da282f47796c72bc8930f57b0e8aea65e35cf",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-098-installed-group-ingress-111/logs/direct-current.log": "14ae19b0e990ef8ceb5b41fbd377e324372218804d3d5eb905fa8076856f74b5",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-098-installed-group-ingress-111/logs/direct-predecessor.log": "46b3f16531c507ed6933a5ec7357578ea1824f19b8534f50eab836a675e67e95",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-098-installed-group-ingress-111/logs/rebuilt-current.log": "3d055c6b11dcdcefdc6c0234835df3069415baedfca97a8d51cee20d96961a54",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-098-installed-group-ingress-111/logs/rebuilt-predecessor.log": "01bcb655e1b932417a976ec033d87c1abb999c0995bbb4901a067e76a1aadfc8",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-098-installed-group-ingress-111/mount.sh": "1f2b634b101664858fbe539b3dea12b9ff696074b6536d3e2d53c9706b333969",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-098-installed-group-ingress-111/probe.py": "f34db1e15d97f79745733086cdebd29ed4c35e89c5a45cd19f6305852d8c22c8",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-098-installed-group-ingress-111/restatement_ingress.py": "658168574eec6ad865c71c5cbf918bc3458309599c93a8a70c19e78098db69aa",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-098-installed-group-ingress-111/retained-control/cleanup-direct-current.json": "ba97f774f18693d4e137f9a91c257981a8610739f48598c5361f86848122dbea",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-098-installed-group-ingress-111/retained-control/cleanup-direct-predecessor.json": "f6ae604fc86fa07694ee0d7764d040d2f36eb04e813206f7429ab315a8e2ce76",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-098-installed-group-ingress-111/retained-control/cleanup-rebuilt-current.json": "5f30e7d8539b7b6e9b89482e83dc20b01a6fe12b7565b5fc22d77f15839cfa76",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-098-installed-group-ingress-111/retained-control/cleanup-rebuilt-predecessor.json": "202f264eeac0c84bc978d92a975a5a42c830f75133dd913dbdb549e8fd134276",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-098-installed-group-ingress-111/retained-control/direct-current.json": "2fcae54ea6d66a0cd991cbf60841bdcce727fc6e2b10b22aad3ee7e8dd9367ff",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-098-installed-group-ingress-111/retained-control/direct-predecessor.json": "65da83b91808791a8771f3b7d78c9eb197642ad4e8cbad579ba4a3a89b239ed6",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-098-installed-group-ingress-111/retained-control/mount.log": "8e69db3eb994d8733998fd8aed225a55ecec9335acb021fa7066ffbac2fad1ef",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-098-installed-group-ingress-111/retained-control/rebuilt-current.json": "d1e73a8405f81ffe87f625878f1212b92c9e9135fde46c54ee1ca40eafb12ec7",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-098-installed-group-ingress-111/retained-control/rebuilt-predecessor.json": "3549058eaaf6881da676beb3f653dd8278a46d2570d53d5145c288cf762394be",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-098-installed-group-ingress-111/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/installed-verification-111/verify-path-normalization-failed.log": "efdec98e0dfab09c954a7ab0a3a6bce986e458d9a31c9b63aeef89f92333c133"
+    },
+    "scratch": 0
+  },
+  "coordination": {
+    "oma_at_exit": "d8abadac89bc773af7e38b46cfbf17a2a9d33355",
+    "oma_independent_111_runtime": false,
+    "plan_conflict_hunks": {
+      "Q121\u2013OMA": 0,
+      "Q121\u2013RI": 0,
+      "RI\u2013OMA": 1
+    },
+    "q121_at_exit": "2627438ead2dd4daf1f91e1528f0783f0bc944e0",
+    "q121_pending_group_overlap": true,
+    "ri_at_exit": "e5732b15aa76ca99b71b8133622d8660a5eec9b3"
+  },
+  "financial_executions": 0,
+  "fixture_digests": {
+    "examples/regime_intelligence_apf.py": "3b58bf16e218ec818af397d43a31cdbde5e72d361726183be27d067709e2aa5d",
+    "examples/regime_intelligence_quick.py": "718b1a44f10b0b6b6d5db665da9ebc8fe76031949988b39119da8c47a1080362",
+    "examples/regime_intelligence_research.py": "b6967ca05eeb923d6b8cfe98276004eea831d170435c221132e8d7e16a9a4bf7",
+    "examples/ri_research_forward.py": "a4548660e813089f4b2302ccbedfe169315054915d50c91938f903dafb1b94c4",
+    "examples/ri_research_mechanism.py": "e78b7f7949296eb10bc91afe59da508f03def02b74a3604065ad9a86a9a744d0",
+    "examples/ri_research_panel.py": "21173b09d046368b7091cafbfd9f36cdb855ccccf3ffdc4497dce97ba4d6e2fa",
+    "examples/shared_decision_reporting.py": "aaacc390693f2fc727085b939599c5a37efc8d81d6de85bb65518fc0544a5678",
+    "tests/apf_q12113/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/apf_q12113/fixtures.py": "8d91c5baeeee42dbe82fc199ae1d11d4db42ffd45ae7bb8b831a21160c82b86a",
+    "tests/apf_q12113/test_sources.py": "98136505924c79620039ea79c43f2419f0648149a5be08099f8b50d27ebd6d09",
+    "tests/apf_q12114/__init__.py": "5e975a75dd73ce7899e0ec7ebacf8153ca14ef8673afcc483e7642bc3eca9049",
+    "tests/apf_q12114/test_regime_dossier.py": "d1ae64fcfcce3605699f25b198ae7c559f119f1dadf5112165e19b239c5f4380",
+    "tests/apf_q12114/test_research_dossier.py": "bc4f938daa108db4531c3c0a54eefcf121394b15bea8d77792a3b2b5a4e9dca6",
+    "tests/conftest.py": "552f4e461d2135978f209fbd516feb343bce18044dead3bbec675e5bb8fb717c",
+    "tests/diagnostics/test_crossfit.py": "2e368b9140498d4d7f46b2a5e8774b40d823f3acb05ba044186c4f3f391de17c",
+    "tests/diagnostics/test_dossier_publication.py": "72b9e2886a6983045ef0cffd63044fb23b09d6802213f40f3c16e4af5a0b97da",
+    "tests/diagnostics/test_quick_dossier.py": "b0433530654d61996d458a782d772a576396212c928f7be26f781919fb061725",
+    "tests/diagnostics/test_quick_preflight.py": "1b2df9adadf693fc458c4874ccf4d603b2f89a702218f8af63592b98b5b59582",
+    "tests/diagnostics/test_regime_conditional_risk.py": "7189a385e63017e826d5f9396aebf42848486a9102c06b29b65004f642738952",
+    "tests/diagnostics/test_regime_forecast.py": "743a9084a357d05b573eda59d088a01a05a8fe0f8a04a75b54ce8889b36fefda",
+    "tests/diagnostics/test_regime_geometry_robustness.py": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+    "tests/diagnostics/test_regime_opportunity.py": "20ce02ea40457ef680be43aaf9ba952d9128c927ea05ebcf9b424339ef0101e1",
+    "tests/diagnostics/test_regime_provider_vintages.py": "046ba5e49e987c448e37ac2fffe53c59ac1ae748ef27d9686349e25794b6b9c3",
+    "tests/diagnostics/test_regime_response_study.py": "a9e6c69b7f48ea6379f3e9553d29f7c714acd3d3ae7fd953a382adb0c4115401",
+    "tests/diagnostics/test_ri_closure_controls.py": "182b02a7303e45a7cbcd4713a66fd5d620d62d8b44ad3f08d3fb97bf2f74d97c",
+    "tests/metrics/test_acc01_ledger_overflow.py": "905a6b0313ee69a62b87c37c849bcac8d1324a918ce1f2e60ef4b031a157086b",
+    "tests/q12116/__init__.py": "448f2307f1332797b5a445af6aa31ac37b01a132358fc228bf2bde3751b2c011",
+    "tests/q12116/financial_funded_report_fixture.py": "57c68df84c3fcc09a1c5b0055f41d70e1e3df5e818c590b3f62f0d29c4446ff9",
+    "tests/q12116/financial_order_outcome_report_fixture.py": "a6ed6692b7a0e85d16587c2c758fd973695a2048db3db0750b4b135b41677e01",
+    "tests/q12116/financial_outcome_report_fixture.py": "ba32bc76dfb4c52d92a4cb6e3f92348629bfa51bec3e90567ebb3e9af1bce40b",
+    "tests/q12116/test_financial_funded_order_history.py": "4a35b0f00aa3f0de7a8b088e63debd8efd6bc23ba2f61433c3e20b10468917ea",
+    "tests/q12116/test_financial_funding_attribution.py": "5ea46c106f0d5779946fd0c814199fbd7c239fff319dbb030506dcda07452033",
+    "tests/q12116/test_financial_outcome_projection.py": "ad368a78d439869be8dd31bda00865848bd82b5443cf0e86caff5a3efedeafd3",
+    "tests/test_order_business_contract.py": "b05cc9ab20ee38874a97602ebd7262028604b4fcaba9bea58664ebc7a99d94be",
+    "tests/test_q121_recorded_contract.py": "748fd315cfba3a2563961b7e985cdb26e0f753ee7f066fa7253bd8a8ba7ed052"
+  },
+  "holdout_looks": 0,
+  "ingress_decisions": {
+    "ACCEPTED": 30,
+    "MISSING_NATIVE_CAPABILITY": 6
+  },
+  "native_sessions": 0,
+  "new_reader_case_ids": [
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_forecast::test_reliability_keeps_each_class_and_exact_bin_edges"
+  ],
+  "q121": "2627438ead2dd4daf1f91e1528f0783f0bc944e0",
+  "reader_case_roster": [
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_quick_dossier::test_dossier_preserves_values_refs_and_partial_coverage_across_sources",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_quick_dossier::test_optional_population_uses_exact_authorization_even_after_a_warm_run",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_quick_dossier::test_strict_nulls_and_terminal_population_are_independent",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_quick_dossier::test_selected_growth_uses_original_intervals_and_survives_export[B]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_quick_dossier::test_selected_growth_uses_original_intervals_and_survives_export[None]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_quick_dossier::test_selected_growth_does_not_hide_terminal_or_compound_a_surviving_subset",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_quick_dossier::test_unavailable_episode_does_not_mark_missing_population_complete",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_quick_dossier::test_export_commit_is_hash_bound_read_only_and_refuses_overwrite",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_quick_dossier::test_export_interrupt_leaves_no_commit_and_a_fresh_destination_works",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_quick_dossier::test_headless_chart_reopens_committed_quick_values_and_has_no_source_work",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_quick_dossier::test_headless_chart_preserves_terminal_gap_and_unrequested_panel",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_quick_dossier::test_quick_categories_paginate_without_losing_values_or_support",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_quick_dossier::test_cold_dossier_rejects_budget_tampering_and_links",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_quick_dossier::test_quick_cli_rejects_multi_run_or_apf_research_before_reading_sources[extra0]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_quick_dossier::test_quick_cli_rejects_multi_run_or_apf_research_before_reading_sources[extra1]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_dossier_publication::test_chunk_failure_short_write_retry_and_snapshot_reader",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_dossier_publication::test_quick_review_joins_exact_original_mark_keys_and_stays_bounded",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_dossier_publication::test_research_failure_and_abstention_keep_original_scope",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_ri_closure_controls::test_origin_similarity_uses_features_and_separates_injected_response_error",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_ri_closure_controls::test_origin_similarity_support_budget_and_version_validation",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_ri_closure_controls::test_dense_similarity_refuses_before_reducing_partial_output",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_ri_closure_controls::test_predictable_state_main_effect_has_zero_candidate_switching_value",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_ri_closure_controls::test_hindsight_rank_reversal_has_no_seeded_origin_context_signal[1108]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_ri_closure_controls::test_hindsight_rank_reversal_has_no_seeded_origin_context_signal[7421]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_ri_closure_controls::test_hindsight_rank_reversal_has_no_seeded_origin_context_signal[9179]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_ri_closure_controls::test_response_first_predicts_relative_outcome_without_future_state",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_ri_closure_controls::test_sparse_three_year_quick_context_and_warm_rights_invalidation",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_crossfit::test_signed_full_horizon_gap_keeps_terminal_and_selection_frozen",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_crossfit::test_missing_operand_preserved_before_common_mask",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_crossfit::test_future_training_labels_and_reordered_roster_fail_closed",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_crossfit::test_multiblock_signed_terminal_and_paired_refit_sensitivity",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_crossfit::test_multiblock_earlier_review_is_invariant_to_future_outcomes_and_state",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_crossfit::test_multiblock_embargo_and_label_maturity_are_independent",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_crossfit::test_multiblock_requires_exact_capital_cutoff_and_order",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_crossfit::test_multiblock_refuses_oversized_training_ledger_before_scoring",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_opportunity::test_cutoff_denominators_quantity_and_all_origin_economics",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_opportunity::test_duplicate_and_future_report_leave_past_view_unchanged",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_opportunity::test_invalid_lineage_cannot_enter_either_review[event_match0-update0-expired predecessor]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_opportunity::test_invalid_lineage_cannot_enter_either_review[event_match1-update1-exceeds]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_opportunity::test_invalid_lineage_cannot_enter_either_review[event_match2-update2-ratios]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_opportunity::test_invalid_lineage_cannot_enter_either_review[event_match3-update3-eligible window]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_opportunity::test_grant_before_read_resource_limits_and_conflicting_duplicate",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_response_study::test_four_arms_positive_control_and_scenario_sign_reversal",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_response_study::test_no_gain_on_block_shift_null_and_presentation_aliases",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_response_study::test_future_targets_features_and_failure_rows_preserve_known_prefix",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_response_study::test_fail_closed_on_role_source_clock_and_budget",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_response_study::test_catalog_limits_stop_before_read_and_keep_canonical_snapshots",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_provider_vintages::test_calendar_preset_is_sealed_and_read_through_reviewed_intervals",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_provider_vintages::test_namespace_permutation_and_mapping_revision_do_not_inflate_transitions",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_provider_vintages::test_funding_uses_inclusive_publication_cutoff_and_separate_rate_vintages",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_forecast::test_scores_use_identical_matured_roster_and_registered_class_order",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_forecast::test_future_revision_cannot_change_the_semantic_prefix",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_forecast::test_reliability_keeps_each_class_and_exact_bin_edges",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_forecast::test_fallback_for_unknown_state_and_no_eligible_issue",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_forecast::test_refuses_unqualified_forecast_contracts[future_fit-fixed past fit]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_forecast::test_refuses_unqualified_forecast_contracts[smoothing-unsupported forecast emission]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_forecast::test_refuses_unqualified_forecast_contracts[self_label-latent self-labels]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_forecast::test_refuses_unqualified_forecast_contracts[too_early-cannot mature before]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_forecast::test_refuses_unqualified_forecast_contracts[unbound_target-exact plan and authority]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_forecast::test_refuses_unqualified_forecast_contracts[unnormalized-must sum to one]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_forecast::test_current_grant_cutoff_and_budgets",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_forecast::test_named_capabilities_identify_exact_scopes",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.apf_q12114.test_research_dossier::test_public_example_and_cli_export_are_byte_identical",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.apf_q12114.test_research_dossier::test_headless_exposure_preserves_observed_extrema_and_coverage",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.apf_q12114.test_research_dossier::test_tamper_and_unknown_request_fields_fail_before_render",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.apf_q12114.test_research_dossier::test_missing_blocker_display_and_sparse_panel_default_refusal",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.apf_q12114.test_research_dossier::test_failed_export_and_existing_archive_refuse_without_commit",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.apf_q12114.test_research_dossier::test_dossier_record_rejects_section_substitution",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.apf_q12114.test_research_dossier::test_unsupported_mechanism_component_is_refused",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.apf_q12114.test_regime_dossier::test_example_memory_directory_and_actual_cli",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.apf_q12114.test_regime_dossier::test_headless_dependence_uses_exact_cells_support_and_bounds",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.apf_q12114.test_regime_dossier::test_renderer_reads_original_values_without_execution",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.apf_q12114.test_regime_dossier::test_failed_export_has_no_commit_marker_and_source_is_protected",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.apf_q12114.test_regime_dossier::test_cli_refuses_changed_runs_and_source_bound_allocation_id",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_report_keeps_a_small_net_after_large_signed_outcomes[values0-closed_trade-python]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_report_keeps_a_small_net_after_large_signed_outcomes[values0-closed_trade-numba]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_report_keeps_a_small_net_after_large_signed_outcomes[values0-closed_action-python]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_report_keeps_a_small_net_after_large_signed_outcomes[values0-closed_action-numba]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_report_keeps_a_small_net_after_large_signed_outcomes[values1-closed_trade-python]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_report_keeps_a_small_net_after_large_signed_outcomes[values1-closed_trade-numba]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_report_keeps_a_small_net_after_large_signed_outcomes[values1-closed_action-python]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_report_keeps_a_small_net_after_large_signed_outcomes[values1-closed_action-numba]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_action_adjustment_is_added_before_classifying_the_outcome[python]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_action_adjustment_is_added_before_classifying_the_outcome[numba]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_open_action_reconciles_realized_legs_and_shared_adjustment",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_derived_net_deducts_allocator_costs_without_intermediate_overflow",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_f12_two_finite_extreme_outcomes_are_json_safe_without_losing_population[closed_trade-python]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_f12_two_finite_extreme_outcomes_are_json_safe_without_losing_population[closed_trade-numba]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_f12_two_finite_extreme_outcomes_are_json_safe_without_losing_population[closed_action-python]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_f12_two_finite_extreme_outcomes_are_json_safe_without_losing_population[closed_action-numba]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_f12_overflowed_loss_denominator_is_not_a_fabricated_zero_ratio[python]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_f12_overflowed_loss_denominator_is_not_a_fabricated_zero_ratio[numba]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_f12_open_outcome_overflow_does_not_erase_closed_metrics[python]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_f12_open_outcome_overflow_does_not_erase_closed_metrics[numba]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_f12_overflow_within_one_action_preserves_count_costs_and_holding[python]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_f12_overflow_within_one_action_preserves_count_costs_and_holding[numba]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_f12_derived_recorded_net_overflow_is_not_classified_as_breakeven[python]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_f12_derived_recorded_net_overflow_is_not_classified_as_breakeven[numba]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_f12_nonoverflowing_symbol_and_shared_adjustment_provenance_survive[closed_trade]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_f12_nonoverflowing_symbol_and_shared_adjustment_provenance_survive[closed_action]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_f12_normal_signed_outcomes_keep_handwritten_statistics[closed_trade-python]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_f12_normal_signed_outcomes_keep_handwritten_statistics[closed_trade-numba]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_f12_normal_signed_outcomes_keep_handwritten_statistics[closed_action-python]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_f12_normal_signed_outcomes_keep_handwritten_statistics[closed_action-numba]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_f12_python_numba_have_identical_metric_contracts[closed_trade-values0]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_f12_python_numba_have_identical_metric_contracts[closed_trade-values1]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_f12_python_numba_have_identical_metric_contracts[closed_trade-values2]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_f12_python_numba_have_identical_metric_contracts[closed_action-values0]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_f12_python_numba_have_identical_metric_contracts[closed_action-values1]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.metrics.test_acc01_ledger_overflow::test_f12_python_numba_have_identical_metric_contracts[closed_action-values2]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_conditional_risk::test_conditional_owner_ratios_tail_mix_and_order",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_conditional_risk::test_short_and_all_loss_populations_are_disclosed",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.diagnostics.test_regime_conditional_risk::test_campaign_cohorts_reuse_authoritative_net_and_retain_unfinished",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.test_campaign_residual::test_campaign_keeps_signed_action_residual",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.q12116.test_financial_funded_order_history::test_paid_prefix_funding_and_entry_fee_follow_imported_episode_once",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.q12116.test_financial_funded_order_history::test_prefix_funding_at_import_is_excluded_from_inclusive_baseline[None-999.97]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.q12116.test_financial_funded_order_history::test_prefix_funding_at_import_is_excluded_from_inclusive_baseline[15-999.97]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.q12116.test_financial_funded_order_history::test_prefix_funding_at_import_is_excluded_from_inclusive_baseline[16-999.8]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.q12116.test_financial_funded_order_history::test_complete_immutable_history_transport_and_identity",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.q12116.test_financial_funded_order_history::test_atomic_native_batch_generation_is_not_the_operation_count",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.q12116.test_financial_funded_order_history::test_imported_count_clock_basis_and_identity_corruption_refused[account.opening_balances-available-99979]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.q12116.test_financial_funded_order_history::test_imported_count_clock_basis_and_identity_corruption_refused[account.opening_positions-lots-1]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.q12116.test_financial_funded_order_history::test_imported_count_clock_basis_and_identity_corruption_refused[account.opening_positions-average_entry-101.0]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.q12116.test_financial_funded_order_history::test_imported_count_clock_basis_and_identity_corruption_refused[account.opening_positions-realized_native_count-1]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.q12116.test_financial_funded_order_history::test_imported_count_clock_basis_and_identity_corruption_refused[account.plan_instruments-quantity_quantum-2]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.q12116.test_financial_funded_order_history::test_imported_count_clock_basis_and_identity_corruption_refused[account.operations-economic_at-14]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.q12116.test_financial_funded_order_history::test_imported_count_clock_basis_and_identity_corruption_refused[account.operations-operation_id-1]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.q12116.test_financial_funded_order_history::test_imported_count_clock_basis_and_identity_corruption_refused[account.operations-source_event_id-1]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.q12116.test_financial_funded_order_history::test_imported_count_clock_basis_and_identity_corruption_refused[account.cash_postings-after_count-101974]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.q12116.test_financial_funded_order_history::test_imported_count_clock_basis_and_identity_corruption_refused[account.position_postings-after_realized_native_count-1999]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.q12116.test_financial_funded_order_history::test_prior_owner_cannot_drop_pending_or_misattribute_observed_funding[carry.frontier-pending_events-1]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.q12116.test_financial_funded_order_history::test_prior_owner_cannot_drop_pending_or_misattribute_observed_funding[carry.entitlements-paid-False]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.q12116.test_financial_funded_order_history::test_prior_owner_cannot_drop_pending_or_misattribute_observed_funding[carry.entitlements-lots-1]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.q12116.test_financial_funded_order_history::test_prior_owner_cannot_drop_pending_or_misattribute_observed_funding[carry.funding_payments-amount--18]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.q12116.test_financial_funded_order_history::test_duplicate_reverse_missing_prefix_and_conflicting_versions_refused",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.q12116.test_financial_funded_order_history::test_static_boundary_cannot_forge_terminal_order_authority",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.q12116.test_financial_funded_order_history::test_known_original_dispatch_required_for_equal_availability_funding",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.test_q121_recorded_contract::test_invalid_report_shape_rejects[changes0]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.test_q121_recorded_contract::test_invalid_report_shape_rejects[changes1]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.test_q121_recorded_contract::test_invalid_report_shape_rejects[changes2]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.test_q121_recorded_contract::test_invalid_report_shape_rejects[changes3]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.test_q121_recorded_contract::test_invalid_report_shape_rejects[changes4]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.test_q121_recorded_contract::test_invalid_report_shape_rejects[changes5]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.test_q121_recorded_contract::test_invalid_report_shape_rejects[changes6]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.test_q121_recorded_contract::test_invalid_report_shape_rejects[changes7]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.test_q121_recorded_contract::test_invalid_report_shape_rejects[changes8]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.test_q121_recorded_contract::test_invalid_report_shape_rejects[changes9]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.test_q121_recorded_contract::test_invalid_report_shape_rejects[changes10]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.test_q121_recorded_contract::test_invalid_report_shape_rejects[changes11]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.test_q121_recorded_contract::test_invalid_report_shape_rejects[changes12]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.test_q121_recorded_contract::test_invalid_report_shape_rejects[changes13]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.test_q121_recorded_contract::test_invalid_report_shape_rejects[changes14]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.test_q121_recorded_contract::test_cumulative_shapes_require_explicit_correction_and_refuse_incremental_fields",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.test_order_business_contract::test_supported_reader_negotiation_is_cold_and_never_executes_an_account[direct]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.test_order_business_contract::test_supported_reader_negotiation_is_cold_and_never_executes_an_account[envelope]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.test_order_business_contract::test_supported_reader_negotiation_is_cold_and_never_executes_an_account[mapping]",
+    "upgrade.private.ri.RI-12.full-closure-p12.attempt-097-reader-and-reporting-111.scratch.source.tests.test_order_business_contract::test_direct_legacy_defaults_do_not_gain_new_handshake_requirements"
+  ],
+  "reader_cases_per_role": 157,
+  "reader_roles": {
+    "direct": {
+      "artifact": {
+        "bytes": 2572373,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-096-wheels-recorded-correction-group-111/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "360e3b53665691705a3cf2c12400bcfff8269235eb69e23ce65ec3f84eecd8f1"
+      },
+      "cli_children": 3,
+      "cli_import_counts": [
+        387,
+        377,
+        375
+      ],
+      "imported_modules": 496,
+      "junit_sha256": "dce7ba286b472a5ecd6b939c7d71a2b4d46ccdb0be71a3d0048a7f3ef84feb9e",
+      "package_members": 825,
+      "total": 157
+    },
+    "rebuilt": {
+      "artifact": {
+        "bytes": 2572373,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-096-wheels-recorded-correction-group-111/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "360e3b53665691705a3cf2c12400bcfff8269235eb69e23ce65ec3f84eecd8f1"
+      },
+      "cli_children": 3,
+      "cli_import_counts": [
+        387,
+        377,
+        375
+      ],
+      "imported_modules": 496,
+      "junit_sha256": "f12d3f8dc5f2252083cb6fc0fc6c5a0bc8754fc416e38fc1a9ea83e559833dcf",
+      "package_members": 825,
+      "total": 157
+    },
+    "source": {
+      "artifact": null,
+      "cli_children": 3,
+      "cli_import_counts": [
+        387,
+        377,
+        375
+      ],
+      "imported_modules": 496,
+      "junit_sha256": "e0d0c73cbdcdc51433e7645dd2927f0f111fdb8ef2f6cd38cc1c93e1ba595b1a",
+      "package_members": 825,
+      "total": 157
+    }
+  },
+  "roles": {
+    "direct": {
+      "current": {
+        "baseline_fingerprint": "59d063c21c3fe4fb8e064aa604a1046c83787e712920cfaddda35c3ca07d8fc7",
+        "candidate": "198457effee4cb19f2f36bccbb9c09ac914d174f",
+        "capabilities": [
+          "financial_account_v1",
+          "financial_action_receipt_frontier_v1",
+          "financial_actual_clock_v2",
+          "financial_actual_work_v1",
+          "financial_bar_controller_actual_work_v1",
+          "financial_carry_trace_rows_v1",
+          "financial_carry_v1",
+          "financial_cross_margin_gross_v1",
+          "financial_envelope_v1",
+          "financial_fx_invalidation_v1",
+          "financial_imported_fx_invalidation_boundary_v1",
+          "financial_imported_fx_source_boundary_v1",
+          "financial_imported_opening_frontier_v1",
+          "financial_imported_product_boundary_v1",
+          "financial_observation_budget_v2",
+          "financial_observations_v1",
+          "financial_ohlc_controller_audit_v2",
+          "financial_ohlc_controller_v1",
+          "financial_outcome_audit_v1",
+          "financial_product_claim_revision_v2",
+          "financial_product_fill_revision_v1",
+          "financial_product_model_restatement_v3",
+          "financial_products_v1",
+          "financial_risk_v1",
+          "financial_stream_committed_risk_report_v1",
+          "historical_funding_entitlement_v1",
+          "liquidity_execution_v1",
+          "order_account_close_all_v1",
+          "order_algorithms_v1",
+          "order_business_responses_v1",
+          "order_contingent_bracket_v1",
+          "order_depth_definition_epoch_v1",
+          "order_depth_quote_fok_residual_v1",
+          "order_effective_rules_v1",
+          "order_execution_v1",
+          "order_maintenance_ioc_v1",
+          "order_maintenance_latency_v1",
+          "order_modeled_immediate_match_frontier_v1",
+          "order_modeled_immediate_match_ownership_v1",
+          "order_modeled_opportunity_eligibility_v1",
+          "order_modeled_price_grid_reserve_v1",
+          "order_protective_expiry_v1",
+          "order_protective_handoff_v2",
+          "order_raw_correction_authority_v1",
+          "order_recorded_algorithms_v1",
+          "order_recorded_checkpoint_integrity_v1",
+          "order_recorded_correction_group_v1",
+          "order_recorded_cumulative_confirmation_v1",
+          "order_recorded_cumulative_restatement_v2",
+          "order_recorded_cumulative_working_correction_v1",
+          "order_recorded_filled_terminal_frontier_v1",
+          "order_recorded_gross_linear_product_restatement_v1",
+          "order_recorded_gross_linear_product_risk_v1",
+          "order_recorded_gross_risk_v1",
+          "order_recorded_limit_and_reduce_integrity_v1",
+          "order_recorded_reports_v1",
+          "order_recorded_revision_frontier_v1",
+          "order_recorded_spot_reduce_integrity_v1",
+          "order_recorded_working_linear_no_hold_correction_v1",
+          "order_recorded_working_linear_reduction_correction_v1",
+          "order_recorded_working_spot_correction_v1",
+          "order_recorded_working_spot_quantity_correction_v1",
+          "order_report_frontiers_v1",
+          "order_revised_reduce_integrity_v1",
+          "order_revised_spot_reduce_integrity_v1",
+          "order_risk_observations_v1",
+          "order_risk_observations_v2",
+          "order_spot_liquid_owned_reduction_v1",
+          "package_execution_v1",
+          "package_parent_control_v1"
+        ],
+        "checkpoint_reads": 0,
+        "core": {
+          "bytes": 2572373,
+          "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-096-wheels-recorded-correction-group-111/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "360e3b53665691705a3cf2c12400bcfff8269235eb69e23ce65ec3f84eecd8f1"
+        },
+        "core_modules": 274,
+        "correction_group_ingress": {
+          "clock_ns": [
+            11,
+            18,
+            21
+          ],
+          "financial_dispatch_calls": 0,
+          "invalid_group_shapes": {
+            "different_order": "REFUSED",
+            "reversed_sequence": "REFUSED",
+            "single_member": "REFUSED"
+          },
+          "outcomes": {
+            "component": "ACCEPTED",
+            "mapping": "ACCEPTED",
+            "typed": "ACCEPTED"
+          },
+          "request_fingerprint": "b40bda0c03b3e8795ae643d3107b0f43afd80376b52014b7940f52447b7cc772",
+          "source_roots": [
+            1000,
+            1001
+          ],
+          "through": [
+            101,
+            2
+          ]
+        },
+        "elf_path": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+        "elf_sha256": "5cd90c5281075164d0f14a1f282160c75a7881f34360e40d41855689ec3004ae",
+        "financial_executions": 0,
+        "ingress": {
+          "authenticated_clock": [
+            10,
+            18,
+            20
+          ],
+          "financial_dispatch_calls": 0,
+          "invalid_v2_shapes": {
+            "invalid_total": "REFUSED",
+            "no_correction": "REFUSED",
+            "non_integer_total": "REFUSED",
+            "same_replacement": "REFUSED",
+            "same_root": "REFUSED"
+          },
+          "outcomes": {
+            "V1-component": "ACCEPTED",
+            "V1-mapping": "ACCEPTED",
+            "V1-typed": "ACCEPTED",
+            "V2-component": "ACCEPTED",
+            "V2-mapping": "ACCEPTED",
+            "V2-typed": "ACCEPTED"
+          },
+          "request_fingerprints": {
+            "V1": "d59d5491b6330b729c2ddafd24f75464ae822b1832ba10cd7bf8feed70cc348e",
+            "V2": "33a396462277556caf2783e3153246eeab86358bed817663344f5844908a9e90"
+          }
+        },
+        "native_wheel_sha256": "00f8a2372d6defeba79453bb7a7e92bf6ba72a0f9f6b82058646dd7e4484a15b",
+        "recorded_restatement_guard": "BOUNDARY_ACCEPTED",
+        "required_fingerprint": "a5a1164c5948c5dd97d65d952fa11679f98b4fcea3f0c351f79ade109e6172e6",
+        "stream_descriptor": {
+          "append_binding": "BEFORE_SUFFIX_ADMISSION",
+          "before_witness_max_bytes": 262144,
+          "caller_max_bytes": 1048576,
+          "checkpoint_magic": "QBTFC002",
+          "chunk_finalizes_observations": false,
+          "default_promotion": false,
+          "maximum_admissions": 4096,
+          "owner_metadata_max_bytes": 4194304,
+          "root_binding": "BEFORE_ORIGINAL_EXECUTION",
+          "schema": "quantbt.financial_input_stream_descriptor.v2"
+        },
+        "versions": {
+          "core_abi": "0.5",
+          "data_schema": "quantbt.data_capability_manifest.v1",
+          "instrument_schema": "quantbt.instrument_definition.v1",
+          "native_api": "0.4",
+          "numeric_policy": "quantbt.numeric_policy.v1",
+          "request_schema": "quantbt.execution_request.q121.v1",
+          "result_schema": "quantbt.execution_result.q121.v1"
+        }
+      },
+      "predecessor": {
+        "baseline_fingerprint": "59d063c21c3fe4fb8e064aa604a1046c83787e712920cfaddda35c3ca07d8fc7",
+        "candidate": "198457effee4cb19f2f36bccbb9c09ac914d174f",
+        "capabilities": [
+          "financial_account_v1",
+          "financial_action_receipt_frontier_v1",
+          "financial_actual_clock_v2",
+          "financial_actual_work_v1",
+          "financial_bar_controller_actual_work_v1",
+          "financial_carry_trace_rows_v1",
+          "financial_carry_v1",
+          "financial_cross_margin_gross_v1",
+          "financial_envelope_v1",
+          "financial_fx_invalidation_v1",
+          "financial_imported_fx_invalidation_boundary_v1",
+          "financial_imported_fx_source_boundary_v1",
+          "financial_imported_opening_frontier_v1",
+          "financial_imported_product_boundary_v1",
+          "financial_observation_budget_v2",
+          "financial_observations_v1",
+          "financial_ohlc_controller_audit_v2",
+          "financial_ohlc_controller_v1",
+          "financial_outcome_audit_v1",
+          "financial_product_claim_revision_v2",
+          "financial_product_fill_revision_v1",
+          "financial_product_model_restatement_v3",
+          "financial_products_v1",
+          "financial_risk_v1",
+          "financial_stream_committed_risk_report_v1",
+          "historical_funding_entitlement_v1",
+          "liquidity_execution_v1",
+          "order_account_close_all_v1",
+          "order_algorithms_v1",
+          "order_business_responses_v1",
+          "order_contingent_bracket_v1",
+          "order_depth_definition_epoch_v1",
+          "order_depth_quote_fok_residual_v1",
+          "order_effective_rules_v1",
+          "order_execution_v1",
+          "order_maintenance_ioc_v1",
+          "order_maintenance_latency_v1",
+          "order_modeled_immediate_match_frontier_v1",
+          "order_modeled_immediate_match_ownership_v1",
+          "order_modeled_opportunity_eligibility_v1",
+          "order_modeled_price_grid_reserve_v1",
+          "order_protective_expiry_v1",
+          "order_protective_handoff_v2",
+          "order_raw_correction_authority_v1",
+          "order_recorded_algorithms_v1",
+          "order_recorded_checkpoint_integrity_v1",
+          "order_recorded_cumulative_confirmation_v1",
+          "order_recorded_cumulative_restatement_v2",
+          "order_recorded_cumulative_working_correction_v1",
+          "order_recorded_filled_terminal_frontier_v1",
+          "order_recorded_gross_linear_product_restatement_v1",
+          "order_recorded_gross_linear_product_risk_v1",
+          "order_recorded_gross_risk_v1",
+          "order_recorded_limit_and_reduce_integrity_v1",
+          "order_recorded_reports_v1",
+          "order_recorded_revision_frontier_v1",
+          "order_recorded_spot_reduce_integrity_v1",
+          "order_recorded_working_linear_no_hold_correction_v1",
+          "order_recorded_working_linear_reduction_correction_v1",
+          "order_recorded_working_spot_correction_v1",
+          "order_recorded_working_spot_quantity_correction_v1",
+          "order_report_frontiers_v1",
+          "order_revised_reduce_integrity_v1",
+          "order_revised_spot_reduce_integrity_v1",
+          "order_risk_observations_v1",
+          "order_risk_observations_v2",
+          "order_spot_liquid_owned_reduction_v1",
+          "package_execution_v1",
+          "package_parent_control_v1"
+        ],
+        "checkpoint_reads": 0,
+        "core": {
+          "bytes": 2572373,
+          "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-096-wheels-recorded-correction-group-111/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "360e3b53665691705a3cf2c12400bcfff8269235eb69e23ce65ec3f84eecd8f1"
+        },
+        "core_modules": 274,
+        "correction_group_ingress": {
+          "clock_ns": [
+            11,
+            18,
+            21
+          ],
+          "financial_dispatch_calls": 0,
+          "invalid_group_shapes": {
+            "different_order": "REFUSED",
+            "reversed_sequence": "REFUSED",
+            "single_member": "REFUSED"
+          },
+          "outcomes": {
+            "component": "MISSING_NATIVE_CAPABILITY",
+            "mapping": "MISSING_NATIVE_CAPABILITY",
+            "typed": "MISSING_NATIVE_CAPABILITY"
+          },
+          "request_fingerprint": "b40bda0c03b3e8795ae643d3107b0f43afd80376b52014b7940f52447b7cc772",
+          "source_roots": [
+            1000,
+            1001
+          ],
+          "through": [
+            101,
+            2
+          ]
+        },
+        "elf_path": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+        "elf_sha256": "f0537352b0e77ed9f91f2526adcfe7524942c03ff29f360270fd4417602b6abc",
+        "financial_executions": 0,
+        "ingress": {
+          "authenticated_clock": [
+            10,
+            18,
+            20
+          ],
+          "financial_dispatch_calls": 0,
+          "invalid_v2_shapes": {
+            "invalid_total": "REFUSED",
+            "no_correction": "REFUSED",
+            "non_integer_total": "REFUSED",
+            "same_replacement": "REFUSED",
+            "same_root": "REFUSED"
+          },
+          "outcomes": {
+            "V1-component": "ACCEPTED",
+            "V1-mapping": "ACCEPTED",
+            "V1-typed": "ACCEPTED",
+            "V2-component": "ACCEPTED",
+            "V2-mapping": "ACCEPTED",
+            "V2-typed": "ACCEPTED"
+          },
+          "request_fingerprints": {
+            "V1": "d59d5491b6330b729c2ddafd24f75464ae822b1832ba10cd7bf8feed70cc348e",
+            "V2": "33a396462277556caf2783e3153246eeab86358bed817663344f5844908a9e90"
+          }
+        },
+        "native_wheel_sha256": "79cbcb61a8c065def2768312ede6ddfcbb727c1bebfb3a7ec33471bbe3cd769e",
+        "recorded_restatement_guard": "BOUNDARY_ACCEPTED",
+        "required_fingerprint": "a5a1164c5948c5dd97d65d952fa11679f98b4fcea3f0c351f79ade109e6172e6",
+        "stream_descriptor": {
+          "append_binding": "BEFORE_SUFFIX_ADMISSION",
+          "before_witness_max_bytes": 262144,
+          "caller_max_bytes": 1048576,
+          "checkpoint_magic": "QBTFC002",
+          "chunk_finalizes_observations": false,
+          "default_promotion": false,
+          "maximum_admissions": 4096,
+          "owner_metadata_max_bytes": 4194304,
+          "root_binding": "BEFORE_ORIGINAL_EXECUTION",
+          "schema": "quantbt.financial_input_stream_descriptor.v2"
+        },
+        "versions": {
+          "core_abi": "0.5",
+          "data_schema": "quantbt.data_capability_manifest.v1",
+          "instrument_schema": "quantbt.instrument_definition.v1",
+          "native_api": "0.4",
+          "numeric_policy": "quantbt.numeric_policy.v1",
+          "request_schema": "quantbt.execution_request.q121.v1",
+          "result_schema": "quantbt.execution_result.q121.v1"
+        }
+      }
+    },
+    "rebuilt": {
+      "current": {
+        "baseline_fingerprint": "59d063c21c3fe4fb8e064aa604a1046c83787e712920cfaddda35c3ca07d8fc7",
+        "candidate": "198457effee4cb19f2f36bccbb9c09ac914d174f",
+        "capabilities": [
+          "financial_account_v1",
+          "financial_action_receipt_frontier_v1",
+          "financial_actual_clock_v2",
+          "financial_actual_work_v1",
+          "financial_bar_controller_actual_work_v1",
+          "financial_carry_trace_rows_v1",
+          "financial_carry_v1",
+          "financial_cross_margin_gross_v1",
+          "financial_envelope_v1",
+          "financial_fx_invalidation_v1",
+          "financial_imported_fx_invalidation_boundary_v1",
+          "financial_imported_fx_source_boundary_v1",
+          "financial_imported_opening_frontier_v1",
+          "financial_imported_product_boundary_v1",
+          "financial_observation_budget_v2",
+          "financial_observations_v1",
+          "financial_ohlc_controller_audit_v2",
+          "financial_ohlc_controller_v1",
+          "financial_outcome_audit_v1",
+          "financial_product_claim_revision_v2",
+          "financial_product_fill_revision_v1",
+          "financial_product_model_restatement_v3",
+          "financial_products_v1",
+          "financial_risk_v1",
+          "financial_stream_committed_risk_report_v1",
+          "historical_funding_entitlement_v1",
+          "liquidity_execution_v1",
+          "order_account_close_all_v1",
+          "order_algorithms_v1",
+          "order_business_responses_v1",
+          "order_contingent_bracket_v1",
+          "order_depth_definition_epoch_v1",
+          "order_depth_quote_fok_residual_v1",
+          "order_effective_rules_v1",
+          "order_execution_v1",
+          "order_maintenance_ioc_v1",
+          "order_maintenance_latency_v1",
+          "order_modeled_immediate_match_frontier_v1",
+          "order_modeled_immediate_match_ownership_v1",
+          "order_modeled_opportunity_eligibility_v1",
+          "order_modeled_price_grid_reserve_v1",
+          "order_protective_expiry_v1",
+          "order_protective_handoff_v2",
+          "order_raw_correction_authority_v1",
+          "order_recorded_algorithms_v1",
+          "order_recorded_checkpoint_integrity_v1",
+          "order_recorded_correction_group_v1",
+          "order_recorded_cumulative_confirmation_v1",
+          "order_recorded_cumulative_restatement_v2",
+          "order_recorded_cumulative_working_correction_v1",
+          "order_recorded_filled_terminal_frontier_v1",
+          "order_recorded_gross_linear_product_restatement_v1",
+          "order_recorded_gross_linear_product_risk_v1",
+          "order_recorded_gross_risk_v1",
+          "order_recorded_limit_and_reduce_integrity_v1",
+          "order_recorded_reports_v1",
+          "order_recorded_revision_frontier_v1",
+          "order_recorded_spot_reduce_integrity_v1",
+          "order_recorded_working_linear_no_hold_correction_v1",
+          "order_recorded_working_linear_reduction_correction_v1",
+          "order_recorded_working_spot_correction_v1",
+          "order_recorded_working_spot_quantity_correction_v1",
+          "order_report_frontiers_v1",
+          "order_revised_reduce_integrity_v1",
+          "order_revised_spot_reduce_integrity_v1",
+          "order_risk_observations_v1",
+          "order_risk_observations_v2",
+          "order_spot_liquid_owned_reduction_v1",
+          "package_execution_v1",
+          "package_parent_control_v1"
+        ],
+        "checkpoint_reads": 0,
+        "core": {
+          "bytes": 2572373,
+          "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-096-wheels-recorded-correction-group-111/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "360e3b53665691705a3cf2c12400bcfff8269235eb69e23ce65ec3f84eecd8f1"
+        },
+        "core_modules": 274,
+        "correction_group_ingress": {
+          "clock_ns": [
+            11,
+            18,
+            21
+          ],
+          "financial_dispatch_calls": 0,
+          "invalid_group_shapes": {
+            "different_order": "REFUSED",
+            "reversed_sequence": "REFUSED",
+            "single_member": "REFUSED"
+          },
+          "outcomes": {
+            "component": "ACCEPTED",
+            "mapping": "ACCEPTED",
+            "typed": "ACCEPTED"
+          },
+          "request_fingerprint": "b40bda0c03b3e8795ae643d3107b0f43afd80376b52014b7940f52447b7cc772",
+          "source_roots": [
+            1000,
+            1001
+          ],
+          "through": [
+            101,
+            2
+          ]
+        },
+        "elf_path": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+        "elf_sha256": "5cd90c5281075164d0f14a1f282160c75a7881f34360e40d41855689ec3004ae",
+        "financial_executions": 0,
+        "ingress": {
+          "authenticated_clock": [
+            10,
+            18,
+            20
+          ],
+          "financial_dispatch_calls": 0,
+          "invalid_v2_shapes": {
+            "invalid_total": "REFUSED",
+            "no_correction": "REFUSED",
+            "non_integer_total": "REFUSED",
+            "same_replacement": "REFUSED",
+            "same_root": "REFUSED"
+          },
+          "outcomes": {
+            "V1-component": "ACCEPTED",
+            "V1-mapping": "ACCEPTED",
+            "V1-typed": "ACCEPTED",
+            "V2-component": "ACCEPTED",
+            "V2-mapping": "ACCEPTED",
+            "V2-typed": "ACCEPTED"
+          },
+          "request_fingerprints": {
+            "V1": "d59d5491b6330b729c2ddafd24f75464ae822b1832ba10cd7bf8feed70cc348e",
+            "V2": "33a396462277556caf2783e3153246eeab86358bed817663344f5844908a9e90"
+          }
+        },
+        "native_wheel_sha256": "00f8a2372d6defeba79453bb7a7e92bf6ba72a0f9f6b82058646dd7e4484a15b",
+        "recorded_restatement_guard": "BOUNDARY_ACCEPTED",
+        "required_fingerprint": "a5a1164c5948c5dd97d65d952fa11679f98b4fcea3f0c351f79ade109e6172e6",
+        "stream_descriptor": {
+          "append_binding": "BEFORE_SUFFIX_ADMISSION",
+          "before_witness_max_bytes": 262144,
+          "caller_max_bytes": 1048576,
+          "checkpoint_magic": "QBTFC002",
+          "chunk_finalizes_observations": false,
+          "default_promotion": false,
+          "maximum_admissions": 4096,
+          "owner_metadata_max_bytes": 4194304,
+          "root_binding": "BEFORE_ORIGINAL_EXECUTION",
+          "schema": "quantbt.financial_input_stream_descriptor.v2"
+        },
+        "versions": {
+          "core_abi": "0.5",
+          "data_schema": "quantbt.data_capability_manifest.v1",
+          "instrument_schema": "quantbt.instrument_definition.v1",
+          "native_api": "0.4",
+          "numeric_policy": "quantbt.numeric_policy.v1",
+          "request_schema": "quantbt.execution_request.q121.v1",
+          "result_schema": "quantbt.execution_result.q121.v1"
+        }
+      },
+      "predecessor": {
+        "baseline_fingerprint": "59d063c21c3fe4fb8e064aa604a1046c83787e712920cfaddda35c3ca07d8fc7",
+        "candidate": "198457effee4cb19f2f36bccbb9c09ac914d174f",
+        "capabilities": [
+          "financial_account_v1",
+          "financial_action_receipt_frontier_v1",
+          "financial_actual_clock_v2",
+          "financial_actual_work_v1",
+          "financial_bar_controller_actual_work_v1",
+          "financial_carry_trace_rows_v1",
+          "financial_carry_v1",
+          "financial_cross_margin_gross_v1",
+          "financial_envelope_v1",
+          "financial_fx_invalidation_v1",
+          "financial_imported_fx_invalidation_boundary_v1",
+          "financial_imported_fx_source_boundary_v1",
+          "financial_imported_opening_frontier_v1",
+          "financial_imported_product_boundary_v1",
+          "financial_observation_budget_v2",
+          "financial_observations_v1",
+          "financial_ohlc_controller_audit_v2",
+          "financial_ohlc_controller_v1",
+          "financial_outcome_audit_v1",
+          "financial_product_claim_revision_v2",
+          "financial_product_fill_revision_v1",
+          "financial_product_model_restatement_v3",
+          "financial_products_v1",
+          "financial_risk_v1",
+          "financial_stream_committed_risk_report_v1",
+          "historical_funding_entitlement_v1",
+          "liquidity_execution_v1",
+          "order_account_close_all_v1",
+          "order_algorithms_v1",
+          "order_business_responses_v1",
+          "order_contingent_bracket_v1",
+          "order_depth_definition_epoch_v1",
+          "order_depth_quote_fok_residual_v1",
+          "order_effective_rules_v1",
+          "order_execution_v1",
+          "order_maintenance_ioc_v1",
+          "order_maintenance_latency_v1",
+          "order_modeled_immediate_match_frontier_v1",
+          "order_modeled_immediate_match_ownership_v1",
+          "order_modeled_opportunity_eligibility_v1",
+          "order_modeled_price_grid_reserve_v1",
+          "order_protective_expiry_v1",
+          "order_protective_handoff_v2",
+          "order_raw_correction_authority_v1",
+          "order_recorded_algorithms_v1",
+          "order_recorded_checkpoint_integrity_v1",
+          "order_recorded_cumulative_confirmation_v1",
+          "order_recorded_cumulative_restatement_v2",
+          "order_recorded_cumulative_working_correction_v1",
+          "order_recorded_filled_terminal_frontier_v1",
+          "order_recorded_gross_linear_product_restatement_v1",
+          "order_recorded_gross_linear_product_risk_v1",
+          "order_recorded_gross_risk_v1",
+          "order_recorded_limit_and_reduce_integrity_v1",
+          "order_recorded_reports_v1",
+          "order_recorded_revision_frontier_v1",
+          "order_recorded_spot_reduce_integrity_v1",
+          "order_recorded_working_linear_no_hold_correction_v1",
+          "order_recorded_working_linear_reduction_correction_v1",
+          "order_recorded_working_spot_correction_v1",
+          "order_recorded_working_spot_quantity_correction_v1",
+          "order_report_frontiers_v1",
+          "order_revised_reduce_integrity_v1",
+          "order_revised_spot_reduce_integrity_v1",
+          "order_risk_observations_v1",
+          "order_risk_observations_v2",
+          "order_spot_liquid_owned_reduction_v1",
+          "package_execution_v1",
+          "package_parent_control_v1"
+        ],
+        "checkpoint_reads": 0,
+        "core": {
+          "bytes": 2572373,
+          "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-096-wheels-recorded-correction-group-111/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "360e3b53665691705a3cf2c12400bcfff8269235eb69e23ce65ec3f84eecd8f1"
+        },
+        "core_modules": 274,
+        "correction_group_ingress": {
+          "clock_ns": [
+            11,
+            18,
+            21
+          ],
+          "financial_dispatch_calls": 0,
+          "invalid_group_shapes": {
+            "different_order": "REFUSED",
+            "reversed_sequence": "REFUSED",
+            "single_member": "REFUSED"
+          },
+          "outcomes": {
+            "component": "MISSING_NATIVE_CAPABILITY",
+            "mapping": "MISSING_NATIVE_CAPABILITY",
+            "typed": "MISSING_NATIVE_CAPABILITY"
+          },
+          "request_fingerprint": "b40bda0c03b3e8795ae643d3107b0f43afd80376b52014b7940f52447b7cc772",
+          "source_roots": [
+            1000,
+            1001
+          ],
+          "through": [
+            101,
+            2
+          ]
+        },
+        "elf_path": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+        "elf_sha256": "f0537352b0e77ed9f91f2526adcfe7524942c03ff29f360270fd4417602b6abc",
+        "financial_executions": 0,
+        "ingress": {
+          "authenticated_clock": [
+            10,
+            18,
+            20
+          ],
+          "financial_dispatch_calls": 0,
+          "invalid_v2_shapes": {
+            "invalid_total": "REFUSED",
+            "no_correction": "REFUSED",
+            "non_integer_total": "REFUSED",
+            "same_replacement": "REFUSED",
+            "same_root": "REFUSED"
+          },
+          "outcomes": {
+            "V1-component": "ACCEPTED",
+            "V1-mapping": "ACCEPTED",
+            "V1-typed": "ACCEPTED",
+            "V2-component": "ACCEPTED",
+            "V2-mapping": "ACCEPTED",
+            "V2-typed": "ACCEPTED"
+          },
+          "request_fingerprints": {
+            "V1": "d59d5491b6330b729c2ddafd24f75464ae822b1832ba10cd7bf8feed70cc348e",
+            "V2": "33a396462277556caf2783e3153246eeab86358bed817663344f5844908a9e90"
+          }
+        },
+        "native_wheel_sha256": "79cbcb61a8c065def2768312ede6ddfcbb727c1bebfb3a7ec33471bbe3cd769e",
+        "recorded_restatement_guard": "BOUNDARY_ACCEPTED",
+        "required_fingerprint": "a5a1164c5948c5dd97d65d952fa11679f98b4fcea3f0c351f79ade109e6172e6",
+        "stream_descriptor": {
+          "append_binding": "BEFORE_SUFFIX_ADMISSION",
+          "before_witness_max_bytes": 262144,
+          "caller_max_bytes": 1048576,
+          "checkpoint_magic": "QBTFC002",
+          "chunk_finalizes_observations": false,
+          "default_promotion": false,
+          "maximum_admissions": 4096,
+          "owner_metadata_max_bytes": 4194304,
+          "root_binding": "BEFORE_ORIGINAL_EXECUTION",
+          "schema": "quantbt.financial_input_stream_descriptor.v2"
+        },
+        "versions": {
+          "core_abi": "0.5",
+          "data_schema": "quantbt.data_capability_manifest.v1",
+          "instrument_schema": "quantbt.instrument_definition.v1",
+          "native_api": "0.4",
+          "numeric_policy": "quantbt.numeric_policy.v1",
+          "request_schema": "quantbt.execution_request.q121.v1",
+          "result_schema": "quantbt.execution_result.q121.v1"
+        }
+      }
+    }
+  },
+  "status": "SCOPED_EXACT_READERS_AND_NATIVE_INGRESS_PASS",
+  "tree": "cdffd8c01e549bb2c6ef3a0250d425541a4fbe4f"
+}
