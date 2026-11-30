@@ -1,5 +1,13 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Owned spot reduction correction groups /112
+
+Verify that a grouped correction rebuilds the complete remaining spot
+reduce-only reserve from liquid owned base. Match the original receipt
+and order token, later actual fill, obligations, competing reservations
+and fee-grid refusal after restore on the installed pair.
+[Report](RECORDED_SPOT_REDUCTION_GROUP_REPORT.md) and [result](recorded_spot_reduction_group_result.json).
+
 ## Recorded correction groups /111
 
 Use one source receipt for several actual cumulative corrections on the

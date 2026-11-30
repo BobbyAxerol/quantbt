@@ -1,5 +1,13 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Owned spot reduction correction groups /112
+
+The admitted working spot reduce-only group reconciles its full
+remainder against the corrected net liquid book and exact fee reserve.
+The original source and later actual execution remain joined through
+restore. General acceptance remains open.
+[Report](RECORDED_SPOT_REDUCTION_GROUP_REPORT.md) and [result](recorded_spot_reduction_group_result.json).
+
 ## Recorded correction groups /111
 
 The admitted public recorded-orders route accepts one group of actual

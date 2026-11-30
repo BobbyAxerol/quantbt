@@ -1,0 +1,127 @@
+{
+  "architecture_gate": "PASS",
+  "base_commit": "2627438ead2dd4daf1f91e1528f0783f0bc944e0",
+  "checkpoints": {
+    "owned-19": {
+      "client_clocks": [
+        29,
+        34
+      ],
+      "inherited": 2,
+      "physical_suffix": 1
+    },
+    "owned-20": {
+      "client_clocks": [
+        29,
+        34
+      ],
+      "inherited": 2,
+      "physical_suffix": 1
+    },
+    "predecessor-group": {
+      "client_clocks": [
+        29
+      ],
+      "inherited": 2,
+      "packet": {
+        "client_clocks": [
+          3,
+          12,
+          13
+        ],
+        "raw_sha256": "c74d353e2395b0fb996d72f83233ec3618e548ee2ed9fed1b575e5c0385ab075",
+        "stored_sha256": "e8b034532367c85b52f151d7b5414d22f1b368f18bddd964460f0d52d839895f"
+      },
+      "physical_suffix": 0
+    }
+  },
+  "ci_release_push_calls": 0,
+  "cleanup": {
+    "duplicate_bytes": 2363392,
+    "observed_delta": 2363392,
+    "verified_hashes_twice": 1443
+  },
+  "cleanup_sha256": "eb6f4cea2fb583c4e1fbb3259d8364b4b68ed8bfe04dfcc7d41694ea5b43e539",
+  "core_artifacts": {
+    "sdist": {
+      "path": ".maturin/q121-16-8/attempt-002/recorded-spot-reduction-group-112/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "fc034a0cbaccf1a52a15807f3ea6c921a30764a2fde3521f24bdb35543b23b0a"
+    },
+    "sdist-wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/recorded-spot-reduction-group-112/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "d5dcbe6ae211e8951a6af7dafd05c38dd604ebb692dc6c48aabf636ec6cd127c"
+    },
+    "wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/recorded-spot-reduction-group-112/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "d5dcbe6ae211e8951a6af7dafd05c38dd604ebb692dc6c48aabf636ec6cd127c"
+    }
+  },
+  "core_manifest_sha256": "9e381ffa8560c7ee5ea4c43df8249bd5cd68aefc89fd9e0e880c6cf5bb879ee6",
+  "endpoint_limits": {
+    "Nautilus": "opt-in owned stop",
+    "OHLC/OLHC": "declared simulated paths"
+  },
+  "focused": {
+    "junit_sha256": "65f3f881bdcb8fe5679b866b52a77dd8ac8e006cefcf7358e216657834599f19",
+    "passed": 11
+  },
+  "full_inherited_custody_passed": false,
+  "mixed_pair": {
+    "append": "REFUSED_PREDECESSOR",
+    "typed": "REFUSED_PREDECESSOR"
+  },
+  "native": {
+    "elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+    "wheel_sha256": "afb5564f019a0cf250d7dd4d98983827c9c9fbee2dd41ce689162f372ce01cc8"
+  },
+  "native_manifest_sha256": "5ea2f9f7ee826e87f8e4e5f56129009477d29d922960239a232f43bd0e12b1a7",
+  "open_scope": [
+    "multi-order groups, single-correction working spot resize and general dependent product claims",
+    "general outcome imports, action ownership and durable restore",
+    "general native margin, partial liquidity, async, FX and hedge",
+    "old Rust boundary evidence"
+  ],
+  "phase_16_7": "OPEN",
+  "phase_16_8": "OPEN",
+  "predecessor_red": {
+    "failed": 4,
+    "junit_sha256": "946b57a96b984af823076de09b33f02fb275dd3ae9c45a0fd44d1591b219090d"
+  },
+  "predecessor_regression_count": 406,
+  "rust": {
+    "engine": {
+      "ignored": 12,
+      "passed": 1039
+    },
+    "log_sha256": "c8ada7194e4fffcb969ce8ae5873da75a6604a18781f946108fd871b72e2af57",
+    "product": {
+      "passed": 47
+    },
+    "recorded": {
+      "passed": 8
+    }
+  },
+  "source_freeze_sha256": "52a7fd57f6c4305971ed61c4fefd6e728cebc62bd61d16b8db0501041aac9440",
+  "status": "SCOPED_RECORDED_SPOT_REDUCTION_GROUP_PASS",
+  "supported_scope": [
+    "public Rust cumulative correction group on an admitted working spot reduce-only sell",
+    "full revised maker and taker remainder backed by owned net liquid base and the same order reservation",
+    "actual corrections, cash, replacement reserve and exactly one client receipt in one transaction",
+    "fresh restore before or after the group with one actual later sale"
+  ],
+  "tests": {
+    "direct-wheel": {
+      "junit_sha256": "a9c54a0c71832727c817152fb3dc801f3b51aa08d7022b200c8ab2662513d557",
+      "passed": 432
+    },
+    "qualified-source": {
+      "junit_sha256": "317f10fd90263f04112628577a468ddffde3500d6f9f22906d6c0f0249075663",
+      "passed": 432
+    },
+    "sdist-wheel": {
+      "junit_sha256": "302cb4f6452c841d7b6c5281b4af0fe2428da30d05b674bbdca330c023d0ec1b",
+      "passed": 432
+    }
+  },
+  "whole_requested_program_complete": false
+}

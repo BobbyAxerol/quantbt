@@ -13427,6 +13427,25 @@
     "scratch_cleanup_complete": true,
     "whole_requested_program_complete": false
   },
+  "recorded_spot_reduction_group": {
+    "affected_rows": [
+      "R1",
+      "R2",
+      "R2B",
+      "R5",
+      "R8",
+      "R10"
+    ],
+    "checkpoint_restore_count": 3,
+    "ci_release": false,
+    "general_complete": false,
+    "report": "docs/upgrades/q121-16/RECORDED_SPOT_REDUCTION_GROUP_REPORT.md",
+    "result": "docs/upgrades/q121-16/recorded_spot_reduction_group_result.json",
+    "result_sha256": "0f4d21a15dfd5f43fe0116645426763b635bbb1b231650ee96f43b2cea0244d3",
+    "scope": "SCOPED_RECORDED_SPOT_REDUCTION_GROUP_PASS",
+    "scratch_cleanup_complete": true,
+    "selected_source_and_each_installed_artifact_passes": 432
+  },
   "recorded_working_margin": {
     "general_status": "OPEN",
     "report": "RECORDED_WORKING_MARGIN_REPORT.md",

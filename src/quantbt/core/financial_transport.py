@@ -22,7 +22,7 @@ from .financial_replay import (
     FinancialReplayRequest, RECORDED_CUMULATIVE_CONFIRMATION_CAPABILITY,
     RECORDED_CUMULATIVE_RESTATEMENT_CAPABILITY, RECORDED_CUMULATIVE_WORKING_CORRECTION_CAPABILITY,
 )
-from .financial_replay import RECORDED_CORRECTION_GROUP_CAPABILITY
+from .financial_replay import RECORDED_CORRECTION_GROUP_CAPABILITY, RECORDED_WORKING_SPOT_REDUCTION_GROUP_CAPABILITY
 from .order_recorded import (OrderExecutionRecordedCorrectionGroupV1, OrderExecutionRecordedReport,
                              OrderExecutionRecordedRestatementV2)
 from .financial_audit import (CAPABILITY as _AUDIT_CAPABILITY, FinancialAuditedReplayRequestV2,
@@ -62,6 +62,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     RECORDED_CUMULATIVE_WORKING_CORRECTION_CAPABILITY,
     RECORDED_CUMULATIVE_RESTATEMENT_CAPABILITY,
     RECORDED_CORRECTION_GROUP_CAPABILITY,
+    RECORDED_WORKING_SPOT_REDUCTION_GROUP_CAPABILITY,
     "order_recorded_working_spot_correction_v1",
     "order_recorded_working_spot_quantity_correction_v1",
     "order_recorded_working_linear_reduction_correction_v1",

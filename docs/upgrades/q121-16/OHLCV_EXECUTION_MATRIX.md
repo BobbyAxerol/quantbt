@@ -1,5 +1,13 @@
 # Current OHLCV execution and reporting matrix
 
+## Owned spot reduction correction groups /112
+
+The Rust recorded-orders route supports grouped corrections on an
+admitted working spot reduce-only sell. The revised reserve checks the
+order's own hold, free settled base, liabilities and maker/taker fees.
+The original group receipt and final actual fill are verified on restore.
+[Report](RECORDED_SPOT_REDUCTION_GROUP_REPORT.md) and [result](recorded_spot_reduction_group_result.json).
+
 ## Recorded correction groups /111
 
 The Rust recorded-orders route supports one typed cumulative correction

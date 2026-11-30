@@ -1403,6 +1403,8 @@ const LABELS: &[&str] = &[
     "received valuation numerical uncertainty",
     "received_valuation.rs",
     "recorded checkpoint lacks the original report",
+    "recorded correction group exceeds owned working spot inventory",
+    "recorded correction group has off-grid working spot remainder",
     "recorded execution definition revision mismatch",
     "recorded execution financial identity/clock",
     "recorded execution lacks order within the accepted revision timestamp",

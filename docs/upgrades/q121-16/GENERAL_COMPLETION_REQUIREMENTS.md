@@ -664,3 +664,12 @@ monetary roots and one real receipt to the current native order and
 reserve. Spot and linear outcomes use the original evidence across
 restore. General ownership, cross-order groups and execution remain open.
 [Report](RECORDED_CORRECTION_GROUP_REPORT.md) and [result](recorded_correction_group_result.json).
+
+### Owned spot reduction correction groups /112
+
+R1, R2, R2B, R5, R8 and R10 advance for the admitted grouped spot
+reduce-only working order. The native owner verifies all remaining lots
+against its corrected settled inventory and fee reserve. Refusals retain
+the prior book. Fresh restore preserves the group receipt and the one
+actual suffix fill. General execution and outcome scope remain open.
+[Report](RECORDED_SPOT_REDUCTION_GROUP_REPORT.md) and [result](recorded_spot_reduction_group_result.json).

@@ -108,7 +108,22 @@ impl CarrySessionV1 {
             let price = binding.price_quantum.amount(ticks)?;
             let mut lots = self.demand_lots(order, ticks, role, cap)?;
             if let Some((base, capacity)) = spot_reduction {
-                lots = math.funded_spot_sell_lots(u32::from(base.0), price, lots, capacity, true)?;
+                let funded = math.funded_spot_sell_lots(u32::from(base.0), price, lots, capacity, true)?;
+                if grouped {
+                    let working = i64::try_from(order.lifecycle.quantities().working)
+                        .map_err(|_| FinancialErrorV1::Overflow)?;
+                    if lots != working {
+                        return Err(FinancialErrorV1::InvalidInput(
+                            "recorded correction group has off-grid working spot remainder",
+                        ));
+                    }
+                    if funded != working {
+                        return Err(FinancialErrorV1::InvalidInput(
+                            "recorded correction group exceeds owned working spot inventory",
+                        ));
+                    }
+                }
+                lots = funded;
             }
             if lots == 0 {
                 continue;
