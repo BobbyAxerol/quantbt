@@ -61112,10 +61112,10 @@ respectively. Each target retains its own owner and independent exit.
 [Exact input rights and closure oracles](../docs/upgrades/oma/oma-01-report.md#oma-01-action-e-scope-decisions).
 
 <a id="oma-02-05-goal"></a>
-#### OMA-02 through OMA-05 — Proposed foundation goal approval
+#### OMA-02 through OMA-05 — Foundation goal approval
 
-**Status and goal.** `PROPOSED` for `oma-02-05-foundation`. One explicit
-approval admits local `/112` integration and full execution, remediation,
+**Status and goal.** `APPROVED / ACTIVE` for `oma-02-05-foundation`. The
+maintainer approved local `/112` integration and full execution, remediation,
 verification, reporting and cleanup of four phases. The detailed scope,
 fixtures, budgets, exact options and approval text are in the [goal approval
 package](QUANTBT_OMA_02_05_GOAL_APPROVAL_V1_2_VI.md). Requirements and acceptance
@@ -61138,15 +61138,40 @@ commit each phase at its verified exit, then proceed to the next phase in
 the goal when its prerequisites pass. Cover consumer effects with RI, record
 Q121/RI file, symbol and contract overlap before each phase and commit, and
 use the [journal](#oma-journal-contract) and [cleanup](#oma-resource-cleanup)
-rules. The proposed cap is 20 execution hours, one worker, 2 GiB test RSS,
+rules. The approved cap is 20 execution hours, one worker, 2 GiB test RSS,
 4 GiB build RSS, 5 GiB active scratch, 512 MiB retained growth and 5 GiB free
 reserve. The goal closes on four evidenced phase exits plus integrated final
 regression, artifact checks and cleanup. Review OMA-06 separately.
 
+**Baseline exit.** `PASS_SCOPED_112` at OMA `6fd4dfef34df425af96fc9140d3a698b4346ace1`
+after integrating Q121 `320cc4a80213502a13287531f893ad76754d2fe2`. Core, Rust,
+test and build inputs match the pinned producer. Qualified source and each
+installed core role passed the same 69 cases and exact import-origin and ABI
+checks. Two public guard oracles preserved the committed journal and cash;
+native `/111` refused typed and append requests requiring the `/112` capability
+with unchanged state/work. Three cold restores proved receive clocks and
+inherited/suffix fills: `[29,34]` with `2/1` for both owned cuts, `[29]`
+with `2/0` for the `/111` cut. Commands totaled 113.43 seconds with
+277,651,456 bytes peak child RSS and 184,713,216 bytes peak observed scratch.
+The host check reviewed 172 processes, found zero owners and rehashed 58
+protected files. Cleanup removed the exact registered scratch, with an
+observed free-space change of +184,717,312 bytes.
+
+**Overlap at exit.** Q121 `/113` adds single-correction reserve behavior in the
+same resource/transport/codec owner. OMA stays on `/112` with profile-level
+proof and targeted joint regressions for those boundaries. RI `7dbe9fa`
+retains 173 reader/publication cases per role for candidate `b73ccfa` on `/112`
+and declares zero native/financial cases. Check fact/projection, scope, clocks
+and consumer schemas if OMA moves those contracts. Entry for OMA-02 is ready
+to verify Q121-02/06 and bind the admitted synthetic profile tuples. The three
+deferred evidence claims retain their existing owners and destinations.
+[Baseline receipt](../docs/upgrades/oma/oma-02-05-foundation-112.json).
+
 <a id="oma-02"></a>
 #### OMA-02 — Venue rules and historical policy
 
-**Status.** PLANNED / NOT_STARTED. Await explicit phase approval and the listed dependency gates.
+**Status.** APPROVED. Foundation `/112` passed; verify selected Q121-02/06
+prerequisites during source binding.
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and
@@ -61229,7 +61254,7 @@ approved earlier policy identity for replay and retain the transition/guard rece
 <a id="oma-03"></a>
 #### OMA-03 — Resource ledger, balance scopes and sizing
 
-**Status.** PLANNED / NOT_STARTED. Await explicit phase approval and the listed dependency gates.
+**Status.** APPROVED / NOT_STARTED. Await listed dependency gates.
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and
@@ -61309,7 +61334,7 @@ actual historical postings.
 <a id="oma-04"></a>
 #### OMA-04 — Ordinary margin and admission
 
-**Status.** PLANNED / NOT_STARTED. Await explicit phase approval and the listed dependency gates.
+**Status.** APPROVED / NOT_STARTED. Await listed dependency gates.
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and
@@ -61387,7 +61412,7 @@ policy-versioned opt-in. Preserve all reported actual fills and failure traces.
 <a id="oma-05"></a>
 #### OMA-05 — Portfolio margin and reachable risk
 
-**Status.** PLANNED / NOT_STARTED. Await explicit phase approval and the listed dependency gates.
+**Status.** APPROVED / NOT_STARTED. Await listed dependency gates.
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and
