@@ -64655,6 +64655,15 @@ external files, alias payloads and independent outcomes. Sixteen
 metadata pins reverify with zero scratch.
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-113.json)
 
+**Phase 2 custody inventory exit through /114.** The batch layer
+adds 121 entries, changes 30 and removes zero. The 541,042-entry
+projection preserves all 15,988 missing and three changed
+originals. No alternate repository path in this index matches
+any of the 15,927 distinct expected digests. Sixteen metadata
+pins reverify with zero scratch. Exact recovery and signed
+dispositions stay with the archive custodians.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-114.json)
+
 <a id="ri-full-closure-p03"></a>
 #### Phase 3 — RI-02/03 clocks, providers and forecast qualification
 
