@@ -69768,6 +69768,32 @@ RI rechecks 16 local pins with zero scratch, original
 payload reads or independent looks.
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-120.json)
 
+**Phase 12 /120 exact composed source and installed exit.**
+Steps 56–57 qualify `ab2e8909e1ac210258141df5d5c02f3d2ee6199f` on Q121 `5a850c0`.
+Both offline wheels match exactly with 828 package members
+and 833 RECORD rows. Source and both installations pass
+222 readers each, retaining the 218 prior cases, four new
+diagnostic-purpose checks and 43 fixture identities.
+
+Ten core/native descriptor pairings keep 528 expected admissions
+and 12 historical refusals. Cash receipt negotiation records 12
+expected admissions and eight older-wheel refusals. The retained
+wire projection keeps both transfer participants and the neutral
+funding receipt with its original postings. Q121's bare expiry
+component guard remains open with 30 invalid admissions
+across all pairings. RI owns the affected consumer rerun.
+Cleanup verifies 148 hashes and 522,752,000 observed
+tmpfs bytes reclaimed. New financial execution, restore and
+holdout counts are zero. Original and delivery gates remain open.
+The shared plan and reducer remain textually disjoint in the
+working-tree comparison. Pending Q121 /121 terminal-order receipts
+and OMA `f0a2249` conditional continuation both touch feedback
+semantics. Q121 owns dispatch and recorded restore; OMA owns
+conditional policy and its observation tests; RI reruns affected
+reader and ingress proof after the next authenticated handoff.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-imported-cash-receipts-120.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-imported-cash-receipts-120.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
