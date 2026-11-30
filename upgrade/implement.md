@@ -68920,6 +68920,17 @@ remain open on the approved 60-step goal.
 [Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-114.md) ·
 [Machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-114.json)
 
+**Phase 12 /114 registered calibration refresh.** Step 58 now
+verifies 216 guide requirements, 167 receipts and 1,112 exact
+assertions. `V12-18`, `V12-19` and `V12-20` receive the synthetic
+cross-fit calibration scope from Phase 6. All prior receipt
+identities, classifications and 29 open signoffs retain their
+dispositions. The exact candidate and custody chain remain /114.
+The guide's source-backed refit, original and independent gates
+stay open, with zero independent looks and ten absent bindings.
+[Calibration results](../docs/upgrades/ri/ri-crossfit-calibration-114.md) ·
+[Updated machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-114-crossfit-calibration.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 

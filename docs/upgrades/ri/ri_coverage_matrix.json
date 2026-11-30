@@ -5044,6 +5044,38 @@
         ],
         "final_signoffs_open": 29
       }
+    },
+    "ri-114-registered-crossfit-calibration": {
+      "receipt": "docs/upgrades/ri/ri-crossfit-calibration-114.json",
+      "receipt_sha256": "d3317060523c9195cc2d0a24b963d088ae659359a1ff3f783c093a49f75e9aea",
+      "receipt_commit": "514b51a5517e120f1262178ca1e0a892c8881099",
+      "source_artifact_pins": {
+        "q121": "293c9db20e2ccad10c6f35c9cd1626b88b03d823",
+        "candidate": "db48aaa67fb88788d1c0280aee5f7c90c4cdd0a3",
+        "preregistration": "3a587e180e928e4b02a1d630dd2d717389df1a68",
+        "registration_sha256": "561eada8639aaebd6ace43df59e970cb54f8382f5992fa3edebe9274601562b7"
+      },
+      "path": "Registered chronological RI cross-fit calibration",
+      "contract_profile": "Public retained-outcome v2 read and paired fixed-choice or refitted sensitivity",
+      "data_role": "Frozen synthetic generator",
+      "oracle": "Independent exact fractional validation, paired clustered roster and exhaustive null enumeration",
+      "observed": "512 synthetic paths per role and identical report hashes. Fixed finite synthetic decision rule, as registered. Source-backed statistical and policy scope stays open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "reader_cases_per_role": 512,
+        "exact_null_vectors_per_role": 4096,
+        "results.null.promotions": 2,
+        "results.weak.promotions": 29,
+        "results.strong.promotions": 128,
+        "results.dominant.promotions": 0,
+        "results.exact-null.promotions": 102,
+        "new_financial_runs": 0,
+        "new_optimizer_asks": 0,
+        "holdout_looks": 0,
+        "independent_outcomes_read": 0,
+        "source_backed_refit": "OPEN",
+        "cleanup.scratch_active": false
+      }
     }
   },
   "requirements": [
@@ -9926,7 +9958,8 @@
         "q121-112-ri-crossfit",
         "q121-112-ri-static",
         "q121-112-ri-packages",
-        "q121-112-ri-installed"
+        "q121-112-ri-installed",
+        "ri-114-registered-crossfit-calibration"
       ],
       "open_items": {
         "owners": [
@@ -9958,7 +9991,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "original-mode5-common-bank-geometry"
+        "original-mode5-common-bank-geometry",
+        "ri-114-registered-crossfit-calibration"
       ],
       "open_items": {
         "owners": [
@@ -9988,7 +10022,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "follow-on-response-representation"
+        "follow-on-response-representation",
+        "ri-114-registered-crossfit-calibration"
       ],
       "open_items": {
         "owners": [
