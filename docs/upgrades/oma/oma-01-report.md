@@ -604,3 +604,63 @@ proposes the `/111` impact and candidate review. Q121 owns the public
 producer and financial facts, OMA owns literal feasibility/runtime
 proof and RI its downstream readers. Original Dynamic Grid, venue and
 Nautilus evidence, general runtime and OMA-02 remain gated.
+
+<a id="oma-01-action-g-111-result"></a>
+## Action G — `/111` grouped correction impact and OMA-01 completion scope
+
+G passed the approved static check. OMA is on `/109` at documentation
+preimage `85b2565`, with the F1 merge `03b49ee` and F2 runtime receipt
+intact. G compared sealed `/111` `2627438ead2dd4daf1f91e1528f0783f0bc944e0`
+and its `/110` parent `ec558eaa43bf092ff3f4e4d45c54a99893506428`.
+Recommend pinning exact `/111` through the rest of OMA-01. It puts the
+previous internal multi-root account operation on the public recorded
+route while preserving the 398 producer case IDs from `/109`. [G receipt](oma-01-111-action-g.json).
+
+| Scope | Verified evidence and owner |
+| --- | --- |
+| Three-branch overlap | From `/109`, `/111` brings 47 paths including 35 under `src/` and `rust/`. Only `upgrade/implement.md` overlaps with OMA, and the in-memory preview preserves both Q121 closeouts and all OMA bytes. The source checkout estimate is 10,169,035 bytes. The Q121–RI plan and ledger previews are clean. RI–OMA has one append conflict in the plan and one in `.gitattributes` on the reviewed heads, with a clean ledger preview. |
+| Ingress and ABI | `OrderExecutionRecordedCorrectionGroupV1`, its members, `native_financial_module` and `NativeFinancialStreamSessionV2.append` bind one new capability `order_recorded_correction_group_v1`. The initializer has 70 capabilities, with unchanged native API `0.4`, core ABI `0.5`, public factory/endpoint source and stream V2 descriptor. Q121 owns the route, OMA verifies its current/predecessor pairing offline. |
+| Group transaction and receipt | `order_observed_correction_group` and `preview_correction_group` bind each accepted root, apply cash, fees and reserve together, and publish one client receipt. Check exact retry, stale source, member limit and final reserve rejection with no partial effect. Q121 owns state and postings, OMA the literal account and client-clock oracle. |
+| Restore and downstream cutoff | `validate_recorded_stream_checkpoint` and legacy V1/V2 controls preserve prefix authority and independent receive/available clocks. Five packed/raw synthetic seals reverify. The V6 linear cases retain a single qualified action at cutoff 35 and reach two after receipt 38. RI owns the population, attribution and APF reader on its own composed candidate. |
+
+The exact `/111` core wheel hash is
+`48043242ccc633467e34ce9a082989115ed2197caa419fcfaebec8a196aca65f`
+for both provenance roles. The sdist hash is
+`8d4938f30136d63394f74f7c66d3849facfed84227200f086ef8f93b936137c6`.
+The `/111` native ELF is
+`5cd90c5281075164d0f14a1f282160c75a7881f34360e40d41855689ec3004ae`.
+The `/110` ELF is
+`f0537352b0e77ed9f91f2526adcfe7524942c03ff29f360270fd4417602b6abc`.
+G verified all sets of 406 JUnit IDs as the corresponding 398 `/109` IDs
+plus the same eight new IDs. Those results are Q121 producer evidence.
+The final OMA phase run uses the eight group
+cases and all 50 previously qualified F2 cases on each role. The two
+additional proposed public probes cover member limit and working reserve
+failures demonstrated at the Q121 Rust layer. The fixture rights remain
+the existing synthetic scope.
+
+RI authenticated `/111` at `55601bf`, verified custody at `103b335`,
+and sealed static composition `886f670` for candidate `198457e`. Its
+later `e5732b1` receipt records both offline RI wheel roles and the sdist.
+Its `/110` package/ingress receipts retain their original scope. RI owns
+the installed `/111` consumer and downstream qualification.
+Q121's unsealed spot-reduction successor touches related group and
+reserve sources. The completion proposal pins the already reviewed
+single-order spot-purchase and ordinary linear reduction profiles.
+
+G used one worker and the accepted static pass took 3.390 seconds.
+Earlier checks used an approximate closeout heading and a flat RI test
+schema. The final pass verifies the sealed headings, exact case sets and
+RI receipt fields. The receipt preserves the preliminary observations.
+The final static probe observed 15,510,425,600 free bytes and 5,648,655
+free inodes. It used in-memory previews with zero runtime, install,
+scratch deletion or reclaimed bytes.
+
+**Owner decision.** The [one OMA-01 completion package](../../../upgrade/implement.md#oma-01-completion-111)
+submits source integration, scoped offline and restore evidence, fixes
+and reruns inside the same budget, verified cleanup and the full closing
+report together. It also proposes explicit transfer of Dynamic Grid D0
+to OMA-08, exact venue evidence to OMA-02 and Nautilus to OMA-12, retaining
+their blocked claim statuses and owners. The W1–W7 and SRC-01…08 phase
+exit can close in its approved scope after technical gates pass and the
+owner accepts those dispositions. OMA-02 is the next separate phase.

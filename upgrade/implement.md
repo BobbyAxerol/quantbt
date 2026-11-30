@@ -60492,7 +60492,7 @@ Record each candidate's impact, owner and disposition under the
 [OMA journal contract](#oma-journal-contract).
 
 **Journal / Approval / Rollback.** Report the scoped result and seek
-approval for any next shared recovery operation with exact paths,
+approval for shared recovery outside the approved inventory, with exact paths,
 protected hashes, expected recovery and rebuild/reinstall method.
 Retain the exact artifacts, tooling and past receipts for rollback.
 
@@ -60554,16 +60554,17 @@ claim. Changes to accepted scope or semantics need a separate owner
 decision. Close an item by linking a new receipt and preserving its
 original record.
 
-After each completed or stopped attempt, send the maintainer the
-status, verified evidence, debt and gaps, technical impact and cleanup.
-Request a named next action with prerequisites, exact SHA/worktree,
-scope, inputs, tests, resources, exit and rollback. Submit a bounded
-closeout first when a mandatory current-phase gap remains. Submit a
-new phase when the relevant exit and dependency gates have been
-reviewed. Wait for explicit owner approval for the submitted action.
-Keep review-ready, approved complete and release authorization distinct.
-Commit each coherent verified scope with its journal on the approved
-branch, preserving unrelated work.
+Request one approval for the full phase, or one package for the remainder
+of a phase already underway. Give the exact candidate/worktree, scope,
+inputs, tests, cumulative resources, exit, gap dispositions and rollback.
+Under that approval, carry work through the internal checkpoints,
+diagnose failures, fix in-scope gaps, rerun invalidated checks and clean
+up before reporting the phase result. Keep each attempt and send progress
+at material checkpoints. Ask again only when a decision changes the
+approved candidate, scope, permissions, resource envelope or exit, or
+when the next phase is review-ready. Keep review-ready, approved complete
+and release authorization distinct. Commit each coherent verified scope
+with its journal on the approved branch, preserving unrelated work.
 
 **Plan amendment review (2026-11-30 UTC).** The maintainer requested
 the Q121 phase format and explicit closeout approval. Static checks
@@ -60580,9 +60581,9 @@ remain the basis of the proposed owner decisions below.
 <a id="oma-01"></a>
 #### OMA-01 — Source binding and scope freeze
 
-**Status.** Static source binding, /106 installed pre-session proof,
-/107 source and recorded runtime, the /108 impact review and exact
-/109 source integration and scoped recorded runtime passed.
+**Status.** Static source binding, the scoped `/106` to `/109` gates
+and the `/111` grouped-correction impact review passed. One consolidated
+completion package awaits approval.
 Whole-guide OMA-01 remains open at the [owner register](#oma-01-next-action).
 
 **Execution Admission.** The recorded approval covers static source binding
@@ -60590,8 +60591,9 @@ on /102, action A for exact local /106 integration and action B for the
 offline pre-session proof after A. C, D1 and D2 reached their approved
 static, source integration and scoped recorded runtime exits. E and F0
 reached their read-only exits. F1 and F2 reached their exact /109 source
-and recorded runtime exits. [G](#oma-01-action-g-111) and the two evidence
-scope decisions require explicit owner approval.
+and recorded runtime exits. G passed the read-only `/111` comparison.
+The [OMA-01 completion package](#oma-01-completion-111) submits source,
+runtime, remediation, cleanup and external scope decisions together.
 
 **Goal.** Freeze the exact SDK, execution and evidence baseline. Map each OMA route onto
 the existing owner and separate verified reuse, new policy, reproduction and missing
@@ -60659,14 +60661,14 @@ synchronized tuple, installed origin evidence and explicit owner disposition for
 mandatory repro, comparator or profile gap.
 
 **Technical Debt / Limits.** The [open item register](#oma-01-next-action)
-tracks the original Grid, venue and comparator inputs, broader runtime and
-the new /108 dependency. The /107 qualification is ready for review.
-Whole-guide signoff remains open.
+tracks original Grid, venue and comparator inputs, broader runtime and
+the `/111` integration and runtime dependency. The `/109` qualification
+has passed. Whole-guide signoff remains open.
 
 **Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
 Record the exact expected and actual evidence for each WP and exit gate, outstanding
-items with owners and the named next decision. Request separate approval for any
-mandatory closeout and for the next phase when review-ready.
+items with owners and the named next decision. Complete in-scope closeout under
+the phase approval, then submit the next phase when review-ready.
 
 **Commit Boundary / Rollback.** The static change is the plan, guide and receipt on the
 OMA worktree. Preserve the /102 baseline and the checked artifact paths. An approved
@@ -60693,7 +60695,7 @@ and C retains its original comparison baseline.
 | OMA-01/venue-reference, evidence and external dependency | SRC-07/08 and W4. Account-effective profile, independent comparator and license. | Existing modeled adapters and Q121 Nautilus 1.230.0 owned-route receipts have limited claims. OMA, Q121 and venue/data owners still need dated account applicability and exact comparator source/wheel/license. | Supply exact credential-free profile and legal comparator pins, then demonstrate independent same-contract oracles. Preserve guards in the meantime. |
 | OMA-01/affected-runtime, coverage | SDK-09/11, ECOA-08, VAL-05, related OMA-04/06/07/10/11 and RI readers. | [F2](../docs/upgrades/oma/oma-01-109-action-f2.json) passes 50 cases on the exact source and each /109 wheel role, three V2 refusals and six sealed restores. Q121 and RI retain their own producer and reader evidence. | D2 and F2 close named runtime scopes on /107 and /109. General restore and broader margin, partial, async, FX and hedge profiles remain open. |
 | OMA-01/successor-108, integration dependency | SDK-09/11, OMA-03/04/06/07/10/11 and RI lifecycle, attribution and retained results. | [E](../docs/upgrades/oma/oma-01-108-action-e.json), [F0](../docs/upgrades/oma/oma-01-109-action-f0.json), F1 and F2 qualify the named path through /109. | Closed for the exact /109 source/runtime scope. Q121 /110 and RI retained-core /110 receipts keep their own evidence classes. |
-| OMA-01/successor-111, integration dependency | SDK-09/11, ECOA-08, VAL-05 and the shared OMA-03/04/06/07/10/11 and RI reader contracts. | Sealed Q121 /111 adds public groups for multiple cumulative fill corrections on one order. It changes ingress, ledger atomicity, grouped receipt provenance and restore. The latest reviewed RI handoff covers /110 and flags the new contract. | [G](#oma-01-action-g-111) proposes an exact read-only comparison and owner decision on whether to switch the OMA baseline. Keep F2 qualified on /109. |
+| OMA-01/successor-111, integration dependency | SDK-09/11, ECOA-08, VAL-05 and the shared OMA-03/04/06/07/10/11 and RI reader contracts. | [G](../docs/upgrades/oma/oma-01-111-action-g.json) verifies exact /111 source and artifacts, eight group tests, five sealed packets and RI intake/static composition evidence. | Source, grouped runtime and gap closure are in the [phase completion package](#oma-01-completion-111). F2 remains qualified on /109. |
 
 **Action A — Local OMA source synchronization, approved and passed.** Admit
 Q121 /106 `ea03f7aa4b909f406fccc6c8e7ed246fbe825d72` into
@@ -60963,7 +60965,7 @@ were reverified. The prelaunch interpreter-path formatting stop is
 retained and ran zero tests.
 
 <a id="oma-01-action-g-111"></a>
-**Next action G — Review the `/111` grouped recorded correction impact, proposed.**
+**Action G — Review the `/111` grouped recorded correction impact, approved and passed.**
 Keep OMA on `/109`. Compare Q121 `/111`
 `2627438ead2dd4daf1f91e1528f0783f0bc944e0` against the F1/F2 tuple and
 the `/110` intermediate `ec558eaa43bf092ff3f4e4d45c54a99893506428`.
@@ -60979,8 +60981,66 @@ OMA gate or submit exact `/111` as the next source integration. One
 worker, 120 seconds, 32 MiB incremental documentation and 5 GiB
 reserve. Exit with exact overlap, ABI/artifact and named test matrix,
 owners and required approvals, and preserved F1/F2 evidence.
-Integration, runtime and changes to the OMA-01 exit scope or OMA-02
-start require their own approvals.
+The [G report](../docs/upgrades/oma/oma-01-report.md#oma-01-action-g-111-result)
+and [receipt](../docs/upgrades/oma/oma-01-111-action-g.json) recommend
+freezing exact `/111` for OMA-01. They verify 113 pins, including both
+wheel roles, the new and predecessor native seals, exact roster delta
+and five cold packets. The `/109`-based merge preview preserves the
+entire OMA section with only the plan overlapping. RI owns its separate
+composed `/111` candidate and affected reader qualification.
+
+<a id="oma-01-completion-111"></a>
+##### OMA-01 completion package — One approval for the remaining phase
+
+**Goal and admission.** Close the source and scope freeze on sealed Q121
+`/111` `2627438ead2dd4daf1f91e1528f0783f0bc944e0` in the existing OMA
+worktree and branch. Approval covers all steps below and the named
+external evidence dispositions in one decision. Preserve `/109` merge
+`03b49ee`, F2 and the current OMA preimage for rollback. Later terminals
+are comparison inputs for their own phase decisions. The [G receipt](../docs/upgrades/oma/oma-01-111-action-g.json)
+pins the source, producer and RI roles, test IDs and data.
+
+| Internal checkpoint | Execution and exit under the phase approval |
+| --- | --- |
+| Source and artifacts | Integrate exact `/111` with `/110` by ancestry in one local OMA merge. Verify both parents, incoming source, guide, plan sections, preserved `/109` evidence, SDK signatures and the exact core/native artifacts. Check owner paths and the staged diff. Q121 owns production files and RI owns its composed reader. |
+| Installed and runtime | Offline on exact OMA source, direct producer core wheel and sdist-derived core wheel, with `/111` ELF, run the same 58 IDs on each role. Include eight group cases and all 50 F2 controls. Verify import origins, 70 capabilities, API `0.4`, ABI `0.5` and stream V2. The `/110` ELF refuses grouped typed, component and append requests, with unchanged V1 state, generation and work after refused append. |
+| Group and restore oracles | Restore four current `/111` and one predecessor `/109` packet in fresh processes. Verify both packed/raw hashes, caller state, receive clocks, inherited/suffix fills, one grouped receipt, linked roots, balances, fees, reserves and V6 cutoff. Cover stale authority and exact retry with the existing cases. Add two bounded public synthetic probes on the direct wheel for a member breaching its limit and an unfunded final working reserve. Require both original roots, balances, reserve and public receipt history to be intact on refusal. |
+| Gap fixes and cleanup | Within the same approval and budget, fix OMA harness, fixture binding, documentation and cleanup gaps. Retain failure evidence and rerun only incomplete or invalidated controls. A sealed producer discrepancy goes to Q121 with the first divergent facts and keeps the required gate open. Rehash all protected inputs, remove only reviewed host-inactive scratch, verify its absence and record actual disk/inode results. |
+| Final report and phase exit | Reconcile W1–W7 and SRC-01…08 with actual route, owner, clock/capability, evidence, exit test and gap. Freeze the public SDK and profile/data permissions, rebind BAR1M supported and blocked route families, record rollback and compare Q121/RI coverage. Commit the final report, strict receipt and unified plan locally. On passing technical gates and with the dispositions below approved, record `COMPLETE_SCOPED_WITH_DEFERRED_EVIDENCE`. Keep the phase open for any required failure or unresolved mandatory gap. |
+
+| Guide exit | Remaining check for the completion receipt |
+| --- | --- |
+| W1 · Exact baseline and toolchain | Verify candidate Git tree, current native/core identities, actual interpreter/import origins and `/109` rollback inputs. |
+| W2 · Public routes and repros | Rebind the published route census and old issue/probe evidence to `/111`. Record exact supported and blocked paths, and apply the approved D0 disposition to the original reproduction. |
+| W3 · Q121/RI contract ownership | Check file, symbol and contract overlap, verify reuse and test impacts, and give downstream receipts their exact RI candidate and evidence scope. |
+| W4 · Venue tuples and reference | Freeze the supported synthetic profiles and explicit unavailable account-effective inputs. Record the approved venue and comparator dispositions and their exact exit oracles. |
+| W5 · Fixtures, resources and defaults | Reuse sealed synthetic fixtures and record money, fees, reserve, clocks and faults, aggregate budgets and cleanup. Preserve existing defaults and migration boundaries. |
+| W6 · BAR1M | Recheck route and producer availability from sealed source. Record fixed-fact valuation, declared paths and missing data/feedback as separate capabilities. |
+| W7 · Stable SDK | Compare existing factory, input and artifact contracts, typed guards, docs and migration/default behavior on the exact tuple. |
+
+**External evidence dispositions included in the approval.** Move exact
+Dynamic Grid D0 to OMA-08 as `BLOCKED_SOURCE/DATA`, owned by alpha/data
+and OMA. Move exact account-effective OKX and Binance policy evidence
+to OMA-02 as `BLOCKED_PROFILE/DATA`, owned by venue/data and account
+owners. Move the independent pinned Nautilus differential to OMA-12
+as `BLOCKED_SOURCE/PROFILE`, owned by the comparator and license
+reviewers. The [open evidence table](../docs/upgrades/oma/oma-01-report.md#oma-01-action-e-scope-decisions)
+gives inputs, authority, affected claims and closure tests. Each claim
+remains gated until its own evidence arrives. These dispositions allow
+a bounded OMA-01 phase exit after the technical gates pass. Starting
+OMA-02 remains a new phase approval.
+
+**Budget and retained proof.** One serial worker, 600 seconds total
+including bounded recovery, 1 GiB RSS, 384 MiB peak incremental disk,
+24 MiB retained evidence and 5 GiB free reserve. Use existing offline
+tooling and sealed synthetic cases only. Use OMA-relative
+`upgrade/local/oma-01-111-closeout/attempt-001/scratch`, with serial
+attempt siblings, and inventory exact site/temp/test/cache children.
+Preserve source, Git, sealed wheels, input packets, environments,
+admissions, logs, test/origin/cleanup receipts and failed evidence.
+Package version, account/leverage, new data, builds, runtime beyond
+the declared profiles, external publication, CI and changes to sibling
+branches are outside the phase budget and scope.
 
 <a id="oma-01-action-f1"></a>
 **F1 alternative — Integrate exact Q121 /108 source for V1 scope, if selected.**
@@ -61096,8 +61156,8 @@ record those bounds and keep the affected exact claim open.
 
 **Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
 Record the exact expected and actual evidence for each WP and exit gate, outstanding
-items with owners and the named next decision. Request separate approval for any
-mandatory closeout and for the next phase when review-ready.
+items with owners and the named next decision. Complete in-scope closeout under
+the phase approval, then submit the next phase when review-ready.
 
 **Commit Boundary / Rollback.** Keep immutable older profiles and readers. Select the
 approved earlier policy identity for replay and retain the transition/guard receipts.
@@ -61173,8 +61233,8 @@ and unsupported guards.
 
 **Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
 Record the exact expected and actual evidence for each WP and exit gate, outstanding
-items with owners and the named next decision. Request separate approval for any
-mandatory closeout and for the next phase when review-ready.
+items with owners and the named next decision. Complete in-scope closeout under
+the phase approval, then submit the next phase when review-ready.
 
 **Commit Boundary / Rollback.** Preserve versioned valuation, unit and flow semantics
 and older artifacts. A rollback changes the selected contract for later runs and retains
@@ -61250,8 +61310,8 @@ and OMA owns venue expected values. Required tuples stay open.
 
 **Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
 Record the exact expected and actual evidence for each WP and exit gate, outstanding
-items with owners and the named next decision. Request separate approval for any
-mandatory closeout and for the next phase when review-ready.
+items with owners and the named next decision. Complete in-scope closeout under
+the phase approval, then submit the next phase when review-ready.
 
 **Commit Boundary / Rollback.** Keep existing declared margin contracts and a
 policy-versioned opt-in. Preserve all reported actual fills and failure traces.
@@ -61325,8 +61385,8 @@ native/borrow/option integration gap separately from declared scenario conforman
 
 **Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
 Record the exact expected and actual evidence for each WP and exit gate, outstanding
-items with owners and the named next decision. Request separate approval for any
-mandatory closeout and for the next phase when review-ready.
+items with owners and the named next decision. Complete in-scope closeout under
+the phase approval, then submit the next phase when review-ready.
 
 **Commit Boundary / Rollback.** Keep prior risk profiles and ordinary gross
 qualification. Preserve profile identity in archived results and restore approved
@@ -61402,8 +61462,8 @@ checkpoint compatibility.
 
 **Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
 Record the exact expected and actual evidence for each WP and exit gate, outstanding
-items with owners and the named next decision. Request separate approval for any
-mandatory closeout and for the next phase when review-ready.
+items with owners and the named next decision. Complete in-scope closeout under
+the phase approval, then submit the next phase when review-ready.
 
 **Commit Boundary / Rollback.** Keep legacy lifecycle and feedback identities. Disable
 the versioned new profile for future runs when necessary and keep actual traces and
@@ -61480,8 +61540,8 @@ fixes and OMA owns profile conformance.
 
 **Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
 Record the exact expected and actual evidence for each WP and exit gate, outstanding
-items with owners and the named next decision. Request separate approval for any
-mandatory closeout and for the next phase when review-ready.
+items with owners and the named next decision. Complete in-scope closeout under
+the phase approval, then submit the next phase when review-ready.
 
 **Commit Boundary / Rollback.** Preserve native/core compatibility guards and
 predecessor checkpoints. Keep earlier policy versions, report traces and explicit
@@ -61556,8 +61616,8 @@ artifacts and authorized repro scope.
 
 **Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
 Record the exact expected and actual evidence for each WP and exit gate, outstanding
-items with owners and the named next decision. Request separate approval for any
-mandatory closeout and for the next phase when review-ready.
+items with owners and the named next decision. Complete in-scope closeout under
+the phase approval, then submit the next phase when review-ready.
 
 **Commit Boundary / Rollback.** Preserve original strategy inputs, sizing/parameters and
 every pilot arm. Revert to the qualified named protection policy for future runs.
@@ -61630,8 +61690,8 @@ source remain gated. Q121 owns physical/FFI gaps and RI owns signed reader parit
 
 **Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
 Record the exact expected and actual evidence for each WP and exit gate, outstanding
-items with owners and the named next decision. Request separate approval for any
-mandatory closeout and for the next phase when review-ready.
+items with owners and the named next decision. Complete in-scope closeout under
+the phase approval, then submit the next phase when review-ready.
 
 **Commit Boundary / Rollback.** Keep prior package and replay contract identities and
 signed ledgers. Already-committed fills and obligations retain their provenance.
@@ -61706,8 +61766,8 @@ venue owners pending proof.
 
 **Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
 Record the exact expected and actual evidence for each WP and exit gate, outstanding
-items with owners and the named next decision. Request separate approval for any
-mandatory closeout and for the next phase when review-ready.
+items with owners and the named next decision. Complete in-scope closeout under
+the phase approval, then submit the next phase when review-ready.
 
 **Commit Boundary / Rollback.** Restore an earlier eligible versioned route and prior
 artifact by identity. Preserve all completed postings and deficit evidence.
@@ -61783,8 +61843,8 @@ Endpoint/RI owners keep these gates open.
 
 **Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
 Record the exact expected and actual evidence for each WP and exit gate, outstanding
-items with owners and the named next decision. Request separate approval for any
-mandatory closeout and for the next phase when review-ready.
+items with owners and the named next decision. Complete in-scope closeout under
+the phase approval, then submit the next phase when review-ready.
 
 **Commit Boundary / Rollback.** Keep the previous public default and old artifact
 readers. Disable the named optional contract without changing previously committed
