@@ -1,10 +1,11 @@
 """Net closed-population statistics from authoritative recorded outcomes only."""
 
-from collections import Counter
+from collections import Counter, defaultdict
 from functools import lru_cache
 
 import numpy as np
 
+from .amounts import sum_amounts
 from .drawdown import DAY_NS
 from .results import MetricBuilder, ReportingResult, serialize_provenance
 
@@ -22,12 +23,12 @@ def recorded_net(row, slippage_basis):
         return row.net_pnl
     if row.gross_pnl is None or row.allocated_fee is None or row.allocated_funding_cost is None:
         raise LookupError("net outcome or complete recorded gross/cost allocation missing")
-    value = row.gross_pnl - row.allocated_fee - row.allocated_funding_cost
+    amounts = [row.gross_pnl, -row.allocated_fee, -row.allocated_funding_cost]
     if slippage_basis == "recorded_separate_cost":
         if row.allocated_slippage_cost is None:
             raise LookupError("separate slippage allocation missing")
-        value -= row.allocated_slippage_cost
-    return value
+        amounts.append(-row.allocated_slippage_cost)
+    return sum_amounts(amounts)
 
 
 def _streaks(values, tolerance):
@@ -69,7 +70,7 @@ def _median(values):
     return value
 
 
-def _statistics(builder, prefix, values, tolerance, backend):
+def _statistics(builder, prefix, values, net, tolerance, backend):
     n = len(values)
     if not np.isfinite(values).all():
         # An overflowing action/recorded net is still a member of the population.
@@ -83,7 +84,6 @@ def _statistics(builder, prefix, values, tolerance, backend):
     wins, losses = values[values > tolerance], values[values < -tolerance]
     gain = float(np.maximum(values, 0).sum())
     loss = float(-np.minimum(values, 0).sum())
-    net = float(values.sum())
     for name, value in (("closed_count", n), ("win_count", len(wins)), ("loss_count", len(losses)),
                         ("breakeven_count", n - len(wins) - len(losses))):
         builder.add(prefix + name, value, unit="count", count=n)
@@ -176,8 +176,9 @@ def reduce_ledger(observations, contract, *, backend="python", retain_population
     else:
         population.sort(key=lambda row: (row[0], row[1]))
         values = np.ascontiguousarray([item[2] for item in population], dtype=np.float64)
+        population_net_sum = sum_amounts(values)
         with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
-            _statistics(builder, prefix, values, contract.breakeven_currency_tolerance, backend)
+            _statistics(builder, prefix, values, population_net_sum, contract.breakeven_currency_tolerance, backend)
         n = len(population)
         holdings = []
         for timestamp, sequence, value, members in population:
@@ -206,8 +207,9 @@ def reduce_ledger(observations, contract, *, backend="python", retain_population
             else:
                 builder.add(prefix + name, status="unavailable", reason="recorded per-population marks/risk/denominator coverage required", count=n)
         for field in ("allocated_fee", "allocated_funding_cost", "allocated_slippage_cost"):
-            available = all(getattr(row, field) is not None for row in selected_rows)
-            builder.add(prefix + field, sum(getattr(row, field) for row in selected_rows) if available else None,
+            amounts = [getattr(row, field) for row in selected_rows]
+            available = all(amount is not None for amount in amounts)
+            builder.add(prefix + field, sum_amounts(amounts) if available else None,
                         unit=contract.currency, count=len(selected_rows), status=None if available else "unavailable",
                         reason=None if available else "recorded cost allocation missing")
         open_rows = [row for row in observations.records if row.closed_at_ns is None]
@@ -220,37 +222,43 @@ def reduce_ledger(observations, contract, *, backend="python", retain_population
         open_adjustment = 0.
         if open_observed and contract.scope == "full":
             realized_rows = open_rows
+            open_adjustments = []
             if contract.unit == "closed_action":
                 # An unfinished action retains realized PnL from its closed legs.
                 realized_rows = [row for row in observations.records if row.action_id in open_action_ids]
-                open_adjustment = sum(roster.shared_net_adjustment for roster in observations.rosters
-                                      if roster.action_id in open_action_ids)
+                open_adjustments = [roster.shared_net_adjustment for roster in observations.rosters
+                                    if roster.action_id in open_action_ids]
+                open_adjustment = sum_amounts(open_adjustments)
             try:
-                open_realized = sum(recorded_net(row, contract.slippage_basis) for row in realized_rows) + open_adjustment
+                open_amounts = [recorded_net(row, contract.slippage_basis) for row in realized_rows]
+                open_amounts.extend(open_adjustments)
+                open_realized = sum_amounts(open_amounts)
             except LookupError:
                 pass
             if contract.unit == "closed_action" and explicit:
                 from .action_population import open_action_unrealized
                 open_unrealized = open_action_unrealized(observations, open_action_ids)
             elif all(row.open_unrealized_pnl is not None for row in open_rows):
-                open_unrealized = sum(row.open_unrealized_pnl for row in open_rows)
+                open_unrealized = sum_amounts([row.open_unrealized_pnl for row in open_rows])
         for name, value in (("open_realized_net_pnl", open_realized), ("open_unrealized_pnl", open_unrealized)):
             builder.add(prefix + name, value, unit=contract.currency, count=open_count,
                         status=None if value is not None else "unavailable",
                         reason=None if value is not None else "matched scope-end valuation and complete recorded allocation required")
-        symbol_pnl = {}
+        legs_by_symbol = defaultdict(list)
+        leg_values = []
         for row in selected_rows:
-            symbol_pnl[row.symbol] = symbol_pnl.get(row.symbol, 0.) + recorded_net(row, contract.slippage_basis)
+            value = recorded_net(row, contract.slippage_basis)
+            legs_by_symbol[row.symbol].append(value)
+            leg_values.append(value)
+        symbol_pnl = {symbol: sum_amounts(amounts) for symbol, amounts in legs_by_symbol.items()}
         if retain_population:
             metadata["closed_population_ids"] = [[row.trade_id for row in item[3]] for item in population]
         reason_counts = Counter(row.close_reason for row in selected_rows if row.close_reason is not None)
-        with np.errstate(over="ignore", invalid="ignore"):
-            population_net_sum = float(values.sum())
         metadata.update(population_detail_retained=retain_population,
                         open_realized_basis="open outcomes, or all members of unfinished actions, plus recorded shared adjustment once",
                         open_shared_net_adjustment=open_adjustment,
                         symbol_closed_pnl=symbol_pnl, shared_net_adjustment=adjustments,
-                        leg_net_sum=sum(symbol_pnl.values()), population_net_sum=population_net_sum,
+                        leg_net_sum=sum_amounts(leg_values), population_net_sum=population_net_sum,
                         reconciliation_basis="selected closed-population lifetime only; not scope account return",
                         population_reason_counts={reason: reason_counts[reason] for reason in sorted(reason_counts)})
     return ReportingResult(contract_identity=builder.contract_identity, input_identity=observations.identity,

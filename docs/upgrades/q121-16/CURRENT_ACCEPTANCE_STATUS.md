@@ -1,5 +1,15 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Signed outcome accounting /104
+
+The common Python/Numba reducer preserves signed PnL and cost residuals
+and applies shared action adjustments before classifying the action.
+The native fill-replay control reconciles exactly one cent to the audit
+for the full report and an interval with carry-in. Source and both
+installed core artifacts pass the selected controls. The wider source
+guard sweep remains open.
+[Report](SIGNED_OUTCOME_ACCOUNTING_REPORT.md) and [result](signed_outcome_accounting_result.json).
+
 ## Native modeled opportunity eligibility /103
 
 The explicit native synthetic opportunity route requires quote FOK residuals

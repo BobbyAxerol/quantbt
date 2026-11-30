@@ -1,5 +1,14 @@
 # Current OHLCV execution and reporting matrix
 
+## Shared signed outcome accounting /104
+
+Python and Numba closed-trade and closed-action reporting preserve the
+remainder of mixed signed outcomes, costs and recorded action adjustments.
+The native audited fill-replay test checks both a full report and a
+carry-in interval against native cash. The existing fill and scope
+authority of each OHLCV profile continues to govern its available outcomes.
+[Report](SIGNED_OUTCOME_ACCOUNTING_REPORT.md) and [result](signed_outcome_accounting_result.json).
+
 ## Native modeled opportunity eligibility /103
 
 The native event-driven orders profile checks the remaining quote FOK

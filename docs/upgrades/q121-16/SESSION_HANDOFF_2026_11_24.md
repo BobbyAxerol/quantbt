@@ -1,5 +1,13 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Signed outcome accounting /104
+
+The current core preserves signed recorded PnL and cost residuals, including
+shared action adjustments. The public audited native replay agrees with cash
+for the full scope and carry-in scope. Both installed core artifacts were
+verified against the same native wheel.
+[Report](SIGNED_OUTCOME_ACCOUNTING_REPORT.md) and [result](signed_outcome_accounting_result.json).
+
 ## Native depth definition epoch /95
 
 Tick and price-band activation invalidates the affected native execution book until an explicit new epoch reset. Source prices are checked before admission, and restore compares the known reset to historical fill causes. Alias-only changes retain depth authority.

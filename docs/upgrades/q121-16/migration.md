@@ -1,5 +1,15 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Signed outcome accounting /104
+
+Use the updated core to regenerate outcome reports for retained ledgers.
+The correction can change net and mean PnL, signed cost subtotals
+and win rates where a shared adjustment previously rounded an action to
+breakeven. Use the same native wheel and original audit for the supported
+audited fill-replay source. Upgrade eligibility for other outcome sources
+continues to follow their published profile.
+[Report](SIGNED_OUTCOME_ACCOUNTING_REPORT.md) and [result](signed_outcome_accounting_result.json).
+
 ## Native modeled opportunity eligibility /103
 
 Use a current core and a native wheel declaring

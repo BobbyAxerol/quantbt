@@ -589,3 +589,12 @@ R2, R5, R8 and R10. Independent cash and lot oracles cover both quote budget
 types, actual fee tier advancement, freshness and historical checkpoints.
 The other general requirements remain open.
 [Report](NATIVE_MODELED_OPPORTUNITY_ELIGIBILITY_REPORT.md) and [result](native_modeled_opportunity_eligibility_result.json).
+
+### Signed outcome accounting /104
+
+R2B, R3, R8 and R10 advance in the shared reducer. Signed PnL and costs
+reconcile after cancellation. A recorded adjustment is included before
+classifying a completed action. Native fixed-point cash supplies the oracle
+for full and carry-in reports. The 101 historical source guard failures stay
+open. General outcome authority and the rest of the qualification remain open.
+[Report](SIGNED_OUTCOME_ACCOUNTING_REPORT.md) and [result](signed_outcome_accounting_result.json).

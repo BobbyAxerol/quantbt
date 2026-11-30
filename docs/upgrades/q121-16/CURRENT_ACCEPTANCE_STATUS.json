@@ -14452,6 +14452,23 @@
       "public_financial_calls": 0
     }
   ],
+  "signed_outcome_accounting": {
+    "affected_rows": [
+      "R2B",
+      "R3",
+      "R8",
+      "R10"
+    ],
+    "broad_source_guards_failed": 101,
+    "ci_release": false,
+    "general_complete": false,
+    "native_artifact_reused": true,
+    "report": "docs/upgrades/q121-16/SIGNED_OUTCOME_ACCOUNTING_REPORT.md",
+    "result": "docs/upgrades/q121-16/signed_outcome_accounting_result.json",
+    "result_sha256": "f99a6be9f5b4feb313e9f7e63791fc303c49b2c104602ef1ecd0be98686627f5",
+    "scope": "SCOPED_SIGNED_OUTCOME_ACCOUNTING_PASS",
+    "selected_source_and_each_installed_artifact_passes": 414
+  },
   "six_workstream_final_completion": {
     "ci_release": false,
     "cleanup": {

@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Signed outcome accounting /104.**
+Reconcile signed PnL, costs and action adjustments before classifying the
+population. Compare the full and carry-in views with actual native cash
+and verify the same tests on source, direct wheel and sdist-derived wheel.
+Keep the historical source guard failures visible.
+[Report](../docs/upgrades/q121-16/SIGNED_OUTCOME_ACCOUNTING_REPORT.md)
+and [result](../docs/upgrades/q121-16/signed_outcome_accounting_result.json).
+
 **Native modeled opportunity eligibility /103.**
 Verify FOK spends the declared quote budget down to genuine dust, with shared
 lots and fees conserved on rejection. Use the same overflow-safe exchange
