@@ -1,0 +1,189 @@
+"""Origin and effects of already-booked funding and transfer feedback."""
+from dataclasses import astuple, dataclass, replace
+
+from .financial_action_cash import SIGNS, require
+from .financial_action_transfers import transfer_receipt_owners
+from .financial_imported_product_receipts import SEED_ROLE, _ledger, ordered_product_receipts
+from .outcome_source import OutcomeUnavailable
+
+CAPABILITY = 'financial_imported_cash_receipts_v1'
+CASH_SEED_ROLE = 'imported_cash_receipts'
+_FUNDING = ('funding_payment', 'funding_correction')
+_CARRY_BASE = 1 << 62
+
+
+@dataclass(frozen=True, slots=True)
+class PendingCashReceipt:
+    event_id: int
+    original_event: int
+    source_event: int
+    kind: str
+    account: int | None
+    affected: tuple
+    economic_at: int
+    available_at: int
+    received_at: int
+    operations: tuple
+    effects: tuple
+
+    def wire(self):
+        return astuple(self)
+
+    def original(self):
+        return self.wire()[1:]
+
+
+def unified_receipt_wire(receipt):
+    """Lower a mixed roster in its original delivery order."""
+    if type(receipt) is PendingCashReceipt:
+        return receipt.wire()
+    event, original, source, owner, economic, available, received, operations, effects = receipt.wire()
+    return (event, original, source, 'product', owner, (owner,), economic, available, received, operations,
+            tuple((owner, currency, counts) for currency, counts in effects))
+
+
+def match_imported_receipts(roster, events, products, cash):
+    inherited = ordered_product_receipts((*products, *cash))
+    expected_role = CASH_SEED_ROLE if cash else SEED_ROLE
+    seeded = [row for row in roster if events.get(row[1], {}).get('role') in (SEED_ROLE, CASH_SEED_ROLE)]
+    require(len(seeded) == len(inherited), 'native receipt seed differs from sealed predecessor')
+    matched = {}
+    for row, receipt in zip(seeded, inherited, strict=True):
+        event, cause, _, order, owner, received, dispatch = row
+        require(events[cause]['role'] == expected_role and order is None
+                and (owner, received) == (receipt.account, receipt.received_at),
+                'native inherited receipt owner or receive clock changed')
+        if dispatch is not None:
+            observed = events[event]
+            require((observed['economic_at'], observed['available_at']) == (receipt.economic_at, receipt.available_at),
+                    'native inherited receipt economic or availability clock changed')
+        matched[event] = receipt
+    return matched
+
+
+def _funding_rows(operations, source, owner):
+    base = _CARRY_BASE + source * 16
+    root, fee = operations.get(base), operations.get(base + 14)
+    require((root is not None or fee is not None)
+            and (root is None or root['kind'] == 'SettledCashflow' and root['channel'] == 'Funding'
+                 and root['count'] != 0 and (root['account'], root['correlation_id']) == (owner, source))
+            and (fee is None or (fee['kind'], fee['account'], fee['correlation_id']) == ('Fee', owner, source)),
+            'pending funding receipt lacks its original funding journal')
+    return tuple(row for row in (root, fee) if row is not None)
+
+
+def _effects(cash, rows, affected):
+    buckets = {name: index for index, name in enumerate(SIGNS)}
+    changes = {}
+    for operation in rows:
+        for row in cash.get(operation['operation_id'], ()):
+            require(row['account'] in affected and row['bucket'] in buckets,
+                    'pending cash receipt has unrelated native posting')
+            cells = changes.setdefault((row['account'], row['currency']), [0] * len(buckets))
+            cells[buckets[row['bucket']]] += row['after_count'] - row['before_count']
+    values = tuple((account, currency, tuple(cells)) for (account, currency), cells in sorted(changes.items()) if any(cells))
+    cash_neutral_funding = (len(rows) == 2 and rows[0]['kind'] == 'SettledCashflow'
+                            and rows[0]['channel'] == 'Funding' and rows[1]['kind'] == 'Fee' and bool(changes))
+    require(values or cash_neutral_funding, 'pending cash receipt has no native effects or offsetting funding postings')
+    return values
+
+
+def _declared_funding_owners(source, pages):
+    events = () if source is None or source.component.carry_bundle is None else source.component.carry_bundle.events
+    relevant = [event for event in events if event.kind in _FUNDING]
+    if not relevant or 'carry.funding_payments' not in pages.metadata()['sections']:
+        return {}
+    payments = {row['payment_id']: row['entitlement'] for row in pages.rows('carry.funding_payments')}
+    accounts = {row['entitlement_id']: row['account'] for row in pages.rows('carry.entitlements') if row['paid']}
+    owners = {}
+    for event in relevant:
+        payment = event.event_id if event.kind == 'funding_payment' else event.payload[0]
+        owner = accounts.get(payments.get(payment))
+        if owner is not None:
+            owners[event.event_id] = owner
+    return owners
+
+
+def capture_cash_receipts(pages, roster, events, imported, transfers, posted_funding, fx_source):
+    candidates = [row for row in roster if row[3] is None and row[-1] is None]
+    if not candidates:
+        return ()
+    operations, cash = _ledger(pages)
+    funding = {**posted_funding, **_declared_funding_owners(fx_source, pages)}
+    pending = []
+    for event, cause, _report, _, account, received, _ in candidates:
+        inherited = imported.get(event)
+        if inherited is not None:
+            if type(inherited) is PendingCashReceipt:
+                pending.append(replace(inherited, event_id=event))
+            continue
+        if cause in transfers:
+            expected, affected = transfers[cause]
+            rows = (operations[cause],)
+            kind = 'transfer'
+        else:
+            root = operations.get(_CARRY_BASE + cause * 16)
+            if cause not in funding and (root is None or root['kind'] != 'SettledCashflow' or root['channel'] != 'Funding'):
+                continue
+            expected = funding[cause] if cause in funding else root['account']
+            affected = (expected,)
+            rows = _funding_rows(operations, cause, expected)
+            kind = 'funding'
+        require(account == expected, 'pending cash receipt differs from its original owner')
+        origin = events[cause]
+        ids = tuple(row['operation_id'] for row in rows)
+        pending.append(PendingCashReceipt(event, event, cause, kind, account, affected,
+            origin['economic_at'], origin['available_at'], received, ids, _effects(cash, rows, affected)))
+    return ordered_product_receipts(pending)
+
+
+def validate_pending_cash_receipts(segment, rows, predecessor, source):
+    if not rows:
+        require(type(rows) is tuple, 'invalid sealed pending cash receipt roster')
+        return
+    require(type(rows) is tuple and all(type(row) is PendingCashReceipt for row in rows)
+            and rows == ordered_product_receipts(rows), 'invalid sealed pending cash receipt roster')
+    opening = segment.binding.executed.request.opening_ns
+    closing = segment.binding.executed.request.closing_ns
+    previous = {row.original() for row in predecessor}
+    origins = set()
+    events = None
+    for row in rows:
+        require(row.kind in ('funding', 'transfer') and row.economic_at <= row.available_at <= closing < row.received_at
+                and row.original() not in origins, 'invalid original pending cash receipt')
+        origins.add(row.original())
+        if row.original() in previous:
+            require(row.available_at <= opening, 'inherited cash receipt became a new local booking')
+            continue
+        root = getattr(segment.binding.executed.request, 'action_import_identity', None)
+        require(not callable(root) or root() is None or row.available_at > opening,
+                'pending cash receipt lacks its sealed predecessor')
+        if events is None:
+            from .financial_fx_source import FinancialActionFxSourceV1
+            if type(source) is not FinancialActionFxSourceV1 or source.clock_binding is None:
+                raise OutcomeUnavailable('pending cash receipt requires the sealed original dispatch clock')
+            source.validate()
+            require(source.segment == segment, 'cash receipt clock belongs to a different prior owner')
+            events = {entry['event_id']: entry for entry in source.clock_binding.clock.events()}
+            operations, cash = _ledger(segment.pages)
+            transfers = transfer_receipt_owners(segment.pages, events, segment.binding.plan.accounts)
+            funding = _declared_funding_owners(source, segment.pages)
+        origin = events.get(row.source_event)
+        require(origin is not None and row.original_event == row.event_id and row.event_id not in events
+                and (origin['actor'], origin['economic_at'], origin['available_at']) ==
+                    ('Exchange', row.economic_at, row.available_at), 'pending cash receipt lacks its original dispatch')
+        if row.kind == 'transfer':
+            expected = transfers.get(row.source_event)
+            require(expected == (row.account, row.affected), 'pending transfer receipt ownership changed')
+            booked = (operations[row.source_event],)
+            receive_at = row.available_at + source.component.order_bundle.profile.feedback_latency_ns
+        else:
+            require(row.source_event in funding and (row.account, row.affected) ==
+                    (funding[row.source_event], (funding[row.source_event],))
+                    and (origin['phase'], origin['role']) == ('Scheduled', 'other'),
+                    'pending funding receipt ownership or phase changed')
+            booked = _funding_rows(operations, row.source_event, row.account)
+            receive_at = origin['received_at']
+        require(row.received_at == receive_at, 'pending cash receive clock differs from the sealed original')
+        require((row.operations, row.effects) == (tuple(op['operation_id'] for op in booked), _effects(cash, booked, row.affected)),
+                'pending cash receipt differs from its sealed original postings')

@@ -5,7 +5,7 @@ use quantbt_engine::account::{
         ImportedProductBoundaryV1, validate_imported_opening_frontier},
     native_currency::{FinancialErrorV1, FinancialOperationV1, FinancialResult},
 };
-use quantbt_engine::orders::execution_v1::{ImportedProductReceiptV1, OrderActionV1};
+use quantbt_engine::orders::execution_v1::{ImportedCashReceiptV1, ImportedProductReceiptV1, OrderActionV1};
 use serde::{Serialize,Deserialize};
 
 pub(crate) const DRIVER_SCHEMA: &str="quantbt.native_financial_stream_driver.v2";
@@ -91,26 +91,32 @@ pub(crate) struct ImportedFinancialBoundaryV1 {
     pub products: ImportedProductBoundaryV1,
     pub fx: Option<ImportedFxBoundaryV1>,
     pub receipts: Vec<ImportedProductReceiptV1>,
+    pub cash_receipts: Vec<ImportedCashReceiptV1>,
 }
 
 impl ImportedFinancialBoundaryV1 {
     pub fn attach_receipts(&self, carry: &mut CarryBundleV1) -> FinancialResult<()> {
-        if self.receipts.is_empty() { return Ok(()); }
+        if self.receipts.is_empty() && self.cash_receipts.is_empty() { return Ok(()); }
         let mut configuration = carry.events.iter().filter(|event|
             matches!(event.action, CarryActionV1::Order(OrderActionV1::Configure { .. })));
         let setup = configuration.next().ok_or(FinancialErrorV1::InvalidInput("imported receipt order setup"))?;
-        if configuration.next().is_some() || setup.available_at != self.opening_at || self.receipts.len() > 4096 {
+        if configuration.next().is_some() || setup.available_at != self.opening_at
+            || self.receipts.len() + self.cash_receipts.len() > 4096
+            || !self.receipts.is_empty() && !self.cash_receipts.is_empty()
+        {
             return Err(FinancialErrorV1::InvalidInput("imported receipt order setup"));
         }
         const RECEIPT_SETUP_ID: u64 = (1 << 56) + (1 << 48);
         if carry.events.iter().any(|event| event.event_id == RECEIPT_SETUP_ID) {
             return Err(FinancialErrorV1::DuplicateConflict);
         }
+        let action = if self.cash_receipts.is_empty() { OrderActionV1::ImportProductReceiptsV1(self.receipts.clone()) }
+            else { OrderActionV1::ImportCashReceiptsV1(self.cash_receipts.clone()) };
         carry.events.push(CarryEventV1 {
             event_id: RECEIPT_SETUP_ID, source_id: (1 << 63) | RECEIPT_SETUP_ID, source_sequence: 0,
             economic_at: self.opening_at, available_at: self.opening_at, received_at: self.opening_at,
             microstep: 0, revision: 0, causes: vec![setup.event_id], fees: Vec::new(),
-            action: CarryActionV1::Order(OrderActionV1::ImportProductReceiptsV1(self.receipts.clone())),
+            action: CarryActionV1::Order(action),
         });
         Ok(())
     }

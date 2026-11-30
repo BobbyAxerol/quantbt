@@ -1,5 +1,13 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Imported funding and transfer receipts /120
+
+The recorded V6 boundary carries sealed booked funding and transfer receipts
+alongside product receipts. The successor preserves actual balance effects,
+both transfer participants and completion at the original receive times.
+The controls cover isolated and pooled cross. General acceptance remains open.
+[Report](IMPORTED_CASH_RECEIPTS_REPORT.md) and [result](imported_cash_receipts_result.json).
+
 ## Imported pending product payment receipts /119
 
 The recorded V6 successor now accepts pending product payment receipts

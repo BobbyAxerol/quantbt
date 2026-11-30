@@ -61,7 +61,16 @@ impl CarrySessionV1 {
     ) -> FinancialResult<Option<AccountFeedbackPlanV1>> {
         let effects = preview.effects(&self.account)?;
         if effects.balances.is_empty() && effects.positions.is_empty() {
-            return Ok(None);
+            // Funding and its fee can offset in Available while remaining
+            // distinct booked facts with one client receive time.
+            let funding = matches!(self.economic.get(&source_event_id).map(|event| &event.action),
+                Some(CarryActionV1::FundingPayment { .. } | CarryActionV1::FundingCorrection { .. }));
+            let booked = matches!(operations, [cash, fee] if matches!(cash.kind,
+                FinancialOperationKindV1::SettledCashflow { channel: SettledCashflowChannelV1::Funding, .. })
+                && matches!(fee.kind, FinancialOperationKindV1::Fee { .. }));
+            if !funding || !booked {
+                return Ok(None);
+            }
         }
         let order = self
             .order_execution

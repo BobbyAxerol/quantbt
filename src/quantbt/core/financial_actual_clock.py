@@ -57,11 +57,12 @@ class FinancialActualClockV2:
         events={};previous=None
         for index,event in enumerate(self.events()):
             _row(event,_EVENT);require(event['row']==index and event['dispatch_ordinal']==index+1 and event['event_id']not in events,'actual dispatch row/ordinal/identity mismatch')
-            require(event['microstep']<2**32 and event['actor']in ('Exchange','Native','Client') and event['phase']in _PHASES and event['role']in ('raw_financial','funding_entitlement','recorded_report','order','other','imported_product_receipts'),'unknown actual clock actor/phase/role')
+            require(event['microstep']<2**32 and event['actor']in ('Exchange','Native','Client') and event['phase']in _PHASES and event['role']in ('raw_financial','funding_entitlement','recorded_report','order','other','imported_product_receipts','imported_cash_receipts'),'unknown actual clock actor/phase/role')
             require(event['economic_at']<=event['available_at']<=event['received_at'] and event['at_ns']>=event['received_at' if event['actor']=='Client' else 'available_at'] and event['at_ns']<=h['observed_at'],'actual clock knowledge boundary mismatch')
             at=event['at_ns'],event['microstep'];require(previous is None or previous<=at,'actual dispatch frontier regressed');previous=at
             if event['role']=='funding_entitlement':require(event['actor']=='Exchange' and event['phase']=='FundingBoundary','funding dispatch role mismatch')
-            if event['role']=='imported_product_receipts':require(event['actor']=='Exchange' and event['phase']=='Observation','imported product receipt seed role mismatch')
+            if event['role'] in ('imported_product_receipts', 'imported_cash_receipts'):
+                require(event['actor']=='Exchange' and event['phase']=='Observation','imported receipt seed role mismatch')
             events[event['event_id']]=event
         ids=set();ordinal=0;mapped=True
         for root in self.roots():

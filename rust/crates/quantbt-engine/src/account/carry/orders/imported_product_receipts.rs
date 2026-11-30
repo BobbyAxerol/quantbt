@@ -5,28 +5,37 @@ use crate::{
     session::causal_clock::*,
 };
 use quantbt_domain::ids::TimestampNs;
-use std::collections::{BTreeMap, BTreeSet};
+use std::{borrow::Cow, collections::{BTreeMap, BTreeSet}};
 
 fn invalid() -> FinancialErrorV1 {
-    FinancialErrorV1::InvalidInput("imported product receipt differs from sealed predecessor")
+    FinancialErrorV1::InvalidInput("imported account receipt differs from sealed predecessor")
 }
 
-fn times(receipt: &ImportedProductReceiptV1) -> EventTimesV1 {
+pub(super) fn legacy_product_receipts(rows: &[ImportedProductReceiptV1]) -> Vec<ImportedCashReceiptV1> {
+    rows.iter().map(|row| ImportedCashReceiptV1 {
+        predecessor_event: row.predecessor_event, original_event: row.original_event, source_event: row.source_event,
+        kind: ImportedCashReceiptKindV1::Product, account: Some(row.account), affected: vec![row.account],
+        economic_at: row.economic_at, available_at: row.available_at, received_at: row.received_at,
+        operation_ids: row.operation_ids.clone(), effects: row.effects.clone(),
+    }).collect()
+}
+
+fn times(receipt: &ImportedCashReceiptV1) -> EventTimesV1 {
     EventTimesV1 { economic: TimestampNs(receipt.economic_at), available: TimestampNs(receipt.available_at),
         received: TimestampNs(receipt.received_at) }
 }
 
-fn report(receipt: &ImportedProductReceiptV1, cause: u64, report_id: u64) -> ReceivedAccountReportV1 {
+fn report(receipt: &ImportedCashReceiptV1, cause: u64, report_id: u64) -> ReceivedAccountReportV1 {
     ReceivedAccountReportV1 { report_id, source_event_id: cause, operation_ids: receipt.operation_ids.clone(),
         economic_at: receipt.economic_at, available_at: receipt.available_at, received_at: receipt.received_at }
 }
 
-fn effects(receipt: &ImportedProductReceiptV1) -> FinancialEffectsV1 {
+fn effects(receipt: &ImportedCashReceiptV1) -> FinancialEffectsV1 {
     FinancialEffectsV1 { balances: receipt.effects.clone(), positions: Vec::new() }
 }
 
 impl CarrySessionV1 {
-    fn imported_received_opening(&self, opening_at: i64, receipts: &[ImportedProductReceiptV1]) -> FinancialResult<FinancialStateV1> {
+    fn imported_received_opening(&self, opening_at: i64, receipts: &[ImportedCashReceiptV1]) -> FinancialResult<FinancialStateV1> {
         if receipts.is_empty() || receipts.len() > 4096 { return Err(invalid()); }
         let mut known = self.account.opening.clone();
         let mut unseen = BTreeMap::<BalanceKeyV1, [i128; 7]>::new();
@@ -36,25 +45,45 @@ impl CarrySessionV1 {
             let sequence = (row.received_at, row.predecessor_event);
             if prev.is_some_and(|previous| previous >= sequence) || !seen.insert(row.predecessor_event)
                 || row.economic_at > row.available_at || row.available_at > opening_at || row.received_at <= opening_at
-                || row.source_event >= CARRY_OPERATION_BASE / 16 || row.effects.is_empty()
+                || row.source_event >= CARRY_OPERATION_BASE / 16
             { return Err(invalid()); }
             prev = Some(sequence);
             let root_id = CARRY_OPERATION_BASE + row.source_event * 16;
-            if row.operation_ids != [root_id] && row.operation_ids != [root_id, root_id + 14] { return Err(invalid()); }
-            let mut currencies = BTreeSet::new();
+            use ImportedCashReceiptKindV1 as Kind;
+            let shape = match row.kind {
+                Kind::Product => row.operation_ids == [root_id] || row.operation_ids == [root_id, root_id + 14],
+                Kind::Funding => row.operation_ids == [root_id] || row.operation_ids == [root_id + 14]
+                    || row.operation_ids == [root_id, root_id + 14],
+                Kind::Transfer => row.operation_ids == [row.source_event],
+            };
+            let mut owners = row.effects.iter().map(|effect| effect.key.0);
+            let net_zero_funding = row.effects.is_empty() && row.kind == Kind::Funding
+                && row.operation_ids == [root_id, root_id + 14];
+            let account = if net_zero_funding { row.account }
+                else { owners.next().filter(|first| owners.all(|owner| owner == *first)) };
+            if !shape || (row.effects.is_empty() && !net_zero_funding) || row.account != account || match row.kind {
+                Kind::Product | Kind::Funding => row.affected.as_slice() != [account.ok_or_else(invalid)?],
+                Kind::Transfer => row.affected.len() != 2 || row.affected[0] >= row.affected[1],
+            } || row.affected.iter().any(|owner| !self.account.plan.accounts.contains(owner)) { return Err(invalid()); }
+            let mut keys = BTreeSet::new();
             let mut settled = 0;
             for effect in &row.effects {
                 self.account.validate_key(effect.key)?;
                 let delta = effect.after.fields();
-                if effect.key.0 != row.account || !currencies.insert(effect.key.1)
+                if !row.affected.contains(&effect.key.0) || !keys.insert(effect.key)
                     || effect.before != NativeBalanceV1::default() || delta[1..5] != [0; 4]
-                    || delta[5] > 0 || delta[6] > 0 || delta.iter().all(|value| *value == 0)
+                    || delta.iter().all(|value| *value == 0)
+                    || match row.kind {
+                        Kind::Product => delta[5] > 0 || delta[6] > 0,
+                        Kind::Funding => delta[5] != 0 || delta[6] != 0,
+                        Kind::Transfer => delta[6] != 0,
+                    }
                 { return Err(invalid()); }
-                settled += usize::from(delta[5] < 0) + usize::from(delta[6] < 0);
+                settled += usize::from(delta[5] != 0) + usize::from(delta[6] != 0);
                 let cells = unseen.entry(effect.key).or_default();
                 for (sum, value) in cells.iter_mut().zip(delta) { *sum += i128::from(value); }
             }
-            if settled != 1 { return Err(invalid()); }
+            if settled != usize::from(row.kind != Kind::Funding) { return Err(invalid()); }
         }
         for (key, deltas) in unseen {
             let actual = known.balances.get(&key).copied().unwrap_or_default().fields();
@@ -68,7 +97,7 @@ impl CarrySessionV1 {
         Ok(known)
     }
 
-    pub(super) fn import_product_receipts(&mut self, event: &CarryEventV1, receipts: &[ImportedProductReceiptV1]) -> FinancialResult<()> {
+    pub(super) fn import_cash_receipts(&mut self, event: &CarryEventV1, receipts: &[ImportedCashReceiptV1]) -> FinancialResult<()> {
         let opening = self.imported_received_opening(event.available_at, receipts)?;
         let order = self.order_execution.as_ref().ok_or_else(invalid)?;
         let limit = order.profile.maximum_orders * order.profile.maximum_reports_per_order;
@@ -100,7 +129,10 @@ impl CarrySessionV1 {
 
     pub(in crate::account::carry) fn validate_imported_product_receipt_checkpoint(&self) -> FinancialResult<()> {
         let mut seeds = self.economic.values().filter_map(|event| match &event.action {
-            CarryActionV1::Order(OrderActionV1::ImportProductReceiptsV1(receipts)) => Some((event, receipts)),
+            CarryActionV1::Order(OrderActionV1::ImportProductReceiptsV1(receipts)) =>
+                Some((event, Cow::Owned(legacy_product_receipts(receipts)))),
+            CarryActionV1::Order(OrderActionV1::ImportCashReceiptsV1(receipts)) =>
+                Some((event, Cow::Borrowed(receipts.as_slice()))),
             _ => None,
         });
         let Some((seed, receipts)) = seeds.next() else { return Ok(()); };
@@ -108,11 +140,11 @@ impl CarrySessionV1 {
         let (_, seed_dispatch) = self.clock.registered_dispatch_v1(seed.event_id).ok_or_else(invalid)?;
         if seed_dispatch.is_none() { return Ok(()); }
         let order = self.order_execution.as_ref().ok_or_else(invalid)?;
-        let opening = self.imported_received_opening(seed.available_at, receipts)?;
+        let opening = self.imported_received_opening(seed.available_at, &receipts)?;
         let entries: Vec<_> = order.account_reports.values()
             .filter(|entry| entry.report.source_event_id == seed.event_id).collect();
         if entries.len() != receipts.len() || opening != order.received_opening { return Err(invalid()); }
-        for (entry, receipt) in entries.into_iter().zip(receipts) {
+        for (entry, receipt) in entries.into_iter().zip(receipts.iter()) {
             let (node, dispatch) = self.clock.registered_dispatch_v1(entry.feedback_event_id).ok_or_else(invalid)?;
             if entry.report != report(receipt, seed.event_id, entry.report.report_id) || entry.effects != effects(receipt)
                 || node.actor != ActorV1::Client || node.phase != ClockPhaseV1::Feedback || node.times != times(receipt)

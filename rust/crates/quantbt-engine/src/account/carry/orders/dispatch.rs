@@ -51,7 +51,10 @@ impl CarrySessionV1 {
                 self.configure_order_risk_observations(*source, event.available_at)?;
             }
             OrderActionV1::ImportProductReceiptsV1(receipts) => {
-                self.import_product_receipts(event, receipts)?;
+                self.import_cash_receipts(event, &super::imported_product_receipts::legacy_product_receipts(receipts))?;
+            }
+            OrderActionV1::ImportCashReceiptsV1(receipts) => {
+                self.import_cash_receipts(event, receipts)?;
             }
             OrderActionV1::ConfigureRiskObservationsV2(opening) => {
                 self.configure_order_risk_observations_v2(opening, event.available_at)?;

@@ -252,8 +252,10 @@ def bind_action_history(result, prefix, receipts, fx_prefix):
     binding, pages = _financial_action_context(result)
     sealed_import = getattr(binding.executed.request, 'action_import_identity', None)
     expected = sealed_import() if callable(sealed_import) else None
-    if receipts is not None and receipts.rows[-1][1].product_payments and expected is None:
-        raise OutcomeUnavailable('pending product receipts require a sealed native stream handoff')
+    if receipts is not None and expected is None:
+        prior = receipts.rows[-1][1]
+        if prior.product_payments or prior.cash_payments:
+            raise OutcomeUnavailable('pending account receipts require a sealed native stream handoff')
     if expected is not None:
         from .financial_action_import import FinancialActionImportV1
         imported = FinancialActionImportV1(history=prefix, receipts=receipts, fx_sources=fx_prefix)

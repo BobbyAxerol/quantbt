@@ -1,13 +1,24 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Imported funding and transfer receipts /120
+
+Use a core and native pair advertising
+`financial_imported_cash_receipts_v1`. Bind the predecessor's exact
+original request chain with `with_action_fx_basis` and pass its sealed
+`action_prefix_for_import()` when opening or restoring the successor. Open
+at the predecessor's close with its exact actual balances and positions.
+The original feedback drives client knowledge and gates outcome completion.
+Use full-state restore for outstanding order feedback.
+[Report](IMPORTED_CASH_RECEIPTS_REPORT.md) and [result](imported_cash_receipts_result.json).
+
 ## Imported pending product payment receipts /119
 
 Use a pair advertising `financial_imported_product_receipts_v1`. Attach
 the exact original request chain with `with_action_fx_basis` before sealing
 `action_prefix_for_import()`. Open the new V6 stream at the predecessor's
 closing time with the sealed actual balances and scope. The owner schedules
-the original product payment feedback. Use the full-state checkpoint for
-other outstanding feedback types.
+the original product payment feedback. The /120 contract above also
+covers pending booked funding and transfer receipts.
 [Report](IMPORTED_PRODUCT_RECEIPTS_REPORT.md) and [result](imported_product_receipts_result.json).
 
 ## Imported pending product claim settlement /118

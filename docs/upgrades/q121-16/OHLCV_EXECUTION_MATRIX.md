@@ -1,5 +1,15 @@
 # Current OHLCV execution and reporting matrix
 
+## Imported funding and transfer receipts /120
+
+Rust `recorded_orders` with V6 physical-account outcomes supports detached
+delivery of audited booked funding and transfer receipts through
+`financial_imported_cash_receipts_v1`. Controls include corrected funding,
+fee-only funding, funding offset by its fee, transfer initiation, partial
+settlement and return, and coexistence with product receipts across
+detached owners and restore.
+[Report](IMPORTED_CASH_RECEIPTS_REPORT.md) and [result](imported_cash_receipts_result.json).
+
 ## Imported pending product payment receipts /119
 
 Rust `recorded_orders` with V6 physical-account outcomes supports detached

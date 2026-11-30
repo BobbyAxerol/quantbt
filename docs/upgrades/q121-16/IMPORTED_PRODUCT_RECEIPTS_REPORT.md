@@ -48,3 +48,6 @@ Q121-16.7 and 16.8 remain open. Historical Rust boundary evidence remains
 unavailable. Nautilus remains opt-in for owned stops. OHLC/OLHC remain
 declared simulation paths. CI and release await approval.
 [Structured result](imported_product_receipts_result.json)
+
+The /120 successor advances booked funding and transfer feedback alongside
+the product receipt contract. [Successor report](IMPORTED_CASH_RECEIPTS_REPORT.md).

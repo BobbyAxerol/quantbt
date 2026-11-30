@@ -284,6 +284,26 @@ pub enum OrderActionV1 {
     ObservedCorrectionBatch(Vec<RecordedCorrectionGroupV1>),
     /// Driver-derived from the sealed predecessor. There is no user order input of this kind.
     ImportProductReceiptsV1(Vec<ImportedProductReceiptV1>),
+    /// Mixed funding, transfer and product feedback from a sealed predecessor.
+    ImportCashReceiptsV1(Vec<ImportedCashReceiptV1>),
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub enum ImportedCashReceiptKindV1 { Product, Funding, Transfer }
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct ImportedCashReceiptV1 {
+    pub predecessor_event: u64,
+    pub original_event: u64,
+    pub source_event: u64,
+    pub kind: ImportedCashReceiptKindV1,
+    pub account: Option<AccountId>,
+    pub affected: Vec<AccountId>,
+    pub economic_at: i64,
+    pub available_at: i64,
+    pub received_at: i64,
+    pub operation_ids: Vec<u64>,
+    pub effects: Vec<crate::account::native_currency::FinancialBalanceEffectV1>,
 }
 
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
@@ -331,6 +351,7 @@ impl OrderActionV1 {
         match self {
             Self::Configure { .. }
             | Self::ImportProductReceiptsV1(_)
+            | Self::ImportCashReceiptsV1(_)
             | Self::ConfigureBarController(_)
             | Self::ConfigureBarControllerV2 { .. }
             | Self::BarControllerOpen(_)

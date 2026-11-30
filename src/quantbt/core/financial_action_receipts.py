@@ -9,6 +9,9 @@ from .financial_action_funding_clock import (
 from .financial_action_transfers import transfer_receipt_owners
 from .financial_execution_binding import _sha
 from .financial_imported_product_receipts import capture_product_receipts, validate_pending_product_receipts
+from .financial_imported_cash_receipts import (
+    PendingCashReceipt, capture_cash_receipts, match_imported_receipts, validate_pending_cash_receipts,
+)
 from .financial_outcome_pages import _cell, _encode
 from .outcome_source import OutcomeUnavailable
 
@@ -38,10 +41,11 @@ class ActionReceipts:
     unknown_pending: int
     funding_discharges: tuple[tuple[int, int, int, int], ...] = ()
     product_payments: tuple = ()
+    cash_payments: tuple = ()
 
     def __setstate__(self, state):
-        if len(state) in (5, 6):  # Older sealed prefixes omit one or both optional sidecars.
-            state = (*state, *((),) * (7 - len(state)))
+        if len(state) in (5, 6, 7):  # Older sealed prefixes omit optional sidecars.
+            state = (*state, *((),) * (8 - len(state)))
         for member, value in zip(fields(self), state, strict=True):
             object.__setattr__(self, member.name, value)
 
@@ -61,6 +65,8 @@ class ActionReceipts:
             payload.append(self.funding_discharges)
         if self.product_payments:
             payload.append({'product_payments': [row.wire() for row in self.product_payments]})
+        if self.cash_payments:
+            payload.append({'cash_payments': [row.wire() for row in self.cash_payments]})
         return payload
 
 
@@ -89,7 +95,7 @@ def imported_receipts(metadata, segments):
         raise OutcomeUnavailable('complete prior V6 receipt history is required for imported actions')
     require(type(prefix) is ImportedActionReceiptsV1 and len(prefix.rows) == len(segments)
             and prefix.identity == prefix._digest(), 'invalid imported native receipt history')
-    predecessor = ()
+    predecessor_products = predecessor_cash = ()
     sources = metadata.get(FX_PREFIX_KEY)
     for index, (segment, (identity, receipts)) in enumerate(zip(segments, prefix.rows, strict=True)):
         require(segment.identity == identity, 'receipt history differs from the original account segment')
@@ -112,14 +118,17 @@ def imported_receipts(metadata, segments):
         require(receipts.exit_accounts <= terminal and pending == frontier['pending_events'],
                 'incomplete prior V6 receipt population')
         source = sources[index] if type(sources) is tuple and len(sources) == len(segments) else None
-        validate_pending_product_receipts(segment, receipts.product_payments, predecessor, source)
+        validate_pending_product_receipts(segment, receipts.product_payments, predecessor_products, source)
+        validate_pending_cash_receipts(segment, receipts.cash_payments, predecessor_cash, source)
         product_ids = {(row.account, row.event_id) for row in receipts.product_payments}
+        cash_ids = {(owner, row.event_id) for row in receipts.cash_payments for owner in row.affected}
+        receipt_ids = [row.event_id for row in (*receipts.product_payments, *receipts.cash_payments)]
         pending_ids = {(account, event) for account, events in receipts.pending for event in events}
-        require(len(product_ids) == len(receipts.product_payments) and product_ids <= pending_ids,
-                'product payment receipt is outside its sealed pending owner roster')
-        if pending and (receipts.unknown_pending or product_ids != pending_ids):
+        require(len(receipt_ids) == len(set(receipt_ids)) and product_ids | cash_ids <= pending_ids,
+                'payment receipt is outside its sealed pending owner roster')
+        if pending and (receipts.unknown_pending or product_ids | cash_ids != pending_ids):
             raise OutcomeUnavailable('unrestored client receipt authority at action history boundary; use full-state durable restore')
-        predecessor = receipts.product_payments
+        predecessor_products, predecessor_cash = receipts.product_payments, receipts.cash_payments
     return prefix
 
 
@@ -410,6 +419,9 @@ def collect_action_receipts(result, executed, pages, accounts):
     pending = {account: [] for account in accounts}
     transfers = transfer_receipt_owners(pages, events, pending)
     posted_funding, unposted_funding = funding_payment_owners(pages, pending)
+    prefix = result.metadata.get(RECEIPT_HISTORY_KEY)
+    prior = prefix.rows[-1][1] if type(prefix) is ImportedActionReceiptsV1 else None
+    imported = match_imported_receipts(rows, events, prior.product_payments if prior else (), prior.cash_payments if prior else ())
     latest = {}
     seen = set()
     report_keys = set()
@@ -428,7 +440,11 @@ def collect_action_receipts(result, executed, pages, accounts):
                 and cause in events and events[cause]['actor'] == 'Exchange',
                 'action receipt has an ambiguous owner, source or identity')
         transfer = transfers.get(cause)
-        if transfer is None:
+        carried = imported.get(event_id)
+        if type(carried) is PendingCashReceipt:
+            affected = carried.affected
+            require(all(owner in pending for owner in affected), 'cash receipt has an unknown physical owner')
+        elif transfer is None:
             require(account in pending, 'action receipt has an ambiguous physical owner')
             affected = (account,)
         else:
@@ -487,12 +503,14 @@ def collect_action_receipts(result, executed, pages, accounts):
         authority.append(['unposted_funding_discharge_v1', [(identity, (account, at, dispatch))
                           for identity, account, at, dispatch in discharges]])
     terminal = tuple((a, *value) for a, value in sorted(latest.items()))
-    prefix = result.metadata.get(RECEIPT_HISTORY_KEY)
-    inherited = prefix.rows[-1][1].product_payments if type(prefix) is ImportedActionReceiptsV1 else ()
-    product_payments = capture_product_receipts(result.native, pages, rows, events, inherited)
+    product_payments = capture_product_receipts(result.native, pages, rows, events, imported)
+    from .financial_action_fx import FX_KEY
+    cash_payments = capture_cash_receipts(pages, rows, events, imported, transfers, posted_funding, result.metadata.get(FX_KEY))
     if product_payments:
         authority.append(['pending_product_payments_v1', [row.wire() for row in product_payments]])
+    if cash_payments:
+        authority.append(['pending_cash_payments_v1', [row.wire() for row in cash_payments]])
     return ActionReceipts(sha256(_encode(authority)).hexdigest(),
                           tuple((a, tuple(events)) for a, events in sorted(pending.items())),
                           terminal_with_funding_discharges(terminal, discharges) if discharges else terminal,
-                          frozenset(received_exits), unknown_pending, discharges, product_payments)
+                          frozenset(received_exits), unknown_pending, discharges, product_payments, cash_payments)

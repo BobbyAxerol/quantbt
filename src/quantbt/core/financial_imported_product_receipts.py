@@ -64,20 +64,9 @@ def _ledger(pages):
     return operations, cash
 
 
-def capture_product_receipts(native, pages, roster, events, inherited):
-    carried = [row for row in roster if events.get(row[1], {}).get('role') == SEED_ROLE]
-    require(len(carried) == len(inherited), 'native receipt seed differs from sealed predecessor')
-    pending = []
-    for row, receipt in zip(carried, inherited, strict=True):
-        event, _, _, order, owner, received, dispatch = row
-        require(order is None and (owner, received) == (receipt.account, receipt.received_at),
-                'native inherited receipt owner or receive clock changed')
-        if dispatch is not None:
-            observed = events[event]
-            require((observed['economic_at'], observed['available_at']) == (receipt.economic_at, receipt.available_at),
-                    'native inherited receipt economic or availability clock changed')
-        else:
-            pending.append(replace(receipt, event_id=event))
+def capture_product_receipts(native, pages, roster, events, imported):
+    pending = [replace(imported[row[0]], event_id=row[0]) for row in roster if row[-1] is None
+               and type(imported.get(row[0])) is PendingProductReceipt]
     trace = {int(row[0]): int(row[1]) for row in native.product_trace_metadata.reshape(-1, 10) if row[3] == 4}
     local = [row for row in roster if row[1] in trace and row[3] is None and row[-1] is None]
     if local:

@@ -740,3 +740,12 @@ owners maintain exact opening knowledge, native receive timing and receipts
 across multiple physical accounts under both margin laws. Other outstanding
 receipt types and generalized strategy, margin and execution remain open.
 [Report](IMPORTED_PRODUCT_RECEIPTS_REPORT.md) and [result](imported_product_receipts_result.json).
+
+### Imported funding and transfer receipts /120
+
+R1, R2, R2B, R3, R4, R5, R6, R8 and R10 advance for sealed pending
+funding and transfer feedback on booked cash. The controls keep scope and
+cost attribution, both transfer participants, original receive times and
+exact balance effects across detached owners and fresh restore. Pending
+order feedback, generalized ownership and broader native execution remain open.
+[Report](IMPORTED_CASH_RECEIPTS_REPORT.md) and [result](imported_cash_receipts_result.json).

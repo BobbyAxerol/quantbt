@@ -1,5 +1,13 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Imported funding and transfer receipts /120
+
+The detached native V6 owner delivers sealed receipts for booked funding,
+funding corrections and transfer initiation, settlement and return. Both
+transfer participants retain the completion dependency. The controls mix
+these receipts with product payments and restore both margin profiles.
+[Report](IMPORTED_CASH_RECEIPTS_REPORT.md) and [result](imported_cash_receipts_result.json).
+
 ## Imported pending product payment receipts /119
 
 The native V6 successor separates economic opening cash from values known

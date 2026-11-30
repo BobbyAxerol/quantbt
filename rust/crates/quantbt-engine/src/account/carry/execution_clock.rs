@@ -86,11 +86,28 @@ impl CarrySessionV1 {
                 Some(report.order_id), report.account.map(|account| account.0), report.received_at,
                 entry.delivered)?);
         }
-        for entry in order.account_reports.values() {
+        for (index, entry) in order.account_reports.values().enumerate() {
             let report = &entry.report;
             let mut owners = entry.effects.balances.iter().map(|effect| effect.key.0)
                 .chain(entry.effects.positions.iter().map(|effect| effect.key.0));
-            let account = owners.next().filter(|first| owners.all(|owner| owner == *first));
+            let account = match owners.next() {
+                Some(first) => owners.all(|owner| owner == first).then_some(first),
+                // A booked funding credit can be consumed entirely by its fee.
+                None => match &self.economic.get(&report.source_event_id)?.action {
+                    CarryActionV1::FundingPayment { entitlement, .. } => Some(self.state.entitlements.get(entitlement)?.account),
+                    CarryActionV1::FundingCorrection { payment, .. } => {
+                        let entitlement = self.state.funding_payments.get(payment)?.entitlement;
+                        Some(self.state.entitlements.get(&entitlement)?.account)
+                    }
+                    CarryActionV1::Order(OrderActionV1::ImportCashReceiptsV1(rows)) => {
+                        // The opening seed publishes the first account reports in roster order.
+                        let row = rows.get(index)?;
+                        if row.operation_ids != report.operation_ids || !row.effects.is_empty() { return None; }
+                        row.account
+                    }
+                    _ => None,
+                },
+            };
             rows.push(receipt(entry.feedback_event_id, report.source_event_id, report.report_id,
                 None, account.map(|account| account.0), report.received_at, entry.delivered)?);
         }
@@ -130,6 +147,7 @@ impl CarrySessionV1 {
                 else { match self.economic.get(&event.id.0).map(|e| &e.action) {
                     Some(CarryActionV1::FundingEntitlement { .. }) => "funding_entitlement",
                     Some(CarryActionV1::Order(OrderActionV1::ImportProductReceiptsV1(_))) => "imported_product_receipts",
+                    Some(CarryActionV1::Order(OrderActionV1::ImportCashReceiptsV1(_))) => "imported_cash_receipts",
                     Some(CarryActionV1::Order(OrderActionV1::ObservedReport { .. }
                         | OrderActionV1::ObservedCorrectionGroup(_)
                         | OrderActionV1::ObservedCorrectionBatch(_))) => "recorded_report",

@@ -10,6 +10,7 @@ from .financial_action_transfers import validate_imported_claims
 from .financial_execution_binding import _component
 from .financial_fx_source import FinancialActionFxSourceV1
 from .financial_imported_product_claims import pending_product_claims
+from .financial_imported_cash_receipts import ordered_product_receipts, unified_receipt_wire
 from .financial_outcome_pages import _encode
 from .financial_outcome_source import validate_financial_units
 from .financial_reporting_context import prepare_financial_reporting_context
@@ -55,12 +56,15 @@ class FinancialActionImportV1:
             predecessor_fx = validate_action_fx_prefix(self.fx_sources, self.history.segments)
         self.history.reconcile(_allow_foreign_opening=self.fx_sources is not None)
         if self.history.segments[-1].boundary_obligations(product_claims=bool(self.product_claims()),
-                                                         product_receipts=bool(self.product_receipts())):
+                                                         product_receipts=bool(self.product_receipts() or self.cash_receipts())):
             raise OutcomeUnavailable('unrestored order/carry authority at action history boundary; use full-state durable restore')
         return predecessor_fx
 
     def product_receipts(self):
         return self.receipts.rows[-1][1].product_payments
+
+    def cash_receipts(self):
+        return self.receipts.rows[-1][1].cash_payments
 
     def product_claims(self):
         rows = pending_product_claims(self.history.segments[-1].pages)
@@ -158,11 +162,18 @@ def _native_imported_owner_boundary_v2(before, request, prefix):
 
 
 def _native_imported_owner_boundary_v3(before, request, prefix):
+    opening, profiles, closed, fx, claims, products, cash = _native_imported_owner_boundary_v4(before, request, prefix)
+    if cash:
+        raise OutcomeUnavailable('native wheel lacks imported cash receipt authority')
+    return opening, profiles, closed, fx, claims, products
+
+
+def _native_imported_owner_boundary_v4(before, request, prefix):
     """Lower the exact sealed predecessor, including products from earlier owners."""
     expected = before.action_import_identity()
     if expected is None:
         require(prefix is None, 'imported action history requires a sealed stream root')
-        return None, (), (), None, (), ()
+        return None, (), (), None, (), (), ()
     require(type(prefix) is FinancialActionImportV1 and prefix.identity == expected,
             'native imported product boundary requires its sealed predecessor')
     predecessor_fx = prefix._preflight_fx(request, before.outcome_plan())
@@ -180,5 +191,8 @@ def _native_imported_owner_boundary_v3(before, request, prefix):
         closed.update((row['account'], row['instrument']) for row in pages.rows('carry.products.closed'))
     fx = None if predecessor_fx is None else predecessor_fx.imported_source_rows()
     opening = prefix.history.segments[-1].binding.executed.request.closing_ns
-    return (opening, tuple(profiles.values()), tuple(sorted(closed)), fx, prefix.product_claims(),
-            tuple(row.wire() for row in prefix.product_receipts()))
+    products, cash = prefix.product_receipts(), prefix.cash_receipts()
+    if cash:
+        unified = tuple(unified_receipt_wire(row) for row in ordered_product_receipts((*products, *cash)))
+        return opening, tuple(profiles.values()), tuple(sorted(closed)), fx, prefix.product_claims(), (), unified
+    return opening, tuple(profiles.values()), tuple(sorted(closed)), fx, prefix.product_claims(), tuple(row.wire() for row in products), ()

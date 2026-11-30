@@ -66,19 +66,25 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
     type FxRow = (i64, u64, u64, u64, i64, i64, i64, u32, Option<i64>);
     type ClaimRow = (u64, i64, i64, i64, i64, i64, i64, u32);
     type ReceiptRow = (u64, u64, u64, i64, i64, i64, i64, Vec<u64>, Vec<(i64, [i64; 7])>);
+    type CashRow = (u64, u64, u64, String, Option<i64>, Vec<i64>, i64, i64, i64, Vec<u64>, Vec<(i64, i64, [i64; 7])>);
     type LegacyBoundary<'py> = (i64, Bound<'py, PyTuple>, Vec<(i64,i64)>, Option<Vec<FxRow>>);
-    let (opening_at, profiles, closed, fx, claims, receipts) = if bridge.hasattr("_native_imported_owner_boundary_v3")? {
+    let (opening_at, profiles, closed, fx, claims, receipts, cash) = if bridge.hasattr("_native_imported_owner_boundary_v4")? {
+        let result = bridge.getattr("_native_imported_owner_boundary_v4")?.call1((before, request, prefix))?;
+        result.extract::<(i64, Bound<'_, PyTuple>, Vec<(i64,i64)>, Option<Vec<FxRow>>, Vec<ClaimRow>, Vec<ReceiptRow>, Vec<CashRow>)>()?
+    } else if bridge.hasattr("_native_imported_owner_boundary_v3")? {
         let result = bridge.getattr("_native_imported_owner_boundary_v3")?.call1((before, request, prefix))?;
-        result.extract::<(i64, Bound<'_, PyTuple>, Vec<(i64,i64)>, Option<Vec<FxRow>>, Vec<ClaimRow>, Vec<ReceiptRow>)>()?
+        let (opening, profiles, closed, fx, claims, receipts) =
+            result.extract::<(i64, Bound<'_, PyTuple>, Vec<(i64,i64)>, Option<Vec<FxRow>>, Vec<ClaimRow>, Vec<ReceiptRow>)>()?;
+        (opening, profiles, closed, fx, claims, receipts, Vec::new())
     } else if bridge.hasattr("_native_imported_owner_boundary_v2")? {
         let result = bridge.getattr("_native_imported_owner_boundary_v2")?.call1((before, request, prefix))?;
         let (opening, profiles, closed, fx, claims) =
             result.extract::<(i64, Bound<'_, PyTuple>, Vec<(i64,i64)>, Option<Vec<FxRow>>, Vec<ClaimRow>)>()?;
-        (opening, profiles, closed, fx, claims, Vec::new())
+        (opening, profiles, closed, fx, claims, Vec::new(), Vec::new())
     } else {
         let (opening_at, profiles, closed, fx): LegacyBoundary<'_> = bridge
             .getattr("_native_imported_owner_boundary")?.call1((before, request, prefix))?.extract()?;
-        (opening_at, profiles, closed, fx, Vec::new(), Vec::new())
+        (opening_at, profiles, closed, fx, Vec::new(), Vec::new(), Vec::new())
     };
     let profiles = profiles.iter().map(|profile| crate::product_request::profile(&profile)).collect::<PyResult<_>>()?;
     let closed = closed.into_iter().map(|(account, instrument)| Ok((crate::financial_request::physical(account)?,
@@ -103,17 +109,35 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
     let receipts = receipts.into_iter().map(|(predecessor_event, original_event, source_event, owner, economic_at,
         available_at, received_at, operation_ids, rows)| {
         let account = crate::financial_request::physical(owner)?;
-        let effects = rows.into_iter().map(|(currency, [available, reserved, locked, principal, interest, receivable, payable])| {
-            Ok(FinancialBalanceEffectV1 { key: (account, crate::financial_request::currency(currency)?),
-                before: NativeBalanceV1::default(),
-                after: NativeBalanceV1 { available, reserved, locked, principal, interest, receivable, payable } })
-        }).collect::<PyResult<_>>()?;
+        let effects = rows.into_iter().map(|(currency, fields)| receipt_effect(account, currency, fields)).collect::<PyResult<_>>()?;
         Ok(quantbt_engine::orders::execution_v1::ImportedProductReceiptV1 {
             predecessor_event, original_event, source_event, account, economic_at, available_at,
             received_at, operation_ids, effects,
         })
     }).collect::<PyResult<_>>()?;
-    Ok(Some(ImportedFinancialBoundaryV1 { opening_at, products, fx, receipts }))
+    use quantbt_engine::orders::execution_v1::{ImportedCashReceiptKindV1 as Kind, ImportedCashReceiptV1};
+    let cash_receipts = cash.into_iter().map(|(predecessor_event, original_event, source_event, kind, account,
+        affected, economic_at, available_at, received_at, operation_ids, rows)| {
+        let kind = match kind.as_str() {
+            "product" => Kind::Product, "funding" => Kind::Funding, "transfer" => Kind::Transfer,
+            _ => return Err(error("invalid imported cash receipt kind")),
+        };
+        Ok(ImportedCashReceiptV1 {
+            predecessor_event, original_event, source_event, kind, economic_at, available_at, received_at, operation_ids,
+            account: account.map(crate::financial_request::physical).transpose()?,
+            affected: affected.into_iter().map(crate::financial_request::physical).collect::<PyResult<_>>()?,
+            effects: rows.into_iter().map(|(owner, currency, fields)|
+                receipt_effect(crate::financial_request::physical(owner)?, currency, fields)).collect::<PyResult<_>>()?,
+        })
+    }).collect::<PyResult<_>>()?;
+    Ok(Some(ImportedFinancialBoundaryV1 { opening_at, products, fx, receipts, cash_receipts }))
+}
+
+fn receipt_effect(account: quantbt_domain::ids::AccountId, currency: i64,
+    [available, reserved, locked, principal, interest, receivable, payable]: [i64; 7]) -> PyResult<FinancialBalanceEffectV1> {
+    Ok(FinancialBalanceEffectV1 { key: (account, crate::financial_request::currency(currency)?),
+        before: NativeBalanceV1::default(),
+        after: NativeBalanceV1 { available, reserved, locked, principal, interest, receivable, payable } })
 }
 #[derive(serde::Serialize,serde::Deserialize)]
 struct SavedDriverV2 {

@@ -57354,6 +57354,15 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Imported funding and transfer receipts /120.**
+Carry sealed booked funding, funding correction and transfer feedback
+alongside product receipts. Verify actual client cash, both transfer
+participants, outcome and cost attribution at each receive boundary,
+multiple owners and restore under isolated and pooled cross. Preserve
+receipts and gross cost attribution when booked funding offsets its fee.
+[Report](../docs/upgrades/q121-16/IMPORTED_CASH_RECEIPTS_REPORT.md)
+and [result](../docs/upgrades/q121-16/imported_cash_receipts_result.json).
+
 **Imported pending product payment receipts /119.**
 Move already-booked settlement feedback across a sealed V6 handoff.
 Expose the exact received balance before and after each payment receipt

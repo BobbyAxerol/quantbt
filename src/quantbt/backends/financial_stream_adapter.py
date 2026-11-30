@@ -62,6 +62,9 @@ class NativeFinancialStreamSessionV2:
             if imported_action_prefix.product_receipts():
                 from ..core.financial_imported_product_receipts import CAPABILITY as RECEIPTS_CAPABILITY
                 import_capabilities=(*import_capabilities,RECEIPTS_CAPABILITY)
+            if imported_action_prefix.cash_receipts():
+                from ..core.financial_imported_cash_receipts import CAPABILITY as CASH_RECEIPTS_CAPABILITY
+                import_capabilities=(*import_capabilities,CASH_RECEIPTS_CAPABILITY)
             if fx is not None and fx.source_authority is not None:
                 import_capabilities=(*import_capabilities,FX_BOUNDARY_CAPABILITY)
                 if any(event.kind == 'fx_invalidate' for event in fx.source_authority.values()):
