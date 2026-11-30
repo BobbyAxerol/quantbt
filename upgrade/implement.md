@@ -64579,6 +64579,16 @@ rehashed 19 metadata inputs with zero scratch, payload reads or
 independent looks. Custodians own original recovery and dispositions.
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-105.json)
 
+**Phase 2 custody and recovery inventory exit through /106.**
+The /106 delta adds 142 paths, authorizes 14 digest changes and
+removes zero. The independent projection matches all 540,147 indexed
+entries. All 15,991 expected original hashes and dispositions stay
+intact. The full index supplies zero alternate paths for those
+digests. RI rehashed 16 metadata inputs with zero scratch, original
+payload reads or independent looks. Original recovery and signed
+disposition remain with the source and data custodians.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-106.json)
+
 <a id="ri-full-closure-p03"></a>
 #### Phase 3 — RI-02/03 clocks, providers and forecast qualification
 
