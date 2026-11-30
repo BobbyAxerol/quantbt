@@ -61259,10 +61259,14 @@ approved earlier policy identity for replay and retain the transition/guard rece
 <a id="oma-03"></a>
 #### OMA-03 — Resource ledger, balance scopes and sizing
 
-**Status.** APPROVED / IN_PROGRESS for the scoped Q121-04/05 ledger and the
-completed synthetic OMA-02 profile scope. The Q121-05 mixed-integration gate
-retains its recorded status. [OMA-02 prerequisite](../docs/upgrades/oma/oma-02-closeout.json)
-and [OMA-03 source and scope register](../docs/upgrades/oma/oma-03-report.md).
+**Status.** CLOSED / QUALIFIED_LOCAL_SYNTHETIC on candidate `43ca1c3` with
+Q121 `/112` native. Source, direct core and core rebuilt from sdist passed
+975 exact nodes each. The fixed-fact linear and inverse valuation scope is
+qualified separately. Exact potential credit and withdrawal eligibility remain
+`BLOCKED_PROFILE/DATA`. The Q121-05 mixed-integration gate retains its recorded
+status. [OMA-02 prerequisite](../docs/upgrades/oma/oma-02-closeout.json) ·
+[OMA-03 report](../docs/upgrades/oma/oma-03-report.md) ·
+[Exact closeout](../docs/upgrades/oma/oma-03-closeout.json).
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and
