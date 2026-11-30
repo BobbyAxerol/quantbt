@@ -68460,6 +68460,22 @@ their original or owner evidence. Q121, RI-12 and the respective
 original custodians retain those decisions.
 [Source binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-111.json)
 
+**Phase 1 /112 working spot reduction handoff.** RI authenticates
+Q121 `320cc4a`, its new packaged core and ELF, and two current
+packet digests plus one `/111` checkpoint packet. The 432 case IDs
+match across Q121's three roles and include all 406 predecessor
+cases, 11 focused cases and 15 related controls. Earlier red
+receipts are preserved. The restricted profile binds the entire
+revised working spot reserve to owned inventory, actual fees and
+one received correction. The new explicit capability pin refuses
+on the predecessor. RI performs zero financial or restore work,
+rechecks 117 file and 16 Git path digests and leaves zero scratch.
+The Q121–RI and Q121–OMA plan previews pass. RI–OMA keeps the known
+append conflict. Q121 owns the producer and RI-12 owns the fresh
+composition, packaging and consumer verification.
+[Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-spot-reduction-group-112.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-spot-reduction-group-112.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
