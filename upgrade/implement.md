@@ -68497,6 +68497,15 @@ inactive. RI-12 uses this tree for new offline distributions.
 OMA has integrated its own /111 source and remains separately scoped.
 [Static candidate receipt](../docs/upgrades/ri/ri-full-closure-p12-static-working-spot-reduction-112.json)
 
+**Phase 12 /112 offline distributions.** The exact source yields
+the local sdist, direct wheel and sdist-derived wheel. All 825
+package digests and 830 RECORD rows match. The two wheel hashes
+match, with both build roles recorded. The disk budget admits only
+the two serial offline staging mounts. Cleanup recovers 58,535,936
+tmpfs bytes across three retirements and leaves zero scratch. The
+installed read-side and explicit spot capability checks follow.
+[Distribution receipts](../docs/upgrades/ri/ri-full-closure-p12-packages-working-spot-reduction-112.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
