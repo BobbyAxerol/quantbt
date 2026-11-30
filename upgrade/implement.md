@@ -69878,6 +69878,29 @@ The reader candidate, classifications, custody, producer guard,
 ten RI-F bindings and 29 delivery gates retain their status.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-120-catalog-memory.json)
 
+**Phase 12 opportunity output admission register.** Step 58 verifies
+216 requirements, 200 receipts and 1,463 literal assertions. V12-59
+adds explicitly source-scoped evidence from
+f276ef6 for typed refusal
+before Record validation and unchanged accepted bytes. First
+serialization and broader workload memory remain open. The exact
+/120 installed claim is unchanged until the affected reader repeats
+on the next independently authenticated tuple. This register preserves
+the six unestablished rows, 29 final signoffs, original custody, expiry
+authority and zero independent looks.
+
+The parallel worktree check found source overlap in carry control,
+dispatch and runtime, native feedback and its stream bridge, and
+`NativeFinancialStreamSessionV2`. The dry hunks join cleanly. Q121
+owns `imported_boundary`, inherited order reports and activity
+counts. OMA owns `OrderFeedbackDeliveryV1` and its checkpoint policy
+identity. Synchronize the Q121 producer before qualifying sequential
+and sealed publication over imported receipts. Check restored
+policy identity, receipt masking and local fill counts on the same
+tuple where both capabilities are approved. RI verifies the reader
+cutoff and typed capability negotiation afterward.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-120-opportunity-output-budget.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 

@@ -6009,6 +6009,38 @@
         "holdout_reads": 0,
         "native_invocations": 0
       }
+    },
+    "ri-120-opportunity-output-admission-source": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p09-opportunity-output-budget.json",
+      "receipt_sha256": "66dc1831f0fe1ca9d105b7e5af69e36e18c8ef5d11a70c44a936290eea3c755f",
+      "receipt_commit": "f276ef6eea7ca69346b8839f99099dc21d089d80",
+      "source_artifact_pins": {
+        "source": "f276ef6eea7ca69346b8839f99099dc21d089d80",
+        "q121": "5a850c09368c3005a6bad65a9d25866de9192b78",
+        "reader_blob_sha256": "ca97999de6718fec3eab928e41eaeb73351fba8d3a68af10a5e84220cc2cf2f6",
+        "fixture_blob_sha256": "5a355460fda26bd249f89b94153f69a16ece9bdf8baf9b6bfbfa11d95b40b394"
+      },
+      "path": "Opportunity report byte admission before immutable Record construction",
+      "contract_profile": "Current public reader on local source; installed composition pending",
+      "data_role": "Synthetic retained opportunity and access fixture",
+      "oracle": "Typed one-byte-low refusal before Record validation and exact-cap canonical report identity",
+      "observed": "One red case and 63 green cases. Exact accepted bytes persist. The first serialization and broader memory/performance limits remain open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "LOCAL_SOURCE_PASS",
+        "regression.output_cap_before_record": true,
+        "regression.accepted.source_bytes": 13596,
+        "regression.accepted.output_bytes": 25915,
+        "regression.accepted.sha256": "02074d92d29b5b415284f8f80a34dabbd1a7d8027d20496eca4f4f7b3961a4f2",
+        "regression.denied_cap_bytes": 25914,
+        "regression.red.failed": 1,
+        "regression.green.passed": 63,
+        "regression.green_peak_rss_bytes": 197820416,
+        "regression.financial_executions": 0,
+        "regression.holdout_reads": 0,
+        "cleanup.scratch_remaining": 0,
+        "cleanup.observed_free_delta_bytes": 958464
+      }
     }
   },
   "requirements": [
@@ -12464,7 +12496,8 @@
         "ri-118-recovery-budget-installed",
         "ri-119-lifecycle-budget-source",
         "ri-119-lifecycle-budget-installed",
-        "ri-120-catalog-parsed-shape"
+        "ri-120-catalog-parsed-shape",
+        "ri-120-opportunity-output-admission-source"
       ],
       "open_items": {
         "owners": [
