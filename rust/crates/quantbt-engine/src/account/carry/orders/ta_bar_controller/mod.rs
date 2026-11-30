@@ -113,7 +113,7 @@ impl CarrySessionV1 {
                 CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(_)
                     | OrderActionV1::ConfigurePackages(_) | OrderActionV1::ConfigureLiquidity(_)
                     | OrderActionV1::ConfigureBusinessResponses(_) | OrderActionV1::ObservedReport { .. }
-                    | OrderActionV1::ObservedCorrectionGroup(_)) =>
+                    | OrderActionV1::ObservedCorrectionGroup(_) | OrderActionV1::ObservedCorrectionBatch(_)) =>
                     return invalid("bar controller incompatible future execution authority"),
                 CarryActionV1::Order(OrderActionV1::Opportunity(p)) if p.symbol == config.symbol
                     || (config.command_id_base..id_limit).contains(&p.liquidity_id) =>
@@ -145,7 +145,8 @@ impl CarrySessionV1 {
             OrderActionV1::ConfigureAlgorithms(_) | OrderActionV1::ConfigurePackages(_)
             | OrderActionV1::ConfigurePackagesControlled {..} | OrderActionV1::ConfigurePackageParentControls(_)
             | OrderActionV1::ConfigureLiquidity(_) | OrderActionV1::ConfigureBusinessResponses(_)
-            | OrderActionV1::ObservedReport { .. } | OrderActionV1::ObservedCorrectionGroup(_) =>
+            | OrderActionV1::ObservedReport { .. } | OrderActionV1::ObservedCorrectionGroup(_)
+            | OrderActionV1::ObservedCorrectionBatch(_) =>
                 invalid("bar controller exclusive modeled execution authority"),
             OrderActionV1::Definition { definition, .. } if definition.binding.symbol == state.config.symbol =>
                 invalid("bar controller definition changes unsupported"),

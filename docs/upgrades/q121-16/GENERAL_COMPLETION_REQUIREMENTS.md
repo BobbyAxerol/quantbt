@@ -682,3 +682,12 @@ reserves are verified along with the native cash, retry and suffix evidence.
 General cross-order, product, imported outcome and execution compositions
 remain open.
 [Report](RECORDED_SINGLE_SPOT_REDUCTION_REPORT.md) and [result](recorded_single_spot_reduction_result.json).
+
+### Recorded correction batches across orders /114
+
+R1, R2, R2B, R3, R4, R5, R8 and R10 advance for one shared correction
+event with scoped spot and linear owners. The spot accounts reconcile
+pooled inventory, debts and holds atomically. The V6 linear controls verify
+actual receipt authority and outcomes under both margin laws. General
+product, package, imported outcome and native execution remain open.
+[Report](RECORDED_CORRECTION_BATCH_REPORT.md) and [result](recorded_correction_batch_result.json).

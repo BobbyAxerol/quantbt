@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Recorded correction batches across orders /114.**
+Commit distinct cumulative order frontiers and actual monetary replacements
+under one source event. Qualify shared spot reserves and rollback, separate
+linear account receipts and outcomes under isolated and pooled cross, and
+fresh restore on the exact installed artifacts.
+[Report](../docs/upgrades/q121-16/RECORDED_CORRECTION_BATCH_REPORT.md)
+and [result](../docs/upgrades/q121-16/recorded_correction_batch_result.json).
+
 **Single corrections to working spot reductions /113.**
 Bind one actual incremental or cumulative correction to the revised reserve
 of the same spot reduce-only order. Qualify owned base, liabilities, maker

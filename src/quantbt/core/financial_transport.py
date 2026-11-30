@@ -23,10 +23,11 @@ from .financial_replay import (
     RECORDED_CUMULATIVE_RESTATEMENT_CAPABILITY, RECORDED_CUMULATIVE_WORKING_CORRECTION_CAPABILITY,
 )
 from .financial_replay import (
-    RECORDED_CORRECTION_GROUP_CAPABILITY, RECORDED_WORKING_SPOT_REDUCTION_CORRECTION_CAPABILITY,
+    RECORDED_CORRECTION_BATCH_CAPABILITY, RECORDED_CORRECTION_GROUP_CAPABILITY,
+    RECORDED_WORKING_SPOT_REDUCTION_CORRECTION_CAPABILITY,
     RECORDED_WORKING_SPOT_REDUCTION_GROUP_CAPABILITY,
 )
-from .order_recorded import (OrderExecutionRecordedCorrectionGroupV1, OrderExecutionRecordedReport,
+from .order_recorded import (OrderExecutionRecordedCorrectionBatchV1, OrderExecutionRecordedCorrectionGroupV1, OrderExecutionRecordedReport,
                              OrderExecutionRecordedRestatementV2)
 from .financial_audit import (CAPABILITY as _AUDIT_CAPABILITY, FinancialAuditedReplayRequestV2,
                              required_capabilities as audit_capabilities)
@@ -65,6 +66,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     RECORDED_CUMULATIVE_WORKING_CORRECTION_CAPABILITY,
     RECORDED_CUMULATIVE_RESTATEMENT_CAPABILITY,
     RECORDED_CORRECTION_GROUP_CAPABILITY,
+    RECORDED_CORRECTION_BATCH_CAPABILITY,
     RECORDED_WORKING_SPOT_REDUCTION_CORRECTION_CAPABILITY,
     RECORDED_WORKING_SPOT_REDUCTION_GROUP_CAPABILITY,
     "order_recorded_working_spot_correction_v1",
@@ -227,6 +229,8 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
                 required.add(RECORDED_CUMULATIVE_RESTATEMENT_CAPABILITY)
             if any(type(report) is OrderExecutionRecordedCorrectionGroupV1 for report in reports):
                 required.add(RECORDED_CORRECTION_GROUP_CAPABILITY)
+            if any(type(report) is OrderExecutionRecordedCorrectionBatchV1 for report in reports):
+                required.add(RECORDED_CORRECTION_BATCH_CAPABILITY)
         for name, record_type, capability in (
             ("liquidity_bundle", liquidity_execution.LiquidityExecutionBundle, "liquidity_execution_v1"),
             ("algorithm_bundle", ExecutionAlgorithmBundleV2 if type(orders.algorithm_bundle) is ExecutionAlgorithmBundleV2

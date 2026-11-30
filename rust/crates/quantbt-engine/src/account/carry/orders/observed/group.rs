@@ -1,13 +1,44 @@
 //! One recorded source receipt owns the cumulative and financial correction.
 use super::*;
-use std::collections::BTreeMap;
+use quantbt_domain::ids::{InstrumentId, OrderHandle};
+use std::collections::{BTreeMap, BTreeSet};
+
+type ExecutionLink = ((u64, u64), Option<(u64, u64)>);
+
+struct StagedCorrectionLeg {
+    handle: OrderHandle,
+    was_working: bool,
+    linear: Option<InstrumentId>,
+    order: NativeOrderV1,
+    report: OrderReportV1,
+}
+
+fn invalid() -> FinancialErrorV1 {
+    FinancialErrorV1::InvalidInput("invalid recorded correction group")
+}
 
 impl CarrySessionV1 {
     pub(in crate::account::carry::orders) fn order_observed_correction_group(
         &mut self, event: &CarryEventV1, group: &RecordedCorrectionGroupV1,
     ) -> FinancialResult<()> {
-        let invalid = || FinancialErrorV1::InvalidInput("invalid recorded correction group");
-        let [first, _, ..] = group.members.as_slice() else { return Err(invalid()); };
+        if group.members.len() < 2 {
+            return Err(invalid());
+        }
+        self.apply_recorded_correction_packet(event, std::slice::from_ref(group))
+    }
+
+    pub(in crate::account::carry::orders) fn order_observed_correction_batch(
+        &mut self, event: &CarryEventV1, legs: &[RecordedCorrectionGroupV1],
+    ) -> FinancialResult<()> {
+        if legs.len() < 2 {
+            return Err(invalid());
+        }
+        self.apply_recorded_correction_packet(event, legs)
+    }
+
+    fn apply_recorded_correction_packet(
+        &mut self, event: &CarryEventV1, legs: &[RecordedCorrectionGroupV1],
+    ) -> FinancialResult<()> {
         let owner = self.order_execution.as_ref().ok_or_else(invalid)?;
         if owner.business_plan.is_some() || !owner.fee_rules.is_empty()
             || owner.definition_history.len() != owner.bindings.len()
@@ -18,10 +49,102 @@ impl CarrySessionV1 {
         {
             return Err(invalid());
         }
-        let (handle, old) = self.order_snapshot(first.report.order.0)?;
-        if old.quote_budget.is_some() || group.members.len() > owner.profile.maximum_reports_per_order
-            || group.members.iter().map(|row| row.report.times.economic.0).max() != Some(event.economic_at)
+        let count = legs.iter().try_fold(0usize, |size, leg| size.checked_add(leg.members.len()))
+            .filter(|count| (2..=4096).contains(count)).ok_or_else(invalid)?;
+        if legs.iter().flat_map(|leg| &leg.members).map(|row| row.report.times.economic.0).max()
+            != Some(event.economic_at)
         {
+            return Err(invalid());
+        }
+        let first = legs.first().and_then(|leg| leg.members.first()).ok_or_else(invalid)?;
+        let mut order_ids = BTreeSet::new();
+        let mut staged = Vec::with_capacity(legs.len());
+        let mut operations = Vec::with_capacity(count);
+        let mut links = Vec::with_capacity(count);
+        for leg in legs {
+            let member = leg.members.first().ok_or_else(invalid)?;
+            if !order_ids.insert(member.report.order) || leg.members.len() > owner.profile.maximum_reports_per_order {
+                return Err(invalid());
+            }
+            if let Some(value) = self.stage_recorded_correction_leg(event, leg, &mut operations, &mut links)? {
+                staged.push(value);
+            }
+        }
+        if staged.is_empty() {
+            let key = (first.report.order.0, first.report.id.0);
+            let cause = owner.execution_operations.get(&key).copied().flatten()
+                .and_then(|(operation, _)| self.account.applied.get(&operation))
+                .and_then(|operation| operation.causation_id).ok_or_else(invalid)?;
+            let actual = &self.economic.get(&cause).ok_or_else(invalid)?.action;
+            return match (actual, &event.action) {
+                (CarryActionV1::Order(left), CarryActionV1::Order(right)) if left == right => Ok(()),
+                _ => Err(FinancialErrorV1::DuplicateConflict),
+            };
+        }
+        if staged.len() != legs.len() {
+            return Err(FinancialErrorV1::DuplicateConflict);
+        }
+        if owner.execution_operations.len().checked_add(count)
+            .is_none_or(|n| n > owner.profile.maximum_orders * owner.profile.maximum_reports_per_order)
+        {
+            return Err(FinancialErrorV1::Capacity);
+        }
+        let batch = legs.len() > 1;
+        if batch {
+            operations.sort_by_key(|op| (op.economic_at, op.operation_id));
+        }
+        let mut packet = self.prepare_order_correction_group(&operations, &[])?;
+        let balances = packet.preview.effects(&self.account)?;
+        self.validate_correction_positions(&staged, &balances)?;
+        let boundary = CarryEventV1 { economic_at: event.available_at, ..event.clone() };
+        let mut adjustments = Vec::new();
+        if batch {
+            // All replaced holds are released in the preview before sizing
+            // any successor. Untouched orders never contribute their tokens.
+            for leg in staged.iter_mut().filter(|leg| leg.was_working) {
+                self.release_correction_reserve(&boundary, &leg.order, &packet.preview, &mut adjustments)?;
+                leg.order.reservation_id = None;
+            }
+        } else if staged[0].was_working {
+            self.release_correction_reserve(&boundary, &staged[0].order, &packet.preview, &mut adjustments)?;
+        }
+        for leg in staged.iter_mut().filter(|leg| leg.was_working) {
+            if leg.order.lifecycle.lifecycle().is_working() {
+                let prior = batch.then_some(adjustments.as_slice());
+                let remaining = self.order_required_resources_after_group(&leg.order, &boundary, &operations, prior)?;
+                leg.order.reservation_id =
+                    self.fund_correction_reserve(&boundary, &leg.order, remaining, &mut adjustments)?;
+            } else {
+                leg.order.reservation_id = None;
+            }
+        }
+        if !adjustments.is_empty() {
+            packet = self.prepare_order_correction_group(&operations, &adjustments)?;
+        }
+        let reports: Vec<_> = staged.iter().map(|leg| leg.report.clone()).collect();
+        let effects = Self::allocate_correction_effects(&reports, packet.preview.effects(&self.account)?)?;
+        self.preflight_order_install(reports.len() * 2, adjustments.len())?;
+        self.preflight_order_reports(event.event_id, &reports)?;
+
+        self.commit_order_financial(packet)?;
+        self.consume_order_operations(adjustments.len())?;
+        for leg in staged {
+            self.install_order(leg.handle, leg.order)?;
+        }
+        self.order_execution.as_mut().expect("order owner").execution_operations.extend(links);
+        for (report, effect) in reports.into_iter().zip(effects) {
+            self.publish_order_report(event.event_id, report, effect)?;
+        }
+        Ok(())
+    }
+
+    fn stage_recorded_correction_leg(
+        &self, event: &CarryEventV1, group: &RecordedCorrectionGroupV1,
+        operations: &mut Vec<FinancialOperationV1>, links: &mut Vec<ExecutionLink>,
+    ) -> FinancialResult<Option<StagedCorrectionLeg>> {
+        let first = group.members.first().ok_or_else(invalid)?;
+        let (handle, old) = self.order_snapshot(first.report.order.0)?;
+        if old.quote_budget.is_some() {
             return Err(invalid());
         }
         let linear = match self.order_binding(&old)?.kind {
@@ -45,30 +168,13 @@ impl CarrySessionV1 {
             members.push((report, member.previous));
         }
         let mut next = old.clone();
-        let (effect, deltas) = next.lifecycle.apply_cumulative_corrections(&members, group.frontier)
+        let (effect, deltas) = next.lifecycle.apply_cumulative_correction_leg(&members, group.frontier)
             .map_err(order_error)?;
         if !effect.applied {
-            let key = (first.report.order.0, first.report.id.0);
-            let cause = owner.execution_operations.get(&key).copied().flatten()
-                .and_then(|(operation, _)| self.account.applied.get(&operation))
-                .and_then(|operation| operation.causation_id).ok_or_else(invalid)?;
-            if !self.economic.get(&cause).is_some_and(|original|
-                matches!(&original.action, CarryActionV1::Order(OrderActionV1::ObservedCorrectionGroup(packet))
-                    if packet == group))
-            {
-                return Err(FinancialErrorV1::DuplicateConflict);
-            }
-            return Ok(());
-        }
-        if owner.execution_operations.len().checked_add(group.members.len())
-            .is_none_or(|n| n > owner.profile.maximum_orders * owner.profile.maximum_reports_per_order)
-        {
-            return Err(FinancialErrorV1::Capacity);
+            return Ok(None);
         }
         let from = old.lifecycle.report_history().len();
         let accepted = &next.lifecycle.report_history()[from..];
-        let mut operations = Vec::with_capacity(accepted.len());
-        let mut links = Vec::with_capacity(accepted.len());
         let mut fees = BTreeMap::<_, i64>::new();
         for ((member, row), delta) in group.members.iter().zip(accepted).zip(deltas) {
             let delta = i64::try_from(delta).map_err(|_| FinancialErrorV1::Overflow)?;
@@ -85,69 +191,85 @@ impl CarrySessionV1 {
             operations.push(operation);
         }
         next.actual_fill_lots = i64::try_from(effect.after.filled).map_err(|_| FinancialErrorV1::Overflow)?;
-        let mut packet = self.prepare_order_correction_group(&operations, &[])?;
-        let adjustments = if old.lifecycle.lifecycle().is_working() {
-            if let Some(instrument) = linear {
-                let key = (old.place.account, instrument);
-                let effects = packet.preview.effects(&self.account)?;
-                let position = effects.positions.iter().find(|row| row.key == key).map(|row| row.after)
-                    .or_else(|| self.account.state().positions.get(&key).copied()).unwrap_or_default();
-                if (position.lots != 0 && position.lots.signum() == i64::from(old.place.side))
-                    || position.lots.unsigned_abs() < effect.after.working
-                {
-                    return Err(invalid());
-                }
-            }
-            self.recorded_group_reserve(event, &old, &mut next, &operations, &packet.preview)?
-        } else {
-            Vec::new()
-        };
-        if !adjustments.is_empty() {
-            packet = self.prepare_order_correction_group(&operations, &adjustments)?;
-        }
         let mut report = self.base_order_report(event, Some(&next), old.place.order_id, next.last_command_id,
             OrderReportKindV1::Corrected, Some(RECORDED_CORRECTION_GROUP_REASON))?;
         report.received_at = event.received_at;
         report.fees = fees.into_iter().filter(|(_, count)| *count != 0).collect();
-        super::super::reports::validate_effect_account(&report, &packet.preview.effects(&self.account)?)?;
-        self.preflight_order_install(1, adjustments.len())?;
-        self.preflight_order_report(event.event_id, &report)?;
-        let effects = self.commit_order_financial(packet)?;
-        self.consume_order_operations(adjustments.len())?;
-        self.install_order(handle, next)?;
-        self.order_execution.as_mut().expect("order owner").execution_operations.extend(links);
-        self.publish_order_report(event.event_id, report, effects)
+        Ok(Some(StagedCorrectionLeg {
+            handle, was_working: old.lifecycle.lifecycle().is_working(), linear, order: next, report,
+        }))
     }
 
-    fn recorded_group_reserve(
-        &self, event: &CarryEventV1, old: &NativeOrderV1, next: &mut NativeOrderV1,
-        corrections: &[FinancialOperationV1], preview: &FinancialPreviewV1,
-    ) -> FinancialResult<Vec<FinancialOperationV1>> {
-        let mut adjustments = Vec::new();
-        let boundary = CarryEventV1 { economic_at: event.available_at, ..event.clone() };
-        if let Some(id) = old.reservation_id {
-            if preview.projected_reservation(&self.account, id)?.is_some() {
-                adjustments.push(self.order_operation(0, &boundary, FinancialOperationKindV1::Release { id })?);
+    fn validate_correction_positions(
+        &self, legs: &[StagedCorrectionLeg], effects: &FinancialEffectsV1,
+    ) -> FinancialResult<()> {
+        let mut remainder = BTreeMap::new();
+        for leg in legs.iter().filter(|leg| leg.was_working) {
+            let Some(instrument) = leg.linear else { continue; };
+            let order = &leg.order;
+            let key = (order.place.account, instrument);
+            let position = effects.positions.iter().find(|effect| effect.key == key).map(|effect| effect.after)
+                .or_else(|| self.account.state().positions.get(&key).copied()).unwrap_or_default();
+            let total = remainder.entry(key).or_insert(0u64);
+            *total = total.checked_add(order.lifecycle.quantities().working).ok_or(FinancialErrorV1::Overflow)?;
+            if (position.lots != 0 && position.lots.signum() == i64::from(order.place.side))
+                || position.lots.unsigned_abs() < *total
+            {
+                return Err(invalid());
             }
         }
-        // Include only this order's projected token when sizing the remainder.
-        // The adjustment journal releases it before funding the replacement.
-        let remaining = if next.lifecycle.lifecycle().is_working() {
-            self.order_required_resources_after_group(next, &boundary, corrections)?
-        } else {
-            Vec::new()
-        };
-        next.reservation_id = None;
-        if !remaining.is_empty() {
-            let mut reserve = self.order_operation(adjustments.len() as u64, &boundary,
-                FinancialOperationKindV1::Reserve(FinancialReservationV1 {
-                    id: 0, account: old.place.account, parent_id: old.place.task_id, package_id: 0, remaining,
-                }))?;
-            let FinancialOperationKindV1::Reserve(reservation) = &mut reserve.kind else { unreachable!() };
-            reservation.id = reserve.operation_id;
-            next.reservation_id = Some(reserve.operation_id);
-            adjustments.push(reserve);
+        Ok(())
+    }
+
+    fn release_correction_reserve(
+        &self, boundary: &CarryEventV1, order: &NativeOrderV1, preview: &FinancialPreviewV1,
+        adjustments: &mut Vec<FinancialOperationV1>,
+    ) -> FinancialResult<()> {
+        if let Some(id) = order.reservation_id
+            && preview.projected_reservation(&self.account, id)?.is_some()
+        {
+            adjustments.push(self.order_operation(adjustments.len() as u64, boundary,
+                FinancialOperationKindV1::Release { id })?);
         }
-        Ok(adjustments)
+        Ok(())
+    }
+
+    fn fund_correction_reserve(
+        &self, boundary: &CarryEventV1, order: &NativeOrderV1, remaining: Vec<ResourceAmountV1>,
+        adjustments: &mut Vec<FinancialOperationV1>,
+    ) -> FinancialResult<Option<u64>> {
+        if remaining.is_empty() {
+            return Ok(None);
+        }
+        let mut operation = self.order_operation(adjustments.len() as u64, boundary,
+            FinancialOperationKindV1::Reserve(FinancialReservationV1 {
+                id: 0, account: order.place.account, parent_id: order.place.task_id, package_id: 0, remaining,
+            }))?;
+        let FinancialOperationKindV1::Reserve(reservation) = &mut operation.kind else { unreachable!() };
+        let id = operation.operation_id;
+        reservation.id = id;
+        adjustments.push(operation);
+        Ok(Some(id))
+    }
+
+    fn allocate_correction_effects(
+        reports: &[OrderReportV1], effects: FinancialEffectsV1,
+    ) -> FinancialResult<Vec<FinancialEffectsV1>> {
+        // A shared physical account publishes its journal delta exactly once.
+        // The first order receipt carries it. All legs retain their own fees.
+        let mut accounts = BTreeMap::new();
+        for (index, report) in reports.iter().enumerate() {
+            accounts.entry(report.account.ok_or_else(invalid)?).or_insert(index);
+        }
+        let mut allocated = vec![super::super::emission::empty_effects(); reports.len()];
+        for row in effects.balances {
+            let index = accounts.get(&row.key.0).ok_or_else(invalid)?;
+            allocated[*index].balances.push(row);
+        }
+        for row in effects.positions {
+            let index = accounts.get(&row.key.0).ok_or_else(invalid)?;
+            allocated[*index].positions.push(row);
+        }
+        Ok(allocated)
     }
 }

@@ -96,10 +96,21 @@ impl SingleOrderV1 {
         members: &[(ExecutionReportV1, ReportIdV1)],
         frontier: CumulativeCorrectionFrontierV1,
     ) -> OrderResultV1<(QuantityChangeV1, Vec<i128>)> {
+        if members.len() < 2 {
+            return Err(OrderErrorV1::InvalidCorrection);
+        }
+        self.apply_cumulative_correction_leg(members, frontier)
+    }
+
+    pub(crate) fn apply_cumulative_correction_leg(
+        &mut self,
+        members: &[(ExecutionReportV1, ReportIdV1)],
+        frontier: CumulativeCorrectionFrontierV1,
+    ) -> OrderResultV1<(QuantityChangeV1, Vec<i128>)> {
         if self.mode != ReportModeV1::Cumulative {
             return Err(OrderErrorV1::ReportModeMismatch);
         }
-        let [(first, _), _, ..] = members else { return Err(OrderErrorV1::InvalidCorrection); };
+        let [(first, _), ..] = members else { return Err(OrderErrorV1::InvalidCorrection); };
         let first = *first;
         let count = u16::try_from(members.len()).map_err(|_| OrderErrorV1::InvalidCorrection)?;
         let rows: Vec<_> = members.iter().map(|&(report, previous)| ReportRecordV1 {

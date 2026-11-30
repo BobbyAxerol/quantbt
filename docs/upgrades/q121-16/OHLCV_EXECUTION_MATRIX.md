@@ -1,5 +1,13 @@
 # Current OHLCV execution and reporting matrix
 
+## Recorded correction batches across orders /114
+
+The Rust recorded-orders route admits a multi-order cumulative correction
+event with separate quantity frontiers and client receipts. The native
+journal commits cash and replaced reservations together. V6 results retain
+separate physical-owner evidence in isolated and pooled cross.
+[Report](RECORDED_CORRECTION_BATCH_REPORT.md) and [result](recorded_correction_batch_result.json).
+
 ## Single corrections to working spot reductions /113
 
 The Rust recorded-orders route supports ordinary single corrections of a

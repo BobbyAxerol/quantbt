@@ -39,8 +39,10 @@ artifact custody remains open.
 
 The capability is `order_recorded_correction_group_v1`. Groups are scoped
 to one cumulative order, admitted spot accounts and linear reduce-only
-accounts. General cross-order groups, working spot reduce-only groups,
-product-claim restatement, outcome/import/restore and native
+accounts. The successors qualify named working spot and cross-order profiles.
+[Working spot](RECORDED_SPOT_REDUCTION_GROUP_REPORT.md).
+[Cross-order batches](RECORDED_CORRECTION_BATCH_REPORT.md).
+General product-claim restatement, outcome/import/restore and native
 margin/partial/async/FX/hedge outside the qualified profiles remain open.
 Q121-16.7 and 16.8 remain open. Older Rust boundary evidence remains
 unavailable. Nautilus remains opt-in for owned stops, and OHLC/OLHC remain

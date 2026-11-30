@@ -1,5 +1,15 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Recorded correction batches across orders /114
+
+Use `OrderExecutionRecordedCorrectionBatchV1` when the exchange source
+publishes a single correction event spanning multiple cumulative orders.
+Each `OrderExecutionRecordedCorrectionLegV1` carries that order's own
+through-report witness and revised total. The typed handshake requires
+`order_recorded_correction_batch_v1`. Preserve the source leg order on
+retry. A shared account publishes its change on its first order receipt.
+[Report](RECORDED_CORRECTION_BATCH_REPORT.md) and [result](recorded_correction_batch_result.json).
+
 ## Single corrections to working spot reductions /113
 
 Use the existing recorded execution report for an incremental or cumulative

@@ -177,6 +177,7 @@ def _recorded_roots(pages, clock):
     require(linked.keys() == recorded.keys(), 'native order links and recorded causal roots differ')
     owners = {}
     explicit_causes = set()
+    event_owners = {}
     for identity, root in recorded.items():
         fact = by_id[identity]
         order_id = linked[identity]
@@ -195,13 +196,17 @@ def _recorded_roots(pages, clock):
                     and replacement['instrument'] == original['instrument'],
                     'recorded correction replacement has different physical ownership')
         event_id = root['event_id']
-        if event_id in owners:
-            require(owners[event_id] == (order_id, account, 'Correction') and fact['kind'] == 'Correction'
+        owner = order_id, account, fact['kind']
+        if event_id in event_owners:
+            require(event_owners[event_id] == fact['kind'] == 'Correction'
                     and event_id in explicit_causes and fact['causation_id'] == event_id,
                     'recorded event has ambiguous monetary roots')
+        key = event_id, order_id
+        require(key not in owners or owners[key] == owner, 'recorded order has ambiguous monetary roots')
         if fact['causation_id'] == event_id:
             explicit_causes.add(event_id)
-        owners[event_id] = (order_id, account, fact['kind'])
+        event_owners[event_id] = fact['kind']
+        owners[key] = owner
     return owners
 
 
@@ -350,9 +355,12 @@ def collect_action_receipts(result, executed, pages, accounts):
     order_roots = _recorded_roots(pages, clock.clock)
     product_roots = _product_close_roots(pages, clock.clock, events)
     direct_exits = _direct_position_exits(pages, clock.clock)
-    roots = order_roots | product_roots | direct_exits
-    require(len(roots) == len(order_roots) + len(product_roots) + len(direct_exits),
+    order_causes = {cause for cause, _ in order_roots}
+    require(order_causes.isdisjoint(product_roots) and order_causes.isdisjoint(direct_exits)
+            and product_roots.keys().isdisjoint(direct_exits),
             'native monetary roots share one causal event')
+    roots = order_roots | {(cause, None): owner for cause, owner in (product_roots | direct_exits).items()}
+    root_causes = order_causes | product_roots.keys() | direct_exits.keys()
     pending = {account: [] for account in accounts}
     transfers = transfer_receipt_owners(pages, events, pending)
     posted_funding, unposted_funding = funding_payment_owners(pages, pending)
@@ -388,11 +396,14 @@ def collect_action_receipts(result, executed, pages, accounts):
             require(order_id is None and account == posted_funding[cause] and cause not in seen_funding,
                     'native funding payment receipt has the wrong physical owner')
             seen_funding.add(cause)
-        monetary = roots.get(cause)
+        monetary_key = cause, order_id
+        monetary = roots.get(monetary_key)
+        require(cause not in root_causes or monetary is not None,
+                'monetary receipt was generated for a different order')
         if monetary is not None:
-            require(cause not in seen_monetary and monetary[:2] == (order_id, account),
+            require(monetary_key not in seen_monetary and monetary[:2] == (order_id, account),
                     'monetary receipt does not match its original exit and physical account')
-            seen_monetary.add(cause)
+            seen_monetary.add(monetary_key)
         event = events.get(event_id)
         if dispatch is None:
             require(event is None, 'pending receipt already appears in the dispatched prefix')

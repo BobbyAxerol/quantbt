@@ -1,5 +1,13 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Recorded correction batches across orders /114
+
+Verify that independently witnessed cumulative orders can share one
+atomic native correction, with exact reserve and account-effect ownership,
+once-only per-order receipts and fresh restore. The recorded V6 controls
+qualify receipt-gated action outcomes in isolated and pooled cross.
+[Report](RECORDED_CORRECTION_BATCH_REPORT.md) and [result](recorded_correction_batch_result.json).
+
 ## Single corrections to working spot reductions /113
 
 Verify actual recorded correction of one fill on a working spot reduce-only

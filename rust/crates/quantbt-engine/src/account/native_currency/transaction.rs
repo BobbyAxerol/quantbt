@@ -275,9 +275,9 @@ impl FinancialAccountV1 {
     }
 
     pub(crate) fn probe_after_correction_group(
-        &self, corrections: &[FinancialOperationV1], probe: FinancialOperationV1,
+        &self, corrections: &[FinancialOperationV1], adjustments: &[FinancialOperationV1], probe: FinancialOperationV1,
     ) -> FinancialResult<FinancialPreviewV1> {
-        let mut preview = self.preview_correction_group(corrections, &[], FinancialFaultV1::None)?;
+        let mut preview = self.preview_correction_group(corrections, adjustments, FinancialFaultV1::None)?;
         self.extend_journal(&mut preview.journal, &[probe], FinancialAdmissionV1::RecordedFact, None)?;
         Ok(preview)
     }

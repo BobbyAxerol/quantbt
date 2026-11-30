@@ -45,6 +45,7 @@ const CAPABILITIES: &[&str] = &[
     "order_recorded_cumulative_working_correction_v1",
     "order_recorded_cumulative_restatement_v2",
     "order_recorded_correction_group_v1",
+    "order_recorded_correction_batch_v1",
     "order_recorded_working_spot_reduction_correction_v1",
     "order_recorded_working_spot_reduction_group_v1",
         "order_recorded_checkpoint_integrity_v1",

@@ -130,7 +130,8 @@ impl CarrySessionV1 {
                 else { match self.economic.get(&event.id.0).map(|e| &e.action) {
                     Some(CarryActionV1::FundingEntitlement { .. }) => "funding_entitlement",
                     Some(CarryActionV1::Order(OrderActionV1::ObservedReport { .. }
-                        | OrderActionV1::ObservedCorrectionGroup(_))) => "recorded_report",
+                        | OrderActionV1::ObservedCorrectionGroup(_)
+                        | OrderActionV1::ObservedCorrectionBatch(_))) => "recorded_report",
                     Some(CarryActionV1::Order(_)) => "order",
                     _ => "other",
                 }};
@@ -154,6 +155,12 @@ impl CarrySessionV1 {
                 }
                 CarryActionV1::Order(OrderActionV1::ObservedCorrectionGroup(group)) => {
                     for member in &group.members {
+                        let op = &member.operation;
+                        recorded.entry(op.operation_id).or_default().push((event.event_id, op, true));
+                    }
+                }
+                CarryActionV1::Order(OrderActionV1::ObservedCorrectionBatch(legs)) => {
+                    for member in legs.iter().flat_map(|leg| &leg.members) {
                         let op = &member.operation;
                         recorded.entry(op.operation_id).or_default().push((event.event_id, op, true));
                     }

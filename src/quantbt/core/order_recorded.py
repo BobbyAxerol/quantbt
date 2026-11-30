@@ -12,7 +12,8 @@ from .financial_replay import FinancialOperation
 from .order_execution import _choice, _event, _integer, _I64_MAX
 
 __all__ = ["OrderExecutionRecordedReport", "OrderExecutionRecordedRestatementV2",
-           "OrderExecutionRecordedCorrectionGroupV1", "OrderExecutionRecordedCorrectionMemberV1"]
+           "OrderExecutionRecordedCorrectionGroupV1", "OrderExecutionRecordedCorrectionMemberV1",
+           "OrderExecutionRecordedCorrectionBatchV1", "OrderExecutionRecordedCorrectionLegV1"]
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -153,9 +154,59 @@ class OrderExecutionRecordedCorrectionGroupV1:
             raise ValueError("recorded correction group requires one order and increasing cumulative sequences")
 
 
+@dataclass(frozen=True, slots=True, kw_only=True)
+class OrderExecutionRecordedCorrectionLegV1:
+    """The authoritative corrected cumulative history of one order in a batch."""
+
+    through_report_id: int
+    through_quantity_lots: int
+    members: tuple[OrderExecutionRecordedCorrectionMemberV1, ...]
+
+    def __post_init__(self) -> None:
+        _integer(self.through_report_id, "through_report_id")
+        _integer(self.through_quantity_lots, "through_quantity_lots", high=_I64_MAX)
+        if (type(self.members) is not tuple or not 1 <= len(self.members) <= 4096
+                or any(type(row) is not OrderExecutionRecordedCorrectionMemberV1 for row in self.members)):
+            raise ValueError("recorded correction leg requires exact immutable members")
+        if (any(row.order_id != self.members[0].order_id for row in self.members)
+                or any(left.cumulative_sequence >= right.cumulative_sequence
+                       for left, right in zip(self.members, self.members[1:]))):
+            raise ValueError("recorded correction leg requires one order and increasing cumulative sequences")
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class OrderExecutionRecordedCorrectionBatchV1:
+    """Apply distinct order corrections under one immutable source receipt."""
+
+    event_id: int
+    source_id: int
+    source_sequence: int
+    economic_at: int
+    available_at: int
+    received_at: int
+    legs: tuple[OrderExecutionRecordedCorrectionLegV1, ...]
+    microstep: int = 0
+    mode: Literal["cumulative"] = field(default="cumulative", init=False)
+    schema_version: int = field(default=1, init=False)
+
+    def __post_init__(self) -> None:
+        _event(self)
+        if (type(self.legs) is not tuple or not 2 <= len(self.legs) <= 4096
+                or any(type(leg) is not OrderExecutionRecordedCorrectionLegV1 for leg in self.legs)):
+            raise ValueError("recorded correction batch requires two or more exact order legs")
+        order_ids = [leg.members[0].order_id for leg in self.legs]
+        if len(set(order_ids)) != len(order_ids) or sum(len(leg.members) for leg in self.legs) > 4096:
+            raise ValueError("recorded correction batch requires distinct orders and at most 4096 members")
+        if max(member.economic_at for leg in self.legs for member in leg.members) != self.economic_at:
+            raise ValueError("recorded correction batch economic time must match its latest member")
+
+
 def recorded_fill_rows(reports):
     for report in reports:
         if type(report) is OrderExecutionRecordedCorrectionGroupV1:
             yield from report.members
+        elif type(report) is OrderExecutionRecordedCorrectionBatchV1:
+            for leg in report.legs:
+                yield from leg.members
         else:
             yield report

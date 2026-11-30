@@ -9,9 +9,9 @@ use crate::{
 mod linear;
 
 #[derive(Clone, Copy)]
-enum ReservationProjectionV1 {
+enum ReservationProjectionV1<'a> {
     Ordinary,
-    CorrectionGroup,
+    CorrectionGroup(Option<&'a [FinancialOperationV1]>),
     SpotReductionCorrection,
 }
 
@@ -37,8 +37,10 @@ impl CarrySessionV1 {
 
     pub(super) fn order_required_resources_after_group(
         &self, order: &NativeOrderV1, event: &CarryEventV1, corrections: &[FinancialOperationV1],
+        batch_adjustments: Option<&[FinancialOperationV1]>,
     ) -> FinancialResult<Vec<ResourceAmountV1>> {
-        self.order_required_resources_at_prefix(order, event, corrections, ReservationProjectionV1::CorrectionGroup)
+        self.order_required_resources_at_prefix(order, event, corrections,
+            ReservationProjectionV1::CorrectionGroup(batch_adjustments))
     }
 
     pub(super) fn order_required_resources_after_spot_reduction_correction(
@@ -50,14 +52,18 @@ impl CarrySessionV1 {
 
     fn order_required_resources_at_prefix(
         &self, order: &NativeOrderV1, event: &CarryEventV1, prefix: &[FinancialOperationV1],
-        projection: ReservationProjectionV1,
+        projection: ReservationProjectionV1<'_>,
     ) -> FinancialResult<Vec<ResourceAmountV1>> {
-        let grouped = matches!(projection, ReservationProjectionV1::CorrectionGroup);
+        let grouped = matches!(projection, ReservationProjectionV1::CorrectionGroup(_));
+        let prior = match projection {
+            ReservationProjectionV1::CorrectionGroup(Some(adjustments)) => adjustments,
+            _ => &[],
+        };
         let binding = self.effective_order_binding(order)?;
         let ticks = order.reserve_price_ticks;
         let mut worst = std::collections::BTreeMap::new();
         let preview = if grouped {
-            self.account.preview_correction_group(prefix, &[], FinancialFaultV1::None)?
+            self.account.preview_correction_group(prefix, prior, FinancialFaultV1::None)?
         } else {
             self.account.preview_batch(
                 prefix,
@@ -66,7 +72,18 @@ impl CarrySessionV1 {
             )?
         };
         let before = preview.effects(&self.account)?;
-        let spot_reduction = self.spot_order_reduction_capacity(order, Some((&preview, &before)))?;
+        let mut spot_reduction = self.spot_order_reduction_capacity(order, Some((&preview, &before)))?;
+        if matches!(projection, ReservationProjectionV1::CorrectionGroup(Some(_)))
+            && let Some((base, capacity)) = &mut spot_reduction
+        {
+            let key = (order.place.account, *base);
+            let balance = before.balances.iter().find(|row| row.key == key).map(|row| row.after)
+                .or_else(|| self.account.state().balances.get(&key).copied()).unwrap_or_default();
+            // Earlier legs have already earmarked part of the settled base.
+            // An additional leg cannot promise the same base behind debt.
+            let unreserved = balance.settled_liquid_inventory() - i128::from(balance.reserved);
+            *capacity = (*capacity).min(unreserved.max(0));
+        }
         let projected_position = match binding.kind {
             OrderInstrumentKindV1::Position { instrument } => {
                 let key = (order.place.account, instrument);
@@ -160,7 +177,7 @@ impl CarrySessionV1 {
                     .as_ref()
                     .expect("order owner")
                     .next_operation
-                    .checked_add(prefix.len() as u64)
+                    .checked_add((prefix.len() + prior.len()) as u64)
                     .ok_or(FinancialErrorV1::Overflow)?,
                 event.economic_at,
             )?;
@@ -178,7 +195,7 @@ impl CarrySessionV1 {
             // RecordedFact is a noncommitting calculation here: the proposed
             // reservation below still has to pass ModelProposal spendability.
             let preview = if grouped {
-                self.account.probe_after_correction_group(prefix, op)?
+                self.account.probe_after_correction_group(prefix, prior, op)?
             } else {
                 let mut operations = prefix.to_vec();
                 operations.push(op);

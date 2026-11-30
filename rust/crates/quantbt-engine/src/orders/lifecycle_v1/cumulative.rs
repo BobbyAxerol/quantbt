@@ -41,7 +41,7 @@ impl CumulativeBook {
     pub(super) fn apply_group(
         &mut self, group: &[ReportRecordV1], frontier: CumulativeCorrectionFrontierV1,
     ) -> OrderResultV1<Vec<i128>> {
-        let [first, _, ..] = group else { return Err(OrderErrorV1::InvalidCorrection); };
+        let [first, ..] = group else { return Err(OrderErrorV1::InvalidCorrection); };
         let count = u16::try_from(group.len()).map_err(|_| OrderErrorV1::InvalidCorrection)?;
         let (last, _) = self.latest().ok_or(OrderErrorV1::InvalidCorrection)?;
         if last.id != frontier.through || first.report.times.available < last.times.available {

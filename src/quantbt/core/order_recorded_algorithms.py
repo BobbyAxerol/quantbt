@@ -50,8 +50,9 @@ def validate_bundle(bundle: OrderExecutionBundle) -> bool:
         raise ValueError("recorded reports require lots-based commands")
     if not active:
         return False
-    from .order_recorded import OrderExecutionRecordedCorrectionGroupV1
-    if any(type(row) is OrderExecutionRecordedCorrectionGroupV1 for row in bundle.recorded_reports):
+    from .order_recorded import OrderExecutionRecordedCorrectionBatchV1, OrderExecutionRecordedCorrectionGroupV1
+    if any(type(row) in (OrderExecutionRecordedCorrectionBatchV1, OrderExecutionRecordedCorrectionGroupV1)
+           for row in bundle.recorded_reports):
         raise ValueError("recorded algorithm v2 does not support report corrections")
     for task in bundle.algorithm_bundle.tasks:
         if type(task.policy) is not ActualFillBracket:

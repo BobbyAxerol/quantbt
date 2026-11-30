@@ -203,6 +203,7 @@ impl CarrySessionV1 {
                 operation,
             } => self.order_observed_report(event, report, *admission, operation.as_ref())?,
             OrderActionV1::ObservedCorrectionGroup(group) => self.order_observed_correction_group(event, group)?,
+            OrderActionV1::ObservedCorrectionBatch(legs) => self.order_observed_correction_batch(event, legs)?,
         }
         self.refresh_algorithms(event, action)?;
         self.refresh_close_all(event)?;

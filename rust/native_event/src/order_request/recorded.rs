@@ -9,8 +9,26 @@ use quantbt_engine::{
 };
 
 pub(super) fn action(row: &Bound<'_, PyAny>, mode: ReportModeV1) -> PyResult<OrderActionV1> {
+    if optional_attr(row, "legs")?.is_some() {
+        let times = correction_clocks(row, mode)?;
+        let mut legs = Vec::new();
+        let mut remaining = 4096;
+        for leg in rows(row, "legs", 4096)? {
+            let leg = correction_leg(&leg, times, remaining)?;
+            remaining -= leg.members.len();
+            legs.push(leg);
+        }
+        if legs.len() < 2 {
+            return Err(error("recorded correction batch requires several order legs"));
+        }
+        return Ok(OrderActionV1::ObservedCorrectionBatch(legs));
+    }
     if optional_attr(row, "members")?.is_some() {
-        return correction_group(row, mode);
+        let group = correction_leg(row, correction_clocks(row, mode)?, 4096)?;
+        if group.members.len() < 2 {
+            return Err(error("recorded correction group requires several members"));
+        }
+        return Ok(OrderActionV1::ObservedCorrectionGroup(group));
     }
     let schema = unsigned(row, "schema_version")?;
     if !matches!(schema, 1 | 2) {
@@ -92,16 +110,20 @@ pub(super) fn action(row: &Bound<'_, PyAny>, mode: ReportModeV1) -> PyResult<Ord
     })
 }
 
-fn correction_group(row: &Bound<'_, PyAny>, mode: ReportModeV1) -> PyResult<OrderActionV1> {
+fn correction_clocks(row: &Bound<'_, PyAny>, mode: ReportModeV1) -> PyResult<(TimestampNs, TimestampNs)> {
     if unsigned(row, "schema_version")? != 1 || mode != ReportModeV1::Cumulative
         || text(row, "mode")? != "cumulative"
     {
         return Err(error("recorded correction group requires cumulative source schema"));
     }
-    let available = TimestampNs(signed(row, "available_at")?);
-    let received = TimestampNs(signed(row, "received_at")?);
+    Ok((TimestampNs(signed(row, "available_at")?), TimestampNs(signed(row, "received_at")?)))
+}
+
+fn correction_leg(
+    row: &Bound<'_, PyAny>, (available, received): (TimestampNs, TimestampNs), maximum: usize,
+) -> PyResult<RecordedCorrectionGroupV1> {
     let mut members = Vec::new();
-    for member in rows(row, "members", 4096)? {
+    for member in rows(row, "members", maximum)? {
         let value = ExecutionValueV1::Cumulative {
             sequence: unsigned(&member, "cumulative_sequence")?,
             quantity: bounded(&member, "quantity_lots", 0, i64::MAX as u64)?,
@@ -122,14 +144,11 @@ fn correction_group(row: &Bound<'_, PyAny>, mode: ReportModeV1) -> PyResult<Orde
             operation,
         });
     }
-    if members.len() < 2 {
-        return Err(error("recorded correction group requires several members"));
-    }
-    Ok(OrderActionV1::ObservedCorrectionGroup(RecordedCorrectionGroupV1 {
+    Ok(RecordedCorrectionGroupV1 {
         frontier: CumulativeCorrectionFrontierV1 {
             through: ReportIdV1(unsigned(row, "through_report_id")?),
             quantity: bounded(row, "through_quantity_lots", 0, i64::MAX as u64)?,
         },
         members,
-    }))
+    })
 }

@@ -1,5 +1,13 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Recorded correction batches across orders /114
+
+The recorded-orders route can correct a set of cumulative order histories
+in one native financial transaction. Revised holds share only eligible
+unreserved resources, and each order's actual receipt gates its record.
+The named spot and linear V6 controls retain scoped acceptance.
+[Report](RECORDED_CORRECTION_BATCH_REPORT.md) and [result](recorded_correction_batch_result.json).
+
 ## Single corrections to working spot reductions /113
 
 The ordinary recorded-orders route reconciles one corrected fill and the

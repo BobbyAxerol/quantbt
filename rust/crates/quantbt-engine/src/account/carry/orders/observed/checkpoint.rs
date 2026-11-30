@@ -71,12 +71,31 @@ impl CarrySessionV1 {
             return Ok(());
         }
         let mut previous = BTreeMap::new();
+        let mut batch_effect_accounts = BTreeSet::new();
         for entry in owner.reports.values() {
             let receipt = &entry.report;
             let prior = previous.insert(receipt.order_id, receipt);
             let Some(event) = self.economic.get(&entry.cause) else { continue; };
-            if let CarryActionV1::Order(OrderActionV1::ObservedCorrectionGroup(group)) = &event.action {
-                let [first, _, ..] = group.members.as_slice() else { return Err(invalid_restatement()); };
+            let group = match &event.action {
+                CarryActionV1::Order(OrderActionV1::ObservedCorrectionGroup(group)) if group.members.len() >= 2 => Some(group),
+                CarryActionV1::Order(OrderActionV1::ObservedCorrectionBatch(legs)) if legs.len() >= 2 => {
+                    let account = receipt.account.ok_or_else(invalid_restatement)?;
+                    if !batch_effect_accounts.insert((entry.cause, account))
+                        && (!entry.effects.balances.is_empty() || !entry.effects.positions.is_empty())
+                    {
+                        return Err(invalid_restatement());
+                    }
+                    Some(legs.iter().find(|leg| leg.members.first()
+                        .is_some_and(|member| member.report.order.0 == receipt.order_id))
+                        .ok_or_else(invalid_restatement)?)
+                }
+                CarryActionV1::Order(OrderActionV1::ObservedCorrectionGroup(_) | OrderActionV1::ObservedCorrectionBatch(_)) => {
+                    return Err(invalid_restatement());
+                }
+                _ => None,
+            };
+            if let Some(group) = group {
+                let first = group.members.first().ok_or_else(invalid_restatement)?;
                 if receipt.kind != OrderReportKindV1::Corrected || receipt.reason != Some(RECORDED_CORRECTION_GROUP_REASON)
                     || receipt.fill_price_ticks.is_some() || receipt.order_id != first.report.order.0
                     || (receipt.economic_at, receipt.available_at, receipt.received_at)

@@ -281,6 +281,7 @@ pub enum OrderActionV1 {
     ConfigureRiskObservationsV2(Box<crate::account::native_currency::FinancialValuationFrameV1>),
     MaintenanceCheck(OrderMaintenanceCheckV1),
     ObservedCorrectionGroup(RecordedCorrectionGroupV1),
+    ObservedCorrectionBatch(Vec<RecordedCorrectionGroupV1>),
 }
 
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
@@ -367,6 +368,7 @@ impl OrderActionV1 {
             | Self::LiquidityPrint { .. }
             | Self::ObservedReport { .. }
             | Self::ObservedCorrectionGroup(_)
+            | Self::ObservedCorrectionBatch(_)
             | Self::BusinessResponse { .. } => (Actor::Exchange, Phase::Execution),
             Self::Expire { .. } => (Actor::Exchange, Phase::ExpiryBoundary),
         }
