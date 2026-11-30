@@ -69527,6 +69527,26 @@ Steps 59–60 retain their approval gates. The existing goal
 approval covers this scoped evidence record on the local branch.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-118.json)
 
+**Phase 12 /118 installed recovery budget exit.** Steps 56–57
+verify candidate `e7bd25bbde061c2030696b27a9de42d5281ec595`
+with Q121 `f0253b9` and RI `79f3d06`. The package changes only
+the recovery reader. The 826-member direct and sdist-derived
+wheels match byte for byte. Exact source and both installed roles
+pass 215 cases, preserving 207 prior IDs and adding eight
+recovery cases. The 40 prior fixture identities and three CLI
+origins per role retain their scope.
+
+The earlier /118 native pairings remain attached to their original
+candidate. Q121 owns the importer and the expiry authority guard.
+RI owns the consumer budgets and the next affected checks on a
+sealed producer successor. Both failed qualification attempts
+retain their receipts. The successful stages reclaim 120,672,256
+tmpfs bytes and rehash 139 pins. All mounts, including the failed
+attempts, are inactive at exit. Original research, RI-F and final
+delivery gates remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-recovery-budget-118.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-recovery-budget-118.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
