@@ -61171,10 +61171,9 @@ deferred evidence claims retain their existing owners and destinations.
 #### OMA-02 — Venue rules and historical policy
 
 **Status.** APPROVED / IN_PROGRESS. Foundation `/112` and selected Q121-02/06
-entry boundaries verified. The `e8bc26f` synthetic profile candidate passed
-731 cases on source and each installed core role. The advanced-account
-guard revision passed 734 source cases. Public financial policy binding,
-remaining field/data witnesses and the installed rerun stay open.
+entry boundaries verified. `4bc20f2` passed 734 cases per source and installed
+core role, including the advanced-account guards. The native public financial
+policy binding and remaining field/data witnesses stay open.
 [Phase report and gate register](../docs/upgrades/oma/oma-02-report.md).
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
