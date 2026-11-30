@@ -70128,6 +70128,20 @@ open.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-imported-working-order-handoff-122.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-imported-working-order-handoff-122.json)
 
+**Phase 12 /122 delivery register.** Step 58 verifies 216
+requirements, 210 receipts and 1,611 literal assertions. Three new
+receipts tie authenticated working-order handoff, custody metadata,
+and installed reader and capability evidence to nine affected rows.
+The reader and ingress candidate is 9f66fd4436ad.
+All 210 scoped and six unestablished dispositions are retained.
+
+The Q121 bare expiry guard remains open, with 42 invalid admissions
+across 14 core/native pairings. Custodian recovery or signed decisions
+are still due for 15,988 missing and three changed paths. Ten RI-F
+bindings and 29 final signoffs remain open. RI-F has zero independent
+looks. CI, merge and release retain separate approval.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-122.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 

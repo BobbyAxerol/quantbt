@@ -6292,6 +6292,140 @@
         "regression.warning_count": 1,
         "cleanup.scratch_remaining": 0
       }
+    },
+    "q121-122-ri-working-order-handoff": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-handoff-imported-working-order-handoff-122.json",
+      "receipt_sha256": "e8250f9a616a2a61ab18ea352fd695f7749b21757e6af43ae42a81b1fdd57d3c",
+      "receipt_commit": "f3791458bd0ff9ed3cf789b72481b1d8fa0eb9e3",
+      "source_artifact_pins": {
+        "q121": "fd80034017df2cdc9c6a6cc721689429118810aa",
+        "native_elf": "79693973fcae9d6d2b0068418e884063733eb06d5dccb282c9dbf21bc54bf53f"
+      },
+      "path": "Authenticated working orders, reserves and scheduled actions in detached V6",
+      "contract_profile": "Isolated and pooled-cross recorded profiles",
+      "data_role": "Existing producer artifacts and cold checkpoint receipts",
+      "oracle": "Stored packet identities, current installed roles, predecessor refusal and actual suffix activity",
+      "observed": "Opening cuts 8 and 10 retain pending action state. Only suffix-local fills count as new activity.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "LOCAL_PRODUCER_HANDOFF_AUTHENTICATED",
+        "tests.qualified-source.passed": 149,
+        "tests.direct-wheel.passed": 149,
+        "tests.sdist-wheel.passed": 149,
+        "stored_packets": 8,
+        "predecessor_refusals.adapter": "REFUSED_PREDECESSOR",
+        "predecessor_refusals.direct": "REFUSED_PREDECESSOR",
+        "literal_controls.opening_cuts_before_and_during_cancel": [
+          8,
+          10
+        ],
+        "literal_controls.cancel_and_expiry_effective_at": 11,
+        "literal_controls.completion": {
+          "account_0": 34,
+          "account_1": 31
+        },
+        "literal_controls.net_pnl": 6,
+        "literal_controls.fees": 6,
+        "literal_controls.win_rate": 0.5,
+        "literal_controls.local_fill_operation_ids": [
+          220,
+          255
+        ],
+        "literal_controls.terminal_reservations": 0,
+        "new_financial_executions": 0,
+        "new_restore_executions": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch": 0
+      }
+    },
+    "q121-122-ri-custody": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-122.json",
+      "receipt_sha256": "73a1ded09970ad9c0ae7987a53b8aeb673232e34267973bb47ad012ec733f3c5",
+      "receipt_commit": "3617690b46fd0ed386877f07ffd62ff9efb755d7",
+      "source_artifact_pins": {
+        "q121": "fd80034017df2cdc9c6a6cc721689429118810aa"
+      },
+      "path": "Inherited original custody digest projection",
+      "contract_profile": "Q121 /122 metadata",
+      "data_role": "Existing authorized digest metadata",
+      "oracle": "Verify successor delta against exact original gaps",
+      "observed": "No eligible recovery or signed disposition for the unchanged gap population.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "index_paths": 542125,
+        "verified_expected_sha256": 15991,
+        "missing_paths": 15988,
+        "changed_paths": 3,
+        "recovered_paths": 0,
+        "signed_dispositions": 0,
+        "events_on_known_gaps": 0,
+        "metadata_aliases.digests_with_repository_metadata_alias": 0,
+        "external_file_reads": 0,
+        "alias_payload_reads": 0,
+        "independent_looks": 0,
+        "outcome_reads": 0
+      }
+    },
+    "q121-122-ri-installed-working-orders-and-unitization": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-imported-working-order-handoff-122.json",
+      "receipt_sha256": "85305e17fa20fb8c95e0c09d67bf27422d1fd977c1c5253fdbc29f832a774774",
+      "receipt_commit": "de5c80559288a6373d528d74986e6c90f5f44ed0",
+      "source_artifact_pins": {
+        "q121": "fd80034017df2cdc9c6a6cc721689429118810aa",
+        "candidate": "9f66fd4436ad88f8d69ab0e5c34d38b8d6b6ad5c",
+        "core_wheel_sha256": "f730c71850ed2df93ea0e20d765d9e497191d289299b317afcbbb35d2facced0"
+      },
+      "path": "Installed /122 boundary and investment NAV numeric domain",
+      "contract_profile": "Exact source, direct and sdist-derived wheel",
+      "data_role": "Synthetic readers and descriptor-only native boundary probes",
+      "oracle": "Three representability cases and the current and predecessor capability matrix",
+      "observed": "All installed roles preserve the prior readers and the exact blocked boundary behavior. The working-order envelope has its own capability.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "reader_cases_per_role": 228,
+        "prior_reader_cases_per_role": 225,
+        "investment_boundary_cases_per_role": 3,
+        "fixture_files": 44,
+        "changed_fixture_count": 0,
+        "added_fixture_count": 1,
+        "pre_session_decisions.ACCEPTED": 744,
+        "pre_session_decisions.MISSING_NATIVE_CAPABILITY": 12,
+        "working_order_boundary_decisions": {
+          "ACCEPTED": 16,
+          "MISSING_NATIVE_CAPABILITY": 12
+        },
+        "order_receipt_boundary_decisions": {
+          "ACCEPTED": 18,
+          "MISSING_NATIVE_CAPABILITY": 10
+        },
+        "cash_receipt_boundary_decisions": {
+          "ACCEPTED": 20,
+          "MISSING_NATIVE_CAPABILITY": 8
+        },
+        "pending_receipt_boundary_decisions": {
+          "ACCEPTED": 22,
+          "MISSING_NATIVE_CAPABILITY": 6
+        },
+        "detached_claim_boundary_decisions": {
+          "ACCEPTED": 24,
+          "MISSING_NATIVE_CAPABILITY": 4
+        },
+        "current_and_predecessor_invalid_expiry_component_admissions": 12,
+        "authority_preflight_counts": {
+          "component.ACCEPTED_WITHOUT_AUTHORITY": 42,
+          "component.REFUSED": 14,
+          "mapping.REFUSED": 56,
+          "product.REFUSED": 56,
+          "typed.REFUSED": 56
+        },
+        "authority_preflight_open.owner": "Q121",
+        "new_financial_executions": 0,
+        "new_restore_executions": 0,
+        "holdout_looks": 0,
+        "independent_outcome_reads": 0,
+        "cleanup.scratch": 0,
+        "cleanup.mounts_inactive": true
+      }
     }
   },
   "requirements": [
@@ -6808,7 +6942,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "full-closure-p04-flow-fx",
-        "ri-121-unitization-investment-boundary-source"
+        "ri-121-unitization-investment-boundary-source",
+        "q121-122-ri-installed-working-orders-and-unitization"
       ],
       "open_items": {
         "owners": [
@@ -9284,7 +9419,9 @@
         "q121-120-ri-imported-receipt-handoff",
         "q121-120-ri-custody",
         "q121-121-ri-terminal-order-handoff",
-        "q121-121-ri-custody"
+        "q121-121-ri-custody",
+        "q121-122-ri-working-order-handoff",
+        "q121-122-ri-custody"
       ],
       "open_items": {
         "owners": [
@@ -10609,7 +10746,9 @@
         "q121-120-ri-imported-receipt-handoff",
         "q121-120-ri-installed-receipts",
         "q121-121-ri-terminal-order-handoff",
-        "q121-121-ri-installed-receipts"
+        "q121-121-ri-installed-receipts",
+        "q121-122-ri-working-order-handoff",
+        "q121-122-ri-installed-working-orders-and-unitization"
       ],
       "open_items": {
         "owners": [
@@ -10764,7 +10903,8 @@
         "follow-on-population-report",
         "ri-120-opportunity-current-purpose-source",
         "q121-120-ri-installed-receipts",
-        "q121-121-ri-installed-receipts"
+        "q121-121-ri-installed-receipts",
+        "q121-122-ri-installed-working-orders-and-unitization"
       ],
       "open_items": {
         "owners": [
@@ -10807,7 +10947,8 @@
         "public-mode5-continuous",
         "ri-120-opportunity-current-purpose-source",
         "q121-120-ri-installed-receipts",
-        "q121-121-ri-installed-receipts"
+        "q121-121-ri-installed-receipts",
+        "q121-122-ri-installed-working-orders-and-unitization"
       ],
       "open_items": {
         "owners": [
@@ -10952,7 +11093,8 @@
         "ri-04-quick-report:1",
         "baseline",
         "quick-canonical-flow-fx",
-        "ri-121-unitization-investment-boundary-source"
+        "ri-121-unitization-investment-boundary-source",
+        "q121-122-ri-installed-working-orders-and-unitization"
       ],
       "open_items": {
         "owners": [
@@ -12366,7 +12508,8 @@
         "q121-118-ri-installed-claims",
         "q121-119-ri-installed-receipts",
         "q121-120-ri-installed-receipts",
-        "q121-121-ri-installed-receipts"
+        "q121-121-ri-installed-receipts",
+        "q121-122-ri-installed-working-orders-and-unitization"
       ],
       "open_items": {
         "owners": [
@@ -12429,7 +12572,9 @@
         "q121-120-ri-imported-receipt-handoff",
         "q121-120-ri-installed-receipts",
         "q121-121-ri-terminal-order-handoff",
-        "q121-121-ri-installed-receipts"
+        "q121-121-ri-installed-receipts",
+        "q121-122-ri-working-order-handoff",
+        "q121-122-ri-installed-working-orders-and-unitization"
       ],
       "open_items": {
         "owners": [
@@ -13041,7 +13186,8 @@
         "ri-119-lifecycle-budget-installed",
         "q121-120-ri-installed-receipts",
         "q121-121-ri-installed-receipts",
-        "ri-121-namespace-identity-work-installed"
+        "ri-121-namespace-identity-work-installed",
+        "q121-122-ri-installed-working-orders-and-unitization"
       ],
       "open_items": {
         "owners": [
