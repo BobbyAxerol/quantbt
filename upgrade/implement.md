@@ -68620,6 +68620,25 @@ review and release gates remain open.
 [Booking register](../docs/upgrades/ri/ri-full-closure-p12-review-register-112-booking.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-112-booking.json)
 
+**Phase 12 /112 publication generation qualification.** Step 57
+qualifies candidate `b73ccfa` from sealed Q121 `320cc4a` and RI
+`533f47c`. Four of 827 packaged source inputs change. The exact
+sdist and both offline wheel roles bind those sources. The direct
+and sdist-derived wheel digests match. Source and both installed
+roles pass the same 173 cases, preserving the preceding 171 and
+adding both directory-replacement controls. The three CLI child
+processes per role load their exact package. Native and pre-session
+ingress evidence remains bound to `0f603ea`. This pass exercises
+zero native or financial cases and reads zero independent outcomes.
+
+Cleanup verifies 94 retained digests, recovers 119,275,520 tmpfs
+bytes across composition, build and reader roles, and leaves zero
+active staging mounts or scratch. Q121 /113 and OMA's /112 source
+integration appeared by the reader exit. Requalification on /113,
+the Step 58 delivery register refresh and the external prerequisites
+retain their own exits.
+[Phase 12 publication generation receipt](../docs/upgrades/ri/ri-full-closure-p12-publication-generation-112.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
