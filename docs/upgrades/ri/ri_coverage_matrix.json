@@ -3607,6 +3607,156 @@
         "wheel_roles.direct.junit_sha256": "64c464e3d31aeb73bbbe29ffa4b66cda1a1b5b01f970d947011f3950a54f277a",
         "wheel_roles.rebuilt.junit_sha256": "a9fa5a57804ca976efa0ecd47e487005edc86791b4727a79e561368e3399ce23"
       }
+    },
+    "q121-106-ri-modeled-match-owner": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-own-match-106.json",
+      "receipt_sha256": "adf2648a539d79c48d714f4e38468ee8023b65f6f4f3156513921d8ef4350626",
+      "receipt_commit": "235632d8d7b3afa469166d5e8ea1ed906b90ce04",
+      "source_artifact_pins": {
+        "q121": "ea03f7aa4b909f406fccc6c8e7ed246fbe825d72",
+        "candidate": "ad926cf1984a690ca2947439edf8d72a93335da7",
+        "native_elf_sha256": "fdeec1f4d7d8b55d67a7879a189ebbf4f30da4d1e8fd2bf7cc3a3fd4ccd60887",
+        "core_wheel_sha256": "de904ac23f1fe3ccf0dfcd65943d1965d54c61386e3cb71c96f5941cfc3898d2"
+      },
+      "path": "Published Q121 modeled match and receipt authority",
+      "contract_profile": "Named opportunity and maintenance owner profile",
+      "data_role": "Retained producer witnesses",
+      "oracle": "Pinned owner tests, checkpoint dispositions and broader comparison",
+      "observed": "237 scoped source and 19 per wheel, with 23 broad failures retained. Six stored checkpoint dispositions were authenticated.",
+      "level": "REUSE",
+      "exact_receipt_pointers": {
+        "tests.qualified-source": 237,
+        "tests.direct-wheel": 19,
+        "tests.sdist-wheel": 19,
+        "broad.failed": 23,
+        "broad.same_failure_messages_as_predecessor": true,
+        "new_financial_executions": 0,
+        "cold_packet_readback.cross-wrong-fill.status": "REFUSED_NONOWNING_MATCH",
+        "cold_packet_readback.cross-pending.status": "RESTORED",
+        "commit": "ea03f7aa4b909f406fccc6c8e7ed246fbe825d72",
+        "native_capability": "order_modeled_immediate_match_ownership_v1",
+        "native_identity.wheel_sha256": "8ac63858cbd5d164bd0a0d1751268dff01f43727e875b351bed4b6d608711eb5"
+      }
+    },
+    "q121-106-ri-current-source": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-static-modeled-own-match-106.json",
+      "receipt_sha256": "1ecd7aba0dda6f4f6d62133c23d9ab5e839a6e2d160c402f31db1391dbd5f4c4",
+      "receipt_commit": "fafd95e10bbf89e60facece6cad0e6e4929973b7",
+      "source_artifact_pins": {
+        "q121": "ea03f7aa4b909f406fccc6c8e7ed246fbe825d72",
+        "candidate": "ad926cf1984a690ca2947439edf8d72a93335da7",
+        "native_elf_sha256": "fdeec1f4d7d8b55d67a7879a189ebbf4f30da4d1e8fd2bf7cc3a3fd4ccd60887",
+        "core_wheel_sha256": "de904ac23f1fe3ccf0dfcd65943d1965d54c61386e3cb71c96f5941cfc3898d2"
+      },
+      "path": "Exact offline RI/Q121 composition",
+      "contract_profile": "Two Python and four Rust owner changes on the pinned native ABI",
+      "data_role": "Source and artifact identity only",
+      "oracle": "Checked Git pack, tracked source inputs and exact native wheel",
+      "observed": "All 827 source/build inputs and 5,701 local links match the composed tree. No runtime gate was added.",
+      "level": "REUSE",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_COMPOSED_STATIC_PASS",
+        "source_files": 827,
+        "links.local_links": 5701,
+        "materialized_source_trees": 0,
+        "runtime_checks": "GATES_OPEN",
+        "cleanup.mount_inactive": true,
+        "parents": [
+          "ea03f7aa4b909f406fccc6c8e7ed246fbe825d72",
+          "235632d8d7b3afa469166d5e8ea1ed906b90ce04"
+        ],
+        "pack_sha256": "69377e06ef2fa31bf6fedae980c07d1a6bd7d3f89553f7044b34d2e186a0cf37",
+        "native.elf_sha256": "fdeec1f4d7d8b55d67a7879a189ebbf4f30da4d1e8fd2bf7cc3a3fd4ccd60887"
+      }
+    },
+    "q121-106-ri-custody-recovery-inventory": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-106.json",
+      "receipt_sha256": "049dded8b0ce89f3f27b6be68e8c43a0b09c454a4f52582b7f2123c9dd0bb63b",
+      "receipt_commit": "de0a32bb3c06389c966280caad69becb08ccfcee",
+      "source_artifact_pins": {
+        "q121": "ea03f7aa4b909f406fccc6c8e7ed246fbe825d72",
+        "candidate": "ad926cf1984a690ca2947439edf8d72a93335da7",
+        "native_elf_sha256": "fdeec1f4d7d8b55d67a7879a189ebbf4f30da4d1e8fd2bf7cc3a3fd4ccd60887",
+        "core_wheel_sha256": "de904ac23f1fe3ccf0dfcd65943d1965d54c61386e3cb71c96f5941cfc3898d2"
+      },
+      "path": "Inherited custody projection through /106",
+      "contract_profile": "Original expected hash and alias census",
+      "data_role": "Custody metadata only",
+      "oracle": "Exact independent delta and canonical full index",
+      "observed": "The 15,991 known originals retain all dispositions. The index contains no path alias for the missing or changed digests.",
+      "level": "REUSE",
+      "exact_receipt_pointers": {
+        "verified_expected_sha256": 15991,
+        "missing_paths": 15988,
+        "changed_paths": 3,
+        "index_paths": 540147,
+        "events_on_known_gaps": 0,
+        "metadata_aliases.repository_metadata_alias_paths": 0,
+        "alias_payload_reads": 0,
+        "independent_looks": 0,
+        "current_owner": "ea03f7aa4b909f406fccc6c8e7ed246fbe825d72"
+      }
+    },
+    "q121-106-ri-offline-distributions": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-packages-modeled-own-match-106.json",
+      "receipt_sha256": "8f35be71bfb7c1926c13d9b1fa00a0f8c97de80201a8ea520ea43d621a958e87",
+      "receipt_commit": "b0177929d4a1342397ff49c4d1e413493f942a7b",
+      "source_artifact_pins": {
+        "q121": "ea03f7aa4b909f406fccc6c8e7ed246fbe825d72",
+        "candidate": "ad926cf1984a690ca2947439edf8d72a93335da7",
+        "native_elf_sha256": "fdeec1f4d7d8b55d67a7879a189ebbf4f30da4d1e8fd2bf7cc3a3fd4ccd60887",
+        "core_wheel_sha256": "de904ac23f1fe3ccf0dfcd65943d1965d54c61386e3cb71c96f5941cfc3898d2"
+      },
+      "path": "Offline distribution inputs and output identity",
+      "contract_profile": "Exact direct and reproducible sdist-derived artifacts",
+      "data_role": "Artifact metadata",
+      "oracle": "Byte identity and exact wheel manifests",
+      "observed": "The three archives match 825 package members. Direct and rebuilt wheel bytes are identical.",
+      "level": "REUSE",
+      "exact_receipt_pointers": {
+        "wheel_bytes_equal": true,
+        "sdist.package_members": 825,
+        "wheel_roles.direct.record_rows": 830,
+        "wheel_roles.rebuilt.record_rows": 830,
+        "cleanup_mounts_inactive": true,
+        "candidate": "ad926cf1984a690ca2947439edf8d72a93335da7",
+        "wheel_roles.direct.artifact.sha256": "de904ac23f1fe3ccf0dfcd65943d1965d54c61386e3cb71c96f5941cfc3898d2"
+      }
+    },
+    "q121-106-ri-installed-consumer-and-native-descriptor": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-modeled-own-match-106.json",
+      "receipt_sha256": "9de04a95765d91847a383d5781cc6937dc3f4455671f4985cbe78fe537cea5f8",
+      "receipt_commit": "0f989b5fba2705e66d2de742a912b275e299571e",
+      "source_artifact_pins": {
+        "q121": "ea03f7aa4b909f406fccc6c8e7ed246fbe825d72",
+        "candidate": "ad926cf1984a690ca2947439edf8d72a93335da7",
+        "native_elf_sha256": "fdeec1f4d7d8b55d67a7879a189ebbf4f30da4d1e8fd2bf7cc3a3fd4ccd60887",
+        "core_wheel_sha256": "de904ac23f1fe3ccf0dfcd65943d1965d54c61386e3cb71c96f5941cfc3898d2"
+      },
+      "path": "Independent installed reporting and native descriptor matrix",
+      "contract_profile": "63 synthetic roles and four installed ABI checks",
+      "data_role": "Synthetic report fixtures and native descriptors",
+      "oracle": "Source-to-installed same cases and explicit mixed capability failure",
+      "observed": "Current ELF is admitted on both wheels. The previous ELF reports the missing capability before session construction.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "source_tests": 63,
+        "roles.direct.installed_synthetic.total": 63,
+        "roles.rebuilt.installed_synthetic.total": 63,
+        "roles.direct.current.opportunity_guard": "BOUNDARY_ACCEPTED",
+        "roles.rebuilt.current.opportunity_guard": "BOUNDARY_ACCEPTED",
+        "roles.direct.predecessor.opportunity_guard": "MISSING_NATIVE_CAPABILITY",
+        "roles.rebuilt.predecessor.opportunity_guard": "MISSING_NATIVE_CAPABILITY",
+        "native_sessions_started": 0,
+        "financial_executions": 0,
+        "checkpoint_reads": 0,
+        "cleanup_mounts_inactive": true,
+        "candidate": "ad926cf1984a690ca2947439edf8d72a93335da7",
+        "source_junit_sha256": "018ca9ddb5bc81d18ce518e925d8c5390ba1a4acc648d929c66e0db33d9884cf",
+        "exact_capability_delta": [
+          "order_modeled_immediate_match_ownership_v1"
+        ]
+      }
     }
   },
   "requirements": [
@@ -4256,7 +4406,8 @@
         "follow-on-conditional-risk",
         "q121-104-ri-campaign-residual",
         "q121-105-ri-synthetic-consumer",
-        "q121-105-ri-installed-consumer"
+        "q121-105-ri-installed-consumer",
+        "q121-106-ri-installed-consumer-and-native-descriptor"
       ],
       "open_items": {
         "owners": [
@@ -6236,7 +6387,10 @@
         "q121-102-ri-current-source-bindings",
         "q121-104-ri-signed-outcome-owner",
         "q121-105-ri-scope-cash-owner",
-        "q121-105-ri-current-source"
+        "q121-105-ri-current-source",
+        "q121-106-ri-modeled-match-owner",
+        "q121-106-ri-current-source",
+        "q121-106-ri-installed-consumer-and-native-descriptor"
       ],
       "open_items": {
         "owners": [
@@ -6515,7 +6669,8 @@
         "follow-on-differential-local-qualification",
         "next-local-acceptance-and-custody",
         "q121-102-ri-custody-recovery-inventory",
-        "q121-105-ri-custody-recovery-inventory"
+        "q121-105-ri-custody-recovery-inventory",
+        "q121-106-ri-custody-recovery-inventory"
       ],
       "open_items": {
         "owners": [
@@ -10147,7 +10302,9 @@
         "q121-101-ri-apf-and-read-side-rollback",
         "q121-105-ri-synthetic-consumer",
         "q121-105-ri-offline-distributions",
-        "q121-105-ri-installed-consumer"
+        "q121-105-ri-installed-consumer",
+        "q121-106-ri-offline-distributions",
+        "q121-106-ri-installed-consumer-and-native-descriptor"
       ],
       "open_items": {
         "owners": [

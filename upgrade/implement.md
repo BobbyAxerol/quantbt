@@ -67931,6 +67931,19 @@ started. Original data, RI-F, affected native runtime and final
 review remain open.
 [Installed /106 receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-own-match-106.json)
 
+**Phase 12 /106 delivery register refresh.** Step 58 rechecked
+216 guide rows, 120 immutable receipts and 707 literal assertions.
+Five new receipts supplement four rows while preserving all
+dispositions and 29 open signoffs. The register pins the /106
+source, offline wheels, installed descriptor and three-role
+synthetic results, and the 540,147-entry custody index. It
+rehashed 124 files with zero staging. The 23 broad owner failures
+retain the matched predecessor disposition. Q121 owns financial
+execution and RI owns consumer coverage. Separate runtime, cold,
+original evidence, RI-F and release gates stay open.
+[Report](../docs/upgrades/ri/ri-full-closure-p12-review-register-106.md) ·
+[Register receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-106.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
