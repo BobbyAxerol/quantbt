@@ -3,7 +3,8 @@ from dataclasses import replace
 import pytest
 
 from quantbt.diagnostics import AccessPolicy, InMemoryEvidenceSource, QuantBTDiagnostics, bind_regime_evidence_source
-from quantbt.diagnostics.apf.errors import EvidenceError
+from quantbt.diagnostics.apf.contracts import EvidenceBudget
+from quantbt.diagnostics.apf.errors import EvidenceError, ResourceLimit
 from quantbt.diagnostics.regime_recovery import SCHEMA
 from quantbt.mode5.dossier.evidence import EvidenceCatalog, Source
 from quantbt.mode5.dossier.records import Record
@@ -110,3 +111,33 @@ def test_missing_grid_and_clock_mismatch_are_explicit(tmp_path):
     data["episodes"][0]["clock"] = "RAW_ONSET"
     with pytest.raises(EvidenceError, match="clock"):
         service.analyze_regime_mechanism(**query(tmp_path, data))
+
+
+def test_aggregate_row_budget_precedes_mark_validation(tmp_path):
+    data = control()
+    data["campaigns"][0]["marks"][0]["price"] = "malformed"
+    rows = len(data["episodes"]) + len(data["campaigns"]) + sum(len(row["marks"]) for row in data["campaigns"])
+    limited = QuantBTDiagnostics(InMemoryEvidenceSource(()), budget=EvidenceBudget(max_rows=rows - 1))
+    request = query(tmp_path, data)
+    with pytest.raises(ResourceLimit, match="recovery observation row budget"):
+        limited.analyze_regime_mechanism(**request)
+    admitted = QuantBTDiagnostics(InMemoryEvidenceSource(()), budget=EvidenceBudget(max_rows=rows))
+    with pytest.raises(EvidenceError, match="price mark"):
+        admitted.analyze_regime_mechanism(**request)
+
+
+def test_recovery_report_byte_budget_preserves_exact_fit(tmp_path):
+    data = control()
+    data["campaigns"] = [
+        dict(id=f"quiet:{index}", origin_ns=30, available_ns=30, source=f"chưa có mark:{index}", marks=[], terminal=None)
+        for index in range(12)
+    ]
+    request = query(tmp_path, data)
+    expected = QuantBTDiagnostics(InMemoryEvidenceSource(())).analyze_regime_mechanism(**request)
+    report_bytes = len(expected.payload.encode("utf-8"))
+    assert (tmp_path / "recovery.json").stat().st_size < report_bytes
+    limited = QuantBTDiagnostics(InMemoryEvidenceSource(()), budget=EvidenceBudget(max_total_bytes=report_bytes - 1))
+    with pytest.raises(ResourceLimit, match="recovery cohort report byte budget"):
+        limited.analyze_regime_mechanism(**request)
+    exact = QuantBTDiagnostics(InMemoryEvidenceSource(()), budget=EvidenceBudget(max_total_bytes=report_bytes))
+    assert exact.analyze_regime_mechanism(**request) == expected

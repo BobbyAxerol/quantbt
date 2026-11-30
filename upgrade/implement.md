@@ -65745,6 +65745,26 @@ and live workload parity retain their evidence and authorization gates.
 [Existing cross-fit qualification](../docs/upgrades/ri/ri-full-closure-p06-crossfit.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-crossfit-inactive-deletions-111.json)
 
+**Phase 9 recovery cohort budget source exit on /118.** Steps
+41 and 45 verify the public RI-05 recovery route under a finite
+row and output budget. Aggregate roster length is checked before
+per-mark validation. The canonical payload is refused before
+retention when it exceeds the declared total-byte cap. Two scoped
+budget failures become nine passing cases. A 1,347-row control
+retains its 116,616-byte report. A sparse 81,402-byte report fails
+below exact fit and preserves its full identity at exact fit.
+
+RI owns this reader and Q121 owns the parallel /119 producer.
+The original broader baseline stopped at native pair planning and
+its failure remains retained. The scoped source check covers
+synthetic and pure competing-terminal inputs. It leaves exact
+installed qualification and original campaign/observer gates open.
+Cleanup rehashed 34 pins and recovered 286,720 tmpfs bytes.
+[Recovery guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05) ·
+[Runtime guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10) ·
+[Report](../docs/upgrades/ri/ri-recovery-cohort-budget-118.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-recovery-cohort-budget-118.json)
+
 <a id="ri-full-closure-p10"></a>
 #### Phase 10 — RI-11 installed dossiers, six pilots and independent usability
 

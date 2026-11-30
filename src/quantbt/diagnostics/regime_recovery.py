@@ -3,6 +3,7 @@
 from collections import Counter
 from math import fsum
 
+from quantbt.mode5.diagnostics.identity import canonical
 from quantbt.mode5.dossier.records import Record
 
 from .apf.contracts import integer, number, text
@@ -81,11 +82,10 @@ def _age(episodes, plan, cutoff):
 
 
 def _campaign(row, plan, witness):
-    _fields(row, _CAMPAIGN)
     text(row["id"], "campaign identity")
     text(row["source"], "campaign source")
     start = integer(row["origin_ns"])
-    if not _times(start, row["available_ns"], witness) or type(row["marks"]) is not list:
+    if not _times(start, row["available_ns"], witness):
         raise EvidenceError("campaign origin or mark roster is unavailable")
     prior, observed_ids = start - 1, set()
     for mark in row["marks"]:
@@ -186,27 +186,36 @@ def read_recovery_cohort(*, catalog, evidence_ref, access, as_known_ns, budget):
         raise EvidenceError("recovery registration, clock or grid is inconsistent")
     if type(episodes) is not list or type(campaigns) is not list:
         raise EvidenceError("explicit episode and campaign rosters required")
-    if len(episodes) + len(campaigns) > budget.max_rows:
+    count = len(episodes) + len(campaigns)
+    if count > budget.max_rows:
         raise ResourceLimit("recovery cohort row budget exceeded")
+    for campaign in campaigns:
+        _fields(campaign, _CAMPAIGN)
+        marks = campaign["marks"]
+        if type(marks) is not list:
+            raise EvidenceError("campaign origin or mark roster is unavailable")
+        count += len(marks)
+        if count > budget.max_rows:
+            raise ResourceLimit("recovery observation row budget exceeded")
+
     episode_roster = _episodes(episodes, plan, witness)
     rows, identities = [], set()
-    count = len(episodes) + len(campaigns)
     for campaign in campaigns:
         _campaign(campaign, plan, witness)
         key = campaign["id"]
         if key in identities:
             raise EvidenceError("duplicate registered recovery campaign")
         identities.add(key)
-        count += len(campaign["marks"])
-        if count > budget.max_rows:
-            raise ResourceLimit("recovery observation row budget exceeded")
         if campaign["available_ns"] <= cutoff:
             rows.append(_recover(campaign, plan, witness, cutoff))
     states = Counter(row["net_cash"]["status"] for row in rows)
     recovered = states["RECOVERED"]
     unresolved = sum(states[name] for name in ("PENDING", "RIGHT_CENSORED", "MISSING_MARK"))
-    return Record.of(dict(schema="quantbt.ri.recovery_cohort_report.v1", cutoff_ns=cutoff, definition=plan,
+    payload = canonical(dict(schema="quantbt.ri.recovery_cohort_report.v1", cutoff_ns=cutoff, definition=plan,
         source_ref=evidence_ref, source_witness_id=witness.identity, reference=_age(episode_roster, plan, cutoff),
         campaigns=rows, net_cash_counts=dict(states), recovery_fraction_bounds=[
             recovered/len(rows), (recovered+unresolved)/len(rows)] if rows else None,
         interpretation=dict(status="ABSTAINED", reason="DESCRIPTIVE_COHORT_WITHOUT_POLICY_COMPARATOR")))
+    if len(payload.encode("utf-8")) > budget.max_total_bytes:
+        raise ResourceLimit("recovery cohort report byte budget exceeded")
+    return Record(payload)
