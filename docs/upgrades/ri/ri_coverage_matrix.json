@@ -3156,6 +3156,44 @@
         "cleanup.remaining_scratch_bytes": 0,
         "holdout_looks": 0
       }
+    },
+    "q121-99-ri-installed-growth-transfer-parquet": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-transfer-fx-99.json",
+      "receipt_sha256": "a7fec67dfe4250b269c627d3834b07df84e0c313d8c13459ba9cf336b98f17fa",
+      "receipt_commit": "99a354f",
+      "source_artifact_pins": {
+        "candidate": "2fbb3577e5079c97bee278cd56e6081ae99469ff",
+        "q121": "2e93c71b02c237f56b262c8153584aa3e17d4813",
+        "core_wheels": {
+          "wheel": "a875ca45e2718bbaee8787c5bc762d752aacea0b293719ff93b0223f8615cca8",
+          "sdist-wheel": "a875ca45e2718bbaee8787c5bc762d752aacea0b293719ff93b0223f8615cca8"
+        },
+        "native_elf": "eea191cfdfa4d54ba3fbde4e7a93783b331fe83e2d1a8cd73f0762621e2c306c"
+      },
+      "path": "QuantBTDiagnostics Quick, native transfer and APF public report and Parquet export on local offline packages",
+      "contract_profile": "Exact RI /99 paths under hard opening states, registered synthetic amount/fee clocks and canonical fixed APF output",
+      "data_role": "Synthetic regression and archived synthetic predecessor controls",
+      "oracle": "Literal selected interval growth, causal missing/terminal controls, owner native receipts and frozen APF report/index parity",
+      "observed": "Both installed roles matched source and native witnesses. Parquet round trip passed on source and both wheels.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "EXACT_OFFLINE_INSTALLED_ROLES_AND_PARQUET_QUALIFIED",
+        "candidate": "2fbb3577e5079c97bee278cd56e6081ae99469ff",
+        "roles.wheel.ri_tests.cases": 276,
+        "roles.sdist-wheel.ri_tests.cases": 276,
+        "roles.wheel.q121_tests.cases": 37,
+        "roles.sdist-wheel.q121_tests.cases": 37,
+        "roles.wheel.cold_restores": 8,
+        "roles.sdist-wheel.cold_restores": 8,
+        "roles.source.parquet.cases": 1,
+        "roles.wheel.parquet.cases": 1,
+        "roles.sdist-wheel.parquet.cases": 1,
+        "apf_parity.report_sha256": "70a40af17000653eb6e873acd3646bafa72884cc3617b6f26331e11963dffe1a",
+        "apf_parity.indices_sha256": "676bd70a4b74325ee0ee1c9e66a14165efd38dbf02f808702789c7988c21398e",
+        "scratch_empty": true,
+        "scratch_unmounted": true,
+        "holdout_looks": 0
+      }
     }
   },
   "requirements": [
@@ -3695,7 +3733,8 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "quick-canonical-flow-fx",
-        "ri-04-selected-interval-growth-source"
+        "ri-04-selected-interval-growth-source",
+        "q121-99-ri-installed-growth-transfer-parquet"
       ],
       "open_items": {
         "owners": [
@@ -3708,7 +3747,8 @@
           "ri-04-quick-report"
         ],
         "quick_economics_scope": "Canonical explicit flows, reporting FX and terminal/recap account cohorts qualify. Additional scope and population controls remain open.",
-        "selected_interval_growth_source_scope": "Explicit Quick output qualifies the literal hard-state case and its terminal, stale FX and recapitalization controls. Installed qualification and broader population profiles remain open."
+        "selected_interval_growth_source_scope": "Explicit Quick output qualifies the literal hard-state case and its terminal, stale FX and recapitalization controls.",
+        "q121_99_installed_scope": "Both exact installed wheels repeat the literal selected-growth tests. Broader populations and original producer profiles remain open."
       }
     },
     {
@@ -9441,7 +9481,8 @@
         "q121-94-ri-catalog-full-core-roster",
         "q121-94-ri-apf-index-budget",
         "q121-95-ri-installed-depth-apf",
-        "q121-96-ri-installed-percentile"
+        "q121-96-ri-installed-percentile",
+        "q121-99-ri-installed-growth-transfer-parquet"
       ],
       "open_items": {
         "owners": [
@@ -9469,7 +9510,8 @@
         "catalog_core_roster_scope": "The 209-case source and both offline core rosters qualify on the catalog successor. Exact native and full public workload admission retain their own gates.",
         "apf_index_budget_scope": "Qualified on the named local source path. Installed and broader workload evidence remain open.",
         "installed_apf_index_scope": "The exact APF byte cap, report parity and optional Parquet export qualify in both offline distributions. Broader current public workloads remain open.",
-        "installed_percentile_budget_scope": "Exact byte limits qualify for registered sparse, missing and delayed percentile histories. Broader provider populations and workload resource limits remain open."
+        "installed_percentile_budget_scope": "Exact byte limits qualify for registered sparse, missing and delayed percentile histories. Broader provider populations and workload resource limits remain open.",
+        "q121_99_installed_scope": "Canonical APF report and index identities, with Parquet export on all three roles. Wider benchmark, retention and workload scope remain open."
       },
       "guide_gate": "P1"
     },
@@ -9672,7 +9714,8 @@
         "q121-91-owned-amendment-preflight",
         "q121-92-recorded-filled-terminal-frontier",
         "q121-93-modeled-immediate-match-frontier",
-        "q121-94-depth-quote-fok-residual"
+        "q121-94-depth-quote-fok-residual",
+        "q121-99-ri-installed-growth-transfer-parquet"
       ],
       "open_items": {
         "owners": [
@@ -9694,7 +9737,8 @@
         "q121_91_amendment_scope": "V6 preflight preserves the named path and admits the qualified amendment. Broader actual producer paths and independent final review remain open.",
         "q121_92_filled_terminal_scope": "Both recorded routes bind exact native chronological capability. Coarse history without original authority and independent review remain open.",
         "q121_93_modeled_immediate_scope": "Modeled arrival routes use exact capability admission alongside recorded and no-order compatibility. Broader actual producer paths and independent review remain open.",
-        "q121_94_depth_quote_scope": "Both quote units have exact installed depth admission controls. Broader native depth economies and independent review remain open."
+        "q121_94_depth_quote_scope": "Both quote units have exact installed depth admission controls. Broader native depth economies and independent review remain open.",
+        "q121_99_installed_scope": "The installed Quick and APF witness routes and exact Q121 transfer/receipt oracles are scoped. Broad producer and independent final review remain open."
       },
       "guide_gate": "P1",
       "ri01_evidence_refs": [

@@ -67448,6 +67448,34 @@ originals, independent review and 29 release signoffs stay open.
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-transfer-fx-99.json) ·
 [Storage recovery](../docs/upgrades/ri/ri-full-closure-storage-recovery-99.md)
 
+<a id="ri-full-closure-p12-review-register-99"></a>
+**Phase 12 /99 delivery register admission.** Continue step 58.
+Read the guide checklist and reconcile every requirement ID,
+accepted receipt hash, literal pointer, current installed tuple
+and inherited ownership against the previous register. Attach
+the selected-growth, APF and output-to-verdict witnesses only to
+their tested scopes. Recheck custody and confirmation bindings.
+One read-only worker, 90 seconds, 384 MiB RSS, 1 MiB retained,
+5 GiB filesystem reserve and zero scratch. RI owns the register.
+Q121, WFO, portfolio, evidence custodians and the independent
+reviewer retain their respective approval gates.
+[Guide decisions](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+[Prior register](../docs/upgrades/ri/ri-full-closure-p12-review-register-95.md)
+
+**Phase 12 /99 delivery register exit.** Reconciled 216 guide
+rows, 100 exact receipts, 526 assertions and 29 open signoffs.
+The new installed evidence supports the scoped `MET-03`,
+`V12-59` and `V12-64` claims. All 89 stable retained files
+and the final verifier transcript were checked. The initial audit
+rejected a self-hashed open log, whose closed hash is now pinned
+separately without modifying the installed receipt. Verification
+left zero scratch. Custody retains 15,988 missing and three
+changed originals. RI-F still has ten unfilled external bindings
+and zero reads or looks. Final acceptance requires mandatory
+originals, signoffs, and separate CI, merge and release approvals.
+[Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-99.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-99.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
