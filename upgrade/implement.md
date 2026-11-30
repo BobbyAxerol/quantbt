@@ -68133,6 +68133,17 @@ Original and runtime coverage, independent review and delivery remain
 open.
 [Installed /108 receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-cumulative-working-correction-108.json)
 
+**Phase 12 /108 delivery register exit.** Step 58 verifies 216
+guide rows, 132 receipts and 817 literal assertions. Five receipts
+extend four requirements and preserve every classification and all
+29 open delivery signoffs. The audit binds 66 legacy receipt blobs
+with no declared receipt commit and the separately committed
+`current-controls` receipt. Prior matrix entries are preserved.
+Cleanup verified 129 pins and left zero staging. The final original,
+runtime, independent and delivery gates remain open.
+[Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-108.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-108.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now

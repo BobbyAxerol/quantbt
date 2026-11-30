@@ -3960,6 +3960,146 @@
           "order_recorded_cumulative_confirmation_v1"
         ]
       }
+    },
+    "q121-108-ri-owner": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-working-correction-108.json",
+      "receipt_sha256": "4c189780d95306a323f019ecf4b1914e7854ec1b33c769ec8c991c16c8e906b1",
+      "receipt_commit": "6b38a7440698cfcf09f89a268c7bb3fa6a24d878",
+      "source_artifact_pins": {
+        "q121": "d0c44df61c159d778f53349b2227f4ab62b96016",
+        "candidate": "3e10762ecb58c77dd26f0faa843adbcd4d7f2269",
+        "native_elf_sha256": "b0d50020159ec9319279e2230d44aaf8c8d71f6baaaea5f8acbd350f9d14dd86",
+        "core_wheel_sha256": "faaa4eb0d56ed97e097491665d24dc4bbe622c340cd2c0d4a8bf7ce59a390112"
+      },
+      "path": "Working recorded correction and reserves",
+      "contract_profile": "Stored Q121 source, checkpoint and three artifact rosters",
+      "data_role": "Synthetic producer evidence",
+      "oracle": "Exact predecessor ID set and claim-specific retained packets",
+      "observed": "Each role passes all 230 predecessor IDs and all 18 failure IDs in its 377-case roster. Six producer checkpoint receipts remain bound.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "predecessor_qualification.all_previous_case_ids_on_each_current_role": 230,
+        "predecessor_qualification.red_ids_passing_on_each_current_role": 18,
+        "tests.direct-wheel": 377,
+        "tests.qualified-source": 377,
+        "tests.sdist-wheel": 377,
+        "cold_packet_readback.predecessor-terminal.physical_suffix": 0,
+        "cold_packet_readback.linear-isolated.physical_suffix": 3,
+        "cold_packet_readback.linear-cross.physical_suffix": 3,
+        "new_financial_executions": 0
+      }
+    },
+    "q121-108-ri-custody": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-108.json",
+      "receipt_sha256": "c15bcd2338c8b6f67e84bce564efa98a0eb0fe53cdb893d10d2572e52bc00475",
+      "receipt_commit": "7da971ad14f413a1b000ed80ae681aac5225c669",
+      "source_artifact_pins": {
+        "q121": "d0c44df61c159d778f53349b2227f4ab62b96016",
+        "candidate": "3e10762ecb58c77dd26f0faa843adbcd4d7f2269",
+        "native_elf_sha256": "b0d50020159ec9319279e2230d44aaf8c8d71f6baaaea5f8acbd350f9d14dd86",
+        "core_wheel_sha256": "faaa4eb0d56ed97e097491665d24dc4bbe622c340cd2c0d4a8bf7ce59a390112"
+      },
+      "path": "Original custody continuity through /108",
+      "contract_profile": "Expected digest and repository alias census",
+      "data_role": "Custody metadata",
+      "oracle": "Exact successor delta, original digest and alternate index projection",
+      "observed": "All inherited dispositions are preserved. The index supplies zero candidate alias paths.",
+      "level": "REUSE",
+      "exact_receipt_pointers": {
+        "index_paths": 540390,
+        "missing_paths": 15988,
+        "changed_paths": 3,
+        "recovered_paths": 0,
+        "events_on_known_gaps": 0,
+        "metadata_aliases.repository_metadata_alias_paths": 0,
+        "alias_payload_reads": 0
+      }
+    },
+    "q121-108-ri-static": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-static-cumulative-working-correction-108.json",
+      "receipt_sha256": "57fcf76e8796a2dc47fdd26e7d4dd0898345e08dd11598b563f02eebe2678d95",
+      "receipt_commit": "fc149e55db8a2d3fa0f84c443609c5bef9f58956",
+      "source_artifact_pins": {
+        "q121": "d0c44df61c159d778f53349b2227f4ab62b96016",
+        "candidate": "3e10762ecb58c77dd26f0faa843adbcd4d7f2269",
+        "native_elf_sha256": "b0d50020159ec9319279e2230d44aaf8c8d71f6baaaea5f8acbd350f9d14dd86",
+        "core_wheel_sha256": "faaa4eb0d56ed97e097491665d24dc4bbe622c340cd2c0d4a8bf7ce59a390112"
+      },
+      "path": "Composed /108 source, Git and plan",
+      "contract_profile": "Exact two parents and retained source pack",
+      "data_role": "Committed source and static archive",
+      "oracle": "Exact pack reconstruction, shared ledger digest and qualified links",
+      "observed": "827 source input identities and all six changed Rust paths match the admitted boundary.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "candidate": "3e10762ecb58c77dd26f0faa843adbcd4d7f2269",
+        "source_files": 827,
+        "materialized_source_trees": 0,
+        "links.local_links": 5726,
+        "links.markdown_anchors": 1866,
+        "cleanup.mount_inactive": true
+      }
+    },
+    "q121-108-ri-package": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-packages-cumulative-working-correction-108.json",
+      "receipt_sha256": "355ca44583c5c63590105ed96c015c4dd31c19d939dcf3e057dab147492dfd23",
+      "receipt_commit": "cf8d590fa272663dc6fa70cdd87ae5933b23c5db",
+      "source_artifact_pins": {
+        "q121": "d0c44df61c159d778f53349b2227f4ab62b96016",
+        "candidate": "3e10762ecb58c77dd26f0faa843adbcd4d7f2269",
+        "native_elf_sha256": "b0d50020159ec9319279e2230d44aaf8c8d71f6baaaea5f8acbd350f9d14dd86",
+        "core_wheel_sha256": "faaa4eb0d56ed97e097491665d24dc4bbe622c340cd2c0d4a8bf7ce59a390112"
+      },
+      "path": "Offline exact sdist and both wheels",
+      "contract_profile": "825 source members and 830 RECORD rows",
+      "data_role": "Deterministic artifact metadata",
+      "oracle": "Source, direct and sdist-derived contents and APF import hash agreement",
+      "observed": "Both wheels are byte-identical. APF retains /106 runtime scope and all observed module hashes.",
+      "level": "REUSE",
+      "exact_receipt_pointers": {
+        "sdist.package_members": 825,
+        "wheel_roles.direct.record_rows": 830,
+        "wheel_roles.rebuilt.record_rows": 830,
+        "wheel_bytes_equal": true,
+        "apf_previous_receipt_source_check.per_role.source.parquet.changed_files": [],
+        "apf_previous_receipt_source_check.per_role.source.report_and_response.changed_files": [],
+        "apf_previous_receipt_source_check.new_runtime": false,
+        "cleanup_mounts_inactive": true
+      }
+    },
+    "q121-108-ri-installed": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-cumulative-working-correction-108.json",
+      "receipt_sha256": "05f03564ed0e1290afbe865b35c6e32edc74058083ad136b4dd7527f29c0cbb7",
+      "receipt_commit": "d1d3bf142e483a47f628bf083bef45a94304b6ab",
+      "source_artifact_pins": {
+        "q121": "d0c44df61c159d778f53349b2227f4ab62b96016",
+        "candidate": "3e10762ecb58c77dd26f0faa843adbcd4d7f2269",
+        "native_elf_sha256": "b0d50020159ec9319279e2230d44aaf8c8d71f6baaaea5f8acbd350f9d14dd86",
+        "core_wheel_sha256": "faaa4eb0d56ed97e097491665d24dc4bbe622c340cd2c0d4a8bf7ce59a390112"
+      },
+      "path": "Current RI installed core and native capability",
+      "contract_profile": "83 synthetic cases per role and four descriptor combinations",
+      "data_role": "Synthetic and descriptor only",
+      "oracle": "Same exact source/installed roster and prior/working capability outcome",
+      "observed": "Current native passes and /107 native is refused by the new capability on both wheels.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "source_tests": 83,
+        "source_imports": 453,
+        "roles.direct.installed_synthetic.total": 83,
+        "roles.rebuilt.installed_synthetic.total": 83,
+        "roles.direct.current.recorded_working_correction_guard": "BOUNDARY_ACCEPTED",
+        "roles.rebuilt.current.recorded_working_correction_guard": "BOUNDARY_ACCEPTED",
+        "roles.direct.predecessor.recorded_working_correction_guard": "MISSING_NATIVE_CAPABILITY",
+        "roles.rebuilt.predecessor.recorded_working_correction_guard": "MISSING_NATIVE_CAPABILITY",
+        "native_sessions_started": 0,
+        "financial_executions": 0,
+        "checkpoint_reads": 0,
+        "cleanup_mounts_inactive": true,
+        "exact_capability_delta": [
+          "order_recorded_cumulative_working_correction_v1"
+        ]
+      }
     }
   },
   "requirements": [
@@ -4611,7 +4751,8 @@
         "q121-105-ri-synthetic-consumer",
         "q121-105-ri-installed-consumer",
         "q121-106-ri-installed-consumer-and-native-descriptor",
-        "q121-107-ri-installed-consumer-and-recorded-abi"
+        "q121-107-ri-installed-consumer-and-recorded-abi",
+        "q121-108-ri-installed"
       ],
       "open_items": {
         "owners": [
@@ -6597,7 +6738,10 @@
         "q121-106-ri-installed-consumer-and-native-descriptor",
         "q121-107-ri-recorded-confirmation-owner",
         "q121-107-ri-current-source",
-        "q121-107-ri-installed-consumer-and-recorded-abi"
+        "q121-107-ri-installed-consumer-and-recorded-abi",
+        "q121-108-ri-owner",
+        "q121-108-ri-static",
+        "q121-108-ri-installed"
       ],
       "open_items": {
         "owners": [
@@ -6878,7 +7022,9 @@
         "q121-102-ri-custody-recovery-inventory",
         "q121-105-ri-custody-recovery-inventory",
         "q121-106-ri-custody-recovery-inventory",
-        "q121-107-ri-original-custody"
+        "q121-107-ri-original-custody",
+        "q121-108-ri-owner",
+        "q121-108-ri-custody"
       ],
       "open_items": {
         "owners": [
@@ -10516,7 +10662,10 @@
         "q121-106-ri-apf-parquet",
         "q121-106-ri-apf-response-rollback",
         "q121-107-ri-offline-distributions",
-        "q121-107-ri-installed-consumer-and-recorded-abi"
+        "q121-107-ri-installed-consumer-and-recorded-abi",
+        "q121-108-ri-static",
+        "q121-108-ri-package",
+        "q121-108-ri-installed"
       ],
       "open_items": {
         "owners": [
