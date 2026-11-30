@@ -1,0 +1,66 @@
+{
+  "base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "candidate_parent": "0989008fa530af1b3ffdc141a0be1ea63e918419",
+  "cleanup": {
+    "host_pids_checked": 171,
+    "observed_free_bytes_delta": 28532736,
+    "observed_free_inodes_delta": 23,
+    "protected_files": 50,
+    "scratch_absent": true,
+    "status": "PASS"
+  },
+  "evidence_root": "upgrade/local/oma-06-08-goal/oma-06/attempt-6",
+  "literals": {
+    "actual_fills": [
+      [
+        10,
+        100,
+        10
+      ],
+      [
+        20,
+        100,
+        5
+      ]
+    ],
+    "client_prefix_equal": true,
+    "minute_ns": 60000000000,
+    "mutated_fills": [
+      [
+        10,
+        100,
+        5
+      ]
+    ],
+    "publication_offset_ns": 20,
+    "response_offset_ns": 22,
+    "submit_offset_ns": 2,
+    "volumes": [
+      100,
+      0
+    ]
+  },
+  "measured_seconds": 16.09,
+  "native": {
+    "elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+    "path": ".maturin/q121-16-8/attempt-002/recorded-spot-reduction-group-112/native48/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "afb5564f019a0cf250d7dd4d98983827c9c9fbee2dd41ce689162f372ce01cc8"
+  },
+  "passed": 371,
+  "peak_rss_bytes": 224002048,
+  "phase": "OMA-06",
+  "schema": "quantbt.oma.source-slice.v1",
+  "seals": {
+    "admission.json": "f95a9c1073f7dbb570111a6c0b1426351ba3e3f7c10a89817df9a0a7319ad14b",
+    "cleanup.json": "e763b125382bfd0fddf51b0b756b8f061de55949bc04622b61945a67930e2bd9",
+    "journal.jsonl": "4223026eba6194961fd9fa584fb5bd0511a1e53e1a66f9231108004bde2b0fdb",
+    "nodes.json": "95e9dd7b762f55ce77f1bf21e13a91d88292a2b5fef13739a5f3614efa1fc2a2",
+    "source.log": "f6960525d7072813baa4459d1242077c9d1fa2bf00b76c7325ca1bd4d6943330",
+    "source.xml": "391f122ffc0a49cd26231cb652e2f3e23c0cab6bde3483df959ca87948484681"
+  },
+  "siblings": {
+    "Q121": "5a850c09368c3005a6bad65a9d25866de9192b78",
+    "RI": "6d532cae01898a09ff10ab85e7c62ad00895a4f0"
+  },
+  "status": "SOURCE_PASS_BOUNDED_MINUTE_RECEIPT_PRIVACY"
+}

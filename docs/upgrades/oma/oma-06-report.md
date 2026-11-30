@@ -73,3 +73,23 @@ observed +179,666,944 free bytes. This qualifies the current trigger and
 continuation slice while OMA-06 remains open. Q121's concurrent `/120` change
 owns detached funding and transfer receipt authority. RI's `68854bd` owns
 custody. Neither touched the files for this slice. [Installed receipt](oma-06-trigger-installed.json)
+
+## Client privacy at modeled minute close
+
+The existing `bar_conditional` liquidity producer publishes the declared
+minute-close reference. The independent timer at close plus two nanoseconds
+submits the same five-lot sell with either first-minute modeled volume 100
+or 0. The two callbacks have identical knowledge prefixes before fill
+publication, including position/cash observations, delivered order reports
+and known liquidity. Synchronous submit returns no business outcome and
+leaves the same client-known balance. Native accepts the sell when the
+hidden first fill supplied base and rejects it in the zero-volume arm.
+Both dispositions arrive at close plus 22 nanoseconds. The funded sell
+fills only at the next minute close with five eligible lots. This qualifies
+the declared close-capacity boundary. Intraminute paths and grouped
+publication have their own evidence gates.
+
+The source lane passed 371 nodes across the new privacy oracle, native depth
+and request contracts and OMA-06 trigger/continuation tests. Cleanup checked
+171 host processes and 50 protected files with +28,532,736 available bytes.
+[Source and cleanup receipt](oma-06-minute-feedback-source.json)
