@@ -61547,6 +61547,14 @@ and cash/holds. Two grouped-failure controls preserved the committed prefix.
 Cleanup rehashed 72 protected files and observed +185,159,680 available bytes.
 [Exact foundation receipt](../docs/upgrades/oma/oma-06-08-baseline-112.json).
 
+**OMA-06 scoped exit.** The native delivery candidate on the `/112` base and
+both core roles passed 869 unique tests per role, including the added deadline
+continuation. Existing default, literal conditional admission, explicit
+sequential/sealed publication and cold restore passed. The exact predecessor
+retained its default and refused opt-in delivery before owner construction.
+Fully qualified venue-native registration and full lower-bar paths retain
+their named authority and producer gates. [Phase receipt](../docs/upgrades/oma/oma-06-closeout.json)
+
 **Approval boundary.** Keep producer `/112`. Q121 `/119`, its in-progress
 `/120` and RI's corresponding readback are coordination inputs. The package
 proposes 19 hours, one sequential worker, 2 GiB test RSS, 4 GiB offline build
@@ -61565,9 +61573,11 @@ consumers and rollback before changes and commits. Apply the
 <a id="oma-06"></a>
 #### OMA-06 — Conditional lifecycle and feedback
 
-**Status.** APPROVED / IN_PROGRESS under the three-phase goal, with the
-`/112` baseline sealed. Working scope starts with named synthetic native and
-client algorithm routes and retains the per-tuple capability checks.
+**Status.** `COMPLETE_SCOPED_WITH_DEFERRED_EVIDENCE` under the three-phase
+goal. The OMA native candidate on `/112` and both installed core wheel roles
+passed the conditional entry, clocks, receipt and continuation scope below.
+The [phase report](../docs/upgrades/oma/oma-06-report.md#oma-06-scoped-exit-and-handoff)
+records all seven dispositions, remaining owner gates and rollback.
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and
@@ -61645,8 +61655,9 @@ failed receipts.
 <a id="oma-07"></a>
 #### OMA-07 — Matching and market constraints
 
-**Status.** APPROVED / WAITING_FOR_DEPENDENCIES. Starts after the OMA-06 exit
-and matching producer checks recorded by the approved package.
+**Status.** `APPROVED / ENTRY_REVIEW`. The OMA-06 scoped exit is recorded.
+Verify the applicable matching producer receipts, profile inputs and affected
+regression roster under the already approved goal before execution.
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and

@@ -143,6 +143,34 @@ def test_trailing_high_water_and_pending_owner_survive_cold_restore():
     assert_finances(resumed, quote=20020, base=0)
 
 
+def test_trailing_deadline_survives_cold_restore_without_an_executable_child():
+    policy = AlgorithmTrailing(source="last", distance=TrailingDistance(kind="ticks", value=5))
+    spec = task(policy, place=template(style="market", price_ticks=None), locus="native", deadline_at=6)
+    entry = opportunity(1, 3, 5)
+    seen = (observation(1, 4, 100), observation(2, 5, 110))
+    prefix = request(spec, opportunities=(entry,), observations=seen)
+    later = request(spec, opportunities=(entry, opportunity(2, 8, 5, side=-1, price=104)),
+                    observations=(*seen, observation(3, 7, 105)))
+    root = FinancialExecutionRequestV1(financial=audited(replace(prefix, as_of=5, carry_bundle=CarryBundle(()))))
+    full = FinancialExecutionRequestV1(financial=audited(replace(later, carry_bundle=CarryBundle(()))))
+    with NativeFinancialStreamSessionV2(root) as owner:
+        _advance(owner)
+        checkpoint = owner.checkpoint(caller_schema=CALLER_SCHEMA, caller_state=CALLER_BYTES)
+    owner, caller = NativeFinancialStreamSessionV2.restore(root, checkpoint,
+        expected_sha256=sha256(checkpoint).hexdigest(), caller_schema=CALLER_SCHEMA)
+    with owner:
+        assert caller == CALLER_BYTES
+        owner.append(full, expected_generation=0)
+        _advance(owner)
+        resumed = owner.result(finalize=True)
+        assert owner.continuation_work()["physical_suffix"].original_nonzero_fills == 0
+    one_shot = run(later)
+    assert commands(resumed) == commands(one_shot)
+    assert fills(resumed) == fills(one_shot)
+    assert fills(resumed, side=-1) == []
+    assert_finances(resumed, quote=19500, base=5)
+
+
 class RecordClientFillKnowledge:
     def __init__(self):
         self.fills = []

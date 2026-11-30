@@ -235,3 +235,41 @@ The source lane passed 135 nodes, including the venue-policy scope controls
 and effective-definition regressions. Two failed fixture attempts remain
 sealed. Cleanup rechecked 644 files and 178 host processes and observed
 +28,553,216 available bytes. [Source and cleanup receipt](oma-06-arrival-revalidation-source.json)
+
+## OMA-06 scoped exit and handoff
+
+**Status.** `COMPLETE_SCOPED_WITH_DEFERRED_EVIDENCE` on the approved local
+Q121 `/112` base and the OMA feedback native candidate. Source, the direct
+core wheel and the sdist-derived core wheel each passed the same 868-node
+regression plus four focused continuation nodes, 869 unique tests per role.
+The extra trailing case carries a clock-5 checkpoint through deadline 6.
+The clock-7 cross and clock-8 quote create zero suffix fills and leave the
+actual five lots and 19,500 quote intact. Its exact one-shot run agrees.
+All 21 lane scratch inventories are discharged. The retained evidence used
+36,675,584 bytes before publication, within the 128 MiB phase ceiling.
+[Phase closeout and artifact identity](oma-06-closeout.json)
+
+| WP | Qualified scope and exit evidence |
+| --- | --- |
+| W1, TRG-01/02/03 | Public synthetic client registration versus ordinary GTC, modeled native attached control and exact venue-service guards through the existing resolver. Two exact registration profiles remain owner-gated below. |
+| W2, TRG-05/08 and CLK-02 | Bound source and actor, positive exact ticks, touch/cross/expiry, stale/missing/wrong-role controls, trailing high-water and private-prefix invariance. |
+| W3, TRG-04/06 and EX1-07 | Condition-to-arrival lifecycle, original limit and amount, insufficient available cash, concurrent definition revision, ordinary GTC control and eligible later match. |
+| W4, TRG-07 and EX1-03 | Retransmission before ACK and conflicting ID preservation, unchanged actual history, bounded native slicing/chase and cancel-pending budget controls in the same regression. Unknown received state keeps the original commitment until an eligible receipt or terminal reconciliation. |
+| W5, TRG-08 | Original and suffix identities through cold checkpoint, expired and active trailing controls, native producer origin, checkpoint policy binding and typed predecessor refusal. |
+| W6, CLK-02…07 and EX1-03/07 | Declared modeled close capacity and an explicit synthetic event-tape suffix, including separate signal-ready, arrival and receipt clocks, private-volume mutation and actual delayed admission/rejection. Full lower-bar path generation remains gated below. |
+| W7, COR-12 and SDK-04 | Three same-clock sequential observations versus one sealed observation, later receive-clock isolation, callback commands, one-shot and cold resume. Seven fresh sessions per mode under identical audit retention produced three actual fills each. Median wall time was 45.83 ms legacy, 42.06 ms sequential and 44.47 ms sealed on this tiny workload. This records conformance and cost for the fixed tape. |
+
+| Open item | Status, owner and closing evidence |
+| --- | --- |
+| `OMA-06/registration/okx-exact-channel` | `BLOCKED_PROFILE/DATA`. OMA profile and Q121 producer owners need exact account/product and effective-revision evidence for standalone versus hedge-open registration. Close `OMA:TRG-02` with independent before/after holds, mode and child disposition on the selected channels. |
+| `OMA-06/registration/binance-exact-service` | `BLOCKED_PROFILE/DATA`. OMA profile and Q121 producer owners need exact service/source authority. Close `OMA:TRG-03` with the same underfunded request across the named Basic Stop and Conditional channels including registration, hold and child readback. |
+| `OMA-06/activation/venue-resize` | `BLOCKED_PROFILE/DATA`. OMA and Q121 need a qualified actual-size and native resize/retry mapping per venue and product. Close the exact subclaim of `OMA:TRG-06/07` by matching requested, normalized, accepted and actual values under asset/definition mutations. |
+| `OMA-06/w6/full-minute-path` | `BLOCKED_SOURCE`. Q121 owns the eligible producer and OMA owns the declared path, source roles and schedule. Close on the applicable OMA-07/08/11 route with synthetic path/volume/ambiguity, installed callbacks and pending publication restore. |
+| `OMA-06/feedback/parallel-owner` | `DEFERRED_INTEGRATION`. The latest read-only audit sees Q121 terminal-feedback `/121` at `c9c170f` and RI readback at `21e2e83`. Q121 retains producer ownership and RI retains archive projection. An authorized candidate integration requires rerunning exact detached receipt/cutoff, restore and consumer tests at the combined identity. |
+
+The phase delivers the declared conditional scope, including the report and
+physical provenance boundaries above. The approved matching phase can enter
+its producer checks on the same base. Roll back future runs by selecting
+the prior legacy feedback and pinned `/112` artifact. An opt-in stream keeps
+its bound policy and receipts. Preserve its archive and any committed effects.
+[Next OMA-07 gate](../../../upgrade/implement.md#oma-07)
