@@ -186,3 +186,56 @@ STP and rate-limit oracles on `/112`. RI owns reader lineage. A future
 integration must preserve request negotiation, inherited versus new fills,
 resting reserves, halt rejection, FOK rollback and both cold continuations.
 [Parallel checkpoint and affected roster](oma-07-market-state-source.json)
+
+## Scoped exit and exact handoff
+
+`COMPLETE_SCOPED_WITH_DEFERRED_EVIDENCE` on OMA source `9f09c4a`,
+Q121 base `/112` and the sealed local native delta. Source, direct core
+wheel and sdist-derived core wheel each passed the same 492 unique cases.
+The two clean installed roles each passed three predecessor controls and
+sealed the import origins, ABI 0.5, native API 0.4 and exact native ELF.
+The synthetic STP, halt and rate-response paths preserved ledger and
+restore behavior alongside existing default and quote-FOK cases.
+
+| Scenario | Eligible and actual evidence |
+| --- | --- |
+| Ordinary limit 101, demand 6 | 2 at 100 and 3 at 101, two fees, one working or canceled lot as declared. |
+| FOK demand 6 then 5 | First rejection has zero fills, fees and liquidity debit. The second matches the original five. |
+| Partial maker and rejected amend | Two at 100 before reject, two after, revision 1 retained, two fees. |
+| Synthetic halt and rate response | GTD holds until effective expiry. The new epoch allows two at 102. Rate-limit receipt is observed at 8 after effect at 5. |
+| Finite minute opportunities and ambiguity | Only 3 of the 100-lot tape are eligible at arrival. Two orders share a 5-lot budget. Equal OHLC paths give different trailing outcomes. |
+| Group STP and rollback | The external2/own2/external3 mode table, maker hold release and rollback apply at the declared priority. No tentative cash or depth survives a failed precommit. |
+
+The two historical Q121-09 proof files and the qualification receipt match
+the original SHA-256 values. The single Binance Spot ETHUSDT displayed
+taker-book slice has a 131,917-lot fill and one unfilled lot at the bounded
+ten-level edge. That evidence keeps its original producer, data rights and
+date. The current phase uses synthetic inputs and inherited recorded
+controls. Exact OKX or Binance halt, STP, timeout and reconciliation need
+authority for the instrument, status/ACK feeds and policies.
+
+For the ordinary IOC fixture, prior and current native candidates had
+identical fills, fees, balances, depth work and report clocks on each
+installed role. The direct-wheel median was 3.012 → 2.991 ms with a fresh
+request and 2.751 → 2.657 ms reusing the immutable request. The
+sdist-derived wheel gave 3.077 → 3.121 ms and 2.699 → 2.596 ms respectively.
+Each cell has 12 measured samples after a warm run. The existing fixture
+route has no native prepared execution owner. The receipt contains separate
+halt measurements and process RSS.
+
+All 13 attempt scratch inventories were discharged. The final installed
+lane checked 179 host processes and 2,725 protected files, with an observed
+increase of 285,016,064 free bytes. The phase retained 43,364,352 allocated
+bytes. Original failures, source and exact core/native/sdist artifacts remain
+hash-verifiable. Fresh installation is required for another installed run.
+
+| Open item | Owner and exit evidence |
+| --- | --- |
+| `OMA-07/venue/exact-market-eligibility` | OMA and Q121 venue owner bind exact OKX or Binance version, status and response authority, then run scoped halt/reopen, unknown/timeout, STP cancellation and FOK atomicity. |
+| `OMA-07/market/priority-calibration` | Q121 market-data and OMA qualification owners bind a causal granted tape, then check queue priority, impact and gateway latency with the approved reference. |
+| `OMA-07/minute/full-producer` | Q121 endpoint, OMA clock and data owners bind a complete lower-bar producer, price-role manifest and execution/client feedback clocks, then run affected EX1 and END gates. |
+
+Shared `/122` working-order handoff evidence is for impact review. The
+scope and rollback remain tied to the exact `/112` candidate and the
+predecessor handshake. OMA-08 may enter under the existing goal with this
+receipt and the applicable Q121-10/11 producer evidence. [Closeout, roster and artifacts](oma-07-closeout.json)

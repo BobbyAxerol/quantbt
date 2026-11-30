@@ -61555,6 +61555,15 @@ retained its default and refused opt-in delivery before owner construction.
 Fully qualified venue-native registration and full lower-bar paths retain
 their named authority and producer gates. [Phase receipt](../docs/upgrades/oma/oma-06-closeout.json)
 
+**OMA-07 scoped exit.** OMA `9f09c4a` on `/112` passed 492 distinct cases
+per role on source, direct core and sdist-derived core with the pinned native.
+Each installed role passed three predecessor controls. The scoped exit
+includes partial/rejected amend, halt/expiry, explicit rate-limit, finite
+minute paths, atomic FOK/STP and cold restore. The thirteen cleanup lanes
+are closed. Venue-specific priority, external timeout/reconciliation and a
+full BAR1M producer retain named authority gates.
+[Phase receipt](../docs/upgrades/oma/oma-07-closeout.json)
+
 **Approval boundary.** Keep producer `/112`. Q121 `/119`, its in-progress
 `/120` and RI's corresponding readback are coordination inputs. The package
 proposes 19 hours, one sequential worker, 2 GiB test RSS, 4 GiB offline build
@@ -61655,10 +61664,13 @@ failed receipts.
 <a id="oma-07"></a>
 #### OMA-07 — Matching and market constraints
 
-**Status.** `APPROVED / IN_PROGRESS`. The OMA-06 scoped exit, Q121-08/09
-producer bindings and the inherited scoped FOK/definition receipts were
-verified for the declared synthetic spot and native matching lanes.
-[Phase source binding and evidence](../docs/upgrades/oma/oma-07-report.md)
+**Status.** `COMPLETE_SCOPED_WITH_DEFERRED_EVIDENCE` on OMA `9f09c4a` with
+the pinned `/112` native candidate. The OMA-06 scoped exit, Q121-08/09
+producer bindings and inherited FOK/definition receipts are compatible with
+the declared synthetic spot and native matching lanes. Source and both
+installed roles passed 492 cases each, plus exact predecessor and cleanup
+gates. [Phase source binding and evidence](../docs/upgrades/oma/oma-07-report.md)
+· [Exact exit](../docs/upgrades/oma/oma-07-closeout.json)
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and
@@ -61722,14 +61734,15 @@ conditions, including shared liquidity and exact quote-FOK remainder. Validate d
 report clocks and predecessors on the admitted native tuple. Label strict observed and
 modeled claims correctly.
 
-**Technical Debt / Limits.** Group-wide STP plus venue-specific FOK side effects, exact
-queue/impact and recorded cumulative follow-up need scoped proof. Q121 owns producer
-fixes and OMA owns profile conformance.
+**Technical Debt / Limits.** Scoped synthetic group STP and FOK are qualified.
+Exact venue STP/FOK, gateway status/rate and external timeout/reconciliation,
+queue/impact calibration and the full lower-bar producer retain the closing
+tests and owners in the [exit receipt](../docs/upgrades/oma/oma-07-closeout.json).
 
 **Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
-Record the exact expected and actual evidence for each WP and exit gate, outstanding
-items with owners and the named next decision. Complete in-scope closeout under
-the phase approval, then submit the next phase when review-ready.
+The closeout binds the actual WP evidence, unresolved authority, owners,
+retained FAILs and cleanup. Continue OMA-08 after its entry checks under the
+same approved goal.
 
 **Commit Boundary / Rollback.** Preserve native/core compatibility guards and
 predecessor checkpoints. Keep earlier policy versions, report traces and explicit
