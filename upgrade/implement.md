@@ -68429,6 +68429,18 @@ delivery gates stay open with the assigned owners.
 [Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-111.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-111.json)
 
+**Phase 1 /111 current guide binding.** Candidate `198457e` binds
+31 guide operations, 40 V1.1 rows and A01–A16 to 47 definitions
+across 29 source modules. The verifier also locates the grouped
+recorded ingress, client-receipt projection, stream append and
+forecast reliability symbols in exact candidate inputs. The four
+installed pairings bind 30 accepted ingress decisions and six
+predecessor refusals. Cleanup reverifies all input pins with zero
+scratch. A01, A04, A06, full `INT-02` and `V11-01` still need
+their original or owner evidence. Q121, RI-12 and the respective
+original custodians retain those decisions.
+[Source binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-111.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
