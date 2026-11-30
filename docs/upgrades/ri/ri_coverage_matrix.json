@@ -3194,6 +3194,164 @@
         "scratch_unmounted": true,
         "holdout_looks": 0
       }
+    },
+    "ri-catalog-detached-copy-100": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p09-catalog-detached-copy-100.json",
+      "receipt_sha256": "2f4e86fc2b75772f84f7c3026506a2708e3d9e75ce5aba6e1d44160a00d1444e",
+      "receipt_commit": "af5b6e3858623a6d2b42dfc20b585c028b2363d3",
+      "source_artifact_pins": {
+        "catalog_source_sha256": "39237aa1e903c1df3837c6ddba6637b43c2f90bc735380a875ccaea68514b36b",
+        "ri_preimage": "364bcf6"
+      },
+      "path": "EvidenceCatalog detached JSON reader",
+      "contract_profile": "Fixed-cutoff synthetic nested and sparse profiles",
+      "data_role": "Development-only synthetic fixture",
+      "oracle": "Exact output digests and measured preimage comparison",
+      "observed": "Nested median traced peak dropped from 33408208 to 22273848 bytes at identical output hashes.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "tests": 9,
+        "cleaned.scratch_remaining": 0,
+        "profiles.nested.metrics.baseline.median_traced_peak_bytes": 33408208,
+        "profiles.nested.metrics.candidate.median_traced_peak_bytes": 22273848,
+        "profiles.nested.matrix_sha256": "5cbed3b2392f342085a7ae4a97f0ba337f31bd81058c14f5a2aa74f3222b089a",
+        "profiles.sparse.matrix_sha256": "e0825f0bec77f64d609e19eec36e2e19fd4f63e2566010be09e80b22725c1085"
+      }
+    },
+    "q121-101-ri-installed-catalog": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-wheels-catalog-101.json",
+      "receipt_sha256": "96f538776914be63c7b0c560e2e6b70d7c7b2f9ba8779370110a9cc982fff040",
+      "receipt_commit": "252d3a2ed147185243df6a4870db9a4c2972c9fd",
+      "source_artifact_pins": {
+        "candidate": "d8d4532f30a862700f685e3b01d9718de8cfd07f",
+        "q121": "f4df279eb95d06ecaa6f05f1106abe9764748f35",
+        "core_wheel_sha256": "82a31e827fd71704ffc07035cc508055d1d5dec9f53998e6beee37babdd7d3c6"
+      },
+      "path": "Both independent offline core-wheel catalog consumers",
+      "contract_profile": "Installed catalog and access checks",
+      "data_role": "Synthetic catalog tests",
+      "oracle": "Exact imported-source sha and recorded source test case inventory",
+      "observed": "Nine cases pass on each wheel. The corresponding full financial roster is open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_OFFLINE_WHEELS_AND_INSTALLED_CATALOG_PASS",
+        "roles.direct.catalog.tests": 9,
+        "roles.rebuilt.catalog.tests": 9,
+        "roles.direct.catalog.catalog_sha256": "39237aa1e903c1df3837c6ddba6637b43c2f90bc735380a875ccaea68514b36b",
+        "roles.rebuilt.catalog.catalog_sha256": "39237aa1e903c1df3837c6ddba6637b43c2f90bc735380a875ccaea68514b36b",
+        "candidate": "d8d4532f30a862700f685e3b01d9718de8cfd07f",
+        "roles.direct.wheel.record_rows": 829
+      }
+    },
+    "q121-101-ri-parquet-export": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-parquet-101.json",
+      "receipt_sha256": "a69fa085efa37d6158764029de3a7ebb216b3d316ef48a9cbfacd73c85d94aa8",
+      "receipt_commit": "22175fd75a854cfde2d10e37ffccb81cfe5c3cef",
+      "source_artifact_pins": {
+        "candidate": "d8d4532f30a862700f685e3b01d9718de8cfd07f",
+        "q121": "f4df279eb95d06ecaa6f05f1106abe9764748f35",
+        "core_wheel_sha256": "82a31e827fd71704ffc07035cc508055d1d5dec9f53998e6beee37babdd7d3c6"
+      },
+      "path": "Synthetic APF report and marginal allocation Parquet export in three roles",
+      "contract_profile": "One four-row APF export comparison",
+      "data_role": "Synthetic export fixture",
+      "oracle": "Exact row count and reported cash-contrast assertion on every role",
+      "observed": "One export case passes on source and both wheels. It verifies the named table and report output scope.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "scope": "SYNTHETIC_APF_PARQUET_EXPORT",
+        "roles.source.tests": 1,
+        "roles.wheel.tests": 1,
+        "roles.sdist-wheel.tests": 1,
+        "pyarrow.verified_members": 753,
+        "financial_replay_executions": 0,
+        "scratch_unmounted": true,
+        "candidate": "d8d4532f30a862700f685e3b01d9718de8cfd07f",
+        "pyarrow.wheel_sha256": "5d1dbf24e151042f2fa3c129563f65d66674128868496fb008c4272b16bdf778"
+      }
+    },
+    "q121-101-ri-apf-and-read-side-rollback": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-apf-rollback-101.json",
+      "receipt_sha256": "b0abf7b1356d60b2e52170ef92385e8a01d69190051a5f44f1ffdba07b9ef70d",
+      "receipt_commit": "ed8b5c7e4bc9f8e433fa90c443bdfce3dd0ff861",
+      "source_artifact_pins": {
+        "candidate": "d8d4532f30a862700f685e3b01d9718de8cfd07f",
+        "q121": "f4df279eb95d06ecaa6f05f1106abe9764748f35",
+        "core_wheel_sha256": "82a31e827fd71704ffc07035cc508055d1d5dec9f53998e6beee37babdd7d3c6"
+      },
+      "path": "Canonical APF and response-v1 output on three roles and the /99 rollback consumer",
+      "contract_profile": "Fixed read-side APF and legacy response",
+      "data_role": "Synthetic regression outputs",
+      "oracle": "Archived report and index hashes and typed byte-cap refusal",
+      "observed": "Canonical bytes, bounded index and disabled WFO defaults are preserved. Rollback is scoped to the installed read side.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_PASS",
+        "expected.apf_parity.retained_index_bytes": 67108800,
+        "financial_replays": 0,
+        "expected.defaults.optimization_mode": "none",
+        "expected.defaults.meta_selection": null,
+        "candidate": "d8d4532f30a862700f685e3b01d9718de8cfd07f",
+        "roles.rollback.candidate": "2fbb3577e5079c97bee278cd56e6081ae99469ff",
+        "expected.apf_parity.report_sha256": "70a40af17000653eb6e873acd3646bafa72884cc3617b6f26331e11963dffe1a",
+        "expected.apf_parity.indices_sha256": "676bd70a4b74325ee0ee1c9e66a14165efd38dbf02f808702789c7988c21398e"
+      }
+    },
+    "q121-102-ri-current-source-bindings": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-bindings-102.json",
+      "receipt_sha256": "ed000c8c90196b71b2f09caceb7e9b1803cad3779fbdfc5fc9c2d9975ac53b41",
+      "receipt_commit": "f11c1cc5bf1e6d0859d2ba5f9714b46b5d1d293a",
+      "source_artifact_pins": {
+        "candidate": "cc64797c2c2d43ef0114a81cc03d3ce5a1a935e2",
+        "q121": "f97613b6e73bb62ad6e60395e5575af1aa0d3c54",
+        "native_elf": "b48e5a6e704bce8e15f6a436bbb511c682c61992a6197f661df053aa5da99332"
+      },
+      "path": "Guide operation and archived resulting source bindings",
+      "contract_profile": "Exact composed Python source and modeled grid guard",
+      "data_role": "Source and guide metadata",
+      "oracle": "Git parent hashes and AST-level symbol bindings",
+      "observed": "31 operations, 40 V1.1 rows and 16 findings rebound. Full original, installed and final owner conditions remain open.",
+      "level": "REUSE",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_CURRENT_SOURCE_BINDINGS",
+        "guide_operations": 31,
+        "v11_rows": 40,
+        "archived_findings": 16,
+        "installed_current_source_qualified": false,
+        "open_originals": [
+          "A01",
+          "A04",
+          "A06"
+        ],
+        "candidate": "cc64797c2c2d43ef0114a81cc03d3ce5a1a935e2",
+        "native_guard": "order_modeled_price_grid_reserve_v1"
+      }
+    },
+    "q121-102-ri-custody-recovery-inventory": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-102.json",
+      "receipt_sha256": "d955265ed06c6233d7ebb5b3370ab477794f9052f5d4435479289b7425ffe2a4",
+      "receipt_commit": "8fb7fac3c6ef58ff65e9a3c4bb03934286213b01",
+      "source_artifact_pins": {
+        "candidate": "cc64797c2c2d43ef0114a81cc03d3ce5a1a935e2",
+        "q121": "f97613b6e73bb62ad6e60395e5575af1aa0d3c54",
+        "native_elf": "b48e5a6e704bce8e15f6a436bbb511c682c61992a6197f661df053aa5da99332"
+      },
+      "path": "Phase 2 inherited archive inventory",
+      "contract_profile": "Exact /96-to-/102 owner chain and retained missingness registers",
+      "data_role": "Custody metadata only",
+      "oracle": "Independent projection and complete expected-hash alias census",
+      "observed": "All 15991 inherited gaps remain. No alternate repository aliases or new grants were verified.",
+      "level": "REUSE",
+      "exact_receipt_pointers": {
+        "verified_expected_sha256": 15991,
+        "missing_paths": 15988,
+        "changed_paths": 3,
+        "index_paths": 539731,
+        "events_on_known_gaps": 0,
+        "alias_payload_reads": 0,
+        "independent_looks": 0,
+        "current_owner": "f97613b6e73bb62ad6e60395e5575af1aa0d3c54"
+      }
     }
   },
   "requirements": [
@@ -5816,7 +5974,8 @@
       "scope_class": "REUSE_REQUIRED",
       "evidence": [
         "baseline",
-        "q121-95-ri-current-source-bindings"
+        "q121-95-ri-current-source-bindings",
+        "q121-102-ri-current-source-bindings"
       ],
       "open_items": {
         "owners": [
@@ -6093,7 +6252,8 @@
       "evidence": [
         "baseline",
         "follow-on-differential-local-qualification",
-        "next-local-acceptance-and-custody"
+        "next-local-acceptance-and-custody",
+        "q121-102-ri-custody-recovery-inventory"
       ],
       "open_items": {
         "owners": [
@@ -6285,7 +6445,8 @@
       "scope_class": "REUSE_REQUIRED",
       "evidence": [
         "baseline",
-        "q121-95-ri-current-source-bindings"
+        "q121-95-ri-current-source-bindings",
+        "q121-102-ri-current-source-bindings"
       ],
       "open_items": {
         "owners": [
@@ -9482,7 +9643,10 @@
         "q121-94-ri-apf-index-budget",
         "q121-95-ri-installed-depth-apf",
         "q121-96-ri-installed-percentile",
-        "q121-99-ri-installed-growth-transfer-parquet"
+        "q121-99-ri-installed-growth-transfer-parquet",
+        "ri-catalog-detached-copy-100",
+        "q121-101-ri-installed-catalog",
+        "q121-101-ri-apf-and-read-side-rollback"
       ],
       "open_items": {
         "owners": [
@@ -9715,7 +9879,9 @@
         "q121-92-recorded-filled-terminal-frontier",
         "q121-93-modeled-immediate-match-frontier",
         "q121-94-depth-quote-fok-residual",
-        "q121-99-ri-installed-growth-transfer-parquet"
+        "q121-99-ri-installed-growth-transfer-parquet",
+        "q121-101-ri-parquet-export",
+        "q121-101-ri-apf-and-read-side-rollback"
       ],
       "open_items": {
         "owners": [

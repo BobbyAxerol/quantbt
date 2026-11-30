@@ -67656,6 +67656,19 @@ installed /102 consumer checks remain open.
 [Report](../docs/upgrades/ri/ri-full-closure-p01-bindings-102.md) ·
 [Binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-102.json)
 
+**Phase 12 /102 delivery register refresh.** Six exact scoped
+receipts supplement five rows without changing any of the 216
+row dispositions. The register now verifies 106 receipts and
+573 assertions. It distinguishes the /99 full local roster,
+/101 read-side installed checks and /102 static/current custody.
+An initial reserve refusal was retained. Verified wheel-block
+deduplication recovered 5,083,136 workspace bytes with the six
+artifact names and exact bytes preserved. The audit then rehashed
+103 files with zero scratch. All 29 signoffs and the separately
+authorized runtime and independent gates remain open.
+[Report](../docs/upgrades/ri/ri-full-closure-p12-review-register-102.md) ·
+[Register receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-102.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** Reviewed commit histories
 and both unified plans at Q121 `f97613b` and RI `ed8b5c7`.
