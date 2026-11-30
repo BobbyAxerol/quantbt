@@ -67994,6 +67994,18 @@ financial correction authority. RI owns the /107 consumer checks.
 [Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-confirmation-107.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-confirmation-107.json)
 
+**Phase 12 /107 static composition exit.** Candidate `6ece518`
+restores its pinned Git tree and both parents. The archive proves
+827 exact source inputs with four Python changes. The Q121 delta
+has nine Rust changes and the new native ELF. The overlapping RI
+ledger preserves the /106 digest. The plan resolves 5,714 local
+links and 1,866 anchors. Cleanup verified 26 files, recovered
+4,784,128 observed tmpfs bytes and left empty, inactive staging.
+RI owns packaging and read-side qualification. Q121 owns
+recorded confirmation, execution and correction boundaries.
+Fresh runtime, cold and owner gates remain open.
+[Static /107 receipt](../docs/upgrades/ri/ri-full-closure-p12-static-cumulative-confirmation-107.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
