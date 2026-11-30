@@ -68336,6 +68336,28 @@ and `V11-01` gates still need original or owner evidence. The
 source-only audit retains zero staging or independent access.
 [Source binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-110.json)
 
+**Phase 1 /111 grouped recorded-order handoff.** RI authenticates
+`2627438` and its /110 parent. Nine Python package inputs and 23 Rust
+paths change. Q121's three roles pass the same 406 current cases,
+including eight grouped-order controls and all 398 predecessor IDs.
+RI verifies the exact new core and native artifact identities, four
+current checkpoint packet digests, one predecessor packet and three
+predecessor ingress refusals. The sealed scope is one cumulative
+order, spot purchases and isolated or pooled-cross linear reductions.
+Native runtime and restore results retain their Q121 ownership.
+
+The /111 terminal adds 124 custody entries and changes 38. RI
+rehashes 132 pins, verifies all 42 changed Git paths and retains the
+initial roster-order mismatch log. The Q121–RI and Q121–OMA plan
+previews pass. RI–OMA keeps the known plan append hunk. The grouped
+order, reserve and receipt contract remains with Q121. OMA's /109
+runtime gate and RI's forecast, outcome and chronology checks retain
+their separate scopes. RI-12 needs fresh /111 core distributions and
+consumer checks. The active workload and original evidence gates
+stay open.
+[Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-correction-group-111.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-correction-group-111.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
