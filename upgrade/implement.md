@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Recorded cumulative working correction /108.**
+Reconcile actual quantity, money and live hold for an admitted working
+order, preserve the original receipt chronology, and verify V6 client
+completion under isolated and pooled cross. Check predecessor restore
+and the current source, direct wheel and sdist-derived wheel.
+[Report](../docs/upgrades/q121-16/RECORDED_CUMULATIVE_WORKING_CORRECTION_REPORT.md)
+and [result](../docs/upgrades/q121-16/recorded_cumulative_working_correction_result.json).
+
 **Recorded cumulative confirmation /107.**
 Verify zero-delta terminal cumulative receipts and late corrections of the
 original financial execution. Validate the original fill and confirmation

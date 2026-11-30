@@ -1406,6 +1406,7 @@ const LABELS: &[&str] = &[
     "recorded execution lacks order within the filled terminal timestamp",
     "recorded execution refers to a rejected order",
     "recorded executions require explicit fee-volume/definition revision reconciliation",
+    "recorded fill precedes a committed cumulative confirmation",
     "recorded quote-budget executions require a qualified source unit contract",
     "recorded reports cannot mix with declared business responses",
     "redemption custody exceeds locked balance",

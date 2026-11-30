@@ -1,0 +1,166 @@
+{
+  "architecture_gate": "PASS",
+  "base_commit": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+  "checkpoints": {
+    "linear-cross": {
+      "client_clocks": [
+        11,
+        11,
+        18,
+        21,
+        22,
+        31,
+        32,
+        38
+      ],
+      "inherited": 3,
+      "physical_suffix": 3
+    },
+    "linear-isolated": {
+      "client_clocks": [
+        11,
+        11,
+        18,
+        21,
+        22,
+        31,
+        32,
+        38
+      ],
+      "inherited": 3,
+      "physical_suffix": 3
+    },
+    "predecessor-terminal": {
+      "client_clocks": [
+        14,
+        15,
+        22
+      ],
+      "inherited": 3,
+      "packet": {
+        "raw_sha256": "44296350a6727424f3692c6172dd817f7e52d855d5fb03e1d7359681ad4a5e29",
+        "stored_sha256": "619cd2bf62e3630065b4eb440bba0d9c48bec135e9ed9d17a0d996b617f74b75"
+      },
+      "physical_suffix": 0
+    },
+    "spot-10": {
+      "client_clocks": [
+        11,
+        14,
+        18,
+        20
+      ],
+      "inherited": 1,
+      "physical_suffix": 1
+    },
+    "spot-12": {
+      "client_clocks": [
+        14,
+        18,
+        20
+      ],
+      "inherited": 2,
+      "physical_suffix": 0
+    },
+    "spot-7": {
+      "client_clocks": [
+        11,
+        14,
+        18,
+        20
+      ],
+      "inherited": 1,
+      "physical_suffix": 1
+    }
+  },
+  "ci_release_push_calls": 0,
+  "cleanup": {
+    "duplicate_bytes": 2363392,
+    "observed_delta": 2363392,
+    "verified_hashes_twice": 1447
+  },
+  "cleanup_sha256": "194d1bd00d5c74e54ded66fa7442f75f61aeb991082efaf4a2b25dd47e11ea0a",
+  "core_artifacts": {
+    "sdist": {
+      "path": ".maturin/q121-16-8/attempt-002/recorded-cumulative-working-correction-108/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "7ffbec135bff306130ca4d3f426dd16792b45510bc3f07440e23fa1e6a9383a2"
+    },
+    "sdist-wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/recorded-cumulative-working-correction-108/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "cd79d9be741ac87c3cbf601ae8efe68a2a14f1f120c6c4a7786e0ee27b98964e"
+    },
+    "wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/recorded-cumulative-working-correction-108/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "cd79d9be741ac87c3cbf601ae8efe68a2a14f1f120c6c4a7786e0ee27b98964e"
+    }
+  },
+  "core_manifest_sha256": "812d9bb2917b8e87aa3f84cb5e577b5011ba200cdb781ac931c1bef0a3c85a0a",
+  "endpoint_limits": {
+    "Nautilus": "opt-in owned stop",
+    "OHLC/OLHC": "declared simulated paths"
+  },
+  "full_inherited_custody_passed": false,
+  "intermediate_native": {
+    "elf_sha256": "593509af477f27623e213d4587bbb532371a4b3eddc4fd8a5191df83e04ef59c",
+    "initial_green_junit_sha256": "fc678bcf7058e8a240fb345ad89ae0c8d181a5b785e0d24d76fb4ae7ca69dc95",
+    "physical_probe_junit_sha256": "be134bab7261759771a4cf8ff8d4a424e933406c66771f13173bd0393a87f558",
+    "wheel_sha256": "4472d8881e37d32d529c067b8a219870294aee1e2038a54679657a3c062c8b6a"
+  },
+  "mixed_pair": {
+    "component": "REFUSED_PREDECESSOR",
+    "empty": "REFUSED_PREDECESSOR",
+    "typed": "REFUSED_PREDECESSOR"
+  },
+  "native": {
+    "elf_sha256": "b0d50020159ec9319279e2230d44aaf8c8d71f6baaaea5f8acbd350f9d14dd86",
+    "wheel_sha256": "0698aa2c779736df0a4ee408e596e8e2298219d875b6c0e8309836f744e3133c"
+  },
+  "native_manifest_sha256": "1976362d59668fcf1d2beb6cc5cf6d09ea445d32effd385f3712b1784a339425",
+  "open_scope": [
+    "nonlatest cumulative quantity correction with downstream reconciliation",
+    "general outcome imports and durable restore",
+    "general native margin, partial liquidity, async, FX and hedge",
+    "old Rust boundary evidence"
+  ],
+  "phase_16_7": "OPEN",
+  "phase_16_8": "OPEN",
+  "predecessor_regression_count": 230,
+  "red": {
+    "failed": 18,
+    "junit_sha256": "78dea89067d629a5ab8b9c465c08020a99da79bf3845b957a863b9672b270ea9",
+    "total": 20
+  },
+  "rust": {
+    "engine": {
+      "ignored": 12,
+      "passed": 1035
+    },
+    "log_sha256": "d3ebd836bf7e5c85435e2db7c020cc14ff26d1e8524a7d74df0b0be0746e3374",
+    "product": {
+      "passed": 47
+    }
+  },
+  "source_freeze_sha256": "3f04ce13b070b23e1eb62ec41ceb1f6d4e245b39df40bca10aa61502b59c3141",
+  "status": "SCOPED_RECORDED_CUMULATIVE_WORKING_CORRECTION_PASS",
+  "supported_scope": [
+    "native recorded ordinary cumulative spot with reconciled live reserve",
+    "native recorded linear reduce-only cumulative correction",
+    "older snapshot price and fee correction with unchanged quantities",
+    "V6 physical isolated and pooled cross using actual asynchronous client receipt"
+  ],
+  "tests": {
+    "direct-wheel": {
+      "junit_sha256": "fd087a4171088aa3a4a53f6a9916a64d3079da2ea373d7823f5fb6af3e434960",
+      "passed": 377
+    },
+    "qualified-source": {
+      "junit_sha256": "9a2b6e442945756b514f4ad2a4e85ebaa5d10213ee6acd0dfa09d285065e802c",
+      "passed": 377
+    },
+    "sdist-wheel": {
+      "junit_sha256": "0b1990854e9cceebcc9ed6a44092c6f98ab409b30de0fa80c8e48ca9266aad95",
+      "passed": 377
+    }
+  },
+  "whole_requested_program_complete": false
+}

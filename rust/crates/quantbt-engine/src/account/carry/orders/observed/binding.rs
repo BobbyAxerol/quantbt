@@ -37,6 +37,10 @@ impl CarrySessionV1 {
                 if matches!(operation.kind, FinancialOperationKindV1::Correction { .. }) {
                     return invalid("original execution cannot carry a correction");
                 }
+                let confirmation = order.lifecycle.report_history().iter().rev()
+                    .find(|row| row.admission == ReportAdmissionV1::CumulativeConfirmation)
+                    .map(|row| &row.report);
+                validate_recorded_after_confirmation(report, confirmation)?;
                 (
                     operation,
                     operation.operation_id,
@@ -96,14 +100,19 @@ impl CarrySessionV1 {
                         .iter()
                         .find(|row| row.report.id == previous)
                         .ok_or(FinancialErrorV1::UnsupportedCorrection)?;
-                    let sequence = match previous.report.value {
-                        ExecutionValueV1::Cumulative { sequence, .. } => sequence,
+                    let (sequence, previous_total) = match previous.report.value {
+                        ExecutionValueV1::Cumulative { sequence, quantity } => (sequence, quantity),
                         _ => return invalid("cumulative correction source mode"),
                     };
-                    if order.lifecycle.report_history().iter().any(|row| {
+                    let has_later_total = order.lifecycle.report_history().iter().any(|row| {
                         row.admission != ReportAdmissionV1::CumulativeConfirmation && matches!(row.report.value,
                         ExecutionValueV1::Cumulative {sequence: later, ..} if later > sequence)
-                    }) {
+                    });
+                    // Later economic snapshots fix the total. An earlier fact
+                    // can only be repriced with its original quantity intact.
+                    if has_later_total && (report.value.quantity() != previous_total
+                        || self.recorded_lots(binding, order, replacement)?.0 != old_lots)
+                    {
                         return invalid(
                             "nonlatest cumulative correction requires an execution-detail reconciliation contract",
                         );
@@ -220,6 +229,20 @@ impl CarrySessionV1 {
             ticks,
         ))
     }
+}
+
+pub(super) fn validate_recorded_after_confirmation(
+    report: &ExecutionReportV1,
+    confirmation: Option<&ExecutionReportV1>,
+) -> FinancialResult<()> {
+    if let Some(prior) = confirmation
+        && let (ExecutionValueV1::Cumulative { sequence, .. },
+            ExecutionValueV1::Cumulative { sequence: confirmed, .. }) = (report.value, prior.value)
+        && (sequence <= confirmed || report.times.economic < prior.times.economic)
+    {
+        return invalid("recorded fill precedes a committed cumulative confirmation");
+    }
+    Ok(())
 }
 
 pub(super) fn validate_recorded_limit(

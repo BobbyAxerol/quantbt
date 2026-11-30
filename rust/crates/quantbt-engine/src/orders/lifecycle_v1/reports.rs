@@ -92,19 +92,27 @@ impl SingleOrderV1 {
         })
     }
 
-    pub(crate) fn confirms_filled_total(&self, report: &ExecutionReportV1) -> bool {
-        let LifecycleV1::Terminal(terminal) = self.lifecycle else { return false; };
+    pub(crate) fn confirms_cumulative_total(&self, report: &ExecutionReportV1) -> bool {
         let ExecutionValueV1::Cumulative { sequence, quantity } = report.value else { return false; };
+        let eligible = match self.lifecycle {
+            LifecycleV1::PartiallyFilled => true,
+            LifecycleV1::Terminal(terminal) => terminal.reason == TerminalReasonV1::Filled
+                && quantity == self.quantities.accepted_total
+                && report.times.economic >= terminal.times.economic
+                && report.times.available >= terminal.times.available,
+            _ => false,
+        };
         self.mode == ReportModeV1::Cumulative
-            && terminal.reason == TerminalReasonV1::Filled
+            && eligible
             && quantity > 0
             && quantity == self.quantities.filled
-            && quantity == self.quantities.accepted_total
             && self.current_revision().is_some_and(|revision| revision.id == report.order_revision)
-            && report.times.economic >= terminal.times.economic
-            && report.times.available >= terminal.times.available
-            && self.reports.iter().all(|row| matches!(row.report.value,
-                ExecutionValueV1::Cumulative { sequence: prior, .. } if prior < sequence))
+            && self.reports.iter().all(|row| {
+                matches!(row.report.value,
+                    ExecutionValueV1::Cumulative { sequence: prior, .. } if prior < sequence)
+                    && row.report.times.economic <= report.times.economic
+                    && row.report.times.available <= report.times.available
+            })
     }
 
     fn validate_correction(
@@ -121,7 +129,7 @@ impl SingleOrderV1 {
             }
             ReportAdmissionV1::CumulativeConfirmation => {
                 if latest.is_some() || report.revision != ReportRevisionV1(0)
-                    || !self.confirms_filled_total(&report)
+                    || !self.confirms_cumulative_total(&report)
                 {
                     return Err(OrderErrorV1::InvalidTotal);
                 }

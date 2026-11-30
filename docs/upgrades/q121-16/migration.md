@@ -1,5 +1,16 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Recorded cumulative working correction /108
+
+Pair the current core with a native wheel advertising
+`order_recorded_cumulative_working_correction_v1` for the recorded-orders
+route. Send the original report ID, cumulative sequence, increasing report
+revision, and authoritative financial correction. A later report carrying
+the same positive cumulative total can supply a confirmation without a
+financial operation. Older economic snapshots accept price and fee changes
+when the original fill quantity and cumulative total both remain the same.
+[Report](RECORDED_CUMULATIVE_WORKING_CORRECTION_REPORT.md) and [result](recorded_cumulative_working_correction_result.json).
+
 ## Recorded cumulative confirmation /107
 
 Use a core and native wheel declaring

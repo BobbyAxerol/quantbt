@@ -42,6 +42,7 @@ const CAPABILITIES: &[&str] = &[
     "order_recorded_revision_frontier_v1",
     "order_recorded_filled_terminal_frontier_v1",
     "order_recorded_cumulative_confirmation_v1",
+    "order_recorded_cumulative_working_correction_v1",
         "order_recorded_checkpoint_integrity_v1",
         "order_revised_reduce_integrity_v1",
         "order_recorded_spot_reduce_integrity_v1",

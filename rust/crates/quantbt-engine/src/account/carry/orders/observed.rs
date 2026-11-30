@@ -73,7 +73,7 @@ impl CarrySessionV1 {
             None => None,
         };
         let admission = if admission == ReportAdmissionV1::Original && operation.is_none()
-            && previous.map_or_else(|| old.lifecycle.confirms_filled_total(&native_report),
+            && previous.map_or_else(|| old.lifecycle.confirms_cumulative_total(&native_report),
                 |row| row.admission == ReportAdmissionV1::CumulativeConfirmation)
         {
             ReportAdmissionV1::CumulativeConfirmation
@@ -116,12 +116,8 @@ impl CarrySessionV1 {
         }
         let correction = matches!(admission, ReportAdmissionV1::AuthorizedCorrection { .. });
         let working_correction = correction && old.lifecycle.lifecycle().is_working();
-        if working_correction && old.lifecycle.report_mode() == ReportModeV1::Cumulative {
-            return Err(FinancialErrorV1::InvalidInput("cumulative correction requires a terminal order"));
-        }
         let delta = i64::try_from(effect.quantities.filled_delta)
             .map_err(|_| FinancialErrorV1::Overflow)?;
-        let resize_reserve = working_correction && delta != 0;
         let linear_reduction = if working_correction {
             match self.order_binding(&old)?.kind {
                 OrderInstrumentKindV1::Spot { .. } => None,
@@ -136,25 +132,6 @@ impl CarrySessionV1 {
         } else {
             None
         };
-        if (resize_reserve || linear_reduction.is_some())
-            && (old.place.reduce_only && linear_reduction.is_none()
-                || self.order_execution.as_ref().is_some_and(|state| {
-                    let recorded_risk = linear_reduction.is_some() && state.risk_observations
-                        == Some(OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1);
-                    state.liquidity.is_some()
-                        || !state.algorithms.is_empty()
-                        || !state.packages.is_empty()
-                        || (!recorded_risk && (state.risk.is_some() || state.risk_observations.is_some()))
-                }))
-        {
-            return Err(FinancialErrorV1::InvalidInput(
-                if linear_reduction.is_some() {
-                    "working linear correction requires ordinary recorded position reserve authority"
-                } else {
-                    "working-order quantity correction requires ordinary spot reserve authority"
-                },
-            ));
-        }
         next.actual_fill_lots = old
             .actual_fill_lots
             .checked_add(delta)
@@ -203,6 +180,41 @@ impl CarrySessionV1 {
         }
         let mut packet =
             self.prepare_order_financial(&operations, FinancialAdmissionV1::RecordedFact)?;
+        let held = if working_correction {
+            let reservation = old.reservation_id.map(|id| self.account.state().reservations.get(&id)
+                .ok_or(FinancialErrorV1::InvalidReservation)).transpose()?;
+            if reservation.is_none() && linear_reduction.is_none() {
+                return Err(FinancialErrorV1::InvalidReservation);
+            }
+            reservation
+        } else {
+            None
+        };
+        let projected_hold = held.map(|row| packet.preview.projected_reservation(&self.account, row.id))
+            .transpose()?.flatten();
+        // Restating an older price or fee can change a token even when the
+        // final fill quantity is constant. Recheck the current obligation.
+        let resize_reserve = working_correction
+            && (delta != 0 || held != projected_hold.as_ref() || held.is_none());
+        if (resize_reserve || linear_reduction.is_some())
+            && (old.place.reduce_only && linear_reduction.is_none()
+                || self.order_execution.as_ref().is_some_and(|state| {
+                    let recorded_risk = linear_reduction.is_some() && state.risk_observations
+                        == Some(OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1);
+                    state.liquidity.is_some()
+                        || !state.algorithms.is_empty()
+                        || !state.packages.is_empty()
+                        || (!recorded_risk && (state.risk.is_some() || state.risk_observations.is_some()))
+                }))
+        {
+            return Err(FinancialErrorV1::InvalidInput(
+                if linear_reduction.is_some() {
+                    "working linear correction requires ordinary recorded position reserve authority"
+                } else {
+                    "working-order quantity correction requires ordinary spot reserve authority"
+                },
+            ));
+        }
         if let Some(instrument) = linear_reduction {
             let key = (old.place.account, instrument);
             let effects = packet.preview.effects(&self.account)?;
@@ -220,23 +232,14 @@ impl CarrySessionV1 {
             }
         }
         let mut generated = 0;
-        if resize_reserve || (linear_reduction.is_some() && old.reservation_id.is_none()) {
-            let held = old.reservation_id.map(|id| {
-                self.account.state().reservations.get(&id)
-                    .ok_or(FinancialErrorV1::InvalidReservation)
-            }).transpose()?;
-            if held.is_none() && linear_reduction.is_none() {
-                return Err(FinancialErrorV1::InvalidReservation);
-            }
+        if resize_reserve {
             let boundary = CarryEventV1 {
                 economic_at: event.available_at,
                 ..event.clone()
             };
-            if let Some(held) = held
-                && packet.preview.projected_reservation(&self.account, held.id)?.is_some()
-            {
+            if let Some(projected) = projected_hold {
                 operations.push(self.order_operation(
-                    generated, &boundary, FinancialOperationKindV1::Release { id: held.id },
+                    generated, &boundary, FinancialOperationKindV1::Release { id: projected.id },
                 )?);
                 generated += 1;
             }
@@ -277,15 +280,6 @@ impl CarrySessionV1 {
                 } else {
                     packet = self.prepare_order_financial(&operations, FinancialAdmissionV1::ModelProposal)?;
                 }
-            }
-        } else if working_correction {
-            let id = old.reservation_id.ok_or(FinancialErrorV1::InvalidReservation)?;
-            let before = self.account.state().reservations.get(&id);
-            let after = packet.preview.projected_reservation(&self.account, id)?;
-            if before.is_none() || before != after.as_ref() {
-                return Err(FinancialErrorV1::InvalidInput(
-                    "working-order correction changes live reservation",
-                ));
             }
         }
         if correction {

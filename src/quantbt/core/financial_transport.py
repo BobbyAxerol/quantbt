@@ -18,7 +18,10 @@ from ..contracts.contingent import LevelSpecV1, QuantitySpecV1
 from ..contracts.numeric import RoundingMode
 from . import carry, financial_observations, liquidity_execution
 from . import order_algorithms, order_business, order_execution, order_risk_observations, package_execution, product_lifecycle, risk
-from .financial_replay import FinancialReplayRequest, RECORDED_CUMULATIVE_CONFIRMATION_CAPABILITY
+from .financial_replay import (
+    FinancialReplayRequest, RECORDED_CUMULATIVE_CONFIRMATION_CAPABILITY,
+    RECORDED_CUMULATIVE_WORKING_CORRECTION_CAPABILITY,
+)
 from .financial_audit import (CAPABILITY as _AUDIT_CAPABILITY, FinancialAuditedReplayRequestV2,
                              required_capabilities as audit_capabilities)
 from .fx_invalidation import CAPABILITY as _FX_INVALIDATION_CAPABILITY, validate_fx_invalidation
@@ -53,6 +56,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     "financial_carry_v1", "financial_products_v1", "financial_risk_v1",
     "order_execution_v1", "order_recorded_reports_v1", "financial_observations_v1",
     RECORDED_CUMULATIVE_CONFIRMATION_CAPABILITY,
+    RECORDED_CUMULATIVE_WORKING_CORRECTION_CAPABILITY,
     "order_recorded_working_spot_correction_v1",
     "order_recorded_working_spot_quantity_correction_v1",
     "order_recorded_working_linear_reduction_correction_v1",

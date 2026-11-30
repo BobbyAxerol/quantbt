@@ -1,5 +1,14 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Recorded cumulative working correction /108
+
+Audit the native recorded spot and linear reduction paths with a partially
+filled cumulative order. Reconcile the current reserve, effective price
+and fees, and the real client receipt after restore under isolated and
+pooled cross. Historical quantity changes require reconciliation of the
+later economic snapshots.
+[Report](RECORDED_CUMULATIVE_WORKING_CORRECTION_REPORT.md) and [result](recorded_cumulative_working_correction_result.json).
+
 ## Recorded cumulative confirmation /107
 
 The recorded-order owner retains unchanged terminal cumulative totals as

@@ -1,13 +1,13 @@
 //! Check a recorded prefix using retained authority before publishing a restore.
 use super::{
-    binding::validate_recorded_limit,
+    binding::{validate_recorded_after_confirmation, validate_recorded_limit},
     super::{emission::empty_effects, quantities::reduction_fits, revised_reductions::validate_spot_reduction_postings},
 };
 use crate::{
     account::{carry::*, native_currency::*},
     orders::{
         execution_v1::{OrderActionV1, OrderReportKindV1},
-        lifecycle_v1::{ExecutionValueV1, LifecycleV1, ReportAdmissionV1, TerminalReasonV1},
+        lifecycle_v1::{ExecutionValueV1, ReportAdmissionV1},
     },
 };
 use std::collections::{BTreeMap, BTreeSet};
@@ -18,7 +18,8 @@ impl CarrySessionV1 {
         let invalid = || FinancialErrorV1::InvalidInput("invalid durable cumulative confirmation");
         let mut pending = BTreeMap::new();
         for (_, order) in owner.orders.iter() {
-            let mut latest_sequence = None;
+            let mut frontier = None;
+            let mut last_confirmation = None;
             for row in order.lifecycle.report_history() {
                 let ExecutionValueV1::Cumulative { sequence, quantity } = row.report.value else {
                     if row.admission == ReportAdmissionV1::CumulativeConfirmation {
@@ -27,20 +28,29 @@ impl CarrySessionV1 {
                     continue;
                 };
                 if row.admission == ReportAdmissionV1::CumulativeConfirmation {
-                    let LifecycleV1::Terminal(terminal) = order.lifecycle.lifecycle() else {
-                        return Err(invalid());
-                    };
-                    if terminal.reason != TerminalReasonV1::Filled || quantity == 0
-                        || row.report.times.economic < terminal.times.economic
-                        || row.report.times.available < terminal.times.available
+                    if quantity == 0
                         || row.report.revision.0 != 0
-                        || latest_sequence.is_none_or(|prior| sequence <= prior)
+                        || frontier.is_none_or(|(prior, economic, available)| {
+                            sequence <= prior || row.report.times.economic < economic
+                                || row.report.times.available < available
+                        })
                         || pending.insert((row.report.order.0, row.report.id.0), (&row.report, quantity)).is_some()
                     {
                         return Err(invalid());
                     }
+                    last_confirmation = Some(&row.report);
+                } else if row.admission == ReportAdmissionV1::Original
+                    && owner.execution_operations.get(&(row.report.order.0, row.report.id.0))
+                        .is_some_and(Option::is_some)
+                {
+                    validate_recorded_after_confirmation(&row.report, last_confirmation)?;
                 }
-                latest_sequence = Some(latest_sequence.map_or(sequence, |previous: u64| previous.max(sequence)));
+                let economic = row.report.times.economic;
+                let available = row.report.times.available;
+                frontier = Some(frontier.map_or((sequence, economic, available),
+                    |(old_sequence, old_economic, old_available)| (
+                        sequence.max(old_sequence), economic.max(old_economic), available.max(old_available),
+                    )));
             }
         }
         if pending.is_empty() {
@@ -63,13 +73,16 @@ impl CarrySessionV1 {
                 || clocks != (marked.times.economic.0, marked.times.available.0, marked.times.received.0)
                 || owner.execution_operations.get(&key) != Some(&None)
                 || receipt.order_id != report.order.0 || receipt.revision_id != report.order_revision.0
-                || receipt.kind != OrderReportKindV1::Reconciled || receipt.filled_count as u64 != total
-                || receipt.accepted_count != receipt.filled_count || receipt.working_count != 0
+                || receipt.kind != OrderReportKindV1::Reconciled
+                || u64::try_from(receipt.filled_count).ok() != Some(total)
+                || receipt.accepted_count.checked_sub(receipt.filled_count) != Some(receipt.working_count)
+                || receipt.working_count < 0
                 || receipt.terminal_unfilled_count != 0 || receipt.fill_delta_lots != 0
                 || receipt.fill_price_ticks.is_some() || !receipt.fees.is_empty() || entry.effects != empty_effects()
                 || prior.is_none_or(|prior| prior.revision_id != receipt.revision_id
                     || prior.filled_count != receipt.filled_count || prior.accepted_count != receipt.accepted_count
-                    || prior.working_count != 0 || prior.actual_fill_lots != receipt.actual_fill_lots
+                    || prior.working_count != receipt.working_count || prior.terminal_unfilled_count != 0
+                    || prior.actual_fill_lots != receipt.actual_fill_lots
                     || prior.execution_detail_watermark != receipt.execution_detail_watermark)
             {
                 return Err(invalid());
