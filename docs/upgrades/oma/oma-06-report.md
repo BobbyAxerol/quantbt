@@ -63,3 +63,13 @@ The paired sealed-batch publication and its pending feedback checkpoint
 remain open. Source, including all previous conditional controls, passed
 275 tests. Cleanup verified 44 files after checking 177 host processes and
 observed +28,532,736 available bytes. [Exact source receipt](oma-06-continuation-source.json)
+
+The interim candidate `f0a2249` passed the same 275 exact tests on the source,
+direct core wheel and sdist-built core wheel with the frozen native `/112`.
+Each installed role verified 342 module origins, including the conditional
+binding. The seven measured commands took 107.66 seconds with peak RSS
+238,936,064 bytes. Cleanup checked 171 host processes and 77 hashes and
+observed +179,666,944 free bytes. This qualifies the current trigger and
+continuation slice while OMA-06 remains open. Q121's concurrent `/120` change
+owns detached funding and transfer receipt authority. RI's `68854bd` owns
+custody. Neither touched the files for this slice. [Installed receipt](oma-06-trigger-installed.json)
