@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Atomic financial corrections /110.**
+Verify one native journal transaction for multiple actual corrections and
+reserve adjustments. Reconcile observed and revised accounting, exact
+retry and decoded account custody. The grouped recorded-order lifecycle,
+public input and client receipt remain open.
+[Report](../docs/upgrades/q121-16/ATOMIC_FINANCIAL_CORRECTIONS_REPORT.md)
+and [result](../docs/upgrades/q121-16/atomic_financial_corrections_result.json).
+
 **Recorded cumulative restatement /109.**
 Admit an older fill quantity correction with an explicit downstream report
 and corrected total. Reconcile retained monetary roots, terminal or working

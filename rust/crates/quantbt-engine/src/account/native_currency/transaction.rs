@@ -211,6 +211,69 @@ impl FinancialAccountV1 {
         Ok(FinancialPreviewV1 { owner: self.owner, generation: self.generation, journal })
     }
 
+    /// Preview an explicit group of actual corrections at one knowledge time.
+    ///
+    /// Members replace distinct committed roots and share a dedicated known
+    /// cause. The revised ledger applies all replacements in economic order.
+    /// The as-observed net postings belong to the last declared member.
+    /// Any owned reservation adjustments are checked against that final book.
+    pub fn preview_correction_group(
+        &self,
+        corrections: &[FinancialOperationV1],
+        reservation_adjustments: &[FinancialOperationV1],
+        fault: FinancialFaultV1,
+    ) -> FinancialResult<FinancialPreviewV1> {
+        if self.poisoned {
+            return Err(FinancialErrorV1::Poisoned);
+        }
+        let Some(first) = corrections.first() else {
+            return Err(FinancialErrorV1::UnsupportedCorrection);
+        };
+        let cause = first.causation_id.ok_or(FinancialErrorV1::UnsupportedCorrection)?;
+        let mut targets = BTreeSet::new();
+        let invalid_correction = corrections.len() < 2 || corrections.iter().any(|op| {
+            let FinancialOperationKindV1::Correction { target, replacement } = &op.kind else { return true; };
+            op.available_at != first.available_at || op.causation_id != Some(cause)
+                || op.source_event_id != replacement.source_event_id || op.economic_at != replacement.economic_at
+                || replacement.revision != op.revision || !targets.insert(*target)
+        });
+        let invalid_adjustment = reservation_adjustments.iter().any(|op| {
+            !matches!(op.kind, FinancialOperationKindV1::Reserve(_) | FinancialOperationKindV1::Release { .. })
+                || op.causation_id != Some(cause) || op.economic_at != first.available_at
+                || op.available_at != first.available_at
+        });
+        if invalid_correction || invalid_adjustment {
+            return Err(FinancialErrorV1::UnsupportedCorrection);
+        }
+        if !self.applied.contains_key(&cause) && !self.completed_external_causes.contains(&cause) {
+            return Err(FinancialErrorV1::InvalidInput("unknown cause"));
+        }
+        let mut journal = FinancialJournalV1::new(self.retention, fault);
+        let mut prior = self.history.iter().filter(|op| op.causation_id == Some(cause)).peekable();
+        if prior.peek().is_some() {
+            if !prior.eq(corrections.iter().chain(reservation_adjustments)) {
+                return Err(FinancialErrorV1::DuplicateConflict);
+            }
+            Self::validate_fault_stage(fault)?;
+        } else {
+            let mut seen = BTreeSet::new();
+            for operation in corrections {
+                if !seen.insert(operation.operation_id)
+                    || !self.preflight_operation(&journal, operation, self.last_available_at)?
+                {
+                    return Err(FinancialErrorV1::DuplicateConflict);
+                }
+                journal.operations.push(operation.clone());
+            }
+            self.stage_correction_set(&mut journal, corrections, corrections.len())?;
+            if fault == FinancialFaultV1::AfterPostings {
+                return Err(FinancialErrorV1::InjectedPrecommit);
+            }
+            self.extend_journal(&mut journal, reservation_adjustments, FinancialAdmissionV1::ModelProposal, None)?;
+        }
+        Ok(FinancialPreviewV1 { owner: self.owner, generation: self.generation, journal })
+    }
+
     pub(super) fn extend_journal(
         &self, journal: &mut FinancialJournalV1, operations: &[FinancialOperationV1],
         mode: FinancialAdmissionV1,
@@ -223,49 +286,8 @@ impl FinancialAccountV1 {
             if !seen.insert(operation.operation_id) {
                 return Err(FinancialErrorV1::DuplicateConflict);
             }
-            if let Some(old) = self.applied.get(&operation.operation_id) {
-                if old != operation {
-                    return Err(FinancialErrorV1::DuplicateConflict);
-                }
+            if !self.preflight_operation(journal, operation, frontier)? {
                 continue;
-            }
-            let previous_source = self
-                .source_applied
-                .range((operation.source_event_id, 0)..=(operation.source_event_id, u32::MAX))
-                .next_back();
-            let linked_revision = matches!(&operation.kind,FinancialOperationKindV1::Correction{target,..}
-                if self.applied.get(target).is_some_and(|original|original.source_event_id==operation.source_event_id)
-                    && previous_source.is_some_and(|((_,revision),_)|operation.revision>*revision));
-            if (previous_source.is_some() && !linked_revision)
-                || journal
-                    .operations
-                    .iter()
-                    .any(|v| v.source_event_id == operation.source_event_id)
-            {
-                return Err(FinancialErrorV1::DuplicateConflict);
-            }
-            if self
-                .history
-                .len()
-                .checked_add(journal.operations.len())
-                .is_none_or(|n| n >= self.plan.maximum_operations)
-            {
-                return Err(FinancialErrorV1::Capacity);
-            }
-            if operation.available_at < operation.economic_at
-                || frontier.is_some_and(|v| v > operation.available_at)
-            {
-                return Err(FinancialErrorV1::InvalidInput("operation knowledge order"));
-            }
-            if operation.causation_id.is_some_and(|id| {
-                !self.applied.contains_key(&id)
-                    && !self.completed_external_causes.contains(&id)
-                    && !journal.operations.iter().any(|v| v.operation_id == id)
-            }) {
-                return Err(FinancialErrorV1::InvalidInput("unknown cause"));
-            }
-            if fault == FinancialFaultV1::AfterValidate {
-                return Err(FinancialErrorV1::InjectedPrecommit);
             }
             let before = observer
                 .as_ref()
@@ -283,6 +305,46 @@ impl FinancialAccountV1 {
             journal.operations.push(operation.clone());
             frontier = Some(operation.available_at);
         }
+        Self::validate_fault_stage(fault)
+    }
+
+    fn preflight_operation(
+        &self, journal: &FinancialJournalV1, operation: &FinancialOperationV1, frontier: Option<i64>,
+    ) -> FinancialResult<bool> {
+        if let Some(old) = self.applied.get(&operation.operation_id) {
+            return if old == operation { Ok(false) } else { Err(FinancialErrorV1::DuplicateConflict) };
+        }
+        let previous_source = self.source_applied
+            .range((operation.source_event_id, 0)..=(operation.source_event_id, u32::MAX)).next_back();
+        let linked_revision = matches!(&operation.kind, FinancialOperationKindV1::Correction { target, .. }
+            if self.applied.get(target).is_some_and(|original| original.source_event_id == operation.source_event_id)
+                && previous_source.is_some_and(|((_, revision), _)| operation.revision > *revision));
+        if (previous_source.is_some() && !linked_revision)
+            || journal.operations.iter().any(|v| v.source_event_id == operation.source_event_id)
+        {
+            return Err(FinancialErrorV1::DuplicateConflict);
+        }
+        if self.history.len().checked_add(journal.operations.len())
+            .is_none_or(|n| n >= self.plan.maximum_operations)
+        {
+            return Err(FinancialErrorV1::Capacity);
+        }
+        if operation.available_at < operation.economic_at || frontier.is_some_and(|time| time > operation.available_at) {
+            return Err(FinancialErrorV1::InvalidInput("operation knowledge order"));
+        }
+        if operation.causation_id.is_some_and(|id| !self.applied.contains_key(&id)
+            && !self.completed_external_causes.contains(&id)
+            && !journal.operations.iter().any(|v| v.operation_id == id))
+        {
+            return Err(FinancialErrorV1::InvalidInput("unknown cause"));
+        }
+        if journal.fault == FinancialFaultV1::AfterValidate {
+            return Err(FinancialErrorV1::InjectedPrecommit);
+        }
+        Ok(true)
+    }
+
+    fn validate_fault_stage(fault: FinancialFaultV1) -> FinancialResult<()> {
         if matches!(
             fault,
             FinancialFaultV1::AfterReserve | FinancialFaultV1::AfterRiskPreview

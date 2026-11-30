@@ -1,5 +1,13 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Atomic financial corrections /110
+
+The native financial account can preview and commit a group of immutable
+actual corrections and its funded reserve adjustments together. The
+recorded-order lifecycle and client receipt for a grouped correction
+remain open.
+[Report](ATOMIC_FINANCIAL_CORRECTIONS_REPORT.md) and [result](atomic_financial_corrections_result.json).
+
 ## Recorded cumulative restatement /109
 
 The admitted Rust recorded spot and linear reduction profiles can revise

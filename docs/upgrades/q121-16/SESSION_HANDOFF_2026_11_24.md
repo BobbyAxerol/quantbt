@@ -1,5 +1,14 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Atomic financial corrections /110
+
+Use one native financial preview for actual corrections to multiple roots
+with a shared source cause. Validate the final inventory, PnL and funding
+of reservation adjustments before committing. The record for this lane
+covers the financial-account boundary. The recorded-order group ingress
+and actual group receipt still need their own validation.
+[Report](ATOMIC_FINANCIAL_CORRECTIONS_REPORT.md) and [result](atomic_financial_corrections_result.json).
+
 ## Recorded cumulative restatement /109
 
 Use the typed downstream frontier for an authoritative correction of one

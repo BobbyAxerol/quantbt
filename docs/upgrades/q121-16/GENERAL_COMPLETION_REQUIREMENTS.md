@@ -646,3 +646,12 @@ fills, working reserve and committed receipt. Fresh restore verifies the
 spot books and both linear margin laws. General imports, multi-root
 correction and other execution profiles remain open.
 [Report](RECORDED_CUMULATIVE_RESTATEMENT_REPORT.md) and [result](recorded_cumulative_restatement_result.json).
+
+### Atomic financial corrections /110
+
+R1, R2, R2B and R10 advance at the native financial owner. An explicit
+group of correction roots reconciles spot and linear books in one
+transaction, including final reserve funding, exact retry and decoded
+account readback. Grouped order quantities, public ingress and client
+receipt authority remain open.
+[Report](ATOMIC_FINANCIAL_CORRECTIONS_REPORT.md) and [result](atomic_financial_corrections_result.json).

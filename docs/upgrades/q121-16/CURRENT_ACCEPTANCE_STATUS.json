@@ -29,6 +29,24 @@
     "docs/upgrades/q121-16/OBSERVED_ACTION_FX_BASIS_REPORT.md",
     "docs/upgrades/q121-16/observed_action_fx_basis_result.json"
   ],
+  "atomic_financial_corrections": {
+    "affected_rows": [
+      "R1",
+      "R2",
+      "R2B",
+      "R10"
+    ],
+    "checkpoint_restore_count": 6,
+    "ci_release": false,
+    "general_complete": false,
+    "installed_core_reused": true,
+    "installed_regression_passed": 398,
+    "report": "docs/upgrades/q121-16/ATOMIC_FINANCIAL_CORRECTIONS_REPORT.md",
+    "result": "docs/upgrades/q121-16/atomic_financial_corrections_result.json",
+    "result_sha256": "edc80694822fa0e718ed1b6e6f2b83c3a9bf904ac2e44b51fa8cf5c6ba3356f9",
+    "scope": "SCOPED_ATOMIC_FINANCIAL_CORRECTIONS_PASS",
+    "scratch_cleanup_complete": true
+  },
   "bar_controller_continuation": {
     "native_elf_sha256": "3b3d50263fe312efd3a6a766d0577469ab8e627473bce5b8a975918ce4bae6eb",
     "native_wheel_sha256": "356003d0a7599930a9bfaee36412bfabaf28f95d4236f043b4e8c3fbaf615043",

@@ -28,15 +28,8 @@ impl FinancialAccountV1 {
     ) -> FinancialResult<()> {
         use BalanceBucketV1 as B;
         use FinancialOperationKindV1 as K;
-        if let K::Correction {
-            target,
-            replacement,
-        } = &op.kind
-        {
-            if !op.fees.is_empty() || op.reservation.is_some() {
-                return Err(FinancialErrorV1::UnsupportedCorrection);
-            }
-            return self.stage_correction(journal, op, *target, replacement);
+        if matches!(op.kind, K::Correction { .. }) {
+            return self.stage_correction(journal, op);
         }
         let physical = match &op.kind {
             K::SettleTransfer { claim_id, .. } | K::ReturnTransfer { claim_id, .. } => {
