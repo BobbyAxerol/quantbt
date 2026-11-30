@@ -67506,6 +67506,18 @@ Mode 5 native gate. This recovered 53,248 observed bytes and ten
 inodes, with 27 protected source, receipt and log hashes verified.
 [Machine receipt](../docs/upgrades/ri/ri-storage-fixture-cache-followup-100.json)
 
+<a id="ri-full-closure-p01-handoff-funding-clock-100"></a>
+**Phase 1 step 5, Q121 /100 terminal handoff.** Verified owner
+commit `80c1221`, core/native artifacts, 96 exact file digests and
+539,540 custody keys. Q121 owns the `collect_action_receipts`
+funding-discharge and client-clock contract. RI consumes it through
+account and APF period outputs. Reconcile the unified plan, carry
+forward the /99 roster, include the /100 funding controls and then
+requalify source and installed artifacts before final signoff.
+The inherited 15,988 missing and three changed paths remain open.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-funding-clock-100.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-funding-clock-100.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
@@ -67600,6 +67612,8 @@ same-owner receipt timing and inherited FX in the same transfer
 module. Candidate `2fbb357` carries /99 through exact source,
 native, both normally installed wheels and Parquet. Final owner
 decisions still depend on the eligible tuple and required evidence.
+Q121 /100 `80c1221` has its authenticated funding-completion
+terminal. The RI composed /100 rerun follows that owner handoff.
 [Full /94 qualification](../docs/upgrades/ri/ri-full-closure-p12-installed-94.md) ·
 [Catalog-only qualification](../docs/upgrades/ri/ri-full-closure-p12-catalog-buffer-package-94.md) ·
 [Broader core roster](../docs/upgrades/ri/ri-full-closure-p12-catalog-core-roster-94.md) ·
