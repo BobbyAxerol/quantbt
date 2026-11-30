@@ -69581,6 +69581,18 @@ consumer composition.
 [Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-product-receipts-119.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-product-receipts-119.json)
 
+**Phase 2 custody inventory exit through /119.** Steps 9–10
+verify the authenticated `9b72c21` publication against /118.
+The projection contains 541,596 indexed paths. The new layer
+adds 128, changes 27 and removes zero. No event touches known
+gaps. The 15,988 missing and three changed originals retain
+15,927 distinct expected digests and zero metadata aliases.
+Custodians own exact recovery or signed disposition. RI
+reverified 16 pins with zero scratch, original payload reads or
+independent looks. This verifies custody metadata for the /119
+consumer composition.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-119.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
