@@ -61346,7 +61346,9 @@ actual historical postings.
 <a id="oma-04"></a>
 #### OMA-04 — Ordinary margin and admission
 
-**Status.** APPROVED / NOT_STARTED. Await listed dependency gates.
+**Status.** APPROVED / IN_PROGRESS for bounded synthetic ordinary native
+admission on `/112`, following the OMA-02 and OMA-03 scoped exits.
+[Exact entry, source owners and tests](../docs/upgrades/oma/oma-04-report.md).
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and

@@ -1,0 +1,111 @@
+{
+  "base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "candidate_parent": "fe1d94ccd21e5730dd547a78287d8dfb0bbe25f4",
+  "native": {
+    "elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+    "path": ".maturin/q121-16-8/attempt-002/recorded-spot-reduction-group-112/native48/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "afb5564f019a0cf250d7dd4d98983827c9c9fbee2dd41ce689162f372ce01cc8"
+  },
+  "phase": "OMA-04",
+  "prior": {
+    "cleanup": {
+      "host_pids_checked": 180,
+      "observed_free_bytes_delta": 30162944,
+      "observed_free_inodes_delta": 65,
+      "protected_files": 35,
+      "scratch_absent": true,
+      "status": "PASS"
+    },
+    "elapsed_seconds": 40.59,
+    "node_count": 120,
+    "path": "upgrade/local/oma-02-05-goal/oma-04/attempt-1",
+    "peak_rss_bytes": 395034624,
+    "seals": {
+      "admission.json": "d64ae4a08b05b8d4011fa0e924fc96261a1b4ea7582b5fdc8b6e5031980092cc",
+      "cleanup.json": "f060af478c83e1e238ca7ce940591584c9193fbe9ad65ed857be9bc741fe344f",
+      "journal.jsonl": "f4c12e663ba26f8cec61c5f25507fd913af14fddf074bd1f4158c4c2f00d865c",
+      "nodes.json": "9abc10755f163406bb0dcde1742c5867bfbbe871299f95727d8236a7be50dced",
+      "source.log": "ec10565e6aefdaff1994406de292aada965f8059608befc4767452e816e50eab",
+      "source.xml": "56138aaf015e020b123d2c31d159c29ee78aed4e8b87fb50c1e4798928bab1f3"
+    },
+    "status": "PASS"
+  },
+  "proof": {
+    "MAR-01": {
+      "accepted_order_ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "actual_postings": 0,
+      "rejected_order_ids": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "MAR-04": {
+      "free_margin": [
+        10000,
+        10000,
+        10000,
+        13000,
+        13000
+      ],
+      "maximum_probe_lots": [
+        500,
+        500,
+        500,
+        650,
+        650
+      ]
+    },
+    "MAR-08": {
+      "nonreduce_realized_by_first_size": {
+        "5": 150,
+        "8": 120
+      },
+      "nonreduce_terminal_lots": -3,
+      "original_long": 10,
+      "reduce_only_terminal_lots": 0
+    }
+  },
+  "schema": "quantbt.oma.source-slice.v1",
+  "siblings": {
+    "Q121": "0f3b018a6e9837ffebfb5242fb0758748f70bf42",
+    "RI": "eab9fe9bb7b94cf112c733615b956cc95a68b92e"
+  },
+  "source": {
+    "cleanup": {
+      "host_pids_checked": 169,
+      "observed_free_bytes_delta": 30162944,
+      "observed_free_inodes_delta": 65,
+      "protected_files": 35,
+      "scratch_absent": true,
+      "status": "PASS"
+    },
+    "elapsed_seconds": 41.64,
+    "node_count": 132,
+    "path": "upgrade/local/oma-02-05-goal/oma-04/attempt-2",
+    "peak_rss_bytes": 394686464,
+    "seals": {
+      "admission.json": "a857fc15b9b5551bf903a0a6ec9903121527d5906d7fda7c22a3dfb5e47c2af4",
+      "cleanup.json": "9c9524aac506fa36723b87d5285775db46125df00e0c13733ac7c019816e559f",
+      "journal.jsonl": "bb2937662c745a8e339aea77d84c78e7064232b5c25bd4db01e146ece9cb0306",
+      "nodes.json": "525dec28d5edd0a60feed01982211dbf1003e09976d7affedfdb308c6ec8b731",
+      "source.log": "b3e443cffc1c873bcc9e337cfa61417018427feb1da79086224efd7132b4a45d",
+      "source.xml": "4192321e9fe2ee482521464ffba21aa715935ff203fbb32b86dc4fb400a549e1"
+    },
+    "status": "PASS"
+  },
+  "status": "NATIVE_ADMISSION_SOURCE_PASS_PHASE_OPEN"
+}
