@@ -82,7 +82,8 @@ class LiquidityExecutionEvent:
 
     Trade aggressor_side is +1 buy/-1 sell. Bar price is an explicit modeled
     execution reference, lots is volume in instrument lots, and economic_at is
-    the close, strictly after bar_open_at. No intrabar path is inferred.
+    the close, strictly after bar_open_at. Market halt is an explicit synthetic
+    event, with book eligibility restored by a reset snapshot in a later epoch.
     """
 
     event_id: int
@@ -91,7 +92,7 @@ class LiquidityExecutionEvent:
     economic_at: int
     available_at: int
     received_at: int
-    kind: Literal["snapshot", "absolute", "delta", "trade", "gap", "bar"]
+    kind: Literal["snapshot", "absolute", "delta", "trade", "gap", "bar", "market_halt"]
     symbol: int
     epoch: int
     sequence: int
@@ -107,7 +108,7 @@ class LiquidityExecutionEvent:
 
     def __post_init__(self) -> None:
         _event(self)
-        _choice(self.kind, "kind", ("snapshot", "absolute", "delta", "trade", "gap", "bar"))
+        _choice(self.kind, "kind", ("snapshot", "absolute", "delta", "trade", "gap", "bar", "market_halt"))
         _integer(self.symbol, "symbol", high=255)
         _integer(self.epoch, "epoch")
         _integer(self.sequence, "sequence")
@@ -172,6 +173,8 @@ class LiquidityExecutionBundle:
         if not isinstance(self.profile, LiquidityExecutionProfile):
             raise TypeError("profile must be a LiquidityExecutionProfile")
         _tuple(self.events, "events", LiquidityExecutionEvent, 100_000)
+        if self.profile.fidelity != "synthetic" and any(event.kind == "market_halt" for event in self.events):
+            raise ValueError("market_halt requires declared synthetic depth")
         if any(event.kind == "bar" for event in self.events):
             if self.profile.fidelity != "bar_conditional":
                 raise ValueError("bar events require bar_conditional fidelity")
@@ -180,6 +183,7 @@ class LiquidityExecutionBundle:
 
 
 SYNTHETIC_DEPTH_STP_CAPABILITY = "order_synthetic_depth_stp_v1"
+MARKET_LIFECYCLE_CAPABILITY = "order_modeled_market_lifecycle_v1"
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

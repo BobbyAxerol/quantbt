@@ -142,3 +142,47 @@ group matching and checkpoint evidence closes the synthetic source part of
 `OMA-07/stp/group-transaction`. Installed roles and any exact venue-specific
 priority and FOK side-effect claims retain their qualification scope.
 [Native, source and predecessor receipt](oma-07-stp-transaction-source.json)
+
+## Order revision, market lifecycle and within-minute paths
+
+The declared synthetic halt enters at exchange availability 4 and reaches
+the client at 8. A working GTD buy keeps its 200 quote hold through clock 6
+and expires at 7. New IOC and FOK placements receive `ORDER_MARKET_HALTED`
+at 5 and 9. The old epoch print and snapshot supply zero fills. An explicit
+epoch reset at 10 permits the new FOK to buy two at 102. Final available quote
+is 19,796 with zero reserved. Cold continuation through the halt reproduces
+those outcomes. A halt received after the newer reset keeps the newly
+published client book. The exchange gate and the delayed source projection
+use the same declared event with their own frontiers. The active halt index
+is reconstructed from retained source identities on restore.
+
+An identified `place_rate_limited` response takes effect at 5 and reports
+at 8. At strategy decisions 3 and 7 the rejection is still unknown. Order 10
+has zero fills and the later FOK buys the original two lots. The explicit
+response preserves canonical command and report identity. Calibrated gateway
+limits, missing acknowledgements from an external source and automatic
+timeout/reconciliation need the corresponding venue and producer authority.
+
+The partial maker fills two at 100 before an amend crosses the book.
+`POST_ONLY_WOULD_TAKE` preserves revision 1, the two working lots, queue
+eligibility and the control account's holds. A later print fills the last
+two at 100. Two fee counts post, leaving 19,598 quote and zero held.
+Two separately declared one-minute paths have the same OHLC
+100/110/99/107. High-first triggers a five-lot trailing exit at 104.
+Low-first keeps the position open. The fixed path results carry synthetic
+fidelity, and the execution owner only sees the ordered eligibility tape.
+
+The first built candidate passed 489 source cases and failed both late-halt
+cases at the source frontier. The corrected candidate passed 492 distinct
+source cases and all three predecessor controls. The first failed XML and
+native artifact remain in custody. Exact build, scratch cleanup, source
+roster and literal outcomes are bound in the phase receipt. Installed core
+roles remain at the next gate. [Machine receipt](oma-07-market-state-source.json)
+
+Q121 `/122` and the RI installed working-order receipt now cover the
+producer's detached recorded-order handoff. Q121 owns reserve and order
+identity, clock/codec and transport. OMA owns the explicit synthetic halt,
+STP and rate-limit oracles on `/112`. RI owns reader lineage. A future
+integration must preserve request negotiation, inherited versus new fills,
+resting reserves, halt rejection, FOK rollback and both cold continuations.
+[Parallel checkpoint and affected roster](oma-07-market-state-source.json)

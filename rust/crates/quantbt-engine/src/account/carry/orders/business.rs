@@ -64,7 +64,9 @@ impl CarrySessionV1 {
                 place.revision_id,
                 matches!(
                     response.outcome,
-                    OrderBusinessOutcomeV1::PlaceAccepted | OrderBusinessOutcomeV1::PlaceRejected
+                    OrderBusinessOutcomeV1::PlaceAccepted
+                        | OrderBusinessOutcomeV1::PlaceRejected
+                        | OrderBusinessOutcomeV1::PlaceRateLimited
                 ),
             ),
             OrderCommandKindV1::Cancel { order_id } => {
@@ -191,7 +193,10 @@ impl CarrySessionV1 {
                 ));
             }
         } else {
-            if response.outcome == OrderBusinessOutcomeV1::PlaceRejected
+            if matches!(
+                response.outcome,
+                OrderBusinessOutcomeV1::PlaceRejected | OrderBusinessOutcomeV1::PlaceRateLimited
+            )
                 && (next.actual_fill_lots != 0
                     || next.reservation_id.is_some()
                     || next.lifecycle.lifecycle().is_working())
@@ -214,13 +219,11 @@ impl CarrySessionV1 {
                 response.order_id,
                 command.command_id,
                 OrderReportKindV1::Rejected,
-                Some(
-                    if response.outcome == OrderBusinessOutcomeV1::PlaceRejected {
-                        "DECLARED_MODELED_PLACE_REJECTED"
-                    } else {
-                        "DECLARED_MODELED_CANCEL_REJECTED"
-                    },
-                ),
+                Some(match response.outcome {
+                    OrderBusinessOutcomeV1::PlaceRejected => "DECLARED_MODELED_PLACE_REJECTED",
+                    OrderBusinessOutcomeV1::PlaceRateLimited => "DECLARED_MODELED_PLACE_RATE_LIMITED",
+                    _ => "DECLARED_MODELED_CANCEL_REJECTED",
+                }),
             )?;
             self.preflight_order_report(event.event_id, &report)?;
             // Cancel rejection does not release any reservation or executable leaf.

@@ -7,14 +7,15 @@ from types import SimpleNamespace
 import pytest
 
 from quantbt.core.order_execution import OrderExecutionFee
-from quantbt.core.order_algorithms import AlgorithmBbo
+from quantbt.core.order_algorithms import AlgorithmBbo, AlgorithmTrailing, TrailingDistance
 from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
 from quantbt.core.carry import CarryBundle
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from quantbt.core.liquidity_execution import SyntheticDepthStpBundleV1, SyntheticStpAccountV1
 from tests.accounting_q12104.test_oma_fixed_valuation import audited
 from tests.algorithms_q12110.test_q12110_public import (
-    balances, book, commands, reference, reports, request as algorithm_request, task,
+    balances, book, commands, observation, opportunity, reference, reports,
+    request as algorithm_request, task, template,
 )
 from tests.liquidity_q12109.test_public_depth import book_event, fills, place, request, run
 
@@ -269,3 +270,30 @@ def test_grouped_fok_consumption_and_effective_cancel_survive_cold_restore():
         result = restored.result(finalize=True)
     assert fills(result) == [(20, 100, 2), (20, 102, 3)]
     assert balances(result)[(0, 1)][:2] == (2, 0)
+
+
+@pytest.mark.parametrize("first,second,exit_lots", [(110, 99, 5), (99, 110, 0)])
+def test_declared_intraminute_paths_with_the_same_ohlc_have_distinct_trailing_outcomes(
+    first, second, exit_lots,
+):
+    second_ns = 1_000_000_000
+    path = [(4, 100), (20, first), (40, second), (60, 107)]
+    assert (path[0][1], max(price for _, price in path),
+            min(price for _, price in path), path[-1][1]) == (100, 110, 99, 107)
+    policy = AlgorithmTrailing(source="last", distance=TrailingDistance(kind="ticks", value=5))
+    spec = task(policy, place=template(style="market", price_ticks=None),
+                starts_at=second_ns, submit_at=second_ns, deadline_at=61 * second_ns)
+    value = algorithm_request(
+        spec,
+        opportunities=(opportunity(1, 3 * second_ns, 5),
+                       opportunity(2, 41 * second_ns, 5, side=-1, price=104)),
+        observations=tuple(observation(i, at * second_ns, price)
+                           for i, (at, price) in enumerate(path, 1)),
+    )
+    value = replace(value, as_of=62 * second_ns,
+                    fx=tuple(replace(price, maximum_age_ns=63 * second_ns) for price in value.fx))
+    result = run(value)
+    sells = [row for row in reports(result) if row["report_kind"] == 3 and row["side"] == -1]
+    expected = [(41 * second_ns, 104, 5)] if exit_lots else []
+    assert [(row["economic_at"], row["fill_price_ticks"], row["fill_delta_lots"]) for row in sells] == expected
+    assert balances(result)[(0, 0)][0] == (20020 if exit_lots else 19500)

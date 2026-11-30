@@ -42,7 +42,7 @@ class OrderBusinessResponse:
     command_id: int
     order_id: int
     revision_id: int
-    outcome: Literal["place_accepted", "place_rejected", "cancel_accepted", "cancel_rejected"]
+    outcome: Literal["place_accepted", "place_rejected", "cancel_accepted", "cancel_rejected", "place_rate_limited"]
 
     def __post_init__(self) -> None:
         _event(self)
@@ -54,7 +54,9 @@ class OrderBusinessResponse:
         _integer(self.command_id, "command_id")
         _integer(self.order_id, "order_id", high=_I64_MAX)
         _integer(self.revision_id, "revision_id")
-        _choice(self.outcome, "outcome", ("place_accepted", "place_rejected", "cancel_accepted", "cancel_rejected"))
+        _choice(self.outcome, "outcome", (
+            "place_accepted", "place_rejected", "cancel_accepted", "cancel_rejected", "place_rate_limited",
+        ))
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -189,10 +191,17 @@ class OrderBusinessResponsePlan:
 
 def required_order_capabilities(bundle: OrderExecutionBundle) -> tuple[str, ...]:
     """Additive Packet A requirements shared by direct and envelope ingress."""
+    from .liquidity_execution import MARKET_LIFECYCLE_CAPABILITY
     from .order_algorithms import AlgorithmBracket, AlgorithmBracketV2
 
     required = set()
     plan = bundle.business_response_plan
+    liquidity = bundle.liquidity_bundle
+    if (
+        (liquidity is not None and any(event.kind == "market_halt" for event in liquidity.events))
+        or (plan is not None and any(row.outcome == "place_rate_limited" for row in plan.responses))
+    ):
+        required.add(MARKET_LIFECYCLE_CAPABILITY)
     if plan is not None:
         required.add("order_business_responses_v1")
         if plan.capture_frontiers:

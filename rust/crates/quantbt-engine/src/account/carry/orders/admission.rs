@@ -267,6 +267,13 @@ impl CarrySessionV1 {
             Ok(value) => value,
             Err(_) => return Ok(Some("UNKNOWN_SYMBOL")),
         };
+        if self.order_execution
+            .as_ref()
+            .and_then(|state| state.liquidity.as_ref())
+            .is_some_and(|book| book.market_halted(order.place.symbol))
+        {
+            return Ok(Some("ORDER_MARKET_HALTED"));
+        }
         if matches!(order.place.tif, OrderTimeInForceV1::Gtd {expires_at} if expires_at <= event.economic_at)
         {
             return Ok(Some("EXPIRED_ON_ARRIVAL"));

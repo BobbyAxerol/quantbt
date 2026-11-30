@@ -30,6 +30,7 @@ pub(super) fn plan(bundle: &Bound<'_, PyAny>) -> PyResult<Option<OrderBusinessRe
             outcome: match text(&row, "outcome")?.as_str() {
                 "place_accepted" => OrderBusinessOutcomeV1::PlaceAccepted,
                 "place_rejected" => OrderBusinessOutcomeV1::PlaceRejected,
+                "place_rate_limited" => OrderBusinessOutcomeV1::PlaceRateLimited,
                 "cancel_rejected" => OrderBusinessOutcomeV1::CancelRejected,
                 "cancel_accepted" => OrderBusinessOutcomeV1::CancelAccepted,
                 _ => return Err(error("unsupported business response outcome")),

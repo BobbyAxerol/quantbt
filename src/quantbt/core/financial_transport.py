@@ -69,6 +69,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     "order_recorded_working_linear_no_hold_correction_v1",
     "order_effective_rules_v1", "liquidity_execution_v1", "order_algorithms_v1",
     liquidity_execution.SYNTHETIC_DEPTH_STP_CAPABILITY,
+    liquidity_execution.MARKET_LIFECYCLE_CAPABILITY,
     "package_execution_v1", "historical_funding_entitlement_v1",
     "financial_stream_committed_risk_report_v1",
     "order_risk_observations_v1", "order_risk_observations_v2", "order_protective_handoff_v2", "financial_observation_budget_v2",

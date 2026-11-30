@@ -136,8 +136,7 @@ impl CarrySessionV1 {
             .received_liquidity
             .as_mut()
             .expect("book projection")
-            .apply(row, source.available_at)?;
-        Ok(())
+            .receive(row, source.available_at)
     }
 
     pub(super) fn book_would_take(&self, order: &NativeOrderV1, at: i64) -> FinancialResult<bool> {
