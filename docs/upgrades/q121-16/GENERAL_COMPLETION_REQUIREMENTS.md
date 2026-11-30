@@ -520,3 +520,12 @@ R2, R5, R6, R8 and R10 receive scoped evidence. Native depth quote FOK requires 
 
 R1, R2, R5, R6, R8 and R10 receive scoped evidence. Tick and price-band activation invalidates the affected native execution book until an explicit new epoch reset. Source prices are checked before admission, and restore compares the known reset to historical fill causes. Alias-only changes retain depth authority.
 [Report](DEPTH_DEFINITION_EPOCH_REPORT.md) and [result](depth_definition_epoch_result.json).
+
+### Native V6 direct position exit receipts /96
+
+R2, R2B, R3, R4, R5, R7, R8 and R10 receive scoped evidence. Native direct
+reductions contribute exit authority through their actual position postings
+and received account reports. The tested two physical hedged inventories and
+their receipt-only restores preserve the native books under isolated and
+pooled cross gross margin.
+[Report](DIRECT_POSITION_ACTION_RECEIPT_REPORT.md) and [result](direct_position_action_receipt_result.json).

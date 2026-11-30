@@ -1,5 +1,13 @@
 # Current OHLCV execution and reporting matrix
 
+## Native V6 direct position exit receipts /96
+
+The audited native recorded-orders profile includes direct position reductions
+that have matching original position postings and delivered account receipts.
+Flat inventory before receipt remains an open action for closed PnL and
+win-rate reporting. The named controls cover isolated and pooled cross.
+[Report](DIRECT_POSITION_ACTION_RECEIPT_REPORT.md) and [result](direct_position_action_receipt_result.json).
+
 ## Native depth definition epoch /95
 
 Tick and price-band activation invalidates the affected native execution book until an explicit new epoch reset. Source prices are checked before admission, and restore compares the known reset to historical fill causes. Alias-only changes retain depth authority.

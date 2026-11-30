@@ -12288,6 +12288,15 @@
     }
   ],
   "open_defects": [],
+  "direct_position_action_receipt": {
+    "general_status": "OPEN",
+    "report": "DIRECT_POSITION_ACTION_RECEIPT_REPORT.md",
+    "result": "direct_position_action_receipt_result.json",
+    "result_sha256": "302d545e77e9b1a69d2df7df75c9d2472bae1acc36284e3dbb551378b8735f9f",
+    "scope": "SCOPED_NATIVE_V6_DIRECT_POSITION_RECEIPT_PASS",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "depth_replenishment_e121_38": {
     "report": "PUBLISHED_PROFILE_ACCEPTANCE_REPORT.md",
     "result": "depth_replenishment_e121_38_result.json",

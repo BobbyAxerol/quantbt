@@ -1,5 +1,14 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native V6 direct position exit receipts /96
+
+Use the updated core with the existing native V6 receipt capability. The
+reporting identity reflects the new direct-exit authority when present.
+Native checkpoint bytes and the receipt descriptor keep their existing
+formats. Retain the original native journal and receipt frontier when
+reading a prior checkpoint.
+[Report](DIRECT_POSITION_ACTION_RECEIPT_REPORT.md) and [result](direct_position_action_receipt_result.json).
+
 ## Native depth definition epoch /95
 
 Use `order_depth_definition_epoch_v1` on the current native binary. After changing tick or price bands, send an explicit higher-epoch reset before using this depth for new executions. Rebuild rejected historical checkpoints from the earlier valid source state.

@@ -148,6 +148,34 @@ def _recorded_roots(pages, clock):
     return owners
 
 
+def _direct_position_exits(pages, clock):
+    """Identify direct reductions from the original position posting and clock."""
+    direct = {root['operation_id']: root['event_id'] for root in clock.roots()
+              if root['binding'] == 'RAW_INPUT' and root['kind'] == 'PositionFill'}
+    if not direct:
+        return {}
+    fills = {row['operation_id']: row for row in pages.rows('account.operations')
+             if row['parent_row'] is None and row['operation_id'] in direct and row['lots']}
+    seen = set()
+    exits = {}
+    for posting in pages.rows('account.position_postings'):
+        identity = posting['operation_id']
+        fill = fills.get(identity)
+        if fill is None:
+            continue
+        before = posting['before_lots']
+        require(identity not in seen
+                and all(posting[key] == fill[key] for key in (
+                    'source_event_id', 'account', 'instrument', 'economic_at', 'available_at'))
+                and posting['after_lots'] - before == fill['lots'],
+                'direct position fill differs from its original native posting')
+        seen.add(identity)
+        if before and (before > 0) != (fill['lots'] > 0):
+            exits[direct[identity]] = (None, fill['account'], 'PositionFill')
+    require(seen == fills.keys(), 'direct position fills lack complete native postings')
+    return exits
+
+
 def _revised_product_totals(pages, operation_rows, operations, settlements, clock, events):
     totals = {identity: (row['payout_count'], row['revision']) for identity, row in settlements.items()}
     revisions = {identity: row for identity, row in operations.items()
@@ -264,8 +292,10 @@ def collect_action_receipts(result, executed, pages, accounts):
     events = {row['event_id']: row for row in clock.clock.events()}
     order_roots = _recorded_roots(pages, clock.clock)
     product_roots = _product_close_roots(pages, clock.clock, events)
-    require(order_roots.keys().isdisjoint(product_roots), 'native order and product roots share one causal event')
-    roots = order_roots | product_roots
+    direct_exits = _direct_position_exits(pages, clock.clock)
+    roots = order_roots | product_roots | direct_exits
+    require(len(roots) == len(order_roots) + len(product_roots) + len(direct_exits),
+            'native monetary roots share one causal event')
     pending = {account: [] for account in accounts}
     latest = {}
     seen = set()
@@ -306,7 +336,10 @@ def collect_action_receipts(result, executed, pages, accounts):
             'actual receipt delivery count differs from native order/account output')
     unknown_pending = header['pending_events'] - sum(map(len, pending.values()))
     require(unknown_pending >= 0 and reader() == roster, 'action receipt roster changed or exceeds the pending frontier')
-    return ActionReceipts(sha256(_encode([clock.identity, roster])).hexdigest(),
+    authority = [clock.identity, roster]
+    if direct_exits:
+        authority.append(['raw_position_exit_v1', sorted(direct_exits.items())])
+    return ActionReceipts(sha256(_encode(authority)).hexdigest(),
                           tuple((a, tuple(events)) for a, events in sorted(pending.items())),
                           tuple((a, *value) for a, value in sorted(latest.items())),
                           frozenset(received_exits), unknown_pending)

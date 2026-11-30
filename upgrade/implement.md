@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Native V6 direct position exit receipts /96.**
+Join a direct native position reduction to the posted lot change and actual
+account receipt before recognizing closed-action PnL and win rate. The tested
+isolated and pooled cross accounts preserve fills, fees and risk collateral
+while awaiting receipts and through independent checkpoint readback.
+[Report](../docs/upgrades/q121-16/DIRECT_POSITION_ACTION_RECEIPT_REPORT.md)
+and [result](../docs/upgrades/q121-16/direct_position_action_receipt_result.json).
+
 **Native depth replenishment E121-38.**
 One public literal control passed on each of source, wheel and sdist-derived
 wheel with the /95 native artifact. Duplicate and repeated snapshots did not

@@ -1,5 +1,13 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native V6 direct position exit receipts /96
+
+A direct native position reduction can close its physical action once the
+original position posting and actual delivered account receipt prove the
+exit. The tested isolated and pooled cross streams restore the pending receipt
+and deliver it without booking another fill.
+[Report](DIRECT_POSITION_ACTION_RECEIPT_REPORT.md) and [result](direct_position_action_receipt_result.json).
+
 ## Native depth replenishment E121-38
 
 The existing synthetic depth route passed the duplicate snapshot, absolute
