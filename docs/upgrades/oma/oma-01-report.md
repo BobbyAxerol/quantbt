@@ -486,3 +486,49 @@ rollback preimage. The F2 draft is for separate approval after F1.
 Both [evidence decisions](#oma-01-action-e-scope-decisions) remain open.
 The latest Q121 working atomic financial corrections need their own
 producer receipt, and OMA-02 remains at its owner entry gate.
+
+<a id="oma-01-action-f1-109-result"></a>
+## Action F1 — Exact local /109 source integration
+
+The maintainer approved the exact Q121 `/109` source integration on
+`feat/oma-institutional-simulation-v1.2`. OMA merge
+`03b49eeecb2be20cb8bbe78f88211b69238bc45e` has first parent
+`48af08ead48baca241703659b73ef4420c57ba47` and second parent
+`1bbaffb1bc8f74ee36f225edde0a76606d7050c5`. The staged tree and the
+merge tree both resolve to `92e0f066b8ec0afd5ad6f72ea6dfabbde3f0420b`.
+Q121 `/108` is in the second parent's ancestry. The first parent
+retains the exact OMA preimage and `/107` runtime evidence. [Machine receipt](oma-01-109-action-f1.json).
+
+| Gate | Observed F1 evidence |
+| --- | --- |
+| Three-branch scope | The `/107`-based join had 29 incoming paths, including 16 production files. Only `upgrade/implement.md` overlapped OMA's commits. The staged plan matched the in-memory preview byte for byte, kept the two Q121 closeouts and preserved the exact OMA section. |
+| Source and ABI | Staged and committed `src`, `rust` and `tests` match sealed `/109`. The public factories, endpoint and stream adapter files match the compared source behind F0. Native API `0.4`, core ABI `0.5` and stream V2 source remain on the validated contract. The added `/109` recorded capability is `order_recorded_cumulative_restatement_v2`. |
+| Preserved evidence and plan | All 106 F0 pins passed again both before and after staging. The OMA guide bytes and its `whitespace` attribute match the preimage. Eleven prior OMA paths, including the historical receipts, were preserved. Scoped links, anchors and staged whitespace passed. |
+| Rollback | Exact OMA `/107` docs and source preimage `48af08e`, D1 integration `c443408`, and D2 artifacts/receipt remain identifiable. The `/109` Q121 core and native identities and the `/108` predecessor ELF are bound for separate runtime admission. |
+
+Q121 had already published `/110` `ec558eaa43bf092ff3f4e4d45c54a99893506428`
+at this checkpoint. It adds the atomic multi-root account preview and
+retains the `/109` public request scope. The Q121 working tree further
+overlaps recorded routing, ledger and checkpoint paths. F1 used the
+sealed `/109` blobs while that work continued on the producer branch.
+RI verified `/110` static core reuse at `5f3ce37` and installed RI
+retained-core ingress with `/109` and `/110` native at `538c17a`.
+The latter is RI evidence for 24 accepted ingress decisions across four
+pairings and 69 capabilities, with zero financial dispatch or checkpoint
+reads. Its reader qualification and artifacts retain their RI identity.
+The public grouped orders route, original evidence and broader runtime
+keep their owner gates.
+
+The timed integration took 6.451 seconds on one worker. The estimated
+checkout payload was 9,858,862 bytes against the 64 MiB allocation.
+Available disk was 15,572,520,960 bytes at entry and 15,570,763,776
+bytes at exit. Free inodes went from 5,649,167 to 5,649,154. No build,
+environment install, session, restore, scratch deletion or reclaim was
+required for F1. The three-worktree snapshots record concurrent changes
+and the clean OMA merge state.
+
+**Owner review.** The `/109` source gate is closed. The [F2 proposal](../../../upgrade/implement.md#oma-01-action-f2-109)
+requests a separate offline runtime gate on 50 named cases per role,
+three predecessor V2 refusals and six cold restores, with the exact
+cleanup inventory and budget. Original Dynamic Grid, venue/Nautilus
+authority and OMA-02 remain open pending their explicit decisions.
