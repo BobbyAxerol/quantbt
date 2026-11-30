@@ -67669,6 +67669,19 @@ authorized runtime and independent gates remain open.
 [Report](../docs/upgrades/ri/ri-full-closure-p12-review-register-102.md) ·
 [Register receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-102.json)
 
+**Phase 1 /103 producer handoff.** The authenticated Q121
+terminal `9ebc46e` advances modeled opportunity freshness and
+quote FOK atomicity. Existing producer checks cover 158 source
+cases, 16 on each installed role and seven stored packet
+dispositions. The audit rehashed 130 files, retained 539,834
+custody keys and left zero scratch. Q121 owns the execution,
+checkpoint and native guard. RI owns the affected account, depth
+and report consumers. The next composed source uses /103 first,
+and affected runtime and separately authorized cold execution
+retain their own gates.
+[Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-opportunity-103.md) ·
+[Receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-opportunity-103.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** Reviewed commit histories
 and both unified plans at Q121 `f97613b` and RI `ed8b5c7`.
