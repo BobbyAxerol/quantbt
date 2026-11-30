@@ -60538,7 +60538,8 @@ Existing factory calls, route defaults, sizing/leverage conventions,
 Mode 1/4/5 chronology and selection, and RI/APF archive reads are the
 compatibility baseline. Policy or behavior changes need their own
 versioned owner decision. Each planned phase requires approval before
-its work begins. See the [resource cleanup phase](#oma-resource-cleanup)
+its work begins. A single approval can admit multiple named phases when
+the package states each scope, dependency and exit. See the [resource cleanup phase](#oma-resource-cleanup)
 for the per-lane build/test admission and exit receipt.
 
 #### Phase journal, technical debt and owner review
@@ -60572,17 +60573,17 @@ claim. Changes to accepted scope or semantics need a separate owner
 decision. Close an item by linking a new receipt and preserving its
 original record.
 
-Request one approval for the full phase, or one package for the remainder
-of a phase already underway. Give the exact candidate/worktree, scope,
-inputs, tests, cumulative resources, exit, gap dispositions and rollback.
-Under that approval, carry work through the internal checkpoints,
-diagnose failures, fix in-scope gaps, rerun invalidated checks and clean
-up before reporting the phase result. Keep each attempt and send progress
-at material checkpoints. Ask again only when a decision changes the
-approved candidate, scope, permissions, resource envelope or exit, or
-when the next phase is review-ready. Keep review-ready, approved complete
-and release authorization distinct. Commit each coherent verified scope
-with its journal on the approved branch, preserving unrelated work.
+Request one approval for the full phase or its remaining work. An approved
+goal can cover multiple complete phases with named dependency gates. Give
+the exact candidate/worktree, scope, inputs, tests, cumulative resources,
+exit, gap dispositions and rollback. Under that approval, carry work through
+the internal checkpoints, diagnose failures, fix in-scope gaps, rerun
+invalidated checks and clean up before reporting the phase result. Keep each
+attempt and send progress at material checkpoints. Ask again when a decision
+changes the approved base, scope, permissions, resource envelope or exit,
+or when an unapproved next phase is review-ready. Keep review-ready, approved
+complete and release authorization distinct. Commit each coherent verified
+scope with its journal on the approved branch, preserving unrelated work.
 
 **Plan amendment review (2026-11-30 UTC).** The maintainer requested
 the Q121 phase format and explicit closeout approval. Static checks
@@ -61102,6 +61103,38 @@ account-effective venue and Nautilus proof to OMA-08, OMA-02 and OMA-12
 respectively. Each target retains its own owner and independent exit.
 [Exact input rights and closure oracles](../docs/upgrades/oma/oma-01-report.md#oma-01-action-e-scope-decisions).
 
+<a id="oma-02-05-goal"></a>
+#### OMA-02 through OMA-05 — Proposed foundation goal approval
+
+**Status and goal.** `PROPOSED` for `oma-02-05-foundation`. One explicit
+approval admits local `/112` integration and full execution, remediation,
+verification, reporting and cleanup of four phases. The detailed scope,
+fixtures, budgets, exact options and approval text are in the [goal approval
+package](QUANTBT_OMA_02_05_GOAL_APPROVAL_V1_2_VI.md). Requirements and acceptance
+come from [guide W1–W7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma16)
+and the [acceptance catalogue](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17).
+
+| Stage | Admitted exit | Dependency or limit |
+| --- | --- | --- |
+| `/112` baseline | Exact source/core/native, focused source and both installed role results, predecessor refusal, cold restore, overlap and cleanup. | Q121 `320cc4a80213502a13287531f893ad76754d2fe2`; OMA-01 closeout `fb61e6a6711ec2500ba8468267ee4d1ede898aff`. |
+| [OMA-02](#oma-02) | Versioned policy and effective/known-time proof exercised on public routes, including unsupported and ambiguous policy. | Q121-02/06 for selected tuples; exact OKX/Binance account-effective evidence stays `BLOCKED_PROFILE/DATA` without authority. |
+| [OMA-03](#oma-03) | One ledger, exact postings, resource scopes, sizing and fixed-fact `VALUATION_ONLY`. | OMA-02 and scoped Q121-04/05; claims tied to supported scope and data. |
+| [OMA-04](#oma-04) | Atomic admission, reserves, chronological fills, typed refusal and partial recovery on declared tuples. | OMA-02/03 and scoped Q121-07/08; exact ordinary venue behavior requires its policy/source tuple. |
+| [OMA-05](#oma-05) | Actual, order-inclusive, projected and reachable risk on declared profiles, with independent literals and exact-or-bounded evidence. | OMA-02/03/04 and scoped Q121-06/07/12; exact venue PM requires dated risk-unit/account authority. |
+
+**Execution, debt and exit.** After approval, fix and rerun all in-scope
+gaps within approved inputs and budget without additional action approvals.
+Keep mandatory failures open and dependent work gated. Preserve the scope,
+owner, closure test and phase for each external-evidence item. Report and
+commit each phase at its verified exit, then proceed to the next phase in
+the goal when its prerequisites pass. Cover consumer effects with RI, record
+Q121/RI file, symbol and contract overlap before each phase and commit, and
+use the [journal](#oma-journal-contract) and [cleanup](#oma-resource-cleanup)
+rules. The proposed cap is 20 execution hours, one worker, 2 GiB test RSS,
+4 GiB build RSS, 5 GiB active scratch, 512 MiB retained growth and 5 GiB free
+reserve. The goal closes on four evidenced phase exits plus integrated final
+regression, artifact checks and cleanup. Review OMA-06 separately.
+
 <a id="oma-02"></a>
 #### OMA-02 — Venue rules and historical policy
 
@@ -61110,7 +61143,8 @@ respectively. Each target retains its own owner and independent exit.
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and
 CPU/RSS/time/disk budgets. Record the approval and scratch inventory in the phase
-journal.
+journal. [Foundation goal approval](#oma-02-05-goal) can admit this phase at
+its dependency gate. [OMA-02 execution details](QUANTBT_OMA_02_05_GOAL_APPROVAL_V1_2_VI.md#goi-oma-02).
 
 **Goal.** Resolve one deterministic, applicable policy per venue, product, account and
 clock, and surface uncertain or unsupported policy without weakening the declared
@@ -61178,7 +61212,8 @@ record those bounds and keep the affected exact claim open.
 **Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
 Record the exact expected and actual evidence for each WP and exit gate, outstanding
 items with owners and the named next decision. Complete in-scope closeout under
-the phase approval, then submit the next phase when review-ready.
+the phase approval. Continue to an approved next phase when its entry is evidenced,
+or submit it for review if it is outside the approved goal.
 
 **Commit Boundary / Rollback.** Keep immutable older profiles and readers. Select the
 approved earlier policy identity for replay and retain the transition/guard receipts.
@@ -61191,7 +61226,8 @@ approved earlier policy identity for replay and retain the transition/guard rece
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and
 CPU/RSS/time/disk budgets. Record the approval and scratch inventory in the phase
-journal.
+journal. [Foundation goal approval](#oma-02-05-goal) can admit this phase at
+its dependency gate. [OMA-03 execution details](QUANTBT_OMA_02_05_GOAL_APPROVAL_V1_2_VI.md#goi-oma-03).
 
 **Goal.** Represent feasibility as typed currency and scope resources from the same
 committed ledger used for actual economics.
@@ -61255,7 +61291,8 @@ and unsupported guards.
 **Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
 Record the exact expected and actual evidence for each WP and exit gate, outstanding
 items with owners and the named next decision. Complete in-scope closeout under
-the phase approval, then submit the next phase when review-ready.
+the phase approval. Continue to an approved next phase when its entry is evidenced,
+or submit it for review if it is outside the approved goal.
 
 **Commit Boundary / Rollback.** Preserve versioned valuation, unit and flow semantics
 and older artifacts. A rollback changes the selected contract for later runs and retains
@@ -61269,7 +61306,8 @@ actual historical postings.
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and
 CPU/RSS/time/disk budgets. Record the approval and scratch inventory in the phase
-journal.
+journal. [Foundation goal approval](#oma-02-05-goal) can admit this phase at
+its dependency gate. [OMA-04 execution details](QUANTBT_OMA_02_05_GOAL_APPROVAL_V1_2_VI.md#goi-oma-04).
 
 **Goal.** Enforce ordinary margin and resource feasibility before an order reaches the
 executable book, with chronological, coherent reserve/commit.
@@ -61332,7 +61370,8 @@ and OMA owns venue expected values. Required tuples stay open.
 **Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
 Record the exact expected and actual evidence for each WP and exit gate, outstanding
 items with owners and the named next decision. Complete in-scope closeout under
-the phase approval, then submit the next phase when review-ready.
+the phase approval. Continue to an approved next phase when its entry is evidenced,
+or submit it for review if it is outside the approved goal.
 
 **Commit Boundary / Rollback.** Keep existing declared margin contracts and a
 policy-versioned opt-in. Preserve all reported actual fills and failure traces.
@@ -61345,7 +61384,8 @@ policy-versioned opt-in. Preserve all reported actual fills and failure traces.
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and
 CPU/RSS/time/disk budgets. Record the approval and scratch inventory in the phase
-journal.
+journal. [Foundation goal approval](#oma-02-05-goal) can admit this phase at
+its dependency gate. [OMA-05 execution details](QUANTBT_OMA_02_05_GOAL_APPROVAL_V1_2_VI.md#goi-oma-05).
 
 **Goal.** Evaluate admitted risk-unit or scenario profiles from shared, committed
 positions, obligations, market roles and eligible open orders.
@@ -61407,7 +61447,8 @@ native/borrow/option integration gap separately from declared scenario conforman
 **Journal / Report / Review.** Apply the [OMA journal contract](#oma-journal-contract).
 Record the exact expected and actual evidence for each WP and exit gate, outstanding
 items with owners and the named next decision. Complete in-scope closeout under
-the phase approval, then submit the next phase when review-ready.
+the phase approval. Complete the goal-level checks and submit OMA-06 for
+separate review when ready.
 
 **Commit Boundary / Rollback.** Keep prior risk profiles and ordinary gross
 qualification. Preserve profile identity in archived results and restore approved
