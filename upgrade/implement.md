@@ -68017,6 +68017,22 @@ APF runtime on /107. RI owns the installed /107 checks. Fresh
 native runtime and final gates remain open.
 [Offline /107 packages receipt](../docs/upgrades/ri/ri-full-closure-p12-packages-cumulative-confirmation-107.json)
 
+**Phase 12 /107 source, installed and descriptor exit.** The
+exact source and both independently installed wheels pass the
+same 83 named cases. This includes 16 recorded shape checks
+and four pure capability negotiation checks in addition to the
+63 reporting and authored history controls. All 453 imports
+resolve to their selected core. The four descriptor roles load
+the intended ELF and verify identical shared fields, stream V2
+and the earlier modeled capabilities. Each /107 ELF admits
+`order_recorded_cumulative_confirmation_v1`. The /106 predecessor
+refuses the new capability in both core roles. The 71 retained
+and protected files were rehashed. All three staging mounts are
+inactive and empty. No native session, restore, original data
+or holdout was used. Broader native runtime, separately admitted
+cold and final review remain open.
+[Installed /107 receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-cumulative-confirmation-107.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
