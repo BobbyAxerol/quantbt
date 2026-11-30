@@ -49,6 +49,11 @@ class NativeFinancialReplayResult:
     def nav(self):
         return self.native.nav
 
+    def resource_snapshot(self, *, account, observation=-1):
+        """Read one account from the exact retained financial observation owner."""
+        from ..core.financial_resource_views import financial_resource_snapshot
+        return financial_resource_snapshot(self, account=account, observation=observation)
+
     def financial_audit_metadata(self):
         """Read detached audit metadata from this retained owner, or None."""
         reader = getattr(self.native, "financial_audit_metadata_v1", None)

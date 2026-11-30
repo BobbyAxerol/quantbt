@@ -61259,9 +61259,10 @@ approved earlier policy identity for replay and retain the transition/guard rece
 <a id="oma-03"></a>
 #### OMA-03 — Resource ledger, balance scopes and sizing
 
-**Status.** APPROVED / ENTRY_READY for the scoped Q121-04/05 ledger and the
+**Status.** APPROVED / IN_PROGRESS for the scoped Q121-04/05 ledger and the
 completed synthetic OMA-02 profile scope. The Q121-05 mixed-integration gate
-retains its recorded status. [OMA-02 prerequisite](../docs/upgrades/oma/oma-02-closeout.json).
+retains its recorded status. [OMA-02 prerequisite](../docs/upgrades/oma/oma-02-closeout.json)
+and [OMA-03 source and scope register](../docs/upgrades/oma/oma-03-report.md).
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and
