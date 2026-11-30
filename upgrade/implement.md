@@ -67758,6 +67758,18 @@ checks. Runtime, installation and final qualification remain open.
 [Report](../docs/upgrades/ri/ri-full-closure-p12-static-ledger-signed-pnl-104.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-static-ledger-signed-pnl-104.json)
 
+**Phase 12 /104 synthetic reporting exit.** Exact source
+`6a2e695` passes 36 owner ACC-01 controls, three RI conditional-risk
+cases and one joint action/campaign control. The joint case keeps
+the tiny positive action outcome after the shared adjustment, counts
+the separate loss and derives the same campaign profit factor from
+the canonical signed population. All 378 imported QuantBT modules
+resolve to the exact staged source. Cleanup rehashed 21 files,
+recovered 12,754,944 observed tmpfs bytes and left no active mount.
+This qualifies the synthetic consumer scope. Final installed and
+affected native/runtime, external evidence and release remain open.
+[Synthetic test receipt](../docs/upgrades/ri/ri-full-closure-p12-synthetic-campaign-104.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
