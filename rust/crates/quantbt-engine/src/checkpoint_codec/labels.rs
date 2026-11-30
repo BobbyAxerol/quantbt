@@ -1672,6 +1672,8 @@ const LABELS: &[&str] = &[
     "working order has no positive leaves",
     "working order violates revised size/price bounds",
     "working price/quantity off revised grid",
+    "working spot correction exceeds owned working spot inventory",
+    "working spot correction has off-grid working spot remainder",
     "working-order correction requires qualified reserve/action reconciliation",
     "working-order quantity correction requires ordinary spot reserve authority",
     "wrong schema/version or byte limit",

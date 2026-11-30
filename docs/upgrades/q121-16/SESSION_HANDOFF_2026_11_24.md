@@ -1,5 +1,13 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Single corrections to working spot reductions /113
+
+Verify actual recorded correction of one fill on a working spot reduce-only
+sell across incremental, cumulative and older cumulative restatement inputs.
+Reconcile the full same-order reserve on the corrected book and verify
+negative ownership, fresh restore and the later actual fill.
+[Report](RECORDED_SINGLE_SPOT_REDUCTION_REPORT.md) and [result](recorded_single_spot_reduction_result.json).
+
 ## Owned spot reduction correction groups /112
 
 Verify that a grouped correction rebuilds the complete remaining spot

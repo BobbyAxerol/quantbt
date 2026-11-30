@@ -673,3 +673,12 @@ against its corrected settled inventory and fee reserve. Refusals retain
 the prior book. Fresh restore preserves the group receipt and the one
 actual suffix fill. General execution and outcome scope remain open.
 [Report](RECORDED_SPOT_REDUCTION_GROUP_REPORT.md) and [result](recorded_spot_reduction_group_result.json).
+
+### Single corrections to working spot reductions /113
+
+R1, R2, R2B, R5, R8 and R10 advance for ordinary recorded corrections to one
+fill on a working spot reduce-only sell. Exact same-order liquidity and fee
+reserves are verified along with the native cash, retry and suffix evidence.
+General cross-order, product, imported outcome and execution compositions
+remain open.
+[Report](RECORDED_SINGLE_SPOT_REDUCTION_REPORT.md) and [result](recorded_single_spot_reduction_result.json).

@@ -1,5 +1,13 @@
 # Current OHLCV execution and reporting matrix
 
+## Single corrections to working spot reductions /113
+
+The Rust recorded-orders route supports ordinary single corrections of a
+working spot reduce-only sell. Base fees, debts, lot grid and competing
+orders constrain the revised hold. The controls cover incremental,
+cumulative and witnessed older cumulative corrections and their receipts.
+[Report](RECORDED_SINGLE_SPOT_REDUCTION_REPORT.md) and [result](recorded_single_spot_reduction_result.json).
+
 ## Owned spot reduction correction groups /112
 
 The Rust recorded-orders route supports grouped corrections on an

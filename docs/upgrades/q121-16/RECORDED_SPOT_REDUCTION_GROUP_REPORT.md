@@ -48,9 +48,11 @@ filesystem bytes by sharing storage for the two byte-identical core wheel
 copies, and verified 1,443 pinned hashes twice. The full inherited archive
 still has unresolved evidence gaps.
 
-General correction groups spanning orders, ordinary single-correction
-resizing of working spot reductions, dependent product-claim revisions
-and outcome/import/restore beyond the qualified profiles remain open.
+The `/113` successor qualifies ordinary single-correction resizing on
+working spot reductions. General correction groups spanning orders,
+dependent product-claim revisions and outcome/import/restore beyond the
+qualified profiles remain open.
+[Single-correction qualification](RECORDED_SINGLE_SPOT_REDUCTION_REPORT.md).
 Native margin, partial liquidity, async, FX and hedge remain open beyond
 their supported profiles. Q121-16.7 and 16.8 remain open. Older Rust boundary
 evidence remains unavailable. Nautilus remains opt-in for owned stops.

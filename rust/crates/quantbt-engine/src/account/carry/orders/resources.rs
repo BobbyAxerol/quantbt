@@ -8,6 +8,13 @@ use crate::{
 
 mod linear;
 
+#[derive(Clone, Copy)]
+enum ReservationProjectionV1 {
+    Ordinary,
+    CorrectionGroup,
+    SpotReductionCorrection,
+}
+
 impl CarrySessionV1 {
     /// Conservative per-fill fee/rounding bound: every tradable exact lattice
     /// block can be a separate fill. Rebates cannot fund an acceptance reserve.
@@ -25,18 +32,27 @@ impl CarrySessionV1 {
         event: &CarryEventV1,
         prefix: &[FinancialOperationV1],
     ) -> FinancialResult<Vec<ResourceAmountV1>> {
-        self.order_required_resources_at_prefix(order, event, prefix, false)
+        self.order_required_resources_at_prefix(order, event, prefix, ReservationProjectionV1::Ordinary)
     }
 
     pub(super) fn order_required_resources_after_group(
         &self, order: &NativeOrderV1, event: &CarryEventV1, corrections: &[FinancialOperationV1],
     ) -> FinancialResult<Vec<ResourceAmountV1>> {
-        self.order_required_resources_at_prefix(order, event, corrections, true)
+        self.order_required_resources_at_prefix(order, event, corrections, ReservationProjectionV1::CorrectionGroup)
+    }
+
+    pub(super) fn order_required_resources_after_spot_reduction_correction(
+        &self, order: &NativeOrderV1, event: &CarryEventV1, correction: &FinancialOperationV1,
+    ) -> FinancialResult<Vec<ResourceAmountV1>> {
+        self.order_required_resources_at_prefix(order, event, std::slice::from_ref(correction),
+            ReservationProjectionV1::SpotReductionCorrection)
     }
 
     fn order_required_resources_at_prefix(
-        &self, order: &NativeOrderV1, event: &CarryEventV1, prefix: &[FinancialOperationV1], grouped: bool,
+        &self, order: &NativeOrderV1, event: &CarryEventV1, prefix: &[FinancialOperationV1],
+        projection: ReservationProjectionV1,
     ) -> FinancialResult<Vec<ResourceAmountV1>> {
+        let grouped = matches!(projection, ReservationProjectionV1::CorrectionGroup);
         let binding = self.effective_order_binding(order)?;
         let ticks = order.reserve_price_ticks;
         let mut worst = std::collections::BTreeMap::new();
@@ -109,18 +125,22 @@ impl CarrySessionV1 {
             let mut lots = self.demand_lots(order, ticks, role, cap)?;
             if let Some((base, capacity)) = spot_reduction {
                 let funded = math.funded_spot_sell_lots(u32::from(base.0), price, lots, capacity, true)?;
-                if grouped {
+                if !matches!(projection, ReservationProjectionV1::Ordinary) {
                     let working = i64::try_from(order.lifecycle.quantities().working)
                         .map_err(|_| FinancialErrorV1::Overflow)?;
                     if lots != working {
-                        return Err(FinancialErrorV1::InvalidInput(
-                            "recorded correction group has off-grid working spot remainder",
-                        ));
+                        return Err(FinancialErrorV1::InvalidInput(if grouped {
+                            "recorded correction group has off-grid working spot remainder"
+                        } else {
+                            "working spot correction has off-grid working spot remainder"
+                        }));
                     }
                     if funded != working {
-                        return Err(FinancialErrorV1::InvalidInput(
-                            "recorded correction group exceeds owned working spot inventory",
-                        ));
+                        return Err(FinancialErrorV1::InvalidInput(if grouped {
+                            "recorded correction group exceeds owned working spot inventory"
+                        } else {
+                            "working spot correction exceeds owned working spot inventory"
+                        }));
                     }
                 }
                 lots = funded;

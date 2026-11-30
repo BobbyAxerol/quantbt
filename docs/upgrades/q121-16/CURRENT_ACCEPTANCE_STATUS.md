@@ -1,5 +1,13 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Single corrections to working spot reductions /113
+
+The ordinary recorded-orders route reconciles one corrected fill and the
+remaining spot sell reserve. It checks the actual quantity and fee lineage,
+owns the replacement reserve and admits the later recorded execution after
+a fresh restore. General acceptance remains open.
+[Report](RECORDED_SINGLE_SPOT_REDUCTION_REPORT.md) and [result](recorded_single_spot_reduction_result.json).
+
 ## Owned spot reduction correction groups /112
 
 The admitted working spot reduce-only group reconciles its full

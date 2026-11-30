@@ -130,6 +130,7 @@ impl CarrySessionV1 {
         } else {
             None
         };
+        let spot_reduction = working_correction && old.place.reduce_only && linear_reduction.is_none();
         next.actual_fill_lots = old
             .actual_fill_lots
             .checked_add(delta)
@@ -195,15 +196,15 @@ impl CarrySessionV1 {
         let resize_reserve = working_correction
             && (delta != 0 || held != projected_hold.as_ref() || held.is_none());
         if (resize_reserve || linear_reduction.is_some())
-            && (old.place.reduce_only && linear_reduction.is_none()
-                || self.order_execution.as_ref().is_some_and(|state| {
-                    let recorded_risk = linear_reduction.is_some() && state.risk_observations
-                        == Some(OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1);
-                    state.liquidity.is_some()
-                        || !state.algorithms.is_empty()
-                        || !state.packages.is_empty()
-                        || (!recorded_risk && (state.risk.is_some() || state.risk_observations.is_some()))
-                }))
+            && self.order_execution.as_ref().is_some_and(|state| {
+                let recorded_risk = linear_reduction.is_some() && state.risk_observations
+                    == Some(OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1);
+                state.liquidity.is_some()
+                    || !state.algorithms.is_empty()
+                    || !state.packages.is_empty()
+                    || (spot_reduction && !state.close_all.is_empty())
+                    || (!recorded_risk && (state.risk.is_some() || state.risk_observations.is_some()))
+            })
         {
             return Err(FinancialErrorV1::InvalidInput(
                 if linear_reduction.is_some() {
@@ -243,6 +244,10 @@ impl CarrySessionV1 {
             }
             let remaining = if !next.lifecycle.lifecycle().is_working() {
                 vec![]
+            } else if spot_reduction {
+                self.order_required_resources_after_spot_reduction_correction(
+                    &next, &boundary, &operations[0],
+                )?
             } else if linear_reduction.is_some() {
                 self.order_required_resources_after(&next, &boundary, &operations[..1])?
             } else {

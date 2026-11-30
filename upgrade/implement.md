@@ -57354,6 +57354,13 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Single corrections to working spot reductions /113.**
+Bind one actual incremental or cumulative correction to the revised reserve
+of the same spot reduce-only order. Qualify owned base, liabilities, maker
+and taker bounds, rollback and actual suffix after restore.
+[Report](../docs/upgrades/q121-16/RECORDED_SINGLE_SPOT_REDUCTION_REPORT.md)
+and [result](../docs/upgrades/q121-16/recorded_single_spot_reduction_result.json).
+
 **Owned spot reduction correction groups /112.**
 Reconcile working spot reduce-only inventory and remaining reservation
 in the same transaction as a cumulative correction group. Verify the

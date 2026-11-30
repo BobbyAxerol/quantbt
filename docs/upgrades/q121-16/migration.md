@@ -1,5 +1,15 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Single corrections to working spot reductions /113
+
+Use the existing recorded execution report for an incremental or cumulative
+correction. An older cumulative quantity correction still requires
+`OrderExecutionRecordedRestatementV2` with the witnessed downstream total.
+Require `order_recorded_working_spot_reduction_correction_v1` in the typed
+handshake when the run depends on working spot reduce-only reserve resizing.
+An unfunded or off-grid remainder rejects the correction atomically.
+[Report](RECORDED_SINGLE_SPOT_REDUCTION_REPORT.md) and [result](recorded_single_spot_reduction_result.json).
+
 ## Owned spot reduction correction groups /112
 
 A working spot reduce-only sell uses the existing cumulative
