@@ -1,5 +1,12 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Imported native V6 transfer FX fees /99
+
+V6 retains the native sender, currency, charge and actual receipt for each
+fee-bearing transfer operation. The named three-owner chain preserves
+settlement capital, historical FX fees and both margin laws through restore.
+[Report](IMPORTED_V6_TRANSFER_FX_FEES_REPORT.md) and [result](imported_transfer_fx_fees_result.json).
+
 ## Imported native V6 transfer receipts /98
 
 The V6 action plan accepts sealed native transfer claims and checks the exact

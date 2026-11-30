@@ -1,5 +1,7 @@
 """Native transfer claim and receipt ownership for physical actions."""
 
+from collections import defaultdict
+
 from .financial_action_cash import require
 
 
@@ -12,7 +14,7 @@ _TRANSFER_ROOTS = {'TransferPending', 'SettleTransfer', 'ReturnTransfer'}
 def qualified_transfer_operation(operation):
     width = _TRANSFER_OPERATIONS.get(operation.kind)
     return (width is not None and len(operation.payload) == width
-            and not (operation.fees or operation.resources or operation.reservation_id is not None))
+            and not operation.resources and operation.reservation_id is None)
 
 
 def opening_claim_receivables(component):
@@ -47,12 +49,16 @@ def transfer_receipt_owners(pages, events, accounts):
     claims = _claim_rows(pages, 'opening')
     postings = {identity: [] for identity in roots}
     flows = {identity: [] for identity in roots}
+    fees = {operation['row']: defaultdict(int) for operation in roots.values()}
     for row in pages.rows('account.cash_postings'):
         if row['operation_id'] in postings:
             postings[row['operation_id']].append(row)
     for row in pages.rows('account.capital_flows'):
         if row['operation_id'] in flows:
             flows[row['operation_id']].append(row)
+    for row in pages.rows('account.fees'):
+        if row['operation_row'] in fees:
+            fees[row['operation_row']][row['currency']] += row['count']
     receipts = {}
     for identity, operation in roots.items():
         event = events.get(identity)
@@ -65,7 +71,7 @@ def transfer_receipt_owners(pages, events, accounts):
             require(claim not in claims and count > 0, 'invalid native pending action transfer')
             sender, recipient, currency = (operation[key] for key in ('from', 'to', 'currency'))
             claims[claim] = sender, recipient, currency, count
-            expected = {(sender, 'Available'): -count, (sender, 'Receivable'): count}
+            expected = [(sender, currency, 'Available', -count), (sender, currency, 'Receivable', count)]
         else:
             require(claim in claims, 'native transfer resolution lacks its original claim')
             sender, recipient, currency, remaining = claims[claim]
@@ -75,13 +81,20 @@ def transfer_receipt_owners(pages, events, accounts):
             else:
                 claims[claim] = sender, recipient, currency, remaining - count
             credited = recipient if kind == 'SettleTransfer' else sender
-            expected = {(sender, 'Receivable'): -count, (credited, 'Available'): count}
+            expected = [(sender, currency, 'Receivable', -count), (credited, currency, 'Available', count)]
         require(sender != recipient and sender in accounts and recipient in accounts,
                 'native transfer has unknown action ownership')
         actual = postings[identity]
-        require(len(actual) == len(expected) and all(row['currency'] == currency for row in actual)
-                and {(row['account'], row['bucket']): row['after_count'] - row['before_count']
-                     for row in actual} == expected, 'native transfer receipt postings differ from the claim')
+        require([(row['account'], row['currency'], row['bucket'], row['after_count'] - row['before_count'])
+                 for row in actual[:2]] == expected, 'native transfer receipt postings differ from the claim')
+        fee_deltas = defaultdict(int)
+        for row in actual[2:]:
+            require((row['account'], row['bucket']) == (sender, 'Available'),
+                    'native transfer fee was not booked on the sender')
+            fee_deltas[row['currency']] += row['after_count'] - row['before_count']
+        require({c: n for c, n in fee_deltas.items() if n} ==
+                {c: -n for c, n in fees[operation['row']].items() if n},
+                'native transfer fee postings differ from the committed charges')
         expected_flows = [(sender, recipient, currency, count)] if kind == 'SettleTransfer' else []
         require([(row['from'], row['to'], row['currency'], row['count']) for row in flows[identity]]
                 == expected_flows, 'native transfer capital flow differs from the resolved claim')

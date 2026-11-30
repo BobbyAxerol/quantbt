@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Imported native V6 transfer FX fees /99.**
+Retain the sender's actual charges, original FX observations and shared
+receipt through initiation, partial settlement and residual return across
+three owners. Compare isolated and pooled cross against literal cash and
+outcome expectations.
+[Report](../docs/upgrades/q121-16/IMPORTED_V6_TRANSFER_FX_FEES_REPORT.md)
+and [result](../docs/upgrades/q121-16/imported_transfer_fx_fees_result.json).
+
 **Imported native V6 transfer receipts /98.**
 Reconcile an imported transfer claim and match both physical actions to the
 actual settlement or return receipt. The named isolated and pooled cross

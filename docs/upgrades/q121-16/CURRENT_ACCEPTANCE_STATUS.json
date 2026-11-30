@@ -12288,6 +12288,15 @@
     }
   ],
   "open_defects": [],
+  "imported_transfer_fx_fees": {
+    "general_status": "OPEN",
+    "report": "IMPORTED_V6_TRANSFER_FX_FEES_REPORT.md",
+    "result": "imported_transfer_fx_fees_result.json",
+    "result_sha256": "14c88f3dcc8cd2fc0f914e0cb6fc62e098de7f173591f0dd22f3a0405d1febc4",
+    "scope": "SCOPED_IMPORTED_V6_TRANSFER_FX_FEES_PASS",
+    "scratch_cleanup_complete": true,
+    "whole_requested_program_complete": false
+  },
   "imported_action_transfer_receipts": {
     "general_status": "OPEN",
     "report": "IMPORTED_V6_TRANSFER_RECEIPTS_REPORT.md",

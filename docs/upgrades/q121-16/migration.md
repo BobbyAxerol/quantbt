@@ -1,5 +1,13 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Imported native V6 transfer FX fees /99
+
+Use the updated core with the existing native V6 artifact. Supply explicit
+native fee facts on transfer inputs and retain the original observed FX
+prefix for non-reporting currencies. The sender pays the fees. The
+checkpoint format and native receipt descriptor retain their formats.
+[Report](IMPORTED_V6_TRANSFER_FX_FEES_REPORT.md) and [result](imported_transfer_fx_fees_result.json).
+
 ## Imported native V6 transfer receipts /98
 
 Use the updated core with the current native V6 receipt artifact. Bind each

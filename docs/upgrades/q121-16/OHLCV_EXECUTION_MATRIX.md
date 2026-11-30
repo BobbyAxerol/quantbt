@@ -1,5 +1,12 @@
 # Current OHLCV execution and reporting matrix
 
+## Imported native V6 transfer FX fees /99
+
+The audited disjoint physical actions accept native transfer fees on
+initiation, settlement and return. The actual fee posting belongs to the
+sender. Historical FX and the shared receipt remain authoritative.
+[Report](IMPORTED_V6_TRANSFER_FX_FEES_REPORT.md) and [result](imported_transfer_fx_fees_result.json).
+
 ## Imported native V6 transfer receipts /98
 
 Audited native V6 supports fee-free transfer initiation, partial settlement

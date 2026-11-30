@@ -546,3 +546,11 @@ Original claim and cash lineage determine receipt membership for both
 physical actions. Partial claim and delayed receipt restore retain the
 accounting and closed-outcome population under both tested margin laws.
 [Report](IMPORTED_V6_TRANSFER_RECEIPTS_REPORT.md) and [result](imported_action_transfer_receipts_result.json).
+
+### Imported native V6 transfer FX fees /99
+
+R1, R2, R2B, R3, R4, R5, R6, R8 and R10 receive scoped evidence. The
+fee-bearing transfer chain crosses three owners and retains the actual
+fee payer, currency, inherited FX and receipt frontier. The tested
+isolated and pooled cross cases reconcile the post-restore conversions.
+[Report](IMPORTED_V6_TRANSFER_FX_FEES_REPORT.md) and [result](imported_transfer_fx_fees_result.json).
