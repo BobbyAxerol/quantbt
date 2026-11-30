@@ -5496,6 +5496,60 @@
         "open_signoffs": 29,
         "ready_for_release": false
       }
+    },
+    "ri-117-apf-bridge-unit-source": {
+      "receipt": "docs/upgrades/ri/ri-apf-bridge-units-117.json",
+      "receipt_sha256": "d9b41c5b9123684f883d1183b49aebb402110c5811e2fcc3ddbb04e09a600650",
+      "receipt_commit": "4e6bb2860695a0863093e1afbb39ad8d82cbc9e4",
+      "source_artifact_pins": {
+        "q121": "377d983edab31eb91224482aa291f88c70f9166e",
+        "ri": "4e6bb2860695a0863093e1afbb39ad8d82cbc9e4"
+      },
+      "path": "RI execution discrepancy unit comparability",
+      "contract_profile": "Public APF discrepancy report",
+      "data_role": "Synthetic matching and mismatched event/monetary units",
+      "oracle": "Four typed mismatches and a signed equal-unit control",
+      "observed": "25 source passes. Invalid price, quantity and cash arithmetic remains unavailable and original event fields are retained.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "attempts.baseline.failed": 4,
+        "attempts.candidate.passed": 25,
+        "attempts.candidate.failed": 0,
+        "signed_comparable_control": true,
+        "new_financial_runs": 0,
+        "holdout_looks": 0,
+        "scratch": 0
+      }
+    },
+    "q121-117-ri-apf-bridge-installed": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-bridge-units-117.json",
+      "receipt_sha256": "1ac1b9cd47988d275dd00c9850eb51259a4b012ae93a43820fe81b793f1ccd2f",
+      "receipt_commit": "59b14e54e4a93e8a756b83beb8edf4b5631092a5",
+      "source_artifact_pins": {
+        "q121": "377d983edab31eb91224482aa291f88c70f9166e",
+        "candidate": "d5c39a60d661f677069634f5eefc748121e1c8d6",
+        "core_wheel_sha256": "5db014516ef3f9cc1d54fe23b40db48f30288b42aa66fe8dcc257f286d87689f"
+      },
+      "path": "RI installed /117 discrepancy comparability",
+      "contract_profile": "APF bridge and unchanged native compatibility",
+      "data_role": "Exact offline core artifacts with reused /117 native and predecessor roles",
+      "oracle": "207 named reader cases per role and the identical native matrix",
+      "observed": "Five bridge comparison cases added to 202 prior cases. Existing native owner gate and original actor scope remain open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "reader_cases_per_role": 207,
+        "prior_reader_cases_per_role": 202,
+        "new_bridge_unit_cases": 5,
+        "fixture_files": 40,
+        "pre_session_decisions.ACCEPTED": 204,
+        "pre_session_decisions.MISSING_NATIVE_CAPABILITY": 12,
+        "new_financial_executions": 0,
+        "new_restore_executions": 0,
+        "holdout_looks": 0,
+        "independent_outcome_reads": 0,
+        "cleanup.scratch": 0,
+        "authority_preflight_open.owner": "Q121"
+      }
     }
   },
   "requirements": [
@@ -11532,7 +11586,9 @@
         "q121-88-invalidated-fx-source-and-restore",
         "ri-116-stage-chronology-source",
         "q121-116-ri-stage-installed",
-        "q121-117-ri-exact-evidence-carry"
+        "q121-117-ri-exact-evidence-carry",
+        "ri-117-apf-bridge-unit-source",
+        "q121-117-ri-apf-bridge-installed"
       ],
       "open_items": {
         "owners": [
@@ -11585,7 +11641,9 @@
         "q121-115-ri-installed",
         "q121-116-ri-installed",
         "q121-117-ri-foreign-claim-evidence",
-        "q121-117-ri-exact-evidence-carry"
+        "q121-117-ri-exact-evidence-carry",
+        "ri-117-apf-bridge-unit-source",
+        "q121-117-ri-apf-bridge-installed"
       ],
       "open_items": {
         "owners": [
@@ -12179,7 +12237,8 @@
         "q121-115-ri-installed",
         "q121-116-ri-installed",
         "q121-116-ri-stage-installed",
-        "q121-117-ri-exact-evidence-carry"
+        "q121-117-ri-exact-evidence-carry",
+        "q121-117-ri-apf-bridge-installed"
       ],
       "open_items": {
         "owners": [

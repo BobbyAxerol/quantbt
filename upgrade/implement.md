@@ -69386,6 +69386,23 @@ outcomes were read. Original and final delivery gates stay open.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-bridge-units-117.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-bridge-units-117.json)
 
+**Phase 12 /117 APF unit delivery register refresh.** Step 58
+verifies 216 requirements, 184 receipts and 1,285 literal
+assertions. The two new receipts bind the source and installed
+scope of `V12-50/51/64` on `d5c39a6`. The prior /117 source
+and earlier installed identities retain their exact evidence.
+All 210 scoped and six unestablished classifications and
+29 open signoffs keep their disposition.
+
+The Q121 expiry authority defect remains open with 12 invalid
+component admissions on this tuple. The 15,991 original custody
+gaps and original actor and workload requirements retain their
+owners. RI-F has ten absent bindings and zero looks. The
+next sealed Q121 claim-settlement successor will have its own
+affected verification. External data, real evaluation and final
+delivery approvals remain separately gated.
+[Updated machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-117-units.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
