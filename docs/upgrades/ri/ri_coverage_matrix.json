@@ -6196,6 +6196,66 @@
         "cleanup.scratch_remaining": 0,
         "regression.holdout_reads": 0
       }
+    },
+    "ri-121-namespace-identity-work-source": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p03-namespace-identity-work-121.json",
+      "receipt_sha256": "a9b5cb14b3dcbd8642465460adcc6b6c76848bdd544069bbe9c96856bd9cbb9f",
+      "receipt_commit": "865377dc3869ae90ee92b720f7b79242e069a35e",
+      "source_artifact_pins": {
+        "q121": "c9c170f70bef623b7d05b4a371a40adc7bcb6dbe",
+        "source_sha256": "8e0ed31df4391c17d81d404fd92654c7a7f7a7b9612393d823da39cbe80bb7d8"
+      },
+      "path": "Namespace review reuses the identities verified by the current grant",
+      "contract_profile": "Authorized two-tape review with fixed semantic mappings",
+      "data_role": "Matched synthetic 128- and 512-observation tapes",
+      "oracle": "Every prior byte and dependency identity stays the same with one seal and mapping hash per recording",
+      "observed": "The measure has named sizes and exact report and grant hashes; entire route scalability remains scoped.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "LOCAL_SOURCE_PASS",
+        "regression.red.failure": 1,
+        "regression.green.passed": 48,
+        "regression.tape_seals_per_recording": 1,
+        "regression.mapping_hashes_per_recording": 1,
+        "regression.accepted.bytes": 14340,
+        "capacity.prior-512.tape_seals": 514,
+        "capacity.current-512.tape_seals": 2,
+        "capacity.current-512.output_bytes": 359900,
+        "capacity.current-512.dependency_count": 1026,
+        "capacity.current-512.output_sha256": "e0d61c45b2e26a21e15469d13102e053fbcc620d505896519ef5d43d4d43fe41",
+        "regression.holdout_reads": 0,
+        "cleanup.scratch_remaining": 0
+      }
+    },
+    "ri-121-namespace-identity-work-installed": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-namespace-identity-121.json",
+      "receipt_sha256": "983d72b5c1a7221c1bdc208993d4ca048d3c5cb733e83ac582616fec475c0bf8",
+      "receipt_commit": "751a068f7e415af5570d8486407e531e111dc8ef",
+      "source_artifact_pins": {
+        "q121": "c9c170f70bef623b7d05b4a371a40adc7bcb6dbe",
+        "candidate": "22fee830292475bbb6714efe1b95c0ff3b655981",
+        "core_wheel_sha256": "23216ca16f813c40268b1870cd935de03f6be72c0f0dec715e5ab17cba97a591"
+      },
+      "path": "Exact installed RI namespace witness and performance contract",
+      "contract_profile": "Same Q121 /121 producer and two matching offline wheels",
+      "data_role": "225 source and installed reader checks, prior native evidence at its exact candidate",
+      "oracle": "One changed package module and fixture. Identical reports and preserved dependency-grant refusal on both wheel roles.",
+      "observed": "Both wheels retain the broad reader roster and its calibration. Native ingress evidence remains bound to its prior tuple.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_121_NAMESPACE_IDENTITY_WORK_INSTALLED",
+        "reader_cases_per_role": 225,
+        "prior_reader_cases_per_role": 224,
+        "namespace_identity_cases_per_role": 1,
+        "fixture_files": 43,
+        "replaced_fixture_files": 1,
+        "unchanged_native_evidence.native_pairings": 12,
+        "unchanged_native_evidence.carried_only": true,
+        "unchanged_native_evidence.new_ingress_invocations": 0,
+        "holdout_looks": 0,
+        "new_financial_executions": 0,
+        "cleanup.scratch": 0
+      }
     }
   },
   "requirements": [
@@ -6579,7 +6639,9 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "follow-on-provider-vintages"
+        "follow-on-provider-vintages",
+        "ri-121-namespace-identity-work-source",
+        "ri-121-namespace-identity-work-installed"
       ],
       "open_items": {
         "owners": [
@@ -11502,7 +11564,9 @@
         "ri-03-quick-report:1",
         "ri-07-evidence-report:0",
         "two-axis-checkpoint",
-        "follow-on-provider-vintages"
+        "follow-on-provider-vintages",
+        "ri-121-namespace-identity-work-source",
+        "ri-121-namespace-identity-work-installed"
       ],
       "open_items": {
         "owners": [
@@ -12663,7 +12727,9 @@
         "ri-120-catalog-parsed-shape",
         "ri-120-opportunity-output-admission-source",
         "q121-121-ri-installed-receipts",
-        "ri-121-opportunity-section-budget-source"
+        "ri-121-opportunity-section-budget-source",
+        "ri-121-namespace-identity-work-source",
+        "ri-121-namespace-identity-work-installed"
       ],
       "open_items": {
         "owners": [
@@ -12936,7 +13002,8 @@
         "q121-119-ri-installed-receipts",
         "ri-119-lifecycle-budget-installed",
         "q121-120-ri-installed-receipts",
-        "q121-121-ri-installed-receipts"
+        "q121-121-ri-installed-receipts",
+        "ri-121-namespace-identity-work-installed"
       ],
       "open_items": {
         "owners": [

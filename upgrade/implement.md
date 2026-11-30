@@ -70009,6 +70009,16 @@ failure remains retained.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-namespace-identity-121.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-namespace-identity-121.json)
 
+**Phase 12 /121 namespace identity register.** Step 58 verifies
+216 requirements, 206 receipts and 1,546 literal assertions. The
+two new scoped receipts bind TAG-07, V12-29, V12-59 and V12-64 to the
+source and installed checks. The scoped reader candidate is
+22fee8302924. Native ingress proof
+remains on the earlier exact /121 candidate. The original custody
+gaps, expiry guard, ten RI-F bindings, zero independent looks and
+29 delivery signoffs retain their status.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-121-namespace-identity.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
