@@ -64833,6 +64833,33 @@ The market, visual and failed-test evidence remain in custody.
 Available space at exit is 119.24 MiB above the 5 GiB reserve.
 [Data and cache review](../docs/upgrades/ri/ri-disk-maintenance-data-images-2026-11-30.md)
 
+**Disk maintenance follow-up for test and Rust build scratch.** Inspect
+the top-level Hypothesis constants cache and three old Cargo target
+ELF copies outside the Q121 /96 custody index. Verify the QMS04, QMS08
+and release 1.2.0 copies against the exact retained wheel members and
+the applicable producer or native build receipts.
+Keep Hypothesis examples, pytest failure state, private data, visual
+evidence, package artifacts and the two historical tool environments
+that still have references. Review Docker image/container bindings and
+build cache without modifying the daemon. Compare the RI and Q121
+worktrees, read the custody chain and verify current native import and exact
+retained inputs before and after host-checked cleanup. One worker,
+512 MiB RSS, up to 1 MiB retained metadata, no build scratch.
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+<a id="ri-disk-maintenance-test-build-2026-11-30"></a>
+**Disk maintenance follow-up exit.** Removed 668 generated Hypothesis
+constants and three Cargo ELF copies verified against exact wheels.
+Observed 12,394,496 bytes and 670 free inodes recovered. The 182-process
+host review and 150 protected hashes pass. No removed path belongs to
+the current Q121 /96 custody chain. Docker reports 0 B build cache
+and four listed images in use. Retained market and account data,
+visual fixtures, historical tools, and package artifacts remain
+available. The separate Phase 12 /95 cleanup receipt records the
+temporary build, test and PyArrow lifecycles.
+[Cleanup report](../docs/upgrades/ri/ri-disk-maintenance-test-build-2026-11-30.md) ·
+[Phase 12 /95 cleanup](#ri-full-closure-p12-installed-95)
+
 **Phase 9 multi-block output budget admission on /81.** Continue
 steps 41 and 45 with the step 28 read-side contract on RI `94b39e5`
 and Q121 terminal `5769c1e`. Compare the current public cross-fit
