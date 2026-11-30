@@ -64645,6 +64645,16 @@ zero scratch, alias payload reads or independent access. The
 custodians still own restoration or signed dispositions.
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-112.json)
 
+**Phase 2 custody inventory exit through /113.** The authenticated
+layer adds 142 entries, changes 14 and removes zero. The 540,921-entry
+projection keeps the expected digests of all 15,988 missing and three
+changed originals. None of the 15,927 distinct expected digests has
+an alternate repository path in the index. The archive custodians
+still own exact recovery and signed dispositions. RI reads zero
+external files, alias payloads and independent outcomes. Sixteen
+metadata pins reverify with zero scratch.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-113.json)
+
 <a id="ri-full-closure-p03"></a>
 #### Phase 3 — RI-02/03 clocks, providers and forecast qualification
 
