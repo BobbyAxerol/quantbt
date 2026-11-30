@@ -64979,6 +64979,27 @@ RI owns unitization and the affected installed consumer proof.
 [Phase report](../docs/upgrades/ri/ri-full-closure-p04-investment-boundary-domain-121.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p04-investment-boundary-domain-121.json)
 
+<a id="ri-full-closure-p04-terminal-simple-domain-122"></a>
+**Phase 4 terminal return numeric-domain exit.** Steps 17–20
+preserve actual deficit and insolvency clocks when a finite
+terminal valuation has an unrepresentable simple return. The common
+unitizer makes this field unavailable with UNITIZATION_NUMERIC_OVERFLOW.
+The financial WFO consumer keeps its BANKRUPT sample and valid
+prefix. Later samples remain censored. A full redemption with
+positive NAV keeps the independently representable log return.
+
+The same synthetic controls fail three times before the correction.
+The source roster passes 347 cases, including Quick/APF,
+financial WFO and its policy and meta consumers. One existing
+Quick physical drawdown warning remains. Cleanup rechecks 25
+hashes and leaves zero scratch. Q121 `fd80034` owns the native
+observations and RI owns unitization and reader conformance.
+The parallel check shows no source edit in the scorer or unitizer
+by Q121 or OMA. Phase 12 owns the installed check on the exact
+composed tuple. Wider account and original evidence remain open.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p04-terminal-simple-domain-122.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p04-terminal-simple-domain-122.json)
+
 <a id="ri-full-closure-p05"></a>
 #### Phase 5 — RI-05 mechanism, observer and transition economics
 

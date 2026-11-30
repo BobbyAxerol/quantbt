@@ -362,6 +362,32 @@ def test_intraday_bankruptcy_survives_later_positive_or_invalid_marks(first_clos
     assert np.isnan(score.returns[1])
 
 
+@pytest.mark.parametrize("intraday", [False, True], ids=["daily", "intraday"])
+def test_terminal_return_overflow_preserves_bankruptcy_evidence(intraday):
+    request = _request(3)
+    event_time = DAY + DAY // 2 if intraday else 2 * DAY
+    loss, recovered_mark = -50., 120.
+    rows = [_row(0, 0, 100.), _row(4, DAY, 1e-308)]
+    if intraday:
+        rows.append(_row(1, event_time, loss, identity=(4, 4, 0)))
+    rows.extend((_row(4, 2 * DAY, recovered_mark if intraday else loss),
+                 _row(4, 3 * DAY, recovered_mark), _row(5, 3 * DAY, recovered_mark)))
+    score = _score(_result(request, rows), request)
+
+    assert score.status is Status.BANKRUPT
+    assert score.bankruptcy_at_ns == event_time
+    assert score.sample_status == (Status.VALID, Status.BANKRUPT, Status.CENSORED)
+    assert score.sample_reasons == (
+        None, "UNITIZATION_NUMERIC_OVERFLOW", "NONPOSITIVE_FLOW_BOUNDARY_REQUIRES_NEW_SEGMENT",
+    )
+    assert score.valid.tolist() == [True, False, False]
+    assert score.returns[0] == -1. and np.isnan(score.returns[1:]).all()
+    assert score.unit_nav[1] == loss
+    assert score.physical_nav[score.physical_times_ns == event_time].tolist() == [loss]
+    assert score.nav[-1] == recovered_mark and score.raw_sharpe is None
+    score.validate_snapshot()
+
+
 def test_activity_uses_original_native_fills_only_for_orders():
     request, result = _daily(opening_positions=((0, 0, 1, 100.0, 0),),
         instruments=(FinancialInstrument(0, "1"),), marks=(FinancialPrice(100.0, 0, 0),))

@@ -245,7 +245,9 @@ def _periods(evidence, selected, boundaries):
             states.append(FinancialWfoStatus.INVALID)
             reasons.append(blocked)
             continue
-        returns[sample], units_nav[sample] = interval.simple_return, interval.unit_nav
+        units_nav[sample] = interval.unit_nav
+        if interval.simple_return is not None:
+            returns[sample] = interval.simple_return
         units, opening = interval.units, interval.unit_nav
         if interval.terminal_reason is not None or opening <= 0:
             blocked = interval.terminal_reason or "NONPOSITIVE_CAPITAL_CONTINUATION"
@@ -254,7 +256,7 @@ def _periods(evidence, selected, boundaries):
             if candidates:
                 bankruptcy_at = int(b["clocks"][candidates[0], 0])
             states.append(FinancialWfoStatus.BANKRUPT if bankruptcy_at is not None else FinancialWfoStatus.INVALID)
-            reasons.append(blocked)
+            reasons.append(interval.simple_reason or blocked)
         else:
             states.append(FinancialWfoStatus.VALID)
             reasons.append(None)

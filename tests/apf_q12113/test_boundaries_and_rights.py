@@ -62,6 +62,17 @@ def test_full_withdrawal_is_not_a_100_percent_investment_loss():
     assert p["metrics"]["physical_funds_max_drawdown"]["value"] == 1
 
 
+def test_terminal_redemption_keeps_log_when_simple_return_overflows():
+    result = exact_interval(1., 1e-200, 0., ((1e200, 0., -1e200),))
+
+    assert result.unit_nav == 1e200
+    assert result.simple_return is None
+    assert result.simple_reason == "UNITIZATION_NUMERIC_OVERFLOW"
+    assert result.log_return == math.log(1e200) - math.log(1e-200)
+    assert result.log_reason is None
+    assert result.terminal_reason == "FULL_REDEMPTION_SCOPE_END_REQUIRED"
+
+
 def test_same_timestamp_boundary_peak_and_opening_baseline_are_retained():
     f = flow(0,100.,200.,300.,sequence=3)
     p = normalize(bundle((100.,225.),meta=flow_manifest(),cashflows=[f]),plan()).data
