@@ -68485,6 +68485,18 @@ composition, packaging and consumer verification.
 [Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-spot-reduction-group-112.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-spot-reduction-group-112.json)
 
+**Phase 12 /112 static composition.** Step 56 composes producer
+`320cc4a` and RI `2a1ca54` as exact candidate `0f603ea`. Its retained
+pack reproduces both parents and the source tree. Three of 827
+streamed package inputs change from /111. Two belong to the
+working spot capability and one contains the RI cross-fit change.
+The shared plan and ledger join cleanly. The static check verifies
+5,774 local links and 1,868 anchors. Cleanup verifies 27 pins,
+reclaims 4,816,896 tmpfs bytes and leaves the mount empty and
+inactive. RI-12 uses this tree for new offline distributions.
+OMA has integrated its own /111 source and remains separately scoped.
+[Static candidate receipt](../docs/upgrades/ri/ri-full-closure-p12-static-working-spot-reduction-112.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
