@@ -67693,6 +67693,18 @@ affected downstream qualification, which retain their gates.
 [Report](../docs/upgrades/ri/ri-full-closure-p12-static-modeled-opportunity-103.md) ·
 [Static receipt](../docs/upgrades/ri/ri-full-closure-p12-static-modeled-opportunity-103.json)
 
+**Phase 12 /103 offline distribution exit.** Candidate `82084e6`
+has an exact sdist and two byte-identical core wheels. The three
+artifacts match 824 package members and both wheels verify 829
+RECORD rows. The initial sdist budget rejection happened before
+build and was retained. The retry and both wheel operations
+verified cleanup. All staging mounts are inactive and the exit
+verified 54 retained files. RI owns independent installed checks.
+The affected native/runtime, authorized cold restore and final
+delivery gates remain open.
+[Report](../docs/upgrades/ri/ri-full-closure-p12-packages-modeled-opportunity-103.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-packages-modeled-opportunity-103.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
