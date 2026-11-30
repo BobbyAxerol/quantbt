@@ -68043,6 +68043,18 @@ or holdout was used. Broader native runtime, separately admitted
 cold and final review remain open.
 [Installed /107 receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-cumulative-confirmation-107.json)
 
+**Phase 12 /107 delivery register exit.** Step 58 verifies all 216
+guide rows, 127 scoped receipts and 774 literal assertions. Seven
+receipts extend four requirements while preserving 210 scoped, six
+unestablished and 29 open delivery signoffs. The register binds the
+current packages, 83 cases per RI role, exact native descriptor and
+540,265-entry custody projection. It retains the /106 APF runtime
+scope and /99 full local runtime scope. No staging remains and all
+133 pins were rehashed. Original evidence, independent review and
+the final tuple and delivery gates remain open.
+[Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-107.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-107.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now

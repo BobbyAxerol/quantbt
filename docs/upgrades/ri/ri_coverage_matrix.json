@@ -3757,6 +3757,209 @@
           "order_modeled_immediate_match_ownership_v1"
         ]
       }
+    },
+    "q121-106-ri-apf-parquet": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-parquet-106.json",
+      "receipt_sha256": "f59f507dc9330a44ea7f44814cd189f18965f0f2ba5aa9fe0a013767b31eef80",
+      "receipt_commit": "2ab129be361bba3e39c85b095dee353f5346fbe3",
+      "source_artifact_pins": {
+        "q121": "ea03f7aa4b909f406fccc6c8e7ed246fbe825d72",
+        "candidate": "ad926cf1984a690ca2947439edf8d72a93335da7",
+        "rollback": "2fbb3577e5079c97bee278cd56e6081ae99469ff"
+      },
+      "path": "Exact APF allocation Parquet round trip",
+      "contract_profile": "One four-row export case across source and installed artifacts",
+      "data_role": "Synthetic fixture",
+      "oracle": "Exact staged PyArrow and cash-contrast table",
+      "observed": "The same export case passes per role on /106. All loaded source hashes stay unchanged in /107.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "roles.source.tests": 1,
+        "roles.wheel.tests": 1,
+        "roles.sdist-wheel.tests": 1,
+        "pyarrow.verified_members": 753,
+        "financial_replay_executions": 0,
+        "scratch_unmounted": true,
+        "candidate": "ad926cf1984a690ca2947439edf8d72a93335da7",
+        "pyarrow.wheel_sha256": "5d1dbf24e151042f2fa3c129563f65d66674128868496fb008c4272b16bdf778"
+      }
+    },
+    "q121-106-ri-apf-response-rollback": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-apf-rollback-106.json",
+      "receipt_sha256": "fa659474938724f42195926a0b4f810f31946c09a5e54c977dc5d42aab0030bd",
+      "receipt_commit": "b131880da5423f5f90b22f89cf6876ce4853daad",
+      "source_artifact_pins": {
+        "q121": "ea03f7aa4b909f406fccc6c8e7ed246fbe825d72",
+        "candidate": "ad926cf1984a690ca2947439edf8d72a93335da7",
+        "rollback": "2fbb3577e5079c97bee278cd56e6081ae99469ff"
+      },
+      "path": "APF and response-v1 canonical readback and scoped /99 fallback",
+      "contract_profile": "Exact source and offline wheels",
+      "data_role": "Synthetic reports and rollback install",
+      "oracle": "Byte parity, bounded index and disabled WFO default",
+      "observed": "Canonical APF and response-v1 bytes match across all four roles. Broader financial rollback remains open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "same_canonical_bytes_across_roles": true,
+        "financial_replays": 0,
+        "expected.apf_parity.retained_index_bytes": 67108800,
+        "expected.defaults.optimization_mode": "none",
+        "expected.defaults.meta_selection": null,
+        "candidate": "ad926cf1984a690ca2947439edf8d72a93335da7",
+        "roles.rollback.candidate": "2fbb3577e5079c97bee278cd56e6081ae99469ff",
+        "expected.apf_parity.report_sha256": "70a40af17000653eb6e873acd3646bafa72884cc3617b6f26331e11963dffe1a"
+      }
+    },
+    "q121-107-ri-recorded-confirmation-owner": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-confirmation-107.json",
+      "receipt_sha256": "e043165a5ea36ddf460ac6254bcabb34038e610b36eb7fbedb52af270268c9df",
+      "receipt_commit": "e7fab96710e715a95c5283e8dc760ec770ed3d1a",
+      "source_artifact_pins": {
+        "q121": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+        "candidate": "6ece518d7f7d9bf9df714be6c12039d65cc96edf",
+        "native_elf_sha256": "5546c060b6e16e157fdea95bc0ff80bdf4b2a51ddae787239c587291d453f977",
+        "core_wheel_sha256": "28d538d54188e97b513518bc1dce471775cd20d5a0c9d85b1ee6851b218f4ccd"
+      },
+      "path": "Q121 recorded confirmation and correction authority",
+      "contract_profile": "Published recorded outcomes with retained receipt clocks",
+      "data_role": "Retained producer witnesses",
+      "oracle": "Exact artifacts, red-to-green IDs and carried packets",
+      "observed": "All 23 /106 failures pass 230-case owner checks in each /107 role. Three packet readbacks preserve all original fills.",
+      "level": "REUSE",
+      "exact_receipt_pointers": {
+        "tests.qualified-source": 230,
+        "tests.direct-wheel": 230,
+        "tests.sdist-wheel": 230,
+        "red.failed": 6,
+        "predecessor_qualification.matched_on_each_current_role": 23,
+        "new_financial_executions": 0,
+        "cold_packet_readback.current-undelivered.inherited_fills": 3,
+        "cold_packet_readback.current-undelivered.suffix_fills": 0,
+        "commit": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+        "native_capability": "order_recorded_cumulative_confirmation_v1"
+      }
+    },
+    "q121-107-ri-current-source": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-static-cumulative-confirmation-107.json",
+      "receipt_sha256": "ef0f739a4481c903cc495de85ad41ce2c0994dad08e2302dff2fca691f4532ef",
+      "receipt_commit": "d1fdeef157195750f145e3779f309f275c0770e0",
+      "source_artifact_pins": {
+        "q121": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+        "candidate": "6ece518d7f7d9bf9df714be6c12039d65cc96edf",
+        "native_elf_sha256": "5546c060b6e16e157fdea95bc0ff80bdf4b2a51ddae787239c587291d453f977",
+        "core_wheel_sha256": "28d538d54188e97b513518bc1dce471775cd20d5a0c9d85b1ee6851b218f4ccd"
+      },
+      "path": "Exact RI/Q121 source composition",
+      "contract_profile": "New recorded authority against old ledger overlay",
+      "data_role": "Source and artifact identity",
+      "oracle": "Git pack, exact native ELF and 827 immutable inputs",
+      "observed": "All 827 source inputs and 5,714 local links are verified.",
+      "level": "REUSE",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_COMPOSED_STATIC_PASS",
+        "source_files": 827,
+        "links.local_links": 5714,
+        "materialized_source_trees": 0,
+        "runtime_checks": "GATES_OPEN",
+        "cleanup.mount_inactive": true,
+        "parents": [
+          "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+          "e7fab96710e715a95c5283e8dc760ec770ed3d1a"
+        ],
+        "pack_sha256": "0d6d5ae56e6f9e174e25bf94aed485ca083952d82d7629dae5029dbbe91caa08",
+        "native.elf_sha256": "5546c060b6e16e157fdea95bc0ff80bdf4b2a51ddae787239c587291d453f977"
+      }
+    },
+    "q121-107-ri-original-custody": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-107.json",
+      "receipt_sha256": "b68a84e35abe8caf4eb6a0e20cb96594532c167414630aacf8cf35b5f2d9f9af",
+      "receipt_commit": "bcccf9b9b09de12c6c4f85826ed696ab22558d25",
+      "source_artifact_pins": {
+        "q121": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+        "candidate": "6ece518d7f7d9bf9df714be6c12039d65cc96edf",
+        "native_elf_sha256": "5546c060b6e16e157fdea95bc0ff80bdf4b2a51ddae787239c587291d453f977",
+        "core_wheel_sha256": "28d538d54188e97b513518bc1dce471775cd20d5a0c9d85b1ee6851b218f4ccd"
+      },
+      "path": "Inherited custody through /107",
+      "contract_profile": "Original expected hash and indexed alias census",
+      "data_role": "Custody metadata only",
+      "oracle": "Independent delta projection of the canonical index",
+      "observed": "All 15,991 original dispositions remain and no indexed alternate matches their expected hashes.",
+      "level": "REUSE",
+      "exact_receipt_pointers": {
+        "verified_expected_sha256": 15991,
+        "missing_paths": 15988,
+        "changed_paths": 3,
+        "index_paths": 540265,
+        "events_on_known_gaps": 0,
+        "metadata_aliases.repository_metadata_alias_paths": 0,
+        "alias_payload_reads": 0,
+        "independent_looks": 0,
+        "current_owner": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a"
+      }
+    },
+    "q121-107-ri-offline-distributions": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-packages-cumulative-confirmation-107.json",
+      "receipt_sha256": "b5cf1762c48c4e1d010f1f98b203a4d155d3c5443dce604de96436ce868c8e5d",
+      "receipt_commit": "94fb333a609902a060652059689cf299cf50bfd7",
+      "source_artifact_pins": {
+        "q121": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+        "candidate": "6ece518d7f7d9bf9df714be6c12039d65cc96edf",
+        "native_elf_sha256": "5546c060b6e16e157fdea95bc0ff80bdf4b2a51ddae787239c587291d453f977",
+        "core_wheel_sha256": "28d538d54188e97b513518bc1dce471775cd20d5a0c9d85b1ee6851b218f4ccd"
+      },
+      "path": "Sdist, direct wheel and rebuilt wheel",
+      "contract_profile": "825 member digests and installed-ready exact roles",
+      "data_role": "Deterministic artifact metadata",
+      "oracle": "Identical offline wheel bytes and Parquet/response imported-source diff",
+      "observed": "Exact wheels have 830 RECORD rows. The /106 APF and response imported modules retain their /107 source hashes.",
+      "level": "REUSE",
+      "exact_receipt_pointers": {
+        "wheel_bytes_equal": true,
+        "sdist.package_members": 825,
+        "wheel_roles.direct.record_rows": 830,
+        "wheel_roles.rebuilt.record_rows": 830,
+        "apf_previous_receipt_source_check.changed_imported_files": 0,
+        "cleanup_mounts_inactive": true,
+        "candidate": "6ece518d7f7d9bf9df714be6c12039d65cc96edf",
+        "wheel_roles.direct.artifact.sha256": "28d538d54188e97b513518bc1dce471775cd20d5a0c9d85b1ee6851b218f4ccd"
+      }
+    },
+    "q121-107-ri-installed-consumer-and-recorded-abi": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-cumulative-confirmation-107.json",
+      "receipt_sha256": "f5bcbdf247e874350668bcca0118b488f00f269f05379c5a258060466858f2a7",
+      "receipt_commit": "fcdc7cd36d43620ebb0ad980dee171803df99e53",
+      "source_artifact_pins": {
+        "q121": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+        "candidate": "6ece518d7f7d9bf9df714be6c12039d65cc96edf",
+        "native_elf_sha256": "5546c060b6e16e157fdea95bc0ff80bdf4b2a51ddae787239c587291d453f977",
+        "core_wheel_sha256": "28d538d54188e97b513518bc1dce471775cd20d5a0c9d85b1ee6851b218f4ccd"
+      },
+      "path": "Source and installed reporting/recorded capability qualification",
+      "contract_profile": "83 synthetic cases and the 4-role descriptor matrix",
+      "data_role": "Synthetic fixtures and descriptor only",
+      "oracle": "Exact test roster and per-ELF recorded capability decision",
+      "observed": "Both wheels accept /107 native and refuse the missing recorded capability on /106 native. No session or checkpoint was opened.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "source_tests": 83,
+        "source_owner_shape_checks": 20,
+        "roles.direct.installed_synthetic.total": 83,
+        "roles.rebuilt.installed_synthetic.total": 83,
+        "roles.direct.current.recorded_confirmation_guard": "BOUNDARY_ACCEPTED",
+        "roles.rebuilt.current.recorded_confirmation_guard": "BOUNDARY_ACCEPTED",
+        "roles.direct.predecessor.recorded_confirmation_guard": "MISSING_NATIVE_CAPABILITY",
+        "roles.rebuilt.predecessor.recorded_confirmation_guard": "MISSING_NATIVE_CAPABILITY",
+        "native_sessions_started": 0,
+        "financial_executions": 0,
+        "checkpoint_reads": 0,
+        "cleanup_mounts_inactive": true,
+        "candidate": "6ece518d7f7d9bf9df714be6c12039d65cc96edf",
+        "source_junit_sha256": "8eb5683a85df162f6884ec17c33a67ff62821faf7bcec92571b0c35f8d68c1d8",
+        "exact_capability_delta": [
+          "order_recorded_cumulative_confirmation_v1"
+        ]
+      }
     }
   },
   "requirements": [
@@ -4407,7 +4610,8 @@
         "q121-104-ri-campaign-residual",
         "q121-105-ri-synthetic-consumer",
         "q121-105-ri-installed-consumer",
-        "q121-106-ri-installed-consumer-and-native-descriptor"
+        "q121-106-ri-installed-consumer-and-native-descriptor",
+        "q121-107-ri-installed-consumer-and-recorded-abi"
       ],
       "open_items": {
         "owners": [
@@ -6390,7 +6594,10 @@
         "q121-105-ri-current-source",
         "q121-106-ri-modeled-match-owner",
         "q121-106-ri-current-source",
-        "q121-106-ri-installed-consumer-and-native-descriptor"
+        "q121-106-ri-installed-consumer-and-native-descriptor",
+        "q121-107-ri-recorded-confirmation-owner",
+        "q121-107-ri-current-source",
+        "q121-107-ri-installed-consumer-and-recorded-abi"
       ],
       "open_items": {
         "owners": [
@@ -6670,7 +6877,8 @@
         "next-local-acceptance-and-custody",
         "q121-102-ri-custody-recovery-inventory",
         "q121-105-ri-custody-recovery-inventory",
-        "q121-106-ri-custody-recovery-inventory"
+        "q121-106-ri-custody-recovery-inventory",
+        "q121-107-ri-original-custody"
       ],
       "open_items": {
         "owners": [
@@ -10304,7 +10512,11 @@
         "q121-105-ri-offline-distributions",
         "q121-105-ri-installed-consumer",
         "q121-106-ri-offline-distributions",
-        "q121-106-ri-installed-consumer-and-native-descriptor"
+        "q121-106-ri-installed-consumer-and-native-descriptor",
+        "q121-106-ri-apf-parquet",
+        "q121-106-ri-apf-response-rollback",
+        "q121-107-ri-offline-distributions",
+        "q121-107-ri-installed-consumer-and-recorded-abi"
       ],
       "open_items": {
         "owners": [
