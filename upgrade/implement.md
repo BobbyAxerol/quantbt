@@ -67785,6 +67785,17 @@ This qualifies the synthetic consumer scope. Final installed and
 affected native/runtime, external evidence and release remain open.
 [Synthetic test receipt](../docs/upgrades/ri/ri-full-closure-p12-synthetic-campaign-104.json)
 
+**Phase 12 /105 static composition exit.** Candidate `09a160d`
+reproduces the exact Git tree and both parents. The streamed archive
+verifies 827 source/build inputs, including exactly the four cash
+scope and outcome history source changes. The merged /104 reporting
+ledger digest and /103 native ELF are preserved. The unified plan
+resolves 5,689 local links and 1,866 anchors. Cleanup checked 176 host
+processes, rehashed 26 files and recovered 4,771,840 observed tmpfs
+bytes. The isolated Git staging is empty and unmounted. RI owns
+affected consumer checks and the artifact gates stay open.
+[Static /105 receipt](../docs/upgrades/ri/ri-full-closure-p12-static-outcome-scope-cash-105.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
