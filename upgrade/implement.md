@@ -69453,6 +69453,19 @@ their approvals.
 [Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-product-claim-settlement-118.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-product-claim-settlement-118.json)
 
+**Phase 2 custody inventory exit through /118.** Steps 9–10
+verify the authenticated `f0253b9` metadata layer against /117.
+The 541,468-path projection adds 114, changes 19 and removes zero.
+All 15,991 original expected digests remain open, including
+15,988 missing paths and three changed paths. The current index
+has no metadata aliases for their 15,927 distinct digests.
+No published event touches a known gap. The custodian retains
+ownership of exact originals or signed dispositions.
+Cleanup reverified 16 pins and reported zero scratch, original
+payload reads and independent looks. This clears the metadata
+entry for the exact /118 RI composition.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-118.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
