@@ -65634,6 +65634,26 @@ gates remain open.
 [Reader report](../docs/upgrades/ri/ri-full-closure-p10-reader-surfaces-108.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p10-reader-surfaces-108.json)
 
+**Phase 10 publication generation continuity on /112.** Steps 46
+and 47 cover the exact Quick and Research publication paths. Two
+preimage fixtures observe dossier files in a replacement directory
+before the failed pointer update. The writer now verifies the parent
+identity against the open authorized generation before creating the
+export. All file writes use the checked descriptor. Both fixtures
+preserve the original `CURRENT` bytes, reopen its dossier and leave
+the replacement generation empty. The public export signatures and
+manifest formats remain stable. Twenty-seven source cases pass,
+including interrupted and short-write handling and normal readback.
+Cleanup preserves both failures and recovers 4,550,656 tmpfs bytes.
+
+RI owns the export writer and the reader contract. The Q121 recorded
+order changes and OMA scope are disjoint. The fix applies to local
+Quick and Research development publication. Exact installed checks
+follow in Phase 12. The pilot originals, independent usability and
+external delivery remain owner-gated.
+[Publication guide](../docs/diagnostics/RI_DOSSIER_PUBLICATION.md) ·
+[Generation continuity receipt](../docs/upgrades/ri/ri-full-closure-p10-publication-generation-112.json)
+
 <a id="ri-full-closure-p11"></a>
 #### Phase 11 — RI-F frozen independent confirmation
 

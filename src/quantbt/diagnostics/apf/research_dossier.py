@@ -75,12 +75,14 @@ def _members(files):
     return {name: dict(bytes=len(raw), sha256=_sha(raw)) for name, raw in files.items()}
 
 
-def _publish(output_root, files, manifest_name, metadata, *, protected_roots, max_bytes, chunk_bytes=64 * 1024):
+def _publish(output_root, files, manifest_name, metadata, *, protected_roots, max_bytes, chunk_bytes=64 * 1024,
+             expected_parent_identity=None):
     manifest = Record.of(dict(metadata, members=_members(files))).payload.encode("utf-8")
     files[manifest_name] = manifest
     marker = _sha(manifest)
     path = write_new_directory(output_root, files, marker=marker.encode("ascii"),
-                               protected_roots=protected_roots, max_bytes=max_bytes, chunk_bytes=chunk_bytes)
+                               protected_roots=protected_roots, max_bytes=max_bytes, chunk_bytes=chunk_bytes,
+                               expected_parent_identity=expected_parent_identity)
     return path, marker
 
 
@@ -190,11 +192,15 @@ class ResearchDossier:
         return "\n".join(lines)
 
     def export(self, output_root, *, max_bytes=64 * 1024**2, chunk_bytes=64 * 1024):
+        return self._export(output_root, max_bytes=max_bytes, chunk_bytes=chunk_bytes)
+
+    def _export(self, output_root, *, max_bytes, chunk_bytes, expected_parent_identity=None):
         payload = dict(schema=_EXPORT_SCHEMA, dossier_id=self.identity,
                        dossier_schema=_SCHEMA, core_version=__version__, section_ids=self.data["section_ids"])
         files = {"dossier.json": self.to_json().encode("utf-8"), "report.md": self.markdown().encode("utf-8")}
         path, _ = _publish(output_root, files, "ri_manifest.json", payload,
-                           protected_roots=self.protected_roots, max_bytes=max_bytes, chunk_bytes=chunk_bytes)
+                           protected_roots=self.protected_roots, max_bytes=max_bytes, chunk_bytes=chunk_bytes,
+                           expected_parent_identity=expected_parent_identity)
         return path
 
     def write_request(self, output_root, *, max_bytes=64 * 1024**2):

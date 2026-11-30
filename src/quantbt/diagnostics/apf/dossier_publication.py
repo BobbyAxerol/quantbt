@@ -212,7 +212,8 @@ def publish_dossier(root, dossier, *, registration, attempt_id, expected_previou
             _put_new(generation, "intent.json", intent)
             os.fsync(generation._descriptor)
             os.fsync(directory._descriptor)
-            dossier.export(path / name / "dossier", max_bytes=max_bytes, chunk_bytes=chunk_bytes)
+            dossier._export(path / name / "dossier", max_bytes=max_bytes, chunk_bytes=chunk_bytes,
+                            expected_parent_identity=generation.identity)
             export_sha = _marker(generation, "dossier/COMMITTED")
         head = dict(intent=intent, export_sha256=export_sha)
         _verify_root(path, directory)

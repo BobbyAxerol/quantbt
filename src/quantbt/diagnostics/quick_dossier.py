@@ -250,6 +250,9 @@ class QuickDossier:
 
     def export(self, output_root, *, max_bytes=64 * 1024**2, chunk_bytes=64 * 1024):
         """Commit a strict JSON dossier, Markdown and a hash-bound manifest."""
+        return self._export(output_root, max_bytes=max_bytes, chunk_bytes=chunk_bytes)
+
+    def _export(self, output_root, *, max_bytes, chunk_bytes, expected_parent_identity=None):
         data = self.data
         analysis = data["analysis"]
         qualification = analysis["qualification"]
@@ -269,4 +272,4 @@ class QuickDossier:
         files["ri_manifest.json"] = manifest
         return write_new_directory(output_root, files, marker=sha256(manifest).hexdigest().encode(),
                                    protected_roots=self.protected_roots, max_bytes=max_bytes,
-                                   chunk_bytes=chunk_bytes)
+                                   chunk_bytes=chunk_bytes, expected_parent_identity=expected_parent_identity)

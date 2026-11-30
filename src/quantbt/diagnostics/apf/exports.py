@@ -63,7 +63,7 @@ def _write_export_member(stream, value, chunk_bytes):
 
 
 def write_new_directory(output_root, files, *, marker, protected_roots=(), max_bytes=64*1024**2,
-                        chunk_bytes=64*1024):
+                        chunk_bytes=64*1024, expected_parent_identity=None):
     target = Path(output_root).absolute()
     integer(max_bytes, "export byte limit", minimum=1)
     integer(chunk_bytes, "export chunk size", minimum=1024)
@@ -77,6 +77,8 @@ def write_new_directory(output_root, files, *, marker, protected_roots=(), max_b
     if sum(map(len, files.values())) + len(marker) > max_bytes:
         raise ResourceLimit("complete export exceeds byte limit; use explicit result pages")
     with open_root(target.parent) as parent:
+        if expected_parent_identity is not None and parent.identity != expected_parent_identity:
+            raise EvidenceConflict("export parent directory changed before write")
         os.mkdir(target.name, mode=0o700, dir_fd=parent._descriptor)
         with parent.directory(target.name) as directory:
             identity = directory.identity

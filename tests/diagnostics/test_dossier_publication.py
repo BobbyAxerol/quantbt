@@ -10,7 +10,7 @@ import pytest
 
 from examples.regime_intelligence_research import research_records
 from quantbt.diagnostics import AccessPolicy, AccessWitness, InMemoryEvidenceSource, QuantBTDiagnostics
-from quantbt.diagnostics.apf import EvidenceConflict, EvidenceError, ResourceLimit, exports
+from quantbt.diagnostics.apf import ArchiveSecurityError, EvidenceConflict, EvidenceError, ResourceLimit, exports
 from quantbt.diagnostics.apf import dossier_publication as publication_io
 from quantbt.diagnostics.apf.dossier_publication import (
     DossierPublicationV1, inspect_publication_attempt, open_published_dossier, publish_dossier,
@@ -35,6 +35,44 @@ def granted(*registrations):
 def quick_dossier():
     account, options = dossier_request("STATE_NET_PNL", "EPISODES", labels=("A", "B", "A"))
     return QuantBTDiagnostics(InMemoryEvidenceSource((account,))).quick_dossier(**options), account, options
+
+
+@pytest.mark.parametrize("schema", ("quick", "research"))
+def test_publication_keeps_export_bound_to_original_generation(tmp_path, monkeypatch, schema):
+    if schema == "quick":
+        dossier, _, _ = quick_dossier()
+        cutoff = dossier.data["asof_ns"]
+    else:
+        inputs = tmp_path / "records"
+        inputs.mkdir()
+        dossier = ResearchDossier.assemble(**research_records(inputs))
+        cutoff = max(row["cutoff_ns"] for row in dossier.data["provenance"].values())
+    root, detached = tmp_path / "published", tmp_path / "detached"
+    root.mkdir()
+    first = DossierPublicationV1(schema, dossier.identity, dossier.data["schema"], "synthetic", 0, cutoff, cutoff)
+    successor = replace(first, source_watermark_ns=cutoff + 1, ready_ns=cutoff + 1)
+    audience = granted(first, successor)
+    first_id, second_id = attempt("original"), attempt("replacement")
+    publish_dossier(root, dossier, registration=first, attempt_id=first_id, expected_previous=None, access=audience)
+    committed = (root / "CURRENT").read_bytes()
+    generation = "generation-" + second_id
+    put = publication_io._put_new
+
+    def put_then_move(directory, name, value):
+        put(directory, name, value)
+        if name == "intent.json":
+            root.rename(detached)
+            (root / generation).mkdir(parents=True)
+
+    monkeypatch.setattr(publication_io, "_put_new", put_then_move)
+    with pytest.raises((ArchiveSecurityError, EvidenceConflict)):
+        publish_dossier(root, dossier, registration=successor, attempt_id=second_id,
+                        expected_previous=first_id, access=audience)
+    assert not list((root / generation).iterdir()) and not (root / "CURRENT").exists()
+    assert (detached / "CURRENT").read_bytes() == committed
+    assert (detached / generation / "intent.json").is_file()
+    assert not (detached / generation / "dossier" / "COMMITTED").exists()
+    assert open_published_dossier(detached, access=audience, expected_stream=first.stream_id) == dossier
 
 
 def test_chunk_failure_short_write_retry_and_snapshot_reader(tmp_path, monkeypatch):
