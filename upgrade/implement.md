@@ -61114,13 +61114,24 @@ respectively. Each target retains its own owner and independent exit.
 <a id="oma-02-05-goal"></a>
 #### OMA-02 through OMA-05 — Foundation goal approval
 
-**Status and goal.** `APPROVED / ACTIVE` for `oma-02-05-foundation`. The
+**Status and goal.** `CLOSED / QUALIFIED_LOCAL_SYNTHETIC` for
+`oma-02-05-foundation`. The
 maintainer approved local `/112` integration and full execution, remediation,
 verification, reporting and cleanup of four phases. The detailed scope,
 fixtures, budgets, exact options and approval text are in the [goal approval
 package](QUANTBT_OMA_02_05_GOAL_APPROVAL_V1_2_VI.md). Requirements and acceptance
 come from [guide W1–W7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma16)
 and the [acceptance catalogue](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17).
+
+**Final qualification.** All four scoped exits are sealed. Candidate `d8e1d6f`
+passed 1,417 exact nodes on source, direct installed core and core rebuilt from
+sdist on the approved `/112` ELF. The final cleanup observed +191,381,504 free
+bytes. The goal audit rehashed 120 retained archives and receipts, confirmed all
+registered scratch had been removed, and measured 71,766,016 retained bytes
+across the phase areas and baseline. Exact venue/account authority, D0 and the
+Nautilus differential retain their named owner and destination gates. The next
+decision is the separate [OMA-06 phase approval](#oma-06).
+[Final goal receipt](../docs/upgrades/oma/oma-02-05-foundation-closeout.json).
 
 | Stage | Admitted exit | Dependency or limit |
 | --- | --- | --- |
@@ -61514,6 +61525,18 @@ earlier policy when applicable.
 #### OMA-06 — Conditional lifecycle and feedback
 
 **Status.** PLANNED / NOT_STARTED. Await explicit phase approval and the listed dependency gates.
+
+**Proposed next approval.** Approve W1–W7 as one phase on the qualified foundation
+and native `/112`, with synthetic fixtures and the applicable Q121-03/08/10
+clock, scheduling and order-lifecycle prerequisites. Prove end-to-end trigger,
+child normalization and admission, match, posting and feedback at their own
+clocks, plus retry, pending cancel, stale inputs and checkpoint continuation.
+Use the tests and exit below, qualified source and both installed core roles
+when the public or transport path changes, and retain a cleanup receipt and a
+per-scope debt register. Proposed limits are five hours, one worker, 2 GiB test
+RSS, 4 GiB offline build RSS, 1 GiB scratch, 128 MiB retained and 5 GiB free
+reserve. A missing producer, account-specific venue authority or another base
+requires its own scoped decision.
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and
