@@ -69616,6 +69616,21 @@ scoped proof while original and delivery gates remain open.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-imported-receipts-119.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-imported-receipts-119.json)
 
+**Phase 12 /119 delivery register refresh.** Step 58 verifies
+216 guide requirements, 192 receipts and 1,368 literal pointers.
+The handoff, custody and installed receipts add scoped evidence
+to `ACC-01`, `V12-01`, `V12-50/51` and `V12-64`.
+All 210 scoped and six unestablished classifications retain
+their dispositions. RI-F remains at zero looks and zero
+independent reads with ten external bindings absent.
+
+The Q121 expiry component guard, 15,991 original custody gaps,
+the matched workload and original actor requirements retain their
+owners. RI-12 owns the affected rerun on an exact successor.
+All 29 final signoffs and the separate Step 59–60 approvals
+remain open. The approved goal covers this local evidence refresh.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-119.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 

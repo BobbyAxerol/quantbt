@@ -5685,6 +5685,105 @@
         "holdout_looks": 0,
         "cleanup.scratch": 0
       }
+    },
+    "q121-119-ri-imported-receipt-handoff": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-handoff-imported-product-receipts-119.json",
+      "receipt_sha256": "50dc90e99aff45b6eb3d1098434245fcb63aa667c68090bf073f3999b856c5a4",
+      "receipt_commit": "524f332dc46fe34fc8803d4667d45f399f2a8839",
+      "source_artifact_pins": {
+        "q121": "9b72c21047ca31b3e770733f15a966af27998471",
+        "native_elf": "bba53ad729128227e3b54fb1b4c0a2be28ac7b30afea11637427597cc73c802d"
+      },
+      "path": "Exact Q121 /119 producer handoff",
+      "contract_profile": "Recorded isolated and pooled cross detached V6 receipts",
+      "data_role": "Sealed synthetic producer outputs and currently admitted owner artifacts",
+      "oracle": "Exact predecessor refusal, current role roster and received-cash chronology",
+      "observed": "Verified the named producer tuple including tied receipts, original amounts and payment-free suffix.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "tests.qualified-source.passed": 78,
+        "tests.direct-wheel.passed": 78,
+        "tests.sdist-wheel.passed": 78,
+        "stored_packets": 8,
+        "predecessor_refusals.adapter": "REFUSED_PREDECESSOR",
+        "predecessor_refusals.direct": "REFUSED_PREDECESSOR",
+        "same_time_receipts.clocks": [
+          40,
+          40
+        ],
+        "same_time_receipts.views": [
+          [
+            40,
+            124,
+            108
+          ],
+          [
+            40,
+            124,
+            108
+          ]
+        ],
+        "new_financial_executions": 0,
+        "holdout_looks": 0
+      }
+    },
+    "q121-119-ri-custody": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-119.json",
+      "receipt_sha256": "82ff9e6f4606d145ea863d7e92ac9f86b75962a726cc0bda77bc5ed84cb653f0",
+      "receipt_commit": "864157c2ee0a7c869df1042edd1d35185a595c25",
+      "source_artifact_pins": {
+        "q121": "9b72c21047ca31b3e770733f15a966af27998471"
+      },
+      "path": "Inherited original custody digest projection",
+      "contract_profile": "Q121 /119 published metadata",
+      "data_role": "Existing custodian metadata, original payload access unchanged",
+      "oracle": "Exact new layer and comparison to both original gap scans",
+      "observed": "15,988 missing and three changed originals remain open. No digest alias in the repository index.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "index_paths": 541596,
+        "verified_expected_sha256": 15991,
+        "missing_paths": 15988,
+        "changed_paths": 3,
+        "recovered_paths": 0,
+        "metadata_aliases.digests_with_repository_metadata_alias": 0,
+        "external_file_reads": 0,
+        "independent_looks": 0
+      }
+    },
+    "q121-119-ri-installed-receipts": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-imported-receipts-119.json",
+      "receipt_sha256": "10558f17723332f1b270125d675bc4082ac2c111144a83cf5142056ab4c6f4e9",
+      "receipt_commit": "b86c49351c6afc8bd88207476e29c9671ea39fa1",
+      "source_artifact_pins": {
+        "q121": "9b72c21047ca31b3e770733f15a966af27998471",
+        "candidate": "687a5e6cdcf8491de1a3615df7cb579c4e5125c3",
+        "core_wheel_sha256": "0b14d1190afebb25d08e06f448df21c89de928098f387e4d44742cf31e11f98f"
+      },
+      "path": "RI installed /119 receipt capability and consumer",
+      "contract_profile": "Exact synchronized source, two wheels, four native vintages",
+      "data_role": "Synthetic installed readers and descriptor-only native controls",
+      "oracle": "215 unchanged reader cases per role and eight installed core/native pairings",
+      "observed": "Pending product receipt capability negotiated on /119. Original gates and previous native refusals retain their status.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "reader_cases_per_role": 215,
+        "fixture_files": 41,
+        "changed_fixture_count": 0,
+        "pre_session_decisions.ACCEPTED": 420,
+        "pre_session_decisions.MISSING_NATIVE_CAPABILITY": 12,
+        "pending_receipt_boundary_decisions.ACCEPTED": 10,
+        "pending_receipt_boundary_decisions.MISSING_NATIVE_CAPABILITY": 6,
+        "detached_claim_boundary_decisions.ACCEPTED": 12,
+        "detached_claim_boundary_decisions.MISSING_NATIVE_CAPABILITY": 4,
+        "current_and_predecessor_invalid_expiry_component_admissions": 12,
+        "new_financial_executions": 0,
+        "new_restore_executions": 0,
+        "holdout_looks": 0,
+        "independent_outcome_reads": 0,
+        "cleanup.scratch": 0,
+        "authority_preflight_open.owner": "Q121"
+      }
     }
   },
   "requirements": [
@@ -8668,7 +8767,9 @@
         "q121-117-ri-foreign-claim-evidence",
         "q121-117-ri-custody",
         "q121-118-ri-imported-claim-handoff",
-        "q121-118-ri-custody"
+        "q121-118-ri-custody",
+        "q121-119-ri-imported-receipt-handoff",
+        "q121-119-ri-custody"
       ],
       "open_items": {
         "owners": [
@@ -9987,7 +10088,9 @@
         "ri-11-quick-report:0",
         "baseline",
         "q121-118-ri-imported-claim-handoff",
-        "q121-118-ri-installed-claims"
+        "q121-118-ri-installed-claims",
+        "q121-119-ri-imported-receipt-handoff",
+        "q121-119-ri-installed-receipts"
       ],
       "open_items": {
         "owners": [
@@ -11732,7 +11835,8 @@
         "q121-117-ri-exact-evidence-carry",
         "ri-117-apf-bridge-unit-source",
         "q121-117-ri-apf-bridge-installed",
-        "q121-118-ri-installed-claims"
+        "q121-118-ri-installed-claims",
+        "q121-119-ri-installed-receipts"
       ],
       "open_items": {
         "owners": [
@@ -11789,7 +11893,9 @@
         "ri-117-apf-bridge-unit-source",
         "q121-117-ri-apf-bridge-installed",
         "q121-118-ri-imported-claim-handoff",
-        "q121-118-ri-installed-claims"
+        "q121-118-ri-installed-claims",
+        "q121-119-ri-imported-receipt-handoff",
+        "q121-119-ri-installed-receipts"
       ],
       "open_items": {
         "owners": [
@@ -12388,7 +12494,8 @@
         "q121-117-ri-exact-evidence-carry",
         "q121-117-ri-apf-bridge-installed",
         "q121-118-ri-installed-claims",
-        "ri-118-recovery-budget-installed"
+        "ri-118-recovery-budget-installed",
+        "q121-119-ri-installed-receipts"
       ],
       "open_items": {
         "owners": [
