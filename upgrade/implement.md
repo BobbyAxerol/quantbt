@@ -68108,6 +68108,16 @@ execution contract. RI owns the /108 package and consumer evidence.
 No financial execution or restore was performed in this check.
 [Static /108 receipt](../docs/upgrades/ri/ri-full-closure-p12-static-cumulative-working-correction-108.json)
 
+**Phase 12 /108 offline package exit.** The verified sdist and
+two independently built, byte-identical wheels match 825 package
+members and 830 wheel RECORD rows. Both build staging mounts are
+empty and inactive. The receipt rehashed 50 inputs and retained
+outputs. The 384 Parquet and 385 APF/response imported source
+hashes per /106 role match /108. The APF runtime receipts retain
+their /106 scope. Current installed verification, financial runtime
+and final delivery remain open.
+[Offline /108 package receipt](../docs/upgrades/ri/ri-full-closure-p12-packages-cumulative-working-correction-108.json)
+
 <a id="quantbt-parallel-oma-handoff-v12"></a>
 **Parallel Q121, RI and OMA handoff.** The initial handoff compared
 Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
