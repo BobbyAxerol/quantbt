@@ -69729,6 +69729,32 @@ component guard and RI-12 owns the downstream rerun. All 29
 signoffs and the separate approval for steps 59–60 remain open.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-lifecycle-budget-119.json)
 
+**Phase 1 /120 detached V6 booked cash-receipt handoff.**
+RI authenticates Q121 `5a850c09368c3005a6bad65a9d25866de9192b78` against /119.
+The three owner roles agree on 97 cases and two FX cases per
+role. The cash source, booked and received balances, both
+transfer participants and receipt clocks remain distinct.
+The neutral funding control retains a receipt at 40 for one
+gross credit and one fee with no net cash change. The mixed
+suffix has no new fills or money operations. The older wheel
+refuses the cash receipt prefix through both routes.
+
+RI verifies 12 retained packet hashes,
+224 local pins and the exact cold restore evidence.
+The publication adds 211 metadata paths, changes
+24 and removes none. RI launches no native
+account work, restore or holdout read. The FX fixture repair
+and earlier producer failures retain their exact preimages.
+OMA `14b2209` is admitting conditional trigger policy on its
+own /112 foundation. OMA owns its binding at static-order
+ingress. Q121 owns actual cash and receipt clocks; RI owns
+reader claims. Recheck feedback semantics on the exact tuple
+before a shared integration. Phase 2 rechecks inherited custody
+and Phase 12 qualifies affected
+readers and ingress on the composed tuple.
+[Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-cash-receipts-120.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-cash-receipts-120.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
