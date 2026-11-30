@@ -67304,6 +67304,44 @@ The original evidence, wider native and release gates stay open.
 [Phase report](../docs/upgrades/ri/ri-full-closure-p12-installed-direct-fx-growth-97.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-direct-fx-growth-97.json)
 
+<a id="ri-full-closure-p12-source-transfer-fx-99"></a>
+**Phase 12 transfer and FX fee source admission.** Continue steps
+56–57 with Q121 `2e93c71` first and RI `191417c` second. Freeze
+the source, unified-plan links and exact /95 native wheel, then
+rerun the previous RI/APF and Q121 source suites plus both imported
+transfer suites. Q121 owns transfer claim, fee, fixing, outcome
+and receipt contracts. RI owns APF, report and consumer checks.
+Record direct, imported-FX, original depth and transfer restore
+controls on the exact source. The native ELF is projected to a
+sealed anonymous descriptor from the wheel for the limited disk
+envelope. Its manifest, image hash, seals and actual import are
+checked. The standard installed-artifact and Parquet gates retain
+separate admission.
+
+Use one worker, 240 seconds and 768 MiB maximum RSS per command,
+at most 30 MiB incremental disk, 4 MiB retained, and the 5 GiB
+reserve. Require 1 GiB of available RAM before the memory-backed
+native check, which is limited to a 32 MiB image. Exact scratch
+is an isolated Git index/object set, integrated source, temporary
+native metadata, pytest roots and generated caches. Release each
+before the next stage after preserving control receipts. Preserve
+all earlier evidence and continue the original and release gates.
+[Phase 1 /99](#ri-full-closure-p01-handoff-transfer-fx-99) ·
+[Guide governance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+[Build and test cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
+**Phase 12 transfer and FX fee source exit.** Candidate `2fbb357`
+restored exact Q121 and RI parents from the retained pack and
+checked 825 source paths. The source passed 276 RI/APF cases,
+37 Q121 cases, eight cold restores and all seven depth controls
+against the sealed exact native image. APF report and index
+hashes match `0a05460`. Two retirements recovered 31,821,824
+bytes across their intervals and left zero scratch. Source scope
+is qualified. Standard installed-artifact checks and Parquet
+remain due, along with mandatory originals and 29 signoffs.
+[Source report](../docs/upgrades/ri/ri-full-closure-p12-source-transfer-fx-99.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-source-transfer-fx-99.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
