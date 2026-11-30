@@ -70109,6 +70109,25 @@ RI rechecks 16 local pins with zero scratch, original
 payload reads or independent looks.
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-122.json)
 
+<a id="ri-full-closure-p12-installed-working-order-122"></a>
+**Phase 12 /122 exact composed source and installed exit.**
+Steps 56–57 qualify `9f66fd4436ad88f8d69ab0e5c34d38b8d6b6ad5c` on Q121 `fd80034`.
+Both offline wheels match with 829 package members and 834 RECORD
+rows. All three roles pass 228 readers, including 225 retained cases and
+the three Phase 4 investment-boundary regressions.
+
+Fourteen core/native pairings give 744 prior admissions and twelve
+expected refusals. Pending working-order envelopes need the exact /122
+capability in both core roles. The unchanged terminal identity and new
+working order and schedule identities verify before dispatch. Q121
+retains the bare expiry guard with 42 invalid admissions.
+Cleanup checks 163 hashes and 686,333,952 observed reclaimed tmpfs bytes
+with zero active scratch. RI ran no fresh financial session or restore
+and recorded zero independent looks. Final owner and release gates remain
+open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-imported-working-order-handoff-122.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-imported-working-order-handoff-122.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
