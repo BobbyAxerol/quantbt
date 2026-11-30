@@ -68687,6 +68687,29 @@ Recheck all three worktrees before an affected commit or sync, record
 the owner order and rerun affected gates on the approved tuple.
 [Branch summary, coordination and OMA prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
 
+**Coordination checkpoint through Q121 /113.** The sealed producer is
+`44d21cc`. Its worktree has pending recorded-order/lifecycle, receipt
+and Python/Rust transport changes. RI `7dbe9fa` records the scoped
+/112 publication readers. OMA `0cf587e` verifies its approved /112
+foundation integration `6fd4dfe` with 69 cases per role and three cold
+restores. Its OMA-01 runtime exit stays bound to Q121 /111. Use the
+existing OMA worktree and resume OMA-02 under the approved foundation
+goal. Treat /113 as the producer impact-review candidate for a base
+selection that requires its own approval.
+
+Q121–RI and Q121–OMA plan previews are clean, including the observed
+local Q121 plan edit. RI–OMA has one append hunk in this plan and
+one guide attribute hunk. The section-based preview preserves all
+three owner blocks, eight unique live markers and both exact guide
+attributes. The shared ledger joins cleanly. Before a shared edit,
+sync or commit, refresh the three pinned heads and pending changes
+and record overlap by file, symbol and contract, owner, integration
+order and affected tests in the relevant phase report. Q121 owns
+execution and canonical accounting, OMA owns feasibility and profile
+oracles, and RI owns result consumers. Each party requalifies its
+affected evidence on the approved synchronized tuple.
+[Updated handoff and session prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
