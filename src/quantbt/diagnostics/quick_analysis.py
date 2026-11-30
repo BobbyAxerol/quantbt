@@ -9,6 +9,7 @@ from quantbt.metrics.reporting.drawdown import scan_ordered_mark_depth
 from quantbt.mode5.dossier.records import Record
 
 from .apf.errors import EvidenceConflict, ResourceLimit
+from .quick_growth import selected_interval_growth
 from .quick_preflight import qualify_quick_snapshot
 from .regime_conditional_risk import conditional_account_risk
 
@@ -168,6 +169,8 @@ def _occupancy(periods):
 def _seal_result(result, service, opted):
     record = Record.of(result)
     if opted and len(record.payload.encode()) > service.budget.max_total_bytes:
+        if "selected_interval_growth" in result:
+            raise ResourceLimit("Quick selected-interval growth report exceeds evidence byte budget")
         raise ResourceLimit("Quick flow and FX report exceeds evidence byte budget")
     return record
 
@@ -180,12 +183,16 @@ def analyze_quick(service, **request):
                   canonical=None, state_net_pnl=None, state_period_returns=None, episodes=None)
     opted = request.get("economics_profile") is not None
     risk = "CONDITIONAL_RISK" in request["outputs"]
+    growth = "SELECTED_INTERVAL_GROWTH" in request["outputs"]
     if risk:
         result["conditional_risk"] = None
+    if growth:
+        result["selected_interval_growth"] = None
     if opted:
         result["occupancy"] = _occupancy(qualification["binding"]["periods"]) if "OCCUPANCY" in requested else None
-    if not requested.intersection(("STATE_NET_PNL", "STATE_PERIOD_RETURNS", "EPISODES", "CONDITIONAL_RISK")):
-        return _seal_result(result, service, opted or risk)
+    if not requested.intersection(("STATE_NET_PNL", "STATE_PERIOD_RETURNS", "EPISODES", "CONDITIONAL_RISK",
+                                   "SELECTED_INTERVAL_GROWTH")):
+        return _seal_result(result, service, opted or risk or growth)
 
     canonical = service._panel(bundle, request["plan"])
     panel, binding = canonical.data, qualification["binding"]
@@ -217,4 +224,6 @@ def analyze_quick(service, **request):
         result["conditional_risk"] = conditional_account_risk(
             periods, panel, panel_id=canonical.identity, currency=plan.reporting_currency,
             frequency_ns=plan.frequency_ns, recipe=request["conditional_plan"])
-    return _seal_result(result, service, opted or risk)
+    if "SELECTED_INTERVAL_GROWTH" in requested:
+        result["selected_interval_growth"] = selected_interval_growth(periods, marks)
+    return _seal_result(result, service, opted or risk or growth)

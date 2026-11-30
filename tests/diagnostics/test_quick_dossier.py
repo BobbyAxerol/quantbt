@@ -1,8 +1,9 @@
 """Public Quick presentation, scoped coverage, and export boundary controls."""
 
-from dataclasses import replace
+from dataclasses import asdict, replace
 from hashlib import sha256
 import json
+from math import log1p
 import os
 
 import pytest
@@ -78,6 +79,67 @@ def test_strict_nulls_and_terminal_population_are_independent():
     assert b["reason"] == "NO_OBSERVED_NET_PNL"
     assert parsed["analysis"]["episodes"]["episodes"][0]["right_boundary"] == "ACCOUNT_TERMINATED"
     assert parsed["analysis"]["canonical"]["invalidity"][0]["log_reason"] == "NONPOSITIVE_GROSS_RETURN"
+
+
+@pytest.mark.parametrize("middle_label", ("B", None))
+def test_selected_growth_uses_original_intervals_and_survives_export(tmp_path, capsys, middle_label):
+    output = "SELECTED_INTERVAL_GROWTH"
+    evidence, request = dossier_request(output, labels=("A", middle_label, "A"))
+    memory = QuantBTDiagnostics(InMemoryEvidenceSource((evidence,)))
+    archive = export_evidence(evidence, tmp_path / "archive")
+    directory = QuantBTDiagnostics(DirectoryEvidenceSource(archive))
+    dossier = memory.quick_dossier(**request)
+    assert dossier == directory.quick_dossier(**request)
+    analysis = dossier.data["analysis"]
+    view = dossier.data["coverage"]["views"][0]
+    assert view["status"] == "COMPLETE" and view["output"] == output
+    growth = pointer(dossier.data, view["data_ref"])
+    assert Record.of(growth).identity == view["data_id"]
+    assert growth["basis"] == "CANONICAL_LOG_NET_RETURN"
+    assert growth["scope"] == "DESCRIPTIVE_SELECTED_INTERVALS"
+    (segment,) = growth["segments"]
+    states = {row["label"]: row for row in segment["states"]}
+    assert states["A"]["periods"] == states["A"]["eligible_periods"] == 2
+    assert states["A"]["compounded_growth"] == pytest.approx(.21)
+    assert states["A"]["log_growth"] == pytest.approx(2 * log1p(.1))
+    assert states[middle_label or "UNKNOWN"]["compounded_growth"] == pytest.approx(-.2)
+    assert segment["account"]["compounded_growth"] == pytest.approx(-.032)
+    assert segment["log_reconciliation"]["status"] == "RECONCILED"
+    assert analysis["canonical"]["investment_max_drawdown"]["value"] == pytest.approx(.2)
+    assert "Selected-interval compounded growth" in dossier.markdown()
+    exported = dossier.export(tmp_path / "dossier")
+    assert QuickDossier.read_export(exported) == dossier
+    settings = {key: request[key] for key in ("path_kind", "outputs")}
+    settings.update(schema="quantbt.ri.quick_request.v1", access=asdict(request["access"]),
+                    context=asdict(request["context"]), source_dependencies=[asdict(dep) for dep in request["source_dependencies"]])
+    (tmp_path / "request.json").write_text(json.dumps(settings))
+    (tmp_path / "plan.json").write_text(json.dumps(asdict(request["plan"])))
+    main(["--root", str(archive), "--plan", str(tmp_path / "plan.json"),
+          "--quick-request", str(tmp_path / "request.json"), "--run", json.dumps(asdict(request["run"])),
+          "--output", str(tmp_path / "cli")])
+    assert capsys.readouterr().out.rstrip("\n") == dossier.to_json()
+    default = memory.analyze_quick(**(request | {"outputs": ("STATE_NET_PNL",)})).data
+    assert "selected_interval_growth" not in default
+    assert memory.work["financial_replays"] == directory.work["financial_replays"] == 0
+
+
+def test_selected_growth_does_not_hide_terminal_or_compound_a_surviving_subset():
+    evidence, request = dossier_request(
+        "SELECTED_INTERVAL_GROWTH", "STATE_NET_PNL", labels=("A", "B", "B", "C"),
+        values=(100., 110., 121., 0., 0.),
+    )
+    dossier = QuantBTDiagnostics(InMemoryEvidenceSource((evidence,))).quick_dossier(**request).data
+    (segment,) = dossier["analysis"]["selected_interval_growth"]["segments"]
+    states = {row["label"]: row for row in segment["states"]}
+    assert states["A"]["compounded_growth"] == pytest.approx(.1)
+    assert states["B"]["periods"] == 2 and states["B"]["eligible_periods"] == 1
+    assert states["B"]["compounded_growth"] is states["B"]["log_growth"] is None
+    assert states["B"]["reasons"] == ["NONPOSITIVE_GROSS_RETURN"]
+    assert states["C"]["reasons"] == ["NONPOSITIVE_CAPITAL_CONTINUATION"]
+    assert segment["account"]["compounded_growth"] is None
+    assert segment["log_reconciliation"]["status"] == "UNAVAILABLE"
+    assert dossier["coverage"]["views"][0]["status"] == "PARTIAL"
+    assert dossier["analysis"]["state_net_pnl"]["account"]["net_pnl"] == -100.
 
 
 def test_unavailable_episode_does_not_mark_missing_population_complete():

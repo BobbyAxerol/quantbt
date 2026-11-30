@@ -17,6 +17,7 @@ _FIELDS = {
     "QUALIFICATION": "qualification",
     "STATE_NET_PNL": "state_net_pnl",
     "STATE_PERIOD_RETURNS": "state_period_returns",
+    "SELECTED_INTERVAL_GROWTH": "selected_interval_growth",
     "EPISODES": "episodes",
     "OCCUPANCY": "occupancy",
     "CONDITIONAL_RISK": "conditional_risk",
@@ -40,6 +41,15 @@ def _observed_status(values, output):
         reasons = sorted({row["volatility_reason"] for row in states if row["volatility_reason"]})
         if any(row["missing_periods"] for row in states):
             reasons.append("MISSING_CANONICAL_SIMPLE_RETURN")
+    elif output == "SELECTED_INTERVAL_GROWTH":
+        rows = [row for segment in values["segments"] for row in (segment["account"], *segment["states"])]
+        reasons = {reason for row in (*rows, *values["capital_boundaries"]) for reason in row["reasons"]}
+        if any(segment["log_reconciliation"]["status"] == "OUTSIDE_ROUNDING_TOLERANCE"
+               for segment in values["segments"]):
+            reasons.add("STATE_LOG_GROWTH_RECONCILIATION_OUTSIDE_ROUNDING_TOLERANCE")
+        if not any(row["log_growth"] is not None for row in rows):
+            return "UNAVAILABLE", sorted(reasons)
+        reasons = sorted(reasons)
     elif output == "EPISODES":
         if not values["eligible_periods"]:
             return "UNAVAILABLE", ["NO_OBSERVED_KNOWN_STATE_EPISODES"]
@@ -203,6 +213,19 @@ class QuickDossier:
                       "| --- | ---: | ---: | ---: |"]
             for row in returns["states"]:
                 lines.append(f"| {_label(row['label'])} | {_number(row['mean'])} | {_number(row['volatility'])} | {row['eligible_periods']} / {row['log_eligible_periods']} |")
+
+        if (growth := analysis.get("selected_interval_growth")) is not None:
+            lines += ["", "## Selected-interval compounded growth", "",
+                      "The table is descriptive. Each capital segment retains its own return basis.", "",
+                      "| Capital segment | Scope | State | Compounded growth | Valid log / total periods |",
+                      "| --- | --- | --- | ---: | ---: |"]
+            for segment in growth["segments"]:
+                segment_id = _label(segment["segment_id"])
+                for row in (segment["account"], *segment["states"]):
+                    label = _label(row["label"]) if "label" in row else "—"
+                    scope = "Selected intervals" if "label" in row else "Account"
+                    lines.append(f"| {segment_id} | {scope} | {label} | {_number(row['compounded_growth'])} | "
+                                 f"{row['eligible_periods']} / {row['periods']} |")
 
         if (risk := analysis.get("conditional_risk")) is not None:
             lines += ["", "## Observed conditional risk per period", "",

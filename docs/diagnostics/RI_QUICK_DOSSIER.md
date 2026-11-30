@@ -34,6 +34,12 @@ before producing a dossier. The request binds the account, source revisions,
 context, roles and cutoff. The authorization rules are shared with
 [Quick preflight](RI_QUICK_PREFLIGHT.md).
 
+Request `SELECTED_INTERVAL_GROWTH` through the same `outputs` field in
+Python or the CLI to add a per-capital-segment table to the JSON and
+Markdown dossier. The table shows descriptive compounded growth and
+canonical log-return coverage for the account segment and each state.
+[Quick metrics](RI_QUICK_METRICS.md)
+
 ## Runnable example and CLI
 
 The [synthetic example](../../examples/regime_intelligence_quick.py) seals

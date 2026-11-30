@@ -64620,6 +64620,42 @@ The matrix has 208 scoped and eight unestablished rows. Phase 5 has
 advance approval. [Phase report](../docs/upgrades/ri/ri-full-closure-p04-economics.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p04-economics.json)
 
+**Phase 4 selected-interval growth admission.** Continue steps
+18 and 20 and MET-03 on RI `44691e9` and Q121 /96 `45817ef`.
+Expose guide §4.2 C as an explicit Quick output through the existing
+preflight, canonical APF panel and dossier. Sum canonical log returns
+on the original opening labels, keep `UNKNOWN`, and prevent
+cross-segment stitching, missing-period compounding and policy claims.
+Use the literal +10%, −20%, +10% account, terminal loss, stale FX
+and independent recapitalization controls. Verify structured output,
+folder/CLI export, retained IDs, and unchanged unrequested default
+artifacts. RI-04/11 owns this descriptive view. Q121 owns the
+in-flight `collect_action_receipts` V6 path, which is disjoint in
+source and only shares the existing canonical outcome boundary.
+Use one worker, 768 MiB RSS, 180 seconds per command, 20 MiB
+incremental disk including 4 MiB retained, and a 5 GiB reserve.
+Inventory only this attempt's pytest, export and runtime caches.
+Keep logs, literal results, fixture hashes and cleanup. Phase 12
+owns the affected offline consumers.
+[Selected-interval growth guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#c-maskedlink-contribution-not-actual-path) ·
+[Prior economics](../docs/upgrades/ri/ri-full-closure-p04-economics.md)
+
+<a id="ri-full-closure-p04-selected-growth-96"></a>
+**Phase 4 selected-interval growth source exit.** The public Quick
+output uses canonical log returns by opening label and independent
+capital segment. The literal oracle returns A +21%, B −20%, account
+−3.2% and original drawdown 20%. Unknown labels, terminal loss,
+stale FX and recapitalization preserve their own populations and
+statuses. The 94-case roster covers folder, export and CLI. Three
+unrequested baseline reports preserve their exact bytes. Cleanup
+reverified 42 inputs with zero scratch. The matrix verifies 216
+rows, 99 evidence receipts and 510 assertions. The Q121 direct
+action terminal `049f39e` landed after the source check. Its
+receipt binding and installed qualification follow in Phase 12.
+The broader producer, soft and policy evidence gates stay open.
+[Source report](../docs/upgrades/ri/ri-full-closure-p04-selected-growth-96.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p04-selected-growth-96.json)
+
 <a id="ri-full-closure-p05"></a>
 #### Phase 5 — RI-05 mechanism, observer and transition economics
 

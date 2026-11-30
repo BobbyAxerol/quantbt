@@ -217,3 +217,27 @@ def test_deficit_and_recapitalization_keep_independent_segments():
     assert data["episodes"]["episodes"][1]["left_boundary"] == "CAPITAL_SEGMENT_START"
     assert data["canonical"]["drawdown_reporting"]["status"] == "INDEPENDENT_SEGMENTS_ONLY"
     audit("recap",result)
+
+    selected = service.quick_dossier(**(request | {"outputs": ("SELECTED_INTERVAL_GROWTH",)})).data
+    growth = selected["analysis"]["selected_interval_growth"]
+    assert growth["capital_boundaries"] == [
+        dict(start_ns=2*HOUR, end_ns=3*HOUR, opening_segment_id="s1", closing_segment_id="recap",
+             reasons=["EXPLICIT_SEGMENT_BOUNDARY_NO_STITCHING"]),
+    ]
+    original, recap = growth["segments"]
+    assert original["segment_id"] == "s1" and original["account"]["compounded_growth"] is None
+    assert recap["segment_id"] == "recap" and recap["account"]["compounded_growth"] == pytest.approx(.1)
+    assert selected["coverage"]["views"][0]["status"] == "PARTIAL"
+
+
+def test_selected_growth_keeps_reporting_fx_unavailable_periods():
+    evidence = _reporting_fx_fixture("stale")
+    request = report_inputs(evidence, stress_at=1) | {"outputs": ("SELECTED_INTERVAL_GROWTH",)}
+    dossier = QuantBTDiagnostics(InMemoryEvidenceSource((evidence,))).quick_dossier(**request).data
+    (segment,) = dossier["analysis"]["selected_interval_growth"]["segments"]
+    observed, stress = segment["states"]
+    assert observed["label"] == "OBSERVED" and observed["compounded_growth"] == pytest.approx(.32)
+    assert stress["label"] == "STRESS" and stress["compounded_growth"] is None
+    assert "FX_MISSING_OR_STALE" in stress["reasons"]
+    assert segment["account"]["compounded_growth"] is None
+    assert dossier["coverage"]["views"][0]["status"] == "PARTIAL"

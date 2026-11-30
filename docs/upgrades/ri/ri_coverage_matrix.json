@@ -3123,6 +3123,39 @@
         "tests.sdist-wheel.parquet_passed": 1
       },
       "level": "SCOPED"
+    },
+    "ri-04-selected-interval-growth-source": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p04-selected-growth-96.json",
+      "receipt_sha256": "8d0c699ecd85cccbccfc572a4e9661e6087f3508f147075ab6b1540a12f543a5",
+      "source_artifact_pins": {
+        "ri_parent": "44691e9f830cff74f9ab60cb0fe1f16cc3d7a75e",
+        "q121": "45817efba6ff64a4519d95c1b29617b57080420b",
+        "source": {
+          "src/quantbt/diagnostics/quick_analysis.py": "a0ef3838b218fcb987726ce8b5ffd6198b9d72686978dcd36c50c3e16f308c4e",
+          "src/quantbt/diagnostics/quick_preflight.py": "e1545bd802882c142df3498f2bac16f9f248d6b13f3b4ebea8f2cb5966c78397",
+          "src/quantbt/diagnostics/quick_growth.py": "945d0663a52fc77b3fb34698179896b6ab53dd244986de4c8221a10b17e9ed7b",
+          "src/quantbt/diagnostics/quick_dossier.py": "bbe47d49d632a8af59711dbc9f7a4645dc337b24e576e1e9ba2e23fb7386c167"
+        }
+      },
+      "path": "QuantBTDiagnostics Quick preflight, canonical APF panel, dossier and CLI",
+      "contract_profile": "Explicit isolated capital segment, hard opening-state selected-period growth",
+      "data_role": "Synthetic canonical account controls",
+      "oracle": "A, B, A literal compounded growth, actual drawdown, missing and terminal validity, independent segment boundaries",
+      "observed": "94 source cases, exact export parity, terminal losses retained and no cross-segment compounding",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SELECTED_INTERVAL_GROWTH_SOURCE_QUALIFIED_INSTALLED_RERUN_DUE",
+        "tests.red.failed": 5,
+        "tests.source.total": 94,
+        "outputs.known.growth.segments.0.states.0.compounded_growth": 0.20999999999999994,
+        "outputs.known.growth.segments.0.account.compounded_growth": -0.03200000000000013,
+        "outputs.known.account_max_drawdown": 0.20000000000000007,
+        "outputs.unknown.growth.segments.0.states.1.label": "UNKNOWN",
+        "outputs.terminal.net_pnl": -100.0,
+        "outputs.stale_fx.view.status": "PARTIAL",
+        "cleanup.remaining_scratch_bytes": 0,
+        "holdout_looks": 0
+      }
     }
   },
   "requirements": [
@@ -3661,7 +3694,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "quick-canonical-flow-fx"
+        "quick-canonical-flow-fx",
+        "ri-04-selected-interval-growth-source"
       ],
       "open_items": {
         "owners": [
@@ -3673,7 +3707,8 @@
         "prior_open_receipts": [
           "ri-04-quick-report"
         ],
-        "quick_economics_scope": "Canonical explicit flows, reporting FX and terminal/recap account cohorts qualify. Additional scope and population controls remain open."
+        "quick_economics_scope": "Canonical explicit flows, reporting FX and terminal/recap account cohorts qualify. Additional scope and population controls remain open.",
+        "selected_interval_growth_source_scope": "Explicit Quick output qualifies the literal hard-state case and its terminal, stale FX and recapitalization controls. Installed qualification and broader population profiles remain open."
       }
     },
     {

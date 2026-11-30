@@ -33,6 +33,7 @@ tuple to select a subset.
 | `STATE_NET_PNL` | `state_net_pnl` | Sum of canonical net monetary increments by opening state, including `UNKNOWN`. Account and grouped totals reconcile over the observed PnL rows. Counts distinguish missing amounts from actual zeros. |
 | `STATE_PERIOD_RETURNS` | `state_period_returns` | Arithmetic mean and population standard deviation of valid canonical simple net returns per observed period. The count for valid log returns is separate. |
 | `EPISODES` | `episodes` | Consecutive known-state periods on the actual unit-NAV path. Each episode retains its opening NAV, observed return, local max drawdown and inherited global drawdown. |
+| `SELECTED_INTERVAL_GROWTH` | `selected_interval_growth` | Optional log-growth sum and compounded growth over each state's selected canonical intervals within each capital segment. |
 
 `qualification` contains the per-output readiness checks and the original
 `START_ASOF` bindings. A blocked or unrequested output stays null. The
@@ -51,6 +52,15 @@ account peak.
 For NAV `100→110→88→96.8` with opening labels `A, B, A`, the account
 observed PnL is −3.2, with +18.8 in A and −22 in B. The two A observations
 remain separate episodes. The second A episode opens at 20% global drawdown.
+Request `outputs=("SELECTED_INTERVAL_GROWTH",)` to report +21% across the
+two A intervals, −20% across B and −3.2% across the account segment.
+The view sums canonical log returns and applies `expm1` to each full
+selected population. Additive reconciliation includes `UNKNOWN`.
+An unavailable log makes growth null for the affected population, with
+the original reasons and period counts. Recapitalization boundaries
+remain explicit and each segment has its own report. The result is
+descriptive. Policy value needs registered execution evidence.
+
 For `100→0→0`, the terminal period retains −100 monetary PnL and −1 simple
 return. The terminal log return and the subsequent return from zero capital
 stay unavailable with their canonical reasons.

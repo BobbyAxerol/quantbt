@@ -26,6 +26,7 @@ _REQUIRED_FIELDS = {
     "QUALIFICATION": ("manifest",),
     "STATE_NET_PNL": ("net_pnl",),
     "STATE_PERIOD_RETURNS": ("simple_net_return", "log_net_return", "log_reason", "reasons"),
+    "SELECTED_INTERVAL_GROWTH": ("log_net_return", "log_reason", "segment_id", "reasons"),
     "EPISODES": ("unit_nav", "investment_drawdown", "reasons"),
     "OCCUPANCY": ("account_opening_clock", "state_observations"),
     "CLOSED_ACTION_RECOVERY": ("closed_action_roster",),
