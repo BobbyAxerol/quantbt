@@ -72022,6 +72022,18 @@ scratch. Original-data and final-release gates remain open.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-native-predeclared-report-lineage-141.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-native-predeclared-report-lineage-141.json)
 
+<a id="ri-full-closure-p12-review-register-141-native-predeclared-report-lineage"></a>
+**Phase 12 /141 delivery register.** Step 58 binds the owner,
+custody and installed readers at `f1621a3`. The 216 requirement
+verdicts stay in force alongside 304 evidence entries and 2,937
+receipt assertions. Nine source definitions bind the report and
+receipt contracts. Retain the earlier catalog and OMA policy
+proofs on their exact tuples. The 12 bare expiry omissions,
+29 final signoffs and ten missing RI-F bindings remain open.
+The readback rehashes 205 paths with zero scratch or RI-F looks.
+[Current register](../docs/upgrades/ri/ri-full-closure-p12-review-register-141-native-predeclared-report-lineage.json) ·
+[Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
@@ -72051,7 +72063,7 @@ axes. All 29 final-release signoffs are open. Approval of this sequence
 admits coordination and the scoped local work. The presently gated
 operations are submitted when their exact prerequisites are ready.
 [Current matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
-[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-140-oma-venue-policy.json)
+[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-141-native-predeclared-report-lineage.json)
 
 ##### Approval and evidence checkpoint
 

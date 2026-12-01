@@ -10024,6 +10024,122 @@
         "cleanup.scratch": 0,
         "oma_owner_publication.pinned_retained_evidence_entries": 23
       }
+    },
+    "q121-141-predeclared-report-lineage": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-handoff-native-predeclared-report-lineage-141.json",
+      "receipt_sha256": "7aae4e945486730eea46357285cb92ca64ee47929a1705dc0f4b7cd3a75061d5",
+      "receipt_commit": "855cebbf7c827ff16ae7b9cdd9a1f270011c6984",
+      "source_artifact_pins": {
+        "producer": "074d060e540f80a7f8f59e2e1aae4513611fdf5a",
+        "parent": "f7544eba4de93e6f1af904c4fb24bb771e68f2ca",
+        "native_elf": "da9613a25ccc380b6ad1036ab7e393732b187f8162f13d7d553a4a31dcb969a0",
+        "owner_result": "c09c91ddfc03c7bf31712db331f22eb094a0eb62f28370fb3d6a2c4f4ce6eee0"
+      },
+      "path": "Audited report lineage across a distinct native financial owner cut",
+      "contract_profile": "Q121 /141 incremental, cumulative confirmation, restatement and retry",
+      "data_role": "Sealed synthetic producer evidence",
+      "oracle": "Signed cash and exact source/effect/receipt clocks, inclusive suffix",
+      "observed": "699 installed, 12 focused, two new cold and two compatible /140 packets, preserved failing oracle",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "LOCAL_PRODUCER_NATIVE_PREDECLARED_REPORT_LINEAGE_AUTHENTICATED",
+        "owner_retained_count": 102,
+        "tests.direct_wheel": 699,
+        "tests.focused": 12,
+        "tests.new": 11,
+        "cold_restore_count": 2,
+        "compatible_140_restores": 2,
+        "checkpoint_literals_verified": 2,
+        "restores.incremental.suffix_fills": 3,
+        "restores.restatement.suffix_fills": 1,
+        "restores.restatement.received": [
+          18,
+          21,
+          22,
+          31,
+          32,
+          38
+        ],
+        "restores.restatement.metrics.net_pnl": -3,
+        "restores.incremental.metrics.allocated_fee": 6,
+        "new_financial_executions": 0,
+        "holdout_looks": 0
+      }
+    },
+    "q121-141-retained-custody": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-141.json",
+      "receipt_sha256": "4b6e672400d24ebf309538acd15cf80c8f88871ae705b7da56fa7736b2830a88",
+      "receipt_commit": "b9127b6b3c22a0b4c632054819ba22aec919362c",
+      "source_artifact_pins": {
+        "producer": "074d060e540f80a7f8f59e2e1aae4513611fdf5a",
+        "projection_sha256": "179bae5e33aa59e15c1978f9c0a67f401cd4c5c007c3ce92dbc03a3a77016f9a",
+        "preceding_projection_sha256": "3f4eaff0c01ffab1ef71a051d44d4321cbac823af74b7fe8c2d892940e842a78"
+      },
+      "path": "Producer overlay anchored to owner-wide /124 and prior RI projections",
+      "contract_profile": "Seal and digest inventory, registered metadata",
+      "data_role": "Read-only repository metadata",
+      "oracle": "Reproduce /140 and exact /141 overlay with original digests intact",
+      "observed": "544,328 paths, +93/10/0, zero metadata aliases, zero original access",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_RI_CUSTODY_PROJECTION_OWNER_WIDE_INDEX_OPEN",
+        "index_paths": 544328,
+        "preceding_index_paths": 544235,
+        "overlay_layer.added": 93,
+        "overlay_layer.changed": 10,
+        "overlay_layer.removed": 0,
+        "missing_paths": 15988,
+        "changed_paths": 3,
+        "repository_metadata_aliases": 0,
+        "external_payload_reads": 0,
+        "holdout_looks": 0
+      }
+    },
+    "q121-141-installed-predeclared-report-lineage": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-native-predeclared-report-lineage-141.json",
+      "receipt_sha256": "77e8873448b8c30d8e3aec028791b6a10942d8997ff7fcb414ef92a8c7800096",
+      "receipt_commit": "1394f7b716cd63bcfe6bf9dcb56da3e7ec383283",
+      "source_artifact_pins": {
+        "candidate": "f1621a340f56eb58388f0cf1a398d517e6fcdfbe",
+        "producer": "074d060e540f80a7f8f59e2e1aae4513611fdf5a",
+        "artifact": "6fc452c234b697d0d95b698886a7ba3b975c015ad4bd46f3178f73a2c8b5aeb9",
+        "native_elf": "da9613a25ccc380b6ad1036ab7e393732b187f8162f13d7d553a4a31dcb969a0",
+        "legacy_identity": "b54cac7018c5076b0cb61ef0da9c2c71b5782f2e591532abe78dbe9e29740946"
+      },
+      "path": "RI offline readers and typed predeclared report lineage on /141",
+      "contract_profile": "Both matching core wheels, /141 and /140 native",
+      "data_role": "Registered read-only fixture and synthetic envelope",
+      "oracle": "Exact package, typed cutoff and inherited ingress outcomes",
+      "observed": "287 readers per role, four paired preflights, four typed recorded-report cutoffs",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_NATIVE_PREDECLARED_REPORT_LINEAGE_141_INSTALLED_OPEN_GATES",
+        "candidate": "f1621a340f56eb58388f0cf1a398d517e6fcdfbe",
+        "reader_cases_per_role": 287,
+        "fixture_files": 55,
+        "roles.rebuilt.catalog_snapshot.depth_reads.dict.999": 17,
+        "report_lineage.closing_cutoff_rosters.7": {
+          "302": [
+            10,
+            0
+          ],
+          "303": [
+            20,
+            null
+          ],
+          "304": [
+            20,
+            1
+          ]
+        },
+        "report_lineage.closing_cutoff_rosters.14": {},
+        "report_lineage.financial_dispatches": 0,
+        "cleanup.scratch_roots_remaining": 0,
+        "holdout_looks": 0,
+        "new_financial_executions": 0,
+        "current_and_predecessor_invalid_expiry_component_admissions": 12,
+        "native_reused": false
+      }
     }
   },
   "requirements": [
@@ -10914,7 +11030,8 @@
         "q121-137-ri-modeled-placement",
         "q121-138-ri-native-pending-arrival",
         "q121-139-predeclared-submissions",
-        "q121-140-predeclared-market-reports"
+        "q121-140-predeclared-market-reports",
+        "q121-141-predeclared-report-lineage"
       ],
       "open_items": {
         "owners": [
@@ -12733,7 +12850,9 @@
         "q121-139-predeclared-submissions",
         "q121-139-installed-predeclared-submissions",
         "q121-140-predeclared-market-reports",
-        "q121-140-installed-predeclared-market-reports"
+        "q121-140-installed-predeclared-market-reports",
+        "q121-141-predeclared-report-lineage",
+        "q121-141-installed-predeclared-report-lineage"
       ],
       "open_items": {
         "owners": [
@@ -13298,7 +13417,9 @@
         "q121-138-ri-installed-native-pending-arrival",
         "q121-139-installed-predeclared-submissions",
         "q121-140-predeclared-market-reports",
-        "q121-140-installed-predeclared-market-reports"
+        "q121-140-installed-predeclared-market-reports",
+        "q121-141-predeclared-report-lineage",
+        "q121-141-installed-predeclared-report-lineage"
       ],
       "open_items": {
         "owners": [
@@ -14477,7 +14598,10 @@
         "q121-140-retained-custody",
         "q121-140-installed-predeclared-market-reports",
         "oma-ri-140-venue-policy-source-overlap",
-        "oma-ri-140-venue-policy-installed-readback"
+        "oma-ri-140-venue-policy-installed-readback",
+        "q121-141-predeclared-report-lineage",
+        "q121-141-retained-custody",
+        "q121-141-installed-predeclared-report-lineage"
       ],
       "open_items": {
         "owners": [
@@ -16492,7 +16616,8 @@
         "q121-138-ri-installed-physical-drawdown-policy",
         "q121-139-installed-predeclared-submissions",
         "ri-139-catalog-deep-snapshot-installed",
-        "q121-140-installed-predeclared-market-reports"
+        "q121-140-installed-predeclared-market-reports",
+        "q121-141-installed-predeclared-report-lineage"
       ],
       "open_items": {
         "owners": [
@@ -16722,7 +16847,8 @@
         "q121-138-ri-installed-physical-drawdown-policy",
         "ri-139-catalog-deep-snapshot-source",
         "ri-139-catalog-deep-snapshot-installed",
-        "q121-140-retained-custody"
+        "q121-140-retained-custody",
+        "q121-141-retained-custody"
       ],
       "open_items": {
         "owners": [
@@ -17041,7 +17167,8 @@
         "q121-138-ri-installed-physical-drawdown-policy",
         "q121-139-predeclared-submissions",
         "q121-139-installed-predeclared-submissions",
-        "q121-140-installed-predeclared-market-reports"
+        "q121-140-installed-predeclared-market-reports",
+        "q121-141-installed-predeclared-report-lineage"
       ],
       "open_items": {
         "owners": [
