@@ -62,3 +62,22 @@ existing revision and terminal guards. The updated tests assert each
 refusal and final compatible admission. The rerun passed all 485 source
 nodes. Both scratch inventories are discharged with source, native, core,
 failure XML and logs intact. [Source receipt](oma-08-bracket-activation-source.json)
+
+## Rejected stop, bounded retry and late parent fill
+
+On the same 40-lot entry, the first TP sells 10. The second TP keeps 10
+reserved while a stop for the remaining 20 is rejected at 14. The native
+frontier carries 20 available and 10 reserved until the rejection reaches
+the client at 16. The retry creates one new 20-lot order at receipt and
+keeps the TP live. It has no fill at the test horizon.
+
+The delayed-cancel fixture has actual entry 40 at 3, actual profit exit
+10 at 6, and another actual entry 20 at 9 before cancel takes effect at
+12. The actual remainder is 50. The activation basis stays at 40 and the
+price anchor remains frozen. Cumulative entry basis grows to 60 and each
+target's quota rises from 10 to 15.
+
+Source passed 487 cases. Earlier runs exposed the fixture horizon guard
+and the difference between the rejection frontier and terminal cash
+after retry. Both original failures, correction, roster and cleanup
+hashes remain linked. [Race evidence](oma-08-bracket-races-source.json)

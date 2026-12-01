@@ -6,10 +6,14 @@ import pytest
 from quantbt.contracts.contingent import LevelSpecV1, QuantitySpecV1
 from quantbt.contracts.numeric import RoundingMode
 from quantbt.core.order_algorithms import ActualFillBracket, FillProfitTarget
+from quantbt.core.order_business import OrderBusinessResponse, OrderBusinessResponsePlan
 from quantbt.core.order_execution import OrderExecutionCommand
 from tests.algorithms_q12110.test_q12110_public import (
-    assert_finances, commands, fills, observation, opportunity, request, run, scheduled, task, template,
+    assert_finances, balances, commands, fills, observation, opportunity,
+    reports, request, run, scheduled, task, template,
 )
+
+from .test_physical_action_partial_cancel import _order_state
 
 
 def bracket_request(activation, *, parent_fills=40, fire_stop=False):
@@ -91,3 +95,64 @@ def test_full_fill_profile_waits_for_all_100_actual_entry_lots():
     assert [(row["economic_at"], row["fill_delta_lots"])
             for row in fills(result, side=-1)] == [(10, 10)]
     assert_finances(result, quote=11100, base=90)
+
+
+def test_rejected_stop_preserves_the_live_profit_order_and_unprotected_lots():
+    value = bracket_request("first_fill", fire_stop=True)
+    bundle = value.order_bundle
+    first, second, stop_trigger = bundle.algorithm_bundle.observations
+    observations = (first, replace(second, price_ticks=120), stop_trigger)
+    stop_rejection = OrderBusinessResponse(
+        event_id=60, source_id=60, source_sequence=0, economic_at=13, effective_at=14,
+        available_at=14, received_at=16, command_id=1003, order_id=103, revision_id=1,
+        outcome="place_rejected",
+    )
+    value = replace(value, as_of=16, order_bundle=replace(
+        bundle, algorithm_bundle=replace(bundle.algorithm_bundle, observations=observations),
+        business_response_plan=OrderBusinessResponsePlan(responses=(stop_rejection,))))
+    result = run(value)
+    assert [(row["economic_at"], row["fill_delta_lots"])
+            for row in fills(result, side=-1)] == [(6, 10)]
+    reject, = [row for row in reports(result) if row["reason"] == "DECLARED_MODELED_PLACE_REJECTED"]
+    assert (reject["order_id"], reject["economic_at"], reject["received_at"]) == (103, 14, 16)
+    stop, = [row for row in commands(result) if row["command_id"] == 1003]
+    assert stop["demand_count"] == 20 and stop["reduce_only"]
+    assert _order_state(result, 102)[:2] == (0, 10)
+
+    native_reject, = [
+        row for row in result.native.order_execution.report_frontiers
+        if row.phase == "native_report_applied" and row.report_id == reject["report_id"]
+    ]
+    assert native_reject.clocks == [14, 14, 16]
+    assert {(account, currency): counts[:2] for account, currency, counts in native_reject.balances}[(0, 1)] == [20, 10]
+    retry, = [row for row in commands(result)
+              if row["command_kind"] == 0 and row["requested_at"] == 16]
+    assert retry["order_id"] == 104 and retry["demand_count"] == 20 and retry["reduce_only"]
+    assert _order_state(result, 104)[:2] == (0, 20)
+    assert balances(result)[(0, 1)][:2] == (0, 30)
+    assert_finances(result, quote=17100, base=30)
+
+
+def test_late_entry_during_cancel_keeps_actual_lots_and_updates_remaining_protection_basis():
+    value = bracket_request("first_fill")
+    bundle = value.order_bundle
+    first_entry, first_exit, _ = bundle.opportunities
+    late_entry = opportunity(5, 9, 20)
+    value = replace(value, as_of=13, order_bundle=replace(
+        bundle, profile=replace(bundle.profile, cancel_latency_ns=5),
+        opportunities=(first_entry, first_exit, late_entry),
+    ))
+    result = run(value)
+    assert [(row["economic_at"], row["fill_delta_lots"])
+            for row in fills(result, side=1)] == [(3, 40), (9, 20)]
+    assert [(row["economic_at"], row["fill_delta_lots"])
+            for row in fills(result, side=-1)] == [(6, 10)]
+    cancellation, = [row for row in reports(result)
+                     if row["order_id"] == 100 and row["report_kind"] == 7]
+    assert cancellation["economic_at"] == 12
+    parent = result.summary()["algorithms"]["tasks"][0]
+    state = parent["contingent_bracket"]
+    assert (state["activation_lots"], state["quota_basis_lots"]) == (40, 60)
+    assert [row["lots"] for row in state["resolved"]["take_profits"]] == [15] * 4
+    assert parent["counts"]["actual_entry_fill_lots"] - parent["counts"]["actual_exit_fill_lots"] == 50
+    assert_finances(result, quote=15100, base=50)
