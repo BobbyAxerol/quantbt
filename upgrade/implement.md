@@ -62022,10 +62022,20 @@ The 1,080-case source follow-up verifies joined position-close/STP ordering,
 preserves the working own maker on an infeasible reduce-only FOK and restores
 the internal cash cap across an effective cancel. Both predecessor controls
 passed. The initial arrival-clock oracle failures are retained. Remaining
-eligible consumer checks and installed parity are open.
+exact-profile claims retain their authority gates.
 [Position-close and cash continuation receipt](../docs/upgrades/oma/oma-09-position-close-source.json)
 [Package and STP receipt](../docs/upgrades/oma/oma-09-package-stp-source.json) ·
 [Amend and restore](../docs/upgrades/oma/oma-09-package-stp-continuation-source.json)
+
+**Installed checkpoint.** On candidate `08bb60e`, the source and both offline core
+wheel roles passed the same 1,080 node IDs on one exact ELF. Each installed role
+passed both predecessor controls, 22 APF projection checks and 17 public custody
+checks. The common audited package fixture retained matched economics across the
+candidate and predecessor. An initial supplemental APF timeout is retained. The
+same roster passed on both installed roles within the role budget on retry. Cleanup
+rehash and removal passed. The exact native injected-stage `PAK-07` witness and
+owner-gated exact RFQ/settlement and Original replay remain open.
+[Installed receipt](../docs/upgrades/oma/oma-09-installed-parity-112.json)
 
 **Charts / Researcher Output.** Package graph and scoped cash, reserve, completed legs,
 working commitments and unresolved settlement with reproducible time basis.

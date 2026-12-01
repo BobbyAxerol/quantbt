@@ -207,3 +207,34 @@ the same ELF passed 1,080 source cases. Its predecessor refused the new request
 before allocating a financial owner and passed the ordinary package/STP control.
 Fresh direct and sdist-built qualification and affected consumer evidence remain
 open. [Position and cash continuation receipt](oma-09-position-close-source.json)
+
+## Installed scope on the exact `/112` candidate
+
+Candidate `08bb60e` passed the same 1,080 node IDs in source, direct-wheel
+and sdist-built wheel roles. The two core wheels have identical bytes.
+Each consumer verified all 457 loaded core modules and the exact ELF,
+core ABI `0.5` and native API `0.4`. The matched old native refused the
+new position-close capability and completed its legacy control in each
+role. The local consumer witnesses passed 22 APF and 17 custody cases per
+wheel. They cover supplied joint paths, cutoff and unavailable facts, an
+unfunded destination, delayed transfer credit, and prefix invariance to
+changes in future credit. The first APF lane timed out at 90 seconds.
+The same roster passed within the installed-role envelope on retry.
+
+Twelve repeats of each bounded audit workload preserved the cash, fills,
+reports and selected posting counts. The common cash/cancel fixture had
+matched outcomes on both native generations and both wheels. Candidate
+medians ranged from 5.49 to 6.78 ms across fresh request binding and
+immutable request reuse. Position close on the candidate ranged from
+54.97 to 66.25 ms. Every execution used a fresh native owner. The receipt
+holds the raw samples and exact scopes. The cleanup rehashed 1,487 files
+and observed 285,925,376 additional free bytes. Fresh installation is
+required for a consumer rerun. [Installed receipt](oma-09-installed-parity-112.json)
+
+OMA-09 remains open at the native injected-stage `PAK-07` exit witness
+and the exact-profile evidence gates. Q121 and OMA own the local fault
+replay against the same source. The venue evidence owner and Q121 own
+exact RFQ and settlement. RI, alpha/data and Q121 own the Original
+same-capital replay and denied/displaced roster. Scope and closing
+tests for the external gates are in the goal register.
+[Ten-gap register](../../../upgrade/QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md#register-10-nhóm-gap)
