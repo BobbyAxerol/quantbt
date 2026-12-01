@@ -10201,6 +10201,66 @@
         "open_signoffs": 29
       },
       "level": "SCOPED"
+    },
+    "q121-143-expiry-authority-and-funding": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-expiry-and-owner-gates-143.json",
+      "receipt_sha256": "8455831943f6ee04fadad24d935fe33b7246284afe7cfa1328aab220efb515f8",
+      "receipt_commit": "c62320dc2d2383d39342661b45cf63fa73de0791",
+      "source_artifact_pins": {
+        "candidate": "17e890f36e019fa13d68bc39f0e416d70a210f1a",
+        "producer": "68451fe464bba1842fc6cabd41b56edf6cf54873",
+        "native": "0cd35c673ded357fa1397ad1349f880d606d36873a8cc472f98ffe49989073df"
+      },
+      "path": "Native common ingress, funding restore and RI/APF installed cutoff",
+      "contract_profile": "Bare, typed and mapped expiry; Q121 /143 and the retained OMA opt-ins",
+      "data_role": "Sealed synthetic producer fixture",
+      "oracle": "Before/after import fence, positive expiry and typed authority, matched clocks and cold checkpoints",
+      "observed": "Three former omissions refused before native; six sealed packets restore in both installed roles",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "PASS_LOCAL_EXPIRY_OWNER_GATES_OPEN",
+        "candidate": "17e890f36e019fa13d68bc39f0e416d70a210f1a",
+        "q121": "68451fe464bba1842fc6cabd41b56edf6cf54873",
+        "expiry_fence.before.failures": 3,
+        "expiry_fence.after.failures": 0,
+        "expiry.direct.bare_omissions": 0,
+        "expiry.rebuilt.bare_omissions": 0,
+        "expiry.preceding-native.bare_omissions": 0,
+        "expiry.direct.native_dispatches": 0,
+        "restored_packets_per_installed_role": 6,
+        "new_funding_packets_per_installed_role": 2,
+        "python.direct.tests": 237,
+        "python.rebuilt.tests": 237,
+        "q121_adoption_runtime.tests": 17,
+        "expiry_owner_adoption": "PENDING_Q121_REVIEW_AND_INTEGRATION",
+        "ri_f_looks": 0
+      }
+    },
+    "q121-143-retained-custody-projection": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-expiry-and-owner-gates-143.json",
+      "receipt_sha256": "8455831943f6ee04fadad24d935fe33b7246284afe7cfa1328aab220efb515f8",
+      "receipt_commit": "c62320dc2d2383d39342661b45cf63fa73de0791",
+      "source_artifact_pins": {
+        "candidate": "17e890f36e019fa13d68bc39f0e416d70a210f1a",
+        "producer": "68451fe464bba1842fc6cabd41b56edf6cf54873",
+        "native": "0cd35c673ded357fa1397ad1349f880d606d36873a8cc472f98ffe49989073df"
+      },
+      "path": "Repository metadata and sealed producer custody overlays",
+      "contract_profile": "Q121 /142 and /143 over the RI /141 projection",
+      "data_role": "Read-only repository metadata",
+      "oracle": "Exact index hash and legacy gap identities from both original scan manifests",
+      "observed": "544,574 indexed paths, zero exact aliases or restored originals, original owner decisions open",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "custody.index_paths": 544574,
+        "custody.through": "68451fe464bba1842fc6cabd41b56edf6cf54873",
+        "custody.metadata_aliases": 0,
+        "custody.pending_originals.missing": 15988,
+        "custody.pending_originals.changed": 3,
+        "custody.restored_originals": 0,
+        "open_signoffs": 29,
+        "release_ready": false
+      }
     }
   },
   "requirements": [
@@ -12914,7 +12974,8 @@
         "q121-140-installed-predeclared-market-reports",
         "q121-141-predeclared-report-lineage",
         "q121-141-installed-predeclared-report-lineage",
-        "q121-142-joint-atomic-receipt-cutoff"
+        "q121-142-joint-atomic-receipt-cutoff",
+        "q121-143-expiry-authority-and-funding"
       ],
       "open_items": {
         "owners": [
@@ -13482,7 +13543,8 @@
         "q121-140-installed-predeclared-market-reports",
         "q121-141-predeclared-report-lineage",
         "q121-141-installed-predeclared-report-lineage",
-        "q121-142-joint-atomic-receipt-cutoff"
+        "q121-142-joint-atomic-receipt-cutoff",
+        "q121-143-expiry-authority-and-funding"
       ],
       "open_items": {
         "owners": [
@@ -14666,7 +14728,9 @@
         "q121-141-retained-custody",
         "q121-141-installed-predeclared-report-lineage",
         "q121-142-joint-atomic-receipt-cutoff",
-        "q121-142-joint-oma-corrected-policy"
+        "q121-142-joint-oma-corrected-policy",
+        "q121-143-expiry-authority-and-funding",
+        "q121-143-retained-custody-projection"
       ],
       "open_items": {
         "owners": [
@@ -16683,7 +16747,8 @@
         "ri-139-catalog-deep-snapshot-installed",
         "q121-140-installed-predeclared-market-reports",
         "q121-141-installed-predeclared-report-lineage",
-        "q121-142-joint-atomic-receipt-cutoff"
+        "q121-142-joint-atomic-receipt-cutoff",
+        "q121-143-expiry-authority-and-funding"
       ],
       "open_items": {
         "owners": [
@@ -16914,7 +16979,8 @@
         "ri-139-catalog-deep-snapshot-source",
         "ri-139-catalog-deep-snapshot-installed",
         "q121-140-retained-custody",
-        "q121-141-retained-custody"
+        "q121-141-retained-custody",
+        "q121-143-retained-custody-projection"
       ],
       "open_items": {
         "owners": [
@@ -17237,7 +17303,8 @@
         "q121-140-installed-predeclared-market-reports",
         "q121-141-installed-predeclared-report-lineage",
         "q121-142-joint-atomic-receipt-cutoff",
-        "q121-142-joint-oma-corrected-policy"
+        "q121-142-joint-oma-corrected-policy",
+        "q121-143-expiry-authority-and-funding"
       ],
       "open_items": {
         "owners": [

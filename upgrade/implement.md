@@ -72101,6 +72101,17 @@ ten RI-F bindings and 29 final signoffs stay open. Zero RI-F looks.
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-expiry-and-owner-gates-143.json) ·
 [RI Guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
 
+<a id="ri-full-closure-p12-review-register-143-expiry"></a>
+**Phase 12 /143 delivery register.** Step 58 verifies 216 requirements,
+308 evidence entries and 2,984 exact assertions. The local expiry
+omissions are closed on `17e890f`. Two scoped receipts
+cover ingress, funding/cutoff and the custody extension. All requirement
+verdicts and 29 final signoffs retain their dispositions. Q121 adoption
+and named original-data, custody and RI-F owner submissions remain
+open. Zero RI-F looks.
+[Review register](../docs/upgrades/ri/ri-full-closure-p12-review-register-143-expiry.json) ·
+[Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
@@ -72130,7 +72141,7 @@ axes. All 29 final-release signoffs are open. Approval of this sequence
 admits coordination and the scoped local work. The presently gated
 operations are submitted when their exact prerequisites are ready.
 [Current matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
-[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-141-native-predeclared-report-lineage.json)
+[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-143-expiry.json)
 
 ##### Approval and evidence checkpoint
 
