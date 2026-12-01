@@ -70983,6 +70983,16 @@ Q121 owns the producer and RI owns the downstream proofs.
 [Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-maintenance-business-ack-131.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-maintenance-business-ack-131.json)
 
+<a id="ri-full-closure-p02-custody-retained-projection-131"></a>
+**Phase 2 /131 retained custody projection.** Steps 9–10 reverify
+543,107 paths. The owner seal adds 112 paths and changes
+15 without removals, for 543,219 total. RI rechecks 127
+pins with zero scratch. Original gap paths and digests remain.
+Q121 owns producer-wide custody beyond /124, and original
+recovery stays with the custodians.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-131.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-131.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
