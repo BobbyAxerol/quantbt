@@ -70438,6 +70438,16 @@ The Q121 expiry-component gate retains 54 authority failures, and
 and 29 final signoffs remain open. Independent looks remain at zero.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-124-completed-correction.json)
 
+**Phase 1 /125 settlement dispatch handoff.**
+RI authenticates 557fcfb5f934 through tooling-only 0e4ec67
+from the sealed /124 producer. Owner core and sdist are reused.
+The new native passes eight focused and 169 installed cases. The
+signed accounting, overpayment refusal, six packet hashes and scoped
+cleanup verify. The owner seals 83 retained entries. The producer-wide
+custody and exact RI wheel readback proceed under Phases 2 and 12.
+[Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-handoff-settlement-dispatch-order-125.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-settlement-dispatch-order-125.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
