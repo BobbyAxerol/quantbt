@@ -83,5 +83,30 @@ fixture errors and both cleanup receipts remain pinned.
 
 The haircut case uses paired declared profiles. The exact account-effective
 transition and venue takeover, forced conversion, settlement and async-FX
-claims retain the producer and venue gates. The installed roles remain open.
+claims retain the producer and venue gates.
 [Clock, margin and debt receipt](oma-10-cancel-haircut-debt-source.json)
+
+## Exact installed roles and local handoff
+
+The source and both fresh offline wheel roles passed the same 1,383 node IDs
+on the qualified `/112` native ELF. Each wheel verified the bytes and origins
+of 485 loaded core modules and passed two exact predecessor controls. The core
+producer receipts remain applicable because the Python package tree is identical
+to the earlier packaged source. The new recall checkpoints before and after
+the attempted repayment reproduced the same native carry trace, 600-count debt,
+four-lot fill, fees and terminal state as the fresh run.
+
+The three roles emitted identical economic, clock and ledger traces. The
+atomic spot transaction posted quote debit 100 and base credit 100 with NAV
+200 at every retained observation. On a separate fixed-fact account, the
+finer path 100/110/80/95/98 had 27.27% drawdown and the coarse path 100/98
+had 2%. Both paths retained the same execution identity. Cleanup inspected
+the installed targets, rehashed 1,472 protected files and observed 239,063,040
+additional free bytes. Consumer reruns require fresh installation.
+
+The local handoff supports the independent OMA-11 SDK, fixed-fact and research
+reader lanes. The full OMA-10 claim retains its exact venue and profile gates.
+[Local handoff and installed receipts](oma-10-closeout.json) ·
+[Risk action profiles](oma-10-evidence/risk_action_profiles.md) ·
+[Liquidation and cash checkpoints](oma-10-evidence/liquidation_state_table.md) ·
+[Acceptance and authority register](oma-10-evidence/risk_action_limitations.json)

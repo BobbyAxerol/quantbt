@@ -62079,10 +62079,12 @@ signed ledgers. Already-committed fills and obligations retain their provenance.
 <a id="oma-10"></a>
 #### OMA-10 — Risk actions, liquidation and terminal state
 
-**Status.** `APPROVED / IN_PROGRESS` for the independent `/112` modeled ordinary
-lane. The [OMA-09 local handoff](../docs/upgrades/oma/oma-09-closeout.json) binds
-the applicable ledger and custody dependency. Exact venue channels retain their
-owner/profile gates. [Source binding and journal](../docs/upgrades/oma/oma-10-report.md)
+**Status.** `APPROVED / LOCAL_HANDOFF_READY / EXACT_CHANNEL_GATES_OPEN`.
+The `/112` modeled ordinary lane is qualified as an input to the independent
+OMA-11 work. The [OMA-09 local handoff](../docs/upgrades/oma/oma-09-closeout.json)
+binds the applicable ledger and custody dependency. Exact venue channels retain
+their owner/profile gates. [Source binding and journal](../docs/upgrades/oma/oma-10-report.md) ·
+[Local handoff](../docs/upgrades/oma/oma-10-closeout.json)
 
 **Execution Admission.** The [five-phase goal](#oma-09-12-completion-goal) covers the
 scope in the [approval package](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md#goi-oma-10).
@@ -62137,10 +62139,17 @@ no-depth, unfunded-slice and two cold restore frontiers passed with the
 original funds refusal and cleanup receipts are retained. The separate
 eleven-case native source witness verifies margin recovery from −100 to −20
 to +10 at cancel-effective clocks, and joins haircut, funded partial recovery
-and a retained 600-count native recall. Installed parity and exact venue
-channels remain open.
+and a retained 600-count native recall. Exact venue channels remain open.
 [Source receipt](../docs/upgrades/oma/oma-10-maintenance-actual-slice-source.json)
 [Cancellation, haircut and debt receipt](../docs/upgrades/oma/oma-10-cancel-haircut-debt-source.json)
+
+**Installed checkpoint.** The exact source and direct and sdist-built wheel
+roles passed the same 1,383 cases and produced byte-identical economic traces.
+Both installed roles retained the two predecessor controls. Restore preserved
+the recalled liability, fill and fee across its attempted repayment. The
+actual atomic spot posting left NAV unchanged, and nested fixed-fact samples
+kept execution identity with separate MDD measurements. The local certificates
+and authoritative open scope are in the [handoff](../docs/upgrades/oma/oma-10-closeout.json).
 
 **Charts / Researcher Output.** Risk-action timeline linking breach, channel, actual
 quantity, cash, debt, fees and terminal status under the chosen evidence class.
@@ -62173,8 +62182,10 @@ artifact by identity. Preserve all completed postings and deficit evidence.
 <a id="oma-11"></a>
 #### OMA-11 — SDK, telemetry and research integration
 
-**Status.** `APPROVED / WAITING_DEPENDENCIES`. Start after the OMA-09/10 exits and
-the applicable producer and route gates pass.
+**Status.** `APPROVED / READY_LOCAL_BINDING`. The OMA-09/10 local handoffs
+admit the independent `/112` SDK and retained-result lanes. Cross-track and
+exact producer/profile claims retain their applicable dependency gates.
+[OMA-09](../docs/upgrades/oma/oma-09-closeout.json) · [OMA-10](../docs/upgrades/oma/oma-10-closeout.json)
 
 **Execution Admission.** The [five-phase goal](#oma-09-12-completion-goal) covers the
 scope in the [approval package](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md#goi-oma-11).

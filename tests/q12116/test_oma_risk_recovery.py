@@ -167,3 +167,29 @@ def test_haircut_triggers_funded_partial_with_separate_unpayable_recalled_debt()
                  for row in stressed.native.carry_trace.reshape(-1, 9) if row[0] in (121, 122)]
     assert unsettled == [(121, 0, 600, 2), (122, 0, 600, 2)]
     assert stressed.native.carry_shortfalls == 2
+
+
+@pytest.mark.parametrize("horizon", (7, 8), ids=("before-repayment", "after-repayment"))
+def test_recalled_debt_and_partial_fill_survive_restore(horizon):
+    root = haircut_and_debt_request(horizon, .5)
+    suffix = haircut_and_debt_request(11, .5)
+    schema = "oma.risk-recovery.recall.v1"
+    with NativeFinancialStreamSessionV2(root) as owner:
+        _advance(owner)
+        checkpoint = owner.checkpoint(caller_schema=schema, caller_state=b"recall")
+    restored, caller = NativeFinancialStreamSessionV2.restore(
+        root, checkpoint, expected_sha256=sha256(checkpoint).hexdigest(), caller_schema=schema,
+    )
+    with restored:
+        assert caller == b"recall"
+        restored.append(suffix, expected_generation=0)
+        _advance(restored)
+        resumed = restored.result(finalize=True)
+
+    fresh = _simulate(suffix)
+    assert _fills(resumed) == _fills(fresh) == [(300, 0, 7, -4, "76")]
+    assert risk_values(resumed) == pytest.approx(risk_values(fresh))
+    assert resumed.native.carry_shortfalls == fresh.native.carry_shortfalls == 2
+    assert resumed.native.carry_trace.tolist() == fresh.native.carry_trace.tolist()
+    for page in ("account.terminal_balances", "account.terminal_positions", "account.fees"):
+        assert resumed.financial_audit_page(page, 0)["rows"] == fresh.financial_audit_page(page, 0)["rows"]
