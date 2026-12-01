@@ -1,0 +1,511 @@
+{
+  "alias_payload_reads": 0,
+  "budget": {
+    "retained_bytes": 262144,
+    "rss_bytes": 805306368,
+    "safety_bytes": 5368709120,
+    "workers": 1
+  },
+  "changed_paths": 3,
+  "cleanup": {
+    "available_bytes": 14325780480,
+    "scratch": 0,
+    "verified_pins": 80
+  },
+  "current_owner": "557fcfb5f9346939ae873a1432b8161952aeb3b3",
+  "distinct_expected_digests": 15927,
+  "events_on_known_gaps": 0,
+  "external_payload_reads": 0,
+  "holdout_looks": 0,
+  "index_paths": 542469,
+  "index_sha256": "97bba7eb2641567a91e7a96798abd974c05ce29e5af03e1c6431ea1de5097a71",
+  "missing_paths": 15988,
+  "overlay_events": {
+    "added": 73,
+    "changed": 18,
+    "removed": 0
+  },
+  "overlay_layers": [
+    {
+      "added": 2,
+      "changed": 1,
+      "commit": "c79d52d111c18ad14bc0d61ed01b50132f3f390b",
+      "files": {
+        "docs/BUILD_TEST_CLEANUP.md": {
+          "after": "5a6c21792ee47cd7cc379966708de7679873db75f24ed48006ed3671a15f3551",
+          "before": "1e8ad444bb1cb539578a82e1983270dc7cef0cceabffb2870296e01c23a4f086"
+        },
+        "tests/tools/test_artifact_regression.py": {
+          "after": "414924e981b222a92a123d9b85b26535a0141ddacec8cad97e75199d8a54f25f",
+          "before": null
+        },
+        "tools/q121_runtime/artifact_regression.py": {
+          "after": "d48822245b85cf969a034ba007cfef3aa2daac774136aa08d1c2ff1852857b86",
+          "before": null
+        }
+      },
+      "kind": "PREVIOUS_TOOLING_BRIDGE_RECONCILIATION",
+      "removed": 0
+    },
+    {
+      "added": 0,
+      "changed": 4,
+      "commit": "0e4ec67e82a8a2d12827307c0e657c146c5ed15f",
+      "files": {
+        "docs/BUILD_TEST_CLEANUP.md": {
+          "after": "d379859873690af1f8f3a3f8b66114b3a26cc824f95620f3492d28a23537aec2",
+          "before": "5a6c21792ee47cd7cc379966708de7679873db75f24ed48006ed3671a15f3551"
+        },
+        "docs/upgrades/q121-16/imported_completed_correction_result.json": {
+          "after": "71e99e85193e5adcc367baeda425a2f15d19a8a314fc8ea6f93cdf22eab9c1e4",
+          "before": "127c9c26407fde02ffea0b295ab9618d7059a3a1972b2b354856eb2bd2398df1"
+        },
+        "tests/tools/test_artifact_regression.py": {
+          "after": "557ccf5ba1168a18dcc2561dd2780547aabea50d7f252c46a22453c69b2e9581",
+          "before": "414924e981b222a92a123d9b85b26535a0141ddacec8cad97e75199d8a54f25f"
+        },
+        "tools/q121_runtime/artifact_regression.py": {
+          "after": "0ae0d57b4c3a33944faad9561888d176c77181fd819557ac700cf7a2711c9e41",
+          "before": "d48822245b85cf969a034ba007cfef3aa2daac774136aa08d1c2ff1852857b86"
+        }
+      },
+      "kind": "CURRENT_TOOLING_BRIDGE",
+      "removed": 0
+    },
+    {
+      "added": 71,
+      "changed": 13,
+      "commit": "557fcfb5f9346939ae873a1432b8161952aeb3b3",
+      "files": {
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/architecture.log": {
+          "after": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/baseline-scratch.json": {
+          "after": "7ccde2bde48ebf322511fe783c137c325b83f5057c8d0a8c8be739a6cd46fbed",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/baseline.json": {
+          "after": "20538379971c73a181a2a4b2f699d5a41b797ccb067501c9550ede72a5f527aa",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/baseline.log": {
+          "after": "6b9e5734ee452b369758463355d2c9baa54529aca273d76621258f7e6a39f137",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/baseline.py": {
+          "after": "b13558995cee6ad7a54836a31c0bfcd154bd115f97e72dc2212e51591c2aa0ff",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/build_native.py": {
+          "after": "caee83bc8fa89a50cc47427ce9148fc51cdced8dad793b346ecdd3368c8ef9b5",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/cleanup.json": {
+          "after": "9f1f7c4d7a43fc96585f4a2f67f3d646d9fb7c66900ded01937419a8ff856dd5",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/cold-capture-audit-failure/cold-capture-scratch.json": {
+          "after": "7edc15ab831adc0e23004dd93f739c28b57f2c79d9c49cd1bfcd7c663227e45f",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/cold-capture-audit-failure/cold-capture.log": {
+          "after": "705f86ac517c15057c3d9108108d39b0c18ddbafcd0d55f6434d1442b92c12d2",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/cold-capture-audit-failure/isolated-receivable-inputs.bin.gz": {
+          "after": "233b9d53d0e6aae0aa5fa98214d92b069f3a420b1f06c325250361453f3d6f81",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/cold-capture-audit-failure/isolated-receivable-midpoint.bin.gz": {
+          "after": "9a4174948eb5e44472b6f6b544d617ed922ab138b1a21467787ea3cd6e716df6",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/cold-capture-scratch.json": {
+          "after": "526ced96d8c6678b26dcbf68a0e6986cd260658cc037378c1dd3c4a7f2d65791",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/cold-capture.json": {
+          "after": "cd96c1d3c3e46603afafe40b9a76e5566eefed028eb24c6e85826c3cae22d84e",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/cold-capture.log": {
+          "after": "e4600119134a3dcd3ecec9ff213b87c4bb84aa5463a1c37ee848a773cf40ad79",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/cold-restore-scratch.json": {
+          "after": "7a6db9a66f91b69ff8779ff1196009cadf32b1839510a6b7439bfede36804f40",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/cold-restore.json": {
+          "after": "b29b0a85a318c5b68f68bace0ed45d817f0104f06da87e4c39940024f96bb151",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/cold-restore.log": {
+          "after": "18a2dfeb684c291d3e8f2954bbf3c940d851fa3b5a948c22fd52f72adfb52ee2",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/cold.py": {
+          "after": "badc80d25c4c22cd43b7c419b480de51c5922523270cb5e644ef5494d707132f",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/direct-wheel-entry.json": {
+          "after": "aa7200d139b66cdacd4e741c6688b3d471e19ec4930d0069eb14e0222df89e66",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/direct-wheel-result.json": {
+          "after": "2dcf3d5a5690bf049b83ffb579606cf390babb3a6b1fd8338ede9a0d11bf83cc",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/direct-wheel-scratch.json": {
+          "after": "73e04725f100f96caa931269d7936ddd81be3794711c8116083b9f0afc36ee42",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/direct-wheel.log": {
+          "after": "0df73d9a76687cb45eda56e09652d8e464cacce3eeaf65174a1a10d54b9f4c36",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/direct-wheel.xml": {
+          "after": "00c95bcf054706db00c379f517b37842d5bd2b59bbd420be145abb47e9278818",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/document.py": {
+          "after": "88ac909c6a639d8e94bf84b36ef0da9566d3039b78a295b1c6ac9be3d73b97f1",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/documentation.log": {
+          "after": "ca65673fe8e5ae9128f3a0a12340394b038214ee063c2dd91edfa61638439868",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/focused-entry.json": {
+          "after": "aa7200d139b66cdacd4e741c6688b3d471e19ec4930d0069eb14e0222df89e66",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/focused-result.json": {
+          "after": "2dcf3d5a5690bf049b83ffb579606cf390babb3a6b1fd8338ede9a0d11bf83cc",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/focused-scratch.json": {
+          "after": "d91b4b71f74fbde87eced3485af79bdfb9ce830e062b2ef95baff1f2752f19da",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/focused.log": {
+          "after": "d7ee72494562ff58cd8114f773ff96357aaab49c97cb3cba49f43b858a07b1b8",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/focused.xml": {
+          "after": "889e229a7a7e55c8072b825f1845cc9e5eaf96cca1007ca7a72dc03242222ac4",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/freeze.py": {
+          "after": "f7916a8c1c5bbd40d3b9ee59801b0385d3c50673200821b425cd9115c90c4db7",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/green-freeze.json": {
+          "after": "fbc9acbe3b6075d83d973fc0a32b479555cb78e9fd0ccaaf202b3e8f358aaedb",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/installed-join-preflight-failure.log": {
+          "after": "054e6fdb6ed553a23b8e047e81ec6311c8d6d3b21dc25e51b81a0d7899373694",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/installed-join.json": {
+          "after": "ce4bad05da535a18f1f0c8b928dfbb48a64db60558dfcb957064c69d63e9e320",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/installed-join.log": {
+          "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/installed_join.py": {
+          "after": "a7104f62807b1218039dcfc8080e2ba2c691bcca47bf0f97f2b04f708cf563b9",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/isolated-receivable-inputs.bin.gz": {
+          "after": "233b9d53d0e6aae0aa5fa98214d92b069f3a420b1f06c325250361453f3d6f81",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/isolated-receivable-midpoint.bin.gz": {
+          "after": "9a4174948eb5e44472b6f6b544d617ed922ab138b1a21467787ea3cd6e716df6",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/native-scratch.json": {
+          "after": "3a7002a388dde2e426c94257159540c44cc534a1bdd6e059a5d3eb9297bb48e6",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/native65-build.log": {
+          "after": "24d20179713ce55f2b4e9d5c33b55bc00a320e1ee9ef1ed653cdc300440e985e",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/native65-wheel.json": {
+          "after": "59f1659743f345c33b84e0f581450bcf37c351a88e2c71c4ed42fee296d7facc",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/native65/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": {
+          "after": "e6b59288db5e307f9676195416dcd3b899f99cfb042136da9d1a8ad27e4fcf98",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/owned-plan.patch": {
+          "after": "6c6dc5f17e7534cb5b1f643dbc7eb2c68924510aa22b0d0b4222f48e38710579",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/pooled-payable-inputs.bin.gz": {
+          "after": "d2a6c21ef7e6c98e35e59dd4a8319b67a14fe13600202cf5887974aa3cd42b1d",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/pooled-payable-midpoint.bin.gz": {
+          "after": "3582a1c8f96fb1e6b4eff0a1fc37f369b22e3df1060c722771b8465929786a43",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json": {
+          "after": "5cb79f19aeac099948d2ce37df44f92e4f0b1bb0ac5eaddbb8005ac69b3152dd",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md": {
+          "after": "3bfd8e2ce60b644912c6243b3c7437c9f7a05da28004e4ef8457398de00ad61f",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/preimages/docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md": {
+          "after": "5de063ff6bd234f2da451c6706d118f1987db316876af84d1c76c25e3c2a867b",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/preimages/docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md": {
+          "after": "a71b67a98e39b855b3929803033d06b60df7d895119b3bb5829f566814b7629b",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/preimages/docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": {
+          "after": "90ed37b1ef609d30e92022a30f7abe66b81b2cd61f98f070be8a80c8a74f266d",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/preimages/docs/upgrades/q121-16/migration.md": {
+          "after": "6356de0016858244e79e11198368c4736a3a5dda1030e2a3aba55a69d4ddd932",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/preimages/rust/crates/quantbt-engine/src/account/carry/imported_product_boundary.rs": {
+          "after": "bb61d72a99601d3577985ed2f78cfa5a443bd271ac8aa03d00fde7840653e207",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/preimages/rust/crates/quantbt-engine/src/account/carry/stream.rs": {
+          "after": "1565625846ea9e0a18bfef3a95c4e9bae142987f74c432f568508430e5a242ed",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/preimages/rust/crates/quantbt-engine/src/account/carry/stream_checkpoint.rs": {
+          "after": "f1d4a1bf37eb0ea729b08d7f4f1489d28b7f9896d2188fa730dca527573a238e",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/preimages/rust/native_event/src/feedback_financial/stream.rs": {
+          "after": "5f9ddb36c7f435887774501bee51e18761c13b2ea4bd839f9f4116cd55d83783",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/preimages/rust/native_event/src/financial_stream.rs": {
+          "after": "a4c156033cc2de1ae3776c28b25092b948f5958f4c526cfd504295f775c4b880",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/preimages/tests/q12116/test_imported_completed_correction.py": {
+          "after": "e1c68e62c51593ab2e2b73215666c3aee5cc9ddf869db6b419a62d56056bf691",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/preimages/upgrade/implement.md": {
+          "after": "df9282b128d73a19f29c1796f7f81c15846a63fca5588b16e0bc1accabb12d4a",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/publish.py": {
+          "after": "ad365ee8ce68bd0d11dd095b59987391335d830e486869bee397dc08f97332f4",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/qualified-result.json": {
+          "after": "b9e958d15218df3ef3fe1751d20a118d0af6120bbce0bd5f016d2e6da78d346a",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/qualify.sh": {
+          "after": "3888f1422b561269493146f7391cfc590bee85c17aafdcee8ee2f480f4d2e841",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/regressions.txt": {
+          "after": "2b794b62a268e85d497e02c348fbfb6b6047fc19aafa5501b6c7403705271cbf",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/run.py": {
+          "after": "1aff774ecc80715f45d54a2695d178c7154ef97aed1e9ef94de9db1aefee7293",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/rust-result.json": {
+          "after": "d57f1ed2df42950a0c8a4018af129ec51891d451081fbd2d1721d180971cbc7b",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/rust-scratch.json": {
+          "after": "6bda7f791d3e2c72113e8106403e11608c6e3b72bfc43876223515bf09b802f4",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/rust.log": {
+          "after": "b4136c3e968c2b8fcaaa0225fdf34bada2794435df7d73545dbce047181844e4",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/rust_tests.py": {
+          "after": "950e8ba334673655c66ecc94e9438de887276579d6cbcf96beea073205626539",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/verify.log": {
+          "after": "0a192fa11f79f6efce5dd66b2832b770a7e2d9442cc5b95914f741796ead396c",
+          "before": null
+        },
+        ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/verify.py": {
+          "after": "0618b13ce71cbbc41e7490e3d462c52fc31bf5e9ed2e03b42d560abcebf673d1",
+          "before": null
+        },
+        "docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json": {
+          "after": "23b904d537da9459941ef7d3efce68a5dad303183a98c048e88f21f520462ae3",
+          "before": "5cb79f19aeac099948d2ce37df44f92e4f0b1bb0ac5eaddbb8005ac69b3152dd"
+        },
+        "docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md": {
+          "after": "938a8a717e4503138edad0bf51a7fa9f8b811aa1fe4cc219cfdd1a874fb5bcfa",
+          "before": "3bfd8e2ce60b644912c6243b3c7437c9f7a05da28004e4ef8457398de00ad61f"
+        },
+        "docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md": {
+          "after": "6b990e680774f178089a5750f22e210ebdadd415709be111ed6b2b8c3547d1a4",
+          "before": "5de063ff6bd234f2da451c6706d118f1987db316876af84d1c76c25e3c2a867b"
+        },
+        "docs/upgrades/q121-16/IMPORTED_SETTLEMENT_DISPATCH_ORDER_REPORT.md": {
+          "after": "bd4df3facc550a87902e4b4ee0dbb5f66a7a46851f2af31289d15727cc4c9f45",
+          "before": null
+        },
+        "docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md": {
+          "after": "2426bc4ad89eebf2d4f709cdd1ff53c989fc9959da577086b002ad69c10821fe",
+          "before": "a71b67a98e39b855b3929803033d06b60df7d895119b3bb5829f566814b7629b"
+        },
+        "docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": {
+          "after": "e16030adc11aba36e5ec4a5506e511a0412d21f8052a0f8e49b53f0066423b70",
+          "before": "90ed37b1ef609d30e92022a30f7abe66b81b2cd61f98f070be8a80c8a74f266d"
+        },
+        "docs/upgrades/q121-16/imported_settlement_dispatch_order_result.json": {
+          "after": "79093e03cd77450314d3f8682320792c6051c9a2ad06aaf9028f99e86494fef3",
+          "before": null
+        },
+        "docs/upgrades/q121-16/migration.md": {
+          "after": "fdbf18a7f3316a5a0e5eb1bb77d7306b21955a8c86fd47617c64f70713aed5bf",
+          "before": "6356de0016858244e79e11198368c4736a3a5dda1030e2a3aba55a69d4ddd932"
+        },
+        "rust/crates/quantbt-engine/src/account/carry/imported_product_boundary.rs": {
+          "after": "2b426bf38d14bd538ea8c12d6e73fe849107ee1c0ca7e63d07ab69e2aeb220c6",
+          "before": "bb61d72a99601d3577985ed2f78cfa5a443bd271ac8aa03d00fde7840653e207"
+        },
+        "rust/crates/quantbt-engine/src/account/carry/stream.rs": {
+          "after": "d82aa190162f2400e323a700288424dc14ba6361857ceaaf0fbb5855fdd03297",
+          "before": "1565625846ea9e0a18bfef3a95c4e9bae142987f74c432f568508430e5a242ed"
+        },
+        "rust/crates/quantbt-engine/src/account/carry/stream_checkpoint.rs": {
+          "after": "887ab49788e7618eaa750315170857551a5bfc2be8175ddc12027439d0c086cd",
+          "before": "f1d4a1bf37eb0ea729b08d7f4f1489d28b7f9896d2188fa730dca527573a238e"
+        },
+        "rust/native_event/src/feedback_financial/stream.rs": {
+          "after": "f2c25f5f4c7d854ecb04237c522aa2431e2a58de24df6fd2bd9263e51011906d",
+          "before": "5f9ddb36c7f435887774501bee51e18761c13b2ea4bd839f9f4116cd55d83783"
+        },
+        "rust/native_event/src/financial_stream.rs": {
+          "after": "5dbb387b6a6815f446f5e6255f45da703ccba088ff5edfa0dd194d6de54545d8",
+          "before": "a4c156033cc2de1ae3776c28b25092b948f5958f4c526cfd504295f775c4b880"
+        },
+        "tests/q12116/test_imported_completed_correction.py": {
+          "after": "5d346486b5dacc50deae193d732c2b2ae5eb77e3744010d95150f8fedc7e35d5",
+          "before": "e1c68e62c51593ab2e2b73215666c3aee5cc9ddf869db6b419a62d56056bf691"
+        },
+        "upgrade/implement.md": {
+          "after": "ee98f637381b569929b73af05e1a14b5419a69361cbba3937bc9d7bb387e224c",
+          "before": "bf324b3f34eb9d717547fcb1559b68f932f75ba892c4aff727a60ec4dc497aa4"
+        }
+      },
+      "kind": "OWNER_RETAINED_PUBLICATION_AND_OWNED_PLAN",
+      "removed": 0
+    }
+  ],
+  "owner_sealed_retained_entries": 83,
+  "owner_wide_index_open": true,
+  "owner_wide_index_through": "0019d3d6c7cd5f858a13958c89cd5259a2b1a8fa",
+  "pins": {
+    ".maturin/q121-16-8/attempt-002/detached-completed-correction-124/publication-delta.json": "3269efe48fe3ecf64536504ec104a48c8823f2ffffef6ea6e2d6bc0ba10efd06",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/architecture.log": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/baseline-scratch.json": "7ccde2bde48ebf322511fe783c137c325b83f5057c8d0a8c8be739a6cd46fbed",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/baseline.json": "20538379971c73a181a2a4b2f699d5a41b797ccb067501c9550ede72a5f527aa",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/baseline.log": "6b9e5734ee452b369758463355d2c9baa54529aca273d76621258f7e6a39f137",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/baseline.py": "b13558995cee6ad7a54836a31c0bfcd154bd115f97e72dc2212e51591c2aa0ff",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/build_native.py": "caee83bc8fa89a50cc47427ce9148fc51cdced8dad793b346ecdd3368c8ef9b5",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/cleanup.json": "9f1f7c4d7a43fc96585f4a2f67f3d646d9fb7c66900ded01937419a8ff856dd5",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/cold-capture-audit-failure/cold-capture-scratch.json": "7edc15ab831adc0e23004dd93f739c28b57f2c79d9c49cd1bfcd7c663227e45f",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/cold-capture-audit-failure/cold-capture.log": "705f86ac517c15057c3d9108108d39b0c18ddbafcd0d55f6434d1442b92c12d2",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/cold-capture-audit-failure/isolated-receivable-inputs.bin.gz": "233b9d53d0e6aae0aa5fa98214d92b069f3a420b1f06c325250361453f3d6f81",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/cold-capture-audit-failure/isolated-receivable-midpoint.bin.gz": "9a4174948eb5e44472b6f6b544d617ed922ab138b1a21467787ea3cd6e716df6",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/cold-capture-scratch.json": "526ced96d8c6678b26dcbf68a0e6986cd260658cc037378c1dd3c4a7f2d65791",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/cold-capture.json": "cd96c1d3c3e46603afafe40b9a76e5566eefed028eb24c6e85826c3cae22d84e",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/cold-capture.log": "e4600119134a3dcd3ecec9ff213b87c4bb84aa5463a1c37ee848a773cf40ad79",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/cold-restore-scratch.json": "7a6db9a66f91b69ff8779ff1196009cadf32b1839510a6b7439bfede36804f40",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/cold-restore.json": "b29b0a85a318c5b68f68bace0ed45d817f0104f06da87e4c39940024f96bb151",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/cold-restore.log": "18a2dfeb684c291d3e8f2954bbf3c940d851fa3b5a948c22fd52f72adfb52ee2",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/cold.py": "badc80d25c4c22cd43b7c419b480de51c5922523270cb5e644ef5494d707132f",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/direct-wheel-entry.json": "aa7200d139b66cdacd4e741c6688b3d471e19ec4930d0069eb14e0222df89e66",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/direct-wheel-result.json": "2dcf3d5a5690bf049b83ffb579606cf390babb3a6b1fd8338ede9a0d11bf83cc",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/direct-wheel-scratch.json": "73e04725f100f96caa931269d7936ddd81be3794711c8116083b9f0afc36ee42",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/direct-wheel.log": "0df73d9a76687cb45eda56e09652d8e464cacce3eeaf65174a1a10d54b9f4c36",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/direct-wheel.xml": "00c95bcf054706db00c379f517b37842d5bd2b59bbd420be145abb47e9278818",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/document.py": "88ac909c6a639d8e94bf84b36ef0da9566d3039b78a295b1c6ac9be3d73b97f1",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/documentation.log": "ca65673fe8e5ae9128f3a0a12340394b038214ee063c2dd91edfa61638439868",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/exit-custody.json": "14ea1128adbb2111c0e4027cfe13c17418deb4a14817e5f247879c327ec17fcf",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/focused-entry.json": "aa7200d139b66cdacd4e741c6688b3d471e19ec4930d0069eb14e0222df89e66",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/focused-result.json": "2dcf3d5a5690bf049b83ffb579606cf390babb3a6b1fd8338ede9a0d11bf83cc",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/focused-scratch.json": "d91b4b71f74fbde87eced3485af79bdfb9ce830e062b2ef95baff1f2752f19da",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/focused.log": "d7ee72494562ff58cd8114f773ff96357aaab49c97cb3cba49f43b858a07b1b8",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/focused.xml": "889e229a7a7e55c8072b825f1845cc9e5eaf96cca1007ca7a72dc03242222ac4",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/freeze.py": "f7916a8c1c5bbd40d3b9ee59801b0385d3c50673200821b425cd9115c90c4db7",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/green-freeze.json": "fbc9acbe3b6075d83d973fc0a32b479555cb78e9fd0ccaaf202b3e8f358aaedb",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/installed-join-preflight-failure.log": "054e6fdb6ed553a23b8e047e81ec6311c8d6d3b21dc25e51b81a0d7899373694",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/installed-join.json": "ce4bad05da535a18f1f0c8b928dfbb48a64db60558dfcb957064c69d63e9e320",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/installed-join.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/installed_join.py": "a7104f62807b1218039dcfc8080e2ba2c691bcca47bf0f97f2b04f708cf563b9",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/isolated-receivable-inputs.bin.gz": "233b9d53d0e6aae0aa5fa98214d92b069f3a420b1f06c325250361453f3d6f81",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/isolated-receivable-midpoint.bin.gz": "9a4174948eb5e44472b6f6b544d617ed922ab138b1a21467787ea3cd6e716df6",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/native-scratch.json": "3a7002a388dde2e426c94257159540c44cc534a1bdd6e059a5d3eb9297bb48e6",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/native65-build.log": "24d20179713ce55f2b4e9d5c33b55bc00a320e1ee9ef1ed653cdc300440e985e",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/native65-wheel.json": "59f1659743f345c33b84e0f581450bcf37c351a88e2c71c4ed42fee296d7facc",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/native65/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "e6b59288db5e307f9676195416dcd3b899f99cfb042136da9d1a8ad27e4fcf98",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/owned-plan.patch": "6c6dc5f17e7534cb5b1f643dbc7eb2c68924510aa22b0d0b4222f48e38710579",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/pooled-payable-inputs.bin.gz": "d2a6c21ef7e6c98e35e59dd4a8319b67a14fe13600202cf5887974aa3cd42b1d",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/pooled-payable-midpoint.bin.gz": "3582a1c8f96fb1e6b4eff0a1fc37f369b22e3df1060c722771b8465929786a43",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json": "5cb79f19aeac099948d2ce37df44f92e4f0b1bb0ac5eaddbb8005ac69b3152dd",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md": "3bfd8e2ce60b644912c6243b3c7437c9f7a05da28004e4ef8457398de00ad61f",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/preimages/docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md": "5de063ff6bd234f2da451c6706d118f1987db316876af84d1c76c25e3c2a867b",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/preimages/docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md": "a71b67a98e39b855b3929803033d06b60df7d895119b3bb5829f566814b7629b",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/preimages/docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": "90ed37b1ef609d30e92022a30f7abe66b81b2cd61f98f070be8a80c8a74f266d",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/preimages/docs/upgrades/q121-16/migration.md": "6356de0016858244e79e11198368c4736a3a5dda1030e2a3aba55a69d4ddd932",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/preimages/rust/crates/quantbt-engine/src/account/carry/imported_product_boundary.rs": "bb61d72a99601d3577985ed2f78cfa5a443bd271ac8aa03d00fde7840653e207",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/preimages/rust/crates/quantbt-engine/src/account/carry/stream.rs": "1565625846ea9e0a18bfef3a95c4e9bae142987f74c432f568508430e5a242ed",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/preimages/rust/crates/quantbt-engine/src/account/carry/stream_checkpoint.rs": "f1d4a1bf37eb0ea729b08d7f4f1489d28b7f9896d2188fa730dca527573a238e",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/preimages/rust/native_event/src/feedback_financial/stream.rs": "5f9ddb36c7f435887774501bee51e18761c13b2ea4bd839f9f4116cd55d83783",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/preimages/rust/native_event/src/financial_stream.rs": "a4c156033cc2de1ae3776c28b25092b948f5958f4c526cfd504295f775c4b880",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/preimages/tests/q12116/test_imported_completed_correction.py": "e1c68e62c51593ab2e2b73215666c3aee5cc9ddf869db6b419a62d56056bf691",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/preimages/upgrade/implement.md": "df9282b128d73a19f29c1796f7f81c15846a63fca5588b16e0bc1accabb12d4a",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/publish.py": "ad365ee8ce68bd0d11dd095b59987391335d830e486869bee397dc08f97332f4",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/qualified-result.json": "b9e958d15218df3ef3fe1751d20a118d0af6120bbce0bd5f016d2e6da78d346a",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/qualify.sh": "3888f1422b561269493146f7391cfc590bee85c17aafdcee8ee2f480f4d2e841",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/regressions.txt": "2b794b62a268e85d497e02c348fbfb6b6047fc19aafa5501b6c7403705271cbf",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/run.py": "1aff774ecc80715f45d54a2695d178c7154ef97aed1e9ef94de9db1aefee7293",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/rust-result.json": "d57f1ed2df42950a0c8a4018af129ec51891d451081fbd2d1721d180971cbc7b",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/rust-scratch.json": "6bda7f791d3e2c72113e8106403e11608c6e3b72bfc43876223515bf09b802f4",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/rust.log": "b4136c3e968c2b8fcaaa0225fdf34bada2794435df7d73545dbce047181844e4",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/rust_tests.py": "950e8ba334673655c66ecc94e9438de887276579d6cbcf96beea073205626539",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/verify.log": "0a192fa11f79f6efce5dd66b2832b770a7e2d9442cc5b95914f741796ead396c",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/verify.py": "0618b13ce71cbbc41e7490e3d462c52fc31bf5e9ed2e03b42d560abcebf673d1",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-1.json.gz": "79b48cb8169ba9e4fb35ef2154cc25256ea586c3dcfd0be51a2aefc8f7b1d4b6",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-2.json.gz": "fd8fac11259f1a2b4aa115f0212ddbf207f6b13033e916b8fa12754ff3817050",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-confirmation-protocol.json": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-detached-modeled-correction-123.json": "f38cba2d12410591ef29f0ae6df7d257628dc0f8cda1df830a410c96e2b05555",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-settlement-dispatch-order-125.json": "a5da089231a0f66bf732a25614ff363fc143cd459eae0b78e7cd7ccb295dd888",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-124.json": "ee22be566f5839b0ca1002ad2adc54c914cbfa0b9da2f4ca22f4b13cc0f7e074",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-next-local-p10-acceptance-custody.json": "6a45e42414305c7bc41082c9359fdb5d1842598092fbe7cdadbf1656b5f69d23",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-retained-projection-125/admission.md": "347a5e3c39cf627704edb198487e7aefea4221f4b329aae179167011bec7a577",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-retained-projection-125/verify.py": "5ad6ba663a32963f37605dec1e890a382527bca3b66065bb15a357825360c0d5"
+  },
+  "repository_metadata_aliases": 0,
+  "ri": "fb62e40ef8dd0ea0c5c66807e0ea42a7cf30f5a7",
+  "starting_owner": "0019d3d6c7cd5f858a13958c89cd5259a2b1a8fa",
+  "status": "SCOPED_RI_CUSTODY_PROJECTION_OWNER_WIDE_INDEX_OPEN",
+  "verified_expected_sha256": 15991
+}

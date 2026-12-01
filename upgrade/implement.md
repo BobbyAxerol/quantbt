@@ -70448,6 +70448,18 @@ custody and exact RI wheel readback proceed under Phases 2 and 12.
 [Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-handoff-settlement-dispatch-order-125.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-settlement-dispatch-order-125.json)
 
+**Phase 2 /125 retained-custody projection.** Steps 9–10 start
+with the sealed /124 producer-wide index of 542,396 paths. RI verifies
+both Git tooling bridges and the exact /125 owner-retained inventory
+and owned plan hunk, deriving 542,469 paths with
+73 additions, 18 changes and zero removals. The 15,988 missing and
+three changed originals keep their expected digest and ownership.
+Reverified 80 pins with zero scratch, original
+or alias payload reads and holdout looks. This is an RI metadata
+projection. The producer-wide sealed index through /125 remains open
+with Q121. The 83 owner-sealed entries support scoped local qualification.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-125.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
