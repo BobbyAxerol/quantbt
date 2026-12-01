@@ -94,7 +94,7 @@
       "expected": "same supported state/watermark/RNG/queues; no session contamination",
       "guide": "OMA:VAL-05",
       "guide_line": 1670,
-      "limit_or_closing_test": "Original Q121/OMA rollback packets, native owner reset and atomic checkpoint and fault cases ran. RNG, callback failure and remaining route isolation controls retain their declared scope.",
+      "limit_or_closing_test": "Original rollback packets, native owner reset, durable seeded continuation, callback failure and fresh-equivalent endpoint reuse ran on the named synthetic routes. Retain independent review and other route-specific isolation gates.",
       "local_status": "SCOPED_RUNTIME_WITNESS",
       "owner": "OMA and exact independent reviewer",
       "scenario": "One-shot/chunk/resume and fresh/reused after failure",
@@ -108,6 +108,16 @@
           "node_example": "tests/q12116/test_oma_risk_recovery.py::test_recalled_debt_and_partial_fill_survive_restore[before-repayment]",
           "receipt": "oma-12-reader-and-bounded-cost.json",
           "selector_cases": 2
+        },
+        {
+          "node_example": "tests/algorithms_q12110/test_q12110_public.py::test_callback_failure_discards_new_intent_without_erasing_committed_algorithm_fill",
+          "receipt": "oma-12-lifecycle-soak-and-rng-checkpoint.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/q12116/test_final_causal_controls.py::test_seeded_execution_stream_survives_unseen_suffix_and_interleaved_continuation",
+          "receipt": "oma-12-lifecycle-soak-and-rng-checkpoint.json",
+          "selector_cases": 1
         }
       ]
     },
@@ -134,11 +144,11 @@
       ]
     },
     {
-      "additional_receipt": null,
+      "additional_receipt": "oma-12-lifecycle-soak-and-rng-checkpoint.json",
       "expected": "host budgets, retention, cold/warm and first divergence; no skip on timeout",
       "guide": "OMA:VAL-07",
       "guide_line": 1672,
-      "limit_or_closing_test": "Gap 8. Matched bounded WFO measured separately. Representative whole-WFO, explicit fine route and bounded soak remain open.",
+      "limit_or_closing_test": "The 32-cycle public account soak and 100-cycle prepared score control pass on each exact role. Gap 8 retains representative whole-WFO cost and the admitted fine-route benchmark.",
       "local_status": "SCOPED_RUNTIME_WITNESS",
       "owner": "OMA and exact independent reviewer",
       "scenario": "Same-semantics benchmark and bounded soak",

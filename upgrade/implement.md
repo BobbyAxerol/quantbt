@@ -60473,6 +60473,12 @@ The reviewed scratch includes copied source, Cargo target, temporary files
 and cache aliases. Retained logs include the initial harness nonpass.
 [Rust diagnostic cleanup receipts](../docs/upgrades/oma/oma-12-independent-arithmetic-and-cache.json)
 
+The latest inventory verifies 50 named cleanup receipts and absent
+runtime/build scratch, including the lifecycle soak, seeded checkpoint
+and earlier role-order harness stop. The registered candidate checkout
+remains in custody.
+[Lifecycle cleanup receipts](../docs/upgrades/oma/oma-12-lifecycle-soak-and-rng-checkpoint.json)
+
 **Goal.** Recover provably unused workspace resources while retaining
 source and the evidence and tooling needed by the three worktrees.
 
@@ -62407,6 +62413,10 @@ The follow-up source review sees the same contract overlap in Python
 `OrderBusinessResponsePlan` and `required_order_capabilities`. The successor
 roster must also check typed response-to-revision binding before native
 dispatch. [Updated parallel handoff](../../ri-v1.2/upgrade/QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+Q121 `130087e` now carries that typed amend work. The read-only comparison
+at the lifecycle lane still finds the response, capability and maintenance
+intersections. Retests remain bound to a separately approved successor.
+[Q121 modeled amend owner receipt](../../../../docs/upgrades/q121-16/MODELED_AMEND_BUSINESS_ACK_REPORT.md)
 
 **Scoped VAL-01, VAL-05 and VAL-06.** The exact source passes 18 selected
 Rust cases. Cache reports match full recomputation after marks, FX, debt,
@@ -62417,6 +62427,18 @@ Checkpoint and reset controls cover the tested financial and atomic owners.
 The acceptance register keeps independent review and other producer tuples
 with their existing owners and gates.
 [Scoped arithmetic and risk-cache receipt](../docs/upgrades/oma/oma-12-independent-arithmetic-and-cache.json)
+
+**Callback, durable RNG and bounded-soak follow-up.** Each exact role passes
+12 lifecycle controls and 32 public cycles of callback failure, fresh
+equivalent reuse and grouped package STP/FOK. The committed fill remains at
+economic time 10, with receipt at 12. No staged failure command posts.
+Both installed roles open the source checkpoint at time 23 and reproduce
+all 31 lots, the seeded child sequence and the 16 suffix receipts. In the
+separate prepared score control, native buffer capacities and tape reuse
+stay bounded over 100 repeats. Keep VAL-05 and VAL-07 scoped to the named
+routes, with representative whole-WFO, full BAR1M and independent review
+separately gated.
+[Lifecycle, seeded checkpoint and cleanup receipt](../docs/upgrades/oma/oma-12-lifecycle-soak-and-rng-checkpoint.json)
 
 **Execution Admission.** The
 [goal package](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)

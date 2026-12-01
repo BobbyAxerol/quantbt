@@ -235,3 +235,36 @@ The exact mutant replay checks the derived cash and hold together. These
 source tests add scoped evidence for VAL-01, VAL-05 and VAL-06. Independent
 reviewer and broader producer and venue gates remain in the guide register.
 [Arithmetic, cache, fault and cleanup receipt](oma-12-independent-arithmetic-and-cache.json)
+
+## Callback failure, bounded reuse and durable seeded continuation
+
+The source, direct wheel and wheel built from sdist each passed 12
+lifecycle tests and 32 repeated public account cycles. In each cycle, the
+same strategy endpoint handled an injected callback error, then matched a
+fresh request on reuse. The error at client receipt 12 kept the one fill
+committed at economic time 10, with 19,500 quote and 5 base. The staged
+command 9000 stayed unpublished and the original exception carried the
+partial result. The separate grouped STP/FOK package reproduced its two
+fills and released the maker's hold in each cycle. All retained traces
+matched across the three roles.
+
+Each process kept five open file descriptors in all five samples. From
+cycle 0 to cycle 32, sampled RSS changed by 0 on source, 761,856 bytes on
+the direct wheel and 393,216 bytes on the rebuilt wheel. The lane peaked
+at 210,427,904 bytes RSS. The inherited 64-bar score case also kept one
+prepared tape cache and stable native buffer capacities over 100 repeats
+per role. Its legacy OHLCV warnings are retained with the test output.
+
+The native seeded stream checkpoint at time 23 retained four child draws
+and their fills. Both wheels opened the source packet in separate processes
+and reproduced the full 10-draw sequence, 31 filled lots, 16 suffix
+callbacks and terminal NAV 20,000. Warm append and cold restore matched
+the retained commands, reports, cash and posting counts. The same
+seeded child sizes and fill clocks match the public one-shot run. A first
+harness run started the direct role before the source checkpoint existed.
+The corrected explicit role order passed and both attempts are retained.
+
+These witnesses cover VAL-05 and the bounded execution soak in VAL-07.
+Keep the representative whole-WFO, full lower-bar route and independent
+review gates in the register.
+[Lifecycle, seeded checkpoint and cleanup receipt](oma-12-lifecycle-soak-and-rng-checkpoint.json)
