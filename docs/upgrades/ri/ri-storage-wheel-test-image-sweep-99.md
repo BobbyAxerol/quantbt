@@ -26,7 +26,7 @@ contract and terminal delivery. Phase 12 financial-evidence and
 release gates continue under the unified plan.
 
 [Machine receipt](ri-storage-wheel-test-image-sweep-99.json) ·
-[Exact inventory](../../../upgrade/private/ri/RI-12/disk-retained-duplicates-99/inventory.json) ·
+Exact inventory (`upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/disk-retained-duplicates-99/inventory.json`) ·
 [Prior cleanup window](ri-full-closure-storage-recovery-99-continuation.md) ·
 [QMS fixture custody](../../maintenance/QMS_PRE_E06_05_CLEANUP.md)
 
@@ -40,4 +40,4 @@ closed Mode 5 native gate. The host scan checked 170 process entries.
 The QMS source, gate logs and receipts were among 27 pins rehashed.
 The three measured windows recovered 150,728,704 bytes (143.75 MiB).
 [Machine receipt](ri-storage-fixture-cache-followup-100.json) ·
-[Exact inventory](../../../upgrade/private/ri/RI-12/disk-fixture-cache-followup-99/inventory.json)
+Exact inventory (`upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/disk-fixture-cache-followup-99/inventory.json`)

@@ -31,7 +31,7 @@ artifacts named in the receipt.
 
 The OMA reporting commit `8c86260` binds the same candidate and all 23
 published evidence hashes. Its remaining owner and integration gates
-apply to the final OMA-12 exit. [OMA runtime receipt](../../../../oma-v1.2/docs/upgrades/oma/oma-12-venue-policy-runtime.json)
+apply to the final OMA-12 exit. [OMA runtime receipt](../oma/oma-12-venue-policy-runtime.json)
 
 [Machine receipt](ri-full-closure-p12-oma-venue-policy-installed-readback-140.json) ·
 [Source overlap and integration owners](ri-full-closure-p12-oma-venue-policy-source-overlap-140.md)

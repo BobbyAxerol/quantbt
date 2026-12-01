@@ -31,7 +31,7 @@ gates remain open.
 
 [Machine receipt](ri-full-closure-p01-handoff-funding-clock-100.json) ·
 [RI /99 qualification](ri-full-closure-p12-installed-transfer-fx-99.md) ·
-[Funded-action owner report](../../../../../../docs/upgrades/q121-16/NATIVE_V6_FUNDING_COMPLETION_REPORT.md)
+[Funded-action owner report](../q121-16/NATIVE_V6_FUNDING_COMPLETION_REPORT.md)
 
 ## Phase 12 static composition
 

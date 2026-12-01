@@ -47,4 +47,4 @@ The local phase is ready for acceptance under the existing approval.
 There is no further local phase in this package. Holdout, a fresh financial
 replay, optimizer, CI, merge and release require separate approval.
 [Coverage matrix with row-level owners](ri_coverage_matrix.json) ·
-[Exact local custody receipt](../../../upgrade/private/ri/RI-12/next-local-acceptance-01/attempt-001/custody.json)
+Exact local custody receipt (`upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/next-local-acceptance-01/attempt-001/custody.json`)

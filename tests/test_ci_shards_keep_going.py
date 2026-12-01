@@ -110,6 +110,20 @@ def test_host_suite_is_singleton_without_omitting_other_files(tmp_path, monkeypa
     assert [[p.name for p in group] for group in groups] == [[name] for name in names]
 
 
+def test_source_namespace_tests_are_isolated_without_changing_the_roster(tmp_path, monkeypatch):
+    names = ["q12116/test_before.py", *sorted(run_test_shards.SOURCE_NAMESPACE_TESTS), "q12116/test_z.py"]
+    for name in names:
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.touch()
+    monkeypatch.setattr(run_test_shards, "TEST_ROOT", tmp_path)
+    for profile in ("ci-core", "release"):
+        groups = run_test_shards._collect(profile)
+        assert [[p.relative_to(tmp_path).as_posix() for p in group] for group in groups] == [
+            [name] for name in sorted(names)
+        ]
+
+
 @pytest.mark.parametrize("sudo,uid,expected_prefix", [(False, 1000, []), (True, 0, []),
                                                     (True, 1000, ["sudo", "-n", "--"])])
 def test_privilege_is_explicit_and_only_for_fake_worker_host_suite(monkeypatch, sudo, uid, expected_prefix):

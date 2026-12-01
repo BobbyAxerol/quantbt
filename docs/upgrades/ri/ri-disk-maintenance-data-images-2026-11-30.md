@@ -22,8 +22,8 @@ At cleanup exit 119.24 MiB was available above the 5 GiB reserve.
 That meets the 24 MiB serial APF core forecast. Parquet still needs
 an environment with `pyarrow`. Q121 /95 still needs its producer
 handoff.
-[Exact inventory](../../../upgrade/private/ri/RI-12/disk-maintenance-data-images-2026-11-30/inventory-final.json) ·
-[Machine receipt](../../../upgrade/private/ri/RI-12/disk-maintenance-data-images-2026-11-30/receipt.json) ·
+Exact inventory (`upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/disk-maintenance-data-images-2026-11-30/inventory-final.json`) ·
+Machine receipt (`upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/disk-maintenance-data-images-2026-11-30/receipt.json`) ·
 [Original market capture custody](../../maintenance/Q121_16_5_ONE_DAY_SOURCE_CLEANUP.md) ·
 [Visual evidence](../q121-16/DOMAIN_NATIVE_VISUAL_REPORT.md)
 

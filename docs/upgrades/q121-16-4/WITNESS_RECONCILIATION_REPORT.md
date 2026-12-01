@@ -44,8 +44,8 @@ not new executions, independent market samples or a completion percentage.
 ### Current Native Conformance
 
 The exact saved
-[domain command](../../../.maturin/q121-16-4/attempt-001/pending-dust-native/commands/native-domain-regression-01/receipt.json)
-and [JUnit](../../../.maturin/q121-16-4/attempt-001/pending-dust-native/commands/native-domain-regression-01/junit.xml)
+domain command (`.maturin/q121-16-4/attempt-001/pending-dust-native/commands/native-domain-regression-01/receipt.json`)
+and JUnit (`.maturin/q121-16-4/attempt-001/pending-dust-native/commands/native-domain-regression-01/junit.xml`)
 contain 2,565 individually passing cases. The loaded-origin log binds local
 wheel `7b0fc622079364bc9523fb3801eb3fa1d1352c1343afa817bc4c363ac7c1f19c`.
 Its 784 source-tree members match current `src/quantbt/` and Rust bytes
@@ -55,7 +55,7 @@ The generated join's `native_current_exact_production_members` field refers
 to that explicitly enumerated tree. Generated egg-info
 is package metadata, not an exemption for a changed runtime file.
 
-The larger [native qualification](../../../.maturin/q121-16-4/attempt-001/pending-dust-native/final-native-qualification.json)
+The larger native qualification (`.maturin/q121-16-4/attempt-001/pending-dust-native/final-native-qualification.json`)
 separately records 618 Rust and 2,586 native/public Python cases; the latter
 includes additional matcher cases. Do not add overlapping counts. This remains
 local CPython 3.12/Linux source-core plus staged-native proof, not a final
@@ -63,13 +63,13 @@ installed core/native pair or manylinux/platform/public-PyPI certificate.
 
 ### APF And Historical Ownership
 
-The [16.2 transport regression](../../../.maturin/q121-16-2/attempt-001/transport-final-regression/receipt.json)
+The 16.2 transport regression (`.maturin/q121-16-2/attempt-001/transport-final-regression/receipt.json`)
 and its JUnit retain individually passing APF tests. Sixty-six selected APF,
 reporting, test and explicitly enumerated support files still match that
 snapshot. This validates those source-scoped component witnesses, not a claim
 that every native dependency of an older APF replay is unchanged.
 
-The old [native-stable parent](../../../.maturin/q121-16/attempt-001/native-stable-final/receipt.json)
+The old native-stable parent (`.maturin/q121-16/attempt-001/native-stable-final/receipt.json`)
 remains **FAIL_RETAINED**. Its named R121-04/06 nodes individually passed. Their
 test files still match, but changed native dependencies prevent blanket
 current-wheel equivalence. Historical passing nodes do not turn their failed

@@ -3,8 +3,8 @@
 16 November 2026 UTC. **DESIGN_ONLY / NOT_IMPLEMENTED / NOT_EXECUTION_ADMISSION**.
 
 Authority is the owner's disjoint read-only request and the
-[sidecar admission](/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/MODE1_READ_ONLY_DIAGNOSTIC_MAP_ADMISSION.md),
-bounded by the [completion contract](/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/COMPLETION_EXECUTION_CONTRACT.md).
+[sidecar admission](MODE1_READ_ONLY_DIAGNOSTIC_MAP_ADMISSION.md),
+bounded by the [completion contract](COMPLETION_EXECUTION_CONTRACT.md).
 This sidecar writes only this new document. No application imports, tests,
 packet/request decoding, accounts, optimizer calls, native execution, builds,
 network, process inspection/control, cleanup or commits were performed.
@@ -30,9 +30,9 @@ a future matched campaign is a separate decision, not automatically another
 84 calls appended to this diagnostic.
 
 The missing integrations are now principally in the **measurement consumer**.
-The earlier [Mode1 join review](/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/MODE1_LEGACY_JOIN_REVIEW.md)
+The earlier [Mode1 join review](MODE1_LEGACY_JOIN_REVIEW.md)
 identified a missing scalar deployment scope and neutral planner join; the
-[whole-work source result](/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/LEGACY_WHOLE_WORK_JOIN_REPORT.md)
+[whole-work source result](LEGACY_WHOLE_WORK_JOIN_REPORT.md)
 subsequently implemented those. Do not implement them a second time. Actual
 full-public/current-artifact coverage, complete output adaptation and a
 status-aware benchmark consumer remain unqualified.
@@ -40,9 +40,9 @@ status-aware benchmark consumer remain unqualified.
 ## 2. Frozen Workload And Historical Disposition
 
 The callable is the WFO branch of
-[public15_cases.py](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/public15_cases.py:294),
+[public15_cases.py](../../../tools/q121_runtime/public15_cases.py#L294),
 using the AST-loaded `_market`, `_transition_strategy` and `_selection_config`
-from [the public matrix](/root/bobby/pool_alpha/quantbt/benchmarks/native_event/benchmark_phase77_1_public_matrix.py:322).
+from [the public matrix](../../../benchmarks/native_event/benchmark_phase77_1_public_matrix.py#L322).
 It is not a function named `wfo_mode1` to replace with a look-alike.
 
 | Dimension | Required unchanged contract |
@@ -61,8 +61,8 @@ bytes/AST provenance, resolved endpoint/WFO configuration, dependencies, data,
 native route and the source manifest. A matching version string or digest of
 only this table cannot establish a matching arm.
 
-Preserve the [N04 final report](/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/N04_FINAL_PERFORMANCE_REPORT.md)
-and [read-only inventory](/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/MODE1_REMEASUREMENT_READ_ONLY_REVIEW.md):
+Preserve the [N04 final report](N04_FINAL_PERFORMANCE_REPORT.md)
+and [read-only inventory](MODE1_REMEASUREMENT_READ_ONLY_REVIEW.md):
 B0/ENTRY/historical-B2 medians 0.750992147/0.8387321035/0.831016788 seconds;
 B2/B0 p50 ratio 1.1065585589938265, 95% CI
 [1.0666042641018658, 1.1532912881398423], p95 ratio 1.1166564445179743,
@@ -79,7 +79,7 @@ failures, source/economic hashes and inconclusive comparisons unchanged.
 
 All paths below are existing metadata identities, not staging performed here.
 The historical arm manifest is
-[night-n04-010/arms-final.json](/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/night-n04-010/arms-final.json),
+night-n04-010/arms-final.json (`.maturin/q121-16-7/attempt-001/night-n04-010/arms-final.json`),
 SHA256 `3da94139e873f968bd55355382b1db98c2811375eb699d04740419d3b722dfd3`.
 Do not execute the expired night controller or rewrite that manifest.
 
@@ -92,7 +92,7 @@ Do not execute the expired night controller or rewrite that manifest.
 - Original `core_root` and `native_root`:
   `/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/scratch/night-n04-02/baseline`.
   Native extension SHA256 `4e39d88ada3ba56602ba69fc461cf5a5217b6586c1926a4c7f40d556f4f55393`.
-- Authority: [night167.py B0 constants](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/night167.py:27)
+- Authority: [night167.py B0 constants](../../../tools/q121_runtime/night167.py#L27)
   plus the exact manifest above. N04 staging was removed according to its
   cleanup report; these are historical roots, not currently installed arms.
 
@@ -107,7 +107,7 @@ Do not execute the expired night controller or rewrite that manifest.
 - Original native root:
   `/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/scratch/night-n04-02/native`;
   extension SHA256 `b0f31794c6429a271e228acc85beb2cdd852cd4f7b0d212cef07d10192e46c65`.
-- Authority: [original native candidate](/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/night-n04-02/native-candidate.json)
+- Authority: original native candidate (`.maturin/q121-16-7/attempt-001/night-n04-02/native-candidate.json`)
   and `arms.B1`. Historical B2 used this same native artifact, with core root
   `/root/bobby/pool_alpha/quantbt/src` but the **then-recorded** `arms.B2.files`.
 - ENTRY staging is removed. This sidecar identifies its exact required member
@@ -127,14 +127,14 @@ Do not execute the expired night controller or rewrite that manifest.
   native source-pin-file SHA256 `dc3620624d290738d58294f97a8648e307eae8978dfa1b350ff4950bc7cad1e5`.
 - Previous qualification staging root:
   `/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/legacy-target-public-01/scratch/import`,
-  derived from [the target lane](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/legacy167_target_public_lane.py:40)
-  and [its base roots](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/controller_native/context.py:55).
+  derived from [the target lane](../../../tools/q121_runtime/legacy167_target_public_lane.py#L40)
+  and [its base roots](../../../tools/q121_runtime/controller_native/context.py#L55).
   Its report says staging was removed. A future isolated consumer needs its
   own admitted root and fresh RECORD/origin/extension/capability verification;
   do not borrow any active Carry import root.
-- Authority: [candidate.json](/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/legacy-target-public-01/candidate.json),
+- Authority: candidate.json (`.maturin/q121-16-7/attempt-001/legacy-target-public-01/candidate.json`),
   SHA256 `f80ffaed8bd1977676b33e3f26ead1f6fe59cd88edc50ec67cfadf3b0f775434`,
-  and [legacy_target_public_result.json](/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/legacy_target_public_result.json).
+  and [legacy_target_public_result.json](legacy_target_public_result.json).
 
 The fixed scorer profiles used native
 `e18239bc0f8637ba60c0805f7254e8cc9b73f4c94570ca2149a44807e4145903`,
@@ -148,15 +148,15 @@ different artifact and cannot fill the historical missing counters.
 
 | Boundary | Existing source hook | Successor responsibility |
 |---|---|---|
-| Isolation/factory | [night167_worker.py `isolate`, `prepare_case`, `run`](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/night167_worker.py:350) | Reuse exact-root/pin/no-bytecode-fallback concepts in a fresh finite worker; retain READY fixture provenance. Do not reuse expired clocks or old all-arm startup queue. |
-| Public-call timer | [worker `run`](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/night167_worker.py:475) | Existing `wall_ns` encloses only `case.call`; setup/imports/evidence are separate. Add an opt-in consumer outside production defaults, not a different factory. |
-| Independent planner/generations | [walkforward.py `evaluate_params_is`, `evaluate_params`, `_score_strategy_outputs_batch`](/root/bobby/pool_alpha/quantbt/src/quantbt/walkforward.py:2137), [wfo_work_lineage.py](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/wfo_work_lineage.py) | Keep logical tasks declared before payload/dispatch. Join all candidate/fold/role/generation IDs, including shared-generation consumers and failures. |
-| Scalar fallback | [endpoint.py `score_batch`, `__call__`, `_score_single_vectorized_prepared`](/root/bobby/pool_alpha/quantbt/src/quantbt/endpoint.py:5340) | This factory's batch facade still performs scalar calls in original task order. A logical batch is not one native crossing. |
-| Final deployment | [endpoint.py scalar branch](/root/bobby/pool_alpha/quantbt/src/quantbt/endpoint.py:4118), `scalar_deployment_scope` | Already implemented around the original `_run_single`, binding original deployment generations. Verify its actual one-task/one-account join; do not change executor. |
-| FFI/physical owner | [native_vectorized.py `_rust_target_payload`](/root/bobby/pool_alpha/quantbt/src/quantbt/backends/native_vectorized.py:162), [legacy_work_capture.py `_Invocation.call_native`](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/legacy_work_capture.py:268) | Reuse the once-only crossing and capsule snapshot before output getters/adaptation. Request fingerprint/native row identity remain distinct from Python signatures. |
-| Closed census | [work_capture.py `source_plan_snapshot`, `legacy_snapshot`, `legacy_work_ledger_snapshot`](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/work_capture.py:245), [legacy_work_ledger.py](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/legacy_work_ledger.py) | Obtain the neutral planner/legacy ledger after the capture context closes. Do not call financial-only `lineage_snapshot()` as a substitute or synthesize financial bindings. |
-| Existing financial/lineage hashes | [public15_worker.py `result_evidence`](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/public15_worker.py:385) | Preserve its financial/contract/WFO lineage hashes and schemas; add separate complete-output/census references. Its final-result nullable three counters are not whole-WFO totals. |
-| Comparator | [night167_benchmark.py `reduction`](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/night167_benchmark.py:89) | New opt-in status/coverage reduction is needed. Existing nullable `callbacks/fills/commands` equality cannot certify six-counter work; retain the old consumer for old receipts. |
+| Isolation/factory | [night167_worker.py `isolate`, `prepare_case`, `run`](../../../tools/q121_runtime/night167_worker.py#L350) | Reuse exact-root/pin/no-bytecode-fallback concepts in a fresh finite worker; retain READY fixture provenance. Do not reuse expired clocks or old all-arm startup queue. |
+| Public-call timer | [worker `run`](../../../tools/q121_runtime/night167_worker.py#L475) | Existing `wall_ns` encloses only `case.call`; setup/imports/evidence are separate. Add an opt-in consumer outside production defaults, not a different factory. |
+| Independent planner/generations | [walkforward.py `evaluate_params_is`, `evaluate_params`, `_score_strategy_outputs_batch`](../../../src/quantbt/walkforward.py#L2137), [wfo_work_lineage.py](../../../src/quantbt/optimization/wfo_work_lineage.py) | Keep logical tasks declared before payload/dispatch. Join all candidate/fold/role/generation IDs, including shared-generation consumers and failures. |
+| Scalar fallback | [endpoint.py `score_batch`, `__call__`, `_score_single_vectorized_prepared`](../../../src/quantbt/endpoint.py#L5340) | This factory's batch facade still performs scalar calls in original task order. A logical batch is not one native crossing. |
+| Final deployment | [endpoint.py scalar branch](../../../src/quantbt/endpoint.py#L4118), `scalar_deployment_scope` | Already implemented around the original `_run_single`, binding original deployment generations. Verify its actual one-task/one-account join; do not change executor. |
+| FFI/physical owner | [native_vectorized.py `_rust_target_payload`](../../../src/quantbt/backends/native_vectorized.py#L162), [legacy_work_capture.py `_Invocation.call_native`](../../../src/quantbt/optimization/legacy_work_capture.py#L268) | Reuse the once-only crossing and capsule snapshot before output getters/adaptation. Request fingerprint/native row identity remain distinct from Python signatures. |
+| Closed census | [work_capture.py `source_plan_snapshot`, `legacy_snapshot`, `legacy_work_ledger_snapshot`](../../../src/quantbt/optimization/work_capture.py#L245), [legacy_work_ledger.py](../../../src/quantbt/optimization/legacy_work_ledger.py) | Obtain the neutral planner/legacy ledger after the capture context closes. Do not call financial-only `lineage_snapshot()` as a substitute or synthesize financial bindings. |
+| Existing financial/lineage hashes | [public15_worker.py `result_evidence`](../../../tools/q121_runtime/public15_worker.py#L385) | Preserve its financial/contract/WFO lineage hashes and schemas; add separate complete-output/census references. Its final-result nullable three counters are not whole-WFO totals. |
+| Comparator | [night167_benchmark.py `reduction`](../../../tools/q121_runtime/night167_benchmark.py#L89) | New opt-in status/coverage reduction is needed. Existing nullable `callbacks/fills/commands` equality cannot certify six-counter work; retain the old consumer for old receipts. |
 
 The reducer's `producer_attestation`, `native_producer_revision`,
 `financial_qualification` and `source_clock_qualification` are explicitly not
@@ -190,7 +190,7 @@ Future implementation shape, not code executed here:
    or agreement among only observed rows is not source/artifact authentication.
 
 The **six counter names and definitions stay unchanged** from
-[work_telemetry.py](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/work_telemetry.py:18):
+[work_telemetry.py](../../../src/quantbt/optimization/work_telemetry.py#L18):
 
 | Counter | Actual authority/population |
 |---|---|
@@ -259,8 +259,8 @@ total. No fabricated zero for an uninstrumented phase.
 | Fixture/import | Worker `isolate` / `prepare_case` | Outside public-call time; preserve original fixture lifetime |
 | WFO preparation | `WalkForwardEngine.run`, `_prepare_walkforward_calendar_plan`, scorer `bind_walkforward_context`, `_prepared_single_market_view` | Calendar/alignment, one parent market preparation and cached views versus independent final-market preparation |
 | Study preparation | `prepare_wfo_studies`, `WfoSamplerStudy.sampler`, normalized-space construction, `optuna.create_study` | Constructor/storage/space work versus proposal time; no extra study or seed |
-| Proposal generation | [ObservedSampler `_call` and methods](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/wfo_study.py:21), `WfoSamplerStudy.suggest` | Per-method/trial/parameter spans for before/infer/relative/independent/after; retain existing `sampler_wall_seconds`, parameter-call counts and ask/tell digest |
-| Trial wrapper | [optimize_params objective](/root/bobby/pool_alpha/quantbt/src/quantbt/walkforward.py:1868), stable key/seen-set, record/user-attr writes | Duplicate PRUNED path versus scored candidate; study/Optuna overhead outside the objective separately from nested scoring |
+| Proposal generation | [ObservedSampler `_call` and methods](../../../src/quantbt/optimization/wfo_study.py#L21), `WfoSamplerStudy.suggest` | Per-method/trial/parameter spans for before/infer/relative/independent/after; retain existing `sampler_wall_seconds`, parameter-call counts and ask/tell digest |
+| Trial wrapper | [optimize_params objective](../../../src/quantbt/walkforward.py#L1868), stable key/seen-set, record/user-attr writes | Duplicate PRUNED path versus scored candidate; study/Optuna overhead outside the objective separately from nested scoring |
 | Candidate generation | `_call_strategy_for_indices`, strategy validation/lifecycle/fingerprint/seed work | Strategy generation and lifecycle overhead versus market/request preparation; strategy dispatch is not an event callback |
 | Scalar scoring | `_score_strategy_outputs_batch`, scorer `score_batch`/`__call__` | Payload construction, batch facade, per-row scalar calls, returned metric mapping |
 | Target preparation | Backend `_use_rust_target_runtime`, `_rust_target_payload`; `NativeExecutionPreparationCache.prepare_market`, `prepare_template`, `direct_target_request`; probe function | Capability/probe, NumPy/pandas packing and request/cache signatures separate from actual execution |
@@ -272,7 +272,7 @@ total. No fabricated zero for an uninstrumented phase.
 `WfoSamplerStudy.metadata` already says `startup_adaptive_counts="not_exposed"`.
 Do not label trials 0..9 as measured startup or equate COMPLETE count with TPE
 history size. The locally read dependency is Optuna 4.8.0:
-[TPESampler.sample_independent](/root/bobby/pool_alpha/quantbt/.venv/lib/python3.12/site-packages/optuna/samplers/_tpe/sampler.py:460)
+TPESampler.sample_independent (`.venv/lib/python3.12/site-packages/optuna/samplers/_tpe/sampler.py:460`)
 uses COMPLETE **and PRUNED** history and actually branches to its random sampler
 when below `_n_startup_trials`; otherwise it calls `_sample`. Thus the future
 observer can record **actual branch entry** to RandomSampler `sample_independent`
@@ -300,18 +300,18 @@ hidden warmup accounts to make the single profile look warm.
 
 ### Competing Hotspots And Valid Negative Evidence
 
-The [helper result](/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/MODE1_HELPER_DIAGNOSTIC_REPORT.md)
+The [helper result](MODE1_HELPER_DIAGNOSTIC_REPORT.md)
 weighs exact helper deltas at about -0.352573 ms versus the historical +80.024641 ms.
 This does not support blaming those funding/sealing helpers, and is not a
 whole-call decomposition. Keep immutable bytes-backed sealing intact.
 
-The [fixed-profile result](/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/MODE1_SCORER_PROFILE_REPORT.md)
+The [fixed-profile result](MODE1_SCORER_PROFILE_REPORT.md)
 has six accounts with exact economic parity, but fixed signals and e182 native,
 not the selected/stitched whole study. It finds small single native calls,
 early metric work and a tradability Python loop, plus large first-use Numba
 effects. No native slowdown or reporting rewrite was established.
 
-The [zero-stale fast path](/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/TRADABILITY_FAST_PATH_REPORT.md)
+The [zero-stale fast path](TRADABILITY_FAST_PATH_REPORT.md)
 already removes that ordinary loop with source/oracle/helper parity. Reuse the
 proof; do not optimize the same old loop again or forecast public savings by
 multiplying helper medians. Remaining competitors include TPE/storage/user-attr
@@ -392,7 +392,7 @@ custody**. A new diagnostic must preserve the original returned account and
 every produced scalar result/native compact account in the same pass:
 
 1. Reuse the original-owner observer pattern in
-   [legacy167_target_public_controls.py](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/legacy167_target_public_controls.py:79)
+   [legacy167_target_public_controls.py](../../../tools/q121_runtime/legacy167_target_public_controls.py#L79)
    around `_Invocation.call`, preserving delegate return/raise and restoring
    observers in `finally`. Bind each native output to its bridge/task/request
    before adaptation. Do not retain only the last owner or use a one-owner
@@ -408,17 +408,17 @@ every produced scalar result/native compact account in the same pass:
    Use explicit versioned object/account IDs and back-reference records, with
    a complete declared-field roster. Reference the original deployment packet,
    never a replayed account. The existing
-   [public projection back-reference pattern](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/carry167_public_projection.py:102)
+   [public projection back-reference pattern](../../../tools/q121_runtime/carry167_public_projection.py#L102)
    is useful design evidence, but its financial-window sink/account assumptions
    are not a qualified Mode1 adapter and must not be invoked as a new Carry lane.
 4. Preserve every research artifact table/chunk, manifests, runtime/financial
    payload and all public metadata, not just `research_audit.metadata()` or
    selected legacy tables. Use
-   [ResearchAuditArtifactV1.table_names/chunks](/root/bobby/pool_alpha/quantbt/src/quantbt/core/research_audit_artifact.py:71)
+   [ResearchAuditArtifactV1.table_names/chunks](../../../src/quantbt/core/research_audit_artifact.py#L71)
    and explicit typed field adapters; preserve DataFrame/index/dtype/null/nonfinite
    semantics, references and unavailable compact-retention audit fields.
    Compact does not authorize inventing a full order/fill audit or rerunning it.
-5. Reuse [limited165 packets](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/limited165/packets.py)
+5. Reuse [limited165 packets](../../../tools/q121_runtime/limited165/packets.py)
    for each original native owner, with original exception/failure custody and
    complete readback. Its direct-object/tiny-output proof does not cover the
    whole cyclic public WFO/research graph. Qualify that missing projection cold
@@ -451,28 +451,28 @@ This is Mode1 admission work only, not a new forecast of the main Carry queue.
 
 | Existing proof | Reuse scope; not a replacement claim |
 |---|---|
-| [Legacy whole-work source index](/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/legacy_whole_work_join_result.json) | 552 executed source nodes/architecture, including 24 neutral planner, 9 scalar delegation and 56 new reconciliation witnesses plus 463 existing regressions. No actual full-public/native/timing run. Preserve lane01 FAIL. |
-| [Exact target public proof](/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/LEGACY_TARGET_PUBLIC_REPORT.md) | 1913 wheel/extension/source/marker/surface and eight tiny direct/shared/prepared/public/default/error controls; 502 tests and separately reused 694 Rust executions. Not whole Mode1 or current installed-core proof. Default-disabled/static rows stay unavailable. |
-| [Legacy native bridge proof](/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/LEGACY_NATIVE_BRIDGE_REPORT.md) | Once-only crossing/capsule/error custody source witnesses, 1,414 executed nodes. Authored owner tests do not authenticate a different native wheel. |
-| [Helper diagnostic](/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/MODE1_HELPER_DIAGNOSTIC_REPORT.md) | Exact helper outputs/source comparison and limited negative attribution; preserve writer failure/incomplete mask attempt, no helper reruns proposed. |
-| [Six fixed scorer profiles](/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/MODE1_SCORER_PROFILE_REPORT.md) | Original IS365/forward184/final4096 account parity and function reachability on B0/e182; not current 1913 full study, not selected signal, not current timing. |
-| [Tradability proof](/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/TRADABILITY_FAST_PATH_REPORT.md) | 132 pure oracle nodes and helper parity on the exact changed source. No affected whole-public performance certificate. |
+| [Legacy whole-work source index](legacy_whole_work_join_result.json) | 552 executed source nodes/architecture, including 24 neutral planner, 9 scalar delegation and 56 new reconciliation witnesses plus 463 existing regressions. No actual full-public/native/timing run. Preserve lane01 FAIL. |
+| [Exact target public proof](LEGACY_TARGET_PUBLIC_REPORT.md) | 1913 wheel/extension/source/marker/surface and eight tiny direct/shared/prepared/public/default/error controls; 502 tests and separately reused 694 Rust executions. Not whole Mode1 or current installed-core proof. Default-disabled/static rows stay unavailable. |
+| [Legacy native bridge proof](LEGACY_NATIVE_BRIDGE_REPORT.md) | Once-only crossing/capsule/error custody source witnesses, 1,414 executed nodes. Authored owner tests do not authenticate a different native wheel. |
+| [Helper diagnostic](MODE1_HELPER_DIAGNOSTIC_REPORT.md) | Exact helper outputs/source comparison and limited negative attribution; preserve writer failure/incomplete mask attempt, no helper reruns proposed. |
+| [Six fixed scorer profiles](MODE1_SCORER_PROFILE_REPORT.md) | Original IS365/forward184/final4096 account parity and function reachability on B0/e182; not current 1913 full study, not selected signal, not current timing. |
+| [Tradability proof](TRADABILITY_FAST_PATH_REPORT.md) | 132 pure oracle nodes and helper parity on the exact changed source. No affected whole-public performance certificate. |
 | N04 raw calls/manifest/statistics | Preserve all 84 Mode1 calls and original economic/contract/lineage hashes and verdicts. Reuse source/artifact proofs only where exact; do not relabel old timings as fresh current pairs. |
 
 Before any later source implementation, re-pin the affected closure and follow
-[16.7](/root/bobby/pool_alpha/quantbt/upgrade/implement.md:50920) and its detailed
+[16.7](../../../upgrade/implement.md#L50920) and its detailed
 guide. Keep changes to a small opt-in measurement adapter/worker and focused
 tests; the current core/native capture contracts already cover the intended
 owner. No production optimization or native rebuild is implied by this map.
 
 Add authored, zero-account witnesses to the existing
-[worker tests](/root/bobby/pool_alpha/quantbt/tests/tools/test_night167_worker.py),
-[benchmark tests](/root/bobby/pool_alpha/quantbt/tests/tools/test_night167_benchmark.py),
-[ledger tests](/root/bobby/pool_alpha/quantbt/tests/q12116/test_legacy_work_ledger.py)
-and [lineage wiring tests](/root/bobby/pool_alpha/quantbt/tests/q12116/test_wfo_lineage_wiring.py),
-reusing [scalar deployment fixtures](/root/bobby/pool_alpha/quantbt/tests/q12116/test_scalar_deployment_lineage.py),
-[bridge wiring fixtures](/root/bobby/pool_alpha/quantbt/tests/q12116/test_legacy_bridge_wiring.py)
-and [native bridge fixtures](/root/bobby/pool_alpha/quantbt/tests/q12116/test_legacy_native_bridge.py),
+[worker tests](../../../tests/tools/test_night167_worker.py),
+[benchmark tests](../../../tests/tools/test_night167_benchmark.py),
+[ledger tests](../../../tests/q12116/test_legacy_work_ledger.py)
+and [lineage wiring tests](../../../tests/q12116/test_wfo_lineage_wiring.py),
+reusing [scalar deployment fixtures](../../../tests/q12116/test_scalar_deployment_lineage.py),
+[bridge wiring fixtures](../../../tests/q12116/test_legacy_bridge_wiring.py)
+and [native bridge fixtures](../../../tests/q12116/test_legacy_native_bridge.py),
 or a narrow adjacent adapter test module:
 
 - Unchanged callable/config/hash schemas; capture closed before reduction;
@@ -496,7 +496,7 @@ exact, and execute only the affected missing source/cold nodes under a new
 admission, not the entire legacy matrix to refresh timestamps.
 
 For a later qualified campaign, preserve
-[night167_statistics.py](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/night167_statistics.py):
+[night167_statistics.py](../../../tools/q121_runtime/night167_statistics.py):
 3 warmups/20 ordered warm/5 fresh-process cold per admitted arm, fixed
 alternation, paired nonwrapping block size 4, 16,384 PCG64 draws/seed 731,
 linear quantiles and two-sided 95% per-cell CIs; quantile ratios, no trimming
@@ -546,7 +546,7 @@ available RAM >=512 MiB and disk >=5 GiB plus the admitted whole peak. All
 guarded failures and uncertainty remain in the continuing work/resource ledger.
 This sidecar does not inspect or alter active processes or perform that cleanup.
 
-The [remaining-route reconciliation](/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/LEGACY_REMAINING_ROUTE_RECONCILIATION.md)
+The [remaining-route reconciliation](LEGACY_REMAINING_ROUTE_RECONCILIATION.md)
 still governs other legacy producers, affected measurements and final handoff.
 This document closes only its read-only design assignment, not other owners,
 resource soak, current full Carry or 16.8 source/artifact/installed acceptance.
@@ -561,27 +561,27 @@ Re-pin dependencies and affected files before any later admission.
 
 | File | SHA256 |
 |---|---|
-| [night167_worker.py](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/night167_worker.py) | `ed13a9e0516ceeb42742731f577109b8ec2a5df445a5b3affb07b1d8e05479f6` |
-| [night167_benchmark.py](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/night167_benchmark.py) | `5b76e419b1599460807688dd7957a06b3adf4d49134277398244cbfa51f71e11` |
-| [night167_statistics.py](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/night167_statistics.py) | `6b99bf27f562aa90fa9a76ccd7f7956bb05a4563124ce9481a87578b8e287824` |
-| [public15_cases.py](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/public15_cases.py) | `212075a1eca08ad59da4c89c483b7d075238c8e9c97bcc57e414feee40c4b287` |
-| [public matrix](/root/bobby/pool_alpha/quantbt/benchmarks/native_event/benchmark_phase77_1_public_matrix.py) | `4a102216489695f8bc7a343737785a3f109cb3ec90b5e63206799143568fcb1e` |
-| [endpoint.py](/root/bobby/pool_alpha/quantbt/src/quantbt/endpoint.py) | `84a05be2ad7d3b338f7090bffbd53549793f839126b5c31340f27c6081cb9686` |
-| [walkforward.py](/root/bobby/pool_alpha/quantbt/src/quantbt/walkforward.py) | `cf3b8eb0d660f96954c8dea0b1325fc152a1e0ede0b7a99eccfd38e4754221af` |
-| [native_vectorized.py](/root/bobby/pool_alpha/quantbt/src/quantbt/backends/native_vectorized.py) | `b327a75a1d5ffe4246de6d6915d2b982f8c5110d021f11dfc17557eab4fcd7ad` |
-| [preprocessor.py](/root/bobby/pool_alpha/quantbt/src/quantbt/core/preprocessor.py) | `1ebd308e842c899fe0455c6bdb4d4fa232151fc8b93c6c529e23a6e450ab6934` |
-| [core/results.py](/root/bobby/pool_alpha/quantbt/src/quantbt/core/results.py) | `0637e164d32ea303da22e07a2a609a810e8cad6834eacc1ec3fee002686588d5` |
-| [work_capture.py](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/work_capture.py) | `8d918814ec6e257a8c08fe1bd04f2c9c881849bfef5457027bf6c6a9754745e7` |
-| [source_work_plan.py](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/source_work_plan.py) | `996322a30a684c50f1c56eebe237f86a88a73212ceedf50cd1c6a358edb24fb5` |
-| [legacy_work_ledger.py](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/legacy_work_ledger.py) | `ec19576f5fc11790412841d2b48dfc2cf35f33b4ea66d2030cb18b2d437bada9` |
-| [legacy_work_capture.py](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/legacy_work_capture.py) | `2ecc35d956b561410c7f748e13402e46a20d753f1d78df1eb521bfcf194d23af` |
-| [legacy_native_bridge.py](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/legacy_native_bridge.py) | `821bcae965642310d466d4f128e8e8b70f8fb2ae89d1375b6adcfaa1b23b2d07` |
-| [legacy_native_work.py](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/legacy_native_work.py) | `3b2e4e18ae2849f80e3483af678239f114907e1092be6a37883c4673501cd326` |
-| [wfo_work_lineage.py](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/wfo_work_lineage.py) | `7b3c4bbd4a8034f06debff5d7d727b84db024818f07c63df3e14f44020aaf136` |
-| [work_telemetry.py](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/work_telemetry.py) | `72a89e9691c13cec0ae844b3710672b1e2c928599faa8715697500bc31c5aff8` |
-| [wfo_study.py](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/wfo_study.py) | `05823cf9f4ba2d9a7befc5b7e17d0a12a5c57cb89714b3a557309345a83b7637` |
-| [local Optuna TPE source](/root/bobby/pool_alpha/quantbt/.venv/lib/python3.12/site-packages/optuna/samplers/_tpe/sampler.py) | `e679c8dcf0af6cc85b70a31154b84c25f0f505ec8a574d2e475797fb78ea051d` |
-| [local Optuna version source](/root/bobby/pool_alpha/quantbt/.venv/lib/python3.12/site-packages/optuna/version.py) | `36cbcd7f29be2ca87292591a66efa2c3396f70859475b771c6096944c842d535` |
+| [night167_worker.py](../../../tools/q121_runtime/night167_worker.py) | `ed13a9e0516ceeb42742731f577109b8ec2a5df445a5b3affb07b1d8e05479f6` |
+| [night167_benchmark.py](../../../tools/q121_runtime/night167_benchmark.py) | `5b76e419b1599460807688dd7957a06b3adf4d49134277398244cbfa51f71e11` |
+| [night167_statistics.py](../../../tools/q121_runtime/night167_statistics.py) | `6b99bf27f562aa90fa9a76ccd7f7956bb05a4563124ce9481a87578b8e287824` |
+| [public15_cases.py](../../../tools/q121_runtime/public15_cases.py) | `212075a1eca08ad59da4c89c483b7d075238c8e9c97bcc57e414feee40c4b287` |
+| [public matrix](../../../benchmarks/native_event/benchmark_phase77_1_public_matrix.py) | `4a102216489695f8bc7a343737785a3f109cb3ec90b5e63206799143568fcb1e` |
+| [endpoint.py](../../../src/quantbt/endpoint.py) | `84a05be2ad7d3b338f7090bffbd53549793f839126b5c31340f27c6081cb9686` |
+| [walkforward.py](../../../src/quantbt/walkforward.py) | `cf3b8eb0d660f96954c8dea0b1325fc152a1e0ede0b7a99eccfd38e4754221af` |
+| [native_vectorized.py](../../../src/quantbt/backends/native_vectorized.py) | `b327a75a1d5ffe4246de6d6915d2b982f8c5110d021f11dfc17557eab4fcd7ad` |
+| [preprocessor.py](../../../src/quantbt/core/preprocessor.py) | `1ebd308e842c899fe0455c6bdb4d4fa232151fc8b93c6c529e23a6e450ab6934` |
+| [core/results.py](../../../src/quantbt/core/results.py) | `0637e164d32ea303da22e07a2a609a810e8cad6834eacc1ec3fee002686588d5` |
+| [work_capture.py](../../../src/quantbt/optimization/work_capture.py) | `8d918814ec6e257a8c08fe1bd04f2c9c881849bfef5457027bf6c6a9754745e7` |
+| [source_work_plan.py](../../../src/quantbt/optimization/source_work_plan.py) | `996322a30a684c50f1c56eebe237f86a88a73212ceedf50cd1c6a358edb24fb5` |
+| [legacy_work_ledger.py](../../../src/quantbt/optimization/legacy_work_ledger.py) | `ec19576f5fc11790412841d2b48dfc2cf35f33b4ea66d2030cb18b2d437bada9` |
+| [legacy_work_capture.py](../../../src/quantbt/optimization/legacy_work_capture.py) | `2ecc35d956b561410c7f748e13402e46a20d753f1d78df1eb521bfcf194d23af` |
+| [legacy_native_bridge.py](../../../src/quantbt/optimization/legacy_native_bridge.py) | `821bcae965642310d466d4f128e8e8b70f8fb2ae89d1375b6adcfaa1b23b2d07` |
+| [legacy_native_work.py](../../../src/quantbt/optimization/legacy_native_work.py) | `3b2e4e18ae2849f80e3483af678239f114907e1092be6a37883c4673501cd326` |
+| [wfo_work_lineage.py](../../../src/quantbt/optimization/wfo_work_lineage.py) | `7b3c4bbd4a8034f06debff5d7d727b84db024818f07c63df3e14f44020aaf136` |
+| [work_telemetry.py](../../../src/quantbt/optimization/work_telemetry.py) | `72a89e9691c13cec0ae844b3710672b1e2c928599faa8715697500bc31c5aff8` |
+| [wfo_study.py](../../../src/quantbt/optimization/wfo_study.py) | `05823cf9f4ba2d9a7befc5b7e17d0a12a5c57cb89714b3a557309345a83b7637` |
+| local Optuna TPE source (`.venv/lib/python3.12/site-packages/optuna/samplers/_tpe/sampler.py`) | `e679c8dcf0af6cc85b70a31154b84c25f0f505ec8a574d2e475797fb78ea051d` |
+| local Optuna version source (`.venv/lib/python3.12/site-packages/optuna/version.py`) | `36cbcd7f29be2ca87292591a66efa2c3396f70859475b771c6096944c842d535` |
 
 All sidecar reading/writing is source/design cost, separate from financial
 latency or optimizer work. No existing resource ledger was edited. The owner

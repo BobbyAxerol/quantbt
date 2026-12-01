@@ -65,7 +65,7 @@ count is explicitly rendered-header units,not independent issues or all crate
 emissions. Full log retains their spans/context. They are not new financial
 failures or evidence of a corrected public controller visibility contract.
 
-[Host cleanup](../../../.maturin/q121-16-7/attempt-001/event-parent-rust-unit-01/publication/cleanup-result.json)
+Host cleanup (`.maturin/q121-16-7/attempt-001/event-parent-rust-unit-01/publication/cleanup-result.json`)
 checks189host PIDs/87,293protected files,reads1,067,209,858B,removes54inactive
 compiler scratch files/0links,retains both exercised binaries and all source/
 receipts/data/environments/offline caches. Scratch0;67,563,520allocated file

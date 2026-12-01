@@ -37,7 +37,7 @@ open on the RI tuple.
 
 [Machine receipt](ri-full-closure-p01-handoff-imported-funding-101.json) ·
 [Predecessor handoff](ri-full-closure-p01-handoff-funding-clock-100.md) ·
-[Owner report](../../../../../../docs/upgrades/q121-16/IMPORTED_V6_FUNDING_DISCHARGE_REPORT.md)
+[Owner report](../q121-16/IMPORTED_V6_FUNDING_DISCHARGE_REPORT.md)
 
 ## Phase 12 composed source
 

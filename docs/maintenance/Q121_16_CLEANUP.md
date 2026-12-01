@@ -22,9 +22,9 @@ superseded wheel/sdist artifacts, passing/failed command receipts, XML, source
 pins, private inputs and prior Q121-15 evidence remain intact. Consumer sites
 are now **REMOVED** and require fresh installation before another run.
 
-Actual [host cleanup receipt](/root/bobby/pool_alpha/quantbt/.maturin/q121-16/attempt-001/cleanup.json),
-[protected pins](/root/bobby/pool_alpha/quantbt/.maturin/q121-16/attempt-001/cleanup-protected-pins.json),
-[output archive inventory](/root/bobby/pool_alpha/quantbt/.maturin/q121-16/attempt-001/synthetic-output-archive.json)
+Actual host cleanup receipt (`.maturin/q121-16/attempt-001/cleanup.json`),
+protected pins (`.maturin/q121-16/attempt-001/cleanup-protected-pins.json`),
+output archive inventory (`.maturin/q121-16/attempt-001/synthetic-output-archive.json`)
 and [terminal handoff](../upgrades/q121-16/terminal_receipt.json) preserve exact facts.
 The [local candidate report](../upgrades/q121-16/release_candidate_report.md)
 keeps owner scope review, remote/platform gates and publication separate.

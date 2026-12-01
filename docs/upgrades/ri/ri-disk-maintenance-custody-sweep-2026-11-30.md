@@ -19,10 +19,10 @@ its in-flight imported-FX checkpoint. RI owns the maintenance result.
 The original and installed-consumer gates remain in the unified plan.
 The optional Parquet rerun still needs its own disk admission.
 [Unified plan](../../../upgrade/implement.md#ri-disk-maintenance-custody-sweep-2026-11-30) ·
-[Exact inventory](../../../upgrade/private/ri/RI-12/disk-maintenance-custody-sweep-2026-11-30/inventory.json) ·
-[Deletion journal](../../../upgrade/private/ri/RI-12/disk-maintenance-custody-sweep-2026-11-30/journal.jsonl) ·
-[Machine receipt](../../../upgrade/private/ri/RI-12/disk-maintenance-custody-sweep-2026-11-30/receipt.json) ·
-[Docker readback](../../../upgrade/private/ri/RI-12/disk-maintenance-custody-sweep-2026-11-30/docker.log) ·
+Exact inventory (`upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/disk-maintenance-custody-sweep-2026-11-30/inventory.json`) ·
+Deletion journal (`upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/disk-maintenance-custody-sweep-2026-11-30/journal.jsonl`) ·
+Machine receipt (`upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/disk-maintenance-custody-sweep-2026-11-30/receipt.json`) ·
+Docker readback (`upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/disk-maintenance-custody-sweep-2026-11-30/docker.log`) ·
 [Historical QMS fixture custody](../../maintenance/QMS_PRE_E06_05_CLEANUP.md)
 
 Machine receipt SHA-256

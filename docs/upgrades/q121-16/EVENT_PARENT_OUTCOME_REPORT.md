@@ -115,7 +115,7 @@ claimed as a benchmark. Guarded source tests use one numeric thread/RSS512MiB;
 the original3h/1200commandseconds,96MiBretained/64MiBscratch/8MiBpublication and
 5GiBreserve plus whole forecast remain. All failed/old/new work is retained.
 The machine evidence and exact
-[cleanup/custody receipts](../../../.maturin/q121-16-7/attempt-001/event-parent-outcome-source-01/publication-successor-01/cleanup-result.json)
+cleanup/custody receipts (`.maturin/q121-16-7/attempt-001/event-parent-outcome-source-01/publication-successor-01/cleanup-result.json`)
 record measured work/resources, host ownership, full protected readback and
 exact scratch removal. No broad cache, evidence, artifact, private input or
 active environment cleanup is authorized by this lane.

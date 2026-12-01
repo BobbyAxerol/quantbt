@@ -40,8 +40,8 @@ Read-only caller review, checked against the retained recipe, finds:
   are retained/source-derived, **not fresh runtime telemetry**.
 - Parent market preparation is cached across scoring views; stitched final
   execution prepares its own market. This path calls full4096funding preparation
-  twice, not once for every score row. See [parent preparation](../../../src/quantbt/endpoint.py:5637)
-  and [independent final execution](../../../src/quantbt/endpoint.py:4129).
+  twice, not once for every score row. See [parent preparation](../../../src/quantbt/endpoint.py#L5637)
+  and [independent final execution](../../../src/quantbt/endpoint.py#L4129).
 - Calendar selection keeps `exact_v2`; its plan seals three int64 and three
   Boolean vectors,110592payload bytes total. Full prepared-market float64
   materialization is not this call path. The unopened float64 helper controls

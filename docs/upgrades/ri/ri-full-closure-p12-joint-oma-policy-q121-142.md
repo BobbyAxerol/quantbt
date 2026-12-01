@@ -86,5 +86,5 @@ targets are retired and a rerun starts with clean offline installs.
 
 [Machine receipt](ri-full-closure-p12-joint-oma-policy-q121-142.json) ·
 [RI Guide §13](../../../upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
-[OMA reviewer inputs](../../../../oma-v1.2/docs/upgrades/oma/oma-12-current-review-inputs.json) ·
+[OMA reviewer inputs](../oma/oma-12-current-review-inputs.json) ·
 [Previous joint qualification](ri-full-closure-p12-joint-oma-policy-q121-141.md)

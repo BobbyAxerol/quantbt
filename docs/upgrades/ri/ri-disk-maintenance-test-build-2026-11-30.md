@@ -27,10 +27,10 @@ staging and retirement. Its final PyArrow and cache retirement alone
 returned 151.65 MiB, and its scratch roots were empty at exit.
 [Phase 12 report](ri-full-closure-p12-installed-95.md)
 
-[Exact inventory](../../../upgrade/private/ri/RI-12/disk-maintenance-test-constants-2026-11-30/inventory.json) ·
-[Deletion journal](../../../upgrade/private/ri/RI-12/disk-maintenance-test-constants-2026-11-30/journal.jsonl) ·
-[Machine receipt](../../../upgrade/private/ri/RI-12/disk-maintenance-test-constants-2026-11-30/receipt.json) ·
-[Docker inventory](../../../upgrade/private/ri/RI-12/disk-maintenance-test-constants-2026-11-30/docker-inventory.log) ·
+Exact inventory (`upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/disk-maintenance-test-constants-2026-11-30/inventory.json`) ·
+Deletion journal (`upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/disk-maintenance-test-constants-2026-11-30/journal.jsonl`) ·
+Machine receipt (`upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/disk-maintenance-test-constants-2026-11-30/receipt.json`) ·
+Docker inventory (`upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/disk-maintenance-test-constants-2026-11-30/docker-inventory.log`) ·
 [Original test-image custody](../q121-16/DOMAIN_NATIVE_VISUAL_REPORT.md) ·
 [Prior review](ri-disk-maintenance-data-images-2026-11-30.md)
 

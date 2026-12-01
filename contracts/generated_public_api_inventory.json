@@ -8,6 +8,7 @@
       "ContractError",
       "ContractMismatchError",
       "ContractType",
+      "EntryMarginPolicy",
       "EntryPositionPolicy",
       "EventClockContract",
       "ExecutionContract",
@@ -105,6 +106,9 @@
     ]
   },
   "exports": [
+    "ChronologicalOHLCV1",
+    "CloseIngressOHLCV1",
+    "migrate_legacy_order_commands",
     "ContractError",
     "AssetIdentityV1",
     "InstrumentIdentityV1",
@@ -475,6 +479,7 @@
     "DcaGridSpec",
     "EXECUTION_CONTRACT_REGISTRY",
     "ExecutionConfig",
+    "EntryMarginPolicy",
     "ExecutionContract",
     "FeeModel",
     "Fill",
@@ -589,6 +594,7 @@
     "normalize_rebalance_policy",
     "portfolio_capability_matrix",
     "quantize_signed_quantity",
+    "quantize_requested_quantity_v2",
     "quantize_order_value",
     "compile_instrument_table",
     "InstrumentRejectCode",
@@ -674,5 +680,5 @@
   ],
   "schema": "quantbt-public-api-inventory-v1",
   "source": "src/quantbt/__init__.py",
-  "source_sha256": "e9a61266d8935cde3538754a60fca5292ee8a5bed54fac340b4d3dbbb042e25e"
+  "source_sha256": "7e76023817e9597a3e687f20b9b22e977d71bc37cc2b0ff776df17f0b2bccd01"
 }

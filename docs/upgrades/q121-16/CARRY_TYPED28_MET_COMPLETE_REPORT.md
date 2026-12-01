@@ -22,9 +22,9 @@ params, observations, R/Q operands, reviewed revision rights and separate
 continuous-account reports are unchanged. Duplicate output references require
 the same whole-observation digest; they are not treated as new financial runs.
 
-Full [JSON](../../../upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-typed28-met-report-01/report.json)
-and [readable canonical report](../../../upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-typed28-met-report-01/report.md)
-are retained. The [paired descriptive supplement](../../../upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-met-descriptive-01/result.json)
+Full JSON (`upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-typed28-met-report-01/report.json`)
+and readable canonical report (`upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-typed28-met-report-01/report.md`)
+are retained. The paired descriptive supplement (`upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-met-descriptive-01/result.json`)
 uses the existing equal-origin descriptive reducer, not a new estimator or gate.
 
 ## All 28 Independent Forward Folds

@@ -27,6 +27,23 @@ GRID_EXTERNAL_TESTS = {
 }
 SINGLE_THREAD_PARENT_TESTS = {"meta_selection/test_pre04_public.py"}
 HOST_PID_VIEW_TESTS = {"test_mode5_research_jobs.py"}
+# These suites replace or mutate the canonical package namespace for source-only checks.
+SOURCE_NAMESPACE_TESTS = {
+    "q12116/test_carry167_actual_public_types.py",
+    "q12116/test_carry167_field_metadata_declaration.py",
+    "q12116/test_carry167_full_preparation.py",
+    "q12116/test_carry167_metadata_field_chunks.py",
+    "q12116/test_carry167_native_reference.py",
+    "q12116/test_carry167_preparation_recovery.py",
+    "q12116/test_carry167_roles.py",
+    "q12116/test_carry167_score_supplement.py",
+    "q12116/test_carry167_study_capture.py",
+    "q12116/test_carry167_study_provenance.py",
+    "q12116/test_carry167_whole_metadata.py",
+    "q12116/test_joint166_full_inputs.py",
+    "q12116/test_joint_funding_inputs.py",
+    "q12116/test_legacy167_target_public_controls.py",
+}
 
 
 def _chunks(values: list[Path], size: int) -> Iterable[list[Path]]:
@@ -62,10 +79,11 @@ def _collect(profile: str) -> list[list[Path]]:
         else:
             grouped["core"].append(path)
     groups: list[list[Path]] = []
+    singleton_tests = SINGLE_THREAD_PARENT_TESTS | HOST_PID_VIEW_TESTS | SOURCE_NAMESPACE_TESTS
     for name in ("core", "options", "native"):
         current: list[Path] = []
         for path in grouped[name]:
-            if path.relative_to(TEST_ROOT).as_posix() in SINGLE_THREAD_PARENT_TESTS | HOST_PID_VIEW_TESTS:
+            if path.relative_to(TEST_ROOT).as_posix() in singleton_tests:
                 if current:
                     groups.append(current)
                     current = []

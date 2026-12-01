@@ -76091,3 +76091,11 @@ release scope and remote CI remain gated by Rustfmt, strict Clippy and
 mandatory owner evidence.
 [Exact result and remaining gates](../docs/upgrades/CONVERGENCE_ACCEPTANCE.md#nghiệm-thu-local-trên-9550a02) ·
 [Machine receipt](../docs/upgrades/convergence-148-receipt.json)
+
+**Pre-CI follow-up.** Export inventory and portable documentation links
+pass after regeneration and correction. The CI sharder runs all 14
+source-namespace fixture files in independent processes with the same
+ordered file inventory and passes its 17 regression cases. Production
+runtime and package inputs remain equivalent to the executed source.
+Rustfmt, strict Clippy and mandatory owner evidence remain open.
+[Pre-CI gates and ownership](../docs/upgrades/CONVERGENCE_ACCEPTANCE.md#chuẩn-bị-ci-sau-nghiệm-thu-local)

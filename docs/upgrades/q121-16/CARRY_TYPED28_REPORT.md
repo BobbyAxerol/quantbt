@@ -20,8 +20,8 @@ Shared refs do not mean missing observations. There was one original input
 read and no native-body, account, optimizer or model-fit repetition. The new
 May 2024 revision remains excluded at the April 1 decision cutoff.
 
-The full retained [JSON](../../../upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-typed28-report-02/report.json)
-and [readable report](../../../upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-typed28-report-02/report.md)
+The full retained JSON (`upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-typed28-report-02/report.json`)
+and readable report (`upgrade/local/q121-16-7-owner-followup/upgrade/local/source-owner-proof/carry-typed28-report-02/report.md`)
 round-trip through the canonical report reader with the same identity. Two
 actual continuous account reports are linked separately; diagnostic fold
 returns are not concatenated into an account equity curve.

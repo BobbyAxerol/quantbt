@@ -96,3 +96,28 @@ Chứng nhận đầy đủ còn cần Q121-16.7/16.8, RI 29 signoff và OMA 23 
 authority đã đăng ký. Test mô phỏng cash và membership đã chạy. Receipt
 signed account thực, Original, BAR1M đủ producer và scope định danh vẫn
 theo cổng từng owner.
+
+## Chuẩn bị CI sau nghiệm thu local
+
+- Sinh lại inventory từ 571 export hiện hành và chạy lại `--check` đạt.
+- Sửa đường dẫn ở 24 tài liệu. Có 207 link được đưa về dạng relative và
+  62 địa chỉ custody local được giữ nguyên dưới dạng text. Chạy lại
+  `tools/check_docs_links.py` đạt.
+- Bộ chia test CI chạy riêng 14 file dùng source namespace. Kết quả của
+  17 ca kiểm bộ chia đạt. Danh sách và thứ tự file giữ nguyên trên ba
+  profile `ci-core`, `release` và `native`. `ci-core` có 1.445 file,
+  `release` 1.502 file và `native` 57 file.
+- `src`, `rust` và đầu vào build của cặp wheel giữ cùng nội dung với
+  `9550a02`. Công cụ chia test được kiểm riêng trên bản đã sửa. Lượt
+  kiểm lại và cleanup có biên nhận dưới
+  `.maturin/convergence-148/ci-docs-prep/`, với SHA-256 lần lượt
+  `c9f1ce6f099d0c86c48fa09b9bb311685af5075f76f54962149d481623c50437`
+  và `37dc0a36cd109fff1979149c302c265c51f81c38de83314444e067fb924fc16c`.
+
+Hai cổng kỹ thuật còn chặn CI là workspace Rustfmt và strict Clippy.
+Q121/native sở hữu phạm vi formatter và lint của producer. Q121, OMA
+và owner của generator cần xác nhận các sửa đổi động tới visibility,
+enum/layout, codec hay generated output trước khi đóng cổng. Chạy lại
+đúng workflow và kiểm equivalence của artifact sau các sửa đổi này.
+Các biên nhận authority của owner tiếp tục quyết định phạm vi chứng
+nhận theo mục nghiệm thu ở trên.

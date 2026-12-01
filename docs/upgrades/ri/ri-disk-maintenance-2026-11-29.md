@@ -26,8 +26,8 @@ This closes the disk maintenance phase. APF installed regression and
 Parquet verification still need their runs. Q121 /95 still needs
 its producer handoff. No build or scientific workload ran in this pass.
 [Cleanup runbook](../../BUILD_TEST_CLEANUP.md) ·
-[Exact file inventory](../../../upgrade/private/ri/RI-12/disk-maintenance-2026-11-29/inventory.json) ·
-[Machine receipt](../../../upgrade/private/ri/RI-12/disk-maintenance-2026-11-29/receipt.json)
+Exact file inventory (`upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/disk-maintenance-2026-11-29/inventory.json`) ·
+Machine receipt (`upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/disk-maintenance-2026-11-29/receipt.json`)
 
 Machine receipt SHA-256
 `46b487968848af35a44f51977fe5828bbe18f380242a32ee75d264a31c2889df`.

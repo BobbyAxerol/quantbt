@@ -10,7 +10,7 @@ retry, cleanup, source change, reduced scope or publication is authorized here.
 
 Read `AGENTS.md` first, then the terminal admission and original full-runtime
 admission. This is the disjoint sidecar authorized by
-[CARRY_TERMINAL_COLD_AUDIT_ADMISSION.md](/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/CARRY_TERMINAL_COLD_AUDIT_ADMISSION.md).
+[CARRY_TERMINAL_COLD_AUDIT_ADMISSION.md](CARRY_TERMINAL_COLD_AUDIT_ADMISSION.md).
 PID absence (444917/445001) is the supplied host observation, not rechecked here.
 
 Inspection opened at 14:11:28 UTC; source/retained-evidence reads ended at
@@ -52,11 +52,11 @@ scratch is 6,062,080 bytes. The entry timeout was 72,000 seconds.
 **SOURCE:** the resource exception is one OR over free bytes plus remaining
 forecast, free inodes, available RAM, scratch, retained allocation and global
 retention. It does not identify the failed predicate. See
-[full_lane.py:214](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/carry167_full_lane.py).
+[full_lane.py:214](../../../tools/q121_runtime/carry167_full_lane.py).
 The controller's exception path terminates its child and saves the generic
 failure, but does not save the triggering resource state; see
-[full_run.py:125](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/carry167_full_run.py)
-and [full_run.py:144](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/carry167_full_run.py).
+[full_run.py:125](../../../tools/q121_runtime/carry167_full_run.py)
+and [full_run.py:144](../../../tools/q121_runtime/carry167_full_run.py).
 **UNKNOWN:** failed predicate, instantaneous host state, and in-flight native
 completion. Generic reason and recorded peaks prove neither RAM nor disk
 exhaustion. No cleanup/root-cause experiment is authorized here.
@@ -108,12 +108,12 @@ Sampled incremental custody:
 Terminal callbacks write study/trial/state/values/params, user/system attrs,
 distributions, intermediate values and Optuna timestamps, but no sampler/RNG
 or duplicate-set state; see
-[study_capture.py:258](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/carry167_study_capture.py).
+[study_capture.py:258](../../../tools/q121_runtime/carry167_study_capture.py).
 Returned trials/candidates/selection are published only after optimizer return
-([study_capture.py:222](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/carry167_study_capture.py)).
+([study_capture.py:222](../../../tools/q121_runtime/carry167_study_capture.py)).
 The default returned representation strips fold metrics; full research records
 accumulate separately, so returned tuples are not full internal checkpoints;
-see [walkforward.py:2128](/root/bobby/pool_alpha/quantbt/src/quantbt/walkforward.py).
+see [walkforward.py:2128](../../../src/quantbt/walkforward.py).
 
 **OBSERVED chronology:** 27 origin receipt filenames `origin-00.json` through
 `origin-26.json` exist, with no `origin-27.json` in the study listing. The first
@@ -134,14 +134,14 @@ remain unverified; arithmetic is not an authoritative attempted-trial ledger.
 **Search continuation gap:** the actual engine creates local `records` and
 `seen_params`, creates a fresh Optuna study with no persistent storage/name/load
 argument, and deletes the study on normal completion. See
-[walkforward.py:1891](/root/bobby/pool_alpha/quantbt/src/quantbt/walkforward.py),
-[walkforward.py:1923](/root/bobby/pool_alpha/quantbt/src/quantbt/walkforward.py)
-and [walkforward.py:2002](/root/bobby/pool_alpha/quantbt/src/quantbt/walkforward.py).
+[walkforward.py:1891](../../../src/quantbt/walkforward.py),
+[walkforward.py:1923](../../../src/quantbt/walkforward.py)
+and [walkforward.py:2002](../../../src/quantbt/walkforward.py).
 No sampler/RNG checkpoint is written by the inspected Carry capture path.
 Trial history is useful evidence, but importing it into a newly seeded sampler
 does not establish the original next draw. The inspected generic study metadata
 even labels resume `owned_in_process_study_only` at
-[wfo_study.py:322](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/wfo_study.py).
+[wfo_study.py:322](../../../src/quantbt/optimization/wfo_study.py).
 **UNKNOWN:** whether an independently retained state artifact exists outside
 this bounded tree/source inspection. None was identified here.
 
@@ -167,22 +167,22 @@ Model/decision/revision blobs exist at declared encoded sizes:
 **SOURCE:** `ArchivedHistory.append` first archives a full retention chunk, then
 writes the small origin receipt. The receipt itself contains only IDs, counts
 and availability, not the pool or labels. See
-[wfo163_study.py:32](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/wfo163_study.py).
+[wfo163_study.py:32](../../../tools/q121_runtime/wfo163_study.py).
 The retention chunk stores `checkpoint_json`; a sealed revision contains the
 typed task, candidate IS observations, roles, frozen panel and forward outcomes.
-See [persistence.py:26](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/meta_selection/persistence.py)
-and [persistence.py:123](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/meta_selection/persistence.py).
+See [persistence.py:26](../../../src/quantbt/optimization/meta_selection/persistence.py)
+and [persistence.py:123](../../../src/quantbt/optimization/meta_selection/persistence.py).
 Thus completed origins have a real source-supported history recovery surface,
 not merely candidate/outcome counts. It is not an all-attempt optimizer ledger.
 
 The meta tap writes each begin-fold snapshot; each new original model bundle;
 decision record, decision bundle, typed task and frozen panel; then revision
 and completed record after observation. See
-[study_provenance.py:312](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/carry167_study_provenance.py).
+[study_provenance.py:312](../../../tools/q121_runtime/carry167_study_provenance.py).
 Model fields include schema, scaler, settings, coefficients, reference Gram/b,
 diagnostics/backend, snapshot/revision/fit-row references and clocks, not just
 a model name; see
-[model.py:144](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/meta_selection/model.py).
+[model.py:144](../../../src/quantbt/optimization/meta_selection/model.py).
 
 **Coverage:** March revision then next snapshot support origins 0--26 and a
 begun final fold. Model/pool/label/witness/snapshot/decision counts are not
@@ -194,10 +194,10 @@ per-attempt events/accounts are not a complete saved pool.
 `available_at=2024-04-01T00:00:11.583358841+00:00`. Physical presence does not
 authorize April training. Snapshots filter verification, permissions, publication
 order, revision and individual label availability at the original cutoff; see
-[history.py:350](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/meta_selection/history.py).
+[history.py:350](../../../src/quantbt/optimization/meta_selection/history.py).
 Elapsed decision completion must remain monotone and before first forward
 action, with no automatic target shift/backdating; see
-[runtime.py:188](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/meta_selection/runtime.py).
+[runtime.py:188](../../../src/quantbt/optimization/meta_selection/runtime.py).
 Saved timestamps cannot justify zero new elapsed cost or a reset decision clock.
 
 ### Requests And Original Native Outputs
@@ -242,12 +242,12 @@ account intent/dispatch; native output is published and read back before its
 score supplement. All declared result dataclass fields other than `native` are
 supplemented, including score; native-reference encoding binds exact array
 bytes to the original native manifest. See
-[study_capture.py:144](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/carry167_study_capture.py),
-[study_archive.py:249](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/carry167_study_archive.py)
-and [study_archive.py:290](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/carry167_study_archive.py).
+[study_capture.py:144](../../../tools/q121_runtime/carry167_study_capture.py),
+[study_archive.py:249](../../../tools/q121_runtime/carry167_study_archive.py)
+and [study_archive.py:290](../../../tools/q121_runtime/carry167_study_archive.py).
 Supplement decode returns a cold declared tree, not an executable live result
 instance; see
-[score_supplement.py:282](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/carry167_score_supplement.py).
+[score_supplement.py:282](../../../tools/q121_runtime/carry167_score_supplement.py).
 No saved fields here provide a live account continuation checkpoint.
 
 **UNKNOWN:** full request/segment/blob coverage, every score's validity,
@@ -267,19 +267,19 @@ The root study manifest is an opening scope declaration, not a terminal result.
 returns does it export the public artifact, check all attempts, execute four
 selected replays, export closed actual work, perform the source census, render
 reports, seal/read back the archive and publish `result.json`. See
-[coordinator.py:130](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/carry167_coordinator.py).
+[coordinator.py:130](../../../tools/q121_runtime/carry167_coordinator.py).
 The failure handler can export available work on a caught exception, but its
 absence here cannot be replaced with a fabricated successful failure export;
-see [coordinator.py:90](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/carry167_coordinator.py).
+see [coordinator.py:90](../../../tools/q121_runtime/carry167_coordinator.py).
 
 Source/financial/lineage owners are process-local collections. Their snapshots
 are detached reductions, not independently durable journals; see
-[work_capture.py:175](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/work_capture.py)
-and [work_capture.py:269](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/work_capture.py).
+[work_capture.py:175](../../../src/quantbt/optimization/work_capture.py)
+and [work_capture.py:269](../../../src/quantbt/optimization/work_capture.py).
 `StudySink.export_work` requires a closed capture, then writes actual source,
 financial, lineage and work collections. The incremental research writer is
 not that closed ledger. See
-[study_provenance.py:200](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/carry167_study_provenance.py).
+[study_provenance.py:200](../../../tools/q121_runtime/carry167_study_provenance.py).
 
 No complete original actual-work ledger or terminal public result was found.
 Slots, directory/trial counts and intent/span IDs cannot replace actual leaf

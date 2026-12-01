@@ -19,7 +19,7 @@ Section "Remaining Completion Question" gives the precise loose terms. Do not
 turn this source review into a blanket long-account admission or financial PASS.
 
 Source anchor supplied for review: `d809979`. Input census:
-[joint-long-inputs-04/result.json](../../../.maturin/q121-16-6/attempt-001/joint-long-inputs-04/result.json),
+joint-long-inputs-04/result.json (`.maturin/q121-16-6/attempt-001/joint-long-inputs-04/result.json`),
 SHA-256 `95bcfd42ee5f2c94e21da56ccfe7d26f0999b1b51708cb19025a7654caba920d`.
 Its status is `PASS_FIVE_INPUTS_NO_FINANCE`, not an execution outcome. No Python,
 import, tests, decoding, native call, account, download or build was run in this

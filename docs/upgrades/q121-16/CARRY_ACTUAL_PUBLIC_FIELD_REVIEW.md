@@ -18,10 +18,10 @@ the public Carry strategy/provider. Its frozen contract is 28 monthly folds,
 730D rolling training, 128 attempts per fold, seed 731, legacy TPE, causal Mode4,
 active `ridge_origin_sum_v1`, full trial ledger and score financial retention.
 The actual factory and validator are
-[bindings:10-18](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/carry167_coordinator_bindings.py:10),
-[study:52-69](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/wfo163_study.py:52),
-[Carry:44-67](/root/bobby/pool_alpha/quantbt/examples/q121_public_carry.py:44), and
-[contract:10-60](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/carry167_coordinator.py:10).
+[bindings:10-18](../../../tools/q121_runtime/carry167_coordinator_bindings.py#L10),
+[study:52-69](../../../tools/q121_runtime/wfo163_study.py#L52),
+[Carry:44-67](../../../examples/q121_public_carry.py#L44), and
+[contract:10-60](../../../tools/q121_runtime/carry167_coordinator.py#L10).
 No private market/facts or actual long-study output was decoded in this review.
 
 Source abbreviations below use **one-based inclusive line spans**, not runtime
@@ -29,16 +29,16 @@ observations. Each abbreviation resolves to the pinned file in the hash ledger:
 
 | Abbreviation | Source |
 |---|---|
-| W | [walkforward.py](/root/bobby/pool_alpha/quantbt/src/quantbt/walkforward.py:1) |
-| E | [endpoint.py](/root/bobby/pool_alpha/quantbt/src/quantbt/endpoint.py:1) |
-| P | [carry167_public_projection.py](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/carry167_public_projection.py:1) |
-| S | [carry167_study_provenance.py](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/carry167_study_provenance.py:1) |
-| C | [core/research_audit.py](/root/bobby/pool_alpha/quantbt/src/quantbt/core/research_audit.py:1) |
-| A | [core/research_audit_artifact.py](/root/bobby/pool_alpha/quantbt/src/quantbt/core/research_audit_artifact.py:1) |
-| R | [financial_replay_adapter.py](/root/bobby/pool_alpha/quantbt/src/quantbt/backends/financial_replay_adapter.py:1) |
-| O | [financial_order_adapter.py](/root/bobby/pool_alpha/quantbt/src/quantbt/backends/financial_order_adapter.py:1) |
-| F | [financial_wfo_runtime.py](/root/bobby/pool_alpha/quantbt/src/quantbt/backends/financial_wfo_runtime.py:1) |
-| M | [meta_selection/runtime.py](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/meta_selection/runtime.py:1) |
+| W | [walkforward.py](../../../src/quantbt/walkforward.py#L1) |
+| E | [endpoint.py](../../../src/quantbt/endpoint.py#L1) |
+| P | [carry167_public_projection.py](../../../tools/q121_runtime/carry167_public_projection.py#L1) |
+| S | [carry167_study_provenance.py](../../../tools/q121_runtime/carry167_study_provenance.py#L1) |
+| C | [core/research_audit.py](../../../src/quantbt/core/research_audit.py#L1) |
+| A | [core/research_audit_artifact.py](../../../src/quantbt/core/research_audit_artifact.py#L1) |
+| R | [financial_replay_adapter.py](../../../src/quantbt/backends/financial_replay_adapter.py#L1) |
+| O | [financial_order_adapter.py](../../../src/quantbt/backends/financial_order_adapter.py#L1) |
+| F | [financial_wfo_runtime.py](../../../src/quantbt/backends/financial_wfo_runtime.py#L1) |
+| M | [meta_selection/runtime.py](../../../src/quantbt/optimization/meta_selection/runtime.py#L1) |
 
 `PV` means `public_value`; `IT` means `input_tree`; `CC` means the research
 canonical codec. Type statements are producer-specific source inferences.
@@ -75,7 +75,7 @@ The seven attach keys are `params`, `fold_table`, `trial_table`,
 (F:122-125). `actual_work_lineage` is added only if both capture and snapshot
 exist (F:116-121); without it the exported WFO count is 114. The actual ops
 request `lineage=True`
-([bindings:77-79](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/carry167_coordinator_bindings.py:77));
+([bindings:77-79](../../../tools/q121_runtime/carry167_coordinator_bindings.py#L77));
 snapshot availability is still a runtime fact.
 
 Conditional additions must not be silently folded into 115/49:
@@ -83,7 +83,7 @@ Conditional additions must not be silently folded into 115/49:
 | Conditional source | Keys / effect | Frozen-path disposition |
 |---|---|---|
 | W:1175-1189,1581-1582 | `sampler_studies` (+1) | Absent: `sampler_config=None`, empty warm start, numeric tuple ranges, medoid, no constraint callbacks. Legacy TPE still runs at W:2000-2004; no Optuna Study/Sampler object is exported. |
-| W:1391-1399; [assembly:203-219](/root/bobby/pool_alpha/quantbt/src/quantbt/wfo_execution.py:203) | `wfo_execution_assembly` (+1) | Absent: public Carry class declares only `build_signal` and version, no assembly hook (Carry:36-42). Shared assembler returns only schema/scope/adapter identity strings or null, not an arbitrary hook metadata dict. |
+| W:1391-1399; [assembly:203-219](../../../src/quantbt/wfo_execution.py#L203) | `wfo_execution_assembly` (+1) | Absent: public Carry class declares only `build_signal` and version, no assembly hook (Carry:36-42). Shared assembler returns only schema/scope/adapter identity strings or null, not an arbitrary hook metadata dict. |
 | W:1250-1252 | `mode5_diagnostics_first` | Absent in frozen Mode4. `mode5_continuous_accounts` is an existing WFO dataclass field, null here, not a metadata key. |
 | E:2167-2171,2179-2194 | `prepared_wfo_strategy_static_config`, `native_prepared_wfo_resolution` | Not supplied / endpoint backend does not enter proxy resolution branch. |
 | R:192-198 | Four `financial_transport_*` keys | Absent: Carry returns a bare `FinancialReplayRequest`, not an envelope. An envelope adds four exported fields. |
@@ -124,8 +124,8 @@ event/intrabar result dictionaries as Carry output.
    records callable module/qualified name and provider/economics/schema IDs;
    it never serializes the closure or executes it. The field-set guard is exact.
 6. The archive revalidates/restores the chunk payload before storage
-   ([archive:299-313](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/carry167_study_archive.py:299));
-   [chunk_payload/restore_chunk:57-84](/root/bobby/pool_alpha/quantbt/tools/q121_runtime/wfo163_study_archive.py:57)
+   ([archive:299-313](../../../tools/q121_runtime/carry167_study_archive.py#L299));
+   [chunk_payload/restore_chunk:57-84](../../../tools/q121_runtime/wfo163_study_archive.py#L57)
    retain encoded byte arrays and digest. The outer supplement codec sees the
    chunk, not every original nested cell as separate nodes. The complete reader,
    not a prefix, is required. No live Python/pandas/model object reconstruction
@@ -142,11 +142,11 @@ base key, including inactive-method settings that still appear in metadata.
 | W source | Concrete fields | Actual producer types / serialization detail |
 |---|---|---|
 | 1482-1493 | `engine`, `split_mode`, `split_frequency`, `window_mode`, `target_mode`, `optimization_mode`, `optimization_schedule`, `causality_schedule_v2`, `wfo_contract_schema`, `signal_causality_scope`, `fold_boundary_position_policy`, `fold_account_policy` | `str`; split Timestamp is explicitly converted with `str`, enum schedule uses `.value`. |
-| 1494 | `intent_contract` | String-key mapping: `schema`, `kind`, `observation_phase`, `effective_phase`, `route_id` strings; `already_shifted`, `certified` bools. [contract:129-139](/root/bobby/pool_alpha/quantbt/src/quantbt/core/wfo_contracts.py:129). No contract object/callback. |
+| 1494 | `intent_contract` | String-key mapping: `schema`, `kind`, `observation_phase`, `effective_phase`, `route_id` strings; `already_shifted`, `certified` bools. [contract:129-139](../../../src/quantbt/core/wfo_contracts.py#L129). No contract object/callback. |
 | 1495-1496 | `strategy_lifecycle_policy`, `strategy_fingerprint` | Strings, not strategy/class objects. |
-| 1497-1498 | `strategy_lifecycle_table`, `strategy_lifecycle_records_dropped` | DataFrame and int. Finally rebuilds frame at W:1268. Lifecycle record fields are strings, bools, ints, null state fingerprints; optional warmup timestamps are Timestamp. W:3161-3174 and [lifecycle:310-330](/root/bobby/pool_alpha/quantbt/src/quantbt/core/wfo_contracts.py:310). Default ledger cap 2000 can drop records observably (W:3326-3343); serialization does not restore dropped records. |
+| 1497-1498 | `strategy_lifecycle_table`, `strategy_lifecycle_records_dropped` | DataFrame and int. Finally rebuilds frame at W:1268. Lifecycle record fields are strings, bools, ints, null state fingerprints; optional warmup timestamps are Timestamp. W:3161-3174 and [lifecycle:310-330](../../../src/quantbt/core/wfo_contracts.py#L310). Default ledger cap 2000 can drop records observably (W:3326-3343); serialization does not restore dropped records. |
 | 1499 | `prepared_wfo_strategy` | Final string-key mapping, replacing config string `off`; actual non-prepared schema/requested_policy/resolved_adapter/reason strings (W:1118-1123,1267). No adapter object. |
-| 1500-1501 | `calendar_plan`, `calendar_contract` | Mapping (or null fallback) and string. Exact-v2 metadata: schema/policy/missing_policy/fingerprint strings, primary_symbol string/null, symbols list[str], bars int, dropped_source_rows mapping[str,int]. [calendar:201-212](/root/bobby/pool_alpha/quantbt/src/quantbt/core/market_calendar_v2.py:201). Calendar object is not exported. |
+| 1500-1501 | `calendar_plan`, `calendar_contract` | Mapping (or null fallback) and string. Exact-v2 metadata: schema/policy/missing_policy/fingerprint strings, primary_symbol string/null, symbols list[str], bars int, dropped_source_rows mapping[str,int]. [calendar:201-212](../../../src/quantbt/core/market_calendar_v2.py#L201). Calendar object is not exported. |
 | 1502-1506 | `label_horizon_bars`, `purge_bars`, `embargo_bars`, `warmup_policy`, `warmup_bars` | First three ints (zero here), policy string, warmup null here (optional int generally). |
 | 1507-1511 | `validation_claim`, `causality_claim`, `full_sample_used_for_selection`, `oos_used_for_selection`, `params_semantics` | str, str, bool, bool, str. Learned meta may replace claim strings at M:505-509, no key/type change. |
 | 1512 | `params_by_fold` | dict[int,dict[str,int/float]] for `funding_lookback` / `entry_bps`; PV typed mapping preserves int fold IDs. Actual sampled values are numeric, not arbitrary parameter objects. |
@@ -161,8 +161,8 @@ base key, including inactive-method settings that still appear in metadata.
 | 1548-1553 | `stress_vol_multiplier`, `garch_p`, `garch_q`, `garch_dist`, `garch_vol_multiplier`, `numba_enabled` | float, int, int, str, float, bool; inactive method settings remain present. |
 | 1554-1565 | `plateau_quantile`, `plateau_median_weight`, `plateau_std_penalty`, `plateau_size_bonus`, `is_subperiods`, `q25_weight`, `dispersion_penalty`, `temporal_weight`, `plateau_weight`, `use_bootstrap_penalty`, `use_complexity_penalty`, `scoring_backend` | Eight floats, `is_subperiods` int, two bools, backend str. None is a learner/kernel object. |
 | 1566 | `proxy_validation` | Actual off mapping of mode/status/selection_scope strings and selection_mutated bool (W:1125-1129,3053 onward). Optional proxy validation `rows` DataFrame is not generated on this financial endpoint route. |
-| 1567-1571 | `prepared_wfo_context` | Mapping: enabled/run_local bools; signature/data_signature/config_signature strings; bars/folds/prepared_cutoffs/prepared_inner_fold_groups ints; window_preparation mapping[str,str/int]; calendar_plan as above; stats integer counters. W:355-370 and [registry:192-201](/root/bobby/pool_alpha/quantbt/src/quantbt/core/wfo_preparation.py:192). No prepared context/market tape object. |
-| 1572 | `required_computation_plan` | Mapping of schema/route/mode/schedule/backend/retention/fingerprint strings; required_observation_kinds/required_intermediate_paths/reducers/output_sinks/notes list[str]; requires_intermediate_checkpoints/opaque_custom_metric/native_score_eligible bools. [plan:200-220](/root/bobby/pool_alpha/quantbt/src/quantbt/core/performance_contracts.py:200). Finally refreshed, not an opaque plan. |
+| 1567-1571 | `prepared_wfo_context` | Mapping: enabled/run_local bools; signature/data_signature/config_signature strings; bars/folds/prepared_cutoffs/prepared_inner_fold_groups ints; window_preparation mapping[str,str/int]; calendar_plan as above; stats integer counters. W:355-370 and [registry:192-201](../../../src/quantbt/core/wfo_preparation.py#L192). No prepared context/market tape object. |
+| 1572 | `required_computation_plan` | Mapping of schema/route/mode/schedule/backend/retention/fingerprint strings; required_observation_kinds/required_intermediate_paths/reducers/output_sinks/notes list[str]; requires_intermediate_checkpoints/opaque_custom_metric/native_score_eligible bools. [plan:200-220](../../../src/quantbt/core/performance_contracts.py#L200). Finally refreshed, not an opaque plan. |
 | 1573 | `performance_profile` | Actual disabled mapping: enabled bool, strategy_calls/score_calls ints (W:1104). Optional profiling adds numeric seconds/counts (W:3302-3310), no timers/functions. |
 | 1574-1578 | `wfo_evaluation_runtime` | Final detached runtime mapping or unavailable mapping. See runtime expansion below. Finally replaces pre-close snapshot (W:1265-1272); no cached metric/account object is exported. |
 
@@ -173,7 +173,7 @@ The 22 incoming config keys have no unknown leaf in the literal frozen factory:
 | Producer | Concrete keys | Incoming types / final change |
 |---|---|---|
 | Carry:52-54 | `deterministic_is_shard_reuse`, `financial_undefined_is_policy` | Strings `no_rng_v1`, `prune_undefined_v1`. |
-| E:2099-2104 | `use_prepared_scoring_cache`, `use_prepared_wfo_context`, `use_scalar_trial_scoring`, `compact_trial_ledger`, `profile_walkforward`, `perf_01_profile` | Six bools initially; scalar false, profiling false. Final `perf_01_profile` is mapping, not bool: schema/route strings, enabled bool, wall_elapsed_ns null when disabled, aggregate_worker_cpu_ns and activity counters int/null, exclusive_stage_elapsed_ns/exclusive_stage_calls numeric mappings, counter_semantics string mapping. [snapshot:412-438](/root/bobby/pool_alpha/quantbt/src/quantbt/core/performance_contracts.py:412). |
+| E:2099-2104 | `use_prepared_scoring_cache`, `use_prepared_wfo_context`, `use_scalar_trial_scoring`, `compact_trial_ledger`, `profile_walkforward`, `perf_01_profile` | Six bools initially; scalar false, profiling false. Final `perf_01_profile` is mapping, not bool: schema/route strings, enabled bool, wall_elapsed_ns null when disabled, aggregate_worker_cpu_ns and activity counters int/null, exclusive_stage_elapsed_ns/exclusive_stage_calls numeric mappings, counter_semantics string mapping. [snapshot:412-438](../../../src/quantbt/core/performance_contracts.py#L412). |
 | E:2131-2136; study:58-59 | `financial_retention`, `research_retention`, `financial_retention_scope`, `research_audit_chunk_rows`, `research_audit_max_chunks`, `research_audit_max_materialized_frames` | Three strings (`score`, `full_trial_ledger`, `selected_final_execution`) and three ints (256,4096,3). |
 | E:2144-2146 | `wfo_execution_reuse`, `wfo_execution_reuse_max_entries`, `wfo_execution_reuse_trace_limit` | String `auto`, ints 4096/2048. |
 | E:2150-2153 | `native_prepared_wfo`, `native_prepared_wfo_workers` | String `off`, int 1. No native handle. |
@@ -184,12 +184,12 @@ Later additions and nested same-type groups:
 
 | Producer | Field/group | Types and exact path / evidence limit |
 |---|---|---|
-| W:1600-1612; F:111-114 | `research_audit`, `research_audit_summary` | Artifact object is excluded from PV; S copies all original chunks/manifests. Summary is mapping of schemas/codec/digests/IDs/space_completeness, retention/writer/financial/table metadata, record_families, materialized_frames, original_vs_reconstructed. A:375-434 and C:459-472,575 onward return strings/ints/bools/nulls and nested dict/list. Financial summary in score retention is a primitive mapping, not score/native/history objects: [financial audit:8-26](/root/bobby/pool_alpha/quantbt/src/quantbt/core/financial_research_audit.py:8). |
+| W:1600-1612; F:111-114 | `research_audit`, `research_audit_summary` | Artifact object is excluded from PV; S copies all original chunks/manifests. Summary is mapping of schemas/codec/digests/IDs/space_completeness, retention/writer/financial/table metadata, record_families, materialized_frames, original_vs_reconstructed. A:375-434 and C:459-472,575 onward return strings/ints/bools/nulls and nested dict/list. Financial summary in score retention is a primitive mapping, not score/native/history objects: [financial audit:8-26](../../../src/quantbt/core/financial_research_audit.py#L8). |
 | A:791-834,838-912 onward | Audit manifests and tables | Manifests include config/data/strategy identities, method/intent/calendar/plan/runtime mappings, numeric search specs and optional declared instrument/symbol/execution constraints (null in frozen config). Tables retain trials, evaluations, analysis, objective_components, selection, deployment, replay, performance, financial. Rows are ints/floats/bools/strings/nulls, Timestamp, parameter/selection/fold-metric mappings and lists; already passed CC when authored. No manual assertion substitutes for consuming every original chunk. T1/T6 cover component behavior, not this actual full artifact. |
-| [runtime:416-476](/root/bobby/pool_alpha/quantbt/src/quantbt/core/wfo_evaluation.py:416) | `wfo_evaluation_runtime` expansion | schema/requested_policy/resolved_policy/reason/cache_payload/cache_lookup_policy/intermediate_checkpoint_replay/run_id/selection_id/deployment_id/context_signature/data_signature/config_signature/strategy_fingerprint are str or nullable identities; run_local/cross_run_reuse/cache_entries_released bool; capacity/cache_entries/cache_hits/cache_misses/cache_stores/terminal_score_bars_reused/terminal_score_bars_executed/cache_evictions/adaptive_read_bypasses/unsupported_task_bypasses/transient_failures_not_cached/attempt_rows_retained/attempt_rows_dropped/cache_entries_before_release ints. semantic_contract null for financial scorer (its reuse contract returns None), attempt_ledger list[dict] with IDs/status/reason strings, ordinal/bars/study/seed ints, adaptive bool, nullable reused ID; mode_evaluation_matrix and streaming_reducer_contract contain strings/tuples/mappings. Source-derived portable shape, not a production-combination test. |
-| F:116-121; [lineage:85-122](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/work_lineage.py:85) | `actual_work_lineage` | `asdict` then JSON encode/decode creates JSON types only: run_id/producer_revision/schema/scope strings, capture_closed/coverage_complete/full_study_qualified bools, reasons list[str], task/span/account/window/generation collections list[dict], numeric counters, IDs/labels/null links. Public scope explicitly ends through deployment, before external replays. Nested population is not paged by the single metadata row. T6 tests authored lineage; no actual snapshot read here. |
+| [runtime:416-476](../../../src/quantbt/core/wfo_evaluation.py#L416) | `wfo_evaluation_runtime` expansion | schema/requested_policy/resolved_policy/reason/cache_payload/cache_lookup_policy/intermediate_checkpoint_replay/run_id/selection_id/deployment_id/context_signature/data_signature/config_signature/strategy_fingerprint are str or nullable identities; run_local/cross_run_reuse/cache_entries_released bool; capacity/cache_entries/cache_hits/cache_misses/cache_stores/terminal_score_bars_reused/terminal_score_bars_executed/cache_evictions/adaptive_read_bypasses/unsupported_task_bypasses/transient_failures_not_cached/attempt_rows_retained/attempt_rows_dropped/cache_entries_before_release ints. semantic_contract null for financial scorer (its reuse contract returns None), attempt_ledger list[dict] with IDs/status/reason strings, ordinal/bars/study/seed ints, adaptive bool, nullable reused ID; mode_evaluation_matrix and streaming_reducer_contract contain strings/tuples/mappings. Source-derived portable shape, not a production-combination test. |
+| F:116-121; [lineage:85-122](../../../src/quantbt/optimization/work_lineage.py#L85) | `actual_work_lineage` | `asdict` then JSON encode/decode creates JSON types only: run_id/producer_revision/schema/scope strings, capture_closed/coverage_complete/full_study_qualified bools, reasons list[str], task/span/account/window/generation collections list[dict], numeric counters, IDs/labels/null links. Public scope explicitly ends through deployment, before external replays. Nested population is not paged by the single metadata row. T6 tests authored lineage; no actual snapshot read here. |
 | F:122-125 | `params`, `fold_table`, `trial_table`, `candidate_table`, `best_trial`, `report_scope`, `prepared_scoring_cache` | `params` is last selected numeric parameter mapping, not params_by_fold. Tables are DataFrame, best_trial is dict, report_scope string `oos`. Trial rows have trial_id int, params dict, objective/mean_is_sharpe/mean_oos_sharpe/mean_decay/std_decay floats, pruned bool, conditional fold_metrics list[dict] and selection_metadata dict; optional promoted scalar fields from W:5705-5720. Fold table columns at W:5631-5667 are ints/Timestamps/None/strings. T3/T4 exercise constituent types, not all actual columns. |
-| [scorer:71-78,170-171](/root/bobby/pool_alpha/quantbt/src/quantbt/backends/financial_wfo_scorer.py:71) | `prepared_scoring_cache` expansion | schema/context signature strings; financial_delegate_calls/financial_replays/market_cache_entries/scalar_placeholders ints, prepare_and_execute_seconds/metric_report_seconds floats, released_after_run bool; financial_selection_clocks tuple[dict]. Clock records: fold_id/cutoff_ns/completed_at_ns/first_permitted_action_ns ints and clock_policy string ([clock:22-26](/root/bobby/pool_alpha/quantbt/src/quantbt/core/financial_wfo_clock.py:22)). Attach captures cache metadata before release flips scorer state, so do not infer the published flag is true. |
+| [scorer:71-78,170-171](../../../src/quantbt/backends/financial_wfo_scorer.py#L71) | `prepared_scoring_cache` expansion | schema/context signature strings; financial_delegate_calls/financial_replays/market_cache_entries/scalar_placeholders ints, prepare_and_execute_seconds/metric_report_seconds floats, released_after_run bool; financial_selection_clocks tuple[dict]. Clock records: fold_id/cutoff_ns/completed_at_ns/first_permitted_action_ns ints and clock_policy string ([clock:22-26](../../../src/quantbt/core/financial_wfo_clock.py#L22)). Attach captures cache metadata before release flips scorer state, so do not infer the published flag is true. |
 
 ## Result49 Field Map
 
@@ -202,17 +202,17 @@ Null values are retained as fields; an inactive schema does not remove its key.
 | R:170-178 | `funding_entitlement_policy`, `engine_id`, `financial_contract`, `backend`, `matching_certified`, `bar_clock`, `retention`, `valuation_asof_ns`, `reporting_numeraire` | Strings except matching_certified bool and valuation_asof_ns int; engine_id is overwritten by order adapter. |
 | R:179 | `currency_units` | tuple[tuple[int,str,str]]: ordinal, quantum, rounding. Actual constructor supplies two `FinancialCurrency("0.00000001")` records, default rounding `half_even`. Exact decimal text, not Decimal. |
 | R:180-184 | `carry_schema`, `product_schema`, `risk_schema`, `risk_execution_status` | carry schema int; product/risk schema null for this recipe; risk execution string overwritten by order adapter. A non-null order initial_risk does not imply a non-null request.risk_request. |
-| R:185 | `risk_configuration_json` | **Null here**: [request:127-134](/root/bobby/pool_alpha/quantbt/examples/_q121_carry_inputs.py:127) sets order initial_risk but not request.risk_request, whose default is None. [reporting:5-8](/root/bobby/pool_alpha/quantbt/src/quantbt/backends/_risk_reporting.py:5) returns None. If supplied generally, it is a JSON **str**, built from explicit int/float/bool/str/null conversions with allow_nan=False (reporting:9-42), never a RiskRequest or Decimal tree in metadata. Non-null branch not proven for actual Carry. |
-| R:186-187 | `instrument_units` | tuple[tuple[int,int,str,str,str,str]]: ordinal, settlement, quantity_quantum, multiplier, product, price_domain. Actual `FinancialInstrument(0,"0.001")` has string defaults `1`, `linear`, `positive`; [definitions:20-33](/root/bobby/pool_alpha/quantbt/src/quantbt/core/financial_replay.py:20). |
+| R:185 | `risk_configuration_json` | **Null here**: [request:127-134](../../../examples/_q121_carry_inputs.py#L127) sets order initial_risk but not request.risk_request, whose default is None. [reporting:5-8](../../../src/quantbt/backends/_risk_reporting.py#L5) returns None. If supplied generally, it is a JSON **str**, built from explicit int/float/bool/str/null conversions with allow_nan=False (reporting:9-42), never a RiskRequest or Decimal tree in metadata. Non-null branch not proven for actual Carry. |
+| R:186-187 | `instrument_units` | tuple[tuple[int,int,str,str,str,str]]: ordinal, settlement, quantity_quantum, multiplier, product, price_domain. Actual `FinancialInstrument(0,"0.001")` has string defaults `1`, `linear`, `positive`; [definitions:20-33](../../../src/quantbt/core/financial_replay.py#L20). |
 | R:188-190 | `correction_policy`, `performance_status` | Strings on Carry; correction can generally be null. performance_status is metadata's unavailable-contract string, not automatically the score's later status. |
 | O:141-149 | `engine_id`, `matching_certified`, `matching_status`, `order_schema`, `order_profile_revision`, `order_report_mode`, `order_input_mode`, `callback_invocations`, `callback_ownership` | engine_id/matching_status/report_mode/input_mode/ownership strings; matching_certified bool; schema/revision/callback count ints. First two overwrite replay keys, no added rows for duplicates. |
-| O:150-153 | `risk_execution_status`, `risk_observation_source` | Strings here (committed-price observation plan); [source:7-13](/root/bobby/pool_alpha/quantbt/src/quantbt/core/order_risk_observations.py:7) validates exact string `committed_carry_prices_v1`. Risk source null if no plan. risk_execution_status is third replay overlap. |
+| O:150-153 | `risk_execution_status`, `risk_observation_source` | Strings here (committed-price observation plan); [source:7-13](../../../src/quantbt/core/order_risk_observations.py#L7) validates exact string `committed_carry_prices_v1`. Risk source null if no plan. risk_execution_status is third replay overlap. |
 | O:154-158 | `economic_fidelity`, `recorded_report_schema`, `recorded_report_inputs`, `business_response_schema`, `business_response_fidelity`, `report_frontier_schema` | fidelity string; recorded schema null, input count int 0, business schema/fidelity/frontier null. General alternate schema values int and fidelity str. |
 | O:160-164 | `liquidity_schema`, `liquidity_profile_revision`, `liquidity_model_id`, `queue_scope`, `empirical_model_calibration` | First three null in Carry; queue/calibration strings. When configured, schema/revision int and model ID str. No liquidity/model object is exposed. |
 | O:165-167 | `algorithm_schema`, `algorithm_authority`, `algorithm_profile_scope` | Null, str, str. Provider disallows autonomous algorithm bundle; no algorithm object. |
 | O:168-176 | `package_schema`, `package_authority`, `package_profile_scope`, `package_risk_execution` | Null, str, str, str. Provider disallows package bundle; no package plan object. |
-| R:208-215 | `financial_observation_schema` | Int after requested original observation history validation ([history:265-282](/root/bobby/pool_alpha/quantbt/src/quantbt/backends/financial_observations.py:265)). The history/native buffers themselves are not a metadata value here. |
-| [adapter:48-49](/root/bobby/pool_alpha/quantbt/src/quantbt/backends/financial_wfo_adapter.py:48) | `financial_wfo_request_identity` | String digest; this otherwise easily missed key is necessary to obtain 49 exported result fields. |
+| R:208-215 | `financial_observation_schema` | Int after requested original observation history validation ([history:265-282](../../../src/quantbt/backends/financial_observations.py#L265)). The history/native buffers themselves are not a metadata value here. |
+| [adapter:48-49](../../../src/quantbt/backends/financial_wfo_adapter.py#L48) | `financial_wfo_request_identity` | String digest; this otherwise easily missed key is necessary to obtain 49 exported result fields. |
 | F:98-107 | `financial_wfo_economics_id`, `financial_wfo_source_signature`, `wfo_execution_window` | Two string digests; window mapping schema/route/diagnostic_account/account_role/final_stitch/closing_decision_policy strings and opening_at_ns/closing_at_ns/first_permitted_action_at_ns/financial_replays ints. No window/provider object in this metadata value. |
 
 The result union above is 18 replay keys, 26 net order additions, observation
@@ -224,7 +224,7 @@ records, not a recursive result/native object traversal. Both are excluded from
 `public_result_metadata`, not lost.
 
 `Decimal` is used inside Carry input validation/tick conversion
-([inputs:3,42,51](/root/bobby/pool_alpha/quantbt/examples/_q121_carry_inputs.py:3));
+([inputs:3,42,51](../../../examples/_q121_carry_inputs.py#L3));
 these computations do not produce Decimal metadata leaves on the literal route.
 The definitions' annotations alone would not enforce that for an arbitrary caller;
 the actual constructors are the relevant evidence here.
@@ -239,18 +239,18 @@ and S:313-376 captures original per-fold stages before final export.
 | Fields / producer | Types / path |
 |---|---|
 | `schema`, `config_digest`, `account_authority`, `observer_account_scope` | Strings. |
-| `config` | `asdict(MetaSelectionConfig)`: mode/learner/native_batch_policy/schema_version strings; lambda_reg/q_hat_floor/tie_tolerance/reporting_lag_seconds floats; min_matured_origins/max_folds ints; label_observer/full_ranking bools. [config:14-27](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/meta_selection/config.py:14). No learner object. Active policy is validated by coordinator:46-49. |
+| `config` | `asdict(MetaSelectionConfig)`: mode/learner/native_batch_policy/schema_version strings; lambda_reg/q_hat_floor/tie_tolerance/reporting_lag_seconds floats; min_matured_origins/max_folds ints; label_observer/full_ranking bools. [config:14-27](../../../src/quantbt/optimization/meta_selection/config.py#L14). No learner object. Active policy is validated by coordinator:46-49. |
 | `elapsed_seconds`, `observer_attempts`, `observer_failures` | String->float timing mapping and ints. |
 | `current_outer_oos_used_for_selection`, `past_matured_forward_used_for_selection`, `meta_proposal_uses_past_matured_forward` | Bools, even when all false. |
 | `witness_reuse` | Null here (`FinancialWfoEndpointScorerV1._meta_witness=None`); otherwise telemetry mapping, not witness object. |
-| `domain_adapter` | Mapping from [base:61-73,113-115](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/meta_selection/domains/base.py:61), [financial:62-67](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/meta_selection/domains/financial.py:62): schema/domain/input kind/scope/authority/status strings, numeric stats, bools, market_binding portable `wire` mapping/null. Retained closed telemetry may be updated by close, not an adapter object. |
+| `domain_adapter` | Mapping from [base:61-73,113-115](../../../src/quantbt/optimization/meta_selection/domains/base.py#L61), [financial:62-67](../../../src/quantbt/optimization/meta_selection/domains/financial.py#L62): schema/domain/input kind/scope/authority/status strings, numeric stats, bools, market_binding portable `wire` mapping/null. Retained closed telemetry may be updated by close, not an adapter object. |
 | `records` (M:297-342,417-427) | tuple[dict]; fold/study/seed/count/trial IDs ints, IDs/policies/reasons/clock fields strings, explicit selection flags bools, raw metrics/objectives float/null, parameter and native_selection_reason mappings, training_revision_ids tuple[str], proposal dataclass, numeric_backend frozen mapping. Observer later adds revision ID, availability ISO time/count fields. Public table `public_meta_records`, plus original per-fold record in `meta_decisions`/`meta_origins`. |
-| `tasks` | tuple[MetaTask], [records:182-204](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/meta_selection/records.py:182). Contains CompatibilityFamily string fields, timestamps, resolved seed, CandidateISRecord tuple, roles, provenance mappings. CandidateISRecord contains numeric params/objective/trial ID, MetricObservation, resolved Timestamp, optional IS features mapping (records:147-156). MetricObservation fields (records:76-91) are OutcomeStatus enum, float/int/null, strings and aware Timestamp. PV declares every field recursively into `public_meta_tasks`; no domain/evaluator/account object is a declared field. |
-| `snapshots` | tuple[HistorySnapshot], [history:191-199](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/meta_selection/history.py:191): family string; permission tuples[str]; information_as_of Timestamp; revisions tuple[SealedTaskRevision]; optional snapshot_order int/null. Published as `public_meta_snapshots` with one complete snapshot per chunk and separately captured `meta_snapshots`. A snapshot can contain all matured prior revisions; one-row paging is not a bound on it. |
-| `observed_revisions` | tuple[SealedTaskRevision], history:35-43: MetaTask, FrozenLabelPanel, outcomes tuple[CandidateForwardRecord], revision_available_at Timestamp, parent_revision_id/correction_reason str/null, publication_order int/null, verification str. Panel [panel:14-23](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/meta_selection/panel.py:14) contains IDs/member tuples/role-pair tuples, sealed Timestamp, cap int, policy str. Forward record (records:319-325) contains IDs, MetricObservation, Timestamp/null, reporting_lag_seconds float, publication_order int/null. `public_meta_observed_revisions` and original `meta_origins`, plus original retention chunks. |
-| `models` | dict[str,MetaModelArtifact], [model:145-169](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/meta_selection/model.py:145). **Actual Ridge artifact differs from authored ndarray model.** family/snapshot/basis/clock IDs str, three Timestamp clocks; history_permissions/schema/scaler/diagnostics/backend frozen string-key mappings; revision_references/fit_row_references tuple records; origin_count int; settings RidgeSettings and numeric_limits NumericLimits dataclasses; coefficients/reference_b tuple[float], reference_gram tuple[tuple[float]]. Scaler arrays become lists in scaler_payload (model:129-142), then frozen portable tuples. `public_meta_models` uses PV dataclass declaration, while `meta_models` stores original `dumps_model` JSON str (S:331-339). No fitted estimator/solver/runtime object is exposed. |
+| `tasks` | tuple[MetaTask], [records:182-204](../../../src/quantbt/optimization/meta_selection/records.py#L182). Contains CompatibilityFamily string fields, timestamps, resolved seed, CandidateISRecord tuple, roles, provenance mappings. CandidateISRecord contains numeric params/objective/trial ID, MetricObservation, resolved Timestamp, optional IS features mapping (records:147-156). MetricObservation fields (records:76-91) are OutcomeStatus enum, float/int/null, strings and aware Timestamp. PV declares every field recursively into `public_meta_tasks`; no domain/evaluator/account object is a declared field. |
+| `snapshots` | tuple[HistorySnapshot], [history:191-199](../../../src/quantbt/optimization/meta_selection/history.py#L191): family string; permission tuples[str]; information_as_of Timestamp; revisions tuple[SealedTaskRevision]; optional snapshot_order int/null. Published as `public_meta_snapshots` with one complete snapshot per chunk and separately captured `meta_snapshots`. A snapshot can contain all matured prior revisions; one-row paging is not a bound on it. |
+| `observed_revisions` | tuple[SealedTaskRevision], history:35-43: MetaTask, FrozenLabelPanel, outcomes tuple[CandidateForwardRecord], revision_available_at Timestamp, parent_revision_id/correction_reason str/null, publication_order int/null, verification str. Panel [panel:14-23](../../../src/quantbt/optimization/meta_selection/panel.py#L14) contains IDs/member tuples/role-pair tuples, sealed Timestamp, cap int, policy str. Forward record (records:319-325) contains IDs, MetricObservation, Timestamp/null, reporting_lag_seconds float, publication_order int/null. `public_meta_observed_revisions` and original `meta_origins`, plus original retention chunks. |
+| `models` | dict[str,MetaModelArtifact], [model:145-169](../../../src/quantbt/optimization/meta_selection/model.py#L145). **Actual Ridge artifact differs from authored ndarray model.** family/snapshot/basis/clock IDs str, three Timestamp clocks; history_permissions/schema/scaler/diagnostics/backend frozen string-key mappings; revision_references/fit_row_references tuple records; origin_count int; settings RidgeSettings and numeric_limits NumericLimits dataclasses; coefficients/reference_b tuple[float], reference_gram tuple[tuple[float]]. Scaler arrays become lists in scaler_payload (model:129-142), then frozen portable tuples. `public_meta_models` uses PV dataclass declaration, while `meta_models` stores original `dumps_model` JSON str (S:331-339). No fitted estimator/solver/runtime object is exposed. |
 
-Proposal type [selection:17-39](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/meta_selection/selection.py:17)
+Proposal type [selection:17-39](../../../src/quantbt/optimization/meta_selection/selection.py#L17)
 is `MetaSelectionDecision`: IDs/clock_mode/mode/status strings or nullable IDs;
 proposed_params/guard/numeric frozen mappings; information_as_of,
 decision_sealed_at, ready_at Timestamp; fit_completed_at Timestamp/null;
@@ -268,9 +268,9 @@ For completeness, the `records` mapping's concrete same-type field groups are:
 | 310-314,321 | `native_selected_params`, `selected_params`, `native_selection_reason`, `native_objective`, `native_raw_is_sharpe` | First three portable string-key mappings; objective float; raw Sharpe float/null. |
 | 323-329,333-335 | `information_as_of`, `search_completed_at`, `fit_completed_at`, `decision_sealed_at`, `ready_at`, `effective_at`, `wall_generated_at`, `training_revision_ids` | ISO timestamp strings (fit_completed_at can be null); revision IDs tuple[str]. These record clocks have already gone through `wire`, unlike raw dataclass clocks. |
 | 341-342,353-356 | `proposal`, `numeric_backend`, `panel_id`, `panel_members`, `panel_extra_union_members` | Decision dataclass, portable frozen mapping, str, tuple[str], tuple[str]. Nested-Mode1 sidecar additions are inactive. |
-| 417-420 | `observer_revision_id`, `observer_label_available_at`, `observer_evaluations`, `observer_seconds`, `observer_lifecycle`, `observer_reset_accounts` | str, ISO timestamp str, int, float, tuple[dict] of the same lifecycle record family as strategy_lifecycle_table, bool. [observer evaluator:74-114](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/meta_selection/domains/execution.py:74) returns the auxiliary lifecycle ledger, not account/result objects. |
+| 417-420 | `observer_revision_id`, `observer_label_available_at`, `observer_evaluations`, `observer_seconds`, `observer_lifecycle`, `observer_reset_accounts` | str, ISO timestamp str, int, float, tuple[dict] of the same lifecycle record family as strategy_lifecycle_table, bool. [observer evaluator:74-114](../../../src/quantbt/optimization/meta_selection/domains/execution.py#L74) returns the auxiliary lifecycle ledger, not account/result objects. |
 
-`numeric_backend` ([numerics:359-386](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/meta_selection/numerics.py:359))
+`numeric_backend` ([numerics:359-386](../../../src/quantbt/optimization/meta_selection/numerics.py#L359))
 is `freeze(...)` of requested_backend/fallback_reason/numpy_version/numba strings
 (reason may be null), selected_backend_by_block and dispatch mappings, native
 identity mapping/null, ffi_calls/input_owned_copy_bytes/qualification_calls/
@@ -278,18 +278,18 @@ dispatch_probe_ffi_calls/dispatch_probe_owned_copy_bytes ints,
 dispatch_probe_seconds float, fast_math bool, thread_telemetry and
 exact_work_cache mappings. The last contains identity/lifetime strings and
 maximum_entries/maximum_bytes/retained_bytes/hits/misses/clears ints
-([cache:53-65](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/meta_selection/work_cache.py:53)),
+([cache:53-65](../../../src/quantbt/optimization/meta_selection/work_cache.py#L53)),
 not its retained ndarray entries. Thread telemetry is configured numeric
 counts, observed library string/int/null rows, worker counts/null, basis strings,
 mismatch rows, inspection-limit strings and environment strings/null
-([telemetry:7-47](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/meta_selection/telemetry.py:7)).
+([telemetry:7-47](../../../src/quantbt/optimization/meta_selection/telemetry.py#L7)).
 Those are source type groups, not an observation of this host's libraries.
 RidgeSettings fields (model:18-27) are lambda_reg/epsilon/tie_tolerance floats,
 min_matured_origins int and version/policy strings; NumericLimits
 (numerics:18-24) contains five floats plus max_workspace_bytes int.
 
 The portable `wire`/`freeze` boundary
-([common:34-98](/root/bobby/pool_alpha/quantbt/src/quantbt/optimization/meta_selection/common.py:34))
+([common:34-98](../../../src/quantbt/optimization/meta_selection/common.py#L34))
 rejects nonportable/nonfinite values in frozen mappings and converts NumPy
 scalars. This is useful producer evidence, **not** proof that PV's distinct
 dataclass/enum/type declaration and maximum nesting match every actual mature
@@ -313,7 +313,7 @@ Series. Its base fields are route/index/intent/session/commands/strategy_factory
 parts/schema; financial fields are provider/params/source_signature/interval_ns.
 For Carry: strings, UTC DatetimeIndex, null intent/session/strategy_factory,
 empty commands, 28 child windows, provider, numeric mapping, string digest, int.
-[window:22-60](/root/bobby/pool_alpha/quantbt/src/quantbt/financial_wfo.py:22)
+[window:22-60](../../../src/quantbt/financial_wfo.py#L22)
 rejects legacy callable/window payload mixing. The provider's **build callable
 is real**, with captured facts; IT:80-88 explicitly replaces it by source
 identity/scope. Calling PV directly on that provider would leave a function and
@@ -326,14 +326,14 @@ All entries are **source inspection only**, not new PASS claims.
 
 | ID | Existing test source | What it demonstrates / limit |
 |---|---|---|
-| T1 | [perf audit:404-452](/root/bobby/pool_alpha/quantbt/tests/test_perf_06_research_audit.py:404) | Exact Timestamp/nextafter float/NaN/nested tuple/range roundtrip, string dictionary order, immutable buffers, rejection of opaque object. Does not test PV on every pandas dtype or actual Carry metadata. |
-| T2 | [field chunks:135-219,279-327](/root/bobby/pool_alpha/quantbt/tests/q12116/test_carry167_metadata_field_chunks.py:135) | One-field flush ordering, null/empty/false/zero distinction, numeric ndarray dtype/shape/bytes (endian, strided, empty, 0-D, NaN payload), real archive exhaustive readback for authored rows. Not a base85/config22 result roster test. |
-| T3 | [provenance:454-482,849-868](/root/bobby/pool_alpha/quantbt/tests/q12116/test_carry167_study_provenance.py:454) | Default PV + columnar roundtrip for mixed int/string mapping keys, DataFrame, column/index names, UTC DatetimeIndex, nullable Int64/pd.NA, python StringDtype/pd.NA, float -0.0/NaN, attrs and duplicate-label flag. No specific assertion for every real lifecycle/selection/fold/trial table schema; categorical/MultiIndex/Period/Interval/tz variants are not established by these assertions. |
-| T4 | [provenance:404-482](/root/bobby/pool_alpha/quantbt/tests/q12116/test_carry167_study_provenance.py:404) | All declared fake WFO/fold fields including init=False additions, typed references, full audit chunk roster/manifests and future metadata fields. Much of this harness uses injected `project()` (lines 34-48), **not default PV**. Only explicit default-sink assertions at 475-482 transfer to production projection. |
-| T5 | [supplement:148-178,287-300](/root/bobby/pool_alpha/quantbt/tests/q12116/test_carry167_score_supplement.py:148) | Primitive ndarray/NumPy scalar/dtype byte preservation and declared special records; unsupported masked/object/structured cases rejected in that codec. Not blanket support by PV for every object-array element or pandas extension dtype. |
-| T6 | [whole fixture:185-284](/root/bobby/pool_alpha/quantbt/tests/q12116/carry167_whole_metadata_fixture.py:185), [whole tests:18-73,85-99,125-169](/root/bobby/pool_alpha/quantbt/tests/q12116/test_carry167_whole_metadata.py:18) | Authored original WalkForwardResult/Fold/FinancialWfoWindow/provider shapes; bounded lineage/work and nested-column byte wrapping. Fixture substitutes custom Decision/Model/Snapshot and fake Artifact; public fixture has only 8/2 exported metadata fields. Cannot certify production MetaModelArtifact or HistorySnapshot through the full export. |
-| T7 | [Ridge:396-424](/root/bobby/pool_alpha/quantbt/tests/meta_selection/test_qms04_ridge.py:396), [history:628-656](/root/bobby/pool_alpha/quantbt/tests/meta_selection/test_qms03_history.py:628) | Actual production model/decision bundle roundtrip and revision/retention roundtrip with identity/witness policy. Different codecs from public PV; Ridge's `trained` fixture fits, so it is not a zero-fit preflight to rerun as-is. |
-| T8 | [provenance:222-310,871-881](/root/bobby/pool_alpha/quantbt/tests/q12116/test_carry167_study_provenance.py:222), [field chunks:222-238](/root/bobby/pool_alpha/quantbt/tests/q12116/test_carry167_metadata_field_chunks.py:222) | Poisoned sink/prefix preservation and actual tap refusing injected serializer/clock. No early full actual field/type validation is added by those guards. |
+| T1 | [perf audit:404-452](../../../tests/test_perf_06_research_audit.py#L404) | Exact Timestamp/nextafter float/NaN/nested tuple/range roundtrip, string dictionary order, immutable buffers, rejection of opaque object. Does not test PV on every pandas dtype or actual Carry metadata. |
+| T2 | [field chunks:135-219,279-327](../../../tests/q12116/test_carry167_metadata_field_chunks.py#L135) | One-field flush ordering, null/empty/false/zero distinction, numeric ndarray dtype/shape/bytes (endian, strided, empty, 0-D, NaN payload), real archive exhaustive readback for authored rows. Not a base85/config22 result roster test. |
+| T3 | [provenance:454-482,849-868](../../../tests/q12116/test_carry167_study_provenance.py#L454) | Default PV + columnar roundtrip for mixed int/string mapping keys, DataFrame, column/index names, UTC DatetimeIndex, nullable Int64/pd.NA, python StringDtype/pd.NA, float -0.0/NaN, attrs and duplicate-label flag. No specific assertion for every real lifecycle/selection/fold/trial table schema; categorical/MultiIndex/Period/Interval/tz variants are not established by these assertions. |
+| T4 | [provenance:404-482](../../../tests/q12116/test_carry167_study_provenance.py#L404) | All declared fake WFO/fold fields including init=False additions, typed references, full audit chunk roster/manifests and future metadata fields. Much of this harness uses injected `project()` (lines 34-48), **not default PV**. Only explicit default-sink assertions at 475-482 transfer to production projection. |
+| T5 | [supplement:148-178,287-300](../../../tests/q12116/test_carry167_score_supplement.py#L148) | Primitive ndarray/NumPy scalar/dtype byte preservation and declared special records; unsupported masked/object/structured cases rejected in that codec. Not blanket support by PV for every object-array element or pandas extension dtype. |
+| T6 | [whole fixture:185-284](../../../tests/q12116/carry167_whole_metadata_fixture.py#L185), [whole tests:18-73,85-99,125-169](../../../tests/q12116/test_carry167_whole_metadata.py#L18) | Authored original WalkForwardResult/Fold/FinancialWfoWindow/provider shapes; bounded lineage/work and nested-column byte wrapping. Fixture substitutes custom Decision/Model/Snapshot and fake Artifact; public fixture has only 8/2 exported metadata fields. Cannot certify production MetaModelArtifact or HistorySnapshot through the full export. |
+| T7 | [Ridge:396-424](../../../tests/meta_selection/test_qms04_ridge.py#L396), [history:628-656](../../../tests/meta_selection/test_qms03_history.py#L628) | Actual production model/decision bundle roundtrip and revision/retention roundtrip with identity/witness policy. Different codecs from public PV; Ridge's `trained` fixture fits, so it is not a zero-fit preflight to rerun as-is. |
+| T8 | [provenance:222-310,871-881](../../../tests/q12116/test_carry167_study_provenance.py#L222), [field chunks:222-238](../../../tests/q12116/test_carry167_metadata_field_chunks.py#L222) | Poisoned sink/prefix preservation and actual tap refusing injected serializer/clock. No early full actual field/type validation is added by those guards. |
 
 ## Unresolved And Smallest Preflight
 
@@ -356,7 +356,7 @@ the actual projected values.
    or custom pandas extension scalar objects. IT only specially adapts the
    declared financial provider callable; other callables survive until CC
    rejects. `_assembly_params` permits frozensets and deep-copies arbitrary
-   leaves ([assembly:123-134](/root/bobby/pool_alpha/quantbt/src/quantbt/wfo_execution.py:123));
+   leaves ([assembly:123-134](../../../src/quantbt/wfo_execution.py#L123));
    those are not generic serializer support. None is demonstrated as an actual
    unsupported leaf here: numeric Carry ranges, constructor unit strings and
    no hook narrow the real exposure. Arbitrary incoming config/assembly params,

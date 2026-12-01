@@ -26,8 +26,8 @@ requires its run. Parquet also needs an environment with `pyarrow`,
 whose retained wheel contains about 150 MiB uncompressed. Q121 /95
 still requires the producer handoff.
 [Prior cleanup](ri-disk-maintenance-2026-11-29.md) ·
-[Exact file inventory](../../../upgrade/private/ri/RI-12/disk-maintenance-build-copies-2026-11-29/inventory.json) ·
-[Machine receipt](../../../upgrade/private/ri/RI-12/disk-maintenance-build-copies-2026-11-29/receipt.json)
+Exact file inventory (`upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/disk-maintenance-build-copies-2026-11-29/inventory.json`) ·
+Machine receipt (`upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/disk-maintenance-build-copies-2026-11-29/receipt.json`)
 
 Machine receipt SHA-256
 `9325cc6945a444e885f7ea53fee853dc267fa67bdbc3e40ada33c6f208bee989`.

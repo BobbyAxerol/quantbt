@@ -3,16 +3,16 @@
 Status: **REVIEW_COMPLETE / FINAL_LOCAL_CANDIDATE_QUALIFICATION_PENDING**.
 
 This handoff creates only this file and
-[issue_resolution_register.json](/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/issue_resolution_register.json).
+[issue_resolution_register.json](issue_resolution_register.json).
 No tests, builds, project imports, network calls, private-alpha studies or commits
 were performed by this review. JSON inventory, local file reads and read-only
 SHA-256 comparisons are not new execution receipts.
 
 ## Authority And Candidate
 
-Read [AGENTS.md](/root/bobby/pool_alpha/quantbt/AGENTS.md), the [unified Q121-16 plan](/root/bobby/pool_alpha/quantbt/upgrade/implement.md),
-[guide Q121-16.A-I and chapters 37-44](/root/bobby/pool_alpha/quantbt/upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md), its acceptance registers and
-35.8/43.4 exit gates, and the [current local registration](/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/registration.md).
+Read [AGENTS.md](../../../AGENTS.md), the [unified Q121-16 plan](../../../upgrade/implement.md),
+[guide Q121-16.A-I and chapters 37-44](../../../upgrade/QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md), its acceptance registers and
+35.8/43.4 exit gates, and the [current local registration](registration.md).
 Current owner instructions authorize this bounded docs lane; the parent owns
 the separately registered exact local builds and consumers.
 
@@ -43,7 +43,7 @@ The shared checkout changed in the parent lane during review. This is a
 non-atomic source snapshot, not a clean final-candidate freeze; per-file hashes
 in the register identify reviewed bytes. Concurrent changes were not edited.
 
-All **31** members of [Q121-15's narrow production scope](/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-15/source_authority_changes_v4.json)
+All **31** members of [Q121-15's narrow production scope](../q121-15/source_authority_changes_v4.json)
 match their retained hashes. Comparing 1,427 source/test/build inputs in the old
 `public-final-source-v5/source-pins.json` finds nine changed pins:
 `pyproject.toml`, `rust/Cargo.lock`,
@@ -67,13 +67,13 @@ Follow-up snapshot: **2026-11-07T14:03:23.627Z**. These are retained parent rece
 not tests/builds run by this reviewer.
 
 - Native 0.4.4 offline local producer: **PASS**, at
-  [native-build-v1/receipt.json](/root/bobby/pool_alpha/quantbt/.maturin/q121-16/attempt-001/native-build-v1/receipt.json).
+  native-build-v1/receipt.json (`.maturin/q121-16/attempt-001/native-build-v1/receipt.json`).
 - Corrected core v3 wheel/sdist/sdist-wheel producer: **PASS**, with 467 source
   files, no private members and source/package metadata comparison, at
-  [core-artifacts-v3.json](/root/bobby/pool_alpha/quantbt/.maturin/q121-16/attempt-001/core-artifacts-v3.json).
+  core-artifacts-v3.json (`.maturin/q121-16/attempt-001/core-artifacts-v3.json`).
   Exact artifact digests are pinned in the JSON register.
 - Independent/source/harness controls: **42 PASS, 0 failure, 0 skip**, at
-  [independent-challenge-green/receipt.json](/root/bobby/pool_alpha/quantbt/.maturin/q121-16/attempt-001/independent-challenge-green/receipt.json).
+  independent-challenge-green/receipt.json (`.maturin/q121-16/attempt-001/independent-challenge-green/receipt.json`).
   The red witness remains **36 cases / 3 failures / FAIL_RETAINED**.
 - A genuine later reporting defect was reproduced: positive finite unit NAV
   1e200 to 1e-200 has a quotient that underflows to zero. The narrow
@@ -125,17 +125,17 @@ values and hashed evidence are in the JSON. No issue was newly reproduced here.
 | #41 | Root portfolio review and phase41 institutional tests cover fees, reversal turnover, post-cost admission, causal risk-parity and masks. Q121-01 selected receipt has four passing cases/44 deselections. | Preserve closed export state. Current test definitions and mature portfolio meta-selection do not prove every root accounting regression executed. Comment body was not supplied/reviewed. |
 
 Primary retained successors:
-[Q121-12 late-entitlement qualification](/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-12/late_entitlement_qualification.json),
-[current family coverage](/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-12/acceptance_coverage_matrix-current.json),
-[Q121-13 qualification](/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-13/local_qualification.json),
-[Q121-14 qualification](/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-14/local_qualification.json) and
-[Q121-15 reconciliation overlay](/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-15/acceptance_coverage.json).
+[Q121-12 late-entitlement qualification](../q121-12/late_entitlement_qualification.json),
+[current family coverage](../q121-12/acceptance_coverage_matrix-current.json),
+[Q121-13 qualification](../q121-13/local_qualification.json),
+[Q121-14 qualification](../q121-14/local_qualification.json) and
+[Q121-15 reconciliation overlay](../q121-15/acceptance_coverage.json).
 `reporting-regression-current` remains a failed parent command even where named
 APF cases passed. Historical source locks, skips and deselections are preserved.
 
 ## Requirement Inventory
 
-[The frozen register](/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-01/evidence/acceptance_coverage_matrix.json) contains **310 unique records**,
+[The frozen register](../q121-01/evidence/acceptance_coverage_matrix.json) contains **310 unique records**,
 not 310 tests passed: **230 inherited + 80 supplemental**, with **96 work
 packages**. All 310 baseline rows and their three axes retain historical
 `NOT_RUN`; that is a planning snapshot, not a statement that later tests did
@@ -165,7 +165,7 @@ reruns; explicit profile exclusions require rationale/owner disposition.
 ## Five Manifests
 
 The five baseline files live in
-[Q121-01 evidence](/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-01/evidence).
+[Q121-01 evidence](../q121-01/evidence).
 They are retained planning/source artifacts, with successor references below
 and exact hashes in the JSON; no old manifest is rewritten.
 
