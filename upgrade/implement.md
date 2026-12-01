@@ -71542,6 +71542,19 @@ paths and leaves zero scratch. Owner-wide custody remains with Q121.
 [Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-136.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-136.json)
 
+<a id="ri-full-closure-p12-installed-modeled-working-orders-136"></a>
+**Phase 12 /136 installed reader and modeled working-owner ingress.**
+Steps 56–57 qualify `a7b995c02149` on Q121 `b6454b9`.
+The 285-case source and two-wheel rosters share 53 fixture digests.
+Forty pairs preserve inherited ingress and add 48 admitted
+working requests, 48 predecessor refusals and 20 scope refusals
+before dispatch. The 120 bare expiry-component findings stay open,
+including 12 on the two nearest native generations. Q121 owns
+expiry guard adoption. The exact OMA tuple retains its own scope.
+Cleanup rehashes 182 inputs and leaves no scratch.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-working-orders-136.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-working-orders-136.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
