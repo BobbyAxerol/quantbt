@@ -6868,6 +6868,162 @@
         "cleanup.scratch": 0,
         "cleanup.mounts_inactive": true
       }
+    },
+    "q121-125-ri-settlement-dispatch-handoff": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-handoff-settlement-dispatch-order-125.json",
+      "receipt_sha256": "a5da089231a0f66bf732a25614ff363fc143cd459eae0b78e7cd7ccb295dd888",
+      "receipt_commit": "fb62e40ef8dd0ea0c5c66807e0ea42a7cf30f5a7",
+      "source_artifact_pins": {
+        "q121": "557fcfb5f9346939ae873a1432b8161952aeb3b3",
+        "elf": "0d59235c1207fd556ec77f95797ec01e2202072afd7b8cb245ba23997565a7e3"
+      },
+      "path": "Authenticated settlement dispatch and signed retained correction",
+      "contract_profile": "Q121 V6 scoped same-timestamp correction and payment",
+      "data_role": "Reused exact core, new native and known cold receipts",
+      "oracle": "Verify retained signed payments and rejection of overpayment by both margin laws.",
+      "observed": "New native owns dispatch order. The exact accepted producer core and existing capabilities carry forward.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "LOCAL_PRODUCER_HANDOFF_AUTHENTICATED",
+        "tests.focused.passed": 8,
+        "tests.direct-wheel.passed": 169,
+        "owner_retained_count": 83,
+        "stored_packets": 6,
+        "rust_passed": 1095,
+        "rust_ignored": 12,
+        "capability_inherited": true,
+        "runtime_overpayment.isolated-receivable.status": "REJECTED",
+        "runtime_overpayment.pooled-payable.status": "REJECTED",
+        "new_financial_executions": 0,
+        "new_restore_executions": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch": 0
+      }
+    },
+    "q121-125-ri-custody-overlay": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-125.json",
+      "receipt_sha256": "312a223a3608e76e3e278a7d78f59794be0d2ba6780858ce98d302fa4307e0d0",
+      "receipt_commit": "f302d108ae1b0c214962bc6c7dd236ca8ca7da13",
+      "source_artifact_pins": {
+        "q121": "557fcfb5f9346939ae873a1432b8161952aeb3b3",
+        "sealed_index_through": "0019d3d6c7cd5f858a13958c89cd5259a2b1a8fa",
+        "projected_sha256": "97bba7eb2641567a91e7a96798abd974c05ce29e5af03e1c6431ea1de5097a71"
+      },
+      "path": "Scoped RI metadata projection over an exact sealed producer index",
+      "contract_profile": "Two tooling bridges, owner retained map and owned Git plan hunk",
+      "data_role": "Authorized digest metadata",
+      "oracle": "Project into the prior index without touching any known original gap.",
+      "observed": "The RI projection verifies 542,469 path/digest bindings. Producer-wide continuity stays open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_RI_CUSTODY_PROJECTION_OWNER_WIDE_INDEX_OPEN",
+        "index_paths": 542469,
+        "owner_wide_index_open": true,
+        "owner_sealed_retained_entries": 83,
+        "overlay_events": {
+          "added": 73,
+          "changed": 18,
+          "removed": 0
+        },
+        "missing_paths": 15988,
+        "changed_paths": 3,
+        "events_on_known_gaps": 0,
+        "external_payload_reads": 0,
+        "alias_payload_reads": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch": 0
+      }
+    },
+    "ri-124-crossfit-finite-domain-source": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p06-crossfit-finite-domain-124.json",
+      "receipt_sha256": "c6795b0a43a23ca742c7edda6321d53c66822410aabdfa2c8c1d7f9672a71788",
+      "receipt_commit": "55a5aa861e107a52ee3dd2583ea36c78059a0f3d",
+      "source_artifact_pins": {
+        "q121": "0019d3d6c7cd5f858a13958c89cd5259a2b1a8fa",
+        "ri": "55a5aa861e107a52ee3dd2583ea36c78059a0f3d"
+      },
+      "path": "Finite signed gaps and exact exceptional ranking at source",
+      "contract_profile": "Frozen v1 and v2 read-only cross-fit",
+      "data_role": "Literal synthetic chronological outcomes",
+      "oracle": "Training sum overflow preserves ranking and frozen ties. Paired means stay finite and a single overflow is typed.",
+      "observed": "Both deletion sensitivity ranges and existing calibrated bytes remain exact in their scopes.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "LOCAL_SOURCE_PASS",
+        "regression.red": 4,
+        "regression.green": 83,
+        "controls.single_split_mean": 1e+308,
+        "controls.multiblock_mean": 3.333333333333333e+307,
+        "controls.fixed_fit_range": [
+          0.0625,
+          5e+307
+        ],
+        "controls.refit_range": [
+          0.0625,
+          5e+307
+        ],
+        "controls.matched_origins": 6,
+        "controls.training_winner": "base",
+        "controls.unrepresentable_origin": "EVIDENCE_ERROR",
+        "financial_executions": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch_entries_remaining": 0
+      }
+    },
+    "q121-125-ri-installed-settlement-and-crossfit": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-settlement-dispatch-crossfit-125.json",
+      "receipt_sha256": "6317851c8f632e9daaa2b284280ff67d66f088728328b804bf1b1c06ec329997",
+      "receipt_commit": "72f25758988e7567dad5c91d8dff203c3f060430",
+      "source_artifact_pins": {
+        "q121": "557fcfb5f9346939ae873a1432b8161952aeb3b3",
+        "candidate": "b80e3206e5d70e614289f93f2ef0907aa2ee98f7",
+        "core_wheel_sha256": "11a4d6d5dfecc46044193229f6967324945587b98d163e2857769be6f62e83cd"
+      },
+      "path": "Exact installed cross-fit numeric source and returned Q121 capabilities",
+      "contract_profile": "Source, both offline wheels and ten native generations",
+      "data_role": "Synthetic retained readers and pre-dispatch capability probes",
+      "oracle": "Carry 238 reader controls and add four finite-domain cases, retaining old calibration bytes.",
+      "observed": "All twenty native pairings reverify negotiation. Expiry-component authority and producer-wide custody remain open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_125_SETTLEMENT_DISPATCH_AND_CROSSFIT_INSTALLED_OPEN_GATES",
+        "reader_cases_per_role": 242,
+        "prior_reader_cases_per_role": 238,
+        "new_crossfit_cases": 4,
+        "fixture_files": 47,
+        "pre_session_decisions": {
+          "ACCEPTED": 1068,
+          "MISSING_NATIVE_CAPABILITY": 12
+        },
+        "correction_boundary_decisions": {
+          "ACCEPTED": 26,
+          "MISSING_NATIVE_CAPABILITY": 14
+        },
+        "completed_boundary_decisions": {
+          "ACCEPTED": 24,
+          "MISSING_NATIVE_CAPABILITY": 16
+        },
+        "completed_adapter_profile_decisions": {
+          "ADMITTED_BEFORE_FACTORY": 20,
+          "MISSING_NATIVE_CAPABILITY": 4
+        },
+        "authority_preflight_counts": {
+          "component.ACCEPTED_WITHOUT_AUTHORITY": 60,
+          "component.REFUSED": 20,
+          "mapping.REFUSED": 80,
+          "product.REFUSED": 80,
+          "typed.REFUSED": 80
+        },
+        "authority_preflight_open.owner": "Q121",
+        "current_and_predecessor_invalid_expiry_component_admissions": 12,
+        "custody_index_paths": 542469,
+        "owner_wide_index_open": true,
+        "new_financial_executions": 0,
+        "new_restore_executions": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch": 0,
+        "cleanup.mounts_inactive": true
+      }
     }
   },
   "requirements": [
@@ -9875,7 +10031,9 @@
         "q121-123-ri-detached-correction-handoff",
         "q121-123-ri-custody",
         "q121-124-ri-completed-correction-handoff",
-        "q121-124-ri-custody"
+        "q121-124-ri-custody",
+        "q121-125-ri-settlement-dispatch-handoff",
+        "q121-125-ri-custody-overlay"
       ],
       "open_items": {
         "owners": [
@@ -11209,7 +11367,9 @@
         "q121-123-ri-detached-correction-handoff",
         "q121-123-ri-installed-detached-correction",
         "q121-124-ri-completed-correction-handoff",
-        "q121-124-ri-installed-completed-correction"
+        "q121-124-ri-installed-completed-correction",
+        "q121-125-ri-settlement-dispatch-handoff",
+        "q121-125-ri-installed-settlement-and-crossfit"
       ],
       "open_items": {
         "owners": [
@@ -11838,7 +11998,9 @@
         "q121-112-ri-installed",
         "ri-114-registered-crossfit-calibration",
         "q121-115-ri-installed",
-        "q121-116-ri-installed"
+        "q121-116-ri-installed",
+        "ri-124-crossfit-finite-domain-source",
+        "q121-125-ri-installed-settlement-and-crossfit"
       ],
       "open_items": {
         "owners": [
@@ -13051,7 +13213,9 @@
         "q121-123-ri-detached-correction-handoff",
         "q121-123-ri-installed-detached-correction",
         "q121-124-ri-completed-correction-handoff",
-        "q121-124-ri-installed-completed-correction"
+        "q121-124-ri-installed-completed-correction",
+        "q121-125-ri-settlement-dispatch-handoff",
+        "q121-125-ri-installed-settlement-and-crossfit"
       ],
       "open_items": {
         "owners": [
@@ -13669,7 +13833,8 @@
         "q121-122-ri-installed-working-orders-and-unitization",
         "ri-122-crossfit-egress-installed",
         "q121-123-ri-installed-detached-correction",
-        "q121-124-ri-installed-completed-correction"
+        "q121-124-ri-installed-completed-correction",
+        "q121-125-ri-installed-settlement-and-crossfit"
       ],
       "open_items": {
         "owners": [
