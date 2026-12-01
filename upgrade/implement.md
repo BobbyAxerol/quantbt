@@ -70792,6 +70792,16 @@ installed checks.
 [Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-direct-corrections-128.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-direct-corrections-128.json)
 
+<a id="ri-full-closure-p02-custody-retained-projection-128"></a>
+**Phase 2 /128 retained custody projection.** Steps 9–10 reverify
+542,758 predecessor paths. The /128 owned layer adds 134 paths and
+changes 20 with zero removals, yielding 542,892 paths. All 144 pins
+are verified with zero scratch. Original gap paths and digests are
+unchanged. Producer-wide publication remains open after /124 and
+original recovery remains with the custodians.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-128.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-128.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
