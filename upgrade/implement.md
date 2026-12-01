@@ -71623,6 +71623,19 @@ and leaves zero scratch. All release and holdout gates remain open.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-placement-137.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-placement-137.json)
 
+<a id="ri-full-closure-p12-review-register-137-modeled-placement"></a>
+**Phase 12 /137 delivery register.** Step 58 binds /137 placement,
+custody, dossier streaming and exact installed ingress. The 216 guide
+rows have 285 receipts and 2,708 exact assertions. The 29 guide modules
+and 47 definitions preserve /136 source and wheel identities. Three
+reader symbols bind the phase 9 streaming change. The 210 scoped and
+six unestablished rows retain their dispositions. All 29 signoffs and
+ten RI-F bindings remain open. Zero independent looks. Cleanup rehashes
+307 paths and leaves no scratch. Q121 `/138` `fac95c0` was recorded at
+review as the next producer checkpoint. The scoped RI tuple is /137.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-137-modeled-placement.json) ·
+[Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
+
 **Phase 1 parallel handoff refresh.** Compared commit messages, working
 diffs, detailed guides and unified plans at Q121 `/137` `fb8e8ba`, RI
 `7bc2420` and OMA `0431672`. Q121 and RI have zero textual conflicts.
@@ -71663,7 +71676,7 @@ axes. All 29 final-release signoffs are open. Approval of this sequence
 admits coordination and the scoped local work. The presently gated
 operations are submitted when their exact prerequisites are ready.
 [Current matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
-[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-136-modeled-working-orders.json)
+[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-137-modeled-placement.json)
 
 ##### Approval and evidence checkpoint
 
