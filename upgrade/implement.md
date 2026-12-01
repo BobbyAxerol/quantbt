@@ -76099,3 +76099,14 @@ ordered file inventory and passes its 17 regression cases. Production
 runtime and package inputs remain equivalent to the executed source.
 Rustfmt, strict Clippy and mandatory owner evidence remain open.
 [Pre-CI gates and ownership](../docs/upgrades/CONVERGENCE_ACCEPTANCE.md#chuẩn-bị-ci-sau-nghiệm-thu-local)
+
+### Gói Goal nghiệm thu toàn bộ đến CI
+
+**Trạng thái.** Chờ maintainer duyệt gói. Nền hội tụ `2a061f8` đã có
+nghiệm thu theo đúng phạm vi local của `9550a02` và ba sửa đổi tiền CI.
+Chứng nhận chung vẫn mở ở Rustfmt, strict Clippy và các cổng bắt buộc của
+Q121, RI và OMA. Checklist A–E đối soát 714 ID gốc, giữ 16 phase Q121,
+12 track RI, 12 track OMA và phase cleanup. Mỗi hạng mục có owner, phép
+thử chốt, bằng chứng chính xác, trạng thái và kế hoạch rerun đến CI.
+[Checklist duyệt một lần](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md) ·
+[Nội dung phê duyệt Goal](QUANTBT_THREE_TRACK_CONVERGENCE_GOAL_APPROVAL_V1_VI.md#nội-dung-phê-duyệt-goal)
