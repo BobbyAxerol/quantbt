@@ -76071,3 +76071,13 @@ detached catalog change.
 20. Request merge approval after CI and all mandatory checks qualify. Verify the exact integrated revision and rerun affected checks if it differs.
 21. Request publication approval for the approved build, tag and distribution. Verify artifact identity and release evidence.
 22. Test the published readback and rollback handoff under the approved publication scope. Close only when every mandatory dependency has authenticated evidence or a permitted approved disposition.
+
+## Q121, RI và OMA — Nghiệm thu hội tụ `/148`
+
+Maintainer approved a local integrated candidate and shared qualification,
+with CI after acceptance. The joint branch imports the exact Q121 producer
+and RI and OMA handoff commits. Retain the existing 16 Q121 phases and 12
+tracks each for RI and OMA. Freeze the combined tree and installed
+artifacts, then run owner-bound regression and the shared native-to-reader
+flow. Keep mandatory evidence, signoffs, and protected delivery in their
+recorded gates. See the [joint scope, tests, and budget](../docs/upgrades/CONVERGENCE_ACCEPTANCE.md).
