@@ -70852,6 +70852,20 @@ recovery stays with the custodians.
 [Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-129.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-129.json)
 
+<a id="ri-full-closure-p12-installed-direct-claim-corrections-129"></a>
+**Phase 12 /129 installed reader and direct claim-correction authority.**
+Steps 56–57 qualify `d00f13429292` on `a85dfe0`. Source
+and both byte-identical offline wheels pass all 281 reader cases
+with 50 fixtures. Twenty-eight core/native pairings preserve earlier
+ingress. /129 admits claim corrections with and without a lot effect.
+The exact /128 predecessor refuses both and retains plain correction,
+cash and position behavior. The matrix records 84 bare expiry-component
+authority findings. Broader custody, outcome, restore and historical
+source stay open. Cleanup rechecks 143 pins and leaves zero
+scratch or mounts.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-direct-claim-corrections-129.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-direct-claim-corrections-129.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
