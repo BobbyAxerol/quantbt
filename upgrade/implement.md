@@ -70249,6 +70249,38 @@ their gates. /122 remains the RI qualified producer.
 [Publication audit](../docs/upgrades/ri/ri-full-closure-p01-detached-modeled-correction-123-publication-audit.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-detached-modeled-correction-123-publication-audit.json)
 
+<a id="quantbt-parallel-oma-handoff-122-123"></a>
+**Q121, RI and OMA checkpoint (2026-12-01 00:29–00:31 UTC).**
+Read the commit messages, unified plans and published handoffs for Q121
+`401a5ab` plus the local `/124` diff, RI `fd822e3`, and OMA
+`3af20ea`. Q121–RI and Q121–OMA plans merge cleanly on their
+respective merge bases. The RI–OMA append and guide-attribute
+conflicts have a dry resolution by section that retains both guides.
+The shared ledger also merges cleanly. Its economic population and
+readback require the affected runtime checks.
+
+Q121–OMA still has two source hunks in
+`orders/execution_v1/types.rs` and `core/order_execution.py`.
+Q121 owns imported working and correction state, wire compatibility and
+reserves. OMA owns opt-in STP, campaign slots and their matching
+oracles. RI owns cutoff, lineage and the affected consumer readback.
+Record owner agreement and exact base before integrating. Resolve the
+shared wire and native producer first, qualify OMA admission/matching
+and predecessor restore second, and test RI/APF readers on that exact
+tuple. Keep the affected Q121 orderbook, FFI, Arb and official-metric
+regressions with the joint resolution. This checkpoint is a read-only
+Git comparison and document review.
+
+A new OMA session can receive the existing OMA worktree at
+`3af20ea`, subject to the current owner's write handoff. OMA-07 has a
+scoped installed exit. At 00:36 the OMA worktree has uncommitted OMA-08 and
+goal closeout receipts reporting 1,550 passing cases per role. Confirm the
+owner's tracked closeout and exact artifacts before admitting OMA-09.
+Keep `/112` for the current OMA goal.
+`/122` `fd80034` is the recommended sealed Q121 reference for a
+separately approved scope. `/123` awaits Q121 custody parent correction.
+[Branch and guide mapping, conflict procedure and OMA session prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
