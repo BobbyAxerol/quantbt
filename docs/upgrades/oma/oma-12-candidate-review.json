@@ -1,0 +1,951 @@
+{
+  "approved_goal": {
+    "path": "upgrade/QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md",
+    "sha256": "027ad79467f0d0aac8671f0c9190dae49124635057fff07073f39e1158474f4b"
+  },
+  "audit": {
+    "admission": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-46/admission.json",
+      "sha256": "34f2d8f5d03750d208a2f013203955dda76d22c4b55831dc86832b078698a1b9"
+    },
+    "delete_count": 0,
+    "preflight_nonpasses": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-46/preflight-nonpasses.txt",
+      "sha256": "617c974bcbd0551a4ff264ba988e7bfa73893c98f9d2b1d1a1c5824a21fbf049"
+    },
+    "scratch_remaining": [],
+    "space_after": {
+      "bytes": 12887969792,
+      "inodes": 5617583
+    },
+    "space_before": {
+      "bytes": 12888100864,
+      "inodes": 5617584
+    },
+    "verifier": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-46/build_review.py",
+      "sha256": "c7dad3b105abe0528ac3588ba018a59eb86f062e38b24eafdd4d51b9d758409c"
+    },
+    "wall_seconds": 0.788
+  },
+  "benchmark_references": [
+    {
+      "path": "docs/upgrades/oma/oma-12-mode4-cold-cost.json",
+      "sha256": "fa3927032135cda73d6e2fa3eee15f38a53c3e501a4e3e49d1c738c687dade62"
+    },
+    {
+      "path": "docs/upgrades/oma/oma-12-reactive-wfo-fixed-cost.json",
+      "sha256": "bf76e7b63762ccd6ff6549216267b816859b767bf69ccd269cd9845789e0ad31"
+    },
+    {
+      "path": "docs/upgrades/oma/oma-12-lifecycle-soak-and-rng-checkpoint.json",
+      "sha256": "d65abaa0dcd211d27f3d82f735e76d92ebccc48491aeec0a18602eb7cfa7585e"
+    }
+  ],
+  "checklist": [
+    {
+      "gap_groups": [],
+      "guide_text": "Approved SHA/wheels/profile versions + actual source binding and issue dispositions.",
+      "item": "Source, wheel and issue identity",
+      "receipts": [
+        {
+          "path": "docs/upgrades/oma/oma-12-ingress-and-core.json",
+          "sha256": "67414bbd1574cbb7468afd1479d464fd1c0c46280f187de53a6785940f06522b"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-installed-parity.json",
+          "sha256": "7caef097e013875e7502ce02bfd65cd812f2a46dd1c20982d19a31190a88523b"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-src05-frozen-issue-regressions.json",
+          "sha256": "6b6fb5ce7a48eb5f82745212e0a910abc30ddc0ba0834ff0d48d72404d7dac57"
+        }
+      ],
+      "row": 1,
+      "scope": "Frozen issue export book and candidate artifacts checked. Full profile versions retain their own authority.",
+      "section": "19.4",
+      "status": "SCOPED_VERIFIED"
+    },
+    {
+      "gap_groups": [
+        2,
+        3,
+        4,
+        6
+      ],
+      "guide_text": "All required account/product/order/profile tuples have evidence or explicit unresolved blocker; no silent fallback.",
+      "item": "Account, product, order and profile coverage",
+      "receipts": [
+        {
+          "path": "docs/upgrades/oma/oma-12-owner-gate-audit.json",
+          "sha256": "fc118d0068463ca6d55bba00dd317e7ec63e38876dfac43849e737f5f248ea14"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-acceptance-register.json",
+          "sha256": "9cb37169692499a84de3aa5fe03315f4604c75ddf0cae0468134e7f597433804"
+        }
+      ],
+      "row": 2,
+      "scope": "Named synthetic profiles and typed fences are linked. Several exact account and product scopes lack owner facts.",
+      "section": "19.4",
+      "status": "GATES_OPEN"
+    },
+    {
+      "gap_groups": [],
+      "guide_text": "Economic/accounting and native-unit invariants pass; no fake NAV from locks, haircuts or borrowed principal.",
+      "item": "Economic and native-unit invariants",
+      "receipts": [
+        {
+          "path": "docs/upgrades/oma/oma-12-independent-arithmetic-and-cache.json",
+          "sha256": "2eda1aabcc0e65ff4dec7fc32bb3037d9ce4ecac6b0445edeaca73e3af6124c2"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-reader-and-bounded-cost.json",
+          "sha256": "60a99a186f96603ea1ee3372c3a8f761d3529539b776c3a0b618c11838c4a629"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-int06-joined-hedge.json",
+          "sha256": "532d9f9f1c1c152d5d00e7aa71c4143da9d7592b58e0147d1bbf5dbe6f66fd73"
+        }
+      ],
+      "row": 3,
+      "scope": "Arithmetic, resource conservation and planted lost-hold/double-fee mutations for the named native fixtures.",
+      "section": "19.4",
+      "status": "SCOPED_VERIFIED"
+    },
+    {
+      "gap_groups": [
+        2
+      ],
+      "guide_text": "Admission and resource transitions reconcile; actual orders never execute before eligibility.",
+      "item": "Admission, resources and eligibility",
+      "receipts": [
+        {
+          "path": "docs/upgrades/oma/oma-12-installed-parity.json",
+          "sha256": "7caef097e013875e7502ce02bfd65cd812f2a46dd1c20982d19a31190a88523b"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-inherited-regression.json",
+          "sha256": "9c5459f0bb0f63ac8d079bc84e359814668ff427079b3177e5a311f4c2d38b49"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-pol04-definition-transition.json",
+          "sha256": "3ce4279c3fe5591dc32780c4c966fa6fd9d155b5e26574fcb5eba5a20b2a3e40"
+        }
+      ],
+      "row": 4,
+      "scope": "Potential-credit reservation and dated margin tier boundaries require owner input.",
+      "section": "19.4",
+      "status": "GATES_OPEN"
+    },
+    {
+      "gap_groups": [
+        2,
+        3
+      ],
+      "guide_text": "Native/client trigger distinction, effective cancellation, partials, OCO/parent/child and hard caps tested.",
+      "item": "Trigger, effective cancellation, partials and hard caps",
+      "receipts": [
+        {
+          "path": "docs/upgrades/oma/oma-12-installed-parity.json",
+          "sha256": "7caef097e013875e7502ce02bfd65cd812f2a46dd1c20982d19a31190a88523b"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-int06-cold-restore.json",
+          "sha256": "d64877db0718f19c36c6428688d2d631ae66411b2ca5c0fb6dc8aad36a22e68c"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-inherited-regression.json",
+          "sha256": "9c5459f0bb0f63ac8d079bc84e359814668ff427079b3177e5a311f4c2d38b49"
+        }
+      ],
+      "row": 5,
+      "scope": "Modeled trigger and cancellation order, remaining quantities and same-owner restore. Exact exclusivity still needs authority.",
+      "section": "19.4",
+      "status": "GATES_OPEN"
+    },
+    {
+      "gap_groups": [
+        2,
+        6
+      ],
+      "guide_text": "Risk-unit/PM/borrow/isolated scope and liquidation boundaries tested within qualified profiles.",
+      "item": "Risk, PM, borrow, isolated and liquidation",
+      "receipts": [
+        {
+          "path": "docs/upgrades/oma/oma-12-reader-and-bounded-cost.json",
+          "sha256": "60a99a186f96603ea1ee3372c3a8f761d3529539b776c3a0b618c11838c4a629"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-independent-arithmetic-and-cache.json",
+          "sha256": "2eda1aabcc0e65ff4dec7fc32bb3037d9ce4ecac6b0445edeaca73e3af6124c2"
+        }
+      ],
+      "row": 6,
+      "scope": "Named modeled risk and accounting controls. Open special settlement, tiers and dated funding or credit limits.",
+      "section": "19.4",
+      "status": "GATES_OPEN"
+    },
+    {
+      "gap_groups": [
+        2,
+        7
+      ],
+      "guide_text": "Matching/market roles, fee role, depth consumption, queue assumptions and timing declared and tested.",
+      "item": "Matching, market roles, fee, depth and timing",
+      "receipts": [
+        {
+          "path": "docs/upgrades/oma/oma-12-installed-parity.json",
+          "sha256": "7caef097e013875e7502ce02bfd65cd812f2a46dd1c20982d19a31190a88523b"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-bar1m-route-boundary.json",
+          "sha256": "8974bd7582fbb4b0f74d20f4125ed90d732764b6b88e7390a26a33d2cacfdb0c"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-int06-joined-hedge.json",
+          "sha256": "532d9f9f1c1c152d5d00e7aa71c4143da9d7592b58e0147d1bbf5dbe6f66fd73"
+        }
+      ],
+      "row": 7,
+      "scope": "Qualified synthetic depth and eligibility with declared clocks. Missing dated market profile and full minute producer.",
+      "section": "19.4",
+      "status": "GATES_OPEN"
+    },
+    {
+      "gap_groups": [
+        4,
+        5
+      ],
+      "guide_text": "Multi-leg intermediate resources, residual risk and atomicity checked without postcommit rollback.",
+      "item": "Multi-leg risk, intermediate resources and atomicity",
+      "receipts": [
+        {
+          "path": "docs/upgrades/oma/oma-12-int06-joined-hedge.json",
+          "sha256": "532d9f9f1c1c152d5d00e7aa71c4143da9d7592b58e0147d1bbf5dbe6f66fd73"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-independent-arithmetic-and-cache.json",
+          "sha256": "2eda1aabcc0e65ff4dec7fc32bb3037d9ce4ecac6b0445edeaca73e3af6124c2"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-inherited-regression.json",
+          "sha256": "9c5459f0bb0f63ac8d079bc84e359814668ff427079b3177e5a311f4c2d38b49"
+        }
+      ],
+      "row": 8,
+      "scope": "Modeled sequencing, preview refusal and physical postings tested. Exact firm-quote finality and actual matched Original replay remain open.",
+      "section": "19.4",
+      "status": "GATES_OPEN"
+    },
+    {
+      "gap_groups": [
+        1,
+        3
+      ],
+      "guide_text": "Dynamic Grid original reproduction and registered comparisons; failures, missing fills and capital basis retained.",
+      "item": "Dynamic Grid Original and registered contrasts",
+      "receipts": [
+        {
+          "path": "docs/upgrades/oma/oma-12-installed-parity.json",
+          "sha256": "7caef097e013875e7502ce02bfd65cd812f2a46dd1c20982d19a31190a88523b"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-owner-gate-audit.json",
+          "sha256": "fc118d0068463ca6d55bba00dd317e7ec63e38876dfac43849e737f5f248ea14"
+        }
+      ],
+      "row": 9,
+      "scope": "Only separately admitted synthetic controls. D0/DG-E0/DG-R0 and exact native slot authority remain open.",
+      "section": "19.4",
+      "status": "GATES_OPEN"
+    },
+    {
+      "gap_groups": [
+        5,
+        7,
+        8,
+        10
+      ],
+      "guide_text": "Q121/RI affected fixtures and installed public routes (including WFO/retention/access) pass.",
+      "item": "Affected installed routes, WFO and RI/APF",
+      "receipts": [
+        {
+          "path": "docs/upgrades/oma/oma-12-installed-parity.json",
+          "sha256": "7caef097e013875e7502ce02bfd65cd812f2a46dd1c20982d19a31190a88523b"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-installed-archive-migration.json",
+          "sha256": "a8ff62956694394711c3169b15611f139f22fa7e2af45f9fb91114c6bcbc5440"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-reactive-wfo-fixed-cost.json",
+          "sha256": "bf76e7b63762ccd6ff6549216267b816859b767bf69ccd269cd9845789e0ad31"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-ingress-and-cash-cutoff-witness.json",
+          "sha256": "ff6999467f30dfaf1fc82b5ee744964fc5b66d4140acd935c20fdbdd824bec6b"
+        }
+      ],
+      "row": 10,
+      "scope": "Installed reader, compatible archive, causal guards and fixed WFO controls. Signed cash scope and wider full E2E gates remain open.",
+      "section": "19.4",
+      "status": "GATES_OPEN"
+    },
+    {
+      "gap_groups": [
+        2,
+        9
+      ],
+      "guide_text": "Source-pinned Nautilus comparator in common scope, independent oracle, documented venue fixtures; differences explained.",
+      "item": "Nautilus differential and venue fixtures",
+      "receipts": [
+        {
+          "path": "docs/upgrades/oma/oma-12-owner-gate-audit.json",
+          "sha256": "fc118d0068463ca6d55bba00dd317e7ec63e38876dfac43849e737f5f248ea14"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-independent-arithmetic-and-cache.json",
+          "sha256": "2eda1aabcc0e65ff4dec7fc32bb3037d9ce4ecac6b0445edeaca73e3af6124c2"
+        }
+      ],
+      "row": 11,
+      "scope": "Literal QuantBT-side fixture and oracle sealed. Comparator and independent reviewer are due.",
+      "section": "19.4",
+      "status": "GATES_OPEN"
+    },
+    {
+      "gap_groups": [
+        8
+      ],
+      "guide_text": "Performance measured on same semantics and retention, resource budgets and reset/resume tested.",
+      "item": "Matched performance, resource, reset and resume",
+      "receipts": [
+        {
+          "path": "docs/upgrades/oma/oma-12-mode4-cold-cost.json",
+          "sha256": "fa3927032135cda73d6e2fa3eee15f38a53c3e501a4e3e49d1c738c687dade62"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-reactive-wfo-fixed-cost.json",
+          "sha256": "bf76e7b63762ccd6ff6549216267b816859b767bf69ccd269cd9845789e0ad31"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-lifecycle-soak-and-rng-checkpoint.json",
+          "sha256": "d65abaa0dcd211d27f3d82f735e76d92ebccc48491aeec0a18602eb7cfa7585e"
+        }
+      ],
+      "row": 12,
+      "scope": "Retained Mode 4 cold cost, bounded installed fixed reactive parity and soak. Representative workload, measured service envelope and fine-route cost remain open.",
+      "section": "19.4",
+      "status": "GATES_OPEN"
+    },
+    {
+      "gap_groups": [
+        7
+      ],
+      "guide_text": "BAR1M scope, data roles, signal/auxiliary clocks and next-open reference qualified on each requested public route.",
+      "item": "BAR1M roles, clocks, next-open and routes",
+      "receipts": [
+        {
+          "path": "docs/upgrades/oma/oma-12-bar1m-route-boundary.json",
+          "sha256": "8974bd7582fbb4b0f74d20f4125ed90d732764b6b88e7390a26a33d2cacfdb0c"
+        }
+      ],
+      "row": 13,
+      "scope": "Qualified minute inputs, scoped native model and fixed-fact valuation. Full path producer and V2 projection open.",
+      "section": "19.4",
+      "status": "GATES_OPEN"
+    },
+    {
+      "gap_groups": [
+        7
+      ],
+      "guide_text": "No completed-minute leakage; ambiguous within-minute order/path outcomes labeled and tested.",
+      "item": "Completed-minute leakage and ambiguity",
+      "receipts": [
+        {
+          "path": "docs/upgrades/oma/oma-12-bar1m-route-boundary.json",
+          "sha256": "8974bd7582fbb4b0f74d20f4125ed90d732764b6b88e7390a26a33d2cacfdb0c"
+        }
+      ],
+      "row": 14,
+      "scope": "Named late/unavailable data and qualified-path controls. Full-route suffix and ambiguity scope still requires the producer.",
+      "section": "19.4",
+      "status": "GATES_OPEN"
+    },
+    {
+      "gap_groups": [],
+      "guide_text": "MTM/MDD/flows, mark-based risk and coherent portfolio states tested; no hidden liquidation in valuation-only.",
+      "item": "MTM, MDD, flows and valuation-only",
+      "receipts": [
+        {
+          "path": "docs/upgrades/oma/oma-12-installed-parity.json",
+          "sha256": "7caef097e013875e7502ce02bfd65cd812f2a46dd1c20982d19a31190a88523b"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-bar1m-route-boundary.json",
+          "sha256": "8974bd7582fbb4b0f74d20f4125ed90d732764b6b88e7390a26a33d2cacfdb0c"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-installed-archive-migration.json",
+          "sha256": "a8ff62956694394711c3169b15611f139f22fa7e2af45f9fb91114c6bcbc5440"
+        }
+      ],
+      "row": 15,
+      "scope": "Fixed-fact and scoped coherent native mark snapshots. A VALUATION_ONLY pass does not admit execution/risk routes.",
+      "section": "19.4",
+      "status": "SCOPED_VERIFIED"
+    },
+    {
+      "gap_groups": [
+        7,
+        8
+      ],
+      "guide_text": "Fine risk metrics survive chart downsampling, retention, resume and WFO; measured performance on same semantics.",
+      "item": "Fine metrics through charts, retention, resume and WFO",
+      "receipts": [
+        {
+          "path": "docs/upgrades/oma/oma-12-bar1m-route-boundary.json",
+          "sha256": "8974bd7582fbb4b0f74d20f4125ed90d732764b6b88e7390a26a33d2cacfdb0c"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-reader-and-bounded-cost.json",
+          "sha256": "60a99a186f96603ea1ee3372c3a8f761d3529539b776c3a0b618c11838c4a629"
+        }
+      ],
+      "row": 16,
+      "scope": "Named static metric and minute controls. Full fine route, end-to-end cutoffs and measured WFO interactions still require producer and workload.",
+      "section": "19.4",
+      "status": "GATES_OPEN"
+    },
+    {
+      "gap_groups": [
+        10
+      ],
+      "guide_text": "Final integration SHA/native wheel hashes, release matrix, migration/rollback, review receipts recorded.",
+      "item": "Final SHA, release matrix, migration, rollback and review",
+      "receipts": [
+        {
+          "path": "docs/upgrades/oma/oma-12-installed-parity.json",
+          "sha256": "7caef097e013875e7502ce02bfd65cd812f2a46dd1c20982d19a31190a88523b"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-checkpoint-and-rollback.json",
+          "sha256": "9cd26785cf76a044cb1463de6b196bc75f868dbcff07b436bf2adbe803ce7d3c"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-installed-archive-migration.json",
+          "sha256": "a8ff62956694394711c3169b15611f139f22fa7e2af45f9fb91114c6bcbc5440"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-owner-gate-audit.json",
+          "sha256": "fc118d0068463ca6d55bba00dd317e7ec63e38876dfac43849e737f5f248ea14"
+        }
+      ],
+      "row": 17,
+      "scope": "Scoped artifact and rollback verified. Final signature, joint promotion and independent review remain open.",
+      "section": "19.4",
+      "status": "GATES_OPEN"
+    },
+    {
+      "gap_groups": [],
+      "guide_text": "Owner explicitly decides release/version/merge/publish; no live authorization inferred.",
+      "item": "Maintainer release decision",
+      "receipts": [],
+      "row": 18,
+      "scope": "Release, version, merge and publish are excluded from this goal.",
+      "section": "19.4",
+      "status": "SEPARATE_MAINTAINER_DECISION"
+    },
+    {
+      "gap_groups": [],
+      "guide_text": "Actual approved checkout rules (including scoped AGENTS.md/CLAUDE.md if present), docs and CI requirements read, receipts and conflicts recorded.",
+      "item": "Checkout rules, contracts and conflict receipts",
+      "receipts": [
+        {
+          "path": "docs/upgrades/oma/oma-12-source-composition.json",
+          "sha256": "b4fd8f24b1844305e548acbf2112b0df3f499cb1099efd39a060e19b3f3d1944"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-owner-gate-audit.json",
+          "sha256": "fc118d0068463ca6d55bba00dd317e7ec63e38876dfac43849e737f5f248ea14"
+        }
+      ],
+      "row": 1,
+      "scope": "Exact checkout, ownership and conflicts are recorded. CI policy applies at the separate release decision.",
+      "section": "19.5",
+      "status": "SCOPED_VERIFIED"
+    },
+    {
+      "gap_groups": [],
+      "guide_text": "Public contract snapshot before/after, legacy imports/factories/methods/defaults/units/results tested on installed wheel.",
+      "item": "Installed public before/after and defaults",
+      "receipts": [
+        {
+          "path": "docs/upgrades/oma/oma-12-installed-sdk-compatibility.json",
+          "sha256": "db3597cd56b764babb1404a2028ab2c5275459e18a4f984cb6550433a00a2884"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-installed-archive-migration.json",
+          "sha256": "a8ff62956694394711c3169b15611f139f22fa7e2af45f9fb91114c6bcbc5440"
+        }
+      ],
+      "row": 2,
+      "scope": "Scoped factory signature/import/call and archive comparisons on named artifact roles.",
+      "section": "19.5",
+      "status": "SCOPED_VERIFIED"
+    },
+    {
+      "gap_groups": [],
+      "guide_text": "No new mandatory endpoint, native import or 1m data for old callers; BAR1M as optional config on existing route.",
+      "item": "Endpoint stability and opt-in minute/native work",
+      "receipts": [
+        {
+          "path": "docs/upgrades/oma/oma-12-installed-sdk-compatibility.json",
+          "sha256": "db3597cd56b764babb1404a2028ab2c5275459e18a4f984cb6550433a00a2884"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-installed-parity.json",
+          "sha256": "7caef097e013875e7502ce02bfd65cd812f2a46dd1c20982d19a31190a88523b"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-bar1m-route-boundary.json",
+          "sha256": "8974bd7582fbb4b0f74d20f4125ed90d732764b6b88e7390a26a33d2cacfdb0c"
+        }
+      ],
+      "row": 3,
+      "scope": "Existing old calls measured on named routes and tested explicit opt-in/failure controls.",
+      "section": "19.5",
+      "status": "SCOPED_VERIFIED"
+    },
+    {
+      "gap_groups": [],
+      "guide_text": "WFO Mode1/4/5 and RI/APF default paths do not automatically prepare/replay minute data; measured no extra fine work; mandatory existing economic/risk events preserved.",
+      "item": "Mode 1/4/5 and RI/APF default-off economics",
+      "receipts": [
+        {
+          "path": "docs/upgrades/oma/oma-12-reader-and-bounded-cost.json",
+          "sha256": "60a99a186f96603ea1ee3372c3a8f761d3529539b776c3a0b618c11838c4a629"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-mode4-cold-cost.json",
+          "sha256": "fa3927032135cda73d6e2fa3eee15f38a53c3e501a4e3e49d1c738c687dade62"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-reactive-wfo-fixed-cost.json",
+          "sha256": "bf76e7b63762ccd6ff6549216267b816859b767bf69ccd269cd9845789e0ad31"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-installed-archive-migration.json",
+          "sha256": "a8ff62956694394711c3169b15611f139f22fa7e2af45f9fb91114c6bcbc5440"
+        }
+      ],
+      "row": 4,
+      "scope": "Measured zero implicit fine prep/replay on named bounded workloads and archive reads. Full representative qualification retains its separate gate.",
+      "section": "19.5",
+      "status": "SCOPED_VERIFIED"
+    },
+    {
+      "gap_groups": [
+        7
+      ],
+      "guide_text": "Explicit fine plan resolves independently from retention/backend; unsupported combinations/errors/consent, metric/role/lineage and data coverage verified.",
+      "item": "Explicit fine plan independent of retention/backend",
+      "receipts": [
+        {
+          "path": "docs/upgrades/oma/oma-12-bar1m-route-boundary.json",
+          "sha256": "8974bd7582fbb4b0f74d20f4125ed90d732764b6b88e7390a26a33d2cacfdb0c"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-installed-parity.json",
+          "sha256": "7caef097e013875e7502ce02bfd65cd812f2a46dd1c20982d19a31190a88523b"
+        }
+      ],
+      "row": 5,
+      "scope": "Declared compatibility and qualified input controls. V2 joint route and full dependency coverage remain open.",
+      "section": "19.5",
+      "status": "GATES_OPEN"
+    },
+    {
+      "gap_groups": [
+        3,
+        7,
+        10
+      ],
+      "guide_text": "Separate sequential vs sealed feedback; arrival-time liquidity, STP/FOK side effects and committed risk checkpoints pass actual traces.",
+      "item": "Sequential vs sealed feedback and committed checkpoints",
+      "receipts": [
+        {
+          "path": "docs/upgrades/oma/oma-12-installed-parity.json",
+          "sha256": "7caef097e013875e7502ce02bfd65cd812f2a46dd1c20982d19a31190a88523b"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-int06-cold-restore.json",
+          "sha256": "d64877db0718f19c36c6428688d2d631ae66411b2ca5c0fb6dc8aad36a22e68c"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-checkpoint-and-rollback.json",
+          "sha256": "9cd26785cf76a044cb1463de6b196bc75f868dbcff07b436bf2adbe803ce7d3c"
+        }
+      ],
+      "row": 6,
+      "scope": "Native modeled STP/FOK, order clocks and selected cold restores. Missing full feedback projection and owner-authorized cross-route profile.",
+      "section": "19.5",
+      "status": "GATES_OPEN"
+    },
+    {
+      "gap_groups": [
+        2,
+        6
+      ],
+      "guide_text": "Applicable policy transitions and risk numerator/option/settlement channels tested; no false venue-exact claims.",
+      "item": "Policy transitions, risk and special settlement",
+      "receipts": [
+        {
+          "path": "docs/upgrades/oma/oma-12-pol04-definition-transition.json",
+          "sha256": "3ce4279c3fe5591dc32780c4c966fa6fd9d155b5e26574fcb5eba5a20b2a3e40"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-reader-and-bounded-cost.json",
+          "sha256": "60a99a186f96603ea1ee3372c3a8f761d3529539b776c3a0b618c11838c4a629"
+        }
+      ],
+      "row": 7,
+      "scope": "Modeled same-instrument transition and scoped risk arithmetic. Exact tiers and settlement authority remain open.",
+      "section": "19.5",
+      "status": "GATES_OPEN"
+    },
+    {
+      "gap_groups": [
+        2,
+        7,
+        8,
+        9,
+        10
+      ],
+      "guide_text": "All 32 COR/SDK rows dispositioned with actual evidence; affected 156 OMA/Q121/RI regressions re-run on final integrated artifact.",
+      "item": "32 COR/SDK dispositions and affected inherited regressions",
+      "receipts": [
+        {
+          "path": "docs/upgrades/oma/oma-12-acceptance-register.json",
+          "sha256": "9cb37169692499a84de3aa5fe03315f4604c75ddf0cae0468134e7f597433804"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-inherited-regression.json",
+          "sha256": "9c5459f0bb0f63ac8d079bc84e359814668ff427079b3177e5a311f4c2d38b49"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-src05-frozen-issue-regressions.json",
+          "sha256": "6b6fb5ce7a48eb5f82745212e0a910abc30ddc0ba0834ff0d48d72404d7dac57"
+        }
+      ],
+      "row": 8,
+      "scope": "Comprehensive dispositions and exact named tests. Open authority rows and unqualified routes continue to block full acceptance.",
+      "section": "19.5",
+      "status": "GATES_OPEN"
+    },
+    {
+      "gap_groups": [
+        10
+      ],
+      "guide_text": "Approved semantic-change/compatibility records, changelog, migration docs, examples, release version decision and rollback are complete; no silent default changes.",
+      "item": "Compatibility, migration, examples, version decision and rollback",
+      "receipts": [
+        {
+          "path": "docs/upgrades/oma/oma-12-installed-sdk-compatibility.json",
+          "sha256": "db3597cd56b764babb1404a2028ab2c5275459e18a4f984cb6550433a00a2884"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-installed-archive-migration.json",
+          "sha256": "a8ff62956694394711c3169b15611f139f22fa7e2af45f9fb91114c6bcbc5440"
+        },
+        {
+          "path": "docs/upgrades/oma/oma-12-checkpoint-and-rollback.json",
+          "sha256": "9cd26785cf76a044cb1463de6b196bc75f868dbcff07b436bf2adbe803ce7d3c"
+        }
+      ],
+      "row": 9,
+      "scope": "Examples, compatibility and exact scoped rollback verified. Independent candidate signoff and later release/version decision retain their gates.",
+      "section": "19.5",
+      "status": "GATES_OPEN"
+    }
+  ],
+  "coverage": {
+    "cor_sdk_rows": 32,
+    "count_scope": "Selected JUnit and named matches. Counts preserve evidence scope and do not represent new test executions.",
+    "disposition_counts": {
+      "AUTHORITY_OPEN": 23,
+      "CLOSING_TEST_OPEN": 2,
+      "SCOPED_RUNTIME_WITNESS": 159,
+      "STATIC_COMPATIBILITY_WITNESS": 4
+    },
+    "evidence_index": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-46/evidence-index.json",
+      "sha256": "a8589868e248bd03b57dfe922f12d934f2bc1fa2333ee65ffc683ab4454591e0"
+    },
+    "frozen_issue_node_ids_each_role": 145,
+    "inherited_guide_rows": 156,
+    "junit_evidence_files": 15,
+    "named_node_references": 460,
+    "per_role_counts": {
+      "direct": {
+        "deduplicated_node_ids": 1042,
+        "junit_files": 5
+      },
+      "rebuilt": {
+        "deduplicated_node_ids": 1042,
+        "junit_files": 5
+      },
+      "source": {
+        "deduplicated_node_ids": 1043,
+        "junit_files": 5
+      }
+    },
+    "register": {
+      "path": "docs/upgrades/oma/oma-12-acceptance-register.json",
+      "sha256": "9cb37169692499a84de3aa5fe03315f4604c75ddf0cae0468134e7f597433804"
+    },
+    "test_refs": 328,
+    "unique_named_node_ids_in_requirement_joins": 270
+  },
+  "evidence_axes": {
+    "domain": "SCOPED_NATIVE_ORACLES_AND_MUTATIONS_PASS",
+    "empirical_calibration": "BLOCKED_DATED_VENUE",
+    "observed_data": "BLOCKED_ORIGINAL_AND_EXACT_INPUTS",
+    "public_route": "SCOPED_MODELED_AND_COMPATIBILITY_PASS",
+    "runtime": "SCOPED_ARTIFACTS_AND_ROLLBACK_PASS_REPRESENTATIVE_COST_OPEN",
+    "venue_profile": "PROFILE_INCOMPLETE"
+  },
+  "guide": {
+    "path": "upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md",
+    "sha256": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e"
+  },
+  "local_closing_tests": [
+    {
+      "closing_test": "The exact resource view declares potential credit unavailable without a qualified policy. Existing native proofs cover cash holds, explicit borrowing and accrual. The joined quota reservation, effective release and alternate actual draw need the dated credit scope and a producer contract from OMA policy and Q121 liquidity.",
+      "owner": "OMA-03 and Q121 account/resource owner",
+      "requirement": "OMA:RES-03"
+    },
+    {
+      "closing_test": "The exact native gross profile applies one maintenance rate, floor and add-on to the basis. The separate collateral tiers govern haircuts. Dated instrument/account schedule and native tier/deduction admission need the venue/data and Q121 margin owners before the boundary trace can qualify.",
+      "owner": "OMA-04 and Q121 ordinary margin owner",
+      "requirement": "OMA:MAR-07"
+    }
+  ],
+  "owner_intake": [
+    {
+      "group": 1,
+      "owner": "Alpha/data owner and OMA",
+      "required": "Exact strategy and config hash, calendar and data snapshot/range/grant, account opening money/positions/holds, costs and original trace or approved bounded read/run.",
+      "status": "BLOCKED_ORIGINAL_PACKET",
+      "test": "Bind baseline to its original clock and report first divergent intent, admission, reserve, order, fill, slot, fee and equity."
+    },
+    {
+      "group": 2,
+      "owner": "Venue/data with OMA policy and Q121 financial owner",
+      "required": "Credential-free dated product/account/position profile, effective and observed/known clocks, unit/tick/lot/fee and applicable margin schedule, registration/resize/eligibility and calibrated trade receipts.",
+      "status": "BLOCKED_DATED_PROFILE_AND_RAW_AUTHORITY",
+      "test": "Run POL-01 through POL-08 and VAL-03 with native count and literal account checks on OKX and the separately authorized Binance tuple."
+    },
+    {
+      "group": 3,
+      "owner": "Venue producer with Q121 and OMA",
+      "required": "Authorized concurrent trigger, group admission, rule vintage, effective cancel, late-fill and terminal group receipt chain.",
+      "status": "BLOCKED_EXCLUSIVE_NATIVE_SLOT_AUTHORITY",
+      "test": "Observe group resize or refusal under simultaneous activation, cancel-pending, late fill and restore with exact group budget."
+    },
+    {
+      "group": 4,
+      "owner": "Q121, venue and OMA",
+      "required": "Firm quote and validity, leg mapping, authorized account/size with actual fills, signed bills/fees, recognition and settlement receipts.",
+      "status": "BLOCKED_FIRM_QUOTE_SETTLEMENT_AUTHORITY",
+      "test": "PAK-06/08 with 6:3 fill of 10:5 target, quote denial, residual, per-leg fees and cash finality on exact route."
+    },
+    {
+      "group": 5,
+      "owner": "RI, alpha/data, Q121 and APF",
+      "required": "Group 1 packet plus a matched cohort, cutoff/horizon/fees, opening capital and source-role policy, same-capital replay permission, displaced/denied/expired membership.",
+      "status": "BLOCKED_SAME_CAPITAL_ORIGINAL_REPLAY",
+      "test": "Match continuous actual shared replay with separately funded mixture, verify no midboarding, membership, coverage and signed RI readback."
+    },
+    {
+      "group": 6,
+      "owner": "Q121, venue/data and OMA",
+      "required": "Registered product/profile, exact eligible channel, takes/liquidation/repayment/FX or bills and revisions, timing/known facts, residual liability chain.",
+      "status": "BLOCKED_SPECIAL_SETTLEMENT_PRODUCER_AND_AUTHORITY",
+      "test": "Check due, arrival, actual proceed, fee/cash posting, duplicate/revision, partial/stall, residual debt and restore on the admitted channel."
+    },
+    {
+      "group": 7,
+      "owner": "Endpoint/Q121 and data with OMA and RI",
+      "required": "Named exact producer and public route, calendar, trade/mark/index/FX/liability and known/availability roles, source/licensing, feedback and state lifetime, explicit workload and candidate receipt.",
+      "status": "BLOCKED_FULL_LOWER_BAR_PRODUCER",
+      "test": "Bind END and EX1 applicable rows; measure joint minute batches, missing marks, future suffix, default-off, prepared cache and sealed resume."
+    },
+    {
+      "group": 8,
+      "owner": "Endpoint/WFO with RI and OMA",
+      "required": "Owner-bound representative workload, methods/modes and prepared/fresh schedule, data and retention, gates for representative opt-in, seeds, metric/telemetry and runtime caps; separate authority as needed for any enlarged replay or optimizer.",
+      "status": "BLOCKED_REPRESENTATIVE_WORKLOAD_ENVELOPE",
+      "test": "Same admitted workload, population and output at phase-appropriate cold/prepared and end-to-end budgets, with RSS and counters."
+    },
+    {
+      "group": 9,
+      "owner": "Comparator/license custodian, Q121 and independent reviewer",
+      "required": "Exact upstream source or released source identity, original third-party wheel bytes and SHA, ELF/RECORD and toolchain/dependencies, license review and explicit OMA differential permission, independent reviewer.",
+      "status": "BLOCKED_EXACT_COMPARATOR_AND_REVIEW",
+      "test": "Feed the same in-budget validated synthetic tape to both named matching owners and retain statuses, physical fill, receipt clock, fee/position/wallet and first difference. Establish rules actually common prospectively."
+    },
+    {
+      "group": 10,
+      "owner": "Q121, RI/APF, OMA and independent reviewer",
+      "required": "Q121 adoption decision for exact local ingress guard, RI/APF authority and typed native cash reader scope with signed registered membership/cutoff, independent reviewer scoped to the composed candidate. Any successor needs exact approval.",
+      "status": "BLOCKED_OWNER_ADOPTION_NATIVE_CASH_AND_REVIEW",
+      "test": "Verify local patch adoption/compatibility, admitted signed native currency membership and dated cutoff and exact reader failure modes, preserve ABI, checkpoint and rollback. Seal independent disposition."
+    }
+  ],
+  "phase_dependencies": [
+    {
+      "phase": "OMA-09",
+      "receipt": {
+        "path": "docs/upgrades/oma/oma-09-closeout.json",
+        "sha256": "be603d064f87a1d974351dca2e9d23365f01b8f07bdef585b4f551350d44f31b"
+      },
+      "status": "LOCAL_HANDOFF_READY_EXACT_AND_CROSS_TRACK_GATES_OPEN"
+    },
+    {
+      "phase": "OMA-10",
+      "receipt": {
+        "path": "docs/upgrades/oma/oma-10-closeout.json",
+        "sha256": "723e280ebf82dd98aafdf606a7237f4067968ea00ad38b42d506d0f7daa5bead"
+      },
+      "status": "LOCAL_HANDOFF_READY_EXACT_CHANNEL_GATES_OPEN"
+    },
+    {
+      "phase": "OMA-11",
+      "receipt": {
+        "path": "docs/upgrades/oma/oma-11-closeout.json",
+        "sha256": "1cd5661982e71da0dc430920d4763f84b28f9c5637c89d42fa5f6d82d98697a7"
+      },
+      "status": "LOCAL_HANDOFF_READY_FULL_PRODUCER_AND_CROSS_OWNER_GATES_OPEN"
+    },
+    {
+      "phase": "Operational",
+      "receipt": {
+        "path": "docs/upgrades/oma/oma-09-12-resource-terminal.json",
+        "sha256": "a8f6fd919b000c787919ef93380af2dc64f7f72d0034a1e29ca09ba504725ccd"
+      },
+      "status": "PASS_OPERATIONAL_CLEANUP_LOCAL_EXIT"
+    }
+  ],
+  "pilot_references": [
+    {
+      "path": "docs/upgrades/oma/dynamic-grid-pilot-registry.json",
+      "sha256": "2b43e4feb6ee9f9f242cbc9114ac0a6bf0adbe5676e889ee362d511200f0d6ef"
+    },
+    {
+      "path": "docs/upgrades/oma/oma-12-int06-joined-hedge.json",
+      "sha256": "532d9f9f1c1c152d5d00e7aa71c4143da9d7592b58e0147d1bbf5dbe6f66fd73"
+    },
+    {
+      "path": "docs/upgrades/oma/oma-12-owner-gate-audit.json",
+      "sha256": "fc118d0068463ca6d55bba00dd317e7ec63e38876dfac43849e737f5f248ea14"
+    }
+  ],
+  "profile_references": [
+    {
+      "path": "docs/upgrades/oma/account_product_order_matrix.json",
+      "sha256": "00ebdc830e210fc5423fac115eab45b3170b7910ef28ee41f4612034dd358d97"
+    },
+    {
+      "path": "docs/upgrades/oma/oma-12-owner-gate-audit.json",
+      "sha256": "fc118d0068463ca6d55bba00dd317e7ec63e38876dfac43849e737f5f248ea14"
+    },
+    {
+      "path": "docs/upgrades/oma/oma-12-bar1m-route-boundary.json",
+      "sha256": "8974bd7582fbb4b0f74d20f4125ed90d732764b6b88e7390a26a33d2cacfdb0c"
+    }
+  ],
+  "review": {
+    "decision": "NO_FULL_LOCAL_ACCEPTANCE",
+    "live": "NOT_AUTHORIZED",
+    "merge": "NOT_REQUESTED",
+    "publish": "NOT_REQUESTED",
+    "reason": "Independent reviewer and scoped signoff required",
+    "receipt": null,
+    "release": "SEPARATE_MAINTAINER_DECISION",
+    "reviewed_sha": null,
+    "reviewer": null
+  },
+  "rollback": {
+    "path": "docs/upgrades/oma/oma-12-checkpoint-and-rollback.json",
+    "sha256": "9cd26785cf76a044cb1463de6b196bc75f868dbcff07b436bf2adbe803ce7d3c"
+  },
+  "schema": "quantbt.oma.track_report.v1",
+  "source": {
+    "approved_base_sha": "fd80034017df2cdc9c6a6cc721689429118810aa",
+    "candidate_sha": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+    "candidate_tree": "c5cda808afa3ff86b89a1874e0358418fe37b5f0",
+    "exact_artifacts": {
+      "core": {
+        "sdist": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+          "sha256": "70ab5fdcb8d1dd09b3f7b8b57bae715160daa8be31e3d4a548a55b7462511b72"
+        },
+        "sdist-wheel": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463"
+        },
+        "wheel": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463"
+        }
+      },
+      "native": {
+        "elf_member": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+        "elf_sha256": "32fc9e08551a7a083778c675ba99cf3bb0c1a2d6dcef27bffcc2f2388d1a582d",
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+        "sha256": "babc50d1e8d0876a560dd4a1323b2bb5c8c180dcd13664ccb9200af19b908582"
+      }
+    },
+    "installed_import_receipts": [
+      {
+        "path": "docs/upgrades/oma/oma-12-installed-parity.json",
+        "sha256": "7caef097e013875e7502ce02bfd65cd812f2a46dd1c20982d19a31190a88523b"
+      }
+    ],
+    "local_tuple": {
+      "oma_11": "5bb9f963905fd9944cb465584154ee9b66d4a699",
+      "q121_112": "320cc4a80213502a13287531f893ad76754d2fe2",
+      "q121_122": "fd80034017df2cdc9c6a6cc721689429118810aa",
+      "ri": "4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5"
+    }
+  },
+  "status": "LOCAL_CANDIDATE_REVIEW_PACKET_READY_MANDATORY_ACCEPTANCE_OPEN",
+  "status_utc": "2026-12-01T06:14:05.205498+00:00",
+  "successor_readback": {
+    "accumulated_bare_component_admissions": 114,
+    "current_and_predecessor_pair_findings": 12,
+    "exact_candidate": "60efc360fb4132a7f04af8f508e29276cf226df0",
+    "owner": "Q121 for guard adoption; RI for signed consumer authority",
+    "portable_guard": {
+      "adopted_release_gate_open": true,
+      "former_false_admissions_eliminated": 84,
+      "producer": "a85dfe040a0f2481ff52554eab58925e77985329",
+      "status": "OMA_GUARD_PORTABLE_ON_Q121_129_BEFORE_PRODUCER_ADOPTION"
+    },
+    "producer_blob_shas": {
+      "01851b61af0ea7aea6cb41f8bc9b9f43fa1bb281": "52549339b4bcea9d33aa58ea185cabd34dc1c6e4",
+      "fd80034017df2cdc9c6a6cc721689429118810aa": "52549339b4bcea9d33aa58ea185cabd34dc1c6e4"
+    },
+    "q121_producer": "01851b61af0ea7aea6cb41f8bc9b9f43fa1bb281",
+    "receipt": {
+      "path": "../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-modeled-terminal-owner-receipts-135.json",
+      "ri_publication": "ddae4d863780dfb1364c72940a62f40f6c3e39f4",
+      "sha256": "7ed9cf399ad43b2b8052dd9ec28e204d3082fbb2cbd089ff7983c9f5d432fee5"
+    },
+    "shared_expiry_path": "src/quantbt/core/financial_replay.py",
+    "state": "SEPARATE_TUPLE_OWNER_EVIDENCE_ONLY"
+  },
+  "track_id": "OMA-12"
+}

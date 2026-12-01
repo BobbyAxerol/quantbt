@@ -62679,6 +62679,26 @@ margin owners and the dated venue/data owner retain the corresponding
 closing tests.
 [Requirement and authority register](../docs/upgrades/oma/oma-12-acceptance-register.json)
 
+**W7 candidate review packet.** The pinned guide supplies 27 checklist
+items across §§19.4–19.5. The packet links each to artifact/evidence
+scope, unresolved owner gates or the separate maintainer decision.
+All 328 cited test references and 460 named node references (270 unique)
+resolve to passing evidence on source and both installed roles. The 15
+hashed XML files also cover 145 frozen issue cases per role. The
+read-only audit leaves no scratch and preserves its earlier harness
+nonpasses. OMA-12 stays open for mandatory owner inputs and independent
+review.
+[Candidate review and evidence index](../docs/upgrades/oma/oma-12-candidate-review.json)
+
+RI handoff `c9739f8` confirms the pin and preserves the overlap across
+action authority, transport, receipt identity and restore. Q121
+`/135` and the approved `/122` share the original expiry ingress
+blob. RI's distinct installed `/135` tuple records 114 accumulated
+bare-component admissions without authority. The local OMA guard
+remains on `e1842fa`; Q121 owns adoption. Repeat ingress, valid expiry,
+checkpoint and RI cutoff checks if a successor is separately approved.
+[Refreshed parallel handoff](../../ri-v1.2/upgrade/QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
 **Execution Admission.** The
 [goal package](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)
 authorizes the exact, local isolated integration recipe, deliverables and budget.

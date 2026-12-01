@@ -165,7 +165,7 @@ scoped runtime/source witnesses or named authority. All ten gap groups name
 their owner and next closing test. Dated profiles, Original source rights,
 Nautilus differential and the independent reviewer keep mandatory full-phase
 acceptance open.
-[88-case and ten-gap register](oma-12-acceptance-register.json)
+[Current acceptance and ten-gap register](oma-12-acceptance-register.json)
 
 ## Controlled Mode 4 cold cost
 
@@ -621,3 +621,33 @@ custody receipt. Any subsequent OMA-12 run requires its own cleanup
 receipt and an updated terminal inventory.
 [Operational exit receipt](oma-09-12-resource-terminal.json) ·
 [Historical source custody](oma-09-12-resource-recovery-followup.json)
+
+## Candidate review packet
+
+The packet binds all 27 checklist items in guide §§19.4–19.5 to exact
+receipts and applicable owner gates. It pins the detached candidate,
+the two core wheels, sdist, native wheel and ELF, plus the approved
+source and rollback inputs. It also links the existing profile and
+pilot registers, benchmark receipts and all ten owner intake packets.
+The independent reviewer, reviewed SHA and signoff fields are open.
+[Machine-readable candidate review](oma-12-candidate-review.json)
+
+The verification joined 328 test references and all 460 named node
+references in the acceptance register to passing records on source,
+direct and rebuilt roles. The 460 references represent 270 distinct
+nodes. The 15 pinned JUnit files also verify all 145 frozen-issue cases
+on each role. Example-only selectors retain their original scope.
+This audit creates no new runtime outcomes. The first JUnit parser
+expected a file attribute on every case. The retained corrected
+verifier uses the classname where that attribute is absent.
+
+The refreshed parallel handoff at RI `c9739f8` confirms the approved
+OMA `/122` staging separately from RI's installed `/135` tuple. The
+RI `/135` receipt records 114 accumulated bare-component admissions
+without authority, including 12 in its current and predecessor
+matrix. The original Q121 Python blob is identical on `/122` and
+`/135`. Q121 owns adoption of the expiry guard. An owner-approved
+successor needs the same ingress, valid expiry, restore and signed
+reader checks on its own artifacts.
+[Parallel handoff](../../../../ri-v1.2/upgrade/QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md) ·
+[RI successor receipt](../../../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-modeled-terminal-owner-receipts-135.md)
