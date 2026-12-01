@@ -22,6 +22,7 @@ pub(crate) use operations::spot_reduction_capacity;
 
 pub use audit_snapshot::*;
 pub use effects::*;
+pub(crate) use history::FundingPositionHistoryV1;
 pub(crate) use product_operations::product_position_delta;
 pub use replay::*;
 pub use transaction::*;

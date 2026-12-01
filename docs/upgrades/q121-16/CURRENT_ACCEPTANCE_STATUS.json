@@ -8930,7 +8930,7 @@
     "whole_native_general_margin_complete": false,
     "whole_requested_program_complete": false
   },
-  "current_scope_head": "native_funding_handoff",
+  "current_scope_head": "native_historical_funding",
   "declared_limitations": [
     {
       "bounded_modeled_profiles_retained": true,
@@ -12575,6 +12575,30 @@
     "result": "docs/upgrades/q121-16/imported_direct_corrections_result.json",
     "result_sha256": "59de4f815277eda1d86019bca0cdd67ac6b088451c49d8cb22e856e948a98721",
     "scope": "SCOPED_IMPORTED_DIRECT_CORRECTIONS_PASS",
+    "scratch_cleanup_complete": true,
+    "sdist_wheel_qualification": "BYTE_IDENTICAL_WITH_FRESH_INSTALL_VERIFICATION"
+  },
+  "native_historical_funding": {
+    "affected_rows": [
+      "R1",
+      "R2",
+      "R2B",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R8",
+      "R10"
+    ],
+    "checkpoint_restore_count": 2,
+    "ci_release": false,
+    "core_wheel_reused": false,
+    "direct_wheel_cases": 757,
+    "general_complete": false,
+    "report": "docs/upgrades/q121-16/NATIVE_HISTORICAL_FUNDING_REPORT.md",
+    "result": "docs/upgrades/q121-16/native_historical_funding_result.json",
+    "result_sha256": "6c4806df2428ed2714f2a193fdb67c5df4be33d260d0a2cbb3a1e01cdfc18744",
+    "scope": "SCOPED_HISTORICAL_NATIVE_FUNDING_PASS",
     "scratch_cleanup_complete": true,
     "sdist_wheel_qualification": "BYTE_IDENTICAL_WITH_FRESH_INSTALL_VERIFICATION"
   },

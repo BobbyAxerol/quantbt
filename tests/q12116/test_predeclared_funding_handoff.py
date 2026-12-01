@@ -138,7 +138,7 @@ def test_late_entitlement_without_original_position_history_does_not_use_opening
     assert not any(row['lots'] for row in _rows(prior, 'account.terminal_positions'))
     root, tail = (funding_suffix(prior, request, cut) for request in (source, whole))
     data = tail.financial
-    old = replace(whole.financial.carry_bundle.events[0], available_at=25, received_at=25)
+    old = replace(whole.financial.carry_bundle.events[0], economic_at=0, available_at=25, received_at=25)
     bad = with_financial(tail, replace(data, carry_bundle=replace(data.carry_bundle, events=(old,))))
     with NativeFinancialStreamSessionV2(root, **config(prior, plan)) as owner:
         _client_views(owner)

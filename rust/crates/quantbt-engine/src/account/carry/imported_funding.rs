@@ -7,6 +7,7 @@ use std::collections::{BTreeMap, BTreeSet};
 pub const IMPORTED_FUNDING_SETUP_ID: u64 = IMPORTED_CORRECTION_SETUP_ID + 1;
 const MAX_BYTES: usize = 2 * 1024 * 1024;
 const MAX_ROWS: usize = 4096;
+const HISTORY_MAGIC: &[u8; 16] = b"QUANTBTFUNDING02";
 
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct ImportedFundingHandoffV1 {
@@ -15,6 +16,13 @@ pub struct ImportedFundingHandoffV1 {
     payments: BTreeMap<u64, FundingPaymentStateV1>,
     completed: BTreeMap<u64, (u64, u64)>,
     pending: Vec<CarryEventV1>,
+}
+
+/// V1 seed bytes and checkpoint variant remain readable on old detached roots.
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct ImportedFundingBoundaryV2 {
+    funding: ImportedFundingHandoffV1,
+    history: Option<FundingPositionHistoryV1>,
 }
 
 fn invalid() -> FinancialErrorV1 {
@@ -26,19 +34,66 @@ fn funding(action: &CarryActionV1) -> bool {
         | CarryActionV1::FundingCorrection { .. })
 }
 
-impl ImportedFundingHandoffV1 {
+impl ImportedFundingBoundaryV2 {
     pub fn encode(&self) -> Option<Vec<u8>> {
-        let bytes = checkpoint_codec::encode(self).ok()?;
+        let bytes = if self.history.is_some() {
+            let mut bytes = HISTORY_MAGIC.to_vec();
+            bytes.extend(checkpoint_codec::encode(self).ok()?);
+            bytes
+        } else {
+            checkpoint_codec::encode(&self.funding).ok()?
+        };
         (bytes.len() <= MAX_BYTES).then_some(bytes)
     }
 
     pub fn decode(bytes: &[u8]) -> FinancialResult<Self> {
         if bytes.len() > MAX_BYTES { return Err(FinancialErrorV1::Capacity); }
-        let value: Self = checkpoint_codec::decode(bytes).map_err(|_| invalid())?;
+        let value: Self = if let Some(body) = bytes.strip_prefix(HISTORY_MAGIC) {
+            let boundary: Self = checkpoint_codec::decode(body).map_err(|_| invalid())?;
+            if boundary.history.is_none() { return Err(invalid()); }
+            boundary
+        } else {
+            Self { funding: checkpoint_codec::decode(bytes).map_err(|_| invalid())?, history: None }
+        };
         value.validate()?;
         Ok(value)
     }
 
+    fn validate(&self) -> FinancialResult<()> {
+        let funding = &self.funding;
+        if self.history.as_ref().is_some_and(|row| row.observed_at != funding.observed_at || !row.valid())
+            || funding.rows() + self.history.as_ref().map_or(0, FundingPositionHistoryV1::rows) > MAX_ROWS
+        {
+            return Err(invalid());
+        }
+        funding.validate(self.history_start())
+    }
+
+    pub fn history_start(&self) -> Option<i64> {
+        self.history.as_ref().map(|row| row.opening_at)
+    }
+
+    pub fn scheduled_owners(&self) -> Option<Vec<(u64, u32)>> {
+        Some(self.funding.owners()?.into_iter().map(|(event, account)| (event, account.0)).collect())
+    }
+
+    pub fn attach(&self, carry: &mut CarryBundleV1, opening_at: i64) -> FinancialResult<()> {
+        let action = if self.history.is_some() {
+            CarryActionV1::ImportFundingWithHistoryV2(Box::new(self.clone()))
+        } else {
+            CarryActionV1::ImportFundingV1(Box::new(self.funding.clone()))
+        };
+        self.funding.attach(carry, opening_at, action)
+    }
+
+    pub(super) fn install(&self, session: &CarrySessionV1, state: &mut CarryStateV1, event: &CarryEventV1)
+        -> FinancialResult<()> {
+        if self.history.as_ref().is_none_or(|row| !row.matches(&session.account)) { return Err(invalid()); }
+        self.funding.install(session, state, event)
+    }
+}
+
+impl ImportedFundingHandoffV1 {
     fn rows(&self) -> usize {
         self.entitlements.len() + self.payments.len() + self.completed.len() + self.pending.len()
     }
@@ -69,15 +124,11 @@ impl ImportedFundingHandoffV1 {
         }).collect()
     }
 
-    pub fn scheduled_owners(&self) -> Option<Vec<(u64, u32)>> {
-        Some(self.owners()?.into_iter().map(|(event, account)| (event, account.0)).collect())
-    }
-
-    fn validate(&self) -> FinancialResult<()> {
+    fn validate(&self, history_start: Option<i64>) -> FinancialResult<()> {
         let mut ids: BTreeSet<_> = self.completed.keys().copied().collect();
         let mut slots: BTreeSet<_> = self.completed.values().copied().collect();
         let mut paid = BTreeSet::new();
-        if self.rows() == 0 || self.rows() > MAX_ROWS || slots.len() != ids.len()
+        if self.rows() == 0 && history_start.is_none() || slots.len() != ids.len()
             || self.owners().is_none() || self.payments.iter().any(|(id, row)| !ids.contains(id)
                 || !paid.insert(row.entitlement)
                 || !self.entitlements.get(&row.entitlement).is_some_and(|e| e.paid))
@@ -95,6 +146,7 @@ impl ImportedFundingHandoffV1 {
             }
             if matches!(row.action, CarryActionV1::FundingEntitlement { .. })
                 && row.economic_at <= self.observed_at
+                && history_start.is_none_or(|start| row.economic_at <= start)
             {
                 return Err(FinancialErrorV1::InvalidInput("late funding entitlement requires original position history"));
             }
@@ -109,7 +161,7 @@ impl ImportedFundingHandoffV1 {
         }
     }
 
-    pub fn attach(&self, carry: &mut CarryBundleV1, opening_at: i64) -> FinancialResult<()> {
+    fn attach(&self, carry: &mut CarryBundleV1, opening_at: i64, action: CarryActionV1) -> FinancialResult<()> {
         if opening_at != self.observed_at { return Err(invalid()); }
         let ids: BTreeSet<_> = self.completed.keys().copied().chain(self.pending.iter().map(|r| r.event_id))
             .chain([IMPORTED_FUNDING_SETUP_ID]).collect();
@@ -146,7 +198,7 @@ impl ImportedFundingHandoffV1 {
             revision: 0,
             causes: Vec::new(),
             fees: Vec::new(),
-            action: CarryActionV1::ImportFundingV1(Box::new(self.clone())),
+            action,
         });
         carry.events.extend(self.pending.iter().cloned().map(|mut row| {
             self.rebind_causes(&mut row);
@@ -176,9 +228,18 @@ impl ImportedFundingHandoffV1 {
 }
 
 impl CarrySessionV1 {
-    pub(super) fn capture_funding_handoff(&self, observed_at: i64, budget: usize) -> Option<ImportedFundingHandoffV1> {
+    pub(super) fn imported_funding_history(&self) -> Option<&FundingPositionHistoryV1> {
+        match &self.economic.get(&IMPORTED_FUNDING_SETUP_ID)?.action {
+            CarryActionV1::ImportFundingWithHistoryV2(boundary) => boundary.history.as_ref(),
+            _ => None,
+        }
+    }
+
+    pub(super) fn capture_funding_handoff(&self, opening_at: i64, observed_at: i64, budget: usize)
+        -> Option<ImportedFundingBoundaryV2> {
         let mut completed = self.economic.get(&IMPORTED_FUNDING_SETUP_ID).and_then(|row| match &row.action {
             CarryActionV1::ImportFundingV1(prior) => Some(prior.completed.clone()),
+            CarryActionV1::ImportFundingWithHistoryV2(prior) => Some(prior.funding.completed.clone()),
             _ => None,
         }).unwrap_or_default();
         let mut pending = Vec::new();
@@ -195,9 +256,14 @@ impl CarrySessionV1 {
                 completed.insert(id, (source.source.0, source.source_sequence));
             }
         }
-        let value = ImportedFundingHandoffV1 { observed_at, entitlements: self.state.entitlements.clone(),
+        let funding = ImportedFundingHandoffV1 { observed_at, entitlements: self.state.entitlements.clone(),
             payments: self.state.funding_payments.clone(), completed, pending };
-        if value.rows() > budget { return None; }
+        let remaining = budget.min(MAX_ROWS).checked_sub(funding.rows())?;
+        let history = self.account.plan.instruments.iter().any(|row| row.product == FinancialProductV1::Linear)
+            .then(|| FundingPositionHistoryV1::capture(&self.account, self.imported_funding_history(),
+                opening_at, observed_at, remaining)).flatten();
+        let mut value = ImportedFundingBoundaryV2 { funding, history };
+        if value.history.is_some() && value.encode().is_none() { value.history = None; }
         value.validate().ok()?;
         Some(value)
     }

@@ -1,5 +1,10 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native historical funding /144
+
+Native V6 recorded streams can recover historical funding lots from a sealed detached predecessor. The paired profile tests both margin laws and preserves the original outcome and receipt clocks.
+[Report](NATIVE_HISTORICAL_FUNDING_REPORT.md) and [result](native_historical_funding_result.json).
+
 ## Native funding handoff /143
 
 Rust V6 carries native funding entitlements, payment revisions and registered future funding through audited recorded owners. Both margin laws preserve cash, receipt timing and the tested foreign cost.

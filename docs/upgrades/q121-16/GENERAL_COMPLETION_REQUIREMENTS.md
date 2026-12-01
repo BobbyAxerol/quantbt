@@ -932,3 +932,9 @@ R1, R2, R2B, R3, R4, R5, R6, R7, R8 and R10 advance for pending recorded atomic 
 
 R1, R2, R2B, R3, R4, R5, R6, R8 and R10 advance for carried funding entitlements and payment revisions, real and rounded-zero receipts, and actual foreign funding FX. General qualification remains open.
 [Report](NATIVE_FUNDING_HANDOFF_REPORT.md) and [result](native_funding_handoff_result.json).
+
+
+### Native historical funding /144
+
+R1, R2, R2B, R3, R4, R5, R6, R8 and R10 advance for funding eligibility across audited historical lot journals, both margin laws and retained revision/receipt clocks. General qualification remains open.
+[Report](NATIVE_HISTORICAL_FUNDING_REPORT.md) and [result](native_historical_funding_result.json).

@@ -500,7 +500,9 @@ def collect_action_receipts(result, executed, pages, accounts):
     transfers = transfer_receipt_owners(pages, events, pending)
     prior_funding = prior.funding_handoff if prior else None
     prior_pages = predecessors[-1] if predecessors else None
-    if prior_funding is not None:
+    carried_entitlements = imported_entitlement_ids(prior_funding, prior_pages)
+    # Position history alone adds no funding obligation to a post-execution join.
+    if prior_funding is not None and (prior_funding.scheduled or carried_entitlements):
         require(any(row['role'] == 'imported_funding' for row in events.values()),
                 'inherited funding lacks its native opening dispatch')
     posted_funding, unposted_funding = funding_payment_owners(
@@ -613,8 +615,7 @@ def collect_action_receipts(result, executed, pages, accounts):
         authority.append(['raw_position_exit_v1', sorted(direct_exits.items())])
     if transfers:
         authority.append(['raw_transfer_receipt_owners_v1', sorted(transfers.items())])
-    discharges = funding_discharge_clocks(
-        unposted_funding, events, imported_entitlement_ids(prior_funding, prior_pages))
+    discharges = funding_discharge_clocks(unposted_funding, events, carried_entitlements)
     if discharges:
         authority.append(['unposted_funding_discharge_v1', [(identity, (account, at, dispatch))
                           for identity, account, at, dispatch in discharges]])

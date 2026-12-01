@@ -410,6 +410,38 @@ fn historical_lots_use_committed_revisions_known_before_sealing_not_current_posi
 }
 
 #[test]
+fn detached_funding_uses_later_known_correction_to_the_original_fill() {
+    let mut predecessor = account(0, FinancialRetentionV1::Audit);
+    let original = fill(1, 3, 2);
+    apply(&mut predecessor, original.clone());
+    apply(&mut predecessor, fill(2, 8, -2));
+    let history = FundingPositionHistoryV1::capture(&predecessor, None, 0, 8, 16).unwrap();
+    let mut successor = FinancialAccountV1::new(predecessor.plan.clone(), predecessor.state.clone(),
+        FinancialRetentionV1::Audit).unwrap();
+    assert_eq!(successor.position_lots_before_with_history(A, I, 8, 12, Some(&history)).unwrap(), 2);
+    let mut replacement = fill(1, 3, 3);
+    replacement.available_at = 12;
+    replacement.revision = 1;
+    let correction = FinancialOperationV1 {
+        operation_id: 3, source_event_id: original.source_event_id, revision: 1,
+        kind: FinancialOperationKindV1::Correction { target: 1, replacement: Box::new(replacement) },
+        ..fill(3, 12, 0)
+    };
+    let lineage = FinancialCorrectionLineageV1::capture(&predecessor, None, 16).unwrap();
+    let mut canonical = lineage.correction_account(&successor).unwrap();
+    apply(&mut canonical, correction.clone());
+    successor.append_revised_facts(canonical.state(), &[correction], &[], &[], &[], &[]);
+    assert_eq!(successor.position_lots_before_with_history(A, I, 8, 12, Some(&history)).unwrap(), 3);
+    assert_eq!(successor.position_lots_before_with_history(A, I, 9, 12, Some(&history)).unwrap(), 1);
+    assert!(successor.position_lots_before_with_history(A, I, 8, 11, Some(&history)).is_err());
+    assert!(successor.position_lots_before_with_history(A, I, 0, 12, Some(&history)).is_err());
+    let next = FundingPositionHistoryV1::capture(&successor, Some(&history), 8, 12, 16).unwrap();
+    let detached = FinancialAccountV1::new(successor.plan.clone(), successor.state.clone(),
+        FinancialRetentionV1::Audit).unwrap();
+    assert_eq!(detached.position_lots_before_with_history(A, I, 8, 15, Some(&next)).unwrap(), 3);
+}
+
+#[test]
 fn historical_lots_handle_variation_and_terminal_settlement_without_pnl_replay() {
     let mut a = account(-3, FinancialRetentionV1::Compact);
     apply(&mut a, fill(1, 5, 1));

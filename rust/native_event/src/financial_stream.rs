@@ -2,7 +2,7 @@
 use pyo3::{prelude::*,types::{PyDict,PyList},exceptions::PyValueError};
 use quantbt_engine::account::{
     carry::{CarryActionV1, CarryBundleV1, CarryEventV1, FinancialInputStreamV2, FinancialInputReceiptV2, ImportedFxBoundaryV1,
-        ImportedProductBoundaryV1, ImportedCorrectionHandoffV1, ImportedFundingHandoffV1,
+        ImportedProductBoundaryV1, ImportedCorrectionHandoffV1, ImportedFundingBoundaryV2,
         IMPORTED_CORRECTION_SETUP_ID, validate_imported_opening_frontier},
     native_currency::{FinancialErrorV1, FinancialOperationV1, FinancialPositionEffectV1, FinancialResult},
 };
@@ -99,7 +99,7 @@ pub(crate) struct ImportedFinancialBoundaryV1 {
     pub working_orders: Option<WorkingOrderHandoffV1>,
     pub modeled_working_orders: Option<ModeledWorkingOrderHandoffV1>,
     pub correction: Option<ImportedCorrectionHandoffV1>,
-    pub funding: Option<ImportedFundingHandoffV1>,
+    pub funding: Option<ImportedFundingBoundaryV2>,
 }
 
 impl ImportedFinancialBoundaryV1 {
@@ -188,7 +188,8 @@ impl ImportedFinancialBoundaryV1 {
 
     pub fn validate_inputs(&self, financial: &[FinancialOperationV1], events: &[CarryEventV1])
         -> FinancialResult<()> {
-        validate_imported_opening_frontier(self.opening_at, financial.iter(), events.iter())?;
+        let history_start = self.funding.as_ref().and_then(ImportedFundingBoundaryV2::history_start);
+        validate_imported_opening_frontier(self.opening_at, history_start, financial.iter(), events.iter())?;
         if let Some(fx) = &self.fx {
             fx.validate_inputs(events.iter())?;
         }

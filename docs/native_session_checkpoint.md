@@ -44,6 +44,12 @@ linked claim-restatement authorizations travel with the batch. The original
 exchange and receipt clocks govern each claim and visible order update.
 Leave all carried rows out of the successor inputs.
 
+The /144 recorded stream carries the native position-lot journal for
+late funding entitlement within the audited predecessor history. The
+original economic clock determines eligibility and availability
+limits its revision knowledge. The reader supports original /143
+funding checkpoints.
+
 The /143 recorded stream transfers audited funding obligations and
 payment revisions through a detached cutoff. Register only new funding
 rows in the successor. The source event and client receipt retain their

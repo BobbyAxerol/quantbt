@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native historical funding /144
+
+Use the paired /144 native and core wheels for historical funding across a detached recorded owner. Keep the original economic, availability and receipt times. Continue old /143 funding packets with the /144 reader.
+[Report](NATIVE_HISTORICAL_FUNDING_REPORT.md) and [result](native_historical_funding_result.json).
+
 ## Native funding handoff /143
 
 Use paired /143 core and native wheels for detached recorded funding. Omit funding rows already registered and carried by the prefix. A newly learned correction can reference the original payment in the sealed funding state. Retain the original source identities and availability and receipt times.

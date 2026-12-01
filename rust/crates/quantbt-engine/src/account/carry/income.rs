@@ -50,6 +50,10 @@ impl CarrySessionV1 {
                 handoff.install(self, state, event)?;
                 trace.disposition = CarryDispositionV1::Observation;
             }
+            A::ImportFundingWithHistoryV2(handoff) => {
+                handoff.install(self, state, event)?;
+                trace.disposition = CarryDispositionV1::Observation;
+            }
             A::FundingEstimate {
                 account,
                 instrument,
@@ -89,6 +93,9 @@ impl CarrySessionV1 {
                 }
                 let lots = if event.available_at == event.economic_at {
                     self.account.state().positions.get(&(*account, *instrument)).map_or(0, |p| p.lots)
+                } else if let Some(history) = self.imported_funding_history() {
+                    self.account.position_lots_before_with_history(*account, *instrument,
+                        event.economic_at, event.available_at, Some(history))?
                 } else {
                     self.account.position_lots_before(*account, *instrument, event.economic_at, event.available_at)?
                 };

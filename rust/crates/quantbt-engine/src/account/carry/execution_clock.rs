@@ -60,11 +60,11 @@ pub struct FinancialExecutionClockV2 {
     pub modeled_working_order_handoff: Option<ModeledWorkingOrderHandoffV1>,
     pub terminal_correction_orders: Option<WorkingOrderHandoffV1>,
     pub correction_handoff: Option<ImportedCorrectionHandoffV1>,
-    pub funding_handoff: Option<ImportedFundingHandoffV1>,
+    pub funding_handoff: Option<ImportedFundingBoundaryV2>,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
-enum ReceiptCapture { Recorded, RecordedStream, Modeled, ModeledTerminal, ModeledWorking }
+enum ReceiptCapture { Recorded, RecordedStream { opening_at: i64 }, Modeled, ModeledTerminal, ModeledWorking }
 
 impl CarrySessionV1 {
     fn capture_action_receipts_v1(&self, budget: usize, modeled: bool) -> Option<Vec<FinancialActionReceiptV1>> {
@@ -134,9 +134,9 @@ impl CarrySessionV1 {
         self.capture_execution_clock(observed_at, max_rows, ReceiptCapture::Recorded)
     }
 
-    pub fn capture_execution_clock_with_recorded_stream_v1(&self, observed_at: i64, max_rows: usize)
+    pub fn capture_execution_clock_with_recorded_stream_v1(&self, opening_at: i64, observed_at: i64, max_rows: usize)
         -> FinancialResult<Option<FinancialExecutionClockV2>> {
-        self.capture_execution_clock(observed_at, max_rows, ReceiptCapture::RecordedStream)
+        self.capture_execution_clock(observed_at, max_rows, ReceiptCapture::RecordedStream { opening_at })
     }
 
     pub fn capture_execution_clock_with_modeled_receipts_v1(&self, observed_at: i64, max_rows: usize)
@@ -156,7 +156,8 @@ impl CarrySessionV1 {
 
     fn capture_execution_clock(&self, observed_at: i64, max_rows: usize, capture: ReceiptCapture)
         -> FinancialResult<Option<FinancialExecutionClockV2>> {
-        let modeled_receipts = !matches!(capture, ReceiptCapture::Recorded | ReceiptCapture::RecordedStream);
+        let recorded_stream = matches!(capture, ReceiptCapture::RecordedStream { .. });
+        let modeled_receipts = !matches!(capture, ReceiptCapture::Recorded) && !recorded_stream;
         let modeled_handoff = matches!(capture, ReceiptCapture::ModeledTerminal | ReceiptCapture::ModeledWorking);
         if self.retention != FinancialRetentionV1::Audit { return Ok(None); }
         if max_rows == 0 || self.frontier.is_some_and(|at| at > observed_at) {
@@ -203,7 +204,7 @@ impl CarrySessionV1 {
                     Some(CarryActionV1::Order(OrderActionV1::ObservedReport { .. }
                         | OrderActionV1::ObservedCorrectionGroup(_)
                         | OrderActionV1::ObservedCorrectionBatch(_))) => "recorded_report",
-                    Some(CarryActionV1::ImportFundingV1(_)) => "imported_funding",
+                    Some(CarryActionV1::ImportFundingV1(_) | CarryActionV1::ImportFundingWithHistoryV2(_)) => "imported_funding",
                     Some(CarryActionV1::Order(_)) => "order",
                     _ => "other",
                 }};
@@ -282,7 +283,7 @@ impl CarrySessionV1 {
         let action_receipts = self.capture_action_receipts_v1(remaining, modeled_receipts);
         let detached_receipts = action_receipts.as_ref().filter(|_| !modeled_receipts);
         let working_order_handoff = detached_receipts.and_then(|rows|
-            self.capture_order_handoff(observed_at, remaining - rows.len(), false, capture == ReceiptCapture::RecordedStream));
+            self.capture_order_handoff(observed_at, remaining - rows.len(), false, recorded_stream));
         let modeled_working_order_handoff = action_receipts.as_ref()
             .filter(|_| capture == ReceiptCapture::ModeledWorking)
             .and_then(|rows| self.capture_modeled_working_orders(observed_at, remaining - rows.len()));
@@ -296,8 +297,11 @@ impl CarrySessionV1 {
             .and_then(|rows| self.capture_order_handoff(observed_at, remaining - rows.len(), true, false));
         let correction_handoff = working_order_handoff.as_ref().or(terminal_correction_orders.as_ref())
             .and_then(|_| self.capture_correction_handoff(remaining));
-        let funding_handoff = action_receipts.as_ref().filter(|_| capture == ReceiptCapture::RecordedStream)
-            .and_then(|rows| self.capture_funding_handoff(observed_at, remaining - rows.len()));
+        let funding_handoff = match capture {
+            ReceiptCapture::RecordedStream { opening_at } => action_receipts.as_ref().and_then(|rows|
+                self.capture_funding_handoff(opening_at, observed_at, remaining - rows.len())),
+            _ => None,
+        };
         Ok(Some(FinancialExecutionClockV2 { account_owner:self.account.owner,
             account_generation:self.account.generation,last_committed_operation:self.account.last_committed,
             last_available_at:self.account.last_available_at,observed_at,registered_events:registered,

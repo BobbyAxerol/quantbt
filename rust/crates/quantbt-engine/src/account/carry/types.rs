@@ -162,6 +162,7 @@ pub enum CarryActionV1 {
     },
     // Append only to preserve the existing durable event variant indices.
     ImportFundingV1(Box<super::ImportedFundingHandoffV1>),
+    ImportFundingWithHistoryV2(Box<super::ImportedFundingBoundaryV2>),
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

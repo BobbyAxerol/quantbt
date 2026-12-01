@@ -82,7 +82,7 @@ impl FinancialAuditPlanV1 {
         } else if self.modeled_action_receipts {
             session.capture_execution_clock_with_modeled_receipts_v1(self.as_of, remaining)
         } else if recorded_stream {
-            session.capture_execution_clock_with_recorded_stream_v1(self.as_of, remaining)
+            session.capture_execution_clock_with_recorded_stream_v1(self.opening_at, self.as_of, remaining)
         } else {
             session.capture_execution_clock_v2(self.as_of, remaining)
         };

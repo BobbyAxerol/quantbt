@@ -274,7 +274,7 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
     let funding = if bridge.hasattr("_native_imported_funding_boundary_v1")? {
         let body = bridge.getattr("_native_imported_funding_boundary_v1")?
             .call1((before, prefix))?.extract::<Option<Bound<'_, PyBytes>>>()?;
-        body.map(|value| quantbt_engine::account::carry::ImportedFundingHandoffV1::decode(value.as_bytes())
+        body.map(|value| quantbt_engine::account::carry::ImportedFundingBoundaryV2::decode(value.as_bytes())
             .map_err(error)).transpose()?
     } else { None };
     Ok(Some(ImportedFinancialBoundaryV1 {

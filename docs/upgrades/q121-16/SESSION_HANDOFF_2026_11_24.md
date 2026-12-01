@@ -1,5 +1,10 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Native historical funding /144
+
+The /144 exact wheel pair qualifies delayed funding over a historical position book for predeclared and newly learned inputs, including repeated owner changes.
+[Report](NATIVE_HISTORICAL_FUNDING_REPORT.md) and [result](native_historical_funding_result.json).
+
 ## Native funding handoff /143
 
 The /143 pair qualifies the recorded native funding lifecycle and its pending or newly learned revisions through detached and cold restore. General execution and outcome remain open.

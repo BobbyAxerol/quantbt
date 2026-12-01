@@ -5,6 +5,7 @@ use crate::orders::execution_v1::OrderActionV1;
 
 pub fn validate_imported_opening_frontier<'a>(
     opening_at: i64,
+    funding_history_start: Option<i64>,
     financial: impl Iterator<Item = &'a FinancialOperationV1>,
     events: impl Iterator<Item = &'a CarryEventV1>,
 ) -> FinancialResult<()> {
@@ -28,10 +29,11 @@ pub fn validate_imported_opening_frontier<'a>(
             CarryActionV1::Order(OrderActionV1::ConfigureRiskObservationsV2(valuation))
                 if event.economic_at == opening_at && event.available_at == opening_at
                     && event.received_at == opening_at && valuation.as_of == opening_at => {},
-            CarryActionV1::ImportFundingV1(_)
+            CarryActionV1::ImportFundingV1(_) | CarryActionV1::ImportFundingWithHistoryV2(_)
                 if event.event_id == super::IMPORTED_FUNDING_SETUP_ID
                     && event.available_at == opening_at => {},
-            CarryActionV1::FundingEntitlement { .. } if event.economic_at <= opening_at => {
+            CarryActionV1::FundingEntitlement { .. } if event.economic_at <= opening_at
+                && funding_history_start.is_none_or(|start| event.economic_at <= start) => {
                 return Err(FinancialErrorV1::InvalidInput("late funding entitlement requires original position history"));
             }
             CarryActionV1::Order(OrderActionV1::ObservedReport { operation: Some(operation), .. }) => {
