@@ -71502,6 +71502,22 @@ checkpoint and cutoff checks in producer-first order.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-135-modeled-terminal-owner-receipts.json) ·
 [Parallel handoff and OMA prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
 
+<a id="ri-full-closure-p12-review-register-135-phase1-controls"></a>
+**Phase 12 /135 local requirement reconciliation.** Step 58 adds
+the exact Phase 1 binding, A01 fee evidence and modeled OMA rule
+receipt. The register binds 216 guide requirements, 278 receipts
+and 2,623 literal assertions. The 12 current archived regression
+controls preserve the 281-case role roster plus four targeted
+cases. A01 retains the scoped alias and native fee results with
+the original prepared-route witness open. The rule revision
+preserves the earlier cutoff and stays on OMA's separate tuple.
+The 210 scoped and six unestablished dispositions are unchanged.
+All 29 signoffs, ten RI-F bindings and the unapproved delivery
+steps remain open. Zero independent looks. Cleanup reverified
+447 paths with no scratch.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-135-phase1-controls.json) ·
+[Prior /135 register](../docs/upgrades/ri/ri-full-closure-p12-review-register-135-modeled-terminal-owner-receipts.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
@@ -71531,7 +71547,7 @@ axes. All 29 final-release signoffs are open. Approval of this sequence
 admits coordination and the scoped local work. The presently gated
 operations are submitted when their exact prerequisites are ready.
 [Current matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
-[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-135-modeled-terminal-owner-receipts.json)
+[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-135-phase1-controls.json)
 
 ##### Approval and evidence checkpoint
 

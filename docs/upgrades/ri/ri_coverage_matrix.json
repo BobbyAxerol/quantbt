@@ -9045,6 +9045,116 @@
         "new_financial_executions": 0,
         "cleanup.scratch": 0
       }
+    },
+    "q121-135-ri-current-source-and-regression-bindings": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-bindings-135.json",
+      "receipt_sha256": "bf4972a26bdd22e8510c78680a776682738a93128fad4d59672aea9670f7f6ec",
+      "receipt_commit": "6c25e2f7b8cb74d97b4d82f00703caab11a19462",
+      "source_artifact_pins": {
+        "candidate": "60efc360fb4132a7f04af8f508e29276cf226df0",
+        "producer": "01851b61af0ea7aea6cb41f8bc9b9f43fa1bb281",
+        "ri": "90d72b00c8d1035d2f65492237ae4d051ccae029",
+        "native_elf": "7764894090d5302f3df06bd7153177a05c81867c0b85fc65e722420d4cb42cff"
+      },
+      "path": "Current RI guide to approved source and exact installed receipts",
+      "contract_profile": "Q121 /135 plus RI source; three artifact roles",
+      "data_role": "Local synthetic readers and preserved owner archives",
+      "oracle": "Source and artifact hashes, AST identities and exact JUnit nodes",
+      "observed": "31 operations, 40 V1.1 rows, 47 definitions and twelve scoped archive regression controls",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "candidate": "60efc360fb4132a7f04af8f508e29276cf226df0",
+        "roles.source": 281,
+        "roles.direct": 281,
+        "roles.rebuilt": 281,
+        "supplemental_cases_per_role": 4,
+        "imports_per_supplemental_role.source": 395,
+        "imports_per_supplemental_role.direct": 395,
+        "imports_per_supplemental_role.rebuilt": 395,
+        "distinct_current_controls": 12,
+        "findings_with_current_controls": 13,
+        "originally_open_findings": [
+          "A01",
+          "A04",
+          "A06"
+        ],
+        "requirements_open": [
+          "INT-02",
+          "V11-01"
+        ],
+        "open_signoffs": 29,
+        "holdout_looks": 0,
+        "cleanup.rehashed": 65
+      }
+    },
+    "q121-oma-ri-a01-per-fill-fees-135": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-a01-fee-alias-witness-135.json",
+      "receipt_sha256": "0913cc61b537c9152784993b2579b8b6c9852c3be4fc7e97a7070f963255986a",
+      "receipt_commit": "dffa352a5d1b22df94b5e1b9a84db16c1fa81ce5",
+      "source_artifact_pins": {
+        "oma_candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+        "oma_owner": "faaab4856051a5b096928b77bec9c9d972210724",
+        "q121_owner": "17c53f10795a89f088d23abb98006a8f630f42a1"
+      },
+      "path": "Exact portfolio fee alias and separate historical public WFO fills",
+      "contract_profile": "OMA portfolio /122 tuple and historical Q121 native WFO tuple",
+      "data_role": "Two authorized synthetic/archive cohorts, each on its original route",
+      "oracle": "Named regression XML and literal 4 bps times booked native notional",
+      "observed": "100 notional at 5 bps fee alias; 64 native fills at 4 bps; original 2,000-notional joined fixture still due",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "oma.roles": [
+          "direct",
+          "rebuilt",
+          "source"
+        ],
+        "oma.per_fill_notional": 100,
+        "oma.fees_per_fill": 0.05,
+        "oma.one_way_fee_rate": 0.0005,
+        "oma.legacy_round_trip_alias": 0.001,
+        "q121.rate": 0.0004,
+        "q121.accounts": 32,
+        "q121.fills": 64,
+        "q121.maximum_fee_error": 0.0,
+        "original_combined_witness_open": true,
+        "holdout_looks": 0,
+        "cleanup.rehashes": 54
+      }
+    },
+    "oma-ri-modeled-rule-availability-135": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p05-oma-working-gtc-rule-transition-readback-135.json",
+      "receipt_sha256": "0703dcf35fad09cd95202f4f5b6d40012be381801a2436403c61f53290542d58",
+      "receipt_commit": "08b0303602b88e81cce78bd9ec2954e79def53d6",
+      "source_artifact_pins": {
+        "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+        "oma": "15fe0cc7f62c7f17012bf47fabc8a6c4e815f811",
+        "native_elf": "32fc9e08551a7a083778c675ba99cf3bb0c1a2d6dcef27bffcc2f2388d1a582d"
+      },
+      "path": "Modeled rule revision, retained prior fill and causal reserve release",
+      "contract_profile": "OMA /122 exact artifacts; synthetic CancelAll",
+      "data_role": "Scoped synthetic order and native rule clock witness",
+      "oracle": "Git and wheel origins, literal prior and new fill and reserve arithmetic, future mutation",
+      "observed": "No change to prior fill, timed release of 400 counts and delayed cancel report",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "roles.source": 8,
+        "roles.direct": 8,
+        "roles.rebuilt": 8,
+        "role_origins": 289,
+        "rule_available_ns": 20000000000,
+        "rule_effective_ns": 15000000000,
+        "cancel_clocks_ns": [
+          20000000000,
+          20000000000,
+          22000000000
+        ],
+        "released_quote_counts": 400,
+        "future_prefix_equal": true,
+        "dated_venue_authority_open": true,
+        "original_observer_scope_open": true,
+        "holdout_looks": 0,
+        "cleanup.rehashed": 328
+      }
     }
   },
   "requirements": [
@@ -9166,7 +9276,8 @@
         "ri-02-quick-report:0",
         "ri-03-quick-report:1",
         "mode4-application",
-        "two-axis-checkpoint"
+        "two-axis-checkpoint",
+        "oma-ri-modeled-rule-availability-135"
       ],
       "open_items": {
         "owners": [
@@ -11734,7 +11845,9 @@
         "q121-116-ri-installed",
         "q121-116-ri-bindings",
         "q121-117-ri-foreign-claim-evidence",
-        "q121-117-ri-exact-evidence-carry"
+        "q121-117-ri-exact-evidence-carry",
+        "q121-135-ri-current-source-and-regression-bindings",
+        "q121-oma-ri-a01-per-fill-fees-135"
       ],
       "open_items": {
         "owners": [
@@ -11802,7 +11915,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "next-local-original-economics"
+        "next-local-original-economics",
+        "q121-oma-ri-a01-per-fill-fees-135"
       ],
       "open_items": {
         "owners": [
@@ -12078,7 +12192,8 @@
         "q121-134-ri-modeled-spot-fx-handoff",
         "q121-134-ri-retained-custody-overlay",
         "q121-135-ri-modeled-terminal-owner-receipts",
-        "q121-135-ri-retained-custody-overlay"
+        "q121-135-ri-retained-custody-overlay",
+        "q121-135-ri-current-source-and-regression-bindings"
       ],
       "open_items": {
         "owners": [
@@ -12275,7 +12390,8 @@
         "q121-113-ri-bindings",
         "q121-114-ri-bindings",
         "q121-115-ri-bindings",
-        "q121-116-ri-bindings"
+        "q121-116-ri-bindings",
+        "q121-135-ri-current-source-and-regression-bindings"
       ],
       "open_items": {
         "owners": [
@@ -13442,7 +13558,8 @@
         "oma-ri-installed-legacy-sdk-134",
         "q121-135-ri-modeled-terminal-owner-receipts",
         "q121-135-ri-installed-terminal-owner-ingress",
-        "q121-ri-fixed-mode4-source-native-capture-135"
+        "q121-ri-fixed-mode4-source-native-capture-135",
+        "q121-135-ri-current-source-and-regression-bindings"
       ],
       "open_items": {
         "owners": [
