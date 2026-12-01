@@ -72112,6 +72112,26 @@ open. Zero RI-F looks.
 [Review register](../docs/upgrades/ri/ri-full-closure-p12-review-register-143-expiry.json) ·
 [Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
 
+<a id="ri-full-closure-p12-development-and-custody-144"></a>
+**Phase 12 owner-evidence development follow-up.** Maintainer approval
+covers scoped development controls and replay for RI-05/06/07–08 and the
+pending slot design. The approved local scope is complete. Both exact
+`/143` installed roles pass 79 selected tests and retain the 250 USD native
+size/fill development control, cutoff-24 shortfall and six-row capture join.
+Both roles fit and execute the registered C0/C1 Mode 4 pair on the existing
+Rust route. The same accounting paths and fills reproduce across installs.
+The separate exact OMA `/122` tuple executes the matched native slot policy.
+Inherited custody reaches 544,693 paths through Q121 `/144`, with 15,988
+missing and three changed historical originals. The integrated `/144`
+runtime, complete reactive liability pair, producer originals, scientific
+review and final delivery retain their open gates. RI-10 production remains
+`PLAN_ONLY`. Zero RI-F looks. Q121 owns financial source and expiry
+adoption, OMA owns modeled slot and feedback, and RI owns cutoff and
+installed readback.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p12-development-and-custody-144.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-development-and-custody-144.json) ·
+[RI Guide §§5–8](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
