@@ -1,8 +1,10 @@
 """Venue tier proofs on the public native account-risk route."""
 from dataclasses import replace
+from decimal import Decimal
 from hashlib import sha256
 from pathlib import Path
 import json
+from math import inf, nextafter
 
 import pytest
 
@@ -138,3 +140,85 @@ def test_guide_mar07_literal_boundary_and_deduction(lots, expected):
     )
     _, risk = run("binance", lots, 1, compiled("binance", override=override))
     assert actual(risk)["maintenance_margin"] == expected
+
+
+PUBLIC_SNAPSHOT = (
+    Path(__file__).resolve().parents[2]
+    / "docs/upgrades/oma/venue_profile_specs/okx-binance-public-2026-12-01.json"
+).read_bytes()
+PUBLIC_SNAPSHOT_SHA256 = "04d1d2851cc2b160be6ef39d26072037ce3f0306b218e641ce0d129f6fc201c3"
+PUBLIC_MAINTENANCE = {
+    venue: profile["maintenance"]
+    for venue, profile in json.loads(PUBLIC_SNAPSHOT)["profiles"].items()
+}
+
+
+def public_schedule(venue):
+    return compile_venue_maintenance_schedule(
+        PUBLIC_SNAPSHOT, manifest_sha256=PUBLIC_SNAPSHOT_SHA256, venue=venue,
+        symbol=PUBLIC_MAINTENANCE[venue]["instrument"], instrument=0,
+        known_at_ns=KNOWN, effective_at_ns=KNOWN,
+    )
+
+
+def public_rows(venue):
+    published = PUBLIC_MAINTENANCE[venue]
+    return [dict(zip(published["columns"], row, strict=True)) for row in published["tiers"]]
+
+
+@pytest.mark.parametrize("venue", ["okx", "binance"])
+def test_all_published_tier_boundaries_against_a_decimal_oracle(venue):
+    policy = public_schedule(venue)
+    rows = public_rows(venue)
+    if venue == "okx":
+        limits = [int(Decimal(row["maxSz"]) / Decimal(".01")) for row in rows]
+        rates = [Decimal(row["mmr"]) for row in rows]
+        deductions = [Decimal(0)] * len(rows)
+        mark = 60_000
+        notional_per_lot = Decimal("0.01") * Decimal("0.01") * mark
+        instrument = FinancialInstrument(0, "0.01", multiplier="0.01")
+    else:
+        limits = [int(Decimal(row["notional_cap_inclusive"])) for row in rows]
+        rates = [Decimal(row["maintenance_rate"]) for row in rows]
+        deductions = [Decimal(row["maintenance_amount_derived"]) for row in rows]
+        mark = 100_000
+        notional_per_lot = Decimal("0.00001") * mark
+        instrument = FinancialInstrument(0, "0.00001")
+    for index, upper in enumerate(limits):
+        for lots, expected_index in ((upper - 1, index), (upper, index), (upper + 1, index + 1)):
+            if expected_index == len(limits):
+                with pytest.raises(ValueError, match="position exceeds declared maintenance tiers"):
+                    run(venue, lots, mark, policy, cash=10_000_000_000, instrument=instrument)
+                continue
+            expected = notional_per_lot * lots * rates[expected_index] - deductions[expected_index]
+            result, risk = run(venue, lots, mark, policy, cash=10_000_000_000, instrument=instrument)
+            assert actual(risk)["maintenance_margin"] == pytest.approx(float(expected), rel=1e-13), (
+                venue, index, lots, expected
+            )
+            assert result.native.posting_count == 0
+
+
+@pytest.mark.parametrize("lots", [1, -1])
+def test_top_binance_cap_on_the_decimal_lattice_and_one_price_step_above(lots):
+    policy = public_schedule("binance")
+    instrument = FinancialInstrument(0, "0.00001")
+    mark = 180_000_000_000_000.0
+    assert Decimal("0.00001") * Decimal(str(mark)) == Decimal(1800000000)
+    assert float(Decimal("0.00001")) * mark > 1_800_000_000
+    _, risk = run("binance", lots, mark, policy, cash=2_000_000_000, instrument=instrument)
+    assert actual(risk)["maintenance_margin"] == 478_518_000
+    with pytest.raises(ValueError, match="position exceeds declared maintenance tiers"):
+        run("binance", lots, nextafter(mark, inf), policy, cash=2_000_000_000, instrument=instrument)
+
+
+@pytest.mark.parametrize("mark,rate", [(nextafter(3.0, -inf), ".004"), (3.0, ".004"), (nextafter(3.0, inf), ".05")])
+def test_close_price_steps_select_the_correct_side_of_a_discontinuous_cap(mark, rate):
+    override = MaintenanceScheduleOverrideV1(
+        parent_snapshot_sha256=MANIFEST_SHA256, venue="binance", symbol="BTCUSDT",
+        known_at_ns=KNOWN, effective_at_ns=KNOWN, reason="discontinuous edge witness",
+        tiers=(MaintenanceTierV1(0.3, 0.004), MaintenanceTierV1(1.0, 0.05)),
+    )
+    instrument = FinancialInstrument(0, "0.01", multiplier="0.5")
+    _, risk = run("binance", 20, mark, compiled("binance", override=override), instrument=instrument)
+    expected = Decimal("0.2") * Decimal("0.5") * Decimal(str(mark)) * Decimal(rate)
+    assert actual(risk)["maintenance_margin"] == pytest.approx(float(expected), abs=1e-14)
