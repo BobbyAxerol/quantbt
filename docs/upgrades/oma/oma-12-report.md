@@ -567,6 +567,13 @@ Cleanup verified 35 protected paths and observed 141,619,200 bytes and
 Dated venue policy and independent review remain with their owners.
 [POL-04 raw traces, literal oracle and cleanup](oma-12-pol04-definition-transition.json)
 
+RI `08b0303` verified the candidate and ELF, eight snapshots and 289
+import origins per role. The modeled cancellation restores 400 quote
+counts at 20 s and reaches the client at 22 s. The former fill keeps
+definition 1 and the future mutation preserves the earlier prefix.
+RI-05 observer authority and the dated venue profile stay open.
+[RI rule-transition readback](../../../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p05-oma-working-gtc-rule-transition-readback-135.md)
+
 ## SRC-05 frozen issue export and installed regressions
 
 Seven embedded issue records in the pinned Q121 guide match the owner
@@ -651,3 +658,27 @@ successor needs the same ingress, valid expiry, restore and signed
 reader checks on its own artifacts.
 [Parallel handoff](../../../../ri-v1.2/upgrade/QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md) ·
 [RI successor receipt](../../../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-modeled-terminal-owner-receipts-135.md)
+
+## Owner inputs for RES-03 and MAR-07
+
+**RES-03.** OMA policy and Q121 account/resource owners must identify
+the dated eligibility, currency, pending-quota authority and effective
+and report clocks. The closing test needs a competing request while
+the first order holds the quota, followed by cancel-effective release.
+The alternate eligible draw posts principal and accrues interest once
+at their own clocks. The current resource view preserves the explicit
+unavailable status pending that authority.
+
+**MAR-07.** OMA policy, the venue/data owner and Q121 margin must bind
+the dated schedule, native tier basis, deduction, rounding and fee/risk
+event precedence. The guide's arithmetic gives MMR 200 at 40,000, 250 at
+50,000 and 450 at 70,000. A flat 1% minus 250 matches the latter two and
+gives 150 at 40,000. The independent arithmetic check also verifies
+249.995 at 49,999 and 250.01 at 50,001 before native rounding. Run the
+native check on both sides with the owner-approved rounding, then
+verify headroom before and after actual cost at the applicable clocks.
+
+The read-only journal pins the exact source expressions, the rational
+oracle and the RI receipt. The audit created no scratch. Both producer
+closing tests and independent OMA-12 review remain open.
+[Closing-test journal](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-47/closing-tests.json)

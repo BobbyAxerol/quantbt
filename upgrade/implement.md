@@ -62679,6 +62679,15 @@ margin owners and the dated venue/data owner retain the corresponding
 closing tests.
 [Requirement and authority register](../docs/upgrades/oma/oma-12-acceptance-register.json)
 
+The MAR-07 reference check verifies 200 at 40,000, 250 at 50,000 and
+450 at 70,000. The flat 1% minus 250 control passes the latter two
+examples and fails the lower-tier check. RES-03's closing test adds
+competition while quota is held, cancel-effective release and the
+alternate actual debt/accrual branch. RI `08b0303` verifies the distinct
+POL-04 modeled rule-transition readback on all three candidate roles.
+Keep dated schedule, producer authority and independent review open.
+[Closing-test inputs and RI readback](../docs/upgrades/oma/oma-12-report.md#owner-inputs-for-res-03-and-mar-07)
+
 **W7 candidate review packet.** The pinned guide supplies 27 checklist
 items across §§19.4–19.5. The packet links each to artifact/evidence
 scope, unresolved owner gates or the separate maintainer decision.
