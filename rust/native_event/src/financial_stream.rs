@@ -124,6 +124,9 @@ impl ImportedFinancialBoundaryV1 {
         if carry.events.iter().any(|event| event.event_id == IMPORTED_RECEIPT_SETUP_ID) {
             return Err(FinancialErrorV1::DuplicateConflict);
         }
+        if let Some(book) = self.working_book() {
+            book.validate_new_submissions(&carry.events)?;
+        }
         let action = match (&self.terminal_orders, &self.working_orders, &self.modeled_working_orders) {
             (_, _, Some(handoff)) => {
                 handoff.validate_new_inputs(&carry.events)?;
@@ -152,6 +155,9 @@ impl ImportedFinancialBoundaryV1 {
             microstep: 0, revision: 0, causes: vec![setup.event_id], fees: Vec::new(),
             action: CarryActionV1::Order(action),
         });
+        if let Some(book) = self.working_book() {
+            carry.events.extend(book.inherited_submissions());
+        }
         if let Some(handoff) = &self.modeled_working_orders {
             for event in handoff.inherited_business_events() {
                 if carry.events.iter().any(|row| row.event_id == event.event_id) {

@@ -1,5 +1,10 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native predeclared submission handoff /139
+
+Rust V6 preserves scheduled client commands already registered beyond the predecessor cutoff. Modeled and recorded results keep original source clocks, monetary effects and receipt ownership.
+[Report](NATIVE_PREDECLARED_SUBMISSIONS_REPORT.md) and [result](native_predeclared_submissions_result.json).
+
 ## Native pending arrival handoff /138
 
 Rust V6 preserves the pending exchange arrival before the first acknowledgement under both margin laws. Modeled and recorded controls reconcile actual fills, costs and client clocks.

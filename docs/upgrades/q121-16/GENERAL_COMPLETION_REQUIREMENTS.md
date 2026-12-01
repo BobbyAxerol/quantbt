@@ -902,3 +902,9 @@ R1, R2, R2B, R3, R4, R5, R8 and R10 advance for sealed native placements awaitin
 
 R1, R2, R2B, R3, R4, R5, R8 and R10 advance for sealed client submissions awaiting their original exchange arrivals. Both margin laws reconcile modeled IOC, GTD priority and recorded fees against the uninterrupted owner. General qualification remains open.
 [Report](NATIVE_PENDING_ARRIVAL_HANDOFF_REPORT.md) and [result](native_pending_arrival_handoff_result.json).
+
+
+### Native predeclared submission handoff /139
+
+R1, R2, R2B, R3, R4, R5, R8 and R10 advance for sealed predeclared client submissions at their original clocks. Both margin laws reconcile predeclared modeled exits and recorded fees against the uninterrupted owner. General qualification remains open.
+[Report](NATIVE_PREDECLARED_SUBMISSIONS_REPORT.md) and [result](native_predeclared_submissions_result.json).

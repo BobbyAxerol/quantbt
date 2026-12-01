@@ -14,7 +14,7 @@ pub(super) fn invalid() -> FinancialErrorV1 {
     FinancialErrorV1::InvalidInput("working orders differ from the sealed predecessor")
 }
 
-fn command_order(command: &OrderCommandV1) -> u64 {
+pub(super) fn command_order(command: &OrderCommandV1) -> u64 {
     match &command.kind {
         OrderCommandKindV1::Place(place) => place.order_id,
         OrderCommandKindV1::Cancel { order_id } | OrderCommandKindV1::Amend { order_id, .. } => *order_id,
@@ -23,7 +23,7 @@ fn command_order(command: &OrderCommandV1) -> u64 {
 
 fn future_order(event: &CarryEventV1) -> Option<u64> {
     match &event.action {
-        CarryActionV1::Order(OrderActionV1::CommandArrival(command)) => Some(command_order(command)),
+        CarryActionV1::Order(OrderActionV1::Submit(command) | OrderActionV1::CommandArrival(command)) => Some(command_order(command)),
         CarryActionV1::Order(OrderActionV1::Expire { order_id }) => Some(*order_id),
         _ => None,
     }
@@ -51,10 +51,13 @@ impl WorkingOrderHandoffV1 {
 
     pub fn working_ids(&self) -> impl Iterator<Item = u64> + '_ {
         self.orders.iter().filter(|row| can_own_arrival(row.lifecycle.lifecycle())).map(|row| row.place.order_id)
+            .chain(self.pending_submissions().filter_map(future_order))
+            .collect::<BTreeSet<_>>().into_iter()
     }
 
     pub fn report_mode(&self) -> Option<ReportModeV1> {
         self.orders.first().map(|row| row.lifecycle.report_mode())
+            .or_else(|| self.pending_submissions().next().map(|_| ReportModeV1::Incremental))
     }
 
     pub fn matches_opening_reservations(&self, opening: &FinancialStateV1) -> bool {
@@ -62,11 +65,61 @@ impl WorkingOrderHandoffV1 {
     }
 
     pub fn scheduled_owners(&self) -> Vec<(u64, u64, u32)> {
-        let owners: BTreeMap<_, _> = self.orders.iter().map(|row| (row.place.order_id, row.place.account.0)).collect();
+        let owners = self.order_owners();
         self.scheduled.iter().filter_map(|row| {
             let order = future_order(row)?;
-            Some((row.event_id, order, *owners.get(&order)?))
+            Some((row.event_id, order, owners.get(&order)?.0))
         }).collect()
+    }
+
+    pub(super) fn pending_submissions(&self) -> impl Iterator<Item = &CarryEventV1> {
+        self.scheduled.iter().filter(|event| matches!(event.action, CarryActionV1::Order(OrderActionV1::Submit(_))))
+    }
+
+    pub(super) fn order_owners(&self) -> BTreeMap<u64, quantbt_domain::ids::AccountId> {
+        self.orders.iter().map(|row| (row.place.order_id, row.place.account))
+            .chain(self.pending_submissions().filter_map(|event| {
+                match &event.action {
+                    CarryActionV1::Order(OrderActionV1::Submit(OrderCommandV1 { kind: OrderCommandKindV1::Place(place), .. })) =>
+                        Some((place.order_id, place.account)),
+                    _ => None,
+                }
+            })).collect()
+    }
+
+    pub fn inherited_submissions(&self) -> impl Iterator<Item = CarryEventV1> + '_ {
+        self.pending_submissions().map(|event| {
+            let mut event = event.clone();
+            if !event.causes.contains(&IMPORTED_RECEIPT_SETUP_ID) {
+                event.causes.push(IMPORTED_RECEIPT_SETUP_ID);
+            }
+            event
+        })
+    }
+
+    pub fn validate_new_submissions(&self, events: &[CarryEventV1]) -> FinancialResult<()> {
+        let mut identities = BTreeSet::new();
+        let mut source_slots = BTreeSet::new();
+        let mut commands = BTreeSet::new();
+        let mut placements = BTreeSet::new();
+        for event in self.pending_submissions() {
+            let CarryActionV1::Order(OrderActionV1::Submit(command)) = &event.action else { unreachable!(); };
+            identities.insert(event.event_id);
+            source_slots.insert((event.source_id, event.source_sequence));
+            commands.insert(command.command_id);
+            if let OrderCommandKindV1::Place(place) = &command.kind {
+                placements.insert(place.order_id);
+            }
+        }
+        if events.iter().any(|event| identities.contains(&event.event_id)
+            || source_slots.contains(&(event.source_id, event.source_sequence))
+            || matches!(&event.action, CarryActionV1::Order(OrderActionV1::Submit(command))
+                if commands.contains(&command.command_id)
+                    || matches!(&command.kind, OrderCommandKindV1::Place(place) if placements.contains(&place.order_id))))
+        {
+            return Err(FinancialErrorV1::InvalidInput("pending submission is already owned by the predecessor"));
+        }
+        Ok(())
     }
 
     pub(super) fn validate(&self) -> FinancialResult<()> {
@@ -77,7 +130,8 @@ impl WorkingOrderHandoffV1 {
         let working: BTreeSet<_> = self.orders.iter().filter(|row| row.lifecycle.lifecycle().is_working())
             .map(|row| row.place.order_id).collect();
         let modeled = modeled_pending.is_some();
-        if self.orders.is_empty() || self.orders.len() > 4096 || self.commands.len() > 4096 || self.scheduled.len() > 4096
+        if (self.orders.is_empty() && self.pending_submissions().next().is_none())
+            || self.orders.len() > 4096 || self.commands.len() > 4096 || self.scheduled.len() > 4096
             || !(1 << 61..1 << 62).contains(&self.next_operation) {
             return Err(invalid());
         }
@@ -128,9 +182,36 @@ impl WorkingOrderHandoffV1 {
         }
         let mut events = BTreeSet::new();
         let live: BTreeSet<_> = self.working_ids().collect();
+        let owners = self.order_owners();
+        let mut future_commands = BTreeSet::new();
+        let mut future_slots = BTreeSet::new();
         for row in &self.scheduled {
-            if !events.insert(row.event_id) || row.available_at <= self.feedback.observed_at
-                || !row.fees.is_empty() {
+            if !events.insert(row.event_id) || !row.fees.is_empty() {
+                return Err(invalid());
+            }
+            if let CarryActionV1::Order(OrderActionV1::Submit(command)) = &row.action {
+                if row.event_id >= 1 << 56 || !(1..1 << 63).contains(&row.source_id)
+                    || row.economic_at > row.available_at || row.available_at > row.received_at
+                    || row.received_at <= self.feedback.observed_at || row.revision != 0
+                    || row.causes.is_empty() || commands.contains_key(&command.command_id)
+                    || !future_commands.insert(command.command_id)
+                    || !future_slots.insert((row.source_id, row.source_sequence))
+                    || !owners.contains_key(&command_order(command)) {
+                    return Err(invalid());
+                }
+                match &command.kind {
+                    OrderCommandKindV1::Place(place)
+                        if !order_ids.insert(place.order_id) || place.order_id > i64::MAX as u64
+                            || (!modeled && !place.reduce_only)
+                            || !matches!(place.demand, OrderDemandV1::Lots(lots) if lots > 0)
+                            || place.revision_id == 0 => return Err(invalid()),
+                    OrderCommandKindV1::Amend { total, .. }
+                        if !matches!(total, OrderDemandV1::Lots(lots) if *lots > 0) => return Err(invalid()),
+                    _ => {}
+                }
+                continue;
+            }
+            if row.available_at <= self.feedback.observed_at {
                 return Err(invalid());
             }
             match &row.action {
@@ -181,7 +262,8 @@ impl WorkingOrderHandoffV1 {
 
     pub(super) fn scheduled_order_actions(&self) -> Vec<(OrderActionV1, EventTimesV1)> {
         self.scheduled.iter().filter_map(|row| {
-            let CarryActionV1::Order(action) = &row.action else { return None; };
+            let CarryActionV1::Order(action @ (OrderActionV1::CommandArrival(_) | OrderActionV1::Expire { .. }))
+                = &row.action else { return None; };
             Some((action.clone(), EventTimesV1 { economic: TimestampNs(row.economic_at),
                 available: TimestampNs(row.available_at), received: TimestampNs(row.received_at) }))
         }).collect()
@@ -206,20 +288,38 @@ impl CarrySessionV1 {
         -> Option<WorkingOrderHandoffV1> {
         let owner = self.order_execution.as_ref()?;
         if owner.liquidity.is_some() || owner.business_plan.is_some()
-            || !owner.algorithms.is_empty() || !owner.packages.is_empty() || !owner.close_all.is_empty()
-            || terminal == owner.orders.iter().any(|(_, order)| can_own_arrival(order.lifecycle.lifecycle())) {
+            || !owner.algorithms.is_empty() || !owner.packages.is_empty() || !owner.close_all.is_empty() {
             return None;
         }
         let handoff = self.capture_working_book(observed_at, budget)?;
+        if terminal == handoff.working_ids().next().is_some() { return None; }
         handoff.validate().ok()?;
         Some(handoff)
     }
 
     pub(super) fn capture_working_book(&self, observed_at: i64, budget: usize) -> Option<WorkingOrderHandoffV1> {
         let owner = self.order_execution.as_ref()?;
-        let scheduled: Vec<_> = self.economic.values().filter(|event| future_order(event).is_some()
+        let mut scheduled: Vec<_> = self.economic.values().filter(|event| future_order(event).is_some()
             && self.clock.registered_dispatch_v1(event.event_id).is_some_and(|(_, dispatch)| dispatch.is_none()))
             .cloned().collect();
+        if scheduled.iter().filter(|event| matches!(event.action, CarryActionV1::Order(OrderActionV1::Submit(_))))
+            .any(|event| event.causes.iter().any(|id| {
+                self.economic.get(id).is_none_or(|cause| !matches!(&cause.action, CarryActionV1::Order(
+                    OrderActionV1::Configure { .. } | OrderActionV1::ConfigureRiskObservations(_)
+                    | OrderActionV1::ConfigureRiskObservationsV2(_)
+                    | OrderActionV1::ConfigureBusinessResponses(_) | OrderActionV1::ImportWorkingOrdersV1 { .. }
+                    | OrderActionV1::ImportModeledWorkingOrdersV1 { .. }
+                    | OrderActionV1::ImportAccountReceiptsV2 { .. })))
+            }))
+            || owner.orders.is_empty() && owner.profile.report_mode != ReportModeV1::Incremental {
+            return None;
+        }
+        for event in scheduled.iter_mut().filter(|event| matches!(event.action, CarryActionV1::Order(OrderActionV1::Submit(_)))) {
+            // The import seed loads the already configured response plan.
+            // No new ConfigureBusinessResponses runs in the successor.
+            event.causes.retain(|id| !self.economic.get(id).is_some_and(|cause|
+                matches!(cause.action, CarryActionV1::Order(OrderActionV1::ConfigureBusinessResponses(_)))));
+        }
         let budget = budget.checked_sub(owner.orders.len() + owner.commands.len() + scheduled.len())?;
         let feedback = self.capture_order_feedback_context(observed_at, budget)?;
         Some(WorkingOrderHandoffV1 {

@@ -25,20 +25,19 @@ impl ModeledWorkingOrderHandoffV1 {
     }
 
     pub fn working_ids(&self) -> impl Iterator<Item = u64> + '_ {
-        self.book.orders.iter()
-            .filter(|row| row.lifecycle.lifecycle().is_working() || row.lifecycle.pending_action().is_some())
-            .map(|row| row.place.order_id)
+        self.book.working_ids().chain(self.book.orders.iter()
+            .filter(|row| !row.lifecycle.lifecycle().is_working() && row.lifecycle.pending_action().is_some())
+            .map(|row| row.place.order_id)).collect::<BTreeSet<_>>().into_iter()
     }
 
     pub fn scheduled_owners(&self) -> Vec<(u64, u64, u32)> {
         let mut rows = self.book.scheduled_owners();
-        let owners: BTreeMap<_, _> = self.book.orders.iter()
-            .map(|row| (row.place.order_id, row.place.account.0)).collect();
+        let owners = self.book.order_owners();
         if let Some(plan) = &self.business_plan {
             let responses: BTreeMap<_, _> = plan.responses.iter().map(|row| (row.event_id, row.order_id)).collect();
             rows.extend(self.business_events.iter().filter_map(|event| {
                 let order = *responses.get(&event.event_id)?;
-                Some((event.event_id, order, *owners.get(&order)?))
+                Some((event.event_id, order, owners.get(&order)?.0))
             }));
         }
         rows.sort_unstable();
@@ -94,9 +93,16 @@ impl ModeledWorkingOrderHandoffV1 {
             .filter_map(|order| order.lifecycle.pending_command()
                 .map(|command| (command.id.0, order.place.order_id)))
             .collect();
+        let planned: BTreeMap<_, _> = self.book.pending_submissions().filter_map(|event| {
+            let CarryActionV1::Order(OrderActionV1::Submit(command)) = &event.action else { return None; };
+            Some((command.command_id, (super::imported_working_orders::command_order(command), event.received_at)))
+        }).collect();
         let mut pending = BTreeSet::new();
         for event in &self.business_events {
             let row = responses.get(&event.event_id).ok_or_else(invalid)?;
+            let active = pending_orders.get(&row.command_id) == Some(&row.order_id);
+            let future = planned.get(&row.command_id).is_some_and(|&(order, at)|
+                order == row.order_id && at <= row.economic_at && at < row.effective_at);
             if !matches!(event.action, CarryActionV1::Order(OrderActionV1::BusinessResponse { response_event_id })
                     if response_event_id == row.event_id)
                 || event.available_at <= self.book.feedback.observed_at
@@ -104,8 +110,8 @@ impl ModeledWorkingOrderHandoffV1 {
                     event.received_at, event.microstep) != (row.source_id, row.source_sequence,
                     row.economic_at, row.available_at, row.received_at, row.microstep)
                 || event.causes != [IMPORTED_RECEIPT_SETUP_ID] || !event.fees.is_empty()
-                || pending_orders.get(&row.command_id) != Some(&row.order_id)
-                || !pending.insert(row.command_id)
+                || !(active || future)
+                || active && !pending.insert(row.command_id)
             {
                 return Err(invalid());
             }
@@ -152,8 +158,6 @@ impl CarrySessionV1 {
         let owner = self.order_execution.as_ref()?;
         if owner.liquidity.is_some() || !owner.fee_rules.is_empty() || owner.definition_history.len() != owner.bindings.len()
             || !owner.algorithms.is_empty() || !owner.packages.is_empty() || !owner.close_all.is_empty()
-            || !owner.orders.iter().any(|(_, order)|
-                order.lifecycle.lifecycle().is_working() || order.lifecycle.pending_action().is_some())
         {
             return None;
         }

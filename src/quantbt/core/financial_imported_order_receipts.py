@@ -164,6 +164,21 @@ def validate_pending_order_receipts(segment, packet, predecessor, source):
     require(len(scheduled) == len(packet.scheduled) and scheduled.isdisjoint(events)
             and all(order in packet.working and account in accounts for _, order, account in packet.scheduled),
             'working order scheduled actions changed owner or dispatch state')
+    if segment.predeclared_order_ids:
+        prior_scheduled = set(predecessor.scheduled) if predecessor is not None else set()
+        original = {row.event_id: row.command for row in source.component.order_bundle.scheduled_commands
+                    if row.received_at > closing}
+        owners = set()
+        for event, order, account in packet.scheduled:
+            if event >= 1 << 56:
+                continue
+            command = original.get(event)
+            if ((event, order, account) in prior_scheduled
+                    or command is not None and command.order_id == order
+                    and (command.action != 'place' or command.account == account)):
+                owners.add(order)
+        require(set(segment.predeclared_order_ids) <= owners,
+                'predeclared order lacks its sealed original submission')
     order_ids = {row['operation_id']: row['order_id'] for row in segment.pages.rows('carry.execution_links')
                  if row['operation_id'] is not None}
     exits = {(row['event_id'], order_ids[row['operation_id']]) for row in clock.roots()

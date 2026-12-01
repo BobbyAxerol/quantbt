@@ -16,6 +16,11 @@ original request chain with `with_action_fx_basis`. Export
 timestamp with the sealed balances, positions, reservations, price
 clocks, risk and order policy. Pass the prefix as
 `imported_action_prefix` to `NativeFinancialStreamSessionV2`.
+When the predecessor already registered future client submissions,
+the /139 pair carries them without a second user submission. A
+predeclared command keeps its original source and receive time.
+The successor request supplies only new inputs.
+
 A submitted placement whose original exchange-arrival event is still
 pending can transfer before its first order report. The successor keeps
 the submitted phase, command terms and due time. Its original

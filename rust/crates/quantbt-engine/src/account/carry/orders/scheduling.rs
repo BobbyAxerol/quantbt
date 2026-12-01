@@ -178,7 +178,10 @@ impl CarrySessionV1 {
         extra: Vec<(OrderActionV1, EventTimesV1)>,
         work_origin: CommandWorkOriginV1,
     ) -> FinancialResult<()> {
-        self.guard_imported_terminal_order_ids(commands)?;
+        if !self.imported_working_orders().is_some_and(|book|
+            book.pending_submissions().any(|event| event.event_id == cause)) {
+            self.guard_imported_terminal_order_ids(commands)?;
+        }
         self.observe_submitted_commands(work_origin, commands.len());
         let order = self
             .order_execution

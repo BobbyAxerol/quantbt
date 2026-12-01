@@ -1,5 +1,10 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Native predeclared submission handoff /139
+
+The /139 pair qualifies predeclared modeled and recorded client submissions through owner changes, including an empty initial order history. General execution and outcome remain open.
+[Report](NATIVE_PREDECLARED_SUBMISSIONS_REPORT.md) and [result](native_predeclared_submissions_result.json).
+
 ## Native pending arrival handoff /138
 
 The /138 native wheel with the existing core qualifies imported placements before exchange arrival, including an empty report history. General execution and outcome remain open.

@@ -64,6 +64,7 @@ class FinancialActionSegmentV1:
     identity: str = field(init=False)
     terminal_feedback_digest: str | None = None
     working_order_ids: tuple[int, ...] = ()
+    predeclared_order_ids: tuple[int, ...] = ()
 
     def __post_init__(self):
         require(type(self) is FinancialActionSegmentV1 and type(self.binding) is FinancialActionBindingV1
@@ -89,11 +90,17 @@ class FinancialActionSegmentV1:
             authority.append(self.terminal_feedback_digest)
         require(type(self.working_order_ids) is tuple and all(type(order) is int for order in self.working_order_ids)
                 and self.working_order_ids == tuple(sorted(set(self.working_order_ids))), 'invalid native working order IDs')
+        planned = self.predeclared_order_ids
+        require(type(planned) is tuple and all(type(order) is int for order in planned)
+                and planned == tuple(sorted(set(planned))) and set(planned).issubset(self.working_order_ids),
+                'invalid native predeclared order IDs')
         if self.working_order_ids:
-            declared = {f'order:{order}' for order in self.working_order_ids}
+            declared = {f'order:{order}' for order in set(self.working_order_ids).difference(planned)}
             observed = {label for _, pending, _ in self.order_facts for label in pending if label.startswith('order:')}
             require(declared == observed and self.terminal_feedback_digest is not None, 'working order snapshot differs from native obligations')
             authority.append(self.working_order_ids)
+        if planned:
+            authority.append(('predeclared_submissions_v1', planned))
         object.__setattr__(self, 'identity', hashlib.sha256(_encode(authority)).hexdigest())
 
     def __setstate__(self, state):
@@ -101,13 +108,16 @@ class FinancialActionSegmentV1:
             state = (*state, None)
         if len(state) == 5:
             state = (*state, ())
+        if len(state) == 6:
+            state = (*state, ())
         for member, value in zip(fields(self), state, strict=True):
             object.__setattr__(self, member.name, value)
 
     def validate(self):
         rebuilt = FinancialActionSegmentV1(binding=self.binding, pages=self.pages, order_facts=self.order_facts,
                                            terminal_feedback_digest=self.terminal_feedback_digest,
-                                           working_order_ids=self.working_order_ids)
+                                           working_order_ids=self.working_order_ids,
+                                           predeclared_order_ids=self.predeclared_order_ids)
         require(rebuilt.identity == self.identity, 'action history segment identity changed')
 
     def boundary_obligations(self, *, product_claims=False, product_receipts=False, working_orders=False):
@@ -148,14 +158,19 @@ def capture_action_segment(result, *, context=None):
         facts.append((scope.action_id, tuple(sorted(set(pending))), identity))
     digest = None
     working = ()
+    predeclared = ()
     if type(plan) is FinancialActionPlanV6:
         from .financial_imported_order_receipts import feedback_digest, read_order_feedback
         packet = read_order_feedback(result, binding.executed.request)
         if packet is not None:
             digest = feedback_digest(*packet)
             working = packet[2]
+            observed = {label for _, pending, _ in facts for label in pending}
+            predeclared = tuple(sorted({order for event, order, _ in packet[3]
+                                        if event < 1 << 56 and f'order:{order}' not in observed}))
     return FinancialActionSegmentV1(binding=binding, pages=pages, order_facts=tuple(facts),
-                                   terminal_feedback_digest=digest, working_order_ids=working)
+                                   terminal_feedback_digest=digest, working_order_ids=working,
+                                   predeclared_order_ids=predeclared)
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

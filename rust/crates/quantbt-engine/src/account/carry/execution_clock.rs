@@ -274,13 +274,15 @@ impl CarrySessionV1 {
         let remaining = max_rows - registered - root_count - package_rows;
         let action_receipts = self.capture_action_receipts_v1(remaining, modeled_receipts);
         let detached_receipts = action_receipts.as_ref().filter(|_| !modeled_receipts);
-        let terminal_order_feedback = action_receipts.as_ref().filter(|_| !modeled_receipts || modeled_handoff)
-            .and_then(|rows| self.capture_terminal_order_feedback(observed_at, remaining - rows.len(), modeled_handoff));
-        let working_order_handoff = detached_receipts.filter(|_| terminal_order_feedback.is_none()).and_then(|rows|
+        let working_order_handoff = detached_receipts.and_then(|rows|
             self.capture_order_handoff(observed_at, remaining - rows.len(), false));
         let modeled_working_order_handoff = action_receipts.as_ref()
-            .filter(|_| capture == ReceiptCapture::ModeledWorking && terminal_order_feedback.is_none())
+            .filter(|_| capture == ReceiptCapture::ModeledWorking)
             .and_then(|rows| self.capture_modeled_working_orders(observed_at, remaining - rows.len()));
+        let terminal_order_feedback = action_receipts.as_ref()
+            .filter(|_| (!modeled_receipts || modeled_handoff)
+                && working_order_handoff.is_none() && modeled_working_order_handoff.is_none())
+            .and_then(|rows| self.capture_terminal_order_feedback(observed_at, remaining - rows.len(), modeled_handoff));
         let terminal_correction_orders = detached_receipts
             .filter(|_| working_order_handoff.is_none() && self.state.products.claims.values().any(|claim|
                 self.state.products.closed.contains(&(claim.account, claim.instrument))))
