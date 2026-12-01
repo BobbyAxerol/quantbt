@@ -133,6 +133,7 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
     from .order_bar_controller import required_capabilities as controller_capabilities
     from .order_contingent import required_capabilities as contingent_capabilities
     from .order_recorded_algorithms import required_capabilities as recorded_algorithm_capabilities
+    from .order_risk_observations import recorded_linear_product_risk_capabilities, risk_observation_capability
     from .order_close_all import required_capabilities as close_all_capabilities
     from .order_maintenance import required_capabilities as maintenance_capabilities
     from .financial_audit import required_capabilities as audit_capabilities
@@ -142,6 +143,7 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
     request = financial_component(envelope)
     audit_requirements = audit_capabilities(request)
     cross_margin = required_cross_margin_capabilities(request)
+    product_order_capabilities = recorded_linear_product_risk_capabilities(request)
     bar_capabilities = controller_capabilities(request)
     bracket_capabilities = contingent_capabilities(request)
     recorded_capabilities = recorded_algorithm_capabilities(request)
@@ -167,12 +169,10 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
             if type(plan) is not OrderBusinessResponsePlan:
                 raise TypeError("business_response_plan must be OrderBusinessResponsePlan")
             plan.validate_bundle(request.order_bundle)
-        order_capabilities = required_order_capabilities(request.order_bundle)
-        from .order_risk_observations import recorded_linear_product_risk_capabilities, risk_observation_capability
+        order_capabilities = required_order_capabilities(request.order_bundle) + product_order_capabilities
         risk_capability = risk_observation_capability(request.order_bundle.risk_observation_plan)
         if risk_capability is not None:
-            order_capabilities = tuple(sorted(set(order_capabilities) | {risk_capability}
-                                              | set(recorded_linear_product_risk_capabilities(request))))
+            order_capabilities += (risk_capability,)
     import _quantbt_native as native
 
     from .financial_actual_clock import CAPABILITY as ACTUAL_CLOCK_CAPABILITY, validate_native_descriptor as validate_actual_clock_native
