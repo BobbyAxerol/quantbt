@@ -9753,6 +9753,67 @@
         "new_financial_executions": 0,
         "cleanup.scratch_roots_remaining": 0
       }
+    },
+    "ri-139-catalog-deep-snapshot-source": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p09-catalog-deep-snapshot-fix-139.json",
+      "receipt_sha256": "5da7349cd77804713b76fafdcef6b62b323771bdcdfa73234e25050f4097604a",
+      "receipt_commit": "071ae4078cf0f15210c61d7a6d3cec441d4151db",
+      "source_artifact_pins": {
+        "q121": "2d4b436098eea48e48d3bdaf49b02c6c2c3acf48",
+        "source_precommit": "e12567ccb797c7cc41d0ff262218dddb7ad64b54",
+        "ordinary_snapshot": "eb12bf9c41c1a97a6fbce9c90ca66ec6028d9e14475ee692c3c90faaaf638942"
+      },
+      "path": "Shared Mode 5 catalog, root and JSON pointer snapshots",
+      "contract_profile": "CPython 3.12.13, scoped admitted JSON; grant, budgets and source digest",
+      "data_role": "Synthetic diagnostic controls",
+      "oracle": "Same grant, ordering, isolate both returned copies, exact source sha",
+      "observed": "One prior recursion failure, 152 affected source passes and 46 exact depth reads",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_EVIDENCE_CATALOG_DEEP_COPY_SOURCE_PASS",
+        "tests.red.failures": 1,
+        "tests.green.tests": 152,
+        "admitted_shape_verdicts_before.list.999": "READ_RECURSION",
+        "admitted_shape_verdicts_before.dict.999": "READ_RECURSION",
+        "admitted_shape_verdicts_after.list.999": "PASS",
+        "admitted_shape_verdicts_after.dict.999": "PASS",
+        "shallow_read.exact_output": true,
+        "cleanup.scratch_left": 0,
+        "originals_read": 0,
+        "ri_f_looks": 0
+      }
+    },
+    "ri-139-catalog-deep-snapshot-installed": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-catalog-deep-snapshot-139.json",
+      "receipt_sha256": "87e857f4dd94c4de6c731e69b78c1eea743e1fb0d0b7df5187c55bfa044e3055",
+      "receipt_commit": "a7737d6be1645fe47244567e5b5e49f8aaf06f34",
+      "source_artifact_pins": {
+        "candidate": "b799f64a46882a98fa9036088cc2654c3268023c",
+        "producer": "2d4b436098eea48e48d3bdaf49b02c6c2c3acf48",
+        "artifact": "6da0e73741c0d64badbda37b05cdaa8acae2ebd4bfe03be939908a4d2353c23b",
+        "native_elf": "2d5fd698a94d83baab5846031c598f519742a80cb8a5f0ae0ca3ee5680a190e9",
+        "catalog_module": "6a70c2606cb20f117d9b2cf22ddf7e94222cc3730dda6968bcd8bacc94748e5b"
+      },
+      "path": "Offline catalog reader on exact /139 composed source and core/native wheels",
+      "contract_profile": "Same 55 fixture files, 287 cases per role, licensed synthetic diagnostic grant",
+      "data_role": "Read-only retained fixtures and local synthetic depth probe",
+      "oracle": "Exact module, role hashes, nested mutation isolation and inherited native preflight verdicts",
+      "observed": "Depth 996–999 list and object checks, mixed-depth isolation and four cold pairs",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_DEEP_CATALOG_139_INSTALLED_OPEN_GATES",
+        "candidate": "b799f64a46882a98fa9036088cc2654c3268023c",
+        "reader_cases_per_role": 287,
+        "fixture_files": 55,
+        "native_reused": true,
+        "roles.source.catalog_snapshot.root_pointer_mutation_isolated": true,
+        "roles.direct.catalog_snapshot.depth_reads.list.999": 17,
+        "roles.rebuilt.catalog_snapshot.depth_reads.dict.999": 17,
+        "cleanup.scratch_roots_remaining": 0,
+        "holdout_looks": 0,
+        "new_financial_executions": 0,
+        "current_and_predecessor_invalid_expiry_component_admissions": 12
+      }
     }
   },
   "requirements": [
@@ -14195,7 +14256,8 @@
         "q121-137-ri-installed-placement-ingress",
         "q121-138-ri-installed-native-pending-arrival",
         "q121-138-ri-installed-physical-drawdown-policy",
-        "q121-139-installed-predeclared-submissions"
+        "q121-139-installed-predeclared-submissions",
+        "ri-139-catalog-deep-snapshot-installed"
       ],
       "open_items": {
         "owners": [
@@ -16208,7 +16270,8 @@
         "q121-137-ri-installed-placement-ingress",
         "q121-138-ri-installed-native-pending-arrival",
         "q121-138-ri-installed-physical-drawdown-policy",
-        "q121-139-installed-predeclared-submissions"
+        "q121-139-installed-predeclared-submissions",
+        "ri-139-catalog-deep-snapshot-installed"
       ],
       "open_items": {
         "owners": [
@@ -16435,7 +16498,9 @@
         "ri-137-dossier-markdown-stream",
         "q121-137-ri-installed-placement-ingress",
         "q121-138-ri-installed-native-pending-arrival",
-        "q121-138-ri-installed-physical-drawdown-policy"
+        "q121-138-ri-installed-physical-drawdown-policy",
+        "ri-139-catalog-deep-snapshot-source",
+        "ri-139-catalog-deep-snapshot-installed"
       ],
       "open_items": {
         "owners": [

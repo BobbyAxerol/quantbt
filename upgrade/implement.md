@@ -71868,6 +71868,20 @@ independent and final release gates remain open.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-catalog-deep-snapshot-139.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-catalog-deep-snapshot-139.json)
 
+<a id="ri-full-closure-p12-review-register-139-catalog-deep-snapshot"></a>
+**Phase 12 /139 catalog depth delivery register.** Step 58 binds
+the six reader symbols, source probe and offline tests to the
+unchanged 216 guide rows. There are 296 scoped and historical
+evidence entries and 2,843 exact receipt assertions. V12-01, V12-54
+and V12-59 retain their existing dispositions. The 210 scoped and
+six unestablished rows, 29 release signoffs, ten RI-F bindings and
+12 current/predecessor bare expiry omissions retain their gates.
+The exact candidate is `b799f64`. Register cleanup rehashes 94
+paths and creates no scratch. This local checkpoint adds zero
+independent looks.
+[Current register](../docs/upgrades/ri/ri-full-closure-p12-review-register-139-catalog-deep-snapshot.json) ·
+[Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
@@ -71897,7 +71911,7 @@ axes. All 29 final-release signoffs are open. Approval of this sequence
 admits coordination and the scoped local work. The presently gated
 operations are submitted when their exact prerequisites are ready.
 [Current matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
-[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-139-native-predeclared-submissions.json)
+[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-139-catalog-deep-snapshot.json)
 
 ##### Approval and evidence checkpoint
 
