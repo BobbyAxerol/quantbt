@@ -70914,6 +70914,20 @@ recovery stays with the custodians.
 [Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-130.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-130.json)
 
+<a id="ri-full-closure-p12-installed-business-response-frontier-130"></a>
+**Phase 12 /130 installed reader and business response frontier.**
+Steps 56–57 qualify `95dcdcc4deb3` on `a886322`. Source
+and both byte-identical offline wheels pass all 281 reader cases
+with 50 fixtures. Thirty core/native pairings preserve earlier
+ingress. /130 admits deferred business responses before owner access.
+The exact /129 predecessor refuses pending receipts and preserves
+received and absent-plan requests. The matrix records 90 bare expiry-component
+authority findings. Broader custody, outcome, restore and historical
+source stay open. Cleanup rechecks 153 pins and leaves zero
+scratch or mounts.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-business-response-frontier-130.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-business-response-frontier-130.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
