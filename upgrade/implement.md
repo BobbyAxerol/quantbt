@@ -70993,6 +70993,26 @@ recovery stays with the custodians.
 [Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-131.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-131.json)
 
+<a id="quantbt-parallel-oma-handoff-131"></a>
+**Parallel upgrade handoff on Q121 /131.** The guide and plan review
+pins Q121 `cb51755`, RI `53edb4f` and OMA `8404d47`. The same OMA
+guide resumes on its existing branch with owner handoff. The approved
+OMA-12 tuple retains Q121 /122, its RI reader pin and exact candidate
+`e1842fa`. Q121 /131 is the proposed producer base for a separately
+approved, independent upgrade.
+
+The three-way preview joins Q121 and RI's plan and ledger without
+textual conflicts. The RI and OMA plan append and guide attributes
+resolve by preserving each section and both attributes. The committed
+Q121 and OMA comparison finds five source conflict hunks in four
+files, including two maintenance hunks. In-progress Q121 typed amend
+work adds four preview hunks. Q121 owns the producer, wire and
+maintenance acknowledgement. OMA owns policy and modeled package,
+risk and SDK controls. RI owns cutoff and signed consumer readback.
+Owner approval, exact composition and the affected installed tests
+remain prerequisites for accepting the integration.
+[Worktree and guide map, conflict procedure, and session prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
