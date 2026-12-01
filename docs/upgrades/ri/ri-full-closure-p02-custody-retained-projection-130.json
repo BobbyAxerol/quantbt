@@ -1,0 +1,649 @@
+{
+  "alias_payload_reads": 0,
+  "budget": {
+    "free_inodes": 10000,
+    "reserve_bytes": 5368709120,
+    "retained_bytes": 524288,
+    "rss_bytes": 805306368,
+    "timeout_seconds": 90,
+    "workers": 1
+  },
+  "changed_paths": 3,
+  "cleanup": {
+    "after": {
+      "bytes": 13526478848,
+      "inodes": 5618380
+    },
+    "before": {
+      "bytes": 13526597632,
+      "inodes": 5618382
+    },
+    "scratch": 0,
+    "verified_pins": 117
+  },
+  "current_owner": "a886322e4a4a191a71f66606fe8e9cfb1d0f47dc",
+  "distinct_expected_digests": 15927,
+  "events_on_known_gaps": 0,
+  "external_payload_reads": 0,
+  "holdout_looks": 0,
+  "index_paths": 543107,
+  "index_sha256": "005a0493cb37242abb1c22d3e5c9567a9e47f05c6633e64991cca1c4c2cdfb18",
+  "missing_paths": 15988,
+  "observed_q121": "a886322e4a4a191a71f66606fe8e9cfb1d0f47dc",
+  "overlay_layer": {
+    "added": 103,
+    "changed": 16,
+    "commit": "a886322e4a4a191a71f66606fe8e9cfb1d0f47dc",
+    "files": {
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/architecture.log": {
+        "after": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/baseline-scratch.json": {
+        "after": "c7ac366efcac7895499a3ea6f1990409b3640a9b0632d9a4378d589f0a252157",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/baseline.json": {
+        "after": "e70edeffd07a88029580b82d58424be072277bb4d65db65e359f3eb99bf63103",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/baseline.log": {
+        "after": "b0a9b3e757c8388c11802f6b275858310ea433cf04e86f30a52cac38ad8aedb1",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/baseline.py": {
+        "after": "4981a583cb6dd4791222d370af2a9e3addcbb019ad9535741876daa49946e5f4",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/build.py": {
+        "after": "bbdfd9d7ecbb13d6df536cdc34982a6e7eaacec95301d95579b78ee0ef4d328b",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/build_bound.py": {
+        "after": "24b84721160a7719df5640a4f48f9f3802406c7af95011b1590f89fef282ff31",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/build_native.py": {
+        "after": "f6aaee1538d9ec742dd0b1d4c04370bf6c29b406ab1fdc17c846a005799316a3",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/cleanup.json": {
+        "after": "c6c7a3c142e355d06093bc442b8f707bace7f4a6fec58acddd617404c6fcc86c",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/cold-capture-scratch.json": {
+        "after": "8114b44a3cebd8a1b4ed1506103481a7bb7055e6410c43c8e8f472f1ead6c898",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/cold-capture.json": {
+        "after": "92a6644f1b01dd1ed98ad5e121b67648330f2eba63abd3e1a0b1c0aaf5bcae77",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/cold-capture.log": {
+        "after": "8f6fe07da902666a26241c9708268e0ce4e81817a25cc618b9c93b3fa6300a28",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/cold-mixed-scratch.json": {
+        "after": "4502d2ad46467ec4cce88fd86115a1f9a6fe5c96e96ab9332e325fd2fb66dcfb",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/cold-mixed.json": {
+        "after": "a543e18329560d973916a0271fec868e117c85baef55502d12bc16aa738df94e",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/cold-mixed.log": {
+        "after": "a2995614f44b69b9f4713a9c77945311c34ff4e38f376e3a685f335ee397394c",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/cold-restore-scratch.json": {
+        "after": "9eab39b41e6650be379b64eae6fab3d56c8f8780d13b358d1c20e7190f7cb26e",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/cold-restore.json": {
+        "after": "2159987ccc2f627b7e3e919b8548d5d12f18746a880251f2c868eb208b91734a",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/cold-restore.log": {
+        "after": "70ad3d217c0e322c3387ee10f217501d26d1bbc02e9d0ed727f096aa922d7bd4",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/cold.py": {
+        "after": "cf811c354d6f970bf72829a35fb5d3ff07b2feaec26fe2daa7afbd4b9a3d9d73",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/core-build.log": {
+        "after": "aafd1eb39df51f1d5e54c889d7effdef02bac168fe029759970fcec17f0b5abc",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/direct-wheel-entry.json": {
+        "after": "a7516c4653d6e804f09e490bafe3f50eda41439a8c4a3d2c00d4f72fe1edc070",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/direct-wheel-result.json": {
+        "after": "019a8728c2259ef6de66276ed881679a883da1ca15cdd97de75b20f3b71ef62e",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/direct-wheel-scratch.json": {
+        "after": "3317be903692991130d1636c57077f3b75eee3125b97df0a06605a3871d346e0",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/direct-wheel-shard-0.log": {
+        "after": "cac0d9b74e9c6d32084544a331a6f44b00534f9f3913f459fbe4bfc85eca8c62",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/direct-wheel-shard-1.log": {
+        "after": "8382f696d7af83e782ab05d93c41338f8790b87532dfe3cf291698c3171a02a9",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/direct-wheel-shard-2.log": {
+        "after": "653573ce85168821b78c4a4b5eb37ad010642dee974128f1cb33cf221b4e1fb5",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/direct-wheel.log": {
+        "after": "32d1fd9ba4e845aaecd0bc2d99d8c97dacaa3ac230dc2586baf0d547b92ee480",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/direct-wheel.xml": {
+        "after": "ba27b07c0ca90572a5ae5f836d56db3160695b347db92f71665d83eff9d51acf",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/document.py": {
+        "after": "5ff05dcad84ad59cf2a1ea58a47b00ce34198f6fde55ebd53a47d835a5f62d4c",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/documentation.log": {
+        "after": "ca65673fe8e5ae9128f3a0a12340394b038214ee063c2dd91edfa61638439868",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/first-green-freeze.json": {
+        "after": "962f8c95114fa876912ee549276d2d56a5d43741de3efb9c62d678169f1c0457",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/fixture.py": {
+        "after": "01e2a08ae3a8e6165d092bfe14f3777e14ba08c8fe6321f25ed7f93a530f09f7",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/focused-final-entry.json": {
+        "after": "a7516c4653d6e804f09e490bafe3f50eda41439a8c4a3d2c00d4f72fe1edc070",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/focused-final-result.json": {
+        "after": "019a8728c2259ef6de66276ed881679a883da1ca15cdd97de75b20f3b71ef62e",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/focused-final-scratch.json": {
+        "after": "f3e417381f111d88780971fb9c00d0d94b7e99d0528e30fc2a0b36d507ef11fd",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/focused-final.log": {
+        "after": "e2fd03eca2762d8342f9c9c419af7ddd1e52ac8b424497a179e26c5840f9da72",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/focused-final.xml": {
+        "after": "83f08bd1c11540fd0031acca2a2d79809659d9a70160c0bb9c60ed0e30ae10ba",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/focused-first-entry.json": {
+        "after": "31251d03a25431f393227a61792ed7a9c8ddf60f665aa4ae45e07f1ab6d84808",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/focused-first-fixture.txt": {
+        "after": "9f7112fa08ac3921fa82b433c7967e92b7d4103e88575fbed9cd49e7fa6fbc11",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/focused-first-result.json": {
+        "after": "b6e8cf6caa35e463b4c77e0a43bfbfe44c0a5036ce4dc535c62bd18ee2d89436",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/focused-first-scratch.json": {
+        "after": "58e93662ab9398607ef77aa37e2a6787a90487f5a60fb59057a11f7282de47ef",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/focused-first.log": {
+        "after": "51fc529ec14abe7fe84ddcdad57a2f4868d300aff898edb1a3fa13fe9612f433",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/focused-first.xml": {
+        "after": "03e2873ca885ee6291a8ba78d1138622b85f95bab329b55f6a05eecb6c715fce",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/freeze.py": {
+        "after": "f7916a8c1c5bbd40d3b9ee59801b0385d3c50673200821b425cd9115c90c4db7",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/green-freeze.json": {
+        "after": "962f8c95114fa876912ee549276d2d56a5d43741de3efb9c62d678169f1c0457",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/installed-join.json": {
+        "after": "7d5a8d8010b2941ce93599843a051b02686eeed66eff223fc9856bb3a54fa19a",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/installed-join.log": {
+        "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/installed_join.py": {
+        "after": "05f0cb8cf1e1092e4cc03114198f878131ed3bf23a76486f6ecdb52602846043",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/isolated-before-acceptance-checkpoint.bin.gz": {
+        "after": "8eab233bfb14ab48bbe4caa32a0e9f59f092c6b1f757fb73631aea2c14857d9a",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/isolated-before-acceptance-inputs.bin.gz": {
+        "after": "9fe72a84faf22fa2b10ba3dabb3bdef820c3b24324abea01d0fe6308823fe796",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/native-scratch.json": {
+        "after": "41f7282e4e392ca71eb10c69163ead2c00edc9fd04f33a2baffee7fc7bc6798a",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/native72-build.log": {
+        "after": "6dd4811e85085c3f7fa8d50f0855ccd698b53816167eebe2385e0ca47efb1731",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/native72-wheel.json": {
+        "after": "ceaca6cf6d199d413cb044abc4111cb9eeb91ce27983b61c4c99ed443a386118",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/native72/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": {
+        "after": "994a72f1cf51a4b47dea25715f88cc4383c10497555fafba9795a875e7c8314b",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/owned-plan.patch": {
+        "after": "aeb6c87f8880492787f9ad2015ffff7dab8f7413a32a2d6d85344e469bb4c603",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/pooled-after-cancel-refusal-before-receipt-checkpoint.bin.gz": {
+        "after": "5c6baaf5e5376963285e19239a70fd9efc90a9ce6c601c4ebfe9a496dc820516",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/pooled-after-cancel-refusal-before-receipt-inputs.bin.gz": {
+        "after": "2dbce2cac1c623a3fe504485b427c42afeeb3a323d52760b88d578c109818f07",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/pooled-after-fill-before-receipt-checkpoint.bin.gz": {
+        "after": "0532ec8f706db34d357f20ae3ae6db29eaf1ad38eb7c9cc0167cfb0f6bca8f42",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/pooled-after-fill-before-receipt-inputs.bin.gz": {
+        "after": "31bdc4ad4a5f72abfdd0b6465c439eda88ae802b2d8facac7f44d64447e58d51",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json": {
+        "after": "d8e2662a536f67f59e158b9d41a8c29cb155640ccb003b9dca9bca73e6ca37cc",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md": {
+        "after": "8302e1d01062b54da03a7fd744b72d70f45d4ea3811803443f61c1cf3a995b3b",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md": {
+        "after": "d12c1b5a2a76113052a9159afaacdbbd8b092d892d3f9fe41ca09a26a4bbcd1f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md": {
+        "after": "73393ba5322841ab6e384f7782ad912035293b0ae42d3424f78790c1f4f66a6f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": {
+        "after": "e7480630f7bd16adb471ad2be1b88eb39fcdc57776c46b7594f39089ac8ff90b",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/docs/upgrades/q121-16/migration.md": {
+        "after": "c6bbf9802486fdc5fa831649cf7ffadb0635205e93b3fb92dc3af127a251cd90",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/rust/native_event/src/feedback_financial.rs": {
+        "after": "a7ad2263827375de46d6fcfdf63f7b5371d5aaa2bf8d675e253af6b7349adf2d",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/rust/native_event/src/feedback_financial/stream.rs": {
+        "after": "76c581ef8c05bfeac3bc98f89eab7c3e3348e87842bf95c6655de65e951e3b5a",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/rust/native_event/src/financial_replay.rs": {
+        "after": "c4dea72cb84e1d049b14cb3d51fad75383763374b190aa70cdea97d85a8db984",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/rust/native_event/src/financial_transport.rs": {
+        "after": "993ddda3edc89b97eb322bd49e8ccbb2f0fc98b9ac661be5253c40b3462d3b2b",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/rust/native_event/src/order_request/business.rs": {
+        "after": "85e728c46c388760f6c9ef4cdd898ba386ee7fdae3d46f6707fc1a6adf3d8475",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/rust/native_event/src/order_request/mod.rs": {
+        "after": "5fd449800178a2312ea503b3ae21c395fad31b7ddb72574409ed90081fa31f20",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/src/quantbt/backends/financial_stream_adapter.py": {
+        "after": "ad5f9f81d02243567b59773e64a3a599b995b4a578da0b23e444e7afe19f8f2f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/src/quantbt/core/financial_transport.py": {
+        "after": "062946a85aaa03a1a3962612c2f886a5446a18979b6174d0ae7d097c409a822f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/src/quantbt/core/order_business.py": {
+        "after": "fa76bb441cdb05d9fa45d3ac5091fe43a3aee52a2e3feb44f1f6b3896c9167bd",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/upgrade/implement.md": {
+        "after": "f26ebdbccf6aaffb64b63977ecde75b4be7af99b42dd265cc87e6f339a663cfe",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": {
+        "after": "49878c727b5f5000781c7bd4943682bdccff891d3cbcc9583152bd9ed1af7a47",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/artifacts-core/quantbt_engine-1.2.1.tar.gz": {
+        "after": "b34a97581c3cba88bb184ce233cb1542c6c7e608b9fb51acb513d7c162645726",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": {
+        "after": "49878c727b5f5000781c7bd4943682bdccff891d3cbcc9583152bd9ed1af7a47",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-artifacts.json": {
+        "after": "dfb4eddd94b9d7abaa07212403a4d8378db5cafc12c589dae16ee0e86ddd5688",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-build-dependencies.json": {
+        "after": "09197a9c9e89a2d5f99705991b33a50ac1d53246a0af1ce20556999a8c8bc136",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-build-intent.json": {
+        "after": "28e35240707911705014f2730b9e6c5f80b4bdd723b8ce972c17759c91531273",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-build-logs/sdist-intent.json": {
+        "after": "957ee83734dc76a988442c64ba38afdf6f82042a5d487b947d28b8b2b5a8f4fe",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-build-logs/sdist-result.json": {
+        "after": "05176f177328ed909ea2896d6f6bd9a97b06fea140fc66fbffe4658ebc68ea4f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-build-logs/sdist.stderr.log": {
+        "after": "481ddf36a13d0129805ba5c3cc6f7988c3742364238b1c0b562bca532bc16e3d",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-build-logs/sdist.stdout.log": {
+        "after": "a0c33522a334b3ad20950b4553e627dda40149a11d676211e456c3ba504adf7f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-build-logs/wheel-from-sdist-intent.json": {
+        "after": "dcc2cbebfda10001e2b77024af0f920c5f1ccdb9ec75a72d187cedbeb9cb21ba",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-build-logs/wheel-from-sdist-result.json": {
+        "after": "51d5a7796a88349859a7a0af3cdf4115abf9ba6defd22c1a3036f539a1485959",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-build-logs/wheel-from-sdist.stderr.log": {
+        "after": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-build-logs/wheel-from-sdist.stdout.log": {
+        "after": "bb8922ea9994c3107a699d090868f5244680b740d3478f68b2f7181c16ed29ae",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-build-logs/wheel-intent.json": {
+        "after": "9170d040bff6effc5f3360915a3ab19cd6ed4edd08e71532eaf3fd46d49ad946",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-build-logs/wheel-result.json": {
+        "after": "db2cb845944f034e4bd7f3de2934fc40422cbc08f47e259c485121bfbad354d9",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-build-logs/wheel.stderr.log": {
+        "after": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-build-logs/wheel.stdout.log": {
+        "after": "7e086f2d55ccd4caf2a85b7f06ee6c58d1e6210a354c771f835bcf94993df628",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-source-freeze.json": {
+        "after": "07082841a1300dc279b0845731dcee863f2e2f5ea37e13e386106ca18f61e565",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/publish.py": {
+        "after": "1eee716836267d06768884a296289930f784f282dc0c94622b67ab45dc706acb",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/qualified-result.json": {
+        "after": "f37207bbaef9c468255736fa4c2c2bb2bb6f43a35f142dccd4cbc26ba1517823",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/regressions.txt": {
+        "after": "01385f07f25a4d0e475bb941561e3adbf34a9add9ceee696437d871a4ee98d59",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/run.py": {
+        "after": "4f97bffcd047765916590a52fa442f93454886761f0b6c8985e536dbcdbfe7bc",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/temporary-core-cleanup.json": {
+        "after": "7d87fa114c7824ae6bf9f88bed6bb2ec3b3580e883b35b1a9d1154a1a694a01e",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/verify.py": {
+        "after": "37b8d48709a464c31a1f05ad8ee1e2dab87227ed1ef9bc758c731124282acdf4",
+        "before": null
+      },
+      "docs/upgrades/q121-16/BUSINESS_RESPONSE_STREAM_FRONTIER_REPORT.md": {
+        "after": "56db20817fe22cb3c6171d3f523254ec3b98b9693b271caa64d8f9eb704c9c9f",
+        "before": null
+      },
+      "docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json": {
+        "after": "fbc22d5faf657e8164917e359cfe38e63e5a4e1594d1b7ae5c057dbf819e597e",
+        "before": "d8e2662a536f67f59e158b9d41a8c29cb155640ccb003b9dca9bca73e6ca37cc"
+      },
+      "docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md": {
+        "after": "e3eaae90931d612ee01c41ae18dea5a2f72f8f1d5a6b2817dfa766d129b5aabb",
+        "before": "8302e1d01062b54da03a7fd744b72d70f45d4ea3811803443f61c1cf3a995b3b"
+      },
+      "docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md": {
+        "after": "92864b35350d8d4b61805c85b6f95b4add8af3f14c21e52fcb36f038cd8a6a4f",
+        "before": "d12c1b5a2a76113052a9159afaacdbbd8b092d892d3f9fe41ca09a26a4bbcd1f"
+      },
+      "docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md": {
+        "after": "b19c3de6b8eb6067dff950f9e569e11169998873d3d130c130cdf22fe392c56d",
+        "before": "73393ba5322841ab6e384f7782ad912035293b0ae42d3424f78790c1f4f66a6f"
+      },
+      "docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": {
+        "after": "a7e734adc64262a91cfca8cc2aa98918c0cf1b57b6d05f68907c2eaf594f9187",
+        "before": "e7480630f7bd16adb471ad2be1b88eb39fcdc57776c46b7594f39089ac8ff90b"
+      },
+      "docs/upgrades/q121-16/business_response_stream_frontier_result.json": {
+        "after": "f37207bbaef9c468255736fa4c2c2bb2bb6f43a35f142dccd4cbc26ba1517823",
+        "before": null
+      },
+      "docs/upgrades/q121-16/migration.md": {
+        "after": "2e89682af641e86a15aa22fa8ee14c7702808dc887a710bec1d4ad934761af75",
+        "before": "c6bbf9802486fdc5fa831649cf7ffadb0635205e93b3fb92dc3af127a251cd90"
+      },
+      "rust/native_event/src/feedback_financial.rs": {
+        "after": "d0edafbc68d20b65ac35eeee52b055cbcbbb0ceecfc9550bb711bce4a3e7505e",
+        "before": "a7ad2263827375de46d6fcfdf63f7b5371d5aaa2bf8d675e253af6b7349adf2d"
+      },
+      "rust/native_event/src/feedback_financial/stream.rs": {
+        "after": "6ef4bdad6e1f3f59aac2753256b02d259fdc821f63a8b5b22553c14e598f4eec",
+        "before": "76c581ef8c05bfeac3bc98f89eab7c3e3348e87842bf95c6655de65e951e3b5a"
+      },
+      "rust/native_event/src/financial_replay.rs": {
+        "after": "2c40a873c3edc01fff21c153b1c9274a02b68b9ad3ff3d4d057dc350ebaf9179",
+        "before": "c4dea72cb84e1d049b14cb3d51fad75383763374b190aa70cdea97d85a8db984"
+      },
+      "rust/native_event/src/financial_transport.rs": {
+        "after": "90f40f353a5226c6c4d741212811d8b94a04b8edb108da63dbe12a5697b0137e",
+        "before": "993ddda3edc89b97eb322bd49e8ccbb2f0fc98b9ac661be5253c40b3462d3b2b"
+      },
+      "rust/native_event/src/order_request/business.rs": {
+        "after": "3e84c3e73ecc0393629ea213f8aacc47092b592ed33d3a5d3ccf5853ebd5bb6a",
+        "before": "85e728c46c388760f6c9ef4cdd898ba386ee7fdae3d46f6707fc1a6adf3d8475"
+      },
+      "rust/native_event/src/order_request/mod.rs": {
+        "after": "50bf7b9280c713511bfa2858295affe605ca4e26ecb595ce4932663c851f5139",
+        "before": "5fd449800178a2312ea503b3ae21c395fad31b7ddb72574409ed90081fa31f20"
+      },
+      "src/quantbt/backends/financial_stream_adapter.py": {
+        "after": "1d916ff9c973f1ec9346ddf564669f7b537b7d97bc22c4dd23e2d0e2084a2997",
+        "before": "ad5f9f81d02243567b59773e64a3a599b995b4a578da0b23e444e7afe19f8f2f"
+      },
+      "src/quantbt/core/financial_transport.py": {
+        "after": "3eb1f9228ae1f9b2f5317da8e7a6042aa03b2d577c2d281420505ace681962c5",
+        "before": "062946a85aaa03a1a3962612c2f886a5446a18979b6174d0ae7d097c409a822f"
+      },
+      "src/quantbt/core/order_business.py": {
+        "after": "8be345ab9f7e9cef9ae5c1d3791990ab54400687150f28aa21af8f18051239fe",
+        "before": "fa76bb441cdb05d9fa45d3ac5091fe43a3aee52a2e3feb44f1f6b3896c9167bd"
+      },
+      "tests/q12116/test_business_response_stream_frontier.py": {
+        "after": "33895b03a050925b9bb745c85ad16d7b9491f67252bdae5615e6e5bad4b0de78",
+        "before": null
+      },
+      "upgrade/implement.md": {
+        "after": "9239ac3e872aed37b8b7464e90e99d2a7c3bd0b16e135824794589a4a1cc777b",
+        "before": "3c0bbfd95d529117e31e0cff935397c1bf0038b734c77fd7ae76811579b3c805"
+      }
+    },
+    "kind": "OWNER_RETAINED_PUBLICATION_AND_OWNED_PLAN",
+    "removed": 0
+  },
+  "owner_sealed_retained_entries": 118,
+  "owner_wide_index_open": true,
+  "owner_wide_index_through": "0019d3d6c7cd5f858a13958c89cd5259a2b1a8fa",
+  "pins": {
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/architecture.log": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/baseline-scratch.json": "c7ac366efcac7895499a3ea6f1990409b3640a9b0632d9a4378d589f0a252157",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/baseline.json": "e70edeffd07a88029580b82d58424be072277bb4d65db65e359f3eb99bf63103",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/baseline.log": "b0a9b3e757c8388c11802f6b275858310ea433cf04e86f30a52cac38ad8aedb1",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/baseline.py": "4981a583cb6dd4791222d370af2a9e3addcbb019ad9535741876daa49946e5f4",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/build.py": "bbdfd9d7ecbb13d6df536cdc34982a6e7eaacec95301d95579b78ee0ef4d328b",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/build_bound.py": "24b84721160a7719df5640a4f48f9f3802406c7af95011b1590f89fef282ff31",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/build_native.py": "f6aaee1538d9ec742dd0b1d4c04370bf6c29b406ab1fdc17c846a005799316a3",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/cleanup.json": "c6c7a3c142e355d06093bc442b8f707bace7f4a6fec58acddd617404c6fcc86c",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/cold-capture-scratch.json": "8114b44a3cebd8a1b4ed1506103481a7bb7055e6410c43c8e8f472f1ead6c898",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/cold-capture.json": "92a6644f1b01dd1ed98ad5e121b67648330f2eba63abd3e1a0b1c0aaf5bcae77",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/cold-capture.log": "8f6fe07da902666a26241c9708268e0ce4e81817a25cc618b9c93b3fa6300a28",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/cold-mixed-scratch.json": "4502d2ad46467ec4cce88fd86115a1f9a6fe5c96e96ab9332e325fd2fb66dcfb",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/cold-mixed.json": "a543e18329560d973916a0271fec868e117c85baef55502d12bc16aa738df94e",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/cold-mixed.log": "a2995614f44b69b9f4713a9c77945311c34ff4e38f376e3a685f335ee397394c",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/cold-restore-scratch.json": "9eab39b41e6650be379b64eae6fab3d56c8f8780d13b358d1c20e7190f7cb26e",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/cold-restore.json": "2159987ccc2f627b7e3e919b8548d5d12f18746a880251f2c868eb208b91734a",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/cold-restore.log": "70ad3d217c0e322c3387ee10f217501d26d1bbc02e9d0ed727f096aa922d7bd4",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/cold.py": "cf811c354d6f970bf72829a35fb5d3ff07b2feaec26fe2daa7afbd4b9a3d9d73",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/core-build.log": "aafd1eb39df51f1d5e54c889d7effdef02bac168fe029759970fcec17f0b5abc",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/direct-wheel-entry.json": "a7516c4653d6e804f09e490bafe3f50eda41439a8c4a3d2c00d4f72fe1edc070",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/direct-wheel-result.json": "019a8728c2259ef6de66276ed881679a883da1ca15cdd97de75b20f3b71ef62e",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/direct-wheel-scratch.json": "3317be903692991130d1636c57077f3b75eee3125b97df0a06605a3871d346e0",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/direct-wheel-shard-0.log": "cac0d9b74e9c6d32084544a331a6f44b00534f9f3913f459fbe4bfc85eca8c62",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/direct-wheel-shard-1.log": "8382f696d7af83e782ab05d93c41338f8790b87532dfe3cf291698c3171a02a9",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/direct-wheel-shard-2.log": "653573ce85168821b78c4a4b5eb37ad010642dee974128f1cb33cf221b4e1fb5",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/direct-wheel.log": "32d1fd9ba4e845aaecd0bc2d99d8c97dacaa3ac230dc2586baf0d547b92ee480",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/direct-wheel.xml": "ba27b07c0ca90572a5ae5f836d56db3160695b347db92f71665d83eff9d51acf",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/document.py": "5ff05dcad84ad59cf2a1ea58a47b00ce34198f6fde55ebd53a47d835a5f62d4c",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/documentation.log": "ca65673fe8e5ae9128f3a0a12340394b038214ee063c2dd91edfa61638439868",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/exit-custody.json": "d824a0b37a641f10460823322a55cba1e541e71e667b3b1366c8af336fb578b3",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/first-green-freeze.json": "962f8c95114fa876912ee549276d2d56a5d43741de3efb9c62d678169f1c0457",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/fixture.py": "01e2a08ae3a8e6165d092bfe14f3777e14ba08c8fe6321f25ed7f93a530f09f7",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/focused-final-entry.json": "a7516c4653d6e804f09e490bafe3f50eda41439a8c4a3d2c00d4f72fe1edc070",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/focused-final-result.json": "019a8728c2259ef6de66276ed881679a883da1ca15cdd97de75b20f3b71ef62e",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/focused-final-scratch.json": "f3e417381f111d88780971fb9c00d0d94b7e99d0528e30fc2a0b36d507ef11fd",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/focused-final.log": "e2fd03eca2762d8342f9c9c419af7ddd1e52ac8b424497a179e26c5840f9da72",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/focused-final.xml": "83f08bd1c11540fd0031acca2a2d79809659d9a70160c0bb9c60ed0e30ae10ba",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/focused-first-entry.json": "31251d03a25431f393227a61792ed7a9c8ddf60f665aa4ae45e07f1ab6d84808",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/focused-first-fixture.txt": "9f7112fa08ac3921fa82b433c7967e92b7d4103e88575fbed9cd49e7fa6fbc11",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/focused-first-result.json": "b6e8cf6caa35e463b4c77e0a43bfbfe44c0a5036ce4dc535c62bd18ee2d89436",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/focused-first-scratch.json": "58e93662ab9398607ef77aa37e2a6787a90487f5a60fb59057a11f7282de47ef",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/focused-first.log": "51fc529ec14abe7fe84ddcdad57a2f4868d300aff898edb1a3fa13fe9612f433",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/focused-first.xml": "03e2873ca885ee6291a8ba78d1138622b85f95bab329b55f6a05eecb6c715fce",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/freeze.py": "f7916a8c1c5bbd40d3b9ee59801b0385d3c50673200821b425cd9115c90c4db7",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/green-freeze.json": "962f8c95114fa876912ee549276d2d56a5d43741de3efb9c62d678169f1c0457",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/installed-join.json": "7d5a8d8010b2941ce93599843a051b02686eeed66eff223fc9856bb3a54fa19a",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/installed-join.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/installed_join.py": "05f0cb8cf1e1092e4cc03114198f878131ed3bf23a76486f6ecdb52602846043",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/isolated-before-acceptance-checkpoint.bin.gz": "8eab233bfb14ab48bbe4caa32a0e9f59f092c6b1f757fb73631aea2c14857d9a",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/isolated-before-acceptance-inputs.bin.gz": "9fe72a84faf22fa2b10ba3dabb3bdef820c3b24324abea01d0fe6308823fe796",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/native-scratch.json": "41f7282e4e392ca71eb10c69163ead2c00edc9fd04f33a2baffee7fc7bc6798a",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/native72-build.log": "6dd4811e85085c3f7fa8d50f0855ccd698b53816167eebe2385e0ca47efb1731",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/native72-wheel.json": "ceaca6cf6d199d413cb044abc4111cb9eeb91ce27983b61c4c99ed443a386118",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/native72/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "994a72f1cf51a4b47dea25715f88cc4383c10497555fafba9795a875e7c8314b",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/owned-plan.patch": "aeb6c87f8880492787f9ad2015ffff7dab8f7413a32a2d6d85344e469bb4c603",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/pooled-after-cancel-refusal-before-receipt-checkpoint.bin.gz": "5c6baaf5e5376963285e19239a70fd9efc90a9ce6c601c4ebfe9a496dc820516",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/pooled-after-cancel-refusal-before-receipt-inputs.bin.gz": "2dbce2cac1c623a3fe504485b427c42afeeb3a323d52760b88d578c109818f07",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/pooled-after-fill-before-receipt-checkpoint.bin.gz": "0532ec8f706db34d357f20ae3ae6db29eaf1ad38eb7c9cc0167cfb0f6bca8f42",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/pooled-after-fill-before-receipt-inputs.bin.gz": "31bdc4ad4a5f72abfdd0b6465c439eda88ae802b2d8facac7f44d64447e58d51",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json": "d8e2662a536f67f59e158b9d41a8c29cb155640ccb003b9dca9bca73e6ca37cc",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md": "8302e1d01062b54da03a7fd744b72d70f45d4ea3811803443f61c1cf3a995b3b",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md": "d12c1b5a2a76113052a9159afaacdbbd8b092d892d3f9fe41ca09a26a4bbcd1f",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md": "73393ba5322841ab6e384f7782ad912035293b0ae42d3424f78790c1f4f66a6f",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": "e7480630f7bd16adb471ad2be1b88eb39fcdc57776c46b7594f39089ac8ff90b",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/docs/upgrades/q121-16/migration.md": "c6bbf9802486fdc5fa831649cf7ffadb0635205e93b3fb92dc3af127a251cd90",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/rust/native_event/src/feedback_financial.rs": "a7ad2263827375de46d6fcfdf63f7b5371d5aaa2bf8d675e253af6b7349adf2d",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/rust/native_event/src/feedback_financial/stream.rs": "76c581ef8c05bfeac3bc98f89eab7c3e3348e87842bf95c6655de65e951e3b5a",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/rust/native_event/src/financial_replay.rs": "c4dea72cb84e1d049b14cb3d51fad75383763374b190aa70cdea97d85a8db984",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/rust/native_event/src/financial_transport.rs": "993ddda3edc89b97eb322bd49e8ccbb2f0fc98b9ac661be5253c40b3462d3b2b",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/rust/native_event/src/order_request/business.rs": "85e728c46c388760f6c9ef4cdd898ba386ee7fdae3d46f6707fc1a6adf3d8475",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/rust/native_event/src/order_request/mod.rs": "5fd449800178a2312ea503b3ae21c395fad31b7ddb72574409ed90081fa31f20",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/src/quantbt/backends/financial_stream_adapter.py": "ad5f9f81d02243567b59773e64a3a599b995b4a578da0b23e444e7afe19f8f2f",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/src/quantbt/core/financial_transport.py": "062946a85aaa03a1a3962612c2f886a5446a18979b6174d0ae7d097c409a822f",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/src/quantbt/core/order_business.py": "fa76bb441cdb05d9fa45d3ac5091fe43a3aee52a2e3feb44f1f6b3896c9167bd",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/preimages/upgrade/implement.md": "f26ebdbccf6aaffb64b63977ecde75b4be7af99b42dd265cc87e6f339a663cfe",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "49878c727b5f5000781c7bd4943682bdccff891d3cbcc9583152bd9ed1af7a47",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/artifacts-core/quantbt_engine-1.2.1.tar.gz": "b34a97581c3cba88bb184ce233cb1542c6c7e608b9fb51acb513d7c162645726",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "49878c727b5f5000781c7bd4943682bdccff891d3cbcc9583152bd9ed1af7a47",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-artifacts.json": "dfb4eddd94b9d7abaa07212403a4d8378db5cafc12c589dae16ee0e86ddd5688",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-build-dependencies.json": "09197a9c9e89a2d5f99705991b33a50ac1d53246a0af1ce20556999a8c8bc136",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-build-intent.json": "28e35240707911705014f2730b9e6c5f80b4bdd723b8ce972c17759c91531273",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-build-logs/sdist-intent.json": "957ee83734dc76a988442c64ba38afdf6f82042a5d487b947d28b8b2b5a8f4fe",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-build-logs/sdist-result.json": "05176f177328ed909ea2896d6f6bd9a97b06fea140fc66fbffe4658ebc68ea4f",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-build-logs/sdist.stderr.log": "481ddf36a13d0129805ba5c3cc6f7988c3742364238b1c0b562bca532bc16e3d",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-build-logs/sdist.stdout.log": "a0c33522a334b3ad20950b4553e627dda40149a11d676211e456c3ba504adf7f",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-build-logs/wheel-from-sdist-intent.json": "dcc2cbebfda10001e2b77024af0f920c5f1ccdb9ec75a72d187cedbeb9cb21ba",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-build-logs/wheel-from-sdist-result.json": "51d5a7796a88349859a7a0af3cdf4115abf9ba6defd22c1a3036f539a1485959",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-build-logs/wheel-from-sdist.stderr.log": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-build-logs/wheel-from-sdist.stdout.log": "bb8922ea9994c3107a699d090868f5244680b740d3478f68b2f7181c16ed29ae",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-build-logs/wheel-intent.json": "9170d040bff6effc5f3360915a3ab19cd6ed4edd08e71532eaf3fd46d49ad946",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-build-logs/wheel-result.json": "db2cb845944f034e4bd7f3de2934fc40422cbc08f47e259c485121bfbad354d9",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-build-logs/wheel.stderr.log": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-build-logs/wheel.stdout.log": "7e086f2d55ccd4caf2a85b7f06ee6c58d1e6210a354c771f835bcf94993df628",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/producer-final-compat/core-source-freeze.json": "07082841a1300dc279b0845731dcee863f2e2f5ea37e13e386106ca18f61e565",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/publish.py": "1eee716836267d06768884a296289930f784f282dc0c94622b67ab45dc706acb",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/qualified-result.json": "f37207bbaef9c468255736fa4c2c2bb2bb6f43a35f142dccd4cbc26ba1517823",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/regressions.txt": "01385f07f25a4d0e475bb941561e3adbf34a9add9ceee696437d871a4ee98d59",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/run.py": "4f97bffcd047765916590a52fa442f93454886761f0b6c8985e536dbcdbfe7bc",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/temporary-core-cleanup.json": "7d87fa114c7824ae6bf9f88bed6bb2ec3b3580e883b35b1a9d1154a1a694a01e",
+    ".maturin/q121-16-8/attempt-002/business-response-stream-frontier-130/verify.py": "37b8d48709a464c31a1f05ad8ee1e2dab87227ed1ef9bc758c731124282acdf4",
+    ".maturin/q121-16-8/attempt-002/detached-completed-correction-124/publication-delta.json": "3269efe48fe3ecf64536504ec104a48c8823f2ffffef6ea6e2d6bc0ba10efd06",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-1.json.gz": "79b48cb8169ba9e4fb35ef2154cc25256ea586c3dcfd0be51a2aefc8f7b1d4b6",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-2.json.gz": "fd8fac11259f1a2b4aa115f0212ddbf207f6b13033e916b8fa12754ff3817050",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-confirmation-protocol.json": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-business-response-frontier-130.json": "763d92194cdb1fbfe015d7df9f7483343f7d32e283d61eaade7343bb5b990f0c",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-124.json": "ee22be566f5839b0ca1002ad2adc54c914cbfa0b9da2f4ca22f4b13cc0f7e074",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-125.json": "312a223a3608e76e3e278a7d78f59794be0d2ba6780858ce98d302fa4307e0d0",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-126.json": "501d9e0d1cb5b68dea09cdeefabd66741156560fe9a3b06ac37444eeaa650479",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-127.json": "c7bfa32fa954fd63616053173556acd8e225014d52734d802177a05c94a2d0f4",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-128.json": "3199346531cf3b9090b4d7b6aad3490d97bd09fb8b7ad40c3817bd54957790a6",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-129.json": "ffd0443638b4b3f0790a8c8594746afb74dbb0b4fb2a255771450724420d078a",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-direct-claim-corrections-129.json": "9e6e846d6e5e8a4d4504104e0bcca5fcfe0a37029bb85f8f6fd21479fa6bbc18",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-next-local-p10-acceptance-custody.json": "6a45e42414305c7bc41082c9359fdb5d1842598092fbe7cdadbf1656b5f69d23",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-retained-projection-130/admission.md": "50f519f03a93c642f71672c028988e8af1e69a3ccb61256bd1cc8baa05f990b7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-retained-projection-130/preflight.json": "f1c5e9a10241dacb10339a1650ff0fc9b07818d1cc45eb4bac474b612fc881f8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-retained-projection-130/verify.py": "fdb9b642fb89b0e5480fed3566469b60a6b154efc3df5d6150f8d87009e03b15"
+  },
+  "preceding_index_paths": 543004,
+  "preceding_index_sha256": "aab019690ed155e26f129a2f78158fcfe7b0f53b87955561cd0bd8286af68b5e",
+  "previous_reader_candidate": "d00f13429292958e525889408d1dc105d6e04f7b",
+  "previous_reader_cases": 281,
+  "repository_metadata_aliases": 0,
+  "ri": "ca0081fddc579cbf3668a1969f4d01a499ba2f99",
+  "starting_owner": "a85dfe040a0f2481ff52554eab58925e77985329",
+  "status": "SCOPED_RI_CUSTODY_PROJECTION_OWNER_WIDE_INDEX_OPEN",
+  "verified_expected_sha256": 15991
+}
