@@ -5,7 +5,11 @@ fn optional_f(value: Option<f64>) -> Cell {
     value.map_or(Cell::Null, F)
 }
 
-pub(super) fn index_state(sections: &mut [Section], state: &CarryStateV1) {
+pub(super) fn index_state(
+    sections: &mut [Section],
+    state: &CarryStateV1,
+    pending_order_quota: &std::collections::BTreeMap<quantbt_engine::account::native_currency::BalanceKeyV1, i64>,
+) {
     // Native BTree ordering is retained; no IDs are inferred from array offsets.
     let CarryStateV1 {
         products,
@@ -35,10 +39,7 @@ pub(super) fn index_state(sections: &mut [Section], state: &CarryStateV1) {
             maximum_age_ns,
             minimum_accrual_count,
         } = terms;
-        push(
-            sections,
-            "carry.borrow",
-            vec![
+        let mut fields = vec![
                 ("account", U(u64::from(account.0))),
                 ("currency", U(u64::from(currency.0))),
                 ("rate", D(rate.to_string())),
@@ -48,6 +49,7 @@ pub(super) fn index_state(sections: &mut [Section], state: &CarryStateV1) {
                         RateLawV1::PerPeriod => "PerPeriod",
                         RateLawV1::NominalApr => "NominalApr",
                         RateLawV1::EffectiveApy => "EffectiveApy",
+                        RateLawV1::OrderQuotaPerPeriod { .. } => "OrderQuotaPerPeriod",
                     }),
                 ),
                 ("period_ns", S(*period_ns)),
@@ -59,8 +61,13 @@ pub(super) fn index_state(sections: &mut [Section], state: &CarryStateV1) {
                 ("minimum_accrual_count", S(*minimum_accrual_count)),
                 ("accrued_through", S(*accrued_through)),
                 ("recalled", B(*recalled)),
-            ],
-        );
+        ];
+        if let RateLawV1::OrderQuotaPerPeriod { digest, quantum } = law {
+            fields.push(("order_quota_policy_sha256", D(crate::financial_stream::hex(digest))));
+            fields.push(("order_quota_currency_quantum", D(quantum.to_string())));
+            fields.push(("pending_order_quota_count", optional_s(pending_order_quota.get(&(account, currency)).copied())));
+        }
+        push(sections, "carry.borrow", fields);
     }
     for (&entitlement_id, value) in entitlements {
         let FundingEntitlementV1 {

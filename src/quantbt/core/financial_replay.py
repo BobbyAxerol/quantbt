@@ -143,10 +143,12 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
     envelope = FinancialExecutionRequestV1.from_mapping(request) if type(request) is dict else request
     request = financial_component(envelope)
     audit_requirements = audit_capabilities(request)
+    from .carry import order_quota_capabilities
     from .risk import required_tiered_maintenance_capabilities
 
     cross_margin = (*required_cross_margin_capabilities(request),
                     *required_tiered_maintenance_capabilities(request))
+    quota_requirements = order_quota_capabilities(request.carry_bundle)
     product_order_capabilities = recorded_linear_product_risk_capabilities(request)
     bar_capabilities = controller_capabilities(request)
     bracket_capabilities = contingent_capabilities(request)
@@ -186,10 +188,11 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
     if type(envelope) is FinancialExecutionRequestV1:
         from ..contracts.compatibility import require_native_boundary
         require_native_boundary(envelope.handshake, native)
-    elif cross_margin or handoff_capabilities or needs_fx_invalidation or order_capabilities or bar_capabilities or bracket_capabilities or recorded_capabilities or close_capabilities or maintenance_requirements or audit_requirements or parent_requirements or product_revision_requirements or order_revision_requirements or claim_revision_requirements or model_restatement_requirements:
+    elif quota_requirements or cross_margin or handoff_capabilities or needs_fx_invalidation or order_capabilities or bar_capabilities or bracket_capabilities or recorded_capabilities or close_capabilities or maintenance_requirements or audit_requirements or parent_requirements or product_revision_requirements or order_revision_requirements or claim_revision_requirements or model_restatement_requirements:
         from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
         required = set(order_capabilities)
         required.update(cross_margin)
+        required.update(quota_requirements)
         if needs_fx_invalidation:
             required.add(CAPABILITY)
         required.update(bar_capabilities)

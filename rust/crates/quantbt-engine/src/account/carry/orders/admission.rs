@@ -109,12 +109,16 @@ impl CarrySessionV1 {
             {
                 reason = self.validate_working_order(&mut next, event)?;
                 if reason.is_none() {
-                    let risk = match self.order_completion_proposal(&next, event) {
-                        Ok(operations) => {
-                            self.check_order_risk(&next, &operations, event.available_at)
-                        }
-                        Err(error) if super::risk::risk_price_rejection(&error) => Err(error),
-                        Err(error) => return Err(error),
+                    let risk = match self.order_quota_base(&next) {
+                        Err(error) => Err(error),
+                        Ok(quota) => match self.order_completion_proposal(&next, event) {
+                            Ok(operations) => match quota {
+                                Some(base) => self.preview_order_quota(operations, &next, base, event),
+                                None => self.check_order_risk(&next, &operations, event.available_at),
+                            },
+                            Err(error) if quota.is_some() || super::risk::risk_price_rejection(&error) => Err(error),
+                            Err(error) => return Err(error),
+                        },
                     };
                     if let Err(error) = risk
                         && !(maintenance_quote_ioc
@@ -144,6 +148,9 @@ impl CarrySessionV1 {
                     next.reservation_id = None;
                     let packet = self.prepare_order_financial(&[], FinancialAdmissionV1::ModelProposal)?;
                     prepared = Some((packet, 0));
+                }
+                Err(FinancialErrorV1::InvalidInput(message @ "ORDER_QUOTA_UNSUPPORTED_DEBIT")) => {
+                    reason = Some(message);
                 }
                 Err(error) => match business_error(&error) {
                     Some(value) => reason = Some(value),

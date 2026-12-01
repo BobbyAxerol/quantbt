@@ -177,7 +177,7 @@ fn only(sections: &[Section], name: &str, expected: Row) {
 fn every_carry_map_value_and_key_is_preserved_literally() {
     let mut sections = empty_sections();
     let state = literal_state();
-    index_state(&mut sections, &state);
+    index_state(&mut sections, &state, &Default::default());
     only(
         &sections,
         "carry.borrow",
@@ -285,7 +285,7 @@ fn every_carry_map_value_and_key_is_preserved_literally() {
 #[test]
 fn every_product_map_set_risk_result_and_risk_event_is_preserved_literally() {
     let mut sections = empty_sections();
-    index_state(&mut sections, &literal_state());
+    index_state(&mut sections, &literal_state(), &Default::default());
     only(
         &sections,
         "carry.products",
@@ -419,7 +419,7 @@ fn risk_event_is_not_lost_without_a_risk_output_and_absence_is_not_zero() {
     let mut state = CarryStateV1::default();
     state.products.risk_event = Some((0, 0));
     let mut sections = empty_sections();
-    index_state(&mut sections, &state);
+    index_state(&mut sections, &state, &Default::default());
     only(
         &sections,
         "carry.products",
@@ -432,7 +432,7 @@ fn risk_event_is_not_lost_without_a_risk_output_and_absence_is_not_zero() {
     assert!(rows(&sections, "carry.products.risk").is_empty());
     state.products.risk_event = None;
     let mut sections = empty_sections();
-    index_state(&mut sections, &state);
+    index_state(&mut sections, &state, &Default::default());
     only(
         &sections,
         "carry.products",
@@ -806,7 +806,7 @@ fn python_values_preserve_integer_decimal_nullable_float_types_and_negative_zero
     Python::initialize();
     Python::attach(|py| {
         let mut sections = empty_sections();
-        index_state(&mut sections, &literal_state());
+        index_state(&mut sections, &literal_state(), &Default::default());
         let p = page(py, &sections, 21, "carry.entitlements", 0, 1, 4096).unwrap();
         let row = field(&p, "rows").get_item(0).unwrap();
         for (key, expected) in [("entitlement_id", u64::MAX), ("account", u32::MAX.into())] {
@@ -901,7 +901,7 @@ fn all_rate_law_and_product_kind_tags_are_explicit_not_debug_payloads() {
         let mut state = literal_state();
         state.borrow.get_mut(&(A, C)).unwrap().terms.law = law;
         let mut sections = empty_sections();
-        index_state(&mut sections, &state);
+        index_state(&mut sections, &state, &Default::default());
         assert_eq!(rows(&sections, "carry.borrow")[0][3], ("law", T(expected)));
     }
 }

@@ -7,6 +7,7 @@ mod imported_order_receipts;
 mod imported_working_orders;
 mod product_expiry;
 mod admission;
+mod borrow_quota;
 mod algorithm_guards;
 mod algorithm_reports;
 mod algorithms;

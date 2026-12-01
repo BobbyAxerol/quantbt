@@ -25,6 +25,19 @@ pub enum RateLawV1 {
     PerPeriod,
     NominalApr,
     EffectiveApy,
+    OrderQuotaPerPeriod {
+        digest: [u8; 32],
+        quantum: ExactDecimalV1,
+    },
+}
+
+impl RateLawV1 {
+    pub fn order_quota(self) -> Option<[u8; 32]> {
+        match self {
+            Self::OrderQuotaPerPeriod { digest, .. } => Some(digest),
+            _ => None,
+        }
+    }
 }
 
 #[derive(Clone, Debug, PartialEq)]
