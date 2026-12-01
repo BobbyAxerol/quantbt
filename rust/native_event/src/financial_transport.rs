@@ -98,6 +98,7 @@ const CAPABILITIES: &[&str] = &[
     "financial_observation_budget_v2",
     "financial_fx_invalidation_v1",
     "order_business_responses_v1",
+    "order_business_amend_responses_v1",
     "financial_stream_business_frontier_v1",
     "order_report_frontiers_v1",
     "order_protective_expiry_v1",

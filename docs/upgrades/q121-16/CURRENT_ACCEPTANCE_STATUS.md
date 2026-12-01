@@ -1,5 +1,10 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Modeled amendment acknowledgements /132
+
+Rust V6 modeled amendment acknowledgements retain original terms until the declared effect clock. The isolated and pooled cross controls preserve fill revision, holds, realized PnL and client receipt order.
+[Report](MODELED_AMEND_BUSINESS_ACK_REPORT.md) and [result](modeled_amend_business_ack_result.json).
+
 ## Native maintenance business acknowledgements /131
 
 Rust V6 modeled maintenance IOC can wait for a declared acknowledgement, recheck committed margin at effect, and deliver the native result at receipt under both isolated and pooled cross profiles.

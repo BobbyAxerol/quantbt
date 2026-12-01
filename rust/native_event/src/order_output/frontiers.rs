@@ -188,6 +188,8 @@ pub(super) fn business(rows: &[(OrderBusinessResponseV1, bool, bool)]) -> Vec<Bu
                     OrderBusinessOutcomeV1::PlaceRejected => "place_rejected",
                     OrderBusinessOutcomeV1::CancelRejected => "cancel_rejected",
                     OrderBusinessOutcomeV1::CancelAccepted => "cancel_accepted",
+                    OrderBusinessOutcomeV1::AmendAccepted => "amend_accepted",
+                    OrderBusinessOutcomeV1::AmendRejected => "amend_rejected",
                 },
                 *pending,
                 *resolved,

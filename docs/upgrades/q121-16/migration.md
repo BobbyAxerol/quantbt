@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Modeled amendment acknowledgements /132
+
+Use paired wheels with `order_business_amend_responses_v1` and declare `amend_accepted` or `amend_rejected` with the requested revision and actual effect availability and receipt clocks. Keep the response plan sealed at the stream root. Local lifecycle and financial guards apply at effect.
+[Report](MODELED_AMEND_BUSINESS_ACK_REPORT.md) and [result](modeled_amend_business_ack_result.json).
+
 ## Native maintenance business acknowledgements /131
 
 Use paired wheels with `order_maintenance_business_response_v1` and bind each typed response to one native maintenance event, command, order and revision 0. Keep the referenced maintenance check and response in the immutable stream root. The native engine rechecks risk when the response takes effect.

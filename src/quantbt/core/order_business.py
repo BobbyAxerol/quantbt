@@ -7,7 +7,7 @@ canonical. Future responses are not observations available to a strategy.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Literal, TYPE_CHECKING
+from typing import Literal, TYPE_CHECKING, get_args
 
 from .order_execution import _choice, _event, _integer, _I64_MIN, _I64_MAX, _tuple
 
@@ -18,6 +18,10 @@ __all__ = ["OrderBusinessResponse", "OrderBusinessResponsePlan", "OrderMaintenan
 
 STREAM_FRONTIER_CAPABILITY = "financial_stream_business_frontier_v1"
 MAINTENANCE_RESPONSE_CAPABILITY = "order_maintenance_business_response_v1"
+AMEND_RESPONSE_CAPABILITY = "order_business_amend_responses_v1"
+BusinessOutcome = Literal["place_accepted", "place_rejected", "cancel_accepted", "cancel_rejected",
+                          "amend_accepted", "amend_rejected"]
+BUSINESS_RESPONSE_OUTCOMES = get_args(BusinessOutcome)
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -45,7 +49,7 @@ class OrderBusinessResponse:
     command_id: int
     order_id: int
     revision_id: int
-    outcome: Literal["place_accepted", "place_rejected", "cancel_accepted", "cancel_rejected"]
+    outcome: BusinessOutcome
 
     def __post_init__(self) -> None:
         _event(self)
@@ -57,7 +61,7 @@ class OrderBusinessResponse:
         _integer(self.command_id, "command_id")
         _integer(self.order_id, "order_id", high=_I64_MAX)
         _integer(self.revision_id, "revision_id")
-        _choice(self.outcome, "outcome", ("place_accepted", "place_rejected", "cancel_accepted", "cancel_rejected"))
+        _choice(self.outcome, "outcome", BUSINESS_RESPONSE_OUTCOMES)
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -184,11 +188,11 @@ class OrderBusinessResponsePlan:
                 continue  # The financial request binds the external carry mandate.
             if row is not None:
                 command = row.command
-                expected_action = "cancel" if response.outcome in ("cancel_accepted", "cancel_rejected") else "place"
+                expected_action = response.outcome.split("_", 1)[0]
                 if command.action != expected_action or command.order_id != response.order_id:
                     raise ValueError("business response must match scheduled command action/order_id")
-                if command.action == "place" and command.revision_id != response.revision_id:
-                    raise ValueError("business response must match scheduled place revision_id")
+                if command.action in ("place", "amend") and command.revision_id != response.revision_id:
+                    raise ValueError("business response must match scheduled command revision_id")
                 if response.economic_at < row.received_at:
                     raise ValueError("business response must not precede command dispatch")
                 if response.effective_at <= row.received_at:
@@ -216,6 +220,8 @@ def required_order_capabilities(bundle: OrderExecutionBundle) -> tuple[str, ...]
     plan = bundle.business_response_plan
     if plan is not None:
         required.add("order_business_responses_v1")
+        if any(row.outcome.startswith("amend_") for row in plan.responses):
+            required.add(AMEND_RESPONSE_CAPABILITY)
         if any(type(row) is OrderMaintenanceBusinessResponse for row in plan.responses):
             required.add(MAINTENANCE_RESPONSE_CAPABILITY)
         if plan.capture_frontiers:

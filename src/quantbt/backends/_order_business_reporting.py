@@ -1,6 +1,8 @@
 """Cold explanation of declared responses/frontiers, never financial arithmetic."""
 from __future__ import annotations
 
+from ..core.order_business import BUSINESS_RESPONSE_OUTCOMES
+
 _RESPONSE_FIELDS = ("event_id", "source_id", "source_sequence", "command_id", "order_id",
                     "revision_id", "clocks", "microstep", "outcome", "pending", "resolved")
 _ORDER_FIELDS = ("order_id", "task_id", "revision_id", "lifecycle", "pending_action",
@@ -83,7 +85,7 @@ def business_response_report(orders, *, fidelity, include_frontiers):
     responses = [_row(row, _RESPONSE_FIELDS) for row in orders.business_responses]
     for row in responses:
         row["clocks"] = _row(row["clocks"], ("economic_at", "effective_at", "available_at", "received_at"))
-        if row["outcome"] not in ("place_accepted", "place_rejected", "cancel_accepted", "cancel_rejected"):
+        if row["outcome"] not in BUSINESS_RESPONSE_OUTCOMES:
             raise RuntimeError("unsupported native business outcome")
         if type(row["pending"]) is not bool or type(row["resolved"]) is not bool or row["pending"] and row["resolved"]:
             raise RuntimeError("invalid native business response disposition")

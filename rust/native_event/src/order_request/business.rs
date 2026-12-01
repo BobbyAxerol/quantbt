@@ -32,6 +32,8 @@ pub(super) fn plan(bundle: &Bound<'_, PyAny>) -> PyResult<Option<OrderBusinessRe
                 "place_rejected" => OrderBusinessOutcomeV1::PlaceRejected,
                 "cancel_rejected" => OrderBusinessOutcomeV1::CancelRejected,
                 "cancel_accepted" => OrderBusinessOutcomeV1::CancelAccepted,
+                "amend_accepted" => OrderBusinessOutcomeV1::AmendAccepted,
+                "amend_rejected" => OrderBusinessOutcomeV1::AmendRejected,
                 _ => return Err(error("unsupported business response outcome")),
             },
         });

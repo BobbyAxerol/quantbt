@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Modeled amendment acknowledgements /132.**
+Qualify declared modeled amendment confirmations under isolated and
+pooled cross margin. Preserve old executable terms until effect, real
+positions, cash and fees across restore, and timed client knowledge.
+General execution, outcome, restore and final acceptance remain open.
+[Report](../docs/upgrades/q121-16/MODELED_AMEND_BUSINESS_ACK_REPORT.md)
+and [result](../docs/upgrades/q121-16/modeled_amend_business_ack_result.json).
+
 **Native maintenance business acknowledgements /131.**
 Qualify delayed native maintenance IOC acknowledgements under isolated
 and pooled cross margin. Recheck live margin before matching and retain

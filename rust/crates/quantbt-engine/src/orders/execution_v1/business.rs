@@ -8,6 +8,9 @@ pub enum OrderBusinessOutcomeV1 {
     PlaceRejected,
     CancelRejected,
     CancelAccepted,
+    // Append variants to keep the encoded values of existing responses stable.
+    AmendAccepted,
+    AmendRejected,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]

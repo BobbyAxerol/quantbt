@@ -1,5 +1,10 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Modeled amendment acknowledgements /132
+
+The /132 paired wheels qualify delayed modeled amendments, including intervening fills and terminal rejection. Current depth /94–/95 and cold compatibility checks pass. General execution and outcome remain open.
+[Report](MODELED_AMEND_BUSINESS_ACK_REPORT.md) and [result](modeled_amend_business_ack_result.json).
+
 ## Native maintenance business acknowledgements /131
 
 The /131 wheels qualify a declared acknowledgement for a generated maintenance IOC and preserve native risk, partial fill, cash and client report clocks through restore. General execution and outcome remain open.

@@ -1,5 +1,10 @@
 # Current OHLCV execution and reporting matrix
 
+## Modeled amendment acknowledgements /132
+
+Event-driven Rust V6 modeled orders qualify explicit placement, cancel and amend response clocks. The amendment uses the named requested revision and the committed fills and reserve at effect.
+[Report](MODELED_AMEND_BUSINESS_ACK_REPORT.md) and [result](modeled_amend_business_ack_result.json).
+
 ## Native maintenance business acknowledgements /131
 
 Event-driven Rust V6 modeled maintenance IOC qualifies a bounded declared place response on an owned linear position. Effect uses the current native risk and receipt follows the declared client clock.

@@ -209,12 +209,13 @@ def test_signed_clock_endpoints_equal_clocks_and_maximum_identities_are_retained
         assert value.effective_at == instant
 
 
-@pytest.mark.parametrize("outcome", ["place_accepted", "place_rejected", "cancel_accepted", "cancel_rejected"])
+@pytest.mark.parametrize("outcome", ["place_accepted", "place_rejected", "cancel_accepted", "cancel_rejected",
+                                    "amend_accepted", "amend_rejected"])
 def test_only_declared_business_outcomes_are_supported(outcome):
     assert response(outcome=outcome).outcome == outcome
 
 
-@pytest.mark.parametrize("outcome", ["fill", "expired", "amend_accepted", "amend_rejected", None, 1])
+@pytest.mark.parametrize("outcome", ["fill", "expired", "amended", "amend_pending", None, 1])
 def test_business_plan_is_not_a_generic_status_hook(outcome):
     with pytest.raises(ValueError):
         response(outcome=outcome)

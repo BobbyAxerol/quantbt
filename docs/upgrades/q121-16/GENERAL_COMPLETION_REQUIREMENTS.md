@@ -850,3 +850,11 @@ R1, R2, R4, R5, R7, R8 and R10 advance for bounded native maintenance IOC acknow
 Native effect rechecks current margin before matching and preserves distinct exchange and client clocks.
 General execution, ownership, outcome and restore remain open.
 [Report](MAINTENANCE_BUSINESS_ACK_REPORT.md) and [result](maintenance_business_ack_result.json).
+
+
+### Modeled amendment acknowledgements /132
+
+R1, R2, R4, R5, R7, R8 and R10 advance for bounded modeled native amendments.
+Pending fills stay on the old revision. The exchange effect and client receipt
+preserve real fills, reserves, fees and funding. General qualification remains open.
+[Report](MODELED_AMEND_BUSINESS_ACK_REPORT.md) and [result](modeled_amend_business_ack_result.json).

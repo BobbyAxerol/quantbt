@@ -90,11 +90,11 @@ impl CarrySessionV1 {
                     ),
                 )
             }
-            _ => {
-                return Err(FinancialErrorV1::InvalidInput(
-                    "business response command kind",
-                ));
-            }
+            OrderCommandKindV1::Amend { order_id, revision_id, .. } => (
+                order_id,
+                revision_id,
+                matches!(response.outcome, OrderBusinessOutcomeV1::AmendAccepted | OrderBusinessOutcomeV1::AmendRejected),
+            ),
         };
         if !compatible
             || response.order_id != order_id
@@ -152,44 +152,50 @@ impl CarrySessionV1 {
             return Ok(());
         }
         let maintenance = self.maintenance_source(event, response.command_id).is_some();
+        let command = order.commands.get(&response.command_id);
+        let amend = matches!(response.outcome, OrderBusinessOutcomeV1::AmendAccepted | OrderBusinessOutcomeV1::AmendRejected);
+        if amend && !matches!(command.map(|row| &row.command.kind),
+            Some(OrderCommandKindV1::Amend { order_id, revision_id, .. })
+                if *order_id == response.order_id && *revision_id == response.revision_id)
+        {
+            return Err(FinancialErrorV1::InvalidInput("business amendment response command or requested revision mismatch"));
+        }
         if !order.business_pending.contains(&response.command_id) {
-            if maintenance && (!order.commands.contains_key(&response.command_id)
-                || order.reports.values().any(|row| row.report.command_id == response.command_id
-                    && row.report.kind == OrderReportKindV1::Rejected))
+            if (maintenance && command.is_none())
+                || ((amend || maintenance) && order.reports.values().any(|row|
+                    row.report.command_id == response.command_id && row.report.kind == OrderReportKindV1::Rejected))
             {
-                // A conditional venue answer creates no order when the native mandate did not submit or admit one.
+                // An authored answer cannot revive a command refused by local admission.
                 return Ok(());
             }
             return Err(FinancialErrorV1::InvalidInput(
                 "business response requires locally admitted pending command",
             ));
         }
-        let command = order
-            .commands
-            .get(&response.command_id)
+        let command = command
             .ok_or(FinancialErrorV1::InvalidInput(
                 "unknown business response command",
             ))?
             .command
             .clone();
         let (handle, mut next) = self.order_snapshot(response.order_id)?;
-        if next.place.revision_id != response.revision_id {
+        if !amend && next.place.revision_id != response.revision_id {
             return Err(FinancialErrorV1::InvalidInput(
                 "business response revision mismatch",
             ));
         }
         let mut effective = event.clone();
         effective.economic_at = response.effective_at;
-        if matches!(
-            response.outcome,
-            OrderBusinessOutcomeV1::PlaceAccepted | OrderBusinessOutcomeV1::CancelAccepted
-        ) {
+        let (accepted, rejection_reason) = match response.outcome {
+            OrderBusinessOutcomeV1::PlaceAccepted => (Some(OrderReportKindV1::Accepted), None),
+            OrderBusinessOutcomeV1::CancelAccepted => (Some(OrderReportKindV1::Canceled), None),
+            OrderBusinessOutcomeV1::AmendAccepted => (Some(OrderReportKindV1::Amended), None),
+            OrderBusinessOutcomeV1::PlaceRejected => (None, Some("DECLARED_MODELED_PLACE_REJECTED")),
+            OrderBusinessOutcomeV1::CancelRejected => (None, Some("DECLARED_MODELED_CANCEL_REJECTED")),
+            OrderBusinessOutcomeV1::AmendRejected => (None, Some("DECLARED_MODELED_AMEND_REJECTED")),
+        };
+        if let Some(expected) = accepted {
             self.order_command_arrival(&effective, &command)?;
-            let expected = if response.outcome == OrderBusinessOutcomeV1::PlaceAccepted {
-                OrderReportKindV1::Accepted
-            } else {
-                OrderReportKindV1::Canceled
-            };
             if !self
                 .order_execution
                 .as_ref()
@@ -200,7 +206,7 @@ impl CarrySessionV1 {
                     row.cause == event.event_id
                         && row.report.command_id == command.command_id
                         && (row.report.kind == expected
-                            || (maintenance && row.report.kind == OrderReportKindV1::Rejected))
+                            || ((amend || maintenance) && row.report.kind == OrderReportKindV1::Rejected))
                 })
             {
                 return Err(FinancialErrorV1::InvalidInput(
@@ -231,16 +237,10 @@ impl CarrySessionV1 {
                 response.order_id,
                 command.command_id,
                 OrderReportKindV1::Rejected,
-                Some(
-                    if response.outcome == OrderBusinessOutcomeV1::PlaceRejected {
-                        "DECLARED_MODELED_PLACE_REJECTED"
-                    } else {
-                        "DECLARED_MODELED_CANCEL_REJECTED"
-                    },
-                ),
+                rejection_reason,
             )?;
             self.preflight_order_report(event.event_id, &report)?;
-            // Cancel rejection does not release any reservation or executable leaf.
+            // An amend or cancel rejection preserves the accepted terms and reserve.
             self.install_order(handle, next)?;
             self.publish_order_report(event.event_id, report, empty_effects())?;
         }
