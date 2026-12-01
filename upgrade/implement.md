@@ -70642,6 +70642,20 @@ pins and leaves zero scratch. Full workload and delivery remain open.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-response-bootstrap-126.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-response-bootstrap-126.json)
 
+<a id="ri-full-closure-p12-review-register-126-response-bootstrap"></a>
+**Phase 12 /126 response bootstrap delivery register.** Step 58
+verifies 216 requirements, 233 receipts and 1,921 literal assertions.
+Two added scoped receipts bind response source and installed checks
+to 7e2e66f539c3. All 210 scoped and six unestablished
+requirements retain their dispositions. The full native checks stay
+on a2b2a2265b1d.
+
+The 66 Q121 expiry-component authority findings, raw opening
+receipt, broader producer-wide custody, external originals, ten
+RI-F bindings and 29 final signoffs remain open. Independent
+looks remain at zero.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-126-response-bootstrap.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 

@@ -7182,6 +7182,63 @@
         "new_financial_executions": 0,
         "cleanup.scratch_roots_remaining": 0
       }
+    },
+    "ri-126-response-gather-bound-source": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p09-response-bootstrap-gather-126.json",
+      "receipt_sha256": "c00c0e311a1ce3350dfb7bed67da5a920aebb9829fd2e4be2baa107bf3cced7a",
+      "receipt_commit": "2a0127c670fdefb3f9d52e305b582c120c21aefa",
+      "source_artifact_pins": {
+        "q121": "753bb61200eb67c7bdbc6668c355184b1eaed652",
+        "ordinary_sha256": "b426dda1625bf58cc76d5195f1bea4c6b25bd147f276321905104f398e78f9a1",
+        "near_sha256": "370a2adc9e2448761e5aec5c1b6f8df1f38c88cadc00bb3ce09e5561610673ce"
+      },
+      "path": "Bounded paired bootstrap gathers with unchanged response reports",
+      "contract_profile": "Public response v1 and v2 with seeded draws and exact work cap",
+      "data_role": "Synthetic read-only development data",
+      "oracle": "Measure one oversized prior gather. Check every draw under a strict 2 MiB per-gather limit.",
+      "observed": "All 45 tests pass. Both profiles are byte-identical. The near-cap traced peak falls to 21,883,254 bytes.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "LOCAL_RESPONSE_BOOTSTRAP_GATHER_PASS",
+        "regression.baseline.failures": 1,
+        "regression.baseline_gather_bytes": 23040000,
+        "regression.candidate.tests": 45,
+        "regression.max_gather_bytes": 2097152,
+        "regression.all_draws_covered": true,
+        "benchmark.near.candidate.index_cells": 2097144,
+        "benchmark.near.candidate.traced_peak_bytes": 21883254,
+        "financial_executions": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch_entries_remaining": 0
+      }
+    },
+    "ri-126-response-gather-bound-installed": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-response-bootstrap-126.json",
+      "receipt_sha256": "6b6e37f3ee5624f6377e3bec7ac0096989420b68836192c5e41c9fd0e12c3a20",
+      "receipt_commit": "e29ef42be08321255f131826418046b43d176a97",
+      "source_artifact_pins": {
+        "q121": "753bb61200eb67c7bdbc6668c355184b1eaed652",
+        "candidate": "7e2e66f539c3f7347c9e209d9ef442d6a6c1ab28",
+        "core_wheel_sha256": "9298ef7e2d52597d2b7194c1d4f20678bce99a04174984df380723229ffe3b93"
+      },
+      "path": "Exact response bootstrap reader on Q121 /126",
+      "contract_profile": "One response module and two byte-identical installed wheels",
+      "data_role": "Public response and inherited installed readers",
+      "oracle": "Carry 276 identical prior node IDs and add the exact bootstrap gather control in all roles.",
+      "observed": "The native qualification remains on its prior exact tuple and the full workload gates stay open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_RESPONSE_BOOTSTRAP_INSTALLED_PASS",
+        "reader_cases_per_role": 277,
+        "inherited_cases": 276,
+        "fixture_files": 49,
+        "prior_native_pairings": 22,
+        "response_bootstrap_gather_bytes": 2097152,
+        "prior_expiry_authority_gate": true,
+        "new_financial_executions": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch_roots_remaining": 0
+      }
     }
   },
   "requirements": [
@@ -13722,7 +13779,9 @@
         "ri-122-crossfit-egress-installed",
         "ri-125-forward-origin-byte-admission-source",
         "ri-125-forward-origin-byte-admission-installed",
-        "q121-126-ri-installed-cumulative-and-forward"
+        "q121-126-ri-installed-cumulative-and-forward",
+        "ri-126-response-gather-bound-source",
+        "ri-126-response-gather-bound-installed"
       ],
       "open_items": {
         "owners": [
@@ -14003,7 +14062,8 @@
         "q121-124-ri-installed-completed-correction",
         "q121-125-ri-installed-settlement-and-crossfit",
         "ri-125-forward-origin-byte-admission-installed",
-        "q121-126-ri-installed-cumulative-and-forward"
+        "q121-126-ri-installed-cumulative-and-forward",
+        "ri-126-response-gather-bound-installed"
       ],
       "open_items": {
         "owners": [
