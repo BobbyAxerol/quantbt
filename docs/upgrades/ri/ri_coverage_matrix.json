@@ -9625,6 +9625,134 @@
         "holdout_looks": 0,
         "cleanup.scratch_roots_remaining": 0
       }
+    },
+    "q121-139-predeclared-submissions": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-handoff-native-predeclared-submissions-139.json",
+      "receipt_sha256": "cf90d9762cd22d0d5e3a9a4eb255d9e9973e347d15f1587daf93b49c8bb0527c",
+      "receipt_commit": "a985492ccaa85fa39c70049f997cec3e0d58c8e4",
+      "source_artifact_pins": {
+        "q121": "2d4b436098eea48e48d3bdaf49b02c6c2c3acf48",
+        "native_elf": "2d5fd698a94d83baab5846031c598f519742a80cb8a5f0ae0ca3ee5680a190e9",
+        "producer_result": "ca9b8348c5c5d04a8b774d8a6a8ded2e18cd42c9aa394c5beada5b1f4fd44e7d"
+      },
+      "path": "Predeclared commands keep original client clocks and exact ownership across native owners",
+      "contract_profile": "Q121 /139 modeled and recorded, both admitted margin laws",
+      "data_role": "Synthetic producer and retained cold controls",
+      "oracle": "Distinct command clocks, exact fills and cash, duplicate refusal and old restore",
+      "observed": "677 installed, 14 new; two new cold packets and two compatible /138 restores",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "LOCAL_PRODUCER_NATIVE_PREDECLARED_SUBMISSIONS_AUTHENTICATED",
+        "owner_retained_count": 136,
+        "prior_installed": 663,
+        "tests.direct_wheel": 677,
+        "tests.focused": 14,
+        "tests.new": 14,
+        "cold_restore_count": 2,
+        "compatible_138_restores": 2,
+        "checkpoint_literals_verified": 2,
+        "restores.native.clocks": [
+          [
+            10101,
+            20101,
+            0,
+            2,
+            2,
+            2,
+            0,
+            "Client"
+          ],
+          [
+            10102,
+            20102,
+            0,
+            2,
+            3,
+            4,
+            0,
+            "Client"
+          ]
+        ],
+        "restores.native.received": [
+          7,
+          8
+        ],
+        "restores.recorded_reports.metrics.allocated_fee": 5.0,
+        "restores.recorded_reports.metrics.net_pnl": 0.0,
+        "no_unpickling": true,
+        "new_financial_executions": 0,
+        "holdout_looks": 0
+      }
+    },
+    "q121-139-retained-custody": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-139.json",
+      "receipt_sha256": "9aa134a11d828b3ec0c3d4934de0899b9a583fb6775ca9499be4a0f06aa95b67",
+      "receipt_commit": "cce67ef4851c5a663ceef5504738a3ca477bf44a",
+      "source_artifact_pins": {
+        "owner": "2d4b436098eea48e48d3bdaf49b02c6c2c3acf48",
+        "predecessor": "fac95c036a05237543f9e2c8863e5eeaa4208178",
+        "index": "9ee6fbca7ae669b84d589780a26c8ed14cb9648e891da935cf295ab4a6ae4d09"
+      },
+      "path": "Reconstruct all sealed /139 paths and retained exact preimages",
+      "contract_profile": "Original owner-wide /124 index plus RI projection through /139",
+      "data_role": "Exact Git and retained owner metadata",
+      "oracle": "Original gap digest and owned plan continuity",
+      "observed": "544,115 indexed paths, 15,991 unchanged gap identities",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "preceding_index_paths": 543994,
+        "index_paths": 544115,
+        "overlay_layer.added": 121,
+        "overlay_layer.changed": 16,
+        "overlay_layer.removed": 0,
+        "verified_expected_sha256": 15991,
+        "previous_reader_cases": 287,
+        "repository_metadata_aliases": 0,
+        "external_payload_reads": 0,
+        "holdout_looks": 0
+      }
+    },
+    "q121-139-installed-predeclared-submissions": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-native-predeclared-submissions-139.json",
+      "receipt_sha256": "c329793aaec8c48ed7b2a61b3e589aad1593bc7120a120b0552793064c1131a8",
+      "receipt_commit": "5a673a6e39dcb1a740ba6583baf2982510f6ca96",
+      "source_artifact_pins": {
+        "candidate": "cb5a5ead2233f6916b7658591f3585ed13f0f962",
+        "producer": "2d4b436098eea48e48d3bdaf49b02c6c2c3acf48",
+        "artifact": "b882ba5768f97bce8ccb35e62310cee35ea04a091cd8f52a6e1d9e4f3090a6fa",
+        "native_elf": "2d5fd698a94d83baab5846031c598f519742a80cb8a5f0ae0ca3ee5680a190e9",
+        "legacy_identity": "b54cac7018c5076b0cb61ef0da9c2c71b5782f2e591532abe78dbe9e29740946"
+      },
+      "path": "Offline /139 readers, legacy shape and current/predecessor ingress",
+      "contract_profile": "Both exact source and offline core wheels, /139 and /138 native ELF",
+      "data_role": "Public read-only synthetic and pre-dispatch evidence with separate producer ownership",
+      "oracle": "Same 287 case and 55 fixture identities, legacy shape projection and strict refusals",
+      "observed": "287 cases per role, four fresh pairs, legacy state arities four through six",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "candidate": "cb5a5ead2233f6916b7658591f3585ed13f0f962",
+        "reader_cases_per_role": 287,
+        "inherited_cases_per_role": 287,
+        "fixture_files": 55,
+        "legacy_state_arities": [
+          4,
+          5,
+          6
+        ],
+        "working_ingress_decisions.ADMITTED_BEFORE_OWNER": 96,
+        "working_ingress_decisions.REFUSED_WORKING_SCOPE": 20,
+        "authority_preflight_counts": {
+          "component.ACCEPTED_WITHOUT_AUTHORITY": 12,
+          "component.REFUSED": 4,
+          "mapping.REFUSED": 16,
+          "product.REFUSED": 16,
+          "typed.REFUSED": 16
+        },
+        "authority_preflight_open": true,
+        "holdout_looks": 0,
+        "new_financial_executions": 0,
+        "cleanup.scratch_roots_remaining": 0
+      }
     }
   },
   "requirements": [
@@ -10513,7 +10641,8 @@
         "oma-ri-joined-native-hedge-134",
         "q121-136-ri-modeled-working-orders",
         "q121-137-ri-modeled-placement",
-        "q121-138-ri-native-pending-arrival"
+        "q121-138-ri-native-pending-arrival",
+        "q121-139-predeclared-submissions"
       ],
       "open_items": {
         "owners": [
@@ -12328,7 +12457,9 @@
         "q121-oma-ri-a01-per-fill-fees-135",
         "q121-136-ri-installed-working-order-ingress",
         "q121-137-ri-installed-placement-ingress",
-        "q121-138-ri-installed-native-pending-arrival"
+        "q121-138-ri-installed-native-pending-arrival",
+        "q121-139-predeclared-submissions",
+        "q121-139-installed-predeclared-submissions"
       ],
       "open_items": {
         "owners": [
@@ -12487,7 +12618,8 @@
         "q121-82-imported-product-native-preflight",
         "q121-136-ri-modeled-working-orders",
         "q121-137-ri-modeled-placement",
-        "q121-138-ri-native-pending-arrival"
+        "q121-138-ri-native-pending-arrival",
+        "q121-139-predeclared-submissions"
       ],
       "open_items": {
         "owners": [
@@ -12683,7 +12815,9 @@
         "q121-137-ri-modeled-placement",
         "q121-137-ri-custody-projection",
         "q121-138-ri-native-pending-arrival",
-        "q121-138-ri-custody-projection"
+        "q121-138-ri-custody-projection",
+        "q121-139-predeclared-submissions",
+        "q121-139-retained-custody"
       ],
       "open_items": {
         "owners": [
@@ -12887,7 +13021,8 @@
         "q121-135-ri-current-source-and-regression-bindings",
         "q121-136-ri-installed-working-order-ingress",
         "q121-137-ri-installed-placement-ingress",
-        "q121-138-ri-installed-native-pending-arrival"
+        "q121-138-ri-installed-native-pending-arrival",
+        "q121-139-installed-predeclared-submissions"
       ],
       "open_items": {
         "owners": [
@@ -14059,7 +14194,8 @@
         "q121-136-ri-installed-working-order-ingress",
         "q121-137-ri-installed-placement-ingress",
         "q121-138-ri-installed-native-pending-arrival",
-        "q121-138-ri-installed-physical-drawdown-policy"
+        "q121-138-ri-installed-physical-drawdown-policy",
+        "q121-139-installed-predeclared-submissions"
       ],
       "open_items": {
         "owners": [
@@ -16071,7 +16207,8 @@
         "ri-137-dossier-markdown-stream",
         "q121-137-ri-installed-placement-ingress",
         "q121-138-ri-installed-native-pending-arrival",
-        "q121-138-ri-installed-physical-drawdown-policy"
+        "q121-138-ri-installed-physical-drawdown-policy",
+        "q121-139-installed-predeclared-submissions"
       ],
       "open_items": {
         "owners": [
@@ -16488,7 +16625,8 @@
         "oma-ri-joined-hedge-cold-receipts-135",
         "q121-136-ri-custody-projection",
         "q121-137-ri-custody-projection",
-        "q121-138-ri-custody-projection"
+        "q121-138-ri-custody-projection",
+        "q121-139-retained-custody"
       ],
       "open_items": {
         "owners": [
@@ -16612,7 +16750,9 @@
         "q121-137-ri-installed-placement-ingress",
         "q121-138-ri-native-pending-arrival",
         "q121-138-ri-installed-native-pending-arrival",
-        "q121-138-ri-installed-physical-drawdown-policy"
+        "q121-138-ri-installed-physical-drawdown-policy",
+        "q121-139-predeclared-submissions",
+        "q121-139-installed-predeclared-submissions"
       ],
       "open_items": {
         "owners": [

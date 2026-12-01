@@ -71778,6 +71778,20 @@ retains its pinned tuple. Cleanup rehashes 72 inputs and reclaims
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-native-predeclared-submissions-139.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-native-predeclared-submissions-139.json)
 
+<a id="ri-full-closure-p12-review-register-139-native-predeclared-submissions"></a>
+**Phase 12 /139 delivery register.** Step 58 binds owner, custody and
+installed evidence to 216 guide rows, 294 evidence entries and 2,820
+exact assertions. Four producer symbols bind the current Python
+submission and historical state contracts. All 287 reader cases and
+the scoped drawdown correction carry through the current tuple. The
+210 scoped and six unestablished rows retain their verdicts. The four
+current and preceding pairs retain 12 expiry omissions for Q121.
+All 29 final signoffs and ten RI-F bindings remain open, with zero
+looks. Cleanup rehashes 230 paths and leaves zero scratch. OMA stays
+at its independent pinned tuple.
+[Current machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-139-native-predeclared-submissions.json) ·
+[Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
+
 **Phase 1 parallel handoff refresh.** Compared commit messages, working
 diffs, detailed guides and unified plans at Q121 `/137` `fb8e8ba`, RI
 `7bc2420` and OMA `0431672`. Q121 and RI have zero textual conflicts.
@@ -71818,7 +71832,7 @@ axes. All 29 final-release signoffs are open. Approval of this sequence
 admits coordination and the scoped local work. The presently gated
 operations are submitted when their exact prerequisites are ready.
 [Current matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
-[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-138-physical-depth-policy.json)
+[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-139-native-predeclared-submissions.json)
 
 ##### Approval and evidence checkpoint
 
