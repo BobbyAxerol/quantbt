@@ -62352,6 +62352,18 @@ the native root check without changing the target frontier. The exact
 `/112` rollback preserved modeled fills, cash, fees, holds and receipts.
 [Cross-generation and cleanup receipt](../docs/upgrades/oma/oma-12-checkpoint-and-rollback.json)
 
+**Scoped RI/APF readback and guide dispositions.** The supplemental roster
+passed 185 cases per role. The existing modeled linear-close RI/APF path
+preserves native account population, fees, carry, net result and source
+identity. The distinct cash-native action result keeps its original signed
+scope and receives a typed refusal at that RI profile. The default bounded
+Mode 1/4/5 comparison preserves outputs and zero lower-data work. Higher
+measured candidate times leave performance parity and the representative
+workload open. The tracked register maps all 88 requested cases and ten gap
+groups to evidence, owners and closing tests.
+[Reader and measured-cost receipt](../docs/upgrades/oma/oma-12-reader-and-bounded-cost.json) ·
+[Guide and authority register](../docs/upgrades/oma/oma-12-acceptance-register.json)
+
 **Execution Admission.** The
 [goal package](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)
 authorizes the exact, local isolated integration recipe, deliverables and budget.

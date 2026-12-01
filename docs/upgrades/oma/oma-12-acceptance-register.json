@@ -1,0 +1,1910 @@
+{
+  "by_family": {
+    "CLK": 8,
+    "COR": 16,
+    "DAT": 8,
+    "END": 8,
+    "EX1": 8,
+    "MET": 8,
+    "R1M": 8,
+    "SDK": 16,
+    "VAL": 8
+  },
+  "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+  "cases": [
+    {
+      "additional_receipt": null,
+      "expected": "mutation caught; no shared helper as oracle",
+      "guide": "OMA:VAL-01",
+      "guide_line": 1666,
+      "limit_or_closing_test": "Injected lost-hold and duplicate-posting mutation comparisons need an independent oracle beyond the passing scoped guards.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "OMA and exact independent reviewer",
+      "scenario": "Independent arithmetic and injected silent hold/duplicate posting defects",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_matching_constraints.py::test_cancel_maker_fok_precommit_failure_preserves_original_holds_and_fills",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/q12116/test_oma_sdk_atomic_valuation.py::test_atomic_spot_exchange_preserves_native_extrema_under_hourly_sampling[score]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 3
+        }
+      ]
+    },
+    {
+      "additional_receipt": "oma-01-108-action-e.json",
+      "expected": "compare order/status/fills/fees/positions/margin where contract matches; explain differences, no fake OKX proof",
+      "guide": "OMA:VAL-02",
+      "guide_line": 1667,
+      "limit_or_closing_test": "Gap 9. Pinned Nautilus common-contract foundation, its toolchain, license and independent reviewer must be admitted.",
+      "local_status": "AUTHORITY_OPEN",
+      "owner": "OMA and exact independent reviewer",
+      "scenario": "Same supported tape across pinned Nautilus and QuantBT",
+      "tests": []
+    },
+    {
+      "additional_receipt": null,
+      "expected": "reconcile raw venue fields/units and component differences; tolerance and missing data predeclared",
+      "guide": "OMA:VAL-03",
+      "guide_line": 1668,
+      "limit_or_closing_test": "Gap 2. Exact venue-snapshot and raw account-field reconciliation remain authorization-gated.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "OMA and exact independent reviewer",
+      "scenario": "OKX/ Binance native fixtures with exact profile and input snapshot",
+      "tests": [
+        {
+          "node_example": "tests/risk_q12107/test_oma_portfolio_risk.py::test_premium_accounting_is_separate_from_option_side_margin_eligibility[1-89800]",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 2
+        },
+        {
+          "node_example": "tests/q12116/test_oma_venue_policy.py::test_rollout_uses_account_effective_time_and_ignores_unseen_suffix",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "actual public route and required behaviors; PnL sign not acceptance criterion",
+      "guide": "OMA:VAL-04",
+      "guide_line": 1669,
+      "limit_or_closing_test": "Gaps 1–6. Dynamic Grid, venue DCA, option, arb and shared funding need each declared admissible pilot tuple.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "OMA and exact independent reviewer",
+      "scenario": "Dynamic Grid, bracket, DCA, portfolio, arb/option pilot",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_dynamic_grid_ladder.py::test_same_grid_limit_measures_held_quote_time_up_to_effective_cancel[9-175000]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 2
+        },
+        {
+          "node_example": "tests/q12116/test_oma_actual_fill_bracket.py::test_four_profit_quotas_use_40_actual_lots_and_close_only_the_due_target[first_fill-6]",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 2
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "same supported state/watermark/RNG/queues; no session contamination",
+      "guide": "OMA:VAL-05",
+      "guide_line": 1670,
+      "limit_or_closing_test": "Original Q121 and OMA rollback packets also ran. Complete reset, RNG and every route still need their declared controls.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "OMA and exact independent reviewer",
+      "scenario": "One-shot/chunk/resume and fresh/reused after failure",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_imported_working_order_handoff.py::test_working_order_and_cancel_keep_the_original_reserve_and_client_knowledge[before-cancel-isolated]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 4
+        },
+        {
+          "node_example": "tests/q12116/test_oma_risk_recovery.py::test_recalled_debt_and_partial_fill_survive_restore[before-repayment]",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 2
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "dirty cache equals full recompute; no stale risk based on positions-only key",
+      "guide": "OMA:VAL-06",
+      "guide_line": 1671,
+      "limit_or_closing_test": "Mutation verifies risk identity and scoped repricing. Dirty cache versus full recompute across all producers still needs its own run.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "OMA and exact independent reviewer",
+      "scenario": "Change marks/FX/debt/orders only",
+      "tests": [
+        {
+          "node_example": "tests/risk_q12107/test_oma_portfolio_risk.py::test_physical_risk_identity_changes_with_owned_currency_mark_fx_and_policy",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/accounting_q12104/test_oma_resource_snapshot.py::test_haircut_changes_native_eligibility_without_cash_or_pnl[0.8-800.0]",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 2
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "host budgets, retention, cold/warm and first divergence; no skip on timeout",
+      "guide": "OMA:VAL-07",
+      "guide_line": 1672,
+      "limit_or_closing_test": "Gap 8. Matched bounded WFO measured separately. Representative whole-WFO, explicit fine route and bounded soak remain open.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "OMA and exact independent reviewer",
+      "scenario": "Same-semantics benchmark and bounded soak",
+      "tests": [
+        {
+          "node_example": "tests/q12115/test_wfo_contracts.py::test_public_wfo_prepared_preserves_search_selection_and_finance[mode1-global]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 6
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "artifact/ABI/import proof, affected Q121/RI tests rerun, approval separate",
+      "guide": "OMA:VAL-08",
+      "guide_line": 1673,
+      "limit_or_closing_test": "Offline integration, exact origins and reader scopes verified. General profile rollout and independent review are separate gates.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "OMA and exact independent reviewer",
+      "scenario": "Clean package install outside checkout plus three-branch integration",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_product_order_expiry.py::test_missing_retirement_authority_is_refused_at_every_ingress[bare-order-bundle-isolated]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 12
+        },
+        {
+          "node_example": "upgrade/local/oma-09-12-goal/oma-12/attempt-11/test_qualified_reader_scope.py::test_public_fixed_fact_example_keeps_default_execution_identity",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Signal/indicator/sizing callbacks và refresh count theo contract gốc; actual qty không rebalance mỗi phút; native trigger clock riêng",
+      "guide": "OMA:CLK-01",
+      "guide_line": 1707,
+      "limit_or_closing_test": "Full-minute strategy dispatch needs a matched HTF signal, decision and sizing cadence.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint/Q121 event owner and OMA",
+      "scenario": "Alpha1h +60 child bars; target/trailing/grid giữ cadence1h",
+      "tests": [
+        {
+          "node_example": "tests/contracts/test_oma_minute_resolution.py::test_supplied_hour_signal_survives_minute_mismatch_at_dst_fold",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/test_phase66_rust_target_vectorized.py::test_target_units_three_way_parity_with_independent_oracle_and_numba_production",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Trước information frontier đã qualified, public decisions/fills được publish/ledger facts không đổi; không so final terminal-close artifact như prefix",
+      "guide": "OMA:CLK-02",
+      "guide_line": 1708,
+      "limit_or_closing_test": "Mutation witnesses are scoped. Full suffix over actual eligible orders remains group 7.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint/Q121 event owner and OMA",
+      "scenario": "Mutation mọi minute sau cutoff của run đang có orders",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_minute_feedback.py::test_private_bar_change_cannot_leak_through_admission_or_use_closed_minute_capacity",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/q12115/test_wfo_contracts.py::test_causal_public_wfo_future_mutation_preserves_completed_prefix[mode1-nested-causal]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 2
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Client getter/callback/account, ACK/reject/amend/cancel/terminal và submit return không lộ private state trước publication frontier. Pure validation độc lập có thể trả sớm; bar-conditioned path có nhãn",
+      "guide": "OMA:CLK-03",
+      "guide_line": 1709,
+      "limit_or_closing_test": "Expand verified synthetic frontier to full-minute business responses and actual current-minute callback producer.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint/Q121 event owner and OMA",
+      "scenario": "Thay final H/L/C/V của minute còn mở; private fill làm thiếu vốn",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_minute_feedback.py::test_private_bar_change_cannot_leak_through_admission_or_use_closed_minute_capacity",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/q12116/test_oma_feedback_publication.py::test_feedback_command_cannot_fill_from_the_already_dispatched_market_phase[False-SEQUENTIAL_FEEDBACK]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 4
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Không exact fill tại first print11:00; next-parent/open-proxy và next-eligible-minute contracts có identities và expected tapes khác nhau",
+      "guide": "OMA:CLK-04",
+      "guide_line": 1710,
+      "limit_or_closing_test": "Combine native old contracts and exact sub-second clocks on the admitted full producer.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint/Q121 event owner and OMA",
+      "scenario": "1h end11:00, ready11:00.200, arrival11:00.300",
+      "tests": [
+        {
+          "node_example": "tests/test_phase61_static_event_rust_primary.py::test_default_static_abi05_is_typed_no_legacy_session_and_matches_oracles[event_lifecycle_v2_next_bar_close]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 2
+        },
+        {
+          "node_example": "tests/q12116/test_oma_client_conditional.py::test_hourly_ready_clock_places_conditional_child_inside_declared_minute_suffix[2000]",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 2
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Causal phase/eligibility quyết định; không tái dùng consumed print/earlier low; current-book access chỉ theo declared model",
+      "guide": "OMA:CLK-05",
+      "guide_line": 1711,
+      "limit_or_closing_test": "Bounded eligibility and ready clock pass. Full event cohort remains group 7.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint/Q121 event owner and OMA",
+      "scenario": "Cùng timestamp, trigger print trước child admission; child đến giữa phút",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_feedback_publication.py::test_feedback_command_cannot_fill_from_the_already_dispatched_market_phase[False-SEQUENTIAL_FEEDBACK]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 4
+        },
+        {
+          "node_example": "tests/q12116/test_oma_client_conditional.py::test_mark_2000_cannot_fill_a_limit_2000_child_at_ask_2005[False]",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 2
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Event đúng entitlement, as-of price và microstep; không trì tới cuối giờ hoặc dùng minute close chưa sẵn sàng; posting once",
+      "guide": "OMA:CLK-06",
+      "guide_line": 1712,
+      "limit_or_closing_test": "Event-clock and money controls pass. Broader native venue/borrow schedule remains groups 2, 6, 7.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint/Q121 event owner and OMA",
+      "scenario": "Funding/interest/expiry/timer lệch minute và cùng boundary với fill",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_risk_actions.py::test_due_funding_crosses_maintenance_at_the_same_mark_once",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/q12116/test_product_order_expiry.py::test_product_expiry_retires_open_leaves_and_releases_native_cash[on-time-isolated]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 4
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Current-minute-derived feedback theo frontier; independent known-data signal/timer giữ eligible schedule. Adapter boundary-only phải round up và expose migration; predeclared native graph khác client callbacks",
+      "guide": "OMA:CLK-07",
+      "guide_line": 1713,
+      "limit_or_closing_test": "Qualified finite feedback and signal schedules. Full native graph/callback producer remains group 7.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint/Q121 event owner and OMA",
+      "scenario": "Reactive alpha cần phản ứng sau fill; HTF-ready/timer nằm giữa phút",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_feedback_publication.py::test_same_publication_clock_selects_delivery_without_changing_economic_tape[None-expected0-3]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 3
+        },
+        {
+          "node_example": "tests/q12116/test_oma_client_conditional.py::test_hourly_ready_clock_places_conditional_child_inside_declared_minute_suffix[2000]",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 2
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Indicator chỉ dùng eligible history; không early partial parent callback, duplicate closing signal hoặc reset schedule ở chunk",
+      "guide": "OMA:CLK-08",
+      "guide_line": 1714,
+      "limit_or_closing_test": "Warmup and duplicate parent-boundary decisions across the full producer are open.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint/Q121 event owner and OMA",
+      "scenario": "Warmup/carry qua parent boundary, half-open interval, ready time và chunk",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_feedback_publication.py::test_sealed_publication_checkpoint_keeps_pending_reports_and_binds_policy",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/q12116/test_oma_sdk_population.py::test_minute_mark_history_retains_its_earlier_peak_after_cold_restore",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Count60 không chứng minh completeness; validate exact expected intervals/unique keys/finality; incomplete parent và affected claim không PASS",
+      "guide": "OMA:DAT-01",
+      "guide_line": 1720,
+      "limit_or_closing_test": "Finite parent input selector verifies exact final membership. Full producer binding remains group 7.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Qualified market-data and preparation owners",
+      "scenario": "59 unique minutes +1 duplicate, out-of-order, unfinished last bar",
+      "tests": [
+        {
+          "node_example": "tests/contracts/test_oma_minute_resolution.py::test_sixty_records_need_exact_unique_final_membership[duplicate-ROW_ORDER]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 3
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Default giữ authoritative signal input; mismatch report; resample signal là explicit data treatment, không silently overwrite",
+      "guide": "OMA:DAT-02",
+      "guide_line": 1721,
+      "limit_or_closing_test": "Installed boundary preserves supplied parent and records mismatch on the tested clocks.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Qualified market-data and preparation owners",
+      "scenario": "Supplied1h khác aggregation1m hoặc nguồn/price kind khác",
+      "tests": [
+        {
+          "node_example": "tests/contracts/test_oma_minute_resolution.py::test_supplied_hour_signal_survives_minute_mismatch_at_dst_fold",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Calendar/interval membership và timezone đúng; không i//60 chung hoặc split minute invent OHLC; unsupported temporal exactness guarded",
+      "guide": "OMA:DAT-03",
+      "guide_line": 1722,
+      "limit_or_closing_test": "DST and declared bounds covered. Additional calendars and unsupported market exactness retain own routes.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Qualified market-data and preparation owners",
+      "scenario": "Offset15m,4h/session/DST và90s không chia được từ1m",
+      "tests": [
+        {
+          "node_example": "tests/contracts/test_oma_minute_resolution.py::test_supplied_hour_signal_survives_minute_mismatch_at_dst_fold",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/contracts/test_oma_minute_resolution.py::test_explicit_market_windows_preserve_zero_and_reject_bad_scope",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Mỗi role dùng đúng series; mark does not create executable volume; mark trigger không tự dùng trade extrema; proxy named và claim scoped",
+      "guide": "OMA:DAT-04",
+      "guide_line": 1723,
+      "limit_or_closing_test": "Each sampler role and signal/matching gap confirmed within finite scope. Broader real quote/archive tuple open.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Qualified market-data and preparation owners",
+      "scenario": "Trade, mark, index và FX lệch nhau",
+      "tests": [
+        {
+          "node_example": "tests/contracts/test_oma_minute_resolution.py::test_market_roles_preserve_sparse_and_unavailable_risk_inputs_per_clock",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/q12116/test_oma_client_conditional.py::test_mark_2000_cannot_fill_a_limit_2000_child_at_ask_2005[False]",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 2
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Không backfill future, không drop stress minutes bằng inner join, không ghi zero DD/risk; coverage và degraded-state behavior có lý do",
+      "guide": "OMA:DAT-05",
+      "guide_line": 1724,
+      "limit_or_closing_test": "Native missing/stale marks preserved. Streaming exposed duration on all eligible profiles remains group 7.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Qualified market-data and preparation owners",
+      "scenario": "Missing/stale mark giữa lúc có exposure, unexpected market-data gap",
+      "tests": [
+        {
+          "node_example": "tests/accounting_q12104/test_oma_fixed_valuation.py::test_fixed_fact_gaps_retain_the_requested_clock_and_missing_value",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/risk_q12107/test_oma_portfolio_risk.py::test_stale_mark_keeps_unavailable_risk_and_prices_at_the_original_frontier",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Zero volume không là missing và không cấp fills mặc định; volume units converted once; carry/eligible risk có thể tiếp tục",
+      "guide": "OMA:DAT-06",
+      "guide_line": 1725,
+      "limit_or_closing_test": "Genuine zero and finite synthetic halt covered. Venue volume units and dated status still group 2.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Qualified market-data and preparation owners",
+      "scenario": "Genuine zero-trade bar, volume contracts/base/quote khác; market halted",
+      "tests": [
+        {
+          "node_example": "tests/contracts/test_oma_minute_resolution.py::test_explicit_market_windows_preserve_zero_and_reject_bad_scope",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/q12116/test_oma_market_state.py::test_halt_blocks_new_orders_and_stale_market_without_releasing_existing_hold",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Deterministic version precedence, no duplicate market consumption, invalidate affected cache; no stale results reused by run_id alone",
+      "guide": "OMA:DAT-07",
+      "guide_line": 1726,
+      "limit_or_closing_test": "Version and prefix checks pass. Production cache invalidation across matched declared data inputs remains limited.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Qualified market-data and preparation owners",
+      "scenario": "Revised bar/profile/data hash; cold/warm cache; overlapping input chunks",
+      "tests": [
+        {
+          "node_example": "tests/contracts/test_oma_minute_resolution.py::test_revision_identity_changes_while_known_prefix_and_parent_are_stable",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/q12116/test_oma_market_state.py::test_synthetic_halt_survives_cold_restore_until_explicit_new_epoch",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Dependency readiness theo actual exposure/profile; last-only proxy explicit; underlying1m không chứng nhận option/PM valuation; preserve obligations",
+      "guide": "OMA:DAT-08",
+      "guide_line": 1727,
+      "limit_or_closing_test": "No option PM/stress certification inferred. Missing data and profile-specific exact paths retain scope gates.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Qualified market-data and preparation owners",
+      "scenario": "Multi-leg/inverse/options with missing FX/mark/IV/debt schedule",
+      "tests": [
+        {
+          "node_example": "tests/accounting_q12104/test_oma_fixed_valuation.py::test_inverse_fixed_fact_marks_keep_coin_pnl_and_reporting_fx_distinct[1-600.0]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 2
+        },
+        {
+          "node_example": "tests/risk_q12107/test_oma_portfolio_risk.py::test_stale_mark_keeps_unavailable_risk_and_prices_at_the_original_frontier",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Không retro-stop/limit trước entry; held interval và child eligibility dùng đúng suffix; old parent candle model có thể khác có giải thích",
+      "guide": "OMA:EX1-01",
+      "guide_line": 1733,
+      "limit_or_closing_test": "Delayed submission uses only qualified suffix in finite modeled tests. Full producer remains group 7.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Q121 execution owner and OMA",
+      "scenario": "Low minute03, entry minute20, parent low vẫn như cũ",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_feedback_publication.py::test_feedback_command_cannot_fill_from_the_already_dispatched_market_phase[False-SEQUENTIAL_FEEDBACK]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 4
+        },
+        {
+          "node_example": "tests/q12116/test_oma_client_conditional.py::test_hourly_ready_clock_places_conditional_child_inside_declared_minute_suffix[2000]",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 2
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Hai phút có chronology xác định; cùng phút phải path/model/ambiguity flag; không tự ưu tiên TP và gọi observed exact",
+      "guide": "OMA:EX1-02",
+      "guide_line": 1734,
+      "limit_or_closing_test": "Ambiguous scenario and actual short suffix tested. All declared bracket minute routes remain open.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Q121 execution owner and OMA",
+      "scenario": "SL/TP chạm ở hai phút khác nhau, rồi case cùng một phút",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_matching_constraints.py::test_declared_intraminute_paths_with_the_same_ohlc_have_distinct_trailing_outcomes[110-99-5]",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 2
+        },
+        {
+          "node_example": "tests/q12116/test_oma_actual_fill_bracket.py::test_alternate_stop_closes_only_30_lots_after_the_first_actual_profit_fill",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Actual activation rule theo profile; child sinh sau cause, không hưởng prior extrema/volume; shared task budget incl unknown leaves",
+      "guide": "OMA:EX1-03",
+      "guide_line": 1735,
+      "limit_or_closing_test": "Modeled fill-linked quotas pass. Exact native activation/resize registry still group 2.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Q121 execution owner and OMA",
+      "scenario": "Parent partial, attached activation, child split/retry/size adjustment",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_actual_fill_bracket.py::test_four_profit_quotas_use_40_actual_lots_and_close_only_the_due_target[first_fill-6]",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 2
+        },
+        {
+          "node_example": "tests/q12116/test_oma_actual_fill_bracket.py::test_late_entry_during_cancel_keeps_actual_lots_and_updates_remaining_protection_basis",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Reserve/priority/task state không reset mỗi phút; partial/release conservation; both MAR-08 fill orderings; late known facts idempotent",
+      "guide": "OMA:EX1-04",
+      "guide_line": 1736,
+      "limit_or_closing_test": "Recorded and scenario controls preserve native reservations. Full profile late reports retain exact authority.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Q121 execution owner and OMA",
+      "scenario": "GTC/amend/cancel pending đi qua nhiều phút; late fill/report",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_market_state.py::test_rejected_amend_after_partial_keeps_working_revision_queue_and_cash",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/q12116/test_imported_working_order_handoff.py::test_working_order_and_cancel_keep_the_original_reserve_and_client_knowledge[before-cancel-isolated]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 4
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Shared liquidity budget; không V cho mỗi order hoặc min-lot inflation; actual fees/role/leaves reconcile; volume profile declared conditional",
+      "guide": "OMA:EX1-05",
+      "guide_line": 1737,
+      "limit_or_closing_test": "Observed modeled shared budgets, fees and residual. Full live volume profile scoped separately.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Q121 execution owner and OMA",
+      "scenario": "Nhiều orders/alphas chia cùng modeled volume, tiny lots, partial + residual",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_matching_constraints.py::test_two_same_clock_orders_share_one_five_lot_opportunity",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/packages_q12111/test_package_cash_budget.py::test_partial_execution_and_pending_cancel_share_the_allocation_until_effective",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Cần explicit synthetic liquidity/spread model hoặc guard affected venue claim; FOK fail không mutate; no exact maker/queue guarantee từ touched bar",
+      "guide": "OMA:EX1-06",
+      "guide_line": 1738,
+      "limit_or_closing_test": "Explicit modeled book and typed refusals established. Exact queue or venue inference needs group 2.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Q121 execution owner and OMA",
+      "scenario": "Market/IOC/FOK/post-only/BBO request chỉ có OHLCV",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_matching_constraints.py::test_unexecutable_order_leaves_book_and_cash_for_the_exact_later_fok[fok-False-FOK_INSUFFICIENT_ELIGIBLE_QUANTITY]",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 2
+        },
+        {
+          "node_example": "tests/q12116/test_oma_matching_constraints.py::test_cancel_maker_fok_precommit_failure_preserves_original_holds_and_fills",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Trigger/child admission/fill riêng; accepted child limit respected; no native clamp cho ordinary GTC; timing và price provenance đầy đủ",
+      "guide": "OMA:EX1-07",
+      "guide_line": 1739,
+      "limit_or_closing_test": "Condition and current admission split. Exact venue clamp behavior remains group 2.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Q121 execution owner and OMA",
+      "scenario": "MARK trigger nhưng trade path chưa eligible, rồi native price normalization",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_client_conditional.py::test_mark_2000_cannot_fill_a_limit_2000_child_at_ask_2005[False]",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 2
+        },
+        {
+          "node_example": "tests/q12116/test_oma_client_conditional.py::test_activation_rechecks_cash_and_price_band_at_child_arrival[None]",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 3
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Chọn theo registered causal policy; reachable cap/pending commitments đúng; native concurrent triggers không tự biến OCO15; không chọn deepest retrospectively",
+      "guide": "OMA:EX1-08",
+      "guide_line": 1740,
+      "limit_or_closing_test": "Synthetic cap and restore witnessed. Exact account-native hard slots under group 3.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Q121 execution owner and OMA",
+      "scenario": "15 levels chạm nhiều mức,2slot, cancel race và path variants",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_campaign_entry_slots.py::test_two_slot_policy_keeps_third_of_fifteen_campaigns_out_of_actual_admission",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/q12116/test_oma_campaign_entry_slots.py::test_slot_policy_and_unreceived_cancel_survive_durable_restore",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Coarse MDD2%; fine11/52≈21.153846%; same path/grid/basis conditions explicit, final NAV9800 unchanged",
+      "guide": "OMA:R1M-01",
+      "guide_line": 1746,
+      "limit_or_closing_test": "Fixed-fill STATIC_VALUATION_ONLY tuple.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Native ledger, risk and valuation owners",
+      "scenario": "Fixed-fill wealth10000→10400→8200→9800; coarse endpoints",
+      "tests": [
+        {
+          "node_example": "tests/accounting_q12104/test_oma_fixed_valuation.py::test_fixed_fact_nested_grid_reuses_the_same_executed_owner",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Fine execution MDD10% vs40% possible; no incorrect monotonic-DD assertion across different realized paths; future state rerun",
+      "guide": "OMA:R1M-02",
+      "guide_line": 1747,
+      "limit_or_closing_test": "Distinct execution/risk and valuation routes witnessed. Matched complete minute execution rerun with that explicit counterexample remains group 7.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Native ledger, risk and valuation owners",
+      "scenario": "Full rerun stops at90 vs old holdings ending60, initial100",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_risk_actions.py::test_gap_partial_recovery_uses_actual_depth_and_leaves_negative_equity",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/q12116/test_oma_sdk_atomic_valuation.py::test_atomic_spot_exchange_preserves_native_extrema_under_hourly_sampling[score]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 3
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Raw equity decline46%; unitized performance DD10%; external flow not cost, fee is cost, fee payment not double accrual",
+      "guide": "OMA:R1M-03",
+      "guide_line": 1748,
+      "limit_or_closing_test": "Literal signed capital and atomic fee tuple restricted to the audited route.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Native ledger, risk and valuation owners",
+      "scenario": "NAV100, withdrawal40, then fee6",
+      "tests": [
+        {
+          "node_example": "tests/accounting_q12104/test_oma_fixed_valuation.py::test_withdrawal_and_atomic_fee_use_native_flow_reconciliation_once",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Account100 constant; separate leg-extrema synthetic80 rejected as historical equity. Separate multi-asset asynchronous/joint-close scenarios",
+      "guide": "OMA:R1M-04",
+      "guide_line": 1749,
+      "limit_or_closing_test": "Coherent shared account on same-factor modeled tape. Broader asynchronous joint marks remain scoped.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Native ledger, risk and valuation owners",
+      "scenario": "Spot+1/perp−1 cùng factor100→110→90→100, no fees/basis",
+      "tests": [
+        {
+          "node_example": "tests/accounting_q12104/test_oma_fixed_valuation.py::test_same_factor_hedge_marks_a_single_account_on_its_union_grid[False]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 2
+        },
+        {
+          "node_example": "tests/risk_q12107/test_oma_portfolio_risk.py::test_coherent_minute_spot_and_perpetual_use_one_fixed_fact_owner[False]",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 2
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Long UPL−.025 coin, coin equity.075, reporting NAV600; short counterpart NAV1000 under same coherent FX/mark assumptions",
+      "guide": "OMA:R1M-05",
+      "guide_line": 1750,
+      "limit_or_closing_test": "Audited inverse face-value fixed-fact numbers only.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Native ledger, risk and valuation owners",
+      "scenario": "Inverse face1000, collateral.1 coin, price10000→8000",
+      "tests": [
+        {
+          "node_example": "tests/accounting_q12104/test_oma_fixed_valuation.py::test_inverse_fixed_fact_marks_keep_coin_pnl_and_reporting_fx_distinct[1-600.0]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 2
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Residual0 at root, H81=1.9,H80=−8; minute closes miss breach; fixed-state deduction conditional, no exact trigger time/fill inferred. Last/mark divergence both directions",
+      "guide": "OMA:R1M-06",
+      "guide_line": 1751,
+      "limit_or_closing_test": "Exact finite modeled breach clock. No venue-specific trigger-time conclusion.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Native ledger, risk and valuation owners",
+      "scenario": "q10,P0=100,M0=200,MM1%; mark root8000/99; low80 close100",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_risk_actions.py::test_threshold_and_mark_risk_stay_independent_of_matching[81-10-8.1-0]",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 2
+        },
+        {
+          "node_example": "tests/q12116/test_oma_ordinary_margin.py::test_action_uses_mark_availability_between_coarse_valuation_samples[1-Rejected]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 2
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Pre-fee equity−50 retained; not fictional close at root preserving800/99; actual liquidation price/depth/profile separated from mark and threshold",
+      "guide": "OMA:R1M-07",
+      "guide_line": 1752,
+      "limit_or_closing_test": "Exact finite synthetic IOC slice and retained deficit. Venue authority and settlement remain group 6.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Native ledger, risk and valuation owners",
+      "scenario": "First mark gaps75; execution source/depth only partial available",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_risk_actions.py::test_gap_partial_recovery_uses_actual_depth_and_leaves_negative_equity",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/q12116/test_oma_risk_actions.py::test_missing_depth_cannot_erase_the_deficit_or_open_position",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "H1.9→−.1 without price move; correct entitlement once; allowed recovery can remain deficient; actual financial and future order state consistent",
+      "guide": "OMA:R1M-08",
+      "guide_line": 1753,
+      "limit_or_closing_test": "Once-only funding and scoped recovery. Full venue and interim valuation source gates remain.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Native ledger, risk and valuation owners",
+      "scenario": "At mark81 funding/fee2, cancellation/partial recovery after breach",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_risk_actions.py::test_due_funding_crosses_maintenance_at_the_same_mark_once",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/q12116/test_oma_risk_recovery.py::test_cancel_effective_releases_margin_in_two_recovery_steps[5-expected0]",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 5
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Minute holdings/MTM available; original close execution/target cadence preserved; full risk action upgrade explicit; inputlev not hidden multiplier",
+      "guide": "OMA:END-01",
+      "guide_line": 1759,
+      "limit_or_closing_test": "Full target minute execution still group 7.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint, native execution and admitted downstream reader",
+      "scenario": "close_target_v2, pct_equity/signal_notional, fixed/equity size",
+      "tests": [
+        {
+          "node_example": "tests/test_phase66_rust_target_vectorized.py::test_target_units_three_way_parity_with_independent_oracle_and_numba_production",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Freeze effective-bar-close legacy semantics for reproduction; extra valuation allowed, execution migration has separate contract identity",
+      "guide": "OMA:END-02",
+      "guide_line": 1760,
+      "limit_or_closing_test": "Existing V2/V3 roles installed. Exact earned availability on full clock remains group 7.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint, native execution and admitted downstream reader",
+      "scenario": "event_lifecycle_v2_next_bar_close compatibility",
+      "tests": [
+        {
+          "node_example": "tests/test_phase61_static_event_rust_primary.py::test_default_static_abi05_is_typed_no_legacy_session_and_matches_oracles[event_lifecycle_v2_next_bar_close]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 2
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Actual V3 availability bound to wheel; reference/arrival/gap rules explicit; reserved standalone not enabled by enum alias; no silent V2/V3 conversion",
+      "guide": "OMA:END-03",
+      "guide_line": 1761,
+      "limit_or_closing_test": "Actual compiled V3 and reserved timing refusal on eligible static route.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint, native execution and admitted downstream reader",
+      "scenario": "event_lifecycle_v3_next_open and request standalone next_open_v1",
+      "tests": [
+        {
+          "node_example": "tests/test_phase61_static_event_rust_primary.py::test_prepared_v3_score_requires_real_opens_and_matches_public_static_accounting",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/test_phase66_rust_target_vectorized.py::test_invalid_target_masks_profiles_and_static_dca_contracts",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Minute sequencing and original trailing-reference cadence; entry/SL/TP/reversal fees and risk use shared authority; per-event trace parity on common model",
+      "guide": "OMA:END-04",
+      "guide_line": 1762,
+      "limit_or_closing_test": "Named public factory/activation and books matched separately. Full event-time extents remain group 7.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint, native execution and admitted downstream reader",
+      "scenario": "intrabar_bracket_v1 native/reference eligible route",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_ohlcv_entrypoints.py::test_bracket_selects_corrected_policy_without_forced_terminal_exit[OHLC-reference]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 6
+        },
+        {
+          "node_example": "tests/q12116/test_oma_actual_fill_bracket.py::test_four_profit_quotas_use_40_actual_lots_and_close_only_the_due_target[first_fill-6]",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 2
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Convert by original calendar/time contract, not reuse row index on60×data; GTC/child/revisions persist; duplicate feeds no double processing",
+      "guide": "OMA:END-05",
+      "guide_line": 1763,
+      "limit_or_closing_test": "Exact plan order. Complete parent-calendar to child producer binding still group 7.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint, native execution and admitted downstream reader",
+      "scenario": "Static native-event tape keyed by parent bar_index/sequence",
+      "tests": [
+        {
+          "node_example": "tests/native_event/contract/test_phase52a_preparation.py::test_prepared_command_tape_matches_effective_command_order_and_plan",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "New outcome generates new commands from eligible feedback; no stale tape replay; unsupported within-minute semantics clearly gated",
+      "guide": "OMA:END-06",
+      "guide_line": 1764,
+      "limit_or_closing_test": "Scoped finite native callback/restore. Full minute risk producer still group 7.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint, native execution and admitted downstream reader",
+      "scenario": "event_driven/reactive alpha with actual fill-dependent commands",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_feedback_publication.py::test_same_publication_clock_selects_delivery_without_changing_economic_tape[None-expected0-3]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 3
+        },
+        {
+          "node_example": "tests/q12116/test_oma_feedback_publication.py::test_sealed_publication_checkpoint_keeps_pending_reports_and_binds_policy",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Single account timeline/contention/valuation; no sum standalone curves as shared replay, no two-FOK atomic guarantee; profile/data missing scoped guard",
+      "guide": "OMA:END-07",
+      "guide_line": 1765,
+      "limit_or_closing_test": "Exact cash ownership and reported contention. Original/venue settlement gates remain groups 4–5.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint, native execution and admitted downstream reader",
+      "scenario": "Shared portfolio, arb/package/options within actual support",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_financial_owned_spot_packages_native.py::test_package_close_uses_original_receipts_and_its_own_cash[17-expected0-True]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 8
+        },
+        {
+          "node_example": "tests/q12116/test_financial_owned_spot_packages_native.py::test_capped_shared_account_keeps_rejected_package_in_authoritative_readback",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Supplied facts immutable; extra minute valuation only when timestamps/ledger sufficient; diagnostic infeasibility not hidden-fill deletion; evidence scope propagated",
+      "guide": "OMA:END-08",
+      "guide_line": 1766,
+      "limit_or_closing_test": "Qualified audit and linear close reader results. Native currency action export to RI has typed refusal and group 10 closure owner.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint, native execution and admitted downstream reader",
+      "scenario": "fill_replay_v1 and RI/APF downstream",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_sdk_integration.py::test_explicit_fixed_fact_grid_reads_prepared_observations_without_replay",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/diagnostics/test_regime_native_evidence.py::test_original_native_account_to_existing_mechanism_reader",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Same economics/MDD/risk counters; coarse chart không thay canonical extrema; audit knows source/coverage and retained witness",
+      "guide": "OMA:MET-01",
+      "guide_line": 1772,
+      "limit_or_closing_test": "Same retained synthetic economics. Full renderer/risk metric trace needs named eligible producer.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint/WFO, metric owner and RI",
+      "scenario": "score/compact/audit + chart1h trên canonical1m",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_sdk_atomic_valuation.py::test_atomic_spot_exchange_preserves_native_extrema_under_hourly_sampling[score]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 3
+        },
+        {
+          "node_example": "tests/q12116/test_oma_sdk_population.py::test_retention_keeps_paid_fees_rejection_and_original_package_population[score]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 3
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Global MDD25%; preserve HWM/flows/orders/carry/frontier, one-shot/segmented parity tại boundary đã qualify. Mid-minute chỉ resume nếu route serializes đủ private phase/queue/feedback; nếu chưa hỗ trợ phải guard, không fake PASS",
+      "guide": "OMA:MET-02",
+      "guide_line": 1773,
+      "limit_or_closing_test": "Qualified seal and risk restore separate. Mid-minute order/private phase awaits group 7.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint/WFO, metric owner and RI",
+      "scenario": "Chunk A[100,120], B[108,90,110]; midhour snapshot tại sealed-minute boundary, thêm mid-minute request",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_sdk_population.py::test_minute_mark_history_retains_its_earlier_peak_after_cold_restore",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/q12116/test_oma_risk_recovery.py::test_recalled_debt_and_partial_fill_survive_restore[before-repayment]",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 2
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Existing methodology/samplers preserved; complete state boundary; resolution/model selection registered before OOS; no carry reset to improve risk",
+      "guide": "OMA:MET-03",
+      "guide_line": 1774,
+      "limit_or_closing_test": "Existing scheduled and reactive-reset profiles. Explicit fine execution/fold carry gate remains.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint/WFO, metric owner and RI",
+      "scenario": "WFO Mode1/4/5; reset vs continuous fold; gap while order live",
+      "tests": [
+        {
+          "node_example": "tests/q12115/test_wfo_contracts.py::test_public_wfo_prepared_preserves_search_selection_and_finance[mode1-global]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 6
+        },
+        {
+          "node_example": "tests/test_phase76_reactive_wfo.py::test_phase76_reactive_wfo_keeps_absolute_clock_and_reset_flat_score_audit_parity[mode_1_decay]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 2
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Separate risk/report/stat grid; correct frequency and missing handling; no automatic iid525600 annualization or finite log for nonpositive wealth",
+      "guide": "OMA:MET-04",
+      "guide_line": 1775,
+      "limit_or_closing_test": "Named real mark and daily metric scopes. Full frequency/field producer binding remains.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint/WFO, metric owner and RI",
+      "scenario": "Minute NAV, hourly/daily research returns; log undefined terminal",
+      "tests": [
+        {
+          "node_example": "tests/financial_wfo_q121163/test_metrics.py::test_intraday_bankruptcy_survives_later_positive_or_invalid_marks[120.0]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 2
+        },
+        {
+          "node_example": "tests/accounting_q12104/test_oma_fixed_valuation.py::test_fixed_fact_gaps_retain_the_requested_clock_and_missing_value",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Coverage by duration/exposure and censored orders explicit; no minutely duplicate opportunity/independent-sample count; capital-time integration uses Δt",
+      "guide": "OMA:MET-05",
+      "guide_line": 1776,
+      "limit_or_closing_test": "Native quote-time and RI active duration. Joint long-flat exact shared trace still depends on its owner.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint/WFO, metric owner and RI",
+      "scenario": "Long flat period vs active exposure; one opportunity spans60 minutes",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_dynamic_grid_ladder.py::test_same_grid_limit_measures_held_quote_time_up_to_effective_cancel[9-175000]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 2
+        },
+        {
+          "node_example": "tests/diagnostics/test_regime_native_evidence.py::test_original_native_account_to_existing_mechanism_reader",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Scenario sensitivity labeled, not confidence interval/global bound; no favorable path selection or future-derived RNG changes to earlier prefix",
+      "guide": "OMA:MET-06",
+      "guide_line": 1777,
+      "limit_or_closing_test": "Finite path scenario evidence and labels. Exact external holdout remains outside scope.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint/WFO, metric owner and RI",
+      "scenario": "Same fixture under registered path/arrival models, plus holdout",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_matching_constraints.py::test_declared_intraminute_paths_with_the_same_ohlc_have_distinct_trailing_outcomes[110-99-5]",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 2
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Joint-close batch invariant to irrelevant order; actual causal async events remain distinct; cache/RNG/state isolation and duplicate event idempotency",
+      "guide": "OMA:MET-07",
+      "guide_line": 1778,
+      "limit_or_closing_test": "Valuation order and restored candidate source controls. Full concurrent execution batch invariants remain modeled-route limited.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint/WFO, metric owner and RI",
+      "scenario": "Permute simultaneous mark columns, independent worker order, retries",
+      "tests": [
+        {
+          "node_example": "tests/accounting_q12104/test_oma_fixed_valuation.py::test_same_factor_hedge_marks_a_single_account_on_its_union_grid[False]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 2
+        },
+        {
+          "node_example": "tests/diagnostics/test_regime_opportunity.py::test_duplicate_and_future_report_leave_past_view_unchanged",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Measured wall/RSS/copies/callbacks/output with same semantic tuple; no per-trial load/aggregate or per-minute Python unless requested; no unsafe skip losing MDD/risk",
+      "guide": "OMA:MET-08",
+      "guide_line": 1779,
+      "limit_or_closing_test": "Gap 8 and 7. Bounded costs and zero off-path reads measured. Full explicit fine workload not admitted.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint/WFO, metric owner and RI",
+      "scenario": "Cold/warm prepared1m, native/FFI calls, increasing horizon/orders",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_sdk_integration.py::test_coarse_public_wfo_does_not_prepare_minute_data[mode_1_decay-global]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 3
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Distinct scheduled/effective/cleanup boundaries; preserve legal position/debt and closing actions; new/increasing child fails; release only canceled effective; unaffected products continue",
+      "guide": "OMA:COR-01",
+      "guide_line": 1809,
+      "limit_or_closing_test": "Finite policy/debt examples. Exact futures-mode transition and typed venue dates need group 2.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Native ledger/clock and portfolio owner for the affected profile",
+      "scenario": "Futures-mode spot-margin policy transition: existing debt/position, opening GTC, dormant child, due interest",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_venue_policy.py::test_rollout_uses_account_effective_time_and_ignores_unseen_suffix",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/q12116/test_oma_risk_recovery.py::test_haircut_triggers_funded_partial_with_separate_unpayable_recalled_debt",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Cash898, option100, NAV998 at same mark; long IM/MM0 only qualified profile; short/non-PM no fictitious offset; E_econ1000/E_liq400/R500 fixture breach; expiry/ADL boundary",
+      "guide": "OMA:COR-02",
+      "guide_line": 1810,
+      "limit_or_closing_test": "Independent actual native premium and signed headroom controls. Exact options profiles and venue takeover remain gated.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Native ledger/clock and portfolio owner for the affected profile",
+      "scenario": "Eligible non-PM cross long option premium100 fee2 cash1000; value included, risk numerator excludes qualified component; short side and PM control",
+      "tests": [
+        {
+          "node_example": "tests/risk_q12107/test_oma_portfolio_risk.py::test_premium_accounting_is_separate_from_option_side_margin_eligibility[1-89800]",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 2
+        },
+        {
+          "node_example": "tests/risk_q12107/test_oma_portfolio_risk.py::test_signed_headroom_and_typed_venue_scope_guard",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Reject/keep old scope unless prerequisites and effect verified; no teleport funds or forced flatten; unchanged NAV at pure mapping change",
+      "guide": "OMA:COR-03",
+      "guide_line": 1811,
+      "limit_or_closing_test": "Scoped prohibition against cross-account cash mutation. Exact transfer/migration row waits authority.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Native ledger/clock and portfolio owner for the affected profile",
+      "scenario": "Attempt account/position-mode migration with pending orders, positions and debt; then supported clean case",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_cash_spot_policy.py::test_native_spot_binding_checks_declared_scope_before_execution[account-POLICY_SCOPE_MISMATCH]",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 4
+        },
+        {
+          "node_example": "tests/risk_q12107/test_oma_portfolio_risk.py::test_gross_pool_scope_keeps_each_members_currency_and_no_physical_pool_headroom",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Correct qualified IM/MM recalculation, no retroactive fills or PnL; scoped rollout unknown blocked",
+      "guide": "OMA:COR-04",
+      "guide_line": 1812,
+      "limit_or_closing_test": "Venue version date and profile authority gate remains group 2.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Native ledger/clock and portfolio owner for the affected profile",
+      "scenario": "OKX cross-hedge before/after 2026 profile, ordinary positions and orders; isolated/Binance control",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_venue_policy.py::test_rollout_uses_account_effective_time_and_ignores_unseen_suffix",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/accounting_q12104/test_oma_resource_snapshot.py::test_haircut_changes_native_eligibility_without_cash_or_pnl[0.8-800.0]",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 2
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "STP uses actual group, no self-fill, only effective cancellations release own scope; no sharing cash across subaccounts",
+      "guide": "OMA:COR-05",
+      "guide_line": 1813,
+      "limit_or_closing_test": "Scope-bound synthetic group and physical wallet evidence. Exact master/sub-account source needed for venue claim.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Native ledger/clock and portfolio owner for the affected profile",
+      "scenario": "Own master/subaccount orders compete with external orders; independent collateral and unrelated master controls",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_matching_constraints.py::test_synthetic_stp_modes_apply_at_the_own_maker_price[cancel_taker-ioc-expected0-2-STP_CANCEL_TAKER]",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 7
+        },
+        {
+          "node_example": "tests/q12116/test_oma_matching_constraints.py::test_distinct_group_and_full_prefix_each_avoid_maker_cancellation",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "No partial FOK; native mode-specific lifecycle/cancel side effects, exact rejected combo; all uncommitted preview state restored, allowed record/rate-counter effects remain",
+      "guide": "OMA:COR-06",
+      "guide_line": 1814,
+      "limit_or_closing_test": "Held and uncommitted tape remain unchanged across the covered finite exact order transaction.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Native ledger/clock and portfolio owner for the affected profile",
+      "scenario": "Book external2, own2, external3; incoming qty5 FOK/non-FOK modes; invalid cancel-both FOK; fault injection",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_matching_constraints.py::test_cancel_maker_fok_precommit_failure_preserves_original_holds_and_fills",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/packages_q12111/test_oma_package_contention.py::test_atomic_package_stp_refuses_before_resource_mutation_at_both_boundaries",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Separate matching/settlement channels; no fictitious CLOB fill at root; actual partial/remaining debt, only allowed recovery/settlement",
+      "guide": "OMA:COR-07",
+      "guide_line": 1815,
+      "limit_or_closing_test": "Group 6. Actual venue takeover/forced settlement rests on exact owner data.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Native ledger/clock and portfolio owner for the affected profile",
+      "scenario": "Breach solved by cancellation, partial reduction, qualified venue takeover, then no support/deficit case",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_risk_recovery.py::test_cancel_effective_releases_margin_in_two_recovery_steps[5-expected0]",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 5
+        },
+        {
+          "node_example": "tests/q12116/test_oma_risk_actions.py::test_gap_partial_recovery_uses_actual_depth_and_leaves_negative_equity",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Estimated requirement not expense; actual charge once; retain deficit unless explicit qualified settlement",
+      "guide": "OMA:COR-08",
+      "guide_line": 1816,
+      "limit_or_closing_test": "Require signed venue settlement/insurance bill and revisions from group 6.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Native ledger/clock and portfolio owner for the affected profile",
+      "scenario": "Fee reserve before breach; reduction/clearance fee bills duplicate/revision; insurance unknown",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_ordinary_margin.py::test_order_loss_uses_projected_mark_while_fee_posts_only_on_the_actual_fill",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/q12116/test_oma_risk_recovery.py::test_recalled_debt_and_partial_fill_survive_restore[before-repayment]",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 2
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "IOC3/cancel7, FOK0 under specified model, no using later budget; GTC can rest and later fill",
+      "guide": "OMA:COR-09",
+      "guide_line": 1817,
+      "limit_or_closing_test": "Qualified explicitly declared synthetic modeled liquidity only.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Native ledger/clock and portfolio owner for the affected profile",
+      "scenario": "Minute volume100, accessible at arrival3, qty10 IOC/FOK, later liquidity97",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_matching_constraints.py::test_declared_minute_path_splits_arrival_and_later_passive_capacity[ioc-expected0]",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 3
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Total fills <=5 for that opportunity; no refresh from same source; new eligible budget only on explicit event",
+      "guide": "OMA:COR-10",
+      "guide_line": 1818,
+      "limit_or_closing_test": "No full observed-volume inference from synthetic tokenized budget.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Native ledger/clock and portfolio owner for the affected profile",
+      "scenario": "Two working orders repeatedly touch same modeled phase budget5",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_matching_constraints.py::test_two_same_clock_orders_share_one_five_lot_opportunity",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Price within limit, correct modeled role, no double spread/impact, synthetic label F1 not F2",
+      "guide": "OMA:COR-11",
+      "guide_line": 1819,
+      "limit_or_closing_test": "Model fees and policy scoped. Real top-of-book venue support remains separate.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Native ledger/clock and portfolio owner for the affected profile",
+      "scenario": "Synthetic bid/ask with crossing and resting remainder, limit and post-only, model fees",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_market_state.py::test_rejected_amend_after_partial_keeps_working_revision_queue_and_cash",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/q12116/test_oma_matching_constraints.py::test_synthetic_stp_modes_apply_at_the_own_maker_price[cancel_taker-ioc-expected0-2-STP_CANCEL_TAKER]",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 7
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Client-known snapshots10/6/0 vs one sealed0; no future state leak, no order generated at delivery consuming past path; preserve physical facts",
+      "guide": "OMA:COR-12",
+      "guide_line": 1820,
+      "limit_or_closing_test": "Full synchronous receiver and lower-minute producer case remains group 7.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Native ledger/clock and portfolio owner for the affected profile",
+      "scenario": "Entry10/TP4/SL6 same minute, sequential vs sealed batch, synchronous command response and late feedback",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_feedback_publication.py::test_same_publication_clock_selects_delivery_without_changing_economic_tape[None-expected0-3]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 3
+        },
+        {
+          "node_example": "tests/q12116/test_oma_feedback_publication.py::test_sealed_publication_checkpoint_keeps_pending_reports_and_binds_policy",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Process mandatory due events in correct phase even when no fine periodic risk; valuation-only discrepancy not liquidation mutation",
+      "guide": "OMA:COR-13",
+      "guide_line": 1821,
+      "limit_or_closing_test": "Finite risk mark and entitlement clocks pass. Full minute producer group 7.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Native ledger/clock and portfolio owner for the affected profile",
+      "scenario": "Signal/execution HTF, risk valuation finer or coarse; event funding/haircut/mark inside interval",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_ordinary_margin.py::test_action_uses_mark_availability_between_coarse_valuation_samples[1-Rejected]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 2
+        },
+        {
+          "node_example": "tests/q12116/test_oma_risk_actions.py::test_due_funding_crosses_maintenance_at_the_same_mark_once",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "No drawdown from uncommitted internal posting; path100/110/80/95/98 MDD30/110 vs endpoints2%; proper HWM/flows/terminal",
+      "guide": "OMA:COR-14",
+      "guide_line": 1822,
+      "limit_or_closing_test": "Audit spot exchange retains canonically committed 30/110 drawdown. Finite economic case.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Native ledger/clock and portfolio owner for the affected profile",
+      "scenario": "Atomic quote debit100/base credit100 vs real committed adverse events",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_sdk_atomic_valuation.py::test_atomic_spot_exchange_preserves_native_extrema_under_hourly_sampling[score]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 3
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Serialized/arbitrated feasible acceptance, no double spend, actual slot/exposure; consistent capital-time and conditional rejection denominator",
+      "guide": "OMA:COR-15",
+      "guide_line": 1823,
+      "limit_or_closing_test": "Synthetic budget and time held. Original shared cohort authority still group 5.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Native ledger/clock and portfolio owner for the affected profile",
+      "scenario": "Two alphas request last resource in minute, grid pending cancel and shared quantity budget",
+      "tests": [
+        {
+          "node_example": "tests/packages_q12111/test_package_cash_budget.py::test_partial_execution_and_pending_cancel_share_the_allocation_until_effective",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/q12116/test_oma_dynamic_grid_ladder.py::test_same_grid_limit_measures_held_quote_time_up_to_effective_cancel[9-175000]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 2
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Distinct metric/plan identity, no mixed ranking, no silent rescore; explicit fine selection plan and causal role; retained losing/terminal candidates",
+      "guide": "OMA:COR-16",
+      "guide_line": 1824,
+      "limit_or_closing_test": "Scoped identity of original result. Explicit fine candidate optimizer/adverse audit route still group 7.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Native ledger/clock and portfolio owner for the affected profile",
+      "scenario": "Coarse vs BAR1M candidate study, fine winner audit with adverse result",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_wfo_completed_report_scope.py::test_report_does_not_mutate_original_paths_source_or_trade_population",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/q12116/test_oma_sdk_integration.py::test_explicit_fixed_fact_grid_reads_prepared_observations_without_replay",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": "oma-12-source-composition.json",
+      "expected": "Actual path/hash/status receipts and discrepancies; missing rules access handled; no source claims from cached README",
+      "guide": "OMA:SDK-01",
+      "guide_line": 1832,
+      "limit_or_closing_test": "Source composition and artifact receipts attest the three approved source pins and original guide hashes.",
+      "local_status": "STATIC_COMPATIBILITY_WITNESS",
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners",
+      "scenario": "Approved source, scoped/ancestor rules, docs index, symbols and wheel inventory",
+      "tests": []
+    },
+    {
+      "additional_receipt": "oma-12-reader-and-bounded-cost.json",
+      "expected": "Omitted option unchanged except separately approved documented fix; no new required input or import; canonical route identity stable",
+      "guide": "OMA:SDK-02",
+      "guide_line": 1833,
+      "limit_or_closing_test": "Live integrated source bytes for endpoint, planning model, exports and packaging compared with sealed OMA-11. Previous 50-signature receipt binds that source.",
+      "local_status": "STATIC_COMPATIBILITY_WITNESS",
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners",
+      "scenario": "Existing factory/backtest/simulate/import calls, positional + keyword signatures and defaults vs snapshot",
+      "tests": []
+    },
+    {
+      "additional_receipt": null,
+      "expected": "One normalization with explicit precedence; legacy valid callers preserved; conflicts new fields fail; no extra leverage or double fees",
+      "guide": "OMA:SDK-03",
+      "guide_line": 1834,
+      "limit_or_closing_test": "Existing literal typed unit results on the installed native/SDK tuple.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners",
+      "scenario": "Equivalent typed config/legacy aliases, units fee round-trip/one-way, slippage bps/fraction, lot/multiplier and NAV×fraction",
+      "tests": [
+        {
+          "node_example": "tests/test_phase66_rust_target_vectorized.py::test_target_contracts_are_distinct_and_leverage_does_not_scale_weights",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/q12116/test_oma_cash_spot_policy.py::test_native_cash_spot_policy_binds_raw_units_and_keeps_committed_execution",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Deterministic resolved plan, no hidden change of semantics; feedback contract and field provenance visible",
+      "guide": "OMA:SDK-04",
+      "guide_line": 1835,
+      "limit_or_closing_test": "Finite stable endpoint profile, explicit named policy and business outcome.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners",
+      "scenario": "Config omitted/explicit/inherited/disabled, conflicting overrides, policy vs retention vs backend",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_feedback_publication.py::test_explicit_feedback_requires_the_strategy_route_and_a_named_policy",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/q12116/test_oma_feedback_publication.py::test_same_publication_clock_selects_delivery_without_changing_economic_tape[None-expected0-3]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 3
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Lower-data loads/preparation/extra minute loops=0 attributable to BAR1M, existing required checks remain; unchanged method/metric/trial schedule",
+      "guide": "OMA:SDK-05",
+      "guide_line": 1836,
+      "limit_or_closing_test": "Matched default profile and minute sentinels. Whole-workload scope remains group 8.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners",
+      "scenario": "Default WFO Modes1/4/5 / evaluator, no lower data supplied; instrument file exists",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_sdk_integration.py::test_coarse_public_wfo_does_not_prepare_minute_data[mode_1_decay-global]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 3
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Engine replay calls=0, no hidden loader; output unavailable+reason, useful partial report; explicit replay request separate",
+      "guide": "OMA:SDK-06",
+      "guide_line": 1837,
+      "limit_or_closing_test": "Scope-bound retained readers; cash-native RI export and additional reports require group 10.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners",
+      "scenario": "Default RI quick/research/full report and APF archive read; fine telemetry absent",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_sdk_integration.py::test_existing_archive_reader_preserves_identity_with_zero_engine_or_minute_calls",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/diagnostics/test_regime_native_evidence.py::test_original_native_account_to_existing_mechanism_reader",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Same factory/run method, only declared role inputs consumed; unused input explicit, no auto upgrade; independent clocks",
+      "guide": "OMA:SDK-07",
+      "guide_line": 1838,
+      "limit_or_closing_test": "Full explicit minute risk route still group 7.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners",
+      "scenario": "Existing endpoint with explicit resolution + data; then extraneous minute data without opt-in",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_sdk_integration.py::test_explicit_fixed_fact_grid_reads_prepared_observations_without_replay",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/q12116/test_oma_sdk_integration.py::test_coarse_public_wfo_does_not_prepare_minute_data[mode_1_decay-global]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 3
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Same plan inherited by applicable evaluations; prepared reuse, same metric contract/lineage; no per-trial download; default unaffected",
+      "guide": "OMA:SDK-08",
+      "guide_line": 1839,
+      "limit_or_closing_test": "Explicit fine authorized shortlist and matched workload remain groups 7–8.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners",
+      "scenario": "Explicit BAR1M in WFO and dev shortlist; score/compact/audit",
+      "tests": [
+        {
+          "node_example": "tests/q12115/test_wfo_contracts.py::test_public_wfo_prepared_preserves_search_selection_and_finance[mode1-global]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 6
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Exact capability resolution or actionable failure; no silent coarse fallback/force backend or fake observed claim; consent for named alternate",
+      "guide": "OMA:SDK-09",
+      "guide_line": 1840,
+      "limit_or_closing_test": "Typed guards and missing mark for admitted static/fixed-fact route.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners",
+      "scenario": "Unsupported backend/route/data/feedback; `auto` and explicit backend; missing mark",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_ohlcv_entrypoints.py::test_bracket_rejects_contract_override_and_unsupported_backend",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/accounting_q12104/test_oma_fixed_valuation.py::test_fixed_fact_gaps_retain_the_requested_clock_and_missing_value",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Existing result helpers/imports/schema readable; typed null/reason, named metric scope; no replacement of old MDD/default objective or extra account calculator",
+      "guide": "OMA:SDK-10",
+      "guide_line": 1841,
+      "limit_or_closing_test": "Scoped reporting shape and gap handling. Joint egress on all profiles remains open.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners",
+      "scenario": "Same canonical result across reporting/notebook/portal, new fine metrics and risk numerator unavailable",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_wfo_completed_report_scope.py::test_endpoint_result_scope_parity_and_exact_population[False-full]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 8
+        },
+        {
+          "node_example": "tests/apf_q12114/test_open_mtm_reporting_final.py::test_invalid_valuation_censors_elapsed_duration_at_the_qualified_prefix",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Distinct existing error taxonomy; business rejection retained as outcome; no engine error successful score; public/schema/ABI negotiation",
+      "guide": "OMA:SDK-11",
+      "guide_line": 1842,
+      "limit_or_closing_test": "Business refusal and contract failures remain distinct on exact pair.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners",
+      "scenario": "Legacy input accepted/normalized, invalid order vs invalid config, unknown native protocol",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_product_order_expiry.py::test_missing_retirement_authority_is_refused_at_every_ingress[bare-order-bundle-isolated]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 12
+        },
+        {
+          "node_example": "tests/q12116/test_oma_sdk_population.py::test_retention_keeps_paid_fees_rejection_and_original_package_population[score]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 3
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Exact plan/field/data/role identity and consumer rechecks; no broader usage rights, no mutable re-label, affected evidence invalidated",
+      "guide": "OMA:SDK-12",
+      "guide_line": 1843,
+      "limit_or_closing_test": "Fine approved actual replay and exact archived reader scope still groups 7, 10.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners",
+      "scenario": "Cache warm/cold, earlier fold access, fine audit after coarse winner, profile/revision change",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_wfo_completed_report_scope.py::test_full_wfo_report_rejects_changed_paths_without_new_native_source[equity]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 3
+        },
+        {
+          "node_example": "tests/diagnostics/test_regime_opportunity.py::test_duplicate_and_future_report_leave_past_view_unchanged",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "No extra 1m processing when off; budgets pinned, callbacks/bytes/RSS/repeats; separate fine cost, no claim equal speed for different workload",
+      "guide": "OMA:SDK-13",
+      "guide_line": 1844,
+      "limit_or_closing_test": "Mode 1/4/5 bounded costs measured. Representative full equivalent workload and declared service budgets remain group 8.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners",
+      "scenario": "Default fast-path cold/warm benchmark vs same-semantic baseline plus explicit fine workload",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_oma_sdk_integration.py::test_coarse_public_wfo_does_not_prepare_minute_data[mode_1_decay-global]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 3
+        }
+      ]
+    },
+    {
+      "additional_receipt": "oma-12-checkpoint-and-rollback.json",
+      "expected": "Approved semantic change record, migration/compat reader, rollback, affected tests and reviewer; no undocumented behavior change",
+      "guide": "OMA:SDK-14",
+      "guide_line": 1845,
+      "limit_or_closing_test": "Exact SDK source compare and scoped rollback pass. Independent review and broader contract check remain mandatory.",
+      "local_status": "STATIC_COMPATIBILITY_WITNESS",
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners",
+      "scenario": "Diff public contracts/docs vs baseline; proposed breaking default/signature or bug correction",
+      "tests": []
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Docs signature/units/defaults and code agree, correct native pair, no mirror/private import, migration evidence and limitations",
+      "guide": "OMA:SDK-15",
+      "guide_line": 1846,
+      "limit_or_closing_test": "Installed example and legacy-compatible APF directory on both wheels.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners",
+      "scenario": "Clean installed package executes all changed docs snippets and existing smoke; known old result/config archive",
+      "tests": [
+        {
+          "node_example": "upgrade/local/oma-09-12-goal/oma-12/attempt-11/test_qualified_reader_scope.py::test_public_fixed_fact_example_keeps_default_execution_identity",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        },
+        {
+          "node_example": "tests/q12116/test_oma_sdk_integration.py::test_existing_archive_reader_preserves_identity_with_zero_engine_or_minute_calls",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 1
+        }
+      ]
+    },
+    {
+      "additional_receipt": null,
+      "expected": "Source/wheel hashes, source-bound rules, actual inherited Q121/RI and OMA gates, default resource tests; no silent scope reduction, release permission separate",
+      "guide": "OMA:SDK-16",
+      "guide_line": 1847,
+      "limit_or_closing_test": "Composed local source/artifacts, affected scoped tests and rollback pass. Remaining profile/reviewer and broader native currency RI handoff in group 10.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
+      "owner": "Endpoint, Q121 capability and RI/APF reader owners",
+      "scenario": "All three branches integrated; changed shared resolution/ledger contract, re-run dependency graph",
+      "tests": [
+        {
+          "node_example": "tests/q12116/test_imported_working_order_handoff.py::test_working_order_pending_amend_and_its_revised_fill_survive_handoff[isolated]",
+          "receipt": "oma-12-installed-parity.json",
+          "selector_cases": 2
+        },
+        {
+          "node_example": "tests/diagnostics/test_regime_native_evidence.py::test_original_native_account_to_existing_mechanism_reader",
+          "receipt": "oma-12-reader-and-bounded-cost.json",
+          "selector_cases": 1
+        }
+      ]
+    }
+  ],
+  "gap_groups": [
+    {
+      "area": "Original strategy and market source",
+      "closing_test": "Authorized frozen strategy, data grant, calendar, fees, trace and opening state. Reproduce baseline and first divergence.",
+      "evidence": "oma-08-closeout.json",
+      "group": 1,
+      "owner": "Alpha/data and OMA",
+      "state": "AUTHORITY_OR_EXACT_CLOSING_TEST_OPEN"
+    },
+    {
+      "area": "Exact venue profile and dated account rules",
+      "closing_test": "Credential-free effective and known snapshots. Reconcile actual account, registration, resize and eligibility.",
+      "evidence": "oma-01-108-action-e.json",
+      "group": 2,
+      "owner": "Venue/data and Q121",
+      "state": "AUTHORITY_OR_EXACT_CLOSING_TEST_OPEN"
+    },
+    {
+      "area": "Native exclusive slot authority",
+      "closing_test": "Exact native activation and terminal receipts. Verify cap, late cancellation and restore.",
+      "evidence": "oma-08-closeout.json",
+      "group": 3,
+      "owner": "Venue producer and OMA",
+      "state": "AUTHORITY_OR_EXACT_CLOSING_TEST_OPEN"
+    },
+    {
+      "area": "Exact package settlement",
+      "closing_test": "Bound account, size, expiry and firm quote. Reconcile per-leg cash, fees and settlement finality.",
+      "evidence": "oma-09-closeout.json",
+      "group": 4,
+      "owner": "Q121 and venue",
+      "state": "AUTHORITY_OR_EXACT_CLOSING_TEST_OPEN"
+    },
+    {
+      "area": "Original shared replay authority",
+      "closing_test": "Authorized same-capital Original and funded mixture comparator. Preserve signed scope and no-midboarding.",
+      "evidence": "oma-09-closeout.json",
+      "group": 5,
+      "owner": "Alpha/data, RI and Q121",
+      "state": "AUTHORITY_OR_EXACT_CLOSING_TEST_OPEN"
+    },
+    {
+      "area": "Exact special settlement channel",
+      "closing_test": "Authorized takeover, repayment, conversion or async FX. Validate residual debt, revisions and cold restore.",
+      "evidence": "oma-10-closeout.json",
+      "group": 6,
+      "owner": "Q121 and venue/data",
+      "state": "AUTHORITY_OR_EXACT_CLOSING_TEST_OPEN"
+    },
+    {
+      "area": "Full BAR1M producer and profile",
+      "closing_test": "Admit actual market-role and feedback producer. Run full working-state, custody, suffix and detail checks.",
+      "evidence": "oma-11-closeout.json",
+      "group": 7,
+      "owner": "Endpoint/Q121, data and OMA",
+      "state": "AUTHORITY_OR_EXACT_CLOSING_TEST_OPEN"
+    },
+    {
+      "area": "Representative whole-WFO cost",
+      "closing_test": "Representative matched workload and full opt-in cost. The bounded two-sample lane measured higher candidate time.",
+      "evidence": "oma-12-reader-and-bounded-cost.json",
+      "group": 8,
+      "owner": "Endpoint/WFO with RI and OMA",
+      "state": "AUTHORITY_OR_EXACT_CLOSING_TEST_OPEN"
+    },
+    {
+      "area": "Exact Nautilus differential",
+      "closing_test": "Authorize pinned source, wheel, ELF, toolchain, license and common contract. Run differential with first divergence.",
+      "evidence": "oma-01-108-action-e.json",
+      "group": 9,
+      "owner": "Comparator/license owner and reviewer",
+      "state": "AUTHORITY_OR_EXACT_CLOSING_TEST_OPEN"
+    },
+    {
+      "area": "Three-owner signed handoff and review",
+      "closing_test": "Bind exact cash-native RI reader and broader tuple gates. Review producer adoption and independent signoff.",
+      "evidence": "oma-12-checkpoint-and-rollback.json",
+      "group": 10,
+      "owner": "Q121, OMA, RI/APF and independent reviewer",
+      "state": "AUTHORITY_OR_EXACT_CLOSING_TEST_OPEN"
+    }
+  ],
+  "guide_path": "upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md",
+  "guide_sha256": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e",
+  "schema": "quantbt.oma.phase12.acceptance-register.v1",
+  "scope_note": "Witnesses have their linked scoped runtime or source meaning. Complete guide qualification retains every applicable authority and independent review gate.",
+  "status": "LOCAL_SCOPE_DISPOSITIONS_RECORDED_MANDATORY_QUALIFICATION_OPEN"
+}

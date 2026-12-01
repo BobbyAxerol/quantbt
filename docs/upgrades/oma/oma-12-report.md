@@ -124,3 +124,45 @@ that adopts those changes needs Q121 review of the maintenance and admission
 clock and OMA retests for partial close, deficit and cash/fee reconciliation.
 The tested artifacts in this journal remain bound to the approved `/122` and
 RI commits.
+
+## RI/APF readback, bounded cost and guide dispositions
+
+The supplemental native, risk, SDK and reader suite passed 185 cases on
+source and on each installed wheel role. On the eligible linear close-ingress
+profile, the original Rust account produces gross 12.00, signed fees −0.22,
+carry −1.08 and net 10.70. The RI in-memory and APF directory readers agree
+while preserving the population of three mature roots, one rejected attempt,
+one filled root, three active intervals and five covered intervals. The read
+path has zero implicit financial replays. The adverse cutoff and altered
+origin controls passed. The checkpoint, position, cost and archive artifacts
+from the reviewer-facing fixtures remain in custody.
+
+The native cash/package owner separately returned +18 and −22 for packages 91
+and 92, terminal clocks 18 and 24 and four fee counts. The original result
+identity matches across all roles. The existing RI close-ingress profile
+refuses that result type. Group 10 retains a concrete closing test for an
+authorized native-currency reader profile with its signed membership at the
+registered cutoff.
+
+The exact bounded synthetic Mode 1/4/5 comparison used the same 366-bar
+workload, sampler order, retention and preparation counts. Both versions
+recorded zero lower-bar reads or preparation calls and identical output
+digests. The candidate measured higher wall time in the two ordered repeats
+and about 350 MB peak process RSS versus 346 MB on `/112`. The first Mode 4
+observation was 3.84 s versus 1.19 s. These are recorded measurements for this
+bounded run. Performance parity, the representative whole-WFO workload and
+full BAR1M promotion remain open.
+
+The receipt fixes the node paths after pytest selected a common root for the
+two external-to-checkout probes. The original collection log is retained.
+After the successful lane, cleanup verified 215 protected inputs and outputs,
+including 138 retained native/context/archive evidence files, and observed
+196,222,976 bytes returned.
+[Reader, example, cost and cleanup receipt](oma-12-reader-and-bounded-cost.json)
+
+The guide register records 8 VAL, 32 COR/SDK and 48 BAR1M requirements with
+scoped runtime/source witnesses or named authority. All ten gap groups name
+their owner and next closing test. Dated profiles, Original source rights,
+Nautilus differential and the independent reviewer keep mandatory full-phase
+acceptance open.
+[88-case and ten-gap register](oma-12-acceptance-register.json)
