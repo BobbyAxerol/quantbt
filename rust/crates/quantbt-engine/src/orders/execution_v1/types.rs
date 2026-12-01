@@ -285,6 +285,7 @@ pub enum OrderActionV1 {
         liquidity: crate::orders::liquidity_v1::LiquiditySpecV1,
         accounts: Vec<SyntheticStpAccountV1>,
     },
+    ConfigureCampaignEntrySlots(super::CampaignEntrySlotsV1),
 }
 
 pub const LIQUIDITY_SETUP_EVENT_ID: u64 = (1 << 56) + (1 << 54);
@@ -345,6 +346,7 @@ impl OrderActionV1 {
             | Self::Definition { .. }
             | Self::ConfigureLiquidity(_)
             | Self::ConfigureSyntheticDepthStp { .. }
+            | Self::ConfigureCampaignEntrySlots(_)
             | Self::ConfigureAlgorithms(_)
             | Self::ConfigureCloseAll(_)
             | Self::ConfigurePackages(_)

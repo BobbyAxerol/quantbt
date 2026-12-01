@@ -79,6 +79,23 @@ impl CarrySessionV1 {
             OrderActionV1::Decision { decision_id } => self.record_order_decision(event, *decision_id)?,
             OrderActionV1::CommandArrival(command) => self.order_command_arrival(event, command)?,
             OrderActionV1::ConfigureLiquidity(spec) => self.configure_liquidity(spec)?,
+            OrderActionV1::ConfigureCampaignEntrySlots(policy) => {
+                let order = self.order_execution.as_ref()
+                    .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
+                if event.event_id != CAMPAIGN_ENTRY_SETUP_EVENT_ID
+                    || !matches!(policy.entry_side, -1 | 1)
+                    || !(1..=order.profile.maximum_orders).contains(&policy.maximum)
+                    || self.account.plan.accounts.len() != 1
+                    || !self.account.plan.accounts.contains(&policy.account)
+                    || order.bindings.len() != 1
+                    || !order.bindings.get(&policy.symbol).is_some_and(|binding| {
+                        matches!(binding.kind, OrderInstrumentKindV1::Position { .. })
+                    })
+                    || !order.orders.is_empty()
+                {
+                    return Err(FinancialErrorV1::InvalidInput("campaign entry slots binding"));
+                }
+            }
             OrderActionV1::ConfigureSyntheticDepthStp { liquidity, accounts } => {
                 self.validate_synthetic_depth_stp(event.event_id, liquidity, accounts)?;
                 self.configure_liquidity(liquidity)?;

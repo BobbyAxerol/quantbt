@@ -12,6 +12,7 @@
 //! External fields are preserved; setup is their sole added causal dependency.
 mod algorithms;
 mod business;
+mod campaign_slots;
 mod close_all;
 mod commands;
 mod guards;
@@ -243,6 +244,7 @@ pub(crate) fn merge(
     guards::external_inputs(native, risk, carry.as_ref(), started_at)?;
     let profile = model::profile(&bundle.getattr("profile")?)?;
     let instruments = model::instruments(&bundle, &native.plan)?;
+    let slot_policy = campaign_slots::policy(&bundle, native, risk, carry.as_ref(), &instruments)?;
     let close_all_specs = if let Some(value) = &algorithm_bundle {
         match unsigned(value, "schema_version")? {
             1 => Vec::new(),
@@ -460,6 +462,15 @@ pub(crate) fn merge(
             limits,
             &mut added,
         )?;
+    }
+    if let Some(policy) = slot_policy {
+        for event in &mut added {
+            if event.event_id != SETUP_ID {
+                event.causes.push(CAMPAIGN_ENTRY_SETUP_EVENT_ID);
+            }
+        }
+        added.push(internal(CAMPAIGN_ENTRY_SETUP_EVENT_ID, started_at,
+                            OrderActionV1::ConfigureCampaignEntrySlots(policy)));
     }
     guards::combined(native, carry.as_ref(), &added, limits)?;
     let target = carry.get_or_insert_with(|| CarryBundleV1 {

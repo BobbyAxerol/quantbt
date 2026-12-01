@@ -4,6 +4,7 @@
 mod algorithm_output;
 mod audit_links;
 mod business;
+mod campaign_slots;
 mod checkpoint;
 mod frontiers;
 pub mod effective_rules;
@@ -16,6 +17,7 @@ mod types;
 pub use algorithm_output::AlgorithmExecutionOutputV1;
 pub use audit_links::{ExecutionOperationLinksV1, OrderExecutionAuditLinksV1};
 pub use business::*;
+pub use campaign_slots::{CAMPAIGN_ENTRY_SETUP_EVENT_ID, CampaignEntrySlotsV1};
 pub use frontiers::*;
 pub use output::*;
 pub use state::OrderExecutionStateV1;

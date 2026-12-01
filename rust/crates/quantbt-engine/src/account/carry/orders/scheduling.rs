@@ -183,7 +183,13 @@ impl CarrySessionV1 {
             .order_execution
             .as_ref()
             .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
-        let prepared = order.prepare_submissions(commands, at)?;
+        let campaign_slots = self.economic.get(&CAMPAIGN_ENTRY_SETUP_EVENT_ID).and_then(|event| {
+            match event.action {
+                CarryActionV1::Order(OrderActionV1::ConfigureCampaignEntrySlots(policy)) => Some(policy),
+                _ => None,
+            }
+        });
+        let prepared = order.prepare_submissions_with_campaign_slots(commands, at, campaign_slots)?;
         let mut actions = Vec::with_capacity(prepared.commands().len());
         for row in prepared.commands() {
             // Declared responses own the venue answer clock for named commands.

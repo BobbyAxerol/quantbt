@@ -81,3 +81,56 @@ Source passed 487 cases. Earlier runs exposed the fixture horizon guard
 and the difference between the rejection frontier and terminal cash
 after retry. Both original failures, correction, roster and cleanup
 hashes remain linked. [Race evidence](oma-08-bracket-races-source.json)
+
+## Campaign slots, close entitlement and parent lot budget
+
+`CampaignEntryOrderBundleV1` extends the existing financial order bundle
+with `maximum_entry_slots` and `entry_side`. Use it with one modeled
+account and a single position instrument, empty opening position and
+ordinary scheduled or callback orders. Every place on that symbol uses
+`task_id` as the campaign key. A reducing child uses the same key and
+the opposite side. The Q121 envelope and native descriptor negotiate
+`order_campaign_entry_slots_v1`.
+
+The existing native submission stage checks all commands in a batch in
+order. The preview derives occupancy from native order state and received
+fill reports. An entry in flight or live holds its slot. After effective
+cancel, reconciliation keeps the slot until the terminal and earlier
+fill reports arrive. If a campaign still owns received open lots, it
+keeps the slot through a close order until that fill is received. The
+same native account engine checks margin and records all actual effects.
+Pending close demand consumes campaign close entitlement through its
+receipt. Price-only changes preserve that obligation. A close quantity
+amend has its own explicit refusal. [Exact setup, tests and rollback](oma-08-campaign-slots-source.json)
+
+The 15-level tape produced three actual campaign fills on the ordinary
+route and two with the cap. The same bound holds when the competing
+proposals arrive in a single callback. In the other control, 10 filled
+and 15 still working belong to one campaign, and its next eligible child
+uses that same slot. The cancel tape rejected the third campaign both
+before cancel effect and while the terminal receipt was pending. A cold
+restore reproduced the first admissible send after receipt. For a partial
+fill, even the cancel receipt leaves the slot occupied until the remaining
+position closes and the closing fill is received.
+
+The physical reduce-only race opens A10 and B10 at 100. Both reducing
+children belong to A. On the ordinary route they close 10 at 90 and 10
+at 89, reaching physical zero with realized loss 210 and zero fees.
+Under entry-order FIFO, A's first 10 are exhausted by the first close and
+B's remaining 10 are displaced by the second. The campaign-scoped
+control refuses A's second close and preserves B10 with realized loss
+100. These controls use separate route guarantees on the same tape.
+
+The TWAP parent asks for 100 and fills 40 with 30 still live during
+cancel. It has 30 unreleased and sends no additional child while the
+first child remains unresolved. A late 30-lot fill is charged to the
+same parent. Upon reconciliation its replacement targets exactly 30,
+ultimately filling 20 and leaving the 10-lot deadline remainder.
+
+Source passed 634 tests with the exact native delta. The two exact
+predecessor controls refused the optional input at the raw and stream
+boundaries and retained the three-fill default control. The build peaked
+at 328,622,080 allocated scratch bytes. Build and source/predecessor
+cleanup verified 1,348 and 1,385 protected files respectively. Exact
+exchange-native parent exclusivity, imported order combinations and
+external order-authority reconciliation remain scope gates. [Machine receipt](oma-08-campaign-slots-source.json)

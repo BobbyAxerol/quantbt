@@ -33,7 +33,10 @@ __all__ = [
     "OrderExecutionProfile", "OrderExecutionInstrument", "OrderExecutionFee",
     "OrderExecutionCommand", "OrderExecutionScheduledCommand",
     "OrderExecutionOpportunity", "OrderExecutionBundle",
+    "CampaignEntryOrderBundleV1",
 ]
+
+CAMPAIGN_ENTRY_SLOTS_CAPABILITY = "order_campaign_entry_slots_v1"
 
 _I64_MIN, _I64_MAX = -(1 << 63), (1 << 63) - 1
 _U16_MAX, _U32_MAX, _U64_MAX = (1 << 16) - 1, (1 << 32) - 1, (1 << 64) - 1
@@ -451,3 +454,34 @@ class OrderExecutionBundle:
             validate_algorithm_combinations(self)
         if self.business_response_plan is not None:
             self.business_response_plan.validate_bundle(self)
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class CampaignEntryOrderBundleV1(OrderExecutionBundle):
+    """Exclusive modeled position route with a cap on concurrent campaigns.
+
+    Each task_id identifies one campaign on the single bound account and
+    position symbol. Its opening lots and close commitments share that key.
+    Native staging owns slot admission before scheduling an order arrival.
+    """
+
+    maximum_entry_slots: int
+    entry_side: Literal[-1, 1]
+
+    def __post_init__(self) -> None:
+        OrderExecutionBundle.__post_init__(self)
+        _integer(self.maximum_entry_slots, "maximum_entry_slots", 1, self.profile.maximum_orders)
+        _integer(self.entry_side, "entry_side", -1, 1)
+        if self.entry_side == 0:
+            raise ValueError("entry_side must be -1 or +1")
+        if len(self.instruments) != 1 or self.instruments[0].kind != "position":
+            raise ValueError("campaign slots require one position symbol")
+        if (self.recorded_reports or self.algorithm_bundle is not None or self.package_bundle is not None
+                or self.business_response_plan is not None or self.definition_events):
+            raise ValueError("campaign slots require exclusive ordinary modeled order ownership")
+
+
+def campaign_entry_capabilities(orders: OrderExecutionBundle | None) -> tuple[str, ...]:
+    if type(orders) is CampaignEntryOrderBundleV1:
+        return (CAMPAIGN_ENTRY_SLOTS_CAPABILITY,)
+    return ()

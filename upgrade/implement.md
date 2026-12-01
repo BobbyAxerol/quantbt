@@ -61797,6 +61797,13 @@ inputs and cost basis.
 from a synthetic parent's budget. Keep promised protection, still-live siblings,
 requested exposure and actual fills as different facts.
 
+On the declared one-position modeled route, the optional campaign slots bundle
+uses the existing native command stage and task identity. W3 source proof
+holds a slot through pending cancel or unknown terminal receipt and keeps closed
+campaign capacity unavailable until actual reports reconcile. W4 and W6
+literal cases check a late fill against the original parent budget and the
+physical reduce-only displacement pair. [Source evidence](../docs/upgrades/oma/oma-08-campaign-slots-source.json)
+
 **Tests / Acceptance.** ALG-01…08, INT-03/04, DG registered controls, EX1-08,
 COR-09/10/12/15 and scoped Q121 bracket/4TP actual account receipts.
 
