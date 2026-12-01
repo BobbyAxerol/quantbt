@@ -1021,3 +1021,52 @@ register controls original data, exact venue/account authority, full producer
 coverage, representative workloads, the Nautilus differential and signed
 reader scope. The broader mandatory exit remains open pending those inputs.
 [Owner submissions and closing tests](oma-12-current-review-inputs.json)
+
+## Affected routes and matched fixed cost on the exact candidate
+
+**Goal and source.** Retest inherited routes on `4b5be4d` with Q121
+`/122 fd80034` and RI `4f4d388`, using the same direct and sdist-built
+core wheels and corrected native ELF as the review packet. The WFO
+fixture and its control traces are the previously admitted 180 synthetic
+daily bars and exact `/112` comparator. [Detailed guide and validation matrix](../../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17) ·
+[Reproduction, hashes and raw evidence](oma-12-current-affected-routes-and-fixed-cost.json)
+
+| Guide | Public route and owner | Clock, capability and exit evidence | Remaining gap |
+| --- | --- | --- | --- |
+| OMA:INT-12, VAL-08 | Existing Q121 quote, trigger, reserve, matching and package entry routes. Q121 owns the producer and OMA owns the opt-in policy. | The same 202 cases pass on source, direct wheel and rebuilt wheel. The roster comprises 159 frozen dependency cases and 43 further cash-budget, matching-constraint and campaign-slot cases. Compared by node ID, all 202 are distinct from the preceding 669 on this exact candidate. | Exact venue settlement/channel and shared Original still depend on their owner inputs. |
+| OMA:VAL-07, SDK-05, SDK-13 | `QuantBTEndpoint.prepare_reactive_walk_forward` and `backtest`. Endpoint/WFO owns scheduling, with OMA owning this fixture and its evidence. | Six serial processes on one pinned CPU in the order `/112`, direct, rebuilt, rebuilt, direct, `/112`. Modes 1, 4 and 5 each use a scalar route and a fixed two-candidate batch. First and prepared-reuse results reproduce all six frozen trace files byte for byte, with matching runtime work counters. Lower-bar reads, lower-bar preparation and optimizer calls are all zero. | Group 8 still needs the representative whole public WFO workload. Mode 5 covers full-sample calibration. Full BAR1M producer coverage remains separately gated. |
+
+| Artifact role | Total wall / CPU, median | Mode 4 batch first / reuse wall, median | Maximum WFO RSS |
+| --- | ---: | ---: | ---: |
+| OMA `/112` | 13.22 / 10.29 s | 4.230 / 0.204 s | 275.5 MiB |
+| OMA `/122`, direct wheel | 14.02 / 10.52 s | 4.808 / 0.195 s | 275.6 MiB |
+| OMA `/122`, rebuilt wheel | 12.79 / 10.47 s | 3.967 / 0.184 s | 275.5 MiB |
+
+Each median uses two samples. The measurements qualify fixed-workload
+parity and give scoped costs for setup, preparation, run and reuse. The
+full values include per-route CPU and callback measurements. The initial
+setup failure is retained. Its archive member filter omitted the five
+metadata members in the older seal. The corrected check verifies the
+complete older wheel before launching the workers.
+
+**Three-branch handoff.** The Q121 `/142` composition at `fdec274`
+carries the projected-quota patch with the same stable patch ID. Five of
+the six corrected paths match the local `/122` blobs, including the
+maintenance implementation and both regressions. The sixth path has
+Q121's additional correction-account preview, owned by the producer.
+RI's owner journal remains bound to the separate qualified `/141`
+composition. Publishable or installed claims for a successor require its
+own approved artifacts and affected reserve/correction, restore and RI
+cutoff evidence. The exact reviewer and remaining owner inputs gate
+OMA-12. [Source comparison](oma-12-current-affected-routes-and-fixed-cost.json) ·
+[RI owner journal](../../../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-joint-oma-policy-q121-141.md)
+
+**Cleanup exit.** The run removed the three registered scratch paths after
+checking 180 host processes and preserving 64 hashes. It observed
+233,414,656 additional free bytes and 4,427 additional free inodes. The
+read-only operational refresh verified 81 cleanup receipts, checked 181
+host processes, and found four registered source checkouts retained for
+custody. The 13 historical source preimages remain tracked. An earlier
+audit launch failed the RSS assertion. The measured child rerun stayed
+within its 256 MiB cap and performed no deletes.
+[Operational refresh](../../../upgrade/local/oma-09-12-goal/operational/attempt-5/refresh.json)

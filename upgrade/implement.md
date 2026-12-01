@@ -60522,6 +60522,16 @@ historical preimages in the custody register. OMA-12 qualification still
 requires its mandatory owner inputs and independent review.
 [Operational exit receipt](../docs/upgrades/oma/oma-09-12-resource-terminal.json)
 
+**Refreshed operational exit (2026-12-01 UTC).** Rehashed the 75 prior
+receipts and six more on the corrected OMA-12 lane sequence. The terminal
+host check inspected 181 processes and rechecked the current 64 protected
+hashes. Four registered detached checkouts remain as evidence custody.
+The latest runtime cleanup observed 233,414,656 additional free bytes and
+4,427 additional free inodes. The read-only refresh preserves the 13
+historical source gaps, exact wheels, evidence and the first audit
+nonpass. It records 10,428,551,168 free bytes and 5,553,940 free inodes.
+[Operational refresh and exact runtime receipt](../docs/upgrades/oma/oma-12-current-affected-routes-and-fixed-cost.json)
+
 **Goal.** Recover provably unused workspace resources while retaining
 source and the evidence and tooling needed by the three worktrees.
 
@@ -61946,10 +61956,13 @@ requirements. [Guide work packages](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATIO
 
 OMA-09, OMA-10 and OMA-11 have scoped local exits. The operational phase
 has a local exit for all executed lanes. Mandatory OMA-12 qualification
-keeps the goal active. The acceptance register carries all ten owner
-groups and the two remaining local closing-test rows, RES-03 and MAR-07.
+keeps the goal active. The original register carries all ten owner groups.
+The exact corrected candidate now has local closures for modeled RES-03
+and MAR-07. The reviewer index carries the remaining authority-dependent
+dispositions and the exact formal review gate.
 [Operational receipt](../docs/upgrades/oma/oma-09-12-resource-terminal.json) ·
-[OMA-12 acceptance register](../docs/upgrades/oma/oma-12-acceptance-register.json)
+[OMA-12 acceptance register](../docs/upgrades/oma/oma-12-acceptance-register.json) ·
+[Exact reviewer index](../docs/upgrades/oma/oma-12-current-review-inputs.json)
 
 **Entry and ownership.** The [OMA-06–08 receipt](../docs/upgrades/oma/oma-06-08-goal-closeout.json)
 pins source `3af20ea`, producer `/112`, exact core/native artifacts and
@@ -62393,12 +62406,15 @@ result provenance.
 <a id="oma-12"></a>
 #### OMA-12 — Independent review and integrated qualification
 
-**Status.** `APPROVED / LOCAL_COMPOSITION_IN_PROGRESS`. The sealed OMA-11
-local comparator, exact Q121 `/122` and authorized RI reader source have been
-composed in the detached candidate `37eb072`. Checkpoint codec, runtime,
-profile and independent-review gates remain open.
+**Status.** `APPROVED / LOCAL_REVIEW_PACKET_READY / MANDATORY_ACCEPTANCE_OPEN`.
+The sealed OMA-11 comparator, exact Q121 `/122` and authorized RI source
+are bound in the detached candidate lineage through `4b5be4d`. The
+artifact, inherited routes, modeled profiles and named restore gates
+have scoped local evidence. The owner register and independent reviewer
+govern the remaining mandatory exit.
 [OMA-12 journal](../docs/upgrades/oma/oma-12-report.md) ·
-[Source composition receipt](../docs/upgrades/oma/oma-12-source-composition.json)
+[Source composition receipt](../docs/upgrades/oma/oma-12-source-composition.json) ·
+[Exact reviewer index](../docs/upgrades/oma/oma-12-current-review-inputs.json)
 
 **Local runtime and artifact checkpoint.** The initial composed source passed
 139 native-backed tests. The separate bare expiry preflight reproduced three
@@ -62789,6 +62805,22 @@ signature, comparator admission and original owner inputs remain
 required before final OMA-12 exit.
 [Guide and reviewer handoff](../docs/upgrades/oma/oma-12-report.md#exact-reviewer-inputs-for-the-corrected-oma-candidate) ·
 [Exact artifacts and owner input index](../docs/upgrades/oma/oma-12-current-review-inputs.json)
+
+**Affected routes and matched fixed cost.** Cover the inherited order and
+package dependencies and the VAL-07 fixed workload on exact `4b5be4d`.
+Source, direct and rebuilt roles each pass 202 matched cases, distinct
+from the earlier 669. Using 180 synthetic daily bars, six serial
+processes on one CPU reproduce all six Mode 1/4/5 scalar/batch traces
+from the approved `/112` comparator at first use and prepared reuse.
+Measure setup, stage wall and CPU, callback duration, RSS and work
+counters. Lower-data and optimizer calls remain zero. Group 8 still
+requires representative whole-WFO evidence. The parallel `/142` source
+composition carries both corrections and has a producer-owned
+correction-preview delta. Qualification here uses the approved `/122`
+artifacts. The formal reviewer gate remains open. Cleanup reverified
+81 receipts and retained the four registered source checkouts.
+[Guide and closing scope](../docs/upgrades/oma/oma-12-report.md#affected-routes-and-matched-fixed-cost-on-the-exact-candidate) ·
+[Scope, artifacts, costs and cleanup](../docs/upgrades/oma/oma-12-current-affected-routes-and-fixed-cost.json)
 
 **W7 candidate review packet.** The pinned guide supplies 27 checklist
 items across §§19.4–19.5. The packet links each to artifact/evidence
