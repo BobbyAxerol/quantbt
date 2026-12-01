@@ -62238,9 +62238,19 @@ in OMA-12. WFO regressions use frozen synthetic candidates, seed and schedule.
 public functions with the inherited OMA-06 optional `feedback_policy` keyword.
 The 257-case source lane verifies bounded Mode 1/4/5 without calls to declared
 lower-bar preparation, APF directory readback without execution calls and a
-25% explicit fixed-fact MDD on one retained execution identity. Installed
-roles and the remaining per-route and cross-reader acceptance remain open.
+25% explicit fixed-fact MDD on one retained execution identity. Per-route
+and cross-reader acceptance remain open.
 [Source receipt](../docs/upgrades/oma/oma-11-sdk-default-source.json)
+
+**Installed checkpoint.** Source passed 257 cases and each direct and
+sdist-built wheel passed the 256 role-applicable cases. The source-only
+origin assertion remains in the source set, and both wheel roles verify
+the corresponding behavior on the installed public archive reader. The
+example matched across all roles. The bounded default study comparison
+preserved sampler order and retained financial outputs with zero minute
+file reads and zero declared minute preparation calls.
+[Installed receipt](../docs/upgrades/oma/oma-11-installed-sdk-112.json) ·
+[Fixed-fact example](../docs/upgrades/oma/oma-11-fixed-fact-example.md)
 
 **Charts / Researcher Output.** Canonical MDD grid, capital-time and
 actual/working/projected results with scope, flow and as-of lineage. Shortlist and loss

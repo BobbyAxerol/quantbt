@@ -47,3 +47,27 @@ additional execution calls or postings. Cleanup rehashed 43 protected files
 and observed 29,130,752 additional free bytes. Two clean installed roles,
 the migration example, cross-reader population and deeper integration remain
 part of the phase. [Source, SDK and cleanup receipt](oma-11-sdk-default-source.json)
+
+## Installed SDK, archive positive and measured default
+
+The source repeated all 257 cases and each clean installed role passed 256.
+The original archive test with a literal source path ran in the source role.
+Both wheel roles ran the archive positive that verifies retained identity and
+zero engine or lower-bar calls, with 472 core module origins checked against
+the wheel manifest. Each also passed two exact predecessor controls.
+
+The runnable example emitted the same `VALUATION_ONLY` result, NAV path and
+25% sampled MDD on all three roles. The bounded Mode 1/4/5 comparison used
+366 daily bars, two attempts per study, a fixed seed and two ordered runs per
+mode on each installed native generation. Observed financial outputs, selected
+work and sampler order matched. The nearby minute file had zero reads and the
+declared lower-bar preparation had zero calls. The process used roughly
+347 MB RSS on either generation. These measurements describe the frozen
+synthetic workload. The representative whole-WFO cost and full BAR1M evaluator
+remain in the owner register.
+
+Cleanup rehashed 856 protected files, removed the five reviewed scratch
+directories and observed 240,316,416 additional free bytes. The per-route
+capability matrix, population and RI binding remain phase work.
+[Installed and measured receipt](oma-11-installed-sdk-112.json) ·
+[Runnable example and scope](oma-11-fixed-fact-example.md)

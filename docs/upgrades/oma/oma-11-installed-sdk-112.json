@@ -1,0 +1,164 @@
+{
+  "bounded_default_cost": {
+    "admission": {
+      "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-2/cost-admission.json",
+      "sha256": "e14a919dfa78aee186ef510c2519b1068d284523eb026c54686329b8904e00c4"
+    },
+    "current": {
+      "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-2/current-default-cost.json",
+      "sha256": "280db6c179504b385fbfd11ab904b49a5ba3207627ea144c91cda41d7c900620"
+    },
+    "identity_and_sampler_order": true,
+    "lower_preparation_calls": 0,
+    "parity": {
+      "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-2/cost-parity.json",
+      "sha256": "8bf6d0f4e7ca8cd559df8d3acc87932769930bb64d78271ba8c5ff16c7a5eca1"
+    },
+    "predecessor": {
+      "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-2/predecessor-default-cost.json",
+      "sha256": "0297bfb80c1c272c04acfdb08ce5f78ff77c5839cdde34a3b1e061720724fee6"
+    },
+    "scope": "366 daily synthetic bars with Mode 1/4/5 default schedules, two attempts per study and two ordered repetitions on each installed direct role.",
+    "sentinel_reads": 0
+  },
+  "core_manifest": {
+    "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-17/producer/core-artifacts.json",
+    "sha256": "d04115689103e43260d0fd3494b29e7f4154c5a3bd4ae45786ca767492165499"
+  },
+  "evidence": {
+    "admission.json": {
+      "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-2/admission.json",
+      "sha256": "6bfe912fc1383f8c1fdd6d754cacd3e3d0c444b599f52777c6556465f9d11d1b"
+    },
+    "cleanup.json": {
+      "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-2/cleanup.json",
+      "sha256": "3309730e763b3ca2afe9ef5a0dcc58c7b43af2d422d5dc0905858431a1c00032"
+    },
+    "cost-journal.jsonl": {
+      "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-2/cost-journal.jsonl",
+      "sha256": "d6861084695f1b3804dea3f88a4e627e2f5f256ca49cbea13baabe298aafae9a"
+    },
+    "journal.jsonl": {
+      "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-2/journal.jsonl",
+      "sha256": "a3267f5753e22523deccbd78a926c40941e99cc81f8ff1248dcf2958db7a1d50"
+    },
+    "parity.json": {
+      "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-2/parity.json",
+      "sha256": "dbc72b3ade4106088aba512fccfa2f3d3adabcac38e9056ffd05edcb7efa069b"
+    }
+  },
+  "example": {
+    "observed": {
+      "coarse_drawdown": 0.0,
+      "fine_drawdown": 0.25,
+      "fine_nav": [
+        100.0,
+        120.0,
+        108.0,
+        90.0,
+        110.0
+      ],
+      "resolution": "VALUATION_ONLY",
+      "same_execution": true,
+      "status": "VALID"
+    },
+    "script": {
+      "path": "examples/oma_fixed_fact_valuation.py",
+      "sha256": "e77251fd1daa88c7bfeb1507fbfa413d208270764b83bea4b65cb7fcea46e9dc"
+    },
+    "usage": {
+      "path": "docs/upgrades/oma/oma-11-fixed-fact-example.md",
+      "sha256": "5c413e1c3b87a2fee98c3757839b7c19b405506f3462823e12ce25249691ad1a"
+    }
+  },
+  "goal": "oma-09-12-completion-and-resource-recovery",
+  "installed_positive_archive_consumer": "test_existing_archive_reader_preserves_identity_with_zero_engine_or_minute_calls",
+  "native": {
+    "elf_sha256": "775ecc162b4a6ede2e2319ea90aa72dca42d16545255a73f9ae78cb6087d714f",
+    "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-10/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "ed80b7df239b201619ef161f466588b5da333be97c0a575afc6def77d84555bb"
+  },
+  "phase": "OMA-11",
+  "predecessor": {
+    "elf_sha256": "3c168f2975c5daf9a7fc8719d9bb4c35ef05030d27a0aea9430c68746badb4c8",
+    "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-13/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "a1d8af7e298110d433eb6a5b6897729c190884f97aebab6910f9229c40b2e837"
+  },
+  "producer_base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "remaining": [
+    "Per-route result and capability matrix, retention parity and exact format/cutoff consumer coverage.",
+    "RI root opportunity and producer ownership on the integrated recipe.",
+    "Full BAR1M route gates and representative whole-WFO cost/authority."
+  ],
+  "resources": {
+    "observed_free_bytes_delta": 240316416,
+    "observed_free_inodes_delta": 6755,
+    "peak_reported_rss_bytes": 379236352,
+    "peak_sampled_scratch_bytes": 240324608,
+    "protected_files": 856,
+    "scratch_absent": true
+  },
+  "roles": {
+    "direct": {
+      "cases": 256,
+      "example": {
+        "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-2/direct-example.log",
+        "sha256": "102b9bfd51e1b6a7756f4ebdcb157a763b50ed31c8e1596f185f0b0c56e0641b"
+      },
+      "junit": {
+        "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-2/direct.xml",
+        "sha256": "7e6f6a44af99789b778672caeffe4a6a4768d73a13f2bd3b14625dec927b3c98"
+      },
+      "modules": 472,
+      "origins": {
+        "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-2/direct-origins.json",
+        "sha256": "5dd6f8c3c72831191c9a349690035db0d9b4e6d3e689470c8f9ee0865007dbd8"
+      },
+      "predecessor_cases": 2,
+      "predecessor_junit": {
+        "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-2/direct-predecessor.xml",
+        "sha256": "aaef7a2d3b39fc8da425ff459caa8ef082daa8eac395bcc80b18ff7cd4692462"
+      }
+    },
+    "rebuilt": {
+      "cases": 256,
+      "example": {
+        "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-2/rebuilt-example.log",
+        "sha256": "102b9bfd51e1b6a7756f4ebdcb157a763b50ed31c8e1596f185f0b0c56e0641b"
+      },
+      "junit": {
+        "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-2/rebuilt.xml",
+        "sha256": "7d1a84c7a8055bafc1971878866857ba85c404120bd2c8815f883fbf4633b764"
+      },
+      "modules": 472,
+      "origins": {
+        "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-2/rebuilt-origins.json",
+        "sha256": "03a9b4556392b91b52f1965e5690a1818b1580406ce3082e147fa50f6ee838d9"
+      },
+      "predecessor_cases": 2,
+      "predecessor_junit": {
+        "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-2/rebuilt-predecessor.xml",
+        "sha256": "d22f183394b97a88c70c1f04cd780a3c65315b74affff7672be3b3bb3ca6959e"
+      }
+    },
+    "source": {
+      "cases": 257,
+      "example": {
+        "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-2/source-example.log",
+        "sha256": "102b9bfd51e1b6a7756f4ebdcb157a763b50ed31c8e1596f185f0b0c56e0641b"
+      },
+      "junit": {
+        "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-2/source.xml",
+        "sha256": "01b837ae1a876fa2395609ea0ab4f6f31b75e5ef2cbcd10071ab8e159a597661"
+      }
+    }
+  },
+  "roster_pin": {
+    "path": "upgrade/local/oma-09-12-goal/oma-11/attempt-1/nodes.json",
+    "sha256": "b0fa003f63180bdd3c28c39280faf32a0f145e889bbf00b2d0c8d8c6aa46dced"
+  },
+  "schema": "quantbt.oma.phase11.installed_sdk.v1",
+  "source_head_before_example_commit": "50cea3b2b91bfa31d3e43076cb28bb2cbf50d77a",
+  "source_only_origin_case": "tests/apf_q12113/test_archive_format_rejection.py::test_json_positive_control_uses_current_reader_and_same_public_route",
+  "status": "PASS_INSTALLED_SCOPED"
+}
