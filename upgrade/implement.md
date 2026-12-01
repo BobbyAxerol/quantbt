@@ -61957,8 +61957,10 @@ phase open. Preserve the exact candidate, raw outcomes and rollback artifacts.
 <a id="oma-09"></a>
 #### OMA-09 — Shared portfolio and multi-leg feasibility
 
-**Status.** `APPROVED / IN_PROGRESS`. Exact `/112` entry and dependency binding
-completed. [Entry receipt](../docs/upgrades/oma/oma-09-12-entry-112.json) ·
+**Status.** `APPROVED / LOCAL_HANDOFF_READY / EXACT_AND_CROSS_TRACK_GATES_OPEN`.
+The `/112` modeled ordinary dependency is qualified for the independent OMA-10
+lane. The overall phase claim remains open. [Local handoff](../docs/upgrades/oma/oma-09-closeout.json) ·
+[Entry receipt](../docs/upgrades/oma/oma-09-12-entry-112.json) ·
 [Source binding and phase journal](../docs/upgrades/oma/oma-09-report.md).
 
 **Execution Admission.** The [five-phase goal](#oma-09-12-completion-goal) covers the
@@ -62039,6 +62041,13 @@ checkpoint and two ledger controls. Owner-gated exact RFQ/settlement and
 Original replay remain open.
 [Installed receipt](../docs/upgrades/oma/oma-09-installed-parity-112.json)
 [Native atomicity receipt](../docs/upgrades/oma/oma-09-native-atomic-112.json)
+
+**Public resource and handoff checkpoint.** Sixty-nine additional interactions
+passed per role. The exact roles emitted identical scoped cash/hold/leg traces.
+The phase artifact binds all acceptance IDs to evidence or a qualified open
+disposition, including the refusal to combine the exclusive campaign cap with
+declared modeled venue responses. [Acceptance matrix](../docs/upgrades/oma/oma-09-evidence/shared_resource_policy_matrix.json) ·
+[Resource graph and receipts](../docs/upgrades/oma/oma-09-closeout.json)
 
 **Charts / Researcher Output.** Package graph and scoped cash, reserve, completed legs,
 working commitments and unresolved settlement with reproducible time basis.

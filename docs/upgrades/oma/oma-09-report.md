@@ -254,3 +254,30 @@ free bytes. Revalidation covered the existing core wheels, sdist and native
 production wheel. This closes the local injected-stage `PAK-07` witness.
 The exact venue finality and Original shared replay gates remain open.
 [Native failure and cleanup receipt](oma-09-native-atomic-112.json)
+
+## Local handoff and open claims
+
+An additional 69 cases passed on each exact source, direct-wheel and sdist-built
+role. The three roles emitted identical package graph, refusal and ledger
+snapshots. The modeled campaign cap and modeled rate-limit clocks passed
+their individual witnesses. The exclusive campaign route refused their
+combined declaration. The exact venue hard-slot interaction still needs its
+authority and an activation, admission and receipt trace.
+
+| Cash cap checkpoint | Physical free quote | Held quote | Actual package lot totals |
+| ---: | ---: | ---: | --- |
+| 8, cancel pending | 60,000 | 30,000 | 5,000 / 0 / 0 |
+| 9, cancel effective | 90,000 | 0 | 5,000 / 0 / 0 |
+| 10, later order admitted | 78,000 | 12,000 | 5,000 / 0 / 0 |
+| 12, later order matched | 78,000 | 0 | 5,000 / 0 / 6,000 |
+
+The three fresh installs were removed after host inspection and hash
+verification. Cleanup observed 133,955,584 additional free bytes. The
+local handoff supports the independent OMA-10 modeled ordinary risk lane.
+Exact RFQ and settlement, Original same-capital replay, and cross-track
+requirements stay open under their registered owners. The final phase
+claim remains open. [Local handoff](oma-09-closeout.json) ·
+[Acceptance and resource policy](oma-09-evidence/shared_resource_policy_matrix.json) ·
+[Package resource graph](oma-09-evidence/package_resource_graphs/scoped_cash_cap.json) ·
+[Contention and atomicity traces](oma-09-evidence/contention_and_atomicity_traces/bounded_public_owner.json) ·
+[Portfolio reconciliation](oma-09-evidence/portfolio_scope_reconciliation.json)
