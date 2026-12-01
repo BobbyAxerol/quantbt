@@ -1357,3 +1357,41 @@ hashes. Four exact scratch paths were removed, observing 85,512,192
 additional free bytes and 822 free inodes. The operational inventory
 now holds 88 receipts.
 [Host cleanup receipt](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-62/cleanup.json)
+
+## Exact W3 lifecycle, bounded reuse and seeded continuation
+
+**Goal and scope.** Requalify the registered W3 public lifecycle and
+seeded checkpoint controls on `4b5be4d` with Q121 `/122 fd80034` and
+RI `4f4d388`. The source, exact direct wheel and exact sdist-built
+wheel use the corrected native ELF. The fixture scripts, 32-cycle
+budget and original test selectors match the prior approved run.
+[Detailed W3 and validation guide](../../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17) ·
+[Role, budget and checkpoint receipt](oma-12-current-lifecycle-rng.json)
+
+| Guide | Public route and owner | Clock, capability and scoped exit |
+| --- | --- | --- |
+| OMA:VAL-05, VAL-07 | `QuantBTEndpoint.event_driven` with strategy callbacks and grouped orders. Q121 owns native lifecycle and endpoint owns reset. | The deliberate callback exception at client receipt 12 leaves the economic-time-10 fill and its 19,500 quote and 5 base untouched. The staged command stays unpublished. Each of 32 reuse cycles matches the fresh control. The grouped STP/FOK owner repeats its two fills and releases the maker hold. |
+| OMA:VAL-05, SDK-16 | `NativeFinancialStreamSessionV2` warm append and native seeded cold restore under the Q121 owner. | The source checkpoint at 23 matches the earlier packet SHA-256. Both installed roles restore its exact bytes in separate processes. All roles reproduce four prefix draws, 10 total draws, 31 filled lots, 16 suffix callbacks and terminal NAV 20,000. The one-shot public route matches the seeded child sizes and fill clocks. |
+
+Each role passes 12 lifecycle tests. Seven IDs extend the earlier
+exact roster to 1,356 cases per role. The observations include the
+100-repeat bounded score reuse control. Each process keeps five file
+descriptors across the five soak samples, with equal sampled RSS
+at cycle 0 and cycle 32. The full lane peaks at 227,713,024 bytes
+RSS and records 53.60 seconds of serial subprocess time. The receipt
+keeps the per-role timings and exact output witnesses.
+
+**Remaining authority.** The recorded W3 scope covers the permitted
+bounded lifecycle and continuation workloads. Group 8 still requires
+the representative whole public WFO envelope. Full BAR1M and
+independent acceptance retain their own gates. RI's published
+`/143` register still records Q121 producer expiry adoption pending.
+[OMA owner and reviewer register](oma-12-current-review-inputs.json) ·
+[RI /143 register](../../../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-review-register-143-expiry.json)
+
+**Cleanup.** Host verification checked 178 processes and 188
+protected hashes. The three exact removals observed 113,274,880
+additional free bytes and 1,856 free inodes. The OMA inventory now
+holds 89 receipts. The actual seeded checkpoint, older packet,
+paired wheels and full test outputs remain in custody.
+[Host cleanup receipt](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-63/cleanup.json)

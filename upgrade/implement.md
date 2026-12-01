@@ -60575,6 +60575,12 @@ bytes and 822 free inodes. The clean and intentionally failing
 test logs, exact wheels and source checkouts remain in custody.
 [W1 oracle and cleanup](../docs/upgrades/oma/oma-12-current-wallet-fault-oracle.json)
 
+The exact W3 reuse and continuation lane adds receipt 89. The host
+check covered 178 processes and 188 protected hashes. Removal of
+three exact scratch paths observed 113,274,880 additional free bytes
+and 1,856 free inodes. Exact checkpoint bytes, wheels and logs stay
+in custody. [W3 qualification and cleanup](../docs/upgrades/oma/oma-12-current-lifecycle-rng.json)
+
 **Goal.** Recover provably unused workspace resources while retaining
 source and the evidence and tooling needed by the three worktrees.
 
@@ -62964,6 +62970,18 @@ Q121 adoption, the admitted comparator and independent OMA signoff
 retain their gates. The approved OMA source tuple remains `/122`.
 [Guide, expected faults and peer evidence](../docs/upgrades/oma/oma-12-report.md#current-source-financial-oracle-and-committed-ri-expiry-evidence) ·
 [Exact logs and rechecked paths](../docs/upgrades/oma/oma-12-current-wallet-fault-oracle.json)
+
+**Exact W3 lifecycle and seeded checkpoint.** Source, direct wheel and
+sdist-built wheel on `4b5be4d` pass 12 tests and 32 reuse cycles per role.
+The callback exception retains the committed fill and cash and discards
+the staged command. Five sampled descriptors remain stable. Cold
+restore matches warm append and reuses the exact source-captured
+checkpoint at 23, including 10 seeded draws and 16 restored callbacks.
+Seven cases extend the exact roster to 1,356 IDs per role. The
+representative WFO, full BAR1M and independent reviewer gates remain
+in scope. The verified operational inventory covers 89 receipts.
+[Guide, exits and owner gates](../docs/upgrades/oma/oma-12-report.md#exact-w3-lifecycle-bounded-reuse-and-seeded-continuation) ·
+[Exact artifacts, measurements and cleanup](../docs/upgrades/oma/oma-12-current-lifecycle-rng.json)
 
 **W7 candidate review packet.** The pinned guide supplies 27 checklist
 items across §§19.4–19.5. The packet links each to artifact/evidence

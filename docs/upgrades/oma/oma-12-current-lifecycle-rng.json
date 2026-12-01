@@ -1,0 +1,295 @@
+{
+  "budget": {
+    "limits": {
+      "free_inodes": 10000,
+      "reserve_bytes": 5368709120,
+      "retained_bytes": 25165824,
+      "rss_bytes": 2147483648,
+      "scratch_bytes": 536870912,
+      "subprocess_seconds": 120,
+      "wall_seconds": 480,
+      "workers": 1
+    },
+    "observed": {
+      "minimum_free_bytes": 10576121856,
+      "minimum_free_inodes": 5551103,
+      "peak_rss_bytes": 227713024,
+      "peak_sampled_scratch_bytes": 113270784,
+      "wall_seconds": 53.6
+    }
+  },
+  "candidate": {
+    "approved_inputs": {
+      "oma_11": "5bb9f963905fd9944cb465584154ee9b66d4a699",
+      "q121_112": "320cc4a80213502a13287531f893ad76754d2fe2",
+      "q121_122": "fd80034017df2cdc9c6a6cc721689429118810aa",
+      "ri": "4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5"
+    },
+    "artifacts": {
+      "core_sdist": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-direct/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "cb67a1373a4d11c2d3cf5248c7f5daafce7d3cc83a61851cebde5e4c9132c444"
+      },
+      "cores": {
+        "direct": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-direct/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "fd77715a2452f3252b98772b5e0471342ca3eb49353d79812e1137afa58527eb"
+        },
+        "sdist": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-sdist/quantbt_engine-1.2.1-py3-none-any.whl",
+          "sha256": "fd77715a2452f3252b98772b5e0471342ca3eb49353d79812e1137afa58527eb"
+        }
+      },
+      "native": {
+        "elf_sha256": "32a79110a59a8823172e1a389524f24b51f1175699d6fda2be0ca29410c15564",
+        "sha256": "13e66ae8d5d7268649aacb2e6e12671c16eb54e74494b67c44130fecd2f27829",
+        "wheel": "upgrade/local/oma-09-12-goal/oma-12/attempt-53/retained/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl"
+      }
+    },
+    "commit": "4b5be4da5fd9b612eb0823a5a7d572475fa09432",
+    "tree": "43d27717b0bafd14f9e8dbd6ef8ff8fc311ca2a1"
+  },
+  "cleanup": {
+    "count": 89,
+    "free_bytes_delta": 113274880,
+    "free_inodes_delta": 1856,
+    "host_processes": 178,
+    "prior_rehashed": 88,
+    "protected_hashes": 188,
+    "receipt": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-63/cleanup.json",
+      "sha256": "fe0ce82744a347502f25ea9438e9bc3a1d5776a22b739e8f15814e60dad56bbe"
+    }
+  },
+  "custody": {
+    "admission": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-63/admission.json",
+      "sha256": "3012a7346b9722f48248dcf4c7d79573c2e3b3dc14d0403f389c9accdbf82b44"
+    },
+    "historical": {
+      "path": "docs/upgrades/oma/oma-12-lifecycle-soak-and-rng-checkpoint.json",
+      "sha256": "d65abaa0dcd211d27f3d82f735e76d92ebccc48491aeec0a18602eb7cfa7585e"
+    },
+    "journal": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-63/journal.jsonl",
+      "sha256": "c9831c2c0a95791880bba11034fcfa96983cf496a33cbd47fa41678dede8bf4b"
+    },
+    "original_reviewer": {
+      "path": "docs/upgrades/oma/oma-12-current-review-inputs.json",
+      "sha256": "76729b1ecf2e920dabecad6d54b4f65da87c065363ecca506720f5f1fd9659ee"
+    },
+    "runner": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-63/run.py",
+      "sha256": "c993945ca71482db8313932f2ff6810c20a71834d2ed5c717161f5d27134720d"
+    },
+    "verification": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-63/verified.json",
+      "sha256": "63725cb042aa1a3cbb19a9dadaa909d23fbe8075214a8921e51b45dbafb87eb3"
+    },
+    "verifier": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-63/verify.py",
+      "sha256": "3184baaf59e07098a91d8a0ccf4bd9f9e7daacdd69bd1eef76b592d514d9baa1"
+    }
+  },
+  "exact_evidence": {
+    "actual_new_case_ids": [
+      "tests/native_event/test_phase48e1_closure.py::test_phase48e1_reset_and_compaction_relationships_keep_fresh_parity",
+      "tests/native_event/test_phase48e1_closure.py::test_phase48e1_score_reset_has_bounded_reuse_for_100_runs",
+      "tests/native_event/test_q12103_ffi.py::test_q12103_callback_raise_discards_only_unsubmitted_rows_and_preserves_fills",
+      "tests/native_event/test_q12103_ffi.py::test_q12103_cancel_after_committed_fill_preserves_finances_and_requires_reset",
+      "tests/native_event/test_q12103_ffi.py::test_q12103_sparse_and_block_callback_raise_discard_rows[run_block]",
+      "tests/native_event/test_q12103_ffi.py::test_q12103_sparse_and_block_callback_raise_discard_rows[run_sparse]",
+      "tests/q12116/test_final_causal_controls.py::test_seeded_execution_stream_survives_unseen_suffix_and_interleaved_continuation"
+    ],
+    "lifecycle_cases_each": 12,
+    "public_cycles_each": 32,
+    "roles": {
+      "direct": {
+        "descriptor_count": 5,
+        "junit": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-63/direct.xml",
+          "sha256": "727e57d1e6999dade5d98725010cb0b834c664211462532a447d802c34e87f1d"
+        },
+        "maximum_rss_bytes": 219660288,
+        "origins": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-63/direct-origins.json",
+          "sha256": "55f87c4e3690e0bd104c5546d0fd2ad6d19d1227d7df382caab866322cb88321"
+        },
+        "rng": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-63/direct-result.json",
+          "sha256": "425403566820454df5fc40c832b235aeae4bfb0d55449ab9eb8faa1712e2b091"
+        },
+        "sampled_rss_delta_bytes": 0,
+        "soak": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-63/direct-soak.json",
+          "sha256": "eb46f16e6189f4e969fd2a428cbe2157e9059ccc5f62986269300295b703ad12"
+        },
+        "timing_ns": {
+          "failure": {
+            "median": 4150760,
+            "p95": 16949923
+          },
+          "package": {
+            "median": 7680697,
+            "p95": 25419063
+          },
+          "success": {
+            "median": 8285426,
+            "p95": 26024689
+          }
+        }
+      },
+      "rebuilt": {
+        "descriptor_count": 5,
+        "junit": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-63/rebuilt.xml",
+          "sha256": "0073a35195f9661cd70817d111e468c3e5c2b25725a383febf8e2b4df6b05611"
+        },
+        "maximum_rss_bytes": 217931776,
+        "origins": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-63/rebuilt-origins.json",
+          "sha256": "1adaf4b5a016ba36005631a5a9c50288434dda1547fccb6d8ba576554a41f964"
+        },
+        "rng": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-63/rebuilt-result.json",
+          "sha256": "51c08732879be084b48901cf32fa0215ad50674c730974756843b3d5eb01322f"
+        },
+        "sampled_rss_delta_bytes": 0,
+        "soak": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-63/rebuilt-soak.json",
+          "sha256": "38235ed32cfb98de7158e1ea2b5fc5aeac757733fe4b5b4aaee5b45d25bbcc33"
+        },
+        "timing_ns": {
+          "failure": {
+            "median": 4111334,
+            "p95": 5637823
+          },
+          "package": {
+            "median": 8106206,
+            "p95": 11031161
+          },
+          "success": {
+            "median": 8518998,
+            "p95": 12166978
+          }
+        }
+      },
+      "source": {
+        "descriptor_count": 5,
+        "junit": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-63/source.xml",
+          "sha256": "8becf418739850adfe622221ef2858a401e699e42ef4acf4ecc9b69c42c105b8"
+        },
+        "maximum_rss_bytes": 219463680,
+        "origins": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-63/source-origins.json",
+          "sha256": "5b9ea0160a81a155f9e91f850b1ab9484f972c34bea4f31232ba2b95723e74c4"
+        },
+        "rng": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-63/source-result.json",
+          "sha256": "496a640f558cc12fb8f5dd4f85790336326b50c6e52513fdf1fb065dfb869d82"
+        },
+        "sampled_rss_delta_bytes": 0,
+        "soak": {
+          "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-63/source-soak.json",
+          "sha256": "1dedcad4d715f28cfe50ed07184f91fa125cd21a76dedf6b983d00af1d22d12f"
+        },
+        "timing_ns": {
+          "failure": {
+            "median": 3821383,
+            "p95": 4661359
+          },
+          "package": {
+            "median": 7328504,
+            "p95": 8914969
+          },
+          "success": {
+            "median": 7570511,
+            "p95": 8907461
+          }
+        }
+      }
+    },
+    "seeded": {
+      "checkpoint": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-63/seeded-at-23.checkpoint",
+        "sha256": "2fb3f5bf72420247f5a5fd75eb2519113d64f37d15a11a0f9dc0cf12651d62d3"
+      },
+      "checkpoint_clock": 23,
+      "filled_lots": 31,
+      "historical_bytes_equal": true,
+      "historical_sha256": "2fb3f5bf72420247f5a5fd75eb2519113d64f37d15a11a0f9dc0cf12651d62d3",
+      "matching_result_payloads": true,
+      "prefix_draws": 4,
+      "suffix_callbacks": 16,
+      "terminal_nav": 20000,
+      "total_draws": 10
+    },
+    "total_distinct_case_ids_each": 1356
+  },
+  "guide": {
+    "path": "upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md",
+    "sha256": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e"
+  },
+  "peer": {
+    "joint_143": "17e890f36e019fa13d68bc39f0e416d70a210f1a",
+    "producer_expiry_adoption": "PENDING_Q121_REVIEW_AND_INTEGRATION",
+    "q121": "68451fe464bba1842fc6cabd41b56edf6cf54873",
+    "register": {
+      "path": "../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-review-register-143-expiry.json",
+      "sha256": "9de9f98b330efa1881d30b2ad74589272ac8e6c49c2d4f1fea7a6c999615c34c"
+    },
+    "ri": "920739c4eeff0f4dd25685509476fe644b1cf81f"
+  },
+  "reviewer_scope": {
+    "current_example_matches": {
+      "OMA:VAL-05": [
+        "tests/q12116/test_final_causal_controls.py::test_seeded_execution_stream_survives_unseen_suffix_and_interleaved_continuation"
+      ]
+    },
+    "exact_matches_after": 147,
+    "formal_review": {
+      "candidate": "4b5be4da5fd9b612eb0823a5a7d572475fa09432",
+      "elf_sha256": "32a79110a59a8823172e1a389524f24b51f1175699d6fda2be0ca29410c15564",
+      "gate": "REQUIRES_AUTHORIZED_INDEPENDENT_REVIEWER",
+      "receipt": null,
+      "reviewer": null
+    },
+    "open_authority_rows": 23,
+    "previous_exact_matches": 147,
+    "remaining": "Representative whole public WFO envelope, full BAR1M and formal independent review retain their recorded owner gates."
+  },
+  "schema": "quantbt.oma.current-lifecycle-rng.v1",
+  "scopes": [
+    {
+      "clocks": "Committed fill economic 10, client receipt 12. Reused endpoint compares with fresh controls in each same-scope cycle.",
+      "guide": [
+        "OMA:VAL-05",
+        "OMA:VAL-07"
+      ],
+      "local_exit": "32 cycles per role, committed fill and 19,500 quote/5 base retained on callback exception; staged command 9000 stays unpublished. Grouped STP/FOK releases the maker hold. Five sampled descriptors at all cycle points.",
+      "owner": "Q121 callback and native event ownership. Endpoint/WFO owns reset and prepare. OMA owns fixture.",
+      "route": "QuantBTEndpoint.event_driven audit strategy and grouped package orders",
+      "symbols": [
+        "tests/algorithms_q12110/test_q12110_public.py::ReceivedBalances",
+        "src/quantbt/endpoint.py::QuantBTEndpoint"
+      ]
+    },
+    {
+      "clocks": "Checkpoint at 23. Append and restore preserve all later callbacks, fill clocks and terminal money on the named synthetic run.",
+      "guide": [
+        "OMA:VAL-05",
+        "OMA:SDK-16"
+      ],
+      "local_exit": "Source-captured packet has the same SHA as the historical packet. Both installed roles reopen the exact bytes. Independent recurrence validates 4 prefix draws, 10 total draws and 31 lots.",
+      "owner": "Q121 native stream, caller checkpoint and seed evolution. OMA owns replay fixture.",
+      "route": "NativeFinancialStreamSessionV2 warm append and seeded cold restore",
+      "symbols": [
+        "src/quantbt/backends/financial_stream_adapter.py::NativeFinancialStreamSessionV2",
+        "tests/q12116/final_causal_fixtures.py::rng_plan"
+      ]
+    }
+  ],
+  "status": "EXACT_SCOPED_W3_WITNESSES_PASS_MANDATORY_AUTHORITY_OPEN",
+  "utc": "2026-12-01T16:50:58.557773+00:00"
+}
