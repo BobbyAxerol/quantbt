@@ -71518,6 +71518,20 @@ steps remain open. Zero independent looks. Cleanup reverified
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-135-phase1-controls.json) ·
 [Prior /135 register](../docs/upgrades/ri/ri-full-closure-p12-review-register-135-modeled-terminal-owner-receipts.json)
 
+<a id="ri-full-closure-p01-handoff-modeled-working-orders-136"></a>
+**Phase 1 /136 modeled working-order handoff.** Steps 1–5 verify
+Q121 `b6454b9` on exact /135. The 226-entry seal covers ordinary
+modeled spot/linear working orders, hold and matcher residual,
+amend/cancel clocks and ordered client receipts. Six focused cases,
+647 installed cases and four cold restores are sealed. The
+predecessor native wheel refuses the new capability. `48eab26`
+adds regression tooling on the same financial source. Q121 owns
+producer and checkpoint authority. OMA owns its policy controls.
+RI owns the next custody and installed checks. The shared plan
+preview stays clean. RI rehashes 207 inputs with zero scratch.
+[Owner verification](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-working-orders-136.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-working-orders-136.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
