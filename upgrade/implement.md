@@ -71249,6 +71249,21 @@ RI rehashes 100 pins with zero scratch.
 [Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-action-fx-conversion-134.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-action-fx-conversion-134.json)
 
+<a id="ri-full-closure-p12-oma-fixed-reactive-cost-readback-134"></a>
+**Phase 9/12 OMA fixed public reactive WFO readback.** Steps 38–39
+and 56–57 authenticate OMA `2f036cd` on its
+existing /122 composition. Six public routes, four installed
+processes and 48 fresh/reused stage references reconcile exact
+outputs, counters and fold/account clocks. Mode 5 is full-sample
+calibration. The Mode 4 batch first and prepared-repeat process
+CPU medians reproduce from raw clocks. OMA and Endpoint/WFO own
+representative matched cost and the fine route. RI owns consumer
+scope. Full performance, portable WFO, original policy and
+independent review stay open. Cleanup rehashes 95 pins with zero
+scratch. The earlier OMA and RI harness failures are retained.
+[Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-fixed-reactive-cost-readback-134.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-fixed-reactive-cost-readback-134.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
