@@ -1,5 +1,10 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Native predeclared report lineage /141
+
+The /141 pair qualifies individual registered incremental and cumulative reports and corrective lineage. The cold pooled-cross case crosses two detached boundaries. General execution and outcome remain open.
+[Report](NATIVE_PREDECLARED_REPORT_LINEAGE_REPORT.md) and [result](native_predeclared_report_lineage_result.json).
+
 ## Native predeclared market and recorded inputs /140
 
 The /140 pair qualifies predeclared modeled quotes and original incremental recorded fills through owner changes, including a market-only prefix and a cut between settlement and client receipt. General execution and outcome remain open.

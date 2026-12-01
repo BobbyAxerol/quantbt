@@ -8930,7 +8930,7 @@
     "whole_native_general_margin_complete": false,
     "whole_requested_program_complete": false
   },
-  "current_scope_head": "native_predeclared_market_reports",
+  "current_scope_head": "native_predeclared_report_lineage",
   "declared_limitations": [
     {
       "bounded_modeled_profiles_retained": true,
@@ -12575,6 +12575,29 @@
     "result": "docs/upgrades/q121-16/imported_direct_corrections_result.json",
     "result_sha256": "59de4f815277eda1d86019bca0cdd67ac6b088451c49d8cb22e856e948a98721",
     "scope": "SCOPED_IMPORTED_DIRECT_CORRECTIONS_PASS",
+    "scratch_cleanup_complete": true,
+    "sdist_wheel_qualification": "BYTE_IDENTICAL_WITH_FRESH_INSTALL_VERIFICATION"
+  },
+  "native_predeclared_report_lineage": {
+    "affected_rows": [
+      "R1",
+      "R2",
+      "R2B",
+      "R3",
+      "R4",
+      "R5",
+      "R8",
+      "R10"
+    ],
+    "checkpoint_restore_count": 2,
+    "ci_release": false,
+    "core_wheel_reused": false,
+    "direct_wheel_cases": 699,
+    "general_complete": false,
+    "report": "docs/upgrades/q121-16/NATIVE_PREDECLARED_REPORT_LINEAGE_REPORT.md",
+    "result": "docs/upgrades/q121-16/native_predeclared_report_lineage_result.json",
+    "result_sha256": "c09c91ddfc03c7bf31712db331f22eb094a0eb62f28370fb3d6a2c4f4ce6eee0",
+    "scope": "SCOPED_NATIVE_PREDECLARED_REPORT_LINEAGE_PASS",
     "scratch_cleanup_complete": true,
     "sdist_wheel_qualification": "BYTE_IDENTICAL_WITH_FRESH_INSTALL_VERIFICATION"
   },

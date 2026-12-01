@@ -31,6 +31,13 @@ These controls cover quote opportunities and original recorded fills.
 Future depth checkpoints and revised reports retain their other restore
 requirements.
 
+The /141 audited recorded stream also carries registered cumulative
+confirmations and corrections to earlier linear fills. The immutable
+working snapshot provides reserve state and the correction journal.
+Transfer keeps the original report and financial operation identities.
+Grouped or batched corrections registered beyond the cutoff still need
+their own detached authority.
+
 A submitted placement whose original exchange-arrival event is still
 pending can transfer before its first order report. The successor keeps
 the submitted phase, command terms and due time. Its original

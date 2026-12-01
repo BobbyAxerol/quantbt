@@ -914,3 +914,9 @@ R1, R2, R2B, R3, R4, R5, R8 and R10 advance for sealed predeclared client submis
 
 R1, R2, R2B, R3, R4, R5, R8 and R10 advance for sealed predeclared modeled quotes and original incremental recorded fills. Both margin laws reconcile modeled capacity and recorded fees against the uninterrupted owner. General qualification remains open.
 [Report](NATIVE_PREDECLARED_MARKET_REPORTS_REPORT.md) and [result](native_predeclared_market_reports_result.json).
+
+
+### Native predeclared report lineage /141
+
+R1, R2, R2B, R3, R4, R5, R8 and R10 advance for native recorded single reports, including cumulative confirmations, correction lineage and exact registered retries. Both margin laws reconcile fees, reserves and delayed client receipts. General qualification remains open.
+[Report](NATIVE_PREDECLARED_REPORT_LINEAGE_REPORT.md) and [result](native_predeclared_report_lineage_result.json).

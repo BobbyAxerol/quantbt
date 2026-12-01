@@ -73,6 +73,24 @@ def _scheduled_row(row):
             and ((row[1] is None and row[2] is None) or (type(row[1]) is int and type(row[2]) is int)))
 
 
+def _scheduled_recorded_reports(bundle, closing):
+    from .order_recorded import OrderExecutionRecordedReport, OrderExecutionRecordedRestatementV2
+
+    owners = {}
+    for row in bundle.recorded_reports:
+        if type(row) not in (OrderExecutionRecordedReport, OrderExecutionRecordedRestatementV2) or row.available_at <= closing:
+            continue
+        fact = row.operation
+        if fact is None and row.mode == 'cumulative':
+            owners[row.event_id] = row.order_id, None
+        else:
+            if fact is not None and fact.kind == 'correction':
+                fact = fact.replacement
+            if fact is not None and fact.kind == 'position_fill':
+                owners[row.event_id] = row.order_id, fact.payload[0]
+    return owners
+
+
 def read_order_feedback(result, request, roster=None):
     native = result.native
     reader = getattr(native, 'financial_working_order_handoff_v1', None)
@@ -180,17 +198,13 @@ def validate_pending_order_receipts(segment, packet, predecessor, source):
     if segment.predeclared_order_ids:
         original = {row.event_id: row.command for row in source.component.order_bundle.scheduled_commands
                     if row.received_at > closing}
-        from .order_recorded import recorded_fill_rows
-        recorded = {(row.event_id, row.order_id, row.operation.payload[0])
-                    for row in recorded_fill_rows(source.component.order_bundle.recorded_reports)
-                    if row.available_at > closing and row.report_revision == 0 and row.operation is not None
-                    and row.operation.kind == 'position_fill'}
+        recorded = _scheduled_recorded_reports(source.component.order_bundle, closing)
         owners = set()
         for event, order, account in packet.scheduled:
             if event >= 1 << 56:
                 continue
             command = original.get(event)
-            if ((event, order, account) in prior_scheduled or (event, order, account) in recorded
+            if ((event, order, account) in prior_scheduled or recorded.get(event) in ((order, account), (order, None))
                     or command is not None and command.order_id == order
                     and (command.action != 'place' or command.account == account)):
                 owners.add(order)

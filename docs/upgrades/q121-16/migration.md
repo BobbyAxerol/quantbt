@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native predeclared report lineage /141
+
+Use paired /141 core and native wheels for inherited individual recorded corrections and cumulative confirmations. Omit the reports already registered and carried by the imported prefix. The successor schedules them at their original availability even when the execution being corrected precedes the cutoff.
+[Report](NATIVE_PREDECLARED_REPORT_LINEAGE_REPORT.md) and [result](native_predeclared_report_lineage_result.json).
+
 ## Native predeclared market and recorded inputs /140
 
 Use the paired /140 core and native wheels for inherited modeled quotes and original incremental recorded fills. Export the audited prefix at its completed observed cutoff. Omit any quote or report already registered and carried by that prefix. New suffix inputs use their own source identities.

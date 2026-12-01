@@ -3,10 +3,10 @@ use crate::{
     account::{carry::*, native_currency::*},
     checkpoint_codec,
     orders::{IndexOrderState, execution_v1::*,
-        lifecycle_v1::{ExecutionValueV1, LifecycleV1, PendingActionV1, ReportAdmissionV1, ReportModeV1}},
+        lifecycle_v1::{ExecutionReportV1, ExecutionValueV1, LifecycleV1, PendingActionV1, ReportAdmissionV1, ReportModeV1}},
     session::causal_clock::EventTimesV1,
 };
-use quantbt_domain::ids::{ExternalOrderId, SymbolId, TimestampNs};
+use quantbt_domain::ids::{AccountId, ExternalOrderId, SymbolId, TimestampNs};
 use std::collections::{BTreeMap, BTreeSet};
 
 const MAX_BYTES: usize = 2 * 1024 * 1024;
@@ -33,9 +33,37 @@ fn future_order(event: &CarryEventV1) -> Option<u64> {
 
 fn scheduled_input(event: &CarryEventV1) -> bool {
     matches!(event.action, CarryActionV1::Order(OrderActionV1::Submit(_) | OrderActionV1::Opportunity(_)
-        | OrderActionV1::ObservedReport {
-            admission: ReportAdmissionV1::Original, operation: Some(_), ..
-        }))
+        | OrderActionV1::ObservedReport { .. }))
+}
+
+fn valid_scheduled_report(
+    row: &CarryEventV1, report: &ExecutionReportV1, admission: ReportAdmissionV1,
+    op: Option<&FinancialOperationV1>, mode: Option<ReportModeV1>, account: AccountId,
+) -> bool {
+    if report.economic_ordinal.is_some()
+        || (row.economic_at, row.available_at, row.received_at)
+            != (report.times.economic.0, report.times.available.0, report.times.received.0)
+        || op.is_some_and(|op| (op.economic_at, op.available_at) != (row.economic_at, row.available_at))
+    {
+        return false;
+    }
+    let value_mode = match report.value {
+        ExecutionValueV1::Incremental { .. } => ReportModeV1::Incremental,
+        ExecutionValueV1::Cumulative { .. } => ReportModeV1::Cumulative,
+    };
+    if mode != Some(value_mode) {
+        return false;
+    }
+    match (admission, op.map(|op| &op.kind)) {
+        (ReportAdmissionV1::Original, Some(FinancialOperationKindV1::PositionFill { account: owner, .. })) =>
+            report.revision.0 == 0 && report.value.quantity() > 0 && *owner == account,
+        (ReportAdmissionV1::Original, None) => report.revision.0 == 0 && value_mode == ReportModeV1::Cumulative,
+        (ReportAdmissionV1::AuthorizedCorrection { .. } | ReportAdmissionV1::AuthorizedCumulativeRestatement { .. },
+            Some(FinancialOperationKindV1::Correction { replacement, .. })) =>
+            report.revision.0 > 0 && matches!(replacement.kind,
+                FinancialOperationKindV1::PositionFill { account: owner, .. } if owner == account),
+        _ => false,
+    }
 }
 
 impl WorkingOrderHandoffV1 {
@@ -123,9 +151,11 @@ impl WorkingOrderHandoffV1 {
         for event in &self.scheduled {
             match &event.action {
                 CarryActionV1::Order(OrderActionV1::Opportunity(row)) => { liquidity.insert(row.liquidity_id); }
-                CarryActionV1::Order(OrderActionV1::ObservedReport { report, operation: Some(op), .. }) => {
+                CarryActionV1::Order(OrderActionV1::ObservedReport { report, operation, .. }) => {
                     reports.insert((report.order.0, report.id.0));
-                    money.insert(op.operation_id);
+                    if let Some(op) = operation {
+                        money.insert(op.operation_id);
+                    }
                 }
                 _ => continue,
             }
@@ -236,8 +266,8 @@ impl WorkingOrderHandoffV1 {
         let owners = self.order_owners();
         let mut future_commands = BTreeSet::new();
         let mut future_slots = BTreeSet::new();
-        let mut future_reports = BTreeSet::new();
-        let mut future_money = BTreeSet::new();
+        let mut future_reports = BTreeMap::new();
+        let mut future_money = BTreeMap::new();
         for row in &self.scheduled {
             if !events.insert(row.event_id) || !row.fees.is_empty() {
                 return Err(invalid());
@@ -274,17 +304,19 @@ impl WorkingOrderHandoffV1 {
                     CarryActionV1::Order(OrderActionV1::Opportunity(quote))
                         if modeled && matches!(quote.side, -1 | 1) && quote.lots >= 0
                             && quote.price_ticks > 0 && quote.maximum_age_ns >= 0 => {}
-                    CarryActionV1::Order(OrderActionV1::ObservedReport { report, operation: Some(op), .. })
-                        if !modeled && self.report_mode() == Some(ReportModeV1::Incremental)
-                            && report.revision.0 == 0 && report.economic_ordinal.is_none()
-                            && matches!(report.value, ExecutionValueV1::Incremental { quantity, .. } if quantity > 0)
-                            && (row.economic_at, row.available_at, row.received_at)
-                                == (report.times.economic.0, report.times.available.0, report.times.received.0)
-                            && (op.economic_at, op.available_at) == (row.economic_at, row.available_at)
-                            && matches!(&op.kind, FinancialOperationKindV1::PositionFill { account, .. }
-                                if owners.get(&report.order.0) == Some(account))
-                            && future_reports.insert((report.order.0, report.id.0))
-                            && future_money.insert(op.operation_id) => {}
+                    CarryActionV1::Order(OrderActionV1::ObservedReport { report, admission, operation }) if !modeled => {
+                        let account = owners.get(&report.order.0).copied().ok_or_else(invalid)?;
+                        let key = (report.order.0, report.id.0);
+                        let facts = (report, admission, operation);
+                        if !valid_scheduled_report(row, report, *admission, operation.as_ref(), self.report_mode(), account)
+                            || future_reports.insert(key, facts).is_some_and(|previous| previous != facts)
+                            || operation.as_ref().is_some_and(|op| {
+                                future_money.insert(op.operation_id, key).is_some_and(|previous| previous != key)
+                            })
+                        {
+                            return Err(invalid());
+                        }
+                    }
                     _ => return Err(invalid()),
                 }
                 continue;

@@ -1,5 +1,10 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native predeclared report lineage /141
+
+Rust V6 carries predeclared cumulative confirmations, linear fills and authorized single corrections or restatements through audited recorded owners. Both margin laws keep receipt clocks, fees and native cash.
+[Report](NATIVE_PREDECLARED_REPORT_LINEAGE_REPORT.md) and [result](native_predeclared_report_lineage_result.json).
+
 ## Native predeclared market and recorded inputs /140
 
 Rust V6 carries registered modeled quotes and original incremental recorded fills through a detached owner cutoff. The matched fill clock, cash ledger and delayed client receipts agree with the uninterrupted controls.
