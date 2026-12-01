@@ -62011,9 +62011,12 @@ was rebound to its sealed repository copy.
 The next scope passed 1,031 source cases and two exact predecessor checks
 for the negotiated non-atomic package and grouped STP route. Its shortfall
 preserved the other account's hold and capacity for the later order.
-Internal allocation, joined amend/close sequencing, downstream readback
-and installed parity remain open before exit.
-[Package and STP receipt](../docs/upgrades/oma/oma-09-package-stp-source.json)
+Separate witnesses passed for effective amendment ordering and cold
+continuation with the package arrival pending, bringing the affected
+source roster to 1,057. Internal allocation, joined position-close
+sequencing, downstream readback and installed parity remain open.
+[Package and STP receipt](../docs/upgrades/oma/oma-09-package-stp-source.json) ·
+[Amend and restore](../docs/upgrades/oma/oma-09-package-stp-continuation-source.json)
 
 **Charts / Researcher Output.** Package graph and scoped cash, reserve, completed legs,
 working commitments and unresolved settlement with reproducible time basis.

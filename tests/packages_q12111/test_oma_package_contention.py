@@ -173,3 +173,73 @@ def test_atomic_package_stp_refuses_before_resource_mutation_at_both_boundaries(
         replace(value.order_bundle, package_bundle=atomic)
     object.__setattr__(value.order_bundle, "package_bundle", atomic)
     assert_raw_guard(value, match=error)
+
+
+@pytest.mark.parametrize("amend_latency,maker_hold", [(0, 2), (2, 0)])
+def test_package_stp_sees_maker_amend_only_after_its_effective_clock(amend_latency, maker_hold):
+    from tests.liquidity_q12109.test_public_depth import fills, place
+
+    value = grouped_package(3)
+    bundle = value.order_bundle
+    original = bundle.package_bundle
+    plan, = original.plans
+    package = replace(original, plans=(replace(plan, starts_at=4),))
+    maker, _ = bundle.scheduled_commands
+    amendment = place(
+        15, 3, action="amend", order_id=10, revision_id=2,
+        demand_unit="lots", demand_count=2, price_ticks=103,
+    )
+    profile = replace(bundle.profile, amend_latency_ns=amend_latency)
+    result = run(replace(value, order_bundle=replace(
+        bundle, package_bundle=package, scheduled_commands=(maker, amendment),
+        profile=profile,
+    )))
+
+    assert fills(result) == [(20_000, 100, 2), (20_000, 102, 3)]
+    assert balances(result)[(0, 1)][:2] == (2 - maker_hold, maker_hold)
+    assert balances(result)[(1, 0)][:2] == (19_494, 0)
+    history = reports(result)
+    closed = [row for row in history if row["reason"] == "STP_CANCEL_MAKER"]
+    amended = [row for row in history if row["order_id"] == 10 and row["report_kind"] == 9]
+    if amend_latency == 0:
+        assert [row["economic_at"] for row in amended] == [3]
+        assert not closed
+    else:
+        assert not amended
+        assert [row["economic_at"] for row in closed] == [4]
+
+
+def test_grouped_package_restores_pending_arrival_with_the_original_hold():
+    from hashlib import sha256
+
+    from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
+    from quantbt.core.carry import CarryBundle
+    from tests.accounting_q12104.test_oma_fixed_valuation import audited
+    from tests.liquidity_q12109.test_public_depth import fills
+    from tests.q12116.test_physical_action_durable_receipts import _advance
+
+    value = grouped_package(3)
+    bundle = value.order_bundle
+    maker, _ = bundle.scheduled_commands
+    profile = replace(bundle.profile, submit_latency_ns=1)
+    full = replace(value, carry_bundle=CarryBundle(()), order_bundle=replace(bundle, profile=profile))
+    prefix = replace(full, as_of=3, order_bundle=replace(full.order_bundle, scheduled_commands=(maker,)))
+    root = FinancialExecutionRequestV1(financial=audited(prefix))
+    appended = FinancialExecutionRequestV1(financial=audited(full))
+    with NativeFinancialStreamSessionV2(root) as stream:
+        _advance(stream)
+        checkpoint = stream.checkpoint(caller_schema="oma.package-stp.v1", caller_state=b"held")
+
+    restored, state = NativeFinancialStreamSessionV2.restore(
+        root, checkpoint, expected_sha256=sha256(checkpoint).hexdigest(), caller_schema="oma.package-stp.v1",
+    )
+    with restored:
+        assert state == b"held"
+        restored.append(appended, expected_generation=0)
+        _advance(restored)
+        result = restored.result(finalize=True)
+    direct = run(full)
+    assert fills(result) == fills(direct) == [(20_000, 100, 2), (20_000, 102, 3)]
+    assert balances(result) == balances(direct)
+    assert balances(result)[(0, 1)][:2] == (2, 0)
+    assert [row["economic_at"] for row in reports(result) if row["reason"] == "STP_CANCEL_MAKER"] == [4]

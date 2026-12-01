@@ -1,0 +1,48 @@
+{
+  "admission": {
+    "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-10/admission.json",
+    "sha256": "6965b5f58dc8dc42d1d34c6838b3349c3b21a6f8865a950a55109077d50c76ea"
+  },
+  "base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "build_inputs_verified": 571,
+  "candidate_parent": "8e6fd4e865bf40281d395c32a9e4e8b57cde982d",
+  "cleanup": {
+    "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-10/cleanup.json",
+    "sha256": "477dae0e9756163a475f6ce72886c30568a18ba470315b6c51befb01dedee444"
+  },
+  "commands": {
+    "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-10/journal.jsonl",
+    "sha256": "bd65e75f5a04a809b3c170f4397a33d886973b118ec6ce97d601cb0021243ee2"
+  },
+  "inherited": {
+    "path": "docs/upgrades/oma/oma-09-package-stp-source.json",
+    "sha256": "8c3d5a421e056c2883405ce5de9d7ab54ef4e6ef9fa874d5a511128e759d3ee6"
+  },
+  "junit": {
+    "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-10/source.xml",
+    "sha256": "fc34c6f9d0c524eac47d7a05ee2d5dc1f56d8ecee4e1a40a3c749e0d970f3bfb"
+  },
+  "native": {
+    "elf_sha256": "dd4d91ace79c2a09cd96ddba90159b408192f4793bb067b1a3b80b812041fdad",
+    "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-7/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "e00c222127aeaa91da37fb5ce0e3e918c36a8640f07190c3ae064c45a930e643"
+  },
+  "phase": "OMA-09",
+  "roster": {
+    "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-10/nodes.json",
+    "sha256": "765919979c60680d6020e11e15df0593923554cc316429d257129d8e2d731d36"
+  },
+  "schema": "quantbt.oma.package_stp_continuation_source.v1",
+  "scope": "Package/STP maker effective amendment and cold restore before arrival",
+  "source_count": 1057,
+  "status": "PASS_SOURCE_SCOPED",
+  "tested_delta": {
+    "path": "tests/packages_q12111/test_oma_package_contention.py",
+    "sha256": "73cb1e0317bdb4e56eca02736c4565d2a7d28788eaf23174aafc57fb45332d7f"
+  },
+  "witnesses": [
+    "tests/packages_q12111/test_oma_package_contention.py::test_package_stp_sees_maker_amend_only_after_its_effective_clock[0-2]",
+    "tests/packages_q12111/test_oma_package_contention.py::test_package_stp_sees_maker_amend_only_after_its_effective_clock[2-0]",
+    "tests/packages_q12111/test_oma_package_contention.py::test_grouped_package_restores_pending_arrival_with_the_original_hold"
+  ]
+}

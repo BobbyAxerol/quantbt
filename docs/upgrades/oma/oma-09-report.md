@@ -126,3 +126,20 @@ before owner construction. Both original and corrected receipts remain.
 
 Joined effective amendments and close sequencing, the internal quote-cap
 case and installed phase parity remain open.
+
+A joined amendment control moved the maker beyond the taker's limit before
+or after package arrival. When the amend took effect at 3, the maker kept
+two reserved lots and the package filled at 4 without an STP cancellation.
+When the amend was still in flight at 4, the original maker price applied.
+STP canceled it and released both lots before the later amendment could
+take effect. The package filled the same external 2 at 100 and 3 at 102 in
+both arms. The independent accounts and committed cash reconciled.
+
+The cold-restore case took the checkpoint at 3 with the maker admitted and
+the package arrival still pending. It appended the same allowed suffix
+after restore and reproduced the fresh run's fills, balance counts and
+maker cancellation at 4. The final source run passed 1,057 cases,
+including the existing ordinary margin chronology, with the unchanged
+STP native artifact. The joined position-close and portfolio allocation
+controls, downstream readback and the phase installed exit remain open.
+[Amend, restore and cleanup evidence](oma-09-package-stp-continuation-source.json)
