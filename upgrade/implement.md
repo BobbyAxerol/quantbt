@@ -60456,6 +60456,17 @@ The broader operational phase remains open and is included in the
 Q121 and RI retain ownership of their active lanes, shared resources and evidence.
 [Prior cleanup receipts](../docs/upgrades/oma/oma-06-08-goal-closeout.json)
 
+**Five-phase goal inventory (2026-12-01 UTC).** Verified 44 lane cleanup receipts
+against current scratch absence, including matching hashes for the 37 recorded
+at the previous audit. The named runtime, install and build scratch is absent.
+The only remaining named scratch root contains the registered detached OMA-12
+source at `e1842fa`. Keep it in custody for candidate work and final recovery
+verification. Retained lane files occupy 84,729,856 allocated bytes excluding
+the checkout, counted once per device and inode. Audit-time free capacity was
+13,590,593,536 bytes and 5,621,254 inodes. The audit removed no additional
+paths and records the observed deltas separately for each lane.
+[Goal resource inventory](../docs/upgrades/oma/oma-09-12-resource-recovery.json)
+
 **Goal.** Recover provably unused workspace resources while retaining
 source and the evidence and tooling needed by the three worktrees.
 
@@ -62377,6 +62388,15 @@ RI verified the scoped rollback and reader evidence from sealed records.
 [Mode 4 receipt](../docs/upgrades/oma/oma-12-mode4-cold-cost.json) ·
 [RI rollback readback](../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-checkpoint-rollback-readback-130.md) ·
 [RI reader readback](../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-reader-cost-readback-130.md)
+
+**Successor overlap at resource audit.** Q121 `cb51755` with the in-progress
+business acknowledgement work intersects OMA in maintenance risk, the
+capability allowlist and native order business response and outcome types.
+Q121 owns typed amend responses and the native acknowledgement clock. OMA
+owns its campaign, package, STP and partial-risk witnesses. For a later
+approved pin, rerun delayed and amended acknowledgement, capability refusal,
+partial close and deficit, checkpoint restore and RI cutoff readback. Keep
+the composition ledger for the reviewed, approved OMA-12 tuple.
 
 **Execution Admission.** The
 [goal package](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)
