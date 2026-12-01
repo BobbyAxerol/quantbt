@@ -71648,6 +71648,20 @@ are open.
 [Numeric policy report](../docs/upgrades/ri/ri-full-closure-p04-ordered-physical-depth-numeric-mode-137.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p04-ordered-physical-depth-numeric-mode-137.json)
 
+<a id="ri-full-closure-p01-handoff-native-pending-arrival-138"></a>
+**Phase 1 /138 pending exchange arrival handoff.** Steps 1–5 verify
+Q121 `fac95c0` on /137 `fb8e8ba`. The 89-entry seal has three changed
+Rust paths and unchanged core artifacts. The producer has 663 installed
+cases, two new cold restores and four compatible /137 restores. RI
+authenticates both opaque checkpoint digests and the retained refusal
+for future predeclared inputs. Q121 owns arrival scheduling, transport
+and actual economics. RI owns consumer admission and custody. OMA keeps
+its pin. Q121's in-flight `scheduling.rs` needs cross-owner validation
+on integration. The shared Q121/RI plan preview is clean. RI rehashes
+90 inputs with zero scratch and no new executions or looks.
+[Owner verification](../docs/upgrades/ri/ri-full-closure-p01-handoff-native-pending-arrival-138.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-native-pending-arrival-138.json)
+
 **Phase 1 parallel handoff refresh.** Compared commit messages, working
 diffs, detailed guides and unified plans at Q121 `/137` `fb8e8ba`, RI
 `7bc2420` and OMA `0431672`. Q121 and RI have zero textual conflicts.
