@@ -70351,6 +70351,19 @@ RI rechecks 17 local pins with zero scratch, original
 payload reads or independent looks.
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-123.json)
 
+<a id="ri-full-closure-p12-installed-detached-correction-123"></a>
+**Phase 12 /123 installed detached correction.** Steps 56–57 qualify
+125e107d7c12 on authenticated producer 401a5ab. Each source
+and offline wheel role passes 238 readers, with all 47 fixtures and
+calibration streams unchanged. Both wheels match. Sixteen native/core
+pairings reproduce the scoped correction capability and refusal
+behavior before dispatch. The Q121 expiry-component authority gate
+retains 48 failures across all roles and 12 current/predecessor
+omissions. Cleanup rechecks 167 hashes, reclaims 769,232,896
+observed tmpfs bytes and leaves zero scratch.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-detached-correction-123.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-detached-correction-123.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
