@@ -75888,6 +75888,26 @@ RI-F looks. Full owner gates stay recorded below.
 [Review register](../docs/upgrades/ri/ri-full-closure-p12-review-register-145-native-lifecycle.json) ·
 [Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
 
+<a id="ri-convergence-handoff-v12"></a>
+**RI V1.2 convergence handoff.** All twelve tracks keep the guide scope.
+Reader `a4d7722` and the Step 58 matrix are frozen for handoff. Q121
+`2a6508f` and joint `e76a513` bind the prior /145 receipts. The local /147
+convergence builds on `7991eb3` with Q121 `fdefea7`, OMA runtime `4b5be4d`
+and the RI reader. Test-only follow-up `22545c7` retains the runtime
+bytes. The direct and rebuilt roles cover the admitted joint cases and
+predecessor restores. Both merge steps and runtime results have pinned
+evidence.
+
+For the final merged SHA, Q121 owns native and receipt authority, OMA
+owns opt-in policy and feedback, and RI/APF owns reader acceptance.
+Rerun late receipt cutoffs, signed native cash, membership and archive
+checks with the final artifacts and declared roles. Preserve all 29 open
+owner signoffs, RI-10 `PLAN_ONLY`, RI-F at zero looks and the original
+custody gaps. Shared CI remains gated by exact-candidate acceptance and
+the recorded prechecks.
+[RI convergence handoff](../docs/upgrades/ri/RI_CONVERGENCE_HANDOFF.md) ·
+[Detailed RI guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
