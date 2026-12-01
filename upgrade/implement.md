@@ -62595,6 +62595,28 @@ observed free bytes. Venue-profile authority and reviewer acceptance remain
 open.
 [Joined hedge, cash and timing evidence](../docs/upgrades/oma/oma-12-int06-joined-hedge.json)
 
+**INT-06 and VAL-05 cold restore.** The base and quote fee arms restore
+at cutoffs 23 and 24 on the three exact roles. Each restore retains three
+inherited fills and executes one replacement fill. A changed booked
+funding event is refused atomically. The matched uninterrupted stream
+agrees with the cold stream, including raw ordinals. Funding and cancel
+reach the client at 26 once each by report identity. The funding receipt
+changes known quote cash by 20,000 counts. The endpoint comparison retains
+its three different absolute terminal ordinals and checks unchanged
+relative order, remaining order fields and audited economics. Record the
+three nonpasses and preserve all checkpoints. Host cleanup verified 111
+paths and observed 141,623,296 bytes freed.
+[Joined checkpoint and client report receipt](../docs/upgrades/oma/oma-12-int06-cold-restore.json)
+
+Q121 `01851b6` adds the opt-in terminal-receipt handoff for a distinct native
+owner. Its changed transport and stream identity intersect the OMA
+checkpoint and receipt contracts. Q121 owns the handoff authority, OMA owns
+the modeled package restoration witness, and RI owns signed cutoff
+readback. Test same-owner restore, pending receipts across a new owner,
+fee currency and known cash, then verify RI cutoff on any separately
+approved composition.
+[Q121 terminal owner handoff](../../../../docs/upgrades/q121-16/MODELED_TERMINAL_HANDOFF_REPORT.md)
+
 **Execution Admission.** The
 [goal package](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)
 authorizes the exact, local isolated integration recipe, deliverables and budget.

@@ -508,6 +508,38 @@ doubles the booked payment. The first harness run queried the wrong audit
 section and is retained with its cleanup receipt. The accepted run uses
 the registered entitlement section. Cleanup verified 49 protected paths
 and observed 141,623,296 bytes and 3,577 inodes returned. This is scoped
-synthetic evidence for INT-06. Durable continuation of this exact fixture,
-venue authority and independent review retain their own scope.
+synthetic evidence for INT-06. Venue authority and independent review retain
+their own scope.
 [Joined trace, literal oracle and cleanup](oma-12-int06-joined-hedge.json)
+
+## INT-06 cold restore and observed client receipts
+
+Both fee arms resume from sealed cutoffs 23 and 24 on each of the three
+exact roles. The 12 restores retain three original fills and execute only
+the replacement suffix fill. Checkpoint bytes match across artifact roles
+for each case. A changed already-booked funding event receives a typed
+external-event refusal without advancing the restored owner. The resumed
+account, audit pages, raw order ordinals and client callback snapshots
+match the uninterrupted stream on the same segmented schedule.
+
+The raw funding report retains source 21,002 and the clocks 23/23/26. The
+account's client-known quote balance increases by 20,000 counts at that
+delivery. At the same receive clock, order 200,000 receives its separate
+cancel report with clocks 24/24/26. Each report appears once by identity.
+The cutoff-23 restore also delivers the stored late fill at 24.
+
+The direct endpoint and segmented stream give three different absolute
+terminal ordinals in the final order ledger. Their relative terminal order,
+other order fields, report clocks and audited cash, fees, funding and
+positions agree. The retained record includes all raw values. The native
+ordinal uses the dispatched-event count, and Q121 previously documented
+this transport-sensitive behavior on a different frozen hedge tuple.
+Any consumer requiring absolute cross-route ordinal equality still needs
+explicit authority for that comparison.
+
+Three restore-lane nonpasses are retained with their cleanup receipts.
+They record the raw ordinal divergence, harness error-label mismatch and
+two same-clock callbacks. Accepted cleanup verified 111 paths and observed
+141,623,296 bytes and 3,577 inodes returned.
+[Checkpoint, native report and ordinal evidence](oma-12-int06-cold-restore.json) ·
+[Prior Q121 ordinal scope](../q121-16/COMBINED_HEDGE_COLD_RECOVERY.md)
