@@ -71555,6 +71555,23 @@ Cleanup rehashes 182 inputs and leaves no scratch.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-working-orders-136.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-working-orders-136.json)
 
+<a id="ri-full-closure-p12-review-register-136-modeled-working-orders"></a>
+**Phase 12 /136 delivery register.** Step 58 binds the working-order
+producer, custody projection and exact installed consumer. The guide
+matrix contains 216 requirements, 281 receipts and 2,661 literal
+assertions. The binding rechecks all 47 definitions on the exact
+/136 source and core wheel. The installed tuple:
+`a7b995c02149`, 285 cases per role, 40 core/native
+pairs and 120 bare expiry findings. The tooling bridge preserves
+the producer source. Custody projects 543,853 paths.
+
+The 210 scoped and six unestablished rows retain their status.
+All 29 signoffs and ten RI-F bindings remain open. The original
+evidence owners and separate execution and delivery approvals stay
+in the plan. Zero independent looks. Cleanup rechecked 414 paths.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-136-modeled-working-orders.json) ·
+[Prior /135 register](../docs/upgrades/ri/ri-full-closure-p12-review-register-135-phase1-controls.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
@@ -71584,7 +71601,7 @@ axes. All 29 final-release signoffs are open. Approval of this sequence
 admits coordination and the scoped local work. The presently gated
 operations are submitted when their exact prerequisites are ready.
 [Current matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
-[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-135-phase1-controls.json)
+[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-136-modeled-working-orders.json)
 
 ##### Approval and evidence checkpoint
 

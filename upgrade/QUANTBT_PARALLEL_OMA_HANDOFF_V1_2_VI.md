@@ -4,6 +4,13 @@ Checkpoint Git ngày 01/12/2026 UTC. Bảng ghim source đã đối chiếu khi
 lập bàn giao. Khi tiếp nhận, kiểm lại HEAD, phần đang sửa, quyền ghi
 và các quyết định đổi pin với owner.
 
+Nghiệm thu RI bổ sung trên Q121 **/136** `b6454b9` gồm bộ ghép
+`a7b995c02149`, 285 ca mỗi vai trò và 40 cặp core/native. Q121 chốt
+working-order handoff cho ordinary modeled spot/linear. OMA tiếp tục
+dùng các pin nghiệm thu riêng ở bảng dưới. [Owner /136](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-working-orders-136.md) ·
+[Installed /136](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-working-orders-136.md) ·
+[Custody /136](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-136.md)
+
 ## 1. Worktree và lựa chọn nền
 
 | Chương trình | Nhánh và worktree | Checkpoint đã commit |
@@ -73,7 +80,7 @@ phát hành vẫn mở.
 | [11](implement.md#ri-full-closure-p11) | RI-F. Protocol đóng băng, tập dượt local, `cd65e5c` bảo toàn ledger qua authorization và booking. **0 lần xem, 0 lần đọc outcome độc lập.** [§7](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) | 10 binding, custodian, grant, operator, reviewer độc lập và duyệt một lần xem. |
 | [12](implement.md#ri-full-closure-p12) | RI-12. `ddae4d8` nghiệm thu /135 trên source, direct wheel và wheel dựng từ sdist, 281 ca mỗi vai trò và 38 cặp ingress core/native. `70ceeac` và `6dd6816` xác thực các lát cắt BAR1M, QuantBT comparator, cash cutoff và expiry OMA /122. [§12](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) · [§13](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) | Q121 còn adoption guard cho thành phần expiry. Ma trận RI /135 ghi 114 bare request được nhận khi thiếu authority. Còn candidate cuối, 29 signoff và phê duyệt CI, merge, phát hành. |
 
-Register Step 58 /135 có 216 yêu cầu, 278 receipts và 2.623 đối chiếu.
+Register Step 58 /136 có 216 yêu cầu, 281 receipts và 2.661 đối chiếu.
 Có 29 signoff phát hành còn mở. Trong 216 hàng, 210 có bằng chứng theo phạm vi, sáu hàng
 `NOT_ESTABLISHED` là `TAG-08`, `ALC-05`, `INT-02`, `INT-09`,
 `V11-01`, `V11-16`. `ACC-03`, `FWD-04` và `V11-27/28/30`
@@ -81,7 +88,7 @@ có lát cắt local và còn gate đầy đủ. Thứ tự đóng là originals
 từng workload thật cần chạy, usability và RI-F, rồi candidate và artifact
 cuối. Plan có [đề xuất 5 phase, 22 bước theo owner](implement.md#ri-owner-closure-22).
 Phần độc lập đủ điều kiện tiếp tục trong goal đã duyệt.
-[Step 58](../docs/upgrades/ri/ri-full-closure-p12-review-register-135-phase1-controls.json) ·
+[Step 58](../docs/upgrades/ri/ri-full-closure-p12-review-register-136-modeled-working-orders.json) ·
 [Projection custody](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-135.json) ·
 [RI-06 capture lineage](../docs/upgrades/ri/ri-full-closure-p06-q121-reactive-capture-lineage-readback-135.md) ·
 [Gate theo owner](implement.md#ri-full-closure-owner-decisions)
