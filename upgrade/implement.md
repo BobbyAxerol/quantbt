@@ -71300,6 +71300,18 @@ Cleanup rechecks 180 file pins and has zero scratch.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-action-fx-conversion-134.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-action-fx-conversion-134.json)
 
+<a id="ri-full-closure-p12-oma-installed-sdk-readback-134"></a>
+**Phase 10/12 OMA installed legacy SDK readback.** Steps 46–47
+and 56–57 verify `10b28fa` on the exact
+predecessor and both candidate wheels. Fifty live signatures, 571
+ordered exports and nine selected imports agree. Each role retains
+16 equivalent calls across two sizing routes, default and funded
+controls and four API forms. Native import, lower-bar reads and
+network work remain zero. Check 73 pins with zero scratch. Broader
+endpoint and independent review gates remain.
+[Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-installed-sdk-readback-134.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-installed-sdk-readback-134.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
