@@ -62079,8 +62079,10 @@ signed ledgers. Already-committed fills and obligations retain their provenance.
 <a id="oma-10"></a>
 #### OMA-10 — Risk actions, liquidation and terminal state
 
-**Status.** `APPROVED / WAITING_DEPENDENCIES`. Start after the OMA-09 exit and the
-applicable producer and profile gates pass.
+**Status.** `APPROVED / IN_PROGRESS` for the independent `/112` modeled ordinary
+lane. The [OMA-09 local handoff](../docs/upgrades/oma/oma-09-closeout.json) binds
+the applicable ledger and custody dependency. Exact venue channels retain their
+owner/profile gates. [Source binding and journal](../docs/upgrades/oma/oma-10-report.md)
 
 **Execution Admission.** The [five-phase goal](#oma-09-12-completion-goal) covers the
 scope in the [approval package](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md#goi-oma-10).
@@ -62125,6 +62127,16 @@ Use risk-action-specific and partial solvency checks.
 
 **Tests / Acceptance.** LIQ-01…08, INT-04/08, R1M-06…08, COR-07/08/13/14 and affected Q121
 maintenance, native output/fee boundary, funded history and restore controls.
+
+**Source checkpoint.** Explicit native maintenance IOC can match a funded
+four-lot slice when the theoretical ten-lot close exceeds available funds.
+The canonical matcher validates actual risk and fees. The partial fill leaves
+six lots and a 52.5 maintenance shortfall. The threshold, due funding,
+no-depth, unfunded-slice and two cold restore frontiers passed with the
+1,305-case OMA-09/10 source roster and two exact predecessor controls. The
+original funds refusal and cleanup receipts are retained. Multi-step cancel,
+joined haircut and liability work, and installed parity remain open.
+[Source receipt](../docs/upgrades/oma/oma-10-maintenance-actual-slice-source.json)
 
 **Charts / Researcher Output.** Risk-action timeline linking breach, channel, actual
 quantity, cash, debt, fees and terminal status under the chosen evidence class.

@@ -58,6 +58,14 @@ impl CarrySessionV1 {
         let (handle, old) = known.ok_or(FinancialErrorV1::InvalidInput(
             "admitted command lost order",
         ))?;
+        // A native maintenance IOC on the quote-opportunity route can attempt
+        // its actual slice when the whole-close cash bound cannot fit. The
+        // matcher previews this slice's risk, fees and spendability before commit.
+        let maintenance_quote_ioc = matches!(&command.kind, OrderCommandKindV1::Place(place)
+            if place.reduce_only && place.tif == OrderTimeInForceV1::Ioc)
+            && old.reservation_id.is_none()
+            && state.liquidity.is_none()
+            && self.maintenance_arrival_authority(event).is_some();
         let mut next = old.clone();
         let resolution = CommandResolutionV1 {
             command: CommandIdV1(command.command_id),
@@ -108,7 +116,10 @@ impl CarrySessionV1 {
                         Err(error) if super::risk::risk_price_rejection(&error) => Err(error),
                         Err(error) => return Err(error),
                     };
-                    if let Err(error) = risk {
+                    if let Err(error) = risk
+                        && !(maintenance_quote_ioc
+                            && matches!(error, FinancialErrorV1::InsufficientSpendable))
+                    {
                         reason = match error {
                             FinancialErrorV1::InvalidInput(message) => Some(message),
                             error => match business_error(&error) {
@@ -128,6 +139,11 @@ impl CarrySessionV1 {
                     if reason.is_none() {
                         prepared = Some((packet, count));
                     }
+                }
+                Err(FinancialErrorV1::InsufficientSpendable) if maintenance_quote_ioc => {
+                    next.reservation_id = None;
+                    let packet = self.prepare_order_financial(&[], FinancialAdmissionV1::ModelProposal)?;
+                    prepared = Some((packet, 0));
                 }
                 Err(error) => match business_error(&error) {
                     Some(value) => reason = Some(value),
