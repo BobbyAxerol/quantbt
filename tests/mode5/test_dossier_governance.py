@@ -3,6 +3,7 @@ from dataclasses import replace
 from hashlib import sha256
 import json
 import pickle
+import sys
 
 import pytest
 
@@ -256,6 +257,38 @@ def test_catalog_returned_values_do_not_mutate_snapshot(tmp_path):
     assert other["inventory"]["candidate_environment"] == [
         "candidate_environment/0", "candidate_environment/1"
     ]
+
+
+def test_catalog_detaches_an_admitted_deep_object_and_list_snapshot(tmp_path):
+    depth = 260
+    raw = b'{"nested":[' * depth + b'{"z":3,"a":17}' + b']}' * depth
+    path = tmp_path / "deep.json"
+    path.write_bytes(raw)
+    digest = sha256(raw).hexdigest()
+    source = Source("registered", str(path), digest, len(raw), AccessWitness(digest, "synthetic", 0, 1, 1))
+    policy = AccessPolicy("diagnostic-depth", ("synthetic",), (digest,), 1, "diagnostic")
+    catalog = EvidenceCatalog([source], policy)
+    root_ref = catalog.ref("registered")
+    leaf_pointer = "/nested/0" * depth
+
+    previous_limit = sys.getrecursionlimit()
+    try:
+        sys.setrecursionlimit(200)
+        root_copy = catalog.require_ref(root_ref)
+        child_copy = catalog.read("registered", "/nested/0")
+    finally:
+        sys.setrecursionlimit(previous_limit)
+
+    root_leaf, child_leaf = root_copy, child_copy
+    for _ in range(depth):
+        root_leaf = root_leaf["nested"][0]
+    for _ in range(depth - 1):
+        child_leaf = child_leaf["nested"][0]
+    assert list(root_leaf) == ["a", "z"] and root_leaf == child_leaf == {"a": 17, "z": 3}
+    root_leaf["a"] = 99
+    child_leaf["z"] = 100
+    assert catalog.read("registered", leaf_pointer) == {"a": 17, "z": 3}
+    catalog.verify_current()
 
 
 @pytest.mark.parametrize("change", ["channel", "reference", "schema", "budget", "deploy", "rng", "rights"])

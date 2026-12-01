@@ -71832,6 +71832,27 @@ Q121 /139 `2d4b436098eea48e48d3bdaf49b02c6c2c3acf48`.
 [Worktree inventory, ownership and conflict map](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md) ·
 [Session prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#oma-session-prompt)
 
+<a id="ri-full-closure-p09-catalog-deep-snapshot-fix-139"></a>
+**Phase 9 catalog depth source exit on /139.** Steps 41 and 45 repair
+detached snapshots for already admitted JSON. The prior recursive
+copy fails for list and object witnesses at depths 997–999. Accepted
+root and pointer copies now preserve content, order and isolation
+when the caller's recursion limit is reached. The normal path and
+the existing grant, digest, input limits, duplicate and pointer
+policies remain in effect. The focused regression fails on the
+previous source and all 152 affected source tests pass after the fix.
+Both 23-depth shape probes pass. The matched 1 MiB ordinary snapshot
+keeps exact bytes. Host cleanup rehashes 23 protected paths and
+leaves zero scratch in the two inventoried roots.
+
+RI owns diagnostic intake. Q121 /139 `2d4b436` owns native handoff,
+and OMA `e91b131` retains its own pins. The three-worktree review
+found disjoint source and fixture scopes. Carry this source fix into
+the next exact installed composition. General workload and downstream
+serializer scope remain open with their owners.
+[Source report](../docs/upgrades/ri/ri-full-closure-p09-catalog-deep-snapshot-fix-139.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-catalog-deep-snapshot-fix-139.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 

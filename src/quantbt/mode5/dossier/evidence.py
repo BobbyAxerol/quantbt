@@ -50,6 +50,32 @@ def _detach_json(value):
     return value
 
 
+def _detach_deep_json(value):
+    if type(value) not in (dict, list):
+        return value
+
+    def entries(container):
+        return iter(container.items()) if type(container) is dict else enumerate(container)
+
+    result = type(value)()
+    pending = [(entries(value), result)]
+    while pending:
+        source, target = pending[-1]
+        for key, item in source:
+            kind = type(item)
+            copied = kind() if kind in (dict, list) else item
+            if type(target) is dict:
+                target[key] = copied
+            else:
+                target.append(copied)
+            if copied is not item:
+                pending.append((entries(item), copied))
+                break
+        else:
+            pending.pop()
+    return result
+
+
 def _source_bytes(source, *, materialize):
     path = Path(source.path)
     if path.is_symlink() or not path.is_file():
@@ -118,7 +144,13 @@ class EvidenceCatalog:
             del payload  # Release the consumed buffer before reading the next source.
 
     def read(self, source_id, path=""):
-        return _detach_json(pointer(self._records[source_id], path))
+        value = pointer(self._records[source_id], path)
+        try:
+            return _detach_json(value)
+        except RecursionError:
+            pass
+        # Release the failed copy frames before retrying an admitted deep tree.
+        return _detach_deep_json(value)
 
     def verify_current(self):
         for source in self._sources.values():
