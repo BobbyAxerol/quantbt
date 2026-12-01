@@ -70586,6 +70586,21 @@ the /126 offline reader qualification.
 [Phase report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-126.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-126.json)
 
+<a id="ri-full-closure-p12-installed-cumulative-forward-126"></a>
+**Phase 12 /126 installed cumulative and Forward readers.** Steps
+56–57 qualify `a2b2a2265b1d` on `753bb61`. The exact
+source and both identical offline wheels pass all 276 readers.
+Twenty-two native pairings preserve earlier negotiation fields and
+check cumulative history and original request authority. /126
+admits the working and opted-in terminal profiles. /125 refuses
+both before the factory and keeps earlier receipt-only behavior.
+The expanded matrix retains 66 bare expiry-component authority
+failures. The raw opening receipt, producer-wide custody and
+remaining evidence and delivery gates still have their owners.
+Cleanup verifies 103 retained pins and leaves zero scratch.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-cumulative-forward-126.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-cumulative-forward-126.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
