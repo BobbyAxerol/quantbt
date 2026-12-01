@@ -72009,6 +72009,19 @@ updated producer and prior catalog on the exact offline roles.
 [Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-141.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-141.json)
 
+<a id="ri-full-closure-p12-installed-native-predeclared-report-lineage-141"></a>
+**Phase 12 /141 installed report lineage.** Steps 56–57 qualify
+`f1621a3` on `074d060` with 833 source identities, identical offline
+wheels and one producer receipts member changed. All 287 inherited
+readers and the catalog-depth check pass per role. Four near-generation
+pairs preserve inherited expiry and working-order preflight verdicts.
+The typed report projection at four cutoffs retains correction,
+cumulative confirmation and restatement identity. No account, checkpoint
+or independent work runs. Cleanup keeps exact artifacts with zero
+scratch. Original-data and final-release gates remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-native-predeclared-report-lineage-141.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-native-predeclared-report-lineage-141.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
