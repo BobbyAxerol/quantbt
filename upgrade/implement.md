@@ -70656,6 +70656,19 @@ RI-F bindings and 29 final signoffs remain open. Independent
 looks remain at zero.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-126-response-bootstrap.json)
 
+<a id="ri-full-closure-p01-handoff-position-receipts-127"></a>
+**Phase 1 /127 position receipt handoff.** Q121 `abcb43c`
+is the exact successor of /126 with 131 sealed owner entries.
+RI verifies the scoped delayed position receipts, 204 installed
+cases, 1,095 Rust passes, the /120 cash compatibility floor and
+a typed /126 predecessor refusal. The exact raw-opening witness
+at cut 7 due at 8 is covered by the declared V6 scope.
+General account and restore profiles retain their Q121 gates.
+RI verifies 127 pins with zero scratch and carries all 277 prior
+reader cases into the next composition.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p01-handoff-position-receipts-127.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-position-receipts-127.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
