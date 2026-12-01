@@ -65135,6 +65135,20 @@ boundary on Q121 /116 `0f3b018`.
 [Report](../docs/upgrades/ri/ri-opportunity-completion-clock-115.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-opportunity-completion-clock-115.json)
 
+<a id="ri-full-closure-p05-oma-working-gtc-rule-transition-readback-135"></a>
+**Phase 5 OMA working-order definition readback.** Steps 21 and 24
+verify eight previously sealed modeled cutoffs on exact OMA source
+and two wheels. The three original lots keep definition 1. The four
+remaining lots release 400 quote counts at rule availability 20 s,
+with cancel receipt at 22 s. The future-rule mutation preserves the
+earlier observations. The scoped result binds 289 imports per role
+and the native ELF. OMA owns the modeled rule; Q121 owns the order
+and restore contract. Dated venue authority, original RI-05
+account/observer and V11-16 stay open. Cleanup reverified 328 inputs
+and left zero scratch.
+[Scope and check](../docs/upgrades/ri/ri-full-closure-p05-oma-working-gtc-rule-transition-readback-135.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p05-oma-working-gtc-rule-transition-readback-135.json)
+
 <a id="ri-full-closure-p06"></a>
 #### Phase 6 — RI-06/07/08 geometry, chronology and actual policy evidence
 
