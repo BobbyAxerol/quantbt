@@ -1,5 +1,10 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Native pending arrival handoff /138
+
+The /138 native wheel with the existing core qualifies imported placements before exchange arrival, including an empty report history. General execution and outcome remain open.
+[Report](NATIVE_PENDING_ARRIVAL_HANDOFF_REPORT.md) and [result](native_pending_arrival_handoff_result.json).
+
 ## Modeled placement handoff /137
 
 The /137 pair qualifies a dispatched placement before its declared response takes effect, with cold restore before effect and again before client receipt. General execution and outcome remain open.

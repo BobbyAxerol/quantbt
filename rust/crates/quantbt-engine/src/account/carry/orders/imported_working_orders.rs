@@ -50,7 +50,7 @@ impl WorkingOrderHandoffV1 {
     }
 
     pub fn working_ids(&self) -> impl Iterator<Item = u64> + '_ {
-        self.orders.iter().filter(|row| row.lifecycle.lifecycle().is_working()).map(|row| row.place.order_id)
+        self.orders.iter().filter(|row| can_own_arrival(row.lifecycle.lifecycle())).map(|row| row.place.order_id)
     }
 
     pub fn report_mode(&self) -> Option<ReportModeV1> {
@@ -74,13 +74,15 @@ impl WorkingOrderHandoffV1 {
     }
 
     pub(super) fn validate_book(&self, modeled_pending: Option<&BTreeSet<u64>>) -> FinancialResult<()> {
-        let working: BTreeSet<_> = self.working_ids().collect();
+        let working: BTreeSet<_> = self.orders.iter().filter(|row| row.lifecycle.lifecycle().is_working())
+            .map(|row| row.place.order_id).collect();
         let modeled = modeled_pending.is_some();
         if self.orders.is_empty() || self.orders.len() > 4096 || self.commands.len() > 4096 || self.scheduled.len() > 4096
             || !(1 << 61..1 << 62).contains(&self.next_operation) {
             return Err(invalid());
         }
-        self.feedback.validate_context(&working)?;
+        let awaiting_first_feedback = self.orders.iter().all(|row| row.lifecycle.lifecycle() == LifecycleV1::Submitted);
+        self.feedback.validate_context(&working, awaiting_first_feedback)?;
         let mut order_ids = BTreeSet::new();
         let mut commands = BTreeMap::new();
         for row in &self.commands {
@@ -98,8 +100,7 @@ impl WorkingOrderHandoffV1 {
             let pending_place = lifecycle == LifecycleV1::Submitted && row.actual_fill_lots == 0
                 && row.reservation_id.is_none()
                 && matches!(row.lifecycle.pending_action(), Some(PendingActionV1::Submit(id))
-                    if modeled_pending.is_some_and(|pending| pending.contains(&id.0))
-                        && row.last_command_id == id.0
+                    if row.last_command_id == id.0
                         && commands.get(&id.0).is_some_and(|submission|
                             submission.early_rejection.is_none()
                             && matches!(&submission.command.kind, OrderCommandKindV1::Place(place) if place == &row.place)));
@@ -126,17 +127,20 @@ impl WorkingOrderHandoffV1 {
             return Err(invalid());
         }
         let mut events = BTreeSet::new();
+        let live: BTreeSet<_> = self.working_ids().collect();
         for row in &self.scheduled {
             if !events.insert(row.event_id) || row.available_at <= self.feedback.observed_at
-                || !row.fees.is_empty() || !future_order(row).is_some_and(|id| working.contains(&id)) {
+                || !row.fees.is_empty() {
                 return Err(invalid());
             }
-            if let CarryActionV1::Order(OrderActionV1::CommandArrival(command)) = &row.action {
-                if actions.remove(&command.command_id) != Some(command_order(command))
-                    || !commands.get(&command.command_id).is_some_and(|row|
-                        row.command == *command && row.early_rejection.is_none()) {
-                    return Err(invalid());
-                }
+            match &row.action {
+                CarryActionV1::Order(OrderActionV1::CommandArrival(command))
+                    if live.contains(&command_order(command))
+                        && actions.remove(&command.command_id) == Some(command_order(command))
+                        && commands.get(&command.command_id).is_some_and(|row|
+                            row.command == *command && row.early_rejection.is_none()) => {}
+                CarryActionV1::Order(OrderActionV1::Expire { order_id }) if working.contains(order_id) => {}
+                _ => return Err(invalid()),
             }
         }
         if !actions.keys().copied().eq(modeled_pending.into_iter().flatten().copied()) { return Err(invalid()); }
@@ -184,6 +188,10 @@ impl WorkingOrderHandoffV1 {
     }
 }
 
+fn can_own_arrival(lifecycle: LifecycleV1) -> bool {
+    lifecycle.is_working() || lifecycle == LifecycleV1::Submitted
+}
+
 impl CarrySessionV1 {
     pub(in crate::account::carry) fn imported_working_orders(&self) -> Option<&WorkingOrderHandoffV1> {
         match &self.economic.get(&IMPORTED_RECEIPT_SETUP_ID)?.action {
@@ -199,7 +207,7 @@ impl CarrySessionV1 {
         let owner = self.order_execution.as_ref()?;
         if owner.liquidity.is_some() || owner.business_plan.is_some()
             || !owner.algorithms.is_empty() || !owner.packages.is_empty() || !owner.close_all.is_empty()
-            || terminal == owner.orders.iter().any(|(_, order)| order.lifecycle.lifecycle().is_working()) {
+            || terminal == owner.orders.iter().any(|(_, order)| can_own_arrival(order.lifecycle.lifecycle())) {
             return None;
         }
         let handoff = self.capture_working_book(observed_at, budget)?;

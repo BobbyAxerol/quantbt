@@ -896,3 +896,9 @@ General qualification remains open.
 
 R1, R2, R2B, R3, R4, R5, R8 and R10 advance for sealed native placements awaiting a declared response. Both margin laws reconcile IOC/FOK, withdrawn-quote and rejection branches against the uninterrupted owner. General qualification remains open.
 [Report](MODELED_PLACEMENT_HANDOFF_REPORT.md) and [result](modeled_placement_handoff_result.json).
+
+
+### Native pending arrival handoff /138
+
+R1, R2, R2B, R3, R4, R5, R8 and R10 advance for sealed client submissions awaiting their original exchange arrivals. Both margin laws reconcile modeled IOC, GTD priority and recorded fees against the uninterrupted owner. General qualification remains open.
+[Report](NATIVE_PENDING_ARRIVAL_HANDOFF_REPORT.md) and [result](native_pending_arrival_handoff_result.json).

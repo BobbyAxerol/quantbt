@@ -16,6 +16,11 @@ original request chain with `with_action_fx_basis`. Export
 timestamp with the sealed balances, positions, reservations, price
 clocks, risk and order policy. Pass the prefix as
 `imported_action_prefix` to `NativeFinancialStreamSessionV2`.
+A submitted placement whose original exchange-arrival event is still
+pending can transfer before its first order report. The successor keeps
+the submitted phase, command terms and due time. Its original
+admission and matcher decide any subsequent reserve or fill.
+
 A dispatched placement that awaits its declared exchange response uses the
 same checkpoint path. Its order stays Submitted with no booked fill or hold
 until the original response takes effect. The client receives the original

@@ -1,5 +1,10 @@
 # Current OHLCV execution and reporting matrix
 
+## Native pending arrival handoff /138
+
+The existing modeled and recorded Rust V6 routes now cover the tested pre-arrival submitted states. The modeled controls preserve scarce quote priority and GTD expiry.
+[Report](NATIVE_PENDING_ARRIVAL_HANDOFF_REPORT.md) and [result](native_pending_arrival_handoff_result.json).
+
 ## Modeled placement handoff /137
 
 The opt-in modeled Rust V6 route now carries a dispatched native placement with a pending declared response. IOC partial, atomic FOK, withdrawn quote and explicit rejection have isolated and cross-margin controls.
@@ -391,7 +396,7 @@ restore. The client payment receipt gates closed PnL and win rate.
 ## Current contract and successor authority
 
 The current local core wheel, sdist, rebuilt wheel and exact native wheel are
-pinned in the [installed result](imported_v6_foreign_debt_restore_result.json). The
+pinned in the [installed result](native_pending_arrival_handoff_result.json). The
 sources in the last column identify the measured execution or readback for
 that profile. Each original artifact keeps its recorded scope.
 
@@ -418,7 +423,7 @@ that profile. Each original artifact keeps its recorded scope.
 | P0 chronology, fee-inclusive entry and reducing exits | The declared paths have original opening/precedence controls, actual fill/fee/funding proofs, and current source-window closeout checks. [Chronology](EVENT_CHRONOLOGY_PUBLIC_RUST_REPORT.md), [current window](spot_liquid_owned_reduction_result.json) | Frozen legacy clocks and the old Rust missing-boundary case keep their evidence status. OHLC/OLHC are declared paths. |
 | P1 actual-fill protection, partial TP and runner | Audit rows retain executed quantities, fees, actual sizing and eligible remainder for the named lifecycle controls. [Single/multi-TP](INTRABAR_MULTI_TP_PUBLIC_REPORT.md), [installed owned cycles](SIX_EXECUTION_FINAL_REPORT.md) | General native partial/async/hedge composition stays OPEN. |
 | P2 venue, recorded lifecycle and account authority | Existing venue-attached, cancel/late-fill and Close-All controls retain their originals. Current accepted limits, spot funding and recorded restore have separate actual tests. [Attached](VENUE_ATTACHED_PUBLIC_REPORT.md), [lifecycle](RECORDED_LIFECYCLE_PUBLIC_REPORT.md), [spot funding](SPOT_LIQUID_OWNED_REDUCTION_REPORT.md) | General Binance/OKX venue calibration and arbitrary package/action joins are outside the named results. |
-| P3 installed, scope and reporting | The current source/wheel/sdist joins and cold readback are in the machine result. Trade episodes and closed actions expose separate denominators, complete lifetime PnL and receipt-defined selection. [Modeled placement result](modeled_placement_handoff_result.json), [Modeled working result](modeled_working_handoff_result.json), [Modeled FX result](modeled_action_fx_conversion_result.json), [recorded product result](imported_v6_product_preflight_result.json), [saved gate reconciliation](#p0p3-gate-reconciliation) | General outcome, restore and native execution stay OPEN. R05 remains numerically INCONCLUSIVE. CI and release await approval. |
+| P3 installed, scope and reporting | The current source/wheel/sdist joins and cold readback are in the machine result. Trade episodes and closed actions expose separate denominators, complete lifetime PnL and receipt-defined selection. [Pending arrival result](native_pending_arrival_handoff_result.json), [Modeled placement result](modeled_placement_handoff_result.json), [Modeled working result](modeled_working_handoff_result.json), [Modeled FX result](modeled_action_fx_conversion_result.json), [recorded product result](imported_v6_product_preflight_result.json), [saved gate reconciliation](#p0p3-gate-reconciliation) | General outcome, restore and native execution stay OPEN. R05 remains numerically INCONCLUSIVE. CI and release await approval. |
 
 ### Closed outcome denominators
 

@@ -265,7 +265,9 @@ impl CarrySessionV1 {
             });
         }
         if let Some(terminal) = terminal {
-            order.next_report = terminal.rows.last().ok_or_else(invalid)?.report.report_id + 1;
+            if let Some(last) = terminal.rows.last() {
+                order.next_report = last.report.report_id + 1;
+            }
             for row in terminal.pending_rows() {
                 let id = row.report.report_id;
                 order.report_ids_by_order.entry(row.report.order_id).or_default().push(id);

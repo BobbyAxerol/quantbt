@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native pending arrival handoff /138
+
+Use the /138 native wheel with the existing core for a sealed V6 pending scheduled order arrival. The modeled path uses the existing working-order handoff capability. Export at a completed observed cutoff. Keep the full-state checkpoint when the predecessor already owns other external submissions beyond the cutoff.
+[Report](NATIVE_PENDING_ARRIVAL_HANDOFF_REPORT.md) and [result](native_pending_arrival_handoff_result.json).
+
 ## Modeled placement handoff /137
 
 Use the /137 native wheel with the existing /136 core wheel and `financial_imported_modeled_working_orders_v1` for a modeled placement that has reached its native submit state and awaits a declared response. The sealed prefix carries the original command and response.

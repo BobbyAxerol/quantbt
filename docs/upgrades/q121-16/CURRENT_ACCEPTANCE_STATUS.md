@@ -1,5 +1,10 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native pending arrival handoff /138
+
+Rust V6 preserves the pending exchange arrival before the first acknowledgement under both margin laws. Modeled and recorded controls reconcile actual fills, costs and client clocks.
+[Report](NATIVE_PENDING_ARRIVAL_HANDOFF_REPORT.md) and [result](native_pending_arrival_handoff_result.json).
+
 ## Modeled placement handoff /137
 
 Rust V6 modeled order handoff preserves a dispatched placement and its declared exchange response before effect. Both margin laws retain the original fill price, receipt clock and accounting.
