@@ -71352,6 +71352,21 @@ tests. RI rechecks 60 pins with zero scratch or new executions.
 [Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-inherited-regression-readback-134.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-inherited-regression-readback-134.json)
 
+<a id="ri-full-closure-p12-oma-joined-hedge-readback-134"></a>
+**Phase 5/12 OMA joined modeled hedge readback.** Steps 21, 24
+and 56–58 authenticate `e9a9db8` on the
+separate OMA /122 candidate. From 26 exact cases per role, the
+same-account fees, hedge and funding reconcile to actual and
+client-known lots. At 23, funding is booked for the 20,000-lot
+entitlement while 25,000 hedge lots have actually filled. Cancel
+takes effect at 24 and is received at 26, when the replacement
+can be accepted. RI rehashes 57 pins with zero scratch. Treat
+the joined case as V12-63 synthetic evidence and keep original
+account/observer, native grid, durable continuation and venue
+authority under their named owners.
+[Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-joined-hedge-readback-134.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-joined-hedge-readback-134.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
