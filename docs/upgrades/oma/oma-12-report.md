@@ -885,7 +885,7 @@ shares the working-order transport, correction and cutoff contracts. RI
 readback](../../../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-venue-policy-installed-readback-140.md) ·
 [RI /141 readback](../../../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-native-predeclared-report-lineage-141.md)
 
-**Next decision.** The local /122 readback and predecessor restore gates
+**Decision at that checkpoint.** The local /122 readback and predecessor restore gates
 pass for their named scopes. Final OMA-12 acceptance still requires the
 formal independent reviewer and the remaining owner authority in the
 ten-group register. The proposed separate composition pins Q121 /141
@@ -941,3 +941,47 @@ coverage and formal reviewer gate retain their existing scopes.
 
 Host cleanup rechecked 62 protected inputs and observed
 481,546,240 additional free bytes and 2,629 additional free inodes.
+
+## RES-03 quota check against projected principal
+
+**Goal and source.** Close a transactional quota defect on the approved
+ordinary modeled quote route. The new /122 candidate `4b5be4d` inherits
+the MAR-07 boundary correction `d1d5864`. The quota policy and literal
+oracle belong to OMA. The reserve preview, physical borrow, posting and
+lifecycle authority belong to Q121. [Guide RES-03 and VAL-05](../../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17)
+
+**Clock and first divergence.** After an initial 10-unit draw and a
+working order with 10 units of potential quota, capitalization makes
+actual principal 11 on a ceiling of 20. The predecessor separately
+tested the next partial draw and the smaller working remainder against
+pre-fill principal. It booked a new draw and fill, leaving 12 actual and
+9 pending. The corrected economic packet charges the projected draw and
+the residual pending amount together. It refuses the over-cap execution,
+releases the affected working claim and keeps the lawful 11 principal
+with no second borrow, fill or duplicate accrual. The noncapitalized
+control fills once and leaves 11 principal, one interest and nine pending.
+
+**Exit evidence.** The same 669 carry, order, outcome and risk cases
+pass on source and both offline installed roles. Each role
+uses the combined native ELF. Both installed roles repeat the live
+post-fee maintenance checks, restore four original Q121 /122 and three
+earlier OMA checkpoints, and refuse three foreign /112 checkpoint roots
+with target frontiers unchanged. The exact core packages match the
+candidate source. Earlier artifacts and original failure traces remain
+in custody. [Combined candidate and evidence](oma-12-quota-projected-debt-correction.json)
+
+**Parallel handoff and debt.** RI `327e41c` independently registers
+`6faeda1`, a /141 composition of the earlier `b614801` policy input.
+It includes the amendment and cutoff witnesses and 323 installed cases
+per role. The six-path delta carrying the two newer OMA corrections
+merges textually in a read-only preview of that exact tree. Both corrections
+remain qualified on the approved /122 runtime. Owner adoption, affected
+receipt and cutoff regression on any new composition, the actual
+venue/account profile and an independent reviewer of the exact corrected
+candidate retain their separate gates.
+[RI joint /141 receipt](../../../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-joint-oma-policy-q121-141.md) ·
+[Source handoff preview](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-53/peer-review.json)
+
+Host cleanup rechecked 63 protected inputs and observed
+420,659,200 additional free bytes and 2,442 additional free
+inodes. Exact candidates, wheels, receipts and failure traces are retained.

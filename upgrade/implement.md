@@ -62760,6 +62760,21 @@ venue/account inputs and wider modeled coverage retain their owner gates.
 [Guide MAR-07](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17) ·
 [Report and exact artifacts](../docs/upgrades/oma/oma-12-report.md#mar-07-inclusive-notional-boundary-correction)
 
+**RES-03 projected debt and reservation.** Goal is to test the actual
+draw and its remaining quota in one precommit capacity check on the
+approved /122 composition. The earlier quota path could retain 12 actual
+and nine pending on a cap of 20 after capitalized interest. Candidate
+`4b5be4d` preserves 11 principal and the accrued posting and rejects the
+second draw before posting. The noncapitalized control retains one
+interest and admits the partial draw at 11 principal plus nine pending.
+The combined candidate passes 669 matched cases on source, direct and
+rebuilt wheels and repeats live post-fee margin and predecessor restore. A
+read-only preview carries six paths onto RI's prior /141 joint witness.
+Keep the pinned /122 local qualification, the formal independent
+review and the ten-group owner gates in the acceptance record.
+[Guide RES-03](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17) ·
+[Report and exact evidence](../docs/upgrades/oma/oma-12-report.md#res-03-quota-check-against-projected-principal)
+
 **W7 candidate review packet.** The pinned guide supplies 27 checklist
 items across §§19.4–19.5. The packet links each to artifact/evidence
 scope, unresolved owner gates or the separate maintainer decision.

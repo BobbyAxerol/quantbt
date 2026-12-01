@@ -1,0 +1,200 @@
+{
+  "affected_regression": {
+    "direct": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 669
+    },
+    "sdist": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 669
+    },
+    "source": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 669
+    }
+  },
+  "approved_producer": "fd80034017df2cdc9c6a6cc721689429118810aa",
+  "approved_ri": "4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5",
+  "candidate": "4b5be4da5fd9b612eb0823a5a7d572475fa09432",
+  "checks": {
+    "direct": {
+      "earlier_oma": 3,
+      "live_margin_after_fee": 4,
+      "q121_112_refusals": 3,
+      "q121_122": 4
+    },
+    "sdist": {
+      "earlier_oma": 3,
+      "live_margin_after_fee": 4,
+      "q121_112_refusals": 3,
+      "q121_122": 4
+    }
+  },
+  "cleanup_readback": {
+    "bytes": 420659200,
+    "inodes": 2442,
+    "protected": 63,
+    "reviewed_pids": 179
+  },
+  "cores": {
+    "direct": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "fd77715a2452f3252b98772b5e0471342ca3eb49353d79812e1137afa58527eb"
+    },
+    "sdist": {
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-50/retained/core-sdist/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "fd77715a2452f3252b98772b5e0471342ca3eb49353d79812e1137afa58527eb"
+    }
+  },
+  "earlier_candidate": "d1d58647669e9f0355010cf0a87fb837ab3f0c88",
+  "focused": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 25
+  },
+  "native": {
+    "elf_sha256": "32a79110a59a8823172e1a389524f24b51f1175699d6fda2be0ca29410c15564",
+    "sha256": "13e66ae8d5d7268649aacb2e6e12671c16eb54e74494b67c44130fecd2f27829",
+    "wheel": "upgrade/local/oma-09-12-goal/oma-12/attempt-53/retained/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl"
+  },
+  "open_gates": [
+    "formal reviewer for exact corrected artifacts",
+    "original source and authorized exact profile/producer evidence"
+  ],
+  "peak_rss_bytes": {
+    "direct-joined": 413040640,
+    "quota-build": 1429696512,
+    "sdist-joined": 418562048,
+    "source-focused": 222392320,
+    "source-joined": 421355520
+  },
+  "post_capitalization_model": {
+    "accrued": 1,
+    "capacity": 20,
+    "corrected_additional_fill_count": 0,
+    "corrected_pending_quota": 0,
+    "corrected_principal": 11,
+    "noncapitalized_control_additional_fill_count": 1,
+    "noncapitalized_control_interest": 1,
+    "noncapitalized_control_pending_quota": 9,
+    "noncapitalized_control_principal": 11,
+    "old_pending_quota": 9,
+    "old_posted_principal": 12,
+    "previous_principal": 10
+  },
+  "retained_evidence_sha256": {
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-52/quota-capitalization-probe.json": "c0310fc78993d692a345342a1b21f1bd575ba471852c0cf627692bca7c529742",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/admission.json": "0f7e7bf5c9fc9a6b26727b5f8ffe132ddf7c2a371ac913225da0615c222a2d06",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/checkpoint-admission.json": "8bc2a15798cef26c66a5127c846f25b363d3ca5b6328d5addb67c03241644f18",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/checkpoint-direct.json": "637e310040663ce34593f21f673a7c33143c60befea4b2709a79451f36499e6d",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/checkpoint-direct.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/checkpoint-direct.time": "ddbca41190ab0fa8005ec4bbf261fabe90c7cfa974a40d211b0e1eee9f42b96a",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/checkpoint-sdist.json": "f00be900f8e343614e8999eea180bb855495418cc9b1107b79ae75c42dab6d09",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/checkpoint-sdist.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/checkpoint-sdist.time": "b1170c14178fe0cffbf8e63ecc7511b4a73386de2c37a224c0037d905510510f",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/checkpoint.py": "04be7be015420528c91c65c53dee09bdf3bbf105cfcf670330b6c967816b25b0",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/cleanup.json": "c9d1ee576dff001eaf8d5aea44b436d61dc92f6c350a92c8359beeabb2d785c0",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/cleanup.py": "9f099c0574b346f76773357069aff3ba1f0160aea243920196f4def62d3536ac",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/direct-joined.log": "8e5581a0216a4d128b1e5773e866ebe29af7b518e0d77391257f56d166ddfaad",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/direct-joined.xml": "f68846d2607667e8e73486dcf74752742e5c5f66812101453c97326e44f2bed6",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/live-margin-direct.json": "f1e1c5628bda4465905cea41a88ac78ed195354b234abeea624bff0efc84eed2",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/live-margin-direct.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/live-margin-direct.time": "adfdb97552f3bbf120c603e9c2574d0ced09641a2f62f8e8acb0a086ebe33b9d",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/live-margin-gate.py": "44a98866d2968ed01cf8dd2308678b59a1a60ab564a076b0d771e53447d19d28",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/live-margin-sdist.json": "56a3a297030fbc2148ac0042aade19e9c4c37c2f7d4410070f88e4d7256b0975",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/live-margin-sdist.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/live-margin-sdist.time": "4b398f1f9ca34db45f26732515ad11e6f935332adb087bc62c0456adcd114625",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/peer-review.json": "aafb20cc29bfc70cc7de7cb38ef21837c37e46e1aef36ad21a2f5f56ec25a9db",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/peer-review.py": "3325326d0711d5da34ffb0057e72919657051d6ffb842d11ba57cb8c643ad2e1",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/plan-addendum.md": "cfa4f6cca78b1d2b796bf83e55c1efefa3c417375a38451ff48bcb0d4596174e",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/quota-build.log": "823e109a3955ad872bf3035bd03b7289d67bece5380c469c67716c4ff2f8e926",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/report-addendum.md": "ee7012268e3164685a6a9ff1c3a3857cd066e4ffc4e7b89ef7422095f5fd7eb9",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/role-admission.json": "66fb57e663a4302355a2c2a539ea90d4f31b2deada02e258f5850d4d5b422b3d",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/role-probe.py": "31ad52fb709d383f790b74db4f94417748cbba94b0a251b5d5be4831892522d6",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/sdist-joined.log": "e84c0532f4d6b6bc8016511d3a4eec64dada4ad8eb020d89a512e57a42a75474",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/sdist-joined.xml": "83a8465f6881950f73a19d7d91fbb5231ea39dc42154f0c6a3f5dd5850fa0a15",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/seal.py": "c029ab2e5431f5484f7d428d4990494350642a926278a4a86007eda841f0aaf6",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/source-focused.log": "73cb0f872977ef14bfba46201f121ae68db97479f1f250e56a52e3a7126491ca",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/source-focused.xml": "4474658d8980d27b28845373d51ec516a1907fd42c4adc911e91b1176b5b912b",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/source-joined.log": "114416d2bf3f7cb8492d96c7749cf32eadfa565586a737d459014ba3948cda4c",
+    "upgrade/local/oma-09-12-goal/oma-12/attempt-53/source-joined.xml": "68f2d224b77665aedc6b6a2012112681b6c48a7d8bc08bf1bca2504d54906c78"
+  },
+  "schema": "quantbt.oma.quota-projected-debt-qualification.v1",
+  "source_preview": {
+    "adopted": false,
+    "affected_textual_preview": {
+      "rust/crates/quantbt-engine/src/account/carry/orders/borrow_quota.rs": {
+        "hashes": {
+          "base": "714fd4c01fe3f6e361914fa76e9062e02ec10439d02dcbeb84e1c9fe413d11fe",
+          "joint": "714fd4c01fe3f6e361914fa76e9062e02ec10439d02dcbeb84e1c9fe413d11fe",
+          "oma": "22e62de9a841f34bf830bf433741285347758fa7b4d1ec3d3706c26712b61700"
+        },
+        "preview_sha256": "22e62de9a841f34bf830bf433741285347758fa7b4d1ec3d3706c26712b61700",
+        "status": "TEXT_MERGES"
+      },
+      "rust/crates/quantbt-engine/src/account/carry/orders/fills.rs": {
+        "hashes": {
+          "base": "a1b1b726b1c623fe355877125e3ee4ba9e57722abd3d131374629ea3586b0996",
+          "joint": "a1b1b726b1c623fe355877125e3ee4ba9e57722abd3d131374629ea3586b0996",
+          "oma": "50a2cd304abd73b0fbbf87d7eff20593eb8c12f8277ddb06582e1673bf5e07b7"
+        },
+        "preview_sha256": "50a2cd304abd73b0fbbf87d7eff20593eb8c12f8277ddb06582e1673bf5e07b7",
+        "status": "TEXT_MERGES"
+      },
+      "rust/crates/quantbt-engine/src/account/carry/orders/resources.rs": {
+        "hashes": {
+          "base": "035895480ced8bd416050426a449b444ad3809c29d992f8cc67567687c1b5e31",
+          "joint": "75e85a99d0346d426d3bcefe43da34490c051ae1df8facda3ee95d18067679a4",
+          "oma": "ad92800162f2de131bd0e8fe3c6a4758833d5f2692c488783102a895588398bb"
+        },
+        "preview_sha256": "26eeccb8bf6daf2aaa8ff5d3b3ceb0ad0e7bb12ee5c2241a2d78049a56291f0a",
+        "status": "TEXT_MERGES"
+      },
+      "rust/crates/quantbt-engine/src/account/risk/tiered.rs": {
+        "hashes": {
+          "base": "4ee80ba77542b2cebd3c7bd905a471fc884e296e2a86079095ca665eb3fe5c4e",
+          "joint": "4ee80ba77542b2cebd3c7bd905a471fc884e296e2a86079095ca665eb3fe5c4e",
+          "oma": "cd4ee22076e62f45526641dc3e74fa96e3b6319da394b5533c1896f0ed942fc5"
+        },
+        "preview_sha256": "cd4ee22076e62f45526641dc3e74fa96e3b6319da394b5533c1896f0ed942fc5",
+        "status": "TEXT_MERGES"
+      },
+      "tests/carry_q12105/test_venue_order_quota.py": {
+        "hashes": {
+          "base": "365f43c3454666a7aa07e8dbbadd3c04d56a0a356ba0cd5388b7a60c80b0464d",
+          "joint": "365f43c3454666a7aa07e8dbbadd3c04d56a0a356ba0cd5388b7a60c80b0464d",
+          "oma": "07c5561d706a1ceaf37ebc6cfbbf949f23811430663d2bb786939a2967d75ae2"
+        },
+        "preview_sha256": "07c5561d706a1ceaf37ebc6cfbbf949f23811430663d2bb786939a2967d75ae2",
+        "status": "TEXT_MERGES"
+      },
+      "tests/risk_q12107/test_venue_maintenance.py": {
+        "hashes": {
+          "base": "ad535ba6be1b474c6235165f5a29c9498c376532da3c799d168ab13e17a9687c",
+          "joint": "ad535ba6be1b474c6235165f5a29c9498c376532da3c799d168ab13e17a9687c",
+          "oma": "59e8b30536a6717a2748394752fbb0c9695b4eca05f06c8a8e805994ee2cc7f8"
+        },
+        "preview_sha256": "59e8b30536a6717a2748394752fbb0c9695b4eca05f06c8a8e805994ee2cc7f8",
+        "status": "TEXT_MERGES"
+      }
+    },
+    "exact_runtime_claim": "Approved OMA /122 scope only. /141 joint uses prior OMA input.",
+    "ours": "4b5be4da5fd9b612eb0823a5a7d572475fa09432",
+    "peer_integration": "6faeda1293a18c3b68cd81f36578c738e633bc14",
+    "peer_receipt": "327e41cf20ebd821def84b9be580e1fc40ba6173",
+    "peer_receipt_sha256": "8c2db2767802598d27fd768c0d8963849101803b79158b228dda0fa65071fe43",
+    "q121_changed_path_intersection": [
+      "rust/crates/quantbt-engine/src/account/carry/orders/resources.rs"
+    ],
+    "status": "READ_ONLY_REVIEW"
+  },
+  "state": "LOCAL_MODEL_CORRECTIONS_PASS_FORMAL_ACCEPTANCE_OPEN",
+  "worktree": "upgrade/local/oma-09-12-goal/oma-12/attempt-53/scratch/candidate"
+}
