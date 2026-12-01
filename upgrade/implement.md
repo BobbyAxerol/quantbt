@@ -71193,6 +71193,25 @@ Cleanup rechecks 176 pins with zero scratch.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-physical-action-receipts-133.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-physical-action-receipts-133.json)
 
+<a id="quantbt-parallel-oma-handoff-133"></a>
+**Three-worktree handoff /133.** Cross-check Q121 `17e224f`,
+RI `cbc4eee` and OMA `87d2c52` against their actual worktrees, commit
+messages and guide mappings. Q121 /133 is the proposed producer base
+for an independent upgrade, subject to maintainer approval. The same
+OMA V1.2 Document ID continues in its existing worktree after owner
+handoff. OMA-09–11 retain /112. OMA-12 retains its exact /122 and RI
+pins until a successor is approved.
+
+The Q121 and RI plan and ledger text combine cleanly. The Q121 and OMA
+source preview has ten conflicting hunks in eight files, including
+`policy_identity`. Working modeled FX and cash also overlap across
+symbols. Q121 owns wire, receipt, restore and accounting. OMA owns
+opt-in policy and acceptance oracles. RI and Metrics own the cutoff and
+readback checks. Keep the producer-first order, and rerun affected
+source, native, installed and consumer tests on one approved tuple.
+The RI and OMA plan-append and guide-attribute overlaps have a verified
+read-only composition. [Worktree snapshot, conflict map and OMA prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
