@@ -70376,6 +70376,17 @@ The Q121 expiry-component gate retains 48 authority failures, and
 and 29 final signoffs remain open. Independent looks remain at zero.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-123-detached-correction.json)
 
+**Phase 1 /124 detached completed correction handoff.**
+RI authenticates 0019d3d6c7cd directly on /123. It verifies 26
+tracked paths, six focused and 161 installed cases, six packet hashes,
+the exact sdist regression join and both predecessor refusals.
+The signed claim corrections preserve distinct full PnL, and the
+affected closed action refinalizes at 41 while the unrelated action
+stays closed at 26. Reverified 125 pins with zero scratch.
+Phase 2 and the exact RI-installed /124 readback remain open.
+[Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-handoff-detached-completed-correction-124.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-detached-completed-correction-124.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
