@@ -65,15 +65,19 @@ class NativeFinancialStreamSessionV2:
             if imported_action_prefix.cash_receipts():
                 from ..core.financial_imported_cash_receipts import CAPABILITY as CASH_RECEIPTS_CAPABILITY
                 import_capabilities=(*import_capabilities,CASH_RECEIPTS_CAPABILITY)
-            if imported_action_prefix.working_order_ids():
+            feedback = imported_action_prefix.terminal_order_receipts()
+            if feedback is not None and feedback.retains_order_history():
                 from ..core.financial_imported_order_receipts import WORKING_CAPABILITY
                 import_capabilities=(*import_capabilities,WORKING_CAPABILITY)
-            elif imported_action_prefix.terminal_order_receipts() is not None:
+            elif feedback is not None:
                 from ..core.financial_imported_order_receipts import CAPABILITY as ORDER_RECEIPTS_CAPABILITY
                 import_capabilities=(*import_capabilities,ORDER_RECEIPTS_CAPABILITY)
             if imported_action_prefix.correction_history() is not None:
                 from ..core.financial_imported_order_receipts import CORRECTION_CAPABILITY
                 import_capabilities=(*import_capabilities,CORRECTION_CAPABILITY)
+            if imported_action_prefix.requires_completed_correction_history():
+                from ..core.financial_imported_order_receipts import COMPLETED_CORRECTION_CAPABILITY
+                import_capabilities=(*import_capabilities,COMPLETED_CORRECTION_CAPABILITY)
             if fx is not None and fx.source_authority is not None:
                 import_capabilities=(*import_capabilities,FX_BOUNDARY_CAPABILITY)
                 if any(event.kind == 'fx_invalidate' for event in fx.source_authority.values()):

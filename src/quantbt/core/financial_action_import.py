@@ -9,7 +9,7 @@ from .financial_action_receipts import ImportedActionReceiptsV1, RECEIPT_HISTORY
 from .financial_action_transfers import validate_imported_claims
 from .financial_execution_binding import _component
 from .financial_fx_source import FinancialActionFxSourceV1
-from .financial_imported_product_claims import pending_product_claims
+from .financial_imported_product_claims import imported_product_claims
 from .financial_imported_cash_receipts import ordered_product_receipts, unified_receipt_wire
 from .financial_outcome_pages import _encode
 from .financial_outcome_source import validate_financial_units
@@ -98,17 +98,23 @@ class FinancialActionImportV1:
                         'V6 cancel or amend requires an imported working order or an earlier declared reduce-only placement')
 
     def product_claims(self):
-        rows = pending_product_claims(self.history.segments[-1].pages)
+        rows = imported_product_claims(self.history.segments[-1].pages,
+                                       include_settled=self.correction_history() is not None)
         if rows:
-            ids = {row[0] for row in rows}
+            remaining = {row[0]: row[4] for row in rows}
             expected = {(claim, account, instrument, currency) for claim, account, instrument, currency, *_ in rows}
             roots = [(op['correlation_id'], op['account'], op['instrument'], op['payout_currency'])
                      for segment in self.history.segments for op in segment.pages.rows('account.operations')
                      if op['parent_row'] is None and op['kind'] == 'PositionSettlement'
-                     and op['close'] and op['pending'] and op['correlation_id'] in ids]
+                     and op['close'] and op['correlation_id'] in remaining
+                     and (op['pending'] or not remaining[op['correlation_id']])]
             require(len(roots) == len(expected) and set(roots) == expected,
                     'imported product claim lacks its exact original native expiry')
         return rows
+
+    def requires_completed_correction_history(self):
+        return self.correction_history() is not None and (
+            not self.working_order_ids() or any(not row[4] for row in self.product_claims()))
 
     def validate(self):
         self._validate()
@@ -125,12 +131,13 @@ class FinancialActionImportV1:
         component, _ = _component(request)
         require(type(plan) is FinancialActionPlanV6 and prior.binding.plan == plan and component is not None,
                 'imported action history changed before-execution membership/strategy/package plan')
-        if self.terminal_order_receipts() is not None:
+        feedback = self.terminal_order_receipts()
+        if feedback is not None:
             original = self.fx_sources[-1].component.order_bundle
             require(component.order_bundle is not None and original.instruments == component.order_bundle.instruments,
                     'imported terminal order definitions changed across the handoff')
-            if self.working_order_ids():
-                require(original.profile == component.order_bundle.profile, 'imported working order profile changed across the handoff')
+            if feedback.retains_order_history():
+                require(original.profile == component.order_bundle.profile, 'imported native order profile changed across the handoff')
         self.validate_order_commands(component)
         require(prior.binding.executed.request.closing_ns == component.audit_plan.opening_at,
                 'action history requires contiguous nonoverlapping frontiers')
@@ -237,11 +244,18 @@ def _native_imported_owner_boundary_v6(before, request, prefix):
 
 
 def _native_imported_owner_boundary_v7(before, request, prefix):
+    boundary, correction, completed = _native_imported_owner_boundary_v8(before, request, prefix)
+    if completed:
+        raise OutcomeUnavailable('native wheel lacks imported completed correction authority')
+    return boundary, correction
+
+
+def _native_imported_owner_boundary_v8(before, request, prefix):
     """Lower the exact sealed predecessor, including products from earlier owners."""
     expected = before.action_import_identity()
     if expected is None:
         require(prefix is None, 'imported action history requires a sealed stream root')
-        return (None, (), (), None, (), (), (), None, None), None
+        return (None, (), (), None, (), (), (), None, None), None, False
     require(type(prefix) is FinancialActionImportV1 and prefix.identity == expected,
             'native imported product boundary requires its sealed predecessor')
     predecessor_fx = prefix._preflight_fx(request, before.outcome_plan())
@@ -263,9 +277,10 @@ def _native_imported_owner_boundary_v7(before, request, prefix):
     orders = prefix.terminal_order_receipts()
     if cash or orders is not None:
         unified = tuple(unified_receipt_wire(row) for row in ordered_product_receipts((*products, *cash)))
-        terminal = orders.body if orders is not None and not orders.working else None
-        working = orders.body if orders is not None and orders.working else None
+        native_history = orders is not None and orders.retains_order_history()
+        terminal = orders.body if orders is not None and not native_history else None
+        working = orders.body if native_history else None
         return (opening, tuple(profiles.values()), tuple(sorted(closed)), fx, prefix.product_claims(), (), unified,
-                terminal, working), prefix.correction_history()
+                terminal, working), prefix.correction_history(), prefix.requires_completed_correction_history()
     return (opening, tuple(profiles.values()), tuple(sorted(closed)), fx, prefix.product_claims(),
-            tuple(row.wire() for row in products), (), None, None), None
+            tuple(row.wire() for row in products), (), None, None), None, False

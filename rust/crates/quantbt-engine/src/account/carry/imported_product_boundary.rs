@@ -29,9 +29,15 @@ impl ImportedProductBoundaryV1 {
         Ok(Self { profiles: roster, closed: closed_owners, claims: BTreeMap::new() })
     }
 
-    pub fn with_claims(mut self, rows: Vec<(u64, ProductClaimV1)>, opening_at: i64) -> FinancialResult<Self> {
+    pub fn with_claims(self, rows: Vec<(u64, ProductClaimV1)>, opening_at: i64) -> FinancialResult<Self> {
+        self.with_correction_claims(rows, opening_at, None)
+    }
+
+    pub fn with_correction_claims(mut self, rows: Vec<(u64, ProductClaimV1)>, opening_at: i64,
+        completed_history: Option<&ImportedCorrectionHandoffV1>) -> FinancialResult<Self> {
         for (id, claim) in rows {
-            if id >= super::CARRY_OPERATION_BASE / 16 || claim.remaining == 0
+            if id >= super::CARRY_OPERATION_BASE / 16
+                || claim.remaining == 0 && !completed_history.is_some_and(|history| history.journal.recognizes_claim(id, &claim))
                 || !self.closed.contains(&(claim.account, claim.instrument))
                 || !self.profiles.get(&claim.instrument).is_some_and(|profile| {
                     profile.settlement == claim.currency && profile.earliest_payment == claim.earliest_payment
@@ -62,10 +68,12 @@ impl ImportedProductBoundaryV1 {
             {
                 return Err(FinancialErrorV1::InvalidInput("imported product claim position or currency"));
             }
-            let entry = expected.entry((claim.account, claim.currency)).or_default();
             let remaining = i128::from(claim.remaining);
-            entry.0 += remaining.max(0);
-            entry.1 += (-remaining).max(0);
+            if remaining != 0 {
+                let entry = expected.entry((claim.account, claim.currency)).or_default();
+                entry.0 += remaining.max(0);
+                entry.1 += (-remaining).max(0);
+            }
         }
         let observed: BTreeMap<_, _> = session.account.opening.balances.iter().filter_map(|(&key, balance)| {
             (balance.receivable != 0 || balance.payable != 0)

@@ -1,5 +1,10 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Detached completed expiry correction /124
+
+V6 carries terminal recorded order history and settled linear expiry claims. A late correction can reopen the signed claim and settle it through a detached owner. Isolated and pooled cross match continuous controls. General acceptance remains open.
+[Report](IMPORTED_COMPLETED_CORRECTION_REPORT.md) and [result](imported_completed_correction_result.json).
+
 ## Detached modeled fill correction /123
 
 A sealed V6 working-order successor can correct a predecessor fill after

@@ -10,6 +10,7 @@ CAPABILITY = 'financial_imported_terminal_order_receipts_v1'
 SEED_ROLE = 'imported_terminal_order_receipts'
 WORKING_CAPABILITY = 'financial_imported_working_orders_v1'
 CORRECTION_CAPABILITY = 'financial_imported_correction_history_v1'
+COMPLETED_CORRECTION_CAPABILITY = 'financial_imported_completed_correction_v1'
 WORKING_SEED_ROLE = 'imported_working_orders'
 
 
@@ -45,13 +46,23 @@ class TerminalOrderFeedback:
     def history_payload(self):
         return self.digest(), self.monetary_exit_reports
 
+    def retains_order_history(self):
+        return bool(self.working) or self.correction is not None
+
 
 def read_order_feedback(native, roster=None):
     reader = getattr(native, 'financial_working_order_handoff_v1', None)
     packet = reader() if callable(reader) else None
+    correction_reader = getattr(native, 'financial_imported_correction_handoff_v1', None)
+    correction = None
     if packet is None:
-        reader = getattr(native, 'financial_terminal_order_feedback_v1', None)
-        packet = reader() if callable(reader) else None
+        if callable(correction_reader):
+            reader = getattr(native, 'financial_terminal_correction_orders_v1', None)
+            packet = reader() if callable(reader) else None
+            correction = correction_reader() if packet is not None else None
+        if correction is None:
+            reader = getattr(native, 'financial_terminal_order_feedback_v1', None)
+            packet = reader() if callable(reader) else None
         if packet is None:
             return None
         require(type(packet) is tuple and len(packet) == 2, 'exact native terminal order feedback required')
@@ -65,8 +76,9 @@ def read_order_feedback(native, roster=None):
                 and all(type(row) is tuple and len(row) == 3 and all(type(cell) is int for cell in row) for row in scheduled),
                 'invalid native working order roster')
         working, scheduled = tuple(sorted(working)), tuple(scheduled)
+        correction = correction_reader() if callable(correction_reader) else None
     require(type(body) is bytes and 0 < len(body) <= 2 * 1024**2 and type(ids) is list
-            and (working or ids) and len(ids) <= 4096 and all(type(event) is int for event in ids)
+            and (working or ids or correction is not None) and len(ids) <= 4096 and all(type(event) is int for event in ids)
             and len(set(ids)) == len(ids), 'invalid native terminal order feedback envelope')
     if roster is None:
         roster = native.financial_action_receipt_frontier_v1()['rows']
@@ -74,8 +86,6 @@ def read_order_feedback(native, roster=None):
     pending = tuple(row[:6] for row in roster if row[0] in expected and row[3] is not None and row[-1] is None)
     require(tuple(row[0] for row in pending) == tuple(ids) and reader() == packet,
             'terminal feedback differs from the native pending order roster')
-    correction_reader = getattr(native, 'financial_imported_correction_handoff_v1', None)
-    correction = correction_reader() if working and callable(correction_reader) else None
     require(correction is None or type(correction) is bytes and 0 < len(correction) <= 2 * 1024**2
             and correction_reader() == correction, 'invalid native correction handoff')
     return body, pending, working, scheduled, correction
@@ -104,10 +114,10 @@ def validate_pending_order_receipts(segment, packet, predecessor, source):
         return ()
     require(type(packet) is TerminalOrderFeedback and type(packet.body) is bytes
             and 0 < len(packet.body) <= 2 * 1024**2 and type(packet.pending) is tuple
-            and (packet.pending or packet.working) and len(packet.pending) <= 4096
+            and (packet.pending or packet.retains_order_history()) and len(packet.pending) <= 4096
             and type(packet.working) is tuple and packet.working == segment.working_order_ids
             and type(packet.scheduled) is tuple and len(packet.scheduled) <= 4096 and (packet.working or not packet.scheduled)
-            and (packet.correction is None or packet.working and type(packet.correction) is bytes
+            and (packet.correction is None or type(packet.correction) is bytes
                  and 0 < len(packet.correction) <= 2 * 1024**2)
             and all(type(row) is tuple and len(row) == width and all(type(cell) is int for cell in row)
                     for rows, width in ((packet.pending, 6), (packet.scheduled, 3)) for row in rows)

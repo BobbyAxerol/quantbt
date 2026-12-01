@@ -1,4 +1,4 @@
-//! Native working-order authority owned by the predecessor at a detached cut.
+//! Native order authority owned by the predecessor at a detached cut.
 use crate::{
     account::{carry::*, native_currency::*},
     checkpoint_codec,
@@ -31,9 +31,16 @@ fn future_order(event: &CarryEventV1) -> Option<u64> {
 
 impl WorkingOrderHandoffV1 {
     pub fn decode(bytes: &[u8]) -> FinancialResult<Self> {
+        Self::decode_history(bytes, false)
+    }
+
+    pub fn decode_history(bytes: &[u8], permit_terminal: bool) -> FinancialResult<Self> {
         if bytes.len() > MAX_BYTES { return Err(FinancialErrorV1::Capacity); }
         let value: Self = checkpoint_codec::decode(bytes).map_err(|_| invalid())?;
         value.validate()?;
+        if !permit_terminal && value.working_ids().next().is_none() {
+            return Err(invalid());
+        }
         Ok(value)
     }
 
@@ -60,11 +67,11 @@ impl WorkingOrderHandoffV1 {
 
     pub(super) fn validate(&self) -> FinancialResult<()> {
         let working: BTreeSet<_> = self.working_ids().collect();
-        if working.is_empty() || self.orders.len() > 4096 || self.commands.len() > 4096 || self.scheduled.len() > 4096
+        if self.orders.is_empty() || self.orders.len() > 4096 || self.commands.len() > 4096 || self.scheduled.len() > 4096
             || !(1 << 61..1 << 62).contains(&self.next_operation) {
             return Err(invalid());
         }
-        self.feedback.validate_with_working(&working)?;
+        self.feedback.validate_context(&working)?;
         let mut order_ids = BTreeSet::new();
         let mut command_ids = BTreeSet::new();
         let reservations: BTreeMap<_, _> = self.reservations.iter().map(|row| (row.id, row)).collect();
@@ -158,12 +165,12 @@ impl CarrySessionV1 {
         }
     }
 
-    pub(in crate::account::carry) fn capture_working_orders(&self, observed_at: i64, budget: usize)
+    pub(in crate::account::carry) fn capture_order_handoff(&self, observed_at: i64, budget: usize, terminal: bool)
         -> Option<WorkingOrderHandoffV1> {
         let owner = self.order_execution.as_ref()?;
         if owner.profile.report_mode != ReportModeV1::Incremental || owner.liquidity.is_some() || owner.business_plan.is_some()
             || !owner.algorithms.is_empty() || !owner.packages.is_empty() || !owner.close_all.is_empty()
-            || owner.orders.iter().all(|(_, order)| !order.lifecycle.lifecycle().is_working()) {
+            || terminal == owner.orders.iter().any(|(_, order)| order.lifecycle.lifecycle().is_working()) {
             return None;
         }
         let scheduled: Vec<_> = self.economic.values().filter(|event| future_order(event).is_some()

@@ -344,6 +344,10 @@ impl FinancialReplayOutputCore {
     fn financial_imported_correction_handoff_v1<'py>(&self, py: Python<'py>) -> Option<Bound<'py, pyo3::types::PyBytes>> {
         self.audit_facts.as_ref()?.correction_handoff_v1(py)
     }
+    fn financial_terminal_correction_orders_v1<'py>(&self, py: Python<'py>)
+        -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<u64>)> {
+        self.audit_facts.as_ref()?.terminal_correction_orders_v1(py)
+    }
     fn financial_actual_clock_page_v2<'py>(&self, py: Python<'py>, section: &Bound<'py, PyAny>, start: &Bound<'py, PyAny>,
         limit: &Bound<'py, PyAny>, maximum_cells: &Bound<'py, PyAny>) -> PyResult<Bound<'py, pyo3::types::PyDict>> {
         self.audit_facts.as_ref().ok_or_else(||pyo3::exceptions::PyValueError::new_err("financial audit was not requested"))?

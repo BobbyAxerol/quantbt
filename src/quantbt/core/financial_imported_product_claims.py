@@ -8,13 +8,14 @@ _CLAIMS = 'carry.products.claims'
 _FIELDS = ('account', 'instrument', 'currency', 'remaining', 'amount', 'earliest_payment', 'revision')
 
 
-def pending_product_claims(pages):
+def imported_product_claims(pages, *, include_settled=False):
     if _CLAIMS not in pages.metadata()['sections']:
         return ()
-    rows = tuple(row for row in pages.rows(_CLAIMS) if row['remaining'])
+    closed = {(row['account'], row['instrument']) for row in pages.rows('carry.products.closed')}
+    rows = tuple(row for row in pages.rows(_CLAIMS)
+                 if row['remaining'] or include_settled and (row['account'], row['instrument']) in closed)
     if not rows:
         return ()
-    closed = {(row['account'], row['instrument']) for row in pages.rows('carry.products.closed')}
     profiles = {row['instrument']: row for row in pages.rows('carry.products.profiles')}
     require(len({row['claim_id'] for row in rows}) == len(rows), 'duplicate imported product claim')
     liabilities = defaultdict(lambda: [0, 0])
@@ -24,7 +25,8 @@ def pending_product_claims(pages):
         require((owner, instrument) in closed and profile is not None and profile['kind'] == 'LinearFuture'
                 and (profile['settlement'], profile['earliest_payment']) == (currency, due),
                 'imported product claim requires a closed linear expiry and its original settlement terms')
-        liabilities[owner, currency][int(remaining < 0)] += abs(remaining)
+        if remaining:
+            liabilities[owner, currency][int(remaining < 0)] += abs(remaining)
     for row in pages.rows('account.terminal_transfer_claims'):
         liabilities[row['from'], row['currency']][0] += row['count']
     observed = {(row['account'], row['currency']): [row['receivable'], row['payable']]
@@ -34,7 +36,7 @@ def pending_product_claims(pages):
 
 
 def validate_product_claim_transition(prior, segment, *, detached=None, predecessors=()):
-    inherited = pending_product_claims(prior)
+    inherited = imported_product_claims(prior, include_settled=bool(detached))
     if not inherited:
         return False
     request = segment.binding.executed.request

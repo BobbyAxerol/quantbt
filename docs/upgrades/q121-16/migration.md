@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Detached completed expiry correction /124
+
+Use a paired core and native wheel advertising `financial_imported_completed_correction_v1`. Bind the actual predecessor with `with_action_fx_basis()` and carry its `action_prefix_for_import()`. Keep the original order profile, instruments and opening book. Supply the normal recorded revision and authorization event. The settled claim keeps a zero opening balance and the subsequent payment uses its revised sign.
+[Report](IMPORTED_COMPLETED_CORRECTION_REPORT.md) and [result](imported_completed_correction_result.json).
+
 ## Detached modeled fill correction /123
 
 Use a paired core and native wheel advertising

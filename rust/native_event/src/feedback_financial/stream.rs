@@ -71,7 +71,16 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
     type WorkingBoundary<'py> = (i64, Bound<'py, PyTuple>, Vec<(i64,i64)>, Option<Vec<FxRow>>, Vec<ClaimRow>,
         Vec<ReceiptRow>, Vec<CashRow>, Option<Bound<'py, PyBytes>>, Option<Bound<'py, PyBytes>>);
     let mut correction = None;
-    let (opening_at, profiles, closed, fx, claims, receipts, cash, orders, working) = if bridge.hasattr("_native_imported_owner_boundary_v7")? {
+    let mut completed = false;
+    let (opening_at, profiles, closed, fx, claims, receipts, cash, orders, working) = if bridge.hasattr("_native_imported_owner_boundary_v8")? {
+        let result = bridge.getattr("_native_imported_owner_boundary_v8")?.call1((before, request, prefix))?;
+        let (boundary, body, complete) = result.extract::<(WorkingBoundary<'_>, Option<Bound<'_, PyBytes>>, bool)>()?;
+        correction = body.map(|value| quantbt_engine::account::carry::ImportedCorrectionHandoffV1::decode(value.as_bytes())
+            .map_err(error)).transpose()?;
+        completed = complete;
+        if completed && correction.is_none() { return Err(error("completed correction requires its native journal")); }
+        boundary
+    } else if bridge.hasattr("_native_imported_owner_boundary_v7")? {
         let result = bridge.getattr("_native_imported_owner_boundary_v7")?.call1((before, request, prefix))?;
         let (boundary, body) = result.extract::<(WorkingBoundary<'_>, Option<Bound<'_, PyBytes>>)>()?;
         correction = body.map(|value| quantbt_engine::account::carry::ImportedCorrectionHandoffV1::decode(value.as_bytes())
@@ -126,7 +135,8 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
         }))
     }).collect::<PyResult<_>>()?;
     let products = ImportedProductBoundaryV1::new(profiles, closed)
-        .and_then(|boundary| boundary.with_claims(claims, opening_at)).map_err(error)?;
+        .and_then(|boundary| boundary.with_correction_claims(claims, opening_at, correction.as_ref().filter(|_| completed)))
+        .map_err(error)?;
     let receipts = receipts.into_iter().map(|(predecessor_event, original_event, source_event, owner, economic_at,
         available_at, received_at, operation_ids, rows)| {
         let account = crate::financial_request::physical(owner)?;
@@ -154,7 +164,8 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
     let terminal_orders = orders.map(|body|
         quantbt_engine::orders::execution_v1::TerminalOrderFeedbackV1::decode(body.as_bytes()).map_err(error)).transpose()?;
     let working_orders = working.map(|body|
-        quantbt_engine::orders::execution_v1::WorkingOrderHandoffV1::decode(body.as_bytes()).map_err(error)).transpose()?;
+        quantbt_engine::orders::execution_v1::WorkingOrderHandoffV1::decode_history(body.as_bytes(), completed)
+            .map_err(error)).transpose()?;
     Ok(Some(ImportedFinancialBoundaryV1 {
         opening_at, products, fx, receipts, cash_receipts, terminal_orders, working_orders, correction,
     }))

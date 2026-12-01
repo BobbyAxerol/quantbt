@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Detached completed expiry correction /124.**
+Carry the original terminal order history and completed linear expiry into
+a sealed V6 owner. Verify new signed payables and receivables, repeated
+handoff, idempotent refusal, true FX/funding outcomes and installed restore
+under both margin laws. General acceptance remains open.
+[Report](../docs/upgrades/q121-16/IMPORTED_COMPLETED_CORRECTION_REPORT.md)
+and [result](../docs/upgrades/q121-16/imported_completed_correction_result.json).
+
 **Detached modeled fill correction /123.**
 Join an explicitly authorized recorded revision to its actual predecessor
 fill and linear expiry. Verify pending receivable and flipped payable,

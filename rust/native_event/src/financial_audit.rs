@@ -150,6 +150,14 @@ impl FinancialAuditOutputV1 {
         Some(pyo3::types::PyBytes::new(py, &clock.correction_handoff.as_ref()?.encode()?))
     }
 
+    pub(crate) fn terminal_correction_orders_v1<'py>(&self, py: Python<'py>)
+        -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<u64>)> {
+        let clock = self.observed.clock.as_ref()?.as_ref().ok()?;
+        if !clock.complete_owner || self.request_status != "COMPLETE" { return None; }
+        let handoff = clock.terminal_correction_orders.as_ref()?;
+        Some((pyo3::types::PyBytes::new(py, &handoff.encode()?), handoff.feedback.pending_event_ids().collect()))
+    }
+
     pub(crate) fn actual_clock_page_v2<'py>(&self, py: Python<'py>, section: &Bound<'py, PyAny>,
         start: &Bound<'py, PyAny>, limit: &Bound<'py, PyAny>, cells: &Bound<'py, PyAny>) -> PyResult<Bound<'py, PyDict>> {
         let (section,start,limit,cells)=crate::financial_audit_request::page_arguments(section,start,limit,cells,self.plan)?;

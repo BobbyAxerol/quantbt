@@ -43,6 +43,26 @@ impl FinancialCorrectionLineageV1 {
         })
     }
 
+    pub(crate) fn recognizes_claim(&self, id: u64, claim: &crate::account::products::ProductClaimV1) -> bool {
+        use FinancialOperationKindV1 as Kind;
+        let mut settlements = self.operations.iter().filter(|op| op.correlation_id == id
+            && matches!(op.kind, Kind::PositionSettlement { .. }));
+        let Some(root) = settlements.next() else { return false; };
+        let Kind::PositionSettlement { account, instrument, payout, close: true, .. } = root.kind else {
+            return false;
+        };
+        if settlements.next().is_some() || (account, instrument, payout.currency) != (claim.account, claim.instrument, claim.currency) {
+            return false;
+        }
+        let vintage = self.operations.iter().rev().find_map(|op| match op.kind {
+            Kind::PendingSettlementRevisionV2 { settlement_operation_id, revised_total, .. }
+            | Kind::ModeledSettlementRevisionV3 { settlement_operation_id, revised_total, .. }
+                if settlement_operation_id == root.operation_id => Some((revised_total, op.revision)),
+            _ => None,
+        }).unwrap_or((payout.count, root.revision));
+        vintage == (claim.amount, claim.revision)
+    }
+
     pub(crate) fn correction_account(&self, successor: &FinancialAccountV1) -> FinancialResult<FinancialAccountV1> {
         let invalid = || FinancialErrorV1::InvalidInput("correction lineage differs from the predecessor book");
         if successor.poisoned || !self.matches(successor) {

@@ -42,11 +42,14 @@ impl TerminalOrderFeedbackV1 {
     }
 
     pub(super) fn validate(&self) -> FinancialResult<()> {
-        self.validate_with_working(&BTreeSet::new())
+        if self.pending_rows().next().is_none() {
+            return Err(invalid());
+        }
+        self.validate_context(&BTreeSet::new())
     }
 
-    pub(super) fn validate_with_working(&self, working: &BTreeSet<u64>) -> FinancialResult<()> {
-        if self.rows.len() > MAX_ROWS || (working.is_empty() && self.pending_rows().next().is_none()) {
+    pub(super) fn validate_context(&self, working: &BTreeSet<u64>) -> FinancialResult<()> {
+        if self.rows.is_empty() || self.rows.len() > MAX_ROWS {
             return Err(invalid());
         }
         let mut known = BTreeMap::new();

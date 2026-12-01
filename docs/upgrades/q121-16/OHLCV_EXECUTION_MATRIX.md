@@ -1,5 +1,10 @@
 # Current OHLCV execution and reporting matrix
 
+## Detached completed expiry correction /124
+
+The recorded event route carries terminal order history and a settled linear expiry through an authorized historical correction. Both margin profiles compare signed claim balances and actual receipt timing. OHLC/OLHC path assumptions remain declared.
+[Report](IMPORTED_COMPLETED_CORRECTION_REPORT.md) and [result](imported_completed_correction_result.json).
+
 ## Detached modeled fill correction /123
 
 The recorded event route can restate a sealed pre-expiry fill after a

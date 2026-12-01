@@ -1,5 +1,10 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Detached completed expiry correction /124
+
+The recorded V6 owner can restore a settled expiry claim with every order terminal, including an earlier report still awaiting receipt. A revised fill carries its order lineage and opens only its new monetary delta. The fully paid claim retains its original identity through restore.
+[Report](IMPORTED_COMPLETED_CORRECTION_REPORT.md) and [result](imported_completed_correction_result.json).
+
 ## Detached modeled fill correction /123
 
 The recorded V6 boundary carries the original native facts needed for a

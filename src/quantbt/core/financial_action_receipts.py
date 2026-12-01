@@ -456,7 +456,7 @@ def collect_action_receipts(result, executed, pages, accounts):
     posted_funding, unposted_funding = funding_payment_owners(pages, pending)
     imported = match_imported_receipts(rows, events, prior.product_payments if prior else (),
                                        prior.cash_payments if prior else (), terminal=prior_orders is not None,
-                                       working=prior_orders is not None and bool(prior_orders.working))
+                                       working=prior_orders is not None and prior_orders.retains_order_history())
     imported_orders = match_imported_order_receipts(rows, events, prior_orders)
     latest = {}
     seen = set()

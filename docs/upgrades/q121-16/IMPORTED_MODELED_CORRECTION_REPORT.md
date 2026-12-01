@@ -64,3 +64,5 @@ ownership, native margin, FX, hedge and durable outcome remain open. The old
 Rust boundary remains missing evidence. Nautilus remains opt-in for owned
 stops. OHLC/OLHC remain declared simulation paths. Q121-16.7 and 16.8 remain
 open. CI and release await approval. [Structured result](imported_modeled_correction_result.json).
+
+[Completed expiry correction successor](IMPORTED_COMPLETED_CORRECTION_REPORT.md).

@@ -776,3 +776,13 @@ paid cash, original funding, claim sign, restore and observed FX fee basis.
 Broader terminal/settled histories, ownership and native endpoint coverage
 remain open.
 [Report](IMPORTED_MODELED_CORRECTION_REPORT.md) and [result](imported_modeled_correction_result.json).
+
+### Detached completed expiry correction /124
+
+R1, R2, R2B, R4, R5, R6, R8 and R10 advance for authorized recorded fill
+corrections after terminal order history and a settled linear expiry.
+The successor records the new signed claim and preserves previously paid
+cash through initial admission, durable restore and another detachment.
+Broader execution, ownership and complete endpoint qualification remain
+open.
+[Report](IMPORTED_COMPLETED_CORRECTION_REPORT.md) and [result](imported_completed_correction_result.json).
