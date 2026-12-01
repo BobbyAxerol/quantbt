@@ -71882,6 +71882,22 @@ independent looks.
 [Current register](../docs/upgrades/ri/ri-full-closure-p12-review-register-139-catalog-deep-snapshot.json) ·
 [Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
 
+<a id="ri-full-closure-p01-handoff-native-predeclared-market-reports-140"></a>
+**Phase 1 /140 predeclared market and recorded input handoff.**
+Steps 1–5 authenticate Q121 `f7544eb` and its 140-entry owner seal,
+24 Git paths, 688 installed cases and 12 focused cases. New quote
+clocks preserve eligibility and receipt timing, and a previously
+booked recorded fill retains its pending receipt with exactly one
+new physical suffix fill. Two new cold packets and two compatible
+/139 restores retain exact cash, fills and signed outcome. The read
+rehashes 129 paths and creates zero scratch, with zero new account
+or independent work. Q121 owns scheduling, booking, completion and
+restore. RI owns cutoff readback. Shared plan hunks are disjoint.
+OMA holds its separate pins and the recorded transport overlap.
+RI next verifies the /140 custody projection and exact consumer.
+[Owner report](../docs/upgrades/ri/ri-full-closure-p01-handoff-native-predeclared-market-reports-140.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-native-predeclared-market-reports-140.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
