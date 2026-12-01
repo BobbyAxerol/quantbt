@@ -60557,6 +60557,12 @@ protected hashes. Removing three exact scratch paths returned
 and the original negative and harness results remain in custody.
 [W5 rollback and cleanup receipt](../docs/upgrades/oma/oma-12-current-exact-rollback.json)
 
+The exact INT-06 and POL-04 lane adds receipt 86. Host verification
+checked 183 processes and 192 protected paths. The three admitted
+scratch removals observed 113,373,184 additional free bytes and 1,880
+free inodes. The first source nonpasses and all checkpoint bytes remain
+in custody. [Policy, hedge and cleanup](../docs/upgrades/oma/oma-12-current-int06-pol04.json)
+
 **Goal.** Recover provably unused workspace resources while retaining
 source and the evidence and tooling needed by the three worktrees.
 
@@ -62906,6 +62912,20 @@ hashes for campaign and package-budget. The exact owner and reviewer
 gates remain in the register.
 [Route, guide and scoped rollback](../docs/upgrades/oma/oma-12-report.md#exact-rollback-and-restore-on-the-final-wheel-pair) ·
 [Raw packet and role evidence](../docs/upgrades/oma/oma-12-current-exact-rollback.json)
+
+**Exact INT-06, POL-04 and parallel expiry witness.** On `4b5be4d`
+source and both offline wheels reproduce 26 joined account cells,
+four cold restores and eight definition cutoffs per role. Native
+lot, cash, fee and funding oracles agree. The joined continuation
+keeps separate funding and cancel receipts at clock 26. Definition
+cancellation releases 400 quote counts at 20 s with receipt at 22 s.
+The original absolute ordinals across execution routes remain in
+custody. RI's isolated `/143` composition `17e890f` records zero bare
+expiry omissions and two funding restores per installed role. Its
+producer patch has Q121 adoption pending. The exact venue scopes,
+signed population and formal reviewer still govern OMA acceptance.
+[Route, guide and owner gates](../docs/upgrades/oma/oma-12-report.md#exact-joined-hedge-funding-and-definition-transition-readback) ·
+[Exact artifact and peer evidence](../docs/upgrades/oma/oma-12-current-int06-pol04.json)
 
 **W7 candidate review packet.** The pinned guide supplies 27 checklist
 items across §§19.4–19.5. The packet links each to artifact/evidence

@@ -1241,3 +1241,43 @@ additional free bytes and 2,734 free inodes. OMA's inventory has 85
 receipts. The prior artifacts, failed probes and both sets of checkpoint
 packets remain in custody.
 [Host cleanup receipt](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-59/cleanup.json)
+
+## Exact joined hedge, funding and definition-transition readback
+
+**Goal and scope.** Requalify the registered modeled INT-06 and POL-04
+fixtures on `4b5be4d` with Q121 `/122 fd80034` and RI `4f4d388`.
+Source and both installed wheel roles show the same native traces with
+the corrected ELF. The reused oracles assert literal native counts
+and distinguish economic, availability and receipt clocks.
+[Guide and acceptance matrix](../../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17) ·
+[Raw traces and exact artifacts](oma-12-current-int06-pol04.json)
+
+| Guide | Route and owner | Clock and local exit | Remaining closure |
+| --- | --- | --- | --- |
+| OMA:INT-06, VAL-01/05 | Native joined package through the Q121 execution owner and `NativeFinancialStreamSessionV2`. OMA owns the literal fixture and RI owns downstream readback. | Each role passes 26 joined cells and four cold restores. The base fee leaves a 29,700-lot hedge and the quote fee leaves 30,000 lots. Entitlement at 21 uses the actual 20,000 short lots. Funding books once at 23 and reaches the client at 26, distinct from the cancellation effective at 24 and received at 26. The four restored cases keep three inherited fills and perform one suffix fill. | Exact venue funding and settlement authority, broader account/product scope and formal review. |
+| OMA:POL-04, VAL-03 | The public modeled GTC and instrument definition route. Q121 owns the definition and clock and OMA owns the modeled policy. | All eight cutoffs reproduce the original native audit. The old three-lot fill keeps definition 1. The rule is effective at 15 s, available at 20 s and received at 22 s. Cancellation releases 400 quote counts for the four remaining lots at 20 s. The revised grid and minimum reject the off-grid and undersized requests. Both changes to canonical encoding are refused. | Account-effective authority and calibrated transition for the exact venue profile. |
+
+All 12 new hedge checkpoints reproduce the earlier packet digests.
+Cold and uninterrupted segmented traces agree. The one-shot comparison
+retains the existing absolute-order-ordinal differences with matching
+relative terminal order, monetary fields and client clocks. The initial
+three source probes reached the missing source-role metadata entry.
+The corrected admission supplies the exact ELF for that role. Its
+re-executions reproduce the original four partial checkpoint files
+byte for byte. The original logs remain in custody.
+
+**Parallel handoff.** RI's isolated `/143` composition `17e890f`
+has terminal expiry and funding witness files on its own native ELF.
+The source fence reproduces three missing-authority failures on the
+producer baseline and passes all four cases on the composed source.
+Both wheel roles report zero bare omissions and two verified funding
+restores. RI records the guard patch as applicable to the producer
+base and explicitly leaves Q121 adoption pending. OMA retains its
+approved `/122` artifact scope and formal independent review remains
+open. [Peer exact witness, patch and scope](oma-12-current-int06-pol04.json)
+
+**Cleanup.** The host check inspected 183 processes, rehashed 192
+protected paths and retained the first source attempt. Removing three
+exact scratch paths observed 113,373,184 additional free bytes and
+1,880 free inodes. The operational inventory now covers 86 receipts.
+[Host cleanup receipt](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-60/cleanup.json)
