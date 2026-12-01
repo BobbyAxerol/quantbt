@@ -102,7 +102,7 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
             return invalid("maintenance IOC requires an owned gross risk profile");
         };
         let group = match owner.method {
-            RiskMethodV1::Gross => (false, u64::from(check.account.0)),
+            RiskMethodV1::Gross | RiskMethodV1::TieredGross(_) => (false, u64::from(check.account.0)),
             RiskMethodV1::CrossGross(id) => (true, id),
             _ => return invalid("maintenance IOC requires gross risk"),
         };

@@ -66,8 +66,14 @@ fn unit<'py>(py: Python<'py>, u: &RiskUnitReportV1) -> PyResult<Bound<'py, PyDic
     d.set_item("factors", factors)?;
     d.set_item("profile_id", u.profile_id)?;
     d.set_item("profile_revision", u.profile_revision)?;
-    d.set_item("method", u.method.map(|m| format!("{m:?}")))?;
-    if let Some(RiskMethodV1::CrossGross(id)) = u.method {
+    d.set_item("method", u.method.as_ref().map(|m| {
+        if matches!(m, RiskMethodV1::TieredGross(_)) { "TieredGross".to_owned() } else { format!("{m:?}") }
+    }))?;
+    if let Some(RiskMethodV1::TieredGross(schedule)) = &u.method {
+        d.set_item("margin_manifest_sha256", &schedule.manifest_sha256)?;
+        d.set_item("margin_resolved_sha256", &schedule.resolved_sha256)?;
+    }
+    if let Some(RiskMethodV1::CrossGross(id)) = &u.method {
         d.set_item("margin_pool_id", id)?;
         d.set_item("margin_numbers_scope", "PHYSICAL_MEMBER_BEFORE_POOLING")?;
     }

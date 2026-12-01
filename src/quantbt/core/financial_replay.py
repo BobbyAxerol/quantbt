@@ -143,7 +143,10 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
     envelope = FinancialExecutionRequestV1.from_mapping(request) if type(request) is dict else request
     request = financial_component(envelope)
     audit_requirements = audit_capabilities(request)
-    cross_margin = required_cross_margin_capabilities(request)
+    from .risk import required_tiered_maintenance_capabilities
+
+    cross_margin = (*required_cross_margin_capabilities(request),
+                    *required_tiered_maintenance_capabilities(request))
     product_order_capabilities = recorded_linear_product_risk_capabilities(request)
     bar_capabilities = controller_capabilities(request)
     bracket_capabilities = contingent_capabilities(request)

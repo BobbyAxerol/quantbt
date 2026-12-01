@@ -48,7 +48,7 @@ impl CarrySessionV1 {
             || request.frame.fx_to_reporting.len() != self.frame.fx_to_reporting.len()
             || request.frame.instrument_marks.len() != self.frame.instrument_marks.len()
             || request.profiles.is_empty()
-            || request.profiles.iter().any(|p| p.method != RiskMethodV1::Gross)
+            || request.profiles.iter().any(|p| !matches!(p.method, RiskMethodV1::Gross | RiskMethodV1::TieredGross(_)))
             || !request.scenarios.is_empty() || !request.commitments.is_empty()
             || request.planner.is_some() || !request.factor_bands.is_empty()
             || request.frame.fx_to_reporting.iter().chain(&request.frame.instrument_marks)

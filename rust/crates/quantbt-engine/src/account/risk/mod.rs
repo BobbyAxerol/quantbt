@@ -5,6 +5,7 @@ mod envelope;
 mod liquidity;
 mod planner;
 mod pools;
+mod tiered;
 mod types;
 mod validation;
 

@@ -1,6 +1,6 @@
 //! Bounded cold lowering into the shared financial risk contract.
 use crate::financial_request::{
-    currency, exact, int_attr, integer, operation, physical, price, unsigned,
+    currency, exact, int_attr, integer, instrument, operation, physical, price, unsigned,
 };
 use pyo3::{exceptions::PyValueError, prelude::*, types::PyInt};
 use quantbt_engine::account::{
@@ -53,11 +53,39 @@ fn operations(v: &Bound<'_, PyAny>) -> PyResult<Vec<FinancialOperationV1>> {
         .map(|v| operation(v, 0))
         .collect()
 }
+fn maintenance_schedule(v: &Bound<'_, PyAny>) -> PyResult<RiskMaintenanceScheduleV1> {
+    let basis = match v.getattr("basis")?.extract::<String>()?.as_str() {
+        "native_lots" => RiskMaintenanceBasisV1::Lots {
+            contract_step: exact(v, "contract_step")?,
+            contract_multiplier: exact(v, "contract_multiplier")?,
+        },
+        "settlement_notional" => RiskMaintenanceBasisV1::SettlementNotional,
+        _ => return Err(error("unsupported tiered maintenance basis")),
+    };
+    let mut tiers = Vec::new();
+    for tier in rows(v, "tiers", 256)? {
+        tiers.push(RiskMaintenanceTierV1 {
+            upper_bound: tier.getattr("upper_bound")?.extract()?,
+            rate: tier.getattr("rate")?.extract()?,
+            deduction: tier.getattr("deduction")?.extract()?,
+        });
+    }
+    Ok(RiskMaintenanceScheduleV1 {
+        instrument: instrument(int_attr(v, "instrument")?)?,
+        basis,
+        tiers,
+        manifest_sha256: v.getattr("manifest_sha256")?.extract()?,
+        resolved_sha256: v.getattr("resolved_sha256")?.extract()?,
+    })
+}
 fn profile(v: &Bound<'_, PyAny>, currencies: usize) -> PyResult<RiskProfileV1> {
     let method = match v.getattr("method")?.extract::<String>()?.as_str() {
         "gross" => RiskMethodV1::Gross,
         "scenario" => RiskMethodV1::Scenario,
         "venue_exact" => RiskMethodV1::VenueExact,
+        "tiered_gross" => RiskMethodV1::TieredGross(std::sync::Arc::new(
+            maintenance_schedule(&v.getattr("maintenance_schedule")?)?,
+        )),
         "cross_gross" => {
             let id = v.getattr("pool_id")?;
             if !id.is_exact_instance_of::<PyInt>() {
