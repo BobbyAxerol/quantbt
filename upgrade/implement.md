@@ -70601,6 +70601,20 @@ Cleanup verifies 103 retained pins and leaves zero scratch.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-cumulative-forward-126.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-cumulative-forward-126.json)
 
+<a id="ri-full-closure-p12-review-register-126-cumulative-forward"></a>
+**Phase 12 /126 delivery register.** Step 58 verifies 216 requirements,
+231 receipts and 1,900 literal assertions. The handoff, custody,
+Forward source and two installed receipts bind the exact scoped
+evidence on a2b2a2265b1d. All 210 scoped and six
+unestablished statuses remain in the register.
+
+The Q121 expiry-component gate records 66 authority failures in the
+expanded matrix and the raw opening receipt remains open. The
+producer-wide index stays sealed through /124. The 15,988 missing
+and three changed originals, ten RI-F bindings and 29 final signoffs
+remain open. Independent looks remain at zero.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-126-cumulative-forward.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 

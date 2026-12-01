@@ -7024,6 +7024,164 @@
         "cleanup.scratch": 0,
         "cleanup.mounts_inactive": true
       }
+    },
+    "ri-125-forward-origin-byte-admission-source": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p09-forward-origin-budget-125.json",
+      "receipt_sha256": "2c15e801cde97c25165061eb733f34b16090fe53bfb267b768689e65c863c40d",
+      "receipt_commit": "d79822c6062d4d56558364104df5e3bc54824406",
+      "source_artifact_pins": {
+        "q121": "557fcfb5f9346939ae873a1432b8161952aeb3b3",
+        "prior_candidate": "b80e3206e5d70e614289f93f2ef0907aa2ee98f7"
+      },
+      "path": "Bounded retained Forward-origin accumulation",
+      "contract_profile": "Exact source and 128-origin read-only study",
+      "data_role": "Synthetic retained chronological labels",
+      "oracle": "Check exact-size success and refuse one byte short.",
+      "observed": "The 32 KiB cap stops after twelve origins. Accepted output is byte-identical.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_FORWARD_OUTPUT_ADMISSION_SOURCE_PASS_HISTORICAL_PROFILE_OPEN",
+        "regression.source_green.tests": 182,
+        "regression.with_historical_profile.failures": 1,
+        "regression.exact_cap_and_one_byte_short_verified": true,
+        "benchmark.baseline_limit.qualified_origins": 128,
+        "benchmark.candidate_limit.qualified_origins": 12,
+        "benchmark.candidate_full.output.size_bytes": 363937,
+        "financial_executions": 0,
+        "holdout_looks": 0
+      }
+    },
+    "ri-125-forward-origin-byte-admission-installed": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-forward-origin-budget-125.json",
+      "receipt_sha256": "d66e7523e92379af8b6305e158149562e5a8a216e06bf499cad0a1ff3f5e309a",
+      "receipt_commit": "ba58ae2f8f4ac4e9a8d8c2d361a563d27927d8f9",
+      "source_artifact_pins": {
+        "q121": "557fcfb5f9346939ae873a1432b8161952aeb3b3",
+        "candidate": "f65fd48a38a1c41f5fa9ec6642ff60557e518e17",
+        "wheel": "a405656a76400686cb4cbff94245ef356a9614e6d8878392521fffcbca13a616"
+      },
+      "path": "Exact Forward origin reader in both offline wheels",
+      "contract_profile": "Q121 /125 and exact current Forward package",
+      "data_role": "Synthetic retained labels and ingest controls",
+      "oracle": "Retain 242 cases and all 47 original fixture digests.",
+      "observed": "Thirty-four additional tests cover exact Forward reads and the budget on all three roles.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_FORWARD_ORIGIN_INSTALLED_PASS",
+        "reader_cases_per_role": 276,
+        "inherited_cases": 242,
+        "fixture_files": 49,
+        "step_58.register_dispositions_unchanged": true,
+        "cleanup.scratch_roots_remaining": 0,
+        "new_financial_executions": 0,
+        "holdout_looks": 0
+      }
+    },
+    "q121-126-ri-cumulative-handoff": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-order-126.json",
+      "receipt_sha256": "5c0721927401a9f1be82173d9ee9165cb6d0d9ce252d3642ca4e48d30cd32407",
+      "receipt_commit": "83d47ad720fb52419a762ed08c5e0e739e1b7ff8",
+      "source_artifact_pins": {
+        "q121": "753bb61200eb67c7bdbc6668c355184b1eaed652",
+        "elf": "51b0e05346bb709ad3c47b53dad191b84db1e00d1a8200f04a901b0f9b5360da"
+      },
+      "path": "Authenticated cumulative working-order continuation and terminal batch",
+      "contract_profile": "Q121 V6 reduce-only and opted-in terminal cumulative history",
+      "data_role": "Original sealed owner proof and exact predecessor negative controls",
+      "oracle": "Reconcile two margin-law cold readbacks and deny the new capability on /125.",
+      "observed": "Compatibility rebuild preserves terminal receipt-only flow. Raw opening-fill receipt stays open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "LOCAL_PRODUCER_HANDOFF_AUTHENTICATED",
+        "owner_retained_count": 199,
+        "stored_packets": 6,
+        "tests.focused.passed": 23,
+        "tests.direct-wheel.passed": 197,
+        "rust_passed": 1095,
+        "rust_ignored": 12,
+        "rejected_terminal_capture.failed": 15,
+        "raw_opening_feedback.status": "OPEN",
+        "raw_opening_feedback.root": 31,
+        "raw_opening_feedback.received_at": 8,
+        "new_financial_executions": 0,
+        "new_restore_executions": 0,
+        "holdout_looks": 0
+      }
+    },
+    "q121-126-ri-retained-custody-overlay": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-126.json",
+      "receipt_sha256": "501d9e0d1cb5b68dea09cdeefabd66741156560fe9a3b06ac37444eeaa650479",
+      "receipt_commit": "32c4f09d2c545d9ae70f526db08d59bbe38d4852",
+      "source_artifact_pins": {
+        "q121": "753bb61200eb67c7bdbc6668c355184b1eaed652",
+        "projected_sha256": "72299e698c5bce0f3f17a5f55a7916169c8e0ae95ec62f348bf590b786c0af81",
+        "sealed_index_through": "0019d3d6c7cd5f858a13958c89cd5259a2b1a8fa"
+      },
+      "path": "Scoped RI projection following the /126 sealed owner overlay",
+      "contract_profile": "Producer-wide /124 index plus Git and retained overlays",
+      "data_role": "Read-only path/digest metadata",
+      "oracle": "Replay exact predecessor and verify no changes in the original gap paths.",
+      "observed": "542,648 scoped paths verify. Q121 owns producer-wide continuity beyond /124.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_RI_CUSTODY_PROJECTION_OWNER_WIDE_INDEX_OPEN",
+        "index_paths": 542648,
+        "overlay_layer.added": 179,
+        "overlay_layer.changed": 21,
+        "overlay_layer.removed": 0,
+        "owner_sealed_retained_entries": 199,
+        "owner_wide_index_open": true,
+        "missing_paths": 15988,
+        "changed_paths": 3,
+        "events_on_known_gaps": 0,
+        "external_payload_reads": 0,
+        "alias_payload_reads": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch": 0
+      }
+    },
+    "q121-126-ri-installed-cumulative-and-forward": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-cumulative-forward-126.json",
+      "receipt_sha256": "64d46bcd5ec8f3eb7147aad169025dda6be5026b08aad0ac353be29a2c865138",
+      "receipt_commit": "21f2d6707d3f5b5125bf4e3e2f910533b8663aeb",
+      "source_artifact_pins": {
+        "q121": "753bb61200eb67c7bdbc6668c355184b1eaed652",
+        "candidate": "a2b2a2265b1d29b6a61c13e5b85679588048f4f9",
+        "core_wheel_sha256": "1af851fd73983d2faa93beb269c41efdbcdd7f39c5c48e86d0c363f3bd48a0b5"
+      },
+      "path": "Exact installed reader and cumulative history negotiation",
+      "contract_profile": "Q121 /126 source, two offline wheels and eleven native generations",
+      "data_role": "Retained synthetic readers and installed pre-dispatch probes",
+      "oracle": "Keep all 276 reader cases and refuse cumulative history with the exact predecessor.",
+      "observed": "All twenty-two pairings verify. Expiry-component and raw-opening gates still require Q121.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_CUMULATIVE_126_AND_FORWARD_INSTALLED_OPEN_GATES",
+        "reader_cases_per_role": 276,
+        "inherited_cases": 276,
+        "fixture_files": 49,
+        "cumulative_boundary_decisions": {
+          "ACCEPTED": 24,
+          "MISSING_NATIVE_CAPABILITY": 20
+        },
+        "cumulative_adapter_decisions": {
+          "ADMITTED_BEFORE_FACTORY": 12,
+          "MISSING_NATIVE_CAPABILITY": 4
+        },
+        "authority_preflight_counts": {
+          "component.ACCEPTED_WITHOUT_AUTHORITY": 66,
+          "component.REFUSED": 22,
+          "mapping.REFUSED": 88,
+          "product.REFUSED": 88,
+          "typed.REFUSED": 88
+        },
+        "current_and_predecessor_invalid_expiry_component_admissions": 12,
+        "owner_wide_custody_open": true,
+        "raw_opening_feedback.status": "OPEN",
+        "holdout_looks": 0,
+        "new_financial_executions": 0,
+        "cleanup.scratch_roots_remaining": 0
+      }
     }
   },
   "requirements": [
@@ -10033,7 +10191,9 @@
         "q121-124-ri-completed-correction-handoff",
         "q121-124-ri-custody",
         "q121-125-ri-settlement-dispatch-handoff",
-        "q121-125-ri-custody-overlay"
+        "q121-125-ri-custody-overlay",
+        "q121-126-ri-cumulative-handoff",
+        "q121-126-ri-retained-custody-overlay"
       ],
       "open_items": {
         "owners": [
@@ -11369,7 +11529,9 @@
         "q121-124-ri-completed-correction-handoff",
         "q121-124-ri-installed-completed-correction",
         "q121-125-ri-settlement-dispatch-handoff",
-        "q121-125-ri-installed-settlement-and-crossfit"
+        "q121-125-ri-installed-settlement-and-crossfit",
+        "q121-126-ri-cumulative-handoff",
+        "q121-126-ri-installed-cumulative-and-forward"
       ],
       "open_items": {
         "owners": [
@@ -13215,7 +13377,9 @@
         "q121-124-ri-completed-correction-handoff",
         "q121-124-ri-installed-completed-correction",
         "q121-125-ri-settlement-dispatch-handoff",
-        "q121-125-ri-installed-settlement-and-crossfit"
+        "q121-125-ri-installed-settlement-and-crossfit",
+        "q121-126-ri-cumulative-handoff",
+        "q121-126-ri-installed-cumulative-and-forward"
       ],
       "open_items": {
         "owners": [
@@ -13555,7 +13719,10 @@
         "ri-121-namespace-identity-work-source",
         "ri-121-namespace-identity-work-installed",
         "ri-122-crossfit-egress-source",
-        "ri-122-crossfit-egress-installed"
+        "ri-122-crossfit-egress-installed",
+        "ri-125-forward-origin-byte-admission-source",
+        "ri-125-forward-origin-byte-admission-installed",
+        "q121-126-ri-installed-cumulative-and-forward"
       ],
       "open_items": {
         "owners": [
@@ -13834,7 +14001,9 @@
         "ri-122-crossfit-egress-installed",
         "q121-123-ri-installed-detached-correction",
         "q121-124-ri-installed-completed-correction",
-        "q121-125-ri-installed-settlement-and-crossfit"
+        "q121-125-ri-installed-settlement-and-crossfit",
+        "ri-125-forward-origin-byte-admission-installed",
+        "q121-126-ri-installed-cumulative-and-forward"
       ],
       "open_items": {
         "owners": [
