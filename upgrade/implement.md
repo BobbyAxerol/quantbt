@@ -71609,6 +71609,20 @@ the original gaps. OMA retains its pinned tuple.
 [Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-137.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-137.json)
 
+<a id="ri-full-closure-p12-installed-modeled-placement-137"></a>
+**Phase 12 /137 installed reader and placement ingress.** Steps
+56–57 qualify `7133be9e321d` on Q121 `fb8e8ba`. Source and both
+offline wheels pass 285 cases each with 53 fixtures. The wheel bytes
+match. Forty-two native pairs preserve inherited pre-dispatch outcomes,
+including 96 working admissions, 48 capability refusals and 30 scope
+refusals. The 126 bare expiry-component findings include 12 on the
+two nearest generations. Q121 owns guard adoption and native placement.
+RI owns reader and ingress reruns. OMA keeps its independent tuple.
+Cleanup rehashes 188 paths, reclaims 1,861,746,688 isolated tmpfs bytes
+and leaves zero scratch. All release and holdout gates remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-placement-137.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-placement-137.json)
+
 **Phase 1 parallel handoff refresh.** Compared commit messages, working
 diffs, detailed guides and unified plans at Q121 `/137` `fb8e8ba`, RI
 `7bc2420` and OMA `0431672`. Q121 and RI have zero textual conflicts.
