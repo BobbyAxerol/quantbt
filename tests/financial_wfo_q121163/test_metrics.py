@@ -92,7 +92,7 @@ def _score(result, request):
 
 
 def _capital(*, payload=(-1, 0, 0, 50), pre=110.0, post=160.0, close=176.0,
-             fees=(), accounts=(0,), currencies=None, fx=None, orders=None):
+             fees=(), accounts=(0,), currencies=None, fx=None, orders=None, days=2):
     op = FinancialOperation(operation_id=10, source_event_id=110, kind="capital", payload=payload,
         economic_at=DAY // 2, available_at=DAY // 2, fees=fees)
     changes = dict(operations=(op,), accounts=accounts, order_bundle=orders)
@@ -100,11 +100,12 @@ def _capital(*, payload=(-1, 0, 0, 50), pre=110.0, post=160.0, close=176.0,
         changes.update(instruments=(FinancialInstrument(0, "1"),), marks=(FinancialPrice(100.0, 0, 0),))
     if currencies is not None:
         changes.update(currencies=currencies, fx=fx)
-    request = _request(2, **changes)
+    request = _request(days, **changes)
     ident = (10, 110, 0) if orders is None else (10, 0, 0)
     rows = [_row(0, 0, 100.0), _row(2, DAY // 2, pre, 0, ident),
-        _row(3, DAY // 2, post, 1, ident), _row(4, DAY, close, 1),
-        _row(4, 2 * DAY, close, 1), _row(5, 2 * DAY, close, 1)]
+            _row(3, DAY // 2, post, 1, ident)]
+    rows.extend(_row(4, day * DAY, close, 1) for day in range(1, days + 1))
+    rows.append(_row(5, days * DAY, close, 1))
     flows = ((10, DAY // 2, *payload),)
     return request, _result(request, rows, flows)
 
@@ -169,6 +170,49 @@ def test_literal_exact_deposit_withdrawal_and_full_scope_transfer(payload, pre, 
     assert score.total_return == pytest.approx(0.21)
     np.testing.assert_equal(score.physical_nav, result.observation_history.buffers["nav"])
     assert score.nav[0] == close
+
+
+@pytest.mark.parametrize(("days", "close"), [(1, 0.), (2, 0.), (2, -7.)],
+                         ids=["only-sample", "later-zero", "later-deficit"])
+def test_full_redemption_censors_the_declared_scope(days, close):
+    request, result = _capital(payload=(0, -1, 0, 110), post=0., close=close, days=days)
+    score = _score(result, request)
+
+    assert score.status is Status.CENSORED
+    assert score.reason == "FULL_REDEMPTION_SCOPE_END_REQUIRED"
+    assert score.bankruptcy_at_ns is None
+    assert score.sample_status == (Status.CENSORED,) * days
+    assert score.sample_reasons == (score.reason,) * days
+    assert score.returns[0] == pytest.approx(.1)
+    assert score.unit_nav[0] == 110.
+    assert np.isnan(score.returns[1:]).all()
+    assert score.nav[-1] == close
+    np.testing.assert_array_equal(score.physical_nav[:3], (100., 110., 0.))
+    assert score.reporting is None and score.raw_sharpe is None
+
+
+def test_overdrawn_capital_withdrawal_has_an_invalid_scope():
+    request, result = _capital(payload=(0, -1, 0, 111), post=-1., close=-7.)
+    score = _score(result, request)
+
+    assert score.status is Status.INVALID
+    assert score.reason == "INVALID_REDEMPTION_CAPITAL"
+    assert score.bankruptcy_at_ns is None
+    assert score.sample_status == (Status.INVALID, Status.CENSORED)
+    assert score.sample_reasons == (score.reason, score.reason)
+    assert score.returns[0] == pytest.approx(.1) and np.isnan(score.returns[1])
+    assert score.physical_nav[2] == -1. and score.nav[-1] == -7.
+    assert score.reporting is None and score.raw_sharpe is None
+
+
+def test_fee_deficit_at_full_redemption_keeps_bankruptcy():
+    request, result = _capital(payload=(0, -1, 0, 110), post=-1., close=-1., fees=((0, 1, 7),))
+    score = _score(result, request)
+
+    assert score.status is Status.BANKRUPT
+    assert score.bankruptcy_at_ns == DAY // 2
+    assert score.sample_status == (Status.BANKRUPT, Status.CENSORED)
+    assert score.physical_nav[2] == -1. and np.isnan(score.returns[1])
 
 
 def test_ordered_same_time_capital_changes_are_not_net_aggregated():

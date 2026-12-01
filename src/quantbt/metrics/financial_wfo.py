@@ -207,6 +207,7 @@ def _periods(evidence, selected, boundaries):
     units, opening = 1.0, float(b["nav"][0])
     blocked = evidence.reason(0)
     bankruptcy_at = None
+    capital_termination = None
     if blocked is None and opening <= 0:
         blocked, bankruptcy_at = "NONPOSITIVE_OPENING_CAPITAL", int(b["clocks"][0, 0])
     previous = 0
@@ -215,7 +216,7 @@ def _periods(evidence, selected, boundaries):
             states.append(FinancialWfoStatus.CENSORED)
             reasons.append(blocked)
             continue
-        exact, invalid = [], None
+        exact, invalid, boundary_nav = [], None, None
         closing = float(b["nav"][end])
         for row in range(previous + 1, end + 1):
             invalid = evidence.reason(row)
@@ -225,6 +226,7 @@ def _periods(evidence, selected, boundaries):
                 exact.extend(boundaries[row])
                 if any(item.pre_nav <= 0 or item.post_nav <= 0 for item in boundaries[row]):
                     closing = boundaries[row][-1].post_nav
+                    boundary_nav = float(b["nav"][row])
                     break
             elif b["nav"][row] <= 0 and b["kinds"][row] != 2:
                 value = float(b["nav"][row])
@@ -251,16 +253,24 @@ def _periods(evidence, selected, boundaries):
         units, opening = interval.units, interval.unit_nav
         if interval.terminal_reason is not None or opening <= 0:
             blocked = interval.terminal_reason or "NONPOSITIVE_CAPITAL_CONTINUATION"
-            candidates = [row for row in range(selected[sample - 1] + 1 if sample else 1, end + 1)
-                          if b["nav"][row] <= 0]
-            if candidates:
-                bankruptcy_at = int(b["clocks"][candidates[0], 0])
-            states.append(FinancialWfoStatus.BANKRUPT if bankruptcy_at is not None else FinancialWfoStatus.INVALID)
+            if blocked == "INVALID_REDEMPTION_CAPITAL":
+                capital_termination = FinancialWfoStatus.INVALID, blocked
+            elif blocked == "FULL_REDEMPTION_SCOPE_END_REQUIRED" and boundary_nav is not None and boundary_nav >= 0:
+                # A separately observed fee deficit at the same boundary still reaches bankruptcy handling.
+                capital_termination = FinancialWfoStatus.CENSORED, blocked
+            if capital_termination is None:
+                candidates = [row for row in range(selected[sample - 1] + 1 if sample else 1, end + 1)
+                              if b["nav"][row] <= 0]
+                if candidates:
+                    bankruptcy_at = int(b["clocks"][candidates[0], 0])
+                states.append(FinancialWfoStatus.BANKRUPT if bankruptcy_at is not None else FinancialWfoStatus.INVALID)
+            else:
+                states.append(capital_termination[0])
             reasons.append(interval.simple_reason or blocked)
         else:
             states.append(FinancialWfoStatus.VALID)
             reasons.append(None)
-    return returns, units_nav, tuple(states), tuple(reasons), bankruptcy_at
+    return returns, units_nav, tuple(states), tuple(reasons), bankruptcy_at, capital_termination
 
 
 def _report(times, unit_nav, returns, opening_at, opening_nav, source):
@@ -329,17 +339,19 @@ def score_financial_wfo(result, request, expected_grid_times_ns, opening_at_ns):
         boundaries = capital_boundaries(evidence, request)
     except MissingEvidence as error:
         return _unavailable(times, opening_at_ns, fills, str(error), nav=nav, source=source, evidence=evidence)
-    returns, unit_nav, states, reasons, bankruptcy_at = _periods(evidence, selected, boundaries)
+    returns, unit_nav, states, reasons, bankruptcy_at, capital_termination = _periods(evidence, selected, boundaries)
     opening_nav = float(evidence.buffers["nav"][0])
     report = None
     valid = np.isfinite(returns)
     reduction_error = None
-    if len(times) and valid.all() and opening_nav > 0:
+    if capital_termination is None and len(times) and valid.all() and opening_nav > 0:
         try:
             report = _report(times, unit_nav, returns, opening_at_ns, opening_nav, source)
         except (ValueError, OverflowError, FloatingPointError) as error:
             reduction_error = "MET_REDUCER_NUMERIC_DOMAIN:" + str(error)
-    if bankruptcy_at is not None:
+    if capital_termination is not None:
+        status, reason = capital_termination
+    elif bankruptcy_at is not None:
         status, reason = FinancialWfoStatus.BANKRUPT, "NONPOSITIVE_NAV_RETAINED_FUTURE_RETURNS_CENSORED"
     elif not valid.all() or evidence.reason(0):
         status, reason = FinancialWfoStatus.INVALID, next((r for r in reasons if r), evidence.reason(0))

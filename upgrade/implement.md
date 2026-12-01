@@ -65000,6 +65000,24 @@ composed tuple. Wider account and original evidence remain open.
 [Phase report](../docs/upgrades/ri/ri-full-closure-p04-terminal-simple-domain-122.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p04-terminal-simple-domain-122.json)
 
+<a id="ri-full-closure-p04-redemption-scope-122"></a>
+**Phase 4 full withdrawal scope exit.** Steps 17–20 apply the
+existing unitizer terminal reasons to the financial WFO consumer.
+Exact full withdrawal has a CENSORED scope. Overdrawn capital has an
+INVALID scope. Both keep the measured prefix and physical observations
+and have no full-horizon score. A deficit from an attached fee at the
+same capital event keeps the bankruptcy clock.
+
+Four failure controls and one valid fee control precede the fix. The
+352-case source regression passes. The separate Quick physical drawdown
+warning remains. Cleanup rechecks 26 hashes and leaves zero scratch.
+Q121 /122 owns original observations, RI owns reader disposition and
+Phase 12 owns installed verification. The parallel review finds no
+other worktree editing the scorer or its fixture. Original producer
+profile and independent evidence gates retain their status.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p04-redemption-scope-122.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p04-redemption-scope-122.json)
+
 <a id="ri-full-closure-p05"></a>
 #### Phase 5 — RI-05 mechanism, observer and transition economics
 
