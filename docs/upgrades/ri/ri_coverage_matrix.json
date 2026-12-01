@@ -10261,6 +10261,334 @@
         "open_signoffs": 29,
         "release_ready": false
       }
+    },
+    "ri-143-development-native-account": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-development-and-custody-144.json",
+      "receipt_sha256": "cd8cf2ebd72cfe010f428530055a0bb16ca6df91f762c8457fa60a1170d4b81c",
+      "receipt_commit": "51a5dc2aba5509022957758a5289f1d8272dee4a",
+      "source_artifact_pins": {
+        "candidate": "17e890f36e019fa13d68bc39f0e416d70a210f1a",
+        "producer": "740e667e18edfa6145510bd5a563b8e0bc3589f2",
+        "native": "0cd35c673ded357fa1397ad1349f880d606d36873a8cc472f98ffe49989073df"
+      },
+      "path": "Public percent-equity, modeled native fill, RI close readback",
+      "contract_profile": "Matched one-instrument USD sizing and separate cutoff risk control",
+      "data_role": "Registered synthetic development",
+      "oracle": "Literal lots, adjusted cash arithmetic and clocked available cash before/after amount due",
+      "observed": "0.25 lot and 250 USD native fill, shortfall 0 then 91, three mature opportunities with one fill",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "development.account.arms.challenge": {
+          "accepted_size": 0.25,
+          "fill_notional": 250.0,
+          "fill_prices": [
+            "100"
+          ],
+          "filled_size": 0.25
+        },
+        "development.account.risk.0": {
+          "available": 12,
+          "cutoff": 23,
+          "due": 0.0,
+          "nav": 59,
+          "shortfall": 0.0
+        },
+        "development.account.risk.1": {
+          "available": 12,
+          "cutoff": 24,
+          "due": 103.0,
+          "nav": 59,
+          "shortfall": 91.0
+        },
+        "development.account.sizing_and_fill_are_separate_public_calls": true,
+        "development.native_mechanism.direct.counts.mature_roots": 3,
+        "development.native_mechanism.direct.counts.attempted_mature_roots": 2,
+        "development.native_mechanism.direct.counts.observed_fills": 1,
+        "development.native_mechanism.direct.cash": {
+          "carry": -1.08,
+          "fee": -0.22000000000000003,
+          "gross_before_fee_carry": 12.0,
+          "net_pnl": 10.699999999999932
+        },
+        "tests.reader.per_role": 44
+      }
+    },
+    "ri-143-development-target-capture": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-development-and-custody-144.json",
+      "receipt_sha256": "cd8cf2ebd72cfe010f428530055a0bb16ca6df91f762c8457fa60a1170d4b81c",
+      "receipt_commit": "51a5dc2aba5509022957758a5289f1d8272dee4a",
+      "source_artifact_pins": {
+        "candidate": "17e890f36e019fa13d68bc39f0e416d70a210f1a",
+        "producer": "740e667e18edfa6145510bd5a563b8e0bc3589f2",
+        "native": "0cd35c673ded357fa1397ad1349f880d606d36873a8cc472f98ffe49989073df"
+      },
+      "path": "Prepared Rust DIRECT_TARGET capture and reset-panel readback",
+      "contract_profile": "Six literal candidate/fold scores with exact uint64 IDs, two independent reset folds",
+      "data_role": "Registered synthetic development",
+      "oracle": "Score output ordinals joined to native capture and frozen intent registration",
+      "observed": "Crosswalk hash reproduced in both offline wheel roles, with three trials in each reset fold",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "development.capture.direct.rows": 6,
+        "development.capture.rebuilt.rows": 6,
+        "development.capture.direct.crosswalk.sha256": "911715f543f8954bb2c2cd19facdebb5bb1b4ffa0358427db077c96797a4e484",
+        "development.capture.rebuilt.crosswalk.sha256": "911715f543f8954bb2c2cd19facdebb5bb1b4ffa0358427db077c96797a4e484",
+        "development.capture.direct.reset_folds": {
+          "10": {
+            "path": "upgrade/private/ri/RI-12/full-closure-p12/owner-development-followup/retained/direct-reader/fold-10-report.json",
+            "sha256": "718c454d9d69596941eef2ddc445469ae5515ffbe1338a704eea705230940fbb"
+          },
+          "20": {
+            "path": "upgrade/private/ri/RI-12/full-closure-p12/owner-development-followup/retained/direct-reader/fold-20-report.json",
+            "sha256": "1490d6df895027cbd9d55a9379fc2d7090cdc41050124342f6c0649870fbbe55"
+          }
+        },
+        "development.capture.rebuilt.reset_folds": {
+          "10": {
+            "path": "upgrade/private/ri/RI-12/full-closure-p12/owner-development-followup/retained/rebuilt-reader/fold-10-report.json",
+            "sha256": "718c454d9d69596941eef2ddc445469ae5515ffbe1338a704eea705230940fbb"
+          },
+          "20": {
+            "path": "upgrade/private/ri/RI-12/full-closure-p12/owner-development-followup/retained/rebuilt-reader/fold-20-report.json",
+            "sha256": "1490d6df895027cbd9d55a9379fc2d7090cdc41050124342f6c0649870fbbe55"
+          }
+        },
+        "tests.reader.identical_roster": true
+      }
+    },
+    "ri-143-development-mode4-pair": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-development-and-custody-144.json",
+      "receipt_sha256": "cd8cf2ebd72cfe010f428530055a0bb16ca6df91f762c8457fa60a1170d4b81c",
+      "receipt_commit": "51a5dc2aba5509022957758a5289f1d8272dee4a",
+      "source_artifact_pins": {
+        "candidate": "17e890f36e019fa13d68bc39f0e416d70a210f1a",
+        "producer": "740e667e18edfa6145510bd5a563b8e0bc3589f2",
+        "native": "0cd35c673ded357fa1397ad1349f880d606d36873a8cc472f98ffe49989073df"
+      },
+      "path": "Existing public Mode 4 Rust order_commands",
+      "contract_profile": "Same registered synthetic market, costs, capital, schedule and origin roster in C0 and C1",
+      "data_role": "Registered synthetic development",
+      "oracle": "Actual continuous native arrays, typed QMS decision/label clocks and origin readback",
+      "observed": "Five origins, 40 trial rows, 96 fills and 19 labels per arm, paired terminal contrast zero in both installs",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "development.mode4.direct.economics": {
+          "actual_fills": 96,
+          "fees": 2.7556277638496045,
+          "first_ns": 1577836800000000000,
+          "funding": 0.21864584664428327,
+          "initial_capital": 20000.0,
+          "last_ns": 1664496000000000000,
+          "liquidated": false,
+          "liquidation_bar": -1,
+          "retained_account_rows": 1004,
+          "terminal_equity": 20001.99218640028
+        },
+        "development.mode4.rebuilt.economics": {
+          "actual_fills": 96,
+          "fees": 2.7556277638496045,
+          "first_ns": 1577836800000000000,
+          "funding": 0.21864584664428327,
+          "initial_capital": 20000.0,
+          "last_ns": 1664496000000000000,
+          "liquidated": false,
+          "liquidation_bar": -1,
+          "retained_account_rows": 1004,
+          "terminal_equity": 20001.99218640028
+        },
+        "development.mode4.direct.clocks": {
+          "C0": {
+            "labels": 19,
+            "origins": 5,
+            "selection_uses_current_oos": false
+          },
+          "C1": {
+            "labels": 19,
+            "origins": 5,
+            "selection_uses_current_oos": false
+          }
+        },
+        "development.mode4.rebuilt.clocks": {
+          "C0": {
+            "labels": 19,
+            "origins": 5,
+            "selection_uses_current_oos": false
+          },
+          "C1": {
+            "labels": 19,
+            "origins": 5,
+            "selection_uses_current_oos": false
+          }
+        },
+        "development.mode4.direct.net_contrast": 0.0,
+        "development.mode4.rebuilt.net_contrast": 0.0,
+        "development.mode4_trial_rows_per_arm": 40,
+        "development.mode4_native_economic_parity": true,
+        "ri_f_looks": 0
+      }
+    },
+    "ri-143-development-reactive-components": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-development-and-custody-144.json",
+      "receipt_sha256": "cd8cf2ebd72cfe010f428530055a0bb16ca6df91f762c8457fa60a1170d4b81c",
+      "receipt_commit": "51a5dc2aba5509022957758a5289f1d8272dee4a",
+      "source_artifact_pins": {
+        "candidate": "17e890f36e019fa13d68bc39f0e416d70a210f1a",
+        "producer": "740e667e18edfa6145510bd5a563b8e0bc3589f2",
+        "native": "0cd35c673ded357fa1397ad1349f880d606d36873a8cc472f98ffe49989073df"
+      },
+      "path": "Migration reader, callback readiness and reactive failure custody",
+      "contract_profile": "Installed components and separate fixtures",
+      "data_role": "Registered synthetic development",
+      "oracle": "Identical test roster, wait-flat report with liabilities and partial-result retention",
+      "observed": "35 passing tests per install with full matched continuous reactive execution still open",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "tests.reactive.per_role": 35,
+        "tests.reactive.identical_roster": true,
+        "tests.reactive.reports": {
+          "direct": {
+            "path": "upgrade/private/ri/RI-12/full-closure-p12/owner-development-followup/retained/direct-reactive/junit.xml",
+            "sha256": "09b94554537b944c71aeac0f8861786a6835b7e414a8fb469a9cf0e35b81db04"
+          },
+          "rebuilt": {
+            "path": "upgrade/private/ri/RI-12/full-closure-p12/owner-development-followup/retained/rebuilt-reactive/junit.xml",
+            "sha256": "97d2641cdba679f6bbb19e8441b18d17ab928e634b82a9ba884ec2e11e585a35"
+          }
+        },
+        "development.full_reactive_pair_open": true
+      }
+    },
+    "oma-122-ri-development-slot-pair": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-development-and-custody-144.json",
+      "receipt_sha256": "cd8cf2ebd72cfe010f428530055a0bb16ca6df91f762c8457fa60a1170d4b81c",
+      "receipt_commit": "51a5dc2aba5509022957758a5289f1d8272dee4a",
+      "source_artifact_pins": {
+        "candidate": "4b5be4da5fd9b612eb0823a5a7d572475fa09432",
+        "producer": "740e667e18edfa6145510bd5a563b8e0bc3589f2",
+        "native": "13e66ae8d5d7268649aacb2e6e12671c16eb54e74494b67c44130fecd2f27829"
+      },
+      "path": "Existing native campaign-slot admission and reduce-only exit",
+      "contract_profile": "Same 2,000 modeled units, zero fee and horizon, change to maximum_entry_slots only",
+      "data_role": "Registered synthetic development",
+      "oracle": "Native identity, reports and fills, equal requests apart from slot limit",
+      "observed": "Both arms retain protected exit and seven origins; origin 20 expires at cap 2 and is refused at cap 1",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "development.slot.arms": {
+          "challenger": {
+            "denied": [
+              20,
+              30,
+              31
+            ],
+            "expired": [
+              32
+            ],
+            "fills": [
+              [
+                10,
+                0,
+                3,
+                10,
+                "100"
+              ],
+              [
+                51,
+                0,
+                11,
+                -10,
+                "100"
+              ]
+            ],
+            "origins": 7,
+            "reports": 9,
+            "slots": 1,
+            "terminal_nav": 2000.0
+          },
+          "incumbent": {
+            "denied": [
+              30,
+              31
+            ],
+            "expired": [
+              20,
+              32
+            ],
+            "fills": [
+              [
+                10,
+                0,
+                3,
+                10,
+                "100"
+              ],
+              [
+                51,
+                0,
+                11,
+                -10,
+                "100"
+              ]
+            ],
+            "origins": 7,
+            "reports": 10,
+            "slots": 2,
+            "terminal_nav": 2000.0
+          }
+        },
+        "development.slot_dispositions": {
+          "challenger": {
+            "10": "FILLED",
+            "20": "SLOT_REFUSED",
+            "30": "SLOT_REFUSED",
+            "31": "SLOT_REFUSED",
+            "32": "EXPIRED",
+            "51": "FILLED",
+            "99": "SKIPPED_NO_ORDER"
+          },
+          "incumbent": {
+            "10": "FILLED",
+            "20": "EXPIRED",
+            "30": "SLOT_REFUSED",
+            "31": "SLOT_REFUSED",
+            "32": "EXPIRED",
+            "51": "FILLED",
+            "99": "SKIPPED_NO_ORDER"
+          }
+        },
+        "development.slot.only_changed_dimension": "maximum_entry_slots",
+        "development.ri10_production_status": "PLAN_ONLY"
+      }
+    },
+    "q121-144-ri-retained-custody-projection": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-development-and-custody-144.json",
+      "receipt_sha256": "cd8cf2ebd72cfe010f428530055a0bb16ca6df91f762c8457fa60a1170d4b81c",
+      "receipt_commit": "51a5dc2aba5509022957758a5289f1d8272dee4a",
+      "source_artifact_pins": {
+        "candidate": "17e890f36e019fa13d68bc39f0e416d70a210f1a",
+        "producer": "740e667e18edfa6145510bd5a563b8e0bc3589f2",
+        "native": "0cd35c673ded357fa1397ad1349f880d606d36873a8cc472f98ffe49989073df"
+      },
+      "path": "Sealed Q121 custody chain and RI metadata projection",
+      "contract_profile": "Historical index overlays through /144",
+      "data_role": "Read-only repository metadata",
+      "oracle": "Rehash registered additions, updated records and both historical gap identities",
+      "observed": "544,693 paths, zero aliases and zero restorations; exact originals or signed path dispositions still required",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "custody.through": 144,
+        "custody.index_paths": 544693,
+        "custody.index_sha256": "5422d96fb793906ef50a26767a18ab9b9c87104f67f8a1968d171f41b38d13d6",
+        "custody.new_paths": 119,
+        "custody.updated_paths": 24,
+        "custody.pending_originals": {
+          "changed": 3,
+          "missing": 15988
+        },
+        "custody.restored_originals": 0,
+        "custody.metadata_aliases": 0,
+        "open_signoffs": 29
+      }
     }
   },
   "requirements": [
@@ -11152,7 +11480,8 @@
         "q121-138-ri-native-pending-arrival",
         "q121-139-predeclared-submissions",
         "q121-140-predeclared-market-reports",
-        "q121-141-predeclared-report-lineage"
+        "q121-141-predeclared-report-lineage",
+        "ri-143-development-native-account"
       ],
       "open_items": {
         "owners": [
@@ -11397,7 +11726,8 @@
         "native-capture",
         "reset-panel",
         "public-mode5-reset",
-        "public-mode5-continuous"
+        "public-mode5-continuous",
+        "ri-143-development-target-capture"
       ],
       "open_items": {
         "owners": [
@@ -11862,7 +12192,8 @@
       "evidence": [
         "ri-07-evidence-report:0",
         "mode4-application",
-        "forward-final-owner-pair"
+        "forward-final-owner-pair",
+        "ri-143-development-reactive-components"
       ],
       "open_items": {
         "owners": [
@@ -12057,7 +12388,8 @@
       "evidence": [
         "mode4-pair",
         "mode4-application",
-        "forward-final-owner-pair"
+        "forward-final-owner-pair",
+        "ri-143-development-mode4-pair"
       ],
       "open_items": {
         "owners": [
@@ -12108,7 +12440,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "next-local-reactive-migration"
+        "next-local-reactive-migration",
+        "ri-143-development-reactive-components"
       ],
       "open_items": {
         "owners": [
@@ -12671,7 +13004,8 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "next-local-risk-and-slot-controls"
+        "next-local-risk-and-slot-controls",
+        "oma-122-ri-development-slot-pair"
       ],
       "open_items": {
         "owners": [
@@ -14730,7 +15064,8 @@
         "q121-142-joint-atomic-receipt-cutoff",
         "q121-142-joint-oma-corrected-policy",
         "q121-143-expiry-authority-and-funding",
-        "q121-143-retained-custody-projection"
+        "q121-143-retained-custody-projection",
+        "q121-144-ri-retained-custody-projection"
       ],
       "open_items": {
         "owners": [
@@ -15008,7 +15343,8 @@
         "native-capture",
         "reset-panel",
         "public-mode5-reset",
-        "public-mode5-continuous"
+        "public-mode5-continuous",
+        "ri-143-development-target-capture"
       ],
       "open_items": {
         "owners": [
@@ -15043,7 +15379,8 @@
         "baseline",
         "mode5-inventory",
         "public-mode5-reset",
-        "public-mode5-continuous"
+        "public-mode5-continuous",
+        "ri-143-development-mode4-pair"
       ],
       "open_items": {
         "owners": [
@@ -16172,7 +16509,8 @@
         "transition",
         "funded-linear-settlement",
         "next-local-original-economics",
-        "next-local-opportunity-lineage"
+        "next-local-opportunity-lineage",
+        "ri-143-development-native-account"
       ],
       "open_items": {
         "owners": [
@@ -16980,7 +17318,8 @@
         "ri-139-catalog-deep-snapshot-installed",
         "q121-140-retained-custody",
         "q121-141-retained-custody",
-        "q121-143-retained-custody-projection"
+        "q121-143-retained-custody-projection",
+        "q121-144-ri-retained-custody-projection"
       ],
       "open_items": {
         "owners": [
@@ -17118,7 +17457,8 @@
         "observer",
         "mode4-pair",
         "mode4-application",
-        "confirmation-engineering"
+        "confirmation-engineering",
+        "ri-143-development-mode4-pair"
       ],
       "open_items": {
         "owners": [

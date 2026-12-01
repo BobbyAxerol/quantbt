@@ -72132,6 +72132,16 @@ installed readback.
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-development-and-custody-144.json) ·
 [RI Guide §§5–8](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05)
 
+<a id="ri-full-closure-p12-review-register-144-development"></a>
+**Phase 12 /144 development and custody register.** Step 58 verifies 216
+requirements, 314 entries and 3,026 exact assertions. Six scoped
+entries cover the new local development and custody evidence. All guide
+verdicts and 29 release signoffs retain their dispositions. The three
+original producer inputs, exact custody recovery or disposition, the
+integrated successor and RI-F retain their owner gates. Zero RI-F looks.
+[Review register](../docs/upgrades/ri/ri-full-closure-p12-review-register-144-development.json) ·
+[Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
@@ -72161,7 +72171,7 @@ axes. All 29 final-release signoffs are open. Approval of this sequence
 admits coordination and the scoped local work. The presently gated
 operations are submitted when their exact prerequisites are ready.
 [Current matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
-[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-143-expiry.json)
+[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-144-development.json)
 
 ##### Approval and evidence checkpoint
 
