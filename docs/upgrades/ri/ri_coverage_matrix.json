@@ -6426,6 +6426,83 @@
         "cleanup.scratch": 0,
         "cleanup.mounts_inactive": true
       }
+    },
+    "ri-122-terminal-return-numeric-source": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p04-terminal-simple-domain-122.json",
+      "receipt_sha256": "69ef7de02b551996c6283961b448d8ba64ae67ca5bd622718d12067937372647",
+      "receipt_commit": "fc80bb2fce203c2b11e911b1e613c9e4ead41436",
+      "source_artifact_pins": {
+        "q121": "fd80034017df2cdc9c6a6cc721689429118810aa",
+        "source": "fc80bb2fce203c2b11e911b1e613c9e4ead41436",
+        "changed_module_digests": {
+          "src/quantbt/metrics/financial_wfo.py": "802fd2ada4de5f56134e481fd77cfdf21c38e1397fb39e2f05b5eeeea7ee3e30",
+          "src/quantbt/metrics/reporting/flow_units.py": "c8dd64190a5cd915509ce5631abbb46829ab4ff8676ded9f1b02b16826e1694d"
+        }
+      },
+      "path": "Field-level terminal return representability",
+      "contract_profile": "Shared unitization and public financial WFO scorer",
+      "data_role": "Finite synthetic native observations and a closed redemption",
+      "oracle": "Original insolvency time, deficit, valid prefix, unavailable simple ratio, and finite positive log",
+      "observed": "Finite deficit and unit NAV remain observable while the overflowing ratio is unavailable.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "LOCAL_SOURCE_PASS",
+        "controls.cases": [
+          "daily",
+          "intraday",
+          "full-redemption"
+        ],
+        "controls.simple_reason": "UNITIZATION_NUMERIC_OVERFLOW",
+        "controls.unavailable_terminal_return": true,
+        "controls.preserves_physical_and_unit_nav": true,
+        "controls.preserves_original_bankruptcy_clock": true,
+        "controls.preserves_valid_prefix": true,
+        "controls.censors_suffix": true,
+        "controls.finite_redemption_log": true,
+        "controls.negative_gross_log_reason": "NONPOSITIVE_GROSS_RETURN",
+        "regression.red.failure": 3,
+        "regression.green.passed": 347,
+        "regression.warning_count": 1,
+        "controls.financial_executions": 0,
+        "controls.holdout_reads": 0,
+        "cleanup.scratch_remaining": 0
+      }
+    },
+    "ri-122-terminal-return-numeric-installed": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-terminal-simple-domain-122.json",
+      "receipt_sha256": "aa43ce0a1fe08ab709957971100fe637ca6d25349a7d46079a4f98fcfb26cd89",
+      "receipt_commit": "d9768c79baaed7bd07257e09e580b922daf08e0e",
+      "source_artifact_pins": {
+        "q121": "fd80034017df2cdc9c6a6cc721689429118810aa",
+        "candidate": "492fab267b4ad84f29ba04d1830d04476592cb8a",
+        "core_wheel_sha256": "a7fb5a7945ab6f19deb848294070194c2dc015d813de175e6b136b74777d81f0"
+      },
+      "path": "Installed reader parity for terminal returns",
+      "contract_profile": "Exact source, direct wheel and sdist-derived wheel",
+      "data_role": "Synthetic exact terminal controls in each reader role",
+      "oracle": "Unchanged prior case identities, finite eligible ratios, and reported physical failure",
+      "observed": "Two metrics modules change while the producer and native boundary receipts retain their identity.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_122_TERMINAL_RETURN_INSTALLED",
+        "reader_cases_per_role": 231,
+        "prior_reader_cases_per_role": 228,
+        "terminal_numeric_cases_per_role": 3,
+        "fixture_files": 47,
+        "added_fixture_files": 3,
+        "replaced_fixture_files": 0,
+        "unchanged_native_evidence.carried_only": true,
+        "unchanged_native_evidence.native_pairings": 14,
+        "unchanged_native_evidence.new_ingress_invocations": 0,
+        "unchanged_native_evidence.invalid_component_admissions": 42,
+        "unchanged_native_evidence.owner_guard.owner": "Q121",
+        "new_financial_executions": 0,
+        "new_restore_executions": 0,
+        "independent_outcome_reads": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch": 0,
+        "cleanup.mounts_inactive": true
+      }
     }
   },
   "requirements": [
@@ -6943,7 +7020,9 @@
       "evidence": [
         "full-closure-p04-flow-fx",
         "ri-121-unitization-investment-boundary-source",
-        "q121-122-ri-installed-working-orders-and-unitization"
+        "q121-122-ri-installed-working-orders-and-unitization",
+        "ri-122-terminal-return-numeric-source",
+        "ri-122-terminal-return-numeric-installed"
       ],
       "open_items": {
         "owners": [
@@ -7210,7 +7289,9 @@
       "evidence": [
         "ri-02-quick-report:3",
         "ri-04-quick-report:1",
-        "forced-closeout-positive-and-negative"
+        "forced-closeout-positive-and-negative",
+        "ri-122-terminal-return-numeric-source",
+        "ri-122-terminal-return-numeric-installed"
       ],
       "open_items": {
         "owners": [
@@ -10748,7 +10829,8 @@
         "q121-121-ri-terminal-order-handoff",
         "q121-121-ri-installed-receipts",
         "q121-122-ri-working-order-handoff",
-        "q121-122-ri-installed-working-orders-and-unitization"
+        "q121-122-ri-installed-working-orders-and-unitization",
+        "ri-122-terminal-return-numeric-installed"
       ],
       "open_items": {
         "owners": [
@@ -11094,7 +11176,9 @@
         "baseline",
         "quick-canonical-flow-fx",
         "ri-121-unitization-investment-boundary-source",
-        "q121-122-ri-installed-working-orders-and-unitization"
+        "q121-122-ri-installed-working-orders-and-unitization",
+        "ri-122-terminal-return-numeric-source",
+        "ri-122-terminal-return-numeric-installed"
       ],
       "open_items": {
         "owners": [
@@ -11127,7 +11211,9 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "ri-04-quick-report:1",
-        "quick-canonical-flow-fx"
+        "quick-canonical-flow-fx",
+        "ri-122-terminal-return-numeric-source",
+        "ri-122-terminal-return-numeric-installed"
       ],
       "open_items": {
         "owners": [
@@ -11158,7 +11244,9 @@
       "scope_class": "RI_REQUIRED",
       "evidence": [
         "ri-04-quick-report:1",
-        "quick-canonical-flow-fx"
+        "quick-canonical-flow-fx",
+        "ri-122-terminal-return-numeric-source",
+        "ri-122-terminal-return-numeric-installed"
       ],
       "open_items": {
         "owners": [

@@ -70178,6 +70178,19 @@ No fresh financial session, restore or independent look was needed.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-terminal-simple-domain-122.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-terminal-simple-domain-122.json)
 
+**Phase 12 terminal return delivery register.** Step 58 verifies
+216 requirements, 212 receipts and 1,645 assertions. The two receipts
+bind six requirement rows to field-level terminal source and installed
+evidence. The reader candidate is 492fab267b4a. The exact
+native ingress remains on 9f66fd4436ad.
+All 210 scoped and six unestablished dispositions retain their status.
+
+The Q121 expiry guard still has 42 inadmissible component admissions.
+Custody retains 15,988 missing and three changed originals. The ten
+RI-F bindings and 29 final signoffs remain open. There have been zero
+independent looks. CI, merge and publication need separate approval.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-122-terminal-simple-domain.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
