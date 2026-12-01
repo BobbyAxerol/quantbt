@@ -71143,6 +71143,19 @@ full BAR1M and final release signoffs retain their owner gates.
 Independent looks remain at zero.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-132-oma-minute-comparator.json)
 
+<a id="ri-full-closure-p12-oma-cash-cutoff-and-expiry-readback-132"></a>
+**Phases 5 and 12 OMA cash and expiry readback.** Steps 21, 24
+and 56–57 verify the signed native audit pages and completion
+population across five cutoffs and two controls on `e1842fa`.
+Both packages remain members. The second physical close at 21
+gains a completed cash result at receipt 24. Both RI readers retain
+typed refusal. Each exact OMA role refuses 48 invalid expiry inputs
+before native load. Q121 adoption, typed cash ingress, wider originals
+and independent review stay open. RI rechecks 70 pins and leaves
+zero scratch and no new execution.
+[Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-cash-cutoff-and-expiry-readback-132.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-cash-cutoff-and-expiry-readback-132.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
