@@ -296,3 +296,41 @@ native ledger witnesses. The comparator invocation awaits its owner packet.
 Host cleanup verified 33 protected files and observed 141,647,872 more
 free bytes after removing the lane scratch.
 [Ten owner packets and QuantBT-side trace](oma-12-owner-gate-audit.json)
+
+## Qualified minute input and stream projection boundaries
+
+Four byte-verified fixture variants and eight inherited controls pass on
+each exact role. The supplied parent signal keeps close 110. The finite
+order route consumes the two qualified trade rows at price 100. With zero
+volume in minute one, it retains the same client-visible prefix before
+receipt, then the child is refused and only five lots fill in minute two.
+With 100 volume in minute one, ten lots fill there and five child lots in
+minute two. The latter child matches at minute two and becomes known 20 ns
+later. The fixture records each trade, mark, index, FX and unqualified
+debt role with its own source and availability.
+
+On the separate fixed-fact route, the late mark leaves minute-one NAV
+unavailable and leaves drawdown uncomputed. The second minute and terminal
+value are both 990, or 980 after the mark revision. The on-time control
+retains the same 990 at both closes and produces 1% drawdown. The projected
+position and cash postings stay fixed. The first harness expected one
+observation at the final clock. The native grid and terminal observations
+are distinct, and the corrected run checks both in order.
+
+The first stream probe reached the native immutable-policy guard when it
+tried to add minute two to a live grid. The repeat verifies rejection
+before any frontier or prefix change. An append with the existing grid
+retains the same observations as its matched static request. A one-shot
+stream with the dense grid also agrees with the dense static observations.
+The finalized append validates its complete V2 request chain. Both
+stream results receive `VALUATION_EXECUTION_BINDING_REQUIRED` at the
+existing fixed-fact reader.
+The static control continues to return the declared grid. Both initial
+nonpassing harness logs and all sixteen original manifest/row files are
+retained.
+
+Group 7 needs the Q121 and endpoint producer decision on grid admission
+across stream generations and the OMA, metrics and RI decision on
+consuming the complete V2 observation lineage. The full execution/risk
+route still needs its market roles, feedback and installed qualification.
+[Minute roles, stream boundaries and cleanup receipt](oma-12-bar1m-route-boundary.json)

@@ -415,11 +415,11 @@
       ]
     },
     {
-      "additional_receipt": null,
+      "additional_receipt": "oma-12-bar1m-route-boundary.json",
       "expected": "Mỗi role dùng đúng series; mark does not create executable volume; mark trigger không tự dùng trade extrema; proxy named và claim scoped",
       "guide": "OMA:DAT-04",
       "guide_line": 1723,
-      "limit_or_closing_test": "Each sampler role and signal/matching gap confirmed within finite scope. Broader real quote/archive tuple open.",
+      "limit_or_closing_test": "Byte-verified trade, mark, index and FX role evidence reaches the named preparation and finite consumer boundary. Broader real quote/archive and full producer tuples remain open.",
       "local_status": "SCOPED_RUNTIME_WITNESS",
       "owner": "Qualified market-data and preparation owners",
       "scenario": "Trade, mark, index và FX lệch nhau",
@@ -437,11 +437,11 @@
       ]
     },
     {
-      "additional_receipt": null,
+      "additional_receipt": "oma-12-bar1m-route-boundary.json",
       "expected": "Không backfill future, không drop stress minutes bằng inner join, không ghi zero DD/risk; coverage và degraded-state behavior có lý do",
       "guide": "OMA:DAT-05",
       "guide_line": 1724,
-      "limit_or_closing_test": "Native missing/stale marks preserved. Streaming exposed duration on all eligible profiles remains group 7.",
+      "limit_or_closing_test": "A qualified late mark leaves the first minute unavailable in native observations and fixed-fact valuation. Streaming exposed duration and full producer profiles remain group 7.",
       "local_status": "SCOPED_RUNTIME_WITNESS",
       "owner": "Qualified market-data and preparation owners",
       "scenario": "Missing/stale mark giữa lúc có exposure, unexpected market-data gap",
@@ -459,11 +459,11 @@
       ]
     },
     {
-      "additional_receipt": null,
+      "additional_receipt": "oma-12-bar1m-route-boundary.json",
       "expected": "Zero volume không là missing và không cấp fills mặc định; volume units converted once; carry/eligible risk có thể tiếp tục",
       "guide": "OMA:DAT-06",
       "guide_line": 1725,
-      "limit_or_closing_test": "Genuine zero and finite synthetic halt covered. Venue volume units and dated status still group 2.",
+      "limit_or_closing_test": "A byte-verified zero-volume trade minute remains present and supplies no finite modeled capacity. Venue volume units and dated status remain group 2.",
       "local_status": "SCOPED_RUNTIME_WITNESS",
       "owner": "Qualified market-data and preparation owners",
       "scenario": "Genuine zero-trade bar, volume contracts/base/quote khác; market halted",
@@ -1001,11 +1001,11 @@
       ]
     },
     {
-      "additional_receipt": null,
+      "additional_receipt": "oma-12-bar1m-route-boundary.json",
       "expected": "Supplied facts immutable; extra minute valuation only when timestamps/ledger sufficient; diagnostic infeasibility not hidden-fill deletion; evidence scope propagated",
       "guide": "OMA:END-08",
       "guide_line": 1766,
-      "limit_or_closing_test": "Qualified audit and linear close reader results. Native currency action export to RI has typed refusal and group 10 closure owner.",
+      "limit_or_closing_test": "Static audit projection and the modeled linear-close RI reader have scoped evidence. Native stream V2 projection refuses despite matched retained observations. Group 7 owns stream scope; group 10 owns signed native cash export.",
       "local_status": "SCOPED_RUNTIME_WITNESS",
       "owner": "Endpoint, native execution and admitted downstream reader",
       "scenario": "fill_replay_v1 and RI/APF downstream",
@@ -1089,11 +1089,11 @@
       ]
     },
     {
-      "additional_receipt": null,
+      "additional_receipt": "oma-12-bar1m-route-boundary.json",
       "expected": "Separate risk/report/stat grid; correct frequency and missing handling; no automatic iid525600 annualization or finite log for nonpositive wealth",
       "guide": "OMA:MET-04",
       "guide_line": 1775,
-      "limit_or_closing_test": "Named real mark and daily metric scopes. Full frequency/field producer binding remains.",
+      "limit_or_closing_test": "Late mark leaves drawdown unavailable and separate grid/terminal facts ordered. On-time control yields 1% depth. Full frequency and field producer binding remains open.",
       "local_status": "SCOPED_RUNTIME_WITNESS",
       "owner": "Endpoint/WFO, metric owner and RI",
       "scenario": "Minute NAV, hourly/daily research returns; log undefined terminal",
@@ -1881,11 +1881,12 @@
     },
     {
       "area": "Full BAR1M producer and profile",
-      "closing_test": "Admit actual market-role and feedback producer. Run full working-state, custody, suffix and detail checks.",
+      "closing_test": "Admit actual market roles and feedback. Resolve immutable native stream grid policy and typed V2 retained-result projection with Q121, endpoint, metrics and RI. Run full working-state, custody, suffix, restart and detail checks.",
       "evidence": "oma-11-closeout.json",
       "group": 7,
       "owner": "Endpoint/Q121, data and OMA",
-      "state": "AUTHORITY_OR_EXACT_CLOSING_TEST_OPEN"
+      "state": "AUTHORITY_OR_EXACT_CLOSING_TEST_OPEN",
+      "supplement": "oma-12-bar1m-route-boundary.json"
     },
     {
       "area": "Representative whole-WFO cost",

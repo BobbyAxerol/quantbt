@@ -60473,11 +60473,15 @@ The reviewed scratch includes copied source, Cargo target, temporary files
 and cache aliases. Retained logs include the initial harness nonpass.
 [Rust diagnostic cleanup receipts](../docs/upgrades/oma/oma-12-independent-arithmetic-and-cache.json)
 
-The latest inventory verifies 50 named cleanup receipts and absent
+The lifecycle inventory verified 50 named cleanup receipts and absent
 runtime/build scratch, including the lifecycle soak, seeded checkpoint
 and earlier role-order harness stop. The registered candidate checkout
 remains in custody.
 [Lifecycle cleanup receipts](../docs/upgrades/oma/oma-12-lifecycle-soak-and-rng-checkpoint.json)
+
+The subsequent inventory verifies 55 named cleanup receipts. It includes
+the comparison baseline and all four minute-boundary lanes, with both
+nonpassing harness logs preserved. [Minute cleanup receipts](../docs/upgrades/oma/oma-12-bar1m-route-boundary.json)
 
 **Goal.** Recover provably unused workspace resources while retaining
 source and the evidence and tooling needed by the three worktrees.
@@ -62456,6 +62460,18 @@ identity change in `feedback_financial/stream.rs::policy_identity`. Q121
 owns identity and codec migration. A successor needs the receipt capability,
 same-generation and foreign-root controls, working-order and seeded resume,
 and the RI signed cutoff readback before acceptance.
+
+**BAR1M preparation, finite consumers and stream boundaries.** Four
+qualified synthetic variants and eight inherited controls pass per exact
+role. The verified trade role changes modeled fills and reaches the client
+only at receipt. The late mark preserves unavailable minute-one NAV and
+drawdown in the separate retained-fact route. Native stream append refuses
+a changed observation grid before mutation. The unchanged-grid append and
+dense one-shot stream preserve their matched static observation sets.
+The fixed-fact reader's static execution-binding gate refuses finalized V2
+streams. Group 7 records the producer grid and reader provenance decisions
+and the full route's remaining exit tests.
+[Minute, native stream and reader evidence](../docs/upgrades/oma/oma-12-bar1m-route-boundary.json)
 
 **Execution Admission.** The
 [goal package](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)
