@@ -70942,6 +70942,20 @@ historical source profile, ten RI-F bindings and 29 signoffs stay open.
 Independent looks remain at zero.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-130-business-response-frontier.json)
 
+<a id="ri-full-closure-p12-oma-checkpoint-rollback-readback-130"></a>
+**Phase 12 cross-track checkpoint and rollback readback.** Step 57
+authenticates OMA `b79f0bb` and exact candidate `e1842fa`.
+Six sealed Q121 /122 archive members bind four matched working-order
+checkpoint outcomes on three roles. STP, slot and package budget
+retain nine same-generation restores and nine foreign-root refusals.
+RI checks 97 hashes with zero scratch and no new dispatch.
+The parallel /131 maintenance change has two preview hunks in
+`orders/risk/maintenance.rs` against OMA. Q121 owns admission and
+receipt clocks. OMA owns its risk and partial-close regressions.
+RI final rollback and the wider OMA owner gates remain open.
+[Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-checkpoint-rollback-readback-130.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-checkpoint-rollback-readback-130.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
