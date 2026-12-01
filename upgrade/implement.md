@@ -70311,6 +70311,17 @@ holdout and final signoff gates remain open.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-crossfit-egress-122.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-crossfit-egress-122.json)
 
+**Phase 12 cross-fit output delivery register.** Step 58 verifies
+216 requirements, 216 receipts and 1,705 assertions. Three rows receive
+scoped evidence for cross-fit cap admission and exact installed retention. Reader candidate 6098a36d4452
+retains native ingress on 9f66fd4436ad.
+All 210 scoped and six unestablished dispositions retain their status.
+
+The Q121 expiry guard, 15,988 missing and three changed originals,
+ten RI-F bindings and 29 final signoffs remain open. There were zero
+independent looks. CI, merge and publication need separate approval.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-122-crossfit-egress.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 

@@ -6579,6 +6579,71 @@
         "cleanup.scratch": 0,
         "cleanup.mounts_inactive": true
       }
+    },
+    "ri-122-crossfit-egress-source": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p09-crossfit-egress-122.json",
+      "receipt_sha256": "16ef6f6e55a622bfd5dcbd5fb9a7629d82883b589034cf3fb3b4332cd5a9015e",
+      "receipt_commit": "75c6117bdd82208991cbdeb0df517777658e3033",
+      "source_artifact_pins": {
+        "q121": "fd80034017df2cdc9c6a6cc721689429118810aa",
+        "source": "75c6117bdd82208991cbdeb0df517777658e3033",
+        "module_sha256": {
+          "src/quantbt/diagnostics/decisions/crossfit.py": "fd1dff9010a4057b5abfd08a7af685b717798928db943d6e3180de5d069adc4c",
+          "src/quantbt/diagnostics/decisions/crossfit_blocks.py": "d19ce22d6188ff96de610faad59a3e0c4e10bd6044c23238187a70fd54eb4e06"
+        }
+      },
+      "path": "Canonical byte admission in the public retained cross-fit report",
+      "contract_profile": "Frozen single-split and chronological multiblock readers",
+      "data_role": "Synthetic common candidate bank with fixed origins and retention",
+      "oracle": "At the exact cap retain exact bytes. One byte below refuse before immutable Record validation.",
+      "observed": "Both schemas preserve exact canonical bytes. The fixed-bank one-byte-short allocation is measured.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "LOCAL_SOURCE_PASS",
+        "regression.red.failed": 2,
+        "regression.targeted.passed": 79,
+        "regression.broad_candidate_before_buffer_close.failed": 3,
+        "regression.broad_failures_preimage.failed": 3,
+        "benchmark.candidate.bytes": 1363108,
+        "benchmark.candidate.one_byte_short.route_peak_traced_bytes": 6455342,
+        "cleanup.scratch_entries_remaining": 0,
+        "private_market_replays": 0,
+        "holdout_looks": 0
+      }
+    },
+    "ri-122-crossfit-egress-installed": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-crossfit-egress-122.json",
+      "receipt_sha256": "8e0982478e45a9068f0fda5378c826194c862a4c1b188d8412f81095bb7c7aed",
+      "receipt_commit": "03c82d0c94efea2cbe7dc5a27ae3c3cde9f6996e",
+      "source_artifact_pins": {
+        "q121": "fd80034017df2cdc9c6a6cc721689429118810aa",
+        "candidate": "6098a36d44529ff8df0040016f8c41af4ca75d09",
+        "core_wheel_sha256": "a9946f3b7517ade86c78d18c99d24cf1c4592ffc48b433f5ad478ca8c782a7e3"
+      },
+      "path": "Exact installed cross-fit cap and retention parity",
+      "contract_profile": "Source, direct wheel and sdist-built wheel on authenticated Q121 /122",
+      "data_role": "Authorized synthetic controls and prior retained calibration outputs",
+      "oracle": "Carry the 236 earlier reader nodes and verify two new exact-cap and typed refusal controls",
+      "observed": "Native identity and prior calibration streams stay pinned across all three roles.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_122_CROSSFIT_EGRESS_INSTALLED",
+        "reader_cases_per_role": 238,
+        "prior_reader_cases_per_role": 236,
+        "crossfit_egress_cases_per_role": 2,
+        "fixture_files": 47,
+        "added_fixture_files": 0,
+        "replaced_fixture_files": 1,
+        "unchanged_native_evidence.carried_only": true,
+        "unchanged_native_evidence.native_pairings": 14,
+        "unchanged_native_evidence.new_ingress_invocations": 0,
+        "unchanged_native_evidence.invalid_component_admissions": 42,
+        "new_financial_executions": 0,
+        "new_restore_executions": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch": 0,
+        "cleanup.mounts_inactive": true
+      }
     }
   },
   "requirements": [
@@ -10911,7 +10976,8 @@
         "q121-122-ri-working-order-handoff",
         "q121-122-ri-installed-working-orders-and-unitization",
         "ri-122-terminal-return-numeric-installed",
-        "ri-122-redemption-scope-installed"
+        "ri-122-redemption-scope-installed",
+        "ri-122-crossfit-egress-installed"
       ],
       "open_items": {
         "owners": [
@@ -13087,7 +13153,9 @@
         "q121-121-ri-installed-receipts",
         "ri-121-opportunity-section-budget-source",
         "ri-121-namespace-identity-work-source",
-        "ri-121-namespace-identity-work-installed"
+        "ri-121-namespace-identity-work-installed",
+        "ri-122-crossfit-egress-source",
+        "ri-122-crossfit-egress-installed"
       ],
       "open_items": {
         "owners": [
@@ -13362,7 +13430,8 @@
         "q121-120-ri-installed-receipts",
         "q121-121-ri-installed-receipts",
         "ri-121-namespace-identity-work-installed",
-        "q121-122-ri-installed-working-orders-and-unitization"
+        "q121-122-ri-installed-working-orders-and-unitization",
+        "ri-122-crossfit-egress-installed"
       ],
       "open_items": {
         "owners": [
