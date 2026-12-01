@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Imported direct expiry claim corrections /129
+
+For direct modeled expiry correction, declare the native product authorization and the original raw fill lineage. Use a paired wheel with `financial_imported_position_claim_corrections_v1` to carry a pending correction report across a sealed owner cut. Preserve the appended raw source clock and original claim/payment events.
+[Report](IMPORTED_DIRECT_CLAIM_CORRECTIONS_REPORT.md) and [result](imported_direct_claim_corrections_result.json).
+
 ## Imported direct position corrections /128
 
 Use `order_raw_correction_authority_v1` for a V6 direct linear correction. Across a sealed owner cut, use a paired native artifact with `financial_imported_position_corrections_v1`. Keep the original fill and replacement identifiers, an explicit source clock for newly appended corrections, and the predecessor correction journal for targets owned by an earlier segment.

@@ -1,5 +1,10 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Imported direct expiry claim corrections /129
+
+Recorded Rust V6 accepts authorized direct corrections of modeled linear expiry claims. The successor preserves prior payments, the signed outstanding claim, and the pending correction receipt through a sealed owner change and restore.
+[Report](IMPORTED_DIRECT_CLAIM_CORRECTIONS_REPORT.md) and [result](imported_direct_claim_corrections_result.json).
+
 ## Imported direct position corrections /128
 
 Recorded Rust V6 admits raw linear position corrections with native correction authority. Both margin profiles preserve the original and revised cash and distinguish a booked correction from its client receipt across owner change and restore.

@@ -120,7 +120,8 @@ impl ImportedFinancialBoundaryV1 {
         }
         let action = match (&self.terminal_orders, &self.working_orders) {
             (terminal, working) if !self.position_receipts.is_empty() || self.cash_receipts.iter()
-                .any(|row| row.kind == ImportedCashReceiptKindV1::PositionCorrection) => OrderActionV1::ImportAccountReceiptsV2 {
+                .any(|row| matches!(row.kind,
+                    ImportedCashReceiptKindV1::PositionCorrection | ImportedCashReceiptKindV1::PositionClaimCorrection)) => OrderActionV1::ImportAccountReceiptsV2 {
                 cash: self.cash_receipts.clone(), positions: self.position_receipts.clone(),
                 terminal: terminal.clone(), working: working.clone().map(Box::new),
             },

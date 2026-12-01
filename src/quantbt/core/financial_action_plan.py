@@ -139,11 +139,6 @@ class FinancialActionPlanV6:
             _require(bool(recorded_linear_product_risk_capabilities(component)),
                      'V6 product settlement requires recorded gross linear product risk authority')
             has_expiry = any(row.kind in ('expiry', 'expiry_retire_orders_v1') for row in products.events)
-            if raw_corrections:
-                ids = {(op.operation_id,) for op in raw_corrections}
-                _require(all(row.kind != 'authorize_fill_restatement_v3' or row.payload not in ids
-                             for row in products.events),
-                         'V6 raw corrections of modeled product claims require recorded report authority')
         _require(execution_source is None or imported or not (component.opening_positions or imported_debt),
                  'imported positions or debt require complete prior action history before opening a native action stream')
         _require(execution_source is None or imported or not component.opening_transfer_claims,

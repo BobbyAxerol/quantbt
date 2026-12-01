@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Imported direct expiry claim corrections /129.**
+Qualify authorized direct corrections of modeled linear expiry claims
+through a sealed V6 owner cut. Preserve paid cash, revised signed
+claims, funding, and the original client report order on restore.
+General acceptance remains open.
+[Report](../docs/upgrades/q121-16/IMPORTED_DIRECT_CLAIM_CORRECTIONS_REPORT.md)
+and [result](../docs/upgrades/q121-16/imported_direct_claim_corrections_result.json).
+
 **Imported direct position corrections /128.**
 Qualify direct linear corrections before and after a V6 recorded owner
 cut. Join original fill identity, native restatement, cash and lot

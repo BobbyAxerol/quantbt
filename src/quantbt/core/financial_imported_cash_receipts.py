@@ -172,10 +172,11 @@ def capture_cash_receipts(pages, roster, events, imported, transfers, posted_fun
             rows = (fill,)
             kind = 'position'
         elif cause in corrections:
-            operation, expected, _, position = corrections[cause]
+            correction = corrections[cause]
+            expected, position = correction.account, correction.position
             affected = (expected,)
-            rows = (operation,)
-            kind = 'position_correction'
+            rows = correction.receipt_operations()
+            kind = correction.receipt_kind()
         elif cause in transfers:
             expected, affected = transfers[cause]
             rows = (operations[cause],)
@@ -210,8 +211,8 @@ def validate_pending_cash_receipts(segment, rows, predecessor, source, predecess
     events = None
     positions = corrections = None
     for row in rows:
-        require(row.kind in ('funding', 'transfer', 'position', 'position_correction')
-                and (row.kind == 'position_correction' or (row.kind == 'position') == (row.position is not None))
+        require(row.kind in ('funding', 'transfer', 'position', 'position_correction', 'position_claim_correction')
+                and (row.kind in ('position_correction', 'position_claim_correction') or (row.kind == 'position') == (row.position is not None))
                 and row.economic_at <= row.available_at <= closing < row.received_at
                 and row.original() not in origins, 'invalid original pending cash receipt')
         origins.add(row.original())
@@ -245,15 +246,16 @@ def validate_pending_cash_receipts(segment, rows, predecessor, source, predecess
                     'pending position receipt differs from its sealed native fill')
             booked = (fill,)
             receive_at = row.available_at + source.component.order_bundle.profile.feedback_latency_ns
-        elif row.kind == 'position_correction':
+        elif row.kind in ('position_correction', 'position_claim_correction'):
             if corrections is None:
                 from .financial_direct_corrections import sealed_raw_position_corrections
-                corrections = sealed_raw_position_corrections(segment, source.clock_binding.clock, predecessor_pages)
-            operation, account, _, position = corrections.get(row.source_event, (None, None, None, None))
-            require(operation is not None and position == row.position and (row.account, row.affected) ==
-                    (account, (account,)) and (origin['phase'], origin['role']) == ('Execution', 'raw_financial'),
+                corrections = sealed_raw_position_corrections(segment, source, predecessor_pages)
+            correction = corrections.get(row.source_event)
+            require(correction is not None and correction.receipt_kind() == row.kind and correction.position == row.position
+                    and (row.account, row.affected) == (correction.account, (correction.account,))
+                    and (origin['phase'], origin['role']) == ('Execution', 'raw_financial'),
                     'pending position correction differs from its sealed native effects')
-            booked = (operation,)
+            booked = correction.receipt_operations()
             receive_at = row.available_at + source.component.order_bundle.profile.feedback_latency_ns
         elif row.kind == 'transfer':
             expected = transfers.get(row.source_event)

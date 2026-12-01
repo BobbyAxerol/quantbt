@@ -264,10 +264,10 @@ def _recorded_roots(pages, clock, detached=None):
     return owners
 
 
-def _revised_product_totals(pages, operation_rows, operations, settlements, clock, events, native):
+def _revised_product_totals(pages, operation_rows, operations, settlements, clock, events, native, raw_claims):
     totals = {identity: (row['payout_count'], row['revision']) for identity, row in settlements.items()}
     revisions = {identity: row for identity, row in operations.items()
-                 if row['kind'] == 'ModeledSettlementRevisionV3'}
+                 if row['kind'] == 'ModeledSettlementRevisionV3' and row['settlement_operation_id'] in settlements}
     if not revisions:
         return totals
     recorded = {root['operation_id']: root for root in clock.roots()
@@ -276,9 +276,13 @@ def _revised_product_totals(pages, operation_rows, operations, settlements, cloc
     for row in pages.rows('account.cash_postings'):
         if row['operation_id'] in postings:
             postings[row['operation_id']].append(row)
+    from .financial_model_restatement import validate_claim_revision
     batch_authorizations = None
     for identity, row in revisions.items():
         target = row['settlement_operation_id']
+        if identity in raw_claims:
+            totals[target] = row['revised_total'], row['revision']
+            continue
         settlement = settlements.get(target)
         correction = operations.get(row['causation_id'])
         root = recorded.get(row['causation_id'])
@@ -304,30 +308,13 @@ def _revised_product_totals(pages, operation_rows, operations, settlements, cloc
                 'native product claim revision lacks observed correction authority')
         require(correction['replacement_row'] < len(operation_rows), 'recorded product correction has no replacement row')
         replacement = operation_rows[correction['replacement_row']]
-        owner, instrument, currency = row['account'], row['instrument'], row['currency']
         prior, revision = totals[target]
-        require((owner, instrument, currency, row['settlement_id']) == (settlement['account'],
-                 settlement['instrument'], settlement['payout_currency'], settlement['correlation_id'])
-                and replacement['kind'] == 'PositionFill' and replacement['parent_row'] == correction['row']
-                and (owner, instrument) == (replacement['account'], replacement['instrument'])
-                and row['previous_total'] == prior and row['revision'] == revision + 1
-                and row['economic_at'] == row['available_at'] == correction['available_at']
-                and settlement['available_at'] <= row['available_at'] and row['source_event_id'] == identity
-                and row['revised_total'] - prior == row['revised_remaining'] - row['previous_remaining'],
-                'native product claim revision changes ownership, prior payments or knowledge clocks')
-        before, after = row['previous_remaining'], row['revised_remaining']
-        changes = {'Receivable': max(after, 0) - max(before, 0),
-                   'Payable': max(-after, 0) - max(-before, 0)}
-        expected = {bucket: delta for bucket, delta in changes.items() if delta}
-        actual = postings[identity]
-        require(len(actual) == len(expected) and all((p['account'], p['currency']) == (owner, currency) for p in actual)
-                and {p['bucket']: p['after_count'] - p['before_count'] for p in actual} == expected,
-                'native product claim revision must change only its outstanding receivable or payable')
+        validate_claim_revision(row, correction, replacement, settlement, prior, revision, postings[identity])
         totals[target] = row['revised_total'], row['revision']
     return totals
 
 
-def _product_close_roots(pages, clock, events, native):
+def _product_close_roots(pages, clock, events, native, raw_claims):
     """Keep actual linear-expiry position reductions as account-level exits."""
     if 'carry.products.claims' not in pages.metadata()['sections']:
         return {}
@@ -337,7 +324,7 @@ def _product_close_roots(pages, clock, events, native):
                    if row['kind'] == 'PositionSettlement' and row['close']}
     if not settlements:
         return {}
-    totals = _revised_product_totals(pages, operation_rows, operations, settlements, clock, events, native)
+    totals = _revised_product_totals(pages, operation_rows, operations, settlements, clock, events, native, raw_claims)
     claims = {row['claim_id']: row for row in pages.rows('carry.products.claims')}
     profiles = {row['instrument']: row for row in pages.rows('carry.products.profiles') if row['kind'] == 'LinearFuture'}
     closed = {(row['account'], row['instrument']) for row in pages.rows('carry.products.closed')}
@@ -414,12 +401,15 @@ def collect_action_receipts(result, executed, pages, accounts):
     events = {row['event_id']: row for row in clock.clock.events()}
     from .financial_correction_history import detached_fill_corrections
     history = result.metadata.get('financial_action_history_v1')
-    detached = detached_fill_corrections(pages, () if history is None else (s.pages for s in history.segments))
+    predecessors = () if history is None else tuple(s.pages for s in history.segments)
+    detached = detached_fill_corrections(pages, predecessors)
     order_roots = _recorded_roots(pages, clock.clock, detached)
-    product_roots = _product_close_roots(pages, clock.clock, events, result.native)
+    from .financial_direct_corrections import native_authorizations, raw_position_corrections
+    corrections = raw_position_corrections(pages, clock.clock, detached, predecessors,
+                                           lambda: native_authorizations(result.native))
+    raw_claims = {row['operation_id'] for correction in corrections.values() for row in correction.claims}
+    product_roots = _product_close_roots(pages, clock.clock, events, result.native, raw_claims)
     positions = raw_position_fills(pages, clock.clock)
-    from .financial_direct_corrections import raw_position_corrections
-    corrections = raw_position_corrections(pages, clock.clock, detached)
     direct_exits = {cause: (None, fill['account'], 'PositionFill')
                     for cause, (fill, (_, before, after)) in positions.items()
                     if closes_lots(before[0], after[0])}
@@ -471,7 +461,7 @@ def collect_action_receipts(result, executed, pages, accounts):
         seen.add(event_id)
         report_keys.add(report_key)
         if cause in corrections:
-            require(order_id is None and account == corrections[cause][1],
+            require(order_id is None and account == corrections[cause].account,
                     'native raw position correction receipt has the wrong physical owner')
         if cause in posted_funding:
             require(order_id is None and account == posted_funding[cause] and cause not in seen_funding,

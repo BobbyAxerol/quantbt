@@ -1,5 +1,10 @@
 # Current OHLCV execution and reporting matrix
 
+## Imported direct expiry claim corrections /129
+
+The event-driven Rust V6 recorded profile covers direct fill correction and modeled linear expiry together. Original payments stay booked and the exchange and client views retain their own balance and claim frontiers.
+[Report](IMPORTED_DIRECT_CLAIM_CORRECTIONS_REPORT.md) and [result](imported_direct_claim_corrections_result.json).
+
 ## Imported direct position corrections /128
 
 The event-driven Rust V6 recorded profile covers direct linear position corrections and pending correction effects across a sealed owner change. Reported PnL, fees and funding use the original native journal and actual receive clocks.

@@ -63,7 +63,8 @@ impl CarrySessionV1 {
                 self.import_working_orders(event, handoff, cash)?;
             }
             OrderActionV1::ImportAccountReceiptsV2 { cash, positions, terminal, working } => {
-                let cash_only_correction = cash.iter().any(|row| row.kind == ImportedCashReceiptKindV1::PositionCorrection);
+                let cash_only_correction = cash.iter().any(|row| matches!(row.kind,
+                    ImportedCashReceiptKindV1::PositionCorrection | ImportedCashReceiptKindV1::PositionClaimCorrection));
                 if (positions.is_empty() && !cash_only_correction) || terminal.is_some() && working.is_some() {
                     return Err(FinancialErrorV1::InvalidInput("invalid imported position receipt seed"));
                 }

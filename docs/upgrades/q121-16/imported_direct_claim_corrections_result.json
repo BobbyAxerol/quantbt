@@ -1,0 +1,476 @@
+{
+  "architecture": "PASS",
+  "base_commit": "102d9ca83092a3ccbfe94d9af09297339c5656de",
+  "baseline": {
+    "elf": "e90daf0f80812efbbcc15422f1f8b571433cc6984a19f0d387f31e43ca5b58aa",
+    "rows": {
+      "False/False": {
+        "cash": [
+          [
+            0,
+            0,
+            103,
+            0,
+            3,
+            0
+          ],
+          [
+            1,
+            0,
+            92,
+            0,
+            0,
+            0
+          ]
+        ],
+        "claim": [
+          8,
+          3,
+          1
+        ],
+        "receipt": [
+          144115188075855886,
+          33,
+          9223372036854775813,
+          null,
+          0,
+          28,
+          null
+        ],
+        "refusal": "V6 raw corrections of modeled product claims require recorded report authority",
+        "revision": {
+          "account": 0,
+          "available_at": 22,
+          "causation_id": 33,
+          "correlation_id": 2003,
+          "currency": 0,
+          "definition_revision": 0,
+          "economic_at": 22,
+          "instrument": 0,
+          "kind": "ModeledSettlementRevisionV3",
+          "operation_id": 4611686018427387919,
+          "parent_row": null,
+          "previous_remaining": 11,
+          "previous_total": 16,
+          "reservation_use_id": null,
+          "retained_supplied_total": false,
+          "revised_remaining": 3,
+          "revised_total": 8,
+          "revision": 1,
+          "root_row": 9,
+          "row": 9,
+          "settlement_id": 2003,
+          "settlement_operation_id": 4611686018427419952,
+          "source_event_id": 4611686018427387919
+        }
+      },
+      "False/True": {
+        "cash": [
+          [
+            0,
+            0,
+            114,
+            0,
+            0,
+            8
+          ],
+          [
+            1,
+            0,
+            92,
+            0,
+            0,
+            0
+          ]
+        ],
+        "claim": [
+          8,
+          -8,
+          1
+        ],
+        "receipt": [
+          144115188075855886,
+          33,
+          9223372036854775813,
+          null,
+          0,
+          28,
+          null
+        ],
+        "refusal": "V6 raw corrections of modeled product claims require recorded report authority",
+        "revision": {
+          "account": 0,
+          "available_at": 22,
+          "causation_id": 33,
+          "correlation_id": 2003,
+          "currency": 0,
+          "definition_revision": 0,
+          "economic_at": 22,
+          "instrument": 0,
+          "kind": "ModeledSettlementRevisionV3",
+          "operation_id": 4611686018427387919,
+          "parent_row": null,
+          "previous_remaining": 0,
+          "previous_total": 16,
+          "reservation_use_id": null,
+          "retained_supplied_total": false,
+          "revised_remaining": -8,
+          "revised_total": 8,
+          "revision": 1,
+          "root_row": 9,
+          "row": 9,
+          "settlement_id": 2003,
+          "settlement_operation_id": 4611686018427419952,
+          "source_event_id": 4611686018427387919
+        }
+      },
+      "True/False": {
+        "cash": [
+          [
+            0,
+            0,
+            103,
+            0,
+            3,
+            0
+          ],
+          [
+            1,
+            0,
+            92,
+            0,
+            0,
+            0
+          ]
+        ],
+        "claim": [
+          8,
+          3,
+          1
+        ],
+        "receipt": [
+          144115188075855886,
+          33,
+          9223372036854775813,
+          null,
+          0,
+          28,
+          null
+        ],
+        "refusal": "V6 raw corrections of modeled product claims require recorded report authority",
+        "revision": {
+          "account": 0,
+          "available_at": 22,
+          "causation_id": 33,
+          "correlation_id": 2003,
+          "currency": 0,
+          "definition_revision": 0,
+          "economic_at": 22,
+          "instrument": 0,
+          "kind": "ModeledSettlementRevisionV3",
+          "operation_id": 4611686018427387919,
+          "parent_row": null,
+          "previous_remaining": 11,
+          "previous_total": 16,
+          "reservation_use_id": null,
+          "retained_supplied_total": false,
+          "revised_remaining": 3,
+          "revised_total": 8,
+          "revision": 1,
+          "root_row": 9,
+          "row": 9,
+          "settlement_id": 2003,
+          "settlement_operation_id": 4611686018427419952,
+          "source_event_id": 4611686018427387919
+        }
+      },
+      "True/True": {
+        "cash": [
+          [
+            0,
+            0,
+            114,
+            0,
+            0,
+            8
+          ],
+          [
+            1,
+            0,
+            92,
+            0,
+            0,
+            0
+          ]
+        ],
+        "claim": [
+          8,
+          -8,
+          1
+        ],
+        "receipt": [
+          144115188075855886,
+          33,
+          9223372036854775813,
+          null,
+          0,
+          28,
+          null
+        ],
+        "refusal": "V6 raw corrections of modeled product claims require recorded report authority",
+        "revision": {
+          "account": 0,
+          "available_at": 22,
+          "causation_id": 33,
+          "correlation_id": 2003,
+          "currency": 0,
+          "definition_revision": 0,
+          "economic_at": 22,
+          "instrument": 0,
+          "kind": "ModeledSettlementRevisionV3",
+          "operation_id": 4611686018427387919,
+          "parent_row": null,
+          "previous_remaining": 0,
+          "previous_total": 16,
+          "reservation_use_id": null,
+          "retained_supplied_total": false,
+          "revised_remaining": -8,
+          "revised_total": 8,
+          "revision": 1,
+          "root_row": 9,
+          "row": 9,
+          "settlement_id": 2003,
+          "settlement_operation_id": 4611686018427419952,
+          "source_event_id": 4611686018427387919
+        }
+      }
+    },
+    "scratch_absent": true,
+    "wheel": "dcb4398801f1299904f4d049148f736ca3594a42dc594469dbe4ef379412e349"
+  },
+  "cases": {
+    "direct-wheel": {
+      "junit_sha256": "23c8c5eec72f72ec4770ccd53d4b6987c254a74d7ae645d2764f872368f52ce3",
+      "passed": 230
+    },
+    "focused-final": {
+      "junit_sha256": "3dcd2cf6a3c36202ac9ef279ef7258caa32ca538ccdea76ad2bc988a857f0a17",
+      "passed": 13
+    }
+  },
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "8f024f189351ec69427cb6ed0a4a81c7549fe82028c83aeb8876b8767d68b6e5",
+  "cold": {
+    "capture": {
+      "core_wheel_sha256": "184ef0222367e1dc660fb6fd2e7379ec94f1fb4addfee232d68fa513f7ca0db9",
+      "native_elf_sha256": "a0a97b7be038c7577596a8e972dd45bc87f42ba1da0bb3661a29420178f2aa5a",
+      "pid": 56,
+      "rows": {
+        "isolated-pending-receivable-checkpoint.bin.gz": {
+          "archive": "a7930a79ea0a2b1f3deabd54e08b0c8a29c602f4a76c1f290bf52cf00f700d00",
+          "content": "c64b3abf4cf26e4b020fe61af376b6880af518d706b4978f0807a80978f755fd"
+        },
+        "isolated-pending-receivable-inputs.bin.gz": {
+          "archive": "e9603e7e5327f67fc9139dc65525723930842e90fd8d5b990d2d87c2bc8912f0",
+          "content": "c661c3d4022b617ebf92bf40bc182468eb7db3cd07e5f9cf0944c04afded353b"
+        },
+        "pooled-new-payable-checkpoint.bin.gz": {
+          "archive": "af11e10523d8b1433c1453baefa451a45c966a3504dfc835a37aa6be8a900574",
+          "content": "619f28133cd8b78cc552bfb540aee0db83e240ad76df53e4d85f14fdace985b6"
+        },
+        "pooled-new-payable-inputs.bin.gz": {
+          "archive": "295c2ede4e448fb2805095552bd9f77bd9d8020678125925c027f1bc2c2c6afb",
+          "content": "190cfbfc9dadeb9570b68f5e95357e763dd483f087f1d650b87b03e71ec919da"
+        },
+        "pooled-pending-foreign-payable-checkpoint.bin.gz": {
+          "archive": "fef4ad847750c06fde35121480450a396f8a785510342de1cd64ce2138aa04f3",
+          "content": "6f59142994b07130cdc2842a5290803ca26a3ac5f6b3f024cefb9721c53583fc"
+        },
+        "pooled-pending-foreign-payable-inputs.bin.gz": {
+          "archive": "c0aef43681b2fc6352afa151d0ed051a6a8b1668b824dfa50506a6426617f1f9",
+          "content": "178edbd357c6968fb4463ca096d1fcb24af6e8038642c283b7ad053e7fa9e242"
+        }
+      },
+      "scratch_absent": true
+    },
+    "mixed": {
+      "core_wheel_sha256": "184ef0222367e1dc660fb6fd2e7379ec94f1fb4addfee232d68fa513f7ca0db9",
+      "native_elf_sha256": "e90daf0f80812efbbcc15422f1f8b571433cc6984a19f0d387f31e43ca5b58aa",
+      "pid": 64,
+      "rows": {
+        "isolated-pending-receivable": {
+          "adapter": "REFUSED_PREDECESSOR",
+          "factory": "REFUSED_PREDECESSOR"
+        },
+        "pooled-pending-foreign-payable": {
+          "adapter": "REFUSED_PREDECESSOR",
+          "factory": "REFUSED_PREDECESSOR"
+        }
+      },
+      "scratch_absent": true
+    },
+    "restore": {
+      "core_wheel_sha256": "184ef0222367e1dc660fb6fd2e7379ec94f1fb4addfee232d68fa513f7ca0db9",
+      "native_elf_sha256": "a0a97b7be038c7577596a8e972dd45bc87f42ba1da0bb3661a29420178f2aa5a",
+      "pid": 60,
+      "rows": {
+        "isolated-pending-receivable": {
+          "cash": [
+            [
+              0,
+              0,
+              106,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              92,
+              0,
+              0,
+              0
+            ]
+          ],
+          "cutoff": 26,
+          "fees": 3.0,
+          "final_receives": [
+            30,
+            31
+          ],
+          "net": -2.0,
+          "win_rate": 0.5
+        },
+        "pooled-new-payable": {
+          "cash": [
+            [
+              0,
+              0,
+              106,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              92,
+              0,
+              0,
+              0
+            ]
+          ],
+          "cutoff": 26,
+          "fees": 3.0,
+          "final_receives": [
+            30,
+            31
+          ],
+          "net": -2.0,
+          "win_rate": 0.5
+        },
+        "pooled-pending-foreign-payable": {
+          "cash": [
+            [
+              0,
+              0,
+              418,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              382,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "cutoff": 26,
+          "fees": 3.0,
+          "final_receives": [
+            32,
+            32
+          ],
+          "net": 200.0,
+          "win_rate": 1.0
+        },
+        "predecessor": {
+          "checkpoint": {
+            "archive": "b1c43e2d048742914c8ddc190d05d32573b8a096c02d6666285c80a24f4eb69c",
+            "content": "7433a0be42834708e8b448a3de1d7a17e0815cecece4531860cf7da34f0f5e4b"
+          },
+          "inputs": {
+            "archive": "887ca097dfdcb4633cedbe339bb4505a6be5ebaa97a38c13e42d281b2d459b34",
+            "content": "dda8eb2ad0db3b114ea57ca35c65915e33fe23faa6d7fc6b033f8664c824ef0e"
+          }
+        }
+      },
+      "scratch_absent": true
+    }
+  },
+  "core": {
+    "artifacts": {
+      "sdist": "860c107eda5ffab3310ea33259c8012eca1414afd096881d97719bbad9c86cd8",
+      "sdist-wheel": "184ef0222367e1dc660fb6fd2e7379ec94f1fb4addfee232d68fa513f7ca0db9",
+      "wheel": "184ef0222367e1dc660fb6fd2e7379ec94f1fb4addfee232d68fa513f7ca0db9"
+    },
+    "build_manifest_sha256": "4edc3ce6da2868faf59cc62fb4283cd89409b47161ba18a32db4aabf19df2ed5"
+  },
+  "evidence_anchor": ".maturin/q121-16-8/attempt-002/imported-direct-claim-correction-129",
+  "general_open": [
+    "outcome",
+    "restore",
+    "native_margin",
+    "partial",
+    "async",
+    "fx",
+    "hedge",
+    "16.7",
+    "16.8"
+  ],
+  "installed": {
+    "installed_smoke": "PASS",
+    "join_sha256": "4969e2ec59c57c60da433f60439bfe1a57a0ee3608a50fc28354681c94d5874a",
+    "shared_regression": "PASS_IDENTICAL_WHEEL_REGRESSION_JOIN",
+    "smoke_seconds": 6.320784981828183
+  },
+  "native": {
+    "build_receipt_sha256": "a61a602a48f5994e0c024f3ae5e6260c91aa5ea7cba2d483a2bc1d7c452fd7d9",
+    "elf_sha256": "a0a97b7be038c7577596a8e972dd45bc87f42ba1da0bb3661a29420178f2aa5a",
+    "wheel_sha256": "8b6858b4f89d67939665e7df1490c6b3a11ee6f47d795c393499dd2878588528"
+  },
+  "rust_ignored": 12,
+  "rust_passed": 1095,
+  "scope_rows": [
+    "R1",
+    "R2",
+    "R2B",
+    "R4",
+    "R5",
+    "R6",
+    "R8",
+    "R10"
+  ],
+  "status": "SCOPED_IMPORTED_DIRECT_CLAIM_CORRECTIONS_PASS",
+  "whole_requested_program_complete": false
+}

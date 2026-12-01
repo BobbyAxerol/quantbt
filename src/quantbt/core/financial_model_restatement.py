@@ -20,3 +20,26 @@ def validate_native_descriptor(native):
             or any(type(value[key]) is not type(want) or value[key] != want
                    for key, want in expected.items())):
         raise RuntimeError('native modeled product restatement scope differs from required v3 contract')
+
+
+def validate_claim_revision(row, correction, replacement, settlement, prior, revision, actual):
+    """Reconcile one native revision with the original claim and its signed bucket effect."""
+    from .financial_action_cash import require
+
+    owner, instrument, currency = row['account'], row['instrument'], row['currency']
+    require((owner, instrument, currency, row['settlement_id']) == (settlement['account'],
+             settlement['instrument'], settlement['payout_currency'], settlement['correlation_id'])
+            and replacement['kind'] == 'PositionFill' and replacement['parent_row'] == correction['row']
+            and (owner, instrument) == (replacement['account'], replacement['instrument'])
+            and row['previous_total'] == prior and row['revision'] == revision + 1
+            and row['economic_at'] == row['available_at'] == correction['available_at']
+            and settlement['available_at'] <= row['available_at'] and row['source_event_id'] == row['operation_id']
+            and row['revised_total'] - prior == row['revised_remaining'] - row['previous_remaining'],
+            'native product claim revision changes ownership, prior payments or knowledge clocks')
+    before, after = row['previous_remaining'], row['revised_remaining']
+    changes = {'Receivable': max(after, 0) - max(before, 0),
+               'Payable': max(-after, 0) - max(-before, 0)}
+    expected = {bucket: delta for bucket, delta in changes.items() if delta}
+    require(len(actual) == len(expected) and all((p['account'], p['currency']) == (owner, currency) for p in actual)
+            and {p['bucket']: p['after_count'] - p['before_count'] for p in actual} == expected,
+            'native product claim revision must change only its outstanding receivable or payable')

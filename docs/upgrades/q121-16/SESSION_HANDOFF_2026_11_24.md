@@ -1,5 +1,10 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Imported direct expiry claim corrections /129
+
+An authorized direct correction can reprice a modeled linear expiry before or after a sealed owner cut. The pending client report carries both the native correction root and its derived signed claim restatement.
+[Report](IMPORTED_DIRECT_CLAIM_CORRECTIONS_REPORT.md) and [result](imported_direct_claim_corrections_result.json).
+
 ## Imported direct position corrections /128
 
 Direct linear position corrections can arrive before or after a sealed V6 recorded owner cut. The successor keeps the accounting and client clocks distinct and uses the inherited native journal for corrections of earlier fills.

@@ -73,7 +73,10 @@ class FinancialActionImportV1:
                      for row in self.cash_receipts() if row.position is not None)
 
     def has_position_corrections(self):
-        return any(row.kind == 'position_correction' for row in self.cash_receipts())
+        return any(row.kind in ('position_correction', 'position_claim_correction') for row in self.cash_receipts())
+
+    def has_position_claim_corrections(self):
+        return any(row.kind == 'position_claim_correction' for row in self.cash_receipts())
 
     def terminal_order_receipts(self):
         return self.receipts.rows[-1][1].terminal_order_feedback
@@ -285,6 +288,13 @@ def _native_imported_owner_boundary_v10(before, request, prefix):
 
 
 def _native_imported_owner_boundary_v11(before, request, prefix):
+    boundary = _native_imported_owner_boundary_v12(before, request, prefix)
+    if prefix is not None and prefix.has_position_claim_corrections():
+        raise OutcomeUnavailable('native wheel lacks imported position claim correction authority')
+    return boundary
+
+
+def _native_imported_owner_boundary_v12(before, request, prefix):
     """Lower the exact sealed predecessor, including products from earlier owners."""
     expected = before.action_import_identity()
     if expected is None:

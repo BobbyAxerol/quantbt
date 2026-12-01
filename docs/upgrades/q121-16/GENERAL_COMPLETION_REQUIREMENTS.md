@@ -823,3 +823,13 @@ lots and settled funding through owner changes. Outcome completion follows
 the received correction and the applicable funding or exit receipt.
 General execution, ownership and outcome qualification remain open.
 [Report](IMPORTED_DIRECT_CORRECTIONS_REPORT.md) and [result](imported_direct_corrections_result.json).
+
+
+### Imported direct expiry claim corrections /129
+
+R1, R2, R2B, R4, R5, R6, R8 and R10 advance for direct modeled linear
+expiry corrections. The ledger retains the original paid amount, their
+revised signed residual and the actual client receive order across
+detachment and restore. General execution, ownership and outcome
+qualification remain open.
+[Report](IMPORTED_DIRECT_CLAIM_CORRECTIONS_REPORT.md) and [result](imported_direct_claim_corrections_result.json).

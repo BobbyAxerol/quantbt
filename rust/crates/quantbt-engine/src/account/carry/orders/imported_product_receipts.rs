@@ -61,12 +61,20 @@ impl CarrySessionV1 {
                 Kind::Funding => row.operation_ids == [root_id] || row.operation_ids == [root_id + 14]
                     || row.operation_ids == [root_id, root_id + 14],
                 Kind::Transfer | Kind::Position | Kind::PositionCorrection => row.operation_ids == [row.source_event],
+                Kind::PositionClaimCorrection => match row.operation_ids.as_slice() {
+                    [source, tail @ ..] if *source == row.source_event && !tail.is_empty() && tail.len() <= 4095 =>
+                        tail.iter().all(|&id| (CARRY_OPERATION_BASE..1 << 63).contains(&id) && id % 16 == 15)
+                            && tail.windows(2).all(|pair| pair[0] < pair[1]),
+                    _ => false,
+                },
             };
             let mut owners = row.effects.iter().map(|effect| effect.key.0);
             let net_zero_funding = row.effects.is_empty() && row.kind == Kind::Funding
                 && row.operation_ids == [root_id, root_id + 14];
             let position = positions.get(&row.predecessor_event);
-            if row.kind != Kind::PositionCorrection && (row.kind == Kind::Position) != position.is_some() {
+            if !matches!(row.kind, Kind::PositionCorrection | Kind::PositionClaimCorrection)
+                && (row.kind == Kind::Position) != position.is_some()
+            {
                 return Err(invalid());
             }
             let account = if let Some(cell) = position {
@@ -81,7 +89,8 @@ impl CarrySessionV1 {
                 else { owners.next().filter(|first| owners.all(|owner| owner == *first)) };
             if !shape || (row.effects.is_empty() && !net_zero_funding && position.is_none())
                 || row.account != account || match row.kind {
-                Kind::Product | Kind::Funding | Kind::Position | Kind::PositionCorrection => row.affected.as_slice() != [account.ok_or_else(invalid)?],
+                Kind::Product | Kind::Funding | Kind::Position | Kind::PositionCorrection | Kind::PositionClaimCorrection =>
+                    row.affected.as_slice() != [account.ok_or_else(invalid)?],
                 Kind::Transfer => row.affected.len() != 2 || row.affected[0] >= row.affected[1],
             } || row.affected.iter().any(|owner| !self.account.plan.accounts.contains(owner)) { return Err(invalid()); }
             let mut keys = BTreeSet::new();
@@ -96,13 +105,16 @@ impl CarrySessionV1 {
                         Kind::Product => delta[5] > 0 || delta[6] > 0,
                         Kind::Funding | Kind::Position | Kind::PositionCorrection => delta[5] != 0 || delta[6] != 0,
                         Kind::Transfer => delta[6] != 0,
+                        Kind::PositionClaimCorrection => false,
                     }
                 { return Err(invalid()); }
                 settled += usize::from(delta[5] != 0) + usize::from(delta[6] != 0);
                 let cells = unseen.entry(effect.key).or_default();
                 for (sum, value) in cells.iter_mut().zip(delta) { *sum += i128::from(value); }
             }
-            if settled != usize::from(matches!(row.kind, Kind::Product | Kind::Transfer)) { return Err(invalid()); }
+            if row.kind != Kind::PositionClaimCorrection
+                && settled != usize::from(matches!(row.kind, Kind::Product | Kind::Transfer))
+            { return Err(invalid()); }
         }
         if position_count != positions.len() { return Err(invalid()); }
         if let Some(terminal) = terminal {

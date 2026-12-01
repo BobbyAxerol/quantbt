@@ -76,7 +76,9 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
     let mut completed = false;
     let mut cumulative = false;
     let mut position_rows = Vec::<PositionRow>::new();
-    let position_boundary = if bridge.hasattr("_native_imported_owner_boundary_v11")? {
+    let position_boundary = if bridge.hasattr("_native_imported_owner_boundary_v12")? {
+        Some("_native_imported_owner_boundary_v12")
+    } else if bridge.hasattr("_native_imported_owner_boundary_v11")? {
         Some("_native_imported_owner_boundary_v11")
     } else if bridge.hasattr("_native_imported_owner_boundary_v10")? {
         Some("_native_imported_owner_boundary_v10")
@@ -179,6 +181,7 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
         let kind = match kind.as_str() {
             "product" => Kind::Product, "funding" => Kind::Funding, "transfer" => Kind::Transfer,
             "position" => Kind::Position, "position_correction" => Kind::PositionCorrection,
+            "position_claim_correction" => Kind::PositionClaimCorrection,
             _ => return Err(error("invalid imported cash receipt kind")),
         };
         Ok(ImportedCashReceiptV1 {
