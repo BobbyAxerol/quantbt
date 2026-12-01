@@ -71043,6 +71043,20 @@ historical source profile, ten RI-F bindings and 29 signoffs stay open.
 Independent looks remain at zero.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-131-maintenance-business-ack.json)
 
+<a id="ri-full-closure-p01-handoff-modeled-amend-business-ack-132"></a>
+**Phase 1 /132 modeled amendment acknowledgement handoff.** Steps
+4–5 authenticate `130087e` and the 116-item owner seal.
+The 472-case installed roster includes 20 depth cases and 24 new
+focused cases. Two former /131 amendment refusal cases retain their
+original receipt. The verified cold controls preserve old-price fills
+before effect, delayed receipts, rejected revisions and zero-repeat
+restore. Recheck 118 pins with zero scratch. The nine committed
+Q121–OMA preview hunks include shared response, risk and transport
+contracts. Q121 owns the execution producer, OMA owns policy and RI
+owns the downstream reader. /132 custody and installed checks follow.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-amend-business-ack-132.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-amend-business-ack-132.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
