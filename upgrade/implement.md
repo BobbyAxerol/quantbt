@@ -70223,6 +70223,18 @@ scratch. No fresh financial session, restore or holdout look was used.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-redemption-scope-122.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-redemption-scope-122.json)
 
+**Phase 12 withdrawal scope delivery register.** Step 58 verifies
+216 requirements, 214 receipts and 1,679 assertions. Six rows receive
+scoped source and installed evidence for full withdrawal, invalid capital
+and a same-event fee deficit. Reader candidate 3ed4cf2c8495
+retains native ingress on 9f66fd4436ad.
+All 210 scoped and six unestablished dispositions retain their status.
+
+The Q121 expiry guard, 15,988 missing and three changed originals,
+ten RI-F bindings and 29 final signoffs remain open. There were zero
+independent looks. CI, merge and publication need separate approval.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-122-redemption-scope.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 

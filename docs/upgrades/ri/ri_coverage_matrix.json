@@ -6503,6 +6503,82 @@
         "cleanup.scratch": 0,
         "cleanup.mounts_inactive": true
       }
+    },
+    "ri-122-redemption-scope-source": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p04-redemption-scope-122.json",
+      "receipt_sha256": "7494c452a7e5c025d5f8c492eef06b063d259bfe0616bcb9f572b931ce340698",
+      "receipt_commit": "4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5",
+      "source_artifact_pins": {
+        "q121": "fd80034017df2cdc9c6a6cc721689429118810aa",
+        "source": "4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5",
+        "financial_wfo_sha256": "1913a57c8ece8c68cde0702c96f3358a91e5c00f704da84245d7ef3c7c806274"
+      },
+      "path": "Full withdrawal scope with exact observation authority",
+      "contract_profile": "Financial WFO shared TWR consumer",
+      "data_role": "Synthetic complete original-mark evidence with reconciled capital entries",
+      "oracle": "Clean exhaustion, overdrawn capital and same-clock fee deficit maintain distinct statuses",
+      "observed": "Withdrawal preserves the available prefix and raw valuations. A same-event fee deficit retains bankruptcy.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "LOCAL_SOURCE_PASS",
+        "controls.cases": [
+          "only-sample",
+          "later-zero",
+          "later-deficit",
+          "overdrawn-capital",
+          "fee-deficit"
+        ],
+        "controls.clean_redemption_status": "CENSORED",
+        "controls.clean_redemption_reason": "FULL_REDEMPTION_SCOPE_END_REQUIRED",
+        "controls.overdrawn_capital_status": "INVALID",
+        "controls.overdrawn_capital_reason": "INVALID_REDEMPTION_CAPITAL",
+        "controls.attached_fee_deficit_status": "BANKRUPT",
+        "controls.preserves_attached_fee_clock": true,
+        "controls.preserves_prefix_return": true,
+        "controls.preserves_raw_observations": true,
+        "controls.blocks_full_horizon_metrics": true,
+        "controls.censors_later_samples": true,
+        "regression.red.failure": 4,
+        "regression.red.passed": 1,
+        "regression.green.passed": 352,
+        "controls.financial_executions": 0,
+        "controls.holdout_reads": 0,
+        "cleanup.scratch_remaining": 0
+      }
+    },
+    "ri-122-redemption-scope-installed": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-redemption-scope-122.json",
+      "receipt_sha256": "d7e52a1b7217f9efd1a708097715f7bd74ecb0ec9cf863dd6b07709aa3212a71",
+      "receipt_commit": "30799d4ebd01ea69138cdf5a9486cc3df26de42e",
+      "source_artifact_pins": {
+        "q121": "fd80034017df2cdc9c6a6cc721689429118810aa",
+        "candidate": "3ed4cf2c8495b8c853bcd4863b09c592b2a46039",
+        "core_wheel_sha256": "efa939e29d731038257aa18e49ee2a620763c3cc63da2dd7750b006e1a17105f"
+      },
+      "path": "Installed scorer parity for redemption and fee deficit",
+      "contract_profile": "Source and two exact offline wheel roles",
+      "data_role": "Synthetic existing and new cases with package and fixture identity checks",
+      "oracle": "Five focused capital distinction cases plus the same 231 comparison cases",
+      "observed": "Sole scorer package change with the native artifact carried from the authenticated producer.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_122_REDEMPTION_SCOPE_INSTALLED",
+        "reader_cases_per_role": 236,
+        "prior_reader_cases_per_role": 231,
+        "redemption_cases_per_role": 5,
+        "fixture_files": 47,
+        "added_fixture_files": 0,
+        "replaced_fixture_files": 1,
+        "unchanged_native_evidence.carried_only": true,
+        "unchanged_native_evidence.native_pairings": 14,
+        "unchanged_native_evidence.new_ingress_invocations": 0,
+        "unchanged_native_evidence.invalid_component_admissions": 42,
+        "new_financial_executions": 0,
+        "new_restore_executions": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch": 0,
+        "cleanup.mounts_inactive": true
+      }
     }
   },
   "requirements": [
@@ -7022,7 +7098,9 @@
         "ri-121-unitization-investment-boundary-source",
         "q121-122-ri-installed-working-orders-and-unitization",
         "ri-122-terminal-return-numeric-source",
-        "ri-122-terminal-return-numeric-installed"
+        "ri-122-terminal-return-numeric-installed",
+        "ri-122-redemption-scope-source",
+        "ri-122-redemption-scope-installed"
       ],
       "open_items": {
         "owners": [
@@ -7291,7 +7369,9 @@
         "ri-04-quick-report:1",
         "forced-closeout-positive-and-negative",
         "ri-122-terminal-return-numeric-source",
-        "ri-122-terminal-return-numeric-installed"
+        "ri-122-terminal-return-numeric-installed",
+        "ri-122-redemption-scope-source",
+        "ri-122-redemption-scope-installed"
       ],
       "open_items": {
         "owners": [
@@ -10830,7 +10910,8 @@
         "q121-121-ri-installed-receipts",
         "q121-122-ri-working-order-handoff",
         "q121-122-ri-installed-working-orders-and-unitization",
-        "ri-122-terminal-return-numeric-installed"
+        "ri-122-terminal-return-numeric-installed",
+        "ri-122-redemption-scope-installed"
       ],
       "open_items": {
         "owners": [
@@ -10906,7 +10987,9 @@
       "evidence": [
         "ri-02-quick-report:1",
         "baseline",
-        "quick-canonical-flow-fx"
+        "quick-canonical-flow-fx",
+        "ri-122-redemption-scope-source",
+        "ri-122-redemption-scope-installed"
       ],
       "open_items": {
         "owners": [
@@ -11178,7 +11261,9 @@
         "ri-121-unitization-investment-boundary-source",
         "q121-122-ri-installed-working-orders-and-unitization",
         "ri-122-terminal-return-numeric-source",
-        "ri-122-terminal-return-numeric-installed"
+        "ri-122-terminal-return-numeric-installed",
+        "ri-122-redemption-scope-source",
+        "ri-122-redemption-scope-installed"
       ],
       "open_items": {
         "owners": [
@@ -11213,7 +11298,9 @@
         "ri-04-quick-report:1",
         "quick-canonical-flow-fx",
         "ri-122-terminal-return-numeric-source",
-        "ri-122-terminal-return-numeric-installed"
+        "ri-122-terminal-return-numeric-installed",
+        "ri-122-redemption-scope-source",
+        "ri-122-redemption-scope-installed"
       ],
       "open_items": {
         "owners": [
