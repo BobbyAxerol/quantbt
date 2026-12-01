@@ -71997,6 +71997,18 @@ OMA retains its independently pinned /122 artifacts.
 [Owner report](../docs/upgrades/ri/ri-full-closure-p01-handoff-native-predeclared-report-lineage-141.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-native-predeclared-report-lineage-141.json)
 
+<a id="ri-full-closure-p02-custody-retained-projection-141"></a>
+**Phase 2 /141 retained custody projection.** Steps 9–10 verify
+the predecessor and the owned /141 overlay, with 93 additions,
+10 updates and zero removals for a total of 544,328 paths.
+The 15,988 missing and three changed originals keep their digests
+and zero exact metadata aliases. The check rehashes 118 inputs
+with zero scratch, original reads or RI-F looks. Q121 and the
+original custodians retain their gates. RI next qualifies the
+updated producer and prior catalog on the exact offline roles.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-141.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-141.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
