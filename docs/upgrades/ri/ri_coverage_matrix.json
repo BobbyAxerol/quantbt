@@ -6749,6 +6749,125 @@
         "cleanup.scratch": 0,
         "cleanup.mounts_inactive": true
       }
+    },
+    "q121-124-ri-completed-correction-handoff": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-handoff-detached-completed-correction-124.json",
+      "receipt_sha256": "83834f323b0ced57d621280c5395161e2e540977488af66a2c6acd801a7cb8f6",
+      "receipt_commit": "20a709296cba9bf365c31ba0b18475790d7f4198",
+      "source_artifact_pins": {
+        "q121": "0019d3d6c7cd5f858a13958c89cd5259a2b1a8fa",
+        "native_elf": "2316b2fd2febc29410b93d02d9475d6ea0833f17dda1108b8b57ad66baef682b"
+      },
+      "path": "Authenticated completed expiry correction, signed settlement and exact affected closed action",
+      "contract_profile": "Scoped modeled expiry under isolated and pooled cross",
+      "data_role": "Exact producer artifacts, installed regression and cold packets",
+      "oracle": "Settled retained claims can reopen under recorded correction without replaying booked cash.",
+      "observed": "The affected closed action refinalizes at 41. The unrelated action remains at 26.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "LOCAL_PRODUCER_HANDOFF_AUTHENTICATED",
+        "tests.focused.passed": 6,
+        "tests.direct-wheel.passed": 161,
+        "stored_packets": 6,
+        "closed_action.closed_after_correction": [
+          41,
+          26
+        ],
+        "closed_action.prior_closed_count": 2,
+        "closed_action.new_local_fills": 1,
+        "closed_action.net_pnl": 36,
+        "rust_passed": 1095,
+        "rust_ignored": 12,
+        "new_financial_executions": 0,
+        "new_restore_executions": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch": 0
+      }
+    },
+    "q121-124-ri-custody": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-124.json",
+      "receipt_sha256": "ee22be566f5839b0ca1002ad2adc54c914cbfa0b9da2f4ca22f4b13cc0f7e074",
+      "receipt_commit": "a7ea576d8e54e43a68af9c836c8ead8792c3adf7",
+      "source_artifact_pins": {
+        "q121": "0019d3d6c7cd5f858a13958c89cd5259a2b1a8fa",
+        "custody_parent": "401a5ab590e1ba644bb7f95c12e3463a0c2a362f"
+      },
+      "path": "Inherited direct Git and custody parent through /124",
+      "contract_profile": "Sealed direct /123 parent",
+      "data_role": "Authorized metadata digests",
+      "oracle": "No original gap is touched by the successor layer.",
+      "observed": "542,396 indexed paths; missing originals and owner dispositions remain open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "index_paths": 542396,
+        "events": {
+          "added": 114,
+          "changed": 23,
+          "removed": 0
+        },
+        "parent_authority": "DIRECT_SEALED_GIT_AND_CUSTODY_PARENT",
+        "verified_expected_sha256": 15991,
+        "missing_paths": 15988,
+        "changed_paths": 3,
+        "recovered_paths": 0,
+        "signed_dispositions": 0,
+        "events_on_known_gaps": 0,
+        "external_file_reads": 0,
+        "alias_payload_reads": 0,
+        "independent_looks": 0,
+        "outcome_reads": 0
+      }
+    },
+    "q121-124-ri-installed-completed-correction": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-completed-correction-124.json",
+      "receipt_sha256": "e1dbc258d2cf554b4750126e0237635e9b4f622d4e7efc7332dcad507ec8b411",
+      "receipt_commit": "5685f5e1580ebab2b9062c321054c22de594bce9",
+      "source_artifact_pins": {
+        "q121": "0019d3d6c7cd5f858a13958c89cd5259a2b1a8fa",
+        "candidate": "e4fbbf4345a9a41154e82cf450e00612009eb79d",
+        "core_wheel_sha256": "36c5e7927d7a5d70bf66c8c6fac9c5156347145286df26f4ccf4b0c53a97e054"
+      },
+      "path": "Installed completed correction with terminal-only feedback",
+      "contract_profile": "Exact RI reader, both offline wheels and nine native generations",
+      "data_role": "Synthetic reader controls and pre-dispatch capability probes",
+      "oracle": "Retain all existing reader nodes. The exact predecessor refuses settled correction before its factory.",
+      "observed": "Completed correction is explicitly negotiated. Bare expiry-component authority stays open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_124_COMPLETED_CORRECTION_COMPOSED_INSTALLED_EXPIRY_COMPONENT_OPEN",
+        "reader_cases_per_role": 238,
+        "fixture_files": 47,
+        "pre_session_decisions": {
+          "ACCEPTED": 960,
+          "MISSING_NATIVE_CAPABILITY": 12
+        },
+        "correction_boundary_decisions": {
+          "ACCEPTED": 22,
+          "MISSING_NATIVE_CAPABILITY": 14
+        },
+        "completed_boundary_decisions": {
+          "ACCEPTED": 20,
+          "MISSING_NATIVE_CAPABILITY": 16
+        },
+        "completed_adapter_profile_decisions": {
+          "ADMITTED_BEFORE_FACTORY": 12,
+          "MISSING_NATIVE_CAPABILITY": 4
+        },
+        "authority_preflight_counts": {
+          "component.ACCEPTED_WITHOUT_AUTHORITY": 54,
+          "component.REFUSED": 18,
+          "mapping.REFUSED": 72,
+          "product.REFUSED": 72,
+          "typed.REFUSED": 72
+        },
+        "authority_preflight_open.owner": "Q121",
+        "current_and_predecessor_invalid_expiry_component_admissions": 12,
+        "new_financial_executions": 0,
+        "new_restore_executions": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch": 0,
+        "cleanup.mounts_inactive": true
+      }
     }
   },
   "requirements": [
@@ -9754,7 +9873,9 @@
         "q121-122-ri-working-order-handoff",
         "q121-122-ri-custody",
         "q121-123-ri-detached-correction-handoff",
-        "q121-123-ri-custody"
+        "q121-123-ri-custody",
+        "q121-124-ri-completed-correction-handoff",
+        "q121-124-ri-custody"
       ],
       "open_items": {
         "owners": [
@@ -11086,7 +11207,9 @@
         "ri-122-redemption-scope-installed",
         "ri-122-crossfit-egress-installed",
         "q121-123-ri-detached-correction-handoff",
-        "q121-123-ri-installed-detached-correction"
+        "q121-123-ri-installed-detached-correction",
+        "q121-124-ri-completed-correction-handoff",
+        "q121-124-ri-installed-completed-correction"
       ],
       "open_items": {
         "owners": [
@@ -12926,7 +13049,9 @@
         "q121-122-ri-working-order-handoff",
         "q121-122-ri-installed-working-orders-and-unitization",
         "q121-123-ri-detached-correction-handoff",
-        "q121-123-ri-installed-detached-correction"
+        "q121-123-ri-installed-detached-correction",
+        "q121-124-ri-completed-correction-handoff",
+        "q121-124-ri-installed-completed-correction"
       ],
       "open_items": {
         "owners": [
@@ -13543,7 +13668,8 @@
         "ri-121-namespace-identity-work-installed",
         "q121-122-ri-installed-working-orders-and-unitization",
         "ri-122-crossfit-egress-installed",
-        "q121-123-ri-installed-detached-correction"
+        "q121-123-ri-installed-detached-correction",
+        "q121-124-ri-installed-completed-correction"
       ],
       "open_items": {
         "owners": [
