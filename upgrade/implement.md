@@ -70299,6 +70299,18 @@ Keep `/112` for the current OMA goal.
 separately approved scope. `/123` awaits Q121 custody parent correction.
 [Branch and guide mapping, conflict procedure and OMA session prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
 
+<a id="ri-full-closure-p12-installed-crossfit-egress-122"></a>
+**Phase 12 /122 installed cross-fit output admission.** Steps 56–57
+qualify `6098a36d4452` on authenticated producer `fd80034`.
+Each role passes 238 readers, carrying 236 prior cases and two cap
+controls. Both offline wheel hashes and the calibration stream hashes
+agree. Native ingress stays on `9f66fd4436ad`. Q121 owns the 42
+expiry guard failures. Cleanup verifies 144 hashes, leaves zero scratch
+and reports 121,487,360 reclaimed tmpfs bytes. Original custody,
+holdout and final signoff gates remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-crossfit-egress-122.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-crossfit-egress-122.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
