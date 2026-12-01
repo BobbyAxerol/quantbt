@@ -70956,6 +70956,20 @@ RI final rollback and the wider OMA owner gates remain open.
 [Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-checkpoint-rollback-readback-130.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-checkpoint-rollback-readback-130.json)
 
+<a id="ri-full-closure-p12-oma-reader-cost-readback-130"></a>
+**Phase 12 cross-track reader, capture and cost readback.** Step 57
+verifies OMA `0e9b142` on `e1842fa` and the 185-case rosters
+on source and both installed roles. The signed modeled close
+account reconciles gross 12, fee −0.22, carry −1.08, net 10.70.
+The native cash boundary preserves +18 and −22 and its typed
+refusal. All three roles preserve six capture-to-trial/result
+joins and exact uint64 identities. Three bounded WFO cases keep
+identical work and output with zero implicit lower-bar use.
+The performance and external original gates stay open.
+RI verifies 221 pins and leaves zero scratch or new execution.
+[Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-reader-cost-readback-130.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-reader-cost-readback-130.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
