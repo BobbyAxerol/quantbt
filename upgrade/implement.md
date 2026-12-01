@@ -62983,6 +62983,19 @@ in scope. The verified operational inventory covers 89 receipts.
 [Guide, exits and owner gates](../docs/upgrades/oma/oma-12-report.md#exact-w3-lifecycle-bounded-reuse-and-seeded-continuation) ·
 [Exact artifacts, measurements and cleanup](../docs/upgrades/oma/oma-12-current-lifecycle-rng.json)
 
+**Q121 `/144` funding overlap.** Q121 `740e667` qualifies late funding
+with audited historical lots and restores two fresh and two `/143` packets.
+Three paths in its delta also changed on OMA. The full source comparison
+finds six text conflicts against `4b5be4d`, including native feedback
+ingress. RI's separate `/143` composition has zero text conflicts against
+`/144`. The source audit assigns producer codec and clock checks to Q121,
+feedback and joined-hedge checks to Q121 and OMA, and archive outcome and
+cutoff to RI/APF. The recorded closing tests apply to an approved exact
+successor. The OMA candidate and independent-review gate retain their
+approved `/122` tuple.
+[Report and owner gates](../docs/upgrades/oma/oma-12-report.md#q121-144-historical-funding-and-oma-integration-gates) ·
+[Source pins, overlap and closing tests](../docs/upgrades/oma/oma-12-q121-144-funding-overlap.json)
+
 **W7 candidate review packet.** The pinned guide supplies 27 checklist
 items across §§19.4–19.5. The packet links each to artifact/evidence
 scope, unresolved owner gates or the separate maintainer decision.

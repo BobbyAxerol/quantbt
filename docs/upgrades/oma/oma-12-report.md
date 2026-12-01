@@ -1395,3 +1395,36 @@ additional free bytes and 1,856 free inodes. The OMA inventory now
 holds 89 receipts. The actual seeded checkpoint, older packet,
 paired wheels and full test outputs remain in custody.
 [Host cleanup receipt](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-63/cleanup.json)
+
+## Q121 /144 historical funding and OMA integration gates
+
+Q121 `/144` at `740e667` qualifies delayed funding from a detached audited
+native owner. The `/143` producer refused six detached cases. The `/144`
+producer pays from the historical one-lot entitlement even when the account
+is flat at handoff. The final funding debit is 2, the two cash balances are
+106 and 92, and client terminal clocks are 33 and 31. Q121 records 40 source
+cases, 757 direct-wheel cases and a separate sdist-wheel smoke check. The
+OMA `4b5be4d` evidence on `/122` covers its modeled joined hedge and funding
+contract. The RI register still pins its separate `/143` expiry and funding
+composition and records producer expiry-guard adoption as pending.
+[Q121 report](../../../../../../docs/upgrades/q121-16/NATIVE_HISTORICAL_FUNDING_REPORT.md) ·
+[RI register](../../../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-review-register-143-expiry.json) ·
+[Pinned overlap and closing tests](oma-12-q121-144-funding-overlap.json)
+
+The `/144` delta touches two native files and the unified plan that OMA also
+changed relative to `/122`. A read-only three-way check of the full `/144`
+tree against `4b5be4d` reports six text conflicts, including the native
+feedback stream. The RI `/143` composition has zero text conflicts in its
+separate comparison against `/144`. Q121 owns the durable funding action and
+history codec. OMA and Q121 share the feedback policy and receipt boundary.
+RI/APF owns downstream population, cutoff and outcome readback.
+
+The successor closing tests cover past-position lookup through two cutoffs,
+funding before a same-clock fill, missing-history refusal, old-packet
+restore, OMA joined-hedge and delivery-policy regressions, and RI receipt
+visibility and expiry controls on the same exact artifacts. This audit
+spent only the read-only source and documentation budget. OMA runtime
+evidence remains on the approved `/122` tuple. Exact successor pins and
+independent review of the OMA candidate each require a recorded decision.
+[Guide checks](../../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17) ·
+[Owner intake](oma-12-current-review-inputs.json)
