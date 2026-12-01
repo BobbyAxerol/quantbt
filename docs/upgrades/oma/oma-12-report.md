@@ -429,3 +429,31 @@ paths and observed 164,249,600 free bytes and 5,221 inodes returned. The
 compatibility evidence applies to the named APF V1 archive and saved plan.
 The native cash reader and independent review retain their own gates.
 [Exact artifact, archive, CLI and cleanup receipt](oma-12-installed-archive-migration.json)
+
+## Installed public signature and default-call comparisons
+
+The exact OMA-11 predecessor and both OMA-12 core wheel installs expose the
+same 50 live endpoint signatures, including positional and keyword kinds,
+defaults and descriptors. All 571 declared package export names and nine
+exercised public imports match. The earlier OMA-06 `feedback_policy`
+addition remains keyword-only with a default of `None`. Each process verified
+244 imported core files and the paired native ELF.
+
+Both `pct_equity` and `signal_notional` ran positional, keyword,
+`simulate` and explicit `feedback_policy=None` calls. Each form preserves
+the configuration, result type, equity, positions and standard report on
+the five-bar fixture. The default calls end at 100,000 on both routes.
+Separate funded controls end at 109,967.0002 and 100,199.56 respectively.
+The legacy `BacktestResult` retains its existing shape. The
+`BacktestResultV2` route retains separate fee and funding fields. With the
+native importer fenced and an undeclared minute file in the working
+directory for the repeated forms, the named routes make zero native
+imports, lower-bar reads or lower-bar preparation calls.
+
+The two nonpassing harness runs remain in custody. The accepted harness
+uses a separate funded case for equity movement and records fee and
+funding availability per result type. Cleanup verified 63 protected paths
+and observed 165,851,136 free bytes returned. The evidence covers the named
+routes and public signatures. Independent review and venue-specific SDK
+behavior retain their own gates.
+[Installed compatibility and cleanup receipt](oma-12-installed-sdk-compatibility.json)

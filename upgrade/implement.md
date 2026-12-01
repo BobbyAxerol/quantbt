@@ -62525,6 +62525,9 @@ receipts. The accepted host cleanup preserved 74 hashed paths and observed
 108,433,408 bytes freed. Group 8 retains representative cost, service budget
 review and the explicit fine-route workload with Endpoint/WFO, RI and OMA.
 [Scoped reactive WFO receipt](../docs/upgrades/oma/oma-12-reactive-wfo-fixed-cost.json)
+RI readback `0e68ee5` verifies the 48 retained study-stage references and
+recomputes the four-process timings within the same synthetic scope.
+[RI reactive WFO readback](../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-fixed-reactive-cost-readback-134.md)
 
 Read-only overlap review at Q121 `a081c8a` and RI `2e7e2b6` finds ten
 source conflict hunks across eight Q121 files and two RI conflict hunks
@@ -62551,6 +62554,17 @@ original export. Accepted cleanup verified 105 protected paths and observed
 164,249,600 bytes freed. Broader schema and signed native cash consumer
 scope and independent reviewer acceptance remain open.
 [Installed predecessor archive and example receipt](../docs/upgrades/oma/oma-12-installed-archive-migration.json)
+
+**SDK-02 and SDK-14 live compatibility.** The exact predecessor and both
+installed candidate wheels match 50 public endpoint signatures and defaults,
+571 declared package exports, and nine named imports. The `pct_equity` and
+`signal_notional` default and funded controls each match positional, keyword,
+`simulate` and explicit-`None` results. The native fence and local minute
+bystander verify zero native imports and lower-bar work on these calls.
+Preserve the two nonpassing harness logs and the three installed snapshots.
+Cleanup preserved 63 hashed paths and observed 165,851,136 bytes freed.
+The broader release and independent review gates stay open.
+[Live SDK compatibility receipt](../docs/upgrades/oma/oma-12-installed-sdk-compatibility.json)
 
 **Execution Admission.** The
 [goal package](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)

@@ -1543,8 +1543,9 @@
       "expected": "Omitted option unchanged except separately approved documented fix; no new required input or import; canonical route identity stable",
       "guide": "OMA:SDK-02",
       "guide_line": 1833,
-      "limit_or_closing_test": "Live integrated source bytes for endpoint, planning model, exports and packaging compared with sealed OMA-11. Previous 50-signature receipt binds that source.",
-      "local_status": "STATIC_COMPATIBILITY_WITNESS",
+      "installed_sdk_receipt": "oma-12-installed-sdk-compatibility.json",
+      "limit_or_closing_test": "Fifty live endpoint signatures, 571 declared exports and nine named imports match on the exact predecessor and both candidate installs. The named default and funded legacy callers keep the same results across four call forms. Other callable behavior and independent review remain scoped separately.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
       "owner": "Endpoint, Q121 capability and RI/APF reader owners",
       "scenario": "Existing factory/backtest/simulate/import calls, positional + keyword signatures and defaults vs snapshot",
       "tests": []
@@ -1782,8 +1783,9 @@
       "expected": "Approved semantic change record, migration/compat reader, rollback, affected tests and reviewer; no undocumented behavior change",
       "guide": "OMA:SDK-14",
       "guide_line": 1845,
-      "limit_or_closing_test": "Exact SDK source compare and scoped rollback pass. Independent review and broader contract check remain mandatory.",
-      "local_status": "STATIC_COMPATIBILITY_WITNESS",
+      "installed_sdk_receipt": "oma-12-installed-sdk-compatibility.json",
+      "limit_or_closing_test": "The scoped rollback and installed SDK comparisons pass. The earlier optional feedback-policy addition retains its OMA-06 receipt and default. Broader contract behavior and independent review remain mandatory.",
+      "local_status": "SCOPED_RUNTIME_WITNESS",
       "owner": "Endpoint, Q121 capability and RI/APF reader owners",
       "scenario": "Diff public contracts/docs vs baseline; proposed breaking default/signature or bug correction",
       "tests": []
