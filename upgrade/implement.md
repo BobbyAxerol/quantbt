@@ -60487,6 +60487,24 @@ The group-10 follow-up verifies 57 named cleanup receipts and retains both
 the expiry guard and native cash cutoff lane outputs.
 [Group-10 cleanup](../docs/upgrades/oma/oma-12-ingress-and-cash-cutoff-witness.json)
 
+**OMA-owned recovery follow-up (2026-12-01 UTC).** Host checks found no
+active users of the exact Hypothesis constants cache. Recovery removed its 384
+generated files and observed 1,622,016 additional free bytes and 385 free
+inodes. The pre/post check rehashed all 4,292 distinct protected files.
+The six local closeout, artifact and rollback receipts also reconcile all
+112 path/hash entries. The direct core wheel, sdist, rebuilt core wheel and
+native wheel/ELF remain verifiable. The registered detached candidate
+remains in custody for acceptance.
+
+Of the 77 historical path/hash variants, 64 verify against exact Git
+versions. Thirteen earlier working-tree preimages remain unverified after
+the cross-ref, reflog and dated loose-blob checks. Their original logs and
+receipts remain in custody. The unrecovered versions are a historical
+source-custody item, with exact paths and hashes retained in the follow-up
+receipt. The operational exit still requires the final worker and staging
+audit after the remaining goal lanes.
+[Follow-up recovery and historical source custody](../docs/upgrades/oma/oma-09-12-resource-recovery-followup.json)
+
 **Goal.** Recover provably unused workspace resources while retaining
 source and the evidence and tooling needed by the three worktrees.
 
@@ -62489,6 +62507,10 @@ and signed −22 at 24; the cutoff-21 result rejects borrowed completion
 provenance. Both RI readers give their typed scope refusals. The reader
 owner's closing test now has retained per-cutoff inputs, including pending
 and cash-cap controls. [Group-10 witness](../docs/upgrades/oma/oma-12-ingress-and-cash-cutoff-witness.json)
+RI independently recomputes the retained cutoff economics and guard scope
+at `6dd6816`. The paired producer adoption and signed reader decision
+remain with their owners.
+[RI cash cutoff and expiry readback](../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-cash-cutoff-and-expiry-readback-132.md)
 
 **Execution Admission.** The
 [goal package](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)
