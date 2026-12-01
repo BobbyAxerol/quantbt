@@ -70387,6 +70387,19 @@ Phase 2 and the exact RI-installed /124 readback remain open.
 [Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-handoff-detached-completed-correction-124.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-detached-completed-correction-124.json)
 
+**Phase 2 custody inventory exit through /124.** Steps 9–10
+verify the authenticated `0019d3d` publication against
+/123. The projection has 542,396 paths. The layer adds
+114 paths, changes 23 and
+removes 0. None of these events touches known
+original gaps. Git and custody share the authenticated /123 parent. The 15,988 missing and 3
+changed originals retain 15,927 distinct expected
+digests and 0 repository
+metadata aliases. Custodians own recovery or signed disposition.
+RI rechecks 16 local pins with zero scratch, original
+payload reads or independent looks.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-124.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
