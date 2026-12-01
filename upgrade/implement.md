@@ -70892,6 +70892,18 @@ candidate. The adopted /129 expiry gate remains open.
 [Portability report](../docs/upgrades/ri/ri-full-closure-p12-expiry-authority-portability-129.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-expiry-authority-portability-129.json)
 
+<a id="ri-full-closure-p01-handoff-business-response-frontier-130"></a>
+**Phase 1 /130 business response frontier handoff.** Steps 4–5
+authenticate `a886322` and the 118-item owner seal. The 413-case
+installed roster carries all 230 /129 runtime cases plus 183 focused
+controls. Cold restore preserves exchange effect, client receipt and
+signed cash without duplicate fills. Exact /129 refuses new authority.
+The new FFI is tested and the sealed /129 engine run is reused for
+441 unchanged inputs. RI checks 115 hashes with zero scratch.
+Q121 owns the producer and RI owns the downstream proofs.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-business-response-frontier-130.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-business-response-frontier-130.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
