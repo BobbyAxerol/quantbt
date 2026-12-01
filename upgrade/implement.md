@@ -71753,6 +71753,16 @@ rehashes 129 inputs with zero scratch, executions or independent looks.
 [Owner verification](../docs/upgrades/ri/ri-full-closure-p01-handoff-native-predeclared-submissions-139.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-native-predeclared-submissions-139.json)
 
+<a id="ri-full-closure-p02-custody-retained-projection-139"></a>
+**Phase 2 /139 retained custody projection.** Steps 9–10 verify
+the 543,994-path predecessor and 121 additions and 16 updates with
+no removals. The new index has 544,115 paths. The 15,991 inherited
+gap digests match. RI rehashes 144 inputs and retires with zero
+scratch, payload reads or independent looks. Q121 owns the wider
+seal and the original custodians own the gap dispositions.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-139.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-139.json)
+
 **Phase 1 parallel handoff refresh.** Compared commit messages, working
 diffs, detailed guides and unified plans at Q121 `/137` `fb8e8ba`, RI
 `7bc2420` and OMA `0431672`. Q121 and RI have zero textual conflicts.
