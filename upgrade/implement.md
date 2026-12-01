@@ -62134,9 +62134,13 @@ The canonical matcher validates actual risk and fees. The partial fill leaves
 six lots and a 52.5 maintenance shortfall. The threshold, due funding,
 no-depth, unfunded-slice and two cold restore frontiers passed with the
 1,305-case OMA-09/10 source roster and two exact predecessor controls. The
-original funds refusal and cleanup receipts are retained. Multi-step cancel,
-joined haircut and liability work, and installed parity remain open.
+original funds refusal and cleanup receipts are retained. The separate
+eleven-case native source witness verifies margin recovery from −100 to −20
+to +10 at cancel-effective clocks, and joins haircut, funded partial recovery
+and a retained 600-count native recall. Installed parity and exact venue
+channels remain open.
 [Source receipt](../docs/upgrades/oma/oma-10-maintenance-actual-slice-source.json)
+[Cancellation, haircut and debt receipt](../docs/upgrades/oma/oma-10-cancel-haircut-debt-source.json)
 
 **Charts / Researcher Output.** Risk-action timeline linking breach, channel, actual
 quantity, cash, debt, fees and terminal status under the chosen evidence class.

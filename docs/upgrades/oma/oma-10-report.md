@@ -57,8 +57,31 @@ passed 1,305 OMA-09/10 cases. The two exact predecessor controls retain the
 original refusal and the previously funded maintenance route. All scratch
 for the failure, build and successful run was removed with hash verification.
 
-The multi-release cancellation oracle, the joined haircut and liability
-cases, remaining channel validation and two installed roles stay open.
-Exact takeover, forced repayment/conversion, settlement and async-FX
-claims retain the producer and venue evidence gates.
 [Source, failure, restore and cleanup receipt](oma-10-maintenance-actual-slice-source.json)
+
+## Cancel-effective recovery, collateral and native debt
+
+Two working orders used 80 and 30 of initial margin at the fixed mark of 50.
+The native funding debit of 110 knocked signed free initial margin to −100.
+The first effective cancellation released 80 and was valid with −20 still
+remaining. The second released 30, restoring +10. The signed witness uses the
+native eligible collateral, actual initial margin and audited live leaves.
+Native admission refused a one-lot increase until both cancellations were
+effective. The cancellations committed at 9 and 14 and their reports became
+available to the client at 12 and 17. A repeated cancel command produced no
+second release. Cold continuation across the first pending cancel preserved
+the full report sequence and terminal state.
+
+The paired 0.8 and 0.5 collateral policies used identical marks, debt and
+positions. Economic NAV stayed at 350 before recovery while eligible
+collateral fell from 150 to −150. Under the stressed policy the declared
+IOC matched four, retained six and ended with NAV 352 and a 152.5 margin
+shortfall. The recall and repayment attempt each reported a shortfall for
+the same unpaid 600 principal. Quote proceeds and recognized collateral
+stayed in their native currencies. Eleven source cases passed. Original
+fixture errors and both cleanup receipts remain pinned.
+
+The haircut case uses paired declared profiles. The exact account-effective
+transition and venue takeover, forced conversion, settlement and async-FX
+claims retain the producer and venue gates. The installed roles remain open.
+[Clock, margin and debt receipt](oma-10-cancel-haircut-debt-source.json)
