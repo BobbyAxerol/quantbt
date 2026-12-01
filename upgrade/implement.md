@@ -71685,6 +71685,19 @@ inputs and reclaims 89,276,416 tmpfs bytes with zero scratch.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-native-pending-arrival-138.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-native-pending-arrival-138.json)
 
+<a id="ri-full-closure-p12-review-register-138-native-pending-arrival"></a>
+**Phase 12 /138 delivery register.** Step 58 binds the pending arrivals,
+custody, current installed tuple and ordered-drawdown defect to 216
+guide rows, 289 evidence entries and 2,760 checked assertions. Exact
+module, definition and dossier-reader bindings match /137. All 210
+scoped and six unestablished rows retain their verdicts. Q121 and RI
+retain the strict numeric-policy and expiry authority actions. All 29
+signoffs and ten RI-F bindings remain open, with zero looks. Cleanup
+rehashes 222 paths and leaves zero scratch. Q121 `fac95c0` and OMA
+`e91b131` are the parallel checkpoints for this review.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-138-native-pending-arrival.json) ·
+[Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
+
 **Phase 1 parallel handoff refresh.** Compared commit messages, working
 diffs, detailed guides and unified plans at Q121 `/137` `fb8e8ba`, RI
 `7bc2420` and OMA `0431672`. Q121 and RI have zero textual conflicts.
@@ -71725,7 +71738,7 @@ axes. All 29 final-release signoffs are open. Approval of this sequence
 admits coordination and the scoped local work. The presently gated
 operations are submitted when their exact prerequisites are ready.
 [Current matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
-[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-137-modeled-placement.json)
+[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-138-native-pending-arrival.json)
 
 ##### Approval and evidence checkpoint
 
