@@ -71094,6 +71094,30 @@ review stay open. The audit leaves zero scratch and new executions.
 [Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-risk-lifecycle-cost-readback-132.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-risk-lifecycle-cost-readback-132.json)
 
+<a id="ri-full-closure-p12-review-register-132-modeled-amend-business-ack"></a>
+**Phase 12 /132 delivery register.** Step 58 verifies 216 guide
+requirements, 257 receipts and 2,284 literal assertions. The reader
+and native ingress candidate is `c386fd1416c4`.
+The 210 scoped and six unestablished dispositions are preserved,
+including the /127-only raw opening closure.
+
+The expanded pairing matrix records 102 bare expiry-component
+authority findings on adopted wheels. The OMA guard proof remains
+scoped and pending producer adoption. The OMA rollback, native lifecycle and bounded
+WFO readbacks retain their approved tuple and limits. Original gaps, owner-wide custody after /124,
+historical source profile, ten RI-F bindings and 29 signoffs stay open.
+Independent looks remain at zero.
+
+**Parallel successor review.** At Q121 `130087e` and OMA `2ac36e0`,
+the nine committed Q121–OMA source hunks remain. Q121's pending
+modeled physical receipts add one overlap at `policy_identity` in
+`rust/native_event/src/feedback_financial/stream.rs`, where OMA binds
+feedback delivery. Q121 owns the physical receipt clock and audit
+identity. OMA owns the delivery modes. A successor composition needs
+owner review and current and legacy-root controls with both flags,
+prepared append and restore, and RI cutoff readback.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-132-modeled-amend-business-ack.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 

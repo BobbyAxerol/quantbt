@@ -8003,6 +8003,256 @@
         "ri_original_gates_open": true,
         "original_holdout_looks": 0
       }
+    },
+    "q121-132-ri-modeled-amend-ack-handoff": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-amend-business-ack-132.json",
+      "receipt_sha256": "3ad0170b1547da13642d33b26982888916e89cb34bb463d38c28ee264c5daea3",
+      "receipt_commit": "073256b8e8cd2972445329ba9e2ba5565cad8db3",
+      "source_artifact_pins": {
+        "q121": "130087e76c53e982961832c9b7590c7a3ac7714b",
+        "native_elf": "5408d9f07c69c13975c038d3d8c25284c479863aef65e931d6834385cbc4a7a9",
+        "owner_result": "a8f92b2835980b4324d78f44ded04153fafee531faa44ba91cd101f57d063292"
+      },
+      "path": "Native modeled amendment acknowledgement with retained historical depth regressions",
+      "contract_profile": "Isolated and pooled cross, pending revision, current fills and holds, native effect and client receipt",
+      "data_role": "Sealed original Q121 checkpoints and prior artifacts",
+      "oracle": "Match old-price fills, signed cash and revision outcomes before and after effect.",
+      "observed": "The 472-case roster carries 428 prior cases, 20 depth cases and 24 additional focused cases.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "LOCAL_PRODUCER_HANDOFF_AUTHENTICATED",
+        "owner_retained_count": 116,
+        "tests.focused-final.passed": 148,
+        "tests.direct-wheel.passed": 472,
+        "stored_packets": 8,
+        "roster.prior_carried": 428,
+        "roster.depth_cases": 20,
+        "roster.new_focused": 24,
+        "restored.isolated-pending-amendment.suffix_fills": 1,
+        "restored.isolated-pending-amendment.timely_reports": [
+          [
+            17,
+            103,
+            "Filled"
+          ],
+          [
+            21,
+            103,
+            "Filled"
+          ],
+          [
+            22,
+            103,
+            "Amended"
+          ]
+        ],
+        "restored.pooled-below-filled-amendment.positions": [
+          [
+            0,
+            1,
+            -150
+          ],
+          [
+            1,
+            -1,
+            0
+          ]
+        ],
+        "restored.pooled-below-filled-amendment.timely_reports": [
+          [
+            17,
+            103,
+            "Filled"
+          ],
+          [
+            20,
+            103,
+            "Filled"
+          ],
+          [
+            22,
+            103,
+            "Rejected"
+          ]
+        ],
+        "restored.pooled-repriced-fill-before-receipt.suffix_fills": 0,
+        "restored.predecessor.suffix_fills": 0,
+        "depth_profile_readback.cases": 20,
+        "rust_engine.passed": 1095,
+        "rust_engine.fresh_engine_run": true,
+        "native_ffi_built_and_tested": true,
+        "raw_opening_scope_closed": true,
+        "new_financial_executions": 0,
+        "new_restore_executions": 0,
+        "holdout_looks": 0
+      }
+    },
+    "q121-132-ri-retained-custody-overlay": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-132.json",
+      "receipt_sha256": "ba73fbc360ba5b78d0c8c88e1b13506aec4c4fadbcc4b6dc4311f3b057c2f0cd",
+      "receipt_commit": "3d82bb7ce4502b0eec5baa9da582f4c2aebc944d",
+      "source_artifact_pins": {
+        "q121": "130087e76c53e982961832c9b7590c7a3ac7714b",
+        "projected_sha256": "ecc89fc9be019d35de04c20c759d94dc8db9957856dbec435448487632fd8dbb",
+        "sealed_index_through": "0019d3d6c7cd5f858a13958c89cd5259a2b1a8fa"
+      },
+      "path": "Scoped RI metadata projection through the /132 retained seal",
+      "contract_profile": "Producer-wide /124 plus RI exact retained owner overlays",
+      "data_role": "Read-only path identity and digests",
+      "oracle": "Compare historical preimages, exact committed source and original expected hashes.",
+      "observed": "The 543,319-path projection keeps the preserved original gap dispositions.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_RI_CUSTODY_PROJECTION_OWNER_WIDE_INDEX_OPEN",
+        "index_paths": 543319,
+        "preceding_index_paths": 543219,
+        "overlay_layer.added": 100,
+        "overlay_layer.changed": 17,
+        "overlay_layer.removed": 0,
+        "owner_sealed_retained_entries": 116,
+        "owner_wide_index_open": true,
+        "missing_paths": 15988,
+        "changed_paths": 3,
+        "events_on_known_gaps": 0,
+        "external_payload_reads": 0,
+        "alias_payload_reads": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch": 0
+      }
+    },
+    "q121-132-ri-installed-modeled-amend-ack": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-modeled-amend-business-ack-132.json",
+      "receipt_sha256": "4e2c1c0fcb9ffc844ae7c064763db86c0e9d2ba341d4d156cac30b8a315c0a85",
+      "receipt_commit": "c1c789b9f974a50b98c97bc23db367bb53b7ac2f",
+      "source_artifact_pins": {
+        "q121": "130087e76c53e982961832c9b7590c7a3ac7714b",
+        "candidate": "c386fd1416c43077709354139e771b3ea09a75a0",
+        "native_elf": "5408d9f07c69c13975c038d3d8c25284c479863aef65e931d6834385cbc4a7a9",
+        "core_wheel_sha256": "aea501fca187250e7b1f3805b160bd17b2d18cf35726be4c3b97c223f3e2dd80"
+      },
+      "path": "Exact reader and modeled amendment ingress with retained maintenance controls",
+      "contract_profile": "Sealed /132 source, both offline wheels and seventeen native generations",
+      "data_role": "Read-only diagnostics and native pre-dispatch",
+      "oracle": "Match predecessor decisions and refuse invalid revision, authority and clocks before dispatch.",
+      "observed": "All 281 reader cases rebound. One fixture digest follows the Q121 owner delta.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_MODELED_AMEND_BUSINESS_ACK_132_INSTALLED_OPEN_GATES",
+        "reader_cases_per_role": 281,
+        "inherited_cases": 281,
+        "fixture_files": 50,
+        "fixture_delta.path": "tests/test_order_business_contract.py",
+        "raw_opening_scope_closed": true,
+        "owner_wide_custody_open": true,
+        "authority_preflight_open": true,
+        "historical_source_profile_open": true,
+        "amend_boundary_decisions": {
+          "ACCEPTED": 36,
+          "MISSING_NATIVE_CAPABILITY": 32
+        },
+        "amend_adapter_decisions": {
+          "ADMITTED_BEFORE_OWNER": 72,
+          "MISSING_NATIVE_CAPABILITY": 48,
+          "REFUSED_AUTHORED_BINDING": 32
+        },
+        "authority_preflight_counts": {
+          "component.ACCEPTED_WITHOUT_AUTHORITY": 102,
+          "component.REFUSED": 34,
+          "mapping.REFUSED": 136,
+          "product.REFUSED": 136,
+          "typed.REFUSED": 136
+        },
+        "current_and_predecessor_invalid_expiry_component_admissions": 12,
+        "owner_depth_profile_cases": 20,
+        "failed_static_attempt.status": "FAILED_EXPECTED_FIXTURE_LINEAGE_CHECK",
+        "failed_static_attempt.remaining_scratch": 0,
+        "holdout_looks": 0,
+        "new_financial_executions": 0,
+        "cleanup.scratch_roots_remaining": 0
+      }
+    },
+    "oma-ri-native-lifecycle-and-cost-132": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-oma-risk-lifecycle-cost-readback-132.json",
+      "receipt_sha256": "821ef1d53092f08f646bc4b6adf176bd3e90f971fa89cd68f6e3a810e6ca0a14",
+      "receipt_commit": "6c885eedbc061ae68c74a0d3d66fef43adda9634",
+      "source_artifact_pins": {
+        "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+        "arithmetic": "eaa4753bc50cb3959d26f0e615495ff066177827",
+        "cost": "e4a0cba80193dd43681923952cb1f77e73eb59bc",
+        "lifecycle": "fb846ac47599cde8965535c7e1fc0e55381a79f4"
+      },
+      "path": "Scoped native risk, callback and seeded continuation with bounded WFO costs",
+      "contract_profile": "OMA candidate and sealed Q121 /122, exact archive reads across three roles",
+      "data_role": "Prior owner source, offline roles and retained matched benchmarks",
+      "oracle": "Match wallet failures, checkpoint facts, full callback traces, and staged output/work counters.",
+      "observed": "Native seeded continuation and bounded Mode 1/4/5 evidence qualify their own contracts. Wider gates stay open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_OMA_NATIVE_LIFECYCLE_AND_WFO_COST_READBACK",
+        "normal_rust_passes": {
+          "risk-cache": 3,
+          "actual-work": 10,
+          "atomic-package": 5
+        },
+        "mutant_available_reserved_total_delta": {
+          "lost-resting-hold": [
+            982,
+            0,
+            0
+          ],
+          "duplicate-fee-posting": [
+            953,
+            16,
+            -13
+          ]
+        },
+        "risk_cache_structural": {
+          "recomputations": 14,
+          "hits": 1,
+          "recall_due_outflow": [
+            0,
+            12
+          ]
+        },
+        "lifecycle_roles": {
+          "source": {
+            "cases": 12,
+            "cycles": 32,
+            "sampled_descriptors": 5
+          },
+          "direct": {
+            "cases": 12,
+            "cycles": 32,
+            "sampled_descriptors": 5
+          },
+          "rebuilt": {
+            "cases": 12,
+            "cycles": 32,
+            "sampled_descriptors": 5
+          }
+        },
+        "seeded": {
+          "draws": 10,
+          "filled_lots": 31,
+          "suffix_callbacks": 16,
+          "ending_nav": 20000
+        },
+        "representative_workload_open": true,
+        "portable_wfo_resume_open": true,
+        "independent_review_open": true,
+        "new_financial_executions": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch": 0,
+        "profiled_scipy_stats_module_calls": [
+          0,
+          1
+        ],
+        "mode4_cold_process_CPU_ratio": 3.118797,
+        "harness_total_median_process_CPU_ns": {
+          "direct": 10752912764,
+          "oma112": 10060409417
+        }
+      }
     }
   },
   "requirements": [
@@ -11025,7 +11275,9 @@
         "q121-130-ri-business-frontier-handoff",
         "q121-130-ri-retained-custody-overlay",
         "q121-131-ri-maintenance-ack-handoff",
-        "q121-131-ri-retained-custody-overlay"
+        "q121-131-ri-retained-custody-overlay",
+        "q121-132-ri-modeled-amend-ack-handoff",
+        "q121-132-ri-retained-custody-overlay"
       ],
       "open_items": {
         "owners": [
@@ -12376,7 +12628,9 @@
         "q121-131-ri-maintenance-ack-handoff",
         "q121-131-ri-installed-maintenance-ack",
         "oma-130-ri-scoped-checkpoint-rollback",
-        "oma-130-ri-modeled-reader-capture-and-cost"
+        "oma-130-ri-modeled-reader-capture-and-cost",
+        "q121-132-ri-modeled-amend-ack-handoff",
+        "q121-132-ri-installed-modeled-amend-ack"
       ],
       "open_items": {
         "owners": [
@@ -14237,7 +14491,9 @@
         "q121-130-ri-installed-business-response-frontier",
         "q121-131-ri-maintenance-ack-handoff",
         "q121-131-ri-installed-maintenance-ack",
-        "oma-130-ri-scoped-checkpoint-rollback"
+        "oma-130-ri-scoped-checkpoint-rollback",
+        "q121-132-ri-modeled-amend-ack-handoff",
+        "q121-132-ri-installed-modeled-amend-ack"
       ],
       "open_items": {
         "owners": [
@@ -14511,7 +14767,8 @@
         "baseline",
         "mode5-inventory",
         "follow-on-frozen-mode5-runtime",
-        "q121-82-imported-product-native-preflight"
+        "q121-82-imported-product-native-preflight",
+        "oma-ri-native-lifecycle-and-cost-132"
       ],
       "open_items": {
         "owners": [
@@ -14584,7 +14841,8 @@
         "ri-126-response-gather-bound-source",
         "ri-126-response-gather-bound-installed",
         "ri-127-confirmation-checkpoint-bound-source",
-        "ri-127-confirmation-checkpoint-bound-installed"
+        "ri-127-confirmation-checkpoint-bound-installed",
+        "oma-ri-native-lifecycle-and-cost-132"
       ],
       "open_items": {
         "owners": [
@@ -14764,7 +15022,8 @@
         "baseline",
         "risk-inventory",
         "native-capture",
-        "next-local-six-family-usability"
+        "next-local-six-family-usability",
+        "oma-ri-native-lifecycle-and-cost-132"
       ],
       "open_items": {
         "owners": [
@@ -14875,7 +15134,8 @@
         "oma-129-ri-expiry-guard-portability",
         "q121-131-ri-installed-maintenance-ack",
         "oma-130-ri-scoped-checkpoint-rollback",
-        "oma-130-ri-modeled-reader-capture-and-cost"
+        "oma-130-ri-modeled-reader-capture-and-cost",
+        "q121-132-ri-installed-modeled-amend-ack"
       ],
       "open_items": {
         "owners": [
