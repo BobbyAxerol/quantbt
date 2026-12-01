@@ -68,6 +68,9 @@ class NativeFinancialStreamSessionV2:
             if imported_action_prefix.position_receipts():
                 from ..core.financial_imported_cash_receipts import POSITION_CAPABILITY
                 import_capabilities=(*import_capabilities,POSITION_CAPABILITY)
+            if imported_action_prefix.has_position_corrections():
+                from ..core.financial_direct_corrections import CAPABILITY as POSITION_CORRECTIONS
+                import_capabilities=(*import_capabilities,POSITION_CORRECTIONS)
             feedback = imported_action_prefix.terminal_order_receipts()
             if feedback is not None and feedback.retains_order_history():
                 from ..core.financial_imported_order_receipts import WORKING_CAPABILITY

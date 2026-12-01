@@ -76,13 +76,19 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
     let mut completed = false;
     let mut cumulative = false;
     let mut position_rows = Vec::<PositionRow>::new();
-    let has_v10 = bridge.hasattr("_native_imported_owner_boundary_v10")?;
+    let position_boundary = if bridge.hasattr("_native_imported_owner_boundary_v11")? {
+        Some("_native_imported_owner_boundary_v11")
+    } else if bridge.hasattr("_native_imported_owner_boundary_v10")? {
+        Some("_native_imported_owner_boundary_v10")
+    } else {
+        None
+    };
     let has_v9 = bridge.hasattr("_native_imported_owner_boundary_v9")?;
-    let (opening_at, profiles, closed, fx, claims, receipts, cash, orders, working) = if has_v10 || has_v9
+    let (opening_at, profiles, closed, fx, claims, receipts, cash, orders, working) = if position_boundary.is_some() || has_v9
         || bridge.hasattr("_native_imported_owner_boundary_v8")?
     {
-        let (boundary, body, complete, cumulative_history) = if has_v10 {
-            let (boundary, body, complete, cumulative, rows) = bridge.getattr("_native_imported_owner_boundary_v10")?
+        let (boundary, body, complete, cumulative_history) = if let Some(method) = position_boundary {
+            let (boundary, body, complete, cumulative, rows) = bridge.getattr(method)?
                 .call1((before, request, prefix))?
                 .extract::<(WorkingBoundary<'_>, Option<Bound<'_, PyBytes>>, bool, bool, Vec<PositionRow>)>()?;
             position_rows = rows;
@@ -172,7 +178,7 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
         affected, economic_at, available_at, received_at, operation_ids, rows)| {
         let kind = match kind.as_str() {
             "product" => Kind::Product, "funding" => Kind::Funding, "transfer" => Kind::Transfer,
-            "position" => Kind::Position,
+            "position" => Kind::Position, "position_correction" => Kind::PositionCorrection,
             _ => return Err(error("invalid imported cash receipt kind")),
         };
         Ok(ImportedCashReceiptV1 {

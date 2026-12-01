@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Imported direct position corrections /128.**
+Qualify direct linear corrections before and after a V6 recorded owner
+cut. Join original fill identity, native restatement, cash and lot
+effects, funding, actual receive clocks and outcome through restore.
+General acceptance remains open.
+[Report](../docs/upgrades/q121-16/IMPORTED_DIRECT_CORRECTIONS_REPORT.md)
+and [result](../docs/upgrades/q121-16/imported_direct_corrections_result.json).
+
 **Imported direct position receipts /127.**
 Preserve the original audited position and cash effects across a V6
 recorded owner cut while their client receipts are pending. Validate

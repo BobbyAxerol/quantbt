@@ -70,7 +70,15 @@ impl CarrySessionV1 {
         let (source, economic, available) =
             (operation.operation_id, operation.economic_at, operation.available_at);
         operations.push(operation);
-        self.commit_account_effects(source, economic, available, None, &operations)?;
+        if matches!(operations.last().map(|op| &op.kind), Some(K::Correction { .. }))
+            && let Some(view) = self.correction_account()?
+        {
+            let preview = view.preview_batch(&operations, self.mode, FinancialFaultV1::None)?;
+            let local = self.local_correction_preview(&view, preview)?;
+            self.commit_prepared_account_effects_v3(source, economic, available, None, &operations, local)?;
+        } else {
+            self.commit_account_effects(source, economic, available, None, &operations)?;
+        }
         self.bind_corrected_product_trade_basis(&mut state, &operations, None);
         self.state = state;
         Ok(())

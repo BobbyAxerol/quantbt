@@ -334,7 +334,7 @@ pub struct WorkingOrderHandoffV1 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
-pub enum ImportedCashReceiptKindV1 { Product, Funding, Transfer, Position }
+pub enum ImportedCashReceiptKindV1 { Product, Funding, Transfer, Position, PositionCorrection }
 
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct ImportedCashReceiptV1 {

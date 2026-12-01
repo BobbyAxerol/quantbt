@@ -813,3 +813,13 @@ direct position-fill receipts. Two margin laws match the continuous
 native book and the client view through detachment and restore.
 General execution, ownership and outcome qualification remain open.
 [Report](IMPORTED_POSITION_RECEIPTS_REPORT.md) and [result](imported_position_receipts_result.json).
+
+
+### Imported direct position corrections /128
+
+R1, R2, R2B, R4, R5, R6, R8 and R10 advance for recorded V6 direct linear
+position corrections. The same native book carries corrected price, fees,
+lots and settled funding through owner changes. Outcome completion follows
+the received correction and the applicable funding or exit receipt.
+General execution, ownership and outcome qualification remain open.
+[Report](IMPORTED_DIRECT_CORRECTIONS_REPORT.md) and [result](imported_direct_corrections_result.json).

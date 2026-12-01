@@ -133,7 +133,8 @@ def imported_receipts(metadata, segments):
                 'incomplete prior V6 receipt population')
         source = sources[index] if type(sources) is tuple and len(sources) == len(segments) else None
         validate_pending_product_receipts(segment, receipts.product_payments, predecessor_products, source)
-        validate_pending_cash_receipts(segment, receipts.cash_payments, predecessor_cash, source)
+        validate_pending_cash_receipts(segment, receipts.cash_payments, predecessor_cash, source,
+                                       (earlier.pages for earlier in segments[:index]))
         order_ids = set(validate_pending_order_receipts(segment, terminal_orders, previous_orders, source))
         product_ids = {(row.account, row.event_id) for row in receipts.product_payments}
         cash_ids = {(owner, row.event_id) for row in receipts.cash_payments for owner in row.affected}
@@ -417,6 +418,8 @@ def collect_action_receipts(result, executed, pages, accounts):
     order_roots = _recorded_roots(pages, clock.clock, detached)
     product_roots = _product_close_roots(pages, clock.clock, events, result.native)
     positions = raw_position_fills(pages, clock.clock)
+    from .financial_direct_corrections import raw_position_corrections
+    corrections = raw_position_corrections(pages, clock.clock, detached)
     direct_exits = {cause: (None, fill['account'], 'PositionFill')
                     for cause, (fill, (_, before, after)) in positions.items()
                     if closes_lots(before[0], after[0])}
@@ -467,6 +470,9 @@ def collect_action_receipts(result, executed, pages, accounts):
             seen_transfers.add(cause)
         seen.add(event_id)
         report_keys.add(report_key)
+        if cause in corrections:
+            require(order_id is None and account == corrections[cause][1],
+                    'native raw position correction receipt has the wrong physical owner')
         if cause in posted_funding:
             require(order_id is None and account == posted_funding[cause] and cause not in seen_funding,
                     'native funding payment receipt has the wrong physical owner')
@@ -528,7 +534,7 @@ def collect_action_receipts(result, executed, pages, accounts):
     product_payments = capture_product_receipts(result.native, pages, rows, events, imported)
     from .financial_action_fx import FX_KEY
     cash_payments = capture_cash_receipts(pages, rows, events, imported, transfers, posted_funding,
-                                         result.metadata.get(FX_KEY), positions)
+                                         result.metadata.get(FX_KEY), positions, corrections)
     terminal_orders = None
     if packet is not None:
         body, order_feedback, working, scheduled, correction = packet

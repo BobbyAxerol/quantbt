@@ -43,7 +43,7 @@ class PendingCashReceipt:
         return self.wire()[1:]
 
     def closes_lots(self):
-        if self.position is None:
+        if self.kind != 'position':
             return False
         _, before, after = self.position
         return closes_lots(before[0], after[0])
@@ -151,7 +151,7 @@ def _declared_funding_owners(source, pages):
     return owners
 
 
-def capture_cash_receipts(pages, roster, events, imported, transfers, posted_funding, fx_source, positions):
+def capture_cash_receipts(pages, roster, events, imported, transfers, posted_funding, fx_source, positions, corrections):
     candidates = [row for row in roster if row[3] is None and row[-1] is None]
     if not candidates:
         return ()
@@ -171,6 +171,11 @@ def capture_cash_receipts(pages, roster, events, imported, transfers, posted_fun
             affected = (expected,)
             rows = (fill,)
             kind = 'position'
+        elif cause in corrections:
+            operation, expected, _, position = corrections[cause]
+            affected = (expected,)
+            rows = (operation,)
+            kind = 'position_correction'
         elif cause in transfers:
             expected, affected = transfers[cause]
             rows = (operations[cause],)
@@ -192,7 +197,7 @@ def capture_cash_receipts(pages, roster, events, imported, transfers, posted_fun
     return ordered_product_receipts(pending)
 
 
-def validate_pending_cash_receipts(segment, rows, predecessor, source):
+def validate_pending_cash_receipts(segment, rows, predecessor, source, predecessor_pages):
     if not rows:
         require(type(rows) is tuple, 'invalid sealed pending cash receipt roster')
         return
@@ -203,9 +208,10 @@ def validate_pending_cash_receipts(segment, rows, predecessor, source):
     previous = {row.original() for row in predecessor}
     origins = set()
     events = None
-    positions = None
+    positions = corrections = None
     for row in rows:
-        require(row.kind in ('funding', 'transfer', 'position') and (row.kind == 'position') == (row.position is not None)
+        require(row.kind in ('funding', 'transfer', 'position', 'position_correction')
+                and (row.kind == 'position_correction' or (row.kind == 'position') == (row.position is not None))
                 and row.economic_at <= row.available_at <= closing < row.received_at
                 and row.original() not in origins, 'invalid original pending cash receipt')
         origins.add(row.original())
@@ -238,6 +244,16 @@ def validate_pending_cash_receipts(segment, rows, predecessor, source):
                     and (origin['phase'], origin['role']) == ('Execution', 'raw_financial'),
                     'pending position receipt differs from its sealed native fill')
             booked = (fill,)
+            receive_at = row.available_at + source.component.order_bundle.profile.feedback_latency_ns
+        elif row.kind == 'position_correction':
+            if corrections is None:
+                from .financial_direct_corrections import sealed_raw_position_corrections
+                corrections = sealed_raw_position_corrections(segment, source.clock_binding.clock, predecessor_pages)
+            operation, account, _, position = corrections.get(row.source_event, (None, None, None, None))
+            require(operation is not None and position == row.position and (row.account, row.affected) ==
+                    (account, (account,)) and (origin['phase'], origin['role']) == ('Execution', 'raw_financial'),
+                    'pending position correction differs from its sealed native effects')
+            booked = (operation,)
             receive_at = row.available_at + source.component.order_bundle.profile.feedback_latency_ns
         elif row.kind == 'transfer':
             expected = transfers.get(row.source_event)

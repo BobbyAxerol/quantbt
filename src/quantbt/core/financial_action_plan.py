@@ -118,6 +118,16 @@ class FinancialActionPlanV6:
         component = request.financial
         from .financial_action_debt import qualified_opening_balance, qualified_raw_operation
         from .financial_action_transfers import opening_claim_receivables, qualified_transfer_operation
+        from .financial_direct_corrections import CAPABILITY as RAW_CORRECTION_IMPORT, qualifies
+        from .order_financial_revision import CAPABILITY as RAW_CORRECTION
+        raw_corrections = tuple(op for op in component.operations if op.kind == 'correction')
+        if raw_corrections:
+            required = {RAW_CORRECTION}
+            if imported:
+                required.add(RAW_CORRECTION_IMPORT)
+            _require(required.issubset(request.handshake.required_capabilities)
+                     and all(qualifies(op) for op in raw_corrections),
+                     'V6 raw linear corrections require a position-fill replacement and native correction authority')
         receivables = opening_claim_receivables(component)
         opening_receivables = {(owner, currency): counts[5] for owner, currency, counts in component.opening_balances
                                if counts[5]}
@@ -129,6 +139,11 @@ class FinancialActionPlanV6:
             _require(bool(recorded_linear_product_risk_capabilities(component)),
                      'V6 product settlement requires recorded gross linear product risk authority')
             has_expiry = any(row.kind in ('expiry', 'expiry_retire_orders_v1') for row in products.events)
+            if raw_corrections:
+                ids = {(op.operation_id,) for op in raw_corrections}
+                _require(all(row.kind != 'authorize_fill_restatement_v3' or row.payload not in ids
+                             for row in products.events),
+                         'V6 raw corrections of modeled product claims require recorded report authority')
         _require(execution_source is None or imported or not (component.opening_positions or imported_debt),
                  'imported positions or debt require complete prior action history before opening a native action stream')
         _require(execution_source is None or imported or not component.opening_transfer_claims,
@@ -141,7 +156,8 @@ class FinancialActionPlanV6:
                          for owner, currency, counts in component.opening_balances)
                  and (all(opening_receivables.get(key, 0) >= amount for key, amount in receivables.items())
                       if imported else receivables == opening_receivables)
-                 and all(qualified_raw_operation(op) or qualified_transfer_operation(op) for op in component.operations)
+                 and all(qualified_raw_operation(op) or qualified_transfer_operation(op) or op.kind == 'correction'
+                         for op in component.operations)
                  and (component.carry_bundle is None or all(
                      row.kind in ('mark', 'mark_invalidate', 'fx', 'fx_invalidate',
                                   'funding_entitlement', 'funding_payment', 'funding_correction')

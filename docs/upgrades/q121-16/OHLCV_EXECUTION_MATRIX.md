@@ -1,5 +1,10 @@
 # Current OHLCV execution and reporting matrix
 
+## Imported direct position corrections /128
+
+The event-driven Rust V6 recorded profile covers direct linear position corrections and pending correction effects across a sealed owner change. Reported PnL, fees and funding use the original native journal and actual receive clocks.
+[Report](IMPORTED_DIRECT_CORRECTIONS_REPORT.md) and [result](imported_direct_corrections_result.json).
+
 ## Imported direct position receipts /127
 
 The event-driven Rust V6 recorded profile covers delayed position-fill feedback across a sealed owner change, including the pending opening and exit controls. The source is the original audited financial operation, position posting and receive clock. The OHLC/OLHC columns still describe declared simulated paths.

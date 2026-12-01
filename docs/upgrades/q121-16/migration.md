@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Imported direct position corrections /128
+
+Use `order_raw_correction_authority_v1` for a V6 direct linear correction. Across a sealed owner cut, use a paired native artifact with `financial_imported_position_corrections_v1`. Keep the original fill and replacement identifiers, an explicit source clock for newly appended corrections, and the predecessor correction journal for targets owned by an earlier segment.
+[Report](IMPORTED_DIRECT_CORRECTIONS_REPORT.md) and [result](imported_direct_corrections_result.json).
+
 ## Imported direct position receipts /127
 
 For a sealed V6 recorded owner with pending direct position-fill feedback, pair the core with a native wheel advertising `financial_imported_position_receipts_v1`. Preserve the actual opening book, original audit pages and request clock. The adapter negotiates the capability when the predecessor contains a pending position receipt.

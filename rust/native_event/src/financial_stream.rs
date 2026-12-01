@@ -5,7 +5,7 @@ use quantbt_engine::account::{
         ImportedProductBoundaryV1, ImportedCorrectionHandoffV1, IMPORTED_CORRECTION_SETUP_ID, validate_imported_opening_frontier},
     native_currency::{FinancialErrorV1, FinancialOperationV1, FinancialPositionEffectV1, FinancialResult},
 };
-use quantbt_engine::orders::execution_v1::{ImportedCashReceiptV1, ImportedProductReceiptV1,
+use quantbt_engine::orders::execution_v1::{ImportedCashReceiptKindV1, ImportedCashReceiptV1, ImportedProductReceiptV1,
     IMPORTED_RECEIPT_SETUP_ID, OrderActionV1, TerminalOrderFeedbackV1, WorkingOrderHandoffV1};
 use serde::{Serialize,Deserialize};
 
@@ -119,7 +119,8 @@ impl ImportedFinancialBoundaryV1 {
             return Err(FinancialErrorV1::DuplicateConflict);
         }
         let action = match (&self.terminal_orders, &self.working_orders) {
-            (terminal, working) if !self.position_receipts.is_empty() => OrderActionV1::ImportAccountReceiptsV2 {
+            (terminal, working) if !self.position_receipts.is_empty() || self.cash_receipts.iter()
+                .any(|row| row.kind == ImportedCashReceiptKindV1::PositionCorrection) => OrderActionV1::ImportAccountReceiptsV2 {
                 cash: self.cash_receipts.clone(), positions: self.position_receipts.clone(),
                 terminal: terminal.clone(), working: working.clone().map(Box::new),
             },

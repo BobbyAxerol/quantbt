@@ -1,5 +1,10 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Imported direct position corrections /128
+
+Recorded Rust V6 admits raw linear position corrections with native correction authority. Both margin profiles preserve the original and revised cash and distinguish a booked correction from its client receipt across owner change and restore.
+[Report](IMPORTED_DIRECT_CORRECTIONS_REPORT.md) and [result](imported_direct_corrections_result.json).
+
 ## Imported direct position receipts /127
 
 The Rust V6 recorded profile carries pending direct position-fill account feedback across a sealed owner boundary. Isolated and pooled cross checks preserve booked positions, cash, fees and the original client receive clock through restore.

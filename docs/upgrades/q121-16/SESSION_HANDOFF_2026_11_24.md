@@ -1,5 +1,10 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Imported direct position corrections /128
+
+Direct linear position corrections can arrive before or after a sealed V6 recorded owner cut. The successor keeps the accounting and client clocks distinct and uses the inherited native journal for corrections of earlier fills.
+[Report](IMPORTED_DIRECT_CORRECTIONS_REPORT.md) and [result](imported_direct_corrections_result.json).
+
 ## Imported direct position receipts /127
 
 The V6 recorded route carries a pending raw position-fill receipt using the original native position and cash postings. The paired artifact restores that client view independently of the already booked position and cash. Both isolated and pooled cross have literal accounting controls.
