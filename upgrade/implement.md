@@ -71212,6 +71212,30 @@ source, native, installed and consumer tests on one approved tuple.
 The RI and OMA plan-append and guide-attribute overlaps have a verified
 read-only composition. [Worktree snapshot, conflict map and OMA prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
 
+<a id="ri-full-closure-p12-review-register-133-modeled-physical-action-receipts"></a>
+**Phase 12 /133 delivery register.** Step 58 verifies 216 guide
+requirements, 262 receipts and 2,388 literal assertions. The scoped
+reader and ingress candidate is `bbbbaafbd287`. Four
+receipt bindings carry Q121 native cutoff and retention, both wheel
+roles and the separate OMA cash proof. All 210 scoped and six
+unestablished dispositions hold, including the /127-only opening
+closure. The accrued Q121 custody view has 543,432 paths.
+
+The adopted wheels retain 108 bare expiry-component authority
+findings. The separate OMA guard refuses 48 cases per role before
+native import. Its cash-spot report registers both package members
+and closes the second only at receipt 24. Q121 owns guard adoption.
+OMA, Metrics and RI own the typed cash reader decision under the exact
+original result and manifest. Original gaps, broader FX/profile scope,
+ten RI-F bindings and all 29 signoffs remain open. Independent looks
+remain at zero. The OMA minute partial witness leaves INT-09 open.
+
+**Successor checkpoint.** Q121 /134 and OMA fixed reactive WFO are
+published successors with separate evidence scopes. Review /134 FX
+admission and actual conversion receipts against the /133 reader
+and evaluate OMA fixed replay evidence on its original /122 tuple.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-133-modeled-physical-action-receipts.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
@@ -71241,7 +71265,7 @@ axes. All 29 final-release signoffs are open. Approval of this sequence
 admits coordination and the scoped local work. The presently gated
 operations are submitted when their exact prerequisites are ready.
 [Current matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
-[Delivery register /95 with /96 custody](../docs/upgrades/ri/ri-full-closure-p12-review-register-95.json)
+[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-133-modeled-physical-action-receipts.json)
 
 ##### Approval and evidence checkpoint
 

@@ -8326,6 +8326,198 @@
         "holdout_looks": 0,
         "cleanup.scratch": 0
       }
+    },
+    "q121-133-ri-modeled-physical-receipt-handoff": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-physical-action-receipts-133.json",
+      "receipt_sha256": "d078ba987db5bd02c2c3b4c01900864b43f1a4920ed4b5ee12ed44d199782e98",
+      "receipt_commit": "519d6a3f640421f3d6d6842a47c9d822962980f9",
+      "source_artifact_pins": {
+        "q121": "17e224fb9a26dc5a2b937bf34b985c00a5deb70c",
+        "native_elf": "3f3b90a45c3dd02b89fd135115a8da973ec76ffaf9f20ae39d0cab948f509087",
+        "owner_result": "702c24f0e12ca96d079d07db3a2d7b7bd9ff5a02f35301fbb4eb7a6d54044fa2"
+      },
+      "path": "Modeled linear action closure by original client receipts for disjoint physical owners",
+      "contract_profile": "Original isolated and pooled cross linear accounts, signed funding, and sealed pending receipts",
+      "data_role": "Sealed Q121 source, archived packets and both generation identities",
+      "oracle": "Distinguish physical flatness, client receipt, outstanding foreign cash, and recognized closure.",
+      "observed": "The authenticated owner archive closes Beta at receipt 17 and Alpha at receipt 22. A foreign cash obligation keeps both actions open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "LOCAL_PRODUCER_HANDOFF_AUTHENTICATED",
+        "owner_retained_count": 132,
+        "tests.focused-final.passed": 125,
+        "tests.direct-wheel.passed": 597,
+        "stored_packets": 8,
+        "roster.prior_carried": 472,
+        "roster.first_focus_failed": 8,
+        "roster.depth_cases": 20,
+        "restored.isolated-before-fill-and-amend-receipts.terminal": {
+          "alpha": 22,
+          "beta": 17
+        },
+        "restored.pooled-before-amend-receipt.net_pnl": -134,
+        "restored.pooled-before-amend-receipt.win_rate": 0.5,
+        "restored.pooled-before-amend-receipt.suffix_fills": 0,
+        "restored.pooled-foreign-cash-pending.closed_count": 0,
+        "restored.pooled-foreign-cash-pending.pending": {
+          "alpha": [
+            "balance:0:1:available"
+          ],
+          "beta": [
+            "balance:1:1:available"
+          ]
+        },
+        "restored.predecessor.suffix_fills": 0,
+        "depth_profile_readback.cases": 20,
+        "inherited_depth_packet_count": 5,
+        "rust_engine.passed": 1095,
+        "rust_engine.ignored": 12,
+        "native_ffi_built_and_tested": true,
+        "raw_opening_scope_closed": true,
+        "new_financial_executions": 0,
+        "new_restore_executions": 0,
+        "holdout_looks": 0
+      }
+    },
+    "q121-133-ri-retained-custody-overlay": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-133.json",
+      "receipt_sha256": "ebb66b52985c6d35dca26a0b986ea1578b32b54d6ae79d93071a561d5b6fde08",
+      "receipt_commit": "8830db1e6429ddf5cf65da16e846f847e0bf77ba",
+      "source_artifact_pins": {
+        "q121": "17e224fb9a26dc5a2b937bf34b985c00a5deb70c",
+        "projected_sha256": "8b4fbf20f71c1be7d395ca9af05cead1227acfcee6be277a92efd96e80dd389b",
+        "sealed_index_through": "0019d3d6c7cd5f858a13958c89cd5259a2b1a8fa"
+      },
+      "path": "Scoped RI custody projection through the /133 retained seal",
+      "contract_profile": "Producer-wide /124 index plus verified RI owner-retained layers",
+      "data_role": "Read-only path inventory and exact version digests",
+      "oracle": "Compare the prior projection, exact immutable source, known gaps and producer inventory.",
+      "observed": "The /133 layer adds 113 paths, changes 20 and removes none. The original gap dispositions stay open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_RI_CUSTODY_PROJECTION_OWNER_WIDE_INDEX_OPEN",
+        "index_paths": 543432,
+        "preceding_index_paths": 543319,
+        "overlay_layer.added": 113,
+        "overlay_layer.changed": 20,
+        "overlay_layer.removed": 0,
+        "owner_sealed_retained_entries": 132,
+        "owner_wide_index_open": true,
+        "missing_paths": 15988,
+        "changed_paths": 3,
+        "events_on_known_gaps": 0,
+        "external_payload_reads": 0,
+        "alias_payload_reads": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch": 0
+      }
+    },
+    "q121-133-ri-installed-modeled-physical-receipts": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-modeled-physical-action-receipts-133.json",
+      "receipt_sha256": "faaac1e1e269e8a3a7d03494bdfe4b5a80f350b8cece4abfc9487e98d4399321",
+      "receipt_commit": "cbc4eee1ba00b11700e5da13160024cf32fe3751",
+      "source_artifact_pins": {
+        "q121": "17e224fb9a26dc5a2b937bf34b985c00a5deb70c",
+        "candidate": "bbbbaafbd28738d95a3190216eb88e0285a32491",
+        "native_elf": "3f3b90a45c3dd02b89fd135115a8da973ec76ffaf9f20ae39d0cab948f509087",
+        "core_wheel_sha256": "d1936155b64386bc87f9f82ed749d6b45923855992e09befb668196d57bf9b0c"
+      },
+      "path": "Exact RI reader and typed modeled physical receipt ingress",
+      "contract_profile": "Q121 /133 source, both offline wheels and eighteen native roles for each wheel",
+      "data_role": "Installed read-side and pre-dispatch diagnostics",
+      "oracle": "Bind original authority, actual receipt and foreign scope while retaining earlier generation behavior.",
+      "observed": "Thirty-six pairs carry the preceding matrix. The /132 pair refuses the new opt-in; ordinary requests keep parity.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_MODELED_PHYSICAL_ACTION_RECEIPTS_133_INSTALLED_OPEN_GATES",
+        "reader_cases_per_role": 281,
+        "inherited_cases": 281,
+        "fixture_files": 50,
+        "inherited_fixture_payloads": 50,
+        "roles.direct.cases": 281,
+        "roles.rebuilt.cases": 281,
+        "roles.source.cases": 281,
+        "raw_opening_scope_closed": true,
+        "owner_wide_custody_open": true,
+        "authority_preflight_open": true,
+        "historical_source_profile_open": true,
+        "receipt_boundary_decisions": {
+          "ACCEPTED": 38,
+          "MISSING_NATIVE_CAPABILITY": 34
+        },
+        "receipt_adapter_decisions": {
+          "ADMITTED_BEFORE_OWNER": 64,
+          "MISSING_NATIVE_CAPABILITY": 40,
+          "REFUSED_RECEIPT_SCOPE": 24
+        },
+        "authority_preflight_counts": {
+          "component.ACCEPTED_WITHOUT_AUTHORITY": 108,
+          "component.REFUSED": 36,
+          "mapping.REFUSED": 144,
+          "product.REFUSED": 144,
+          "typed.REFUSED": 144
+        },
+        "current_and_predecessor_invalid_expiry_component_admissions": 12,
+        "oma_cash_and_expiry_readback.expiry_cases_each_role": 48,
+        "oma_cash_and_expiry_readback.typed_cash_authority_open": true,
+        "owner_depth_profile_cases": 20,
+        "holdout_looks": 0,
+        "new_financial_executions": 0,
+        "cleanup.scratch_roots_remaining": 0
+      }
+    },
+    "oma-ri-native-cash-cutoff-and-expiry-132": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-oma-cash-cutoff-and-expiry-readback-132.json",
+      "receipt_sha256": "b4c04cf1952c16dad1a8a332b6c761fefe3906bf4062b4c798078e636fa7958b",
+      "receipt_commit": "6dd6816ea08b696b895c5c9f34e95c547d91f675",
+      "source_artifact_pins": {
+        "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+        "oma": "059212bcf180edd90d9ede9bef4481ae1e341d43"
+      },
+      "path": "Original modeled OMA cash-spot population, fee joins and expiry preflight",
+      "contract_profile": "Pinned OMA /122 composition, source and both installed roles",
+      "data_role": "Read-only archived cutoff rows and pre-native request validation",
+      "oracle": "Keep the physical fills, recognized fees, registered members, pending closure and typed scope distinct.",
+      "observed": "The original sales and fees reconcile at five cutoffs. The second package stays open until receipt 24; reader authority and guard adoption stay open.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_OMA_CASH_CUTOFF_AND_EXPIRY_READBACK",
+        "role_count": 3,
+        "cutoffs.17.known_nets": [
+          null,
+          null
+        ],
+        "cutoffs.18.known_nets": [
+          18,
+          null
+        ],
+        "cutoffs.21.physical_fills": 4,
+        "cutoffs.21.recognized_fee_counts": 2,
+        "cutoffs.23.known_nets": [
+          18,
+          null
+        ],
+        "cutoffs.24.known_nets": [
+          18,
+          -22
+        ],
+        "cutoffs.24.registered_actions": 2,
+        "foreign_binding_status": "invalid",
+        "future_sale.known_nets": [
+          18,
+          -12
+        ],
+        "cash_cap.registered_actions": 2,
+        "expiry_guards.cases_each_role": 48,
+        "expiry_guards.native_import_attempts": 0,
+        "adopted_expiry_false_admissions": 102,
+        "remaining.native_cash_authority": true,
+        "remaining.producer_guard_adoption": true,
+        "remaining.independent_review": true,
+        "holdout_looks": 0,
+        "new_financial_executions": 0,
+        "cleanup.scratch": 0
+      }
     }
   },
   "requirements": [
@@ -9202,7 +9394,8 @@
         "native-capture",
         "transition",
         "prior-opportunity-transition-and-partial",
-        "oma-130-ri-modeled-reader-capture-and-cost"
+        "oma-130-ri-modeled-reader-capture-and-cost",
+        "oma-ri-native-cash-cutoff-and-expiry-132"
       ],
       "open_items": {
         "owners": [
@@ -11350,7 +11543,9 @@
         "q121-131-ri-maintenance-ack-handoff",
         "q121-131-ri-retained-custody-overlay",
         "q121-132-ri-modeled-amend-ack-handoff",
-        "q121-132-ri-retained-custody-overlay"
+        "q121-132-ri-retained-custody-overlay",
+        "q121-133-ri-modeled-physical-receipt-handoff",
+        "q121-133-ri-retained-custody-overlay"
       ],
       "open_items": {
         "owners": [
@@ -12704,7 +12899,10 @@
         "oma-130-ri-modeled-reader-capture-and-cost",
         "q121-132-ri-modeled-amend-ack-handoff",
         "q121-132-ri-installed-modeled-amend-ack",
-        "oma-ri-minute-consumer-and-comparator-132"
+        "oma-ri-minute-consumer-and-comparator-132",
+        "q121-133-ri-modeled-physical-receipt-handoff",
+        "q121-133-ri-installed-modeled-physical-receipts",
+        "oma-ri-native-cash-cutoff-and-expiry-132"
       ],
       "open_items": {
         "owners": [
@@ -14568,7 +14766,10 @@
         "oma-130-ri-scoped-checkpoint-rollback",
         "q121-132-ri-modeled-amend-ack-handoff",
         "q121-132-ri-installed-modeled-amend-ack",
-        "oma-ri-minute-consumer-and-comparator-132"
+        "oma-ri-minute-consumer-and-comparator-132",
+        "q121-133-ri-modeled-physical-receipt-handoff",
+        "q121-133-ri-installed-modeled-physical-receipts",
+        "oma-ri-native-cash-cutoff-and-expiry-132"
       ],
       "open_items": {
         "owners": [
@@ -15099,7 +15300,8 @@
         "native-capture",
         "next-local-six-family-usability",
         "oma-ri-native-lifecycle-and-cost-132",
-        "oma-ri-minute-consumer-and-comparator-132"
+        "oma-ri-minute-consumer-and-comparator-132",
+        "oma-ri-native-cash-cutoff-and-expiry-132"
       ],
       "open_items": {
         "owners": [
@@ -15211,7 +15413,8 @@
         "q121-131-ri-installed-maintenance-ack",
         "oma-130-ri-scoped-checkpoint-rollback",
         "oma-130-ri-modeled-reader-capture-and-cost",
-        "q121-132-ri-installed-modeled-amend-ack"
+        "q121-132-ri-installed-modeled-amend-ack",
+        "q121-133-ri-installed-modeled-physical-receipts"
       ],
       "open_items": {
         "owners": [
