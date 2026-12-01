@@ -70725,6 +70725,18 @@ missing and three changed originals, ten RI-F bindings and 29
 final signoffs remain open. Independent looks remain at zero.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-127-position-receipts.json)
 
+<a id="ri-full-closure-p12-installed-confirmation-checkpoint-127"></a>
+**Phase 12 /127 installed confirmation checkpoint.** Steps 56–57
+qualify `d47f32967ff4` with one RI provider source change. The
+source and both matching offline wheels pass 281 cases each,
+carrying 277 cases and adding four checkpoint and joint-context
+controls. The exact native artifact and its 24-pairing matrix
+retain the preceding /127 tuple. Cleanup rehashes 53 pins and
+leaves zero scratch. Broader live-provider and delivery gates
+remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-confirmation-checkpoint-127.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-confirmation-checkpoint-127.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
