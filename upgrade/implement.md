@@ -71156,6 +71156,19 @@ zero scratch and no new execution.
 [Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-cash-cutoff-and-expiry-readback-132.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-cash-cutoff-and-expiry-readback-132.json)
 
+<a id="ri-full-closure-p01-handoff-modeled-physical-action-receipts-133"></a>
+**Phase 1 /133 modeled physical action receipt handoff.** Steps
+4–5 authenticate `17e224f` and its 132-item owner seal. The
+597-case roster includes all 472 predecessor cases and 125 focused
+cases. Exact cold controls preserve the fill and amendment receipt
+frontiers, two completed actions and the foreign cash obligations.
+Eight archives and 128 file digests are reverified with zero
+scratch. Q121 owns the modeled linear physical producer.
+OMA feedback delivery remains a shared policy-identity overlap.
+The native cash-spot reader authority remains open.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-physical-action-receipts-133.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-physical-action-receipts-133.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
