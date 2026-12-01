@@ -71236,6 +71236,19 @@ admission and actual conversion receipts against the /133 reader
 and evaluate OMA fixed replay evidence on its original /122 tuple.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-133-modeled-physical-action-receipts.json)
 
+<a id="ri-full-closure-p01-handoff-modeled-action-fx-conversion-134"></a>
+**Phase 1 /134 modeled action spot FX handoff.** Steps 4–5
+authenticate `a081c8a` and a 100-entry owner seal. The installed
+roster has 626 passing cases, including all 597 from /133.
+Audit of the four cold restores confirms original receipt
+clocks 23 and 28, signed −183 and −192 by fee profile and zero
+repeated fills. The exact native wheel and 569 Rust files carry
+/133 evidence. Q121 owns spot FX receipt and booking. OMA owns
+the separate native cash-spot scope and RI/Metrics its readback.
+RI rehashes 100 pins with zero scratch.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-action-fx-conversion-134.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-action-fx-conversion-134.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
