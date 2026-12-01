@@ -62182,10 +62182,11 @@ artifact by identity. Preserve all completed postings and deficit evidence.
 <a id="oma-11"></a>
 #### OMA-11 — SDK, telemetry and research integration
 
-**Status.** `APPROVED / READY_LOCAL_BINDING`. The OMA-09/10 local handoffs
-admit the independent `/112` SDK and retained-result lanes. Cross-track and
-exact producer/profile claims retain their applicable dependency gates.
-[OMA-09](../docs/upgrades/oma/oma-09-closeout.json) · [OMA-10](../docs/upgrades/oma/oma-10-closeout.json)
+**Status.** `APPROVED / IN_PROGRESS` for the independent `/112` SDK and
+retained-result lanes. The OMA-09/10 local handoffs bind their applicable
+dependencies. Cross-track and exact producer/profile claims retain their
+applicable gates. [OMA-09](../docs/upgrades/oma/oma-09-closeout.json) ·
+[OMA-10](../docs/upgrades/oma/oma-10-closeout.json) · [Source binding and phase journal](../docs/upgrades/oma/oma-11-report.md)
 
 **Execution Admission.** The [five-phase goal](#oma-09-12-completion-goal) covers the
 scope in the [approval package](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md#goi-oma-11).
@@ -62232,6 +62233,14 @@ its own run/metric identity when semantics change.
 COR-12/14/16 plus affected Q121 evaluator and RI reader/parity checks. INT-12
 requires local producer/reader compatibility here and integrated qualification
 in OMA-12. WFO regressions use frozen synthetic candidates, seed and schedule.
+
+**Source checkpoint.** The exact `/112` SDK census preserves the 50 existing
+public functions with the inherited OMA-06 optional `feedback_policy` keyword.
+The 257-case source lane verifies bounded Mode 1/4/5 without calls to declared
+lower-bar preparation, APF directory readback without execution calls and a
+25% explicit fixed-fact MDD on one retained execution identity. Installed
+roles and the remaining per-route and cross-reader acceptance remain open.
+[Source receipt](../docs/upgrades/oma/oma-11-sdk-default-source.json)
 
 **Charts / Researcher Output.** Canonical MDD grid, capital-time and
 actual/working/projected results with scope, flow and as-of lineage. Shortlist and loss

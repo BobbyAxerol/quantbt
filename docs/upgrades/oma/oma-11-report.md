@@ -1,0 +1,49 @@
+# OMA-11 — SDK, telemetry and research integration
+
+The OMA-09 and OMA-10 local handoffs bind the applicable ledger, custody
+and modeled maintenance dependencies. Use the qualified Q121 `/112`
+producer `320cc4a80213502a13287531f893ad76754d2fe2` and OMA-10's exact
+native wheel. Q121 owns execution, valuation inputs and ABI. Endpoint/WFO
+owns preparation, run and study identity. OMA owns the resolution policy
+and scoped oracle. RI/APF owns the authorized readers and as-of lineage.
+
+[Unified plan](../../../upgrade/implement.md#oma-11) ·
+[Approval W1–W7](../../../upgrade/QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md#goi-oma-11) ·
+[Detailed SDK guide](../../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#146-v12--public-sdk-contract-optional-resolution-stable-endpoint) ·
+[OMA-09 handoff](oma-09-closeout.json) · [OMA-10 handoff](oma-10-closeout.json)
+
+| Guide scope | Public route and owning symbol | First local witness and remaining gate |
+| --- | --- | --- |
+| W1, SDK-02/03/04/09/11/14 | `QuantBTEndpoint` factories/run and `planning.ExecutionPlan` | Compare inherited signatures, legacy normalization and typed backend/capability/refusal boundaries. Static census of 50 public methods finds one approved inherited addition, the OMA-06 keyword-only `feedback_policy=None` on `backtest`. |
+| W2, ECOA-03/08, MET-01/02/04 | Canonical `ReportingRequest`, native financial result, fixed-fact projection and population | Separate sampled MDD and projection identity from execution identity. Compare score/compact/audit and missing, invalid and unavailable reason. Named sealed-minute execution/restore remains a producer-scoped qualification. |
+| W3, ECOA-06/07, SDK-06/12 | Native result identity, `DirectoryEvidenceSource`, RI authorized readers | Read actual archive bytes on the established APF path. Assert zero execution and lower-bar preparation. Exact RI opportunity denominator and cross-reader population need their own evidence. |
+| W4, ECOA-04/05, MET-03, SDK-05/08 | WFO public factory and bounded evaluator contract | Mode 1/4/5 synthetic runs with two attempts per study. Compare schedule and sampler parity, read scope and cutoff mutation through existing routes. Full matched WFO cost and a study-wide BAR1M evaluator have separate gates. |
+| W5, SDK-15 | Existing endpoint imports, current artifact roles and compatibility reader | Execute examples and archive fixtures under both clean core roles. Keep source-only origin probes and installed role origins explicit. |
+| W6, END-01…08, SDK-07/09 | `FinancialObservationPlan` in existing native requests and `fixed_fact_valuation` over retained results | The fixed-fact producer and reader already provide explicit `VALUATION_ONLY` on the retained-scope route. Bind, by family, typed prepare, scenario, full execution/risk, missing and unsupported status. The standalone full-resolution SDK proposal still needs exact role, clock and producer support. |
+| W7, SDK-05/06/12/13, COR-12/14/16 | Default WFO and archive readers, shared report/metric authorities | Prove no calls to the declared lower-bar reader and preparation on the bounded default studies and no engine replay on archive read. Pin matched workload, retention and measured process use. |
+
+The first test lane reads bounded synthetic inputs and local archives with one
+sequential worker. It preserves the phase cap of six hours, 2 GiB test RSS,
+4 GiB offline build RSS, 2 GiB incremental scratch and 160 MiB newly retained
+evidence. Each lane records its exact source, native, test roster, scratch,
+and at least 5 GiB free reserve beyond its forecast.
+[Cleanup gate](../../BUILD_TEST_CLEANUP.md#before-a-run) ·
+[Ten-group owner register](../../../upgrade/QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md#register-10-nhóm-gap)
+
+## First source checkpoint
+
+The `/112` candidate passed 257 cases. The bounded Mode 1, Mode 4 and
+Mode 5 default witnesses ran the existing public WFO route with the normal
+native prepared evaluator. The declared lower-bar reader and preparation
+were never called. The inherited six-study fixture retained its original
+schedule, twin evaluator comparison and causal mutation checks where
+applicable. The APF directory reader returned its original identity with zero
+calls to the execution owner and zero calls to lower-bar preparation.
+
+The explicit fixed-fact witness read retained observations at NAV
+100/120/108/90/110 and returned 25% sampled MDD. Both grids kept the same
+executed identity and distinct valuation identities. The read path made zero
+additional execution calls or postings. Cleanup rehashed 43 protected files
+and observed 29,130,752 additional free bytes. Two clean installed roles,
+the migration example, cross-reader population and deeper integration remain
+part of the phase. [Source, SDK and cleanup receipt](oma-11-sdk-default-source.json)
