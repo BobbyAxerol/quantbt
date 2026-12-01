@@ -70879,6 +70879,19 @@ historical source profile, ten RI-F bindings and 29 signoffs stay open.
 Independent looks remain at zero.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-129-direct-claim-corrections.json)
 
+<a id="ri-full-closure-p12-expiry-authority-portability-129"></a>
+**Phase 12 /129 expiry authority portability.** Rechecks OMA
+`e1842fa` after its sealed report `bcfecd5`.
+The one preview conflict keeps the Q121 capability expression and
+retains OMA's shared guard relocation. The isolated function eliminates
+all 84 false admissions on the 28 exact /129 core/native pairings,
+preserving 336 valid or legacy dispositions and 336 other refusals.
+No financial dispatch. Cleanup leaves zero scratch. Q121 owns the
+producer adoption and exact installed rerun. OMA owns its detached
+candidate. The adopted /129 expiry gate remains open.
+[Portability report](../docs/upgrades/ri/ri-full-closure-p12-expiry-authority-portability-129.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-expiry-authority-portability-129.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
