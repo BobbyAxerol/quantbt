@@ -1,0 +1,637 @@
+{
+  "schema": "quantbt.ri.synchronized_checkpoint.v1",
+  "status": "SCOPED_CHECKPOINT_COMPLETE",
+  "admission": {
+    "event": "ADMITTED_RI_GAP_CHECKPOINT",
+    "utc": "2026-11-28T08:08:46.893597+00:00",
+    "step": 1,
+    "ri": "3935acc8ed89a25926f17bb17090d0c741f90432",
+    "q121_base": "353fa51",
+    "primary_candidate": "12daf013974ba9f49ea85214fdbcf184f56b6e9c",
+    "detached": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+    "scope": [
+      "candidate source overlay and exact core consumers",
+      "historical native and observer rerender",
+      "check policy arm provenance and independent confirmation"
+    ],
+    "budget": {
+      "peak_bytes": 402653184,
+      "retained_bytes": 67108864,
+      "scratch_bytes": 335544320,
+      "reserve_bytes": 5368709120,
+      "workers": 1,
+      "rss_bytes": 1073741824,
+      "timeout_seconds": 180
+    },
+    "scratch": [
+      "upgrade/private/ri/RI-12/synchronized-checkpoint-01/attempt-001/scratch"
+    ],
+    "scratch_inventory": [
+      "git object/index",
+      "overlay extraction",
+      "test fixtures",
+      "offline build/staging",
+      "isolated dependency targets",
+      "reproducible caches"
+    ],
+    "inputs": {
+      "AGENTS.md": "313c9f939c1e6762d777db3b17f2e1fc59e0bbd426b67a8729367bebc0a16b42",
+      "docs/BUILD_TEST_CLEANUP.md": "1e8ad444bb1cb539578a82e1983270dc7cef0cceabffb2870296e01c23a4f086",
+      "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+      "docs/upgrades/ri/ri-r-05-qualification.json": "78aa86e161fbbdab8eb99f5ad54b187965761df5c51f6cf62203255369ea76c1",
+      "docs/meta_selection/QMSE04_REAL_DIAGNOSTIC.md": "eae92471f81dae83f10ad27f7bdcfa3a9d8f8c20d03fc9baf6552c62166868a3",
+      "docs/mode5/M5_11_6_FOUR_ALPHA_CLOSEOUT.md": "cbb6446ef59930b76393ed0b3fb6eecfdc43843a57494d401734f32d1948eeba",
+      "benchmarks/optimization/meta_selection/qms_e04_real_diagnostic_v2.json": "dc71436b02efe1437eab39fded6900b806ecb37c4a15a3633540532b6596047d"
+    },
+    "handoff": {
+      "docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": "f642abb2f6bcf1eb5182955c03bfb924c8e351604790ad84a0c279839fb51929",
+      "docs/upgrades/q121-16/NATIVE_MARGIN_RISK_SCOPE_REPORT.md": "d1569c10210862f20d2fd1e6f5641cba4a538797a24f01df73b84425c27ea542",
+      "docs/upgrades/q121-16/POOLED_CROSS_HEDGE_ADMISSION.md": "780f0a6da6ee07281e6a7be33218af4da88f19e8f724e71d5df1a811a46a3e90"
+    },
+    "before": {
+      "free_bytes": 7072161792,
+      "free_inodes": 5607035
+    }
+  },
+  "candidate": {
+    "candidate_commit": "016f35b2560ccb228c81829e51f1e1a621e4c8b3",
+    "candidate_tree": "a15646cbb9e628d12d56d3aeaba40b24d2625c87",
+    "q121": "12daf013974ba9f49ea85214fdbcf184f56b6e9c",
+    "ri": "3935acc8ed89a25926f17bb17090d0c741f90432",
+    "merge_base": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+    "changed_from_ri": 90,
+    "changed_from_q121": 110,
+    "merged_shared_paths": [
+      "upgrade/implement.md"
+    ],
+    "unified_plan_sha256": "e0f827cfd0e7f9db8431e600f73f448bcd6d3bca80bab702c6d612e420688bbc"
+  },
+  "candidate_pack": {
+    "sha256": "44640e97b0a1e39a8c7e77e35b3de66e5244da1c582bc6616070dca99d79665c",
+    "bytes": 1344775,
+    "candidate_commit": "016f35b2560ccb228c81829e51f1e1a621e4c8b3",
+    "candidate_tree": "a15646cbb9e628d12d56d3aeaba40b24d2625c87",
+    "exact_parents": [
+      "12daf013974ba9f49ea85214fdbcf184f56b6e9c",
+      "3935acc8ed89a25926f17bb17090d0c741f90432"
+    ],
+    "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/synchronized-checkpoint-01/attempt-001/retained-control/candidate-parent-relative.pack"
+  },
+  "package_members": 775,
+  "staged_source_members": 777,
+  "producer_sha256": "7ad371068c7f6615f910bd7550abbd4ea5212513381d555d341c1c44cca71be9",
+  "synchronized_source_manifest_sha256": "b4b0939e6f4dfe24455b62c63d173f5ff8b508ee063f7f7a961e373c8a5ce6fa",
+  "source_gate": {
+    "passed": 859,
+    "historical_pin_deselected": 1,
+    "accessor_control": {
+      "src/quantbt/endpoint.py": {
+        "sha256": "cc8b6b69d78fdd0bc705c65e5d8df2e301e844f0bdf0c3bb2ee4cd13c1f97abe",
+        "accessor_count": 1
+      },
+      "src/quantbt/core/types.py": {
+        "sha256": "53062b561afb285673d7460219423fee73c4374114be3b275dd0aa796b3db88c",
+        "accessor_count": 1
+      },
+      "src/quantbt/core/results.py": {
+        "sha256": "0b031febfe9a8b42a07ae14c4db028b2d7af54f35cc1c6766efd55610af8694b",
+        "accessor_count": 4
+      }
+    }
+  },
+  "targets": {
+    "wheel": {
+      "kind": "wheel",
+      "core_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/synchronized-checkpoint-01/attempt-001/scratch/site-wheel/quantbt/__init__.py",
+      "core_version": "1.2.1",
+      "dependencies": {
+        "numpy": "2.2.6",
+        "pandas": "2.3.3",
+        "numba": "0.65.1",
+        "llvmlite": "0.47.0"
+      },
+      "dossier_identity": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+      "request_sha256": "72658ee1dfa6a5773f586debb4ed28cafc15394fc1d506ffb2f88f6546cdebe4",
+      "export_hashes": {
+        "COMMITTED": "9cd872e982ac76125a3c9bc184a26cf2f631747ddb44f6f36afc84ff6f6502ae",
+        "dossier.json": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+        "report.md": "0d782965b7e7ddd3670a9d040dfc77c1a19953c8c4aa4f1c720ee007be54f7b3",
+        "ri_manifest.json": "12017f0f27e55f216e0497f0ce5991747af7255fc87cd0d05d715051935c186a"
+      },
+      "legacy": {
+        "apf_sha256": "cfe0953ed898bc8dbb7640f863dfacf405547f2b86ebebbfc2d2ac813140479b",
+        "quick_sha256": "e9d89aed19031b8ba17e3eba41867b8bb9392f3db89e6c6e9f20feffc1165018"
+      },
+      "checks": [
+        "original sealed Research vs installed Python vs installed CLI byte equality",
+        "independent funnel, duration, money, rank and Forward arithmetic",
+        "legacy Quick and APF"
+      ],
+      "native_loaded": false,
+      "financial_replays": 0,
+      "optional_environment": "ABSENT_SIMULATED",
+      "benchmark": {
+        "workload": "Retained 3-section Research request, identical JSON stdout and hash",
+        "runs": [
+          {
+            "cold_ms": 2557.776794,
+            "warm_ms": [
+              10.754573,
+              10.490277,
+              10.251739,
+              10.325362,
+              10.616964
+            ],
+            "cold_peak_rss_kib": 174920,
+            "process_peak_rss_kib": 174920,
+            "stdout_bytes": 43415,
+            "stdout_sha256": "6902e5e0d47f065e8e798320c93d691979ddeda14d7b973b12af83c42f6d4cb8"
+          }
+        ],
+        "cold_median_ms": 2557.776794,
+        "warm_median_ms": 10.490277,
+        "cold_peak_rss_kib": 174920,
+        "process_peak_rss_kib": 174920
+      },
+      "native": {
+        "target": "wheel",
+        "core_version": "1.2.1",
+        "native_version": "0.4.4",
+        "native_api": "0.4",
+        "native_wheel_sha256": "614aa9cebb5eb63f6ab32f7c55c11f914a366bfc6641b639cb28f2160ad124ff",
+        "native_elf_sha256": "1110d00081ee27397bad47fcf9c2fd92c9454ad8077e7a24efbb9587bebdd026",
+        "rust_source_members": 544,
+        "readiness": "DESCRIPTOR_COMPATIBLE",
+        "native_account_constructions": 0,
+        "financial_replays": 0
+      }
+    },
+    "sdist-wheel": {
+      "kind": "sdist-wheel",
+      "core_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/synchronized-checkpoint-01/attempt-001/scratch/site-sdist-wheel/quantbt/__init__.py",
+      "core_version": "1.2.1",
+      "dependencies": {
+        "numpy": "2.2.6",
+        "pandas": "2.3.3",
+        "numba": "0.65.1",
+        "llvmlite": "0.47.0"
+      },
+      "dossier_identity": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+      "request_sha256": "72658ee1dfa6a5773f586debb4ed28cafc15394fc1d506ffb2f88f6546cdebe4",
+      "export_hashes": {
+        "COMMITTED": "9cd872e982ac76125a3c9bc184a26cf2f631747ddb44f6f36afc84ff6f6502ae",
+        "dossier.json": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+        "report.md": "0d782965b7e7ddd3670a9d040dfc77c1a19953c8c4aa4f1c720ee007be54f7b3",
+        "ri_manifest.json": "12017f0f27e55f216e0497f0ce5991747af7255fc87cd0d05d715051935c186a"
+      },
+      "legacy": {
+        "apf_sha256": "cfe0953ed898bc8dbb7640f863dfacf405547f2b86ebebbfc2d2ac813140479b",
+        "quick_sha256": "e9d89aed19031b8ba17e3eba41867b8bb9392f3db89e6c6e9f20feffc1165018"
+      },
+      "checks": [
+        "original sealed Research vs installed Python vs installed CLI byte equality",
+        "independent funnel, duration, money, rank and Forward arithmetic",
+        "legacy Quick and APF"
+      ],
+      "native_loaded": false,
+      "financial_replays": 0,
+      "optional_environment": "ABSENT_SIMULATED",
+      "benchmark": {
+        "workload": "Retained 3-section Research request, identical JSON stdout and hash",
+        "runs": [
+          {
+            "cold_ms": 2726.144913,
+            "warm_ms": [
+              12.543536,
+              11.403061,
+              10.613961,
+              11.312177,
+              11.603286
+            ],
+            "cold_peak_rss_kib": 174048,
+            "process_peak_rss_kib": 174048,
+            "stdout_bytes": 43415,
+            "stdout_sha256": "6902e5e0d47f065e8e798320c93d691979ddeda14d7b973b12af83c42f6d4cb8"
+          }
+        ],
+        "cold_median_ms": 2726.144913,
+        "warm_median_ms": 11.403061,
+        "cold_peak_rss_kib": 174048,
+        "process_peak_rss_kib": 174048
+      },
+      "native": {
+        "target": "sdist-wheel",
+        "core_version": "1.2.1",
+        "native_version": "0.4.4",
+        "native_api": "0.4",
+        "native_wheel_sha256": "614aa9cebb5eb63f6ab32f7c55c11f914a366bfc6641b639cb28f2160ad124ff",
+        "native_elf_sha256": "1110d00081ee27397bad47fcf9c2fd92c9454ad8077e7a24efbb9587bebdd026",
+        "rust_source_members": 544,
+        "readiness": "DESCRIPTOR_COMPATIBLE",
+        "native_account_constructions": 0,
+        "financial_replays": 0
+      }
+    }
+  },
+  "core_artifacts": {
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/synchronized-checkpoint-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "2b122007d54c61092cdb0288c137e985582562fa68e50039ea5d6b8f2b746cfa",
+      "bytes": 2380013
+    },
+    "sdist": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/synchronized-checkpoint-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "2a246459fca778e48659979bb09f3dddc5cf8da2a94d1dadb09a5b032173ac87",
+      "bytes": 2006833
+    },
+    "sdist-wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/synchronized-checkpoint-01/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "2b122007d54c61092cdb0288c137e985582562fa68e50039ea5d6b8f2b746cfa",
+      "bytes": 2380013
+    }
+  },
+  "external": {
+    "native": {
+      "status": "EXACT_NATIVE_FACTS_SCOPED",
+      "commit": "12daf013974ba9f49ea85214fdbcf184f56b6e9c",
+      "receipt_sha256": "4332a5fc1816850356e80d8a1b480d3ee69938694eb30fa3d92a154c12f75fb1",
+      "scope": "live_committed_gross_v2_independent_physical_accounts",
+      "native_wheel_sha256": "614aa9cebb5eb63f6ab32f7c55c11f914a366bfc6641b639cb28f2160ad124ff",
+      "native_elf_sha256": "1110d00081ee27397bad47fcf9c2fd92c9454ad8077e7a24efbb9587bebdd026",
+      "rows": [
+        {
+          "profile": "baseline",
+          "native_book_sha256": "387b11fdccf9d73c9f850eb75eafb3bfb9c7ccc6a20a7f49cdce8547660256f5",
+          "original_fills": 0
+        },
+        {
+          "profile": "sdist-wheel-capacity",
+          "native_book_sha256": "8aa9590f5c59da8b59ab4d04310a6c4f4323901ad496dcf09004bf5d8d29b48f",
+          "original_fills": 1
+        },
+        {
+          "profile": "sdist-wheel-stale-fx",
+          "native_book_sha256": "62e1a1700847e7dad300a0dd5c27f1a9ed5ce346fd2b145ccd49514e301e7321",
+          "original_fills": 1
+        },
+        {
+          "profile": "source-capacity",
+          "native_book_sha256": "8aa9590f5c59da8b59ab4d04310a6c4f4323901ad496dcf09004bf5d8d29b48f",
+          "original_fills": 1
+        },
+        {
+          "profile": "source-stale-fx",
+          "native_book_sha256": "62e1a1700847e7dad300a0dd5c27f1a9ed5ce346fd2b145ccd49514e301e7321",
+          "original_fills": 1
+        },
+        {
+          "profile": "stale-fx-baseline",
+          "native_book_sha256": "3a76add06bc920e4fe5856476d4a7384cf336b6b00e21c88704ca03f191b462f",
+          "original_fills": 0
+        },
+        {
+          "profile": "wheel-capacity",
+          "native_book_sha256": "8aa9590f5c59da8b59ab4d04310a6c4f4323901ad496dcf09004bf5d8d29b48f",
+          "original_fills": 1
+        },
+        {
+          "profile": "wheel-stale-fx",
+          "native_book_sha256": "62e1a1700847e7dad300a0dd5c27f1a9ed5ce346fd2b145ccd49514e301e7321",
+          "original_fills": 1
+        }
+      ],
+      "remaining": "RI_REGISTERED_OPPORTUNITY_AND_COMPLETED_ACCOUNT_EXPOSURE_COST_JOIN_REQUIRED",
+      "original_account_calls": 0,
+      "financial_replays": 0,
+      "inherited_custody_open": true
+    },
+    "mode4": {
+      "status": "HISTORICAL_ACTUAL_MODE4",
+      "scope": "RESEARCH_EXPOSED_DEVELOPMENT",
+      "receipt_sha256": "dc71436b02efe1437eab39fded6900b806ecb37c4a15a3633540532b6596047d",
+      "folds": 28,
+      "observer_attempts": 459,
+      "observer_failures": 0,
+      "observer_status_counts": {
+        "VALID": 459
+      },
+      "applied_changes": 15,
+      "paired_supported_origins": 15,
+      "forward_label_mean_q": 0.00945392466469949,
+      "forward_label_q_interval": [
+        -2.0570669065826204,
+        1.9638981260896173
+      ],
+      "continuous_accounts": {
+        "off": {
+          "final_equity": 17284.605371261794,
+          "account_buffer_sha256": "480a979feedded581034e364e83d76868a50f2f6d47ba35c281e956a85e69236"
+        },
+        "active": {
+          "final_equity": 19670.12423146417,
+          "account_buffer_sha256": "ca14277e2c6b381b8a01b39b53730c1ea169824a591f3d5adc72133727385347"
+        }
+      },
+      "account_rechecks_retained": 2,
+      "actual_policy_scope": "ORIGINAL_NO_CONTEXT_MODE4_ACTIVE_VS_OFF",
+      "independent_external_confirm": "NO_LOCKED_HOLDOUT"
+    },
+    "independent_confirmation": {
+      "status": "INDEPENDENT_RI_CONFIRMATION_REQUIRED",
+      "historical_four_alpha_status": "INCONCLUSIVE",
+      "source_summary_sha256": "5f43c53f901714d77253af12b4218f887770beeb972d9e4135046557d8829d2d",
+      "known_limitations": [
+        "A-SC:UNSUPPORTED_MISSING_OR_IMMATURE_EVALUATION_PATTERN",
+        "A-VWAP:FEWER_THAN_12_MATURE_PAIRED_VALID_EVALUATION_FOLDS",
+        "A-VWAP:LESS_THAN_ONE_YEAR_MATURE_PAIRED_EVALUATION_CALENDAR",
+        "A-VWAP:UNSUPPORTED_MISSING_OR_IMMATURE_EVALUATION_PATTERN"
+      ],
+      "requires": [
+        "owner-approved frozen RI policy and matched incumbent",
+        "independent reviewer and ex-ante time/data registration",
+        "untouched corpus manifest, grants and cutoff",
+        "matched continuous policy accounts, all origin dispositions and independent numeric review"
+      ]
+    }
+  },
+  "synchronized_observer": {
+    "status": "PUBLIC_OBSERVER_AND_ORIGINAL_COMPLETED_READER_PASS",
+    "source_tree": "a15646cbb9e628d12d56d3aeaba40b24d2625c87",
+    "route": "MODE4_PER_FOLD_CAUSAL",
+    "input_role": "SYNTHETIC_DEVELOPMENT",
+    "folds": 6,
+    "actual_observer_evaluations": 32,
+    "observer_failures": 0,
+    "observer_account_scope": "independent_reset_counterfactual_diagnostics",
+    "final_account_scope": "existing_continuous_stitched_target_account",
+    "report_sha256": "dc9bdd9bd5c79604d5451aec14e92e6a5b97eee307c5e09f528a68031ab1a1aa",
+    "execution_role": "EXISTING_MODE4_ACTIVE_CONTROL",
+    "cutoff_ns": 1651190401073229882,
+    "warm_denied_access": true,
+    "revision_sha256": {
+      "bf3dfc7350a8085913d7fb57610c51158c811c008c645e4fffe61ad4a7112fa0": "b3b1f150aafdd2689e979f25920ba3e1c2c00e23e7680068dba1328d3af45332",
+      "81a8471f8a0302fb6a9c9d563f4ce98b7f0253a8a9631422c9f815f7124696df": "67551323f2767de98064daa7a8c8ea83424d22acba57efbedbc07ec1012e81c6",
+      "52151f79774117bcedf4a44068fa5d1cd05d60c07d58c413a950032786bae116": "4f457467c5385b1063a60b65dc52555c6dfb476c7aed9524a0944e549e01ed70",
+      "c6ed5357059682d2647a05743b3624eb66eca1dc22be121efc536ce123d66f84": "dd7ca8a8e79f671e3dcc037f5c341c6ce49258404c569d4511f57fe7543c2e4b",
+      "b22fd06fe5d9a04aeb01b1d06670d9e2c20c885abc3006d00f0bac028415c17e": "f3bd0f2871dd9d24a766bd2fc4aae5d377a00c7d1289e0bc200a11acabf82dfa",
+      "2fdc53b0665fd89e01a6f0ffaa19528275b5297739f2095e9d0eaebac416f86f": "3f66ed8d134230f51e4f4e811d7fc99a75d62321fdf4eea0e493f59dbb6c6d4e"
+    }
+  },
+  "parallel_exit": {
+    "primary": "12daf013974ba9f49ea85214fdbcf184f56b6e9c",
+    "detached": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+    "handoff_sha256": {
+      "docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": "c84534a1fbe87008c3bff61cfb9ae70a5cf4b1297c668fabfcb713c413eccb40",
+      "docs/upgrades/q121-16/NATIVE_MARGIN_RISK_SCOPE_REPORT.md": "d1569c10210862f20d2fd1e6f5641cba4a538797a24f01df73b84425c27ea542",
+      "docs/upgrades/q121-16/POOLED_CROSS_HEDGE_REPORT.md": "f27bb2d7cdfc29e66ee89e2c7885efa12a55d25255c7fd8115789f3d2a6b04a8"
+    },
+    "plan_hunks": [
+      "@@ -35956 +35956 @@ legacy replay, original science versions and all failure/negative evidence stay.",
+      "@@ -57356,0 +57357,13 @@ commit; revert only that new optimization through approved flags/artifact select"
+    ],
+    "shared_contracts": [
+      "unified plan",
+      "physical risk/ledger facts",
+      "observer and retained candidate provenance"
+    ],
+    "primary_followup": "Q121 /37 pooled margin local candidate; terminal custody pending",
+    "inspected_branch": "RI follows accepted Q121 base for later adoption"
+  },
+  "commands": {
+    "staged-source-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "upgrade/private/ri/RI-12/synchronized-checkpoint-01/attempt-001/stage_sync.py"
+      ],
+      "exit_code": 1,
+      "sha256": "8303cdb33dbdad8ee8de53ac8b7e82ad191b8f93fdad0c1e7ec3fe5d2fccf5e5",
+      "wall_seconds": 2.75,
+      "max_rss_kib": 35448
+    },
+    "staged-source-v2": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "upgrade/private/ri/RI-12/synchronized-checkpoint-01/attempt-001/stage_sync.py"
+      ],
+      "exit_code": 0,
+      "sha256": "c2c56a4203116d8a523e4d0ee165f627563f4b39c79b49b326cc4dd62f4cdd88",
+      "wall_seconds": 8.53,
+      "max_rss_kib": 35416
+    },
+    "integrated-source-v1": {
+      "argv": [
+        "bash",
+        "-c",
+        "\ncd \"$1\" && shift && exec \"$@\"\n",
+        "ri",
+        "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/synchronized-checkpoint-01/attempt-001/scratch/integrated",
+        "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/../../../.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/synchronized-checkpoint-01/attempt-001/scratch/pytest-source",
+        "--deselect=tests/diagnostics/test_completed_research_reporting.py::test_current_endpoint_and_result_accessors_match_reviewed_q121_source",
+        "tests/diagnostics",
+        "tests/apf_q12114/test_research_dossier.py",
+        "tests/apf_q12114/test_regime_comparison.py",
+        "tests/apf_q12114/test_regime_allocation.py",
+        "tests/apf_q12114/test_regime_dossier.py",
+        "tests/apf_q12114/test_joint_replay.py",
+        "tests/apf_q12114/test_risk_sizing_qualification.py",
+        "tests/apf_q12114/test_bridge.py",
+        "tests/apf_q12113/test_returns.py",
+        "tests/apf_q12113/test_sources.py",
+        "tests/apf_q12113/test_consumer_wrappers.py",
+        "tests/contracts/test_q121_information_vintages.py",
+        "tests/q12116/test_controller_graph.py",
+        "tests/q12116/test_controller_history.py",
+        "tests/q12116/test_controller_score_state.py",
+        "tests/q12116/test_financial_action_order_authority.py"
+      ],
+      "exit_code": 0,
+      "sha256": "30cdf14309a416b8aeb1f5a4de928d5a8c92034e0aa211f62ba3c556189e4ab5",
+      "wall_seconds": 71.58,
+      "max_rss_kib": 267060
+    },
+    "build-integrated-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "upgrade/private/ri/RI-12/synchronized-checkpoint-01/attempt-001/package_and_consume.py",
+        "build"
+      ],
+      "exit_code": 0,
+      "sha256": "803ae6eb6256d0b9b107faf64fdbd873821d4f5dd418415a3801353da9e9d0b6",
+      "wall_seconds": 6.96,
+      "max_rss_kib": 34908
+    },
+    "direct-installed-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "upgrade/private/ri/RI-12/synchronized-checkpoint-01/attempt-001/package_and_consume.py",
+        "wheel"
+      ],
+      "exit_code": 0,
+      "sha256": "12024043d63a0950b9741ccecbdf62e4f664dec7e077425e29c6831c97631922",
+      "wall_seconds": 6.42,
+      "max_rss_kib": 174920
+    },
+    "rebuilt-installed-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "upgrade/private/ri/RI-12/synchronized-checkpoint-01/attempt-001/package_and_consume.py",
+        "sdist-wheel"
+      ],
+      "exit_code": 0,
+      "sha256": "607029d71242f7af2f11fb52cead4961b805498b513c7b51150002644ddbfc7c",
+      "wall_seconds": 6.71,
+      "max_rss_kib": 174688
+    },
+    "external-receipts-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "upgrade/private/ri/RI-12/synchronized-checkpoint-01/attempt-001/retained_sources.py"
+      ],
+      "exit_code": 1,
+      "sha256": "c4b13b90e1f3bcd8e3cc125ed71f048fa6d85531f56ff36ea2c4d0b34664cbd6",
+      "wall_seconds": 1.44,
+      "max_rss_kib": 129688
+    },
+    "exact-accessors-v1": {
+      "argv": [
+        "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/../../../.venv/bin/python",
+        "-B",
+        "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/synchronized-checkpoint-01/attempt-001/verify_accessors.py"
+      ],
+      "exit_code": 0,
+      "sha256": "a83d330b415d73be0d4b1fa00a2de23904747ed47cccbdd1b56e18686769807f",
+      "wall_seconds": 0.26,
+      "max_rss_kib": 40020
+    },
+    "external-receipts-v2": {
+      "argv": [
+        "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/../../../.venv/bin/python",
+        "-B",
+        "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/synchronized-checkpoint-01/attempt-001/retained_sources.py"
+      ],
+      "exit_code": 0,
+      "sha256": "79562697cfe24541d736e13f0129ba5cebc915cf9af193990c929a689d6e6f06",
+      "wall_seconds": 1.43,
+      "max_rss_kib": 130792
+    },
+    "synchronized-observer-v1": {
+      "argv": [
+        "bash",
+        "-c",
+        "\ncd \"$1\" && shift && exec \"$@\"\n",
+        "ri",
+        "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/synchronized-checkpoint-01/attempt-001/scratch/integrated",
+        "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/../../../.venv/bin/python",
+        "-B",
+        "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/synchronized-checkpoint-01/attempt-001/synchronized_observer.py"
+      ],
+      "exit_code": 0,
+      "sha256": "0dfe3ed8f7bc315d9d946c09990f62af7cf80b5419d881b794ffc6fd9e4cfccb",
+      "wall_seconds": 15.06,
+      "max_rss_kib": 349048
+    },
+    "native-pair-wheel-v1": {
+      "argv": [
+        "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/../../../.venv/bin/python",
+        "-I",
+        "-S",
+        "-B",
+        "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/synchronized-checkpoint-01/attempt-001/native_pair.py",
+        "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/synchronized-checkpoint-01/attempt-001/scratch/site-wheel",
+        "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/../../../.venv/lib/python3.12/site-packages",
+        "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/../../../.maturin/q121-16-8/attempt-002/native-margin-pool-36",
+        "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/synchronized-checkpoint-01/attempt-001/retained-control",
+        "wheel"
+      ],
+      "exit_code": 0,
+      "sha256": "32022b22ccb2d3499aa71b814df24abed2fb706e570765a491edfa7777234614",
+      "wall_seconds": 3.69,
+      "max_rss_kib": 186864
+    },
+    "native-pair-sdist-v1": {
+      "argv": [
+        "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/../../../.venv/bin/python",
+        "-I",
+        "-S",
+        "-B",
+        "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/synchronized-checkpoint-01/attempt-001/native_pair.py",
+        "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/synchronized-checkpoint-01/attempt-001/scratch/site-sdist-wheel",
+        "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/../../../.venv/lib/python3.12/site-packages",
+        "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/../../../.maturin/q121-16-8/attempt-002/native-margin-pool-36",
+        "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/synchronized-checkpoint-01/attempt-001/retained-control",
+        "sdist-wheel"
+      ],
+      "exit_code": 0,
+      "sha256": "848a4b9859ce8f6a59f87a1799b19071c44e31d1554278f4f49ae7ce6fab66cd",
+      "wall_seconds": 3.16,
+      "max_rss_kib": 185304
+    },
+    "retain-candidate-v1": {
+      "argv": [
+        "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/../../../.venv/bin/python",
+        "-B",
+        "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/synchronized-checkpoint-01/attempt-001/retain_candidate.py"
+      ],
+      "exit_code": 0,
+      "sha256": "7e4a8f9535afe557c5e68114b875901e7d660fe6f621b9f0d84f1afdf05fdfe8",
+      "wall_seconds": 0.58,
+      "max_rss_kib": 16476
+    },
+    "docs-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "tools/check_docs_links.py",
+        "--check-anchors",
+        "--file",
+        "docs/upgrades/ri/ri-followup-synchronized-checkpoint.md",
+        "--file",
+        "upgrade/implement.md"
+      ],
+      "exit_code": 0,
+      "sha256": "3a8896100cf42d006555b82245ec2726cbd53ad0ca628166a1640a8aff47b110",
+      "wall_seconds": 1.35,
+      "max_rss_kib": 37048
+    }
+  },
+  "publication_delta": {
+    "path": "docs/upgrades/ri/ri-followup-synchronized-checkpoint.md",
+    "before": "2d47f39fc2b1d96cfbcba0980e0ebf6421f17be86a91b8daf2cbae32d9b2f51e",
+    "after": "406f0309308b33b6d9c52ca7a4e9fcc887142251d4133f3df3ab460c5a59c149",
+    "change": "Use the Q121 handoff link available on both worktrees."
+  },
+  "custody": {
+    "event": "CUSTODY",
+    "status": "PASS",
+    "utc": "2026-11-28T08:16:46.920591+00:00",
+    "before": {
+      "bytes": 7179227136,
+      "inodes": 5596165
+    },
+    "after": {
+      "bytes": 7490277376,
+      "inodes": 5611214
+    },
+    "observed_free_bytes": 311050240,
+    "allocated_scratch_bytes": 311046144,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 235,
+    "reviewed_process_entries": 173,
+    "retained_bytes": 9610482
+  },
+  "custody_sha256": "c34158e6223078023a040d5d686645b535aeff077672794d94f74e0d8154c87a"
+}

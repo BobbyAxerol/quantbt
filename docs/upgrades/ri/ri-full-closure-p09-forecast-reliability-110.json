@@ -1,0 +1,172 @@
+{
+  "checkout_scratch_remaining": 0,
+  "cleanup": {
+    "after": {
+      "bytes": 16777216,
+      "inodes": 4095
+    },
+    "before": {
+      "bytes": 15859712,
+      "inodes": 3878
+    },
+    "command_status": 0,
+    "host_processes": 173,
+    "protected_digests": {
+      "src/quantbt/diagnostics/decisions/report.py": "1ab40a02142ddf2756f7b8fcd9c5250ce2a0a91786f5e4591cd3397c1420dac4",
+      "src/quantbt/diagnostics/regime_forecast.py": "9501e187bb4a573bbe8942920eeb54cdad32e9d60713d74e6d5f88c445f2584e",
+      "tests/diagnostics/test_quick_preflight.py": "1b2df9adadf693fc458c4874ccf4d603b2f89a702218f8af63592b98b5b59582",
+      "tests/diagnostics/test_regime_forecast.py": "743a9084a357d05b573eda59d088a01a05a8fe0f8a04a75b54ce8889b36fefda",
+      "tests/diagnostics/test_regime_percentile.py": "55eb62b3e3c003cd3bc282251c42eed5fb2bd95da690e33e0491806c8d0d611c",
+      "tests/diagnostics/test_regime_provider_vintages.py": "046ba5e49e987c448e37ac2fffe53c59ac1ae748ef27d9686349e25794b6b9c3",
+      "tests/diagnostics/test_regime_response_study.py": "a9e6c69b7f48ea6379f3e9553d29f7c714acd3d3ae7fd953a382adb0c4115401",
+      "tests/diagnostics/test_ri_closure_controls.py": "182b02a7303e45a7cbcd4713a66fd5d620d62d8b44ad3f08d3fb97bf2f74d97c",
+      "upgrade/private/ri/RI-12/full-closure-p09/forecast-reliability-110/admission.md": "99d133c1d169338749022469b4b80fcc2067cc478f2dd829bb0293a4cd490e2e",
+      "upgrade/private/ri/RI-12/full-closure-p09/forecast-reliability-110/baseline-4096.log": "2c55de8a13af9dfeff160378471406f59d50cd08ea4c12064c7a43705d1214fe",
+      "upgrade/private/ri/RI-12/full-closure-p09/forecast-reliability-110/baseline-512.log": "eabd0bead55d2bde88b768ce1b1e9e5575cdda274f683106febbbd31ca3e2c55",
+      "upgrade/private/ri/RI-12/full-closure-p09/forecast-reliability-110/candidate-4096.log": "f38ff79eda23ee29cf17e031aa6534bdca3e0563901aa38d2e124f4c9bc94bd4",
+      "upgrade/private/ri/RI-12/full-closure-p09/forecast-reliability-110/candidate-512.log": "ec1b0b8e8d811247b7d8e980f63e7d7af6940a6fc3b90ea999c360402c4fafee",
+      "upgrade/private/ri/RI-12/full-closure-p09/forecast-reliability-110/cleanup.py": "608afde02f08a9c75509bbb983b8219cd9397778e5bc69724ca86a5b07ebd10a",
+      "upgrade/private/ri/RI-12/full-closure-p09/forecast-reliability-110/focused.log": "75f4f53a6a137609a27594996e8e12ee52c64a7300b0ccf375881062719f7c4e",
+      "upgrade/private/ri/RI-12/full-closure-p09/forecast-reliability-110/focused.xml": "bd027ea3af909aa6a7d2c33f46a8bc3b75327a0dfacbd5c96618af8a956256bf",
+      "upgrade/private/ri/RI-12/full-closure-p09/forecast-reliability-110/measure.py": "f4dfcfdd83f14c5dfd82ff32f7ab9de9ebb804524b5ece154fa14e7e42a030f6",
+      "upgrade/private/ri/RI-12/full-closure-p09/forecast-reliability-110/mount.log": "abff52f12654156a4c932dfbe90de180b67f76319c5f1b2a591c58e61f47ea25",
+      "upgrade/private/ri/RI-12/full-closure-p09/forecast-reliability-110/mount.sh": "c06b218193c51f84b055d490c6e2aaf3d24fdc504a5c013fd8f86d8aa11aad4e",
+      "upgrade/private/ri/RI-12/full-closure-p09/forecast-reliability-110/preflight-first.log": "5ea8c5301155cd3e8431d36670531287f48bdf643ca8f9b85819d0c18c4ed975",
+      "upgrade/private/ri/RI-12/full-closure-p09/forecast-reliability-110/preimage.py": "d7def35da36d9b1bc46a81461a4af9be17acf9fa6f12c7d98a2d28f78279a6f3",
+      "upgrade/private/ri/RI-12/full-closure-p09/forecast-reliability-110/public-parity.log": "fba9c7c334125b7577991e386d0e08bcc1d1fe388076a91d015c7695f8173815",
+      "upgrade/private/ri/RI-12/full-closure-p09/forecast-reliability-110/public-parity.py": "6b9259ae676c79d31e1b84cbc5edfdee119c9410372ce08b39b4518a21d2b312",
+      "upgrade/private/ri/RI-12/full-closure-p09/forecast-reliability-110/source-pins.json": "0bfaf1a3edd280f5ad99c7818c7264e643ca1ceaea1c024e468fe53e163a6871"
+    },
+    "recovered_tmpfs_bytes": 917504,
+    "removed": [
+      "numba-cache",
+      "oracle",
+      "pytest",
+      "tmp"
+    ]
+  },
+  "initial_preflight_failure": "Free-inode command used incompatible df options and was corrected before baseline",
+  "measurements": [
+    {
+      "baseline": {
+        "classes": 32,
+        "elapsed_seconds": 0.02433239296078682,
+        "input_sha256": "a796f12c6104e52f4904e1204273a1e8bc669cb48fc85bd2727b637de99557a2",
+        "payload_bytes": 24511,
+        "peak_rss_KiB": 177976,
+        "peak_traced_bytes": 1123256,
+        "rows": 512,
+        "sha256": "c319a10624c9d2e410e1f6da94553272eba016ff13bcb92bc8c6f2a7445a639f",
+        "source_sha256": "d7def35da36d9b1bc46a81461a4af9be17acf9fa6f12c7d98a2d28f78279a6f3",
+        "wall_seconds": 5.07
+      },
+      "byte_parity": true,
+      "candidate": {
+        "classes": 32,
+        "elapsed_seconds": 0.022441804874688387,
+        "input_sha256": "a796f12c6104e52f4904e1204273a1e8bc669cb48fc85bd2727b637de99557a2",
+        "payload_bytes": 24511,
+        "peak_rss_KiB": 179020,
+        "peak_traced_bytes": 79208,
+        "rows": 512,
+        "sha256": "c319a10624c9d2e410e1f6da94553272eba016ff13bcb92bc8c6f2a7445a639f",
+        "source_sha256": "9501e187bb4a573bbe8942920eeb54cdad32e9d60713d74e6d5f88c445f2584e",
+        "wall_seconds": 5.19
+      },
+      "reduction_percent_traced_peak": 92.95
+    },
+    {
+      "baseline": {
+        "classes": 32,
+        "elapsed_seconds": 0.26555944001302123,
+        "input_sha256": "7bfd93868ab1ed62dd3242a4d786dc832b93e7090cbdc838a2d8ea7ae67483d4",
+        "payload_bytes": 24611,
+        "peak_rss_KiB": 203012,
+        "peak_traced_bytes": 8537028,
+        "rows": 4096,
+        "sha256": "e494dd6f6c45a350b880955d5ffed470fc1fd54046b392ccac2c634c39f55e15",
+        "source_sha256": "d7def35da36d9b1bc46a81461a4af9be17acf9fa6f12c7d98a2d28f78279a6f3",
+        "wall_seconds": 7.17
+      },
+      "byte_parity": true,
+      "candidate": {
+        "classes": 32,
+        "elapsed_seconds": 0.16676675993949175,
+        "input_sha256": "7bfd93868ab1ed62dd3242a4d786dc832b93e7090cbdc838a2d8ea7ae67483d4",
+        "payload_bytes": 24611,
+        "peak_rss_KiB": 194256,
+        "peak_traced_bytes": 195460,
+        "rows": 4096,
+        "sha256": "e494dd6f6c45a350b880955d5ffed470fc1fd54046b392ccac2c634c39f55e15",
+        "source_sha256": "9501e187bb4a573bbe8942920eeb54cdad32e9d60713d74e6d5f88c445f2584e",
+        "wall_seconds": 6.59
+      },
+      "reduction_percent_traced_peak": 97.71
+    }
+  ],
+  "oma_at_exit": "11e7aa8bdeb445478dd6c7498da34fd9e1814d3e",
+  "plan_steps": [
+    41,
+    45
+  ],
+  "public_parity_resource": {
+    "peak_rss_KiB": 181828,
+    "wall_seconds": 5.55
+  },
+  "public_report_parity": {
+    "bin_edges": {
+      "bytes": 3799,
+      "cutoff_ns": 60,
+      "exact_max_bytes": 3799,
+      "one_byte_below": "forecast report byte budget exceeded",
+      "paired": 4,
+      "sha256": "8a2d074bd8c0bba92bec093b50d905dd184d96c7f12b849d557df1185197e833",
+      "status": "MATCHED_DEVELOPMENT_FORECAST_SCORES"
+    },
+    "mature": {
+      "bytes": 3672,
+      "cutoff_ns": 60,
+      "exact_max_bytes": 3672,
+      "one_byte_below": "forecast report byte budget exceeded",
+      "paired": 3,
+      "sha256": "b3cb3f11935429267d7b8236cc9a61614328b939f05f797f718a1e54fbc3f4c0",
+      "status": "MATCHED_DEVELOPMENT_FORECAST_SCORES"
+    },
+    "partially_mature": {
+      "bytes": 1798,
+      "cutoff_ns": 22,
+      "exact_max_bytes": 1798,
+      "one_byte_below": "forecast report byte budget exceeded",
+      "paired": 1,
+      "sha256": "3b78701773501be243621c75f8d277093a37c26e80f023e20ae3e50404e74d73",
+      "status": "INSUFFICIENT_PAIRED_SUPPORT"
+    }
+  },
+  "q121_terminal_at_admission": "ec558eaa43bf092ff3f4e4d45c54a99893506428",
+  "q121_terminal_at_exit": "2627438ead2dd4daf1f91e1528f0783f0bc944e0",
+  "ri_preimage": "91b584bfb9f11ab99861588ba0f184c425f80b16",
+  "scope": {
+    "builds": 0,
+    "financial_dispatches": 0,
+    "holdout_looks": 0,
+    "installed_candidate": "remains to be verified on eligible composed source",
+    "optimizer_executions": 0,
+    "original_evidence_reads": 0,
+    "performance_claim": "deterministic source fixture, _summarize traced allocation"
+  },
+  "status": "SCOPED_FORECAST_RELIABILITY_SOURCE_PASS",
+  "tests": {
+    "junit_sha256": "bd027ea3af909aa6a7d2c33f46a8bc3b75327a0dfacbd5c96618af8a956256bf",
+    "peak_rss_KiB": 192484,
+    "source": 60,
+    "suites": [
+      "tests.diagnostics.test_quick_preflight",
+      "tests.diagnostics.test_regime_forecast",
+      "tests.diagnostics.test_regime_percentile",
+      "tests.diagnostics.test_regime_provider_vintages",
+      "tests.diagnostics.test_regime_response_study",
+      "tests.diagnostics.test_ri_closure_controls"
+    ],
+    "wall_seconds": 7.05
+  }
+}

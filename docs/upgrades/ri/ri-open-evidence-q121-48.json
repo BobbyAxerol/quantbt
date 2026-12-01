@@ -1,0 +1,113 @@
+{
+  "schema": "quantbt.ri.open_originals_check.v1",
+  "status": "REVIEW_COMPLETE_GATES_OPEN",
+  "baseline": {
+    "ri": "3b9b914367caf8f28f53c2cb6b953a2f19612b50",
+    "q121": "170a59831d996d248edbf7f4f7bc715a3c8c3cf9",
+    "terminal_sha256": "e64e9d42d92555bf128eb4c904259b0d2a66bf38a44a382de1952e6398d4338f"
+  },
+  "evidence": {
+    "current_original_members": 210,
+    "book_count": 39,
+    "physical_fills": 38,
+    "restores": 18,
+    "terminal_observation": {
+      "actual_fee": 0.9500000000000001,
+      "actual_fill_count": 1,
+      "liquidation_bar_local": 2,
+      "liquidation_bar_source": 4,
+      "net_asset_value": 0,
+      "output_outcome_status": "unavailable"
+    },
+    "original_coverage_receipts": [
+      "docs/upgrades/ri/ri-mode5-continuous-readback.json",
+      "docs/upgrades/ri/ri-apf-multi-size.json",
+      "docs/upgrades/ri/ri-quick-headless.json"
+    ],
+    "coverage_counts": {
+      "SCOPED_EVIDENCE_FULL_GATE_OPEN": 113,
+      "OPEN_NO_QUALIFIED_RECEIPT": 91,
+      "UPSTREAM_OR_BASELINE_ONLY": 12
+    },
+    "missing_inherited_paths": 15988,
+    "changed_inherited_paths": 3,
+    "empty_holdout_bindings": [
+      "evaluation_manifest_id",
+      "evaluation_source_sha256",
+      "covered_utc_interval",
+      "registered_origins",
+      "cutoff_utc",
+      "untouched_attestation_id",
+      "current_grant_id",
+      "permitted_development_manifests_and_eligible_revisions",
+      "independent_reviewer",
+      "reviewer_admission_id"
+    ],
+    "untouched_outcomes_read": 0,
+    "looks_booked": 0,
+    "pilots_pending": 6
+  },
+  "open_gates": {
+    "native_completed_outcomes": "Original /48 liquidation book preserves no closing fill; require an eligible outcome authority and an exact RI population.",
+    "joint_replay": "Need a matched same-capital slot-policy/campaign roster and original resource feedback across all registered arms.",
+    "portfolio_risk": "Require physically observed risk series bound to the same comparison scope, clocks and covered sizes.",
+    "independent": "Additional trusted data/review binding is needed for the existing frozen rule.",
+    "inherited": "Exact original guide and workstation evidence remain custodial dependencies.",
+    "release": "Requires full approved integrated tuple, evidence and performance/usability gates."
+  },
+  "custody": {
+    "reviewed_original_members": 210,
+    "protected_paths": 249,
+    "before": {
+      "bytes": 5946892288,
+      "inodes": 5578611
+    },
+    "after": {
+      "bytes": 5946888192,
+      "inodes": 5578610
+    },
+    "observed_free_bytes": -4096,
+    "cleanup_inventory": [],
+    "remaining_scratch_bytes": 0
+  },
+  "admission": {
+    "schema": "quantbt.ri.open_originals_admission.v1",
+    "utc": "2026-11-28T14:36:41.788374+00:00",
+    "ri": "3b9b914367caf8f28f53c2cb6b953a2f19612b50",
+    "q121": "170a59831d996d248edbf7f4f7bc715a3c8c3cf9",
+    "purpose": "Cold reconsideration of exact original custody, liquidation and slot acceptance dependencies",
+    "before": {
+      "bytes": 5946892288,
+      "inodes": 5578611
+    },
+    "incremental_disk_bytes": 16777216,
+    "reserve_bytes": 5368709120,
+    "workers": 1,
+    "timeout_seconds": 240,
+    "cleanup_inventory": [],
+    "financial_accounts": 0,
+    "independent_reads": 0,
+    "q121_handoff": "231ba5e46cb91e80d43b80bfee4f3a27d9a6038b783ff848376466fac908ae3e",
+    "q121_dirt": [
+      " M rust/crates/quantbt-engine/src/account/carry/orders/risk/live_v2.rs",
+      " M rust/native_event/src/feedback_financial.rs",
+      " M rust/native_event/src/feedback_financial/stream.rs",
+      " M rust/native_event/src/financial_output.rs",
+      " M rust/native_event/src/financial_replay.rs",
+      " M rust/native_event/src/financial_transport.rs",
+      " M src/quantbt/core/financial_transport.py",
+      " M upgrade/implement.md",
+      "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+    ],
+    "ri_dirt": [
+      " M upgrade/implement.md"
+    ],
+    "shared": [
+      "unified plan disjoint hunks",
+      "native source/result coordinates are producer-owned",
+      "APF slot execution remains outside the qualified absolute-clock control"
+    ]
+  },
+  "log_sha256": "059b1c9e9cb8aa05207025d9c378627789bd1cace1ce68588c1e504819dfbcf4",
+  "protected_inventory_sha256": "cd836e2490ca8b64fb24c9400a89ad82d925bec4651ad1395f1ce2c3b79bc858"
+}

@@ -1,0 +1,180 @@
+{
+  "schema": "quantbt.ri.phase9.apf_partial_block_budget.v1",
+  "status": "LOCAL_SOURCE_INDEX_BUDGET_AND_PARITY_QUALIFIED",
+  "ri_base": "90b0f64e2fcf6190d0f8b46426ad78007b466007",
+  "q121": "c66928d48f149fa8768cfea95fdf9b2355d38597",
+  "resource_budget": {
+    "workers": 1,
+    "max_rss_mib": 512,
+    "command_seconds": 180,
+    "incremental_disk_mib": 12,
+    "retained_disk_mib": 4,
+    "reserve_gib": 5
+  },
+  "source": {
+    "module": "src/quantbt/diagnostics/apf/inference.py",
+    "baseline_sha256": "b896700ad01f9f3e4802fc46dc11affb6f681a04de23dec97d337a8033aef044",
+    "candidate_sha256": "5e9e7421ff3782031b950f600a6cf58914e8882ad519f32e0d55caaec9a363f1"
+  },
+  "baseline": {
+    "numpy": "2.2.6",
+    "seed": 731,
+    "draws": 8184,
+    "observations": 1025,
+    "block_size": 1024,
+    "initial_free_bytes": 5386125312,
+    "shape": [
+      8184,
+      1025
+    ],
+    "requested_index_bytes": 67108800,
+    "retained_index_bytes": 134086656,
+    "traced_live_bytes": 134087838,
+    "traced_peak_bytes": 134360014,
+    "elapsed_seconds": 0.20851386990398169,
+    "indices_sha256": "676bd70a4b74325ee0ee1c9e66a14165efd38dbf02f808702789c7988c21398e",
+    "over_limit": "bootstrap index budget exceeds 64MiB; narrow the declared request",
+    "report_sha256": "70a40af17000653eb6e873acd3646bafa72884cc3617b6f26331e11963dffe1a",
+    "report_bytes": 2538750,
+    "report_identity": "70a40af17000653eb6e873acd3646bafa72884cc3617b6f26331e11963dffe1a",
+    "report_status": "VALID"
+  },
+  "candidate": {
+    "numpy": "2.2.6",
+    "seed": 731,
+    "draws": 8184,
+    "observations": 1025,
+    "block_size": 1024,
+    "initial_free_bytes": 5381517312,
+    "shape": [
+      8184,
+      1025
+    ],
+    "requested_index_bytes": 67108800,
+    "retained_index_bytes": 67108800,
+    "traced_live_bytes": 67109942,
+    "traced_peak_bytes": 67447910,
+    "elapsed_seconds": 0.08447089930996299,
+    "indices_sha256": "676bd70a4b74325ee0ee1c9e66a14165efd38dbf02f808702789c7988c21398e",
+    "over_limit": "bootstrap index budget exceeds 64MiB; narrow the declared request",
+    "report_sha256": "70a40af17000653eb6e873acd3646bafa72884cc3617b6f26331e11963dffe1a",
+    "report_bytes": 2538750,
+    "report_identity": "70a40af17000653eb6e873acd3646bafa72884cc3617b6f26331e11963dffe1a",
+    "report_status": "VALID"
+  },
+  "parity": {
+    "index_bytes": true,
+    "public_report_bytes": true,
+    "over_limit_refusal": true
+  },
+  "tests": {
+    "excluded_from_repeat": "test_report_is_immutable_and_export_tables_reconcile",
+    "initial_failed": 1,
+    "missing_optional_dependency": "pyarrow",
+    "passed": 27,
+    "peak_rss_kib": 242216,
+    "seconds": 66.51
+  },
+  "cleanup": {
+    "after": {
+      "bytes": 5377216512,
+      "inodes": 5635225
+    },
+    "allocated_scratch_bytes": 1032192,
+    "before": {
+      "bytes": 5376180224,
+      "inodes": 5635114
+    },
+    "observed_free_bytes_change": 1036288,
+    "remaining_scratch_bytes": 0,
+    "removed_entries": 110,
+    "reviewed_processes": 173,
+    "verified_pins": 18
+  },
+  "retained": {
+    "upgrade/local/ri-v1.2/src/quantbt/diagnostics/apf/inference.py": {
+      "bytes": 4821,
+      "sha256": "5e9e7421ff3782031b950f600a6cf58914e8882ad519f32e0d55caaec9a363f1"
+    },
+    "upgrade/local/ri-v1.2/tests/apf_q12114/test_boundaries.py": {
+      "bytes": 5927,
+      "sha256": "6f6e2cb4a5f354aab22fb85b551dc2b4ce06d169203d37ef89bb1a41e0f581de"
+    },
+    "upgrade/local/ri-v1.2/tests/apf_q12114/test_regime_cohort_audit.py": {
+      "bytes": 13561,
+      "sha256": "5cdc65e872a849a9e59e42d5aac0aa332b43a203a99406ddfdc2ae4125b2f87b"
+    },
+    "upgrade/local/ri-v1.2/tests/apf_q12114/test_research.py": {
+      "bytes": 8179,
+      "sha256": "3a45da513e7dbdb932c3a58d34a15683f070218c5a643d7296784fc38670a06d"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/apf-bootstrap-indices-94/admission-plan.patch": {
+      "bytes": 1668,
+      "sha256": "81fa209b18dfedebb3b3a0517b2784bb0b189042021850c2c5396cc6096f4279"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/apf-bootstrap-indices-94/close.py": {
+      "bytes": 5455,
+      "sha256": "b9cc4b3d06315413259cbd94a7468eec54bf9498853c9f97b19363c0c6c18c47"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/apf-bootstrap-indices-94/logs/baseline-repeat.log": {
+      "bytes": 733,
+      "sha256": "ffe61fb7d7fb065aedbea1a1fec281bd7d435fa84826a0a65199c65af7dd50f5"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/apf-bootstrap-indices-94/logs/baseline.log": {
+      "bytes": 363,
+      "sha256": "b540c8439de1c42653e573ef5935852b12846352c5a3849be461d0f862877bf6"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/apf-bootstrap-indices-94/logs/candidate.log": {
+      "bytes": 730,
+      "sha256": "6082bf5c4dc7e789080795a5e935d07cfec9d7f730abfb881cc9171ce5380ded"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/apf-bootstrap-indices-94/logs/source-tests-repeat.log": {
+      "bytes": 146,
+      "sha256": "eb2835f14d99bc86debdbd55828aa373190899ac5f3c78128f6d4b23d40098b5"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/apf-bootstrap-indices-94/logs/source-tests.log": {
+      "bytes": 2921,
+      "sha256": "0f8fc633f1256fa02e356b93e80408a810a73d8177e558aa94ab7e218eaef16a"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/apf-bootstrap-indices-94/measure.py": {
+      "bytes": 2825,
+      "sha256": "6e478a19d7b2ebab8ef2b63874a72598ac8374bf542778277febaf6f9e682d83"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/apf-bootstrap-indices-94/publish.py": {
+      "bytes": 5108,
+      "sha256": "0a2375fa3f0637a8b1573891caad5c02644ecd6c29bdb040cd2d8e256fb79898"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/apf-bootstrap-indices-94/retained/apf-source-repeat.xml": {
+      "bytes": 4107,
+      "sha256": "9ff625e3988507353026f903a4ccf111d5ac27e958c63aed846b23c889a62c11"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/apf-bootstrap-indices-94/retained/apf-source.xml": {
+      "bytes": 6803,
+      "sha256": "5b035cd3878aff0b658d9da3a71e79a27b0e8a6db6441d51b547c0cb31a8478b"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/apf-bootstrap-indices-94/retained/baseline-measure.json": {
+      "bytes": 762,
+      "sha256": "a6db458ebf105ff9192bd0038c455bab68f4b5dfbf87d6f8e7f9332fcdfd1fdb"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/apf-bootstrap-indices-94/retained/baseline-report.json": {
+      "bytes": 2538750,
+      "sha256": "70a40af17000653eb6e873acd3646bafa72884cc3617b6f26331e11963dffe1a"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/apf-bootstrap-indices-94/retained/candidate-measure.json": {
+      "bytes": 759,
+      "sha256": "b14b5d6eb9aaeb8800b1bfb61d9bcadd91868c678e33ed3008a7f21ba2489b23"
+    }
+  },
+  "custody_receipt": {
+    "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/apf-bootstrap-indices-94/retained/custody.json",
+    "sha256": "3b8f82fd6a90f66976694f6d6cf041fe7f8e2557936ee33ff478f240f1699583"
+  },
+  "approval": {
+    "installed_rerun": false,
+    "native": false,
+    "new_financial_research": 0,
+    "optimizer": 0,
+    "holdout": 0,
+    "ci_merge_release": false
+  }
+}

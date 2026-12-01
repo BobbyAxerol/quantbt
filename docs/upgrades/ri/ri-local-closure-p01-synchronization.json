@@ -1,0 +1,220 @@
+{
+  "schema": "quantbt.ri.local_closure_phase.v1",
+  "phase": 1,
+  "status": "SCOPED_COMPLETE",
+  "recorded_at": "2026-11-29T00:00:07.606503+00:00",
+  "steps": [
+    {
+      "step": 1,
+      "status": "SCOPED_PASS",
+      "observed": "Authenticated three Q121 owner terminals and their original, core and native artifact hashes."
+    },
+    {
+      "step": 2,
+      "status": "SCOPED_PASS",
+      "observed": "Compared base-to-owner and base-to-RI paths, FinancialActionPlanV6, receipt collector, risk/FX clock consumers and the in-flight action admission edit."
+    },
+    {
+      "step": 3,
+      "status": "SCOPED_PASS",
+      "observed": "Verified isolated tree composition, both parents, exact source blobs, source pack restoration and patch-separated unified plan."
+    },
+    {
+      "step": 4,
+      "status": "SCOPED_PASS",
+      "observed": "Rechecked funding, restore, FX and expiry receipts with no replay plus 33 affected RI read-side and boundary tests."
+    },
+    {
+      "step": 5,
+      "status": "SCOPED_PASS",
+      "observed": "Pinned source and limitations, authoritatively assigned open scope and published cleanup."
+    }
+  ],
+  "baseline": {
+    "ri": "36747228af5b9806e58bf8c6e50be715173ea2d9",
+    "q121": "17de49b0671299d3251870f2e08dacf0bbf745b6",
+    "source": "1ca4fbd83cb3ac1c24b830b83dd1c2e34d0d257f",
+    "tree": "3e018a31d93185e497198f727e0f81a586df1047",
+    "checkpoints": {
+      "63": {
+        "receipt": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/physical-action-product-funding-63/exit-custody.json",
+        "commit": "bffc2988203d21b0a988f0073b5e65ea86d09e98",
+        "result": "/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/physical_action_product_funding_result.json",
+        "core": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/physical-action-product-funding-63/producer-v2/core-artifacts.json",
+        "native": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/physical-action-product-funding-63/native31-wheel.json",
+        "full_inherited_custody_passed": false
+      },
+      "64": {
+        "receipt": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/physical-action-product-restore-64/exit-custody.json",
+        "commit": "e5bd652e9d5078c6436ed31de07080cfeb1f5c45",
+        "result": "/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/physical_action_product_restore_result.json",
+        "core": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/physical-action-product-funding-63/producer-v2/core-artifacts.json",
+        "native": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/physical-action-product-funding-63/native31-wheel.json",
+        "full_inherited_custody_passed": false
+      },
+      "65": {
+        "receipt": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/physical-action-expiry-only-65/exit-custody.json",
+        "commit": "17de49b0671299d3251870f2e08dacf0bbf745b6",
+        "result": "/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/physical_action_expiry_receipts_result.json",
+        "core": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/physical-action-expiry-only-65/producer/core-artifacts.json",
+        "native": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/physical-action-product-funding-63/native31-wheel.json",
+        "full_inherited_custody_passed": false
+      }
+    },
+    "pack": {
+      "sha256": "7e010bd468b98526a7303a2b5947bb70acfd7cea5fd6af935899c6a335124b90",
+      "bytes": 1408004,
+      "candidate_commit": "1ca4fbd83cb3ac1c24b830b83dd1c2e34d0d257f",
+      "candidate_tree": "3e018a31d93185e497198f727e0f81a586df1047",
+      "exact_parents": [
+        "17de49b0671299d3251870f2e08dacf0bbf745b6",
+        "36747228af5b9806e58bf8c6e50be715173ea2d9"
+      ]
+    },
+    "pins": 816
+  },
+  "overlap": {
+    "shared_tracked": [
+      "upgrade/implement.md"
+    ],
+    "integration_order": [
+      "Q121 producer",
+      "RI read side"
+    ],
+    "q121_in_flight": [
+      "M src/quantbt/core/financial_action_plan.py",
+      "?? tests/q12116/test_physical_action_expiry_admission.py"
+    ],
+    "shared_contracts": [
+      "FinancialActionPlanV6",
+      "collect_action_receipts",
+      "risk_observation_capability",
+      "owner receipt dispatch time",
+      "historical FX",
+      "native funding posting vs entitlement",
+      "APF stage evidence"
+    ]
+  },
+  "verification": {
+    "reader_tests": 33,
+    "owner": {
+      "status": "PASS",
+      "financial_replays": 0,
+      "independently_checked_expiry_settlement": 20,
+      "independently_checked_alpha_cash": 1335,
+      "money": {
+        "cross": {
+          "funding_reported": 14,
+          "fx_owner_clocks": [
+            29,
+            33
+          ],
+          "restored_suffix_fills": 0,
+          "restored_suffix_callbacks": [
+            31,
+            33
+          ],
+          "expiry_only_at_29": 135,
+          "expiry_only_at_35": 39
+        },
+        "isolated": {
+          "funding_reported": 14,
+          "fx_owner_clocks": [
+            29,
+            33
+          ],
+          "restored_suffix_fills": 0,
+          "restored_suffix_callbacks": [
+            31,
+            33
+          ],
+          "expiry_only_at_29": 135,
+          "expiry_only_at_35": 39
+        }
+      },
+      "retained_book_hashes": 141,
+      "q121_owner_scope": "Recorded ordinary linear futures, physical owners, explicit receipts and cutoff."
+    },
+    "tests": {
+      "path": "upgrade/private/ri/RI-12/closure-local-p01/attempt-001/retained-control/reader-tests.xml",
+      "sha256": "bd7573d85bb372e3c4bf355204ffd85b76e8d39e4cbd1cedef91642d90be4fc7"
+    },
+    "readback": {
+      "path": "upgrade/private/ri/RI-12/closure-local-p01/attempt-001/retained-control/owner-readback.json",
+      "sha256": "0fcbd798a4b59a9a5e26e7ab1373f7a2afe6593bd57b48c8c7c346490c679201"
+    },
+    "synchronization": {
+      "path": "upgrade/private/ri/RI-12/closure-local-p01/attempt-001/retained-control/synchronization.json",
+      "sha256": "1b0ff0060d48a3ea9db17d4c8dc4da3c7a7caa51574e3a5edf701742a2feaba0"
+    },
+    "admission": {
+      "path": "upgrade/private/ri/RI-12/closure-local-p01/attempt-001/admission.json",
+      "sha256": "b902129a3b840ae72ffbafc15717419e483b900d0b743d936dcfdda5b02ecd83"
+    },
+    "exact_test_origins": {
+      "path": "upgrade/private/ri/RI-12/closure-local-p01/attempt-001/retained-control/test-origin-pins.json",
+      "sha256": "28fa355d40632495ead0305eedf27c1e4eb731c895972f7d9bfd45763bedd0c0"
+    },
+    "failures": [
+      {
+        "path": "upgrade/private/ri/RI-12/closure-local-p01/attempt-001/logs/source.log",
+        "sha256": "ee7faf3a9eb2652584b5ee721b1ca51e03533b3197615bc0a1fb5cc2562cfaf7"
+      },
+      {
+        "path": "upgrade/private/ri/RI-12/closure-local-p01/attempt-001/logs/owner-readback.log",
+        "sha256": "2fd8c733917b577edf4e155c58f2cfa65f63ab50b10f9b002762d44f75ff5b4f"
+      }
+    ]
+  },
+  "cleanup": {
+    "receipt": {
+      "path": "upgrade/private/ri/RI-12/closure-local-p01/attempt-001/custody.json",
+      "sha256": "b9c44608aeb99b11686b0c0c2c4a73c4417d4e5e27d82f5703ffb78305f59d96"
+    },
+    "status": "PASS",
+    "protected_paths": 213,
+    "before": {
+      "bytes": 5381025792,
+      "inodes": 5558041
+    },
+    "after": {
+      "bytes": 5399719936,
+      "inodes": 5559524
+    },
+    "observed_free_bytes": 18694144,
+    "remaining_scratch_bytes": 0
+  },
+  "technical_debt": [
+    {
+      "owner": "RI-12",
+      "item": "Current integrated wheel and rollback qualification carries to phase 4."
+    }
+  ],
+  "gaps": [
+    {
+      "owner": "Q121 and RI-09/10",
+      "item": "General expiry-only ingress, imported ownership and matched account, exposure and slot evidence need separate source support."
+    },
+    {
+      "owner": "Q121 and original custodians",
+      "item": "15988 missing and three changed originals remain open."
+    }
+  ],
+  "approval": {
+    "further_local": false,
+    "next_phase": 2,
+    "separate": [
+      "new access",
+      "holdout",
+      "financial replay",
+      "optimizer",
+      "CI",
+      "merge",
+      "release"
+    ]
+  },
+  "admission_plan_patch": {
+    "path": "upgrade/private/ri/RI-12/closure-local-p01/attempt-001/retained-control/plan-admission.patch",
+    "sha256": "355224241a5847b888687ca2a29e3a2a465573fef92fe8f6b3b09b157cb7d498"
+  }
+}

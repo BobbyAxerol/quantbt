@@ -1,0 +1,443 @@
+{
+  "candidate": "22fee830292475bbb6714efe1b95c0ff3b655981",
+  "changed": {
+    "src/quantbt/diagnostics/regime_vintages.py": [
+      "eea6eb9f56c7ab0d396e3ef75dcd58d406a0d91ac8e848f4f434878511b04f69",
+      "8e0ed31df4391c17d81d404fd92654c7a7f7a7b9612393d823da39cbe80bb7d8"
+    ]
+  },
+  "cleanup": {
+    "build": {
+      "direct": {
+        "after": {
+          "bytes": 6442450944,
+          "inodes": 1274046
+        },
+        "before": {
+          "bytes": 6418563072,
+          "inodes": 1272266
+        },
+        "checked_host_processes": 178,
+        "observed_tmpfs_reclaimed": 23887872,
+        "phase": "direct",
+        "remaining_paths": [],
+        "removed": [
+          "git-objects",
+          "source",
+          "backend-tmp"
+        ],
+        "verified_hashes": 30
+      },
+      "rebuilt": {
+        "after": {
+          "bytes": 6442450944,
+          "inodes": 1274046
+        },
+        "before": {
+          "bytes": 6420385792,
+          "inodes": 1272290
+        },
+        "checked_host_processes": 178,
+        "observed_tmpfs_reclaimed": 22065152,
+        "phase": "rebuilt",
+        "remaining_paths": [],
+        "removed": [
+          "sdist",
+          "backend-tmp"
+        ],
+        "verified_hashes": 34
+      },
+      "sdist": {
+        "after": {
+          "bytes": 6442450944,
+          "inodes": 1274046
+        },
+        "before": {
+          "bytes": 6429442048,
+          "inodes": 1273137
+        },
+        "checked_host_processes": 184,
+        "observed_tmpfs_reclaimed": 13008896,
+        "phase": "package",
+        "remaining_paths": [],
+        "removed": [
+          "git-objects",
+          "source",
+          "backend-tmp"
+        ],
+        "verified_hashes": 26
+      }
+    },
+    "durable_after": {
+      "bytes": 14646620160,
+      "inodes": 5639830
+    },
+    "durable_before": {
+      "bytes": 14646624256,
+      "inodes": 5639830
+    },
+    "mounts_inactive": true,
+    "observed_tmpfs_reclaimed": 121323520,
+    "pins": {
+      "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p03-namespace-identity-work-121.json": "a9b5cb14b3dcbd8642465460adcc6b6c76848bdd544069bbe9c96856bd9cbb9f",
+      "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-imported-terminal-order-receipts-121.json": "8d97b961bc1a05f509d3b3e02f48445a66a0df3bd47bd66a8d076a6ba22a4d2c",
+      "upgrade/local/ri-v1.2/src/quantbt/diagnostics/regime_vintages.py": "8e0ed31df4391c17d81d404fd92654c7a7f7a7b9612393d823da39cbe80bb7d8",
+      "upgrade/local/ri-v1.2/tests/diagnostics/test_regime_provider_vintages.py": "f8ba060b395201006bb1bcc5be5c3b51f8dd1b9a2590e8650076ea6bc4f6ead7",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/admission.md": "59f94da01b567006f8b2fba59024872ddda3a03446568d0477eee206eaa7742e",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/baseline-small.json": "6cc98c9d3b9de2a42636ec903b67beb5b1581683b95f399079e1a20a1a96c3d1",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/cleanup.py": "eb49ed7b2484baed6f2017e4d9316d14e1374eaeef139c3066e2dba694738938",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/current-128.json": "44c265b54eab6b439d4e0eb922d9ff9534ebdf40a7f0c43ea9ac29e769286ff8",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/current-512.json": "9f96b736c15e2e933f1b04814da29ef4f372be0a040c3a1833060b2e29fc3b40",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/green-first.log": "86bc513db0d7d6a59004f2711825d2c836ff45e3e11c4a4f521e448ca87ddbf2",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/green-first.peak-kib": "d5a512d0f680bd76b4b3d97eeff440062c32cea2ac5871ec9634c68a55bce7d4",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/green-first.xml": "60d5998281f165d3d014cbd8b825e4b7865536413cc009d1662f023e49a04502",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/green.log": "73197c770a08edd95c1cad39266aa4fc13a37357a10fc2fbfc721dffc0653831",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/green.peak-kib": "d3c4d54f5eb23166b9a33eb65a974987275dbf48e753fae28b8f41709b74e1d3",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/green.xml": "81c854a875593949a2a80037519bcf5fb37a34c0196cb4883e73a9e3b20cde8c",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/measure.py": "79ba604b31d7546ba7abb53b3ef07646d2699a96cc3ab7d10de95afc3eace098",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/prior-128.json": "7c874a5a8a97310266727ac2b4b405451b2aea09a53cd863d5b891bb2a30e421",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/prior-512.json": "05873c149172118c8e5797274ba3e2ad42bc239d8db92ee9727edc7bc1d6a51b",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/red.log": "055da3b06764a4a13c737170fe384168d80359d66fb7325b651c1c1c29b5895d",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/red.xml": "f36a8b0c8056e7d21851615edda3d56a9089209fee43bfadc6889f199dc3ccb5",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-175-static-imported-terminal-order-receipts-121/retained-control/synchronization.json": "a313fb3f323cc90a83af16640946b12f7ab243f97f2eee853ec2efd08c31f975",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-175-static-imported-terminal-order-receipts-121/verified.json": "4b135fcd0f4fbd66f327545597e2842484e51ba05a95a93805c6e5def192af8b",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-178-reader-imported-terminal-order-receipts-121/retained-control/direct.json": "4579f410413afa7037393027dc2d38863116a5b840ad9e5a97fc6d2c4c37ec92",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-178-reader-imported-terminal-order-receipts-121/retained-control/rebuilt.json": "dae3570ade66e80dc6a7ed8dc3b3f3a30344533869c8e5cd691a3587a73c1f76",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-178-reader-imported-terminal-order-receipts-121/retained-control/restore.json": "4804fa456e1f4db61872141cac144820616038d3f1818eea8313b5692056edec",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-178-reader-imported-terminal-order-receipts-121/retained-control/source.json": "da7444ca16ac3febc2d996f4f02e45d704f87676422b94af2c3ad76831acdeeb",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-180-static-namespace-identity-121/admission.json": "dd2db790a2033a71e649e3277ef6c41268ee9e3742fa8669e3bb8b975e2954da",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-180-static-namespace-identity-121/admission.md": "1973cb34172752e432dde83381822a2ba30511edaa3dc9be252729df88fb1dd2",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-180-static-namespace-identity-121/check-composed-links.py": "0563320cff0acb89b50a1b597641943c59fa3a931db9391387f9993d7b783227",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-180-static-namespace-identity-121/journal.jsonl": "7f3859c7a22c10138a2bfad7feef13594291550667083b8e2531186c47c2a994",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-180-static-namespace-identity-121/logs/links.log": "b0c7d6f52783fca6c804de17a98ca13eedc42490213097a353133bec2555e312",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-180-static-namespace-identity-121/logs/pack.log": "bca0971605162f7fda014b22944c146ee4a5c71dd3fdbdacf747b001e7a03eef",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-180-static-namespace-identity-121/logs/sync.log": "78d3e4382ac44b32624873eef7d96ee8f92272a054f7784d23ead67b4ef61607",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-180-static-namespace-identity-121/mount.sh": "b74441788359904c7f86c8961928ce2bdf5b05c42685ce78f6f38f8b67594612",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-180-static-namespace-identity-121/retain_candidate.py": "335f9ac72a8d47246211a0bdc453fa44e74af4ebc1073c8e0e6f4d7b5c10a869",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-180-static-namespace-identity-121/retained-control/candidate-parent-relative.pack": "55cc0df102c97e7582a7faf2e528cc3b6caa4ca4887f14ccaf249881381cbe34",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-180-static-namespace-identity-121/retained-control/candidate_pack.json": "f42f053cea0d7f7ae8d18ce91b298d2519ea5d2e5e5fb200b694445f746a9664",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-180-static-namespace-identity-121/retained-control/composed-links.json": "467c9065bc4107bfa5f4714c9e833f317477d084f9e1a08ece089aa6173614de",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-180-static-namespace-identity-121/retained-control/fixture-identities.json": "4b912b5e545809680d92f49f26849cb0e3600daf0c0ab92a131bf1fdb27ecfbb",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-180-static-namespace-identity-121/retained-control/mount.log": "853b15f770cb5d6b0889ba00027e59d27cc6909aca0080a9e966a3a75057d70a",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-180-static-namespace-identity-121/retained-control/package-source.json": "37bcee9381a9672666de195d3c8055835c824664fc4a9f24b6dc787dc38ea45a",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-180-static-namespace-identity-121/retained-control/retire-composition.json": "a317c1c854fb3c8dbfcf91be913fba3d9d3348e5f87c2610fc5dfffe8175b04d",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-180-static-namespace-identity-121/retained-control/synchronization.json": "37bcee9381a9672666de195d3c8055835c824664fc4a9f24b6dc787dc38ea45a",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-180-static-namespace-identity-121/retire.py": "461fcd33be76a2137be8f633f738adb052db12574a39cb56f5f06473ddef72d7",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-180-static-namespace-identity-121/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-180-static-namespace-identity-121/stage_sync.py": "57e845bd5d6f193b8ff5a6ed3b89d42874aa5456300f9ac06ed0b2d15fa41609",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-180-static-namespace-identity-121/static-exit.py": "36fed0af095eeca89a1e1a8af8d77c5e19d262bbbdb00aff27ca90fddfd5c3fa",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-180-static-namespace-identity-121/static.sh": "552afa73c7d76f00adaf302af4d9ef06c8d2ae0a6443f50c43edce471fb13c78",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-180-static-namespace-identity-121/verified.json": "411991a9b4bef7f91de985a512cbb96a36673a93c18e2e1bdc8ef533fdd64ce5",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-181-sdist-namespace-identity-121/admission.json": "9a87319f9c49fe2ed73bc4364fd89ca1f11da0cac887899a5323ad96dbe3c700",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-181-sdist-namespace-identity-121/admission.md": "2b56409a5b7420f92a40aa38dd95dde2bbca115716696351d484b2dbe0f8ec07",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-181-sdist-namespace-identity-121/artifacts/quantbt_engine-1.2.1.tar.gz": "587bab93a3258212070d41b72e791508d4182c015af1d1f8b78c7ed250175b08",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-181-sdist-namespace-identity-121/candidate-sdist.py": "9887c9ccb9e5f1ca6bc38d377bbda0119c8ab2e266f04ef7d28aeaee84f79d56",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-181-sdist-namespace-identity-121/journal.jsonl": "1aef325a551dcc4326f0567ebeb6be9dd2edd4ec54dc1103bac4b4b7ad7621cd",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-181-sdist-namespace-identity-121/logs/build.log": "d9b04607c6dd7f199b219df596da5a39647181d2c3e7966a9aaf8d049a85aaa4",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-181-sdist-namespace-identity-121/logs/restore.log": "a17897267e04a05476a4a6c176128957b06cbe5744c6f3fb74ea1f20fe57ed60",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-181-sdist-namespace-identity-121/mount.sh": "6046d3a7b4f8eedf82889d26f35eb5b00e097a77ec502f8b922885c443822b15",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-181-sdist-namespace-identity-121/package.sh": "1f3aa3e86bc7ae7637c0a6103646970884d7a09c265985d5f52c9a6fc61e2180",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-181-sdist-namespace-identity-121/retained-control/mount.log": "40a4b2c1ac521a95b66f92c64cb10e01547883b42b041493eabbadbe32077d2b",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-181-sdist-namespace-identity-121/retained-control/restored.json": "fbeb9a5140249f250fa5c80c05f4f73fc41d6c752375463bea5906438eae2292",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-181-sdist-namespace-identity-121/retained-control/retire-package.json": "89688b955880fac78a49b351b436353a617aced816ec385f16addafd1c927d0f",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-181-sdist-namespace-identity-121/retained-control/sdist.json": "861464156d5a49c77ebff4024ec5e8096dd0dd7c9c0ddd09d0d36eca5c95ba34",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-181-sdist-namespace-identity-121/retire.py": "f16db1122169c2d27b74b833d97482da6d1292860bd7d46857304ebb00df6156",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-181-sdist-namespace-identity-121/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-182-wheels-namespace-identity-121/admission.json": "0c3cd1bb4173cda20e809f09989978a1e54b3af930b0499a075284ff90a60823",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-182-wheels-namespace-identity-121/admission.md": "1225060d171c7438699fa2253550f780b0acbc495c545ed849bb71f72c94a273",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-182-wheels-namespace-identity-121/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl": "23216ca16f813c40268b1870cd935de03f6be72c0f0dec715e5ab17cba97a591",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-182-wheels-namespace-identity-121/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": "23216ca16f813c40268b1870cd935de03f6be72c0f0dec715e5ab17cba97a591",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-182-wheels-namespace-identity-121/candidate-sdist.py": "9887c9ccb9e5f1ca6bc38d377bbda0119c8ab2e266f04ef7d28aeaee84f79d56",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-182-wheels-namespace-identity-121/journal.jsonl": "565bdc421d41730ea7884eabb5406752fd3a4da9c22475e9597d2bad00517fe3",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-182-wheels-namespace-identity-121/logs/direct.log": "c673bd7e868383a1d2e0d3874151aca9a48ce1131fdaf89fcf4101c8ac0f63fd",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-182-wheels-namespace-identity-121/logs/rebuilt.log": "4698d53abd3e73ce767218ad9f3a7f3ddf359037b8f54fc5e9bd2adb07e71ded",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-182-wheels-namespace-identity-121/logs/restore.log": "d566ef21968d19e752506edb15fcc3d46fd9861a7810f76fbd20c43c672dcced",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-182-wheels-namespace-identity-121/mount.sh": "7da439bb6035927b59e90dfc1f56c6c53ab5f7b523d8196cfbf31d1c6728f4ff",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-182-wheels-namespace-identity-121/package.sh": "a16b0b80a326d64ec8dca4d7b2a84dc2f2acdcf1d0655ecebc9167ba08e3c11d",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-182-wheels-namespace-identity-121/retained-control/direct.json": "50f36ebf5485c451274b7393e46dfe55b6ad8b36ef35fb712c6f105c8c5f1eca",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-182-wheels-namespace-identity-121/retained-control/mount.log": "7055a863a275a2aa3108bdd9c9e0baecbdc8220590023504ce6f5f4764553d05",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-182-wheels-namespace-identity-121/retained-control/rebuilt.json": "27b8357323711f73e38afaa9486e59d2613cc8e69b9a5573e3ba07e4e677e034",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-182-wheels-namespace-identity-121/retained-control/restored.json": "fbeb9a5140249f250fa5c80c05f4f73fc41d6c752375463bea5906438eae2292",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-182-wheels-namespace-identity-121/retained-control/retire-direct.json": "ceab8b7a600c88fd44346e9e79684ca7c9cdcb0593a8e1b13563ef98c8ebf6c7",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-182-wheels-namespace-identity-121/retained-control/retire-rebuilt.json": "4fe0addf012c87a301e9aa99a1275f4d6fab28d1bed5d3e2de20097d05c70a51",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-182-wheels-namespace-identity-121/retire.py": "3d7604a137d60e46dd63cc533a7272243534dd51b445f7882cdfbd0fe49b1c0b",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-182-wheels-namespace-identity-121/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-182-wheels-namespace-identity-121/wheel.py": "3c5db3ca94fe8431f37fbda390d73483d3e1bdef0263c32d516d9c3e6aeb90d1",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/admission.json": "bcc4fa41abcfb84cebaa42d9b71284316149656e29a6781827bdfbdb3b2a6314",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/admission.md": "97998a6e79d65db5ad1916236fff2aabbd6fa0f733863a992a3f67635b3fdc9c",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/cleanup.py": "0495b771e01ab7c968d637ed6645a3f664864f53742906453a586a684ee1fe22",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/execute.sh": "209a0a219dedf82466021ee06a7a15cf71829ffa03fb2a3635248671358680b4",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/journal.jsonl": "36e0691eb46ed29e2f878497c0042074ee61a88473d9afeb7def45435f294df9",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/logs/direct.log": "7b4080c24c4dcc5f17869a5d02f7a7101b0e1756ffbf49533771724585a83326",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/logs/rebuilt.log": "59709b7fdecbd89340a912aa9af8e1045422b8f51899aea8a5c17e20c8802408",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/logs/restore.log": "f085548054c676d732f003f0af19655de94845d84ffd308b3f877fa3e143f9be",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/logs/source.log": "f95ac52bda9ad18590bd06d5fe4f451760fcfc5c04620336d498bbe555ada696",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/mount.sh": "85a74ee284666052909fde1510690df31c058086fac4b030aaa82425ca110828",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/probe.py": "08a46e15d4e72b14f6f94fa78711539e79f91955ca04b522e0df0ead016af6e2",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/restore.py": "417aaf8f900e5c4bae21cd8a235ab0289d561e82d2d26f82a247f0a9f216a439",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/retained-control/cleanup-direct.json": "95e2329a881dedf17e85d66354ab2f500a277649cf7079ef9d77913973ca78e1",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/retained-control/cleanup-rebuilt.json": "95f16668e0e8776d6fe69a67f82901a24844e3515bb20c2827eb3403b8c41843",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/retained-control/cleanup-source.json": "80d37e3d45d4694d3536254c1bed45eb5d579b0cb6c3f740635d2a397eb850f4",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/retained-control/cleanup-terminal.json": "37df21da005f3e5fb9da93d285b6cef6cdf9de0ce461e9211b8b9e2d45372e2b",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/retained-control/direct.json": "cf7b0378badbc860595735efa62a47f9d2aeed1c32228ef452e62c8bad19bb7d",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/retained-control/mount.log": "1162c40c5632d307cfda819ddb7aef4808a54bf29c8d4a5d3534dcab4d82c3c9",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/retained-control/readers-direct.xml": "3385109745336047fa84a9f83a00b4a96cce8387ce56bdb94979e9016aaa3bb5",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/retained-control/readers-rebuilt.xml": "37f3507d608a76184bc5bd7b929e78c6e84190da280511faba87c290d34140b5",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/retained-control/readers-source.xml": "06c5d01846782055a5adaf58c3f6409459180d916121518be6d8c93a4b7f8589",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/retained-control/rebuilt.json": "ccc5e58396bc1b34454f7cb0b79f792ab8d0f671fb277731940ab0289a8710af",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/retained-control/restore.json": "02228a95543c0f2376cead1c6ebd48d05605942fd7adf3a4942ebd4105e29d3c",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/retained-control/source.json": "06e29c9c1df092717962412b9f7fe45e6ecafc3e07cb3173c73a1c6bc090bc23",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/ri_reader_guard.py": "7186826918e2a57bfe50b57786df6020623a8d61040cdbc8f4f997f05bb3a767",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/sitecustomize.py": "e362b2bbc871860770ec441b89ceb504fbd82719df593a3d58470d9cb6a8c69b",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/test_campaign_residual.py": "cb35eaff787866404e667da4838db09cde4136617df39dce81a657e4d93870d7",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-namespace-identity-121/prepare-local-name-preimage.py": "cc7da9e5b367828b32167a37b1c64f8214e622e80f70635f13e54f23aa54afab",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-namespace-identity-121/prepare-local-name.log": "8517996fb56ea22159b443398182c4090cfbfbe95f5ac9d7caad4071a0d3ec5e",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-namespace-identity-121/prepare.py": "189485110d1e4f9484cf81d50896db3c5c4c9f669f88c674aba682a225eff4b4",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-namespace-identity-121/verification-admission.md": "d25933a8098ec5f1bd1576bbbe8cc9a352ed3b59487e8c8e20b50adbec1d4662",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-namespace-identity-121/verify.py": "facd56ad7a14e690cd1242220d38a7b2266499200467f1823c979d5551e3c8a9"
+    },
+    "readers": {
+      "direct": {
+        "after": {
+          "bytes": 6429110272,
+          "inodes": 1273094
+        },
+        "before": {
+          "bytes": 6410715136,
+          "inodes": 1270712
+        },
+        "host_processes": 185,
+        "observed_tmpfs_reclaimed": 18395136,
+        "removed": [
+          "child-origin",
+          "mpl",
+          "numba-cache",
+          "pytest",
+          "site"
+        ],
+        "verified_pins": 38
+      },
+      "rebuilt": {
+        "after": {
+          "bytes": 6429110272,
+          "inodes": 1273094
+        },
+        "before": {
+          "bytes": 6410715136,
+          "inodes": 1270712
+        },
+        "host_processes": 181,
+        "observed_tmpfs_reclaimed": 18395136,
+        "removed": [
+          "child-origin",
+          "mpl",
+          "numba-cache",
+          "pytest",
+          "site"
+        ],
+        "verified_pins": 42
+      },
+      "source": {
+        "after": {
+          "bytes": 6429110272,
+          "inodes": 1273094
+        },
+        "before": {
+          "bytes": 6421774336,
+          "inodes": 1271593
+        },
+        "host_processes": 178,
+        "observed_tmpfs_reclaimed": 7335936,
+        "removed": [
+          "child-origin",
+          "mpl",
+          "numba-cache",
+          "pytest"
+        ],
+        "verified_pins": 34
+      },
+      "terminal": {
+        "after": {
+          "bytes": 6442450944,
+          "inodes": 1274046
+        },
+        "before": {
+          "bytes": 6429110272,
+          "inodes": 1273094
+        },
+        "host_processes": 182,
+        "observed_tmpfs_reclaimed": 13340672,
+        "removed": [
+          "git-objects",
+          "source"
+        ],
+        "verified_pins": 43
+      }
+    },
+    "scratch": 0,
+    "static": {
+      "after": {
+        "bytes": 6442450944,
+        "inodes": 1274046
+      },
+      "before": {
+        "bytes": 6437556224,
+        "inodes": 1273991
+      },
+      "checked_host_processes": 173,
+      "observed_tmpfs_reclaimed": 4894720,
+      "phase": "composition",
+      "remaining_paths": [],
+      "removed": [
+        "git-index",
+        "git-objects",
+        "verify-candidate"
+      ],
+      "verified_hashes": 32
+    }
+  },
+  "distributions": {
+    "direct": {
+      "artifact": {
+        "bytes": 2586313,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-182-wheels-namespace-identity-121/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "23216ca16f813c40268b1870cd935de03f6be72c0f0dec715e5ab17cba97a591"
+      },
+      "backend_requirements": {
+        "setuptools": "82.0.1",
+        "wheel": "0.46.3"
+      },
+      "candidate": "22fee830292475bbb6714efe1b95c0ff3b655981",
+      "members": 829,
+      "record_rows": 834,
+      "role": "direct",
+      "sdist_sha256": "587bab93a3258212070d41b72e791508d4182c015af1d1f8b78c7ed250175b08",
+      "tree": "f6cde03715df89827b2dc0eaa40a1e9cb5ccda7d"
+    },
+    "rebuilt": {
+      "artifact": {
+        "bytes": 2586313,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-182-wheels-namespace-identity-121/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "23216ca16f813c40268b1870cd935de03f6be72c0f0dec715e5ab17cba97a591"
+      },
+      "backend_requirements": {
+        "setuptools": "82.0.1",
+        "wheel": "0.46.3"
+      },
+      "candidate": "22fee830292475bbb6714efe1b95c0ff3b655981",
+      "members": 829,
+      "record_rows": 834,
+      "role": "rebuilt",
+      "sdist_sha256": "587bab93a3258212070d41b72e791508d4182c015af1d1f8b78c7ed250175b08",
+      "tree": "f6cde03715df89827b2dc0eaa40a1e9cb5ccda7d"
+    },
+    "sdist": {
+      "added": [],
+      "artifact": {
+        "bytes": 2175864,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-181-sdist-namespace-identity-121/artifacts/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "587bab93a3258212070d41b72e791508d4182c015af1d1f8b78c7ed250175b08"
+      },
+      "backend": "setuptools 82.0.1 build_meta.build_sdist",
+      "candidate": "22fee830292475bbb6714efe1b95c0ff3b655981",
+      "metadata": {
+        "CHANGELOG.md": "839939257a3d51e3ebae3c86cd4b038073fa676b289fd55a98d541b33bcee4bf",
+        "LICENSE": "de4547bb06fe67e03ed7f367f0b35be5803d842814c672b3f42fd108b80c8dc1",
+        "MANIFEST.in": "fb2a92df196d3391a1fa99c22c745a2a864becdd7d571bf392e2703359bd72a3",
+        "README.md": "54abf256ff55d79092321659a3050381db597119c8eead37a6f929d67e145871",
+        "pyproject.toml": "53079d65a14039a2cf7c2cec65fea817146c6d4940f657b83f6016131b00d404"
+      },
+      "other_members": 12,
+      "package_members": 829,
+      "replaced": [
+        "src/quantbt/diagnostics/regime_vintages.py"
+      ]
+    }
+  },
+  "failure_preimages": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/red.log": "055da3b06764a4a13c737170fe384168d80359d66fb7325b651c1c1c29b5895d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p03/namespace-identity-work-121/red.xml": "f36a8b0c8056e7d21851615edda3d56a9089209fee43bfadc6889f199dc3ccb5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-namespace-identity-121/prepare-local-name-preimage.py": "cc7da9e5b367828b32167a37b1c64f8214e622e80f70635f13e54f23aa54afab",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/composition-package-namespace-identity-121/prepare-local-name.log": "8517996fb56ea22159b443398182c4090cfbfbe95f5ac9d7caad4071a0d3ec5e"
+  },
+  "fixture_files": 43,
+  "holdout_looks": 0,
+  "independent_outcome_reads": 0,
+  "links": {
+    "local_links": 5922,
+    "markdown_anchors": 1878
+  },
+  "namespace_identity_cases_per_role": 1,
+  "new_financial_executions": 0,
+  "new_restore_executions": 0,
+  "oma_at_exit": "6bcba74859995bf4c12afe1c1397c8965ccd26b9",
+  "pack_sha256": "55cc0df102c97e7582a7faf2e528cc3b6caa4ca4887f14ccaf249881381cbe34",
+  "parents": [
+    "c9c170f70bef623b7d05b4a371a40adc7bcb6dbe",
+    "865377dc3869ae90ee92b720f7b79242e069a35e"
+  ],
+  "prior_candidate": "99baa65a7c382f903588f499980e323f05f58687",
+  "prior_reader_cases_per_role": 224,
+  "q121": "c9c170f70bef623b7d05b4a371a40adc7bcb6dbe",
+  "q121_at_exit": "c9c170f70bef623b7d05b4a371a40adc7bcb6dbe",
+  "reader_cases_per_role": 225,
+  "replaced_fixture_files": 1,
+  "roles": {
+    "direct": {
+      "artifact": {
+        "bytes": 2586313,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-182-wheels-namespace-identity-121/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "23216ca16f813c40268b1870cd935de03f6be72c0f0dec715e5ab17cba97a591"
+      },
+      "cli_children": 3,
+      "junit_sha256": "3385109745336047fa84a9f83a00b4a96cce8387ce56bdb94979e9016aaa3bb5",
+      "origin_receipt": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/retained-control/direct.json",
+        "sha256": "cf7b0378badbc860595735efa62a47f9d2aeed1c32228ef452e62c8bad19bb7d"
+      },
+      "total": 225
+    },
+    "rebuilt": {
+      "artifact": {
+        "bytes": 2586313,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-182-wheels-namespace-identity-121/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "23216ca16f813c40268b1870cd935de03f6be72c0f0dec715e5ab17cba97a591"
+      },
+      "cli_children": 3,
+      "junit_sha256": "37f3507d608a76184bc5bd7b929e78c6e84190da280511faba87c290d34140b5",
+      "origin_receipt": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/retained-control/rebuilt.json",
+        "sha256": "ccc5e58396bc1b34454f7cb0b79f792ab8d0f671fb277731940ab0289a8710af"
+      },
+      "total": 225
+    },
+    "source": {
+      "artifact": null,
+      "cli_children": 3,
+      "junit_sha256": "06c5d01846782055a5adaf58c3f6409459180d916121518be6d8c93a4b7f8589",
+      "origin_receipt": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-183-reader-namespace-identity-121/retained-control/source.json",
+        "sha256": "06e29c9c1df092717962412b9f7fe45e6ecafc3e07cb3173c73a1c6bc090bc23"
+      },
+      "total": 225
+    }
+  },
+  "status": "SCOPED_121_NAMESPACE_IDENTITY_WORK_INSTALLED",
+  "tree": "f6cde03715df89827b2dc0eaa40a1e9cb5ccda7d",
+  "unchanged_native_evidence": {
+    "affected_producer_scope": 12,
+    "candidate": "99baa65a7c382f903588f499980e323f05f58687",
+    "carried_only": true,
+    "native_pairings": 12,
+    "new_ingress_invocations": 0,
+    "owner_guard": {
+      "native_mutations_exercised": 0,
+      "owner": "Q121",
+      "producer_runtime_guard": "commit_product_expiry_and_orders",
+      "route": "native_financial_module bare component",
+      "source": "src/quantbt/core/financial_replay.py"
+    },
+    "receipt_sha256": "8d97b961bc1a05f509d3b3e02f48445a66a0df3bd47bd66a8d076a6ba22a4d2c"
+  }
+}

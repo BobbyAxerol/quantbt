@@ -1,0 +1,434 @@
+{
+  "schema": "quantbt.ri.phase4.selected_interval_growth_source.v1",
+  "status": "SELECTED_INTERVAL_GROWTH_SOURCE_QUALIFIED_INSTALLED_RERUN_DUE",
+  "head": "44691e9f830cff74f9ab60cb0fe1f16cc3d7a75e",
+  "q121": "45817efba6ff64a4519d95c1b29617b57080420b",
+  "tests": {
+    "red": {
+      "total": 24,
+      "failed": 5
+    },
+    "source": {
+      "total": 94,
+      "failed": 0
+    }
+  },
+  "outputs": {
+    "known": {
+      "dossier_sha256": "32f9fa0df2218ea6da440d01212871aa107f48fabd80c6588eac4bc4f2c485ff",
+      "markdown_sha256": "4dc3af1de77739c27ebf938aa09c2ddb4b69187fddde14e4a9bd479b9ed3ee6d",
+      "view": {
+        "data_id": "4852f8a0f1ca509bc6b646d8316604d0ab8dc1da06ea9833f265969ac93582a3",
+        "data_ref": "/analysis/selected_interval_growth",
+        "output": "SELECTED_INTERVAL_GROWTH",
+        "reasons": [],
+        "status": "COMPLETE"
+      },
+      "growth": {
+        "basis": "CANONICAL_LOG_NET_RETURN",
+        "capital_boundaries": [],
+        "periods": 3,
+        "scope": "DESCRIPTIVE_SELECTED_INTERVALS",
+        "segments": [
+          {
+            "account": {
+              "compounded_growth": -0.03200000000000013,
+              "eligible_periods": 3,
+              "log_growth": -0.03252319170556017,
+              "periods": 3,
+              "reasons": []
+            },
+            "log_reconciliation": {
+              "residual": 0.0,
+              "rounding_tolerance": 6.938893903907228e-17,
+              "state_log_growth": -0.03252319170556017,
+              "status": "RECONCILED"
+            },
+            "segment_id": "s1",
+            "states": [
+              {
+                "compounded_growth": 0.20999999999999994,
+                "eligible_periods": 2,
+                "label": "A",
+                "log_growth": 0.19062035960864968,
+                "periods": 2,
+                "reasons": []
+              },
+              {
+                "compounded_growth": -0.20000000000000007,
+                "eligible_periods": 1,
+                "label": "B",
+                "log_growth": -0.22314355131420985,
+                "periods": 1,
+                "reasons": []
+              }
+            ]
+          }
+        ]
+      },
+      "account_max_drawdown": 0.20000000000000007,
+      "net_pnl": null
+    },
+    "unknown": {
+      "dossier_sha256": "1cae155a9b366bb60c8248583c5bbaf42bf13ae02a21cdaa88fa66b7d28e331e",
+      "markdown_sha256": "d9d3862fda3290a1f54d7a21954d9c2c42b121707b2f42ea143a8f12fb368518",
+      "view": {
+        "data_id": "ed449046c0c45e80b05b7d5a1213a986677279a568c2f48d5cce477a98add832",
+        "data_ref": "/analysis/selected_interval_growth",
+        "output": "SELECTED_INTERVAL_GROWTH",
+        "reasons": [],
+        "status": "COMPLETE"
+      },
+      "growth": {
+        "basis": "CANONICAL_LOG_NET_RETURN",
+        "capital_boundaries": [],
+        "periods": 3,
+        "scope": "DESCRIPTIVE_SELECTED_INTERVALS",
+        "segments": [
+          {
+            "account": {
+              "compounded_growth": -0.03200000000000013,
+              "eligible_periods": 3,
+              "log_growth": -0.03252319170556017,
+              "periods": 3,
+              "reasons": []
+            },
+            "log_reconciliation": {
+              "residual": 0.0,
+              "rounding_tolerance": 6.938893903907228e-17,
+              "state_log_growth": -0.03252319170556017,
+              "status": "RECONCILED"
+            },
+            "segment_id": "s1",
+            "states": [
+              {
+                "compounded_growth": 0.20999999999999994,
+                "eligible_periods": 2,
+                "label": "A",
+                "log_growth": 0.19062035960864968,
+                "periods": 2,
+                "reasons": []
+              },
+              {
+                "compounded_growth": -0.20000000000000007,
+                "eligible_periods": 1,
+                "label": "UNKNOWN",
+                "log_growth": -0.22314355131420985,
+                "periods": 1,
+                "reasons": []
+              }
+            ]
+          }
+        ]
+      },
+      "account_max_drawdown": 0.20000000000000007,
+      "net_pnl": null
+    },
+    "terminal": {
+      "dossier_sha256": "cfb7d6459c16c9d5e49cdc967f11d6b5cf39b08f02ec56d7232140857a0a4fcf",
+      "markdown_sha256": "59e014b3e4ee84f8467eee1a250aec19c72a4d5b3115594572d8913895144be2",
+      "view": {
+        "data_id": "d6f9c9e2d022d207e27c770e2ae76bd3e8d97582206472ff263d28488e228c4f",
+        "data_ref": "/analysis/selected_interval_growth",
+        "output": "SELECTED_INTERVAL_GROWTH",
+        "reasons": [
+          "NONPOSITIVE_CAPITAL_CONTINUATION",
+          "NONPOSITIVE_GROSS_RETURN"
+        ],
+        "status": "PARTIAL"
+      },
+      "growth": {
+        "basis": "CANONICAL_LOG_NET_RETURN",
+        "capital_boundaries": [],
+        "periods": 4,
+        "scope": "DESCRIPTIVE_SELECTED_INTERVALS",
+        "segments": [
+          {
+            "account": {
+              "compounded_growth": null,
+              "eligible_periods": 2,
+              "log_growth": null,
+              "periods": 4,
+              "reasons": [
+                "NONPOSITIVE_CAPITAL_CONTINUATION",
+                "NONPOSITIVE_GROSS_RETURN"
+              ]
+            },
+            "log_reconciliation": {
+              "residual": null,
+              "rounding_tolerance": null,
+              "state_log_growth": null,
+              "status": "UNAVAILABLE"
+            },
+            "segment_id": "s1",
+            "states": [
+              {
+                "compounded_growth": 0.10000000000000009,
+                "eligible_periods": 1,
+                "label": "A",
+                "log_growth": 0.09531017980432493,
+                "periods": 1,
+                "reasons": []
+              },
+              {
+                "compounded_growth": null,
+                "eligible_periods": 1,
+                "label": "B",
+                "log_growth": null,
+                "periods": 2,
+                "reasons": [
+                  "NONPOSITIVE_GROSS_RETURN"
+                ]
+              },
+              {
+                "compounded_growth": null,
+                "eligible_periods": 0,
+                "label": "C",
+                "log_growth": null,
+                "periods": 1,
+                "reasons": [
+                  "NONPOSITIVE_CAPITAL_CONTINUATION"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "account_max_drawdown": 1.0,
+      "net_pnl": -100.0
+    },
+    "stale_fx": {
+      "dossier_sha256": "58aab508563b6eb7ed5370c215d3dfacb3bbaeb6341e92955c350a49cfea31d1",
+      "markdown_sha256": "f791346f282bf1c379d102a283eceecbf25a96c0abfc665f97685dbed6c494ca",
+      "view": {
+        "data_id": "ce8125fc3f1d8f86dde601d1c4bf060359b9e8b7345bfc827f5c90515cb4b112",
+        "data_ref": "/analysis/selected_interval_growth",
+        "output": "SELECTED_INTERVAL_GROWTH",
+        "reasons": [
+          "FX_MISSING_OR_STALE",
+          "UNIT_PATH_CONTINUITY_UNAVAILABLE"
+        ],
+        "status": "PARTIAL"
+      },
+      "growth": {
+        "basis": "CANONICAL_LOG_NET_RETURN",
+        "capital_boundaries": [],
+        "periods": 3,
+        "scope": "DESCRIPTIVE_SELECTED_INTERVALS",
+        "segments": [
+          {
+            "account": {
+              "compounded_growth": null,
+              "eligible_periods": 1,
+              "log_growth": null,
+              "periods": 3,
+              "reasons": [
+                "FX_MISSING_OR_STALE",
+                "UNIT_PATH_CONTINUITY_UNAVAILABLE"
+              ]
+            },
+            "log_reconciliation": {
+              "residual": null,
+              "rounding_tolerance": null,
+              "state_log_growth": null,
+              "status": "UNAVAILABLE"
+            },
+            "segment_id": "s1",
+            "states": [
+              {
+                "compounded_growth": 0.32000000000000006,
+                "eligible_periods": 1,
+                "label": "OBSERVED",
+                "log_growth": 0.27763173659827955,
+                "periods": 1,
+                "reasons": []
+              },
+              {
+                "compounded_growth": null,
+                "eligible_periods": 0,
+                "label": "STRESS",
+                "log_growth": null,
+                "periods": 2,
+                "reasons": [
+                  "FX_MISSING_OR_STALE",
+                  "UNIT_PATH_CONTINUITY_UNAVAILABLE"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "account_max_drawdown": 0.12,
+      "net_pnl": null
+    }
+  },
+  "fixtures": {
+    "tests/diagnostics/test_quick_dossier.py": {
+      "path": "upgrade/local/ri-v1.2/tests/diagnostics/test_quick_dossier.py",
+      "sha256": "b0433530654d61996d458a782d772a576396212c928f7be26f781919fb061725",
+      "bytes": 16078
+    },
+    "tests/diagnostics/test_quick_flow_fx.py": {
+      "path": "upgrade/local/ri-v1.2/tests/diagnostics/test_quick_flow_fx.py",
+      "sha256": "210872f0e9b345b33effc8a745c3971324bcaf89f5600691f3e2d1c87f964672",
+      "bytes": 14015
+    }
+  },
+  "source": {
+    "src/quantbt/diagnostics/quick_analysis.py": {
+      "path": "upgrade/local/ri-v1.2/src/quantbt/diagnostics/quick_analysis.py",
+      "sha256": "a0ef3838b218fcb987726ce8b5ffd6198b9d72686978dcd36c50c3e16f308c4e",
+      "bytes": 12227
+    },
+    "src/quantbt/diagnostics/quick_preflight.py": {
+      "path": "upgrade/local/ri-v1.2/src/quantbt/diagnostics/quick_preflight.py",
+      "sha256": "e1545bd802882c142df3498f2bac16f9f248d6b13f3b4ebea8f2cb5966c78397",
+      "bytes": 14751
+    },
+    "src/quantbt/diagnostics/quick_growth.py": {
+      "path": "upgrade/local/ri-v1.2/src/quantbt/diagnostics/quick_growth.py",
+      "sha256": "945d0663a52fc77b3fb34698179896b6ab53dd244986de4c8221a10b17e9ed7b",
+      "bytes": 3305
+    },
+    "src/quantbt/diagnostics/quick_dossier.py": {
+      "path": "upgrade/local/ri-v1.2/src/quantbt/diagnostics/quick_dossier.py",
+      "sha256": "bbe47d49d632a8af59711dbc9f7a4645dc337b24e576e1e9ba2e23fb7386c167",
+      "bytes": 14978
+    }
+  },
+  "legacy_profiles": {
+    "flow.json": "ac7955e02c06d1de1e96741e5fd85c98486ccba265dcc703e8f4cae623a3095d",
+    "fx.json": "76efc4165e21d43af16d660c411e1b79b9320178612b87056e761ccff6c7af6c",
+    "recap.json": "c8ea0732b81b5534ff202ab46a8ddcf0a4734576e81f0e64ece84e6ad225889d"
+  },
+  "financial_and_optimizer_executions": 0,
+  "holdout_looks": 0,
+  "cleanup": {
+    "remaining_scratch_bytes": 0,
+    "verified_pins": 42,
+    "retired": 207,
+    "observed_bytes_returned": 1601536
+  },
+  "retained": {
+    "admission-plan.patch": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p04/selected-growth-96/admission-plan.patch",
+      "sha256": "e3985bec04afa491aacd0423ea76c55e54fa3f54bd87afbc9a9a9b687394ad2c",
+      "bytes": 1815
+    },
+    "cleanup.json": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p04/selected-growth-96/cleanup.json",
+      "sha256": "ff63d76f93c99e285341568b14c196dd78224fb90e6dfce54e59478fe4c6ebb5",
+      "bytes": 49827
+    },
+    "disk-entry.txt": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p04/selected-growth-96/disk-entry.txt",
+      "sha256": "211464d06255f5898137b4daed841ef560b579f12f7d11965779c6e9d492492e",
+      "bytes": 288
+    },
+    "fixture.patch": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p04/selected-growth-96/fixture.patch",
+      "sha256": "9e2585a192e678d9dba6b711e5c0921ccd85b9aafbdf6abf9decb037ff77656a",
+      "bytes": 6870
+    },
+    "initial-suite.txt": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p04/selected-growth-96/initial-suite.txt",
+      "sha256": "76bf6f2945c71370d8e1139102934bd900c53968bc62f654befca859806af4cb",
+      "bytes": 296
+    },
+    "logs/cleanup-first-stop.log": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p04/selected-growth-96/logs/cleanup-first-stop.log",
+      "sha256": "c9d2259422efa05a653a45f8f6e50210cd5aae416569d9b160de3c6c901d79e8",
+      "bytes": 175
+    },
+    "logs/green-profiles/flow.json": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p04/selected-growth-96/logs/green-profiles/flow.json",
+      "sha256": "ac7955e02c06d1de1e96741e5fd85c98486ccba265dcc703e8f4cae623a3095d",
+      "bytes": 13133
+    },
+    "logs/green-profiles/fx.json": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p04/selected-growth-96/logs/green-profiles/fx.json",
+      "sha256": "76efc4165e21d43af16d660c411e1b79b9320178612b87056e761ccff6c7af6c",
+      "bytes": 11725
+    },
+    "logs/green-profiles/recap.json": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p04/selected-growth-96/logs/green-profiles/recap.json",
+      "sha256": "c8ea0732b81b5534ff202ab46a8ddcf0a4734576e81f0e64ece84e6ad225889d",
+      "bytes": 18229
+    },
+    "logs/green.log": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p04/selected-growth-96/logs/green.log",
+      "sha256": "a3d5c941b205aba26ccf46c7c0c66f6b468982b47ca15c66bbb930e52d7daa41",
+      "bytes": 218
+    },
+    "logs/green.xml": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p04/selected-growth-96/logs/green.xml",
+      "sha256": "377d58a73adbafda63c3e9f9a43776299fda33112c609c7c40081742806c083f",
+      "bytes": 13951
+    },
+    "logs/oracle.log": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p04/selected-growth-96/logs/oracle.log",
+      "sha256": "3d53480f8fb6c32e905dbcf62493fb4b7be1696adac3f1939a1740b9d898a8a0",
+      "bytes": 37
+    },
+    "logs/red-profiles/flow.json": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p04/selected-growth-96/logs/red-profiles/flow.json",
+      "sha256": "ac7955e02c06d1de1e96741e5fd85c98486ccba265dcc703e8f4cae623a3095d",
+      "bytes": 13133
+    },
+    "logs/red-profiles/fx.json": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p04/selected-growth-96/logs/red-profiles/fx.json",
+      "sha256": "76efc4165e21d43af16d660c411e1b79b9320178612b87056e761ccff6c7af6c",
+      "bytes": 11725
+    },
+    "logs/red-profiles/recap.json": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p04/selected-growth-96/logs/red-profiles/recap.json",
+      "sha256": "c8ea0732b81b5534ff202ab46a8ddcf0a4734576e81f0e64ece84e6ad225889d",
+      "bytes": 18229
+    },
+    "logs/red.log": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p04/selected-growth-96/logs/red.log",
+      "sha256": "b5b6d813caffdf75650caf47096f68342de65f97713bbd32c981999220730ee2",
+      "bytes": 6776
+    },
+    "logs/red.xml": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p04/selected-growth-96/logs/red.xml",
+      "sha256": "3902239ddc4d003e1c8c443b89bbcf6e95c0c6d0a102fc0c2ab5a7c9e0b07753",
+      "bytes": 9865
+    },
+    "logs/roster-first-stop.log": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p04/selected-growth-96/logs/roster-first-stop.log",
+      "sha256": "bede76d629aebf86b5f468cb5e4297a7078c120cbd4ca0cb4943fec70eae2519",
+      "bytes": 173
+    },
+    "logs/roster-first-stop.xml": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p04/selected-growth-96/logs/roster-first-stop.xml",
+      "sha256": "9c574e8552c2804f41930f99216590a7cead471326744b3b973e38d6de646182",
+      "bytes": 231
+    },
+    "logs/selected-growth-oracles.json": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p04/selected-growth-96/logs/selected-growth-oracles.json",
+      "sha256": "296d3a3009d5104fd746d19e05c55ea7db3867d38d4778c8234a892e5cb655d8",
+      "bytes": 7672
+    },
+    "oracle.py": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p04/selected-growth-96/oracle.py",
+      "sha256": "fd80be05fd5aa5e540a0e95ed2a24030dae7a283d0cab72789acad57406bd77c",
+      "bytes": 1816
+    },
+    "retire-first.py": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p04/selected-growth-96/retire-first.py",
+      "sha256": "0b07f3d9d64b9bdc8bdedcf10505d850c50dcc43e5079a61a2770245bc6fd1a1",
+      "bytes": 4139
+    },
+    "retire.py": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p04/selected-growth-96/retire.py",
+      "sha256": "07a29986cff4346eadb5643b7148266526a37d5ede337533c4e0d173a04e1afd",
+      "bytes": 4361
+    },
+    "suite.txt": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p04/selected-growth-96/suite.txt",
+      "sha256": "7f159b9dfec2f2c24da1e1f019b2e7dcf563af8e6bf7d7fe94a98030332e4f35",
+      "bytes": 333
+    }
+  }
+}

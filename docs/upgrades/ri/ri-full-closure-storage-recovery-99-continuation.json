@@ -1,0 +1,197 @@
+{
+  "before": {
+    "bytes": 5367943168,
+    "inodes": 5641012
+  },
+  "after": {
+    "bytes": 5398728704,
+    "inodes": 5641023
+  },
+  "checked_host_processes": 170,
+  "observed_recovery_bytes": 30785536,
+  "custody_excluded": 539456,
+  "preflight_sha256": "b96a6072eadd6549fff822e0757c58000f80d2c4384a3abf2cde325558ee7073",
+  "peak_rss_bytes": 208420864,
+  "pairs": [
+    {
+      "direct": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-031-installed-modeled-frontier-93/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "rebuilt": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-031-installed-modeled-frontier-93/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "516261600905858da7b0f620e33b85e7f437480a78a00f4e8fe878c237489f4c",
+      "bytes": 2561214,
+      "released_st_blocks": 5008,
+      "original_inodes": [
+        1858915,
+        1860553
+      ],
+      "shared_inode": 1858915,
+      "receipts": {
+        "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-031-installed-modeled-frontier-93/retained-control/producer.json": "633a512cabdf8f79cf6c92470c4ac6b2a236a56da31ffaa15859494ee6138354"
+      }
+    },
+    {
+      "direct": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-029-installed-terminal-frontier-92/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "rebuilt": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-029-installed-terminal-frontier-92/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "d0470dcc8d0e3fdfd583c729cf3f5aa17cd427730548e1bffb5f497c31542a14",
+      "bytes": 2561042,
+      "released_st_blocks": 5008,
+      "original_inodes": [
+        1857710,
+        1860045
+      ],
+      "shared_inode": 1857710,
+      "receipts": {
+        "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-029-installed-terminal-frontier-92/retained-control/producer.json": "ce1805b67ad70797515f9f087fb40bac168bb6da8014099a202f6288d08e3a36"
+      }
+    },
+    {
+      "direct": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-027-installed-amendments-91/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "rebuilt": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-027-installed-amendments-91/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "104e5772d239559c5ddc03255f9d244c06873bc8d411c9dc41c853ea70a1da61",
+      "bytes": 2560993,
+      "released_st_blocks": 5016,
+      "original_inodes": [
+        1856836,
+        1859045
+      ],
+      "shared_inode": 1856836,
+      "receipts": {
+        "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-027-installed-amendments-91/retained-control/producer.json": "9a43ba72fd253fab5a9278af7e7caaab5e013e5644c22d77a693106ab51ce431"
+      }
+    },
+    {
+      "direct": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-025-recorded-revision-90/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "rebuilt": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-025-recorded-revision-90/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "6b7394a645cbeaab027079ee55fc77ac5df181cc3c9136fde5f7bdba9cbd44f7",
+      "bytes": 2560930,
+      "released_st_blocks": 5016,
+      "original_inodes": [
+        1856321,
+        1857665
+      ],
+      "shared_inode": 1856321,
+      "receipts": {
+        "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-025-recorded-revision-90/retained-control/producer.json": "217642eb0ecabb3509e5f3dd523650df7ff5876745e3fd73a6dbb4b1bf427f4b"
+      }
+    },
+    {
+      "direct": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-024-canonical-identity-88/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "rebuilt": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-024-canonical-identity-88/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "fd8fcf7d16f5beaad0fb66185e3f940830debad30c415b8200b1ba56054b9959",
+      "bytes": 2560858,
+      "released_st_blocks": 5016,
+      "original_inodes": [
+        1855857,
+        1856859
+      ],
+      "shared_inode": 1855857,
+      "receipts": {
+        "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-024-canonical-identity-88/retained-control/producer.json": "00ea81dfe96afb4bf6f88319892fe9d1c17e4d4eb0962ba2221807d547b5fc12"
+      }
+    },
+    {
+      "direct": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-022-installed-invalidated-fx-88/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "rebuilt": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-022-installed-invalidated-fx-88/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "e6c715f5c277140d7587858327c04cff660f9ddb5efdb85914b693507dc06bf4",
+      "bytes": 2560762,
+      "released_st_blocks": 5016,
+      "original_inodes": [
+        1855171,
+        1856249
+      ],
+      "shared_inode": 1855171,
+      "receipts": {
+        "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-022-installed-invalidated-fx-88/retained-control/producer.json": "70034b8f5783c4b1efa72c9562ad0b540687098b7861fb6ea5b7dd89d299b65e"
+      }
+    },
+    {
+      "direct": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-020-installed-risk-87/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "rebuilt": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-020-installed-risk-87/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "78a16785445308219bf5ecc160f7103b75f17b76834eb26b0fb0c8c6bf3ce5cd",
+      "bytes": 2560623,
+      "released_st_blocks": 5016,
+      "original_inodes": [
+        1854438,
+        1855785
+      ],
+      "shared_inode": 1854438,
+      "receipts": {
+        "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-020-installed-risk-87/retained-control/producer.json": "b5eb35db83b542e65679bcd1926b1cff3399a1fe53af2f398ce8746a7a12642d"
+      }
+    },
+    {
+      "direct": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-018-open-frontier-86/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "rebuilt": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-018-open-frontier-86/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "d35b4a9a3eb1efd8c7ed58c7be4caf716f6e60527abfaa2d30c50b07ab589d84",
+      "bytes": 2560021,
+      "released_st_blocks": 5016,
+      "original_inodes": [
+        1854041,
+        1855197
+      ],
+      "shared_inode": 1854041,
+      "receipts": {
+        "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-018-open-frontier-86/retained-control/producer.json": "d8286b5e7b527ffb284193a0769f9955bd10ea6265b8dee517b7d6571046700b"
+      }
+    },
+    {
+      "direct": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-017-fx-source-85/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "rebuilt": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-017-fx-source-85/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "75395648818ddd233fd53a732ad882453c727d3f9dd39cef98284c5a877bbadf",
+      "bytes": 2559874,
+      "released_st_blocks": 5008,
+      "original_inodes": [
+        1853631,
+        1854781
+      ],
+      "shared_inode": 1853631,
+      "receipts": {
+        "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-017-fx-source-85/retained-control/producer.json": "c0e9e44cb10cbe9a6af91c3732ce2a7133dc82aa6b490d3d26f770b616aa2244"
+      }
+    },
+    {
+      "direct": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-016-review-84/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "rebuilt": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-016-review-84/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "8a8c2dbba80cb43b5e943923e21e1aa65f4a46f2e5e521ea3784f09272385bea",
+      "bytes": 2559243,
+      "released_st_blocks": 5008,
+      "original_inodes": [
+        1853478,
+        1854323
+      ],
+      "shared_inode": 1853478,
+      "receipts": {
+        "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-016-review-84/retained-control/producer.json": "811c4b0dd7ecddf4a015ff52f981163e1d19f9c0412d839390d791e29ab6ff84"
+      }
+    },
+    {
+      "direct": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-015-mark-84/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "rebuilt": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-015-mark-84/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "4dbb42f21170a54be5e345604d15f9ab007a855621355568def4e3e259a81d96",
+      "bytes": 2559081,
+      "released_st_blocks": 5008,
+      "original_inodes": [
+        1853021,
+        1854132
+      ],
+      "shared_inode": 1853021,
+      "receipts": {
+        "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-015-mark-84/retained-control/producer.json": "f614143669e72026192ef74c097fe608a2fc25fe4a036234de69c27ed08634f3"
+      }
+    },
+    {
+      "direct": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-014-fx-83/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "rebuilt": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-014-fx-83/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "927f7e86ababce4d5ad5b3ffda1c8fc3633251db101db45df47d039d3e51df7e",
+      "bytes": 2558699,
+      "released_st_blocks": 5008,
+      "original_inodes": [
+        1853284,
+        1854203
+      ],
+      "shared_inode": 1853284,
+      "receipts": {
+        "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-014-fx-83/retained-control/producer.json": "577a74106b145b1bd63b64a2201fb92600a1610efe1d12a2b2b2d0d8f7463c18"
+      }
+    }
+  ]
+}

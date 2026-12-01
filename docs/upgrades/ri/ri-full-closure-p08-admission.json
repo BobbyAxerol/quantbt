@@ -1,0 +1,349 @@
+{
+  "schema": "quantbt.ri.full_closure_phase.v1",
+  "phase": 8,
+  "status": "PROPOSALS_READY_EXECUTION_GATES_OPEN",
+  "recorded_at": "2026-11-29T02:31:34.507420+00:00",
+  "baseline": {
+    "ri": "cdf42c39c48f72456cffe8f4e6cb9b972e5bffa4",
+    "q121": "d0245b4e5ddb4a5ebeb4c195661460cc4588ce69"
+  },
+  "steps": [
+    {
+      "step": 36,
+      "status": "PROPOSALS_FROZEN",
+      "evidence": "Three minimal bounded questions rechecked against already authorized archives. See proposal hashes and missing owner bindings."
+    },
+    {
+      "step": 37,
+      "status": "SCOPED_PREADMISSION",
+      "evidence": "Current original routes, separate holdout rights, exact /72 producer, and unresolved readiness. Final run IDs await complete scope and approved budgets."
+    },
+    {
+      "step": 38,
+      "status": "BLOCKED_EXACT_BINDINGS_AND_SEPARATE_APPROVAL",
+      "evidence": "Each new leg needs exact request, source grant, cap and explicit approval. Zero new runs."
+    },
+    {
+      "step": 39,
+      "status": "BLOCKED_MATCHED_OUTCOMES",
+      "evidence": "Comparison guards and previous originals verified. Affiliate source profiles and mixed scopes retain their exact dispositions."
+    },
+    {
+      "step": 40,
+      "status": "SCOPED_PASS",
+      "evidence": "Published proposal identities, authority, known controls, observed work and independent Phase 9 readiness."
+    }
+  ],
+  "verification": {
+    "terminal": {
+      "terminal": "d0245b4e5ddb4a5ebeb4c195661460cc4588ce69",
+      "receipt": "eb8581fa442c7bf0121fe476ef94b1b7374ef905b6af6f2b99190fb2a1f426a6",
+      "cold": "e473c8ece1ff1686e56d4a8d9e4d691e51c6bbd4cb12c741808b40594bc9ff2d",
+      "protected_originals": 54,
+      "verified_core": 3,
+      "verified_native": "48afc8e59bff422e76fbfd220a1035274e303696d38d430e7c9634b5340ebb01"
+    },
+    "proposal_count": 3,
+    "actual_runs": 0,
+    "optimizer_executions": 0,
+    "independent_looks": 0,
+    "retained_proposals": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p08/attempt-001/retained-control/registered-proposals.json",
+      "sha256": "1db77aaba9f2d310be0d1524687318e70b9c0d7920d8624d5ef5df18b7cebcd1",
+      "bytes": 9149
+    },
+    "source_evidence_pins": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p08/attempt-001/retained-control/inventory.json",
+      "sha256": "be8f9db3f3cf2e2c58077e75d617e1951c1a1ea64692806d38012593abbf9139",
+      "bytes": 14758
+    },
+    "command": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p08/attempt-001/logs/qualify-proposals.log",
+      "sha256": "cc828ef585a92d25ba2e13a129a89f0785aebe15cb816e098073fbf415d4149d",
+      "bytes": 132
+    }
+  },
+  "proposals": [
+    {
+      "schema": "quantbt.ri.phase8_development_proposal.v1",
+      "role": "development",
+      "precondition": "CURRENT_EXACT_OWNER_GRANT_AND_SEPARATE_RUN_APPROVAL",
+      "authorizes_financial_work": false,
+      "holdout_access": false,
+      "new_optimizer_asks": 0,
+      "stop_policy": "Preserve original outcome and stop on any producer mismatch, archive conflict, cap or failed gate.",
+      "budget_status": "PER_RUN_ADMISSION_REQUIRED",
+      "operator_budget": {
+        "worker_ceiling": 1,
+        "max_rss_bytes": 1073741824,
+        "max_seconds_per_leg": 240,
+        "disk_reserve_bytes": 5368709120,
+        "output_bytes": null
+      },
+      "key": "RI8-SIZ-250",
+      "target": "Native recorded execution at the existing typed 250 USD sizing point",
+      "baseline": "Original 500 USD control, only reusable if every declared matching identity agrees",
+      "challenger": "The same admitted route at entry fraction .5 with allocation .5",
+      "route": "Existing public pct-equity/native recorded-order owner; exact request revision to confirm",
+      "capital": {
+        "opening_amount": 1000,
+        "currency": "USD",
+        "native_precision": null
+      },
+      "costs": null,
+      "cutoff_ns": null,
+      "horizon": null,
+      "market_manifest": null,
+      "strategy_revision": null,
+      "run_id": null,
+      "fixed_coordinates": {
+        "max_legs": 2,
+        "min_new_legs_if_exact_anchor": 1,
+        "contract_size": 10,
+        "reference_price": 100.0,
+        "baseline_quantity": 0.5,
+        "challenger_quantity": 0.25
+      },
+      "metric": "Original execution quantity and reporting notional on the same exact mark, rounding and owner profile",
+      "original_result": "500 USD/0.5-lot retained; preparation only for requested 250 USD",
+      "keep": [
+        "native request and market fingerprint",
+        "decision/accepted order and received fill",
+        "price, fees and FX",
+        "whole account prefix and terminal state",
+        "stop or refusal receipts"
+      ],
+      "owner_prerequisites": [
+        "original request, market/rights and native revision",
+        "exact venue, actor, reporting FX/cost",
+        "ending observation, quantum, retained output budget"
+      ],
+      "owner": [
+        "Q121 native execution",
+        "original sizing study custodian"
+      ],
+      "status": "AWAITING_OWNER_BINDINGS_AND_SEPARATE_APPROVAL",
+      "proposal_sha256": "7d8815ac407d2bab79638215f5ff6ca7d5d974f3d740cba377af297d4e8fec29"
+    },
+    {
+      "schema": "quantbt.ri.phase8_development_proposal.v1",
+      "role": "development",
+      "precondition": "CURRENT_EXACT_OWNER_GRANT_AND_SEPARATE_RUN_APPROVAL",
+      "authorizes_financial_work": false,
+      "holdout_access": false,
+      "new_optimizer_asks": 0,
+      "stop_policy": "Preserve original outcome and stop on any producer mismatch, archive conflict, cap or failed gate.",
+      "budget_status": "PER_RUN_ADMISSION_REQUIRED",
+      "operator_budget": {
+        "worker_ceiling": 1,
+        "max_rss_bytes": 1073741824,
+        "max_seconds_per_leg": 240,
+        "disk_reserve_bytes": 5368709120,
+        "output_bytes": null
+      },
+      "key": "RI8-SLOT-PAIR",
+      "target": "Same-capital slot refusal, expiry and protected-risk comparison",
+      "baseline": "Incumbent FIFO with the registered slot limit",
+      "challenger": "One registered change to slot admission or priority; scope is proposed pending producer contract",
+      "route": "Existing Q121 campaign and native order/portfolio owner; precise profile pending",
+      "capital": {
+        "retained_opening_control_count": 2000,
+        "currency": null,
+        "native_precision": null
+      },
+      "costs": null,
+      "cutoff_ns": null,
+      "horizon": null,
+      "market_manifest": null,
+      "strategy_revision": null,
+      "run_id": null,
+      "fixed_coordinates": {
+        "max_legs": 2,
+        "common_candidate_opportunities": true,
+        "no_mid_campaign": true,
+        "protected_actions_keep_eligibility": true
+      },
+      "metric": "Same-scope valid slot admissions and expired omissions, then whole-account economics and resources",
+      "original_result": "8 native books with incompatible package roster, horizon or native profile; RI-10 PLAN_ONLY",
+      "keep": [
+        "owner opportunity IDs including missed/no-order",
+        "reserve/partial/cancel/release and protected actions",
+        "origin horizon, orders, fills, exposures, resources and terminal outcomes"
+      ],
+      "owner_prerequisites": [
+        "matching actual arm requests and one campaign/opportunity roster",
+        "exact resource and account opening, same costs, horizon and risk limit",
+        "same capacity/protection contract, distinct approved incumbent/challenger revisions",
+        "registered release of reserve and independent verification plan"
+      ],
+      "owner": [
+        "Q121 account owner",
+        "portfolio strategy producer"
+      ],
+      "status": "AWAITING_OWNER_BINDINGS_AND_SEPARATE_APPROVAL",
+      "proposal_sha256": "c9bc016506c5e15d0fb9d96b2712078840bca46aeaef7b31c2d0fd57cfe23cc3"
+    },
+    {
+      "schema": "quantbt.ri.phase8_development_proposal.v1",
+      "role": "development",
+      "precondition": "CURRENT_EXACT_OWNER_GRANT_AND_SEPARATE_RUN_APPROVAL",
+      "authorizes_financial_work": false,
+      "holdout_access": false,
+      "new_optimizer_asks": 0,
+      "stop_policy": "Preserve original outcome and stop on any producer mismatch, archive conflict, cap or failed gate.",
+      "budget_status": "PER_RUN_ADMISSION_REQUIRED",
+      "operator_budget": {
+        "worker_ceiling": 1,
+        "max_rss_bytes": 1073741824,
+        "max_seconds_per_leg": 240,
+        "disk_reserve_bytes": 5368709120,
+        "output_bytes": null
+      },
+      "key": "RI8-REACTIVE-PAIR",
+      "target": "Actual activation and incumbent continuity with pending orders and liabilities",
+      "baseline": "Same strategy and order rule with the existing causal activation policy",
+      "challenger": "Only the predeclared regime-conditioned wait-flat and liability gate changes",
+      "route": "Existing WFO event/reactive and Q121 financial owner; eligible matched execution tuple pending",
+      "capital": null,
+      "costs": null,
+      "cutoff_ns": null,
+      "horizon": null,
+      "market_manifest": null,
+      "strategy_revision": null,
+      "run_id": null,
+      "fixed_coordinates": {
+        "max_legs": 2,
+        "carry_position": true,
+        "full_risk_path": true,
+        "match_optimizer_schedule": true
+      },
+      "metric": "Paired net terminal equity and full origin risk, with actual readiness/activation and liability clocks",
+      "original_result": "Existing Mode 4 development matched result and callback restores hold separate scopes",
+      "keep": [
+        "incumbent and challenger origin results, including missing/terminal",
+        "decision readiness and actual activation",
+        "pending orders, fills, cancellations, reserved lots, liabilities",
+        "all original account marks and resource risk"
+      ],
+      "owner_prerequisites": [
+        "same development-only calendar/market permissions and current execution capability",
+        "original strategy and policy identities, capital, common funding and costs",
+        "phase-specific split/candidate schedule, end and data cutoff, risk and output budgets"
+      ],
+      "owner": [
+        "WFO/reactive producer",
+        "Q121 native account",
+        "QMS decision owner"
+      ],
+      "status": "AWAITING_OWNER_BINDINGS_AND_SEPARATE_APPROVAL",
+      "proposal_sha256": "21842f609aae15057a1a3268c2e483169efb29fb90a6a391b98466d05c76a5e6"
+    }
+  ],
+  "owner_intake": [
+    {
+      "requirement": "V11-16",
+      "status": "OWNER_ORIGINAL_REQUIRED",
+      "route": "Grid producer and Q121 native risk",
+      "missing": "One physical account and campaign carrying exact grid layer, fill and native risk/mark clocks"
+    },
+    {
+      "requirement": "INT-09",
+      "status": "OWNER_ROUTE_PROOF_REQUIRED",
+      "route": "Q121 chronological order, portfolio, arb and options",
+      "missing": "Exact registered owner tuples with actual mixed cadence, clock guards and original ordered outputs"
+    },
+    {
+      "requirement": "Q121-custody",
+      "status": "ORIGINAL_EXTERNAL_CUSTODIAN_REQUIRED",
+      "route": "Guide and host custodian",
+      "missing_counts": 15988,
+      "changed_counts": 3
+    }
+  ],
+  "coverage": {
+    "scoped": 210,
+    "not_established": 6
+  },
+  "technical_debt": [
+    {
+      "owner": [
+        "Q121",
+        "WFO",
+        "portfolio owner"
+      ],
+      "item": "Turn proposal envelopes into executable exact requests once original ownership, notes and source authority are verified."
+    }
+  ],
+  "gaps": [
+    {
+      "owner": [
+        "producer",
+        "data/access owner"
+      ],
+      "item": "Exact market, strategy, cutoff, risk and execution budgets are unavailable for complete matched pairs."
+    },
+    {
+      "owner": [
+        "independent confirmation owner"
+      ],
+      "item": "Frozen independent protocol stays at zero looks with ten unbound fields."
+    }
+  ],
+  "admission": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p08/attempt-001/admission.json",
+    "sha256": "37955e39265758cecd61d567347e6b849af7add59832df0b7c03947382341168",
+    "bytes": 4467
+  },
+  "admission_plan_patch": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p08/attempt-001/retained-control/plan-admission.patch",
+    "sha256": "016f613ff5dd1180c58f93c15f4188c9b5bc5d8ab8692923b54eb2162a5ad3d2",
+    "bytes": 1346
+  },
+  "cleanup": {
+    "protected_paths": 105,
+    "allocated_scratch_bytes": 0,
+    "observed_free_bytes": 4096,
+    "remaining_scratch_bytes": 0,
+    "reviewed_process_entries": 169,
+    "receipt": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p08/attempt-001/custody.json",
+      "sha256": "5195be5928c8e5a4d8df13d49085f433ee7e71738427c8cbefded580b1d97828",
+      "bytes": 20142
+    }
+  },
+  "parallel": {
+    "owner": "Q121: imported history/cash profile. WFO and portfolio owners: execution and account.",
+    "terminal": "d0245b4e5ddb4a5ebeb4c195661460cc4588ce69",
+    "worktree": [
+      "M rust/crates/quantbt-engine/src/account/carry/orders/account_feedback.rs",
+      " M rust/crates/quantbt-engine/src/account/carry/orders/financial.rs",
+      " M rust/crates/quantbt-engine/src/account/carry/orders/mod.rs",
+      " M rust/crates/quantbt-engine/src/account/carry/orders/observed/binding.rs",
+      " M rust/crates/quantbt-engine/src/account/carry/orders/observed/checkpoint.rs",
+      " M rust/crates/quantbt-engine/src/account/carry/orders/quantities.rs",
+      " M rust/crates/quantbt-engine/src/account/native_currency/corrections.rs",
+      " M rust/crates/quantbt-engine/src/account/native_currency/modeled_restatement.rs",
+      " M upgrade/implement.md",
+      "?? rust/crates/quantbt-engine/src/account/carry/orders/revised_reductions.rs",
+      "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+    ]
+  },
+  "approval": {
+    "phase8_local_exit": "ready",
+    "next_phase": 9,
+    "further_for_next_phase": false,
+    "pending_per_run": [
+      "RI8-SIZ-250",
+      "RI8-SLOT-PAIR",
+      "RI8-REACTIVE-PAIR"
+    ],
+    "separate": [
+      "new data rights",
+      "fresh finance/optimizer",
+      "holdout",
+      "CI",
+      "merge",
+      "release"
+    ]
+  }
+}

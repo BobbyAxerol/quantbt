@@ -1,0 +1,868 @@
+{
+  "schema": "quantbt.ri.mode45.inventory_report.v1",
+  "status": "INVENTORY_SCOPE_REVIEW_READY",
+  "full_track": "OPEN",
+  "owner_acceptance": "PENDING",
+  "ri07_owner_acceptance": {
+    "status": "APPROVED_COMPLETE",
+    "commit": "ebfb3b2c15dd92621f0ba58fd903ee9a574c284d"
+  },
+  "scope": {
+    "kind": "source_read_only",
+    "method": "config_and_retained_or_literal_metadata",
+    "production_changes": 0,
+    "new_strategies_executed": 0,
+    "new_searches": 0,
+    "new_fits": 0,
+    "new_selections": 0,
+    "new_builds": 0,
+    "new_installs": 0,
+    "deployment_activation": "NOT_RUN"
+  },
+  "checkpoints": {
+    "ri_entry": "ebfb3b2c15dd92621f0ba58fd903ee9a574c284d",
+    "q121_original_base": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+    "parallel": {
+      "event": "PARALLEL_EXIT_CHECKPOINT",
+      "utc": "2026-11-27T23:34:01.138126+00:00",
+      "q121": "ed410fe19f87394490706ee7cbd893c03c0bbd0f",
+      "detached": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+      "independently_patched_plan_hunks": {
+        "q121": [
+          "@@ -35956 +35956 @@ legacy replay, original science versions and all failure/negative evidence stay.",
+          "@@ -57356,0 +57357,21 @@ commit; revert only that new optimization through approved flags/artifact select"
+        ],
+        "ri": [
+          "@@ -59725,3 +59725,3 @@ journal/report contract, preserving failed and partial attempts.",
+          "@@ -60170 +60170 @@ trial ledgers and existing geometry results under their recorded contracts.",
+          "@@ -60242 +60242 @@ do inference, actual policy and installed/integrated-base checks. The",
+          "@@ -60250 +60250 @@ incumbent or calendar baseline. Preserve attempted arms and confirmation use.",
+          "@@ -60264,0 +60265,43 @@ guards, score/audit parity, and actual order/account feedback at activation.",
+          "@@ -60441,6 +60484,8 @@ installed artifacts, backtests and performance gates are `NOT_RUN`."
+        ]
+      },
+      "source_pins_verified_against_ri_head": 25,
+      "common_production_file_edits": [],
+      "shared_contracts": [
+        "WFO route and financial profile identity",
+        "retained result and capture lineage",
+        "unified plan"
+      ],
+      "q121_owner": [
+        "original execution",
+        "live risk and bracket protection",
+        "durable callback restoration",
+        "WFO work capture"
+      ],
+      "ri_owner": "read-only existing route, decision and history inventory",
+      "integration_order": "accepted Q121 base then RI, rerun affected WFO/archive/decision/RI on integrated base",
+      "handoff_sha256": {
+        "docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": "7dbb73cadd38ce6a1b37c251f3e401575b571fc8f5c668c4957f86ac5e16e3d0",
+        "docs/upgrades/q121-16/LIVE_ORDER_RISK_V2_ADMISSION.md": "cd217117312c6b81cefb8c51241b2d0c5e1488838e35b0cdc9212dd3823de56f",
+        "docs/adr/ADR-Q121-035-owned-protection-handoff.md": "4b56b81ba39e871b8b50c3d3aa6662e7beb89eeaa4e260921614631d5ec59484"
+      }
+    }
+  },
+  "inventory": {
+    "mode4": {
+      "active": "923c48b68e9b2ae1edd1082eee8697c19e0ee468ae59693a2a1301642a02c5f9",
+      "allowed_history_snapshot": "0018adf82574083178ccc33fe64e71c9a2e1a6f596547aae49cfad4c514bb56f",
+      "decision_identity": "70457b1158e4c8381aef98b3f6ef742caea65e67e0d412ef2cc1eefbc84c5d13",
+      "denied_history": [
+        "cutoff_equality_without_order",
+        "unauthorized_corpus",
+        "outcome_origin",
+        "research_exposure"
+      ],
+      "refused_reporting": [
+        "no_observed_revisions",
+        "outer_oos_used",
+        "unavailable_at_cutoff",
+        "undeclared_manifest",
+        "w3_unqualified_continuous"
+      ],
+      "retained_ri07_artifacts": {
+        "evidence.json": "0583f3b37898f234325aea5c1325101e3778066842cd2cf79863807c3377f693",
+        "preflight.json": "89e51e017f0d3b00ac724be7a0b0d206fc2235446f6547bf26a7db387163be5d",
+        "qms-decision.json": "597353531818ca826dbadf136e97bae64c0e5330f2e95fbe13a44e9399caa31c",
+        "qms-revision.json": "34899f1d443a9721c60c8f549e050677ccdc18c492bdb80cb524eab8424399c2",
+        "registration.json": "a51d5a6ffcf37f956db572c5faa43f8a6aec83fc7319c59c340f29801db8d7d5"
+      },
+      "revision_identity": "8114f5416c5b925d09d48a738bb734be43ab5cfc4c1147767b1f417c006835bd",
+      "shadow": "93bb3ba00a015dfa1123acfaac0b956e86fa2ac37c4ca837e7a6851260d73b34",
+      "w3_reset": "923c48b68e9b2ae1edd1082eee8697c19e0ee468ae59693a2a1301642a02c5f9"
+    },
+    "mode5": {
+      "continuous": {
+        "account_policy": "CONTINUOUS_PATH_ATTRIBUTION",
+        "decision_use": "NOT_BACKDATABLE",
+        "failed_closed_has_no_params": true,
+        "literal_sha256": "cd2f5a439ec4793651d7f24cd9e6da8b361695eb80645ca07633f911e1ce2153",
+        "reader_identity": "5823bc72fe154f4215491a2670971897a756be4cdd6eb7242ac01e9ca672e448",
+        "source_kind": "literal_synthetic_metadata_not_runtime_evidence"
+      },
+      "reset": {
+        "account_policy": "independent_reset_flat_v1",
+        "decision_use": "NOT_BACKDATABLE",
+        "failed_closed_has_no_params": true,
+        "literal_sha256": "c8d51b68d6c48661bba678e8131fb36e29ed8dbc9cb5e71b31206fd474b18fc8",
+        "reader_identity": "6d154be85ed9968eecccb1926a719130ff2b6af497d4611399ea762aa23e512e",
+        "source_kind": "literal_synthetic_metadata_not_runtime_evidence"
+      }
+    },
+    "routes": {
+      "calibration_handoff_capabilities": {
+        "archive_required": false,
+        "archive_scores_imported": false,
+        "automatic_routing": false,
+        "calibration": "existing ContinuousMode5Calibration on walk_forward",
+        "dataframe_attrs": "not_qualified_without_manifest_extension",
+        "deployment_authorized": false,
+        "exact_full_wfo_resume": false,
+        "executable_attribution": "continuous_account_calendar_years",
+        "explicit_complete_archive_coordinates": true,
+        "external_evidence_required": true,
+        "market_index": "explicit_timezone_aware",
+        "opt_in": true,
+        "private_pack_export": true,
+        "report_only_views": [
+          "quarter",
+          "regime",
+          "transition",
+          "temporal_regret"
+        ],
+        "report_views_require_retained_authorized_evidence": true,
+        "schema": "quantbt.calibration_handoff.capabilities.v1",
+        "source_qualification_only": true,
+        "winner_qualification": "result.research_report(qualification=WinnerQualificationRequest(...))"
+      },
+      "construction_and_preflight": [
+        {
+          "account": "carry_position",
+          "label_observer": false,
+          "mode": "active",
+          "route": "single_signal"
+        },
+        {
+          "account": "carry_position",
+          "label_observer": false,
+          "mode": "active",
+          "route": "%_equity"
+        },
+        {
+          "account": "carry_position",
+          "label_observer": false,
+          "mode": "active",
+          "route": "intrabar"
+        },
+        {
+          "account": "reset_flat",
+          "label_observer": false,
+          "mode": "active",
+          "route": "reactive_reset"
+        },
+        {
+          "account": "carry_position",
+          "label_observer": true,
+          "mode": "active",
+          "route": "single_signal"
+        },
+        {
+          "account": "carry_position",
+          "label_observer": true,
+          "mode": "active",
+          "route": "%_equity"
+        },
+        {
+          "account": "carry_position",
+          "label_observer": true,
+          "mode": "active",
+          "route": "intrabar"
+        },
+        {
+          "account": "reset_flat",
+          "label_observer": true,
+          "mode": "active",
+          "route": "reactive_reset"
+        },
+        {
+          "account": "carry_position",
+          "label_observer": false,
+          "mode": "shadow",
+          "route": "single_signal"
+        },
+        {
+          "account": "carry_position",
+          "label_observer": false,
+          "mode": "shadow",
+          "route": "%_equity"
+        },
+        {
+          "account": "carry_position",
+          "label_observer": false,
+          "mode": "shadow",
+          "route": "intrabar"
+        },
+        {
+          "account": "reset_flat",
+          "label_observer": false,
+          "mode": "shadow",
+          "route": "reactive_reset"
+        },
+        {
+          "account": "carry_position",
+          "label_observer": true,
+          "mode": "shadow",
+          "route": "single_signal"
+        },
+        {
+          "account": "carry_position",
+          "label_observer": true,
+          "mode": "shadow",
+          "route": "%_equity"
+        },
+        {
+          "account": "carry_position",
+          "label_observer": true,
+          "mode": "shadow",
+          "route": "intrabar"
+        },
+        {
+          "account": "reset_flat",
+          "label_observer": true,
+          "mode": "shadow",
+          "route": "reactive_reset"
+        }
+      ],
+      "mode5_capabilities": {
+        "data_role": "allowed_development_only",
+        "deployment_authorized": false,
+        "legacy_behavior_changed": false,
+        "meta_learning_activated": false,
+        "mode": "mode_5_full_robust",
+        "opt_in": "optimization_config.mode5_calibration",
+        "sampler_registry": "quantbt.optimization.samplers",
+        "schedule": "global",
+        "schema": "quantbt.mode5.capabilities.v1",
+        "scoring": "original_endpoint_result",
+        "selectors": [
+          "full_dro_cvar",
+          "full_sam_basin",
+          "full_pareto_chebyshev",
+          "full_alpha_adaptive_invariant"
+        ],
+        "validation_claim": "none_full_sample_calibration"
+      },
+      "public_matrix": [
+        {
+          "expected_output": "pd.Series scalar signal",
+          "final_engine": "native_vectorized or native_event",
+          "meta_adapter_abi": "qms-domain-evaluation-v1",
+          "meta_domain": "scalar",
+          "meta_empirical_status": "EXISTING_BOUNDED_EVIDENCE",
+          "meta_gate_phase": "E03",
+          "meta_input_kind": "scalar_target",
+          "meta_optimization_modes": [
+            "mode_4_is_only_robust",
+            "mode_1_decay"
+          ],
+          "meta_optimization_schedules": [
+            "per_fold_causal"
+          ],
+          "meta_route_activated": true,
+          "meta_software_status": "QUALIFIED_EXISTING",
+          "notes": "Recommended default for single-symbol systematic alpha.",
+          "status": "supported",
+          "target_mode": "signal_notional"
+        },
+        {
+          "expected_output": "pd.Series scalar target",
+          "final_engine": "native_vectorized or native_event",
+          "meta_adapter_abi": "qms-domain-evaluation-v1",
+          "meta_domain": "scalar",
+          "meta_empirical_status": "OWNER_EMPIRICAL_REVIEW_PENDING",
+          "meta_gate_phase": "E03",
+          "meta_input_kind": "scalar_target",
+          "meta_optimization_modes": [
+            "mode_4_is_only_robust",
+            "mode_1_decay"
+          ],
+          "meta_optimization_schedules": [
+            "per_fold_causal"
+          ],
+          "meta_route_activated": true,
+          "meta_software_status": "SOFTWARE_VALIDATED_OPT_IN",
+          "notes": "Explicit notional sizing route.",
+          "status": "supported",
+          "target_mode": "notional"
+        },
+        {
+          "expected_output": "pd.Series scalar target",
+          "final_engine": "native_vectorized or native_event",
+          "meta_adapter_abi": "qms-domain-evaluation-v1",
+          "meta_domain": "scalar",
+          "meta_empirical_status": "OWNER_EMPIRICAL_REVIEW_PENDING",
+          "meta_gate_phase": "E03",
+          "meta_input_kind": "scalar_target",
+          "meta_optimization_modes": [
+            "mode_4_is_only_robust",
+            "mode_1_decay"
+          ],
+          "meta_optimization_schedules": [
+            "per_fold_causal"
+          ],
+          "meta_route_activated": true,
+          "meta_software_status": "SOFTWARE_VALIDATED_OPT_IN",
+          "notes": "Explicit unit sizing route.",
+          "status": "supported",
+          "target_mode": "unit"
+        },
+        {
+          "expected_output": "pd.Series scalar weight",
+          "final_engine": "legacy BacktestEngine",
+          "meta_adapter_abi": "qms-domain-evaluation-v1",
+          "meta_domain": "scalar",
+          "meta_empirical_status": "EXISTING_BOUNDED_EVIDENCE",
+          "meta_gate_phase": "E03",
+          "meta_input_kind": "scalar_target",
+          "meta_optimization_modes": [
+            "mode_4_is_only_robust",
+            "mode_1_decay"
+          ],
+          "meta_optimization_schedules": [
+            "per_fold_causal"
+          ],
+          "meta_route_activated": true,
+          "meta_software_status": "QUALIFIED_EXISTING",
+          "notes": "Legacy `%_equity` accounting route.",
+          "status": "supported",
+          "target_mode": "pct_equity"
+        },
+        {
+          "expected_output": "pd.Series structural ladder level",
+          "final_engine": "legacy BacktestEngine",
+          "meta_adapter_abi": "qms-domain-evaluation-v1",
+          "meta_domain": "scalar",
+          "meta_empirical_status": "OWNER_EMPIRICAL_REVIEW_PENDING",
+          "meta_gate_phase": "E03",
+          "meta_input_kind": "scalar_target",
+          "meta_optimization_modes": [
+            "mode_4_is_only_robust",
+            "mode_1_decay"
+          ],
+          "meta_optimization_schedules": [
+            "per_fold_causal"
+          ],
+          "meta_route_activated": true,
+          "meta_software_status": "SOFTWARE_VALIDATED_OPT_IN",
+          "notes": "Requires high/low data for intrabar ladder fills.",
+          "status": "supported",
+          "target_mode": "dca_ladder"
+        },
+        {
+          "expected_output": "pd.DataFrame or dict[str, pd.Series]",
+          "final_engine": "PortfolioBacktestEngine",
+          "meta_adapter_abi": "qms-domain-evaluation-v1",
+          "meta_domain": "portfolio",
+          "meta_empirical_status": "REAL_ALPHA_OWNER_REVIEW_PENDING",
+          "meta_gate_phase": "E04",
+          "meta_input_kind": "position_matrix",
+          "meta_optimization_modes": [
+            "mode_4_is_only_robust"
+          ],
+          "meta_optimization_schedules": [
+            "per_fold_causal"
+          ],
+          "meta_route_activated": true,
+          "meta_software_status": "SOFTWARE_VALIDATED_OPT_IN",
+          "notes": "Multi-symbol portfolio positions stitched across OOS folds.",
+          "status": "supported",
+          "target_mode": "portfolio"
+        },
+        {
+          "expected_output": "pd.Series scalar basket signal",
+          "final_engine": "native_event basket route",
+          "meta_adapter_abi": "qms-domain-evaluation-v1",
+          "meta_domain": "package",
+          "meta_empirical_status": "REAL_PACKAGE_ALPHA_OWNER_REVIEW_PENDING",
+          "meta_gate_phase": "E05",
+          "meta_input_kind": "package",
+          "meta_optimization_modes": [
+            "mode_4_is_only_robust"
+          ],
+          "meta_optimization_schedules": [
+            "per_fold_causal"
+          ],
+          "meta_route_activated": true,
+          "meta_software_status": "SOFTWARE_VALIDATED_OPT_IN",
+          "notes": "Requires BasketSpec on the endpoint.",
+          "status": "supported",
+          "target_mode": "basket"
+        },
+        {
+          "expected_output": "pd.Series scalar package signal",
+          "final_engine": "supported arbitrage package route",
+          "meta_adapter_abi": "qms-domain-evaluation-v1",
+          "meta_domain": "package",
+          "meta_empirical_status": "REAL_PACKAGE_ALPHA_OWNER_REVIEW_PENDING",
+          "meta_gate_phase": "E05",
+          "meta_input_kind": "package",
+          "meta_optimization_modes": [
+            "mode_4_is_only_robust"
+          ],
+          "meta_optimization_schedules": [
+            "per_fold_causal"
+          ],
+          "meta_route_activated": true,
+          "meta_software_status": "SOFTWARE_VALIDATED_OPT_IN",
+          "notes": "Current supported arbitrage specs only; future specialized engines reserved.",
+          "status": "partial",
+          "target_mode": "arbitrage"
+        },
+        {
+          "expected_output": "pd.Series scalar signal",
+          "final_engine": "Nautilus adapter",
+          "meta_adapter_abi": "qms-domain-evaluation-v1",
+          "meta_domain": "nautilus",
+          "meta_empirical_status": "NOT_ASSESSED_FOR_EXTENSION",
+          "meta_gate_phase": "FUTURE",
+          "meta_input_kind": "scalar_target",
+          "meta_optimization_modes": [],
+          "meta_optimization_schedules": [],
+          "meta_route_activated": false,
+          "meta_software_status": "FUTURE_ROUTE_ADMISSION",
+          "notes": "Reserved for future WFO parity validation, not routed by walk-forward today.",
+          "status": "reserved",
+          "target_mode": "nautilus_validation"
+        },
+        {
+          "expected_output": "WfoExecutionWindow",
+          "final_engine": "explicit existing execution_endpoint",
+          "meta_adapter_abi": "qms-domain-evaluation-v1",
+          "meta_domain": "delivery",
+          "meta_empirical_status": "SYNTHETIC_CONFORMANCE_ONLY",
+          "meta_gate_phase": "E05_DELIVERY",
+          "meta_input_kind": "order_commands",
+          "meta_optimization_modes": [
+            "mode_4_is_only_robust"
+          ],
+          "meta_optimization_schedules": [
+            "per_fold_causal"
+          ],
+          "meta_route_activated": true,
+          "meta_software_status": "SOFTWARE_VALIDATED_OPT_IN",
+          "notes": "Original reset diagnostics; continuous final account; synthetic qualification only.",
+          "status": "opt_in",
+          "target_mode": "delivery_arbitrage"
+        },
+        {
+          "expected_output": "WfoExecutionWindow",
+          "final_engine": "explicit existing execution_endpoint",
+          "meta_adapter_abi": "qms-domain-evaluation-v1",
+          "meta_domain": "callback",
+          "meta_empirical_status": "SYNTHETIC_CONFORMANCE_ONLY",
+          "meta_gate_phase": "E07",
+          "meta_input_kind": "reactive_window",
+          "meta_optimization_modes": [
+            "mode_4_is_only_robust"
+          ],
+          "meta_optimization_schedules": [
+            "per_fold_causal"
+          ],
+          "meta_route_activated": true,
+          "meta_software_status": "SOFTWARE_VALIDATED_OPT_IN",
+          "notes": "Original reset diagnostics; continuous final account; synthetic qualification only.",
+          "status": "opt_in",
+          "target_mode": "event_driven"
+        },
+        {
+          "expected_output": "WfoExecutionWindow",
+          "final_engine": "explicit existing execution_endpoint",
+          "meta_adapter_abi": "qms-domain-evaluation-v1",
+          "meta_domain": "intrabar",
+          "meta_empirical_status": "SYNTHETIC_CONFORMANCE_ONLY",
+          "meta_gate_phase": "E06",
+          "meta_input_kind": "intrabar_intent",
+          "meta_optimization_modes": [
+            "mode_4_is_only_robust"
+          ],
+          "meta_optimization_schedules": [
+            "per_fold_causal"
+          ],
+          "meta_route_activated": true,
+          "meta_software_status": "SOFTWARE_VALIDATED_OPT_IN",
+          "notes": "Original reset diagnostics; continuous final account; synthetic qualification only.",
+          "status": "opt_in",
+          "target_mode": "intrabar"
+        },
+        {
+          "expected_output": "WfoExecutionWindow",
+          "final_engine": "explicit existing execution_endpoint",
+          "meta_adapter_abi": "qms-domain-evaluation-v1",
+          "meta_domain": "orders",
+          "meta_empirical_status": "SYNTHETIC_CONFORMANCE_ONLY",
+          "meta_gate_phase": "E07",
+          "meta_input_kind": "order_commands",
+          "meta_optimization_modes": [
+            "mode_4_is_only_robust"
+          ],
+          "meta_optimization_schedules": [
+            "per_fold_causal"
+          ],
+          "meta_route_activated": true,
+          "meta_software_status": "SOFTWARE_VALIDATED_OPT_IN",
+          "notes": "Original reset diagnostics; continuous final account; synthetic qualification only.",
+          "status": "opt_in",
+          "target_mode": "order_commands"
+        }
+      ],
+      "refused": {
+        "authoritative_scoring": "META_ROUTE_UNSUPPORTED: mode_4_is_only_robust/per_fold_causal/signal_notional; requires exact endpoint, isolated_v1 and declared carry_position account with authoritative original-result or prepared witness",
+        "financial_event_driven": "META_ROUTE_UNSUPPORTED: financial_event_driven; SOFTWARE_QUALIFICATION_PENDING; gate Q121-16.3",
+        "fixed_params": "META_METHODOLOGY_UNSUPPORTED: meta requires optimizing param_ranges, not fixed params",
+        "intrabar_bracket": "META_ROUTE_UNSUPPORTED: unregistered domain route 'intrabar_bracket'",
+        "mode4_global_meta": "META_METHODOLOGY_UNSUPPORTED: mode_4_is_only_robust/global/signal_notional; supported Mode 4/per_fold_causal and nested scalar Mode 1/per_fold_causal; disable meta for legacy behavior",
+        "mode5_qms_meta": "META_METHODOLOGY_UNSUPPORTED: mode_5_full_robust/global/signal_notional; supported Mode 4/per_fold_causal and nested scalar Mode 1/per_fold_causal; disable meta for legacy behavior",
+        "native_currency_without_provider": "WFO_NATIVE_CURRENCY_UNSUPPORTED: an explicit FinancialWfoProviderV1 is required; walk_forward cannot lower ordinary bars/windows to native_currency_v1 financial_request or infer a Sharpe path from terminal NAV. Use event_driven with an explicit financial_request for standalone execution, or a certified legacy event/intrabar WFO execution endpoint; no accounting fallback is performed.",
+        "nautilus_validation": "META_ROUTE_UNSUPPORTED: nautilus_validation; FUTURE_ROUTE_ADMISSION; gate FUTURE",
+        "options": "META_ROUTE_UNSUPPORTED: options; FUTURE_ROUTE_ADMISSION; gate FUTURE",
+        "stitched_requires_carry": "META_ROUTE_UNSUPPORTED: mode_4_is_only_robust/per_fold_causal/signal_notional; requires exact endpoint, isolated_v1 and declared carry_position account with authoritative original-result or prepared witness",
+        "w3_no_intrabar": "META_ROUTE_UNSUPPORTED: mode_4_is_only_robust/per_fold_causal/intrabar; requires exact endpoint, isolated_v1 and declared reset_flat account with authoritative original-result or prepared witness",
+        "w3_requires_reset": "META_ROUTE_UNSUPPORTED: mode_4_is_only_robust/per_fold_causal/signal_notional; requires exact endpoint, isolated_v1 and declared reset_flat account with authoritative original-result or prepared witness"
+      },
+      "registry": [
+        {
+          "abi": "qms-domain-evaluation-v1",
+          "domain": "scalar",
+          "empirical_status": "EXISTING_BOUNDED_EVIDENCE",
+          "input_kind": "scalar_target",
+          "owner_phase": "E03",
+          "route": "signal_notional",
+          "software_status": "QUALIFIED_EXISTING"
+        },
+        {
+          "abi": "qms-domain-evaluation-v1",
+          "domain": "scalar",
+          "empirical_status": "EXISTING_BOUNDED_EVIDENCE",
+          "input_kind": "scalar_target",
+          "owner_phase": "E03",
+          "route": "pct_equity",
+          "software_status": "QUALIFIED_EXISTING"
+        },
+        {
+          "abi": "qms-domain-evaluation-v1",
+          "domain": "scalar",
+          "empirical_status": "OWNER_EMPIRICAL_REVIEW_PENDING",
+          "input_kind": "scalar_target",
+          "owner_phase": "E03",
+          "route": "notional",
+          "software_status": "SOFTWARE_VALIDATED_OPT_IN"
+        },
+        {
+          "abi": "qms-domain-evaluation-v1",
+          "domain": "scalar",
+          "empirical_status": "OWNER_EMPIRICAL_REVIEW_PENDING",
+          "input_kind": "scalar_target",
+          "owner_phase": "E03",
+          "route": "unit",
+          "software_status": "SOFTWARE_VALIDATED_OPT_IN"
+        },
+        {
+          "abi": "qms-domain-evaluation-v1",
+          "domain": "scalar",
+          "empirical_status": "OWNER_EMPIRICAL_REVIEW_PENDING",
+          "input_kind": "scalar_target",
+          "owner_phase": "E03",
+          "route": "dca_ladder",
+          "software_status": "SOFTWARE_VALIDATED_OPT_IN"
+        },
+        {
+          "abi": "qms-domain-evaluation-v1",
+          "domain": "portfolio",
+          "empirical_status": "REAL_ALPHA_OWNER_REVIEW_PENDING",
+          "input_kind": "position_matrix",
+          "owner_phase": "E04",
+          "route": "portfolio",
+          "software_status": "SOFTWARE_VALIDATED_OPT_IN"
+        },
+        {
+          "abi": "qms-domain-evaluation-v1",
+          "domain": "package",
+          "empirical_status": "REAL_PACKAGE_ALPHA_OWNER_REVIEW_PENDING",
+          "input_kind": "package",
+          "owner_phase": "E05",
+          "route": "basket",
+          "software_status": "SOFTWARE_VALIDATED_OPT_IN"
+        },
+        {
+          "abi": "qms-domain-evaluation-v1",
+          "domain": "package",
+          "empirical_status": "REAL_PACKAGE_ALPHA_OWNER_REVIEW_PENDING",
+          "input_kind": "package",
+          "owner_phase": "E05",
+          "route": "arbitrage",
+          "software_status": "SOFTWARE_VALIDATED_OPT_IN"
+        },
+        {
+          "abi": "qms-domain-evaluation-v1",
+          "domain": "intrabar",
+          "empirical_status": "SYNTHETIC_CONFORMANCE_ONLY",
+          "input_kind": "intrabar_intent",
+          "owner_phase": "E06",
+          "route": "intrabar",
+          "software_status": "SOFTWARE_VALIDATED_OPT_IN"
+        },
+        {
+          "abi": "qms-domain-evaluation-v1",
+          "domain": "callback",
+          "empirical_status": "SYNTHETIC_CONFORMANCE_ONLY",
+          "input_kind": "reactive_window",
+          "owner_phase": "E07",
+          "route": "event_driven",
+          "software_status": "SOFTWARE_VALIDATED_OPT_IN"
+        },
+        {
+          "abi": "qms-domain-evaluation-v1",
+          "domain": "financial",
+          "empirical_status": "FINANCIAL_QUALIFICATION_PENDING",
+          "input_kind": "financial_request",
+          "owner_phase": "Q121-16.3",
+          "route": "financial_event_driven",
+          "software_status": "SOFTWARE_QUALIFICATION_PENDING"
+        },
+        {
+          "abi": "qms-domain-evaluation-v1",
+          "domain": "reactive",
+          "empirical_status": "ENGINEERING_ONLY_DOMAIN_ALPHA_PENDING",
+          "input_kind": "reactive_window",
+          "owner_phase": "E07",
+          "route": "reactive_reset",
+          "software_status": "QUALIFIED_EXISTING"
+        },
+        {
+          "abi": "qms-domain-evaluation-v1",
+          "domain": "orders",
+          "empirical_status": "SYNTHETIC_CONFORMANCE_ONLY",
+          "input_kind": "order_commands",
+          "owner_phase": "E07",
+          "route": "order_commands",
+          "software_status": "SOFTWARE_VALIDATED_OPT_IN"
+        },
+        {
+          "abi": "qms-domain-evaluation-v1",
+          "domain": "delivery",
+          "empirical_status": "SYNTHETIC_CONFORMANCE_ONLY",
+          "input_kind": "order_commands",
+          "owner_phase": "E05_DELIVERY",
+          "route": "delivery_arbitrage",
+          "software_status": "SOFTWARE_VALIDATED_OPT_IN"
+        },
+        {
+          "abi": "qms-domain-evaluation-v1",
+          "domain": "options",
+          "empirical_status": "NOT_ASSESSED_FOR_EXTENSION",
+          "input_kind": "package",
+          "owner_phase": "FUTURE",
+          "route": "options",
+          "software_status": "FUTURE_ROUTE_ADMISSION"
+        },
+        {
+          "abi": "qms-domain-evaluation-v1",
+          "domain": "nautilus",
+          "empirical_status": "NOT_ASSESSED_FOR_EXTENSION",
+          "input_kind": "scalar_target",
+          "owner_phase": "FUTURE",
+          "route": "nautilus_validation",
+          "software_status": "FUTURE_ROUTE_ADMISSION"
+        }
+      ]
+    }
+  },
+  "verification": {
+    "tests_passed": 210,
+    "command_results": {
+      "source-inventory-v2": {
+        "exit_code": 1,
+        "argv": [
+          "../../../.venv/bin/python",
+          "-B",
+          "upgrade/private/ri/RI-08/attempt-001/read_inventory.py"
+        ],
+        "log_sha256": "a20b57b214d0959158c236acc4f423298a9b3710e4c9b1d2c8c2d316cce07bde",
+        "wall_seconds": 3.22,
+        "max_rss_kib": 177652
+      },
+      "source-inventory-v3": {
+        "exit_code": 1,
+        "argv": [
+          "../../../.venv/bin/python",
+          "-B",
+          "upgrade/private/ri/RI-08/attempt-001/read_inventory.py"
+        ],
+        "log_sha256": "33234aaa25acfe5bd2c09aac11959d1064825b4842c6a7ab88b7011642524f3a",
+        "wall_seconds": 3.27,
+        "max_rss_kib": 177196
+      },
+      "source-inventory-v4": {
+        "exit_code": 0,
+        "argv": [
+          "../../../.venv/bin/python",
+          "-B",
+          "upgrade/private/ri/RI-08/attempt-001/read_inventory.py"
+        ],
+        "log_sha256": "45ef79f9412eabb23d315772c498a8f8edfa41dfcdb462c18dd593a818343b0a",
+        "wall_seconds": 3.28,
+        "max_rss_kib": 176620
+      },
+      "read-only-owners-v1": {
+        "exit_code": 0,
+        "argv": [
+          "../../../.venv/bin/python",
+          "-B",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "--basetemp",
+          "upgrade/private/ri/RI-08/attempt-001/scratch/read-only-owners-v1",
+          "tests/diagnostics/test_forward_evidence.py",
+          "tests/diagnostics/test_regime_trial_evidence.py",
+          "tests/mode5/test_archive_review.py",
+          "tests/mode5/test_cross_mode_archive_contracts.py",
+          "tests/diagnostics/test_completed_research_reporting.py::test_all_public_result_shapes_use_the_same_qualified_reader",
+          "tests/diagnostics/test_completed_research_reporting.py::test_endpoint_result_and_class_reader_are_identical_and_do_not_store_a_cache",
+          "tests/diagnostics/test_completed_research_reporting.py::test_meta_off_default_is_unchanged_and_rq_requires_retained_observer_records",
+          "tests/diagnostics/test_completed_research_reporting.py::test_missing_or_unqualified_modes_remain_explicit_not_a_new_meta_capability",
+          "tests/diagnostics/test_completed_research_reporting.py::test_accessors_reauthorize_every_call_and_have_no_finance_fit_search_or_rng_effect",
+          "tests/diagnostics/test_completed_research_reporting.py::test_w3_direct_metadata_is_read_without_inventing_continuous_equity",
+          "tests/diagnostics/test_completed_research_reporting.py::test_w3_reporting_never_silently_promotes_carry",
+          "tests/diagnostics/test_decision_report_safety.py::test_independent_validation_audit_cannot_be_relabelled_prefix_advice",
+          "tests/meta_selection/test_qms03_history.py::test_q3_t03_frozen_snapshot_excludes_arrivals_during_compute_and_equality",
+          "tests/meta_selection/test_qms03_history.py::test_q3_t03_revision_frontier_and_computation_after_cutoff",
+          "tests/meta_selection/test_qms03_history.py::test_q3_t03_reporting_lag_is_not_actual_availability_or_revision_publication",
+          "tests/meta_selection/test_qms03_history.py::test_q3_t07_task_family_snapshot_and_authorized_corpus_are_distinct",
+          "tests/meta_selection/test_qms03_history.py::test_q3_t08_safe_roundtrip_witness_policy_and_existing_retention",
+          "tests/meta_selection/test_qms03_history.py::test_q3_t08_pending_maturity_revisions_reweight_entire_origin_and_freeze_old_view",
+          "tests/meta_selection/test_qms05_public.py::test_q5_t05_unsupported_preflight_before_search",
+          "tests/meta_selection/test_qms05_public.py::test_q5_t05_strict_config_rejects_invalid_policy"
+        ],
+        "log_sha256": "36a886ca3154e6d52b75a1fedf100525ad4b8b52c63cf9e12aaa4055eb469acf",
+        "wall_seconds": 17.57,
+        "max_rss_kib": 195168
+      },
+      "source-layout-v1": {
+        "exit_code": 0,
+        "argv": [
+          "../../../.venv/bin/python",
+          "-B",
+          "upgrade/private/ri/RI-11/attempt-001/layout_probe.py"
+        ],
+        "log_sha256": "7a4fd9fd07cae04cd0a4273d739a99655252152aba1433f2e089fecc1ef6989c",
+        "wall_seconds": 1.89,
+        "max_rss_kib": 158328
+      },
+      "docs-close-v1": {
+        "exit_code": 0,
+        "argv": [
+          "../../../.venv/bin/python",
+          "-B",
+          "tools/check_docs_links.py",
+          "--check-anchors",
+          "--file",
+          "upgrade/implement.md",
+          "--file",
+          "docs/upgrades/ri/ri-08-inventory-report.md"
+        ],
+        "log_sha256": "5597aeee82cb9e6842e4cff0318c43e6371db2aea9c38fbc41aae800882f7a01",
+        "wall_seconds": 0.96,
+        "max_rss_kib": 36920
+      }
+    },
+    "launch_dispositions": [
+      {
+        "event": "LAUNCH_FAILED",
+        "key": "source-inventory-v1",
+        "utc": "2026-11-27T23:30:51.105418+00:00",
+        "reason": "system Python 3.10 lacks hashlib.file_digest before runner initialization",
+        "exit_code": 1,
+        "status": "FAILED_BEFORE_RUNNER"
+      }
+    ],
+    "retry_causes": {
+      "source-inventory-v2": "literal sidecar missing required environment evidence keys",
+      "source-inventory-v3": "negative control queried a private field in public redacted projection"
+    },
+    "historical_q121_source_pin_status": "OPEN_FROM_RI07",
+    "controls_sha256": {
+      "mode5-continuous-literal.json": "cd2f5a439ec4793651d7f24cd9e6da8b361695eb80645ca07633f911e1ce2153",
+      "mode5-reset-incomplete-v2.json": "6bacde24414b48b6dab3423e78b364c0614976baa2383dc565f1165661f71aff",
+      "mode5-reset-literal.json": "c8d51b68d6c48661bba678e8131fb36e29ed8dbc9cb5e71b31206fd474b18fc8",
+      "source-inventory.json": "cca98af3c11f9373ef9dc2a0f7f7c5018281553a4d4f3c45c0cd121db7f0ea92"
+    },
+    "private_probe_sha256": "534c7708c5f7cfa0427249d67357414a940339c9186e7d7a9041d70d35dcbcb8"
+  },
+  "resources": {
+    "budget": {
+      "peak_bytes": 134217728,
+      "retained_bytes": 16777216,
+      "scratch_bytes": 117440512,
+      "reserve_bytes": 5368709120,
+      "timeout_seconds": 120,
+      "rss_bytes": 1073741824,
+      "workers": 1
+    },
+    "before_admission": {
+      "free_bytes": 7588036608,
+      "free_inodes": 5624594
+    },
+    "custody": {
+      "event": "CUSTODY",
+      "status": "PASS",
+      "utc": "2026-11-27T23:34:42.575882+00:00",
+      "before": {
+        "free_bytes": 7580549120,
+        "free_inodes": 5624183
+      },
+      "after": {
+        "free_bytes": 7581859840,
+        "free_inodes": 5624498
+      },
+      "observed_free_delta": 1310720,
+      "removed": {
+        "directories": 116,
+        "files": 158,
+        "links": 40
+      },
+      "allocated_scratch_bytes": 1306624,
+      "remaining_scratch_bytes": 0,
+      "host_process_entries_reviewed": 170,
+      "protected_paths_rechecked_twice": 91,
+      "retained_lane_bytes": 73381
+    },
+    "full_custody_sha256": "7314853f47e0d393db8e3ac3e7c94574405520171e4bfbbf629cee513f9867e0"
+  },
+  "gaps": [
+    {
+      "owner": "RI-08/QMS/Mode5",
+      "gap": "opt-in context and RI-required observation/retention, certified binding per route"
+    },
+    {
+      "owner": "RI-07/08/WFO",
+      "gap": "full candidate/trajectory/retention parity, matched forward arms and runtime evidence"
+    },
+    {
+      "owner": "RI-08/10/Q121",
+      "gap": "scheduler triggers, migration, actual fill and continuous-policy/account feedback"
+    },
+    {
+      "owner": "Q121/RI-12",
+      "gap": "integrated-base and installed artifact qualification"
+    }
+  ],
+  "next_owner_decision": {
+    "accept": "RI-08 scoped inventory",
+    "open": "RI-09 initial read-only APF inventory",
+    "ri09_status": "PLANNED_PENDING_APPROVAL"
+  }
+}

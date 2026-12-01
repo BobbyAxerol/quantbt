@@ -1,0 +1,163 @@
+{
+  "attempts": {
+    "baseline": {
+      "cleanup": {
+        "after": {
+          "bytes": 12582912,
+          "inodes": 4095
+        },
+        "before": {
+          "bytes": 12136448,
+          "inodes": 3979
+        },
+        "command_status": 1,
+        "host_processes": 177,
+        "mount_inactive": true,
+        "protected_digests": {
+          "src/quantbt/diagnostics/apf/dossier_publication.py": "ab15be5e231a66c81783d269535cce945b2667b547dad014bfb8cb40236983ce",
+          "src/quantbt/diagnostics/apf/exports.py": "78a54c120ad4590dd464dc114de177d0191f5e548332c9990b04bde944d9b42a",
+          "src/quantbt/diagnostics/apf/research_dossier.py": "7c81de436215d7277d630b60b9edd3b65b764ca91ed263c18d7a6ac03031f966",
+          "src/quantbt/diagnostics/quick_dossier.py": "bbe47d49d632a8af59711dbc9f7a4645dc337b24e576e1e9ba2e23fb7386c167",
+          "tests/diagnostics/test_dossier_publication.py": "d2e338bbb1abf8802cbc6b1b42462f5a4b96b8ce3593f8d62664e64f571eed9b",
+          "upgrade/private/ri/RI-12/full-closure-p10/publication-generation-112/admission.md": "0cbe12f9cb3c8d9381c2354d50b41f505bcdb590b42287752cfdfeca5a46266c",
+          "upgrade/private/ri/RI-12/full-closure-p10/publication-generation-112/baseline/cleanup.py": "608afde02f08a9c75509bbb983b8219cd9397778e5bc69724ca86a5b07ebd10a",
+          "upgrade/private/ri/RI-12/full-closure-p10/publication-generation-112/baseline/focused.log": "8af925a541033a67143baeb372051a5721ab331ec583aa2b2c2f320ffd5b7f69",
+          "upgrade/private/ri/RI-12/full-closure-p10/publication-generation-112/baseline/focused.xml": "e03dd71205c5244aa379cdb7f07e562c2456c618ad218b23d015fbfd4f852fc6",
+          "upgrade/private/ri/RI-12/full-closure-p10/publication-generation-112/baseline/mount.log": "7b94bbe9edc59d897aa50186c276a342074bd7efa57203481a131f7421daf407",
+          "upgrade/private/ri/RI-12/full-closure-p10/publication-generation-112/baseline/preimages.json": "735d2b5bc6e1c0a36e6d6fe834f38f14f7b5f08a4b78b73d40456ef86228285e",
+          "upgrade/private/ri/RI-12/full-closure-p10/publication-generation-112/baseline/source-pins.json": "fb0fd69e4e2a31fe2005b4d863821207579987772620f726c8bf364362ea9b38",
+          "upgrade/private/ri/RI-12/full-closure-p10/publication-generation-112/mount.sh": "d8508cbb5e956d92a21395aa6f258682ac9018abec77fdd2c24e7f241d715c69"
+        },
+        "recovered_tmpfs_bytes": 446464,
+        "remaining_scratch": [],
+        "removed": [
+          "numba-cache",
+          "pytest",
+          "tmp"
+        ],
+        "verified_hashes": 13
+      },
+      "failed": 2,
+      "junit_sha256": "e03dd71205c5244aa379cdb7f07e562c2456c618ad218b23d015fbfd4f852fc6",
+      "names": [
+        "test_publication_keeps_export_bound_to_original_generation[quick]",
+        "test_publication_keeps_export_bound_to_original_generation[research]"
+      ],
+      "passed": 0,
+      "peak_rss_kib": 186944,
+      "wall_seconds": 5.98
+    },
+    "candidate": {
+      "cleanup": {
+        "after": {
+          "bytes": 12582912,
+          "inodes": 4095
+        },
+        "before": {
+          "bytes": 8478720,
+          "inodes": 3204
+        },
+        "command_status": 0,
+        "host_processes": 178,
+        "mount_inactive": true,
+        "protected_digests": {
+          "src/quantbt/diagnostics/apf/dossier_publication.py": "40a79577b9b9852a6fd66584b3ce860ce1b9dd5096a5dc7f6ab30ad60be6005b",
+          "src/quantbt/diagnostics/apf/exports.py": "5abdc74a2edf80b8a09e81b8e783caad84170dd6df1262eb9f90cdfe3795b41c",
+          "src/quantbt/diagnostics/apf/research_dossier.py": "31bfab897a6b02b2ca3b12445534a0873da9c5e8cbcbf997909e30b0384f9e5f",
+          "src/quantbt/diagnostics/quick_dossier.py": "27e18eafb2f16410b6cf4888fd784362ca353e1e5467dcfce5077b7360477441",
+          "tests/apf_q12114/test_research_dossier.py": "bc4f938daa108db4531c3c0a54eefcf121394b15bea8d77792a3b2b5a4e9dca6",
+          "tests/diagnostics/test_dossier_publication.py": "28db76b05e9f7c56e27d0097fc1d94a4f232c022948dca1171a2677d3caf28fa",
+          "tests/diagnostics/test_quick_dossier.py": "b0433530654d61996d458a782d772a576396212c928f7be26f781919fb061725",
+          "upgrade/private/ri/RI-12/full-closure-p10/publication-generation-112/admission.md": "0cbe12f9cb3c8d9381c2354d50b41f505bcdb590b42287752cfdfeca5a46266c",
+          "upgrade/private/ri/RI-12/full-closure-p10/publication-generation-112/baseline-test-preimage.py": "d2e338bbb1abf8802cbc6b1b42462f5a4b96b8ce3593f8d62664e64f571eed9b",
+          "upgrade/private/ri/RI-12/full-closure-p10/publication-generation-112/baseline/cleanup.json": "d67094a8f249fc4e907dca31a06744bc5394f537c79138d5513ec08661ce6194",
+          "upgrade/private/ri/RI-12/full-closure-p10/publication-generation-112/baseline/focused.log": "8af925a541033a67143baeb372051a5721ab331ec583aa2b2c2f320ffd5b7f69",
+          "upgrade/private/ri/RI-12/full-closure-p10/publication-generation-112/baseline/focused.xml": "e03dd71205c5244aa379cdb7f07e562c2456c618ad218b23d015fbfd4f852fc6",
+          "upgrade/private/ri/RI-12/full-closure-p10/publication-generation-112/baseline/preimages.json": "735d2b5bc6e1c0a36e6d6fe834f38f14f7b5f08a4b78b73d40456ef86228285e",
+          "upgrade/private/ri/RI-12/full-closure-p10/publication-generation-112/baseline/source-pins.json": "fb0fd69e4e2a31fe2005b4d863821207579987772620f726c8bf364362ea9b38",
+          "upgrade/private/ri/RI-12/full-closure-p10/publication-generation-112/candidate/cleanup.py": "608afde02f08a9c75509bbb983b8219cd9397778e5bc69724ca86a5b07ebd10a",
+          "upgrade/private/ri/RI-12/full-closure-p10/publication-generation-112/candidate/focused.log": "f85fda4b11087ff4cd395348e9af006e568324acc15c56a6a9b537022965bb57",
+          "upgrade/private/ri/RI-12/full-closure-p10/publication-generation-112/candidate/focused.xml": "3e75e33b6bd5c047dd2f8dcf699bf8bb3aa4d6c54855093e89dd65bb136de952",
+          "upgrade/private/ri/RI-12/full-closure-p10/publication-generation-112/candidate/mount.log": "7b94bbe9edc59d897aa50186c276a342074bd7efa57203481a131f7421daf407",
+          "upgrade/private/ri/RI-12/full-closure-p10/publication-generation-112/candidate/source-pins.json": "d33606de19773ca4b397a8e2a3749461b4580f6035d1a58ab2f72a29d83862a0",
+          "upgrade/private/ri/RI-12/full-closure-p10/publication-generation-112/mount.sh": "d8508cbb5e956d92a21395aa6f258682ac9018abec77fdd2c24e7f241d715c69"
+        },
+        "recovered_tmpfs_bytes": 4104192,
+        "remaining_scratch": [],
+        "removed": [
+          "mpl",
+          "numba-cache",
+          "pytest",
+          "tmp"
+        ],
+        "verified_hashes": 20
+      },
+      "failed": 0,
+      "junit_sha256": "3e75e33b6bd5c047dd2f8dcf699bf8bb3aa4d6c54855093e89dd65bb136de952",
+      "names": [
+        "test_chunk_failure_short_write_retry_and_snapshot_reader",
+        "test_cold_dossier_rejects_budget_tampering_and_links",
+        "test_dossier_preserves_values_refs_and_partial_coverage_across_sources",
+        "test_dossier_record_rejects_section_substitution",
+        "test_export_commit_is_hash_bound_read_only_and_refuses_overwrite",
+        "test_export_interrupt_leaves_no_commit_and_a_fresh_destination_works",
+        "test_failed_export_and_existing_archive_refuse_without_commit",
+        "test_headless_chart_preserves_terminal_gap_and_unrequested_panel",
+        "test_headless_chart_reopens_committed_quick_values_and_has_no_source_work",
+        "test_headless_exposure_preserves_observed_extrema_and_coverage",
+        "test_missing_blocker_display_and_sparse_panel_default_refusal",
+        "test_optional_population_uses_exact_authorization_even_after_a_warm_run",
+        "test_public_example_and_cli_export_are_byte_identical",
+        "test_publication_keeps_export_bound_to_original_generation[quick]",
+        "test_publication_keeps_export_bound_to_original_generation[research]",
+        "test_quick_categories_paginate_without_losing_values_or_support",
+        "test_quick_cli_rejects_multi_run_or_apf_research_before_reading_sources[extra0]",
+        "test_quick_cli_rejects_multi_run_or_apf_research_before_reading_sources[extra1]",
+        "test_quick_review_joins_exact_original_mark_keys_and_stays_bounded",
+        "test_research_failure_and_abstention_keep_original_scope",
+        "test_selected_growth_does_not_hide_terminal_or_compound_a_surviving_subset",
+        "test_selected_growth_uses_original_intervals_and_survives_export[B]",
+        "test_selected_growth_uses_original_intervals_and_survives_export[None]",
+        "test_strict_nulls_and_terminal_population_are_independent",
+        "test_tamper_and_unknown_request_fields_fail_before_render",
+        "test_unavailable_episode_does_not_mark_missing_population_complete",
+        "test_unsupported_mechanism_component_is_refused"
+      ],
+      "passed": 27,
+      "peak_rss_kib": 274116,
+      "wall_seconds": 21.14
+    }
+  },
+  "external_publications": 0,
+  "finance_runs": 0,
+  "independent_looks": 0,
+  "independent_outcome_reads": 0,
+  "oma": "fb61e6a6711ec2500ba8468267ee4d1ede898aff",
+  "package_candidate_pins": {
+    "src/quantbt/diagnostics/apf/dossier_publication.py": "40a79577b9b9852a6fd66584b3ce860ce1b9dd5096a5dc7f6ab30ad60be6005b",
+    "src/quantbt/diagnostics/apf/exports.py": "5abdc74a2edf80b8a09e81b8e783caad84170dd6df1262eb9f90cdfe3795b41c",
+    "src/quantbt/diagnostics/apf/research_dossier.py": "31bfab897a6b02b2ca3b12445534a0873da9c5e8cbcbf997909e30b0384f9e5f",
+    "src/quantbt/diagnostics/quick_dossier.py": "27e18eafb2f16410b6cf4888fd784362ca353e1e5467dcfce5077b7360477441"
+  },
+  "package_preimage_pins": {
+    "src/quantbt/diagnostics/apf/dossier_publication.py": "ab15be5e231a66c81783d269535cce945b2667b547dad014bfb8cb40236983ce",
+    "src/quantbt/diagnostics/apf/exports.py": "78a54c120ad4590dd464dc114de177d0191f5e548332c9990b04bde944d9b42a",
+    "src/quantbt/diagnostics/apf/research_dossier.py": "7c81de436215d7277d630b60b9edd3b65b764ca91ed263c18d7a6ac03031f966",
+    "src/quantbt/diagnostics/quick_dossier.py": "bbe47d49d632a8af59711dbc9f7a4645dc337b24e576e1e9ba2e23fb7386c167"
+  },
+  "plan_conflict_hunks": {
+    "Q121\u2013OMA": 0,
+    "Q121\u2013RI": 0,
+    "RI\u2013OMA": 1
+  },
+  "plan_steps": [
+    46,
+    47
+  ],
+  "public_export_method_signatures_match": true,
+  "q121": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "ri_preimage": "88ff8d31eef9833dc7ce23efdfeafa0476adc5b3",
+  "scope": "Quick and Research fixture publication and stable predecessor",
+  "status": "SCOPED_PUBLICATION_GENERATION_SOURCE_PASS",
+  "tmpfs_reclaimed_bytes": 4550656
+}

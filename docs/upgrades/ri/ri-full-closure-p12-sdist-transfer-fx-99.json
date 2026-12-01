@@ -1,0 +1,69 @@
+{
+  "available_bytes": 5394022400,
+  "available_inodes": 5641249,
+  "cleanup": {
+    "after": {
+      "bytes": 5394223104,
+      "inodes": 5641264
+    },
+    "before": {
+      "bytes": 5380927488,
+      "inodes": 5640362
+    },
+    "checked_host_processes": 173,
+    "phase": "package",
+    "remaining_paths": [],
+    "removed": [
+      "git-objects",
+      "source",
+      "backend-tmp"
+    ],
+    "verified_hashes": 15
+  },
+  "direct_and_rebuilt_wheel_qualification": "PENDING",
+  "parquet": "PENDING",
+  "peak_rss_bytes": 34893824,
+  "retained": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-040-sdist-transfer-fx-99/admission-plan.patch": "a33f6f9a2ae0bd2854421c2d23608dc7c3ce3e92c4ee91360598ca79000f310a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-040-sdist-transfer-fx-99/admission.json": "f6bb0615e05d573745116cb3ca642697082f9155fa5f7eeae6071b6359700962",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-040-sdist-transfer-fx-99/artifacts/quantbt_engine-1.2.1.tar.gz": "27c94667bd165d0939fef5f2b62e2d755431cb82a0aa11eea52ae047410f3f24",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-040-sdist-transfer-fx-99/candidate-sdist.py": "8d8effaf7ec61d83700204eba10d6ef795362469d00190887e95741f9a731cf4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-040-sdist-transfer-fx-99/journal.jsonl": "865f70bee1e3008a7910a2be07b178b6a776d81ecf6003239fecb275988d3c96",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-040-sdist-transfer-fx-99/logs/build.log": "3e57209b9128de74753573cd4661b9012559220e4d57da2edf0d05dea98f25aa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-040-sdist-transfer-fx-99/logs/restore.log": "59f627f6c944980cf2ee830ee7050b9eba9dbdfd87cb82b3b869c18170b01600",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-040-sdist-transfer-fx-99/retained-control/restored.json": "4d7cd198281e401a09de230cc8c924d0a646d112b7497175863f4a55d027135a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-040-sdist-transfer-fx-99/retained-control/retire-package.json": "5cf5f6aa31c00ccb98b25b7d852d926e1a4424ed00776978d47e99ad32778645",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-040-sdist-transfer-fx-99/retained-control/sdist.json": "7e0f470f9e21ad345ea81e292453d049b4f3eb39c54972f2d216a14c1beb4efa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-040-sdist-transfer-fx-99/retire.py": "f16db1122169c2d27b74b833d97482da6d1292860bd7d46857304ebb00df6156",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-040-sdist-transfer-fx-99/run.py": "6a95dcf6e5d1ef824a08317fbec1912cb9c49e965abc483ba4d07d48e02a998d"
+  },
+  "source_distribution": {
+    "added": [
+      "src/quantbt/core/financial_action_transfers.py"
+    ],
+    "artifact": {
+      "bytes": 2160539,
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-040-sdist-transfer-fx-99/artifacts/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "27c94667bd165d0939fef5f2b62e2d755431cb82a0aa11eea52ae047410f3f24"
+    },
+    "backend": "setuptools 82.0.1 build_meta.build_sdist",
+    "candidate": "2fbb3577e5079c97bee278cd56e6081ae99469ff",
+    "metadata": {
+      "CHANGELOG.md": "839939257a3d51e3ebae3c86cd4b038073fa676b289fd55a98d541b33bcee4bf",
+      "LICENSE": "de4547bb06fe67e03ed7f367f0b35be5803d842814c672b3f42fd108b80c8dc1",
+      "MANIFEST.in": "fb2a92df196d3391a1fa99c22c745a2a864becdd7d571bf392e2703359bd72a3",
+      "README.md": "54abf256ff55d79092321659a3050381db597119c8eead37a6f929d67e145871",
+      "pyproject.toml": "53079d65a14039a2cf7c2cec65fea817146c6d4940f657b83f6016131b00d404"
+    },
+    "other_members": 12,
+    "package_members": 823,
+    "replaced": [
+      "src/quantbt/core/financial_action_debt.py",
+      "src/quantbt/core/financial_action_import.py",
+      "src/quantbt/core/financial_action_partition.py",
+      "src/quantbt/core/financial_action_plan.py",
+      "src/quantbt/core/financial_action_receipts.py"
+    ]
+  },
+  "status": "EXACT_OFFLINE_SOURCE_DISTRIBUTION_PASS"
+}

@@ -1,0 +1,57 @@
+{
+  "cleanup": {
+    "after": {
+      "bytes": 14795137024,
+      "inodes": 5642011
+    },
+    "before": {
+      "bytes": 14794493952,
+      "inodes": 5641887
+    },
+    "host_processes": 170,
+    "inventory": {
+      "directories": 44,
+      "files": 52,
+      "internal_links": 25
+    },
+    "observed_free_delta_bytes": 643072,
+    "removed": [
+      "upgrade/private/ri/RI-12/full-closure-p09/native-lifecycle-catalog-budget-120/scratch/red",
+      "upgrade/private/ri/RI-12/full-closure-p09/native-lifecycle-catalog-budget-120/scratch/green"
+    ],
+    "scratch_remaining": 0
+  },
+  "regression": {
+    "at_limit": "BYTE_IDENTICAL_TO_SELECTED_ONLY",
+    "financial_executions": 0,
+    "green": {
+      "passed": 40
+    },
+    "green_peak_rss_bytes": 201535488,
+    "holdout_reads": 0,
+    "over_limit": [
+      "per_source",
+      "aggregate"
+    ],
+    "red": {
+      "failed": 2,
+      "passed": 1
+    }
+  },
+  "sha256": {
+    "src/quantbt/diagnostics/regime_native_lifecycle.py": "7995e3829a97b8a2b2f001b08a8a10820f4e2ca9cabfe9a914685861f8c9aa89",
+    "tests/diagnostics/test_regime_native_lifecycle_budget.py": "6dd2e3be1873140d9da0e0800ddd235028567d17c284c39cfa4815845f9010e2",
+    "upgrade/private/ri/RI-12/full-closure-p09/native-lifecycle-catalog-budget-120/admission.md": "9231587ff88f39afa93ece2d1991383920792da37be2a1022d1ad7f1dc0dabeb",
+    "upgrade/private/ri/RI-12/full-closure-p09/native-lifecycle-catalog-budget-120/green.log": "e8796fcceadb93ba3d8ab40f9972d958cd6f9cd4f92a1c543a3332098a0cc180",
+    "upgrade/private/ri/RI-12/full-closure-p09/native-lifecycle-catalog-budget-120/green.rss": "26b06ceaed8ab190387e1d05be4eb6ce9e9825d326fa5cb8982b752c217fe4d5",
+    "upgrade/private/ri/RI-12/full-closure-p09/native-lifecycle-catalog-budget-120/green.xml": "699da2f2168b1fbd72002b2bce2541c9eba9cc4f661ea1295202f135e34c809d",
+    "upgrade/private/ri/RI-12/full-closure-p09/native-lifecycle-catalog-budget-120/red.log": "3d119db7b5feb61e54257c5d2a166468eed31f4a0eef5a97f0b678317f0f991e",
+    "upgrade/private/ri/RI-12/full-closure-p09/native-lifecycle-catalog-budget-120/red.xml": "a796de208f9885c2a53686fd12088cebe5609a50bc5898be212e744cd17ce4a2"
+  },
+  "status": "LOCAL_SOURCE_PASS",
+  "worktrees": {
+    "oma": "867e8c6a9484adbffcb99d82d4cfc7f2d57a4801",
+    "q121": "9b72c21047ca31b3e770733f15a966af27998471",
+    "ri": "179d936240e2e54c46f08a8cb6f21af38063be31"
+  }
+}

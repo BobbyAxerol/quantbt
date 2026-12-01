@@ -1,0 +1,157 @@
+{
+  "schema": "quantbt.ri.phase_report.v1",
+  "phase_id": "RI-04",
+  "slice": "QUICK",
+  "status": "QUICK_SCOPE_REVIEW_READY",
+  "ri03_quick_owner_acceptance": "APPROVED_COMPLETE",
+  "accepted_scope_complete": true,
+  "full_ri04_track_complete": false,
+  "owner_review": "PENDING",
+  "baseline": {
+    "ri": "c7b4bc70dbb505b749989e4eeec1801ab3bc5ce9",
+    "q121": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+    "source_sha256": {
+      "src/quantbt/diagnostics/quick_analysis.py": "262722f3a3345977d0f9fc9ae2e38b0a00f28c438dd19641937efed0079ba120",
+      "src/quantbt/diagnostics/quick_preflight.py": "f8f6fd75de70da20deda7282cdbdc7a737bceabe6511ed223c2e66471e529e72",
+      "src/quantbt/diagnostics/apf/service.py": "23e623668c67d77961a7d466d96f310e3f2e02b98f4031f55f47a2849752bff7",
+      "src/quantbt/diagnostics/apf/normalization.py": "6eeffe046df778b1ef04c7bf6e0d01683808196bde941f466ead8d08f54cacd3",
+      "src/quantbt/diagnostics/quick_context.py": "ba680cf7a27f648fc8e301c0977303760e9960e8bde85ddec29083453ac851c9",
+      "src/quantbt/diagnostics/quick_efficiency.py": "cfe0ec3207ce33056526fcde5fad703e0ed8d38f7cb4a4d7515593ef6bda3704",
+      "src/quantbt/metrics/reporting/drawdown.py": "c9971eae467f05ee0155f859b8b3e7a19383bbcd8aa8aa9d89e39e0ddf957b7a",
+      "tests/diagnostics/test_quick_analysis.py": "9f3ac3004bedbcf78edb344930632abeb0d59b47c8c298166479bef9c415f36c"
+    },
+    "overlap": "RI owns its analysis, opt-in diagnostics handoff and companion hunks. Q121 owns durable callback and outcome work. Shared APF normalization and drawdown logic retain their existing versions."
+  },
+  "contract": {
+    "entry": "quantbt.diagnostics.QuantBTDiagnostics.analyze_quick",
+    "result_schema": "quantbt.ri.quick_analysis.v1",
+    "input_scope": "one continuous completed no-flow account, single currency, one capital segment and one hard axis",
+    "authorization": "original RI-02 preflight on the same directly admitted sealed bundle before cache reuse",
+    "outputs": [
+      "STATE_NET_PNL",
+      "STATE_PERIOD_RETURNS",
+      "EPISODES"
+    ],
+    "math_oracles": {
+      "nav": [
+        100,
+        110,
+        88,
+        96.8
+      ],
+      "state_A_observed_pnl": 18.8,
+      "state_unknown_observed_pnl": -22,
+      "global_drawdown": 0.2,
+      "terminal_nav_zero_pnl": -100,
+      "terminal_nav_negative_pnl": -150
+    }
+  },
+  "coverage": [
+    {
+      "requirements": [
+        "MET-01",
+        "MET-04",
+        "MET-05",
+        "CLK-08"
+      ],
+      "scope": "hard-label monetary reconciliation, unknown mass, population moments, actual path anchors and boundaries",
+      "status": "QUICK_SOURCE_PASS"
+    },
+    {
+      "requirements": [
+        "MET-11",
+        "V12-02",
+        "V12-10",
+        "V12-11",
+        "V12-12"
+      ],
+      "scope": "terminal losses, distinct log/later denominator validity and independent output blockers",
+      "status": "QUICK_SOURCE_PASS"
+    },
+    {
+      "requirements": [
+        "MET-02",
+        "MET-03",
+        "MET-08",
+        "MET-10",
+        "MET-12",
+        "V12-14",
+        "V12-39"
+      ],
+      "scope": "flows, masked growth, tails, campaigns, soft labels and recognition/settlement",
+      "status": "OPEN_OUTSIDE_QUICK_SLICE"
+    }
+  ],
+  "verification": {
+    "quick_source_cases": 9,
+    "owner_regression_source_cases": 342,
+    "commands": [
+      {
+        "key": "quick-metrics-v1",
+        "exit_code": 0,
+        "log_sha256": "2ea7def997c4fd033cf25c22c145988624ca1b0a4b5f0d7e20b65125f56e833f",
+        "passed": 9,
+        "wall_seconds": 7.08,
+        "max_rss_kib": 238320
+      },
+      {
+        "key": "quick-owner-v1",
+        "exit_code": 0,
+        "log_sha256": "72d0386ba8ee2830ef8b636d8c954c5079e1a43316dcd7368108dd6715f91eca",
+        "passed": 342,
+        "wall_seconds": 7.23,
+        "max_rss_kib": 244648
+      }
+    ],
+    "documentation_links": "PASS",
+    "canonical_source_layout": "PASS",
+    "financial_accounts": 0,
+    "builds": 0,
+    "installed_ri_runs": 0,
+    "remote_actions": 0
+  },
+  "resources": {
+    "admitted": {
+      "peak_bytes": 134217728,
+      "scratch_bytes": 125829120,
+      "retained_bytes": 8388608,
+      "reserve_bytes": 5368709120,
+      "workers": 1,
+      "timeout_seconds": 120,
+      "rss_bytes": 1073741824
+    },
+    "max_pytest_rss_kib": 244648
+  },
+  "cleanup": {
+    "event": "CUSTODY",
+    "utc": "2026-11-27T21:49:39.939787+00:00",
+    "status": "PASS",
+    "before": {
+      "free_bytes": 8091279360,
+      "free_inodes": 5615616
+    },
+    "after": {
+      "free_bytes": 8092028928,
+      "free_inodes": 5615799
+    },
+    "observed_free_delta": 749568,
+    "removed": {
+      "directory": 86,
+      "file": 79,
+      "link": 17
+    },
+    "allocated_scratch_before": 745472,
+    "remaining_scratch_bytes": 0,
+    "process_entries_scanned": 174,
+    "protected_paths_rechecked_twice": 42
+  },
+  "open_items": [
+    "Full RI-04 statistical, path, soft-state, cost, settlement and counterfactual views",
+    "RI-11 Quick dossier, CLI/export and installed qualification",
+    "Broader RI-02/03 scope and historical Q121 inventory mismatch remain separately recorded"
+  ],
+  "next_decisions": [
+    "Accept completed RI-04 Quick slice",
+    "Separately approve RI-11 Quick dossier and installed verification with its scoped budget"
+  ]
+}

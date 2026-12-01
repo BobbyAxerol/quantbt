@@ -1,0 +1,299 @@
+{
+  "schema": "quantbt.ri.next_local_stage_comparison_receipt.v1",
+  "phase": "ri-next-local-p04-first-divergence",
+  "status": "SCOPED_COMPLETE",
+  "recorded_at": "2026-11-28T21:09:13.016559+00:00",
+  "steps": [
+    {
+      "step": 16,
+      "status": "SCOPED_PASS",
+      "description": "Ordinary and delayed Q121 V6 receipts on one cross-margin control family and common terminal horizon."
+    },
+    {
+      "step": 17,
+      "status": "SCOPED_PASS",
+      "description": "Exact order 10, report 101, native operation 21, actor receipt 302 and explicit unavailability of unmatched stages."
+    },
+    {
+      "step": 18,
+      "status": "SCOPED_PASS",
+      "description": "First visible fill receipt at 14 versus 32. Earlier actor gaps prevent first attribution. Late-carry control keeps its as-known view."
+    },
+    {
+      "step": 19,
+      "status": "SCOPED_PASS",
+      "description": "Capital, sizing and cohort mismatches block pairing. Missing valuation preserves the discrepancy and withholds the original accounting claim."
+    },
+    {
+      "step": 20,
+      "status": "SCOPED_PASS",
+      "description": "Sealed exported original and synthetic control with separate recorded-fill, intent and policy scopes."
+    }
+  ],
+  "approvals": {
+    "local": "APPROVED",
+    "new_approval_required": false,
+    "phase_5": "ADVANCE_APPROVED",
+    "separate": [
+      "fresh financial policy replay",
+      "holdout",
+      "CI",
+      "merge",
+      "release"
+    ]
+  },
+  "baseline": {
+    "ri": "939ce0a9b52dc1a165be8e5deaf161b4c1cc33be",
+    "q121": "14502179d87713a8401256e911f0ae737d1ac58c",
+    "source": "a2ce75fa9e9edc85f5cf6f21b6403c7b05271d19",
+    "tree": "5500e12762fba71c3bc66a7fabe1ad965518a18f",
+    "source_pack": {
+      "sha256": "3a424c2ca22e66b7b97daaffb79e257b84e7d2880c8fff677c8f328d93406069",
+      "bytes": 1416800,
+      "candidate_commit": "a2ce75fa9e9edc85f5cf6f21b6403c7b05271d19",
+      "candidate_tree": "5500e12762fba71c3bc66a7fabe1ad965518a18f",
+      "exact_parents": [
+        "14502179d87713a8401256e911f0ae737d1ac58c",
+        "939ce0a9b52dc1a165be8e5deaf161b4c1cc33be"
+      ]
+    }
+  },
+  "parallel": {
+    "previous_q121": "14502179d87713a8401256e911f0ae737d1ac58c",
+    "terminal_q121": "7aacfe26674b6d2da1c411b4bee14dd981987b2f",
+    "terminal": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/physical-action-durable-receipts-61/exit-custody.json",
+      "sha256": "902cf67c0e95b2ec9664c1991d2b2f66e7b7a36e7ac3acd779932b2445532217"
+    },
+    "successor_source": {
+      "path": "upgrade/private/ri/RI-09/next-local-stage-bridge-01/attempt-001/retained-control/terminal-tail.json",
+      "sha256": "8e77cd0a75f45d4f8116d0de15b627932dd74c6809e03d0c56b9d355f17fb43d"
+    },
+    "shared_path": "upgrade/implement.md",
+    "overlap": [
+      "src/quantbt/backends/financial_stream_adapter.py",
+      "src/quantbt/core/financial_action_plan.py",
+      "src/quantbt/core/financial_stream_action.py",
+      "src/quantbt/core/financial_stream_before.py"
+    ],
+    "contract": [
+      "physical correction receipt dispatch",
+      "receipt-aware revision publication",
+      "durable stream restore"
+    ],
+    "owner": "Q121 produces original execution authority; RI consumes the exact retained books.",
+    "integration_order": "Q121 /60 installed terminal first, then RI overlay; rerun affected source on Q121 /61 terminal",
+    "inherited": {
+      "status": "OPEN",
+      "missing": 15988,
+      "changed": 3
+    }
+  },
+  "admission": {
+    "path": "upgrade/private/ri/RI-09/next-local-stage-bridge-01/attempt-001/admission.json",
+    "sha256": "4d91dfe2c90786b8fb114ff9f236586f2e6f4a0571b80576255daa920f3fb1fb"
+  },
+  "verification": {
+    "test_cases_each": 30,
+    "environments": [
+      "source",
+      "wheel",
+      "sdist-wheel",
+      "terminal-tail source"
+    ],
+    "installed_core_members": 811,
+    "cold": [
+      {
+        "path": "upgrade/private/ri/RI-09/next-local-stage-bridge-01/attempt-001/retained-control/source-stages.json",
+        "sha256": "2e7e1a28a81ad310b18a6f0d629ca960ef70eb6099d33c3014a0a87b9813da89"
+      },
+      {
+        "path": "upgrade/private/ri/RI-09/next-local-stage-bridge-01/attempt-001/retained-control/wheel-stages.json",
+        "sha256": "2e7e1a28a81ad310b18a6f0d629ca960ef70eb6099d33c3014a0a87b9813da89"
+      },
+      {
+        "path": "upgrade/private/ri/RI-09/next-local-stage-bridge-01/attempt-001/retained-control/sdist-wheel-stages.json",
+        "sha256": "2e7e1a28a81ad310b18a6f0d629ca960ef70eb6099d33c3014a0a87b9813da89"
+      },
+      {
+        "path": "upgrade/private/ri/RI-09/next-local-stage-bridge-01/attempt-001/retained-control/terminal-tail-stages.json",
+        "sha256": "2e7e1a28a81ad310b18a6f0d629ca960ef70eb6099d33c3014a0a87b9813da89"
+      }
+    ],
+    "Test_logs": [
+      {
+        "path": "upgrade/private/ri/RI-09/next-local-stage-bridge-01/attempt-001/logs/source-tests.log",
+        "sha256": "f21b90adfe490c58908ee4f7151c85516a8565f6b9a185591ae13e65d4cc6e49"
+      },
+      {
+        "path": "upgrade/private/ri/RI-09/next-local-stage-bridge-01/attempt-001/logs/wheel-tests.log",
+        "sha256": "92299b33d8f511083bc2d176c38b2acbe651c78a437122464d669e5477335bde"
+      },
+      {
+        "path": "upgrade/private/ri/RI-09/next-local-stage-bridge-01/attempt-001/logs/sdist-wheel-tests.log",
+        "sha256": "6d81ea01a7c8845e663f50a4a85fd058b0a50e360a3df88a484812a5da1ea4ac"
+      },
+      {
+        "path": "upgrade/private/ri/RI-09/next-local-stage-bridge-01/attempt-001/logs/terminal-tail-tests.log",
+        "sha256": "ab941e5cf9a478519ce9f9ede1bf2161989b59793dcfa0b3af553ee8b27e8774"
+      }
+    ],
+    "original_receipts": {
+      "path": "upgrade/private/ri/RI-09/next-local-stage-bridge-01/attempt-001/retained-control/sources/observed.json",
+      "sha256": "ef1728d1adae1e7a288105a24d1e6bcfea69e3736182c8a411b452a742e91daa"
+    },
+    "original_expected": {
+      "path": "upgrade/private/ri/RI-09/next-local-stage-bridge-01/attempt-001/retained-control/sources/expected.json",
+      "sha256": "c0736eecb014ad64058b3038b16978ccbfa7a47dfb575665cf171755fefdb99c"
+    },
+    "first_visible": {
+      "expected": {
+        "context": "q121-cross-retained-client-dispatch",
+        "economic_ns": 5,
+        "known_ns": 14,
+        "origin": "origin-1",
+        "revision": "FILL-v0",
+        "source": "sha256:2c7d05022c6d65ed2975ca8b4f9eb7e9c25a0d1aa2225f29dfe26b2718b03771#/values/received/0",
+        "stage": "FILL",
+        "supersedes": null,
+        "unavailable": null,
+        "value": {
+          "effective_fee": 1,
+          "operation": 21,
+          "order": 10,
+          "price": "96",
+          "quantity_lots": -2,
+          "receipt": 302,
+          "received_ns": 14,
+          "report": 101
+        }
+      },
+      "observed": {
+        "context": "q121-cross-retained-client-dispatch",
+        "economic_ns": 5,
+        "known_ns": 32,
+        "origin": "origin-1",
+        "revision": "FILL-v0",
+        "source": "sha256:18adc2f6fca61f019fa9bdebdb21d2349d257dd2038a51f98f861c8a0a86e75c#/values/received/0",
+        "stage": "FILL",
+        "supersedes": null,
+        "unavailable": null,
+        "value": {
+          "effective_fee": 1,
+          "operation": 21,
+          "order": 10,
+          "price": "96",
+          "quantity_lots": -2,
+          "receipt": 302,
+          "received_ns": 32,
+          "report": 101
+        }
+      },
+      "origin": "origin-1",
+      "stage": "FILL",
+      "status": "DIFFERENT"
+    },
+    "first_attributable": null,
+    "earlier_stage_gaps": [
+      "DECISION",
+      "ADMISSION",
+      "ARRIVAL"
+    ],
+    "first_verdict": "EARLIER_STAGE_COVERAGE_INCOMPLETE",
+    "corrected_receipts": [
+      14,
+      32
+    ],
+    "alpha_terminal": [
+      22,
+      32
+    ],
+    "pre_cutoff_closed": [
+      1,
+      0
+    ],
+    "final_net": -3,
+    "final_fees": 6,
+    "original_financial_reconciliation": false,
+    "independent_financial_reconciliation": true,
+    "replay_claim": {
+      "actual_venue_parity": false,
+      "automatic_account_or_score_writes": false,
+      "financial_reconciliation": false,
+      "policy_rerun_question": true,
+      "simulator_fill_generation_verified": false
+    },
+    "new_financial_runs": 0,
+    "holdout_looks": 0
+  },
+  "build": {
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-09/next-local-stage-bridge-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "4dc177a86d34bb3c2afe8ece43b8a198c2570a31a1d292240f5635062075f17a",
+      "bytes": 2522165
+    },
+    "sdist": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-09/next-local-stage-bridge-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "a21128d3fd99cdb36b9c2d7e701db92ce96ece49f76e993b55a8c938a286c533",
+      "bytes": 2123927
+    },
+    "sdist-wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-09/next-local-stage-bridge-01/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "4dc177a86d34bb3c2afe8ece43b8a198c2570a31a1d292240f5635062075f17a",
+      "bytes": 2522165
+    }
+  },
+  "cleanup": {
+    "receipt": {
+      "path": "upgrade/private/ri/RI-09/next-local-stage-bridge-01/attempt-001/custody.json",
+      "sha256": "dcba8f115da6f9403a66c0d99ad060ffebc2d1884c5ffb692ed5c9ea970c98ee"
+    },
+    "status": "PASS",
+    "after": {
+      "bytes": 5526134784,
+      "inodes": 5560420
+    },
+    "observed_free_bytes": 118702080,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 110,
+    "retained_bytes": 10958367
+  },
+  "operational_stops": [
+    {
+      "path": "upgrade/private/ri/RI-09/next-local-stage-bridge-01/attempt-001/retained-control/resource-checkpoint.json",
+      "sha256": "8f5a05f25001961454d79da35f1570146992f60feb061f068d419c3a6a3a3f7d"
+    },
+    {
+      "path": "upgrade/private/ri/RI-09/next-local-stage-bridge-01/attempt-001/retained-control/test-resource-checkpoint.json",
+      "sha256": "df233a5364349c54834952d963964dc80871b736fbbd0a20050599f9af7f0741"
+    }
+  ],
+  "technical_debt": [
+    {
+      "owner": [
+        "RI-09",
+        "RI-11"
+      ],
+      "status": "OPEN",
+      "item": "Extended stages need multiple ordered events and source-clock validation."
+    }
+  ],
+  "gaps": [
+    {
+      "owner": [
+        "Q121",
+        "deployment owner"
+      ],
+      "status": "OPEN",
+      "item": "Matched decision, admission, arrival, carry and marks for original account at common cutoff."
+    },
+    {
+      "owner": [
+        "Q121"
+      ],
+      "status": "OPEN",
+      "item": "Inherited custody."
+    }
+  ],
+  "next_phase": "ri-next-local-p05-reactive-migration"
+}

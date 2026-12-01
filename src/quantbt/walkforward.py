@@ -1099,6 +1099,8 @@ class WalkForwardEngine:
                 raise ValueError("META_METHODOLOGY_UNSUPPORTED: optimizing param_ranges required")
             self._meta_runtime = PublicMetaRuntime(self, meta_history, param_ranges)
             self._is_pool_observer = self._meta_runtime.capture
+        elif getattr(meta_history, "regime_gate", None) is not None:
+            raise ValueError("RI_REGIME_POLICY_UNSUPPORTED: the efficiency gate requires active Meta Selection")
         profile_enabled = bool(self.config.metadata.get("profile_walkforward", False))
         perf01_enabled = bool(self.config.metadata.get("perf_01_profile", False))
         self._performance_profile = {"enabled": profile_enabled, "strategy_calls": 0, "score_calls": 0}

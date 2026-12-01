@@ -1,11 +1,12 @@
 from copy import deepcopy
 from dataclasses import replace
+from hashlib import sha256
 import json
 import pickle
 
 import pytest
 
-from tools.mode5_diagnostics.access import AccessPolicy
+from tools.mode5_diagnostics.access import AccessPolicy, AccessWitness
 from tools.mode5_dossier.records import Record
 from tools.mode5_dossier.evidence import EvidenceCatalog, Source, Matrix, reconcile_rosters
 from tools.mode5_dossier.dossier import Dossier, ordered_advice, invalidation, DEPENDENCIES, radar_point
@@ -176,6 +177,23 @@ def test_json_roundtrip_and_no_nonfinite(tmp_path):
         Record.of({"bad": float("nan")})
 
 
+def test_catalog_preserves_sorted_keys_and_last_duplicate_value(tmp_path):
+    raw = b'{"z":{"b":1,"a":2},"first":[0],"a":["discard"],"a":{"01":"keep","-1":"key"}}'
+    path = tmp_path / "ordered.json"
+    path.write_bytes(raw)
+    digest = sha256(raw).hexdigest()
+    source = Source("registered", str(path), digest, len(raw), AccessWitness(digest, "synthetic", 0, 1, 1))
+    policy = AccessPolicy("diagnostic-order", ("synthetic",), (digest,), 1, "diagnostic")
+    catalog = EvidenceCatalog([source], policy)
+
+    document = catalog.require_ref(catalog.ref("registered"))
+    assert list(document) == ["a", "first", "z"]
+    assert list(document["z"]) == ["a", "b"]
+    assert list(document["a"]) == ["-1", "01"]
+    assert catalog.require_ref(catalog.ref("registered", "/a/01")) == "keep"
+    assert catalog.require_ref(catalog.ref("registered", "/first/0")) == 0
+
+
 @pytest.mark.parametrize("change", ["future", "holdout", "tamper", "wrong_ref"])
 def test_source_maturity_access_tamper(tmp_path, change):
     _, cat, _ = fixture(tmp_path)
@@ -228,6 +246,16 @@ def test_catalog_returned_values_do_not_mutate_snapshot(tmp_path):
     value = cat.read("registered", "/cells")
     value[0]["utility"] = 99
     assert cat.read("registered", "/cells/0/utility") == .2
+    ref = cat.ref("registered")
+    snapshot = cat.require_ref(ref)
+    other = cat.require_ref(ref)
+    snapshot["cells"][0]["utility"] = 99
+    snapshot["inventory"]["candidate_environment"].append("unregistered")
+    assert cat.require_ref(ref) == other
+    assert other["cells"][0]["utility"] == .2
+    assert other["inventory"]["candidate_environment"] == [
+        "candidate_environment/0", "candidate_environment/1"
+    ]
 
 
 @pytest.mark.parametrize("change", ["channel", "reference", "schema", "budget", "deploy", "rng", "rights"])

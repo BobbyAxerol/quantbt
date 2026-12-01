@@ -1,0 +1,404 @@
+{
+  "schema": "quantbt.ri.quick_headless_qualification.v1",
+  "status": "LOCAL_SCOPE_COMPLETE",
+  "admission": {
+    "event": "ADMITTED",
+    "utc": "2026-11-28T14:31:41.791011+00:00",
+    "approval": "continue approved remaining RI engineering scopes",
+    "ri": "9e8c67af6d18ac1b5697b5ced3c1b6b587a8d6ab",
+    "primary_candidate": "170a59831d996d248edbf7f4f7bc715a3c8c3cf9",
+    "q121_base": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+    "detached": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+    "primary_status": [
+      " M upgrade/implement.md",
+      "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+    ],
+    "detached_status": [
+      "?? tests/q12116/test_carry167_bulk_controller.py"
+    ],
+    "primary_handoff": "231ba5e46cb91e80d43b80bfee4f3a27d9a6038b783ff848376466fac908ae3e",
+    "terminal": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/nonzero-bar-stream-48/exit-custody.json",
+    "native": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/working-recorded-quantity-47/native25-artifact.json",
+    "shared": [
+      "unified plan disjoint hunks",
+      "common renderer call only, unchanged terminal Q121 code",
+      "Q121 /48 native window and terminal evidence stays at the original owner"
+    ],
+    "owner": {
+      "RI": "Quick dossier cold read and numeric chart projection",
+      "Q121": "shared domain renderer, native execution and custody"
+    },
+    "scratch": [
+      "upgrade/private/ri/RI-11/quick-headless-01/attempt-001/scratch"
+    ],
+    "scratch_inventory": [
+      "isolated Git export, index and objects",
+      "exact isolated consumer locations",
+      "temporary package staging/sdist",
+      "pytest, Python and Matplotlib caches",
+      "ephemeral testing output"
+    ],
+    "expected": {
+      "studies": 0,
+      "independent_reads": 0,
+      "new_financial_runs": 0,
+      "install_targets": 2
+    },
+    "budget": {
+      "peak_bytes": 301989888,
+      "scratch_bytes": 234881024,
+      "retained_bytes": 67108864,
+      "reserve_bytes": 5368709120,
+      "workers": 1,
+      "timeout_seconds": 240,
+      "rss_bytes": 1073741824
+    },
+    "before": {
+      "bytes": 5969690624,
+      "inodes": 5578789
+    },
+    "inputs": {
+      "AGENTS.md": "313c9f939c1e6762d777db3b17f2e1fc59e0bbd426b67a8729367bebc0a16b42",
+      "docs/BUILD_TEST_CLEANUP.md": "1e8ad444bb1cb539578a82e1983270dc7cef0cceabffb2870296e01c23a4f086",
+      "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+      "docs/upgrades/ri/ri-confirmation-protocol.json": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774",
+      "docs/upgrades/ri/ri-native-reset-panel.json": "0e0031c150282930e8f7cd80c77b2b18bdcf023a1fcb1e6500cb80af7dba9768",
+      "docs/upgrades/ri/ri-native-transition.json": "b9a5337e0f36aa38b6a29f8383ebd93d2949d0c5fc0c39c4f204ad10ca4c4eca",
+      "../../../.maturin/q121-16-8/attempt-002/working-recorded-quantity-47/exit-custody.json": "828ed681af409caa7452fbcc516144d476e849da976f0eb62b9ee20c2ab05c8c",
+      "../../../.maturin/q121-16-8/attempt-002/working-recorded-quantity-47/native25-artifact.json": "8c51233141487929373bd850fa358170b390b459fadb327459cd11fac9ca50ba",
+      "../../../.maturin/q121-16-8/attempt-002/working-recorded-quantity-47/producer/core-artifacts.json": "13ad38de24ea01d544c8b4278d636ecba0d55429ec3e5ddfa6bdc161f7bc3189",
+      "../../../.maturin/q121-16-8/attempt-002/nonzero-bar-stream-48/exit-custody.json": "e64e9d42d92555bf128eb4c904259b0d2a66bf38a44a382de1952e6398d4338f",
+      "../../../.maturin/q121-16-8/attempt-002/nonzero-bar-stream-48/producer-v3/core-artifacts.json": "d5d95f27018cdd512c316e4f5cdc7c8d0bf74fff4380471577959cb27e9c49b8",
+      "../../../.maturin/q121-16-8/attempt-002/nonzero-bar-stream-48/late-finalization/final-validation.json": "472f3b3e183da51df4bfb7c7619fc82b72656dbe7119f702f33c60da66177323",
+      "../../../.maturin/q121-16-8/attempt-002/nonzero-bar-stream-48/closure/final-validation.json": "e57d24b8a4ed351a88d2b38a85068df2f8691d2f503688b66bbad82d2b278eba",
+      "../../../.maturin/q121-16-8/attempt-002/nonzero-bar-stream-48/late-finalization/publication-delta.json": "7235026a878f4323d9fad8549904d8eb21ce4205cd5fab825a0c602151d2eace",
+      "docs/upgrades/ri/ri-apf-multi-size.json": "195a8d723ce8624541a6122e201536ace63063779f39d229937aa47cdcb1fda7",
+      "upgrade/private/ri/RI-11/attempt-001/examples/wheel-v2/dossier/COMMITTED": "d9783bd87354b3a2a711ca4250115d02244c3781bb28c29985e5a6b2438bb531",
+      "upgrade/private/ri/RI-11/attempt-001/examples/wheel-v2/dossier/dossier.json": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+      "upgrade/private/ri/RI-11/attempt-001/examples/wheel-v2/dossier/report.md": "8b5448da287ba7f24c916bc62d08439a3eb1150d8bf5ed560a34f71072b22fb1",
+      "upgrade/private/ri/RI-11/attempt-001/examples/wheel-v2/dossier/ri_manifest.json": "f637d429816310d46d53f486280f013cc94420c8161503dede583aaecc3ba778",
+      "upgrade/private/ri/RI-11/attempt-001/examples/wheel-v2/cli/COMMITTED": "d9783bd87354b3a2a711ca4250115d02244c3781bb28c29985e5a6b2438bb531",
+      "upgrade/private/ri/RI-11/attempt-001/examples/wheel-v2/cli/dossier.json": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+      "upgrade/private/ri/RI-11/attempt-001/examples/wheel-v2/cli/report.md": "8b5448da287ba7f24c916bc62d08439a3eb1150d8bf5ed560a34f71072b22fb1",
+      "upgrade/private/ri/RI-11/attempt-001/examples/wheel-v2/cli/ri_manifest.json": "f637d429816310d46d53f486280f013cc94420c8161503dede583aaecc3ba778"
+    }
+  },
+  "verification": {
+    "sync": {
+      "q121": "170a59831d996d248edbf7f4f7bc715a3c8c3cf9",
+      "ri": "9e8c67af6d18ac1b5697b5ced3c1b6b587a8d6ab",
+      "candidate_commit": "c1951d5dbd61f6e7d6779bf0a00e634848b87917",
+      "candidate_tree": "9cf1e627392aeecbbd0511907f136a7dd69a0feb",
+      "overlay_files": [
+        "src/quantbt/diagnostics/quick_dossier.py",
+        "src/quantbt/viz/domain_ri_quick.py",
+        "tests/diagnostics/test_quick_dossier.py"
+      ]
+    },
+    "targets": {
+      "source": {
+        "tests": 87,
+        "chart_proof": {
+          "dossier_id": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+          "panels": [
+            {
+              "key": "state_net_pnl",
+              "unit": "USD",
+              "values": [
+                -22.0,
+                18.799999999999997
+              ],
+              "labels": [
+                "CHOP_LIKE (1/1)",
+                "EFFICIENT (2/2)"
+              ]
+            },
+            {
+              "key": "state_period_returns",
+              "unit": "fraction per period",
+              "values": [
+                -0.20000000000000007,
+                0.09999999999999998
+              ],
+              "labels": [
+                "CHOP_LIKE (1/1)",
+                "EFFICIENT (2/2)"
+              ]
+            }
+          ],
+          "artifacts": {
+            "quick.png": {
+              "bytes": 83001,
+              "sha256": "eb2508a0c0d0ccb4a4ea4a84411a6f32e5441e180fafb339d0c1d765fd3bf6d2"
+            }
+          },
+          "financial_replays": 0,
+          "optimizer_calls": 0,
+          "normalization_calls": 0,
+          "page_count": 1
+        },
+        "wall_seconds": 16.14,
+        "max_rss_kib": 298288,
+        "apf_multi_size_sha256": "f9db26d7afd3c899ceec629191cca6f785c1602e825840e070e6382773900770",
+        "proof_sha256": "922b43ee6d22dc32bba1d3b0f7bbc52b22dbb0f61c756c980847c5257ae4a316"
+      },
+      "wheel": {
+        "tests": 87,
+        "chart_proof": {
+          "dossier_id": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+          "panels": [
+            {
+              "key": "state_net_pnl",
+              "unit": "USD",
+              "values": [
+                -22.0,
+                18.799999999999997
+              ],
+              "labels": [
+                "CHOP_LIKE (1/1)",
+                "EFFICIENT (2/2)"
+              ]
+            },
+            {
+              "key": "state_period_returns",
+              "unit": "fraction per period",
+              "values": [
+                -0.20000000000000007,
+                0.09999999999999998
+              ],
+              "labels": [
+                "CHOP_LIKE (1/1)",
+                "EFFICIENT (2/2)"
+              ]
+            }
+          ],
+          "artifacts": {
+            "quick.png": {
+              "bytes": 83001,
+              "sha256": "eb2508a0c0d0ccb4a4ea4a84411a6f32e5441e180fafb339d0c1d765fd3bf6d2"
+            }
+          },
+          "financial_replays": 0,
+          "optimizer_calls": 0,
+          "normalization_calls": 0,
+          "page_count": 1
+        },
+        "wall_seconds": 14.45,
+        "max_rss_kib": 298152,
+        "apf_multi_size_sha256": "f9db26d7afd3c899ceec629191cca6f785c1602e825840e070e6382773900770",
+        "proof_sha256": "922b43ee6d22dc32bba1d3b0f7bbc52b22dbb0f61c756c980847c5257ae4a316"
+      },
+      "sdist-wheel": {
+        "tests": 87,
+        "chart_proof": {
+          "dossier_id": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+          "panels": [
+            {
+              "key": "state_net_pnl",
+              "unit": "USD",
+              "values": [
+                -22.0,
+                18.799999999999997
+              ],
+              "labels": [
+                "CHOP_LIKE (1/1)",
+                "EFFICIENT (2/2)"
+              ]
+            },
+            {
+              "key": "state_period_returns",
+              "unit": "fraction per period",
+              "values": [
+                -0.20000000000000007,
+                0.09999999999999998
+              ],
+              "labels": [
+                "CHOP_LIKE (1/1)",
+                "EFFICIENT (2/2)"
+              ]
+            }
+          ],
+          "artifacts": {
+            "quick.png": {
+              "bytes": 83001,
+              "sha256": "eb2508a0c0d0ccb4a4ea4a84411a6f32e5441e180fafb339d0c1d765fd3bf6d2"
+            }
+          },
+          "financial_replays": 0,
+          "optimizer_calls": 0,
+          "normalization_calls": 0,
+          "page_count": 1
+        },
+        "wall_seconds": 14.26,
+        "max_rss_kib": 298168,
+        "apf_multi_size_sha256": "f9db26d7afd3c899ceec629191cca6f785c1602e825840e070e6382773900770",
+        "proof_sha256": "922b43ee6d22dc32bba1d3b0f7bbc52b22dbb0f61c756c980847c5257ae4a316"
+      }
+    },
+    "package_members": 787,
+    "artifacts": {
+      "wheel": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-11/quick-headless-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "291c6966b6711db3870add9f938dd0d8509c9f09dd1a3991031a3e4adc27e564",
+        "bytes": 2429466
+      },
+      "sdist": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-11/quick-headless-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "25cae2b81b3421aa81d59e4db857ef3a3d3fb23e4dc5f9d5976637179c81a926",
+        "bytes": 2047437
+      },
+      "sdist-wheel": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-11/quick-headless-01/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "291c6966b6711db3870add9f938dd0d8509c9f09dd1a3991031a3e4adc27e564",
+        "bytes": 2429466
+      }
+    },
+    "q121": {
+      "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+      "terminal_sha256": "e64e9d42d92555bf128eb4c904259b0d2a66bf38a44a382de1952e6398d4338f",
+      "missing": 15988,
+      "changed": 3
+    },
+    "scope": "Quick observed account state net PnL and mean simple period return",
+    "preserved_failed_invocation": {
+      "event": "END",
+      "key": "build",
+      "utc": "2026-11-28T14:32:33.058791+00:00",
+      "exit_code": 1,
+      "sha256": "c3c745f72fc2aa0d7a17e59eb60456e812fc484411eb58a1572873b26abe716a"
+    }
+  },
+  "custody": {
+    "event": "CUSTODY",
+    "status": "PASS",
+    "utc": "2026-11-28T14:34:09.165043+00:00",
+    "before": {
+      "bytes": 5831442432,
+      "inodes": 5570012
+    },
+    "after": {
+      "bytes": 5953748992,
+      "inodes": 5578713
+    },
+    "observed_free_bytes": 122306560,
+    "allocated_scratch_bytes": 122314752,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 84,
+    "reviewed_process_entries": 176,
+    "retained_bytes": 9891890
+  },
+  "custody_sha256": "44ac4337b207c03b3716de1751259d8e34dcc79ce3d31321dc23204ab3342f37",
+  "log_receipts": [
+    {
+      "event": "END",
+      "key": "sync",
+      "utc": "2026-11-28T14:31:54.076189+00:00",
+      "exit_code": 0,
+      "sha256": "3222f918a99a8ce7b21bfbef83c05cea7504026bd8a32a0af270812e07a55f6b"
+    },
+    {
+      "event": "END",
+      "key": "qualify-source",
+      "utc": "2026-11-28T14:32:10.301411+00:00",
+      "exit_code": 0,
+      "sha256": "6b75feaa95ddbc29456f24b2d5c532b7845af8c6ca72306537c0dc75da7c7f4c"
+    },
+    {
+      "event": "END",
+      "key": "overlay",
+      "utc": "2026-11-28T14:32:32.207415+00:00",
+      "exit_code": 0,
+      "sha256": "9d5679fd1af0d603739ff8017d65981fbba936fa0c295a6e9cf67b94096e0312"
+    },
+    {
+      "event": "END",
+      "key": "pack",
+      "utc": "2026-11-28T14:32:32.882049+00:00",
+      "exit_code": 0,
+      "sha256": "83fe1f8f9924a56339ace397cc311db16a32543cef272ddd49ef056d23f2c8b9"
+    },
+    {
+      "event": "END",
+      "key": "build",
+      "utc": "2026-11-28T14:32:33.058791+00:00",
+      "exit_code": 1,
+      "sha256": "c3c745f72fc2aa0d7a17e59eb60456e812fc484411eb58a1572873b26abe716a"
+    },
+    {
+      "event": "END",
+      "key": "build-exact",
+      "utc": "2026-11-28T14:32:52.582063+00:00",
+      "exit_code": 0,
+      "sha256": "93b8e9133e958ae5580c3c9382d11f6a6aecac97903c374d6c648ef8774d1391"
+    },
+    {
+      "event": "END",
+      "key": "install-wheel",
+      "utc": "2026-11-28T14:32:53.153490+00:00",
+      "exit_code": 0,
+      "sha256": "f573224027fca55b9f09df6d366213d2bfee118056ff593275a886c2835b18d5"
+    },
+    {
+      "event": "END",
+      "key": "qualify-wheel",
+      "utc": "2026-11-28T14:33:07.841082+00:00",
+      "exit_code": 0,
+      "sha256": "350c71d558800fabc5b539b824bd965801bd6fb3976a3147b59b4d8500e8bfd9"
+    },
+    {
+      "event": "END",
+      "key": "install-sdist-wheel",
+      "utc": "2026-11-28T14:33:08.233521+00:00",
+      "exit_code": 0,
+      "sha256": "483721e788c02445698f573bb61f0c0cb2c7ad582572d67bddfbb7c805e81fe7"
+    },
+    {
+      "event": "END",
+      "key": "qualify-sdist-wheel",
+      "utc": "2026-11-28T14:33:22.697518+00:00",
+      "exit_code": 0,
+      "sha256": "73305a893687aec970959d115116e70e9654b8d214c37d801e87c51e34e1a0bc"
+    },
+    {
+      "event": "END",
+      "key": "cold-source",
+      "utc": "2026-11-28T14:33:28.082430+00:00",
+      "exit_code": 0,
+      "sha256": "065254a4c2d86b270fa45737f7467ecc9170758e0805d4a5e27f6ba1a461b850"
+    },
+    {
+      "event": "END",
+      "key": "cold-wheel",
+      "utc": "2026-11-28T14:33:33.239140+00:00",
+      "exit_code": 0,
+      "sha256": "a2175fa76bb4c6f8aee7f5ebce55f9ce5c9d0890825ec33896890734a9ea752a"
+    },
+    {
+      "event": "END",
+      "key": "cold-sdist-wheel",
+      "utc": "2026-11-28T14:33:38.454948+00:00",
+      "exit_code": 0,
+      "sha256": "a9a7b5b98aab5781c79b56cd60568d1a61b167cc55ddbbad1bdd10a8969fe7c8"
+    }
+  ],
+  "candidate_pack": {
+    "sha256": "adc00381629746044e7711b97f6cca3ac82f45f4d02dde9095e0193d1c02649d",
+    "bytes": 1380707,
+    "candidate_commit": "c1951d5dbd61f6e7d6779bf0a00e634848b87917",
+    "candidate_tree": "9cf1e627392aeecbbd0511907f136a7dd69a0feb",
+    "exact_parents": [
+      "170a59831d996d248edbf7f4f7bc715a3c8c3cf9",
+      "9e8c67af6d18ac1b5697b5ced3c1b6b587a8d6ab"
+    ]
+  },
+  "owners": {
+    "RI": "Quick cold read and chart projection",
+    "Q121": "render engine, native clocks and custody"
+  },
+  "terminal_gates": {
+    "cross_dossier_plots": "OPEN",
+    "real_alpha": "OPEN",
+    "inherited": "OPEN",
+    "release": "OPEN"
+  }
+}

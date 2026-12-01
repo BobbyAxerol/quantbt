@@ -1,0 +1,89 @@
+{
+  "added": [
+    "src/quantbt/metrics/reporting/amounts.py"
+  ],
+  "archive_stream": true,
+  "candidate": "6a2e695ef0355921a772d6daeced2fb8e0fb96d9",
+  "changed": {
+    "src/quantbt/metrics/reporting/action_population.py": [
+      "f223f7bbc349ee1e43eeba8ea8172c2cc2f7e4eaac87268cfc5031086cf4a1bf",
+      "d5207c3385b719baa7ead0d685ee453bb1645538ed713b9b0e2234f710e7565b"
+    ],
+    "src/quantbt/metrics/reporting/ledger.py": [
+      "94198ffbfcdc6d34b9ac1f7c32d76682505b24c081c65cfd5bf5a18e82a3f3bf",
+      "1da5097eed5d82ca9bdeb05c1ba02ca279c6c37477963a503afab1af5e1ae89a"
+    ]
+  },
+  "cleanup": {
+    "after": {
+      "bytes": 6442450944,
+      "inodes": 1274046
+    },
+    "before": {
+      "bytes": 6437679104,
+      "inodes": 1273991
+    },
+    "checked_host_processes": 179,
+    "mount_inactive": true,
+    "observed_scratch_reclaimed_bytes": 4771840,
+    "phase": "composition",
+    "remaining_paths": [],
+    "removed": [
+      "git-index",
+      "git-objects",
+      "verify-candidate"
+    ],
+    "verified_hashes": 26
+  },
+  "cleanup_pins": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-055-static-ledger-signed-pnl-104/admission.json": "e0f7ea170c41d0c1709e97676d255c8a5482597ff309ad809266ba3e0d1e18b3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-055-static-ledger-signed-pnl-104/admission.md": "6735995a3705bd6d6a10441d739e8e6f5ac1c4f9e52c4715152fbd01a8bd9868",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-055-static-ledger-signed-pnl-104/check-composed-links.py": "0563320cff0acb89b50a1b597641943c59fa3a931db9391387f9993d7b783227",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-055-static-ledger-signed-pnl-104/journal.jsonl": "1463b8451dd7b32a562d9acc8411493478c6efbf8872cec18e74fe7f9bb4ebba",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-055-static-ledger-signed-pnl-104/logs/links.log": "f12fbd85e5aaf2e06991b5e96d48b39c5101111ea10a7b3476db27d406dd401b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-055-static-ledger-signed-pnl-104/logs/pack.log": "17a09ceea7995378b4b9acc24474d9f308f45a7c3339005746d2c1d8e61cb669",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-055-static-ledger-signed-pnl-104/logs/sync.log": "253f2d70a7f30dad90a1b7a33aa2f07ddfebf69d8c3620aa3d58375bbd807f15",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-055-static-ledger-signed-pnl-104/mount.sh": "6a1e4cbc97d48d47a5c4191becaa76c2ee3cde64339e0e23191b914d547ce841",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-055-static-ledger-signed-pnl-104/retain_candidate.py": "335f9ac72a8d47246211a0bdc453fa44e74af4ebc1073c8e0e6f4d7b5c10a869",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-055-static-ledger-signed-pnl-104/retained-control/candidate-parent-relative.pack": "5cb32f85d7587cb341a52b44e0cb4b12b806842a7a6727146999b1bf53222e3e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-055-static-ledger-signed-pnl-104/retained-control/candidate_pack.json": "0d8b356f0c8f0e032b4550dafb411aa8c2c1699497f3a45c9b43d9ef26b50e91",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-055-static-ledger-signed-pnl-104/retained-control/composed-links.json": "0f34169a2098e85fb6be1bd15907dac1510f58cda82402c99108f755c126969a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-055-static-ledger-signed-pnl-104/retained-control/mount.log": "43c38878fe32fa0b7e728fa56cab5830f2c72c8d07f6245ff9d1d947780cf7d9",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-055-static-ledger-signed-pnl-104/retained-control/package-source.json": "e77116782e109532ef80face18da8b4073b4fb803394f9aca78bab4f013e4e0c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-055-static-ledger-signed-pnl-104/retained-control/retire-composition.json": "56f71e962fcaca434e55d603ed74a31b40a5020b9257b30bea7d3ce3566860d8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-055-static-ledger-signed-pnl-104/retained-control/synchronization.json": "e77116782e109532ef80face18da8b4073b4fb803394f9aca78bab4f013e4e0c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-055-static-ledger-signed-pnl-104/retire.py": "461fcd33be76a2137be8f633f738adb052db12574a39cb56f5f06473ddef72d7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-055-static-ledger-signed-pnl-104/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-055-static-ledger-signed-pnl-104/stage_sync.py": "b8c3f8c7d244ca71a8fa64e64b0da9c88636a8d1f451c13a7032f4f514f2fdd5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-055-static-ledger-signed-pnl-104/static-exit.py": "9f489cfb46edfe3cf71551e5158f3684d3cbc8ad806b39c5db9943e58d51c8ad",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-055-static-ledger-signed-pnl-104/static.sh": "552afa73c7d76f00adaf302af4d9ef06c8d2ae0a6443f50c43edce471fb13c78"
+  },
+  "durable_available_bytes": 5682999296,
+  "links": {
+    "local_links": 5682,
+    "markdown_anchors": 1866
+  },
+  "materialized_source_trees": 0,
+  "native": {
+    "elf_sha256": "ddf8f2faecada9c4eab33a1b7da1e21751d7c4a03d8a9637f45db1f86f619850",
+    "wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/modeled-opportunity-eligibility-103/native39/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "c24f499909a50d1c7ee910a3bfacc5c6e5014468dfb72db8ca307a68ffba9f64"
+  },
+  "overlap": [
+    "src/quantbt/metrics/reporting/ledger.py",
+    "upgrade/implement.md"
+  ],
+  "pack_sha256": "5cb32f85d7587cb341a52b44e0cb4b12b806842a7a6727146999b1bf53222e3e",
+  "parents": [
+    "7b10c5e7f53a310a03cda75bb2426636f1d6ebed",
+    "294967be70984ce3e08683f7ed9fda72c171123b"
+  ],
+  "peak_rss_bytes": 17420288,
+  "q121_at_exit": "7b10c5e7f53a310a03cda75bb2426636f1d6ebed",
+  "runtime_checks": "GATES_OPEN",
+  "rust_changed": [],
+  "source_files": 827,
+  "staged_files": 830,
+  "status": "SCOPED_COMPOSED_STATIC_PASS",
+  "tree": "6821e2007636d03cabf49d1738636cc3b45f6a42"
+}

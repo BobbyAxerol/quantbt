@@ -54,6 +54,23 @@ def _weights(base, cash, candidate_index, keys, size, mandate):
     return (new,new_cash,cash_control,control_cash),None
 
 
+def sleeve_path(values, weights, cash, mandate):
+    """Pre-return sleeve weights and the explicitly declared cash yield."""
+    return values@weights+cash*mandate.cash_return_per_period
+
+
+def insertion_paths(values, base, cash, keys, candidate, size, mandate):
+    allocated, reason = _weights(base, cash, keys.index(candidate), keys, size, mandate)
+    if allocated is None:
+        return None, reason
+    weights, new_cash, cash_weights, control_cash = allocated
+    extra = mandate.allocator_cost_per_period if size else 0.
+    return dict(pnew=sleeve_path(values, weights, new_cash, mandate)-extra,
+                pcash=sleeve_path(values, cash_weights, control_cash, mandate)-extra,
+                new_weights=weights, new_cash=new_cash, cash_weights=cash_weights,
+                control_cash=control_cash, extra=extra), None
+
+
 def contribution(result, keys, candidate, baseline, mandate, recipe):
     if baseline.record.data["available_at_ns"] > recipe.evaluation_start_ns:
         raise EvidenceError("baseline was not available before evaluation; register a retrospective experiment separately")
@@ -67,7 +84,7 @@ def contribution(result, keys, candidate, baseline, mandate, recipe):
         return dict(status="BLOCKED",reason="COMPARABILITY_REQUIRES_ECONOMICS_OR_REPLAY",surface=[])
     base,cash = baseline_weights(baseline,keys,mandate.initial_capital)
     rows,x = panel["intervals"],panel["values"]
-    p0 = x@base+cash*mandate.cash_return_per_period
+    p0 = sleeve_path(x,base,cash,mandate)
     plan = result.record.data["plan"]
     def reduce(path):
         return path_metrics(path,rows,plan["reporting_currency"],plan["year_days"],recipe.tail_mass)
@@ -76,16 +93,13 @@ def contribution(result, keys, candidate, baseline, mandate, recipe):
     family_size = max(1,6*sum(s>0 for s in mandate.sizes))
     surface, attempts, work_cache = [],[],{}
     for size in mandate.sizes:
-        allocated,reason = _weights(base,cash,keys.index(candidate),keys,size,mandate)
+        paths,reason = insertion_paths(x,base,cash,keys,candidate,size,mandate)
         attempts.append(dict(size=size,recipe=recipe.identity,mandate=mandate.identity,
             status="BLOCKED" if reason else "EVALUATED",reason=reason,role="FIXED_GRID_EVALUATION_NOT_SELECTED_WINNER"))
-        if allocated is None:
+        if paths is None:
             surface.append(dict(size=size,status="BLOCKED",reason=reason))
             continue
-        w,c,wcash,ccash = allocated
-        extra = mandate.allocator_cost_per_period if size else 0.
-        new = x@w+c*mandate.cash_return_per_period-extra
-        control = x@wcash+ccash*mandate.cash_return_per_period-extra
+        new,control = paths["pnew"],paths["pcash"]
         new_summary, cash_summary = reduce(new),reduce(control)
         contrasts = {}
         for label,other,other_summary in (("new_minus_p0",p0,p0_summary),("new_minus_cash",control,cash_summary)):
@@ -96,9 +110,9 @@ def contribution(result, keys, candidate, baseline, mandate, recipe):
                     for name,key in (("mean_return","period.mean_arithmetic"),("max_drawdown","drawdown.max_depth"),
                         ("loss_es","period.loss_es"),("sharpe","period.sharpe"),("total_return","account.total_return"))})
         surface.append(dict(size=size,status="APPROXIMATE_INDEPENDENT_SLEEVE_SCREEN",p0=p0_summary,pcash=cash_summary,pnew=new_summary,
-            effective_weights=dict(incumbent=base.tolist(),candidate_book=w.tolist(),cash=c),
+            effective_weights=dict(incumbent=base.tolist(),candidate_book=paths["new_weights"].tolist(),cash=paths["new_cash"]),
             weight_timing="EFFECTIVE_BEFORE_EACH_PERIOD_DAILY_REBALANCE",
-            extra_allocator_cost=extra,sleeve_fees="ALREADY_NET_NOT_SUBTRACTED_AGAIN",
+            extra_allocator_cost=paths["extra"],sleeve_fees="ALREADY_NET_NOT_SUBTRACTED_AGAIN",
             capital_required=mandate.initial_capital/(1-size) if mandate.funding_rule=="new_capital" else mandate.initial_capital,
             contrasts=contrasts,execution_status="REQUIRES_ACTUAL_JOINT_REPLAY",
             unobserved_fields={k:"AUTHORITATIVE_REPLAY_OR_LEDGER_REQUIRED" for k in

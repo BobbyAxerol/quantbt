@@ -1,0 +1,218 @@
+{
+  "schema": "quantbt.ri.phase_report.v1",
+  "phase_id": "RI-02",
+  "slice": "QUICK",
+  "status": "QUICK_SCOPE_REVIEW_READY",
+  "ri01_owner_acceptance": "APPROVED_COMPLETE",
+  "accepted_scope_complete": true,
+  "full_ri02_track_complete": false,
+  "owner_review": "PENDING",
+  "baseline": {
+    "ri": "9d04bb53e1984156fedc6abf1067068e6b3d553f",
+    "q121": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+    "source_sha256": {
+      "src/quantbt/diagnostics/__init__.py": "4ec470b4cbc285b2b6e1729b4717bae943ee544ceee71d28dfa7aedda7fe3a06",
+      "src/quantbt/diagnostics/apf/service.py": "fe83413fb9d52e8acce96bda33340d91b58e788505365bc8e2becab511581e73",
+      "src/quantbt/diagnostics/apf/sources.py": "1c39855e22e658f5887a43084ed216082d112de4e1a2443d95b08e0314443ae6",
+      "src/quantbt/diagnostics/quick_context.py": "ba680cf7a27f648fc8e301c0977303760e9960e8bde85ddec29083453ac851c9",
+      "src/quantbt/diagnostics/quick_preflight.py": "94192e7ef070b84c30f34b0281f0f4271a629637dd456a4544542305573b4a39",
+      "tests/diagnostics/test_quick_preflight.py": "a586345d1125dd12901f8f88abde728e16565c9ad0409e9488cf9e10f07af45c"
+    },
+    "shared_surface": "APF/additive manifest admission, completed account clock and provenance",
+    "parallel_ownership": "Q121 retains durable callback work; RI owns Quick preflight and companion hunks"
+  },
+  "contract": {
+    "entry": "quantbt.diagnostics.QuantBTDiagnostics.preflight_quick",
+    "result": "quantbt.ri.quick_preflight.v1",
+    "path_kind": "CONTINUOUS_ACCOUNT_ATTRIBUTION",
+    "state_alignment": "START_ASOF_STRICT_MICROSTEP",
+    "account_authority": "quantbt.diagnostics.QuantBTDiagnostics.prepare_returns",
+    "scope": "completed, attested no-flow, single currency, single capital segment, one hard state axis",
+    "transports": [
+      "InMemoryEvidenceSource",
+      "DirectoryEvidenceSource",
+      "ResolverEvidenceSource"
+    ],
+    "rights": "exact account and selected publication keys, transitive source witness references, role and snapshot cutoff",
+    "retention": "no change"
+  },
+  "coverage": [
+    {
+      "requirements": [
+        "CLK-01",
+        "CLK-03",
+        "CLK-05",
+        "CLK-07"
+      ],
+      "scope": "4h/8h delivery, microsteps, late correction and suffix mutation",
+      "status": "QUICK_SOURCE_PASS"
+    },
+    {
+      "requirements": [
+        "CLK-04",
+        "CLK-08",
+        "V12-02",
+        "V12-03",
+        "V12-08"
+      ],
+      "scope": "observed grid, scoped blockers, explicit flow and reset controls",
+      "status": "QUICK_SOURCE_PASS"
+    },
+    {
+      "requirements": [
+        "V12-05",
+        "V12-06",
+        "V12-07"
+      ],
+      "scope": "dependency, role, revision and warm source/cache rights",
+      "status": "QUICK_SOURCE_PASS"
+    },
+    {
+      "requirements": [
+        "V12-10",
+        "MET-11"
+      ],
+      "scope": "canonical terminal NAV, monetary loss and per-field return validity",
+      "status": "CANONICAL_BASELINE_WITNESS_PASS"
+    },
+    {
+      "requirements": [
+        "INT-04",
+        "INT-05",
+        "INT-06",
+        "V12-33",
+        "V12-37",
+        "V12-44",
+        "V12-49",
+        "V12-51"
+      ],
+      "scope": "broader Q121 route, opportunity, missingness and stage profiles",
+      "status": "OPEN_OUTSIDE_QUICK_SLICE"
+    }
+  ],
+  "verification": {
+    "quick_source_cases": 25,
+    "current_owner_source_cases": 351,
+    "commands": [
+      {
+        "key": "quick-source-v1",
+        "exit_code": 2,
+        "log_sha256": "77580feefefa64cb1c5da50694236af92fc13c4fa05ac174e32b4ff2b9936d23",
+        "passed": 0,
+        "wall_seconds": 6.22,
+        "max_rss_kib": 245920
+      },
+      {
+        "key": "quick-source-v2",
+        "exit_code": 0,
+        "log_sha256": "be73aa5aa746703b3c577d6b63fb79d8bbf0988789756bcc039d965034e11835",
+        "passed": 23,
+        "wall_seconds": 6.12,
+        "max_rss_kib": 239540
+      },
+      {
+        "key": "owner-regressions-v2",
+        "exit_code": 1,
+        "log_sha256": "896dbe75cba432057ae548624697e3e34f50b9b0380fa61134c2e2f0ea58e4a2",
+        "passed": 351,
+        "wall_seconds": 24.76,
+        "max_rss_kib": 257436
+      },
+      {
+        "key": "quick-source-v3",
+        "exit_code": 0,
+        "log_sha256": "a6beb9032036485a9759b6bc2bb4853df1b8261e73aea1f1d790b740477e01c7",
+        "passed": 25,
+        "wall_seconds": 5.96,
+        "max_rss_kib": 239144
+      },
+      {
+        "key": "owner-regressions-v3",
+        "exit_code": 0,
+        "log_sha256": "910450d4ae869c95377856a7c390ef1df15cbf8dde31c114cadc87afdfc5a656",
+        "passed": 351,
+        "wall_seconds": 23.77,
+        "max_rss_kib": 249612
+      }
+    ],
+    "historical_gate": "PRESERVED_FAIL_ON_OLDER_Q121_INVENTORY",
+    "accessor_byte_witness_sha256": "19ef8bbf1d9a9cc96cad16a0dd17b8ee088b172eab90bcfd4c678f7ec5d84787",
+    "accessor_byte_witness": {
+      "status": "CURRENT_ACCESSOR_BYTE_WITNESS_PASS",
+      "historical_inventory_status": "PRESERVED_FAIL_ON_NEWER_BASE",
+      "source": "9d04bb5",
+      "wheel_sha256": "b4685d4d5fb8732dbaa52b98fb69198f40ce019ac89591758774712608e079ca",
+      "members": {
+        "src/quantbt/endpoint.py": {
+          "sha256": "cc8b6b69d78fdd0bc705c65e5d8df2e301e844f0bdf0c3bb2ee4cd13c1f97abe",
+          "reviewed_old_inventory_match": false,
+          "accessor_count": 1,
+          "admitted_source_and_exact_wheel_match": true
+        },
+        "src/quantbt/core/types.py": {
+          "sha256": "53062b561afb285673d7460219423fee73c4374114be3b275dd0aa796b3db88c",
+          "reviewed_old_inventory_match": false,
+          "accessor_count": 1,
+          "admitted_source_and_exact_wheel_match": true
+        },
+        "src/quantbt/core/results.py": {
+          "sha256": "0b031febfe9a8b42a07ae14c4db028b2d7af54f35cc1c6766efd55610af8694b",
+          "reviewed_old_inventory_match": false,
+          "accessor_count": 4,
+          "admitted_source_and_exact_wheel_match": true
+        }
+      }
+    },
+    "documentation_links": "PASS",
+    "source_layout_py312": "PASS"
+  },
+  "resources": {
+    "budget": {
+      "peak_bytes": 268435456,
+      "retained_bytes": 33554432,
+      "scratch_bytes": 234881024,
+      "reserve_bytes": 5368709120,
+      "workers": 1,
+      "command_seconds": 120,
+      "max_rss_bytes": 1073741824
+    },
+    "max_pytest_rss_kib": 257436,
+    "account_executions": 0,
+    "new_builds": 0,
+    "installed_new_ri_runs": 0,
+    "scientific_verdict": "NOT_EVALUATED"
+  },
+  "cleanup": {
+    "event": "CUSTODY",
+    "utc": "2026-11-27T21:04:33.687069+00:00",
+    "status": "PASS",
+    "before": {
+      "free_bytes": 7712567296,
+      "free_inodes": 5615589
+    },
+    "after": {
+      "free_bytes": 7714037760,
+      "free_inodes": 5615942
+    },
+    "observed_free_delta": 1470464,
+    "removed": {
+      "directory": 164,
+      "file": 154,
+      "link": 34
+    },
+    "allocated_scratch_before": 1466368,
+    "remaining_scratch_bytes": 0,
+    "process_entries_scanned": 177,
+    "protected_paths_rechecked_twice": 36
+  },
+  "open_items": [
+    "Older Q121 historical source inventory gate still reports mismatch",
+    "Broader RI-02 cross-route costs, sizing, event telemetry and profiles",
+    "State provider / conditional reducers / dossier",
+    "Installed RI implementation, matched benchmarks and real-alpha evidence"
+  ],
+  "next_decisions": [
+    "Accept RI-02 Quick slice with scoped debt and gaps",
+    "Separately approve proposed RI-03 Quick tape and transparent rule producer"
+  ]
+}

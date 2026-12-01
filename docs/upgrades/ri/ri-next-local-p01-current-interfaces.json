@@ -1,0 +1,747 @@
+{
+  "schema": "quantbt.ri.current_interface_findings.v1",
+  "phase": 1,
+  "status": "LOCAL_SCOPE_READY_ORIGINAL_GATES_OPEN",
+  "source": {
+    "ri": "6b802971d13707371640d86395dc04631b386de6",
+    "q121": "66b7ee553ce70f01534f4f5e8ad169b58de80846",
+    "candidate": "d0ad0ac7cdf3bf9f9f918c982894afeb3ca0aa02",
+    "candidate_tree": "09d02b93997b90cd8f04ece521cb1c488ba0dc0a",
+    "guide_sha256": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96"
+  },
+  "guide_source": {
+    "archived_name": "REGIME_LAB_ACTUAL_SOURCE_AUDIT_VI.md",
+    "expected_sha256": "6c7695461be6f3f32c7606349325cf74ff934a9ce1548df32d5e18184fc32373",
+    "status": "ORIGINAL_LAB_ARCHIVE_UNAVAILABLE"
+  },
+  "artifacts": {
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/follow-on-differential-01/attempt-002/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "46d599e597b5f9837052bbf18875beed5fe83479f76d73d4aaed852abc5abac0",
+      "bytes": 2513006
+    },
+    "sdist": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/follow-on-differential-01/attempt-002/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "eacc003290180ff8583aac36d5a57a08587ee04274ebd5dd012b59bcd486df48",
+      "bytes": 2116005
+    },
+    "sdist-wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/follow-on-differential-01/attempt-002/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "46d599e597b5f9837052bbf18875beed5fe83479f76d73d4aaed852abc5abac0",
+      "bytes": 2513006
+    }
+  },
+  "native": {
+    "wheel_sha256": "7bbd3c56c8d57eb393f441c1505bdd6207f86d7063755fd5ea0e48083e9ce531",
+    "elf_sha256": "707dfe1bad5363a8ab8779a0c39fa95654090675d61463302176fb9067fb994d",
+    "owner_manifest_sha256": "581aa0eb38e560a10bafc1b0d2089ba283d51520a3f470cf2ac04c75a6980a0b"
+  },
+  "package_members": 809,
+  "findings": [
+    {
+      "id": "A01",
+      "title": "One-way fees",
+      "guide_line": 3182,
+      "owner": "Q121 execution / RI-02",
+      "status": "SCOPED_BINDING",
+      "source": {
+        "path": "src/quantbt/endpoint.py",
+        "symbol": "EndpointConfig.canonical_one_way_fee_rate",
+        "source_commit": "66b7ee553ce70f01534f4f5e8ad169b58de80846",
+        "line": 418,
+        "sha256": "cc8b6b69d78fdd0bc705c65e5d8df2e301e844f0bdf0c3bb2ee4cd13c1f97abe"
+      },
+      "public_route": "QuantBTEndpoint.backtest and prepared pct-equity WFO",
+      "fixture_checks": {},
+      "retained_receipt": {
+        "path": "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-01-report.json",
+        "sha256": "7b4386a2877f9de3e5a0ef488ad200d1c7a22cbad8d2bff73400d44701af8b87"
+      },
+      "verified_scope": "The endpoint normalizes the legacy round-trip alias and keeps an explicit one-way rate.",
+      "open_item": "Original 2,000 notional, 4 bps fill and alias/account comparison remain phase 2."
+    },
+    {
+      "id": "A02",
+      "title": "Prestart activation",
+      "guide_line": 3183,
+      "owner": "QMS / RI-07/08",
+      "status": "SCOPED_REGRESSION",
+      "source": {
+        "path": "src/quantbt/diagnostics/decisions/report.py",
+        "symbol": "ResearchDecisionReport.qualify_forward_origin",
+        "source_commit": "6b802971d13707371640d86395dc04631b386de6",
+        "line": 102,
+        "sha256": "ef46a8ec81bb4a780b3d7f4ffb310520cc8973efe8b47b554ba27196a0458aea"
+      },
+      "public_route": "ResearchDecisionReport.qualify_forward_origin on a sealed Mode 4 task",
+      "fixture_checks": {
+        "source": {
+          "node": "test_late_publication_and_future_mutation_cannot_change_earlier_result",
+          "fixture": "tests/diagnostics/test_regime_forward_comparison.py",
+          "fixture_sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "junit_sha256": "9ea70ac44b868392f9d2c0ed66f8998acc2fabfa116f9fb01b01ab9aded06371"
+        },
+        "wheel": {
+          "node": "test_late_publication_and_future_mutation_cannot_change_earlier_result",
+          "fixture": "tests/diagnostics/test_regime_forward_comparison.py",
+          "fixture_sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "junit_sha256": "3b444cfa030b4328809a457993fc35b96cb9c41f7608f64cbe9d513b207bf9a1"
+        },
+        "sdist-wheel": {
+          "node": "test_late_publication_and_future_mutation_cannot_change_earlier_result",
+          "fixture": "tests/diagnostics/test_regime_forward_comparison.py",
+          "fixture_sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "junit_sha256": "0be1a1ada87a8c44bfd03b2714ae8696e81f1364ebc5ed797f31a87d031a7709"
+        }
+      },
+      "retained_receipt": {
+        "path": "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-goal-p06-forward-readback.json",
+        "sha256": "db3f6981988f2991129f940b09a58de51cd519cbbf9d690d60f706d906e9caa8"
+      },
+      "verified_scope": "Original decisions and label revisions obey the declared readiness and cutoff.",
+      "open_item": "Actual pending, wait-flat and compatible reactive activation are phase 5."
+    },
+    {
+      "id": "A03",
+      "title": "Invalid candidate scoring",
+      "guide_line": 3184,
+      "owner": "Mode 5 / Q121 scoring",
+      "status": "SCOPED_REGRESSION",
+      "source": {
+        "path": "src/quantbt/mode5/selection/selectors.py",
+        "symbol": "select",
+        "source_commit": "6b802971d13707371640d86395dc04631b386de6",
+        "line": 11,
+        "sha256": "d76471c2ec227c6faaa24149b4b4db2ec31a126fbbd68c500d93ae6eb85662d4"
+      },
+      "public_route": "Mode 5 public run and its retained decision report",
+      "fixture_checks": {
+        "source": {
+          "node": "test_boundary_and_fixed_reference_keep_unobserved_state_visible",
+          "fixture": "tests/diagnostics/test_regime_geometry_robustness.py",
+          "fixture_sha256": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+          "junit_sha256": "9ea70ac44b868392f9d2c0ed66f8998acc2fabfa116f9fb01b01ab9aded06371"
+        },
+        "wheel": {
+          "node": "test_boundary_and_fixed_reference_keep_unobserved_state_visible",
+          "fixture": "tests/diagnostics/test_regime_geometry_robustness.py",
+          "fixture_sha256": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+          "junit_sha256": "3b444cfa030b4328809a457993fc35b96cb9c41f7608f64cbe9d513b207bf9a1"
+        },
+        "sdist-wheel": {
+          "node": "test_boundary_and_fixed_reference_keep_unobserved_state_visible",
+          "fixture": "tests/diagnostics/test_regime_geometry_robustness.py",
+          "fixture_sha256": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+          "junit_sha256": "0be1a1ada87a8c44bfd03b2714ae8696e81f1364ebc5ed797f31a87d031a7709"
+        }
+      },
+      "retained_receipt": {
+        "path": "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-follow-on-p05-geometry-robustness.json",
+        "sha256": "801c4b819569eb26cda7da9ad07e4039949198aa846e6580b9476da6a712d46b"
+      },
+      "verified_scope": "Original duplicate prune keeps its trial disposition and the retained geometry declines missing comparisons.",
+      "open_item": "Original nonconvergence and certified fallback economics require the original producer tuple."
+    },
+    {
+      "id": "A04",
+      "title": "Fabricated fills and corrective exit lineage",
+      "guide_line": 3185,
+      "owner": "Q121 physical action and receipt owners",
+      "status": "SCOPED_ORIGINAL_NATIVE",
+      "source": {
+        "path": "src/quantbt/core/financial_action_receipts.py",
+        "symbol": "collect_action_receipts",
+        "source_commit": "66b7ee553ce70f01534f4f5e8ad169b58de80846",
+        "line": 43,
+        "sha256": "9704d8086bbe84c6747b284f5d0317ac477b5e7f0c88e42f50bf8075e4fca93d"
+      },
+      "public_route": "QuantBT FinancialActionPlanV6 with the native financial replay result",
+      "fixture_checks": {},
+      "retained_receipt": {
+        "path": "docs/upgrades/q121-16/physical_action_receipt_result.json",
+        "sha256": "761c611e87980e698b1fe154e57295817f168f332fe632ac7c44d2c3f541fa8a"
+      },
+      "verified_scope": "The /58 scope carries original native physical closure with actual client receipt and exact owner lineage.",
+      "open_item": "The old lab's missing corrective-exit trace and broader control/venue tuples remain open."
+    },
+    {
+      "id": "A05",
+      "title": "HMA stop mode collapse",
+      "guide_line": 3186,
+      "owner": "Strategy owner / RI-06",
+      "status": "OPEN_ORIGINAL",
+      "source": {
+        "path": "src/quantbt/mode5/geometry/schema.py",
+        "symbol": "EffectiveGeometry.resolve",
+        "source_commit": "6b802971d13707371640d86395dc04631b386de6",
+        "line": 90,
+        "sha256": "0888f105144a73f598b0be4aae7a2c0cf47e9a285bab48df8ee2c7178fd3a907"
+      },
+      "public_route": "AlphaDiagnostics with versioned typed active geometry",
+      "fixture_checks": {
+        "source": {
+          "node": "test_public_mixed_bank_keeps_independent_probe_and_transfer_when_one_point_is_missing",
+          "fixture": "tests/diagnostics/test_regime_geometry_robustness.py",
+          "fixture_sha256": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+          "junit_sha256": "9ea70ac44b868392f9d2c0ed66f8998acc2fabfa116f9fb01b01ab9aded06371"
+        },
+        "wheel": {
+          "node": "test_public_mixed_bank_keeps_independent_probe_and_transfer_when_one_point_is_missing",
+          "fixture": "tests/diagnostics/test_regime_geometry_robustness.py",
+          "fixture_sha256": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+          "junit_sha256": "3b444cfa030b4328809a457993fc35b96cb9c41f7608f64cbe9d513b207bf9a1"
+        },
+        "sdist-wheel": {
+          "node": "test_public_mixed_bank_keeps_independent_probe_and_transfer_when_one_point_is_missing",
+          "fixture": "tests/diagnostics/test_regime_geometry_robustness.py",
+          "fixture_sha256": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+          "junit_sha256": "0be1a1ada87a8c44bfd03b2714ae8696e81f1364ebc5ed797f31a87d031a7709"
+        }
+      },
+      "retained_receipt": {
+        "path": "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-follow-on-p05-geometry-robustness.json",
+        "sha256": "801c4b819569eb26cda7da9ad07e4039949198aa846e6580b9476da6a712d46b"
+      },
+      "verified_scope": "The shared library preserves active axes and an explicit unavailable probe.",
+      "open_item": "The archived HMA branches and actual comparable execution for each stop mode are missing."
+    },
+    {
+      "id": "A06",
+      "title": "Execution resolution",
+      "guide_line": 3187,
+      "owner": "Q121 preparation / RI-02",
+      "status": "SCOPED_BINDING",
+      "source": {
+        "path": "src/quantbt/preparation/intrabar_profile.py",
+        "symbol": "bind_intrabar_profile_v2",
+        "source_commit": "66b7ee553ce70f01534f4f5e8ad169b58de80846",
+        "line": 43,
+        "sha256": "26206729b591fa336787919cf5e12a240278672d9ad7d2b827b4f2f853154675"
+      },
+      "public_route": "QuantBTEndpoint.prepare_intrabar and the resolved owner profile",
+      "fixture_checks": {},
+      "retained_receipt": {
+        "path": "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-01-report.json",
+        "sha256": "7b4386a2877f9de3e5a0ef488ad200d1c7a22cbad8d2bff73400d44701af8b87"
+      },
+      "verified_scope": "The prepared profile identifies actual timestamp semantics, source and execution contract.",
+      "open_item": "An exact cross-route funding/sizing and resolved timeframe witness is due in phase 2."
+    },
+    {
+      "id": "A07",
+      "title": "First episode PnL",
+      "guide_line": 3188,
+      "owner": "RI-04 / canonical APF path",
+      "status": "SCOPED_REGRESSION",
+      "source": {
+        "path": "src/quantbt/diagnostics/quick_analysis.py",
+        "symbol": "_episodes",
+        "source_commit": "6b802971d13707371640d86395dc04631b386de6",
+        "line": 97,
+        "sha256": "55dcbd41c23ca9bbc217c142b7acc89fa42a03fcb69a976d69d8a203d2c692ce"
+      },
+      "public_route": "QuantBTDiagnostics.analyze_quick and QuickDossier.review_episode",
+      "fixture_checks": {
+        "source": {
+          "node": "test_optional_reporting_inventory_preserves_independent_outputs_and_warm_identity",
+          "fixture": "tests/diagnostics/test_quick_populations.py",
+          "fixture_sha256": "d3cbc9dcece633e6747736efb8fac76bfa96a0672fad9e51ddf630d3dab51727",
+          "junit_sha256": "9ea70ac44b868392f9d2c0ed66f8998acc2fabfa116f9fb01b01ab9aded06371"
+        },
+        "wheel": {
+          "node": "test_optional_reporting_inventory_preserves_independent_outputs_and_warm_identity",
+          "fixture": "tests/diagnostics/test_quick_populations.py",
+          "fixture_sha256": "d3cbc9dcece633e6747736efb8fac76bfa96a0672fad9e51ddf630d3dab51727",
+          "junit_sha256": "3b444cfa030b4328809a457993fc35b96cb9c41f7608f64cbe9d513b207bf9a1"
+        },
+        "sdist-wheel": {
+          "node": "test_optional_reporting_inventory_preserves_independent_outputs_and_warm_identity",
+          "fixture": "tests/diagnostics/test_quick_populations.py",
+          "fixture_sha256": "d3cbc9dcece633e6747736efb8fac76bfa96a0672fad9e51ddf630d3dab51727",
+          "junit_sha256": "0be1a1ada87a8c44bfd03b2714ae8696e81f1364ebc5ed797f31a87d031a7709"
+        }
+      },
+      "retained_receipt": {
+        "path": "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-follow-on-p03-conditional-risk.json",
+        "sha256": "dba8f3a8168e4a0381a5425cd18c5bab11b3b0477a222574723c857656d10585"
+      },
+      "verified_scope": "The canonical account opening interval and independent missing action population remain explicit.",
+      "open_item": "Unwitnessed opening marks and broader flow profiles retain their own gate."
+    },
+    {
+      "id": "A08",
+      "title": "Mode 4 baseline route",
+      "guide_line": 3189,
+      "owner": "QMS and public WFO",
+      "status": "SCOPED_ORIGINAL_NATIVE",
+      "source": {
+        "path": "src/quantbt/endpoint.py",
+        "symbol": "QuantBTEndpoint.walk_forward",
+        "source_commit": "66b7ee553ce70f01534f4f5e8ad169b58de80846",
+        "line": 2173,
+        "sha256": "cc8b6b69d78fdd0bc705c65e5d8df2e301e844f0bdf0c3bb2ee4cd13c1f97abe"
+      },
+      "public_route": "QuantBTEndpoint.walk_forward and ResearchDecisionReport.from_result",
+      "fixture_checks": {
+        "source": {
+          "node": "test_literal_paired_summary_retains_every_registered_origin",
+          "fixture": "tests/diagnostics/test_regime_forward_comparison.py",
+          "fixture_sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "junit_sha256": "9ea70ac44b868392f9d2c0ed66f8998acc2fabfa116f9fb01b01ab9aded06371"
+        },
+        "wheel": {
+          "node": "test_literal_paired_summary_retains_every_registered_origin",
+          "fixture": "tests/diagnostics/test_regime_forward_comparison.py",
+          "fixture_sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "junit_sha256": "3b444cfa030b4328809a457993fc35b96cb9c41f7608f64cbe9d513b207bf9a1"
+        },
+        "sdist-wheel": {
+          "node": "test_literal_paired_summary_retains_every_registered_origin",
+          "fixture": "tests/diagnostics/test_regime_forward_comparison.py",
+          "fixture_sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "junit_sha256": "0be1a1ada87a8c44bfd03b2714ae8696e81f1364ebc5ed797f31a87d031a7709"
+        }
+      },
+      "retained_receipt": {
+        "path": "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-goal-p06-forward-readback.json",
+        "sha256": "db3f6981988f2991129f940b09a58de51cd519cbbf9d690d60f706d906e9caa8"
+      },
+      "verified_scope": "The original C0/C1 pair preserves completed public causal decisions and its observed account result.",
+      "open_item": "Additional live/rolling variants and activation remain outside the original comparison."
+    },
+    {
+      "id": "A09",
+      "title": "E/D schedule reuse",
+      "guide_line": 3190,
+      "owner": "RI-07/08 / evaluator owner",
+      "status": "OPEN_ORIGINAL",
+      "source": {
+        "path": "src/quantbt/diagnostics/decisions/forward_comparison.py",
+        "symbol": "compare_forward_origins",
+        "source_commit": "6b802971d13707371640d86395dc04631b386de6",
+        "line": 167,
+        "sha256": "d3cb21a45140d232890837ea765a417826f15117109257e312b12bd2f6868694"
+      },
+      "public_route": "ResearchDecisionReport.compare_forward_origins with separately registered arms",
+      "fixture_checks": {
+        "source": {
+          "node": "test_different_original_sample_support_refuses_comparison",
+          "fixture": "tests/diagnostics/test_regime_forward_comparison.py",
+          "fixture_sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "junit_sha256": "9ea70ac44b868392f9d2c0ed66f8998acc2fabfa116f9fb01b01ab9aded06371"
+        },
+        "wheel": {
+          "node": "test_different_original_sample_support_refuses_comparison",
+          "fixture": "tests/diagnostics/test_regime_forward_comparison.py",
+          "fixture_sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "junit_sha256": "3b444cfa030b4328809a457993fc35b96cb9c41f7608f64cbe9d513b207bf9a1"
+        },
+        "sdist-wheel": {
+          "node": "test_different_original_sample_support_refuses_comparison",
+          "fixture": "tests/diagnostics/test_regime_forward_comparison.py",
+          "fixture_sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "junit_sha256": "0be1a1ada87a8c44bfd03b2714ae8696e81f1364ebc5ed797f31a87d031a7709"
+        }
+      },
+      "retained_receipt": {
+        "path": "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-goal-p06-forward-readback.json",
+        "sha256": "db3f6981988f2991129f940b09a58de51cd519cbbf9d690d60f706d906e9caa8"
+      },
+      "verified_scope": "Current retained comparisons require the registered target and original sample support.",
+      "open_item": "The original E/D traces and disjoint scheduled executions remain unavailable."
+    },
+    {
+      "id": "A10",
+      "title": "Model revision namespace",
+      "guide_line": 3191,
+      "owner": "RI-03/07",
+      "status": "SCOPED_REGRESSION",
+      "source": {
+        "path": "src/quantbt/diagnostics/regime_vintages.py",
+        "symbol": "review_regime_namespaces",
+        "source_commit": "6b802971d13707371640d86395dc04631b386de6",
+        "line": 123,
+        "sha256": "eea6eb9f56c7ab0d396e3ef75dcd58d406a0d91ac8e848f4f434878511b04f69"
+      },
+      "public_route": "RegimeNamespaceV1 and reviewed point-in-time state tape",
+      "fixture_checks": {
+        "source": {
+          "node": "test_namespace_permutation_and_mapping_revision_do_not_inflate_transitions",
+          "fixture": "tests/diagnostics/test_regime_provider_vintages.py",
+          "fixture_sha256": "046ba5e49e987c448e37ac2fffe53c59ac1ae748ef27d9686349e25794b6b9c3",
+          "junit_sha256": "9ea70ac44b868392f9d2c0ed66f8998acc2fabfa116f9fb01b01ab9aded06371"
+        },
+        "wheel": {
+          "node": "test_namespace_permutation_and_mapping_revision_do_not_inflate_transitions",
+          "fixture": "tests/diagnostics/test_regime_provider_vintages.py",
+          "fixture_sha256": "046ba5e49e987c448e37ac2fffe53c59ac1ae748ef27d9686349e25794b6b9c3",
+          "junit_sha256": "3b444cfa030b4328809a457993fc35b96cb9c41f7608f64cbe9d513b207bf9a1"
+        },
+        "sdist-wheel": {
+          "node": "test_namespace_permutation_and_mapping_revision_do_not_inflate_transitions",
+          "fixture": "tests/diagnostics/test_regime_provider_vintages.py",
+          "fixture_sha256": "046ba5e49e987c448e37ac2fffe53c59ac1ae748ef27d9686349e25794b6b9c3",
+          "junit_sha256": "0be1a1ada87a8c44bfd03b2714ae8696e81f1364ebc5ed797f31a87d031a7709"
+        }
+      },
+      "retained_receipt": {
+        "path": "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-follow-on-p02-provider-vintages.json",
+        "sha256": "5f6d42c5c71694ddbd7c832386ca05f7a653471839b2b2d902d3b82bb4cae359"
+      },
+      "verified_scope": "Exact namespace mapping preserves permutation histories and prevents revision-only transition counts.",
+      "open_item": "Original model family deployment remains subject to its own clock and tape witnesses."
+    },
+    {
+      "id": "A11",
+      "title": "Residual used as context",
+      "guide_line": 3192,
+      "owner": "RI-07 / QMS",
+      "status": "SCOPED_CONTROL",
+      "source": {
+        "path": "src/quantbt/diagnostics/decisions/response_study.py",
+        "symbol": "_features",
+        "source_commit": "6b802971d13707371640d86395dc04631b386de6",
+        "line": 120,
+        "sha256": "d2249448ec6007007ad04d02a464ba5fef01f8e5adb95c0b4549ef9d8806c3f0"
+      },
+      "public_route": "ResearchDecisionReport.compare_regime_representations",
+      "fixture_checks": {
+        "source": {
+          "node": "test_future_targets_features_and_failure_rows_preserve_known_prefix",
+          "fixture": "tests/diagnostics/test_regime_response_study.py",
+          "fixture_sha256": "ab61b0931ac5424e513327acbbc86b63f7afa55f6518dcf3631a7ed3a15fbc92",
+          "junit_sha256": "9ea70ac44b868392f9d2c0ed66f8998acc2fabfa116f9fb01b01ab9aded06371"
+        },
+        "wheel": {
+          "node": "test_future_targets_features_and_failure_rows_preserve_known_prefix",
+          "fixture": "tests/diagnostics/test_regime_response_study.py",
+          "fixture_sha256": "ab61b0931ac5424e513327acbbc86b63f7afa55f6518dcf3631a7ed3a15fbc92",
+          "junit_sha256": "3b444cfa030b4328809a457993fc35b96cb9c41f7608f64cbe9d513b207bf9a1"
+        },
+        "sdist-wheel": {
+          "node": "test_future_targets_features_and_failure_rows_preserve_known_prefix",
+          "fixture": "tests/diagnostics/test_regime_response_study.py",
+          "fixture_sha256": "ab61b0931ac5424e513327acbbc86b63f7afa55f6518dcf3631a7ed3a15fbc92",
+          "junit_sha256": "0be1a1ada87a8c44bfd03b2714ae8696e81f1364ebc5ed797f31a87d031a7709"
+        }
+      },
+      "retained_receipt": {
+        "path": "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-follow-on-p06-representation.json",
+        "sha256": "050501e0f8113593f76b10e8f945e8b0d3b323a2a8baea2af644f9b352537d50"
+      },
+      "verified_scope": "The current fixed representation uses declared origin features and trains on separately matured targets.",
+      "open_item": "Original feature/residual similarity and full forward economic comparison remain open."
+    },
+    {
+      "id": "A12",
+      "title": "Support and deployment",
+      "guide_line": 3193,
+      "owner": "RI-07/08 / study owner",
+      "status": "SCOPED_REGRESSION",
+      "source": {
+        "path": "src/quantbt/diagnostics/decisions/forward_comparison.py",
+        "symbol": "compare_forward_origins",
+        "source_commit": "6b802971d13707371640d86395dc04631b386de6",
+        "line": 167,
+        "sha256": "d3cb21a45140d232890837ea765a417826f15117109257e312b12bd2f6868694"
+      },
+      "public_route": "ResearchDecisionReport.compare_forward_origins with complete planned origin ledger",
+      "fixture_checks": {
+        "source": {
+          "node": "test_literal_paired_summary_retains_every_registered_origin",
+          "fixture": "tests/diagnostics/test_regime_forward_comparison.py",
+          "fixture_sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "junit_sha256": "9ea70ac44b868392f9d2c0ed66f8998acc2fabfa116f9fb01b01ab9aded06371"
+        },
+        "wheel": {
+          "node": "test_literal_paired_summary_retains_every_registered_origin",
+          "fixture": "tests/diagnostics/test_regime_forward_comparison.py",
+          "fixture_sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "junit_sha256": "3b444cfa030b4328809a457993fc35b96cb9c41f7608f64cbe9d513b207bf9a1"
+        },
+        "sdist-wheel": {
+          "node": "test_literal_paired_summary_retains_every_registered_origin",
+          "fixture": "tests/diagnostics/test_regime_forward_comparison.py",
+          "fixture_sha256": "963a3caf48325b530ad334c5f42b212d199e331fa0905bc92d75da25601040bb",
+          "junit_sha256": "0be1a1ada87a8c44bfd03b2714ae8696e81f1364ebc5ed797f31a87d031a7709"
+        }
+      },
+      "retained_receipt": {
+        "path": "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-goal-p06-forward-readback.json",
+        "sha256": "db3f6981988f2991129f940b09a58de51cd519cbbf9d690d60f706d906e9caa8"
+      },
+      "verified_scope": "Matched, failed and missing origin dispositions remain in the exact planned denominator.",
+      "open_item": "Policy switching and complete deployment evidence need current original scope."
+    },
+    {
+      "id": "A13",
+      "title": "Specialist bank admission",
+      "guide_line": 3194,
+      "owner": "Mode 5 / RI-06",
+      "status": "SCOPED_REGRESSION",
+      "source": {
+        "path": "src/quantbt/diagnostics/regime_trial_evidence.py",
+        "symbol": "freeze_regime_trial_ledger",
+        "source_commit": "6b802971d13707371640d86395dc04631b386de6",
+        "line": 19,
+        "sha256": "a1bf83c3e6de18eb359dfe294100afa62ff4610647b177a3cbb20da5cfe0dc8e"
+      },
+      "public_route": "AlphaDiagnostics.qualify_regime_panel from a frozen typed bank",
+      "fixture_checks": {
+        "source": {
+          "node": "test_boundary_and_fixed_reference_keep_unobserved_state_visible",
+          "fixture": "tests/diagnostics/test_regime_geometry_robustness.py",
+          "fixture_sha256": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+          "junit_sha256": "9ea70ac44b868392f9d2c0ed66f8998acc2fabfa116f9fb01b01ab9aded06371"
+        },
+        "wheel": {
+          "node": "test_boundary_and_fixed_reference_keep_unobserved_state_visible",
+          "fixture": "tests/diagnostics/test_regime_geometry_robustness.py",
+          "fixture_sha256": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+          "junit_sha256": "3b444cfa030b4328809a457993fc35b96cb9c41f7608f64cbe9d513b207bf9a1"
+        },
+        "sdist-wheel": {
+          "node": "test_boundary_and_fixed_reference_keep_unobserved_state_visible",
+          "fixture": "tests/diagnostics/test_regime_geometry_robustness.py",
+          "fixture_sha256": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+          "junit_sha256": "0be1a1ada87a8c44bfd03b2714ae8696e81f1364ebc5ed797f31a87d031a7709"
+        }
+      },
+      "retained_receipt": {
+        "path": "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-follow-on-p05-geometry-robustness.json",
+        "sha256": "801c4b819569eb26cda7da9ad07e4039949198aa846e6580b9476da6a712d46b"
+      },
+      "verified_scope": "The original four-attempt bank and independently uncovered probes keep their separate support.",
+      "open_item": "The original HMA specialist roster and matched forward outcomes are absent."
+    },
+    {
+      "id": "A14",
+      "title": "Ablation and decision value",
+      "guide_line": 3195,
+      "owner": "RI-07 / study owner",
+      "status": "SCOPED_CONTROL",
+      "source": {
+        "path": "src/quantbt/diagnostics/decisions/response_study.py",
+        "symbol": "compare_regime_representations",
+        "source_commit": "6b802971d13707371640d86395dc04631b386de6",
+        "line": 283,
+        "sha256": "d2249448ec6007007ad04d02a464ba5fef01f8e5adb95c0b4549ef9d8806c3f0"
+      },
+      "public_route": "ResearchDecisionReport.compare_regime_representations",
+      "fixture_checks": {
+        "source": {
+          "node": "test_no_gain_on_block_shift_null_and_presentation_aliases",
+          "fixture": "tests/diagnostics/test_regime_response_study.py",
+          "fixture_sha256": "ab61b0931ac5424e513327acbbc86b63f7afa55f6518dcf3631a7ed3a15fbc92",
+          "junit_sha256": "9ea70ac44b868392f9d2c0ed66f8998acc2fabfa116f9fb01b01ab9aded06371"
+        },
+        "wheel": {
+          "node": "test_no_gain_on_block_shift_null_and_presentation_aliases",
+          "fixture": "tests/diagnostics/test_regime_response_study.py",
+          "fixture_sha256": "ab61b0931ac5424e513327acbbc86b63f7afa55f6518dcf3631a7ed3a15fbc92",
+          "junit_sha256": "3b444cfa030b4328809a457993fc35b96cb9c41f7608f64cbe9d513b207bf9a1"
+        },
+        "sdist-wheel": {
+          "node": "test_no_gain_on_block_shift_null_and_presentation_aliases",
+          "fixture": "tests/diagnostics/test_regime_response_study.py",
+          "fixture_sha256": "ab61b0931ac5424e513327acbbc86b63f7afa55f6518dcf3631a7ed3a15fbc92",
+          "junit_sha256": "0be1a1ada87a8c44bfd03b2714ae8696e81f1364ebc5ed797f31a87d031a7709"
+        }
+      },
+      "retained_receipt": {
+        "path": "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-follow-on-p06-representation.json",
+        "sha256": "050501e0f8113593f76b10e8f945e8b0d3b323a2a8baea2af644f9b352537d50"
+      },
+      "verified_scope": "Matched four-arm loss and ranking, zero null and identical alias results are available.",
+      "open_item": "Actual adaptive decision value remains with the matched forward deployment owner."
+    },
+    {
+      "id": "A15",
+      "title": "Economic materiality units",
+      "guide_line": 3196,
+      "owner": "RI-07 / independent reviewer",
+      "status": "OPEN_ORIGINAL",
+      "source": {
+        "path": "src/quantbt/diagnostics/decisions/confirmation_results.py",
+        "symbol": "analyze_pair",
+        "source_commit": "6b802971d13707371640d86395dc04631b386de6",
+        "line": 205,
+        "sha256": "84bf233e63d963fcfd4f30fe4f300905323cd8cf757f54a014ed9701154fc66f"
+      },
+      "public_route": "Frozen C0/C1 confirmation plan and completed comparative reader",
+      "fixture_checks": {},
+      "retained_receipt": {
+        "path": "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-goal-p06-forward-readback.json",
+        "sha256": "db3f6981988f2991129f940b09a58de51cd519cbbf9d690d60f706d906e9caa8"
+      },
+      "verified_scope": "The reader preserves common-horizon net equity differences and the registered monetary contract.",
+      "open_item": "An independent original materiality decision needs the fixed holdout and its exact comparable cost evidence."
+    },
+    {
+      "id": "A16",
+      "title": "Fail-closed claim hierarchy",
+      "guide_line": 3197,
+      "owner": "RI-09/12 / evidence owners",
+      "status": "SCOPED_CURRENT_ADVERSE_CONTROL",
+      "source": {
+        "path": "src/quantbt/diagnostics/apf/regime_cohort.py",
+        "symbol": "describe_regime_cohort",
+        "source_commit": "6b802971d13707371640d86395dc04631b386de6",
+        "line": 68,
+        "sha256": "2b6e6e5d9d88cda65883eef22ca22b9be1cf89413021efcbdc12278293d47ce4"
+      },
+      "public_route": "QuantBTDiagnostics.compare_regimes(include_cohort_audit=True)",
+      "fixture_checks": {
+        "source": {
+          "node": "test_outage_retains_full_stress_and_exposure_denominators",
+          "fixture": "tests/apf_q12114/test_regime_cohort_audit.py",
+          "fixture_sha256": "fa62dce51735529b5b8e0612ffbb708e0114a1fd874987bbb2a85d137072b502",
+          "junit_sha256": "9ea70ac44b868392f9d2c0ed66f8998acc2fabfa116f9fb01b01ab9aded06371"
+        },
+        "wheel": {
+          "node": "test_outage_retains_full_stress_and_exposure_denominators",
+          "fixture": "tests/apf_q12114/test_regime_cohort_audit.py",
+          "fixture_sha256": "fa62dce51735529b5b8e0612ffbb708e0114a1fd874987bbb2a85d137072b502",
+          "junit_sha256": "3b444cfa030b4328809a457993fc35b96cb9c41f7608f64cbe9d513b207bf9a1"
+        },
+        "sdist-wheel": {
+          "node": "test_outage_retains_full_stress_and_exposure_denominators",
+          "fixture": "tests/apf_q12114/test_regime_cohort_audit.py",
+          "fixture_sha256": "fa62dce51735529b5b8e0612ffbb708e0114a1fd874987bbb2a85d137072b502",
+          "junit_sha256": "0be1a1ada87a8c44bfd03b2714ae8696e81f1364ebc5ed797f31a87d031a7709"
+        }
+      },
+      "retained_receipt": {
+        "path": "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-follow-on-p07-apf-missingness.json",
+        "sha256": "1fa073e5916b7022a6810d3a23980de513a9e03faa38120d2fb677f8efb2b8bd"
+      },
+      "verified_scope": "The 12-period independent installed control keeps the valid cohort and refuses a crisis claim.",
+      "open_item": "Other output families retain their existing financial, causal and evidence gates."
+    }
+  ],
+  "adverse_control": {
+    "calendar": {
+      "excluded_returns": 4,
+      "mask_sha256": "ef021d10abad20264b0115317f52fbf978447707923dff2497ed2a3995483b19",
+      "matched_returns": 8,
+      "scheduled": 12,
+      "state_known": 12,
+      "states_unknown": 0
+    },
+    "crisis_verdict": {
+      "reason": "JOINT_RETURN_OR_STATE_COVERAGE_MISSING",
+      "status": "UNAVAILABLE"
+    },
+    "finance_calls": 0,
+    "finding": "A16",
+    "full_horizon": "COMPLETE_COMMON_CALENDAR_REQUIRED",
+    "future_rights": "DENIED",
+    "source_output_sha256": "3df5209bd95636943ff680632207edd15aace4891c38a84cc4b65a7653f7593b",
+    "status": "SCOPED_PASS",
+    "stress": {
+      "excluded_returns": 4,
+      "exposure_by_sleeve": [
+        {
+          "active_samples": 2,
+          "column": 0,
+          "flat_samples": 2,
+          "matched_return_samples": 0,
+          "missing_reasons": {},
+          "missing_samples": 0
+        },
+        {
+          "active_samples": 2,
+          "column": 1,
+          "flat_samples": 2,
+          "matched_return_samples": 0,
+          "missing_reasons": {},
+          "missing_samples": 0
+        },
+        {
+          "active_samples": 0,
+          "column": 2,
+          "flat_samples": 0,
+          "matched_return_samples": 0,
+          "missing_reasons": {
+            "CLOSING_VALUATION_STALE": 4
+          },
+          "missing_samples": 4
+        }
+      ],
+      "matched_returns": 0,
+      "scheduled": 4,
+      "sleeve_exclusion_reasons": {
+        "SIMPLE_RETURN_UNAVAILABLE": 4,
+        "UNIT_PATH_CONTINUITY_UNAVAILABLE": 3,
+        "VALUATION_STALE": 4
+      }
+    }
+  },
+  "approval": {
+    "phase1": "APPROVED_VERIFIED_LOCAL_SCOPE",
+    "phase2": "APPROVED_NEXT",
+    "external": "SEPARATE"
+  },
+  "debt": {
+    "RI01_12": "Additional route/profile reviews remain owner-scoped; the missing source inventory retains an exact identity."
+  },
+  "gaps": {
+    "Q121": "Physical accounts and original historical cost/size cases have their own matched evidence gates.",
+    "study_owner": "HMA stop-mode inputs, E/D traces and original economic materiality remain open.",
+    "independent_reviewer": "Confirmation admission has zero looks and still requires its external inputs."
+  },
+  "cleanup": {
+    "before": {
+      "bytes": 5630128128,
+      "inodes": 5560843
+    },
+    "after": {
+      "bytes": 5641101312,
+      "inodes": 5561709
+    },
+    "observed_free_bytes": 10973184,
+    "protected_paths": 53,
+    "remaining_scratch_bytes": 0,
+    "allocated_scratch_bytes": 10969088,
+    "sha256": "294b6f4cbf4d394d33ffd62e9caeb4aca60b180e656c5647cbc44e1eeb5de4ed"
+  },
+  "verification": {
+    "install": {
+      "exit_code": 0,
+      "log_sha256": "92b4f271e58d85e51d3237e0a6c21fc31eeda88c47610700030ec257cc6ed73d"
+    },
+    "adverse-claim": {
+      "exit_code": 0,
+      "log_sha256": "46cf667e4769c00535c7f01ab79f8c605f7cb9fa220f2153a95d8f34b53467d3"
+    },
+    "source-binding": {
+      "exit_code": 0,
+      "log_sha256": "9e5396f806563170ecef319c5b7510e02d099c407ff805ccbacd24e9781194a9"
+    }
+  },
+  "adverse_control_registration": {
+    "schema": "quantbt.ri.current_interfaces_adverse_control.v1",
+    "finding": "A16",
+    "intervals": 12,
+    "stress_start": 8,
+    "stale_closings": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "expected_matched": 8,
+    "expected_stress_matched": 0,
+    "expected_stress_missing": 4,
+    "expected_crisis_verdict": "UNAVAILABLE",
+    "expected_future_rights": "DENIED"
+  },
+  "finding_dispositions": {
+    "SCOPED_BINDING": 2,
+    "SCOPED_REGRESSION": 6,
+    "SCOPED_ORIGINAL_NATIVE": 2,
+    "OPEN_ORIGINAL": 3,
+    "SCOPED_CONTROL": 2,
+    "SCOPED_CURRENT_ADVERSE_CONTROL": 1
+  }
+}

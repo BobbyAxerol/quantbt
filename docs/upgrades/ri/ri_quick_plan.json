@@ -1,0 +1,137 @@
+{
+  "schema": "quantbt.ri.quick_admission_plan.v1",
+  "status": "PROPOSED_FOR_OWNER_REVIEW",
+  "phase_entry": "RI-02",
+  "delivery_milestone": "RI-Q through selected RI-02/03/04/11 scopes",
+  "eligible_input": {
+    "path_kind": "CONTINUOUS_ACCOUNT_ATTRIBUTION",
+    "flow_contract": "ATTESTED_NONE",
+    "population": "account_period",
+    "data_role": "explicit descriptive use consistent with source rights",
+    "pressure_limits": "single account, one currency and risk numeraire, regular observed UTC mark grid, one capital segment, complete opening/closing valuation and explicit revisions",
+    "context": "one exclusive hard state axis, versioned caller-supplied tape, UNKNOWN retained, START_ASOF with inclusive/exclusive rules defined by clocks"
+  },
+  "route": [
+    "EvidenceBundle.from_frames or explicit completed-result adapter with validated clocks",
+    "InMemoryEvidenceSource or DirectoryEvidenceSource",
+    "QuantBTDiagnostics.prepare_returns",
+    "future RI per-output preflight and state aggregation in existing diagnostics ownership"
+  ],
+  "outputs": [
+    {
+      "id": "QUALIFICATION",
+      "fields": [
+        "identity",
+        "intervals",
+        "currency",
+        "time availability",
+        "role",
+        "witness coverage",
+        "requested/resolved outputs",
+        "reason"
+      ]
+    },
+    {
+      "id": "STATE_NET_PNL",
+      "fields": [
+        "rows.net_pnl",
+        "exclusive membership including UNKNOWN",
+        "canonical PnL reconciliation"
+      ]
+    },
+    {
+      "id": "STATE_PERIOD_RETURNS",
+      "fields": [
+        "rows.simple_net_return",
+        "field validity",
+        "sample count",
+        "unknown and excluded coverage"
+      ]
+    },
+    {
+      "id": "EPISODES",
+      "fields": [
+        "rows.unit_nav",
+        "canonical global drawdown",
+        "observed contiguous local anchor",
+        "censor status"
+      ]
+    },
+    {
+      "id": "DOSSIER",
+      "fields": [
+        "strict JSON",
+        "numeric digest",
+        "Markdown",
+        "source refs",
+        "scoped unavailable outcomes"
+      ]
+    }
+  ],
+  "not_in_initial_admission": [
+    "flow-enabled RI attribution",
+    "cross-currency/implicit valuation",
+    "score-only path reconstruction",
+    "campaign/closed trade or action recovery",
+    "allocation replay",
+    "WFO or ML inputs",
+    "soft-state or cross-axis composition",
+    "optional plotting exports"
+  ],
+  "check_plan": [
+    {
+      "id": "RI-Q-CLOCK",
+      "input": "4h [00:00,04:00) plus delayed and revised observation; exact 1h decision phase",
+      "expected": "No earlier complete-bar use or synthetic fine-grid MTM; unchanged eligible prefix after future data mutation."
+    },
+    {
+      "id": "RI-Q-LITERAL",
+      "input": "100→110→88→96.8 and A/B/A, then UNKNOWN mutation",
+      "expected": "Total -3.2 money and -3.2% return, max drawdown 20%; A=18.8, B=-22; UNKNOWN retains its assigned amount; no stitched NAV."
+    },
+    {
+      "id": "RI-Q-TERMINAL",
+      "input": "100→0→0 and incomplete opening, stale or delayed marks",
+      "expected": "Terminal simple -1 and monetary -100 where eligible; null log, invalid later denominator and reason. Do not infer flatness or carry a fake valid mark."
+    },
+    {
+      "id": "RI-Q-RIGHTS",
+      "input": "Same public inputs via folder, frames, corrected vintage and warm cache",
+      "expected": "Numeric digest parity by contract/cohort; stale or unauthorized use fails under current cutoff; original remains immutable."
+    },
+    {
+      "id": "RI-Q-PARTIAL",
+      "input": "Valid account/context with missing closed_action and score-only archive without path",
+      "expected": "Account results available only for qualified input; action/path blockers scoped; no implicit fit, replay or retention change."
+    }
+  ],
+  "resources_proposed": {
+    "worker_count": 1,
+    "process_rss_cap_bytes": 1073741824,
+    "command_timeout_s": 120,
+    "peak_incremental_bytes": 268435456,
+    "retained_bytes": 33554432,
+    "scratch_bytes": 234881024,
+    "free_reserve_bytes": 5368709120,
+    "policy": "Each later phase rechecks bytes/inodes and registers exact scratch/receipts. Installed core staging/build requires an admitted budget; native compiler is out of Quick."
+  },
+  "benchmarks_proposed": [
+    {
+      "id": "RI-Q-B1",
+      "n_valuation_rows": 4,
+      "purpose": "literal complete public path and archive/frame parity"
+    },
+    {
+      "id": "RI-Q-B2",
+      "n_valuation_rows": 50000,
+      "generator": "fixed periodic finite ticks; sealed marks and one hard state per complete interval",
+      "purpose": "full public cold and warm path; same rows, role, digests and returned JSON/Markdown"
+    }
+  ],
+  "benchmark_requirements": [
+    "Freeze environment, actual repeated trials, compatible outputs and precise timings at execution admission.",
+    "Record median, p95, peak RSS, retained/serialized bytes, cache counts and archive IO with no dropped witnesses.",
+    "Record absolute data before setting promotion thresholds. Keep Q121-disabled results and trajectory unchanged."
+  ],
+  "next_gate": "RI-02 may admit read-only owner adapters and preflight only after owner approval; public Quick output and installed qualification follow the affected tracks."
+}

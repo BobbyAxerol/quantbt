@@ -81,6 +81,47 @@ def test_identity_units_vintage_and_changed_state_are_explicit():
     assert "POLICY_RERUN_REQUIRED" in request["status"]
 
 
+@pytest.mark.parametrize("changed", [
+    {"instrument_id": "spot"}, {"quantity_unit": "lots"},
+], ids=["instrument", "quantity-unit"])
+def test_incompatible_native_units_leave_quantity_and_price_unavailable(changed):
+    expected = evidence()
+    observed = evidence("observed_record", events=[event(quantity=3., fill_price=103., fee=.08, **changed)])
+    result = reconcile_execution(expected, observed, mode="recorded_fill_accounting", asof_ns=10).data
+    first = result["first_divergence"]
+    assert result["status"] == "BLOCKED"
+    assert first["expected"]["quantity"] == 1.0
+    assert first["observed"]["quantity"] == 3.0
+    assert first["deltas"]["quantity"] is None
+    assert first["deltas"]["fill_price"] is None
+    assert first["deltas"]["fee"] == pytest.approx(.04)
+    assert first["unexplained_or_unavailable"] == ["quantity", "fill_price"]
+
+
+@pytest.mark.parametrize("basis", ["currency", "risk_numeraire"])
+def test_incompatible_monetary_units_leave_each_cash_delta_unavailable(basis):
+    expected = evidence()
+    observed = evidence("observed_record", bindings=bindings(**{basis: "USDT"}),
+                        events=[event(quantity=3., fill_price=103., fee=.08, funding=1., borrow=.25, reward=.5, nav=102.)])
+    result = reconcile_execution(expected, observed, mode="recorded_fill_accounting", asof_ns=10).data
+    first = result["first_divergence"]
+    assert result["status"] == "BLOCKED"
+    assert first["observed"]["nav"] == 102.
+    assert first["deltas"] == {name: 2.0 if name == "quantity" else None for name in MEASURES}
+    assert first["unexplained_or_unavailable"] == list(MEASURES[1:])
+
+
+def test_comparable_units_keep_signed_deltas():
+    expected = evidence()
+    observed = evidence("observed_record", events=[event(quantity=0.5, fill_price=90., fee=.08, funding=-1., nav=89.92)])
+    result = reconcile_execution(expected, observed, mode="recorded_fill_accounting", asof_ns=10).data
+    assert result["status"] == "EXPLANATORY_COMPARISON"
+    first = result["first_divergence"]
+    assert first["deltas"] == pytest.approx(dict(quantity=-.5, fill_price=-10., fee=.04,
+                                                funding=-1., borrow=0., reward=0., nav=-10.04))
+    assert first["unexplained_or_unavailable"] == []
+
+
 def test_empty_or_unknown_financial_evidence_is_not_reconciliation_pass():
     empty = evidence(events=[])
     r = reconcile_execution(empty,empty,mode="recorded_fill_accounting",asof_ns=10).data

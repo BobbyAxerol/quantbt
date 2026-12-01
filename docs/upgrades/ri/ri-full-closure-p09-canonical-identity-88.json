@@ -1,0 +1,129 @@
+{
+  "baseline_ri": "9eca24f",
+  "benchmark": {
+    "current_source": "1aae5bd5d3978b7ac5e57369fbe265340197a2b13419503538a58a4ef14b145e",
+    "exact_controls": 5,
+    "financial_runs": 0,
+    "independent_looks": 0,
+    "invalid_payload_controls": 4,
+    "mode": "qualified",
+    "optimizer_runs": 0,
+    "peak_rss_bytes": 182145024,
+    "preimage_sha256": "3be80308755b9e653c9a565476d32d309af5da0e073c039162a501c1fed474cc",
+    "reference": "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p09-crossfit-refit-allocation-85.json",
+    "reference_sha256": "33f53ce1113a4ee542761cc8952e0329405b36ec26db11a11619c1d1ae234c4b",
+    "source_inputs": {
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/refit-allocation-85/fixture-inputs/many-block/evidence.json": "d0ec2e2f8236097d2090fba04306ebede67d513a0960e96c62a4d3c62aae9bfb",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/refit-allocation-85/fixture-inputs/many-block/plan.json": "b0df2533a0dce29a5305523ca297d7efb5c8d2b386d94461701bb6b922bef998",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/refit-allocation-85/fixture-inputs/short/evidence.json": "e2381344c94bd9cc67b152dfcdbae4960029eda4c63bc57a0a038e6172907371",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/refit-allocation-85/fixture-inputs/short/plan.json": "ebb9e35d595a08212579b31523b9768bc000f927a7f01357bf2a2933b1bcac31"
+    },
+    "status": "PASS",
+    "workloads": {
+      "many-block": {
+        "allocation_peak_bytes": {
+          "before": 3263325,
+          "current": 434441
+        },
+        "bytes": 434376,
+        "median_ns": {
+          "before": 14607955,
+          "current": 1233705
+        },
+        "payload_identity_exact": true,
+        "payload_sha256": "e2d227fd93c657e2afd0a55d5070565dc15ef2c73d4ec33edcb11c7a943e5c4a",
+        "sampled_ns": {
+          "before": [
+            14122561,
+            14357925,
+            14607955,
+            15179370,
+            14932982
+          ],
+          "current": [
+            1236850,
+            1215789,
+            1233925,
+            1213049,
+            1233705
+          ]
+        }
+      },
+      "short": {
+        "allocation_peak_bytes": {
+          "before": 156012,
+          "current": 27250
+        },
+        "bytes": 27185,
+        "median_ns": {
+          "before": 961752,
+          "current": 78730
+        },
+        "payload_identity_exact": true,
+        "payload_sha256": "6e8d8e9400ea9fd01c930d54f2723ebac0231947f7631806ce9065bde19956c4",
+        "sampled_ns": {
+          "before": [
+            1017699,
+            961752,
+            928273,
+            958209,
+            965962
+          ],
+          "current": [
+            73059,
+            78730,
+            80186,
+            84319,
+            75117
+          ]
+        }
+      }
+    }
+  },
+  "bound_owner": "RI shared dossier record",
+  "cleanup": {
+    "after": {
+      "free_bytes": 5725954048,
+      "free_inodes": 5638684
+    },
+    "before": {
+      "free_bytes": 5714759680,
+      "free_inodes": 5636749
+    },
+    "files_reverified": 19,
+    "host_processes": 170,
+    "observed_free_bytes": 11194368,
+    "original_roster_reproduced": 209,
+    "scratch_remaining_bytes": 0,
+    "status": "PASS"
+  },
+  "qualified_q121": "b862add75714747b1c230d3f7a35d8601e8531a0",
+  "readback": {
+    "upgrade/private/ri/RI-12/full-closure-p09/canonical-identity-88/admission.json": "ab02680b9ff6eba95639e2a184d87be7a482264ca5e78955776b1528655a42f4",
+    "upgrade/private/ri/RI-12/full-closure-p09/canonical-identity-88/baseline.json": "9ae24279b4f52e19ec0aac845e9339efcb04dc83bc634aa5852dae27c0873aaa",
+    "upgrade/private/ri/RI-12/full-closure-p09/canonical-identity-88/baseline.log": "5d5c0978e14c188809fb67d00f8801a33595903cde654d664274f50044b7b456",
+    "upgrade/private/ri/RI-12/full-closure-p09/canonical-identity-88/cleanup.json": "c2688f2a06a34657237f1467ad20f0939e17d9c6f14d61f1df607b4cbbc321cb",
+    "upgrade/private/ri/RI-12/full-closure-p09/canonical-identity-88/cleanup.py": "c6941810997d7b275e98b5cede9cb73e67bec254445799ffef8450bb3031eee2",
+    "upgrade/private/ri/RI-12/full-closure-p09/canonical-identity-88/measure.py": "5a39eacfe611a2b4cd29fe594c5f6ccef43cd912038d5908127dbe15d0507099",
+    "upgrade/private/ri/RI-12/full-closure-p09/canonical-identity-88/preimage.py": "3be80308755b9e653c9a565476d32d309af5da0e073c039162a501c1fed474cc",
+    "upgrade/private/ri/RI-12/full-closure-p09/canonical-identity-88/qualified.json": "6d8f041f260fad18d1ced3bb438f755a605ea8a748523b08138d36717f7a60c4",
+    "upgrade/private/ri/RI-12/full-closure-p09/canonical-identity-88/qualified.log": "a5662789e4571f4dadb3e248e4b5861759cf970add7fef5d936fc5107374276b",
+    "upgrade/private/ri/RI-12/full-closure-p09/canonical-identity-88/source-tests.log": "b26adfa9d535a74ea30ba7382a2c0daccc41dcc27acb95ff3f00045813807bda",
+    "upgrade/private/ri/RI-12/full-closure-p09/canonical-identity-88/source-tests.xml": "378e0ee063427cf48add8815e29bda7fc419f04ae1d43580a41dee81d191e7e3"
+  },
+  "resources": {
+    "peak_bytes": 33554432,
+    "reserve_bytes": 5368709120,
+    "retained_bytes": 4194304,
+    "rss_bytes": 536870912,
+    "seconds": 180,
+    "workers": 1
+  },
+  "schema": "quantbt.ri.phase9.canonical_record_identity.v1",
+  "scope": "identity of an already constructed canonical Record",
+  "status": "SCOPED_SOURCE_QUALIFIED_INSTALLED_RERUN_PENDING",
+  "tests": {
+    "installed_pending": true,
+    "source_passed": 209
+  }
+}

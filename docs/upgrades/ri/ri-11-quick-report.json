@@ -1,0 +1,365 @@
+{
+  "accepted_scope_complete": true,
+  "artifacts": {
+    "native": {
+      "bytes": 9865047,
+      "path": ".maturin/q121-16-8/attempt-002/bar-stream-driver-31/native16c/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+      "sha256": "356003d0a7599930a9bfaee36412bfabaf28f95d4236f043b4e8c3fbaf615043"
+    },
+    "sdist": {
+      "bytes": 1959494,
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-11/attempt-001/artifacts/core-v2/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "720c67e345027987b2a8a94cb752bc91435b3af9152d5d5cfbaeeab1671226f3"
+    },
+    "sdist-wheel": {
+      "bytes": 2318553,
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-11/attempt-001/artifacts/from-sdist-v2/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "f70b9b70cd878110ef8c9bb5744b5cbb743c1b08151911640419c350807d4579"
+    },
+    "wheel": {
+      "bytes": 2318553,
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-11/attempt-001/artifacts/core-v2/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "f70b9b70cd878110ef8c9bb5744b5cbb743c1b08151911640419c350807d4579"
+    }
+  },
+  "baseline": {
+    "overlap": "Independent plan hunks. Q121 owns callback restore and live execution risk. RI owns Quick dossier/service/CLI and deferred SciPy import timing. Keep base pin for proof. Adopt accepted Q121 base first and rerun affected source and installed APF/Quick checks before promotion.",
+    "package_members": 752,
+    "package_source_roster_sha256": "c3eeadb23e44a87e85a176b374404af60023f460171428492a4056a4a34df627",
+    "parallel_detached_checkpoint": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+    "parallel_exit_checkpoint": "ed410fe19f87394490706ee7cbd893c03c0bbd0f",
+    "q121": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+    "ri": "852f9f5726c8c7f8992375ffec1ca882d5a7d300"
+  },
+  "cleanup": {
+    "after": {
+      "free_bytes": 8200318976,
+      "free_inodes": 5628512
+    },
+    "before": {
+      "free_bytes": 8031555584,
+      "free_inodes": 5618810
+    },
+    "cleaned_consumer_requires_fresh_install": true,
+    "entries_removed": {
+      "directories": 871,
+      "files": 10998,
+      "links": 115
+    },
+    "event": "CUSTODY",
+    "measured_scratch_allocated_bytes": 168763392,
+    "observed_free_delta": 168763392,
+    "observed_inode_delta": 9702,
+    "proc_entries_reviewed": 171,
+    "protected_files_rechecked_twice": 928,
+    "remaining_scratch_bytes": 0,
+    "retained_lane_bytes": 15018204,
+    "retained_tooling_and_offline_cache": true,
+    "scratch_root": "upgrade/private/ri/RI-11/attempt-001/scratch",
+    "status": "PASS",
+    "utc": "2026-11-27T22:11:54.159404+00:00"
+  },
+  "contract": {
+    "cli": "python -m quantbt.diagnostics.apf --quick-request",
+    "dossier_schema": "quantbt.ri.quick_dossier.v1",
+    "entry": "quantbt.diagnostics.QuantBTDiagnostics.quick_dossier",
+    "example_blocker": "CLOSED_ACTION_ROSTER_REQUIRED",
+    "example_status": "PARTIAL",
+    "export_schema": "quantbt.ri.quick_export.v1",
+    "formats": [
+      "STRICT_JSON",
+      "MARKDOWN"
+    ],
+    "interpretation": "DESCRIPTIVE_OBSERVED_ACCOUNT",
+    "scope": "One completed continuous no-flow account, single currency, one capital segment, one hard regime axis."
+  },
+  "coverage": [
+    {
+      "requirements": [
+        "INT-10",
+        "V11-39",
+        "V12-01",
+        "V12-60"
+      ],
+      "scope": "Public Python and actual CLI, archive and in-memory, strict numeric digest/export parity on source and both wheel paths.",
+      "status": "QUICK_SOURCE_AND_INSTALLED_PASS"
+    },
+    {
+      "requirements": [
+        "ACC-04",
+        "V12-02",
+        "V12-06",
+        "V12-07",
+        "V12-09",
+        "V12-54",
+        "V12-64"
+      ],
+      "scope": "Independent blockers, rights, detached read-only rendering, null reasons and commit marker failure gate.",
+      "status": "QUICK_SCOPED_PASS"
+    },
+    {
+      "requirements": [
+        "VIZ-06",
+        "V11-36",
+        "V11-37",
+        "V12-52",
+        "V12-53"
+      ],
+      "scope": "Exact numeric references, shared requested metric identity and descriptive abstention. Plot, other presets and generated advice coverage stay open.",
+      "status": "QUICK_PARTIAL_MAPPING"
+    },
+    {
+      "requirements": [
+        "VIZ-01",
+        "VIZ-02",
+        "VIZ-03",
+        "VIZ-04",
+        "VIZ-05",
+        "V11-38",
+        "V12-24",
+        "V12-25",
+        "V12-26",
+        "V12-49",
+        "V12-50",
+        "V12-51",
+        "V12-55",
+        "V12-59",
+        "V12-61"
+      ],
+      "scope": "Full plot/export, failure explorer, policy/feedback workflows, broader vintage handling and matched research retention.",
+      "status": "OPEN_OUTSIDE_QUICK_SLICE"
+    }
+  ],
+  "full_ri11_track_complete": false,
+  "next_decisions": [
+    "Accept RI-11 Quick and scoped RI-Q milestone",
+    "Separately approve the proposed read-only RI-05 mechanism evidence qualification."
+  ],
+  "open_items": [
+    {
+      "disposition": "Qualify each output/adapter under the applicable further RI milestone.",
+      "gap": "Broader presets, hypotheses, graphics, Parquet, failure/portal views",
+      "owner": "RI-11"
+    },
+    {
+      "disposition": "Retain the scoped observed estimator and fund each capability separately.",
+      "gap": "Expanded attribution, component economics and path estimates",
+      "owner": "RI-04"
+    },
+    {
+      "disposition": "Require reviewed evidence on the final candidate.",
+      "gap": "Scientific usefulness, matched retention/performance, other consumer targets and final integrated candidate",
+      "owner": "RI-12 and applicable pilots"
+    }
+  ],
+  "owner_review": "PENDING",
+  "phase_id": "RI-11",
+  "resources": {
+    "admitted": {
+      "peak_bytes": 1073741824,
+      "reserve_bytes": 5368709120,
+      "retained_bytes": 67108864,
+      "rss_bytes": 1073741824,
+      "scratch_bytes": 1006632960,
+      "timeout_seconds": 180,
+      "workers": 1
+    },
+    "max_admitted_command_rss_kib": 261272
+  },
+  "retained_attempts": [
+    {
+      "artifact_roster_sha256": "2a8452b8edf9a0be989581a475d26c92d0526eb2064c71e49cdb3645921316d1",
+      "disposition": "FAIL_RETAINED_EAGER_SCIPY",
+      "key": "wheel-v1"
+    },
+    {
+      "disposition": "FAIL_RETAINED_PROBE_CONFUSED_ABSENT_LOOKUPS_WITH_LOADED_MODULES",
+      "key": "wheel-v2",
+      "successor": "wheel-public-v2"
+    },
+    {
+      "disposition": "PASS_OUTSIDE_ADMISSION_EXCLUDED_FROM_QUICK_GATE",
+      "key": "source-owner-v2",
+      "successor": "source-owner-v3",
+      "synthetic_accounts": 3
+    }
+  ],
+  "ri04_quick_owner_acceptance": "APPROVED_COMPLETE",
+  "schema": "quantbt.ri.phase_report.v1",
+  "slice": "QUICK",
+  "status": "QUICK_SCOPE_REVIEW_READY",
+  "verification": {
+    "admitted_financial_replays": 0,
+    "admitted_owner_source_cases": 489,
+    "canonical_source_layout": "PASS",
+    "commands": {
+      "docs-close-v2": {
+        "exit_code": 0,
+        "log_sha256": "6b68d321b3eab3855864fa118da31def9faa24c1f2c944a4fc0f714244a61fe7",
+        "max_rss_kib": 36840,
+        "passed": null,
+        "wall_seconds": 0.93
+      },
+      "docs-preclose-v2": {
+        "exit_code": 0,
+        "log_sha256": "61aadff1492388c965f25609acdca7124bc84cd89728b0c1e7feb93560241e9c",
+        "max_rss_kib": 36932,
+        "passed": null,
+        "wall_seconds": 0.9
+      },
+      "legacy-baseline-v2": {
+        "exit_code": 0,
+        "log_sha256": "46bb2b611cda206ec423aa8d4111ea1570f9b31c29c4070e9636f816f8c6a44d",
+        "max_rss_kib": 232144,
+        "passed": null,
+        "wall_seconds": 7.81
+      },
+      "package-v1": {
+        "exit_code": 0,
+        "log_sha256": "f63ba2886eb75ab2fdbf500a5ee587ec0c61211979de14cc3b61a28223c58f26",
+        "max_rss_kib": 132164,
+        "passed": null,
+        "wall_seconds": 6.97
+      },
+      "package-v2": {
+        "exit_code": 0,
+        "log_sha256": "0f1eccf7dca33edf9a67ac88c6ec62118e563d365e0468971296389c6f09f77a",
+        "max_rss_kib": 131936,
+        "passed": null,
+        "wall_seconds": 6.67
+      },
+      "public-source-v2": {
+        "exit_code": 0,
+        "log_sha256": "7ef091ecd2c54de9f1c013708bf540a869958b025adf6947da59341118229c60",
+        "max_rss_kib": 162236,
+        "passed": null,
+        "wall_seconds": 5.99
+      },
+      "sdist-wheel-v2": {
+        "exit_code": 0,
+        "log_sha256": "115aed75970dcf32614e007f8853e8316546f3ddd043ac2bbba9d459972cbaed",
+        "max_rss_kib": 222380,
+        "passed": null,
+        "wall_seconds": 9.4
+      },
+      "source-layout-v2": {
+        "exit_code": 0,
+        "log_sha256": "a172328e328d787665c5740b193024718e92268add455e2d13d050badc477caa",
+        "max_rss_kib": 160908,
+        "passed": null,
+        "wall_seconds": 2.0
+      },
+      "source-owner-v2": {
+        "exit_code": 0,
+        "log_sha256": "ac31903c2f11d25bdffe2f20d1ea8ffdb49bca8b09f9dba9629e8fd464899cfa",
+        "max_rss_kib": 407276,
+        "passed": 490,
+        "wall_seconds": 30.73
+      },
+      "source-owner-v3": {
+        "exit_code": 0,
+        "log_sha256": "72ba4841834861c88c54aee501a41c85d5dfc2a7f1ee48bae85ef599dc06555c",
+        "max_rss_kib": 261272,
+        "passed": 489,
+        "wall_seconds": 11.99
+      },
+      "source-quick-v1": {
+        "exit_code": 0,
+        "log_sha256": "1b12ca4627206b454cbd3da18caba99904214226a6eeee89ae1e1e2a338e4a5e",
+        "max_rss_kib": 246324,
+        "passed": 63,
+        "wall_seconds": 8.23
+      },
+      "source-quick-v2": {
+        "exit_code": 0,
+        "log_sha256": "1b3e65552d75ae538b6abb5b368855706369ce4c7538cc66db3f94036ca58f1b",
+        "max_rss_kib": 188172,
+        "passed": 65,
+        "wall_seconds": 4.78
+      },
+      "wheel-public-v2": {
+        "exit_code": 0,
+        "log_sha256": "9579ce4257085c4b714b2ea63d86c3f053039dcc11ba72b09406654f02a8fc37",
+        "max_rss_kib": 222260,
+        "passed": null,
+        "wall_seconds": 8.94
+      },
+      "wheel-v1": {
+        "exit_code": 1,
+        "log_sha256": "755f02a9d7eb9c13a2f983ae2a8deacbdd3455a8ac7d98f3440e9754ee0bab4d",
+        "max_rss_kib": 171872,
+        "passed": null,
+        "wall_seconds": 3.83
+      },
+      "wheel-v2": {
+        "exit_code": 1,
+        "log_sha256": "f127e0eefe622ea7be689ce3eb3cf4e692a5d3e74953a8d41fa9118f538bf41d",
+        "max_rss_kib": 172984,
+        "passed": null,
+        "wall_seconds": 6.48
+      }
+    },
+    "documentation_links": "PASS",
+    "legacy_compatibility": {
+      "baseline_core_sha256": "b4685d4d5fb8732dbaa52b98fb69198f40ce019ac89591758774712608e079ca",
+      "byte_equal_targets": [
+        "source",
+        "wheel",
+        "sdist-wheel"
+      ],
+      "legacy_cli_sha256": "cfe0953ed898bc8dbb7640f863dfacf405547f2b86ebebbfc2d2ac813140479b"
+    },
+    "native_builds": 0,
+    "out_of_scope_synthetic_executions": 3,
+    "private_alpha_runs": 0,
+    "quick_source_cases": 65,
+    "remote_actions": 0,
+    "targets": {
+      "sdist-wheel": {
+        "Python_cli_archive_memory": "PASS",
+        "analysis_id": "fe2c54c82d926bdb55b46a694fde2347f4d5a40617f0b0025cdaf9e135511a6d",
+        "dossier_id": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+        "imported_core_module_count": 351,
+        "install_sha256": "c836415123aa661be50d0df1c702bd21520e5f25980c428cbc213f8b0b7cc742",
+        "native_elf_sha256": "3b3d50263fe312efd3a6a766d0577469ab8e627473bce5b8a975918ce4bae6eb",
+        "native_loaded_by_quick": false,
+        "optional_dependency_lookups": [
+          "pyarrow",
+          "scipy"
+        ],
+        "optional_optimizer_ml_plot_extras_loaded": [],
+        "probe_sha256": "4a91511c6266c322d4afb1c8faaa8605749f13196ef9c810c6baaef36a7b348c",
+        "verified_package_members": 752
+      },
+      "source": {
+        "Python_cli_archive_memory": "PASS",
+        "analysis_id": "fe2c54c82d926bdb55b46a694fde2347f4d5a40617f0b0025cdaf9e135511a6d",
+        "dossier_id": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+        "imported_core_module_count": 351,
+        "native_loaded_by_quick": false,
+        "optional_dependency_lookups": [
+          "pyarrow",
+          "scipy"
+        ],
+        "optional_optimizer_ml_plot_extras_loaded": [],
+        "probe_sha256": "408d6f724b560f8d0d761a64aec242b3b414911a6115c011f6301f6e9df5e82e"
+      },
+      "wheel": {
+        "Python_cli_archive_memory": "PASS",
+        "analysis_id": "fe2c54c82d926bdb55b46a694fde2347f4d5a40617f0b0025cdaf9e135511a6d",
+        "dossier_id": "c29e99783cd713e66c44b67933b863f06577681d05a773f10d21a530a80e6006",
+        "imported_core_module_count": 351,
+        "install_sha256": "34711452fec5266de555c44deeff3aa7b1d8622103db7a9ebc2f5d3258bec4f3",
+        "native_elf_sha256": "3b3d50263fe312efd3a6a766d0577469ab8e627473bce5b8a975918ce4bae6eb",
+        "native_loaded_by_quick": false,
+        "optional_dependency_lookups": [
+          "pyarrow",
+          "scipy"
+        ],
+        "optional_optimizer_ml_plot_extras_loaded": [],
+        "probe_sha256": "79cc442309afef018d4eb0ef84c4f457841fa256aa431a38704c9f510bcd92f7",
+        "verified_package_members": 752
+      }
+    }
+  }
+}

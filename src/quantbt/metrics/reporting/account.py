@@ -62,6 +62,38 @@ def _compiled_period():
     return njit(cache=False, fastmath=False)(_period_scan)
 
 
+def reduce_observed_period_ratios(values, contract, coverage, *, minimum_observations):
+    """Reduce a possibly disconnected periodic sample without path statistics."""
+    if (contract.unit != "account_period" or contract.annual_periods != 1
+            or contract.sortino_denominator != "all_observations"):
+        raise ValueError("periodic account contract with all-observation downside required")
+    values = np.ascontiguousarray(values, dtype=np.float64)
+    if values.ndim != 1 or not np.isfinite(values).all():
+        raise ValueError("finite one-dimensional period returns required")
+    if type(minimum_observations) is not int or minimum_observations < 2:
+        raise ValueError("at least two observations required for conditional ratios")
+    builder = MetricBuilder(contract, coverage)
+    keys = ("sharpe", "sortino", "omega", "profit_factor")
+    n = len(values)
+    if n < minimum_observations:
+        for name in keys:
+            builder.add("period." + name, count=n, status="insufficient", reason="CONDITIONAL_SUPPORT_BELOW_MINIMUM")
+        return tuple(builder.metrics)
+
+    with np.errstate(over="ignore", invalid="ignore"):
+        stats = _period_scan(memoryview(values), 1., contract.variance_ddof, contract.risk_free_per_period,
+                             contract.mar_per_period, contract.omega_threshold_per_period, False)
+    denominators = ("ZERO_VARIANCE", "ZERO_DOWNSIDE_DENOMINATOR", "ZERO_NEGATIVE_OMEGA_MASS", "ZERO_NEGATIVE_RETURN_MASS")
+    for name, index, reason in zip(keys, (3, 4, 5, 6), denominators, strict=True):
+        value = float(stats[index])
+        if math.isfinite(value):
+            builder.add("period." + name, value, count=n)
+        else:
+            status = "no_loss" if index != 3 and math.isinf(value) else "undefined"
+            builder.add("period." + name, count=n, status=status, reason=reason)
+    return tuple(builder.metrics)
+
+
 def reduce_account(observations, contract, *, backend="python", retain_episodes=False):
     observations.validate_contract(contract)
     summary, episodes = scan_drawdown(observations, contract, backend=backend, retain_episodes=retain_episodes)

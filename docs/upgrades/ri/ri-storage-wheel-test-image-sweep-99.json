@@ -1,0 +1,29 @@
+{
+  "after": {
+    "bytes": 5503406080,
+    "inodes": 5640995
+  },
+  "artifact_groups": {
+    "core_wheel": 48,
+    "synthetic_chart_png": 4
+  },
+  "artifact_paths_rehashed": 108,
+  "before": {
+    "bytes": 5383516160,
+    "inodes": 5640939
+  },
+  "custody_entries": 539456,
+  "host_processes": 173,
+  "inventory_sha256": "622877fccb2af9e3bc01966fcc017eddf135c9440cbf389eac65093917cbc8e3",
+  "last_link_bytes_by_kind": {
+    "core_wheel": 119140352,
+    "synthetic_chart_png": 761856
+  },
+  "native_import_sha256": "0aa2c376f106606baa9009853de883cb67927dd24263318c0b72953226adadec",
+  "observed_bytes": 119889920,
+  "observed_inodes": 56,
+  "peak_rss_bytes": 214265856,
+  "q121": "2e93c71b02c237f56b262c8153584aa3e17d4813",
+  "receipt_and_artifact_pins_rehashed": 105,
+  "ri_head": "c2d974261416363c14d8480ed7cd15e43c5e882f"
+}

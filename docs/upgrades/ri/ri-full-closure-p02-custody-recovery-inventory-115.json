@@ -1,0 +1,164 @@
+{
+  "schema": "quantbt.ri.phase2.custody_recovery_inventory115.v1",
+  "status": "CUSTODY_CHAIN_VERIFIED_RECOVERY_AND_OWNER_DISPOSITIONS_OPEN",
+  "checkpoints": {
+    "ri": {
+      "head": "677d1ac50867e1fe7a7c51df7e131a306e2f31fd",
+      "status": "",
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "q121": {
+      "head": "66e1ba2fd420bf0b89cc5de5d57a9c40f5351b6e",
+      "status": " M upgrade/implement.md\n?? tests/q12116/test_product_claim_correction_batch.py\n?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md\n",
+      "diff_sha256": "a13d845a405cb68689a581ef1a48c48f29b7f2eb8d544a085ec4daa50beca9f3"
+    }
+  },
+  "starting_owner": "293c9db20e2ccad10c6f35c9cd1626b88b03d823",
+  "current_owner": "66e1ba2fd420bf0b89cc5de5d57a9c40f5351b6e",
+  "verified_expected_sha256": 15991,
+  "historical_observation_differences": 1,
+  "missing_paths": 15988,
+  "changed_paths": 3,
+  "recovered_paths": 0,
+  "signed_dispositions": 0,
+  "external_file_reads": 0,
+  "alias_payload_reads": 0,
+  "independent_looks": 0,
+  "outcome_reads": 0,
+  "new_financial_executions": 0,
+  "successor_layers": [
+    {
+      "commit": "66e1ba2fd420bf0b89cc5de5d57a9c40f5351b6e",
+      "parent": "293c9db20e2ccad10c6f35c9cd1626b88b03d823",
+      "custody_delta": ".maturin/q121-16-8/attempt-002/product-order-expiry-115/publication-delta.json",
+      "sha256": "9857204d6eca7cf979b74591a248c03b90c11316a3e506d9c70c9f995b29055d",
+      "added": 117,
+      "changed": 22,
+      "removed": 0,
+      "indexed_paths": 541159
+    }
+  ],
+  "index_paths": 541159,
+  "events": {
+    "added": 117,
+    "changed": 22,
+    "removed": 0
+  },
+  "events_on_known_gaps": 0,
+  "guide": {
+    "workspace_path": "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_VI.md",
+    "expected_sha256": "2f6390fac60b1271888e905d2cc6d00102150b90cdafb9981cd42577b992352e",
+    "recovered": false,
+    "exact_name_git_revisions": 0,
+    "reachable_named_blob_sha256": {
+      "7d7435a98de254bacfb641c504066d2d4abbe95c:upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96"
+    },
+    "repository_index_aliases": [],
+    "matching_named_git_blobs": [],
+    "named_path_present": false
+  },
+  "metadata_aliases": {
+    "expected_gap_digests": 15927,
+    "digests_with_repository_metadata_alias": 0,
+    "gaps_with_repository_metadata_alias": 0,
+    "repository_metadata_alias_paths": 0
+  },
+  "candidate_alias_roster": {
+    "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-recovery-inventory-115/candidate-aliases.json.gz",
+    "sha256": "2ca4529576310b626c1bd48352d283b521d029d54f195d8416536872d826e4c6",
+    "bytes": 23
+  },
+  "budget": {
+    "workers": 1,
+    "rss_bytes": 805306368,
+    "timeout_seconds": 90,
+    "retained_bytes": 262144,
+    "reserve_bytes": 5368709120,
+    "scratch": []
+  },
+  "max_rss_bytes": 411262976,
+  "pins": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-recovery-inventory-115/admission.md": {
+      "sha256": "c35a641193e112433ac1b4b8c5e8144771fb346b388578aad8137eb8c1b07b6b",
+      "bytes": 507
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-recovery-inventory-115/verify.py": {
+      "sha256": "fc1ddf7aa708c90b50b44e409e83c2d188c33dc3449e0ef773108e8434bf4587",
+      "bytes": 13196
+    },
+    "upgrade/local/ri-v1.2/upgrade/implement.md": {
+      "sha256": "a52060775ef959652b2d41f3f2c20ee55b936dc3c1c39ed763dcfe067b6bbb9e",
+      "bytes": 4564632
+    },
+    "upgrade/local/ri-v1.2/upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": {
+      "sha256": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+      "bytes": 339528
+    },
+    "upgrade/local/ri-v1.2/tools/q121_runtime/protected_custody.py": {
+      "sha256": "c7275bccb827d455f61d0637a0241aa8f8049182bc44e23376c8642a1e8c8412",
+      "bytes": 2563
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-114.json": {
+      "sha256": "ee9e100659d370d0b746523a9568d0c54d2fcae19eb87ce15ceac96099ced9d0",
+      "bytes": 6766
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-product-order-expiry-115.json": {
+      "sha256": "523ee929ab92ccf29e2f549b946b95749935a6e441ab470acb23713d36b767ed",
+      "bytes": 110972
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-next-local-p10-acceptance-custody.json": {
+      "sha256": "6a45e42414305c7bc41082c9359fdb5d1842598092fbe7cdadbf1656b5f69d23",
+      "bytes": 38140
+    },
+    ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-1.json.gz": {
+      "sha256": "79b48cb8169ba9e4fb35ef2154cc25256ea586c3dcfd0be51a2aefc8f7b1d4b6",
+      "bytes": 876258
+    },
+    ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-2.json.gz": {
+      "sha256": "fd8fac11259f1a2b4aa115f0212ddbf207f6b13033e916b8fa12754ff3817050",
+      "bytes": 876255
+    },
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-confirmation-protocol.json": {
+      "sha256": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774",
+      "bytes": 3537
+    },
+    ".maturin/q121-16-8/attempt-002/recorded-correction-batch-114/exit-custody.json": {
+      "sha256": "b608a38a73122432c8fa49f52b9f02ca34c93216721cc8d0dfbbe33aba658abb",
+      "bytes": 822
+    },
+    ".maturin/q121-16-8/attempt-002/recorded-correction-batch-114/publication-delta.json": {
+      "sha256": "369aece051d55df6e95593fde3810865f5a31de9812b0dcade82a2a2bca2df12",
+      "bytes": 38061
+    },
+    ".maturin/q121-16-8/attempt-002/product-order-expiry-115/exit-custody.json": {
+      "sha256": "a4e7388dc014dcd3bf58cec322f380767a194b54a98357394534a3e328cd1a97",
+      "bytes": 813
+    },
+    ".maturin/q121-16-8/attempt-002/product-order-expiry-115/publication-delta.json": {
+      "sha256": "9857204d6eca7cf979b74591a248c03b90c11316a3e506d9c70c9f995b29055d",
+      "bytes": 32569
+    },
+    ".maturin/q121-16-8/attempt-002/product-order-expiry-115/final-validation.json": {
+      "sha256": "45a1e28d58fee1f68192236eb5d278f15b319cb43055422445af85416c3fb671",
+      "bytes": 319
+    }
+  },
+  "cleanup": {
+    "before": {
+      "free_bytes": 15167184896,
+      "free_inodes": 5645778
+    },
+    "after": {
+      "free_bytes": 15167070208,
+      "free_inodes": 5645776
+    },
+    "scratch_paths": [],
+    "verified_pins": 16,
+    "ri_source_state_equal": true,
+    "q121_observed_on_exit": {
+      "head": "66e1ba2fd420bf0b89cc5de5d57a9c40f5351b6e",
+      "status": " M upgrade/implement.md\n?? tests/q12116/test_product_claim_correction_batch.py\n?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md\n",
+      "diff_sha256": "a13d845a405cb68689a581ef1a48c48f29b7f2eb8d544a085ec4daa50beca9f3"
+    }
+  }
+}

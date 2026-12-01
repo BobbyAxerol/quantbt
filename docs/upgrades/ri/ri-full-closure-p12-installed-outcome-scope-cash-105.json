@@ -1,0 +1,125 @@
+{
+  "candidate": "09a160d4df7c15f54f8d77ce11f1eba46125b9ae",
+  "cleanup": {
+    "direct": {
+      "after": {
+        "bytes": 6429581312,
+        "inodes": 1273133
+      },
+      "before": {
+        "bytes": 6418575360,
+        "inodes": 1272244
+      },
+      "host_processes": 174,
+      "observed_scratch_reclaimed_bytes": 11005952,
+      "removed": [
+        "numba-cache",
+        "pytest",
+        "site"
+      ],
+      "verified_pins": 25
+    },
+    "rebuilt": {
+      "after": {
+        "bytes": 6429581312,
+        "inodes": 1273133
+      },
+      "before": {
+        "bytes": 6418575360,
+        "inodes": 1272244
+      },
+      "host_processes": 172,
+      "observed_scratch_reclaimed_bytes": 11005952,
+      "removed": [
+        "numba-cache",
+        "pytest",
+        "site"
+      ],
+      "verified_pins": 29
+    },
+    "terminal": {
+      "after": {
+        "bytes": 6442450944,
+        "inodes": 1274046
+      },
+      "before": {
+        "bytes": 6429581312,
+        "inodes": 1273133
+      },
+      "host_processes": 172,
+      "observed_scratch_reclaimed_bytes": 12869632,
+      "removed": [
+        "git-objects",
+        "source"
+      ],
+      "verified_pins": 30
+    }
+  },
+  "cleanup_mount_inactive": true,
+  "counts": {
+    "test_acc01_ledger_overflow": 36,
+    "test_campaign_residual": 1,
+    "test_financial_funded_order_history": 23,
+    "test_regime_conditional_risk": 3
+  },
+  "financial_executions": 0,
+  "holdout_looks": 0,
+  "packages_receipt_sha256": "33e277f4d0883567ce1dc616f55a0c73abcc56a8320f67c89901245fdf46e9ed",
+  "phase12_step": 57,
+  "pins": {
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-061-installed-outcome-scope-cash-105/admission.json": "2a04c26c660076a23c72ee7322263803f5bfb6caa8d866af10c4745524c44fa2",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-061-installed-outcome-scope-cash-105/admission.md": "214506b865d91d7781c81d8981730a6e29229ec620f144ea8a07f4eb106baf16",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-061-installed-outcome-scope-cash-105/cleanup.py": "bbf31016daeb9beefbd1ecc9af81127c2525847de586280d8a2844e96ced4b26",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-061-installed-outcome-scope-cash-105/execute.sh": "55537e4c55a56471ebbb2f170971ae493ad37587d1aeef13c831b109a003fe51",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-061-installed-outcome-scope-cash-105/journal.jsonl": "9195ee290f36bcb6430a462f2de06a528413699c77979e0414d6dce58b262a90",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-061-installed-outcome-scope-cash-105/logs/installed-direct.log": "716e691e70d816217d2b45a9734543721188c2f29fe905c7d1480b89999fe0d0",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-061-installed-outcome-scope-cash-105/logs/installed-rebuilt.log": "409dbaaddb636f756e5261b5f930f1847b1ff771e5263bc79a5ac70247e19118",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-061-installed-outcome-scope-cash-105/logs/restore.log": "48ec29d4c3d701135c64d461953df538ef971d0281a30631da3d9f7ab66f38ff",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-061-installed-outcome-scope-cash-105/mount.sh": "7585467e863c2519caa06146d37b579d377e3d9726dd82026f8d031fefbaad14",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-061-installed-outcome-scope-cash-105/probe.py": "6e47fbaf12a310590a375b1fe8b480be2cd9f4d7dd20fae20b49a92f566d1a00",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-061-installed-outcome-scope-cash-105/restore.py": "417aaf8f900e5c4bae21cd8a235ab0289d561e82d2d26f82a247f0a9f216a439",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-061-installed-outcome-scope-cash-105/retained-control/cleanup-direct.json": "3026da79107977fb1625b02fd98fa569d21d78a95de49b00797fcb37217fbcd0",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-061-installed-outcome-scope-cash-105/retained-control/cleanup-rebuilt.json": "1caa770372c7f30bf2c5ab612edebdbb1c53e1d11c462a0073236eb27d58d48d",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-061-installed-outcome-scope-cash-105/retained-control/cleanup-terminal.json": "3f7cc1018c24055c14205f1aea29dac65f6f7b0cc4c09d15a2dc2d6ab46c4e00",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-061-installed-outcome-scope-cash-105/retained-control/direct.json": "b82a23db6386e8d876ac014d4fdd294b009b1afac844f8ee08f124a4f8579bc9",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-061-installed-outcome-scope-cash-105/retained-control/installed-direct.xml": "64c464e3d31aeb73bbbe29ffa4b66cda1a1b5b01f970d947011f3950a54f277a",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-061-installed-outcome-scope-cash-105/retained-control/installed-rebuilt.xml": "a9fa5a57804ca976efa0ecd47e487005edc86791b4727a79e561368e3399ce23",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-061-installed-outcome-scope-cash-105/retained-control/mount.log": "6b91ae2041a4190f1ee66114cda9858bee30c62856754c28c52f7d257c1407a4",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-061-installed-outcome-scope-cash-105/retained-control/rebuilt.json": "44c7f52e6a7b64f70af407c94f68585aa7ca5a468ca18e238b8a4daa2748c298",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-061-installed-outcome-scope-cash-105/retained-control/restore.json": "d745f3287ebeb850a846feb1e57d7efb1ef0b95337d157e68de90ddd19dde118",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-061-installed-outcome-scope-cash-105/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-061-installed-outcome-scope-cash-105/test_campaign_residual.py": "cb35eaff787866404e667da4838db09cde4136617df39dce81a657e4d93870d7"
+  },
+  "remaining": [
+    "affected native/runtime and separately approved cold checkpoints",
+    "original evidence and independent confirmation",
+    "final signoffs, CI, merge and publication"
+  ],
+  "same_named_tests_with_source": true,
+  "source_receipt_sha256": "a9e74a11c124f04670438f0155708183aca9549f0dac1a9997ca050e3cdcdbce",
+  "status": "SCOPED_INSTALLED_SYNTHETIC_PASS",
+  "wheel_roles": {
+    "direct": {
+      "artifact": {
+        "bytes": 2570743,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-060-wheels-outcome-scope-cash-105/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "646bef99e23c54a0992383f5301f6f157f206e856f790235145063b2dd052d45"
+      },
+      "junit_sha256": "64c464e3d31aeb73bbbe29ffa4b66cda1a1b5b01f970d947011f3950a54f277a",
+      "package_members": 825,
+      "source_imports": 451,
+      "tests": 63
+    },
+    "rebuilt": {
+      "artifact": {
+        "bytes": 2570743,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-060-wheels-outcome-scope-cash-105/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "646bef99e23c54a0992383f5301f6f157f206e856f790235145063b2dd052d45"
+      },
+      "junit_sha256": "a9fa5a57804ca976efa0ecd47e487005edc86791b4727a79e561368e3399ce23",
+      "package_members": 825,
+      "source_imports": 451,
+      "tests": 63
+    }
+  }
+}

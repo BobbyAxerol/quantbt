@@ -1,0 +1,165 @@
+{
+  "schema": "quantbt.ri.phase9.crossfit_refit_allocation.v1",
+  "ri": "482433b7f0467f2433ff07a43a6bbb71f6399a7a",
+  "q121": "bb186b21d46ee9183f48b5b2ae54a99f9252db1d",
+  "tests_passed": 12,
+  "benchmark": {
+    "status": "SCOPED_REFIT_ALLOCATIONS_ELIMINATED",
+    "source_before": "1bea1c14d5abc5acd462649a608bd42f6b3a307a3f8f5b48348a0c30883f38d9",
+    "source_after": "80ec3e6107592189572c828c23b3fb4b3a2c4d6e63f26fe3b3af7ea17c5f34be",
+    "profiles": {
+      "short": {
+        "origins": 36,
+        "market_blocks": 6,
+        "outer_fits": 8,
+        "candidates": 3,
+        "report_sha256": "6e8d8e9400ea9fd01c930d54f2723ebac0231947f7631806ce9065bde19956c4",
+        "report_bytes": 27185,
+        "exact_report": true,
+        "allocations": {
+          "before": {
+            "main_fits": 8,
+            "main_ledger_entries": 180,
+            "refits": 40,
+            "refit_ledger_entries": 732
+          },
+          "after": {
+            "main_fits": 8,
+            "main_ledger_entries": 180,
+            "refits": 40,
+            "refit_ledger_entries": 0
+          }
+        },
+        "elapsed_ns": {
+          "before": [
+            9112081,
+            8968353,
+            8924257
+          ],
+          "after": [
+            8890270,
+            8975648,
+            9092053
+          ]
+        },
+        "median_elapsed_ns": {
+          "before": 8968353,
+          "after": 8975648
+        },
+        "traced_peak_bytes": {
+          "before": [
+            275880
+          ],
+          "after": [
+            275864
+          ]
+        }
+      },
+      "many-block": {
+        "origins": 240,
+        "market_blocks": 12,
+        "outer_fits": 40,
+        "candidates": 3,
+        "report_sha256": "e2d227fd93c657e2afd0a55d5070565dc15ef2c73d4ec33edcb11c7a943e5c4a",
+        "report_bytes": 434376,
+        "exact_report": true,
+        "allocations": {
+          "before": {
+            "main_fits": 40,
+            "main_ledger_entries": 7140,
+            "refits": 444,
+            "refit_ledger_entries": 72420
+          },
+          "after": {
+            "main_fits": 40,
+            "main_ledger_entries": 7140,
+            "refits": 444,
+            "refit_ledger_entries": 0
+          }
+        },
+        "elapsed_ns": {
+          "before": [
+            338481083,
+            360555789,
+            361087103
+          ],
+          "after": [
+            380275957,
+            311861698,
+            349929424
+          ]
+        },
+        "median_elapsed_ns": {
+          "before": 360555789,
+          "after": 349929424
+        },
+        "traced_peak_bytes": {
+          "before": [
+            5156461
+          ],
+          "after": [
+            5156453
+          ]
+        }
+      }
+    },
+    "physical_account_runs": 0,
+    "optimizer_runs": 0,
+    "independent_looks": 0
+  },
+  "resources": {
+    "tests": {
+      "wall_seconds": 8.17,
+      "peak_rss_bytes": 197763072
+    },
+    "bench": {
+      "wall_seconds": 12.02,
+      "peak_rss_bytes": 182923264
+    }
+  },
+  "budget": {
+    "workers": 1,
+    "max_seconds": 120,
+    "peak_rss_bytes": 536870912,
+    "peak_disk_bytes": 16777216,
+    "retained_bytes": 4194304,
+    "reserve_bytes": 5368709120
+  },
+  "pins": {
+    "upgrade/local/ri-v1.2/src/quantbt/diagnostics/decisions/crossfit_blocks.py": "80ec3e6107592189572c828c23b3fb4b3a2c4d6e63f26fe3b3af7ea17c5f34be",
+    "upgrade/local/ri-v1.2/tests/diagnostics/test_crossfit.py": "2e368b9140498d4d7f46b2a5e8774b40d823f3acb05ba044186c4f3f391de17c",
+    "upgrade/local/ri-v1.2/tests/diagnostics/test_regime_geometry_robustness.py": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+    "upgrade/local/ri-v1.2/upgrade/implement.md": "3e226f5c36dfaae47134978c49be658d6c118272426a6ac2bc184531a0b38ec7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/refit-allocation-85/source.sha256": "d33d3c5349f87aef517e8179854bbff523efb91babe00e0e66d2bf8078f65f55",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/refit-allocation-85/filesystem-before.txt": "ca2f46cff53f728382a9e2e2bd5b7e71c377a8c91cd92101ae367ea9cbc9b20d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/refit-allocation-85/admission-plan.patch": "be35acfff87f1d831a29b206515217f7c81f26619ecaf7de0513a5137072d301",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/refit-allocation-85/closeout.py": "829129345ef4e065f898467e31404470925c0c73866fa8162aa3a584842fd311",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/refit-allocation-85/bench.py": "daed148e68067ff63f05afdf9a78884b7b45b1fc83f5f25a0c615e6fabeb8bfa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/refit-allocation-85/tests.log": "1fe376f4adfe06a3a911d7ea1abf41a3ae77631b9c445b252aa1e592883e88f4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/refit-allocation-85/preimage.py": "1bea1c14d5abc5acd462649a608bd42f6b3a307a3f8f5b48348a0c30883f38d9",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/refit-allocation-85/benchmark.json": "9c889c7e260f2d155929149be3872b3a8a96e2c2116a5aab9b297dccab614278",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/refit-allocation-85/bench.log": "312c96bf335501be3bfa8e7e42ea8f58912168167d92fdba932ad54ea7c6ffb5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/refit-allocation-85/tests.xml": "1051f9957e1864a4ca02a882a98abcf8eb4a13d43be45002999e0203e4781bea",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/refit-allocation-85/fixture-inputs/many-block/plan.json": "b0df2533a0dce29a5305523ca297d7efb5c8d2b386d94461701bb6b922bef998",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/refit-allocation-85/fixture-inputs/many-block/evidence.json": "d0ec2e2f8236097d2090fba04306ebede67d513a0960e96c62a4d3c62aae9bfb",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/refit-allocation-85/fixture-inputs/short/plan.json": "ebb9e35d595a08212579b31523b9768bc000f927a7f01357bf2a2933b1bcac31",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/refit-allocation-85/fixture-inputs/short/evidence.json": "e2381344c94bd9cc67b152dfcdbae4960029eda4c63bc57a0a038e6172907371"
+  },
+  "cleanup": {
+    "status": "PASS",
+    "host_processes": 179,
+    "pins_reverified": 18,
+    "scratch_bytes_before": 421888,
+    "scratch_bytes_after": 0,
+    "retained_bytes": 153169,
+    "free_before": {
+      "bytes": 5934809088,
+      "inodes": 5640438
+    },
+    "free_after": {
+      "bytes": 5935235072,
+      "inodes": 5640509
+    },
+    "observed_free_bytes_change": 425984
+  }
+}

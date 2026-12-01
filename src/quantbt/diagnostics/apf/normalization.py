@@ -197,11 +197,14 @@ def normalize(bundle: EvidenceBundle, plan: APFPlan):
             reasons.append("VALUATION_" + point["status"])
         elif point["available_at_ns"] <= plan.asof_ns:
             try:
-                physical = point["equity"] * fx.at(point["time_ns"], point["available_at_ns"])
-                number(physical)
-            except (EvidenceError, OverflowError):
-                reasons.append("FX_MISSING_OR_STALE")
-                physical = None
+                rate = fx.at(point["time_ns"], point["available_at_ns"])
+            except EvidenceError as error:
+                reasons.append(str(error))
+            else:
+                try:
+                    physical = number(point["equity"] * rate)
+                except (EvidenceError, OverflowError):
+                    reasons.append("FX_CONVERSION_NONFINITE")
         batch = collect_boundaries(flows, cursor, previous, point, fx, m, plan)
         cursor, boundaries, boundary_flows, external = batch.next_cursor, batch.boundaries, batch.flows, batch.external_flow
         reasons.extend(batch.reasons)

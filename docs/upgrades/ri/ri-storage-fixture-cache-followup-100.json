@@ -1,0 +1,19 @@
+{
+  "after": {
+    "bytes": 5495246848,
+    "inodes": 5640945
+  },
+  "before": {
+    "bytes": 5495193600,
+    "inodes": 5640935
+  },
+  "host_processes": 170,
+  "inventory_sha256": "b3de1a9a0f289e95c80ecf260cfb644772f121eab3a7e4c59db1faf300f63394",
+  "last_link_bytes": 36864,
+  "observed_bytes": 53248,
+  "observed_inodes": 10,
+  "q121": "80c12213609aed12819b221fc2f3b96227717774",
+  "qms_source_bytecode_reproduced_exactly": true,
+  "rehashed_pins": 27,
+  "removed_ignored_cache_files": 6
+}

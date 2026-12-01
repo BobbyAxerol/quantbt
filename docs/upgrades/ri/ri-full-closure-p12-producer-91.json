@@ -1,0 +1,124 @@
+{
+  "schema": "quantbt.ri.full_closure_q121_producer_readback.v1",
+  "preceding_ri_candidate": "7b41af06d74d8ef62565a971118c1f792166b8cc",
+  "preceding_ri_receipt_sha256": "5e79425a3f3000d40b29820ff33177749bd463a0c0e9c489f236896b3af29215",
+  "status": "PRODUCER_91_AUTHENTICATED_RI_REQUALIFICATION_OPEN",
+  "commit": "3af7944ea731a01e9e61dd707164789e91955c98",
+  "parent": "e18b584025477ab946ad64d408e0d283b8c1bad1",
+  "terminal_sha256": "1d32f1f24701b5d9e36b4cddd848b4849f1939a638acb53716fa55c0858e4062",
+  "producer_cases": {
+    "sdist-wheel": 108,
+    "source": 108,
+    "wheel": 108
+  },
+  "source_delta": [
+    "src/quantbt/core/financial_action_plan.py"
+  ],
+  "native_reused": true,
+  "native_elf_sha256": "5f60e0df705207a8e988424dd178371896ce5b33f0d00efa7974c1c31c710b36",
+  "archive_cases": [
+    {
+      "closed": [
+        2.0,
+        6.0,
+        6.0,
+        0.5
+      ],
+      "margin": "isolated",
+      "new_fills_after_restore": 0,
+      "received": [
+        17,
+        31
+      ],
+      "sha256": "92a7e8f5744a595f6b9a292eaf774c2d3deefe85d65c1607edf084bb1926e3c0"
+    },
+    {
+      "closed": [
+        2.0,
+        6.0,
+        6.0,
+        0.5
+      ],
+      "margin": "pooled-cross",
+      "new_fills_after_restore": 0,
+      "received": [
+        17,
+        31
+      ],
+      "sha256": "2878f1339beee2873dea85ae3ec38e91f9ece6d6d6c73c18caaaf81dbb3e15e9"
+    }
+  ],
+  "producer_horizons": {
+    "16": [
+      0,
+      0,
+      0,
+      null
+    ],
+    "17": [
+      1,
+      14,
+      3,
+      1.0
+    ],
+    "35": [
+      2,
+      6,
+      6,
+      0.5
+    ]
+  },
+  "new_financial_runs": 0,
+  "new_look_count": 0,
+  "cleanup": {
+    "scratch_paths": 0,
+    "pins_reverified": 32
+  },
+  "budget": {
+    "workers": 1,
+    "rss_bytes": 268435456,
+    "timeout_seconds": 60,
+    "retained_bytes": 2097152,
+    "reserve_bytes": 5368709120,
+    "scratch": []
+  },
+  "pins": {
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/exit-custody.json": "1d32f1f24701b5d9e36b4cddd848b4849f1939a638acb53716fa55c0858e4062",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/publication-delta.json": "740e712beab2b50816c22fb79e497ce6ff884d8e78d33fb4cebeb7689118bc95",
+    ".maturin/q121-16-8/attempt-002/recorded-execution-revision-frontier-90/exit-custody.json": "a5fad16c5082f9c484834c1e12886f32def28a6c429fa24a3b3298b75563c587",
+    ".maturin/q121-16-8/attempt-002/recorded-execution-revision-frontier-90/publication-delta.json": "97643b183e61752f8174277d6e056ef0ae71d69bb88a9d225005011b13d12890",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/final-validation.json": "61b56d3995c8d49e556fb019bca9329e4f9e75156113996da832abd8ec9612dc",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/cleanup.json": "25db33ab1b2e01fd9d9ec0520e3cec7a4c41e421a1077a5ecaa274492a04ac10",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/commit.log": "403fc2e58ad812606239a5fb4c85a8eb6326aecc821f699312f196ce0fb378bd",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/stage-receipt.json": "1f28040980a79cb056aca8ed290f05ccbbba588d4da4fbac82f1802dbef28024",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/staged-plan.patch": "5e7864c66d1cb10e1a9f9ba1709d60625adbdbcb2c629fe8e73614ad63c2346b",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/producer/core-artifacts.json": "3c69e1e1e661eac3196a944471a3fa684223a9788550fca4fa0ea6deac60301e",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz": "199474bac580860334a384569285f0383c66e1daf483f72ce4330ae9867d4dc6",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "da1dabe79627496365f21e479d9ce55120e1f70fced53675c8d8ae7b5165e596",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "da1dabe79627496365f21e479d9ce55120e1f70fced53675c8d8ae7b5165e596",
+    ".maturin/q121-16-8/attempt-002/recorded-execution-revision-frontier-90/native36-wheel.json": "5bce3afefb76203cc3603274fa66110819dbd0a2a9cb130a5d5bb0387f9df94f",
+    ".maturin/q121-16-8/attempt-002/recorded-execution-revision-frontier-90/native36/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "ca3563cf3b5a710fe113c0f772fc13ff390fffb6e8306a5c7920f6bec2b407ac",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/commands/build-core-amendments-01/receipt.json": "f47b06d64ce17dcfd2f5438dee4132b4a2902e41bb3fa39b33c77c8be52eff63",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/commands/focused-sdist-wheel-01/receipt.json": "e7a11aaca1a0ed7086cf4eea55f8f564df0c08b53c0ed93583452bc8a6be9820",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/commands/focused-source-01/receipt.json": "b4c7c5f841c6238f415042581aa8ec760b49a36494e64ae79b6ee53d9204bbac",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/commands/focused-wheel-01/receipt.json": "c7f1c8fe52be9aab43da868a5d5ebe402ccd18bc961aa632727fe310ba349332",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/commands/public-amend-smoke-01/receipt.json": "fc9ea002176352038ce6627b63ad89468fa67ac1e434138bd448346fb2a8fb5c",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/commands/public-cold-capture-01/receipt.json": "a17699cbe01cabb862327e1ab4dfca2b115db37473886ef14bbc19084bea617b",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/commands/public-cold-sdist-wheel-01/receipt.json": "d6c5def239db4b87befe19098eaf8b20fc24c6e932f38b9e7a85800051a521e5",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/commands/public-cold-source-01/receipt.json": "c5b673b625abfe49e32893d8f4c9f672203aafb81673a305b5bd0974769168d6",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/commands/public-cold-wheel-01/receipt.json": "efd7d30fbc565161bd5492c523c31b6c8aadfc980baf90e93c7e699ac474779e",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/commands/strict-amend-source-01/receipt.json": "f63413317e4ce05e143ba219fda84d8612f38f714e37a0961c3983ab892e2212",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/checkpoints-capture.json": "c8ebb3539ed30bb6fc4eb012a58812a33a231589a00b6cb5dbe7d19328760a72",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/baseline.json": "ab5a0e22f574cdaa0422c045d7071b196cdb3c63b0d839c3969623f4ba446987",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/isolated-before-amend.bin": "92a7e8f5744a595f6b9a292eaf774c2d3deefe85d65c1607edf084bb1926e3c0",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/pooled-cross-before-amend.bin": "2878f1339beee2873dea85ae3ec38e91f9ece6d6d6c73c18caaaf81dbb3e15e9",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/checkpoints-source.json": "43cbd73e27b17fb159ddb63ec3128c9636dab860600867d99f0f2e16c5c6ee79",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/checkpoints-wheel.json": "42069826056b3632ad4b9b8d55e6a582b62eda359804c23f304d1a9e973ce739",
+    ".maturin/q121-16-8/attempt-002/owned-recorded-amendment-receipts-91/checkpoints-sdist-wheel.json": "d315e115167a4cef53eca8f64afe00790364efd8477d488026a5fd4fd11d1540"
+  },
+  "source_readback": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-026-producer-amendments-91/verify-owner.py": "414a449407e63197c41534bc982d3a8b279498c657c609c05aa11ad92b39e86c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-026-producer-amendments-91/verify-owner-01.log": "e3196163a6416d4579049599925bd7f2d9874e2743303d4de93ea270b023c51e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-026-producer-amendments-91/owner-verification.json": "b857582574898a1c4bc30c4ccba72605f5dc544187696b8c981abe5fb0f7e169"
+  }
+}

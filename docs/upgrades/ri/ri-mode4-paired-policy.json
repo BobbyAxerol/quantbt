@@ -1,0 +1,929 @@
+{
+  "schema": "quantbt.ri.paired_mode4_policy_phase.v1",
+  "status": "SCOPED_SOFTWARE_COMPLETE",
+  "owner_approval": "RI_07_RI_08_ONE_REGISTERED_PUBLIC_ROUTE_PAIR",
+  "admission": {
+    "event": "ADMITTED_PACKAGE_STEP",
+    "utc": "2026-11-28T08:46:32.105053+00:00",
+    "step": 3,
+    "ri": "b13060ebc215ac0b5416672bfc5392b1d73453b4",
+    "q121_base": "353fa51",
+    "budget": {
+      "peak_bytes": 268435456,
+      "reserve_bytes": 5368709120,
+      "scratch_bytes": 234881024,
+      "retained_bytes": 33554432,
+      "workers": 1,
+      "rss_bytes": 1073741824,
+      "timeout_seconds": 120
+    },
+    "scratch": [
+      "upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/scratch"
+    ],
+    "inputs": {
+      "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+      "docs/upgrades/ri/ri-followup-synchronized-checkpoint.json": "6c2c13a4b7eed73a13504f8e06e7fcb2398e3240fad63311d0b96cda0ecdb717",
+      "docs/BUILD_TEST_CLEANUP.md": "1e8ad444bb1cb539578a82e1983270dc7cef0cceabffb2870296e01c23a4f086",
+      "examples/wfo_meta_execution.py": "f247024c878c52cae16fee4685e41c417598a39a2cf942e9c113cd3d38568a6b",
+      "tests/meta_selection/pre_e06_02_support.py": "9ed0c353212b0f5444e40a0f997fe2839b2c8c3d81613f8e281b6379fbe1ec87"
+    },
+    "before": {
+      "free_bytes": 7227039744,
+      "free_inodes": 5606781
+    },
+    "parallel": {
+      "primary": "c489a72663de2a053b3719d6460f56e9fe466c64",
+      "detached": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+      "handoff_sha256": {
+        "docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": "2d473c5f2602e507f044362b813022f43cc65090bb1644ab50af17c7ce3b13d9",
+        "docs/upgrades/q121-16/STREAM_ACTION_OWNERSHIP_ADMISSION.md": "ff5210185163e8d13389f7df1513827004df764cee3a9e8ef892b1e5325dd4aa"
+      },
+      "primary_plan_hunks": [
+        "@@ -35956 +35956 @@ legacy replay, original science versions and all failure/negative evidence stay."
+      ]
+    }
+  },
+  "preregistration": {
+    "arms": {
+      "C0": "EXISTING_QMS_ACTIVE",
+      "C1": "EFFICIENCY_GATE_SAME_QMS_AND_NATIVE_ANCHOR"
+    },
+    "attempts_per_fold": 8,
+    "calibration_market_sha256": "4e8b6da1a54309313adc08060947c35cd6e4fe3aaf418aed416f29ebc33f1fb3",
+    "calibration_roster": [
+      {
+        "bars": 30,
+        "cutoff_ns": 1585612800000000000,
+        "end_ns": 1588204800000000000,
+        "fold_id": 0,
+        "is_start_ns": 1577923200000000000,
+        "start_ns": 1585699200000000000
+      },
+      {
+        "bars": 31,
+        "cutoff_ns": 1588204800000000000,
+        "end_ns": 1590883200000000000,
+        "fold_id": 1,
+        "is_start_ns": 1580515200000000000,
+        "start_ns": 1588291200000000000
+      },
+      {
+        "bars": 30,
+        "cutoff_ns": 1590883200000000000,
+        "end_ns": 1593475200000000000,
+        "fold_id": 2,
+        "is_start_ns": 1583193600000000000,
+        "start_ns": 1590969600000000000
+      },
+      {
+        "bars": 31,
+        "cutoff_ns": 1593475200000000000,
+        "end_ns": 1596153600000000000,
+        "fold_id": 3,
+        "is_start_ns": 1585785600000000000,
+        "start_ns": 1593561600000000000
+      },
+      {
+        "bars": 31,
+        "cutoff_ns": 1596153600000000000,
+        "end_ns": 1598832000000000000,
+        "fold_id": 4,
+        "is_start_ns": 1588464000000000000,
+        "start_ns": 1596240000000000000
+      },
+      {
+        "bars": 30,
+        "cutoff_ns": 1598832000000000000,
+        "end_ns": 1601424000000000000,
+        "fold_id": 5,
+        "is_start_ns": 1591142400000000000,
+        "start_ns": 1598918400000000000
+      },
+      {
+        "bars": 31,
+        "cutoff_ns": 1601424000000000000,
+        "end_ns": 1604102400000000000,
+        "fold_id": 6,
+        "is_start_ns": 1593734400000000000,
+        "start_ns": 1601510400000000000
+      },
+      {
+        "bars": 30,
+        "cutoff_ns": 1604102400000000000,
+        "end_ns": 1606694400000000000,
+        "fold_id": 7,
+        "is_start_ns": 1596412800000000000,
+        "start_ns": 1604188800000000000
+      },
+      {
+        "bars": 31,
+        "cutoff_ns": 1606694400000000000,
+        "end_ns": 1609372800000000000,
+        "fold_id": 8,
+        "is_start_ns": 1599004800000000000,
+        "start_ns": 1606780800000000000
+      },
+      {
+        "bars": 31,
+        "cutoff_ns": 1609372800000000000,
+        "end_ns": 1612051200000000000,
+        "fold_id": 9,
+        "is_start_ns": 1601683200000000000,
+        "start_ns": 1609459200000000000
+      },
+      {
+        "bars": 28,
+        "cutoff_ns": 1612051200000000000,
+        "end_ns": 1614470400000000000,
+        "fold_id": 10,
+        "is_start_ns": 1604361600000000000,
+        "start_ns": 1612137600000000000
+      },
+      {
+        "bars": 31,
+        "cutoff_ns": 1614470400000000000,
+        "end_ns": 1617148800000000000,
+        "fold_id": 11,
+        "is_start_ns": 1606780800000000000,
+        "start_ns": 1614556800000000000
+      },
+      {
+        "bars": 30,
+        "cutoff_ns": 1617148800000000000,
+        "end_ns": 1619740800000000000,
+        "fold_id": 12,
+        "is_start_ns": 1609459200000000000,
+        "start_ns": 1617235200000000000
+      },
+      {
+        "bars": 31,
+        "cutoff_ns": 1619740800000000000,
+        "end_ns": 1622419200000000000,
+        "fold_id": 13,
+        "is_start_ns": 1612051200000000000,
+        "start_ns": 1619827200000000000
+      },
+      {
+        "bars": 30,
+        "cutoff_ns": 1622419200000000000,
+        "end_ns": 1625011200000000000,
+        "fold_id": 14,
+        "is_start_ns": 1614729600000000000,
+        "start_ns": 1622505600000000000
+      },
+      {
+        "bars": 31,
+        "cutoff_ns": 1625011200000000000,
+        "end_ns": 1627689600000000000,
+        "fold_id": 15,
+        "is_start_ns": 1617321600000000000,
+        "start_ns": 1625097600000000000
+      },
+      {
+        "bars": 31,
+        "cutoff_ns": 1627689600000000000,
+        "end_ns": 1630368000000000000,
+        "fold_id": 16,
+        "is_start_ns": 1620000000000000000,
+        "start_ns": 1627776000000000000
+      },
+      {
+        "bars": 30,
+        "cutoff_ns": 1630368000000000000,
+        "end_ns": 1632960000000000000,
+        "fold_id": 17,
+        "is_start_ns": 1622678400000000000,
+        "start_ns": 1630454400000000000
+      },
+      {
+        "bars": 31,
+        "cutoff_ns": 1632960000000000000,
+        "end_ns": 1635638400000000000,
+        "fold_id": 18,
+        "is_start_ns": 1625270400000000000,
+        "start_ns": 1633046400000000000
+      },
+      {
+        "bars": 30,
+        "cutoff_ns": 1635638400000000000,
+        "end_ns": 1638230400000000000,
+        "fold_id": 19,
+        "is_start_ns": 1627948800000000000,
+        "start_ns": 1635724800000000000
+      },
+      {
+        "bars": 31,
+        "cutoff_ns": 1638230400000000000,
+        "end_ns": 1640908800000000000,
+        "fold_id": 20,
+        "is_start_ns": 1630540800000000000,
+        "start_ns": 1638316800000000000
+      },
+      {
+        "bars": 31,
+        "cutoff_ns": 1640908800000000000,
+        "end_ns": 1643587200000000000,
+        "fold_id": 21,
+        "is_start_ns": 1633219200000000000,
+        "start_ns": 1640995200000000000
+      },
+      {
+        "bars": 28,
+        "cutoff_ns": 1643587200000000000,
+        "end_ns": 1646006400000000000,
+        "fold_id": 22,
+        "is_start_ns": 1635897600000000000,
+        "start_ns": 1643673600000000000
+      },
+      {
+        "bars": 31,
+        "cutoff_ns": 1646006400000000000,
+        "end_ns": 1648684800000000000,
+        "fold_id": 23,
+        "is_start_ns": 1638316800000000000,
+        "start_ns": 1646092800000000000
+      },
+      {
+        "bars": 30,
+        "cutoff_ns": 1648684800000000000,
+        "end_ns": 1651276800000000000,
+        "fold_id": 24,
+        "is_start_ns": 1640995200000000000,
+        "start_ns": 1648771200000000000
+      }
+    ],
+    "currency": "USD",
+    "data_role": "PUBLIC_SYNTHETIC_DEVELOPMENT",
+    "estimator": "FULL_CONTINUOUS_ACCOUNT_END_EQUITY_NET_OF_ORIGINAL_COSTS",
+    "external_cash_flows": "NONE",
+    "funding_source": "SAME_ORIGINAL_SYNTHETIC_SCHEDULE",
+    "independent_holdout": "NOT_ADMITTED",
+    "initial_capital": 20000.0,
+    "leverage": 2.0,
+    "market_sha256": "aa6207618e7ebad2c7a91fe89349f02910b8521d2a0033a48fbce3e4976170f7",
+    "native_execution": false,
+    "optimizer_retry": false,
+    "origin_roster": [
+      {
+        "bars": 31,
+        "cutoff_ns": 1651276800000000000,
+        "end_ns": 1653955200000000000,
+        "fold_id": 0,
+        "is_start_ns": 1643587200000000000,
+        "start_ns": 1651363200000000000
+      },
+      {
+        "bars": 30,
+        "cutoff_ns": 1653955200000000000,
+        "end_ns": 1656547200000000000,
+        "fold_id": 1,
+        "is_start_ns": 1646265600000000000,
+        "start_ns": 1654041600000000000
+      },
+      {
+        "bars": 31,
+        "cutoff_ns": 1656547200000000000,
+        "end_ns": 1659225600000000000,
+        "fold_id": 2,
+        "is_start_ns": 1648857600000000000,
+        "start_ns": 1656633600000000000
+      },
+      {
+        "bars": 31,
+        "cutoff_ns": 1659225600000000000,
+        "end_ns": 1661904000000000000,
+        "fold_id": 3,
+        "is_start_ns": 1651536000000000000,
+        "start_ns": 1659312000000000000
+      },
+      {
+        "bars": 30,
+        "cutoff_ns": 1661904000000000000,
+        "end_ns": 1664496000000000000,
+        "fold_id": 4,
+        "is_start_ns": 1654214400000000000,
+        "start_ns": 1661990400000000000
+      }
+    ],
+    "original_fee_rate": 0.0005,
+    "original_slippage_bps": 1.0,
+    "ranges": {
+      "window": [
+        3,
+        9,
+        2
+      ]
+    },
+    "registered_at": "2026-11-28T08:50:10.473506+00:00",
+    "right_censored_outcomes": "RETAIN_NULL_AND_REASON",
+    "route": "order_commands",
+    "runner_sha256": "710878db482c0cb1c19a60c01ef231a0b9c9760617db397ce54020c129768c06",
+    "schedule": "per_fold_causal",
+    "schema": "quantbt.ri.paired_policy_preregistration.v1",
+    "seed": 731,
+    "source_hashes": {
+      "examples/wfo_meta_execution.py": "f247024c878c52cae16fee4685e41c417598a39a2cf942e9c113cd3d38568a6b",
+      "src/quantbt/core/trend_efficiency.py": "5b084136143a88d1329e000f9f79555f57b6a528e5adefd2520bd51be773681d",
+      "src/quantbt/optimization/meta_selection/config.py": "1037237321efeca5ef12639e72410ea47d0c5594313ddef9999e5809e3f42175",
+      "src/quantbt/optimization/meta_selection/regime_gate.py": "12e6ef504748161ab7e0731e01b8d57d1f7b2ed609e7e3a833926c9c07bf60cf",
+      "src/quantbt/optimization/meta_selection/runtime.py": "656a6d43da936a688f5d3b10a68ce935dbd6053219597e73cbd0c53050b46d71",
+      "src/quantbt/walkforward.py": "d3122779d5040ab4271ac748f9c14f4dd417f0d593b93fedba18baf072c3711e",
+      "tests/meta_selection/pre_e06_02_support.py": "9ed0c353212b0f5444e40a0f997fe2839b2c8c3d81613f8e281b6379fbe1ec87"
+    },
+    "split_frequency": "monthly",
+    "state_rule": {
+      "chop_at_or_below": 0.2,
+      "efficient_at_or_above": 0.8,
+      "exclude_cutoff_bar": true,
+      "frequency_ns": 86400000000000,
+      "lookback": 20
+    },
+    "train_window": "90D"
+  },
+  "preregistration_sha256": "aff4effcb0aab8d0a0fcd84f6522b453557c2562af278d836c3b019c4ef456b9",
+  "pair": {
+    "schema": "quantbt.ri.paired_mode4_policy_receipt.v1",
+    "status": "PAIRED_POLICY_SOFTWARE_CONFORMANT",
+    "registration_sha256": "aff4effcb0aab8d0a0fcd84f6522b453557c2562af278d836c3b019c4ef456b9",
+    "markets": "PUBLIC_SYNTHETIC_DEVELOPMENT",
+    "terminal_net_equity_delta": 0.0,
+    "delta_unit": "USD",
+    "C0": {
+      "actual_fills": 96,
+      "fees": 2.7556277638496045,
+      "first_ns": 1577836800000000000,
+      "funding": 0.21864584664428327,
+      "initial_capital": 20000.0,
+      "last_ns": 1664496000000000000,
+      "liquidated": false,
+      "liquidation_bar": -1,
+      "retained_account_rows": 1004,
+      "terminal_equity": 20001.99218640028,
+      "scored_rows": 153,
+      "preload_rows": 851
+    },
+    "C1": {
+      "actual_fills": 96,
+      "fees": 2.7556277638496045,
+      "first_ns": 1577836800000000000,
+      "funding": 0.21864584664428327,
+      "initial_capital": 20000.0,
+      "last_ns": 1664496000000000000,
+      "liquidated": false,
+      "liquidation_bar": -1,
+      "retained_account_rows": 1004,
+      "terminal_equity": 20001.99218640028,
+      "scored_rows": 153,
+      "preload_rows": 851
+    },
+    "identical_trial_rows_per_arm": 40,
+    "origin_count": 5,
+    "causal_regime_counts": {
+      "EFFICIENT": 4,
+      "MIXED_EFFICIENCY": 1
+    },
+    "changed_application_folds": [],
+    "regime_anchor_fallback_folds": [
+      1
+    ],
+    "independent_confirmation": "NOT_ADMITTED",
+    "scientific_verdict": "DESCRIPTIVE_SOFTWARE_CONTROL",
+    "missing_and_failed_origins_preserved": true
+  },
+  "finance": {
+    "account_type": "CONTINUOUS_CARRY_POSITION",
+    "flat_preload": true,
+    "geometry_and_execution_tuning": false,
+    "independent_cashflow": true,
+    "leverage": 2.0,
+    "original_fee_rate": 0.0005,
+    "scope": "PYTHON_ORDER_COMMANDS_MODELED_OHLCV",
+    "slippage_bps": 1.0,
+    "start_capital": 20000.0,
+    "study_audit": {
+      "C0": {
+        "expected_fee": 2.7556277638496045,
+        "fills": 96,
+        "original_fee": 2.7556277638496045,
+        "original_funding": 0.21864584664428327
+      },
+      "C1": {
+        "expected_fee": 2.7556277638496045,
+        "fills": 96,
+        "original_fee": 2.7556277638496045,
+        "original_funding": 0.21864584664428327
+      }
+    }
+  },
+  "continuation": {
+    "calibration_replays": 0,
+    "decision": "restore sealed calibration; re-execute C0 for the one missing original; C1 first execution",
+    "new_C0_execution": 1,
+    "new_C1_execution": 1,
+    "original_failure_log_sha256": "fb40292724abaece98a3aa6433c9f94e5e9bea9c690f04632d31a48ee994a88b",
+    "outcome_tuning": false,
+    "registration_sha256": "aff4effcb0aab8d0a0fcd84f6522b453557c2562af278d836c3b019c4ef456b9",
+    "restored_calibration_revisions": 25,
+    "scope_change": false,
+    "utc": "2026-11-28T08:52:24.014837+00:00"
+  },
+  "observer": {
+    "C0": {
+      "attempts": 19,
+      "failures": 0
+    },
+    "C1": {
+      "attempts": 19,
+      "failures": 0
+    }
+  },
+  "original_evidence": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C0/account-summary.json": "401ae4a7530ea46270b6c691c39b81a3f91b4384d02b9c44f1caaa87927774b5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C0/candidate_table.json": "af6eebae591b51011d07169cc561cb66deab266bef74dd0757acf32292d837da",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C0/fold_selection_table.json": "e2d75166a7f8b2fe9936eb453ff57c65ad306bc1169b208fde1c2bfaf4c81a1c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C0/fold_table.json": "deac8735275d9b1f369f5dc2e6e4d263ef1929ee91de6b026cd2e550471656fa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C0/origin-dispositions.json": "572dbe52c1e92ba7a3cb9706bba5599e42c7845566f25265870ad827d481f1ea",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C0/original-continuous-account.npz": "d1c41175ae79d54399be2a684b2a000df746f3c1428c79174cce00db07f955be",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C0/original-fills.json": "7eefe8dc309335635b2f6fbdad52ee8398f8e44693bfddbca57ed09c399f6892",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C0/original-orders.json": "a4f14abdb449b051d2569ef7c2b0a85af378bc9e7deeb11f78beb4c63f6e98f1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C0/qms/decision-0.json": "e9123e57caa0f93f148eed2465853d67ff48a47dcebeba2456a1fac8509e4c67",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C0/qms/decision-1.json": "dc40156e044d382c314c9d9fbff6259187112caba8b06910b2b063369fb2dd87",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C0/qms/decision-2.json": "01713f0a6989dc3669413fd206c9cadaec40ec6f98b50520436be7e65d8aa769",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C0/qms/decision-3.json": "f47bace0792e11a6daaf950d9581c22f3c53a6074fdc5df28a073348f7f68d20",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C0/qms/decision-4.json": "a39a453a3f4793974e4736019406b4f1fb47ee5318d217bb016243c466139289",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C0/qms/folds.json": "45178e1ae53055c5158591b53c09fa9c25223a92df084d152f668bece36c6a23",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C0/qms/revision-0.json": "ce10b88f9ddbdceec8e9ff0bfe1ebc5e6ee79fd9d5a286014229660a68203d0f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C0/qms/revision-1.json": "56552390d0a42a8451efb586ab42627785a6eb59290f06bbd94c98e7b97d2f18",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C0/qms/revision-2.json": "70c4a7552cba188c5cc9828a93dfc8e26ee12152d3898b1809089ae5e32d3f75",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C0/qms/revision-3.json": "60a2a84a092e187c746a6d40999550767f53bfeaa9fc60905d7a306ab1bed27e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C0/qms/revision-4.json": "12486a171b49cddfb8eb72fbb2973a511b1934b6c0c3328223ce84f9c6707065",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C0/raw-financial-account.npz": "d1c41175ae79d54399be2a684b2a000df746f3c1428c79174cce00db07f955be",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C0/raw-financial-fills.json": "7eefe8dc309335635b2f6fbdad52ee8398f8e44693bfddbca57ed09c399f6892",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C0/raw-financial-metadata.json": "86839b3cffea48a766d3d3501e7d1a0976f4741ad48c50df4d0dc80988883885",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C0/raw-financial-orders.json": "a4f14abdb449b051d2569ef7c2b0a85af378bc9e7deeb11f78beb4c63f6e98f1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C0/readback.json": "ed21d6ce2f79eab292e6f01448b358a5e91ffa28449fb8242eb6911bf339fe48",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C0/trial_table.json": "72c45a88eb4cb5f68d41b09bc1d286026abb8007078cf1cf8f1f3d32ede03459",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C1/account-summary.json": "401ae4a7530ea46270b6c691c39b81a3f91b4384d02b9c44f1caaa87927774b5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C1/candidate_table.json": "af6eebae591b51011d07169cc561cb66deab266bef74dd0757acf32292d837da",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C1/fold_selection_table.json": "e5375456a23875da550953b8c490b2cd74ae0ca81772d56020b78a5e9fb99321",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C1/fold_table.json": "deac8735275d9b1f369f5dc2e6e4d263ef1929ee91de6b026cd2e550471656fa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C1/origin-dispositions.json": "f852c1454138e3da82badcadd6236eecb08b0bdc887a97075fe6032ac2805d09",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C1/original-continuous-account.npz": "d1c41175ae79d54399be2a684b2a000df746f3c1428c79174cce00db07f955be",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C1/original-fills.json": "7eefe8dc309335635b2f6fbdad52ee8398f8e44693bfddbca57ed09c399f6892",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C1/original-orders.json": "a4f14abdb449b051d2569ef7c2b0a85af378bc9e7deeb11f78beb4c63f6e98f1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C1/qms/decision-0.json": "283dac0954d2bc4d68a3e9f9337f98103e3b294693d36abdff4f0da712af833b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C1/qms/decision-1.json": "66bb214514fdb1c3b47f047d5c2d81f8ae11eb5bdc5f469a9ed92cfd9910771a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C1/qms/decision-2.json": "3e140802057c4be403028ad80d19ce0d65db50dfadbc03cc6effd5a2370eb38d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C1/qms/decision-3.json": "3377fd5adc2a23882e220a3d35269bdb341a4c21a8de943b48baafd0065d7f48",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C1/qms/decision-4.json": "8aefa71e45f40c1a7cc1fb5d67d7c260b1fd66aae4b024a273caf2e5db541f34",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C1/qms/folds.json": "275b31791117da3841e6a0c7ac11fa9bd3783a09bf7f8c9b3b267ea082fc6236",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C1/qms/revision-0.json": "044c4070568f59e1216897ba7cb7985dc482d84913ddcd4a674b6bf8fddd7136",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C1/qms/revision-1.json": "55ff84087e53033a3b7b461435b9b3907bee2802b71c884701730eba1f0140cc",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C1/qms/revision-2.json": "bec7a9c1578afdc1e07b9740952127d78850f1e1020312ca3199db9bae9c63a0",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C1/qms/revision-3.json": "4100bf21ce1c3493595eae5287a0ebc4ab186a5a5cc673402b09ef036ec19d16",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C1/qms/revision-4.json": "7a714f4c0cdecfdbb96967fad1b3b6da2e96946ec8dd511514615f8db8ca2d63",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C1/raw-financial-account.npz": "d1c41175ae79d54399be2a684b2a000df746f3c1428c79174cce00db07f955be",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C1/raw-financial-fills.json": "7eefe8dc309335635b2f6fbdad52ee8398f8e44693bfddbca57ed09c399f6892",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C1/raw-financial-metadata.json": "86839b3cffea48a766d3d3501e7d1a0976f4741ad48c50df4d0dc80988883885",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C1/raw-financial-orders.json": "a4f14abdb449b051d2569ef7c2b0a85af378bc9e7deeb11f78beb4c63f6e98f1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C1/readback.json": "520a6407893536809958ce9c5504197f9daf43e341b3368747e65b7450ea189e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/C1/trial_table.json": "72c45a88eb4cb5f68d41b09bc1d286026abb8007078cf1cf8f1f3d32ede03459",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/retained-control/continued-execution/run.json": "3feab5ecb048aaf3e6c83306a4f512a06649a83d8704e16ff357a2299765ca0c"
+  },
+  "paired_origin_ledger": [
+    {
+      "bars": 31,
+      "cutoff_ns": 1651276800000000000,
+      "end_ns": 1653955200000000000,
+      "fold_id": 0,
+      "is_start_ns": 1643587200000000000,
+      "start_ns": 1651363200000000000,
+      "C0": {
+        "account_net_change": -1.973656296646368,
+        "bars": 31,
+        "cutoff_ns": 1651276800000000000,
+        "decision": {
+          "id": "9b8b50239fc1c027e317e7a82e1aa7d90356d859516f40bee26da8743ebea2ba",
+          "revision_id": "f0e413bd0768e5fa2d899b8ef2bad465b5d80f836d7246f7b6bf3b33e8a35997"
+        },
+        "end_ns": 1653955200000000000,
+        "fill_count": 20,
+        "fold_id": 0,
+        "is_start_ns": 1643587200000000000,
+        "label_statuses": {
+          "VALID": 3
+        },
+        "start_ns": 1651363200000000000,
+        "status": "OBSERVED"
+      },
+      "C1": {
+        "account_net_change": -1.973656296646368,
+        "bars": 31,
+        "cutoff_ns": 1651276800000000000,
+        "decision": {
+          "id": "d58524c440f28a26939c79a1ce097fc4f23f65f68352e4e213c8d672a2acb8c9",
+          "revision_id": "604b40c599a488c10e2f6fcf97e80e6336d659efa97ab358300031df22efb6fa"
+        },
+        "end_ns": 1653955200000000000,
+        "fill_count": 20,
+        "fold_id": 0,
+        "is_start_ns": 1643587200000000000,
+        "label_statuses": {
+          "VALID": 3
+        },
+        "start_ns": 1651363200000000000,
+        "status": "OBSERVED"
+      },
+      "status": "OBSERVED_PAIR",
+      "net_delta": 0.0
+    },
+    {
+      "bars": 30,
+      "cutoff_ns": 1653955200000000000,
+      "end_ns": 1656547200000000000,
+      "fold_id": 1,
+      "is_start_ns": 1646265600000000000,
+      "start_ns": 1654041600000000000,
+      "C0": {
+        "account_net_change": 3.2821968306889175,
+        "bars": 30,
+        "cutoff_ns": 1653955200000000000,
+        "decision": {
+          "id": "9d9f95c9a27e758e7daca5a8f2c691124b5155ad5a12d66b4482e52797a2aa64",
+          "revision_id": "99c999f73cf273f5a4b0d0da78491368c3371e58d0233fc8eb2d8319088d7f86"
+        },
+        "end_ns": 1656547200000000000,
+        "fill_count": 18,
+        "fold_id": 1,
+        "is_start_ns": 1646265600000000000,
+        "label_statuses": {
+          "VALID": 4
+        },
+        "start_ns": 1654041600000000000,
+        "status": "OBSERVED"
+      },
+      "C1": {
+        "account_net_change": 3.2821968306889175,
+        "bars": 30,
+        "cutoff_ns": 1653955200000000000,
+        "decision": {
+          "id": "86f7495e03d700f65226e16fd5d4cb4a3e8639581b8301a89781d628f545b3d0",
+          "revision_id": "926e374f7e551cc589ae43146829ec5b43fdf3644288cd2c8f0af65382fc1532"
+        },
+        "end_ns": 1656547200000000000,
+        "fill_count": 18,
+        "fold_id": 1,
+        "is_start_ns": 1646265600000000000,
+        "label_statuses": {
+          "VALID": 4
+        },
+        "start_ns": 1654041600000000000,
+        "status": "OBSERVED"
+      },
+      "status": "OBSERVED_PAIR",
+      "net_delta": 0.0
+    },
+    {
+      "bars": 31,
+      "cutoff_ns": 1656547200000000000,
+      "end_ns": 1659225600000000000,
+      "fold_id": 2,
+      "is_start_ns": 1648857600000000000,
+      "start_ns": 1656633600000000000,
+      "C0": {
+        "account_net_change": -1.6676780298403173,
+        "bars": 31,
+        "cutoff_ns": 1656547200000000000,
+        "decision": {
+          "id": "c21572245135d4957d5eec1d598880dc11946ce89b0592a3a075ec271801b071",
+          "revision_id": "90c4b0946dbabd9fe1c8fecb25146a04598f0417a73bf5472231eda4c16c8b82"
+        },
+        "end_ns": 1659225600000000000,
+        "fill_count": 20,
+        "fold_id": 2,
+        "is_start_ns": 1648857600000000000,
+        "label_statuses": {
+          "VALID": 4
+        },
+        "start_ns": 1656633600000000000,
+        "status": "OBSERVED"
+      },
+      "C1": {
+        "account_net_change": -1.6676780298403173,
+        "bars": 31,
+        "cutoff_ns": 1656547200000000000,
+        "decision": {
+          "id": "5e948c847d8c0256f0d28e47fb8a725d31991417bc0e7f0c68d98b976f54f786",
+          "revision_id": "5b89fcb51c39f610a54bdfff657aa3151ebc65d110fc081a6a7314f832f6707b"
+        },
+        "end_ns": 1659225600000000000,
+        "fill_count": 20,
+        "fold_id": 2,
+        "is_start_ns": 1648857600000000000,
+        "label_statuses": {
+          "VALID": 4
+        },
+        "start_ns": 1656633600000000000,
+        "status": "OBSERVED"
+      },
+      "status": "OBSERVED_PAIR",
+      "net_delta": 0.0
+    },
+    {
+      "bars": 31,
+      "cutoff_ns": 1659225600000000000,
+      "end_ns": 1661904000000000000,
+      "fold_id": 3,
+      "is_start_ns": 1651536000000000000,
+      "start_ns": 1659312000000000000,
+      "C0": {
+        "account_net_change": 2.5447670283137995,
+        "bars": 31,
+        "cutoff_ns": 1659225600000000000,
+        "decision": {
+          "id": "fda8748657b9cb19b098a812e03f4a3ff333ee7657a4a52f6a520017fd822cdf",
+          "revision_id": "50f58f023043bf238cb190462473060eab7757813c590ad1a9a45fbdb75d2979"
+        },
+        "end_ns": 1661904000000000000,
+        "fill_count": 20,
+        "fold_id": 3,
+        "is_start_ns": 1651536000000000000,
+        "label_statuses": {
+          "VALID": 4
+        },
+        "start_ns": 1659312000000000000,
+        "status": "OBSERVED"
+      },
+      "C1": {
+        "account_net_change": 2.5447670283137995,
+        "bars": 31,
+        "cutoff_ns": 1659225600000000000,
+        "decision": {
+          "id": "e57bc121b24ec7dea5331d9c6b1352c9df633680979bcd57e5db88b18ad910f5",
+          "revision_id": "c5be5868fc66ad110184b88a5065a84a9e902fc82ec2c1bab22a7d19f6904879"
+        },
+        "end_ns": 1661904000000000000,
+        "fill_count": 20,
+        "fold_id": 3,
+        "is_start_ns": 1651536000000000000,
+        "label_statuses": {
+          "VALID": 4
+        },
+        "start_ns": 1659312000000000000,
+        "status": "OBSERVED"
+      },
+      "status": "OBSERVED_PAIR",
+      "net_delta": 0.0
+    },
+    {
+      "bars": 30,
+      "cutoff_ns": 1661904000000000000,
+      "end_ns": 1664496000000000000,
+      "fold_id": 4,
+      "is_start_ns": 1654214400000000000,
+      "start_ns": 1661990400000000000,
+      "C0": {
+        "account_net_change": -0.19344313223700738,
+        "bars": 30,
+        "cutoff_ns": 1661904000000000000,
+        "decision": {
+          "id": "45f98a7a8b372c5d741932d65a40377620e776f6136b78b50a16631fa3f3044f",
+          "revision_id": "af8c68b33d8c2a9e9f9689e4e89e3fa5e64557fefd143d96a85060b45ca706b1"
+        },
+        "end_ns": 1664496000000000000,
+        "fill_count": 18,
+        "fold_id": 4,
+        "is_start_ns": 1654214400000000000,
+        "label_statuses": {
+          "VALID": 4
+        },
+        "start_ns": 1661990400000000000,
+        "status": "OBSERVED"
+      },
+      "C1": {
+        "account_net_change": -0.19344313223700738,
+        "bars": 30,
+        "cutoff_ns": 1661904000000000000,
+        "decision": {
+          "id": "e54ba95aa14a1086c788bc114d2d07e2e819f3f0b5480dce72703481985ebc3c",
+          "revision_id": "ea1feb8ae363b9579d2f3db6d475c0662b941b6d275afd1b49eaaa990a4f0f48"
+        },
+        "end_ns": 1664496000000000000,
+        "fill_count": 18,
+        "fold_id": 4,
+        "is_start_ns": 1654214400000000000,
+        "label_statuses": {
+          "VALID": 4
+        },
+        "start_ns": 1661990400000000000,
+        "status": "OBSERVED"
+      },
+      "status": "OBSERVED_PAIR",
+      "net_delta": 0.0
+    }
+  ],
+  "tests_passed": 153,
+  "parallel_exit": {
+    "primary": "c489a72663de2a053b3719d6460f56e9fe466c64",
+    "detached": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+    "handoff_sha256": {
+      "docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": "c199688a64c018bfbad8dd00893a370bbaa6f9f7cd452f3ebb0d8cf9f7db3384",
+      "docs/upgrades/q121-16/NATIVE_CLOSE_RESERVE_REPORT.md": "90eed63e738f9e5759f38cc3e6c23ee98648853e224d353d3f25346b3976c32e",
+      "docs/upgrades/q121-16/NATIVE_SPLIT_SETTLEMENT_REPORT.md": "2ed14dd0c39c6c092638f38e899b4193e8134418dd079d65420ae0f9a17bbe71"
+    },
+    "plan_hunks": [
+      "@@ -35956 +35956 @@ legacy replay, original science versions and all failure/negative evidence stay.",
+      "@@ -57356,0 +57357,11 @@ commit; revert only that new optimization through approved flags/artifact select"
+    ],
+    "contracts": [
+      "QMS chooser and original execution",
+      "account/observer evidence",
+      "unified plan"
+    ],
+    "application_base": "RI_SOURCE",
+    "native_settlement_followup": "/39 primary owner"
+  },
+  "commands": {
+    "gate-source-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/scratch/unit",
+        "tests/meta_selection/test_ri_mode4_regime_gate.py",
+        "tests/diagnostics/test_quick_efficiency.py",
+        "tests/diagnostics/test_regime_forward_comparison.py"
+      ],
+      "utc": "2026-11-28T08:48:17.437953+00:00",
+      "exit_code": 0,
+      "log_sha256": "c44a1810726dd6af10ac2d05d05fd0fd91eb086aca5300d291a26b50dab7035f",
+      "wall_seconds": 5.52,
+      "max_rss_kib": 195632
+    },
+    "preregister-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/pair.py",
+        "register"
+      ],
+      "utc": "2026-11-28T08:49:49.168590+00:00",
+      "exit_code": 1,
+      "log_sha256": "7313628429bc7cac367f34c0f6dc5b79df1a59c4099148cd752e93449a3dfbe2",
+      "wall_seconds": 2.22,
+      "max_rss_kib": 178960
+    },
+    "preregister-v2": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/pair.py",
+        "register"
+      ],
+      "utc": "2026-11-28T08:50:08.544195+00:00",
+      "exit_code": 0,
+      "log_sha256": "1f307feb0a4e3ae3196211038be5c5fb0cee78b54fe48bcb97a3df213bce8ee5",
+      "wall_seconds": 2.17,
+      "max_rss_kib": 179244
+    },
+    "original-pair-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/pair.py",
+        "execute"
+      ],
+      "utc": "2026-11-28T08:50:20.735196+00:00",
+      "exit_code": 1,
+      "log_sha256": "fb40292724abaece98a3aa6433c9f94e5e9bea9c690f04632d31a48ee994a88b",
+      "wall_seconds": 55.37,
+      "max_rss_kib": 417992
+    },
+    "original-pair-successor-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/continue_pair.py"
+      ],
+      "utc": "2026-11-28T08:52:21.980980+00:00",
+      "exit_code": 0,
+      "log_sha256": "5a6b43ccd255cedc332c99837e59933f3b5569e02625aa2268d2901d28fc47d7",
+      "wall_seconds": 18.95,
+      "max_rss_kib": 328268
+    },
+    "cold-policy-audit-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/audit_pair.py"
+      ],
+      "utc": "2026-11-28T08:53:01.527079+00:00",
+      "exit_code": 1,
+      "log_sha256": "a852485f99d38cc5fc8ed4f0cd54198c693eaa2ba6a112e64d41ac7fa2798b35",
+      "wall_seconds": 1.74,
+      "max_rss_kib": 177736
+    },
+    "final-regressions-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/scratch/regressions",
+        "tests/meta_selection/test_ri_mode4_regime_gate.py",
+        "tests/diagnostics/test_quick_efficiency.py",
+        "tests/diagnostics/test_quick_dossier.py",
+        "tests/diagnostics/test_regime_forward_comparison.py",
+        "tests/diagnostics/test_forward_evidence.py",
+        "tests/diagnostics/test_decision_reports.py",
+        "tests/diagnostics/test_decision_report_safety.py",
+        "tests/apf_q12114/test_research_dossier.py",
+        "tests/meta_selection/test_qms05_public.py::test_q5_t01_off_is_legacy_and_never_reads_history",
+        "tests/meta_selection/test_qms05_public.py::test_q5_t02_shadow_preserves_actual_account_search_and_rng",
+        "tests/meta_selection/test_qms05_public.py::test_q5_t03_active_fitted_switch_reaches_actual_oos_output",
+        "tests/meta_selection/test_qms05_public.py::test_q5_t07_observer_publication_only_reaches_later_folds"
+      ],
+      "utc": "2026-11-28T08:53:03.335989+00:00",
+      "exit_code": 0,
+      "log_sha256": "3644c8408321d5fd1d455b2c164d1825bda5814d5f7c25d2ea1e8983dc723dfc",
+      "wall_seconds": 37.34,
+      "max_rss_kib": 342508
+    },
+    "cold-policy-audit-v2": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/audit_pair.py"
+      ],
+      "utc": "2026-11-28T08:53:45.998974+00:00",
+      "exit_code": 0,
+      "log_sha256": "a1665c8d635c16c6a76ebaa305ac16aba0434376b9c5ca05e0cc768fb50495fc",
+      "wall_seconds": 1.82,
+      "max_rss_kib": 178456
+    },
+    "economics-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/economics.py"
+      ],
+      "utc": "2026-11-28T08:54:16.958705+00:00",
+      "exit_code": 0,
+      "log_sha256": "bb2477dd90ea7e626256a3af943182663a9ece4672544d50b33b6d383251c95d",
+      "wall_seconds": 2.18,
+      "max_rss_kib": 181280
+    },
+    "documentation-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "tools/check_docs_links.py",
+        "--check-anchors",
+        "--file",
+        "docs/upgrades/ri/ri-mode4-paired-policy.md",
+        "--file",
+        "upgrade/implement.md"
+      ],
+      "utc": "2026-11-28T08:55:44.824006+00:00",
+      "exit_code": 0,
+      "log_sha256": "3ba3e80569ab0e1360a7930b3cc2f6cbbdafbe1e3955850700f13cda4f0d16d9",
+      "wall_seconds": 0.96,
+      "max_rss_kib": 36948
+    }
+  },
+  "custody": {
+    "event": "CUSTODY",
+    "status": "PASS",
+    "utc": "2026-11-28T08:55:18.635900+00:00",
+    "before": {
+      "bytes": 6884950016,
+      "inodes": 5604510
+    },
+    "after": {
+      "bytes": 6894817280,
+      "inodes": 5606120
+    },
+    "observed_free_bytes": 9867264,
+    "allocated_scratch_bytes": 9863168,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 159,
+    "reviewed_process_entries": 170,
+    "retained_bytes": 2095834
+  },
+  "custody_sha256": "f116f2ddd807f7af6350cc4d97c29a937787af0bedd33601e4a336d0e7d62756",
+  "open_gates": [
+    "INDEPENDENT_HOLDOUT_MANIFEST_GRANT_CUTOFF_AND_REVIEWER",
+    "ACCEPTED_Q121_INTEGRATED_BASE_RERUN",
+    "SEPARATE_NATIVE_PROFILE"
+  ],
+  "scientific_claim": "SOFTWARE_CONFORMANCE_ON_REGISTERED_SYNTHETIC_DEVELOPMENT_ONLY"
+}

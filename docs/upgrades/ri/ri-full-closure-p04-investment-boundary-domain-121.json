@@ -1,0 +1,73 @@
+{
+  "cleanup": {
+    "after": {
+      "bytes": 14648987648,
+      "inodes": 5639681
+    },
+    "before": {
+      "bytes": 14648483840,
+      "inodes": 5639570
+    },
+    "host_processes": 175,
+    "inventory": {
+      "directories": 30,
+      "files": 72,
+      "internal_links": 6
+    },
+    "observed_free_delta_bytes": 503808,
+    "removed": [
+      "upgrade/private/ri/RI-12/full-closure-p04/investment-boundary-domain-121/scratch/green",
+      "upgrade/private/ri/RI-12/full-closure-p04/investment-boundary-domain-121/scratch/green-final"
+    ],
+    "scratch_remaining": 0
+  },
+  "controls": {
+    "cases": [
+      "positive-overflow",
+      "deficit-overflow",
+      "positive-underflow"
+    ],
+    "financial_executions": 0,
+    "holdout_reads": 0,
+    "reasons": [
+      "UNITIZATION_NUMERIC_DOMAIN"
+    ],
+    "retains_physical_nav": true,
+    "retains_prior_interval_and_drawdown_prefix": true
+  },
+  "regression": {
+    "deselected_historical_inventory": 1,
+    "first_broader": {
+      "failure": 1,
+      "passed": 144
+    },
+    "green": {
+      "passed": 144
+    },
+    "green_peak_rss_bytes": 200888320,
+    "red": {
+      "failure": 3
+    },
+    "warning_count": 1
+  },
+  "sha256": {
+    "src/quantbt/metrics/reporting/flow_units.py": "6df09d8897579491eb3f26d41f7b397cca8a258267eebf10f0d9d276edb41bf5",
+    "tests/diagnostics/test_quick_flow_fx.py": "d27af6f9bb697227156e000272082f3c4ab8e65529d1a65b5f0a9be2fb33b8bb",
+    "upgrade/private/ri/RI-12/full-closure-p04/investment-boundary-domain-121/admission.md": "5b9a69f1f31e09be38eb933df9fc3b2feb9cbd8a22e4c0657e255d96a206fb6a",
+    "upgrade/private/ri/RI-12/full-closure-p04/investment-boundary-domain-121/cleanup.py": "7824b8278418aee1e8837e71df8c5686bbf523325f4282a584208dc3d17524d6",
+    "upgrade/private/ri/RI-12/full-closure-p04/investment-boundary-domain-121/green-first.log": "971e9c96c778cd7352710f7b9c50bc1be86eb689e5821abae43d944575d0b3aa",
+    "upgrade/private/ri/RI-12/full-closure-p04/investment-boundary-domain-121/green-first.peak-kib": "f6c59e0cd7f8827d1fb8b826dae4424913a535657c032f0fd7efd11b048a381e",
+    "upgrade/private/ri/RI-12/full-closure-p04/investment-boundary-domain-121/green-first.xml": "64f95bccf53acbba28a1e6ed8bf740432ce9730ab7ca812347d17616fae1ca8e",
+    "upgrade/private/ri/RI-12/full-closure-p04/investment-boundary-domain-121/green.log": "cd19ec523a621c8999d187b548b790d84cfee516f560a8d3e1e5bf1f3b3a0a84",
+    "upgrade/private/ri/RI-12/full-closure-p04/investment-boundary-domain-121/green.peak-kib": "c2b69d1df92fa35b7470f34d6f4cc5940f739b5cbd7a819ff8b21c67a879d48a",
+    "upgrade/private/ri/RI-12/full-closure-p04/investment-boundary-domain-121/green.xml": "7b8ba21f5fd3875b0c367ecd7610c783ae8790079a5782a3ab578a604d331d5a",
+    "upgrade/private/ri/RI-12/full-closure-p04/investment-boundary-domain-121/red.log": "f72954496941e4c03e8cb3c7849bbea4211ad52adad124069f474aee2131bf83",
+    "upgrade/private/ri/RI-12/full-closure-p04/investment-boundary-domain-121/red.xml": "7c1cebf4d2c0c68c58bfa9d6e3ebd8a683392f798ec0b36cadd3d0d2f8381263"
+  },
+  "status": "LOCAL_SOURCE_PASS",
+  "worktrees": {
+    "oma": "0108239b0d33272aae0415f8d3a6ba2d394cb9e7",
+    "q121": "c9c170f70bef623b7d05b4a371a40adc7bcb6dbe",
+    "ri": "458ca5ef3dba4ab4605a6915fbec98327b6f9616"
+  }
+}

@@ -54,6 +54,9 @@ class PublicMode5Runtime:
             meta_learning_activated=False, automatic_routing=False, deployment_authorized=False,
             advisory_shortlist=calibration.dossier.record.data["recommendations"]["recipes"])
 
+        if calibration.retain_ri_reset_clock:
+            self.metadata["ri_reset_clock"] = {"search": {}, "selected_replay": None}
+
     def _panel(self, candidates):
         return Panel(self.context_id, "formal_search_v1", self.channel, self.reference,
             tuple(candidates), self.calibration.access, "fixed_panel", self.calibration.plan.record.identity)
@@ -91,6 +94,13 @@ class PublicMode5Runtime:
             params=params, stage=stage, adaptive_optimizer=True, study_id=0,
             work_roles=("candidate_is",) * len(tasks), work_generations=tuple(work_generations))
         observations = tuple(r["mode5_observation"] for r in raw)
+        if self.calibration.retain_ri_reset_clock:
+            clocks = [row["mode5_ri_reset_clock"] for row in raw]
+            retained = self.metadata["ri_reset_clock"]
+            if stage == "mode5.search":
+                retained["search"][str(trial_id)] = clocks
+            elif stage == "mode5.selected_audit":
+                retained["selected_replay"] = clocks
         self.evaluation_seconds += perf_counter()-started
         return observations
 
