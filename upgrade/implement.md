@@ -70573,6 +70573,19 @@ Forward reader roster carries to the next exact qualification.
 [Phase report](../docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-order-126.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-order-126.json)
 
+<a id="ri-full-closure-p02-custody-retained-projection-126"></a>
+**Phase 2 /126 retained custody projection.** Steps 9–10 reconstruct
+the /125 index from the sealed /124 owner-wide index and the accepted
+/125 overlays. The exact /126 owner layer produces 542,648 RI
+metadata paths, with 179 additions, 21 changes and zero removals.
+All 15,988 missing and three changed originals retain their expected
+hashes. RI checks 189 pins with zero scratch and no original or alias
+payload reads. Q121 retains the producer-wide custody gate beyond
+/124. The scoped local projection and Phase 1 authentication admit
+the /126 offline reader qualification.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-126.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-126.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
