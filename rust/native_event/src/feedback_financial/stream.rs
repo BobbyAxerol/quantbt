@@ -231,6 +231,7 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
             "product" => Kind::Product, "funding" => Kind::Funding, "transfer" => Kind::Transfer,
             "position" => Kind::Position, "position_correction" => Kind::PositionCorrection,
             "position_claim_correction" => Kind::PositionClaimCorrection,
+            "product_expiry" => Kind::ProductExpiry,
             _ => return Err(error("invalid imported cash receipt kind")),
         };
         Ok(ImportedCashReceiptV1 {

@@ -13,9 +13,10 @@ FX_PREFIX_KEY='financial_action_fx_prefix_v1'
 def with_action_fx_basis(result,request,*,policy=None):
     source=capture_action_fx_source(result,request,policy=policy)
     view=replace(result,metadata=MappingProxyType({**result.metadata,FX_KEY:source}))
-    # Resolve the complete native/FX population before returning the view.
-    from .financial_action import financial_action_metrics
-    financial_action_metrics(view)
+    # An audited expiry state can supply a future owner with its original inputs.
+    if source.segment.pages.metadata()['financial_status'] == 'COMPLETE':
+        from .financial_action import financial_action_metrics
+        financial_action_metrics(view)
     return view
 
 def action_fx_prefix(previous_results):

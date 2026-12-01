@@ -79,6 +79,10 @@ class FinancialActionImportV1:
     def product_lifecycle(self):
         return self.receipts.rows[-1][1].product_lifecycle
 
+    def requires_expiry_boundary(self):
+        return (self.history.segments[-1].pages.metadata()['financial_status'] == 'UNPRICEABLE'
+                or any(row.kind == 'product_expiry' for row in self.cash_receipts()))
+
     def position_receipts(self):
         return tuple((row.event_id, row.account, *row.position)
                      for row in self.cash_receipts() if row.position is not None)

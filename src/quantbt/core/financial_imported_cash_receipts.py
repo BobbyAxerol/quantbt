@@ -43,7 +43,7 @@ class PendingCashReceipt:
         return self.wire()[1:]
 
     def closes_lots(self):
-        if self.kind != 'position':
+        if self.kind not in ('position', 'product_expiry'):
             return False
         _, before, after = self.position
         return closes_lots(before[0], after[0])
@@ -135,6 +135,41 @@ def raw_position_fills(pages, clock):
     return positions
 
 
+def _booked_expiry(pages, operations, source):
+    base = _CARRY_BASE + source * 16
+    settlement = operations.get(base)
+    require(settlement is not None and settlement['kind'] == 'PositionSettlement' and settlement['close']
+            and settlement['correlation_id'] == source and settlement['source_event_id'] == base,
+            'pending expiry lacks its original settlement operation')
+    owner, instrument = settlement['account'], settlement['instrument']
+    from .financial_imported_product_lifecycle import product_rows
+
+    require(any((row['account'], row['instrument']) == (owner, instrument) for row in product_rows(pages, 'closed'))
+            and any(row['instrument'] == instrument and row['kind'] == 'LinearFuture'
+                    and row['expires_at'] <= settlement['economic_at'] for row in product_rows(pages, 'profiles'))
+            and any((row['claim_id'], row['account'], row['instrument'], row['currency']) ==
+                    (source, owner, instrument, settlement['payout_currency']) for row in product_rows(pages, 'claims')),
+            'pending expiry lacks its native closure or claim')
+    position = [row for row in pages.rows('account.position_postings') if row['operation_id'] == base]
+    require(len(position) == 1, 'pending expiry requires its exact position posting')
+    cell = position[0]
+    require(all(cell[key] == settlement[key] for key in
+                ('account', 'instrument', 'source_event_id', 'economic_at', 'available_at'))
+            and cell['before_lots'] and cell['after_lots'] == 0, 'pending expiry position posting changed')
+    before, after = (tuple(cell[side + '_' + key] for key in ('lots', 'average_entry', 'realized_native_count'))
+                     for side in ('before', 'after'))
+    fee = operations.get(base + 14)
+    require(fee is None or (fee['kind'], fee['account'], fee['correlation_id']) == ('Fee', owner, source),
+            'pending expiry fee differs from its original settlement')
+    releases = sorted((row for row in operations.values() if row['kind'] == 'Release' and row['causation_id'] == base),
+                      key=lambda row: row['operation_id'])
+    require(all(row['economic_at'] == row['available_at'] == settlement['available_at']
+                and row['correlation_id'] == source and 1 << 61 <= row['operation_id'] < _CARRY_BASE for row in releases),
+            'pending expiry release differs from its original transaction')
+    booked = (settlement, *(() if fee is None else (fee,)), *releases)
+    return owner, (instrument, before, after), booked
+
+
 def _declared_funding_owners(source, pages):
     events = () if source is None or source.component.carry_bundle is None else source.component.carry_bundle.events
     relevant = [event for event in events if event.kind in _FUNDING]
@@ -152,7 +187,7 @@ def _declared_funding_owners(source, pages):
 
 
 def capture_cash_receipts(pages, roster, events, imported, transfers, posted_funding, fx_source, positions, corrections,
-                          inherited_funding=()):
+                          inherited_funding=(), product_exits=()):
     candidates = [row for row in roster if row[3] is None and row[-1] is None]
     if not candidates:
         return ()
@@ -178,6 +213,10 @@ def capture_cash_receipts(pages, roster, events, imported, transfers, posted_fun
             affected = (expected,)
             rows = correction.receipt_operations()
             kind = correction.receipt_kind()
+        elif cause in product_exits:
+            expected, position, rows = _booked_expiry(pages, operations, cause)
+            affected = (expected,)
+            kind = 'product_expiry'
         elif cause in transfers:
             expected, affected = transfers[cause]
             rows = (operations[cause],)
@@ -212,8 +251,9 @@ def validate_pending_cash_receipts(segment, rows, predecessor, source, predecess
     events = None
     positions = corrections = None
     for row in rows:
-        require(row.kind in ('funding', 'transfer', 'position', 'position_correction', 'position_claim_correction')
-                and (row.kind in ('position_correction', 'position_claim_correction') or (row.kind == 'position') == (row.position is not None))
+        require(row.kind in ('funding', 'transfer', 'position', 'position_correction', 'position_claim_correction', 'product_expiry')
+                and (row.kind in ('position_correction', 'position_claim_correction')
+                     or (row.kind in ('position', 'product_expiry')) == (row.position is not None))
                 and row.economic_at <= row.available_at <= closing < row.received_at
                 and row.original() not in origins, 'invalid original pending cash receipt')
         origins.add(row.original())
@@ -258,6 +298,13 @@ def validate_pending_cash_receipts(segment, rows, predecessor, source, predecess
                     'pending position correction differs from its sealed native effects')
             booked = correction.receipt_operations()
             receive_at = row.available_at + source.component.order_bundle.profile.feedback_latency_ns
+        elif row.kind == 'product_expiry':
+            owner, position, booked = _booked_expiry(segment.pages, operations, row.source_event)
+            require((row.account, row.affected, row.position) == (owner, (owner,), position)
+                    and (origin['phase'], origin['role']) == ('Scheduled', 'other')
+                    and (booked[0]['economic_at'], booked[0]['available_at']) == (row.economic_at, row.available_at),
+                    'pending expiry differs from its sealed native settlement')
+            receive_at = origin['received_at']
         elif row.kind == 'transfer':
             expected = transfers.get(row.source_event)
             require(expected == (row.account, row.affected), 'pending transfer receipt ownership changed')

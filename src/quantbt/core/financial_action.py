@@ -170,7 +170,7 @@ def _cash(pages):
     return account,currency,Fraction(currencies[0]['quantum']),opening['available'],net-capital,fee,capital
 
 
-def _financial_action_context(result):
+def _financial_action_context(result, *, allow_expiry_state=False):
     """Validate and detach actual action authority without reducing a report."""
     binding=result.metadata.get('financial_action_binding_v1')
     if binding is None: raise OutcomeUnavailable('explicit before-execution whole-request action plan is not present')
@@ -186,7 +186,16 @@ def _financial_action_context(result):
         and metadata.get('retention')=='audit' and metadata.get('valuation_asof_ns')==executed.request.closing_ns,
         'action financial owner/scope/retention mismatch')
     header=_decode(executed.audit_header_json)
-    if header['financial_status']!='COMPLETE': raise OutcomeUnavailable('action requires complete original financial execution')
+    if header['financial_status'] != 'COMPLETE':
+        from .financial_actual_clock import FinancialClockBindingV2, METADATA_KEY
+        clock = metadata.get(METADATA_KEY)
+        if not (allow_expiry_state and header['financial_status'] == 'UNPRICEABLE'
+                and type(binding.plan) is FinancialActionPlanV6 and type(executed) is not FinancialExecutedBindingV1
+                and executed.request._fields()[0]['execution_source'] == 'recorded_reports'
+                and type(clock) is FinancialClockBindingV2 and clock.executed == executed
+                and clock.clock.metadata().get('expiry_state_only') is True):
+            raise OutcomeUnavailable('action requires complete original financial execution')
+        clock.validate_native(result.native)
     reader=result.native.financial_audit_page_v1
     pages=collect_financial_audit_pages(header,reader,maximum_pages=2048,maximum_rows=100000,maximum_bytes=16*1024**2)
     again=collect_financial_audit_pages(header,reader,maximum_pages=2048,maximum_rows=100000,maximum_bytes=16*1024**2)

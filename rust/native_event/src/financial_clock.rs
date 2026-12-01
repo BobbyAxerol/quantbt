@@ -36,9 +36,10 @@ pub(crate) fn financial_action_receipt_descriptor_v1(py: Python<'_>) -> PyResult
 }
 
 pub(crate) fn metadata<'py>(py:Python<'py>, value:&Result<Arc<FinancialExecutionClockV2>,String>,
-    status:&str, maximum_rows:usize) -> PyResult<Bound<'py,PyDict>> {
+    status:&str, maximum_rows:usize, expiry_state_only:bool) -> PyResult<Bound<'py,PyDict>> {
     let d=PyDict::new(py);d.set_item("schema",SCHEMA)?;d.set_item("schema_version",2)?;
     d.set_item("financial_status",status)?;
+    if expiry_state_only { d.set_item("expiry_state_only",true)?; }
     let s=match value {Ok(s)=>s,Err(reason)=>{
         d.set_item("capture_status","UNAVAILABLE")?;d.set_item("reason",reason)?;return Ok(d);
     }};

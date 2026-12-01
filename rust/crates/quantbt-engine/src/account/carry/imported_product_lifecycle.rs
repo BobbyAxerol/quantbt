@@ -55,6 +55,18 @@ impl ImportedProductLifecycleV1 {
 
     pub fn profiles(&self) -> &BTreeMap<InstrumentId, ProductProfileV1> { &self.product.profiles }
 
+    /// The account still owns matured positions with an official final fixing.
+    pub fn has_unbooked_expiry(&self) -> bool {
+        let mut due = self.positions.keys().filter_map(|&(_, instrument)| {
+            let profile = self.product.profiles.get(&instrument)?;
+            (profile.expires_at <= self.observed_at).then_some(profile)
+        }).peekable();
+        due.peek().is_some() && due.all(|profile| self.product.fixings.values().any(|fixing| {
+            fixing.instrument == profile.instrument && fixing.final_fixing
+                && fixing.economic_at == profile.fixing_end && fixing.available_at <= self.observed_at
+        }))
+    }
+
     pub fn scheduled_owners(&self) -> Vec<(u64, Vec<u32>)> {
         self.owners.iter().map(|(&id, owners)| (id, owners.iter().map(|id| id.0).collect())).collect()
     }

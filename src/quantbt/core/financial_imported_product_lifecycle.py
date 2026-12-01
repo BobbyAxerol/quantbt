@@ -8,6 +8,7 @@ from .financial_outcome_pages import _encode
 from .outcome_source import OutcomeUnavailable
 
 CAPABILITY = 'financial_imported_product_lifecycle_v1'
+EXPIRY_HANDOFF_CAPABILITY = 'financial_expiry_boundary_handoff_v1'
 SEED_ROLE = 'imported_product_lifecycle'
 _EXPIRIES = ('expiry', 'expiry_retire_orders_v1')
 _KINDS = frozenset(('definition', 'fixing', 'payment', *_EXPIRIES))
@@ -59,6 +60,11 @@ def validate_product_lifecycle_transition(previous, current):
 
 
 def verify_product_lifecycle(segment, packet, previous, source):
+    if segment.pages.metadata()['financial_status'] == 'UNPRICEABLE':
+        from .financial_fx_source import FinancialActionFxSourceV1
+        require(packet is not None and type(source) is FinancialActionFxSourceV1 and source.clock_binding is not None
+                and source.segment == segment and source.clock_binding.clock.metadata().get('expiry_state_only') is True,
+                'unpriced predecessor requires audited native expiry state')
     if packet is None:
         require(segment.product_lifecycle_digest is None, 'sealed product lifecycle handoff was removed')
         return

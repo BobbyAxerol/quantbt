@@ -944,3 +944,9 @@ R1, R2, R2B, R3, R4, R5, R6, R8 and R10 advance for funding eligibility across a
 
 R1, R2, R2B, R3, R4, R5, R8 and R10 advance for live recorded linear futures, official fixings, scheduled and newly learned expiry, order retirement, partial settlement and receipt clocks. General qualification remains open.
 [Report](NATIVE_LIVE_PRODUCT_REPORT.md) and [result](native_live_product_result.json).
+
+
+### Native futures expiry boundaries /146
+
+R1, R2, R2B, R3, R4, R5, R8 and R10 advance through due-unbooked and booked-unreceived linear futures expiry, preserving native journals, reserve releases, and client knowledge. General qualification remains open.
+[Report](NATIVE_EXPIRY_BOUNDARY_REPORT.md) and [result](native_expiry_boundary_result.json).

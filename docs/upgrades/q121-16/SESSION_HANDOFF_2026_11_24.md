@@ -1,5 +1,10 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Native futures expiry boundaries /146
+
+The /146 exact pair qualifies both detachment boundaries at delayed linear futures expiry. Original price availability, claim, released reserve and client clocks remain distinct.
+[Report](NATIVE_EXPIRY_BOUNDARY_REPORT.md) and [result](native_expiry_boundary_result.json).
+
 ## Native live futures lifecycle /145
 
 The /145 exact pair qualifies live futures lifecycle transitions before and after fixing, including repeated detachment and resource retirement.

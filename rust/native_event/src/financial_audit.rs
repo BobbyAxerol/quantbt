@@ -127,29 +127,38 @@ impl FinancialAuditOutputV1 {
 
     pub(crate) fn revised(&self) -> Option<&Self> { self.revised.as_deref() }
 
+    fn expiry_state_only(&self) -> bool {
+        self.request_status == "UNPRICEABLE" && self.complete()
+            && self.observed.clock.as_ref().and_then(|value| value.as_ref().ok()).is_some_and(|clock| {
+                clock.complete_owner && clock.product_lifecycle.as_ref().is_some_and(|row| row.has_unbooked_expiry())
+            })
+    }
+
+    fn action_clock(&self) -> Option<&quantbt_engine::account::carry::FinancialExecutionClockV2> {
+        self.observed.clock.as_ref()?.as_ref().ok().map(Arc::as_ref).filter(|clock| {
+            clock.complete_owner && (self.request_status == "COMPLETE" || self.expiry_state_only())
+        })
+    }
+
     pub(crate) fn actual_clock_metadata_v2<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
         self.observed.clock.as_ref().map(|value|
-            crate::financial_clock::metadata(py,value,self.request_status,self.plan.maximum_auxiliary_rows)).transpose()
+            crate::financial_clock::metadata(py,value,self.request_status,self.plan.maximum_auxiliary_rows,self.expiry_state_only())).transpose()
     }
 
     pub(crate) fn action_receipt_frontier_v1<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyDict>>> {
-        let clock = self.observed.clock.as_ref().and_then(|value| value.as_ref().ok());
-        clock.filter(|clock| clock.complete_owner && self.request_status == "COMPLETE")
-            .map_or(Ok(None), |clock| crate::financial_clock::action_receipt_frontier_v1(py, clock))
+        self.action_clock().map_or(Ok(None), |clock| crate::financial_clock::action_receipt_frontier_v1(py, clock))
     }
 
     pub(crate) fn terminal_order_feedback_v1<'py>(&self, py: Python<'py>)
         -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<u64>)> {
-        let clock = self.observed.clock.as_ref()?.as_ref().ok()?;
-        if !clock.complete_owner || self.request_status != "COMPLETE" { return None; }
+        let clock = self.action_clock()?;
         let feedback = clock.terminal_order_feedback.as_ref()?;
         Some((pyo3::types::PyBytes::new(py, &feedback.encode()?), feedback.pending_event_ids().collect()))
     }
 
     pub(crate) fn working_order_handoff_v1<'py>(&self, py: Python<'py>)
         -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<u64>, Vec<u64>, Vec<(u64,Option<u64>,Option<u32>)>)> {
-        let clock = self.observed.clock.as_ref()?.as_ref().ok()?;
-        if !clock.complete_owner || self.request_status != "COMPLETE" { return None; }
+        let clock = self.action_clock()?;
         if let Some(handoff) = clock.modeled_working_order_handoff.as_ref() {
             return Some((pyo3::types::PyBytes::new(py, &handoff.encode()?), handoff.book.feedback.pending_event_ids().collect(),
                 handoff.working_ids().collect(), handoff.scheduled_owners()));
@@ -160,31 +169,27 @@ impl FinancialAuditOutputV1 {
     }
 
     pub(crate) fn correction_handoff_v1<'py>(&self, py: Python<'py>) -> Option<Bound<'py, pyo3::types::PyBytes>> {
-        let clock = self.observed.clock.as_ref()?.as_ref().ok()?;
-        if !clock.complete_owner || self.request_status != "COMPLETE" { return None; }
+        let clock = self.action_clock()?;
         Some(pyo3::types::PyBytes::new(py, &clock.correction_handoff.as_ref()?.encode()?))
     }
 
     pub(crate) fn funding_handoff_v1<'py>(&self, py: Python<'py>)
         -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<(u64, u32)>)> {
-        let clock = self.observed.clock.as_ref()?.as_ref().ok()?;
-        if !clock.complete_owner || self.request_status != "COMPLETE" { return None; }
+        let clock = self.action_clock()?;
         let handoff = clock.funding_handoff.as_ref()?;
         Some((pyo3::types::PyBytes::new(py, &handoff.encode()?), handoff.scheduled_owners()?))
     }
 
     pub(crate) fn product_lifecycle_v1<'py>(&self, py: Python<'py>)
         -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<(u64, Vec<u32>)>)> {
-        let clock = self.observed.clock.as_ref()?.as_ref().ok()?;
-        if !clock.complete_owner || self.request_status != "COMPLETE" { return None; }
+        let clock = self.action_clock()?;
         let handoff = clock.product_lifecycle.as_ref()?;
         Some((pyo3::types::PyBytes::new(py, &handoff.encode()?), handoff.scheduled_owners()))
     }
 
     pub(crate) fn terminal_correction_orders_v1<'py>(&self, py: Python<'py>)
         -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<u64>)> {
-        let clock = self.observed.clock.as_ref()?.as_ref().ok()?;
-        if !clock.complete_owner || self.request_status != "COMPLETE" { return None; }
+        let clock = self.action_clock()?;
         let handoff = clock.terminal_correction_orders.as_ref()?;
         Some((pyo3::types::PyBytes::new(py, &handoff.encode()?), handoff.feedback.pending_event_ids().collect()))
     }

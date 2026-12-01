@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native futures expiry boundaries /146
+
+Use paired /146 wheels to carry audited native expiry state. Attach the original before-bound inputs using the existing FX view. A state-only prefix keeps NAV unavailable. Carry the original settlement or expiry receipt through the corresponding cutoff.
+[Report](NATIVE_EXPIRY_BOUNDARY_REPORT.md) and [result](native_expiry_boundary_result.json).
+
 ## Native live futures lifecycle /145
 
 Use the paired /145 wheels for detached recorded linear futures. Supply only newly learned product events when a predecessor already registered the fixing, expiry or payment. For a newly learned expiry, preserve its original fixing identity.

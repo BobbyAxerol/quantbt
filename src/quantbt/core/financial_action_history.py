@@ -164,7 +164,7 @@ class FinancialActionSegmentV1:
 
 
 def capture_action_segment(result, *, context=None):
-    binding, pages = _financial_action_context(result) if context is None else context
+    binding, pages = _financial_action_context(result, allow_expiry_state=True) if context is None else context
     plan = binding.plan
     require(type(plan) in _ACTION_SEGMENT_PLANS, 'action segment requires an exact before-execution physical plan')
     from .financial_action_orders import order_obligations
@@ -359,7 +359,7 @@ def bind_action_history(result, prefix, receipts, fx_prefix):
     from .financial_action_fx import FX_KEY, FX_PREFIX_KEY, validate_action_fx_prefix
     from .financial_action_receipts import MODELED_CAPABILITY, RECEIPT_HISTORY_KEY
     from .financial_imported_order_receipts import modeled_terminal_authority
-    binding, pages = _financial_action_context(result)
+    binding, pages = _financial_action_context(result, allow_expiry_state=True)
     sealed_import = getattr(binding.executed.request, 'action_import_identity', None)
     expected = sealed_import() if callable(sealed_import) else None
     if (type(binding.plan) is FinancialActionPlanV6
@@ -384,7 +384,7 @@ def bind_action_history(result, prefix, receipts, fx_prefix):
     if fx_prefix is not None:
         metadata[FX_PREFIX_KEY] = fx_prefix
     view = replace(result, metadata=MappingProxyType(metadata))
-    if result.metadata.get(FX_KEY) is None:
+    if result.metadata.get(FX_KEY) is None or pages.metadata()['financial_status'] == 'UNPRICEABLE':
         has_complete_fx_prefix = fx_prefix is not None and all(source is not None for source in fx_prefix)
         if has_complete_fx_prefix:
             validate_action_fx_prefix(fx_prefix, prefix.segments)

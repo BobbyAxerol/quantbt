@@ -584,7 +584,8 @@ def collect_action_receipts(result, executed, pages, accounts):
             seen_modeled.add(modeled_key)
         retirement = retirements.pop(report_id, None) if order_id is not None else None
         if retirement is not None:
-            require(retirement == (order_id, account, received_at) and retirement_causes.get(cause) == account,
+            require(retirement == (order_id, account, received_at)
+                    and (event_id in imported_orders or retirement_causes.get(cause) == account),
                     'product order retirement lacks its actual expiry and physical owner')
         require(cause not in root_causes or monetary is not None or retirement is not None,
                 'monetary receipt was generated for a different order')
@@ -652,7 +653,7 @@ def collect_action_receipts(result, executed, pages, accounts):
     from .financial_action_fx import FX_KEY
     cash_payments = capture_cash_receipts(pages, rows, events, imported, transfers, posted_funding,
                                          result.metadata.get(FX_KEY), positions, corrections,
-                                         () if prior_funding is None else prior_funding.scheduled)
+                                         () if prior_funding is None else prior_funding.scheduled, product_roots)
     terminal_orders = None
     if packet is not None:
         body, order_feedback, working, scheduled, correction = packet

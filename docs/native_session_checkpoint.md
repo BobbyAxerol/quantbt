@@ -44,6 +44,12 @@ linked claim-restatement authorizations travel with the batch. The original
 exchange and receipt clocks govern each claim and visible order update.
 Leave all carried rows out of the successor inputs.
 
+The /146 recorded stream can retain a complete native futures book
+at an unpriced maturity boundary with the official fixing. After
+booking it carries the original position and reserve effects through
+the client receipt, while NAV and outcomes at the unpriced point
+remain unavailable.
+
 The /145 recorded stream carries live linear futures profiles and
 official fixing state. Its sealed product schedule keeps original
 expiry and payment inputs and allows the native book to retire

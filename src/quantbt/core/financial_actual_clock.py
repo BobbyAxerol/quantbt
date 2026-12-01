@@ -44,9 +44,11 @@ def _schema(header):
     if header.get('capture_status')=='UNAVAILABLE':
         require(header.keys()=={'schema','schema_version','financial_status','capture_status','reason'} and type(header['reason'])is str and type(header['financial_status'])is str,'invalid unavailable clock metadata')
         raise OutcomeUnavailable(header['reason'])
-    require(header.keys()==_HEAD,'actual clock metadata roster mismatch')
+    state_only = header.get('expiry_state_only') is True
+    require(header.keys()==(_HEAD | {'expiry_state_only'} if state_only else _HEAD),'actual clock metadata roster mismatch')
     require(type(header['scope'])is str and type(header['phase_policy'])is str,'exact clock scope/policy strings required')
-    require(header['capture_status']in ('COMPLETE','PARTIAL') and header['financial_status']=='COMPLETE','complete native financial clock required')
+    require(header['capture_status']in ('COMPLETE','PARTIAL')
+            and header['financial_status']==('UNPRICEABLE' if state_only else 'COMPLETE'),'complete native financial clock required')
     require(header['capture_status']=='COMPLETE' and header['reason']is None,'partial actual clock cannot certify funding')
     for k in ('account_owner','account_generation','registered_events','pending_events','dispatched_events','financial_roots','maximum_auxiliary_rows','charged_clock_rows'):_cell(header[k],'u',k)
     for k,t in (('last_committed_operation','u?'),('last_available_at','s?'),('observed_at','s'),('root_mapping_complete','b')):_cell(header[k],t,k)
@@ -100,7 +102,7 @@ class FinancialActualClockV2:
     def validate(self):self._fields();require(self.identity==self._identity(),'actual clock source changed')
     def validate_header(self,header):
         self.validate();h=self.metadata()
-        for key in ('account_owner','account_generation','last_committed_operation','last_available_at'):require(h[key]==header[key],'actual clock/native audit '+key+' mismatch')
+        for key in ('account_owner','account_generation','last_committed_operation','last_available_at','financial_status'):require(h[key]==header[key],'actual clock/native audit '+key+' mismatch')
         require(h['observed_at']==header['requested_as_of'],'actual clock observation differs from original audit')
     def bind_pages(self,pages):
         self.validate_header(pages.metadata())

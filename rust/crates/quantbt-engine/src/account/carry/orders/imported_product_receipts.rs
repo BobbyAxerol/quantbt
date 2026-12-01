@@ -76,6 +76,14 @@ impl CarrySessionV1 {
                 Kind::Funding => row.operation_ids == [root_id] || row.operation_ids == [root_id + 14]
                     || row.operation_ids == [root_id, root_id + 14],
                 Kind::Transfer | Kind::Position | Kind::PositionCorrection => row.operation_ids == [row.source_event],
+                Kind::ProductExpiry => match row.operation_ids.as_slice() {
+                    [root, tail @ ..] if *root == root_id => {
+                        let releases = tail.strip_prefix(&[root_id + 14]).unwrap_or(tail);
+                        releases.iter().all(|id| ((1 << 61)..CARRY_OPERATION_BASE).contains(id))
+                            && releases.windows(2).all(|pair| pair[0] < pair[1])
+                    }
+                    _ => false,
+                },
                 Kind::PositionClaimCorrection => match row.operation_ids.as_slice() {
                     [source, tail @ ..] if *source == row.source_event && !tail.is_empty() && tail.len() <= 4095 =>
                         tail.iter().all(|&id| (CARRY_OPERATION_BASE..1 << 63).contains(&id) && id % 16 == 15)
@@ -88,13 +96,14 @@ impl CarrySessionV1 {
                 && row.operation_ids == [root_id, root_id + 14];
             let position = positions.get(&row.predecessor_event);
             if !matches!(row.kind, Kind::PositionCorrection | Kind::PositionClaimCorrection)
-                && (row.kind == Kind::Position) != position.is_some()
+                && matches!(row.kind, Kind::Position | Kind::ProductExpiry) != position.is_some()
             {
                 return Err(invalid());
             }
             let account = if let Some(cell) = position {
                 self.account.validate_position(cell.key.0, cell.key.1)?;
                 if cell.before == cell.after || (row.kind == Kind::Position && cell.before.lots == cell.after.lots)
+                    || (row.kind == Kind::ProductExpiry && (cell.before.lots == 0 || cell.after.lots != 0))
                     || !cell.before.average_entry.is_finite() || !cell.after.average_entry.is_finite()
                 { return Err(invalid()); }
                 position_count += 1;
@@ -104,7 +113,7 @@ impl CarrySessionV1 {
                 else { owners.next().filter(|first| owners.all(|owner| owner == *first)) };
             if !shape || (row.effects.is_empty() && !net_zero_funding && position.is_none())
                 || row.account != account || match row.kind {
-                Kind::Product | Kind::Funding | Kind::Position | Kind::PositionCorrection | Kind::PositionClaimCorrection =>
+                Kind::Product | Kind::Funding | Kind::Position | Kind::PositionCorrection | Kind::PositionClaimCorrection | Kind::ProductExpiry =>
                     row.affected.as_slice() != [account.ok_or_else(invalid)?],
                 Kind::Transfer => row.affected.len() != 2 || row.affected[0] >= row.affected[1],
             } || row.affected.iter().any(|owner| !self.account.plan.accounts.contains(owner)) { return Err(invalid()); }
@@ -114,21 +123,26 @@ impl CarrySessionV1 {
                 self.account.validate_key(effect.key)?;
                 let delta = effect.after.fields();
                 if !row.affected.contains(&effect.key.0) || !keys.insert(effect.key)
-                    || effect.before != NativeBalanceV1::default() || delta[1..5] != [0; 4]
+                    || effect.before != NativeBalanceV1::default() || delta[2..5] != [0; 3]
+                    || (row.kind != Kind::ProductExpiry && delta[1] != 0)
                     || delta.iter().all(|value| *value == 0)
                     || match row.kind {
                         Kind::Product => delta[5] > 0 || delta[6] > 0,
                         Kind::Funding | Kind::Position | Kind::PositionCorrection => delta[5] != 0 || delta[6] != 0,
                         Kind::Transfer => delta[6] != 0,
                         Kind::PositionClaimCorrection => false,
+                        Kind::ProductExpiry => delta[1] > 0 || delta[5] < 0 || delta[6] < 0,
                     }
                 { return Err(invalid()); }
                 settled += usize::from(delta[5] != 0) + usize::from(delta[6] != 0);
                 let cells = unseen.entry(effect.key).or_default();
                 for (sum, value) in cells.iter_mut().zip(delta) { *sum += i128::from(value); }
             }
-            if row.kind != Kind::PositionClaimCorrection
-                && settled != usize::from(matches!(row.kind, Kind::Product | Kind::Transfer))
+            if match row.kind {
+                Kind::PositionClaimCorrection => false,
+                Kind::ProductExpiry => settled > 1,
+                _ => settled != usize::from(matches!(row.kind, Kind::Product | Kind::Transfer)),
+            }
             { return Err(invalid()); }
         }
         if position_count != positions.len() { return Err(invalid()); }

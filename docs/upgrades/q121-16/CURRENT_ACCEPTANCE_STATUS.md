@@ -1,5 +1,10 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native futures expiry boundaries /146
+
+Native V6 recorded streams can carry a matured unpriced futures book with its official fixing or an already booked expiry with original client receipts.
+[Report](NATIVE_EXPIRY_BOUNDARY_REPORT.md) and [result](native_expiry_boundary_result.json).
+
 ## Native live futures lifecycle /145
 
 Native V6 recorded owners preserve live linear futures fixing, expiry, order retirement, payments and receipt clocks in the audited detached profile.

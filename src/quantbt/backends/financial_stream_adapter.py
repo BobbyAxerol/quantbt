@@ -99,6 +99,9 @@ class NativeFinancialStreamSessionV2:
             if imported_action_prefix.product_lifecycle() is not None:
                 from ..core.financial_imported_product_lifecycle import CAPABILITY as PRODUCT_LIFECYCLE_CAPABILITY
                 import_capabilities=(*import_capabilities,PRODUCT_LIFECYCLE_CAPABILITY)
+            if imported_action_prefix.requires_expiry_boundary():
+                from ..core.financial_imported_product_lifecycle import EXPIRY_HANDOFF_CAPABILITY
+                import_capabilities=(*import_capabilities,EXPIRY_HANDOFF_CAPABILITY)
             if imported_action_prefix.requires_completed_correction_history():
                 from ..core.financial_imported_order_receipts import COMPLETED_CORRECTION_CAPABILITY
                 import_capabilities=(*import_capabilities,COMPLETED_CORRECTION_CAPABILITY)
