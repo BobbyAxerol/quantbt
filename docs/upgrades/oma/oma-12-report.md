@@ -601,3 +601,23 @@ Its collateral haircut tiers have a separate scope. The ten owner gap
 groups and independent acceptance remain open wherever their inputs are
 still due.
 [Complete acceptance register](oma-12-acceptance-register.json)
+
+## Latest RI readback and operational exit
+
+RI `1c53923` verified the 12 exact cold-restore checkpoints, the
+funding and cancellation receipts at client cutoff 26, and the
+20,000-count increase in known quote cash. The readback preserves the
+three one-shot absolute-ordinal differences and the first RI verifier
+failure. RI-05 authority, the Q121 distinct-owner contract and
+independent candidate review still require their own evidence.
+[RI cold hedge readback](../../../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-joined-hedge-cold-readback-135.md)
+
+The operational exit authenticates 75 cleanup receipts and 4,707 current
+protected paths. No registered lane worker appeared in the host review.
+The exact candidate checkout, core/native wheels, sdist, ELF provenance,
+offline tooling and original nonpasses remain available. The 13
+unverified historical source preimages remain tracked in the earlier
+custody receipt. Any subsequent OMA-12 run requires its own cleanup
+receipt and an updated terminal inventory.
+[Operational exit receipt](oma-09-12-resource-terminal.json) ·
+[Historical source custody](oma-09-12-resource-recovery-followup.json)

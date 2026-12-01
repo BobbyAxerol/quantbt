@@ -1,0 +1,145 @@
+{
+  "admission": {
+    "path": "upgrade/local/oma-09-12-goal/operational/attempt-4/admission.json",
+    "sha256": "51aa547e144396fed563b2cf9c1dcf5e48d0260d8659bfdef6d653dca8098bb3"
+  },
+  "allocated_regular_files_by_phase_before_terminal_receipt": {
+    "entry": 258048,
+    "oma-09": 47312896,
+    "oma-10": 11624448,
+    "oma-11": 2772992,
+    "oma-12": 33132544,
+    "operational": 1851392
+  },
+  "allocated_regular_files_total_before_terminal_receipt": 96952320,
+  "allocation_scope": "Unique device/inode across goal files; excludes detached staging checkout, Git and shared tooling. Earlier isolated before/after deltas remain attached to their lanes.",
+  "available_tooling": "repository-root .venv and recorded offline consumer recipes",
+  "by_phase": {
+    "entry": 1,
+    "oma-09": 18,
+    "oma-10": 6,
+    "oma-11": 6,
+    "oma-12": 44
+  },
+  "candidate": {
+    "disposition": "Retained registered source staging; required for OMA-12 continuation and reviewer custody",
+    "head": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+    "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-1/scratch/candidate",
+    "status": [],
+    "tree": "c5cda808afa3ff86b89a1874e0358418fe37b5f0"
+  },
+  "candidate_artifacts": {
+    "core": {
+      "sdist": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "70ab5fdcb8d1dd09b3f7b8b57bae715160daa8be31e3d4a548a55b7462511b72"
+      },
+      "sdist-wheel": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463"
+      },
+      "wheel": {
+        "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-5/retained/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "11a5b87be2ed3287ee5dbc860682609711f8265f2b4c40ca496aaf6288e04463"
+      }
+    },
+    "native": {
+      "elf_member": "_quantbt_native/_quantbt_native.cpython-312-x86_64-linux-gnu.so",
+      "elf_sha256": "32fc9e08551a7a083778c675ba99cf3bb0c1a2d6dcef27bffcc2f2388d1a582d",
+      "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+      "sha256": "babc50d1e8d0876a560dd4a1323b2bb5c8c180dcd13664ccb9200af19b908582"
+    }
+  },
+  "cleanup_receipt_count": 75,
+  "command_journal_oma12_attempts_28_to_45": {
+    "commands": 88,
+    "minimum_sampled_free_bytes": 12761935872,
+    "minimum_sampled_free_inodes": 5613580,
+    "nonzero_exit_commands": 9,
+    "peak_sampled_rss_bytes": 474247168,
+    "peak_sampled_scratch_bytes": 165847040,
+    "total_logged_subprocess_wall_seconds": 751.19
+  },
+  "deletes_this_attempt": [],
+  "extra_source_verifier_nonpass": {
+    "path": "upgrade/local/oma-09-12-goal/oma-12/attempt-45/verify-export-attempt.json",
+    "sha256": "c91f8c3ad78a7a689e9cebc6002f8bb8a2eb665b59a324c721dc04e8e30df318"
+  },
+  "fixed_pins": {
+    "oma_11": "5bb9f963905fd9944cb465584154ee9b66d4a699",
+    "q121_112": "320cc4a80213502a13287531f893ad76754d2fe2",
+    "q121_122": "fd80034017df2cdc9c6a6cc721689429118810aa",
+    "ri": "4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5"
+  },
+  "historical_preimages_still_unverified": 13,
+  "host_pid1": "systemd",
+  "host_pids_checked": 177,
+  "index": {
+    "path": "upgrade/local/oma-09-12-goal/operational/attempt-4/retained-index.json",
+    "sha256": "cd233f46c70799d2cb76ac382743ebf3fa89c5b83c4870bbeec64ac3d88dc990"
+  },
+  "matched_host_processes": [],
+  "new_terminal_receipts": 18,
+  "observed_free_bytes_delta": 0,
+  "observed_free_inodes_delta": 0,
+  "oma_record_head": "faaab4856051a5b096928b77bec9c9d972210724",
+  "original_resource_followup": {
+    "path": "docs/upgrades/oma/oma-09-12-resource-recovery-followup.json",
+    "sha256": "6a45865b0c7633cc2555515f7e755eeca330f4f97049a777d5767f9d039aee53"
+  },
+  "phase_worker_status": "NO_GOAL_WORKERS_ACTIVE_AT_AUDIT",
+  "preflight_nonpass": {
+    "path": "upgrade/local/oma-09-12-goal/operational/attempt-4/preflight-python310-nonpass.txt",
+    "sha256": "92a52d7e9336042c05acb12427e94a301c9d83c7b6c140b3758876881f383241"
+  },
+  "prior_receipts_rehashed": 57,
+  "protected_current_paths": 4707,
+  "reinstall": "Recreate each removed installed consumer from the exact retained wheels using the corresponding lane recipe; record new origin and ELF verification before reuse.",
+  "retained_historical_oma_roots": {
+    "upgrade/local/oma-01-106-action-b": "Records retained; no named phase or attempt scratch",
+    "upgrade/local/oma-01-107-action-d2": "Records retained; no named phase or attempt scratch",
+    "upgrade/local/oma-01-109-action-f2": "Records retained; no named phase or attempt scratch",
+    "upgrade/local/oma-01-111-closeout": "Records retained; no named phase or attempt scratch",
+    "upgrade/local/oma-02-05-goal": "Records retained; no named phase or attempt scratch",
+    "upgrade/local/oma-06-08-goal": "Records retained; no named phase or attempt scratch"
+  },
+  "ri_owner_readback": {
+    "commit": "1c539239211f770b4d53405486f563c7f350b8fe",
+    "path": "../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-joined-hedge-cold-readback-135.md",
+    "sha256": "3fb28c01b9bc7e1377f4a8010bf28bb2567cc169fea39dce0079be0065229694"
+  },
+  "schema": "quantbt.oma.operational-resource-exit.v1",
+  "scoped_recovery_before": {
+    "after": {
+      "bytes": 13470547968,
+      "inodes": 5620296
+    },
+    "before": {
+      "bytes": 13468925952,
+      "inodes": 5619911
+    },
+    "files": 384,
+    "host_pids_checked": 165,
+    "observed_bytes_delta": 1622016,
+    "observed_inodes_delta": 385,
+    "path": ".hypothesis/constants",
+    "verified_after": 4292
+  },
+  "shared_or_unreviewed_cleanup": "Owner-bound and excluded",
+  "space_after": {
+    "bytes": 12905877504,
+    "inodes": 5616835
+  },
+  "space_before": {
+    "bytes": 12905877504,
+    "inodes": 5616835
+  },
+  "status": "PASS_OPERATIONAL_CLEANUP_LOCAL_EXIT",
+  "utc": "2026-12-01T06:04:42.968101+00:00",
+  "verified_historical_plan_transitions": 1,
+  "verifier": {
+    "path": "upgrade/local/oma-09-12-goal/operational/attempt-4/audit.py",
+    "sha256": "7a0619f60031e2b51c10c3f38cc913b747503d0840a18b84c2ed0a2010ddef95"
+  },
+  "wall_seconds": 3.755
+}

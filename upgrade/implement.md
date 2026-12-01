@@ -60448,11 +60448,11 @@ Fresh native execution and cold restore retain their admission gates.
 <a id="oma-resource-cleanup"></a>
 ### OMA operational phase — Resource cleanup and recovery
 
-**Status.** `APPROVED / IN_PROGRESS`. Initial inventory and scoped artifact
-verification complete.
+**Status.** `APPROVED / LOCAL_OPERATIONAL_EXIT_MET` for the executed lanes
+of the five-phase goal. Reopen the inventory after any later OMA-12 run.
 The OMA-06–08 closeout audited 47 owned lanes with no scratch roots remaining.
-The broader operational phase remains open and is included in the
-[approved five-phase goal](#oma-09-12-completion-goal). OMA owns its scratch.
+The operational phase is part of the [approved five-phase goal](#oma-09-12-completion-goal).
+OMA owns its scratch.
 Q121 and RI retain ownership of their active lanes, shared resources and evidence.
 [Prior cleanup receipts](../docs/upgrades/oma/oma-06-08-goal-closeout.json)
 
@@ -60501,9 +60501,26 @@ versions. Thirteen earlier working-tree preimages remain unverified after
 the cross-ref, reflog and dated loose-blob checks. Their original logs and
 receipts remain in custody. The unrecovered versions are a historical
 source-custody item, with exact paths and hashes retained in the follow-up
-receipt. The operational exit still requires the final worker and staging
-audit after the remaining goal lanes.
+receipt.
 [Follow-up recovery and historical source custody](../docs/upgrades/oma/oma-09-12-resource-recovery-followup.json)
+
+**Operational exit (2026-12-01 UTC).** Verified 75 lane cleanup receipts,
+including all 18 OMA-12 attempts since the previous inventory. The host
+check inspected 177 processes and found no users in the OMA goal and
+named legacy roots. Two reads verified 4,707 protected paths. The
+previous unified plan digest resolves to its exact Git version. The
+current core wheels, sdist, native wheel and ELF match their pins.
+The nine command failures in attempts 28–45 and the additional frozen
+export verifier failure remain in custody. The audit issued no deletes.
+Available bytes and inodes held at 12,905,877,504 and 5,616,835 across
+the host check. Retained goal files account for 96,952,320 allocated bytes
+before the terminal receipt, excluding the detached checkout, Git and
+shared tooling. The single remaining staging root contains the registered
+clean candidate `e1842fa`. Cleaned consumers require fresh isolated
+installation and origin/ELF checks before rerun. Keep the 13 open
+historical preimages in the custody register. OMA-12 qualification still
+requires its mandatory owner inputs and independent review.
+[Operational exit receipt](../docs/upgrades/oma/oma-09-12-resource-terminal.json)
 
 **Goal.** Recover provably unused workspace resources while retaining
 source and the evidence and tooling needed by the three worktrees.
@@ -61927,6 +61944,13 @@ requirements. [Guide work packages](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATIO
 | [OMA-12](#oma-12) | Use the sealed OMA-11 exit and exact, separately isolated candidate recipe in this package. Run independent and applicable `VAL`, `COR`, `SDK`, BAR1M and inherited producer/consumer witnesses. Record signoff and exact rollback before candidate acceptance. |
 | [Operational resource recovery](#oma-resource-cleanup) | Inventory before execution and at each lane. Prove owner, inactivity, preservation and actual bytes/inodes at exit. Complete the goal-owned and eligible OMA recovery inventory after final test/build workers stop. |
 
+OMA-09, OMA-10 and OMA-11 have scoped local exits. The operational phase
+has a local exit for all executed lanes. Mandatory OMA-12 qualification
+keeps the goal active. The acceptance register carries all ten owner
+groups and the two remaining local closing-test rows, RES-03 and MAR-07.
+[Operational receipt](../docs/upgrades/oma/oma-09-12-resource-terminal.json) ·
+[OMA-12 acceptance register](../docs/upgrades/oma/oma-12-acceptance-register.json)
+
 **Entry and ownership.** The [OMA-06–08 receipt](../docs/upgrades/oma/oma-06-08-goal-closeout.json)
 pins source `3af20ea`, producer `/112`, exact core/native artifacts and
 1,550 matching cases per role. The approved entry completed fresh offline checks
@@ -62607,6 +62631,13 @@ relative order, remaining order fields and audited economics. Record the
 three nonpasses and preserve all checkpoints. Host cleanup verified 111
 paths and observed 141,623,296 bytes freed.
 [Joined checkpoint and client report receipt](../docs/upgrades/oma/oma-12-int06-cold-restore.json)
+
+RI `1c53923` verified all 12 checkpoint digests and both distinct
+client receipts at cutoff 26. Its corrected verifier preserves the
+one-shot terminal ordinal differences and its first prefix-verification
+failure. The readback covers the same-owner case. RI-05 authority,
+distinct-owner acceptance and independent review remain open.
+[RI cold hedge and receipt readback](../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-joined-hedge-cold-readback-135.md)
 
 Q121 `01851b6` adds the opt-in terminal-receipt handoff for a distinct native
 owner. Its changed transport and stream identity intersect the OMA
