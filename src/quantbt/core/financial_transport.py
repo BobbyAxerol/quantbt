@@ -96,6 +96,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     risk.CROSS_MARGIN_CAPABILITY,
     "order_business_responses_v1", "order_report_frontiers_v1", "order_protective_expiry_v1",
     order_business.STREAM_FRONTIER_CAPABILITY,
+    order_business.MAINTENANCE_RESPONSE_CAPABILITY,
     _FX_INVALIDATION_CAPABILITY,
     _PRODUCT_REVISION_CAPABILITY,
     _ORDER_REVISION_CAPABILITY,

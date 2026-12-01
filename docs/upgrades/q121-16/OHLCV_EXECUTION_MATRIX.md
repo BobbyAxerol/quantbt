@@ -1,5 +1,10 @@
 # Current OHLCV execution and reporting matrix
 
+## Native maintenance business acknowledgements /131
+
+Event-driven Rust V6 modeled maintenance IOC qualifies a bounded declared place response on an owned linear position. Effect uses the current native risk and receipt follows the declared client clock.
+[Report](MAINTENANCE_BUSINESS_ACK_REPORT.md) and [result](maintenance_business_ack_result.json).
+
 ## Modeled business response stream frontier /130
 
 Event-driven Rust V6 modeled static orders qualify declared delayed IOC, FOK and cancel responses with a bounded sealed root plan. Physical and client receipt clocks retain separate frontiers in both funded margin profiles.

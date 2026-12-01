@@ -1,5 +1,6 @@
 """Explicit immediate maintenance authority on a native linear position."""
 from .carry import CarryBundle, CarryEvent
+from .order_business import OrderMaintenanceBusinessResponse
 from .order_execution import OrderExecutionBundle, _integer, _I64_MAX, _I64_MIN, _U32_MAX
 from .order_risk_observations import OrderRiskObservationPlanV2
 from .risk import CrossMarginRiskProfileV1
@@ -50,17 +51,21 @@ def _validate_event(row):
 
 def required_capabilities(request):
     carry = request.carry_bundle
-    if type(carry) is not CarryBundle or type(carry.events) is not tuple:
-        return ()
-    events = tuple(row for row in carry.events if getattr(row, "kind", None) == KIND)
-    if not events:
-        return ()
+    events = (tuple(row for row in carry.events if getattr(row, "kind", None) == KIND)
+              if type(carry) is CarryBundle and type(carry.events) is tuple else ())
     orders = request.order_bundle
+    plan = orders.business_response_plan if type(orders) is OrderExecutionBundle else None
+    responses = (() if plan is None else tuple(row for row in plan.responses
+                 if type(row) is OrderMaintenanceBusinessResponse))
+    if not events:
+        if responses:
+            raise ValueError("maintenance business response requires a declared maintenance IOC mandate")
+        return ()
     if (type(orders) is not OrderExecutionBundle or orders.initial_risk is None
             or type(orders.risk_observation_plan) is not OrderRiskObservationPlanV2
             or request.admission != "model_proposal" or request.product_bundle is not None
             or orders.recorded_reports or orders.package_bundle is not None
-            or orders.algorithm_bundle is not None or orders.business_response_plan is not None
+            or orders.algorithm_bundle is not None
             or orders.decision_times
             or orders.profile.report_mode != "incremental"):
         raise ValueError("maintenance IOC requires static modeled incremental orders with live V2 gross risk")
@@ -95,6 +100,11 @@ def required_capabilities(request):
         occupied_orders.add(order)
         occupied_tasks.add(task)
         occupied_commands.add(command)
+    for response in responses:
+        mandate = seen_events.get(response.maintenance_event_id)
+        if (mandate is None or (response.order_id, response.command_id) != (mandate.payload[2], mandate.payload[4])
+                or response.economic_at < mandate.available_at or response.effective_at <= mandate.available_at):
+            raise ValueError("maintenance business response must bind its mandate identity and follow its decision clock")
     if orders.profile.submit_latency_ns:
         return (CAPABILITY, LATENCY_CAPABILITY)
     return (CAPABILITY,)

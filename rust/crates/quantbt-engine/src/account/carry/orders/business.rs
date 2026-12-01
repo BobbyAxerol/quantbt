@@ -50,7 +50,7 @@ impl CarrySessionV1 {
         ) {
             return Ok(false);
         }
-        let order = self.order_execution.as_mut().expect("orders");
+        let order = self.order_execution.as_ref().expect("orders");
         let Some(response) = order.business_plan.as_ref().and_then(|plan| {
             plan.responses
                 .iter()
@@ -58,6 +58,13 @@ impl CarrySessionV1 {
         }) else {
             return Ok(false);
         };
+        if let Some(mandate) = self.economic.get(&response.event_id)
+            .and_then(|reply| self.maintenance_source(reply, command.command_id))
+        {
+            if self.maintenance_source(event, command.command_id) != Some(mandate) {
+                return Err(FinancialErrorV1::InvalidInput("maintenance business response requires its native mandate"));
+            }
+        }
         let (order_id, revision, compatible) = match command.kind {
             OrderCommandKindV1::Place(ref place) => (
                 place.order_id,
@@ -99,6 +106,7 @@ impl CarrySessionV1 {
                 "business response command identity/frontier",
             ));
         }
+        let order = self.order_execution.as_mut().expect("orders");
         if !order.business_pending.contains(&command.command_id) {
             let generation = order
                 .generation
@@ -143,7 +151,15 @@ impl CarrySessionV1 {
         if order.business_resolved.contains(&response.command_id) {
             return Ok(());
         }
+        let maintenance = self.maintenance_source(event, response.command_id).is_some();
         if !order.business_pending.contains(&response.command_id) {
+            if maintenance && (!order.commands.contains_key(&response.command_id)
+                || order.reports.values().any(|row| row.report.command_id == response.command_id
+                    && row.report.kind == OrderReportKindV1::Rejected))
+            {
+                // A conditional venue answer creates no order when the native mandate did not submit or admit one.
+                return Ok(());
+            }
             return Err(FinancialErrorV1::InvalidInput(
                 "business response requires locally admitted pending command",
             ));
@@ -183,7 +199,8 @@ impl CarrySessionV1 {
                 .any(|row| {
                     row.cause == event.event_id
                         && row.report.command_id == command.command_id
-                        && row.report.kind == expected
+                        && (row.report.kind == expected
+                            || (maintenance && row.report.kind == OrderReportKindV1::Rejected))
                 })
             {
                 return Err(FinancialErrorV1::InvalidInput(

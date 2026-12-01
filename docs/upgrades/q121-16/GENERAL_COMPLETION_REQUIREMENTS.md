@@ -842,3 +842,11 @@ Exchange effects and client feedback retain separate clocks across native
 stream restore with independently owned opposing books. General execution,
 ownership, outcome and restore qualification remain open.
 [Report](BUSINESS_RESPONSE_STREAM_FRONTIER_REPORT.md) and [result](business_response_stream_frontier_result.json).
+
+
+### Native maintenance business acknowledgements /131
+
+R1, R2, R4, R5, R7, R8 and R10 advance for bounded native maintenance IOC acknowledgements.
+Native effect rechecks current margin before matching and preserves distinct exchange and client clocks.
+General execution, ownership, outcome and restore remain open.
+[Report](MAINTENANCE_BUSINESS_ACK_REPORT.md) and [result](maintenance_business_ack_result.json).

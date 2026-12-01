@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native maintenance business acknowledgements /131
+
+Use paired wheels with `order_maintenance_business_response_v1` and bind each typed response to one native maintenance event, command, order and revision 0. Keep the referenced maintenance check and response in the immutable stream root. The native engine rechecks risk when the response takes effect.
+[Report](MAINTENANCE_BUSINESS_ACK_REPORT.md) and [result](maintenance_business_ack_result.json).
+
 ## Modeled business response stream frontier /130
 
 For delayed modeled business responses in a Rust V6 stream, install paired wheels with `financial_stream_business_frontier_v1` and declare the full bounded response plan at the root. Preserve the plan on append and restore. A finite one-shot request retains its response horizon rule.

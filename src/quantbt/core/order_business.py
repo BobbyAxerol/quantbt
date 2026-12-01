@@ -14,9 +14,10 @@ from .order_execution import _choice, _event, _integer, _I64_MIN, _I64_MAX, _tup
 if TYPE_CHECKING:
     from .order_execution import OrderExecutionBundle
 
-__all__ = ["OrderBusinessResponse", "OrderBusinessResponsePlan"]
+__all__ = ["OrderBusinessResponse", "OrderBusinessResponsePlan", "OrderMaintenanceBusinessResponse"]
 
 STREAM_FRONTIER_CAPABILITY = "financial_stream_business_frontier_v1"
+MAINTENANCE_RESPONSE_CAPABILITY = "order_maintenance_business_response_v1"
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -60,6 +61,20 @@ class OrderBusinessResponse:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class OrderMaintenanceBusinessResponse(OrderBusinessResponse):
+    """Modeled place response conditional on admission of one native maintenance IOC."""
+
+    maintenance_event_id: int
+
+    def __post_init__(self) -> None:
+        OrderBusinessResponse.__post_init__(self)
+        _integer(self.maintenance_event_id, "maintenance_event_id", 1, (1 << 56) - 1)
+        _choice(self.outcome, "maintenance outcome", ("place_accepted", "place_rejected"))
+        if self.revision_id != 0:
+            raise ValueError("maintenance business response must bind native revision 0")
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class OrderBusinessResponsePlan:
     """Bounded explicit modeled inputs and optional immutable frontier capture.
 
@@ -69,7 +84,7 @@ class OrderBusinessResponsePlan:
     commands keep the default native response model.
     """
 
-    responses: tuple[OrderBusinessResponse, ...]
+    responses: tuple[OrderBusinessResponse | OrderMaintenanceBusinessResponse, ...]
     capture_frontiers: bool = True
     maximum_frontiers: int = 4096
     schema_version: int = field(default=1, init=False)
@@ -89,8 +104,8 @@ class OrderBusinessResponsePlan:
         by_source = {}
         by_command = {}
         for response in self.responses:
-            if type(response) is not OrderBusinessResponse:
-                raise TypeError("responses must contain exact OrderBusinessResponse records")
+            if type(response) not in (OrderBusinessResponse, OrderMaintenanceBusinessResponse):
+                raise TypeError("responses must contain exact order business response records")
             response.__post_init__()
             for identities, key, label in (
                 (by_event, response.event_id, "event_id"),
@@ -163,6 +178,10 @@ class OrderBusinessResponsePlan:
             if response.microstep > bundle.max_microstep:
                 raise ValueError("business response microstep exceeds max_microstep")
             row = scheduled.get(response.command_id)
+            if type(response) is OrderMaintenanceBusinessResponse:
+                if row is not None or any(start <= response.command_id <= end for start, end, *_ in generated):
+                    raise ValueError("maintenance response command overlaps another order owner")
+                continue  # The financial request binds the external carry mandate.
             if row is not None:
                 command = row.command
                 expected_action = "cancel" if response.outcome in ("cancel_accepted", "cancel_rejected") else "place"
@@ -197,6 +216,8 @@ def required_order_capabilities(bundle: OrderExecutionBundle) -> tuple[str, ...]
     plan = bundle.business_response_plan
     if plan is not None:
         required.add("order_business_responses_v1")
+        if any(type(row) is OrderMaintenanceBusinessResponse for row in plan.responses):
+            required.add(MAINTENANCE_RESPONSE_CAPABILITY)
         if plan.capture_frontiers:
             required.add("order_report_frontiers_v1")
     if bundle.algorithm_bundle is not None and any(

@@ -72,6 +72,9 @@ pub(super) fn merge(
             limits,
         )?;
         event.causes.push(BUSINESS_SETUP_ID);
+        if optional_attr(&row, "maintenance_event_id")?.is_some() {
+            event.causes.push(bounded(&row, "maintenance_event_id", 1, SETUP_ID - 1)?);
+        }
         added.push(event);
     }
     for event in added.iter_mut().filter(|event| event.event_id != SETUP_ID) {

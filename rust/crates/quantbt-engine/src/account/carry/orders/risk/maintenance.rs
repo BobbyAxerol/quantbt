@@ -47,7 +47,9 @@ impl CarrySessionV1 {
             "maintenance IOC requires configured risk",
         ))?;
         let margin_pool = pool_id(risk, authority.account);
-        if let Some(pool) = margin_pool.filter(|_| orders.profile.submit_latency_ns > 0) {
+        let delayed = orders.profile.submit_latency_ns > 0
+            || orders.business_plan.as_ref().is_some_and(|plan| !plan.responses.is_empty());
+        if let Some(pool) = margin_pool.filter(|_| delayed) {
             let outstanding = self.economic.values().any(|source| {
                 let CarryActionV1::Order(OrderActionV1::MaintenanceCheck(other)) = &source.action else {
                     return false;
@@ -110,6 +112,13 @@ impl CarrySessionV1 {
         let Some(place) = self.maintenance_place(authority, event.available_at)? else {
             return Ok(());
         };
+        let orders = self.order_execution.as_ref().expect("maintenance has an order owner");
+        if orders.commands.contains_key(&authority.command_id)
+            || orders.aliases.resolve(authority.order_id as i64).is_some()
+            || orders.orders.iter().any(|(_, order)| order.place.task_id == authority.task_id)
+        {
+            return Err(FinancialErrorV1::DuplicateConflict);
+        }
         let command = OrderCommandV1 {
             command_id: authority.command_id,
             kind: OrderCommandKindV1::Place(place),
@@ -126,12 +135,20 @@ impl CarrySessionV1 {
         let OrderCommandKindV1::Place(place) = &command.kind else {
             return Ok(None);
         };
-        let Some(CarryActionV1::Order(OrderActionV1::MaintenanceCheck(authority))) =
-            event.causes.first().and_then(|id| self.economic.get(id)).map(|row| &row.action)
-        else {
+        let Some(authority) = self.maintenance_source(event, command.command_id) else {
             return Ok(None);
         };
         let actual = self.maintenance_place(authority, event.available_at)?;
         Ok((actual.as_ref() != Some(place)).then_some("MAINTENANCE_MANDATE_CHANGED"))
+    }
+
+    pub(in crate::account::carry::orders) fn maintenance_source(
+        &self, event: &CarryEventV1, command_id: u64,
+    ) -> Option<&OrderMaintenanceCheckV1> {
+        event.causes.iter().find_map(|id| match &self.economic.get(id)?.action {
+            CarryActionV1::Order(OrderActionV1::MaintenanceCheck(authority))
+                if authority.command_id == command_id => Some(authority),
+            _ => None,
+        })
     }
 }

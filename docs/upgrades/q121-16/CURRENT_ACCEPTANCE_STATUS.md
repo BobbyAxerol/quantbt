@@ -1,5 +1,10 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native maintenance business acknowledgements /131
+
+Rust V6 modeled maintenance IOC can wait for a declared acknowledgement, recheck committed margin at effect, and deliver the native result at receipt under both isolated and pooled cross profiles.
+[Report](MAINTENANCE_BUSINESS_ACK_REPORT.md) and [result](maintenance_business_ack_result.json).
+
 ## Modeled business response stream frontier /130
 
 Rust V6 modeled order streams preserve a sealed delayed business response across chunk and restart boundaries. The tested isolated and pooled cross profiles match exchange-time accounting and client-time reports for IOC, FOK and cancel.

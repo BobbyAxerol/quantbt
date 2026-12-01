@@ -1,5 +1,10 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Native maintenance business acknowledgements /131
+
+The /131 wheels qualify a declared acknowledgement for a generated maintenance IOC and preserve native risk, partial fill, cash and client report clocks through restore. General execution and outcome remain open.
+[Report](MAINTENANCE_BUSINESS_ACK_REPORT.md) and [result](maintenance_business_ack_result.json).
+
 ## Modeled business response stream frontier /130
 
 The /130 paired wheels and sealed cold packets qualify modeled IOC, FOK and cancel across dispatch, effect and receipt. Generated maintenance acknowledgements and general execution, outcome and restore remain open.
