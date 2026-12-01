@@ -207,3 +207,31 @@ composition needs both owners to rerun capability discovery, typed refusal,
 restore and the partial-close, cash and fee cases. The current tests use the
 approved Q121 `/122` and RI source pins.
 [Q121 maintenance acknowledgement report](../../../../../../docs/upgrades/q121-16/MAINTENANCE_BUSINESS_ACK_REPORT.md)
+
+## Independent arithmetic, rollback boundaries and risk cache
+
+The locked offline Rust build of `e1842fa` passes 18 selected tests. Three
+compare each retained cache report with a full uncached risk assessment.
+The structural sequence records 14 recomputations and one hit and covers
+mark, FX, margin, accrued interest, a reserve, pending-order commitments and
+their fees, obligations, scenarios and horizon. The other two tests cover
+identical balance and position values with changed causal authority, and
+recall with due outflow changing from 0 to 12. Ten financial work tests and
+five package tests exercise failed preview, committed prefix, reset,
+checkpoint and modeled book and quote arithmetic.
+
+The literal three-leg oracle expects 968 available and 14 reserved in native
+quote counts. A test-only copy of the native owner skipped the resting
+order reservation, producing 982 available and zero reserved. Another copy
+posted a second debit for each positive fee, producing 953 available and
+16 reserved. The repeated fee debit reduces total quote by 13. The same
+fee calculation raises the previewed hold from 14 to 16 for two resting
+lots. The unmodified test passes on both modeled book and quote cases.
+Both mutations first diverge in the book wallet assertion.
+
+The initial fee-mutation harness expected the duplicate debit but missed
+its effect on the hold preview. Its original nonpass log is retained.
+The exact mutant replay checks the derived cash and hold together. These
+source tests add scoped evidence for VAL-01, VAL-05 and VAL-06. Independent
+reviewer and broader producer and venue gates remain in the guide register.
+[Arithmetic, cache, fault and cleanup receipt](oma-12-independent-arithmetic-and-cache.json)

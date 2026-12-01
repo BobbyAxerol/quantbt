@@ -13,11 +13,11 @@
   "candidate": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
   "cases": [
     {
-      "additional_receipt": null,
+      "additional_receipt": "oma-12-independent-arithmetic-and-cache.json",
       "expected": "mutation caught; no shared helper as oracle",
       "guide": "OMA:VAL-01",
       "guide_line": 1666,
-      "limit_or_closing_test": "Injected lost-hold and duplicate-posting mutation comparisons need an independent oracle beyond the passing scoped guards.",
+      "limit_or_closing_test": "Literal native quote counts detect real lost-hold and duplicate-fee mutations on the modeled three-leg book fixture. The clean book and quote golden passes. Retain the reviewer receipt and scope wider account/product tuples separately.",
       "local_status": "SCOPED_RUNTIME_WITNESS",
       "owner": "OMA and exact independent reviewer",
       "scenario": "Independent arithmetic and injected silent hold/duplicate posting defects",
@@ -90,11 +90,11 @@
       ]
     },
     {
-      "additional_receipt": null,
+      "additional_receipt": "oma-12-independent-arithmetic-and-cache.json",
       "expected": "same supported state/watermark/RNG/queues; no session contamination",
       "guide": "OMA:VAL-05",
       "guide_line": 1670,
-      "limit_or_closing_test": "Original Q121 and OMA rollback packets also ran. Complete reset, RNG and every route still need their declared controls.",
+      "limit_or_closing_test": "Original Q121/OMA rollback packets, native owner reset and atomic checkpoint and fault cases ran. RNG, callback failure and remaining route isolation controls retain their declared scope.",
       "local_status": "SCOPED_RUNTIME_WITNESS",
       "owner": "OMA and exact independent reviewer",
       "scenario": "One-shot/chunk/resume and fresh/reused after failure",
@@ -112,11 +112,11 @@
       ]
     },
     {
-      "additional_receipt": null,
+      "additional_receipt": "oma-12-independent-arithmetic-and-cache.json",
       "expected": "dirty cache equals full recompute; no stale risk based on positions-only key",
       "guide": "OMA:VAL-06",
       "guide_line": 1671,
-      "limit_or_closing_test": "Mutation verifies risk identity and scoped repricing. Dirty cache versus full recompute across all producers still needs its own run.",
+      "limit_or_closing_test": "All three structural risk-cache cases pass against the full uncached owner report, including changes to marks, FX, debt, reserves, commitments and causal authority. Other producer tuples and independent review remain separately gated.",
       "local_status": "SCOPED_RUNTIME_WITNESS",
       "owner": "OMA and exact independent reviewer",
       "scenario": "Change marks/FX/debt/orders only",

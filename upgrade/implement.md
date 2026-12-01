@@ -60467,6 +60467,12 @@ the checkout, counted once per device and inode. Audit-time free capacity was
 paths and records the observed deltas separately for each lane.
 [Goal resource inventory](../docs/upgrades/oma/oma-09-12-resource-recovery.json)
 
+Later OMA-12 diagnostics have separate host cleanup receipts for the exact
+Rust source tests, the first mutation lane and the fee-mutation repeat.
+The reviewed scratch includes copied source, Cargo target, temporary files
+and cache aliases. Retained logs include the initial harness nonpass.
+[Rust diagnostic cleanup receipts](../docs/upgrades/oma/oma-12-independent-arithmetic-and-cache.json)
+
 **Goal.** Recover provably unused workspace resources while retaining
 source and the evidence and tooling needed by the three worktrees.
 
@@ -62397,6 +62403,20 @@ owns its campaign, package, STP and partial-risk witnesses. For a later
 approved pin, rerun delayed and amended acknowledgement, capability refusal,
 partial close and deficit, checkpoint restore and RI cutoff readback. Keep
 the composition ledger for the reviewed, approved OMA-12 tuple.
+The follow-up source review sees the same contract overlap in Python
+`OrderBusinessResponsePlan` and `required_order_capabilities`. The successor
+roster must also check typed response-to-revision binding before native
+dispatch. [Updated parallel handoff](../../ri-v1.2/upgrade/QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
+**Scoped VAL-01, VAL-05 and VAL-06.** The exact source passes 18 selected
+Rust cases. Cache reports match full recomputation after marks, FX, debt,
+reservations and order commitments change. Literal native-count assertions
+catch a missing resting reserve and a duplicate fee debit in isolated
+source mutations. Keep the first harness nonpass and repeated fee witness.
+Checkpoint and reset controls cover the tested financial and atomic owners.
+The acceptance register keeps independent review and other producer tuples
+with their existing owners and gates.
+[Scoped arithmetic and risk-cache receipt](../docs/upgrades/oma/oma-12-independent-arithmetic-and-cache.json)
 
 **Execution Admission.** The
 [goal package](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)
