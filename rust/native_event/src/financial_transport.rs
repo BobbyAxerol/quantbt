@@ -28,6 +28,7 @@ const CAPABILITIES: &[&str] = &[
     "financial_product_model_restatement_v3",
     "financial_actual_clock_v2",
     "financial_action_receipt_frontier_v1",
+    MODELED_ACTION_RECEIPTS,
     "financial_imported_product_boundary_v1",
     "financial_imported_product_claims_v1",
     "financial_imported_product_receipts_v1",
@@ -123,7 +124,9 @@ pub(crate) fn q121_boundary_descriptor(py: Python<'_>) -> PyResult<Bound<'_, PyD
 }
 
 /// One cold component walk before lowering; no runtime or account exists here.
-pub(crate) fn component<'py>(request: &Bound<'py, PyAny>) -> PyResult<(Bound<'py, PyAny>, bool)> {
+const MODELED_ACTION_RECEIPTS: &str = "financial_modeled_action_receipts_v1";
+
+pub(crate) fn component<'py>(request: &Bound<'py, PyAny>) -> PyResult<(Bound<'py, PyAny>, bool, bool)> {
     let module = request.py().import("quantbt.core.financial_transport")?;
     let class = module.getattr("FinancialExecutionRequestV1")?;
     let envelope = if request.is_exact_instance_of::<PyDict>() {
@@ -161,7 +164,7 @@ pub(crate) fn component<'py>(request: &Bound<'py, PyAny>) -> PyResult<(Bound<'py
             .import("quantbt.core.order_maintenance")?
             .getattr("required_capabilities")?
             .call1((request,))?;
-        return Ok((request.clone(), false));
+        return Ok((request.clone(), false, false));
     };
     let schema = envelope.getattr("schema_version")?;
     if !schema.is_exact_instance_of::<PyInt>() || schema.extract::<u32>()? != 1 {
@@ -180,6 +183,7 @@ pub(crate) fn component<'py>(request: &Bound<'py, PyAny>) -> PyResult<(Bound<'py
         return Err(error("capabilities must be a tuple"));
     }
     let mut committed_risk = false;
+    let mut modeled_receipts = false;
     for value in caps.cast::<PyTuple>()?.iter() {
         if !value.is_exact_instance_of::<PyString>() {
             return Err(error("invalid capability type"));
@@ -189,6 +193,7 @@ pub(crate) fn component<'py>(request: &Bound<'py, PyAny>) -> PyResult<(Bound<'py
             return Err(error(format!("unsupported capability {cap}")));
         }
         committed_risk |= cap == COMMITTED_STREAM_RISK;
+        modeled_receipts |= cap == MODELED_ACTION_RECEIPTS;
     }
-    Ok((envelope.getattr("financial")?, committed_risk))
+    Ok((envelope.getattr("financial")?, committed_risk, modeled_receipts))
 }

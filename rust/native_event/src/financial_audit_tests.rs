@@ -16,6 +16,7 @@ fn plan() -> FinancialAuditPlanV1 {
         maximum_auxiliary_rows: 1024,
         page_rows: 64,
         maximum_page_cells: 4096,
+        modeled_action_receipts: false,
     }
 }
 

@@ -858,3 +858,11 @@ R1, R2, R4, R5, R7, R8 and R10 advance for bounded modeled native amendments.
 Pending fills stay on the old revision. The exchange effect and client receipt
 preserve real fills, reserves, fees and funding. General qualification remains open.
 [Report](MODELED_AMEND_BUSINESS_ACK_REPORT.md) and [result](modeled_amend_business_ack_result.json).
+
+
+### Modeled physical action receipts /133
+
+R1, R2, R2B, R3, R4, R5, R6, R7, R8 and R10 advance for modeled linear physical actions.
+Original fills, receipt clocks and per-owner funding and fees determine completion after restore.
+General qualification remains open.
+[Report](MODELED_PHYSICAL_ACTION_RECEIPTS_REPORT.md) and [result](modeled_physical_action_receipts_result.json).

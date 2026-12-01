@@ -32,10 +32,14 @@ pub(super) fn policy_identity(
     observations:Option<[u8;32]>,orders:bool,algorithms:bool,source:&str,committed_risk:bool,
 )->PyResult<[u8;32]> {
     let mut risk=risk.clone();if let Some(risk)=&mut risk {risk.frame.as_of=0;}
+    let modeled_receipts=audit.is_some_and(|plan|plan.modeled_action_receipts);
     let audit=audit.map(|p|(p.opening_at,p.profile_revision,p.budget.maximum_operations(),
         p.budget.maximum_cash_postings(),p.budget.maximum_position_postings(),p.budget.maximum_state_cells(),
         p.maximum_auxiliary_rows,p.page_rows,p.maximum_page_cells));
-    let base = configuration_hash(&(risk,audit,observations,orders,algorithms,source))?;
+    let mut base = configuration_hash(&(risk,audit,observations,orders,algorithms,source))?;
+    if modeled_receipts {
+        base=configuration_hash(&(base,"financial_modeled_action_receipts_v1"))?;
+    }
     if committed_risk {
         configuration_hash(&(base,"financial_stream_committed_risk_report_v1"))
     } else {

@@ -77,7 +77,7 @@ class FinancialActionPlanV2:
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class FinancialActionPlanV6:
-    """Disjoint linear recorded-order actions closed by actual client dispatch."""
+    """Disjoint physical linear actions closed by actual client dispatch."""
 
     actions: tuple[FinancialActionScopeV1, ...]
     reporting_currency: int
@@ -101,21 +101,26 @@ class FinancialActionPlanV6:
         return hashlib.sha256(_encode(asdict(self))).hexdigest()
 
     def validate_request(self, request, *, execution_source=None, imported=False):
-        from .financial_action_receipts import CAPABILITY
+        from .financial_action_receipts import CAPABILITY, MODELED_CAPABILITY
         from .financial_actual_clock import CAPABILITY as CLOCK_CAPABILITY
         from .financial_audit import FinancialAuditedReplayRequestV2
         from .financial_transport import FinancialExecutionRequestV1
         from .order_risk_observations import RecordedOrderRiskObservationPlanV1, recorded_linear_product_risk_capabilities
 
         self.__post_init__()
-        _require(execution_source is None or execution_source == 'recorded_reports',
-                 'V6 action streams require the recorded_reports execution source')
+        modeled = (type(request) is FinancialExecutionRequestV1
+                   and MODELED_CAPABILITY in request.handshake.required_capabilities)
+        _require(modeled or execution_source is None or execution_source == 'recorded_reports',
+                 'V6 action streams require the recorded_reports execution source or modeled receipt capability')
         _require(type(request) is FinancialExecutionRequestV1
                  and type(request.financial) is FinancialAuditedReplayRequestV2
                  and {CAPABILITY, CLOCK_CAPABILITY}.issubset(request.handshake.required_capabilities),
                  'V6 requires an audited typed native request with actual clock and receipt capabilities')
         FinancialActionPlanV2(actions=self.actions, reporting_currency=self.reporting_currency).validate_request(request)
         component = request.financial
+        if modeled:
+            self._validate_modeled_request(component, execution_source, imported)
+            return
         from .financial_action_debt import qualified_opening_balance, qualified_raw_operation
         from .financial_action_transfers import opening_claim_receivables, qualified_transfer_operation
         from .financial_direct_corrections import CAPABILITY as RAW_CORRECTION_IMPORT, qualifies
@@ -192,6 +197,35 @@ class FinancialActionPlanV6:
         if any(row.operation is not None and row.operation.kind == 'correction' for row in reports):
             _require('order_recorded_working_linear_reduction_correction_v1' in request.handshake.required_capabilities,
                      'V6 recorded corrections require the native linear reduction correction capability')
+
+    def _validate_modeled_request(self, component, execution_source, imported):
+        from .order_execution import OrderExecutionBundle
+        from .order_maintenance import KIND as MAINTENANCE_CHECK
+        from .order_risk_observations import OrderRiskObservationPlanV2
+
+        _require(execution_source in (None, 'native') and not imported,
+                 'modeled receipt actions require their original modeled owner')
+        _require(component.admission == 'model_proposal'
+                 and component.carry_bundle is not None
+                 and all(instrument.product == 'linear' for instrument in component.instruments)
+                 and not (component.opening_positions or component.opening_reservations
+                          or component.opening_transfer_claims or component.operations
+                          or component.product_bundle or component.observation_plan)
+                 and all(counts[0] >= 0 and not any(counts[1:]) for _, _, counts in component.opening_balances)
+                 and all(row.kind in ('mark', 'mark_invalidate', 'fx', 'fx_invalidate', 'funding_entitlement',
+                                      'funding_payment', 'funding_correction', MAINTENANCE_CHECK)
+                         for row in component.carry_bundle.events),
+                 'modeled receipt actions require original linear positions, cash and supported carry')
+        bundle = component.order_bundle
+        _require(type(bundle) is OrderExecutionBundle
+                 and type(bundle.risk_observation_plan) is OrderRiskObservationPlanV2
+                 and bundle.profile.report_mode == 'incremental'
+                 and all(binding.kind == 'position' for binding in bundle.instruments)
+                 and not (bundle.recorded_reports or bundle.decision_times or bundle.algorithm_bundle
+                          or bundle.package_bundle)
+                 and all(row.command.action == 'cancel' or row.command.demand_unit == 'lots'
+                         for row in bundle.scheduled_commands),
+                 'modeled receipt actions require static incremental linear orders with live V2 risk')
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

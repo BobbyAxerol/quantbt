@@ -268,7 +268,7 @@ def collect_action_history(previous_results):
     if not previous_results:
         raise ValueError('actual prior financial action results required for imported lifetime history')
     from .financial_action_receipts import (
-        RECEIPT_HISTORY_KEY, ImportedActionReceiptsV1, collect_action_receipts, imported_receipts,
+        MODELED_CAPABILITY, RECEIPT_HISTORY_KEY, ImportedActionReceiptsV1, collect_action_receipts, imported_receipts,
     )
     segments, receipt_rows = [], []
     for prior in previous_results:
@@ -282,6 +282,8 @@ def collect_action_history(previous_results):
         segment = capture_action_segment(prior)
         segments.append(segment)
         if type(segment.binding.plan) is FinancialActionPlanV6:
+            if MODELED_CAPABILITY in prior.metadata.get('financial_transport_capabilities', ()):
+                raise OutcomeUnavailable('modeled action receipts require the original owner checkpoint')
             binding = segment.binding
             receipts = collect_action_receipts(prior, binding.executed, segment.pages, binding.plan.accounts)
             receipt_rows.append((segment.identity, receipts))
@@ -296,8 +298,11 @@ def collect_action_history(previous_results):
 
 def bind_action_history(result, prefix, receipts, fx_prefix):
     from .financial_action_fx import FX_KEY, FX_PREFIX_KEY, validate_action_fx_prefix
-    from .financial_action_receipts import RECEIPT_HISTORY_KEY
+    from .financial_action_receipts import MODELED_CAPABILITY, RECEIPT_HISTORY_KEY
     binding, pages = _financial_action_context(result)
+    if (type(binding.plan) is FinancialActionPlanV6
+            and MODELED_CAPABILITY in result.metadata.get('financial_transport_capabilities', ())):
+        raise OutcomeUnavailable('modeled action receipts require the original owner checkpoint')
     sealed_import = getattr(binding.executed.request, 'action_import_identity', None)
     expected = sealed_import() if callable(sealed_import) else None
     if receipts is not None and expected is None:

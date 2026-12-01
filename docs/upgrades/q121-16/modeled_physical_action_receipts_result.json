@@ -1,0 +1,511 @@
+{
+  "architecture": "PASS",
+  "base_commit": "130087e76c53e982961832c9b7590c7a3ac7714b",
+  "baseline": {
+    "exact_core": "d8859e47c81aa5bf21da41e00621110781cb9d8d70901668202fcfaea6ac7324",
+    "exact_elf": "5408d9f07c69c13975c038d3d8c25284c479863aef65e931d6834385cbc4a7a9",
+    "rows": {
+      "False": {
+        "19": {
+          "cash": [
+            [
+              0,
+              0,
+              36,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              105,
+              0,
+              0,
+              0
+            ]
+          ],
+          "disposition": "REFUSED_MODELED_OUTCOME",
+          "fills": [
+            [
+              101,
+              0,
+              5,
+              3,
+              "100"
+            ],
+            [
+              102,
+              1,
+              7,
+              -1,
+              "100"
+            ],
+            [
+              103,
+              0,
+              11,
+              -1,
+              "50"
+            ],
+            [
+              107,
+              1,
+              14,
+              1,
+              "60"
+            ],
+            [
+              103,
+              0,
+              14,
+              -1,
+              "49"
+            ],
+            [
+              103,
+              0,
+              18,
+              -1,
+              "53"
+            ]
+          ],
+          "positions": [
+            [
+              0,
+              0,
+              -148
+            ],
+            [
+              1,
+              0,
+              40
+            ]
+          ],
+          "receipt_frontier": "UNAVAILABLE"
+        },
+        "24": {
+          "cash": [
+            [
+              0,
+              0,
+              36,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              105,
+              0,
+              0,
+              0
+            ]
+          ],
+          "disposition": "REFUSED_MODELED_OUTCOME",
+          "fills": [
+            [
+              101,
+              0,
+              5,
+              3,
+              "100"
+            ],
+            [
+              102,
+              1,
+              7,
+              -1,
+              "100"
+            ],
+            [
+              103,
+              0,
+              11,
+              -1,
+              "50"
+            ],
+            [
+              107,
+              1,
+              14,
+              1,
+              "60"
+            ],
+            [
+              103,
+              0,
+              14,
+              -1,
+              "49"
+            ],
+            [
+              103,
+              0,
+              18,
+              -1,
+              "53"
+            ]
+          ],
+          "positions": [
+            [
+              0,
+              0,
+              -148
+            ],
+            [
+              1,
+              0,
+              40
+            ]
+          ],
+          "receipt_frontier": "UNAVAILABLE"
+        }
+      },
+      "True": {
+        "19": {
+          "cash": [
+            [
+              0,
+              0,
+              36,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              105,
+              0,
+              0,
+              0
+            ]
+          ],
+          "disposition": "REFUSED_MODELED_OUTCOME",
+          "fills": [
+            [
+              101,
+              0,
+              5,
+              3,
+              "100"
+            ],
+            [
+              102,
+              1,
+              7,
+              -1,
+              "100"
+            ],
+            [
+              103,
+              0,
+              11,
+              -1,
+              "50"
+            ],
+            [
+              107,
+              1,
+              14,
+              1,
+              "60"
+            ],
+            [
+              103,
+              0,
+              14,
+              -1,
+              "49"
+            ],
+            [
+              103,
+              0,
+              18,
+              -1,
+              "53"
+            ]
+          ],
+          "positions": [
+            [
+              0,
+              0,
+              -148
+            ],
+            [
+              1,
+              0,
+              40
+            ]
+          ],
+          "receipt_frontier": "UNAVAILABLE"
+        },
+        "24": {
+          "cash": [
+            [
+              0,
+              0,
+              36,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              105,
+              0,
+              0,
+              0
+            ]
+          ],
+          "disposition": "REFUSED_MODELED_OUTCOME",
+          "fills": [
+            [
+              101,
+              0,
+              5,
+              3,
+              "100"
+            ],
+            [
+              102,
+              1,
+              7,
+              -1,
+              "100"
+            ],
+            [
+              103,
+              0,
+              11,
+              -1,
+              "50"
+            ],
+            [
+              107,
+              1,
+              14,
+              1,
+              "60"
+            ],
+            [
+              103,
+              0,
+              14,
+              -1,
+              "49"
+            ],
+            [
+              103,
+              0,
+              18,
+              -1,
+              "53"
+            ]
+          ],
+          "positions": [
+            [
+              0,
+              0,
+              -148
+            ],
+            [
+              1,
+              0,
+              40
+            ]
+          ],
+          "receipt_frontier": "UNAVAILABLE"
+        }
+      }
+    },
+    "scratch_absent": true
+  },
+  "cases": {
+    "direct-wheel": {
+      "junit_sha256": "6ec172ec3e7df0daa58c42cb092e43c9836a2076dd9c73be1e1f63eebb19c606",
+      "passed": 597
+    },
+    "focused-final": {
+      "junit_sha256": "1945a859cacd4a00d84071b504f98defabf1b887f3d530b476038d06a8625478",
+      "passed": 125
+    }
+  },
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "e77e8bd18aa5725d1d12bebd180aa33f6d0f70d548a17b930bc09788c35e1894",
+  "cold": {
+    "capture": {
+      "core_wheel_sha256": "869b78fc7129acf87598fa8174b1ba653b5c72a606d73e5e8de7916bb6a526e3",
+      "native_elf_sha256": "3f3b90a45c3dd02b89fd135115a8da973ec76ffaf9f20ae39d0cab948f509087",
+      "pid": 14,
+      "rows": {
+        "isolated-before-fill-and-amend-receipts-checkpoint.bin.gz": {
+          "archive": "597934ab02c378023e3bddaed5ecca75ea13540bee667ecbb9e3c15ce0b5ad99",
+          "content": "96bac7cc5dc99262429f56708dcd0a1a1091eb3d2479bf6d71b9caa0fb107180"
+        },
+        "isolated-before-fill-and-amend-receipts-inputs.bin.gz": {
+          "archive": "79217818378cb69f74e9953b3060a0fc89405f093bc25cf56f9b91a2d124f45e",
+          "content": "9ada3d08098304ac3306fad001c6f7c79f9e242725d2750376d1f316c0ab7a70"
+        },
+        "pooled-before-amend-receipt-checkpoint.bin.gz": {
+          "archive": "8d9fe7a84b7078678830e4ee61bfebcbbc113b8a0890054ce682e5fd89ed58bd",
+          "content": "a7990f87ded8e04e2c48dd42748af95384374c4bf0d0da9bcfec367fcb0a13ce"
+        },
+        "pooled-before-amend-receipt-inputs.bin.gz": {
+          "archive": "585e3d5b0fcda70a68208899fb009b740ca4f624a600f726861a1331b2b2c84a",
+          "content": "f68e6a1e7c1a0946abe9892bca47bf3243387e3bfc5eae56cd109069c933f2fd"
+        },
+        "pooled-foreign-cash-pending-checkpoint.bin.gz": {
+          "archive": "d54a6a4a26f85af55c042ef6e49a71b3026ae5a808694f55d4523336983a5eff",
+          "content": "a9d0500e8f61152938a3879e858adcf1c35de05e65a7b05a0552fabcec2c002e"
+        },
+        "pooled-foreign-cash-pending-inputs.bin.gz": {
+          "archive": "5560182efa36bee93e02382d595859e7be37f31f842526611acf050eb4d81283",
+          "content": "adf67d36e480aa7c59b55ec8d47d3c03cbc620965367382d16468fa0dd108cda"
+        }
+      },
+      "scratch_absent": true
+    },
+    "mixed": {
+      "core_wheel_sha256": "869b78fc7129acf87598fa8174b1ba653b5c72a606d73e5e8de7916bb6a526e3",
+      "native_elf_sha256": "5408d9f07c69c13975c038d3d8c25284c479863aef65e931d6834385cbc4a7a9",
+      "pid": 22,
+      "rows": {
+        "predecessor": {
+          "adapter": "REFUSED_PREDECESSOR",
+          "factory": "REFUSED_PREDECESSOR"
+        }
+      },
+      "scratch_absent": true
+    },
+    "restore": {
+      "core_wheel_sha256": "869b78fc7129acf87598fa8174b1ba653b5c72a606d73e5e8de7916bb6a526e3",
+      "native_elf_sha256": "3f3b90a45c3dd02b89fd135115a8da973ec76ffaf9f20ae39d0cab948f509087",
+      "pid": 18,
+      "rows": {
+        "isolated-before-fill-and-amend-receipts": {
+          "amend_received": true,
+          "closed_count": 2.0,
+          "cutoff": 19,
+          "net_pnl": -134.0,
+          "pending": {
+            "alpha": [],
+            "beta": []
+          },
+          "suffix_fills": 0,
+          "terminal": {
+            "alpha": 22,
+            "beta": 17
+          },
+          "win_rate": 0.5
+        },
+        "pooled-before-amend-receipt": {
+          "amend_received": true,
+          "closed_count": 2.0,
+          "cutoff": 21,
+          "net_pnl": -134.0,
+          "pending": {
+            "alpha": [],
+            "beta": []
+          },
+          "suffix_fills": 0,
+          "terminal": {
+            "alpha": 22,
+            "beta": 17
+          },
+          "win_rate": 0.5
+        },
+        "pooled-foreign-cash-pending": {
+          "amend_received": true,
+          "closed_count": 0.0,
+          "cutoff": 21,
+          "net_pnl": 0.0,
+          "pending": {
+            "alpha": [
+              "balance:0:1:available"
+            ],
+            "beta": [
+              "balance:1:1:available"
+            ]
+          },
+          "suffix_fills": 0,
+          "terminal": {
+            "alpha": null,
+            "beta": null
+          },
+          "win_rate": null
+        },
+        "predecessor": {
+          "checkpoint": {
+            "archive": "de2156341839966b348b86f6e90ddba6f7b08d14b19457608d7ad417a2709d62",
+            "content": "d134ff20a1ef59fc75806d926d1c604ced6093142b0c9ab6e33bf67c501e3a6a"
+          },
+          "inputs": {
+            "archive": "d6338f6a85cfb4b275d5a115b76dbedf474134ae6f7302d69d4eaba1866cfc90",
+            "content": "f97e737876e9733714fd71b50c5a61e48f7a913d5d5fe92618f7b1f24f6c32e5"
+          },
+          "suffix_fills": 0
+        }
+      },
+      "scratch_absent": true
+    }
+  },
+  "core": {
+    "artifacts": {
+      "sdist": "0befd2d6439d81d044f012359553f585c077f6d6be453c95428e956b89568f4e",
+      "sdist-wheel": "869b78fc7129acf87598fa8174b1ba653b5c72a606d73e5e8de7916bb6a526e3",
+      "wheel": "869b78fc7129acf87598fa8174b1ba653b5c72a606d73e5e8de7916bb6a526e3"
+    },
+    "build_manifest_sha256": "dc5c87b40c4a1e7b2cf5b9809c3c54441bfdff6d190539a315386f2bb0c3fe8f"
+  },
+  "depth_profile_readback": {
+    "cases": 20
+  },
+  "evidence_anchor": ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133",
+  "general_open": [
+    "outcome",
+    "restore",
+    "native_margin",
+    "partial",
+    "async",
+    "fx",
+    "hedge",
+    "16.7",
+    "16.8"
+  ],
+  "installed": {
+    "installed_smoke": "PASS",
+    "join_sha256": "fdc5c74c9f9c7aad1a4f7a5c43f03595336c788a70fba76be443e9958b6df7bb",
+    "shared_regression": "PASS_IDENTICAL_WHEEL_REGRESSION_JOIN",
+    "smoke_seconds": 7.252753141801804
+  },
+  "native": {
+    "build_receipt_sha256": "b6d40a9fbb3bcbbb3aa302a81922e2da69f812fc20f3130f22fa0ed0298179c9",
+    "elf_sha256": "3f3b90a45c3dd02b89fd135115a8da973ec76ffaf9f20ae39d0cab948f509087",
+    "wheel_sha256": "8b343ccb7a0f8635f3c6b145e4649271b142d1ef7325727480227da57a388fc9"
+  },
+  "native_ffi_built_and_tested": true,
+  "rust_engine": {
+    "fresh_engine_run": true,
+    "ignored": 12,
+    "log_sha256": "85d22175e6fe2ddfadb91356e1ebc83250af770bd32cf4a9b90f88191f70287a",
+    "passed": 1095
+  },
+  "scope_rows": [
+    "R1",
+    "R2",
+    "R2B",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R10"
+  ],
+  "status": "SCOPED_MODELED_PHYSICAL_ACTION_RECEIPTS_PASS",
+  "whole_requested_program_complete": false
+}

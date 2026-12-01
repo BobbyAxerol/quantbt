@@ -62,10 +62,12 @@ pub struct FinancialExecutionClockV2 {
 }
 
 impl CarrySessionV1 {
-    fn capture_action_receipts_v1(&self, budget: usize) -> Option<Vec<FinancialActionReceiptV1>> {
+    fn capture_action_receipts_v1(&self, budget: usize, modeled: bool) -> Option<Vec<FinancialActionReceiptV1>> {
+        use crate::orders::execution_v1::OrderRiskObservationSourceV1;
         let order = self.order_execution.as_ref()?;
-        if !matches!(order.risk_observations,
-            Some(crate::orders::execution_v1::OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1)) {
+        let mode = if modeled { OrderRiskObservationSourceV1::CommittedCarryPricesV2 }
+            else { OrderRiskObservationSourceV1::RecordedCommittedCarryPricesV1 };
+        if order.risk_observations != Some(mode) {
             return None;
         }
         let count = order.reports.len().checked_add(order.account_reports.len())?;
@@ -122,6 +124,16 @@ impl CarrySessionV1 {
     }
 
     pub fn capture_execution_clock_v2(&self, observed_at: i64, max_rows: usize)
+        -> FinancialResult<Option<FinancialExecutionClockV2>> {
+        self.capture_execution_clock(observed_at, max_rows, false)
+    }
+
+    pub fn capture_execution_clock_with_modeled_receipts_v1(&self, observed_at: i64, max_rows: usize)
+        -> FinancialResult<Option<FinancialExecutionClockV2>> {
+        self.capture_execution_clock(observed_at, max_rows, true)
+    }
+
+    fn capture_execution_clock(&self, observed_at: i64, max_rows: usize, modeled_receipts: bool)
         -> FinancialResult<Option<FinancialExecutionClockV2>> {
         if self.retention != FinancialRetentionV1::Audit { return Ok(None); }
         if max_rows == 0 || self.frontier.is_some_and(|at| at > observed_at) {
@@ -242,12 +254,13 @@ impl CarrySessionV1 {
         }
         let root_mapping_complete = roots.iter().all(|root| root.event_id.is_some());
         let remaining = max_rows - registered - root_count - package_rows;
-        let action_receipts = self.capture_action_receipts_v1(remaining);
-        let terminal_order_feedback = action_receipts.as_ref().and_then(|rows|
+        let action_receipts = self.capture_action_receipts_v1(remaining, modeled_receipts);
+        let detached_receipts = action_receipts.as_ref().filter(|_| !modeled_receipts);
+        let terminal_order_feedback = detached_receipts.and_then(|rows|
             self.capture_terminal_order_feedback(observed_at, remaining - rows.len()));
-        let working_order_handoff = action_receipts.as_ref().filter(|_| terminal_order_feedback.is_none()).and_then(|rows|
+        let working_order_handoff = detached_receipts.filter(|_| terminal_order_feedback.is_none()).and_then(|rows|
             self.capture_order_handoff(observed_at, remaining - rows.len(), false));
-        let terminal_correction_orders = action_receipts.as_ref()
+        let terminal_correction_orders = detached_receipts
             .filter(|_| working_order_handoff.is_none() && self.state.products.claims.values().any(|claim|
                 self.state.products.closed.contains(&(claim.account, claim.instrument))))
             .and_then(|rows| self.capture_order_handoff(observed_at, remaining - rows.len(), true));

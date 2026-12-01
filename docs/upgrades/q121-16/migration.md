@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Modeled physical action receipts /133
+
+Pass a V6 action plan and audited typed modeled request with `financial_modeled_action_receipts_v1`, `financial_actual_clock_v2` and `financial_action_receipt_frontier_v1`. Use paired artifacts. Finalize at the desired evaluation cutoff and continue from the original stream checkpoint.
+[Report](MODELED_PHYSICAL_ACTION_RECEIPTS_REPORT.md) and [result](modeled_physical_action_receipts_result.json).
+
 ## Modeled amendment acknowledgements /132
 
 Use paired wheels with `order_business_amend_responses_v1` and declare `amend_accepted` or `amend_rejected` with the requested revision and actual effect availability and receipt clocks. Keep the response plan sealed at the stream root. Local lifecycle and financial guards apply at effect.

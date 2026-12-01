@@ -1,5 +1,10 @@
 # Current OHLCV execution and reporting matrix
 
+## Modeled physical action receipts /133
+
+Event-driven Rust V6 modeled linear physical actions have receipt-aware, owner-scoped outcome metrics. The FX basis uses original native clocks, and completion also requires settlement of foreign balances.
+[Report](MODELED_PHYSICAL_ACTION_RECEIPTS_REPORT.md) and [result](modeled_physical_action_receipts_result.json).
+
 ## Modeled amendment acknowledgements /132
 
 Event-driven Rust V6 modeled orders qualify explicit placement, cancel and amend response clocks. The amendment uses the named requested revision and the committed fills and reserve at effect.

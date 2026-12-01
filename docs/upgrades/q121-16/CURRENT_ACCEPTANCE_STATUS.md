@@ -1,5 +1,10 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Modeled physical action receipts /133
+
+Rust V6 modeled linear actions use actual client receipts to close each physical owner independently. The tested margin profiles retain fills, fees and funding, and an unconverted foreign balance stays open.
+[Report](MODELED_PHYSICAL_ACTION_RECEIPTS_REPORT.md) and [result](modeled_physical_action_receipts_result.json).
+
 ## Modeled amendment acknowledgements /132
 
 Rust V6 modeled amendment acknowledgements retain original terms until the declared effect clock. The isolated and pooled cross controls preserve fill revision, holds, realized PnL and client receipt order.

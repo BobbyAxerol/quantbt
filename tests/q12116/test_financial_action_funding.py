@@ -136,7 +136,7 @@ def test_root_reconciliation_uses_the_current_funding_and_current_fee_vintage_on
     rows=corrected_funding_rows();page=SimpleNamespace(rows=lambda n:tuple(rows[n]))
     _,effective=_effective_operations(page)
     assert effective[1]['count']==-3 and effective[1]['row']==2
-    _funding_postings(page,effective)  # -5-2+3 == current -3-1, not -5-3-2-1.
+    _funding_postings(page,effective,{})  # -5-2+3 == current -3-1, not -5-3-2-1.
 
 
 @pytest.mark.parametrize('mutation',['posting','funding','fee','owner','currency'])
@@ -148,7 +148,7 @@ def test_mismatched_root_cost_posting_owner_or_units_are_invalid(mutation):
     elif mutation=='owner':rows['account.cash_postings'][1]['account']=8
     else:rows['account.cash_postings'][1]['currency']=1
     page=SimpleNamespace(rows=lambda n:tuple(rows[n]));_,effective=_effective_operations(page)
-    with pytest.raises(OutcomeInvalid,match='signed root postings'):_funding_postings(page,effective)
+    with pytest.raises(OutcomeInvalid,match='signed root postings'):_funding_postings(page,effective,{})
 
 
 def test_paid_funding_before_import_remains_a_lifetime_cost_after_owner_change():

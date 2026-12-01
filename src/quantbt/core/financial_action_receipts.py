@@ -20,6 +20,7 @@ from .financial_outcome_pages import _cell, _encode
 from .outcome_source import OutcomeUnavailable
 
 CAPABILITY = 'financial_action_receipt_frontier_v1'
+MODELED_CAPABILITY = 'financial_modeled_action_receipts_v1'
 SCHEMA = 'quantbt.financial-action-receipt-frontier.v1'
 _COLUMNS = ('event_id', 'source_event_id', 'report_id', 'order_id', 'account', 'received_at', 'dispatch_ordinal')
 _MAX_ROWS = 4096
@@ -264,6 +265,44 @@ def _recorded_roots(pages, clock, detached=None):
     return owners
 
 
+def _modeled_roots(pages, clock):
+    """Bind each generated linear fill to its own native report, even on a shared match."""
+    roots = {row['operation_id']: row for row in clock.roots()}
+    events = {row['event_id']: row for row in clock.events()}
+    fills = {row['operation_id']: row for row in pages.rows('account.operations')
+             if row['parent_row'] is None and row['kind'] == 'PositionFill'}
+    require(roots.keys() == fills.keys(), 'modeled action requires native linear fill roots')
+    postings = {}
+    for row in pages.rows('account.position_postings'):
+        if row['operation_id'] in fills:
+            require(row['operation_id'] not in postings, 'modeled fill has duplicate position postings')
+            postings[row['operation_id']] = row
+    require(postings.keys() == fills.keys(), 'modeled fill has no exact position posting')
+    linked = set()
+    receipts = {}
+    for row in pages.rows('carry.execution_links'):
+        operation = row['operation_id']
+        require(operation in fills and operation not in linked,
+                'modeled order fills require a unique native execution link')
+        link, fill, posting = roots[operation], fills[operation], postings[operation]
+        cause = events.get(link['event_id'])
+        key = link['event_id'], row['order_id'], row['report_id']
+        require(link['binding'] == 'GENERATED_CAUSE' and cause is not None
+                and cause['role'] == 'order' and cause['phase'] == 'Execution'
+                and cause['economic_at'] == fill['economic_at']
+                and row['source_id'] == fill['source_event_id'] == operation
+                and fill['causation_id'] == link['event_id'] and fill['correlation_id'] == row['order_id']
+                and key not in receipts and fill['lots']
+                and posting['after_lots'] - posting['before_lots'] == fill['lots']
+                and all(posting[name] == fill[name] for name in
+                        ('account', 'instrument', 'source_event_id', 'economic_at', 'available_at')),
+                'modeled fill, position, native order and actual dispatch differ')
+        receipts[key] = fill['account'], closes_lots(posting['before_lots'], posting['after_lots'])
+        linked.add(operation)
+    require(linked == fills.keys(), 'modeled fills lack complete original report links')
+    return receipts
+
+
 def _revised_product_totals(pages, operation_rows, operations, settlements, clock, events, native, raw_claims):
     totals = {identity: (row['payout_count'], row['revision']) for identity, row in settlements.items()}
     revisions = {identity: row for identity, row in operations.items()
@@ -403,7 +442,9 @@ def collect_action_receipts(result, executed, pages, accounts):
     history = result.metadata.get('financial_action_history_v1')
     predecessors = () if history is None else tuple(s.pages for s in history.segments)
     detached = detached_fill_corrections(pages, predecessors)
-    order_roots = _recorded_roots(pages, clock.clock, detached)
+    modeled = MODELED_CAPABILITY in result.metadata.get('financial_transport_capabilities', ())
+    modeled_roots = _modeled_roots(pages, clock.clock) if modeled else {}
+    order_roots = {} if modeled else _recorded_roots(pages, clock.clock, detached)
     from .financial_direct_corrections import native_authorizations, raw_position_corrections
     corrections = raw_position_corrections(pages, clock.clock, detached, predecessors,
                                            lambda: native_authorizations(result.native))
@@ -432,6 +473,7 @@ def collect_action_receipts(result, executed, pages, accounts):
     report_keys = set()
     received_exits = set()
     seen_monetary = set()
+    seen_modeled = set()
     seen_transfers = set()
     seen_funding = set()
     pending_exit_reports = set()
@@ -469,6 +511,13 @@ def collect_action_receipts(result, executed, pages, accounts):
             seen_funding.add(cause)
         monetary_key = cause, order_id
         monetary = roots.get(monetary_key)
+        modeled_key = cause, order_id, report_id
+        modeled_exit = False
+        if modeled_key in modeled_roots:
+            owner, modeled_exit = modeled_roots[modeled_key]
+            require(owner == account and modeled_key not in seen_modeled,
+                    'modeled fill receipt changed its original physical owner')
+            seen_modeled.add(modeled_key)
         retirement = retirements.pop(report_id, None) if order_id is not None else None
         if retirement is not None:
             require(retirement == (order_id, account, received_at) and retirement_causes.get(cause) == account,
@@ -479,7 +528,7 @@ def collect_action_receipts(result, executed, pages, accounts):
             require(monetary_key not in seen_monetary and monetary[:2] == (order_id, account),
                     'monetary receipt does not match its original exit and physical account')
             seen_monetary.add(monetary_key)
-        exit_receipt = (imported_orders.get(event_id, False)
+        exit_receipt = (modeled_exit or imported_orders.get(event_id, False)
                         or (monetary is not None and monetary[2] in ('PositionFill', 'PositionSettlement'))
                         or (type(carried) is PendingCashReceipt and carried.closes_lots()))
         event = events.get(event_id)
@@ -500,6 +549,7 @@ def collect_action_receipts(result, executed, pages, accounts):
         if exit_receipt:
             received_exits.add(account)
     require(seen_monetary == roots.keys(), 'monetary root has no actual client receipt')
+    require(seen_modeled == modeled_roots.keys(), 'modeled fill has no actual client receipt')
     require(not retirements, 'expired product order has no actual retirement receipt')
     require(seen_transfers == transfers.keys(), 'native transfer has no actual client receipt')
     require(seen_funding == posted_funding.keys(), 'native funding payment has no actual account receipt')

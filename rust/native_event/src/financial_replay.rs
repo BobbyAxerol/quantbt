@@ -20,9 +20,9 @@ pub(crate) fn lower_request(
     working: Option<&WorkingOrderHandoffV1>,
     streaming: bool,
 ) -> PyResult<LoweredFinancialRequestV1> {
-    let (component, committed_stream_risk) = crate::financial_transport::component(request)?;
+    let (component, committed_stream_risk, modeled_receipts) = crate::financial_transport::component(request)?;
     let request = &component;
-    let audit = crate::financial_audit_request::lower(request)?;
+    let mut audit = crate::financial_audit_request::lower(request)?;
     let mut carry = carry_request::lower(request)?;
     let native = financial_request::lower(request)?;
     crate::product_request::merge(request, &native.valuation, &mut carry)?;
@@ -30,6 +30,12 @@ pub(crate) fn lower_request(
     let initial = crate::order_request::initial_risk(request, &native)?;
     let has_orders = crate::order_request::merge(request, &native, initial.as_ref(), &mut carry, working, streaming)?;
     let recorded_order_risk = crate::order_request::has_recorded_risk(carry.as_ref());
+    if modeled_receipts {
+        let Some(plan) = audit.as_mut().filter(|_| has_orders && !recorded_order_risk) else {
+            return Err(PyValueError::new_err("modeled action receipts require an audited modeled order owner"));
+        };
+        plan.modeled_action_receipts = true;
+    }
     if recorded_order_risk {
         if risk.is_some() || committed_stream_risk {
             return Err(PyValueError::new_err("recorded risk reports use the same initial_risk policy at the actual frontier"));

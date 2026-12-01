@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Modeled physical action receipts /133.**
+Qualify modeled linear physical action outcomes with actual client
+receipts. Both margin profiles close each owner at its own receipt
+frontier. The original checkpoint preserves fees, funding and outcome
+identity. General execution, outcome and final acceptance remain open.
+[Report](../docs/upgrades/q121-16/MODELED_PHYSICAL_ACTION_RECEIPTS_REPORT.md)
+and [result](../docs/upgrades/q121-16/modeled_physical_action_receipts_result.json).
+
 **Modeled amendment acknowledgements /132.**
 Qualify declared modeled amendment confirmations under isolated and
 pooled cross margin. Preserve old executable terms until effect, real

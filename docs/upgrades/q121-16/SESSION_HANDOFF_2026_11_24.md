@@ -1,5 +1,10 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Modeled physical action receipts /133
+
+The /133 paired wheels qualify modeled physical action outcomes, real report receipt clocks and cold restore. General execution, detached modeled owner history and outcome remain open.
+[Report](MODELED_PHYSICAL_ACTION_RECEIPTS_REPORT.md) and [result](modeled_physical_action_receipts_result.json).
+
 ## Modeled amendment acknowledgements /132
 
 The /132 paired wheels qualify delayed modeled amendments, including intervening fills and terminal rejection. Current depth /94–/95 and cold compatibility checks pass. General execution and outcome remain open.
