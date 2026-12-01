@@ -71983,6 +71983,20 @@ zero scratch and retains 29 unsigned gates and zero RI-F looks.
 [Current register](../docs/upgrades/ri/ri-full-closure-p12-review-register-140-oma-venue-policy.json) ·
 [Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
 
+<a id="ri-full-closure-p01-handoff-native-predeclared-report-lineage-141"></a>
+**Phase 1 /141 predeclared report lineage handoff.** Steps 1–5
+authenticate Q121 `074d060` on /140 using 102 sealed entries,
+13 changed Git paths and 699 installed cases. The 12 focused cases
+preserve registered report lineage and the one-shot completion
+barrier. The two new cold cases preserve the suffix counts, cash
+and report clock across incremental and cumulative restatement.
+Two /140 packets restore with their original facts. RI verifies
+102 hashes and uses zero scratch. Q121 owns report and booking
+authority. RI owns cutoff, custody and installed verification.
+OMA retains its independently pinned /122 artifacts.
+[Owner report](../docs/upgrades/ri/ri-full-closure-p01-handoff-native-predeclared-report-lineage-141.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-native-predeclared-report-lineage-141.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
