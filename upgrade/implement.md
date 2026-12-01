@@ -62775,6 +62775,21 @@ review and the ten-group owner gates in the acceptance record.
 [Guide RES-03](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17) ·
 [Report and exact evidence](../docs/upgrades/oma/oma-12-report.md#res-03-quota-check-against-projected-principal)
 
+**Exact review inputs for the corrected candidate.** Goal is to give the
+formal reviewer one evidence index on `4b5be4d` with the approved /122
+and RI pins. The locked Rust engine passes 1,204 cases. The 12 retained
+continuation controls pass in separate runs and match 300 historical
+raw payloads. Two first-run timeouts are preserved. The frozen IOC tape
+matches the full QuantBT trace on source and both installed roles.
+These results support W1, W3 and W4 for the named scopes. The index
+binds the 27 checklist items, 188 guide requirements and ten owner
+groups to current or historical provenance. Cleanup verified 466 hashes
+and observed 567,275,520 additional free bytes. Formal reviewer
+signature, comparator admission and original owner inputs remain
+required before final OMA-12 exit.
+[Guide and reviewer handoff](../docs/upgrades/oma/oma-12-report.md#exact-reviewer-inputs-for-the-corrected-oma-candidate) ·
+[Exact artifacts and owner input index](../docs/upgrades/oma/oma-12-current-review-inputs.json)
+
 **W7 candidate review packet.** The pinned guide supplies 27 checklist
 items across §§19.4–19.5. The packet links each to artifact/evidence
 scope, unresolved owner gates or the separate maintainer decision.

@@ -985,3 +985,39 @@ candidate retain their separate gates.
 Host cleanup rechecked 63 protected inputs and observed
 420,659,200 additional free bytes and 2,442 additional free
 inodes. Exact candidates, wheels, receipts and failure traces are retained.
+
+
+## Exact reviewer inputs for the corrected OMA candidate
+
+**Goal and scope.** Give the independent reviewer a single evidence index
+for `4b5be4d`, its source tree and the exact core, sdist and native
+artifacts. This runtime work uses Q121 `/122 fd80034` and RI `4f4d388`.
+The index binds 27 checklist items, 188 guide requirements and ten owner
+intake groups. It links 48 guide rows to matching example node IDs in
+the current 669-case role roster. Historical evidence retains its
+original source and artifact scope. The 23 authority-dependent
+dispositions remain visible.
+[Guide W1–W7](../../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma-12--independent-review-performance-qualification-and-handoff) ·
+[Exact review inputs](oma-12-current-review-inputs.json)
+
+| Guide | Route and owner | Current evidence and exit scope |
+| --- | --- | --- |
+| VAL-05/06 | Q121 Rust engine and legacy chronological continuation, with OMA checking the approved source tuple | Locked offline engine run passes 1,204 tests in 18 suites. Three risk cache controls compare against uncached assessment across relevant state, request and causal changes. The 12 separately named retained Q121 controls also pass. Those controls reproduce 300 raw payloads byte for byte, including funding, liquidation, input guards, caller state and two successive restores. The first two timed-out attempts remain in custody. |
+| VAL-02 | QuantBT public modeled linear IOC route, with OMA maintaining the frozen common-contract tape | Source, direct wheel and rebuilt wheel reproduce the previous full QuantBT trace. Fills occur at 10 and 30 with 0.018 USDT fee each, zero terminal position and 999.964 USDT terminal NAV. Nautilus remains in the comparator owner intake. |
+| VAL-08 and §19 | OMA is the evidence custodian. The independent reviewer binds the exact candidate and ELF, plus the reviewed scope and disposition | Current modeled RES-03/MAR-07 nodes and stable across-role receipts are indexed alongside predecessor restore. The formal signature and applicable owner inputs remain the final OMA-12 gate. |
+
+The cleanup check reviewed 185 host processes and verified 466 protected
+hashes. It observed 567,275,520 more free bytes and 2,108 additional free
+inodes after removing the four registered scratch directories. Raw control
+outputs, failed attempts, installed artifacts and previous audit receipts
+remain available. A new consumer installation uses the pinned wheels and
+the recorded origin and ELF checks.
+[Cleanup receipt](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-54/cleanup.json)
+
+**Decision required.** The exact candidate is ready for scoped independent
+review. The reviewer records their identity, candidate commit and tree,
+native ELF digest, reviewed conditions and disposition. The existing owner
+register controls original data, exact venue/account authority, full producer
+coverage, representative workloads, the Nautilus differential and signed
+reader scope. The broader mandatory exit remains open pending those inputs.
+[Owner submissions and closing tests](oma-12-current-review-inputs.json)
