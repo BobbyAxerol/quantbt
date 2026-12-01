@@ -62727,6 +62727,24 @@ that exact composition. OMA-12 final exit remains open.
 [Report, evidence and debt](../docs/upgrades/oma/oma-12-report.md#native-res-03-and-mar-07-modeled-closing-tests) ·
 [Pinned runtime and artifacts](../docs/upgrades/oma/oma-12-venue-policy-runtime.json)
 
+**Reader and predecessor restore on the venue-policy successor.** Goal is
+to requalify action, outcome and RI/APF readback on `b614801` with the
+approved /122 tuple. Source covers 237 cases across the primary run and
+corrected source child probe. Both offline installed roles pass the same
+228 cases. Each restores four Q121 /122 and three earlier OMA checkpoints
+and refuses three foreign /112 roots with no frontier mutation. Seal the
+retained roles, parent and CLI origins, failed harness attempts, economic
+and cutoff equality, and host cleanup before closing the local scope.
+RI authenticated the exact venue-policy artifacts and registered the
+scoped readback. The guide register now contains 161 scoped runtime,
+four static and 23 authority-dependent rows. The /141 receipt qualifies
+its own tree. Preserve the ten owner groups and use a separate approval
+for the proposed /141 and RI successor pins, independent reviewer and
+any official merge destination.
+[Guide W3–W7](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma-12--independent-review-performance-qualification-and-handoff) ·
+[Report, gates and owner dependencies](../docs/upgrades/oma/oma-12-report.md#resumed-acceptance-on-the-pinned-oma-successor) ·
+[Exact receipt](../docs/upgrades/oma/oma-12-successor-reader-and-restore.json)
+
 **W7 candidate review packet.** The pinned guide supplies 27 checklist
 items across §§19.4–19.5. The packet links each to artifact/evidence
 scope, unresolved owner gates or the separate maintainer decision.

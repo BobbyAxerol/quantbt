@@ -844,3 +844,55 @@ review and the maintainer's destination decision.
 [Candidate overlap](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-50/candidate-overlap.json) ·
 [Predecessor authority register](oma-12-acceptance-register.json) ·
 [RI /140 source overlap](../../../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-venue-policy-source-overlap-140.md)
+
+## Resumed acceptance on the pinned OMA successor
+
+**Goal and scope.** Requalify the action, signed outcome and reader paths
+affected by the venue-policy update on `b614801`. Keep Q121 `/122 fd80034`
+and RI `4f4d388` for this runtime lane. Use the existing synthetic fixtures
+and already admitted producer checkpoint archives. [Detailed guide](../../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma-12--independent-review-performance-qualification-and-handoff)
+
+**Local exit.** Source reaches 237 passing case identities across the initial
+run and the corrected APF CLI retry. Both offline installed roles pass the
+same 228 selected tests, including signed PnL, audit authority, population,
+expiry admission and receipt clocks. The first collection failure and the
+APF CLI attempt that inherited the tooling environment's installed package
+are preserved. The corrected harness gives CLI children the exact source or
+installed root and verifies the parent import origins and native ELF. The
+nine remaining handoff cases retain their source evidence.
+
+Both installed roles restore four original Q121 /122 working-order
+checkpoints and three checkpoint shapes from the earlier OMA composition.
+The results preserve prefix effects, suffix action and execution
+identities, client cutoffs, terminal balances, signed outcomes and final
+reservation release. Three foreign /112 roots per role are refused with
+the target frontier unchanged. [Runtime, lineage and cleanup receipt](oma-12-successor-reader-and-restore.json)
+
+Host cleanup reviewed 187 processes, rechecked
+48 protected hashes, and observed
+145,285,120 additional free bytes and
+2,056 additional free inodes.
+The candidate and original artifacts remain available for fresh installation.
+
+**Owner review and technical debt.** RI `ec01287` independently authenticates
+the exact venue-policy wheel/native artifacts and test identities on OMA
+`b614801`. RI `90881f3` registers that scoped readback. The 188 guide rows
+now have 161 scoped runtime witnesses, four static witnesses and 23
+authority-dependent dispositions. The Q121 /141 lineage change has zero
+direct file intersection with the venue-policy successor delta. It still
+shares the working-order transport, correction and cutoff contracts. RI
+`1394f7b` qualifies that newer producer on its own source tree. [RI venue
+readback](../../../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-venue-policy-installed-readback-140.md) ·
+[RI /141 readback](../../../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-native-predeclared-report-lineage-141.md)
+
+**Next decision.** The local /122 readback and predecessor restore gates
+pass for their named scopes. Final OMA-12 acceptance still requires the
+formal independent reviewer and the remaining owner authority in the
+ten-group register. The proposed separate composition pins Q121 /141
+`074d060` and RI `0d1d193`. Maintainer approval is required to change
+the exact source tuple. The integration run must preserve historical
+codec identity, both plan sections and guide attributes, then reproduce
+order lineage, margin, receipt and cutoff, and rollback before any named
+merge. The existing lock pins Nautilus 1.230.0 for CPython 3.12 Linux
+x86_64. The original archive, applicable license and differential scope
+still require admission. [Ten-group owner update and exact comparator lock](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-51/owner-reconciliation.json)
