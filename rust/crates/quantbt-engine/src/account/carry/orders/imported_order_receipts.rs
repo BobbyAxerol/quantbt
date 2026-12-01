@@ -105,6 +105,8 @@ impl CarrySessionV1 {
         match &self.economic.get(&IMPORTED_RECEIPT_SETUP_ID)?.action {
             CarryActionV1::Order(OrderActionV1::ImportTerminalOrderReceiptsV1 { order_reports, .. }) => Some(order_reports),
             CarryActionV1::Order(OrderActionV1::ImportWorkingOrdersV1 { handoff, .. }) => Some(&handoff.feedback),
+            CarryActionV1::Order(OrderActionV1::ImportAccountReceiptsV2 { terminal, working, .. }) =>
+                terminal.as_ref().or_else(|| working.as_ref().map(|handoff| &handoff.feedback)),
             _ => None,
         }
     }

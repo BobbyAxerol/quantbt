@@ -62,6 +62,13 @@ impl CarrySessionV1 {
             OrderActionV1::ImportWorkingOrdersV1 { handoff, cash } => {
                 self.import_working_orders(event, handoff, cash)?;
             }
+            OrderActionV1::ImportAccountReceiptsV2 { cash, positions, terminal, working } => {
+                if positions.is_empty() || terminal.is_some() && working.is_some() {
+                    return Err(FinancialErrorV1::InvalidInput("invalid imported position receipt seed"));
+                }
+                let feedback = terminal.as_ref().or_else(|| working.as_ref().map(|handoff| &handoff.feedback));
+                self.import_received_receipts(event, cash, positions, feedback, working.as_deref())?;
+            }
             OrderActionV1::ImportCorrectionHistoryV1(handoff) => {
                 handoff.validate(&self.account)?;
             }

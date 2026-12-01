@@ -1,0 +1,332 @@
+{
+  "architecture": "PASS",
+  "base_commit": "753bb61200eb67c7bdbc6668c355184b1eaed652",
+  "baseline": {
+    "core_wheel_sha256": "cc204d9f27123e5c3e5cdb37118e60dac6bd9c11fe569dbadbc9c86fa44090c5",
+    "native_elf_sha256": "51b0e05346bb709ad3c47b53dad191b84db1e00d1a8200f04a901b0f9b5360da",
+    "native_wheel_sha256": "f1afba357c7eaea424d14dc1ec1d9b1310ba03b6385e944358bd6972dcb8b43c",
+    "rows": {
+      "False/6": {
+        "actual_positions": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "client_lots_at_7": [
+          4,
+          0
+        ],
+        "client_lots_at_8": [
+          4,
+          1
+        ],
+        "pending": [
+          [
+            30,
+            0,
+            7
+          ],
+          [
+            31,
+            1,
+            8
+          ]
+        ]
+      },
+      "False/7": {
+        "actual_positions": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "client_lots_at_7": [
+          4,
+          0
+        ],
+        "client_lots_at_8": [
+          4,
+          1
+        ],
+        "pending": [
+          [
+            31,
+            1,
+            8
+          ]
+        ]
+      },
+      "True/6": {
+        "actual_positions": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "client_lots_at_7": [
+          4,
+          0
+        ],
+        "client_lots_at_8": [
+          4,
+          1
+        ],
+        "pending": [
+          [
+            30,
+            0,
+            7
+          ],
+          [
+            31,
+            1,
+            8
+          ]
+        ]
+      },
+      "True/7": {
+        "actual_positions": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "client_lots_at_7": [
+          4,
+          0
+        ],
+        "client_lots_at_8": [
+          4,
+          1
+        ],
+        "pending": [
+          [
+            31,
+            1,
+            8
+          ]
+        ]
+      }
+    },
+    "status": "REPRODUCED"
+  },
+  "cases": {
+    "direct-wheel": {
+      "junit_sha256": "526774d70bac95305cb8ad36eacb2dc239486b8dbf7783c0f4ccf883299a7f48",
+      "passed": 204
+    },
+    "focused": {
+      "junit_sha256": "e5e64f8c002b4afa13dd47245dbb5022c34802c2da67de6b4acc0c876af4718c",
+      "passed": 7
+    }
+  },
+  "ci_release_push_calls": 0,
+  "cleanup_sha256": "b94ea3d7b1d5191f4d4756e8f049c371605112dc5dd1d4c1fb8dac5d4a8425b9",
+  "cold": {
+    "capture": {
+      "core_wheel_sha256": "7261d8621b3b360b59cddf6c65119a49361aeb039580335778ba1c9831649fac",
+      "native_elf_sha256": "0b6faf9c4afc8006c17a7913c0c4cfeb2f7a43fb7123009bc3f1d089e57e71f6",
+      "pid": 105,
+      "rows": {
+        "isolated-pending-open-checkpoint.bin.gz": {
+          "archive": "9fa92802fb2a17db8dcf6c60a14b06311defff795fe769901024b588342b23b2",
+          "content": "e34d61193bd9df3690f4ffe18ba7f69b9c6ca06774ad33c637542518e1839327"
+        },
+        "isolated-pending-open-inputs.bin.gz": {
+          "archive": "5d9287691cf1525c686283ffadf19a80e58a28361703528e63aaf5ec692eea0f",
+          "content": "923a90179f45c8b14fca9ddc5b83fee9bd296f503a41a79389c83f41f6d0e05a"
+        },
+        "pooled-pending-exit-checkpoint.bin.gz": {
+          "archive": "aa230d1c8abce077145d0c3bef5def158a88b98d695463dfe9d25208f88e72f2",
+          "content": "f21c75ba110d7dd9ac57c05112722c0899dc55f4465180d6ddc85f839cf1b6e5"
+        },
+        "pooled-pending-exit-inputs.bin.gz": {
+          "archive": "cac45f634444b861f0f0eaec7cc05ad72e49ad2261ff77954114f96102e24619",
+          "content": "8a03cab37605074698e61b46fec579a7eea3686599409fa8bf79e586b7894e97"
+        }
+      },
+      "scratch_absent": true
+    },
+    "mixed": {
+      "core_wheel_sha256": "7261d8621b3b360b59cddf6c65119a49361aeb039580335778ba1c9831649fac",
+      "native_elf_sha256": "51b0e05346bb709ad3c47b53dad191b84db1e00d1a8200f04a901b0f9b5360da",
+      "pid": 113,
+      "rows": {
+        "isolated-pending-open": {
+          "adapter": "REFUSED_PREDECESSOR",
+          "factory": "REFUSED_PREDECESSOR"
+        },
+        "pooled-pending-exit": {
+          "adapter": "REFUSED_PREDECESSOR",
+          "factory": "REFUSED_PREDECESSOR"
+        }
+      },
+      "scratch_absent": true
+    },
+    "restore": {
+      "core_wheel_sha256": "7261d8621b3b360b59cddf6c65119a49361aeb039580335778ba1c9831649fac",
+      "native_elf_sha256": "0b6faf9c4afc8006c17a7913c0c4cfeb2f7a43fb7123009bc3f1d089e57e71f6",
+      "pid": 109,
+      "rows": {
+        "isolated-pending-open": {
+          "cash": [
+            [
+              0,
+              0,
+              92,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              105,
+              0,
+              0,
+              0
+            ]
+          ],
+          "cutoff": 7,
+          "fees": 6.0,
+          "final_receives": [
+            32,
+            31
+          ],
+          "net": -3.0,
+          "win_rate": 0.5
+        },
+        "pooled-pending-exit": {
+          "cash": [
+            [
+              0,
+              0,
+              109,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              92,
+              0,
+              0,
+              0
+            ]
+          ],
+          "cutoff": 8,
+          "fees": 5.0,
+          "final_receives": [
+            10,
+            31
+          ],
+          "net": 1.0,
+          "win_rate": 0.5
+        },
+        "predecessor": {
+          "checkpoint": {
+            "archive": "299172b4585443f7becbd1c2c64b36f5dd858e37a1ef60823f720f9207597442",
+            "content": "dbf7e8d6cb6273b7745e78a8812a4605fafacea2d5bac2ca623f3bd012ed8eb0"
+          },
+          "inputs": {
+            "archive": "53732ffd243413df5fb30f4c84ec79cf841b4709fef70b988d87983d4b29673a",
+            "content": "24d6b74da8f171651170b1f7a34af9084270b6656fa1366afa088a76a2d5fb0d"
+          }
+        }
+      },
+      "scratch_absent": true
+    }
+  },
+  "core": {
+    "artifacts": {
+      "sdist": "6f164da70000ec32ef60eab6921895ebee602c524e1855a292334c36beb28b2a",
+      "sdist-wheel": "7261d8621b3b360b59cddf6c65119a49361aeb039580335778ba1c9831649fac",
+      "wheel": "7261d8621b3b360b59cddf6c65119a49361aeb039580335778ba1c9831649fac"
+    },
+    "build_manifest_sha256": "eb14c2da83017bcda8a5b01dacd9676ad8ee56e56f09bbaec95046a7a05dda12"
+  },
+  "evidence_anchor": ".maturin/q121-16-8/attempt-002/imported-position-receipts-127",
+  "general_open": [
+    "outcome",
+    "restore",
+    "native_margin",
+    "partial",
+    "async",
+    "fx",
+    "hedge",
+    "16.7",
+    "16.8"
+  ],
+  "installed": {
+    "installed_smoke": "PASS",
+    "join_sha256": "199939c61d19bd7996d4e2615ea65f2be12238782d1e9129ab31009e5430236d",
+    "shared_regression": "PASS_IDENTICAL_WHEEL_REGRESSION_JOIN",
+    "smoke_seconds": 6.801338018383831
+  },
+  "legacy_cash": {
+    "checkpoints": 2,
+    "core_wheel_sha256": "7261d8621b3b360b59cddf6c65119a49361aeb039580335778ba1c9831649fac",
+    "funding_net_fee_cost": [
+      0.0,
+      6.0,
+      -1.0
+    ],
+    "mixed_pnl": 30.0,
+    "native_elf_sha256": "0b6faf9c4afc8006c17a7913c0c4cfeb2f7a43fb7123009bc3f1d089e57e71f6",
+    "pid": 12,
+    "source_seals": {
+      "isolated-inputs.bin.gz": {
+        "raw": "7ee4ae813692950dc302c24277bae8e0f5f2e78e1dda5d9e98d96a061befdfa7",
+        "stored": "97a23fb31a478867139b084530bf0662fff0cbbcc5cf0830bb818906123a3f38"
+      },
+      "isolated-partial.bin.gz": {
+        "raw": "a77db7726a5930f24a1fa3b4876d74d1ba8557afa7c2db03e53df053a4fc7e96",
+        "stored": "4770b071f716a47a323b8e73a4d37730e713d71bd5aa1684f81e1241486a2701"
+      },
+      "pooled-cross-offsetting-inputs.bin.gz": {
+        "raw": "3fef1eb3a6dc62e4ae6410b0b31c66890f95d7b300da6ce11014f5f3210bcd85",
+        "stored": "621ffab25b32836254d4be7dbb723756640a7fb9fc6f7c9ba354c283c35e816d"
+      },
+      "pooled-cross-offsetting.bin.gz": {
+        "raw": "951867bca582a13373a3379f4e8a88e089a51963f9e31286edd0bc8bdf41be8f",
+        "stored": "777f8a139e297219070704d0c8396a8b1801fc6274c62f9babd4556fd80da383"
+      }
+    },
+    "status": "PASS"
+  },
+  "native": {
+    "build_receipt_sha256": "8faef7bd70ab26818805abff5a0069ce6a116ec61e3bf4d43a2a3e12f1b8b0a8",
+    "elf_sha256": "0b6faf9c4afc8006c17a7913c0c4cfeb2f7a43fb7123009bc3f1d089e57e71f6",
+    "wheel_sha256": "e6c32789c0396083b808471a7a2bb715118f0bdb623d79df117cff5d4392bb65"
+  },
+  "rust_ignored": 12,
+  "rust_passed": 1095,
+  "scope_rows": [
+    "R2",
+    "R2B",
+    "R4",
+    "R5",
+    "R8",
+    "R10"
+  ],
+  "status": "SCOPED_IMPORTED_POSITION_RECEIPTS_PASS",
+  "whole_requested_program_complete": false
+}

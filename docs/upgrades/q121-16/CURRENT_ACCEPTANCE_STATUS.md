@@ -1,5 +1,10 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Imported direct position receipts /127
+
+The Rust V6 recorded profile carries pending direct position-fill account feedback across a sealed owner boundary. Isolated and pooled cross checks preserve booked positions, cash, fees and the original client receive clock through restore.
+[Report](IMPORTED_POSITION_RECEIPTS_REPORT.md) and [result](imported_position_receipts_result.json).
+
 ## Imported cumulative order handoff /126
 
 The V6 recorded route imports sealed cumulative order history while reduces are still working. It preserves position reductions, amended reserves, the received confirmation and audit outcomes under both margin laws. A pending raw opening-fill account receipt remains outside the handoff.

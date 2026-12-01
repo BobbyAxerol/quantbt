@@ -57354,6 +57354,14 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Imported direct position receipts /127.**
+Preserve the original audited position and cash effects across a V6
+recorded owner cut while their client receipts are pending. Validate
+isolated and pooled cross books, causal delivery and closed outcomes
+through detachment and cold restore. General acceptance remains open.
+[Report](../docs/upgrades/q121-16/IMPORTED_POSITION_RECEIPTS_REPORT.md)
+and [result](../docs/upgrades/q121-16/imported_position_receipts_result.json).
+
 **Imported cumulative order handoff /126.**
 Carry sealed native cumulative execution history, working quantity,
 reservations, and pending confirmation through V6 detachment and restore.

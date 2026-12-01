@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Imported direct position receipts /127
+
+For a sealed V6 recorded owner with pending direct position-fill feedback, pair the core with a native wheel advertising `financial_imported_position_receipts_v1`. Preserve the actual opening book, original audit pages and request clock. The adapter negotiates the capability when the predecessor contains a pending position receipt.
+[Report](IMPORTED_POSITION_RECEIPTS_REPORT.md) and [result](imported_position_receipts_result.json).
+
 ## Imported cumulative order handoff /126
 
 Use a paired core and native wheel with `financial_imported_cumulative_order_history_v1` for sealed cumulative V6 linear reductions. Keep the recorded profile, opening holds and original receipt clocks. To retain history after all cumulative orders are terminal, include the capability in the original owner request handshake. If the predecessor still owns a pending raw opening-fill account receipt, use the full-state checkpoint.

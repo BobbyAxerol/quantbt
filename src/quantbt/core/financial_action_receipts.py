@@ -10,7 +10,8 @@ from .financial_action_transfers import transfer_receipt_owners
 from .financial_execution_binding import _sha
 from .financial_imported_product_receipts import capture_product_receipts, validate_pending_product_receipts
 from .financial_imported_cash_receipts import (
-    PendingCashReceipt, capture_cash_receipts, match_imported_receipts, validate_pending_cash_receipts,
+    PendingCashReceipt, capture_cash_receipts, closes_lots, match_imported_receipts, raw_position_fills,
+    validate_pending_cash_receipts,
 )
 from .financial_imported_order_receipts import (
     TerminalOrderFeedback, match_imported_order_receipts, read_order_feedback, validate_pending_order_receipts,
@@ -262,34 +263,6 @@ def _recorded_roots(pages, clock, detached=None):
     return owners
 
 
-def _direct_position_exits(pages, clock):
-    """Identify direct reductions from the original position posting and clock."""
-    direct = {root['operation_id']: root['event_id'] for root in clock.roots()
-              if root['binding'] == 'RAW_INPUT' and root['kind'] == 'PositionFill'}
-    if not direct:
-        return {}
-    fills = {row['operation_id']: row for row in pages.rows('account.operations')
-             if row['parent_row'] is None and row['operation_id'] in direct and row['lots']}
-    seen = set()
-    exits = {}
-    for posting in pages.rows('account.position_postings'):
-        identity = posting['operation_id']
-        fill = fills.get(identity)
-        if fill is None:
-            continue
-        before = posting['before_lots']
-        require(identity not in seen
-                and all(posting[key] == fill[key] for key in (
-                    'source_event_id', 'account', 'instrument', 'economic_at', 'available_at'))
-                and posting['after_lots'] - before == fill['lots'],
-                'direct position fill differs from its original native posting')
-        seen.add(identity)
-        if before and (before > 0) != (fill['lots'] > 0):
-            exits[direct[identity]] = (None, fill['account'], 'PositionFill')
-    require(seen == fills.keys(), 'direct position fills lack complete native postings')
-    return exits
-
-
 def _revised_product_totals(pages, operation_rows, operations, settlements, clock, events, native):
     totals = {identity: (row['payout_count'], row['revision']) for identity, row in settlements.items()}
     revisions = {identity: row for identity, row in operations.items()
@@ -443,7 +416,10 @@ def collect_action_receipts(result, executed, pages, accounts):
     detached = detached_fill_corrections(pages, () if history is None else (s.pages for s in history.segments))
     order_roots = _recorded_roots(pages, clock.clock, detached)
     product_roots = _product_close_roots(pages, clock.clock, events, result.native)
-    direct_exits = _direct_position_exits(pages, clock.clock)
+    positions = raw_position_fills(pages, clock.clock)
+    direct_exits = {cause: (None, fill['account'], 'PositionFill')
+                    for cause, (fill, (_, before, after)) in positions.items()
+                    if closes_lots(before[0], after[0])}
     order_causes = {cause for cause, _ in order_roots}
     require(order_causes.isdisjoint(product_roots) and order_causes.isdisjoint(direct_exits)
             and product_roots.keys().isdisjoint(direct_exits),
@@ -507,8 +483,9 @@ def collect_action_receipts(result, executed, pages, accounts):
             require(monetary_key not in seen_monetary and monetary[:2] == (order_id, account),
                     'monetary receipt does not match its original exit and physical account')
             seen_monetary.add(monetary_key)
-        exit_receipt = imported_orders.get(event_id, False) or (
-            monetary is not None and monetary[2] in ('PositionFill', 'PositionSettlement'))
+        exit_receipt = (imported_orders.get(event_id, False)
+                        or (monetary is not None and monetary[2] in ('PositionFill', 'PositionSettlement'))
+                        or (type(carried) is PendingCashReceipt and carried.closes_lots()))
         event = events.get(event_id)
         if dispatch is None:
             require(event is None, 'pending receipt already appears in the dispatched prefix')
@@ -550,7 +527,8 @@ def collect_action_receipts(result, executed, pages, accounts):
     terminal = tuple((a, *value) for a, value in sorted(latest.items()))
     product_payments = capture_product_receipts(result.native, pages, rows, events, imported)
     from .financial_action_fx import FX_KEY
-    cash_payments = capture_cash_receipts(pages, rows, events, imported, transfers, posted_funding, result.metadata.get(FX_KEY))
+    cash_payments = capture_cash_receipts(pages, rows, events, imported, transfers, posted_funding,
+                                         result.metadata.get(FX_KEY), positions)
     terminal_orders = None
     if packet is not None:
         body, order_feedback, working, scheduled, correction = packet

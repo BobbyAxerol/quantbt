@@ -296,6 +296,13 @@ pub enum OrderActionV1 {
         cash: Vec<ImportedCashReceiptV1>,
     },
     ImportCorrectionHistoryV1(Box<crate::account::carry::ImportedCorrectionHandoffV1>),
+    /// Appended so checkpoints of earlier receipt seeds retain their action indices.
+    ImportAccountReceiptsV2 {
+        cash: Vec<ImportedCashReceiptV1>,
+        positions: std::collections::BTreeMap<u64, crate::account::native_currency::FinancialPositionEffectV1>,
+        terminal: Option<TerminalOrderFeedbackV1>,
+        working: Option<Box<WorkingOrderHandoffV1>>,
+    },
 }
 
 pub const IMPORTED_RECEIPT_SETUP_ID: u64 = (1 << 56) + (1 << 48);
@@ -327,7 +334,7 @@ pub struct WorkingOrderHandoffV1 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
-pub enum ImportedCashReceiptKindV1 { Product, Funding, Transfer }
+pub enum ImportedCashReceiptKindV1 { Product, Funding, Transfer, Position }
 
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct ImportedCashReceiptV1 {
@@ -393,6 +400,7 @@ impl OrderActionV1 {
             | Self::ImportTerminalOrderReceiptsV1 { .. }
             | Self::ImportWorkingOrdersV1 { .. }
             | Self::ImportCorrectionHistoryV1(_)
+            | Self::ImportAccountReceiptsV2 { .. }
             | Self::ConfigureBarController(_)
             | Self::ConfigureBarControllerV2 { .. }
             | Self::BarControllerOpen(_)

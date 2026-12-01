@@ -103,18 +103,11 @@ impl CarrySessionV1 {
                         let entitlement = self.state.funding_payments.get(payment)?.entitlement;
                         Some(self.state.entitlements.get(&entitlement)?.account)
                     }
-                    CarryActionV1::Order(OrderActionV1::ImportCashReceiptsV1(rows)) => {
+                    CarryActionV1::Order(OrderActionV1::ImportCashReceiptsV1(cash)
+                        | OrderActionV1::ImportTerminalOrderReceiptsV1 { cash, .. }
+                        | OrderActionV1::ImportWorkingOrdersV1 { cash, .. }
+                        | OrderActionV1::ImportAccountReceiptsV2 { cash, .. }) => {
                         // The opening seed publishes the first account reports in roster order.
-                        let row = rows.get(index)?;
-                        if row.operation_ids != report.operation_ids || !row.effects.is_empty() { return None; }
-                        row.account
-                    }
-                    CarryActionV1::Order(OrderActionV1::ImportTerminalOrderReceiptsV1 { cash, .. }) => {
-                        let row = cash.get(index)?;
-                        if row.operation_ids != report.operation_ids || !row.effects.is_empty() { return None; }
-                        row.account
-                    }
-                    CarryActionV1::Order(OrderActionV1::ImportWorkingOrdersV1 { cash, .. }) => {
                         let row = cash.get(index)?;
                         if row.operation_ids != report.operation_ids || !row.effects.is_empty() { return None; }
                         row.account
@@ -164,6 +157,13 @@ impl CarrySessionV1 {
                     Some(CarryActionV1::Order(OrderActionV1::ImportCashReceiptsV1(_))) => "imported_cash_receipts",
                     Some(CarryActionV1::Order(OrderActionV1::ImportTerminalOrderReceiptsV1 { .. })) => "imported_terminal_order_receipts",
                     Some(CarryActionV1::Order(OrderActionV1::ImportWorkingOrdersV1 { .. })) => "imported_working_orders",
+                    Some(CarryActionV1::Order(OrderActionV1::ImportAccountReceiptsV2 { terminal, working, .. })) => {
+                        match (working, terminal) {
+                            (Some(_), _) => "imported_working_orders",
+                            (_, Some(_)) => "imported_terminal_order_receipts",
+                            _ => "imported_cash_receipts",
+                        }
+                    }
                     Some(CarryActionV1::Order(OrderActionV1::ObservedReport { .. }
                         | OrderActionV1::ObservedCorrectionGroup(_)
                         | OrderActionV1::ObservedCorrectionBatch(_))) => "recorded_report",

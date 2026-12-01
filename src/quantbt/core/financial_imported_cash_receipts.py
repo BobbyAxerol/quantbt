@@ -1,5 +1,5 @@
-"""Origin and effects of already-booked funding and transfer feedback."""
-from dataclasses import astuple, dataclass, replace
+"""Origin and effects of already-booked account feedback."""
+from dataclasses import astuple, dataclass, fields, replace
 
 from .financial_action_cash import SIGNS, require
 from .financial_action_transfers import transfer_receipt_owners
@@ -8,6 +8,7 @@ from .financial_imported_order_receipts import SEED_ROLE as ORDER_SEED_ROLE, WOR
 from .outcome_source import OutcomeUnavailable
 
 CAPABILITY = 'financial_imported_cash_receipts_v1'
+POSITION_CAPABILITY = 'financial_imported_position_receipts_v1'
 CASH_SEED_ROLE = 'imported_cash_receipts'
 _FUNDING = ('funding_payment', 'funding_correction')
 _CARRY_BASE = 1 << 62
@@ -26,18 +27,32 @@ class PendingCashReceipt:
     received_at: int
     operations: tuple
     effects: tuple
+    position: tuple | None = None
+
+    def __setstate__(self, state):
+        if len(state) == 11:
+            state = (*state, None)
+        for member, value in zip(fields(self), state, strict=True):
+            object.__setattr__(self, member.name, value)
 
     def wire(self):
-        return astuple(self)
+        values = astuple(self)
+        return values[:-1] if self.position is None else values
 
     def original(self):
         return self.wire()[1:]
+
+    def closes_lots(self):
+        if self.position is None:
+            return False
+        _, before, after = self.position
+        return closes_lots(before[0], after[0])
 
 
 def unified_receipt_wire(receipt):
     """Lower a mixed roster in its original delivery order."""
     if type(receipt) is PendingCashReceipt:
-        return receipt.wire()
+        return receipt.wire()[:11]
     event, original, source, owner, economic, available, received, operations, effects = receipt.wire()
     return (event, original, source, 'product', owner, (owner,), economic, available, received, operations,
             tuple((owner, currency, counts) for currency, counts in effects))
@@ -74,7 +89,7 @@ def _funding_rows(operations, source, owner):
     return tuple(row for row in (root, fee) if row is not None)
 
 
-def _effects(cash, rows, affected):
+def _effects(cash, rows, affected, *, position=False):
     buckets = {name: index for index, name in enumerate(SIGNS)}
     changes = {}
     for operation in rows:
@@ -86,8 +101,38 @@ def _effects(cash, rows, affected):
     values = tuple((account, currency, tuple(cells)) for (account, currency), cells in sorted(changes.items()) if any(cells))
     cash_neutral_funding = (len(rows) == 2 and rows[0]['kind'] == 'SettledCashflow'
                             and rows[0]['channel'] == 'Funding' and rows[1]['kind'] == 'Fee' and bool(changes))
-    require(values or cash_neutral_funding, 'pending cash receipt has no native effects or offsetting funding postings')
+    require(values or cash_neutral_funding or position, 'pending cash receipt has no native effects or offsetting funding postings')
     return values
+
+
+def closes_lots(before, after):
+    return before != 0 and (after - before > 0) != (before > 0)
+
+
+def raw_position_fills(pages, clock):
+    """Bind original raw position facts to their one actual native position posting."""
+    direct = {root['operation_id']: root['event_id'] for root in clock.roots()
+              if root['binding'] == 'RAW_INPUT' and root['kind'] == 'PositionFill'}
+    if not direct:
+        return {}
+    fills = {row['operation_id']: row for row in pages.rows('account.operations')
+             if row['parent_row'] is None and row['operation_id'] in direct and row['lots']}
+    positions = {}
+    for posting in pages.rows('account.position_postings'):
+        identity = posting['operation_id']
+        fill = fills.get(identity)
+        if fill is None:
+            continue
+        cause = direct[identity]
+        before = tuple(posting['before_' + key] for key in ('lots', 'average_entry', 'realized_native_count'))
+        after = tuple(posting['after_' + key] for key in ('lots', 'average_entry', 'realized_native_count'))
+        require(cause == identity and cause not in positions and after[0] - before[0] == fill['lots']
+                and all(posting[key] == fill[key] for key in (
+                    'source_event_id', 'account', 'instrument', 'economic_at', 'available_at')),
+                'direct position fill differs from its original native posting')
+        positions[cause] = fill, (fill['instrument'], before, after)
+    require(positions.keys() == fills.keys(), 'direct position fills lack complete native postings')
+    return positions
 
 
 def _declared_funding_owners(source, pages):
@@ -106,7 +151,7 @@ def _declared_funding_owners(source, pages):
     return owners
 
 
-def capture_cash_receipts(pages, roster, events, imported, transfers, posted_funding, fx_source):
+def capture_cash_receipts(pages, roster, events, imported, transfers, posted_funding, fx_source, positions):
     candidates = [row for row in roster if row[3] is None and row[-1] is None]
     if not candidates:
         return ()
@@ -119,7 +164,14 @@ def capture_cash_receipts(pages, roster, events, imported, transfers, posted_fun
             if type(inherited) is PendingCashReceipt:
                 pending.append(replace(inherited, event_id=event))
             continue
-        if cause in transfers:
+        position = None
+        if cause in positions:
+            fill, position = positions[cause]
+            expected = fill['account']
+            affected = (expected,)
+            rows = (fill,)
+            kind = 'position'
+        elif cause in transfers:
             expected, affected = transfers[cause]
             rows = (operations[cause],)
             kind = 'transfer'
@@ -135,7 +187,8 @@ def capture_cash_receipts(pages, roster, events, imported, transfers, posted_fun
         origin = events[cause]
         ids = tuple(row['operation_id'] for row in rows)
         pending.append(PendingCashReceipt(event, event, cause, kind, account, affected,
-            origin['economic_at'], origin['available_at'], received, ids, _effects(cash, rows, affected)))
+            origin['economic_at'], origin['available_at'], received, ids,
+            _effects(cash, rows, affected, position=position is not None), position))
     return ordered_product_receipts(pending)
 
 
@@ -150,8 +203,10 @@ def validate_pending_cash_receipts(segment, rows, predecessor, source):
     previous = {row.original() for row in predecessor}
     origins = set()
     events = None
+    positions = None
     for row in rows:
-        require(row.kind in ('funding', 'transfer') and row.economic_at <= row.available_at <= closing < row.received_at
+        require(row.kind in ('funding', 'transfer', 'position') and (row.kind == 'position') == (row.position is not None)
+                and row.economic_at <= row.available_at <= closing < row.received_at
                 and row.original() not in origins, 'invalid original pending cash receipt')
         origins.add(row.original())
         if row.original() in previous:
@@ -174,7 +229,17 @@ def validate_pending_cash_receipts(segment, rows, predecessor, source):
         require(origin is not None and row.original_event == row.event_id and row.event_id not in events
                 and (origin['actor'], origin['economic_at'], origin['available_at']) ==
                     ('Exchange', row.economic_at, row.available_at), 'pending cash receipt lacks its original dispatch')
-        if row.kind == 'transfer':
+        if row.kind == 'position':
+            if positions is None:
+                positions = raw_position_fills(segment.pages, source.clock_binding.clock)
+            fill, position = positions.get(row.source_event, (None, None))
+            require(fill is not None and position == row.position and (row.account, row.affected) ==
+                    (fill['account'], (fill['account'],))
+                    and (origin['phase'], origin['role']) == ('Execution', 'raw_financial'),
+                    'pending position receipt differs from its sealed native fill')
+            booked = (fill,)
+            receive_at = row.available_at + source.component.order_bundle.profile.feedback_latency_ns
+        elif row.kind == 'transfer':
             expected = transfers.get(row.source_event)
             require(expected == (row.account, row.affected), 'pending transfer receipt ownership changed')
             booked = (operations[row.source_event],)
@@ -187,5 +252,6 @@ def validate_pending_cash_receipts(segment, rows, predecessor, source):
             booked = _funding_rows(operations, row.source_event, row.account)
             receive_at = origin['received_at']
         require(row.received_at == receive_at, 'pending cash receive clock differs from the sealed original')
-        require((row.operations, row.effects) == (tuple(op['operation_id'] for op in booked), _effects(cash, booked, row.affected)),
+        require((row.operations, row.effects) == (tuple(op['operation_id'] for op in booked),
+                _effects(cash, booked, row.affected, position=row.position is not None)),
                 'pending cash receipt differs from its sealed original postings')

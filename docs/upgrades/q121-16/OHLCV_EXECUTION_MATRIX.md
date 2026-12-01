@@ -1,5 +1,10 @@
 # Current OHLCV execution and reporting matrix
 
+## Imported direct position receipts /127
+
+The event-driven Rust V6 recorded profile covers delayed position-fill feedback across a sealed owner change, including the pending opening and exit controls. The source is the original audited financial operation, position posting and receive clock. The OHLC/OLHC columns still describe declared simulated paths.
+[Report](IMPORTED_POSITION_RECEIPTS_REPORT.md) and [result](imported_position_receipts_result.json).
+
 ## Imported cumulative order handoff /126
 
 The event-driven Rust V6 recorded profile qualifies sealed linear cumulative reduction, correction and received reports across a working-order cut. The two margin controls match continuous accounting. Core and native artifact hashes are joined in the result.

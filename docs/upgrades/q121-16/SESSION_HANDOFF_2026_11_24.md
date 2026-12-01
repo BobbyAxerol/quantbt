@@ -1,5 +1,10 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Imported direct position receipts /127
+
+The V6 recorded route carries a pending raw position-fill receipt using the original native position and cash postings. The paired artifact restores that client view independently of the already booked position and cash. Both isolated and pooled cross have literal accounting controls.
+[Report](IMPORTED_POSITION_RECEIPTS_REPORT.md) and [result](imported_position_receipts_result.json).
+
 ## Imported cumulative order handoff /126
 
 The cumulative recorded V6 authority now joins the lifecycle, native correction roots and held cash through detachment and durable restore. Use the paired artifact and keep the sealed request profile. Pending raw account feedback from an opening fill still needs the full-state path.

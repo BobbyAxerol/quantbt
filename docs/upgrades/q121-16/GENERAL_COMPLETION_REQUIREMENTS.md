@@ -804,3 +804,12 @@ the filled quantity, the correction and the adjusted reserve in both
 margin profiles. Pending raw opening-fill account feedback and general
 execution, ownership and outcome qualification remain open.
 [Report](IMPORTED_CUMULATIVE_ORDER_HANDOFF_REPORT.md) and [result](imported_cumulative_order_handoff_result.json).
+
+
+### Imported direct position receipts /127
+
+R2, R2B, R4, R5, R8 and R10 advance for recorded V6 owners with delayed
+direct position-fill receipts. Two margin laws match the continuous
+native book and the client view through detachment and restore.
+General execution, ownership and outcome qualification remain open.
+[Report](IMPORTED_POSITION_RECEIPTS_REPORT.md) and [result](imported_position_receipts_result.json).

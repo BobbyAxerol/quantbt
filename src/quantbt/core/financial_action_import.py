@@ -68,6 +68,10 @@ class FinancialActionImportV1:
     def cash_receipts(self):
         return self.receipts.rows[-1][1].cash_payments
 
+    def position_receipts(self):
+        return tuple((row.event_id, row.account, *row.position)
+                     for row in self.cash_receipts() if row.position is not None)
+
     def terminal_order_receipts(self):
         return self.receipts.rows[-1][1].terminal_order_feedback
 
@@ -263,11 +267,19 @@ def _native_imported_owner_boundary_v8(before, request, prefix):
 
 
 def _native_imported_owner_boundary_v9(before, request, prefix):
+    boundary, correction, completed, cumulative, positions = _native_imported_owner_boundary_v10(
+        before, request, prefix)
+    if positions:
+        raise OutcomeUnavailable('native wheel lacks imported position receipt authority')
+    return boundary, correction, completed, cumulative
+
+
+def _native_imported_owner_boundary_v10(before, request, prefix):
     """Lower the exact sealed predecessor, including products from earlier owners."""
     expected = before.action_import_identity()
     if expected is None:
         require(prefix is None, 'imported action history requires a sealed stream root')
-        return (None, (), (), None, (), (), (), None, None), None, False, False
+        return (None, (), (), None, (), (), (), None, None), None, False, False, ()
     require(type(prefix) is FinancialActionImportV1 and prefix.identity == expected,
             'native imported product boundary requires its sealed predecessor')
     predecessor_fx = prefix._preflight_fx(request, before.outcome_plan())
@@ -292,8 +304,9 @@ def _native_imported_owner_boundary_v9(before, request, prefix):
         native_history = orders is not None and orders.retains_order_history()
         terminal = orders.body if orders is not None and not native_history else None
         working = orders.body if native_history else None
-        return (opening, tuple(profiles.values()), tuple(sorted(closed)), fx, prefix.product_claims(), (), unified,
-                terminal, working), prefix.correction_history(), prefix.requires_completed_correction_history(), (
-                    prefix.requires_cumulative_order_history())
+        boundary = (opening, tuple(profiles.values()), tuple(sorted(closed)), fx, prefix.product_claims(), (),
+                    unified, terminal, working)
+        return (boundary, prefix.correction_history(), prefix.requires_completed_correction_history(),
+                prefix.requires_cumulative_order_history(), prefix.position_receipts())
     return (opening, tuple(profiles.values()), tuple(sorted(closed)), fx, prefix.product_claims(),
-            tuple(row.wire() for row in products), (), None, None), None, False, False
+            tuple(row.wire() for row in products), (), None, None), None, False, False, ()

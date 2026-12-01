@@ -67,15 +67,27 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
     type ClaimRow = (u64, i64, i64, i64, i64, i64, i64, u32);
     type ReceiptRow = (u64, u64, u64, i64, i64, i64, i64, Vec<u64>, Vec<(i64, [i64; 7])>);
     type CashRow = (u64, u64, u64, String, Option<i64>, Vec<i64>, i64, i64, i64, Vec<u64>, Vec<(i64, i64, [i64; 7])>);
+    type Position = (i64, f64, i64);
+    type PositionRow = (u64, i64, i64, Position, Position);
     type LegacyBoundary<'py> = (i64, Bound<'py, PyTuple>, Vec<(i64,i64)>, Option<Vec<FxRow>>);
     type WorkingBoundary<'py> = (i64, Bound<'py, PyTuple>, Vec<(i64,i64)>, Option<Vec<FxRow>>, Vec<ClaimRow>,
         Vec<ReceiptRow>, Vec<CashRow>, Option<Bound<'py, PyBytes>>, Option<Bound<'py, PyBytes>>);
     let mut correction = None;
     let mut completed = false;
     let mut cumulative = false;
+    let mut position_rows = Vec::<PositionRow>::new();
+    let has_v10 = bridge.hasattr("_native_imported_owner_boundary_v10")?;
     let has_v9 = bridge.hasattr("_native_imported_owner_boundary_v9")?;
-    let (opening_at, profiles, closed, fx, claims, receipts, cash, orders, working) = if has_v9 || bridge.hasattr("_native_imported_owner_boundary_v8")? {
-        let (boundary, body, complete, cumulative_history) = if has_v9 {
+    let (opening_at, profiles, closed, fx, claims, receipts, cash, orders, working) = if has_v10 || has_v9
+        || bridge.hasattr("_native_imported_owner_boundary_v8")?
+    {
+        let (boundary, body, complete, cumulative_history) = if has_v10 {
+            let (boundary, body, complete, cumulative, rows) = bridge.getattr("_native_imported_owner_boundary_v10")?
+                .call1((before, request, prefix))?
+                .extract::<(WorkingBoundary<'_>, Option<Bound<'_, PyBytes>>, bool, bool, Vec<PositionRow>)>()?;
+            position_rows = rows;
+            (boundary, body, complete, cumulative)
+        } else if has_v9 {
             bridge.getattr("_native_imported_owner_boundary_v9")?.call1((before, request, prefix))?
                 .extract::<(WorkingBoundary<'_>, Option<Bound<'_, PyBytes>>, bool, bool)>()?
         } else {
@@ -160,6 +172,7 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
         affected, economic_at, available_at, received_at, operation_ids, rows)| {
         let kind = match kind.as_str() {
             "product" => Kind::Product, "funding" => Kind::Funding, "transfer" => Kind::Transfer,
+            "position" => Kind::Position,
             _ => return Err(error("invalid imported cash receipt kind")),
         };
         Ok(ImportedCashReceiptV1 {
@@ -170,6 +183,18 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
                 receipt_effect(crate::financial_request::physical(owner)?, currency, fields)).collect::<PyResult<_>>()?,
         })
     }).collect::<PyResult<_>>()?;
+    use quantbt_engine::account::native_currency::{FinancialPositionEffectV1, FinancialPositionV1};
+    let mut position_receipts = std::collections::BTreeMap::new();
+    let position = |(lots, average_entry, realized_native_count): Position| FinancialPositionV1 {
+        lots, average_entry, realized_native_count,
+    };
+    for (event, owner, instrument, before, after) in position_rows {
+        let key = (crate::financial_request::physical(owner)?, crate::financial_request::instrument(instrument)?);
+        let effect = FinancialPositionEffectV1 { key, before: position(before), after: position(after) };
+        if position_receipts.insert(event, effect).is_some() {
+            return Err(error("duplicate imported position receipt"));
+        }
+    }
     let terminal_orders = orders.map(|body|
         quantbt_engine::orders::execution_v1::TerminalOrderFeedbackV1::decode(body.as_bytes()).map_err(error)).transpose()?;
     let working_orders = working.map(|body|
@@ -182,7 +207,7 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
         return Err(error("imported cumulative order history requires its sealed native journal"));
     }
     Ok(Some(ImportedFinancialBoundaryV1 {
-        opening_at, products, fx, receipts, cash_receipts, terminal_orders, working_orders, correction,
+        opening_at, products, fx, receipts, cash_receipts, position_receipts, terminal_orders, working_orders, correction,
     }))
 }
 

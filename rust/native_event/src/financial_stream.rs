@@ -3,7 +3,7 @@ use pyo3::{prelude::*,types::{PyDict,PyList},exceptions::PyValueError};
 use quantbt_engine::account::{
     carry::{CarryActionV1, CarryBundleV1, CarryEventV1, FinancialInputStreamV2, FinancialInputReceiptV2, ImportedFxBoundaryV1,
         ImportedProductBoundaryV1, ImportedCorrectionHandoffV1, IMPORTED_CORRECTION_SETUP_ID, validate_imported_opening_frontier},
-    native_currency::{FinancialErrorV1, FinancialOperationV1, FinancialResult},
+    native_currency::{FinancialErrorV1, FinancialOperationV1, FinancialPositionEffectV1, FinancialResult},
 };
 use quantbt_engine::orders::execution_v1::{ImportedCashReceiptV1, ImportedProductReceiptV1,
     IMPORTED_RECEIPT_SETUP_ID, OrderActionV1, TerminalOrderFeedbackV1, WorkingOrderHandoffV1};
@@ -93,6 +93,7 @@ pub(crate) struct ImportedFinancialBoundaryV1 {
     pub fx: Option<ImportedFxBoundaryV1>,
     pub receipts: Vec<ImportedProductReceiptV1>,
     pub cash_receipts: Vec<ImportedCashReceiptV1>,
+    pub position_receipts: std::collections::BTreeMap<u64, FinancialPositionEffectV1>,
     pub terminal_orders: Option<TerminalOrderFeedbackV1>,
     pub working_orders: Option<WorkingOrderHandoffV1>,
     pub correction: Option<ImportedCorrectionHandoffV1>,
@@ -118,6 +119,10 @@ impl ImportedFinancialBoundaryV1 {
             return Err(FinancialErrorV1::DuplicateConflict);
         }
         let action = match (&self.terminal_orders, &self.working_orders) {
+            (terminal, working) if !self.position_receipts.is_empty() => OrderActionV1::ImportAccountReceiptsV2 {
+                cash: self.cash_receipts.clone(), positions: self.position_receipts.clone(),
+                terminal: terminal.clone(), working: working.clone().map(Box::new),
+            },
             (_, Some(handoff)) => OrderActionV1::ImportWorkingOrdersV1 {
                 handoff: Box::new(handoff.clone()), cash: self.cash_receipts.clone(),
             },

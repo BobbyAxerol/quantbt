@@ -167,6 +167,7 @@ impl CarrySessionV1 {
     pub(in crate::account::carry) fn imported_working_orders(&self) -> Option<&WorkingOrderHandoffV1> {
         match &self.economic.get(&IMPORTED_RECEIPT_SETUP_ID)?.action {
             CarryActionV1::Order(OrderActionV1::ImportWorkingOrdersV1 { handoff, .. }) => Some(handoff),
+            CarryActionV1::Order(OrderActionV1::ImportAccountReceiptsV2 { working, .. }) => working.as_deref(),
             _ => None,
         }
     }
