@@ -1,4 +1,4 @@
-"""Join one installed regression to another build of the exact same wheel."""
+"""Verify reusable local artifacts and join regressions for identical wheels."""
 from hashlib import sha256
 import json
 import os
@@ -7,6 +7,9 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from xml.etree import ElementTree
+
+from packaging.tags import sys_tags
+from packaging.utils import parse_wheel_filename
 
 from . import night168_package as artifacts
 from .night168_installer import verify_members
@@ -43,6 +46,36 @@ def reusable_core_artifacts(manifest_path):
         wheel, _ = _sealed_archive(core['artifacts'][role], core['member_seals'][role], 'quantbt-engine', '1.2.1')
         require(apf.verify_artifacts(wheel, Path(sdist['path'])) == package, 'package source join changed')
     return core
+
+
+def reusable_native_artifact(receipt_path, *, receipt_sha256):
+    """Reuse an accepted local native build while its full Rust input tree is exact."""
+    receipt_path = artifacts.canonical(Path(receipt_path), exists=True)
+    body = receipt_path.read_bytes()
+    require(sha256(body).hexdigest() == receipt_sha256, 'native build receipt changed')
+    native = json.loads(body)
+
+    raw = subprocess.check_output(['git', 'ls-files', '--cached', '--others', '--exclude-standard',
+                                   '-z', '--', 'rust'], cwd=artifacts.ROOT)
+    names = set(os.fsdecode(raw).split('\0')) - {''}
+    sources = native['rust_sources']
+    require(names and names == sources.keys(), 'native Rust source inventory changed')
+    for name, expected in sources.items():
+        path = artifacts.ROOT / name
+        require(path.is_file() and artifacts.digest(path) == expected, f'native Rust source changed: {name}')
+
+    path = Path(native['wheel'])
+    _, _, _, tags = parse_wheel_filename(path.name)
+    require(any(tag.platform != 'any' for tag in tags.intersection(sys_tags())),
+            'native wheel tag is incompatible with this interpreter')
+    _, members = _sealed_archive({'path': path, 'sha256': native['wheel_sha256']}, native['members'],
+                                  'quantbt-native', '0.4.4')
+    extensions = [name for name in members if name.endswith('.so')]
+    require(len(extensions) == 1 and extensions[0].startswith('_quantbt_native/')
+            and members[extensions[0]].startswith(b'\x7fELF')
+            and sha256(members[extensions[0]]).hexdigest() == native['elf_sha256'],
+            'native ELF identity changed')
+    return native
 
 
 def regression_inputs(core, native, role, test_inputs):

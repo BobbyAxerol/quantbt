@@ -54,6 +54,7 @@
     }
   },
   "native": {
+    "build_receipt_sha256": "8fe5e8d8daa75eff09117389d1a2c87716167baef3a26a932537a5f4a0ebbc35",
     "elf_sha256": "2316b2fd2febc29410b93d02d9475d6ea0833f17dda1108b8b57ad66baef682b",
     "wheel_sha256": "b1d07a80ac5c33f5300b557fa2f7ccec2f41734150e5173bd949ec573d6cafda"
   },

@@ -6,7 +6,16 @@
 prior core producer before another build. Reuse the three retained artifacts
 when the core sources, packaging inputs, build dependencies, archive hashes
 and member inventories all match. A change to those inputs calls for a new
-core build. The native artifact still needs current native build provenance.
+core build.
+
+For a local native wheel, `reusable_native_artifact(receipt_path,
+receipt_sha256=...)` checks the saved build receipt, the complete Rust
+source inventory, the interpreter tag, the archive RECORD and the ELF.
+Take the receipt hash from the previously qualified result. For example,
+the Q121 `/124` result records it as `native.build_receipt_sha256`.
+Keep using that wheel for Python-only or documentation changes if the
+check passes. Build a fresh native wheel when the Rust inputs change.
+[Q121 `/124` result](upgrades/q121-16/imported_completed_correction_result.json).
 
 For a local round with byte-identical direct and sdist-built wheels, capture
 `regression_inputs()` before and after the full direct-wheel run. Include
@@ -19,6 +28,11 @@ and verifies imports in a fresh isolated process. The receipt links to the
 full direct-wheel regression and records the rebuilt-wheel smoke separately.
 Run the full rebuilt-wheel regression when the exact inputs differ. Keep
 the source, cold checkpoint and scoped Rust gates for the affected change.
+
+With the Q121 `/124` package and financial test inputs unchanged, the core,
+native and prior 161-case regression checks took about 2.5 seconds total.
+This readback used the retained installed evidence and needed no build or
+install. The prior `/123` wheel was refused because its Rust inputs differ.
 
 On the Q121 `/122` artifacts, the original full rebuilt-wheel run took
 about 7 minutes 14 seconds. The reuse check took about 2 seconds, and the
