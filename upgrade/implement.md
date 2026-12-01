@@ -70737,6 +70737,17 @@ remain open.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-confirmation-checkpoint-127.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-confirmation-checkpoint-127.json)
 
+<a id="ri-full-closure-p12-review-register-127-confirmation-checkpoint"></a>
+**Phase 12 /127 checkpoint delivery register.** Step 58
+verifies 216 requirements, 238 receipts and 1,982 literal
+assertions. The 281-case installed reader is d47f32967ff4.
+The 24 native pairings retain 3871c1afece3.
+All 210 scoped and six unestablished rows retain their decisions.
+The 72 expiry-component findings, broader producer and custody
+gates, original evidence, ten RI-F bindings and 29 signoffs stay
+open. Independent looks remain at zero.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-127-confirmation-checkpoint.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 

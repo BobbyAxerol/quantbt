@@ -7345,6 +7345,62 @@
         "new_financial_executions": 0,
         "cleanup.scratch_roots_remaining": 0
       }
+    },
+    "ri-127-confirmation-checkpoint-bound-source": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p03-confirmation-checkpoint-bound-127.json",
+      "receipt_sha256": "e7e56ae2ebfc66f32a5798e3390a1457c569039823a1fd9db9f953f4a44c5250",
+      "receipt_commit": "0aea6d2784c9ad5933a3794e924789516e8734f3",
+      "source_artifact_pins": {
+        "q121": "abcb43c313f86bd7d692a79f28e33c0c89573784",
+        "full_checkpoint_sha256": "92de9396d328daae36974d7f84ea5080979151bfa98efc23366294ad3a7b11fb"
+      },
+      "path": "Bounded canonical confirmation checkpoint with exact resume",
+      "contract_profile": "Existing confirmation provider and byte limit on the public checkpoint method",
+      "data_role": "Synthetic same-vintage raw and emitted observations",
+      "oracle": "Accept at the exact cap, refuse one byte short, and preserve replay frontier and exact accepted bytes.",
+      "observed": "Sixty cases pass. The 64 KiB path converts 89 emissions, down from 2,048.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "LOCAL_CONFIRMATION_CHECKPOINT_BOUND_PASS",
+        "regression.baseline.failures": 1,
+        "regression.candidate.tests": 60,
+        "regression.exact_cap_verified": true,
+        "regression.one_byte_short_refused": true,
+        "regression.cold_resume_verified": true,
+        "regression.replay_frontier_preserved": true,
+        "benchmark.limited.baseline.converted_emissions": 2048,
+        "benchmark.limited.candidate.converted_emissions": 89,
+        "benchmark.full.candidate.payload.bytes": 1698003,
+        "cleanup.scratch_entries_remaining": 0
+      }
+    },
+    "ri-127-confirmation-checkpoint-bound-installed": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-installed-confirmation-checkpoint-127.json",
+      "receipt_sha256": "ba08be05e63310240ca457d4709b21b33acc29bdf9e327d423062187fd4b4c94",
+      "receipt_commit": "b8c2df6ffc3320381058e78afc1bc4dc3d3f43cb",
+      "source_artifact_pins": {
+        "q121": "abcb43c313f86bd7d692a79f28e33c0c89573784",
+        "candidate": "d47f32967ff4fa6214bb7a3ddc6e3903d0faf9dc",
+        "wheel": "e19412957d73b4c8f3dbb4cc3490f10fa4be7cb3ab0d182505be74440f724d6d"
+      },
+      "path": "Exact installed confirmation checkpoint and joint context",
+      "contract_profile": "One provider module with source and two byte-identical wheels",
+      "data_role": "Scoped public provider replay and hot/cold read-only regression",
+      "oracle": "Carry 277 tests and add four checkpoint and joint context tests with exact node IDs.",
+      "observed": "All three roles pass. The 24 native pairs stay pinned to the preceding exact candidate.",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_CONFIRMATION_CHECKPOINT_INSTALLED_PASS",
+        "reader_cases_per_role": 281,
+        "inherited_cases": 277,
+        "fixture_files": 50,
+        "prior_native_pairings": 24,
+        "raw_opening_scope_closed": true,
+        "refusal_emissions_converted": 89,
+        "new_financial_executions": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch_roots_remaining": 0
+      }
     }
   },
   "requirements": [
@@ -12647,7 +12703,9 @@
       "ri_conformance": "SCOPED",
       "scope_class": "RI_REQUIRED",
       "evidence": [
-        "two-axis-checkpoint"
+        "two-axis-checkpoint",
+        "ri-127-confirmation-checkpoint-bound-source",
+        "ri-127-confirmation-checkpoint-bound-installed"
       ],
       "open_items": {
         "owners": [
@@ -13893,7 +13951,9 @@
         "ri-125-forward-origin-byte-admission-installed",
         "q121-126-ri-installed-cumulative-and-forward",
         "ri-126-response-gather-bound-source",
-        "ri-126-response-gather-bound-installed"
+        "ri-126-response-gather-bound-installed",
+        "ri-127-confirmation-checkpoint-bound-source",
+        "ri-127-confirmation-checkpoint-bound-installed"
       ],
       "open_items": {
         "owners": [
@@ -14176,7 +14236,8 @@
         "ri-125-forward-origin-byte-admission-installed",
         "q121-126-ri-installed-cumulative-and-forward",
         "ri-126-response-gather-bound-installed",
-        "q121-127-ri-installed-position-receipts-and-response"
+        "q121-127-ri-installed-position-receipts-and-response",
+        "ri-127-confirmation-checkpoint-bound-installed"
       ],
       "open_items": {
         "owners": [
