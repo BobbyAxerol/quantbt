@@ -4,7 +4,7 @@ from .financial_actual_clock import require
 _CARRY_OPERATION_BASE = 1 << 62
 
 
-def funding_payment_owners(pages, accounts):
+def funding_payment_owners(pages, accounts, carried=()):
     """Separate original payment events with and without an account operation."""
     if 'carry.funding_payments' not in pages.metadata()['sections']:
         return {}, {}
@@ -25,6 +25,8 @@ def funding_payment_owners(pages, accounts):
             effects.setdefault(identity, set()).add(row['account'])
     posted, unposted = {}, {}
     for identity, payment in payments.items():
+        if identity in carried:
+            continue
         entitlement_id = payment['entitlement']
         entitlement = entitlements.get(entitlement_id)
         require(entitlement is not None and entitlement['paid'] and entitlement['account'] in accounts,
@@ -42,12 +44,15 @@ def funding_payment_owners(pages, accounts):
     return posted, unposted
 
 
-def funding_discharge_clocks(unposted, events):
+def funding_discharge_clocks(unposted, events, carried=()):
     """Use the original exchange dispatch for a payment with no account effect."""
     discharges = []
+    seed = next((row for row in events.values() if row['role'] == 'imported_funding'), None)
     for identity, (owner, entitlement_id) in sorted(unposted.items()):
         event, boundary = events.get(identity), events.get(entitlement_id)
-        require(boundary is not None and boundary['role'] == 'funding_entitlement'
+        if boundary is None and entitlement_id in carried:
+            boundary = seed
+        require(boundary is not None and boundary['role'] in ('funding_entitlement', 'imported_funding')
                 and event is not None and (event['actor'], event['phase'], event['role']) == ('Exchange', 'Scheduled', 'other')
                 and boundary['dispatch_ordinal'] < event['dispatch_ordinal'],
                 'funding discharge lacks its original entitlement and actual exchange dispatch')

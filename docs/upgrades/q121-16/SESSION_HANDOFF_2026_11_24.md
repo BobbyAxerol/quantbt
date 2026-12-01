@@ -1,5 +1,10 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Native funding handoff /143
+
+The /143 pair qualifies the recorded native funding lifecycle and its pending or newly learned revisions through detached and cold restore. General execution and outcome remain open.
+[Report](NATIVE_FUNDING_HANDOFF_REPORT.md) and [result](native_funding_handoff_result.json).
+
 ## Native predeclared atomic corrections /142
 
 The /142 pair qualifies pending recorded atomic groups, multi-order batches, linked futures claim authorizations and cold restore. General execution and outcome remain open.

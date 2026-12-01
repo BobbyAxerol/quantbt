@@ -44,6 +44,12 @@ linked claim-restatement authorizations travel with the batch. The original
 exchange and receipt clocks govern each claim and visible order update.
 Leave all carried rows out of the successor inputs.
 
+The /143 recorded stream transfers audited funding obligations and
+payment revisions through a detached cutoff. Register only new funding
+rows in the successor. The source event and client receipt retain their
+original clocks. A late entitlement at or before the opening timestamp
+needs the original historical position book.
+
 A submitted placement whose original exchange-arrival event is still
 pending can transfer before its first order report. The successor keeps
 the submitted phase, command terms and due time. Its original

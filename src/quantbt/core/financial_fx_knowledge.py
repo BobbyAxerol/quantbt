@@ -9,6 +9,7 @@ from .financial_action_cash import require
 from .financial_actual_clock import generated_spot_dispatch
 from .financial_action_plan import FinancialActionPlanV3
 from .financial_imported_order_receipts import modeled_terminal_authority
+from .financial_imported_funding import funding_inputs
 from .financial_replay import FinancialPrice
 from .order_recorded import recorded_fill_rows
 from .order_risk_observations import validate_recorded_order_risk_continuity
@@ -25,6 +26,7 @@ class FinancialFxKnowledgeV1:
         self.raw={r.operation_id:r for r in component.operations}
         require(len(self.raw)==len(component.operations),'distinct original raw FX operation identities required')
         self.carry={} if component.carry_bundle is None else {e.event_id:e for e in component.carry_bundle.events}
+        self.funding_inputs = funding_inputs(source)
         self.trace={} if source.chronology is None else {r['event_id']:r for r in source.chronology.rows()}
         self.package_orders = frozenset()
         if type(source.segment.binding.plan) is FinancialActionPlanV3:
@@ -99,6 +101,17 @@ class FinancialFxKnowledgeV1:
                 )
             elif currency in predecessor.inherited_quote_witnesses:
                 self.inherited_quote_witnesses[currency] = predecessor.inherited_quote_witnesses[currency]
+
+    def inherit_funding_inputs(self, predecessor):
+        if predecessor.source.segment.funding_handoff_digest is None or not any(
+            row['role'] == 'imported_funding' for row in self.events.values()
+        ):
+            return
+        closing = predecessor.source.segment.binding.executed.request.closing_ns
+        for identity, event in predecessor.funding_inputs.items():
+            if event.available_at > closing:
+                require(self.funding_inputs.setdefault(identity, event) == event,
+                        'inherited funding FX input differs from the original source')
 
     def _quote_dispatch_witness(self, quote):
         if quote.event_id is None and quote.currency in self.inherited_quote_witnesses:
@@ -277,7 +290,7 @@ class FinancialFxKnowledgeV1:
         # Carry funding explicitly records its economic event in correlation_id;
         # source_event_id identifies the derived financial operation instead.
         if root['kind']=='SettledCashflow' and root['channel']=='Funding':
-            event=self.carry.get(root['correlation_id']);row=self.trace.get(root['correlation_id'])
+            event=self.funding_inputs.get(root['correlation_id']);row=self.trace.get(root['correlation_id'])
             node=self.events.get(root['correlation_id'])
             if event is not None and event.kind in ('funding_payment','funding_correction') and node is not None:
                 self._event_identity(node,event)

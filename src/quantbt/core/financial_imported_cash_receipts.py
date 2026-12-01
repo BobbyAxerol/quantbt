@@ -151,12 +151,13 @@ def _declared_funding_owners(source, pages):
     return owners
 
 
-def capture_cash_receipts(pages, roster, events, imported, transfers, posted_funding, fx_source, positions, corrections):
+def capture_cash_receipts(pages, roster, events, imported, transfers, posted_funding, fx_source, positions, corrections,
+                          inherited_funding=()):
     candidates = [row for row in roster if row[3] is None and row[-1] is None]
     if not candidates:
         return ()
     operations, cash = _ledger(pages)
-    funding = {**posted_funding, **_declared_funding_owners(fx_source, pages)}
+    funding = {**dict(inherited_funding), **posted_funding, **_declared_funding_owners(fx_source, pages)}
     pending = []
     for event, cause, _report, _, account, received, _ in candidates:
         inherited = imported.get(event)
@@ -198,7 +199,7 @@ def capture_cash_receipts(pages, roster, events, imported, transfers, posted_fun
     return ordered_product_receipts(pending)
 
 
-def validate_pending_cash_receipts(segment, rows, predecessor, source, predecessor_pages):
+def validate_pending_cash_receipts(segment, rows, predecessor, source, predecessor_pages, inherited_funding=()):
     if not rows:
         require(type(rows) is tuple, 'invalid sealed pending cash receipt roster')
         return
@@ -231,7 +232,7 @@ def validate_pending_cash_receipts(segment, rows, predecessor, source, predecess
             events = {entry['event_id']: entry for entry in source.clock_binding.clock.events()}
             operations, cash = _ledger(segment.pages)
             transfers = transfer_receipt_owners(segment.pages, events, segment.binding.plan.accounts)
-            funding = _declared_funding_owners(source, segment.pages)
+            funding = {**dict(inherited_funding), **_declared_funding_owners(source, segment.pages)}
         origin = events.get(row.source_event)
         require(origin is not None and row.original_event == row.event_id and row.event_id not in events
                 and (origin['actor'], origin['economic_at'], origin['available_at']) ==

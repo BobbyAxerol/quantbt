@@ -54,6 +54,7 @@ def _fx_knowledge(source, predecessor):
     if type(source.segment.binding.plan) is FinancialActionPlanV6:
         if predecessor is not None:
             knowledge.inherit_quote_witnesses(predecessor)
+            knowledge.inherit_funding_inputs(predecessor)
         knowledge.continue_source_authority(predecessor)
     return knowledge
 

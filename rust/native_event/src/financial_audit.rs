@@ -165,6 +165,14 @@ impl FinancialAuditOutputV1 {
         Some(pyo3::types::PyBytes::new(py, &clock.correction_handoff.as_ref()?.encode()?))
     }
 
+    pub(crate) fn funding_handoff_v1<'py>(&self, py: Python<'py>)
+        -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<(u64, u32)>)> {
+        let clock = self.observed.clock.as_ref()?.as_ref().ok()?;
+        if !clock.complete_owner || self.request_status != "COMPLETE" { return None; }
+        let handoff = clock.funding_handoff.as_ref()?;
+        Some((pyo3::types::PyBytes::new(py, &handoff.encode()?), handoff.scheduled_owners()?))
+    }
+
     pub(crate) fn terminal_correction_orders_v1<'py>(&self, py: Python<'py>)
         -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<u64>)> {
         let clock = self.observed.clock.as_ref()?.as_ref().ok()?;

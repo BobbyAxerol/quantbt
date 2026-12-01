@@ -28,6 +28,12 @@ pub fn validate_imported_opening_frontier<'a>(
             CarryActionV1::Order(OrderActionV1::ConfigureRiskObservationsV2(valuation))
                 if event.economic_at == opening_at && event.available_at == opening_at
                     && event.received_at == opening_at && valuation.as_of == opening_at => {},
+            CarryActionV1::ImportFundingV1(_)
+                if event.event_id == super::IMPORTED_FUNDING_SETUP_ID
+                    && event.available_at == opening_at => {},
+            CarryActionV1::FundingEntitlement { .. } if event.economic_at <= opening_at => {
+                return Err(FinancialErrorV1::InvalidInput("late funding entitlement requires original position history"));
+            }
             CarryActionV1::Order(OrderActionV1::ObservedReport { operation: Some(operation), .. }) => {
                 validate_owned_timestamp(opening_at, event.available_at)?;
                 validate_owned_timestamp(opening_at, operation.available_at)?;

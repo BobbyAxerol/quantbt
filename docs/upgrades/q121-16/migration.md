@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native funding handoff /143
+
+Use paired /143 core and native wheels for detached recorded funding. Omit funding rows already registered and carried by the prefix. A newly learned correction can reference the original payment in the sealed funding state. Retain the original source identities and availability and receipt times.
+[Report](NATIVE_FUNDING_HANDOFF_REPORT.md) and [result](native_funding_handoff_result.json).
+
 ## Native predeclared atomic corrections /142
 
 Use paired /142 core and native wheels for registered atomic corrections across a recorded owner cutoff. Omit carried groups, batches and their already registered linked authorizations from the successor request. Keep the original recorded risk/profile and provide only new inputs.

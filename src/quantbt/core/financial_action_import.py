@@ -61,7 +61,8 @@ class FinancialActionImportV1:
         if self.history.segments[-1].boundary_obligations(product_claims=bool(self.product_claims()),
                                                          product_receipts=bool(self.product_receipts() or self.cash_receipts()
                                                                                or self.terminal_order_receipts()),
-                                                         working_orders=bool(self.working_order_ids())):
+                                                         working_orders=bool(self.working_order_ids()),
+                                                         funding=self.funding_handoff() is not None):
             raise OutcomeUnavailable('unrestored order/carry authority at action history boundary; use full-state durable restore')
         return predecessor_fx
 
@@ -70,6 +71,9 @@ class FinancialActionImportV1:
 
     def cash_receipts(self):
         return self.receipts.rows[-1][1].cash_payments
+
+    def funding_handoff(self):
+        return self.receipts.rows[-1][1].funding_handoff
 
     def position_receipts(self):
         return tuple((row.event_id, row.account, *row.position)
@@ -355,6 +359,13 @@ def _native_imported_owner_boundary_v12(before, request, prefix):
                 prefix.requires_cumulative_order_history(), prefix.position_receipts())
     return (opening, tuple(profiles.values()), tuple(sorted(closed)), fx, prefix.product_claims(),
             tuple(row.wire() for row in products), (), None, None), None, False, False, ()
+
+
+def _native_imported_funding_boundary_v1(before, prefix):
+    require(type(prefix) is FinancialActionImportV1 and prefix.identity == before.action_import_identity(),
+            'native funding boundary requires its sealed predecessor')
+    funding = prefix.funding_handoff()
+    return funding.body if funding is not None else None
 
 
 def _native_imported_owner_boundary_v13(before, request, prefix):

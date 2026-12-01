@@ -93,6 +93,9 @@ class NativeFinancialStreamSessionV2:
             if imported_action_prefix.correction_history() is not None:
                 from ..core.financial_imported_order_receipts import CORRECTION_CAPABILITY
                 import_capabilities=(*import_capabilities,CORRECTION_CAPABILITY)
+            if imported_action_prefix.funding_handoff() is not None:
+                from ..core.financial_imported_funding import CAPABILITY as FUNDING_CAPABILITY
+                import_capabilities=(*import_capabilities,FUNDING_CAPABILITY)
             if imported_action_prefix.requires_completed_correction_history():
                 from ..core.financial_imported_order_receipts import COMPLETED_CORRECTION_CAPABILITY
                 import_capabilities=(*import_capabilities,COMPLETED_CORRECTION_CAPABILITY)

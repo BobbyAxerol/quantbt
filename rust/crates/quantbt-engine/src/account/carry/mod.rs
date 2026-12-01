@@ -24,6 +24,8 @@ mod imported_correction;
 pub use imported_correction::{IMPORTED_CORRECTION_SETUP_ID, ImportedCorrectionHandoffV1};
 mod imported_fx_boundary;
 pub use imported_fx_boundary::ImportedFxBoundaryV1;
+mod imported_funding;
+pub use imported_funding::{IMPORTED_FUNDING_SETUP_ID, ImportedFundingHandoffV1};
 mod imported_opening_frontier;
 pub use imported_opening_frontier::validate_imported_opening_frontier;
 mod stream_checkpoint;

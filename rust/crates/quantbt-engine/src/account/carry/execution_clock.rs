@@ -60,6 +60,7 @@ pub struct FinancialExecutionClockV2 {
     pub modeled_working_order_handoff: Option<ModeledWorkingOrderHandoffV1>,
     pub terminal_correction_orders: Option<WorkingOrderHandoffV1>,
     pub correction_handoff: Option<ImportedCorrectionHandoffV1>,
+    pub funding_handoff: Option<ImportedFundingHandoffV1>,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -202,6 +203,7 @@ impl CarrySessionV1 {
                     Some(CarryActionV1::Order(OrderActionV1::ObservedReport { .. }
                         | OrderActionV1::ObservedCorrectionGroup(_)
                         | OrderActionV1::ObservedCorrectionBatch(_))) => "recorded_report",
+                    Some(CarryActionV1::ImportFundingV1(_)) => "imported_funding",
                     Some(CarryActionV1::Order(_)) => "order",
                     _ => "other",
                 }};
@@ -294,11 +296,13 @@ impl CarrySessionV1 {
             .and_then(|rows| self.capture_order_handoff(observed_at, remaining - rows.len(), true, false));
         let correction_handoff = working_order_handoff.as_ref().or(terminal_correction_orders.as_ref())
             .and_then(|_| self.capture_correction_handoff(remaining));
+        let funding_handoff = action_receipts.as_ref().filter(|_| capture == ReceiptCapture::RecordedStream)
+            .and_then(|rows| self.capture_funding_handoff(observed_at, remaining - rows.len()));
         Ok(Some(FinancialExecutionClockV2 { account_owner:self.account.owner,
             account_generation:self.account.generation,last_committed_operation:self.account.last_committed,
             last_available_at:self.account.last_available_at,observed_at,registered_events:registered,
             pending_events:self.clock.pending_len(),complete_owner:!self.poisoned && !self.account.poisoned(),
             root_mapping_complete,events,roots,action_receipts,terminal_order_feedback,working_order_handoff,modeled_working_order_handoff,
-            terminal_correction_orders,correction_handoff }))
+            terminal_correction_orders,correction_handoff,funding_handoff }))
     }
 }

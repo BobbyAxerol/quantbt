@@ -17,6 +17,9 @@ from .financial_imported_cash_receipts import (
 from .financial_imported_order_receipts import (
     TerminalOrderFeedback, match_imported_order_receipts, read_order_feedback, validate_pending_order_receipts,
 )
+from .financial_imported_funding import (
+    FundingHandoff, imported_entitlement_ids, imported_payment_ids, read_funding_handoff, verify_funding_handoff,
+)
 from .financial_outcome_pages import _cell, _encode
 from .outcome_source import OutcomeUnavailable
 
@@ -49,10 +52,13 @@ class ActionReceipts:
     product_payments: tuple = ()
     cash_payments: tuple = ()
     terminal_order_feedback: TerminalOrderFeedback | None = None
+    funding_handoff: FundingHandoff | None = None
 
     def __setstate__(self, state):
         if len(state) in (5, 6, 7, 8):  # Older sealed prefixes omit optional sidecars.
             state = (*state, *((),) * (8 - len(state)), None)
+        if len(state) == 9:
+            state = (*state, None)
         for member, value in zip(fields(self), state, strict=True):
             object.__setattr__(self, member.name, value)
 
@@ -65,6 +71,9 @@ class ActionReceipts:
             events = dict.fromkeys(event for event, _, account in self.terminal_order_feedback.scheduled
                                    if account in accounts)
             pending.extend(f'order:pending-event:{event}' for event in events)
+        if self.funding_handoff is not None:
+            pending.extend(f'funding:pending-event:{event}' for event, owner in self.funding_handoff.scheduled
+                           if owner in accounts)
         terminal = max(((at, sequence) for account, at, sequence in self.terminal if account in accounts), default=None)
         if self.exit_accounts.isdisjoint(accounts):
             pending.append('orders:no-received-monetary-exit')
@@ -80,6 +89,8 @@ class ActionReceipts:
             payload.append({'cash_payments': [row.wire() for row in self.cash_payments]})
         if self.terminal_order_feedback is not None:
             payload.append({'terminal_order_feedback': self.terminal_order_feedback.history_payload()})
+        if self.funding_handoff is not None:
+            payload.append({'funding_handoff_v1': self.funding_handoff.digest()})
         return payload
 
 
@@ -109,7 +120,7 @@ def imported_receipts(metadata, segments):
     require(type(prefix) is ImportedActionReceiptsV1 and len(prefix.rows) == len(segments)
             and prefix.identity == prefix._digest(), 'invalid imported native receipt history')
     predecessor_products = predecessor_cash = ()
-    previous_orders = None
+    previous_orders = previous_funding = None
     sources = metadata.get(FX_PREFIX_KEY)
     for index, (segment, (identity, receipts)) in enumerate(zip(segments, prefix.rows, strict=True)):
         require(segment.identity == identity, 'receipt history differs from the original account segment')
@@ -130,6 +141,10 @@ def imported_receipts(metadata, segments):
         frontier, = segment.pages.rows('carry.frontier')
         terminal_orders = receipts.terminal_order_feedback
         scheduled = {row[0] for row in terminal_orders.scheduled} if terminal_orders is not None else set()
+        funding = receipts.funding_handoff
+        funding_scheduled = {row[0] for row in funding.scheduled} if funding is not None else set()
+        require(scheduled.isdisjoint(funding_scheduled), 'order and funding schedules share an event identity')
+        scheduled.update(funding_scheduled)
         pending = len({event for _, events in receipts.pending for event in events}) + receipts.unknown_pending
         pending += len(scheduled)
         require(receipts.exit_accounts <= terminal and pending == frontier['pending_events'],
@@ -137,7 +152,9 @@ def imported_receipts(metadata, segments):
         source = sources[index] if type(sources) is tuple and len(sources) == len(segments) else None
         validate_pending_product_receipts(segment, receipts.product_payments, predecessor_products, source)
         validate_pending_cash_receipts(segment, receipts.cash_payments, predecessor_cash, source,
-                                       (earlier.pages for earlier in segments[:index]))
+                                       (earlier.pages for earlier in segments[:index]),
+                                       () if previous_funding is None else previous_funding.scheduled)
+        verify_funding_handoff(segment, funding, previous_funding, source)
         order_ids = set(validate_pending_order_receipts(segment, terminal_orders, previous_orders, source))
         product_ids = {(row.account, row.event_id) for row in receipts.product_payments}
         cash_ids = {(owner, row.event_id) for row in receipts.cash_payments for owner in row.affected}
@@ -152,6 +169,7 @@ def imported_receipts(metadata, segments):
             raise OutcomeUnavailable('unrestored client receipt authority at action history boundary; use full-state durable restore')
         predecessor_products, predecessor_cash = receipts.product_payments, receipts.cash_payments
         previous_orders = terminal_orders
+        previous_funding = funding
     return prefix
 
 
@@ -164,7 +182,10 @@ def qualified_imported_receipts(metadata, segments):
     sources = metadata.get(FX_PREFIX_KEY)
     qualified = []
     for index, (segment, (_, receipts)) in enumerate(zip(segments, prefix.rows, strict=True)):
-        _, unposted = funding_payment_owners(segment.pages, segment.binding.plan.accounts)
+        previous = prefix.rows[index-1][1].funding_handoff if index else None
+        prior_pages = segments[index-1].pages if index else None
+        _, unposted = funding_payment_owners(segment.pages, segment.binding.plan.accounts,
+                                             imported_payment_ids(previous, prior_pages))
         discharges = receipts.funding_discharges
         if discharges:
             opening = segment.binding.executed.request.opening_ns
@@ -184,7 +205,7 @@ def qualified_imported_receipts(metadata, segments):
             require(source.segment == segment, 'funding discharge clock belongs to a different prior owner')
             clock = source.clock_binding.clock
             events = {row['event_id']: row for row in clock.events()}
-            discharges = funding_discharge_clocks(unposted, events)
+            discharges = funding_discharge_clocks(unposted, events, imported_entitlement_ids(previous, prior_pages))
             identity = sha256(_encode([receipts.identity, clock.identity, discharges])).hexdigest()
             receipts = replace(receipts, identity=identity, funding_discharges=discharges,
                 terminal=terminal_with_funding_discharges(receipts.terminal, discharges))
@@ -206,7 +227,7 @@ def combine_action_receipts(segments):
     return ActionReceipts(sha256(_encode([r.history_payload() for r in segments])).hexdigest(),
         last.pending, tuple((a, *value) for a, value in sorted(terminal.items())),
         frozenset().union(*(r.exit_accounts for r in segments)), last.unknown_pending,
-        terminal_order_feedback=last.terminal_order_feedback)
+        terminal_order_feedback=last.terminal_order_feedback, funding_handoff=last.funding_handoff)
 
 
 def _recorded_roots(pages, clock, detached=None):
@@ -477,7 +498,13 @@ def collect_action_receipts(result, executed, pages, accounts):
     retirements, retirement_causes = _product_order_retirements(orders, pages)
     pending = {account: [] for account in accounts}
     transfers = transfer_receipt_owners(pages, events, pending)
-    posted_funding, unposted_funding = funding_payment_owners(pages, pending)
+    prior_funding = prior.funding_handoff if prior else None
+    prior_pages = predecessors[-1] if predecessors else None
+    if prior_funding is not None:
+        require(any(row['role'] == 'imported_funding' for row in events.values()),
+                'inherited funding lacks its native opening dispatch')
+    posted_funding, unposted_funding = funding_payment_owners(
+        pages, pending, imported_payment_ids(prior_funding, prior_pages))
     imported = match_imported_receipts(rows, events, prior.product_payments if prior else (),
                                        prior.cash_payments if prior else (), terminal=prior_orders is not None,
                                        working=prior_orders is not None and prior_orders.retains_order_history())
@@ -573,6 +600,12 @@ def collect_action_receipts(result, executed, pages, accounts):
     pending_events = {event for events in pending.values() for event in events}
     if packet is not None:
         pending_events.update(row[0] for row in packet[3])
+    funding_handoff = read_funding_handoff(result.native)
+    if funding_handoff is not None:
+        scheduled = dict(funding_handoff.scheduled)
+        require(pending_events.isdisjoint(scheduled) and scheduled.keys().isdisjoint(events)
+                and set(scheduled.values()) <= set(accounts), 'invalid pending funding owners or dispatch state')
+        pending_events.update(scheduled)
     unknown_pending = header['pending_events'] - len(pending_events)
     require(unknown_pending >= 0 and reader() == roster, 'action receipt roster changed or exceeds the pending frontier')
     authority = [clock.identity, roster]
@@ -580,7 +613,8 @@ def collect_action_receipts(result, executed, pages, accounts):
         authority.append(['raw_position_exit_v1', sorted(direct_exits.items())])
     if transfers:
         authority.append(['raw_transfer_receipt_owners_v1', sorted(transfers.items())])
-    discharges = funding_discharge_clocks(unposted_funding, events)
+    discharges = funding_discharge_clocks(
+        unposted_funding, events, imported_entitlement_ids(prior_funding, prior_pages))
     if discharges:
         authority.append(['unposted_funding_discharge_v1', [(identity, (account, at, dispatch))
                           for identity, account, at, dispatch in discharges]])
@@ -588,7 +622,8 @@ def collect_action_receipts(result, executed, pages, accounts):
     product_payments = capture_product_receipts(result.native, pages, rows, events, imported)
     from .financial_action_fx import FX_KEY
     cash_payments = capture_cash_receipts(pages, rows, events, imported, transfers, posted_funding,
-                                         result.metadata.get(FX_KEY), positions, corrections)
+                                         result.metadata.get(FX_KEY), positions, corrections,
+                                         () if prior_funding is None else prior_funding.scheduled)
     terminal_orders = None
     if packet is not None:
         body, order_feedback, working, scheduled, correction = packet
@@ -600,8 +635,10 @@ def collect_action_receipts(result, executed, pages, accounts):
         authority.append(['pending_product_payments_v1', [row.wire() for row in product_payments]])
     if cash_payments:
         authority.append(['pending_cash_payments_v1', [row.wire() for row in cash_payments]])
+    if funding_handoff is not None:
+        authority.append(['funding_handoff_v1', funding_handoff.digest()])
     return ActionReceipts(sha256(_encode(authority)).hexdigest(),
                           tuple((a, tuple(events)) for a, events in sorted(pending.items())),
                           terminal_with_funding_discharges(terminal, discharges) if discharges else terminal,
                           frozenset(received_exits), unknown_pending, discharges, product_payments, cash_payments,
-                          terminal_orders)
+                          terminal_orders, funding_handoff)

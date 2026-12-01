@@ -926,3 +926,9 @@ R1, R2, R2B, R3, R4, R5, R8 and R10 advance for native recorded single reports, 
 
 R1, R2, R2B, R3, R4, R5, R6, R7, R8 and R10 advance for pending recorded atomic corrections and the tested individual and joint futures-claim revisions, paid funding, FX and hedged positions. General qualification remains open.
 [Report](NATIVE_PREDECLARED_ATOMIC_CORRECTIONS_REPORT.md) and [result](native_predeclared_atomic_corrections_result.json).
+
+
+### Native funding handoff /143
+
+R1, R2, R2B, R3, R4, R5, R6, R8 and R10 advance for carried funding entitlements and payment revisions, real and rounded-zero receipts, and actual foreign funding FX. General qualification remains open.
+[Report](NATIVE_FUNDING_HANDOFF_REPORT.md) and [result](native_funding_handoff_result.json).

@@ -1,5 +1,10 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native funding handoff /143
+
+Rust V6 carries native funding entitlements, payment revisions and registered future funding through audited recorded owners. Both margin laws preserve cash, receipt timing and the tested foreign cost.
+[Report](NATIVE_FUNDING_HANDOFF_REPORT.md) and [result](native_funding_handoff_result.json).
+
 ## Native predeclared atomic corrections /142
 
 Rust V6 carries registered atomic recorded corrections and linked futures claim authority. Both margin laws preserve grouped cash and receipt timing, including the tested hedged FX case.
