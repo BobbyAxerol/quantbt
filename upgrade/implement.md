@@ -71672,6 +71672,19 @@ gap dispositions. RI proceeds to installed qualification on /138.
 [Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-138.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-138.json)
 
+<a id="ri-full-closure-p12-installed-native-pending-arrival-138"></a>
+**Phase 12 /138 installed pending-arrival ingress.** Steps 56–57 qualify
+`c71a138e5adf` on Q121 `fac95c0`. All 833 Python and packaging inputs,
+831 wheel members and 53 reader fixtures match /137. The unchanged
+285-case reader rosters are carried in all three roles. Both sealed
+core wheels run fresh with the /138 ELF. The 42 prior dispositions
+retain exact input proofs. The 44-pair matrix records 132 bare expiry
+findings, including 12 on /138 and its predecessor. Q121 owns the
+producer authority gate, RI the consumer rerun. Cleanup rehashes 102
+inputs and reclaims 89,276,416 tmpfs bytes with zero scratch.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-native-pending-arrival-138.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-native-pending-arrival-138.json)
+
 **Phase 1 parallel handoff refresh.** Compared commit messages, working
 diffs, detailed guides and unified plans at Q121 `/137` `fb8e8ba`, RI
 `7bc2420` and OMA `0431672`. Q121 and RI have zero textual conflicts.
