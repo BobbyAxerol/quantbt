@@ -71942,6 +71942,22 @@ independent looks.
 [Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json) ·
 [Parallel handoff and prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
 
+<a id="ri-full-closure-p12-oma-venue-policy-source-overlap-140"></a>
+**Phase 12 OMA venue policy source overlap on /140.** Step 56
+compares detached OMA `b614801`, Q121 `f7544eb` and RI `fde0189`.
+The 37-path successor edits ten shared Q121 paths, including five
+newly shared paths. All ten merge textually in memory. Existing
+integration conflicts elsewhere retain their disposition. The
+combined margin and quota change adds maintenance ingress and
+risk observation to the quota-only overlap. Cross-file obligations
+include venue capability, order and quota restore, actual debt,
+risk basis, signed cash and RI/APF cutoff. Q121 owns the financial
+authorities. OMA owns profile and oracle. RI owns evidence readback.
+This source-only checkpoint leaves installed successor, final
+composition and owner signoff open and creates zero scratch.
+[Overlap report](../docs/upgrades/ri/ri-full-closure-p12-oma-venue-policy-source-overlap-140.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-venue-policy-source-overlap-140.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
