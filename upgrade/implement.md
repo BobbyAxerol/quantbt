@@ -71598,6 +71598,17 @@ clean, with 74 rehashed inputs and zero scratch.
 [Owner verification](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-placement-137.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-placement-137.json)
 
+**Phase 1 parallel handoff refresh.** Compared commit messages, working
+diffs, detailed guides and unified plans at Q121 `/137` `fb8e8ba`, RI
+`7bc2420` and OMA `0431672`. Q121 and RI have zero textual conflicts.
+Q121 and OMA have ten source conflict hunks across eight files. RI and
+OMA overlap in the plan and `.gitattributes`. An in-memory section preview
+preserves all 427 unique explicit plan anchors. The handoff records shared
+symbols, conflict resolution order and affected tests. Existing OMA scope
+resumes under its branch and its separately pinned candidate `e1842fa`.
+A distinct producer-based upgrade may propose `/137` with owner approval.
+[Parallel handoff and session prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
