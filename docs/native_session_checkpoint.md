@@ -44,6 +44,11 @@ linked claim-restatement authorizations travel with the batch. The original
 exchange and receipt clocks govern each claim and visible order update.
 Leave all carried rows out of the successor inputs.
 
+When an expiry claim remains open, the /147 core retains the prior native
+terminal cumulative journal for authorized corrections learned after the
+cutoff. The original claim and pending client receipts remain part of the
+detached history while the existing matcher checks each authorization.
+
 The /146 recorded stream can retain a complete native futures book
 at an unpriced maturity boundary with the official fixing. After
 booking it carries the original position and reserve effects through

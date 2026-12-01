@@ -1,5 +1,10 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Native futures expiry correction /147
+
+The /147 core reuses the /146 native wheel and joins the terminal order and correction journals for open expiry claims that can receive later authorized revisions.
+[Report](NATIVE_EXPIRY_CORRECTION_REPORT.md) and [result](native_expiry_correction_result.json).
+
 ## Native futures expiry boundaries /146
 
 The /146 exact pair qualifies both detachment boundaries at delayed linear futures expiry. Original price availability, claim, released reserve and client clocks remain distinct.

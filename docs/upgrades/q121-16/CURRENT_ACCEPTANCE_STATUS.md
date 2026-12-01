@@ -1,5 +1,10 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Native futures expiry correction /147
+
+Recorded V6 futures expiry with open claims now composes with later authorized corrections across detached native owners. The result retains original cumulative fills, partial payments, funding and actual FX.
+[Report](NATIVE_EXPIRY_CORRECTION_REPORT.md) and [result](native_expiry_correction_result.json).
+
 ## Native futures expiry boundaries /146
 
 Native V6 recorded streams can carry a matured unpriced futures book with its official fixing or an already booked expiry with original client receipts.

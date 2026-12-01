@@ -620,7 +620,7 @@ def collect_action_receipts(result, executed, pages, accounts):
     require(seen_funding == posted_funding.keys(), 'native funding payment has no actual account receipt')
     require(delivered_account_reports == orders.delivered_account_report_count,
             'actual receipt delivery count differs from native order/account output')
-    packet = read_order_feedback(result, executed.request, rows)
+    packet = read_order_feedback(result, executed.request, pages, rows)
     pending_events = {event for events in pending.values() for event in events}
     if packet is not None:
         pending_events.update(row[0] for row in packet[3])

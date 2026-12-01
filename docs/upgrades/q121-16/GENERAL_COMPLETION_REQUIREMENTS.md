@@ -950,3 +950,9 @@ R1, R2, R2B, R3, R4, R5, R8 and R10 advance for live recorded linear futures, of
 
 R1, R2, R2B, R3, R4, R5, R8 and R10 advance through due-unbooked and booked-unreceived linear futures expiry, preserving native journals, reserve releases, and client knowledge. General qualification remains open.
 [Report](NATIVE_EXPIRY_BOUNDARY_REPORT.md) and [result](native_expiry_boundary_result.json).
+
+
+### Native futures expiry correction /147
+
+R1, R2, R2B, R3, R4, R5, R6, R7, R8 and R10 advance through recorded cumulative corrections learned after futures expiry, already paid and pending claims, client knowledge and actual FX. General qualification remains open.
+[Report](NATIVE_EXPIRY_CORRECTION_REPORT.md) and [result](native_expiry_correction_result.json).

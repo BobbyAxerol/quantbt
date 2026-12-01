@@ -189,7 +189,7 @@ def capture_action_segment(result, *, context=None):
         product = read_product_lifecycle(result.native)
         if product is not None:
             product_digest = product.digest()
-        packet = read_order_feedback(result, binding.executed.request)
+        packet = read_order_feedback(result, binding.executed.request, pages)
         if packet is not None:
             digest = feedback_digest(*packet)
             working = packet[2]

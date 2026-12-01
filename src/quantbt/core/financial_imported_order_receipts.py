@@ -3,6 +3,7 @@ from dataclasses import dataclass, fields
 from hashlib import sha256
 
 from .financial_actual_clock import require
+from .financial_imported_product_claims import has_outstanding_product_claims
 from .financial_outcome_pages import _encode
 from .outcome_source import OutcomeUnavailable
 
@@ -27,14 +28,18 @@ def feedback_digest(body, pending, working=(), scheduled=(), correction=None):
 
 
 def modeled_terminal_authority(request):
-    return _modeled_authority(request, MODELED_TERMINAL_CAPABILITY)
+    return _stream_transport_authority(request, MODELED_TERMINAL_CAPABILITY)
 
 
 def modeled_working_authority(request):
-    return _modeled_authority(request, MODELED_WORKING_CAPABILITY)
+    return _stream_transport_authority(request, MODELED_WORKING_CAPABILITY)
 
 
-def _modeled_authority(request, capability):
+def cumulative_order_authority(request):
+    return _stream_transport_authority(request, CUMULATIVE_CAPABILITY)
+
+
+def _stream_transport_authority(request, capability):
     from .financial_stream_binding import FinancialStreamRequestBindingV2
 
     return (type(request) is FinancialStreamRequestBindingV2
@@ -120,7 +125,7 @@ def _matches_recorded_owners(actual, expected):
                                   and all((order, None) in expected for order, _ in actual))
 
 
-def read_order_feedback(result, request, roster=None):
+def read_order_feedback(result, request, pages, roster=None):
     native = result.native
     reader = getattr(native, 'financial_working_order_handoff_v1', None)
     packet = reader() if callable(reader) else None
@@ -128,9 +133,14 @@ def read_order_feedback(result, request, roster=None):
     correction = None
     if packet is None:
         from .financial_stream_binding import FinancialStreamRequestBindingV2
-        context = request._root().context()[0] if type(request) is FinancialStreamRequestBindingV2 else result.metadata
+        stream = type(request) is FinancialStreamRequestBindingV2
+        context = request._root().context()[0] if stream else result.metadata
+        # An outstanding expiry claim can be revised after the root request.
+        # Receipt-only handoffs retain their independent order profile.
         terminal_history = (native.order_execution.report_mode != 'Cumulative'
-                            or CUMULATIVE_CAPABILITY in context.get('financial_transport_capabilities', ()))
+                            or CUMULATIVE_CAPABILITY in context.get('financial_transport_capabilities', ())
+                            or stream and context.get('order_execution_source') == 'recorded_reports'
+                            and has_outstanding_product_claims(pages))
         if terminal_history and callable(correction_reader):
             reader = getattr(native, 'financial_terminal_correction_orders_v1', None)
             packet = reader() if callable(reader) else None

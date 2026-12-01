@@ -8,6 +8,10 @@ _CLAIMS = 'carry.products.claims'
 _FIELDS = ('account', 'instrument', 'currency', 'remaining', 'amount', 'earliest_payment', 'revision')
 
 
+def has_outstanding_product_claims(pages):
+    return _CLAIMS in pages.metadata()['sections'] and any(row['remaining'] for row in pages.rows(_CLAIMS))
+
+
 def imported_product_claims(pages, *, include_settled=False):
     if _CLAIMS not in pages.metadata()['sections']:
         return ()
@@ -39,17 +43,21 @@ def validate_product_claim_transition(prior, segment, *, detached=None, predeces
     inherited = imported_product_claims(prior, include_settled=bool(detached))
     if not inherited:
         return False
-    request = segment.binding.executed.request
-    root_import = getattr(request, 'action_import_identity', None)
-    require(callable(root_import) and root_import() is not None,
-            'outstanding product claims require a sealed native stream handoff')
     pages = segment.pages
-    require(_CLAIMS in pages.metadata()['sections'], 'imported native product claim rows are missing')
-    terminal = {row['claim_id']: row for row in pages.rows(_CLAIMS)}
+    has_claims = _CLAIMS in pages.metadata()['sections']
+    terminal = {row['claim_id']: row for row in pages.rows(_CLAIMS)} if has_claims else {}
     revisions = defaultdict(list)
     for row in pages.rows('account.operations'):
         if row['parent_row'] is None and row['kind'] == 'ModeledSettlementRevisionV3':
             revisions[row['settlement_id']].append(row)
+    inherited = tuple(row for row in inherited if row[4] or row[0] in terminal or row[0] in revisions)
+    if not inherited:
+        return False
+    request = segment.binding.executed.request
+    root_import = getattr(request, 'action_import_identity', None)
+    require(callable(root_import) and root_import() is not None,
+            'outstanding product claims require a sealed native stream handoff')
+    require(has_claims, 'imported native product claim rows are missing')
     for identity, owner, instrument, currency, initial, total, due, revision in inherited:
         for change in revisions.get(identity, ()):
             link = (detached or {}).get(change['causation_id'])

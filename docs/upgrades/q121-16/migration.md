@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native futures expiry correction /147
+
+Pair the /147 core with the exact /146 native wheel for tested terminal cumulative futures correction with open expiry claims. Supply each revision and its original authorization through the existing recorded V6 stream.
+[Report](NATIVE_EXPIRY_CORRECTION_REPORT.md) and [result](native_expiry_correction_result.json).
+
 ## Native futures expiry boundaries /146
 
 Use paired /146 wheels to carry audited native expiry state. Attach the original before-bound inputs using the existing FX view. A state-only prefix keeps NAV unavailable. Carry the original settlement or expiry receipt through the corresponding cutoff.

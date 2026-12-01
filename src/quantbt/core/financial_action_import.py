@@ -12,7 +12,8 @@ from .financial_fx_source import FinancialActionFxSourceV1
 from .financial_imported_product_claims import imported_product_claims
 from .financial_imported_cash_receipts import ordered_product_receipts, unified_receipt_wire
 from .financial_imported_order_receipts import (
-    MODELED_TERMINAL_CAPABILITY, MODELED_WORKING_CAPABILITY, modeled_terminal_authority, modeled_working_authority,
+    MODELED_TERMINAL_CAPABILITY, MODELED_WORKING_CAPABILITY, cumulative_order_authority,
+    modeled_terminal_authority, modeled_working_authority,
 )
 from .financial_outcome_pages import _encode
 from .financial_outcome_source import validate_financial_units
@@ -135,8 +136,14 @@ class FinancialActionImportV1:
         return orders is not None and bool(orders.working or orders.scheduled) and modeled_working_authority(request)
 
     def product_claims(self):
-        rows = imported_product_claims(self.history.segments[-1].pages,
-                                       include_settled=self.correction_history() is not None)
+        prior = self.history.segments[-1]
+        feedback = self.terminal_order_receipts()
+        include_settled = feedback is not None and feedback.correction is not None
+        if (include_settled and not (feedback.working or feedback.scheduled)
+                and self.fx_sources is not None and self.requires_cumulative_order_history()):
+            # Retaining a terminal journal by default only restores outstanding claims.
+            include_settled = cumulative_order_authority(prior.binding.executed.request)
+        rows = imported_product_claims(prior.pages, include_settled=include_settled)
         if rows:
             remaining = {row[0]: row[4] for row in rows}
             expected = {(claim, account, instrument, currency) for claim, account, instrument, currency, *_ in rows}
