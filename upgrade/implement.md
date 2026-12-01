@@ -71584,6 +71584,20 @@ cleanup evidence is preserved, with no lane scratch.
 [Source report](../docs/upgrades/ri/ri-full-closure-p09-dossier-report-stream-137.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-dossier-report-stream-137.json)
 
+<a id="ri-full-closure-p01-handoff-modeled-placement-137"></a>
+**Phase 1 /137 modeled dispatched placement handoff.** Steps 1–5
+verify Q121 `fb8e8ba` after `48eab26`. The 71-entry seal has
+two changed Rust paths, a new native ELF and exact /136 core
+artifacts. The owner records 31 focused cases, 655 installed
+cases and four cold restores. RI authenticates all four literal
+checkpoint digests. The accepted partial IOC books one lot
+before the distinct client receipt. The rejection retains cash
+without a fill. Q121 owns placement and restore. RI owns the
+consumer and custody reruns. The shared plan preview stays
+clean, with 74 rehashed inputs and zero scratch.
+[Owner verification](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-placement-137.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-placement-137.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
