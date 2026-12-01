@@ -70364,6 +70364,18 @@ observed tmpfs bytes and leaves zero scratch.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-detached-correction-123.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-detached-correction-123.json)
 
+**Phase 12 /123 delivery register.** Step 58 verifies
+216 requirements, 219 receipts and 1,742 assertions. Scoped evidence
+records the attested producer handoff, custody and exact installed
+correction readback. The current reader and native candidate is
+125e107d7c12. All 210 scoped and six unestablished
+dispositions keep their status.
+
+The Q121 expiry-component gate retains 48 authority failures, and
+15,988 missing originals, three changed originals, ten RI-F bindings
+and 29 final signoffs remain open. Independent looks remain at zero.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-123-detached-correction.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
