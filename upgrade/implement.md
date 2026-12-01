@@ -71389,6 +71389,21 @@ recovery stays with the custodians.
 [Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-135.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-135.json)
 
+<a id="ri-full-closure-p06-q121-reactive-capture-lineage-readback-135"></a>
+**Phase 6 Q121 captured Mode 4 source-to-native lineage.** Steps
+26, 29 and 30 audit the existing Q121 publication `ee857de`.
+Of six fixed public calls and 96 transport completions, the three
+capture-on calls expose 48 source spans and 72 physical participant
+links through exact request fingerprints. These carry 60 completed
+and 12 failed participants. The 48 cache hits reference source tasks
+and incur no new account start. Scalar IS retains 12 trial labels.
+The common-bank effective schema, objective and terminal verdict
+join remains with WFO/RI-06. Full-horizon registered policy and
+label maturity remain open. Cleanup rechecks 331 pins with zero
+scratch or new executions.
+[Capture lineage report](../docs/upgrades/ri/ri-full-closure-p06-q121-reactive-capture-lineage-readback-135.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p06-q121-reactive-capture-lineage-readback-135.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
