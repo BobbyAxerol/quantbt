@@ -896,3 +896,48 @@ order lineage, margin, receipt and cutoff, and rollback before any named
 merge. The existing lock pins Nautilus 1.230.0 for CPython 3.12 Linux
 x86_64. The original archive, applicable license and differential scope
 still require admission. [Ten-group owner update and exact comparator lock](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-51/owner-reconciliation.json)
+
+## MAR-07 inclusive notional boundary correction
+
+**Goal and binding.** Reproduce and correct a modeled Binance tier boundary
+on the existing /122 composition. The opt-in `TieredGross` assessment
+reads committed lattice quantity, contract multiplier and mark at the
+declared assessment clock. OMA owns the policy snapshot and the decimal
+oracle. Q121 owns the native assessment and the precommit margin check.
+[Guide MAR-07 and VAL-01/03/08](../../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17)
+
+**First divergence.** The previous native wheel computed a synthetic
+notional exactly at the last published Binance cap of 1,800,000,000 USDT
+as 1,800,000,000.0000002. It refused a position that belonged to the
+inclusive tier. The correction applies to the opt-in risk assessment.
+Near a cap the native assessment now compares a decimal product derived
+from the declared lattice and the round-tripping mark. Equality uses
+the cap in the maintenance formula. The next representable higher quote
+still refuses above the last tier. Custom values outside the native
+decimal domain use the existing binary comparison.
+
+**Exit witness.** A literal decimal oracle checks the position immediately
+below, at and immediately above all 99 OKX and 12 Binance published tier
+caps. Additional tests bind the exact 478,518,000 USDT maintenance on
+the Binance top-cap witness for both position signs and distinguish close
+prices across a discontinuous override. Source, direct wheel and
+sdist-built wheel share the same 753 passing case identities. The core
+wheel bytes match the corrected checkout's package files. Both installed
+roles reproduce the after-fee admission gate and restore four Q121 /122
+and three earlier OMA checkpoints. Each refuses three foreign /112 roots
+without changing its target frontier. The recorded predecessor rejection,
+the initial build failure and the first fixture's denomination correction
+are retained.
+
+**Review and remaining authority.** An additional RES-03 probe exposed a distinct quota overcommit after
+interest capitalization. It is retained for its separate correction and
+does not change the MAR-07 witness. The corrected native candidate is
+`d1d5864`, a local descendant of `b614801`. The new code and test do not
+intersect the Q121 or RI file deltas checked at close. Q121 /142's registered
+atomic correction and claim handoff qualifies its own producer artifacts.
+The exact /122 pins, original venue/account calibration, joint-risk
+coverage and formal reviewer gate retain their existing scopes.
+[Artifact, roster, numeric scope and cleanup](oma-12-maintenance-boundary-correction.json)
+
+Host cleanup rechecked 62 protected inputs and observed
+481,546,240 additional free bytes and 2,629 additional free inodes.

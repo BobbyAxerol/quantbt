@@ -62745,6 +62745,21 @@ any official merge destination.
 [Report, gates and owner dependencies](../docs/upgrades/oma/oma-12-report.md#resumed-acceptance-on-the-pinned-oma-successor) ·
 [Exact receipt](../docs/upgrades/oma/oma-12-successor-reader-and-restore.json)
 
+**MAR-07 inclusive cap regression.** Goal is to preserve ordered tier
+selection on the approved /122 composition for opted-in native margin.
+The predecessor rejected an exact 1,800,000,000 USDT Binance cap when
+binary calculation placed it just above the boundary. `d1d5864` uses the
+native decimal lattice for representable near-boundary inputs. The
+literal oracle covers each of the 111 public tier caps on both sides
+and at equality. One distinct higher quote is still rejected beyond the
+last tier. Source and both installed roles pass the same 753 test IDs.
+The two installed roles preserve after-fee admission, checkpoint and
+predecessor safeguards. Keep the predecessor rejection and first
+harness failures in custody. The applicable formal reviewer, exact
+venue/account inputs and wider modeled coverage retain their owner gates.
+[Guide MAR-07](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17) ·
+[Report and exact artifacts](../docs/upgrades/oma/oma-12-report.md#mar-07-inclusive-notional-boundary-correction)
+
 **W7 candidate review packet.** The pinned guide supplies 27 checklist
 items across §§19.4–19.5. The packet links each to artifact/evidence
 scope, unresolved owner gates or the separate maintainer decision.
