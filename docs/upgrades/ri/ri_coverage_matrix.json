@@ -9965,6 +9965,65 @@
         "new_financial_executions": 0,
         "current_and_predecessor_invalid_expiry_component_admissions": 12
       }
+    },
+    "oma-ri-140-venue-policy-source-overlap": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-oma-venue-policy-source-overlap-140.json",
+      "receipt_sha256": "d05d33306994cef74ed422ac6909124a98ddef88eaec4a53169afa4e2482da0d",
+      "receipt_commit": "2a0eea4edebc425b8a0304dc39d41b7ab214aafe",
+      "source_artifact_pins": {
+        "producer": "f7544eba4de93e6f1af904c4fb24bb771e68f2ca",
+        "oma_candidate": "b614801cd829cb27402ee0cbcc71c304bff187bd",
+        "consumer": "fde0189557587dff98b23d639d29457efa9a4f9e"
+      },
+      "path": "Source ownership and merge preview for quota, maintenance and receipt contracts",
+      "contract_profile": "Q121 /140 plus detached OMA /122 successor, independent RI worktree",
+      "data_role": "Committed source, no runtime",
+      "oracle": "All named blobs and source-first textual merges, scoped source owners",
+      "observed": "37 changed paths, ten affected Q121 and zero RI paths, runtime join stays open",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "READ_ONLY_SOURCE_OVERLAP_REVIEW_RUNTIME_OPEN",
+        "oma_source_delta": 37,
+        "baseline_shared_q121_paths": 21,
+        "candidate_shared_q121_paths": 26,
+        "oma_delta_shared_ri_paths": [],
+        "venue_policy_runtime_join_open": true,
+        "holdout_looks": 0
+      }
+    },
+    "oma-ri-140-venue-policy-installed-readback": {
+      "receipt": "docs/upgrades/ri/ri-full-closure-p12-oma-venue-policy-installed-readback-140.json",
+      "receipt_sha256": "4a258a47f9182fec0fd1a42aea3a1d79724874f7f3ea3dff74b69f1dd0076406",
+      "receipt_commit": "ec012877676231975f965b60109b1a8cd79be127",
+      "source_artifact_pins": {
+        "oma_candidate": "b614801cd829cb27402ee0cbcc71c304bff187bd",
+        "oma_q121": "fd80034017df2cdc9c6a6cc721689429118810aa",
+        "native_elf": "cb84f8545177a54e0b2222f0221ae2548ea87bd5cde1bab5fe8b4cd17e22fc97",
+        "profile_manifest": "04d1d2851cc2b160be6ef39d26072037ce3f0306b218e641ce0d129f6fc201c3",
+        "owner_commit": "8c862607e30f12b717ece8f3e84cac4a6c85360f"
+      },
+      "path": "Detached OMA RES-03 and MAR-07 quota and maintenance policy control",
+      "contract_profile": "Modeled public venue binding on /122, signed exposure and refusal control",
+      "data_role": "Sealed synthetic owner examples, read-only",
+      "oracle": "Exact artifacts, signed debt/fill causality and maintenance equality",
+      "observed": "502 cases per role, signed borrow and spot fill, four risk controls, three rollback refusals",
+      "level": "SCOPED",
+      "exact_receipt_pointers": {
+        "status": "SCOPED_OMA_VENUE_POLICY_INSTALLED_READBACK_OPEN_INTEGRATION",
+        "package_members": 838,
+        "cases_per_role": {
+          "source": 502,
+          "direct": 502,
+          "sdist": 502
+        },
+        "predecessor_refusals": 3,
+        "new_q121_composition_approved": false,
+        "venue_exact_established": false,
+        "new_financial_executions": 0,
+        "holdout_looks": 0,
+        "cleanup.scratch": 0,
+        "oma_owner_publication.pinned_retained_evidence_entries": 23
+      }
     }
   },
   "requirements": [
@@ -14416,7 +14475,9 @@
         "ri-139-catalog-deep-snapshot-installed",
         "q121-140-predeclared-market-reports",
         "q121-140-retained-custody",
-        "q121-140-installed-predeclared-market-reports"
+        "q121-140-installed-predeclared-market-reports",
+        "oma-ri-140-venue-policy-source-overlap",
+        "oma-ri-140-venue-policy-installed-readback"
       ],
       "open_items": {
         "owners": [
@@ -16852,7 +16913,8 @@
         "q121-136-ri-custody-projection",
         "q121-137-ri-custody-projection",
         "q121-138-ri-custody-projection",
-        "q121-139-retained-custody"
+        "q121-139-retained-custody",
+        "oma-ri-140-venue-policy-installed-readback"
       ],
       "open_items": {
         "owners": [

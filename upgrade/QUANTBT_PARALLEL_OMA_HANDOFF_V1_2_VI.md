@@ -88,7 +88,7 @@ phát hành vẫn mở.
 | [11](implement.md#ri-full-closure-p11) | RI-F. Protocol đóng băng, tập dượt local, `cd65e5c` bảo toàn ledger qua authorization và booking. **0 lần xem, 0 lần đọc outcome độc lập.** [§7](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) | 10 binding, custodian, grant, operator, reviewer độc lập và duyệt một lần xem. |
 | [12](implement.md#ri-full-closure-p12) | RI-12. `14f67bf` nghiệm thu /140 với 287 ca mỗi vai trò, bốn cặp native, ba dạng action history cũ và kiểu dữ liệu quote/report. `70ceeac` và `6dd6816` xác thực các lát cắt BAR1M, QuantBT comparator, cash cutoff và expiry OMA /122. [§12](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) · [§13](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) | Ứng viên cuối. Bốn cặp mới ghi lại 12 lượt admission thiếu expiry authority. Q121 xét adoption guard. Còn 29 signoff và phê duyệt CI, merge, phát hành. |
 
-Register Step 58 /140 có 216 yêu cầu, 299 receipts và 2.881 đối chiếu.
+Register Step 58 /140 có 216 yêu cầu, 301 receipts và 2.898 đối chiếu.
 Có 29 signoff phát hành còn mở. Trong 216 hàng, 210 có bằng chứng theo phạm vi, sáu hàng
 `NOT_ESTABLISHED` là `TAG-08`, `ALC-05`, `INT-02`, `INT-09`,
 `V11-01`, `V11-16`. `ACC-03`, `FWD-04` và `V11-27/28/30`
@@ -96,7 +96,7 @@ có lát cắt local và còn gate đầy đủ. Thứ tự đóng là originals
 từng workload thật cần chạy, usability và RI-F, rồi candidate và artifact
 cuối. Plan có [đề xuất 5 phase, 22 bước theo owner](implement.md#ri-owner-closure-22).
 Phần độc lập đủ điều kiện tiếp tục trong goal đã duyệt.
-[Step 58](../docs/upgrades/ri/ri-full-closure-p12-review-register-140-native-predeclared-market-reports.json) ·
+[Step 58](../docs/upgrades/ri/ri-full-closure-p12-review-register-140-oma-venue-policy.json) ·
 [Projection custody](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-140.json) ·
 [RI-06 capture lineage](../docs/upgrades/ri/ri-full-closure-p06-q121-reactive-capture-lineage-readback-135.md) ·
 [Gate theo owner](implement.md#ri-full-closure-owner-decisions)
@@ -198,7 +198,7 @@ quyết định thay đổi economics, default, SDK hoặc tiêu chí nghiệm t
 | --- | --- |
 | Q121 ↔ RI | Ba path giao nhau khi tính cả working diff, 0 hunk conflict. Unified plan, bản guide RI và `src/quantbt/metrics/reporting/ledger.py` ghép sạch. `reduce_ledger`, signed PnL, official outcome population, NAV/flow/FX và RI campaign/attribution cần rerun. Q121 chốt reducer, RI chốt reader và lineage. |
 | Q121 ↔ OMA | Plan ghép sạch. Dry-run /140 có 10 hunk source trên tám file so với nhánh báo cáo OMA và tám hunk trên sáu file so với candidate `e1842fa`. Working diff giữ nguyên số hunk. /140 và phần report lineage đang làm giao qua working-order/imported receipts, `FinancialActionPlanV6`, transport, checkpoint và `policy_identity`. Q121 chốt authority, booking và restore. OMA chốt opt-in STP/slots, package eligibility và oracle. RI/Metrics kiểm signed facts theo cutoff. |
-| RI ↔ OMA | So với nhánh báo cáo OMA, có một hunk append ở unified plan và một hunk guide ở `.gitattributes`. So với candidate `e1842fa`, phần plan ghép sạch theo merge base RI đã ghim. Preview ghép Q121+RI rồi nối block OMA kiểm đủ 450 explicit anchor, mỗi anchor xuất hiện một lần. Giữ cả hai guide attributes khi resolve. OMA seal profile và receipt, RI xác nhận signed facts, population, cutoff và APF readback trên đúng artifact. |
+| RI ↔ OMA | So với nhánh báo cáo OMA, có một hunk append ở unified plan và một hunk guide ở `.gitattributes`. So với candidate `e1842fa`, phần plan ghép sạch theo merge base RI đã ghim. Preview ghép Q121+RI rồi nối block OMA kiểm đủ 453 explicit anchor, mỗi anchor xuất hiện một lần. Giữ cả hai guide attributes khi resolve. OMA seal profile và receipt, RI xác nhận signed facts, population, cutoff và APF readback trên đúng artifact. |
 
 | Source có hunk | Hợp đồng cần giữ khi resolve | Rerun trên ứng viên đã ghép |
 | --- | --- | --- |
@@ -267,9 +267,10 @@ tiếp nhận. [Quy tắc RI](../AGENTS.md#parallel-upgrades-and-phase-review) �
 Quy tắc check chéo nằm trong AGENTS của RI và unified plan OMA. OMA đã ghi
 `OrderBusinessResponsePlan`, `required_order_capabilities` và
 `policy_identity`. Q121 ghi phân quyền ở `#q121-phase-map`. OMA
-`0431672` đã đối chiếu /137 và reader RI. **Checkpoint /140 ở RI đã
-được ghi, xác nhận lại của owner Q121 và OMA cho vùng giao hiện tại
-còn mở.** Khi nhận bàn giao, mỗi owner ghi link xác nhận phía mình.
+`0431672` đã đối chiếu /137 và reader RI. OMA `8c86260` đã dẫn
+checkpoint RI `2a0eea4` cho mười path policy trên /140. **Xác nhận
+phạm vi ghép từ owner Q121 và nghiệm thu runtime chung còn mở.**
+Khi nhận bàn giao, mỗi owner ghi link xác nhận phía mình.
 Phía consumer dẫn receipt canonical và kiểm tác động lên route của mình.
 Những hunk source chờ owner chốt resolve trên lane tích hợp được duyệt.
 [Checkpoint RI](implement.md#ri-full-closure-p12-review-register-140-native-predeclared-market-reports)

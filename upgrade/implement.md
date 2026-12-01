@@ -71972,6 +71972,17 @@ Owner and integration gates remain on the current Q121/RI tuple.
 [Installed readback](../docs/upgrades/ri/ri-full-closure-p12-oma-venue-policy-installed-readback-140.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-venue-policy-installed-readback-140.json)
 
+<a id="ri-full-closure-p12-review-register-140-oma-venue-policy"></a>
+**Phase 12 OMA venue policy register on /140.** Step 58 links
+the OMA source and installed readback to `V12-01` and `V12-63`.
+The 216 existing requirement verdicts stay in scope, with 301
+evidence entries and 2,898 receipt assertions. The RI installed
+candidate remains `096be902`. The two OMA closing controls remain
+local to `b614801` on /122. The check rehashes 104 inputs, leaves
+zero scratch and retains 29 unsigned gates and zero RI-F looks.
+[Current register](../docs/upgrades/ri/ri-full-closure-p12-review-register-140-oma-venue-policy.json) ·
+[Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
@@ -72001,7 +72012,7 @@ axes. All 29 final-release signoffs are open. Approval of this sequence
 admits coordination and the scoped local work. The presently gated
 operations are submitted when their exact prerequisites are ready.
 [Current matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
-[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-140-native-predeclared-market-reports.json)
+[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-140-oma-venue-policy.json)
 
 ##### Approval and evidence checkpoint
 
