@@ -61524,7 +61524,7 @@ earlier policy when applicable.
 <a id="oma-06-08-goal"></a>
 #### OMA-06 through OMA-08 — Conditional execution goal approval
 
-**Status and goal.** `APPROVED / ACTIVE` for
+**Status and goal.** `COMPLETE_SCOPED_WITH_DEFERRED_EVIDENCE` for
 `oma-06-08-conditional-execution`. The maintainer approved three scoped exits
 on the existing OMA worktree, with exact entry, W1–W7, evidence, budget and
 approval text in the [approval package](QUANTBT_OMA_06_08_GOAL_APPROVAL_V1_2_VI.md).
@@ -61563,6 +61563,23 @@ minute paths, atomic FOK/STP and cold restore. The thirteen cleanup lanes
 are closed. Venue-specific priority, external timeout/reconciliation and a
 full BAR1M producer retain named authority gates.
 [Phase receipt](../docs/upgrades/oma/oma-07-closeout.json)
+
+**OMA-08 scoped exit.** Actual-fill activation, four targets and residual
+protection retain the committed position across rejection, late fills and retry.
+The opt-in campaign cap preserves live and unresolved commitments across cold
+restore. The registered synthetic Dynamic Grid fixtures cover literal capacity,
+path and capital-time controls. The closing suite includes all 687 scoped cases.
+Original D0, native venue exclusivity and the full lower-bar producer keep
+their named source and authority gates. [Phase receipt](../docs/upgrades/oma/oma-08-closeout.json)
+
+**Goal closeout.** The exact OMA source `3af20eaa7647192ec7d6b7db90874fcdd8c43937`
+on Q121 `/112` passed the same 1,550 distinct cases on source, direct core and
+sdist-derived core. Both installed roles used the exact OMA native ELF and passed
+the two predecessor controls. Core artifact hashes, loaded origins, cold
+continuation and the matched default timings are recorded. All 47 owned attempt
+inventories have cleanup receipts and zero remaining scratch roots. The final lane
+rehashed 2,319 protected files and observed +285,392,896 available bytes.
+[Goal receipt](../docs/upgrades/oma/oma-06-08-goal-closeout.json)
 
 **Approval boundary.** Keep producer `/112`. Q121 `/119`, its in-progress
 `/120` and RI's corresponding readback are coordination inputs. The package
@@ -61751,9 +61768,12 @@ refusal for incompatible restores.
 <a id="oma-08"></a>
 #### OMA-08 — Bracket, grid and hard slots
 
-**Status.** `APPROVED / IN_PROGRESS`. OMA-06 and OMA-07 passed their scoped
-exits. Q121-10 and Q121-11 lifecycle/package evidence binds the declared
-scope on the retained `/112` candidate. [Entry and journal](../docs/upgrades/oma/oma-08-report.md)
+**Status.** `COMPLETE_SCOPED_WITH_DEFERRED_EVIDENCE`. The exact `/112`
+candidate passed 687 scoped cases per source/installed role within the
+1,550-case goal regression. Q121-10 and Q121-11 lifecycle/package evidence
+binds the declared scope. The W1–W7 witness roster, remaining authority gates
+and cleanup are sealed. [Phase receipt](../docs/upgrades/oma/oma-08-closeout.json) ·
+[Entry and journal](../docs/upgrades/oma/oma-08-report.md)
 
 **Execution Admission.** Before execution, obtain the maintainer's approval for the
 exact base/candidate, deliverable, profiles, input rights, test roster and
@@ -61841,9 +61861,9 @@ every pilot arm. Revert to the qualified named protection policy for future runs
 **Status and goal.** `PROPOSED / AWAITING_OWNER_APPROVAL` for
 `oma-09-11-portfolio-risk-sdk`. The [approval package](QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md)
 defines one approval, W1–W7 and the fixtures, owners and limits for three phase exits.
-The owner may approve the full package before entry. Execution depends on the
-[OMA-06–08 closeout](#oma-06-08-goal), with OMA-06 locally closed, OMA-07 in
-progress and OMA-08 waiting at the approval checkpoint. Follow the
+The [OMA-06–08 closeout](#oma-06-08-goal) supplies three scoped exits and the
+exact candidate for the remaining entry checks after approval.
+[Closeout receipt](../docs/upgrades/oma/oma-06-08-goal-closeout.json). Follow the
 [detailed guide](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma16)
 and [acceptance register](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17)
 with phase-qualified evidence and namespaced acceptance IDs.

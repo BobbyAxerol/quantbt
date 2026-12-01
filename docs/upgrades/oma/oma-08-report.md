@@ -163,3 +163,44 @@ D0/DG-E0/DG-R0 continue as the approved Original evidence gap. Exact
 venue triggers, full external 1m producer coverage and research-size
 capital/sizing sweeps retain their documented authority decisions.
 The registry tracks each gap by scope and independent success test.
+
+## Scoped exit and installed regression
+
+`COMPLETE_SCOPED_WITH_DEFERRED_EVIDENCE` on tested OMA source
+`3af20eaa7647192ec7d6b7db90874fcdd8c43937` and Q121 `/112`. Source, direct
+core wheel and wheel rebuilt from sdist passed the identical 1,550-node
+combined roster, including all 687 OMA-08 nodes. The two independent
+install roles verified 368 loaded modules each and passed two controls
+each with the exact OMA-07 native predecessor. These controls cover
+typed and raw refusal of the optional cap and the preserved ordinary
+three-fill route. The current pair shares native ELF digest
+`0ec44ec8c790c3f274564f09e4801ea394a5191b4a3ede00550d5606f4da7781`.
+Cold restore checks cover the received-report frontier, halt, STP and
+reconciled campaign cancel. Both core wheel roles and the producer sdist
+are hash-bound in the [OMA-08 receipt](oma-08-closeout.json).
+
+On the fixed ordinary 15-intent tape, both native builds produced the
+same outcomes and clocks. Median process measurements over 12 executions
+per group are in milliseconds. The optional two-slot tape has two actual
+fills and its timings describe that workload separately.
+
+| Installed role | Ordinary predecessor new / reused request | Ordinary current new / reused request | Two-slot policy new / reused request |
+| --- | ---: | ---: | ---: |
+| Direct | 173.70 / 157.33 | 184.50 / 178.57 | 90.87 / 71.76 |
+| Sdist-derived | 169.25 / 153.07 | 175.91 / 163.04 | 89.03 / 73.79 |
+
+The final offline lane ran one worker. Cleanup checked 177 host processes,
+rehashed 2,319 protected files and observed 285,392,896 more available
+bytes and 10,404 more available inodes. The goal audit checked all 47
+owned attempt inventories and found zero remaining scratch roots.
+The candidate evidence and both wheel roles remain available for fresh
+offline installation. [Goal receipt and cleanup](oma-06-08-goal-closeout.json)
+
+The exact native hard-slot gate needs Q121/venue evidence for correlated
+activation, accepted commitments and cancel/fill reconciliation. D0,
+DG-E0 and DG-R0 need the alpha/data owner's exact source and matched
+Original run. Full lower-bar execution needs authorized producer,
+price-role and feedback manifests. Independent venue and Nautilus review
+retain their designated gates. The Q121 `/123` and RI checks identify
+source and consumer overlap for a separately admitted integration.
+[Per-gate dispositions and overlap](oma-08-closeout.json)
