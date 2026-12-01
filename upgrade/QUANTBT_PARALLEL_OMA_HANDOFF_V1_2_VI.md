@@ -1,5 +1,14 @@
 # Bàn giao song song QuantBT Q121, RI và OMA V1.2
 
+**Checkpoint tích hợp /143.** Nhánh `feat/ri-oma-q121-143-expiry`
+ở `upgrade/local/ri-oma-q121-143-expiry` đã kiểm `17e890f` trên Q121
+`68451fe`. Cả hai bản cài từ chối đủ các đầu vào thiếu authority trước
+native. Q121 sở hữu quyết định tiếp nhận guard. RI/APF đã kiểm cutoff và
+OMA giữ phạm vi mô hình. Hồ sơ owner RI-05/06/07–08, custody và RI-F
+giữ theo điều kiện ghi trong báo cáo.
+[Kế hoạch /143](implement.md#ri-full-closure-p12-expiry-owner-gates-143) ·
+[Báo cáo /143](../docs/upgrades/ri/ri-full-closure-p12-expiry-and-owner-gates-143.md)
+
 **Checkpoint tích hợp /142.** Nhánh `feat/ri-oma-q121-142-integration`
 ở `upgrade/local/ri-oma-q121-142` đã nghiệm thu `fdec274` trên
 Q121 `b0c5b41` và hai bản sửa OMA MAR-07, RES-03 đến

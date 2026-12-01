@@ -72086,6 +72086,21 @@ notes the /142 overlap at the risk-plan ingress. Q121 owns adoption on
 [Review register](../docs/upgrades/ri/ri-full-closure-p12-review-register-142-joint-oma-policy.json) ·
 [Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
 
+<a id="ri-full-closure-p12-expiry-owner-gates-143"></a>
+**Phase 12 /143 expiry and owner-gate closure.** The approved local
+candidate `17e890f` on Q121 `68451fe` closes the three bare-expiry omissions
+before native import. Replay reuses the existing Q121/OMA authority
+contract. Source passes 17 cases, both exact installed roles pass 237
+each, and Rust passes 1,095 with 12 ignored. Six sealed
+producer packets restore per installed role. Q121 owns adoption,
+OMA owns modeled policy and RI/APF owns installed cutoff readback.
+The custody readback verifies 544,574 indexed paths and zero exact
+metadata aliases. Original RI-05/06/07–08 inputs, inherited originals,
+ten RI-F bindings and 29 final signoffs stay open. Zero RI-F looks.
+[Qualification and owner handoff](../docs/upgrades/ri/ri-full-closure-p12-expiry-and-owner-gates-143.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-expiry-and-owner-gates-143.json) ·
+[RI Guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
@@ -72120,8 +72135,9 @@ operations are submitted when their exact prerequisites are ready.
 ##### Approval and evidence checkpoint
 
 The approved `ri-full-closure-12x5` retains its recorded local exits.
-`ri-owner-closure-22` is proposed for one coordination approval. The
-following inputs determine when each individual gate can be submitted.
+The maintainer authorized the RI-12 coordination and expiry work under
+`ri-owner-closure-22`. The exact owner inputs below control each
+separate data grant, run, independent look and release decision.
 
 | Goal steps | Inputs needed for the next decision | Decision owner |
 | --- | --- | --- |
