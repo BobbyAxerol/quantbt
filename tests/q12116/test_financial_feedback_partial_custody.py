@@ -5,6 +5,8 @@ from types import SimpleNamespace as NS
 
 import pytest
 
+from quantbt.backends.financial_order_adapter import require_feedback_delivery
+
 SOURCE=Path(__file__).resolve().parents[2]/'src/quantbt/backends/financial_order_adapter.py'
 
 
@@ -13,6 +15,7 @@ def method():
     namespace=dict(FinancialOrderContext=lambda observation,maximum:NS(received_at=observation.received_at,
         _finished_commands=lambda returned:tuple(returned or ())),
         dispatch_callback=lambda strategy,callback,context,work:callback(context),
+        require_feedback_delivery=require_feedback_delivery,
         _safe_note=lambda error,note:error.add_note(note))
     exec(compile(ast.Module(body=[node],type_ignores=[]),str(SOURCE),'exec'),namespace)
     return namespace['_feedback_execution']
