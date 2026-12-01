@@ -206,14 +206,20 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
         }).collect::<PyResult<_>>()?;
         Some(ImportedFxBoundaryV1::new(seeds).map_err(error)?)
     } else { None };
-    let claims = claims.into_iter().map(|(id, account, instrument, currency, remaining, amount, earliest_payment, revision)| {
-        Ok((id, quantbt_engine::account::products::ProductClaimV1 {
+    let parse_claim = |(id, account, instrument, currency, remaining, amount, earliest_payment, revision): ClaimRow| {
+        Ok::<_, PyErr>((id, quantbt_engine::account::products::ProductClaimV1 {
             account: crate::financial_request::physical(account)?, instrument: crate::financial_request::instrument(instrument)?,
             currency: crate::financial_request::currency(currency)?, remaining, amount, earliest_payment, revision,
         }))
-    }).collect::<PyResult<_>>()?;
+    };
+    let dormant = if bridge.hasattr("_native_imported_dormant_product_claims_v1")? {
+        bridge.getattr("_native_imported_dormant_product_claims_v1")?.call1((before, request, prefix))?
+            .extract::<Vec<ClaimRow>>()?.into_iter().map(parse_claim).collect::<PyResult<_>>()?
+    } else { Vec::new() };
+    let claims = claims.into_iter().map(parse_claim).collect::<PyResult<_>>()?;
     let products = ImportedProductBoundaryV1::new(profiles, closed)
         .and_then(|boundary| boundary.with_correction_claims(claims, opening_at, correction.as_ref().filter(|_| completed)))
+        .and_then(|boundary| boundary.with_dormant_claims(dormant, opening_at, correction.as_ref().filter(|_| completed)))
         .map_err(error)?;
     let receipts = receipts.into_iter().map(|(predecessor_event, original_event, source_event, owner, economic_at,
         available_at, received_at, operation_ids, rows)| {

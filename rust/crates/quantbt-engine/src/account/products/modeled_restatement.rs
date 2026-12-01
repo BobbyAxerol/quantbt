@@ -100,6 +100,11 @@ impl CarrySessionV1 {
             let p = self.state.products.profiles.get(&instrument).ok_or(FinancialErrorV1::UnsupportedCorrection)?;
             revised_owners.insert(key);
             let settlement = root.correlation_id;
+            if let std::collections::btree_map::Entry::Vacant(entry) = state.products.claims.entry(settlement) {
+                let dormant = self.dormant_product_claims().and_then(|rows| rows.get(&settlement))
+                    .ok_or(FinancialErrorV1::UnsupportedCorrection)?;
+                entry.insert(dormant.clone());
+            }
             let claim = state.products.claims.get_mut(&settlement).ok_or(FinancialErrorV1::UnsupportedCorrection)?;
             if (claim.account, claim.instrument, claim.currency) != (physical, instrument, payout.currency)
                 || account.product_settlement_origin_v2(settlement) != Some(root)

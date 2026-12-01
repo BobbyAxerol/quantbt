@@ -1,0 +1,734 @@
+{
+  "admission_sha256": "6714a5e91c3d22290a8226acd5dd9835d9d9ef3981218355cc1367c1f0b69d9e",
+  "architecture": "PASS",
+  "base_commit": "fdefea7579978a7897ad3ea6cdff7e4db211d070",
+  "baseline": {
+    "automatic_failures": 4,
+    "core": "10789d404149a2df0df78b7275f1b801b9af0d1c3a428dd57cd65f7621515b89",
+    "exit": 1,
+    "explicit_passes": 4,
+    "junit": "9d26cb35e23c018b5a250437ed694ff1f9d41b477b18b139575408694b66153a",
+    "native": "31f74506089b891a4df523254db7066426f1f069638d52bb2d4babee60f17af6",
+    "scratch_absent": true,
+    "source": "29c0c1436e588434eee5af91f05cc74c1028063cec2aef55c5f1a431164bb305"
+  },
+  "cases": {
+    "depth_94_95": 20,
+    "direct_junit": "819e33300daa75e5f685043f001efdb6485ff4d616e6f9c9be8ed8de6ccbe068",
+    "direct_wheel": 796,
+    "focused": 27,
+    "new": 13
+  },
+  "ci_release_push_calls": 0,
+  "cleanup": {
+    "core_wheel_sha256": "991ace76e1d54651c9b4fdc5c07c0b253956ee40fd422b724b41ee73aa619127",
+    "host_processes": 168,
+    "native_wheel_sha256": "157d321341fa68c3083bf51fbe17f1f9cbbc77909f27b8895a98d3273c7440e6",
+    "observed_reclaimed_bytes": 320421888,
+    "preserved_hashes": 667,
+    "scratch": "/tmp/quantbt-modeled-action-native-1eri9eyv",
+    "scratch_bytes": 317607936,
+    "status": "PASS"
+  },
+  "cold": {
+    "capture": {
+      "archive": "1fcb08908287686df11519d9d8c05f4ca17d06d226b1fd40d8dbc1097128e642",
+      "cases": {
+        "reopened-same-side": {
+          "booked": {
+            "2002": [
+              0,
+              -5,
+              1
+            ],
+            "2003": [
+              10,
+              5,
+              1
+            ]
+          },
+          "cutoff": 19,
+          "packet": "c47f7ebc95bd00490b0d1692cffa349f12500709ad80a3e114bf56af404211a0",
+          "unopened": false
+        },
+        "unopened-hedged": {
+          "booked": {},
+          "cutoff": 19,
+          "packet": "fb3c53e451b83527d0af2350a844b39ff8e0c2d19b8f7b031997a87b6aac95ab",
+          "unopened": true
+        }
+      },
+      "core_sha256": "991ace76e1d54651c9b4fdc5c07c0b253956ee40fd422b724b41ee73aa619127",
+      "native_elf_sha256": "c73fbddf0659cf46659f59551b9e5e62ed2312ee171de12935e84b8370442f2f",
+      "pid": 109
+    },
+    "compatibility": {
+      "archive": "13c7d0a2b1fd18a1e4304ac33f6c3cb4c96b44e5e6270087ac6724802b98e687",
+      "cases": {
+        "learned-hedged": {
+          "cash": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                1371,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                1091,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "claims": {
+            "2002": [
+              0,
+              0,
+              1
+            ],
+            "2003": [
+              -10,
+              0,
+              1
+            ]
+          },
+          "clock": [
+            [
+              2050,
+              2050,
+              0,
+              20,
+              20,
+              20,
+              0,
+              "Exchange"
+            ],
+            [
+              2051,
+              2051,
+              0,
+              20,
+              20,
+              20,
+              0,
+              "Exchange"
+            ],
+            [
+              350,
+              350,
+              0,
+              12,
+              20,
+              29,
+              0,
+              "Exchange"
+            ],
+            [
+              351,
+              351,
+              0,
+              12,
+              20,
+              29,
+              0,
+              "Exchange"
+            ]
+          ],
+          "metrics": {
+            "allocated_fee": 10.0,
+            "allocated_funding_cost": -1.0,
+            "allocated_slippage_cost": null,
+            "avg_loss": -109.0,
+            "avg_pnl": 31.0,
+            "avg_profit": 171.0,
+            "breakeven_count": 0.0,
+            "closed_count": 2.0,
+            "expected_payoff": 31.0,
+            "largest_loss": -109.0,
+            "largest_win": 171.0,
+            "loss_count": 1.0,
+            "max_loss_streak": 1.0,
+            "max_win_streak": 1.0,
+            "mean_holding_bars": null,
+            "mean_holding_days": 3.9351851851851855e-13,
+            "mean_mae_net_pnl": null,
+            "mean_mfe_net_pnl": null,
+            "mean_r_multiple": null,
+            "mean_return": null,
+            "median_pnl": 31.0,
+            "net_pnl": 62.0,
+            "open_at_observation_end_count": 0.0,
+            "open_realized_net_pnl": 0.0,
+            "open_unrealized_pnl": 0.0,
+            "payoff_ratio": 1.5688073394495412,
+            "profit_factor": 1.5688073394495412,
+            "top_profit_concentration": 1.0,
+            "win_count": 1.0,
+            "win_rate": 0.5
+          },
+          "suffix_fills": 2
+        },
+        "registered-same-side": {
+          "cash": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                1371,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                1107,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "claims": {
+            "2002": [
+              0,
+              0,
+              1
+            ],
+            "2003": [
+              10,
+              0,
+              1
+            ]
+          },
+          "clock": [
+            [
+              2050,
+              2050,
+              0,
+              20,
+              20,
+              20,
+              0,
+              "Exchange"
+            ],
+            [
+              2051,
+              2051,
+              0,
+              20,
+              20,
+              20,
+              0,
+              "Exchange"
+            ],
+            [
+              350,
+              350,
+              0,
+              12,
+              20,
+              29,
+              0,
+              "Exchange"
+            ],
+            [
+              351,
+              351,
+              0,
+              12,
+              20,
+              29,
+              0,
+              "Exchange"
+            ]
+          ],
+          "metrics": {
+            "allocated_fee": 10.0,
+            "allocated_funding_cost": 11.0,
+            "allocated_slippage_cost": null,
+            "avg_loss": -93.0,
+            "avg_pnl": 39.0,
+            "avg_profit": 171.0,
+            "breakeven_count": 0.0,
+            "closed_count": 2.0,
+            "expected_payoff": 39.0,
+            "largest_loss": -93.0,
+            "largest_win": 171.0,
+            "loss_count": 1.0,
+            "max_loss_streak": 1.0,
+            "max_win_streak": 1.0,
+            "mean_holding_bars": null,
+            "mean_holding_days": 3.9351851851851855e-13,
+            "mean_mae_net_pnl": null,
+            "mean_mfe_net_pnl": null,
+            "mean_r_multiple": null,
+            "mean_return": null,
+            "median_pnl": 39.0,
+            "net_pnl": 78.0,
+            "open_at_observation_end_count": 0.0,
+            "open_realized_net_pnl": 0.0,
+            "open_unrealized_pnl": 0.0,
+            "payoff_ratio": 1.8387096774193548,
+            "profit_factor": 1.8387096774193548,
+            "top_profit_concentration": 1.0,
+            "win_count": 1.0,
+            "win_rate": 0.5
+          },
+          "suffix_fills": 2
+        }
+      },
+      "core_sha256": "991ace76e1d54651c9b4fdc5c07c0b253956ee40fd422b724b41ee73aa619127",
+      "native_elf_sha256": "c73fbddf0659cf46659f59551b9e5e62ed2312ee171de12935e84b8370442f2f",
+      "pid": 111
+    },
+    "restore": {
+      "archive": "1fcb08908287686df11519d9d8c05f4ca17d06d226b1fd40d8dbc1097128e642",
+      "cases": {
+        "reopened-same-side": {
+          "before_receipt": {
+            "2002": [
+              0,
+              -5,
+              1
+            ],
+            "2003": [
+              10,
+              5,
+              1
+            ]
+          },
+          "cash": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                1371,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                1107,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "claims": {
+            "2002": [
+              0,
+              0,
+              1
+            ],
+            "2003": [
+              10,
+              0,
+              1
+            ]
+          },
+          "clock": [
+            [
+              2050,
+              2050,
+              0,
+              20,
+              20,
+              20,
+              0,
+              "Exchange"
+            ],
+            [
+              2051,
+              2051,
+              0,
+              20,
+              20,
+              20,
+              0,
+              "Exchange"
+            ],
+            [
+              350,
+              350,
+              0,
+              12,
+              20,
+              29,
+              0,
+              "Exchange"
+            ],
+            [
+              351,
+              351,
+              0,
+              12,
+              20,
+              29,
+              0,
+              "Exchange"
+            ]
+          ],
+          "metrics": {
+            "allocated_fee": 10.0,
+            "allocated_funding_cost": 11.0,
+            "allocated_slippage_cost": null,
+            "avg_loss": -93.0,
+            "avg_pnl": 39.0,
+            "avg_profit": 171.0,
+            "breakeven_count": 0.0,
+            "closed_count": 2.0,
+            "expected_payoff": 39.0,
+            "largest_loss": -93.0,
+            "largest_win": 171.0,
+            "loss_count": 1.0,
+            "max_loss_streak": 1.0,
+            "max_win_streak": 1.0,
+            "mean_holding_bars": null,
+            "mean_holding_days": 3.9351851851851855e-13,
+            "mean_mae_net_pnl": null,
+            "mean_mfe_net_pnl": null,
+            "mean_r_multiple": null,
+            "mean_return": null,
+            "median_pnl": 39.0,
+            "net_pnl": 78.0,
+            "open_at_observation_end_count": 0.0,
+            "open_realized_net_pnl": 0.0,
+            "open_unrealized_pnl": 0.0,
+            "payoff_ratio": 1.8387096774193548,
+            "profit_factor": 1.8387096774193548,
+            "top_profit_concentration": 1.0,
+            "win_count": 1.0,
+            "win_rate": 0.5
+          },
+          "suffix_fills": 2
+        },
+        "unopened-hedged": {
+          "before_receipt": {},
+          "cash": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                1371,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                1091,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "claims": {
+            "2002": [
+              0,
+              0,
+              1
+            ],
+            "2003": [
+              -10,
+              0,
+              1
+            ]
+          },
+          "clock": [
+            [
+              2050,
+              2050,
+              0,
+              20,
+              20,
+              20,
+              0,
+              "Exchange"
+            ],
+            [
+              2051,
+              2051,
+              0,
+              20,
+              20,
+              20,
+              0,
+              "Exchange"
+            ],
+            [
+              350,
+              350,
+              0,
+              12,
+              20,
+              29,
+              0,
+              "Exchange"
+            ],
+            [
+              351,
+              351,
+              0,
+              12,
+              20,
+              29,
+              0,
+              "Exchange"
+            ]
+          ],
+          "metrics": {
+            "allocated_fee": 10.0,
+            "allocated_funding_cost": -1.0,
+            "allocated_slippage_cost": null,
+            "avg_loss": -109.0,
+            "avg_pnl": 31.0,
+            "avg_profit": 171.0,
+            "breakeven_count": 0.0,
+            "closed_count": 2.0,
+            "expected_payoff": 31.0,
+            "largest_loss": -109.0,
+            "largest_win": 171.0,
+            "loss_count": 1.0,
+            "max_loss_streak": 1.0,
+            "max_win_streak": 1.0,
+            "mean_holding_bars": null,
+            "mean_holding_days": 3.9351851851851855e-13,
+            "mean_mae_net_pnl": null,
+            "mean_mfe_net_pnl": null,
+            "mean_r_multiple": null,
+            "mean_return": null,
+            "median_pnl": 31.0,
+            "net_pnl": 62.0,
+            "open_at_observation_end_count": 0.0,
+            "open_realized_net_pnl": 0.0,
+            "open_unrealized_pnl": 0.0,
+            "payoff_ratio": 1.5688073394495412,
+            "profit_factor": 1.5688073394495412,
+            "top_profit_concentration": 1.0,
+            "win_count": 1.0,
+            "win_rate": 0.5
+          },
+          "suffix_fills": 2
+        }
+      },
+      "core_sha256": "991ace76e1d54651c9b4fdc5c07c0b253956ee40fd422b724b41ee73aa619127",
+      "native_elf_sha256": "c73fbddf0659cf46659f59551b9e5e62ed2312ee171de12935e84b8370442f2f",
+      "pid": 110
+    }
+  },
+  "cold_restore_count": 2,
+  "core": {
+    "artifacts": {
+      "sdist": "957dcc9bcc9331db3e5f029f9e6f0501fe01bd90457e184c62a6d1f6431b588a",
+      "sdist-wheel": "991ace76e1d54651c9b4fdc5c07c0b253956ee40fd422b724b41ee73aa619127",
+      "wheel": "991ace76e1d54651c9b4fdc5c07c0b253956ee40fd422b724b41ee73aa619127"
+    },
+    "build_manifest_sha256": "8ad93a02e0efdf6f25724d9d3c5b2ed743f3395e6a5ed73c14a02280261358cb",
+    "reused": false
+  },
+  "general_open": [
+    "outcome",
+    "restore",
+    "native_margin",
+    "partial",
+    "async",
+    "fx",
+    "hedge",
+    "16.7",
+    "16.8"
+  ],
+  "installed": {
+    "direct_seconds": 2364.809,
+    "installed_smoke": "PASS",
+    "join_sha256": "8ec40fb34e1731fd12d4f5546f9868970d72f62447fd8eaf2b07d9c52c273d29",
+    "smoke_seconds": 4.1826778328977525
+  },
+  "native": {
+    "build_receipt_sha256": "9782d98739bf9a274c71964f82890314e90cbb9d4161f5f8783987bde40a46e7",
+    "elf_sha256": "c73fbddf0659cf46659f59551b9e5e62ed2312ee171de12935e84b8370442f2f",
+    "wheel_sha256": "157d321341fa68c3083bf51fbe17f1f9cbbc77909f27b8895a98d3273c7440e6"
+  },
+  "prior_cold_restore_count": 2,
+  "rust": {
+    "ignored": 12,
+    "log_sha256": "f4695455f1ef51c1845c83cabc19323f8527a89a474daad581d2993fad8a7a82",
+    "passed": 1096,
+    "reused": false
+  },
+  "scope_rows": [
+    "R1",
+    "R2",
+    "R2B",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R10"
+  ],
+  "scratch_paths": [
+    "/tmp/quantbt-wheel-join-vsh_b_pr",
+    "/tmp/quantbt-modeled-fx-core-rf8kh3w3",
+    "/tmp/quantbt-cumulative-handoff-4i7xpisa",
+    "/tmp/quantbt-expiry-correction-cold-6i4xwb8i",
+    "/tmp/quantbt-modeled-action-rust-37mspzmf",
+    "/tmp/quantbt-modeled-action-native-1eri9eyv",
+    "/tmp/quantbt-paid-expiry-baseline-m193chzo",
+    "/tmp/quantbt-expiry-correction-tests-x6p7s77o",
+    "/tmp/quantbt-expiry-correction-tests-j73tcf3r",
+    "/tmp/quantbt-expiry-correction-tests-y9reityg",
+    "/tmp/quantbt-expiry-correction-tests-rkafxkmo"
+  ],
+  "status": "SCOPED_NATIVE_PAID_EXPIRY_CORRECTION_PASS",
+  "superseded_source": {
+    "case": "test_detached_product_receipts_preserve_actual_completion[39-isolated]",
+    "failed": 1,
+    "passed": 13,
+    "proof": {
+      "targeted-native89-source.json": "0fb2ee2f60682aab1ef195209322e78ee914e1d7a26228054c152cee7a9eda99",
+      "targeted-native89-source.log": "65a870e919019b7c04a2192607cb2162e83dbfaa5d7e5f8953d0fb1321be193e",
+      "targeted-native89-source.scratch.json": "0279f970703d989b71dc6fd408ae76d728df24504fafe3c0376c24d52a7ad912",
+      "targeted-native89-source.xml": "f999b7d6e75f4234d5f0abfa4cead5fad0fcfd7f435cdde63a2e505a2ec1326d"
+    },
+    "status": "FAIL_SOURCE_COMPATIBILITY"
+  },
+  "whole_requested_program_complete": false,
+  "zero_correction_baseline": {
+    "case": "test_dormant_claim_cannot_post_without_its_atomic_revision[missing-authority]",
+    "junit_sha256": "370178605d5a8dcb56e68f8a5c797d20430620d62fa384d38cd98843e6e8432f",
+    "native_elf_sha256": "1e1ab1a890f1a62af7efdf59b9e7231606b321c6e649f45ab7b9e009f54722e0"
+  }
+}

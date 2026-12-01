@@ -3,7 +3,6 @@ from dataclasses import dataclass, fields
 from hashlib import sha256
 
 from .financial_actual_clock import require
-from .financial_imported_product_claims import has_outstanding_product_claims
 from .financial_outcome_pages import _encode
 from .outcome_source import OutcomeUnavailable
 
@@ -16,14 +15,17 @@ CUMULATIVE_CAPABILITY = 'financial_imported_cumulative_order_history_v1'
 CORRECTION_CAPABILITY = 'financial_imported_correction_history_v1'
 COMPLETED_CORRECTION_CAPABILITY = 'financial_imported_completed_correction_v1'
 WORKING_SEED_ROLE = 'imported_working_orders'
+CORRECTION_SEED_EVENT = (1 << 56) + (1 << 48) + 1
 
 
-def feedback_digest(body, pending, working=(), scheduled=(), correction=None):
+def feedback_digest(body, pending, working=(), scheduled=(), correction=None, receipt_only=None):
     payload = [sha256(body).hexdigest(), pending]
     if working or scheduled:
         payload.extend((working, scheduled))
     if correction is not None:
         payload.append(sha256(correction).hexdigest())
+    if receipt_only is not None:
+        payload.append(['receipt_only', sha256(receipt_only).hexdigest()])
     return sha256(_encode(payload)).hexdigest()
 
 
@@ -54,17 +56,21 @@ class TerminalOrderFeedback:
     working: tuple = ()
     scheduled: tuple = ()
     correction: bytes | None = None
+    receipt_only: bytes | None = None
 
     def __setstate__(self, state):
         if len(state) == 3:
             state = (*state, (), ())
         if len(state) == 5:
             state = (*state, None)
+        if len(state) == 6:
+            state = (*state, None)
         for member, value in zip(fields(self), state, strict=True):
             object.__setattr__(self, member.name, value)
 
     def digest(self):
-        return feedback_digest(self.body, self.pending, self.working, self.scheduled, self.correction)
+        return feedback_digest(self.body, self.pending, self.working, self.scheduled,
+                               self.correction, self.receipt_only)
 
     def history_payload(self):
         return self.digest(), self.monetary_exit_reports
@@ -125,22 +131,20 @@ def _matches_recorded_owners(actual, expected):
                                   and all((order, None) in expected for order, _ in actual))
 
 
-def read_order_feedback(result, request, pages, roster=None):
+def read_order_feedback(result, request, roster=None):
     native = result.native
     reader = getattr(native, 'financial_working_order_handoff_v1', None)
     packet = reader() if callable(reader) else None
     correction_reader = getattr(native, 'financial_imported_correction_handoff_v1', None)
-    correction = None
+    correction = receipt_only = None
     if packet is None:
         from .financial_stream_binding import FinancialStreamRequestBindingV2
         stream = type(request) is FinancialStreamRequestBindingV2
         context = request._root().context()[0] if stream else result.metadata
-        # An outstanding expiry claim can be revised after the root request.
-        # Receipt-only handoffs retain their independent order profile.
-        terminal_history = (native.order_execution.report_mode != 'Cumulative'
-                            or CUMULATIVE_CAPABILITY in context.get('financial_transport_capabilities', ())
-                            or stream and context.get('order_execution_source') == 'recorded_reports'
-                            and has_outstanding_product_claims(pages))
+        declared_history = (native.order_execution.report_mode != 'Cumulative'
+                            or CUMULATIVE_CAPABILITY in context.get('financial_transport_capabilities', ()))
+        automatic = stream and context.get('order_execution_source') == 'recorded_reports' and not declared_history
+        terminal_history = declared_history or automatic
         if terminal_history and callable(correction_reader):
             reader = getattr(native, 'financial_terminal_correction_orders_v1', None)
             packet = reader() if callable(reader) else None
@@ -152,6 +156,16 @@ def read_order_feedback(result, request, pages, roster=None):
             return None
         require(type(packet) is tuple and len(packet) == 2, 'exact native terminal order feedback required')
         body, ids = packet
+        if automatic and correction is not None:
+            fallback = native.financial_terminal_order_feedback_v1()
+            if fallback is None:
+                require(not ids, 'terminal receipt-only fallback is missing pending reports')
+                receipt_only = b''
+            else:
+                require(type(fallback) is tuple and len(fallback) == 2 and type(fallback[0]) is bytes
+                        and 0 < len(fallback[0]) <= 2 * 1024**2 and fallback[1] == ids,
+                        'terminal receipt-only fallback changed pending reports')
+                receipt_only = fallback[0]
         working = scheduled = ()
     else:
         require(type(packet) is tuple and len(packet) == 4, 'exact native working order handoff required')
@@ -175,7 +189,7 @@ def read_order_feedback(result, request, pages, roster=None):
             'terminal feedback differs from the native pending order roster')
     require(correction is None or type(correction) is bytes and 0 < len(correction) <= 2 * 1024**2
             and correction_reader() == correction, 'invalid native correction handoff')
-    return body, pending, working, scheduled, correction
+    return body, pending, working, scheduled, correction, receipt_only
 
 
 def match_imported_order_receipts(roster, events, previous):
@@ -211,6 +225,9 @@ def validate_pending_order_receipts(segment, packet, predecessor, source):
             and all(_scheduled_row(row) for row in packet.scheduled)
             and (packet.correction is None or type(packet.correction) is bytes
                  and 0 < len(packet.correction) <= 2 * 1024**2)
+            and (packet.receipt_only is None or type(packet.receipt_only) is bytes
+                 and len(packet.receipt_only) <= 2 * 1024**2 and (packet.receipt_only or not packet.pending)
+                 and packet.correction is not None and not (packet.working or packet.scheduled))
             and all(type(row) is tuple and len(row) == 6 and all(type(cell) is int for cell in row) for row in packet.pending)
             and packet.digest() == expected, 'terminal order feedback differs from the original native segment')
     from .financial_fx_source import FinancialActionFxSourceV1

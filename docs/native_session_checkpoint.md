@@ -44,6 +44,11 @@ linked claim-restatement authorizations travel with the batch. The original
 exchange and receipt clocks govern each claim and visible order update.
 Leave all carried rows out of the successor inputs.
 
+The /148 wheel pair can restore a paid futures claim as detached correction
+authority. The dormant claim carries no outstanding amount until a valid
+revision reopens it. A checkpoint before or after reopening preserves
+payment history, claim vintage and pending client receipts.
+
 When an expiry claim remains open, the /147 core retains the prior native
 terminal cumulative journal for authorized corrections learned after the
 cutoff. The original claim and pending client receipts remain part of the

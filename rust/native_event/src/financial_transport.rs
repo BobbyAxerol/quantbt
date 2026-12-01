@@ -33,6 +33,7 @@ const CAPABILITIES: &[&str] = &[
     MODELED_WORKING_HANDOFF,
     "financial_imported_product_boundary_v1",
     "financial_imported_product_claims_v1",
+    "financial_imported_dormant_product_claims_v1",
     "financial_imported_product_receipts_v1",
     "financial_imported_cash_receipts_v1",
     "financial_imported_position_receipts_v1",

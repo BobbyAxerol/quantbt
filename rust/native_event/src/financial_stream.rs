@@ -109,6 +109,7 @@ impl ImportedFinancialBoundaryV1 {
     }
 
     pub fn attach_receipts(&self, carry: &mut CarryBundleV1, operations: &[FinancialOperationV1]) -> FinancialResult<()> {
+        self.products.attach_dormant_claims(carry, self.opening_at)?;
         if let Some(funding) = &self.funding {
             funding.attach(carry, self.opening_at)?;
         }

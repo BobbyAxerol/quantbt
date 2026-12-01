@@ -58,12 +58,16 @@ def unified_receipt_wire(receipt):
             tuple((owner, currency, counts) for currency, counts in effects))
 
 
-def match_imported_receipts(roster, events, products, cash, *, terminal=False, working=False):
+def match_imported_receipts(roster, events, products, cash, *, terminal=False, working=False, receipt_only=None):
     inherited = ordered_product_receipts((*products, *cash))
     expected_role = WORKING_SEED_ROLE if working else ORDER_SEED_ROLE if terminal else CASH_SEED_ROLE if cash else SEED_ROLE
     seeded = [row for row in roster if row[3] is None
               and events.get(row[1], {}).get('role') in (SEED_ROLE, CASH_SEED_ROLE, ORDER_SEED_ROLE, WORKING_SEED_ROLE)]
     require(len(seeded) == len(inherited), 'native receipt seed differs from sealed predecessor')
+    if seeded and working and receipt_only is not None:
+        fallback_role = ORDER_SEED_ROLE if receipt_only else CASH_SEED_ROLE
+        if events[seeded[0][1]]['role'] == fallback_role:
+            expected_role = fallback_role
     matched = {}
     for row, receipt in zip(seeded, inherited, strict=True):
         event, cause, _, order, owner, received, dispatch = row

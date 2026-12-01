@@ -956,3 +956,9 @@ R1, R2, R2B, R3, R4, R5, R8 and R10 advance through due-unbooked and booked-unre
 
 R1, R2, R2B, R3, R4, R5, R6, R7, R8 and R10 advance through recorded cumulative corrections learned after futures expiry, already paid and pending claims, client knowledge and actual FX. General qualification remains open.
 [Report](NATIVE_EXPIRY_CORRECTION_REPORT.md) and [result](native_expiry_correction_result.json).
+
+
+### Native paid futures expiry correction /148
+
+R1, R2, R2B, R3, R4, R5, R6, R7, R8 and R10 advance through late authorized corrections of dormant paid futures claims, mixed claims, repeated detachment, original client receipt clocks and actual FX. General qualification remains open.
+[Report](NATIVE_PAID_EXPIRY_CORRECTION_REPORT.md) and [result](native_paid_expiry_correction_result.json).

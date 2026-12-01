@@ -6,10 +6,13 @@ use crate::session::causal_clock::CausalClock;
 use quantbt_domain::ids::{AccountId, InstrumentId, TimestampNs};
 use std::collections::{BTreeMap, BTreeSet};
 
+pub(super) const IMPORTED_DORMANT_PRODUCT_CLAIMS_ID: u64 = super::IMPORTED_PRODUCT_LIFECYCLE_ID + 1;
+
 pub struct ImportedProductBoundaryV1 {
     profiles: BTreeMap<InstrumentId, ProductProfileV1>,
     closed: BTreeSet<(AccountId, InstrumentId)>,
     claims: BTreeMap<u64, ProductClaimV1>,
+    dormant: BTreeMap<u64, ProductClaimV1>,
 }
 
 impl ImportedProductBoundaryV1 {
@@ -27,7 +30,7 @@ impl ImportedProductBoundaryV1 {
                 return Err(FinancialErrorV1::InvalidInput("imported product boundary closed owner"));
             }
         }
-        Ok(Self { profiles: roster, closed: closed_owners, claims: BTreeMap::new() })
+        Ok(Self { profiles: roster, closed: closed_owners, claims: BTreeMap::new(), dormant: BTreeMap::new() })
     }
 
     pub fn with_claims(self, rows: Vec<(u64, ProductClaimV1)>, opening_at: i64) -> FinancialResult<Self> {
@@ -49,6 +52,33 @@ impl ImportedProductBoundaryV1 {
             }
         }
         Ok(self)
+    }
+
+    pub fn with_dormant_claims(self, rows: Vec<(u64, ProductClaimV1)>, opening_at: i64,
+        history: Option<&ImportedCorrectionHandoffV1>) -> FinancialResult<Self> {
+        if rows.len() > 4096 || rows.iter().any(|(_, claim)| claim.remaining != 0) {
+            return Err(FinancialErrorV1::InvalidInput("invalid dormant product claim roster"));
+        }
+        let dormant = rows.iter().cloned().collect();
+        let mut boundary = self.with_correction_claims(rows, opening_at, history)?;
+        boundary.dormant = dormant;
+        Ok(boundary)
+    }
+
+    pub fn attach_dormant_claims(&self, carry: &mut super::CarryBundleV1, opening_at: i64) -> FinancialResult<()> {
+        if !self.dormant.is_empty() {
+            let id = IMPORTED_DORMANT_PRODUCT_CLAIMS_ID;
+            if carry.events.iter().any(|row| row.event_id == id) {
+                return Err(FinancialErrorV1::DuplicateConflict);
+            }
+            carry.events.push(CarryEventV1 {
+                event_id: id, source_id: (1 << 63) | id, source_sequence: 0,
+                economic_at: opening_at, available_at: opening_at, received_at: opening_at,
+                microstep: 0, revision: 0, causes: Vec::new(), fees: Vec::new(),
+                action: CarryActionV1::ImportDormantProductClaimsV1(self.dormant.clone()),
+            });
+        }
+        Ok(())
     }
 
     pub fn activate_claims(&self, session: &mut CarrySessionV1) -> FinancialResult<()> {
@@ -90,7 +120,8 @@ impl ImportedProductBoundaryV1 {
             products.profiles.insert(claim.instrument, self.profiles[&claim.instrument].clone());
             products.closed.insert((claim.account, claim.instrument));
         }
-        products.claims.clone_from(&self.claims);
+        products.claims.extend(self.claims.iter().filter(|(id, _)| !self.dormant.contains_key(id))
+            .map(|(&id, claim)| (id, claim.clone())));
         Ok(())
     }
 
@@ -111,8 +142,12 @@ impl ImportedProductBoundaryV1 {
     }
 
     pub(super) fn validate_restored_claims(&self, session: &CarrySessionV1) -> FinancialResult<()> {
+        if session.dormant_product_claims() != (!self.dormant.is_empty()).then_some(&self.dormant) {
+            return Err(FinancialErrorV1::InvalidInput("dormant product claims differ from the sealed predecessor"));
+        }
         if self.claims.is_empty() { return Ok(()); }
         let mut expected = self.claims.clone();
+        let mut unopened: BTreeSet<_> = self.dormant.keys().copied().collect();
         let mut revisions = BTreeMap::<u64, Vec<&FinancialOperationV1>>::new();
         for operation in &session.account.history {
             if let FinancialOperationKindV1::ModeledSettlementRevisionV3 { settlement_id, .. } = operation.kind
@@ -130,6 +165,9 @@ impl ImportedProductBoundaryV1 {
                 if let Some(operations) = revisions.remove(&source.operation_id) {
                     for operation in operations {
                         Self::restore_claim_revision(session, source, operation, &mut expected)?;
+                        if let FinancialOperationKindV1::ModeledSettlementRevisionV3 { settlement_id, .. } = operation.kind {
+                            unopened.remove(&settlement_id);
+                        }
                     }
                 }
             }
@@ -155,7 +193,8 @@ impl ImportedProductBoundaryV1 {
         }
         for (id, claim) in &expected {
             let products = &session.state.products;
-            if products.claims.get(id) != Some(claim) || !products.closed.contains(&(claim.account, claim.instrument))
+            let active = (!unopened.contains(id)).then_some(claim);
+            if products.claims.get(id) != active || !products.closed.contains(&(claim.account, claim.instrument))
                 || products.profiles.get(&claim.instrument) != self.profiles.get(&claim.instrument)
                 || !products.managed.contains(&claim.instrument)
             {
@@ -209,12 +248,12 @@ impl ImportedProductBoundaryV1 {
     }
 
     fn check_operation(&self, operation: &FinancialOperationV1, definitions: &BTreeSet<InstrumentId>) -> FinancialResult<()> {
-        let fact = match &operation.kind {
-            FinancialOperationKindV1::Correction { replacement, .. } => replacement.as_ref(),
-            _ => operation,
+        let (fact, correction) = match &operation.kind {
+            FinancialOperationKindV1::Correction { replacement, .. } => (replacement.as_ref(), true),
+            _ => (operation, false),
         };
         if let FinancialOperationKindV1::PositionFill { account, instrument, lots, .. } = fact.kind
-            && lots != 0 {
+            && (lots != 0 || correction && self.closed.contains(&(account, instrument))) {
             self.execution(account, instrument, fact.economic_at, definitions)?;
         }
         Ok(())
@@ -392,6 +431,15 @@ impl ImportedProductBoundaryV1 {
             self.check_command(command, view.received_at, &symbols, &definitions)?;
         }
         Ok(())
+    }
+}
+
+impl CarrySessionV1 {
+    pub(crate) fn dormant_product_claims(&self) -> Option<&BTreeMap<u64, ProductClaimV1>> {
+        match &self.economic.get(&IMPORTED_DORMANT_PRODUCT_CLAIMS_ID)?.action {
+            CarryActionV1::ImportDormantProductClaimsV1(rows) => Some(rows),
+            _ => None,
+        }
     }
 }
 

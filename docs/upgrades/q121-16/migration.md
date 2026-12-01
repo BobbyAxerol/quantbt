@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Native paid futures expiry correction /148
+
+Use the paired /148 wheels for automatic paid expiry claim correction. Keep the original recorded cumulative order profile across a correction-capable handoff and supply each revision with its original authorization.
+[Report](NATIVE_PAID_EXPIRY_CORRECTION_REPORT.md) and [result](native_paid_expiry_correction_result.json).
+
 ## Native futures expiry correction /147
 
 Pair the /147 core with the exact /146 native wheel for tested terminal cumulative futures correction with open expiry claims. Supply each revision and its original authorization through the existing recorded V6 stream.

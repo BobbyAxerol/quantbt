@@ -8,10 +8,6 @@ _CLAIMS = 'carry.products.claims'
 _FIELDS = ('account', 'instrument', 'currency', 'remaining', 'amount', 'earliest_payment', 'revision')
 
 
-def has_outstanding_product_claims(pages):
-    return _CLAIMS in pages.metadata()['sections'] and any(row['remaining'] for row in pages.rows(_CLAIMS))
-
-
 def imported_product_claims(pages, *, include_settled=False):
     if _CLAIMS not in pages.metadata()['sections']:
         return ()
@@ -41,7 +37,7 @@ def imported_product_claims(pages, *, include_settled=False):
 
 def validate_product_claim_transition(prior, segment, *, detached=None, predecessors=()):
     inherited = imported_product_claims(prior, include_settled=bool(detached))
-    if not inherited:
+    if not inherited and not detached:
         return False
     pages = segment.pages
     has_claims = _CLAIMS in pages.metadata()['sections']
@@ -50,6 +46,15 @@ def validate_product_claim_transition(prior, segment, *, detached=None, predeces
     for row in pages.rows('account.operations'):
         if row['parent_row'] is None and row['kind'] == 'ModeledSettlementRevisionV3':
             revisions[row['settlement_id']].append(row)
+    missing = revisions.keys() - {row[0] for row in inherited}
+    for earlier in reversed(predecessors):
+        if not missing:
+            break
+        for row in imported_product_claims(earlier, include_settled=True):
+            if row[0] in missing:
+                require(not row[4], 'a revised archived product claim must have been fully paid at handoff')
+                inherited += (row,)
+                missing.remove(row[0])
     inherited = tuple(row for row in inherited if row[4] or row[0] in terminal or row[0] in revisions)
     if not inherited:
         return False
