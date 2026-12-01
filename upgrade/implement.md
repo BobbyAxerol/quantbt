@@ -65936,6 +65936,24 @@ Cleanup rehashed 34 pins and recovered 286,720 tmpfs bytes.
 [Report](../docs/upgrades/ri/ri-recovery-cohort-budget-118.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-recovery-cohort-budget-118.json)
 
+<a id="ri-full-closure-p09-crossfit-egress-122"></a>
+**Phase 9 exact cross-fit output byte admission.** Steps 41 and 45
+qualify the public v1/v2 retained report on the sealed /122 source
+checkpoint. Reject before immutable Record validation when the
+exact UTF-8 output crosses its cap. The reports at the exact cap
+are byte-identical to the preimage. The 1,363,108-byte multi-block
+report retains 20,288 training statuses, 384 paired origins and
+both eight-row deletion reports. The one-byte-short traced Python
+peak falls from 14,562,984 to 6,455,342 bytes.
+All 79 focused cases pass. Three broad diagnostics failures reproduce
+on the preimage and keep separate environment and source-profile gates.
+The three-worktree review found no cross-fit source or fixture overlap.
+RI owns the bounded reader. Phase 12 exact installed readback remains
+open for this source successor. The source report records remaining
+score and chunk materialization limits and the cleanup receipt.
+[Source report](../docs/upgrades/ri/ri-full-closure-p09-crossfit-egress-122.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-crossfit-egress-122.json)
+
 <a id="ri-full-closure-p10"></a>
 #### Phase 10 — RI-11 installed dossiers, six pilots and independent usability
 

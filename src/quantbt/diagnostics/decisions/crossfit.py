@@ -1,7 +1,9 @@
 """Read a frozen chronological comparison of training-selected candidates."""
 
+from io import StringIO
 from math import fsum
 
+from quantbt.mode5.diagnostics.identity import canonical
 from quantbt.mode5.dossier.records import Record
 
 from ..apf.contracts import integer, number, text
@@ -103,6 +105,36 @@ def _evaluate(rows, static, by_state):
     return values
 
 
+def _bounded_report(data, maximum_bytes):
+    with StringIO() as output:
+        remaining = maximum_bytes
+
+        def append(fragment):
+            nonlocal remaining
+            size = len(fragment) if fragment.isascii() else len(fragment.encode("utf-8"))
+            if size > remaining:
+                raise ResourceLimit("cross-fit report byte budget exceeded")
+            remaining -= size
+            output.write(fragment)
+
+        append("{")
+        for index, (name, value) in enumerate(sorted(data.items())):
+            append(("," if index else "") + canonical(name) + ":")
+            if isinstance(value, list):
+                # Admit retained rows or outer blocks separately.
+                append("[")
+                for offset, row in enumerate(value):
+                    if offset:
+                        append(",")
+                    append(canonical(row))
+                append("]")
+            else:
+                append(canonical(value))
+        append("}")
+        payload = output.getvalue()
+    return Record(payload)
+
+
 def compare_crossfit(*, catalog, plan_ref, evidence_ref, access, maximum_rows=65_536, maximum_bytes=8*1024**2,
                      asof_ns=None):
     require_diagnostic_access(access)
@@ -140,14 +172,12 @@ def compare_crossfit(*, catalog, plan_ref, evidence_ref, access, maximum_rows=65
     rows = _evaluate(evaluation, static, winners)
     comparable = [row["signed_gap"] for row in rows if row["signed_gap"] is not None]
     complete = bool(rows) and len(comparable) == len(rows)
-    report = Record.of(dict(schema="quantbt.ri.crossfit_report.v1", plan_id=plan_id, plan_ref=plan_ref, evidence_ref=evidence_ref,
+    report = dict(schema="quantbt.ri.crossfit_report.v1", plan_id=plan_id, plan_ref=plan_ref, evidence_ref=evidence_ref,
         bank=plan["bank"], partition=plan["partition"], ledger=plan["ledger"], role=evidence_witness.role,
         training_cutoff_ns=split-1, training_rows=train, tie_break="FROZEN_BANK_ORDER",
         static_winner=static, state_winners=winners, evaluation_rows=rows,
         scope="FROZEN_CHRONOLOGICAL_DEVELOPMENT_ESTIMATE", status="COMPLETE" if complete else "PARTIAL",
         full_origin_signed_gap=fsum(comparable)/len(rows) if complete else None,
         common_mask_signed_gap=fsum(comparable)/len(comparable) if comparable else None,
-        common_mask_claim="DESCRIPTIVE_PAIRED_SUBSET", evaluation_origins=len(rows), matched_origins=len(comparable)))
-    if len(report.payload.encode()) > maximum_bytes:
-        raise ResourceLimit("cross-fit report byte budget exceeded")
-    return report
+        common_mask_claim="DESCRIPTIVE_PAIRED_SUBSET", evaluation_origins=len(rows), matched_origins=len(comparable))
+    return _bounded_report(report, maximum_bytes)

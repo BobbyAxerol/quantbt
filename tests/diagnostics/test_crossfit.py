@@ -111,6 +111,35 @@ def read_blocks(path, plan, evidence, **options):
     return ResearchDecisionReport.compare_crossfit(**req,**options).data
 
 
+@pytest.mark.parametrize("fixture, end, ready", [(control, 40, 42), (multiblock, 98, 100)])
+def test_output_budget_refuses_before_record_validation(tmp_path, monkeypatch, fixture, end, ready):
+    plan, evidence = fixture()
+    plan["bank"] = "ngân hàng 🧪"
+    evidence["plan_id"] = Record.of(plan).identity
+    evidence["outcomes"][0]["candidates"][0]["source"] = 'source\n"é"'
+    request = query(tmp_path, plan, evidence, end=end, ready=ready)
+    read = ResearchDecisionReport.compare_crossfit
+    expected = read(**request)
+    size = len(expected.payload.encode("utf-8"))
+    assert sum(row["bytes"] for row in request["catalog"].manifest.data["sources"]) < size
+    assert r"\ud83e\uddea" in expected.payload
+
+    validated = []
+    validate = Record.__post_init__
+
+    def track_report(record):
+        if '"schema":"quantbt.ri.crossfit_report.' in record.payload:
+            validated.append(record.payload)
+        validate(record)
+
+    monkeypatch.setattr(Record, "__post_init__", track_report)
+    with pytest.raises(ResourceLimit, match="cross-fit report byte budget exceeded"):
+        read(**request, maximum_bytes=size - 1)
+    assert len(validated) == 0
+    assert read(**request, maximum_bytes=size) == expected
+    assert validated == [expected.payload]
+
+
 def test_multiblock_signed_terminal_and_paired_refit_sensitivity(tmp_path):
     report = read_blocks(tmp_path/"exact",*multiblock())
     first, second, third = report["blocks"]

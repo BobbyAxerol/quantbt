@@ -10,7 +10,7 @@ from quantbt.mode5.dossier.records import Record
 
 from ..apf.contracts import integer, number, text
 from ..apf.errors import EvidenceError, ResourceLimit
-from .crossfit import EVIDENCE, _evaluate, _facts, _fields, _train
+from .crossfit import EVIDENCE, _bounded_report, _evaluate, _facts, _fields, _train
 
 
 EVIDENCE_V2 = "quantbt.ri.crossfit_evidence.v2"
@@ -218,7 +218,7 @@ def compare_crossfit_blocks(plan, evidence, *, plan_ref, evidence_ref, plan_witn
     scores = [_score(block, outcomes, plan, asof_ns) for block in plan["blocks"]]
     summary = _gaps([row for score in scores for row in score["evaluation_rows"]])
     complete = summary["full_origin_signed_gap"] is not None
-    report = Record.of(dict(
+    report = dict(
         schema="quantbt.ri.crossfit_report.v2", role=evidence_witness.role, plan_id=plan_id,
         plan_ref=plan_ref, evidence_ref=evidence_ref, asof_ns=asof_ns, bank=plan["bank"],
         partition=plan["partition"], ledger=plan["ledger"], economics=plan["economics"],
@@ -226,7 +226,5 @@ def compare_crossfit_blocks(plan, evidence, *, plan_ref, evidence_ref, plan_witn
         scope="CHRONOLOGICAL_DEVELOPMENT_DIAGNOSTIC", blocks=scores, summary=summary,
         fixed_fit=_uncertainty(scores, outcomes, plan, chunks, complete=complete, refit=False),
         refit=_uncertainty(scores, outcomes, plan, chunks, complete=complete, refit=True),
-    ))
-    if len(report.payload.encode()) > maximum_bytes:
-        raise ResourceLimit("cross-fit report byte budget exceeded")
-    return report
+    )
+    return _bounded_report(report, maximum_bytes)
