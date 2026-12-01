@@ -682,3 +682,44 @@ The read-only journal pins the exact source expressions, the rational
 oracle and the RI receipt. The audit created no scratch. Both producer
 closing tests and independent OMA-12 review remain open.
 [Closing-test journal](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-47/closing-tests.json)
+
+## Read-only merge readiness after goal resume
+
+On 2026-12-01 UTC, the read-only audit rehashed the candidate artifacts,
+native ELF and all 15 XML files in the candidate evidence index. OMA
+`a00cc82` carries the review and operational records. The tested
+candidate `e1842fa` carries the bare-expiry fix on the approved composed
+tree. The candidate commit is outside the OMA reporting branch ancestry.
+Include its exact source and artifact provenance in any merge decision.
+
+The committed Q121 `fb8e8ba` (/137) comparison has ten text conflict
+hunks across eight paths against the OMA reporting branch, and eight
+hunks across six paths against the tested candidate. These touch action
+and amendment types, maintenance admission, feedback stream identity and
+Python business ingress. The RI `b738e40` comparison has two conflicts
+against the OMA reporting branch, in `.gitattributes` and the unified
+plan. The committed `dev` preview is an ancestor of the tested candidate
+with 1,363 commits on the candidate side. Destination selection also
+determines how much producer and RI history lands with OMA.
+
+Q121 owns receipt transport, checkpoint and maintenance execution. OMA
+owns policy bindings and their exact oracles. RI owns reader cutoffs and
+signed population. On any approved composition, rerun working and
+pending placement handoffs, STP and package controls, margin and partial
+maintenance cases, expiry ingress, default-off, predecessor restore and
+RI/APF reads. Keep both guide attributes and each upgrade's plan section.
+The later RI `f33f276` dossier change intersects the compared OMA
+revisions only in the unified plan. Include the Quick/Research archive
+byte-budget and integrity tests if that reader enters the chosen
+composition. [RI dossier reader receipt](../../../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p09-dossier-report-stream-137.md)
+
+RI's installed /136 receipt covers 285 cases per role and records 120
+bare-component expiry admissions without authority across its matrix.
+Q121 /137 verifies pending placements and uses the same expiry ingress
+blob as /122. The owner adoption gate, signed cash reader, other
+mandatory owner inputs and independent review remain open. The audit
+created no scratch and preserved the exact OMA-12 pins. Merge acceptance
+requires the destination and tested tree to be named after review.
+[Read-only merge receipt](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-48/readiness.json) ·
+[Q121 /137 evidence](../../../../../../docs/upgrades/q121-16/MODELED_PLACEMENT_HANDOFF_REPORT.md) ·
+[RI /136 installation](../../../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-modeled-working-orders-136.md)

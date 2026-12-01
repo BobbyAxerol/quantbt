@@ -62708,6 +62708,19 @@ remains on `e1842fa`; Q121 owns adoption. Repeat ingress, valid expiry,
 checkpoint and RI cutoff checks if a successor is separately approved.
 [Refreshed parallel handoff](../../ri-v1.2/upgrade/QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
 
+**Read-only merge readiness after goal resume.** Rehashed all 15
+review XMLs and the exact source/core/native artifact references for
+`e1842fa`. Its expiry guard remains on the detached candidate.
+Q121 `fb8e8ba` (/137) has eight text hunks across six files against
+the tested candidate and ten across eight files against the OMA reporting
+branch. The RI `b738e40` comparison with the reporting branch identifies
+one hunk each in `.gitattributes` and this plan. Pending sibling edits are
+listed separately in the audit. Partner owner receipts are scoped to
+their own tuples. This audit leaves the approved OMA /122 composition
+intact. Obtain applicable owner inputs and independent review, then name
+the destination and verify the exact merge composition.
+[Merge readiness, owners and affected regression](../docs/upgrades/oma/oma-12-report.md#read-only-merge-readiness-after-goal-resume)
+
 **Execution Admission.** The
 [goal package](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)
 authorizes the exact, local isolated integration recipe, deliverables and budget.
