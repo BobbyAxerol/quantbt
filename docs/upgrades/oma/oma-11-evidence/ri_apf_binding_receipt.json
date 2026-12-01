@@ -1,0 +1,70 @@
+{
+  "schema": "quantbt.oma.sdk.ri-apf-binding.v1",
+  "phase": "OMA-11",
+  "scope": [
+    "OMA:ECOA-06",
+    "OMA:ECOA-07",
+    "OMA:SDK-06",
+    "OMA:INT-12"
+  ],
+  "receipt_status": "APF_LOCAL_READER_PASS_RI_SOURCE_BOUND_COMBINED_RUNTIME_PENDING",
+  "apf": {
+    "owner": "APF evidence reader",
+    "public_route": "DirectoryEvidenceSource.catalog().snapshot()",
+    "source_symbol": "src/quantbt/diagnostics/apf/sources.py:DirectoryEvidenceSource",
+    "clock_and_capability": "Original bundle identity under registered catalog cutoff. Directory archive read only.",
+    "evidence": "docs/upgrades/oma/oma-11-installed-sdk-112.json",
+    "expected_and_actual": "Original identity preserved with zero engine replay and lower-bar preparation through all three roles.",
+    "exit_test": "tests/q12116/test_oma_sdk_integration.py::test_existing_archive_reader_preserves_identity_with_zero_engine_or_minute_calls",
+    "gap": "Full integrated authorized RI and APF report rows must be checked on OMA-12 candidate."
+  },
+  "ri": {
+    "owner": "RI diagnostics (read), Q121/OMA result producer",
+    "public_route": "QuantBTDiagnostics.analyze_regime_mechanism(opportunity_as_known_ns=...)",
+    "source_symbol": "src/quantbt/diagnostics/regime_opportunity.py:read_opportunity_lifecycle",
+    "source_commit": "4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5",
+    "source_hashes": {
+      "src/quantbt/diagnostics/apf/service.py": "4e62804c6239d3dbbce2321b98fdc6cc723ec371b1a935e13009a9624ba9a45d",
+      "src/quantbt/diagnostics/regime_opportunity.py": "d176ce8db6beb74b04450edeef06760ced717b3e77577930d9c26f966563ab92",
+      "tests/diagnostics/test_regime_opportunity.py": "776190c1c1466423b718ecd9718d39840eabcccfb90628c1f6097ae974d4ec45",
+      "tests/diagnostics/test_regime_opportunity_access.py": "df179beb2243981a49b9a33ca3f7a4d88e2c3df86c58b476d85b24688a22b16e"
+    },
+    "clock_and_capability": "Registered observation window, source availability frontier and role/grant. Early and matured views are separate.",
+    "fixture_contract": {
+      "eligible_unit": "opportunity root",
+      "winner_roots": 1,
+      "winner_revisions": 20,
+      "winner_child_orders": 3,
+      "winner_fills": 2,
+      "required_dispositions": [
+        "MISSING",
+        "NO_TRADE",
+        "RIGHT_CENSORED",
+        "UNWOUND"
+      ]
+    },
+    "owner_reader_receipt": {
+      "publication_commit": "30799d4ebd01ea69138cdf5a9486cc3df26de42e",
+      "repository_relative_path": "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-redemption-scope-122.json",
+      "sha256": "d7e52a1b7217f9efd1a708097715f7bd74ecb0ec9cf863dd6b07709aa3212a71",
+      "candidate": "3ed4cf2c8495b8c853bcd4863b09c592b2a46039",
+      "parents": [
+        "fd80034017df2cdc9c6a6cc721689429118810aa",
+        "4f4d388dcc82ff0a90e4db7eee3ebb6e8fdff5c5"
+      ],
+      "role_cases": 236,
+      "new_financial_executions": 0,
+      "new_restore_executions": 0,
+      "scope": "RI owner /122 reader qualification. OMA predecessor and the combined OMA-12 candidate have distinct lineage."
+    },
+    "exit_test": "tests/diagnostics/test_regime_opportunity.py::test_cutoff_denominators_quantity_and_all_origin_economics",
+    "gap": "On exact combined candidate, exercise this public read on retained OMA owner facts, verify signed scope/cutoff, duplicates and denied access, and observe zero replay on reads."
+  },
+  "same_capital": {
+    "owner": "RI, APF, alpha/data and Q121 execution owners",
+    "receipt": "docs/upgrades/oma/oma-09-closeout.json",
+    "gap_group": 5,
+    "status": "EXACT_ORIGINAL_AUTHORITY_REQUIRED",
+    "closing_test": "Run actual same-capital shared replay on authorized Original cohort and compare with separately identified independently funded mixture; preserve signed resource, cash and fee lineage."
+  }
+}

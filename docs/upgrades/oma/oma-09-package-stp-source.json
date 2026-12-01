@@ -1,0 +1,108 @@
+{
+  "build": {
+    "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-7/native-build-result.json",
+    "sha256": "b0771355f7bd60aeb3144e9968db07ad6eae47bb37a12ea9e9364d047684640f"
+  },
+  "candidate_parent": "f43487b3c608bc8753825f42db82d27aff031081",
+  "capability": "order_package_synthetic_depth_stp_v1",
+  "changed_sources": {
+    "rust/crates/quantbt-engine/src/account/carry/orders/packages/atomic.rs": "6e38a0fb2a64c42c0c88451be206c4b9e9c28086cc0a2b5c75973d2a3e8416dd",
+    "rust/crates/quantbt-engine/src/account/carry/orders/packages/atomic_helpers.rs": "deb3a86236e3bd59bccf0803f37ce558e484fda013538545d2197d948f3bed24",
+    "rust/crates/quantbt-engine/src/account/carry/orders/packages/mod.rs": "f6ca307f9cea1f5f24f501ad947fb5f6852e18a1fee04c2da71e4bc5b9204939",
+    "rust/crates/quantbt-engine/src/account/carry/orders/packages/runtime.rs": "73c6851a334e981c166c77709d760be79d300fa7964f0a10cd6c60ceb26900b2",
+    "rust/crates/quantbt-engine/src/account/carry/orders/packages/validation.rs": "2e3ed90a65b27729d7603890fc2191d083139db70abda928ecbc9e8602382d54",
+    "rust/crates/quantbt-engine/src/account/carry/orders/stp.rs": "2d5783c4a190c9af2af381d0be69775275d9831d5ff19b1658204b33369c6785",
+    "rust/crates/quantbt-engine/src/orders/packages_v1/types.rs": "7ca71efa7b32fbe65838403890c8da2a91ad258eb390e9cac48a44aac9b858c4",
+    "rust/native_event/src/financial_transport.rs": "a8483c53e0d4b226e9e59714540731d0462a3a3c152911381e28facaac05e7c9",
+    "rust/native_event/src/order_request/mod.rs": "3b616a6faa1089e2a7b816e5a6e8f49d62de41c1d42e9da5fd50c478a30e619b",
+    "rust/native_event/src/order_request/packages.rs": "41b07102342061acd578f7b90c36e4fdaefaf69f184ebca65d68f3a750b065ae",
+    "src/quantbt/core/financial_transport.py": "2853b0ebcf29b399e37021614369b8040b28bb5f9c16ef0fd84874915f95d950",
+    "src/quantbt/core/liquidity_execution.py": "3762ffab2ef3c271eba93ae143910665879345c8ad03970b19e820f53745d49d",
+    "src/quantbt/core/order_business.py": "ee9cf6d2e6fc3250e56faedb202ac3ac4c35f33fd7ae050bce8c10f6c9ac1c1a",
+    "src/quantbt/core/order_execution.py": "c9f9a6a3f3fc4d6cff9e24586ac96384bfce26edbd85fe78dbbda4143711b622",
+    "tests/packages_q12111/test_oma_package_contention.py": "10fe9f1be35cbf32845da836bad3b9c3a00a0d3265b8315cc9f276ac9e20ef3e"
+  },
+  "cleanup": {
+    "attempt-7": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-7/cleanup.json",
+      "sha256": "dc2a8565dd76a87dca3de03a6c9d72e4a896fe084bb8fcb9fe0a7fb59d85595e"
+    },
+    "attempt-8": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-8/cleanup.json",
+      "sha256": "76e8ca94d60055e6bf82346efec0da48967b546d839f05ab164404753e003290"
+    },
+    "attempt-9": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-9/cleanup.json",
+      "sha256": "41bb0a3964ca8172d1bd75ec212a82581fdd46a1bb2fb1d2b586869ea919bfab"
+    }
+  },
+  "held_gates": [
+    "Effective amendments/close sequencing in joined scope",
+    "Internal 50k/100k capital cap",
+    "Source/installed parity and final phase review"
+  ],
+  "native": {
+    "elf_sha256": "dd4d91ace79c2a09cd96ddba90159b408192f4793bb067b1a3b80b812041fdad",
+    "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-7/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "e00c222127aeaa91da37fb5ce0e3e918c36a8640f07190c3ae064c45a930e643"
+  },
+  "phase": "OMA-09",
+  "predecessor": {
+    "elf_sha256": "7018ed9004f7f64b7dc68f9203b7cb62d6ccd4fe557d4dd7fb67d35e01a08e37",
+    "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-3/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "58a9eea691f69324ce1cf3ba257db338f27d2e0b796e213eb555a78bffd15d49"
+  },
+  "prior_controls": {
+    "commands": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-9/journal.jsonl",
+      "sha256": "3c5dcf4320ce1744c5e59aa3cf8df3289a448c245e74bcf7ca95f8fde637db83"
+    },
+    "count": 2,
+    "fixture": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-9/predecessor.py",
+      "sha256": "7af2e4186c577da02a3369ea07cc0bd2e767ac88abeb9bdaaa19db2cb2b2bbf1"
+    },
+    "junit": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-9/predecessor.xml",
+      "sha256": "f57880d77290abf798383fc50e67106ab5206d7979ffa99a812afaec8afe55e0"
+    }
+  },
+  "prior_failed_fixture": {
+    "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-8/disposition.json",
+    "sha256": "5fbd9a4de507e65ebf86596aa3eb5685c26958082cf6a3d3d2583f2326fd305e"
+  },
+  "producer_base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "requirements": [
+    "OMA:INT-07",
+    "OMA:COR-05",
+    "OMA:COR-06",
+    "OMA:SDK-11"
+  ],
+  "schema": "quantbt.oma.package_stp_source.v1",
+  "scope": "Non-atomic native package coordinator orders through the existing synthetic group STP matcher. Independent atomic package execution is capability-guarded.",
+  "source": {
+    "commands": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-8/journal.jsonl",
+      "sha256": "725dd8862f60005426c2dc75988b715ed9b2800c0b24b4b0ab4e9aaeb9b96ff8"
+    },
+    "count": 1031,
+    "junit": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-8/source.xml",
+      "sha256": "85afe10738926f90c68dcff7e977380d921ab6fadc5d7b54ea4590efe32de572"
+    },
+    "roster": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-8/nodes.json",
+      "sha256": "112ee1c966ea6da28d5662cca959a37a4883e634fc65731b7f525d46fbb676d5"
+    },
+    "witnesses": [
+      "tests/packages_q12111/test_oma_package_contention.py::test_package_fok_uses_grouped_stp_and_only_one_physical_liquidity_owner[2]",
+      "tests/packages_q12111/test_oma_package_contention.py::test_package_fok_uses_grouped_stp_and_only_one_physical_liquidity_owner[3]",
+      "tests/packages_q12111/test_oma_package_contention.py::test_atomic_package_stp_refuses_before_resource_mutation_at_both_boundaries"
+    ]
+  },
+  "status": "PASS_SOURCE_SCOPED",
+  "work_packages": [
+    "W2",
+    "W7"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "candidate_parent": "8b9c541c535b09dc779c19891abfeac43d018f8c",
+  "cleanup": {
+    "host_pids_checked": 173,
+    "observed_free_bytes_delta": 28532736,
+    "observed_free_inodes_delta": 23,
+    "plan_transition": {
+      "admission_head": "8b9c541c535b09dc779c19891abfeac43d018f8c",
+      "admission_plan_sha256": "d95e6804ebc08c10952c796284ab8a3ac175be3495fbbd701c6084c4edd69298",
+      "current_head": "d8262acc14fd632c8eeb0ff337de51b00be9a0cc",
+      "current_plan_sha256": "a00563b38ea609b1c615b7edd64b150c417e3b106f1f850d7ee84738dd8247d4",
+      "exact_changed_paths": [
+        "upgrade/QUANTBT_OMA_09_11_GOAL_APPROVAL_V1_2_VI.md",
+        "upgrade/implement.md"
+      ]
+    },
+    "protected_files": 61,
+    "scratch_absent": true,
+    "status": "PASS"
+  },
+  "evidence_root": "upgrade/local/oma-06-08-goal/oma-06/attempt-8",
+  "literals": {
+    "horizon": 11,
+    "order_id": 10,
+    "original_request": 10,
+    "suffix_callback_commands": 0,
+    "suffix_fill": 14
+  },
+  "measured_seconds": 17.9,
+  "native": {
+    "elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+    "path": ".maturin/q121-16-8/attempt-002/recorded-spot-reduction-group-112/native48/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "afb5564f019a0cf250d7dd4d98983827c9c9fbee2dd41ce689162f372ce01cc8"
+  },
+  "passed": 271,
+  "peak_rss_bytes": 228499456,
+  "phase": "OMA-06",
+  "schema": "quantbt.oma.source-slice.v1",
+  "seals": {
+    "admission.json": "28928e184ea7b42af6383c6297ce26259d510ecdf68065574dd135da7709e50e",
+    "cleanup-resume.py": "9b0fd609ccb6954ddee50b5c8f17bc32bcccc4d376abf3104db84bde555c1967",
+    "cleanup.json": "ac407f566d9ac4ca0d74d1c6bceabe0f55b6e9a9e1ed09c0e20ba418823b63b9",
+    "journal.jsonl": "0ce45cf1691d2980a3bb59edce8207b664551146370dfe4e72ce37f5569e726a",
+    "nodes.json": "962553690cb7e8ee6331c4438eee69d27ef1bff7cc0dad77d8b1046cada362e6",
+    "source.log": "33ce4371b305ca7985568f0f893987a3ac4d91a68d79cda1418128cd4ad75964",
+    "source.xml": "2a02834d5490cbe7bf268bb10670320c308abb7eb619033816330f84a4f0e214"
+  },
+  "siblings": {
+    "Q121": "5a850c09368c3005a6bad65a9d25866de9192b78",
+    "RI": "3c6f3fa646e5834eac4fea85150dd2c56136857f"
+  },
+  "status": "SOURCE_PASS_CLIENT_CONDITIONAL_CHECKPOINT"
+}

@@ -9,7 +9,7 @@ from ._shared import canonical_json, content_digest, require_identifier, timesta
 from .data import MAX_DATA_LAYERS, MAX_MINI_BYTES, MAX_MINI_ROWS, _Spec, _check, _decimal, _integer, _items
 
 
-INFORMATION_KINDS = ("funding_rate", "fx", "greek", "borrow_rate", "borrow_capacity", "haircut", "ratio")
+INFORMATION_KINDS = ("funding_rate", "fx", "greek", "borrow_rate", "borrow_capacity", "haircut", "ratio", "trigger_price")
 INFORMATION_ACTORS = ("client", "exchange_native")
 
 
@@ -40,6 +40,9 @@ class InformationKeyV1(_Spec):
                "INVALID_CLOCK_ROLE", "clock_role", "explicit strategy or assessment access required")
         _check(self.kind != "funding_rate" or self.role in ("estimate", "final"),
                "INVALID_INFORMATION_ROLE", "role", "funding estimate and final are separate streams")
+        if self.kind == "trigger_price":
+            _check(self.role in ("last", "mark", "index") and self.unit == "price_ticks",
+                   "INVALID_INFORMATION_ROLE", "role", "trigger price requires last, mark or index in price ticks")
         _integer(self.max_staleness_ns, "max_staleness_ns")
         actors = _items(self.actors, "actors", 2)
         _check(bool(actors) and len(set(actors)) == len(actors) and all(a in INFORMATION_ACTORS for a in actors),
@@ -78,6 +81,9 @@ class InformationRevisionV1(_Spec):
         _integer(self.revision, "revision", maximum=MAX_MINI_ROWS - 1)
         value = _decimal(self.value, "value")
         _check(self.key.kind != "fx" or value > 0, "INVALID_NUMBER", "value", "FX must be positive")
+        if self.key.kind == "trigger_price":
+            _check(0 < value <= (1 << 63) - 1 and value == value.to_integral_value(),
+                   "INVALID_NUMBER", "value", "trigger price requires positive int64 price ticks")
         _check(self.key.kind != "borrow_capacity" or value >= 0, "INVALID_NUMBER", "value", "capacity cannot be negative")
         _check(self.key.kind != "haircut" or 0 <= value <= 1, "INVALID_NUMBER", "value", "haircut must be in [0,1]")
         _check(self.key.kind != "borrow_rate" or value >= 0 or self.key.allow_negative_borrow_rate,

@@ -6,6 +6,7 @@ import pytest
 
 from quantbt.core.financial_replay import native_financial_module
 from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
+from quantbt.core.financial_replay import native_financial_module
 from quantbt.core.financial_stream_binding import FinancialInputClockV2
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from quantbt.core.order_risk_observations import RECORDED_LINEAR_PRODUCT_RETIREMENT_CAPABILITY
@@ -42,6 +43,28 @@ def expiry_request(horizon, *, cross, overpaid=False, legacy=False, late=False, 
     request = FinancialExecutionRequestV1(financial=finance)
     caps = tuple(sorted({*source.handshake.required_capabilities, *request.handshake.required_capabilities}))
     return replace(request, handshake=replace(request.handshake, required_capabilities=caps)), plan
+
+
+@pytest.mark.parametrize("cross", [False, True], ids=["isolated", "pooled-cross"])
+@pytest.mark.parametrize("omission", ["order-bundle", "risk-plan"])
+@pytest.mark.parametrize("form", ["bare", "typed", "mapping"])
+def test_missing_retirement_authority_is_refused_at_every_ingress(cross, omission, form):
+    request, _ = expiry_request(21, cross=cross)
+    financial = request.financial
+    orders = financial.order_bundle
+    broken = replace(financial, order_bundle=None if omission == "order-bundle" else
+                     replace(orders, risk_observation_plan=None))
+    message = ("cross gross order margin requires live V2 ordinary or depth orders"
+               if cross and omission == "risk-plan" else
+               "product expiry retirement requires recorded gross order risk authority")
+    with pytest.raises(ValueError, match=message):
+        if form == "typed":
+            supplied = replace(request, financial=broken)
+        elif form == "mapping":
+            supplied = {"schema_version": 1, "handshake": request.handshake, "financial": broken}
+        else:
+            supplied = broken
+        native_financial_module(supplied)
 
 
 @pytest.mark.parametrize("cross", [False, True], ids=["isolated", "pooled-cross"])

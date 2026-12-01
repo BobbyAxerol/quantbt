@@ -1,0 +1,155 @@
+{
+  "admission": {
+    "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-5/admission.json",
+    "sha256": "65123c741ffa51c34ea9de03322ae55b887f0817e59c261fffa3becaf085557d"
+  },
+  "cases": 11,
+  "cleanup": {
+    "observed_free_bytes_delta": 28803072,
+    "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-5/cleanup.json",
+    "sha256": "a71aa64f00a505bb2bfb74fe92e2759a4b634340b64e9228e1899306f0cb2b9a"
+  },
+  "clock_and_margin": {
+    "actual_position_requirement": 100,
+    "cold_restore": {
+      "root_as_of": 8,
+      "same_reports_and_terminal_margin": true,
+      "suffix_as_of": 21
+    },
+    "eligible_cash_before_funding": 220,
+    "feedback_received": [
+      12,
+      17
+    ],
+    "initial_rate": 0.2,
+    "known_mark": 50,
+    "native_funding_posting": -110,
+    "new_risk_admission": {
+      "accepted": [
+        false,
+        false,
+        true
+      ],
+      "arrivals": [
+        8,
+        10,
+        15
+      ]
+    },
+    "order_release_effective": [
+      9,
+      14
+    ],
+    "pending_order_requirements": [
+      80,
+      30
+    ],
+    "signed_initial_margin_from_native_values_and_working_leaves": [
+      {
+        "as_of": 5,
+        "value": 10
+      },
+      {
+        "as_of": 8,
+        "value": -100
+      },
+      {
+        "as_of": 9,
+        "value": -20
+      },
+      {
+        "as_of": 13,
+        "value": -20
+      },
+      {
+        "as_of": 14,
+        "value": 10
+      }
+    ]
+  },
+  "goal": "oma-09-12-completion-and-resource-recovery",
+  "haircut_case": {
+    "eligible_collateral": [
+      150,
+      -150
+    ],
+    "eligible_factors": [
+      0.8,
+      0.5
+    ],
+    "paid_from_other_currency": false,
+    "partial_lots": 4,
+    "preclose_economic_nav": [
+      350,
+      350
+    ],
+    "recalled_currency": 0,
+    "recalled_principal": 600,
+    "remaining_lots": 6,
+    "same_native_market_clock": true,
+    "terminal_economic_nav": 352,
+    "terminal_maintenance_shortfall": 152.5,
+    "type": "paired declared collateral policies with identical initial economic facts",
+    "unfunded_recall_and_repayment_event_ids": [
+      121,
+      122
+    ]
+  },
+  "journal": {
+    "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-5/journal.jsonl",
+    "sha256": "30e9591ccbd549b20615dc1e974ed59fbbdeb3f8c8f77861a70ac0ca4723db83"
+  },
+  "junit": {
+    "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-5/source.xml",
+    "sha256": "138b60d7f00833f0bcf99883edc6fd5f7e21c598c754e1e834ccbbfa5045196e"
+  },
+  "native": {
+    "elf_sha256": "775ecc162b4a6ede2e2319ea90aa72dca42d16545255a73f9ae78cb6087d714f",
+    "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-10/attempt-2/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "ed80b7df239b201619ef161f466588b5da333be97c0a575afc6def77d84555bb"
+  },
+  "open": [
+    "Exact account-effective haircut transition and venue liquidation policy.",
+    "Forced conversion, takeover, settlement and async FX remain authority-gated.",
+    "Installed candidate parity and phase deliverables."
+  ],
+  "original_fixture_failures": {
+    "cleanup": {
+      "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-4/cleanup.json",
+      "sha256": "617a4839b6e8ae1286d4422a7b8e2f8ac443d3262a7759b82a45f89320fd6604"
+    },
+    "disposition": {
+      "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-4/disposition.json",
+      "sha256": "7feb72e97e6437ff7402f84bf587bb553754a126cc0110f7346703ab5f8638cb"
+    },
+    "junit": {
+      "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-4/source.xml",
+      "sha256": "e812361fe4ab78eedb34dd7e023adc37d9fc3d5098f54a0205802974cb8f00be"
+    }
+  },
+  "parallel_review": {
+    "changed_shared_source_paths": [],
+    "q121": "abcb43c313f86bd7d692a79f28e33c0c89573784",
+    "ri": "e2c790afdfad2f4998e103df7afa4f0300167f3b"
+  },
+  "phase": "OMA-10",
+  "producer_base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "qualified_roster": {
+    "path": "upgrade/local/oma-09-12-goal/oma-10/attempt-5/nodes.json",
+    "sha256": "86c7b7724cbed6302461bcdcaeed3905150ea870318c03a0b8a97a0793ce5c48"
+  },
+  "requirements": [
+    "OMA:LIQ-01",
+    "OMA:LIQ-03",
+    "OMA:LIQ-06 (native currency and retained recall)",
+    "OMA:INT-08 (modeled joint fixture)",
+    "OMA:COR-07 (cancel-only)"
+  ],
+  "schema": "quantbt.oma.phase10.cancel_haircut_debt_source.v1",
+  "source_parent": "7067b50e2438c6acce60f44189ed6e9fee83076c",
+  "status": "PASS_SOURCE_SCOPED",
+  "tests": {
+    "path": "tests/q12116/test_oma_risk_recovery.py",
+    "sha256": "1c5cf7620fcba41610434ddb571129fcefd7b03d6b2c2aa07d42202e0921ade9"
+  }
+}

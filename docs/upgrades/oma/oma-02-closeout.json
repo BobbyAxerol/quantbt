@@ -1,0 +1,574 @@
+{
+  "approval": "oma-02-05-foundation",
+  "artifacts": {
+    "sdist": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-02-05-goal/oma-02/attempt-16/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "1b45dda1dcf40e82f4c4b5ddcf25bb4b701b22aa41e49e94ff5cb075e5099c8b"
+    },
+    "sdist-wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-02-05-goal/oma-02/attempt-16/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "b467ca73fa0310e550872407ce9f93c64743120d5a99a1618e549f09605d2037"
+    },
+    "wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-02-05-goal/oma-02/attempt-16/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "b467ca73fa0310e550872407ce9f93c64743120d5a99a1618e549f09605d2037"
+    }
+  },
+  "build_dependency_sha256": "9c65364eaf33b49f8be95175161cce80c537bd931a811eb0e8d4ae276f1622ad",
+  "candidate": "d4072d46c241fb15cc153fcf3aa1a5d25f78b4fc",
+  "cleanup": {
+    "active_owners": [],
+    "available_after": {
+      "bytes": 15174176768,
+      "inodes": 5645830
+    },
+    "available_before": {
+      "bytes": 14986272768,
+      "inodes": 5638523
+    },
+    "host_pid1": "systemd",
+    "host_pids_checked": 177,
+    "observed_free_bytes_delta": 187904000,
+    "observed_free_inodes_delta": 7307,
+    "protected_files": 80,
+    "retained_allocated_bytes": 8994816,
+    "scope": {
+      "build": {
+        "allocated_bytes": 46571520,
+        "entries": 3786
+      },
+      "cache": {
+        "allocated_bytes": 4931584,
+        "entries": 136
+      },
+      "pytest": {
+        "allocated_bytes": 3608576,
+        "entries": 104
+      },
+      "site": {
+        "allocated_bytes": 132767744,
+        "entries": 3275
+      },
+      "tmp": {
+        "allocated_bytes": 0,
+        "entries": 0
+      }
+    },
+    "scratch_absent": true,
+    "source": {
+      "rev-parse": "d4072d46c241fb15cc153fcf3aa1a5d25f78b4fc",
+      "status": ""
+    },
+    "status": "PASS",
+    "utc": "2026-11-30T19:17:32.623135+00:00"
+  },
+  "command_receipts": [
+    {
+      "command_sha256": "ef41d8b3c2cbd1ab0eb09df3e53d1c2ded192591086ce4735428d01ad4f3286d",
+      "exit_code": 0,
+      "free_bytes": 15135203328,
+      "free_inodes": 5642139,
+      "key": "build",
+      "log_sha256": "2b8c90db0390f7e3350718bccd7d27c4f100d1ae4d280d1ad96e3372a2426f91",
+      "rss_bytes": 70938624,
+      "scratch_bytes": 46592000,
+      "utc": "2026-11-30T19:15:15.422373+00:00",
+      "wall_seconds": 15.22
+    },
+    {
+      "command_sha256": "dd2fe736faaddf14af40ddef43e4fb41f4b7b187c94891ae0c87e8c5c231232d",
+      "exit_code": 0,
+      "free_bytes": 15106646016,
+      "free_inodes": 5642121,
+      "key": "source-install",
+      "log_sha256": "1744d10f9fbd4cf65c449f86e5dc56857a1ff4dd91de83206593f738f41dc355",
+      "rss_bytes": 55025664,
+      "scratch_bytes": 75091968,
+      "utc": "2026-11-30T19:15:17.580517+00:00",
+      "wall_seconds": 2.03
+    },
+    {
+      "command_sha256": "6626b3a77e6e2c50245486965b38a62058d4b67f54ecd75a45ca362e8c4f8b98",
+      "exit_code": 0,
+      "free_bytes": 15103492096,
+      "free_inodes": 5642033,
+      "key": "source",
+      "log_sha256": "0d3def3742c592ba15c9464c9ee48987b37c8a50c6322c8fc0e2b5618ddc51f8",
+      "rss_bytes": 399847424,
+      "scratch_bytes": 77938688,
+      "utc": "2026-11-30T19:15:47.500158+00:00",
+      "wall_seconds": 29.85
+    },
+    {
+      "command_sha256": "35e04cb0c541facd10ed989d4dadf88e7c7f958bf578f4596409727ea8eb53bf",
+      "exit_code": 0,
+      "free_bytes": 15051247616,
+      "free_inodes": 5640397,
+      "key": "direct-install",
+      "log_sha256": "97f90c14625df95b12ef14a031987fbd513a7e3ce43e977965d497e9ccbd0d44",
+      "rss_bytes": 68579328,
+      "scratch_bytes": 130072576,
+      "utc": "2026-11-30T19:15:51.548459+00:00",
+      "wall_seconds": 3.93
+    },
+    {
+      "command_sha256": "45a7c18183a1381f43ea9e4ea3066c238f48f4b3048eb8fa1d442b77635d5462",
+      "exit_code": 0,
+      "free_bytes": 15050031104,
+      "free_inodes": 5640314,
+      "key": "direct",
+      "log_sha256": "2a051210e550430ab5fcfe4389c910d1670d32cfe450b0d61a32fe1de216a13b",
+      "rss_bytes": 402993152,
+      "scratch_bytes": 132919296,
+      "utc": "2026-11-30T19:16:20.316846+00:00",
+      "wall_seconds": 28.67
+    },
+    {
+      "command_sha256": "8bf41b2fe4b0a1d44bf434cd5caa1c82ef53ec188eb19a1dbe9b9978d7577f6d",
+      "exit_code": 0,
+      "free_bytes": 14997786624,
+      "free_inodes": 5638682,
+      "key": "rebuilt-install",
+      "log_sha256": "5a5cc41cd83c11bca1e8faf6c523b1f50f470a6795dfbd22ce19f37579844607",
+      "rss_bytes": 68845568,
+      "scratch_bytes": 185053184,
+      "utc": "2026-11-30T19:16:24.343438+00:00",
+      "wall_seconds": 3.92
+    },
+    {
+      "command_sha256": "059e58c0658c6c7d7bd0f1afe882097e04755778db36d2cd956a2bf91e3aaf53",
+      "exit_code": 0,
+      "free_bytes": 14986702848,
+      "free_inodes": 5638534,
+      "key": "rebuilt",
+      "log_sha256": "7655b958c9ef5b6fa48a46794352d01ed371be7b65dc67bc960646261355096a",
+      "rss_bytes": 403140608,
+      "scratch_bytes": 187899904,
+      "utc": "2026-11-30T19:16:52.881239+00:00",
+      "wall_seconds": 28.37
+    }
+  ],
+  "covered_guide_cases": {
+    "OMA:COR-01": {
+      "probes": {
+        "test_native_cash_spot_policy_binds_raw_units_and_keeps_committed_execution": [
+          "tests/q12116/test_oma_cash_spot_policy.py::test_native_cash_spot_policy_binds_raw_units_and_keeps_committed_execution"
+        ],
+        "test_rollout_uses_account_effective_time_and_ignores_unseen_suffix": [
+          "tests/q12116/test_oma_venue_policy.py::test_rollout_uses_account_effective_time_and_ignores_unseen_suffix"
+        ]
+      },
+      "scope": "Policy frontier and unaffected cash ledger; full conditional transition remains OMA-04/06."
+    },
+    "OMA:COR-02": {
+      "probes": {
+        "test_declared_advanced_account_is_refused_before_ordinary_translation": [
+          "tests/q12116/test_oma_venue_policy.py::test_declared_advanced_account_is_refused_before_ordinary_translation[change0]",
+          "tests/q12116/test_oma_venue_policy.py::test_declared_advanced_account_is_refused_before_ordinary_translation[change1]"
+        ],
+        "test_unsupported_units_payoff_price_domain_and_settlement_reject": [
+          "tests/q12116/test_okx_swap_execution.py::test_unsupported_units_payoff_price_domain_and_settlement_reject[changes0]",
+          "tests/q12116/test_okx_swap_execution.py::test_unsupported_units_payoff_price_domain_and_settlement_reject[changes1]",
+          "tests/q12116/test_okx_swap_execution.py::test_unsupported_units_payoff_price_domain_and_settlement_reject[changes2]",
+          "tests/q12116/test_okx_swap_execution.py::test_unsupported_units_payoff_price_domain_and_settlement_reject[changes3]",
+          "tests/q12116/test_okx_swap_execution.py::test_unsupported_units_payoff_price_domain_and_settlement_reject[changes4]",
+          "tests/q12116/test_okx_swap_execution.py::test_unsupported_units_payoff_price_domain_and_settlement_reject[changes5]"
+        ]
+      },
+      "scope": "Attribute eligibility and fail-closed product/profile scope; option economics are owned by OMA-03/05/10."
+    },
+    "OMA:COR-03": {
+      "probes": {
+        "test_configured_account_mode_guard_is_preserved": [
+          "tests/q12116/test_binance_usdm_execution.py::test_configured_account_mode_guard_is_preserved[overrides0]",
+          "tests/q12116/test_binance_usdm_execution.py::test_configured_account_mode_guard_is_preserved[overrides1]"
+        ],
+        "test_native_spot_binding_checks_declared_scope_before_execution": [
+          "tests/q12116/test_oma_cash_spot_policy.py::test_native_spot_binding_checks_declared_scope_before_execution[account-POLICY_SCOPE_MISMATCH]",
+          "tests/q12116/test_oma_cash_spot_policy.py::test_native_spot_binding_checks_declared_scope_before_execution[order-revision-POLICY_DEFINITION_MISMATCH]",
+          "tests/q12116/test_oma_cash_spot_policy.py::test_native_spot_binding_checks_declared_scope_before_execution[fee-POLICY_DEFINITION_MISMATCH]",
+          "tests/q12116/test_oma_cash_spot_policy.py::test_native_spot_binding_checks_declared_scope_before_execution[lifetime-POLICY_WINDOW_MISMATCH]"
+        ]
+      },
+      "scope": "Preflight refusal and account isolation; executed mode migration requires owner authority."
+    },
+    "OMA:COR-04": {
+      "probes": {
+        "test_later_confirmation_only_resolves_unknown_at_its_knowledge_clock": [
+          "tests/q12116/test_oma_venue_policy.py::test_later_confirmation_only_resolves_unknown_at_its_knowledge_clock"
+        ],
+        "test_tick_change_cancels_working_demand_without_reinterpreting_prices_or_duplicating_inventory": [
+          "tests/orders_q12108/test_public_effective_rules.py::test_tick_change_cancels_working_demand_without_reinterpreting_prices_or_duplicating_inventory"
+        ]
+      },
+      "scope": "Activation provenance and revision preservation; exact hedge margin values are OMA-04/05 inputs."
+    },
+    "OMA:DAT-01": {
+      "probes": {
+        "test_sixty_records_need_exact_unique_final_membership": [
+          "tests/contracts/test_oma_minute_resolution.py::test_sixty_records_need_exact_unique_final_membership[duplicate-ROW_ORDER]",
+          "tests/contracts/test_oma_minute_resolution.py::test_sixty_records_need_exact_unique_final_membership[unfinished-UNCONFIRMED_BAR]",
+          "tests/contracts/test_oma_minute_resolution.py::test_sixty_records_need_exact_unique_final_membership[out_of_order-ROW_ORDER]"
+        ]
+      },
+      "scope": "Admitted synthetic and bounded native /112 route evidence"
+    },
+    "OMA:DAT-02": {
+      "probes": {
+        "test_revision_identity_changes_while_known_prefix_and_parent_are_stable": [
+          "tests/contracts/test_oma_minute_resolution.py::test_revision_identity_changes_while_known_prefix_and_parent_are_stable"
+        ],
+        "test_supplied_hour_signal_survives_minute_mismatch_at_dst_fold": [
+          "tests/contracts/test_oma_minute_resolution.py::test_supplied_hour_signal_survives_minute_mismatch_at_dst_fold"
+        ]
+      },
+      "scope": "Admitted synthetic and bounded native /112 route evidence"
+    },
+    "OMA:DAT-03": {
+      "probes": {
+        "test_explicit_market_windows_preserve_zero_and_reject_bad_scope": [
+          "tests/contracts/test_oma_minute_resolution.py::test_explicit_market_windows_preserve_zero_and_reject_bad_scope"
+        ],
+        "test_supplied_hour_signal_survives_minute_mismatch_at_dst_fold": [
+          "tests/contracts/test_oma_minute_resolution.py::test_supplied_hour_signal_survives_minute_mismatch_at_dst_fold"
+        ]
+      },
+      "scope": "Admitted synthetic and bounded native /112 route evidence"
+    },
+    "OMA:DAT-04": {
+      "probes": {
+        "test_market_roles_preserve_sparse_and_unavailable_risk_inputs_per_clock": [
+          "tests/contracts/test_oma_minute_resolution.py::test_market_roles_preserve_sparse_and_unavailable_risk_inputs_per_clock"
+        ]
+      },
+      "scope": "Admitted synthetic and bounded native /112 route evidence"
+    },
+    "OMA:DAT-05": {
+      "probes": {
+        "test_market_roles_preserve_sparse_and_unavailable_risk_inputs_per_clock": [
+          "tests/contracts/test_oma_minute_resolution.py::test_market_roles_preserve_sparse_and_unavailable_risk_inputs_per_clock"
+        ],
+        "test_missing_kind_is_not_zero_or_a_different_financial_layer": [
+          "tests/contracts/test_q121_data.py::test_missing_kind_is_not_zero_or_a_different_financial_layer[borrow_capacity]",
+          "tests/contracts/test_q121_data.py::test_missing_kind_is_not_zero_or_a_different_financial_layer[borrow_rate]",
+          "tests/contracts/test_q121_data.py::test_missing_kind_is_not_zero_or_a_different_financial_layer[fx]",
+          "tests/contracts/test_q121_data.py::test_missing_kind_is_not_zero_or_a_different_financial_layer[fee]"
+        ]
+      },
+      "scope": "Admitted synthetic and bounded native /112 route evidence"
+    },
+    "OMA:DAT-06": {
+      "probes": {
+        "test_explicit_market_windows_preserve_zero_and_reject_bad_scope": [
+          "tests/contracts/test_oma_minute_resolution.py::test_explicit_market_windows_preserve_zero_and_reject_bad_scope"
+        ],
+        "test_minute_roles_preserve_zero_volume_and_reject_duplicate_or_unfinished_bars": [
+          "tests/contracts/test_q121_data.py::test_minute_roles_preserve_zero_volume_and_reject_duplicate_or_unfinished_bars[duplicate-ROW_ORDER]",
+          "tests/contracts/test_q121_data.py::test_minute_roles_preserve_zero_volume_and_reject_duplicate_or_unfinished_bars[unfinished-UNCONFIRMED_BAR]",
+          "tests/contracts/test_q121_data.py::test_minute_roles_preserve_zero_volume_and_reject_duplicate_or_unfinished_bars[zero-None]"
+        ]
+      },
+      "scope": "Verified zero and units at preparation. Executable halted/volume restrictions belong to OMA-07."
+    },
+    "OMA:DAT-07": {
+      "probes": {
+        "test_revision_identity_changes_while_known_prefix_and_parent_are_stable": [
+          "tests/contracts/test_oma_minute_resolution.py::test_revision_identity_changes_while_known_prefix_and_parent_are_stable"
+        ]
+      },
+      "scope": "Admitted synthetic and bounded native /112 route evidence"
+    },
+    "OMA:DAT-08": {
+      "probes": {
+        "test_market_roles_preserve_sparse_and_unavailable_risk_inputs_per_clock": [
+          "tests/contracts/test_oma_minute_resolution.py::test_market_roles_preserve_sparse_and_unavailable_risk_inputs_per_clock"
+        ],
+        "test_missing_kind_is_not_zero_or_a_different_financial_layer": [
+          "tests/contracts/test_q121_data.py::test_missing_kind_is_not_zero_or_a_different_financial_layer[borrow_capacity]",
+          "tests/contracts/test_q121_data.py::test_missing_kind_is_not_zero_or_a_different_financial_layer[borrow_rate]",
+          "tests/contracts/test_q121_data.py::test_missing_kind_is_not_zero_or_a_different_financial_layer[fx]",
+          "tests/contracts/test_q121_data.py::test_missing_kind_is_not_zero_or_a_different_financial_layer[fee]"
+        ]
+      },
+      "scope": "Role readiness and missing inputs; joint option/portfolio valuation is covered by the dependent profile phases."
+    },
+    "OMA:POL-01": {
+      "probes": {
+        "test_cash_spot_policy_preserves_the_full_native_account_id": [
+          "tests/q12116/test_oma_cash_spot_policy.py::test_cash_spot_policy_preserves_the_full_native_account_id"
+        ],
+        "test_native_spot_binding_checks_declared_scope_before_execution": [
+          "tests/q12116/test_oma_cash_spot_policy.py::test_native_spot_binding_checks_declared_scope_before_execution[account-POLICY_SCOPE_MISMATCH]",
+          "tests/q12116/test_oma_cash_spot_policy.py::test_native_spot_binding_checks_declared_scope_before_execution[order-revision-POLICY_DEFINITION_MISMATCH]",
+          "tests/q12116/test_oma_cash_spot_policy.py::test_native_spot_binding_checks_declared_scope_before_execution[fee-POLICY_DEFINITION_MISMATCH]",
+          "tests/q12116/test_oma_cash_spot_policy.py::test_native_spot_binding_checks_declared_scope_before_execution[lifetime-POLICY_WINDOW_MISMATCH]"
+        ],
+        "test_rollout_uses_account_effective_time_and_ignores_unseen_suffix": [
+          "tests/q12116/test_oma_venue_policy.py::test_rollout_uses_account_effective_time_and_ignores_unseen_suffix"
+        ]
+      },
+      "scope": "Admitted synthetic and bounded native /112 route evidence"
+    },
+    "OMA:POL-02": {
+      "probes": {
+        "test_actual_tier_crossing_uses_only_committed_volume_and_both_schedule_clocks": [
+          "tests/orders_q12108/test_public_effective_rules.py::test_actual_tier_crossing_uses_only_committed_volume_and_both_schedule_clocks[score]",
+          "tests/orders_q12108/test_public_effective_rules.py::test_actual_tier_crossing_uses_only_committed_volume_and_both_schedule_clocks[compact]",
+          "tests/orders_q12108/test_public_effective_rules.py::test_actual_tier_crossing_uses_only_committed_volume_and_both_schedule_clocks[audit]"
+        ],
+        "test_later_confirmation_only_resolves_unknown_at_its_knowledge_clock": [
+          "tests/q12116/test_oma_venue_policy.py::test_later_confirmation_only_resolves_unknown_at_its_knowledge_clock"
+        ]
+      },
+      "scope": "Effective/known native rule and synthetic activation; dated venue hedge inputs belong to exact profile and OMA-04/05."
+    },
+    "OMA:POL-03": {
+      "probes": {
+        "test_counterfactual_consent_and_actual_authority_are_separate": [
+          "tests/q12116/test_oma_venue_policy.py::test_counterfactual_consent_and_actual_authority_are_separate"
+        ],
+        "test_order_lowering_requires_rebinding_after_account_policy_expires": [
+          "tests/q12116/test_oma_venue_policy.py::test_order_lowering_requires_rebinding_after_account_policy_expires"
+        ],
+        "test_unknown_and_conflicting_transitions_are_typed": [
+          "tests/q12116/test_oma_venue_policy.py::test_unknown_and_conflicting_transitions_are_typed"
+        ]
+      },
+      "scope": "Admitted synthetic and bounded native /112 route evidence"
+    },
+    "OMA:POL-04": {
+      "probes": {
+        "test_future_definition_cannot_change_internal_financial_or_order_prefix": [
+          "tests/orders_q12108/test_public_effective_rules.py::test_future_definition_cannot_change_internal_financial_or_order_prefix"
+        ],
+        "test_tick_change_cancels_working_demand_without_reinterpreting_prices_or_duplicating_inventory": [
+          "tests/orders_q12108/test_public_effective_rules.py::test_tick_change_cancels_working_demand_without_reinterpreting_prices_or_duplicating_inventory"
+        ]
+      },
+      "scope": "Admitted synthetic and bounded native /112 route evidence"
+    },
+    "OMA:POL-05": {
+      "probes": {
+        "test_configured_account_mode_guard_is_preserved": [
+          "tests/q12116/test_binance_usdm_execution.py::test_configured_account_mode_guard_is_preserved[overrides0]",
+          "tests/q12116/test_binance_usdm_execution.py::test_configured_account_mode_guard_is_preserved[overrides1]"
+        ]
+      },
+      "scope": "Explicit unsupported mode guard; actual position/debt migration needs source rights and coherent account evidence."
+    },
+    "OMA:POL-06": {
+      "probes": {
+        "test_declared_currency_evidence_excludes_duplicate_and_foreign_custody": [
+          "tests/q12116/test_oma_cash_spot_policy.py::test_declared_currency_evidence_excludes_duplicate_and_foreign_custody"
+        ],
+        "test_native_cash_spot_policy_binds_raw_units_and_keeps_committed_execution": [
+          "tests/q12116/test_oma_cash_spot_policy.py::test_native_cash_spot_policy_binds_raw_units_and_keeps_committed_execution"
+        ],
+        "test_unknown_zero_mismatch_and_sub_quantum_evidence_fail_before_execution": [
+          "tests/q12116/test_oma_cash_spot_policy.py::test_unknown_zero_mismatch_and_sub_quantum_evidence_fail_before_execution[None]",
+          "tests/q12116/test_oma_cash_spot_policy.py::test_unknown_zero_mismatch_and_sub_quantum_evidence_fail_before_execution[]",
+          "tests/q12116/test_oma_cash_spot_policy.py::test_unknown_zero_mismatch_and_sub_quantum_evidence_fail_before_execution[0]",
+          "tests/q12116/test_oma_cash_spot_policy.py::test_unknown_zero_mismatch_and_sub_quantum_evidence_fail_before_execution[999.999]"
+        ]
+      },
+      "scope": "Admitted synthetic and bounded native /112 route evidence"
+    },
+    "OMA:POL-07": {
+      "probes": {
+        "test_declared_advanced_account_is_refused_before_ordinary_translation": [
+          "tests/q12116/test_oma_venue_policy.py::test_declared_advanced_account_is_refused_before_ordinary_translation[change0]",
+          "tests/q12116/test_oma_venue_policy.py::test_declared_advanced_account_is_refused_before_ordinary_translation[change1]"
+        ],
+        "test_unsupported_units_payoff_price_domain_and_settlement_reject": [
+          "tests/q12116/test_okx_swap_execution.py::test_unsupported_units_payoff_price_domain_and_settlement_reject[changes0]",
+          "tests/q12116/test_okx_swap_execution.py::test_unsupported_units_payoff_price_domain_and_settlement_reject[changes1]",
+          "tests/q12116/test_okx_swap_execution.py::test_unsupported_units_payoff_price_domain_and_settlement_reject[changes2]",
+          "tests/q12116/test_okx_swap_execution.py::test_unsupported_units_payoff_price_domain_and_settlement_reject[changes3]",
+          "tests/q12116/test_okx_swap_execution.py::test_unsupported_units_payoff_price_domain_and_settlement_reject[changes4]",
+          "tests/q12116/test_okx_swap_execution.py::test_unsupported_units_payoff_price_domain_and_settlement_reject[changes5]"
+        ]
+      },
+      "scope": "Admitted synthetic and bounded native /112 route evidence"
+    },
+    "OMA:POL-08": {
+      "probes": {
+        "test_binance_conditional_service_has_distinct_policy_scope": [
+          "tests/q12116/test_oma_venue_policy.py::test_binance_conditional_service_has_distinct_policy_scope"
+        ],
+        "test_public_native_attached_order_preserves_account_effective_policy": [
+          "tests/q12116/test_oma_venue_policy.py::test_public_native_attached_order_preserves_account_effective_policy"
+        ],
+        "test_unknown_and_conflicting_transitions_are_typed": [
+          "tests/q12116/test_oma_venue_policy.py::test_unknown_and_conflicting_transitions_are_typed"
+        ]
+      },
+      "scope": "Admitted synthetic and bounded native /112 route evidence"
+    }
+  },
+  "deferred": [
+    {
+      "closure": "credential-free dated account-effective snapshots and source field authority",
+      "id": "OMA-01/venue-reference",
+      "owner": "venue and data owners",
+      "status": "BLOCKED_PROFILE/DATA"
+    },
+    {
+      "closure": "actual margin recalculation, funding/cancel/conditional lifecycle on admitted policy",
+      "id": "OMA-02/transition/cross-phase",
+      "owner": "Q121 and OMA-04/05/06",
+      "status": "LATER_PHASE"
+    },
+    {
+      "closure": "fixed-fact valuation, joint risk and order runtime on qualified clocks and roles",
+      "id": "OMA-02/minute/runtime",
+      "owner": "OMA-03/05/07/11",
+      "status": "LATER_PHASE"
+    }
+  ],
+  "lane": "upgrade/local/oma-02-05-goal/oma-02/attempt-16",
+  "metrics": {
+    "peak_observed_scratch_bytes": 187899904,
+    "peak_rss_bytes": 403140608,
+    "wall_seconds_sum": 111.99
+  },
+  "native": {
+    "elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+    "path": ".maturin/q121-16-8/attempt-002/recorded-spot-reduction-group-112/native48/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "afb5564f019a0cf250d7dd4d98983827c9c9fbee2dd41ce689162f372ce01cc8"
+  },
+  "native_producer": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "packaged_core_sources": 765,
+  "phase_scope": [
+    "synthetic_cash_spot_static_native",
+    "synthetic_okx_swap_net_cross",
+    "synthetic_binance_usdm_net_cross",
+    "synthetic_static_attached",
+    "minute_data_preparation"
+  ],
+  "proof_dashboard": {
+    "cash_spot": {
+      "closing_base_count": 300,
+      "closing_quote_count": 96983,
+      "fees_quote_count": 17,
+      "opening_quote_count": 100000
+    },
+    "minute_signal": {
+      "first_mark_status": "UNAVAILABLE",
+      "minute_count": 60,
+      "supplied_close": "11",
+      "trade_aggregate_close": "10"
+    },
+    "native_definition_revision_event": {
+      "new": 2,
+      "old": 1,
+      "reason": "DEFINITION_CHANGED_CANCEL_ALL",
+      "synthetic_order": 10
+    },
+    "public_order_ids": [
+      "policy1",
+      "native cash spot order 10",
+      "static attached policy 901"
+    ],
+    "timeline": {
+      "account_a_revision_at_24": "old",
+      "account_a_revision_at_25": "new",
+      "account_b_revision_at_25": "other",
+      "account_effective": 25,
+      "confirmation_known": 30,
+      "known": 10,
+      "scheduled": 20,
+      "unknown_at_cutoff": {
+        "after_publication": "POLICY_ACTIVATION_UNKNOWN",
+        "before_publication": "old"
+      }
+    }
+  },
+  "retained_sha256": {
+    "admission.json": "5d903182401520f1b0f49f968ceba564450b8db2a03320574bcea7f0dd550b3e",
+    "build.log": "2b8c90db0390f7e3350718bccd7d27c4f100d1ae4d280d1ad96e3372a2426f91",
+    "build.py": "4481279f4736be93d5bc522919ec454a4e4b8673d3a5ae378b3a5076cfc889c3",
+    "build.time": "043a879536418c7976cb7e854d3b8588734243aa427aae2e09585130e8c88a2a",
+    "cleanup.json": "5a64868466ee42145b2d8c943732d8973ee01ae2b11b0f9778090a6b4db35b2a",
+    "cleanup.py": "1179fba9babbcb8160c174c3a054bd9a1e1baf304244a4188ca1e59e4e90ae3b",
+    "direct-install.log": "97f90c14625df95b12ef14a031987fbd513a7e3ce43e977965d497e9ccbd0d44",
+    "direct-install.time": "cf6293c1636c12e72e6fc63a2ec8b08d21878c9bbcbc893aca4b7ce5e27c2dd6",
+    "direct-origins.json": "7dfa66f5aff87f1695a4ef952bde69e6b7de88a2f41e94b320d75ac2bc79739a",
+    "direct.log": "2a051210e550430ab5fcfe4389c910d1670d32cfe450b0d61a32fe1de216a13b",
+    "direct.time": "e2733b164be0b3a814ceebaea35eb15a8c1e34e85363020a480e02c1da83ead3",
+    "direct.xml": "8d86c670ffcfb7f54957028b307e260b266f7886a8ecdd040f58ea4e667307cf",
+    "journal.jsonl": "0d479bac46cc96679612384619306909eefbe8adf01c1c3d4f6c9a8b2b5d922a",
+    "nodes.json": "a8f9ef52bed7834f999636a1d9082d19947fca6baec52cfbabc0cf7dbfaa9429",
+    "phase-cases.json": "decff65cedadfea61630ee5d4fbfdef4a128acb3ae17fedf78ae037aacc7095b",
+    "producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "b467ca73fa0310e550872407ce9f93c64743120d5a99a1618e549f09605d2037",
+    "producer/artifacts-core/quantbt_engine-1.2.1.tar.gz": "1b45dda1dcf40e82f4c4b5ddcf25bb4b701b22aa41e49e94ff5cb075e5099c8b",
+    "producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "b467ca73fa0310e550872407ce9f93c64743120d5a99a1618e549f09605d2037",
+    "producer/core-artifacts.json": "e239ed6ce8ed3da863c043f264e22a30dabe0e849333d5bf0b8587e608a118d9",
+    "producer/core-build-dependencies.json": "9c65364eaf33b49f8be95175161cce80c537bd931a811eb0e8d4ae276f1622ad",
+    "producer/core-build-intent.json": "28e35240707911705014f2730b9e6c5f80b4bdd723b8ce972c17759c91531273",
+    "producer/core-build-logs/sdist-intent.json": "6233659986c23f38b19d0931f57c8cde6f1af3e6568f71844bd7a1656aa1c852",
+    "producer/core-build-logs/sdist-result.json": "57afd3a9793d400cb955f2d7bafbfec67d11aea34c2e3becf000b95687678df2",
+    "producer/core-build-logs/sdist.stderr.log": "481ddf36a13d0129805ba5c3cc6f7988c3742364238b1c0b562bca532bc16e3d",
+    "producer/core-build-logs/sdist.stdout.log": "014ef52ab7351f73371748bb1fd961ebae0abdc545ec7240df15ad21e1b0e3b9",
+    "producer/core-build-logs/wheel-from-sdist-intent.json": "e85d02d82af718dcddaafb2f928a15684f2123913cc7719dea3f4ec0b2c121da",
+    "producer/core-build-logs/wheel-from-sdist-result.json": "6969deb46b9831fd51e13254a299f6a5637fd5dc1b71d54a21000b310c279459",
+    "producer/core-build-logs/wheel-from-sdist.stderr.log": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+    "producer/core-build-logs/wheel-from-sdist.stdout.log": "bcbd18bd38fdfaec05937d2aea9ed23ac01c598eaba299df4c2cc68ed0a9efef",
+    "producer/core-build-logs/wheel-intent.json": "d7cfb73a3f5a6c79f9bcbc115834895a55081b6e011dea120077d67594a5b8f9",
+    "producer/core-build-logs/wheel-result.json": "4ba6d50b0213af9b425df8c1300c167d48664893c2660f93c823e679945ed83b",
+    "producer/core-build-logs/wheel.stderr.log": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+    "producer/core-build-logs/wheel.stdout.log": "e114a0caf073b0d8041d8d6191a947cc5f06a11c3c5c1702d46e99d054f615d7",
+    "producer/core-source-freeze.json": "7fd94e0f660f566d5aba659533a8e259282336b979d3ca656419c170b3b41642",
+    "qualify.py": "b21ab7cbcb425cc0b0445b4b899005c63e2232eee4b9685716f004a6d048ce95",
+    "rebuilt-install.log": "5a5cc41cd83c11bca1e8faf6c523b1f50f470a6795dfbd22ce19f37579844607",
+    "rebuilt-install.time": "9ff9114848398c297b3504381b661b1bb295655830fca79df6156f84c95a4434",
+    "rebuilt-origins.json": "e7dc5e70cb7411ae21424866122e5de5ee1d192b7a1802ca12e294eb64bc42f0",
+    "rebuilt.log": "7655b958c9ef5b6fa48a46794352d01ed371be7b65dc67bc960646261355096a",
+    "rebuilt.time": "3d500ab47e8c7565874968a61fa87949e9fbfc46ef14c5ac3dbe6146afb129d7",
+    "rebuilt.xml": "9c512253b2eb5067c7bedc90b9b57f9ec35aed3b305f30ba293a98e9a7d96472",
+    "source-install.log": "1744d10f9fbd4cf65c449f86e5dc56857a1ff4dd91de83206593f738f41dc355",
+    "source-install.time": "aa608128f6a5447688e1bd950ca7da1b63e8f3f24b8cccc515b66472afd6f640",
+    "source.log": "0d3def3742c592ba15c9464c9ee48987b37c8a50c6322c8fc0e2b5618ddc51f8",
+    "source.time": "8a29114cdf72ca05c3f8a8855a2c6f493481ed5666154ccaa72a8730891e4659",
+    "source.xml": "ac33082e22f5abc9880e8375e8f68ee7e282e23d87d0c5f36016959cd9a02121"
+  },
+  "roles": {
+    "direct": {
+      "core_sha256": "b467ca73fa0310e550872407ce9f93c64743120d5a99a1618e549f09605d2037",
+      "junit_sha256": "8d86c670ffcfb7f54957028b307e260b266f7886a8ecdd040f58ea4e667307cf",
+      "native_elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+      "origins_sha256": "7dfa66f5aff87f1695a4ef952bde69e6b7de88a2f41e94b320d75ac2bc79739a",
+      "tests": 779,
+      "verified_module_origins": 328
+    },
+    "rebuilt": {
+      "core_sha256": "b467ca73fa0310e550872407ce9f93c64743120d5a99a1618e549f09605d2037",
+      "junit_sha256": "9c512253b2eb5067c7bedc90b9b57f9ec35aed3b305f30ba293a98e9a7d96472",
+      "native_elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+      "origins_sha256": "e7dc5e70cb7411ae21424866122e5de5ee1d192b7a1802ca12e294eb64bc42f0",
+      "tests": 779,
+      "verified_module_origins": 328
+    },
+    "source": {
+      "junit_sha256": "ac33082e22f5abc9880e8375e8f68ee7e282e23d87d0c5f36016959cd9a02121",
+      "tests": 779
+    }
+  },
+  "schema": "quantbt.oma.phase02.closeout.v1",
+  "scope_artifact_sha256": {
+    "account_product_order_matrix.json": "00ebdc830e210fc5423fac115eab45b3170b7910ef28ee41f4612034dd358d97",
+    "bar1m_resolution_plan_schema.md": "ea08f0e4ce91e90ecfcaf68cb6c7cf0fde42d0b5255edb71be21c6872d64ff0e",
+    "migration_matrix.json": "daeda211e25c7948df6d3c3456e9d61357f22a704a1c168a95907d3c6aa233d4",
+    "rule_provenance_manifest.json": "5810f4a4652eb52fed15a443ad45effcab864161513f83d263e763f62424fb54",
+    "venue_api_field_map.json": "c682eae5d693cdcb56d653d0518d1a9c70f8297e86a9c169519cf2d0a98487c8",
+    "venue_profile_specs/synthetic.json": "7743d5bddbcedfa6e773a167ee63b80de2fe632c892a807fbaf1d2ab8eb170dd"
+  },
+  "sibling_refs_at_exit": {
+    "Q121": "66e1ba2fd420bf0b89cc5de5d57a9c40f5351b6e",
+    "RI": "02470211adfdcd3adebffdcc337c17e4a5a09a3b"
+  },
+  "sibling_refs_at_run": {
+    "Q121": "293c9db20e2ccad10c6f35c9cd1626b88b03d823",
+    "RI": "deb2691a9592ecd4b4ce43757fc9bb6a44c373a2"
+  },
+  "status": "COMPLETE_SCOPED_WITH_DEFERRED_EVIDENCE"
+}

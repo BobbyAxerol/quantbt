@@ -1,0 +1,249 @@
+{
+  "artifacts": {
+    "sdist": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-02-05-goal/oma-02/attempt-9/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "02b76c52d4c7fb6150999a0226b0f6ff223a1245f84aa6aaf788727b927d95c6"
+    },
+    "sdist-wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-02-05-goal/oma-02/attempt-9/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "bdba560d4b9331bbe803d811bbe446ed2b9901dc132df07a00d68693ab24f504"
+    },
+    "wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/oma-v1.2/upgrade/local/oma-02-05-goal/oma-02/attempt-9/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "bdba560d4b9331bbe803d811bbe446ed2b9901dc132df07a00d68693ab24f504"
+    }
+  },
+  "candidate": "4bc20f21ac16efbc196d10ce82b0c6720d877b34",
+  "cleanup": {
+    "active_owners": [],
+    "available_after": {
+      "bytes": 15247568896,
+      "inodes": 5646524
+    },
+    "available_before": {
+      "bytes": 15060299776,
+      "inodes": 5639232
+    },
+    "host_pid1": "systemd",
+    "host_pids_checked": 180,
+    "observed_free_bytes_delta": 187269120,
+    "observed_free_inodes_delta": 7292,
+    "protected_files": 65,
+    "retained_allocated_bytes": 8830976,
+    "scope": {
+      "build": {
+        "allocated_bytes": 46489600,
+        "entries": 3778
+      },
+      "cache": {
+        "allocated_bytes": 4931584,
+        "entries": 136
+      },
+      "pytest": {
+        "allocated_bytes": 3608576,
+        "entries": 104
+      },
+      "site": {
+        "allocated_bytes": 132665344,
+        "entries": 3267
+      },
+      "tmp": {
+        "allocated_bytes": 0,
+        "entries": 0
+      }
+    },
+    "scratch_absent": true,
+    "source": {
+      "rev-parse": "4bc20f21ac16efbc196d10ce82b0c6720d877b34",
+      "status": ""
+    },
+    "status": "PASS",
+    "utc": "2026-11-30T18:54:56.138450+00:00"
+  },
+  "command_receipts": [
+    {
+      "command_sha256": "54ec76dab3fd35cea8f91226022e79b35dbd95d3c20887b6c902ca1bc10cf81f",
+      "exit_code": 0,
+      "free_bytes": 15208869888,
+      "free_inodes": 5642795,
+      "key": "build",
+      "log_sha256": "9eb79d5bd793d9790292fb4a36362ed0aae3f598640bd002ea3686440edfa4c5",
+      "rss_bytes": 71561216,
+      "scratch_bytes": 46510080,
+      "utc": "2026-11-30T18:53:11.831401+00:00",
+      "wall_seconds": 13.23
+    },
+    {
+      "command_sha256": "7089a05cddb5b0785bf3258a85b29a1352275526ad34e75436a6fc6bd24622f1",
+      "exit_code": 0,
+      "free_bytes": 15180333056,
+      "free_inodes": 5642777,
+      "key": "source-install",
+      "log_sha256": "1744d10f9fbd4cf65c449f86e5dc56857a1ff4dd91de83206593f738f41dc355",
+      "rss_bytes": 55209984,
+      "scratch_bytes": 75010048,
+      "utc": "2026-11-30T18:53:13.706985+00:00",
+      "wall_seconds": 1.79
+    },
+    {
+      "command_sha256": "3ed68b7aaca87ef6ad49a75fd6220cf02b04156e740a94ae622e1754ebf7ccd6",
+      "exit_code": 0,
+      "free_bytes": 15176740864,
+      "free_inodes": 5642698,
+      "key": "source",
+      "log_sha256": "3fff84715bc9fb82ddb5a630ce6350488efc882243ba5d04da4e04f30d72e6c3",
+      "rss_bytes": 401485824,
+      "scratch_bytes": 77856768,
+      "utc": "2026-11-30T18:53:42.013758+00:00",
+      "wall_seconds": 28.23
+    },
+    {
+      "command_sha256": "a873427796c875b4485eb16dd7a964947a1e1d9861349d2bbb634b853466aef7",
+      "exit_code": 0,
+      "free_bytes": 15124529152,
+      "free_inodes": 5641069,
+      "key": "direct-install",
+      "log_sha256": "c2ba4af0b40d5a66be751a4696658851fb722139807387ba11a98d6a32a9f9b8",
+      "rss_bytes": 68726784,
+      "scratch_bytes": 129937408,
+      "utc": "2026-11-30T18:53:46.026682+00:00",
+      "wall_seconds": 3.87
+    },
+    {
+      "command_sha256": "04f904ac82881db4a1f6c1068afd6c4453a6ce90064c6c184ea4be7fa1c06c7c",
+      "exit_code": 0,
+      "free_bytes": 15119523840,
+      "free_inodes": 5640977,
+      "key": "direct",
+      "log_sha256": "724aa66f580e64a0feb884f7425be9d92953f533ea06162b3e7026b0131d264f",
+      "rss_bytes": 409149440,
+      "scratch_bytes": 132784128,
+      "utc": "2026-11-30T18:54:13.195961+00:00",
+      "wall_seconds": 27.07
+    },
+    {
+      "command_sha256": "06c2afe6a0fee8bcf3fce82bd91bb524f0b4053087571de4fc77152a86f26e00",
+      "exit_code": 0,
+      "free_bytes": 15067295744,
+      "free_inodes": 5639347,
+      "key": "rebuilt-install",
+      "log_sha256": "e61fe9bf116f210ce268d65396580665d42d1f1c2da78c564fcb4b1518affbfa",
+      "rss_bytes": 68657152,
+      "scratch_bytes": 184868864,
+      "utc": "2026-11-30T18:54:17.270268+00:00",
+      "wall_seconds": 3.96
+    },
+    {
+      "command_sha256": "6650d2c4a3a1ee8ef2cd681c12398cb452d9ddaf2ecafebccfd179a699764010",
+      "exit_code": 0,
+      "free_bytes": 15062331392,
+      "free_inodes": 5639239,
+      "key": "rebuilt",
+      "log_sha256": "709149660972f3b950dad72ca7effd809a6a1ce5048386d0393d2a4c8411e4a3",
+      "rss_bytes": 400437248,
+      "scratch_bytes": 187715584,
+      "utc": "2026-11-30T18:54:44.464266+00:00",
+      "wall_seconds": 27.08
+    }
+  ],
+  "lane": "upgrade/local/oma-02-05-goal/oma-02/attempt-9",
+  "metrics": {
+    "peak_rss_bytes": 409149440,
+    "peak_scratch_bytes": 187715584,
+    "sum_wall_seconds": 105.23
+  },
+  "native_producer": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "offline_build_inputs_sha256": "c6149b4b2746a445bdd780dbe2d02f6dcab4fa5a0b32d8d176cbf15e47a3913c",
+  "open_items": [
+    "OMA-02/policy/financial-binding",
+    "OMA-02/data/minute-and-fields",
+    "OMA-02/venue/account-authority",
+    "OMA-02/transition/cross-phase"
+  ],
+  "retained_sha256": {
+    "admission.json": "406605f9d293e1234bbf92d9b4851412b773bc41092de76b870479dede20b135",
+    "build.log": "9eb79d5bd793d9790292fb4a36362ed0aae3f598640bd002ea3686440edfa4c5",
+    "build.py": "4481279f4736be93d5bc522919ec454a4e4b8673d3a5ae378b3a5076cfc889c3",
+    "build.time": "fcd1c96b13a1e22614982730f5bdff2e5aa8403fa99fbc57975a8eb205d5afe2",
+    "cleanup.json": "58232d09214ea76c19645aea33f374c8bc6ee320864bcb1dc5743f9701d32990",
+    "cleanup.py": "1179fba9babbcb8160c174c3a054bd9a1e1baf304244a4188ca1e59e4e90ae3b",
+    "direct-install.log": "c2ba4af0b40d5a66be751a4696658851fb722139807387ba11a98d6a32a9f9b8",
+    "direct-install.time": "f108946216cf066a8876fe89a15f5759e3146e032c29feff72b4b05204b398e7",
+    "direct-origins.json": "c45a3e3f52d9cb92309bf7cafa77c95045bc401e2b0dcecd876273d84d64aaff",
+    "direct.log": "724aa66f580e64a0feb884f7425be9d92953f533ea06162b3e7026b0131d264f",
+    "direct.time": "26f443c272019d41f9d31965e5f7726f65b1a41f0ca1875efc806bfe0c6d8b5c",
+    "direct.xml": "d9e5c5df1a7d703b85d6ffdada1c6a375bd18db4e8c88d1a009905ba7b612cf6",
+    "journal.jsonl": "53b46b9be45fe9e3c1034c355602090075e2a0d0d2a95e4178e5dbbf08d592d8",
+    "producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "bdba560d4b9331bbe803d811bbe446ed2b9901dc132df07a00d68693ab24f504",
+    "producer/artifacts-core/quantbt_engine-1.2.1.tar.gz": "02b76c52d4c7fb6150999a0226b0f6ff223a1245f84aa6aaf788727b927d95c6",
+    "producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "bdba560d4b9331bbe803d811bbe446ed2b9901dc132df07a00d68693ab24f504",
+    "producer/core-artifacts.json": "01419ae8b1c51cc51f4dfb8e10efbc3fc3d3be5f89f0e9a489d4dfe2b64f71ba",
+    "producer/core-build-dependencies.json": "c6149b4b2746a445bdd780dbe2d02f6dcab4fa5a0b32d8d176cbf15e47a3913c",
+    "producer/core-build-intent.json": "28e35240707911705014f2730b9e6c5f80b4bdd723b8ce972c17759c91531273",
+    "producer/core-build-logs/sdist-intent.json": "493e11f90c9b89e27e423c95603751bf1ef12f434f4f51fdc895feb5bf0ebe6d",
+    "producer/core-build-logs/sdist-result.json": "089e9f2ad016f56bf6fdc87af6f11e54ba9b080b7ee0a18280e67dca3bf90804",
+    "producer/core-build-logs/sdist.stderr.log": "481ddf36a13d0129805ba5c3cc6f7988c3742364238b1c0b562bca532bc16e3d",
+    "producer/core-build-logs/sdist.stdout.log": "8a4ff2e203242d70c57ed2e9b2eea006b406cb58da3796d8ea852a99257f5d9e",
+    "producer/core-build-logs/wheel-from-sdist-intent.json": "107bec3b3ad2f21dc5539426f6e9585aee5505dc6840e1033450b607d0224c3b",
+    "producer/core-build-logs/wheel-from-sdist-result.json": "6a3bd7919a585d348766c57419347f04cdb12bb102db7fd12ed81b25c2bdda10",
+    "producer/core-build-logs/wheel-from-sdist.stderr.log": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+    "producer/core-build-logs/wheel-from-sdist.stdout.log": "f4360b764294e28a16722c061aa0d24d6687278287f0511e9ea21f0c3f23a9ee",
+    "producer/core-build-logs/wheel-intent.json": "1c6e5e61725e247c945009e6c8e0b98dd3b398e0d9e709ffb444587749ce5d21",
+    "producer/core-build-logs/wheel-result.json": "12e7c74f7bebe9b509d2512bfc360b957e7645cd1f1fbda5d3b8dbd175846b5e",
+    "producer/core-build-logs/wheel.stderr.log": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+    "producer/core-build-logs/wheel.stdout.log": "3b222c0bd56d5efa9179f5bd35d470fedfc4a83fe6ac68ecf493d13805d594d3",
+    "producer/core-source-freeze.json": "7de08776d18344135599fd2cbc08833a79aa9159fc36061b65c594503aa117c0",
+    "qualify.py": "b21ab7cbcb425cc0b0445b4b899005c63e2232eee4b9685716f004a6d048ce95",
+    "rebuilt-install.log": "e61fe9bf116f210ce268d65396580665d42d1f1c2da78c564fcb4b1518affbfa",
+    "rebuilt-install.time": "dd94f5a7b53b827201791695220b8a45439caf9c0bae75fc79b6894c44635953",
+    "rebuilt-origins.json": "84c24b3c8aee2b345e667da6837f8ea099810ed5927b48f1661e71d7532473a2",
+    "rebuilt.log": "709149660972f3b950dad72ca7effd809a6a1ce5048386d0393d2a4c8411e4a3",
+    "rebuilt.time": "e405d04a425bd214d16e73b6f4e2988583275e4163b6ebc17837fb5cb7798db2",
+    "rebuilt.xml": "badcf605615369fd803667f20db4cae46dafd1a5b6eeabd86eefb8c2e8ed0198",
+    "source-install.log": "1744d10f9fbd4cf65c449f86e5dc56857a1ff4dd91de83206593f738f41dc355",
+    "source-install.time": "debc82e6d5580af59a1225329be665e388bbee77b73a098532a6eadd1dd42c7f",
+    "source.log": "3fff84715bc9fb82ddb5a630ce6350488efc882243ba5d04da4e04f30d72e6c3",
+    "source.time": "99637e3880591dee5177e43f77e7b85e4729e87ec7f9315383acd710761cd8bf",
+    "source.xml": "530e3ecbbf2c387359ac319e7ce7d0215bb761c0a1bc9e7c7b0c48e1c8a2b947"
+  },
+  "roles": {
+    "direct": {
+      "core": "bdba560d4b9331bbe803d811bbe446ed2b9901dc132df07a00d68693ab24f504",
+      "junit_sha256": "d9e5c5df1a7d703b85d6ffdada1c6a375bd18db4e8c88d1a009905ba7b612cf6",
+      "native": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+      "origins_sha256": "c45a3e3f52d9cb92309bf7cafa77c95045bc401e2b0dcecd876273d84d64aaff",
+      "passed": 734,
+      "verified_modules": 324
+    },
+    "rebuilt": {
+      "core": "bdba560d4b9331bbe803d811bbe446ed2b9901dc132df07a00d68693ab24f504",
+      "junit_sha256": "badcf605615369fd803667f20db4cae46dafd1a5b6eeabd86eefb8c2e8ed0198",
+      "native": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+      "origins_sha256": "84c24b3c8aee2b345e667da6837f8ea099810ed5927b48f1661e71d7532473a2",
+      "passed": 734,
+      "verified_modules": 324
+    },
+    "source": {
+      "junit_sha256": "530e3ecbbf2c387359ac319e7ce7d0215bb761c0a1bc9e7c7b0c48e1c8a2b947",
+      "passed": 734
+    }
+  },
+  "roster": {
+    "expected": 734,
+    "path": "upgrade/local/oma-02-05-goal/oma-02/attempt-8/nodes.json",
+    "sha256": "1a3d192707816b7fab0b12d9f3b8e0c2929916bdd9e4df4f2a0ed18b2d5f8a12"
+  },
+  "schema": "quantbt.oma.venue-policy-candidate.v1",
+  "siblings_at_admission": {
+    "Q121": "293c9db20e2ccad10c6f35c9cd1626b88b03d823",
+    "RI": "9dc662613c05a026f735c5c1e93b68be5b07953e"
+  },
+  "source_package_files": 763,
+  "status": "PASS_ORDINARY_SCOPE_SOURCE_AND_INSTALLED_PHASE_OPEN",
+  "synthetic_data": {
+    "tests/fixtures/q12102_data/adp_core/expected_trace.json": "8f8f9db1bcd63e052d2f8e43505eb682478068191f38f81d7a8fbd38f931f2d7",
+    "tests/fixtures/q12102_data/adp_core/manifest.json": "68298792c7de771b9f9949676b968747986bf6490bfbfe2a00e746c1d3bb4b67",
+    "tests/fixtures/q12102_data/adp_core/request.json": "a5fff5d34d12ff361a9f0a316766eaa1be18607a0ceb4b4c03a30d78727c7d65",
+    "tests/fixtures/q12102_data/adp_core/rows.json": "cdf17620f5a7c03f9d348cee38a666f0e7f4c8be03a3be917063686320f357ad"
+  }
+}

@@ -1,7 +1,7 @@
 //! Callback staging touches order metadata only. Scheduling/admission/finance
 //! remain with the native owner; a prepared batch has no external effects.
 
-use super::{state::NativeOrderV1, *};
+use super::{campaign_slots::CampaignSlotPreview, state::NativeOrderV1, *};
 use crate::{
     account::native_currency::{FinancialErrorV1, FinancialResult},
     orders::{
@@ -47,6 +47,15 @@ impl OrderExecutionStateV1 {
         commands: &[OrderCommandV1],
         at: i64,
     ) -> FinancialResult<PreparedOrderSubmissionsV1> {
+        self.prepare_submissions_with_campaign_slots(commands, at, None)
+    }
+
+    pub(crate) fn prepare_submissions_with_campaign_slots(
+        &self,
+        commands: &[OrderCommandV1],
+        at: i64,
+        policy: Option<CampaignEntrySlotsV1>,
+    ) -> FinancialResult<PreparedOrderSubmissionsV1> {
         if commands.len() > self.profile.maximum_commands_per_callback || self.callback_failed {
             return Err(FinancialErrorV1::InvalidInput(
                 "order callback command bound/state",
@@ -60,6 +69,7 @@ impl OrderExecutionStateV1 {
             updates: BTreeMap::new(),
             next_priority: self.next_priority,
         };
+        let mut slots = policy.map(|policy| CampaignSlotPreview::from_orders(policy, self)).transpose()?;
         for command in commands {
             validate_command_shape(command)?;
             if let Some(old) = seen.insert(command.command_id, command) {
@@ -88,6 +98,8 @@ impl OrderExecutionStateV1 {
                 OrderCommandKindV1::Place(place) => {
                     if handle.is_some() || batch.updates.contains_key(&order_id) {
                         Some("ORDER_ID_ALREADY_USED")
+                    } else if let Some(reason) = slots.as_mut().and_then(|preview| preview.try_place(place)) {
+                        Some(reason)
                     } else {
                         let limits = HistoryLimitsV1 {
                             commands: self.profile.maximum_reports_per_order,
@@ -162,6 +174,14 @@ impl OrderExecutionStateV1 {
                                 ..
                             } = command.kind
                             {
+                                if policy.is_some() && order.place.reduce_only && total != order.place.demand {
+                                    batch.commands.push(SubmittedCommandV1 {
+                                        command: command.clone(),
+                                        requested_at: at,
+                                        early_rejection: Some("CAMPAIGN_CLOSE_QUANTITY_AMEND"),
+                                    });
+                                    continue;
+                                }
                                 if std::mem::discriminant(&total)
                                     != std::mem::discriminant(&order.place.demand)
                                     || matches!((total, order.place.demand), (OrderDemandV1::Quote {mode: left, ..}, OrderDemandV1::Quote {mode: right, ..}) if left != right)

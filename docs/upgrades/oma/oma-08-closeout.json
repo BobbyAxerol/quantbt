@@ -1,0 +1,653 @@
+{
+  "approval": {
+    "path": "upgrade/local/oma-v1.2/upgrade/QUANTBT_OMA_06_08_GOAL_APPROVAL_V1_2_VI.md",
+    "sha256": "e3f5d17db85b1fd99188d99b7e952a8be832166b76f21c16461d6d1c719c5fbb"
+  },
+  "candidate": {
+    "build_manifest": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/producer/core-artifacts.json",
+      "sha256": "737cb9379587dacc07d25020199243d7616502550eaa3dcc0d7584415f9c07cb"
+    },
+    "core": {
+      "sdist": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "1146bf11ae8985a0d8cd8cbf417ed2435c449a7bb63b56501f3c9fc1b2ed4b3b"
+      },
+      "sdist-wheel": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "4a2c562fc6a223e8f52b440cc912f10d1ce062612334cb356dcd1f2b791b53aa"
+      },
+      "wheel": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "4a2c562fc6a223e8f52b440cc912f10d1ce062612334cb356dcd1f2b791b53aa"
+      }
+    },
+    "native": {
+      "elf_sha256": "0ec44ec8c790c3f274564f09e4801ea394a5191b4a3ede00550d5606f4da7781",
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-6/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+      "wheel_sha256": "c999810963af4e0a5d15aebf5edb75b762cf8730bb23ea5e29b60f5839bee72f"
+    },
+    "predecessor": {
+      "elf_sha256": "91810b5c8aafaeafa797c14c44b2c767e5a7c6e8266c524f9ae21fe9690c98b0",
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-07/attempt-11/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+      "wheel_sha256": "a7721e44268b7dc61f3cb50a762f6a562dd3b7214a233f8afe13ee763753d201"
+    },
+    "producer_base": "320cc4a80213502a13287531f893ad76754d2fe2",
+    "source": "3af20eaa7647192ec7d6b7db90874fcdd8c43937"
+  },
+  "cleanup": {
+    "phase_lanes": [
+      [
+        "oma-08",
+        "attempt-1",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-1/cleanup.json",
+          "sha256": "5594e3514e68e09b7670fcd73558966abc2a63b84eced2487f0ce2074216d5a8"
+        }
+      ],
+      [
+        "oma-08",
+        "attempt-2",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-2/cleanup.json",
+          "sha256": "0539f302acb01d13e486e90a4a9ea62676844c1b8c6a820777977496fddc19b5"
+        }
+      ],
+      [
+        "oma-08",
+        "attempt-3",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-3/cleanup.json",
+          "sha256": "701d270260d90a882323ec142b1fc42b3da2bc57068525bc3751cc6b4a665a34"
+        }
+      ],
+      [
+        "oma-08",
+        "attempt-4",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-4/cleanup.json",
+          "sha256": "182e00174292459eab0a4541c947f3485540d86a944eeb2438f828e5200b7b1d"
+        }
+      ],
+      [
+        "oma-08",
+        "attempt-5",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-5/cleanup.json",
+          "sha256": "7a0bcb6d4c0da239a1a879d6fedf14f8f01174badf993432b2da3dd767b12d42"
+        }
+      ],
+      [
+        "oma-08",
+        "attempt-6",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-6/cleanup.json",
+          "sha256": "234f38f8634a8b37defd59c1da3f063034a270d3b12781ab42e5594203c679e6"
+        }
+      ],
+      [
+        "oma-08",
+        "attempt-7",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-7/cleanup.json",
+          "sha256": "71f5bb6d421ffb97586892cb025548984fd20d9a08dd68c29a6bccc8fdd94a5e"
+        }
+      ],
+      [
+        "oma-08",
+        "attempt-8",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-8/cleanup.json",
+          "sha256": "158e39ee81cf38e1d7587df82784058e6b8bf9206280400ec046761129433226"
+        }
+      ],
+      [
+        "oma-08",
+        "attempt-9",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-9/cleanup.json",
+          "sha256": "ea410b9403feb83fc27712de94c082d070a71febcf11382aa30facfe3e2fe492"
+        }
+      ],
+      [
+        "oma-08",
+        "attempt-10",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-10/cleanup.json",
+          "sha256": "2d45b8966b3f1b584c2294befde763965d6704d7ebe7c9025f42e2104750911f"
+        }
+      ],
+      [
+        "oma-08",
+        "attempt-11",
+        {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-08/attempt-11/cleanup.json",
+          "sha256": "8d57c176ad6ff8370d1cb76ceed5bb0a0c1999a7d8ef5afbd0d47004aa3c9b4f"
+        }
+      ]
+    ],
+    "shared_final_run": {
+      "available_after": {
+        "bytes": 14453727232,
+        "inodes": 5636961
+      },
+      "available_before": {
+        "bytes": 14168334336,
+        "inodes": 5626557
+      },
+      "host_pids_checked": 177,
+      "observed_free_bytes_delta": 285392896,
+      "observed_free_inodes_delta": 10404,
+      "protected_files": 2319,
+      "receipt": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/cleanup.json",
+        "sha256": "3ca1820e132df051805b67e45e135b2caf6f10ff92c1e460d41a9afebca40b45"
+      },
+      "retained_allocated_bytes": 10964992,
+      "scratch_absent": true
+    }
+  },
+  "coverage": {
+    "OMA-08/W1": {
+      "guide_requirements": "ALG-01",
+      "installed_witness_nodes": [
+        "tests/q12116/test_oma_actual_fill_bracket.py::test_four_profit_quotas_use_40_actual_lots_and_close_only_the_due_target[first_fill-6]",
+        "tests/q12116/test_oma_actual_fill_bracket.py::test_four_profit_quotas_use_40_actual_lots_and_close_only_the_due_target[parent_terminal_with_fill-10]",
+        "tests/q12116/test_oma_actual_fill_bracket.py::test_canceled_parent_without_the_required_fills_has_no_protection[full_fill-40]",
+        "tests/q12116/test_oma_actual_fill_bracket.py::test_canceled_parent_without_the_required_fills_has_no_protection[first_fill-0]",
+        "tests/q12116/test_oma_actual_fill_bracket.py::test_canceled_parent_without_the_required_fills_has_no_protection[parent_terminal_with_fill-0]",
+        "tests/q12116/test_oma_actual_fill_bracket.py::test_full_fill_profile_waits_for_all_100_actual_entry_lots"
+      ]
+    },
+    "OMA-08/W2": {
+      "guide_requirements": "ALG-02/03 and INT-04",
+      "installed_witness_nodes": [
+        "tests/q12116/test_oma_actual_fill_bracket.py::test_alternate_stop_closes_only_30_lots_after_the_first_actual_profit_fill",
+        "tests/q12116/test_oma_actual_fill_bracket.py::test_rejected_stop_preserves_the_live_profit_order_and_unprotected_lots",
+        "tests/q12116/test_oma_actual_fill_bracket.py::test_late_entry_during_cancel_keeps_actual_lots_and_updates_remaining_protection_basis"
+      ]
+    },
+    "OMA-08/W3": {
+      "guide_requirements": "ALG-05/06 and INT-03 declared model",
+      "installed_witness_nodes": [
+        "tests/q12116/test_oma_campaign_entry_slots.py::test_two_slot_policy_keeps_third_of_fifteen_campaigns_out_of_actual_admission",
+        "tests/q12116/test_oma_campaign_entry_slots.py::test_one_callback_batch_reserves_two_slots_before_scheduling_the_third",
+        "tests/q12116/test_oma_campaign_entry_slots.py::test_filled_and_working_children_are_one_campaign_during_competing_signals",
+        "tests/q12116/test_oma_campaign_entry_slots.py::test_slot_policy_and_unreceived_cancel_survive_durable_restore",
+        "tests/q12116/test_oma_campaign_entry_slots.py::test_partial_entry_keeps_slot_after_cancel_until_close_receipt",
+        "tests/q12116/test_oma_campaign_entry_slots.py::test_slot_route_refuses_unattributed_opening_inventory"
+      ]
+    },
+    "OMA-08/W4": {
+      "guide_requirements": "ALG-07",
+      "installed_witness_nodes": [
+        "tests/algorithms_q12110/test_q12110_public.py::test_cancel_pending_old_child_late_fill_does_not_restore_its_target_twice",
+        "tests/algorithms_q12110/test_q12110_public.py::test_chase_deadline_cancels_honest_remainder_without_implicit_market_order",
+        "tests/q12116/test_literal_fok_chase.py::test_literal_fok_chase_inputs_are_pure_and_independently_feasible",
+        "tests/q12116/test_literal_fok_chase.py::test_actual_literal_fok_chase[FOK_LIMIT]",
+        "tests/q12116/test_literal_fok_chase.py::test_actual_literal_fok_chase[CHASE_DEADLINE]",
+        "tests/q12116/test_literal_fok_chase.py::test_actual_literal_fok_chase[CHASE_DISTANCE]",
+        "tests/q12116/test_oma_parent_lot_budget.py::test_sliced_parent_100_reserves_30_live_and_releases_only_its_real_remainder"
+      ]
+    },
+    "OMA-08/W5": {
+      "guide_requirements": "Registered policy and Original dispositions",
+      "installed_witness_nodes": [
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[10000-0-2]",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[20000-0-4]",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[30000-0-6]",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[20000-1-3]",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_grid_policies_share_the_same_bounce_tape_with_different_eligible_arrivals[conditional-100-10-expected_fills0]",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_grid_policies_share_the_same_bounce_tape_with_different_eligible_arrivals[hybrid-100-10-expected_fills1]",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_grid_policies_share_the_same_bounce_tape_with_different_eligible_arrivals[preactivation-99-3-expected_fills2]",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_rolling_funded_subset_releases_only_on_the_cancellation_receipt",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_overnight_funding_and_mark_revalue_actual_inventory_with_a_grid_order_still_working"
+      ]
+    },
+    "OMA-08/W6": {
+      "guide_requirements": "ALG-04/08 and EX1-08 declared tape",
+      "installed_witness_nodes": [
+        "tests/q12116/test_oma_actual_fill_bracket.py::test_late_entry_during_cancel_keeps_actual_lots_and_updates_remaining_protection_basis",
+        "tests/q12116/test_oma_matching_constraints.py::test_declared_intraminute_paths_with_the_same_ohlc_have_distinct_trailing_outcomes[110-99-5]",
+        "tests/q12116/test_oma_matching_constraints.py::test_declared_intraminute_paths_with_the_same_ohlc_have_distinct_trailing_outcomes[99-110-0]",
+        "tests/q12116/test_oma_campaign_entry_slots.py::test_two_slot_policy_keeps_third_of_fifteen_campaigns_out_of_actual_admission",
+        "tests/q12116/test_oma_campaign_entry_slots.py::test_physical_reduce_only_can_displace_another_campaign_and_parent_budget_refuses_it",
+        "tests/q12116/test_oma_minute_feedback.py::test_private_bar_change_cannot_leak_through_admission_or_use_closed_minute_capacity"
+      ]
+    },
+    "OMA-08/W7": {
+      "guide_requirements": "COR-09/10/12/15 and feasibility ladder",
+      "installed_witness_nodes": [
+        "tests/q12116/test_oma_matching_constraints.py::test_declared_minute_path_splits_arrival_and_later_passive_capacity[ioc-expected0]",
+        "tests/q12116/test_oma_matching_constraints.py::test_declared_minute_path_splits_arrival_and_later_passive_capacity[fok-expected1]",
+        "tests/q12116/test_oma_matching_constraints.py::test_declared_minute_path_splits_arrival_and_later_passive_capacity[gtc-expected2]",
+        "tests/q12116/test_oma_matching_constraints.py::test_two_same_clock_orders_share_one_five_lot_opportunity",
+        "tests/q12116/test_oma_feedback_publication.py::test_same_publication_clock_selects_delivery_without_changing_economic_tape[None-expected0-3]",
+        "tests/q12116/test_oma_feedback_publication.py::test_same_publication_clock_selects_delivery_without_changing_economic_tape[SEQUENTIAL_FEEDBACK-expected1-3]",
+        "tests/q12116/test_oma_feedback_publication.py::test_same_publication_clock_selects_delivery_without_changing_economic_tape[SEALED_BATCH_FEEDBACK-expected2-1]",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[10000-0-2]",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[20000-0-4]",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[30000-0-6]",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_frozen_grid_funds_only_the_literal_opening_margin_and_fee_boundary[20000-1-3]",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_same_grid_limit_measures_held_quote_time_up_to_effective_cancel[9-175000]",
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_same_grid_limit_measures_held_quote_time_up_to_effective_cancel[12-250000]",
+        "tests/accounting_q12104/test_oma_fixed_valuation.py::test_fixed_fact_nested_grid_reuses_the_same_executed_owner"
+      ]
+    }
+  },
+  "evidence": {
+    "activation": {
+      "path": "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-08-bracket-activation-source.json",
+      "sha256": "cb80aa5e6d3c0514dfef55c49fb8f14674e79c9442fa4bd1940706f2fa1bb6a5"
+    },
+    "bracket_races": {
+      "path": "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-08-bracket-races-source.json",
+      "sha256": "02fddfa1a5f6f1698c3e9064beca93423da9ac01e34093491af486ac7b38fba6"
+    },
+    "grid_ladder": {
+      "path": "upgrade/local/oma-v1.2/docs/upgrades/oma/dynamic-grid-pilot-registry.json",
+      "sha256": "2b43e4feb6ee9f9f242cbc9114ac0a6bf0adbe5676e889ee362d511200f0d6ef"
+    },
+    "slot_and_parent": {
+      "path": "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-08-campaign-slots-source.json",
+      "sha256": "107deb867b910479c6af2f3d0d0b277b98878cce79a2d6ac78c89b926a63e934"
+    }
+  },
+  "gate_dispositions": {
+    "OMA-01/original-grid": {
+      "owner": "Alpha/data owner and OMA",
+      "reference": {
+        "path": "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-01-108-action-e.json",
+        "sha256": "08eda82a6b7425622752e9bfed2cfbc91f604abd22658260cd63054e8223b588"
+      },
+      "requires": [
+        "approved source/config and exact data snapshot/grant",
+        "declared starting state and costs",
+        "matched Original run and first-divergence authority"
+      ],
+      "scope": "Original strategy and matched Original controls",
+      "status": "BLOCKED_SOURCE/DATA",
+      "success_test": "D0/DG-E0 and DG-R0 reproduce the exact native/public run before making Original or variant parity claims."
+    },
+    "OMA-08/minute/full-producer": {
+      "owner": "Q121 endpoint, data and OMA",
+      "requires": "authorized complete producer and price-role/feedback manifest; check actual eligible suffix, same output/known state and reset/resume on exact artifacts",
+      "status": "BLOCKED_SOURCE/DATA"
+    },
+    "OMA-08/research/capital-sweep": {
+      "owner": "alpha/data and OMA",
+      "requires": "separate matched research replay, grants, inputs and budget; literal conformance stays in D5",
+      "status": "NOT_AUTHORIZED"
+    },
+    "OMA-08/venue/native-hard-slots": {
+      "negative_nodes": [
+        "tests/q12116/test_oma_dynamic_grid_ladder.py::test_grid_campaign_cannot_promise_a_cap_on_an_independent_native_order_policy"
+      ],
+      "ordinary_overshoot_control": [
+        "tests/q12116/test_oma_campaign_entry_slots.py::test_two_slot_policy_keeps_third_of_fifteen_campaigns_out_of_actual_admission"
+      ],
+      "owner": "Q121 venue producer and OMA",
+      "reason": "External native standalone conditions have no proven shared exclusivity source.",
+      "requires": "Exact authorized venue activation, instrument rules and native group admission/receipt provenance.",
+      "status": "BLOCKED_SOURCE",
+      "success_test": "Run the source tuple with independent concurrent triggers, resize/refuse and cancelled versus actual matched arms."
+    }
+  },
+  "guide": {
+    "path": "upgrade/local/oma-v1.2/upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md",
+    "sha256": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e"
+  },
+  "inherited": {
+    "oma06": {
+      "path": "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-06-closeout.json",
+      "sha256": "75a5bf4cd5767f0664ac3596f7916d3fe76c987493acfd0df8eb61a3073751ff"
+    },
+    "oma07": {
+      "path": "upgrade/local/oma-v1.2/docs/upgrades/oma/oma-07-closeout.json",
+      "sha256": "a94ef495712f20b84876ec8758b52fcb759033d1edccdb777d0bb7fceae55ccf"
+    }
+  },
+  "migration_and_rollback": "The optional policy has explicit reader negotiation; use the prior exact native/core pair for ordinary requests and preserve all real fill and checkpoint history.",
+  "parallel": {
+    "Q121": {
+      "head": "401a5ab590e1ba644bb7f95c12e3463a0c2a362f",
+      "producer_receipt": {
+        "path": "docs/upgrades/q121-16/imported_modeled_correction_result.json",
+        "sha256": "82bb67e3476a7987adf3993cac5695d7610b8f9358b9fade3df48df1ae29f89a"
+      },
+      "sealed_123": "401a5ab590e1ba644bb7f95c12e3463a0c2a362f",
+      "status": [
+        "M rust/crates/quantbt-engine/src/account/carry/execution_clock.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/imported_product_boundary.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/imported_order_receipts.rs",
+        " M rust/crates/quantbt-engine/src/account/carry/orders/imported_working_orders.rs",
+        " M rust/crates/quantbt-engine/src/account/native_currency/transaction/correction_lineage.rs",
+        " M rust/native_event/src/feedback_financial/stream.rs",
+        " M rust/native_event/src/financial_audit.rs",
+        " M rust/native_event/src/financial_output.rs",
+        " M rust/native_event/src/financial_transport.rs",
+        " M src/quantbt/backends/financial_stream_adapter.py",
+        " M src/quantbt/core/financial_action_import.py",
+        " M src/quantbt/core/financial_action_receipts.py",
+        " M src/quantbt/core/financial_imported_order_receipts.py",
+        " M src/quantbt/core/financial_imported_product_claims.py",
+        " M src/quantbt/core/financial_transport.py",
+        " M upgrade/implement.md",
+        "?? tests/q12116/test_imported_completed_correction.py",
+        "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+      ]
+    },
+    "RI": {
+      "custody_review": {
+        "path": "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-detached-modeled-correction-123-publication-audit.json",
+        "sha256": "f9590ba7d8f6d1cab8d7c8d4544cac81c7124bb59190abcb58d95f4d840d27ac"
+      },
+      "head": "fd822e34e1b3f8d5d310ac6015530f7089015bf0",
+      "status": [
+        "M upgrade/QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md"
+      ]
+    },
+    "disposition": "Impact reference only. The approved producer remains /112. Potential integration must rerun owned native /123 import, campaign admission, parent and receipt replay on an independently approved candidate.",
+    "reviewed_overlap": {
+      "Q121_OMA_conflicts": [
+        "rust/crates/quantbt-engine/src/orders/execution_v1/types.rs",
+        "src/quantbt/core/order_execution.py"
+      ],
+      "Q121_OMA_shared_paths": 17,
+      "RI_OMA_conflicts": [
+        ".gitattributes",
+        "upgrade/implement.md"
+      ],
+      "RI_OMA_shared_paths": 3,
+      "includes_working_tree": true,
+      "snapshot": {
+        "OMA": "3af20eaa7647192ec7d6b7db90874fcdd8c43937",
+        "Q121": "401a5ab590e1ba644bb7f95c12e3463a0c2a362f",
+        "RI": "fd822e34e1b3f8d5d310ac6015530f7089015bf0"
+      }
+    }
+  },
+  "phase": "OMA-08",
+  "profile_scope": [
+    "Declared generic actual-fill bracket, bounded local policies and canonical ledger.",
+    "Exclusive synthetic campaign admission for one initially flat position account and one symbol.",
+    "Declared synthetic Dynamic Grid and registered path/quote controls."
+  ],
+  "resources": {
+    "allocated_retained_bytes": 16068608,
+    "benchmarks": {
+      "direct": {
+        "current": {
+          "matched_fill_count": {
+            "campaign_slots": 2,
+            "ordinary": 3
+          },
+          "median_ns": {
+            "campaign_slots": {
+              "new_request": 90870259.0,
+              "same_immutable_request": 71755122.0
+            },
+            "ordinary": {
+              "new_request": 184504112.0,
+              "same_immutable_request": 178574625.5
+            }
+          },
+          "record": {
+            "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/direct-current-benchmark.json",
+            "sha256": "285d63980d33af0efc9375f44c2f891b1fe0bc6423b8a83e6dabcc1c5b962046"
+          },
+          "rss_bytes": 195219456
+        },
+        "previous": {
+          "matched_fill_count": {
+            "ordinary": 3
+          },
+          "median_ns": {
+            "ordinary": {
+              "new_request": 173697616.5,
+              "same_immutable_request": 157326742.5
+            }
+          },
+          "record": {
+            "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/direct-previous-benchmark.json",
+            "sha256": "9679328ba97c50374f772c5c4be031c26c95484d5aa32e61c0ef9c39de30dee8"
+          },
+          "rss_bytes": 192520192
+        }
+      },
+      "rebuilt": {
+        "current": {
+          "matched_fill_count": {
+            "campaign_slots": 2,
+            "ordinary": 3
+          },
+          "median_ns": {
+            "campaign_slots": {
+              "new_request": 89029183.5,
+              "same_immutable_request": 73794614.0
+            },
+            "ordinary": {
+              "new_request": 175905236.5,
+              "same_immutable_request": 163039516.5
+            }
+          },
+          "record": {
+            "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/rebuilt-current-benchmark.json",
+            "sha256": "22dac6a5f610917e399c78b5a41e4e30f8e0fee363e1a6b96be09a8cf7a92051"
+          },
+          "rss_bytes": 195682304
+        },
+        "previous": {
+          "matched_fill_count": {
+            "ordinary": 3
+          },
+          "median_ns": {
+            "ordinary": {
+              "new_request": 169247773.5,
+              "same_immutable_request": 153070318.5
+            }
+          },
+          "record": {
+            "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/rebuilt-previous-benchmark.json",
+            "sha256": "7baf6ac7ffbbdffc10b455b6acb5e8feaa4c7d101433346602aa33b5e885aad7"
+          },
+          "rss_bytes": 194879488
+        }
+      }
+    },
+    "closeout_lane": {
+      "build": {
+        "free_bytes": 14469513216,
+        "free_inodes": 5634053,
+        "rss_bytes": 71430144,
+        "scratch_bytes": 46809088,
+        "wall_seconds": 13.79
+      },
+      "direct": {
+        "free_bytes": 14377033728,
+        "free_inodes": 5632375,
+        "rss_bytes": 258502656,
+        "scratch_bytes": 128016384,
+        "wall_seconds": 86.37
+      },
+      "direct-current-benchmark": {
+        "free_bytes": 14221742080,
+        "free_inodes": 5628200,
+        "rss_bytes": 196874240,
+        "scratch_bytes": 232939520,
+        "wall_seconds": 11.66
+      },
+      "direct-install": {
+        "free_bytes": 14386962432,
+        "free_inodes": 5632387,
+        "rss_bytes": 68599808,
+        "scratch_bytes": 128004096,
+        "wall_seconds": 4.36
+      },
+      "direct-predecessor": {
+        "free_bytes": 14221873152,
+        "free_inodes": 5628212,
+        "rss_bytes": 199528448,
+        "scratch_bytes": 232939520,
+        "wall_seconds": 4.94
+      },
+      "direct-predecessor-install": {
+        "free_bytes": 14262329344,
+        "free_inodes": 5629047,
+        "rss_bytes": 68800512,
+        "scratch_bytes": 232927232,
+        "wall_seconds": 4.07
+      },
+      "direct-previous-benchmark": {
+        "free_bytes": 14221832192,
+        "free_inodes": 5628205,
+        "rss_bytes": 194543616,
+        "scratch_bytes": 232939520,
+        "wall_seconds": 9.21
+      },
+      "rebuilt": {
+        "free_bytes": 14318022656,
+        "free_inodes": 5630694,
+        "rss_bytes": 254640128,
+        "scratch_bytes": 180494336,
+        "wall_seconds": 75.87
+      },
+      "rebuilt-current-benchmark": {
+        "free_bytes": 14169124864,
+        "free_inodes": 5626548,
+        "rss_bytes": 198545408,
+        "scratch_bytes": 285388800,
+        "wall_seconds": 11.23
+      },
+      "rebuilt-install": {
+        "free_bytes": 14323941376,
+        "free_inodes": 5630704,
+        "rss_bytes": 68624384,
+        "scratch_bytes": 180482048,
+        "wall_seconds": 4.47
+      },
+      "rebuilt-predecessor": {
+        "free_bytes": 14169231360,
+        "free_inodes": 5626554,
+        "rss_bytes": 197099520,
+        "scratch_bytes": 285388800,
+        "wall_seconds": 4.96
+      },
+      "rebuilt-predecessor-install": {
+        "free_bytes": 14169280512,
+        "free_inodes": 5626560,
+        "rss_bytes": 68780032,
+        "scratch_bytes": 285376512,
+        "wall_seconds": 3.92
+      },
+      "rebuilt-previous-benchmark": {
+        "free_bytes": 14169194496,
+        "free_inodes": 5626551,
+        "rss_bytes": 197570560,
+        "scratch_bytes": 285388800,
+        "wall_seconds": 8.82
+      },
+      "source": {
+        "free_bytes": 14439649280,
+        "free_inodes": 5634030,
+        "rss_bytes": 260444160,
+        "scratch_bytes": 75538432,
+        "wall_seconds": 82.49
+      },
+      "source-install": {
+        "free_bytes": 14440439808,
+        "free_inodes": 5634034,
+        "rss_bytes": 54788096,
+        "scratch_bytes": 75517952,
+        "wall_seconds": 1.66
+      }
+    },
+    "scope": "source and two independently installed core roles with exact same ELF.",
+    "sequential_workers": 1
+  },
+  "roster": {
+    "cohorts": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/cohorts.json",
+      "sha256": "4e2d5eadf0b6ba0b3dcc8fb7739a5fee28305c05923707209934dc064aab0bda"
+    },
+    "exact": {
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/nodes.json",
+      "sha256": "f892f16e42033c65311f2a198add8ad6e240c06d1ada9fb57651691ebe80de4f"
+    },
+    "oma08_unique_per_role": 687
+  },
+  "schema": "quantbt.oma.contingency.closeout.v1",
+  "status": "COMPLETE_SCOPED_WITH_DEFERRED_EVIDENCE",
+  "test_roles": {
+    "direct": {
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 1550
+      },
+      "origin": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/direct-origins.json",
+        "sha256": "0a1edd4d4b76c82e17a657ea78592ab563a3657655cb9b349019d4cf26898d79"
+      },
+      "predecessor": {
+        "counts": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 2
+        },
+        "xml": {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/direct-predecessor.xml",
+          "sha256": "c537430949228e3075b29d9648c6764c7343f6d3da9fde8c940239917c8400ea"
+        }
+      },
+      "verified_module_count": 368,
+      "xml": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/direct.xml",
+        "sha256": "f1f68d5170c7b15f7f2e0207b16527a8d42fbe25fa712c8c3d6f2c23a35e88ed"
+      }
+    },
+    "rebuilt": {
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 1550
+      },
+      "origin": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/rebuilt-origins.json",
+        "sha256": "5e98d989c5d3bc01fee3f8dfbeea8ea4460c8c881e0555fb787c1bb6fcec77c7"
+      },
+      "predecessor": {
+        "counts": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 2
+        },
+        "xml": {
+          "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/rebuilt-predecessor.xml",
+          "sha256": "845bffcc044a6c24428c37d5e5bb315b1d16594a3e1e3f36f6fc441ed33c10ff"
+        }
+      },
+      "verified_module_count": 368,
+      "xml": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/rebuilt.xml",
+        "sha256": "d15afb03b9d38c7dc717b0c6e12862e91f70ad45e8990f470074a16c01f40c40"
+      }
+    },
+    "source": {
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 1550
+      },
+      "xml": {
+        "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/closeout/attempt-1/source.xml",
+        "sha256": "65b2068e7e51c5855990f074a1de5a6c53fe8038c48aa47bc71bfc405c57b51a"
+      }
+    }
+  }
+}

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import functools
 from typing import Any
 
 from ..core.financial_replay import FinancialReplayRequest, native_financial_module, run_financial_replay
@@ -9,6 +10,18 @@ from ..core.order_execution import OrderExecutionCommand
 from .financial_replay_adapter import adapt_native_financial_result
 from ._financial_callback import dispatch_callback
 from ..optimization.work_capture import _safe_note
+
+FEEDBACK_POLICIES = ("SEQUENTIAL_FEEDBACK", "SEALED_BATCH_FEEDBACK")
+
+
+def require_feedback_delivery(factory, policy):
+    if policy is None:
+        return
+    if type(policy) is not str or policy not in FEEDBACK_POLICIES:
+        raise ValueError("feedback_policy must be SEQUENTIAL_FEEDBACK or SEALED_BATCH_FEEDBACK")
+    descriptor = getattr(factory, "financial_feedback_delivery_v1", None)
+    if not callable(descriptor) or descriptor() != FEEDBACK_POLICIES:
+        raise RuntimeError("native wheel lacks financial feedback delivery V1; owner not started")
 
 
 @dataclass(frozen=True, slots=True)
@@ -72,10 +85,11 @@ class FinancialOrderContext:
 
 
 def _feedback_execution(request, module, strategy, callback, component, command_validator, work,
-                        information_view=None):
+                        information_view=None, feedback_policy=None):
     factory = getattr(module, "NativeFeedbackSessionCore", None)
     if factory is None or not hasattr(factory, "from_financial_request"):
         raise RuntimeError("native wheel lacks financial feedback owner; no callback replay fallback")
+    require_feedback_delivery(factory, feedback_policy)
     result_attempted, last_result = False, None
     def call(name, delegate, *args):
         nonlocal result_attempted, last_result
@@ -85,7 +99,10 @@ def _feedback_execution(request, module, strategy, callback, component, command_
         if name == "result":
             last_result = value
         return value
-    owner = call("construct", factory.from_financial_request, request)
+    construct = factory.from_financial_request
+    if feedback_policy is not None:
+        construct = functools.partial(construct, feedback_policy=feedback_policy)
+    owner = call("construct", construct, request)
     calls, original = 0, None
     try:
         while (observation := call("advance", owner.advance_orders)) is not None:
@@ -144,7 +161,7 @@ def _feedback_execution(request, module, strategy, callback, component, command_
 
 
 def run_native_financial_orders(request, *, strategy, input_mode, report_level, command_validator=None,
-                               venue_binding=None, information_view=None):
+                               venue_binding=None, information_view=None, feedback_policy=None):
     from ..core.financial_transport import FinancialExecutionRequestV1, financial_component
     if type(request) is dict:
         request = FinancialExecutionRequestV1.from_mapping(request)
@@ -160,6 +177,8 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
         raise TypeError("financial order strategy must implement on_order_event(context)")
     if input_mode == "orders" and strategy is not None:
         raise ValueError("static financial order input does not accept strategy")
+    if input_mode != "strategy" and feedback_policy is not None:
+        raise ValueError("feedback_policy requires native-currency strategy callbacks")
     if information_view is not None:
         from ..contracts.information import InformationViewV1
         if type(information_view) is not InformationViewV1:
@@ -172,13 +191,19 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
         raise NotImplementedError("close-all v1 requires static native-currency orders")
     venue_metadata = {}
     if venue_binding is not None:
+        from ..adapters.conditional_trigger import ConditionalTriggerBindingV1
         from ..adapters.venue_attached import VenueAttachedBindingV1
-        if type(venue_binding) is not VenueAttachedBindingV1:
-            raise TypeError("venue_binding must be exact VenueAttachedBindingV1")
+        from ..adapters.venue_cash_spot import CashSpotVenueBindingV1
+        keys = {VenueAttachedBindingV1: "venue_attached_binding_v1",
+                CashSpotVenueBindingV1: "venue_cash_spot_binding_v1",
+                ConditionalTriggerBindingV1: "conditional_trigger_binding_v1"}
+        key = keys.get(type(venue_binding))
+        if key is None:
+            raise TypeError("venue_binding must be exact VenueAttachedBindingV1, CashSpotVenueBindingV1 or ConditionalTriggerBindingV1")
         if input_mode != "orders":
-            raise NotImplementedError("attached binding requires static financial orders")
+            raise NotImplementedError("venue binding requires static financial orders")
         venue_binding.validate_request(request)
-        venue_metadata = {"venue_attached_binding_v1": venue_binding.to_metadata()}
+        venue_metadata = {key: venue_binding.to_metadata()}
     from ..core.financial_execution_binding import prepare_financial_binding
     binding = prepare_financial_binding(request)
     calls = 0
@@ -190,9 +215,27 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
         with financial_execution_work(request, module, "feedback") as work:
             native, calls = _feedback_execution(request, module, strategy, callback,
                 component, command_validator, work,
-                **({"information_view": information_view} if information_view is not None else {}))
+                **({"information_view": information_view} if information_view is not None else {}),
+                **({"feedback_policy": feedback_policy} if feedback_policy is not None else {}))
     bundle = component.order_bundle
     liquidity = bundle.liquidity_bundle
+    from ..core.liquidity_execution import SyntheticDepthStpBundleV1
+    stp_metadata = {} if type(liquidity) is not SyntheticDepthStpBundleV1 else {
+        "synthetic_depth_stp_v1": {
+            "accounts": tuple((row.account, row.group, row.mode) for row in liquidity.stp_accounts),
+            "same_price_priority": "OWN_BEFORE_EXTERNAL",
+            "cancel_maker_fok": "ATOMIC_ROLLBACK",
+        },
+    }
+    from ..core.package_execution import PackageExecutionBundleV3
+    package = bundle.package_bundle
+    budget_metadata = {} if type(package) is not PackageExecutionBundleV3 else {
+        "package_cash_budget_v1": {
+            "scopes": tuple((row.scope_id, row.account, row.currency, row.maximum_count, row.package_ids)
+                            for row in package.cash_budgets),
+            "basis": "COMMITTED_ORDER_CASH_AND_LIVE_RESERVATIONS",
+        },
+    }
     from ..core.order_risk_observations import RecordedOrderRiskObservationPlanV1, RECORDED_RISK_STATUS
     recorded_risk = type(bundle.risk_observation_plan) is RecordedOrderRiskObservationPlanV1
     from ..core.order_recorded_algorithms import RecordedAlgorithmOrderBundleV2
@@ -203,12 +246,15 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
         "recorded_algorithm_venue_equivalence": False,
     }
     return adapt_native_financial_result(request, native, execution_binding=binding, extra_metadata={
+        **({"financial_feedback_delivery_v1": feedback_policy} if feedback_policy is not None else {}),
         **({"information_schema": "quantbt.information_view.v1",
             "information_snapshot_fingerprint": information_view.fingerprint,
             "information_frontier": "BOUND_TO_CALLBACK_RECEIVED_CLOCK_NOT_AN_EXTRA_WAKEUP",
             "information_source_authentication": "CALLER_DECLARED_NOT_VENUE_CERTIFIED"}
            if information_view is not None else {}),
         **venue_metadata,
+        **stp_metadata,
+        **budget_metadata,
         **({"account_position_close_all_v1": native.order_execution.close_all_states(),
             "close_all_quantity_authority": "COMMITTED_NATIVE_POSITION_AT_TRIGGER",
             "close_all_scope": "MODELED_WHOLE_NET_POSITION_NOT_CAMPAIGN_OWNERSHIP",

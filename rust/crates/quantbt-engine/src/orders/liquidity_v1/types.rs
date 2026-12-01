@@ -47,6 +47,8 @@ pub enum LiquidityEventKindV1 {
         volume_lots: i64,
         open_at: i64,
     },
+    /// Explicit scenario market status. A new epoch reset reopens trading.
+    MarketHalt,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]

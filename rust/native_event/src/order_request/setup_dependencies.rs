@@ -1,7 +1,7 @@
 //! Causal initialization edges, shared by every modeled order composition.
 use super::{guards::SETUP_ID, *};
 
-pub(super) const LIQUIDITY_SETUP_ID: u64 = SETUP_ID + (1 << 54);
+pub(super) const LIQUIDITY_SETUP_ID: u64 = LIQUIDITY_SETUP_EVENT_ID;
 pub(super) const ALGORITHM_SETUP_ID: u64 = SETUP_ID + (1 << 53);
 
 pub(super) fn bind(

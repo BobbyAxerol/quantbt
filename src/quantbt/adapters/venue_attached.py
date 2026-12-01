@@ -132,7 +132,10 @@ class VenueAttachedBindingV1:
 
     @property
     def fingerprint(self):
-        return hashlib.sha256(canonical_json(asdict(self)).encode()).hexdigest()
+        fields = asdict(self)
+        if self.mapping.context.profile.policy is None:
+            del fields["mapping"]["context"]["profile"]["policy"]
+        return hashlib.sha256(canonical_json(fields).encode()).hexdigest()
 
     def validate_request(self, request):
         from ._venue_attached_validation import validate_request

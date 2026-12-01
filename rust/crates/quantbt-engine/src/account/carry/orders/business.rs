@@ -71,7 +71,9 @@ impl CarrySessionV1 {
                 place.revision_id,
                 matches!(
                     response.outcome,
-                    OrderBusinessOutcomeV1::PlaceAccepted | OrderBusinessOutcomeV1::PlaceRejected
+                    OrderBusinessOutcomeV1::PlaceAccepted
+                        | OrderBusinessOutcomeV1::PlaceRejected
+                        | OrderBusinessOutcomeV1::PlaceRateLimited
                 ),
             ),
             OrderCommandKindV1::Cancel { order_id } => {
@@ -191,6 +193,7 @@ impl CarrySessionV1 {
             OrderBusinessOutcomeV1::CancelAccepted => (Some(OrderReportKindV1::Canceled), None),
             OrderBusinessOutcomeV1::AmendAccepted => (Some(OrderReportKindV1::Amended), None),
             OrderBusinessOutcomeV1::PlaceRejected => (None, Some("DECLARED_MODELED_PLACE_REJECTED")),
+            OrderBusinessOutcomeV1::PlaceRateLimited => (None, Some("DECLARED_MODELED_PLACE_RATE_LIMITED")),
             OrderBusinessOutcomeV1::CancelRejected => (None, Some("DECLARED_MODELED_CANCEL_REJECTED")),
             OrderBusinessOutcomeV1::AmendRejected => (None, Some("DECLARED_MODELED_AMEND_REJECTED")),
         };
@@ -214,7 +217,10 @@ impl CarrySessionV1 {
                 ));
             }
         } else {
-            if response.outcome == OrderBusinessOutcomeV1::PlaceRejected
+            if matches!(
+                response.outcome,
+                OrderBusinessOutcomeV1::PlaceRejected | OrderBusinessOutcomeV1::PlaceRateLimited
+            )
                 && (next.actual_fill_lots != 0
                     || next.reservation_id.is_some()
                     || next.lifecycle.lifecycle().is_working())

@@ -18,7 +18,7 @@ impl CarrySessionV1 {
         at: i64,
         extra: &mut Vec<(OrderActionV1, EventTimesV1)>,
     ) -> FinancialResult<()> {
-        if !atomic(state.spec.policy) || state.pending_atomic || state.stopped {
+        if !state.spec.policy.uses_atomic_execution() || state.pending_atomic || state.stopped {
             return Ok(());
         }
         let native = state.spec.locus == AlgorithmLocusV1::Native;

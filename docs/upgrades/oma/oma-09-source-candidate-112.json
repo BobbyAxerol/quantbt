@@ -1,0 +1,169 @@
+{
+  "base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "candidate_parent": "8209eb161279ede3e045a691dc67d093dcb75c8c",
+  "cleanup": {
+    "attempt-1": {
+      "observed_bytes": 28741632,
+      "original_disposition": {
+        "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-1/disposition.json",
+        "sha256": "ddba41e8ec1622cd1ab17685d6986fa7d525d1c566aa0f36f2f7c53a67e84337"
+      },
+      "receipt": {
+        "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-1/cleanup.json",
+        "sha256": "9f5cf314da81810c9c86dd46146a7f42a95900003f2548d387a902ed0782efde"
+      }
+    },
+    "attempt-2": {
+      "observed_bytes": 28741632,
+      "original_disposition": {
+        "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-2/disposition.json",
+        "sha256": "b6c983c3983fc20a73953f67e821c517f9274cddcf864c3ae5be5116b20aff9a"
+      },
+      "receipt": {
+        "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-2/cleanup.json",
+        "sha256": "c6db1e239501eab0d84ad4cf4660db7af99191623c408478a797aa1ac818ebbf"
+      }
+    },
+    "attempt-3": {
+      "observed_bytes": 292995072,
+      "receipt": {
+        "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-3/cleanup.json",
+        "sha256": "28db1813d26c0d1cb9347d95f420d680bad24ca629b88fc17a7aee8c96b66993"
+      }
+    },
+    "attempt-4": {
+      "observed_bytes": 28749824,
+      "original_disposition": {
+        "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-4/disposition.json",
+        "sha256": "764ceabd91411494b4296578d5b49beed242696a7437053eb65858450767815b"
+      },
+      "receipt": {
+        "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-4/cleanup.json",
+        "sha256": "b67edaa401a2527902659dc4263b05d1011ecc073a7bf1bab364061dc9629216"
+      }
+    },
+    "attempt-5": {
+      "observed_bytes": 28745728,
+      "original_disposition": {
+        "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-5/disposition.json",
+        "sha256": "33ec82299d6f149110c273c355fb0c387b5d4904967dfb163c164c31b59aa881"
+      },
+      "receipt": {
+        "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-5/cleanup.json",
+        "sha256": "324dd55c7856f6d5cb9d716be3d857787ebcaf2f746719d2c5a3411f66b8651b"
+      }
+    },
+    "attempt-6": {
+      "observed_bytes": 28745728,
+      "receipt": {
+        "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-6/cleanup.json",
+        "sha256": "49f8e3c7e4a05ef0b86f93336a6124fc5bd196fcaf07834f119fc00edb6f23ff"
+      }
+    }
+  },
+  "entry": {
+    "path": "docs/upgrades/oma/oma-09-12-entry-112.json",
+    "sha256": "6731f48d933813f84fe0bdf2949f3205055d8c7e36c72d9dfc063029efbe713b"
+  },
+  "measured": {
+    "build_peak_disk_bytes": 322166784,
+    "build_peak_rss_bytes": 1402736640,
+    "build_seconds": 113.076,
+    "source_peak_disk_bytes": 28741632,
+    "source_peak_rss": 308740096,
+    "source_seconds": 40.06
+  },
+  "native": {
+    "artifact": {
+      "elf_sha256": "7018ed9004f7f64b7dc68f9203b7cb62d6ccd4fe557d4dd7fb67d35e01a08e37",
+      "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-3/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+      "wheel_sha256": "58a9eea691f69324ce1cf3ba257db338f27d2e0b796e213eb555a78bffd15d49"
+    },
+    "build": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-3/native-build-result.json",
+      "sha256": "9057b8dec3ac9c8179b7353e248bd27e63bdd03c41906195e744334a5be8c5fd"
+    },
+    "manifest": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-3/native-artifact.json",
+      "sha256": "5345370af84daaf6a35c87f69c974d8eeebc767b03a8299e0b5832f5c9c8b3ec"
+    }
+  },
+  "operational_inventory": {
+    "path": "upgrade/local/oma-09-12-goal/operational/attempt-1/inventory.json",
+    "sha256": "0337df138eefefd0cde592574ab3ac2b402f724b37076a0a8c7451807f8a68e9"
+  },
+  "parallel_review": {
+    "oma_head": "8209eb161279ede3e045a691dc67d093dcb75c8c",
+    "packages_rs_text_merge": "clean",
+    "q121": "557fcfb5f9346939ae873a1432b8161952aeb3b3",
+    "q121_oma_shared_paths": 19,
+    "regression": "Re-run raw schema, parent controls, package accounting, installed readers and handoff cases if integrated.",
+    "ri": "fb62e40ef8dd0ea0c5c66807e0ea42a7cf30f5a7"
+  },
+  "phase": "OMA-09",
+  "retained_fx_pack": {
+    ".maturin/q121-16-6/attempt-001/packet-b-fx-f1-01/reference-pack.json": "e329b3b1ad48879d4ce721db33578b9fac0ad8f8c0f6e116d8e1bbf4cdeaa3cc"
+  },
+  "schema": "quantbt.oma.shared_portfolio.source_candidate.v1",
+  "scope_limits": [
+    "Internal portfolio cash limit still lacks a qualified local implementation.",
+    "Exact venue finality and RI same-capital originals keep their named source gates.",
+    "Candidate installed parity and cross-contract contention tests are still required."
+  ],
+  "source": {
+    "admission": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-6/admission.json",
+      "sha256": "3556dc144d664e2aa37b02f008ac612277e358aadb5de244a4565aee8e8570f5"
+    },
+    "commands": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-6/journal.jsonl",
+      "sha256": "160b8a7c3892dfda66d1e160d856ea346bfe9009fb72fea8f6f9f033de132cb7"
+    },
+    "count": 906,
+    "roster": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-6/nodes.json",
+      "sha256": "e74173ac78b861b573a9f5c268a37bbad2eeaaa06c72696f76a0b9df54de8d27"
+    },
+    "witnesses": {
+      "PAK-01": [
+        "tests/packages_q12111/test_oma_package_contention.py::test_three_same_clock_packages_share_only_twenty_thousand_quote_counts"
+      ],
+      "PAK-04": [
+        "tests/packages_q12111/test_oma_package_contention.py::test_triangle_uses_one_point_998_net_and_keeps_currency_dust"
+      ],
+      "PAK-06_MODELED": [
+        "tests/packages_q12111/test_oma_package_contention.py::test_modeled_spread_matches_six_to_three_and_retains_parent_remainder"
+      ],
+      "R1M-04_STATIC_VALUATION": [
+        "tests/accounting_q12104/test_oma_fixed_valuation.py::test_same_factor_hedge_marks_a_single_account_on_its_union_grid[False]",
+        "tests/accounting_q12104/test_oma_fixed_valuation.py::test_same_factor_hedge_marks_a_single_account_on_its_union_grid[True]"
+      ],
+      "RETAINED_FX_FEEDBACK": [
+        "tests/q12116/test_joint_fx_binding.py::test_real_retained_pack_binds_funding_and_both_fx_directions",
+        "tests/q12116/test_joint_fx_binding.py::test_received_future_fx_cannot_rewrite_earlier_economic_value",
+        "tests/q12116/test_joint_fx_binding.py::test_native_risk_price_explicitly_inverts_direction_without_refresh",
+        "tests/q12116/test_joint_fx_binding.py::test_known_four_hour_gap_has_no_peg_or_clock_refresh",
+        "tests/q12116/test_joint_fx_binding.py::test_snapshot_cannot_mutate_and_wrong_direction_pack_is_not_trusted",
+        "tests/q12116/test_joint_fx_binding.py::test_unqualified_missing_or_wrong_clocks_block[kwargs0]",
+        "tests/q12116/test_joint_fx_binding.py::test_unqualified_missing_or_wrong_clocks_block[kwargs1]",
+        "tests/q12116/test_joint_fx_binding.py::test_unqualified_missing_or_wrong_clocks_block[kwargs2]"
+      ],
+      "SDK-11_RAW_BOUNDARIES": [
+        "tests/packages_q12111/test_events_boundary.py::test_raw_replay_schema_versions_fail_before_financial_execution[2-order]",
+        "tests/packages_q12111/test_events_boundary.py::test_raw_replay_schema_versions_fail_before_financial_execution[2-package]",
+        "tests/packages_q12111/test_events_boundary.py::test_raw_parent_control_roots_cannot_downgrade_or_use_subclasses"
+      ]
+    },
+    "xunit": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-6/source.xml",
+      "sha256": "419c0d4c584de40120faa7cb77c54fde145c5541a69f7d25019aa879fcdd7ccf"
+    }
+  },
+  "status": "PASS_SOURCE_SCOPED",
+  "working_delta": {
+    "rust/native_event/src/order_request/packages.rs": "fb602f41b656a13595303c0bbb7f0f310ab42b87c44b34a585e9fedc6f65e947",
+    "tests/accounting_q12104/test_oma_fixed_valuation.py": "bd34c2d58cad4c71b0d6a2ddc408df63d91487f613c5f0d620f61853a1e2752d",
+    "tests/packages_q12111/test_events_boundary.py": "539275410ebc94ac4e45e8d3c35d242ed44b12795f5fbbff3f26b4585c228647",
+    "tests/packages_q12111/test_oma_package_contention.py": "823f42ed015401d0d8979eddf48f903c9193bfcd87289f38f576dc6f46306c4a"
+  }
+}

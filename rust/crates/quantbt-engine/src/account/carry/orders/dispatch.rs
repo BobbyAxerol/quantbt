@@ -8,6 +8,7 @@ impl CarrySessionV1 {
         &mut self,
         event: &CarryEventV1,
         action: &OrderActionV1,
+        delivery: OrderFeedbackDeliveryV1,
     ) -> FinancialResult<()> {
         self.preflight_order_frontier(action)?;
         self.guard_bar_controller_action(action)?;
@@ -104,25 +105,42 @@ impl CarrySessionV1 {
                 self.check_algorithm_definition(&definition.binding)?;
                 self.replace_order_definition(event, definition, *price_tick_multiple)?;
             }
-            OrderActionV1::Decision { decision_id } => {
-                let order = self
-                    .order_execution
-                    .as_mut()
-                    .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
-                if order.callback_failed {
-                    return Err(FinancialErrorV1::Poisoned);
-                }
-                order.last_decision =
-                    Some((*decision_id, event.available_at.max(event.received_at)));
-                order.last_decision_event = Some(event.event_id);
-                order.paused_for_callback = self.order_callbacks;
-            }
+            OrderActionV1::Decision { decision_id } => self.record_order_decision(event, *decision_id)?,
             OrderActionV1::CommandArrival(command) => self.order_command_arrival(event, command)?,
             OrderActionV1::ConfigureLiquidity(spec) => self.configure_liquidity(spec)?,
+            OrderActionV1::ConfigureCampaignEntrySlots(policy) => {
+                let order = self.order_execution.as_ref()
+                    .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
+                if event.event_id != CAMPAIGN_ENTRY_SETUP_EVENT_ID
+                    || !matches!(policy.entry_side, -1 | 1)
+                    || !(1..=order.profile.maximum_orders).contains(&policy.maximum)
+                    || self.account.plan.accounts.len() != 1
+                    || !self.account.plan.accounts.contains(&policy.account)
+                    || order.bindings.len() != 1
+                    || !order.bindings.get(&policy.symbol).is_some_and(|binding| {
+                        matches!(binding.kind, OrderInstrumentKindV1::Position { .. })
+                    })
+                    || !order.orders.is_empty()
+                {
+                    return Err(FinancialErrorV1::InvalidInput("campaign entry slots binding"));
+                }
+            }
+            OrderActionV1::ConfigureSyntheticDepthStp { liquidity, accounts } => {
+                self.validate_synthetic_depth_stp(event.event_id, liquidity, accounts)?;
+                self.configure_liquidity(liquidity)?;
+            }
             OrderActionV1::ConfigureAlgorithms(specs) => self.configure_algorithms(event, specs)?,
             OrderActionV1::ConfigureCloseAll(specs) => self.configure_close_all(event, specs)?,
             OrderActionV1::CloseAllWake { policy_id } => self.close_all_wake(event, *policy_id)?,
             OrderActionV1::ConfigurePackages(specs) => self.configure_packages(event, specs)?,
+            OrderActionV1::ConfigurePackagesBudgeted { specs, budgets } => {
+                use crate::orders::packages_v1::{PACKAGE_SETUP_EVENT_ID, validate_package_cash_budgets};
+                if event.event_id != PACKAGE_SETUP_EVENT_ID {
+                    return Err(FinancialErrorV1::InvalidInput("package cash budget setup identity"));
+                }
+                validate_package_cash_budgets(specs, budgets, self.account.plan.currencies.len())?;
+                self.configure_packages(event, specs)?;
+            }
             OrderActionV1::ConfigurePackageParentControls(commands) => self.configure_package_parent_controls(commands)?,
             OrderActionV1::ConfigurePackagesControlled {specs,commands} => {
                 let mut workspace=self.checkpoint()?;
@@ -198,33 +216,11 @@ impl CarrySessionV1 {
             }
             OrderActionV1::Feedback { report_id } => {
                 self.receive_order_report(*report_id, event)?;
-                if self.order_callbacks {
-                    self.schedule_order_actions(
-                        crate::session::causal_clock::ActorV1::Client,
-                        event.event_id,
-                        vec![(
-                            OrderActionV1::Decision {
-                                decision_id: event.event_id,
-                            },
-                            super::metadata::event_times(event),
-                        )],
-                    )?;
-                }
+                self.wake_for_order_receipt(event, delivery)?;
             }
             OrderActionV1::AccountFeedback { report_id } => {
                 self.receive_account_report(*report_id, event)?;
-                if self.order_callbacks {
-                    self.schedule_order_actions(
-                        crate::session::causal_clock::ActorV1::Client,
-                        event.event_id,
-                        vec![(
-                            OrderActionV1::Decision {
-                                decision_id: event.event_id,
-                            },
-                            super::metadata::event_times(event),
-                        )],
-                    )?;
-                }
+                self.wake_for_order_receipt(event, delivery)?;
             }
             OrderActionV1::ObservedReport {
                 report,
@@ -241,6 +237,36 @@ impl CarrySessionV1 {
         self.capture_report_frontier(event, action)?;
         self.report.visited += 1;
         self.report.last_event = Some(event.event_id);
+        Ok(())
+    }
+
+    fn wake_for_order_receipt(
+        &mut self,
+        event: &CarryEventV1,
+        delivery: OrderFeedbackDeliveryV1,
+    ) -> FinancialResult<()> {
+        if !self.order_callbacks {
+            return Ok(());
+        }
+        if delivery != OrderFeedbackDeliveryV1::Legacy {
+            return self.record_order_decision(event, event.event_id);
+        }
+        self.schedule_order_actions(
+            crate::session::causal_clock::ActorV1::Client,
+            event.event_id,
+            vec![(OrderActionV1::Decision { decision_id: event.event_id }, super::metadata::event_times(event))],
+        )
+    }
+
+    fn record_order_decision(&mut self, event: &CarryEventV1, decision_id: u64) -> FinancialResult<()> {
+        let order = self.order_execution.as_mut()
+            .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
+        if order.callback_failed {
+            return Err(FinancialErrorV1::Poisoned);
+        }
+        order.last_decision = Some((decision_id, event.available_at.max(event.received_at)));
+        order.last_decision_event = Some(event.event_id);
+        order.paused_for_callback = self.order_callbacks;
         Ok(())
     }
 }

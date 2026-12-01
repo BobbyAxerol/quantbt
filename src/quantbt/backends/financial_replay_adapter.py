@@ -49,6 +49,21 @@ class NativeFinancialReplayResult:
     def nav(self):
         return self.native.nav
 
+    def resource_snapshot(self, *, account, observation=-1, include_risk=False):
+        """Read one account from the exact retained financial observation owner."""
+        from ..core.financial_resource_views import financial_resource_snapshot
+        return financial_resource_snapshot(self, account=account, observation=observation, include_risk=include_risk)
+
+    def fixed_fact_valuation(self, original_request, *, sample_times_ns, reporting):
+        """Project retained valuations and exact capital marks over a nested grid."""
+        from ..metrics.financial_fixed_valuation import fixed_fact_valuation
+        return fixed_fact_valuation(self, original_request, sample_times_ns=sample_times_ns, reporting=reporting)
+
+    def portfolio_risk_snapshot(self, *, account, required_profile=None):
+        """Read actual and declared-completion risk from the retained native report."""
+        from ..core.financial_portfolio_risk import financial_portfolio_risk_snapshot
+        return financial_portfolio_risk_snapshot(self, account=account, required_profile=required_profile)
+
     def financial_audit_metadata(self):
         """Read detached audit metadata from this retained owner, or None."""
         reader = getattr(self.native, "financial_audit_metadata_v1", None)

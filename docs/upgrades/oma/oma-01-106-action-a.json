@@ -1,0 +1,213 @@
+{
+  "date_utc": "2026-11-30",
+  "action": "OMA-01/A",
+  "status": "PASS_LOCAL_SOURCE_SYNCHRONIZATION",
+  "predecessor_oma": "ef2424af2a181b6af8575b01b000c09470b7c954",
+  "q121_source": "ea03f7aa4b909f406fccc6c8e7ed246fbe825d72",
+  "ri_reference": "593c80def9cbf4c888fa96995ff9c5f38364e9cc",
+  "guide_sha256": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e",
+  "result_identity": "The commit containing this receipt has the recorded OMA and Q121 parents.",
+  "expected_parents": [
+    "ef2424af2a181b6af8575b01b000c09470b7c954",
+    "ea03f7aa4b909f406fccc6c8e7ed246fbe825d72"
+  ],
+  "verified_tree_before_receipt": "db67b9000de6326cfc5cb1d541125bbda196b8ed",
+  "before_worktrees": {
+    "Q121": {
+      "head": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+      "tree": "86f2f97450c632a3dcfbabf81db15113ac7be791",
+      "dirty_sha256": "118986b8db79c38a4816b05720d13df1e7881d635549c9de00f630d47a290ae3",
+      "dirty_paths": [
+        " M upgrade/implement.md",
+        "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+      ]
+    },
+    "RI": {
+      "head": "593c80def9cbf4c888fa96995ff9c5f38364e9cc",
+      "tree": "3e275331159f1622394c0deded2f5d477b31221c",
+      "dirty_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dirty_paths": []
+    },
+    "OMA": {
+      "head": "ef2424af2a181b6af8575b01b000c09470b7c954",
+      "tree": "aa396a9e0a419eda16b66609b3d9116c7b87bf57",
+      "dirty_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dirty_paths": []
+    }
+  },
+  "after_dependency_worktrees": {
+    "Q121": {
+      "head": "bb3b74dfae594f21b8a58f73ca5733f31cbd102a",
+      "tree": "86f2f97450c632a3dcfbabf81db15113ac7be791",
+      "dirty_sha256": "118986b8db79c38a4816b05720d13df1e7881d635549c9de00f630d47a290ae3",
+      "dirty_paths": [
+        " M upgrade/implement.md",
+        "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+      ]
+    },
+    "RI": {
+      "head": "593c80def9cbf4c888fa96995ff9c5f38364e9cc",
+      "tree": "3e275331159f1622394c0deded2f5d477b31221c",
+      "dirty_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dirty_paths": []
+    }
+  },
+  "preserved_attempts": [
+    {
+      "operation": "merge and static validation",
+      "status": "VALIDATOR_ASSERTION_FAILED_BEFORE_COMMIT",
+      "detail": "The stream adapter imports the capability constant rather than spelling its value."
+    },
+    {
+      "operation": "validate the existing in-progress index and commit",
+      "status": "PASS"
+    }
+  ],
+  "resumed_merge_index": {
+    "head": "ef2424af2a181b6af8575b01b000c09470b7c954",
+    "tree": "aa396a9e0a419eda16b66609b3d9116c7b87bf57",
+    "dirty_sha256": "53ff181afc6bd3781f323915ed4aff1060abfa8f46ae970ae67a32f07671a672",
+    "dirty_paths": [
+      "M  docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json",
+      "M  docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md",
+      "M  docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md",
+      "A  docs/upgrades/q121-16/NATIVE_IMMEDIATE_MATCH_OWNERSHIP_REPORT.md",
+      "A  docs/upgrades/q121-16/NATIVE_MODELED_OPPORTUNITY_ELIGIBILITY_REPORT.md",
+      "M  docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md",
+      "A  docs/upgrades/q121-16/OUTCOME_SCOPE_CASH_BOUNDARY_REPORT.md",
+      "M  docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md",
+      "A  docs/upgrades/q121-16/SIGNED_OUTCOME_ACCOUNTING_REPORT.md",
+      "M  docs/upgrades/q121-16/migration.md",
+      "A  docs/upgrades/q121-16/native_immediate_match_ownership_result.json",
+      "A  docs/upgrades/q121-16/native_modeled_opportunity_eligibility_result.json",
+      "A  docs/upgrades/q121-16/outcome_scope_cash_boundary_result.json",
+      "A  docs/upgrades/q121-16/signed_outcome_accounting_result.json",
+      "M  rust/crates/quantbt-engine/src/account/carry/checkpoint.rs",
+      "M  rust/crates/quantbt-engine/src/account/carry/orders/admission.rs",
+      "M  rust/crates/quantbt-engine/src/account/carry/orders/depth_fills.rs",
+      "M  rust/crates/quantbt-engine/src/account/carry/orders/emission.rs",
+      "M  rust/crates/quantbt-engine/src/account/carry/orders/fills.rs",
+      "M  rust/crates/quantbt-engine/src/account/carry/orders/immediate.rs",
+      "M  rust/crates/quantbt-engine/src/account/carry/orders/matching.rs",
+      "M  rust/crates/quantbt-engine/src/account/carry/orders/packages/atomic_helpers.rs",
+      "M  rust/crates/quantbt-engine/src/account/carry/orders/quantities.rs",
+      "M  rust/crates/quantbt-engine/src/orders/execution_v1/state.rs",
+      "M  rust/native_event/src/financial_transport.rs",
+      "M  src/quantbt/backends/financial_stream_adapter.py",
+      "M  src/quantbt/core/executed_outcomes.py",
+      "M  src/quantbt/core/financial_outcome_history.py",
+      "M  src/quantbt/core/financial_outcome_history_v2.py",
+      "M  src/quantbt/core/financial_outcome_scope.py",
+      "M  src/quantbt/core/financial_replay.py",
+      "M  src/quantbt/metrics/reporting/action_population.py",
+      "A  src/quantbt/metrics/reporting/amounts.py",
+      "M  src/quantbt/metrics/reporting/ledger.py",
+      "M  tests/metrics/test_acc01_ledger_overflow.py",
+      "M  tests/orders_q12108/test_public_effective_rules.py",
+      "M  tests/q12116/test_financial_funded_order_history.py",
+      "A  tests/q12116/test_financial_outcome_scope_boundary.py",
+      "A  tests/q12116/test_ledger_signed_pnl_native.py",
+      "A  tests/q12116/test_modeled_immediate_match_ownership.py",
+      "A  tests/q12116/test_modeled_opportunity_eligibility.py",
+      "M  upgrade/implement.md"
+    ]
+  },
+  "dependency_worktree_observation_unchanged": true,
+  "overlap": {
+    "Q121_OMA": [
+      "upgrade/implement.md"
+    ],
+    "Q121_RI": [
+      "src/quantbt/metrics/reporting/ledger.py",
+      "upgrade/implement.md"
+    ],
+    "RI_OMA": [
+      ".gitattributes",
+      "upgrade/implement.md"
+    ],
+    "integration_scope": "Q121/OMA only; use RI for comparison"
+  },
+  "checks": {
+    "exact_predicted_three_way_plan": true,
+    "source_equal_to_106_except_oma_documents": true,
+    "preserved_oma_only_paths": [
+      ".gitattributes",
+      "docs/upgrades/oma/oma-01-report.json",
+      "docs/upgrades/oma/oma-01-report.md",
+      "upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md",
+      "upgrade/implement.md"
+    ],
+    "link_anchor_gate": "documentation link gate: PASS",
+    "staged_whitespace": "PASS",
+    "producer_handoff_ref": "593c80def9cbf4c888fa96995ff9c5f38364e9cc",
+    "producer_handoff_path": "docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-own-match-106.json",
+    "producer_handoff_sha256": "adf2648a539d79c48d714f4e38468ee8023b65f6f4f3156513921d8ef4350626",
+    "checked_artifact_and_log_sha256": {
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/architecture.log": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/broad-current.log": "1d7fa44ca7847083c20c0be8abefe5f2428afd3155db1b06cbaf0e26c784e9ba",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/build.log": "13e5429e555459606e96b50c408669bb4c1f952ecdd3935e09bb3b981080825d",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/cold-bar-capture.log": "f8fef3b9a137cf1eb1937aa4d9e4cb4ea351954fc4205e95119a6fc35f6c6bb8",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/cold-bar-restore.log": "6d7e2f331a328045dfb0fe3b8ff88433bbd5160f062020d45c1a30ee3bbd9a56",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/cold-capture.log": "dfa92ee93ad0f7b7079e150dd86ac0d20cd3cef42aaef5563446beb068f399b2",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/cold-mixed.log": "e3fd11f0536b36ae5b56d2d42068dc0793163a239f1288b18ea409002f9fbf8a",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/cold-restore.log": "a2fbb6111bde71696352f5c6a6c3f9ec5c990936538e9a6144191c78340f925f",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/direct-wheel.log": "497a931bedb1f536408af1360933aeafebd4be2bd53357c51fa5f0a3d0679688",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/documentation.log": "ca65673fe8e5ae9128f3a0a12340394b038214ee063c2dd91edfa61638439868",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/focused-source.log": "cb3ef458191cc1de65b9e6a9672671a61b3c7e433a179708a6602ea8e821223a",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/green.log": "bb82c41720736b8ea8ae7c6b286b53b512c4d9abb39642e61b14256f9062b834",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/native-build-final.log": "b34025e8947027392fd43470263a1f80ef09433ee3afdb7b840e1723ef03377d",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/native-build.log": "a080468bb5d74c8a808e4182629d644dc18387406803c2f90015a9349d8499e3",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/native40/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "d6a94dd949ab01d2bdc859dcced6add9ad9decf5844dc9415b84be8db23f0825",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/native41/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "8ac63858cbd5d164bd0a0d1751268dff01f43727e875b351bed4b6d608711eb5",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "3d4e84bc2962adb013e6ad4d60eb98cb5b8b778ecc1a47c9c3ff9071b8cee61a",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz": "420956383ad091a221297246ae0e9b4e9e344f82a95c4339d732ef10deea7d67",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "3d4e84bc2962adb013e6ad4d60eb98cb5b8b778ecc1a47c9c3ff9071b8cee61a",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/producer/core-build-logs/sdist.stderr.log": "481ddf36a13d0129805ba5c3cc6f7988c3742364238b1c0b562bca532bc16e3d",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/producer/core-build-logs/sdist.stdout.log": "9b65b5843626626e3a1ea340ee6157110bab2a9e2d4b5aad68ea8c2ae5d7fc77",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/producer/core-build-logs/wheel-from-sdist.stderr.log": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/producer/core-build-logs/wheel-from-sdist.stdout.log": "1c77a562a180d392a4e890c263cf21d6ce9bc51bf5cc962e96a03b6fbd22cdab",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/producer/core-build-logs/wheel.stderr.log": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/producer/core-build-logs/wheel.stdout.log": "04fd1a554ba2d15564cb74ceb1c1c4c6976d62bf47e88f96d5cfe495f4934f2b",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/qualified-source.log": "4c7d31ab11bd04879cf039434e169c0f560610ea1e00ccdb137541c8d36f0eab",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/red-bound.log": "ab8971bd7437f3b561b9330495351bb880e851244830644041ab2d056b30ef66",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/red-compat.log": "ff678c3238c24bb65e2d2fc34f63206e79fb3d41d619a620e32265d7a868cdcc",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/red-final.log": "8223c0039e5fef4e0ced66a8ee08bcd0b41dbf3a41562ed504dc9dfc7c601ed1",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/red.log": "caae8974ffcddadf86a99034858ddbf9dd79f58d739d5f8e603f9443c88dc109",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/rust.log": "1256ac8c65ddfa5a5f20e90a061e5c1f3ebf8fbe7d0e1b9f77eecb52eb392e22",
+      ".maturin/q121-16-8/attempt-002/modeled-immediate-match-ownership-106/sdist-wheel.log": "1aac187866d3d4bfdbbecb3dfc10f20246160f37738dc24046e15dccce01a373"
+    },
+    "core_wheel_sha256": "3d4e84bc2962adb013e6ad4d60eb98cb5b8b778ecc1a47c9c3ff9071b8cee61a",
+    "native_wheel_sha256": "8ac63858cbd5d164bd0a0d1751268dff01f43727e875b351bed4b6d608711eb5",
+    "native_elf_sha256": "fdeec1f4d7d8b55d67a7879a189ebbf4f30da4d1e8fd2bf7cc3a3fd4ccd60887",
+    "new_runtime_invocations": 0,
+    "inherited_restore_successes": 4,
+    "inherited_restore_refusals": 2,
+    "recorded_cumulative_confirmation": "WORKING_ONLY_NOT_INTEGRATED"
+  },
+  "requirement_dispositions": {
+    "OMA:SRC-01": "SOURCE_IDENTITY_PASS_INSTALLED_SEPARATE",
+    "OMA:SRC-04": "SCOPED_PRODUCER_EVIDENCE_BOUND",
+    "OMA:SRC-06": "OVERLAP_CHECKED_LOCAL_OMA_INTEGRATION",
+    "OMA:SDK-01": "SOURCE_AND_ARTIFACT_METADATA_BOUND"
+  },
+  "budget": {
+    "wall_seconds_limit": 120,
+    "seconds_before_commit": 2.418692,
+    "incremental_disk_limit": 67108864,
+    "required_reserve": 5368709120,
+    "start": {
+      "bytes": 15930015744,
+      "inodes": 5650847
+    },
+    "before_commit": {
+      "bytes": 15929982976,
+      "inodes": 5650847
+    },
+    "scratch_paths": [],
+    "deleted_paths": [],
+    "reclaimed_bytes": 0
+  },
+  "phase_open_item": {
+    "baseline": "CLOSED_EXACT_106_SOURCE_INTEGRATION"
+  }
+}

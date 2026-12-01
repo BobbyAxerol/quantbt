@@ -1,0 +1,198 @@
+{
+  "build": {
+    "admission": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-13/admission.json",
+      "sha256": "8d068369579d52c5b7c65533c2dcfff3ef7c1e8c7b753b2c02672a17ea07ee98"
+    },
+    "artifacts": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-13/native-artifact.json",
+      "sha256": "f253fba68e86104aa7c2001b50c158012c90d66443624fa6947ac5c4941af4d4"
+    },
+    "log": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-13/native.log",
+      "sha256": "f3ec3e5a8b4a8b7278dc1d5cd8e76a166f4122e90eb7d060524171c3be2ce114"
+    },
+    "result": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-13/native-build-result.json",
+      "sha256": "1a30bc21fc70d7b7fd719e31d0a3136a5893a65eda05f6c911ddd85804c79648"
+    }
+  },
+  "candidate_parent": "37359baddd10e64959a1bfe934df20b5d13b0cda",
+  "capability": "order_package_stp_position_close_v1",
+  "cleanup": {
+    "attempt-13": {
+      "observed_free_bytes_delta": 293593088,
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-13/cleanup.json",
+      "protected_files": 589,
+      "sha256": "903c15b3859aaaa1889f69749ffb6222286f82a840a83fab5e5e9885b8d9e522"
+    },
+    "attempt-14": {
+      "observed_free_bytes_delta": 28815360,
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-14/cleanup.json",
+      "protected_files": 634,
+      "sha256": "dc823aef647f21638f3ff5d3043e0f41d812f942f49178d4a04aaeb232ace06a"
+    },
+    "attempt-15": {
+      "observed_free_bytes_delta": 57597952,
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-15/cleanup.json",
+      "protected_files": 640,
+      "sha256": "d82c51376580d0b06725a1be96f6820e0f3c87e122844096baa9b5da0b4b759e"
+    }
+  },
+  "failed_original": {
+    "disposition": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-14/disposition.json",
+      "sha256": "ae6f5022b901ec8f38989160f822b4d37905b3b0317440c9ff186f4925748e24"
+    },
+    "junit": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-14/source.xml",
+      "sha256": "bd8d6d21ab5f1c4168bd47dc29ed0cb88914679f50b54784988e2729173d8fe6"
+    },
+    "log": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-14/source.log",
+      "sha256": "f59b2f819ec4b4f0e488d91dcf7984cb4069cc7ef282faae5edcba2512682f4c"
+    },
+    "same_elf": true
+  },
+  "goal": "oma-09-12-completion-and-resource-recovery",
+  "native": {
+    "elf_sha256": "3c168f2975c5daf9a7fc8719d9bb4c35ef05030d27a0aea9430c68746badb4c8",
+    "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-13/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "a1d8af7e298110d433eb6a5b6897729c190884f97aebab6910f9229c40b2e837"
+  },
+  "oracle": {
+    "cold_internal_limit": {
+      "checkpoint_at": 8,
+      "fill_lots_by_package": [
+        5000,
+        0,
+        6000
+      ],
+      "preserved_refusal": "PACKAGE_INTERNAL_CASH_LIMIT",
+      "terminal_quote_free": 78000,
+      "terminal_quote_held": 0
+    },
+    "committed_orders": [
+      {
+        "first_close": 5,
+        "realized_native_count": 150,
+        "reduce_only_second_fill": 5,
+        "reduce_only_terminal_lots": 0,
+        "second_requested": 8,
+        "unrestricted_terminal_lots": -3
+      },
+      {
+        "first_close": 8,
+        "realized_native_count": 120,
+        "reduce_only_second_fill": 2,
+        "reduce_only_terminal_lots": 0,
+        "second_requested": 5,
+        "unrestricted_terminal_lots": -3
+      }
+    ],
+    "effective_fill_clocks": [
+      5,
+      11
+    ],
+    "fill_prices": [
+      110,
+      120
+    ],
+    "infeasible_fok": {
+      "later_own_maker_working_lots": 2,
+      "realized_native_count": 80,
+      "residual_lots": 2
+    },
+    "opening_cost": 100,
+    "opening_lots": 10,
+    "package_submit_clocks": [
+      3,
+      9
+    ],
+    "submit_latencies_ns": 2
+  },
+  "parallel_review": {
+    "q121": "557fcfb5f9346939ae873a1432b8161952aeb3b3",
+    "q121_conflicts": [
+      "rust/crates/quantbt-engine/src/orders/execution_v1/types.rs",
+      "src/quantbt/core/financial_transport.py",
+      "src/quantbt/core/order_execution.py"
+    ],
+    "retest": "Action wire and handshake, imported working orders, STP/FOK/position close, checkpoint and RI result provenance on the exact integrated tuple.",
+    "ri": "d79822c6062d4d56558364104df5e3bc54824406",
+    "ri_conflicts": [
+      ".gitattributes",
+      "upgrade/implement.md"
+    ],
+    "shared_q121_paths": 23
+  },
+  "pending": [
+    "Fresh direct and sdist-built installed parity and matched bounded phase measurement.",
+    "Remaining affected local consumer checks.",
+    "Exact RFQ/settlement and Original shared replay owner authority."
+  ],
+  "phase": "OMA-09",
+  "predecessor": {
+    "elf_sha256": "8aaf14d2fe689d7a983a0004c92bd03ec576dd44767c64eed6a70e48e5df2e60",
+    "path": "upgrade/local/oma-v1.2/upgrade/local/oma-09-12-goal/oma-09/attempt-11/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "580d3e94641e439226e9324dd056928d4fc577750cb82f04004ad4196f1a536d"
+  },
+  "previous_controls": {
+    "count": 2,
+    "fixture": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-15/predecessor.py",
+      "sha256": "2d1128fac57544dc9e44744e4f427f701a0c3d46b52bc2861ecfbee9a669b39a"
+    },
+    "junit": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-15/predecessor.xml",
+      "sha256": "b75c42ee88da82b618d8d4922c693d352b8592430965f5a75c7cc83f69df61e5"
+    }
+  },
+  "producer_base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "schema": "quantbt.oma.package_stp_position_close_source.v1",
+  "scope": "Modeled sequential package position exits with grouped synthetic depth STP on the established physical account and native posting route.",
+  "source": {
+    "admission": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-15/admission.json",
+      "sha256": "f0245538344f89a7252f700091e30b3b39b70c3e4bdcef6d702e91054301d694"
+    },
+    "commands": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-15/journal.jsonl",
+      "sha256": "19cd1e9520724c2a49b53f8afc65b30c2836061e58fb00935436f3233a936ce5"
+    },
+    "count": 1080,
+    "junit": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-15/source.xml",
+      "sha256": "f8766e098744f55aebf05bdcc95e52a01acb52ddef9ef8a607e0b859e0111beb"
+    },
+    "peak_reported_rss_bytes": 319508480,
+    "peak_sampled_scratch_bytes": 57593856,
+    "roster": {
+      "path": "upgrade/local/oma-09-12-goal/oma-09/attempt-15/nodes.json",
+      "sha256": "42d5c82af2a836688319675ca4726f59a6ddd553e5d64b903a942c6ebbec9ff1"
+    },
+    "witnesses": [
+      "tests/packages_q12111/test_package_cash_budget.py::test_budget_preserves_spent_cash_and_pending_release_after_cold_restore",
+      "tests/packages_q12111/test_package_position_close.py::test_package_stp_closes_against_actual_position_in_both_orders[False-5-150]",
+      "tests/packages_q12111/test_package_position_close.py::test_package_stp_closes_against_actual_position_in_both_orders[False-8-120]",
+      "tests/packages_q12111/test_package_position_close.py::test_package_stp_closes_against_actual_position_in_both_orders[True-5-150]",
+      "tests/packages_q12111/test_package_position_close.py::test_package_stp_closes_against_actual_position_in_both_orders[True-8-120]",
+      "tests/packages_q12111/test_package_position_close.py::test_reduce_only_package_fok_does_not_reverse_the_position"
+    ]
+  },
+  "source_delta": {
+    "rust/crates/quantbt-engine/src/account/carry/orders/admission.rs": "8493596c8efcbbd3a992b61fbb775985e8c1b3976624e9f60061f41675f85157",
+    "rust/crates/quantbt-engine/src/account/carry/orders/stp.rs": "20b4dc82c8d93ab60ff1f15fdefa4d1d795241084047b64465be939b0de42ebc",
+    "rust/native_event/src/financial_transport.rs": "a04a9f2e9552ae5a245cc60c91f8a595249b51e01c0e9cbd943c45934b682baa",
+    "src/quantbt/core/financial_transport.py": "59808d68dcdfe259bd2b5be104047c01df7a8f48a0c2154c0e9651fb4d59d69e",
+    "src/quantbt/core/liquidity_execution.py": "b3386903e5c8567037a90611f6f0d16bc51b34adac4a9c44674590fa3d588d3a",
+    "src/quantbt/core/order_business.py": "c800d7f9cd0bf29a4fd9a00ff807574420bee8adee33285bfa2520e70100a93c",
+    "tests/packages_q12111/test_package_cash_budget.py": "4efec2cdb1cc2211723c0e9c5effd867c0e7e27591e839d1cdcefbde4f48107c",
+    "tests/packages_q12111/test_package_position_close.py": "b2896fe8dba8d807b0a7b38418c6b0159a4ba5ff02ad7b5b3745f88b4982dca4"
+  },
+  "status": "PASS_SOURCE_SCOPED",
+  "work_packages": [
+    "W2",
+    "W7"
+  ]
+}

@@ -10,7 +10,7 @@ use quantbt_engine::{
 };
 
 use crate::NativeExecutionTemplateCore;
-use crate::feedback_financial::FinancialFeedbackOwner;
+use crate::feedback_financial::{FinancialFeedbackOwner, SEALED_BATCH_FEEDBACK, SEQUENTIAL_FEEDBACK, delivery_policy};
 
 #[cfg(test)]
 mod work_tests;
@@ -209,10 +209,11 @@ impl NativeFeedbackSessionCore {
 #[pymethods]
 impl NativeFeedbackSessionCore {
     #[classmethod]
-    #[pyo3(signature=(request,before,imported_action_prefix=None))]
+    #[pyo3(signature=(request,before,imported_action_prefix=None,*,feedback_policy=None))]
     fn from_financial_stream_v2(_cls:&Bound<'_,PyType>,request:&Bound<'_,PyAny>,before:&Bound<'_,PyAny>,
-        imported_action_prefix:Option<&Bound<'_,PyAny>>)->PyResult<Self> {
-        Ok(Self{session:Some(FeedbackOwner::Financial(FinancialFeedbackOwner::new_stream_v2(request,before,imported_action_prefix)?)),buffers:StepBuffers::default()})
+        imported_action_prefix:Option<&Bound<'_,PyAny>>,feedback_policy:Option<&str>)->PyResult<Self> {
+        Ok(Self{session:Some(FeedbackOwner::Financial(FinancialFeedbackOwner::new_stream_v2(
+            request,before,imported_action_prefix,delivery_policy(feedback_policy)?)?)),buffers:StepBuffers::default()})
     }
 
     fn append_financial_inputs_v2<'py>(&mut self,py:Python<'py>,request:&Bound<'_,PyAny>,before:&Bound<'_,PyAny>,
@@ -244,16 +245,24 @@ impl NativeFeedbackSessionCore {
     }
 
     #[classmethod]
+    #[pyo3(signature=(request,*,feedback_policy=None))]
     fn from_financial_request(
         _cls: &Bound<'_, PyType>,
         request: &Bound<'_, PyAny>,
+        feedback_policy: Option<&str>,
     ) -> PyResult<Self> {
         Ok(Self {
             session: Some(FeedbackOwner::Financial(FinancialFeedbackOwner::new(
                 request,
+                delivery_policy(feedback_policy)?,
             )?)),
             buffers: StepBuffers::default(),
         })
+    }
+
+    #[staticmethod]
+    fn financial_feedback_delivery_v1() -> (&'static str, &'static str) {
+        (SEQUENTIAL_FEEDBACK, SEALED_BATCH_FEEDBACK)
     }
 
     fn advance_orders(

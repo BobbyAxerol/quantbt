@@ -1,0 +1,123 @@
+"""Read fixed-fact marks and bound capital events from one executed account."""
+
+from dataclasses import dataclass
+
+from ..contracts._shared import ContractError, content_digest
+from ..core.financial_execution_binding import FinancialExecutedBindingV1, executed_financial_binding
+from ..core.financial_transport import financial_component
+from ._financial_wfo_evidence import Evidence, MissingEvidence, capital_boundaries
+from .reporting.drawdown import scan_ordered_mark_depth
+from .reporting.flow_units import FlowAwareReportingContractV1, exact_interval, reduce_unit_path
+
+
+@dataclass(frozen=True, slots=True)
+class FixedFactValuationV1:
+    execution_identity: str
+    reporting_identity: str
+    reporting_numeraire: str
+    requested_grid_ns: tuple[int, ...]
+    sampled_at_ns: tuple[int, ...]
+    observation_indices: tuple[int, ...]
+    economic_nav: tuple[float | None, ...]
+    unit_nav: tuple[float | None, ...]
+    capital_operation_count: int
+    drawdown_depth: float | None
+    unit_drawdown_depth: float | None
+    status: str
+    reason: str | None
+    schema: str = "quantbt.financial-fixed-valuation.v1"
+    resolution: str = "VALUATION_ONLY"
+
+    @property
+    def fingerprint(self):
+        return content_digest(self)
+
+
+def _samples(evidence, grid):
+    b = evidence.buffers
+    rows = {}
+    selected = []
+    if len(b["kinds"]) < 2 or b["kinds"][0] != 0 or b["kinds"][-1] != 5:
+        raise ContractError("VALUATION_BOUNDARIES_REQUIRED", "observation_history", "opening and closing observations are required")
+    for i, kind in enumerate(b["kinds"]):
+        if kind == 4:
+            clock = int(b["clocks"][i, 0])
+            if clock in rows:
+                raise ContractError("VALUATION_GRID_DUPLICATE", "observation_history", "duplicate retained grid observation")
+            rows[clock] = i
+        else:
+            selected.append(i)
+    for clock in grid:
+        if clock not in rows:
+            raise ContractError("VALUATION_GRID_MISSING", "sample_times_ns", f"no committed observation for {clock}")
+        selected.append(rows[clock])
+    return tuple(sorted(selected))
+
+
+def _unit_path(evidence, request, indices, nav):
+    pairs = capital_boundaries(evidence, request)
+    output = [nav[0]]
+    units = 1.0
+    reason = None
+    for index, value in zip(indices[1:], nav[1:]):
+        if reason is not None:
+            output.append(None)
+            continue
+        interval = exact_interval(units, output[-1], value, pairs.get(index, ()))
+        output.append(interval.unit_nav)
+        units = interval.units
+        if interval.unit_nav <= 0:
+            reason = "NONPOSITIVE_UNIT_NAV_REQUIRES_RECAPITALIZATION"
+        elif interval.terminal_reason is not None:
+            reason = interval.terminal_reason
+    return tuple(output), reason
+
+
+def fixed_fact_valuation(result, original_request, *, sample_times_ns, reporting):
+    """Evaluate a nested grid on one executed audited request and its retained facts."""
+    if type(reporting) is not FlowAwareReportingContractV1:
+        raise TypeError("exact FlowAwareReportingContractV1 required")
+    if (type(sample_times_ns) is not tuple
+            or any(type(t) is not int or not -(2**63) < t < 2**63 for t in sample_times_ns)
+            or any(a >= b for a, b in zip(sample_times_ns, sample_times_ns[1:]))):
+        raise ValueError("sample_times_ns requires exact increasing UTC nanoseconds")
+    binding = executed_financial_binding(result.metadata)
+    if type(binding) is not FinancialExecutedBindingV1:
+        raise ContractError("VALUATION_EXECUTION_BINDING_REQUIRED", "result", "use an executed audited static financial request")
+    binding.request.validate_request(original_request)
+    binding.validate_native(result.native)
+    request = financial_component(original_request)
+    numeraire = f"currency:{request.reporting_currency}"
+    if reporting.reporting_currency != numeraire or reporting.risk_numeraire != numeraire:
+        raise ContractError("VALUATION_NUMERAIRE_MISMATCH", "reporting", "use the original signed reporting-currency basis")
+    if request.observation_plan is None or (not request.observation_plan.capture_events and result.native.posting_count):
+        raise ContractError("VALUATION_POSTING_MARKS_REQUIRED", "observation_plan", "preserve the committed posting clock coverage")
+    try:
+        evidence = Evidence.read(result, request.accounts)
+    except MissingEvidence as error:
+        raise ContractError("VALUATION_HISTORY_REQUIRED", "observation_history", str(error)) from error
+    if not evidence.complete or result.native.status not in ("COMPLETE", "UNPRICEABLE"):
+        raise ContractError("VALUATION_HISTORY_INCOMPLETE", "observation_history", "complete retained valuation required")
+    selected = _samples(evidence, sample_times_ns)
+    b = evidence.buffers
+    clocks = tuple(int(b["clocks"][i, 0]) for i in selected)
+    nav = tuple(float(b["nav"][i]) if b["valid"][i] else None for i in selected)
+    reason = next((evidence.reason(i) for i in selected if evidence.reason(i) is not None), None)
+    unit_nav = (None,) * len(nav)
+    raw_depth = unit_depth = None
+    status = "UNAVAILABLE"
+    if reason is None and nav[0] <= 0:
+        reason = "NONPOSITIVE_OPENING_EQUITY"
+    if reason is None:
+        raw_depth = scan_ordered_mark_depth(clocks, nav)
+        try:
+            unit_nav, reason = _unit_path(evidence, request, selected, nav)
+        except ContractError:
+            raise
+        except ValueError as error:
+            reason = str(error)
+        if reason is None:
+            unit_depth = reduce_unit_path(clocks, unit_nav, reporting)["drawdown.max_depth"]["value"]
+            status = "VALID"
+    return FixedFactValuationV1(binding.result_identity, reporting.identity, numeraire, sample_times_ns, clocks,
+        selected, nav, unit_nav, len(evidence.flows), raw_depth, unit_depth, status, reason)

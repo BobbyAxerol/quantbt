@@ -1,0 +1,257 @@
+{
+  "attempts": {
+    "10": {
+      "admission": {
+        "approval": "oma-02-05-foundation",
+        "base": "320cc4a80213502a13287531f893ad76754d2fe2",
+        "free_bytes": 15238868992,
+        "free_inodes": 5646426,
+        "incremental_disk_bytes": 268435456,
+        "input_sha256": {
+          "docs/upgrades/oma/oma-02-report.md": "338f3eb0b14e369383cb9232ca0ae3b6bad8af33835106acd6fd200c1a9506b2",
+          "src/quantbt/adapters/venue_attached.py": "23918cbad1cea19c7288bf11a3d7d369225f3772df60949f01b0e54655b5076c",
+          "src/quantbt/adapters/venue_execution.py": "24aa0e9efd79026eaca52c1083945e0474e4b10e39fe4dc469dafda16c315fc1",
+          "src/quantbt/adapters/venue_policy.py": "d8f6b66414e1eca573c675d581368cc3dc73327b2920ca85e1d5aa5277c57fb9",
+          "src/quantbt/contracts/bundle.py": "0b86706d83ee99a48c15a8dc78fe193b8c0889e6a4bcfb2acd96b2d27e701d69",
+          "tests/contracts/test_q121_data.py": "3801bde598996f3d9c864b19eef67afac1a79f82ac99b9b0d6326da0321c33f5",
+          "tests/contracts/test_q121_identity_profiles.py": "7177a5196e2601e37557065b116ece7a91cffb9c06b34e11892d31bb47c0ab38",
+          "tests/orders_q12108/test_public_effective_rules.py": "7c9e73d22f514e85ddc4c4f2acfa5ab9f62138ed8e61123c5cd63e8444542c70",
+          "tests/orders_q12108/test_public_financial_orders.py": "987f413d1e02e3406934b25cd12ed15d2d048e69a764f68a0cb6413f5eb66350",
+          "tests/orders_q12108/test_public_recorded_reports.py": "0b0a7b8a6f239debb89b6bf3919a74ea2318b4efd74c1ecc609fa6b3e849bdd7",
+          "tests/q12116/test_binance_usdm_execution.py": "3422fb5a2878176326affb3b318ed6cc6e841ac54bc4326900ea5cd50e1bbd7a",
+          "tests/q12116/test_okx_swap_execution.py": "c0122a3cf2b469fdea1382e832082df870ff7766c6745830a70846553693c974",
+          "tests/q12116/test_oma_venue_policy.py": "032cdf67963e13cde674b1d73e60e301115af9c8ed120e6fc4453e5a2212b3fd",
+          "tests/q12116/test_venue_attached_binding.py": "ba5e6233c1c9daa2f6cd9a88e01245faf4ba4db616a40012977b255bc96dbc79",
+          "tests/q12116/test_venue_attached_route.py": "ef6b0f2501a267d3f7ca03094faa9dec0520ceb0531475e6075db6dde03fc6b7",
+          "tests/q12116/test_venue_execution_clock.py": "04ec51d50a509a322ddc39829250f78b138caa464ddda8bcf0a249961dc218c9",
+          "tests/q12116/test_venue_execution_profile.py": "540cf649a2e77471578f681cd44f196a029bb3c3b3da1a58c61ff9a22d01a199",
+          "upgrade/implement.md": "0720eeda41a1c9fb285eebf6951946c9634b285a0c365b273a0d9903c8f2d290"
+        },
+        "limits": "Repo-authored synthetic account fixtures and /112 offline deps/artifacts",
+        "native": {
+          "elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+          "path": ".maturin/q121-16-8/attempt-002/recorded-spot-reduction-group-112/native48/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+          "wheel_sha256": "afb5564f019a0cf250d7dd4d98983827c9c9fbee2dd41ce689162f372ce01cc8"
+        },
+        "oma_head": "0a1315f27cbe6431506a118c8a708fe5bcf12a62",
+        "phase_budget_wall_seconds": 10800,
+        "prior_attempt": {
+          "cleanup_sha256": "94abd07e4ab3d4c5572a4e1413c1e1c66a74472e4126670e381676de2efafb6d",
+          "diagnosis": "Inherited tests import same-directory helper by top-level name. Pin helper and expose only its test directory in fresh offline consumer."
+        },
+        "reserve_bytes": 5368709120,
+        "retained_bytes": 50331648,
+        "roster_files": [
+          "tests/q12116/test_oma_venue_policy.py"
+        ],
+        "rss_bytes": 2147483648,
+        "scratch": [
+          "scratch/site",
+          "scratch/tmp",
+          "scratch/pytest",
+          "scratch/cache"
+        ],
+        "siblings": {
+          "Q121": "293c9db20e2ccad10c6f35c9cd1626b88b03d823",
+          "RI": "d39a773f03086b17d94e880063b21930b612e694"
+        },
+        "source_lane_wall_seconds": 600,
+        "utc": "2026-11-30T18:56:34.516516+00:00",
+        "worker_count": 1
+      },
+      "cleanup": {
+        "active_owners": [],
+        "available_after": {
+          "bytes": 15237357568,
+          "inodes": 5646390
+        },
+        "available_before": {
+          "bytes": 15208824832,
+          "inodes": 5646367
+        },
+        "host_pid1": "systemd",
+        "host_pids_checked": 172,
+        "observed_free_bytes_delta": 28532736,
+        "observed_free_inodes_delta": 23,
+        "protected_files": 34,
+        "retained_allocated_bytes": 69632,
+        "scope": {
+          "cache": {
+            "allocated_bytes": 16384,
+            "entries": 4
+          },
+          "pytest": {
+            "allocated_bytes": 0,
+            "entries": 0
+          },
+          "site": {
+            "allocated_bytes": 28495872,
+            "entries": 14
+          },
+          "tmp": {
+            "allocated_bytes": 0,
+            "entries": 0
+          }
+        },
+        "scratch_absent": true,
+        "source": {
+          "rev-parse": "0a1315f27cbe6431506a118c8a708fe5bcf12a62",
+          "status": "M tests/q12116/test_oma_venue_policy.py"
+        },
+        "status": "PASS",
+        "utc": "2026-11-30T18:57:47.568202+00:00"
+      },
+      "failures": 1,
+      "lane": "upgrade/local/oma-02-05-goal/oma-02/attempt-10",
+      "retained_sha256": {
+        "admission.json": "dad6bf61f5b0ddeb3f045725ee28684266b4131119f4baf6190c364ce00f8a91",
+        "cleanup.json": "725752e600481d3a4835e5f2ddbda4572e8635358f61c0826edde8bd83b3ad65",
+        "cleanup.py": "c4549354348a4bca0201b61b7759b7f421d78db8438776eb621ffbb3483589a9",
+        "collect.log": "54adf391a9f996362a4510c26966b1e195d59d0f4fdb7264d0eddca4e07623ca",
+        "collect.time": "ff4610630f37ac9d17af8e2024fc88ddb5d325c3d49c801c032f64ae5cae462d",
+        "debug_attached.py": "4f109f485d0678437072e339a24b75a51e3f3a2cce7da1fc14bf61564f0a718e",
+        "diagnostic.log": "94e5c8208d1299a807cb887a346e6ae5ccdda88c514efb7a7803e441a6af31f5",
+        "diagnostic.time": "7acca58edfbaed5d24814cc45819b252bafe7b626cb56881e0a12c7d58148909",
+        "install.log": "1744d10f9fbd4cf65c449f86e5dc56857a1ff4dd91de83206593f738f41dc355",
+        "install.time": "070bc3ee65c035154524eba53184cca8af3a60c49382d7192d37e532e04a74ae",
+        "journal.jsonl": "461373e9245acac6b61abfdf6b6059ef0fdd283bc0868474a1f7e3fc7206cbe9",
+        "nodes.json": "205e3a259eacb37c9f94437b40752ce4d04c66bf9e77b00a6961492b4bd55bc2",
+        "source.log": "9e05c6aa235c10370316198570ef1b8b9d73e52000a7c7cc9b1636f1a02721f7",
+        "source.py": "6cd1d6f9a8d82c5ced794237af2b4dac913de28f1417585e300daa46b0b62332",
+        "source.time": "67a0af91d5ac4b128cf5fa2db83abf4aac4fccb28df607adc28183e19de34620",
+        "source.xml": "a47e2f400dbfa178fc95ad5ef2e5b8f564c75ececf9241e4b021c2069bf6c8a1"
+      },
+      "tests": 15
+    },
+    "11": {
+      "admission": {
+        "approval": "oma-02-05-foundation",
+        "base": "320cc4a80213502a13287531f893ad76754d2fe2",
+        "free_bytes": 15237238784,
+        "free_inodes": 5646374,
+        "incremental_disk_bytes": 268435456,
+        "input_sha256": {
+          "docs/upgrades/oma/oma-02-report.md": "338f3eb0b14e369383cb9232ca0ae3b6bad8af33835106acd6fd200c1a9506b2",
+          "src/quantbt/adapters/venue_attached.py": "23918cbad1cea19c7288bf11a3d7d369225f3772df60949f01b0e54655b5076c",
+          "src/quantbt/adapters/venue_execution.py": "24aa0e9efd79026eaca52c1083945e0474e4b10e39fe4dc469dafda16c315fc1",
+          "src/quantbt/adapters/venue_policy.py": "d8f6b66414e1eca573c675d581368cc3dc73327b2920ca85e1d5aa5277c57fb9",
+          "src/quantbt/contracts/bundle.py": "0b86706d83ee99a48c15a8dc78fe193b8c0889e6a4bcfb2acd96b2d27e701d69",
+          "tests/contracts/test_q121_data.py": "3801bde598996f3d9c864b19eef67afac1a79f82ac99b9b0d6326da0321c33f5",
+          "tests/contracts/test_q121_identity_profiles.py": "7177a5196e2601e37557065b116ece7a91cffb9c06b34e11892d31bb47c0ab38",
+          "tests/orders_q12108/test_public_effective_rules.py": "7c9e73d22f514e85ddc4c4f2acfa5ab9f62138ed8e61123c5cd63e8444542c70",
+          "tests/orders_q12108/test_public_financial_orders.py": "987f413d1e02e3406934b25cd12ed15d2d048e69a764f68a0cb6413f5eb66350",
+          "tests/orders_q12108/test_public_recorded_reports.py": "0b0a7b8a6f239debb89b6bf3919a74ea2318b4efd74c1ecc609fa6b3e849bdd7",
+          "tests/q12116/test_binance_usdm_execution.py": "3422fb5a2878176326affb3b318ed6cc6e841ac54bc4326900ea5cd50e1bbd7a",
+          "tests/q12116/test_okx_swap_execution.py": "c0122a3cf2b469fdea1382e832082df870ff7766c6745830a70846553693c974",
+          "tests/q12116/test_oma_venue_policy.py": "a164108c74bb050859e4ff7ef00ab5921341e4c789d0af42e64eaa6cdeff8348",
+          "tests/q12116/test_venue_attached_binding.py": "ba5e6233c1c9daa2f6cd9a88e01245faf4ba4db616a40012977b255bc96dbc79",
+          "tests/q12116/test_venue_attached_route.py": "ef6b0f2501a267d3f7ca03094faa9dec0520ceb0531475e6075db6dde03fc6b7",
+          "tests/q12116/test_venue_execution_clock.py": "04ec51d50a509a322ddc39829250f78b138caa464ddda8bcf0a249961dc218c9",
+          "tests/q12116/test_venue_execution_profile.py": "540cf649a2e77471578f681cd44f196a029bb3c3b3da1a58c61ff9a22d01a199",
+          "upgrade/implement.md": "0720eeda41a1c9fb285eebf6951946c9634b285a0c365b273a0d9903c8f2d290"
+        },
+        "limits": "Repo-authored synthetic account fixtures and /112 offline deps/artifacts",
+        "native": {
+          "elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+          "path": ".maturin/q121-16-8/attempt-002/recorded-spot-reduction-group-112/native48/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+          "wheel_sha256": "afb5564f019a0cf250d7dd4d98983827c9c9fbee2dd41ce689162f372ce01cc8"
+        },
+        "oma_head": "0a1315f27cbe6431506a118c8a708fe5bcf12a62",
+        "phase_budget_wall_seconds": 10800,
+        "prior_attempt": {
+          "cleanup_sha256": "94abd07e4ab3d4c5572a4e1413c1e1c66a74472e4126670e381676de2efafb6d",
+          "diagnosis": "Inherited tests import same-directory helper by top-level name. Pin helper and expose only its test directory in fresh offline consumer."
+        },
+        "prior_failure": "Position-increasing parent requires explicit risk profile; fixture receives a bounded gross model with same scope and marks.",
+        "reserve_bytes": 5368709120,
+        "retained_bytes": 50331648,
+        "roster_files": [
+          "tests/q12116/test_oma_venue_policy.py"
+        ],
+        "rss_bytes": 2147483648,
+        "scratch": [
+          "scratch/site",
+          "scratch/tmp",
+          "scratch/pytest",
+          "scratch/cache"
+        ],
+        "siblings": {
+          "Q121": "293c9db20e2ccad10c6f35c9cd1626b88b03d823",
+          "RI": "d39a773f03086b17d94e880063b21930b612e694"
+        },
+        "source_lane_wall_seconds": 600,
+        "utc": "2026-11-30T18:58:08.705938+00:00",
+        "worker_count": 1
+      },
+      "cleanup": {
+        "active_owners": [],
+        "available_after": {
+          "bytes": 15235108864,
+          "inodes": 5646362
+        },
+        "available_before": {
+          "bytes": 15206576128,
+          "inodes": 5646339
+        },
+        "host_pid1": "systemd",
+        "host_pids_checked": 168,
+        "observed_free_bytes_delta": 28532736,
+        "observed_free_inodes_delta": 23,
+        "protected_files": 31,
+        "retained_allocated_bytes": 53248,
+        "scope": {
+          "cache": {
+            "allocated_bytes": 16384,
+            "entries": 4
+          },
+          "pytest": {
+            "allocated_bytes": 0,
+            "entries": 0
+          },
+          "site": {
+            "allocated_bytes": 28495872,
+            "entries": 14
+          },
+          "tmp": {
+            "allocated_bytes": 0,
+            "entries": 0
+          }
+        },
+        "scratch_absent": true,
+        "source": {
+          "rev-parse": "0a1315f27cbe6431506a118c8a708fe5bcf12a62",
+          "status": "M tests/q12116/test_oma_venue_policy.py"
+        },
+        "status": "PASS",
+        "utc": "2026-11-30T18:58:30.333032+00:00"
+      },
+      "failures": 0,
+      "lane": "upgrade/local/oma-02-05-goal/oma-02/attempt-11",
+      "retained_sha256": {
+        "admission.json": "d14112f0a565a140f9be8869fb89b5d8a6d5e11f2ab7922d83f9d33e794b592c",
+        "cleanup.json": "dced6b642b17bead3a18dda189f4e765f459baa552a07cdf25f596fcafb31ef5",
+        "cleanup.py": "c4549354348a4bca0201b61b7759b7f421d78db8438776eb621ffbb3483589a9",
+        "collect.log": "99dd5bdd60ecd8e53b3bf4b40d0660f81ac3ae36177c6f0c4290c9c7c0e17b15",
+        "collect.time": "42cb8749fa21a746e043e1baaa8da7dddd8b930b51a4dfc42d7554865c0532dc",
+        "install.log": "1744d10f9fbd4cf65c449f86e5dc56857a1ff4dd91de83206593f738f41dc355",
+        "install.time": "077505b128dcd386b20e366dfbda5504431f6edab4beeb81f640269b71efd108",
+        "journal.jsonl": "1c6944cb26bd269bd569bd829062f0bdfe957620f9e2794752fa2d7a42cc8742",
+        "nodes.json": "205e3a259eacb37c9f94437b40752ce4d04c66bf9e77b00a6961492b4bd55bc2",
+        "source.log": "8c45f5cb34ff7917eeb465c495766e92fdd88903bce73776eaed3c773fc6e69d",
+        "source.py": "6cd1d6f9a8d82c5ced794237af2b4dac913de28f1417585e300daa46b0b62332",
+        "source.time": "10f116abb6634766989ed1a5ab5164492aee9b991be2f22dc5044708bf427064",
+        "source.xml": "d4a968587ed9fcb15a772088c1fe49a6fa50fae1c0ad853cdc4d55aaf926a670"
+      },
+      "tests": 15
+    }
+  },
+  "reason": "The first fixture opened a derivative without initial risk. Preserve the rejected prefix and qualify the funded replay using an explicit gross risk profile.",
+  "result": {
+    "effective_ns": 1,
+    "fills": 1,
+    "foreign_account": "REFUSED_IN_PREFLIGHT",
+    "policy_id": 901
+  },
+  "schema": "quantbt.oma.attached-policy-witness.v1",
+  "status": "PASS_SOURCE_STATIC_ATTACHED_PUBLIC_POLICY"
+}

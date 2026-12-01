@@ -1,0 +1,78 @@
+{
+  "base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "candidate_parent": "b726686a93c498f68e4e5c0954f106d066432017",
+  "native": {
+    "elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+    "path": ".maturin/q121-16-8/attempt-002/recorded-spot-reduction-group-112/native48/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "afb5564f019a0cf250d7dd4d98983827c9c9fbee2dd41ce689162f372ce01cc8"
+  },
+  "phase": "OMA-05",
+  "prior": {
+    "cleanup": {
+      "host_pids_checked": 179,
+      "observed_free_bytes_delta": 28532736,
+      "observed_free_inodes_delta": 23,
+      "protected_files": 50,
+      "scratch_absent": true,
+      "status": "PASS"
+    },
+    "elapsed_seconds": 16.91,
+    "passed": 301,
+    "path": "upgrade/local/oma-02-05-goal/oma-05/attempt-4",
+    "peak_rss_bytes": 212824064,
+    "seals": {
+      "admission.json": "429047caeeba55788e42f77b6fe935629dc62c9eef8722eb9131dff45c1b8e11",
+      "cleanup.json": "50644bd3e7c7c70cd63cd9ba7c33073d369a9b6214ae4b7d387268522dc33156",
+      "journal.jsonl": "e763bcc4ee37173f4f424e388e071a344d7ffa46be1dc526c435865b6439d7b1",
+      "nodes.json": "760f366a5d0607a2f85b762d67ecbf4e7599c862e50cf4b138e804103f790c68",
+      "source.log": "4a77e86cfa8c2551345eb47e347b23411f30e0f3a44c4feafff85bf7396204ad",
+      "source.xml": "b69c7f0f02f55a74e5435e671951bef3af07ac3197e48f34258ed71b50ac4a7c"
+    },
+    "status": "PASS"
+  },
+  "proof": {
+    "PMR-01": {
+      "headroom_scope": "POOL_NOT_PHYSICAL_MEMBER",
+      "physical_nav": [
+        100,
+        50
+      ],
+      "pool_id": 77
+    },
+    "PMR-03": {
+      "basis_loss": 5,
+      "coherent_loss": 0,
+      "committed_postings": 0,
+      "maintenance_margin": 5
+    }
+  },
+  "schema": "quantbt.oma.source-slice.v1",
+  "siblings": {
+    "Q121": "377d983edab31eb91224482aa291f88c70f9166e",
+    "RI": "8c6368c91d4feb8732e1d1538773848659d5cbbc"
+  },
+  "source": {
+    "cleanup": {
+      "host_pids_checked": 179,
+      "observed_free_bytes_delta": 28532736,
+      "observed_free_inodes_delta": 23,
+      "protected_files": 50,
+      "scratch_absent": true,
+      "status": "PASS"
+    },
+    "elapsed_seconds": 16.88,
+    "passed": 303,
+    "path": "upgrade/local/oma-02-05-goal/oma-05/attempt-5",
+    "peak_rss_bytes": 212602880,
+    "seals": {
+      "admission.json": "ccb0e9b6d1787b3f6bfc165216201afe543a8b0617bf3d62b8e8ca10929ff1d9",
+      "cleanup.json": "784b3fd6a528334983405a229aa63204a622aa43ba745da87935912fc489e2ed",
+      "journal.jsonl": "2fa3432a5f43c822563080d7ba74a8bed8bbc2fea48acab130adbf7297538f9a",
+      "nodes.json": "5489a12dc3971756673e38398b29c90c037658f1c69d7626c7e741b495b43283",
+      "source.log": "7adf7aa59dddeb9725c3080910fe8e5e24fd738072afe2bb9d575b1874e4b9cb",
+      "source.xml": "5a90124ca2ea7368b30193d1068b69a4923c9a93688948becd8f81e09b6080b9"
+    },
+    "status": "PASS"
+  },
+  "status": "NATIVE_JOINT_SCOPE_SOURCE_PASS"
+}

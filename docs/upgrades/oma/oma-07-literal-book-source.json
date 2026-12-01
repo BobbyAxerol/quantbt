@@ -1,0 +1,74 @@
+{
+  "base": "320cc4a80213502a13287531f893ad76754d2fe2",
+  "candidate_parent": "edd0b508e99c841b231658347b6f639f44ec2470",
+  "cleanup": {
+    "host_pids_checked": 169,
+    "observed_free_bytes_delta": 28553216,
+    "observed_free_inodes_delta": 23,
+    "protected_files": 658,
+    "scratch_absent": true,
+    "status": "PASS"
+  },
+  "collector_warning": "Existing replenishment record_property uses xunit2 JUnit; source log and assertion passed",
+  "earlier_failure": {
+    "cleanup": "3e82c3b9c647b22b42db2c0b8ee5a26d0ba5ae09cbc81b1438d4c117ca15a564",
+    "reason": "Fixture must expect PartiallyFilled rather than the coarse working label",
+    "root": "upgrade/local/oma-06-08-goal/oma-07/attempt-1",
+    "source": "b9023892a737109c05d4f6f6db3fe8303d17c5f77a8ad1619e270ce5aaf22b41"
+  },
+  "evidence_root": "upgrade/local/oma-06-08-goal/oma-07/attempt-2",
+  "literals": {
+    "asked": 6,
+    "asks": [
+      [
+        100,
+        2
+      ],
+      [
+        101,
+        3
+      ],
+      [
+        103,
+        4
+      ]
+    ],
+    "fee_counts": [
+      1,
+      1
+    ],
+    "filled": 5,
+    "fok_first_fill": 0,
+    "followup_fok_fill": 5,
+    "gtc_lifecycle": "PartiallyFilled",
+    "gtc_working": 1,
+    "ioc_working": 0,
+    "limit": 101,
+    "terminal_base": 5,
+    "terminal_total_quote": 19495,
+    "vwap": "100.6"
+  },
+  "measured_seconds": 22.0,
+  "native": {
+    "elf_sha256": "f82d23323cac54ec6f201eea0e794a988ca1b5a646f8b02a09798285cf20f4d9",
+    "path": "upgrade/local/oma-v1.2/upgrade/local/oma-06-08-goal/oma-06/attempt-12/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "f681ab5f5de0ff15b4c1fa6501c30dbc46a71daf26ecbfe2de72693209cd1080"
+  },
+  "passed": 120,
+  "peak_rss_bytes": 216776704,
+  "phase": "OMA-07",
+  "schema": "quantbt.oma.source-slice.v1",
+  "seals": {
+    "admission.json": "8c99a15ec2ea2f1aad741851204f064fe46b1244fd373a0577a9ee0d94f1d297",
+    "cleanup.json": "e6fd4e4ddaf9be04347306d6f24d33838c4d3e727882bc8b70359354ecc4eeb1",
+    "journal.jsonl": "a634e1c3d224b683ec8a0cbe3360475476a5a7b2795887a5fd2ded9eaf2b640b",
+    "nodes.json": "10f132e3cc53ebf07c99cd9de4c2dbd2032a4dd90a9780838ca47d56a99cbd13",
+    "source.log": "d99a578ec1b3c93958b8f7651a563846c4646dd690bbffbeade5eba864b33e53",
+    "source.xml": "cc7f2ae40f2664c4d615b49b680feec1a9195976d37e1d0bece4a664a4decf3c"
+  },
+  "siblings": {
+    "Q121": "c9c170f70bef623b7d05b4a371a40adc7bcb6dbe",
+    "RI": "21e2e837f2c96081971ea5a6312c71a9d72b83d8"
+  },
+  "status": "SOURCE_PASS_LITERAL_MATCHING"
+}

@@ -1,0 +1,169 @@
+{
+  "admission": {
+    "approval": "oma-02-05-foundation",
+    "base": "320cc4a80213502a13287531f893ad76754d2fe2",
+    "free_bytes": 15208976384,
+    "free_inodes": 5646173,
+    "incremental_disk_bytes": 268435456,
+    "input_sha256": {
+      "docs/upgrades/oma/oma-02-report.md": "7c11548082b44ef3cd835774a52f040afd598c5ee0cd908b649193018e8889f2",
+      "src/quantbt/adapters/venue_attached.py": "23918cbad1cea19c7288bf11a3d7d369225f3772df60949f01b0e54655b5076c",
+      "src/quantbt/adapters/venue_cash_spot.py": "d6f7a5c3ce27840fa8a44f16dc1c878ca4f5488aa74595ecb7c96782b8a6fc47",
+      "src/quantbt/adapters/venue_execution.py": "63b3aa231289c32639000bf7209179734b961031d23cd1e67bcc0501892f9a5c",
+      "src/quantbt/adapters/venue_policy.py": "d8f6b66414e1eca573c675d581368cc3dc73327b2920ca85e1d5aa5277c57fb9",
+      "src/quantbt/backends/financial_order_adapter.py": "1829e71e9ee19fae0b3c5327582a9832bd74cd3ee845c42eb2f8cf3041a134c9",
+      "src/quantbt/contracts/bundle.py": "ae3ea68d7dc9b222c2f11326f74ed8e5c9b43f479527761fa5e615cba5dbf73a",
+      "src/quantbt/contracts/minute_resolution.py": "b824040788fe04ccb311f761cf20f92511c19e1b7638867193b5eb690d1ae283",
+      "src/quantbt/endpoint.py": "29b3283e835ce13b45750849058cb8e632cb268090727bb861a8a53b8dc10c0b",
+      "tests/contracts/test_oma_minute_resolution.py": "67d1c8704d6e780d14d260a744767e8eb29772b31054eb1a9acbeec9b95cbfc3",
+      "tests/contracts/test_q121_data.py": "3801bde598996f3d9c864b19eef67afac1a79f82ac99b9b0d6326da0321c33f5",
+      "tests/contracts/test_q121_identity_profiles.py": "7177a5196e2601e37557065b116ece7a91cffb9c06b34e11892d31bb47c0ab38",
+      "tests/orders_q12108/test_public_effective_rules.py": "7c9e73d22f514e85ddc4c4f2acfa5ab9f62138ed8e61123c5cd63e8444542c70",
+      "tests/orders_q12108/test_public_financial_orders.py": "987f413d1e02e3406934b25cd12ed15d2d048e69a764f68a0cb6413f5eb66350",
+      "tests/orders_q12108/test_public_recorded_reports.py": "0b0a7b8a6f239debb89b6bf3919a74ea2318b4efd74c1ecc609fa6b3e849bdd7",
+      "tests/q12116/test_binance_usdm_execution.py": "3422fb5a2878176326affb3b318ed6cc6e841ac54bc4326900ea5cd50e1bbd7a",
+      "tests/q12116/test_okx_swap_execution.py": "c0122a3cf2b469fdea1382e832082df870ff7766c6745830a70846553693c974",
+      "tests/q12116/test_oma_cash_spot_policy.py": "e3d22b27000b4e3fe197d7b65bcb3735fc11b9928f27a72ecf05e7a1ae303fb4",
+      "tests/q12116/test_oma_venue_policy.py": "a164108c74bb050859e4ff7ef00ab5921341e4c789d0af42e64eaa6cdeff8348",
+      "tests/q12116/test_venue_attached_binding.py": "ba5e6233c1c9daa2f6cd9a88e01245faf4ba4db616a40012977b255bc96dbc79",
+      "tests/q12116/test_venue_attached_route.py": "ef6b0f2501a267d3f7ca03094faa9dec0520ceb0531475e6075db6dde03fc6b7",
+      "tests/q12116/test_venue_execution_clock.py": "04ec51d50a509a322ddc39829250f78b138caa464ddda8bcf0a249961dc218c9",
+      "tests/q12116/test_venue_execution_profile.py": "540cf649a2e77471578f681cd44f196a029bb3c3b3da1a58c61ff9a22d01a199",
+      "upgrade/implement.md": "0720eeda41a1c9fb285eebf6951946c9634b285a0c365b273a0d9903c8f2d290"
+    },
+    "limits": "Repo-authored synthetic account fixtures and /112 offline deps/artifacts",
+    "native": {
+      "elf_sha256": "d0752972c0d2d33e2cc466525fdfb3f99a5c385b20a988de74bad1d464c63101",
+      "path": ".maturin/q121-16-8/attempt-002/recorded-spot-reduction-group-112/native48/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+      "wheel_sha256": "afb5564f019a0cf250d7dd4d98983827c9c9fbee2dd41ce689162f372ce01cc8"
+    },
+    "oma_head": "2e902c58e9e88e7d6269f693f4d4281309448485",
+    "phase_budget_wall_seconds": 10800,
+    "prior_attempt": {
+      "cleanup_sha256": "94abd07e4ab3d4c5572a4e1413c1e1c66a74472e4126670e381676de2efafb6d",
+      "diagnosis": "Inherited tests import same-directory helper by top-level name. Pin helper and expose only its test directory in fresh offline consumer."
+    },
+    "prior_failure": "Position-increasing parent requires explicit risk profile; fixture receives a bounded gross model with same scope and marks.",
+    "reserve_bytes": 5368709120,
+    "retained_bytes": 50331648,
+    "roster_files": [
+      "tests/q12116/test_oma_venue_policy.py",
+      "tests/q12116/test_venue_attached_binding.py",
+      "tests/q12116/test_venue_attached_route.py",
+      "tests/q12116/test_venue_execution_profile.py",
+      "tests/q12116/test_venue_execution_clock.py",
+      "tests/q12116/test_okx_swap_execution.py",
+      "tests/q12116/test_binance_usdm_execution.py",
+      "tests/orders_q12108/test_public_effective_rules.py",
+      "tests/contracts/test_q121_identity_profiles.py",
+      "tests/contracts/test_q121_data.py",
+      "tests/q12116/test_oma_cash_spot_policy.py",
+      "tests/orders_q12108/test_public_recorded_reports.py",
+      "tests/contracts/test_oma_minute_resolution.py"
+    ],
+    "rss_bytes": 2147483648,
+    "scope": "OMA-02 W6 minute preparation and exact scoped source regressions",
+    "scratch": [
+      "scratch/site",
+      "scratch/tmp",
+      "scratch/pytest",
+      "scratch/cache"
+    ],
+    "siblings": {
+      "Q121": "293c9db20e2ccad10c6f35c9cd1626b88b03d823",
+      "RI": "3a587e180e928e4b02a1d630dd2d717389df1a68"
+    },
+    "source_lane_wall_seconds": 600,
+    "utc": "2026-11-30T19:08:18.232378+00:00",
+    "worker_count": 1
+  },
+  "cleanup": {
+    "active_owners": [],
+    "available_after": {
+      "bytes": 15207841792,
+      "inodes": 5646166
+    },
+    "available_before": {
+      "bytes": 15176478720,
+      "inodes": 5646067
+    },
+    "host_pid1": "systemd",
+    "host_pids_checked": 172,
+    "observed_free_bytes_delta": 31363072,
+    "observed_free_inodes_delta": 99,
+    "protected_files": 37,
+    "retained_allocated_bytes": 442368,
+    "scope": {
+      "cache": {
+        "allocated_bytes": 1646592,
+        "entries": 46
+      },
+      "pytest": {
+        "allocated_bytes": 1200128,
+        "entries": 34
+      },
+      "site": {
+        "allocated_bytes": 28495872,
+        "entries": 14
+      },
+      "tmp": {
+        "allocated_bytes": 0,
+        "entries": 0
+      }
+    },
+    "scratch_absent": true,
+    "source": {
+      "rev-parse": "2e902c58e9e88e7d6269f693f4d4281309448485",
+      "status": "M src/quantbt/contracts/bundle.py\n?? src/quantbt/contracts/minute_resolution.py\n?? tests/contracts/test_oma_minute_resolution.py"
+    },
+    "status": "PASS",
+    "utc": "2026-11-30T19:09:12.906215+00:00"
+  },
+  "retained_sha256": {
+    "admission.json": "e20d20646ca9d458764f25e1bedcbe92d022f5faecb743fd9abfc72f40b55cf7",
+    "cleanup.json": "fcf1ca2b077c615e7bbaa3f0c88fd97feee5bd71429fb52d7b090525d64b1516",
+    "cleanup.py": "c4549354348a4bca0201b61b7759b7f421d78db8438776eb621ffbb3483589a9",
+    "collect.log": "d7635b8234f31feb8d18e2f216d12062269b8b246df802c14c91d9f2ce891f13",
+    "collect.time": "f01a094bb26119759b1451d6f1459a4216ad1aac8ff83fd50f561dc7a89034c1",
+    "install.log": "1744d10f9fbd4cf65c449f86e5dc56857a1ff4dd91de83206593f738f41dc355",
+    "install.time": "68a62572ee9fbf3823135f1b467e50dc7a93a38cfe06fa45c0337007496e95dc",
+    "journal.jsonl": "a9b0fd886fe0e8790910de8b67eae14fd4f21198fa84b583078944cbcb84bb76",
+    "nodes.json": "b36770aced0c6fdecf2fa88867595cd22247bec7d2a22a5647d8b77e9f234788",
+    "source.log": "c6466e0c14b456e89b86f64643e5ebcc11a9e089f82edd5bb30ea6f0c5beadde",
+    "source.py": "6cd1d6f9a8d82c5ced794237af2b4dac913de28f1417585e300daa46b0b62332",
+    "source.time": "6d1e8429fc387bce6f0787d45a6992a95cfb986ee2bb2933eeaaca1a1c1c6a74",
+    "source.xml": "33a729b89ff961da37cb77b09df8c528098ec1a42cc6ce85ffc83ed7a42baabf"
+  },
+  "role_precise_cases": [
+    "tests/contracts/test_oma_minute_resolution.py::test_supplied_hour_signal_survives_minute_mismatch_at_dst_fold",
+    "tests/contracts/test_oma_minute_resolution.py::test_sixty_records_need_exact_unique_final_membership[duplicate-ROW_ORDER]",
+    "tests/contracts/test_oma_minute_resolution.py::test_sixty_records_need_exact_unique_final_membership[unfinished-UNCONFIRMED_BAR]",
+    "tests/contracts/test_oma_minute_resolution.py::test_sixty_records_need_exact_unique_final_membership[out_of_order-ROW_ORDER]",
+    "tests/contracts/test_oma_minute_resolution.py::test_market_roles_preserve_sparse_and_unavailable_risk_inputs_per_clock",
+    "tests/contracts/test_oma_minute_resolution.py::test_explicit_market_windows_preserve_zero_and_reject_bad_scope",
+    "tests/contracts/test_oma_minute_resolution.py::test_revision_identity_changes_while_known_prefix_and_parent_are_stable"
+  ],
+  "schema": "quantbt.oma.minute-input-source.v1",
+  "stats": {
+    "collect": {
+      "exit_code": 0,
+      "rss_bytes": 215621632,
+      "scratch_bytes": 28528640,
+      "wall_seconds": 7.69
+    },
+    "install": {
+      "exit_code": 0,
+      "rss_bytes": 55144448,
+      "scratch_bytes": 28512256,
+      "wall_seconds": 1.53
+    },
+    "source": {
+      "exit_code": 0,
+      "rss_bytes": 400592896,
+      "scratch_bytes": 31358976,
+      "wall_seconds": 29.19
+    }
+  },
+  "status": "PASS_SOURCE_MINUTE_INPUT_SCOPE",
+  "tests": 778
+}

@@ -14,7 +14,7 @@ from .financial_observations import FinancialObservationPlan, FinancialObservati
 
 if TYPE_CHECKING:
     from .risk import RiskRequest
-    from .order_execution import OrderExecutionBundle
+    from .order_execution import CampaignEntryOrderBundleV1, OrderExecutionBundle
     from .order_recorded_algorithms import RecordedAlgorithmOrderBundleV2
 
 
@@ -120,7 +120,7 @@ class FinancialReplayRequest:
     carry_bundle: CarryBundle | None = None
     product_bundle: ProductBundle | None = None
     risk_request: RiskRequest | None = None
-    order_bundle: OrderExecutionBundle | RecordedAlgorithmOrderBundleV2 | None = None
+    order_bundle: OrderExecutionBundle | CampaignEntryOrderBundleV1 | RecordedAlgorithmOrderBundleV2 | None = None
     observation_plan: FinancialObservationPlan | FinancialObservationPlanV2 | None = None
     schema_version: int = field(default=1, init=False)
 
@@ -130,6 +130,7 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
     from .financial_transport import FinancialExecutionRequestV1, financial_component
     from .fx_invalidation import CAPABILITY, validate_fx_invalidation
     from .order_business import OrderBusinessResponsePlan, required_order_capabilities
+    from .order_execution import campaign_entry_capabilities
     from .order_bar_controller import required_capabilities as controller_capabilities
     from .order_contingent import required_capabilities as contingent_capabilities
     from .order_recorded_algorithms import required_capabilities as recorded_algorithm_capabilities
@@ -174,7 +175,8 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
             if type(plan) is not OrderBusinessResponsePlan:
                 raise TypeError("business_response_plan must be OrderBusinessResponsePlan")
             plan.validate_bundle(request.order_bundle)
-        order_capabilities = required_order_capabilities(request.order_bundle) + product_order_capabilities
+        order_capabilities = (required_order_capabilities(request.order_bundle) + product_order_capabilities
+                              + campaign_entry_capabilities(request.order_bundle))
         risk_capability = risk_observation_capability(request.order_bundle.risk_observation_plan)
         if risk_capability is not None:
             order_capabilities += (risk_capability,)
@@ -218,8 +220,13 @@ def native_financial_module(request: FinancialReplayRequest) -> Any:
                                    MODELED_IMMEDIATE_MATCH_OWNERSHIP_CAPABILITY)), native)
     if orders is not None and orders.liquidity_bundle is not None:
         from ..contracts.compatibility import BoundaryHandshakeV1, require_native_boundary
+        from .liquidity_execution import SYNTHETIC_DEPTH_STP_CAPABILITY, SyntheticDepthStpBundleV1
+        required = (DEPTH_QUOTE_FOK_CAPABILITY, DEPTH_DEFINITION_EPOCH_CAPABILITY)
+        if type(orders.liquidity_bundle) is SyntheticDepthStpBundleV1:
+            orders.liquidity_bundle.__post_init__()
+            required += (SYNTHETIC_DEPTH_STP_CAPABILITY,)
         require_native_boundary(BoundaryHandshakeV1(
-            required_capabilities=(DEPTH_QUOTE_FOK_CAPABILITY, DEPTH_DEFINITION_EPOCH_CAPABILITY)), native)
+            required_capabilities=required), native)
     if orders is not None and request.admission == "model_proposal" and any(
         rule.binding.upper_price_ticks is not None
         and rule.binding.upper_price_ticks % rule.price_tick_multiple for rule in orders.definition_events

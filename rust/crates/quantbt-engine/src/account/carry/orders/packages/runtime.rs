@@ -13,6 +13,11 @@ impl CarrySessionV1 {
         if specs.is_empty() || specs.len() > 64 || !order.packages.is_empty() {
             return invalid("package configuration lifetime/capacity");
         }
+        if self.synthetic_stp_accounts().is_some()
+            && specs.iter().any(|plan| plan.policy.uses_atomic_execution())
+        {
+            return invalid("synthetic depth STP cannot combine with atomic package matching");
+        }
         self.validate_package_namespaces(specs)?;
         let mut states = BTreeMap::new();
         let mut actions = Vec::new();
@@ -100,7 +105,7 @@ impl CarrySessionV1 {
             next.reason = Some("PACKAGE_DEADLINE");
             commands = self.package_cancels(&mut next, at)?;
         } else if !next.stopped && !next.pending_atomic {
-            if atomic(next.spec.policy) {
+            if next.spec.policy.uses_atomic_execution() {
                 self.plan_package_atomic(&mut next, at, &mut extra)?;
             } else {
                 let risk_breach = if next.spec.risk_recovery {
@@ -329,7 +334,11 @@ impl CarrySessionV1 {
         self.observe_package_physical(at)?;
         if matches!(
             action,
-            OrderActionV1::ConfigurePackages(_) | OrderActionV1::ConfigurePackageParentControls(_) | OrderActionV1::ConfigurePackagesControlled {..} | OrderActionV1::PackageWake { .. }
+            OrderActionV1::ConfigurePackages(_)
+            | OrderActionV1::ConfigurePackageParentControls(_)
+            | OrderActionV1::ConfigurePackagesControlled { .. }
+            | OrderActionV1::ConfigurePackagesBudgeted { .. }
+            | OrderActionV1::PackageWake { .. }
         ) {
             return Ok(());
         }
