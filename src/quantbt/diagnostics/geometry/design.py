@@ -5,7 +5,6 @@ import json
 import math
 
 import numpy as np
-from scipy.stats import qmc
 
 from quantbt.diagnostics.identity import canonical, digest
 from .schema import ResolvedPoint
@@ -67,6 +66,8 @@ class ProposalLedger:
 
 def neutral_coverage(geometry, *, branches, seed):
     """Explicit branch quotas, Sobol numeric coverage; no outcome-dependent rejection."""
+    from scipy.stats import qmc
+
     if type(seed) is not int or not 0 <= seed < 2**32 or not branches:
         raise ValueError("registered seed and branch allocation required")
     ledger = ProposalLedger(geometry, role="exploration")

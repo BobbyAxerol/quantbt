@@ -49,12 +49,14 @@ class QuantBTDiagnostics:
             self._cache[key] = record
             self._bytes += size
 
-    def _validated_snapshot(self, runs, plan):
+    def _validated_snapshot(self, runs, plan, *, admit_manifest=None):
         if not isinstance(plan, APFPlan) or type(runs) is not tuple or any(not isinstance(r, RunKey) for r in runs):
             raise TypeError("explicit immutable run-key tuple and APFPlan required")
         if not runs or len(runs) > self.budget.max_runs or len(set(runs)) != len(runs):
             raise ResourceLimit("bounded distinct run set required; no implicit truncation")
-        catalog = self.catalog(asof_ns=plan.asof_ns, selection_mode=plan.selection_mode)
+        catalog = (self.catalog(asof_ns=plan.asof_ns, selection_mode=plan.selection_mode)
+                   if admit_manifest is None else self.source.catalog(
+                       asof_ns=plan.asof_ns, selection_mode=plan.selection_mode, admit_manifest=admit_manifest))
         bundles = catalog.snapshot(runs)
         if tuple(b.manifest.key for b in bundles) != runs:
             raise EvidenceError("source snapshot must preserve exact requested identities/order")
@@ -112,6 +114,96 @@ class QuantBTDiagnostics:
     def qualify(self, *, runs, plan, **options):
         return self.prepare_returns(runs=runs, plan=plan, **options)
 
+    def preflight_quick(self, *, run, plan, access, source_dependencies, context, path_kind, outputs,
+                        economics_profile=None, population_catalog=None, population_ref=None, conditional_plan=None):
+        """Qualify requested RI Quick outputs from one sealed completed account."""
+        from ..quick_preflight import preflight_quick
+        return preflight_quick(self, run=run, plan=plan, access=access,
+                               source_dependencies=source_dependencies, context=context,
+                               path_kind=path_kind, outputs=outputs, economics_profile=economics_profile,
+                               population_catalog=population_catalog, population_ref=population_ref,
+                               conditional_plan=conditional_plan)
+
+    def analyze_quick(self, *, run, plan, access, source_dependencies, context, path_kind,
+                      outputs=("STATE_NET_PNL", "STATE_PERIOD_RETURNS", "EPISODES"), economics_profile=None,
+                      conditional_plan=None):
+        """Reduce qualified regime outputs from the same authorized account snapshot."""
+        from ..quick_analysis import analyze_quick
+        return analyze_quick(self, run=run, plan=plan, access=access,
+                             source_dependencies=source_dependencies, context=context,
+                             path_kind=path_kind, outputs=outputs, economics_profile=economics_profile,
+                             conditional_plan=conditional_plan)
+
+    def qualify_regime_axes(self, *, run, plan, access, source_dependencies, axes, path_kind,
+                            vintage="AS_KNOWN", min_periods=1):
+        """Read joint support over the original account opening grid."""
+        from ..regime_joint_context import qualify_regime_axes
+
+        return qualify_regime_axes(self, run=run, plan=plan, access=access,
+            source_dependencies=source_dependencies, axes=axes, path_kind=path_kind,
+            vintage=vintage, min_periods=min_periods)
+
+    def analyze_regime_mechanism(self, *, access, context, run=None, plan=None, source_dependencies=(), path_kind=None,
+                                 catalog=None, evidence_ref=None, transition_plan_ref=None, native_lifecycle_ref=None,
+                                 exposure_plan=None, opportunity_as_known_ns=None, recovery_as_known_ns=None,
+                                 transition_cost_model_ref=None):
+        """Read retained mechanism evidence under the selected profile and current grant."""
+        if transition_cost_model_ref is not None and transition_plan_ref is None:
+            raise TypeError("modeled cost comparison requires the original transition registration")
+        if recovery_as_known_ns is not None:
+            if (any(value is not None for value in (context, run, plan, path_kind, transition_plan_ref,
+                                                    native_lifecycle_ref, exposure_plan, opportunity_as_known_ns))
+                    or source_dependencies):
+                raise TypeError("recovery evidence owns its registered cohort, path and clock")
+            from ..regime_recovery import read_recovery_cohort
+
+            return read_recovery_cohort(catalog=catalog, evidence_ref=evidence_ref, access=access,
+                                        as_known_ns=recovery_as_known_ns, budget=self.budget)
+        if opportunity_as_known_ns is not None:
+            if (any(value is not None for value in (context, run, plan, path_kind, transition_plan_ref,
+                                                    native_lifecycle_ref, exposure_plan)) or source_dependencies):
+                raise TypeError("opportunity evidence owns its registered account, horizon and basis")
+            from ..regime_opportunity import read_opportunity_lifecycle
+
+            return read_opportunity_lifecycle(catalog=catalog, evidence_ref=evidence_ref, access=access,
+                                              as_known_ns=opportunity_as_known_ns, budget=self.budget)
+        if exposure_plan is not None:
+            if transition_plan_ref is not None or native_lifecycle_ref is not None:
+                raise TypeError("exposure reference and lifecycle requests have distinct evidence scopes")
+            from ..regime_exposure import analyze_regime_exposure_reference
+
+            return analyze_regime_exposure_reference(self, exposure_plan=exposure_plan, catalog=catalog,
+                evidence_ref=evidence_ref, access=access, context=context, run=run, plan=plan,
+                source_dependencies=source_dependencies, path_kind=path_kind)
+        if native_lifecycle_ref is not None:
+            if any(value is not None for value in (run, plan, path_kind, evidence_ref, transition_plan_ref)) or source_dependencies:
+                raise TypeError("native lifecycle evidence owns its source horizon and account scope")
+            from ..regime_native_lifecycle import analyze_native_lifecycle
+
+            return analyze_native_lifecycle(self, catalog=catalog, evidence_ref=native_lifecycle_ref,
+                                            context=context, access=access)
+        from ..regime_mechanism import analyze_regime_mechanism
+
+        return analyze_regime_mechanism(self, run=run, plan=plan, access=access,
+                                        source_dependencies=source_dependencies, context=context,
+                                        path_kind=path_kind, catalog=catalog, evidence_ref=evidence_ref,
+                                        transition_plan_ref=transition_plan_ref,
+                                        transition_cost_model_ref=transition_cost_model_ref)
+
+    def quick_dossier(self, *, run, plan, access, source_dependencies, context, path_kind,
+                      outputs=("STATE_NET_PNL", "STATE_PERIOD_RETURNS", "EPISODES"), economics_profile=None,
+                      conditional_plan=None):
+        """Assemble a detached report after the same Quick authorization and reduction."""
+        from ..quick_dossier import assemble_quick_dossier
+
+        analysis = self.analyze_quick(run=run, plan=plan, access=access,
+                                      source_dependencies=source_dependencies, context=context,
+                                      path_kind=path_kind, outputs=outputs, economics_profile=economics_profile,
+                                      conditional_plan=conditional_plan)
+        return assemble_quick_dossier(analysis, run=run, asof_ns=plan.asof_ns,
+                                      access_cutoff_ns=access.cutoff_ns,
+                                      protected_roots=self.source.protected_roots)
+
     def compare_joint_replays(self, *, replays, replay_plan, plan, recipe, mandate, attributions=()):
         """Analyze explicitly supplied account paths; never trigger execution."""
         from .joint_replay import compare_joint_replays
@@ -129,6 +221,36 @@ class QuantBTDiagnostics:
             from .attribution import reconcile_joint_attributions
             return reconcile_joint_attributions(compared, replays=replays, attributions=attributions)
         return compared
+
+    def compare_regimes(self, *, plan, comparison, access, risk_comparison=None, include_cohort_audit=False,
+                        resource_catalog=None, resource_ref=None):
+        """Compare authorized same-capital APF inputs by one point-in-time axis."""
+        from .regime_comparison import compare_regimes
+
+        return compare_regimes(self, plan=plan, comparison=comparison, access=access,
+                               risk_comparison=risk_comparison, include_cohort_audit=include_cohort_audit,
+                               resource_catalog=resource_catalog, resource_ref=resource_ref)
+
+    def plan_regime_allocation(self, *, comparison, training_plan, request, baseline, access):
+        """Return an authorized allocation plan with no account execution."""
+        from .regime_allocation import plan_regime_allocation
+
+        return plan_regime_allocation(self, comparison=comparison, training_plan=training_plan,
+                                      request=request, baseline=baseline, access=access)
+
+    def research_dossier(self, *, mechanism, parameter_panel, forward):
+        """Render three already qualified, sealed RI Research outputs."""
+        from .research_dossier import ResearchDossier
+
+        return ResearchDossier.assemble(mechanism=mechanism, parameter_panel=parameter_panel,
+                                        forward=forward, protected_roots=self.source.protected_roots)
+
+    def regime_dossier(self, *, comparison, allocation):
+        """Render two already qualified, linked APF records."""
+        from .regime_dossier import APFRegimeDossier
+
+        return APFRegimeDossier.assemble(comparison, allocation,
+                                        tuple(getattr(self.source, "protected_roots", ())))
 
     def apf(self, *, runs, plan, **options):
         """APF alias into the same service, not a second numerical implementation."""

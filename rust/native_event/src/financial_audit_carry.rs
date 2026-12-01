@@ -110,7 +110,7 @@ impl FinancialCarryPagesV1 {
         let source_rows = source_count(snapshot.rows(), packages, maximum_auxiliary_rows)?;
         let mut sections = empty_sections();
         index_frontier(&mut sections, &snapshot);
-        index_state(&mut sections, snapshot.state());
+        index_state(&mut sections, snapshot.state(), snapshot.pending_order_quota());
         let links = snapshot.execution_links();
         push(
             &mut sections,

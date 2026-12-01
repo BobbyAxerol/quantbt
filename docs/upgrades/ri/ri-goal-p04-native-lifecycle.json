@@ -1,0 +1,640 @@
+{
+  "schema": "quantbt.ri.goal_phase_04_native_lifecycle.v1",
+  "phase": 4,
+  "disposition": "PARTIAL_EXTERNAL_ORIGINAL",
+  "steps": {
+    "16": "PARTIAL_NO_COMMON_ORIGINAL_FUNDED_OPPORTUNITY_ROSTER",
+    "17": "PASS_ORIGINAL_FUNDED_LINEAR",
+    "18": "PASS_ORIGINAL_POSITIVE_AND_NEGATIVE",
+    "19": "SCOPED_PASS_INDEPENDENT_ORIGINAL_POPULATIONS",
+    "20": "PASS_INSTALLED_AND_CUSTODY"
+  },
+  "approval": "Active owner-approved local goal. Phase 5 has advance approval.",
+  "sources": {
+    "q121": "4ec2901b0b69cd62032924d42937c99c513481fd",
+    "ri": "24be82c601b51dff6afd3869dbb673de53d0f1ed",
+    "candidate_commit": "d8cdcf036074833ddf2b624d6267e37c9e7777df",
+    "candidate_tree": "c96e53ab5fd77753d36b80b0810667303f1b0a4e",
+    "overlay_files": [
+      "src/quantbt/diagnostics/regime_native_lifecycle.py",
+      "src/quantbt/diagnostics/apf/service.py",
+      "src/quantbt/diagnostics/__init__.py",
+      "tests/diagnostics/test_regime_mechanism.py"
+    ],
+    "source_sha256": {
+      "src/quantbt/diagnostics/regime_native_lifecycle.py": "2431fde6338226860bb0c29007011f7f7700204dac6fad268f00192283dc7edb",
+      "src/quantbt/diagnostics/apf/service.py": "fe0f6564c249d678f76d2f37754f6c9aff8310ae34bfac4a88eefb2591369746",
+      "src/quantbt/diagnostics/__init__.py": "bb4f2eca854c5a71e67967b02b401a23d1e754a5cf65fabc1ed758ffc3e97e9a",
+      "tests/diagnostics/test_regime_mechanism.py": "02afbf3e2cb4ad96124374f1a4eda2323ac012cf375b2047a3135a9971154cbf"
+    }
+  },
+  "parallel_exit": {
+    "q121": "4ec2901b0b69cd62032924d42937c99c513481fd",
+    "working_paths": [
+      "M docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json",
+      " M docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md",
+      " M docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md",
+      " M docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md",
+      " M docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md",
+      " M docs/upgrades/q121-16/migration.md",
+      " M src/quantbt/__init__.py",
+      " M src/quantbt/core/financial_action.py",
+      " M src/quantbt/core/financial_action_orders.py",
+      " M src/quantbt/core/financial_action_partition.py",
+      " M src/quantbt/core/financial_action_plan.py",
+      " M src/quantbt/core/financial_package_actions.py",
+      " M src/quantbt/core/financial_stream_action.py",
+      " M upgrade/implement.md",
+      "?? docs/upgrades/q121-16/OWNED_SPOT_PACKAGE_ACTION_ADMISSION.md",
+      "?? docs/upgrades/q121-16/OWNED_SPOT_PACKAGE_ACTION_REPORT.md",
+      "?? docs/upgrades/q121-16/owned_spot_package_action_result.json",
+      "?? src/quantbt/core/financial_shared_package_cash.py",
+      "?? tests/q12116/test_financial_owned_spot_packages_native.py",
+      "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+    ],
+    "handoff_sha256": "3572962e795af9207e3c36b70bfa67a0c158628a1445d14fa281b08818a16621",
+    "owners": {
+      "Q121": "original funding, physical fills and closeout",
+      "RI": "diagnostic projections and state control"
+    },
+    "disposition": "The pending shared spot-package action/order contracts are outside the paid linear and native event closeout profiles.",
+    "integration": "Terminal /49 source first, then the RI source and targeted installed checks. Unified plan hunks are disjoint."
+  },
+  "admission": {
+    "path": "upgrade/private/ri/RI-05/goal-settlement-01/attempt-001/admission.json",
+    "sha256": "9b622b17dca83f06956fe1028604d2d1fde9e41493bf7a6754de646183cff691"
+  },
+  "owner_witnesses": {
+    "path": "upgrade/private/ri/RI-05/goal-settlement-01/attempt-001/retained-control/original-owner-admission.json",
+    "sha256": "5be4a96b4c5e5a7ee6612f0fd6a2d97f067f4939b3b13ad79c70c40bb93831fb"
+  },
+  "production_artifacts": {
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-05/goal-settlement-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "bf5bf22ef4dbf2abc170737c23488108e383b6ce10a7564576e41ddcb9a1d9c0",
+      "bytes": 2447375
+    },
+    "sdist": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-05/goal-settlement-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "6e1b972270431f3bf789878cfeda61089b4df2484a97493da2b26482980dad88",
+      "bytes": 2062004
+    },
+    "sdist-wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-05/goal-settlement-01/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "bf5bf22ef4dbf2abc170737c23488108e383b6ce10a7564576e41ddcb9a1d9c0",
+      "bytes": 2447375
+    }
+  },
+  "candidate_pack": {
+    "path": "upgrade/private/ri/RI-05/goal-settlement-01/attempt-001/retained-control/candidate-parent-relative.pack",
+    "sha256": "d854fe2260a81610cf12cb051b368bd075a49a3b0cf1b8a544aa434f75f54f63"
+  },
+  "verification": {
+    "targets": {
+      "source": {
+        "tests": 43,
+        "actual_financial_replays": 0,
+        "reports": {
+          "funded.json": {
+            "path": "upgrade/private/ri/RI-05/goal-settlement-01/attempt-001/retained-control/source/funded.json",
+            "sha256": "45dbb02d8e26090ebdba51c04ee5104c181b21cf2f347d7cf37c9071a9bafb20"
+          },
+          "positive.json": {
+            "path": "upgrade/private/ri/RI-05/goal-settlement-01/attempt-001/retained-control/source/positive.json",
+            "sha256": "b98b617f9dca0903f237328315f9cbef4e6dd3ce9574df17d73e8ebe9ffc23e1"
+          },
+          "negative.json": {
+            "path": "upgrade/private/ri/RI-05/goal-settlement-01/attempt-001/retained-control/source/negative.json",
+            "sha256": "c7f4769052f5291c5dd10d19c9c46eb62b4e0cc7a8b47d5223ed4fbe16890ae0"
+          },
+          "independent-controls.json": {
+            "path": "upgrade/private/ri/RI-05/goal-settlement-01/attempt-001/retained-control/source/independent-controls.json",
+            "sha256": "d8a9ac5ce99ffe01b1093031902dd715758459a1a0ea9356414ca10967e7c71c"
+          }
+        },
+        "junit": {
+          "path": "upgrade/private/ri/RI-05/goal-settlement-01/attempt-001/retained-control/pytest-final-source.xml",
+          "sha256": "25b5a6756eff7bac56e4cddaac3fada261feab25c3ee2693f05279c3cdd06838"
+        }
+      },
+      "wheel": {
+        "tests": 43,
+        "actual_financial_replays": 0,
+        "reports": {
+          "funded.json": {
+            "path": "upgrade/private/ri/RI-05/goal-settlement-01/attempt-001/retained-control/wheel/funded.json",
+            "sha256": "45dbb02d8e26090ebdba51c04ee5104c181b21cf2f347d7cf37c9071a9bafb20"
+          },
+          "positive.json": {
+            "path": "upgrade/private/ri/RI-05/goal-settlement-01/attempt-001/retained-control/wheel/positive.json",
+            "sha256": "b98b617f9dca0903f237328315f9cbef4e6dd3ce9574df17d73e8ebe9ffc23e1"
+          },
+          "negative.json": {
+            "path": "upgrade/private/ri/RI-05/goal-settlement-01/attempt-001/retained-control/wheel/negative.json",
+            "sha256": "c7f4769052f5291c5dd10d19c9c46eb62b4e0cc7a8b47d5223ed4fbe16890ae0"
+          },
+          "independent-controls.json": {
+            "path": "upgrade/private/ri/RI-05/goal-settlement-01/attempt-001/retained-control/wheel/independent-controls.json",
+            "sha256": "d8a9ac5ce99ffe01b1093031902dd715758459a1a0ea9356414ca10967e7c71c"
+          }
+        },
+        "junit": {
+          "path": "upgrade/private/ri/RI-05/goal-settlement-01/attempt-001/retained-control/pytest-final-wheel.xml",
+          "sha256": "7a74675285fd0e1ea90e3f5f079ebf11efa47e5e19d9e6f4ed468502d3a8a3c4"
+        }
+      },
+      "sdist-wheel": {
+        "tests": 43,
+        "actual_financial_replays": 0,
+        "reports": {
+          "funded.json": {
+            "path": "upgrade/private/ri/RI-05/goal-settlement-01/attempt-001/retained-control/sdist-wheel/funded.json",
+            "sha256": "45dbb02d8e26090ebdba51c04ee5104c181b21cf2f347d7cf37c9071a9bafb20"
+          },
+          "positive.json": {
+            "path": "upgrade/private/ri/RI-05/goal-settlement-01/attempt-001/retained-control/sdist-wheel/positive.json",
+            "sha256": "b98b617f9dca0903f237328315f9cbef4e6dd3ce9574df17d73e8ebe9ffc23e1"
+          },
+          "negative.json": {
+            "path": "upgrade/private/ri/RI-05/goal-settlement-01/attempt-001/retained-control/sdist-wheel/negative.json",
+            "sha256": "c7f4769052f5291c5dd10d19c9c46eb62b4e0cc7a8b47d5223ed4fbe16890ae0"
+          },
+          "independent-controls.json": {
+            "path": "upgrade/private/ri/RI-05/goal-settlement-01/attempt-001/retained-control/sdist-wheel/independent-controls.json",
+            "sha256": "d8a9ac5ce99ffe01b1093031902dd715758459a1a0ea9356414ca10967e7c71c"
+          }
+        },
+        "junit": {
+          "path": "upgrade/private/ri/RI-05/goal-settlement-01/attempt-001/retained-control/pytest-final-sdist-wheel.xml",
+          "sha256": "239f9c747414f443b68c0878f3169560545fef2bbcf8cfa35983cb4a358ecb5f"
+        }
+      }
+    },
+    "rows": {
+      "funded": {
+        "binding": {
+          "axis_id": "registered-state",
+          "currency": "currency:0",
+          "owner_id": "bb36c74eb136683e16c89dc48d7784e9fbdfcfa4537ec946e1aa374fc8077bf3",
+          "scope_id": "funded"
+        },
+        "components": {
+          "COST_ATTRIBUTION": {
+            "reason": "CANONICAL_CONTINUOUS_PATH_REQUIRED",
+            "status": "UNAVAILABLE"
+          },
+          "PARTICIPATION": {
+            "reason": "ORIGINAL_OPPORTUNITY_ROSTER_REQUIRED",
+            "status": "UNAVAILABLE"
+          },
+          "REALIZED_EXPOSURE_TIME": {
+            "reason": "CONTINUOUS_EXPOSURE_PATH_REQUIRED",
+            "status": "UNAVAILABLE"
+          }
+        },
+        "cutoff_ns": 110,
+        "dependency_ids": [
+          "0c280cb5ddab6064753e7273e0aa94b5a71317e53a7967c05d62aed3dc0928e3",
+          "12d493cfac5c2b820da5b41ecb8eff1837abf5cc0f20de049962f00f602e118e",
+          "4e86d6115a8fb3546fd18ce3d181d0b7fb8e55eb36f70eef19bf41aef85e947f",
+          "c2b3343e167c03a67f4db68374c77049d6fe96a59bddf1e709a62f0cabc4c4da"
+        ],
+        "interpretation": {
+          "hypotheses": [
+            {
+              "control": "Reconcile the same funding payments using the registered entitlement and settlement clocks.",
+              "evidence_ref": {
+                "pointer": "",
+                "sha256": "c30577a8eeb0c2e62fe6738f6e024e614b64dce82eafec5645ecdb2b108ad44e",
+                "source": "native"
+              },
+              "falsification": "Both clocks allocate the same nonzero funding payments to identical state totals.",
+              "id": "FUNDING_STATE_CLOCK_SENSITIVITY"
+            }
+          ],
+          "reason": null,
+          "status": "HYPOTHESIS"
+        },
+        "native_lifecycle": {
+          "account_id": 7,
+          "chronology_identity": "36a56ac426aeb7168c99f016241ac11fafae26529e34877191326d6d380364ea",
+          "currency_id": 0,
+          "economics": {
+            "closing_available_count": 101466,
+            "episode_fee_count": {
+              "denominator": 1,
+              "numerator": 14
+            },
+            "gross_count": 1500,
+            "net_count": {
+              "denominator": 1,
+              "numerator": 1466
+            },
+            "opening_available_count": 100000,
+            "paid_funding_count": -20,
+            "residual_count": {
+              "denominator": 1,
+              "numerator": 0
+            },
+            "unallocated_void_fee_count": 0
+          },
+          "entitlement_basis": "AS_OF_PAID_AMOUNT_ATTRIBUTED_TO_ENTITLED_EPISODE",
+          "fills": 3,
+          "funding_book_basis": "PAID_CASH_AT_SETTLEMENT",
+          "funding_identity": "5edf9b08e14b2eced91222c24b1f3ee67fc0e409590b82d15d4909fad6138172",
+          "opportunity_status": "UNAVAILABLE_NO_REGISTERED_ORIGINS",
+          "payments": [
+            {
+              "amount_count": -20,
+              "booking_ns": 31,
+              "booking_state": "B",
+              "cash_operation_id": "4611686018427419920",
+              "entitlement_available_ns": 30,
+              "entitlement_id": "2000",
+              "entitlement_ns": 15,
+              "entitlement_state": "A",
+              "entitlement_state_id": "ed6fc75347750b12f8eb7538b774ef7fbdc7ea8ef90035b26100077a5833f172",
+              "episode_id": "financial:7:0:1",
+              "payment_available_ns": 31,
+              "payment_id": "2001",
+              "payment_ns": 31,
+              "settlement_state": "B",
+              "settlement_state_id": "cbdb46a0f588a2193d1906c74b6cc8d3ced5b4b9f9809e6f80bd4c31bd20b0b8"
+            }
+          ],
+          "quantum": "0.01",
+          "states": [
+            {
+              "entitled_count": -20,
+              "label": "A",
+              "recognized_count": 0,
+              "settled_count": 0
+            },
+            {
+              "entitled_count": 0,
+              "label": "B",
+              "recognized_count": -20,
+              "settled_count": -20
+            }
+          ]
+        },
+        "profile": "NATIVE_LINEAR_PAID_FUNDING",
+        "schema": "quantbt.ri.regime_mechanism.v1",
+        "scope": "NATIVE_LIFECYCLE",
+        "source_ref": {
+          "pointer": "",
+          "sha256": "c30577a8eeb0c2e62fe6738f6e024e614b64dce82eafec5645ecdb2b108ad44e",
+          "source": "native"
+        },
+        "source_witness_id": "4e86d6115a8fb3546fd18ce3d181d0b7fb8e55eb36f70eef19bf41aef85e947f",
+        "status": "PARTIAL",
+        "usage_id": "3b3ca3c935d4b1e9ef68b74d970918890108bc079d22f7ac41c4cd6337bea821"
+      },
+      "positive": {
+        "binding": {
+          "axis_id": "registered-state",
+          "currency": "USD",
+          "owner_id": "618170d6da50d121c165d04219333d3e0c885386635f70fb189cce6ddd0dc96d",
+          "scope_id": "positive"
+        },
+        "components": {
+          "COST_ATTRIBUTION": {
+            "reason": "CANONICAL_CONTINUOUS_PATH_REQUIRED",
+            "status": "UNAVAILABLE"
+          },
+          "PARTICIPATION": {
+            "reason": "ORIGINAL_OPPORTUNITY_ROSTER_REQUIRED",
+            "status": "UNAVAILABLE"
+          },
+          "REALIZED_EXPOSURE_TIME": {
+            "reason": "CONTINUOUS_EXPOSURE_PATH_REQUIRED",
+            "status": "UNAVAILABLE"
+          }
+        },
+        "cutoff_ns": 1769936400000000001,
+        "dependency_ids": [
+          "17f27d42eb13fb65ca56d4590b7a86237539c5a4032552527379792489146447"
+        ],
+        "interpretation": {
+          "hypotheses": [],
+          "reason": "NO_NATIVE_CLOCK_CONTRAST",
+          "status": "ABSTAINED"
+        },
+        "native_lifecycle": {
+          "actual_fills": 2,
+          "fill_identity": "05033bb85435deedf76f691f96ba7b0c0987993c011d7034af543ab28c3e7250",
+          "liquidation_ns": 1769932800000000000,
+          "local_bar": 2,
+          "outcome_reason": null,
+          "outcome_status": "COMPLETE",
+          "outcomes": [
+            {
+              "closed_at_ns": 1769932800000000000,
+              "fee": 30.0,
+              "funding_cost": 110.0,
+              "gross_pnl": 0.0,
+              "id": "618170d6da50d121c165d04219333d3e0c885386635f70fb189cce6ddd0dc96d:BTCUSDT:0",
+              "net_pnl": -140.0
+            }
+          ],
+          "source_bar": 2,
+          "terminal_equity": 60.0
+        },
+        "profile": "ACTUAL_NATIVE_CLOSEOUT",
+        "schema": "quantbt.ri.regime_mechanism.v1",
+        "scope": "NATIVE_LIFECYCLE",
+        "source_ref": {
+          "pointer": "",
+          "sha256": "f3865a6b3d1b388a9c1f08777c86c462903d84c6b0fe81c7c56e1a8d9c320f6a",
+          "source": "native"
+        },
+        "source_witness_id": "17f27d42eb13fb65ca56d4590b7a86237539c5a4032552527379792489146447",
+        "status": "PARTIAL",
+        "usage_id": "5a0895e18dfb9581116252a4c4a615a60b7e153ffebe9c2fe57c574ffc0cd652"
+      },
+      "negative": {
+        "binding": {
+          "axis_id": "registered-state",
+          "currency": "USD",
+          "owner_id": "a97f85fdaefc4b2a3221adb4083102974c7ace379dcd86c82c2e9c44417b931c",
+          "scope_id": "negative"
+        },
+        "components": {
+          "COST_ATTRIBUTION": {
+            "reason": "CANONICAL_CONTINUOUS_PATH_REQUIRED",
+            "status": "UNAVAILABLE"
+          },
+          "PARTICIPATION": {
+            "reason": "ORIGINAL_OPPORTUNITY_ROSTER_REQUIRED",
+            "status": "UNAVAILABLE"
+          },
+          "REALIZED_EXPOSURE_TIME": {
+            "reason": "CONTINUOUS_EXPOSURE_PATH_REQUIRED",
+            "status": "UNAVAILABLE"
+          }
+        },
+        "cutoff_ns": 360000000001,
+        "dependency_ids": [
+          "f89911be915a41c661a412e64e558fdd15ab58100355c9e2536d3a9b00e139fc"
+        ],
+        "interpretation": {
+          "hypotheses": [],
+          "reason": "NO_NATIVE_CLOCK_CONTRAST",
+          "status": "ABSTAINED"
+        },
+        "native_lifecycle": {
+          "actual_fills": 1,
+          "fill_identity": "5e6def8d57f5f1031921a114eaadb815a9bb07af9606db6648e17750dcc44ca4",
+          "liquidation_ns": 300000000000,
+          "local_bar": 2,
+          "outcome_reason": "NO_ADMITTED_ORIGINAL_FORCED_CLOSEOUT_FILL",
+          "outcome_status": "UNAVAILABLE",
+          "outcomes": [],
+          "source_bar": 4,
+          "terminal_equity": 0.0
+        },
+        "profile": "NATIVE_NON_FILL_TERMINATION",
+        "schema": "quantbt.ri.regime_mechanism.v1",
+        "scope": "NATIVE_LIFECYCLE",
+        "source_ref": {
+          "pointer": "",
+          "sha256": "818a675f5fa3c2c21c5c8dec154abb7fb98c637749ec3412fc7eaf3fd3d92026",
+          "source": "native"
+        },
+        "source_witness_id": "f89911be915a41c661a412e64e558fdd15ab58100355c9e2536d3a9b00e139fc",
+        "status": "PARTIAL",
+        "usage_id": "609a496aecf35771ff38f4021362729ef458ee45491eba911ff615225b4d4550"
+      },
+      "independent-controls": {
+        "account_replays": 0,
+        "canceled_order": [
+          "Canceled",
+          "INSUFFICIENT_NATIVE_CURRENCY"
+        ],
+        "opportunities": {
+          "admission_rate_given_attempt": 0.5,
+          "admitted_mature_roots": 1,
+          "any_fill_mature_roots": 1,
+          "attempt_rate": 0.6666666666666666,
+          "attempted_mature_roots": 2,
+          "excluded_attempts": 0,
+          "late_opportunity_reports": 0,
+          "mature_roots": 3,
+          "observed_any_fill_given_admission": 1.0,
+          "observed_fills": 1,
+          "pending_roots": 0,
+          "rejected_attempts": 1,
+          "roots": 3
+        },
+        "partial_fills": [
+          [
+            3,
+            2,
+            "100"
+          ],
+          [
+            7,
+            -1,
+            "99.4"
+          ],
+          [
+            9,
+            -1,
+            "99.4"
+          ]
+        ],
+        "transition_coverage": {
+          "COMPETING_NATIVE_EXIT": 1,
+          "OVERLAP_EXCLUDED": 1,
+          "RECOVERED": 1,
+          "RIGHT_CENSORED": 1,
+          "STATE_NOT_CONFIRMED_AT_BOUNDARY": 1
+        }
+      }
+    },
+    "expected_original_financial_runs": 0,
+    "actual_original_financial_runs": 0,
+    "optimizer_runs": 0,
+    "holdout_looks": 0,
+    "failed_attempts": [
+      {
+        "event": "END",
+        "key": "qualify-source",
+        "utc": "2026-11-28T15:41:41.015800+00:00",
+        "exit_code": 4,
+        "sha256": "8c8a68acc52913276ee2ac3c2887e8cb03982195a1151ad3ca6ea2933488292f",
+        "reason": "Isolated source test dependency omitted from the initial export."
+      }
+    ],
+    "successful_checks": [
+      {
+        "event": "END",
+        "key": "sync",
+        "utc": "2026-11-28T15:38:22.145460+00:00",
+        "exit_code": 0,
+        "sha256": "2b0ba890e737f4ecaf2f2e33b3da92797b6a020e099700c8698a41b52cc70904"
+      },
+      {
+        "event": "END",
+        "key": "smoke-unit",
+        "utc": "2026-11-28T15:38:45.623167+00:00",
+        "exit_code": 0,
+        "sha256": "b89472bc1ad79cad95f70835ae4233698f4fef04db7b79d6d2c910cc7be53cca"
+      },
+      {
+        "event": "END",
+        "key": "cold-source",
+        "utc": "2026-11-28T15:40:02.613552+00:00",
+        "exit_code": 0,
+        "sha256": "d832e095658dba0c5e45dae4e7e64d04b076014bbfe61dd275eb6166fe199064"
+      },
+      {
+        "event": "END",
+        "key": "stage-overlay",
+        "utc": "2026-11-28T15:40:37.504768+00:00",
+        "exit_code": 0,
+        "sha256": "17b687bbcbdd0a7f81668a3e3a41eecac31b28d31753f7cd697c0740bebfee35"
+      },
+      {
+        "event": "END",
+        "key": "retain-candidate",
+        "utc": "2026-11-28T15:40:38.270997+00:00",
+        "exit_code": 0,
+        "sha256": "a381085f8841f40f1ba439c652d271340136fef83bc1f1a6d318daa004955820"
+      },
+      {
+        "event": "END",
+        "key": "package",
+        "utc": "2026-11-28T15:40:45.848545+00:00",
+        "exit_code": 0,
+        "sha256": "fede88dbf96f8d1278379b21d62f2c3b2eb5e95a881746db3df5a8626fe2086a"
+      },
+      {
+        "event": "END",
+        "key": "install-wheel",
+        "utc": "2026-11-28T15:40:46.572091+00:00",
+        "exit_code": 0,
+        "sha256": "afe3e185273f4299935c0ef54914f8ccaee25260b19e3c64dac86fa560a258d9"
+      },
+      {
+        "event": "END",
+        "key": "install-sdist-wheel",
+        "utc": "2026-11-28T15:40:47.091961+00:00",
+        "exit_code": 0,
+        "sha256": "170468ae1ba03c325c9290e0bdf4b05bd7d6b418fe83cf499e506a6d5b00a441"
+      },
+      {
+        "event": "END",
+        "key": "cold-source-final",
+        "utc": "2026-11-28T15:41:19.792263+00:00",
+        "exit_code": 0,
+        "sha256": "7aba78595886b5b20ec55903d79e1dc9d6512d575f9e258bf77d4f081fdb07b0"
+      },
+      {
+        "event": "END",
+        "key": "qualify-final-source",
+        "utc": "2026-11-28T15:42:25.133225+00:00",
+        "exit_code": 0,
+        "sha256": "60dd9700ba26c9403384dfea73d3c21109c92b17a3aa1bbd1bf504acb4208484"
+      },
+      {
+        "event": "END",
+        "key": "cold-wheel",
+        "utc": "2026-11-28T15:42:29.099193+00:00",
+        "exit_code": 0,
+        "sha256": "2a128e0e81cf5a7fcfb4246b06adc4410f044cde40c119928ff6d5464cab2c63"
+      },
+      {
+        "event": "END",
+        "key": "qualify-final-wheel",
+        "utc": "2026-11-28T15:42:47.754773+00:00",
+        "exit_code": 0,
+        "sha256": "fa7e3d97860ea08d0e31be3c1dfcab8df0e61589c69bde7a3df42f0bee835fd8"
+      },
+      {
+        "event": "END",
+        "key": "cold-sdist-wheel",
+        "utc": "2026-11-28T15:42:51.614793+00:00",
+        "exit_code": 0,
+        "sha256": "562662dd307cc4c8215f801a954123d04f8abd05462d20454a1d2d77068466f9"
+      },
+      {
+        "event": "END",
+        "key": "qualify-final-sdist-wheel",
+        "utc": "2026-11-28T15:43:10.222414+00:00",
+        "exit_code": 0,
+        "sha256": "75a5228d4ccd46f33a4fab9c8115b4084c6349cb6b7a07547107b17ccfcf8e16"
+      }
+    ]
+  },
+  "cleanup": {
+    "path": "upgrade/private/ri/RI-05/goal-settlement-01/attempt-001/custody.json",
+    "sha256": "2ea06a273f2121c1b17e0f79377a524c2ca236751c75fb4225e5ea75e2a7a4d4",
+    "status": "PASS",
+    "observed_free_bytes": 110878720,
+    "allocated_scratch_bytes": 110874624,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 154,
+    "before": {
+      "bytes": 5671604224,
+      "inodes": 5564891
+    },
+    "after": {
+      "bytes": 5782482944,
+      "inodes": 5573437
+    }
+  },
+  "coverage": [
+    {
+      "id": "funded-linear-settlement",
+      "status": "ORIGINAL_READBACK_PASS",
+      "requirements": [
+        "MET-10",
+        "V12-39",
+        "V12-41",
+        "V12-52"
+      ],
+      "expected": "Original event IDs 2000 and 2001, known time 30, posting clock 31, 1466 net counts and zero residual",
+      "observed": "Original uncorrected funding, independent strict-before state clock, exact funding operation and conserved money"
+    },
+    {
+      "id": "forced-closeout-positive-and-negative",
+      "status": "ORIGINAL_READBACK_PASS",
+      "requirements": [
+        "MET-11"
+      ],
+      "expected": "Two actual fills and -140 outcome for opted-in /12, one fill and unavailable position outcome for /48",
+      "observed": "Terminal account facts in both, only original admitted native /12 closes the liquidation episode"
+    },
+    {
+      "id": "prior-opportunity-transition-and-partial",
+      "status": "ORIGINAL_READBACK_PASS",
+      "requirements": [
+        "MEC-02",
+        "MEC-06"
+      ],
+      "expected": "Existing opportunity report exact; one each rejected, skipped, entry fill and two transition terminal/censor categories",
+      "observed": "Three roots on RI modeled-close archive; separate original /39 cancel and partial-filled pair and V5 transition controls"
+    }
+  ],
+  "technical_debt": [
+    {
+      "owner": "RI with Q121 funding owner",
+      "issue": "Same timestamp cross-stream order and corrected payment revisions have no admitted RI protocol.",
+      "impact": "A tied delivery uses strict-before lookup. Corrected payments require their own witness and revision join."
+    }
+  ],
+  "gaps": [
+    {
+      "owner": "Q121 source owner with RI",
+      "issue": "Paid funded native original lacks jointly registered opportunities, intents and completed/failed origin economics.",
+      "impact": "Dedicated opportunity, partial/cancel and transition receipts cannot establish joint funded-profile rates.",
+      "next": "Admit an original owner-bound opportunity and intent roster tied to this funded account and exact fills."
+    }
+  ],
+  "next_phase": {
+    "id": 5,
+    "state": "READY_FOR_ADMISSION",
+    "additional_approval": null
+  }
+}

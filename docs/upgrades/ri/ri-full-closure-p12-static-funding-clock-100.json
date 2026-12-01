@@ -1,0 +1,60 @@
+{
+  "after": {
+    "bytes": 5486837760,
+    "inodes": 5640848
+  },
+  "before": {
+    "bytes": 5475778560,
+    "inodes": 5639979
+  },
+  "candidate": "de32861ef0d425b00bff0f236ccd1d471cda93ef",
+  "changed": {
+    "src/quantbt/core/financial_action_receipts.py": [
+      "5af06104bb9b79cc0a566fc22ec8dcbcf79f1c2f12de7acec297bc2992476013",
+      "33c98fc19d3b1f5185c177418c2af033990357bf97d6937894a808f48e86ad03"
+    ]
+  },
+  "host_count": 174,
+  "links": {
+    "local_links": 5643,
+    "markdown_anchors": 1866
+  },
+  "overlap": [
+    "upgrade/implement.md"
+  ],
+  "pack_sha256": "ac595c169414584b274ca47d6e45543368f0c4cb19689e0422e7263b16978072",
+  "parents": [
+    "80c12213609aed12819b221fc2f3b96227717774",
+    "8486f475d1f3d410f6db360ca7afe67e938a4de5"
+  ],
+  "peak_rss_bytes": 19599360,
+  "pins": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-043-static-funding-clock-100/admission.json": "49fab6d1f12ee30ba74de8e8543cbca7efb91bf33fc31d724bb98e86e666fce3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-043-static-funding-clock-100/admission.md": "21807d68dbe801796f36f9d8912956c8c7d091c2b4942be3fa6dbc3738d40aa0",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-043-static-funding-clock-100/check-composed-links.py": "0563320cff0acb89b50a1b597641943c59fa3a931db9391387f9993d7b783227",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-043-static-funding-clock-100/journal.jsonl": "fa2ba421ed73b46276d5d0039025de78aaf227367ba079980f3c1626731a67ad",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-043-static-funding-clock-100/logs/links.log": "a5af46d6af0567b882f734097492b77dfa3e79959e98c82c6045e08303da6d5b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-043-static-funding-clock-100/logs/pack.log": "6cb13c9b81ac28de20e7a3edc40e85ad517e38e42803ed4f7bca9a511f1b6d6f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-043-static-funding-clock-100/logs/sync.log": "a25202a55ae7ee4771021f9adef041081f8fd161f2defb74f26d9f4837ec3c15",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-043-static-funding-clock-100/pin-reconciliation.json": "b44730cd09388a81c3ea0c26490213d9f1a1bc18fde10c381089bd960aeb2626",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-043-static-funding-clock-100/retain_candidate.py": "335f9ac72a8d47246211a0bdc453fa44e74af4ebc1073c8e0e6f4d7b5c10a869",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-043-static-funding-clock-100/retained-control/candidate-parent-relative.pack": "ac595c169414584b274ca47d6e45543368f0c4cb19689e0422e7263b16978072",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-043-static-funding-clock-100/retained-control/candidate_pack.json": "c37d1a1ae5f1197fd45e5eae6bfb10199983fda723d0a005692eebb2a4ea3962",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-043-static-funding-clock-100/retained-control/composed-links.json": "b7886091fd6b4667dd403a313947532596f2a544db80d297a748fef976d599bc",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-043-static-funding-clock-100/retained-control/package-source.json": "073cef6e2b97ce3895bd225a3ce5d5250165bd843ef7af0c1742b0a19009f381",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-043-static-funding-clock-100/retained-control/retire-composition.json": "790db5dce4a9a72826f6a84ffe387d512991fce5d5522a25a36a045362af878b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-043-static-funding-clock-100/retained-control/synchronization.json": "073cef6e2b97ce3895bd225a3ce5d5250165bd843ef7af0c1742b0a19009f381",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-043-static-funding-clock-100/retire.py": "461fcd33be76a2137be8f633f738adb052db12574a39cb56f5f06473ddef72d7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-043-static-funding-clock-100/run.py": "6a95dcf6e5d1ef824a08317fbec1912cb9c49e965abc483ba4d07d48e02a998d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-043-static-funding-clock-100/stage_sync.py": "98667a2bc772a1600848170e57ee961f72f9640e4818dc3038b638959ff0ac19",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-043-static-funding-clock-100/static-exit.py": "278b1011f325cde7035639f21335ed973262129961b7127fd25ea43b474041d3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-043-static-funding-clock-100/static.sh": "c12b39e7690dbc0bc1b37f444687a536449e8ed7bc23333f93b2c713fcb83052"
+  },
+  "q121_at_exit": "80c12213609aed12819b221fc2f3b96227717774",
+  "runtime_checks": "PENDING_SEPARATE_APPROVAL",
+  "scratch_empty": true,
+  "source_files": 825,
+  "staged_files": 828,
+  "status": "SCOPED_COMPOSED_STATIC_PASS",
+  "tree": "f31dd1250047285c75e741e1fc4e74b3c4bfa062"
+}

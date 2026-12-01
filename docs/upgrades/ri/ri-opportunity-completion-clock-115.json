@@ -1,0 +1,78 @@
+{
+  "attempts": {
+    "baseline": {
+      "cleanup": {
+        "checked_processes": 175,
+        "pins": 9,
+        "reclaimed_tmpfs_bytes": 237568,
+        "scratch": 0
+      },
+      "code": "8006f38ba6b7823c3a3f74763d04ddc47d132331",
+      "failed": 2,
+      "failures": [
+        "test_complete_cannot_use_a_post_terminal_fill[terminal-known-first]",
+        "test_complete_cannot_use_a_post_terminal_fill[fill-known-first]"
+      ],
+      "holdout_looks": 0,
+      "max_rss_bytes": 190328832,
+      "new_financial_runs": 0,
+      "passed": 14,
+      "protected_pins": {
+        "src/quantbt/diagnostics/regime_opportunity.py": "1cfc0becd31a25efb173870538e9372314237f07d2d96e11eb1e4235c52409cd",
+        "tests/diagnostics/test_regime_opportunity.py": "3ec7f707bbd967f61b71544b3a473b2f2bc12a6cb3f4b3671b6629214980899c",
+        "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+        "upgrade/implement.md": "252fb3115bb47ce24090b1091b238afa95277f21b08ad293cc1a5bd576673e73",
+        "upgrade/private/ri/RI-12/full-closure-p05/opportunity-completion-clock-115/baseline/admission.json": "3e7357856aed9f7d8df729279196ed65f984984be956b51c7ec69a92c4cad62b",
+        "upgrade/private/ri/RI-12/full-closure-p05/opportunity-completion-clock-115/baseline/pytest.log": "2ba9e3945cd32cb6ac37f0a4b69e553d8ebde8926e41c7994cab5073d8b9fd2a",
+        "upgrade/private/ri/RI-12/full-closure-p05/opportunity-completion-clock-115/baseline/pytest.xml": "9ea43eb43e4ad7e9c75feab2ba67f1aa875da2bc57080f885ecae231e4193d2b",
+        "upgrade/private/ri/RI-12/full-closure-p05/opportunity-completion-clock-115/run.py": "c565b04ca3965ac2d6ef0929b16b2919c22cbd600c138b577c8bb3521a49f340",
+        "upgrade/private/ri/RI-12/full-closure-p05/opportunity-completion-clock-115/run.sh": "9013014ca1ae154da7099a1253c0524a0958cf76cc9b47e9d6880a1d059aed50"
+      },
+      "status": "EXPECTED_REGRESSION_FAILURES",
+      "wall_seconds": 5.86
+    },
+    "candidate": {
+      "cleanup": {
+        "checked_processes": 173,
+        "pins": 9,
+        "reclaimed_tmpfs_bytes": 1433600,
+        "scratch": 0
+      },
+      "code": "8006f38ba6b7823c3a3f74763d04ddc47d132331",
+      "failed": 0,
+      "failures": [],
+      "holdout_looks": 0,
+      "max_rss_bytes": 246751232,
+      "new_financial_runs": 0,
+      "passed": 36,
+      "protected_pins": {
+        "src/quantbt/diagnostics/regime_opportunity.py": "3aeaf1c6c275870c56ce8fe359ccd5eef0c9a3481f624aa53f36b7b9b07028b9",
+        "tests/diagnostics/test_regime_opportunity.py": "3ec7f707bbd967f61b71544b3a473b2f2bc12a6cb3f4b3671b6629214980899c",
+        "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+        "upgrade/implement.md": "252fb3115bb47ce24090b1091b238afa95277f21b08ad293cc1a5bd576673e73",
+        "upgrade/private/ri/RI-12/full-closure-p05/opportunity-completion-clock-115/candidate/admission.json": "2df0ecfbe8b55d8c205b6b99e92a947b2f9ea1e505443366934fd2455c72fc80",
+        "upgrade/private/ri/RI-12/full-closure-p05/opportunity-completion-clock-115/candidate/pytest.log": "c45ae6597157b3e29c3fe7ca1b1d2a11f7f3b71baeb0fd8562b7df2a9fe2fcb6",
+        "upgrade/private/ri/RI-12/full-closure-p05/opportunity-completion-clock-115/candidate/pytest.xml": "be8c9db8132b74c754e9a1a0ef27bc91361146968132156319d8319989862569",
+        "upgrade/private/ri/RI-12/full-closure-p05/opportunity-completion-clock-115/run.py": "c565b04ca3965ac2d6ef0929b16b2919c22cbd600c138b577c8bb3521a49f340",
+        "upgrade/private/ri/RI-12/full-closure-p05/opportunity-completion-clock-115/run.sh": "9013014ca1ae154da7099a1253c0524a0958cf76cc9b47e9d6880a1d059aed50"
+      },
+      "status": "FOCUSED_SOURCE_PASS",
+      "wall_seconds": 14.39
+    }
+  },
+  "contract": "quantbt.ri.opportunity_lifecycle.v1",
+  "holdout_looks": 0,
+  "new_financial_runs": 0,
+  "original_reads": 0,
+  "q121_admission": "66e1ba2fd420bf0b89cc5de5d57a9c40f5351b6e",
+  "q121_at_exit": "0f3b018a6e9837ffebfb5242fb0758748f70bf42",
+  "reclaimed_tmpfs_bytes": 1671168,
+  "requirement": "V12-36",
+  "scratch": 0,
+  "source_mutation_cases": 2,
+  "source_supported_controls": [
+    "same_clock_fill",
+    "protective_unwind"
+  ],
+  "status": "SCOPED_OPPORTUNITY_TERMINAL_CLOCK_SOURCE_PASS"
+}

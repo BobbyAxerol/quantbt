@@ -1,0 +1,346 @@
+{
+  "schema": "quantbt.ri.mode5_continuous_readback_exit.v1",
+  "status": "LOCAL_EXIT_COMPLETE",
+  "lane": "upgrade/private/ri/RI-08/mode5-continuous-readback-01/attempt-001",
+  "admission": {
+    "event": "ADMITTED",
+    "utc": "2026-11-28T14:15:28.748471+00:00",
+    "approval": "eb2daca steps continuous readback under subsequent closure request",
+    "ri": "0acda561ac442be172f9cf825cd144d1370c7b8a",
+    "primary_candidate": "4953139a4822fa2115da31b1fe3c504ab00a22f8",
+    "q121_base": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+    "detached": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+    "primary_status": [
+      "M docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md",
+      " M docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md",
+      " M docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md",
+      " M docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md",
+      " M docs/upgrades/q121-16/migration.md",
+      " M src/quantbt/backends/_native_event_rust.py",
+      " M src/quantbt/backends/native_bar_controller.py",
+      " M src/quantbt/backends/native_bar_controller_history.py",
+      " M src/quantbt/backends/native_bar_controller_restore.py",
+      " M src/quantbt/backends/native_bar_controller_state.py",
+      " M src/quantbt/backends/native_event_chronological_rust.py",
+      " M src/quantbt/backends/native_event_outcomes.py",
+      " M src/quantbt/backends/native_owned_execution.py",
+      " M src/quantbt/core/event_outcome_source.py",
+      " M tests/q12116/test_bar_controller_continuation.py",
+      " M tests/q12116/test_controller_history.py",
+      " M tests/q12116/test_event_outcomes.py",
+      " M tests/q12116/test_reactive_callback_window_contract.py",
+      " M tests/q12116/test_reactive_callback_window_rust_preflight.py",
+      " M upgrade/implement.md",
+      "?? docs/upgrades/q121-16/NATIVE_BAR_SOURCE_WINDOW_ADMISSION.md",
+      "?? docs/upgrades/q121-16/NATIVE_BAR_SOURCE_WINDOW_REPORT.md",
+      "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+    ],
+    "detached_status": [
+      "?? tests/q12116/test_carry167_bulk_controller.py"
+    ],
+    "primary_handoff": "a61e4b09595564a772718213192e6f89048275c15aed307ac9cb36eb3599ce01",
+    "terminal": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/working-recorded-quantity-47/exit-custody.json",
+    "native": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/working-recorded-quantity-47/native25-artifact.json",
+    "shared": [
+      "unified plan disjoint hunks",
+      "access/readback/financial reporting identity",
+      "Recorded spot corrections remain with Q121; RI scopes use retained close-order evidence or the public reset calibration"
+    ],
+    "owner": {
+      "Q121": "financial producer, native artifact and custody",
+      "RI": "coverage, installed controls and retained readback",
+      "Mode5": "sealed calibration, original observation and scheduler"
+    },
+    "scratch": [
+      "upgrade/private/ri/RI-08/mode5-continuous-readback-01/attempt-001/scratch"
+    ],
+    "scratch_inventory": [
+      "isolated Git export, objects and index",
+      "exact temporary consumers",
+      "package staging and extracted sdist",
+      "pytest and Python/Numba caches",
+      "throwaway copies of retained synthetic fixture and temporary exports"
+    ],
+    "expected": {
+      "max_studies_per_target": 1,
+      "requests_per_study": 4,
+      "observations_per_study": 5,
+      "continuous_account_window": 1,
+      "financial_replays_from_readback": 0,
+      "independent_reads": 0,
+      "install_targets": 2
+    },
+    "budget": {
+      "peak_bytes": 335544320,
+      "scratch_bytes": 268435456,
+      "retained_bytes": 67108864,
+      "reserve_bytes": 5368709120,
+      "workers": 1,
+      "timeout_seconds": 240,
+      "rss_bytes": 1073741824
+    },
+    "before": {
+      "bytes": 5915037696,
+      "inodes": 5570245
+    },
+    "inputs": {
+      "AGENTS.md": "313c9f939c1e6762d777db3b17f2e1fc59e0bbd426b67a8729367bebc0a16b42",
+      "docs/BUILD_TEST_CLEANUP.md": "1e8ad444bb1cb539578a82e1983270dc7cef0cceabffb2870296e01c23a4f086",
+      "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+      "docs/upgrades/ri/ri-confirmation-protocol.json": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774",
+      "docs/upgrades/ri/ri-native-reset-panel.json": "0e0031c150282930e8f7cd80c77b2b18bdcf023a1fcb1e6500cb80af7dba9768",
+      "docs/upgrades/ri/ri-native-transition.json": "b9a5337e0f36aa38b6a29f8383ebd93d2949d0c5fc0c39c4f204ad10ca4c4eca",
+      "../../../.maturin/q121-16-8/attempt-002/working-recorded-quantity-47/exit-custody.json": "828ed681af409caa7452fbcc516144d476e849da976f0eb62b9ee20c2ab05c8c",
+      "../../../.maturin/q121-16-8/attempt-002/working-recorded-quantity-47/native25-artifact.json": "8c51233141487929373bd850fa358170b390b459fadb327459cd11fac9ca50ba",
+      "../../../.maturin/q121-16-8/attempt-002/working-recorded-quantity-47/producer/core-artifacts.json": "13ad38de24ea01d544c8b4278d636ecba0d55429ec3e5ddfa6bdc161f7bc3189"
+    }
+  },
+  "verification": {
+    "sync": {
+      "q121": "4953139a4822fa2115da31b1fe3c504ab00a22f8",
+      "ri": "0acda561ac442be172f9cf825cd144d1370c7b8a",
+      "candidate_commit": "09c16c48c3aff48cd678648469bd205189b88e12",
+      "candidate_tree": "fae65f8468fb237e5895558c4b63359ac1def71f",
+      "overlay_files": [
+        "src/quantbt/diagnostics/regime_mode5_panel.py",
+        "src/quantbt/diagnostics/regime_mode5_continuous.py",
+        "src/quantbt/diagnostics/regime_parameter_panel.py",
+        "tests/mode5/test_ri_mode5_continuous_panel.py",
+        "tests/mode5/test_continuous_runtime.py"
+      ]
+    },
+    "targets": {
+      "source": {
+        "regression_and_public_tests": 107,
+        "original_sha256": "f79a542bede035ca43797a96a5b69d4d2520621bcc57ee76a1d1ecff6afd4842",
+        "report_sha256": "b5ee577e0da67062cc02411d623ade20e8a9a8fe7b693cc3c617add68373e57a",
+        "comparable_cells": 6,
+        "studies": 1,
+        "original_scored_accounts": 3,
+        "selected_replays": 1,
+        "final_accounts": 1,
+        "readback_financial_replays": 0,
+        "readback_optimizer_calls": 0
+      },
+      "wheel": {
+        "regression_and_public_tests": 108,
+        "original_sha256": "187db5af52c3a891f42542144c23fe56194550b7e0181d3050ecc5e7bf62ce3f",
+        "report_sha256": "2f7a7f1739ced24ef0ecb57044181d0b27576a576f955535840c69a1b1259e05",
+        "comparable_cells": 6,
+        "studies": 1,
+        "original_scored_accounts": 3,
+        "selected_replays": 1,
+        "final_accounts": 1,
+        "readback_financial_replays": 0,
+        "readback_optimizer_calls": 0
+      },
+      "sdist-wheel": {
+        "regression_and_public_tests": 108,
+        "original_sha256": "2f237d3297ada72ce7f1ea7260d8d861e3dc6bd56efdb88817e49f5e117028a6",
+        "report_sha256": "095523780fcdaacb755275cfef69026d9c77ba5743cbc833d39a0b03922c2617",
+        "comparable_cells": 6,
+        "studies": 1,
+        "original_scored_accounts": 3,
+        "selected_replays": 1,
+        "final_accounts": 1,
+        "readback_financial_replays": 0,
+        "readback_optimizer_calls": 0
+      }
+    },
+    "scope": {
+      "access_identity": "d87e1b0a11a3dc91a3cd5a2805098d2ddbd6238a54cfba690b99e5b4342ce07e",
+      "account_policy": "CONTINUOUS_PATH_ATTRIBUTION",
+      "annual_account_resets": 0,
+      "bar_interval_ns": 3600000000000,
+      "candidate_initialization": "fresh_sealed_initial_state_per_evaluation",
+      "contract_identity": "5de14ca7084b685ec5b84caae738010bf05451a362d5e26b8eb684bf6716446d",
+      "full_bars": 816,
+      "full_start_ns": 1607904000000000000,
+      "full_stop_ns": 1610841600000000000,
+      "identity": "92938b5e3ed1a491e361af2ad56a66089f779095be1cef323ab412207087cf3b",
+      "preload_account_execution": false,
+      "preload_bars": 48,
+      "schema": "quantbt.mode5.continuous_account_scope.v1",
+      "scored_bars": 768,
+      "scored_positions": [
+        48,
+        816
+      ],
+      "scored_start_ns": 1608076800000000000,
+      "scored_stop_ns": 1610841600000000000,
+      "validation_claim": "none_full_sample_calibration",
+      "witness_identity": "c60e702046205e728f255425351f894a640d8079a2539663ddc907587e5dd712"
+    },
+    "artifacts": {
+      "wheel": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-08/mode5-continuous-readback-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "cbbba2fc126cc46daf7625ba07d18b1ad703f54ee7530b3416545c4736c065cc",
+        "bytes": 2425495
+      },
+      "sdist": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-08/mode5-continuous-readback-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "83659797b8449b18d7f2b6adcd99e5e2f717197d5622bc34ef294c70fd1aaac0",
+        "bytes": 2043927
+      },
+      "sdist-wheel": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-08/mode5-continuous-readback-01/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "cbbba2fc126cc46daf7625ba07d18b1ad703f54ee7530b3416545c4736c065cc",
+        "bytes": 2425495
+      }
+    },
+    "package_members": 786,
+    "q121": {
+      "status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+      "terminal_sha256": "828ed681af409caa7452fbcc516144d476e849da976f0eb62b9ee20c2ab05c8c",
+      "missing": 15988,
+      "changed": 3
+    },
+    "origin_bound_open_items": [
+      "Independent RI-F",
+      "Original Q121 inherited bytes",
+      "Regime-aware selection",
+      "Broader continuous producers"
+    ]
+  },
+  "custody": {
+    "event": "CUSTODY",
+    "status": "PASS",
+    "utc": "2026-11-28T14:20:29.535686+00:00",
+    "before": {
+      "bytes": 5748764672,
+      "inodes": 5559350
+    },
+    "after": {
+      "bytes": 5874921472,
+      "inodes": 5568357
+    },
+    "observed_free_bytes": 126156800,
+    "allocated_scratch_bytes": 126152704,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 115,
+    "reviewed_process_entries": 175,
+    "retained_bytes": 10064209
+  },
+  "custody_sha256": "f5fd1319d3e9dc50d38e6d8d74697ef80970434be6a4d6e43ce0e151a1dfd66c",
+  "log_receipts": [
+    {
+      "event": "END",
+      "key": "sync",
+      "utc": "2026-11-28T14:15:34.194958+00:00",
+      "exit_code": 0,
+      "sha256": "c92c7c5ad5de2896909946ead41010427b76b84a05ff111f98d77987d8bfa9a6"
+    },
+    {
+      "event": "END",
+      "key": "source",
+      "utc": "2026-11-28T14:18:18.520892+00:00",
+      "exit_code": 0,
+      "sha256": "5353a262e450c5d6dc22984cdca02e0221b6b0dd6fac86b64a9bf518db2b1e3a"
+    },
+    {
+      "event": "END",
+      "key": "overlay",
+      "utc": "2026-11-28T14:18:32.345801+00:00",
+      "exit_code": 0,
+      "sha256": "75960b030cc41c9c8e5b5cf3a54ebebdbf00a60962769998f5f598197109a068"
+    },
+    {
+      "event": "END",
+      "key": "pack",
+      "utc": "2026-11-28T14:18:33.011903+00:00",
+      "exit_code": 0,
+      "sha256": "9b1baad6171d91e33a58c82e36f464ab64d51f98ddc87ce84031ab5b2d9568b1"
+    },
+    {
+      "event": "END",
+      "key": "build",
+      "utc": "2026-11-28T14:18:40.341235+00:00",
+      "exit_code": 0,
+      "sha256": "7cab3b9fd1e3db567f0ea7f169c36a9d39a422cce9fe3b9a083cf5ca8b98a188"
+    },
+    {
+      "event": "END",
+      "key": "qualify-source",
+      "utc": "2026-11-28T14:18:47.569693+00:00",
+      "exit_code": 0,
+      "sha256": "7c16bb0089cf90bb95eb1f258dc8a15862ea2e0d1d2091f5f8d9ea784267f503"
+    },
+    {
+      "event": "END",
+      "key": "install-wheel",
+      "utc": "2026-11-28T14:18:48.089191+00:00",
+      "exit_code": 0,
+      "sha256": "59f8ccc6a8122577426b66bb8e95203bcf646cfd62211e87071986ccc50b5c71"
+    },
+    {
+      "event": "END",
+      "key": "qualify-wheel",
+      "utc": "2026-11-28T14:19:07.350220+00:00",
+      "exit_code": 0,
+      "sha256": "644f6d6c8b776f96156748cdf7bdbac31424d16e254a47b04d02beae99668a2b"
+    },
+    {
+      "event": "END",
+      "key": "install-sdist-wheel",
+      "utc": "2026-11-28T14:19:07.741917+00:00",
+      "exit_code": 0,
+      "sha256": "b7de89ff186cfda035eacfbd3e25b3286448a676f258679335837b5def476ff5"
+    },
+    {
+      "event": "END",
+      "key": "qualify-sdist-wheel",
+      "utc": "2026-11-28T14:19:30.168612+00:00",
+      "exit_code": 0,
+      "sha256": "b6f64dc16a7ea2a5afe95b8518918592d2110330d4271cbf53bf8591a08ace45"
+    },
+    {
+      "event": "END",
+      "key": "compare",
+      "utc": "2026-11-28T14:20:00.878297+00:00",
+      "exit_code": 0,
+      "sha256": "5a0154038fd76dbd48fdbc29f3339bf512dfb898845ecf8916b5b15a8656e540"
+    },
+    {
+      "event": "END",
+      "key": "retained-reset-source",
+      "utc": "2026-11-28T14:20:05.129265+00:00",
+      "exit_code": 0,
+      "sha256": "5b32f37589e902eb62e5982f8395758df3e47c2cccff536e2ecf60d1bf379765"
+    },
+    {
+      "event": "END",
+      "key": "retained-reset-wheel",
+      "utc": "2026-11-28T14:20:09.685630+00:00",
+      "exit_code": 0,
+      "sha256": "66b1cbd8dc78e2ba135584ff3727b649a7c65ee1022bf4c9521402d2b9e01c1f"
+    },
+    {
+      "event": "END",
+      "key": "retained-reset-sdist-wheel",
+      "utc": "2026-11-28T14:20:13.990630+00:00",
+      "exit_code": 0,
+      "sha256": "6fa6b36a71a1ec106e1e37f02ec378346ae769483e3d4dcd1229a764abe0add7"
+    }
+  ],
+  "candidate_pack": {
+    "sha256": "1969f0add43b01e5f665b0921af05d80283760b62a1fff88c7ebb4360a2bf06b",
+    "bytes": 1393311,
+    "candidate_commit": "09c16c48c3aff48cd678648469bd205189b88e12",
+    "candidate_tree": "fae65f8468fb237e5895558c4b63359ac1def71f",
+    "exact_parents": [
+      "4953139a4822fa2115da31b1fe3c504ab00a22f8",
+      "0acda561ac442be172f9cf825cd144d1370c7b8a"
+    ]
+  },
+  "owners": {
+    "RI": "readback and grant",
+    "Mode5": "original account, audit and selector",
+    "Q121": "execution and inherited custody",
+    "RI-F": "data custodian and independent reviewer"
+  },
+  "terminal_gates": {
+    "independent": "OPEN",
+    "inherited": "OPEN",
+    "release": "OPEN"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "schema": "quantbt.ri.apf_package_step.v1",
+  "step": 3,
+  "status": "SCOPED_COMPLETE",
+  "owner_approval": "ADVANCE_APPROVED_STEPS_1_TO_5",
+  "admission": {
+    "event": "ADMITTED_PACKAGE_STEP",
+    "utc": "2026-11-28T00:48:57.101656+00:00",
+    "step": 3,
+    "ri": "86487cc901fca30e64fc3467b017b3cda2cfbc8a",
+    "q121_base": "353fa51",
+    "budget": {
+      "peak_bytes": 268435456,
+      "reserve_bytes": 5368709120,
+      "scratch_bytes": 234881024,
+      "retained_bytes": 33554432,
+      "workers": 1,
+      "rss_bytes": 1073741824,
+      "timeout_seconds": 120
+    },
+    "scratch": [
+      "upgrade/private/ri/RI-10/apf-package-03/attempt-001/scratch"
+    ],
+    "inputs": {
+      "AGENTS.md": "313c9f939c1e6762d777db3b17f2e1fc59e0bbd426b67a8729367bebc0a16b42",
+      "docs/upgrades/ri/ri-p-01-slot-inventory.json": "beb38c24162ed4f95de1ed027c93ba20c8811bdcfebbb391ffba3f69c438e8a2",
+      "docs/upgrades/ri/ri-p-02-regime-comparison.json": "f25da5c989eab57d729a3ca9eeaa484ec60f306e1aa5e02e2a76e331cb59e63d",
+      "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+      "src/quantbt/diagnostics/apf/allocation_groups.py": "ce65d6ed0cde1762c18cc7e6af210c4083093e4f003f13cf992f8b1ab079506d",
+      "src/quantbt/diagnostics/apf/baseline.py": "24d71bf2b6f02a0f6be93de34c6ecfce1d549c77b6a5361fd72dbafc6f56f61c",
+      "src/quantbt/diagnostics/apf/recipes.py": "6da89574b5d66a57758065e7926522038d401046f1b36a8b6ff5c35fef31eeb3",
+      "src/quantbt/diagnostics/apf/joint_replay.py": "36f5acc12e97464d4a586a8c99430dc427ed0c7bb28ba7fa1c79e595f5f31d53",
+      "src/quantbt/diagnostics/apf/research_inputs.py": "1eb4a6009e879b7c822b142ed0b18cd637271ad7d3f070d5d861f13a83c868bb"
+    },
+    "before": {
+      "free_bytes": 7456989184,
+      "free_inodes": 5617498
+    },
+    "parallel": {
+      "primary": "ed410fe19f87394490706ee7cbd893c03c0bbd0f",
+      "detached": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+      "handoff_sha256": {
+        "docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": "037d11d52c386d59255a3861c98c77769f7aab54c6d111696dfad6702639538e",
+        "docs/upgrades/q121-16/LIVE_ORDER_RISK_V2_ADMISSION.md": "86e5a30e87e3382d0f21244d6e5f300bf7db5f916ae22fb36e3bcf0fa5605e38",
+        "docs/adr/ADR-Q121-034-live-risk-composition.md": "59b3479cc424499dfbc4f77998e49a3121bf563b986572def1a627f5454fa376",
+        "docs/adr/ADR-Q121-035-owned-protection-handoff.md": "32cd9cb6480d9a1bf96d782b98ed12884d1a3a8aacffe3231ef26e534022e44e"
+      },
+      "primary_plan_hunks": [
+        "@@ -35956 +35956 @@ legacy replay, original science versions and all failure/negative evidence stay.",
+        "@@ -57356,0 +57357,27 @@ commit; revert only that new optimization through approved flags/artifact select"
+      ]
+    }
+  },
+  "commands": {
+    "allocation-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "upgrade/private/ri/RI-10/apf-package-03/attempt-001/scratch/allocation-v1",
+        "tests/apf_q12114/test_regime_allocation.py",
+        "tests/apf_q12114/test_regime_comparison.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "d6e0252643a83b14bc4cecd9d0bc8bc816107920daf4a4192e76919c682302a3",
+      "wall_seconds": 8.07,
+      "max_rss_kib": 189716
+    },
+    "allocation-final-source": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "upgrade/private/ri/RI-10/apf-package-03/attempt-001/scratch/allocation-final-source",
+        "tests/apf_q12114/test_regime_allocation.py",
+        "tests/apf_q12114/test_regime_comparison.py",
+        "tests/apf_q12114/test_boundaries.py",
+        "tests/apf_q12114/test_bridge.py",
+        "tests/apf_q12113/test_sources.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "bf36a4fc275e6ca18e096f36b55a7ad202f754385127ef7c27b366dfcf2aced0",
+      "wall_seconds": 27.62,
+      "max_rss_kib": 222996
+    },
+    "docs-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "tools/check_docs_links.py",
+        "--check-anchors",
+        "--file",
+        "upgrade/implement.md",
+        "--file",
+        "docs/upgrades/ri/ri-p-03-causal-allocation.md"
+      ],
+      "exit_code": 0,
+      "log_sha256": "d24835a93bbd979cfae7ba93653b19d367feee265df6c636e3af3cf2970d29e6",
+      "wall_seconds": 1.0,
+      "max_rss_kib": 36692
+    }
+  },
+  "custody": {
+    "event": "CUSTODY",
+    "status": "PASS",
+    "utc": "2026-11-28T00:52:10.595092+00:00",
+    "before": {
+      "bytes": 7352139776,
+      "inodes": 5617235
+    },
+    "after": {
+      "bytes": 7352950784,
+      "inodes": 5617442
+    },
+    "observed_free_bytes": 811008,
+    "allocated_scratch_bytes": 745472,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 30,
+    "reviewed_process_entries": 191,
+    "retained_bytes": 4270
+  },
+  "custody_sha256": "cb9c06a5639278dd921aec0b19838d00b05076ba73ea5bae8f4fc25aa05a68a5",
+  "results": {
+    "cases_passed": 60,
+    "new_plan_cases": 9,
+    "status": "PLAN_ONLY",
+    "policies": [
+      "fixed",
+      "equal_weight",
+      "inverse_vol"
+    ],
+    "replay_refusal": "EXECUTION_REPLAY_REQUIRED",
+    "coverage": [
+      "ALC-01",
+      "ALC-02",
+      "ALC-03",
+      "ALC-04_BOUNDARY",
+      "ALC-05_TO_07_GAP",
+      "ALC-08_TARGET_ONLY"
+    ],
+    "next": "STEP_4_ADVANCE_APPROVED"
+  }
+}

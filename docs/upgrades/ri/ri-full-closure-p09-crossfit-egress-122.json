@@ -1,0 +1,196 @@
+{
+  "base_ri": "be6d0e13129b0960c260a74528b92abd71963a2c",
+  "benchmark": {
+    "baseline": {
+      "bytes": 1363108,
+      "exact_cap": {
+        "median_seconds": 0.3994510741904378,
+        "route_peak_traced_bytes": 14562744,
+        "samples": [
+          0.3995179580524564,
+          0.3994510741904378,
+          0.3815108686685562
+        ],
+        "traced_seconds": 2.392424830235541
+      },
+      "input_digests": {
+        "evidence.json": "75f087e4411f5501707a029605d24d5c67cd45dd70b83f9df48aa4c757d1d6ef",
+        "plan.json": "88fa3a32ad2715df8b4ede64557ce71fa35cb1535fd9101915c0f6f4db78999c"
+      },
+      "one_byte_short": {
+        "median_seconds": 0.39413067884743214,
+        "route_peak_traced_bytes": 14562984,
+        "samples": [
+          0.39413067884743214,
+          0.4484618538990617,
+          0.37455775076523423
+        ],
+        "traced_seconds": 2.439200332853943
+      },
+      "phase": "baseline",
+      "process_peak_rss_bytes": 205512704,
+      "report_digest": "1aabb8c22a10beab49f0329a32db778b94c4fe06b905ebc53f0368ef7ff53656"
+    },
+    "candidate": {
+      "bytes": 1363108,
+      "exact_cap": {
+        "median_seconds": 0.37978373980149627,
+        "route_peak_traced_bytes": 14563176,
+        "samples": [
+          0.3851885381154716,
+          0.37140338169410825,
+          0.37978373980149627
+        ],
+        "traced_seconds": 2.584615206811577
+      },
+      "input_digests": {
+        "evidence.json": "75f087e4411f5501707a029605d24d5c67cd45dd70b83f9df48aa4c757d1d6ef",
+        "plan.json": "88fa3a32ad2715df8b4ede64557ce71fa35cb1535fd9101915c0f6f4db78999c"
+      },
+      "one_byte_short": {
+        "median_seconds": 0.3526567597873509,
+        "route_peak_traced_bytes": 6455342,
+        "samples": [
+          0.34164089895784855,
+          0.40879044914618134,
+          0.3526567597873509
+        ],
+        "traced_seconds": 1.8498756610788405
+      },
+      "phase": "candidate",
+      "process_peak_rss_bytes": 204558336,
+      "report_digest": "1aabb8c22a10beab49f0329a32db778b94c4fe06b905ebc53f0368ef7ff53656"
+    }
+  },
+  "cleanup": {
+    "after": {
+      "free_bytes": 14481723392,
+      "free_inodes": 5637659
+    },
+    "before": {
+      "free_bytes": 14470144000,
+      "free_inodes": 5635318
+    },
+    "deleted": [
+      "fixtures",
+      "mpl",
+      "numba",
+      "pytest-baseline",
+      "pytest-green",
+      "pytest-red",
+      "pytest-targeted",
+      "tmp"
+    ],
+    "host_processes": 171,
+    "observed_free_byte_change": 11579392,
+    "protected_digests": {
+      "docs/upgrades/ri/ri-full-closure-p12-installed-redemption-scope-122.json": "d7e52a1b7217f9efd1a708097715f7bd74ecb0ec9cf863dd6b07709aa3212a71",
+      "src/quantbt/diagnostics/decisions/crossfit.py": "fd1dff9010a4057b5abfd08a7af685b717798928db943d6e3180de5d069adc4c",
+      "src/quantbt/diagnostics/decisions/crossfit_blocks.py": "d19ce22d6188ff96de610faad59a3e0c4e10bd6044c23238187a70fd54eb4e06",
+      "src/quantbt/diagnostics/decisions/report.py": "1ab40a02142ddf2756f7b8fcd9c5250ce2a0a91786f5e4591cd3397c1420dac4",
+      "src/quantbt/mode5/diagnostics/identity.py": "6b7aa568629606457c116c6280cd93c04c5ac8f787fc278bacad113826cc498e",
+      "src/quantbt/mode5/dossier/records.py": "1aae5bd5d3978b7ac5e57369fbe265340197a2b13419503538a58a4ef14b145e",
+      "tests/diagnostics/test_crossfit.py": "ca2e73ba7eb13a6b63900cca1f7b7f156b40fe29a4b867ca018e35a807c11c85",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/admission.md": "ca19f41555cb17d3c8af726e864e7aa1fc778434bcd79c4cca1f391e6f2629a6",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/baseline-output.json": "1aabb8c22a10beab49f0329a32db778b94c4fe06b905ebc53f0368ef7ff53656",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/baseline.json": "5911dc75aac70a85d091daa1f4d7055ca3b2956d049126ddfa8ac9d6bf59f9d0",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/baseline.log": "ba2c5fe252ab1ffcbfa27d9d94b84e0f2bdee79932c66b26f7dfa15050410584",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/broad-preimage-fixed.log": "78ebdd63a402fd44e74092d8b75247bfed7369f6b1941521c9e0c317ee8dd6b5",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/broad-preimage-fixed.xml": "8642844a02a0925fc42ed886e3483f188a3265a575a4b501ad32b77b9e624845",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/broad-preimage.log": "a608b880df6ab3eceb58dd14645138b173b6d40ff4018dd513ee75ca8861641b",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/candidate-buffer-closed.json": "abece1bb309d5a664a4e8f56fa344a5fa561a357f1a3d41020cf96f291b3d4c2",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/candidate-buffer-closed.log": "285e2733dd18583936e650330c0429aa078976a35b40098ddd3ecba223f04a2c",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/candidate-fixed.log": "f883552e5d964d93a9077c80c23c97b85a79b61bb4c7040e03a42a3fa8dd2511",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/candidate.json": "af7f8272302aa559de703c8e3b0336c6f386893bbbbac6d6ca944c03eaac1d5a",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/candidate.log": "316785465a2a2c50bf4a05e3fa3d38eb926a2cb82c7b8f87671f70904ee01108",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/cleanup.py": "fc9bdc45ef664eedf5d743682ad08b05b362e3897a076367c516d266eb1390f1",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/control-baseline.json": "f43809a50ec1ef2011c662b88374aabadeb5acbbe346bb15799ac2652a647104",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/disk-green.txt": "764e9ca100b7942d335a83b79bc892dbdf4d7e715eb04410960a414fb6e9acc7",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/green.log": "465ecd6bcad55e2cbfd0a0d535c48dc5fd82dc0acb6e7dc8051b8d34757c5ae4",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/green.xml": "133d98408f87d3e55c6b4ae418203aa5966b12a8004f4487d95ddd51f0a4f6f3",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/measure-final.py": "7341a0010d24c10400264e661e36e45f2aedddccdaec5f9b72b276998c144e88",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/measure-fixed.py": "bd65fe63bfc531e4f81939d315d6764d0a84439c5bbaab46d3e593f22b793d77",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/measure.py": "c5f2e0ae0e5fa366b86a0d0d7fdce75b9248b965fd03c4e881f4d6cc5682cf0a",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/multiblock-baseline.json": "e38fc5305c5f00ff61c61a6c9f7a504d369d53de8aa70a456ef8ee74eae45c51",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/preimage-fixed.py": "2ecb8266613aa6374c256b0141ce222525c5fb9d163f8b811b8ddc977d2b23e2",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/preimage.py": "e4828964b47b70a3f105a13863ae6a582650fca519c820c5ec271a684e177a63",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/record.py": "f6351f13c5c44c8989e8a4e24f1993321328e57d46b5d36650b90d4693b24903",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/red.log": "2672b51838e153216d0546009c72501e67fa8ea6afd21697f82721ac4abea9eb",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/red.xml": "dd5244cbdecdbe06ce4946a5a336363397faa9527d8998443fcf0ce19f37a7b3",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/small-baseline.log": "0fdb6c5f9819d464e4e27314db89f29b89fb930b28b0bb545d987e88eeb68f5a",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/small-candidate.log": "0fdb6c5f9819d464e4e27314db89f29b89fb930b28b0bb545d987e88eeb68f5a",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/small-final.log": "0fdb6c5f9819d464e4e27314db89f29b89fb930b28b0bb545d987e88eeb68f5a",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/small.py": "be24ca0b8fe712dbf581934642eb9e19b01a8e4c79d72858f1f78d289105e55f",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/targeted-final.log": "c3185a4bff584f614a3c73cdb1896433998f370a3f959a31fb69b15f6919fb30",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/targeted-final.xml": "0d52941795f4af42a430cae578a4e08491dba70ef938d590470d32d4acea60fd",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/targeted.log": "6e95eb93769d7e7e56bf5266a505517e9c4b25da19c64c1f58bb5ac63d367edf",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/targeted.xml": "45d06a91391492ca6cce7a376538042a993206585af9f5ee7f8e53866642a572"
+    },
+    "scratch_entries_remaining": 0,
+    "status": "PASS"
+  },
+  "cleanup_receipt": "upgrade/private/ri/RI-12/full-closure-p09/crossfit-egress-122/attempt-1/cleanup.json",
+  "fixture_reports": {
+    "control": {
+      "bytes": 2282,
+      "sha256": "f43809a50ec1ef2011c662b88374aabadeb5acbbe346bb15799ac2652a647104"
+    },
+    "multiblock": {
+      "bytes": 6786,
+      "sha256": "e38fc5305c5f00ff61c61a6c9f7a504d369d53de8aa70a456ef8ee74eae45c51"
+    }
+  },
+  "holdout_looks": 0,
+  "independent_outcome_reads": 0,
+  "optimizer_runs": 0,
+  "prior_installed_candidate": "3ed4cf2c8495b8c853bcd4863b09c592b2a46039",
+  "prior_installed_receipt_sha256": "d7e52a1b7217f9efd1a708097715f7bd74ecb0ec9cf863dd6b07709aa3212a71",
+  "private_market_replays": 0,
+  "producer": "fd80034017df2cdc9c6a6cc721689429118810aa",
+  "regression": {
+    "broad_candidate_before_buffer_close": {
+      "failed": 3,
+      "passed": 536,
+      "skipped": 7
+    },
+    "broad_failure_nodes": [
+      [
+        "tests.diagnostics.test_completed_research_reporting",
+        "test_current_endpoint_and_result_accessors_match_reviewed_q121_source"
+      ],
+      [
+        "tests.diagnostics.test_regime_native_evidence",
+        "test_original_native_account_to_existing_mechanism_reader"
+      ],
+      [
+        "tests.diagnostics.test_regime_native_transition",
+        "test_v5_actual_transition_recovery_and_cost"
+      ]
+    ],
+    "broad_failures_preimage": {
+      "failed": 3,
+      "passed": 0,
+      "skipped": 0
+    },
+    "red": {
+      "failed": 2,
+      "passed": 0,
+      "skipped": 0
+    },
+    "targeted": {
+      "failed": 0,
+      "passed": 79,
+      "skipped": 0
+    }
+  },
+  "scope": "READ_ONLY_SYNTHETIC_FROZEN_BANK_AND_SOURCE_REGRESSION",
+  "source_sha256": {
+    "src/quantbt/diagnostics/decisions/crossfit.py": "fd1dff9010a4057b5abfd08a7af685b717798928db943d6e3180de5d069adc4c",
+    "src/quantbt/diagnostics/decisions/crossfit_blocks.py": "d19ce22d6188ff96de610faad59a3e0c4e10bd6044c23238187a70fd54eb4e06",
+    "src/quantbt/diagnostics/decisions/report.py": "1ab40a02142ddf2756f7b8fcd9c5250ce2a0a91786f5e4591cd3397c1420dac4",
+    "src/quantbt/mode5/diagnostics/identity.py": "6b7aa568629606457c116c6280cd93c04c5ac8f787fc278bacad113826cc498e",
+    "src/quantbt/mode5/dossier/records.py": "1aae5bd5d3978b7ac5e57369fbe265340197a2b13419503538a58a4ef14b145e",
+    "tests/diagnostics/test_crossfit.py": "ca2e73ba7eb13a6b63900cca1f7b7f156b40fe29a4b867ca018e35a807c11c85"
+  },
+  "status": "LOCAL_SOURCE_PASS"
+}

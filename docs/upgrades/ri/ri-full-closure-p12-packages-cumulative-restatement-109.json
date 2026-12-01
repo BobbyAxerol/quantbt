@@ -1,0 +1,232 @@
+{
+  "apf_previous_receipt_source_check": {
+    "candidate": "ad926cf1984a690ca2947439edf8d72a93335da7",
+    "new_runtime": false,
+    "per_role": {
+      "sdist-wheel": {
+        "parquet": {
+          "changed_files": [],
+          "imported_files": 384
+        },
+        "report_and_response": {
+          "changed_files": [],
+          "imported_files": 385
+        }
+      },
+      "source": {
+        "parquet": {
+          "changed_files": [],
+          "imported_files": 384
+        },
+        "report_and_response": {
+          "changed_files": [],
+          "imported_files": 385
+        }
+      },
+      "wheel": {
+        "parquet": {
+          "changed_files": [],
+          "imported_files": 384
+        },
+        "report_and_response": {
+          "changed_files": [],
+          "imported_files": 385
+        }
+      }
+    }
+  },
+  "candidate": "bcadd2b07c4bfd13bc947d64cd542d83c0aea589",
+  "cleanup": {
+    "direct": {
+      "after": {
+        "bytes": 6442450944,
+        "inodes": 1274046
+      },
+      "before": {
+        "bytes": 6418755584,
+        "inodes": 1272274
+      },
+      "checked_host_processes": 178,
+      "phase": "direct",
+      "remaining_paths": [],
+      "removed": [
+        "git-objects",
+        "source",
+        "backend-tmp"
+      ],
+      "verified_hashes": 25
+    },
+    "rebuilt": {
+      "after": {
+        "bytes": 6442450944,
+        "inodes": 1274046
+      },
+      "before": {
+        "bytes": 6420541440,
+        "inodes": 1272298
+      },
+      "checked_host_processes": 178,
+      "phase": "rebuilt",
+      "remaining_paths": [],
+      "removed": [
+        "sdist",
+        "backend-tmp"
+      ],
+      "verified_hashes": 29
+    },
+    "sdist": {
+      "after": {
+        "bytes": 6442450944,
+        "inodes": 1274046
+      },
+      "before": {
+        "bytes": 6429556736,
+        "inodes": 1273141
+      },
+      "checked_host_processes": 179,
+      "phase": "package",
+      "remaining_paths": [],
+      "removed": [
+        "git-objects",
+        "source",
+        "backend-tmp"
+      ],
+      "verified_hashes": 21
+    }
+  },
+  "cleanup_mounts_inactive": true,
+  "native_identity": {
+    "elf_sha256": "d4ee8d1301aec60b8711c9990c8559f81449f2cf5c227910e4a7689ce8a48252",
+    "wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/recorded-cumulative-restatement-109/native45/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "bc7b1635741047aa4f85ad2935b8ced0b9f2f7fddc221f8845f0a225cf9ad63f"
+  },
+  "parents": [
+    "1bbaffb1bc8f74ee36f225edde0a76606d7050c5",
+    "2fbabcadda59524c272472bc44e444b33b389fb9"
+  ],
+  "phase12_step": 57,
+  "pinned_inputs_and_outputs": {
+    ".maturin/q121-16-8/attempt-002/recorded-cumulative-restatement-109/native45/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "bc7b1635741047aa4f85ad2935b8ced0b9f2f7fddc221f8845f0a225cf9ad63f",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-restatement-109.json": "4955a0f5ea8253bec26d0409fc643a253e227a6d35318e0469585aa9e4795e54",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-apf-rollback-106.json": "fa659474938724f42195926a0b4f810f31946c09a5e54c977dc5d42aab0030bd",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-packages-cumulative-working-correction-108.json": "355ca44583c5c63590105ed96c015c4dd31c19d939dcf3e057dab147492dfd23",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-parquet-106.json": "f59f507dc9330a44ea7f44814cd189f18965f0f2ba5aa9fe0a013767b31eef80",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-static-cumulative-restatement-109.json": "ad3cbc2e87fc5caf37cdb14a94d6fb3b07f1f6940ba5a9343c5c4f8a065d72e7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-069-apf-parquet-106/retained-control/imports-parquet-sdist-wheel.json.gz": "b07d518587b808c450fb52bb2c71b9fa9c255d0e9eebd0571f344b8eca5d7176",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-069-apf-parquet-106/retained-control/imports-parquet-source.json.gz": "ab2ded16c9dcca5c39c4135407b323f95bd82dc4943d2c6f401b9881946c10cd",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-069-apf-parquet-106/retained-control/imports-parquet-wheel.json.gz": "64c562602d119e3df03b23620f3b98cc76c598400431f5f7841582f7b72d61bc",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-070-apf-rollback-106/retained-control/check-sdist-wheel.json": "d6ed985ac424a0a2897405214596755e023f6f41a2716ca57b0226cb044525fa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-070-apf-rollback-106/retained-control/check-source.json": "4101d88cffc593e6db2036991a970db5dd7f80cfa78c017d64242920a0840fd0",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-070-apf-rollback-106/retained-control/check-wheel.json": "165b7279f6b33727ed306caeecba5daef6a4cd6fe89ccc558be06da3a1bf0c8d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-077-static-cumulative-working-correction-108/retained-control/synchronization.json": "f09967781094bd3527af412d149d8fc841150efbd4d8fe419ed0fe2b2b540f77",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-087-static-cumulative-restatement-109/retained-control/candidate-parent-relative.pack": "2f8bb5f1cb69dab237618fc7158aff12beff2ef4342e60b6b8c8c2845516cf96",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-087-static-cumulative-restatement-109/retained-control/candidate_pack.json": "f0a1775524501943e5e32449f528a56dedd0ecd391452b6507d0dcc3ce276b35",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-087-static-cumulative-restatement-109/retained-control/synchronization.json": "72dc2f9c47af978fd305702ea28dcea1ba2eb375e7c595480a5b2e30ae8921a4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-088-sdist-cumulative-restatement-109/admission.json": "7b15b3beb8b2e1c6218cbd7e515ed8810090abd2c7893125b921f712d81c9cdc",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-088-sdist-cumulative-restatement-109/admission.md": "037107c051ce585c2f0203f97aeb3201a4cfb694600eecc6053556f8c3baa28f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-088-sdist-cumulative-restatement-109/artifacts/quantbt_engine-1.2.1.tar.gz": "84561af0be9910c67df53fb938a6dfdf5359331183716e4687fa4c9c9640c3fb",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-088-sdist-cumulative-restatement-109/candidate-sdist.py": "de71e7cebcecaff2e5a322c3de30c93f1968ca9aecdd4df8ea714f4e98e71768",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-088-sdist-cumulative-restatement-109/journal.jsonl": "bfca7613b068031c476a1e179247421e674dde0bc4995f7f0e7fa47e6be90a4a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-088-sdist-cumulative-restatement-109/logs/build.log": "cddbfe06355b5f522ec036dd1d924166916d2e9fc51dd1001ec9e9a563d88118",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-088-sdist-cumulative-restatement-109/logs/restore.log": "a3b63a05af3ea4ccc9e25ac5607f94583066537baeb6acd9af9f367b95d2a092",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-088-sdist-cumulative-restatement-109/mount.sh": "acf01b80f06e5ad108e1b9a91282065653e5db81fc7f5b7efab35971b87abd85",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-088-sdist-cumulative-restatement-109/package.sh": "1f3aa3e86bc7ae7637c0a6103646970884d7a09c265985d5f52c9a6fc61e2180",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-088-sdist-cumulative-restatement-109/retained-control/mount.log": "09c793b7ce9566aba3aec60004a0b0dc38fa7eb820cf5fa071c1d348f6afff75",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-088-sdist-cumulative-restatement-109/retained-control/restored.json": "937bdc20e0258209eba8c4883e45d7d1799c3f9819869d410cb61603e92b2c6c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-088-sdist-cumulative-restatement-109/retained-control/retire-package.json": "15173d74dc50c55d77ed8ef3e26a24ae57aa421da65973a1078449401ae71e22",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-088-sdist-cumulative-restatement-109/retained-control/sdist.json": "bd8475c9a9b0db26f2881ddeb318cab22f557577b448e5cafa6b4c6bf291f36c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-088-sdist-cumulative-restatement-109/retire.py": "f16db1122169c2d27b74b833d97482da6d1292860bd7d46857304ebb00df6156",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-088-sdist-cumulative-restatement-109/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-089-wheels-cumulative-restatement-109/admission.json": "7f1d18b66641a44fe5cdd3a082077ee9a63fa553039f2b33a5abd36e4b4bb8ba",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-089-wheels-cumulative-restatement-109/admission.md": "a41b839ae77e0e94e059f1575e42a1104eaab35974a2d61192a3470bdc756a6d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-089-wheels-cumulative-restatement-109/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl": "e446b45a9c4e945729dccd8d020c9cc21968b5233eba588c69a1935a2ba0771d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-089-wheels-cumulative-restatement-109/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": "e446b45a9c4e945729dccd8d020c9cc21968b5233eba588c69a1935a2ba0771d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-089-wheels-cumulative-restatement-109/candidate-sdist.py": "de71e7cebcecaff2e5a322c3de30c93f1968ca9aecdd4df8ea714f4e98e71768",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-089-wheels-cumulative-restatement-109/journal.jsonl": "27d226c0abcaab26dbbdcb812acb166bfc176cf5252ae08bb4c7223ced42c8f2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-089-wheels-cumulative-restatement-109/logs/direct.log": "869a126d2edbc6027549b32e949f33f22fdaff5fc98260c13cdcb983736bb195",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-089-wheels-cumulative-restatement-109/logs/rebuilt.log": "e1802d4ac1cb99b276b3b4fe3e666ab9b89a1af4d146bf567d3168292b99cf14",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-089-wheels-cumulative-restatement-109/logs/restore.log": "5b49538bf82a97e532aeea8f58a710dbda00e3ffc2473316e18f5ac91dde5d1e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-089-wheels-cumulative-restatement-109/mount.sh": "89c7405dd98ae6f2b1aa05c1e991297a409dfe7ea88d02353d8a265f3254501d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-089-wheels-cumulative-restatement-109/package.sh": "a16b0b80a326d64ec8dca4d7b2a84dc2f2acdcf1d0655ecebc9167ba08e3c11d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-089-wheels-cumulative-restatement-109/retained-control/direct.json": "ee46c71ff9c9417d3ceb57b59e2272b9ff1239e57852549789582d58e6311b44",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-089-wheels-cumulative-restatement-109/retained-control/mount.log": "6b7dde6d0622f0d2a293ec1c239e0f40c182de9d42735513f9974eaac66b5c35",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-089-wheels-cumulative-restatement-109/retained-control/rebuilt.json": "a193242898049ddddc778fc5c45f87b82e3326f766db6318d13a2dee48296b77",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-089-wheels-cumulative-restatement-109/retained-control/restored.json": "937bdc20e0258209eba8c4883e45d7d1799c3f9819869d410cb61603e92b2c6c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-089-wheels-cumulative-restatement-109/retained-control/retire-direct.json": "c8f56909d6d92b88c0eeccc2c7dd9fb7012ad7a90338dc491f19be526047cc47",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-089-wheels-cumulative-restatement-109/retained-control/retire-rebuilt.json": "a7ec35df8086a51e3023bf7302292effebdae8f7e7d09b0e118763d11592fb75",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-089-wheels-cumulative-restatement-109/retire.py": "3d7604a137d60e46dd63cc533a7272243534dd51b445f7882cdfbd0fe49b1c0b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-089-wheels-cumulative-restatement-109/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-089-wheels-cumulative-restatement-109/wheel.py": "c44e08a9402a9dd0dc02526caf8e37b38f2b14a0a1616e9e75087ef9cd7955c4"
+  },
+  "remaining": [
+    "installed current consumers",
+    "native and full workload runtime",
+    "originals and independent gates",
+    "CI merge and release"
+  ],
+  "sdist": {
+    "added": [],
+    "artifact": {
+      "bytes": 2164141,
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-088-sdist-cumulative-restatement-109/artifacts/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "84561af0be9910c67df53fb938a6dfdf5359331183716e4687fa4c9c9640c3fb"
+    },
+    "backend": "setuptools 82.0.1 build_meta.build_sdist",
+    "candidate": "bcadd2b07c4bfd13bc947d64cd542d83c0aea589",
+    "metadata": {
+      "CHANGELOG.md": "839939257a3d51e3ebae3c86cd4b038073fa676b289fd55a98d541b33bcee4bf",
+      "LICENSE": "de4547bb06fe67e03ed7f367f0b35be5803d842814c672b3f42fd108b80c8dc1",
+      "MANIFEST.in": "fb2a92df196d3391a1fa99c22c745a2a864becdd7d571bf392e2703359bd72a3",
+      "README.md": "54abf256ff55d79092321659a3050381db597119c8eead37a6f929d67e145871",
+      "pyproject.toml": "53079d65a14039a2cf7c2cec65fea817146c6d4940f657b83f6016131b00d404"
+    },
+    "other_members": 12,
+    "package_members": 825,
+    "replaced": [
+      "src/quantbt/core/financial_replay.py",
+      "src/quantbt/core/financial_transport.py",
+      "src/quantbt/core/order_execution.py",
+      "src/quantbt/core/order_recorded.py"
+    ]
+  },
+  "source_pack_sha256": "2f8bb5f1cb69dab237618fc7158aff12beff2ef4342e60b6b8c8c2845516cf96",
+  "status": "SCOPED_OFFLINE_DISTRIBUTIONS_PASS",
+  "tree": "a12cccbdbe5ad416bc0873facd87bcee84b504e8",
+  "wheel_bytes_equal": true,
+  "wheel_roles": {
+    "direct": {
+      "artifact": {
+        "bytes": 2571500,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-089-wheels-cumulative-restatement-109/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "e446b45a9c4e945729dccd8d020c9cc21968b5233eba588c69a1935a2ba0771d"
+      },
+      "backend_requirements": {
+        "setuptools": "82.0.1",
+        "wheel": "0.46.3"
+      },
+      "candidate": "bcadd2b07c4bfd13bc947d64cd542d83c0aea589",
+      "members": 825,
+      "record_rows": 830,
+      "role": "direct",
+      "sdist_sha256": "84561af0be9910c67df53fb938a6dfdf5359331183716e4687fa4c9c9640c3fb",
+      "tree": "a12cccbdbe5ad416bc0873facd87bcee84b504e8"
+    },
+    "rebuilt": {
+      "artifact": {
+        "bytes": 2571500,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-089-wheels-cumulative-restatement-109/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "e446b45a9c4e945729dccd8d020c9cc21968b5233eba588c69a1935a2ba0771d"
+      },
+      "backend_requirements": {
+        "setuptools": "82.0.1",
+        "wheel": "0.46.3"
+      },
+      "candidate": "bcadd2b07c4bfd13bc947d64cd542d83c0aea589",
+      "members": 825,
+      "record_rows": 830,
+      "role": "rebuilt",
+      "sdist_sha256": "84561af0be9910c67df53fb938a6dfdf5359331183716e4687fa4c9c9640c3fb",
+      "tree": "a12cccbdbe5ad416bc0873facd87bcee84b504e8"
+    }
+  }
+}

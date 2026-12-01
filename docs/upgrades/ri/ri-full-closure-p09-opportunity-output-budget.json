@@ -1,0 +1,59 @@
+{
+  "cleanup": {
+    "after": {
+      "bytes": 14652436480,
+      "inodes": 5640916
+    },
+    "before": {
+      "bytes": 14651478016,
+      "inodes": 5640723
+    },
+    "host_processes": 170,
+    "inventory": {
+      "directories": 65,
+      "files": 88,
+      "internal_links": 37
+    },
+    "observed_free_delta_bytes": 958464,
+    "removed": [
+      "upgrade/private/ri/RI-12/full-closure-p09/opportunity-report-byte-admission/scratch/red",
+      "upgrade/private/ri/RI-12/full-closure-p09/opportunity-report-byte-admission/scratch/green"
+    ],
+    "scratch_remaining": 0
+  },
+  "regression": {
+    "accepted": {
+      "output_bytes": 25915,
+      "sha256": "02074d92d29b5b415284f8f80a34dabbd1a7d8027d20496eca4f4f7b3961a4f2",
+      "source_bytes": 13596
+    },
+    "denied_cap_bytes": 25914,
+    "financial_executions": 0,
+    "green": {
+      "passed": 63
+    },
+    "green_peak_rss_bytes": 197820416,
+    "holdout_reads": 0,
+    "output_cap_before_record": true,
+    "red": {
+      "failed": 1
+    }
+  },
+  "sha256": {
+    "src/quantbt/diagnostics/regime_opportunity.py": "ca97999de6718fec3eab928e41eaeb73351fba8d3a68af10a5e84220cc2cf2f6",
+    "tests/diagnostics/test_regime_opportunity.py": "5a355460fda26bd249f89b94153f69a16ece9bdf8baf9b6bfbfa11d95b40b394",
+    "upgrade/private/ri/RI-12/full-closure-p09/opportunity-report-byte-admission/admission.md": "5afcfc0f2ba43c8dd51e70fc2408044321aa6d3f821ad9e57c911f11dac29fa2",
+    "upgrade/private/ri/RI-12/full-closure-p09/opportunity-report-byte-admission/baseline-output.json": "dc2d6823a24eeb6af0a10ddb489cfefad58baafa45603837af36282f54a06162",
+    "upgrade/private/ri/RI-12/full-closure-p09/opportunity-report-byte-admission/green.log": "74f16b4395016620362e194fd363c5f37de960ef24cb86ef9aeb82cc260644de",
+    "upgrade/private/ri/RI-12/full-closure-p09/opportunity-report-byte-admission/green.rss": "a286b373dc8a08ac9100df3527d6d1268d4b57300a721fc10b6aaf049282ac7d",
+    "upgrade/private/ri/RI-12/full-closure-p09/opportunity-report-byte-admission/green.xml": "2a0babfa127c4d7934e17b5a7335b9a064b7c0670a40771e013947cf1b8d678a",
+    "upgrade/private/ri/RI-12/full-closure-p09/opportunity-report-byte-admission/red.log": "10323d348a945897b9b449c0175311875ea3cc7742bb7bbd70f3fed5cefe143c",
+    "upgrade/private/ri/RI-12/full-closure-p09/opportunity-report-byte-admission/red.xml": "b2402f01b0a245584e3530478bfdd6cecd9e02e01828e0f23e85a83f69dea66d"
+  },
+  "status": "LOCAL_SOURCE_PASS",
+  "worktrees": {
+    "oma": "8b9c541c535b09dc779c19891abfeac43d018f8c",
+    "q121": "5a850c09368c3005a6bad65a9d25866de9192b78",
+    "ri": "f6725fee2cba32cd8314969e1a1dcf62ece9bfa4"
+  }
+}

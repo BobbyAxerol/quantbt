@@ -1,0 +1,718 @@
+{
+  "alias_payload_reads": 0,
+  "budget": {
+    "free_inodes": 10000,
+    "reserve_bytes": 5368709120,
+    "retained_bytes": 524288,
+    "rss_bytes": 805306368,
+    "timeout_seconds": 90,
+    "workers": 1
+  },
+  "changed_paths": 3,
+  "cleanup": {
+    "after": {
+      "bytes": 13467320320,
+      "inodes": 5620240
+    },
+    "before": {
+      "bytes": 13467340800,
+      "inodes": 5620240
+    },
+    "scratch": 0,
+    "verified_pins": 130
+  },
+  "current_owner": "17e224fb9a26dc5a2b937bf34b985c00a5deb70c",
+  "distinct_expected_digests": 15927,
+  "events_on_known_gaps": 0,
+  "external_payload_reads": 0,
+  "holdout_looks": 0,
+  "index_paths": 543432,
+  "index_sha256": "8b4fbf20f71c1be7d395ca9af05cead1227acfcee6be277a92efd96e80dd389b",
+  "missing_paths": 15988,
+  "observed_q121": "17e224fb9a26dc5a2b937bf34b985c00a5deb70c",
+  "overlay_layer": {
+    "added": 113,
+    "changed": 20,
+    "commit": "17e224fb9a26dc5a2b937bf34b985c00a5deb70c",
+    "files": {
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/architecture.log": {
+        "after": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/baseline-scratch.json": {
+        "after": "5e665608ecbbae713cd037460859c111b8a4a257428143e3fbe4362cf40cc5dd",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/baseline.json": {
+        "after": "81b8cdbc664a11bc4e68de28880a80da4463e752d4ce7b3b33e8b60bed00d37d",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/baseline.log": {
+        "after": "1c60ebc56bb4f46a7bf9cbc2cdac0c138560fc177e1396b85730675b7b2c9e01",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/baseline.py": {
+        "after": "85ef1b7c7258726ef4e264c58371abbf76b37b01403646a562aa7280a29532df",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/build.py": {
+        "after": "51884133b2a0623412ad4e615c088ba93b485e2715bcf942725e6aaa74aa4a73",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/build_bound.py": {
+        "after": "64943d1364e2bb61b17e12afcb7b08a98f7a264c61bb250037f1dc44055cbeef",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/build_native.py": {
+        "after": "c3354547ed965ab0b2e5e6b2aa6224569ec594a2127cb77427915f68195ac5a7",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/cleanup.json": {
+        "after": "e77e8bd18aa5725d1d12bebd180aa33f6d0f70d548a17b930bc09788c35e1894",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/cold-capture-scratch.json": {
+        "after": "2ae4b2ca2e8a4197e4e334689da6518f455673eb8c57cfa61a911f98793f98d4",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/cold-capture.json": {
+        "after": "6fd04f9eb72b85a05bca7156a6339a9665b497db466f0dd096fe9bf3c060fd64",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/cold-capture.log": {
+        "after": "8f6fe07da902666a26241c9708268e0ce4e81817a25cc618b9c93b3fa6300a28",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/cold-mixed-scratch.json": {
+        "after": "a1feefd83e5748d7a6b04fed0d2ed1eeb5f7143929eb98224223fff02b2add88",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/cold-mixed.json": {
+        "after": "56b49b8b91b7531c7c1314b9d45b1713cd05815a5810eb7f0095c12e59ff0f3f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/cold-mixed.log": {
+        "after": "a2995614f44b69b9f4713a9c77945311c34ff4e38f376e3a685f335ee397394c",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/cold-restore-scratch.json": {
+        "after": "89831d83f56fcf609e37fa0401a5a8ee2a6a872a48cdf47bc37a13384d385e9b",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/cold-restore.json": {
+        "after": "09830af72bb9cc7f58310e15bdc7f377d87e9eae8e9cd99900d3b1e65fbbca7e",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/cold-restore.log": {
+        "after": "70ad3d217c0e322c3387ee10f217501d26d1bbc02e9d0ed727f096aa922d7bd4",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/cold.py": {
+        "after": "ac581c87b359f2a64029687179069a7e75750886d0839fe01d02a2264f12de9c",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/core-build.log": {
+        "after": "b602e652642ed687d60d43cedb4249783aa06248e45bde3e7c13c05f6fdabd01",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/direct-wheel-entry.json": {
+        "after": "59def1fd999d2192ff22e262ac6210ecbb621a8635193ea97b595514f01c54a7",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/direct-wheel-result.json": {
+        "after": "d52b2711d8554cdc283016e00ac60601f3ef05d991299db0888a690e04a2673b",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/direct-wheel-scratch.json": {
+        "after": "1faf6c744fb69d02135adbd36543ee61f07043c4213e6c9f4fbecd9f76c24ac8",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/direct-wheel-shard-0.log": {
+        "after": "eb5d839f47c262278d6a0d0ed1ba5e6101ede94f94f3d129b787681645dd3e88",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/direct-wheel-shard-1.log": {
+        "after": "abbd80f5df8ca4184c239dab4a0c38823790f0d8a22fa0fbd827bdcbcbcaabe1",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/direct-wheel-shard-2.log": {
+        "after": "d0420131b9a6f61a55906c85c03714cb54b6742e1f14bafb9af6af1ab4834706",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/direct-wheel.log": {
+        "after": "f7d7be1be1221e59be377ecac42746b8d8ac0bf261f7a9642b781f1b907b78eb",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/direct-wheel.xml": {
+        "after": "6ec172ec3e7df0daa58c42cb092e43c9836a2076dd9c73be1e1f63eebb19c606",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/document.py": {
+        "after": "0b754b08243ef03375f35d6b96aeb09775962870173ced864b294d74ed673b31",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/documentation.log": {
+        "after": "ca65673fe8e5ae9128f3a0a12340394b038214ee063c2dd91edfa61638439868",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/first-direct-wheel-entry.json": {
+        "after": "3689007a7aac10a79201906e2703d10b8a3a2f7f26efb697656b4782d796b6cc",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/first-green-freeze.json": {
+        "after": "94bd5d0414e93732ef795c297a01a65d4cc6f8d8dbee902ba3986ad4f0a15bf7",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/focused-final-entry.json": {
+        "after": "59def1fd999d2192ff22e262ac6210ecbb621a8635193ea97b595514f01c54a7",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/focused-final-result.json": {
+        "after": "d52b2711d8554cdc283016e00ac60601f3ef05d991299db0888a690e04a2673b",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/focused-final-scratch.json": {
+        "after": "a03e0d0b8b49999e9a52e5d915a28397f99e1e6989f322421606bbb03b9be6fd",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/focused-final.log": {
+        "after": "26e2e495cb10072da955344fbfefc557ed634005a76050728ae785a56dbbc36c",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/focused-final.xml": {
+        "after": "1945a859cacd4a00d84071b504f98defabf1b887f3d530b476038d06a8625478",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/focused-first-entry.json": {
+        "after": "3689007a7aac10a79201906e2703d10b8a3a2f7f26efb697656b4782d796b6cc",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/focused-first-result.json": {
+        "after": "cd7836da1921eeaafc2d93394de61882b39430c743c4c2b6cdb4917730e64e13",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/focused-first-scratch.json": {
+        "after": "7e0ca56ff575dff2e1319d83066bac2da39a0c4e47845b37ffef4d7be82dec1f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/focused-first.log": {
+        "after": "a8f22598d86fa28833f355e08115167fe30bbce3920f5933ac7084b7e3099388",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/focused-first.xml": {
+        "after": "1c55832a757827ab2468fef3f8c12479d572c6540dec5d684a691bb2650e7884",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/freeze.py": {
+        "after": "f7916a8c1c5bbd40d3b9ee59801b0385d3c50673200821b425cd9115c90c4db7",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/green-freeze.json": {
+        "after": "94bd5d0414e93732ef795c297a01a65d4cc6f8d8dbee902ba3986ad4f0a15bf7",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/installed-join.json": {
+        "after": "fdc5c74c9f9c7aad1a4f7a5c43f03595336c788a70fba76be443e9958b6df7bb",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/installed-join.log": {
+        "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/installed_join.py": {
+        "after": "fb96319c2a51a852711b3d9085d72d0e8ecc46c63cfe088b140c58784151ba1a",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/isolated-before-fill-and-amend-receipts-checkpoint.bin.gz": {
+        "after": "597934ab02c378023e3bddaed5ecca75ea13540bee667ecbb9e3c15ce0b5ad99",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/isolated-before-fill-and-amend-receipts-inputs.bin.gz": {
+        "after": "79217818378cb69f74e9953b3060a0fc89405f093bc25cf56f9b91a2d124f45e",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/native-scratch.json": {
+        "after": "e9af22a4c6a5b3969dddd92c744e8f78203c73188d76618860c8ebf96b969451",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/native75-build.log": {
+        "after": "af065eb40f283df1176e5968a4eea5cb8fbecf2e7c34a39b7e817dfd4cc6fea0",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/native75-wheel.json": {
+        "after": "b6d40a9fbb3bcbbb3aa302a81922e2da69f812fc20f3130f22fa0ed0298179c9",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/native75/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": {
+        "after": "8b343ccb7a0f8635f3c6b145e4649271b142d1ef7325727480227da57a388fc9",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/owned-plan.patch": {
+        "after": "3681d2c5b6d8637a5dd1f823d7f69f9019b97adca36e7e180536ecd37b7a2d99",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/pooled-before-amend-receipt-checkpoint.bin.gz": {
+        "after": "8d9fe7a84b7078678830e4ee61bfebcbbc113b8a0890054ce682e5fd89ed58bd",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/pooled-before-amend-receipt-inputs.bin.gz": {
+        "after": "585e3d5b0fcda70a68208899fb009b740ca4f624a600f726861a1331b2b2c84a",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/pooled-foreign-cash-pending-checkpoint.bin.gz": {
+        "after": "d54a6a4a26f85af55c042ef6e49a71b3026ae5a808694f55d4523336983a5eff",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/pooled-foreign-cash-pending-inputs.bin.gz": {
+        "after": "5560182efa36bee93e02382d595859e7be37f31f842526611acf050eb4d81283",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json": {
+        "after": "70ea66670d4253aefcc268abfe14b1362e6cddb2b76afdd129144f905a6759b6",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md": {
+        "after": "35a62d4a41a41c8b312250e419b90d17a76f15536e941a1d9b1dcb0568c11c66",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md": {
+        "after": "6d28405c7cc248baa0b37cbcc4b1363d6ccb237987b9e4c0aad70744692fa653",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md": {
+        "after": "993d6e49bd4ebae9a3e8631902a017b4c15385e659067587fc6667ddcf174aec",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": {
+        "after": "1e4f82ced9e09c13f13fb768019605285213407de494b07fd3a0e8fadc02de4e",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/docs/upgrades/q121-16/migration.md": {
+        "after": "586d64f439ff8c36cf37acd691913cd6f55e961949276b3a5abdc084421d36e1",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/rust/crates/quantbt-engine/src/account/carry/execution_clock.rs": {
+        "after": "a92a119a327eaf942dbd78dfa92fc1ddd2011fd05b3be350620054e9c4ceb7e6",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/rust/native_event/src/feedback_financial/stream.rs": {
+        "after": "6ef4bdad6e1f3f59aac2753256b02d259fdc821f63a8b5b22553c14e598f4eec",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/rust/native_event/src/financial_audit.rs": {
+        "after": "39b909da54b3717af4dbf89860273e2842ff97be40a28b7d94a1bf21f98124ee",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/rust/native_event/src/financial_audit_request.rs": {
+        "after": "a33daa828432dda854add464b30a32135dc4986a0540405f5fb1d6c35ff17243",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/rust/native_event/src/financial_audit_request_tests.rs": {
+        "after": "dbda00ccfc617357bb700945f5343b4f02898903c5375cfa0fc847295166d5d3",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/rust/native_event/src/financial_audit_tests.rs": {
+        "after": "5c828c4cdaf065431531d2b82f17cdfcf92e607d69913494b245a3116cd1b22f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/rust/native_event/src/financial_replay.rs": {
+        "after": "2c40a873c3edc01fff21c153b1c9274a02b68b9ad3ff3d4d057dc350ebaf9179",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/rust/native_event/src/financial_transport.rs": {
+        "after": "907f60b7bbfd4925b4ad5144a8ab68ab4926d37e789e8999c0a0da44a44da0d0",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/src/quantbt/core/financial_action_history.py": {
+        "after": "773e229a573a1c72501bd91fd56a3684a004bb471759e24f29ff7fbcdc8ed30a",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/src/quantbt/core/financial_action_plan.py": {
+        "after": "dcb07e3c29e70a518928c0d2555101aa309de662a7f14efe81eaf7e9e75d7cd8",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/src/quantbt/core/financial_action_receipts.py": {
+        "after": "c899101bf8157b1dd691a17363e767d5ba9058270e31adec0574f777f1ff129b",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/src/quantbt/core/financial_transport.py": {
+        "after": "22b6b5f4d286a3890c5340ad0d93328090f7c9d60dfcbb8d14ce1992f9797b6f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/tests/q12116/test_financial_action_funding.py": {
+        "after": "5b86bf6b89f86bfc81fb84967cae00b29a80d5d2fdcc62365bfd25af79748027",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/upgrade/implement.md": {
+        "after": "7c46037f126e116f0e786f7b87440fd0a341d451e6a72c4217b58e4eded81119",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": {
+        "after": "869b78fc7129acf87598fa8174b1ba653b5c72a606d73e5e8de7916bb6a526e3",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/artifacts-core/quantbt_engine-1.2.1.tar.gz": {
+        "after": "0befd2d6439d81d044f012359553f585c077f6d6be453c95428e956b89568f4e",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": {
+        "after": "869b78fc7129acf87598fa8174b1ba653b5c72a606d73e5e8de7916bb6a526e3",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-artifacts.json": {
+        "after": "dc5c87b40c4a1e7b2cf5b9809c3c54441bfdff6d190539a315386f2bb0c3fe8f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-build-dependencies.json": {
+        "after": "12dbb764c80a7f0d83bee6feba633677927ab80d3572a4f6a39ef8a2674d43f6",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-build-intent.json": {
+        "after": "28e35240707911705014f2730b9e6c5f80b4bdd723b8ce972c17759c91531273",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-build-logs/sdist-intent.json": {
+        "after": "7e7a7aa6377f24822d33223748c32578f4c2bc9831913e228431a71e2df890bd",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-build-logs/sdist-result.json": {
+        "after": "d4a51e65bca6c6b67bc67af2106877774c535f8bf274351d2b609db4d3c8376d",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-build-logs/sdist.stderr.log": {
+        "after": "481ddf36a13d0129805ba5c3cc6f7988c3742364238b1c0b562bca532bc16e3d",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-build-logs/sdist.stdout.log": {
+        "after": "a0c33522a334b3ad20950b4553e627dda40149a11d676211e456c3ba504adf7f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-build-logs/wheel-from-sdist-intent.json": {
+        "after": "9c5b2f5e95232b4e7e0b7362ed9713af0118a6e72b724706088c159caacec43f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-build-logs/wheel-from-sdist-result.json": {
+        "after": "901bc5e130ea6ae2b2f18f114ae1531ba124a84020490ada9ba78a1a768ebcd3",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-build-logs/wheel-from-sdist.stderr.log": {
+        "after": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-build-logs/wheel-from-sdist.stdout.log": {
+        "after": "569747dd88e79125ca752c22d0f7da98b5cbfe355af542d6673aaef33baf2fd2",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-build-logs/wheel-intent.json": {
+        "after": "3f509c746958ca87ef43bd5612fb70875b833df29ad4fda2acec72cb9f101391",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-build-logs/wheel-result.json": {
+        "after": "c1061c6bb0611078e03ee5f98104e638eab65c4b40922ade97775c0ada30b6d9",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-build-logs/wheel.stderr.log": {
+        "after": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-build-logs/wheel.stdout.log": {
+        "after": "ed0c4c2f5dcfb4cc0bd9ae5251707be17ad371ca10a396196ba73e51c5cc1861",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-source-freeze.json": {
+        "after": "18d817ee7c4d4b6f2badc68a11fd769995c746f787c284749760880975a88a04",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/publish.py": {
+        "after": "9c9115d5912e9cbf86e7459b87733d7d5845bb90e818b1a1aa36b1b1ba7150af",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/qualified-result.json": {
+        "after": "702c24f0e12ca96d079d07db3a2d7b7bd9ff5a02f35301fbb4eb7a6d54044fa2",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/regressions.txt": {
+        "after": "bb5c8708d67877faba2ce1159f0d4bfe5dd9e3cfd23320b99c9370af5dc87f90",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/roster.json": {
+        "after": "bace0e30a4dca066a2e26d42ce0c1d560ec68a137cd79a69d9da8c1ae19fdc51",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/run.py": {
+        "after": "c53556704bc630b10bc18e6ebf2f648f08a351faffcb7d4b95ffd342d45dcdb6",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/rust-result.json": {
+        "after": "1e25c7fa48b90cc4af4d4e95a6ce6b0bda1db9bc4b39ac96096a15e9f0e08db3",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/rust-scratch.json": {
+        "after": "92109aefe5b58bbd4aa347713401790e6d05e2decebb7894f56ed2af019760a8",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/rust.log": {
+        "after": "85d22175e6fe2ddfadb91356e1ebc83250af770bd32cf4a9b90f88191f70287a",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/rust_tests.py": {
+        "after": "b185689f988e2b05ea3a2fbc31fe565840a4252a71561a232e5969932a7376b4",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/temporary-core-cleanup.json": {
+        "after": "0c13d159456ea15cfe81cbc58632fa43904335d3c73c3d462b299eb9d0c1da7e",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/test_financial_action_funding-first.txt": {
+        "after": "5b86bf6b89f86bfc81fb84967cae00b29a80d5d2fdcc62365bfd25af79748027",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/test_modeled_physical_action_receipts-first.txt": {
+        "after": "7701c8f7a12cafd1671da3f055f1fbe8b9ce9c56d8e54bd1d79224575cb783eb",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/verify.py": {
+        "after": "a61a993f1ec8e4830f8516ea6c92014e2d9a20ceb1fa677bb9284f6d6b0404b9",
+        "before": null
+      },
+      "docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json": {
+        "after": "bb370d7fae705fd67bbf62dbf07495cf6a0ae518567ba08b4cdd1e2971a4e8a6",
+        "before": "70ea66670d4253aefcc268abfe14b1362e6cddb2b76afdd129144f905a6759b6"
+      },
+      "docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md": {
+        "after": "b1ac4fa23dc27983c3315e081bc44865839ebea5671666f7091d8537e76e9772",
+        "before": "35a62d4a41a41c8b312250e419b90d17a76f15536e941a1d9b1dcb0568c11c66"
+      },
+      "docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md": {
+        "after": "6eb54dae7609bcd570245f42cc255b59b17282a119d594820e827f0fb938d0bd",
+        "before": "6d28405c7cc248baa0b37cbcc4b1363d6ccb237987b9e4c0aad70744692fa653"
+      },
+      "docs/upgrades/q121-16/MODELED_PHYSICAL_ACTION_RECEIPTS_REPORT.md": {
+        "after": "ebf09adfaecd36bf27976a827a6da8bb5bea3235713d91f11014091337ffa40f",
+        "before": null
+      },
+      "docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md": {
+        "after": "d7c34ec1bb2cde5855a03f8de49a2303148733bd52e7d2e0a550db770a0d1540",
+        "before": "993d6e49bd4ebae9a3e8631902a017b4c15385e659067587fc6667ddcf174aec"
+      },
+      "docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": {
+        "after": "c6cd0b331213885efdd5e4f4b52b5f4e6d924e9dfc7dbc5d8926db4cefe58269",
+        "before": "1e4f82ced9e09c13f13fb768019605285213407de494b07fd3a0e8fadc02de4e"
+      },
+      "docs/upgrades/q121-16/migration.md": {
+        "after": "4540563e88013c5cecd0e8eab748d1fc24ede6ba537e795514f355baea94bfed",
+        "before": "586d64f439ff8c36cf37acd691913cd6f55e961949276b3a5abdc084421d36e1"
+      },
+      "docs/upgrades/q121-16/modeled_physical_action_receipts_result.json": {
+        "after": "702c24f0e12ca96d079d07db3a2d7b7bd9ff5a02f35301fbb4eb7a6d54044fa2",
+        "before": null
+      },
+      "rust/crates/quantbt-engine/src/account/carry/execution_clock.rs": {
+        "after": "54c4a3ba3550a3c4e991caa0ed169a0c33150de9dec682cc62be5a46bdfec7ea",
+        "before": "a92a119a327eaf942dbd78dfa92fc1ddd2011fd05b3be350620054e9c4ceb7e6"
+      },
+      "rust/native_event/src/feedback_financial/stream.rs": {
+        "after": "2fcc6f159e9b9dfb570328364b655f1c48b969d810af8b957b4a57e2249ab251",
+        "before": "6ef4bdad6e1f3f59aac2753256b02d259fdc821f63a8b5b22553c14e598f4eec"
+      },
+      "rust/native_event/src/financial_audit.rs": {
+        "after": "ffaa13107d6e84083892247bde2ea0ff4087d9635a4e58425f46c6fd8d5492a6",
+        "before": "39b909da54b3717af4dbf89860273e2842ff97be40a28b7d94a1bf21f98124ee"
+      },
+      "rust/native_event/src/financial_audit_request.rs": {
+        "after": "b178eae4a115a2cbbc9ca3c5302f7823ddba8b16baf2de509880d8cd687e501c",
+        "before": "a33daa828432dda854add464b30a32135dc4986a0540405f5fb1d6c35ff17243"
+      },
+      "rust/native_event/src/financial_audit_request_tests.rs": {
+        "after": "0047430d2cfe4bab0fc1eaa1dd6aa3b01a1f4c358d18c2d475d2fa359347c576",
+        "before": "dbda00ccfc617357bb700945f5343b4f02898903c5375cfa0fc847295166d5d3"
+      },
+      "rust/native_event/src/financial_audit_tests.rs": {
+        "after": "bd916332a67e3f3bcfea2719866ba29a64e36ecd0dbd0a946e8f719499114b74",
+        "before": "5c828c4cdaf065431531d2b82f17cdfcf92e607d69913494b245a3116cd1b22f"
+      },
+      "rust/native_event/src/financial_replay.rs": {
+        "after": "70db3adcf4507e2a7ba9e8360821e45daed4a8704300fc2c2591974bbfc1276a",
+        "before": "2c40a873c3edc01fff21c153b1c9274a02b68b9ad3ff3d4d057dc350ebaf9179"
+      },
+      "rust/native_event/src/financial_transport.rs": {
+        "after": "ff11121c89090f8dd41fb7d068905f6e0886f726b3412691122aa617938211de",
+        "before": "907f60b7bbfd4925b4ad5144a8ab68ab4926d37e789e8999c0a0da44a44da0d0"
+      },
+      "src/quantbt/core/financial_action_history.py": {
+        "after": "1a6868330111b3f397b96b394212a4367c07a18acde610845651d843b45f73bc",
+        "before": "773e229a573a1c72501bd91fd56a3684a004bb471759e24f29ff7fbcdc8ed30a"
+      },
+      "src/quantbt/core/financial_action_plan.py": {
+        "after": "a1942e00b0505afe203a11b56f9b763463d62a555926641d48b9230d964f9910",
+        "before": "dcb07e3c29e70a518928c0d2555101aa309de662a7f14efe81eaf7e9e75d7cd8"
+      },
+      "src/quantbt/core/financial_action_receipts.py": {
+        "after": "868fa476c88aef252798a2fab8b2da25342b8428a65718e8d708bd1e0127945f",
+        "before": "c899101bf8157b1dd691a17363e767d5ba9058270e31adec0574f777f1ff129b"
+      },
+      "src/quantbt/core/financial_transport.py": {
+        "after": "1075183024eb7e0117941aa479e1a79b30782f84b78a198fdea1851a1a26b4ee",
+        "before": "22b6b5f4d286a3890c5340ad0d93328090f7c9d60dfcbb8d14ce1992f9797b6f"
+      },
+      "tests/q12116/test_financial_action_funding.py": {
+        "after": "8fca71ffade8e2a09dad2a13c7849c1b8738205566df300ffbcd4440c5b897ae",
+        "before": "5b86bf6b89f86bfc81fb84967cae00b29a80d5d2fdcc62365bfd25af79748027"
+      },
+      "tests/q12116/test_modeled_physical_action_receipts.py": {
+        "after": "49d9fab998a52df88df1f6e083438f3591c46e9d230caef91289f745bb431a7e",
+        "before": null
+      },
+      "upgrade/implement.md": {
+        "after": "acdcd79fee74946e8428d0c2029ee63bb7d0763f99c0035770d2b30749f86122",
+        "before": "82af2aefa5c4934bee6adf55441f1d6b373f38dc562eecc2ede4ea18cf5fb6fc"
+      }
+    },
+    "kind": "OWNER_RETAINED_PUBLICATION_AND_OWNED_PLAN",
+    "removed": 0
+  },
+  "owner_sealed_retained_entries": 132,
+  "owner_wide_index_open": true,
+  "owner_wide_index_through": "0019d3d6c7cd5f858a13958c89cd5259a2b1a8fa",
+  "pins": {
+    ".maturin/q121-16-8/attempt-002/detached-completed-correction-124/publication-delta.json": "3269efe48fe3ecf64536504ec104a48c8823f2ffffef6ea6e2d6bc0ba10efd06",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/architecture.log": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/baseline-scratch.json": "5e665608ecbbae713cd037460859c111b8a4a257428143e3fbe4362cf40cc5dd",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/baseline.json": "81b8cdbc664a11bc4e68de28880a80da4463e752d4ce7b3b33e8b60bed00d37d",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/baseline.log": "1c60ebc56bb4f46a7bf9cbc2cdac0c138560fc177e1396b85730675b7b2c9e01",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/baseline.py": "85ef1b7c7258726ef4e264c58371abbf76b37b01403646a562aa7280a29532df",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/build.py": "51884133b2a0623412ad4e615c088ba93b485e2715bcf942725e6aaa74aa4a73",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/build_bound.py": "64943d1364e2bb61b17e12afcb7b08a98f7a264c61bb250037f1dc44055cbeef",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/build_native.py": "c3354547ed965ab0b2e5e6b2aa6224569ec594a2127cb77427915f68195ac5a7",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/cleanup.json": "e77e8bd18aa5725d1d12bebd180aa33f6d0f70d548a17b930bc09788c35e1894",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/cold-capture-scratch.json": "2ae4b2ca2e8a4197e4e334689da6518f455673eb8c57cfa61a911f98793f98d4",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/cold-capture.json": "6fd04f9eb72b85a05bca7156a6339a9665b497db466f0dd096fe9bf3c060fd64",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/cold-capture.log": "8f6fe07da902666a26241c9708268e0ce4e81817a25cc618b9c93b3fa6300a28",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/cold-mixed-scratch.json": "a1feefd83e5748d7a6b04fed0d2ed1eeb5f7143929eb98224223fff02b2add88",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/cold-mixed.json": "56b49b8b91b7531c7c1314b9d45b1713cd05815a5810eb7f0095c12e59ff0f3f",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/cold-mixed.log": "a2995614f44b69b9f4713a9c77945311c34ff4e38f376e3a685f335ee397394c",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/cold-restore-scratch.json": "89831d83f56fcf609e37fa0401a5a8ee2a6a872a48cdf47bc37a13384d385e9b",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/cold-restore.json": "09830af72bb9cc7f58310e15bdc7f377d87e9eae8e9cd99900d3b1e65fbbca7e",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/cold-restore.log": "70ad3d217c0e322c3387ee10f217501d26d1bbc02e9d0ed727f096aa922d7bd4",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/cold.py": "ac581c87b359f2a64029687179069a7e75750886d0839fe01d02a2264f12de9c",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/core-build.log": "b602e652642ed687d60d43cedb4249783aa06248e45bde3e7c13c05f6fdabd01",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/direct-wheel-entry.json": "59def1fd999d2192ff22e262ac6210ecbb621a8635193ea97b595514f01c54a7",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/direct-wheel-result.json": "d52b2711d8554cdc283016e00ac60601f3ef05d991299db0888a690e04a2673b",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/direct-wheel-scratch.json": "1faf6c744fb69d02135adbd36543ee61f07043c4213e6c9f4fbecd9f76c24ac8",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/direct-wheel-shard-0.log": "eb5d839f47c262278d6a0d0ed1ba5e6101ede94f94f3d129b787681645dd3e88",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/direct-wheel-shard-1.log": "abbd80f5df8ca4184c239dab4a0c38823790f0d8a22fa0fbd827bdcbcbcaabe1",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/direct-wheel-shard-2.log": "d0420131b9a6f61a55906c85c03714cb54b6742e1f14bafb9af6af1ab4834706",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/direct-wheel.log": "f7d7be1be1221e59be377ecac42746b8d8ac0bf261f7a9642b781f1b907b78eb",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/direct-wheel.xml": "6ec172ec3e7df0daa58c42cb092e43c9836a2076dd9c73be1e1f63eebb19c606",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/document.py": "0b754b08243ef03375f35d6b96aeb09775962870173ced864b294d74ed673b31",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/documentation.log": "ca65673fe8e5ae9128f3a0a12340394b038214ee063c2dd91edfa61638439868",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/exit-custody.json": "9716fa24dc0558da4774b8e9ed2355f817d6573a99ea09671f3bfdeed2d48656",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/first-direct-wheel-entry.json": "3689007a7aac10a79201906e2703d10b8a3a2f7f26efb697656b4782d796b6cc",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/first-green-freeze.json": "94bd5d0414e93732ef795c297a01a65d4cc6f8d8dbee902ba3986ad4f0a15bf7",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/focused-final-entry.json": "59def1fd999d2192ff22e262ac6210ecbb621a8635193ea97b595514f01c54a7",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/focused-final-result.json": "d52b2711d8554cdc283016e00ac60601f3ef05d991299db0888a690e04a2673b",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/focused-final-scratch.json": "a03e0d0b8b49999e9a52e5d915a28397f99e1e6989f322421606bbb03b9be6fd",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/focused-final.log": "26e2e495cb10072da955344fbfefc557ed634005a76050728ae785a56dbbc36c",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/focused-final.xml": "1945a859cacd4a00d84071b504f98defabf1b887f3d530b476038d06a8625478",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/focused-first-entry.json": "3689007a7aac10a79201906e2703d10b8a3a2f7f26efb697656b4782d796b6cc",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/focused-first-result.json": "cd7836da1921eeaafc2d93394de61882b39430c743c4c2b6cdb4917730e64e13",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/focused-first-scratch.json": "7e0ca56ff575dff2e1319d83066bac2da39a0c4e47845b37ffef4d7be82dec1f",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/focused-first.log": "a8f22598d86fa28833f355e08115167fe30bbce3920f5933ac7084b7e3099388",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/focused-first.xml": "1c55832a757827ab2468fef3f8c12479d572c6540dec5d684a691bb2650e7884",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/freeze.py": "f7916a8c1c5bbd40d3b9ee59801b0385d3c50673200821b425cd9115c90c4db7",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/green-freeze.json": "94bd5d0414e93732ef795c297a01a65d4cc6f8d8dbee902ba3986ad4f0a15bf7",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/installed-join.json": "fdc5c74c9f9c7aad1a4f7a5c43f03595336c788a70fba76be443e9958b6df7bb",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/installed-join.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/installed_join.py": "fb96319c2a51a852711b3d9085d72d0e8ecc46c63cfe088b140c58784151ba1a",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/isolated-before-fill-and-amend-receipts-checkpoint.bin.gz": "597934ab02c378023e3bddaed5ecca75ea13540bee667ecbb9e3c15ce0b5ad99",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/isolated-before-fill-and-amend-receipts-inputs.bin.gz": "79217818378cb69f74e9953b3060a0fc89405f093bc25cf56f9b91a2d124f45e",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/native-scratch.json": "e9af22a4c6a5b3969dddd92c744e8f78203c73188d76618860c8ebf96b969451",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/native75-build.log": "af065eb40f283df1176e5968a4eea5cb8fbecf2e7c34a39b7e817dfd4cc6fea0",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/native75-wheel.json": "b6d40a9fbb3bcbbb3aa302a81922e2da69f812fc20f3130f22fa0ed0298179c9",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/native75/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "8b343ccb7a0f8635f3c6b145e4649271b142d1ef7325727480227da57a388fc9",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/owned-plan.patch": "3681d2c5b6d8637a5dd1f823d7f69f9019b97adca36e7e180536ecd37b7a2d99",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/pooled-before-amend-receipt-checkpoint.bin.gz": "8d9fe7a84b7078678830e4ee61bfebcbbc113b8a0890054ce682e5fd89ed58bd",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/pooled-before-amend-receipt-inputs.bin.gz": "585e3d5b0fcda70a68208899fb009b740ca4f624a600f726861a1331b2b2c84a",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/pooled-foreign-cash-pending-checkpoint.bin.gz": "d54a6a4a26f85af55c042ef6e49a71b3026ae5a808694f55d4523336983a5eff",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/pooled-foreign-cash-pending-inputs.bin.gz": "5560182efa36bee93e02382d595859e7be37f31f842526611acf050eb4d81283",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json": "70ea66670d4253aefcc268abfe14b1362e6cddb2b76afdd129144f905a6759b6",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md": "35a62d4a41a41c8b312250e419b90d17a76f15536e941a1d9b1dcb0568c11c66",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md": "6d28405c7cc248baa0b37cbcc4b1363d6ccb237987b9e4c0aad70744692fa653",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md": "993d6e49bd4ebae9a3e8631902a017b4c15385e659067587fc6667ddcf174aec",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": "1e4f82ced9e09c13f13fb768019605285213407de494b07fd3a0e8fadc02de4e",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/docs/upgrades/q121-16/migration.md": "586d64f439ff8c36cf37acd691913cd6f55e961949276b3a5abdc084421d36e1",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/rust/crates/quantbt-engine/src/account/carry/execution_clock.rs": "a92a119a327eaf942dbd78dfa92fc1ddd2011fd05b3be350620054e9c4ceb7e6",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/rust/native_event/src/feedback_financial/stream.rs": "6ef4bdad6e1f3f59aac2753256b02d259fdc821f63a8b5b22553c14e598f4eec",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/rust/native_event/src/financial_audit.rs": "39b909da54b3717af4dbf89860273e2842ff97be40a28b7d94a1bf21f98124ee",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/rust/native_event/src/financial_audit_request.rs": "a33daa828432dda854add464b30a32135dc4986a0540405f5fb1d6c35ff17243",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/rust/native_event/src/financial_audit_request_tests.rs": "dbda00ccfc617357bb700945f5343b4f02898903c5375cfa0fc847295166d5d3",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/rust/native_event/src/financial_audit_tests.rs": "5c828c4cdaf065431531d2b82f17cdfcf92e607d69913494b245a3116cd1b22f",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/rust/native_event/src/financial_replay.rs": "2c40a873c3edc01fff21c153b1c9274a02b68b9ad3ff3d4d057dc350ebaf9179",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/rust/native_event/src/financial_transport.rs": "907f60b7bbfd4925b4ad5144a8ab68ab4926d37e789e8999c0a0da44a44da0d0",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/src/quantbt/core/financial_action_history.py": "773e229a573a1c72501bd91fd56a3684a004bb471759e24f29ff7fbcdc8ed30a",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/src/quantbt/core/financial_action_plan.py": "dcb07e3c29e70a518928c0d2555101aa309de662a7f14efe81eaf7e9e75d7cd8",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/src/quantbt/core/financial_action_receipts.py": "c899101bf8157b1dd691a17363e767d5ba9058270e31adec0574f777f1ff129b",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/src/quantbt/core/financial_transport.py": "22b6b5f4d286a3890c5340ad0d93328090f7c9d60dfcbb8d14ce1992f9797b6f",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/tests/q12116/test_financial_action_funding.py": "5b86bf6b89f86bfc81fb84967cae00b29a80d5d2fdcc62365bfd25af79748027",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/preimages/upgrade/implement.md": "7c46037f126e116f0e786f7b87440fd0a341d451e6a72c4217b58e4eded81119",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "869b78fc7129acf87598fa8174b1ba653b5c72a606d73e5e8de7916bb6a526e3",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/artifacts-core/quantbt_engine-1.2.1.tar.gz": "0befd2d6439d81d044f012359553f585c077f6d6be453c95428e956b89568f4e",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "869b78fc7129acf87598fa8174b1ba653b5c72a606d73e5e8de7916bb6a526e3",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-artifacts.json": "dc5c87b40c4a1e7b2cf5b9809c3c54441bfdff6d190539a315386f2bb0c3fe8f",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-build-dependencies.json": "12dbb764c80a7f0d83bee6feba633677927ab80d3572a4f6a39ef8a2674d43f6",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-build-intent.json": "28e35240707911705014f2730b9e6c5f80b4bdd723b8ce972c17759c91531273",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-build-logs/sdist-intent.json": "7e7a7aa6377f24822d33223748c32578f4c2bc9831913e228431a71e2df890bd",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-build-logs/sdist-result.json": "d4a51e65bca6c6b67bc67af2106877774c535f8bf274351d2b609db4d3c8376d",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-build-logs/sdist.stderr.log": "481ddf36a13d0129805ba5c3cc6f7988c3742364238b1c0b562bca532bc16e3d",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-build-logs/sdist.stdout.log": "a0c33522a334b3ad20950b4553e627dda40149a11d676211e456c3ba504adf7f",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-build-logs/wheel-from-sdist-intent.json": "9c5b2f5e95232b4e7e0b7362ed9713af0118a6e72b724706088c159caacec43f",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-build-logs/wheel-from-sdist-result.json": "901bc5e130ea6ae2b2f18f114ae1531ba124a84020490ada9ba78a1a768ebcd3",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-build-logs/wheel-from-sdist.stderr.log": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-build-logs/wheel-from-sdist.stdout.log": "569747dd88e79125ca752c22d0f7da98b5cbfe355af542d6673aaef33baf2fd2",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-build-logs/wheel-intent.json": "3f509c746958ca87ef43bd5612fb70875b833df29ad4fda2acec72cb9f101391",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-build-logs/wheel-result.json": "c1061c6bb0611078e03ee5f98104e638eab65c4b40922ade97775c0ada30b6d9",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-build-logs/wheel.stderr.log": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-build-logs/wheel.stdout.log": "ed0c4c2f5dcfb4cc0bd9ae5251707be17ad371ca10a396196ba73e51c5cc1861",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/producer-final-compat/core-source-freeze.json": "18d817ee7c4d4b6f2badc68a11fd769995c746f787c284749760880975a88a04",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/publish.py": "9c9115d5912e9cbf86e7459b87733d7d5845bb90e818b1a1aa36b1b1ba7150af",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/qualified-result.json": "702c24f0e12ca96d079d07db3a2d7b7bd9ff5a02f35301fbb4eb7a6d54044fa2",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/regressions.txt": "bb5c8708d67877faba2ce1159f0d4bfe5dd9e3cfd23320b99c9370af5dc87f90",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/roster.json": "bace0e30a4dca066a2e26d42ce0c1d560ec68a137cd79a69d9da8c1ae19fdc51",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/run.py": "c53556704bc630b10bc18e6ebf2f648f08a351faffcb7d4b95ffd342d45dcdb6",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/rust-result.json": "1e25c7fa48b90cc4af4d4e95a6ce6b0bda1db9bc4b39ac96096a15e9f0e08db3",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/rust-scratch.json": "92109aefe5b58bbd4aa347713401790e6d05e2decebb7894f56ed2af019760a8",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/rust.log": "85d22175e6fe2ddfadb91356e1ebc83250af770bd32cf4a9b90f88191f70287a",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/rust_tests.py": "b185689f988e2b05ea3a2fbc31fe565840a4252a71561a232e5969932a7376b4",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/temporary-core-cleanup.json": "0c13d159456ea15cfe81cbc58632fa43904335d3c73c3d462b299eb9d0c1da7e",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/test_financial_action_funding-first.txt": "5b86bf6b89f86bfc81fb84967cae00b29a80d5d2fdcc62365bfd25af79748027",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/test_modeled_physical_action_receipts-first.txt": "7701c8f7a12cafd1671da3f055f1fbe8b9ce9c56d8e54bd1d79224575cb783eb",
+    ".maturin/q121-16-8/attempt-002/modeled-physical-action-receipts-133/verify.py": "a61a993f1ec8e4830f8516ea6c92014e2d9a20ceb1fa677bb9284f6d6b0404b9",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-1.json.gz": "79b48cb8169ba9e4fb35ef2154cc25256ea586c3dcfd0be51a2aefc8f7b1d4b6",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-2.json.gz": "fd8fac11259f1a2b4aa115f0212ddbf207f6b13033e916b8fa12754ff3817050",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-confirmation-protocol.json": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-physical-action-receipts-133.json": "d078ba987db5bd02c2c3b4c01900864b43f1a4920ed4b5ee12ed44d199782e98",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-124.json": "ee22be566f5839b0ca1002ad2adc54c914cbfa0b9da2f4ca22f4b13cc0f7e074",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-125.json": "312a223a3608e76e3e278a7d78f59794be0d2ba6780858ce98d302fa4307e0d0",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-126.json": "501d9e0d1cb5b68dea09cdeefabd66741156560fe9a3b06ac37444eeaa650479",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-127.json": "c7bfa32fa954fd63616053173556acd8e225014d52734d802177a05c94a2d0f4",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-128.json": "3199346531cf3b9090b4d7b6aad3490d97bd09fb8b7ad40c3817bd54957790a6",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-129.json": "ffd0443638b4b3f0790a8c8594746afb74dbb0b4fb2a255771450724420d078a",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-130.json": "8b0167d1295754e4f447ffc44249496845f89a786796cbefe387c67a0dfc5173",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-131.json": "891e0b024b08c4bbdee292aa1dec951e6e7aba531b3cdb2b08b6bc0ff018cd4e",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-132.json": "ba73fbc360ba5b78d0c8c88e1b13506aec4c4fadbcc4b6dc4311f3b057c2f0cd",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-modeled-amend-business-ack-132.json": "4e2c1c0fcb9ffc844ae7c064763db86c0e9d2ba341d4d156cac30b8a315c0a85",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-next-local-p10-acceptance-custody.json": "6a45e42414305c7bc41082c9359fdb5d1842598092fbe7cdadbf1656b5f69d23",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-retained-projection-133/admission.md": "9e5863be27e44b3c3270f5709e2f360305a5330ad050b9b76c88c85863e6470b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-retained-projection-133/preflight.json": "054e49dfba0b0f79d957fabe77c9cf45759a03ab7c9b2fd26f1b8d76415da1db",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-retained-projection-133/verify.py": "6d96195789bf159aea5fbefa959abd85865e065381f0abe8762c740eb1918a22"
+  },
+  "preceding_index_paths": 543319,
+  "preceding_index_sha256": "ecc89fc9be019d35de04c20c759d94dc8db9957856dbec435448487632fd8dbb",
+  "previous_reader_candidate": "c386fd1416c43077709354139e771b3ea09a75a0",
+  "previous_reader_cases": 281,
+  "repository_metadata_aliases": 0,
+  "ri": "519d6a3f640421f3d6d6842a47c9d822962980f9",
+  "starting_owner": "130087e76c53e982961832c9b7590c7a3ac7714b",
+  "status": "SCOPED_RI_CUSTODY_PROJECTION_OWNER_WIDE_INDEX_OPEN",
+  "verified_expected_sha256": 15991
+}

@@ -1,0 +1,229 @@
+{
+  "affected_ri_consumer": {
+    "path": "src/quantbt/diagnostics/regime_native_lifecycle.py",
+    "symbol": "produce_completed_outcomes"
+  },
+  "cleanup": {
+    "after": {
+      "bytes": 13368033280,
+      "inodes": 5638524
+    },
+    "before": {
+      "bytes": 13368119296,
+      "inodes": 5638524
+    },
+    "hashes_checked_twice": 103,
+    "peak_rss_bytes": 435953664,
+    "scratch": 0
+  },
+  "commit": "1bbbcbf0af94724f31919729f4d8bb5d8840b7e6",
+  "common_base": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+  "core": {
+    "sdist": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/outcome-scope-cash-105/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "7cd0e016ad851b74abc5c94727d8022e6586ee8c96656d7460028960c4b918c2"
+    },
+    "sdist-wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/outcome-scope-cash-105/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "0eec653c051b5c35cbbaff87a69e499b5773765217c026151c9be2649a528a65"
+    },
+    "wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/outcome-scope-cash-105/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "0eec653c051b5c35cbbaff87a69e499b5773765217c026151c9be2649a528a65"
+    }
+  },
+  "custody_paths": 540005,
+  "funded_literal_control": {
+    "closes": 1,
+    "exact_boundary_baseline": 999.97,
+    "first_later_baseline": 999.8,
+    "import_ns": 15,
+    "net_pnl": 19.75,
+    "prior_exact_boundary_baseline": 999.8
+  },
+  "git_only_pins": {
+    "upgrade/implement.md": "a31391711904b8070bcea55cc252f810f7c267f886b18bd5a455139caf3e23fa"
+  },
+  "merge": {
+    "consumer_campaign_payload_preserved": true,
+    "files": [
+      "upgrade/implement.md",
+      "src/quantbt/metrics/reporting/ledger.py"
+    ],
+    "ledger_sha256": "1da5097eed5d82ca9bdeb05c1ba02ca279c6c37477963a503afab1af5e1ae89a",
+    "producer_arithmetic_preserved": true
+  },
+  "native_control": {
+    "exact_boundary_baseline": 1000,
+    "exact_boundary_closed_count": 2,
+    "first_later_baseline": 1010,
+    "first_later_closed_count": 1,
+    "import_ns": 2,
+    "imported_available": 1010,
+    "independent_explicit_scopes": "available",
+    "opening_available": 1000,
+    "prior_exact_boundary_baseline": 1010,
+    "terminal_available": 1000,
+    "zero_default_exact_scope": "unavailable"
+  },
+  "native_identity": {
+    "elf_sha256": "ddf8f2faecada9c4eab33a1b7da1e21751d7c4a03d8a9637f45db1f86f619850",
+    "wheel_sha256": "c24f499909a50d1c7ee910a3bfacc5c6e5014468dfb72db8ca307a68ffba9f64"
+  },
+  "new_financial_executions": 0,
+  "opportunities_native": "ddf8f2faecada9c4eab33a1b7da1e21751d7c4a03d8a9637f45db1f86f619850",
+  "original_gap_counts": {
+    "EXTERNAL_CHANGED": 3,
+    "MISSING": 15988
+  },
+  "owner_cleanup": {
+    "duplicate_blocks": 2363392,
+    "free_after": 13385519104,
+    "free_before": 13383155712,
+    "hashes_verified_twice": 1381,
+    "host_processes_checked": 175,
+    "observed_delta": 2363392,
+    "scratch_paths": [
+      "/dev/shm/quantbt-outcome105-gtnnmxq3",
+      "/dev/shm/quantbt-outcome105-tlscnk99",
+      "/dev/shm/quantbt-outcome105-2puldizn",
+      "/dev/shm/quantbt-outcome105-l765ehth",
+      "/dev/shm/quantbt-outcome105-11ydzmi9",
+      "/dev/shm/quantbt-outcome105-znxhk0vj",
+      "/dev/shm/quantbt-outcome105-core-m39hbxe0"
+    ],
+    "scratch_remaining_bytes": 0,
+    "status": "PASS"
+  },
+  "parent": "7b10c5e7f53a310a03cda75bb2426636f1d6ebed",
+  "pins": {
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/publication-delta.json": "b52dec34652e3429c65a6c6f0c3b9e0f4505de83ede710d437a96515814c3765",
+    ".maturin/q121-16-8/attempt-002/modeled-opportunity-eligibility-103/native39-wheel.json": "18b83ef0be84c4104d2bf2fda6efb235cbddd8959c7e55e317084f1108c5713a",
+    ".maturin/q121-16-8/attempt-002/modeled-opportunity-eligibility-103/native39/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "c24f499909a50d1c7ee910a3bfacc5c6e5014468dfb72db8ca307a68ffba9f64",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-1.json.gz": "79b48cb8169ba9e4fb35ef2154cc25256ea586c3dcfd0be51a2aefc8f7b1d4b6",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-2.json.gz": "fd8fac11259f1a2b4aa115f0212ddbf207f6b13033e916b8fa12754ff3817050",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/admission.json": "3888bd1f577ee876de01a41a760fe0a8a01e9c613a9d83593a62fcc7736701f2",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/architecture.log": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/build.log": "32df010a15ff75b9f21cdbecf1311db9906600f1b591e14fed294e3d460c4ec0",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/build.py": "00b8c7f937bb3cba51202bb23fd2dad710c2b23ac29a4165bde1108cdc35ebc1",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/build_bound.py": "3f8dfbb6f024fad6d14f03dfa51334015cac253c513d0d0218fbb680446bbe5b",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/cleanup.json": "528bf6458bfc29d62bf1cf4ca87e9f40225b369fc6c91e07b7b04e05ca94bebd",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/direct-wheel-entry.json": "1d2d57eb6d9c3394d064c76741765422f9393ba9671ff096e5773d1d8617bbce",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/direct-wheel-result.json": "3b71be210043a051f1d7b2bc19a02df93f91ea1a4839b78e272f727c3b75c27e",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/direct-wheel-scratch.json": "88b1f786df69ebaa700315f850e4bdb61bcc1f9d4aaf93b7d6ec077f34f36666",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/direct-wheel.log": "1223c700aeafa29a810ea9fc46fc2c40cb237361cfc83c3461e1b50785253fd4",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/direct-wheel.xml": "a15f62d5375572dee5360ce4a93602d55818fcaf40555c57e956b2b7c1b1d9ac",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/documentation.log": "ca65673fe8e5ae9128f3a0a12340394b038214ee063c2dd91edfa61638439868",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/exit-custody.json": "cf20dde86729a128e0282a06692cfb8fa52c09bfd21122bf43ac440ba037e613",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/final-validation.json": "00acb6b0ea7f80026d4a92edd460356c4f1c882886c106be5b4b33051e403e5e",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/green-entry.json": "1d2d57eb6d9c3394d064c76741765422f9393ba9671ff096e5773d1d8617bbce",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/green-freeze.json": "e9eca7df6e02ed9d9c97728d6f301b3d65f3e484f1bada292aaa4fca11d6b71e",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/green-result.json": "3b71be210043a051f1d7b2bc19a02df93f91ea1a4839b78e272f727c3b75c27e",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/green-scratch.json": "0f2accc061235b8bf9bf9c2d2ae0824c271513be0aba4db8ef11f3c4ecb29a6f",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/green.log": "fac07ec3b30d9855ae8e73efa23a142f9e7cba204bde3785291e6990f62cfcf7",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/green.xml": "de3162c9fad34d55d303e6154d868706c3ee911d7352272bf37a1e8bf3cd2d21",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json": "84b7d3fd7534f0397291d6ee9151b288b70ff26be9b9238f51880da7269c690a",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md": "bd148948610d4248ae5c72c1025a388aa19154e6c4c0913f60bdebd527e21b16",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/preimages/docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md": "171347351fc7142100a8455054111e4f3a0a2b0768017283039fff56d5500f08",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/preimages/docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md": "b22eefc15b8f3e99f8bdd0cdbfa5edaee01386ea2f0a9f536789b0c85af5e2ed",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/preimages/docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": "3c90806f754f6bf2cd8a7d196f7e866802a42f4d34d8ee95d4a2b9a5ba3faed6",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/preimages/docs/upgrades/q121-16/migration.md": "58f0a0cfcc6c31c8b5eb447bdd99304c37690f4be0d740ea85d9ad1c04cea6c2",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/preimages/src/quantbt/core/executed_outcomes.py": "232eef28c2e5bccb881107c9a2fc1201476336b432f50f64f12a3a1c21dbdd86",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/preimages/src/quantbt/core/financial_outcome_history.py": "984b3889705279a67b22643c0ed12806ad9e321b84fc80d1041b37e0693a1471",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/preimages/src/quantbt/core/financial_outcome_history_v2.py": "7cf1b656da3d498c5ddcbe290f923d8c4fcfc6071552f092443e7c41509aced0",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/preimages/src/quantbt/core/financial_outcome_scope.py": "0d56e780c58335b129599b18e7bbd6dbc77dc4f529b0bc28009668253337bf85",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/preimages/tests/q12116/test_financial_funded_order_history.py": "1a19e8d509c9fd3274292d969d493c15ea74f322dee4b17fb0562896bf26dc12",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/preimages/upgrade/implement.md": "139575cc86d4184cb0cc34f02a3a86af5d18b0ee360941fb731fb1c3e8322395",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "0eec653c051b5c35cbbaff87a69e499b5773765217c026151c9be2649a528a65",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz": "7cd0e016ad851b74abc5c94727d8022e6586ee8c96656d7460028960c4b918c2",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "0eec653c051b5c35cbbaff87a69e499b5773765217c026151c9be2649a528a65",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/producer/core-artifacts.json": "cf268bee0c23a6494bbf2d32b039d0294123ff6252de5e694e9e5e0e639c225a",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/producer/core-build-dependencies.json": "1134d2fb6f3fd56c181534c342f28d7b796c38fae12bf0ba27506df1fe7728d0",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/producer/core-build-intent.json": "28e35240707911705014f2730b9e6c5f80b4bdd723b8ce972c17759c91531273",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/producer/core-build-logs/sdist-intent.json": "cc02d849bee362d5ddc78a9fbdab2b64a8ce2cd0ccb4c80c160bf2c7e493e39d",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/producer/core-build-logs/sdist-result.json": "50d11fcc0a310ed345a4c5ce3c773fe7daa2764a724bea370ba9488e40518e17",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/producer/core-build-logs/sdist.stderr.log": "481ddf36a13d0129805ba5c3cc6f7988c3742364238b1c0b562bca532bc16e3d",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/producer/core-build-logs/sdist.stdout.log": "9b65b5843626626e3a1ea340ee6157110bab2a9e2d4b5aad68ea8c2ae5d7fc77",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/producer/core-build-logs/wheel-from-sdist-intent.json": "b04c56c18faf09d5ee5c34e9abb701c8785f6f69473fbac57876ae3f34c47029",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/producer/core-build-logs/wheel-from-sdist-result.json": "8bc9bf541f3559e0792a28165baf00fa055c38077e40dd708fe6c6c3d0640c18",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/producer/core-build-logs/wheel-from-sdist.stderr.log": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/producer/core-build-logs/wheel-from-sdist.stdout.log": "ad58d7a50926310436e0931b6060759bc3c5a86f9b0b7813514cc19a28cb06e1",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/producer/core-build-logs/wheel-intent.json": "78d5390b8cda87a2e4d8cdf7de2b5666160ed8abf673d24e37d2cea7cbc92bf1",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/producer/core-build-logs/wheel-result.json": "6c930fe7c0bbea0d87487883f3a6675baf8e14a52e00cf9a5a846946252f18bf",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/producer/core-build-logs/wheel.stderr.log": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/producer/core-build-logs/wheel.stdout.log": "f32344f6744ceb0e820dde5001ac0da6423aaf7a69e8e896738299cc18f1b679",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/producer/core-source-freeze.json": "720dc905ae971441130f13a6a811a9cf8912c906a88f39e9feaa3ac241d470ac",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/publication-delta.json": "674eb6f4e1c4912ea246064abf5ab7d7f38929b0a080b93617881c1606ede713",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/publish.py": "e41e086e0afbc86ceda4ab109f66326530b5e077ecfdfccf5086641feaeb29b8",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/qualified-result.json": "59c202bd1b6ddfac17ba19fa63ede15aafdea04c102c97a0024f50b7e0e0bcbf",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/red-bound-entry.json": "912b5117d52df4208355bbdadd39e47b7590df2c11feb79d094205b9a835373f",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/red-bound-result.json": "57e909136395441ed5bb00a19240ea76ad019f7c43fdbf505432d770ceb436f2",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/red-bound-scratch.json": "fcf5d52ed6f142880fc02bd6ac370b12b98a32141b61fa02fc7194c41d1b415f",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/red-bound.log": "0613b62455a33d7cd8e3409f0b21b86e73e3f79559f90eb225f17fd57fb7a1a3",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/red-bound.xml": "509b25f177c68854ddac7da951a37654ac69cf13d801998b72158c628fe0400f",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/red-entry.json": "f4908258dea57132c907f92b7887e97bd5f8eafd8646a07b485c2baa6b4b8bc6",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/red-result.json": "57e909136395441ed5bb00a19240ea76ad019f7c43fdbf505432d770ceb436f2",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/red-scratch.json": "7191451a63fcf8ac9861c63b63e43aef8e98b815bf8a33a7a5c0dc5ae6c00e74",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/red-v2-entry.json": "c565b5520b15c4de9b5fe44c624a9aae8d6fea51bc801396f73c2d495dec7935",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/red-v2-result.json": "57e909136395441ed5bb00a19240ea76ad019f7c43fdbf505432d770ceb436f2",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/red-v2-scratch.json": "bda8c6e82526aec559929378b701fa7721998219e7be56967f317fde849edf5c",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/red-v2.log": "c30f5b240fec6aa7a14940967f10b10418b4f7b4f4e3408308b678534a87d347",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/red-v2.xml": "b6de85f7699f5eb3bdcd8c6ce5c589c08bc09de1a2510f5b2e0c0832e1573e98",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/red.log": "cd13b920fd499523527f8bff4ff417e7e499913660f78770ed209b43cdf592bc",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/red.xml": "63ac2b8fe5e9176e3f4576ff7cf59e68cbce1d92527c206a6b455c1409cdcfec",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/run.py": "5c570c45fdbf5a662b57bf257100616bcc62c3d7f3ea5efa9c1313d9b60ccddc",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/sdist-wheel-entry.json": "1d2d57eb6d9c3394d064c76741765422f9393ba9671ff096e5773d1d8617bbce",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/sdist-wheel-result.json": "3b71be210043a051f1d7b2bc19a02df93f91ea1a4839b78e272f727c3b75c27e",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/sdist-wheel-scratch.json": "a152b75aa90916587f732e2c9542a1d617402de4b1b116f6ed6981f8fb8a3c0c",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/sdist-wheel.log": "981e62765be3a31bf8e056ab0233ed995da90abac65993ddd75b372e5b92b2a9",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/sdist-wheel.xml": "f1330bf6d15df41780ede66be4c8601ce39e6db886401ce1954d63cd410884a0",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/staged-plan.patch": "04534c44a3c545a1b375a19b87e669f47154b97dc11de6f68c400da69147f1aa",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/temporary-core-cleanup.json": "1d5e18f1b2aeb7753df3ff7fd4792b4efef96d309750d9ecf5fb063bddb48d55",
+    ".maturin/q121-16-8/attempt-002/outcome-scope-cash-105/verify.py": "5b20687085154f8c063f65d58633e07c277e646588141fd19f95fd0b5fab6184",
+    "docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json": "b4cc9a0914a9bc50977d8a66391ec84219aa649bec98adc60af8c519109bd3b9",
+    "docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md": "1b8526a3ea00af5937a13812ef30518c81cd47d6f4de53b807d1e59320a9b91f",
+    "docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md": "16fdaceb0754c65472f70131fc48e4feefe8cb6605ffdced574a4358e353b788",
+    "docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md": "fcca6ef45305e451c2187eb3c065b4e3a0aa5cbe1a510494b0e23319634d75d5",
+    "docs/upgrades/q121-16/OUTCOME_SCOPE_CASH_BOUNDARY_REPORT.md": "9d2d0b9322f741834962a3f46e83e454dbf3847e56de8c0561aecc8b6ad4c3ed",
+    "docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": "6ba168bd908b081afc1737c210d4229861f43986185ebf62b91f7c6832684e48",
+    "docs/upgrades/q121-16/migration.md": "81a3eb630ffdd7dd7a18dccc07826380f70eb7efa664f9169bb6ca8673ed6a65",
+    "docs/upgrades/q121-16/outcome_scope_cash_boundary_result.json": "59c202bd1b6ddfac17ba19fa63ede15aafdea04c102c97a0024f50b7e0e0bcbf",
+    "src/quantbt/core/executed_outcomes.py": "7e86ee7c366bffe4a584e059854e8ab954f5d0c049e4089d8147fbb369615424",
+    "src/quantbt/core/financial_outcome_history.py": "48cc1e0f6fb16a53969607c96349594d05356907e847bb4b0e47aa04ff665439",
+    "src/quantbt/core/financial_outcome_history_v2.py": "8a3ebdb830d56d14dafe21c0ee5136a795557dcc28e66d85f657340421531f88",
+    "src/quantbt/core/financial_outcome_scope.py": "982707ee99c8d48218551806bc2cff61adb0a21f1bf7e99d1a717d7db975d83e",
+    "tests/q12116/test_financial_funded_order_history.py": "4a35b0f00aa3f0de7a8b088e63debd8efd6bc23ba2f61433c3e20b10468917ea",
+    "tests/q12116/test_financial_outcome_scope_boundary.py": "b22d09dfe1ce70c0802c08f35b029eb0719270451c05aed1166cf1112adb32e1",
+    "upgrade/implement.md": "f1b3e1953399497dd904cdab45428c0a8fb60dec5838f5ef5ec637214597831b",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-ledger-signed-pnl-104.json": "5e057b83362ef437dfd392b2ace124dc692d37bb937d075301892b267f999366",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-opportunity-103.json": "c6b410d7bc6c81ddacd24f50251af7802b926973cf6a9fde0f15b6b220174b2d",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-next-local-p10-acceptance-custody.json": "6a45e42414305c7bc41082c9359fdb5d1842598092fbe7cdadbf1656b5f69d23",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/handoff-outcome-scope-cash-105/admission.md": "f6c651e0fb4a943d116b7eefd3e4cfd5cb70e181345244b3be175fe6da991e6a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/handoff-outcome-scope-cash-105/verify.py": "fcb7b261613e18c9c1c06db05404b5d65f4c682a86974ec6399ca62e1921b4e6"
+  },
+  "publication_events": {
+    "added": 79,
+    "changed": 12,
+    "removed": 0
+  },
+  "q121_at_exit": "1bbbcbf0af94724f31919729f4d8bb5d8840b7e6",
+  "red": {
+    "failed": 5,
+    "passed": 3
+  },
+  "ri": "d3ceb9944cb41b062fba7587b2f8aa5cc086e11f",
+  "rust_source": [],
+  "source": [
+    "src/quantbt/core/executed_outcomes.py",
+    "src/quantbt/core/financial_outcome_history.py",
+    "src/quantbt/core/financial_outcome_history_v2.py",
+    "src/quantbt/core/financial_outcome_scope.py"
+  ],
+  "status": "LOCAL_PRODUCER_HANDOFF_AUTHENTICATED",
+  "tests": {
+    "direct-wheel": 271,
+    "green": 271,
+    "sdist-wheel": 271
+  },
+  "verification_log_sha256": "b25bddd645724ee0db56c7c95e9f76b0e3fe13bbc8462f65db59984b9a5d83c7"
+}

@@ -1,0 +1,395 @@
+{
+  "cleanup": {
+    "observed_tmpfs_reclaimed": 158670848,
+    "scratch": 0
+  },
+  "composed_install_baseline": "fd155c42abd78b26f9c5183680a3e6c5e74eb0a9",
+  "correction_cases": 12,
+  "independent_reads": 0,
+  "native_promotion": false,
+  "new_financial_runs": 0,
+  "new_restores": 0,
+  "q121_base": "66e1ba2fd420bf0b89cc5de5d57a9c40f5351b6e",
+  "refusals": {
+    "component": 16,
+    "mapping": 16,
+    "product": 16,
+    "typed": 16
+  },
+  "retained_pins": {
+    ".maturin/q121-16-8/attempt-002/product-order-expiry-115/native52/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "db9c899bc34830e6695fe51c4c227094575cc3c0d6d81287185fe51c93edf4de",
+    ".maturin/q121-16-8/attempt-002/recorded-correction-batch-114/native51/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "29563d143caf07fafc2ae8a08a05b432113ed4625487deb595ca813de1199423",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-product-order-expiry-115.json": "523ee929ab92ccf29e2f549b946b95749935a6e441ab470acb23713d36b767ed",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-correction-batch-114.json": "74a2b8887d50e495cc7fb4d51b19396597d3da8265dcc64fcba374b514426a53",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-expiry-115.json": "ef28c5a144d3774e60bb42501c0d1da4bd6578baf7bf0beaf44680521d5e4e41",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-123-static-expiry-115/retained-control/synchronization.json": "6b745883a94b1c82ed5c92c733a5be56caffee245731c3bfc99098065f2467c5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-123-static-expiry-115/verified.json": "97b7521f0ba250267e3ef6344f64787c25f1d3186fc096dcb4ec17c65b2ca8cb",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl": "af9f8f7b09393e7b0fa596e5274ba3142db05ea3eb5832c4e78298afe5310099",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": "af9f8f7b09393e7b0fa596e5274ba3142db05ea3eb5832c4e78298afe5310099",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/retained-control/direct.json": "fa29229fb018db1281c1715dc936fc7991a338b8f37954792e556eebdaa478fd",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-125-wheels-expiry-115/retained-control/rebuilt.json": "078611848570fa674a42ef20cdd9b46439fb5107502df3d3e4dc397ded6fa14e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-127-ingress-expiry-115/admission.json": "7f7c80d5b7b999ef14ebb6101ede57a7d9c21ca7031d4506dc5bf53b78b2c049",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-127-ingress-expiry-115/expiry_ingress.py": "8ddfa1e672d7841f3074a10b80c3951f1af7d627b4a516a6608de18d08a00e2e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-127-ingress-expiry-115/journal.jsonl": "4420bfaee56b036efe8ac7b9ff755ec4188b56d5c93210a2f8f0e7c95732ba23",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-127-ingress-expiry-115/logs/direct-current.log": "4ca6482fded2fb4e15ba91d1f87633f54bc4d040196fb605421092b57deb498b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-127-ingress-expiry-115/retained-control/mount.log": "811663e5d88dd2fb4211dc64cb21b7fef29d897d94b9af4b01ff7529cf486687",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-128-ingress-expiry-115/admission.json": "4f8fbc04ae8078ba7940de1a44fc543fdcb50538f27cd6abdf81a97431e319f0",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-128-ingress-expiry-115/expiry_ingress.py": "6fffbd97c91998c1f6fec041c3d1ebb59079d2006629c8c740c86a6cfaa0b072",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-128-ingress-expiry-115/journal.jsonl": "d15dfc48fde0c1ac073f8b96df4aea58cb4cfd8dd019a210ee54ee11e7dbde02",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-128-ingress-expiry-115/logs/direct-current.log": "bcd8859ff57f447741045d967211adef2a30e8abd840d745cfa0cef3ef1cea10",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-128-ingress-expiry-115/retained-control/mount.log": "c665565648d097ba97b97adad889ea2ab5f35ed5977f0a5fab14d4c35e566c60",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/journal.jsonl": "96f58ab2c19a18534f5fa15ec825be4d27872b1e130e0372f3810c2d9c3d4bcd",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/logs/direct-current.log": "90d869a4d119317802a86a123c7f74e7890e3fc4b7b7910e0d96b7d94de58f10",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/logs/direct-predecessor.log": "436a85b324ad39636f7aab839375af6bceec2da499e75b82cd871c08fd4fa4bc",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/logs/rebuilt-current.log": "174b869bb5b2eec7c0e3c93ff759b11099e25fc2e2f303b182482585182c2a5b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/logs/rebuilt-predecessor.log": "8f44a4e510f07d6fdbb404b418d7287bc05a699bb0e8da2d0da83f39b9496e73",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/retained-control/direct-current.json": "0b1ab69456792b3bac2ff0db70e4fbf5b2f4c3290508356c518518185baff322",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/retained-control/direct-predecessor.json": "6c068d8a768a405704c8fbcc0b0fc4b502a251f1ef33e18b5e331b523a808e9d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/retained-control/rebuilt-current.json": "962fe780bd487998393a56be5da9adc8462445914562e6c47c20be136888dc75",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-129-ingress-expiry-proof-115/retained-control/rebuilt-predecessor.json": "93744758a58f003b6509762cf729accd10d8f768bd9e371c218aea16e012d7be",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-130-producer-guard-proof-115/admission.json": "70ab5aa67c7dcbee6fadd59fabb571207fd27da5165dfdb8cae958f154bd733c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-130-producer-guard-proof-115/admission.md": "509f5ec8799a87e0d6a4fa0d95c143b49692e3cd978aa6eed72d147a13a79141",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-130-producer-guard-proof-115/journal.jsonl": "653cd7b3f639fa953f6c0cdbd33237ada669beef8f6352ceadb84c952716e1de",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-130-producer-guard-proof-115/logs/direct-current.log": "ebea856b3df37fa70b1837d900059a9fa3e2f64c9089fbddb3beff4ce7bde5bf",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-130-producer-guard-proof-115/logs/direct-predecessor.log": "6213a9a8a70cf8102d9b94185a95523531960424f07c26e289a418e76c627ce1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-130-producer-guard-proof-115/logs/rebuilt-current.log": "2e33f41ba77c0c3c04126cfad826c83a55b6096fc343e09b0f56e57a6a2f70d4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-130-producer-guard-proof-115/logs/rebuilt-predecessor.log": "4fa8063af81eb8c323dfeb2b678760c1034db390649bb6ab96b9245ee4940e88",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-130-producer-guard-proof-115/producer-proof-financial-replay.py": "0c3ff3ecff547d3f1c8b6513d15947fa596ab4fff5bcb895c4dc6534014e1f3d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-130-producer-guard-proof-115/producer-proof.patch": "7f27c4d2cb6664a7cbcd73f2a20eea19c24014ac330f4aa1d31b51e284b14615",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-130-producer-guard-proof-115/retained-control/cleanup-direct-current.json": "6c012c82fd2aef5ca01022e8fcc3691d9c98b7ca5f94801b39e193bff7088af0",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-130-producer-guard-proof-115/retained-control/cleanup-direct-predecessor.json": "1034a4816987a6c45c9f6b0da562ed8ffa042930e237b5d475140c1170035d36",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-130-producer-guard-proof-115/retained-control/cleanup-rebuilt-current.json": "5df26b690d7c97055a8c732b77b9d317abf32623a778c21a52266923d14d5e46",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-130-producer-guard-proof-115/retained-control/cleanup-rebuilt-predecessor.json": "976935c40aab76f9463ca6242837e97b2c25256270e5aa9f546e7ae043980ce3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-130-producer-guard-proof-115/retained-control/direct-current.json": "5bdaaa05397efdf4e994d51e3e146797a340d0060b7b78bcca12ab2d782002c5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-130-producer-guard-proof-115/retained-control/direct-predecessor.json": "fe516cc661b181dab9804612f0449f0d95d28ce690b65a08929ddb11100bf978",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-130-producer-guard-proof-115/retained-control/rebuilt-current.json": "13851d395b2c8d1cbe51d4deea95e52e781295bac30ebea3d39f27ea8e1375dd",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-130-producer-guard-proof-115/retained-control/rebuilt-predecessor.json": "951b76a6ddd5161f728284dfe6f3ebb6ed03d52f633411b1a3ce069029582667",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-130-producer-guard-proof-115/verify.py": "f5bd7afc74fc047f9d6617cdffb303b85d7aec4dadd6cc0cff4aa21ae3d06d11"
+  },
+  "roles": {
+    "direct-current": {
+      "authority_refusals": {
+        "isolated/without_bundle": {
+          "component": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "mapping": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "product": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "typed": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          }
+        },
+        "isolated/without_plan": {
+          "component": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "mapping": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "product": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "typed": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          }
+        },
+        "pooled-cross/without_bundle": {
+          "component": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "mapping": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "product": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "typed": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          }
+        },
+        "pooled-cross/without_plan": {
+          "component": {
+            "message": "cross gross order margin requires live V2 ordinary or depth orders",
+            "status": "REFUSED"
+          },
+          "mapping": {
+            "message": "cross gross order margin requires live V2 ordinary or depth orders",
+            "status": "REFUSED"
+          },
+          "product": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "typed": {
+            "message": "cross gross order margin requires live V2 ordinary or depth orders",
+            "status": "REFUSED"
+          }
+        }
+      },
+      "installed_native_elf_sha256": "2d06a4187b6a237b1b4f0cc60cf5c41f615bf405fdaf31594509293061f6fe3b",
+      "retired_tmpfs_bytes": 39690240,
+      "unchanged_positive_and_compatibility_controls": true
+    },
+    "direct-predecessor": {
+      "authority_refusals": {
+        "isolated/without_bundle": {
+          "component": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "mapping": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "product": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "typed": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          }
+        },
+        "isolated/without_plan": {
+          "component": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "mapping": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "product": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "typed": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          }
+        },
+        "pooled-cross/without_bundle": {
+          "component": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "mapping": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "product": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "typed": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          }
+        },
+        "pooled-cross/without_plan": {
+          "component": {
+            "message": "cross gross order margin requires live V2 ordinary or depth orders",
+            "status": "REFUSED"
+          },
+          "mapping": {
+            "message": "cross gross order margin requires live V2 ordinary or depth orders",
+            "status": "REFUSED"
+          },
+          "product": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "typed": {
+            "message": "cross gross order margin requires live V2 ordinary or depth orders",
+            "status": "REFUSED"
+          }
+        }
+      },
+      "installed_native_elf_sha256": "68391e3bc388758c9b107cb38a960cba95f339000bc52dc0534e0edf41dbba3f",
+      "retired_tmpfs_bytes": 39645184,
+      "unchanged_positive_and_compatibility_controls": true
+    },
+    "rebuilt-current": {
+      "authority_refusals": {
+        "isolated/without_bundle": {
+          "component": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "mapping": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "product": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "typed": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          }
+        },
+        "isolated/without_plan": {
+          "component": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "mapping": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "product": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "typed": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          }
+        },
+        "pooled-cross/without_bundle": {
+          "component": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "mapping": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "product": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "typed": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          }
+        },
+        "pooled-cross/without_plan": {
+          "component": {
+            "message": "cross gross order margin requires live V2 ordinary or depth orders",
+            "status": "REFUSED"
+          },
+          "mapping": {
+            "message": "cross gross order margin requires live V2 ordinary or depth orders",
+            "status": "REFUSED"
+          },
+          "product": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "typed": {
+            "message": "cross gross order margin requires live V2 ordinary or depth orders",
+            "status": "REFUSED"
+          }
+        }
+      },
+      "installed_native_elf_sha256": "2d06a4187b6a237b1b4f0cc60cf5c41f615bf405fdaf31594509293061f6fe3b",
+      "retired_tmpfs_bytes": 39690240,
+      "unchanged_positive_and_compatibility_controls": true
+    },
+    "rebuilt-predecessor": {
+      "authority_refusals": {
+        "isolated/without_bundle": {
+          "component": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "mapping": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "product": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "typed": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          }
+        },
+        "isolated/without_plan": {
+          "component": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "mapping": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "product": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "typed": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          }
+        },
+        "pooled-cross/without_bundle": {
+          "component": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "mapping": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "product": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "typed": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          }
+        },
+        "pooled-cross/without_plan": {
+          "component": {
+            "message": "cross gross order margin requires live V2 ordinary or depth orders",
+            "status": "REFUSED"
+          },
+          "mapping": {
+            "message": "cross gross order margin requires live V2 ordinary or depth orders",
+            "status": "REFUSED"
+          },
+          "product": {
+            "message": "product expiry retirement requires recorded gross order risk authority",
+            "status": "REFUSED"
+          },
+          "typed": {
+            "message": "cross gross order margin requires live V2 ordinary or depth orders",
+            "status": "REFUSED"
+          }
+        }
+      },
+      "installed_native_elf_sha256": "68391e3bc388758c9b107cb38a960cba95f339000bc52dc0534e0edf41dbba3f",
+      "retired_tmpfs_bytes": 39645184,
+      "unchanged_positive_and_compatibility_controls": true
+    }
+  },
+  "source_intervention": {
+    "after": "0c3ff3ecff547d3f1c8b6513d15947fa596ab4fff5bcb895c4dc6534014e1f3d",
+    "base": "66e1ba2fd420bf0b89cc5de5d57a9c40f5351b6e",
+    "before": "a0265848ee9f3467b973ca3a13cd988f0dd13ffaac54148f2f266233e005076c",
+    "module": "src/quantbt/core/financial_replay.py",
+    "patch_sha256": "7f27c4d2cb6664a7cbcd73f2a20eea19c24014ac330f4aa1d31b51e284b14615"
+  },
+  "status": "PRIVATE_INSTALL_COPY_PROOF_Q121_SOURCE_OWNER_PENDING"
+}

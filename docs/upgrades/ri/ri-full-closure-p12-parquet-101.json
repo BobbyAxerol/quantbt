@@ -1,0 +1,179 @@
+{
+  "candidate": "d8d4532f30a862700f685e3b01d9718de8cfd07f",
+  "cleanup": {
+    "sdist-wheel": {
+      "checked_host_processes": 173,
+      "reclaimed_tmpfs_bytes": 13516800,
+      "remaining": [
+        "numba-cache",
+        "site-pyarrow"
+      ],
+      "removed": [
+        "site-sdist-wheel",
+        "pytest-parquet-sdist-wheel"
+      ],
+      "role": "sdist-wheel",
+      "verified_hashes": 46
+    },
+    "source": {
+      "checked_host_processes": 171,
+      "reclaimed_tmpfs_bytes": 14827520,
+      "remaining": [
+        "numba-cache",
+        "site-pyarrow"
+      ],
+      "removed": [
+        "parquet-source",
+        "parquet-objects",
+        "pytest-parquet-source"
+      ],
+      "role": "source",
+      "verified_hashes": 32
+    },
+    "terminal": {
+      "checked_host_processes": 173,
+      "reclaimed_tmpfs_bytes": 158724096,
+      "remaining": [],
+      "removed": [
+        "site-pyarrow",
+        "numba-cache"
+      ],
+      "role": "terminal",
+      "verified_hashes": 47
+    },
+    "wheel": {
+      "checked_host_processes": 171,
+      "reclaimed_tmpfs_bytes": 13516800,
+      "remaining": [
+        "numba-cache",
+        "site-pyarrow"
+      ],
+      "removed": [
+        "site-wheel",
+        "pytest-parquet-wheel"
+      ],
+      "role": "wheel",
+      "verified_hashes": 39
+    }
+  },
+  "cold_restore_executions": 0,
+  "financial_replay_executions": 0,
+  "holdout_looks": 0,
+  "peak_observed_scratch_bytes": 173551616,
+  "pyarrow": {
+    "extracted_bytes": 157105921,
+    "runtime_libraries": {
+      "pyarrow/_acero.cpython-312-x86_64-linux-gnu.so": "0e07eceefd7d772149041f325c2dca1409c3d1f37631e96eabdb40492a516ae0",
+      "pyarrow/_azurefs.cpython-312-x86_64-linux-gnu.so": "64ff91ac9f90ac61680018618f94c92428b47101538454873618f2ecb164b973",
+      "pyarrow/_compute.cpython-312-x86_64-linux-gnu.so": "db6b06f655e6151214ef4d55b5adcd5effc2f5fb07f0cbf810ff0e93fdb44feb",
+      "pyarrow/_csv.cpython-312-x86_64-linux-gnu.so": "b0b16d0dcbc5f117d867e2c481c6718c251a88472b4c46d8e5d034826b028777",
+      "pyarrow/_dataset.cpython-312-x86_64-linux-gnu.so": "1a61e7755c3180bc094d2b2080c1878c5b2ece38e090d2e0fe36eed66044de91",
+      "pyarrow/_dataset_orc.cpython-312-x86_64-linux-gnu.so": "c703c011b8ea3c1bda4d84f78c4baa4cbefbfc5cb532f92444a1eba94458fd8f",
+      "pyarrow/_dataset_parquet.cpython-312-x86_64-linux-gnu.so": "8da1f634d3a4dd7066cb97e0d60f100c34e2def6450e1276e6050378ef4022f4",
+      "pyarrow/_dataset_parquet_encryption.cpython-312-x86_64-linux-gnu.so": "0302555266826b5405a96a3a9216fc3cc5e23390634cc2408d5cd4384c81462c",
+      "pyarrow/_fs.cpython-312-x86_64-linux-gnu.so": "38ae1212ce5e3e43c2eaa43f0982ecab35e3cad35257a01fef6ee2e0513d40c9",
+      "pyarrow/_gcsfs.cpython-312-x86_64-linux-gnu.so": "3112bb436349b4d30b00ae751f85938c3061f9f87c965f7bed91cb44a7771040",
+      "pyarrow/_hdfs.cpython-312-x86_64-linux-gnu.so": "36fa0b8220561df73d52486c4872cf66f295a45b1c305a383ceffe8092bd444f",
+      "pyarrow/_json.cpython-312-x86_64-linux-gnu.so": "2c337723d61d4c80c68605a545c19dca678fe62790fc5a6063e02b90da2c9caf",
+      "pyarrow/_parquet.cpython-312-x86_64-linux-gnu.so": "8071919c4897c9e57b3174d3a73c70af247be0512646458a014ee862e11c15a8",
+      "pyarrow/_parquet_encryption.cpython-312-x86_64-linux-gnu.so": "bc3163bdc7828ffee1b97f297a2128f7c491224c92ca2770b77337007505744b",
+      "pyarrow/_s3fs.cpython-312-x86_64-linux-gnu.so": "9cfef6e80365f45c84b15780a94955909b3654b2b996bcf8b73bc318b7ed4666",
+      "pyarrow/_substrait.cpython-312-x86_64-linux-gnu.so": "dc758483201b7442d58cdbc1410dea9d73ae21d9fa8b6237f4f92bceb11a2876",
+      "pyarrow/lib.cpython-312-x86_64-linux-gnu.so": "241953167c6c05c2cb6875f552ef8f8526ede8d0d27f210441f5d8123129bd48",
+      "pyarrow/libarrow.so.2500": "fbcf7ea2e8a31eb429bd0fa9d62b980412f3822ed449f1cd15cd63ed56c0aa81",
+      "pyarrow/libarrow_acero.so.2500": "350b806d802990801d179cc381cfc80b130ae781747a1e02f29c1e332937a068",
+      "pyarrow/libarrow_compute.so.2500": "847cd8c8aaa9c77ee5984891589ba13e80933bd8668b06d3bf3c06872f260e7e",
+      "pyarrow/libarrow_dataset.so.2500": "c87f0bcd32eb9423829dbbe5e1ed6651f7bccec3dcfbbd5ea8a589f06e2cd134",
+      "pyarrow/libarrow_python.so.2500": "f4356b003e49f8060f011cb4fb180c177bf1d0cd749088ab601dd017b2e8bb4c",
+      "pyarrow/libarrow_python_parquet_encryption.so.2500": "d72cdfb03dbfcb9e2b94aa973db93ece9ae09ec1436ea35cfdc41b488e328726",
+      "pyarrow/libarrow_substrait.so.2500": "fabc59b7aa3c9be2b9d51ad7cb42568ee6ec11caf38f2f350921b9bb73f450a0",
+      "pyarrow/libparquet.so.2500": "5ced45a4a4e7ed023ca70cf4b2544f82afe4b0fcf3da90b5f65b0916a00f99c5"
+    },
+    "verified_members": 753,
+    "version": "25.0.0",
+    "wheel_sha256": "5d1dbf24e151042f2fa3c129563f65d66674128868496fb008c4272b16bdf778"
+  },
+  "retained_pins": {
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/admission.json": "987545279c26ce4984ee8b122111ee89eaf17d2366925014ca2043aae70df0f8",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/admission.md": "67434f16cc3fba0f9405f4a5e8ffb1d5f2351bcfd6571031d04e36b91ef97332",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/execute.sh": "f9e0340ccb320d290a50c2b15c38fd75e02e1363cf99c19b71f116923f06e31d",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/exit-audit-initial.log": "2e2b3e375a9d048fa229a75895c6e40b4064414826b218576255c162176c9f61",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/exit-audit.py": "6dc175d8feaff8655049ed93eceb730605226bf041fb89af459a8ab8a9e65671",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/install.py": "9ae010f81c64cc66c26ee3ddc2c19485fbb508d550696b73eb0fe6eda8963992",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/journal.jsonl": "5a72e67c8059a4cb21b6270049f88dff5e66a4cad14ac47c548a8ced45d2ce5e",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/logs/install-sdist-wheel.log": "6cb29e85929d1ebe041bbc11c8f94d39c4f91056ca74421c95777eb676bf192e",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/logs/install-wheel.log": "1a579cd80d397999f43a72daa5c7b788f5154b888ce026ec8c09496b9d77eb9a",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/logs/parquet-restore-source.log": "8e882ee140169fb1d17d02a5d229fd68cd4701e50d8c86216fce22bcad7bccbb",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/logs/parquet-sdist-wheel.log": "7e10e9e15e18264c00613b2fd25fcef928195283c8b45091483a3ffaef1a01ad",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/logs/parquet-source.log": "d3f9fde28b64777f3e2796045dc6682564a7b51f69eabd0ae14323a6cb1bbf9c",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/logs/parquet-stage.log": "1b9176f4b4d2f3c69deda20608e86e20aad08a08dd13004da3eb82742b69428a",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/logs/parquet-wheel.log": "9dffaa50bad83f0863f0596f8fcdd89e533bc09f62e9664fb5421241f9589bd2",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/parquet-admission.json": "965febd6e1e7cdf24c572808dbb420304a53b98af4a422564271175d5901198e",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/parquet.py": "e3a2236b14fd0c52c2221ed86fb68d294b7a70dcd7845c0b2fcbca80e0483164",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/pytest-parquet-mapped.py": "df59e918a8e66b2661eba99ca15cefd262dbd52211fc07aeabfdeba6fbd4dc7e",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/retained-control/imports-parquet-sdist-wheel.json.gz": "da6b455e7396ab40e3609ca7c502a213b5238c85d7389d22f1ec8e1bd586093d",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/retained-control/imports-parquet-source.json.gz": "238219c01b0b31567bf8f9838bac905d8018dc1b6fdd926c51cd3ad2164d201f",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/retained-control/imports-parquet-wheel.json.gz": "02436ce53b2a538fa9676072273ed34285ca1d9c638148b21804bbc32de8099c",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/retained-control/install-sdist-wheel.json": "8318f31105d513f1bc56c53dd374de2408d6d1933e73ca45b7b41a3e8c5592ec",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/retained-control/install-wheel.json": "9ea145f85ffbf9032a519caf6b6b470dca46d8a6531d149e1f793300c1748f76",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/retained-control/mount.log": "8544d285a631a5cdb8291e28d1009f03f1ceca754040ab3b5cf912cb75085b4e",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/retained-control/parquet-sdist-wheel.xml": "ec3dce62d442c9d8ce145fbd8bd0fc31a7cc6ff3e89938b8a36b515c1d2bf443",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/retained-control/parquet-source.xml": "3a3a641c93335aad0147d461f8f81597a17b99b9a2be8f468c9f1349cbcd5623",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/retained-control/parquet-wheel.xml": "7f0e2323a29ee87bda07738350a538adb3a2c121cd9761c439a6fe8b40859ea9",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/retained-control/pyarrow-stage.json": "061abb6f8cd48405d6d3ef6c8523e0c78377aa5a9e717abae09ad8b0620ebfb7",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/retained-control/retire-sdist-wheel.json": "8e6a39edc59a9d9518b4dbd7fe0eb8e6fe1c872a72ed2785dad6f56ab06ad854",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/retained-control/retire-source.json": "f8e0b2247796b825125d64b803eadbb89c8b452d7908a5232863b7787282ae3e",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/retained-control/retire-terminal.json": "36d0307198a89c2cbd2cf3187c55e68c2a6e9d6d43861739849e50c869e1afc4",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/retained-control/retire-wheel.json": "fb51051ee981e14abbc0a3a4e76edbca784a14dc87ae0130a004c995393b6283",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/retained-control/runtime-maps-imports-parquet-sdist-wheel.json": "aac001dfaac3c6d0b67bb11a1ef62d76f912428453103f4d6b443aa676dcd6fd",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/retained-control/runtime-maps-imports-parquet-source.json": "aac001dfaac3c6d0b67bb11a1ef62d76f912428453103f4d6b443aa676dcd6fd",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/retained-control/runtime-maps-imports-parquet-wheel.json": "aac001dfaac3c6d0b67bb11a1ef62d76f912428453103f4d6b443aa676dcd6fd",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-048-parquet-imported-funding-101/scratch-exit.py": "542800e1ca29b535d6f4d7d6a69c44b1f5fd3ab3a5503c01790649f3f6a615b6"
+  },
+  "roles": {
+    "sdist-wheel": {
+      "core_artifact": {
+        "bytes": 2569509,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-046-wheels-imported-funding-101/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "82a31e827fd71704ffc07035cc508055d1d5dec9f53998e6beee37babdd7d3c6"
+      },
+      "installed_record_sha256": "0d3eb715fd04ec4453bae0a14fcd182d5d0117394efd68e21ced579894cc6650",
+      "junit_sha256": "ec3dce62d442c9d8ce145fbd8bd0fc31a7cc6ff3e89938b8a36b515c1d2bf443",
+      "log_sha256": "7e10e9e15e18264c00613b2fd25fcef928195283c8b45091483a3ffaef1a01ad",
+      "mapped_libraries": 25,
+      "origins_sha256": "da6b455e7396ab40e3609ca7c502a213b5238c85d7389d22f1ec8e1bd586093d",
+      "rss_bytes": 257392640,
+      "source_origins": 383,
+      "tests": 1
+    },
+    "source": {
+      "junit_sha256": "3a3a641c93335aad0147d461f8f81597a17b99b9a2be8f468c9f1349cbcd5623",
+      "log_sha256": "d3f9fde28b64777f3e2796045dc6682564a7b51f69eabd0ae14323a6cb1bbf9c",
+      "mapped_libraries": 25,
+      "origins_sha256": "238219c01b0b31567bf8f9838bac905d8018dc1b6fdd926c51cd3ad2164d201f",
+      "rss_bytes": 256983040,
+      "source_origins": 383,
+      "tests": 1
+    },
+    "wheel": {
+      "core_artifact": {
+        "bytes": 2569509,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-046-wheels-imported-funding-101/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "82a31e827fd71704ffc07035cc508055d1d5dec9f53998e6beee37babdd7d3c6"
+      },
+      "installed_record_sha256": "32efd7432a14582ed29ab96b4c6ee09d58e794ac5a38fdb59dcfadcde8403bb2",
+      "junit_sha256": "7f0e2323a29ee87bda07738350a538adb3a2c121cd9761c439a6fe8b40859ea9",
+      "log_sha256": "9dffaa50bad83f0863f0596f8fcdd89e533bc09f62e9664fb5421241f9589bd2",
+      "mapped_libraries": 25,
+      "origins_sha256": "02436ce53b2a538fa9676072273ed34285ca1d9c638148b21804bbc32de8099c",
+      "rss_bytes": 261267456,
+      "source_origins": 383,
+      "tests": 1
+    }
+  },
+  "schema": "ri-apf-parquet-regression-v1",
+  "scope": "SYNTHETIC_APF_PARQUET_EXPORT",
+  "scratch_empty": true,
+  "scratch_unmounted": true
+}

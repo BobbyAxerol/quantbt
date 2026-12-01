@@ -12,6 +12,7 @@ impl CarrySessionV1 {
         self.preflight_order_frontier(action)?;
         self.guard_bar_controller_action(action)?;
         self.guard_close_all_action(action)?;
+        self.guard_order_quota_action(action)?;
         match action {
             OrderActionV1::ConfigureBarController(config) => {
                 self.configure_bar_controller(event, config)?

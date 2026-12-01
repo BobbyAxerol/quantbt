@@ -1,0 +1,59 @@
+{
+  "cleanup": {
+    "after": {
+      "bytes": 14575607808,
+      "inodes": 5636814
+    },
+    "before": {
+      "bytes": 14574661632,
+      "inodes": 5636618
+    },
+    "host_processes": 173,
+    "inventory": {
+      "directories": 67,
+      "files": 90,
+      "internal_links": 36
+    },
+    "observed_free_delta_bytes": 946176,
+    "removed": [
+      "upgrade/private/ri/RI-12/full-closure-p02/opportunity-grant-purpose/scratch/red",
+      "upgrade/private/ri/RI-12/full-closure-p02/opportunity-grant-purpose/scratch/green"
+    ],
+    "scratch_remaining": 0
+  },
+  "regression": {
+    "cold_and_warm": true,
+    "financial_executions": 0,
+    "green": {
+      "passed": 62
+    },
+    "green_peak_rss_bytes": 199077888,
+    "holdout_reads": 0,
+    "non_policy": "TYPE_ERROR",
+    "red": {
+      "failed": 4
+    },
+    "refusals_before_rehash": true,
+    "refused_purposes": [
+      "selection",
+      "independent_validation"
+    ],
+    "valid_report": "BYTE_IDENTICAL_WHEN_WARM"
+  },
+  "sha256": {
+    "src/quantbt/diagnostics/regime_opportunity.py": "f79fd7a376defb1074df40a446cae2af7d14151104422fb4a991ac776143cfa8",
+    "tests/diagnostics/test_regime_opportunity_access.py": "df179beb2243981a49b9a33ca3f7a4d88e2c3df86c58b476d85b24688a22b16e",
+    "upgrade/private/ri/RI-12/full-closure-p02/opportunity-grant-purpose/admission.md": "77da77205f0fd8792a00d2ee02762d2e41a1ac0cda02e4e3bff27b4188e12741",
+    "upgrade/private/ri/RI-12/full-closure-p02/opportunity-grant-purpose/green.log": "fc8d78abb4dcf1c48886b3dd77c2b564616c366af92bd676df152896220b0450",
+    "upgrade/private/ri/RI-12/full-closure-p02/opportunity-grant-purpose/green.rss": "fd2e5fa23df4b40597dc41dbc7a862d3b087d52974f3fbc93f5f585ddf4ed8b8",
+    "upgrade/private/ri/RI-12/full-closure-p02/opportunity-grant-purpose/green.xml": "f5250530ee6f4a3705fc7092799e6740e3ea73c9aa1578822ad0a2bc08b84627",
+    "upgrade/private/ri/RI-12/full-closure-p02/opportunity-grant-purpose/red.log": "ee9974da442a2ff713022fa94e793e1e4c335378a05b215327614293fed57070",
+    "upgrade/private/ri/RI-12/full-closure-p02/opportunity-grant-purpose/red.xml": "97be4428602904dd8e557974ecb03f62206ad35926d65b74f756fd90b7e31f96"
+  },
+  "status": "LOCAL_SOURCE_PASS",
+  "worktrees": {
+    "oma": "7fcca19e82c58939ea99b63734320770cac78df9",
+    "q121": "9b72c21047ca31b3e770733f15a966af27998471",
+    "ri": "a105a0814dd8cd0e4a23516cb119591c355d291a"
+  }
+}

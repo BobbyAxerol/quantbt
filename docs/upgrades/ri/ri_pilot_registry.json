@@ -1,0 +1,246 @@
+{
+  "schema": "quantbt.ri.pilot_registry.v1",
+  "phase": "RI-01",
+  "state": "SIX_FAMILIES_SCOPED_LOCAL_REVIEW_INDEPENDENT_GATES_OPEN",
+  "empirical_gate": "Use exact authorized originals and separate RI conformance from efficacy. Samples below are generic controls or blocked sources, with zero new pilot executions.",
+  "pilots": [
+    {
+      "id": "RI-PILOT-01",
+      "family": "trend_following",
+      "status": "BLOCKED_DATA",
+      "source": "guide RFC trend examples only",
+      "route": "TBD on approved original",
+      "missing": "Authorized alpha revision, data/cutoff, exact execution profile and baseline.",
+      "required_outputs": [
+        "state/episode attribution",
+        "exposure-matched reference",
+        "entry or exit hypothesis"
+      ]
+    },
+    {
+      "id": "RI-PILOT-02",
+      "family": "mean_reversion",
+      "status": "BLOCKED_DATA",
+      "source": "guide RFC reversion examples only",
+      "route": "TBD on approved original",
+      "missing": "Approved original run and complete outcome/fill/censor roster.",
+      "required_outputs": [
+        "entry cohort",
+        "recovery and competing failures",
+        "risk/exit control"
+      ]
+    },
+    {
+      "id": "RI-PILOT-03",
+      "family": "dynamic_grid_or_pyramiding",
+      "status": "GENERIC_CONTROL_AVAILABLE_REAL_ALPHA_OPEN",
+      "source": "docs/upgrades/q121-16/DCA_CYCLE_PORTFOLIO_REPORT.md",
+      "trace": "static DCA cancel_pending_on_exit_v1",
+      "route": "explicit Python V4 DCA/conditional profile",
+      "missing": "Actual dynamic policy and layer/window lineage. Static control binds order authority only.",
+      "required_outputs": [
+        "fill-linked inventory",
+        "risk/spacing/size hypothesis"
+      ]
+    },
+    {
+      "id": "RI-PILOT-04",
+      "family": "sparse_or_reactive",
+      "status": "GENERIC_CONTROL_AVAILABLE_REAL_ALPHA_OPEN",
+      "source": "docs/upgrades/q121-03/real_strategy_pilot_registry.json",
+      "trace": "SPARSE_BLOCK_CANDIDATES",
+      "route": "registered sparse reactive candidate owner",
+      "missing": "Authorized real alpha plus opportunity and original feedback roster for RI use.",
+      "required_outputs": [
+        "unique opportunity IDs or scoped blocker",
+        "actual activity and fills"
+      ]
+    },
+    {
+      "id": "RI-PILOT-05",
+      "family": "funding_or_basis_arb",
+      "status": "GENERIC_CONTROL_AVAILABLE_REAL_ALPHA_OPEN",
+      "source": "docs/upgrades/q121-12/real_strategy_pilot_registry.json",
+      "trace": "funding and basis declared generic packets",
+      "route": "registered QuantBTEndpoint.arbitrage tuples",
+      "missing": "Original per-profile RI witness eligibility and authorized strategy or archive for pilot claims.",
+      "required_outputs": [
+        "actual carry/funds/leg fees",
+        "unwind or hedge comparator",
+        "recognition and settlement when applicable"
+      ]
+    },
+    {
+      "id": "RI-PILOT-06",
+      "family": "multi_alpha_portfolio",
+      "status": "ARCHIVE_CONTROL_AVAILABLE_REAL_ALPHA_OPEN",
+      "source": "docs/upgrades/q121-16/APF_COMPOSITION_QUALIFICATION_REPORT.md",
+      "trace": "A121-02/A121-13/A121-23",
+      "route": "QuantBTDiagnostics APF prepared/archive paths",
+      "missing": "A real approved portfolio and same-capital baseline, with route-specific shared account witnesses if requested.",
+      "required_outputs": [
+        "P0/Pcash/Pnew same-capital evidence",
+        "risk/tail scope",
+        "replay guard"
+      ]
+    }
+  ],
+  "critical_pairs": [
+    {
+      "pair": "funding cutoff × partial fill × transition",
+      "q121_trace": "BAR_CONTROLLER_CONTINUATION_REPORT.md, partial limit + funding",
+      "ri_status": "CONTEXT_ENRICHMENT_NOT_RUN"
+    },
+    {
+      "pair": "receipt/debt × margin",
+      "q121_trace": "Q121-12, receipt_debt_hedge declared packet family",
+      "ri_status": "EXACT_WITNESS_AND_RI_SCOPE_PENDING"
+    },
+    {
+      "pair": "cancel × hedge × late report",
+      "q121_trace": "Q121-08/11/16 Q121 lineage and terminal authority required",
+      "ri_status": "EXACT_WITNESS_AND_RI_SCOPE_PENDING"
+    },
+    {
+      "pair": "triangle × fee currency",
+      "q121_trace": "Q121-12, triangle declared packet family",
+      "ri_status": "EXACT_WITNESS_AND_RI_SCOPE_PENDING"
+    },
+    {
+      "pair": "recognition × settlement",
+      "q121_trace": "Q121-05/06/12 actual ledger contract",
+      "ri_status": "EXACT_WITNESS_AND_RI_SCOPE_PENDING"
+    },
+    {
+      "pair": "portfolio insertion × shared resources",
+      "q121_trace": "Q121-14 replay contract and resource authority required",
+      "ri_status": "PROFILE_GATED"
+    },
+    {
+      "pair": "execution profile × missing stress marks",
+      "q121_trace": "A121-08 modeled outage example supports calibration of a fixture only",
+      "ri_status": "PROFILE_GATED"
+    }
+  ],
+  "current_local_review": {
+    "receipt": {
+      "path": "docs/upgrades/ri/ri-next-local-p08-pilot-usability.json",
+      "sha256": "91fcea9986c181b5d3b79bd3c557c3d2205e297157dd170c81ab45bd30fcd5e0"
+    },
+    "native_source": "04333d69a1866bab73e4eaa3765799fa541f2df6",
+    "review_cutoff_utc": "2026-11-28T23:04:45.479870+00:00",
+    "dispositions": [
+      {
+        "id": "RI-PILOT-01",
+        "status": "SCOPED_QUICK",
+        "owner": "Strategy and WFO archive owners",
+        "decision": {
+          "status": "ABSTAIN",
+          "basis": "Exact opening exposure, matched cost-adjusted comparator and independently recorded context"
+        },
+        "source": {
+          "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-3/attempt-001/public-study-ta-mode4-v2/archive.json",
+          "sha256": "0eb56d4bef7ad1fde37366b86ad6fa3715d030b03c3276301fda5c98afc08bb1"
+        },
+        "independent_review": "OPEN"
+      },
+      {
+        "id": "RI-PILOT-02",
+        "status": "BLOCKED_DATA",
+        "owner": "Reversion strategy owner",
+        "decision": {
+          "status": "ABSTAIN",
+          "basis": "Authorized original reversion family, campaign path and competing stop roster"
+        },
+        "source": {
+          "path": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/docs/upgrades/ri/ri-next-local-p06-recovery-cohorts.json",
+          "sha256": "57e5b4b487351b82bc7e117cd3698bf29171e8829611f9db042c3548409b3454"
+        },
+        "independent_review": "OPEN"
+      },
+      {
+        "id": "RI-PILOT-03",
+        "status": "SCOPED_CONTROL_ONLY",
+        "owner": "Q121 and dynamic grid strategy owner",
+        "decision": {
+          "status": "HYPOTHESIS",
+          "basis": "Freeze safety-size and a fixed-size incumbent on both paths; a nonnegative paired change under both paths falsifies deterioration."
+        },
+        "source": {
+          "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/dca-cycle-portfolio-01/cold-source.json",
+          "sha256": "f8d8fccd7cf5c2b757852c3c3752708013006e87258b2a964b572a3c9e41fdbe"
+        },
+        "independent_review": "OPEN"
+      },
+      {
+        "id": "RI-PILOT-04",
+        "status": "SCOPED_CONTROL_ONLY",
+        "owner": "Q121 and reactive strategy owner",
+        "decision": {
+          "status": "ABSTAIN",
+          "basis": "Exact unique opportunities, no-order cases and terminal feedback for a registered sparse strategy"
+        },
+        "source": {
+          "path": "/root/bobby/pool_alpha/quantbt/docs/upgrades/q121-16/reactive_actual_control_result.json",
+          "sha256": "8368ca0e9365dd4baae6e9577ec163133c131df56fb16200e5f76c45b5530652"
+        },
+        "independent_review": "OPEN"
+      },
+      {
+        "id": "RI-PILOT-05",
+        "status": "SCOPED_NATIVE_ORACLE",
+        "owner": "Public carry strategy and Q121 owners",
+        "decision": {
+          "status": "HYPOTHESIS",
+          "basis": "Test financing-only attribution at fixed actual hedge/costs. Changed hedge exposure or unexplained residual falsifies the claim."
+        },
+        "source": {
+          "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-7/attempt-001/carry-current-fixed-01/cases/continuous-audit/result.json",
+          "sha256": "7f791dc3f5c68d012e8931b0768f2de45c41e740a60000f253a84598bb0b2725"
+        },
+        "independent_review": "OPEN"
+      },
+      {
+        "id": "RI-PILOT-06",
+        "status": "SCOPED_HISTORICAL_APF",
+        "owner": "APF and portfolio owners",
+        "decision": {
+          "status": "ABSTAIN",
+          "basis": "Registered common regime and same-account resource use before inferring displacement."
+        },
+        "source": {
+          "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-6/attempt-001/joint-economics-02/public-summary.json",
+          "sha256": "ac1ecde0ae99da571c429e30b39d30554e33158b19d6d2ad78f500ae32a3be96"
+        },
+        "independent_review": "OPEN"
+      }
+    ],
+    "critical_interactions": {
+      "cancel_hedge_late_report": {
+        "late_regime_join": "UNAVAILABLE_NO_SHARED_REGISTERED_ACTOR_TIMELINE",
+        "native_fills": 3,
+        "order_reports": 6,
+        "position_lots": [
+          -25000
+        ],
+        "scope": "CANCEL_EFFECTIVE_HEDGE_CONTROL"
+      },
+      "funding_partial_transition": {
+        "fees": 4.3,
+        "funding_cost": 1.1,
+        "gross": 50,
+        "native_fills": 3,
+        "original": "Q121 /32 funded-partial",
+        "regime_transition": "UNAVAILABLE_NO_REGISTERED_CONTEXT_ON_EXACT_OWNER",
+        "terminal": 1044.6
+      },
+      "receipt_debt_margin": {
+        "carry_shortfalls": 1,
+        "nav": 1045.846,
+        "original": "47972e7c8a6ad6e9c4524991f6bac278237e263682421050240b06b7bfa4d9e6",
+        "regime_scope": "NO_SAME_ACCOUNT_PEG_OR_LIQUIDITY_TAPE",
+        "scope": "ORIGINAL_RECEIPT_DEBT_RISK_CONTROL"
+      }
+    }
+  }
+}

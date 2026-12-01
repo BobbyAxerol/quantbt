@@ -1,0 +1,288 @@
+{
+  "adapter_cleanup": {
+    "after": {
+      "free_bytes": 5812330496,
+      "free_inodes": 5639366
+    },
+    "before": {
+      "free_bytes": 5746335744,
+      "free_inodes": 5638535
+    },
+    "host_processes": 171,
+    "observed_free_bytes": 65994752,
+    "removed": "upgrade/private/ri/RI-12/full-closure-p12/attempt-021-invalidated-fx-88/adapter-scratch",
+    "scratch_remaining_bytes": 0,
+    "status": "PASS"
+  },
+  "adapter_first_attempt": "The aggregation used the wrong descriptor field name. The corrected run reauthenticated the existing extracted members and checked required_capabilities.",
+  "budget": {
+    "max_seconds": 120,
+    "peak_rss_bytes": 536870912,
+    "reserve_bytes": 5368709120,
+    "retained_bytes": 8388608,
+    "workers": 1
+  },
+  "cleanup": {
+    "actual_free_delta_bytes": 0,
+    "after": {
+      "free_bytes": 5813325824,
+      "free_inodes": 5639369
+    },
+    "before": {
+      "free_bytes": 5813325824,
+      "free_inodes": 5639369
+    },
+    "inventory": [],
+    "peak_rss_bytes": 23212032,
+    "preserved_pins": 47,
+    "remaining_scratch_bytes": 0,
+    "removed": [],
+    "status": "PASS"
+  },
+  "financial_runs": 0,
+  "independent_looks": 0,
+  "installs": 0,
+  "optimizer_runs": 0,
+  "original_checkpoint_count": 4,
+  "parent_terminal": "675bdba9ce40b8077254e8be65ba1b7ddf8f694a",
+  "prior_detached_fallback": [
+    {
+      "detached": "imported V6 invalidated FX requires full-state durable restore",
+      "inherited_cash": [
+        1260,
+        0,
+        1104,
+        0
+      ],
+      "invalidated_at": 34,
+      "margin": "isolated",
+      "new_fills": 0,
+      "recovered_at": 39
+    },
+    {
+      "detached": "imported V6 invalidated FX requires full-state durable restore",
+      "inherited_cash": [
+        1260,
+        0,
+        1104,
+        0
+      ],
+      "invalidated_at": 34,
+      "margin": "pooled-cross",
+      "new_fills": 0,
+      "recovered_at": 39
+    }
+  ],
+  "probe": {
+    "prior": {
+      "adapter": {
+        "default": {
+          "admitted": true,
+          "factory_calls": 1
+        },
+        "invalidated_fx": {
+          "admitted": false,
+          "factory_calls": 0
+        },
+        "ordinary_import": {
+          "admitted": true,
+          "factory_calls": 1
+        },
+        "recovered_fx": {
+          "admitted": true,
+          "factory_calls": 1
+        }
+      },
+      "capability": "financial_imported_fx_invalidation_boundary_v1",
+      "elf_sha256": "391385983c485a5d9f1c98156c5c8851cab042874842896a48a6eead1f491ba0",
+      "financial_runs": 0,
+      "opening": {
+        "derived_restore_only": true,
+        "recovered_source_rows": [
+          [
+            1,
+            767,
+            766,
+            8,
+            35,
+            38,
+            39,
+            6,
+            null
+          ]
+        ],
+        "refused_recoveries": 4,
+        "rejected_openings": 3,
+        "sealed_absence_accepted": true
+      },
+      "peak_rss_bytes": 187953152,
+      "role": "prior",
+      "source_bindings": {
+        "quantbt/backends/financial_stream_adapter.py": "d5b41a7961e7f41b5ba82f6ea4c4022777a6a6fbb116c0dfdd1d44a0a2ca8486",
+        "quantbt/core/financial_action_import.py": "c33cf929725997395ee5ee03efe1f374f6660b5bc0d7b2aea93f9f112d1af35d",
+        "quantbt/core/financial_fx_knowledge.py": "45f18d628b1f07c7523cc2f8cb88cc23b268f2aa1a985a1d66c7eb37e2ebe3e4"
+      },
+      "status": "PASS"
+    },
+    "revised": {
+      "adapter": {
+        "default": {
+          "admitted": true,
+          "factory_calls": 1
+        },
+        "invalidated_fx": {
+          "admitted": true,
+          "factory_calls": 1
+        },
+        "ordinary_import": {
+          "admitted": true,
+          "factory_calls": 1
+        },
+        "recovered_fx": {
+          "admitted": true,
+          "factory_calls": 1
+        }
+      },
+      "capability": "financial_imported_fx_invalidation_boundary_v1",
+      "elf_sha256": "0ea762050949016aad546ed9fdbd8f854f9b1af2bcb388578e56434ac653f6af",
+      "financial_runs": 0,
+      "opening": {
+        "derived_restore_only": true,
+        "recovered_source_rows": [
+          [
+            1,
+            767,
+            766,
+            8,
+            35,
+            38,
+            39,
+            6,
+            null
+          ]
+        ],
+        "refused_recoveries": 4,
+        "rejected_openings": 3,
+        "sealed_absence_accepted": true
+      },
+      "peak_rss_bytes": 186339328,
+      "role": "revised",
+      "source_bindings": {
+        "quantbt/backends/financial_stream_adapter.py": "d5b41a7961e7f41b5ba82f6ea4c4022777a6a6fbb116c0dfdd1d44a0a2ca8486",
+        "quantbt/core/financial_action_import.py": "c33cf929725997395ee5ee03efe1f374f6660b5bc0d7b2aea93f9f112d1af35d",
+        "quantbt/core/financial_fx_knowledge.py": "45f18d628b1f07c7523cc2f8cb88cc23b268f2aa1a985a1d66c7eb37e2ebe3e4"
+      },
+      "status": "PASS"
+    }
+  },
+  "producer_artifacts": {
+    "sdist": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/imported-invalidated-fx-continuity-88/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "2a13d17c90037ee0545175bd2f2bf3659ca192e4f6dcbdea3d3760130a1d5317"
+    },
+    "sdist-wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/imported-invalidated-fx-continuity-88/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "832cb6afee6bc9a638a98b70f255b2d889aac0af5b494468ecf372fe80310d5b"
+    },
+    "wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/imported-invalidated-fx-continuity-88/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "832cb6afee6bc9a638a98b70f255b2d889aac0af5b494468ecf372fe80310d5b"
+    }
+  },
+  "producer_native_elf": "0ea762050949016aad546ed9fdbd8f854f9b1af2bcb388578e56434ac653f6af",
+  "producer_native_wheel": "8249bea3ef8a2e580c4dc8d19ea837f13f9ebce7af84a181552bc14e5195b055",
+  "producer_python_changes": {
+    "quantbt/backends/financial_stream_adapter.py": [
+      "6c8e19ccd8781a778f4a57de9a8fe07a279f131da7b26afc5851141620bce2d9",
+      "d5b41a7961e7f41b5ba82f6ea4c4022777a6a6fbb116c0dfdd1d44a0a2ca8486"
+    ],
+    "quantbt/core/financial_action_import.py": [
+      "71ada03e2071abe5d54d9ff55f18af13f7fc4b953bdf9bfa184db7c2ec5b01c0",
+      "c33cf929725997395ee5ee03efe1f374f6660b5bc0d7b2aea93f9f112d1af35d"
+    ],
+    "quantbt/core/financial_fx_knowledge.py": [
+      "55f4728d6d3183d49bf4ef01a62f8afa797c090ac00b4397afe2e9cba1029342",
+      "45f18d628b1f07c7523cc2f8cb88cc23b268f2aa1a985a1d66c7eb37e2ebe3e4"
+    ]
+  },
+  "producer_receipt_statuses": {
+    "build-core-import-invalidated-fx-01": [
+      "PASS",
+      "PASS exact local core wheel/sdist/derived wheel"
+    ],
+    "build-native-import-invalidated-fx-01": [
+      "PASS",
+      "PASS local native build with scratch on RAM"
+    ],
+    "public-cold-capture-01": [
+      "PASS",
+      "PASS four inherited invalid FX checkpoint cases, capture"
+    ],
+    "public-cold-sdist-wheel-01": [
+      "PASS",
+      "PASS four inherited invalid FX checkpoint cases, sdist-wheel"
+    ],
+    "public-cold-source-01": [
+      "PASS",
+      "PASS four inherited invalid FX checkpoint cases, source"
+    ],
+    "public-cold-wheel-01": [
+      "PASS",
+      "PASS four inherited invalid FX checkpoint cases, wheel"
+    ],
+    "public-invalid-fx-smoke-01": [
+      "FAIL_RETAINED",
+      "2 failed, 7 passed"
+    ],
+    "public-invalid-fx-smoke-02": [
+      "FAIL_RETAINED",
+      "2 failed, 7 passed"
+    ],
+    "public-invalid-fx-smoke-03": [
+      "PASS",
+      "9 passed"
+    ]
+  },
+  "producer_rust_changes": [
+    "rust/crates/quantbt-engine/src/account/carry/imported_fx_boundary.rs",
+    "rust/native_event/src/financial_transport.rs"
+  ],
+  "q121_after": "675bdba9ce40b8077254e8be65ba1b7ddf8f694a",
+  "q121_before": "675bdba9ce40b8077254e8be65ba1b7ddf8f694a",
+  "restores_by_role": {
+    "sdist-wheel": {
+      "pending_new_fills_each": 4,
+      "processed_new_fills": 0,
+      "restored": 4
+    },
+    "source": {
+      "pending_new_fills_each": 4,
+      "processed_new_fills": 0,
+      "restored": 4
+    },
+    "wheel": {
+      "pending_new_fills_each": 4,
+      "processed_new_fills": 0,
+      "restored": 4
+    }
+  },
+  "ri": "f5b2db509485abb3216db0d6e5674c8205ad918b",
+  "schema": "quantbt.ri.phase12.invalidated_fx_preflight88.v1",
+  "status": "PASS_SCOPED_READBACK_NO_TERMINAL_ADMISSION",
+  "terminal_present_at_close": false,
+  "verify_files": {
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-021-invalidated-fx-88/adapter-admission.json": "8ea9642b3a17d8957eb78fd45e71666c4ee181885cd11b4765f3dbfe1759c866",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-021-invalidated-fx-88/adapter-cleanup.json": "143084e775ec4d33e57383c90362f4dec9b06101202bb634915a52ca119d37da",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-021-invalidated-fx-88/adapter-cleanup.py": "cca39189c4f10ac8ac8b0e1edb001f20280671c2278f461f301538f737daa53b",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-021-invalidated-fx-88/adapter-probe.py": "b186d71241639880d4e25e98f66979865680773cdd94a4233d80e100c701d373",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-021-invalidated-fx-88/adapter-result.json": "6afe43f330aa5420cdc44f18608485928a161522d3b2eb57866b5a2a76ea85f7",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-021-invalidated-fx-88/adapter-verified.log": "c2cab49558cc2061de325014bba8a7e06c9233783ad369ba3d086d64a370f366",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-021-invalidated-fx-88/adapter.log": "7c958f664c62a4b502a8ae370f521dfba96b3cd15a6b42e82943be69b0902f98",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-021-invalidated-fx-88/admission.json": "51bac5a851a26ed638d3c435ae18ebbaa662d7a390ff5d7543dbf965518bb9b3",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-021-invalidated-fx-88/preflight-result.json": "ec9b510dfcbca4b96fe37f3f3562efff910f8a288b525596839192b60e8460fd",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-021-invalidated-fx-88/preflight.log": "40f5f9633cd6e0456507a5042f3af8eee94d8425e3a8c638fa406c853e71e09f",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-021-invalidated-fx-88/preflight.py": "550cae76718f755a720aa67e0d5fcab81e6725a9e645a0a18ccff057fcae078a",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-021-invalidated-fx-88/run-adapter-probe-verified.py": "e8a370065bfe432932765bd3c0044c2a4564f29c757ea9b5e53417814ecb0965",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-021-invalidated-fx-88/run-adapter-probe.py": "0c477e9adc6096ce5ca47dd3e15a7109a3b0556097d17c813c4786f7ad7661dd"
+  }
+}

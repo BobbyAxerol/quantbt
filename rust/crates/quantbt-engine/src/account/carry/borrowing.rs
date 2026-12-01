@@ -69,6 +69,7 @@ impl CarrySessionV1 {
         trace.currency = Some(currency);
         match &event.action {
             A::BorrowTerms { terms, .. } => {
+                self.guard_order_quota_activation((account, currency), terms.law)?;
                 if terms.available_at != event.available_at
                     || event.economic_at != event.available_at
                 {
@@ -110,7 +111,7 @@ impl CarrySessionV1 {
                 self.accrue_into(event, state, account, currency, operations)?;
                 let loan = &state.borrow[&(account, currency)];
                 trace.requested_count = *count;
-                if loan.recalled
+                if loan.terms.law.order_quota().is_some() || loan.recalled
                     || add(balance.principal, *count)? > loan.terms.capacity
                     || add(balance.principal, *count)? > self.spec(currency)?.principal_limit
                 {

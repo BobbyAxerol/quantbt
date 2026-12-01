@@ -69,3 +69,12 @@ financial WFO deadline and all other routes keep their existing contracts;
 there is no automatic bridge. Model choice, sampler, objective, scoring and
 Ridge defaults are unchanged. See [handoff clocks](meta_selection/HANDOFF.md)
 and [qualification admission](upgrades/q121-16/WFO_ACTIVATION_BINDING_ADMISSION.md).
+
+For an already retained wait-flat or replan trace, provide the registered
+`quantbt.ri.policy_migration_trace.v1` catalog reference and current grant
+to `ResearchDecisionReport.review_migration`. The report retains the
+incumbent, actual activation or failure, pending orders, obligations, fills
+and the original full-horizon account disposition. It checks the declared
+incremental cost at the decision clock. A reactive outcome comparison needs
+both original policy accounts and their matched opening state and horizon.
+[RI migration qualification](upgrades/ri/ri-next-local-p05-reactive-migration.md)

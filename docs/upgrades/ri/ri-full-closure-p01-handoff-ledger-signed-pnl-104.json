@@ -1,0 +1,244 @@
+{
+  "broad": {
+    "failed": 101,
+    "files_unchanged": true,
+    "passed": 1290
+  },
+  "cleanup": {
+    "after": {
+      "bytes": 5399212032,
+      "inodes": 5629485
+    },
+    "before": {
+      "bytes": 5402652672,
+      "inodes": 5629491
+    },
+    "hashes_checked_twice": 116,
+    "peak_rss_bytes": 438812672,
+    "scratch": 0
+  },
+  "commit": "7b10c5e7f53a310a03cda75bb2426636f1d6ebed",
+  "common_base": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+  "core": {
+    "sdist": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/ledger-native-pnl-104/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "624d2e6da29e8d9a4a1058f750148518cf7c9421c0892b8042146ff0dc0bc040"
+    },
+    "sdist-wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/ledger-native-pnl-104/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "78509b5fca237dacf198549695484bdbc2e5e89f7f36e9054d0e41c602be174a"
+    },
+    "wheel": {
+      "path": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/ledger-native-pnl-104/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "78509b5fca237dacf198549695484bdbc2e5e89f7f36e9054d0e41c602be174a"
+    }
+  },
+  "custody_paths": 539926,
+  "git_only_pins": {
+    "upgrade/implement.md": "24c85d45a3e6e2b2b3b5daad209a41e9c4dad0e0c9f4e3e87cbd351e176468b6"
+  },
+  "initial_verifier_rejection": {
+    "committed_plan_sha256": "24c85d45a3e6e2b2b3b5daad209a41e9c4dad0e0c9f4e3e87cbd351e176468b6",
+    "failure_log_sha256": "beb272ab073cfcc5312b1d90ca70ddcd03403e0992b71845238eb2a53f772814",
+    "publication_worktree_plan_sha256": "139575cc86d4184cb0cc34f02a3a86af5d18b0ee360941fb731fb1c3e8322395",
+    "reason": "publication plan seal includes one preexisting owner worktree edit in addition to the committed plan"
+  },
+  "merge": {
+    "consumer_campaign_payload_preserved": true,
+    "files": [
+      "upgrade/implement.md",
+      "src/quantbt/metrics/reporting/ledger.py"
+    ],
+    "ledger_sha256": "1da5097eed5d82ca9bdeb05c1ba02ca279c6c37477963a503afab1af5e1ae89a",
+    "producer_arithmetic_preserved": true
+  },
+  "native_control": {
+    "closed_episodes": 3,
+    "closing_available_cents": 1601,
+    "corrected_report": 0.01,
+    "opening_available_cents": 1600,
+    "prior_probe_sha256": "a8ebc630b3d765a389c006a23cd40d3c9cc17a5574407b6bb5270b8958304fab",
+    "prior_report": 0.009999990463256836,
+    "scopes": [
+      "full",
+      "carry-in"
+    ],
+    "win_rate": 0.6666666666666666
+  },
+  "native_identity": {
+    "elf_sha256": "ddf8f2faecada9c4eab33a1b7da1e21751d7c4a03d8a9637f45db1f86f619850",
+    "wheel_sha256": "c24f499909a50d1c7ee910a3bfacc5c6e5014468dfb72db8ca307a68ffba9f64"
+  },
+  "new_financial_executions": 0,
+  "opportunities_native": "ddf8f2faecada9c4eab33a1b7da1e21751d7c4a03d8a9637f45db1f86f619850",
+  "original_gap_counts": {
+    "EXTERNAL_CHANGED": 3,
+    "MISSING": 15988
+  },
+  "owner_cleanup": {
+    "duplicate_blocks": 2363392,
+    "free_after": 5553737728,
+    "free_before": 5551374336,
+    "hashes_verified_twice": 1394,
+    "host_processes_checked": 183,
+    "observed_delta": 2363392,
+    "scratch_paths": [
+      "/dev/shm/quantbt-ledger104-m_2fy9pc",
+      "/dev/shm/quantbt-ledger104-7z3r75a_",
+      "/dev/shm/quantbt-ledger104-vx9q9dm5",
+      "/dev/shm/quantbt-ledger-pnl104-rfz3grq1",
+      "/dev/shm/quantbt-ledger-pnl104-o4zfrlhu",
+      "/dev/shm/quantbt-ledger-pnl104-2s2wbco3",
+      "/dev/shm/quantbt-ledger-pnl104-9qzn53bp",
+      "/dev/shm/quantbt-ledger104-9nvlk6cb",
+      "/dev/shm/quantbt-ledger104-lbdvpjz1",
+      "/dev/shm/quantbt-ledger104-arfvoudr",
+      "/dev/shm/quantbt-ledger104-core-7m6u6q39"
+    ],
+    "scratch_remaining_bytes": 0,
+    "status": "PASS"
+  },
+  "parent": "9ebc46e4673b1702073c08ca120d1f286471895d",
+  "pins": {
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/admission.json": "bf41601733f2954ff48662beb4671a573ce4c77c97e72986e9d633a75e86c345",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/architecture.log": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/build.log": "32df010a15ff75b9f21cdbecf1311db9906600f1b591e14fed294e3d460c4ec0",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/build.py": "19a496d6146f4ed4db2835c345061d2e6cbfcb658cd92087b228652a95aa3e02",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/build_bound.py": "e39bdd025ec3531dd03c3ce6a6a0e813e56a2e40d9b12150fb81df8fb2140023",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/cleanup.json": "29ec7d61db87525acc6a3d6f39cfaa5b55c4e9a039e4407373e73695d621d2cf",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/direct-wheel-entry.json": "f90609ac3296077dff339fc8f4fd83f629550462fb624086ae53b1c784086074",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/direct-wheel-result.json": "3b71be210043a051f1d7b2bc19a02df93f91ea1a4839b78e272f727c3b75c27e",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/direct-wheel-scratch.json": "d5a20431c90d3835398113ceca35347b2850cebc26f36e5e2c47f7f88355bb36",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/direct-wheel.log": "8fbdf05f98e5f95cfbde313ba867c62d91db5ae2fdb1b0dc57366dab4678035c",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/direct-wheel.xml": "950e38f30f8ac6173ea540d91d9bbd0e9336551e1cafb01082c431946921083f",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/documentation.log": "ca65673fe8e5ae9128f3a0a12340394b038214ee063c2dd91edfa61638439868",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/editor-cache-cleanup.json": "583b04a2463423cb0c8d7249af76c315faa2f57b22aac04551b91ad7f46ded2f",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/editor-cache-inventory.json": "f4f01e46caefb7bdf84d48109ab9d94a5471c66769ab166f64c3202cc2d2aa2a",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/editor_cache.py": "ce751412e55e1de81e8784f40a3429247b7b95619356427699a4d0ba097bb02e",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/exit-custody.json": "22ae53d680564890659826035426910e80518c899353a058f165c465b7a66748",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/explore.py": "7d1160387fd93d2d7e397d7342ea5d15d9fae96c8914f8dd9578c34a563dac68",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/final-validation.json": "3bdf1fb4e647df05efdc446dcf014aaeb4648bc1bfc9c230fb80885982032154",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/focused-source-entry.json": "f90609ac3296077dff339fc8f4fd83f629550462fb624086ae53b1c784086074",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/focused-source-result.json": "3b71be210043a051f1d7b2bc19a02df93f91ea1a4839b78e272f727c3b75c27e",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/focused-source-scratch.json": "07659a8d75c1d3c80e68c0353bf9b5344c29aa3d0b8d1b428cc6f2bab0738c91",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/focused-source.log": "48ba92799a934a94440b50d3e31de63a940fff72069fe33ca480a04c82a6dec6",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/focused-source.xml": "825dc4ecbfe985b9c2ae589dad87676918e8ec0ed7c13184d3804455c49bffde",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/green-entry.json": "f90609ac3296077dff339fc8f4fd83f629550462fb624086ae53b1c784086074",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/green-freeze.json": "765249fb07f613931b3b991a15ea7bf003298691c1f29dcd8c577007a915e8a8",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/green-result.json": "57e909136395441ed5bb00a19240ea76ad019f7c43fdbf505432d770ceb436f2",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/green-scratch.json": "122c94240aec54e26e89ce6915c82fc60f9034db445ba518a325d6d28dbc6eaa",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/green.log": "f289da3fc2bc8a4d53362aa372a51ce8f36deb85992d913cfa44ffc2d3f2f86d",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/green.xml": "bdb703b0a37ed52b33bc039b013057db8594a3af95da64b79ba3150d136f6cc3",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json": "2f768112b46b6319f3dcaa33a0b035d388c593f9ea558e74746ba70eba825589",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md": "f0476a05e292efd27ad9d44699dfa250da829805c030c274f12bd6b00fea1032",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/preimages/docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md": "b1910a8077b0cb7706d2708c169d12094a82909e3b6b289ec525d4fa571d863b",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/preimages/docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md": "c3810090c770f9f81d3372aa305da92fe4c4e8a72fb429380a2ae5763ad0bbf7",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/preimages/docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": "8fb26098c6f12b36f0866647485252ce175f56ca2eb64ad6aa1448f16ac8dbf5",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/preimages/docs/upgrades/q121-16/migration.md": "49bddb4021f4a04aa9130fb507185fc021077156e9410920f64d544ebebf1266",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/preimages/src/quantbt/metrics/reporting/action_population.py": "f223f7bbc349ee1e43eeba8ea8172c2cc2f7e4eaac87268cfc5031086cf4a1bf",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/preimages/src/quantbt/metrics/reporting/ledger.py": "57fa3d973d035b47807208f099c140d9351869ac3b95d7b1e42aa7415d30282d",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/preimages/tests/metrics/test_acc01_ledger_overflow.py": "464e4712e7f31c69ac1e9779a9d3f4f9a9728d8808edadaf32905aac413fbc25",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/preimages/upgrade/implement.md": "5b5967d39bcecdfbfdae89095a8c334f05c88bbe6024ad384f0dbebc17d12809",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/probe-01-scratch.json": "f6281ab5a6bad9b37f3499b762a81f70cb55589b0e66c6429c18da044b8753ac",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/probe-01.log": "73aab4e0abdee9307fa334c6b0f867a225cf8088845a85b2bdf22cb9b0ea72d2",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/probe-02-scratch.json": "627be750d80d5f1318d08da4a15d30d7ebe9d4017e88308eead2bbf0b58bb536",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/probe-02.log": "436cdebe60ef50d40231d54d1319f7ff060eebabb50535bf4b688a1eac7fea3d",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/probe-03-scratch.json": "fe943d9f6d423a2ad65422f7709209df9e133f83210f7274655afa342b1b256b",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/probe-03.log": "ad8c2a14b2cd85199c5e33d20ad3b074955f2a5a5722fc55767c72fcebddd3a3",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/probe-admission.json": "ac6dd3db80202ae2743c2907b323350c571dda2f066dfdcb5539f33dc3d85e62",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/probe-scratch.json": "ba88888bdf084ca777425aa6f0c11cca1882f39e5b54e9b2044ca70c10f546c1",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/probe.log": "a8ebc630b3d765a389c006a23cd40d3c9cc17a5574407b6bb5270b8958304fab",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "78509b5fca237dacf198549695484bdbc2e5e89f7f36e9054d0e41c602be174a",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz": "624d2e6da29e8d9a4a1058f750148518cf7c9421c0892b8042146ff0dc0bc040",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "78509b5fca237dacf198549695484bdbc2e5e89f7f36e9054d0e41c602be174a",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/producer/core-artifacts.json": "09e663f4a5a2a38325e2ea8df1b985a2fcc94c10230c32496ca51e3ebb3bbe49",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/producer/core-build-dependencies.json": "88ec732aa57feddf9a12fe23c794b52d9ee6912c68b1932e33d201095d55adc7",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/producer/core-build-intent.json": "28e35240707911705014f2730b9e6c5f80b4bdd723b8ce972c17759c91531273",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/producer/core-build-logs/sdist-intent.json": "6e37bccc35f171f503ab3a8e9576150b0abee3623c9e653f41924d8e6ec37c5e",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/producer/core-build-logs/sdist-result.json": "e606542cd464467a5ce2d2da24c2bc419feb89d9ef37a98904bab8ec0f08e8ae",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/producer/core-build-logs/sdist.stderr.log": "481ddf36a13d0129805ba5c3cc6f7988c3742364238b1c0b562bca532bc16e3d",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/producer/core-build-logs/sdist.stdout.log": "9b65b5843626626e3a1ea340ee6157110bab2a9e2d4b5aad68ea8c2ae5d7fc77",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/producer/core-build-logs/wheel-from-sdist-intent.json": "a36ee80e0a95ab0fb147902743c5d985c2a794b138cb3f5c72bdbabdcce0a261",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/producer/core-build-logs/wheel-from-sdist-result.json": "7cc7ad177f640ccca22380da202d4dde110e27a9d5f5e3953c458b62b579f035",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/producer/core-build-logs/wheel-from-sdist.stderr.log": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/producer/core-build-logs/wheel-from-sdist.stdout.log": "c93fd7b49581ecfeca029237b8061163942aea8bd2174a3952e41ffa98eadc4d",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/producer/core-build-logs/wheel-intent.json": "56424ed8e687b5d8fe144d45e0de6a5382a041b3422d987bdfa52d5ec16d5bb0",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/producer/core-build-logs/wheel-result.json": "a6ccabf0d2ab4f2dbba1e670b2d9bff63b5de2b23b8763f8f7a0c726200dfad3",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/producer/core-build-logs/wheel.stderr.log": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/producer/core-build-logs/wheel.stdout.log": "2662834ae10ae1e065cdf610cecba5bc38f26b29e35bef11cc4c46d848468375",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/producer/core-source-freeze.json": "9d19e8fc9ab7b095c28c99e9aa6121a7025a89a702ea45b03aaf87c6512b3819",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/publication-delta.json": "b52dec34652e3429c65a6c6f0c3b9e0f4505de83ede710d437a96515814c3765",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/publish.py": "15ec373c3c43564c8a3318a2b9a2068b64319f0d6118c8d32cd7e5fd4bb2211d",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/qualified-result.json": "f99a6be9f5b4feb313e9f7e63791fc303c49b2c104602ef1ecd0be98686627f5",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/red-bound-entry.json": "954646df23da38e37ddcf3fc6461c5c84142b3a34e0761bfced77459fb030bcd",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/red-bound-result.json": "57e909136395441ed5bb00a19240ea76ad019f7c43fdbf505432d770ceb436f2",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/red-bound-scratch.json": "35f281d5fd6b9ccd1b54d8574f1447aa01defa829dc642b6d52ee337865d294b",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/red-bound.log": "a1a6606f3271c0f9a1e9219c6519b0400574333a47be21ce8887b54f010da74e",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/red-bound.xml": "b871b9dec6bf1efe6c7206e43762afc6057559eab0c1db7e03e6faed6c86de87",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/red-entry.json": "1d3c6bdbd97474c8f3bc3d18fcb468ec2e7dc00bb86e790b14e1ef286a787297",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/red-result.json": "57e909136395441ed5bb00a19240ea76ad019f7c43fdbf505432d770ceb436f2",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/red-scratch.json": "45b401684ff1f882c203b963caeb6e4d85dd04aa0f5a73875f9e0d42c5d7861b",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/red.log": "0b47882454c5964f71aa9d250224e2d1d41f3e35a2486674df9c6e6953991c3c",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/red.xml": "06b9f1f0472fa6b867cc9291d7bf326e938d116c6806fdba21af39ca1ac0e57a",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/run.py": "6df1d626c9dbc57650f210b57d2e85453a3f083b497fc59f1276eee52d9c96b5",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/sdist-wheel-entry.json": "f90609ac3296077dff339fc8f4fd83f629550462fb624086ae53b1c784086074",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/sdist-wheel-result.json": "3b71be210043a051f1d7b2bc19a02df93f91ea1a4839b78e272f727c3b75c27e",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/sdist-wheel-scratch.json": "c8d5940e5bbd0c876b79929e414e80729e9d0793e9b9388bb2d8faf13419321c",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/sdist-wheel.log": "30d9897db2125962583367d07de5ac9a7a511a826650884ade3b144e0665582a",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/sdist-wheel.xml": "25b1c6a7d27c9f6439822b320f2fc2f97d62f0fda7da4cb4a96f9f5824688c9a",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/source-sweep-predecessor.json": "59027983414d348e95cba461c3cdd6300746d83278cdeba1f255e928e9086641",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/staged-plan.patch": "dbc198e78a436a137e6244875c9cdc2406f5a38262369ca7685b7a1752ce2352",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/temporary-core-cleanup.json": "c23c05d3e878093754c9563f3a56e5a97d6c88d1887707d73eff94952f814b03",
+    ".maturin/q121-16-8/attempt-002/ledger-native-pnl-104/verify.py": "afa3f74752ed5e9d7c9122d37c968b917652cf14c208f01efa85f0c08fbeba67",
+    ".maturin/q121-16-8/attempt-002/modeled-opportunity-eligibility-103/native39-wheel.json": "18b83ef0be84c4104d2bf2fda6efb235cbddd8959c7e55e317084f1108c5713a",
+    ".maturin/q121-16-8/attempt-002/modeled-opportunity-eligibility-103/native39/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "c24f499909a50d1c7ee910a3bfacc5c6e5014468dfb72db8ca307a68ffba9f64",
+    ".maturin/q121-16-8/attempt-002/modeled-opportunity-eligibility-103/publication-delta.json": "bc1c04d5827b2d97d32a3b2f2e85c5fbeba507a9224cca6a5c5613cf56bfecef",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-1.json.gz": "79b48cb8169ba9e4fb35ef2154cc25256ea586c3dcfd0be51a2aefc8f7b1d4b6",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-2.json.gz": "fd8fac11259f1a2b4aa115f0212ddbf207f6b13033e916b8fa12754ff3817050",
+    "docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json": "84b7d3fd7534f0397291d6ee9151b288b70ff26be9b9238f51880da7269c690a",
+    "docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md": "bd148948610d4248ae5c72c1025a388aa19154e6c4c0913f60bdebd527e21b16",
+    "docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md": "171347351fc7142100a8455054111e4f3a0a2b0768017283039fff56d5500f08",
+    "docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md": "b22eefc15b8f3e99f8bdd0cdbfa5edaee01386ea2f0a9f536789b0c85af5e2ed",
+    "docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": "3c90806f754f6bf2cd8a7d196f7e866802a42f4d34d8ee95d4a2b9a5ba3faed6",
+    "docs/upgrades/q121-16/SIGNED_OUTCOME_ACCOUNTING_REPORT.md": "b5084eee132d855ce1ce27cb126d2ca754d04839e4c29ca1ab727e798a7f307c",
+    "docs/upgrades/q121-16/migration.md": "58f0a0cfcc6c31c8b5eb447bdd99304c37690f4be0d740ea85d9ad1c04cea6c2",
+    "docs/upgrades/q121-16/signed_outcome_accounting_result.json": "f99a6be9f5b4feb313e9f7e63791fc303c49b2c104602ef1ecd0be98686627f5",
+    "src/quantbt/metrics/reporting/action_population.py": "d5207c3385b719baa7ead0d685ee453bb1645538ed713b9b0e2234f710e7565b",
+    "src/quantbt/metrics/reporting/amounts.py": "ce5ea9240683c33a67224c75fd41ccc4e2e440e85f32ec37198cfa0389a660f0",
+    "src/quantbt/metrics/reporting/ledger.py": "d9ea9f04ed9473c551079eccb349fb868553d8ab3c363fdfd0a299739f7b1513",
+    "tests/metrics/test_acc01_ledger_overflow.py": "905a6b0313ee69a62b87c37c849bcac8d1324a918ce1f2e60ef4b031a157086b",
+    "tests/q12116/test_ledger_signed_pnl_native.py": "9acc0ed1fc98e44bc5da09094d332ef5454a6e4875b4d3c095eed27425be673b",
+    "upgrade/implement.md": "139575cc86d4184cb0cc34f02a3a86af5d18b0ee360941fb731fb1c3e8322395",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-opportunity-103.json": "c6b410d7bc6c81ddacd24f50251af7802b926973cf6a9fde0f15b6b220174b2d",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-103.json": "bdac2ef901d38e1c18345e64773d152b26b2e2962dd4a08d2fb9ea81257b9a0a",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-next-local-p10-acceptance-custody.json": "6a45e42414305c7bc41082c9359fdb5d1842598092fbe7cdadbf1656b5f69d23",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/handoff-ledger-signed-pnl-104/admission.md": "6b654e137d3369b3270a1b41ff859136ec9685bbf454931f57084faa97769b22",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/handoff-ledger-signed-pnl-104/verify-initial.py": "cf678a549f5c154dd5abeb668d682fe2bc6a4a667d2f2062f578093059e05341",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/handoff-ledger-signed-pnl-104/verify.log": "beb272ab073cfcc5312b1d90ca70ddcd03403e0992b71845238eb2a53f772814",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p01/handoff-ledger-signed-pnl-104/verify.py": "463ba031a4c1610b2d052c936a06142c47f1eef707a981cc5f8a31f3d9f76d51"
+  },
+  "publication_events": {
+    "added": 92,
+    "changed": 10,
+    "removed": 0
+  },
+  "q121_at_exit": "7b10c5e7f53a310a03cda75bb2426636f1d6ebed",
+  "red": {
+    "failed": 14,
+    "native": 2
+  },
+  "ri": "5042dfab62a63fa5106f0db06553b289b917beb4",
+  "rust_source": [],
+  "source": [
+    "src/quantbt/metrics/reporting/action_population.py",
+    "src/quantbt/metrics/reporting/amounts.py",
+    "src/quantbt/metrics/reporting/ledger.py"
+  ],
+  "status": "LOCAL_PRODUCER_HANDOFF_AUTHENTICATED",
+  "tests": {
+    "direct-wheel": 414,
+    "focused-source": 414,
+    "sdist-wheel": 414
+  },
+  "verification_log_sha256": "d5206780b72aab1b5754d1ba2aff24a0c1124f832ed95b357d637440ea6445ce"
+}

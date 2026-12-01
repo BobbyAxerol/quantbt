@@ -1,0 +1,176 @@
+{
+  "schema": "quantbt.ri.phase12.opening_frontier_preflight86.v1",
+  "status": "PROVISIONAL_NO_TERMINAL_ADMISSION",
+  "ri": "d286fc88ab767bec11c009607f96f6fb0939a051",
+  "parent_terminal": "bb186b21d46ee9183f48b5b2ae54a99f9252db1d",
+  "terminal_present_at_close": false,
+  "producer_wheels_identical": true,
+  "producer_python_changes": {
+    "quantbt/backends/financial_stream_adapter.py": [
+      "a3f883acdcde7333f1f170ca72acfeaaab1afff21154c96b6ad5424a45d62157",
+      "6c8e19ccd8781a778f4a57de9a8fe07a279f131da7b26afc5851141620bce2d9"
+    ],
+    "quantbt/core/financial_action_import.py": [
+      "18384ffa18c052e1da98a8790f0e3a3026516da7f7337c56ae105027c317ca97",
+      "71ada03e2071abe5d54d9ff55f18af13f7fc4b953bdf9bfa184db7c2ec5b01c0"
+    ]
+  },
+  "native_sha256": "97fadf9988e7a864c750e5ef827278481e26d35676e752ce1a594f6188c0de2d",
+  "native_elf_sha256": "b97d076c53f2ed00f12073b84a47aa4d3c5e6d8d5cc7ce5c3642d060ebbf3b42",
+  "original_comparator_rows": 4,
+  "original_artifacts_opened_for_execution": 0,
+  "original_terminal_cash": [
+    1269,
+    0,
+    1104,
+    0
+  ],
+  "original_checkpoint_identities": 8,
+  "accepted_per_role": 4,
+  "rejected_per_role": 4,
+  "processed_suffix_fills": 0,
+  "financial_runs": 0,
+  "installs": 0,
+  "independent_looks": 0,
+  "peak_rss_bytes": 83378176,
+  "budget": {
+    "workers": 1,
+    "peak_rss_bytes": 536870912,
+    "max_seconds": 120,
+    "retained_bytes": 8388608,
+    "reserve_bytes": 5368709120
+  },
+  "pins": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-018-open-frontier-86/preflight-plan.patch": {
+      "sha256": "fb691ffaefa5dce092ec530249b75a1adfe377e84f6b2d0cbb164cb3d85e85f1",
+      "bytes": 1750
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/opening.json": {
+      "sha256": "a188675c975a209568d0a2e599211972d9fd1f4ea1d95a40f0254cb61fa0dd38",
+      "bytes": 1396
+    },
+    ".maturin/q121-16-8/attempt-002/imported-fx-source-continuity-85/exit-custody.json": {
+      "sha256": "0767f473cbe7f6f45c860cf021aa50d8b3f90c5107465d97d5d4d4464465c52c",
+      "bytes": 1808
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/source-freeze.json": {
+      "sha256": "178026b33cfee3b67d0cdff3c3fc6de7fe93aa32cedfd67fcc10fa2716a1785f",
+      "bytes": 163747
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/producer/core-artifacts.json": {
+      "sha256": "1089f24627d00eaad99c2597bac81f2f79e6e1fd460b6ec8575154f3b599d69e",
+      "bytes": 448485
+    },
+    ".maturin/q121-16-8/attempt-002/imported-fx-source-continuity-85/producer/core-artifacts.json": {
+      "sha256": "559775c19b9cd9a676f633b4cb5a7272edda83f3b82a37412e94a8e23c4ceed4",
+      "bytes": 448488
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz": {
+      "sha256": "8bde35ec77f28dfa8a7a0624a022cb62abe024d3269ee7380718a6ca396051d0",
+      "bytes": 1988999
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": {
+      "sha256": "0955e0d890a0d500d6374d9ed5b3dae27a78213d8881cf9dd0ec4fe4e3ad2a0d",
+      "bytes": 2352962
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": {
+      "sha256": "0955e0d890a0d500d6374d9ed5b3dae27a78213d8881cf9dd0ec4fe4e3ad2a0d",
+      "bytes": 2352962
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/native36-wheel.json": {
+      "sha256": "0149d5d57db977ebd4e6d7eb63e20badf94df0d1651ecc9347d8524d587f4cdb",
+      "bytes": 75336
+    },
+    ".maturin/q121-16-8/attempt-002/imported-fx-source-continuity-85/native36-wheel.json": {
+      "sha256": "e3db1aa9a66a4e35a7891114ea6ad1c2c1c23986efc21500c6e0c07db17a325e",
+      "bytes": 75188
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/native36/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": {
+      "sha256": "97fadf9988e7a864c750e5ef827278481e26d35676e752ce1a594f6188c0de2d",
+      "bytes": 7111312
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/baseline.json": {
+      "sha256": "136df4e26d0aa455a410159c75aa6f81f5a24fe0d7332f1f8ea7ba9de3c9458d",
+      "bytes": 91321
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/checkpoints-original.json": {
+      "sha256": "54d5671ed194c2d38fc821b45b2ed5722997c272404b525bea529b879dea9663",
+      "bytes": 2099
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/original-isolated-35-pending.bin": {
+      "sha256": "1113efa3b1f3f10d3a48153d5e46815b19e0facbbbd013d37abd387cc19d311c",
+      "bytes": 1063137
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/original-isolated-prefix.pkl": {
+      "sha256": "ac9921603e9208a33b0e72c3a42128c0c033c3812a0555d65c471bb5cf348fee",
+      "bytes": 83105
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/original-isolated-35-processed.bin": {
+      "sha256": "f7f717443cc947dda6e7d39ef743ecbf8760cdb1275c347e9c9cd1c69159ad36",
+      "bytes": 1076857
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/original-isolated-36-pending.bin": {
+      "sha256": "6c34b34eace131098affd7d98582a70f11f279af296dcf1000d5656db4f7753e",
+      "bytes": 1063153
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/original-isolated-36-processed.bin": {
+      "sha256": "569ab9d1d6d0d5224bf1e597184b7ba4e8c84f79bc5b666033e0edba91e4be8e",
+      "bytes": 1076873
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/original-pooled-cross-35-pending.bin": {
+      "sha256": "a219bb16268f0f815cf2461d169db8adfb9d76650ff04bd4131824f4949f95c1",
+      "bytes": 1063329
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/original-pooled-cross-prefix.pkl": {
+      "sha256": "0fde033e95479f844a3e808c2ed3670a60a2994e61eea6f90936fc788cf0d75f",
+      "bytes": 83174
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/original-pooled-cross-35-processed.bin": {
+      "sha256": "01b173922cdec7001590f992a6dd03aa8fd74f0d6ab03e449654df91fefedc5b",
+      "bytes": 1077065
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/original-pooled-cross-36-pending.bin": {
+      "sha256": "b03f0d55ec3e7d16cc4bd7900e06f3b89b6888372dd130951b5d4428394334b5",
+      "bytes": 1063345
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/original-pooled-cross-36-processed.bin": {
+      "sha256": "b4c551ba3dd9ab2dece246d6ba9688d087193a2e5c5853f8a5fd4c173e2081f5",
+      "bytes": 1077081
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/checkpoints-source.json": {
+      "sha256": "76f0a8fc5f95fd11fb9f57a203ac3490b1b35197c2affa4640ece3773670242a",
+      "bytes": 2479
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/checkpoints-wheel.json": {
+      "sha256": "76f0a8fc5f95fd11fb9f57a203ac3490b1b35197c2affa4640ece3773670242a",
+      "bytes": 2479
+    },
+    ".maturin/q121-16-8/attempt-002/imported-owner-open-frontier-86/checkpoints-sdist-wheel.json": {
+      "sha256": "76f0a8fc5f95fd11fb9f57a203ac3490b1b35197c2affa4640ece3773670242a",
+      "bytes": 2479
+    }
+  },
+  "retained": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-018-open-frontier-86/import_native_gate.py": "8d664598c9d32bd16fc742bcaf401da20334fce286a353bbd9399e51d9b385cb",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-018-open-frontier-86/opening_frontier_gate.py": "56f553db11a54aebbd09b32683d8fa1fd773c3f19676b01eb863afb7b2295ec6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-018-open-frontier-86/preflight-filesystem-before.txt": "b7efaf953aa4105e3ec66e70d48f9fc43ee2159f6ee7c1ccea1144a50e21bca3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-018-open-frontier-86/preflight-plan.patch": "fb691ffaefa5dce092ec530249b75a1adfe377e84f6b2d0cbb164cb3d85e85f1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-018-open-frontier-86/preflight-result.json": "b9e5bcbc92ee0da5b096b4fbda298646a3eb9a0188aa46d0c05955146d322dc2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-018-open-frontier-86/preflight.log": "15a358411a8eed09b64769f3d73111b4cac7f989fb037358d6d8536a9d8edb84",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-018-open-frontier-86/preflight.py": "5148a4b3d7561adffe29d497086a91c97aa60ebda3219ef6a4856452d9f03f63",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-018-open-frontier-86/preflight.timing": "2b2bfe22a543c0a50602db30a263052c1dcddca9ccac284d2603524027779b76",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-018-open-frontier-86/qualify.sh": "f792e375b315f03ec6a101d62b807895e76123f34cba528f99e9d35bd8652e1b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-018-open-frontier-86/verify_delta.py": "75691518abcabf674ac98608b1e575f80323f4a8bbd83094e98532d41e7dfbf0"
+  },
+  "cleanup": {
+    "status": "PASS_NO_SCRATCH_CREATED",
+    "input_pins_reverified": 27,
+    "remaining_scratch_bytes": 0,
+    "retained_bytes": 31068,
+    "available_bytes_before": 5939105792,
+    "available_bytes_after": 5939048448,
+    "observed_free_bytes_change": -57344,
+    "free_inodes_before": 5640540,
+    "free_inodes_after": 5640537
+  }
+}

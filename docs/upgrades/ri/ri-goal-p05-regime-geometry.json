@@ -1,0 +1,324 @@
+{
+  "schema": "quantbt.ri.goal_phase_05_regime_geometry.v1",
+  "phase": 5,
+  "status": "SCOPED_COMPLETE_ORIGINAL_CROSS_FIT_OPEN",
+  "steps": {
+    "21": "PASS_ORIGINAL_CONTINUOUS_BANK",
+    "22": "PASS_PATHS_AND_UINT64_CAPTURE",
+    "23": "PASS_INSTALLED_DESCRIPTIVE_GEOMETRY",
+    "24": "PARTIAL_SIGNED_CROSS_FIT_UNQUALIFIED",
+    "25": "PASS_INSTALLED_REPORT_AND_CUSTODY"
+  },
+  "admission": {
+    "path": "upgrade/private/ri/RI-06/goal-regime-geometry-01/attempt-001/admission.json",
+    "sha256": "b82639fd4dd2eb528768840661661402696f2d39d1c09bfab723ef2b2606d443"
+  },
+  "parallel": {
+    "q121": "fd2ab2934cef17bf2b6054b40aba4730dc5485cc",
+    "handoff_sha256": "886288a1c1dace780307e0121377b44bad2f5e1aadb3f2612027ce96f34b43f8",
+    "pending": [
+      "M docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json",
+      " M docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md",
+      " M docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md",
+      " M docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md",
+      " M docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md",
+      " M docs/upgrades/q121-16/migration.md",
+      " M src/quantbt/__init__.py",
+      " M src/quantbt/core/financial_action.py",
+      " M src/quantbt/core/financial_action_orders.py",
+      " M src/quantbt/core/financial_action_partition.py",
+      " M src/quantbt/core/financial_action_plan.py",
+      " M src/quantbt/core/financial_package_actions.py",
+      " M src/quantbt/core/financial_shared_package_cash.py",
+      " M src/quantbt/core/financial_stream_action.py",
+      " M upgrade/implement.md",
+      "?? docs/upgrades/q121-16/OWNED_SPOT_CONVERSION_ADMISSION.md",
+      "?? docs/upgrades/q121-16/OWNED_SPOT_CONVERSION_REPORT.md",
+      "?? docs/upgrades/q121-16/owned_spot_conversion_result.json",
+      "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+    ],
+    "relation": "Spot package conversion and RI geometry scopes are independent."
+  },
+  "source": {
+    "ri": "ae3f37fe68c93106b3fca9bfaedc444dcb0915c9",
+    "q121": "fd2ab2934cef17bf2b6054b40aba4730dc5485cc",
+    "candidate_commit": "d3df916d8f9df9666322d78ffd519078733f4b05",
+    "candidate_tree": "07b6b5bdf1f169e65fc3955f5b4026ca632f82ba",
+    "overlay_files": [
+      "src/quantbt/diagnostics/assessment.py",
+      "src/quantbt/diagnostics/regime_trial_evidence.py",
+      "src/quantbt/diagnostics/geometry/regime.py",
+      "tests/diagnostics/test_regime_parameter_panel.py"
+    ]
+  },
+  "candidate_pack": {
+    "path": "upgrade/private/ri/RI-06/goal-regime-geometry-01/attempt-001/retained-control/candidate-parent-relative.pack",
+    "sha256": "ba7a49a4031dc7eba40bc3e0ee512167e6827a3732588910770426ae5e5e049e"
+  },
+  "production_artifacts": {
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-06/goal-regime-geometry-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "cc6340ed0a40a78e952ebc367300aeed4967a25e886c2f316f34b4223f275537",
+      "bytes": 2455457
+    },
+    "sdist": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-06/goal-regime-geometry-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "f0e79f7c507b3ef81c9ccf85a223b533ffad7277442b7f5ca6b29d6e28c78ee5",
+      "bytes": 2069131
+    },
+    "sdist-wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-06/goal-regime-geometry-01/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "cc6340ed0a40a78e952ebc367300aeed4967a25e886c2f316f34b4223f275537",
+      "bytes": 2455457
+    }
+  },
+  "tested_example": {
+    "path": "examples/ri_research_panel.py",
+    "sha256": "21173b09d046368b7091cafbfd9f36cdb855ccccf3ffdc4497dce97ba4d6e2fa"
+  },
+  "verification": {
+    "targets": {
+      "source": {
+        "tests": 126,
+        "junit": {
+          "path": "upgrade/private/ri/RI-06/goal-regime-geometry-01/attempt-001/retained-control/pytest-v3-source.xml",
+          "sha256": "73e91a6ec3eeb9319fb7b351c10ff853690458027f047dd5528c6bcdf875442b"
+        },
+        "outputs": {
+          "geometry.json": {
+            "path": "upgrade/private/ri/RI-06/goal-regime-geometry-01/attempt-001/retained-control/source/geometry.json",
+            "sha256": "4c72c596fa93857b9d01f7716d7daf0bb2f1a8bc942abc0ec415c0f13ce7c1db"
+          },
+          "controls.json": {
+            "path": "upgrade/private/ri/RI-06/goal-regime-geometry-01/attempt-001/retained-control/source/controls.json",
+            "sha256": "63950f1b647d176ded12c1c0b200c1c6944b0f5627d7b0a2f1a0f8a22e00802a"
+          }
+        }
+      },
+      "wheel": {
+        "tests": 126,
+        "junit": {
+          "path": "upgrade/private/ri/RI-06/goal-regime-geometry-01/attempt-001/retained-control/pytest-v3-wheel.xml",
+          "sha256": "adf50e012cbe81e1d20b35d20b14934d4e285c4fca5b90b381033a9d36f0ecfe"
+        },
+        "outputs": {
+          "geometry.json": {
+            "path": "upgrade/private/ri/RI-06/goal-regime-geometry-01/attempt-001/retained-control/wheel/geometry.json",
+            "sha256": "4c72c596fa93857b9d01f7716d7daf0bb2f1a8bc942abc0ec415c0f13ce7c1db"
+          },
+          "controls.json": {
+            "path": "upgrade/private/ri/RI-06/goal-regime-geometry-01/attempt-001/retained-control/wheel/controls.json",
+            "sha256": "63950f1b647d176ded12c1c0b200c1c6944b0f5627d7b0a2f1a0f8a22e00802a"
+          }
+        }
+      },
+      "sdist-wheel": {
+        "tests": 126,
+        "junit": {
+          "path": "upgrade/private/ri/RI-06/goal-regime-geometry-01/attempt-001/retained-control/pytest-v3-sdist-wheel.xml",
+          "sha256": "963982da03a95465a23bae50c58d58c0d184b05f6a7c51dc7a7840d805a77306"
+        },
+        "outputs": {
+          "geometry.json": {
+            "path": "upgrade/private/ri/RI-06/goal-regime-geometry-01/attempt-001/retained-control/sdist-wheel/geometry.json",
+            "sha256": "4c72c596fa93857b9d01f7716d7daf0bb2f1a8bc942abc0ec415c0f13ce7c1db"
+          },
+          "controls.json": {
+            "path": "upgrade/private/ri/RI-06/goal-regime-geometry-01/attempt-001/retained-control/sdist-wheel/controls.json",
+            "sha256": "63950f1b647d176ded12c1c0b200c1c6944b0f5627d7b0a2f1a0f8a22e00802a"
+          }
+        }
+      }
+    },
+    "original": {
+      "capture_rows": 6,
+      "independent_gap": 0.0002166794464331448,
+      "independent_total_dispersion": 1.6725277556322824e-06,
+      "max_id": "18446744073709551615",
+      "optimizer_calls": 0,
+      "original_financial_runs": 0,
+      "original_report_id": "2f7a7f1739ced24ef0ecb57044181d0b27576a576f955535840c69a1b1259e05",
+      "scope": "original continuous Mode 5 and separate reset capture",
+      "selected_id": "0d958f8511722cdaec446107b41d96f485f95a6511fc37797e43a3eecec7953c",
+      "warm_revocation": true
+    },
+    "geometry": {
+      "basins": [
+        {
+          "candidates": [
+            "6b50798f709c06316facd8b0a40f6b662bca3a4e7997a811e0930aeb5b69e156"
+          ],
+          "design_mass": 0.3333333333333333,
+          "state": "earlier",
+          "status": "OBSERVED_BASIN"
+        },
+        {
+          "candidates": [
+            "3e35194ce70a7619f6baa41509621bd6a0bbd0c04ef6e9c2e73e4f8eea1eb641"
+          ],
+          "design_mass": 0.3333333333333333,
+          "state": "later",
+          "status": "OBSERVED_BASIN"
+        }
+      ],
+      "binding": {
+        "bank_id": "add532990d79ff9e27ec532f2229b6b324513906400b01a8ddaf25c36a0a995d",
+        "ledger_snapshot_id": "69bd0124c5fe66b0a0eba2dd1830d3250e92fce0e30bc0996f4990bdb9496861",
+        "metric": {
+          "channel": "RETAINED_PERIOD_NET_SIMPLE_RETURN",
+          "direction": "maximize",
+          "estimator": "arithmetic_mean.v1",
+          "metric_id": "net_simple_mean.v1",
+          "unit": "decimal_return"
+        },
+        "partition_id": "5c1f1991b26a1784a5be5f7e522724e0c52edd89512727b4c2e3e573656b9daa"
+      },
+      "candidate_ids": [
+        "6b50798f709c06316facd8b0a40f6b662bca3a4e7997a811e0930aeb5b69e156",
+        "cd17bce76552d0269776c27a16cae47ee93759cb9e3570d6ed7efb8274ff224f",
+        "3e35194ce70a7619f6baa41509621bd6a0bbd0c04ef6e9c2e73e4f8eea1eb641"
+      ],
+      "dispersion": {
+        "interaction": 7.905526794673908e-07,
+        "interaction_share": 0.4726693932612976,
+        "parameter": 4.551016042586535e-07,
+        "state": 4.268734719062383e-07,
+        "total": 1.6725277556322826e-06,
+        "zero_total_reason": null
+      },
+      "empty_states": [
+        "UNKNOWN"
+      ],
+      "estimator": "equal_candidate_occupancy_weighted_population.v1",
+      "gap": {
+        "claim": "HINDSIGHT_COMMON_BANK",
+        "oracle": 0.0005688524346798701,
+        "state_choices": [
+          {
+            "candidate_id": "6b50798f709c06316facd8b0a40f6b662bca3a4e7997a811e0930aeb5b69e156",
+            "state": "earlier",
+            "weight": 0.5
+          },
+          {
+            "candidate_id": "3e35194ce70a7619f6baa41509621bd6a0bbd0c04ef6e9c2e73e4f8eea1eb641",
+            "state": "later",
+            "weight": 0.5
+          }
+        ],
+        "static": 0.0003521729882467253,
+        "static_candidate": "3e35194ce70a7619f6baa41509621bd6a0bbd0c04ef6e9c2e73e4f8eea1eb641",
+        "tie_rule": "FROZEN_BANK_ORDER",
+        "units": "decimal_return",
+        "value": 0.0002166794464331448
+      },
+      "missing_probe_plan": {
+        "execution": "SEPARATE_REGISTERED_PLAN",
+        "requested_cells": [],
+        "status": "NO_MISSING_CELLS"
+      },
+      "pairs": [
+        {
+          "eligible_pairs": 3,
+          "excluded_pairs": 0,
+          "fraction": 0.6666666666666666,
+          "left": "earlier",
+          "reversed_pairs": 2,
+          "right": "later"
+        }
+      ],
+      "plan_ref": {
+        "pointer": "",
+        "sha256": "d26331622dc84c7122bd39a4e37d95f7b0b096614c78ec280f0e0d6d700e7174",
+        "source": "geometry"
+      },
+      "schema": "quantbt.ri.regime_geometry.v1",
+      "status": "DESCRIPTIVE_COMMON_SUPPORT",
+      "support": [
+        {
+          "periods": 16,
+          "state": "earlier",
+          "status": "ELIGIBLE_PERIODS"
+        },
+        {
+          "periods": 16,
+          "state": "later",
+          "status": "ELIGIBLE_PERIODS"
+        }
+      ]
+    },
+    "retained_failed_attempts": [
+      {
+        "event": "END",
+        "key": "cold-source",
+        "utc": "2026-11-28T15:49:55.577361+00:00",
+        "exit_code": 1,
+        "sha256": "8a5eef9f0d327b425d11267ee43ac79a8f5b59fe96ff545b5c93aa8eb90b2d25"
+      },
+      {
+        "event": "END",
+        "key": "qualify-source",
+        "utc": "2026-11-28T17:36:05.653440+00:00",
+        "exit_code": 2,
+        "sha256": "028c539ae7dce174141b687591411a51739d9aeb13d435c9e9a04cd8ad5bd873"
+      },
+      {
+        "event": "END",
+        "key": "qualify-final-source",
+        "utc": "2026-11-28T17:36:37.783697+00:00",
+        "exit_code": 1,
+        "sha256": "aa160beec0111c7a90a31313dd4c9c143e5cda76502da1ba71320dea2ef26cd5"
+      }
+    ]
+  },
+  "cleanup": {
+    "path": "upgrade/private/ri/RI-06/goal-regime-geometry-01/attempt-001/custody.json",
+    "sha256": "002567c128d65850143f94b0fc28790fb00e0f4aaaafee2ea721b63471441e38",
+    "protected_paths": 87,
+    "remaining_scratch_bytes": 0,
+    "observed_free_bytes": 112082944,
+    "before": {
+      "bytes": 5538340864,
+      "inodes": 5558722
+    },
+    "after": {
+      "bytes": 5650423808,
+      "inodes": 5567555
+    }
+  },
+  "coverage": {
+    "id": "original-mode5-common-bank-geometry",
+    "status": "SCOPED_INSTALLED_PASS",
+    "requirements": [
+      "PAR-01",
+      "PAR-02",
+      "PAR-04",
+      "V11-19",
+      "V11-20",
+      "V12-17",
+      "V12-19",
+      "V12-54",
+      "V12-61"
+    ],
+    "observed": "Uniform effective candidate and occupancy weighted dispersion, explicit ranks, nonnegative hindsight gap, refused incomplete common scope."
+  },
+  "technical_debt": [
+    {
+      "owner": "RI",
+      "issue": "Only arithmetic net simple return and uniform effective-candidate weights are admitted.",
+      "impact": "Nonlinear or additional objective channels need a distinct estimator and support contract."
+    }
+  ],
+  "gaps": [
+    {
+      "owner": "RI and Mode 5 study owner",
+      "issue": "No original prefix and independent later response roster was admitted.",
+      "impact": "The original study has one full development vintage. Signed cross-fitted value is unqualified.",
+      "next": "Bind ordered train and evaluation cohorts, mature observation clocks and frozen state-specific choices on the same bank."
+    }
+  ],
+  "approvals": {
+    "verified_scope": null,
+    "next_phase": 6,
+    "next_condition": "Advance local approval, methodology-owner recipe check before a new execution."
+  }
+}

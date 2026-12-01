@@ -1,0 +1,325 @@
+{
+  "schema": "quantbt.ri.goal_phase_06_forward_readback.v1",
+  "phase": 6,
+  "status": "SCOPED_EXISTING_RECIPE_REQUALIFIED_NEW_COHORT_OPEN",
+  "steps": {
+    "26": "PRIOR_OWNER_APPROVED_RECIPE_PINNED",
+    "27": "EXACT_PRIOR_ORIGINS_AND_COSTS_PINNED",
+    "28": "ORIGINAL_OPT_IN_EXECUTION_AND_OBSERVER_VERIFIED",
+    "29": "PASS_REGRESSION_AND_ORIGINALS",
+    "30": "INSTALLED_READBACK_PASS_PROSPECTIVE_LAUNCH_OPEN"
+  },
+  "admission": {
+    "path": "upgrade/private/ri/RI-08/goal-forward-readback-01/attempt-001/admission.json",
+    "sha256": "bcf2525977560ee0373ccab7f9d945f1ab2ce733b798ce2a1fe6a93970eb2af5"
+  },
+  "head": "633e86ae62b5e31732ab27df7b9519c581b0d750",
+  "q121": "fd2ab2934cef17bf2b6054b40aba4730dc5485cc",
+  "q121_51_crosscheck": {
+    "base": "fd2ab2934cef17bf2b6054b40aba4730dc5485cc",
+    "q121": "7ff1fe9e4b623e449875d5bcf7bedec499a45c9f",
+    "files": {
+      "src/quantbt/__init__.py": "f027baabe7c2fb3187926d2fdcfbe1757040d1486c893f5b61b5f4198bb63dd0",
+      "src/quantbt/core/financial_action.py": "0c86eea2e4a8ed2938d5e7e3e613045b4d1542949f164493cf557703b6e970a5",
+      "src/quantbt/core/financial_action_orders.py": "adde8adc610832025a0860bc01a706c1bd177aacd617940af3b408e4ba263623",
+      "src/quantbt/core/financial_action_partition.py": "413c78beb0ea2a0341dd6ff7aefb295ae21cc8afbaff8c254a253316978e7bc2",
+      "src/quantbt/core/financial_action_plan.py": "4970588a3c2378bf2e6c8c9d32549ec81d475c0f0b000545021cc9384a23bd5c",
+      "src/quantbt/core/financial_package_actions.py": "c4d7bf54c9d238b907c0be517bee7242e5d2502decde8bee0713efa33c04f9ef",
+      "src/quantbt/core/financial_shared_package_cash.py": "d79209f5f92e5325febc37285f999ade68ba6740765d12d91c0ebc5fbf7989e0",
+      "src/quantbt/core/financial_stream_action.py": "9cefa41b73cd8ca79d467549c52745d83bc435bb2e63e3105d70c303230275c6"
+    },
+    "terminal_sha256": "02667449b444a7b33272103a976d334668aba4136489525a4b95fe9aabfba48a",
+    "note": "Q121 changes own spot package accounting and exports. RI uses retained Mode 4 and its current diagnostic owners.",
+    "readback": {
+      "path": "upgrade/private/ri/RI-08/goal-forward-readback-01/attempt-001/retained-control/q121-51-source.json",
+      "sha256": "2a2876f0824296ca044396ce0e325fb94fd7f1a36a90ea6939e0b38d5ebc7a45"
+    },
+    "junit": {
+      "path": "upgrade/private/ri/RI-08/goal-forward-readback-01/attempt-001/retained-control/pytest-q121-51.xml",
+      "sha256": "3898efac704206c22e22a7cc5a15ece52860c3a8325ddc12c7fc5ad7603c148a"
+    },
+    "tests": 114
+  },
+  "synchronized_commit": "03d8b472717835fb38baf9ab9faa5607a8519246",
+  "synchronized_tree": "754be9bb2a0b2b1347f32c17d6124981764e67fd",
+  "handoff_sha256": "886288a1c1dace780307e0121377b44bad2f5e1aadb3f2612027ce96f34b43f8",
+  "artifacts": {
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-06/goal-regime-geometry-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "cc6340ed0a40a78e952ebc367300aeed4967a25e886c2f316f34b4223f275537",
+      "bytes": 2455457
+    },
+    "sdist": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-06/goal-regime-geometry-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "f0e79f7c507b3ef81c9ccf85a223b533ffad7277442b7f5ca6b29d6e28c78ee5",
+      "bytes": 2069131
+    },
+    "sdist-wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-06/goal-regime-geometry-01/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "cc6340ed0a40a78e952ebc367300aeed4967a25e886c2f316f34b4223f275537",
+      "bytes": 2455457
+    }
+  },
+  "verification": {
+    "targets": {
+      "source": {
+        "tests": 114,
+        "junit": {
+          "path": "upgrade/private/ri/RI-08/goal-forward-readback-01/attempt-001/retained-control/pytest-v4-source.xml",
+          "sha256": "33cde7a74f718489c31ce0a174dbe359bf095a9959fcc7deec1c555dde0ed59d"
+        },
+        "original_policy_readback": {
+          "path": "upgrade/private/ri/RI-08/goal-forward-readback-01/attempt-001/retained-control/source.json",
+          "sha256": "2a2876f0824296ca044396ce0e325fb94fd7f1a36a90ea6939e0b38d5ebc7a45"
+        }
+      },
+      "wheel": {
+        "tests": 114,
+        "junit": {
+          "path": "upgrade/private/ri/RI-08/goal-forward-readback-01/attempt-001/retained-control/pytest-v4-wheel.xml",
+          "sha256": "00124896f62959ec1628eb54fe722c1c462d01e740cddd6631cc2396e8b1d162"
+        },
+        "original_policy_readback": {
+          "path": "upgrade/private/ri/RI-08/goal-forward-readback-01/attempt-001/retained-control/wheel.json",
+          "sha256": "2a2876f0824296ca044396ce0e325fb94fd7f1a36a90ea6939e0b38d5ebc7a45"
+        }
+      },
+      "sdist-wheel": {
+        "tests": 114,
+        "junit": {
+          "path": "upgrade/private/ri/RI-08/goal-forward-readback-01/attempt-001/retained-control/pytest-v4-sdist-wheel.xml",
+          "sha256": "566aaa52c4d936b90958262ceef3dffb12be31356c0812099c9092619ec2b653"
+        },
+        "original_policy_readback": {
+          "path": "upgrade/private/ri/RI-08/goal-forward-readback-01/attempt-001/retained-control/sdist-wheel.json",
+          "sha256": "2a2876f0824296ca044396ce0e325fb94fd7f1a36a90ea6939e0b38d5ebc7a45"
+        }
+      }
+    },
+    "original": {
+      "arm_ordered_attempts": 40,
+      "arms": {
+        "C0": {
+          "fees": 2.7556277638496045,
+          "fills": 96,
+          "funding": 0.21864584664428327,
+          "rows": [
+            {
+              "decision": "d47206feca58d8328ca5b65f4379ab2a5307766b5648082149accdf45ae86596",
+              "fills": 20,
+              "fold_id": 0,
+              "gate": null,
+              "net": -1.973656296646368,
+              "revision": "1410041cb1095abccc2df7d4aab5dce13de62ab510f3fdd0def34fab9808e463",
+              "selected": {
+                "window": 3
+              },
+              "status": "OBSERVED"
+            },
+            {
+              "decision": "7cd3f6b6050398bd364f89905133e048fc0ffa387e4d4b42b410295317c3f846",
+              "fills": 18,
+              "fold_id": 1,
+              "gate": null,
+              "net": 3.2821968306889175,
+              "revision": "7d14b389a88453604b2621ca4111b7e7bead4ad41a63cf1f2fc331d29241ea85",
+              "selected": {
+                "window": 3
+              },
+              "status": "OBSERVED"
+            },
+            {
+              "decision": "7e318f25a6390a0fc6d0b083633f75555db5d3ef41f45880d2fcc249eba5241f",
+              "fills": 20,
+              "fold_id": 2,
+              "gate": null,
+              "net": -1.6676780298403173,
+              "revision": "e50e0f5c2d4027eb02a3185f066904671e4ae8a2cd9bb8d764e172a7a5bcd107",
+              "selected": {
+                "window": 3
+              },
+              "status": "OBSERVED"
+            },
+            {
+              "decision": "dbc2c98f751db0ac12f7b51e09744f1571f2f426fb38a8add1c56aa3f425824c",
+              "fills": 20,
+              "fold_id": 3,
+              "gate": null,
+              "net": 2.5447670283137995,
+              "revision": "546752b57aa0d102abe2a37d8f1ef04625509106e11f92ff6bcd321cc54d11bb",
+              "selected": {
+                "window": 3
+              },
+              "status": "OBSERVED"
+            },
+            {
+              "decision": "76ec97045030b22a06d2ad20cfec76d6102c37dff90295468e5c448a5c2569f0",
+              "fills": 18,
+              "fold_id": 4,
+              "gate": null,
+              "net": -0.19344313223700738,
+              "revision": "397c3210a28bfb1e12d9a94a40e7b87c52ed08e7833d1b93fc87d9a9f0a0df25",
+              "selected": {
+                "window": 3
+              },
+              "status": "OBSERVED"
+            }
+          ],
+          "terminal_equity": 20001.99218640028
+        },
+        "C1": {
+          "fees": 2.7556277638496045,
+          "fills": 96,
+          "funding": 0.21864584664428327,
+          "rows": [
+            {
+              "decision": "58e9860f6de83b271690f32c6cafb00d17e16218fd774b7e315e01747f99d45d",
+              "fills": 20,
+              "fold_id": 0,
+              "gate": "PROPOSAL_ALLOWED",
+              "net": -1.973656296646368,
+              "revision": "76eceb1ef46a15fb108fd8d9c9add80387529a1a093bd0d5354d235a6fff9a8a",
+              "selected": {
+                "window": 3
+              },
+              "status": "OBSERVED"
+            },
+            {
+              "decision": "69d3f845c31d36b64073ce8bf433e6d0a8013549d87a969188351a11fc3baba9",
+              "fills": 18,
+              "fold_id": 1,
+              "gate": "NATIVE_ANCHOR_FALLBACK",
+              "net": 3.2821968306889175,
+              "revision": "2f4d613eae4aa60fa4bef5f5f8c3393bfea02d14f5c101e9a0f112806d13de47",
+              "selected": {
+                "window": 3
+              },
+              "status": "OBSERVED"
+            },
+            {
+              "decision": "57a9c61a0f757916d8b35cd23fb28ba6ec19f9d3e9aefc5037de5112629cb1a2",
+              "fills": 20,
+              "fold_id": 2,
+              "gate": "PROPOSAL_ALLOWED",
+              "net": -1.6676780298403173,
+              "revision": "338f82d5d819e77c67fe9c4ade9d23f5a3d375edfd7a372c75d521cf2206e0a5",
+              "selected": {
+                "window": 3
+              },
+              "status": "OBSERVED"
+            },
+            {
+              "decision": "902980c7109ad606d0a9320314e7d2f73fa5976f7a6400d939820981baad32e3",
+              "fills": 20,
+              "fold_id": 3,
+              "gate": "PROPOSAL_ALLOWED",
+              "net": 2.5447670283137995,
+              "revision": "fb155754af1ee4393ebeb106f1137483a42fb9b0db44582abe67b9e6484699db",
+              "selected": {
+                "window": 3
+              },
+              "status": "OBSERVED"
+            },
+            {
+              "decision": "71adf029328a16d2f739f7c2e00282159f53d29cbcd0499d4d45fcb096842833",
+              "fills": 18,
+              "fold_id": 4,
+              "gate": "PROPOSAL_ALLOWED",
+              "net": -0.19344313223700738,
+              "revision": "0c2262bc20d42d92552fdf952a18de38d498fd7b2567a4c9b200a01d4c17c331",
+              "selected": {
+                "window": 3
+              },
+              "status": "OBSERVED"
+            }
+          ],
+          "terminal_equity": 20001.99218640028
+        }
+      },
+      "confirmation_looks": 0,
+      "deployed_acct": "ORIGINAL_CONTINUOUS",
+      "empirical_verdict": "INCONCLUSIVE_FIVE_SYNTHETIC_ORIGINS",
+      "new_optimization": 0,
+      "observed_delta_usd": 0.0,
+      "observed_origins": 5,
+      "observer_acct": "INDEPENDENT_RESET",
+      "original_reexecution": 0,
+      "registration_id": "11bd9d18905e31e36b2653882e3e609398653c9d7250507ee25e1b7b5a6c005e",
+      "schema": "quantbt.ri.development_pair_readback.v1",
+      "scope": "EXACT_PRIOR_REGISTERED_SYNTHETIC_DEVELOPMENT"
+    },
+    "retained_failed_attempts": [
+      {
+        "event": "END",
+        "key": "source-read",
+        "utc": "2026-11-28T17:41:49.809657+00:00",
+        "exit_code": 1,
+        "sha256": "bde2f7130b0e7bd710ec35c06bccc04dd1ed5f11b75314427a7fcd04a2fa7dc3"
+      },
+      {
+        "event": "END",
+        "key": "source-read-v2",
+        "utc": "2026-11-28T17:42:06.431161+00:00",
+        "exit_code": 1,
+        "sha256": "1eb51d1698082b9ed5c80924aa84aae81ee0b3b30d1f494ea19c60b527d1ccc5"
+      },
+      {
+        "event": "END",
+        "key": "qualify-source",
+        "utc": "2026-11-28T17:42:55.333744+00:00",
+        "exit_code": 2,
+        "sha256": "63a5572ba701336297cad3d542359356b10e312c2dc2e36e3c4b10a97a1a8046"
+      },
+      {
+        "event": "END",
+        "key": "qualify-v2-source",
+        "utc": "2026-11-28T17:43:42.129547+00:00",
+        "exit_code": 1,
+        "sha256": "ce1900e3095b4854e3a24c7f69a6b479b5231863398438fd32cc3ca5987fa5c9"
+      },
+      {
+        "event": "END",
+        "key": "qualify-v3-source",
+        "utc": "2026-11-28T17:44:25.122186+00:00",
+        "exit_code": 1,
+        "sha256": "249cbdadc5c8197dca635f9d8e5b9b8f36a4b9e1b40fc91f52296834ff397477"
+      }
+    ]
+  },
+  "cleanup": {
+    "path": "upgrade/private/ri/RI-08/goal-forward-readback-01/attempt-001/custody.json",
+    "sha256": "a110a03020a8ec21d5f0b38899a5310f4429c5f040efb421e355d183211d0b78",
+    "protected_paths": 174,
+    "remaining_scratch_bytes": 0,
+    "observed_free_bytes": 77524992,
+    "before": {
+      "bytes": 5559709696,
+      "inodes": 5562853
+    },
+    "after": {
+      "bytes": 5637234688,
+      "inodes": 5569070
+    }
+  },
+  "debt": [
+    {
+      "owner": "RI and Mode 4 methodology owner",
+      "issue": "The retained recipe only demonstrates this calendar, optimizer, single-symbol cost model and anchor fallback.",
+      "impact": "No claim for a different observer, scheduler, production optimization or independent holdout."
+    }
+  ],
+  "gap": [
+    {
+      "owner": "Mode 4 or 5 methodology owner",
+      "issue": "A prospective new development recipe or cohort lacks an admitted objective, activation, support and read scope.",
+      "impact": "Only the original five development groups are qualified under this package.",
+      "prerequisite": "Authorize a newly frozen recipe and finite cohort before scheduling new evaluator work."
+    }
+  ],
+  "approvals": {
+    "verified_scope": null,
+    "any_prospective_launch": "Methodology-owner decision",
+    "next_phase": 7,
+    "next_phase_state": "ADVANCE_APPROVED"
+  }
+}

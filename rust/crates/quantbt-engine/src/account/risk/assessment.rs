@@ -117,8 +117,8 @@ pub(super) fn snapshot(
                 loss,
             });
         }
-        let basis = match usable.map(|p| p.method) {
-            Some(RiskMethodV1::Gross | RiskMethodV1::CrossGross(_)) => gross,
+        let basis = match usable.map(|p| &p.method) {
+            Some(RiskMethodV1::Gross | RiskMethodV1::CrossGross(_) | RiskMethodV1::TieredGross(_)) => gross,
             Some(RiskMethodV1::Scenario) if scenario_results.is_empty() => {
                 issues.push(RiskIssueV1::MissingScenarios(physical));
                 None
@@ -143,14 +143,17 @@ pub(super) fn snapshot(
                     (finite(p.initial_rate * basis + p.initial_addon)?).max(p.initial_floor)
                         + im_charge,
                 )?;
-                let mm = finite(
-                    (finite(p.maintenance_rate * basis + p.maintenance_addon)?)
-                        .max(p.maintenance_floor)
-                        + mm_charge,
-                )?;
-                Ok::<_, FinancialErrorV1>((im, mm))
+                let mm = match &profile.method {
+                    RiskMethodV1::TieredGross(schedule) => {
+                        super::tiered::maintenance(account, &base, &request.frame, physical, schedule)?
+                    }
+                    _ => Some(finite(p.maintenance_rate * basis + p.maintenance_addon)?),
+                };
+                mm.map(|amount| finite(amount.max(p.maintenance_floor) + mm_charge).map(|mm| (im, mm)))
+                    .transpose()
             })
-            .transpose()?;
+            .transpose()?
+            .flatten();
         let initial_margin = margin.map(|m| m.0);
         let maintenance_margin = margin.map(|m| m.1);
         let initial_shortfall = initial_margin
@@ -253,7 +256,7 @@ pub(super) fn snapshot(
             factors,
             profile_id: profile.map(|p| p.profile_id),
             profile_revision: profile.map(|p| p.revision),
-            method: profile.map(|p| p.method),
+            method: profile.map(|p| p.method.clone()),
             nav,
             eligible_collateral: collateral,
             gross_exposure: gross,

@@ -1,0 +1,109 @@
+{
+  "schema": "quantbt.ri.phase11.review_correction_84.v1",
+  "status": "SCOPED_SOURCE_PASS_REAL_ADMISSION_OPEN",
+  "ri": "6588ba911055f038185f8e209a2e78bef98156a3",
+  "q121": "0027bacd5323f383e5691b4b8d713e9cedd78246",
+  "verification": {
+    "red": {
+      "cases": {
+        "test_review_refuses_replaced_ledger_and_can_use_exact_restore[directory]": "FAIL",
+        "test_review_refuses_replaced_ledger_and_can_use_exact_restore[symlink]": "FAIL",
+        "test_review_refuses_replaced_ledger_and_can_use_exact_restore[absent]": "FAIL"
+      },
+      "wall_seconds": 6.76,
+      "peak_rss_bytes": 198864896
+    },
+    "green": {
+      "cases": {
+        "test_uncovered_or_premature_access_does_not_book": "PASS",
+        "test_overlap_split_identity_and_development_role_are_refused": "PASS",
+        "test_tampered_archive_spends_attempt_and_receipt_detects_tamper": "PASS",
+        "test_independent_requires_authenticated_external_owner_and_reviewer": "PASS",
+        "test_review_refuses_replaced_ledger_and_can_use_exact_restore[directory]": "PASS",
+        "test_review_refuses_replaced_ledger_and_can_use_exact_restore[symlink]": "PASS",
+        "test_review_refuses_replaced_ledger_and_can_use_exact_restore[absent]": "PASS",
+        "test_registered_net_uncertainty_uses_all_origin_groups": "PASS",
+        "test_inflight_contender_cannot_open_the_same_look": "PASS",
+        "test_interrupted_booking_survives_another_ledger_handle": "PASS",
+        "test_outcome_budget_failure_leaves_a_terminal_receipt": "PASS"
+      },
+      "wall_seconds": 6.42,
+      "peak_rss_bytes": 199446528
+    }
+  },
+  "source": {
+    "red": {
+      "src/quantbt/diagnostics/decisions/confirmation.py": "875d5fefeb96d9be1238b8cbd8e88c440edc5145b7f9422b15d8d1c2ea0ef5f2",
+      "tests/diagnostics/test_ri_confirmation.py": "20cfa5547d415de4d9fe45f1c59bfc13b61a39d45ba642843df178e6ac92c2ca"
+    },
+    "green": {
+      "src/quantbt/diagnostics/decisions/confirmation.py": "243c2971d1af134f213b4e480c6ca6f1bdfa5f014114d36edd3f87f8ef4784c4",
+      "tests/diagnostics/test_ri_confirmation.py": "20cfa5547d415de4d9fe45f1c59bfc13b61a39d45ba642843df178e6ac92c2ca"
+    }
+  },
+  "resource_budget": {
+    "workers": 1,
+    "max_seconds": 120,
+    "peak_rss_bytes": 536870912,
+    "peak_disk_bytes": 16777216,
+    "retained_bytes": 4194304,
+    "free_reserve_bytes": 5368709120
+  },
+  "independent_looks": 0,
+  "independent_outcomes_read": 0,
+  "missing_external_bindings": 10,
+  "installed_correction_qualified": false,
+  "preserved_pins": {
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-confirmation-protocol.json": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p11-review-continuity-84.json": "f473a8ffbe543b4c16c3cacd21677aaec6e147e1d99b8c693243fb968478419d",
+    "upgrade/local/ri-v1.2/src/quantbt/diagnostics/decisions/confirmation.py": "243c2971d1af134f213b4e480c6ca6f1bdfa5f014114d36edd3f87f8ef4784c4",
+    "upgrade/local/ri-v1.2/tests/diagnostics/test_ri_confirmation.py": "20cfa5547d415de4d9fe45f1c59bfc13b61a39d45ba642843df178e6ac92c2ca",
+    "upgrade/local/ri-v1.2/upgrade/implement.md": "7a469dc784ca409830be0668f7ed51f3e9cf122882d1986a34fc3de2bb615354",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-correction-84/green.xml": "b1f80812d208f765d52f1f41a7461c69ae4dae8635e9344ecc4ce91e809e47b2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-correction-84/storage-preflight-01.log": "32db05cdcec877e2252e15c0a1317146897b5a25690e59ec445d6ffab61d083b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-correction-84/green-exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-correction-84/red-source.sha256": "3129dc3124e00cac5a4727e4dca179d89f4170f2bf7129471fd7b3fa3c8d7951",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-correction-84/red-exit.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-correction-84/filesystem-before.txt": "c2c694625b337640cbcac3ea663d1d8926ef0b944a3bd18747cd0627a55caa39",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-correction-84/green.log": "e2d158de71b7ffab22d2705d32aa69e0600a0cae9fe97ab986fa231585ea5f31",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-correction-84/admission-plan.patch": "0792766f1d203f3cbd05e0b86a72fe7c12b67642194446ecef3076befd681aac",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-correction-84/closeout.py": "617c988b7b056e164f8d22e3dfccbe390a410a296c46920253211c1963535795",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-correction-84/red.xml": "777725012db5ad25ebcd0b13f8c6b4037a1b2391a7f1b954b37eb025c8620442",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-correction-84/red.log": "38fde960bbde3e67bfaee14bf109466939a06d6af5d3af554638a292d694c074",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-correction-84/green-source.sha256": "ffcd1d7119907f0e98755b6de8c6dcbc1ce388896f17e86f263c384219e24988",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-correction-84/fixture-receipts/green/test_review_refuses_replaced_l2/ledger/ri-mode4-calendar-efficiency-v1-independent.start.json": "5e6023ddfdc28745d0da29ef4997cb936693523c88284d52a2fe1a02efeb4cdf",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-correction-84/fixture-receipts/green/test_review_refuses_replaced_l2/ledger/ri-mode4-calendar-efficiency-v1-independent.review.json": "fa696a5e34b4b64bc5b840168b0f1b664ba5e0a203ae0818ecb28cd31f2cbf20",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-correction-84/fixture-receipts/green/test_review_refuses_replaced_l2/ledger/ri-mode4-calendar-efficiency-v1-independent.end.json": "63bdd148c8b9b383f4e074e18360db900955bf214d41a1851881a1f8e29287aa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-correction-84/fixture-receipts/green/test_review_refuses_replaced_l1/ledger/ri-mode4-calendar-efficiency-v1-independent.start.json": "5e6023ddfdc28745d0da29ef4997cb936693523c88284d52a2fe1a02efeb4cdf",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-correction-84/fixture-receipts/green/test_review_refuses_replaced_l1/ledger/ri-mode4-calendar-efficiency-v1-independent.review.json": "fa696a5e34b4b64bc5b840168b0f1b664ba5e0a203ae0818ecb28cd31f2cbf20",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-correction-84/fixture-receipts/green/test_review_refuses_replaced_l1/ledger/ri-mode4-calendar-efficiency-v1-independent.end.json": "63bdd148c8b9b383f4e074e18360db900955bf214d41a1851881a1f8e29287aa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-correction-84/fixture-receipts/green/test_review_refuses_replaced_l0/ledger/ri-mode4-calendar-efficiency-v1-independent.start.json": "5e6023ddfdc28745d0da29ef4997cb936693523c88284d52a2fe1a02efeb4cdf",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-correction-84/fixture-receipts/green/test_review_refuses_replaced_l0/ledger/ri-mode4-calendar-efficiency-v1-independent.review.json": "fa696a5e34b4b64bc5b840168b0f1b664ba5e0a203ae0818ecb28cd31f2cbf20",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-correction-84/fixture-receipts/green/test_review_refuses_replaced_l0/ledger/ri-mode4-calendar-efficiency-v1-independent.end.json": "63bdd148c8b9b383f4e074e18360db900955bf214d41a1851881a1f8e29287aa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-correction-84/fixture-receipts/red/test_review_refuses_replaced_l2/detached/ri-mode4-calendar-efficiency-v1-independent.start.json": "5e6023ddfdc28745d0da29ef4997cb936693523c88284d52a2fe1a02efeb4cdf",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-correction-84/fixture-receipts/red/test_review_refuses_replaced_l2/detached/ri-mode4-calendar-efficiency-v1-independent.end.json": "63bdd148c8b9b383f4e074e18360db900955bf214d41a1851881a1f8e29287aa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-correction-84/fixture-receipts/red/test_review_refuses_replaced_l1/detached/ri-mode4-calendar-efficiency-v1-independent.start.json": "5e6023ddfdc28745d0da29ef4997cb936693523c88284d52a2fe1a02efeb4cdf",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-correction-84/fixture-receipts/red/test_review_refuses_replaced_l1/detached/ri-mode4-calendar-efficiency-v1-independent.end.json": "63bdd148c8b9b383f4e074e18360db900955bf214d41a1851881a1f8e29287aa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-correction-84/fixture-receipts/red/test_review_refuses_replaced_l0/detached/ri-mode4-calendar-efficiency-v1-independent.start.json": "5e6023ddfdc28745d0da29ef4997cb936693523c88284d52a2fe1a02efeb4cdf",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-correction-84/fixture-receipts/red/test_review_refuses_replaced_l0/detached/ri-mode4-calendar-efficiency-v1-independent.end.json": "63bdd148c8b9b383f4e074e18360db900955bf214d41a1851881a1f8e29287aa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p11/review-correction-84/fixture-receipts/red/test_review_refuses_replaced_l0/ledger/ri-mode4-calendar-efficiency-v1-independent.review.json": "fa696a5e34b4b64bc5b840168b0f1b664ba5e0a203ae0818ecb28cd31f2cbf20"
+  },
+  "cleanup": {
+    "status": "PASS",
+    "host_processes": 179,
+    "total_pins": 33,
+    "remaining_scratch_bytes": 0,
+    "removed_entries": 98,
+    "measured_scratch_bytes": 401408,
+    "retained_bytes": 37175,
+    "free_before": {
+      "bytes": 5986353152,
+      "inodes": 5641169
+    },
+    "free_after": {
+      "bytes": 5986758656,
+      "inodes": 5641268
+    },
+    "observed_free_bytes_change": 405504
+  }
+}

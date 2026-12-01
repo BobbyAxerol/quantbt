@@ -1,0 +1,244 @@
+{
+  "budget": {
+    "peak_rss_bytes": 402653184,
+    "reserve_bytes": 5368709120,
+    "retained_bytes": 2097152,
+    "seconds": 120,
+    "workers": 1
+  },
+  "candidate": "906239a9aaea31d2059db5ff510dd5da51633e34",
+  "cleanup": {
+    "actual_free_delta": 4096,
+    "free_after": 5868572672,
+    "free_before": 5868568576,
+    "removed": [],
+    "retained_pins": 265,
+    "scratch_remaining": 0,
+    "status": "PASS"
+  },
+  "delivery_checks": [
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3247,
+      "local_update": "Exact /86 producer, native and RI candidate identities and retained source pack were verified.",
+      "new_evidence": "docs/upgrades/ri/ri-full-closure-p12-installed-86.json",
+      "remaining_decision": "Freeze and admit the final producer, native and RI tuple.",
+      "responsible_owners": "RI-01/12 and Q121"
+    },
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3248,
+      "remaining_decision": "Obtain A01 fee alias/fill, A04 corrective exit, A06 route/funding/sizing and original Regime Lab scope or authorized dispositions.",
+      "responsible_owners": "RI-01/02, Q121 and archive custodians"
+    },
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3249,
+      "remaining_decision": "Bind additional qualified producer clocks, observed versus carried data and causal provider routes.",
+      "responsible_owners": "RI-02/03 and market data owners"
+    },
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3250,
+      "remaining_decision": "Qualify broader original monetary profiles, flow and FX support.",
+      "responsible_owners": "RI-04 and Q121 account/valuation"
+    },
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3251,
+      "remaining_decision": "Obtain the original campaign, order, observer and exposure populations of the remaining alpha families.",
+      "responsible_owners": "RI-05 and strategy/account owners"
+    },
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3252,
+      "remaining_decision": "Bind the original capture and feasible bank plus the remaining family behavior evidence.",
+      "responsible_owners": "RI-06 and WFO/Mode 5"
+    },
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3253,
+      "remaining_decision": "Bind original activation, matured labels and actual matched policy results.",
+      "responsible_owners": "RI-07/08, QMS and WFO"
+    },
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3254,
+      "remaining_decision": "Verify actual public Mode 1/4/5 and reactive workloads, original trial audit and continuation.",
+      "responsible_owners": "RI-08/12, WFO and Q121"
+    },
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3255,
+      "remaining_decision": "Bind original native risk/grid and both actual same-capital slot arms.",
+      "responsible_owners": "RI-09/10, portfolio and Q121"
+    },
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3256,
+      "remaining_decision": "Verify remaining notebook, portal, frame and transport scope or an approved disposition.",
+      "responsible_owners": "RI-11 and presentation owners"
+    },
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3257,
+      "local_update": "Three matched rosters passed 209 cases each. The /86 owner receipt records 64 affected native cases per role.",
+      "new_evidence": "docs/upgrades/ri/ri-full-closure-p12-installed-86.json",
+      "remaining_decision": "Rebind the final source and native tuple and qualify current matched public performance and rollback.",
+      "responsible_owners": "RI-12, Q121 and WFO"
+    },
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3258,
+      "remaining_decision": "Complete all mandatory evidence and separately approve CI, merge and publication.",
+      "responsible_owners": "RI-12 and release owner"
+    },
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3262,
+      "remaining_decision": "Verify original exposure-time, portfolio netting and campaign-population coverage.",
+      "responsible_owners": "RI-04/05 and original account owners"
+    },
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3263,
+      "remaining_decision": "Obtain original inventory layers, campaigns, competing risks and failure evidence for remaining pilots.",
+      "responsible_owners": "RI-05/11 and strategy owners"
+    },
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3264,
+      "remaining_decision": "Verify eligible common original bank, response histories and bounded inference.",
+      "responsible_owners": "RI-06/07 and WFO"
+    },
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3265,
+      "remaining_decision": "Bind matched actual policy pair, original failure dispositions and maturity support.",
+      "responsible_owners": "RI-07/08 and WFO"
+    },
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3266,
+      "remaining_decision": "Qualify actual same-capital shared-resource cohort and causally ready risk inputs.",
+      "responsible_owners": "RI-09/10 and portfolio owners"
+    },
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3267,
+      "remaining_decision": "Authenticate the six-family reviewer packet and signed scientific-usability disposition.",
+      "responsible_owners": "RI-11, strategy owners and independent reviewer"
+    },
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3273,
+      "local_update": "The /86 local consumer verifies marks, FX and the latest sealed opening frontier on the admitted account profile.",
+      "new_evidence": "docs/upgrades/ri/ri-full-closure-p12-installed-86.json",
+      "remaining_decision": "Complete final source ownership and canonical producer output qualification for the requested profiles.",
+      "responsible_owners": "RI-01/02/04/12 and Q121"
+    },
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3274,
+      "remaining_decision": "Verify wider derived-evidence grants, parsed memory and pointer compatibility on exact requested outputs.",
+      "responsible_owners": "RI-02/03/09/12 and dossier owners"
+    },
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3275,
+      "remaining_decision": "Qualify original terminal, deficit and post-terminal profiles by declared flow and valuation contract.",
+      "responsible_owners": "RI-04 and Q121 account owner"
+    },
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3276,
+      "local_update": "Exact synthetic many-block refit reporting is unchanged on three consumers. The wider scientific gate remains open.",
+      "new_evidence": "docs/upgrades/ri/ri-full-closure-p12-installed-86.json",
+      "remaining_decision": "Qualify wider many-block refit and statistical uncertainty with eligible source history.",
+      "responsible_owners": "RI-06/07 and WFO"
+    },
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3277,
+      "remaining_decision": "Bind ten external fields, authoritative store and grant, separate first-look approval and signed exact review.",
+      "responsible_owners": "RI-11, access and data owners, operator and independent reviewer"
+    },
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3278,
+      "remaining_decision": "Join original lifecycle and recognition/settlement to the remaining actual pilot profiles.",
+      "responsible_owners": "RI-05/11 and Q121 evidence owners"
+    },
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3279,
+      "remaining_decision": "Bind matched actual risk and missing-stress scenarios.",
+      "responsible_owners": "RI-07 and portfolio risk owners"
+    },
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3280,
+      "remaining_decision": "Bind producer-backed same-capital, horizon and resource displacement evidence.",
+      "responsible_owners": "RI-09/10, portfolio and Q121"
+    },
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3281,
+      "remaining_decision": "Verify current public provider tuples, cache, concurrency and portable continuation where supported.",
+      "responsible_owners": "RI-02/03/12 and WFO"
+    },
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3282,
+      "remaining_decision": "Verify current production transports and pilot scope for the four dossier slices.",
+      "responsible_owners": "RI-11/12 and strategy owners"
+    },
+    {
+      "final_release_signoff": "OPEN",
+      "guide_line": 3283,
+      "local_update": "The current matrix verifies 84 receipts and 265 assertions across all 216 requirements. Final signoff remains open.",
+      "new_evidence": "docs/upgrades/ri/ri-full-closure-p12-installed-86.json",
+      "remaining_decision": "Reconcile the final 64 V1.2 records with exact approved producer and package evidence or permitted dispositions.",
+      "responsible_owners": "RI-12, Q121, WFO and release owner"
+    }
+  ],
+  "evidence_receipts": 84,
+  "exact_assertions": 265,
+  "independent_looks": 0,
+  "independent_reads": 0,
+  "inherited_changed": 3,
+  "inherited_missing": 15988,
+  "installed_evidence": "docs/upgrades/ri/ri-full-closure-p12-installed-86.json",
+  "open_signoffs": 29,
+  "peak_rss_bytes": 22130688,
+  "prior_register": "docs/upgrades/ri/ri-full-closure-p12-review-register-85.json",
+  "provisional_successor": "docs/upgrades/ri/ri-full-closure-p12-recorded-risk-preflight-87.json",
+  "q121": "4f114babbb7c946815ee93559da036913f4d8079",
+  "readback_receipts": {
+    "upgrade/private/ri/RI-12/full-closure-p12/review-register-86/review-first.json": "02163f9744e226a7fed4c39e398f7af071843a46dac64a0e5acd1a8ec29337d1",
+    "upgrade/private/ri/RI-12/full-closure-p12/review-register-86/review-first.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/private/ri/RI-12/full-closure-p12/review-register-86/review-second.json": "eec433c83a1e3bde36b34a5638311c3824c00919ccf339be3101f1305af8b5a9",
+    "upgrade/private/ri/RI-12/full-closure-p12/review-register-86/review-second.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "rebound_requirements": {
+    "V12-30": [
+      "q121-86-opening-frontier-and-refit"
+    ],
+    "V12-50": [
+      "q121-86-opening-frontier-and-refit"
+    ],
+    "V12-51": [
+      "q121-86-opening-frontier-and-refit"
+    ],
+    "V12-59": [
+      "q121-86-opening-frontier-and-refit"
+    ]
+  },
+  "release_ready": false,
+  "required_external_bindings": 10,
+  "requirements": 216,
+  "ri": "9a3d89cdc3a06e0cc050f416b1973a3c7b95808b",
+  "schema": "quantbt.ri.phase12.review_register86_delta.v1",
+  "scoped": 210,
+  "status": "LOCAL_REVIEW_REGISTER_EXTERNAL_GATES_OPEN"
+}

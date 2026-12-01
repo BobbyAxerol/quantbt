@@ -1,0 +1,246 @@
+{
+  "schema": "quantbt.ri.full_closure_phase.v1",
+  "phase": 6,
+  "status": "SCOPED_COMPLETE",
+  "recorded_at": "2026-11-29T02:20:22.661149+00:00",
+  "baseline": {
+    "ri": "f6a8769f1fd5e0ad558a5dfd1865423a0f60647c",
+    "q121": "6a9eeff08f0b7bb121ebd1e356eb326b800cb3c6",
+    "source": "6d7b54ba5f5a40dbaf80296dfe9481de6215bf43",
+    "tree": "4ac3c40fc089dcfd163580d630e2503335c024c1"
+  },
+  "source_pack": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p06/attempt-001/retained-control/candidate-parent-relative.pack",
+    "sha256": "6c910decba79d2d1a03fd0b96b32b8c7653dfdf66e5c4ecf65cb0cf6ebc27048",
+    "bytes": 1464905
+  },
+  "steps": [
+    {
+      "step": 26,
+      "status": "SCOPED_PASS",
+      "evidence": "Twelve capture keys from two original reset registrations and eight original Mode 5 trial dispositions. Actor identity and original economics remain scope-specific."
+    },
+    {
+      "step": 27,
+      "status": "SCOPED_PASS",
+      "evidence": "Public parameter, geometry, outcome-support and transfer suite. Original reset and continuous profiles preserve separate attempt identities and objectives."
+    },
+    {
+      "step": 28,
+      "status": "SCOPED_PASS",
+      "evidence": "Versioned three-outer-block cross-fit, exact role and horizon, embargo and known chronology. Complete, terminal, failed/pending and insufficient-refit cases preserved. Legacy response prefixes now use causal missing-label availability."
+    },
+    {
+      "step": 29,
+      "status": "BLOCKED_MATCHED_FULL_HORIZON_WITH_SCOPED_RETAINED_EVIDENCE",
+      "evidence": "Ten original Mode 4 account windows and 38 observer labels, separate original Mode 5 paths and six inherited restore fills. Joint reactive regime switching, debt, orders and activation remain gated."
+    },
+    {
+      "step": 30,
+      "status": "SCOPED_PASS",
+      "evidence": "Source defaults match prior verified identity. Readbacks preserve original sampler, objective and selected dictionary. Broader timed and native RNG/callback parity remains Phase 9/12 work."
+    }
+  ],
+  "verification": {
+    "tests": 151,
+    "deselected_target_scoring": 1,
+    "capture_rows": 12,
+    "mode5_ledger_rows": 8,
+    "mode4_account_windows": 10,
+    "observer_labels": 38,
+    "phase_71_archive_members": 28,
+    "checkpoint": {
+      "positive_restores": 3,
+      "invalid_refusals": 6,
+      "native_wheel_sha256": "48afc8e59bff422e76fbfd220a1035274e303696d38d430e7c9634b5340ebb01",
+      "elf_sha256": "d13b807d60979458a4781247b93d0dcc517d741ed4098dc46e6cdd07b84b0de3"
+    },
+    "defaults": {
+      "meta_selection": null,
+      "optimization_mode": "none"
+    },
+    "synthetic_oracle": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p06/attempt-001/retained-control/crossfit-oracle.json",
+      "sha256": "ca21815d9d0ae878ad09d3cd78b3690a1d991145ad08e28103f71e72230c091f",
+      "bytes": 11248
+    },
+    "test_roster": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p06/attempt-001/retained-control/pytest.xml",
+      "sha256": "7e5fae5ede974228b3c80fead9c6125528f961026e54e7539386e01a7e3dfdb6",
+      "bytes": 23919
+    },
+    "audit": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p06/attempt-001/retained-control/current-study-audit.json",
+      "sha256": "195a614f28a2333ff2b5e1df20c7207525d334b6c6ad65d9e8afb4db341a3c67",
+      "bytes": 21875
+    },
+    "source_evidence_pins": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p06/attempt-001/retained-control/inventory.json",
+      "sha256": "ed9de9335ad6a412a00a265d014dcb17bc0d6700748b90dd72d0f6047ba78d9a",
+      "bytes": 11318
+    },
+    "command_resources": {
+      "stage-sync": {
+        "wall_seconds": 6.76,
+        "max_rss_kib": 36168,
+        "path": "upgrade/private/ri/RI-12/full-closure-p06/attempt-001/logs/stage-sync.log",
+        "sha256": "137c60d55f6ef68d2852fe08e5b31964c263e842288b80a306f672f59be85ce7",
+        "bytes": 196
+      },
+      "cold-study": {
+        "wall_seconds": 3.95,
+        "max_rss_kib": 236460,
+        "path": "upgrade/private/ri/RI-12/full-closure-p06/attempt-001/logs/cold-study.log",
+        "sha256": "b9200816b293845769cf99f7b92f343afd311043462b5e47600dcbac919e1302",
+        "bytes": 154
+      },
+      "test-inputs": {
+        "wall_seconds": 0.08,
+        "max_rss_kib": 16492,
+        "path": "upgrade/private/ri/RI-12/full-closure-p06/attempt-001/logs/test-inputs.log",
+        "sha256": "4d7417a11949cb8a59da460c7a2fb795a113631774456d2c4275c0a398b9e42f",
+        "bytes": 128
+      },
+      "retain-source": {
+        "wall_seconds": 0.62,
+        "max_rss_kib": 16452,
+        "path": "upgrade/private/ri/RI-12/full-closure-p06/attempt-001/logs/retain-source.log",
+        "sha256": "a6a0ae3f5ee636f57bfbf2fa9a8bcfa07bc59fe8cb96d1c0bde4c427e8ccff51",
+        "bytes": 118
+      },
+      "tests-source": {
+        "wall_seconds": 22.13,
+        "max_rss_kib": 198332,
+        "path": "upgrade/private/ri/RI-12/full-closure-p06/attempt-001/logs/tests-source.log",
+        "sha256": "e99bff06f1ffba0d30d7ff3823b67bffe1359d6201465ef795de7c17fc4db00e",
+        "bytes": 322
+      },
+      "stage-overlay": {
+        "wall_seconds": 0.23,
+        "max_rss_kib": 16620,
+        "path": "upgrade/private/ri/RI-12/full-closure-p06/attempt-001/logs/stage-overlay.log",
+        "sha256": "23dc1faaac57d6f85097beaf7e30d9bc6480bd989e76d2cb42414ef9608e206a",
+        "bytes": 150
+      }
+    },
+    "authorized_financial_replays": 0,
+    "new_optimizer_calls": 0,
+    "independent_looks": 0
+  },
+  "crossfit": {
+    "schema": "quantbt.ri.crossfit_report.v2",
+    "outer_blocks": 3,
+    "summary": {
+      "common_mask_signed_gap": -0.16666666666666666,
+      "full_origin_signed_gap": -0.16666666666666666,
+      "matched": 6,
+      "registered": 6
+    },
+    "fixed": [
+      -0.25,
+      0.0
+    ],
+    "refit": [
+      -0.25,
+      0.21875
+    ],
+    "inference": "ASSUMPTION_BOUNDED_PAIRED_DELETE_BLOCK_SENSITIVITY"
+  },
+  "coverage": {
+    "before": {
+      "SCOPED": 209,
+      "NOT_ESTABLISHED": 7
+    },
+    "after": {
+      "SCOPED": 209,
+      "NOT_ESTABLISHED": 7
+    },
+    "increased_claims": [
+      "V12-18",
+      "FWD-04"
+    ]
+  },
+  "technical_debt": [
+    {
+      "owner": [
+        "RI-06/07",
+        "WFO"
+      ],
+      "item": "Original recurrent chronological history and procedure-level probabilistic interval require broader registered evidence and design."
+    },
+    {
+      "owner": [
+        "RI-08/12",
+        "WFO",
+        "Q121"
+      ],
+      "item": "Matched full WFO/reactive/native workload, RNG performance and portable continuation remain in later phases."
+    }
+  ],
+  "gaps": [
+    {
+      "owner": [
+        "WFO",
+        "Mode 5",
+        "account/label producer"
+      ],
+      "item": "Absent broader original capture identities and outcome labels may not be inferred from shared compact result or candidate coordinates."
+    },
+    {
+      "owner": [
+        "Q121",
+        "WFO",
+        "policy owner"
+      ],
+      "item": "Original full-horizon matched reactive policy, actual activation, working order and debt roles in one common producer path."
+    }
+  ],
+  "admission": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p06/attempt-001/admission.json",
+    "sha256": "25d97b1edcd06c31e3823df32de52bcde1d11361f04922d7b836e3a8686497c0",
+    "bytes": 6213
+  },
+  "admission_plan_patch": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p06/attempt-001/retained-control/plan-admission.patch",
+    "sha256": "34005b3e3d6af8268433015cff3d9bac82e1f9ff6c46b2123f35a3dacd0df87c",
+    "bytes": 2108
+  },
+  "cleanup": {
+    "protected_paths": 126,
+    "allocated_scratch_bytes": 22646784,
+    "observed_free_bytes": 22650880,
+    "remaining_scratch_bytes": 0,
+    "reviewed_process_entries": 173,
+    "receipt": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p06/attempt-001/custody.json",
+      "sha256": "e111f519f6dd8942cf55d69d74447f6a44b84ba9903bc3ea721869f5475b911d",
+      "bytes": 179011
+    }
+  },
+  "parallel": {
+    "owner": "Q121 owns recorded stream checkpoint and in-flight imported financial history; RI owns static diagnostics; WFO owns optimization, scheduling and actual policy",
+    "terminal": "6a9eeff08f0b7bb121ebd1e356eb326b800cb3c6",
+    "worktree": [
+      "M src/quantbt/core/financial_action_history.py",
+      " M upgrade/implement.md",
+      "?? tests/q12116/test_imported_product_lifecycle.py",
+      "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+    ],
+    "shared_files": [
+      "upgrade/implement.md"
+    ]
+  },
+  "approval": {
+    "phase6_local_exit": "ready",
+    "next_phase": 7,
+    "further_for_next_phase": false,
+    "separate": [
+      "new data rights",
+      "fresh finance/optimizer",
+      "holdout",
+      "CI",
+      "merge",
+      "release"
+    ]
+  }
+}

@@ -312,7 +312,13 @@ impl CarrySessionV1 {
             )?);
         }
         let remaining = if new.lifecycle.lifecycle().is_working() {
-            self.order_required_resources(new, event)?
+            let required = self.order_required_resources(new, event)?;
+            if let Some(base) = self.order_quota_base(new)? {
+                self.order_quota_reservation(new, base, required,
+                    self.order_quota_available(old, base)?, 0, event.available_at)?
+            } else {
+                required
+            }
         } else {
             vec![]
         };

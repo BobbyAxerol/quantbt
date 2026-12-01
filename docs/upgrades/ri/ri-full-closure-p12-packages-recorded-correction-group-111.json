@@ -1,0 +1,185 @@
+{
+  "candidate": "198457effee4cb19f2f36bccbb9c09ac914d174f",
+  "cleanup": {
+    "direct": {
+      "after": {
+        "bytes": 6442450944,
+        "inodes": 1274046
+      },
+      "before": {
+        "bytes": 6418751488,
+        "inodes": 1272275
+      },
+      "checked_host_processes": 178,
+      "observed_tmpfs_reclaimed": 23699456,
+      "phase": "direct",
+      "remaining_paths": [],
+      "removed": [
+        "git-objects",
+        "source",
+        "backend-tmp"
+      ],
+      "verified_hashes": 25
+    },
+    "rebuilt": {
+      "after": {
+        "bytes": 6442450944,
+        "inodes": 1274046
+      },
+      "before": {
+        "bytes": 6420541440,
+        "inodes": 1272298
+      },
+      "checked_host_processes": 179,
+      "observed_tmpfs_reclaimed": 21909504,
+      "phase": "rebuilt",
+      "remaining_paths": [],
+      "removed": [
+        "sdist",
+        "backend-tmp"
+      ],
+      "verified_hashes": 29
+    },
+    "sdist": {
+      "after": {
+        "bytes": 6442450944,
+        "inodes": 1274046
+      },
+      "before": {
+        "bytes": 6429552640,
+        "inodes": 1273142
+      },
+      "checked_host_processes": 179,
+      "observed_tmpfs_reclaimed": 12898304,
+      "phase": "package",
+      "remaining_paths": [],
+      "removed": [
+        "git-objects",
+        "source",
+        "backend-tmp"
+      ],
+      "verified_hashes": 21
+    }
+  },
+  "distributions": {
+    "direct": {
+      "artifact": {
+        "bytes": 2572373,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-096-wheels-recorded-correction-group-111/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "360e3b53665691705a3cf2c12400bcfff8269235eb69e23ce65ec3f84eecd8f1"
+      },
+      "backend_requirements": {
+        "setuptools": "82.0.1",
+        "wheel": "0.46.3"
+      },
+      "candidate": "198457effee4cb19f2f36bccbb9c09ac914d174f",
+      "members": 825,
+      "record_rows": 830,
+      "role": "direct",
+      "sdist_sha256": "1928594b6cb33e821fc5fc5140aa554cbf9057c971290c678e36bfb141d5cae4",
+      "tree": "cdffd8c01e549bb2c6ef3a0250d425541a4fbe4f"
+    },
+    "rebuilt": {
+      "artifact": {
+        "bytes": 2572373,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-096-wheels-recorded-correction-group-111/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "360e3b53665691705a3cf2c12400bcfff8269235eb69e23ce65ec3f84eecd8f1"
+      },
+      "backend_requirements": {
+        "setuptools": "82.0.1",
+        "wheel": "0.46.3"
+      },
+      "candidate": "198457effee4cb19f2f36bccbb9c09ac914d174f",
+      "members": 825,
+      "record_rows": 830,
+      "role": "rebuilt",
+      "sdist_sha256": "1928594b6cb33e821fc5fc5140aa554cbf9057c971290c678e36bfb141d5cae4",
+      "tree": "cdffd8c01e549bb2c6ef3a0250d425541a4fbe4f"
+    },
+    "sdist": {
+      "added": [],
+      "artifact": {
+        "bytes": 2165022,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-095-sdist-recorded-correction-group-111/artifacts/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "1928594b6cb33e821fc5fc5140aa554cbf9057c971290c678e36bfb141d5cae4"
+      },
+      "backend": "setuptools 82.0.1 build_meta.build_sdist",
+      "candidate": "198457effee4cb19f2f36bccbb9c09ac914d174f",
+      "metadata": {
+        "CHANGELOG.md": "839939257a3d51e3ebae3c86cd4b038073fa676b289fd55a98d541b33bcee4bf",
+        "LICENSE": "de4547bb06fe67e03ed7f367f0b35be5803d842814c672b3f42fd108b80c8dc1",
+        "MANIFEST.in": "fb2a92df196d3391a1fa99c22c745a2a864becdd7d571bf392e2703359bd72a3",
+        "README.md": "54abf256ff55d79092321659a3050381db597119c8eead37a6f929d67e145871",
+        "pyproject.toml": "53079d65a14039a2cf7c2cec65fea817146c6d4940f657b83f6016131b00d404"
+      },
+      "other_members": 12,
+      "package_members": 825,
+      "replaced": [
+        "src/quantbt/core/financial_action_plan.py",
+        "src/quantbt/core/financial_action_receipts.py",
+        "src/quantbt/core/financial_fx_knowledge.py",
+        "src/quantbt/core/financial_product_revision.py",
+        "src/quantbt/core/financial_replay.py",
+        "src/quantbt/core/financial_transport.py",
+        "src/quantbt/core/order_execution.py",
+        "src/quantbt/core/order_recorded.py",
+        "src/quantbt/core/order_recorded_algorithms.py",
+        "src/quantbt/diagnostics/regime_forecast.py"
+      ]
+    }
+  },
+  "financial_executions": 0,
+  "holdout_looks": 0,
+  "installed_checks": "separate Phase 12 consumer proof",
+  "mounts_empty_and_inactive": true,
+  "native": {
+    "elf_sha256": "5cd90c5281075164d0f14a1f282160c75a7881f34360e40d41855689ec3004ae",
+    "wheel": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/recorded-order-correction-group-111/native47/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+    "wheel_sha256": "00f8a2372d6defeba79453bb7a7e92bf6ba72a0f9f6b82058646dd7e4484a15b"
+  },
+  "native_builds": 0,
+  "network_calls": 0,
+  "parents": [
+    "2627438ead2dd4daf1f91e1528f0783f0bc944e0",
+    "103b3354d861ff01d034e5695254d31b0a9ef459"
+  ],
+  "retained_pins": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-095-sdist-recorded-correction-group-111/admission.json": "03599764b90528307fccdcccb8895ff727dafd3d91c1c7d62ebb51d8c75330d6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-095-sdist-recorded-correction-group-111/admission.md": "a0c9cd9e8963e99e94510b0a2e3a68f6405a50cda38ea2850406f6d620c00335",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-095-sdist-recorded-correction-group-111/artifacts/quantbt_engine-1.2.1.tar.gz": "1928594b6cb33e821fc5fc5140aa554cbf9057c971290c678e36bfb141d5cae4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-095-sdist-recorded-correction-group-111/candidate-sdist.py": "219d633dee59256867dd4f33f72f0e3f7905b3cf69e5e965cc1fd01b8850995f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-095-sdist-recorded-correction-group-111/journal.jsonl": "06fe2536a3b7f1467c6a5c53beb2f48fc2f905cb9d205a8d4f9fe1c8bc504341",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-095-sdist-recorded-correction-group-111/logs/build.log": "43377d117bd581b9556c488f5db175f6aa22eb0c458c0d59f79ada24a0d6f263",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-095-sdist-recorded-correction-group-111/logs/restore.log": "de7205e031fdb0d1fa3d1dfcd97beffdea54fcdf49c9a6871d998933f07d81b4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-095-sdist-recorded-correction-group-111/mount.sh": "bb65a4ec4d3434beb56fe88130168c36b6187fd9db19808486b98e007cee04ca",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-095-sdist-recorded-correction-group-111/package.sh": "1f3aa3e86bc7ae7637c0a6103646970884d7a09c265985d5f52c9a6fc61e2180",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-095-sdist-recorded-correction-group-111/retained-control/mount.log": "3181066319bdaa35c5326491cf921683043933cbbeb836d15e17d728d034375d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-095-sdist-recorded-correction-group-111/retained-control/restored.json": "052e9be3fa26402ae638c4f08338dd304f5c102d44641109a277d00733d31e4e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-095-sdist-recorded-correction-group-111/retained-control/retire-package.json": "57fdecfb7fe148eedf3fd7db11c0e750832fd1262e90b08ef5be6340e3dda2f5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-095-sdist-recorded-correction-group-111/retained-control/sdist.json": "48551b4106eb17f2d61d8b85243a85450a070442b47263ac042b8636e1f46702",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-095-sdist-recorded-correction-group-111/retire.py": "f16db1122169c2d27b74b833d97482da6d1292860bd7d46857304ebb00df6156",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-095-sdist-recorded-correction-group-111/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-096-wheels-recorded-correction-group-111/admission.json": "e53c0ef206710a70d9879e99fab53aefe988ca23447d5acca72033a1f9525d70",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-096-wheels-recorded-correction-group-111/admission.md": "63241f0310f29addfefb97e3c684e15b37c5fac7921a9c87a14c65c358c88faf",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-096-wheels-recorded-correction-group-111/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl": "360e3b53665691705a3cf2c12400bcfff8269235eb69e23ce65ec3f84eecd8f1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-096-wheels-recorded-correction-group-111/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": "360e3b53665691705a3cf2c12400bcfff8269235eb69e23ce65ec3f84eecd8f1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-096-wheels-recorded-correction-group-111/candidate-sdist.py": "219d633dee59256867dd4f33f72f0e3f7905b3cf69e5e965cc1fd01b8850995f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-096-wheels-recorded-correction-group-111/journal.jsonl": "5dc7df167dc09562bbeec4010cea6bd04f97a84b551228323e9b48ee09b341a7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-096-wheels-recorded-correction-group-111/logs/direct.log": "7fbecf91aa6bcf3cc5a654f9b4f43e3288a09829f08252dda0292202b7992663",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-096-wheels-recorded-correction-group-111/logs/rebuilt.log": "0913cb23b011f2dfbc7e7c6891c87a0e5f789fd8b43f2fe1081e256dc93e8150",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-096-wheels-recorded-correction-group-111/logs/restore.log": "248bfa5f007a666250f167b61169385e380a23b55ac2587a1293c910e697b234",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-096-wheels-recorded-correction-group-111/mount.sh": "09a2415c257c5033a14a89d6b4f39702f201b57a3d02164a7147503f0b0fc2bd",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-096-wheels-recorded-correction-group-111/package.sh": "a16b0b80a326d64ec8dca4d7b2a84dc2f2acdcf1d0655ecebc9167ba08e3c11d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-096-wheels-recorded-correction-group-111/retained-control/direct.json": "b3328a5b42d254c4fce0af562716888ce68ed061a05342265fc1d757f0649369",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-096-wheels-recorded-correction-group-111/retained-control/mount.log": "c4385b9bebbdd7cc52ee05a2d30fdd91dd47480e898e7f417c8c6ac844b6388c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-096-wheels-recorded-correction-group-111/retained-control/rebuilt.json": "c1648e74cc04b3a102a9246d8ecf707816c217f4e97bfa92cbf258b09f50a84e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-096-wheels-recorded-correction-group-111/retained-control/restored.json": "052e9be3fa26402ae638c4f08338dd304f5c102d44641109a277d00733d31e4e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-096-wheels-recorded-correction-group-111/retained-control/retire-direct.json": "82822e1cbca5c025048c75573e7c9df20acdabd804e5754908eec4304a0f8ef4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-096-wheels-recorded-correction-group-111/retained-control/retire-rebuilt.json": "81287834848ef9e0a54b2dba7619d4aaa1a3c6ee0dafb57ae66ce70b17a70ae8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-096-wheels-recorded-correction-group-111/retire.py": "3d7604a137d60e46dd63cc533a7272243534dd51b445f7882cdfbd0fe49b1c0b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-096-wheels-recorded-correction-group-111/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-096-wheels-recorded-correction-group-111/wheel.py": "a00db91d1fd71bf8cd02e336a190094a629a1bf6f061cff26e37e53dadd7c0ce"
+  },
+  "status": "LOCAL_EXACT_CORE_DISTRIBUTIONS_BUILT",
+  "tree": "cdffd8c01e549bb2c6ef3a0250d425541a4fbe4f"
+}

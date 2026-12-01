@@ -1,0 +1,316 @@
+{
+  "core_candidate": "d00f13429292958e525889408d1dc105d6e04f7b",
+  "current_release_expiry_gate_open": true,
+  "observed": {
+    "bare_invalid_after": 112,
+    "former_false_admission": 84,
+    "observed_tmpfs_bytes_recovered": 1144389632,
+    "unchanged_complete_or_legacy_cases": 336,
+    "unchanged_other_refusals": 336
+  },
+  "oma_guard_commit": "e1842fa3db298be0bd66700a4f2263d7ae8a71b7",
+  "oma_parent": "37eb0729817cfe785ff4d8010108238a4436fb0f",
+  "oma_publication": "bcfecd582b1f665848d9a90d99b6618944bc10ee",
+  "oma_receipt_path": "docs/upgrades/oma/oma-12-ingress-and-core.json",
+  "oma_receipt_sha256": "67414bbd1574cbb7468afd1479d464fd1c0c46280f187de53a6785940f06522b",
+  "original_core_module_sha256": "a0265848ee9f3467b973ca3a13cd988f0dd13ffaac54148f2f266233e005076c",
+  "original_look_count": 0,
+  "pairs": {
+    "direct-batch-predecessor": {
+      "native_elf": "25403d358aaa86a99b86cfca08a54b51072007251ae210492d2fda97ce55f4af",
+      "sha256": "87b6e3aae73a3d4678aa3560bf72cc51ed2dc454815292ecb7ace95a6f5227c7"
+    },
+    "direct-claim-correction-predecessor": {
+      "native_elf": "e90daf0f80812efbbcc15422f1f8b571433cc6984a19f0d387f31e43ca5b58aa",
+      "sha256": "be6a5b187b2dbb57d2677853d1f46d7aa6e245aa4f1495f8e79c840f7d78c9ef"
+    },
+    "direct-claim-predecessor": {
+      "native_elf": "e9c50f86eb1b783be81a752b0c725d507e25ae58b39f534b474ce29ea6cca6ea",
+      "sha256": "9765db4fedd10d0f648be3f1c87ae944bc68e02d0a87d33139bb88df536090fb"
+    },
+    "direct-completed-predecessor": {
+      "native_elf": "2316b2fd2febc29410b93d02d9475d6ea0833f17dda1108b8b57ad66baef682b",
+      "sha256": "e36e655ac631a5a2e725cc882db5e964d009b4c1f06cd6437cf0d674c54e3552"
+    },
+    "direct-correction-predecessor": {
+      "native_elf": "3413a0663247c7cb49e7b51776058362bb00ddd6e950d5f24853d90714d0788d",
+      "sha256": "72232d7cf7f3df5a51ec64c9690a9dd696987f54a8717d984a87eab741b8441a"
+    },
+    "direct-current": {
+      "native_elf": "a0a97b7be038c7577596a8e972dd45bc87f42ba1da0bb3661a29420178f2aa5a",
+      "sha256": "e08b93cc58b66463214b989c9e84a22e70b8ad5877d1b35f7cda65ce127a3986"
+    },
+    "direct-direct-correction-predecessor": {
+      "native_elf": "0b6faf9c4afc8006c17a7913c0c4cfeb2f7a43fb7123009bc3f1d089e57e71f6",
+      "sha256": "937b994cd16cae3b80710ee7039ebe5c21c0107346ac58cbda6f131ec3668b3d"
+    },
+    "direct-legacy": {
+      "native_elf": "2d06a4187b6a237b1b4f0cc60cf5c41f615bf405fdaf31594509293061f6fe3b",
+      "sha256": "7ffb8beece6232cc70ea0895453b37f31893831f79f6f4e839855c59a672d32c"
+    },
+    "direct-position-predecessor": {
+      "native_elf": "51b0e05346bb709ad3c47b53dad191b84db1e00d1a8200f04a901b0f9b5360da",
+      "sha256": "ba23ea8218cd46c0467558100ae03c4f89edb68a30c076fecd4abb836230fc28"
+    },
+    "direct-predecessor": {
+      "native_elf": "2afcd4dd7fc9cb9e3ed423d3384f0098fa26fa558b93b83bf6657e2062649c9f",
+      "sha256": "28fbff40990296e3f5f4ff01fa78836e399a8232e62e0c37519a8c58e9d30a2b"
+    },
+    "direct-product-predecessor": {
+      "native_elf": "bba53ad729128227e3b54fb1b4c0a2be28ac7b30afea11637427597cc73c802d",
+      "sha256": "42914e174e0d28ee1cb9a9e083d1450d45669c974a9ddc5a5bb6496b2ffd839d"
+    },
+    "direct-settlement-predecessor": {
+      "native_elf": "0d59235c1207fd556ec77f95797ec01e2202072afd7b8cb245ba23997565a7e3",
+      "sha256": "19a77bb65fb9db79ee264768013197832255e214d1b3534173c620c0054417ce"
+    },
+    "direct-terminal-predecessor": {
+      "native_elf": "f621a627294cd1ef5c91ab398c94c1c906eaa26b861f0ca2619bfe5597f642bd",
+      "sha256": "a8e067d0f7a558b574c4e732a17f48dcf7536393ef8e0b25b46f7591187a95bd"
+    },
+    "direct-working-predecessor": {
+      "native_elf": "79693973fcae9d6d2b0068418e884063733eb06d5dccb282c9dbf21bc54bf53f",
+      "sha256": "950eb840f43911e4387873fd0934986f273bf54096e153db64150ee5d04c0ee8"
+    },
+    "rebuilt-batch-predecessor": {
+      "native_elf": "25403d358aaa86a99b86cfca08a54b51072007251ae210492d2fda97ce55f4af",
+      "sha256": "93337bd6e57b7705fb0a7e59a135e92fd5aecd06e85730446cd46435bb03901f"
+    },
+    "rebuilt-claim-correction-predecessor": {
+      "native_elf": "e90daf0f80812efbbcc15422f1f8b571433cc6984a19f0d387f31e43ca5b58aa",
+      "sha256": "193e0fced8036ca956364e7602eff8b4f4699e5b52b253bde4f47756b677b3bf"
+    },
+    "rebuilt-claim-predecessor": {
+      "native_elf": "e9c50f86eb1b783be81a752b0c725d507e25ae58b39f534b474ce29ea6cca6ea",
+      "sha256": "fe9f5e804bf9fb046f02467c7930ce011196753c7ace32fce8a5774c85dd1443"
+    },
+    "rebuilt-completed-predecessor": {
+      "native_elf": "2316b2fd2febc29410b93d02d9475d6ea0833f17dda1108b8b57ad66baef682b",
+      "sha256": "9619f90a48a797093bf1559f2320214efeff93c87dc9426b4bb1c41148b23f0a"
+    },
+    "rebuilt-correction-predecessor": {
+      "native_elf": "3413a0663247c7cb49e7b51776058362bb00ddd6e950d5f24853d90714d0788d",
+      "sha256": "8c0335fedfc971ba2505c9fa64b1708a5103723f3b4d3eb12837aa03f265bf18"
+    },
+    "rebuilt-current": {
+      "native_elf": "a0a97b7be038c7577596a8e972dd45bc87f42ba1da0bb3661a29420178f2aa5a",
+      "sha256": "d5fc2580a1484ff460afc415bad69ec9d5a7df9cbcc221e780632168de76f0f2"
+    },
+    "rebuilt-direct-correction-predecessor": {
+      "native_elf": "0b6faf9c4afc8006c17a7913c0c4cfeb2f7a43fb7123009bc3f1d089e57e71f6",
+      "sha256": "63b909a11d428d20120b92402f46bdd0457008d19637aefea9ab40d85618337d"
+    },
+    "rebuilt-legacy": {
+      "native_elf": "2d06a4187b6a237b1b4f0cc60cf5c41f615bf405fdaf31594509293061f6fe3b",
+      "sha256": "c039705344a4aa25bd6f4b27432aeacfd3d3c81f3598d55e216a363e9f43e4ab"
+    },
+    "rebuilt-position-predecessor": {
+      "native_elf": "51b0e05346bb709ad3c47b53dad191b84db1e00d1a8200f04a901b0f9b5360da",
+      "sha256": "6babd27dd790456e848cbbd009c60605fe243060a61eb539e596bafc04d3a9b5"
+    },
+    "rebuilt-predecessor": {
+      "native_elf": "2afcd4dd7fc9cb9e3ed423d3384f0098fa26fa558b93b83bf6657e2062649c9f",
+      "sha256": "31456767c4c013bb28ea1a38a8e11493f7db335ead7db2332761debcb5d4efe5"
+    },
+    "rebuilt-product-predecessor": {
+      "native_elf": "bba53ad729128227e3b54fb1b4c0a2be28ac7b30afea11637427597cc73c802d",
+      "sha256": "d0352652164d2e4ec7b009f5dbc540a026652b9a10b1f2a25551191b12348d9f"
+    },
+    "rebuilt-settlement-predecessor": {
+      "native_elf": "0d59235c1207fd556ec77f95797ec01e2202072afd7b8cb245ba23997565a7e3",
+      "sha256": "ffe5189fe9225f2393290eb5967c09d7aa7c92d249af3f95508273f1f9c0fb01"
+    },
+    "rebuilt-terminal-predecessor": {
+      "native_elf": "f621a627294cd1ef5c91ab398c94c1c906eaa26b861f0ca2619bfe5597f642bd",
+      "sha256": "c6d02597dfa0849db60df1c6dabea08786f128b02c287acafcb5e0570383c2de"
+    },
+    "rebuilt-working-predecessor": {
+      "native_elf": "79693973fcae9d6d2b0068418e884063733eb06d5dccb282c9dbf21bc54bf53f",
+      "sha256": "e5550bfdad76c9769884f4fa6732c5f097c0b0565f14b8d0f85dd332587f7e7c"
+    }
+  },
+  "peak_rss_kib": 193504,
+  "peak_scratch_bytes": 41472000,
+  "pins": {
+    ".maturin/q121-16-8/attempt-002/detached-completed-correction-124/native64/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "b1d07a80ac5c33f5300b557fa2f7ccec2f41734150e5173bd949ec573d6cafda",
+    ".maturin/q121-16-8/attempt-002/detached-modeled-correction-123/native63/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "fd04607b0a8bc4b407399048b7246c6208cc8f6a0aee68db555f03464a7bc7f0",
+    ".maturin/q121-16-8/attempt-002/imported-cash-receipts-120/native57/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "31b035b764e26c7d76b576846d65dd60636919ba041159acfa1560a9c36c5d41",
+    ".maturin/q121-16-8/attempt-002/imported-claim-dispatch-order/native65/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "e6b59288db5e307f9676195416dcd3b899f99cfb042136da9d1a8ad27e4fcf98",
+    ".maturin/q121-16-8/attempt-002/imported-cumulative-order-handoff-126/native67/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "f1afba357c7eaea424d14dc1ec1d9b1310ba03b6385e944358bd6972dcb8b43c",
+    ".maturin/q121-16-8/attempt-002/imported-direct-claim-correction-129/native71/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "8b6858b4f89d67939665e7df1490c6b3a11ee6f47d795c393499dd2878588528",
+    ".maturin/q121-16-8/attempt-002/imported-direct-correction-128/native70/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "ef025b61d97b6f8a822688215760a2ca384ca49bac9bcdae6f29c60f98954b87",
+    ".maturin/q121-16-8/attempt-002/imported-position-receipts-127/native69/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "e6c32789c0396083b808471a7a2bb715118f0bdb623d79df117cff5d4392bb65",
+    ".maturin/q121-16-8/attempt-002/imported-product-claim-settlement-118/native54/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "fad0bf4464aecc5172f8899a53ad33266872ca3c27fbec97a66d5ac1e7394d27",
+    ".maturin/q121-16-8/attempt-002/imported-product-receipts-119/native55/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "21045776cd4e09f96ba62c0f6e6558eb0651740d365bd96a32be93c143176e3a",
+    ".maturin/q121-16-8/attempt-002/imported-terminal-order-receipts-121/native59/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "0b8ad82d2dcc249a88833eb634573b8340ffd97ab5a639ce6ab60014974e2478",
+    ".maturin/q121-16-8/attempt-002/imported-working-order-handoff-122/native61/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "ced1592c1adeeb19b5b2f044a75923f8c4508deff1af0b1020a40107f6841ff9",
+    ".maturin/q121-16-8/attempt-002/product-claim-correction-batch-116/native53/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "c66d1f96520d0b351ab8b0806d928014e8e0a7d9c480e5cf14baed8f1b6ff9d2",
+    ".maturin/q121-16-8/attempt-002/product-order-expiry-115/native52/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "db9c899bc34830e6695fe51c4c227094575cc3c0d6d81287185fe51c93edf4de",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-order-126.json": "5c0721927401a9f1be82173d9ee9165cb6d0d9ce252d3642ca4e48d30cd32407",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-detached-completed-correction-124.json": "83834f323b0ced57d621280c5395161e2e540977488af66a2c6acd801a7cb8f6",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-detached-modeled-correction-123.json": "f38cba2d12410591ef29f0ae6df7d257628dc0f8cda1df830a410c96e2b05555",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-direct-claim-corrections-129.json": "d0643615c82aa497b8e326978bafc73c2b9d5bfca67a7a4f2a9ac2afd7a0740c",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-direct-corrections-128.json": "4b2eb63807daa2df9e34214cf3320066ff88d59060a43b1766af3646044ceeee",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-imported-cash-receipts-120.json": "7a5b12dcf49d8aa2b4f798a25dd96ca2ba8b0f1c5e84f75580fd70058d2b3beb",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-imported-product-claim-settlement-118.json": "ea939fe1d1ca9071b2540ad6f7664399fb04c63423099c8879ea28c67f46035a",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-imported-product-receipts-119.json": "50dc90e99aff45b6eb3d1098434245fcb63aa667c68090bf073f3999b856c5a4",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-imported-terminal-order-receipts-121.json": "ff1f967a8b17e89e3a95c76a97483bf1ed44078342fed9ff00b4770641039e2b",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-imported-working-order-handoff-122.json": "e8250f9a616a2a61ab18ea352fd695f7749b21757e6af43ae42a81b1fdd57d3c",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-position-receipts-127.json": "69aadf77573eff17271b93e202de4c60378c10e30e481122fb2be6c926c11387",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-product-claim-fx-117.json": "ee86deda89114cfc6f5a77eb4af6170fd67fdb7a8913027d13d01be4f8f79c45",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-product-order-expiry-115.json": "523ee929ab92ccf29e2f549b946b95749935a6e441ab470acb23713d36b767ed",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-settlement-dispatch-order-125.json": "a5da089231a0f66bf732a25614ff363fc143cd459eae0b78e7cd7ccb295dd888",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-expiry-guard-proof-115.json": "304c54a0446c69d1f44cff12f1c36b61b2cd35af425a6afbcd30e10999d78eb1",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-direct-claim-corrections-129.json": "9e6e846d6e5e8a4d4504104e0bcca5fcfe0a37029bb85f8f6fd21479fa6bbc18",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-direct-corrections-128.json": "252d1b304f8b7a9d25cdc125c0b0b52970e15748f7514088983acb418b72a65e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-243-static-direct-claim-corrections-129/retained-control/synchronization.json": "61159dd1b675e2c701660fd6361e15af52299fedf0763b51d855ec9dcb8d3bbc",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-243-static-direct-claim-corrections-129/verified.json": "201cca19ac1a04a2b257466e267b12f483ca2e62364da2f98bf2eaf5195afd6f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-245-wheels-direct-claim-corrections-129/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl": "2f80723cc033a5a66563b8829d4716521bcc1351ab380682fa610aed9cedcd15",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-245-wheels-direct-claim-corrections-129/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": "2f80723cc033a5a66563b8829d4716521bcc1351ab380682fa610aed9cedcd15",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-245-wheels-direct-claim-corrections-129/retained-control/direct.json": "f447ed0ae00c090e190faa33531c7db973456a340df092c3008f1882419319f0",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-245-wheels-direct-claim-corrections-129/retained-control/rebuilt.json": "c57392af00efe4fc9a78402696f1f1054375e037e267ec6b9552b9ac2d29c5f0",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-247-ingress-direct-claim-corrections-129/retained-control/direct-batch-predecessor.json": "a0c2aeca03e5fed514f02bde3dd016110a395cab280372bd30834804c6e60696",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-247-ingress-direct-claim-corrections-129/retained-control/direct-claim-correction-predecessor.json": "dbae9bb2a85657f3ec1c94dc4b5f553f4d2b34baa0429e1eeda618484eee4c10",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-247-ingress-direct-claim-corrections-129/retained-control/direct-claim-predecessor.json": "725d9901a198ca480e5e08826954074558cabd2913b2bd6b36efc864d63b0c9d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-247-ingress-direct-claim-corrections-129/retained-control/direct-completed-predecessor.json": "8adf2d95f0756a923fe58471e8f653db53089e6279a4eb4bfbd9c81326cf3fda",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-247-ingress-direct-claim-corrections-129/retained-control/direct-correction-predecessor.json": "dbb4893134f85683eb57a29f48d82a477caec9b1bd78ffe7f596ea999890d946",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-247-ingress-direct-claim-corrections-129/retained-control/direct-current.json": "af23104bfdb2f619e1c5676afdcdc510e7c0338720f7fa73068b8e79563a35f1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-247-ingress-direct-claim-corrections-129/retained-control/direct-direct-correction-predecessor.json": "111b2828aeeebe0ee524399f52e64215b39079c85c927dd46c5930b008daeca8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-247-ingress-direct-claim-corrections-129/retained-control/direct-legacy.json": "45eff4a3def879244921cad8b2c23d5747efa8361429987e07d523f924af17ea",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-247-ingress-direct-claim-corrections-129/retained-control/direct-position-predecessor.json": "118ba6eee4184e47cef45dc26afc3aebb0184d73b78c241225d46f6e3c272ba4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-247-ingress-direct-claim-corrections-129/retained-control/direct-predecessor.json": "a0adf8d39b834c6c3f7efce96c03d058744b63a84bf0bbdbb38b758b2aeef833",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-247-ingress-direct-claim-corrections-129/retained-control/direct-product-predecessor.json": "e374aa262bb1618cd01ef62e96a70500a4da78f5157988ead1d5ae1dd75bf950",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-247-ingress-direct-claim-corrections-129/retained-control/direct-settlement-predecessor.json": "896cc34fd1e56207e66cd7d95a5dddb8d17c7bad4e9a65342a756a6cd5ff990b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-247-ingress-direct-claim-corrections-129/retained-control/direct-terminal-predecessor.json": "78809c6d1d880900ad02e285f91aa4339377335df48f9b7c217e6dd615883b40",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-247-ingress-direct-claim-corrections-129/retained-control/direct-working-predecessor.json": "46214e99b298f942b44fef51cb867b774fd49d2d082b3977ad18967f06aba4fa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-247-ingress-direct-claim-corrections-129/retained-control/rebuilt-batch-predecessor.json": "b1c407ef43311dc5bd7c36103ebf4a4d570c819c15345e62fa8998541f30dc80",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-247-ingress-direct-claim-corrections-129/retained-control/rebuilt-claim-correction-predecessor.json": "c0e674ae7c03c9a0548350c8260a4d9c21642b9b0748017362870377c2f234a1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-247-ingress-direct-claim-corrections-129/retained-control/rebuilt-claim-predecessor.json": "0552c4b7816f1f36280dc32496954e9fcef79adf7a6467803bb0f538e67fadd1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-247-ingress-direct-claim-corrections-129/retained-control/rebuilt-completed-predecessor.json": "32cef827b35fc5f1e7e893cbe61dc50dc8491a137c52a99e53e26a36452f9b88",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-247-ingress-direct-claim-corrections-129/retained-control/rebuilt-correction-predecessor.json": "61432e694b6bf972bad43b43f23a9858aab0a84d48016685a894eb8708a585bc",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-247-ingress-direct-claim-corrections-129/retained-control/rebuilt-current.json": "dce8efbb6390346894f8a6bfd1489f3b3624cef62a626b0c1148d3285c5a3b02",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-247-ingress-direct-claim-corrections-129/retained-control/rebuilt-direct-correction-predecessor.json": "cc3884be62837c796fac7d577cb20c3dfd404745bb774e8d773f4938d4b827db",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-247-ingress-direct-claim-corrections-129/retained-control/rebuilt-legacy.json": "92b5d9eb304c648b7500937db0332a873306bb19202bb68f74907e60a7bfe49c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-247-ingress-direct-claim-corrections-129/retained-control/rebuilt-position-predecessor.json": "c7a7a394576638e71b31788d55afc145606841b3b264d1b4665c2e9f2df89bd0",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-247-ingress-direct-claim-corrections-129/retained-control/rebuilt-predecessor.json": "092f80b3978b5195bff7b233bda7b0d6f90a3d0e18d2146aafa0f4baf44a2a13",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-247-ingress-direct-claim-corrections-129/retained-control/rebuilt-product-predecessor.json": "8d077b92eea70d0e5b73c868f43dfc046f761db8a8a9ff68efb143d0ba549e5c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-247-ingress-direct-claim-corrections-129/retained-control/rebuilt-settlement-predecessor.json": "908dfc83eb4f30322510672cf8d71187a13b53aa1871af8c54b275d7adce6273",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-247-ingress-direct-claim-corrections-129/retained-control/rebuilt-terminal-predecessor.json": "9b6597545f85ecfad0cc1283870d18a6e5cf9ddee2ff0469fd7ba1572f24fb03",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-247-ingress-direct-claim-corrections-129/retained-control/rebuilt-working-predecessor.json": "7c84ad84d1be01c9f58e8490a3e7a93d816db2250628602bbae6390d008e8dff",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/admission.json": "c29d267baad843768047b14ea0de0114f485bbaf5fa06816ca3c2570e2eef1b2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/admission.md": "d8e8bd333755d6976161a06cbc8eac69b2fe6d851e08415436f04d903d7976c1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/cleanup.py": "c737f53f6d1f724ea735934dac2993d2e6e00a8ee5b83537bc0e8e94f46c087b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/execute-lane.sh": "622c79f37efe7e89aa25daaab33975280b8e75ca19af1dd4391f2fcf75759c9e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/execute.sh": "f3e8027564e6842f5943d99523d975a5f46200971770f60b7e2655c83b11aaa2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/expiry_ingress.py": "31d2571db2d7ea94415cec945161474b4aa0571d8df143f1e34943731becd009",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/first-conflict.txt": "f12c21fe133b1e4bd5d1491cfbac95366f57f3b48518009dabd7323ddc03d4e6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/journal.jsonl": "ca46640fe558145ae72f7401c47d3117adef45b96af4cf98ce91b7911d611fb0",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/logs/direct-batch-predecessor.log": "03ea5f3eb2f00d3457844d3896f08dcb1f75f0e16960086415b7cd290fc8247b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/logs/direct-claim-correction-predecessor.log": "c859432e45a6e178476aac88566569c67874f50128804fb19484f8f7127e18fa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/logs/direct-claim-predecessor.log": "c947ae6cb8f935cf7a6d940ef356a3320a7065477640c14b325f6b340e74916a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/logs/direct-completed-predecessor.log": "e835ffbd9c76cb30e2a7365287352fd2791b016914d9df7688ed050e2032d28e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/logs/direct-correction-predecessor.log": "86f5d48762bcf215e175fc9f9a1642784580ff67b8b62f8a97126289b4b17fa1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/logs/direct-current.log": "f6d237441843206c1b18bbc69d35ceb29312b83f5468af49da1551775c00afae",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/logs/direct-direct-correction-predecessor.log": "535a7f6c7792cbdb6ecf29b2649fa0b02669c72d3a868b9a42bedbddcc212e35",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/logs/direct-legacy.log": "19b549da35702f7f1cf8ce2691e6427d2dd66992da23cd5a9c7687157b69052c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/logs/direct-position-predecessor.log": "8455fb91160afe0fee80f77fb2399fcb0a1f18613c9acfa7f60a9c5ab0c075fc",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/logs/direct-predecessor.log": "6ac4879b4c3e27df5ae199b4029efc21388c6333c96e343749340967fd18562d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/logs/direct-product-predecessor.log": "0d931992065aa952ecaee83d0bac2b7bf5c676704559362dbc1106015530594f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/logs/direct-settlement-predecessor.log": "0090039c325d907da7d1beb6f346b62ea3bceec6ecc81e7925c343b60ba2899f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/logs/direct-terminal-predecessor.log": "52da349e6baa9dfc8b78b383661ddc1c569513dc66d7f6293b9f2cb028be57bf",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/logs/direct-working-predecessor.log": "31f134dc388e6f3fdd4e8949a3837a006377dd6acc164bbb183c789464a0f9d7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/logs/rebuilt-batch-predecessor.log": "58bd11896b9b249b9201db07639a5635d976d35d163de805507e50b9e0a12859",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/logs/rebuilt-claim-correction-predecessor.log": "ab5839b9be4b3a50361b962cd18cf338247177ccbdd14d68e960c32a6ed9c170",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/logs/rebuilt-claim-predecessor.log": "b48a165b119cd05f8e928a6662f159fa0cbfa43338014608376c5985289bff72",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/logs/rebuilt-completed-predecessor.log": "110baa4076007ca646c67cc8adf1e4414eb169ce1b6ae0d5c4ca6183f5698812",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/logs/rebuilt-correction-predecessor.log": "1aa889da947b2061da01b3ec2ceaf18dd688aba738d3a15bfc0624a40f50fa53",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/logs/rebuilt-current.log": "46d6fe9dddc320157592777a0d21f500632767d373c2be63956dda67554ccc45",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/logs/rebuilt-direct-correction-predecessor.log": "95860ecb20c5c9d7d3f24a973ae831c1b18f51732609bde8c5c58c63e6032d9a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/logs/rebuilt-legacy.log": "dd2401274f2410c01d71bf66a796f8384381baff568a9454f5f522a076aba897",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/logs/rebuilt-position-predecessor.log": "2a998f809397b6174765293b9989d61de3b7188973472f12982e66fa68e1466e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/logs/rebuilt-predecessor.log": "cd9025443e8b2b71c9722d6ee8adcaec42d38fa6d2c98c25b1a9bdd69d990a5b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/logs/rebuilt-product-predecessor.log": "de20dffc9ea5f294d6c0261e34f74d7c43431e5420d029d6e1854f098f5ed729",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/logs/rebuilt-settlement-predecessor.log": "5365f9b5f048bf693cd7a6dabef66bf3cd4be17dea665b99e3d46099659be824",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/logs/rebuilt-terminal-predecessor.log": "b55dab92f7dfd772957bcdc45191097eb34d74df547ded10a21ff8bfaa7281ce",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/logs/rebuilt-working-predecessor.log": "8d89e20ad247f8adad7005982a0d2ebc7a496faf2d92da34e5505ac8bc3ab8c7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/mount.sh": "c7aca32c259c04ed62be93310341f85905ed30685fb5e5eff4433c0c349ef50a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/outer.log": "cec3e2fb56d8b23d880f7a8d05b3ee6443286d8534849d1bf687d956bf6f4e83",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/prepare.py": "891f589e8fdad4895d777900eea1228d6da8b44e4119c7d00e8a2c261effc855",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/probe.py": "0e51a6c1f2e9777220c5648a37a246fd598e02de13422eed1bb514ae87464448",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/probe_install.py": "1bbb155fbafa2fe8d1e6603bc2a50a33e2bf2fda2d4513bfd0fd9e8991908501",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/restatement_ingress.py": "49df123466d84d9b03261ee9d58218e1a9d510ef4157342f7bdd063254b4ccd1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/candidate.py": "fea2a37d9623444030e6885b9db62e5c31054e0abf1b2624209b31eb9e6f81d4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/cleanup-direct-batch-predecessor.json": "903a57c2dc93000f2d64fa10bde36af345f7dfc9b7a336bd9e1c4508050fca0b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/cleanup-direct-claim-correction-predecessor.json": "02cc0b59b159641219bcb21b19469b558e448235848c22a5807364c29429b3d2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/cleanup-direct-claim-predecessor.json": "57e1fda70d948e2977572180a9736f7831a47d77a7e061e328fa84a2356aa527",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/cleanup-direct-completed-predecessor.json": "64865c309f8ae32606c695343c75421f2a6858d3a200a06c6b5b17eb1f60bf7c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/cleanup-direct-correction-predecessor.json": "d4577325e792de37710cdb251f6c1f3525571d47b7ed4be1e5aa643d3fa8c5c3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/cleanup-direct-current.json": "dbbf9e5fee60b1f71d2c8c8d04a8d0cb61fc9636890285638890f2b316fa9865",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/cleanup-direct-direct-correction-predecessor.json": "0c18e7e5869b84ae5fd808bb6b08c5188dd506cf0a49451132a619b5451e4bc8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/cleanup-direct-legacy.json": "af63a2b404bc5acdf8d752b0a26bce1e4e8c02aa546bb5439e22c94460c8b9ce",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/cleanup-direct-position-predecessor.json": "67bd353e4085eaae7542779929df21930c2959c8a4ca889cd138fb5168541eed",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/cleanup-direct-predecessor.json": "223095fc64e8601019cb1703bfc6c08e03c64341eaf082a31ff72cf18a10f157",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/cleanup-direct-product-predecessor.json": "d6171fabb7a0be53e203926461c0c3dfded8604236f41b9a391d6d692d16d7d3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/cleanup-direct-settlement-predecessor.json": "625364a8a79ff7a3b5d325b0766f43ccad89c0331565ce59d2fbc166d6f21333",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/cleanup-direct-terminal-predecessor.json": "18a5ce792b5e8ee625a7eaa5a992712737e4ebbf79aae78f863c0d16f003cde8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/cleanup-direct-working-predecessor.json": "c95c5654ec1c933db6871b2b4652efeeaa443367526e56e90c8179d308886f64",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/cleanup-rebuilt-batch-predecessor.json": "75fd59613d462007c630bde34b8a2d52534d221facb4ea9dbc6a94331ff0f859",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/cleanup-rebuilt-claim-correction-predecessor.json": "3f3cb128172557e6fb17f6d34550bc18a044a1a0afb80b279d21b3871fc28104",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/cleanup-rebuilt-claim-predecessor.json": "b527a372e26e1b421c575d3d6f0c152e5c6709af8304b907b80a7662eb4f314f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/cleanup-rebuilt-completed-predecessor.json": "6970bbc36315027e9be472232707671c859cdd8523981fc1eddbb0857ea10766",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/cleanup-rebuilt-correction-predecessor.json": "5692bdf06b0fe952311e7657c8b40a81ed7c34c09156dbd8bfb0bed458fa6834",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/cleanup-rebuilt-current.json": "0279833b6bc05ce42c145f42cfb4a2d2bcbff359ff8f8555373c410ca042fa95",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/cleanup-rebuilt-direct-correction-predecessor.json": "30265b1b0ff37eebf565600798a887dad0f99d8573756da5a38cfc5170623596",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/cleanup-rebuilt-legacy.json": "0ba2e00ac315588616c28e84149c3ec3c2964b896643f104c2def6b7a0318e1a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/cleanup-rebuilt-position-predecessor.json": "aa3977c81038c36a651c7ca3c202d5351a27d96bf012c1c8f08eece68a6e5818",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/cleanup-rebuilt-predecessor.json": "0ac2e0cdee65a7b88e7059d5e9abe6232b28dae8ce1d033e4d4dd8e0d1ccbf2a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/cleanup-rebuilt-product-predecessor.json": "eae4d578406f45951b55738744bcca4b9a4b3f59416de426311f7ad35fa6c95f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/cleanup-rebuilt-settlement-predecessor.json": "a9cda8a2441419daac6bbb2b3fa774f26b63bedad8c1d2ddfadbbc227a2e9638",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/cleanup-rebuilt-terminal-predecessor.json": "224ec519c805d466b59d47b0add2eeaec263cfb387f313692f30007670bf12b3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/cleanup-rebuilt-working-predecessor.json": "507ffc9e015f45ccf606fa14114dd548e65554e311148fe4c2c0ca5e737631f9",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/direct-batch-predecessor.json": "87b6e3aae73a3d4678aa3560bf72cc51ed2dc454815292ecb7ace95a6f5227c7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/direct-claim-correction-predecessor.json": "be6a5b187b2dbb57d2677853d1f46d7aa6e245aa4f1495f8e79c840f7d78c9ef",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/direct-claim-predecessor.json": "9765db4fedd10d0f648be3f1c87ae944bc68e02d0a87d33139bb88df536090fb",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/direct-completed-predecessor.json": "e36e655ac631a5a2e725cc882db5e964d009b4c1f06cd6437cf0d674c54e3552",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/direct-correction-predecessor.json": "72232d7cf7f3df5a51ec64c9690a9dd696987f54a8717d984a87eab741b8441a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/direct-current.json": "e08b93cc58b66463214b989c9e84a22e70b8ad5877d1b35f7cda65ce127a3986",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/direct-direct-correction-predecessor.json": "937b994cd16cae3b80710ee7039ebe5c21c0107346ac58cbda6f131ec3668b3d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/direct-legacy.json": "7ffb8beece6232cc70ea0895453b37f31893831f79f6f4e839855c59a672d32c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/direct-position-predecessor.json": "ba23ea8218cd46c0467558100ae03c4f89edb68a30c076fecd4abb836230fc28",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/direct-predecessor.json": "28fbff40990296e3f5f4ff01fa78836e399a8232e62e0c37519a8c58e9d30a2b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/direct-product-predecessor.json": "42914e174e0d28ee1cb9a9e083d1450d45669c974a9ddc5a5bb6496b2ffd839d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/direct-settlement-predecessor.json": "19a77bb65fb9db79ee264768013197832255e214d1b3534173c620c0054417ce",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/direct-terminal-predecessor.json": "a8e067d0f7a558b574c4e732a17f48dcf7536393ef8e0b25b46f7591187a95bd",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/direct-working-predecessor.json": "950eb840f43911e4387873fd0934986f273bf54096e153db64150ee5d04c0ee8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/mount.log": "b2f39a56f1f5db896a142cfe015cefc19fa73fac32c6852fbbf9e06b52d4e6ff",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/owner-after.py": "7e6e579ae27dcf71aacf68bd12184124a7a5bfede07c6c7a6feaf93705b5ab01",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/owner-before.py": "2e9166acf433eff2b1f6f10039f521de2bfa785638c1f7c36c0d3161432f03ef",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/owner.patch": "d957cc677974b3c784743b582d244e7cec6bc6db600738bab75a3a222739de04",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/producer.py": "a0265848ee9f3467b973ca3a13cd988f0dd13ffaac54148f2f266233e005076c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/rebuilt-batch-predecessor.json": "93337bd6e57b7705fb0a7e59a135e92fd5aecd06e85730446cd46435bb03901f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/rebuilt-claim-correction-predecessor.json": "193e0fced8036ca956364e7602eff8b4f4699e5b52b253bde4f47756b677b3bf",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/rebuilt-claim-predecessor.json": "fe9f5e804bf9fb046f02467c7930ce011196753c7ace32fce8a5774c85dd1443",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/rebuilt-completed-predecessor.json": "9619f90a48a797093bf1559f2320214efeff93c87dc9426b4bb1c41148b23f0a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/rebuilt-correction-predecessor.json": "8c0335fedfc971ba2505c9fa64b1708a5103723f3b4d3eb12837aa03f265bf18",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/rebuilt-current.json": "d5fc2580a1484ff460afc415bad69ec9d5a7df9cbcc221e780632168de76f0f2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/rebuilt-direct-correction-predecessor.json": "63b909a11d428d20120b92402f46bdd0457008d19637aefea9ab40d85618337d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/rebuilt-legacy.json": "c039705344a4aa25bd6f4b27432aeacfd3d3c81f3598d55e216a363e9f43e4ab",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/rebuilt-position-predecessor.json": "6babd27dd790456e848cbbd009c60605fe243060a61eb539e596bafc04d3a9b5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/rebuilt-predecessor.json": "31456767c4c013bb28ea1a38a8e11493f7db335ead7db2332761debcb5d4efe5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/rebuilt-product-predecessor.json": "d0352652164d2e4ec7b009f5dbc540a026652b9a10b1f2a25551191b12348d9f",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/rebuilt-settlement-predecessor.json": "ffe5189fe9225f2393290eb5967c09d7aa7c92d249af3f95508273f1f9c0fb01",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/rebuilt-terminal-predecessor.json": "c6d02597dfa0849db60df1c6dabea08786f128b02c287acafcb5e0570383c2de",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/retained-control/rebuilt-working-predecessor.json": "e5550bfdad76c9769884f4fa6732c5f097c0b0565f14b8d0f85dd332587f7e7c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/expiry-authority-portability-129/verify.py": "4d73587c0437c5b599893b665c27879bf49dc8b3b8ded5a8969480f121023e80"
+  },
+  "portable_guard_source_sha256": "fea2a37d9623444030e6885b9db62e5c31054e0abf1b2624209b31eb9e6f81d4",
+  "producer": "a85dfe040a0f2481ff52554eab58925e77985329",
+  "producer_adoption_open": true,
+  "ri_head": "06a41563d500a7f11e947ef8fad2589265aac06a",
+  "scratch_roots_remaining": 0,
+  "source_resolution": "Preserve the Q121 order-capability call and adopt the OMA relocation of the risk guard.",
+  "status": "OMA_GUARD_PORTABLE_ON_Q121_129_BEFORE_PRODUCER_ADOPTION",
+  "verify_log_sha256": "72a76409ed576302fa1ad8973862e80f775d5ed4a279458dacfbed817a8d3ed0",
+  "zero_financial_dispatches": true
+}

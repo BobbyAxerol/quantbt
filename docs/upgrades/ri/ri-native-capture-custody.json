@@ -1,0 +1,425 @@
+{
+  "schema": "quantbt.ri.native_capture_custody_phase.v1",
+  "recorded_at": "2026-11-28T11:38:14.863769+00:00",
+  "status": "SCOPED_NATIVE_GAPS_COMPLETE_INHERITED_RECOVERY_OPEN",
+  "admission": {
+    "event": "ADMITTED",
+    "utc": "2026-11-28T11:08:38.063714+00:00",
+    "scope": [
+      "native single-account mechanism witness",
+      "actual target-WFO native capture crosswalk",
+      "repo-only inherited custody readback"
+    ],
+    "authorization": "Owner requested closure of the three residual RI/Q121 evidence gaps",
+    "ri": "a7729d34c37b03b0c9a19787d7b44f4939e6cc6e",
+    "primary_candidate": "cb2eb64eb24aeeb86a8ce9bc72e6a116eb30b83e",
+    "q121_base": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+    "detached": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+    "primary_status": [
+      "M src/quantbt/core/financial_action_history.py",
+      " M src/quantbt/core/financial_fx_knowledge.py",
+      " M tests/q12116/test_financial_action_fx_basis.py",
+      " M upgrade/implement.md",
+      "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+    ],
+    "detached_status": [
+      "?? tests/q12116/test_carry167_bulk_controller.py"
+    ],
+    "owner": {
+      "RI": "Read-only witness adapters, verification and reports",
+      "Q121": "Native execution, original capture and accepted custody chain"
+    },
+    "shared": [
+      "accounting and lifecycle clocks",
+      "native capture identity and output owners",
+      "disjoint unified plan hunks"
+    ],
+    "scratch": [
+      "upgrade/private/ri/RI-12/native-capture-custody-01/attempt-001/scratch"
+    ],
+    "scratch_inventory": [
+      "exact Git export",
+      "pytest and compiler caches",
+      "disposable output checks"
+    ],
+    "budget": {
+      "peak_bytes": 268435456,
+      "scratch_bytes": 234881024,
+      "retained_bytes": 33554432,
+      "reserve_bytes": 5368709120,
+      "workers": 1,
+      "timeout_seconds": 720,
+      "rss_bytes": 1073741824
+    },
+    "before": {
+      "free_bytes": 6768398336,
+      "free_inodes": 5591905
+    },
+    "inputs": {
+      "AGENTS.md": "313c9f939c1e6762d777db3b17f2e1fc59e0bbd426b67a8729367bebc0a16b42",
+      "docs/BUILD_TEST_CLEANUP.md": "1e8ad444bb1cb539578a82e1983270dc7cef0cceabffb2870296e01c23a4f086",
+      "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+      "docs/upgrades/ri/ri-confirmation-phase-1.json": "cd0afaefb00be2914fa2107a0afd91da0d3292bacb1f565496c825d5dc372c9c",
+      "docs/upgrades/ri/ri-confirmation-phase-2.json": "db47e4b19c89ab6f0ea59b6bafa445c1ec4060475eb5969eecdc0bfd015e1b52"
+    },
+    "primary_handoff": "acc04ba5c345cbc3bb563d13cdbd99bbbe00afbaa8b6535ba2145e31438e2b2d"
+  },
+  "parallel_before_publication": {
+    "primary": "cb2eb64eb24aeeb86a8ce9bc72e6a116eb30b83e",
+    "detached": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+    "primary_handoff": "3ae0244ded52e42e5863ad69cce3362325a19ab2b05fad2f1605c37c665bda9b",
+    "primary_dirty": [
+      "M docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json",
+      " M docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md",
+      " M docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md",
+      " M docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md",
+      " M docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md",
+      " M docs/upgrades/q121-16/migration.md",
+      " M src/quantbt/core/financial_action_history.py",
+      " M src/quantbt/core/financial_fx_knowledge.py",
+      " M tests/q12116/test_financial_action_fx_basis.py",
+      " M upgrade/implement.md",
+      "?? docs/upgrades/q121-16/PACKAGE_ACTION_FX_ADMISSION.md",
+      "?? docs/upgrades/q121-16/PACKAGE_ACTION_FX_REPORT.md",
+      "?? docs/upgrades/q121-16/package_action_fx_result.json",
+      "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+    ],
+    "primary_plan_hunks": [
+      "@@ -35956 +35956 @@ legacy replay, original science versions and all failure/negative evidence stay.",
+      "@@ -57356,0 +57357,11 @@ commit; revert only that new optimization through approved flags/artifact select"
+    ]
+  },
+  "qualification": {
+    "targeted_source_tests_passed": 769,
+    "historical_pin_replaced_with_exact_accessors": true,
+    "installed_new_witness_cases_per_target": 2,
+    "package_members": 782,
+    "artifacts": {
+      "wheel": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/native-capture-custody-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "93c31a0ff3ed630a707f681642a920f2da648a30a22e03661b44c57645a41bf0",
+        "bytes": 2404476
+      },
+      "sdist": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/native-capture-custody-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "e4b3fe89778bfd5d45f329ca1483f82343291830d1e836efc6a15fa7ad6f1336",
+        "bytes": 2026886
+      },
+      "sdist-wheel": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/native-capture-custody-01/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "93c31a0ff3ed630a707f681642a920f2da648a30a22e03661b44c57645a41bf0",
+        "bytes": 2404476
+      }
+    },
+    "reconstructed_candidate": {
+      "sha256": "b999e4267a175b592061d3c42bf1ab0f313954ace5fd0dfe8b160eb21e0408bc",
+      "bytes": 1358102,
+      "candidate_commit": "9cd673e7dcc1c0fe86981da8b7cf8df68c3befd0",
+      "candidate_tree": "a1cae659f1a67e822f361458bacbdc852c3a5f8c",
+      "exact_parents": [
+        "cb2eb64eb24aeeb86a8ce9bc72e6a116eb30b83e",
+        "a7729d34c37b03b0c9a19787d7b44f4939e6cc6e"
+      ]
+    }
+  },
+  "cold_originals": {
+    "schema": "quantbt.ri.native_witness_cold_audit.v1",
+    "status": "PASS",
+    "source": "cb2eb64eb24aeeb86a8ce9bc72e6a116eb30b83e",
+    "source_tree": "a1cae659f1a67e822f361458bacbdc852c3a5f8c",
+    "native_rust_source_members": 549,
+    "native_elf_sha256": "b5bb57a0ab36889e2ce3fce5c88652a02384cad3c175bd43f518655c7811e10d",
+    "native_wheel_sha256": "1ff3161f146cc98bfab0cb503a28d36232351aebfa39c08617b575e72b704f86",
+    "financial_replays": 0,
+    "overlays": {
+      "src/quantbt/diagnostics/regime_capture.py": "e10fc5264bb424a0b34632f8009fb7410c3a6d231c33c8edc0bb1f0fd43523f1",
+      "src/quantbt/diagnostics/regime_mechanism.py": "c43cfe6ab3d4cc3ed1541b65045090102acf0892694b2365ec3884c4ef3c045f",
+      "src/quantbt/diagnostics/regime_mechanism_evidence.py": "f9001592fe11eca796cbb10a23d4be931ec287f81c0f8aeb13ace0ab7824883e",
+      "src/quantbt/diagnostics/regime_native_mechanism.py": "da13af9a33dec5004ee76291e427450638229d5fd42800de28c337612cf3db59",
+      "tests/diagnostics/test_regime_native_evidence.py": "55b361f35000c0e3c4b3923699718ad23bbc8142c0af80a5248556f071371807"
+    },
+    "original_evidence": {
+      "ri05-regime-read-request.json": "b86560312fda67b84c4d003cc221b9a8f307ba1b060066b8cf9904193466427d",
+      "ri06-capture-registration.json": "26c4d37194b53d3f4bcb7178814c68dd62398def78fd7285a6b5d8f42a367a8a",
+      "ri05-native-inputs.json": "f42de8b692cae34cc6ef944ca3361d53751279a219d96efb74b55977d621f199",
+      "ri06-capture-crosswalk.json": "911715f543f8954bb2c2cd19facdebb5bb1b4ffa0358427db077c96797a4e484",
+      "ri05-native-mechanism-source.json": "6f1a3db5feec0cae161da55cad3b8dbf30cc8e2156dc9b3da8945fcb062bc312",
+      "ri06-original-score.json": "fe3c021859d9cf5c5ad8d6786f29471196eb1ad19a962659519afd748601c501",
+      "ri06-original-capture.json": "6e522367d45636ae9792e903f20a8d2c6f0abfc63e8444dc70ed586771cd87b0",
+      "ri06-original-intents.json": "e76c9a6eba61a8af779db08c4b51f8a6e011caae0818ef0847ce01a5fc7f68e1",
+      "ri05-opportunities.json": "6ab5a1cd922d79e97a80d18a72f9d6c96a2ffbd1344e42b8a1d570578fdebea1",
+      "ri05-native-mechanism-report.json": "3c0d9215e7b3e8c088286b43dfc1c7e08064d615b7db4fc219d2350a63db1fbc",
+      "ri05-original-native.json": "96cea7356502f7d9db1e50767e4a8d4159a5713d420e8304bd1741b621737662",
+      "ri05-account/economic_path.json": "885034294da68c79f6368dabab7b21eeb6b7a468700920fa628c37fab72fccd5",
+      "ri05-account/manifest.json": "361d9cdd0d6188c28414775c47cc9a448164add2c287136d41e359bbfc807e06",
+      "ri05-account/COMMITTED": "74279cf948eea680133a3a5b4688ebcf4991adca93f12d4c1afaf27c5e9c81ff"
+    },
+    "native_mechanism": {
+      "opportunities": 3,
+      "attempted": 2,
+      "observed_entry_fills": 1,
+      "total_original_fills": 2,
+      "net_pnl": 10.7,
+      "fees": 0.22,
+      "funding": 1.08,
+      "active_ns": 43200000000000
+    },
+    "capture_crosswalk": {
+      "native_rows": 6,
+      "unique_effective_candidates": 3,
+      "native_fold_count": 2,
+      "max_candidate_id": "18446744073709551615",
+      "account_profile": "independent_reset_direct_target"
+    }
+  },
+  "inherited_custody": {
+    "schema": "quantbt.ri.q121_inherited_custody_disposition.v1",
+    "terminal_sha256": "0e2b0a57086d31e844d4eb37ac55f81d25daa6f4beeb60e3d8b3fe1fa09db1b1",
+    "owner_commit": "cb2eb64eb24aeeb86a8ce9bc72e6a116eb30b83e",
+    "owner_status": "SCOPED_TESTS_AND_CLEANUP_COMPLETE_INHERITED_CUSTODY_OPEN",
+    "owner_protected_files": 505392,
+    "owner_matched_files": 489401,
+    "full_inherited_custody_passed": false,
+    "non_repo": {
+      "scope": "VS Code Server",
+      "counts": {
+        "EXTERNAL_CHANGED": 3,
+        "MISSING": 15987
+      },
+      "verified_from": "two hash-bound Q121 owner passes",
+      "workspace_files_opened": 0
+    },
+    "repo_item": {
+      "expected_sha256": "2f6390fac60b1271888e905d2cc6d00102150b90cdafb9981cd42577b992352e",
+      "observed": "MISSING",
+      "path": "/root/bobby/pool_alpha/quantbt/upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_VI.md",
+      "current_original_exists": false,
+      "recovered_exact_copy": null,
+      "searched_named_repo_files": {
+        "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+        "upgrade/local/ri-v1.2/upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96"
+      },
+      "named_git_objects_checked": 1,
+      "path_history_commits": 0
+    },
+    "affected_passes": [
+      {
+        "expected_files": 505392,
+        "full_inherited_gate_passed": false,
+        "gap_details": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-1.json.gz",
+        "gaps": 15991,
+        "matched_files": 489401,
+        "missing": 15988,
+        "prefixes": {
+          "/root/.vscode-server/cli/servers": 2,
+          "/root/.vscode-server/data/CachedExtensionVSIXs": 3,
+          "/root/.vscode-server/extensions/anthropic.claude-code-2.1.331-linux-x64": 51,
+          "/root/.vscode-server/extensions/extensions.json": 1,
+          "/root/.vscode-server/extensions/ms-toolsai.datawrangler-1.24.2": 196,
+          "/root/.vscode-server/extensions/openai.chatgpt-26.1120.41243-linux-x64": 15714,
+          "/root/.vscode-server/extensions/openai.codex-audio-26.1120.41243": 23,
+          "/root/bobby/pool_alpha/quantbt": 1
+        },
+        "read_bytes": 16500675251,
+        "read_files": 489404,
+        "seconds": 255.05885668238625,
+        "status": "INHERITED_EXTERNAL_CUSTODY_OPEN"
+      },
+      {
+        "expected_files": 505392,
+        "full_inherited_gate_passed": false,
+        "gap_details": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-2.json.gz",
+        "gaps": 15991,
+        "matched_files": 489401,
+        "missing": 15988,
+        "prefixes": {
+          "/root/.vscode-server/cli/servers": 2,
+          "/root/.vscode-server/data/CachedExtensionVSIXs": 3,
+          "/root/.vscode-server/extensions/anthropic.claude-code-2.1.331-linux-x64": 51,
+          "/root/.vscode-server/extensions/extensions.json": 1,
+          "/root/.vscode-server/extensions/ms-toolsai.datawrangler-1.24.2": 196,
+          "/root/.vscode-server/extensions/openai.chatgpt-26.1120.41243-linux-x64": 15714,
+          "/root/.vscode-server/extensions/openai.codex-audio-26.1120.41243": 23,
+          "/root/bobby/pool_alpha/quantbt": 1
+        },
+        "read_bytes": 16500676328,
+        "read_files": 489404,
+        "seconds": 244.47631397191435,
+        "status": "INHERITED_EXTERNAL_CUSTODY_OPEN"
+      }
+    ],
+    "current_core": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/native-maintenance-latency-42/producer/core-artifacts.json",
+    "current_native": "/root/bobby/pool_alpha/quantbt/.maturin/q121-16-8/attempt-002/native-maintenance-latency-42/native23-artifact.json",
+    "historical_receipts_changed": false
+  },
+  "manifest_chain": {
+    "status": "VERIFIED_HISTORY_RECOVERY_OPEN",
+    "entries": 505404,
+    "scopes": {
+      "repository": 469496,
+      "external": 35908
+    },
+    "verified_gap_keys": 15991,
+    "chain_head_sha256": "3048d46a017c14279acc665773d18d5900cc8ca1b007b10178b06845ca57d062",
+    "terminal_sha256": "0e2b0a57086d31e844d4eb37ac55f81d25daa6f4beeb60e3d8b3fe1fa09db1b1",
+    "original_owner_commit": "cb2eb64eb24aeeb86a8ce9bc72e6a116eb30b83e",
+    "external_files_opened": 0
+  },
+  "guide_recovery": {
+    "expected_sha256": "2f6390fac60b1271888e905d2cc6d00102150b90cdafb9981cd42577b992352e",
+    "candidate_blobs": 17191,
+    "all_git_blobs": 18219,
+    "candidate_bytes": 1171668607,
+    "max_blob_bytes": 2097152,
+    "exact_matches": 0,
+    "recovered_exact_copy": null
+  },
+  "dispositions": {
+    "RI-05": "Scoped native completed-account evidence verified",
+    "RI-06": "Scoped native direct-target capture identity bridge verified",
+    "Q121": "Inherited custody receipts and expected hashes verified; exact recovery remains open",
+    "independent_confirmation": "OPEN_EXTERNAL_EVIDENCE"
+  },
+  "source_checks": {
+    "synchronize-v1": {
+      "exit_code": 0,
+      "wall_seconds": 4.3,
+      "max_rss_kib": 35600,
+      "sha256": "051cbb12781f1345edb22b7f79674ab9ae157755ff1227339e001fcc5d1d950c",
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/native-capture-custody-01/attempt-001/logs/synchronize-v1.log"
+    },
+    "native-account-probe-v1": {
+      "exit_code": 0,
+      "wall_seconds": 2.82,
+      "max_rss_kib": 194504,
+      "sha256": "bcf76456068b91ac65c18f16a78c666db4fa3f96bae56f9c9532b775807dc41a",
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/native-capture-custody-01/attempt-001/logs/native-account-probe-v1.log"
+    },
+    "inherited-custody-v1": {
+      "exit_code": 1,
+      "wall_seconds": 20.56,
+      "max_rss_kib": 42592,
+      "sha256": "50c7ff60b9bb43ecacb55231551ad04623af7a7e8effe31b680881d2fb1e02f6",
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/native-capture-custody-01/attempt-001/logs/inherited-custody-v1.log"
+    },
+    "native-new-paths-v1": {
+      "exit_code": 1,
+      "wall_seconds": 8.43,
+      "max_rss_kib": 217552,
+      "sha256": "b1b67cc28f63f8f1d724a88e7218e8aa62b1ccb57c0ed5e9b2c7a7108e0c7a58",
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/native-capture-custody-01/attempt-001/logs/native-new-paths-v1.log"
+    },
+    "native-new-paths-v2": {
+      "exit_code": 1,
+      "wall_seconds": 8.69,
+      "max_rss_kib": 213340,
+      "sha256": "ae26a3315914acc174b29db681b500d2851c55bd78b1ecc3ace9fbd61c2477ef",
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/native-capture-custody-01/attempt-001/logs/native-new-paths-v2.log"
+    },
+    "inherited-custody-v2": {
+      "exit_code": 0,
+      "wall_seconds": 17.95,
+      "max_rss_kib": 42852,
+      "sha256": "3e726c55af818de0c0888c7aad22b61c342ea8498a15350982d90645d28df2f4",
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/native-capture-custody-01/attempt-001/logs/inherited-custody-v2.log"
+    },
+    "native-new-paths-v3": {
+      "exit_code": 0,
+      "wall_seconds": 7.45,
+      "max_rss_kib": 208484,
+      "sha256": "f503c3294e6a05a293da194c6c0f47b25c9c050b2462c0f7289cf1035128d7ee",
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/native-capture-custody-01/attempt-001/logs/native-new-paths-v3.log"
+    },
+    "diagnostic-and-owner-regressions-v1": {
+      "exit_code": 0,
+      "wall_seconds": 77.27,
+      "max_rss_kib": 313564,
+      "sha256": "68d22e8b7c06200a0aeaaa2bbf8ef013c0c9ee70fc5b84bf69d9d9000e6651a5",
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/native-capture-custody-01/attempt-001/logs/diagnostic-and-owner-regressions-v1.log"
+    },
+    "guide-git-recovery-v1": {
+      "exit_code": 0,
+      "wall_seconds": 27.12,
+      "max_rss_kib": 27988,
+      "sha256": "190c93215834d4ceac64a32393a7b02ae285ae0f704ebe39bdfcc3dca7c7062e",
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/native-capture-custody-01/attempt-001/logs/guide-git-recovery-v1.log"
+    },
+    "cold-originals-v1": {
+      "exit_code": 0,
+      "wall_seconds": 0.46,
+      "max_rss_kib": 17112,
+      "sha256": "8cf6f33f75440893135fba3ded46f5ac8022610a7b88eff7e4c1ad5f0ef7344e",
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/native-capture-custody-01/attempt-001/logs/cold-originals-v1.log"
+    },
+    "retain-candidate-v1": {
+      "exit_code": 0,
+      "wall_seconds": 0.61,
+      "max_rss_kib": 16380,
+      "sha256": "a8f7aeaa6128fcbb96f7ac7ca916a181a58f7849447be9fd92a1b0ac13f77d7c",
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/native-capture-custody-01/attempt-001/logs/retain-candidate-v1.log"
+    },
+    "offline-package-v1": {
+      "exit_code": 0,
+      "wall_seconds": 7.64,
+      "max_rss_kib": 34932,
+      "sha256": "61d87a6145c8a24d68ca310de0ccc6fcf0af6a86152c415e5e6d92ecb82977fb",
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/native-capture-custody-01/attempt-001/logs/offline-package-v1.log"
+    },
+    "install-direct-v1": {
+      "exit_code": 0,
+      "wall_seconds": 0.46,
+      "max_rss_kib": 33864,
+      "sha256": "8c9e3b789f71f671b0652acf5b39710016601cb5348a6033d9313b55b4dc5fe8",
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/native-capture-custody-01/attempt-001/logs/install-direct-v1.log"
+    },
+    "qualify-direct-v1": {
+      "exit_code": 0,
+      "wall_seconds": 7.2,
+      "max_rss_kib": 209016,
+      "sha256": "f7ef32659c2c7f670b1aa4050e5530e4cc6d828cd285619484c95385d979ca49",
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/native-capture-custody-01/attempt-001/logs/qualify-direct-v1.log"
+    },
+    "install-rebuilt-v1": {
+      "exit_code": 0,
+      "wall_seconds": 0.29,
+      "max_rss_kib": 32888,
+      "sha256": "e4c5a23210a69b5857fbfcbc8509c53d905d4766c7be7760b8d6b92edd1906f6",
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/native-capture-custody-01/attempt-001/logs/install-rebuilt-v1.log"
+    },
+    "qualify-rebuilt-v1": {
+      "exit_code": 0,
+      "wall_seconds": 5.67,
+      "max_rss_kib": 211316,
+      "sha256": "167b43928e3d8295be4dd24b0d71ae04052ddd845f42cdc92451538bc57fdb1e",
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/native-capture-custody-01/attempt-001/logs/qualify-rebuilt-v1.log"
+    },
+    "inherited-chain-v1": {
+      "exit_code": 0,
+      "wall_seconds": 32.4,
+      "max_rss_kib": 202532,
+      "sha256": "4751aa9e93b8486dd469101d64e26ef818d43474a5b4bac4990375fb70934437",
+      "log": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/native-capture-custody-01/attempt-001/logs/inherited-chain-v1.log"
+    }
+  },
+  "custody": {
+    "event": "CUSTODY",
+    "status": "PASS",
+    "utc": "2026-11-28T11:37:38.822076+00:00",
+    "before": {
+      "bytes": 6591561728,
+      "inodes": 5580579
+    },
+    "after": {
+      "bytes": 6718042112,
+      "inodes": 5589925
+    },
+    "observed_free_bytes": 126480384,
+    "allocated_scratch_bytes": 126476288,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 128,
+    "reviewed_process_entries": 179,
+    "retained_bytes": 9172169,
+    "exact_receipt": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/native-capture-custody-01/attempt-001/custody.json",
+    "sha256": "803b39cd1f66f9ccd9d3068a2dd991abe64ef8ee1a1393ce6b464f9c437f5d83"
+  }
+}

@@ -1,0 +1,323 @@
+{
+  "schema": "quantbt.ri.crossfit_budget_followup.v1",
+  "status": "SOURCE_QUALIFIED_CROSSFIT_EARLY_RESOURCE_REFUSAL",
+  "base_ri": "94b39e5",
+  "qualified_package_base": "4b4f573",
+  "q121": "5769c1e",
+  "source_change": "src/quantbt/diagnostics/decisions/crossfit_blocks.py",
+  "report_contract": "quantbt.ri.crossfit_report.v2",
+  "fixture": {
+    "origins": 512,
+    "candidates": 2,
+    "fitted_outer_blocks": 64,
+    "registered_evaluation_origins": 384,
+    "market_blocks": 8,
+    "training_status_rows": 20288,
+    "execution_role": "synthetic"
+  },
+  "admission": {
+    "worker_count": 1,
+    "command_seconds_cap": 120,
+    "rss_bytes_cap": 805306368,
+    "peak_incremental_disk_bytes_cap": 20971520,
+    "retained_disk_bytes_cap": 5242880,
+    "free_reserve_bytes": 5368709120
+  },
+  "benchmark_method": "Five serial cold processes on exact matching input digests. Route time and Python allocation peak measured with tracemalloc. Process peak RSS includes imports.",
+  "runs": {
+    "success-baseline": {
+      "mode": "success-baseline",
+      "source_sha256": "004794d4bf1cf2dfd09b5a25006366585d4afcb2619f4134080aba17ef557669",
+      "input_files": {
+        "evidence.json": {
+          "sha256": "75f087e4411f5501707a029605d24d5c67cd45dd70b83f9df48aa4c757d1d6ef",
+          "bytes": 145303
+        },
+        "plan.json": {
+          "sha256": "88fa3a32ad2715df8b4ede64557ce71fa35cb1535fd9101915c0f6f4db78999c",
+          "bytes": 47768
+        }
+      },
+      "input_bytes": 193071,
+      "cap": 4194304,
+      "report_bytes": 1363108,
+      "report_sha256": "1aabb8c22a10beab49f0329a32db778b94c4fe06b905ebc53f0368ef7ff53656",
+      "score_calls": 64,
+      "uncertainty_calls": 2,
+      "route_seconds": 3.558785120025277,
+      "route_peak_traced_bytes": 14667900,
+      "process_peak_rss_bytes": 210714624,
+      "free_bytes_before": 6209695744,
+      "free_inodes_before": 5642937,
+      "caught_resource_limit": false
+    },
+    "failure-baseline": {
+      "mode": "failure-baseline",
+      "source_sha256": "004794d4bf1cf2dfd09b5a25006366585d4afcb2619f4134080aba17ef557669",
+      "input_files": {
+        "evidence.json": {
+          "sha256": "75f087e4411f5501707a029605d24d5c67cd45dd70b83f9df48aa4c757d1d6ef",
+          "bytes": 145303
+        },
+        "plan.json": {
+          "sha256": "88fa3a32ad2715df8b4ede64557ce71fa35cb1535fd9101915c0f6f4db78999c",
+          "bytes": 47768
+        }
+      },
+      "input_bytes": 193071,
+      "cap": 193071,
+      "report_bytes": null,
+      "report_sha256": null,
+      "score_calls": 64,
+      "uncertainty_calls": 2,
+      "route_seconds": 3.348988238722086,
+      "route_peak_traced_bytes": 14667852,
+      "process_peak_rss_bytes": 210898944,
+      "free_bytes_before": 6208122880,
+      "free_inodes_before": 5642931,
+      "caught_resource_limit": true
+    },
+    "success-candidate": {
+      "mode": "success-candidate",
+      "source_sha256": "1bea1c14d5abc5acd462649a608bd42f6b3a307a3f8f5b48348a0c30883f38d9",
+      "input_files": {
+        "evidence.json": {
+          "sha256": "75f087e4411f5501707a029605d24d5c67cd45dd70b83f9df48aa4c757d1d6ef",
+          "bytes": 145303
+        },
+        "plan.json": {
+          "sha256": "88fa3a32ad2715df8b4ede64557ce71fa35cb1535fd9101915c0f6f4db78999c",
+          "bytes": 47768
+        }
+      },
+      "input_bytes": 193071,
+      "cap": 1363108,
+      "report_bytes": 1363108,
+      "report_sha256": "1aabb8c22a10beab49f0329a32db778b94c4fe06b905ebc53f0368ef7ff53656",
+      "score_calls": 64,
+      "uncertainty_calls": 2,
+      "route_seconds": 3.160246533807367,
+      "route_peak_traced_bytes": 14672176,
+      "process_peak_rss_bytes": 210591744,
+      "free_bytes_before": 6204551168,
+      "free_inodes_before": 5642345,
+      "caught_resource_limit": false
+    },
+    "failure-candidate": {
+      "mode": "failure-candidate",
+      "source_sha256": "1bea1c14d5abc5acd462649a608bd42f6b3a307a3f8f5b48348a0c30883f38d9",
+      "input_files": {
+        "evidence.json": {
+          "sha256": "75f087e4411f5501707a029605d24d5c67cd45dd70b83f9df48aa4c757d1d6ef",
+          "bytes": 145303
+        },
+        "plan.json": {
+          "sha256": "88fa3a32ad2715df8b4ede64557ce71fa35cb1535fd9101915c0f6f4db78999c",
+          "bytes": 47768
+        }
+      },
+      "input_bytes": 193071,
+      "cap": 193071,
+      "report_bytes": null,
+      "report_sha256": null,
+      "score_calls": 0,
+      "uncertainty_calls": 0,
+      "route_seconds": 0.12338476115837693,
+      "route_peak_traced_bytes": 981559,
+      "process_peak_rss_bytes": 190337024,
+      "free_bytes_before": 6204510208,
+      "free_inodes_before": 5642342,
+      "caught_resource_limit": true
+    },
+    "final-cap-candidate": {
+      "mode": "final-cap-candidate",
+      "source_sha256": "1bea1c14d5abc5acd462649a608bd42f6b3a307a3f8f5b48348a0c30883f38d9",
+      "input_files": {
+        "evidence.json": {
+          "sha256": "75f087e4411f5501707a029605d24d5c67cd45dd70b83f9df48aa4c757d1d6ef",
+          "bytes": 145303
+        },
+        "plan.json": {
+          "sha256": "88fa3a32ad2715df8b4ede64557ce71fa35cb1535fd9101915c0f6f4db78999c",
+          "bytes": 47768
+        }
+      },
+      "input_bytes": 193071,
+      "cap": 1363107,
+      "report_bytes": null,
+      "report_sha256": null,
+      "score_calls": 64,
+      "uncertainty_calls": 2,
+      "route_seconds": 3.379904367029667,
+      "route_peak_traced_bytes": 14672176,
+      "process_peak_rss_bytes": 210903040,
+      "free_bytes_before": 6204489728,
+      "free_inodes_before": 5642339,
+      "caught_resource_limit": true
+    }
+  },
+  "tests": {
+    "qualified_source_cases": 24,
+    "failed": 0,
+    "skipped": 0,
+    "source": "repository tooling Python 3.12.13"
+  },
+  "retained_receipts": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/admission-plan.patch": {
+      "bytes": 2008,
+      "sha256": "936fc8df002ecc45cb8fef40e5dcf7ba2b484bee5a45e0906adf5bc6c09b0109"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/baseline-output.json": {
+      "bytes": 1363108,
+      "sha256": "1aabb8c22a10beab49f0329a32db778b94c4fe06b905ebc53f0368ef7ff53656"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/benchmark.py": {
+      "bytes": 5817,
+      "sha256": "9356912bf3fa221ac83f9ca94f9ac39157488d476d279018a34b64f95179a101"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/cleanup.json": {
+      "bytes": 5370,
+      "sha256": "5055202374245613ac7ed5c15b00a32dbf0dc6c29f1f323081a312e81362bb97"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/cleanup.py": {
+      "bytes": 5229,
+      "sha256": "a3b1cca78b8997aa7b5f4c97b690b3b809874a7cc3c447a4ade3c1afba5f5510"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/failure-baseline.json": {
+      "bytes": 765,
+      "sha256": "c56002805b427889fb3a323c882ee17747eb1c65a1e60af313ebe0abb14248d8"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/failure-baseline.log": {
+      "bytes": 111,
+      "sha256": "133824117bfcdab148f75d2ed93ba34a17b78ac4547b046532ae17902dccb0bc"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/failure-candidate.json": {
+      "bytes": 765,
+      "sha256": "e4829b673d2f3a6a235fb5f3793cb13198eaa49b89753ec5890b333548d6e49a"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/failure-candidate.log": {
+      "bytes": 110,
+      "sha256": "8f6e30779cf4129a91f38d89f47e24743413e311c4ed2aac7d288b36f60d5f8c"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/final-cap-candidate.json": {
+      "bytes": 769,
+      "sha256": "29fee767048b02aa807c42bb1f1586b65fca576de7df7f951cfa95a7a79e9d86"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/final-cap-candidate.log": {
+      "bytes": 115,
+      "sha256": "c27a16412bfd5a48dfb46285e47ffa88ae025a5d29cf19f9bcba7e82c29b349d"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/pytest.log": {
+      "bytes": 99,
+      "sha256": "6735226235f98ee45531066f3b13bd2a815da21712ea5e821ceb77ef2a9edee4"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/pytest.time.log": {
+      "bytes": 1146,
+      "sha256": "84f14f569afb583007d848f7b1341c87bfc09987672f5436c7aec7c556cbaa6f"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/pytest.xml": {
+      "bytes": 3823,
+      "sha256": "3b2716b5604b5f296cf4c74b29c1c2dbab4a1d56e880ad28a7b92d79d7e615a8"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/success-baseline.json": {
+      "bytes": 832,
+      "sha256": "81f9f830efbc1460f4c89175dcc28b466d01129b4b984bec8820ca0707e8487d"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/success-baseline.log": {
+      "bytes": 115,
+      "sha256": "824bdfc8e46aece689a8bdf60c3df00cbe79c30fb897131403f9bbbdab4989e5"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/success-candidate.json": {
+      "bytes": 833,
+      "sha256": "748e74a83a764a3681b8532a52c6f0228d9654c6032093385d9c1e7f9557e7fb"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/success-candidate.log": {
+      "bytes": 116,
+      "sha256": "a8e756ed6ecb7386d7c312a52e0a814d5a591ac5e86035626385dc754087b435"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/time-failure-baseline.log": {
+      "bytes": 859,
+      "sha256": "f7c9b2f242de21e4b74bd9cd8e284e917e92c1079ed186afda0797ec0366868a"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/time-failure-candidate.log": {
+      "bytes": 866,
+      "sha256": "baa2dd34931f63b658d7a6c134d002a6d1422e63e2744ca80f24bec62a07cbb3"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/time-final-cap-candidate.log": {
+      "bytes": 866,
+      "sha256": "260a3aaf1506b7239a7dd951b646474b57456c06ae44328b45b01e2644f3e154"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/time-success-baseline.log": {
+      "bytes": 864,
+      "sha256": "cd3bcbb9f6d71e0b43b2018d90d4dc0685c7245bfed62961cbca594c434f5987"
+    },
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/time-success-candidate.log": {
+      "bytes": 861,
+      "sha256": "44ba7436e32d9b9b78a843804c1a7fd325a0bb659007e73ce23df14523a3791f"
+    }
+  },
+  "cleanup": {
+    "status": "PASS_SCRATCH_RETIRED",
+    "scratch_inventory": [
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/scratch/inputs",
+      "upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/scratch/pytest"
+    ],
+    "removed": {
+      "files": 416,
+      "directories": 139,
+      "symlinks": 21,
+      "logical_file_bytes": 1114987
+    },
+    "scratch_bytes_remaining": 0,
+    "visible_active_lane_processes": 0,
+    "before_free": {
+      "bytes": 6204448768,
+      "inodes": 5642337
+    },
+    "after_free": {
+      "bytes": 6207582208,
+      "inodes": 5642914
+    },
+    "observed_free_bytes_change": 3133440,
+    "verified_protected": {
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/time-success-baseline.log": "cd3bcbb9f6d71e0b43b2018d90d4dc0685c7245bfed62961cbca594c434f5987",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/cleanup.py": "a3b1cca78b8997aa7b5f4c97b690b3b809874a7cc3c447a4ade3c1afba5f5510",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/success-baseline.log": "824bdfc8e46aece689a8bdf60c3df00cbe79c30fb897131403f9bbbdab4989e5",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/failure-candidate.log": "8f6e30779cf4129a91f38d89f47e24743413e311c4ed2aac7d288b36f60d5f8c",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/final-cap-candidate.json": "29fee767048b02aa807c42bb1f1586b65fca576de7df7f951cfa95a7a79e9d86",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/time-final-cap-candidate.log": "260a3aaf1506b7239a7dd951b646474b57456c06ae44328b45b01e2644f3e154",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/success-baseline.json": "81f9f830efbc1460f4c89175dcc28b466d01129b4b984bec8820ca0707e8487d",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/benchmark.py": "9356912bf3fa221ac83f9ca94f9ac39157488d476d279018a34b64f95179a101",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/success-candidate.log": "a8e756ed6ecb7386d7c312a52e0a814d5a591ac5e86035626385dc754087b435",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/failure-baseline.log": "133824117bfcdab148f75d2ed93ba34a17b78ac4547b046532ae17902dccb0bc",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/time-failure-candidate.log": "baa2dd34931f63b658d7a6c134d002a6d1422e63e2744ca80f24bec62a07cbb3",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/final-cap-candidate.log": "c27a16412bfd5a48dfb46285e47ffa88ae025a5d29cf19f9bcba7e82c29b349d",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/pytest.time.log": "84f14f569afb583007d848f7b1341c87bfc09987672f5436c7aec7c556cbaa6f",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/pytest.xml": "3b2716b5604b5f296cf4c74b29c1c2dbab4a1d56e880ad28a7b92d79d7e615a8",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/admission-plan.patch": "936fc8df002ecc45cb8fef40e5dcf7ba2b484bee5a45e0906adf5bc6c09b0109",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/failure-candidate.json": "e4829b673d2f3a6a235fb5f3793cb13198eaa49b89753ec5890b333548d6e49a",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/baseline-output.json": "1aabb8c22a10beab49f0329a32db778b94c4fe06b905ebc53f0368ef7ff53656",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/time-success-candidate.log": "44ba7436e32d9b9b78a843804c1a7fd325a0bb659007e73ce23df14523a3791f",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/time-failure-baseline.log": "f7c9b2f242de21e4b74bd9cd8e284e917e92c1079ed186afda0797ec0366868a",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/success-candidate.json": "748e74a83a764a3681b8532a52c6f0228d9654c6032093385d9c1e7f9557e7fb",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/pytest.log": "6735226235f98ee45531066f3b13bd2a815da21712ea5e821ceb77ef2a9edee4",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/crossfit-budget-81/failure-baseline.json": "c56002805b427889fb3a323c882ee17747eb1c65a1e60af313ebe0abb14248d8",
+      "upgrade/local/ri-v1.2/src/quantbt/diagnostics/decisions/crossfit_blocks.py": "1bea1c14d5abc5acd462649a608bd42f6b3a307a3f8f5b48348a0c30883f38d9",
+      "upgrade/local/ri-v1.2/tests/diagnostics/test_crossfit.py": "2e368b9140498d4d7f46b2a5e8774b40d823f3acb05ba044186c4f3f391de17c",
+      "upgrade/local/ri-v1.2/upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+      "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-81.json": "52bfc1ff865dfee19227b278370f4860b0d1e8b20952bf4685f9a05073473911",
+      "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-011/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl": "627516ffdf77fc9a906e7f75efe398ca52ae6b4b73ed0345ce74c92cc8c1b11f"
+    }
+  },
+  "executions": {
+    "new_financial": 0,
+    "new_optimizer": 0,
+    "new_holdout_looks": 0
+  },
+  "limits": {
+    "installed_successor": "Required during RI-12 candidate integration.",
+    "wider_workloads": "Still gated.",
+    "statistics": "No change to the estimand or to scientific uncertainty scope.",
+    "final_size_guard": "Retained for reports whose exact size exceeds the cap although the training-ledger lower bound fits."
+  }
+}

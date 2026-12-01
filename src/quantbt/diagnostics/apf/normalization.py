@@ -1,6 +1,8 @@
 """One cold APF adapter into the versioned shared reporting unitization service."""
 from math import isfinite
 
+import numpy as np
+
 from quantbt.metrics.reporting.flow_units import (
     FlowAwareReportingContractV1, UNIT_DRAWDOWN_DETAIL_METRICS, exact_interval, reduce_unit_path,
 )
@@ -120,7 +122,9 @@ def _summary(rows, plan, reasons, unit_path, physical_path, coverage_reasons, dr
                 reason="COMPLETE_INVESTMENT_HORIZON_NOT_QUALIFIED", unit="ratio")
     physical = [r["physical_equity"] for r in rows]
     if physical and not coverage_reasons and all(x is not None for x in physical) and physical[0] > 0:
-        maximum = scan_ordered_mark_depth([r[0] for r in physical_path], [r[1] for r in physical_path])
+        # Preserve the rounded depth and let _metric classify an infinite result.
+        with np.errstate(over="ignore", under="ignore"):
+            maximum = scan_ordered_mark_depth([r[0] for r in physical_path], [r[1] for r in physical_path])
         metrics["physical_funds_max_drawdown"] = _metric(maximum)
         metrics["physical_funds_growth"] = _metric(physical[-1]/physical[0]-1)
     else:
@@ -197,11 +201,14 @@ def normalize(bundle: EvidenceBundle, plan: APFPlan):
             reasons.append("VALUATION_" + point["status"])
         elif point["available_at_ns"] <= plan.asof_ns:
             try:
-                physical = point["equity"] * fx.at(point["time_ns"], point["available_at_ns"])
-                number(physical)
-            except (EvidenceError, OverflowError):
-                reasons.append("FX_MISSING_OR_STALE")
-                physical = None
+                rate = fx.at(point["time_ns"], point["available_at_ns"])
+            except EvidenceError as error:
+                reasons.append(str(error))
+            else:
+                try:
+                    physical = number(point["equity"] * rate)
+                except (EvidenceError, OverflowError):
+                    reasons.append("FX_CONVERSION_NONFINITE")
         batch = collect_boundaries(flows, cursor, previous, point, fx, m, plan)
         cursor, boundaries, boundary_flows, external = batch.next_cursor, batch.boundaries, batch.flows, batch.external_flow
         reasons.extend(batch.reasons)

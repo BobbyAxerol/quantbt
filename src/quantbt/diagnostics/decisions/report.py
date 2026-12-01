@@ -98,6 +98,66 @@ def _summary(mode,payload):
 class ResearchDecisionReport:
     record: Record
 
+    @staticmethod
+    def compare_crossfit(*, catalog, plan_ref, evidence_ref, access, maximum_rows=65_536, maximum_bytes=8*1024**2,
+                         asof_ns=None):
+        """Compare frozen training choices on chronologically later retained outcomes."""
+        from .crossfit import compare_crossfit
+
+        return compare_crossfit(catalog=catalog, plan_ref=plan_ref, evidence_ref=evidence_ref, access=access,
+                                maximum_rows=maximum_rows, maximum_bytes=maximum_bytes, asof_ns=asof_ns)
+
+    @staticmethod
+    def review_migration(*, catalog, evidence_ref, access, budget=None):
+        """Read a retained activation, its source-owned account and remaining constraints."""
+        from .migration import review_migration
+
+        return review_migration(catalog=catalog, evidence_ref=evidence_ref, access=access, budget=budget)
+
+    @staticmethod
+    def qualify_forward_origin(evidence, *, access, catalog, registration_ref, evidence_ref,
+                               cutoff_order=None, max_report_bytes=4 * 1024**2):
+        """Read the registered origin, decision vintage and paired label readiness."""
+        from .forward_evidence import qualify_forward_origin
+
+        return qualify_forward_origin(
+            evidence, access=access, catalog=catalog, registration_ref=registration_ref,
+            evidence_ref=evidence_ref, cutoff_order=cutoff_order, max_report_bytes=max_report_bytes,
+        )
+
+    @classmethod
+    def compare_forward_origins(cls, origins, *, access, roster_catalog, roster_ref, cutoff_order=None,
+                                max_origins=128, max_report_bytes=4 * 1024**2):
+        """Describe matched retained Mode 4 labels on a preregistered calendar."""
+        from .forward_comparison import compare_forward_origins
+
+        return compare_forward_origins(
+            cls, origins, access=access, roster_catalog=roster_catalog, roster_ref=roster_ref,
+            cutoff_order=cutoff_order, max_origins=max_origins, max_report_bytes=max_report_bytes,
+        )
+
+    @staticmethod
+    def compare_regime_representations(*, catalog, plan_ref, evidence_ref, access, asof_ns,
+                                       max_groups=128, max_report_bytes=4 * 1024**2):
+        """Compare four fixed response arms on authorized development evidence."""
+        from .response_study import compare_regime_representations
+
+        return compare_regime_representations(
+            catalog=catalog, plan_ref=plan_ref, evidence_ref=evidence_ref, access=access,
+            asof_ns=asof_ns, max_groups=max_groups, max_report_bytes=max_report_bytes,
+        )
+
+    @staticmethod
+    def review_regime_forecast(*, catalog, plan_ref, forecast_ref, target_ref, access, asof_ns,
+                               max_origins=512, max_bytes=4 * 1024**2):
+        """Review retained development probabilities against matured observable targets."""
+        from ..regime_forecast import review_regime_forecast
+
+        return review_regime_forecast(
+            catalog=catalog, plan_ref=plan_ref, forecast_ref=forecast_ref, target_ref=target_ref,
+            access=access, asof_ns=asof_ns, max_origins=max_origins, max_bytes=max_bytes,
+        )
+
     @classmethod
     def from_result(cls,result,*,access,source_ref,role='diagnostic_development',**options):
         """Read a completed public result; no automatic access or execution."""

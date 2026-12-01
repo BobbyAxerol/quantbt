@@ -1,0 +1,764 @@
+{
+  "alias_payload_reads": 0,
+  "budget": {
+    "free_inodes": 10000,
+    "reserve_bytes": 5368709120,
+    "retained_bytes": 524288,
+    "rss_bytes": 805306368,
+    "timeout_seconds": 90,
+    "workers": 1
+  },
+  "changed_paths": 3,
+  "cleanup": {
+    "after": {
+      "bytes": 12353683456,
+      "inodes": 5605414
+    },
+    "before": {
+      "bytes": 12354457600,
+      "inodes": 5605414
+    },
+    "scratch": 0,
+    "verified_pins": 144
+  },
+  "current_owner": "f7544eba4de93e6f1af904c4fb24bb771e68f2ca",
+  "distinct_expected_digests": 15927,
+  "events_on_known_gaps": 0,
+  "external_payload_reads": 0,
+  "holdout_looks": 0,
+  "index_paths": 544235,
+  "index_sha256": "3f4eaff0c01ffab1ef71a051d44d4321cbac823af74b7fe8c2d892940e842a78",
+  "missing_paths": 15988,
+  "observed_q121": "f7544eba4de93e6f1af904c4fb24bb771e68f2ca",
+  "overlay_layer": {
+    "added": 120,
+    "changed": 21,
+    "commit": "f7544eba4de93e6f1af904c4fb24bb771e68f2ca",
+    "files": {
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/architecture.log": {
+        "after": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/baseline-scratch.json": {
+        "after": "75b5049b910a3254bcbbfa3bc4eb0da0994c47d3832c11fbfc3aaa637ff50da7",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/baseline.json": {
+        "after": "001572ad68745d42e7634de77ee96256cb6e566d61c91fce52a61e4a393161bb",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/baseline.log": {
+        "after": "3d764e7eee060c3bd52119a37db9e6d6837079bc24d825ed1b54e09be6751961",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/baseline.py": {
+        "after": "832da391762d8414763a0457a9b5eba7617a38a593c2f6aa8e85f1d3be7c9319",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/build.py": {
+        "after": "6f67400152d9e1d9862cf01080481d3200600868d19c5292c0cba1368604ec76",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/build_bound.py": {
+        "after": "7dc3005042318d8bc0c028ee8760e3a8f8dc815416c9ef38991423eca932587c",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/build_native.py": {
+        "after": "c3354547ed965ab0b2e5e6b2aa6224569ec594a2127cb77427915f68195ac5a7",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/candidate-cleanup.json": {
+        "after": "c18d5ad7b8477cef1476dee2ef510718ccf952ae616d3b6a1bee563b88cd3c91",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/cleanup.py": {
+        "after": "d3c8f9f77156882a87507b7e80641aac702f50f5a4fe9ec98b72ca1a247b1592",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/cold-capture.json": {
+        "after": "a19d4738565a2752cebe9575ad7def17184e455966896dbc7d44603e7f8bd1a1",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/cold-restore.json": {
+        "after": "7447a68db1f9deebd21c904d2eecc8fac8bf063b8d8216d6c268812116630e0c",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/cold-result.json": {
+        "after": "ee792c0a13cf9b5c6ce0b1e16361c732a4ced57fc0130470ef08144a335cdd97",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/cold-scratch.json": {
+        "after": "a0c3aa62a6def49720c9255b17ce7380186491d6e054bddf7d91fe4f46a478f9",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/cold.log": {
+        "after": "14dc644b98d009da1d7b2082725c0d714db0b79e96bbf118f61338b1153619a8",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/cold.py": {
+        "after": "cb0445cf114422e823b818e04cee00a4817f42be302c5fc5cc72f478460731eb",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/compatibility-worker.json": {
+        "after": "e1a000150b5ca210a9a99de068742d2ca8246c02eaa40d73c07b447562b37414",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/compatibility.json": {
+        "after": "e50d977bcc7ed61d607205ce87834eab42fb04b604a9e7919fddd70ad4cf45d2",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/compatibility.py": {
+        "after": "b375c9c99919500e17b50edccfd6456e4b7e0af8816f1032944180d74bbadc5d",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/core-build.log": {
+        "after": "d0deaa283e8bc4b5e098e94a2036d1fdfcaa0f2f35821d1aa90cd37fde878228",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/direct-wheel-entry.json": {
+        "after": "0bce363a58a9e81cfc025b98ef04ea60972d7dca540f1ade5ed7dc6c2b77a7ed",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/direct-wheel-result.json": {
+        "after": "465dbe5a876dd2ed9301fc08a72033857aa70f6aa556d64a5ada48d3775d19ad",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/direct-wheel-scratch.json": {
+        "after": "e60bf7a0e017c7c31298476841a7034a5238b164ed5eb7f22b6505d9ab6e7178",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/direct-wheel-shard-0.log": {
+        "after": "026a039e9f87e162e9ba3c6ccec460c078b19f93b7209f16e537915d06a59bcf",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/direct-wheel-shard-1.log": {
+        "after": "4f80278de82102404a0df01d8709eb8da3f60f26e1a58fc0b7426ae9f0cb3ba7",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/direct-wheel-shard-2.log": {
+        "after": "89c74b79a42ac01625699b5ff2e85219846b695d26cdc5ad819a1b0d41e3a1ae",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/direct-wheel.log": {
+        "after": "6fb916ddaf80508ee49be4c732befe010d22375a4c95f01694f424ab502f26b3",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/direct-wheel.xml": {
+        "after": "aabed337137d9840d6d162d7120de674abdd6e5566255b4399a96b8f19e609c0",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/document.py": {
+        "after": "eebf108e4b3c8ef6ac9663ac1a4e6bd1adc9aef4fda11184eb7c866dd719a657",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/documentation.log": {
+        "after": "ca65673fe8e5ae9128f3a0a12340394b038214ee063c2dd91edfa61638439868",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/exit-check.py": {
+        "after": "f8e83b5dafac3bc5f3ce5615b796db6442e82c89d84eb6960706ccf58cde60e2",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/failed-installed-native82b/direct-wheel-entry.json": {
+        "after": "0bce363a58a9e81cfc025b98ef04ea60972d7dca540f1ade5ed7dc6c2b77a7ed",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/failed-installed-native82b/direct-wheel-result.json": {
+        "after": "843b302de306c7de49baf47b90460d2f742f5980e9bcd1f90cc6f03c97a6e8c2",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/failed-installed-native82b/direct-wheel-scratch.json": {
+        "after": "3f19aa0ee0a5199cc2f70b096fcc507ecca29ac72f850549ba48be7c35f79f08",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/failed-installed-native82b/direct-wheel-shard-0.log": {
+        "after": "d43830d6bea1bf550fde18028c83ae980e9b6224baea3b8cf9741f1b1e7a44e5",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/failed-installed-native82b/direct-wheel-shard-1.log": {
+        "after": "243f56d42b8aa27062dba6c0cc7fa7f1bb2e944c28578766120e779ff7626175",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/failed-installed-native82b/direct-wheel-shard-2.log": {
+        "after": "ebfa8fd76ae3d5c7a588b9bb5373b93291ae899853a9af8818e7059a3e73b27d",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/failed-installed-native82b/direct-wheel.log": {
+        "after": "44d9ed9dfe3f114da4ca8d5ce42487facff7832553d48cf71dbde461a39f4e4b",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/failed-installed-native82b/green-freeze.json": {
+        "after": "50cf2f03fd61ff144c090ccd245fc380eca57a63374a288d29813021a2884333",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/failed-installed-native82b/installed-join.log": {
+        "after": "bb0b20c0a08c30353a16a23cb4d12084bf02df43fbbb3cda39f74643b46544a6",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/failed-installed-native82b/installed_join.py": {
+        "after": "00ed0f3d1da6dfdb0c1912daeafe30643e60497cb492152a60b4aa675a635e7a",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/failed-installed-native82b/run.py": {
+        "after": "d1a9c24285ac32117c6becf19e54a1aa5f37fa822219264408185804df8666ca",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/green-freeze.json": {
+        "after": "db9066eddf71cf98e990f92d6109d23b032524214d77af4ff794aa480a39b117",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/installed-join.json": {
+        "after": "69bad6ea7a94ac49e282a5887fb1fffe6736814d48baf38ae194a0c0bf2b7ecc",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/installed-join.log": {
+        "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/installed_join.py": {
+        "after": "400e9e0322e51e4fd58835b0a044104bd79acf15f7abf8e29529aba7aa49a5dd",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native-build-retry.log": {
+        "after": "cb44f96169f922017772fcdf3ba3081e5e1d51c2d0cd3db275cf575df8c6f61b",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native-build.log": {
+        "after": "1359a422005f4d36448ef998b24b6ce5c9079cbad761437b2f3aada4634b1d66",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native-scratch.json": {
+        "after": "67feff3a3fc0f6c59a3e63e2efb40b41a617d225e44a57dac2c32751183a9440",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native82b-source.json": {
+        "after": "4cc42e31e3aa420145f1b1c92d3f46e986da1ce14dc807fc1de9b74d95f96be9",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native82b-source.log": {
+        "after": "e0476557ed2e1e8f1d5d7b299d5511c9e9e9f6ff3e8b9b769973f5f6b8bf53b3",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native82b-source.scratch.json": {
+        "after": "94d7998616f88770446a35082aee664084e340e095208084f2c91208ac4f1f39",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native82b-source.xml": {
+        "after": "f56926834578ce4c39f9adf1cde201ec64f4704448533ac8d8ba7526e122058b",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native82b-wheel.json": {
+        "after": "90f106e8c26688e7573f878cb55510a1fecb7d567444a6b64d389a476dc99d42",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native82b/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": {
+        "after": "9030776fa35cd3b4a3111ad4eb66f4cfded88a9273748bc04611964cf326f2a6",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native82c-build.log": {
+        "after": "feef0dea998c4b0a585b3d4a186b66a94f08d05259cf9ae37ada26634f044699",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native82c-source.json": {
+        "after": "432bb7eeef1e70d44ca6b90b66aca56d4279e0a4e471bed8da1744a22c86f070",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native82c-source.log": {
+        "after": "6a53d00a4790a38c4aab6c7319e6c15f165ba8444ec6d13c5f23b021112ce9be",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native82c-source.scratch.json": {
+        "after": "0d3f6a068e322eb38febf1b047886bf9a49daa72e1033f71596a38de5f3b29f7",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native82c-source.xml": {
+        "after": "a58a781707d973be97f80af1c96b7e3f55e10222f16acf006303cd8e1f8b2175",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native82c-wheel.json": {
+        "after": "9b1a0d04544e51e01c74c6b1d537d078e2dca08d823b7a1a2bc560b00d7062a3",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native82c/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": {
+        "after": "63582e3cba768e67472b95c6719cb4df29f3e6860b3e6cfc285a7154c45b4148",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/owned-plan.patch": {
+        "after": "6eac496341026ca50a4a031f6a023b2636c6a857df8ed2350a545cc55dab6b38",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/pending-exchange-inputs-cold.bin.gz": {
+        "after": "7f9b0a9f0a420780621c38f3e495bc6e69874a175c6aec4fcdadf32985fbbca6",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/docs/native_session_checkpoint.md": {
+        "after": "0e55b1670c829e4fdb898bbaf3437e1c126cd1b4670b39d4156f99c11318f91b",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json": {
+        "after": "17c3b8ce8d7345240ebb941c04e5d4c419bf57988faf5e0ea6cecdc5a4c20701",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md": {
+        "after": "c23b7c058521f8aa6b079ee99ce0b6e16c4a414bd9f50c9e18359b8caab88299",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md": {
+        "after": "53f0b519c4d4df070fb2d1ecca74342d3c143fcb1ffaffeda4b2542f0bbffabf",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md": {
+        "after": "398f8330f0f80004231e082a2406ce2e9ef13b64f634ba959010801f6b2b5a03",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": {
+        "after": "0452e0f65a6129b0e4125ed9d46cbe1737a7065070015466ddc002b187dabb6d",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/docs/upgrades/q121-16/migration.md": {
+        "after": "37c4aa4c33f5bca7d615541d105a0b3ce1d386673078f286996131fbff85469b",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/rust/crates/quantbt-engine/src/account/carry/execution_clock.rs": {
+        "after": "1196238ec420e69b664fada372e854ae851aa112bfa0d1263010bb0b15816c5a",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/rust/crates/quantbt-engine/src/account/carry/orders/imported_modeled_orders.rs": {
+        "after": "687e639037c228933b35955c2262050aa7bacb096a2143be819e298503525802",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/rust/crates/quantbt-engine/src/account/carry/orders/imported_product_receipts.rs": {
+        "after": "bd590d315b51a1317a76ec6eae6d80710d3f10b44510d0d68c8d84103a5a4d66",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/rust/crates/quantbt-engine/src/account/carry/orders/imported_working_orders.rs": {
+        "after": "45163de4a671de5c7ab8eb4f9c0d6851c4453e7f14f4c31e86e6dea0428c147a",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/rust/native_event/src/feedback_financial.rs": {
+        "after": "e9c38ba40984b3b53589fca5151ae5547bfc269f4f3474f97bce601624f51bdb",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/rust/native_event/src/feedback_financial/stream.rs": {
+        "after": "d3685b32168f13d20e4d64259adde0725871352b345bfb4dca643f2bbd681102",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/rust/native_event/src/financial_audit.rs": {
+        "after": "34e278830e9bf2b430f5ca1fa05da3b706a2b98b952fabb315d762a0a33ad6e2",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/rust/native_event/src/financial_output.rs": {
+        "after": "8b1482719ed6c9a9ffa7f5885db3771ec32a8a4903e85fb76cef0ed9f62a8483",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/rust/native_event/src/financial_replay.rs": {
+        "after": "e9880dd03b15334a85ce25be7e1992863edad08b6ff2743d1e1b6b6f285d629d",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/rust/native_event/src/financial_stream.rs": {
+        "after": "83dfd06c1d5f9ec275eeaf3d9b2772010b433d0b2ec44861c1eddba36d2f02c6",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/src/quantbt/core/financial_action_history.py": {
+        "after": "2a2b4a8619dc7b57a8886d77b5c3f5a0669efa8bf8ac8b3683210ad716dffbac",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/src/quantbt/core/financial_action_import.py": {
+        "after": "73ad247a0f79e0d050a2fde56270c85a7660a48ac4fdd731bd5385061b1b2f70",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/src/quantbt/core/financial_imported_order_receipts.py": {
+        "after": "1e6fd1f6f4ca84c615535033fe4bbcbaf336007e924317e169cefa78f8e0faaa",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/upgrade/implement.md": {
+        "after": "1b333eed4328bc198ac7c650895ec08d4fef5f87e2f2c03a2a3b1174a4eb441b",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/prepare_gates.py": {
+        "after": "cb0b063e4ec5034d5e193658a82336f78ccbd63d7d773ca222f40efb6a8f0656",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": {
+        "after": "30996b20044c4d0ffc0444ffcb12d0292e815b6fec067e387c90cb48334fabeb",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/artifacts-core/quantbt_engine-1.2.1.tar.gz": {
+        "after": "f47d1def43662f8f9cdb2d1dc0816f13d8dbf9bdce360f8dd82114e31af71028",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": {
+        "after": "30996b20044c4d0ffc0444ffcb12d0292e815b6fec067e387c90cb48334fabeb",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-artifacts.json": {
+        "after": "9cd227d56942c75e02eefb7aae6f63f06761ea23d24e3089ad55add54ed97942",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-build-dependencies.json": {
+        "after": "71856f39bcdd94691f3382855d1e3b781016d98d4d5e7dc86d32182f6aa147d5",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-build-intent.json": {
+        "after": "28e35240707911705014f2730b9e6c5f80b4bdd723b8ce972c17759c91531273",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-build-logs/sdist-intent.json": {
+        "after": "fb33809f4bdcea4001706a339e985d38a697618420278b750d4c990010519149",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-build-logs/sdist-result.json": {
+        "after": "f17257a5a4d004f99f50118f18d78ac0fc4dc68aa564059ea3aa39d16d7f85f0",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-build-logs/sdist.stderr.log": {
+        "after": "481ddf36a13d0129805ba5c3cc6f7988c3742364238b1c0b562bca532bc16e3d",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-build-logs/sdist.stdout.log": {
+        "after": "a0c33522a334b3ad20950b4553e627dda40149a11d676211e456c3ba504adf7f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-build-logs/wheel-from-sdist-intent.json": {
+        "after": "56098cd4006d0c9a85d8b7ad13568a2747210ae588a672d61a78b92a68dd4010",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-build-logs/wheel-from-sdist-result.json": {
+        "after": "32c99bd124258af4a79c236ae952e867d17b94b4912baa7473636712e28e6eae",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-build-logs/wheel-from-sdist.stderr.log": {
+        "after": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-build-logs/wheel-from-sdist.stdout.log": {
+        "after": "68a4b80bb2ed39e8bf36c334e3fe208a4ac267648a03b67c5635507f5190c3dd",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-build-logs/wheel-intent.json": {
+        "after": "9e024932a95fb28712053c2a3c55e2628bdcbb2044efa5087f25ac5ffd778236",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-build-logs/wheel-result.json": {
+        "after": "0b3f345618e687f09ea0beb400b9764a31497ec45cb87696660acfc0e13286bd",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-build-logs/wheel.stderr.log": {
+        "after": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-build-logs/wheel.stdout.log": {
+        "after": "e785faa4c7a17ed6146778cf24a8e03b127510100a3b974e6534e6de191ef52f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-source-freeze.json": {
+        "after": "b34540b5ea1b3fb2f7a921e37912307a15b8e13ea18c1454794d963318a04e7f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/publish.py": {
+        "after": "a2e76a750d66eee7bda7cb83fed17b415b4938feb527d2c37a3854f00a26aa3a",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/qualified-result.json": {
+        "after": "b6e76a349a371e70118fd06f4a78badc1b1b36f5c86a19df4bd6d77ea5f32b22",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/refreeze.py": {
+        "after": "e0a39b33729e72f5cd48e2de7c17e806b39d59f7ed15f8ed5dccb5652fa7c158",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/regressions.txt": {
+        "after": "6d3e264b48060ed82e55d0eb8d8fdbc2e16575709e216adcb173e0f99cd4ac46",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/run.py": {
+        "after": "562dca1fef250c3f462d3328fccf0988bf135129210a3e84629722008e35cda0",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/rust-result.json": {
+        "after": "6aa4bfcbd50f2fdaecbf35445f7cfc31132c2379bf40b0ef3473f0fa8149d1b9",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/rust-scratch.json": {
+        "after": "ee1a75c9fee2bf72ee0a8260780abe389ca513bc48b01e4b04479f7d09729745",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/rust.log": {
+        "after": "a2e0084b65363cbe6e14ebeb578c0e493331b7c786b3b652cf256035cb7cde6f",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/rust_tests.py": {
+        "after": "b638a9cb40d95ec285ba3dc8c69b28dd03f8ba4b0d38e049b21b7333f153b81e",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/source_focused.py": {
+        "after": "e2e54a815803e2b882d36a504cd73ff58d52f421a85cbb6244610eb205b23441",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/temporary-core-cleanup.json": {
+        "after": "3303c3bf38cecaa6525f03340735fd4af4449900ecf82c698cef1a4a63007759",
+        "before": null
+      },
+      ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/verify.py": {
+        "after": "caae33879c0a90ba487bdb8031127ad12c450824bb500023df9519cd6a57e1a0",
+        "before": null
+      },
+      "docs/native_session_checkpoint.md": {
+        "after": "b986ebf5e591b2f855a12ddd9978cabc41821b7a4d4cb5b65f51b29daa971eb5",
+        "before": "0e55b1670c829e4fdb898bbaf3437e1c126cd1b4670b39d4156f99c11318f91b"
+      },
+      "docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json": {
+        "after": "1e319f61c248365ee19a1f0ae85aadcb72ab2cb2242c5193fd0c92066f7a4749",
+        "before": "17c3b8ce8d7345240ebb941c04e5d4c419bf57988faf5e0ea6cecdc5a4c20701"
+      },
+      "docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md": {
+        "after": "e5b10dee89c25e3d952fb8373f6768228984a498e5059b0e45e2f45d86b33c02",
+        "before": "c23b7c058521f8aa6b079ee99ce0b6e16c4a414bd9f50c9e18359b8caab88299"
+      },
+      "docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md": {
+        "after": "57ec661b81e1ac54baa8fd198156debdb64a79d280f7ab04921d00a3d286d39f",
+        "before": "53f0b519c4d4df070fb2d1ecca74342d3c143fcb1ffaffeda4b2542f0bbffabf"
+      },
+      "docs/upgrades/q121-16/NATIVE_PREDECLARED_MARKET_REPORTS_REPORT.md": {
+        "after": "8d47d3e54db287239a95e351c5ec1ed985167143e96637c9511244ea6145344f",
+        "before": null
+      },
+      "docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md": {
+        "after": "22d0095aea5dafcfbb7f23eead4a744ef9ad797f2fa0dcd32a134ab7ce43d512",
+        "before": "398f8330f0f80004231e082a2406ce2e9ef13b64f634ba959010801f6b2b5a03"
+      },
+      "docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": {
+        "after": "4d8ec438b36a2761e29cc1ea59d7d1daee1215fc227d56006d75341ef3b30ecd",
+        "before": "0452e0f65a6129b0e4125ed9d46cbe1737a7065070015466ddc002b187dabb6d"
+      },
+      "docs/upgrades/q121-16/migration.md": {
+        "after": "0b12c04c17756fdcae0f3f5ead8b2738255920cd4ca27518971aed38558327e1",
+        "before": "37c4aa4c33f5bca7d615541d105a0b3ce1d386673078f286996131fbff85469b"
+      },
+      "docs/upgrades/q121-16/native_predeclared_market_reports_result.json": {
+        "after": "b6e76a349a371e70118fd06f4a78badc1b1b36f5c86a19df4bd6d77ea5f32b22",
+        "before": null
+      },
+      "rust/crates/quantbt-engine/src/account/carry/execution_clock.rs": {
+        "after": "c8cbd7fa872bc9c6c45f42d76d9563bd75b1222b4d9f279cf4ffb2bcc71a267e",
+        "before": "1196238ec420e69b664fada372e854ae851aa112bfa0d1263010bb0b15816c5a"
+      },
+      "rust/crates/quantbt-engine/src/account/carry/orders/imported_modeled_orders.rs": {
+        "after": "3c0908a15a913e8292d746f382abf6411ece6868734b93de583d09a2d14d6dd2",
+        "before": "687e639037c228933b35955c2262050aa7bacb096a2143be819e298503525802"
+      },
+      "rust/crates/quantbt-engine/src/account/carry/orders/imported_product_receipts.rs": {
+        "after": "5826ec2530095d93952867f271c1816ec267bc9a681942f0e0d20b29de157300",
+        "before": "bd590d315b51a1317a76ec6eae6d80710d3f10b44510d0d68c8d84103a5a4d66"
+      },
+      "rust/crates/quantbt-engine/src/account/carry/orders/imported_working_orders.rs": {
+        "after": "635cb991ec51c9a0da96cfe31af3cdb0a0157f342e0765199bcba58f2c336db5",
+        "before": "45163de4a671de5c7ab8eb4f9c0d6851c4453e7f14f4c31e86e6dea0428c147a"
+      },
+      "rust/native_event/src/feedback_financial.rs": {
+        "after": "34fb93dc7df9a5fe720ee27652518948d488a1b89e33571a9e73e6a88430bb79",
+        "before": "e9c38ba40984b3b53589fca5151ae5547bfc269f4f3474f97bce601624f51bdb"
+      },
+      "rust/native_event/src/feedback_financial/stream.rs": {
+        "after": "c89155bffb3918830bf060b1da723b683f059d082a50fef04f3998b737c2de47",
+        "before": "d3685b32168f13d20e4d64259adde0725871352b345bfb4dca643f2bbd681102"
+      },
+      "rust/native_event/src/financial_audit.rs": {
+        "after": "761aa54d8b167c4acd892fbe866ebe509ba644ff854011ad514cdccfd3962def",
+        "before": "34e278830e9bf2b430f5ca1fa05da3b706a2b98b952fabb315d762a0a33ad6e2"
+      },
+      "rust/native_event/src/financial_output.rs": {
+        "after": "c3122b60c2cbb1578a4e5869939a9a7f1d250fef504cff85f4afaeb2e9faa193",
+        "before": "8b1482719ed6c9a9ffa7f5885db3771ec32a8a4903e85fb76cef0ed9f62a8483"
+      },
+      "rust/native_event/src/financial_replay.rs": {
+        "after": "45eb0b9f156b114f43c0742105a88b2cd5270ac026098ff19538373b2b0a694a",
+        "before": "e9880dd03b15334a85ce25be7e1992863edad08b6ff2743d1e1b6b6f285d629d"
+      },
+      "rust/native_event/src/financial_stream.rs": {
+        "after": "e6c52029d14cf45fa7d19fb6c0eabf5f27c557e06232d8b07d6a2891e3b8fcba",
+        "before": "83dfd06c1d5f9ec275eeaf3d9b2772010b433d0b2ec44861c1eddba36d2f02c6"
+      },
+      "src/quantbt/core/financial_action_history.py": {
+        "after": "2d3dba7f61084cd6b5fdacddb0cae817d07543bb4d09287a1ed3b8514041e2ed",
+        "before": "2a2b4a8619dc7b57a8886d77b5c3f5a0669efa8bf8ac8b3683210ad716dffbac"
+      },
+      "src/quantbt/core/financial_action_import.py": {
+        "after": "7259c82757d02bd58f76656ace7d37ddc973aa9c2f8137b02ea64a3a6f3bd231",
+        "before": "73ad247a0f79e0d050a2fde56270c85a7660a48ac4fdd731bd5385061b1b2f70"
+      },
+      "src/quantbt/core/financial_imported_order_receipts.py": {
+        "after": "baf29466cab9fd85bc82d2a868c458c840e6cf42b16593bbac78146d2be77540",
+        "before": "1e6fd1f6f4ca84c615535033fe4bbcbaf336007e924317e169cefa78f8e0faaa"
+      },
+      "tests/q12116/test_predeclared_market_reports_handoff.py": {
+        "after": "140b21941e4ae201cbc77eee8060ccff46878b768b9f9ac0369887950be5f663",
+        "before": null
+      },
+      "upgrade/implement.md": {
+        "after": "6b5523b1d181a45ed41eb2c70108224d68605b4dcc0b45e1ea52170f18770446",
+        "before": "bf53f1cd6be83cb3f2a2f84032acab6578778d17f0093f9e75a6629c0b82db3d"
+      }
+    },
+    "kind": "OWNER_RETAINED_PUBLICATION_AND_OWNED_PLAN",
+    "removed": 0
+  },
+  "owner_sealed_retained_entries": 140,
+  "owner_wide_index_open": true,
+  "owner_wide_index_through": "0019d3d6c7cd5f858a13958c89cd5259a2b1a8fa",
+  "pins": {
+    ".maturin/q121-16-8/attempt-002/detached-completed-correction-124/publication-delta.json": "3269efe48fe3ecf64536504ec104a48c8823f2ffffef6ea6e2d6bc0ba10efd06",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-1.json.gz": "79b48cb8169ba9e4fb35ef2154cc25256ea586c3dcfd0be51a2aefc8f7b1d4b6",
+    ".maturin/q121-16-8/attempt-002/native-maintenance-latency-42/closure/inherited-gaps-2.json.gz": "fd8fac11259f1a2b4aa115f0212ddbf207f6b13033e916b8fa12754ff3817050",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/architecture.log": "4ad282d45a23c171cf9ae7baebfaa86e70ab5ba4896a484643f27a6edb92c344",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/baseline-scratch.json": "75b5049b910a3254bcbbfa3bc4eb0da0994c47d3832c11fbfc3aaa637ff50da7",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/baseline.json": "001572ad68745d42e7634de77ee96256cb6e566d61c91fce52a61e4a393161bb",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/baseline.log": "3d764e7eee060c3bd52119a37db9e6d6837079bc24d825ed1b54e09be6751961",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/baseline.py": "832da391762d8414763a0457a9b5eba7617a38a593c2f6aa8e85f1d3be7c9319",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/build.py": "6f67400152d9e1d9862cf01080481d3200600868d19c5292c0cba1368604ec76",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/build_bound.py": "7dc3005042318d8bc0c028ee8760e3a8f8dc815416c9ef38991423eca932587c",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/build_native.py": "c3354547ed965ab0b2e5e6b2aa6224569ec594a2127cb77427915f68195ac5a7",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/candidate-cleanup.json": "c18d5ad7b8477cef1476dee2ef510718ccf952ae616d3b6a1bee563b88cd3c91",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/cleanup.py": "d3c8f9f77156882a87507b7e80641aac702f50f5a4fe9ec98b72ca1a247b1592",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/cold-capture.json": "a19d4738565a2752cebe9575ad7def17184e455966896dbc7d44603e7f8bd1a1",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/cold-restore.json": "7447a68db1f9deebd21c904d2eecc8fac8bf063b8d8216d6c268812116630e0c",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/cold-result.json": "ee792c0a13cf9b5c6ce0b1e16361c732a4ced57fc0130470ef08144a335cdd97",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/cold-scratch.json": "a0c3aa62a6def49720c9255b17ce7380186491d6e054bddf7d91fe4f46a478f9",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/cold.log": "14dc644b98d009da1d7b2082725c0d714db0b79e96bbf118f61338b1153619a8",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/cold.py": "cb0445cf114422e823b818e04cee00a4817f42be302c5fc5cc72f478460731eb",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/compatibility-worker.json": "e1a000150b5ca210a9a99de068742d2ca8246c02eaa40d73c07b447562b37414",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/compatibility.json": "e50d977bcc7ed61d607205ce87834eab42fb04b604a9e7919fddd70ad4cf45d2",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/compatibility.py": "b375c9c99919500e17b50edccfd6456e4b7e0af8816f1032944180d74bbadc5d",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/core-build.log": "d0deaa283e8bc4b5e098e94a2036d1fdfcaa0f2f35821d1aa90cd37fde878228",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/direct-wheel-entry.json": "0bce363a58a9e81cfc025b98ef04ea60972d7dca540f1ade5ed7dc6c2b77a7ed",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/direct-wheel-result.json": "465dbe5a876dd2ed9301fc08a72033857aa70f6aa556d64a5ada48d3775d19ad",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/direct-wheel-scratch.json": "e60bf7a0e017c7c31298476841a7034a5238b164ed5eb7f22b6505d9ab6e7178",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/direct-wheel-shard-0.log": "026a039e9f87e162e9ba3c6ccec460c078b19f93b7209f16e537915d06a59bcf",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/direct-wheel-shard-1.log": "4f80278de82102404a0df01d8709eb8da3f60f26e1a58fc0b7426ae9f0cb3ba7",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/direct-wheel-shard-2.log": "89c74b79a42ac01625699b5ff2e85219846b695d26cdc5ad819a1b0d41e3a1ae",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/direct-wheel.log": "6fb916ddaf80508ee49be4c732befe010d22375a4c95f01694f424ab502f26b3",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/direct-wheel.xml": "aabed337137d9840d6d162d7120de674abdd6e5566255b4399a96b8f19e609c0",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/document.py": "eebf108e4b3c8ef6ac9663ac1a4e6bd1adc9aef4fda11184eb7c866dd719a657",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/documentation.log": "ca65673fe8e5ae9128f3a0a12340394b038214ee063c2dd91edfa61638439868",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/exit-check.py": "f8e83b5dafac3bc5f3ce5615b796db6442e82c89d84eb6960706ccf58cde60e2",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/exit-custody.json": "12e0864b50fa55edb60ef7b7a5c6e8318e57b39a57a49725ec6077f8265ae75d",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/failed-installed-native82b/direct-wheel-entry.json": "0bce363a58a9e81cfc025b98ef04ea60972d7dca540f1ade5ed7dc6c2b77a7ed",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/failed-installed-native82b/direct-wheel-result.json": "843b302de306c7de49baf47b90460d2f742f5980e9bcd1f90cc6f03c97a6e8c2",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/failed-installed-native82b/direct-wheel-scratch.json": "3f19aa0ee0a5199cc2f70b096fcc507ecca29ac72f850549ba48be7c35f79f08",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/failed-installed-native82b/direct-wheel-shard-0.log": "d43830d6bea1bf550fde18028c83ae980e9b6224baea3b8cf9741f1b1e7a44e5",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/failed-installed-native82b/direct-wheel-shard-1.log": "243f56d42b8aa27062dba6c0cc7fa7f1bb2e944c28578766120e779ff7626175",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/failed-installed-native82b/direct-wheel-shard-2.log": "ebfa8fd76ae3d5c7a588b9bb5373b93291ae899853a9af8818e7059a3e73b27d",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/failed-installed-native82b/direct-wheel.log": "44d9ed9dfe3f114da4ca8d5ce42487facff7832553d48cf71dbde461a39f4e4b",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/failed-installed-native82b/green-freeze.json": "50cf2f03fd61ff144c090ccd245fc380eca57a63374a288d29813021a2884333",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/failed-installed-native82b/installed-join.log": "bb0b20c0a08c30353a16a23cb4d12084bf02df43fbbb3cda39f74643b46544a6",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/failed-installed-native82b/installed_join.py": "00ed0f3d1da6dfdb0c1912daeafe30643e60497cb492152a60b4aa675a635e7a",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/failed-installed-native82b/run.py": "d1a9c24285ac32117c6becf19e54a1aa5f37fa822219264408185804df8666ca",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/green-freeze.json": "db9066eddf71cf98e990f92d6109d23b032524214d77af4ff794aa480a39b117",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/installed-join.json": "69bad6ea7a94ac49e282a5887fb1fffe6736814d48baf38ae194a0c0bf2b7ecc",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/installed-join.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/installed_join.py": "400e9e0322e51e4fd58835b0a044104bd79acf15f7abf8e29529aba7aa49a5dd",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native-build-retry.log": "cb44f96169f922017772fcdf3ba3081e5e1d51c2d0cd3db275cf575df8c6f61b",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native-build.log": "1359a422005f4d36448ef998b24b6ce5c9079cbad761437b2f3aada4634b1d66",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native-scratch.json": "67feff3a3fc0f6c59a3e63e2efb40b41a617d225e44a57dac2c32751183a9440",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native82b-source.json": "4cc42e31e3aa420145f1b1c92d3f46e986da1ce14dc807fc1de9b74d95f96be9",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native82b-source.log": "e0476557ed2e1e8f1d5d7b299d5511c9e9e9f6ff3e8b9b769973f5f6b8bf53b3",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native82b-source.scratch.json": "94d7998616f88770446a35082aee664084e340e095208084f2c91208ac4f1f39",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native82b-source.xml": "f56926834578ce4c39f9adf1cde201ec64f4704448533ac8d8ba7526e122058b",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native82b-wheel.json": "90f106e8c26688e7573f878cb55510a1fecb7d567444a6b64d389a476dc99d42",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native82b/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "9030776fa35cd3b4a3111ad4eb66f4cfded88a9273748bc04611964cf326f2a6",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native82c-build.log": "feef0dea998c4b0a585b3d4a186b66a94f08d05259cf9ae37ada26634f044699",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native82c-source.json": "432bb7eeef1e70d44ca6b90b66aca56d4279e0a4e471bed8da1744a22c86f070",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native82c-source.log": "6a53d00a4790a38c4aab6c7319e6c15f165ba8444ec6d13c5f23b021112ce9be",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native82c-source.scratch.json": "0d3f6a068e322eb38febf1b047886bf9a49daa72e1033f71596a38de5f3b29f7",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native82c-source.xml": "a58a781707d973be97f80af1c96b7e3f55e10222f16acf006303cd8e1f8b2175",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native82c-wheel.json": "9b1a0d04544e51e01c74c6b1d537d078e2dca08d823b7a1a2bc560b00d7062a3",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/native82c/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "63582e3cba768e67472b95c6719cb4df29f3e6860b3e6cfc285a7154c45b4148",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/owned-plan.patch": "6eac496341026ca50a4a031f6a023b2636c6a857df8ed2350a545cc55dab6b38",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/pending-exchange-inputs-cold.bin.gz": "7f9b0a9f0a420780621c38f3e495bc6e69874a175c6aec4fcdadf32985fbbca6",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/docs/native_session_checkpoint.md": "0e55b1670c829e4fdb898bbaf3437e1c126cd1b4670b39d4156f99c11318f91b",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json": "17c3b8ce8d7345240ebb941c04e5d4c419bf57988faf5e0ea6cecdc5a4c20701",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md": "c23b7c058521f8aa6b079ee99ce0b6e16c4a414bd9f50c9e18359b8caab88299",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md": "53f0b519c4d4df070fb2d1ecca74342d3c143fcb1ffaffeda4b2542f0bbffabf",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md": "398f8330f0f80004231e082a2406ce2e9ef13b64f634ba959010801f6b2b5a03",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": "0452e0f65a6129b0e4125ed9d46cbe1737a7065070015466ddc002b187dabb6d",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/docs/upgrades/q121-16/migration.md": "37c4aa4c33f5bca7d615541d105a0b3ce1d386673078f286996131fbff85469b",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/rust/crates/quantbt-engine/src/account/carry/execution_clock.rs": "1196238ec420e69b664fada372e854ae851aa112bfa0d1263010bb0b15816c5a",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/rust/crates/quantbt-engine/src/account/carry/orders/imported_modeled_orders.rs": "687e639037c228933b35955c2262050aa7bacb096a2143be819e298503525802",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/rust/crates/quantbt-engine/src/account/carry/orders/imported_product_receipts.rs": "bd590d315b51a1317a76ec6eae6d80710d3f10b44510d0d68c8d84103a5a4d66",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/rust/crates/quantbt-engine/src/account/carry/orders/imported_working_orders.rs": "45163de4a671de5c7ab8eb4f9c0d6851c4453e7f14f4c31e86e6dea0428c147a",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/rust/native_event/src/feedback_financial.rs": "e9c38ba40984b3b53589fca5151ae5547bfc269f4f3474f97bce601624f51bdb",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/rust/native_event/src/feedback_financial/stream.rs": "d3685b32168f13d20e4d64259adde0725871352b345bfb4dca643f2bbd681102",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/rust/native_event/src/financial_audit.rs": "34e278830e9bf2b430f5ca1fa05da3b706a2b98b952fabb315d762a0a33ad6e2",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/rust/native_event/src/financial_output.rs": "8b1482719ed6c9a9ffa7f5885db3771ec32a8a4903e85fb76cef0ed9f62a8483",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/rust/native_event/src/financial_replay.rs": "e9880dd03b15334a85ce25be7e1992863edad08b6ff2743d1e1b6b6f285d629d",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/rust/native_event/src/financial_stream.rs": "83dfd06c1d5f9ec275eeaf3d9b2772010b433d0b2ec44861c1eddba36d2f02c6",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/src/quantbt/core/financial_action_history.py": "2a2b4a8619dc7b57a8886d77b5c3f5a0669efa8bf8ac8b3683210ad716dffbac",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/src/quantbt/core/financial_action_import.py": "73ad247a0f79e0d050a2fde56270c85a7660a48ac4fdd731bd5385061b1b2f70",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/src/quantbt/core/financial_imported_order_receipts.py": "1e6fd1f6f4ca84c615535033fe4bbcbaf336007e924317e169cefa78f8e0faaa",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/preimages/upgrade/implement.md": "1b333eed4328bc198ac7c650895ec08d4fef5f87e2f2c03a2a3b1174a4eb441b",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/prepare_gates.py": "cb0b063e4ec5034d5e193658a82336f78ccbd63d7d773ca222f40efb6a8f0656",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "30996b20044c4d0ffc0444ffcb12d0292e815b6fec067e387c90cb48334fabeb",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/artifacts-core/quantbt_engine-1.2.1.tar.gz": "f47d1def43662f8f9cdb2d1dc0816f13d8dbf9bdce360f8dd82114e31af71028",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "30996b20044c4d0ffc0444ffcb12d0292e815b6fec067e387c90cb48334fabeb",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-artifacts.json": "9cd227d56942c75e02eefb7aae6f63f06761ea23d24e3089ad55add54ed97942",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-build-dependencies.json": "71856f39bcdd94691f3382855d1e3b781016d98d4d5e7dc86d32182f6aa147d5",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-build-intent.json": "28e35240707911705014f2730b9e6c5f80b4bdd723b8ce972c17759c91531273",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-build-logs/sdist-intent.json": "fb33809f4bdcea4001706a339e985d38a697618420278b750d4c990010519149",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-build-logs/sdist-result.json": "f17257a5a4d004f99f50118f18d78ac0fc4dc68aa564059ea3aa39d16d7f85f0",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-build-logs/sdist.stderr.log": "481ddf36a13d0129805ba5c3cc6f7988c3742364238b1c0b562bca532bc16e3d",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-build-logs/sdist.stdout.log": "a0c33522a334b3ad20950b4553e627dda40149a11d676211e456c3ba504adf7f",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-build-logs/wheel-from-sdist-intent.json": "56098cd4006d0c9a85d8b7ad13568a2747210ae588a672d61a78b92a68dd4010",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-build-logs/wheel-from-sdist-result.json": "32c99bd124258af4a79c236ae952e867d17b94b4912baa7473636712e28e6eae",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-build-logs/wheel-from-sdist.stderr.log": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-build-logs/wheel-from-sdist.stdout.log": "68a4b80bb2ed39e8bf36c334e3fe208a4ac267648a03b67c5635507f5190c3dd",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-build-logs/wheel-intent.json": "9e024932a95fb28712053c2a3c55e2628bdcbb2044efa5087f25ac5ffd778236",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-build-logs/wheel-result.json": "0b3f345618e687f09ea0beb400b9764a31497ec45cb87696660acfc0e13286bd",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-build-logs/wheel.stderr.log": "063e350c1425fb28065118a92339c661ebeec98e140f0ca607bb73e944e1809f",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-build-logs/wheel.stdout.log": "e785faa4c7a17ed6146778cf24a8e03b127510100a3b974e6534e6de191ef52f",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/producer-final-compat/core-source-freeze.json": "b34540b5ea1b3fb2f7a921e37912307a15b8e13ea18c1454794d963318a04e7f",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/publish.py": "a2e76a750d66eee7bda7cb83fed17b415b4938feb527d2c37a3854f00a26aa3a",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/qualified-result.json": "b6e76a349a371e70118fd06f4a78badc1b1b36f5c86a19df4bd6d77ea5f32b22",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/refreeze.py": "e0a39b33729e72f5cd48e2de7c17e806b39d59f7ed15f8ed5dccb5652fa7c158",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/regressions.txt": "6d3e264b48060ed82e55d0eb8d8fdbc2e16575709e216adcb173e0f99cd4ac46",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/run.py": "562dca1fef250c3f462d3328fccf0988bf135129210a3e84629722008e35cda0",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/rust-result.json": "6aa4bfcbd50f2fdaecbf35445f7cfc31132c2379bf40b0ef3473f0fa8149d1b9",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/rust-scratch.json": "ee1a75c9fee2bf72ee0a8260780abe389ca513bc48b01e4b04479f7d09729745",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/rust.log": "a2e0084b65363cbe6e14ebeb578c0e493331b7c786b3b652cf256035cb7cde6f",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/rust_tests.py": "b638a9cb40d95ec285ba3dc8c69b28dd03f8ba4b0d38e049b21b7333f153b81e",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/source_focused.py": "e2e54a815803e2b882d36a504cd73ff58d52f421a85cbb6244610eb205b23441",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/temporary-core-cleanup.json": "3303c3bf38cecaa6525f03340735fd4af4449900ecf82c698cef1a4a63007759",
+    ".maturin/q121-16-8/attempt-002/native-predeclared-market-reports-140/verify.py": "caae33879c0a90ba487bdb8031127ad12c450824bb500023df9519cd6a57e1a0",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-confirmation-protocol.json": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-native-predeclared-market-reports-140.json": "d74e03293623a750e876693208803694011982bd11b42f835852d9ff1d619348",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-124.json": "ee22be566f5839b0ca1002ad2adc54c914cbfa0b9da2f4ca22f4b13cc0f7e074",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-125.json": "312a223a3608e76e3e278a7d78f59794be0d2ba6780858ce98d302fa4307e0d0",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-126.json": "501d9e0d1cb5b68dea09cdeefabd66741156560fe9a3b06ac37444eeaa650479",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-127.json": "c7bfa32fa954fd63616053173556acd8e225014d52734d802177a05c94a2d0f4",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-128.json": "3199346531cf3b9090b4d7b6aad3490d97bd09fb8b7ad40c3817bd54957790a6",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-129.json": "ffd0443638b4b3f0790a8c8594746afb74dbb0b4fb2a255771450724420d078a",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-130.json": "8b0167d1295754e4f447ffc44249496845f89a786796cbefe387c67a0dfc5173",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-131.json": "891e0b024b08c4bbdee292aa1dec951e6e7aba531b3cdb2b08b6bc0ff018cd4e",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-132.json": "ba73fbc360ba5b78d0c8c88e1b13506aec4c4fadbcc4b6dc4311f3b057c2f0cd",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-133.json": "ebb66b52985c6d35dca26a0b986ea1578b32b54d6ae79d93071a561d5b6fde08",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-134.json": "d4b9b622d4bbf336da3c66f94f2738b3a4ae071554a45b62e74bd4bc2762e9f2",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-135.json": "1bfe0f8f0211cb06671b256476190595c180025d289c5bba7ab5e69e30b64a8b",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-136.json": "f713ab132f2d24dc2e4f76b7a6937e8caf2e225dea7c5fb6a39cec28c2beecd1",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-137.json": "8cfdfff196d197cda3fb34ef9a89e9c7cf0e78a606e25847923b2fd862a048fd",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-138.json": "767946790bf7f089354e81dddec9dff405ef1e386c96c70749370283d1328c99",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-139.json": "9aa134a11d828b3ec0c3d4934de0899b9a583fb6775ca9499be4a0f06aa95b67",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-catalog-deep-snapshot-139.json": "87e857f4dd94c4de6c731e69b78c1eea743e1fb0d0b7df5187c55bfa044e3055",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-next-local-p10-acceptance-custody.json": "6a45e42414305c7bc41082c9359fdb5d1842598092fbe7cdadbf1656b5f69d23",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-retained-projection-140/admission.md": "7d8c8e9f937f08a9bbf3af646fb585d31f567351067458995a1ab37c7c41efbd",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-retained-projection-140/preflight.json": "5cd137ea2d9e015be9f76b961abd737ac14c2e36cd91ef9d0fc05cc7389ffbca",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p02/custody-retained-projection-140/verify.py": "5347c12f4380313421c8beff05c4c22c837947a5a82323f5a122b33399e9b759"
+  },
+  "preceding_index_paths": 544115,
+  "preceding_index_sha256": "9ee6fbca7ae669b84d589780a26c8ed14cb9648e891da935cf295ab4a6ae4d09",
+  "previous_reader_candidate": "b799f64a46882a98fa9036088cc2654c3268023c",
+  "previous_reader_cases": 287,
+  "repository_metadata_aliases": 0,
+  "ri": "c6d15051d9f5d24cb6c7e279d079dc71763f22de",
+  "starting_owner": "2d4b436098eea48e48d3bdaf49b02c6c2c3acf48",
+  "status": "SCOPED_RI_CUSTODY_PROJECTION_OWNER_WIDE_INDEX_OPEN",
+  "verified_expected_sha256": 15991
+}

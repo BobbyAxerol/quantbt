@@ -1,0 +1,167 @@
+{
+  "schema": "quantbt.ri.research_package_phase.v1",
+  "step": 4,
+  "status": "SCOPED_COMPLETE",
+  "owner_approval": "ADVANCE_APPROVED_PHASES_1_TO_5_AND_STEPS_1_TO_15",
+  "admission": {
+    "event": "ADMITTED_PACKAGE_STEP",
+    "utc": "2026-11-28T01:45:45.788822+00:00",
+    "step": 4,
+    "ri": "4e41f3c6a0d2dca39cafc52167ed934ff41ea16c",
+    "q121_base": "353fa51",
+    "budget": {
+      "peak_bytes": 268435456,
+      "reserve_bytes": 5368709120,
+      "scratch_bytes": 234881024,
+      "retained_bytes": 33554432,
+      "workers": 1,
+      "rss_bytes": 1073741824,
+      "timeout_seconds": 120
+    },
+    "scratch": [
+      "upgrade/private/ri/RI-11/research-package-04/attempt-001/scratch"
+    ],
+    "inputs": {
+      "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+      "src/quantbt/diagnostics/apf/exports.py": "b48bd01f92d9b3bb428de15b8442741a6fa7df40a9cce7cc71d64851e36906bf",
+      "src/quantbt/diagnostics/apf/safe_io.py": "428083e2f284b108c98569edbf19fa31cd8209c613bd057aa0c89419b5526c00",
+      "src/quantbt/diagnostics/apf/regime_dossier.py": "0b9853e119f4065b514b55c69b40bda66b03ccf3ad23e6ae274abb75071b1a6c",
+      "src/quantbt/diagnostics/quick_dossier.py": "109c0999de7e9d3a4b40955bcf8241f484cd3decd8d8966c7910885d6db45e20",
+      "examples/ri_research_mechanism.py": "e78b7f7949296eb10bc91afe59da508f03def02b74a3604065ad9a86a9a744d0",
+      "examples/ri_research_panel.py": "e25cb82d5d832d17396bf0ab62391923a7248732ebb9686a26bcc394fe720458",
+      "examples/ri_research_forward.py": "a4548660e813089f4b2302ccbedfe169315054915d50c91938f903dafb1b94c4"
+    },
+    "before": {
+      "free_bytes": 7557001216,
+      "free_inodes": 5615895
+    },
+    "parallel": {
+      "primary": "2f9a9856dd8291079aecab81a74aed6a25646985",
+      "detached": "f2636b3e7db050684b8acfe0dd4b2fb5d76ec6a6",
+      "handoff_sha256": {
+        "docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": "034bceb798efcac73663b1f2c4acaee6d98795f0e7f2e1eb3e988fd8706b8bf3",
+        "docs/upgrades/q121-16/STREAM_ACTION_OWNERSHIP_ADMISSION.md": "ff5210185163e8d13389f7df1513827004df764cee3a9e8ef892b1e5325dd4aa"
+      },
+      "primary_plan_hunks": [
+        "@@ -35956 +35956 @@ legacy replay, original science versions and all failure/negative evidence stay.",
+        "@@ -57356,0 +57357,13 @@ commit; revert only that new optimization through approved flags/artifact select"
+      ]
+    }
+  },
+  "commands": {
+    "dossier-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "upgrade/private/ri/RI-11/research-package-04/attempt-001/scratch/pytest",
+        "tests/apf_q12114/test_research_dossier.py",
+        "tests/apf_q12114/test_regime_dossier.py",
+        "tests/diagnostics/test_quick_dossier.py",
+        "tests/diagnostics/test_regime_mechanism.py",
+        "tests/diagnostics/test_regime_parameter_panel.py",
+        "tests/diagnostics/test_regime_forward_comparison.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "3846537541af36f456e5238c1cf70bffa5c2866975c19c9d04389d35f8812efb",
+      "wall_seconds": 13.03,
+      "max_rss_kib": 193468,
+      "pytest_passed": 46
+    },
+    "dossier-v2": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "upgrade/private/ri/RI-11/research-package-04/attempt-001/scratch/pytest-v2",
+        "tests/apf_q12114/test_research_dossier.py",
+        "tests/apf_q12114/test_regime_dossier.py",
+        "tests/diagnostics/test_quick_dossier.py",
+        "tests/diagnostics/test_regime_mechanism.py",
+        "tests/diagnostics/test_regime_parameter_panel.py",
+        "tests/diagnostics/test_regime_forward_comparison.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "8ea448aabc395339ace93001de6c4fb1bf948c0fa12ade746be2115313b685ac",
+      "wall_seconds": 12.71,
+      "max_rss_kib": 189916,
+      "pytest_passed": 47
+    },
+    "public-example-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "-m",
+        "examples.regime_intelligence_research",
+        "upgrade/private/ri/RI-11/research-package-04/attempt-001/retained-control/example"
+      ],
+      "exit_code": 0,
+      "log_sha256": "5d457e51f597f2e9d3df4c62711c73ee147cab93a975b9c85f2d39be063d4fc3",
+      "wall_seconds": 2.22,
+      "max_rss_kib": 166292
+    },
+    "documentation-v1": {
+      "argv": [
+        "../../../.venv/bin/python",
+        "-B",
+        "tools/check_docs_links.py",
+        "--check-anchors",
+        "--file",
+        "docs/upgrades/ri/ri-r-04-dossier.md",
+        "--file",
+        "docs/diagnostics/RI_RESEARCH_DOSSIER.md",
+        "--file",
+        "upgrade/implement.md"
+      ],
+      "exit_code": 0,
+      "log_sha256": "f61483dd067c111abf0b6a93f150159622d6553562f3bf2e9d4a10f8f50e6eac",
+      "wall_seconds": 0.9,
+      "max_rss_kib": 36884
+    }
+  },
+  "custody": {
+    "event": "CUSTODY",
+    "status": "PASS",
+    "utc": "2026-11-28T01:48:17.278389+00:00",
+    "before": {
+      "bytes": 7540248576,
+      "inodes": 5613420
+    },
+    "after": {
+      "bytes": 7553445888,
+      "inodes": 5615787
+    },
+    "observed_free_bytes": 13197312,
+    "allocated_scratch_bytes": 13193216,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 97,
+    "reviewed_process_entries": 175,
+    "retained_bytes": 180566
+  },
+  "custody_sha256": "a6637cb8ca7ff5dcfca5f4f360877eaca979a8e2dc7a0172e0dc525d7b37446b",
+  "example_manifest": {
+    "request": {
+      "COMMITTED": "b796dd00fa290a6e9498f87271d1a8bb16e8f3e94e885eaa93329393653123d5",
+      "forward.json": "3b94107855b12f54d0b9dff9a8d8733a2aaee791b178515e0475d891613da5b0",
+      "mechanism.json": "8d3d186154cc02eb0aecd635726e355a91a468ebbb13d20f9269bbb06162bdac",
+      "parameter_panel.json": "a76ae2673a820b5892c91ddd2e8f73bbd77f520cd3bdf3f9c6faf12d98013e23",
+      "request.json": "72658ee1dfa6a5773f586debb4ed28cafc15394fc1d506ffb2f88f6546cdebe4"
+    },
+    "dossier": {
+      "COMMITTED": "9cd872e982ac76125a3c9bc184a26cf2f631747ddb44f6f36afc84ff6f6502ae",
+      "dossier.json": "0dbda9a50077aecf1185d6b70c149b4c390cc2117ffe6ae0cda82e597084c511",
+      "report.md": "0d782965b7e7ddd3670a9d040dfc77c1a19953c8c4aa4f1c720ee007be54f7b3",
+      "ri_manifest.json": "12017f0f27e55f216e0497f0ce5991747af7255fc87cd0d05d715051935c186a"
+    }
+  }
+}

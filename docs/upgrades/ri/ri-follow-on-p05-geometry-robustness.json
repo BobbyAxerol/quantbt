@@ -1,0 +1,653 @@
+{
+  "schema": "quantbt.ri.follow_on_geometry_robustness_report.v1",
+  "status": "REVIEW_READY_LOCAL_SCOPE",
+  "phase": 5,
+  "source": {
+    "ri": "6a0c4e7eb9cf6eeb95bf988cc54b0f57256633ad",
+    "q121": "cb9209de7e21191ae5b6a3eca3d6b0583b5a0494",
+    "candidate_commit": "ab281866171f479f96d47242f1cc7996e312542a",
+    "candidate_tree": "e4e380643a5d1e880f7aed3bbe39790ecd6fe982",
+    "source_pack": {
+      "sha256": "1c657a2718838a56bd21001c945df26dee6730d85c5a4276f6721e2e5265c842",
+      "bytes": 1411635,
+      "candidate_commit": "ab281866171f479f96d47242f1cc7996e312542a",
+      "candidate_tree": "e4e380643a5d1e880f7aed3bbe39790ecd6fe982",
+      "exact_parents": [
+        "cb9209de7e21191ae5b6a3eca3d6b0583b5a0494",
+        "6a0c4e7eb9cf6eeb95bf988cc54b0f57256633ad"
+      ]
+    }
+  },
+  "environments": {
+    "source": {
+      "tests": 203,
+      "log_sha256": "0611d52dc3a79972e50c82fa550369d1bf1112bab07bd56fc6bd385d280dd2ab",
+      "cold_log_sha256": "1be548a11fe77dd9bb19c7f3fce03be3f014f752770a9177936001b3b0e86daf",
+      "originals": {
+        "controls.json": "63950f1b647d176ded12c1c0b200c1c6944b0f5627d7b0a2f1a0f8a22e00802a",
+        "geometry.json": "4c72c596fa93857b9d01f7716d7daf0bb2f1a8bc942abc0ec415c0f13ce7c1db",
+        "robustness-v2.json": "2704414e8dbf015dd1a3cc915765a2568d6e44ad345969897f19f089e54db59b"
+      }
+    },
+    "wheel": {
+      "tests": 203,
+      "log_sha256": "4c609e681ff85f444c835ef467db50bc8b759af1cb82ffe3a9efaa0b3b32e707",
+      "cold_log_sha256": "947ba0a8f29ae202cde38062054627a450f55105b51d441862dacfe3590471c9",
+      "originals": {
+        "controls.json": "63950f1b647d176ded12c1c0b200c1c6944b0f5627d7b0a2f1a0f8a22e00802a",
+        "geometry.json": "4c72c596fa93857b9d01f7716d7daf0bb2f1a8bc942abc0ec415c0f13ce7c1db",
+        "robustness-v2.json": "2704414e8dbf015dd1a3cc915765a2568d6e44ad345969897f19f089e54db59b"
+      }
+    },
+    "sdist-wheel": {
+      "tests": 203,
+      "log_sha256": "b5ba3d589be673ee848e0fe9debd2ab379f04e1411afa23e01312aac798ea718",
+      "cold_log_sha256": "176497f4afe90865cf50fb764dcb1ee3b6f569f361c5d6bbbe430c7f79c7b668",
+      "originals": {
+        "controls.json": "63950f1b647d176ded12c1c0b200c1c6944b0f5627d7b0a2f1a0f8a22e00802a",
+        "geometry.json": "4c72c596fa93857b9d01f7716d7daf0bb2f1a8bc942abc0ec415c0f13ce7c1db",
+        "robustness-v2.json": "2704414e8dbf015dd1a3cc915765a2568d6e44ad345969897f19f089e54db59b"
+      }
+    }
+  },
+  "artifacts": {
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-06/follow-on-robust-geometry-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "a8905840e6edab11220316a5eccc6902471052b31fbac5575b164d6b117d707d",
+      "bytes": 2488305
+    },
+    "sdist": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-06/follow-on-robust-geometry-01/attempt-001/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+      "sha256": "ca1c8d91aff471c301d8595b1e34d03b02f862827d01630a3713352ab2ab1225",
+      "bytes": 2095877
+    },
+    "sdist-wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-06/follow-on-robust-geometry-01/attempt-001/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "a8905840e6edab11220316a5eccc6902471052b31fbac5575b164d6b117d707d",
+      "bytes": 2488305
+    }
+  },
+  "coverage": [
+    {
+      "id": "WEIGHTED_BASIN_DESIGN",
+      "status": "SCOPED_PASS",
+      "observed": [
+        "per-candidate weights",
+        "weighted Jaccard",
+        "separated supported medoids",
+        "empty union reason"
+      ]
+    },
+    {
+      "id": "SIGNED_SCHEMA_PROBES",
+      "status": "SCOPED_PASS",
+      "observed": [
+        "normalized signed probes on retained states",
+        "four-corner independent mixed control",
+        "singular-cloud off-axis downside",
+        "missing point and infeasible boundary"
+      ]
+    },
+    {
+      "id": "FIXED_REFERENCE_AND_TRANSFER",
+      "status": "SCOPED_PASS",
+      "observed": [
+        "exact retained lower-tail utility/regret",
+        "new target identity on feasible integer bar transform",
+        "unaltered attempt/score/winner",
+        "current-grant check",
+        "no new trials"
+      ]
+    }
+  ],
+  "original": {
+    "capture_rows": 6,
+    "independent_gap": 0.0002166794464331448,
+    "independent_total_dispersion": 1.6725277556322824e-06,
+    "max_id": "18446744073709551615",
+    "optimizer_calls": 0,
+    "original_financial_runs": 0,
+    "original_report_id": "2f7a7f1739ced24ef0ecb57044181d0b27576a576f955535840c69a1b1259e05",
+    "scope": "original continuous Mode 5 and separate reset capture",
+    "selected_id": "0d958f8511722cdaec446107b41d96f485f95a6511fc37797e43a3eecec7953c",
+    "warm_revocation": true,
+    "ordered_attempts": [
+      {
+        "active_axes": [
+          "period"
+        ],
+        "candidate_id": "6b50798f709c06316facd8b0a40f6b662bca3a4e7997a811e0930aeb5b69e156",
+        "eligibility": "ELIGIBLE_RETAINED_SCALAR",
+        "evaluation_id": "whole_path/0",
+        "ordinal": 0,
+        "reason": null,
+        "status": "COMPLETE",
+        "trial_id": "0"
+      },
+      {
+        "active_axes": [
+          "period"
+        ],
+        "candidate_id": "cd17bce76552d0269776c27a16cae47ee93759cb9e3570d6ed7efb8274ff224f",
+        "eligibility": "ELIGIBLE_RETAINED_SCALAR",
+        "evaluation_id": "whole_path/1",
+        "ordinal": 1,
+        "reason": null,
+        "status": "COMPLETE",
+        "trial_id": "1"
+      },
+      {
+        "active_axes": [
+          "period"
+        ],
+        "candidate_id": "3e35194ce70a7619f6baa41509621bd6a0bbd0c04ef6e9c2e73e4f8eea1eb641",
+        "eligibility": "ELIGIBLE_RETAINED_SCALAR",
+        "evaluation_id": "whole_path/2",
+        "ordinal": 2,
+        "reason": null,
+        "status": "COMPLETE",
+        "trial_id": "2"
+      },
+      {
+        "active_axes": null,
+        "candidate_id": null,
+        "eligibility": "ATTEMPT_PRUNED",
+        "evaluation_id": null,
+        "ordinal": 3,
+        "reason": "DUPLICATE_EFFECTIVE_PARAMS",
+        "status": "PRUNED",
+        "trial_id": "3"
+      }
+    ],
+    "objective": {
+      "direction": "maximize",
+      "metric_id": "net_simple_mean.v1",
+      "unit": "decimal_return"
+    },
+    "prior_report_id": "2f7a7f1739ced24ef0ecb57044181d0b27576a576f955535840c69a1b1259e05"
+  },
+  "retained_geometry": {
+    "design": {
+      "basins": [
+        {
+          "candidates": [
+            "6b50798f709c06316facd8b0a40f6b662bca3a4e7997a811e0930aeb5b69e156"
+          ],
+          "components": [
+            {
+              "basin_id": "basin-0",
+              "medoid": "6b50798f709c06316facd8b0a40f6b662bca3a4e7997a811e0930aeb5b69e156",
+              "members": [
+                "6b50798f709c06316facd8b0a40f6b662bca3a4e7997a811e0930aeb5b69e156"
+              ],
+              "status": "INSUFFICIENT_MEMBERS"
+            }
+          ],
+          "design_mass": 0.25,
+          "state": "earlier",
+          "support": "OBSERVED_BASIN"
+        },
+        {
+          "candidates": [
+            "3e35194ce70a7619f6baa41509621bd6a0bbd0c04ef6e9c2e73e4f8eea1eb641"
+          ],
+          "components": [
+            {
+              "basin_id": "basin-0",
+              "medoid": "3e35194ce70a7619f6baa41509621bd6a0bbd0c04ef6e9c2e73e4f8eea1eb641",
+              "members": [
+                "3e35194ce70a7619f6baa41509621bd6a0bbd0c04ef6e9c2e73e4f8eea1eb641"
+              ],
+              "status": "INSUFFICIENT_MEMBERS"
+            }
+          ],
+          "design_mass": 0.25,
+          "state": "later",
+          "support": "OBSERVED_BASIN"
+        }
+      ],
+      "basis": "REGISTERED_FINITE_DESIGN_MASS",
+      "overlaps": [
+        {
+          "intersection_mass": 0.0,
+          "left": "earlier",
+          "reason": null,
+          "right": "later",
+          "union_mass": 0.5,
+          "weighted_jaccard": 0.0
+        }
+      ],
+      "revision": "explicit-engineering-finite-design",
+      "status": "OBSERVED",
+      "weights": {
+        "3e35194ce70a7619f6baa41509621bd6a0bbd0c04ef6e9c2e73e4f8eea1eb641": 0.25,
+        "6b50798f709c06316facd8b0a40f6b662bca3a4e7997a811e0930aeb5b69e156": 0.25,
+        "cd17bce76552d0269776c27a16cae47ee93759cb9e3570d6ed7efb8274ff224f": 0.5
+      }
+    },
+    "probes": [
+      {
+        "boundary_distance": {},
+        "center_id": "cd17bce76552d0269776c27a16cae47ee93759cb9e3570d6ed7efb8274ff224f",
+        "contrasts": [
+          {
+            "axes": [
+              "period"
+            ],
+            "definition": "NORMALIZED_CENTRAL_SECANT",
+            "estimate": {
+              "earlier": -0.0004333588928662896,
+              "later": 0.0036594620077569848
+            },
+            "reason": {},
+            "requests": [
+              {
+                "action": null,
+                "axes": [
+                  "period"
+                ],
+                "cells": {
+                  "earlier": 0.0006308411267880037,
+                  "later": -0.0031525982651852483
+                },
+                "effect_coordinates": [
+                  0.0
+                ],
+                "effective": {
+                  "period": 7
+                },
+                "missing_states": [],
+                "normalized_targets": [
+                  0.0
+                ],
+                "point": "6b50798f709c06316facd8b0a40f6b662bca3a4e7997a811e0930aeb5b69e156",
+                "signs": [
+                  -1
+                ],
+                "status": "OBSERVED"
+              },
+              {
+                "action": null,
+                "axes": [
+                  "period"
+                ],
+                "cells": {
+                  "earlier": 0.00019748223392171416,
+                  "later": 0.0005068637425717365
+                },
+                "effect_coordinates": [
+                  1.0
+                ],
+                "effective": {
+                  "period": 9
+                },
+                "missing_states": [],
+                "normalized_targets": [
+                  1.0
+                ],
+                "point": "3e35194ce70a7619f6baa41509621bd6a0bbd0c04ef6e9c2e73e4f8eea1eb641",
+                "signs": [
+                  1
+                ],
+                "status": "OBSERVED"
+              }
+            ]
+          }
+        ],
+        "covariance_status": "SCHEMA_ONLY_NO_CLOUD",
+        "independent_axis_coverage": {
+          "axis_max_radius": {
+            "period": 0.5
+          },
+          "axis_unique_values": {
+            "period": 2
+          },
+          "claim": "budget/axis variation is not full-dimensional corner or robustness coverage",
+          "clipped_rows": 0,
+          "collisions": 2,
+          "effective_center_collisions": 0,
+          "infeasible": 0,
+          "joint_group_max_radius": {},
+          "joint_groups": [],
+          "minimum_distinct": 2,
+          "raw_rows": 4,
+          "status": "OBSERVED_REQUIRED_RADII",
+          "uncovered_axes": [],
+          "uncovered_groups": [],
+          "unique_effective": 2
+        },
+        "missing_cloud": [],
+        "observed_max_downside": {
+          "earlier": 0.0,
+          "later": 0.0027858614770181894
+        }
+      },
+      {
+        "boundary_distance": {
+          "period": 0.0
+        },
+        "center_id": "6b50798f709c06316facd8b0a40f6b662bca3a4e7997a811e0930aeb5b69e156",
+        "contrasts": [
+          {
+            "axes": [
+              "period"
+            ],
+            "definition": "NORMALIZED_CENTRAL_SECANT",
+            "estimate": {
+              "earlier": null,
+              "later": null
+            },
+            "reason": {
+              "earlier": "SIGNED_PROBE_SUPPORT_REQUIRED",
+              "later": "SIGNED_PROBE_SUPPORT_REQUIRED"
+            },
+            "requests": [
+              {
+                "axes": [
+                  "period"
+                ],
+                "normalized_targets": [
+                  -0.5
+                ],
+                "point": null,
+                "signs": [
+                  -1
+                ],
+                "status": "INFEASIBLE_BOUNDARY"
+              },
+              {
+                "action": null,
+                "axes": [
+                  "period"
+                ],
+                "cells": {
+                  "earlier": 7.933861560908972e-05,
+                  "later": -0.00036673678816705885
+                },
+                "effect_coordinates": [
+                  0.5
+                ],
+                "effective": {
+                  "period": 8
+                },
+                "missing_states": [],
+                "normalized_targets": [
+                  0.5
+                ],
+                "point": "cd17bce76552d0269776c27a16cae47ee93759cb9e3570d6ed7efb8274ff224f",
+                "signs": [
+                  1
+                ],
+                "status": "OBSERVED"
+              }
+            ]
+          }
+        ],
+        "covariance_status": "SCHEMA_ONLY_NO_CLOUD",
+        "independent_axis_coverage": {
+          "axis_max_radius": {
+            "period": 0.5
+          },
+          "axis_unique_values": {
+            "period": 1
+          },
+          "claim": "budget/axis variation is not full-dimensional corner or robustness coverage",
+          "clipped_rows": 1,
+          "collisions": 2,
+          "effective_center_collisions": 1,
+          "infeasible": 1,
+          "joint_group_max_radius": {},
+          "joint_groups": [],
+          "minimum_distinct": 2,
+          "raw_rows": 4,
+          "status": "INSUFFICIENT_COVERAGE",
+          "uncovered_axes": [],
+          "uncovered_groups": [],
+          "unique_effective": 1
+        },
+        "missing_cloud": [],
+        "observed_max_downside": {
+          "earlier": 0.000551502511178914,
+          "later": 0.0
+        }
+      }
+    ],
+    "transfers": [
+      {
+        "candidate_id": "cd17bce76552d0269776c27a16cae47ee93759cb9e3570d6ed7efb8274ff224f",
+        "reason": "EXPLICIT_ELAPSED_TRANSFORM_REQUIRED",
+        "scope": "PARAMETER_SEMANTICS_ONLY",
+        "source_bar_ns": 3600000000000,
+        "status": "INCOMPATIBLE",
+        "target_bar_ns": 1800000000000,
+        "transform": null
+      },
+      {
+        "candidate_id": "cd17bce76552d0269776c27a16cae47ee93759cb9e3570d6ed7efb8274ff224f",
+        "detail": "SAMPLER_SPACE_UNSUPPORTED: 'period' value 16 violates schema",
+        "reason": "TARGET_SCHEMA_INFEASIBLE",
+        "scope": "PARAMETER_SEMANTICS_ONLY",
+        "source_bar_ns": 3600000000000,
+        "status": "INCOMPATIBLE",
+        "target_bar_ns": 1800000000000,
+        "transform": "PRESERVE_ELAPSED_DURATION_V1"
+      }
+    ],
+    "fixed_reference": {
+      "alpha": 0.5,
+      "candidates": [
+        {
+          "candidate_id": "6b50798f709c06316facd8b0a40f6b662bca3a4e7997a811e0930aeb5b69e156",
+          "lower_tail": {
+            "components": [
+              [
+                "alpha_mass",
+                0.5
+              ],
+              [
+                "consumed_mass",
+                0.5
+              ],
+              [
+                "positive_weight_observations",
+                2
+              ],
+              [
+                "tail_atoms",
+                1
+              ],
+              [
+                "largest_tail_mass_fraction",
+                1.0
+              ],
+              [
+                "definition",
+                "lower_environment_utility_probability_mass"
+              ]
+            ],
+            "metric_id": "mode5.lower_environment_mass_v1",
+            "reason": null,
+            "sample_count": 2,
+            "status": "VALID",
+            "unit": "decimal_return",
+            "value": -0.0031525982651852483
+          },
+          "regret": {
+            "channel": "decimal_return",
+            "components": [
+              -0.0006308411267880037,
+              0.0031525982651852483
+            ],
+            "environment_ids": [
+              "earlier",
+              "later"
+            ],
+            "formula_id": "frozen_reference_regret_v1",
+            "maximum": 0.0031525982651852483,
+            "positive_weight_environments": 2,
+            "reference_identity": "98066eb0a5bef8d2e0dd8f1fc4cca2cfb39aaae451e2ea9ba78e7a3af085df0a",
+            "weighted_mean": 0.0012608785691986223
+          },
+          "status": "OBSERVED"
+        },
+        {
+          "candidate_id": "cd17bce76552d0269776c27a16cae47ee93759cb9e3570d6ed7efb8274ff224f",
+          "lower_tail": {
+            "components": [
+              [
+                "alpha_mass",
+                0.5
+              ],
+              [
+                "consumed_mass",
+                0.5
+              ],
+              [
+                "positive_weight_observations",
+                2
+              ],
+              [
+                "tail_atoms",
+                1
+              ],
+              [
+                "largest_tail_mass_fraction",
+                1.0
+              ],
+              [
+                "definition",
+                "lower_environment_utility_probability_mass"
+              ]
+            ],
+            "metric_id": "mode5.lower_environment_mass_v1",
+            "reason": null,
+            "sample_count": 2,
+            "status": "VALID",
+            "unit": "decimal_return",
+            "value": -0.00036673678816705885
+          },
+          "regret": {
+            "channel": "decimal_return",
+            "components": [
+              -7.933861560908972e-05,
+              0.00036673678816705885
+            ],
+            "environment_ids": [
+              "earlier",
+              "later"
+            ],
+            "formula_id": "frozen_reference_regret_v1",
+            "maximum": 0.00036673678816705885,
+            "positive_weight_environments": 2,
+            "reference_identity": "98066eb0a5bef8d2e0dd8f1fc4cca2cfb39aaae451e2ea9ba78e7a3af085df0a",
+            "weighted_mean": 0.00014369908627898456
+          },
+          "status": "OBSERVED"
+        },
+        {
+          "candidate_id": "3e35194ce70a7619f6baa41509621bd6a0bbd0c04ef6e9c2e73e4f8eea1eb641",
+          "lower_tail": {
+            "components": [
+              [
+                "alpha_mass",
+                0.5
+              ],
+              [
+                "consumed_mass",
+                0.5
+              ],
+              [
+                "positive_weight_observations",
+                2
+              ],
+              [
+                "tail_atoms",
+                1
+              ],
+              [
+                "largest_tail_mass_fraction",
+                1.0
+              ],
+              [
+                "definition",
+                "lower_environment_utility_probability_mass"
+              ]
+            ],
+            "metric_id": "mode5.lower_environment_mass_v1",
+            "reason": null,
+            "sample_count": 2,
+            "status": "VALID",
+            "unit": "decimal_return",
+            "value": 0.00019748223392171416
+          },
+          "regret": {
+            "channel": "decimal_return",
+            "components": [
+              -0.00019748223392171416,
+              -0.0005068637425717365
+            ],
+            "environment_ids": [
+              "earlier",
+              "later"
+            ],
+            "formula_id": "frozen_reference_regret_v1",
+            "maximum": -0.00019748223392171416,
+            "positive_weight_environments": 2,
+            "reference_identity": "98066eb0a5bef8d2e0dd8f1fc4cca2cfb39aaae451e2ea9ba78e7a3af085df0a",
+            "weighted_mean": -0.0003521729882467253
+          },
+          "status": "OBSERVED"
+        }
+      ],
+      "reference_id": "98066eb0a5bef8d2e0dd8f1fc4cca2cfb39aaae451e2ea9ba78e7a3af085df0a",
+      "reference_state_ids": [
+        "earlier",
+        "later"
+      ],
+      "scope": "FIXED_REFERENCE_SCREEN",
+      "unit": "decimal_return"
+    }
+  },
+  "cleanup": {
+    "event": "CUSTODY",
+    "status": "PASS",
+    "utc": "2026-11-28T19:22:38.231216+00:00",
+    "admitted_ri": "6a0c4e7eb9cf6eeb95bf988cc54b0f57256633ad",
+    "workspace_head": "6a0c4e7eb9cf6eeb95bf988cc54b0f57256633ad",
+    "before": {
+      "bytes": 5518135296,
+      "inodes": 5555964
+    },
+    "after": {
+      "bytes": 5622145024,
+      "inodes": 5563180
+    },
+    "observed_free_bytes": 104009728,
+    "allocated_scratch_bytes": 104005632,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 83,
+    "reviewed_process_entries": 174,
+    "retained_bytes": 9455568,
+    "sha256": "8afc82da2701b27fa6ce4086b0e6d44f6ce87bd76d69f58accded8fbe05dcb7c"
+  },
+  "test_correction": {
+    "initial_failure_sha256": "d07cb117da96ec6ba2490c8744a35794f8a1d13489e6e58ad3e80516bfbdbe70",
+    "correction": "Use an explicitly registered unevaluated point in the missing-point control."
+  },
+  "budget": {
+    "peak_bytes": 167772160,
+    "scratch_bytes": 134217728,
+    "retained_bytes": 33554432,
+    "reserve_bytes": 5368709120,
+    "rss_bytes": 1073741824,
+    "timeout_seconds": 240,
+    "workers": 1
+  },
+  "financial_executions": 0,
+  "optimizer_calls": 0,
+  "holdout_looks": 0,
+  "gaps": {
+    "RI": "Additional matched utility channels and wider reference/probe designs require scope evidence.",
+    "Mode5": "Actual mixed-bank and target-timeframe forward outcome evidence remains open. No new probe or target evaluation ran."
+  }
+}

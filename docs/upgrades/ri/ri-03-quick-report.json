@@ -1,0 +1,156 @@
+{
+  "schema": "quantbt.ri.phase_report.v1",
+  "phase_id": "RI-03",
+  "slice": "QUICK",
+  "status": "QUICK_SCOPE_REVIEW_READY",
+  "ri02_quick_owner_acceptance": "APPROVED_COMPLETE",
+  "accepted_scope_complete": true,
+  "full_ri03_track_complete": false,
+  "owner_review": "PENDING",
+  "baseline": {
+    "ri": "625994e26ebe43778b1099913201f541b616d6dc",
+    "q121": "353fa519fdd9aaa49270c758d783a00d9a39d949",
+    "source_sha256": {
+      "src/quantbt/diagnostics/quick_context.py": "ba680cf7a27f648fc8e301c0977303760e9960e8bde85ddec29083453ac851c9",
+      "src/quantbt/diagnostics/quick_preflight.py": "94192e7ef070b84c30f34b0281f0f4271a629637dd456a4544542305573b4a39",
+      "src/quantbt/diagnostics/quick_efficiency.py": "cfe0ec3207ce33056526fcde5fad703e0ed8d38f7cb4a4d7515593ef6bda3704",
+      "src/quantbt/diagnostics/__init__.py": "c9935e25615ad182dbd4fa7eb0e0ca6b3c52e5a18b7ab32922651a0628a8c1b0",
+      "tests/diagnostics/test_quick_efficiency.py": "91cd3965289368097dadd2cdc7b8c8021756c5a261cdb49718bf9ff86f055f94"
+    },
+    "overlap": "RI owns its tape/exports and companion plan section. Parallel Q121 owns durable callback changes. RI-02 preflight/account authority unchanged."
+  },
+  "contract": {
+    "entry": "quantbt.diagnostics.build_quick_efficiency_tape",
+    "provider_schema": "quantbt.ri.quick_efficiency.v1",
+    "capability": "IMMUTABLE_TAPE",
+    "axis": "trend_efficiency",
+    "consumer": "QuickContextV1 and QuantBTDiagnostics.preflight_quick",
+    "inputs": "Frozen rule and authorized completed closes with explicit timing, one grid and caller scope",
+    "expiry_basis": "exclusive observation end plus max_age_ns",
+    "unknown_reasons": [
+      "WARMUP",
+      "GAP_RESET",
+      "MISSING_CLOSE",
+      "FLAT_UNDEFINED",
+      "EXPIRED_BEFORE_DELIVERY"
+    ],
+    "chronology": "strict observation and delivery order, no earlier publications, cutoff prefix",
+    "math_oracle": {
+      "literal_prices": [
+        100,
+        103,
+        102
+      ],
+      "efficiency_ratio": 0.5,
+      "sequence_ratios": [
+        "1",
+        "1/3",
+        "0",
+        "1"
+      ]
+    }
+  },
+  "coverage": [
+    {
+      "requirements": [
+        "TAG-02",
+        "TAG-03",
+        "CLK-07"
+      ],
+      "scope": "literal ratio, warmup/undefined state, explicit price domain and publication gates",
+      "status": "QUICK_SOURCE_PASS"
+    },
+    {
+      "requirements": [
+        "CLK-05",
+        "V12-28",
+        "V12-29"
+      ],
+      "scope": "valid suffix mutation, ambiguous input rejected and affected immutable references on rebuild",
+      "status": "BOUNDED_QUICK_SOURCE_PASS"
+    },
+    {
+      "requirements": [
+        "V12-27",
+        "V12-30",
+        "V12-31",
+        "V12-32"
+      ],
+      "scope": "incremental snapshot and duration/age inference",
+      "status": "OPEN_OUTSIDE_QUICK_SLICE"
+    }
+  ],
+  "verification": {
+    "producer_source_cases": 23,
+    "owner_regression_source_cases": 311,
+    "commands": [
+      {
+        "key": "quick-tape-v1",
+        "exit_code": 0,
+        "log_sha256": "31be69823be353516c3b3328bc7ec29689a93289359d22643b2b5298fd2b5f50",
+        "passed": 23,
+        "wall_seconds": 5.33,
+        "max_rss_kib": 240128
+      },
+      {
+        "key": "quick-owner-v1",
+        "exit_code": 0,
+        "log_sha256": "f021942731bcb643ebee7437441c6b67042364e4b3e45be5f37b64edd954d4d9",
+        "passed": 311,
+        "wall_seconds": 6.07,
+        "max_rss_kib": 246176
+      }
+    ],
+    "documentation_links": "PASS",
+    "canonical_source_layout": "PASS",
+    "installed_ri_runs": 0,
+    "financial_accounts": 0,
+    "builds": 0,
+    "remote_actions": 0
+  },
+  "resources": {
+    "admitted": {
+      "peak_bytes": 134217728,
+      "scratch_bytes": 125829120,
+      "retained_bytes": 8388608,
+      "reserve_bytes": 5368709120,
+      "workers": 1,
+      "timeout_seconds": 120,
+      "rss_bytes": 1073741824
+    },
+    "max_pytest_rss_kib": 246176
+  },
+  "cleanup": {
+    "event": "CUSTODY",
+    "utc": "2026-11-27T21:19:49.307266+00:00",
+    "status": "PASS",
+    "before": {
+      "free_bytes": 7709847552,
+      "free_inodes": 5615719
+    },
+    "after": {
+      "free_bytes": 7710564352,
+      "free_inodes": 5615894
+    },
+    "observed_free_delta": 716800,
+    "removed": {
+      "directory": 82,
+      "file": 76,
+      "link": 16
+    },
+    "allocated_scratch_before": 712704,
+    "remaining_scratch_bytes": 0,
+    "process_entries_scanned": 179,
+    "protected_paths_rechecked_twice": 37
+  },
+  "open_items": [
+    "Full RI-03 providers, axes, confirmation, vintage lineage and age/duration support",
+    "Stateful chunk and resume qualification",
+    "RI-04 aggregation and RI-11 installed Quick qualification",
+    "Broader RI-02 economic joins and historical Q121 inventory mismatch unchanged"
+  ],
+  "next_decisions": [
+    "Accept the completed RI-03 Quick slice",
+    "Separately approve RI-04 Quick attribution, conditional returns and observed contiguous episodes"
+  ]
+}

@@ -1,11 +1,13 @@
 from copy import deepcopy
 from dataclasses import replace
+from hashlib import sha256
 import json
 import pickle
+import sys
 
 import pytest
 
-from tools.mode5_diagnostics.access import AccessPolicy
+from tools.mode5_diagnostics.access import AccessPolicy, AccessWitness
 from tools.mode5_dossier.records import Record
 from tools.mode5_dossier.evidence import EvidenceCatalog, Source, Matrix, reconcile_rosters
 from tools.mode5_dossier.dossier import Dossier, ordered_advice, invalidation, DEPENDENCIES, radar_point
@@ -176,6 +178,23 @@ def test_json_roundtrip_and_no_nonfinite(tmp_path):
         Record.of({"bad": float("nan")})
 
 
+def test_catalog_preserves_sorted_keys_and_last_duplicate_value(tmp_path):
+    raw = b'{"z":{"b":1,"a":2},"first":[0],"a":["discard"],"a":{"01":"keep","-1":"key"}}'
+    path = tmp_path / "ordered.json"
+    path.write_bytes(raw)
+    digest = sha256(raw).hexdigest()
+    source = Source("registered", str(path), digest, len(raw), AccessWitness(digest, "synthetic", 0, 1, 1))
+    policy = AccessPolicy("diagnostic-order", ("synthetic",), (digest,), 1, "diagnostic")
+    catalog = EvidenceCatalog([source], policy)
+
+    document = catalog.require_ref(catalog.ref("registered"))
+    assert list(document) == ["a", "first", "z"]
+    assert list(document["z"]) == ["a", "b"]
+    assert list(document["a"]) == ["-1", "01"]
+    assert catalog.require_ref(catalog.ref("registered", "/a/01")) == "keep"
+    assert catalog.require_ref(catalog.ref("registered", "/first/0")) == 0
+
+
 @pytest.mark.parametrize("change", ["future", "holdout", "tamper", "wrong_ref"])
 def test_source_maturity_access_tamper(tmp_path, change):
     _, cat, _ = fixture(tmp_path)
@@ -228,6 +247,48 @@ def test_catalog_returned_values_do_not_mutate_snapshot(tmp_path):
     value = cat.read("registered", "/cells")
     value[0]["utility"] = 99
     assert cat.read("registered", "/cells/0/utility") == .2
+    ref = cat.ref("registered")
+    snapshot = cat.require_ref(ref)
+    other = cat.require_ref(ref)
+    snapshot["cells"][0]["utility"] = 99
+    snapshot["inventory"]["candidate_environment"].append("unregistered")
+    assert cat.require_ref(ref) == other
+    assert other["cells"][0]["utility"] == .2
+    assert other["inventory"]["candidate_environment"] == [
+        "candidate_environment/0", "candidate_environment/1"
+    ]
+
+
+def test_catalog_detaches_an_admitted_deep_object_and_list_snapshot(tmp_path):
+    depth = 260
+    raw = b'{"nested":[' * depth + b'{"z":3,"a":17}' + b']}' * depth
+    path = tmp_path / "deep.json"
+    path.write_bytes(raw)
+    digest = sha256(raw).hexdigest()
+    source = Source("registered", str(path), digest, len(raw), AccessWitness(digest, "synthetic", 0, 1, 1))
+    policy = AccessPolicy("diagnostic-depth", ("synthetic",), (digest,), 1, "diagnostic")
+    catalog = EvidenceCatalog([source], policy)
+    root_ref = catalog.ref("registered")
+    leaf_pointer = "/nested/0" * depth
+
+    previous_limit = sys.getrecursionlimit()
+    try:
+        sys.setrecursionlimit(200)
+        root_copy = catalog.require_ref(root_ref)
+        child_copy = catalog.read("registered", "/nested/0")
+    finally:
+        sys.setrecursionlimit(previous_limit)
+
+    root_leaf, child_leaf = root_copy, child_copy
+    for _ in range(depth):
+        root_leaf = root_leaf["nested"][0]
+    for _ in range(depth - 1):
+        child_leaf = child_leaf["nested"][0]
+    assert list(root_leaf) == ["a", "z"] and root_leaf == child_leaf == {"a": 17, "z": 3}
+    root_leaf["a"] = 99
+    child_leaf["z"] = 100
+    assert catalog.read("registered", leaf_pointer) == {"a": 17, "z": 3}
+    catalog.verify_current()
 
 
 @pytest.mark.parametrize("change", ["channel", "reference", "schema", "budget", "deploy", "rng", "rights"])

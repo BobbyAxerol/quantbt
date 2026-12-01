@@ -44,12 +44,13 @@ class FlowAwareReportingContractV1:
 class UnitInterval:
     units: float
     unit_nav: float
-    simple_return: float
+    simple_return: float | None
     log_return: float | None
     log_reason: str | None
     boundary_unit_navs: tuple[tuple[float, float | None], ...] = ()
     terminal_boundary_index: int | None = None
     terminal_reason: str | None = None
+    simple_reason: str | None = None
 
 
 @dataclass(frozen=True)
@@ -60,10 +61,29 @@ class ExactBoundary:
     investment_event: bool = False
 
 
-def _positive_unit_log(unit_nav, opening_unit_nav):
+def _positive_unit_log(unit_nav, opening_unit_nav, gross):
+    # The log difference remains representable at both ends of the quotient's range.
+    return math.log(gross) if 0 < gross < math.inf else math.log(unit_nav) - math.log(opening_unit_nav)
+
+
+def _terminal_interval(units, unit_nav, opening_unit_nav, observed, index, reason):
     gross = unit_nav / opening_unit_nav
-    # Positive finite NAVs can have a quotient below float64's smallest value.
-    return math.log(gross) if gross > 0 else math.log(unit_nav) - math.log(opening_unit_nav)
+    finite_simple = math.isfinite(gross)
+    positive_nav = unit_nav > 0
+    return UnitInterval(
+        units, unit_nav, gross - 1 if finite_simple else None,
+        _positive_unit_log(unit_nav, opening_unit_nav, gross) if positive_nav else None,
+        None if positive_nav else "NONPOSITIVE_GROSS_RETURN",
+        tuple(observed), index, reason,
+        simple_reason=None if finite_simple else "UNITIZATION_NUMERIC_OVERFLOW",
+    )
+
+
+def _boundary_unit_nav(equity, units):
+    nav = equity / units
+    if not math.isfinite(nav) or equity > 0 and nav <= 0:
+        raise ValueError("UNITIZATION_NUMERIC_DOMAIN")
+    return nav
 
 
 def exact_interval(units, opening_unit_nav, closing_equity, boundaries):
@@ -87,29 +107,26 @@ denominator. Further intervals require an explicit recapitalization segment.
             raise ValueError("NONFINITE_FLOW_BOUNDARY")
         if not boundary.investment_event and not math.isclose(post, pre + flow, rel_tol=1e-12, abs_tol=0.):
             raise ValueError("FLOW_VALUATION_RECONCILIATION_FAILED")
-        unit_nav = pre / units
-        if not math.isfinite(unit_nav) or pre > 0 and unit_nav <= 0:
-            raise ValueError("UNITIZATION_NUMERIC_DOMAIN")
+        unit_nav = _boundary_unit_nav(pre, units)
         if pre <= 0:
             observed.append((unit_nav, None))
-            return UnitInterval(units, unit_nav, unit_nav/opening_unit_nav-1, None,
-                "NONPOSITIVE_GROSS_RETURN", tuple(observed), index, "NONPOSITIVE_FLOW_BOUNDARY_REQUIRES_NEW_SEGMENT")
+            return _terminal_interval(units, unit_nav, opening_unit_nav, observed, index,
+                                      "NONPOSITIVE_FLOW_BOUNDARY_REQUIRES_NEW_SEGMENT")
         if boundary.investment_event:
-            post_nav = post / units
+            post_nav = _boundary_unit_nav(post, units)
             observed.append((unit_nav, post_nav))
             if post <= 0:
-                return UnitInterval(units, post_nav, post_nav/opening_unit_nav-1, None,
-                    "NONPOSITIVE_GROSS_RETURN", tuple(observed), index, "NONPOSITIVE_FLOW_BOUNDARY_REQUIRES_NEW_SEGMENT")
+                return _terminal_interval(units, post_nav, opening_unit_nav, observed, index,
+                                          "NONPOSITIVE_FLOW_BOUNDARY_REQUIRES_NEW_SEGMENT")
             continue
         if post <= 0:
             observed.append((unit_nav, None))
-            return UnitInterval(units, unit_nav, unit_nav/opening_unit_nav-1,
-                _positive_unit_log(unit_nav, opening_unit_nav), None, tuple(observed), index,
-                "FULL_REDEMPTION_SCOPE_END_REQUIRED" if post == 0 else "INVALID_REDEMPTION_CAPITAL")
+            reason = "FULL_REDEMPTION_SCOPE_END_REQUIRED" if post == 0 else "INVALID_REDEMPTION_CAPITAL"
+            return _terminal_interval(units, unit_nav, opening_unit_nav, observed, index, reason)
         units += flow / unit_nav
         if not math.isfinite(units) or units <= 0:
             raise ValueError("INVALID_UNIT_COUNT")
-        observed.append((unit_nav, post / units))
+        observed.append((unit_nav, _boundary_unit_nav(post, units)))
     unit_nav = closing_equity / units
     if closing_equity > 0 and unit_nav <= 0:
         raise ValueError("UNITIZATION_NUMERIC_DOMAIN")
@@ -117,7 +134,7 @@ denominator. Further intervals require an explicit recapitalization segment.
     simple = gross - 1
     if not all(math.isfinite(v) for v in (unit_nav, gross, simple)):
         raise ValueError("UNITIZATION_NUMERIC_OVERFLOW")
-    return UnitInterval(units, unit_nav, simple, _positive_unit_log(unit_nav, opening_unit_nav) if unit_nav > 0 else None,
+    return UnitInterval(units, unit_nav, simple, _positive_unit_log(unit_nav, opening_unit_nav, gross) if unit_nav > 0 else None,
                         None if unit_nav > 0 else "NONPOSITIVE_GROSS_RETURN", tuple(observed))
 
 

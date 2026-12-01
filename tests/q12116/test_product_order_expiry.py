@@ -1,8 +1,10 @@
 """Retire a recorded owner's working orders in the native product expiry transaction."""
+import builtins
 from dataclasses import replace
 
 import pytest
 
+from quantbt.core.financial_replay import native_financial_module
 from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
 from quantbt.core.financial_stream_binding import FinancialInputClockV2
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
@@ -109,6 +111,28 @@ def test_ordinary_expiry_keeps_recorded_legacy_hold_policy():
     result = _run(request, plan)
     assert _balances(result)[0, 1] == (70, 20, 11, 0)
     assert result.native.order_execution.order_quantities.reshape(-1, 8)[0, 4] == 2
+
+
+@pytest.mark.parametrize("cross", [False, True], ids=["isolated", "pooled-cross"])
+@pytest.mark.parametrize("omit_bundle", [False, True], ids=["missing-risk-plan", "missing-order-bundle"])
+def test_bare_expiry_requires_recorded_authority_before_native_import(monkeypatch, cross, omit_bundle):
+    request, _ = expiry_request(21, cross=cross)
+    bare = request.financial
+    orders = None if omit_bundle else replace(bare.order_bundle, risk_observation_plan=None)
+    incomplete = replace(bare, order_bundle=orders)
+    import_module = builtins.__import__
+
+    def forbid_native(name, *args, **kwargs):
+        if name == "_quantbt_native":
+            pytest.fail("expiry authority must be checked before loading the native module")
+        return import_module(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", forbid_native)
+    error = ("cross gross order margin requires live V2 ordinary or depth orders"
+             if cross and not omit_bundle else
+             "product expiry retirement requires recorded gross order risk authority")
+    with pytest.raises(ValueError, match=error):
+        native_financial_module(incomplete)
 
 
 @pytest.mark.parametrize("cross", [False, True], ids=["isolated", "pooled-cross"])

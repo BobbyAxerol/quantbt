@@ -1,0 +1,5054 @@
+{
+  "schema": "quantbt.ri.phase12.review_register.v1",
+  "status": "LOCAL_REVIEW_REGISTER_EXTERNAL_GATES_OPEN",
+  "authority": {
+    "ri": "5d06020bdf3df6656f0b25faa8486b41533204bd",
+    "q121": "ea141a80fc3906268b35084b45275d97a9b8cd6f",
+    "candidate": "084eda9790557daa77526ec9929cbad45c09fd6f",
+    "tree": "be9db3945a09b6f028b378401e4f030a437c9513",
+    "wheel_and_sdist": {
+      "wheel": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-009/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "689d5897d5040fa6488d571b03ff0a0605e24f91c9daab91441a005b801b239e"
+      },
+      "sdist": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-009/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "08630ef80cd1eec5a4c8197d363294b4724ac13f581f6731538fa803703a22f6"
+      },
+      "sdist-wheel": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-009/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "689d5897d5040fa6488d571b03ff0a0605e24f91c9daab91441a005b801b239e"
+      }
+    },
+    "exact_native_wheel": {
+      "path": ".maturin/q121-16-8/attempt-002/physical-action-borrowed-spot-reduction-76/native36/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl",
+      "sha256": "0ef72e97a2f10f1b9a63acc360a97b44ad4eb9c86799ade662fef651c954354d"
+    },
+    "source_regressions_per_consumer": 204,
+    "scope": "Original /79 tests with exact /80 package equivalence"
+  },
+  "coverage": {
+    "requirements": 216,
+    "delivery_checks": 29,
+    "evidence_receipts": 76,
+    "exact_pointers": 162,
+    "scoped": 210,
+    "not_established": [
+      "ALC-05",
+      "INT-02",
+      "INT-09",
+      "TAG-08",
+      "V11-01",
+      "V11-16"
+    ],
+    "dual_scope_and_full_gate_open": [
+      "ACC-03",
+      "FWD-04",
+      "V11-27",
+      "V11-28",
+      "V11-30"
+    ]
+  },
+  "requirements": {
+    "CLK-01": {
+      "guide_line": 1693,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-02"
+      ],
+      "remaining": {
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence."
+      },
+      "evidence_ids": [
+        "ri-02-quick-report:0",
+        "two-axis-checkpoint"
+      ]
+    },
+    "CLK-02": {
+      "guide_line": 1694,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-02"
+      ],
+      "remaining": {
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence."
+      },
+      "evidence_ids": [
+        "two-axis-checkpoint"
+      ]
+    },
+    "CLK-03": {
+      "guide_line": 1695,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-02"
+      ],
+      "remaining": {
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence."
+      },
+      "evidence_ids": [
+        "ri-02-quick-report:0",
+        "transition",
+        "two-axis-checkpoint"
+      ]
+    },
+    "CLK-04": {
+      "guide_line": 1696,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-02"
+      ],
+      "remaining": {
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence."
+      },
+      "evidence_ids": [
+        "ri-02-quick-report:1"
+      ]
+    },
+    "CLK-05": {
+      "guide_line": 1697,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-02",
+        "RI-03"
+      ],
+      "remaining": {
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open."
+      },
+      "evidence_ids": [
+        "ri-02-quick-report:0",
+        "ri-03-quick-report:1",
+        "mode4-application",
+        "two-axis-checkpoint"
+      ]
+    },
+    "CLK-06": {
+      "guide_line": 1698,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-02",
+        "RI-04"
+      ],
+      "remaining": {
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
+      },
+      "evidence_ids": [
+        "quick-canonical-flow-fx"
+      ]
+    },
+    "CLK-07": {
+      "guide_line": 1699,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-03"
+      ],
+      "remaining": {
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open."
+      },
+      "evidence_ids": [
+        "ri-02-quick-report:0",
+        "ri-03-quick-report:0",
+        "two-axis-checkpoint"
+      ]
+    },
+    "CLK-08": {
+      "guide_line": 1700,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-02",
+        "RI-04"
+      ],
+      "remaining": {
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
+      },
+      "evidence_ids": [
+        "ri-02-quick-report:1",
+        "ri-04-quick-report:0"
+      ]
+    },
+    "TAG-01": {
+      "guide_line": 1701,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-03"
+      ],
+      "remaining": {
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open."
+      },
+      "evidence_ids": [
+        "two-axis-checkpoint",
+        "follow-on-provider-vintages"
+      ]
+    },
+    "TAG-02": {
+      "guide_line": 1702,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-03"
+      ],
+      "remaining": {
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open."
+      },
+      "evidence_ids": [
+        "ri-03-quick-report:0"
+      ]
+    },
+    "TAG-03": {
+      "guide_line": 1703,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-03"
+      ],
+      "remaining": {
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open."
+      },
+      "evidence_ids": [
+        "ri-03-quick-report:0"
+      ]
+    },
+    "TAG-04": {
+      "guide_line": 1704,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-03"
+      ],
+      "remaining": {
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open."
+      },
+      "evidence_ids": [
+        "follow-on-provider-vintages"
+      ]
+    },
+    "TAG-05": {
+      "guide_line": 1705,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-03"
+      ],
+      "remaining": {
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open."
+      },
+      "evidence_ids": [
+        "two-axis-checkpoint"
+      ]
+    },
+    "TAG-06": {
+      "guide_line": 1706,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-03"
+      ],
+      "remaining": {
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open."
+      },
+      "evidence_ids": [
+        "two-axis-checkpoint"
+      ]
+    },
+    "TAG-07": {
+      "guide_line": 1707,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-03"
+      ],
+      "remaining": {
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open."
+      },
+      "evidence_ids": [
+        "follow-on-provider-vintages"
+      ]
+    },
+    "TAG-08": {
+      "guide_line": 1708,
+      "guide_fragment": "s12",
+      "scope_class": "OPTIONAL_RESEARCH",
+      "ri_conformance": "NOT_ESTABLISHED",
+      "full_gate_status": "OPEN_NO_QUALIFIED_RECEIPT",
+      "owner_tracks": [
+        "RI-03"
+      ],
+      "remaining": {
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open."
+      },
+      "evidence_ids": []
+    },
+    "TAG-09": {
+      "guide_line": 1709,
+      "guide_fragment": "s12",
+      "scope_class": "PROFILE_GATED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-03"
+      ],
+      "remaining": {
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open."
+      },
+      "evidence_ids": [
+        "follow-on-provider-vintages"
+      ]
+    },
+    "TAG-10": {
+      "guide_line": 1710,
+      "guide_fragment": "s12",
+      "scope_class": "PROFILE_GATED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-03",
+        "RI-07"
+      ],
+      "remaining": {
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+      },
+      "evidence_ids": [
+        "full-closure-p03-forecast"
+      ]
+    },
+    "MET-01": {
+      "guide_line": 1711,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-04"
+      ],
+      "remaining": {
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
+      },
+      "evidence_ids": [
+        "ri-04-quick-report:0",
+        "quick-canonical-flow-fx"
+      ]
+    },
+    "MET-02": {
+      "guide_line": 1712,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-04"
+      ],
+      "remaining": {
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
+      },
+      "evidence_ids": [
+        "full-closure-p04-flow-fx"
+      ]
+    },
+    "MET-03": {
+      "guide_line": 1713,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-04"
+      ],
+      "remaining": {
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
+      },
+      "evidence_ids": [
+        "quick-canonical-flow-fx"
+      ]
+    },
+    "MET-04": {
+      "guide_line": 1714,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-04"
+      ],
+      "remaining": {
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
+      },
+      "evidence_ids": [
+        "ri-04-quick-report:0",
+        "transition"
+      ]
+    },
+    "MET-05": {
+      "guide_line": 1715,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-04",
+        "RI-09"
+      ],
+      "remaining": {
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
+      },
+      "evidence_ids": [
+        "ri-04-quick-report:0"
+      ]
+    },
+    "MET-06": {
+      "guide_line": 1716,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-04"
+      ],
+      "remaining": {
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
+      },
+      "evidence_ids": [
+        "follow-on-conditional-risk"
+      ]
+    },
+    "MET-07": {
+      "guide_line": 1717,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-04"
+      ],
+      "remaining": {
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
+      },
+      "evidence_ids": [
+        "follow-on-conditional-risk"
+      ]
+    },
+    "MET-08": {
+      "guide_line": 1718,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-04",
+        "RI-09"
+      ],
+      "remaining": {
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
+      },
+      "evidence_ids": [
+        "follow-on-conditional-risk"
+      ]
+    },
+    "MET-09": {
+      "guide_line": 1719,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-04",
+        "RI-05"
+      ],
+      "remaining": {
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+      },
+      "evidence_ids": [
+        "follow-on-conditional-risk"
+      ]
+    },
+    "MET-10": {
+      "guide_line": 1720,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-04"
+      ],
+      "remaining": {
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
+      },
+      "evidence_ids": [
+        "native-capture",
+        "transition",
+        "funded-linear-settlement",
+        "q121-78-imported-reporting-debt",
+        "q121-79-imported-foreign-debt"
+      ]
+    },
+    "MET-11": {
+      "guide_line": 1721,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-04"
+      ],
+      "remaining": {
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
+      },
+      "evidence_ids": [
+        "ri-02-quick-report:3",
+        "ri-04-quick-report:1",
+        "forced-closeout-positive-and-negative"
+      ]
+    },
+    "MET-12": {
+      "guide_line": 1722,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-04",
+        "RI-05"
+      ],
+      "remaining": {
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+      },
+      "evidence_ids": [
+        "transition"
+      ]
+    },
+    "MEC-01": {
+      "guide_line": 1723,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-05"
+      ],
+      "remaining": {
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+      },
+      "evidence_ids": [
+        "ri-05-evidence-report:0"
+      ]
+    },
+    "MEC-02": {
+      "guide_line": 1724,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-05"
+      ],
+      "remaining": {
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+      },
+      "evidence_ids": [
+        "ri-05-evidence-report:0",
+        "research-mechanism",
+        "native-capture",
+        "transition",
+        "prior-opportunity-transition-and-partial"
+      ]
+    },
+    "MEC-03": {
+      "guide_line": 1725,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-05"
+      ],
+      "remaining": {
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+      },
+      "evidence_ids": [
+        "ri-05-evidence-report:0",
+        "research-mechanism",
+        "native-capture",
+        "transition",
+        "follow-on-exposure-reference"
+      ]
+    },
+    "MEC-04": {
+      "guide_line": 1726,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-05"
+      ],
+      "remaining": {
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+      },
+      "evidence_ids": [
+        "ri-05-evidence-report:0",
+        "research-mechanism"
+      ]
+    },
+    "MEC-05": {
+      "guide_line": 1727,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-05"
+      ],
+      "remaining": {
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+      },
+      "evidence_ids": [
+        "follow-on-exposure-reference"
+      ]
+    },
+    "MEC-06": {
+      "guide_line": 1728,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-05"
+      ],
+      "remaining": {
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+      },
+      "evidence_ids": [
+        "transition",
+        "prior-opportunity-transition-and-partial"
+      ]
+    },
+    "MEC-07": {
+      "guide_line": 1729,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-05"
+      ],
+      "remaining": {
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+      },
+      "evidence_ids": [
+        "transition"
+      ]
+    },
+    "MEC-08": {
+      "guide_line": 1730,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-05"
+      ],
+      "remaining": {
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+      },
+      "evidence_ids": [
+        "ri-05-evidence-report:0",
+        "research-mechanism"
+      ]
+    },
+    "PAR-01": {
+      "guide_line": 1731,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-06"
+      ],
+      "remaining": {
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open."
+      },
+      "evidence_ids": [
+        "original-mode5-common-bank-geometry"
+      ]
+    },
+    "PAR-02": {
+      "guide_line": 1732,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-06"
+      ],
+      "remaining": {
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open."
+      },
+      "evidence_ids": [
+        "research-panel",
+        "original-mode5-common-bank-geometry"
+      ]
+    },
+    "PAR-03": {
+      "guide_line": 1733,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-06"
+      ],
+      "remaining": {
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open."
+      },
+      "evidence_ids": [
+        "ri-06-evidence-report:0",
+        "research-panel",
+        "native-capture",
+        "reset-panel",
+        "public-mode5-reset",
+        "public-mode5-continuous"
+      ]
+    },
+    "PAR-04": {
+      "guide_line": 1734,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-06"
+      ],
+      "remaining": {
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open."
+      },
+      "evidence_ids": [
+        "original-mode5-common-bank-geometry",
+        "follow-on-geometry-robustness"
+      ]
+    },
+    "PAR-05": {
+      "guide_line": 1735,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-06"
+      ],
+      "remaining": {
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open."
+      },
+      "evidence_ids": [
+        "ri-06-evidence-report:0",
+        "research-panel",
+        "native-capture"
+      ]
+    },
+    "PAR-06": {
+      "guide_line": 1736,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-06"
+      ],
+      "remaining": {
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open."
+      },
+      "evidence_ids": [
+        "ri-06-evidence-report:0",
+        "follow-on-geometry-robustness"
+      ]
+    },
+    "PAR-07": {
+      "guide_line": 1737,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-06"
+      ],
+      "remaining": {
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open."
+      },
+      "evidence_ids": [
+        "follow-on-geometry-robustness"
+      ]
+    },
+    "PAR-08": {
+      "guide_line": 1738,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-06"
+      ],
+      "remaining": {
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open."
+      },
+      "evidence_ids": [
+        "follow-on-geometry-robustness"
+      ]
+    },
+    "PAR-09": {
+      "guide_line": 1739,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-06"
+      ],
+      "remaining": {
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open."
+      },
+      "evidence_ids": [
+        "follow-on-geometry-robustness"
+      ]
+    },
+    "PAR-10": {
+      "guide_line": 1740,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-06"
+      ],
+      "remaining": {
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open."
+      },
+      "evidence_ids": [
+        "follow-on-geometry-robustness"
+      ]
+    },
+    "PAR-11": {
+      "guide_line": 1741,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-06"
+      ],
+      "remaining": {
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open."
+      },
+      "evidence_ids": [
+        "follow-on-geometry-robustness"
+      ]
+    },
+    "PAR-12": {
+      "guide_line": 1742,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-06"
+      ],
+      "remaining": {
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open."
+      },
+      "evidence_ids": [
+        "ri-06-evidence-report:0",
+        "research-panel",
+        "reset-panel",
+        "public-mode5-reset",
+        "public-mode5-continuous"
+      ]
+    },
+    "FWD-01": {
+      "guide_line": 1743,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-07"
+      ],
+      "remaining": {
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+      },
+      "evidence_ids": [
+        "mode4-pair"
+      ]
+    },
+    "FWD-02": {
+      "guide_line": 1744,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-07"
+      ],
+      "remaining": {
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+      },
+      "evidence_ids": [
+        "follow-on-response-representation"
+      ]
+    },
+    "FWD-03": {
+      "guide_line": 1745,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-07",
+        "RI-08"
+      ],
+      "remaining": {
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
+      },
+      "evidence_ids": [
+        "ri-07-evidence-report:0",
+        "research-forward",
+        "observer",
+        "confirmation-engineering"
+      ]
+    },
+    "FWD-04": {
+      "guide_line": 1746,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "OPEN_NO_QUALIFIED_RECEIPT",
+      "owner_tracks": [
+        "RI-07"
+      ],
+      "remaining": {
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+      },
+      "evidence_ids": [
+        "local-closure-4x5-installed",
+        "full-closure-p06-crossfit"
+      ]
+    },
+    "FWD-05": {
+      "guide_line": 1747,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-07"
+      ],
+      "remaining": {
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+      },
+      "evidence_ids": [
+        "ri-07-evidence-report:0",
+        "research-forward"
+      ]
+    },
+    "FWD-06": {
+      "guide_line": 1748,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-07"
+      ],
+      "remaining": {
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+      },
+      "evidence_ids": [
+        "mode4-pair",
+        "mode4-application"
+      ]
+    },
+    "FWD-07": {
+      "guide_line": 1749,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-07"
+      ],
+      "remaining": {
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+      },
+      "evidence_ids": [
+        "next-local-reactive-migration"
+      ]
+    },
+    "FWD-08": {
+      "guide_line": 1750,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-07",
+        "RI-08"
+      ],
+      "remaining": {
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
+      },
+      "evidence_ids": [
+        "ri-07-evidence-report:0",
+        "mode4-application",
+        "forward-final-owner-pair"
+      ]
+    },
+    "FWD-09": {
+      "guide_line": 1751,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-07"
+      ],
+      "remaining": {
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+      },
+      "evidence_ids": [
+        "ri-07-evidence-report:0",
+        "research-forward"
+      ]
+    },
+    "FWD-10": {
+      "guide_line": 1752,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-07",
+        "RI-08"
+      ],
+      "remaining": {
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
+      },
+      "evidence_ids": [
+        "mode4-pair",
+        "mode4-application"
+      ]
+    },
+    "FWD-11": {
+      "guide_line": 1753,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-07"
+      ],
+      "remaining": {
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+      },
+      "evidence_ids": [
+        "mode4-pair",
+        "confirmation-engineering",
+        "current-controls"
+      ]
+    },
+    "FWD-12": {
+      "guide_line": 1754,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-07",
+        "RI-08"
+      ],
+      "remaining": {
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
+      },
+      "evidence_ids": [
+        "ri-07-evidence-report:0",
+        "research-forward",
+        "confirmation-engineering",
+        "current-controls",
+        "forward-final-owner-pair"
+      ]
+    },
+    "WFO-01": {
+      "guide_line": 1755,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-08"
+      ],
+      "remaining": {
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
+      },
+      "evidence_ids": [
+        "observer",
+        "mode4-pair",
+        "mode4-application"
+      ]
+    },
+    "WFO-02": {
+      "guide_line": 1756,
+      "guide_fragment": "s12",
+      "scope_class": "REUSE_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-08"
+      ],
+      "remaining": {
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
+      },
+      "evidence_ids": [
+        "mode5-inventory",
+        "next-local-reactive-migration"
+      ]
+    },
+    "WFO-03": {
+      "guide_line": 1757,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-08"
+      ],
+      "remaining": {
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
+      },
+      "evidence_ids": [
+        "mode4-pair",
+        "mode4-application",
+        "forward-final-owner-pair"
+      ]
+    },
+    "WFO-04": {
+      "guide_line": 1758,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-08"
+      ],
+      "remaining": {
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
+      },
+      "evidence_ids": [
+        "mode5-inventory",
+        "public-mode5-reset",
+        "public-mode5-continuous"
+      ]
+    },
+    "WFO-05": {
+      "guide_line": 1759,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-08"
+      ],
+      "remaining": {
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
+      },
+      "evidence_ids": [
+        "next-local-reactive-migration"
+      ]
+    },
+    "WFO-06": {
+      "guide_line": 1760,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-08"
+      ],
+      "remaining": {
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
+      },
+      "evidence_ids": [
+        "mode5-inventory",
+        "mode4-pair"
+      ]
+    },
+    "WFO-07": {
+      "guide_line": 1761,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-08"
+      ],
+      "remaining": {
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
+      },
+      "evidence_ids": [
+        "mode4-pair",
+        "native-capture",
+        "reset-panel",
+        "public-mode5-reset",
+        "public-mode5-continuous"
+      ]
+    },
+    "WFO-08": {
+      "guide_line": 1762,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-08"
+      ],
+      "remaining": {
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
+      },
+      "evidence_ids": [
+        "mode4-pair",
+        "mode4-application",
+        "confirmation-engineering",
+        "forward-final-owner-pair"
+      ]
+    },
+    "APX-01": {
+      "guide_line": 1763,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-09"
+      ],
+      "remaining": {
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
+      },
+      "evidence_ids": [
+        "apf-screen"
+      ]
+    },
+    "APX-02": {
+      "guide_line": 1764,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-09"
+      ],
+      "remaining": {
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
+      },
+      "evidence_ids": [
+        "apf-screen",
+        "follow-on-apf-cohort-audit"
+      ]
+    },
+    "APX-03": {
+      "guide_line": 1765,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-09"
+      ],
+      "remaining": {
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
+      },
+      "evidence_ids": [
+        "apf-screen",
+        "follow-on-apf-cohort-audit"
+      ]
+    },
+    "APX-04": {
+      "guide_line": 1766,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-09",
+        "RI-10"
+      ],
+      "remaining": {
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open.",
+        "RI-10": "Matched slot replay and original resource feedback remain open."
+      },
+      "evidence_ids": [
+        "apf-screen",
+        "apf-multi-size"
+      ]
+    },
+    "APX-05": {
+      "guide_line": 1767,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-09"
+      ],
+      "remaining": {
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
+      },
+      "evidence_ids": [
+        "apf-screen",
+        "follow-on-apf-cohort-audit"
+      ]
+    },
+    "APX-06": {
+      "guide_line": 1768,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-09"
+      ],
+      "remaining": {
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
+      },
+      "evidence_ids": [
+        "apf-screen",
+        "follow-on-apf-cohort-audit"
+      ]
+    },
+    "APX-07": {
+      "guide_line": 1769,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-09"
+      ],
+      "remaining": {
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
+      },
+      "evidence_ids": [
+        "apf-screen",
+        "apf-package",
+        "apf-multi-size"
+      ]
+    },
+    "APX-08": {
+      "guide_line": 1770,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-09"
+      ],
+      "remaining": {
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
+      },
+      "evidence_ids": [
+        "full-closure-p07-resources"
+      ]
+    },
+    "RSK-01": {
+      "guide_line": 1771,
+      "guide_fragment": "s12",
+      "scope_class": "REUSE_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-09"
+      ],
+      "remaining": {
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
+      },
+      "evidence_ids": [
+        "risk-inventory",
+        "next-local-risk-and-slot-controls"
+      ]
+    },
+    "RSK-02": {
+      "guide_line": 1772,
+      "guide_fragment": "s12",
+      "scope_class": "REUSE_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-09"
+      ],
+      "remaining": {
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
+      },
+      "evidence_ids": [
+        "risk-inventory",
+        "sampled-native-risk-lifetimes"
+      ]
+    },
+    "RSK-03": {
+      "guide_line": 1773,
+      "guide_fragment": "s12",
+      "scope_class": "PROFILE_GATED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-09"
+      ],
+      "remaining": {
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
+      },
+      "evidence_ids": [
+        "next-local-risk-and-slot-controls"
+      ]
+    },
+    "RSK-04": {
+      "guide_line": 1774,
+      "guide_fragment": "s12",
+      "scope_class": "PROFILE_GATED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-09"
+      ],
+      "remaining": {
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
+      },
+      "evidence_ids": [
+        "next-local-risk-and-slot-controls"
+      ]
+    },
+    "ALC-01": {
+      "guide_line": 1775,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-10"
+      ],
+      "remaining": {
+        "RI-10": "Matched slot replay and original resource feedback remain open."
+      },
+      "evidence_ids": [
+        "apf-allocation"
+      ]
+    },
+    "ALC-02": {
+      "guide_line": 1776,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-10"
+      ],
+      "remaining": {
+        "RI-10": "Matched slot replay and original resource feedback remain open."
+      },
+      "evidence_ids": [
+        "apf-allocation"
+      ]
+    },
+    "ALC-03": {
+      "guide_line": 1777,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-10"
+      ],
+      "remaining": {
+        "RI-10": "Matched slot replay and original resource feedback remain open."
+      },
+      "evidence_ids": [
+        "apf-allocation"
+      ]
+    },
+    "ALC-04": {
+      "guide_line": 1778,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-10"
+      ],
+      "remaining": {
+        "RI-10": "Matched slot replay and original resource feedback remain open."
+      },
+      "evidence_ids": [
+        "apf-allocation"
+      ]
+    },
+    "ALC-05": {
+      "guide_line": 1779,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "NOT_ESTABLISHED",
+      "full_gate_status": "OPEN_NO_QUALIFIED_RECEIPT",
+      "owner_tracks": [
+        "RI-10"
+      ],
+      "remaining": {
+        "RI-10": "Matched slot replay and original resource feedback remain open."
+      },
+      "evidence_ids": []
+    },
+    "ALC-06": {
+      "guide_line": 1780,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-10"
+      ],
+      "remaining": {
+        "RI-10": "Matched slot replay and original resource feedback remain open."
+      },
+      "evidence_ids": [
+        "next-local-risk-and-slot-controls"
+      ]
+    },
+    "ALC-07": {
+      "guide_line": 1781,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-10"
+      ],
+      "remaining": {
+        "RI-10": "Matched slot replay and original resource feedback remain open."
+      },
+      "evidence_ids": [
+        "next-local-risk-and-slot-controls"
+      ]
+    },
+    "ALC-08": {
+      "guide_line": 1782,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-10"
+      ],
+      "remaining": {
+        "RI-10": "Matched slot replay and original resource feedback remain open."
+      },
+      "evidence_ids": [
+        "apf-allocation"
+      ]
+    },
+    "VIZ-01": {
+      "guide_line": 1783,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-11"
+      ],
+      "remaining": {
+        "RI-11": "Broader report/render presets, plots and application coverage remain open."
+      },
+      "evidence_ids": [
+        "quick-headless",
+        "apf-research-headless"
+      ]
+    },
+    "VIZ-02": {
+      "guide_line": 1784,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-11"
+      ],
+      "remaining": {
+        "RI-11": "Broader report/render presets, plots and application coverage remain open."
+      },
+      "evidence_ids": [
+        "apf-research-headless"
+      ]
+    },
+    "VIZ-03": {
+      "guide_line": 1785,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-11"
+      ],
+      "remaining": {
+        "RI-11": "Broader report/render presets, plots and application coverage remain open."
+      },
+      "evidence_ids": [
+        "quick-headless"
+      ]
+    },
+    "VIZ-04": {
+      "guide_line": 1786,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-11"
+      ],
+      "remaining": {
+        "RI-11": "Broader report/render presets, plots and application coverage remain open."
+      },
+      "evidence_ids": [
+        "quick-headless"
+      ]
+    },
+    "VIZ-05": {
+      "guide_line": 1787,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-11"
+      ],
+      "remaining": {
+        "RI-11": "Broader report/render presets, plots and application coverage remain open."
+      },
+      "evidence_ids": [
+        "quick-headless",
+        "apf-research-headless"
+      ]
+    },
+    "VIZ-06": {
+      "guide_line": 1788,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-11"
+      ],
+      "remaining": {
+        "RI-11": "Broader report/render presets, plots and application coverage remain open."
+      },
+      "evidence_ids": [
+        "ri-11-quick-report:2",
+        "quick-headless",
+        "apf-research-headless"
+      ]
+    },
+    "INT-01": {
+      "guide_line": 1789,
+      "guide_fragment": "s12",
+      "scope_class": "REUSE_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-01",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-01": "Wider claim requires current owner/candidate linkage at RI-12.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "baseline",
+        "follow-on-differential-local-qualification"
+      ]
+    },
+    "INT-02": {
+      "guide_line": 1790,
+      "guide_fragment": "s12",
+      "scope_class": "REUSE_REQUIRED",
+      "ri_conformance": "NOT_ESTABLISHED",
+      "full_gate_status": "UPSTREAM_OR_BASELINE_ONLY",
+      "owner_tracks": [
+        "RI-01",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-01": "Wider claim requires current owner/candidate linkage at RI-12.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "baseline"
+      ]
+    },
+    "INT-03": {
+      "guide_line": 1791,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-01",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-01": "Wider claim requires current owner/candidate linkage at RI-12.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "baseline",
+        "quick-package",
+        "research-package",
+        "apf-package",
+        "current-controls",
+        "follow-on-differential-local-qualification"
+      ]
+    },
+    "INT-04": {
+      "guide_line": 1792,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-02"
+      ],
+      "remaining": {
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence."
+      },
+      "evidence_ids": [
+        "next-local-original-economics"
+      ]
+    },
+    "INT-05": {
+      "guide_line": 1793,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-02"
+      ],
+      "remaining": {
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence."
+      },
+      "evidence_ids": [
+        "next-local-original-economics"
+      ]
+    },
+    "INT-06": {
+      "guide_line": 1794,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-02",
+        "RI-10"
+      ],
+      "remaining": {
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+        "RI-10": "Matched slot replay and original resource feedback remain open."
+      },
+      "evidence_ids": [
+        "next-local-original-economics"
+      ]
+    },
+    "INT-07": {
+      "guide_line": 1795,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-08",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "mode4-pair",
+        "mode4-application"
+      ]
+    },
+    "INT-08": {
+      "guide_line": 1796,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-08"
+      ],
+      "remaining": {
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
+      },
+      "evidence_ids": [
+        "mode5-inventory",
+        "mode4-pair",
+        "public-mode5-reset",
+        "public-mode5-continuous"
+      ]
+    },
+    "INT-09": {
+      "guide_line": 1797,
+      "guide_fragment": "s12",
+      "scope_class": "PROFILE_GATED",
+      "ri_conformance": "NOT_ESTABLISHED",
+      "full_gate_status": "OPEN_NO_QUALIFIED_RECEIPT",
+      "owner_tracks": [
+        "RI-10",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-10": "Matched slot replay and original resource feedback remain open.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": []
+    },
+    "INT-10": {
+      "guide_line": 1798,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-11",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-11": "Broader report/render presets, plots and application coverage remain open.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "ri-11-quick-report:0",
+        "quick-package",
+        "research-package",
+        "apf-package",
+        "current-controls",
+        "quick-headless",
+        "apf-research-headless",
+        "follow-on-dossier-publication"
+      ]
+    },
+    "ACC-01": {
+      "guide_line": 1799,
+      "guide_fragment": "s12",
+      "scope_class": "REUSE_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-01",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-01": "Wider claim requires current owner/candidate linkage at RI-12.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "baseline",
+        "follow-on-differential-local-qualification",
+        "next-local-acceptance-and-custody"
+      ]
+    },
+    "ACC-02": {
+      "guide_line": 1800,
+      "guide_fragment": "s12",
+      "scope_class": "REUSE_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-01",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-01": "Wider claim requires current owner/candidate linkage at RI-12.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "baseline",
+        "follow-on-differential-local-qualification",
+        "next-local-acceptance-and-custody"
+      ]
+    },
+    "ACC-03": {
+      "guide_line": 1801,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "OPEN_NO_QUALIFIED_RECEIPT",
+      "owner_tracks": [
+        "RI-02",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "local-closure-4x5-installed"
+      ]
+    },
+    "ACC-04": {
+      "guide_line": 1802,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-11",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-11": "Broader report/render presets, plots and application coverage remain open.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "ri-11-quick-report:1",
+        "quick-package",
+        "research-package",
+        "apf-package",
+        "current-controls",
+        "follow-on-dossier-publication"
+      ]
+    },
+    "ACC-05": {
+      "guide_line": 1803,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "research-package",
+        "apf-package",
+        "current-controls",
+        "follow-on-frozen-mode5-runtime"
+      ]
+    },
+    "ACC-06": {
+      "guide_line": 1804,
+      "guide_fragment": "s12",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "research-package",
+        "apf-package",
+        "confirmation-engineering",
+        "reset-panel",
+        "current-controls",
+        "public-mode5-reset",
+        "public-mode5-continuous",
+        "follow-on-differential-local-qualification",
+        "next-local-acceptance-and-custody"
+      ]
+    },
+    "V11-01": {
+      "guide_line": 2182,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "REUSE_REQUIRED",
+      "ri_conformance": "NOT_ESTABLISHED",
+      "full_gate_status": "UPSTREAM_OR_BASELINE_ONLY",
+      "owner_tracks": [
+        "RI-01",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-01": "Wider claim requires current owner/candidate linkage at RI-12.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "baseline"
+      ]
+    },
+    "V11-02": {
+      "guide_line": 2183,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "REUSE_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-01",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-01": "Wider claim requires current owner/candidate linkage at RI-12.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "baseline",
+        "next-local-six-family-usability"
+      ]
+    },
+    "V11-03": {
+      "guide_line": 2184,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-04",
+        "RI-05"
+      ],
+      "remaining": {
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+      },
+      "evidence_ids": [
+        "follow-on-exposure-reference"
+      ]
+    },
+    "V11-04": {
+      "guide_line": 2185,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-02",
+        "RI-05"
+      ],
+      "remaining": {
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+      },
+      "evidence_ids": [
+        "follow-on-exposure-reference"
+      ]
+    },
+    "V11-05": {
+      "guide_line": 2186,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-02",
+        "RI-04",
+        "RI-05"
+      ],
+      "remaining": {
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+      },
+      "evidence_ids": [
+        "follow-on-exposure-reference"
+      ]
+    },
+    "V11-06": {
+      "guide_line": 2187,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-02",
+        "RI-04"
+      ],
+      "remaining": {
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
+      },
+      "evidence_ids": [
+        "follow-on-exposure-reference"
+      ]
+    },
+    "V11-07": {
+      "guide_line": 2188,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-04",
+        "RI-05"
+      ],
+      "remaining": {
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+      },
+      "evidence_ids": [
+        "follow-on-conditional-risk"
+      ]
+    },
+    "V11-08": {
+      "guide_line": 2189,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-04",
+        "RI-05"
+      ],
+      "remaining": {
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+      },
+      "evidence_ids": [
+        "follow-on-conditional-risk"
+      ]
+    },
+    "V11-09": {
+      "guide_line": 2190,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-03",
+        "RI-04"
+      ],
+      "remaining": {
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
+      },
+      "evidence_ids": [
+        "two-axis-checkpoint",
+        "follow-on-conditional-risk"
+      ]
+    },
+    "V11-10": {
+      "guide_line": 2191,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-03",
+        "RI-04"
+      ],
+      "remaining": {
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
+      },
+      "evidence_ids": [
+        "follow-on-conditional-risk"
+      ]
+    },
+    "V11-11": {
+      "guide_line": 2192,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-03",
+        "RI-04",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "follow-on-conditional-risk"
+      ]
+    },
+    "V11-12": {
+      "guide_line": 2193,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-05"
+      ],
+      "remaining": {
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+      },
+      "evidence_ids": [
+        "next-local-recovery-cohorts"
+      ]
+    },
+    "V11-13": {
+      "guide_line": 2194,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-05"
+      ],
+      "remaining": {
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+      },
+      "evidence_ids": [
+        "next-local-recovery-cohorts"
+      ]
+    },
+    "V11-14": {
+      "guide_line": 2195,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-05",
+        "RI-10"
+      ],
+      "remaining": {
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
+        "RI-10": "Matched slot replay and original resource feedback remain open."
+      },
+      "evidence_ids": [
+        "next-local-opportunity-lineage"
+      ]
+    },
+    "V11-15": {
+      "guide_line": 2196,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-05"
+      ],
+      "remaining": {
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+      },
+      "evidence_ids": [
+        "next-local-opportunity-lineage"
+      ]
+    },
+    "V11-16": {
+      "guide_line": 2197,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "NOT_ESTABLISHED",
+      "full_gate_status": "OPEN_NO_QUALIFIED_RECEIPT",
+      "owner_tracks": [
+        "RI-05",
+        "RI-09"
+      ],
+      "remaining": {
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
+      },
+      "evidence_ids": []
+    },
+    "V11-17": {
+      "guide_line": 2198,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-05",
+        "RI-07"
+      ],
+      "remaining": {
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+      },
+      "evidence_ids": [
+        "full-closure-p05-transition-cost"
+      ]
+    },
+    "V11-18": {
+      "guide_line": 2199,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-05",
+        "RI-10"
+      ],
+      "remaining": {
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
+        "RI-10": "Matched slot replay and original resource feedback remain open."
+      },
+      "evidence_ids": [
+        "next-local-reactive-migration"
+      ]
+    },
+    "V11-19": {
+      "guide_line": 2200,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-06"
+      ],
+      "remaining": {
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open."
+      },
+      "evidence_ids": [
+        "original-mode5-common-bank-geometry"
+      ]
+    },
+    "V11-20": {
+      "guide_line": 2201,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-06"
+      ],
+      "remaining": {
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open."
+      },
+      "evidence_ids": [
+        "original-mode5-common-bank-geometry"
+      ]
+    },
+    "V11-21": {
+      "guide_line": 2202,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-06",
+        "RI-07"
+      ],
+      "remaining": {
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open.",
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+      },
+      "evidence_ids": [
+        "follow-on-geometry-robustness"
+      ]
+    },
+    "V11-22": {
+      "guide_line": 2203,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-06"
+      ],
+      "remaining": {
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open."
+      },
+      "evidence_ids": [
+        "follow-on-geometry-robustness"
+      ]
+    },
+    "V11-23": {
+      "guide_line": 2204,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-06"
+      ],
+      "remaining": {
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open."
+      },
+      "evidence_ids": [
+        "follow-on-geometry-robustness"
+      ]
+    },
+    "V11-24": {
+      "guide_line": 2205,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-07",
+        "RI-08"
+      ],
+      "remaining": {
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
+      },
+      "evidence_ids": [
+        "ri-07-evidence-report:0"
+      ]
+    },
+    "V11-25": {
+      "guide_line": 2206,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-07",
+        "RI-08"
+      ],
+      "remaining": {
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
+      },
+      "evidence_ids": [
+        "ri-07-evidence-report:0"
+      ]
+    },
+    "V11-26": {
+      "guide_line": 2207,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-07",
+        "RI-08",
+        "RI-10"
+      ],
+      "remaining": {
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open.",
+        "RI-10": "Matched slot replay and original resource feedback remain open."
+      },
+      "evidence_ids": [
+        "next-local-reactive-migration"
+      ]
+    },
+    "V11-27": {
+      "guide_line": 2208,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "OPEN_NO_QUALIFIED_RECEIPT",
+      "owner_tracks": [
+        "RI-06",
+        "RI-07"
+      ],
+      "remaining": {
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open.",
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+      },
+      "evidence_ids": [
+        "local-closure-4x5-installed"
+      ]
+    },
+    "V11-28": {
+      "guide_line": 2209,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "OPEN_NO_QUALIFIED_RECEIPT",
+      "owner_tracks": [
+        "RI-07",
+        "RI-08"
+      ],
+      "remaining": {
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
+      },
+      "evidence_ids": [
+        "local-closure-4x5-installed"
+      ]
+    },
+    "V11-29": {
+      "guide_line": 2210,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-07",
+        "RI-08",
+        "RI-10"
+      ],
+      "remaining": {
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open.",
+        "RI-10": "Matched slot replay and original resource feedback remain open."
+      },
+      "evidence_ids": [
+        "next-local-reactive-migration"
+      ]
+    },
+    "V11-30": {
+      "guide_line": 2211,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "OPEN_NO_QUALIFIED_RECEIPT",
+      "owner_tracks": [
+        "RI-05",
+        "RI-07"
+      ],
+      "remaining": {
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+      },
+      "evidence_ids": [
+        "local-closure-4x5-installed"
+      ]
+    },
+    "V11-31": {
+      "guide_line": 2212,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-08",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "next-local-reactive-migration"
+      ]
+    },
+    "V11-32": {
+      "guide_line": 2213,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-09"
+      ],
+      "remaining": {
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
+      },
+      "evidence_ids": [
+        "follow-on-apf-cohort-audit"
+      ]
+    },
+    "V11-33": {
+      "guide_line": 2214,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-09"
+      ],
+      "remaining": {
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
+      },
+      "evidence_ids": [
+        "follow-on-apf-cohort-audit"
+      ]
+    },
+    "V11-34": {
+      "guide_line": 2215,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-09"
+      ],
+      "remaining": {
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
+      },
+      "evidence_ids": [
+        "follow-on-apf-cohort-audit"
+      ]
+    },
+    "V11-35": {
+      "guide_line": 2216,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-09",
+        "RI-10"
+      ],
+      "remaining": {
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open.",
+        "RI-10": "Matched slot replay and original resource feedback remain open."
+      },
+      "evidence_ids": [
+        "follow-on-apf-cohort-audit"
+      ]
+    },
+    "V11-36": {
+      "guide_line": 2217,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-11",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-11": "Broader report/render presets, plots and application coverage remain open.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "ri-11-quick-report:2"
+      ]
+    },
+    "V11-37": {
+      "guide_line": 2218,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-11"
+      ],
+      "remaining": {
+        "RI-11": "Broader report/render presets, plots and application coverage remain open."
+      },
+      "evidence_ids": [
+        "ri-11-quick-report:2"
+      ]
+    },
+    "V11-38": {
+      "guide_line": 2219,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-11"
+      ],
+      "remaining": {
+        "RI-11": "Broader report/render presets, plots and application coverage remain open."
+      },
+      "evidence_ids": [
+        "follow-on-dossier-publication"
+      ]
+    },
+    "V11-39": {
+      "guide_line": 2220,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-11",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-11": "Broader report/render presets, plots and application coverage remain open.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "ri-11-quick-report:0",
+        "research-package",
+        "quick-headless",
+        "apf-research-headless"
+      ]
+    },
+    "V11-40": {
+      "guide_line": 2221,
+      "guide_fragment": "122-v11-supplementary-conformance-register",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "next-local-six-family-usability"
+      ]
+    },
+    "V12-01": {
+      "guide_line": 2570,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-01",
+        "RI-02",
+        "RI-04",
+        "RI-11"
+      ],
+      "remaining": {
+        "RI-01": "Wider claim requires current owner/candidate linkage at RI-12.",
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+        "RI-11": "Broader report/render presets, plots and application coverage remain open."
+      },
+      "evidence_ids": [
+        "ri-11-quick-report:0",
+        "baseline"
+      ]
+    },
+    "V12-02": {
+      "guide_line": 2571,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-02",
+        "RI-04",
+        "RI-11"
+      ],
+      "remaining": {
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+        "RI-11": "Broader report/render presets, plots and application coverage remain open."
+      },
+      "evidence_ids": [
+        "ri-02-quick-report:1",
+        "ri-04-quick-report:1",
+        "ri-11-quick-report:1",
+        "quick-package",
+        "quick-canonical-flow-fx",
+        "follow-on-population-report"
+      ]
+    },
+    "V12-03": {
+      "guide_line": 2572,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-02",
+        "RI-04"
+      ],
+      "remaining": {
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
+      },
+      "evidence_ids": [
+        "ri-02-quick-report:1",
+        "baseline",
+        "quick-canonical-flow-fx"
+      ]
+    },
+    "V12-04": {
+      "guide_line": 2573,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "REUSE_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-02",
+        "RI-04",
+        "RI-05"
+      ],
+      "remaining": {
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+      },
+      "evidence_ids": [
+        "baseline",
+        "follow-on-population-report"
+      ]
+    },
+    "V12-05": {
+      "guide_line": 2574,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-02",
+        "RI-06",
+        "RI-08"
+      ],
+      "remaining": {
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open.",
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
+      },
+      "evidence_ids": [
+        "ri-02-quick-report:2",
+        "ri-06-evidence-report:0",
+        "research-panel",
+        "reset-panel",
+        "public-mode5-reset",
+        "public-mode5-continuous",
+        "follow-on-population-report"
+      ]
+    },
+    "V12-06": {
+      "guide_line": 2575,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-02",
+        "RI-06",
+        "RI-08",
+        "RI-11"
+      ],
+      "remaining": {
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open.",
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open.",
+        "RI-11": "Broader report/render presets, plots and application coverage remain open."
+      },
+      "evidence_ids": [
+        "ri-02-quick-report:2",
+        "ri-06-evidence-report:0",
+        "ri-11-quick-report:1",
+        "research-panel",
+        "reset-panel",
+        "public-mode5-reset",
+        "public-mode5-continuous"
+      ]
+    },
+    "V12-07": {
+      "guide_line": 2576,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-02",
+        "RI-11"
+      ],
+      "remaining": {
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+        "RI-11": "Broader report/render presets, plots and application coverage remain open."
+      },
+      "evidence_ids": [
+        "ri-02-quick-report:2",
+        "ri-11-quick-report:1",
+        "follow-on-population-report",
+        "follow-on-dossier-publication"
+      ]
+    },
+    "V12-08": {
+      "guide_line": 2577,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-02",
+        "RI-06",
+        "RI-08"
+      ],
+      "remaining": {
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open.",
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open."
+      },
+      "evidence_ids": [
+        "ri-02-quick-report:1",
+        "ri-06-evidence-report:0",
+        "mode5-inventory",
+        "research-panel",
+        "native-capture",
+        "reset-panel",
+        "public-mode5-reset",
+        "public-mode5-continuous"
+      ]
+    },
+    "V12-09": {
+      "guide_line": 2578,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-08",
+        "RI-11"
+      ],
+      "remaining": {
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open.",
+        "RI-11": "Broader report/render presets, plots and application coverage remain open."
+      },
+      "evidence_ids": [
+        "ri-11-quick-report:1",
+        "baseline",
+        "mode5-inventory",
+        "public-mode5-reset",
+        "public-mode5-continuous"
+      ]
+    },
+    "V12-10": {
+      "guide_line": 2579,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-02",
+        "RI-04"
+      ],
+      "remaining": {
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified."
+      },
+      "evidence_ids": [
+        "ri-02-quick-report:3",
+        "ri-04-quick-report:1",
+        "baseline",
+        "quick-canonical-flow-fx"
+      ]
+    },
+    "V12-11": {
+      "guide_line": 2580,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-04",
+        "RI-07"
+      ],
+      "remaining": {
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+      },
+      "evidence_ids": [
+        "ri-04-quick-report:1",
+        "quick-canonical-flow-fx"
+      ]
+    },
+    "V12-12": {
+      "guide_line": 2581,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-02",
+        "RI-04",
+        "RI-09"
+      ],
+      "remaining": {
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
+      },
+      "evidence_ids": [
+        "ri-04-quick-report:1",
+        "quick-canonical-flow-fx"
+      ]
+    },
+    "V12-13": {
+      "guide_line": 2582,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-04",
+        "RI-07",
+        "RI-09"
+      ],
+      "remaining": {
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
+      },
+      "evidence_ids": [
+        "ri-07-evidence-report:0",
+        "research-forward",
+        "next-local-chronological-crossfit"
+      ]
+    },
+    "V12-14": {
+      "guide_line": 2583,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-03",
+        "RI-04",
+        "RI-07"
+      ],
+      "remaining": {
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+      },
+      "evidence_ids": [
+        "follow-on-response-representation"
+      ]
+    },
+    "V12-15": {
+      "guide_line": 2584,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-03",
+        "RI-07"
+      ],
+      "remaining": {
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+      },
+      "evidence_ids": [
+        "follow-on-response-representation"
+      ]
+    },
+    "V12-16": {
+      "guide_line": 2585,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-03",
+        "RI-07"
+      ],
+      "remaining": {
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+      },
+      "evidence_ids": [
+        "ri-07-evidence-report:0",
+        "research-forward",
+        "follow-on-response-representation"
+      ]
+    },
+    "V12-17": {
+      "guide_line": 2586,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-06",
+        "RI-07"
+      ],
+      "remaining": {
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open.",
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+      },
+      "evidence_ids": [
+        "original-mode5-common-bank-geometry"
+      ]
+    },
+    "V12-18": {
+      "guide_line": 2587,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-06",
+        "RI-07"
+      ],
+      "remaining": {
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open.",
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+      },
+      "evidence_ids": [
+        "next-local-chronological-crossfit",
+        "full-closure-p06-crossfit"
+      ]
+    },
+    "V12-19": {
+      "guide_line": 2588,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-06"
+      ],
+      "remaining": {
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open."
+      },
+      "evidence_ids": [
+        "original-mode5-common-bank-geometry"
+      ]
+    },
+    "V12-20": {
+      "guide_line": 2589,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-06",
+        "RI-07",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open.",
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "follow-on-response-representation"
+      ]
+    },
+    "V12-21": {
+      "guide_line": 2590,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-03",
+        "RI-05",
+        "RI-07"
+      ],
+      "remaining": {
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+      },
+      "evidence_ids": [
+        "follow-on-response-representation"
+      ]
+    },
+    "V12-22": {
+      "guide_line": 2591,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-03",
+        "RI-07"
+      ],
+      "remaining": {
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+      },
+      "evidence_ids": [
+        "follow-on-response-representation"
+      ]
+    },
+    "V12-23": {
+      "guide_line": 2592,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-03",
+        "RI-07"
+      ],
+      "remaining": {
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+      },
+      "evidence_ids": [
+        "follow-on-response-representation"
+      ]
+    },
+    "V12-24": {
+      "guide_line": 2593,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-07",
+        "RI-08",
+        "RI-11"
+      ],
+      "remaining": {
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open.",
+        "RI-11": "Broader report/render presets, plots and application coverage remain open."
+      },
+      "evidence_ids": [
+        "observer",
+        "mode4-pair",
+        "mode4-application",
+        "confirmation-engineering",
+        "current-controls",
+        "independent-frozen-metadata-only",
+        "next-local-chronological-crossfit"
+      ]
+    },
+    "V12-25": {
+      "guide_line": 2594,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-07",
+        "RI-11"
+      ],
+      "remaining": {
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+        "RI-11": "Broader report/render presets, plots and application coverage remain open."
+      },
+      "evidence_ids": [
+        "confirmation-engineering",
+        "current-controls",
+        "independent-frozen-metadata-only",
+        "next-local-chronological-crossfit"
+      ]
+    },
+    "V12-26": {
+      "guide_line": 2595,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-07",
+        "RI-08",
+        "RI-11"
+      ],
+      "remaining": {
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open.",
+        "RI-11": "Broader report/render presets, plots and application coverage remain open."
+      },
+      "evidence_ids": [
+        "observer",
+        "mode4-pair",
+        "mode4-application",
+        "confirmation-engineering",
+        "next-local-chronological-crossfit"
+      ]
+    },
+    "V12-27": {
+      "guide_line": 2596,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-03",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "two-axis-checkpoint"
+      ]
+    },
+    "V12-28": {
+      "guide_line": 2597,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-03"
+      ],
+      "remaining": {
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open."
+      },
+      "evidence_ids": [
+        "ri-03-quick-report:1",
+        "two-axis-checkpoint"
+      ]
+    },
+    "V12-29": {
+      "guide_line": 2598,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-03",
+        "RI-07"
+      ],
+      "remaining": {
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open."
+      },
+      "evidence_ids": [
+        "ri-03-quick-report:1",
+        "ri-07-evidence-report:0",
+        "two-axis-checkpoint",
+        "follow-on-provider-vintages"
+      ]
+    },
+    "V12-30": {
+      "guide_line": 2599,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-03",
+        "RI-08",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "two-axis-checkpoint"
+      ]
+    },
+    "V12-31": {
+      "guide_line": 2600,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-03",
+        "RI-05"
+      ],
+      "remaining": {
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+      },
+      "evidence_ids": [
+        "transition",
+        "next-local-recovery-cohorts"
+      ]
+    },
+    "V12-32": {
+      "guide_line": 2601,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-03",
+        "RI-05"
+      ],
+      "remaining": {
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+      },
+      "evidence_ids": [
+        "transition",
+        "next-local-recovery-cohorts"
+      ]
+    },
+    "V12-33": {
+      "guide_line": 2602,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-02",
+        "RI-05"
+      ],
+      "remaining": {
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+      },
+      "evidence_ids": [
+        "next-local-opportunity-lineage"
+      ]
+    },
+    "V12-34": {
+      "guide_line": 2603,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-05"
+      ],
+      "remaining": {
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+      },
+      "evidence_ids": [
+        "native-capture",
+        "next-local-opportunity-lineage"
+      ]
+    },
+    "V12-35": {
+      "guide_line": 2604,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-05",
+        "RI-10"
+      ],
+      "remaining": {
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
+        "RI-10": "Matched slot replay and original resource feedback remain open."
+      },
+      "evidence_ids": [
+        "native-capture",
+        "next-local-opportunity-lineage"
+      ]
+    },
+    "V12-36": {
+      "guide_line": 2605,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-05",
+        "RI-10"
+      ],
+      "remaining": {
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
+        "RI-10": "Matched slot replay and original resource feedback remain open."
+      },
+      "evidence_ids": [
+        "native-capture",
+        "next-local-opportunity-lineage"
+      ]
+    },
+    "V12-37": {
+      "guide_line": 2606,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-02",
+        "RI-05",
+        "RI-10"
+      ],
+      "remaining": {
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
+        "RI-10": "Matched slot replay and original resource feedback remain open."
+      },
+      "evidence_ids": [
+        "native-capture",
+        "native-package-owned-lifecycle",
+        "next-local-opportunity-lineage"
+      ]
+    },
+    "V12-38": {
+      "guide_line": 2607,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-04",
+        "RI-05",
+        "RI-10"
+      ],
+      "remaining": {
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
+        "RI-10": "Matched slot replay and original resource feedback remain open."
+      },
+      "evidence_ids": [
+        "next-local-opportunity-lineage"
+      ]
+    },
+    "V12-39": {
+      "guide_line": 2608,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-04",
+        "RI-05"
+      ],
+      "remaining": {
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+      },
+      "evidence_ids": [
+        "research-mechanism",
+        "native-capture",
+        "transition",
+        "funded-linear-settlement",
+        "next-local-original-economics",
+        "q121-78-imported-reporting-debt",
+        "q121-79-imported-foreign-debt"
+      ]
+    },
+    "V12-40": {
+      "guide_line": 2609,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-05",
+        "RI-07",
+        "RI-10"
+      ],
+      "remaining": {
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+        "RI-10": "Matched slot replay and original resource feedback remain open."
+      },
+      "evidence_ids": [
+        "transition",
+        "next-local-opportunity-lineage"
+      ]
+    },
+    "V12-41": {
+      "guide_line": 2610,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-04",
+        "RI-05"
+      ],
+      "remaining": {
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open."
+      },
+      "evidence_ids": [
+        "ri-05-evidence-report:0",
+        "research-mechanism",
+        "transition",
+        "funded-linear-settlement",
+        "next-local-original-economics",
+        "next-local-opportunity-lineage"
+      ]
+    },
+    "V12-42": {
+      "guide_line": 2611,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-05",
+        "RI-07",
+        "RI-09"
+      ],
+      "remaining": {
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
+      },
+      "evidence_ids": [
+        "follow-on-response-representation",
+        "q121-80-ict-v13-order-chronology"
+      ]
+    },
+    "V12-43": {
+      "guide_line": 2612,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-07",
+        "RI-10"
+      ],
+      "remaining": {
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+        "RI-10": "Matched slot replay and original resource feedback remain open."
+      },
+      "evidence_ids": [
+        "next-local-reactive-migration"
+      ]
+    },
+    "V12-44": {
+      "guide_line": 2613,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-02",
+        "RI-04",
+        "RI-09"
+      ],
+      "remaining": {
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open."
+      },
+      "evidence_ids": [
+        "quick-canonical-flow-fx",
+        "sampled-native-risk-lifetimes",
+        "follow-on-apf-cohort-audit"
+      ]
+    },
+    "V12-45": {
+      "guide_line": 2614,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-07",
+        "RI-09",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "apf-screen",
+        "apf-multi-size",
+        "sampled-native-risk-lifetimes",
+        "follow-on-apf-cohort-audit",
+        "next-local-risk-and-slot-controls",
+        "q121-80-ict-v13-order-chronology"
+      ]
+    },
+    "V12-46": {
+      "guide_line": 2615,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-09",
+        "RI-10"
+      ],
+      "remaining": {
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open.",
+        "RI-10": "Matched slot replay and original resource feedback remain open."
+      },
+      "evidence_ids": [
+        "apf-screen",
+        "apf-multi-size",
+        "next-local-risk-and-slot-controls"
+      ]
+    },
+    "V12-47": {
+      "guide_line": 2616,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "PROFILE_GATED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-09",
+        "RI-10"
+      ],
+      "remaining": {
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open.",
+        "RI-10": "Matched slot replay and original resource feedback remain open."
+      },
+      "evidence_ids": [
+        "risk-inventory",
+        "apf-screen",
+        "next-local-risk-and-slot-controls"
+      ]
+    },
+    "V12-48": {
+      "guide_line": 2617,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-04",
+        "RI-09",
+        "RI-10"
+      ],
+      "remaining": {
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open.",
+        "RI-10": "Matched slot replay and original resource feedback remain open."
+      },
+      "evidence_ids": [
+        "apf-screen",
+        "apf-multi-size",
+        "next-local-risk-and-slot-controls"
+      ]
+    },
+    "V12-49": {
+      "guide_line": 2618,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-02",
+        "RI-03",
+        "RI-09",
+        "RI-11"
+      ],
+      "remaining": {
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open.",
+        "RI-11": "Broader report/render presets, plots and application coverage remain open."
+      },
+      "evidence_ids": [
+        "apf-screen",
+        "two-axis-checkpoint",
+        "next-local-stage-discrepancy"
+      ]
+    },
+    "V12-50": {
+      "guide_line": 2619,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-09",
+        "RI-10",
+        "RI-11"
+      ],
+      "remaining": {
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open.",
+        "RI-10": "Matched slot replay and original resource feedback remain open.",
+        "RI-11": "Broader report/render presets, plots and application coverage remain open."
+      },
+      "evidence_ids": [
+        "next-local-stage-discrepancy",
+        "q121-80-ict-v13-order-chronology"
+      ]
+    },
+    "V12-51": {
+      "guide_line": 2620,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-02",
+        "RI-09",
+        "RI-11"
+      ],
+      "remaining": {
+        "RI-02": "Broader producer profiles, flows/FX, sampling or clock controls still require exact owner evidence.",
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open.",
+        "RI-11": "Broader report/render presets, plots and application coverage remain open."
+      },
+      "evidence_ids": [
+        "two-axis-checkpoint",
+        "follow-on-dossier-publication",
+        "next-local-stage-discrepancy"
+      ]
+    },
+    "V12-52": {
+      "guide_line": 2621,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-05",
+        "RI-08",
+        "RI-11"
+      ],
+      "remaining": {
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open.",
+        "RI-11": "Broader report/render presets, plots and application coverage remain open."
+      },
+      "evidence_ids": [
+        "ri-05-evidence-report:0",
+        "ri-11-quick-report:2",
+        "research-mechanism",
+        "funded-linear-settlement",
+        "follow-on-exposure-reference"
+      ]
+    },
+    "V12-53": {
+      "guide_line": 2622,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-04",
+        "RI-11"
+      ],
+      "remaining": {
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+        "RI-11": "Broader report/render presets, plots and application coverage remain open."
+      },
+      "evidence_ids": [
+        "ri-11-quick-report:2",
+        "quick-package",
+        "apf-package",
+        "quick-canonical-flow-fx",
+        "follow-on-conditional-risk"
+      ]
+    },
+    "V12-54": {
+      "guide_line": 2623,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-06",
+        "RI-11"
+      ],
+      "remaining": {
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open.",
+        "RI-11": "Broader report/render presets, plots and application coverage remain open."
+      },
+      "evidence_ids": [
+        "ri-06-evidence-report:0",
+        "ri-11-quick-report:1",
+        "quick-package",
+        "research-panel",
+        "research-package",
+        "apf-allocation",
+        "apf-package",
+        "reset-panel",
+        "current-controls",
+        "public-mode5-reset",
+        "public-mode5-continuous",
+        "apf-multi-size",
+        "quick-headless",
+        "apf-research-headless",
+        "original-mode5-common-bank-geometry",
+        "follow-on-geometry-robustness",
+        "follow-on-dossier-publication"
+      ]
+    },
+    "V12-55": {
+      "guide_line": 2624,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-05",
+        "RI-07",
+        "RI-11"
+      ],
+      "remaining": {
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+        "RI-11": "Broader report/render presets, plots and application coverage remain open."
+      },
+      "evidence_ids": [
+        "ri-05-evidence-report:0",
+        "research-mechanism",
+        "follow-on-exposure-reference",
+        "next-local-six-family-usability"
+      ]
+    },
+    "V12-56": {
+      "guide_line": 2625,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "REUSE_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-06",
+        "RI-10",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open.",
+        "RI-10": "Matched slot replay and original resource feedback remain open.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "baseline",
+        "follow-on-frozen-mode5-runtime"
+      ]
+    },
+    "V12-57": {
+      "guide_line": 2626,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-08",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "baseline",
+        "mode5-inventory",
+        "public-mode5-reset",
+        "public-mode5-continuous",
+        "follow-on-frozen-mode5-runtime"
+      ]
+    },
+    "V12-58": {
+      "guide_line": 2627,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "PROFILE_GATED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-03",
+        "RI-08",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-03": "Provider lifecycle, multiple axes and causal support outside the Quick profile remain open.",
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "baseline",
+        "mode5-inventory",
+        "follow-on-frozen-mode5-runtime"
+      ]
+    },
+    "V12-59": {
+      "guide_line": 2628,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-06",
+        "RI-11",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open.",
+        "RI-11": "Broader report/render presets, plots and application coverage remain open.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "research-package",
+        "apf-package",
+        "current-controls",
+        "public-mode5-reset",
+        "follow-on-frozen-mode5-runtime",
+        "next-local-acceptance-and-custody"
+      ]
+    },
+    "V12-60": {
+      "guide_line": 2629,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-01",
+        "RI-04",
+        "RI-11",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-01": "Wider claim requires current owner/candidate linkage at RI-12.",
+        "RI-04": "Full metric and population/profile cases in the assertion remain unqualified.",
+        "RI-11": "Broader report/render presets, plots and application coverage remain open.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "ri-11-quick-report:0",
+        "quick-package",
+        "current-controls",
+        "quick-canonical-flow-fx"
+      ]
+    },
+    "V12-61": {
+      "guide_line": 2630,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-06",
+        "RI-11",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-06": "Additional geometry, objective/support, probes and eligible producer paths remain open.",
+        "RI-11": "Broader report/render presets, plots and application coverage remain open.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "ri-06-evidence-report:0",
+        "research-panel",
+        "research-package",
+        "reset-panel",
+        "public-mode5-reset",
+        "public-mode5-continuous",
+        "original-mode5-common-bank-geometry"
+      ]
+    },
+    "V12-62": {
+      "guide_line": 2631,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-07",
+        "RI-08",
+        "RI-09",
+        "RI-10",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-07": "Forward population and inference outside synthetic/development scope remain open.",
+        "RI-08": "Additional public execution routes, environments, schedules and Mode 5 RI evidence remain open.",
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open.",
+        "RI-10": "Matched slot replay and original resource feedback remain open.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "research-forward",
+        "apf-package",
+        "observer",
+        "mode4-pair",
+        "mode4-application",
+        "confirmation-engineering"
+      ]
+    },
+    "V12-63": {
+      "guide_line": 2632,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "PROFILE_GATED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-01",
+        "RI-05",
+        "RI-09",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-01": "Wider claim requires current owner/candidate linkage at RI-12.",
+        "RI-05": "Additional mechanism populations, positions, settlement, terminal and family controls remain open.",
+        "RI-09": "Additional risk, scale, vintages and resource coverage remain open.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "baseline",
+        "risk-inventory",
+        "native-capture",
+        "next-local-six-family-usability"
+      ]
+    },
+    "V12-64": {
+      "guide_line": 2633,
+      "guide_fragment": "v12-acceptance",
+      "scope_class": "RI_REQUIRED",
+      "ri_conformance": "SCOPED",
+      "full_gate_status": "SCOPED_EVIDENCE_FULL_GATE_OPEN",
+      "owner_tracks": [
+        "RI-01",
+        "RI-11",
+        "RI-12"
+      ],
+      "remaining": {
+        "RI-01": "Wider claim requires current owner/candidate linkage at RI-12.",
+        "RI-11": "Broader report/render presets, plots and application coverage remain open.",
+        "RI-12": "Final candidate review, broader performance and real-alpha pilots remain open."
+      },
+      "evidence_ids": [
+        "ri-11-quick-report:1",
+        "quick-package",
+        "research-package",
+        "confirmation-engineering",
+        "transition",
+        "current-controls",
+        "public-mode5-reset",
+        "follow-on-dossier-publication",
+        "follow-on-differential-local-qualification",
+        "next-local-six-family-usability",
+        "next-local-acceptance-and-custody"
+      ]
+    }
+  },
+  "delivery_checks": [
+    {
+      "guide_line": 3247,
+      "section": "V1",
+      "required_phase": 1,
+      "requirement": "Current working source and package identity pinned; Q121 in-flight change map and approvals understood.",
+      "disposition": "QUALIFIED_LOCAL",
+      "evidence_summary": "Exact /80 candidate and current Q121 owner checkpoint verified for local scope.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p01-baseline.json": "8f2dc42167485d2ac8ae341137a68169f0c600222b6e2f9f82768564a0c154b0",
+        "docs/upgrades/ri/ri-full-closure-p12-evidence-80.json": "6e5d9b4201bd0db095273da0f2712a775060294115048cf30e8adfb8402b71f0"
+      },
+      "final_release_signoff": "OPEN"
+    },
+    {
+      "guide_line": 3248,
+      "section": "V1",
+      "required_phase": 1,
+      "requirement": "All ten RFC findings dispositioned without treating reported returns as test targets.",
+      "disposition": "ORIGINAL_REPRODUCERS_OPEN",
+      "evidence_summary": "RFC and A01–A16 mapped; exact HMA, E/D and older traces still require owners.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p01-baseline.json": "8f2dc42167485d2ac8ae341137a68169f0c600222b6e2f9f82768564a0c154b0"
+      },
+      "final_release_signoff": "OPEN"
+    },
+    {
+      "guide_line": 3249,
+      "section": "V1",
+      "required_phase": 3,
+      "requirement": "Core regime tape and time/availability/unknown semantics certified, no future mutation before cutoff.",
+      "disposition": "SCOPED",
+      "evidence_summary": "Exact immutable and consecutive-confirmation sources; optional HMM/filter remains disabled.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p03-providers.json": "bc8dcc82929829cdf226ae061c6da9fc0d875186972366da374dc07f8708bc9a"
+      },
+      "final_release_signoff": "OPEN"
+    },
+    {
+      "guide_line": 3250,
+      "section": "V1",
+      "required_phase": 4,
+      "requirement": "Five regime performance views, monetary conservation, support, event/entry and episode boundaries correct on public results.",
+      "disposition": "SCOPED",
+      "evidence_summary": "Canonical Quick and FX profile outputs qualify within named account, clock and roles.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p04-economics.json": "b54de7ce0e68d7c53cb42203c19c97c7024f3de25ff457aa10b236b6057c2f2a"
+      },
+      "final_release_signoff": "OPEN"
+    },
+    {
+      "guide_line": 3251,
+      "section": "V1",
+      "required_phase": 5,
+      "requirement": "Mechanism diagnostics can explain opportunity/participation/exposure/cost differences for representative alpha families; missing fields explicit.",
+      "disposition": "ORIGINAL_PILOTS_OPEN",
+      "evidence_summary": "Archived mechanism qualifies within its native/control population; exact grid and reversion needed.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p05-mechanism.json": "c73a292e2de4433f762f552c813bc9574100c01587c602f5e959d742b17bcbb7"
+      },
+      "final_release_signoff": "OPEN"
+    },
+    {
+      "guide_line": 3252,
+      "section": "V1",
+      "required_phase": 6,
+      "requirement": "Parameter panel and selectors reuse existing geometry, typed schema and metrics; common bank, interaction, basin and local probes correct; no auto boundary/Mode4 routing.",
+      "disposition": "SCOPED",
+      "evidence_summary": "Typed bank, geometry and explicit abstentions qualify; mapped producer capture IDs remain scoped.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p06-crossfit.json": "207c095ed9afaf6e8c0022cef29fcea2d0f369272c166671f02ebfda9e6059e8"
+      },
+      "final_release_signoff": "OPEN"
+    },
+    {
+      "guide_line": 3253,
+      "section": "V1",
+      "required_phase": 6,
+      "requirement": "Forward maturity, cost, state/model revision, comparative budget and activation semantics verified; no claims from retrospective dates or insufficient support.",
+      "disposition": "SCOPED_LIVE_PAIR_OPEN",
+      "evidence_summary": "Maturity and cost controls retain exact cutoffs; actual reactive comparison is pending.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p06-crossfit.json": "207c095ed9afaf6e8c0022cef29fcea2d0f369272c166671f02ebfda9e6059e8"
+      },
+      "final_release_signoff": "OPEN"
+    },
+    {
+      "guide_line": 3254,
+      "section": "V1",
+      "required_phase": 6,
+      "requirement": "Mode1/4/5 and sampler behavior preserved by default; opt-in integration with actual route, explicit path/decision scope, applicable label observer and complete trial audit. Continuous-account requirements apply to the declared estimand; reset-environment Mode5 remains intact (§2.4).",
+      "disposition": "SCOPED_LIVE_WFO_OPEN",
+      "evidence_summary": "Disabled defaults and original banks preserved; current actual mode and observer tuples are pending.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p06-crossfit.json": "207c095ed9afaf6e8c0022cef29fcea2d0f369272c166671f02ebfda9e6059e8"
+      },
+      "final_release_signoff": "OPEN"
+    },
+    {
+      "guide_line": 3255,
+      "section": "V1",
+      "required_phase": 7,
+      "requirement": "APF conditional analysis, allocation and portfolio assembly use existing canonical authority, no separate accounting, no synthetic-NAV shared margin claim.",
+      "disposition": "SCOPED",
+      "evidence_summary": "APF same-capital controls and resource disclosure retained; observed joint native slot pair remains gated.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p07-resources.json": "7cf98fc5f37143c6b0b191db624823b4709f9498775ab39f5789ea0e82d8a241"
+      },
+      "final_release_signoff": "OPEN"
+    },
+    {
+      "guide_line": 3256,
+      "section": "V1",
+      "required_phase": 10,
+      "requirement": "Headless plots and numeric dossier match; directory/frames/notebook/CLI/portal adapters same outputs; no silent score or capital mutation.",
+      "disposition": "SCOPED_OTHER_SURFACES_OPEN",
+      "evidence_summary": "Folder, frames, Python, CLI, local publication and headless pass; separate notebook/portal out of scope.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p10-usability.json": "ee12e911cc49535fbb432af511bfc9cc7647d1cbd737a14fff59207bff52e9fe"
+      },
+      "final_release_signoff": "OPEN"
+    },
+    {
+      "guide_line": 3257,
+      "section": "V1",
+      "required_phase": 12,
+      "requirement": "Installed candidate package tests, native/reference conformance, required Q121 regressions and performance pass or recorded owner-approved dispositions.",
+      "disposition": "LOCAL_PROOFS_CURRENT_LIVE_GAP",
+      "evidence_summary": "All three 204-case proofs carry forward from /79 by equal production and test inputs. Current full matched workload is open.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p12-acceptance.json": "9e45a66ce666891822f984a72ea2bba48149b8bcf8f64fc16001ab597b1c4032",
+        "docs/upgrades/ri/ri-full-closure-p12-evidence-80.json": "6e5d9b4201bd0db095273da0f2712a775060294115048cf30e8adfb8402b71f0",
+        "docs/upgrades/ri/ri-full-closure-p12-installed-79.json": "ad923e8dba78fd4aa9800915596a6ba0d10b745af2b4d30671d4b8ca2939462a"
+      },
+      "final_release_signoff": "OPEN"
+    },
+    {
+      "guide_line": 3258,
+      "section": "V1",
+      "required_phase": 12,
+      "requirement": "All mandatory tracks have reviewed evidence; optional research unavailable explicitly guarded; release/merge/publish separately authorized.",
+      "disposition": "MANDATORY_GATES_OPEN",
+      "evidence_summary": "Originals, scientific review, holdout and release authorization remain open.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p12-acceptance.json": "9e45a66ce666891822f984a72ea2bba48149b8bcf8f64fc16001ab597b1c4032"
+      },
+      "final_release_signoff": "OPEN"
+    },
+    {
+      "guide_line": 3262,
+      "section": "V1.1",
+      "required_phase": 4,
+      "requirement": "Both causal start and actual exposure-time, net/gross campaign concentrations, benchmark and mix views are correctly labelled and reconcile to evidence.",
+      "disposition": "SCOPED",
+      "evidence_summary": "Actual and declared clocks are distinct, source-backed broader cohorts remain open.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p04-economics.json": "b54de7ce0e68d7c53cb42203c19c97c7024f3de25ff457aa10b236b6057c2f2a"
+      },
+      "final_release_signoff": "OPEN"
+    },
+    {
+      "guide_line": 3263,
+      "section": "V1.1",
+      "required_phase": 5,
+      "requirement": "Family recipes produce appropriate hypothesis/abstention, recovery/competing risks, ID funnel, actual inventory and failure episode explorer with coverage; no hallucinated opportunity or PnL.",
+      "disposition": "ORIGINAL_PILOTS_OPEN",
+      "evidence_summary": "Recovery, funnel, risk and episode controls scoped; original family inputs absent.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p05-mechanism.json": "c73a292e2de4433f762f552c813bc9574100c01587c602f5e959d742b17bcbb7"
+      },
+      "final_release_signoff": "OPEN"
+    },
+    {
+      "guide_line": 3264,
+      "section": "V1.1",
+      "required_phase": 6,
+      "requirement": "Adaptive opportunity gap and parameter transfer use common feasible bank/units and known data roles; no automatic routing or hard boundary penalty.",
+      "disposition": "SCOPED",
+      "evidence_summary": "Common bank and dated transfer controls remain within named objective and clock.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p06-crossfit.json": "207c095ed9afaf6e8c0022cef29fcea2d0f369272c166671f02ebfda9e6059e8"
+      },
+      "final_release_signoff": "OPEN"
+    },
+    {
+      "guide_line": 3265,
+      "section": "V1.1",
+      "required_phase": 6,
+      "requirement": "Conditional quality and actual policy value have common comparison clocks; all origin groups mature/purge; response-first and null/cost controls pass framework tests.",
+      "disposition": "SCOPED_LIVE_PAIR_OPEN",
+      "evidence_summary": "Response, null and chronological fit controls qualified; actual matched live policy is pending.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p06-crossfit.json": "207c095ed9afaf6e8c0022cef29fcea2d0f369272c166671f02ebfda9e6059e8"
+      },
+      "final_release_signoff": "OPEN"
+    },
+    {
+      "guide_line": 3266,
+      "section": "V1.1",
+      "required_phase": 7,
+      "requirement": "APF within/between covariance and contribution reconcile; tail threshold scopes distinct; no independent margin calculator or changed score.",
+      "disposition": "SCOPED",
+      "evidence_summary": "Scoped APF contribution and tails remain bound to source authority.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p07-resources.json": "7cf98fc5f37143c6b0b191db624823b4709f9498775ab39f5789ea0e82d8a241"
+      },
+      "final_release_signoff": "OPEN"
+    },
+    {
+      "guide_line": 3267,
+      "section": "V1.1",
+      "required_phase": 10,
+      "requirement": "All 40 V11 requirements mapped; six representative pilot categories dispositioned with source/public-route/claim evidence; independent review of scientific usability, negative result permitted.",
+      "disposition": "INDEPENDENT_REVIEW_OPEN",
+      "evidence_summary": "All 40 mapped, six handoffs exact, authenticated reviewer needed.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p10-usability.json": "ee12e911cc49535fbb432af511bfc9cc7647d1cbd737a14fff59207bff52e9fe"
+      },
+      "final_release_signoff": "OPEN"
+    },
+    {
+      "guide_line": 3273,
+      "section": "V1.2",
+      "required_phase": 3,
+      "requirement": "Owner matrix và per-output preflight map actual source; exact TWR/populations không được RI tự tái tạo khi producer thiếu capability.",
+      "disposition": "SCOPED",
+      "evidence_summary": "Owner-mapped output preflight and cutoff guards; producer-dependent populations are explicit.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p03-providers.json": "bc8dcc82929829cdf226ae061c6da9fc0d875186972366da374dc07f8708bc9a"
+      },
+      "final_release_signoff": "OPEN"
+    },
+    {
+      "guide_line": 3274,
+      "section": "V1.2",
+      "required_phase": 9,
+      "requirement": "Derived evidence, cache/reload và consumers kiểm current access/cutoff; path scopes không bị relabel.",
+      "disposition": "SCOPED",
+      "evidence_summary": "Access/cutoff gates precede source reads for two measured shapes. Parsed memory and export outside those shapes remain open.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p09-runtime.json": "28faac903cb5039a79b4233463070da9c16fa3d2608cc28072a45491335cd447",
+        "docs/upgrades/ri/ri-full-closure-p09-installed-catalog-79.json": "95bb845e22d40820c39ddf4047f3f03f927fd27033b701f4ff700a14a7163af7"
+      },
+      "final_release_signoff": "OPEN"
+    },
+    {
+      "guide_line": 3275,
+      "section": "V1.2",
+      "required_phase": 4,
+      "requirement": "Terminal loss, simple/log eligibility, deficit và post-terminal/recapitalization theo canonical contract.",
+      "disposition": "SCOPED",
+      "evidence_summary": "Terminal and canonical local economics qualify on declared profiles.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p04-economics.json": "b54de7ce0e68d7c53cb42203c19c97c7024f3de25ff457aa10b236b6057c2f2a"
+      },
+      "final_release_signoff": "OPEN"
+    },
+    {
+      "guide_line": 3276,
+      "section": "V1.2",
+      "required_phase": 6,
+      "requirement": "Soft estimators, oracle partition controls và full-feature comparisons có tests đúng assumptions.",
+      "disposition": "SCOPED",
+      "evidence_summary": "Soft and feature sensitivity within bounded fixtures; broader procedure-level uncertainty remains open.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p06-crossfit.json": "207c095ed9afaf6e8c0022cef29fcea2d0f369272c166671f02ebfda9e6059e8"
+      },
+      "final_release_signoff": "OPEN"
+    },
+    {
+      "guide_line": 3277,
+      "section": "V1.2",
+      "required_phase": 11,
+      "requirement": "Hypothesis family, repeated looks, stopping và confirmation feedback giữ xuyên report/run revisions.",
+      "disposition": "BLOCKED_ZERO_LOOKS",
+      "evidence_summary": "Synthetic exact recovery preserved the spent claim. Actual independent bookings are zero and all ten real bindings are missing.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p11-confirmation.json": "7946c93ace363b838edcbdd2a44ee0a29449079e4b534fc6f21d399f6cae2817",
+        "docs/upgrades/ri/ri-full-closure-p11-recovery-80.json": "6be8c4fae7108065ab1f6b321dfb0985df96aab0185fc1c9b66449eac6ecb1d5"
+      },
+      "final_release_signoff": "OPEN"
+    },
+    {
+      "guide_line": 3278,
+      "section": "V1.2",
+      "required_phase": 5,
+      "requirement": "Opportunity lifecycle/denominator, recognition/settlement và toàn origin/package outcomes có evidence→claim trace.",
+      "disposition": "ORIGINAL_LIFECYCLE_OPEN",
+      "evidence_summary": "Scoped lifecycle joins support some outputs; exact concurrent recognition and settlement still open.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p05-mechanism.json": "c73a292e2de4433f762f552c813bc9574100c01587c602f5e959d742b17bcbb7"
+      },
+      "final_release_signoff": "OPEN"
+    },
+    {
+      "guide_line": 3279,
+      "section": "V1.2",
+      "required_phase": 6,
+      "requirement": "Model sensitivity khác sampling CI; missing stress observations giới hạn verdict đúng scope.",
+      "disposition": "SCOPED",
+      "evidence_summary": "Sensitivity and observed support distinct; original stress cohort pending.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p06-crossfit.json": "207c095ed9afaf6e8c0022cef29fcea2d0f369272c166671f02ebfda9e6059e8"
+      },
+      "final_release_signoff": "OPEN"
+    },
+    {
+      "guide_line": 3280,
+      "section": "V1.2",
+      "required_phase": 7,
+      "requirement": "APF size/resource và research–execution views dùng authority hiện có, common capital/horizon và pinned vintages.",
+      "disposition": "SCOPED",
+      "evidence_summary": "Common-capital resource data and owner guard tested; actual displacement requires producer.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p07-resources.json": "7cf98fc5f37143c6b0b191db624823b4709f9498775ab39f5789ea0e82d8a241"
+      },
+      "final_release_signoff": "OPEN"
+    },
+    {
+      "guide_line": 3281,
+      "section": "V1.2",
+      "required_phase": 9,
+      "requirement": "Provider batch/chunk/resume, age/boundary statuses và concurrency được qualify riêng.",
+      "disposition": "SCOPED",
+      "evidence_summary": "Deterministic provider and retained reducer lifecycle tested; general live continuation remains open.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p09-runtime.json": "28faac903cb5039a79b4233463070da9c16fa3d2608cc28072a45491335cd447"
+      },
+      "final_release_signoff": "OPEN"
+    },
+    {
+      "guide_line": 3282,
+      "section": "V1.2",
+      "required_phase": 10,
+      "requirement": "Quick/Research/Forward/APF slices chạy end-to-end; hypotheses không thay researcher choice hoặc actual winner.",
+      "disposition": "SCOPED",
+      "evidence_summary": "Installed and source dossier run across the four named read-only slices.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p10-usability.json": "ee12e911cc49535fbb432af511bfc9cc7647d1cbd737a14fff59207bff52e9fe"
+      },
+      "final_release_signoff": "OPEN"
+    },
+    {
+      "guide_line": 3283,
+      "section": "V1.2",
+      "required_phase": 12,
+      "requirement": "Q121 pilot/critical pairs được reuse; 64 V12 records có implementation dispositions và source/wheel evidence trước promotion.",
+      "disposition": "ORIGINAL_AND_RELEASE_GATES_OPEN",
+      "evidence_summary": "Exact required V12 rows and critical pair scopes recorded. Full promotion gates open.",
+      "evidence_pins": {
+        "docs/upgrades/ri/ri-full-closure-p12-acceptance.json": "9e45a66ce666891822f984a72ea2bba48149b8bcf8f64fc16001ab597b1c4032"
+      },
+      "final_release_signoff": "OPEN"
+    }
+  ],
+  "evidence": {
+    "ri-02-quick-report:0": {
+      "path": "docs/upgrades/ri/ri-02-quick-report.json",
+      "sha256": "e4d30ed4b6ce2a2e346e9727b3cd51fc59a6d1cc3429c8a5b9a73e40511a34ca",
+      "exact_pointer_count": 1,
+      "scope": "SCOPED"
+    },
+    "ri-02-quick-report:1": {
+      "path": "docs/upgrades/ri/ri-02-quick-report.json",
+      "sha256": "e4d30ed4b6ce2a2e346e9727b3cd51fc59a6d1cc3429c8a5b9a73e40511a34ca",
+      "exact_pointer_count": 1,
+      "scope": "SCOPED"
+    },
+    "ri-02-quick-report:2": {
+      "path": "docs/upgrades/ri/ri-02-quick-report.json",
+      "sha256": "e4d30ed4b6ce2a2e346e9727b3cd51fc59a6d1cc3429c8a5b9a73e40511a34ca",
+      "exact_pointer_count": 1,
+      "scope": "SCOPED"
+    },
+    "ri-02-quick-report:3": {
+      "path": "docs/upgrades/ri/ri-02-quick-report.json",
+      "sha256": "e4d30ed4b6ce2a2e346e9727b3cd51fc59a6d1cc3429c8a5b9a73e40511a34ca",
+      "exact_pointer_count": 1,
+      "scope": "REUSE"
+    },
+    "ri-03-quick-report:0": {
+      "path": "docs/upgrades/ri/ri-03-quick-report.json",
+      "sha256": "c436176f68c8050211f4dc678f2e676746a3d4ce6be4fc13dbac267a3664706b",
+      "exact_pointer_count": 1,
+      "scope": "SCOPED"
+    },
+    "ri-03-quick-report:1": {
+      "path": "docs/upgrades/ri/ri-03-quick-report.json",
+      "sha256": "c436176f68c8050211f4dc678f2e676746a3d4ce6be4fc13dbac267a3664706b",
+      "exact_pointer_count": 1,
+      "scope": "SCOPED"
+    },
+    "ri-04-quick-report:0": {
+      "path": "docs/upgrades/ri/ri-04-quick-report.json",
+      "sha256": "8b34dcf9c862b3d4e8828d8693aa9f705c8a5b976f20a3b4d2da831cd22f6183",
+      "exact_pointer_count": 1,
+      "scope": "SCOPED"
+    },
+    "ri-04-quick-report:1": {
+      "path": "docs/upgrades/ri/ri-04-quick-report.json",
+      "sha256": "8b34dcf9c862b3d4e8828d8693aa9f705c8a5b976f20a3b4d2da831cd22f6183",
+      "exact_pointer_count": 1,
+      "scope": "SCOPED"
+    },
+    "ri-05-evidence-report:0": {
+      "path": "docs/upgrades/ri/ri-05-evidence-report.json",
+      "sha256": "3ce5449c7e9cf03cd635946157f1846438fc4e3031b4f4f79ef8974c3a792e91",
+      "exact_pointer_count": 1,
+      "scope": "SCOPED"
+    },
+    "ri-06-evidence-report:0": {
+      "path": "docs/upgrades/ri/ri-06-evidence-report.json",
+      "sha256": "cc6e0fb851fe2623b2f418b1434dc1dfc784d87d73a2139a70548b2412a2e063",
+      "exact_pointer_count": 1,
+      "scope": "SCOPED"
+    },
+    "ri-07-evidence-report:0": {
+      "path": "docs/upgrades/ri/ri-07-evidence-report.json",
+      "sha256": "e934ac8b86385e4a6be8f4122cc5452f57b0537df9e3b9fd61e863f240c8d831",
+      "exact_pointer_count": 1,
+      "scope": "SCOPED"
+    },
+    "ri-11-quick-report:0": {
+      "path": "docs/upgrades/ri/ri-11-quick-report.json",
+      "sha256": "3d7b85a96ee254163c8dd8e49106d061873723ab978cd7d725232c440521b8bd",
+      "exact_pointer_count": 1,
+      "scope": "SCOPED"
+    },
+    "ri-11-quick-report:1": {
+      "path": "docs/upgrades/ri/ri-11-quick-report.json",
+      "sha256": "3d7b85a96ee254163c8dd8e49106d061873723ab978cd7d725232c440521b8bd",
+      "exact_pointer_count": 1,
+      "scope": "SCOPED"
+    },
+    "ri-11-quick-report:2": {
+      "path": "docs/upgrades/ri/ri-11-quick-report.json",
+      "sha256": "3d7b85a96ee254163c8dd8e49106d061873723ab978cd7d725232c440521b8bd",
+      "exact_pointer_count": 1,
+      "scope": "SCOPED"
+    },
+    "baseline": {
+      "path": "docs/upgrades/ri/ri-01-report.json",
+      "sha256": "7b4386a2877f9de3e5a0ef488ad200d1c7a22cbad8d2bff73400d44701af8b87",
+      "exact_pointer_count": 1,
+      "scope": "REUSE"
+    },
+    "mode5-inventory": {
+      "path": "docs/upgrades/ri/ri-08-inventory-report.json",
+      "sha256": "25924eb96c671ab06053376118824aba3999d99a75eea6b8c5df373c20ae32eb",
+      "exact_pointer_count": 1,
+      "scope": "REUSE"
+    },
+    "risk-inventory": {
+      "path": "docs/upgrades/ri/ri-09-inventory-report.json",
+      "sha256": "99aa3898902419fa02385d043613563f71b08b2869cc104fd07a9ed78c8a9c65",
+      "exact_pointer_count": 1,
+      "scope": "REUSE"
+    },
+    "quick-package": {
+      "path": "docs/upgrades/ri/ri-11-quick-report.json",
+      "sha256": "3d7b85a96ee254163c8dd8e49106d061873723ab978cd7d725232c440521b8bd",
+      "exact_pointer_count": 0,
+      "scope": "SCOPED"
+    },
+    "research-mechanism": {
+      "path": "docs/upgrades/ri/ri-r-01-mechanism.json",
+      "sha256": "16e157149f2c62366784baacdf496f657d62d0f484dc3c4bb3a7d322f48e033c",
+      "exact_pointer_count": 0,
+      "scope": "SCOPED"
+    },
+    "research-panel": {
+      "path": "docs/upgrades/ri/ri-r-02-parameter-panel.json",
+      "sha256": "7908677eea2cc29c1811b290f039d795585888db0f4ce548cfdb7dfa1dc4aff0",
+      "exact_pointer_count": 0,
+      "scope": "SCOPED"
+    },
+    "research-forward": {
+      "path": "docs/upgrades/ri/ri-r-03-forward.json",
+      "sha256": "f2c432661d3a7f4acf0079fe73cffb87c2d952bf07ba1d7b583333ca9af6b697",
+      "exact_pointer_count": 0,
+      "scope": "SCOPED"
+    },
+    "research-package": {
+      "path": "docs/upgrades/ri/ri-r-05-qualification.json",
+      "sha256": "78aa86e161fbbdab8eb99f5ad54b187965761df5c51f6cf62203255369ea76c1",
+      "exact_pointer_count": 1,
+      "scope": "SCOPED"
+    },
+    "apf-screen": {
+      "path": "docs/upgrades/ri/ri-p-02-regime-comparison.json",
+      "sha256": "f25da5c989eab57d729a3ca9eeaa484ec60f306e1aa5e02e2a76e331cb59e63d",
+      "exact_pointer_count": 0,
+      "scope": "SCOPED"
+    },
+    "apf-allocation": {
+      "path": "docs/upgrades/ri/ri-p-03-causal-allocation.json",
+      "sha256": "a3a31a8f2c04b257ce4bb1413394d684379e7d26a3959a0aa2dcca147103f23c",
+      "exact_pointer_count": 0,
+      "scope": "SCOPED"
+    },
+    "apf-package": {
+      "path": "docs/upgrades/ri/ri-p-05-qualification.json",
+      "sha256": "3d230f7cf903e28232fe368db5fc537bc73923d53659a1bbd60e4a23cde4b985",
+      "exact_pointer_count": 1,
+      "scope": "SCOPED"
+    },
+    "observer": {
+      "path": "docs/upgrades/ri/ri-followup-synchronized-checkpoint.json",
+      "sha256": "6c2c13a4b7eed73a13504f8e06e7fcb2398e3240fad63311d0b96cda0ecdb717",
+      "exact_pointer_count": 0,
+      "scope": "SCOPED"
+    },
+    "mode4-pair": {
+      "path": "docs/upgrades/ri/ri-mode4-native-integration.json",
+      "sha256": "91501d2dbbe79c4985c3147ced85369929f6511072b29eabdb31b910aef19a00",
+      "exact_pointer_count": 0,
+      "scope": "SCOPED"
+    },
+    "mode4-application": {
+      "path": "docs/upgrades/ri/ri-confirmation-phase-1.json",
+      "sha256": "cd0afaefb00be2914fa2107a0afd91da0d3292bacb1f565496c825d5dc372c9c",
+      "exact_pointer_count": 0,
+      "scope": "SCOPED"
+    },
+    "confirmation-engineering": {
+      "path": "docs/upgrades/ri/ri-confirmation-phase-2.json",
+      "sha256": "db47e4b19c89ab6f0ea59b6bafa445c1ec4060475eb5969eecdc0bfd015e1b52",
+      "exact_pointer_count": 0,
+      "scope": "SCOPED"
+    },
+    "native-capture": {
+      "path": "docs/upgrades/ri/ri-native-capture-custody.json",
+      "sha256": "cb52fb025b975fc32575cb0937eb6665a85077b218d1479a8537b3582b1fb9f9",
+      "exact_pointer_count": 0,
+      "scope": "SCOPED"
+    },
+    "reset-panel": {
+      "path": "docs/upgrades/ri/ri-native-reset-panel.json",
+      "sha256": "0e0031c150282930e8f7cd80c77b2b18bdcf023a1fcb1e6500cb80af7dba9768",
+      "exact_pointer_count": 2,
+      "scope": "SCOPED"
+    },
+    "transition": {
+      "path": "docs/upgrades/ri/ri-native-transition.json",
+      "sha256": "b9a5337e0f36aa38b6a29f8383ebd93d2949d0c5fc0c39c4f204ad10ca4c4eca",
+      "exact_pointer_count": 3,
+      "scope": "SCOPED"
+    },
+    "current-controls": {
+      "path": "docs/upgrades/ri/ri-coverage-installed.json",
+      "sha256": "be8a65d067fb86c558a750978780fea0caa7a6b389cd286c3dbfdffec25b5f31",
+      "exact_pointer_count": 2,
+      "scope": "SCOPED"
+    },
+    "public-mode5-reset": {
+      "path": "docs/upgrades/ri/ri-mode5-reset-readback.json",
+      "sha256": "d062145d5c60aeec9d9b02aef936c239c9ca8de6cbb1bd327f5c099ee9a7bd58",
+      "exact_pointer_count": 4,
+      "scope": "SCOPED"
+    },
+    "public-mode5-continuous": {
+      "path": "docs/upgrades/ri/ri-mode5-continuous-readback.json",
+      "sha256": "0f4ad2cbdb00230ead395b8272bf06d87cdaaeaf94d855ab2197c73e1004c0c6",
+      "exact_pointer_count": 2,
+      "scope": "SCOPED"
+    },
+    "apf-multi-size": {
+      "path": "docs/upgrades/ri/ri-apf-multi-size.json",
+      "sha256": "195a8d723ce8624541a6122e201536ace63063779f39d229937aa47cdcb1fda7",
+      "exact_pointer_count": 3,
+      "scope": "SCOPED"
+    },
+    "quick-headless": {
+      "path": "docs/upgrades/ri/ri-quick-headless.json",
+      "sha256": "0d9ab989475f0ce5a173aadc8c52f29a6c71c3f955d7d45618a70146c86de3b7",
+      "exact_pointer_count": 2,
+      "scope": "SCOPED"
+    },
+    "apf-research-headless": {
+      "path": "docs/upgrades/ri/ri-goal-p01-charts.json",
+      "sha256": "0ac2e57f94c2f880f4f98cea16d8429507453a4f8a45e510f1a408f89555a299",
+      "exact_pointer_count": 2,
+      "scope": "SCOPED"
+    },
+    "two-axis-checkpoint": {
+      "path": "docs/upgrades/ri/ri-goal-p02-axes.json",
+      "sha256": "d2e2e304c672fa2559b751369cc50f0ae1cc0c2bf73d3fec33f772e19ece60fb",
+      "exact_pointer_count": 2,
+      "scope": "SCOPED"
+    },
+    "quick-canonical-flow-fx": {
+      "path": "docs/upgrades/ri/ri-goal-p03-flow-fx.json",
+      "sha256": "9962c0865b45a037bf96fa4396486738f64e44f0dd1ab1a5d038d5e6461e61b5",
+      "exact_pointer_count": 3,
+      "scope": "SCOPED"
+    },
+    "funded-linear-settlement": {
+      "path": "docs/upgrades/ri/ri-goal-p04-native-lifecycle.json",
+      "sha256": "e54650c98a3c4d423cf8f1247b3f0bb48b1ced60b7491a7a90117c8de47618a9",
+      "exact_pointer_count": 2,
+      "scope": "SCOPED"
+    },
+    "forced-closeout-positive-and-negative": {
+      "path": "docs/upgrades/ri/ri-goal-p04-native-lifecycle.json",
+      "sha256": "e54650c98a3c4d423cf8f1247b3f0bb48b1ced60b7491a7a90117c8de47618a9",
+      "exact_pointer_count": 2,
+      "scope": "SCOPED"
+    },
+    "prior-opportunity-transition-and-partial": {
+      "path": "docs/upgrades/ri/ri-goal-p04-native-lifecycle.json",
+      "sha256": "e54650c98a3c4d423cf8f1247b3f0bb48b1ced60b7491a7a90117c8de47618a9",
+      "exact_pointer_count": 2,
+      "scope": "SCOPED"
+    },
+    "original-mode5-common-bank-geometry": {
+      "path": "docs/upgrades/ri/ri-goal-p05-regime-geometry.json",
+      "sha256": "11982b59c2fe7ab141ed42a45e55776777fdb2b76fd040594b77350616aad41f",
+      "exact_pointer_count": 2,
+      "scope": "SCOPED"
+    },
+    "forward-final-owner-pair": {
+      "path": "docs/upgrades/ri/ri-goal-p06-forward-readback.json",
+      "sha256": "db3f6981988f2991129f940b09a58de51cd519cbbf9d690d60f706d906e9caa8",
+      "exact_pointer_count": 2,
+      "scope": "SCOPED"
+    },
+    "sampled-native-risk-lifetimes": {
+      "path": "docs/upgrades/ri/ri-goal-p07-native-risk.json",
+      "sha256": "9732fc723d443a2d8ea88042c33ed24f2ef2255dc1c9e76ff23f034210a0d58a",
+      "exact_pointer_count": 1,
+      "scope": "SCOPED"
+    },
+    "native-package-owned-lifecycle": {
+      "path": "docs/upgrades/ri/ri-goal-p08-native-slot-readback.json",
+      "sha256": "ad0550cc1f5b78595cdb7e05eba7e7aeda11d834b76c4798a27fa137472b2479",
+      "exact_pointer_count": 1,
+      "scope": "SCOPED"
+    },
+    "independent-frozen-metadata-only": {
+      "path": "docs/upgrades/ri/ri-goal-p09-confirmation-admission.json",
+      "sha256": "0d76a976aa10ebc0e005beae9da37245bdadeb2010ff06318435e1e520bc49f3",
+      "exact_pointer_count": 2,
+      "scope": "SCOPED"
+    },
+    "follow-on-population-report": {
+      "path": "docs/upgrades/ri/ri-follow-on-p01-populations.json",
+      "sha256": "dd0e4e791084f8d7b51c124dd75acbc878f17d10f8674e633b09386dcf05b332",
+      "exact_pointer_count": 2,
+      "scope": "SCOPED"
+    },
+    "follow-on-provider-vintages": {
+      "path": "docs/upgrades/ri/ri-follow-on-p02-provider-vintages.json",
+      "sha256": "5f6d42c5c71694ddbd7c832386ca05f7a653471839b2b2d902d3b82bb4cae359",
+      "exact_pointer_count": 3,
+      "scope": "SCOPED"
+    },
+    "follow-on-conditional-risk": {
+      "path": "docs/upgrades/ri/ri-follow-on-p03-conditional-risk.json",
+      "sha256": "dba8f3a8168e4a0381a5425cd18c5bab11b3b0477a222574723c857656d10585",
+      "exact_pointer_count": 3,
+      "scope": "SCOPED"
+    },
+    "follow-on-exposure-reference": {
+      "path": "docs/upgrades/ri/ri-follow-on-p04-exposure-reference.json",
+      "sha256": "3f24a78abab77723a419a7272d8355181a634cebfd5a29eec1a3616dc843998a",
+      "exact_pointer_count": 3,
+      "scope": "SCOPED"
+    },
+    "follow-on-geometry-robustness": {
+      "path": "docs/upgrades/ri/ri-follow-on-p05-geometry-robustness.json",
+      "sha256": "801c4b819569eb26cda7da9ad07e4039949198aa846e6580b9476da6a712d46b",
+      "exact_pointer_count": 3,
+      "scope": "SCOPED"
+    },
+    "follow-on-response-representation": {
+      "path": "docs/upgrades/ri/ri-follow-on-p06-representation.json",
+      "sha256": "050501e0f8113593f76b10e8f945e8b0d3b323a2a8baea2af644f9b352537d50",
+      "exact_pointer_count": 4,
+      "scope": "SCOPED"
+    },
+    "follow-on-apf-cohort-audit": {
+      "path": "docs/upgrades/ri/ri-follow-on-p07-apf-missingness.json",
+      "sha256": "1fa073e5916b7022a6810d3a23980de513a9e03faa38120d2fb677f8efb2b8bd",
+      "exact_pointer_count": 3,
+      "scope": "SCOPED"
+    },
+    "follow-on-dossier-publication": {
+      "path": "docs/upgrades/ri/ri-follow-on-p08-dossier-publication.json",
+      "sha256": "5087c8f0e1dc4537865b18bfc438a8712e336bac86cac665e8695d93536df179",
+      "exact_pointer_count": 3,
+      "scope": "SCOPED"
+    },
+    "follow-on-frozen-mode5-runtime": {
+      "path": "docs/upgrades/ri/ri-follow-on-p09-frozen-runtime.json",
+      "sha256": "a8ece94c2bfcd79534f3775cb3967c4ee3a2f65f155675bd8a942702e193e9b3",
+      "exact_pointer_count": 3,
+      "scope": "SCOPED"
+    },
+    "follow-on-differential-local-qualification": {
+      "path": "docs/upgrades/ri/ri-follow-on-p10-differential-qualification.json",
+      "sha256": "746d4e8bc8e9f8e6774e9b0341cd258b7bc3ee8be187b16bc247c1b372a18f51",
+      "exact_pointer_count": 3,
+      "scope": "SCOPED"
+    },
+    "next-local-original-economics": {
+      "path": "docs/upgrades/ri/ri-next-local-p02-economics-controls.json",
+      "sha256": "ce26edd3c62ba1f6968e29f95a47ec9198bcd225954145577cd6da42fdcb20af",
+      "exact_pointer_count": 2,
+      "scope": "SCOPED"
+    },
+    "next-local-opportunity-lineage": {
+      "path": "docs/upgrades/ri/ri-next-local-p03-opportunity-lineage.json",
+      "sha256": "1c872fdd3addbb0f4689ed19e549c8136d16ed5166868f268cdc2f24b7b4d3e9",
+      "exact_pointer_count": 2,
+      "scope": "SCOPED"
+    },
+    "next-local-stage-discrepancy": {
+      "path": "docs/upgrades/ri/ri-next-local-p04-first-divergence.json",
+      "sha256": "a425a6d2c8c9aa7cd177b835b209d3f482a78ab48e5b956ff6dadfe51be1ed31",
+      "exact_pointer_count": 2,
+      "scope": "SCOPED"
+    },
+    "next-local-reactive-migration": {
+      "path": "docs/upgrades/ri/ri-next-local-p05-reactive-migration.json",
+      "sha256": "b43361a41bd2f9636bcb0fb95609f4455eeeaed9006f7f8e04c37aacd0e110b2",
+      "exact_pointer_count": 2,
+      "scope": "SCOPED"
+    },
+    "next-local-recovery-cohorts": {
+      "path": "docs/upgrades/ri/ri-next-local-p06-recovery-cohorts.json",
+      "sha256": "57e5b4b487351b82bc7e117cd3698bf29171e8829611f9db042c3548409b3454",
+      "exact_pointer_count": 2,
+      "scope": "SCOPED"
+    },
+    "next-local-risk-and-slot-controls": {
+      "path": "docs/upgrades/ri/ri-next-local-p07-risk-and-slots.json",
+      "sha256": "dc5dfe67bde54077192bab518315ce48a63ab69b21b6317865df2e93a4a9eae7",
+      "exact_pointer_count": 2,
+      "scope": "SCOPED"
+    },
+    "next-local-six-family-usability": {
+      "path": "docs/upgrades/ri/ri-next-local-p08-pilot-usability.json",
+      "sha256": "91fcea9986c181b5d3b79bd3c557c3d2205e297157dd170c81ab45bd30fcd5e0",
+      "exact_pointer_count": 2,
+      "scope": "SCOPED"
+    },
+    "next-local-chronological-crossfit": {
+      "path": "docs/upgrades/ri/ri-next-local-p09-crossfit-and-confirmation.json",
+      "sha256": "2953ac2dbceb774e1f81200fb7a7fa441427bf4543ae1cd9ac8a9f7832082f5b",
+      "exact_pointer_count": 2,
+      "scope": "SCOPED"
+    },
+    "next-local-acceptance-and-custody": {
+      "path": "docs/upgrades/ri/ri-next-local-p10-acceptance-custody.json",
+      "sha256": "6a45e42414305c7bc41082c9359fdb5d1842598092fbe7cdadbf1656b5f69d23",
+      "exact_pointer_count": 5,
+      "scope": "SCOPED"
+    },
+    "local-closure-4x5-installed": {
+      "path": "docs/upgrades/ri/ri-local-closure-p04-acceptance.json",
+      "sha256": "673493990269ba6ec474d84b5af700cdedcbf4a87e4b3176f5556899a7dea069",
+      "exact_pointer_count": 5,
+      "scope": "SCOPED"
+    },
+    "full-closure-p03-forecast": {
+      "path": "docs/upgrades/ri/ri-full-closure-p03-providers.json",
+      "sha256": "bc8dcc82929829cdf226ae061c6da9fc0d875186972366da374dc07f8708bc9a",
+      "exact_pointer_count": 5,
+      "scope": "SCOPED"
+    },
+    "full-closure-p04-flow-fx": {
+      "path": "docs/upgrades/ri/ri-full-closure-p04-economics.json",
+      "sha256": "b54de7ce0e68d7c53cb42203c19c97c7024f3de25ff457aa10b236b6057c2f2a",
+      "exact_pointer_count": 4,
+      "scope": "SCOPED"
+    },
+    "full-closure-p05-transition-cost": {
+      "path": "docs/upgrades/ri/ri-full-closure-p05-mechanism.json",
+      "sha256": "c73a292e2de4433f762f552c813bc9574100c01587c602f5e959d742b17bcbb7",
+      "exact_pointer_count": 5,
+      "scope": "SCOPED"
+    },
+    "full-closure-p06-crossfit": {
+      "path": "docs/upgrades/ri/ri-full-closure-p06-crossfit.json",
+      "sha256": "207c095ed9afaf6e8c0022cef29fcea2d0f369272c166671f02ebfda9e6059e8",
+      "exact_pointer_count": 4,
+      "scope": "SCOPED"
+    },
+    "full-closure-p07-resources": {
+      "path": "docs/upgrades/ri/ri-full-closure-p07-resources.json",
+      "sha256": "7cf98fc5f37143c6b0b191db624823b4709f9498775ab39f5789ea0e82d8a241",
+      "exact_pointer_count": 4,
+      "scope": "SCOPED"
+    },
+    "q121-78-imported-reporting-debt": {
+      "path": "docs/upgrades/ri/ri-full-closure-p12-installed-78.json",
+      "sha256": "65c29513b3a4cba3ebe279dd6e77e4fdebf7b2642acbd4797d0510239adecd88",
+      "exact_pointer_count": 7,
+      "scope": "REUSE"
+    },
+    "q121-79-imported-foreign-debt": {
+      "path": "docs/upgrades/ri/ri-full-closure-p12-installed-79.json",
+      "sha256": "ad923e8dba78fd4aa9800915596a6ba0d10b745af2b4d30671d4b8ca2939462a",
+      "exact_pointer_count": 7,
+      "scope": "REUSE"
+    },
+    "q121-80-ict-v13-order-chronology": {
+      "path": "docs/upgrades/ri/ri-full-closure-p12-evidence-80.json",
+      "sha256": "6e5d9b4201bd0db095273da0f2712a775060294115048cf30e8adfb8402b71f0",
+      "exact_pointer_count": 12,
+      "scope": "REUSE"
+    }
+  },
+  "input_hashes": {
+    "docs/upgrades/ri/ri_coverage_matrix.json": "521c2ddc27e0cc9303e1c1283dbef2654c1e3448fae3dfcb2a9765cf6c2d2c01",
+    "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96",
+    "docs/upgrades/ri/ri-full-closure-p12-acceptance.json": "9e45a66ce666891822f984a72ea2bba48149b8bcf8f64fc16001ab597b1c4032",
+    "docs/upgrades/ri/ri-full-closure-p12-evidence-80.json": "6e5d9b4201bd0db095273da0f2712a775060294115048cf30e8adfb8402b71f0",
+    "docs/upgrades/ri/ri-full-closure-p12-installed-79.json": "ad923e8dba78fd4aa9800915596a6ba0d10b745af2b4d30671d4b8ca2939462a",
+    "docs/upgrades/ri/ri-confirmation-protocol.json": "211af9dbb8f165934301e6569f6d26f85ec8b6372665933714f9cd01923c4774",
+    "docs/upgrades/ri/ri-full-closure-p11-recovery-80.json": "6be8c4fae7108065ab1f6b321dfb0985df96aab0185fc1c9b66449eac6ecb1d5",
+    "docs/upgrades/ri/ri-full-closure-p09-installed-catalog-79.json": "95bb845e22d40820c39ddf4047f3f03f927fd27033b701f4ff700a14a7163af7",
+    "upgrade/implement.md": "ba62620774c497a298f55ab26de873441091afbacdf5562e3d23f009d32fbfcb",
+    "docs/upgrades/ri/ri-02-quick-report.json": "e4d30ed4b6ce2a2e346e9727b3cd51fc59a6d1cc3429c8a5b9a73e40511a34ca",
+    "docs/upgrades/ri/ri-03-quick-report.json": "c436176f68c8050211f4dc678f2e676746a3d4ce6be4fc13dbac267a3664706b",
+    "docs/upgrades/ri/ri-04-quick-report.json": "8b34dcf9c862b3d4e8828d8693aa9f705c8a5b976f20a3b4d2da831cd22f6183",
+    "docs/upgrades/ri/ri-05-evidence-report.json": "3ce5449c7e9cf03cd635946157f1846438fc4e3031b4f4f79ef8974c3a792e91",
+    "docs/upgrades/ri/ri-06-evidence-report.json": "cc6e0fb851fe2623b2f418b1434dc1dfc784d87d73a2139a70548b2412a2e063",
+    "docs/upgrades/ri/ri-07-evidence-report.json": "e934ac8b86385e4a6be8f4122cc5452f57b0537df9e3b9fd61e863f240c8d831",
+    "docs/upgrades/ri/ri-11-quick-report.json": "3d7b85a96ee254163c8dd8e49106d061873723ab978cd7d725232c440521b8bd",
+    "docs/upgrades/ri/ri-01-report.json": "7b4386a2877f9de3e5a0ef488ad200d1c7a22cbad8d2bff73400d44701af8b87",
+    "docs/upgrades/ri/ri-08-inventory-report.json": "25924eb96c671ab06053376118824aba3999d99a75eea6b8c5df373c20ae32eb",
+    "docs/upgrades/ri/ri-09-inventory-report.json": "99aa3898902419fa02385d043613563f71b08b2869cc104fd07a9ed78c8a9c65",
+    "docs/upgrades/ri/ri-r-01-mechanism.json": "16e157149f2c62366784baacdf496f657d62d0f484dc3c4bb3a7d322f48e033c",
+    "docs/upgrades/ri/ri-r-02-parameter-panel.json": "7908677eea2cc29c1811b290f039d795585888db0f4ce548cfdb7dfa1dc4aff0",
+    "docs/upgrades/ri/ri-r-03-forward.json": "f2c432661d3a7f4acf0079fe73cffb87c2d952bf07ba1d7b583333ca9af6b697",
+    "docs/upgrades/ri/ri-r-05-qualification.json": "78aa86e161fbbdab8eb99f5ad54b187965761df5c51f6cf62203255369ea76c1",
+    "docs/upgrades/ri/ri-p-02-regime-comparison.json": "f25da5c989eab57d729a3ca9eeaa484ec60f306e1aa5e02e2a76e331cb59e63d",
+    "docs/upgrades/ri/ri-p-03-causal-allocation.json": "a3a31a8f2c04b257ce4bb1413394d684379e7d26a3959a0aa2dcca147103f23c",
+    "docs/upgrades/ri/ri-p-05-qualification.json": "3d230f7cf903e28232fe368db5fc537bc73923d53659a1bbd60e4a23cde4b985",
+    "docs/upgrades/ri/ri-followup-synchronized-checkpoint.json": "6c2c13a4b7eed73a13504f8e06e7fcb2398e3240fad63311d0b96cda0ecdb717",
+    "docs/upgrades/ri/ri-mode4-native-integration.json": "91501d2dbbe79c4985c3147ced85369929f6511072b29eabdb31b910aef19a00",
+    "docs/upgrades/ri/ri-confirmation-phase-1.json": "cd0afaefb00be2914fa2107a0afd91da0d3292bacb1f565496c825d5dc372c9c",
+    "docs/upgrades/ri/ri-confirmation-phase-2.json": "db47e4b19c89ab6f0ea59b6bafa445c1ec4060475eb5969eecdc0bfd015e1b52",
+    "docs/upgrades/ri/ri-native-capture-custody.json": "cb52fb025b975fc32575cb0937eb6665a85077b218d1479a8537b3582b1fb9f9",
+    "docs/upgrades/ri/ri-native-reset-panel.json": "0e0031c150282930e8f7cd80c77b2b18bdcf023a1fcb1e6500cb80af7dba9768",
+    "docs/upgrades/ri/ri-native-transition.json": "b9a5337e0f36aa38b6a29f8383ebd93d2949d0c5fc0c39c4f204ad10ca4c4eca",
+    "docs/upgrades/ri/ri-coverage-installed.json": "be8a65d067fb86c558a750978780fea0caa7a6b389cd286c3dbfdffec25b5f31",
+    "docs/upgrades/ri/ri-mode5-reset-readback.json": "d062145d5c60aeec9d9b02aef936c239c9ca8de6cbb1bd327f5c099ee9a7bd58",
+    "docs/upgrades/ri/ri-mode5-continuous-readback.json": "0f4ad2cbdb00230ead395b8272bf06d87cdaaeaf94d855ab2197c73e1004c0c6",
+    "docs/upgrades/ri/ri-apf-multi-size.json": "195a8d723ce8624541a6122e201536ace63063779f39d229937aa47cdcb1fda7",
+    "docs/upgrades/ri/ri-quick-headless.json": "0d9ab989475f0ce5a173aadc8c52f29a6c71c3f955d7d45618a70146c86de3b7",
+    "docs/upgrades/ri/ri-goal-p01-charts.json": "0ac2e57f94c2f880f4f98cea16d8429507453a4f8a45e510f1a408f89555a299",
+    "docs/upgrades/ri/ri-goal-p02-axes.json": "d2e2e304c672fa2559b751369cc50f0ae1cc0c2bf73d3fec33f772e19ece60fb",
+    "docs/upgrades/ri/ri-goal-p03-flow-fx.json": "9962c0865b45a037bf96fa4396486738f64e44f0dd1ab1a5d038d5e6461e61b5",
+    "docs/upgrades/ri/ri-goal-p04-native-lifecycle.json": "e54650c98a3c4d423cf8f1247b3f0bb48b1ced60b7491a7a90117c8de47618a9",
+    "docs/upgrades/ri/ri-goal-p05-regime-geometry.json": "11982b59c2fe7ab141ed42a45e55776777fdb2b76fd040594b77350616aad41f",
+    "docs/upgrades/ri/ri-goal-p06-forward-readback.json": "db3f6981988f2991129f940b09a58de51cd519cbbf9d690d60f706d906e9caa8",
+    "docs/upgrades/ri/ri-goal-p07-native-risk.json": "9732fc723d443a2d8ea88042c33ed24f2ef2255dc1c9e76ff23f034210a0d58a",
+    "docs/upgrades/ri/ri-goal-p08-native-slot-readback.json": "ad0550cc1f5b78595cdb7e05eba7e7aeda11d834b76c4798a27fa137472b2479",
+    "docs/upgrades/ri/ri-goal-p09-confirmation-admission.json": "0d76a976aa10ebc0e005beae9da37245bdadeb2010ff06318435e1e520bc49f3",
+    "docs/upgrades/ri/ri-follow-on-p01-populations.json": "dd0e4e791084f8d7b51c124dd75acbc878f17d10f8674e633b09386dcf05b332",
+    "docs/upgrades/ri/ri-follow-on-p02-provider-vintages.json": "5f6d42c5c71694ddbd7c832386ca05f7a653471839b2b2d902d3b82bb4cae359",
+    "docs/upgrades/ri/ri-follow-on-p03-conditional-risk.json": "dba8f3a8168e4a0381a5425cd18c5bab11b3b0477a222574723c857656d10585",
+    "docs/upgrades/ri/ri-follow-on-p04-exposure-reference.json": "3f24a78abab77723a419a7272d8355181a634cebfd5a29eec1a3616dc843998a",
+    "docs/upgrades/ri/ri-follow-on-p05-geometry-robustness.json": "801c4b819569eb26cda7da9ad07e4039949198aa846e6580b9476da6a712d46b",
+    "docs/upgrades/ri/ri-follow-on-p06-representation.json": "050501e0f8113593f76b10e8f945e8b0d3b323a2a8baea2af644f9b352537d50",
+    "docs/upgrades/ri/ri-follow-on-p07-apf-missingness.json": "1fa073e5916b7022a6810d3a23980de513a9e03faa38120d2fb677f8efb2b8bd",
+    "docs/upgrades/ri/ri-follow-on-p08-dossier-publication.json": "5087c8f0e1dc4537865b18bfc438a8712e336bac86cac665e8695d93536df179",
+    "docs/upgrades/ri/ri-follow-on-p09-frozen-runtime.json": "a8ece94c2bfcd79534f3775cb3967c4ee3a2f65f155675bd8a942702e193e9b3",
+    "docs/upgrades/ri/ri-follow-on-p10-differential-qualification.json": "746d4e8bc8e9f8e6774e9b0341cd258b7bc3ee8be187b16bc247c1b372a18f51",
+    "docs/upgrades/ri/ri-next-local-p02-economics-controls.json": "ce26edd3c62ba1f6968e29f95a47ec9198bcd225954145577cd6da42fdcb20af",
+    "docs/upgrades/ri/ri-next-local-p03-opportunity-lineage.json": "1c872fdd3addbb0f4689ed19e549c8136d16ed5166868f268cdc2f24b7b4d3e9",
+    "docs/upgrades/ri/ri-next-local-p04-first-divergence.json": "a425a6d2c8c9aa7cd177b835b209d3f482a78ab48e5b956ff6dadfe51be1ed31",
+    "docs/upgrades/ri/ri-next-local-p05-reactive-migration.json": "b43361a41bd2f9636bcb0fb95609f4455eeeaed9006f7f8e04c37aacd0e110b2",
+    "docs/upgrades/ri/ri-next-local-p06-recovery-cohorts.json": "57e5b4b487351b82bc7e117cd3698bf29171e8829611f9db042c3548409b3454",
+    "docs/upgrades/ri/ri-next-local-p07-risk-and-slots.json": "dc5dfe67bde54077192bab518315ce48a63ab69b21b6317865df2e93a4a9eae7",
+    "docs/upgrades/ri/ri-next-local-p08-pilot-usability.json": "91fcea9986c181b5d3b79bd3c557c3d2205e297157dd170c81ab45bd30fcd5e0",
+    "docs/upgrades/ri/ri-next-local-p09-crossfit-and-confirmation.json": "2953ac2dbceb774e1f81200fb7a7fa441427bf4543ae1cd9ac8a9f7832082f5b",
+    "docs/upgrades/ri/ri-next-local-p10-acceptance-custody.json": "6a45e42414305c7bc41082c9359fdb5d1842598092fbe7cdadbf1656b5f69d23",
+    "docs/upgrades/ri/ri-local-closure-p04-acceptance.json": "673493990269ba6ec474d84b5af700cdedcbf4a87e4b3176f5556899a7dea069",
+    "docs/upgrades/ri/ri-full-closure-p03-providers.json": "bc8dcc82929829cdf226ae061c6da9fc0d875186972366da374dc07f8708bc9a",
+    "docs/upgrades/ri/ri-full-closure-p04-economics.json": "b54de7ce0e68d7c53cb42203c19c97c7024f3de25ff457aa10b236b6057c2f2a",
+    "docs/upgrades/ri/ri-full-closure-p05-mechanism.json": "c73a292e2de4433f762f552c813bc9574100c01587c602f5e959d742b17bcbb7",
+    "docs/upgrades/ri/ri-full-closure-p06-crossfit.json": "207c095ed9afaf6e8c0022cef29fcea2d0f369272c166671f02ebfda9e6059e8",
+    "docs/upgrades/ri/ri-full-closure-p07-resources.json": "7cf98fc5f37143c6b0b191db624823b4709f9498775ab39f5789ea0e82d8a241",
+    "docs/upgrades/ri/ri-full-closure-p12-installed-78.json": "65c29513b3a4cba3ebe279dd6e77e4fdebf7b2642acbd4797d0510239adecd88",
+    "docs/upgrades/ri/ri-full-closure-p01-baseline.json": "8f2dc42167485d2ac8ae341137a68169f0c600222b6e2f9f82768564a0c154b0",
+    "docs/upgrades/ri/ri-full-closure-p09-runtime.json": "28faac903cb5039a79b4233463070da9c16fa3d2608cc28072a45491335cd447",
+    "docs/upgrades/ri/ri-full-closure-p10-usability.json": "ee12e911cc49535fbb432af511bfc9cc7647d1cbd737a14fff59207bff52e9fe",
+    "docs/upgrades/ri/ri-full-closure-p11-confirmation.json": "7946c93ace363b838edcbdd2a44ee0a29449079e4b534fc6f21d399f6cae2817"
+  },
+  "external": {
+    "custody_missing": 15988,
+    "custody_changed": 3,
+    "independent_looks": 0,
+    "independent_outcomes_read": 0,
+    "missing_independent_bindings": [
+      "evaluation_manifest_id",
+      "evaluation_source_sha256",
+      "covered_utc_interval",
+      "registered_origins",
+      "cutoff_utc",
+      "untouched_attestation_id",
+      "current_grant_id",
+      "permitted_development_manifests_and_eligible_revisions",
+      "independent_reviewer",
+      "reviewer_admission_id"
+    ],
+    "first_look_approval": "GATED",
+    "ci": "GATED",
+    "merge": "GATED",
+    "release": "GATED",
+    "release_ready": false
+  },
+  "resources": {
+    "scratch_paths": [],
+    "builds": 0,
+    "financial_or_optimizer_runs": 0,
+    "new_distributions": 0,
+    "peak_rss_bytes": 38600704,
+    "repeat_content_equal": true,
+    "run_timeout_seconds": 60,
+    "disk_read_only_report_budget_bytes": 2097152,
+    "remaining_scratch_bytes": 0,
+    "free_bytes": 6324867072,
+    "free_inodes": 5643800,
+    "retained_bytes": 369293
+  },
+  "verifier_receipts": {
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/review-register-80/admission-plan.patch": "13d8032de7efd1cfa45e3bee7311a734103fd74d03de21264a69a4844d986c1c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/review-register-80/reconcile.py": "857bd26bf5bbfc066c342c70c35f8122b6a205f9d14c71e1991ca63e5f07c4f1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/review-register-80/register-00.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/review-register-80/register-01.json": "96dfba25d1a07095939acdf27100437fd7abb82b632385f5563721e4036220d2",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/review-register-80/register-02.json": "eba35b9ee6aff8f4d536a356cacd953850971d4b4a1da0b72d97556b932eb31c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/review-register-80/timing-01.log": "2eea1aeb9b220c7564009a9c7f5ff43343161a291472b281db437018295e40aa",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/review-register-80/timing-02.log": "2d2c02be94cdab34078ca993b4071762b6357f28978f2c1ced7612baea4856c7",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/review-register-80/timing.log": "baed93549743c6405cc91f01d4544fd99f99eb6f1aed29f2df510b98939fdab3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/review-register-80/verify-00.log": "6e7f10037e96001d8296f60b3fff5e062228a8e89d9827c595c3cec86d6dd5f5",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/review-register-80/verify-01.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/review-register-80/verify-02.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "first_preflight_failure": "The guide fragment check originally omitted the V1.1 heading anchor. All 40 V1.1 rows are required and included."
+}

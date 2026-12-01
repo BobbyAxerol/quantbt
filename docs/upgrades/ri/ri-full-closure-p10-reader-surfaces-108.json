@@ -1,0 +1,325 @@
+{
+  "candidate": "3e10762ecb58c77dd26f0faa843adbcd4d7f2269",
+  "cases": [
+    "tests.diagnostics.test_quick_dossier::test_dossier_preserves_values_refs_and_partial_coverage_across_sources",
+    "tests.diagnostics.test_quick_dossier::test_optional_population_uses_exact_authorization_even_after_a_warm_run",
+    "tests.diagnostics.test_quick_dossier::test_strict_nulls_and_terminal_population_are_independent",
+    "tests.diagnostics.test_quick_dossier::test_selected_growth_uses_original_intervals_and_survives_export[B]",
+    "tests.diagnostics.test_quick_dossier::test_selected_growth_uses_original_intervals_and_survives_export[None]",
+    "tests.diagnostics.test_quick_dossier::test_selected_growth_does_not_hide_terminal_or_compound_a_surviving_subset",
+    "tests.diagnostics.test_quick_dossier::test_unavailable_episode_does_not_mark_missing_population_complete",
+    "tests.diagnostics.test_quick_dossier::test_export_commit_is_hash_bound_read_only_and_refuses_overwrite",
+    "tests.diagnostics.test_quick_dossier::test_export_interrupt_leaves_no_commit_and_a_fresh_destination_works",
+    "tests.diagnostics.test_quick_dossier::test_headless_chart_reopens_committed_quick_values_and_has_no_source_work",
+    "tests.diagnostics.test_quick_dossier::test_headless_chart_preserves_terminal_gap_and_unrequested_panel",
+    "tests.diagnostics.test_quick_dossier::test_quick_categories_paginate_without_losing_values_or_support",
+    "tests.diagnostics.test_quick_dossier::test_cold_dossier_rejects_budget_tampering_and_links",
+    "tests.diagnostics.test_quick_dossier::test_quick_cli_rejects_multi_run_or_apf_research_before_reading_sources[extra0]",
+    "tests.diagnostics.test_quick_dossier::test_quick_cli_rejects_multi_run_or_apf_research_before_reading_sources[extra1]",
+    "tests.diagnostics.test_dossier_publication::test_chunk_failure_short_write_retry_and_snapshot_reader",
+    "tests.diagnostics.test_dossier_publication::test_quick_review_joins_exact_original_mark_keys_and_stays_bounded",
+    "tests.diagnostics.test_dossier_publication::test_research_failure_and_abstention_keep_original_scope",
+    "tests.diagnostics.test_ri_closure_controls::test_origin_similarity_uses_features_and_separates_injected_response_error",
+    "tests.diagnostics.test_ri_closure_controls::test_origin_similarity_support_budget_and_version_validation",
+    "tests.diagnostics.test_ri_closure_controls::test_dense_similarity_refuses_before_reducing_partial_output",
+    "tests.diagnostics.test_ri_closure_controls::test_predictable_state_main_effect_has_zero_candidate_switching_value",
+    "tests.diagnostics.test_ri_closure_controls::test_hindsight_rank_reversal_has_no_seeded_origin_context_signal[1108]",
+    "tests.diagnostics.test_ri_closure_controls::test_hindsight_rank_reversal_has_no_seeded_origin_context_signal[7421]",
+    "tests.diagnostics.test_ri_closure_controls::test_hindsight_rank_reversal_has_no_seeded_origin_context_signal[9179]",
+    "tests.diagnostics.test_ri_closure_controls::test_response_first_predicts_relative_outcome_without_future_state",
+    "tests.diagnostics.test_ri_closure_controls::test_sparse_three_year_quick_context_and_warm_rights_invalidation",
+    "tests.diagnostics.test_crossfit::test_signed_full_horizon_gap_keeps_terminal_and_selection_frozen",
+    "tests.diagnostics.test_crossfit::test_missing_operand_preserved_before_common_mask",
+    "tests.diagnostics.test_crossfit::test_future_training_labels_and_reordered_roster_fail_closed",
+    "tests.diagnostics.test_crossfit::test_multiblock_signed_terminal_and_paired_refit_sensitivity",
+    "tests.diagnostics.test_crossfit::test_multiblock_earlier_review_is_invariant_to_future_outcomes_and_state",
+    "tests.diagnostics.test_crossfit::test_multiblock_embargo_and_label_maturity_are_independent",
+    "tests.diagnostics.test_crossfit::test_multiblock_requires_exact_capital_cutoff_and_order",
+    "tests.diagnostics.test_crossfit::test_multiblock_refuses_oversized_training_ledger_before_scoring",
+    "tests.diagnostics.test_regime_opportunity::test_cutoff_denominators_quantity_and_all_origin_economics",
+    "tests.diagnostics.test_regime_opportunity::test_duplicate_and_future_report_leave_past_view_unchanged",
+    "tests.diagnostics.test_regime_opportunity::test_invalid_lineage_cannot_enter_either_review[event_match0-update0-expired predecessor]",
+    "tests.diagnostics.test_regime_opportunity::test_invalid_lineage_cannot_enter_either_review[event_match1-update1-exceeds]",
+    "tests.diagnostics.test_regime_opportunity::test_invalid_lineage_cannot_enter_either_review[event_match2-update2-ratios]",
+    "tests.diagnostics.test_regime_opportunity::test_invalid_lineage_cannot_enter_either_review[event_match3-update3-eligible window]",
+    "tests.diagnostics.test_regime_opportunity::test_grant_before_read_resource_limits_and_conflicting_duplicate",
+    "tests.diagnostics.test_regime_response_study::test_four_arms_positive_control_and_scenario_sign_reversal",
+    "tests.diagnostics.test_regime_response_study::test_no_gain_on_block_shift_null_and_presentation_aliases",
+    "tests.diagnostics.test_regime_response_study::test_future_targets_features_and_failure_rows_preserve_known_prefix",
+    "tests.diagnostics.test_regime_response_study::test_fail_closed_on_role_source_clock_and_budget",
+    "tests.diagnostics.test_regime_response_study::test_catalog_limits_stop_before_read_and_keep_canonical_snapshots",
+    "tests.diagnostics.test_regime_provider_vintages::test_calendar_preset_is_sealed_and_read_through_reviewed_intervals",
+    "tests.diagnostics.test_regime_provider_vintages::test_namespace_permutation_and_mapping_revision_do_not_inflate_transitions",
+    "tests.diagnostics.test_regime_provider_vintages::test_funding_uses_inclusive_publication_cutoff_and_separate_rate_vintages",
+    "tests.diagnostics.test_regime_forecast::test_scores_use_identical_matured_roster_and_registered_class_order",
+    "tests.diagnostics.test_regime_forecast::test_future_revision_cannot_change_the_semantic_prefix",
+    "tests.diagnostics.test_regime_forecast::test_fallback_for_unknown_state_and_no_eligible_issue",
+    "tests.diagnostics.test_regime_forecast::test_refuses_unqualified_forecast_contracts[future_fit-fixed past fit]",
+    "tests.diagnostics.test_regime_forecast::test_refuses_unqualified_forecast_contracts[smoothing-unsupported forecast emission]",
+    "tests.diagnostics.test_regime_forecast::test_refuses_unqualified_forecast_contracts[self_label-latent self-labels]",
+    "tests.diagnostics.test_regime_forecast::test_refuses_unqualified_forecast_contracts[too_early-cannot mature before]",
+    "tests.diagnostics.test_regime_forecast::test_refuses_unqualified_forecast_contracts[unbound_target-exact plan and authority]",
+    "tests.diagnostics.test_regime_forecast::test_refuses_unqualified_forecast_contracts[unnormalized-must sum to one]",
+    "tests.diagnostics.test_regime_forecast::test_current_grant_cutoff_and_budgets",
+    "tests.diagnostics.test_regime_forecast::test_named_capabilities_identify_exact_scopes",
+    "tests.apf_q12114.test_research_dossier::test_public_example_and_cli_export_are_byte_identical",
+    "tests.apf_q12114.test_research_dossier::test_headless_exposure_preserves_observed_extrema_and_coverage",
+    "tests.apf_q12114.test_research_dossier::test_tamper_and_unknown_request_fields_fail_before_render",
+    "tests.apf_q12114.test_research_dossier::test_missing_blocker_display_and_sparse_panel_default_refusal",
+    "tests.apf_q12114.test_research_dossier::test_failed_export_and_existing_archive_refuse_without_commit",
+    "tests.apf_q12114.test_research_dossier::test_dossier_record_rejects_section_substitution",
+    "tests.apf_q12114.test_research_dossier::test_unsupported_mechanism_component_is_refused",
+    "tests.apf_q12114.test_regime_dossier::test_example_memory_directory_and_actual_cli",
+    "tests.apf_q12114.test_regime_dossier::test_headless_dependence_uses_exact_cells_support_and_bounds",
+    "tests.apf_q12114.test_regime_dossier::test_renderer_reads_original_values_without_execution",
+    "tests.apf_q12114.test_regime_dossier::test_failed_export_has_no_commit_marker_and_source_is_protected",
+    "tests.apf_q12114.test_regime_dossier::test_cli_refuses_changed_runs_and_source_bound_allocation_id"
+  ],
+  "checkpoint_reads": 0,
+  "cleanup": {
+    "mount_inactive": true,
+    "observed_tmpfs_bytes_reclaimed": 53735424,
+    "scratch_paths": [],
+    "stages": {
+      "direct": {
+        "after": {
+          "bytes": 6429544448,
+          "inodes": 1273123
+        },
+        "before": {
+          "bytes": 6412275712,
+          "inodes": 1271056
+        },
+        "host_processes": 173,
+        "removed": [
+          "child-origin",
+          "mpl",
+          "numba-cache",
+          "pytest",
+          "site"
+        ],
+        "verified_pins": 30
+      },
+      "rebuilt": {
+        "after": {
+          "bytes": 6429544448,
+          "inodes": 1273123
+        },
+        "before": {
+          "bytes": 6412275712,
+          "inodes": 1271056
+        },
+        "host_processes": 172,
+        "removed": [
+          "child-origin",
+          "mpl",
+          "numba-cache",
+          "pytest",
+          "site"
+        ],
+        "verified_pins": 34
+      },
+      "source": {
+        "after": {
+          "bytes": 6429544448,
+          "inodes": 1273123
+        },
+        "before": {
+          "bytes": 6423252992,
+          "inodes": 1271933
+        },
+        "host_processes": 172,
+        "removed": [
+          "child-origin",
+          "mpl",
+          "numba-cache",
+          "pytest"
+        ],
+        "verified_pins": 26
+      },
+      "terminal": {
+        "after": {
+          "bytes": 6442450944,
+          "inodes": 1274046
+        },
+        "before": {
+          "bytes": 6429544448,
+          "inodes": 1273123
+        },
+        "host_processes": 172,
+        "removed": [
+          "git-objects",
+          "source"
+        ],
+        "verified_pins": 35
+      }
+    }
+  },
+  "cli_origin_sequence_shared": true,
+  "counts": {
+    "test_crossfit": 8,
+    "test_dossier_publication": 3,
+    "test_quick_dossier": 15,
+    "test_regime_dossier": 5,
+    "test_regime_forecast": 11,
+    "test_regime_opportunity": 7,
+    "test_regime_provider_vintages": 3,
+    "test_regime_response_study": 5,
+    "test_research_dossier": 7,
+    "test_ri_closure_controls": 9
+  },
+  "financial_runs": 0,
+  "holdout_looks": 0,
+  "native_imports": 0,
+  "optimizer_runs": 0,
+  "phase_steps": [
+    46,
+    47,
+    57
+  ],
+  "pins": {
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-working-correction-108.json": "4c189780d95306a323f019ecf4b1914e7854ec1b33c769ec8c991c16c8e906b1",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-cumulative-working-correction-108.json": "05f03564ed0e1290afbe865b35c6e32edc74058083ad136b4dd7527f29c0cbb7",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-packages-cumulative-working-correction-108.json": "355ca44583c5c63590105ed96c015c4dd31c19d939dcf3e057dab147492dfd23",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-static-cumulative-working-correction-108.json": "57fcf76e8796a2dc47fdd26e7d4dd0898345e08dd11598b563f02eebe2678d95",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-077-static-cumulative-working-correction-108/retained-control/candidate-parent-relative.pack": "9e928f5159279e95c97e8a1014bfefc8d9647d0755e0d29825bcc9438d643968",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-077-static-cumulative-working-correction-108/retained-control/candidate_pack.json": "6c910d95dce98565734e282a79ff8f74e852f9346d4ccb18ce230d8e1e433a65",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-077-static-cumulative-working-correction-108/retained-control/synchronization.json": "f09967781094bd3527af412d149d8fc841150efbd4d8fe419ed0fe2b2b540f77",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-079-wheels-cumulative-working-correction-108/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl": "faaa4eb0d56ed97e097491665d24dc4bbe622c340cd2c0d4a8bf7ce59a390112",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-079-wheels-cumulative-working-correction-108/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": "faaa4eb0d56ed97e097491665d24dc4bbe622c340cd2c0d4a8bf7ce59a390112",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-085-reader-surfaces-108/admission.json": "3b90ecac336c5190531903c452a5b4c9c645123d7b8df75db507ab67bf57e2a1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-085-reader-surfaces-108/admission.md": "e668f6407580a522b65b83d5f61850578171e2e6419a15ab9761dd0e8e4e426b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-085-reader-surfaces-108/cleanup.py": "a719e0b953f0fce766e7d51b0f4e9b73d0ca3da6525fdf096fad78f0f3e0da9e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-085-reader-surfaces-108/execute.sh": "2b8f33f72da0e5d8b8485da2d8b94018cbb2a8e9b28686c32865f160d3c2386d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-085-reader-surfaces-108/failure-cleanup.json": "20d9b02a60a818da01c7e2cbf1e9efaaa2ba88b118a6eadad2ae672d863f4afc",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-085-reader-surfaces-108/journal.jsonl": "7004ce0e240fcb16522765012992d64695d2c3e39c92bc4a90ef2ca9f8af4f5c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-085-reader-surfaces-108/logs/restore.log": "3c45c592ed8e2e27703e412d640a5979fdc8e72c9d46ad1e6107e2ad74073097",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-085-reader-surfaces-108/logs/source.log": "35920f4daae0f6c7be5083e522f6372cce5cfe74a78b459382d41ea29d655e8e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-085-reader-surfaces-108/mount.sh": "241b217d67644506c846a98891c4bee68f5198fa9f03e5f847fc7660278cdfd8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-085-reader-surfaces-108/probe.py": "6e587b9abf4cf25d3846036e0585b7ac5a8634310415c2febd5f4e1d8d634a5c",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-085-reader-surfaces-108/restore.py": "417aaf8f900e5c4bae21cd8a235ab0289d561e82d2d26f82a247f0a9f216a439",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-085-reader-surfaces-108/retained-control/mount.log": "f9fee28e0ee484f068ea4937f5605f799beac01acf0ae476785a9bebc43bac22",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-085-reader-surfaces-108/retained-control/restore.json": "7b33f8319842cb5650092815c547f7cd0fff62d663ea102bf54322c4f3d43f26",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-085-reader-surfaces-108/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-085-reader-surfaces-108/sitecustomize.py": "19fc283d4e697845e300726824b25854ac39960c2c865ce9da88acc715c3aace",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-086-reader-surfaces-108/admission.json": "3b90ecac336c5190531903c452a5b4c9c645123d7b8df75db507ab67bf57e2a1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-086-reader-surfaces-108/admission.md": "e668f6407580a522b65b83d5f61850578171e2e6419a15ab9761dd0e8e4e426b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-086-reader-surfaces-108/cleanup.py": "a719e0b953f0fce766e7d51b0f4e9b73d0ca3da6525fdf096fad78f0f3e0da9e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-086-reader-surfaces-108/execute.sh": "2b8f33f72da0e5d8b8485da2d8b94018cbb2a8e9b28686c32865f160d3c2386d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-086-reader-surfaces-108/journal.jsonl": "0b25077418049cc5155fc45f0cdd49266078b97770ded8850bcf2435442dab10",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-086-reader-surfaces-108/logs/direct.log": "965cb42fe3437169de58d66d06d51362ec30b074376c8d53e58c2c652c5d5517",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-086-reader-surfaces-108/logs/rebuilt.log": "365568bba604ade3f89fcc06ac09c177b496b88aae0eca168a1cf86553f55e13",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-086-reader-surfaces-108/logs/restore.log": "845375f642bc6d6c396c9a31a612c4707df0c2cbcf0304eba2f152624afeb350",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-086-reader-surfaces-108/logs/source.log": "a44134b3478711ac2c65fd46ce81b19ee65e8a8061191c6a871398607750da0a",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-086-reader-surfaces-108/mount.sh": "241b217d67644506c846a98891c4bee68f5198fa9f03e5f847fc7660278cdfd8",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-086-reader-surfaces-108/probe.py": "a91de319020aacf4666d67cd25a8ff9d331d03052170a4447be77e8f87baa31e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-086-reader-surfaces-108/restore.py": "417aaf8f900e5c4bae21cd8a235ab0289d561e82d2d26f82a247f0a9f216a439",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-086-reader-surfaces-108/retained-control/cleanup-direct.json": "6fb558d158d277c53cf5e19d7682f8c5d701e6f0fd20d0e3f0a5e2559c639c61",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-086-reader-surfaces-108/retained-control/cleanup-rebuilt.json": "358c2e188f11cbf5c3fdc3aa3eb7b2576fb586aa96532880cc9817ed68589e19",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-086-reader-surfaces-108/retained-control/cleanup-source.json": "1f09d3ff63e0ae3ee5e98be8c6ed483e30f38b58c705430a9cde78369c108900",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-086-reader-surfaces-108/retained-control/cleanup-terminal.json": "107d007123876efacbb8f04dec62711a0e874fb867e7ea91fb817aaa943734da",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-086-reader-surfaces-108/retained-control/direct.json": "ba9154db7ccbd20cf1e83aa41a72767c113e70a3d694bbf745c310dad6d86b86",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-086-reader-surfaces-108/retained-control/mount.log": "bac6cdcbcbcf1c3935695d758ae63f87bbdbde85d49af2481b56e0ac0db2ee96",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-086-reader-surfaces-108/retained-control/readers-direct.xml": "a710cc1bceb8db99b4fa4ca39659e274b2102498d11356ad4c8762b9806f7c23",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-086-reader-surfaces-108/retained-control/readers-rebuilt.xml": "88bd80e625436a3bb223309e1fd6a030a2c15aa9548340315880933bb1b5c1fc",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-086-reader-surfaces-108/retained-control/readers-source.xml": "f45a52d53a40722b377353ef6fe1fce50095f85f67d19b7876c7718bd0121dba",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-086-reader-surfaces-108/retained-control/rebuilt.json": "1ab26aab5a8a5e89fdae3c89756bb689a93268a1ce8d571765f4f8555f1174a0",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-086-reader-surfaces-108/retained-control/restore.json": "7b33f8319842cb5650092815c547f7cd0fff62d663ea102bf54322c4f3d43f26",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-086-reader-surfaces-108/retained-control/source.json": "06b374c91678718498989c785ccc2119fe65d7035a406a30cbbb3e55cb750a51",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-086-reader-surfaces-108/ri_reader_guard.py": "7186826918e2a57bfe50b57786df6020623a8d61040cdbc8f4f997f05bb3a767",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-086-reader-surfaces-108/run.py": "6ae5215b1f6da5b06af8fe83dac408ea238a26b20f865ef24e1a93313ea79fe3",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-086-reader-surfaces-108/sitecustomize.py": "e362b2bbc871860770ec441b89ceb504fbd82719df593a3d58470d9cb6a8c69b"
+  },
+  "prior_roster_overlap": 0,
+  "q121": "d0c44df61c159d778f53349b2227f4ab62b96016",
+  "retained_failed_pretest": "FAILED_PRE_TEST_SYSTEM_SITECUSTOMIZE",
+  "roles": {
+    "direct": {
+      "artifact": {
+        "bytes": 2571096,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-079-wheels-cumulative-working-correction-108/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "faaa4eb0d56ed97e097491665d24dc4bbe622c340cd2c0d4a8bf7ce59a390112"
+      },
+      "cli_children": 3,
+      "cli_import_counts": [
+        387,
+        377,
+        375
+      ],
+      "imported_modules": 417,
+      "junit_sha256": "a710cc1bceb8db99b4fa4ca39659e274b2102498d11356ad4c8762b9806f7c23",
+      "rss_bytes": 289415168,
+      "run_wall_seconds": 29.23,
+      "total": 73
+    },
+    "rebuilt": {
+      "artifact": {
+        "bytes": 2571096,
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-079-wheels-cumulative-working-correction-108/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "faaa4eb0d56ed97e097491665d24dc4bbe622c340cd2c0d4a8bf7ce59a390112"
+      },
+      "cli_children": 3,
+      "cli_import_counts": [
+        387,
+        377,
+        375
+      ],
+      "imported_modules": 417,
+      "junit_sha256": "88bd80e625436a3bb223309e1fd6a030a2c15aa9548340315880933bb1b5c1fc",
+      "rss_bytes": 287719424,
+      "run_wall_seconds": 29.91,
+      "total": 73
+    },
+    "source": {
+      "artifact": null,
+      "cli_children": 3,
+      "cli_import_counts": [
+        387,
+        377,
+        375
+      ],
+      "imported_modules": 417,
+      "junit_sha256": "f45a52d53a40722b377353ef6fe1fce50095f85f67d19b7876c7718bd0121dba",
+      "rss_bytes": 286212096,
+      "run_wall_seconds": 30.38,
+      "total": 73
+    }
+  },
+  "source_pins": {
+    "candidate": "3e10762ecb58c77dd26f0faa843adbcd4d7f2269",
+    "fixtures": {
+      "examples/regime_intelligence_apf.py": "3b58bf16e218ec818af397d43a31cdbde5e72d361726183be27d067709e2aa5d",
+      "examples/regime_intelligence_quick.py": "718b1a44f10b0b6b6d5db665da9ebc8fe76031949988b39119da8c47a1080362",
+      "examples/regime_intelligence_research.py": "b6967ca05eeb923d6b8cfe98276004eea831d170435c221132e8d7e16a9a4bf7",
+      "examples/ri_research_forward.py": "a4548660e813089f4b2302ccbedfe169315054915d50c91938f903dafb1b94c4",
+      "examples/ri_research_mechanism.py": "e78b7f7949296eb10bc91afe59da508f03def02b74a3604065ad9a86a9a744d0",
+      "examples/ri_research_panel.py": "21173b09d046368b7091cafbfd9f36cdb855ccccf3ffdc4497dce97ba4d6e2fa",
+      "examples/shared_decision_reporting.py": "aaacc390693f2fc727085b939599c5a37efc8d81d6de85bb65518fc0544a5678",
+      "tests/apf_q12113/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/apf_q12113/fixtures.py": "8d91c5baeeee42dbe82fc199ae1d11d4db42ffd45ae7bb8b831a21160c82b86a",
+      "tests/apf_q12113/test_sources.py": "98136505924c79620039ea79c43f2419f0648149a5be08099f8b50d27ebd6d09",
+      "tests/apf_q12114/__init__.py": "5e975a75dd73ce7899e0ec7ebacf8153ca14ef8673afcc483e7642bc3eca9049",
+      "tests/apf_q12114/test_regime_dossier.py": "d1ae64fcfcce3605699f25b198ae7c559f119f1dadf5112165e19b239c5f4380",
+      "tests/apf_q12114/test_research_dossier.py": "bc4f938daa108db4531c3c0a54eefcf121394b15bea8d77792a3b2b5a4e9dca6",
+      "tests/diagnostics/test_crossfit.py": "2e368b9140498d4d7f46b2a5e8774b40d823f3acb05ba044186c4f3f391de17c",
+      "tests/diagnostics/test_dossier_publication.py": "72b9e2886a6983045ef0cffd63044fb23b09d6802213f40f3c16e4af5a0b97da",
+      "tests/diagnostics/test_quick_dossier.py": "b0433530654d61996d458a782d772a576396212c928f7be26f781919fb061725",
+      "tests/diagnostics/test_quick_preflight.py": "1b2df9adadf693fc458c4874ccf4d603b2f89a702218f8af63592b98b5b59582",
+      "tests/diagnostics/test_regime_forecast.py": "4db7efd4c251c1ca53aee1e2eb9c88655b737ca3a454f0aab6c2db57c46bf42f",
+      "tests/diagnostics/test_regime_geometry_robustness.py": "6f38a6acf1a95495fc66bca485f6ec93b74d94fd5a7f8fb8ae31bbc84d0d92f3",
+      "tests/diagnostics/test_regime_opportunity.py": "20ce02ea40457ef680be43aaf9ba952d9128c927ea05ebcf9b424339ef0101e1",
+      "tests/diagnostics/test_regime_provider_vintages.py": "046ba5e49e987c448e37ac2fffe53c59ac1ae748ef27d9686349e25794b6b9c3",
+      "tests/diagnostics/test_regime_response_study.py": "a9e6c69b7f48ea6379f3e9553d29f7c714acd3d3ae7fd953a382adb0c4115401",
+      "tests/diagnostics/test_ri_closure_controls.py": "182b02a7303e45a7cbcd4713a66fd5d620d62d8b44ad3f08d3fb97bf2f74d97c"
+    },
+    "source_files": 827
+  },
+  "status": "SCOPED_READER_SURFACE_PASS",
+  "unqualified": [
+    "independent notebook kernel",
+    "deployed portal",
+    "per-table Parquet dossier exports",
+    "pilot reviewer",
+    "active native and WFO workloads"
+  ]
+}

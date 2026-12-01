@@ -39,3 +39,14 @@ def requires_historical_funding(carry_bundle):
     """Cold capability requirement for exogenous entitlement input events."""
     events = () if carry_bundle is None else carry_bundle.events
     return any(event.kind == "funding_entitlement" and event.available_at > event.economic_at for event in events)
+
+
+ORDER_QUOTA_LAW_PREFIX = "order_quota_per_period:"
+ORDER_QUOTA_CAPABILITY = "financial_order_quota_borrow_v1"
+
+
+def order_quota_capabilities(carry_bundle):
+    events = () if carry_bundle is None else carry_bundle.events
+    if any(event.kind == "borrow_terms" and event.law.startswith(ORDER_QUOTA_LAW_PREFIX) for event in events):
+        return (ORDER_QUOTA_CAPABILITY,)
+    return ()

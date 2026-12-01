@@ -1,5 +1,7 @@
 # QuantBT Upgrade Implementation Plan
 
+[Regime Intelligence V1.2 companion](#ri-v12-companion)
+
 ## Current 1.2.1 Upgrade - Economics, Multi-Leg Execution And APF
 
 **Current acceptance (24 November 2026 UTC):**
@@ -60645,3 +60647,12577 @@ and executed after the planning checkpoint. The candidate pair is frozen, not
 built/published. No following phase or remote/release action starts automatically. Subsequent
 approvals, scope changes and actual receipts remain append-only under the shared
 journal/report contract, preserving failed and partial attempts.
+
+---
+
+<a id="ri-v12-companion"></a>
+## Regime Intelligence V1.2 Companion To Q121
+
+**Status:** `PLAN_APPROVED / RI-01_APPROVED_COMPLETE / RI-02_QUICK_APPROVED_COMPLETE / RI-03_QUICK_APPROVED_COMPLETE / RI-04_QUICK_APPROVED_COMPLETE / RI-11_QUICK_APPROVED_COMPLETE / RI-Q_SCOPED_APPROVED_COMPLETE / RI-05_EVIDENCE_APPROVED_COMPLETE / RI-06_EVIDENCE_APPROVED_COMPLETE / RI-07_EVIDENCE_APPROVED_COMPLETE / RI-08_INVENTORY_APPROVED_COMPLETE / RI-09_INVENTORY_APPROVED_COMPLETE / RI-P_FIVE_STEP_SCOPED_COMPLETE`.
+The owner accepted the RI-08 inventory and approved the initial read-only
+RI-09 inventory on 27 November 2026 UTC. RI-10 and RI-12
+were planned at that checkpoint. On 28 November 2026 UTC, the owner accepted
+the scoped RI-09 inventory and approved the five scoped RI-P work items.
+See the [continuous package](#ri-apf-five-work-items) for current admissions.
+The companion extends
+the existing [16-phase Q121 plan](#q121-phase-map)
+and uses its execution, accounting, preparation, WFO, results, and audit owners.
+RI starts with read-only research diagnostics. Experiments use explicit requests
+to qualified QuantBT routes. Public defaults and methodology are governed by the
+existing versioned contracts. Release, merge and publication have separate gates.
+
+**Guide:** [Regime Intelligence V1.2](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md),
+[V1.2 clarifications](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#v12-delta),
+[track map](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s11) and
+[acceptance register](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12).
+The supplied guide is pinned as SHA-256
+`8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96`.
+Read the full linked track and its referenced contracts before that track opens.
+
+**Branch and ownership:** `feat/regime-intelligence-v1.2` in
+`upgrade/local/ri-v1.2`, branched from committed Q121 checkpoint
+`353fa519fdd9aaa49270c758d783a00d9a39d949` on the dev-derived
+`feat/v1.2.1-economics-apf` branch. This is the planning source pin. RI-01
+establishes source and installed-artifact eligibility for each proposed route.
+The Q121 [handoff](../docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md)
+and [16.7](#q121-16-7)/[16.8](#q121-16-8) remain the integration references.
+At setup, the Q121 checkout had pending durable callback restore work and local
+edits in this file. RI owns the new navigation and companion section. Q121 owns
+its existing sections and controller changes. The plan edits use separate hunks.
+Adopt a later Q121 checkpoint only after checking shared contracts and the
+applicability of evidence on that checkpoint.
+Treat Reporting, information clocks, outcome populations, WFO/scheduler, APF and
+callback restore as shared contracts when applicable. Before a shared edit,
+base sync or commit, follow the [parallel-upgrade rule](../AGENTS.md#parallel-upgrades-and-phase-review)
+and record any overlap, owner, integration order and affected evidence.
+
+**Source binding and guide mismatches:** Treat public documentation, RFC names,
+and guide examples as leads. For each proposed output, bind the actual import,
+producer/consumer symbol, version, witnesses, route/profile, retention and
+compatibility behavior to a pinned source. Classify an existing implementation
+as verified only after equivalent behavior is demonstrated at the affected route.
+For differences, record the guide intent, observed source behavior, proposed
+adaptation, impact and expected test. Preserve approved economics and causal
+semantics while adapting names, module layout and extension points. Seek an owner
+decision before changing approved scope, semantics, defaults or acceptance gates.
+For example, [Reporting V1](../docs/metrics/PUBLIC_REPORTING.md#populations-and-coverage)
+and the flow-aware reducers need separate route and witness checks. A source
+symbol alone establishes neither installed support nor equivalent population.
+
+**Shared gates:** Track `RI_REQUIRED`, `REUSE_REQUIRED`, `PROFILE_GATED` and
+`OPTIONAL_RESEARCH` work per output, route, profile and data role. Link all
+112 V1, 40 V1.1 and 64 V1.2 records to dispositions in the coverage matrix.
+Use independent expected results, adverse controls, applicable Q121 golden
+traces and installed public-route evidence. Track software conformance,
+scientific verdict and researcher choice separately. Missing witnesses limit
+the affected claim. Source/wheel identity changes require an applicability
+review and targeted requalification. Keep pricing, accounting and risk facts
+with their qualified owners. Reuse sealed pilot traces where applicable and
+register any new evaluation before launch.
+
+**Phase review:** Follow the [Q121 journal and approval contract](#q121-journal-contract),
+the [RI reporting schema](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#132-implementation-tracker-and-reports)
+and the [build/test cleanup gate](#mandatory-buildtest-cleanup-gate).
+Freeze each admitted scope, source/artifacts, commands, expected outcomes,
+resources, scratch and retained evidence before execution. Record actual results
+in companion Markdown and strict JSON reports under `docs/upgrades/ri/` as
+tracks run. Report exit-gate completion, tests and evidence, debt, gaps, impact,
+owners and dispositions. State what approval is needed to close or extend the
+current track and whether a named next track is ready for separate approval.
+Keep original failed, blocked and inconclusive results in the record. Each
+accepted phase proceeds from a separately recorded owner approval.
+
+<a id="ri-v12-delivery"></a>
+### Delivery Milestones
+
+The [guide's vertical milestones](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#v12-delivery)
+combine parts of the twelve tracks. Each milestone uses one public service and
+preserves the numeric identity of outputs with the same contract and cohort.
+
+| Milestone | Entry | Exit |
+|---|---|---|
+| **RI-Q / Quick** | RI-01 and applicable RI-02/03/04/11 on a qualified completed account path | `APPROVED_COMPLETE` for the admitted synthetic, single-account profile. Public Python/CLI on local wheel and sdist-wheel, sealed archive and in-memory parity, per-output status, numeric/Markdown export. See [RI-11 proof](#ri-11). |
+| **RI-R / Research** | Quick plus RI-05/06 and research outputs from RI-11 | Frozen trial ledger to common panel, geometry, hypotheses and an explicit plan for missing probes. Retention and current access are checked before evaluation. |
+| **RI-F / Forward** | Research plus RI-07/08 and the route's scheduler and account prerequisites | Registered origins and comparators through existing evaluators, actual activation/outcome evidence for each required arm, and a scoped scientific verdict. |
+| **RI-P / APF** | Quick plus RI-09 and qualified APF accounts or archives. RI-10 is needed for policy or replay. | The [five-step package](#ri-apf-five-work-items) qualified one single-axis analytical screen, a prefix-only allocation plan and a local installed dossier. Multi-size resource and actual slot policy evidence remain open. |
+
+<a id="ri-01"></a>
+### RI-01 — Baseline, Reuse And Scope Lock
+
+**Status / entry:** `APPROVED_COMPLETE`. The owner accepted the scope and recorded
+gaps on 27 November 2026 UTC. Source binding and
+scope lock admitted at RI `7d7435a` on Q121 `353fa51`. Q121 links are [01](#q121-01),
+[02](#q121-02), [15](#q121-15) and [16](#q121-16).
+
+**Admission:** Attempt `001` registers read-only source/artifact checks and
+bounded completed-result or arithmetic controls. One worker, 96 MiB peak,
+16 MiB retained, 80 MiB scratch and 5 GiB free reserve. Scratch is confined
+to that attempt. Existing Q121 artifacts and consumers are protected inputs.
+New financial runs, builds and RI-02 implementation are outside this track.
+
+**Detailed guide:** [RI-01](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-01--baseline-reuse-and-scope-lock),
+[architecture and evidence](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) and
+[real-alpha pilot linkage](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#1241-v12--nối-ri-pilots-với-q121-family-và-critical-interactions).
+
+**Scope / deliverables:** Pin actual checkout, toolchain, core/native artifact
+identities and import origins for the proposed routes. Inventory Q121 overlaps,
+classify all ten RFC reports using available evidence, and map requested outputs
+to qualified owners, evidence and route prerequisites. Produce the source
+binding, scope, coverage, pilot and benchmark manifests. Register the smallest
+public Quick slice and the proposed budgets. Record unavailable raw studies as
+evidence gaps with affected claims and dispositions.
+
+**Tests / exit:** INT-01/02/03, ACC-01/02, V11-01/02 and V12-01/60/63/64
+bind the planning obligations and downstream witnesses. Review the source map,
+scoped blockers, compatibility decisions and Quick admission with the owner.
+The [RI-01 report](../docs/upgrades/ri/ri-01-report.md) and
+[strict JSON](../docs/upgrades/ri/ri-01-report.json) record 746 core modules
+matching the retained wheel pair, exact native identity and 52 existing nodes
+passing on each of source, installed wheel and installed sdist-wheel. A
+separate public literal control passes on all three targets. The initial local
+reader failure is retained. Cleanup rechecked 1,537 protected paths twice and
+leaves zero scratch. Counts are prerequisite evidence. The RI-01 matrix marked implementation conformance as `NOT_RUN`.
+The [current 216-record matrix](../docs/upgrades/ri/ri_coverage_matrix.json)
+links later scope-specific receipts. Its baseline records the RI-01 preimage.
+
+**Debt / gaps:** The exact original RFC trials and authorized real-alpha inputs
+remain unavailable for RI. The [pilot registry](../docs/upgrades/ri/ri_pilot_registry.json)
+names six categories and scoped existing controls. Per-output preflight,
+dependency-closed rights and installed Quick remain open. Q121 controller
+restore is still being developed on the parallel checkout. It is outside the
+Quick prerequisite set. The [decision register](../docs/upgrades/ri/ri_decision_contract.json)
+and [Quick scope and budget](../docs/upgrades/ri/ri_quick_plan.json) are ready
+for owner review.
+
+**Rollback:** Withdraw or revise the proposed admission before any dependent
+work. Retain the original source map and observations with their dispositions.
+
+<a id="ri-02"></a>
+### RI-02 — Canonical Evidence, Clocks And Hygiene
+
+**Status / entry:** `QUICK_APPROVED_COMPLETE / FULL_TRACK_OPEN`. Requires RI-01
+and qualified Q121 clock, result
+and economics contracts from [02](#q121-02), [03](#q121-03), [04](#q121-04),
+[05](#q121-05), [08](#q121-08) and [15](#q121-15) as applicable.
+
+**Detailed guide:** [RI-02](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-02--canonical-cross-endpoint-evidence-clocks-and-hygiene)
+and [evidence, clocks and path scopes](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02).
+
+**Scope / deliverables:** Source-bind interval, availability and revision
+adapters, distinct evaluation-path identities, cost/sizing and population
+witnesses, field validity, transitive usage rights and output/retention preflight.
+
+**Tests / exit:** CLK-01–08, INT-04/05/06 and the linked V11/V12 records.
+Check 4h/8h release boundaries, one-fill economics, and cold/warm prefix
+mutation. Confirm unavailable output, flow and population reasons by route.
+
+**Approved initial admission:** Apply the
+[RI-01 Quick proposal](../docs/upgrades/ri/ri_quick_plan.json) to a single
+completed, attested no-flow account and one reviewed state axis. Bind existing
+account/availability sources and per-output preflight first. Broader RI-02
+contracts stay open until their applicable gates have evidence.
+
+**RI-02 Quick registration:** Attempt `001` starts at RI `9d04bb5` and Q121
+`353fa51`. Use the existing APF account catalog, evidence and rights for
+read-only preflight. Require explicit mark timing, versioned state delivery,
+source-dependency rights and scoped output blockers. Exercise 4h/8h timing,
+late revisions and prefix isolation, terminal and missing-mark qualification,
+catalog parity and stale authorization. One worker, 256 MiB peak, 32 MiB
+retained and 5 GiB free reserve. The attempt owns its exact scratch path.
+Q121 retains ownership of parallel durable callback changes. Full RI-02,
+financial execution and installed RI-Q qualification remain separate.
+
+**Quick closeout:** The opt-in
+[preflight](../docs/diagnostics/RI_QUICK_PREFLIGHT.md) uses a pinned account and
+source dependencies before table load, a versioned caller state axis with
+strict opening microsteps, and per-output readiness and blockers. Existing APF
+account rows remain the monetary and return authority. **25 Quick and 351
+retained-owner source cases passed**. One older Q121 inventory assertion is
+retained as failed with an exact three-file source/wheel witness on the admitted
+baseline. Scratch is zero, with an observed gain of 1,470,464 free bytes.
+[RI-02 Quick report](../docs/upgrades/ri/ri-02-quick-report.md) ·
+[Machine results](../docs/upgrades/ri/ri-02-quick-report.json)
+
+**Debt / gaps:** Full cross-route economics and cost/sizing, richer account
+profiles, installed artifacts with RI changes, state producers, state reducers
+and dossier remain open. No new scientific result or capability promotion
+follows from this source preflight. Compare shared APF/clock changes if Q121
+advances. The owner accepted the Quick closeout on 27 November 2026 UTC.
+
+**Rollback:** Disable the new adapter binding or select the prior compatible
+version. Retain original archives and route receipts.
+
+<a id="ri-03"></a>
+### RI-03 — Regime Tape And Transparent Providers
+
+**Status / entry:** `QUICK_APPROVED_COMPLETE / FULL_TRACK_OPEN`. Requires RI-02 clocks and relevant
+[Q121-02](#q121-02), [03](#q121-03) and [13](#q121-13) owners.
+
+**Detailed guide:** [RI-03](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-03--regime-tape-and-transparent-model-providers)
+and [regime model and provider lifecycle](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s03).
+
+**Scope / deliverables:** Versioned multi-axis tape, supplied calendar contexts,
+transparent causal taggers, validity and vintage, and an optional provider
+contract with explicit snapshot capability. Record episode boundary, age and
+duration eligibility.
+
+**Tests / exit:** TAG-01–10, applicable CLK and V11/V12 records. Check warmup,
+past thresholds, confirmation, unknown and namespace changes. Certify emission
+parity across chunks/resume only for the provider tuple with the required state.
+
+**RI-03 Quick admission:** Attempt `001` uses RI `625994e` and Q121
+`353fa51`. Bind one immutable `QuickContextV1` tape to the guide's transparent
+close-to-close trend-efficiency ratio with explicit thresholds and age limit.
+Require authorized completed observations and a registered rule, reject
+ambiguous chronology, and preserve warmup, gaps, flat input, late delivery,
+expiry and unchanged eligible prefixes. Test handoff through RI-02 preflight.
+Use one worker, 128 MiB peak, 8 MiB retained, 120 MiB scratch and 5 GiB
+free reserve. Source tests only. Stateful provider, checkpoint/replay, fitting,
+financial execution and installed Quick qualification remain outside this slice.
+
+**Quick closeout:** The
+[immutable trend-efficiency tape](../docs/diagnostics/RI_QUICK_EFFICIENCY_TAPE.md)
+emits the existing Quick context from authorized completed closes and a
+frozen rule. It retains explicit warmup, gap, missing, flat and expired
+states and verifies the RI-02 handoff. **23 producer/public integration and
+311 owner regression source cases passed**. Cleanup rechecked 37 protected
+paths twice, leaves zero scratch and observed 716,800 free bytes gained.
+[RI-03 Quick report](../docs/upgrades/ri/ri-03-quick-report.md) ·
+[Machine results](../docs/upgrades/ri/ri-03-quick-report.json)
+
+**Debt / gaps:** Multi-axis/provider coverage, state stability and episode
+age, stateful chunk/resume and installed Quick are open. Source preflight
+and account economics are unchanged. The owner accepted the Quick closeout
+on 27 November 2026 UTC.
+
+**Rollback:** Disable the affected provider adapter. Keep prior sealed tapes
+and their original vintage and usage rights.
+
+<a id="ri-04"></a>
+### RI-04 — Regime Path And Economic Metrics
+
+**Status / entry:** `QUICK_APPROVED_COMPLETE / FULL_TRACK_OPEN`. Requires RI-02/03 and qualified Q121 paths from
+[04](#q121-04), [05](#q121-05), [06](#q121-06) and [13](#q121-13).
+
+**Detailed guide:** [RI-04](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-04--regime-patheconomics-metrics)
+and [five performance views and metric definitions](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s04).
+
+**Scope / deliverables:** Economic attribution, conditional distributions,
+masked growth contribution, contiguous episode/global drawdown, and explicit
+counterfactual plans or qualified replay evidence. Keep native amounts, support,
+denominators, unknown mass and per-field terminal validity.
+
+**Tests / exit:** MET-01–12, CLK-06/08 and linked V11/V12 records. Reconcile
+hard/soft/unknown monetary totals, episode and global anchors, terminal losses,
+and recognition versus settlement. Qualify each output on its actual producer.
+
+**RI-04 Quick admission:** Attempt `001` uses RI `c7b4bc7` and Q121
+`353fa51`. Recheck current usage grants, then bind the same sealed account
+to its canonical APF rows and RI-02 START_ASOF assignments. Aggregate net PnL
+including UNKNOWN, conditional simple-return mean/population volatility, and
+contiguous observed known-state episodes with opening NAV and drawdown
+anchors. Verify literal accounting conservation, exact interval binding,
+field-level terminal losses, cache/transport rights, and episode censoring.
+One worker, 128 MiB peak, 8 MiB retained, 120 MiB scratch and a 5 GiB reserve.
+Source checks only. Soft attribution, cost decomposition, replay, installed
+Quick and rendering are outside this admission.
+
+**Quick closeout:** The [Quick metrics API](../docs/diagnostics/RI_QUICK_METRICS.md)
+joins the same authorized snapshot to its original APF intervals. It reports
+observed net PnL including UNKNOWN, conditional simple-return moments and
+contiguous known-state episodes with local and inherited global drawdown.
+**9 Quick metrics and 342 owner regression source cases passed.** Cleanup
+re-read 42 protected paths twice, leaves zero scratch and observed 749,568
+free bytes gained. [RI-04 Quick report](../docs/upgrades/ri/ri-04-quick-report.md) ·
+[Machine results](../docs/upgrades/ri/ri-04-quick-report.json)
+
+**Debt / gaps:** Full soft-state, cost and settlement attribution, additional
+path/statistical views and replay stay open. Dossier and installed Quick
+qualification belong to RI-11. The owner accepted the Quick closeout on 27 November 2026 UTC.
+
+**Rollback:** Withdraw the affected conditional reducer version from RI while
+retaining the original QuantBT result and earlier report vintages.
+
+<a id="ri-05"></a>
+### RI-05 — Mechanism Diagnostics And Hypotheses
+
+**Status / entry:** `EVIDENCE_APPROVED_COMPLETE / FULL_TRACK_OPEN`. Requires RI-04 and behavior or package witnesses
+from applicable Q121 [08](#q121-08), [11](#q121-11), [12](#q121-12) and [13](#q121-13).
+
+**Detailed guide:** [RI-05](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-05--mechanism-diagnostics-transitions-and-action-hypotheses)
+and [mechanism, opportunity and arb bridge](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05).
+
+**Scope / deliverables:** Participation, realized exposure-time, reference edge,
+transition costs, recovery and censoring, opportunity lifecycle and actual
+package economics. Produce source-traceable hypotheses or scoped abstention
+with a control, required inputs and a falsification condition.
+
+**Tests / exit:** MEC-01–08, MET-09/12 and linked V11/V12 records. Reconcile
+unique opportunity roots, actual fills, partial/unwound outcomes, exposure
+and recognition/settlement. Verify the reporting and hypothesis scopes.
+
+**RI-05 evidence admission:** Attempt `001` starts at RI `c3e9691` and the
+existing Q121 application base `353fa51`. The parallel Q121 checkout is
+at `ed410fe` (/33) with pending /34 live-risk work, and the detached
+follow-up remains at `f2636b3`. Their handoffs and committed and working
+changes leave the existing APF archive shape and Quick contract unchanged.
+RI owns additive qualification of retained evidence on its opted-in
+diagnostics route. Q121 owns execution, risk and cost facts. The unified
+plan has independent sections. Adopt an accepted Q121 base first at
+integration and rerun the affected APF and RI checks there.
+
+**Admitted evidence / exit:** Use only the existing authorized Quick
+account tuple and its sealed bundle. Inventory participation event
+references, sampled exposure marks and exposure table presence, and
+declared fee/carry/settlement source revisions. APF v1 retains opening
+samples and optionally detached exposure observations. Neither proves
+realized intervals. Bare event references and source revision declarations
+carry provenance without decision, cost posting or population completeness.
+Q121 can retain separate replay and ledger evidence, but this account
+adapter has no exact cross-artifact join to those populations. Report a
+specific readiness blocker for every requested mechanism output, with an
+evidence-linked abstention. Preserve missing, zero, nonzero and late
+reported marks separately. Do not derive activity from PnL, integrate
+snapshots into elapsed exposure, or add fees to net NAV. Verify public
+memory/directory/CLI readback, access refusal before table load, null/zero
+and coverage controls, unchanged default Quick dossier and independent
+RI-04 outputs. Use the retained public synthetic RI-Q archive and detached
+synthetic witness controls. No new account execution, native or package
+build, private evidence, hypothesis generation, or RI-06 work.
+
+**Resources:** One worker, 128 MiB peak, 12 MiB retained, 116 MiB scratch,
+5 GiB free reserve, 1 GiB command RSS and at most 120 seconds per command.
+Only this attempt's ignored `scratch` (pytest fixtures, temporary
+cache/config files and checked prior package extraction) is a cleanup
+candidate. Preserve logs, inputs, prior
+proofs, installed artifacts and offline tooling. The scoped case list
+excludes all financial execution fixtures. Record the exact cleanup and
+before/after hash receipt.
+
+**Evidence closeout:** The opted-in [mechanism preflight](../docs/diagnostics/RI_QUICK_PREFLIGHT.md#mechanism-evidence)
+links requested witnesses and blockers into the same Quick dossier. The
+retained RI-Q archive has three missing opening exposure samples, no event
+references and no declared cost source revisions. Synthetic controls verify
+zero, nonzero, late and missing exposure samples and the limits of retained
+event references and cost declarations. **7 evidence tests and 419 admitted
+source regressions passed.** The prior and current default CLI dossiers are
+byte-identical. The retained archive and RI-04 numeric views match on both
+requests. The first compatibility reader failed in Numba's cache locator
+while importing from the wheel ZIP directly. A successor extracted and
+verified the exact existing package bytes in owned scratch.
+Cleanup verified 68 protected paths twice and leaves zero scratch, with
+an observed free-space increase of 11,026,432 bytes.
+[Phase report](../docs/upgrades/ri/ri-05-evidence-report.md) ·
+[Machine results](../docs/upgrades/ri/ri-05-evidence-report.json)
+
+**Debt / gaps:** Full RI-05 needs a covered eligibility/event roster, actual
+exposure intervals and reconciled component postings joined to the same
+account identity and clocks. Opportunity conversion, conditional
+participation means, exposure efficiency, transition/recovery and
+counterfactual or hypothesis workflows await their own evidence and
+admissions. Full RI-05 and new installed packaging remain open. The owner
+accepted the evidence slice on 27 November 2026 UTC.
+
+**Rollback:** Disable the affected recipe or hypothesis generator. Preserve the
+underlying events, financial outcome and previously published evidence refs.
+
+<a id="ri-06"></a>
+### RI-06 — Parameter By Regime Panel And Geometry
+
+**Status / entry:** `EVIDENCE_APPROVED_COMPLETE / FULL_TRACK_OPEN`. Requires RI-03/04 and shared geometry and trial
+evidence from [Q121-13](#q121-13) and [15](#q121-15).
+
+**Detailed guide:** [RI-06](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-06--param--regime-landscape-geometry-and-environment-bridge)
+and [common panel, interaction and oracle controls](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s06).
+
+**Scope / deliverables:** Sparse panel over a frozen common bank, typed active
+schema, existing utility/geometry and environment channels, basin overlap,
+rank reversal, refinement/cross-fitted gap controls and missing-probe plan.
+
+**Tests / exit:** PAR-01–12 and linked V11/V12 records. Check complete and
+infeasible panels, empty basins, exact utility identities, train-only choices
+and preserved failed/pruned rows. Check the plan's requested retention.
+
+**RI-06 evidence admission:** Attempt `001` uses RI `a5beffb` on the
+registered Q121 base `353fa51`. The parallel Q121 checkpoint is `ed410fe`
+with pending /34 live-risk changes. The detached follow-up at `f2636b3`
+owns capture and original WFO work accounting, including `work_capture`
+and new Numba unit capture/ledger. The scope uses retained diagnostics
+records and verified catalog sources. It bypasses both execution branches
+and changes neither work capture nor sampler/selector contracts. The
+unified plan sections are independent. Apply the accepted Q121 base first
+at integration and repeat affected artifact and diagnostics gates.
+
+**Admitted evidence / exit:** Read a caller-registered, independently
+frozen bank and sealed trial/observation binding through the existing
+`AlphaDiagnostics`, `DiagnosticResearch`, `DiagnosticObservation`,
+`EffectiveGeometry`, `EvidenceCatalog` and `AccessPolicy` owners. The bank
+and the ledger each require a current grant bound to source bytes, role
+and clocks. Verify exact candidate identities, active masks, context and objective metric ID,
+unit and direction. Preserve attempts, failed/pruned/cancelled/infeasible
+states, missing primary values and off-bank or missing members. Report
+per-regime cells and comparable path/partition provenance as open for this
+reader. Test original catalog bytes, grant and cutoff revocation, source
+tamper, shape/metric/path drift, catalogue order and inactive aliases.
+Use public synthetic retained controls, including the shared diagnostics
+example. No new trials, fit, account execution, optimizer, package build,
+private asset access or RI-07 implementation.
+
+**Resources:** One worker, 128 MiB peak, 16 MiB retained, 112 MiB scratch,
+5 GiB reserve, 1 GiB command RSS and 120 seconds per command. Only the exact
+ignored attempt scratch containing test fixtures, temporary configuration
+and reproducible caches is a deletion candidate. Retain source, sealed
+catalog controls, logs, prior evidence, artifacts and offline tooling.
+Use an explicit read-only test roster and complete the cleanup/hash receipt.
+
+**Evidence closeout:** The [preflight](../docs/diagnostics/SHARED_ALPHA_DIAGNOSTICS.md#regime-trial-evidence-preflight)
+reopens the exact bank and ledger catalog records under current content,
+role and clock grants. The retained public synthetic control has 12/12
+eligible scalar candidates. A separate partial control preserves missing
+metrics, off-bank rows, inactive aliases and all terminal dispositions.
+The reader exposes explicit blockers for per-regime cells and actual
+comparable path/partition evidence. **21 evidence tests and 528 admitted
+source regressions passed.**
+Cleanup verified 68 protected paths twice and left zero scratch, with an
+observed free-space increase of 1,462,272 bytes.
+[Phase report](../docs/upgrades/ri/ri-06-evidence-report.md) ·
+[Machine results](../docs/upgrades/ri/ri-06-evidence-report.json)
+
+**Parallel exit:** The Q121 and detached checkpoints remained at
+`ed410fe` and `f2636b3`. RI uses effective-parameter SHA-256 identities
+from `ResolvedPoint`. Q121 uses exact uint64 IDs for work-capture rows.
+A future join needs an explicit candidate mapping between the two
+owners. The ongoing Q121 change and the RI plan additions use separate
+contracts and plan hunks.
+
+**Debt / gaps:** RI-06 retains per-regime cells, comparable realized paths
+and partition vintages, and the downstream interaction, geometry, channel
+and oracle/cross-fitted gates. New installed and integrated-base proof
+remains open. The owner accepted the RI-06 evidence slice on 27 November 2026 UTC.
+
+**Rollback:** Disable the RI panel/channel binding. Continue to read original
+trial ledgers and existing geometry results under their recorded contracts.
+
+<a id="ri-07"></a>
+### RI-07 — Forward Transfer And Relative Response
+
+**Status / entry:** `EVIDENCE_SCOPE_APPROVED_COMPLETE / FULL_TRACK_OPEN`. Requires RI-03/06 and eligible matured origins
+with applicable [Q121-03](#q121-03) and [15](#q121-15) support.
+
+**Detailed guide:** [RI-07](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-07--forward-transfer-and-time-edge-research)
+and [forward, representation and inference contracts](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07).
+
+**Scope / deliverables:** Registered origins, maturity and activation, paired
+conditional-parameter and full-policy estimands, response comparators, holdout
+and repeated-look lineage, cost, materiality and model sensitivity.
+
+**Tests / exit:** FWD-01–12 and linked V11/V12 records. Check grouped purging,
+frozen roles, null/positive/cost controls, matched feature comparators and
+all-origin failure accounting. Publish verdicts within observed support.
+
+**RI-07 evidence admission:** Attempt `001` uses RI `88db498` on
+Q121 `353fa51`. The parallel Q121 checkout is `ed410fe` with pending /34
+live risk. The detached follow-up `f2636b3` owns original WFO work capture
+and native/runtime accounting. Git and the handoffs show separate unified
+plan hunks and separate execution versus archived origin/decision contracts.
+RI owns the opt-in readback and its existing catalog grant boundary. Q121
+owns actual executions, callbacks and risk. Apply the accepted Q121 base
+first at integration and repeat affected archive/decision/RI gates.
+
+**Admitted evidence / exit:** Read one registered original Mode 4 origin
+at a time through `ResearchDecisionReport`, `FoldDecisionEvidence`, QMS
+`MetaTask` and `SealedTaskRevision`. Independently register the exact
+family, origin and forward window, plus the native anchor and proposed or
+applied comparison role before the original information cutoff. Bind the
+decision and exact revision to a separate catalog grant with its original
+role and availability. Use QMS publication ordering and preserve nominal
+maturity, label availability and revision publication as distinct clocks.
+Record missing, failed and same-evaluation dispositions. Reject source,
+window, vintage, grant and cutoff mismatches. Use a retained public
+synthetic original-record example and scoped source regressions. Record
+the missing forward response and actual policy evidence without computing
+an effect, choosing parameters, changing the history/selector or running
+a strategy. This slice uses development diagnostic catalog access.
+Independent validation, full grouping/purge/embargo, matched arms and
+real alpha, new execution, fits, builds and installations stay open.
+
+**Resources:** One worker, 128 MiB peak, 16 MiB retained, 112 MiB scratch,
+5 GiB reserve, 1 GiB command RSS and 120 seconds per command. Only this
+attempt's exact ignored scratch (reproducible test fixtures, config and
+cache files) is a cleanup candidate. Keep sealed examples, source, logs,
+earlier evidence, package artifacts and offline tooling. Complete the hash
+and filesystem receipt before exit.
+
+**Evidence closeout:** The [forward origin preflight](../docs/diagnostics/FOLD_DECISION_REPORTS.md#forward-origin-evidence-preflight)
+ties the registered native-anchor comparison and exact forward window to a
+retained Mode 4 decision and QMS revision. The public synthetic readback
+reloaded both original artifacts and matched two same-window labels.
+**26 scoped and 386 existing-owner source cases passed.** The first
+regression retained a historical Q121 endpoint source-pin failure.
+Independent hash and AST checks proved the files match both admitted bases
+and retain their existing readers. The rerun deselected that one check
+and kept the existing target-interval purge expected failure.
+Cleanup verified 82 protected paths twice and left zero scratch. Observed
+available space increased by 3,383,296 bytes.
+[Phase report](../docs/upgrades/ri/ri-07-evidence-report.md) ·
+[Machine results](../docs/upgrades/ri/ri-07-evidence-report.json)
+
+**Parallel exit:** The Q121 checkout remained at `ed410fe`. Its pending
+live-risk and bracket-protection handoff changes execution contracts.
+The detached `f2636b3` follow-up owns WFO capture. RI-07 owns the
+archive-readback use of existing decision, origin and maturity symbols.
+Plan hunks remain independent. Repeat the affected gates on the accepted
+Q121 base at integration.
+
+**Debt / gaps:** Predictive response and full-policy economics require further
+qualification. Grouped purge/embargo, independent
+confirmation, matched arms and activation/cost evidence stay open, as
+do inference, actual policy and installed/integrated-base checks. The
+owner accepted the scoped evidence from `ebfb3b2` on 27 November 2026 UTC.
+
+**Rollback:** Withdraw the affected research recipe and use the registered
+incumbent or calendar baseline. Preserve attempted arms and confirmation use.
+
+<a id="ri-08"></a>
+### RI-08 — Mode 4 And Mode 5 Integration
+
+**Status / entry:** `INVENTORY_SCOPE_APPROVED_COMPLETE / FULL_TRACK_OPEN`. Requires RI-06/07 and qualified route contracts
+from [Q121-15](#q121-15), [16.7](#q121-16-7) and [16.8](#q121-16-8).
+
+**Detailed guide:** [RI-08](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-08--existing-mode4mode5-coupling-no-new-optimizer),
+[forward study design](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07)
+and [scheduler and retention](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#104-v12--concurrency-adaptive-trajectory-và-retention-safe-performance).
+
+**Scope / deliverables:** Use existing selectors, samplers, scheduler and
+completed-decision readers. Bind opt-in context and every supported alias and
+observer to its reset, continuous or actual activation scope.
+
+**Tests / exit:** WFO-01–08, INT-07/08, applicable FWD and linked V11/V12
+records. Verify existing trajectories with RI disabled, observer and data-role
+guards, score/audit parity, and actual order/account feedback at activation.
+
+**RI-08 inventory admission:** The owner approved attempt `001` as a
+read-only source inventory. RI starts at `ebfb3b2` on Q121 `353fa51`.
+The parallel Q121 checkout `ed410fe` owns live risk and bracket protection.
+Detached `f2636b3` owns the WFO work-capture symbols and their lineage.
+The common surfaces are execution route identity, retained result metadata,
+and the unified plan. The inventory reads original owners and keeps RI
+documentation in separate plan hunks. Apply the accepted Q121 base first
+and repeat affected gates when integrating.
+
+**Admitted evidence / exit:** Read the public capability matrix, Mode 4
+route and observer gates, W3 reset readback, Mode 5 calibration and qualified
+handoff, completed-decision formats, and QMS/diagnostic cutoff authority.
+Use source probes, retained synthetic data and explicit owner regression
+cases. Verify an admitted and rejected path per applicable contract and
+report every unavailable path. New optimizations, fitting, strategy/account
+execution, trigger or context wiring, scheduling, builds and installations
+require separate admission.
+
+**Resources:** One worker, 128 MiB peak, 16 MiB retained, 112 MiB scratch,
+5 GiB reserve, 1 GiB command RSS and 120 seconds per command. The exact
+ignored `RI-08/attempt-001/scratch` directory is the cleanup inventory for
+reproducible test fixtures and caches. Preserve source, original evidence,
+logs, exact package artifacts and offline tooling, and verify their hashes
+and actual free bytes and inodes at exit.
+
+**Evidence closeout:** The public matrix and QMS registry contain 13 and
+16 distinct rows respectively. The source probe checked 16 admitted
+configurations and 12 refused routes or configurations, read back the
+retained RI-07 decision and revision, and verified W3, Mode 5 reset and
+continuous metadata, and QMS cutoff and history rights. Mode 5 used
+literal synthetic sidecars. **210 existing read-only tests passed**.
+The implementation proposal reuses the existing WFO, QMS, Mode 5 and
+archive owners and requires observed evidence at any RI R/Q boundary.
+[Phase report](../docs/upgrades/ri/ri-08-inventory-report.md) ·
+[Verification and cleanup receipt](../docs/upgrades/ri/ri-08-inventory-report.json)
+
+**Debt / gaps:** The full track still needs admission for an RI context or
+trigger, per-route observer and runtime qualification, future-data and
+disabled trajectory parity, retained score/audit parity, migration and
+actual fill/account evidence. Mode 5 executable regime attribution,
+matched empirical controls, and installed and integrated-base verification
+remain open. The owner accepted the scoped inventory from `da7836d`
+on 27 November 2026 UTC.
+
+**Rollback:** Disable the optional context/trigger adapter and use the existing
+mode's admitted schedule and selectors. Retain all recorded decisions.
+
+<a id="ri-09"></a>
+### RI-09 — APF Context And Risk Telemetry
+
+**Status / entry:** `INVENTORY_SCOPE_APPROVED_COMPLETE / FULL_TRACK_OPEN`. Requires RI-04 and the APF owners and canonical
+return paths from [Q121-13](#q121-13) and [14](#q121-14).
+
+**Detailed guide:** [RI-09](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-09--apf-contextual-analytics-and-risk-telemetry)
+and [APF context, size, resource and vintage](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08).
+
+**Scope / deliverables:** Extend existing APF with same-capital P0/Pcash/Pnew
+comparisons, common-cohort covariance and tail scopes, qualified risk snapshots,
+size/resource results and as-known/restated discrepancy evidence.
+
+**Tests / exit:** APX-01–08, RSK-01–04, MET-05/08 and linked V11/V12 records.
+Reconcile covariance and signed contributions, verify archive/in-memory parity,
+and guard stress gaps, stale risk and profile-specific claims.
+
+**RI-09 inventory admission:** Attempt `001` uses RI `da7836d` on Q121
+`353fa51`. Primary Q121 `ed410fe` owns committed risk-price integration,
+live-risk V2 and pending protection execution work. Detached `f2636b3`
+owns WFO capture and retained-account lineage. RI inventories the existing
+APF and risk readers and owns the RI plan hunks. The exact risk-observation
+and financial transport files are shared source references. Use RI's pinned
+versions for current evidence, identify parallel V2 as a separate profile,
+and rerun affected APF/telemetry/lineage gates on the accepted Q121 base first
+at integration.
+
+**Admitted evidence / exit:** Read source contracts and previously sealed
+evidence for account-level capital, return and flow normalization,
+pairwise/common-cohort support, and physical risk observation fields,
+sampling and profiles. Check APF archive/frame snapshot identity and
+cutoff with the retained RI-11 synthetic account. Use scoped synthetic
+controls for archive admission, risk row schemas and information vintages.
+Report field-level availability and coverage, lineage and proposed
+as-known/restated bindings. New covariance, risk assessments, account
+replay, allocation, defaults, builds and installs require separate approval.
+
+**Resources:** One worker, 128 MiB peak, 16 MiB retained, 112 MiB scratch,
+5 GiB reserve, 1 GiB command RSS and 120 seconds per command. Review only
+the exact ignored `RI-09/attempt-001/scratch` path for cleanup. Keep source,
+original records, exact package artifacts, logs and offline tooling. Verify
+hashes, activity, available bytes and inodes before the exit gate.
+
+**Evidence closeout:** Ten original RI-11 archive, report and request files
+match their custody pins. Directory and frame sources resolve the identical
+sealed one-account snapshot. One baseline and three eligible return
+intervals are retained. The snapshot has no paired runs, training fit or
+native risk telemetry. The current preflight and literal future revision
+probes verify the cutoff and exact source-grant boundaries. The risk inventory
+binds eight Q121 unit value columns to their validity mask, physical account,
+profile and reported risk currency. **278 existing source tests passed** for
+APF archive/schema/bridge and information rights. No new return or risk
+calculations, financial replay or installation were needed.
+[Phase report](../docs/upgrades/ri/ri-09-inventory-report.md) ·
+[Verification and cleanup receipt](../docs/upgrades/ri/ri-09-inventory-report.json)
+
+**Debt / gaps:** Full RI-09 remains open for typed context, common arithmetic
+cohort risk decomposition, separate tail masks, time-series native
+telemetry, venue-/profile-specific shock distance, state/size/resource
+comparisons and cross-stage discrepancy coverage. The full native V2,
+integrated-base and installed-artifact gates remain with their owners.
+The owner accepted the scoped inventory at `f7ee1d5` on 28 November 2026 UTC.
+
+**Rollback:** Disable the contextual APF extension and continue the existing
+APF path under its pinned comparators. Retain both report vintages.
+
+<a id="ri-10"></a>
+### RI-10 — Causal Allocation And Slot-Aware Replay
+
+**Status / entry:** `PREREQUISITE_INVENTORY_AND_PLAN_ONLY_SCOPE_COMPLETE / FULL_TRACK_OPEN`. Requires RI-02/09 and the applicable joint
+replay contracts from Q121 [07](#q121-07), [08](#q121-08), [11](#q121-11),
+[12](#q121-12), [14](#q121-14) and [15](#q121-15).
+
+**Detailed guide:** [RI-10](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-10--causal-allocation-experiments-and-slot-aware-portfolio-replay)
+and [allocation, slots and profile limits](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08).
+
+**Scope / deliverables:** Causal weight plans and same-capital comparisons.
+Use actual admission, reservation, fill and protective-action feedback for
+slot-aware replay. Register each enabled route and record plan-only or blocked
+dispositions with the missing prerequisite.
+
+**Tests / exit:** ALC-01–08, INT-06/09, APX-04 and linked V11/V12 records.
+Check past-only weights, partial/cancel/reversal, priority, resource displacement,
+and mixture versus joint execution with independent supported-profile controls.
+
+**Rollback:** Disable the opt-in allocation/slot recipe and retain its replay
+ledger. Use the prior admitted allocation policy for new runs.
+
+<a id="ri-11"></a>
+### RI-11 — Research Dossier, Export And Usability
+
+**Status / entry:** `QUICK_APPROVED_COMPLETE / RI-P_DOSSIER_SCOPE_COMPLETE / FULL_TRACK_OPEN`. Quick requires RI-02/03/04, Research requires
+RI-05/06, and Forward/APF consume applicable RI-07/09/10 results. Q121 links
+are [13](#q121-13), [14](#q121-14) and [16](#q121-16).
+
+**Detailed guide:** [RI-11](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-11--dossier-headless-visualization-and-usability)
+and [public service, dossier, charts and artifacts](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s09).
+
+**Scope / deliverables:** Use one research service for Python, CLI and other
+adapters. Export strict numeric artifacts, Markdown, optional headless plots and
+evidence-linked hypotheses. Keep researcher choice and model/replay requests
+explicit. Use existing report, archive and plotting owners where equivalent.
+
+**Tests / exit:** VIZ-01–06, INT-10, ACC-04 and linked V11/V12 records.
+Verify digest parity across sources and presets, chart data and figure lifecycle,
+partial or canceled exports, and purely read-only report/render behavior.
+
+**RI-11 Quick admission:** Attempt `001` starts at RI `852f9f5`, Q121
+`353fa51` and detached Q121 owner follow-up `f2636b3`. The Q121 /33
+handoff owns durable callback and outcome changes. The detached follow-up
+owns prior archived WFO/controller controls; its own changes since
+`3e28e0d` leave the APF CLI, service and reporting contracts untouched.
+RI owns the opt-in Quick dossier, bounded JSON/Markdown export and CLI
+adapter on the existing diagnostics service. The shared files are the
+service, existing CLI and unified plan. Keep the pinned Q121 base for
+this consumer build. Integrate on the accepted Q121 base first when it
+advances, replay the RI changes and rerun affected CLI/APF/Quick source
+and installed controls before promotion. The first minimal consumer exposed
+two eager SciPy imports in the shared geometry package. Checked both Q121
+histories and the /33 handoff for geometry overlap. RI owns the scoped
+import-timing repair and retains geometry behavior under its source controls.
+The first wheel pair and failed consumer log stay in the attempt custody.
+
+**Quick deliverables / exit:** Package an immutable, evidence-linked
+descriptive dossier from the accepted Quick metrics, including explicit
+requested, fulfilled, partial and blocked population, and render/export
+without recalculation. Exercise strict JSON, nullable reasons, exact
+hashes, commit-last export, refusal inside archives, partial export
+failure and no optional optimizer/ML/plot loading on the actual public
+flow. Deliver a runnable synthetic completed-account example and Python,
+in-memory/directory and CLI parity on source and the locally built core
+wheel. Also compile an sdist and verify the wheel rebuilt from it against
+the same public example. Use the admitted unchanged Q121 native wheel
+and no execution, fitting, replay, private data or publication. Quick
+does not claim expanded dossiers, optional plot/Parquet formats or
+Research/Forward/APF milestones.
+
+**Resource registration:** One worker, 1 GiB peak (960 MiB scratch,
+64 MiB retained), 5 GiB free reserve, 1 GiB per command RSS ceiling and
+180 seconds per test/build command. Only the exact ignored attempt
+`scratch` (source stage, sdist extraction, test fixtures, isolated
+consumer targets and temporary cache) is a deletion candidate. Retain
+logs, final core wheels/sdist, dossier examples, offline dependencies
+and prior evidence. Record a filesystem and checksum receipt before
+exit.
+
+**Quick closeout:** The opt-in [API and CLI](../docs/diagnostics/RI_QUICK_DOSSIER.md)
+render the authorized Quick record and commit a hash-bound JSON/Markdown
+dossier. The runnable example matches on source, wheel and sdist-wheel, with
+identical Python, directory, in-memory and CLI export bytes. The legacy APF
+CLI matches the pinned Q121 output. **65 Quick and 489 admitted owner
+regression source cases passed.** Initial wheel import failure, initial CLI
+probe classification failure and an overbroad regression dispatch are
+retained with their own dispositions. Scratch is zero after 928 protected
+path checks, with an observed 168,763,392 bytes freed.
+[Phase report](../docs/upgrades/ri/ri-11-quick-report.md) ·
+[Machine results](../docs/upgrades/ri/ri-11-quick-report.json)
+
+**Parallel closeout:** Q121 advanced to `ed410fe` (/33). Its plan insertion
+is separate from RI's companion and navigation. Its callback changes and
+pending /34 live-risk work have no shared producer, symbol or contract
+changes for this Quick path over sealed completed marks. RI-Q evidence stays
+bound to `353fa51`. Integrate the accepted Q121 base first at promotion and
+repeat the affected Quick/APF source and installed parity controls there.
+
+**Debt / gaps:** Research/Full presets, rich hypotheses and failure
+exploration, graphical/headless and Parquet exports, and portal qualification
+remain open under RI-11. Real-alpha usefulness, matched retention/performance
+and final-candidate acceptance remain with applicable pilots and RI-12.
+The admitted RI-Q qualification covers the truthful descriptive synthetic
+completed-account profile on CPython 3.12. The owner accepted RI-11 Quick and the scoped RI-Q milestone on 27 November 2026 UTC.
+
+**Rollback:** Stop selecting the Quick dossier/CLI option. Prior opted-in
+analysis, the existing APF routes and immutable exports remain available.
+
+<a id="ri-12"></a>
+### RI-12 — Qualification And Handoff
+
+**Status / entry:** `RI-P_LOCAL_QUALIFICATION_SCOPE_COMPLETE / FULL_TRACK_OPEN`. Requires mandatory track evidence, qualified
+delivery milestones and affected [Q121-15](#q121-15)/[16](#q121-16) gates.
+
+**Detailed guide:** [RI-12](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-12--independent-review-performance-qualification-and-handoff),
+[test and pilot register](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12)
+and [completion checks](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#133-acceptance-and-completion).
+
+**Scope / deliverables:** Final source/wheel and applicable native/reference
+qualification, linked Q121 regressions, reviewed real-alpha pilots, claims
+audit, matched-output benchmark, compatibility, migration and rollback.
+
+**Tests / exit:** Reconcile all applicable requirement IDs to actual tests and
+source/wheel evidence by route. Check cold/warm causality, performance including
+RI-disabled paths, pilot usefulness, profile limitations and artifact custody.
+Record supported release scope, approved dispositions, outstanding debt and
+gaps, and the next owner decision.
+
+**Rollback:** Disable or revert the affected RI opt-in path against the pinned
+artifacts. Preserve the Q121 implementation and the original review evidence.
+
+### Planning Verification And Cleanup Receipt
+
+Documentation-only checks verified the twelve track headers and their exact
+guide links, four delivery milestones, 216 unique requirement IDs and the
+byte-identical prior Q121 plan body. The repository link checker passed for
+this plan and `AGENTS.md`. The unfiltered guide check treated a display-math
+expression as a Markdown link. The follow-up excluded standalone LaTeX blocks
+in memory and verified the guide's local links and fragments. The supplied
+guide SHA-256 matched in both worktrees.
+
+The separate worktree is retained. The documentation check budget was 16 MiB,
+with 5 GiB reserve and an empty scratch inventory. On the shared filesystem,
+observed free space during documentation verification was 6,267,318,272 B
+before and 6,267,379,712 B after, with 5,617,150 and 5,617,189 inodes free.
+No scratch was created or deleted and no reclaimed space is attributed to this
+check. The existing Q121 edits remained outside the RI worktree. RI runtime,
+installed artifacts, backtests and performance gates are `NOT_RUN`.
+
+<a id="ri-next-approval"></a>
+### Next Owner Approval
+
+The owner accepted the scoped [RI-09 inventory](#ri-09) and explicitly
+approved steps 1–5 of the [continuous RI-P package](#ri-apf-five-work-items)
+on 28 November 2026 UTC. The approval covers each named scope and its exit
+gate. All five scoped exits are complete. Review requests for outside-scope
+work separately. [Qualification and handoff](../docs/upgrades/ri/ri-p-05-qualification.md)
+
+The owner advance-approved the [five-phase RI-R package](#ri-research-five-phases).
+The RI-P closeout is recorded above.
+
+<a id="ri-apf-five-work-items"></a>
+### Proposed Five-Phase RI-P Implementation Package
+
+**Status** `OWNER_APPROVED / ALL_FIVE_SCOPED_EXITS_COMPLETE`. These are five sequential
+work items within the existing RI tracks. The proposed goal is a local,
+bounded APF delivery from qualified inputs through a causal allocation plan,
+an evidence-linked dossier and installed verification.
+
+**Starting point.** Use `feat/regime-intelligence-v1.2` in
+`upgrade/local/ri-v1.2`, with RI-09 inventory commit `f7ee1d5` and original
+Q121 base `353fa51`. At planning on 28 November 2026 UTC, primary Q121 was
+`ed410fe` with /34 risk/protection and custody in progress. Detached
+`f2636b3` still owned retained WFO/account capture. The unified-plan edits
+occupy separate sections. Shared contracts include APF scope/normalization,
+physical risk transport, slot feedback, and retained account lineage.
+Recheck Git and both handoffs before shared work, base synchronization or
+commit. Q121 owns native execution, risk and capture. RI owns its opt-in
+APF consumers and evidence. Where an accepted Q121 integration base is
+available, use Q121 first in a separate RI checkout and rerun affected
+gates there. Otherwise qualify against the pinned base and record the exact
+integrated-base gap. [Q121 handoff](../docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md) ·
+[RI-09 inventory](../docs/upgrades/ri/ri-09-inventory-report.md)
+
+<a id="ri-apf-package-1"></a>
+#### 1. RI-10 — Inventory allocation and slot-replay prerequisites
+
+Record the owner's acceptance of the scoped RI-09 inventory. Pin the actual
+allocation, cutoff, funding and funding-constraint owners, and the producer,
+profile, clock, account and artifact for each available replay witness.
+Map entry intent and expiry, reservations, partial fill, cancel
+acknowledgement, reversal, protective orders and resource displacement.
+Identify the input contracts ready for the later analytical and plan-only
+work, plus precisely absent slot witnesses. Deliver a read-only capability
+and evidence map with positive and fail-closed source/archive cases.
+Gate against the relevant evidence boundaries of ALC-04–08 and INT-06/09.
+[RI-10 guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-10--causal-allocation-experiments-and-slot-aware-portfolio-replay) ·
+[APF joint-replay contracts](../docs/diagnostics/APF_JOINT_REPLAY.md)
+
+**Admission.** Attempt `001` records the five approvals and opens step 1
+from `c9a4c40` on the pinned Q121 base. Q121 `ed410fe` and detached
+`f2636b3` retain execution and capture ownership. Use only passive source,
+existing receipts and the named read-only controls. Reserve 256 MiB total,
+including 32 MiB retained, one worker, 1 GiB command RSS and 120 seconds per
+command. The single cleanup candidate is
+`upgrade/private/ri/RI-10/apf-package-01/attempt-001/scratch`.
+
+**Exit.** Five original Q121-16.6 accounts and 31 retained receipt/artifact
+hashes verify the historical modeled joint-account profile. **92 existing
+cold source and archive tests passed.** The exact RI slot policy still lacks
+an authorized matched baseline/challenger and joined attempt/resource/
+feedback roster. Step 2 proceeds under advance approval, and step 3
+uses the `PLAN_ONLY` gate unless that exact evidence becomes applicable.
+[Phase report](../docs/upgrades/ri/ri-p-01-slot-inventory.md) ·
+[Machine evidence and cleanup](../docs/upgrades/ri/ri-p-01-slot-inventory.json)
+
+<a id="ri-apf-package-2"></a>
+#### 2. RI-09 / RI-P — Implement a bounded APF regime comparison
+
+Extend the existing APF read-side owner with an opt-in hard-state, single-axis
+comparison on one exact common cohort. Use a synthetic multi-sleeve fixture
+with a fixed capital basis, compatible currency, explicit no-flow or exact
+flow-qualified paths, and an `UNKNOWN` bucket. Bind the existing
+`P0/Pcash/Pnew` same-capital analytical screen to one predeclared nonzero
+size, with a zero-size identity control. Retain start-as-of memberships,
+eligible/excluded intervals and separate observed-subset status. Qualify
+common simple-return within/between covariance with signed fixed-weight
+contributions. Use the existing log eligibility for dependence. Retain
+separate within-state, global baseline-stress and own-tail support/status.
+Report qualified native risk fields from step 1 at their actual scope and
+surface missing coverage explicitly. Require independent arithmetic oracles,
+PSD and reconciliation checks, terminal-loss and sparse/stale cases,
+future-context mutation, and directory/frame parity. Map the bounded cases
+to APX-01–05/07, RSK-01/02, V11-32–35 and V12-46–49. Wider size grids,
+general resource displacement, live conclusions and shock-distance remain
+separate coverage.
+[RI-09 guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-09--apf-contextual-analytics-and-risk-telemetry) ·
+[Regime/APF contracts](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08)
+
+**Admission.** Attempt `001` starts from step 1 commit `a86e8d6`.
+The opt-in comparison joins one baseline-scope axis on an incumbent's
+declared decision clock, uses the existing APF archive, normalization and
+screen owners, and carries exact archive grants. Native risk in the historical
+Q121 evidence stays under its original scope. The synthetic comparison
+returns explicit unavailable native telemetry. Resources follow the package
+ceilings. The single cleanup candidate is
+`upgrade/private/ri/RI-09/apf-package-02/attempt-001/scratch`.
+
+**Exit.** The opt-in APF comparison uses exact authorized source/return
+intervals and a single opening clock. **131 source cases passed.** The
+synthetic three-sleeve oracle checks covariance and signed contributions,
+money reconciliation, separate tails, stale and terminal fields,
+future-context invariance and archive/frame parity. Native scope remains
+unavailable for the synthetic comparison. Step 3 proceeds under recorded
+approval.
+[Phase report](../docs/upgrades/ri/ri-p-02-regime-comparison.md) ·
+[Machine evidence and cleanup](../docs/upgrades/ri/ri-p-02-regime-comparison.json)
+
+<a id="ri-apf-package-3"></a>
+#### 3. RI-10 — Implement causal allocation plans and slot-evidence gates
+
+Reuse the existing fixed-weight baseline and qualified APF equal-weight and
+inverse-volatility paths. Emit an opt-in, immutable plan for one declared
+rebalance using a separately available historical prefix, with explicit
+cash, limits, effective time, fallback and target-turnover convention.
+Bind the plan to step 2's evidence and check future-suffix invariance,
+dormant/zero-volatility sleeves, missing support and infeasible constraints.
+Consume original, already qualified joint replay through the existing
+readback only where step 1 supplies the exact account/capital/profile,
+availability and actual-event witnesses. Demonstrate an admitted
+plan-only case and a rejected replay request when witnesses are missing.
+Keep sleeve-mixture, plan-only and qualified replay claims distinct.
+The plan-only route remains runnable independently of Q121's pending profile.
+Map ALC-01–08 to direct checks, reused receipts or open gaps. ERC and
+new financial execution are outside this package.
+[RI-10 plan](#ri-10) ·
+[Allocation and slot rules](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08) ·
+[Replay qualification](../docs/diagnostics/APF_JOINT_REPLAY.md)
+
+**Admission.** Attempt `001` starts at comparison commit `86487cc`.
+Use explicitly granted, separate research IS prefix manifests. Require a
+fixed, equal-weight or inverse-volatility decision under one declared
+rebalance and a typed plan-only or ineligible replay request. Step 1's
+historical archive lacks the exact RI slot witnesses. Read APF's existing
+weights and constraint owners, with a separate no-execution guard.
+Resources follow the package ceilings and the only scratch candidate is
+`upgrade/private/ri/RI-10/apf-package-03/attempt-001/scratch`.
+
+**Exit.** Fixed, equal-weight and inverse-volatility plans reuse the APF
+authority on separately sealed IS prefixes. **60 source cases passed**.
+Scoped cases cover independent weights, immutable future suffix, cash
+fallback, infeasible constraints and a joint replay refusal before account
+work. The gap remains the authorized matched slot and order/resource
+witnesses. Step 4 proceeds under recorded approval.
+[Phase report](../docs/upgrades/ri/ri-p-03-causal-allocation.md) ·
+[Machine evidence and cleanup](../docs/upgrades/ri/ri-p-03-causal-allocation.json)
+
+<a id="ri-apf-package-4"></a>
+#### 4. RI-11 — Deliver the scoped APF dossier and public example
+
+Render one opt-in APF dossier through the existing diagnostics service and
+CLI. Include cohort and vintage IDs, the analytical comparison and its
+size/capital assumptions, causal plan, native coverage or explicit blockers,
+and evidence refs. Deliver one runnable synthetic example and strict
+numeric JSON plus Markdown with an atomic manifest. Verify source parity
+across memory, directory, Python and CLI, missing/invalid field visibility,
+failed-export handling, and identical retained numbers without render-time
+calculation. Keep Quick defaults compatible. Report the applicable
+INT-10/ACC-04 dispositions. Optional plots and other dossier presets stay
+open.
+[RI-11 plan](#ri-11) ·
+[Dossier and public workflow guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s09)
+
+**Admission.** Attempt `001` starts at allocation commit `0f51afc`.
+Use the service's immutable comparison and plan with one read-only CLI
+option, bounded strict JSON/Markdown export and a runnable synthetic
+example. Verify source parity, malformed evidence, re-rendering and
+interrupted export. The only scratch candidate is
+`upgrade/private/ri/RI-11/apf-package-04/attempt-001/scratch`.
+
+**Exit.** The existing diagnostics and CLI expose a bounded APF dossier
+with numeric JSON, Markdown, an atomic export and the synthetic example.
+**56 source cases passed.** Identical public exports across source
+adapters, retained numbers, missing statuses and failed-write markers
+were verified. Step 5 proceeds under the recorded approval.
+[Public workflow](../docs/diagnostics/RI_APF_DOSSIER.md) ·
+[Phase report](../docs/upgrades/ri/ri-p-04-apf-dossier.md) ·
+[Machine evidence and cleanup](../docs/upgrades/ri/ri-p-04-apf-dossier.json)
+
+<a id="ri-apf-package-5"></a>
+#### 5. RI-12 — Qualify and hand off the exact local candidate
+
+Run targeted source regressions and independent numeric, access/causality,
+unsupported-profile and RI-disabled controls. Build one local offline core
+wheel and sdist, verify the wheel rebuilt from that sdist, and exercise
+step 4 in an isolated consumer, pinning imports to the exact artifacts.
+Reuse an applicable retained native artifact only if the profile needs it.
+Measure matched-output cold/warm wall time and peak RSS on the synthetic
+workload. Deliver exact artifact and evidence hashes, scoped coverage
+dispositions, cleanup, rollback and an RI-P handoff. Resolve any in-scope
+correctness failure before accepting the package. An unavailable native
+profile remains a named open gate with the missing witness. This exit
+qualifies the bounded APF package, while whole-track and release gates keep
+their own status.
+[RI-12 plan](#ri-12) ·
+[Acceptance register](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) ·
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+**Admission.** Attempt `001` starts at `6a0381e`. Q121 `ed410fe` and
+detached `f2636b3` remain separately owned. The /34 source and installed
+results are recorded as pending terminal custody and local commit in
+the owner's handoff. Qualify this exact RI source and a local core wheel and
+sdist-rebuilt wheel using the previously verified offline tooling.
+Use matched result payloads for cold/warm measurements. The bounded APF
+consumer is core-only and needs no native owner. The sole cleanup candidate
+is `upgrade/private/ri/RI-12/apf-package-05/attempt-001/scratch`.
+
+**Exit.** The exact local core wheel, sdist and rebuilt wheel were verified.
+**438 source cases passed.** Source and both installations returned
+identical Python/directory/memory/CLI evidence and passed independent
+arithmetic, compatibility and causal access checks. The benchmark uses
+fixed retained output. Q121 advanced to `2429b23` with inherited custody
+still open, so integrated qualification remains separate. The local
+package and all five work items are complete against the approved scope.
+[Qualification and handoff](../docs/upgrades/ri/ri-p-05-qualification.md) ·
+[Artifact and cleanup evidence](../docs/upgrades/ri/ri-p-05-qualification.json)
+
+**Package approval and phase transitions.** Explicit approval naming steps
+1–5 of this package is advance approval for those five recorded scopes.
+Journal the approval against every step, together with RI-09 inventory
+acceptance. At each boundary publish the step's Markdown and strict JSON
+phase receipts, coverage and actual checks, technical debt and gaps with
+impact/owner/disposition, cleanup, commit, and next step admission. Proceed
+automatically after that exit under the recorded approval. Investigate and
+repair an in-scope failure before advancing. A missing optional native
+witness follows the step 3 plan-only gate. Changes to economics, defaults,
+acceptance, the native engine or the Q121 branch, as well as fresh native or
+live execution, release, push or merge, require separate owner approval.
+Completion requires all five scoped exits and a final summary that keeps
+external gates open.
+
+**Proposed resource ceilings.** Run sequentially with one worker and 5 GiB
+free reserve. Steps 1–4 have 256 MiB peak per attempt, including 32 MiB
+retained, 1 GiB command RSS and 120 seconds per command. Step 5 has 1 GiB
+peak, including 64 MiB retained, 1 GiB command RSS and 180 seconds per
+command. Before each step freeze the exact ignored scratch root, expected
+outputs, input pins, commands and stops. Recheck current free bytes and
+inodes, keep one tooling environment, preserve exact artifacts/evidence, and
+record actual cleanup before starting the next step.
+
+**Suggested goal text**
+
+```text
+Approve the RI-09 read-only inventory and approve steps 1–5 of the
+Proposed Five-Phase RI-P Implementation Package in
+upgrade/local/ri-v1.2/upgrade/implement.md#ri-apf-five-work-items.
+Execute all five continuously in the RI worktree with the recorded scope,
+gates and resource ceilings. After each step report test results, debt,
+coverage gaps, approval status and the next step, and make a scoped commit.
+Continue under this approval through every passed exit. Complete when all
+five scoped exits have evidence and a clean handoff. Preserve missing
+optional native coverage explicitly and follow the documented plan-only gate.
+```
+
+<a id="ri-research-five-phases"></a>
+### Five-Phase RI-R Implementation Package
+
+**Status** `OWNER_APPROVED / ALL_FIVE_SCOPED_EXITS_COMPLETE`. The owner approved phases 1–5
+and steps 1–15 in the active goal on 28 November 2026 UTC. The scoped
+delivery is a local Research dossier with a bounded, read-only Forward
+comparison of retained Mode 4 labels. The full RI-R and RI-F tracks keep
+their broader acceptance gates.
+
+**Starting point.** At proposal, RI `6be57d5` contains the delivered RI-P
+package and remains on Q121 `353fa51`. Parallel Q121 `2429b23` owns the
+live-risk and protection work and its in-progress stream-action successor.
+Detached `f2636b3` owns WFO work capture and retained account lineage.
+Treat event/ledger identity, QMS clocks and captures, and the unified plan
+as shared contracts. Compare the live Git and handoff state at admission
+and before a shared edit, base change or commit. Q121 retains execution
+and capture ownership. RI owns its read-side qualification. Requalify
+affected gates on an accepted synchronized base when applicable.
+[Q121 handoff](../docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md) ·
+[RI-P handoff](../docs/upgrades/ri/ri-p-05-qualification.md)
+
+<a id="ri-research-phase-1"></a>
+#### Phase 1 — RI-05 mechanism evidence and diagnostics
+
+1. Pin the completed-account revision, context axis, current grants, and
+   producer roster of eligible opportunities, attempts and fills. Register
+   one bounded sealed synthetic profile with available exposure and cost
+   facts, plus the existing sparse archive as an incomplete control.
+2. Add an opt-in mechanism view on the existing read-side owner. Show the
+   opportunity-to-fill funnel, covered realized exposure duration and
+   fee/carry contribution on the same account. Emit an evidence-linked
+   hypothesis or an explicit abstention.
+3. Verify independent counts, duration, monetary reconciliation, expiry,
+   late facts, missing versus true zero and archive/frame parity. Keep
+   unavailable components visible, including valid losses.
+
+[RI-05 plan](#ri-05) ·
+[Mechanism evidence and lifecycle](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05)
+
+**Admission.** Attempt `001` opens steps 1–3 from RI `0c50c87` on Q121
+base `353fa51`. Primary `2429b23` has /35 stream and action ownership
+in progress. Detached `f2636b3` retains account/work capture ownership.
+The primary unified-plan dirt is outside this section. The shared
+account, event and ledger identities remain Q121-owned. RI joins a
+separately sealed synthetic producer roster on authorized Quick account
+and axis identities. Q121 integrates first when accepted, followed by
+affected RI regressions. The prior RI-Q archive is the sparse control.
+Reserve 256 MiB including 32 MiB retained, one worker, 1 GiB command RSS,
+120 seconds per command and 5 GiB free reserve. The single reviewed
+cleanup root is
+`upgrade/private/ri/RI-05/research-package-01/attempt-001/scratch`
+for fixtures, caches and command scratch. Preserve logs, inventories,
+evidence artifacts and the offline environment.
+
+**Exit.** The opt-in Quick mechanism join passed the independent
+opportunity, duration and money oracles, the retained sparse archive
+control and the existing Quick/APF regressions. The same account's
+recognized components reconcile and valid losses remain visible.
+Primary Q121 advanced to `2f9a985` during the phase. Its /35 local
+custody closed with inherited gaps. Native producer joins and the
+synchronized Q121 rerun remain open. RI-06 proceeds under advance
+approval.
+[Phase report](../docs/upgrades/ri/ri-r-01-mechanism.md) ·
+[Machine evidence and cleanup](../docs/upgrades/ri/ri-r-01-mechanism.json)
+
+<a id="ri-research-phase-2"></a>
+#### Phase 2 — RI-06 candidate-by-regime panel
+
+4. Register a single fixed bank, immutable active-parameter schema, comparable
+   retained paths, one state axis and one declared metric/channel. Bind exact
+   scope, partition, scoring interval and current permissions.
+5. Use `AlphaDiagnostics.qualify_regime_panel` and existing geometry owners
+   to expose candidate-by-state support, the retained metric values and
+   within-state ranks. Preserve missing cells, failed/pruned attempts,
+   duplicate evaluations and inactive-parameter aliases.
+6. Verify independent rank, tie, rank-reversal, adverse/empty and incompatible
+   path/role/cutoff controls. Keep the panel descriptive and selection explicit.
+
+[RI-06 plan](#ri-06) ·
+[Comparable panel and geometry](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s06)
+
+**Admission.** Attempt `001` opens steps 4–6 from RI `60e75e8` on
+Q121 `353fa51`. Primary `2f9a985` owns stream action and physical
+evidence. Detached `f2636b3` owns capture. The Q121 plan hunk is
+disjoint, and /35 reports inherited custody open. Use the existing
+diagnostic bank, trial and active parameter owners. Admit one sealed
+synthetic continuous-path cohort, one regime axis and one retained
+mean net return channel. Require exact path/partition, value and
+rank controls. Producer/capture changes and selectors remain out
+of this slice. Q121 integrates first when accepted. Apply the
+package budgets and use only
+`upgrade/private/ri/RI-06/research-package-02/attempt-001/scratch`
+for test fixtures and reproducible cache files.
+
+**Exit.** The frozen-bank diagnostics route reports exact-support
+retained cells and competition ranks, with sparse, adverse, tied and
+reversed controls. Active masks, duplicates and the original trial
+census remain traceable. **153 final source cases passed.** Capture
+mapping, production path retention and the Q121 integrated rerun
+remain open. RI-07/08 proceeds under advance approval.
+[Phase report](../docs/upgrades/ri/ri-r-02-parameter-panel.md) ·
+[Machine evidence and cleanup](../docs/upgrades/ri/ri-r-02-parameter-panel.json)
+
+<a id="ri-research-phase-3"></a>
+#### Phase 3 — RI-07/08 retained Forward comparison
+
+7. Freeze multiple synthetic Mode 4 origins with separately reviewed exact
+   decisions/revisions, native anchor, declared comparison arm, common
+   horizon and information/availability clocks. Register the origin-group
+   overlap and purge/embargo rules for this read-side slice.
+8. Extend the existing completed-decision reader with a matched diagnostic
+   summary over eligible observed, mature pairs. Preserve every planned
+   origin including pending, failed, missing, overlapping or same-evaluation
+   cases. Emit typed blockers for missing observer records and policy,
+   activation, confirmation or native evidence.
+9. Verify positive and null literal controls, late publication, overlap
+   refusal, future-suffix invariance and denied access in cold and warm
+   reads. Limit the verdict to retained development-label comparisons.
+
+[RI-07 plan](#ri-07) · [RI-08 plan](#ri-08) ·
+[Forward information and target intervals](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07)
+
+**Admission.** Attempt `001` opens steps 7–9 from RI `c2cebd8` on
+Q121 `353fa51`. Primary `2f9a985` and its pending /36 native margin
+work own physical execution. Detached `f2636b3` owns capture. Shared
+QMS clocks, archived decisions and label contracts retain their existing
+owners and the primary plan hunk is separate. Register exact equal
+horizon synthetic Mode 4 origins, groups, target overlap and a protected
+evaluation calendar with embargo. Compare only same-task published
+development labels through the current completed-decision reader.
+Q121 integrates first on an accepted base. Use only
+`upgrade/private/ri/RI-07/research-package-03/attempt-001/scratch`
+within the package budgets.
+
+**Exit.** The sealed fixed-horizon calendar retains all twelve planned
+origins. Its four observed development pairs include three positive
+differences and one tie. Grouped overlap, purge/embargo, maturity,
+failure preservation, cutoff/future mutation and current access passed.
+**107 final source cases passed.** Observer, activation, policy,
+confirmation and native evidence remain typed blockers. RI-11 proceeds
+under advance approval.
+[Phase report](../docs/upgrades/ri/ri-r-03-forward.md) ·
+[Machine evidence and cleanup](../docs/upgrades/ri/ri-r-03-forward.json)
+
+<a id="ri-research-phase-4"></a>
+#### Phase 4 — RI-11 Research dossier and public example
+
+10. Assemble the mechanism, parameter panel and retained Forward records
+    through one opt-in diagnostics workflow. Bind cohorts, clocks, numeric
+    fields, support, blockers and source refs. Render sealed results.
+11. Deliver a runnable synthetic example and a bounded Python/CLI transport
+    with strict JSON, Markdown and a commit-last manifest.
+12. Verify memory/directory/Python/CLI parity, tamper and failed-write
+    handling, unsupported fields and agreement with retained numbers.
+    Exercise the existing Quick and APF defaults.
+
+[RI-11 plan](#ri-11) ·
+[Public workflow and dossier contract](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s09)
+
+**Admission.** Attempt `001` opens steps 10–12 from RI `4e41f3c` on
+Q121 `353fa51`. Primary `2f9a985` and its pending /36 custody own
+the physical account and native producer work. Detached `f2636b3`
+owns capture. Shared CLI, service, archive and plan contracts were
+checked against both trees. RI owns the opt-in transport and its
+section. Render three sealed records from independently declared
+cohorts, with explicit scope and cutoffs. Use the existing checked
+read and commit-last directory owners. Q121 integrates first on an
+accepted base. Use
+`upgrade/private/ri/RI-11/research-package-04/attempt-001/scratch`
+within the package budgets.
+
+**Exit.** The public Research workflow binds three sealed records,
+independent cohorts and exact provenance. Its Python/frame/directory
+and CLI outputs agree byte for byte. **47 final source cases passed**,
+including tamper, unsupported fields, failed writes and existing
+dossiers. Installed qualification and handoff proceed in RI-12 under
+advance approval.
+[Phase report](../docs/upgrades/ri/ri-r-04-dossier.md) ·
+[Machine evidence and cleanup](../docs/upgrades/ri/ri-r-04-dossier.json)
+
+<a id="ri-research-phase-5"></a>
+#### Phase 5 — RI-12 local qualification and handoff
+
+13. Run targeted final-source and unchanged-default regressions. Reconcile
+    the scoped coverage register, test IDs, independent numeric controls
+    and explicitly open claims.
+14. Build one offline local core wheel and sdist. Exercise the direct wheel
+    and the wheel rebuilt from the sdist in isolated consumers. Verify exact
+    member and output hashes, and record comparable cold/warm time and peak
+    RSS with the same requested output.
+15. Publish final artifact/source identities, evidence dispositions,
+    rollback, cleanup and handoff. Keep real-alpha/policy inference,
+    integrated-base and native coverage tied to their own receipts.
+
+[RI-12 plan](#ri-12) ·
+[Acceptance register](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12)
+
+**Admission.** Attempt `001` opens steps 13–15 on production candidate
+`649c06d` and RI base `353fa51`. Primary `2f9a985` has /36
+native risk and inherited custody in its handoff. Detached `f2636b3`
+owns capture. Compare final source, direct core wheel and sdist-rebuilt
+wheel on the same sealed Research request. Bind each exact member,
+the legacy Quick/APF outputs, independent synthetic oracles and matched
+cold/warm time and RSS. Admit one offline core build chain, one worker,
+1 GiB peak including 64 MiB retained, 1 GiB command RSS and 180 seconds
+per command with 5 GiB free reserve. The only disposable root is
+`upgrade/private/ri/RI-12/research-package-05/attempt-001/scratch`
+for source staging, extracted sdist, installed targets, test fixtures,
+isolated working directories and reproducible cache. Preserve the
+actual wheels, sdist, evidence, logs and existing environments.
+
+**Exit.** **781 targeted source cases passed.** The historical
+transport fingerprint case is separately dispositioned with a
+matching admitted-source hash and AST control. Exact direct and rebuilt
+core wheels match byte for byte. Both isolated installed consumers and
+source match the retained Research dossier, unchanged Quick/APF outputs
+and independent arithmetic. Primary Q121 advanced to `12daf01`, with
+inherited custody open. The local Research package has five scoped
+verified exits. Broader native and scientific claims and the accepted
+Q121 integration rerun stay open.
+[Final handoff](../docs/upgrades/ri/ri-r-05-qualification.md) ·
+[Machine evidence, artifacts and cleanup](../docs/upgrades/ri/ri-r-05-qualification.json)
+
+**Approval and transition.** One explicit owner approval naming phases 1–5
+and steps 1–15 authorizes these scopes in advance. Journal each admission.
+At each phase exit, record passed/failed checks, debt and gaps with their
+owner and impact, cleanup and a phase commit, then proceed to the next
+approved phase. Required synthetic and public-route gates must pass.
+Optional missing historical/native evidence produces a named blocker.
+Fresh financial execution, fitting, WFO optimization, scheduler/trigger
+wiring, default or methodology changes, and push, merge or release need a
+separate decision. Complete the goal when all five scoped exits and the
+local handoff have verified evidence.
+
+**Proposed resources.** One worker and 5 GiB free reserve. Phases 1–4 each
+admit 256 MiB peak including 32 MiB retained, 1 GiB command RSS and
+120 seconds per command. Phase 5 admits 1 GiB peak including 64 MiB
+retained, 1 GiB command RSS and 180 seconds per command. Pin exact inputs,
+commands and disposable scratch before execution. Record available bytes
+and inodes, and complete phase cleanup before advancing.
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+<a id="ri-gap-synchronized-checkpoint"></a>
+#### RI follow-up — Synchronized checkpoint and retained external evidence
+
+**Admission.** The owner reopened the native, observer, actual-policy,
+independent-confirmation and Q121 synchronization gaps. Attempt `001`
+starts at RI `3935acc` and the committed Q121 /36 candidate `12daf01`.
+Detached capture remains `f2636b3`. The overlap is the unified plan,
+financial evidence and capture provenance. Q121 owns execution, risk,
+physical facts and the capture identity mapping. RI owns this read-side
+qualification. The /37 uncommitted work stays under its Q121 owner.
+Stage the exact committed Q121 candidate first, then layer the committed
+RI source in isolated scratch. Inherited Q121 custody remains open.
+Treat the synchronized experiment as candidate validation.
+
+Run targeted read-side, chronology and producer-contract regressions.
+Use a bounded offline core build and independent direct/rebuilt wheel
+consumers with the same retained RI request and default Quick/APF bytes.
+Cold-verify exact existing native receipts and relevant Mode 4 observer
+and actual-policy receipts before using any claim. Exercise one bounded
+public synthetic Mode 4 observer control under the existing configuration,
+with typed completed-result readback and denied access. Use the historical
+original accounts for the actual-policy comparison. Record registration,
+evidence role and cutoff requirements for independent confirmation. Authoritative
+native facts, reset labels and continuous policy outcomes retain their
+declared scopes.
+
+One worker, 384 MiB total including 64 MiB retained, 5 GiB reserve,
+1 GiB command RSS and 180 seconds per command. Scratch is
+`upgrade/private/ri/RI-12/synchronized-checkpoint-01/attempt-001/scratch`
+for staging, isolated installations, test fixtures and caches.
+Keep all previous evidence, exact artifacts, opened logs and offline
+tooling. Record hashes and the exact cleanup before exit.
+
+[RI-05 evidence scope](#ri-05) · [RI-07 origins](#ri-07) ·
+[RI-08 observer and execution](#ri-08) · [RI-12 qualification](#ri-12) ·
+[RI guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12)
+
+**Exit.** The exact Q121 /36 plus RI candidate passes **859 targeted source
+cases**, original accessor verification and the direct/rebuilt offline
+core checks. Both isolated core installs load the exact native18 ELF
+under the existing descriptor and match the original RI and default
+Quick/APF exports. Cold native evidence checks eight books and six fills.
+The synchronized Mode 4 observer produces six real endpoint revisions and
+32 evaluations on the bounded synthetic control. Historical E04 supplies
+459 observer evaluations and two reconciled actual continuous policy arms
+on its original exposed cohort. RI-native completed-account linkage,
+RI-aware policy execution and independent confirmation stay open.
+Q121 /37 remains under its owner. Rerun on the accepted base before
+adoption. [Scoped follow-up report](../docs/upgrades/ri/ri-followup-synchronized-checkpoint.md) ·
+[Machine evidence and cleanup](../docs/upgrades/ri/ri-followup-synchronized-checkpoint.json)
+
+<a id="ri-mode4-paired-policy"></a>
+#### RI-07/08 follow-up — Paired Mode 4 policy execution
+
+**Admission.** The owner approves one actual paired software experiment
+and full retention. RI starts from `b13060e`. Primary Q121 is `c489a72`
+(/38) with additional native settlement/reserve work in progress.
+Detached capture is `f2636b3`. Shared contracts include the unified plan,
+IS/observer capture and original financial result identity. Q121 owns
+execution, physical ledger and work capture. RI owns a bounded opt-in
+application gate at the existing QMS fold selection seam. The phase
+uses the current Python `order_commands` execution profile, one
+instrument and carry-position setup. Integrate accepted Q121 first,
+then requalify the RI choice and account checks. [Prior checkpoint](../docs/upgrades/ri/ri-followup-synchronized-checkpoint.md)
+
+Register two calendar-scheduled arms under Mode 4 `per_fold_causal`.
+C0 uses the existing active QMS policy. C1 applies the same proposal
+only when a frozen trend-efficiency state is `EFFICIENT`; it uses the
+fold's native anchor for CHOP_LIKE, MIXED and UNKNOWN. Both arms run the
+same legacy TPE search, objective, eligible bank, ridge fit, ranked
+proposal, and reset-label acquisition. The calibration history is
+common and cloned per arm. QuantBT's existing execution owner runs
+each original continuous carried account. Use the same synthetic daily
+market, 90D rolling train, monthly decisions, eight attempts per fold,
+seed 731, USD 20,000 base, leverage 2, one-way fee 0.0005, 1 bp slippage,
+and the fixture's original funding in both arms. Development scoring
+is the complete common May through September 2022 horizon. The v1
+state uses 20 changes on completed daily closes ending one full bar
+before the fold cutoff. Thresholds are 0.2 and 0.8. The time shift
+accounts for the route's bar timestamp contract. There is no timing
+trigger. Require source identities, identical ordered trial and raw
+observer bank, actual selected params, effective clocks, each
+original fill, both account outcomes, all origins, and a negative or
+missing outcome control. Preserve exact pre-run registration and
+the original sealed decisions and revisions. Verify mutation of future
+closes and fail-closed route/permissions. Independent holdout requires
+its own untouched manifest, grants, cutoff and reviewer.
+
+One worker, 256 MiB peak including 32 MiB retained, 1 GiB command RSS,
+120 seconds per command and 5 GiB free reserve. Only
+`upgrade/private/ri/RI-07/mode4-paired-policy-01/attempt-001/scratch`
+is disposable (reproducible test fixtures and caches). Keep original
+run files, logs, artifacts, exact input identities and research
+registrations. [Forward and policy guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+[RI-07](#ri-07) · [RI-08](#ri-08)
+
+**Recorded recovery.** The initial admitted command completed and sealed
+the common calibration and returned C0. Its report used the scalar
+account-authority marker for a typed execution-window result and stopped
+before saving C0's raw return. The same registration, bank, period and
+costs are retained. Restore the sealed calibration and run one replacement
+C0 execution for the missing record. C1 runs for the first time. Save
+original result bytes before readback checks. Preserve the failed log and
+calibration artifacts. The successor admits no outcome-driven tuning.
+
+**Exit.** Both registered arms returned all five origins on the original
+continuous-account route. The 40 ordered trial rows per arm, 19 observer
+evaluations per arm, 96 original fills per arm and full economic paths
+reconcile. One mixed origin uses the regime fallback and all applied
+parameters match. C1 minus C0 terminal equity is 0 USD. Stable preload
+is checked separately from the 153 scored rows. **153 targeted cases
+passed**, with cold controls for unreturned origins and access. The
+accepted Q121-base rerun, RI native and independent holdout remain
+open. [Phase report](../docs/upgrades/ri/ri-mode4-paired-policy.md) ·
+[Machine evidence](../docs/upgrades/ri/ri-mode4-paired-policy.json)
+
+<a id="ri-mode4-native-integration"></a>
+#### RI-07/08 follow-up — Native policy and Q121 integration
+
+**Admission.** The owner asked to finish the remaining paired-policy
+checks. Attempt `001` uses committed RI `ea926ab` and Q121 /39
+`9c2f0d7` in isolated Git objects. Its local custody is closed and
+inherited custody remains open. Q121 /40 is a separate advancing
+candidate. Detached capture remains `f2636b3`. The only overlapping
+tracked path is the unified plan. Shared contracts include order
+execution and money, QMS observer receipts and candidate lineage.
+Q121 owns native finance and capture. RI owns gate application and
+its read-side evidence. Apply Q121 first, then RI, and keep the
+validated snapshot separate from both owners' working branches.
+
+Use the committed Q121 native21 wheel and the existing single-symbol
+Mode 4 carried `order_commands` route. Register one synthetic native
+C0/C1 pair using the same RI gate, clock, roster, market, fees, funding,
+candidate budget and metric as the Python pair. Keep native calibration
+and both study arms within the same native family. Record both
+continuous accounts and all original order/fill, decision, observer
+and trial records. Verify causality and independent arithmetic without
+outcome-driven tuning. Run affected source and isolated direct/rebuilt
+core consumer checks on the exact synchronized candidate. Independent
+confirmation still requires a reviewed untouched corpus, current grant,
+cutoff and an independent reviewer.
+
+One worker, 448 MiB peak including 64 MiB retained, 1 GiB command RSS,
+180 seconds per command and 5 GiB disk reserve. Only the exact ignored
+`upgrade/private/ri/RI-12/mode4-native-integration-01/attempt-001/scratch`
+is disposable. It contains temporary merge objects, isolated installs,
+source staging, fixtures and caches. Preserve prior receipts, exact
+artifacts, original account evidence and logs.
+[Previous RI pair](#ri-mode4-paired-policy) · [Forward guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+[Qualification](#ri-12)
+
+**Exit.** Both actual Rust policy arms returned all five registered
+origins, 40 aligned ordered attempts, 19 observer evaluations and
+96 original fills per arm. The original fill fees reconcile. The
+mixed-efficiency fallback leaves actual choices unchanged on this
+cohort and the terminal equity contrast is 0 USD. Cold comparison
+with the original Python pair preserves the recorded fill economics
+and complete account arrays within the registered numerical tolerance.
+**790 synchronized source tests passed.** The historic endpoint pin
+case is covered by exact synchronized file and accessor checks.
+Both isolated core consumers preserve the RI Research, Quick and APF
+outputs, load the exact native ELF and verify the installed gate.
+The Q121 /39 scope is local and inherited custody remains open.
+Independent confirmation is blocked on an untouched manifest, grant,
+cutoff and reviewer. [Native and synchronized report](../docs/upgrades/ri/ri-mode4-native-integration.md) ·
+[Machine evidence and cleanup](../docs/upgrades/ri/ri-mode4-native-integration.json)
+
+<a id="ri-confirmation-ten-steps"></a>
+### RI qualification and confirmation package — Two phases, ten steps
+
+**Status** `ENGINEERING_COMPLETE / SCIENTIFIC_CONFIRMATION_OPEN`. Steps 1–5 and 6–10
+form two sequential phases on the RI branch. The approved scope is the
+existing Mode 4 C0/C1 policy and one carried, single-symbol
+`order_commands` route.
+
+**Starting checkpoint.** RI is `2efeb68`, with the retained /39 native
+pair and its zero-difference control. Primary Q121 /40 is `a07a778`.
+Its local terminal receipt pins the native22b and core artifacts;
+inherited custody and broader acceptance remain open. The newer dirty
+financial replay, FX and stream-binding edits belong to Q121. Detached
+capture remains at `f2636b3`. The common file is the unified plan.
+Shared contracts include native execution and ledger clocks, QMS
+observer and capture lineage, and result identity. Q121 owns financial
+producers, native and capture receipts. RI owns the application gate,
+comparison and confirmation reporting. At admission and before shared
+edits, integration or commit, recheck both Git trees and handoffs.
+Pin the exact locally qualified Q121 candidate first, then layer RI
+in isolation and rerun the affected gates. Keep inherited custody
+and the candidate's final adoption status visible.
+[Latest RI handoff](../docs/upgrades/ri/ri-mode4-native-integration.md) ·
+[Q121 handoff](../docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md)
+
+<a id="ri-confirmation-phase-1"></a>
+#### Phase 1 — RI-08/12 synchronized source, native and decision qualification
+
+**Admission and result.** The owner approved both phases and all ten steps.
+RI `1d1b7fd` was layered over committed Q121 /40 `a07a778` in an isolated
+candidate. The /41 FX and detached `f2636b3` capture work were checked
+at admission and before publication. The shared plan hunks are disjoint.
+Q121 owns finance, risk and native capture. RI owns the opt-in gate,
+comparison and handoff. The original public route and decision/economic
+contracts were rechecked on the exact integrated tree and both installed
+targets. **845 source tests passed**. The registered native null pair
+reconciles at **0 USD**. The separate frozen control applied windows
+**9 and 3** through native execution and the original fill owners. Its
+future mutations preserve the earlier decisions and the cutoff-close
+guard. The initial reporting failure, cold successor and cleanup are
+part of the receipt. RI-05 and RI-06 owner witnesses remain open.
+[Phase 1 report](../docs/upgrades/ri/ri-confirmation-phase-1.md) ·
+[Machine evidence and custody](../docs/upgrades/ri/ri-confirmation-phase-1.json)
+
+1. **Register the exact integration inputs.** Bind the RI parent, the latest
+   applicable committed Q121 candidate, its terminal and source/artifact
+   receipts, native wheel and ELF, capture checkpoint, existing C0/C1
+   registration, and cleanup inventory. Compare file, symbol and contract
+   ownership. Preserve the exact parents and candidate tree.
+2. **Qualify the installed targets.** Assemble Q121 then RI in isolation.
+   Run targeted source regressions for the QMS gate, clock, observer and
+   affected finance/readers. Build core and sdist offline, install the
+   direct and rebuilt wheels independently, and verify source/artifact
+   hashes, loaded native ELF, and the preserved Research/Quick/APF outputs.
+3. **Verify the registered native null pair on the new base.** Semantically
+   unchanged producer rows can be consumed from independently verified
+   original receipts. If the execution or evidence inputs change for
+   this profile, run one registered exact C0/C1 repeat, with one shared
+   native calibration if the historical calibration is incompatible.
+   Require matched origins, bank, attempts, costs, decisions, observer
+   status and original continuous-account fills and outcomes.
+4. **Exercise a deterministic application-difference control.** Freeze a
+   separate synthetic fixture with a known origin, a distinct eligible
+   proposal and anchor, and a registered gate fallback. Verify actual
+   applied parameters and their original native account/fill lineage
+   through the existing public route, common costs and cutoff, and that
+   late or future data cannot change the earlier application. Keep this
+   receipt separate from the null pair and empirical claims.
+5. **Close local qualification and handoff.** Publish source, artifact,
+   decision and economic reconciliation receipts, failed/missing
+   dispositions, bounded workflow, debt, exact cleanup and one scoped
+   commit. Inventory the remaining RI-05 native completed-account join
+   and RI-06 capture crosswalk. Require an owner-provided exact witness
+   before using either in a claim.
+
+**Exit gate.** Steps 1–5 verify the exact source and both installed
+targets. The registered native pair retains same-population accounting
+evidence. The distinct application control proves that the opt-in gate
+reaches actual execution. Any older source-pin disposition has an
+applicable replacement proof. The report records candidate scope and
+Q121 custody separately. [RI-08](#ri-08) · [RI-12](#ri-12) ·
+[Native pilot and confirmation guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) ·
+[Forward and policy guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07)
+
+<a id="ri-confirmation-phase-2"></a>
+#### Phase 2 — RI-07/08/12 independent confirmation admission and execution
+
+**Admission and result.** The owner preapproved steps 6–10 and the
+external-blocker exit. RI `058d66d` was layered over Q121 /41 `57c6063`
+with the exact retained native22b ELF. The /42 maintenance work
+and the detached `f2636b3` capture checkout were compared in Git and
+handoff documents. They share execution and clock contracts with RI.
+The owner hunks and confirmation reader are disjoint.
+
+The policy, support thresholds and single-look analysis are frozen.
+The synthetic public route and cold reader verified three matched
+origin groups, exact original accounting and decision evidence, and
+retained missing, failed, and terminal-loss dispositions. The look
+ledger checks current rights, plan identity and chronological roles.
+The synchronized source passes 674 tests, including 12 confirmation
+cases. Phase 2 engineering steps 6–8 and 10 are complete. Step 9 is
+`BLOCKED_EXTERNAL_EVIDENCE` pending the untouched manifest, exact
+grant, cutoff and independent reviewer. Zero independent outcomes
+were opened. Release and broader Q121 qualification remain separate.
+[Phase 2 report](../docs/upgrades/ri/ri-confirmation-phase-2.md) ·
+[Frozen protocol](../docs/upgrades/ri/ri-confirmation-protocol.json) ·
+[Machine evidence and custody](../docs/upgrades/ri/ri-confirmation-phase-2.json)
+
+6. **Freeze the confirmation plan before access.** Register the exact C0/C1
+   policy and comparator, horizon and origin groups, cost and account
+   profile, causal features and permitted rolling inputs, matched exposure
+   and continuity rules, primary net-economic contrast, risk and support
+   thresholds, and one planned look with a declared analysis/stopping rule.
+   Bind the plan version and the intended independent reviewer. Confirm
+   that previous research uses and any proposed update policy are covered
+   by the role and look ledger.
+7. **Verify source rights and untouched status.** Inspect manifest metadata
+   with its allowed scope, lineage and overlap. Require the data owner's
+   untouched attestation, a current exact manifest-bound
+   `independent_validation` read grant, a fixed UTC cutoff and explicitly
+   identified independent reviewer. Record grant, interval, role, source
+   fingerprint and prior-look checks. Use synthetic controls to verify
+   refusal of overlap, uncovered roles, stale grants and premature reads.
+8. **Qualify the one-look confirmation path.** Rehearse with a separately
+   registered synthetic archive, including a missing or failed arm and a
+   terminal loss. Verify the existing account/decision readers, point in
+   time and grouped-origin guards, grants, matched continuous results,
+   exact retained fills/fees/funding and null dispositions. Test repeat
+   access, an unregistered second look and a changed plan. Keep evaluation
+   outcomes outside fitting, selection, tuning and threshold calibration.
+9. **Run one frozen independent pair when admitted.** Use the reviewed
+   untouched cohort and original account owners. Keep complete matched
+   paths, all origin and failure dispositions, decisions, observer facts,
+   actual fill/fee/funding and economic/risk results. Publish the signed
+   contrast, coverage, support and uncertainty for the registered look.
+   If any external prerequisite is absent, record `BLOCKED_EXTERNAL_EVIDENCE`
+   with exact missing fields and preserve the unopened holdout.
+10. **Publish the independent disposition and handoff.** Bind reviewer
+    findings and exact evidence to the registered analysis, or publish
+    the external blocker with owner and impact. Report engineering
+    conformance and scientific verdict separately. Record test outcomes,
+    debt, zero scratch, protected hashes, one scoped commit and any
+    subsequent decision or approval required.
+
+**Exit gate.** Steps 6–8 and 10 are engineering and custody gates.
+Step 9 and a scientific confirmation verdict require all external
+admission evidence and a reviewer receipt. A recorded external
+blocker allows verified engineering handoff and leaves scientific
+confirmation open. Any positive, negative or inconclusive verdict
+must follow the frozen analysis. [RI-07](#ri-07) · [RI-08](#ri-08) ·
+[RI-12](#ri-12) ·
+[Confirmation lineage and model sensitivity](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+[Independent qualification](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12)
+
+**Proposed resources.** One worker and a 5 GiB free reserve. Phase 1
+allows 448 MiB incremental disk including 64 MiB retained, 1 GiB RSS
+and 180 seconds per command. Only
+`upgrade/private/ri/RI-12/confirmation-phase-01/attempt-001/scratch`
+is planned for reproducible integration staging, isolated installations,
+fixtures and caches. Phase 2 engineering rehearsal allows 256 MiB
+including 32 MiB retained, 1 GiB RSS and 180 seconds per command.
+Only `upgrade/private/ri/RI-07/confirmation-phase-02/attempt-001/scratch`
+is planned for synthetic rehearsal and reproducible staging. Register
+the actual independent cohort's forecast within the approved ceilings
+before opening outcomes. If the forecast exceeds them, record the
+measured need and request a budget change. Retain original evidence,
+exact artifacts, logs, source and offline tooling.
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+**Approval and reporting.** One explicit approval may cover both
+phases and steps 1–10. Journal each phase admission and continue
+automatically after its mandatory local gates. At each exit report
+verified checks, debt, gap owners and impact, cleanup, commit and the
+next step. If external confirmation evidence remains unavailable,
+complete independent engineering work and report the blocked step.
+The owner may choose an engineering goal with a verified blocker
+disposition or an end-to-end goal that requires the scientific outcome
+and reviewer receipt. Keep this work local. Any broader methodology,
+optimizer/default change or promotion requires separate approval.
+
+<a id="ri-native-capture-custody"></a>
+### RI-05/06/12 — Native evidence, capture and inherited Q121 custody
+
+**Admission.** The owner requested closure of the three residual evidence
+gaps. Use the existing Rust close-ingress order owner for one completed
+continuous account and the existing native direct-target owner for one
+bounded prepared score batch. Reuse the RI account, catalog, exposure and
+geometry owners. Verify Q121 inherited receipts within repository scope.
+The isolated candidate applies committed Q121 /42 `cb2eb64` before RI
+`a7729d3`. Detached `f2636b3` retains its capture ownership. The Q121 /43
+financial history work and the RI diagnostic changes use separate files and
+unified plan hunks. Shared clocks, result identity and native capture were
+tested on the exact synchronized base.
+
+**Exit.** The scoped RI-05 native account joins the registered opportunity
+roster, the original close lifecycle, exact realized position intervals,
+and gross, fee and funding components on one account and regime axis.
+RI-06 joins the original native uint64 coordinates to effective-parameter
+SHA-256, trial, branch, fold windows, objective and result identity.
+Q121 /42 custody was verified from two exact owner passes. The historical
+V1 guide needs its original byte-for-byte preimage. The host-side VS Code
+Server files remain under their original owner. Full inherited custody
+remains open. Per-regime candidate values and other execution profiles
+retain their evidence gates.
+
+**Resources and evidence.** The lane admits one worker, 256 MiB incremental
+disk, 32 MiB retained, 1 GiB RSS and a 5 GiB free reserve. Scratch cleanup
+is limited to the admitted ignored attempt directory. Retain the original
+native witness files, the restored candidate pack, both failed and passing
+logs and exact artifact and source pins.
+[RI-05 detailed guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05) ·
+[RI-06 detailed guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s06) ·
+[Phase report](../docs/upgrades/ri/ri-native-capture-custody.md) ·
+[Machine evidence and cleanup](../docs/upgrades/ri/ri-native-capture-custody.json)
+
+<a id="ri-native-panel-transition-ten-steps"></a>
+### RI native panel and transition qualification — Two phases, ten steps
+
+**Status** `APPROVED / BOTH_LOCAL_EXITS_COMPLETE`. The owner approved
+both phases and all ten steps on plan commit `3e25047`. Phase 1 covers
+steps 1–5 and phase 2 covers steps 6–10. Both use public synthetic
+development inputs and exact original native outputs. The two phases close specific evidence
+gaps in RI-06 and RI-05 and stop at local qualification.
+
+**Parallel checkpoint.** RI starts from `15636ce` on
+`feat/regime-intelligence-v1.2`. At planning, committed Q121 /43
+`a9f55ed` has a terminal local receipt and pairs its core with the unchanged
+native23 artifact. Inherited custody is open. Pending Q121 /44 bar-controller
+restore and outcome reporting changes stay under their owner. The detached
+`f2636b3` checkout owns its work-capture evidence. The committed overlap
+is the unified plan, with independent hunks. Shared contracts include
+execution clocks and result identity, capture, and completed-account
+reporting. Before each admission, shared edit, synchronization and commit,
+record current Git and handoff, check overlapping files, symbols and
+contracts, agree on ownership and integration order where they intersect,
+and rerun affected gates. Apply the then-applicable committed and locally
+qualified Q121 candidate first and layer RI in isolation.
+[Prior native evidence](../docs/upgrades/ri/ri-native-capture-custody.md) ·
+[Q121 handoff](../docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md)
+
+<a id="ri-native-panel-phase-1"></a>
+#### Phase 1 — RI-06/12 native candidate paths and comparable regime cells
+
+1. **Freeze the native bank and cohort.** Register three canonical
+   effective candidates, two chronological reset folds, one causal regime
+   axis, common costs and opening capital, original account and clock
+   profiles, the existing mean net simple return channel, support rules,
+   and exact producer, artifact and grant identities. Bind the existing
+   RI-06 uint64 crosswalk to the new registered cohort.
+2. **Retain comparable candidate paths at the producer.** Inventory
+   existing score and audit outputs first. Use the existing target
+   account/materialization route for at most six valid candidate/fold
+   paths per target. Qualify any separately requested audit against the
+   score capture on exact clock, initial state, target intent, profile,
+   booked costs and terminal identity or the producer's existing parity
+   gate. Keep refusable, failed and missing attempts with their original
+   reasons, and seal complete available paths before reading the panel.
+3. **Join paths to the existing fixed-bank reader.** Extend
+   `AlphaDiagnostics.qualify_regime_panel` for the explicit native reset
+   profile. Bind each evaluation and effective candidate to its original
+   path and the shared point-in-time partition. Keep resetting folds as
+   separate windows, apply the existing return owner and retain
+   unsupported cells and ranks. A mismatched path or unqualified
+   accounting stays unavailable; the reader performs zero finance replay.
+4. **Verify path, support and ranks.** Use independent numerical
+   oracles and literal native traces to check original marks, returns
+   and costs, comparable ties and ranks on a common state mask, no-trade
+   zero, missing and failed attempts, and terminal or truncated paths.
+   Refuse future or revoked state grants and wrong candidate, fold,
+   clock or metric. Verify unchanged existing continuous-panel behavior,
+   then run the affected native and installed readbacks.
+5. **Publish and commit the local exit.** Report cell support, coverage,
+   source and installed verification, original path and crosswalk hashes,
+   cleanup and remaining gaps by owner. The qualified native witness
+   must traverse the existing panel reader on the synchronized candidate
+   and read back from both isolated core wheel targets.
+
+**Exit gate.** At least one bounded actual Rust fixed-bank cohort has
+source-linked native paths and independently verified regime cells on
+the correct reset folds. The reader preserves all declared dispositions
+and ranks only on comparable support. Full regime-driven selection,
+additional channels and broader profile qualification have their own
+gates. [RI-06](#ri-06) · [RI-12](#ri-12) ·
+[Panel, metric and support guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s06)
+
+**Phase 1 local exit.** Two bounded reset folds qualify through the
+existing panel on both installed targets, with 12 comparable cells.
+The source witness qualifies fold 20 and preserves one original
+materialization gap on fold 10. The synchronized owner is Q121 /43
+`a9f55ed`. RI owns the retained-path and diagnostics adapter.
+The historical and scientific gaps remain open with their respective
+owners. No additional approval is needed to enter phase 2.
+[Verification, debt, gaps and owners](../docs/upgrades/ri/ri-native-reset-panel.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-native-reset-panel.json)
+
+<a id="ri-native-transition-phase-2"></a>
+#### Phase 2 — RI-05/12 native transition costs and observed recovery
+
+6. **Register transition and recovery windows in advance.** Freeze one
+   causal transition axis, event roster, overlap rule, common lookback
+   and follow-up horizon, a prior-high-water-mark recovery target and
+   evidence role. Use the qualified single-symbol Rust V5 close-ingress
+   account profile and its original opportunity and lifecycle contract.
+   Pin first-known, confirmation, decision, modeled fill and accounting
+   clocks. Plan at most two bounded public synthetic native accounts per
+   executing target and reuse suitable originals where their contract fits.
+7. **Bind native outcomes to the canonical account marks.** Join the
+   exact account and regime revision to owner-issued fills, position
+   intervals and fee/funding postings. Preserve flat versus carrying
+   exposure, actual booked costs, incomplete follow-up and original
+   terminal outcomes. The retained source or a new bounded owner run
+   must demonstrate actual transition costs and observed recovery.
+8. **Add the opt-in RI transition and recovery readback.** Use the
+   existing Quick/APF account clock and canonical account/drawdown
+   reduction. Report descriptive pre- and post-transition windows,
+   recognized costs with source IDs, and recovery, competing terminal
+   events, censoring and missingness under the frozen horizon. Provide
+   coverage and evidence-linked hypothesis or abstention. Any unsupported
+   counterfactual or separate settlement profile stays explicitly gated.
+9. **Qualify causality, coverage and installed behavior.** Check
+   same-boundary ordering and future or late state/fill facts, overlap
+   treatment, censoring versus a terminal loss, booked fee/funding
+   arithmetic and canonical net reconciliation. Use independent expected
+   values for the recovery and cost control, retain unsupported outcomes,
+   and verify memory/archive parity, installed results and the phase 1
+   panel's affected reader behavior.
+10. **Publish the local handoff and commit.** Record tests, source and
+    installed provenance, artifact and cleanup receipts, scope, debt
+    and gaps, impact and owners. Update the RI-05/06/12 handoff. Verify
+    the applicable Q121 custody receipt. Record the original guide V1
+    and host-side custody as open unless exact recovery evidence is
+    available. Keep real-data independent confirmation open until its
+    existing admission and review requirements are met.
+
+**Exit gate.** The current native V5 route and existing RI/APF reader
+produce at least one qualified transition/recovery witness with an
+independent expected result. The proof keeps loss, censored or missing
+outcomes in the roster and reconciles recognized costs at the account
+clock. Conclusions stay descriptive on the admitted fixture.
+[RI-05](#ri-05) · [RI-12](#ri-12) ·
+[Transitions and recovery guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05) ·
+[Qualification register](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12)
+
+**Phase 2 local exit.** The existing native V5 mechanism reader
+reconciles fees and funding and preserves the five registered transition
+dispositions. Recovery, an earlier competing native exit and censored
+follow-up were verified on the direct wheel and rebuilt sdist wheel.
+The source snapshot applies committed Q121 /44 `df92e4e` first. RI
+owns the opt-in transition report and Q121 owns the financial inputs
+and custody. No technical debt blocks the approved local exit.
+Independent science, original guide V1 and workstation evidence
+remain open with their original owners.
+[Verification, debt, gaps and owners](../docs/upgrades/ri/ri-native-transition.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-native-transition.json)
+
+**Admitted resources and cleanup.** One worker, 1 GiB RSS, up to 240
+seconds per command and at least 5 GiB free reserve. Admit at most
+448 MiB incremental disk including 64 MiB retained per phase. Review
+only the exact ignored
+`upgrade/private/ri/RI-06/native-panel-01/attempt-001/scratch` and
+`upgrade/private/ri/RI-05/native-transition-01/attempt-001/scratch` of the
+respective admitted lanes. Inventory the isolated source, test caches,
+fixture files and temporary installs before execution. Preserve sealed
+originals, logs, offline tooling and exact core/native artifacts.
+Verify host inactivity and protected hashes and report actual filesystem
+changes and zero scratch at each exit. [Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+**Owner decision.** Both phases and all ten steps were approved to
+run sequentially with one verified commit and progress report per phase.
+Each exit reports completed gates, debt, gaps, owner actions and any
+next approval. A mandatory witness lacking original account authority
+keeps that phase open. Externally blocked historical custody and
+scientific confirmation remain recorded as existing dependencies and
+are outside these two technical exit gates. Wider financial profiles,
+policy changes or release require separate approval.
+
+<a id="ri-qualification-mode5-fifteen-steps"></a>
+### RI coverage qualification and Mode 5 readback — Two phases, fifteen steps
+
+**Status** `APPROVED / BOTH_LOCAL_EXITS_COMPLETE`. The owner
+approved both phases and all 15 steps under plan commit `eb2daca`.
+Phase 1 covers steps 1–8 and phase 2 covers steps 9–15. The plan
+was proposed from `a0635bc` on
+`feat/regime-intelligence-v1.2`. The first phase reconciles the coverage
+register and qualifies the synthetic confirmation controls on installed
+artifacts. The second phase closes one Mode 5 evidence gap through
+the existing public reset calibration and the RI diagnostic reader.
+
+**Parallel checkpoint.** Q121 /45 `c409e74` is committed and has a
+terminal local receipt with inherited custody open and the unchanged
+native23 artifact. The /45 report is committed on the Q121 branch as
+`docs/upgrades/q121-16/NATIVE_SPOT_FX_REPORT.md`. In-flight /46 recorded working-order correction
+touches financial transport and native spot order reconciliation under
+Q121 ownership. Detached `f2636b3` owns its WFO capture evidence.
+The shared committed file is the unified plan. The current plan edits
+are in separate hunks. Shared contracts include evaluation and account
+identity, clock and permission rules, result retention, and finance
+reporting. Before admission, shared edits, synchronization and each
+commit, inspect Git and handoff by file, symbol and contract. Record any
+overlap, owner and integration order. Stage the then-applicable
+committed Q121 candidate with a terminal receipt first, then layer RI in
+isolation and rerun affected gates. RI owns the register, installed
+qualification and read-side adapters. Q121 and Mode 5 retain financial,
+calibration, scheduler and capture authority.
+[Q121 handoff](../docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md) ·
+[Prior RI exits](#ri-native-panel-transition-ten-steps)
+
+<a id="ri-qualification-coverage-phase"></a>
+#### Phase 1 — RI-12 evidence register and installed confirmation controls
+
+1. **Admit the qualification candidate.** Pin exact RI/Q121 source,
+   core and applicable native artifacts, handoff, clocks, imports and
+   protected originals. Freeze the scoped test list, expected outcomes,
+   budget, cleanup inventory and evidence owner for each shared
+   dependency. Work from an isolated synchronized candidate.
+2. **Inventory all 216 requirement IDs.** Reconcile the 112 V1, 40 V1.1
+   and 64 V1.2 records against the completed RI-Q, RI-R, RI-F and RI-P
+   reports, the native follow-ups and applicable upstream receipts.
+   Preserve the RI-01 planning snapshot in Git and keep the original
+   failed, unavailable and superseded receipts accessible.
+3. **Populate the existing coverage matrix.** Bind each evidence claim
+   to the actual public path, contract/profile/role, commit and artifact,
+   test or oracle, expected and actual, disposition and owner. Record
+   partial coverage and incompatible historical evidence explicitly.
+   Keep software conformance, scientific verdict, Q121 reuse and
+   optional/profile-gated work distinct.
+4. **Validate the register by machine and sample audit.** Check unique
+   IDs, exact guide census, resolvable receipts and owned gaps. Sample
+   every RI track back to source or a report. Reject a release-wide
+   pass inferred from a scoped synthetic result, missing artifact or
+   evidence on an incompatible contract.
+5. **Build and inspect the exact offline core package.** Compare package
+   source, wheel and sdist members. Verify import origin and digests on
+   one isolated direct-wheel consumer and one sdist-rebuilt consumer.
+   Reuse a compatible pinned native artifact for the retained native
+   readbacks.
+6. **Exercise the installed confirmation engineering scope.** Reuse
+   the existing `ConfirmationLedger` and synthetic controls for booked
+   look identity, exact reread, changed inputs, stale rights, concurrent
+   or second-look refusal and authenticated review binding. Use synthetic
+   temporary ledgers and retained eligible results. Scope the tests to
+   zero new account/optimizer runs and zero reads of independent
+   outcomes. Verify the numerical and forensic receipts separately.
+7. **Run affected regressions and bind the evidence.** Verify unchanged
+   Quick, Research, APF and retained native panel/transition readbacks
+   on source and both installed targets. Compare meaningful output digests
+   and record cold/warm timing and peak RSS for a matched read-only
+   workload. Verify the applicable Q121 terminal receipt and preserve
+   unresolved inherited items.
+8. **Publish the phase exit and commit.** Update the integrated register
+   and plan, record the evidence/candidate identities, verified claims,
+   remaining technical debt, external gaps, owners, cleanup and next
+   admission. Keep scope-level passes attached to their actual evidence.
+
+**Exit gate.** Every one of the 216 IDs has an honest disposition with an
+owner where work remains. Covered claims resolve to reviewable receipts.
+Both installed targets directly verify the synthetic confirmation
+engineering controls and the named compatibility readbacks. Final
+RI-12, release and scientific confirmation retain their own gates.
+[RI-12](#ri-12) · [Acceptance and test register](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) ·
+[Evidence classes](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#127-v12--ma-trận-từ-fixture-đến-quyết-định-sử-dụng) ·
+[Tracker schema](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#132-implementation-tracker-and-reports) ·
+[Existing confirmation gate](#ri-confirmation-phase-2)
+
+**Phase 1 local exit.** All 216 requirement dispositions are reconciled
+against the guide and scope-bound receipts. Source and both installed
+core targets passed 132 cases each, reopened the retained synthetic
+confirmation and reproduced Quick, Research, APF, both reset panels
+and the native transition report. Q121 /46 `1894309` superseded /45
+before admission. The software receipts contain zero new optimizer
+runs, accounts or independent outcomes. The scientific and inherited
+custody gaps stay open. Phase 2 is already approved.
+[Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
+[Exit report](../docs/upgrades/ri/ri-coverage-installed.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-coverage-installed.json)
+
+<a id="ri-mode5-reset-readback-phase"></a>
+#### Phase 2 — RI-06/08/11 actual Mode 5 reset calibration readback
+
+9. **Freeze one sealed public Mode 5 study.** Bind
+   `QuantBTEndpoint.walk_forward`, `Mode5Calibration`, the original
+   endpoint, `sequential_exact`, one existing selector and sampler,
+   exact strategy/data/economics, two eligible development reset-flat
+   windows and one opening-available regime axis. Use one bounded
+   public synthetic fixture derived from the existing public calibration
+   tests. Register at least three distinct feasible coordinates through
+   the existing frozen inputs and count them within the search budget.
+   Pin requested retention, ordered attempts, objective and support
+   rules, and one descriptive RI channel.
+10. **Qualify the producer and preserve original observations.** Inspect
+    retained output and official readbacks first. Existing
+    `Mode5MetricPolicy.observe` exposes daily returns and account
+    identities. The direct-target Rust capture is a different producer.
+    If the Mode 5 observation lacks per-period clock or outcome
+    provenance, retain only the missing source-owned fields under
+    explicit opt-in. Preserve each original attempt, complete or
+    unavailable outcome, and the distinct selected replay and final
+    full-development account. Verify retention and work counts.
+11. **Bind trial and candidate identity.** Join the existing Mode 5
+    `DecisionReport`, exact plan/binding, original attempt and
+    environment coordinates, effective-parameter digest, RI geometry,
+    reset role/window and observation identity. Revalidate current
+    content-bound access. Keep duplicate coordinates, failures and
+    missing paths observable without inflating the common bank.
+12. **Read one comparable regime panel through existing RI diagnostics.**
+    Use `AlphaDiagnostics.qualify_regime_panel` and the canonical
+    retained net simple return channel only when clock, return and
+    support are verified. Use the existing APF/RI return or Mode 5
+    observation authority, as applicable. Report each admitted reset
+    window separately. Preserve the Mode 5 selection objective and
+    effective winner as decision provenance. Keep unavailable cells
+    and abstain where comparable evidence is insufficient.
+13. **Verify the matched invariants and adverse controls.** Compare the
+    winner, ordered attempts/ask-tell, objectives, selected replay and
+    returned-account digests with the same study under the original
+    read path. If producer retention changes, exercise one matched
+    unmodified control. Use independent return/support values and
+    wrong candidate, scope, clock, source revision, grant and
+    incomplete or terminal-path controls. Reading the retained result
+    performs zero strategy, sampler or account work.
+14. **Qualify public readback on both installed targets.** Run the
+    admitted study and report on synchronized source and the direct
+    and sdist-rebuilt installations. Compare retained and public-readback
+    identities, verify affected Mode 4, Mode 5 and RI guards, and measure
+    bounded input, output and runtime on the same requested evidence.
+15. **Publish the phase exit and commit.** Update the RI-06/08/11/12
+    evidence, matrix and handoff. Record actual trials, observations,
+    unchanged-decision evidence, tested route, artifacts, cleanup,
+    unresolved debt, owner and next approval. Document rollback by
+    omitting the opt-in readback and retention request.
+
+**Exit gate.** Both isolated installed targets verify at least one
+source-linked comparable panel from an actual sealed public Mode 5
+development study on the admitted reset route. The original selection,
+trial chronology and returned-account authority remain verifiable.
+If the existing owner cannot supply the required evidence within the
+approved scope, retain the blocker and keep this gate open. Continuous
+Mode 5, regime-aware selection and deployment have separate gates.
+[RI-06](#ri-06) · [RI-08](#ri-08) · [RI-11](#ri-11) ·
+[Parameter and support guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s06) ·
+[Mode 4/5 integration guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-08--existing-mode4mode5-coupling-no-new-optimizer) ·
+[Schedule and retention](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#104-v12--concurrency-adaptive-trajectory-và-retention-safe-performance) ·
+[Public calibration](../docs/mode5/PUBLIC_CALIBRATION_V1.md) ·
+[Decision readback](../docs/mode5/DECISION_QUALIFICATION_V1.md)
+
+**Phase 2 local exit.** The existing public Mode 5 reset route qualified
+the two-window descriptive panel on source and both installed targets.
+The matched studies preserve winner, objective, trial schedule, selected
+replay and final account. The installed targets each report 12 comparable
+cells. Source originals are preserved, and the cold reader completes
+their panel without a new study. The synchronized candidate uses Q121
+/46 `1894309` and RI `f4a284e`. Owners are RI for the report, Mode 5 for
+calibration and scheduling, and Q121 for financial execution and custody.
+The local scope requires no further approval. Wider Mode 5 qualification,
+RI-F confirmation and inherited Q121 custody stay open.
+[Phase report](../docs/upgrades/ri/ri-mode5-reset-readback.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-mode5-reset-readback.json)
+
+#### Technical debt and dependencies
+
+| Track or owner | Current gap and impact | Disposition for this package |
+|---|---|---|
+| RI-12 | The matrix and installed confirmation controls are verified in phase 1. | Final integrated-candidate approval, broader matched benchmarks and real-alpha pilot usability stay open. |
+| RI-06/08/11 with Mode 5 | Phase 2 joins the original Mode 5 reset decision and path to the RI panel. | Continuous Mode 5, additional channels, probes and regime-aware selection stay open. |
+| RI-02/03/04 | Quick is bounded to a single completed-account profile and one transparent axis. | Preserve qualified readbacks in step 7. Wider clocks, source/FX/flow profiles, providers, multiple axes and metric coverage need their own scope. |
+| RI-05/11 | Native mechanisms cover one modeled profile. Dossiers qualify selected numeric exports. | Preserve existing levels of evidence. Wider strategies, liquidation/settlement or counterfactuals, broader presets and headless charts stay open. |
+| RI-09/10 with Q121 | The APF comparison uses one size and one axis, and allocation is plan-only for this profile. | Multi-size/native timeline risk and actual matched slot admission, reservation, fill/cancel and protection remain separate gates. |
+| RI-07/12, data owner and independent reviewer | The frozen C0/C1 verdict needs an untouched holdout, exact read grant, UTC cutoff and independent review. | Keep confirmation step 9 open. Phase 1 installed synthetic work records engineering evidence only. |
+| Q121 and original custodians | /45 still lists 15,988 inherited missing paths and three changed paths, including the pending exact guide V1 and host-side originals. | Verify receipt linkage. Any recovery needs exact original bytes and the applicable owner disposition. |
+
+**Proposed resources and cleanup.** Run the phases serially with one
+worker, 1 GiB RSS and up to 240 seconds per command. Allow phase 1 up
+to 384 MiB and phase 2 up to 448 MiB incremental disk including up to
+64 MiB retained per phase. Check actual bytes and inodes before each
+admission and keep 5 GiB free beyond the forecast. Phase 1 permits zero
+new accounts and optimizer runs. Phase 2 permits at most two matched
+studies per target, eight requests per study, two reset windows, no
+local probes, and at most 24 original account observations per study
+including audits and the separate final account. Freeze the exact
+forecast and roster in step 9. Readback remains zero replay. Inventory
+and clean only reviewed inactive scratch under
+`upgrade/private/ri/RI-12/coverage-installed-01/attempt-001/scratch`
+and `upgrade/private/ri/RI-08/mode5-reset-readback-01/attempt-001/scratch`
+for the applicable phase. Preserve exact originals, artifacts and
+logs and verify protected hashes and actual free-space changes at
+each exit. [Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md#before-a-run)
+
+**Owner decision.** Both phases and all 15 steps are approved as
+one sequential local goal on RI. Each phase ends with a verification
+report, technical debt, gaps and owners, cleanup and a separate
+commit. Phase 2 starts after the first gate passes under this
+advance approval. Wider profiles, independent confirmation,
+policy changes and promotion retain their separate gates.
+
+<a id="ri-remaining-track-closure"></a>
+### RI remaining track closure
+
+The owner requested continuation of the open RI work after `0acda56`.
+Admit the existing continuous Mode 5 readback as the first bounded
+technical exit. Later work records separate evidence gates and owners.
+
+<a id="ri-mode5-continuous-readback-phase"></a>
+#### RI-06/08/11 continuous Mode 5 account readback
+
+**Admission.** Apply the latest terminal-qualified Q121 snapshot before
+RI in isolation. At entry, /47 `4953139` is committed and the parallel
+/48 callback window work remains with Q121. The shared committed file
+is the unified plan. RI owns the read-side study adapter. Mode 5 retains
+the scorer, decision, account retention and scheduler. Use one
+public synthetic continuous legacy pct-equity study per target, with
+three fixed feasible coordinates, four requests at most, no local
+probes, a registered chronological preload and two calendar-year
+views of the same paid-for account. Read only whole scored accounts.
+Retain original decisions, selected audit, final account and failed
+attempts. Bind a single point-in-time state partition to actual
+observed daily boundaries. Use the existing return owner.
+
+**Checks and gate.** The public panel must read the original account
+across the year boundary without resetting capital or creating search,
+strategy or finance work. Verify original candidate identity, reset
+refusal, scoped preload, daily arithmetic, incomplete and terminal
+dispositions, wrong clock and grant refusal. Verify source and two
+isolated core installations. Recheck Q121 handoff and scratch custody
+before closing. One worker, 1 GiB RSS, 240 seconds per command and
+at most 320 MiB incremental disk with 5 GiB free reserve. The only
+cleanup candidate is
+`upgrade/private/ri/RI-08/mode5-continuous-readback-01/attempt-001/scratch`.
+[Evaluation path guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#24-v12--evaluation-path-và-decision-scope-là-một-phần-của-identity) ·
+[RI-06](#ri-06) · [RI-08](#ri-08) ·
+[Existing continuous provider](../docs/mode5/PUBLIC_CALIBRATION_V1.md#explicit-continuous-provider)
+
+**Local exit complete.** The public continuous study reads six comparable
+cells using 768 scored marks and 48 preload bars. Both installed pairs
+passed 108 tests each, and the retained reset results reproduce with
+zero replay on all three targets. The Q121 /47 terminal and current
+RI cleanup are verified. Scientific confirmation and inherited
+custody remain open.
+[Report and owners](../docs/upgrades/ri/ri-mode5-continuous-readback.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-mode5-continuous-readback.json)
+
+<a id="ri-apf-multi-size-phase"></a>
+#### RI-09/10 same-capital APF size surface
+
+**Admission.** Reuse the existing one-axis point-in-time APF comparison,
+canonical aligned cohort, mandate and mixture owner. Admit a typed
+zero-first fixed size grid with the existing mandate cap of nine points.
+Use the existing P0, Pcash and Pnew work for every registered size.
+Preserve per-size support, exact common capital and explicit ineligibility.
+The existing two-point request must retain its report shape and bytes.
+Native risk and execution remain under their respective original owners.
+
+**Gate.** Independent arithmetic and current source plus both isolated
+core targets must verify a zero anchor, two eligible nonzero sizes and
+one blocked size on the same cohort. Require exact one-size compatibility,
+funding and contribution reconciliation, size-specific tail scope,
+archive parity and zero finance replay. Record budget, owners, cleanup
+and installed artifact identity. One worker, 1 GiB RSS, 240 seconds per
+command and at most 288 MiB incremental disk above the 5 GiB reserve.
+Review only upgrade/private/ri/RI-09/apf-multi-size-01/attempt-001/scratch.
+[RI-09](#ri-09) · [RI-10](#ri-10) ·
+[APF, risk and size guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08)
+
+**Local exit complete.** Source and both installed targets passed 61
+cases each. The three retained four-point reports have the same bytes.
+The zero anchor and the 10% and 20% estimates use 100 USD and eight
+common periods. The 70% case reports its mandate cap. All four original
+two-point dossier artifacts reproduce byte for byte on every target.
+No account was replayed. The isolated Q121 /47 integration and
+cleanup passed locally, with 76 protected paths retained. Native
+timeline risk and actual slot lifecycle evidence stay open with Q121.
+[Report and owners](../docs/upgrades/ri/ri-apf-multi-size.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-apf-multi-size.json)
+
+<a id="ri-quick-headless-phase"></a>
+#### RI-11 headless Quick dossier charts
+
+**Admission.** Use the existing Quick dossier and domain chart renderer.
+Render observed state net PnL and conditional mean simple return on one
+completed-account axis, including coverage and unavailable states.
+Admit the current in-memory and committed Quick dossier representations.
+The cold reader accepts a caller-authorized dossier and verifies its
+bound members. Keep original dossier export, economics, clocks and
+renderer ownership intact. RI owns the new evidence projection. Q121
+owns the common renderer and native outputs. Shared renderer code
+stays at terminal Q121 /48 `170a598`, which landed before the
+admission. The unified plan uses disjoint hunks. The source-window
+producer change supplies original native clocks and liquidation
+evidence. This chart admission consumes the completed Quick dossier
+contract. The two are joined only through the read-side boundary.
+
+**Gate.** Verify exact source values, evidence pointers, terminal and
+missing observations, archive and CLI dossier parity, headless behavior,
+PNG publication, bounded display and legacy domain visualization.
+Rerun APF comparison controls because its prior exit was on /47.
+Use source and both installed core targets. One worker, 1 GiB RSS,
+240 seconds per command, 288 MiB incremental disk and a 5 GiB reserve.
+Review only upgrade/private/ri/RI-11/quick-headless-01/attempt-001/scratch.
+[RI-11](#ri-11) ·
+[Visualization guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#93-visualization-set--institutional-reproducible-and-legible)
+
+**Local exit complete.** Source, the direct wheel and sdist-rebuilt
+wheel each passed 87 cases, including APF comparison on /48.
+Both chart tables match the committed Quick and CLI dossiers. Original
+units, support, missingness, negative values and pagination are covered.
+The three targets retain their PNGs and zero financial replays,
+normalizations or optimizer calls. Cleanup verified 84 protected
+paths and removed only the admitted scratch. The wider chart
+catalogue and final acceptance gates remain open.
+[Report](../docs/upgrades/ri/ri-quick-headless.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-quick-headless.json)
+
+<a id="ri-open-evidence-48"></a>
+#### RI-05/09/10/12 open original-evidence review on Q121 /48
+
+**Admission.** Check the exact local /48 terminal and retained
+synthetic source-window books for adoption into the remaining RI
+liquidation, risk and slot gates. Inspect the frozen confirmation
+binding metadata only. Reconcile current RI machine receipts and
+owners before the final handoff. Use one worker, 240 seconds,
+16 MiB incremental disk, a 5 GiB reserve and zero scratch.
+No native account, optimizer, evaluation outcome or build is needed.
+Q121 retains source-window, resource and restoration ownership. RI
+owns scoped adoption and the eligibility decision for RI gates.
+[RI-05](#ri-05) · [RI-09](#ri-09) · [RI-10](#ri-10) · [RI-12](#ri-12)
+
+**Review complete.** Verified 249 paths, including 210 owner-retained
+original members, and the exact core and native artifacts. The liquidation
+book is eligible as a terminal coverage control. The position outcome
+remains unavailable in the original producer records. The archive does
+not supply the registered, matched slot-policy and full resource roster.
+Confirmation binding metadata still has zero opened outcomes and zero
+looks. No scratch was created. The evidence paydown and dependency
+owners are recorded by gate.
+[Original-evidence review](../docs/upgrades/ri/ri-open-evidence-q121-48.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-open-evidence-q121-48.json)
+
+#### Remaining work after this exit
+
+| Gate | Work and acceptance | Owner or prerequisite |
+|---|---|---|
+| RI-02/03/04 | Extend clocks and evidence contracts, then qualify broader state providers, multiple axes, flow/FX and remaining metric outputs through canonical owners. | RI and APF/Q121. Require original clocks, flow boundaries and matching currency authority per profile. |
+| RI-05/11 | Extend mechanism and reporting populations, supported settlement and terminal cases, and headless charts beyond the two qualified Quick panels. | RI with original execution owners. Unavailable populations keep explicit dispositions. |
+| RI-06/08 | Qualify remaining geometry, additional objective channels and opt-in selection against exact support and frozen controls. Freeze objective, reference, fallback, work budget and action scope at admission. | RI and Mode 5 methodology owner. |
+| RI-09/10 | Qualify original timeline risk across sizes and matched slot admission, reservation, fills/cancels, release and protection. | RI and Q121 resource and execution owners. |
+| RI-12 | Run remaining applicable controls and real-alpha usability pilots on the final integrated source and artifact tuple, and reconcile the acceptance register. | RI and Q121 qualification owners. Data and review owners supply eligible pilot evidence. |
+| RI-F | Execute frozen independent C0/C1 step 9. | Untouched manifest, exact grant, UTC cutoff and authenticated independent reviewer. |
+| Q121 inherited custody | Recover missing or changed originals and verify the pinned hashes. | Guide and workstation custodians. |
+
+[Requirements and acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) ·
+[Current matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
+[Independent gate](#ri-confirmation-phase-2)
+
+<a id="ri-next-ten-phases"></a>
+### RI remaining qualification — Ten proposed phases, fifty steps
+
+**Status** `LOCAL_QUALIFICATION_RECORDED / EXTERNAL_GATES_OPEN`. The
+owner approved all ten phases and all fifty steps in this local package.
+The proposal entry is RI
+`469a5f4` and execution starts from the plan commit `a51fe3f`.
+In the entry 216-item register, 113 items have scoped RI
+evidence, 12 have upstream or baseline evidence and 91 have no qualified
+receipt. The continuous Mode 5 readback, APF same-capital grid and Quick
+headless chart receipts remain accepted at their recorded scope. Each
+phase below contains five new steps.
+[Current register](../docs/upgrades/ri/ri_coverage_matrix.json) ·
+[Q121 /48 dependency review](../docs/upgrades/ri/ri-open-evidence-q121-48.md) ·
+[Delivery gates in the detailed guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#v12-delivery)
+
+**Parallel checkpoint.** Q121 /48 `170a598` has a local terminal receipt.
+Pending Q121 live risk, native financial feedback and transport changes
+affect exposure, settlement, risk telemetry and slot outcome contracts in
+phases 3, 4, 7 and 8. The pending stream risk handoff identifies
+`financial_stream_committed_risk_report_v1` and committed mark/FX
+authority. Its installed and terminal gates are pending at planning.
+Q121 owns those producers. The detached `f2636b3`
+checkout retains its capture work. Mode 5 owns scoring, scheduling and
+selection. RI owns state providers, report projection, evidence joins and
+qualification. The committed branches share the unified plan with disjoint
+hunks. Before an affected edit, integration or commit, repeat the Git,
+handoff, file, symbol and contract comparison. Record overlap, owner and
+integration order. Stage the latest applicable terminal-qualified Q121
+source first in isolation, then layer RI and rerun affected tests. A
+guide-to-source mismatch requires the actual route and evidence to be
+recorded. Material methodology, scope or default changes require the
+owner's explicit decision.
+[Q121 handoff](../docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md) ·
+[Workspace rules](../AGENTS.md#parallel-upgrades-and-phase-review)
+
+**Execution and approval.** One explicit approval naming all ten phases
+and all fifty steps can authorize their local execution within the
+listed bounds. Every phase gets its own admission, source and applicable
+installed checks, oracle, machine receipt, limitations, cleanup receipt
+and verified commit. Phase reports record complete, partial or blocked
+status, open debt and evidence gaps with owners, and any decision still
+required. A blocked checkpoint leaves the capability gate open. Continue
+independent approved steps while a dependency is pending. A local goal
+may finish with verified external blockers recorded. Full scientific,
+custody and release acceptance requires the corresponding gates to pass.
+CI, publication, merge and default promotion require separate approval.
+
+**Proposed resource ceilings.** One numeric worker and one build or test
+command at a time. For phases 1–5 and 7, reserve up to 320 MiB incremental
+disk including 64 MiB retained, 1 GiB RSS and 240 s per command. For 6
+and 8, reserve up to 448 MiB including 96 MiB retained, 1 GiB RSS and
+480 s per command. Phase 9 begins with a metadata-only admission of at
+most 16 MiB and zero looks. Any eligible launch uses measured bounds and
+the existing frozen one-look protocol. Phase 10 proposes 448 MiB including
+96 MiB retained, 2 GiB RSS and 600 s per command. Pin measured exact
+forecasts, bytes, inodes, attempt counts and retained-output limits before
+each run, keeping a 5 GiB reserve above the forecast. Each admission names
+the exact ignored `upgrade/private/ri/` attempt scratch and lists disposable
+files and consumers. Preserve logs, failures, originals, exact artifacts
+and the current environment. Verify protected SHA-256, actual disk change
+and the remaining scratch at each exit.
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+<a id="ri-next-p01-charts"></a>
+#### Phase 1 — RI-11 APF dependence and Research figures
+
+**Admitted scope.** Use the latest wheel/CLI dossiers retained by
+the existing RI-12 APF and Research package qualifications. Project
+the APF log-return Pearson cells from `log_dependence` and the
+Research mechanism's observed active time and gap support from
+`REALIZED_EXPOSURE_TIME`. Preserve exact run, comparison, section
+and cutoff references. RI owns these projections and the shared
+dossier readback. The common renderer, economic producers and Q121's
+pending committed risk changes stay under their current owners.
+Use the terminal /48 baseline and preserve the current archive bytes.
+
+1. Pin the last sealed APF comparison and Research dossier, their state,
+   units, result pointers, public plotting owner and read-only work budget.
+2. Project the original state-conditioned APF Pearson matrix for a
+   requested state, retaining run revisions, observation count, status
+   and missing or undefined values. Fix the color range at −1 to +1,
+   center it at zero and mark unsupported cells with hatching and N.
+3. Add one qualified Research panel over a retained mechanism or
+   parameter table, using its original evidence pointers, units, support
+   and censoring. Set explicit display limits and preserve extrema.
+4. Verify in-memory, archive and CLI-output inputs, noninteractive PNG,
+   figure ownership, output refusal and old dossier byte parity. Guard
+   rendering against optimization, fitting and financial replay.
+5. Qualify the named panels on source and both installed core targets,
+   publish figures and evidence, and close only the satisfied chart gates.
+
+**Exit.** Exact table-to-artist values and support, fixed correlation
+range, unsupported-cell handling and headless/atomic publication pass
+for the admitted panels. Other chart families retain their coverage.
+[RI-11](#ri-11) ·
+[Guide §9.3 figures](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#93-visualization-set--institutional-reproducible-and-legible) ·
+[Quick reference](#ri-quick-headless-phase) · VIZ-01–06, V11-39, V12-54.
+
+**Local exit complete.** All five steps passed on source, the direct
+wheel and rebuilt sdist wheel with 65 cases per target. The APF and
+Research evidence projections match across targets and the sealed
+dossiers reproduce exactly. Twelve PNG pages were retained with zero
+rendering replays, fitting or optimization. Cleanup reverified 119
+protected paths and left zero scratch. Other chart families and
+real-alpha coverage remain open. Phase 2 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-goal-p01-charts.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-goal-p01-charts.json)
+
+<a id="ri-next-p02-clocks"></a>
+#### Phase 2 — RI-02/03 clocks, regimes and independent axes
+
+**Admitted scope.** Reuse the immutable Quick efficiency provider and
+the public account clock qualification. Apply a versioned consecutive
+confirmation rule over fresh signed-off four-hour observations. Keep its
+checkpoint distinct from raw provider computation and financial engine
+state. The second axis is one eight-hour reviewed calendar with a
+descriptive-only policy and its own disclosure clock. Publish a two-axis
+opening-grid report with exact per-axis witnesses and separate
+as-known and restated tape identities. Start from RI `37c6af0` and
+Q121 /48 `170a598` in isolation. RI owns tape, confirmation and join;
+Q121 owns the original account and microstep clocks. Pending Q121
+financial risk work uses a different producer.
+
+6. Register one exact multi-timeframe clock control, including 4h/8h
+   edges, observation, publication, available and decision timestamps,
+   event microstep, expiry and per-output rights.
+7. Qualify one transparent causal provider and one explicitly descriptive
+   axis through the current environment and tape interfaces. Preserve
+   provider versions, warmup, stale/unknown and correction provenance.
+8. Build one two-axis joint table with explicit unknown cells, support
+   limits and sealed as-known/restated revisions. Expose descriptive
+   labels as such on archive and public readback.
+9. Verify one-shot/chunk/checkpoint equality, duplicate and stale
+   observations, incompatible resume, same-timestamp sequence, future
+   mutation, and late correction against an independent chronology.
+10. Qualify source and both installations. Record old single-axis
+    equivalence, output availability and all unsupported provider roles.
+
+**Exit.** Admitted dates and decisions are prefix-invariant, including
+the warmup and confirmation boundaries. As-known outputs remain bound
+to their original tape and grants.
+[RI-02](#ri-02) · [RI-03](#ri-03) ·
+[Clocks and evidence](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
+[State providers](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s03) ·
+CLK-01–08, TAG-01–10, V12-27–30, V12-49, V12-51.
+
+**Local exit complete.** All five steps passed with 80 checks on
+source and each of the two installed targets. The hour 12 same-microstep
+delivery first labels hour 13. The joint report keeps all 24 periods and
+the frozen single-axis dossier retains its four original bytestrings.
+The provider checkpoint, duplicate/stale, cutoff and restatement
+controls pass. Scratch is zero after checking 110 protected paths.
+Broader state representations and selection uses remain open. Phase 3
+has advance approval.
+[Phase report](../docs/upgrades/ri/ri-goal-p02-axes.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-goal-p02-axes.json)
+
+<a id="ri-next-p03-flow-metrics"></a>
+#### Phase 3 — RI-02/04 canonical flow, FX and economics
+
+**Admitted scope.** The Quick request retains its continuous account
+path and explicitly opts in to `CANONICAL_FLOW_FX_V1`. Use the existing
+APF `net_mtm_twr_v1` profile with the shared flow boundary reducer and
+point-in-time FX lookup. Qualify one USD explicit-flow fixture and one
+native EUR to reporting USD fixture with distinct source revisions.
+Use the same original opening states for occupancy, monetary PnL,
+period returns and episode metrics. Preserve invalid marks and named
+capital segments without stitching. RI owns the gated read-side
+adapter. APF and Q121 own original values, conversion and accounting.
+RI starts from `c7dbb06`; currently applicable terminal Q121 is /48
+`170a598`. Pending committed stream risk FX is a separate Q121
+native profile and will be rechecked before integration and commit.
+
+11. Identify the actual financial owner for one flow-aware account and
+    one reporting-FX profile. Freeze native and reporting currency,
+    flow timing, mark revisions, path kind and conversion clocks.
+12. Bind eligible canonical monetary PnL and unitized returns to RI
+    output preflight. Reuse the account owner's flow/FX behavior for
+    deposits, withdrawals, current FX and stale or missing marks.
+13. Qualify the same-cohort occupancy, additive PnL, conditional
+    distribution and episode/global drawdown outputs. Keep terminal
+    simple loss, invalid log, post-terminal and recap segments explicit.
+14. Compare independent expected values for a mid-period deposit,
+    FX-only move, terminal −100%, deficit/recap and missing stress
+    observations. Check preset parity, conservation and grant refusal.
+15. Run source and both installed targets. Publish the adopted
+    producer tuple, units, denominators and per-output dispositions.
+
+**Exit.** The authorized flow/FX fixtures reproduce canonical
+financial values without an RI-owned return engine. Unsupported flow,
+FX or terminal contracts retain their exact blocker.
+[RI-02](#ri-02) · [RI-04](#ri-04) ·
+[Canonical evidence and FX](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
+[Path and metrics](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s04) ·
+V12-02–04, V12-10–13, V12-39, V12-41, V12-44, V12-53.
+
+**Local exit complete.** All five steps passed with 119 cases per
+target. The opted-in report uses the existing canonical APF flow and
+FX owner for three registered synthetic account controls. Occupancy,
+monetary and conditional results preserve exact eligible and missing
+populations. Direct and rebuilt wheels reproduce all three reports
+and the four original no-flow Quick files. Zero scratch remains after
+verifying 123 protected paths. Original settlement and action
+populations retain their separate gates. Phase 4 has advance approval.
+Q121 /49 `4ec2901` landed before the RI commit. Its native price
+authority does not change the APF valuation owner. The affected
+flow/FX source roster passed 52 cases on /49 with exact reports and a
+separate zero-scratch receipt.
+[Phase report](../docs/upgrades/ri/ri-goal-p03-flow-fx.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-goal-p03-flow-fx.json)
+
+<a id="ri-next-p04-mechanism"></a>
+#### Phase 4 — RI-05 native mechanism, settlement and terminal populations
+
+**Source admission in progress.** RI starts from `a06ca7b` on the
+terminal Q121 /49 `4ec2901`. Q121 owns separate in-flight shared
+spot-package outcomes. The RI work consumes retained funded linear
+facts and the established V4/V5 system closeout route. The pinned
+/08 original `entitlement-known-30` has one entitlement at
+economic time 15, known at 30, and its payment at 31, with
+−20 native counts on the same account. The exact /12 original
+funding closeout return supplies a positive control. The /48
+original supplies the default negative control with terminal NAV
+zero, one physical fill and unavailable position outcome. Adopting
+either closeout into RI requires the exact original report and
+profile witness. Q121 retains authority over each original.
+[Funded owner](../docs/upgrades/q121-16/FUNDED_REVISION_REPORT.md) ·
+[Original forced closeout owner](../docs/upgrades/q121-16/RUST_FORCED_CLOSEOUT_REPORT.md)
+
+16. Register one original Q121 lifecycle profile with opportunity,
+    intent and fill IDs. Freeze expected recognition and settlement
+    times, account window, eligible population and cutoff.
+17. Join economic entitlement and cash settlement to the existing
+    mechanism report on a boundary where the states differ. Reconcile
+    booked PnL, fees, funding and residual.
+18. Use the /48 liquidation as a negative control. Expose terminal
+    account facts and censored or unavailable position outcomes. Enable
+    a completed liquidation outcome only from supported original
+    closeout authority and an admitted account profile.
+19. Verify opportunity cadence, partial/cancel and missed or rejected
+    outcomes, competing exit, right censoring and gross-to-net
+    reconciliation. Trace a falsifiable hypothesis to original facts.
+20. Qualify source and installed readback, preserve original dispositions,
+    and publish coverage, field owners and the next eligible profile.
+
+**Exit.** The original roster and economics reconcile across the
+admitted outcome and settlement clocks. A launch with unavailable
+closeout authority records a blocker for the positive terminal gate.
+[RI-05](#ri-05) · [Mechanism guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05) ·
+[Original /48 review](#ri-open-evidence-48) · MEC-01–08, V12-33–42, V12-52, V12-55.
+
+**Local exit and open evidence.** Phase 4 is partial against the joint
+funded-opportunity gate. Steps 17, 18 and 20 have verified receipts.
+Step 19 qualifies separate original opportunity, cancel/partial and
+transition populations. Step 16 admits the funded account and payment
+originals and awaits the same-account opportunity and intent roster.
+On terminal Q121 /49 `4ec2901`, the /08 funding view places the −20
+event in A for entitlement and in B for booking and cash settlement.
+Net 1,466 native counts reconciles exactly. The original /12 forced
+closeout qualifies a completed native episode, and /48 retains its
+one fill, zero terminal NAV and unavailable position outcome. Source,
+direct wheel and sdist-rebuilt wheel each passed 43 tests and reproduced
+all four cold report hashes. Cleanup verified 154 paths and left zero
+scratch. Corrected payments and same-time sequence are open at the
+RI/Q121 boundary. No decision remains for the verified local slice.
+Phase 5 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-goal-p04-native-lifecycle.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-goal-p04-native-lifecycle.json)
+
+<a id="ri-next-p05-landscape"></a>
+#### Phase 5 — RI-06 geometry, support and parameter-path evidence
+
+**Admitted scope.** Read one retained continuous Mode 5 public study
+with three effective candidates, 32 daily periods across two known
+states, and one duplicate/pruned request. Preserve the original
+selected candidate, ordered attempts and scorer outputs. Use the
+existing `net_simple_mean.v1` reporting channel and one literal
+conditional-schema control. The separately sealed native capture
+crosswalk verifies exact uint64 IDs and independent reset scope.
+Add opt-in geometry to the current diagnostic reader with an exact
+bank, partition, ledger, support minimum and utility threshold.
+Registered additive, crossed, all-losing and missing controls cover
+dispersion, rank reversals and fixed-bank gap. Use chronological
+controls for the signed cross-fitted estimate. The retained Mode 5
+study qualifies descriptive geometry and supplies no independent
+confirmation cohort. Record exact missing inputs for probes.
+
+**Parallel checkpoint and budget.** RI starts at `ae3f37f` on
+terminal Q121 /50 `fd2ab29`, which qualified same-currency owned
+spot-package action reporting. Q121 owns that route and the
+in-flight native package conversion. Phase 5 consumes retained
+legacy pct-equity accounts. The detached `f2636b3` owner
+retains native capture identity. RI owns the projection, and Mode 5
+owns scorer, selection and scheduling. The shared plan hunks are
+disjoint. Stage terminal /50 first and then the RI delta, including
+the phase 4 mechanism regression. Use source, direct wheel and
+sdist-rebuilt wheel against retained archives with zero evaluation
+or optimizer runs. One worker, 320 MiB incremental disk and
+5 GiB reserve, 1 GiB per-command RSS and 240 seconds per command.
+Only the ignored `RI-06/goal-regime-geometry-01/attempt-001/scratch`
+under `upgrade/private/ri/` is eligible for reviewed cleanup.
+
+21. Admit a small retained common bank using one original public Mode 5
+    or native capture producer. Bind conditional parameter schema,
+    effective IDs, reset or continuous scope and at most two existing
+    metric channels with their separate support rules.
+22. Project typed cells with original paths, duplicate/pruned/failure
+    dispositions and cross-fold rights. Verify producer IDs exactly,
+    including integer capture identifiers beyond binary64 precision.
+23. Add eligible interaction, support-aware ranking and common-bank
+    opportunity-gap diagnostics through the existing geometry API.
+    Register probe requests separately and preserve unavailable cells.
+24. Verify additive, interaction, all-losing/empty, conditional schema,
+    fixed-bank/refinement and signed cross-fit controls. Keep original
+    winner, order of attempts and scored economics verifiable.
+25. Run source and both installed cold paths, record replay and
+    cache behavior, and publish the panel, evidence and probe plan.
+
+**Exit.** At least one newly qualified geometry or channel output is
+bound to the exact bank and estimator. The descriptive diagnostics
+leave the original decision and attempt ledger intact.
+[RI-06](#ri-06) · [Landscape and support guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s06) ·
+[Existing reset and continuous exits](#ri-mode5-continuous-readback-phase) ·
+PAR-01–12, V12-05–08, V12-17–20, V12-54, V12-61.
+
+**Local exit and open evidence.** On terminal Q121 /50 `fd2ab29`,
+the original continuous study qualifies six geometry cells across
+three candidates and two states. The original Mode 5 score, winner
+and ordered attempts reproduce. The separately scoped native capture
+preserves all six rows and the maximum uint64 candidate ID. Steps
+21–23 and 25 pass. Step 24 passes the fixed-bank, refinement, adverse
+and conditional schema controls and remains open for signed cross-fit
+on eligible chronological originals. Source and both installed
+targets pass 126 cases each with two exact cold report hashes and
+zero account or optimizer runs. Cleanup verified 87 paths and left
+zero scratch. No further approval is needed for the verified slice.
+[Report and remaining evidence](../docs/upgrades/ri/ri-goal-p05-regime-geometry.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-goal-p05-regime-geometry.json)
+
+<a id="ri-next-p06-policy"></a>
+#### Phase 6 — RI-07/08 forward development and opt-in Mode 4/5 contract
+
+**Admission and owner scope.** Requalify the exact prior owner-approved
+Mode 4 C0/C1 recipe on its retained public Rust development pair.
+The setup uses the same five monthly origins, carried capital, cost
+profile and eight ordered attempts per fold. Keep the active observer,
+the completed-close efficiency rule and native IS anchor fallback.
+The original registration supplies the recipe decision. A prospective
+new recipe or forward cohort still requires methodology-owner
+admission. No new evaluator launch or held-out look is in this lane.
+Test the current source and exact core installations for cold original
+account and decision readback, future mutations and unmatched origins.
+Q121 /50 `fd2ab29` owns the native financial routes and the detached
+`f2636b3` checkout owns capture. The current package conversion work
+uses the spot financial paths. Mode 4 retains scheduling and QMS
+selection. RI owns the readback and coverage. Stage the terminal base
+first. Forecast 176 MiB total incremental disk, including 32 MiB
+retained, 5 GiB reserve, one worker, 1 GiB RSS and 240 seconds per
+command. Inventory applies only to the isolated source, exact
+reinstallations and test caches in the phase attempt scratch.
+
+26. Freeze a development-only recipe on one eligible public Mode 4 or
+    Mode 5 route. Resolve the objective, anchor, activation, support,
+    fallback, action scope and scheduler with the methodology owner.
+    Keep the existing RI-F C0/C1 confirmation family frozen.
+27. Register equal-information controls, common forward origins,
+    horizon, cost model, maturity, purge/embargo, null/positive or delay
+    oracle and tolerances. Admit only one recipe and its finite attempts.
+28. Bind the approved opt-in decision to the existing public scheduler
+    and execution owners. Keep selected-review and actual deployed
+    account identities distinct. Preserve attempts, refusals, fills,
+    activation and costs.
+29. Check disabled parity, winner and ordered ask/tell on matched
+    controls, future-data mutation on cold/warm paths, and terminal and
+    missing origins against the predeclared estimator.
+30. Run the admitted development matrix on source and both installations.
+    Publish engineering conformance and the observed development
+    verdict, including null or inconclusive outcomes.
+
+**Exit.** One exact engineering recipe qualifies through current
+owners and receives its own original development receipts. A
+methodology-owner decision in step 26 is required before execution.
+[RI-07](#ri-07) · [RI-08](#ri-08) ·
+[Forward guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+[Mode 4/5 guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-08--existing-mode4mode5-coupling-no-new-optimizer) ·
+V12-20–24, V12-26, V12-43, V12-57, V12-58, V12-62.
+
+**Local exit and open evidence.** Four local readback steps qualify
+the original approved recipe, five matched development origins,
+10 decision and observer revision pairs, 40 ordered trials and
+96 physical fills per arm. The original C1−C0 result is 0 USD on
+that synthetic cohort. Source and both exact installed targets on
+/50 passed 114 cases each. The /51 affected source rerun passed 114
+and reproduced the same report. The prospective launch in step 30
+remains open for methodology-owner selection and cohort admission.
+The independent protocol has zero outcome reads and zero looks.
+Phase 7 has advance approval.
+[Report](../docs/upgrades/ri/ri-goal-p06-forward-readback.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-goal-p06-forward-readback.json)
+
+<a id="ri-next-p07-risk"></a>
+#### Phase 7 — RI-09 APF native risk timeline
+
+**Admission.** Read exact Q121 /49 committed-price snapshot prefixes
+and restored suffixes on the terminal /51 `7ff1fe9` source. Admit one
+gross linear risk family with pooled and isolated controls and stale-FX
+negative controls. Keep the physical-account, pool and currency
+denominators explicit. Join each original lifetime's sampled risk
+reports to its actual stream root and known clock. Compare the exact
+scope to the accepted modeled APF grid. A target weight or an observed
+zero shortfall alone supplies no native size point. Use only exact
+timestamped owner fields and leave missing valuations, stress requests
+and unmatched sizes unavailable. No physical replay.
+
+The shared source surfaces are Q121's risk transport, committed prices
+and action profiles, with RI's report and unified plan. /51 owns spot
+cash conversion and does not change the /49 resource-risk profile.
+Stage the accepted source first, then RI. Freeze 192 MiB incremental
+disk including 32 MiB retained, 5 GiB reserve, one numeric worker,
+1 GiB RSS and 240 seconds per command. The disposable inventory
+contains the isolated export, build trees, two installations and test
+caches in the ignored phase 7 scratch.
+
+31. Inventory the latest terminal Q121 owner for one physical risk
+    profile. Pin account, capital base, profile revision, sampling clock,
+    marks/FX, currency, validity masks and per-size evidence.
+32. Join existing physical NAV, eligible collateral, free cash or
+    margin fields and supported shortfall to one authorized comparison
+    timeline. Keep every restatement and sampling gap explicit.
+33. Verify one observed native zero and one nonzero size where paired
+    telemetry exists, and an unavailable size/profile case. Maintain
+    the original modeled APF surface alongside the native evidence.
+34. Check sampled minima, shocks only on the exact supported profile,
+    stale/invalid masks, denominator, shortfall, adverse clocks and
+    missing stress rows with independent expected values.
+35. Run source and installed parity on retained originals. Publish
+    supported fields and unavailable sizes, with the Q121 source and
+    profile owner referenced for each outstanding field.
+
+**Exit.** Native evidence binds the admitted size and timeline to
+original physical fields. Realized native scope depends on the original
+telemetry roster. An exact missing-field or size disposition keeps that
+part of the gate open.
+[RI-09](#ri-09) · [APF and risk guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08) ·
+[APF size-grid exit](#ri-apf-multi-size-phase) · RSK-01–04, V12-44–49, V12-51.
+
+**Local exit and open evidence.** Read eight exact /49 committed-price
+snapshots from four risk lifetimes on terminal Q121 /51. The pooled
+cross shortfall moves from 4 to an observed 0. The isolated account
+ends with shortfall 34. The two stale terminal samples show typed
+unavailability. Their sample clock, member account, reporting
+currency, profile and underlying source hashes are preserved.
+Source and both installations pass 25 cases each with an exact
+common sampled report and zero financial replays. The full APF
+size binding and supported original shocks remain open. Each
+modeled APF size and its existing cap keep their scoped status.
+The verified portion needs no additional approval. Phase 8 has
+advance local approval.
+[Report](../docs/upgrades/ri/ri-goal-p07-native-risk.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-goal-p07-native-risk.json)
+
+<a id="ri-next-p08-slots"></a>
+#### Phase 8 — RI-10 same-capital original slot replay
+
+**Admission.** Start with Q121 /51 `7ff1fe9` and the retained /50
+direct spot and /51 conversion controls. Pin their physical account,
+opening 2,000 reporting counts, exact package/order identities and
+original journals. Reconcile accepted orders, cash reservations and
+release, physical fills and delayed receipts. These registrations
+qualify package reporting and omit the matched slot-policy opportunity,
+admission, displacement and reduce-risk rosters. Keep the comparison
+`PLAN_ONLY` unless original matched policy arms and ownership are
+admitted. Do not schedule fresh account runs in this readback lane.
+
+Q121 owns package cash, execution and native journals. RI owns the
+APF plan-only response and original-evidence mapping. The new Q121
+chronological closeout work may affect the earlier forced-closeout
+route, and the slot controls use the distinct static order route.
+Check the unified plan and latest terminal before integration and
+commit. Forecast 128 MiB incremental disk including 16 MiB retained,
+5 GiB reserve, 240 seconds per command, 1 GiB RSS and one worker.
+Reuse the exact qualified /51 artifacts with fresh installations
+and delete only the reviewed ignored attempt scratch.
+
+36. Register one Q121-supported physical profile, exact shared opening
+    account, capital, market and cost, request limits and campaign roster,
+    with candidate and control arms and an explicit priority rule.
+37. Verify the source-owned join across opportunity, admission,
+    reserve/deny, partial fill, effective cancel, release and protection.
+    Register expected controls for rejected, missed and expired roots.
+38. Reuse exact eligible original arms where available. Where Q121 and
+    the owner admit a bounded public development run, execute each
+    registered arm via the existing endpoint and retain its originals.
+39. Verify exact costs, accounting, protected/reduce-risk handling and
+    resource displacement. Report first divergence along the registered
+    decision, intent, fill and valuation chain. Retain failed arms.
+40. Qualify the account/roster join on source and both installations
+    without repeat account work during reporting, and publish the
+    exact replay or the remaining `PLAN_ONLY` prerequisites.
+
+**Exit.** The matched original execution and resource lifecycles support
+claims for the admitted profile. General priorities and physical
+profiles require their own owner evidence.
+[RI-10](#ri-10) ·
+[Allocation and slot guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#ri-10--causal-allocation-experiments-and-slot-aware-portfolio-replay) ·
+[Existing roster requirements](../docs/upgrades/ri/ri-p-01-slot-inventory.md) ·
+ALC-04–08, INT-06/09, V12-35–38, V12-40, V12-43, V12-46–50.
+
+**Local exit and open evidence.** The eight retained /50 and /51
+books reproduce the exact shared opening cash, physical fills,
+reservation and release identities and delivery clocks. /50 has
+four fills and 1,996 terminal cash. /51 has eight fills and 2,020
+terminal cash in its admitted conversion control. The first known
+differences between the original controls are registered profile,
+order roster and horizon. The phase retains `PLAN_ONLY` for matched
+slot-policy replay. The original paired opportunity/admission and
+resource-displacement roster remain open. Source and both
+installations pass 53 cases per target with identical cold output.
+No further approval is required for the verified readback.
+[Report](../docs/upgrades/ri/ri-goal-p08-native-slot-readback.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-goal-p08-native-slot-readback.json)
+
+<a id="ri-next-p09-confirmation"></a>
+#### Phase 9 — RI-F frozen independent C0/C1 confirmation
+
+41. Verify metadata for an untouched eligible manifest, source digest,
+    interval and origins, UTC cutoff, exact current grant and independent
+    reviewer admission. Check prior family looks and permission scope.
+42. Pin the original frozen C0/C1 plan, realized paired roles, horizon,
+    code and artifact identities. Revalidate deployment scope and
+    protected stopping rule using metadata before outcome access.
+43. After eligible attestation and reviewer admission, execute only the
+    existing registered one-look protocol. Preserve every missing,
+    failed and terminal origin, along with the original exact inputs.
+44. Verify the registered primary effect, uncertainty, risk and support
+    from exact outputs. The independent reviewer signs the bound
+    result and its admissible verdict.
+45. Publish approved-scope result provenance, look ledger and
+    disclosure boundary, or publish the precise metadata blocker with
+    zero opened outcomes and zero new looks.
+
+**Exit.** Scientific acceptance requires authenticated review of the
+exact registered result. The current protocol has ten empty bindings.
+Local goal approval alone cannot supply them.
+[Existing independent gate](#ri-confirmation-phase-2) ·
+[Frozen protocol](../docs/upgrades/ri/ri-confirmation-protocol.json) ·
+[Forward and confirmation guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+V12-24–26, V12-62.
+
+**Metadata exit and external gate.** Steps 41, 42 and 45 record the
+same frozen plan and parent registration, with ten unfilled
+external bindings, zero accessed independent outcomes and zero looks.
+Steps 43 and 44 await authenticated corpus, exact current grant and
+cutoff, and independent reviewer admission. The scientific verdict
+remains open. No scratch or executable work was needed in this
+metadata slice. Phase 10 has advance local approval.
+[Report](../docs/upgrades/ri/ri-goal-p09-confirmation-admission.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-goal-p09-confirmation-admission.json)
+
+<a id="ri-next-p10-final"></a>
+#### Phase 10 — RI-12 final integrated qualification and handoff
+
+**Admission.** Synchronize terminal Q121 /51 `7ff1fe9` with the
+verified RI branch. Its original native26 binary has its own exact
+owner receipt. Inspect the pending source-window closeout changes
+against RI-05 and record any newer terminal candidate before exit.
+Qualify the exact current core source and both installed artifacts
+from the /51 package with fresh consumers. Check the affected
+Quick, Research, Forward, APF and original mechanism readback
+contracts. Measure one fixed Quick request fresh and in its prepared
+service, with identical output retention. Exercise installed
+synthetic examples through actual output-to-verdict and readback.
+Do not launch real research or independent confirmation without
+the admitted original sources.
+
+Local forecast is 128 MiB including 16 MiB retained, 5 GiB
+workspace reserve, one worker, 1 GiB per command and 240 seconds.
+Reuse the exact prior package when every core member equals
+the current synchronized source. Check the native owner import
+and ELF identity. Remove only the reviewed attempt scratch
+with isolated source, install copies and reproducible caches.
+
+46. Freeze the final admitted RI/Q121 source, core/native artifacts,
+    operating profile, dependencies, audience and affected public routes.
+    Reconcile all 216 IDs against owner-provided exact evidence and
+    collect inherited guide and workstation custody status by original hash.
+47. Admit exact real-alpha sources for the six registered pilot families
+    where rights and original profile evidence exist. Verify required
+    Q121 critical pairs, and record owner and effect for each gap.
+48. Execute applicable installed regressions and matched performance
+    controls on the final tuple. Compare cold/warm, fresh/prepared,
+    same requested work, retention, timing and RSS. Preserve failed
+    studies and all required audit evidence.
+49. Run supported usability pilots and record output-to-verdict
+    review, migration and rollback. Reconcile engineering,
+    pilot science, independent review and Q121 custody separately.
+50. Publish the final local qualification report, available artifact
+    seals, cleanup and release decision request. Keep any unfulfilled
+    mandatory gate open with its impact, owner and exact prerequisite.
+
+**Exit.** Source, wheel and sdist-rebuilt wheel qualify the final admitted
+tuple. Mandatory open rows prevent a full acceptance claim. Reconcile
+15,988 missing and three changed inherited paths on the latest available
+Q121 terminal, adopting recovery only after exact original-hash verification
+or a separately approved owner disposition.
+[RI-12](#ri-12) · [Detailed qualification and pilots](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) ·
+[Pilot registry](../docs/upgrades/ri/ri_pilot_registry.json) ·
+[Requirement register](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#v12-acceptance) ·
+[Custody checkpoint](#ri-open-evidence-48).
+
+**Local exit and open evidence.** The synchronized terminal /51
+candidate passed 119 checks on source and each installed artifact.
+Three synthetic dossiers and four original mechanism receipts
+reproduce byte for byte. The matched Quick read workload reports
+fresh, prepared and cold performance under identical retention.
+The 216 guide IDs and 48 referenced evidence entries have exact
+bindings. The register records 132 rows with scoped evidence and
+84 without established coverage. The original pilot, independent
+confirmation, native size/slot, performance and inherited custody
+gates remain open at their recorded scope. Q121 /51 records
+15,988 missing and three changed inherited paths. The pending
+source-window closeout work stays with Q121. Cleanup preserved
+the qualified artifacts and left zero scratch. Local engineering
+requires no further decision. Release requires its own approval.
+[Final report](../docs/upgrades/ri/ri-goal-p10-final-local.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-goal-p10-final-local.json)
+
+<a id="ri-follow-on-ten-phases"></a>
+### RI follow-on conformance — Ten proposed phases, fifty steps
+
+**Status** `LOCAL_SCOPE_COMPLETE / ORIGINAL_EVIDENCE_OPEN`. The owner renewed the local
+10-phase and 50-step goal and requested that the new package follow
+the work already underway. The previous package records its exit at
+RI `01e175f`. Start this approved scope at phase 1. At entry, 132
+of the 216 guide rows carry scoped evidence and 84 lack established
+conformance evidence. Refresh applicable rows at every admission
+and reuse exact equivalent receipts.
+[Previous package](#ri-next-ten-phases) ·
+[Requirement register](../docs/upgrades/ri/ri_coverage_matrix.json) ·
+[Guide delivery levels](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#v12-delivery)
+
+The ten phases and fifty approved local steps have verified exits.
+The /58 handoff preserves 41 unestablished guide rows and the
+recorded external gates. The next approved package begins at its
+phase 1.
+[Final local handoff](#ri-follow-on-p10-handoff) ·
+[Next approved package](#ri-next-local-goal-10x5)
+
+**Parallel checkpoint.** At planning, Q121 /49 `4ec2901` is the latest
+terminal source checked. The pending shared spot package work touches the
+public exports, action/order/stream/package paths, and the unified plan.
+Its package ownership and committed account facts can affect phases 1,
+4, 7 and 10. Q121 owns those producers and the native artifact. The WFO
+owner owns scheduling, scoring and checkpoint semantics used in phases
+5, 6 and 9. RI owns evidence projection, report publication and the
+conformance receipts. Recheck file, symbol, contract and handoff overlap
+before editing, syncing or committing. Record the checkpoint, owner
+and integration order. Bring in the applicable terminal-qualified Q121
+changes first, layer RI, and rerun affected checks. Record guide/source
+differences with the exact binding and proposed adaptation.
+[Q121 handoff](../docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md) ·
+[Workspace rules](../AGENTS.md#parallel-upgrades-and-phase-review)
+
+**Approval and phase reports.** One approval may cover phases 1–10 and
+steps 1–50 of this package for local engineering. At each phase exit
+record scope, exact source and artifact IDs, expected and observed
+checks, status, debt and evidence gaps with owners, any approval still
+needed, and the next phase's readiness. Commit each verified phase
+separately. Continue independent approved steps when an original or
+owner decision is pending. Affected claims stay open. A new methodology
+or default, changed acceptance threshold, production policy activation,
+holdout access, CI, merge and publication require separate approval.
+The previous package retains the frozen C0/C1 holdout, original physical
+replay, native size risk, pilot admission and inherited custody gates.
+
+**Proposed budgets.** Keep 5 GiB free above each measured forecast and
+check free inodes. Use one build at a time. Phases 1–5, 7 and 8 reserve
+up to 320 MiB incremental disk, including 64 MiB retained, with 1 GiB
+RSS and 240 s per command. Phase 6 allows at most four named arms,
+448 MiB including 96 MiB retained, 1 GiB RSS and 480 s per command.
+Phase 9 allows two workers only for its admitted comparison, with
+448 MiB including 96 MiB retained, 2 GiB aggregate RSS and 480 s.
+Phase 10 uses the same disk and RSS ceilings and 600 s per command.
+Use one numeric worker elsewhere. Freeze workload, exact fixtures,
+tolerances, attempts and cleanup inventory before execution. Retain
+logs, failures, exact artifacts and original evidence with verified
+hashes, and record actual free-space and inode changes. Use affected
+source and installed paths for public contract changes and cross-check
+the final affected artifacts in phase 10.
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+<a id="ri-follow-on-p01-populations"></a>
+#### Phase 1 — RI-02/04/05 cross-output population and evidence lineage
+
+**Entry.** RI `01e175f` starts from the recorded local handoff.
+Initial intake used Q121 /51 `7ff1fe9`. Terminal /53 `c1992be`
+landed before the first engineering check. Its source-window
+closeout shares outcome and availability semantics with this phase.
+Q121 owns that producer. Stage /53 first and rerun the earlier RI
+funding and closeout readback alongside the new population checks.
+Use the original Q121-16.7 `long-partial-stop` public native MTP
+archive. Its original account, native execution, position episode and
+authoritative campaign all share the registered economics. The three
+actual fills close one episode and one action on 1,000 USD opening
+capital, with fees 0.776 and net loss 60.776 USD. The /12 closeout
+and /08 funded owners are separate alternatives with narrower
+population coverage. Never promote a closed group from either into
+the admitted account. The intake uses a 16 MiB forecast and no
+scratch deletion, account or optimizer launch, or holdout access.
+The integrated checks reserve 160 MiB including 32 MiB retained,
+5 GiB free reserve, 1 GiB RSS and 240 seconds per command. The
+cleanup inventory covers only the isolated Git, source, build,
+installation and test scratch in the phase attempt.
+[Original owner report](../docs/upgrades/q121-16/INTRABAR_ACTION_PUBLIC_REPORT.md)
+
+1. Freeze one completed account and its existing execution, campaign
+   and action exports, with denominator, currency, owner and cutoff.
+2. Trace each output to its own eligible population through existing
+   preflight and catalog contracts. Preserve the common account ID
+   where the source proves it.
+3. Reconcile observed counts and amounts for account, execution,
+   closed-trade and action views using independent expected rows.
+4. Exercise archive omissions, cross-scope aliasing and contradictory
+   identifiers on cold and warm calls. Verify the affected output
+   abstains and eligible sibling outputs retain their values.
+5. Publish the source-to-output ledger, observed failure reasons and
+   applicable installed parity.
+
+**Exit.** Each supported denominator and output scope is reproducible
+from the admitted source, and each unavailable view has its own reason.
+[Canonical evidence and roles](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
+[Outcome validity](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s04) ·
+V12-02/04/05/07.
+
+**Phase report.** `REVIEW_READY_LOCAL_SCOPE`. Steps 1–5 pass on RI
+and terminal Q121 /53 `c1992be`, exact combined source `47e8dbe`.
+Source, wheel and sdist-rebuilt wheel each pass 65 tests and reproduce
+the four original Reporting V1 populations and the earlier native
+funding/closeout negative and positive checks. Missing, aliased and
+contradictory groups abstain independently. Current authorization is
+rechecked. The first cold harness failed on partial mask length and
+was retained; the exact owner check passes with baseline and observed
+period masks bound separately. Cleanup verified 88 protected paths,
+left zero scratch and observed 102,653,952 free bytes gained.
+The register has 133 scoped and 83 unestablished guide rows.
+Q121 owns the in-flight working-linear correction producer. Its
+pending diff shares lifecycle/economic-clock semantics but changes
+no RI product file. This receipt pins terminal /53 and awaits a
+fresh affected check if the correction enters the supported tuple.
+**Debt** remains for broader population profiles, explicit flows/FX
+and report presets. **Gaps** remain for recovery and original
+evidence registered elsewhere. **Approval** requires no new decision
+for these local checks, and phase 2 is ready under the package.
+[Phase report](../docs/upgrades/ri/ri-follow-on-p01-populations.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-follow-on-p01-populations.json)
+
+<a id="ri-follow-on-p02-provider-vintages"></a>
+#### Phase 2 — RI-02/03 provider thresholds, namespaces and data vintages
+
+**Entry** `IN_PROGRESS`. RI phase 1 exited at `2385440`. Q121 /53
+`c1992be` was terminal at entry. Q121's pending working-linear
+correction has no file or symbol overlap with the RI provider. Any
+original native funding read will recheck its publication clock and
+semantics with the owner. Use existing axis tape and access contracts.
+The percentile recipe uses exact midranks and a trailing effective
+window on one supplied score basis, with availability at the original
+delivery microstep. Use the reviewed calendar route for calendar
+intervals. The original finance archive is limited to admitted
+metadata and cold witnesses. Freeze the fixtures and run one worker
+under a 160 MiB disk forecast including 32 MiB retained, 5 GiB reserve,
+1 GiB RSS and 240 seconds per process. Disposable paths are the isolated
+Git/source/build/package/test scratch under the admitted attempt.
+[Guide §2.2](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
+[Phase 1 receipt](../docs/upgrades/ri/ri-follow-on-p01-populations.md)
+
+6. Register one prior-only percentile threshold recipe and one
+   descriptive calendar preset with its own role and revision.
+7. Verify tied observations, empty histories, future-extreme mutation
+   and the exact past sample used at each threshold.
+8. Verify an explicit namespace remapping across a retained model
+   revision. Keep provider revision, label mapping and actual state
+   transitions separately observable.
+9. Admit a retained point-in-time revision control for universe
+   membership or predicted versus final inputs. Verify missing or stale
+   values remain visible at the original cutoff.
+10. Check readback, disclosure and scope on admitted routes, then record
+    the threshold and vintage witnesses and unsupported provider inputs.
+
+**Exit.** Independent controls reproduce threshold eligibility and
+distinguish a namespace revision from an observed market transition.
+[State tapes and transparent providers](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s03) ·
+TAG-01/04/07/09, V12-29.
+
+**Phase report** `REVIEW_READY_LOCAL_SCOPE`. Steps 6–10 qualify the
+past-only percentile, descriptive calendar, mapped modeled revisions
+and exact original native funding estimate/final control. All three
+targets pass 80 tests and reproduce the funding report identity on
+terminal Q121 /53 `c1992be`. The original request digest matches
+when reconstructed on the historical schema. The initial test
+import and current-schema request errors remain in the logs. Cleanup
+verified 79 paths, left zero scratch and observed +108,027,904 bytes
+free. The guide register now has 136 scoped and 80 unestablished rows.
+**Debt** remains for further provider bases and forecasts. **Gaps**
+remain for a fitted owner revision, PIT universe and unavailable
+quote/option controls. No further approval is needed for the local
+checks. Phase 3 is ready under the package.
+[Phase report](../docs/upgrades/ri/ri-follow-on-p02-provider-vintages.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-follow-on-p02-provider-vintages.json)
+
+<a id="ri-follow-on-p03-economic-risk"></a>
+#### Phase 3 — RI-04 conditional tails, concentration and regime mix
+
+**Entry** `IN_PROGRESS`. RI phase 2 exited at `b81f491`. The owner
+also queued the next package at `5c9612e`. Preserve its approved order.
+Use the already retained native C0 continuous development account
+and its original scored 153 daily returns. Baseline is the preceding
+20,000 USD mark and the close is 20,001.99218640028 USD. The preload
+provides the scope-entry mark. Use diagnostic calendar partitions and
+their unknown interval solely to test arithmetic and attribution.
+Separately use a pinned closed-action roster for entry cohorts and
+unfinished controls. APF and Reporting V1 own returns, periodic ratios,
+drawdown and executed closed-action economics. RI owns the projections
+onto qualified state and scenario populations. Confirm scope and rerun
+when a new Q121 candidate becomes terminal. The current in-flight
+working-linear correction touches booking and transport contracts,
+with no Reporting V1 ratio or ledger reducer file overlap. Use one
+worker and one offline build at a time with an initial 160 MiB peak
+forecast including 32 MiB retained, a 5 GiB reserve, 1 GiB RSS and
+240 seconds per command. Scratch consists of isolated Git/source,
+build, consumer and test paths under the phase attempt.
+[Original C0 owner receipt](../docs/upgrades/ri/ri-mode4-native-integration.md)
+
+11. Freeze canonical return and PnL inputs for one admitted continuous
+    account, with declared units, masks and state weights.
+12. Qualify conditional Sharpe, Sortino, Omega and eligible profit-factor
+    definitions through the existing metric contracts. Verify zero
+    variance, short support and denominator failures.
+13. Verify expected shortfall with tied values and fractional boundary
+    mass. Check positive and loss concentration on eligible
+    populations, including all-loss and unfinished controls.
+14. Evaluate one explicit composition scenario and one chronology
+    control. Reconcile mixture moments, preserve unknown mass and
+    compare path drawdown only when ordered return paths are available.
+15. Publish the numeric dictionary, source and installed results, and
+    cross-preset identity for the common fields.
+
+**Exit.** Hand-calculated expected values and null reasons reconcile
+on the same cohort. Each drawdown value identifies its ordered path.
+[Metric dictionary and regime mix stress](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s04) ·
+MET-06–09, V11-07–11, V12-53.
+
+**Phase report** `REVIEW_READY_LOCAL_SCOPE`. Steps 11–15 qualify
+the original 153 daily C0 periods and an independent native closed
+campaign. Quick and full Reporting V1 match on the shared periodic
+cohort. The mixture retains five unknown periods. The unequal-weight
+tail, all-loss and unfinished controls preserve separate denominators.
+The source and both installed targets pass 195 tests on /53 and again
+on terminal /54 `c8f4660`, with identical original account and campaign
+readbacks. Q121 owns the in-flight imported-action FX changes that
+could alter foreign-history campaign economics. They share the
+closed population contract and do not affect the pinned single-USD
+scope. Requalify affected FX consumers when the owner integrates that
+tuple. Cleanups verified 73 and 96 protected paths, left zero scratch
+and increased free space by 102,793,216 and 102,789,120 bytes.
+**Debt** remains for wider state/sample profiles and cross-preset
+cohorts. **Gaps** remain for foreign owner history. The local scope
+needs no new approval. Phase 4 is ready under the active package.
+[Phase report](../docs/upgrades/ri/ri-follow-on-p03-conditional-risk.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-follow-on-p03-conditional-risk.json)
+
+<a id="ri-follow-on-p04-exposure-reference"></a>
+#### Phase 4 — RI-05 exposure efficiency and feasible reference
+
+**Entry** `IN_PROGRESS`. Phase 3 exited at RI `0c1b9bb` on
+terminal Q121 /54 `c8f4660`. The working-linear correction is now
+qualified under Q121. The next imported-action FX history update
+touches the joint economics via balances and posting units. Keep
+its pending scope under the Q121 owner and use only the original
+same-currency account results here. Compare the exact native W01
+cash-funded and financed spot/perp cases from Q121-12 v3, including
+their separate position, hedge and financing clocks. Reuse the
+exact original C0/C1 development pair for a same-outcome control.
+Bar-end-only intrabar fills have their own coarse-clock control.
+Use a 160 MiB admitted disk forecast including 32 MiB retained,
+5 GiB reserve, one worker, 1 GiB RSS and 240 seconds per command.
+Cleanup is limited to the isolated historical owner reconstruction,
+Git/source, build, installed and test scratch.
+[Native owner index](../docs/upgrades/q121-12/economic_family_fixture_results-current.json)
+· [Mode 4 source control](../docs/upgrades/ri/ri-mode4-native-integration.md)
+
+The cold original read compares complete historical request digests
+before inspecting the two results. Original order reports retain spot
+lots on [5, 30) and perpetual lots on [6, 31), giving 50 native
+lot-nanoseconds for each instrument. The financed case retains a
+100 USD principal from clock 2 to 42, including 11 ns after the last
+position closed. The two terminal values are 988 and 992 USD, with
+the 4 USD difference matching the booked interest paid. Keep each
+instrument's lot unit separate. The archived fill clocks establish
+elapsed quantity-time. Coarse mark data leaves finer monetary
+attribution and marked notional coverage open until independently
+supplied. The public reference projection and bin controls are still
+in progress.
+
+Q121 /55 `cb9209d` became terminal during the exposure checks. It
+changes how foreign FX evidence joins imported action history. Q121
+owns the joined history and RI owns the retained reference projection.
+The admitted W01 and Mode 4 accounts use a single currency and original
+paths. Rerun the affected source and installed reads on /55, retaining
+the earlier /54 source receipt and both finalized custody records.
+[Q121 release-side owner receipt](../docs/upgrades/q121-16/IMPORTED_ACTION_FX_HISTORY_REPORT.md)
+
+16. Register one alpha mechanism, realized position intervals, known
+    marks, gross/net economics and a feasible reference on an opening
+    capital, currency and cost basis shared by both arms.
+17. Verify observed exposure-time for an intrabar open/close and a
+    carried position. Keep position exposure, cash and debt/claims
+    separately attributable.
+18. Reconcile matched reference-relative and exposure-normalized
+    components. Carry coverage and unallocated residual when marks
+    are coarse or regimes change inside the return interval.
+19. Test equal-to-reference, unavailable reference and sparse or
+    out-of-range bins using a development-fitted bin definition.
+20. Publish one evidence-linked mechanism hypothesis or an explicit
+    abstention, with a declared comparator, falsification criterion
+    and applicable readback.
+
+**Exit.** Source intervals and reference facts reproduce the reported
+efficiency for the admitted population. Missing marks or references
+leave the corresponding comparison open.
+[Exposure-adjusted edge and mechanism recipes](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05) ·
+MEC-03/05, V11-03–06, V12-52/55.
+
+**Phase report** `REVIEW_READY_LOCAL_SCOPE`. Steps 16–20 verify
+two original W01 native arms, a separate original 153-period zero
+contrast, and the marked, sparse and out-of-range controls.
+The public report exposes distinct position, cash and financing series.
+It retains mixed-state valuation in unallocated PnL and records an
+explicit abstention. The original −4 USD difference equals interest
+paid and both eligible instruments have 50 lot-ns. Source passes 71
+tests on /54. Source and both installed routes pass 71 each on terminal
+/55 `cb9209d`, preserving byte-identical original readbacks.
+Q121 owns the upcoming clean zero-hold correction, which shares
+booked cost, lifecycle and event-time semantics. It is outside
+this frozen original tuple. Both cleanups left no scratch.
+**Debt** remains for other bases and profile support. **Gaps** remain
+for original fine marks, cash intervals and direct gross allocation.
+No new approval is required for this local result. Phase 5 is ready.
+[Phase report](../docs/upgrades/ri/ri-follow-on-p04-exposure-reference.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-follow-on-p04-exposure-reference.json)
+
+<a id="ri-follow-on-p05-geometry-robustness"></a>
+#### Phase 5 — RI-06 feasible geometry probes and transfer
+
+**Entry** `IN_PROGRESS`. Phase 4 exited at `6a0c4e7` on Q121 /55
+`cb9209d`. The pending zero-hold correction shares the wider
+physical route but leaves geometry, prior scores and frozen original
+source identities with their existing owners. Use seven exact
+retained public continuous Mode 5 records and five exact native
+capture files. The continuous bank has one active integer lookback
+and three candidates. The existing reviewed conditional example and
+a registered mixed-schema mathematical control cover branches,
+separated basins, boundary and cross-direction probes. Synthetic
+control cells carry their own scope. Use existing effective schema,
+basin, neighborhood and fixed-reference reducers. The versioned
+geometry plan owns only projections on admitted cells and missing
+probes. No evaluation is authorized by the report. Reserve a 160 MiB
+peak including 32 MiB retained, keep a 5 GiB free reserve and use
+one worker with 1 GiB RSS and 240 seconds per command. Scratch is
+the isolated source/packaging/cached test and disposable catalog paths.
+[Prior original Mode 5 geometry proof](../docs/upgrades/ri/ri-goal-p05-regime-geometry.md)
+
+21. Freeze one mixed or conditional parameter schema and the existing
+    bank, objective units, reference measure and admissible probes.
+22. Verify weighted basin overlap, feasible medoids and empty eligible
+    basins using separated-basin and all-losing controls.
+23. Check signed finite differences, pair interactions and a direction
+    missed by a singular observed search cloud with independently
+    specified test points.
+24. Verify local transfer to a declared timeframe with an explicit
+    typed transform or an incompatible verdict. Measure lower-tail
+    utility and regret on one fixed reference population.
+25. Export the missing and feasible probe plan through the existing
+    geometry report, and prove original trial order, score and winner
+    across the affected public reads.
+
+**Exit.** Basin and probe results can be recomputed from the frozen
+bank and exact schema. Any new evaluator run has its own approved plan.
+[Geometry, sensitivity and transfer](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s06) ·
+PAR-04/06–11, V11-21–23, V12-54.
+
+**Phase report** `REVIEW_READY_LOCAL_SCOPE`. Steps 21–25 qualify
+the opt-in v2 plan on the original Mode 5 retained bank plus independent
+mixed-schema controls. The original attempt order, scores, selected
+winner and separate native ID capture remain intact. Fixed design
+weights, medoids, empty basins, signed and four-corner probes, transfer
+dispositions and reference utility reproduce on the authorized sample.
+Source and both installed routes each pass 203 tests on Q121 /55
+`cb9209d`. Original readbacks are byte-identical. Cleanup verified
+83 paths, left zero scratch and observed +104,009,728 free bytes.
+The initial synthetic missing-point fixture selected an observed
+point and is retained. Q121 owns the pending zero-hold correction
+and its wider economic contract. **Debt** remains for other utility
+and probe designs. **Gaps** remain for original mixed-bank and
+transferred-timeframe outcomes. Verified local scope needs no further
+approval. Phase 6 is ready for the admitted development harness.
+[Phase report](../docs/upgrades/ri/ri-follow-on-p05-geometry-robustness.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-follow-on-p05-geometry-robustness.json)
+
+<a id="ri-follow-on-p06-representation"></a>
+#### Phase 6 — RI-03/07 response estimators and information controls
+
+**Entry** `IN_PROGRESS` after RI `87e5d09`. Q121 /55 remains
+the recorded terminal base. The pending native correction belongs to
+the order and resource owner. Scope the harness to development
+controls with four fixed comparison arms, one additive decimal-return
+target and 48 registered origin groups. Bind the two full-source
+features and the deterministic joint representation before evaluating
+any labels. Reuse the QMS numeric solve and existing diagnostic
+evidence grants. Register separate applicability for the probability
+toy and paired block uncertainty. Initial source check reserves
+32 MiB including 8 MiB retained, with 5 GiB reserve, one worker,
+1 GiB RSS and 480 seconds per command. Scratch is limited to the
+admitted source-test paths. Qualify the approved package forecast
+before installed verification. The sealed confirmation receipt
+retains zero looks and stays outside this development sample.
+[Previous Forward evidence](../docs/upgrades/ri/ri-goal-p06-forward-readback.md)
+· [Frozen confirmation metadata](../docs/upgrades/ri/ri-goal-p09-confirmation-admission.json)
+
+**Installed checkpoint.** Compose RI `87e5d09` with terminal Q121
+/56 `cfdb48f` in the isolated index. Intersect files, symbols and
+semantics before overlay. The only common file is this plan and its
+hunks are distinct. Q121 owns zero-hold native corrections; QMS and
+APF retain the numeric fit and paired-block primitives. RI owns the
+fixed report. The local integration applies Q121 before RI. The
+installed admission allows 160 MiB incremental disk including 32 MiB
+retained, with the 5 GiB reserve and one runner. Review only the
+phase's isolated index and sources, offline package staging and two
+installed targets, generated catalogue fixtures and test caches.
+
+26. Register a development-only null and positive harness with common
+    origin groups, targets, maturity, availability, budgets and fixed
+    seeds. Limit the harness to four named comparison arms.
+27. Verify no-context, full-source-feature, labels-only and combined
+    arms share targets, origins and eligible source information as
+    declared by each arm.
+28. Validate fractional attribution, direct conditional response and
+    latent-mixture semantics with the guide's calibrated probability
+    counterexample. Exercise duplicate and renamed label controls.
+29. Verify matured-label and future-suffix protections. Track grouped
+    support, failure rows and scenario sensitivity with their
+    corresponding statistical or scenario interpretations.
+30. Publish the bounded engineering and development verdict with
+    effect, support and uncertainty. Keep C0/C1 look count untouched.
+
+**Exit.** Each estimator and arm answers its declared question and
+reproduces the registered controls. A null or inconclusive development
+result is an admissible outcome.
+[Response estimators and representation ablation](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+FWD-02/04, V12-14–16/20–23/42.
+
+**Local exit and open evidence.** The frozen evaluation uses 24
+eligible training and 24 matched evaluation groups. The labels-only
+and combined arms reduce positive control MSE by 0.0003999575
+relative to full features, with all null contrasts exactly zero.
+The probability control yields 0.68/0.32 attribution, 0.608
+naive mixture and 0.8 for both qualified conditional estimates.
+Scenario values span −0.003 to +0.002 with one unavailable scenario.
+Three development payloads match byte-for-byte on source, wheel and
+wheel rebuilt from sdist. Each completes 160 tests on terminal Q121
+/56. The historical Q121-16.2 source-pin case remains in the failure
+logs. A separate exact /56 check verifies the six affected public
+accessors. Cleanup verifies 39 and 90 protected paths, leaves zero
+scratch, and observes +552,960 and +117,071,872 free bytes. The
+guide register has 165 scoped rows and 51 without qualified scope.
+**Debt** remains for other feature families, estimands and fit
+procedures with RI-03/07. **Gaps** remain for policy outcomes
+and original execution assumptions with the study and Q121 owners,
+plus independent confirmation with the evidence owner and reviewer.
+The inherited custody gaps remain with Q121 and the original
+custodians. This phase closes the approved local scope. The
+confirmation ledger remains at zero looks. Phase 7 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-follow-on-p06-representation.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-follow-on-p06-representation.json)
+
+<a id="ri-follow-on-p07-apf-missingness"></a>
+#### Phase 7 — RI-09 APF missingness, crowding and tail comparison
+
+**Entry** `IN_PROGRESS` after RI `7b9f13c`. Admit the sealed
+APF phase 5 wheel archive with its exact run order, 100 USD
+capital, weights, context tape and existing dossier hashes. Keep
+the original request and output bytes as a compatibility control.
+Register a separate 100-period synthetic stress-outage control
+and a non-PSD pairwise counterexample. The public comparison
+exposes an opt-in cohort audit of joint eligibility, state and
+closing-exposure coverage, tail population semantics and owner
+lineage. Physical collateral and venue evidence remain separate.
+Q121 /56 `cfdb48f` is terminal at intake. Pending margin changes
+remain with Q121. There is no shared implementation file so far,
+and the common plan hunks are separate. Compose Q121 first and
+rerun APF on the synchronized source and offline installations.
+Allow 192 MiB incremental disk including 40 MiB retained, one
+worker, 1 GiB RSS, 240 seconds per command and a 5 GiB free
+reserve. Disposable paths are the single phase staging inventory
+of isolated Git copies, builds, consumers, control exports and
+caches. Account evidence and existing dossier archives remain
+pinned.
+[Sealed APF qualification](../docs/upgrades/ri/ri-p-05-qualification.md)
+
+31. Admit one existing portfolio archive on a registered common sample,
+    with fixed weights, opening capital, state tape and control masks.
+32. Qualify within/between covariance and signed risk contributions on
+    the common sample, with a pairwise-missing or non-PSD control.
+33. Compare within-state tail, common baseline tail and own-tail
+    thresholds on their declared cohorts. Include an outage concentrated
+    in stress and expose lost state/exposure coverage.
+34. Attach source-backed lineage, collateral or venue crowding factors
+    where supplied. Verify absent factors produce scoped warnings or
+    unavailable fields and leave modeled and physical claims explicit.
+35. Publish the reviewed APF tables and source/archive parity with
+    population, threshold and availability provenance.
+
+**Exit.** Common-sample identities reconcile and the report identifies
+what the observed tail and crowding coverage can support.
+[APF conditional dependence and risk](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08) ·
+APX-02/03/05/06/08, V11-32–35, V12-44/45.
+
+**Local exit and open evidence.** The exact sealed archive gives
+eight matched returns, one unknown state, three declared lineages
+and no valid closing exposure values. The registered 100-period
+stress fixture gives 90 matched returns and preserves all ten stress
+outages, including the incumbent exposures and the candidate's
+stale marks. The common covariance reconciles and the adverse
+pairwise matrix is rejected. The tail outputs retain their separate
+thresholds and common sample. Source, wheel and the wheel rebuilt
+from sdist pass 89 tests each with four unchanged legacy members and
+identical audited archive and stress payloads. Cleanup verifies 108
+protected paths, leaves zero scratch and observes +120,311,808 free
+bytes. The guide register has 169 scoped rows and 47 without
+qualified scope. **Debt** for fractional states and factor joins
+belongs to RI/APF. **Gaps** for original stress returns,
+source-linked collateral and venue, actual joint execution and
+inherited evidence remain with the data, Q121 and custodian owners.
+The local scope needs no additional approval. Phase 8 has advance
+approval.
+[Phase report](../docs/upgrades/ri/ri-follow-on-p07-apf-missingness.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-follow-on-p07-apf-missingness.json)
+
+<a id="ri-follow-on-p08-dossier-publication"></a>
+#### Phase 8 — RI-11 recoverable dossier publication and failure review
+
+**Entry** `IN_PROGRESS` after RI `4dcc926`. Admit one committed RI
+Quick and one Research dossier, including the existing JSON, Markdown,
+manifest and commit marker. Pin the Quick adverse episode to original
+NAV marks, and the Research failed origin and missing-observer
+abstention to their original roster and available revision. Use an
+opt-in publication root over the existing dossier export contract.
+Review each publication attempt at an explicit source watermark,
+cutoff and diagnostic grant. Verify an interrupted chunk, a short
+write, stale predecessor/watermark, retry and readback. Preserve
+existing single-export routes and evidence read-only. Q121 /56
+`cfdb48f` is terminal. Q121 owns the pending native margin and order
+ledger changes. RI/APF owns the dossier writer and reader, while QMS
+retains the original decision identity. Compose Q121 first and rerun
+affected source and installed readers. Allow 160 MiB incremental disk
+including 32 MiB retained, one worker, 1 GiB RSS, 240 seconds per
+command and a 5 GiB free reserve. Disposable paths are isolated Git,
+build, consumer, publication test and cache inputs listed in admission.
+[Quick seal](../docs/upgrades/ri/ri-11-quick-report.md) ·
+[Research seal](../docs/upgrades/ri/ri-r-05-qualification.md)
+
+**Installed checkpoint.** Q121 /57 `2a4ddcc` is terminal and replaces
+/56 for installed qualification. Q121 binds original gross margin to
+recorded working corrections. Dossier code uses the sealed account and
+revision archives, with no shared change to live execution, ownership
+or ledger semantics. The shared unified-plan hunks are disjoint.
+[Q121 /57 report](../docs/upgrades/q121-16/RECORDED_WORKING_MARGIN_REPORT.md)
+
+36. Freeze one committed Quick dossier and one Research or APF dossier,
+    with expected table schemas, source watermarks and viewer scope.
+37. Add a failure/episode drill-down through existing report rendering
+    to original event and ledger references, with validity and cutoff.
+38. Exercise interrupted chunk export, partial write, retry and stale
+    watermark. Verify readers see a complete committed generation and
+    can diagnose an interrupted attempt.
+39. Reopen the committed dossiers through documented Python and CLI
+    routes. Compare table and verdict digests, null reasons, permissions
+    and read-only behavior across the supported sources.
+40. Publish the failure review path, export recovery instructions and
+    scoped installed evidence.
+
+**Exit.** A reviewer can trace one failure and one abstention to the
+qualified evidence. Reopened exports identify a single generation.
+[Dossier, visualization and artifact contract](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s09) ·
+ACC-04, INT-10, V11-38, V12-07/51/54/64.
+
+**Local exit and open evidence.** The two committed dossiers
+retain their eight original export members across Python and CLI.
+Quick links the 22 USD adverse episode to the original two
+marks. Research links the failed operand to the original QMS ledger
+and the no-observer abstention to its frozen roster. The chunk
+interruption, short write and failed pointer switch preserve the last
+committed generation. A fresh attempt with the reviewed predecessor
+publishes, and stale watermarks and denied rights fail closed. Source
+passes 57 cases and each installed target passes 56, with seven
+identical readback files. The original installed failure used a
+source-only absolute-path assertion. An exact installed import and
+byte comparison covers that reader. Cleanup verifies 124 paths,
+observes +127,762,432 free bytes and leaves zero scratch. The guide
+register has 170 scoped and 46 unestablished rows. **Debt** for other
+publication stores, schemas and longer event windows stays with
+RI-11. **Gaps** for the Quick event ledger, original observer and
+inherited artifacts remain with Q121, QMS and their custodians. No
+additional local approval is needed. Phase 9 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-follow-on-p08-dossier-publication.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-follow-on-p08-dossier-publication.json)
+
+<a id="ri-follow-on-p09-runtime"></a>
+#### Phase 9 — RI-03/06/08/12 bounded concurrency and runtime recovery
+
+**Entry** `IN_PROGRESS` after RI `bf166f3`. Pin the original four
+attempts and three daily retained account paths of the accepted
+continuous Mode 5 study. Its original producer uses the legacy
+pct-equity evaluator, the bound source and the sequential TPE
+recipe with seed 731. Qualify only the shared read-only daily
+reduction with one or two workers, ordered results, exact tuple
+checks and an immutable receipt for completed prefixes. Keep
+failed, pruned and missing original attempts in the roster.
+Verify current grants both when registering and resuming.
+Inspect the archived optimizer order and its exact trace digest.
+The original sampler declares in-process ownership for resume.
+Replay, fresh optimization and out-of-process financial or sampler
+continuation retain their separate gates. Q121 /57 `2a4ddcc` is
+terminal at entry. Pending Q121 financial receipt and clock code
+remains with Q121. RI owns its direct retained-study reduction
+and checkpoint; the original selector and sampler remain with
+Mode 5. Compose Q121 first. Reserve 192 MiB incremental including
+40 MiB retained and 5 GiB free, one build at a time, 2 GiB
+aggregate RSS and 480 seconds per command. The two reduction
+workers use only their independent inputs. Disposable paths are
+isolated Git, package and test staging, plus bounded cold controls.
+[Original continuous Mode 5 readback](../docs/upgrades/ri/ri-mode5-continuous-readback.md)
+
+41. Pin one frozen-bank reduction and its provider/evaluator/sampler
+    tuple with declared checkpoints, retention and execution limits.
+42. Compare serial and admitted parallel frozen-bank completion on
+    identical inputs, work and retention. Verify per-task state isolation
+    and deterministic order at the public result boundary.
+43. Test interruption before and after a committed checkpoint, clean
+    continuation, and rejection of incompatible versions or workers
+    before they can start evaluator work.
+44. Verify adaptive optimizer order and RNG on its original admitted
+    schedule, plus cold and warm evidence rights and cancel/release
+    behavior at the owner boundary.
+45. Publish matched work, RSS, wall time, parity and exact supported
+    resume scope. Keep unsupported tuples visible.
+
+**Exit.** The admitted frozen-bank comparison preserves accepted
+results and retained attempts. Exact resume requires compatible
+provider, evaluator and sampler state under the current owner contract.
+[Workload, concurrency and retention](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10) ·
+ACC-03/05, V12-56–59.
+
+**Local exit and open evidence.** Serial and two-worker retained
+reduction preserve the exact four original attempts, the three
+continuous account paths and the original score/winner. The
+prefix interruption and resume consume only unprocessed attempts.
+Worker, tuple, rights and checkpoint errors fail before reduction.
+The original sequential seed 731 and ask/tell trace are verified.
+Cold and warmed readbacks add zero optimizer draws and zero financial
+calls. Source and both installations pass 160 cases on terminal /57.
+The five cold outputs are identical, with 2,304 source marks and a
+4,579-byte checkpoint. Cleanup verifies 100 protected paths, leaves
+zero scratch and observes +103,763,968 free bytes. The guide register
+has 172 scoped rows and 44 without qualified scope. **Debt** for
+other reducer tuples belongs to RI. **Gap** for portable evaluator,
+strategy and TPE state remains with Mode 5 and Q121. The initial
+array representation and test-support omissions are recorded with
+their corrected qualification. The local scope needs no additional
+approval. Phase 10 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-follow-on-p09-frozen-runtime.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-follow-on-p09-frozen-runtime.json)
+
+<a id="ri-follow-on-p10-handoff"></a>
+#### Phase 10 — RI-12 differential qualification and rollback rehearsal
+
+**Entry** `IN_PROGRESS` after RI `542d4c8`. Pin the prior accepted
+local handoff, all nine follow-on receipts and the current Q121
+terminal /57 `2a4ddcc`. Qualify the cumulative RI code in an
+isolated source candidate and exact local installations. Rerun
+affected pure diagnostics, archive and rights regressions, and cold
+the original Quick, Research, APF and frozen Mode 5 cases. Rehearse
+prior → candidate → prior through isolated wheel installations
+with default and opt-in read paths and exact import origins. Match
+evidence hashes and record historical receipts by the scope for
+which they remain qualified. Preserve missing original evidence
+and inherited Q121 open items. Native receipt and clock work in
+progress belongs to Q121. The common plan hunks are separate.
+Compose Q121 first. Reserve 224 MiB incremental including 56 MiB
+retained, one worker, 2 GiB RSS, 600 seconds per command and the
+5 GiB reserve. Disposable paths are the isolated Git/source, build
+and consumer directories, rollback rehearsal and test caches.
+[Prior local handoff](../docs/upgrades/ri/ri-goal-p10-final-local.md)
+
+**Terminal refresh.** Q121 /58 `66b7ee5` adds receipt-bound
+physical action closure and the public `FinancialActionPlanV6`
+export. Q121 owns these financial contracts. Compare the public
+import and clock boundaries before composing the same RI code.
+The /57 differential and rollback receipts remain intact. Rebuild
+and rerun the same local scope on /58 with a separately reviewed
+scratch inventory.
+
+46. Freeze the post-package candidate against the previous local
+    handoff and identify the changed public contracts and invalidated
+    prior receipts by tuple.
+47. Run affected regressions from source, wheel and sdist-rebuilt wheel
+    with explicit import origin, retention and artifact digests.
+48. Verify representative failure injection in source rights, report
+    watermark and runtime checkpoint compatibility. Confirm each case
+    reaches its registered output-to-verdict control.
+49. Rehearse local consumer upgrade and rollback with pinned prior
+    and candidate artifacts. Check disabled/default routes and access
+    to sealed older dossiers under their documented compatibility.
+50. Publish the differential coverage audit, cleanup receipt and
+    local decision memo. Record owner, impact and next decision for
+    each remaining debt or open original-evidence gate.
+
+**Exit.** All applicable changes have qualified installed receipts or
+an exact outstanding disposition. Prior evidence stays bound to its
+qualified scope and inputs.
+[Qualification and handoff](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) ·
+[Governance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+INT-01/03, ACC-01/02/06, V12-64.
+
+**Local exit and open evidence.** The cumulative candidate on
+Q121 /58 preserves the twelve cold readbacks and three original
+legacy dossier identities across source, wheel and sdist-rebuilt
+wheel. All three environments pass 192 cases on each of /57 and
+/58. The current candidate imports the Q121-owned V6 action plan;
+the rollback reinstalls the older exact wheel and preserves the
+original dossier and WFO defaults. The guide audit checks 216
+bindings, 57 preceding receipts and 85 exact evidence assertions.
+The final register holds 175 scoped and 41 unestablished rows.
+Both cleanup passes leave zero scratch and verify 179 and 191
+protected paths. **Debt** for broader installed profiles and
+whole WFO belongs to RI/Q121. **Gaps** for holdout, physical
+execution, original observers, portable runtime state, pilot
+families and inherited custody retain their recorded owners.
+This closes the local follow-on scope. Begin the next approved
+10-phase package from phase 1. The separately approved external
+gates keep their recorded dispositions.
+[Phase report](../docs/upgrades/ri/ri-follow-on-p10-differential-qualification.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-follow-on-p10-differential-qualification.json)
+
+<a id="ri-next-local-goal-10x5"></a>
+### RI additional local goal — Ten phases, fifty steps
+
+**Status** `SCOPED_COMPLETE / ORIGINAL_GATES_OPEN`. All ten phases and
+fifty approved local steps have exact results and separate commits. Phase 1 starts after the [conformance package](#ri-follow-on-ten-phases)
+local handoff `6b80297`. Holdout, new
+replay, CI, merge and release still need separate approvals.
+Reuse a receipt only where source, artifact, profile, clock, cohort,
+role and claimed output still match. The planning checkpoint is RI
+`2385440` and terminal Q121 /53 `c1992be`. The in-flight Q121 working
+linear reduction correction may affect phases 2, 4 and 5 across source
+clocks, native allocation and accounting. Q121 owns the native
+producer and transport. The WFO owner owns scheduling, selection and
+checkpoint state for phases 5 and 9. RI owns downstream evidence and
+verdicts. Check Git, handoffs, files, symbols and shared contracts
+before affected edits, synchronization or commit. Record owner and
+integration order, then rerun affected checks on the admitted base.
+[Q121 handoff](../docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md) ·
+[Guide register](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#v12-acceptance)
+
+One approval covers all fifty steps of local engineering, existing
+authorized archives and admitted independent controls. New holdout
+access, private data grants, native replay, optimizer launches, default
+changes, CI and promotion have separate gates. Continue independent
+work when original evidence is missing. At each exit record exact
+inputs, expected and observed results, debt, gaps with owners, further
+approval, next-phase readiness and the cleanup receipt. Commit verified
+work separately by phase. Budget one worker and one build at a time,
+320 MiB incremental including 64 MiB retained, 1 GiB RSS and 240 s
+per process. Phase 10 allows 448 MiB including 96 MiB retained, 2 GiB
+RSS and 600 s. Retain a 5 GiB free reserve, check inodes and record
+the actual workload and exact cleanup inventory before running.
+[Rules](../AGENTS.md#parallel-upgrades-and-phase-review) ·
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+<a id="ri-next-local-p01-contract-mapping"></a>
+#### Phase 1 — RI-01/12 current interfaces and historical regressions
+
+**Entry** `IN_PROGRESS` at RI `6b80297` and terminal Q121 /58
+`66b7ee5`. Pin the previous differential exit, exact core and
+native artifacts and a source-owner mapping for the 16 archived
+Regime Lab findings. The original lab archive and broader profiles
+keep explicit missing dispositions. Bind source, public symbols,
+fixture and archived receipts by exact ownership and scope. Use
+an independent stress-missingness control to verify A16 through
+an installed APF output and its crisis verdict. Q121 owns pending
+physical action scope and published receipt facts. RI owns the
+source map, diagnostics and verdict. The plan hunks are separate.
+Reuse the admitted /58 package after verifying its current source
+and install it into one disposable consumer. Reserve 64 MiB
+including 12 MiB retained, with one worker, 1 GiB RSS, 240 seconds
+per command and a 5 GiB reserve. The reviewed scratch paths contain
+just the isolated installation and cold controls.
+[Previous verified candidate](../docs/upgrades/ri/ri-follow-on-p10-differential-qualification.md)
+
+1. Pin the prior exit and latest qualified Q121 source, core and native artifacts.
+2. Map A01–A16 to current symbols, public routes, reproducers and owners.
+3. Reuse only exact current regression evidence, preserving original fixtures.
+4. Verify an affected finding with an independent adverse output-to-verdict control.
+5. Publish the ledger with a verified or explicit open disposition per finding.
+
+**Exit.** Each finding has a current binding and an evidence disposition.
+[Guide §2.1](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
+[Guide §13.1](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+INT-01/02, V11-01.
+
+**Local exit and open evidence.** All 16 archive findings have
+an exact source binding, owner, public route and disposition.
+Thirteen have a qualified current scope and three require their
+original HMA branches, E/D schedule or materiality evidence.
+The 809 core members and terminal native wheel/ELF match /58.
+Applicable current fixtures retain exact source, wheel and
+sdist-rebuilt receipts. An independent installed A16 control
+retains eight of twelve matched returns, all four excluded stress
+periods and a blocked crisis verdict. A future grant is denied
+before further work. Cleanup verifies 53 protected paths, leaves
+zero scratch and observes +10,973,184 free bytes. **Debt** for
+wider route coverage belongs to RI-01/12. **Gaps** for the source
+lab archive and original cases belong to the study, Q121 and
+source owners. The local scope needs no further approval. Phase 2
+has advance approval.
+[Phase report](../docs/upgrades/ri/ri-next-local-p01-current-interfaces.md) ·
+[Machine ledger](../docs/upgrades/ri/ri-next-local-p01-current-interfaces.json)
+
+<a id="ri-next-local-p02-economics-controls"></a>
+#### Phase 2 — RI-02/04 fee, funding and sizing
+
+**Entry** `IN_PROGRESS` after RI `3fd7545`. Q121 /59 `7303f3e`
+is terminal. Pin the existing public TA profile and sealed Mode 4
+account archive, the existing 0.0008 legacy alias control, the
+chronological percent-equity producer receipt and one original
+Q121-12 funding request/journal. Verify the 500 and 250 quote sizing
+operands with the active sizing compiler. Join actual fills only
+where the original typed request and fill remain attributable.
+The original lab request, absent matching fill witnesses and a
+non-equivalent execution contract retain explicit open dispositions.
+Q121 owns account, fill, funding and closed-action scope. RI owns
+the cold comparison and evidence receipts. Compose terminal Q121
+before RI with separate plan hunks. Use one runner, 176 MiB
+incremental including 32 MiB retained, 1 GiB RSS, 240 seconds per
+command and a 5 GiB reserve. Review isolated Git, build, consumer
+and cold test scratch. Keep the original producer, account
+and archive untouched.
+[P-TA source receipt](../docs/upgrades/q121-16-3/TA_STUDY_RESULTS.md) ·
+[Q121 /59 handoff](../docs/upgrades/q121-16/PHYSICAL_ACTION_SCOPE_REPORT.md)
+
+6. Freeze the original public round-trip cost and typed sizing requests and journals.
+7. Check the 2,000 notional × 4 bps one-way fee and legacy alias against the owner.
+8. Trace 500 versus 250 through distinct typed fraction bases to actual fills.
+9. Verify one native funding journal by posting and economic clock, including repeated reads.
+10. Compare contract-matched endpoint facts and record declared route differences.
+
+**Exit.** Fee, sizing and booking reconcile on the declared basis.
+[Guide §2.3](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
+INT-04/05/06, V12-39/41.
+
+**Local exit and open evidence.** Two original P-TA audit arms
+reconcile all 1,308 fill fees to the retained paths. The original
+2,000 USD entry pays 0.80 USD. The legacy round-trip alias and
+explicit one-way value resolve to 4 bps. The typed compiler yields
+500 and 250 USD from distinct allocation and entry factors. The
+500 USD case has original Numba, reference and native parity with
+an exact request fingerprint. The matched original 250 USD fill
+remains open. The native funding estimate and entitlement post
+zero, with the original payment posting +20 counts at clock 20.
+Source and both installations pass 33 targeted cases each and
+reopen byte-identical receipts. Cleanup verifies 113 paths and
+observes +103,424,000 free bytes with zero scratch. The register
+has 178 scoped and 38 unestablished rows. **Debt** for wider
+currency and sizing combinations belongs to RI. **Gaps** for the
+original 250 USD fill and financial parity across execution
+contracts belong to Q121 and the study owner. The local scope
+requires no further approval. Phase 3 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-next-local-p02-economics-controls.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-next-local-p02-economics-controls.json)
+
+<a id="ri-next-local-p03-opportunity-lineage"></a>
+#### Phase 3 — RI-05/10 opportunity funnel and all-origin economics
+
+11. Freeze genesis, refresh, reopen, expiry, quantity units and the two eligibility denominators.
+12. Trace original no-order, child orders, cancellations and partial fills without multiplying roots.
+13. Compare as-known and matured cohorts, retaining no-trade, pending, failed and unwind rows.
+14. Join origin, arrival, execution and economics on matched costs, clocks and reference.
+15. Publish the funnel and outcome verdict, including residuals and missing joint funded evidence.
+
+**Exit.** Root counts, quantities and economics trace to the registered populations.
+[Guide §5.4.2–5.4.4](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05) ·
+V11-14/15, V12-33–38/40/41.
+
+**Admission.** Steps 11–15 have package approval. RI owns the opt-in readback of
+one registered lifecycle evidence profile and its development control. Original
+native opportunities, fills and funded outcomes remain under their respective
+producers. Use the existing diagnostics catalog and grant, retain the two
+eligibility cohorts separately, and report economic coverage at the registered
+horizon. Test duplicate cadence, child and replacement lineage, cutoff, maturity,
+unit checks, matched all-origin arithmetic and bridge residuals. Re-read existing
+original tapes within their own account, clock and profile contracts. An original
+joint funded origin roster and the allocation of accounts to several origins are
+separate evidence requirements. No replay is admitted.
+
+Q121 `/59` (`7303f3e`) was reviewed on entry. Its successor `/60` (`1450217`)
+reached terminal before execution and is the admitted baseline. Its
+`financial_action_plan.py` and `financial_action_receipts.py` changes share the
+physical action and economic recognition contracts. Q121 owns the producer and
+RI owns the reader. Stage terminal `/60` first, then verify the RI readback on
+the synchronized candidate. The branch plan sections are disjoint. One worker,
+176 MiB peak forecast and 5 GiB reserve. Only this phase's
+reviewed, inactive scratch may be cleaned. Retain original inputs, source,
+artifacts, command logs, outputs, the primary environment and offline dependencies.
+
+**Local exit recorded 2026-11-28.** Steps 11–15 are `SCOPED_COMPLETE`. The
+registered lifecycle control keeps 20 revisions and three child orders on one
+root. At maturity the synthetic environment cohort reconciles to −10 USD with
+the completed-only cohort at +10 USD. Original native archives verify the
+separate no-order, rejected, filled, canceled, partial and paid-funding cases.
+Source, wheel and sdist-rebuilt wheel pass 29 tests each and produce identical
+cold readbacks on terminal Q121 `/60`. Cleanup verified 84 protected paths
+and left zero scratch. The guide register has 182 scoped rows and 34 rows
+without established coverage. Q121 and the strategy producer own the open
+joint funded opportunity gate. Richer campaign attribution and a registered
+quote-to-cash decomposition remain RI-05/10 technical debt. The local exit
+requires no additional approval. Phase 4 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-next-local-p03-opportunity-lineage.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-next-local-p03-opportunity-lineage.json)
+
+<a id="ri-next-local-p04-first-divergence"></a>
+#### Phase 4 — RI-09/10/11 research–execution divergence
+
+16. Pin a retained comparison with matched deployment, sizing, cost and cohort.
+17. Join the original decision, admission, arrival, fill, carry and valuation references.
+18. Identify the first attributable divergence and verify an as-known/restated correction control.
+19. Exercise mismatched tuples and incomplete marks with scoped uncertainty.
+20. Export the linked comparison and verify the fill-reconciliation and policy-replay claims.
+
+**Exit.** First divergence has a source reference or a precise unavailable reason.
+[Guide §8.7](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08) ·
+[Guide §9](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s09) · V12-49/50/51.
+
+**Admission.** Steps 16–20 have advance approval. Extend the optional APF
+execution bridge with a sealed stage ledger. Bind the compared evidence,
+deployment, sizing, cost, account, cohort and window. Preserve actor-known
+vintages, revision links and missing stage coverage. For the retained control,
+read the Q121 `/60` ordinary and late physical correction receipts under the
+same cross-margin request family and horizon. The changed receipt dispatch is
+the experimental axis. Keep unavailable decision, arrival, carry and valuation
+fields explicit. Check mismatched scope and incomplete marks, and retain
+separate claim classes for accounting, fixed intent and policy replay.
+[Existing APF bridge](../docs/upgrades/q121-14/research_contract.md#execution-and-output) ·
+[Information vintages](../docs/contracts/information_vintages.md).
+
+RI entry is `939ce0a` and terminal producer entry is Q121 `/60` (`1450217`).
+Q121 owns in-flight durable restore and receipt dispatch in the financial
+stream. RI owns the downstream APF comparison and its current source grants.
+The unified-plan hunks are disjoint. Stage terminal producer first, followed by
+the RI reader. Recheck the handoff before package verification. Admit one worker,
+136 MiB incremental including 16 MiB retained, 1 GiB RSS and 240 s per process
+with 5 GiB reserved. Only this phase's isolated source, package extractions and
+test caches may be cleaned. Keep originals, failure logs and exact artifacts.
+
+**Local exit recorded 2026-11-28.** Steps 16–20 are `SCOPED_COMPLETE`.
+The original Q121 /60 correction receipts differ at actor clocks 14 and 32
+with the same quantity, execution price and fee. The earlier decision,
+admission and arrival sources are unavailable, so the report leaves first
+attribution open. The synthetic control verifies the late carry revision
+without changing the as-known view. Both installed formats and source passed
+30 tests each on Q121 /60; source passed 30 more after synchronizing terminal
+/61 `7aacfe2`. All four cold outputs match. Cleanup verified 110 protected
+paths and left zero scratch. Q121 and the deployment owner retain the joint
+actor, carry and valuation gaps. RI-09/11 retain the bounded stage ledger
+extensions. Local acceptance requires no additional approval and phase 5
+has advance approval. [Phase report](../docs/upgrades/ri/ri-next-local-p04-first-divergence.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-next-local-p04-first-divergence.json)
+
+**RI-09 stage chronology admission.** Continue the verified-first
+comparison under `V12-50` and Phase 12 affected regression. Test
+an equal-value stage after its supposed successor and after the first
+visible divergence on an exact sealed synthetic pair. Qualify economic
+predecessor order without replacing the source-owned knowledge cutoff,
+the visible stage pair or the independent bridge claims. RI owns stage
+readback, Q121 owns execution and receipt economics, and OMA owns venue
+policy and feasibility. Use one worker, 90 seconds, 512 MiB RSS,
+32 MiB private scratch, 2 MiB retained and a 5 GiB reserve. The exact
+inventory is the pytest base and cache roots. Preserve both result
+logs, source, test fixtures and exact sealed artifacts. Zero execution,
+original data and holdout reads. [Stage guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08)
+
+**RI-09 stage chronology source exit.** The scoped `V12-50`
+reader retains equal-value predecessor observations but
+withholds first attribution when their economic clocks break
+the stage sequence. Both violations reproduce on the preimage.
+All 20 stage, bridge and dossier cases pass on corrected source.
+Same-clock stages and such receipts learned after the historical
+cutoff retain their supported restated outcome. The draft failed
+fixture and exact assertions are retained. Cleanup recovers
+1,552,384 measured tmpfs bytes with zero active scratch, account
+execution or independent reads. Q121 and deployment owners
+retain original actor/account evidence. Phase 12 owns installed
+readback on the next exact candidate.
+[Scoped report](../docs/upgrades/ri/ri-apf-stage-chronology-116.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-apf-stage-chronology-116.json)
+
+**RI-09 discrepancy unit admission.** Continue `V12-50/51`
+within the existing discrepancy contract. Exercise same-ID
+events with changed instrument, quantity units, reporting
+currency and risk numeraire. Keep source rows and exact
+blockers. Publish the signed deltas that retain compatible units.
+Q121 owns producer economic amounts and RI owns report arithmetic.
+Use one worker, 90 seconds per role, 512 MiB RSS, 32 MiB private
+scratch, 2 MiB retained and a 5 GiB reserve. Inventory pytest
+and its caches. Preserve preimage and corrected receipts and
+all historical sources. Zero fresh financial execution, original
+payload or holdout reads. [Stage guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08)
+
+**RI-09 discrepancy unit source exit.** Four preimage cases reproduce
+invalid subtraction in blocked APF rows. Corrected output retains
+both facts and marks incompatible quantity, price or monetary
+delta fields unavailable. Compatible fields retain signed arithmetic.
+All 25 bridge, stage and dossier cases pass. Cleanup recovers
+1,470,464 measured tmpfs bytes and leaves zero active scratch.
+Zero execution, original payload or holdout reads. RI owns the
+output change for `V12-50/51`. Producer truth, actual actor
+coverage and installed reproduction remain separately bound.
+[Scoped report](../docs/upgrades/ri/ri-apf-bridge-units-117.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-apf-bridge-units-117.json)
+
+<a id="ri-next-local-p05-reactive-migration"></a>
+#### Phase 5 — RI-07/08 public route and reactive migration
+
+21. Resolve Mode 4/5 intrabar and controller routes and preserve the disabled/default baseline.
+22. Freeze a decision trace with incumbent, pending order, regime transition and expected activation.
+23. Verify wait-flat or replan, retaining actual fills, debt and failed activation.
+24. Test switching cost and delay, separating the supported fixed-intent and reactive scopes.
+25. Publish route, migration and unsupported-tuple verdicts with the owner of any new replay.
+
+**Exit.** The supported public lifecycle retains every activation and full-horizon outcome.
+[Guide §2.4](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
+[Guide §7.7](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+WFO-02/05, FWD-07, V11-18/26/29/31, V12-43.
+
+**Admission.** Steps 21–25 have advance approval. Resolve current public
+Mode 4 and Mode 5 route lowering, the disabled baseline and reset versus
+continuous account semantics. Review the original paired Mode 4 outcomes,
+Mode 5 decisions and Q121 reactive and durable receipt controls. Extend the
+existing Research Decision report with an optional catalog-bound migration
+trace. Check wait-flat with actual pending order and debt state, failed
+activation, attributable delay and a registered switching-cost control.
+Membership of the complete policy trace remains with the WFO and native
+owners. Any missing original reactive policy trace keeps its gate open.
+The reader starts no optimizer or replay.
+
+Terminal Q121 `/61` (`7aacfe2`) and RI `f9c98ed` are the admission
+checkpoints. Durable physical action receipts and any current FX receipt
+changes affect pending and terminal feedback. Q121 owns those events, WFO
+owns public routes and strategy activation, and RI owns the derivative
+readback and verdict. Stage the terminal Q121 producer first, then verify
+the RI overlay. The unified-plan sections are disjoint. One worker,
+136 MiB forecast including 16 MiB retained, 5 GiB reserve, 1 GiB RSS and
+240 s per command. Cleanup applies to the admitted isolated candidate,
+package consumers and test scratch. Preserve original outcomes and logs.
+
+**Local exit recorded 2026-11-28.** Steps 21–25 are `SCOPED_COMPLETE`.
+The current Mode 4/5 execution-route preparation and disabled defaults
+match their declared owners. The four original bar/callback runs preserve
+activation, actual fills and the delayed last-bar command. The local wait-flat
+test preserves pending orders, debt, failed activation and full-horizon
+loss. The 2 USD benefit and 3 USD incremental cost yield a keep decision.
+Three environments each pass 19 tests on Q121 /61 and produce the same
+cold payload. Cleanup verified 104 protected paths and left zero scratch.
+WFO and Q121 retain the original full-horizon reactive switch gate and
+RI-07/08 own the broader multi-instrument diagnostic. Local acceptance
+requires no new approval. Phase 6 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-next-local-p05-reactive-migration.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-next-local-p05-reactive-migration.json)
+
+<a id="ri-next-local-p06-recovery-cohorts"></a>
+#### Phase 6 — RI-03/05 age, recovery and competing outcomes
+
+26. Register known-onset episodes and a native outcome cohort with an explicit recovery target and horizon.
+27. Verify age-conditioned remaining duration, unknown onset, sparse support and empty survivor handling.
+28. Reconcile recovered, stopped, pending and censored origins with original campaign and mark IDs.
+29. Check price recovery versus cost-adjusted cash recovery against independent expected dates.
+30. Publish recovery metrics, unavailable excursions and the evidence-linked action or abstention.
+
+**Exit.** Path, censor policy and denominator reproduce the result or blocker.
+[Guide §3.7](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s03) ·
+[Guide §5.3.1](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05) ·
+V11-12/13, V12-31/32.
+
+**Admission.** Steps 26–30 have advance approval. Use a declared age
+clock and register the reference cohort, price and cash targets, follow-up
+window and minimum support. Keep unknown onset, empty survivors, incomplete
+marks, competing stops and right-censoring explicit. Reconcile the retained
+V5 native transition owner and use a separate development control to verify
+price versus net cash crossing dates. Original campaign marks and fills
+remain with Q121. RI owns the conditional and recovery readback. No new
+finance, fits or optimizer are required.
+
+RI `e7efc25` and terminal Q121 `/61` (`7aacfe2`) were checked on entry.
+The in-flight FX receipt work touches correction cash and recognition
+clocks. Q121 owns those contracts. The locally admitted recovery comparison
+uses single-currency marks. Stage the accepted producer before the RI
+reader and verify the affected scopes. The plan hunks are disjoint. Admit
+one worker, 64 MiB incremental including 12 MiB retained, 1 GiB RSS,
+240 s per command and the 5 GiB reserve. Initial verification uses the
+exact isolated source and retained native archive. Its scratch inventory
+contains the isolated index, source and test/cache output.
+
+**Local exit recorded 2026-11-28.** Steps 26–30 are `SCOPED_COMPLETE`.
+The age-8 control has one survivor and one unit of remaining duration.
+Unknown onset, sparse support and empty survivors are explicit. The
+literal price and cash recovery clocks are 31 and 33. The original V5
+recovery report matches exactly and retains its competing native exit,
+right-censor and bounds of 1/3–2/3. Source passed 29 targeted tests on
+Q121 `/61`; installed qualification remains for the final package.
+Cleanup verified 63 protected paths and left zero scratch. RI-03/05
+own the broader age and excursion coverage. Q121 and the strategy
+owner retain original campaign-mark gaps. Local acceptance requires no
+additional approval and phase 7 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-next-local-p06-recovery-cohorts.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-next-local-p06-recovery-cohorts.json)
+
+<a id="ri-next-local-p07-risk-and-slots"></a>
+#### Phase 7 — RI-09/10 native risk and physical slot controls
+
+31. Pin authoritative original prices, liability, collateral and account facts for eligible shock and capacity cases.
+32. Verify sufficient NAV with insufficient usable settlement currency and explicit unsupported shock bounds.
+33. Trace expired rejected entry, partial reservation and cancel/reversal through slot and campaign IDs.
+34. Verify risk-reducing orders under full capacity and identify pending versus executed hedges.
+35. Publish exact physical and native risk scope and plan-only gaps for missing size, shock or replay evidence.
+
+**Exit.** Each supported risk or capacity claim traces to its native case.
+[Guide §8.3–8.7](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08) ·
+RSK-01/03/04, ALC-05/06/07, V12-45–48.
+
+**Admission.** Steps 31–35 have advance approval. Verify the Q121-11
+recall and joint-scenario controls, Q121 /38 and /42 reservation and
+maintenance readbacks, and the existing /50–51 native package and risk
+evidence. Use independent dimensioned shock arithmetic and finite
+scenario bounds. Keep original resource protection distinct from a
+full-slot policy result. Check APF's existing size, cash and scope
+boundaries on the accepted source. Any missing matched original
+campaign, displacement or full-slot archive remains open.
+
+RI `6599004` and terminal Q121 `/61` (`7aacfe2`) were checked.
+The pending Q121 FX receipt changes touch the cash and action
+readback. Q121 owns physical risk, financing, fill and settlement
+authority. RI/APF own the downstream scope and verdict. Apply the
+accepted producer first in the isolated candidate. Budget one
+worker, 48 MiB incremental including 8 MiB retained, 1 GiB RSS,
+240 s per command and 5 GiB reserve. The reviewed scratch holds
+the candidate, test caches and temporary source pins. Retain all
+original evidence and failure logs. No account replay is admitted.
+
+**Local exit recorded 2026-11-28.** Steps 31–35 are `SCOPED_COMPLETE`.
+The original recall test proves NAV 59 versus a 91 settlement-currency
+shortfall. Its exact frontier packet remains open. Independent isolated
+mark arithmetic gives root 3/38, and observed native cases retain the
+scope of the actual hedge, partial reserve, expiry and maintenance
+fills. The matched full-slot policy and same-capital size/risk grid
+remain open under Q121 and the portfolio owner. Exact Q121 `/61`
+source passes 47 tests. Cleanup checked 82 paths and left zero scratch.
+RI-09/10 own the scenario and size bindings. Verified local acceptance
+requires no additional approval and phase 8 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-next-local-p07-risk-and-slots.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-next-local-p07-risk-and-slots.json)
+
+<a id="ri-next-local-p08-pilot-usability"></a>
+#### Phase 8 — RI-01/05/11 six-family scientific usability
+
+36. Bind each of six registered families to its actual Q121 route, version, cutoff, original evidence and reviewer.
+37. For eligible archives, qualify Quick, reproduce one metric and check each claimed mechanism.
+38. Verify applicable funding × partial fill, receipt/debt × margin and cancel × hedge × late-report interactions.
+39. Register one evidence-linked hypothesis and falsification test or a specific abstention per family.
+40. Publish the per-family usability disposition and each missing source, execution or review gate.
+
+**Exit.** Available families have reproducible outputs and decisions. The other family gates carry precise blockers.
+[Guide §12.4–12.4.1](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) ·
+V11-02/40, V12-55/63/64.
+
+**Admission.** Steps 36–40 have advance approval. Continue the six
+registered pilot categories with the exact public trade, carry and
+portfolio archives and the scoped V5, DCA and reactive controls.
+Use the current Quick entry point on an attested no-flow P-TA
+archive slice, and keep the remaining mechanisms and independent
+review gates specific to each family. Match the original
+funding/partial, physical receipt/debt and cancel/hedge interactions
+only where their owner rows and observation clocks support the join.
+Each verdict records a falsifiable follow-up or a source-specific
+abstention. No new financial runs are admitted.
+
+RI `f6b4f6a` and terminal Q121 `/62` (`04333d6`) were reviewed.
+Q121 owns the physical FX before using the shared economic and
+receipt contract. RI owns the read-only projection and pilot
+dispositions. Use producer-first staging, one worker, 48 MiB
+incremental including 8 MiB retained, 1 GiB RSS, 240 seconds per
+command and the 5 GiB reserve. Scratch contains just the isolated
+source/index and test output. Preserve exact original reports and
+the private upstream archive references.
+
+**Local exit recorded 2026-11-28.** Steps 36–40 are `SCOPED_COMPLETE`.
+The register retains six local dispositions, one fully missing real-alpha
+family, and independent review open. Quick independently reproduces two
+authorized 168-hour P-TA net PnL slices. Archived DCA, reactive, carry and
+portfolio outputs retain their observed numbers and distinct payout and
+claim scopes. The three original interaction controls have explicit
+missing same-account context or actor joins. Q121 `/62` source passed
+41 tests and the cold readback. Cleanup checked 75 paths and left zero
+scratch. Strategy, Q121 and portfolio owners retain original source gaps.
+RI-05/11 own the diagnostic joins. Phase 9 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-next-local-p08-pilot-usability.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-next-local-p08-pilot-usability.json)
+
+<a id="ri-next-local-p09-crossfit-and-confirmation"></a>
+#### Phase 9 — RI-06/07 signed cross-fit and confirmation admission
+
+41. Pin original Mode 5 splits, candidate roster, typed capture IDs, objective and origin eligibility.
+42. Reproduce training-only selection and later evaluation, checking a negative signed gap with an independent oracle.
+43. Reconcile full-origin failures and terminal cases before any common-mask view. Recheck rights and vintages.
+44. Verify the frozen C0/C1 family, stopping policy and ten admission bindings through metadata.
+45. Publish signed readback or its original-data blocker and the confirmation admission disposition.
+
+**Exit.** Cross-fit and confirmation have separately admitted cohorts. Missing holdout evidence preserves zero looks.
+[Guide §6.8](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s06) ·
+[Guide §7.8](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+V12-13/18/24–26.
+
+**Admission.** Steps 41–45 have advance approval. Read the exact
+original Mode 5 continuous bank, owner capture and partition. The
+recorded earlier/later partition may lack a trainable cell at the
+chronological split. Preserve that blocker and use a separate
+literal complete-cohort signed control, with an adverse terminal
+origin and a missing operand. Freeze the selection and its label
+cutoff, keep full-origin status independent of a common mask, and
+review all ten confirmation bindings as metadata only.
+
+RI `4f571eb` and terminal Q121 `/62` (`04333d6`) were reviewed.
+Q121 owns pending product funding, risk input and settlement clocks.
+Mode 5 and the WFO owner retain the exact observations and sampler.
+RI owns the read-side chronology and signed comparison. Stage Q121
+first and keep the unified plan hunks separate. One worker, 48 MiB
+incremental including 8 MiB retained, 1 GiB RSS, 240 s per command,
+5 GiB reserve. Scratch is isolated source, indexing and tests.
+No new optimizer, financial replay or confirmation look is admitted.
+
+**Local exit recorded 2026-11-28.** Steps 41–45 are `SCOPED_COMPLETE`.
+Original Mode 5 retains 16 earlier and 16 later intervals, three
+candidates and a duplicate. The missing training support leaves
+its signed result open. The separate registered control has a
+full-cohort gap of −0.525 and preserves a terminal loss. The
+failed-operand control leaves only a descriptive common pair.
+All ten C0/C1 confirmation bindings remain open. Source passed
+12 tests and its readback on Q121 `/62`. Installed verification
+carries to phase 10. Cleanup verified 66 paths and left zero
+scratch. WFO, data, access and reviewer owners retain the
+original and independent gates. Phase 10 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-next-local-p09-crossfit-and-confirmation.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-next-local-p09-crossfit-and-confirmation.json)
+
+<a id="ri-next-local-p10-acceptance-custody"></a>
+#### Phase 10 — RI-12 acceptance and inherited custody handoff
+
+46. Reconcile all 216 guide rows against exact current receipts and record invalidations.
+47. Requalify affected source and installed paths including their evidence-to-verdict edges.
+48. Verify inherited custody against original hashes and record custodian-owned missing or changed paths.
+49. Reproduce eligible matched local performance with fixed work, output retention and measured resource budget.
+50. Publish the differential decision, exact cleanup receipt and owner, impact and next decision for each open gate.
+
+**Exit.** The local handoff can be reproduced independently and remaining release prerequisites have owners.
+[Guide §12](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) ·
+[Guide §13](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+ACC-01/02/06, V12-59/62/64.
+
+**Admission.** Steps 46–50 have advance approval. Bind each guide row
+and historical machine receipt to the exact bytes and verify the
+public diagnostic changes across the integrated source, direct wheel
+and sdist-rebuilt wheel. Check default and rollback compatibility.
+Run a matched Quick readback with identical retention against the
+prior and new core wheels. Verify the inherited gap roster against
+the exact Q121 owner receipts inside the repository. The guide and
+workstation custodians retain the original missing bytes.
+
+RI `8f6b6d1` and terminal Q121 `/62` (`04333d6`) were reviewed.
+The active Q121 product-funding work shares transport, actor
+receipt and recognition contracts. Q121 owns those producer
+facts. RI owns the current read-side differential and coverage
+decisions. Stage the accepted Q121 base before the RI source.
+The only common tracked path is the unified plan, with disjoint
+hunks. Use serial disk-bounded source, producer and consumer lanes
+and keep the 5 GiB reserve. Candidate packages, logs and original
+artifacts remain protected. The reviewed scratch comprises the
+isolated Git index and source, build intermediates and retired
+isolated extractions. No replay, optimizer, holdout or CI is admitted.
+
+**Local exit recorded 2026-11-28.** Steps 46–50 are `SCOPED_COMPLETE`.
+All 50 steps have audited local dispositions. The exact Q121 /62
+candidate passed the same 136 checks on source and both installed
+core artifacts. Wheel and sdist-rebuilt wheel SHA-256 match. Recovery
+and cross-fit installed carry is closed. The exact prior core
+reopens the same three dossiers and WFO defaults. A fixed Quick
+trial retained 7,170 bytes with equal work and output hashes.
+The guide matrix has 201 scoped and 15 unestablished rows.
+
+Original custody recovery stays open for 15,988 missing and three
+changed paths. Native account and observer proofs, broader capture
+identity, the full reactive account and independent confirmation
+remain with their owners. The latter has zero looks. Q121 owns the
+in-flight product-funding producer contract. RI owns the local
+diagnostics handoff on terminal /62. At integration, proceed from
+the accepted Q121 producer before RI and requalify affected claims.
+
+Final cleanup verified 195 protected paths, recorded 29,216,768
+observed free bytes and left zero scratch. **Debt** remains for
+broader performance, clock, campaign and profile qualification.
+**Approvals** for holdout, fresh financial replay, optimizer, CI,
+merge and release are separate. There is no further approved
+local phase in this package.
+[Phase report](../docs/upgrades/ri/ri-next-local-p10-acceptance-custody.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-next-local-p10-acceptance-custody.json) ·
+[Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json)
+
+<a id="ri-local-closure-4x5"></a>
+### RI local closure follow-up — Four phases, twenty steps
+
+**Status** `SCOPED_COMPLETE / ORIGINAL_GATES_OPEN`. All four phases and
+twenty approved local steps have verified dispositions and separate commits. Prior acceptance is RI `3674722` on
+Q121 /62. Use existing authorized source, retained archives and
+independent technical controls. Holdout, new rights, financial replay,
+optimizer, CI, merge and release each require separate approval.
+Every phase records its verified scope, debt, gaps, owners, cleanup,
+next approvals and one separate commit. Keep original-evidence gates
+open and continue independent steps. [Prior local exit](#ri-next-local-p10-acceptance-custody) ·
+[Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+<a id="ri-local-closure-p01"></a>
+#### Phase 1 — Q121 synchronization and impact
+
+1. Pin RI, terminal Q121 and exact core and native artifact hashes.
+2. Review overlapping files, symbols and contracts with the parallel Q121 work.
+3. Assemble an isolated candidate with terminal Q121 first and RI layered second.
+4. Verify expiry, funding, FX and the affected RI read-side clocks.
+5. Publish scope-limited reuse, invalidations and owners.
+
+**Admission.** RI `3674722`. Q121 /63 `bffc298` owns funding and
+expiry risk, /64 `e5bd652` owns durable restore, and terminal /65
+`17de49b` owns received expiry action reports. Use /65 as the Q121
+parent and retain /63–65 provenance. The next Q121 action admission
+edit touches `FinancialActionPlanV6`; the active native contract stays
+with Q121. RI owns downstream stage, cutoff, funding and FX readers.
+Shared plan hunks have separate owners. Recheck Git and the terminal
+before committing or moving a baseline. Use one worker, 32 MiB
+incremental space with 4 MiB retained, 1 GiB RSS, 240s per command and
+a 5 GiB reserve. Review only this attempt's isolated Git objects/index,
+source extraction and test scratch. Existing producer and native
+artifacts remain protected. Gate on exact owner artifacts and cold
+receipts plus affected RI source checks; installed requalification
+follows in phase 4.
+[Cost and clock guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#23-cross-endpoint-cost-sizing-and-trial-integrity) ·
+[Risk and resource guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08) ·
+[Q121 handoff](../docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md)
+
+**Local exit recorded.** Steps 1–5 are `SCOPED_COMPLETE`. Candidate
+`1ca4fbd` composes RI `3674722` and terminal Q121 /65 `17de49b`.
+All three producer terminals and 141 cold original members match.
+Thirty-three RI source cases pass with retained zero-replay owner
+evidence. First-run failures remain recorded. Cleanup verifies 213
+paths and zero scratch. Installed verification carries to Phase 4.
+Q121 and the custodians retain native generalization and original
+custody gates. Phase 2 has advance local approval.
+[Phase report](../docs/upgrades/ri/ri-local-closure-p01-synchronization.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-local-closure-p01-synchronization.json)
+
+<a id="ri-local-closure-p02"></a>
+#### Phase 2 — Authorized original evidence
+
+6. Inventory retained archive identities, access roles and cutoffs.
+7. Join authorized original RI-05 account and observer evidence.
+8. Extend the RI-06 capture-to-trial crosswalk where exact producer keys exist.
+9. Review original APF and slot evidence against common opening capital and horizon.
+10. Reconcile inherited custody and state the exact outstanding owner inputs.
+
+**Gate.** Each original join carries authoritative member, role,
+availability and identity checks. Preserve uncovered origin or population
+rows and the slot `PLAN_ONLY` gate unless an eligible pair exists.
+[RI-05](#ri-05) · [RI-06](#ri-06) · [RI-09](#ri-09) · [RI-10](#ri-10) ·
+[Evidence-to-decision guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#127-v12--ma-trận-từ-fixture-đến-quyết-định-sử-dụng)
+
+**Admission.** Use RI `37732d6`, terminal Q121 /65 and exact prior
+owner hashes. Q121 retains native and resource producer authority.
+Mode 4/QMS owns original observer revisions and decision clocks.
+Mode 5 and the capture owner own registered request, trial and
+result identities. Compare the parallel action-plan change and keep
+original profiles separate. Read the admitted development Mode 4
+pair, RI-05 lifecycle archive, two capture registrations and original
+resource books. Recheck the latest admitted custody chain and
+historical missing roster using metadata only. One worker, 8 MiB
+incremental with 4 MiB retained, 1 GiB RSS, 240s per command and 5 GiB
+reserve. Only the current attempt's empty or import scratch may be
+retired. Retain raw archives, logs and proof hashes.
+[Mechanism guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05) ·
+[Geometry guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s06) ·
+[APF and slot guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08)
+
+**Local exit recorded.** Steps 6–10 are `SCOPED_COMPLETE` on /65.
+Ten authorized development account windows join to 38 owner observer
+labels and retain clock eligibility. Twelve exact request rows join
+across two native reset registrations. Eight original resource books
+retain distinct horizon, profile and order scope and the joint slot
+gate remains `PLAN_ONLY`. The 15,991 custody dispositions match /65.
+Cleanup reverified 100 protected paths and zero scratch. The broader
+producers, portfolio owner and custodians own remaining originals.
+Phase 3 has advance local approval.
+[Phase report](../docs/upgrades/ri/ri-local-closure-p02-originals.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-local-closure-p02-originals.json)
+
+<a id="ri-local-closure-p03"></a>
+#### Phase 3 — Five scoped local conformance checks
+
+11. Check FWD-04 feature and response residuals with an injected-error control.
+12. Check V11-27 state main effects with stable candidate ranks.
+13. Check V11-28 retrospective rank reversal with uninformative origin context.
+14. Check V11-30 relative outcome evidence using informative origin context.
+15. Check ACC-03 sparse long-horizon events and access-aware cache invalidation.
+
+**Gate.** Bind each exact guide assertion to existing public diagnostic
+ownership, independent expected values and adverse controls. Change
+conformance only where actual scope warrants it.
+[Forward guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+[Scientific controls](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#123-v11-scientific-interpretation-controls-and-numerical-oracles) ·
+[Detailed conformance register](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#v12-acceptance)
+
+**Admission.** Start at RI `00cf4d3` and terminal Q121 /66
+`b79e920`. The /65 expiry-report and /63 funding receipts retain
+their original scopes. Dedicated /66 expiry admission changes
+`FinancialActionPlanV6`; Q121 owns that contract. The RI changes
+are disjoint from producer files. The five controls use development response,
+geometry and Quick read-side types. RI owns analytical fixtures and
+the opt-in origin-similarity report. Keep version one response bytes
+and defaults compatible. Version two accepts a preregistered
+bandwidth and exact finite origin feature vectors, and emits
+the weighted prediction and mature residual as separate fields.
+Require a held-out development fixture, known-input and late-input
+controls, literal variance and economic oracles, and a sparse
+multi-year Quick cache exercise including changed sources, model
+vintages and revoked rights. One worker, 48 MiB incremental with
+8 MiB retained, 1 GiB RSS, 240s per command and 5 GiB reserve.
+Review isolated index, source overlay and test/import scratch only.
+Package verification is deferred to Phase 4.
+[Response and similarity guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#73-response-target-relative-advantage-not-fit-residual-confused-with-feature) ·
+[Rank interaction guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#63-interaction-strength-and-rank-reversals-is-parameter-response-regime-dependent)
+
+**Local exit recorded.** Steps 11–15 are `SCOPED_COMPLETE`. The
+explicit version-two feature similarity plan predicts from training
+neighbors known at origin and preserves mature response residuals
+separately. Stable ranks, seeded hindsight-only reversal, response-first
+signal and 156-week sparse cache controls pass on terminal /66. The
+source suite passes 52 cases including eight new cases. Cleanup
+reverifies 43 paths and zero scratch. Installed parity carries to
+Phase 4, which has advance approval.
+[Phase report](../docs/upgrades/ri/ri-local-closure-p03-controls.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-local-closure-p03-controls.json)
+
+<a id="ri-local-closure-p04"></a>
+#### Phase 4 — Local acceptance and handoff
+
+16. Requalify affected source on the exact synchronized baseline.
+17. Verify direct wheel and wheel rebuilt from sdist in fresh offline consumers.
+18. Verify defaults, rollback and fixed retained-output local performance.
+19. Reconcile the 216 guide rows and publish the exact cleanup record.
+20. Publish owner, impact, disposition and next approval for each open gate.
+
+**Gate.** Match test scope, executable source, package bytes and
+registered outputs. Submit further evidence, replay or optimizer,
+independent RI-F and final CI/merge/release decisions in the recorded
+approval order. [RI-12](#ri-12) · [Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Admission.** RI `53b0588` and current Q121 terminal /66
+`b79e920`. Compare the next Q121 hedged-expiry work before baseline,
+verification and commit. It shares received-clock and native risk
+semantics. Q121 owns that producer. RI owns these five guide controls
+and the final local acceptance. Layer terminal Q121 first in an
+isolated index. Run the same affected tests and collect exact
+integrated and installed origins, legacy report identities, rollback
+and fixed Quick parity. Record the full 216-row disposition, exact
+evidence, measured resource use and exit gaps. One worker, 96 MiB
+incremental including at most 16 MiB retained, 1 GiB RSS, 240s per
+command and a 5 GiB reserve. Review only the current lane's isolated
+Git, source, build, offline extracts and test scratch.
+
+**Synchronized terminal tail.** During Phase 4, Q121 /67
+`35f0eb8` published verified opposite physical expiry and durable
+continuation. Its tail changes docs, a Q121 test file and the
+separate plan hunk. Verify unchanged executable and package blobs
+on the exact independently composed /67 tree. Reuse identical
+producer artifacts, rerun the affected RI suite and verify /67
+owner outcome and callback receipts. Next Q121 hedge and package
+claims remain with the producer.
+
+
+**Local exit recorded.** Steps 16–20 are `SCOPED_COMPLETE`. All
+20 approved local steps have audited dispositions. The exact /67
+candidate `cb60b2c` uses unchanged /66 executable source and
+artifacts. The same 150 cases passed on source and both exact offline
+installed targets. The direct/rebuilt wheels match by SHA-256.
+Rollback preserves the three prior dossier identities, version-one
+response and WFO defaults. Fixed Quick retains 7,170 identical
+bytes. The matrix carries 206 scoped and ten unestablished rows.
+Final cleanup reverified 298 protected paths and zero scratch.
+
+Original native and custody gaps, the joint slot gate and the
+ten zero-look RI-F bindings remain open. The Q121 imported history,
+partition, action receipt and FX edits are in flight on the parallel
+branch. Q121 owns those contracts. The shared plan hunks are disjoint.
+Stage the next accepted producer first and rerun affected RI checks.
+Broader public WFO/native,
+campaign and model qualification remain technical debt. The owner
+requests and approval order are in the handoff. No further local
+phase is part of this package. New data rights, replay, optimizer,
+holdout, CI, merge and release require their separate approvals.
+[Phase report](../docs/upgrades/ri/ri-local-closure-p04-acceptance.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-local-closure-p04-acceptance.json) ·
+[Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json)
+
+<a id="ri-full-closure-12x5"></a>
+### RI remaining acceptance — Twelve phases, sixty steps
+
+**Status** `APPROVED / TWELVE_LOCAL_CHECKPOINTS / OWNER_GATES_OPEN`. The owner approved all
+60 steps on 29 November 2026 UTC and requested sequential
+execution starting at Phase 1. This plan collects
+the remaining RI engineering, external evidence, scientific and final
+acceptance work in one goal. The [intake baseline](#ri-local-closure-4x5)
+was RI `4b19d67`, qualified against Q121 /67 `35f0eb8`. It had 150
+matching cases per target on integrated source, direct wheel and
+sdist-rebuilt wheel. Its matrix had 206 scoped and ten unestablished rows.
+The planning audit rechecked
+the locked guide, all 216 row identities, 68 receipt entries and 114
+evidence assertions. The 206 rows retain the profiles, owners, clocks
+and verdicts recorded in their receipts. The new release manifest must
+identify which claims apply to the final candidate and which remain
+restricted. See the [current checkpoint and owner decisions](#ri-full-closure-owner-decisions).
+[Previous handoff](../docs/upgrades/ri/ri-local-closure-p04-acceptance.md) ·
+[Guide delivery](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#v12-delivery) ·
+[Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Parallel checkpoint.** RI uses the existing development feature worktree
+on `feat/regime-intelligence-v1.2`. The audited Q121 feature worktree is
+at terminal /67. Its in-flight imported-action work touches
+`financial_action_history`, `financial_action_partition`,
+`FinancialActionPlanV6`, action receipts and historical FX. The shared
+plan hunks are disjoint at this checkpoint. The terminal receipt has
+SHA-256 `7634cc5f656f340c1663c84ee6065cc5521efd3c3d468192f9c704de7954909f`.
+Q121 owns execution, accounting and those source contracts. WFO owns
+schedules, metrics passed to the sampler and actual continuation.
+RI owns authorized evidence joins, diagnostics and verdicts. Before a
+shared edit, synchronization or commit, compare both Git states and
+handoffs across files, symbols and contracts. Record ownership and
+integration order, then stage the latest eligible terminal Q121 source
+first in isolation and rerun every affected gate on that base.
+[Q121 handoff](../docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md) ·
+[Parallel workspace rules](../AGENTS.md#parallel-upgrades-and-phase-review) ·
+[Execution ownership](../docs/architecture/execution-plan.md) ·
+[Strategy boundary](../docs/adr/ADR-RP-002-strategy-engine-boundary.md) ·
+[WFO schedules](../docs/adr/ADR-RP-005-wfo-optimizer-schedules.md)
+
+**Intake priority requirements.** These requirements drove phase
+assignment. See the current unestablished set and remaining scoped
+limits in the [coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json)
+and [owner decisions](#ri-full-closure-owner-decisions).
+
+| Guide rows | Phase | Remaining acceptance |
+| --- | --- | --- |
+| INT-02, V11-01 | 1, 12 | Current A01–A16 source and repro binding, all V1.1 operations mapped to shared owners, final Q121 regressions |
+| TAG-08, TAG-10 | 3 | Filtered capability, fixed past fit and rejection of smoothed or full-sample decisions where enabled. Proper forecast scores against matured observable targets and persistence |
+| MET-02 | 4 | Exact flow and FX TWR on admissible profiles and explicit reasons for approximation or unavailability |
+| V11-16, V11-17 | 5, 10 | Fill-linked layers, native margin and stale extrema. Actual activation and costs compared to defined modeled shortfall |
+| APX-08, ALC-05, INT-09 | 7, 8, 12 | Shared resource evidence beyond return correlation. Expired rejected entry retained without mid-campaign boarding. Supported multi-timeframe public routes and explicit guards |
+
+**Additional debt found in this review.** The items below have source
+or receipt witnesses. Performance and operating limits require measured
+tests during admission. Record any new confirmed defect and its phase,
+test, impact and owner in the unified register.
+
+| Finding | Impact and disposition |
+| --- | --- |
+| The response-v2 implementation retains a neighbor record for each qualifying origin pair and checks the serialized report byte cap after materialization. The bounded pair count and the final byte check already exist. | Phase 9 must measure peak working memory and early budget failure under dense neighborhoods, retain the requested evidence and verify the supported output limit. Phase 10 verifies discoverability and a runnable public example. RI-07/11/12 owns both. |
+| The cross-fit reader accepts one split. The verified frozen Mode 5 checkpoint resumes a retained reduction, while the sampler receipt limits live trajectory continuation to its original owning study. | Phases 6 and 9 must qualify multi-block estimands and portable live resume only for the exact evaluator, scheduler, provider and account tuple with evidence. WFO/Mode 5 and RI-06/07/08 own the split. |
+| The current APF cohort audit emits unconditional unavailable results for shared venue and collateral. The same-capital hypothesis path publishes `PLAN_ONLY` for joint slot execution. | Phase 7 needs an explicit producer-backed resource and ownership binding before either result can change. Phase 8 can commission a registered development run if the approved originals are still absent. Q121 and RI-09/10 own the contract. |
+| Local final performance covers a four-mark Quick workload. The bounded frozen bank has four attempts. | Phase 9 must measure full public study or reactive workloads on admissible inputs with requested retention, including RI disabled and untouched output parity. RI-12 and WFO own the budget and comparison. |
+| The confirmation reader books a look before its first outcome read and quarantines interruptions behind the spent receipt. The frozen real protocol still has ten empty external bindings. | Phase 11 must verify operator rights, authentication, durable booking and crash/readback with a development rehearsal before asking to open the real corpus. The data and access owners and an authenticated independent reviewer own admission and verdict. |
+
+[Response source](../src/quantbt/diagnostics/decisions/response_study.py) ·
+[Cross-fit source](../src/quantbt/diagnostics/decisions/crossfit.py) ·
+[Frozen runtime qualification](../docs/upgrades/ri/ri-follow-on-p09-frozen-runtime.md) ·
+[APF crowding source](../src/quantbt/diagnostics/apf/regime_cohort.py) ·
+[Confirmation ledger](../src/quantbt/diagnostics/decisions/confirmation.py)
+
+**Approval and scope.** One owner approval naming this package authorizes
+all 60 steps as a single coordinated goal, including local implementation,
+technical controls, reads under established grants and preparation of
+explicit decision requests. Steps that would open new data, execute a fresh
+financial or optimizer workload, spend the RI-F look, run CI, merge or
+release execute only with the corresponding specific authorization and
+verified prerequisites. Existing mandatory and optional guide scope
+classes govern the release manifest. Read-only owner intake and all
+independent approved work continue while gated actions wait. A phase
+report records a scoped exit or the exact open requirement, evidence,
+impact, owner and next decision. Full RI acceptance requires the
+applicable mandatory gates and the separately authorized delivery
+actions. A local engineering exit can be recorded before those gates pass.
+
+**Execution record.** Each phase publishes tests, expected and observed
+results, debt, gap, owner, further approval, next-phase readiness and
+cleanup receipt, with one commit for its verified work. Preserve previous
+receipts and exact source, wheel, sdist, native artifacts, original inputs
+and failure logs. For local work, start with one worker and serial stages.
+Use a per-attempt measured disk/inode forecast, RSS and timeout, and the
+5 GiB free reserve. Prefer source slices and serial offline target
+extractions. Register separate per-workload ceilings and exact retention
+before any authorized financial, optimizer, holdout or CI run. A budget
+failure retains its receipt. The cleanup inventory lists exact ignored
+scratch roots, expected paths, live-process review, protected hashes and
+observed free-space change. [Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+<a id="ri-full-closure-p01"></a>
+#### Phase 1 — Candidate baseline, requirement and debt ledger
+
+1. Pin RI, latest terminal Q121, guide revision, exact core/native artifacts and accepted report vintages.
+2. Compare both Git and handoffs by file, public symbol, clock and economics contract. Record producer ownership, affected consumers and source-first integration order.
+3. Map A01–A16 to current reproducers and owners for INT-02, including unavailable originals, and map all V1.1 operations to reused public source for V11-01.
+4. Reconcile 216 rows and the guide acceptance checklist by mandatory versus profile-gated scope, including already scoped claims. Audit source for remaining correctness, causality, compatibility and resource debt.
+5. Register per-phase expected values, test and artifact gates, release profiles, invalidation triggers and admissions. Freeze the evidence and debt register with receipt identities.
+
+**Exit.** Exact source, requirement and dependency register. Each
+rerun, narrow claim or unresolved item has an impact and owner.
+[Baseline and regressions guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s01) ·
+[Governance guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Phase 1 admission.** RI `62355a5` and terminal Q121 /69 `0f36ee6`
+are the admitted tuple. /68 `4f7cf20` owns imported physical action,
+original FX and scope boundaries. /69 landed before staging and
+qualifies recorded partial/cancel and durable receipt scope.
+Q121 owns both producers, including `FinancialActionPlanV6`.
+RI owns stage, funding, FX, cutoff and verdict
+consumption. Compose Q121 first in an isolated Git index, authenticate
+the owner wheel, sdist, native ELF and cold archive, and retest current
+RI reader and verdict contracts on the resulting source. Recheck
+the terminal and overlap before committing. Retain existing originals,
+matrix states and prior approvals. Advance phases in numeric order.
+One worker, 48 MiB incremental disk including up to 8 MiB retained,
+1 GiB maximum command RSS, 240 seconds per command and 5 GiB free
+reserve. The scratch inventory is the exact ignored Phase 1 attempt
+Git index/objects, integrated source, pytest scratch and caches.
+[Q121 /68 report](../docs/upgrades/q121-16/PHYSICAL_ACTION_IMPORTED_RECEIPTS_REPORT.md) ·
+[Q121 /69 report](../docs/upgrades/q121-16/PHYSICAL_ACTION_PARTIAL_CANCEL_REPORT.md)
+
+**Local exit recorded.** Steps 1–5 are `SCOPED_COMPLETE` on terminal
+/69. Candidate `7b303e4` retains the exact parent split. Forty RI source
+cases pass. The ledger pins 216 guide rows, 29 acceptance gates, 16
+archive findings, 31 logical operations, 40 V1.1 bindings and all 60
+step admissions. /68 and /69 owner economics and receipt scopes
+are authenticated without new replay. The 206/10 coverage split
+and original gates retain their status. Cleanup verified 309 paths
+and zero scratch. Phase 2 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p01-baseline.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-baseline.json)
+
+<a id="ri-full-closure-p01-handoff-95"></a>
+**Phase 1 /95 producer recheck.** Q121 `1f159c5` is the next
+admitted terminal. Its core artifacts, native ELF, 124 affected
+cases per role, five original checkpoints per role and two mixed
+/94 refusals verify against the producer's receipts. The /95
+custody index contains 539,084 paths and no removals. Q121 owns
+depth reset, rule and checkpoint semantics. RI owns APF and the
+consumer reruns. The shared plan differs in disjoint hunks. The
+terminal plan hash pins the working copy with the separate owner
+hunk, and the committed plan is pinned independently. A01, A04,
+A06, `INT-02`, `V11-01` and 29 signoffs remain open.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-95.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-95.json)
+
+<a id="ri-full-closure-p01-handoff-direct-and-fx-97"></a>
+**Phase 1 direct receipt and imported FX handoff admission.** Advance
+steps 1–5 on RI `91e9683`. Confirm Q121 `049f39e` direct position
+receipts and its successor `dc38f79` imported FX fixing lineage, in
+that order. Compare source paths, symbols, outcome and cutoff contracts.
+Q121 owns the shared native V6 result and carried FX lineage. RI owns
+the affected attribution and report checks. Bind exact source to the
+producer wheels and sdists, native, qualification and cold receipts,
+and project both custody deltas on the admitted previous index. The
+synthetic direct-position control adds scope beside A04. The original
+corrective exit and venue feedback witnesses retain their gates.
+Use one worker, 768 MiB RSS, 180 seconds, 4 MiB retained metadata,
+5 GiB reserve and zero build, install or test scratch. The producer
+precedes RI in the isolated Phase 12 candidate. Final release,
+originals, new replay and holdout retain their owners and gates.
+[Baseline and regressions guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s01) ·
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+**Phase 1 handoff exit.** Authenticated two sequential owner
+checkpoints, their exact source and core artifacts, the unchanged
+native wheel, source and installed JUnit results, and both sets of
+cold predecessor packets. The custody chain grows from 539,110 to
+539,283 paths with no removals and all 15,991 external gaps retained.
+The zero-scratch verifier checked 192 hashes twice. A01, original
+A04 and A06, the full INT-02 and V11-01 gates and 29 owner signoffs
+remain open. The affected Phase 12 composition now uses `dc38f79`
+with the RI selected-interval growth source checkpoint.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-direct-and-fx-97.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-direct-and-fx-97.json)
+
+<a id="ri-full-closure-p01-handoff-imported-transfer-98"></a>
+**Phase 1 imported transfer receipts handoff.** The successor
+`0ef8357` binds claims and shared client receipts to native action
+plans, account postings, closing dispatch order and external cash
+flows. Q121 owns those six source modules and their shared
+`collect_action_receipts` and `partitioned_action_metrics` contracts.
+RI owns the report, APF and installed reruns after Q121 first.
+The 39/2/2 owner cases, core artifacts and two cold readbacks
+verify. The custody projection adds 90 items to 539,373, retains
+all 15,991 unresolved gap keys and has zero removals. The bounded
+read-only run pinned 106 files twice and left zero scratch.
+The next integrated run still requires its disk admission. A01,
+A04 and A06 and all 29 final signoffs remain open.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-transfer-98.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-transfer-98.json)
+
+<a id="ri-full-closure-p01-handoff-transfer-fx-99"></a>
+**Phase 1 transfer FX fees handoff.** Q121 `2e93c71` adds actual
+sender fee postings and original FX fixing to the transfer-claim
+path. Q121 owns the shared receipt, native cash and historical
+FX contract. RI owns the consumer reruns on the integrated tuple.
+Both owner wheels and the sdist verify on the unchanged native
+wheel. The owner passed 30 source and two cases per wheel role.
+Both compressed checkpoints and prefixes retain the exact raw
+hashes and restored delivery sequence. Custody grew to 539,456,
+with all 15,991 external gaps retained. The bounded read-only check
+verified 95 files twice and left zero scratch. Scoped handoff is
+complete. Composed validation and mandatory originals stay open.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-transfer-fx-99.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-transfer-fx-99.json)
+
+**Phase 1 binding requalification admission on /81.** Continue step 3
+and prepare the step 58 candidate binding on RI `e50f948` and Q121
+terminal `5769c1e`. Verify source symbols in both exact offline
+wheels against the synchronized source projection. Expand every
+V1.1 row to all sources in its logical operation. The /69 register
+stored only the first source for each operation in those rows.
+Carry the archived A01–A16 reproducers and original gaps forward,
+and join existing relevant regressions to the /81 test receipts
+with their actual tested scope. The pending /82 imported-product
+boundary is Q121-owned. RI owns source and evidence binding. The
+shared plan hunks are disjoint and /82 still needs a terminal before
+candidate composition. Use one worker, 256 MiB RSS, 90 seconds and
+8 MiB incremental disk with 5 GiB free reserve. Inventory zero test,
+install, extraction, build or scratch paths. Preserve wheel, source and
+test hashes and any check failures. Existing approval covers the exact
+read-side requalification. Original evidence and final release remain
+subject to their existing gates.
+[Baseline and regressions guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s01) ·
+[Public operation guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s09) ·
+[Governance guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Phase 1 binding requalification exit on /81.** Both offline wheels
+match 37 definitions in 21 synchronized source modules. All 31 guide
+operations, 40 V1.1 rows and 16 archived findings are linked to current
+source. The V1.1 projection adds 18 secondary source links to 14 rows.
+The existing three 204-case receipts contain 12 matching controls for
+13 findings. The A01 fee, A04 corrective-exit and A06 multi-timeframe
+original witnesses retain their gates. The current Q121 import preflight
+changes the producer boundary in separate files and still needs its
+terminal and affected reruns before integration. Cleanup reverified 18
+inputs with zero scratch. The final INT-02 and V11-01 verdicts remain open
+at step 58 with RI-01/12 and the original owners.
+[Binding report](../docs/upgrades/ri/ri-full-closure-p01-bindings-81.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-81.json)
+
+**Phase 1 installed binding audit admission on /84.** Continue
+steps 3–5 on RI `7d4bb6a` and admitted Q121 `0027bac`. Resolve all
+37 previously audited definitions against current Git owners and
+each exact offline wheel for candidate `f16bf7a`. Reconcile the 31
+guide operations, 40 V1.1 rows, 16 archived findings, current test
+case origins and disabled defaults. Carry forward the original
+A01/A04/A06 prerequisites. Record neighboring current fixtures as
+preparation unless a qualified run receipt proves their exact
+scope. Q121 /85 owns the related FX/native contract and is outside
+this local binding until terminal admission. RI owns the source map.
+Shared-plan hunks are disjoint. Use one worker, 384 MiB RSS, 120
+seconds and 8 MiB incremental disk with 5 GiB reserve. Inventory
+zero scratch and preserve all exact inputs and audit results.
+[Baseline and regressions guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s01) ·
+[Public operation guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s09) ·
+[Governance guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Phase 1 installed binding audit exit on /84.** Candidate `f16bf7a`
+matches 37 definitions in 21 modules on both wheels and the owning Git
+parents. All 31 guide operations, 40 V1.1 rows and 16 archived findings
+remain bound. The 209 matched cases preserve the 12 distinct controls
+for 13 findings. Located neighboring source fixtures for A01, A04 and
+A06, with their precise scope and no new execution. Their original
+account, venue and funding/sizing witnesses remain open. The 29 final
+release signoffs stay open. Cleanup reverified 32 inputs with zero
+scratch. Q121 /85 landed during this audit and has its own affected
+native/FX requalification. RI-01 and RI-12 own the final source binding.
+[Binding report](../docs/upgrades/ri/ri-full-closure-p01-bindings-84.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-84.json)
+
+**Phase 1 installed binding audit on /87.** Steps 3–5 bind the 31
+guide operations, 40 V1.1 rows, 16 archived findings and 37 definitions
+to candidate `585e302`. Both exact wheels match source. The three
+209-case rosters retain 12 distinct controls for 13 findings. Four
+Q121 opening and ingress symbols and the native risk report bind
+to the exact owner and artifacts. A04 adds authenticated historical
+Q121 /61 control receipts of 37 cases per role. The test file is
+unchanged on /87 and the original corrective exit, venue and feedback
+scope remain due. Keep the A01 and A06 originals open. The readback
+used one worker, 384 MiB RSS, 120 seconds, 8 MiB retained and a 5 GiB
+reserve, with zero scratch. Cleanup reverified 44 pins. The shared
+plan hunks are disjoint. Q121 owns the /88 FX contract and RI-01/12
+owns the final `INT-02` and `V11-01` binding. All 29 signoffs stay open.
+[Binding report](../docs/upgrades/ri/ri-full-closure-p01-bindings-87.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-87.json)
+
+**Phase 1 /95 source and regression binding admission.** Continue
+steps 3–5 on RI `2111b18`, Q121 `1f159c5` and installed candidate
+`3e0fec2`. Q121 /96 `45817ef` owns the new depth replenishment
+witness and keeps the same packaged source and native artifact. The
+shared plan edits are disjoint. Verify the 31 guide operations, all
+40 V1.1 rows and A01–A16 against the current owning source and both
+retained distributions. Rebind the named historical regression
+controls to the three exact /95 rosters. Identify each module observed
+in the test processes and each source-only binding. RI-01/12 owns
+this read-side audit. Q121 owns native depth ingress and restoration.
+One worker, 384 MiB RSS, 120 seconds, up to 4 MiB retained and a 5 GiB
+reserve. Inventory zero scratch, rebuilds or new research runs.
+The three open original witnesses and final owner review keep their
+existing gates.
+[Installed /95](../docs/upgrades/ri/ri-full-closure-p12-installed-95.md) ·
+[Guide regressions](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+[Guide operations](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s09)
+
+<a id="ri-full-closure-p01-bindings-95"></a>
+**Phase 1 /95 source and regression binding exit.** The source and
+both exact wheels match 47 definitions in 29 modules. All 31 logical
+operations, 40 V1.1 rows and A01–A16 carry exact bindings. The three
+230-case rosters retest 12 named controls across 13 findings. The
+current A15 test definition matches the historical literal definition
+with a separately recorded newer file hash. WFO defaults remain
+bound to the endpoint and typed config. RI-01/12 own final linkage and
+the original producers retain A01, A04 and A06. The matrix verifies
+216 requirements, 97 receipts and 481 assertions, with both full
+gates and 29 signoffs open. Cleanup verifies 42 pins and zero scratch.
+Phase 2 metadata continuity can proceed under the existing approval.
+[Binding report](../docs/upgrades/ri/ri-full-closure-p01-bindings-95.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-95.json)
+
+<a id="ri-full-closure-p01-bindings-135"></a>
+**Phase 1 /135 exact guide rebind.** Steps 1–5 map all 31 guide
+operations, 40 V1.1 rows and A01–A16 to 47 definitions in 29
+modules on candidate `60efc360fb41`. All three artifact roles
+retain the 281-case roster. Four additional reader controls pass
+in each role, restoring the 12 distinct regressions across 13
+findings. Q121's direct wheel retains four A04 neighboring
+correction/receipt controls. The A01/A04/A06 originals, final
+`INT-02` and `V11-01`, and 29 signoffs remain open. Cleanup
+rehashes 65 paths, retains all verifier nonpasses and leaves zero
+scratch. Q121 owns execution. RI owns the guide binding and
+consumer controls. The Q121–RI plan preview remains clean.
+[Report](../docs/upgrades/ri/ri-full-closure-p01-bindings-135.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-135.json)
+
+<a id="ri-full-closure-p01-a01-fee-alias-witness-135"></a>
+**Phase 1 A01 fee witness.** Step 3 joins the exact OMA ISS41
+fee-alias test to its three passing roles and separately proves
+the recorded 4 bps fees on 64 Q121 fills across 32 historical
+synthetic accounts. The OMA test uses 100 notional and 5 bps. The
+Q121 fill notionals range 108.52–119.56. The combined original
+2,000-notional prepared route is still open with Q121, WFO and
+the original custodian. Cleanup rehashes 54 paths, with zero
+scratch and no new account execution.
+[A01 report](../docs/upgrades/ri/ri-full-closure-p01-a01-fee-alias-witness-135.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-a01-fee-alias-witness-135.json)
+
+<a id="ri-full-closure-p02"></a>
+#### Phase 2 — Original archive, data rights and inherited custody
+
+6. Consolidate owner requests for the account/observer, capture and maturity, resource and slot, Regime Lab, six pilot and custody originals. Bind the permitted manifest, role, cutoff and custodian for each received source.
+7. Recheck the retained 10 development account windows, 38 observer labels and 12 capture rows as exact starting scopes. Extend joins only on matching actor, request, result, clock and grant.
+8. Ground original economic and inventory requests by physical account, venue and reporting currency. Resolve the 250 USD fill and cutoff-24 packet with the producer, or record those exact missing facts.
+9. Reconcile the 15,991 inherited gap dispositions against the latest accepted Q121 chain. Verify any recovered V1 or workstation bytes by expected SHA-256 and record separately authorized custodian dispositions.
+10. Publish the archive eligibility inventory and missingness per claim. Separate reusable originals, read-only controls, exact pending owner requests and possible development experiments.
+
+**Exit.** Current role- and cutoff-bound originals are reproducible.
+Missing and changed originals retain custody status with correct owners.
+[Evidence and clocks guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
+[Prior custody](../docs/upgrades/ri/ri-native-capture-custody.md) ·
+[Owner evidence requests](../docs/upgrades/ri/ri-local-closure-p04-acceptance.md)
+
+**Phase 2 admission.** Start from RI `5df2e2f` and terminal Q121
+/69 with a pinned archive intake. Preserve the /68 imported and /69
+partial-cancel scopes as producer evidence. The parallel recorded-order
+integrity work owns its binding, transport and replay changes. RI owns
+clock-safe catalog and witness joins. Reopen authorized retained scope
+only. Compare exact held bytes and hashes, document blocked candidates
+and process the inherited manifest from artifact metadata inside the
+repository. Do not open independent outcomes or workstation files.
+Use one worker, 12 MiB incremental disk with 6 MiB retained, 1 GiB RSS,
+240 seconds per command and a 5 GiB reserve. Only the ignored attempt
+scratch is disposable. Preserve original reports, archive pins and logs.
+
+**Local exit recorded.** Steps 6–10 are `SCOPED_COMPLETE`. Verified
+the ten account windows, 38 observer labels, 12 exact capture rows,
+eight original resource books and six pilot seals. The original
+250 USD fill and raw cutoff-24 frontier still need their owners.
+The /69 custody chain retains all 15,991 dispositions. The matched
+slot gate stays `PLAN_ONLY`. Cleanup reverified 120 paths and zero
+scratch. Phase 3 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p02-originals.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-originals.json)
+
+**Phase 2 custody continuity admission on /81.** Continue steps 9–10
+on RI `3451403` and Q121 terminal `5769c1e`. Pin the previous Phase 2
+owner scans and verify the current publication chain against their
+exact expected SHA-256 values. Compare the /69 and /81 dispositions
+and inspect new layers for events that touch an original gap path.
+The in-flight imported product recovery work is owned by Q121.
+RI owns this metadata check. The shared plan hunks are disjoint.
+Use one worker, 1 GiB RSS, 240 seconds, up to 4 MiB retained output
+and a 5 GiB free reserve. Inventory zero scratch. Preserve the
+original scans, chain parents and failure receipts. Existing approval
+covers the retained metadata. Workstation and independent outcome
+reads need their own authority.
+[Evidence and clocks guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02)
+
+**Phase 2 custody continuity exit on /81.** The metadata check for
+steps 9–10 verified twelve successor layers and all 15,991 inherited
+expected hashes on Q121 `5769c1e`. No successor changes those entries.
+The historical scans record two different observed digests for one of
+the three changed workstation paths. The 15,988 missing and three changed
+paths still require exact originals or permitted signed dispositions
+from their custodians. No recovery, new original scope or independent
+access was recorded. Cleanup reverified the metadata pins with zero
+scratch. [Continuity report](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-81.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-81.json)
+
+**Phase 2 custody continuation admission on /82.** Continue steps
+9–10 on RI `7d70c15` and admitted Q121 `2badecb`. Join the exact
+/82 publication delta to the audited /81 parent. Check every
+added, changed and removed identity against the two sealed
+inherited-gap scans and verify the expected hashes through the
+canonical manifest reader. Q121's in-flight FX work is separate.
+Only the shared plan has disjoint working hunks. Use one worker,
+512 MiB RSS, 120 seconds, 4 MiB retained and a 5 GiB reserve.
+Inventory zero scratch. Workstation paths stay metadata-only.
+[Prior continuity audit](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-81.md)
+
+**Phase 2 custody continuation exit on /82.** The verified delta
+adds 234 paths and changes 17. It touches zero of the 15,991 known
+gap paths. All expected hashes match the current 536,333-path
+metadata index. The 15,988 missing and three changed paths stay
+open with their custodians. Cleanup reverified 12 metadata inputs
+with zero scratch and no external file or independent read.
+[Continuity report](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-82.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-82.json)
+
+**Phase 2 custody continuation admission on /83.** Continue steps
+9–10 on RI `17ad7de` and admitted Q121 `3de606c`. Anchor the /83
+terminal and delta to the exact /82 receipt. Read both original
+scans and verify every expected hash, observed disposition and
+previously disclosed observation difference. Verify that each new
+metadata path is genuinely new, each changed digest has the stated
+preimage and successor, and no event touches inherited gaps. Q121
+owns the imported FX and opening mark contracts. RI owns the
+custody projection and uses a disjoint shared-plan hunk. Existing
+authority covers metadata only. Use one worker, 512 MiB RSS, 120
+seconds and 4 MiB retained disk with a 5 GiB reserve. Inventory
+zero scratch and preserve both sealed scans and all receipts.
+[Evidence and clocks guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
+[Installed /83 receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-83.json)
+
+**Phase 2 admission extension on /84.** The Q121 terminal `0027bac`
+arrived before this checkout's custody exit. Use the same limits and
+inventory to repeat the metadata projection on its exact successor
+layer. Verify the /84 opening pin and committed source and result
+identities. Read the sealed original mark and margin comparison as
+producer evidence. Q121 owns the changed producer functions. RI's
+follow-up on the exact composed consumer remains at steps 56–58.
+
+**Phase 2 custody continuation exit through /84.** The /83 and /84
+layers add 343 paths, change 18 and remove zero. The exact preimage
+and successor checks cover 536,676 current metadata entries and all
+15,991 inherited gap hashes. Recovery and signed dispositions stay
+open with the custodians. The /84 sealed mark readback verifies four
+original rows across two margin modes plus ten committed file pins
+and the staged plan hunk. RI's installed rerun remains open. Cleanup
+reverified 24 inputs with zero scratch. No new financial execution
+or independent read was needed.
+[Custody and producer readback](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-84.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-84.json)
+
+**Phase 2 custody continuation exit on /85.** The successor adds
+217 paths, changes 20 and removes zero. The full metadata projection
+contains 536,893 paths. Both original scans still match all 15,991
+inherited expected hashes. There are zero recoveries or signed
+dispositions, and no external file was opened. The 15,988 missing
+and three changed paths stay with their custodians. Phase 12 retained
+and reverified the exact projection inputs and left zero scratch.
+[Custody and installed /85 report](../docs/upgrades/ri/ri-full-closure-p12-installed-85.md)
+
+**Phase 2 custody continuation exit on /86.** The exact successor
+adds 218 metadata paths, changes 15 and removes zero. All 15,991
+inherited hashes match the current 537,111-entry index. Custodians
+still own the 15,988 missing and three changed paths. The readback
+was metadata-only and retained zero recoveries or signed dispositions.
+[Custody and installed /86 report](../docs/upgrades/ri/ri-full-closure-p12-installed-86.md)
+
+**Phase 2 custody continuation exit on /87.** The exact successor
+adds 282 metadata paths, changes nine and removes zero. The current
+index contains 537,393 paths. Both original scans match all 15,991
+expected digests. The 15,988 missing and three changed paths remain
+with their custodians. Readback used zero external files, recoveries
+or signed dispositions.
+[Custody and installed /87 report](../docs/upgrades/ri/ri-full-closure-p12-installed-87.md)
+
+**Phase 2 custody continuation exit on /88.** The successor adds
+222 metadata paths, changes 12 and removes zero. The resulting index
+has 537,615 entries. Both original scans match all 15,991 expected
+digests. The 15,988 missing and three changed paths remain with the
+custodians. Readback opened zero external files and records zero
+recoveries and signed dispositions.
+[Custody and installed /88 report](../docs/upgrades/ri/ri-full-closure-p12-installed-88.md)
+
+**Phase 2 custody and recovery inventory admission through /96.**
+Continue steps 9–10 on RI `084d874` and Q121 `45817ef`. Anchor the
+current custody metadata to the audited /84 checkpoint and verify
+the exact successor chain through /96. Join the 15,991 expected
+digests from both inherited scans and identify candidate repository
+paths with those digests in the current metadata index. Report path
+identity, digest and original disposition without reading candidate
+payloads, workstation files or independent outcomes. Check the
+missing V1 guide name in repository Git history and compare named
+project guide blobs if found. A matching metadata digest, by itself,
+leaves owner verification and the signed disposition open. Q121
+owns publication metadata and RI owns the read-side inventory.
+The shared plan hunks are disjoint. One worker, 768 MiB RSS,
+180 seconds, up to 4 MiB retained and a 5 GiB reserve. Inventory
+zero scratch, installs, builds or financial runs.
+[Evidence and clocks guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
+[Prior /84 custody](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-84.md)
+
+<a id="ri-full-closure-p02-opportunity-grant-purpose"></a>
+**Phase 2 current opportunity grant purpose.** The documented
+public reader reuses the shared diagnostic-purpose check before
+rehash or payload access. Four synthetic controls reproduce and
+then refuse selection and independent-validation purposes on cold
+and warm calls under the same role, manifest and cutoff. A valid
+diagnostic report remains byte-identical on reuse, and invalid
+non-policy input retains its type error. The affected source
+roster passes 62 cases. No financial or holdout work occurred.
+Cleanup keeps the four red receipts and all eight input hashes.
+
+RI owns the diagnostic route. The checkpoint compared sealed
+Q121 /119 `9b72c21`, the /120 work in progress and OMA `7fcca19`.
+Their receipt and venue contracts have disjoint source scope.
+Recheck the four cases on both installed roles in Phase 12.
+Original evidence custody and RI-F admission remain open.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p02-opportunity-grant-purpose.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-opportunity-grant-purpose.json) ·
+[Evidence and clocks guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02)
+
+<a id="ri-full-closure-p02-custody-recovery-inventory-96"></a>
+**Phase 2 custody and recovery inventory exit through /96.** Eleven
+exact successor layers add 2,434 paths, change 141 digests and remove
+zero. The canonical current index has 539,110 entries and verifies
+all 15,991 expected gap hashes from the two owner scans. No event
+touches them and no expected digest has an alternate repository
+path in the current index. The missing V1 guide has no exact-name
+reachable Git revision or matching named guide blob. Custodians
+retain the 15,988 missing and three changed paths. The audit records
+zero recoveries, signed dispositions, external payload reads and
+independent looks. Cleanup reverified 47 metadata inputs with zero
+scratch. RI-12 can use the exact custody snapshot for step 58.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-96.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-96.json)
+
+<a id="ri-full-closure-p02-custody-recovery-inventory-102"></a>
+**Phase 2 custody and recovery inventory exit through /102.** Seven
+successor layers add 621 paths and change 59 digests, yielding the
+exact 539,731-entry index. All 15,991 inherited expected hashes
+and dispositions still match, and current repository metadata has
+zero alternate paths for the 15,927 distinct expected digests.
+Thirty-five metadata files were rehashed with zero scratch, new
+original reads or independent looks. Q121 owns the publication
+chain and its pending opportunity work. RI owns the metadata check.
+The original evidence and custodian dispositions stay open.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-102.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-102.json)
+
+<a id="ri-full-closure-p02-custody-recovery-inventory-103"></a>
+**Phase 2 custody and recovery inventory exit through /103.** One
+authenticated successor adds 103 paths, authorizes 18 digest changes
+and removes zero. The independent projection matches all 539,834
+indexed paths. All 15,991 inherited gaps retain their expected
+hashes and zero alternate repository paths are indexed for those
+hashes. RI rehashed 16 metadata inputs with zero scratch, payload
+reads or independent looks. Custodians own originals and signed
+dispositions. Q121 /104 arrived during the audit and has its own
+handoff gate.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-103.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-103.json)
+
+**Phase 2 custody and recovery inventory exit through /105.** Two
+authenticated successors from /103 add 171 paths, authorize 22 digest
+changes and remove zero. RI independently projects the exact 540,005
+entries. The 15,988 missing and three changed originals retain their
+expected hashes and dispositions. The index supplies zero alternate
+repository paths for the 15,927 distinct gap digests. Cleanup
+rehashed 19 metadata inputs with zero scratch, payload reads or
+independent looks. Custodians own original recovery and dispositions.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-105.json)
+
+**Phase 2 custody and recovery inventory exit through /106.**
+The /106 delta adds 142 paths, authorizes 14 digest changes and
+removes zero. The independent projection matches all 540,147 indexed
+entries. All 15,991 expected original hashes and dispositions stay
+intact. The full index supplies zero alternate paths for those
+digests. RI rehashed 16 metadata inputs with zero scratch, original
+payload reads or independent looks. Original recovery and signed
+disposition remain with the source and data custodians.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-106.json)
+
+**Phase 2 custody and recovery inventory exit through /107.** One
+authenticated successor adds 118 paths, authorizes 22 digest changes
+and removes zero. The independent projection matches all 540,265
+indexed entries. The 15,988 missing and three changed originals retain
+their expected hashes and dispositions. The index provides zero alternate
+paths for the 15,927 distinct expected gap hashes. RI rehashed 16
+metadata inputs with zero scratch, original payload reads or independent
+looks. Recovery and signed dispositions remain with the custodians.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-107.json)
+
+**Phase 2 custody and recovery inventory exit through /108.** The
+verified successor adds 125 paths, authorizes 17 digest changes and
+removes zero. All 540,390 indexed entries match the independent
+projection. No event touches the expected hashes of the 15,988
+missing and three changed originals. Zero alternate repository
+paths are indexed for those hashes. RI rehashed 16 metadata inputs
+with zero alias payload reads, independent looks or scratch.
+Custodians still own original recovery and signed dispositions.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-108.json)
+
+**Phase 2 custody and recovery inventory exit through /109.** The
+independent projection matches all 540,501 indexed entries and the
+successor's 111 added paths, 20 digest changes and zero removals.
+The same 15,988 missing and three changed originals keep their
+expected hashes. The repository index supplies zero alternate paths
+for those digests. RI rehashes 16 metadata pins with zero scratch,
+alias payload reads or independent looks. Custodians still own
+recovery and signed dispositions.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-109.json)
+
+**Phase 2 custody inventory exit through /110.** The projection
+matches 540,545 entries, 44 additions, nine changed digests and
+zero removals. It preserves 15,988 missing and three changed
+originals with zero alternate indexed paths for the expected
+hashes. RI rehashes 16 metadata pins with zero scratch or independent
+access. Custodians still own recovery and signed dispositions.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-110.json)
+
+**Phase 2 custody inventory exit through /111.** The authenticated
+layer adds 124 paths, changes 38 digests and removes zero entries.
+The 540,669-entry projection preserves all 15,988 missing and three
+changed originals. The index contains no alternate repository path
+for any of their 15,927 unique expected digests. RI verifies 16
+metadata pins with zero scratch, alias payload reads or independent
+access. Custodians still own recovery and signed dispositions.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-111.json)
+
+**Phase 2 custody inventory exit through /112.** The new layer
+adds 110 entries, changes 13 and removes zero. The 540,779-entry
+projection preserves all 15,988 missing and three changed
+originals. None of the 15,927 exact expected digests has an alternate
+repository path in this index. Sixteen metadata pins reverify with
+zero scratch, alias payload reads or independent access. The
+custodians still own restoration or signed dispositions.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-112.json)
+
+**Phase 2 custody inventory exit through /113.** The authenticated
+layer adds 142 entries, changes 14 and removes zero. The 540,921-entry
+projection keeps the expected digests of all 15,988 missing and three
+changed originals. None of the 15,927 distinct expected digests has
+an alternate repository path in the index. The archive custodians
+still own exact recovery and signed dispositions. RI reads zero
+external files, alias payloads and independent outcomes. Sixteen
+metadata pins reverify with zero scratch.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-113.json)
+
+**Phase 2 custody inventory exit through /114.** The batch layer
+adds 121 entries, changes 30 and removes zero. The 541,042-entry
+projection preserves all 15,988 missing and three changed
+originals. No alternate repository path in this index matches
+any of the 15,927 distinct expected digests. Sixteen metadata
+pins reverify with zero scratch. Exact recovery and signed
+dispositions stay with the archive custodians.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-114.json)
+
+**Phase 2 custody inventory exit through /115.** The explicit
+expiry layer adds 117 entries, changes 22 and removes zero. The
+541,159-entry index preserves all 15,988 missing and three changed
+originals. There is no registered alternate path for any of the
+15,927 distinct expected digests in this metadata projection.
+Sixteen pins reverify with zero scratch or original payload reads.
+Archive custodians retain original recovery and disposition.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-115.json)
+
+**Phase 2 custody inventory exit through /116.** The grouped
+claim layer adds 122 metadata entries, changes 23 and removes zero.
+The 541,281-entry projection preserves all 15,988 missing and
+three changed originals. None of the 15,927 distinct expected
+digests has an alternate path in the admitted index. Sixteen
+metadata pins reverify with zero scratch, alias payload reads
+or independent outcome access. Archive custodians own recovery
+or signed disposition. Phase 12 consumes this pinned projection.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-116.json)
+
+**Phase 2 custody inventory exit through /117.** Exact successor
+metadata adds 73 paths, changes seven and removes zero. The
+541,354-path projection retains 15,988 missing and three changed
+originals. None of the 15,927 distinct expected digests has a
+registered alternate in the admitted index. Sixteen hashes
+reverify. Archive custodians own recovery or signed disposition.
+The verification uses zero scratch, original payload or holdout reads.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-117.json)
+
+<a id="ri-full-closure-p03"></a>
+#### Phase 3 — RI-02/03 clocks, providers and forecast qualification
+
+11. Extend route-specific clock and feature authority across requested trade, valuation, event and state feeds. Verify observed versus carried samples, revisions, stale delivery and warm/cold prefix mutation.
+12. Qualify transparent and multi-axis tapes with reviewed vintage and sparse, unknown, expiry, age and episode handling. Certify batch, chunk and resume only for providers with a state contract.
+13. Resolve TAG-08 through the existing provider capability contract. Where an HMM/filter path is enabled, verify past fit, filtered emissions and refusal of smoothing, future-fit and unavailable checkpoints with an independent fixture. Otherwise verify the explicit disabled capability and record its disposition.
+14. Resolve TAG-10 using registered matured observable targets, time-safe Brier and log loss, persistence and support. Preserve the forecast population and reject latent self-label validation.
+15. Verify provider capability discovery, transitive access, model/source/role cache behavior and explicit fallback on public routes, with a receipt linking state to the consumer claim.
+
+**Exit.** Public provider claims and disabled paths have original or
+independent conformance evidence at the declared clock and capability.
+[Regime provider guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s03) ·
+[Forward guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07)
+
+**Phase 3 admission.** Start on RI `c9730d6` and Q121 terminal /69
+`0f36ee6`. Q121 owns order-integrity and actor clock changes. RI
+uses existing Quick, axis, namespace, evidence catalog and public
+research report owners. Qualify fresh versus carried observations,
+trade/valuation delivery and stale or late state publications.
+Record stateful resume only for the existing consecutive-confirmation
+tuple. The optional HMM/filter adapter is disabled in this scope.
+Add an explicit development forecast audit using separately registered
+observable target and forecast sources, a fixed horizon, a persistence
+baseline, literal Brier and finite log-loss checks, and a held-back
+prefix mutation. Keep no-forecast workflows compatible. Verify affected
+source and one exact offline installed candidate now. Both formats
+requalify as part of final Phase 12. One worker, 96 MiB incremental
+with 12 MiB retained, 1 GiB RSS, 240 seconds per command and a 5 GiB
+reserve. The isolated attempt scratch inventory includes Git objects and
+index, integrated source and build metadata, pack restore objects,
+fresh wheel installation and test, bytecode and cache scratch.
+[Provider and forecast guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s03)
+
+Q121 terminal /70 `55e0595` landed while the /69 test lane ran.
+The owner adds the recorded-order price and reduce-only integrity
+capability in Rust transport/binding and the shared Python replay
+admission. This changes the terminal core/native tuple. After retaining
+and retiring the first consumer, compose /70 first and rerun the same
+source and offline installed cases on a fresh candidate. Authenticate
+the owner artifact and archived verdicts by hash. Use the first lane's
+observed allocation to admit a 64 MiB serial revalidation ceiling,
+including 12 MiB for retained files, with the same free-space reserve.
+
+**Local exit recorded.** Steps 11–15 are `SCOPED_COMPLETE` on candidate
+`fb88cfe`, with 85 matching cases on each of source and its fresh
+offline direct wheel. The same roster passed on /69 before the tail
+landed. `TAG-10` has scoped observable development evidence.
+`TAG-08` records an explicit optional adapter disable. The matrix has
+207 scoped and nine unestablished rows. Wider producer and forecast
+populations, the legacy response status and intake budget work, and
+final release checks remain open with their owners. Phase 4 has advance
+approval. [Phase report](../docs/upgrades/ri/ri-full-closure-p03-providers.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p03-providers.json)
+
+**Phase 3 percentile budget admission on Q121 /95.** Continue steps
+12 and 15 and the related Phase 9 step 41 on RI `2600fa6`. The
+percentile preflight counts dense potential pairs before checking
+effective gaps, missing values or earlier delivery, so sparse tapes
+can be refused below their actual output limit. Reproduce at the
+public provider with synthetic authorized inputs. Count actual
+prior references before retaining them and preserve the exact final
+combined tape/audit byte cap, ranks, statuses, source identities and
+ordering. Compare sparse, missing, late and dense inputs and the
+existing provider and clock roster. RI owns the provider, Q121 /95
+owns native ingress, and the current /96 owner qualification keeps
+the same packaged code. Shared plan changes are disjoint. Use one
+worker, 768 MiB RSS, 180 seconds per command, 16 MiB incremental disk
+including 4 MiB retained, and a 5 GiB reserve for the source lane.
+Inventory only this attempt's ignored pytest and runtime cache
+scratch. Retain exact source, logs, regression oracles and cleanup.
+The offline distribution recheck belongs to Phase 12.
+[Provider guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s03) ·
+[Workload guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10)
+
+<a id="ri-full-closure-p03-percentile-budget-95"></a>
+**Phase 3 percentile budget source exit.** Reproduced three false
+refusals for sparse, missing and delayed score histories. The updated
+provider charges actual earlier-delivered references before retention
+and verifies exact combined output bytes at seal. The four literal
+profiles preserve each audit and tape hash and every history reference.
+The 57-case source roster passes, including exact-cap success, one-byte
+refusal and a dense early guard. Cleanup verified 26 retained pins and
+left zero scratch. Steps 12 and 15 and the related step 41 gain scoped
+evidence. Phase 12 owns the two installed reruns. Broader current
+provider populations and retention-memory qualification remain open.
+[Source report](../docs/upgrades/ri/ri-full-closure-p03-percentile-budget-95.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p03-percentile-budget-95.json)
+
+<a id="ri-full-closure-p03-namespace-identity-work-121"></a>
+**Phase 3 and Phase 9 retained namespace identity work.** Steps
+12, 15, 41 and 45 reuse the exact tape and mapping digests already
+bound to each recording's witness. The public namespace review needs
+two full seals for two recordings. The 512-observation control formerly
+needed 514. Both versions produce the same 359,900-byte report and
+1,026 dependency identities. Current grant and mapping checks remain
+active, including refusal of an ungranted transitive dependency.
+All 48 source cases pass. The first scratch setup errors remain in
+custody. Cleanup verifies 18 pins and leaves zero scratch. This adds
+scoped TAG-07, V12-29 and V12-59 proof. Phase 12 owns installed
+readback, and broader provider profiles and grant scaling remain open.
+[Report](../docs/upgrades/ri/ri-full-closure-p03-namespace-identity-work-121.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p03-namespace-identity-work-121.json)
+
+<a id="ri-full-closure-p03-confirmation-checkpoint-bound-127"></a>
+**Phase 3 confirmation checkpoint byte admission on /127.** Steps
+12 and 15, and Phase 9 steps 41 and 45, cap serialized fields before
+validating a complete immutable checkpoint. The original empty and
+2,048-observation payloads match byte for byte and cold resume
+reconstructs the same tape. At the 64 KiB cap, the source now converts
+89 emissions, down from 2,048, and reduces traced peak allocation from
+10,829,562 to 291,666 bytes. The accepted large trace takes 1.23 s
+versus 1.09 s. All 60 source cases pass. Cleanup verifies 32 hashes
+and leaves zero scratch. Exact installed and wider live-provider
+gates remain open.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p03-confirmation-checkpoint-bound-127.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p03-confirmation-checkpoint-bound-127.json)
+
+<a id="ri-full-closure-p04"></a>
+#### Phase 4 — RI-04 canonical economics, flow and FX
+
+16. Build a permitted source/profile matrix for native and reporting currency, marks, cash flows, fee, carry, entitlement, historical FX, expiry, recognition and settlement.
+17. Resolve MET-02 using exact split-at-flow TWR, deposits and withdrawals, fresh and stale FX, and explicit approximation or blocked output when pre/post-flow marks or FX authority are unavailable.
+18. Verify hard, soft and unknown state contributions, support and terminal-loss retention across all eligible five performance views. Reuse the canonical account and valuation owners.
+19. Extend eligible event, entry and episode scopes, funding/fixing attribution and post-terminal recapitalization checks. Verify no double-counting of recognition and cash settlement.
+20. Compare public Quick, Research and APF economics for the same declared profile. Reconcile source-owned values, report parity and unsupported combinations with literal oracles and adverse cases.
+
+**Exit.** Per-profile clock, currency, monetary and TWR evidence maps
+exactly to each permitted output and limitation.
+[Economic metrics guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s04) ·
+[Authority and acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#v12-acceptance)
+
+**Phase 4 admission.** Start on RI `668cd34` and Q121 /70
+`55e0595`. The Q121 checkpoint-replay continuation currently touches
+recorded-order Rust state and serialization. Q121 owns native recognition,
+settlement, FX and action clocks. RI uses the canonical APF return panel
+and reporting unitization owner. Verify a single same-account path with
+external deposits, withdrawals, historical FX and terminal loss, including
+stale, late and conflicting fixes and missing flow marks. Preserve the
+distinction between an unavailable fix and conflicting same-clock
+revisions. Compare canonical, Quick and dossier values and declared output
+scopes. Include support, event/entry attribution, native funding receipts
+and post-terminal recapitalization. This phase uses retained authority
+readbacks and local oracles. One worker, 40 MiB total incremental space
+including 8 MiB retained, 1 GiB RSS, 240 seconds per command and a 5 GiB
+reserve. Scratch is limited to the isolated Git index and object store,
+source slice, pack restore, test base and temporary caches. Phase 12 owns
+final installed-format and native qualification.
+
+The initial source suite passed 246 cases, with two native cases stopped
+by the stale default tooling pair and one capture case skipped. Retain
+that JUnit and log. Use a fresh target for the exact Q121 /70 native
+artifact and rerun the economics roster. The capture case belongs to
+Phase 6. This correction admits a 64 MiB serial peak including 8 MiB
+retained and one native installation. The 5 GiB reserve, one worker,
+RSS and timeout are unchanged.
+
+**Local exit recorded.** Steps 16–20 are `SCOPED_COMPLETE` on candidate
+`820315d` with 248 cases on composed source and the exact Q121 /70
+native wheel. `MET-02` is scoped for the combined external flow and FX
+account. Conflicting revisions are reported separately from missing or
+stale FX. The public Research cost route still needs the applicable
+single-currency producer profile. Wider soft, selected-interval
+presentation and actual paired counterfactual gates remain open.
+The matrix has 208 scoped and eight unestablished rows. Phase 5 has
+advance approval. [Phase report](../docs/upgrades/ri/ri-full-closure-p04-economics.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p04-economics.json)
+
+**Phase 4 selected-interval growth admission.** Continue steps
+18 and 20 and MET-03 on RI `44691e9` and Q121 /96 `45817ef`.
+Expose guide §4.2 C as an explicit Quick output through the existing
+preflight, canonical APF panel and dossier. Sum canonical log returns
+on the original opening labels, keep `UNKNOWN`, and prevent
+cross-segment stitching, missing-period compounding and policy claims.
+Use the literal +10%, −20%, +10% account, terminal loss, stale FX
+and independent recapitalization controls. Verify structured output,
+folder/CLI export, retained IDs, and unchanged unrequested default
+artifacts. RI-04/11 owns this descriptive view. Q121 owns the
+in-flight `collect_action_receipts` V6 path, which is disjoint in
+source and only shares the existing canonical outcome boundary.
+Use one worker, 768 MiB RSS, 180 seconds per command, 20 MiB
+incremental disk including 4 MiB retained, and a 5 GiB reserve.
+Inventory only this attempt's pytest, export and runtime caches.
+Keep logs, literal results, fixture hashes and cleanup. Phase 12
+owns the affected offline consumers.
+[Selected-interval growth guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#c-maskedlink-contribution-not-actual-path) ·
+[Prior economics](../docs/upgrades/ri/ri-full-closure-p04-economics.md)
+
+<a id="ri-full-closure-p04-selected-growth-96"></a>
+**Phase 4 selected-interval growth source exit.** The public Quick
+output uses canonical log returns by opening label and independent
+capital segment. The literal oracle returns A +21%, B −20%, account
+−3.2% and original drawdown 20%. Unknown labels, terminal loss,
+stale FX and recapitalization preserve their own populations and
+statuses. The 94-case roster covers folder, export and CLI. Three
+unrequested baseline reports preserve their exact bytes. Cleanup
+reverified 42 inputs with zero scratch. The matrix verifies 216
+rows, 99 evidence receipts and 510 assertions. The Q121 direct
+action terminal `049f39e` landed after the source check. Its
+receipt binding and installed qualification follow in Phase 12.
+The broader producer, soft and policy evidence gates stay open.
+[Source report](../docs/upgrades/ri/ri-full-closure-p04-selected-growth-96.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p04-selected-growth-96.json)
+
+<a id="ri-full-closure-p04-investment-boundary-domain-121"></a>
+**Phase 4 investment boundary numeric-domain exit.** Steps 17–20
+block overflow and positive underflow in the canonical unit value of
+a finite funding boundary. Public Quick and its APF panel retain
+physical NAV and the earlier valid investment prefix. Three red
+controls reproduce two report failures and one incorrectly exact
+interval. The corrected source passes 144 cases. The frozen Q121
+working-tree inventory failure is kept, with that unrelated inventory
+assertion deselected for the RI rerun. The extreme deficit still has
+a separate physical drawdown numeric warning. Cleanup verifies 12
+pins and leaves zero scratch. The shared reporting owner supplies these
+checks to RI and the installed Phase 12 rerun. Producer and OMA paths
+are disjoint. Original and wider profile gates retain their status.
+
+The parallel checkpoint finds working Q121 `/122` and OMA STP overlap
+in the Rust `OrderActionV1` enum and the Python order bundle contract.
+The three-way check finds a hunk in each type path. Q121 owns recorded
+working-order serialization, scheduled events and reservation restoration.
+OMA owns the opt-in synthetic STP policy. Stage the sealed Q121 version
+first and compare action discriminants and retained checkpoints before
+applying the STP type delta. Re-run predecessor refusal, exact working
+reservation and default-off STP controls on the approved shared tuple.
+RI owns unitization and the affected installed consumer proof.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p04-investment-boundary-domain-121.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p04-investment-boundary-domain-121.json)
+
+<a id="ri-full-closure-p04-terminal-simple-domain-122"></a>
+**Phase 4 terminal return numeric-domain exit.** Steps 17–20
+preserve actual deficit and insolvency clocks when a finite
+terminal valuation has an unrepresentable simple return. The common
+unitizer makes this field unavailable with UNITIZATION_NUMERIC_OVERFLOW.
+The financial WFO consumer keeps its BANKRUPT sample and valid
+prefix. Later samples remain censored. A full redemption with
+positive NAV keeps the independently representable log return.
+
+The same synthetic controls fail three times before the correction.
+The source roster passes 347 cases, including Quick/APF,
+financial WFO and its policy and meta consumers. One existing
+Quick physical drawdown warning remains. Cleanup rechecks 25
+hashes and leaves zero scratch. Q121 `fd80034` owns the native
+observations and RI owns unitization and reader conformance.
+The parallel check shows no source edit in the scorer or unitizer
+by Q121 or OMA. Phase 12 owns the installed check on the exact
+composed tuple. Wider account and original evidence remain open.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p04-terminal-simple-domain-122.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p04-terminal-simple-domain-122.json)
+
+<a id="ri-full-closure-p04-redemption-scope-122"></a>
+**Phase 4 full withdrawal scope exit.** Steps 17–20 apply the
+existing unitizer terminal reasons to the financial WFO consumer.
+Exact full withdrawal has a CENSORED scope. Overdrawn capital has an
+INVALID scope. Both keep the measured prefix and physical observations
+and have no full-horizon score. A deficit from an attached fee at the
+same capital event keeps the bankruptcy clock.
+
+Four failure controls and one valid fee control precede the fix. The
+352-case source regression passes. The separate Quick physical drawdown
+warning remains. Cleanup rechecks 26 hashes and leaves zero scratch.
+Q121 /122 owns original observations, RI owns reader disposition and
+Phase 12 owns installed verification. The parallel review finds no
+other worktree editing the scorer or its fixture. Original producer
+profile and independent evidence gates retain their status.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p04-redemption-scope-122.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p04-redemption-scope-122.json)
+
+<a id="ri-full-closure-p05"></a>
+#### Phase 5 — RI-05 mechanism, observer and transition economics
+
+21. Join producer-owned opportunities, attempts, orders, physical lots and actual exposures to matched owner/observer and cutoff. Preserve missing origin, competing event and terminal populations.
+22. Resolve V11-16 on a true fill-linked grid/layer and net-position witness, with native margin, stale extrema, support and effective availability. Preserve the blocked verdict if the required source is absent.
+23. Resolve V11-17 with registered transition, confirmation, decision, activation, fill and cash clocks. Compare actual costs with separately scoped modeled shortfall, retaining causal pre-confirmation refusals.
+24. Verify opportunity and campaign attribution, price versus cash recovery, quote to cash feasibility, and stage divergence on the same original contracts. Keep partial, pending and protected actions visible.
+25. Verify public output-to-hypothesis and failure-episode delivery with authoritative rows, uncertainty, limitations and a defensible fallback for sparse, unknown or ineligible populations.
+
+**Exit.** Claims are traceable through native and observer facts without
+expanding execution or original evidence scope.
+[Mechanism and transitions guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05) ·
+[Source-to-verdict guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12)
+
+**Phase 5 admission.** Start on RI `8096833` and the latest
+eligible Q121 terminal, currently /70 `55e0595`. Q121 owns recorded
+order and checkpoint evidence. RI uses the existing mechanism,
+opportunity and transition readers. Reopen the approved account and
+observer joins and verify the separately scoped DCA and native risk
+witnesses. A wider grid claim needs the same physical account, layer
+and fill linkage, margin profile and mark availability. Add an opt-in
+read of a separately sealed pre-event modeled shortfall for the same
+registered transition, window, economics basis and currency. Keep actual
+recognized fee and carry components, modeled amounts and any supported
+matched difference distinct. Preserve existing output bytes without
+the option. Verify transition and risk provenance, unmatched scopes,
+late evidence, partial and censored cohorts and dossier abstention.
+Use one worker, 64 MiB total incremental storage including 8 MiB
+retained, 1 GiB RSS, 240 seconds per command and a 5 GiB reserve. Admit
+only isolated Git, source, pack and test scratch and one fresh install
+of the exact native owner wheel, measured at 27,361,321 expanded bytes.
+This phase reads authorized originals and runs existing synthetic native
+integration and independent diagnostic controls.
+
+**Local exit recorded.** Steps 21–25 have scoped dispositions on
+candidate `665948c` with 52 cases on source and the exact /70 native
+wheel. The historical transition dossier cold-reads identically.
+`V11-17` has scoped evidence for actual recognized fee/carry and a
+separate supported pre-event modeled amount. `V11-16` remains blocked
+on a joint grid inventory and native margin source. The matrix records
+209 scoped and seven unestablished rows. Phase 6 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p05-mechanism.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p05-mechanism.json)
+
+**Phase 5 late-cancel chronology admission.** Steps 21 and 24
+and V12-33 exercise the existing opportunity reader on branch
+`deb2691` with sealed Q121 /114 as the known producer checkpoint.
+The reader applies events in availability order. Verify the same
+effective fill/cancel ordering whether the cancel arrives first or
+last, including the exact clock boundary. Preserve a pre-cancel
+fill when its availability is later and deduplicate identical
+events. Refuse conflicting second cancels rather than silently
+replacing the schedule. The public API and output fields retain
+their existing formats. Q121 owns the separate in-flight product
+expiry and OMA owns its separate venue execution binding.
+Use one worker, 90 seconds per role, 512 MiB RSS, 32 MiB scratch,
+2 MiB retained and a 5 GiB reserve. Inventory pytest and its caches
+in the private tmpfs only. Preserve preimage and candidate logs,
+fixtures, source and exact packages. No new execution, native
+session, original access or holdout work.
+[Opportunity lifecycle guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05)
+
+**Phase 5 late-cancel chronology source exit.** Three preimage
+cases fail on late knowledge of contradictory cancels and a distinct
+second cancel. The current opportunity reader checks the latest
+economic fill time per child and refuses a contradiction in either
+availability order. It preserves valid earlier fills learned after
+cancel, exact event retry, existing output and access gates. The
+33 opportunity, Quick dossier and publication cases pass. An initial
+stale CLI-child-origin failure remains recorded. Cleanup reverifies
+the evidence and recovers 1,581,056 tmpfs bytes with zero scratch.
+Q121 owns actual execution. Original slot, grid and observer gates
+remain separate from the qualified V12-33 reader boundary.
+[Report](../docs/upgrades/ri/ri-opportunity-cancel-ordering-114.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-opportunity-cancel-ordering-114.json)
+
+**Phase 5 completion-clock admission.** Steps 21 and 24 and
+`V12-36` qualify the existing opportunity reader on RI `8006f38`.
+Check both receipt orders and reject a `COMPLETE` claim that needs
+a fill after the terminal economic clock. Preserve exact-clock
+completion, cutoff-aware receipts, registered by-deadline ratios
+and the separate later protective unwind facts. Use one worker,
+90 seconds per role, 512 MiB RSS, 32 MiB scratch, 2 MiB retained
+and a 5 GiB reserve. Inventory only the private pytest and cache
+roots. Preserve original source, fixtures and both attempt logs.
+Q121 /115 remains the producer; /116 is in flight. OMA owns its
+separate venue rules. Zero financial, native or holdout work.
+[Opportunity maturity guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05)
+
+**Phase 5 completion-clock source exit.** Two preimage cases
+reproduce a declared `COMPLETE` event whose last required primary
+fill happened later, under both receipt orders. The corrected reader
+requires the registered leg ratios at the claim's economic clock
+and by expiry. Same-clock completion, cutoffs and separate
+protective unwind facts remain observable. All 36 source cases
+pass. Cleanup recovers 1,671,168 measured tmpfs bytes, leaving
+zero scratch, financial executions or holdout looks. `V12-36`
+has scoped reader evidence. Native observer, original slot and
+grid evidence remain with their owners. Recheck the installed
+boundary on Q121 /116 `0f3b018`.
+[Report](../docs/upgrades/ri/ri-opportunity-completion-clock-115.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-opportunity-completion-clock-115.json)
+
+<a id="ri-full-closure-p05-oma-working-gtc-rule-transition-readback-135"></a>
+**Phase 5 OMA working-order definition readback.** Steps 21 and 24
+verify eight previously sealed modeled cutoffs on exact OMA source
+and two wheels. The three original lots keep definition 1. The four
+remaining lots release 400 quote counts at rule availability 20 s,
+with cancel receipt at 22 s. The future-rule mutation preserves the
+earlier observations. The scoped result binds 289 imports per role
+and the native ELF. OMA owns the modeled rule; Q121 owns the order
+and restore contract. Dated venue authority, original RI-05
+account/observer and V11-16 stay open. Cleanup reverified 328 inputs
+and left zero scratch.
+[Scope and check](../docs/upgrades/ri/ri-full-closure-p05-oma-working-gtc-rule-transition-readback-135.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p05-oma-working-gtc-rule-transition-readback-135.json)
+
+<a id="ri-full-closure-p06"></a>
+#### Phase 6 — RI-06/07/08 geometry, chronology and actual policy evidence
+
+26. Extend exact capture-to-trial mapping for eligible producer tuples, with typed IDs, candidate/schema/objective fingerprints, original outcomes, prune/failure reasons and matched register.
+27. Qualify additional fixed-bank geometry, objective channels, parameter transfer and local probes, retaining common support, distinct reset/continuous paths and explicit abstention.
+28. Define and verify a versioned multi-block chronological comparison with maturity, embargo, common-capital controls, predeclared candidates and all-origin outcomes. Measure fixed-fit and procedure-level refit uncertainty separately.
+29. Reuse original Mode 4/5 decisions and qualify eligible full-horizon reactive policy evidence with actual activation, pending orders, liabilities, fills, cancellations and inherited account state. Register missing comparisons for Phase 8.
+30. Verify default Mode 1/4/5 objective, selection, RNG and retention parity and opt-in capability, route and unsupported decisions. Keep evidence claims bounded to producer and schedule.
+
+**Exit.** Matched chronological development and policy conclusions
+use authorized original evidence or carry an exact owner gate.
+[Parameter geometry](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s06) ·
+[Forward and Mode 4/5 integration](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07)
+
+**Phase 6 admission.** Start on RI `f6a8769` and Q121 /70
+`55e0595` or its next eligible terminal. Q121 owns the recorded-order
+state and checkpoint changes. WFO owns study schedules, capture and
+sampler state. RI owns the read-only capture, geometry and selection
+diagnostics. Use a versioned cross-fit contract under the existing
+Research route with ordered nonoverlapping outer blocks, exact capital
+and calendar identity, full registered outcomes, explicit embargo and
+availability, and frozen tie and fallback rules. Compare paired
+registered market-block removal with selections held fixed and with
+training-only choices reselected. Report the two sensitivity ranges
+with full support, failed deletions and assumptions. Verify missing,
+terminal, premature and future-mutation cases, the earlier v1 contract,
+and current Mode 1/4/5 and geometry coverage. Keep widespread optimizer
+or execution studies at their existing approval boundaries. Q121 /71
+`6a9eeff` landed before staging and is the admitted terminal. Its
+restored fill constraint validation changes the shared native transport
+and backend adapter. Authenticate its owner artifacts and rerun affected
+diagnostic readers on the source-first composition. One worker and
+48 MiB peak includes 8 MiB retained. Retain a 5 GiB reserve, 1 GiB RSS
+ceiling and 240 seconds per command. Scratch is the isolated Git index
+and objects, source, pack restore and pytest/cache base. This lane uses
+the cold owner receipt for exact native authority and performs no new
+target-scoring or registered execution workloads.
+
+**Local exit recorded.** Steps 26–30 have scoped dispositions. Exact
+source candidate `6d7b54b` passes 151 cases on Q121 /71. The study
+register preserves 12 capture joins, eight Mode 5 trials, ten original
+Mode 4 windows and 38 original observer labels. The three-block
+cross-fit has a signed full-origin gap of −1/6, a fixed-fit sensitivity
+range of [−0.25, 0] and a reselected range of [−0.25, 0.21875]. The
+prior response reader now preserves label status before maturity.
+Full reactive policy evidence and original multi-block statistical
+qualification remain open. Phase 7 has advance approval.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p06-crossfit.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p06-crossfit.json)
+
+**Phase 6 registered chronological calibration admission.** Step 28
+and `V12-18`, `V12-19`, `V12-20` cover the existing Research reader
+on exact /114 `db48aaa`. Freeze the paired 12-market generator,
+128 seed identities, null, weak, strong and dominant cells, full
+oracle, thresholds and three-role budget before the first outcome.
+Run the public retained-outcome route for every registered path,
+with an independent integer/fraction oracle and exhaustive null
+enumeration for the fixed synthetic model. Hold original market,
+policy, WFO and independent outcome gates at their recorded scope.
+RI owns test and diagnostics. Q121 owns the in-flight product
+expiry and action-receipt changes. OMA owns its separate cash-spot
+binding. The scopes meet at public execution and research contracts
+and have disjoint changed code. Use one worker, a 5 GiB reserve,
+64 MiB private staging, 2 MiB retained, 768 MiB RSS and 180 seconds
+per role. Only disposable installs, tests, caches and fixtures
+staged in the private tmpfs can be retired. Preserve logs, wheels,
+registration, oracles and cleanup receipts. The local diagnostic
+never dispatches accounts, native work, replays or independent looks.
+[Frozen registration](../docs/upgrades/ri/ri-crossfit-calibration-registration.json) ·
+[Cross-fit guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s06)
+
+**Phase 6 registered chronological calibration exit on /114.**
+The generator, seeds and decision rule were committed at
+`3a587e1` before any outcomes. Exact candidate `db48aaa` passes
+512 synthetic paths and the independent 4,096-vector null
+enumeration in each of source and both installed wheel roles.
+All original decisions, fixed-fit and reselected deletion
+estimates match the independent fractional reference. The
+registered rule selects 2/128 null, 29/128 weak and 128/128
+strong paths. The exhaustive null reference selects 102/4,096.
+An added dominant candidate gives zero in every full and deletion
+fit. The report streams match between all three roles.
+
+The source checks passed before an output-parser failure. Both
+installed roles and the final source adoption preserve the
+original outcome and JUnit. Cleanup confirms 31 protected hashes,
+34,795,520 measured tmpfs bytes in the continuation and zero
+scratch. RI ran zero accounts, optimizer asks or independent
+looks. This qualifies the declared finite synthetic V12-18,
+V12-19 and V12-20 controls. Wider source-backed refit, actual
+policy evidence and independent review stay open.
+[Calibration report](../docs/upgrades/ri/ri-crossfit-calibration-114.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-crossfit-calibration-114.json)
+
+<a id="ri-full-closure-p06-crossfit-finite-domain-124"></a>
+**Phase 6 cross-fit finite numeric domain.** Step 28 now retains the
+signed comparison when the intermediate training or paired total exceeds
+floating-point range. Exact fallback preserves frozen bank order and
+finite paired means. An unrepresentable single-origin gap raises a typed
+evidence error. Four preimage failures and 83 green source cases verify
+the change, including both deletion ranges, two exact prior report bytes
+and the unchanged calibration streams. RI owns installed requalification.
+The Q121 /124 producer, original traces and broader workload gates retain
+their separately qualified scopes. No financial replay or holdout.
+[Source report](../docs/upgrades/ri/ri-full-closure-p06-crossfit-finite-domain-124.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p06-crossfit-finite-domain-124.json)
+
+<a id="ri-full-closure-p07"></a>
+#### Phase 7 — RI-09/10 APF resources, slots and route qualification
+
+31. Bind the APF size and risk surface to original capital, collateral, venue, hierarchy, valuation and availability authority across required profiles.
+32. Resolve APX-08 with a matched low-correlation and shared-resource case, a verified warning on authorized collateral/venue evidence, explicit missing policy and invariant score/capital.
+33. Resolve ALC-05 using original campaign and order authority for rejected, missed and expired entries, reservation, partial fill, release and protections. Verify that an expired standalone position cannot enter mid-campaign.
+34. Resolve INT-09 through the existing public multi-timeframe route and capability surface across admitted order, portfolio, arb and option profiles. Retain supported-tuple receipts and explicit guards for unsupported tuples.
+35. Reconcile the original matched slot-policy result on common capital, profile, horizon and opportunity roster, or retain `PLAN_ONLY` with an exact pair registration and owner prerequisite.
+
+**Exit.** Resource and executable policy claims are backed by producer
+facts. Unavailable shared-account profiles retain explicit gates.
+[APF and allocation guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08) ·
+[Existing slot gate](#ri-next-p08-slots)
+
+**Phase 7 admission.** Start on RI `5a3e4dd` and the eligible Q121
+/71 terminal `6a9eeff`. Q121 owns physical resources, campaign actions,
+multi-timeframe execution and any imported lifecycle changes. RI uses
+the existing APF cohort audit and the retained Q121 repositories of
+native facts. Add an opt-in read of a separately authorized resource
+record bound to the exact baseline, candidate, supported horizon, capital
+and account revisions. Verify shared venue and collateral under low
+return correlation, explicit missing coverage, unauthorized sources and
+unchanged economic results and score. Reopen the exact slot and public
+route receipts. A matching replay needs its registered original owner
+and independent admission. One worker, 44 MiB incremental including
+8 MiB retained, 1 GiB RSS, 240 seconds and a 5 GiB free reserve. Admit
+only isolated Git, source, pack restore, pytest and cache scratch.
+
+**Local exit recorded.** Steps 31–35 have scoped dispositions on
+candidate `dc3f32a` with 99 affected source cases on /71.
+`APX-08` has a low-correlation shared-venue and collateral control
+with exact numerical and capital parity. Existing independently scoped
+expiry and reserve evidence is retained. `ALC-05` and `INT-09` retain
+their owner evidence gates. Eight original slot books have common
+opening cash and incompatible mandates; RI-10 stays `PLAN_ONLY`.
+Coverage is 210 scoped and six unestablished rows. Phase 8 has advance
+approval for intake and run registrations. Q121 /72 landed after testing
+and changes the imported action history producer. It goes first in the
+next integrated admission. [Phase report](../docs/upgrades/ri/ri-full-closure-p07-resources.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p07-resources.json)
+
+<a id="ri-full-closure-p08"></a>
+#### Phase 8 — Targeted development replay or optimizer admission
+
+36. Select only unresolved development questions that require new work after archive review. Define the exact control/challenger pair, account, role, data, cost, cutoff, horizon, metric, risk, budget and full retained outputs.
+37. Verify supported public routes, holdout separation, original owner, policy revision, causal timing and reporting authority. Record an individual run identifier and explicit approval requirement.
+38. After the corresponding permission is recorded, run the minimum registered legs through the existing owner and public route. Reuse eligible prior legs only if the full match is exact. Preserve all missing, failed, terminal and censored origins.
+39. Compare account, decision, order, opportunity and economic outputs against the preregistered control and independently verify the required owner facts. Reconcile unchanged costs, capital and schedule.
+40. Publish a per-question disposition with exact artifacts, limits and failure receipts. Carry verified evidence into affected phases. Keep run-required questions open when authorization, source or capability is absent.
+
+**Exit.** Every necessary new run has a verified scope, approval and
+evidence or an explicit open gate.
+[Study registration and scope](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+[Native producer boundaries](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08)
+
+**Phase 8 admission.** Begin on RI `cdf42c3` and Q121 /72
+`d0245b4`. Authenticate the imported product lifecycle evidence and
+freeze exact one-question proposal envelopes for the 250 USD sizing
+control, matched slot comparison and reactive activation with liabilities.
+Keep planned scope, owner-bound prerequisites, authorization and observed
+results as separate facts. Compare exact archives before relaunching any
+prior leg. Reconcile grid-layer margin and mixed timeframe prerequisites
+as related owner intake. Register up to one passive 12 MiB intake lane
+including 8 MiB retained, one worker, 1 GiB RSS, 240 seconds and a 5 GiB
+reserve. The lane reads local receipts and hashes. Fresh financial or
+optimizer executions require individual approval after exact data, route,
+budget and retained source contracts are verified.
+
+**Local exit recorded.** Steps 36, 37 and 40 have scoped receipts.
+Steps 38 and 39 remain gated. Three complete proposal envelopes
+identify the missing original authority for 250 USD sizing, matched
+slots and reactive activation. /72 native and core receipts verify
+against the registered physical producer. Zero new financial, optimizer
+or holdout runs. The existing goal allows independent Phase 9 work.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p08-admission.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p08-admission.json)
+
+<a id="ri-full-closure-p09"></a>
+#### Phase 9 — Runtime stability, bounded evidence and full workload performance
+
+41. Audit response-v2 neighbor retention and serialization, sparse inputs, provider/cache keys and budgets. Measure memory before materialization, hard byte caps, deterministic output and explicit resource refusal.
+42. Verify cancellation, restart, portable state and worker ordering for carriers claiming support. Bind the exact provider, market, evaluator, sampler, account, role, cutoff and checkpoint, with isolated mutable state and saved failure work.
+43. Register matched public Quick, large common panel, multi-axis/APF/export, WFO Mode 1/4/5 and reactive/native workloads where supported. Match prepared/fresh inputs, candidate sequence, retention, precision, workers and disabled-RI defaults.
+44. Reuse exact retained traces or separately authorized Phase 8 executions for required financial benchmarks. Record wall time, peak RSS, output and input bytes, attempts, callbacks, cache, copies, cancellation and scope against predeclared safety and performance thresholds.
+45. Resolve measured resource regressions under existing ownership, then verify matched numeric, order, accounting, selection and RNG parity. Record remaining performance, native and provider limitations per workload.
+
+**Exit.** Exact workload, retention and perf qualification applies to
+the named route. Cold and warm limits and failure outcomes are visible.
+[Workload and concurrency guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10) ·
+[Runtime qualification](../docs/upgrades/ri/ri-follow-on-p09-frozen-runtime.md)
+
+**Phase 9 admission.** Begin on RI `ffccb65` and Q121 /72
+`d0245b4` or its next eligible terminal. Q121 owns actual account,
+recorded corrections and order-resume semantics. WFO owns live search
+trajectory and scheduling. RI owns shared diagnostic intake and
+retained reductions. Verify aggregate and per-source catalog caps
+before parse, same-grant bounded snapshot copying and exact digests.
+Enforce retained neighbor bytes as rows are generated while keeping
+every row in a supported report. Use a matched dense response roster
+for cold baseline and candidate, including identical normal output
+and an early typed cap refusal. Requalify sparse reset/cache, frozen
+read-side recovery, worker ordering and selected broad public retained
+workloads. Record fresh financial or optimizer gaps without starting
+those workloads under this admission. One worker by default, up to
+two for the already qualified retained reader, 48 MiB total incremental
+disk including 8 MiB retained, 1 GiB RSS, 240 seconds per command and
+5 GiB reserve. Inventory isolated Git, source, pack restore, benchmark
+inputs and pytest/cache scratch before starting.
+
+**Phase 9 exit.** The synchronized /72 source passed 156 cases. Dense
+response kept all 65,536 neighbors and its exact 3,973,425-byte output.
+At a 512 KiB cap the early typed refusal reduced peak RSS in the named
+run by 42,664 KiB. Sparse Quick and cohort APF have matched fresh and
+warm results, and the four-attempt Mode 5 frozen reader reproduced its
+exact plan, checkpoints and report without financial or optimizer work.
+Cleanup reverified 196 paths and left zero scratch. Steps 43–45 keep the
+current full public WFO and reactive/native qualification open with WFO,
+Q121 and RI-12. Historical scope keeps its 6 PASS and 28 INCONCLUSIVE
+comparison dispositions. Phase 10 local dossier and pilot controls are
+approved in advance. [Phase report](../docs/upgrades/ri/ri-full-closure-p09-runtime.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-runtime.json)
+
+**Phase 9 APF index budget admission on /94.** Continue steps 41
+and 45 on RI `90b0f64` and terminal Q121 `c66928d`. Compare
+paired moving-block indices near the existing 64 MiB index limit.
+Measure retained backing memory when the last block is partial.
+If confirmed, retain only the requested indices using the same
+seeded draws and exact block order. Verify accepted and refused
+budgets, a byte-identical public APF fixture report, and the APF
+source suite. RI owns the diagnostic reducer. Q121 owns /95 native
+depth and restore work. The shared plan hunks are disjoint.
+Use one worker and existing tooling, 512 MiB RSS, 180 seconds per
+command, up to 12 MiB incremental disk and a 5 GiB reserve. The
+baseline report measured 2.54 MB. Keep that exact report and compare
+the candidate in memory, with a 4 MiB retained ceiling for the
+report and receipts. The only scratch is this run's pytest, font,
+Numba and tool cache directories. Retain logs, XML and source hashes
+and verify them before and after host-reviewed cleanup.
+[APF guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s08) ·
+[Workload guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10)
+
+<a id="ri-full-closure-p09-native-lifecycle-catalog-budget"></a>
+**Phase 9 native lifecycle catalog byte guard.** Steps 41 and 45
+reproduce two violations in the public retained native lifecycle reader.
+The reader used to check just the selected file before rehashing the
+whole catalog. It now checks per-source and aggregate byte caps before
+rehash. The allowed report is byte-identical at exact limits. Forty
+source tests pass, including the existing mechanism, recovery and
+opportunity readers. Cleanup keeps the red receipts and confirms zero
+scratch, eight reverified hashes and no financial executions or holdout.
+
+RI owns the changed reader and its budget. Before the edit, the
+three-worktree review found no Q121 or OMA competing changes in the
+reader, catalog or its tests. Q121 /119 `9b72c21` remains the sealed
+producer at the source checkpoint. OMA `867e8c6` remains on /112.
+Use the next exact composition for installed readback. Original source
+rights, matched workload and final acceptance remain with their owners.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p09-native-lifecycle-catalog-budget.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-native-lifecycle-catalog-budget.json)
+
+<a id="ri-full-closure-p09-catalog-parsed-memory-120"></a>
+**Phase 9 /120 parsed catalog memory evidence.** Steps 41 and 45
+compare four synthetic capacity shapes over the exact source pack
+and installed wheel. At 4 MiB raw, the dense object roster reaches
+482.9 MiB installed high-water RSS through report validation, and the
+long string reaches 191.7 MiB. Parsers and detached reads produce
+identical bytes across artifact roles. Rehash adds no new measured
+high-water mark. Both byte-limit refusals stop before opening the
+source. This qualifies the named capacity controls and keeps the
+wider parsed-memory and output budget open with the catalog owner.
+
+Cleanup verifies 12 protected inputs and eight child logs and
+reclaims 34,287,616 tmpfs bytes. There are no
+native imports, financial calls or independent reads. The compared
+Q121 and OMA source deltas are outside the catalog and diagnostic
+evidence modules. Use the measured amplification in route-level
+capacity design and matched workload admission.
+[Measurement report](../docs/upgrades/ri/ri-full-closure-p09-catalog-parsed-memory-120.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-catalog-parsed-memory-120.json) ·
+[Workload guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10)
+
+<a id="ri-full-closure-p09-opportunity-output-budget"></a>
+**Phase 9 opportunity output byte admission.** Steps 41 and 45
+enforce the existing report cap before immutable Record validation.
+The source fits at 13,596 bytes. Cap 25,914 rejects the 25,915-byte
+result before validation. At the exact size, the accepted payload and
+schema remain byte-identical. The 63 passing source cases preserve the
+red failure, current grants and opportunity economics. The report's
+initial serialization and wider route memory limits remain open.
+
+RI owns output admission. The Q121 /121 receipt path and OMA
+conditional path have disjoint source edits from this reader.
+Use the next exact Phase 12 composition for installed coverage.
+Cleanup rechecks nine hashes and leaves zero scratch. Activity
+and independent access counts are zero.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p09-opportunity-output-budget.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-opportunity-output-budget.json)
+
+<a id="ri-full-closure-p09-opportunity-section-budget"></a>
+**Phase 9 opportunity output section admission.** Steps 41 and 45
+apply the existing cap as each canonical report section is retained.
+The 32-origin non-ASCII case denies 30,000 bytes after the first view
+and preserves the 62,216-byte accepted report exactly. All 64 source
+cases pass. On the named 1,500-origin fixture the denial now builds one
+view. Fresh-process refusal RSS is 179,336 versus 187,676 KiB. The
+accepted 2,804,030-byte result remains identical and its observed
+peak RSS is 2,608 KiB higher. Each view and final Record still require
+their own materialization. Cleanup preserves 15 hashes and leaves
+zero scratch. RI owns the installed rerun on the next composition.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p09-opportunity-section-budget.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-opportunity-section-budget.json)
+
+<a id="ri-full-closure-p09-apf-index-budget-94"></a>
+**Phase 9 APF index budget source exit on /94.** The paired
+moving-block reducer retains 67,108,800 bytes rather than
+134,086,656 on the registered near-limit fixture. All 8,388,600
+indices, the 2,538,750-byte public APF report and the typed limit
+refusal match the baseline. The final source run passed 27 cases.
+One optional Parquet export case failed the first run due to
+missing `pyarrow` and was excluded from the repeat. Both receipts
+are retained. Cleanup reverified 18 pins and left no scratch.
+The matrix validates 216 requirements, 95 receipts and 449
+assertions. Steps 41 and 45 gain scoped source evidence. RI-09/12
+owns the installed and Parquet reruns. The broader public workloads,
+Q121 /95 native qualification and separate approvals remain open.
+[APF regression report](../docs/upgrades/ri/ri-full-closure-p09-apf-index-budget-94.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-apf-index-budget-94.json)
+
+**Disk maintenance admission.** Perform one user-approved maintenance
+pass to restore room for the existing 24 MiB serial core forecast above
+the 5 GiB reserve. Budget one worker, 1 MiB retained evidence and no
+build scratch. Inventory exact Python bytecode with tracked source
+in the two QuantBT worktrees, the listed historical Mode 5 Numba
+sidecars, and only the Carry native wheel extraction named by its
+terminal lane's cleanup inventory. Verify extracted bytes against the
+retained wheel. Check Git and protected evidence before and after
+host-verified retirement. Q121 owns its in-flight /95 work and the
+shared plan edits are disjoint. Record the measured delta and the
+remaining build requirements. This is a maintenance phase.
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md) ·
+[Acceptance guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Disk maintenance exit.** Retired 625 exact disposable files after
+verifying inactivity and the Carry extraction against its wheel.
+Observed 24,928,256 bytes recovered and 27.78 MiB above the 5 GiB
+reserve. Both worktree fingerprints, the current native import and
+356 protected hashes match. The serial core forecast qualified at
+exit. APF installed and Parquet tests and the Q121 /95 handoff retain
+their existing gates.
+[Cleanup report](../docs/upgrades/ri/ri-disk-maintenance-2026-11-29.md)
+
+**Disk maintenance follow-up admission.** Review the 23 historical
+QMS setuptools `stage/build/lib` copies and the superseded Mode 5
+V4 native overlay. Verify every selected file against the retained
+wheel, and the core copies against the retained staged source.
+Reject protected paths in the current Q121 custody index and leave
+the installed regression environments and offline tooling available.
+Verify inactivity on the host and preserve original logs, artifacts,
+receipts and both worktree states. One worker, 512 MiB RSS, up to
+4 MiB retained evidence, no build scratch and a 5 GiB reserve.
+The Q121 /95 source and qualification lane remain with Q121.
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+**Disk maintenance follow-up exit.** Retired the 23 QMS build copies
+and the two-file Mode 5 V4 overlay after matching all bytes to
+retained originals. Removed 5,560 disposable files and recovered
+111,652,864 observed bytes. Verified 6,074 protected hashes and zero
+removed Q121 custody entries. The host exit has 129.11 MiB above
+the 5 GiB reserve. Both worktree checkpoints and the native import
+match. APF, Parquet and Q121 /95 keep their verification gates.
+[Follow-up cleanup report](../docs/upgrades/ri/ri-disk-maintenance-build-copies-2026-11-29.md)
+
+**Disk maintenance data, image and cache review.** Inventory exact
+Docker references, retained market/test data and reproducible local
+build sidecars. Admit only the enumerated old Numba, font and Python
+bytecode files outside the Q121 custody index and the exact historical
+Mode 5 package extraction backed by its retained wheel. Check both
+worktrees and host liveness, preserve evidence and record observed
+bytes. One worker, 512 MiB RSS, 1 MiB retained metadata and no build
+scratch. The in-flight Q121 /95 files stay within their owner lane.
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+**Disk maintenance data, image and cache exit.** Removed 93
+reproducible files and recovered 6,508,544 observed bytes. Verified
+29 protected hashes and both worktree states. Docker reported 0 B of
+build cache and all four listed images had container references.
+The market, visual and failed-test evidence remain in custody.
+Available space at exit is 119.24 MiB above the 5 GiB reserve.
+[Data and cache review](../docs/upgrades/ri/ri-disk-maintenance-data-images-2026-11-30.md)
+
+**Disk maintenance follow-up for test and Rust build scratch.** Inspect
+the top-level Hypothesis constants cache and three old Cargo target
+ELF copies outside the Q121 /96 custody index. Verify the QMS04, QMS08
+and release 1.2.0 copies against the exact retained wheel members and
+the applicable producer or native build receipts.
+Keep Hypothesis examples, pytest failure state, private data, visual
+evidence, package artifacts and the two historical tool environments
+that still have references. Review Docker image/container bindings and
+build cache without modifying the daemon. Compare the RI and Q121
+worktrees, read the custody chain and verify current native import and exact
+retained inputs before and after host-checked cleanup. One worker,
+512 MiB RSS, up to 1 MiB retained metadata, no build scratch.
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+<a id="ri-disk-maintenance-test-build-2026-11-30"></a>
+**Disk maintenance follow-up exit.** Removed 668 generated Hypothesis
+constants and three Cargo ELF copies verified against exact wheels.
+Observed 12,394,496 bytes and 670 free inodes recovered. The 182-process
+host review and 150 protected hashes pass. No removed path belongs to
+the current Q121 /96 custody chain. Docker reports 0 B build cache
+and four listed images in use. Retained market and account data,
+visual fixtures, historical tools, and package artifacts remain
+available. The separate Phase 12 /95 cleanup receipt records the
+temporary build, test and PyArrow lifecycles.
+[Cleanup report](../docs/upgrades/ri/ri-disk-maintenance-test-build-2026-11-30.md) ·
+[Phase 12 /95 cleanup](#ri-full-closure-p12-installed-95)
+
+<a id="ri-disk-maintenance-custody-sweep-2026-11-30"></a>
+**Disk maintenance custody sweep.** Recheck the exact Q121 producer
+handoff at `049f39e` and RI storage at `f6d8285`. Inventory local Docker
+references, test fixtures and renders, old installed targets, Rust
+outputs, and generated test and interpreter caches. The in-flight Q121
+imported-FX tests and producer directories remain with Q121. RI owns
+this maintenance receipt. Admit only ignored reproducible files outside
+the current and applicable historical custody records, with source or
+pinned artifact inputs where needed. Keep original data, report and
+failure evidence, tool environments and offline dependencies.
+Use serial inspection, a 768 MiB RSS ceiling, at most 8 MiB retained
+metadata and zero build or test scratch. Check the 5 GiB reserve and
+inodes, exact host references, evidence hashes and worktree fingerprints
+before and after removal. Measure actual free bytes.
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+**Disk maintenance custody sweep exit.** Retired 55 installed
+XGBoost files backed by the exact offline wheel, 26 Python
+bytecode files and 12 Numba cache files. The removal interval
+returned 17,846,272 free bytes and 101 inodes. All 49 protected
+hashes, three worktree states and the current native import
+verified after a 171-process host review. Docker build cache was
+0 B and every listed image had a container reference. Sealed
+market, account, test, render and failed-install evidence remain
+under their existing owners. The historical XGBoost target
+requires fresh extraction before reuse. The storage sweep is
+closed and the existing source and installed validation gates
+continue on the admitted producer.
+[Cleanup report](../docs/upgrades/ri/ri-disk-maintenance-custody-sweep-2026-11-30.md)
+
+**Phase 9 multi-block output budget admission on /81.** Continue
+steps 41 and 45 with the step 28 read-side contract on RI `94b39e5`
+and Q121 terminal `5769c1e`. Compare the current public cross-fit
+route on an identical synthetic fixed bank with retained chronological
+training ledgers. Measure an oversized report that fits the input and
+refit budgets. If confirmed, refuse an inevitably oversized report
+from a provable byte lower bound before scoring or refit and retain
+the exact serialized cap for all other reports. Keep canonical bytes,
+causal eligibility, report completeness, signed outcomes and error
+type on the existing contract. Verify exact-cap success and refusal
+even when only the final check reaches the cap. RI owns this reader.
+Q121 owns the in-flight /82 import boundary, which has no symbol
+or execution overlap. The shared plan hunks are disjoint.
+Use one worker, 768 MiB RSS, 120 seconds per command and 20 MiB
+incremental disk including 5 MiB retained, with a 5 GiB reserve.
+Disposable roots are this admission's ignored synthetic input and
+pytest scratch. Preserve exact scripts, input and output pins, failed
+commands and timing logs. Run no financial, optimizer or holdout work.
+[Forward comparison guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+[Workload guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10)
+
+**Phase 9 multi-block output budget source exit on /81.** The training
+ledger bounds report size before scoring, with the existing exact
+serialized cap as the final check. At 193,071 input and cap bytes,
+the named 64-block workload goes from 64 score calls and two uncertainty
+passes to zero. Route peak traced Python bytes fall from 14,667,852 to
+981,559. With sufficient cap the accepted 1,363,108-byte report matches
+exactly and retains all 20,288 training statuses. Twenty-four affected
+source cases pass. Cleanup reverified 27 files and left zero scratch.
+Installed requalification belongs to RI-06/07 and RI-12 on the next
+eligible terminal. Wider workload, parsing and inference debts stay open.
+[Budget report](../docs/upgrades/ri/ri-full-closure-p09-crossfit-budget-81.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-crossfit-budget-81.json)
+
+**Phase 9 producer metadata readback on /79.** The Phase 12 receipt
+rebinds ten exact Q121 producer indexes and retained metadata records
+to their historical controls. One fixed Mode 1 invocation retains its
+complete 61-start work ledger. The separate fixed reactive controls
+retain 112 returns, four registered errors and 32 unjoined cold-OOS
+windows. The capture-off timing campaign retains 84 original calls,
+nine restart-conditioning calls and one separate harness failure.
+Keep its overall `INCONCLUSIVE` verdict and the distinct native
+identities. Steps 43–45 remain open for the current matched workloads.
+[Producer metadata and artifact pins](../docs/upgrades/ri/ri-full-closure-p12-installed-79.json)
+
+**Phase 9 catalog measurement admission on /79.** Continue step 41 on
+RI `a2939a1` with the exact qualified offline core wheel from Q121
+`0bdf92b`. RI and the shared dossier owner own this read-side selector
+and resource check. The Q121 handoff has no successor and the open
+unified-plan hunk is disjoint. Compare two synthetic catalogs with two
+2 MiB sources each, fixed access and cutoff, and the same 128-reference
+matrix. Run three serial fresh processes per profile. Record raw
+preflight, parse, current-hash verification, repeat matrix serialization
+and detached full reads independently. Check per-source and aggregate
+caps and immature evidence before source access. Verify exact matrix
+and source digests. Use one worker, 256 MiB RSS ceiling, 90 seconds
+per command, and up to 32 MiB incremental disk with 4 MiB retained
+and a 5 GiB reserve. Inventory only the one wheel target, two pairs
+of generated sources and any lane cache scratch. Preserve exact
+wheel, logs and measurements. This is the approved local read-only
+workload measurement. No finance, optimizer or holdout data is needed.
+[Workload guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10)
+
+**Phase 9 catalog measurement exit on /79.** Step 41 qualifies the
+installed 4 MiB synthetic slice. All six runs retained 128 ordered
+values in 42,502 matrix bytes per profile, with exact fresh and
+repeat identities. Three preflight denials stop before source reads.
+Peak RSS reached 181.2 MiB for strings and 235.9 MiB for records,
+within the 256 MiB ceiling. The record profile's median high-water
+increase over post-import baseline was 29.18 MiB at parse and
+63.61 MiB after detached reads. The first harness import assumption
+failed and its log is retained. Cleanup verified 28 protected paths
+with zero scratch. Shared dossier and RI-12 own parsed-memory and
+output limits beyond these shapes and the ambiguous-input contract.
+The matched current WFO and reactive/native workloads at steps 43–45
+still need the producer and applicable run approvals. The proposed
+owner closure sequence remains ready for review.
+[Measurement report](../docs/upgrades/ri/ri-full-closure-p09-installed-catalog-79.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-installed-catalog-79.json)
+
+**Phase 9 detached catalog copy qualification on /100.** Steps 41
+and 45 used generated JSON, a fixed diagnostic cutoff and twelve
+serial fresh processes on RI `364bcf6`. Copying JSON containers
+without alias memoization cut the nested detached-read traced peak
+from 33,408,208 to 22,273,848 bytes. Both profiles reproduced all
+detached and matrix digests. Nine focused source tests passed.
+Cleanup rehashed 22 files, reclaimed 12,689,408 observed bytes and
+left zero scratch. RI and the shared dossier owner own this change.
+Q121 owns the parallel imported-funding contract and has no catalog
+file overlap. The installed rerun, broader parse and output limits,
+and strict key/pointer policy remain open.
+[Report](../docs/upgrades/ri/ri-full-closure-p09-catalog-detached-copy-100.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-catalog-detached-copy-100.json)
+
+**Phase 9 common-panel admission on /80.** Continue steps 43–45 for the
+local read-only route on RI `93768ae` and Q121 terminal `ea141a8`.
+Reuse the exact /79 wheel linked by /80. The Q121 working changes
+own late product risk, transport and receipt semantics. RI owns the
+panel input binding and retained output. Working-plan hunks are
+disjoint. Use the existing public fixed bank and diagnostics APIs
+with 256 synthetic candidates, 64 intervals, four ranked states,
+an unknown state and a declared empty state. Keep failed, duplicate
+and partial support visible. Compare fresh catalog preparation and
+reused catalog calls across three serial processes. Verify exact
+retention, current cutoff, count and byte refusals, rank oracles and
+source hashes. Use one worker, 384 MiB RSS, 90 seconds per command,
+32 MiB incremental disk including 6 MiB retained and a 5 GiB reserve.
+Inventory one installed target, synthetic inputs and cache. Preserve
+the exact output, source and command digests. This diagnostic
+measurement uses no execution, optimizer or independent corpus.
+[Workload guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10)
+
+**Phase 9 common-panel exit on /80.** Three installed processes
+produced the same 932,167-byte report across fresh and reused
+catalog calls over 1,360,973 bytes of inputs. The public route
+retained 257 attempts, 16,319 path samples and 1,536 panel cells,
+including 1,020 independently checked ranks. Sample count, complete
+report bytes and immature cutoff refusals all passed. The maximum
+process peak was 194.9 MiB, below the 384 MiB cap. Cleanup verified
+21 protected paths and zero scratch. Steps 43–45 have exact installed
+evidence for this named common panel. Wider producer and report
+resources, matched WFO/reactive/native execution and owner approvals
+remain open with RI-06/12, WFO and Q121.
+[Common-panel report](../docs/upgrades/ri/ri-full-closure-p09-common-panel-80.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-common-panel-80.json)
+
+**Phase 9 catalog compatibility audit admission on /80.** Continue step
+41 on RI `32bf737` and Q121 terminal `ea141a8`. Q121 owns the in-flight
+late product and transport contracts. RI owns archive intake and no
+source edit overlaps those contracts. The only shared working-plan
+edits are disjoint. Check JSON key uniqueness and pointer spelling in
+the existing hash-bound RI matrix receipts, review snapshots and named
+installed examples. Resolve references only against exact already
+admitted source digests. Check proposed array-token handling on
+literal synthetic objects, retaining numeric-looking object keys.
+Use one worker, 128 MiB RSS, 60 seconds, a 4 MiB read-only retained
+budget and a 5 GiB reserve. Inventory zero scratch or install. Source
+changes, external archives and holdout are outside this audit.
+[Workload and runtime guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10)
+
+**Phase 9 catalog compatibility audit exit on /80.** All 74 exact
+metadata files pass the independent strict check. The 24 distinct
+catalog references use root pointers. Their original targets are
+outside this intake. Synthetic non-root controls distinguish
+canonical array indices from ambiguous spellings and keep literal
+numeric-looking object keys. The initial preflight treated the
+plan as a JSON input. The verified run binds its exact patch and
+keeps the per-JSON cap. Zero scratch. Shared dossier and RI-12 still
+own the production policy proposal and the wider original archive
+compatibility check. Step 41 has this scoped audit evidence.
+[Compatibility report](../docs/upgrades/ri/ri-full-closure-p09-catalog-compatibility-80.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-catalog-compatibility-80.json)
+
+**Phase 9 catalog payload admission on /82.** Continue steps 41,
+45 and 58 on RI `c06ff35` and terminal Q121 `2badecb`. Verify
+the exact archive hashes already admitted by RI for the Research
+and APF wheel fixtures and the named Phase 2 and Phase 6
+development archives. Compare the current catalog JSON and pointer
+helpers from the pinned /82 wheel with the independent strict
+controls. Resolve retained references by exact payload digest when
+available. Exercise derived non-root probes over the same admitted
+bytes and distinguish them from originally retained references.
+Q121 owns the in-flight FX opening work. RI owns this evidence audit.
+Only the shared plan has working hunks and they are disjoint.
+Use one worker, 384 MiB RSS, 90 seconds, up to 64 MiB read input and
+4 MiB retained with a 5 GiB reserve. Inventory zero scratch or
+installation. Preserve all prior originals and audit attempts.
+This check changes no catalog semantics and opens no unadmitted
+source, workstation file or independent outcome.
+[Runtime guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10)
+
+**Phase 9 catalog payload exit on /82.** The existing /82 helpers and
+the strict reader agree on 91 exact JSON paths across Research, APF
+and named development originals, with 82 distinct payloads. All 20
+retained root references in this corpus resolve against exact bytes.
+Forty-four derived canonical array paths agree and another 44
+confirm the current array alias behavior. A literal duplicate
+control confirms the current decoder keeps the last value.
+Cleanup reverified 103 inputs with zero scratch. Wider originals,
+production semantics and the compatibility transition remain with
+the shared catalog and dossier owners.
+[Payload report](../docs/upgrades/ri/ri-full-closure-p09-catalog-payload-82.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-catalog-payload-82.json)
+
+**Phase 9 catalog allocation admission on /82.** Continue steps
+41 and 45 on RI `d5339a4` and terminal Q121 `2badecb`.
+Measure wide objects and dense rows at the same two-source 4 MiB
+input budget. Reduce temporary allocations in the existing object
+ordering hook if measured. Preserve sorted object order, current
+last-value behavior, canonical outputs, pointer semantics, input
+caps and grant checks. Keep the strict-policy decision open.
+RI owns the shared catalog and Q121 owns the in-flight FX boundary.
+Their files, symbols and contracts are disjoint. Use one worker,
+512 MiB RSS, 120 seconds per command and 36 MiB incremental disk
+with 4 MiB retained and 5 GiB free reserve. Inventory only the
+phase-owned ignored test inputs, pytest scratch and plotting cache.
+Retain all benchmark and test receipts. Use synthetic inputs with
+zero financial, optimizer or holdout runs.
+[Workload and retention guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10) ·
+[Installed catalog baseline](../docs/upgrades/ri/ri-full-closure-p09-installed-catalog-79.md)
+
+**Phase 9 catalog allocation source exit on /82.** The current JSON
+ordering hook sorts the temporary key-pair list in place and makes
+one dictionary. Existing key order and duplicate values are preserved.
+On the exact 4 MiB wide shape, median parse peak growth falls from
+39.88 to 32.49 MiB. On the dense shape, it stays near 29.6 MiB.
+Twelve cold runs retain exact matrices, detached values, input
+caps and cutoff checks. Ninety source cases pass. Cleanup reverified
+49 paths with zero scratch. Installed requalification, wider parsed
+memory and the strict policy remain open with RI-11/12 and the
+shared catalog owner. Q121 /83 terminal `3de606c` arrived at this
+checkpoint. Its three producer Python paths are independent of the
+catalog change. Compose the committed /83 producer first for the
+affected package reruns.
+[Allocation report](../docs/upgrades/ri/ri-full-closure-p09-catalog-allocation-82.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-catalog-allocation-82.json)
+
+**Phase 9 cross-fit refit allocation admission.** Continue steps 41
+and 45 on RI `482433b` and terminal Q121 `bb186b2`. Sensitivity
+refits currently construct and discard the per-origin training ledger.
+Keep the main fit ledger, training and evaluation rosters, order, causal
+gates, tie breaks, numeric results and both sensitivity outputs. Compare
+the exact source preimage and successor on a synthetic many-block
+report and the existing source suite. Optimize only the unretained
+allocation path. Q121 /86 owns the disjoint opening-frontier contract.
+Use one worker, 512 MiB RSS, 120 seconds per command, 16 MiB peak disk
+including 4 MiB retained and a 5 GiB reserve. Inventory the ignored
+pytest and cache scratch under this lane. Preserve previous receipts,
+both source hashes and measurements. No live account, optimizer,
+methodology change or independent look is admitted.
+[Workload and retention guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10) ·
+[Existing multi-block protocol](../docs/upgrades/ri/ri-full-closure-p06-crossfit.md)
+
+**Phase 9 cross-fit refit allocation source exit.** The private refit
+call no longer builds a training ledger that the sensitivity output
+never uses. The main-fit ledgers, reported scores and sensitivity
+results are byte-identical on both synthetic profiles. Discarded rows
+fall from 732 and 72,420 to zero while the public output retains all
+180 and 7,140 main-fit rows. Twelve focused source tests pass. Peak
+traced memory is essentially unchanged. Cleanup reverified 18 inputs
+with zero scratch. Installed reruns belong to RI-12 on the next
+synchronized tuple. Statistical qualification on broader original
+histories and current full WFO workloads remain owner-gated.
+[Refit allocation report](../docs/upgrades/ri/ri-full-closure-p09-crossfit-refit-allocation-85.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-crossfit-refit-allocation-85.json)
+
+**Phase 9 canonical record identity admission.** Continue steps 41
+and 45 on RI `9eca24f` and Q121 /88 `b862add`. Compare identity
+calculation on the two exact retained synthetic cross-fit reports.
+For an exact `Record` with a built-in canonical string, measure hashing
+the validated payload directly. Preserve the historical fallback for
+subclasses and specialized strings, the canonical-input checks, digest,
+payload, data, copy and pickle semantics. Run the full current RI roster
+once after the local change. Q121 /89 owns the separate native order
+frontier and financial adapter. RI owns the immutable report carrier.
+The plan, file and symbol checks show disjoint changes. Use one worker,
+512 MiB RSS, 180 seconds per command, 32 MiB incremental including
+4 MiB retained and a 5 GiB reserve. The exact ignored scratch is pytest,
+Numba and Matplotlib cache inside this lane. The benchmark reads
+existing fixture inputs and runs no financial, optimizer or RI-F work.
+[Workload guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10) ·
+[Prior retained profiles](../docs/upgrades/ri/ri-full-closure-p09-crossfit-refit-allocation-85.md)
+
+**Phase 9 canonical record identity source exit.** Steps 41 and 45
+qualify hashing a plain canonical `Record` payload directly. Public
+retained cross-fit reports of 27,185 and 434,376 bytes reproduce their
+original bytes and identities. The median identity time drops from
+0.962 to 0.079 ms and 14.608 to 1.234 ms. The larger traced peak
+drops from 3,263,325 to 434,441 bytes. The measurement covers identity
+calls on already built records. The historical digest path remains
+for subclasses and specialized strings. All 209 matched source
+cases pass. Cleanup verified 19 inputs and zero scratch. RI owns
+the carrier change and Q121 /89 owns the disjoint producer order
+frontier. Carry the exact new RI source into the next eligible
+installed candidate. Wider runtime and output bounds remain open.
+[Identity benchmark](../docs/upgrades/ri/ri-full-closure-p09-canonical-identity-88.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-canonical-identity-88.json)
+
+**Phase 9 catalog raw-input lifetime admission on /94.** Continue
+steps 41 and 45 on RI `0dd4be7` and Q121 `c66928d`. Check whether
+the catalog retains the previous raw buffer when reading the next
+source. Compare the qualified /94 module with the worktree on two
+two-source, 4 MiB synthetic profiles. Measure raw intake and whole
+parse separately. Shorten only the consumed raw input lifetime if
+the allocation is confirmed. Keep exact reports, pointers, sorted
+keys, duplicate semantics, encoding, detached reads and preflight
+checks. Q121 /95 owns the shared replay and native depth epoch
+work. RI owns catalog intake. The source and plan patches are disjoint.
+Use one worker, 384 MiB RSS, 120 seconds per command, 28 MiB peak
+including 4 MiB retained, and a 5 GiB reserve. Inventory ignored
+synthetic inputs, pytest and runtime caches only. Preserve input
+hashes, expected values, exact scripts and logs. No financial,
+optimization, holdout or delivery runs are included.
+[Workload and retention guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10)
+
+**Phase 9 catalog raw-input lifetime source exit.** The constructor
+releases each raw buffer after parsing. Twelve matched cold samples
+show a 2,097,185-byte reduction in traced live memory at entry to
+the second source read on both 4 MiB profiles. The dense catalog
+construction peak remains 19,944,718 traced bytes. Canonical roots,
+matrix bytes, order and detached behavior match. Ninety source
+cases, eight encoding controls and three parser refusals pass.
+The initial test and compatibility probe overlapped and their
+logs are retained. Both acceptance commands pass on serial rerun.
+Cleanup reverified 50 protected paths and left no scratch.
+RI-11/12 owns wheel requalification. Broader parsed-output limits
+and the strict duplicate and pointer policy stay with their owners.
+[Measurement report](../docs/upgrades/ri/ri-full-closure-p09-catalog-buffer-94.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-catalog-buffer-94.json)
+
+<a id="ri-full-closure-p09-forecast-reliability-110"></a>
+**Phase 9 forecast reliability admission and source exit.** Steps 41
+and 45 cover the RI-owned, read-only forecast reducer. The /110
+admission used one worker, 90 seconds per command, 512 MiB RSS,
+16 MiB disposable test capacity, 1 MiB retained and a 5 GiB reserve.
+The reducer retains only one class of probabilities at a time and
+preserves the four bins, origin order and normalized summation. At
+32 classes, the 512-origin fixture drops from 1,123,256 to 79,208
+traced peak bytes and the 4,096-origin fixture drops from 8,537,028 to
+195,460. Both reducer payloads match byte for byte. Three public
+forecast reports match at the mature and partial cutoffs and at all
+bin edges. Each exact byte cap accepts and a one-byte reduction
+returns the same typed refusal. Sixty focused source cases pass.
+Cleanup recovers 917,504 tmpfs bytes, reverifies 24 file digests and
+leaves zero scratch. The initial disk-inode preflight error was
+corrected before the baseline and its log is retained.
+
+Q121 sealed /111 during this slice. Its grouped-order producer and
+OMA's /109 runtime scope have no forecast file overlap. RI-12 owns
+composed source and wheel requalification. Whole-workload runtime,
+catalog policy, original evidence and independent gates remain open.
+[Forecast and provider guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s03) ·
+[Runtime guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-forecast-reliability-110.json)
+
+**Phase 9 inactive cross-fit deletions.** Steps 41 and 45 retain
+both deletion rosters and the main-fit training ledger. The refit
+branch reuses an outer fit when the omitted market contributed no
+mature common-bank rows. It still removes that market's evaluation
+origins. The two registered synthetic reports match byte for byte.
+Refits fall from 40 to 28 on 36 origins and from 444 to 342 on 240
+origins. The 23 source tests include a block with immature and failed
+rows at its first cutoff and a mature unknown-state row later. Test
+cleanup verifies 17 pins and reclaims 917,504 tmpfs bytes. The lane
+uses one worker, 512 MiB RSS, 120 seconds per command, 16 MiB scratch,
+2 MiB retained and a 5 GiB reserve.
+
+Q121 `/112` seals a disjoint recorded working-spot reduction during
+this slice. RI owns the cross-fit calculation and needs the installed
+rerun on the next composition. Statistical procedure qualification
+and live workload parity retain their evidence and authorization gates.
+[Existing cross-fit qualification](../docs/upgrades/ri/ri-full-closure-p06-crossfit.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-crossfit-inactive-deletions-111.json)
+
+**Phase 9 recovery cohort budget source exit on /118.** Steps
+41 and 45 verify the public RI-05 recovery route under a finite
+row and output budget. Aggregate roster length is checked before
+per-mark validation. The canonical payload is refused before
+retention when it exceeds the declared total-byte cap. Two scoped
+budget failures become nine passing cases. A 1,347-row control
+retains its 116,616-byte report. A sparse 81,402-byte report fails
+below exact fit and preserves its full identity at exact fit.
+
+RI owns this reader and Q121 owns the parallel /119 producer.
+The original broader baseline stopped at native pair planning and
+its failure remains retained. The scoped source check covers
+synthetic and pure competing-terminal inputs. It leaves exact
+installed qualification and original campaign/observer gates open.
+Cleanup rehashed 34 pins and recovered 286,720 tmpfs bytes.
+[Recovery guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05) ·
+[Runtime guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10) ·
+[Report](../docs/upgrades/ri/ri-recovery-cohort-budget-118.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-recovery-cohort-budget-118.json)
+
+<a id="ri-full-closure-p09-crossfit-egress-122"></a>
+**Phase 9 exact cross-fit output byte admission.** Steps 41 and 45
+qualify the public v1/v2 retained report on the sealed /122 source
+checkpoint. Reject before immutable Record validation when the
+exact UTF-8 output crosses its cap. The reports at the exact cap
+are byte-identical to the preimage. The 1,363,108-byte multi-block
+report retains 20,288 training statuses, 384 paired origins and
+both eight-row deletion reports. The one-byte-short traced Python
+peak falls from 14,562,984 to 6,455,342 bytes.
+All 79 focused cases pass. Three broad diagnostics failures reproduce
+on the preimage and keep separate environment and source-profile gates.
+The three-worktree review found no cross-fit source or fixture overlap.
+RI owns the bounded reader. Phase 12 exact installed readback remains
+open for this source successor. The source report records remaining
+score and chunk materialization limits and the cleanup receipt.
+[Source report](../docs/upgrades/ri/ri-full-closure-p09-crossfit-egress-122.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-crossfit-egress-122.json)
+
+<a id="ri-full-closure-p09-forward-origin-budget-125"></a>
+**Phase 9 retained Forward output budget on /125.** Steps 41 and
+45 apply the existing cap to the canonical contribution of each origin
+before retaining it and check the full payload before validating the
+immutable record. A matched 128-origin retained control preserves the
+363,937-byte report. At 32 KiB, both runs refuse the report. The source
+qualifies 12 origins before refusal, down from 128. Traced Python peak
+allocation during comparison falls from 3,026,993 to 264,055 bytes.
+The exact-cap and one-byte-short regression passes.
+
+The source roster has 182 passes. Its separate historical Q121 source
+sentinel still expects the sealed `952c0dd` endpoint bytes. Its failure
+and the unchanged parent hashes are retained. Q121 owns that
+disposition. RI owns the exact installed rerun and the broader workload
+gates. Cleanup rehashes 37 protected paths and observes 22,843,392
+free bytes recovered. No additional authorization is needed for the
+approved offline qualification. New financial workloads and independent
+confirmation retain their own gates.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p09-forward-origin-budget-125.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-forward-origin-budget-125.json) ·
+[Forward guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+[Budget guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10)
+
+<a id="ri-full-closure-p09-response-bootstrap-gather-126"></a>
+**Phase 9 response bootstrap gather bound on /126.** Steps 41 and 45
+bound the loss-contrast gather to 2 MiB per batch under the existing
+registered support. They retain every draw, original order, existing
+per-draw means and exact report bytes. The ordinary v1 control and
+v2 control with 2,097,144 index cells both match their original
+payloads. The larger public control falls from 69,479,771 to
+21,883,254 traced bytes. The full index and mean arrays retain the
+existing work cap. All 45 source tests pass. Cleanup rehashes 32
+protected paths and leaves zero scratch. Exact installed recheck
+and full public workload gates remain open.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p09-response-bootstrap-gather-126.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-response-bootstrap-gather-126.json) ·
+[Workload guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s10)
+
+<a id="ri-full-closure-p10"></a>
+#### Phase 10 — RI-11 installed dossiers, six pilots and independent usability
+
+46. Reconcile Quick, Research, Forward and APF subject to source roles across in-memory/folder, public Python, CLI, headless plots and applicable notebook, portal and optional formats. Audit exact table-to-verdict pointers and unsupported surface dispositions.
+47. Verify the new and inherited opt-in features are discoverable through current capabilities, API docs and runnable examples. Deliver compatibility, downgrade, blocked and recoverable publication checks.
+48. Qualify the six registered pilot families from authorized originals. Include relevant Q121 critical interactions for the supported release profile, exact evidence and explicit blocked strata.
+49. Supply at least one traceable, falsifiable hypothesis or justified abstention per pilot. Record comparator, primary metric, risk, role, cutoff, workload and missing evidence, including permissible negative or inconclusive results.
+50. Obtain independent scientific-usability review for the pilot scope. Publish signed or otherwise owner-authenticated acceptance, outcome limits or precise owner gates. Keep RI-F admission and its outcome independent.
+
+**Exit.** Each supported consumer and applicable pilot has a reproducible
+evidence-to-verdict chain, with independent usability disposition.
+[Public and dossier guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s09) ·
+[Pilot and critical interaction guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12) ·
+[Pilot registry](../docs/upgrades/ri/ri_pilot_registry.json)
+
+**Phase 10 admission.** Begin on RI `3f839ed` and qualified terminal Q121
+/72 `d0245b4` or its next eligible successor after an impact review. Use
+the synchronized core source and offline direct wheel to compare Python,
+folder, CLI, committed publication and headless dossiers. Exercise existing
+unsupported transport and format dispositions and replay-free rendering.
+Source and installed tests include the new provider and bounded readers.
+Authenticate eligible original pilot evidence, track all seven critical
+interaction scopes and document one falsifiable hypothesis or specific
+abstention per family, for independent reviewer handoff. No pilot reruns
+or new data grants. Inventory isolated Git/source and build tree, one
+offline target, test temp and plots with 5 GiB reserve, 48 MiB total
+incremental disk including 10 MiB retained, 1 GiB RSS and 240 seconds per
+command. A reviewed serial retirement frees the exact candidate build
+scratch before the installed test stage. RI owns report, guide and
+usability evidence. Q121 owns native account and replay contracts, WFO
+and strategy owners own the original evidence, and an independent reviewer
+owns the scientific usability verdict.
+
+**Phase 10 exit.** On Q121 /72, synchronized source and offline wheel
+each passed 63 cases. The 819 package members, three installed example
+commitments and six original pilot readbacks were matched. Qualified
+consumers cover public Python, folder/frames, CLI, local committed
+publication and headless PNG. Six reviewer handoffs cover two hypotheses,
+four abstentions and seven critical interaction dispositions. Actual
+unmatched profiles and the authenticated independent review remain open
+at steps 48 and 50. Cleanup verified 137 protected paths and left zero
+scratch. Phase 11 local frozen-protocol rehearsal has advance approval.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p10-usability.md) ·
+[Machine receipt and reviewer handoff](../docs/upgrades/ri/ri-full-closure-p10-usability.json)
+
+**Phase 10 recognition and settlement admission on /81.** Continue step
+48 on RI `f45e971` and Q121 terminal `5769c1e`. Use the Phase 12
+admitted owner books and delayed-receipt archive to build an exact
+reviewer witness for the recognition × settlement interaction. Verify
+the availability prefix, operation-level cash and realized PnL
+postings, and the distinct later closure clocks. Retain both balance
+signs, margin profiles and all three distribution consumers. Preserve
+the six-pilot handoff at its original scope and date. The in-flight
+imported-product recovery boundary remains Q121-owned. RI owns the
+reviewer witness and its evidence-to-claim join. The shared plan hunks
+are disjoint. Use one worker, 256 MiB RSS, 90 seconds per command,
+4 MiB incremental and retained disk, and a 5 GiB reserve. The cleanup
+inventory has zero install, extraction, build or scratch paths.
+Preserve exact archive bytes and both verification and failure logs.
+This archive check uses existing access. The real pilot comparator
+and independent review retain their owner gates.
+[Pilot interaction guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s12)
+
+**Phase 10 recognition and settlement exit on /81.** The step 48 owner
+control witness passed 12 book chains, 96 availability-bound cash
+states and 18 delayed client-receipt rows. Recognition and revision
+change realized economics. Both payments move balances without a second
+realized posting. The late fill correction retains economic clock 5 and
+first appears at availability clock 22. The separate receipt control
+holds balances constant while reported actions close at 33 and 34.
+Cleanup reverified 106 inputs with zero scratch. The actual carry pilot
+account/context, same-hedge comparison and independent review remain
+open with Q121, the strategy owner and the reviewer.
+[Witness report](../docs/upgrades/ri/ri-full-closure-p10-recognition-settlement-81.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p10-recognition-settlement-81.json)
+
+**Phase 10 reader-surface exit on /108.** Exact composed source
+and both offline wheels pass the same 73 named cases across the
+authored Quick, Research/Forward, APF, chronological, lifecycle
+and publication suites. The roster is disjoint from the /108
+83-case reporting and boundary roster. Each role verifies 417
+parent import origins and three exact fresh CLI readbacks. All
+native import attempts and independent looks are zero. The
+initial pre-test helper import failure stays sealed. Cleanup
+rehashes 51 retained inputs and outputs and releases 53,735,424
+observed tmpfs bytes. RI owns this surface. The original pilot
+evidence, independent usability review and additional transport
+gates remain open.
+[Reader report](../docs/upgrades/ri/ri-full-closure-p10-reader-surfaces-108.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p10-reader-surfaces-108.json)
+
+**Phase 10 publication generation continuity on /112.** Steps 46
+and 47 cover the exact Quick and Research publication paths. Two
+preimage fixtures observe dossier files in a replacement directory
+before the failed pointer update. The writer now verifies the parent
+identity against the open authorized generation before creating the
+export. All file writes use the checked descriptor. Both fixtures
+preserve the original `CURRENT` bytes, reopen its dossier and leave
+the replacement generation empty. The public export signatures and
+manifest formats remain stable. Twenty-seven source cases pass,
+including interrupted and short-write handling and normal readback.
+Cleanup preserves both failures and recovers 4,550,656 tmpfs bytes.
+
+RI owns the export writer and the reader contract. The Q121 recorded
+order changes and OMA scope are disjoint. The fix applies to local
+Quick and Research development publication. Exact installed checks
+follow in Phase 12. The pilot originals, independent usability and
+external delivery remain owner-gated.
+[Publication guide](../docs/diagnostics/RI_DOSSIER_PUBLICATION.md) ·
+[Generation continuity receipt](../docs/upgrades/ri/ri-full-closure-p10-publication-generation-112.json)
+
+<a id="ri-full-closure-p11"></a>
+#### Phase 11 — RI-F frozen independent confirmation
+
+51. Reconcile the frozen C0/C1 plan, hypothesis family, one-look ledger and original parent registration. Verify all ten manifest, digest, interval, origins, cutoff, attestation, grant, permitted training and reviewer bindings before opening.
+52. Rehearse the exact build and report procedure with a separate development fixture, including durable booking, crash or failure disposition, duplicate-look refusal and readback. Obtain authenticated owner and independent reviewer admission for the real corpus.
+53. With exact prerequisites and separate approval, use the registered public account roles and costs to spend one look through the ledger. Preserve all original origins, valid/failed/terminal results and irreversible booking if interrupted.
+54. Independently verify the preregistered signed effect, support, uncertainty, materiality and risk on the exact sealed result. Bind signed reviewer output and original artifact identities.
+55. Publish the authorized conclusion and zero or one-look disposition. Preserve a blocked zero-look outcome for unmet admission, or exact failed terminal status if the one look was spent.
+
+**Exit.** Scientific verdict requires the exact reviewed result.
+An unadmitted or interrupted study retains its own explicit state.
+[Forward and repeated looks guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+[Frozen protocol](../docs/upgrades/ri/ri-confirmation-protocol.json) ·
+[Existing confirmation gate](#ri-confirmation-phase-2)
+
+**Phase 11 admission.** Begin on RI `57d3082` and terminal Q121 /72
+`d0245b4` or its next eligible successor. Reuse the exact verified /72
+offline core wheel and the earlier sealed synthetic receipt. Check the
+frozen protocol and parent registration and requalify the exact ledger
+before-source order, competing ledger handles, interrupted claim,
+same-grant review deadline and zero-real-look disposition with separate
+synthetic fixtures. Keep Q121 Mode 4 and native account contracts intact.
+Use one installation, one numerical worker, up to two synthetic ledger
+callers, 32 MiB total incremental disk including 4 MiB retained, 1 GiB
+RSS, 180 seconds per command and 5 GiB reserve. Inventory offline site,
+pytest, cache and synthetic scratch. No fresh financial execution,
+optimizer, access grant, signed-review substitution or independent outcome
+read is authorized by the local rehearsal.
+
+**Phase 11 exit.** The /72 installed wheel passed eight metadata and
+synthetic controls and the focused replacement-grant control. The exact
+frozen protocol and original parent matched. The original public
+synthetic pair, incomplete arms and terminal loss remain in their
+scopes. An interrupted fixture booking prevented both concurrent and
+later openings. Exact review requires the booked current grant. Record
+one authenticated operator and durable directory per real family before
+access. Steps 53–54 are gated. All ten external bindings remain absent
+and independent outcome reads and looks remain zero. Cleanup verified
+52 paths and left zero scratch. Phase 12 local qualification is approved
+in advance. [Phase report](../docs/upgrades/ri/ri-full-closure-p11-confirmation.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p11-confirmation.json)
+
+**Phase 11 recovery rehearsal admission on /80.** Continue step 52
+on RI `e9b3898` and Q121 `ea141a8`. Reuse the exact /79 core wheel
+inherited by /80. The shared plan has a disjoint Q121 worktree hunk
+and no executable delta. RI owns ledger behavior. The operator and
+data owner still own the real authoritative binding. Use an isolated
+synthetic claim with a crash before source access and an independent
+fixture checkpoint of its digest. Rehearse exact restore, absent or
+changed claim refusal and a spent result with a missing terminal.
+Verify the pinned plan and all ten real admission fields as metadata.
+Use one worker, 256 MiB RSS, 90 seconds per command and up to 24 MiB
+incremental disk with 4 MiB retained and a 5 GiB reserve. Inventory
+only the local install, fixture stores and cache. Preserve the
+rehearsal receipts and exact wheel. The existing approval covers the
+synthetic check. The operator and reviewer approvals remain gated.
+[Repeated-look guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07)
+
+**Phase 11 recovery rehearsal exit on /80.** The installed ledger
+durably booked one synthetic look before the simulated interruption.
+The fixture operator check refused absent or changed authority,
+including a changed claim with a valid internal digest. The exact
+restored claim kept its spent disposition. The installed ledger
+refused a repeat before archive access and preserved the missing
+terminal state. Five controls passed with zero archive openings,
+executed arms and independent looks. Cleanup verified 18 protected
+paths with zero scratch. The real operator and data-owner binding,
+current grant and independent reviewer remain outstanding. Steps
+53–54 and the real first-look approval stay gated.
+[Recovery report](../docs/upgrades/ri/ri-full-closure-p11-recovery-80.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p11-recovery-80.json)
+
+**Phase 11 review continuity rehearsal admission on /84.** Continue
+step 52 on RI `3b05b87` and Q121 `0027bac` using the exact qualified
+/84 direct wheel. Exercise exact review, expired grant, and a directory
+replacement during fixture reviewer authentication. Preserve observed
+review and spent-claim dispositions with zero outcome opens. RI owns
+the rehearsal. Q121 /85 owns disjoint FX and native import changes.
+Use one worker, 256 MiB RSS, 90 seconds, 24 MiB peak incremental disk
+including 4 MiB retained and a 5 GiB reserve. Inventory one offline
+consumer and the fixture and cache scratch. Existing approval covers
+the local fixture and metadata only. The real store, grant and review
+remain owner-gated.
+[Repeated-look guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+[Installed /84 report](../docs/upgrades/ri/ri-full-closure-p12-installed-84.md)
+
+**Phase 11 review continuity rehearsal exit on /84.** Step 52
+reproduces the review-store gap on the exact installed wheel. An
+unchanged fixture store saves the correct signed-result identity. The
+expired grant is refused. A replacement during reviewer authentication
+receives the review alone, while the original keeps its spent claim
+and terminal. Readback of the replacement has no booking. Running
+against the original again is refused before outcome access. The
+six fixture receipts and 20 input pins survive cleanup with zero
+scratch. Real outcomes read and looks booked remain zero. The RI
+ledger owner needs an exact-store implementation decision with the
+authenticated operator before the real admission at steps 53–54.
+[Review continuity report](../docs/upgrades/ri/ri-full-closure-p11-review-continuity-84.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p11-review-continuity-84.json)
+
+**Phase 11 review continuity correction admission.** Continue step 52
+on RI `6588ba9` and terminal Q121 `/84`. Verify the booking and sealed
+result and write the review through one directory descriptor. Refuse
+if the path resolves to a replaced or missing directory after reviewer
+authentication. Keep the grant, verdict, receipt format, booking and
+public signature. Cover stable review, expiry, restored exact store,
+directory, symlink and missing-path replacement, duplicate review and
+zero archive openings. Q121 owns the disjoint /85 import and native
+FX contract. Use one worker, 512 MiB RSS and 120 seconds per command,
+16 MiB peak additional disk including 4 MiB retained and a 5 GiB
+reserve. Inventory synthetic pytest files and caches in one ignored
+scratch root. The existing local contract applies. The authoritative
+operator and recovery policy and all external RI-F gates stay open.
+[Repeated-look guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+[Reproduced gap](../docs/upgrades/ri/ri-full-closure-p11-review-continuity-84.md)
+
+**Phase 11 review continuity correction source exit.** The existing
+review API now validates the exact booking and result and seals through
+one descriptor. If the path changed during authentication, the operation
+refuses before writing. All three replacement cases reproduced the
+prior failure and passed on the fixed source. Eleven local cases pass,
+including exact restoration, spent-look and duplicate-review refusal,
+grant expiry and unchanged readback. Cleanup reverified 33 paths,
+preserved both test outcomes and left zero scratch. The corrected
+consumer needs its Phase 12 installed rerun. Ten external RI-F bindings,
+the real operator authority and recovery decision, one-look approval and
+reviewer acceptance remain open. Real looks and outcomes read stay zero.
+[Correction report](../docs/upgrades/ri/ri-full-closure-p11-review-correction-84.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p11-review-correction-84.json)
+
+**Phase 11 booking continuity source exit on /112.** Step 52
+reproduces two fixture failures where a ledger directory replacement
+reaches the blocked outcome reader. The source change holds the same
+directory descriptor during grant authentication and booking. It
+refuses a replacement observed before booking and checks again after
+the durable claim, before source access. If the directory changed
+after booking, the original store retains the spent claim and a failed
+terminal receipt. Same-store readback and repeat refusal still pass.
+The 13 selected fixture cases pass. Five native-account cases remain
+deselected under this admission. Cleanup preserves both baseline
+failures and the passing receipt and recovers 225,280 tmpfs bytes.
+
+RI owns the same-invocation continuity check. Q121 owns its separate
+recorded order changes and OMA retains its /111 runtime scope. The
+real operator still owns the canonical store across invocations and
+authorized recovery. Ten authoritative bindings, separate first-look
+approval, independent review and final delivery remain open. This
+slice reads zero real outcomes and books zero independent looks.
+[Repeated-look guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s07) ·
+[Booking continuity receipt](../docs/upgrades/ri/ri-full-closure-p11-booking-continuity-112.json)
+
+<a id="ri-full-closure-p12"></a>
+#### Phase 12 — RI-12 final tuple, release review and controlled delivery
+
+56. Freeze the final RI/Q121 source and qualified native package tuple, audited scope, guide and machine receipts. Recheck shared contracts and invalidate or rerun affected evidence, including INT-02, INT-09 and V11-01.
+57. Run exact affected source, native/reference and offline direct and sdist-rebuilt wheel regression, access, compatibility, rollback, performance, custody and clean exit checks.
+58. Reconcile each of the 216 rows, guide acceptance gates and required Q121 dependencies against the release scope. Obtain verified mandatory evidence or an authorized disposition where allowed. Publish immutable candidate artifacts, scoped release decisions and remaining blockers.
+59. With separate authorization, run the exact approved CI workload on the pinned candidate. Preserve logs and rerun affected gates if source or artifacts change before an independently approved merge.
+60. With separate release authorization and verified CI and merge, publish and verify the approved distribution, documentation, signatures and tagged artifact hashes. Record the rollback owner and final handoff, or retain the release gate with the exact missing prerequisite.
+
+**Exit.** The accepted release tuple, its deliverables, rollback and each
+approval have exact evidence. Unresolved mandatory prerequisites keep
+full closure open.
+[Qualification and acceptance guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+[RI-12](#ri-12) · [Clean build and test](../docs/BUILD_TEST_CLEANUP.md)
+
+**Phase 12 local admission.** Start on RI `9245286` and qualified Q121
+/72 `d0245b4` or its next eligible terminal after owner impact review.
+Compose an exact disposable candidate and verify tracked sources and
+test origins. Reuse the Phase 10 direct wheel and sdist if the core
+and packaging pins match. Rebuild the sdist wheel offline and verify
+the exact members and digests. Test synchronized source and both
+isolated wheel installations serially. Verify historical dossier and
+disabled defaults on the exact prior rollback wheel, and reconcile the
+terminal Q121 native archive, original values and current native wheel.
+Reconcile 216 requirement rows and 29 guide delivery gates with owner,
+scope and evidence. Budget one runner, 1 GiB RSS, 240 seconds per
+command, 5 GiB reserve and up to 44 MiB incremental disk including
+7 MiB retained. Inventory source/Git, tests, build/extraction, one
+installation and cache scratch. Stage and retire serially to preserve
+the reserve. This admission covers local checks, artifact custody and
+rollback. Owner-eligible live execution, holdout, CI, merge and release
+keep their approval gates.
+
+**Phase 12 local exit.** The /72 candidate `56e50d6` passed 204 cases on
+each of synchronized source, direct wheel and sdist-rebuilt wheel. Both
+wheels are byte-identical and match 819 core source members. The exact
+prior wheel reinstalls with the same legacy dossiers, response and
+disabled defaults. Later terminal /73 `7dfef05` changes two Python
+boundary modules and the native reduce-only capability. Its exact
+affected source projection and owner ELF passed 33 tests. The /73
+owner archive retained 144 validated original seals. Q121 owns execution
+corrections and RI owns the corresponding capture/read-side controls.
+The shared plan hunks are disjoint. The separate successor below
+qualifies the /73 offline packages. Guide audit and both phased
+cleanups passed in their declared scopes.
+Steps 59–60 remain gated. [Phase report](../docs/upgrades/ri/ri-full-closure-p12-acceptance.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-acceptance.json)
+
+**Phase 12 successor admission.** Resume on RI `1b5929e` and terminal
+Q121 /73 `7dfef05` with its exact native wheel. Build the synchronized
+direct wheel, sdist and rebuilt wheel with the same offline tools. Rerun
+the 204-case source and installed roster under current package pins,
+and bind the /73 source and native impact receipt. Work serially with
+one numerical worker, 1 GiB RSS and 240 seconds per command. Budget up
+to 64 MiB incremental disk including 10 MiB retained, with 5 GiB free
+reserve. Inventory isolated source and Git data, build tree, sdist
+extraction, one installed target, pytest fixtures and caches. Q121 owns
+recorded order and native restore contracts. The next spot-order changes
+remain in progress on that branch. Build locally under the existing
+Phase 12 approval and keep the evidence and release gates open.
+
+**Phase 12 successor exit.** Exact synchronized candidate `26f0753`
+passed 204 cases each on /73 source, direct wheel and sdist-rebuilt
+wheel. Both wheels are byte-identical, match 819 source members and
+load the exact installed Q121 0.4.4 native ELF. Both installed probes
+verify the recorded correction handshake. Old dossiers, response and
+Quick report digests match the earlier rollback. Cleanup reverified
+363 protected paths and left zero scratch. The local /73 package
+gate is qualified. Final owner evidence, final freeze and steps
+59–60 remain open. [Installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-73.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-73.json)
+
+**Phase 12 Q121 /74 admission.** Resume the existing local verification on
+RI `078b8b9` and terminal Q121 /74 `e94a0d6`. Verify the owner handoff and
+original spot and checkpoint receipts before composing the candidate.
+Q121 owns actual funded spot reductions, base fees, order reservations and
+recorded replay and restore. RI/APF owns the reader and capture contracts
+that consume the qualified native owner. Compare the two shared Python
+routes, their conditional spot capability and the unified-plan hunks.
+Build the current synchronized core and run the same 204-case source,
+direct wheel and sdist-rebuilt wheel roster. On both installs verify the
+exact /74 native wheel and its recorded, correction and spot handshakes.
+Compare legacy dossiers, response and Quick bytes against the exact
+earlier rollback. Use one runner with 1 GiB RSS and 240 seconds per
+command, at most 64 MiB incremental disk including 10 MiB retained and
+5 GiB reserve. Inventory isolated Git and source, build and extraction,
+one core install, the native target, pytest fixtures and caches. Retire
+scratch between stages. Existing Phase 12 authorization covers this
+local successor. Original evidence, fresh execution, RI-F, CI, merge and
+release keep their separate gates.
+
+**Phase 12 Q121 /74 exit.** Candidate `dbdb854` passed the same 204
+cases on synchronized source, direct wheel and sdist-rebuilt wheel.
+The wheels are byte-identical, match 819 core source members and
+each loads the exact owner native 0.4.4 ELF. Both installed probes
+verify checkpoint, revised reduce-only and recorded spot reduce-only
+capabilities. The Q121 cold readback reverified 25 original seals,
+including the evidence for three valid and three refused checkpoints.
+Legacy, response and Quick bytes match the earlier offline rollback.
+Cleanup reverified 152 protected paths and left zero scratch. This
+qualifies /74 local artifacts. The next Q121 revised-spot work remains
+outside the terminal tuple at this exit. Owner evidence, final freeze
+and steps 59–60 remain open. [Installed /74 successor](../docs/upgrades/ri/ri-full-closure-p12-installed-74.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-74.json)
+
+**Phase 12 Q121 /75 admission.** Compose RI `2c280d8` with eligible
+terminal Q121 `a94fd36`, after authenticating its spot-restatement
+handoff, original checkpoint evidence and owner window controls. Q121
+owns actual funded spot, revised cash, reservation and restore authority.
+RI/APF owns the corresponding capture and readers. Compare the two
+affected Python boundary paths and the disjoint unified-plan hunks.
+Rebuild the exact core wheel and sdist offline and rerun the same 204
+cases on synchronized source and both installed distributions. Require
+the exact /75 native ELF and exercise the typed spot-admission guard
+with the new capability present and with only that capability removed
+from the compatibility descriptor. This is a read-only check before
+execution. Preserve exact legacy and rollback contracts. Use one
+runner, 1 GiB RSS, 240 seconds per command and up to 64 MiB incremental
+disk including 10 MiB retained above the 5 GiB reserve. Inventory
+isolated Git and source, build and extraction, one core install, native
+target, pytest fixtures and caches. Retire stage scratch and preserve
+all artifacts and results. The existing local approval covers this
+successor. Owner evidence, final freeze and external approvals remain
+intact.
+
+**Phase 12 Q121 /75 exit.** Candidate `6a6c0a6` passed the same 204
+cases on synchronized source, direct wheel and sdist-rebuilt wheel.
+Both wheels are byte-identical, match 819 core members and load the
+exact /75 native 0.4.4 ELF. The typed spot admission passed in both
+installed environments. With only the new spot correction capability
+removed from the descriptor, admission failed before execution with
+`MISSING_NATIVE_CAPABILITY`. Reverified 25 original owner seals and
+four matching window controls across source and both owner installs.
+Legacy, response and Quick bytes matched the offline rollback. Cleanup
+reverified 156 protected paths and left zero scratch. This qualifies
+the local /75 artifacts. The owner freeze, original evidence and steps
+59–60 remain open. [Installed /75 successor](../docs/upgrades/ri/ri-full-closure-p12-installed-75.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-75.json)
+
+**Phase 12 Q121 /76 admission.** Compose RI `319b00b` with eligible
+terminal Q121 `2cd8a6f`. Reverify the corrected owner source gates,
+the first failed strict run and the v2 checkpoint seals. Q121 owns
+the native spot balance, outstanding principal, interest, payable,
+reservation and restore contracts. RI/APF owns the evidence readers
+and capture. The replay capability is affected for recorded and
+modeled spot. Compare the shared contract and plan before composing.
+Build both exact offline distributions and run the same 204 tests on
+source and both wheels. Use the exact native wheel for the installed
+controls. Check both typed spot requests with the new capability and
+then with only that capability removed. Preserve earlier correction
+guards and the legacy/rollback comparisons. Use one runner, 1 GiB RSS,
+240 seconds per command and up to 64 MiB incremental disk including
+10 MiB retained above the 5 GiB reserve. Inventory isolated Git and
+source, package build and extraction, one core installation, one
+native target, pytest fixtures and caches. The retained admission
+preserves the original 51 MiB forecast for staging. The installed
+suite runs once per distribution after rechecking the free reserve.
+Retire each target after sealing its receipt. This successor follows
+the existing local approval. The owner evidence and external
+authorization gates remain in force.
+
+**Phase 12 Q121 /76 exit.** Candidate `a77713f` passed the same 204
+cases on synchronized source, direct wheel and sdist-rebuilt wheel.
+The wheels are byte-identical and match 819 core source members. Both
+installs used the exact /76 native ELF and verified modeled and
+recorded spot admission. Removing only the liquid-owned capability
+gives `MISSING_NATIVE_CAPABILITY` for both before execution. Exact
+legacy, response and Quick bytes match the earlier rollback. The
+first Q121 strict failure and the three corrected 3,319-case strict
+receipts were reverified with 27 v2 seals, six refused and three
+valid checkpoint restores. Cleanup reverified 165 protected paths
+and left zero scratch. Local /76 artifacts are qualified. Original
+evidence, the final owner freeze and steps 59–60 remain open.
+[Installed /76 successor](../docs/upgrades/ri/ri-full-closure-p12-installed-76.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-76.json)
+
+**Phase 12 Q121 /77 admission.** Compose RI `2b297eb` with terminal Q121
+`4fa59a7`. Check all eight changed Python paths against the owner
+handoff and verify the /76-equivalent native wheel before use. Q121
+owns the imported V6 action prefix, financial position, FX, receipt
+and restore contracts. RI/APF owns the source-bound capture and
+reader contracts. Review the disjoint plan hunks and keep the exact
+54 GiB-free threshold out of the release criteria. Rebuild and test the
+two exact offline distributions and run the same 204 cases on source,
+direct wheel and rebuilt wheel. Verify both installed imported-root
+preflights using the owner sidecar identities for isolated and cross.
+Check that a missing or untyped predecessor stops before native owner
+creation. Reverify the original Q121 archive and retained RI rollback
+without new financial execution. Use one runner, 1 GiB RSS, 240 seconds
+per command and up to 64 MiB incremental disk with 10 MiB retained
+and a 5 GiB free reserve. Inventory isolated Git and source, build and
+extraction, one core install, native target, pytest and cache scratch.
+Retire stages serially and preserve receipts. The existing local
+approval covers this successor. Owner evidence, final freeze and
+external approvals remain gated.
+
+**Phase 12 Q121 /77 exit.** Candidate `40b270b` passed the same 204
+cases on synchronized source, direct wheel and sdist-rebuilt wheel.
+Both wheels match 820 core members and each other byte for byte. The
+exact native wheel and ELF match /76. Both installed preflights bind
+the archived predecessor identities for isolated and cross. Changing
+the predecessor changes the root identity. Missing and untyped
+prefixes stop before native owner creation. Owner readback verified
+52 seals, six original and six restored books, and zero new fills in
+the final restored generation. Legacy, response and Quick bytes match
+the earlier rollback. Cleanup verified 192 protected paths and left
+zero scratch. This qualifies the local /77 artifacts. Owner evidence,
+final freeze, CI, merge and release remain gated.
+[Installed /77 successor](../docs/upgrades/ri/ri-full-closure-p12-installed-77.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-77.json)
+
+**Phase 12 Q121 /78 admission.** Compose RI `22c6e3d` with terminal Q121
+`91c84d9` after comparing file, symbol and contract ownership. Q121
+owns the four imported-action source changes and the recorded principal,
+interest, unit, limit and settlement contracts. RI owns source-bound
+capture and dossier readback. The shared plan hunks are disjoint.
+Verify the owner publication and original archive, reuse its unchanged
+exact native wheel and ELF, and run the same 204 cases on synchronized
+source, direct wheel and sdist-rebuilt wheel. Verify both installed
+preflights and cutoff controls before 24, 25, 30 and 31 on small
+synthetic posting rows. Check missing and untyped predecessors,
+inconsistent postings, prior rollback and disabled defaults.
+Use one runner, 1 GiB RSS, 240 seconds per command and up to 64 MiB
+incremental disk with 10 MiB retained and a 5 GiB reserve. Inventory
+isolated Git and source, build and extraction, one core install, native
+target, pytest and cache scratch. Retire scratch serially and preserve
+exact artifacts and receipts. This successor uses the existing local
+approval. External evidence and delivery approvals remain gated.
+[Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Phase 12 Q121 /78 exit.** Candidate `f1d6cd4` passed the same 204
+cases per consumer on synchronized source, direct wheel and sdist-rebuilt
+wheel. The two distributions share 821 verified core members and the
+wheels match byte for byte. Both installed consumers use the unchanged
+exact native wheel. They bind the archived isolated and cross root
+identities, reject missing or untyped predecessors before native owner
+creation, and verify posted principal and interest in scoped cutoff
+controls. Q121 authenticated 48 seals, six restored terminal books
+and zero final-generation fills. Legacy, response and Quick bodies
+match the rollback. Final cleanup verified 189 protected paths and
+left zero scratch. The matrix links the owner debt slice to `MET-10`
+and `V12-39` with their existing scoped verdicts. Local acceptance is
+complete for /78. Q121 owns the in-flight foreign-denominated debt
+changes. Final freeze and owner evidence remain open.
+[Installed /78 successor](../docs/upgrades/ri/ri-full-closure-p12-installed-78.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-78.json)
+
+**Phase 12 Q121 /79 admission.** Compose RI `8899c10` with terminal
+Q121 `0bdf92b`. Q121 owns changes to four paths implementing native
+debt by denomination, causal accrual and payment FX, scope-opening
+net cash rounding and imported action settlement. RI owns readback
+and coverage. The shared plan edits are disjoint. Reuse the unchanged
+exact native wheel and verify the owner archive and publication.
+Rerun the 204-case roster on synchronized source, direct wheel and
+sdist-rebuilt wheel. Verify both installed imported-root preflights,
+posting integrity, cutoff and net-cash rounding on small synthetic
+posting and quote rows, plus the previous rollback and disabled
+defaults. Use one runner, 1 GiB RSS, 240 seconds per command and up
+to 64 MiB incremental disk including 10 MiB retained with a 5 GiB
+free reserve. Inventory isolated Git and source, build and extraction,
+one core install, native target, pytest and cache scratch. Retire
+scratch serially and preserve receipts. The existing approval covers
+local qualification. The external evidence and delivery gates apply.
+[Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Phase 12 Q121 /79 exit.** Candidate `1792140` passed the same 204
+cases on synchronized source, direct wheel and sdist-rebuilt wheel.
+Both wheels match byte for byte across 821 core members. Both
+installed consumers bind the original isolated and cross root
+witnesses with the unchanged native wheel. They reject absent or
+untyped prefixes, verify the posting/cutoff checks and distinguish
+rounding of net foreign cash from rounding the debt separately.
+Q121 authenticated 48 seals and six restored terminal books. The
+named owner scope records accrual and payment at their respective
+causal FX fixings, net opening baseline 818, durable receipt 36
+and zero final-generation fills. The matrix attaches the scoped
+producer evidence to `MET-10` and `V12-39`. The prior legacy,
+response, Quick and disabled-default controls pass. Cleanup verified
+202 protected paths and left zero scratch. The local /79
+exit qualifies this tuple. Final freeze and owner gates remain open.
+[Installed /79 successor](../docs/upgrades/ri/ri-full-closure-p12-installed-79.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-79.json)
+
+**Phase 12 Q121 /80 evidence admission.** Compose RI `d5092cd` with
+terminal Q121 `ea141a8` and verify the guide and unified-plan contracts.
+The Q121 change is documentation and producer evidence. Q121 owns
+matcher behavior and original replay scope. RI owns cold evidence
+readback. The two unified-plan changes are disjoint. Compare all
+source and packaging paths to /79 before reusing the exact previous
+wheels, sdist, native artifact and regression receipts. Verify the
+owner terminal, publication, tracked seals and four selected timeline
+oracles as metadata. Check the two pre-entry and two post-entry
+cases, the modeled path split, the caller's parent/OCO ownership
+control and the limits of the replaced producer source.
+Use one worker, up to 32 MiB incremental disk including 4 MiB retained,
+a 5 GiB free reserve and 180 seconds per command. Inventory isolated Git
+objects, the transient source projection and pack verification scratch.
+Keep artifacts, Git pack and logs. Existing local approval covers this
+readback. The new admission needs no original market reads or replay.
+[Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Phase 12 Q121 /80 evidence exit.** Candidate `084eda9` matches /79
+on 823 source/build pins, 821 package members, five build metadata
+members and all test inputs. Reused 204 passing cases per consumer
+from exact /79 receipts. No executable package input changes in /80.
+Four owner chronology oracles verify pre-entry and post-entry TP
+separately and retain the fixed OHLC/OLHC and parent/OCO distinctions.
+RI opened the sealed metadata with zero raw market reads or new
+replays. Scoped upstream evidence is linked to `V12-42`, `V12-45`
+and `V12-50`. Cleanup verified 51 protected paths and zero scratch.
+The Q121 sealed working plan includes a separate unrelated line.
+RI preserved it and composed with the committed Q121 plan. Final
+freeze and external owner gates remain open.
+[Evidence /80](../docs/upgrades/ri/ri-full-closure-p12-evidence-80.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-evidence-80.json)
+
+**Phase 12 review register admission on /80.** Continue step 58 on
+RI `5d06020` and Q121 terminal `ea141a8`. The in-flight Q121 late
+product restatement changes receipt, risk and native transport
+contracts. Q121 owns those changes. RI owns the acceptance readback
+and has no executable overlap. The shared working-plan edits are
+disjoint. Reconcile the immutable 216 requirement rows and the 29
+delivery checkboxes, preserve each scoped and final status, and verify
+every evidence receipt and exact pointer. Bind the current Phase 9,
+11 and 12 proof, artifact digests, review cutoff state, custody and
+separate approval gates. Use one process for a read-only check with
+a 128 MiB RSS ceiling and 60 seconds. No build, execution, new data
+access or scratch is needed. Record a pre-release review register for
+the exact qualified tuple, with final scope and current gaps open.
+[Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Phase 12 review register exit on /80.** Two read-only passes agree on
+216 guide rows, 29 delivery checks, 76 receipt digests and 162 exact
+assertions. The review register preserves both status fields on all
+rows, including the five scoped rows with open full gates. It binds
+the Phase 9 installed catalog, Phase 11 synthetic recovery and the
+equal /79 package inputs used by /80. The initial fragment check
+omitted the V1.1 heading anchor. Its failure is retained and both
+qualified passes cover all 40 rows. The audit left zero scratch.
+Step 58 has local review evidence on this tuple. Mandatory owner
+evidence, final candidate freeze and CI, merge and publication stay
+open with their assigned approvals.
+[Review report](../docs/upgrades/ri/ri-full-closure-p12-review-register-80.md) ·
+[Machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-80.json)
+
+**Phase 12 Q121 /81 admission.** Compose RI `21509f1` with terminal
+Q121 `5769c1e`. Read the exact prior /80 archive and current owner
+handoff. The shared plan hunks are disjoint. Q121 owns three Python
+paths and four Rust paths for late product correction, receipt
+tracking, transport and gross risk. RI owns read-side qualification.
+Rebind the exact new native wheel and ELF. Verify owner checkpoints,
+the two signed outstanding-claim cases and delayed payment receipt.
+Run the 204-case roster on synchronized source, direct offline wheel
+and sdist-rebuilt wheel. Verify both installed native capabilities
+and posting controls, prior rollback, Quick bytes and disabled
+defaults. Use one process at a time, 1 GiB RSS, 240 seconds per
+command, a 72 MiB incremental disk budget with 12 MiB retained and a
+5 GiB reserve. Inventory isolated Git/source, build and extraction,
+one core install and one staged native artifact, pytest and cache.
+Retire scratch serially and preserve receipts. The local scope uses
+the existing approval. External evidence and delivery remain gated.
+[Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Phase 12 Q121 /81 exit.** Candidate `4b4f573` passed the same
+204 cases on synchronized source, direct wheel and sdist-rebuilt
+wheel. The two wheels match byte for byte across 821 core members.
+Both installed consumers verify the new exact native wheel, required
+recorded risk and restatement capabilities, the native descriptor
+and both synthetic posting signs. The owner proof keeps the original
+partial payment and funding, restates the outstanding amount and
+waits for the actual compensation receipt. In the delayed case,
+Alpha waits until 34 and Beta still closes at 33. RI checked 138 owner
+seals and reconciled 96 stage and book inputs. Legacy, Quick, response
+and disabled defaults match their rollback scope. Cleanup verified
+295 protected paths with zero scratch. Final freeze, owner evidence
+and delivery remain gated. The coverage matrix links the producer
+slice to `MET-10`, `V12-39` and `V12-49`.
+[Installed /81 successor](../docs/upgrades/ri/ri-full-closure-p12-installed-81.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-81.json)
+
+**Phase 12 cross-fit package admission on /81.** Continue steps
+56–58 with RI `1c5bb7c` and terminal Q121 `5769c1e`. The /82
+imported-product boundary is in progress and Q121-owned. The RI
+cross-fit reader and regression have disjoint files, symbols and
+contracts. The shared plan hunks are disjoint. Compose the pinned /81
+producer first in an isolated index. Verify the phase 9 source fix is
+the only changed core package member, then build the direct wheel,
+sdist and rebuilt wheel offline. Run the prior 204 cases plus the new
+cross-fit cap test on synchronized source and both installations.
+Reuse the exact /81 native wheel and check the capability and posting
+controls on both installs. Recheck original Quick, research, APF,
+response and defaults. Retain the exact artifacts, source pack, failing
+receipts and gate limits. Use one worker, 1 GiB RSS, 240 seconds per
+command and 80 MiB incremental disk including up to 12 MiB retained,
+with 5 GiB free reserve. The ignored scratch inventory includes the
+isolated Git/source trees, build and extraction, one core install,
+one native install, synthetic pytest and example inputs, and caches.
+Retire scratch serially as recorded. A later producer terminal requires
+its own impact check and affected reruns. Final evidence and delivery
+remain gated under the existing plan.
+[Cross-fit source receipt](../docs/upgrades/ri/ri-full-closure-p09-crossfit-budget-81.md) ·
+[Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Phase 12 cross-fit package exit on /81.** Exact candidate `a93d021`
+passes 205 tests on synchronized source, direct wheel and sdist-rebuilt
+wheel. Both offline wheels match byte for byte and only one of 821
+core members differs from the previous /81 package. Both installed
+consumers pass the exact /81 native capability and posting checks.
+Legacy dossiers, response-v1 and disabled WFO defaults reproduce on
+the candidate and rollback. The matrix verifies 78 receipt identities
+and 185 exact assertions across 216 rows. It binds this slice to
+`V12-18` and `V12-59`. Cleanup reverified 129 paths and left zero
+scratch. Q121 /82 terminal `2badecb` arrived during verification.
+Its imported root, append and restore boundaries need a separate
+affected rerun on the new source/native tuple under steps 56–58.
+Final release and original evidence gates remain open.
+[Cross-fit package report](../docs/upgrades/ri/ri-full-closure-p12-crossfit-package-81.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-crossfit-package-81.json)
+
+**Phase 12 /82 producer admission.** Continue step 56 on RI `86b0d0b`
+and Q121 terminal `2badecb`. Verify the parent link, publication
+delta, native/core artifacts, eight original checkpoint identities,
+24 cross-consumer outcomes and old-native rejection from exact owner
+receipts. Q121 owns sealed predecessor product authority at root,
+append and restore, plus readback before finalization. Its in-flight
+FX work also touches `financial_action_import.py`. Use committed
+/82 bytes for producer source and package verification. RI owns
+evidence joins and diagnostic consumers. RI and Q121 executable
+surfaces are disjoint and the shared plan hunks are disjoint.
+Use one worker, 256 MiB RSS, 90 seconds and 4 MiB retained disk with
+5 GiB reserve. Inventory zero build, install or scratch. Treat binary
+checkpoints and prefix objects as bytes for verification. Preserve
+all original failures and holdout restrictions. The next package
+stage composes /82 first and reruns the 205-case suite, affected
+native handshakes, selected readback and rollback on exact artifacts.
+The Q121 owner report is `docs/upgrades/q121-16/IMPORTED_V6_PRODUCT_PREFLIGHT_REPORT.md`
+at `2badecb`.
+[Acceptance guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Phase 12 /82 producer readback exit.** Verified eight original
+checkpoint identities and 24 owner results across three consumers.
+Each consumer retains four early refusals and four restores. Valid
+processed checkpoints add zero fills and retain receipts 46 and 49.
+The older native module has two typed no-work capability refusals.
+The producer artifact and source pins qualify /82 for RI composition.
+Cleanup reverified 33 pins with zero scratch. The 205-case package and
+native consumer reruns remain open on /82 under steps 56–58.
+[Producer report](../docs/upgrades/ri/ri-full-closure-p12-producer-82.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-producer-82.json)
+
+**Phase 12 /82 package admission.** Compose RI `2683a06` on the
+committed Q121 terminal `2badecb` in an isolated index. Q121's
+working FX changes overlap `financial_action_import.py` at the
+producer contract. They remain in the Q121 worktree. RI owns the
+consumer and evidence checks. The shared plan hunks are disjoint.
+Verify precisely the two producer Python deltas relative to the
+cross-fit-qualified /81 package. Build the direct wheel, sdist and
+rebuilt wheel offline. Rerun the 205-case roster on source and both
+installed packages. Check the new imported-product handshake, the
+existing /81 restatement controls and the /81 native mismatch on
+both installed packages with their exact binaries. Verify legacy
+dossiers, response and default parity, plus the prior rollback.
+Use one worker, 1 GiB RSS and 240 seconds per command. Allow
+88 MiB incremental disk including 12 MiB retained, with 5 GiB
+free reserve. Inventory the isolated index, object store and source,
+build and extraction, one core and one native installation at a time,
+pytest and synthetic evidence scratch, and command caches. Retire
+them serially and preserve exact artifacts, test and owner receipts.
+This work uses no new financial execution, optimizer or holdout.
+[Installed qualification guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+[Producer pins](../docs/upgrades/ri/ri-full-closure-p12-producer-82.json)
+
+**Phase 12 /82 package exit.** Candidate `25cae83` has the same
+205 passing cases on synchronized source, the direct wheel and the
+sdist-rebuilt wheel. Both wheels are byte-identical. Two of 821 core
+members change from the /81 cross-fit tuple. Both packages retain
+the previous restatement controls and forward the imported prefix
+through the /82 native descriptor. Both return a typed capability
+refusal with zero imported factory calls on /81 native. Recorded
+owner checkpoint evidence retains its exact scope. Legacy and
+rollback readbacks pass. The source map preserves 37 symbols,
+and 29 guide items retain open final signoffs. The 216-row matrix
+links the package evidence to `INT-07`, `V12-30` and `V12-58`.
+Cleanup reverified 181 paths and left zero scratch. The in-flight /83
+FX boundary, final owner freeze and release gates remain open.
+[Installed /82 report](../docs/upgrades/ri/ri-full-closure-p12-installed-82.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-82.json)
+
+**Phase 12 /83 package admission.** Continue steps 56–58 with RI
+`dbae19d` and committed Q121 `3de606c`. Q121 owns initial FX,
+reporting joins and the imported stream warranty. RI owns catalog
+ordering and the diagnostic consumers. Only the unified plan overlaps
+in Git and its hunks are disjoint. Admit the publication chain and
+original Q121 FX and checkpoint evidence before composing /83 first.
+Rebuild both offline distributions. Verify three producer Python
+changes and one RI catalog change. Run the prior 205 cases plus the
+catalog ordering regression on each consumer. Reuse the exact native
+wheel and verify its existing boundary and the new FX validation with
+an isolated synthetic input. Recheck legacy readback and rollback.
+One worker, 1 GiB RSS, 240 seconds per command, 88 MiB incremental
+disk with 12 MiB retained and 5 GiB reserve. Inventory isolated Git,
+source, package build and extraction, one core and one native site,
+synthetic inputs, pytest and local command caches. Retire them
+serially. Original economic execution is read from sealed evidence.
+No new financial, optimizer or holdout work is admitted.
+[Acceptance guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+[Catalog source evidence](../docs/upgrades/ri/ri-full-closure-p09-catalog-allocation-82.md)
+
+**Phase 12 /83 package exit.** Candidate `43801cc` passes 206 cases
+on source and both byte-identical offline wheels. The four changed
+package members are three Q121 FX sources and the RI catalog hook.
+The unchanged /82 native passes the imported-product gate, while
+/81 native fails before the imported factory call. Both /83 core
+installs pass the FX quote and clock controls. Eight original
+checkpoint identities and 24 altered-FX refusals qualify in the
+owner archive. Legacy and rollback outputs match. The 216-row matrix
+links the new receipt to `V12-30`, `V12-49` and `V12-59`.
+Cleanup reverified 215 paths with zero scratch. Q121 /84 opening
+mark work overlaps producer FX knowledge and import. Those changes
+need terminal admission and an affected rerun. Original evidence,
+review and controlled delivery remain open.
+[Installed /83 report](../docs/upgrades/ri/ri-full-closure-p12-installed-83.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-83.json)
+
+**Phase 12 /84 package admission.** Continue steps 56–58 on RI
+`2bb0fb7` and admitted Q121 `0027bac`. Compose the committed Q121
+tree first. Q121 owns the imported V6 opening marks, FX, reporting
+join and native restoration contract. RI owns the package consumers.
+The trees share the unified plan with disjoint hunks. The in-flight
+/85 Python preflight, Rust carry and native capability overlap on
+the same contract, so consume only /84 commit and /84 terminal pins.
+Verify the direct wheel and exact offline sdist rebuild and the two
+producer member changes. Repeat the included 206-case RI roster and
+test committed marks with synthetic frames on source and both installs.
+Retain existing FX, native bridge, typed refusal and rollback controls.
+Read the sealed real original from the owner archive. Use one worker,
+1 GiB RSS, 240 seconds per command, 88 MiB peak incremental disk,
+12 MiB retained and a 5 GiB reserve. Inventory ignored isolated Git
+and source staging, build/extraction directories, one core and one
+native site, pytest and command caches. Retire serially after host
+process checks. Current authority covers local build, regression and
+sealed archive readback. No new account replay or independent look.
+[Acceptance guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+[Producer readback](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-84.md) ·
+[Prior qualification](../docs/upgrades/ri/ri-full-closure-p12-installed-83.md)
+
+**Phase 12 /84 package exit.** Exact candidate `a15e01d` passed
+206 cases on each of source, direct wheel and sdist-rebuilt wheel.
+The two wheels are byte-identical. Only the two declared producer
+modules changed among 821 core members. Mark and FX probes agree on
+all three consumers. The latest actually dispatched mark qualifies.
+The controls reject changed opening values and metadata, a future
+mark and missing or mismatched observation evidence. Both installs
+verify the existing native capability and posting controls. The /81
+native fails before the imported factory on both installs. The
+sealed owner records four original rows and 58 affected native cases
+in each owner environment. Legacy, default and rollback digests match.
+The 216-row matrix resolves 81 receipts and 224 exact assertions.
+Cleanup reverified 224 paths and zero scratch. Q121 /85 still needs
+its terminal and affected rerun. Final owner evidence, independent
+review and steps 59–60 stay open.
+[Installed /84 report](../docs/upgrades/ri/ri-full-closure-p12-installed-84.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-84.json)
+
+**Phase 12 /84 review correction package admission.** Continue steps
+56–58 on RI `188424d` and the same eligible Q121 `/84` tree and native
+wheel. Only the RI confirmation ledger changes among core members.
+Rebuild the direct wheel and the offline sdist wheel. Verify exact
+source and test origins. Repeat the previous 206 cases plus all three
+replacement and exact-restore cases on source and both installs.
+Repeat the existing mark, FX, native, legacy and rollback controls.
+Use one worker, 1 GiB RSS, 240 seconds per command, 88 MiB peak disk
+including 12 MiB retained and a 5 GiB reserve. Inventory the isolated
+Git and source stage, package build and extraction, one core and one
+native consumer, pytest scratch and caches. Retire them serially.
+Q121 /85 is in flight and owns the independent FX source and native
+changes. The shared plan hunks are disjoint. Its affected rerun stays
+at its eligible terminal. Existing authority covers local fixtures and
+sealed owner readback. Real admission, CI and delivery stay gated.
+[Correction source evidence](../docs/upgrades/ri/ri-full-closure-p11-review-correction-84.md) ·
+[Acceptance guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Phase 12 /84 review correction package exit.** Candidate `f16bf7a`
+passed 209 matched cases on source and both byte-identical offline
+wheels. The three new regressions refuse a replaced directory, symlink
+and missing path, then verify exact restoration and exclusive review.
+The ledger is the only changed member among 821. Mark, FX, native
+compatibility, Quick, legacy and rollback checks reproduce the /84
+controls. The matrix verifies 216 requirements, 82 receipts and 234
+exact assertions, with scoped evidence for `V12-24` and `V12-25`.
+Cleanup reverified 288 paths and left zero scratch. The RI-F code fix
+qualifies locally. The actual operator, grant, holdout and independent
+review remain gated. The Q121 /85 terminal and affected native/FX run
+and the final delivery steps remain open.
+[Installed review correction](../docs/upgrades/ri/ri-full-closure-p12-review-package-84.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-package-84.json)
+
+**Phase 12 /85 candidate admission.** Continue steps 56–58 and the
+Phase 2 custody check on RI `21ce5d0` and Q121 `bb186b2`. Q121 owns
+the four Python import and valuation modules, its Rust carry and
+restore changes, and the new native capability. RI owns the diagnostic
+consumers and reuses its qualified ledger correction and 209 cases.
+The shared plan hunks are disjoint. Compose Q121 first after checking
+the exact terminal, sealed originals and checkpoint dispositions.
+Rebuild both offline RI wheels. Check the previous mark and numeric
+FX probes and add synthetic source, sequence and dispatch controls.
+Verify native descriptor admission and refusal through the actual
+adapter with an isolated factory. Use new native, the /84 native
+for the missing FX-source capability, and the /81 native for the
+missing product capability. No new native account execution or
+optimizer or holdout run. Use one worker, 1 GiB RSS, 240 seconds per
+command, 96 MiB peak incremental disk including 13 MiB retained,
+and a 5 GiB reserve. Inventory isolated Git and source staging, build
+and extraction, one core and one native target, pytest and caches.
+Retire serially after host process checks. Original and delivery
+gates remain open pending their own evidence and decisions.
+[Qualification guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+[Previous composed consumer](../docs/upgrades/ri/ri-full-closure-p12-review-package-84.md)
+
+**Phase 12 /85 package exit.** Exact candidate `b550139` passed
+209 cases on source and both byte-identical offline wheels. Four
+of 821 core members changed. Each role passed the /84 opening
+mark and numeric FX checks and the new FX source and clock probes.
+Both installs verify the /85 active-source capability. The /84
+and /81 native controls fail before factory admission on their
+missing FX and product capabilities. Sealed owner evidence has
+four restored and eight reopen-required checkpoint identities per
+role, with zero suffix fills for the already processed restores.
+The matrix verifies 216 requirements, 83 receipts and 249 assertions.
+Cleanup reverified 224 files and left zero scratch. Q121 /86 owns
+the imported opening frontier. Its terminal and affected reruns,
+remaining original evidence and controlled delivery stay open.
+[Installed /85 report](../docs/upgrades/ri/ri-full-closure-p12-installed-85.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-85.json)
+
+**Phase 12 /85 release register admission.** Continue step 58 on RI
+`f209e7d`, qualified candidate `b550139` and terminal Q121 `bb186b2`.
+Authenticate all current 216 rows, evidence receipt assertions, exact
+core and native artifacts and 29 guide delivery checks. Preserve each
+scope and signoff, and add the actual /81–/85 evidence where it
+applies. Record documentary owner, evidence needed and decision
+sequence for each delivery check. Q121 owns the in-flight /86 opening
+frontier. Its shared plan hunk is disjoint, and it requires separate
+terminal admission and affected reruns. Use one worker, 384 MiB RSS,
+120 seconds per command, up to 8 MiB retained disk and a 5 GiB reserve.
+Inventory zero scratch. This is a read-side local reconciliation.
+[Guide delivery](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#v12-delivery) ·
+[Prior register](../docs/upgrades/ri/ri-full-closure-p12-review-register-80.md)
+
+**Phase 12 /85 release register exit.** Two independent readbacks match
+all 216 requirement rows, 83 receipts and 249 exact assertions on
+candidate `b550139`. The 29 guide delivery checks now carry the current
+scoped evidence, accountable owners and exact remaining decisions.
+All final signoffs are open. Six requirement rows remain unestablished,
+and five scoped rows still lack full-gate evidence. The inherited
+custody, zero-look and ten external RI-F binding dispositions match.
+Cleanup reverified 95 inputs with zero scratch. Q121 /86 is still outside
+the candidate until its terminal and affected consumer validation.
+[Current review register](../docs/upgrades/ri/ri-full-closure-p12-review-register-85.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-85.json)
+
+**Phase 12 /86 read-side preflight admission.** Continue step 56 on RI
+`d286fc8` and the last admitted Q121 terminal `bb186b2`. Audit the /86
+working publication artifacts, its two opening-frontier Python changes,
+the retained predecessor comparative rows and all eight checkpoint
+packets by identity and exact disposition. Treat /86 as provisional until
+Q121 publishes its terminal. Check the actual role and cutoff scope in
+the retained metadata. Preserve the exact preflight pins for admission or
+invalidate it on any source or artifact change. Q121 owns native ingress,
+opening timing and the economic records. RI owns its metadata joins and
+consumer checks. Shared plan hunks are disjoint. Use one worker, 512 MiB
+RSS, 120 seconds, 8 MiB retained disk and a 5 GiB reserve. Inventory zero
+build, install or scratch paths. Existing authority covers the sealed
+local producer readback. No new native run or external outcome access.
+[Evidence and clocks guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
+[Qualification guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Phase 12 /86 read-side preflight exit.** The provisional producer
+artifacts match the frozen sources. Two Python package members change
+from /85, and the /86 producer direct and rebuilt wheels are identical.
+The original retained comparison covers opening timestamps 35 and 36
+under isolated and pooled-cross margin. Eight exact serialized packets
+and their sealed prefixes match each role's receipts. Four timestamp-35
+packets are refused before restore. Four later packets restore, with
+zero added fills for the two processed cases. Cleanup reverified 27
+inputs with zero scratch. The Q121 /86 terminal was absent at this
+checkpoint. RI package qualification and final release remain open.
+[Opening frontier preflight](../docs/upgrades/ri/ri-full-closure-p12-opening-frontier-preflight-86.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-opening-frontier-preflight-86.json)
+
+**Phase 12 /86 package admission.** Continue steps 56–58 with RI
+`567188b` and Q121 terminal `4f114ba`. Authenticate the terminal and
+carry the pinned preflight artifacts only as long as their hashes
+match. Compose Q121's two Python modules and native opening frontier
+first, then RI's cross-fit allocation change. The shared plan hunks
+are disjoint. Run the 209-case source and offline package roster and
+the exact two refit reports. Verify mark and FX continuity, imported
+closing frontier, new and legacy native capability refusal, rollback
+and inherited custody. Use one worker, 1 GiB RSS, 240 seconds per
+command, 96 MiB peak disk including 13 MiB retained, and a 5 GiB free
+reserve. Inventory isolated Git and source, build and extraction, one
+core and one native consumer, pytest and local caches. Retire serially
+after host process checks. Existing approval covers local fixtures and
+producer receipts. New financial, optimizer, RI-F and delivery actions
+retain their separate gates.
+[Qualification guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+[Refit source qualification](../docs/upgrades/ri/ri-full-closure-p09-crossfit-refit-allocation-85.md)
+
+**Phase 12 /86 package exit.** Candidate `906239a` passed 209 matched
+cases per environment on source and both byte-identical offline wheels.
+Two Q121 members and one RI refit member changed among 821. The /86
+bridge uses the latest sealed opening frontier and refuses missing
+opening capability on /85 native. The /81 native still refuses the
+imported-product capability. Exact sealed producer proofs cover four
+refused and four restored original packets per consumer. Both refit
+reports and their main training ledgers match bit for bit across the
+three environments. The matrix verifies 216 requirements, 84 receipts
+and 265 assertions. Cleanup verified 283 paths and zero scratch.
+The source refit allocation debt qualifies for this installed scope.
+Q121 /87 owns the in-flight imported risk and collateral continuity
+contract. Its affected reruns and all final owner and delivery gates
+remain open.
+[Installed /86 report](../docs/upgrades/ri/ri-full-closure-p12-installed-86.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-86.json)
+
+**Phase 12 /86 delivery register.** Step 58 now rebinds all 29
+delivery checks to candidate `906239a`. Two separate readbacks
+match all 216 guide rows, 84 receipt identities, 265 exact assertions
+and the exact three 209-case rosters. Four guide rows gain the scoped
+/86 evidence. Each readback verifies 265 retained pins with zero
+scratch. Existing authority covers local receipt and source readback.
+Use one worker, 384 MiB RSS, 120 seconds, 2 MiB of retained disk and a
+5 GiB reserve. There are no build, install or scratch paths. RI-12
+owns the register. The original owners retain their 29 unresolved
+signoffs and the security of the frozen RI-F store remains externally
+owned. The /86 local qualification advances the technical record.
+The final candidate, original evidence, RI-F and release remain open.
+[Delivery register /86](../docs/upgrades/ri/ri-full-closure-p12-review-register-86.md) ·
+[Machine register update](../docs/upgrades/ri/ri-full-closure-p12-review-register-86.json)
+
+**Phase 12 /87 recorded-risk readback.** Continue steps 56–58 from
+RI `1cf155e` and Q121 /86 terminal `4f114ba`. The in-flight /87
+`FinancialFxKnowledgeV1.validate_successor_opening` and
+`validate_recorded_order_risk_continuity` change the producer opening
+contract. The native `live_v2.rs` report owns the elapsed liquidity
+horizons. Q121 owns those changes. RI owns the scoped metadata readback
+and later consumer checks. Shared plan hunks are disjoint. Admit Q121
+first after its terminal, then compose RI and rerun affected source
+and installed gates, including marks, FX, opening frontier, recorded
+risk, collateral, liquidity and prior controls. The readback used one
+worker, 512 MiB RSS, 120 seconds, 8 MiB retained disk, a 5 GiB reserve,
+and an empty scratch inventory. It verified the revised wheel and sdist
+members, the exact native ELF and four original packets across all
+three producer roles. Each role restored two and refused two, with
+zero new fills on the restored packets. Two direct native results
+retain their fills, seven-unit future liability and rolled horizons.
+Cleanup reverified 48 pins and zero scratch. The /87 terminal was absent.
+The /86 package remains current. No new run or delivery gate was opened.
+[Recorded-risk readback](../docs/upgrades/ri/ri-full-closure-p12-recorded-risk-preflight-87.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-recorded-risk-preflight-87.json)
+
+**Phase 12 /87 opening-validator fixture.** Bind the same sealed
+closing time, opening mark and FX data to typed risk and collateral
+rules. The exact /86 producer control accepts a changed margin rate.
+The revised /87 package refuses nine changes and preserves three
+existing mark, FX and restore-only errors. Both admit the equivalent
+liquidity horizon normalization. Use one worker, 512 MiB RSS, 60
+seconds per role, 48 MiB peak disk and a 5 GiB reserve. The only
+scratch was the two extracted wheel consumers and their isolated
+Numba and Matplotlib caches. The initial ZIP import failure is
+retained. Cleanup reverified 22 pins and reclaimed 20,725,760
+observed bytes with zero scratch. There were zero financial calls
+and installations. Preserve these probes for the final source and
+installed reruns. Q121 owns the producer and RI-12 owns the consumer
+control. The /87 terminal, affected package checks and delivery stay
+open. [Fixture evidence](../docs/upgrades/ri/ri-full-closure-p12-recorded-risk-preflight-87.md)
+
+**Phase 12 /87 native artifact identity.** The /86 and revised /87
+native wheels expose byte-equivalent Q121 and financial stream
+descriptors despite distinct ELF hashes. Pin the exact new native
+binary in each installed /87 consumer and retain /85 and /81 as the
+prior missing-capability controls. The /86 native cannot qualify the
+new report from a descriptor match. Q121 owns native report evidence.
+RI-12 owns the exact installed identity check. The local descriptor
+probe used one worker, 256 MiB RSS, 60 seconds, an 80 MiB disk budget
+and a 5 GiB reserve. Only the two ignored native extraction targets
+were disposable. Cleanup reverified nine pins, reclaimed 55,627,776
+observed bytes and left zero scratch. No new account ran.
+[Descriptor evidence](../docs/upgrades/ri/ri-full-closure-p12-recorded-risk-preflight-87.md)
+
+**Phase 12 /87 package admission.** Continue steps 56–58 from RI
+`118ac95` and Q121 terminal `675bdba`, custody SHA-256
+`4aa648370299e01f63cdf094b42496d495f566f24b3ce9b6ccf8605a6338e024`.
+Q121 owns the two recorded-risk Python modules and the native liquidity
+report. RI owns installed compatibility and source bindings. The
+producer's plan hunk is disjoint from RI. Stage Q121 first, then RI in
+an isolated Git index. Verify the exact producer receipts and four
+original packet dispositions, the two offline core builds, 209 matched
+cases per source and installed role, opening marks and FX, frontier,
+recorded risk and collateral, exact /87 native ELF, earlier capability
+refusals, retained refit reports, compatibility, rollback and inherited
+custody. Use one worker, 1 GiB RSS, 240 seconds per command, 96 MiB peak
+incremental disk including 16 MiB retained, and a 5 GiB reserve.
+Inventory isolated Git, source, build and extraction, one core and
+one native consumer at a time, pytest and isolated caches. Verify
+host processes and hashes before retiring scratch. Existing approval
+covers the local package checks and original metadata readback.
+[Evidence guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
+[Acceptance guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+[Producer preflight](../docs/upgrades/ri/ri-full-closure-p12-recorded-risk-preflight-87.md)
+
+**Phase 12 /87 package exit.** Candidate `585e302` passed 209 matched
+cases in each of the source and two offline wheel environments.
+The wheels match byte for byte and contain 819 unchanged members
+out of 821. All three pass the nine new typed policy refusals and
+the earlier mark, FX, frontier, refit and rollback controls. Both
+installed consumers authenticate the exact /87 ELF and retain the
+/85 and /81 missing-capability controls. The sealed owner receipts
+confirm two restored originals with zero new fills and two refused
+before restore per role. The 216 guide requirements resolve 85
+receipts and 283 exact assertions. Cleanup verifies 281 files and
+zero scratch. The /88 in-flight producer change to invalidated FX
+shares `FinancialFxKnowledgeV1.validate_successor_opening`,
+`NativeFinancialStreamSessionV2` and the imported native descriptor.
+Q121 owns these changes. The plan hunks are disjoint. The /88 terminal
+and affected checks, original evidence, RI-F and delivery remain open.
+[Installed /87 report](../docs/upgrades/ri/ri-full-closure-p12-installed-87.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-87.json)
+
+**Phase 12 /88 invalidated FX preflight.** Continue steps 56–58 from
+RI `f5b2db5` and Q121 /87 `675bdba`. Q121 /88 owns
+`FinancialFxKnowledgeV1.validate_successor_opening`, the imported
+FX boundary and the public adapter capability for sealed invalidation.
+RI owns the readback and installed consumer gates. Shared plan hunks
+are disjoint. The provisional three Python and two Rust changes match
+the artifact source freeze. Four original packets match across all
+three producer roles. Pending cases add four fills each and processed
+cases add zero. The local validator binds absent FX to the exact
+invalidation authority and retains recovery order and the earlier
+derived-FX restore gate. The exact /87 extension refuses the
+invalidated case before a sentinel factory. The exact /88 extension
+reaches it. Other named controls match. No financial account ran.
+
+Readback used one worker, 512 MiB RSS, 120 seconds, 8 MiB retained and
+zero scratch. The adapter probe used one worker, 512 MiB RSS, 60 seconds
+per role, 96 MiB peak incremental and a 5 GiB reserve. Its scratch
+contained only exact extracted wheels and their caches. Cleanup verified
+47 metadata pins and 18 adapter pins with zero remaining scratch. The
+/88 terminal was absent. Admit Q121 first when eligible and rerun
+the affected source and installed gates before advancing the candidate.
+[Invalidated FX preflight](../docs/upgrades/ri/ri-full-closure-p12-invalidated-fx-preflight-88.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-invalidated-fx-preflight-88.json)
+
+**Phase 12 /88 package admission.** Continue steps 56–58 from RI
+`a334133` and Q121 terminal `b862add`, custody SHA-256
+`a4eeaa412a1c8a6e94432fb441bddb310ff8251e7ece44788c5a37fc420add3b`.
+Q121 owns the opening validator, imported authority and native
+invalidation capability. RI owns the consumer admission and retained
+evidence. The shared plan hunks are disjoint. Compose Q121 first in
+an isolated Git index. Verify both offline distributions, the matched
+209-case source and installed rosters, original restoration outcomes,
+mark, FX and source clocks, opening frontier, recorded risk, collateral,
+refit, rollback and custody. Verify opening with absent invalidated FX,
+explicit authority errors, recovery order and the earlier derived-FX
+restore gate. Pin the /88 ELF and retain /87, /85 and /81 as capability
+controls. Use one worker, 1 GiB RSS, 240 seconds per command, 96 MiB
+incremental disk including 16 MiB retained and a 5 GiB reserve. Inventory
+isolated Git, source, build, one native and one core extraction at a
+time, pytest and local caches. Verify host processes before cleanup.
+Existing approval covers the scoped local checks and retained metadata.
+[Evidence guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s02) ·
+[Acceptance guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+[Producer preflight](../docs/upgrades/ri/ri-full-closure-p12-invalidated-fx-preflight-88.md)
+
+**Phase 12 /88 package exit.** Candidate `3bc8499` passed 209 matched
+cases per source and offline wheel environment. Both wheels match by
+SHA-256 and 818 of 821 package members carry forward. Each role verifies
+the sealed invalidation and subsequent recovery, prior mark and FX
+checks, opening frontier, recorded risk, refit and rollback. Both
+installed consumers authenticate the exact /88 ELF and prove /87
+refusal before factory admission for invalidated FX. The earlier /85
+and /81 capability refusals carry forward. Original producer receipts
+prove four restores per role and zero new fills on processed packets.
+The matrix verifies 216 requirements, 86 receipts and 304 assertions.
+Cleanup reverified 294 files with zero scratch. The composed Git tree
+passes 5,433 plan links and 1,828 anchors with zero findings. The five
+Q121 targets absent on RI alone resolve on the composed tree. This
+read-side check created zero scratch, with a single worker, 384 MiB RSS,
+60 seconds and 2 MiB retained within the existing disk reserve.
+
+Q121 /89 owns recorded execution admission and checkpoint revision
+frontiers in `orders/observed.rs`, `orders/observed/checkpoint.rs`
+and the native descriptor. It shares the recorded account and restore
+contract. The parallel plan hunks are disjoint. RI-12 owns the next
+affected consumer reruns after terminal admission. Final originals,
+RI-F and delivery remain open.
+[Installed /88 report](../docs/upgrades/ri/ri-full-closure-p12-installed-88.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-88.json)
+
+**Phase 12 /88 delivery register.** Step 58 rebinds the 29 guide
+delivery checks to candidate `3bc8499` without changing signoff status.
+Both readbacks verify 299 pins, the exact three 209-case rosters and
+the composed documentation links. The 216 requirements resolve 86
+receipts and 304 assertions. The six unestablished rows and five
+scoped rows with an open full gate retain their owners. RI-12 owns
+the register and the original owners retain their gates. Q121 owns
+the /89 recorded execution and restore boundary. The plan hunks are
+disjoint. The check used one worker, 384 MiB RSS, 120 seconds, 2 MiB
+of retained disk and a 5 GiB reserve. Inventory and cleanup both
+record zero scratch. No new execution or external access was needed.
+[Delivery register /88](../docs/upgrades/ri/ri-full-closure-p12-review-register-88.md) ·
+[Machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-88.json)
+
+**Phase 12 /89 predecessor comparator.** Continue step 56 from RI
+`a924475` and Q121 /88 `b862add`. Q121 /89 changes the recorded-order
+economic ordinal, rejected-order guard and restored report frontier.
+The prior exact /88 comparator records one fill at 40 when recovery
+is available at order admission 38. Availability at 39 preserves the
+partial rejected-order reason, two existing operations and zero new
+fills. Isolated and pooled cross results match the retained bytes and
+prefix hashes. The /89 revision and checkpoint behavior awaits the
+terminal and affected reruns. Q121 owns execution and restore and
+RI-12 owns the consumer checks. The shared plan hunks are disjoint.
+This readback used one worker, 256 MiB RSS, 60 seconds and 2 MiB
+retained with a 5 GiB reserve. Cleanup reverified 15 pins with zero
+scratch. No account or optimizer ran.
+[Comparator report](../docs/upgrades/ri/ri-full-closure-p12-recorded-revision-baseline-89.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-recorded-revision-baseline-89.json)
+
+**Phase 12 /88 canonical identity package admission.** Continue steps
+56–58 on RI `921836f` and the exact qualified Q121 /88 terminal
+`b862add`. The sole RI executable delta is `Record.identity`.
+Compose the unchanged producer first. Verify that both offline wheels
+change only the intended module, reproduce the exact 209-case rosters,
+bind the two retained synthetic report identities and preserve the
+qualified risk, FX, native frontier, legacy and rollback scopes.
+Q121 /89 owns the separate recorded-order ingress and restore frontier.
+Plan, source and symbol checks are disjoint. Use the existing worker,
+1 GiB RSS, 240 seconds per command, 96 MiB incremental including
+16 MiB retained and a 5 GiB reserve. The exact ignored inventory
+covers isolated Git and source, build, test and installation paths
+and default runtime caches. Preserve artifact, log and custody pins
+and check host processes before retiring scratch.
+[Identity source check](../docs/upgrades/ri/ri-full-closure-p09-canonical-identity-88.md) ·
+[Qualification guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Phase 12 /88 canonical identity package exit.** Candidate
+`69abae8` passes 209 matched cases per environment. The direct and
+rebuilt wheels match byte for byte. Only the canonical record module
+changes among 821 core members. All three reproduce the two exact
+report bytes and identity hashes. Both installs preserve the native,
+legacy, Quick, refit and rollback results. The producer and its
+custody chain are unchanged. Cleanup reverified 507 files and left
+zero scratch. The composed source resolves 5,448 plan links and
+1,831 Markdown anchors. The scoped matrix verifies 216 requirements,
+87 receipts and 315 assertions. The preceding delivery register
+retains all 29 open release signoffs.
+[Installed identity report](../docs/upgrades/ri/ri-full-closure-p12-canonical-identity-package-88.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-canonical-identity-package-88.json)
+
+**Phase 12 /90 producer trigger.** Q121 published `e18b584` directly
+after /88 `b862add`. The terminal custody hash is
+`a5fad16c5082f9c484834c1e12886f32def28a6c429fa24a3b3298b75563c587`.
+The retained /89 comparator is a distinct preimage. The /90 terminal,
+committed result, core and native artifact hashes match. Q121 reports
+166 affected native cases and eight old checkpoint checks per role.
+The current-core and earlier-native control refuses both direct
+recorded execution and recorded-stream admission before execution.
+Q121 owns the recorded revision and checkpoint contract. Compose
+the qualified producer first and carry the RI identity correction
+forward. Native admission and restored roles need affected reruns
+before RI qualifies /90. Current source and plan diffs are disjoint.
+
+**Phase 12 /90 admission.** Steps 56–58 compose Q121 `e18b584`
+first and RI `f9457b7` second in an isolated index. Compare the result
+with qualified candidate `69abae8`. Q121 owns the two Python admission
+modules and four Rust revision/restore files. RI owns unchanged dossier
+and analytics contracts. Check both installed formats on the exact /90
+native descriptor and compare /88 for recorded direct and empty stream
+admission. The adapter check stops at test sentinels before a financial
+call. Authenticate all eight old checkpoint outcomes per producer role
+and the preexisting canonical reports, tests and package parity.
+Use one worker, 1 GiB RSS, 240 seconds per command, a 96 MiB incremental
+peak including 16 MiB retained, and a 5 GiB reserve. The ignored inventory
+is the isolated index/object store, source slice, direct and sdist
+build scratch, exact core/native installs, test scratch and runtime caches.
+Retire only those entries after host process review and reverify source,
+artifacts and logs. No new financial research, optimizer, holdout or
+delivery operation is included.
+[Qualification guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+<a id="ri-full-closure-p12-installed-90"></a>
+**Phase 12 /90 scoped exit.** Candidate `7b41af0` passes the same
+209 cases on source, the offline direct wheel and the sdist-built
+wheel. Both wheels are byte-identical and change two Q121 admission
+modules among 821 members. The exact /88 native refuses recorded
+direct ingress and empty recorded stream ingress before each test
+sentinel. Native /90 admits both. The isolated default empty stream
+remains compatible on both pairs. Eight original Q121 checkpoint
+outcomes per role and two exact RI report identities are preserved.
+Cleanup reverified 805 files and left zero scratch. The coverage
+matrix verifies 216 requirements, 88 receipts and 333 assertions.
+Custody still has 15,988 missing and three changed paths. Q121 and
+the custodians own those original dispositions. RI-12 owns the next
+installed rerun. The accepted scope is local. All 29 final signoffs,
+independent review and controlled delivery remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-90.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-90.json)
+
+<a id="ri-full-closure-p12-producer-91"></a>
+**Phase 12 /91 producer handoff.** Q121 `3af7944` follows `e18b584`.
+Its single executable delta is `FinancialActionPlanV6.validate_request`.
+The route admits owned lot amendments under an earlier declared
+reduce-only placement. Q121 owns actual fill, receipt, risk and restore
+semantics and reuses the exact /90 native artifact. The sealed proof
+reports 108 affected cases and two predecessor checkpoint outcomes in
+each of source and both producer distributions. Actual receipts at
+17 and 31 restore without repeat fills. RI reverified 32 pins during
+metadata readback, with no scratch and no new executions. Scope uses
+one worker, 256 MiB RSS, 60 seconds, 2 MiB retained and a 5 GiB reserve.
+
+RI installed qualification remains open. Compose /91 first and then the
+latest verified RI branch. Compare the single package member against
+`7b41af0`, verify actual V6 preflight and /90 recorded admission on both
+offline formats, and retain refit, FX, Quick, dossier and rollback
+controls. The in-flight /92 change touches Q121's recorded admission
+and checkpoint symbols again. Admit it only from a verified terminal.
+[Producer report](../docs/upgrades/ri/ri-full-closure-p12-producer-91.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-producer-91.json)
+
+**Phase 12 /91 candidate admission.** Compose Q121 `3af7944` and
+RI `9b64efd` in that order. Use one worker, 1 GiB RSS, 240 seconds per
+command, 96 MiB incremental including 16 MiB retained and a 5 GiB reserve.
+The exact ignored scratch inventory is the isolated Git objects and
+index, extracted source and builds, direct and sdist consumer installs,
+retained-native installs, test scratch and runtime caches. Preserve exact
+artifacts, source, rollback, Q121 producer evidence and logs. Before
+retirement check host processes, then reverify source and artifact hashes.
+Qualify the one intended core difference, exact source and wheel rosters,
+both margin profiles for V6 admission, exact RI report bytes and the
+predecessor recorded capability guard. The controlled admissions stop
+at declared test sentinels. Q121 owns the actual economics and receipts.
+Wider economics, independent review and delivery remain gated.
+[Qualification guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+<a id="ri-full-closure-p12-installed-91"></a>
+**Phase 12 /91 scoped exit.** Candidate `22e1d1e` passes the same
+209 cases on source and both offline wheels. The wheels are byte
+identical. The sole package delta is Q121's V6 action preflight.
+Direct and recorded-stream preflight controls preserve an unamended
+request, admit an owned amendment after placement and refuse unknown
+or early amendments under both margin laws. The /90 recorded admission,
+FX and canonical reports and the older named rollback controls match.
+Q121's actual /91 receipt traces and the unchanged native binary
+remain pinned separately. Cleanup reverified 1,071 files and left no
+scratch. The custody chain indexes 538,113 paths. The 15,988 missing
+and three changed paths still require custodian dispositions. The
+matrix verifies 216 requirements, 89 receipts and 348 assertions.
+RI-12 owns the next installed rerun and Q121 owns the recorded economics.
+All 29 final signoffs and independent evidence and approval gates
+remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-91.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-91.json)
+
+<a id="ri-full-closure-p12-producer-92"></a>
+**Phase 12 /92 producer handoff.** Q121 `4f7adae` follows `3af7944`.
+Recorded direct ingress and the empty recorded stream now require
+`order_recorded_filled_terminal_frontier_v1`. The same-time order
+uses the original native Filled boundary. An authorized bust keeps
+its own accounting, and a separate late report needs earlier
+economic priority even after the bust. Q121 owns the Python and
+Rust admission, the native order and restore contracts. The sealed
+Q121 proof checks 121 affected cases and eight predecessor packets
+per environment. The mixed control refuses the preceding native
+for both recorded paths. RI reverified 43 pins. The metadata read
+used one worker, 256 MiB RSS, 60 seconds, 2 MiB retained, a 5 GiB
+reserve and zero scratch.
+
+RI installed qualification remains open. Compose /92 first and the
+latest verified RI commit second. Compare both changed core modules
+against candidate `22e1d1e`; verify current /92, preceding /91
+native, and older /88 capability behavior. Retain exact V6 preflight,
+report identities, inherited FX/risk, old consumer and rollback
+controls. Coarse historical timing without original authority
+and broader native and scientific claims remain owner gates.
+[Producer report](../docs/upgrades/ri/ri-full-closure-p12-producer-92.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-producer-92.json)
+
+**Phase 12 /92 candidate admission.** Compose Q121 `4f7adae` first and
+RI `980dba0` second. Q121 /93 is developing in the producer worktree
+and touches both recorded core modules and related native contracts.
+Q121 owns those files and economics. This isolated lane binds /92
+committed contents and published artifacts against RI's /91 preimage.
+Verify the two changed core members, exact 209-case rosters, RI
+preflight and report identities, and rollback. Controlled current,
+/91, and /88 native pairs exercise both recorded admissions and the
+default stream. Preserve the Q121 original packet receipts.
+Budget one worker, 1 GiB RSS, 240 seconds per command, 96 MiB peak
+including 16 MiB retained, and a 5 GiB reserve. The ignored inventory
+is this lane's isolated Git index and objects, integrated source,
+build staging, individual core and native installs, test directories,
+and runtime caches. Retire each group after host process review and
+record actual free-space changes and protected hashes. No new financial
+replay, optimizer, independent look or delivery operation is included.
+[Qualification guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+<a id="ri-full-closure-p12-installed-92"></a>
+**Phase 12 /92 scoped exit.** Candidate `4309b31` passes the same
+209 cases on source and both byte-identical offline wheels. The
+two changed core members are the Q121 recorded admission routes.
+Native /92 admits both controlled recorded paths, /91 refuses for
+the Filled-terminal capability and /88 refuses for that and the
+revision frontier. Default empty stream, V6 preflight, canonical
+reports, FX, risk, older compatibility and rollback match.
+Q121 remains the owner of the sealed fills and checkpoint outcomes.
+
+The read-only Phase 1 audit binds 44 definitions in 27 Git-owned
+modules to both exact wheels, all 31 guide operations, 40 V1.1
+mappings and 16 archived findings. The 29 release signoffs stay open.
+A01, A04 and A06 still need their originals before final
+`INT-02` and `V11-01` review. Cleanup verified 1,357 files and
+left zero scratch. Custody indexes 538,348 paths with 15,988
+missing and three changed. The matrix verifies 216 requirements,
+90 receipts and 369 assertions. RI-12 owns the next installed rerun.
+Original custody dispositions and independent and release approvals
+remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-92.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-92.json)
+
+<a id="ri-full-closure-p12-producer-93"></a>
+**Phase 12 /93 producer handoff.** Q121 `91a5ebc` follows
+`4f7adae`. Modeled native IOC and FOK resolve at the latest
+eligible arrival match. Its ownership and checkpoint changes
+span Python admission and the native matching and maintenance
+contracts. The sealed Q121 evidence checks 122 cases and six
+original predecessor packets per environment. Two pending packets
+restore with their own suffixes. Four incompatible packets refuse
+publication. The /92 mixed pair refuses all three producer routes
+for `order_modeled_immediate_match_frontier_v1`. RI reverified 41
+paths using one worker, 256 MiB RSS, 60 seconds, 2 MiB retained, a
+5 GiB reserve and zero scratch.
+
+RI installed qualification remains open. Preserve /92 recorded
+admission, V6 preflight, original checkpoint dispositions, exact RI
+reports and rollback. The modeled direct path with opportunities
+and the default empty modeled order stream change admission against
+older native builds. A no-order default stream and explicitly scoped
+recorded paths need their own compatibility checks. Compose /93 first
+on a dedicated RI lane. Q121 owns actual economics and RI-12 owns
+installed consumer evidence. Original, independent and release gates
+remain subject to their recorded approvals.
+[Producer report](../docs/upgrades/ri/ri-full-closure-p12-producer-93.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-producer-93.json)
+
+**Phase 12 /93 candidate admission.** Compose Q121 `91a5ebc`
+then RI `46cb959` and compare against `4309b31`. Q121 owns both
+Python routes and the related Rust changes. Verify the exact core
+delta and 209-case source and wheel rosters. On both wheels probe
+modeled direct and stream admission with opportunities and with an
+empty modeled order root. Preserve the separate no-order default and
+the /92 recorded controls across current and predecessor binaries.
+Rerun V6, retained RI reports, FX, risk, older compatibility and
+rollback. Reuse the authenticated Q121 checkpoint evidence.
+Budget one worker, 1 GiB RSS, 240 seconds per command, 96 MiB peak
+including 16 MiB retained, and a 5 GiB reserve. Inventory only this
+lane's ignored Git index and objects, source, build trees, individual
+installs, test outputs and caches. Review host processes and reverify
+protected hashes before closing each retirement. No financial replay,
+optimizer, holdout or release operation is included.
+[Qualification guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+<a id="ri-full-closure-p12-installed-93"></a>
+**Phase 12 /93 scoped exit.** Candidate `9070c46` passes 209
+matching cases on source and both byte-identical offline wheels.
+Two Q121 ingress modules changed. Native /93 admits modeled direct,
+modeled stream and an empty modeled order root. /92, /91 and /88
+refuse those modeled paths with the exact capability. All four
+versions admit the no-order default stream. The recorded controls,
+V6 preflight, RI report identities, FX, risk and rollback match.
+Q121's 122-case producer evidence and six original checkpoint
+outcomes per format remain independently pinned.
+
+The 44-definition source map, 31 operations, 40 V1.1 bindings and
+16 archived findings are verified. Cleanup reverified 1,671 files
+and left zero scratch. The per-command disk forecast correction
+retains the stopped launch and the earlier risk preflight log.
+Custody retains 15,988 missing and three changed. The matrix
+verifies 216 requirements, 91 receipts and 393 assertions. All 29
+final signoffs and independent evidence and delivery decisions
+remain open. RI-12 owns the next installed rerun.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-93.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-93.json)
+
+<a id="ri-full-closure-p12-producer-94"></a>
+**Phase 12 /94 producer handoff.** Q121 `c66928d` follows
+`91a5ebc`. Quote-notional and fee-inclusive quote depth FOK now
+refuse a partial fill with an affordable residual. A residual too
+small for another eligible lot can preserve completion. Q121 owns the
+changed replay route and native depth, fee and checkpoint contracts.
+The sealed Q121 evidence checks 105 cases and eight original
+predecessor packets per environment. Two invalid partial-fill packets
+refuse publication. Processed valid dust adds zero repeat fills. The
+/93 mixed pair refuses both producer routes before owner construction
+for `order_depth_quote_fok_residual_v1`. RI reverified 43 paths with
+one worker, 256 MiB RSS, 60 seconds, 2 MiB retained, 5 GiB reserve,
+and zero scratch.
+
+RI installed qualification remains open. Compose /94 first and
+then RI. Verify the single changed core replay module, both depth
+quote units and the exact mixed native refusal. Carry forward /93
+modeled and no-order default behavior, /90 and /92 recorded gates,
+V6 preflight, RI reports and rollback. Q121 owns the actual economics.
+RI-12 owns the affected consumer evidence. Original, independent and
+delivery gates remain open.
+[Producer report](../docs/upgrades/ri/ri-full-closure-p12-producer-94.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-producer-94.json)
+
+**Phase 12 /94 candidate admission.** Compose Q121 `c66928d`
+then RI `34ffee3`. The producer and RI plan hunks are disjoint.
+Bind the changed replay module and native depth/checkpoint contract
+to Q121 and compare the core against `9070c46`. On both wheel formats
+check direct and stream admission for each quote unit on /94 and
+/93, and preserve the /93 modeled stream, no-order default, recorded
+routes, V6, report identities, FX, risk and rollback. Use the original
+Q121 checkpoint readback for actual fill and accounting evidence.
+
+Run serially with one worker, 1 GiB RSS, 240 seconds per command,
+88 MiB aggregate including 16 MiB retained, and 5 GiB reserved.
+Use per-command forecasts of up to 48 MiB for composition/build,
+56 MiB for native installation, 16 MiB for consumer installs/tests,
+4 MiB for read-only probes and 2 MiB for retirements. The /93
+retirements measured 22 MiB rebuilt staging, 25 MiB source staging,
+22 MiB wheel/test scratch and 27 MiB native scratch. The ignored
+inventory covers this lane's Git index/objects, extracted source,
+build staging, individual core/native installs, pytest and runtime
+caches. Reverify exact artifacts and source around host-reviewed
+retirements. No fresh financial replay, optimizer, independent look
+or delivery operation is included.
+[Qualification guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+<a id="ri-full-closure-p12-installed-94"></a>
+**Phase 12 /94 scoped exit.** Candidate `45741bd` passes the same
+209 cases on source and both byte-identical wheels. The only changed
+core member is `financial_replay.py`. On both wheels native /94
+admits the direct and streaming depth controls for both quote units.
+/93 refuses before factory construction with the exact missing
+depth capability. All five tested native versions preserve their
+modeled, recorded and no-order outcomes. Q121 owns the actual fills
+and eight original checkpoint outcomes per environment. Its processed
+valid dust adds zero repeat fills.
+
+RI keeps the exact V6, canonical report, FX, risk and rollback controls.
+The source map verifies 44 definitions, 31 operations, 40 V1.1 mappings
+and 16 archived findings. The two disk preflight stops were retained.
+The native retry stages one verified copy of each exact wheel and
+the sdist test resumed with its original forecast. Cleanup reverified
+1,993 files after 31 serial retirements and left zero scratch. Custody
+indexes 538,801 paths with 15,988 missing and three changed. The
+matrix validates 216 requirements, 92 receipts and 419 assertions.
+Original evidence and independent review remain open with their owners.
+All 29 final signoffs and separate delivery approvals remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-94.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-94.json)
+
+**Phase 12 /94 delivery review.** Steps 56 and 58 bind all 29
+guide signoffs to candidate `45741bd`, the 44 current definitions,
+the 209-case rosters and exact native and rollback evidence.
+All 216 guide rows, 92 receipt hashes and 419 literal assertions
+match. The six unestablished and five scoped rows with an open
+full gate retain their owner decisions. The read-only audit used
+one worker, 256 MiB RSS, 90 seconds, 2 MiB retained, 5 GiB reserve
+and no scratch. It reverified 382 protected paths. Q121 /95 owns
+the next depth rule epoch and restore changes on the shared replay
+contract. The plan hunks are disjoint. All 29 final signoffs and
+separate approvals remain open.
+[Delivery review](../docs/upgrades/ri/ri-full-closure-p12-review-register-94.md) ·
+[Machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-94.json)
+
+**Phase 12 catalog package admission on /94.** Compose the verified
+Q121 `c66928d` first and RI `853372c` second. Compare against
+`45741bd`. The sole executable delta is the RI catalog buffer
+lifetime. Q121 owns in-flight /95 replay and native depth changes
+outside this test. The plan hunks do not overlap. Build both
+offline core formats, verify the one-module delta, repeat the
+same 90 named catalog-dependent tests and the exact synthetic
+roots, matrices, and intake checks on each installed format.
+Use one worker, 384 MiB RSS, 120 seconds per command, up to 38 MiB
+incremental including 12 MiB retained, and a 5 GiB reserve. Stage
+source and build serially. Retire those exact ignored directories
+before staging fixtures or a consumer. The inventory is isolated
+Git/source, build scratch, one core install, fixtures, pytest and
+caches. Reverify artifacts and logs after host-reviewed cleanup.
+The already qualified /94 native reference is hash-checked.
+No new native execution, optimizer, holdout or delivery run is included.
+[Source measurement](../docs/upgrades/ri/ri-full-closure-p09-catalog-buffer-94.md) ·
+[Qualification guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+**Phase 12 catalog package exit on /94.** Candidate `02a6093`
+passes the same 90 catalog-dependent cases on source and each of
+two byte-identical offline wheels. Only the RI catalog module
+changes. Both installs reproduce the exact roots and matrix bytes
+for both 4 MiB profiles, their preflight controls, and the 2 MiB
+reduction at entry to the second read. The /94 native artifact
+remains pinned to its previously qualified `45741bd` scope.
+The initial build forecast stop and exact resumed build are
+retained. Cleanup reverified 126 files and left zero scratch.
+The matrix verifies 216 requirements, 93 receipts and 430
+assertions. RI-12 owns the next affected core/native qualification.
+Original, independent and delivery approvals remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-catalog-buffer-package-94.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-catalog-buffer-package-94.json)
+
+**Phase 12 broader core regression admission on /94.** Use the exact
+candidate `02a6093`, its retained source pack and its two qualified
+offline wheels. Replay the same 209 named controls from the preceding
+/94 candidate `45741bd` on source and both core installations.
+Verify test inputs against the candidate tree, all imported core
+modules against their selected root and the three complete case rosters
+against the original. Use one worker, 384 MiB RSS, 120 seconds per
+command, 24 MiB incremental disk including up to 1 MiB retained, and a
+5 GiB reserve. The reviewed scratch inventory is one source projection
+and temporary Git objects, or one offline core installation, plus that
+consumer's pytest, font and tool caches. Stage each consumer serially.
+Retain XML, logs, source and artifact hashes, disk observations and
+cleanup receipts. Q121 /95 owns the in-flight native liquidity and
+restore contract. The shared plan hunks are disjoint. This step
+qualifies core regressions on /94. Exact native producer qualification
+remains attached to the preceding candidate and the /95 reruns stay
+open. [Acceptance guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+<a id="ri-full-closure-p12-catalog-core-roster-94"></a>
+**Phase 12 broader core regression exit on /94.** Candidate `02a6093`
+passes the identical 209 named cases on source and each exact
+offline core wheel, with no failures or skips. The restored candidate
+verifies 88 test inputs and all 434 loaded core modules match across
+the three consumers. Q121 /95 still owns the in-flight native boundary.
+The 5 GiB reserve holds in all three runs. The sdist-wheel forecast is
+23 MiB, based on the measured scratch of the byte-identical direct
+wheel. Cleanup preserves receipts and artifacts and leaves zero
+scratch. The matrix validates 216 rows, 94 receipts and 441 assertions.
+Steps 56–58 gain scoped core evidence. Native proof stays attached
+to `45741bd`. Original evidence, broader runtime, independent
+review and the 29 final signoffs remain open.
+[Core regression report](../docs/upgrades/ri/ri-full-closure-p12-catalog-core-roster-94.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-catalog-core-roster-94.json)
+
+**Phase 12 /95 candidate admission.** Compose Q121 `1f159c5`
+then RI `a029beb`. The shared plan hunks are disjoint. Since
+`02a6093`, the core delta is Q121 financial replay and RI APF
+bootstrap inference. Rebuild both offline distributions. Compare
+the 209-case RI roster, affected APF cases and Q121 epoch fixture
+on source and each core wheel with the exact /95 native artifact.
+Verify the five retained predecessor checkpoints, both quote units,
+current direct and streaming admission and /94 mixed-pair refusals.
+Recheck the guide and actual source and route ownership. The existing
+Parquet case requires the optional dependency in an eligible consumer.
+One worker, 768 MiB RSS, 240 seconds per command, up to 88 MiB peak
+including 12 MiB retained, and a 5 GiB free reserve. Inventory isolated
+Git and source staging, offline build scratch, one core and one
+native install, pytest, and runtime caches. Preserve Q121 and RI
+evidence and review exact scratch on the host before removal.
+[Phase 1 handoff](../docs/upgrades/ri/ri-full-closure-p01-handoff-95.md) ·
+[Acceptance guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+<a id="ri-full-closure-p12-installed-95"></a>
+**Phase 12 /95 local qualification exit.** Candidate `3e0fec2`
+passes 230 RI cases, 20 Q121 depth cases and one optional Parquet
+case on the exact source and both offline wheel consumers. Both
+wheel builds have the same bytes. The compiled /95 artifact admits
+the direct and streaming routes, restores two predecessor checkpoints
+and refuses three stale or invalid prefixes. Both installed /94-native
+pairs refuse the new route. APF preserves its bounded index allocation
+and public report bytes. The Parquet substage used a single verified
+offline PyArrow installation, a 192 MiB forecast and the same 5 GiB
+reserve. The host retired the isolated builds, installations, fixture
+data and caches with zero scratch at exit. Twelve separate retirement
+intervals observed 388,431,872 bytes recovered, including 159,014,912
+bytes at final PyArrow and cache cleanup. The matrix verifies 216 rows,
+96 receipts and 464 assertions. The Q121 /96 owner evidence uses the
+same producer code and artifacts and independently retains its signed
+depth replenishment results. Steps 56–58 gain scoped evidence.
+Originals, broader current workloads, independent review and all 29
+final signoffs remain open.
+[Local report](../docs/upgrades/ri/ri-full-closure-p12-installed-95.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-95.json)
+
+**Phase 12 /95 delivery register admission with /96 custody.**
+Continue steps 56 and 58 on RI `6d465fe`, Q121 /96 `45817ef` and
+the retained installed /95 candidate `3e0fec2`. Verify every matrix
+receipt and assertion, the 29 owner decisions, current producer
+artifacts, Phase 1 source linkage, Phase 2 custody and real RI-F
+admission counts. Reopen the candidate Git objects in an isolated
+ignored scratch root to verify the exact unified plan's links and
+anchors. The Q121 /96 qualification keeps the /95 packaged code.
+RI owns the isolated package and docs check. Q121 owns native
+admission, depth and custody, and shared plan edits are disjoint.
+Use one worker, 384 MiB RSS, 120 seconds and 12 MiB incremental disk
+including up to 4 MiB retained, with a 5 GiB reserve. Inventory only
+the isolated Git pack objects and index. Verify all retained hashes
+around host-reviewed retirement. The full 29 signoffs and separate
+approvals remain gated.
+[Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+[Preceding delivery review](../docs/upgrades/ri/ri-full-closure-p12-review-register-94.md)
+
+<a id="ri-full-closure-p12-review-register-95"></a>
+**Phase 12 /95 delivery register exit with /96 custody.** Verify
+the exact /95 package and composed plan, 5,540 links and 1,844
+anchors, 47 definitions, and the /96 custody envelope. The matrix
+validates 216 rows, 97 receipt hashes and 481 assertions. The
+register carries forward all 29 open owner signoffs and separates
+scoped readback from the full release decision. Scratch is empty
+after host retirement and 300 retained input hashes reverify.
+External originals, current wider workloads and independent
+review remain open. Holdout looks and outcomes read remain zero.
+CI, merge and publication each retain their separate approval.
+[Delivery register report](../docs/upgrades/ri/ri-full-closure-p12-review-register-95.md) ·
+[Machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-95.json)
+
+**Phase 12 /96 percentile successor admission.** Compose Q121
+`45817ef` first and RI `545879e` second, with only disjoint changes
+in the shared plan. The expected core package delta from /95 is the
+percentile provider. Q121 owns the unchanged native definition epoch
+and the signed replenishment control. RI owns the provider and the
+composed consumers. Rebuild the direct wheel and the wheel from
+sdist offline. Repeat the /95 RI roster with the percentile module,
+both existing Q121 depth modules and the selected /96 replenishment
+control on synchronized source and both installed wheels. Verify
+unchanged public APF and depth controls, the prior mixed-native
+refusals and the existing optional Parquet case on each exact role.
+Use one worker, 768 MiB RSS, 240 seconds per command, up to 104 MiB
+peak including 12 MiB retained for the core stage, and a 5 GiB reserve.
+Admit the separate serial PyArrow stage at 192 MiB after retiring
+the core/native scratch. Inventory exact isolated Git/source/build,
+staging, consumer, pytest and cache roots. Preserve exact artifacts,
+failed and passing controls and host-checked cleanup receipts.
+The original owner evidence and separate delivery approvals stay
+open.
+[Phase 3 source receipt](../docs/upgrades/ri/ri-full-closure-p03-percentile-budget-95.md) ·
+[Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+<a id="ri-full-closure-p12-percentile-package-96"></a>
+**Phase 12 /96 percentile successor exit.** Candidate `56e41d3`
+passes 236 RI, 21 Q121 depth and one optional Parquet case on
+each exact role. The wheels match byte for byte and only the
+percentile provider changed from /95. The appended /96 case
+reproduces the owner replenishment ledger. All earlier depth,
+mixed-native and APF controls agree, and the exact plan passes
+5,573 link and 1,853 anchor checks. The final Parquet role qualifies
+after retirement of one Flight-only dependency copy. Its 25 mapped
+ELFs match the exact wheel. Thirteen cleanup intervals observed
+388,583,424 bytes returned, and the last retirement reverified 129
+pins with zero scratch. Steps 56–58 gain scoped evidence. The matrix
+verifies 216 requirements, 98 receipts and 499 assertions. The 29
+signoffs and separate owner decisions remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-percentile-package-96.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-percentile-package-96.json)
+
+**Execution order after approval.** Phase 1 freezes the baseline and
+owner register. Phase 2 owner intake and custody can continue alongside
+eligible Phases 3–7. Phase 8 is the entry for separately authorized new
+development experiments. Phase 9 can run read-only controls on admitted
+inputs. Phase 10 routes independent scientific usability review, while
+Phase 11 has its own frozen admission. Phase 12 can prepare local
+candidate proof as work converges. Its release gates depend on the
+applicable technical, evidence and approval exits above.
+
+<a id="ri-full-closure-owner-decisions"></a>
+### RI remaining acceptance — Owner decisions and final verification
+
+**Checkpoint.** The approved [60-step goal](#ri-full-closure-12x5) has
+twelve recorded local checkpoints or exits. Phase 1 `5df2e2f` bound the requirements to
+Q121 /69 and passed 40 affected source cases. The /81 follow-up binds
+all 31 guide operations, 40 V1.1 rows and A01–A16 to the exact installed
+source. Phase 2 `52a8223` verified
+the eligible archives and the inherited custody ledger. The /81 custody
+follow-up verified 15,991 original digest entries across twelve successor
+layers. Phase 3 qualifies
+the forecast route and exact provider controls on Q121 /70. Phase 4
+qualifies the combined deposit, withdrawal and historical FX profile
+on /70. Phase 5 qualifies the archived native transition and the
+separate modeled cost comparison. Phase 6 qualifies multi-block
+chronology and original study readback on /71. Phase 7 qualifies the
+resource disclosure with its exact source and capital. Phase 8 retains
+three bounded development proposals. Steps 38–39 stay gated for exact
+evidence and approvals. Phase 9 qualifies bounded intake, retained
+response, diagnostic cache and frozen reducer controls. Current live
+workload qualification remains at 43–45. Phase 10 qualifies the installed
+dossier consumers and six scoped original pilot handoffs. The /81
+follow-up binds the recognition and settlement control to exact native
+postings and receipt clocks. Remaining actual pilot evidence and
+independent usability stay at 48 and 50.
+Phase 11 qualifies the frozen metadata and local rehearsal, with zero
+real looks and steps 53–54 gated. The /84 fixture reproduces the
+separation of the review from its spent claim during store replacement.
+The one-descriptor correction passes the source and both installed
+Phase 12 regressions. Real store authority and recovery remain open.
+Phase 12 qualifies the /81 cross-fit
+budget change. The /82 successor qualifies all three current consumers,
+the two native capability dispositions and 24 scoped owner checkpoints.
+The /83 package qualifies sealed opening FX and the RI catalog
+optimization. On Q121 /84, RI verified the custody and sealed original
+readback and qualified source and both offline consumer packages for
+opening mark continuity with the existing FX checks.
+Q121 /85 qualifies for installed FX source identity and sequence. The
+/86 qualified successor adds the imported opening frontier and RI's
+retention-safe refit allocation change. The /87 successor qualifies
+recorded risk, collateral and liquidity horizon continuity on the
+exact installed ELF. The /88 successor qualifies imported invalidated
+FX, its exact native capability and the sealed recovery. The /88
+identity carry-forward candidate adds the scoped RI record optimization.
+Q121 terminal /90 contains the recorded execution and checkpoint
+revision frontier. That recorded account contract needs affected RI
+reruns. The parallel shared-plan hunks are disjoint.
+The /80 producer evidence retains its /79 package equivalence.
+The archived rollback and earlier /72–/80 work remain bound. The final
+owner freeze, evidence and release remain open at steps 56–60.
+The guide audit covers 216 requirements and 29 delivery checks. The
+current matrix has 210 scoped rows and six unestablished rows.
+The optional disabled HMM/filter is `TAG-08`. The other five are
+`ALC-05`, `INT-02`, `INT-09`, `V11-01` and `V11-16`.
+[Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-baseline.md) ·
+[Phase 1 /81 binding requalification](../docs/upgrades/ri/ri-full-closure-p01-bindings-81.md) ·
+[Phase 1 /84 installed binding audit](../docs/upgrades/ri/ri-full-closure-p01-bindings-84.md) ·
+[Phase 1 /87 installed binding audit](../docs/upgrades/ri/ri-full-closure-p01-bindings-87.md) ·
+[Phase 1 /95 producer handoff](../docs/upgrades/ri/ri-full-closure-p01-handoff-95.md) ·
+[Phase 1 /95 source and regression bindings](../docs/upgrades/ri/ri-full-closure-p01-bindings-95.md) ·
+[Phase 2 report](../docs/upgrades/ri/ri-full-closure-p02-originals.md) ·
+[Phase 2 custody continuity through /84](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-84.md) ·
+[Phase 2 custody and recovery inventory through /96](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-96.md) ·
+[Phase 3 report](../docs/upgrades/ri/ri-full-closure-p03-providers.md) ·
+[Phase 4 report](../docs/upgrades/ri/ri-full-closure-p04-economics.md) ·
+[Phase 5 report](../docs/upgrades/ri/ri-full-closure-p05-mechanism.md) ·
+[Phase 6 report](../docs/upgrades/ri/ri-full-closure-p06-crossfit.md) ·
+[Phase 7 report](../docs/upgrades/ri/ri-full-closure-p07-resources.md) ·
+[Phase 8 report](../docs/upgrades/ri/ri-full-closure-p08-admission.md) ·
+[Phase 9 report](../docs/upgrades/ri/ri-full-closure-p09-runtime.md) ·
+[Phase 9 /81 cross-fit output budget](../docs/upgrades/ri/ri-full-closure-p09-crossfit-budget-81.md) ·
+[Phase 9 /82 catalog payload comparison](../docs/upgrades/ri/ri-full-closure-p09-catalog-payload-82.md) ·
+[Phase 9 /82 catalog allocation](../docs/upgrades/ri/ri-full-closure-p09-catalog-allocation-82.md) ·
+[Phase 9 cross-fit refit allocation](../docs/upgrades/ri/ri-full-closure-p09-crossfit-refit-allocation-85.md) ·
+[Phase 9 catalog raw-buffer lifetime](../docs/upgrades/ri/ri-full-closure-p09-catalog-buffer-94.md) ·
+[Phase 9 APF bootstrap index budget](../docs/upgrades/ri/ri-full-closure-p09-apf-index-budget-94.md) ·
+[Phase 10 report](../docs/upgrades/ri/ri-full-closure-p10-usability.md) ·
+[Phase 10 /81 recognition and settlement witness](../docs/upgrades/ri/ri-full-closure-p10-recognition-settlement-81.md) ·
+[Phase 11 report](../docs/upgrades/ri/ri-full-closure-p11-confirmation.md) ·
+[Phase 11 /84 review continuity rehearsal](../docs/upgrades/ri/ri-full-closure-p11-review-continuity-84.md) ·
+[Phase 11 /84 review continuity correction](../docs/upgrades/ri/ri-full-closure-p11-review-correction-84.md) ·
+[Phase 12 report](../docs/upgrades/ri/ri-full-closure-p12-acceptance.md) ·
+[Phase 12 /73 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-73.md) ·
+[Phase 12 /74 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-74.md) ·
+[Phase 12 /75 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-75.md) ·
+[Phase 12 /76 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-76.md) ·
+[Phase 12 /77 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-77.md) ·
+[Phase 12 /78 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-78.md) ·
+[Phase 12 /79 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-79.md) ·
+[Phase 12 /80 evidence successor](../docs/upgrades/ri/ri-full-closure-p12-evidence-80.md) ·
+[Phase 12 /81 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-81.md) ·
+[Phase 12 /81 installed cross-fit successor](../docs/upgrades/ri/ri-full-closure-p12-crossfit-package-81.md) ·
+[Phase 12 /82 producer readback](../docs/upgrades/ri/ri-full-closure-p12-producer-82.md) ·
+[Phase 12 /82 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-82.md) ·
+[Phase 12 /83 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-83.md) ·
+[Phase 12 /84 installed successor](../docs/upgrades/ri/ri-full-closure-p12-installed-84.md) ·
+[Phase 12 /84 installed review correction](../docs/upgrades/ri/ri-full-closure-p12-review-package-84.md) ·
+[Phase 12 /85 installed FX source successor](../docs/upgrades/ri/ri-full-closure-p12-installed-85.md) ·
+[Phase 12 /85 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-85.md) ·
+[Phase 12 /86 opening frontier preflight](../docs/upgrades/ri/ri-full-closure-p12-opening-frontier-preflight-86.md) ·
+[Phase 12 /86 installed opening frontier and refit](../docs/upgrades/ri/ri-full-closure-p12-installed-86.md) ·
+[Phase 12 /87 installed recorded risk and collateral](../docs/upgrades/ri/ri-full-closure-p12-installed-87.md) ·
+[Phase 12 /88 installed invalidated FX](../docs/upgrades/ri/ri-full-closure-p12-installed-88.md) ·
+[Phase 12 /88 installed canonical identity](../docs/upgrades/ri/ri-full-closure-p12-canonical-identity-package-88.md) ·
+[Phase 12 /90 installed recorded revision](../docs/upgrades/ri/ri-full-closure-p12-installed-90.md) ·
+[Phase 12 /91 producer amendment receipts](../docs/upgrades/ri/ri-full-closure-p12-producer-91.md) ·
+[Phase 12 /91 installed amendment preflight](../docs/upgrades/ri/ri-full-closure-p12-installed-91.md) ·
+[Phase 12 /92 producer terminal-order frontier](../docs/upgrades/ri/ri-full-closure-p12-producer-92.md) ·
+[Phase 12 /92 installed terminal-order frontier](../docs/upgrades/ri/ri-full-closure-p12-installed-92.md) ·
+[Phase 12 /93 producer modeled immediate frontier](../docs/upgrades/ri/ri-full-closure-p12-producer-93.md) ·
+[Phase 12 /93 installed modeled immediate frontier](../docs/upgrades/ri/ri-full-closure-p12-installed-93.md) ·
+[Phase 12 /94 producer depth quote FOK](../docs/upgrades/ri/ri-full-closure-p12-producer-94.md) ·
+[Phase 12 /94 installed depth quote FOK](../docs/upgrades/ri/ri-full-closure-p12-installed-94.md) ·
+[Phase 12 /94 delivery review](../docs/upgrades/ri/ri-full-closure-p12-review-register-94.md) ·
+[Phase 12 /94 installed catalog buffer](../docs/upgrades/ri/ri-full-closure-p12-catalog-buffer-package-94.md) ·
+[Phase 12 /94 catalog candidate core roster](../docs/upgrades/ri/ri-full-closure-p12-catalog-core-roster-94.md) ·
+[Phase 12 /95 installed depth and Parquet](../docs/upgrades/ri/ri-full-closure-p12-installed-95.md) ·
+[Phase 12 /95 delivery register with /96 custody](../docs/upgrades/ri/ri-full-closure-p12-review-register-95.md) ·
+[Phase 12 /96 installed percentile and depth](../docs/upgrades/ri/ri-full-closure-p12-percentile-package-96.md) ·
+[Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
+[Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+| Remaining phase and steps | Acceptance work | Owner |
+| --- | --- | --- |
+| [1 · 3](#ri-full-closure-p01) | Finish `INT-02` and `V11-01` on the final tuple using the current source map and original evidence or permitted dispositions. | RI-01/12 and original producers |
+| [2 · 6–9](#ri-full-closure-p02) | Recover or disposition inherited evidence and obtain exact original account, observer, capture, cutoff-24, slot and laboratory joins outside the admitted archive. | Q121, WFO, QMS, portfolio, strategy and archive custodians |
+| [3 · 11–15](#ri-full-closure-p03) and [4 · 16–20](#ri-full-closure-p04) | Extend clock, provider and causal cache qualification and resolve the optional disabled HMM disposition. Verify broader original cash-flow, FX, funding, settlement and public-view profiles. | RI-02/03/04, producer and account/valuation owners |
+| [5 · 21–25](#ri-full-closure-p05), [6 · 26–30](#ri-full-closure-p06) and [7 · 31–35](#ri-full-closure-p07) | Bind original physical exposure and grid layers to native margin, mature capture and live activation, refit uncertainty, qualified multi-timeframe routes and actual same-capital slot decisions. | RI-05/06/07/08/09/10, WFO, Q121 and portfolio producers |
+| [8 · 38–39](#ri-full-closure-p08) | Execute and compare a development pair once its exact producer bindings, budget and individual approval qualify. | RI with the named execution or optimizer producer |
+| [9 · 43–45](#ri-full-closure-p09) | Current full public Mode 1/4/5 and reactive/native workloads with matched retention, work counters, replay parity and admission. | RI-12, WFO and Q121 |
+| [10 · 48, 50](#ri-full-closure-p10) | Original artifacts for remaining pilot profiles and authenticated independent scientific-usability review of the exact six-family handoff. | RI-11, strategy owners and independent reviewer |
+| [11 · 53–54](#ri-full-closure-p11) | Ten original binding fields, authoritative current ledger and review window, one separately authorized independent look and exact signed acceptance. | Data custodian, access authority, operator and reviewer |
+| [12 · 56–60](#ri-full-closure-p12) | Rebind the final eligible Q121/RI core and native tuple. Complete both exact offline distributions and the remaining `INT-02`, `V11-01` and original route/guide gates. Approve CI, merge and release separately. | RI-12, Q121/WFO owners and release owner |
+
+**Additional source findings.** Each finding extends an existing step.
+Acceptance requires the corresponding control or a documented owner
+decision where the guide permits a scope limit.
+
+| Finding | Verification and owner |
+| --- | --- |
+| At the same review cutoff, the response reader previously disclosed the missing target status before its original availability. Phase 3 fixed the equivalent forecast case. Phase 6 verified absence and later observed status share the same earlier report, with missingness recorded when ready. | Repeat earlier-cutoff and completed legacy controls during final qualification. RI-03/07 owns the review clock. [Response source](../src/quantbt/diagnostics/decisions/response_study.py) |
+| Phase 9 bounded raw intake and measured the response neighbor guard. On /79, two installed 4 MiB profiles reach 181.2 and 235.9 MiB peak RSS. A full detached read adds a measurable cost for the record profile. | Steps 41 and 45. Broader parsed-memory and output limits still need route-level evidence, with exact bytes and ordering preserved for supported outputs. Shared catalog and RI-12 owners. [Installed catalog measurements](../docs/upgrades/ri/ri-full-closure-p09-installed-catalog-79.md) · [Catalog source](../src/quantbt/mode5/dossier/evidence.py) |
+| The shared catalog silently keeps the last duplicate JSON key and accepts `-1` and `01` as array indices. Beyond the /80 metadata audit, the /82 corpus verifies 91 strict-compatible JSON paths, 20 root resolutions and 44 derived canonical array paths. Wider archive grants and original non-root consumers remain open. | Steps 41, 45 and 58. Bind one unambiguous intake and array-pointer contract, verify exact source and installed parity and preserve accepted canonical dossier bytes. Shared dossier and RI-11/12 owners. [Payload audit](../docs/upgrades/ri/ri-full-closure-p09-catalog-payload-82.md) · [Pointer resolver](../src/quantbt/mode5/dossier/records.py) |
+| The ledger's exclusive booking is scoped to its operator directory. A single canonical ledger is an operating requirement. The exact booked grant also governs review readback and can expire before an independent reviewer seals the result. | Steps 51, 52 and 54. Bind the authoritative ledger and operator to the family and rehearse two workers, crash recovery and review after grant expiry. Verify the approved readback or expiry disposition without new outcome access or a second look. Data access owner, operator and independent reviewer. [Ledger source](../src/quantbt/diagnostics/decisions/confirmation.py) · [Prior operating contract](../docs/upgrades/ri/ri-confirmation-phase-2.md) |
+| The implementation reopens the ledger path for each operation. The /80 rehearsal preserved the exact spent claim after a synthetic restore and refused absent or changed recovery metadata through the fixture operator check. | Steps 51–52. The authenticated data and access owners and operator still need to pin the real store and claim authority, including who certifies the restore and how a missing or unverifiable original stays closed. [Recovery report](../docs/upgrades/ri/ri-full-closure-p11-recovery-80.md) · [Ledger source](../src/quantbt/diagnostics/decisions/confirmation.py) |
+| The earlier /84 wheel could write a review in a replacement store while the original retained the spent claim and terminal. The RI correction keeps one descriptor and refuses a path change observed after authentication. | The Phase 11 step 52 and Phase 12 step 57 controls pass on source and both wheels. Step 54 awaits the real reviewer. The authenticated operator still owns the real store identity, preservation of the spent claim across restored stores and the recovery disposition. [Installed correction](../docs/upgrades/ri/ri-full-closure-p12-review-package-84.md) |
+| Five rows carry both a local scoped receipt and a full-gate status of `OPEN_NO_QUALIFIED_RECEIPT`. The /80 review register preserves both fields, the owner tracks and each scoped receipt. The rows are `FWD-04`, `ACC-03`, `V11-27`, `V11-28` and `V11-30`. | Steps 46 and 58. Verify the same fields and receipt identities on the final frozen scope. RI-11/12. [Review register](../docs/upgrades/ri/ri-full-closure-p12-review-register-80.md) |
+
+Phase 9 qualified the dense response byte guard and catalog intake
+under its named workload. Its multi-block cross-fit guard now refuses a
+provably oversized training ledger before scoring, qualified on the
+/82 installations. The catalog ordering change reduces temporary
+wide-object allocation in source measurements and preserves the
+ordering contract on /83 installations. Wider parsed JSON, additional report fields and
+workload-specific RSS still require declared bounds. Remaining debt
+covers statistical multi-block refit qualification, portable live
+continuation, wider source-backed flow/FX and physical resource profiles,
+and matched fresh/prepared WFO Mode 1/4/5, reactive and native performance.
+Phase 6 pins candidate
+`6d7b54b` on Q121 terminal /71 `6a9eeff`. Q121 owns imported actions
+and historical FX from /68, native partial cancel from /69 and the /70
+recorded-order binding, transport and replay integrity. /71 adds the
+restored fill validation contract before a native owner is published.
+The two worktrees' unified-plan changes are disjoint. A newer eligible
+Q121 terminal goes first in the isolated composition. Compare file,
+symbol and contract impact before staging or certifying final artifacts.
+[Q121 /68 and /69 receipt verification](../docs/upgrades/ri/ri-full-closure-p01-baseline.md) ·
+[Parallel workspace rules](../AGENTS.md#parallel-upgrades-and-phase-review)
+
+**Decision sequence for the existing goal.** The local checkpoints of
+Phases 9–12 are recorded above. The Phase 8 execution and comparison
+steps retain their conditions. The consolidated owner sequence below is
+ready for one goal approval, with exact authorization and evidence at
+each applicable gate.
+
+1. **Originals, grants and custody.** Intake the exact native 250 USD
+   fill and raw actor frontier at cutoff 24; broader account, observer,
+   capture, label and live activation scope; both same-capital slot arms;
+   and the original Regime Lab HMA/E-D and pilot sources. Q121 and the
+   custodians must recover or explicitly disposition 15,988 missing
+   originals and three changed paths. Each new read needs its source
+   identity, role, access and cutoff. RI-10 remains `PLAN_ONLY` until
+   producer evidence qualifies it. [Archive requests](../docs/upgrades/ri/ri-full-closure-p02-originals.md) ·
+   [Custody continuity through /84](../docs/upgrades/ri/ri-full-closure-p02-custody-continuity-84.md)
+2. **Targeted development runs.** If eligible archives still leave a
+   material question unanswered, submit the minimum pairs beginning with
+   250 USD sizing parity, matched slots or reactive migration with shared
+   liabilities. Each request freezes pair/run identity, role, source and
+   cutoff, unchanged economics, support and retained outputs, route,
+   budget and stop criteria. An optimizer workload needs its own exact
+   scope when required. [Phase 8](#ri-full-closure-p08)
+3. **Independent usability.** Obtain a named, authenticated reviewer for
+   the six-pilot dossier in its admitted scope. Record the evidence,
+   hypotheses or abstentions and signed limits. [Pilot register](../docs/upgrades/ri/ri_pilot_registry.json)
+4. **RI-F.** The frozen protocol has ten empty external bindings and zero
+   outcome reads and looks. Submit the one-look request only after all ten
+   bindings and the authenticated independent admission pass. Retain an
+   explicit blocked or spent status and any authorized result. [Frozen protocol](../docs/upgrades/ri/ri-confirmation-protocol.json)
+5. **RI-12 candidate, CI, merge and release.** Qualify the final local
+   candidate after the affected Q121 reruns and resolve mandatory gaps
+   with evidence or an approved disposition where permitted. Present the
+   exact artifact identities and request CI, then merge, then publication
+   as separate decisions. [Phase 12](#ri-full-closure-p12)
+
+<a id="ri-full-closure-p12-installed-direct-fx-growth-97"></a>
+**Phase 12 direct receipts, FX lineage and selected growth admission.**
+Continue steps 56–58 on Q121 `dc38f79` and RI `90d6e28`.
+Authenticate the two producer handoffs, apply Q121 before RI in
+isolated Git objects and verify the composed plan, core wheel, sdist
+and wheel built from that sdist. Run the inherited 236-case RI/APF
+roster and the new selected-interval growth and economics controls
+on source and both offline consumers. Use the exact unchanged Q121
+native wheel. Recheck depth, direct-position receipts, carried-FX
+fixings and original account/APF parity in each role. The old
+direct-receipt code and the carried-FX reducer are Q121-owned and
+touch shared account economics used by RI. RI owns this composition
+and its Quick output. The new Q121 transfer receipt currently has
+an owner-side source test and remains outside this pinned candidate.
+
+Use one worker, 240 seconds and 768 MiB RSS per command, with
+88 MiB incremental disk, at most 14 MiB retained and 5 GiB free
+reserve. Retire build/Git staging before extracting native and one
+consumer before installing the other. The exact ignored scratch
+is the isolated index/objects, integrated source, sdist staging,
+native and two installed targets, pytest, font and Numba caches.
+The optional Parquet stage requires separate disk admission. The
+previous exact Parquet result remains on its original tuple.
+No release action, new research or holdout is part of the replay
+of synthetic regression controls.
+[Phase 1 handoff](#ri-full-closure-p01-handoff-direct-and-fx-97) ·
+[Selected growth](#ri-full-closure-p04-selected-growth-96) ·
+[Cleanup runbook](../docs/BUILD_TEST_CLEANUP.md)
+
+**Phase 12 direct receipts, FX lineage and selected growth exit.**
+Candidate `0a05460` preserves the exact `dc38f79` and `90d6e28`
+parent split. Each of source, wheel and sdist-derived wheel passed
+276 RI/APF cases, 33 Q121 cases, four direct/FX cold restores,
+and all seven depth route/checkpoint controls. The two core wheels
+are byte-identical. APF report and index bytes agree across roles.
+Seven host-checked retirements recovered 138,326,016 bytes over
+their individual intervals and left zero scratch. The initial
+manifest-path and terminal observation failures remain retained.
+The Q121 transfer-receipt handoff `0ef8357` landed during this
+qualification and requires a successor candidate for the overlapping
+contracts. The latest exact Parquet result is still on `56e41d3`.
+The original evidence, wider native and release gates stay open.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p12-installed-direct-fx-growth-97.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-direct-fx-growth-97.json)
+
+<a id="ri-full-closure-p12-source-transfer-fx-99"></a>
+**Phase 12 transfer and FX fee source admission.** Continue steps
+56–57 with Q121 `2e93c71` first and RI `191417c` second. Freeze
+the source, unified-plan links and exact /95 native wheel, then
+rerun the previous RI/APF and Q121 source suites plus both imported
+transfer suites. Q121 owns transfer claim, fee, fixing, outcome
+and receipt contracts. RI owns APF, report and consumer checks.
+Record direct, imported-FX, original depth and transfer restore
+controls on the exact source. The native ELF is projected to a
+sealed anonymous descriptor from the wheel for the limited disk
+envelope. Its manifest, image hash, seals and actual import are
+checked. The standard installed-artifact and Parquet gates retain
+separate admission.
+
+Use one worker, 240 seconds and 768 MiB maximum RSS per command,
+at most 30 MiB incremental disk, 4 MiB retained, and the 5 GiB
+reserve. Require 1 GiB of available RAM before the memory-backed
+native check, which is limited to a 32 MiB image. Exact scratch
+is an isolated Git index/object set, integrated source, temporary
+native metadata, pytest roots and generated caches. Release each
+before the next stage after preserving control receipts. Preserve
+all earlier evidence and continue the original and release gates.
+[Phase 1 /99](#ri-full-closure-p01-handoff-transfer-fx-99) ·
+[Guide governance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+[Build and test cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
+**Phase 12 transfer and FX fee source exit.** Candidate `2fbb357`
+restored exact Q121 and RI parents from the retained pack and
+checked 825 source paths. The source passed 276 RI/APF cases,
+37 Q121 cases, eight cold restores and all seven depth controls
+against the sealed exact native image. APF report and index
+hashes match `0a05460`. Two retirements recovered 31,821,824
+bytes across their intervals and left zero scratch. Source scope
+is qualified. Standard installed-artifact checks and Parquet
+remain due, along with mandatory originals and 29 signoffs.
+[Source report](../docs/upgrades/ri/ri-full-closure-p12-source-transfer-fx-99.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-source-transfer-fx-99.json)
+
+<a id="ri-full-closure-p12-sdist-transfer-fx-99"></a>
+**Phase 12 transfer FX /99 sdist admission.** Rehydrate the verified
+source of `2fbb357` from the retained parent-relative pack and
+build its exact source distribution with the original offline
+setuptools backend. Compare archive members with the candidate
+source, package metadata and unaffected /97 members. RI owns
+composition and archive integrity. Q121 owns transfer economics.
+Budget one worker, 768 MiB RSS, 90 seconds per stage, 25 MiB
+incremental and at most 4 MiB retained over a 5 GiB reserve.
+The only scratch roots are the temporary Git objects, source
+staging and backend temporary directory. Retain the pack, source
+distribution, logs and hashes. Standard wheel consumers and
+Parquet remain due.
+[Composed source](#ri-full-closure-p12-source-transfer-fx-99) ·
+[Build and test cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
+**Phase 12 transfer FX /99 sdist exit.** The standard offline
+backend produced the exact candidate archive. All 823 package
+members and five metadata documents match the staged source.
+Cleanup removed three registered scratch roots, reverified 15
+pins, and reclaimed 13,295,616 bytes over its interval. Retained
+the exact source archive and build logs. Standard direct and
+sdist-rebuilt wheel checks and Parquet remain open.
+[Sdist report](../docs/upgrades/ri/ri-full-closure-p12-sdist-transfer-fx-99.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-sdist-transfer-fx-99.json)
+
+<a id="ri-full-closure-p12-wheels-transfer-fx-99"></a>
+**Phase 12 transfer FX /99 wheel build admission.** Build the
+direct wheel from the retained candidate Git tree and build the
+second wheel from the exact retained offline sdist for `2fbb357`.
+Use the original setuptools 82.0.1 PEP 517 hook. A first disk
+guard stopped before restoring source. Use a sealed anonymous
+descriptor for each verified package member and keep metadata on
+disk. Source, build and installation scratch aliases may share
+inodes only within one build. Bound all package images to 16 MiB
+and require 1 GiB of available RAM before projection.
+Verify inode scope, source SHA-256, package member hashes, RECORD,
+metadata and byte identity of the two wheel artifacts. The copy
+override is local to the build command. Q121 owns receipt and FX
+semantics. RI owns the composition, packaging and consumer gates.
+
+Run one role at a time with 10 MiB peak incremental disk across
+the build lane, at most 7 MiB retained, 768 MiB RSS and 90 seconds
+per command over a 5 GiB reserve. Inventory only exact role
+source, Git objects, backend temporary files and descendants of
+these roots. Retire each role after checking active host references
+and verifying both retained and staged hashes. Installation and
+Parquet require their own disk budgets and receipts.
+[Composed source](#ri-full-closure-p12-source-transfer-fx-99) ·
+[Exact sdist](#ri-full-closure-p12-sdist-transfer-fx-99) ·
+[Build and test cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
+**Phase 12 transfer FX /99 wheel build exit.** The direct and
+sdist-rebuilt wheels for `2fbb357` are byte-identical with all
+823 package members and 828 RECORD rows verified. The two
+ordinary PEP 517 hooks used a local sealed staging copy policy.
+Keep the exact artifacts, preflight stop, initial failed logs
+and cleanup receipts. Three host checks retired all scratch.
+Installed runtime qualification and Parquet remain open, as do
+mandatory originals and final owner signoffs.
+[Wheel build report](../docs/upgrades/ri/ri-full-closure-p12-wheels-transfer-fx-99.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-wheels-transfer-fx-99.json)
+
+<a id="ri-full-closure-p12-installed-transfer-fx-99"></a>
+**Phase 12 transfer FX /99 installed and Parquet admission.**
+Continue steps 56–58 on the exact candidate `2fbb357`. Verify
+both normally installed offline wheels and the exact native wheel
+against their sealed hashes. Run 276 RI/APF cases, 37 Q121 cases,
+eight cold restores, seven depth controls and APF content parity
+for each installed role. Recheck the optional Parquet case on
+candidate source and both installed wheels against the exact
+PyArrow wheel and mapped libraries. Q121 owns the transfer, fee
+and FX contracts. RI owns the consumer, report and origin checks.
+
+Use a private mount namespace with tmpfs at the exact ignored
+lane scratch path. Mount size 6 GiB, 256 MiB scratch forecast,
+768 MiB RSS per job, available RAM at least 1 GiB, 240 seconds
+per command, one worker, and 2 MiB retained on the workspace.
+Retain 5 GiB free on the workspace and scratch filesystems.
+Check mount isolation and before/after disk and RAM. Inventory
+only the installed role paths, native and PyArrow wheels'
+extractions, checked source tree, Git objects, pytest roots and
+caches inside the private scratch. Retire each after its worker
+exits and its evidence hashes verify. Unmount before exit.
+[Wheel artifacts](#ri-full-closure-p12-wheels-transfer-fx-99) ·
+[Guide governance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+[Build and test cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
+**Phase 12 transfer FX /99 installed and Parquet exit.** Q121
+`2e93c71` and RI candidate `2fbb357` qualify in both independent
+offline install roles. Each passed 313 pytest, eight cold restores,
+seven depth controls and APF content parity. Source and both
+installs passed Parquet with matching PyArrow native mappings.
+A receipt filename collision stopped the last control. Both
+reinstalls and all outstanding controls passed after the repair.
+Retained exact artifacts, 90 hashed files, failure log and
+role-specific cleanup receipts. The private mount exited empty
+and unmounted. During the run, lossless survey compression and
+storage deduplication of six closed equal wheel pairs recovered
+18,743,296 observed workspace bytes in two removal windows while
+preserving their retained byte identities. Broader debt, mandatory
+originals, independent review and 29 release signoffs stay open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-transfer-fx-99.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-transfer-fx-99.json) ·
+[Storage recovery](../docs/upgrades/ri/ri-full-closure-storage-recovery-99.md)
+
+<a id="ri-full-closure-p12-review-register-99"></a>
+**Phase 12 /99 delivery register admission.** Continue step 58.
+Read the guide checklist and reconcile every requirement ID,
+accepted receipt hash, literal pointer, current installed tuple
+and inherited ownership against the previous register. Attach
+the selected-growth, APF and output-to-verdict witnesses only to
+their tested scopes. Recheck custody and confirmation bindings.
+One read-only worker, 90 seconds, 384 MiB RSS, 1 MiB retained,
+5 GiB filesystem reserve and zero scratch. RI owns the register.
+Q121, WFO, portfolio, evidence custodians and the independent
+reviewer retain their respective approval gates.
+[Guide decisions](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13) ·
+[Prior register](../docs/upgrades/ri/ri-full-closure-p12-review-register-95.md)
+
+**Phase 12 /99 delivery register exit.** Reconciled 216 guide
+rows, 100 exact receipts, 526 assertions and 29 open signoffs.
+The new installed evidence supports the scoped `MET-03`,
+`V12-59` and `V12-64` claims. All 89 stable retained files
+and the final verifier transcript were checked. The initial audit
+rejected a self-hashed open log, whose closed hash is now pinned
+separately without modifying the installed receipt. Verification
+left zero scratch. Custody retains 15,988 missing and three
+changed originals. RI-F still has ten unfilled external bindings
+and zero reads or looks. Final acceptance requires mandatory
+originals, signoffs, and separate CI, merge and release approvals.
+[Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-99.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-99.json)
+
+<a id="ri-full-closure-storage-recovery-99-continuation"></a>
+**Phase 12 storage continuation.** RI closed a second storage window
+covering twelve exact, inactive direct and sdist-rebuilt wheel pairs
+outside the pinned Q121 custody index. It recovered 30,785,536
+observed bytes and rehashed all 24 wheel paths and twelve original
+producer receipts. Q121 owns the pending funding completion on the
+shared financial-action receipt contract. RI will rerun the affected
+checks after that terminal handoff. Original-evidence and release
+signoffs remain open.
+[Cleanup report](../docs/upgrades/ri/ri-full-closure-storage-recovery-99-continuation.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-storage-recovery-99-continuation.json) ·
+[Build and test cleanup](../docs/BUILD_TEST_CLEANUP.md)
+
+**Phase 12 deeper build and test-image storage sweep.** Consolidated
+48 further closed core-wheel pairs and four three-role PNG groups.
+The measured window recovered 119,889,920 bytes and 56 inodes.
+All 108 evidence paths and 105 additional pins rehashed. Original
+data and archived evidence remain under their owners. Docker reported
+zero build cache and a container reference for every listed image.
+Q121 /100 remains a separate terminal handoff; RI owns this cleanup.
+[Report](../docs/upgrades/ri/ri-storage-wheel-test-image-sweep-99.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-storage-wheel-test-image-sweep-99.json)
+
+**Final fixture-cache cleanup.** After Q121 /100 published, RI used
+the new custody index to retire one byte-for-byte reproducible QMS
+bytecode file and five inactive pytest cache files from a closed
+Mode 5 native gate. This recovered 53,248 observed bytes and ten
+inodes, with 27 protected source, receipt and log hashes verified.
+[Machine receipt](../docs/upgrades/ri/ri-storage-fixture-cache-followup-100.json)
+
+<a id="ri-full-closure-p01-handoff-funding-clock-100"></a>
+**Phase 1 step 5, Q121 /100 terminal handoff.** Verified owner
+commit `80c1221`, core/native artifacts, 96 exact file digests and
+539,540 custody keys. Q121 owns the `collect_action_receipts`
+funding-discharge and client-clock contract. RI consumes it through
+account and APF period outputs. Reconcile the unified plan, carry
+forward the /99 roster, include the /100 funding controls and then
+requalify source and installed artifacts before final signoff.
+The inherited 15,988 missing and three changed paths remain open.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-funding-clock-100.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-funding-clock-100.json)
+
+**Phase 12 /100 static composition exit.** Candidate `de32861`
+reconciles the unified plan and 825 source hashes with one changed
+source file compared with /99. All 5,643 local links and 1,866
+Markdown anchors passed. The parent-relative pack restores the
+exact tree. The cleanup pin was re-bound to the committed RI plan
+and scratch exited empty. Q121's live follow-up overlaps the
+funding receipt and partition contract. The automatic approval
+review requires separate approval for the proposed cold restore
+executions. RI runtime, both installed roles and Parquet remain
+pending on this checkpoint.
+[Static result](../docs/upgrades/ri/ri-full-closure-p12-static-funding-clock-100.json)
+
+<a id="ri-full-closure-p01-handoff-imported-funding-101"></a>
+**Phase 1 step 5, Q121 /101 terminal handoff.** The producer
+`f4df279` binds original exchange funding discharge to the
+imported owner receipt and partition contract. The exact artifacts,
+94 source and 10 cases per installed role, two cold receipts
+and 103 hashes verify. The two margin scopes retain their imported
+identities and restore legacy action completion from 14 to 24.
+Q121 owns these contracts. RI owns the cutoff, attribution,
+APF and delivery checks after /101 is staged first. The RI catalog
+allocation change is independent and joins the following composition.
+Custody grows to 539,623 entries with the same 15,991 unresolved
+originals. New cold restores retain their separate approval gate.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-funding-101.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-funding-101.json)
+
+**Phase 12 /101 static composition exit.** Candidate `d8d4532`
+includes the Q121 imported funding and RI detached catalog
+changes. Only the unified plan overlapped; source impact
+is one added and three changed files across 826 source hashes.
+All 5,650 local links and 1,866 anchors resolved. The exact
+parent-relative pack restored the tree. Cleanup rehashed 19
+retained files and left zero scratch. Runtime and installed
+qualification keep their subsequent gates.
+[Static result](../docs/upgrades/ri/ri-full-closure-p12-static-imported-funding-101.json)
+
+**Phase 12 /101 source distribution exit.** The standard offline
+Setuptools hook built candidate `d8d4532` with 824 exact package
+members. The archive digest and metadata match the retained staged
+source. Cleanup rehashed 17 files, reclaimed 13,094,912 observed
+bytes and left zero scratch. Wheel construction, installed
+checks and runtime gates remain pending.
+[Sdist result](../docs/upgrades/ri/ri-full-closure-p12-sdist-imported-funding-101.json)
+
+**Phase 12 /101 wheels and installed catalog exit.** Both offline
+wheel roles have identical bytes and the same 824 package
+members and 829 RECORD rows. Each independently installed role
+passed nine catalog cases and resolved the catalog to the exact
+installed source. Four cleanup windows verified retained hashes
+and left zero scratch. Q121 owns the in-flight native maintenance
+price-grid contract and checkpoint handshake. RI owns the affected
+depth, account and report consumer checks. The /101 financial
+runtime and cold restores retain their gates.
+[Machine result](../docs/upgrades/ri/ri-full-closure-p12-wheels-catalog-101.json)
+
+**Phase 12 /101 Parquet export exit.** The existing synthetic APF
+export case passed on source, the direct wheel and the wheel
+rebuilt from sdist, including the four-row table and cash comparison.
+The pinned PyArrow 25.0.0 wheel supplied 753 verified members and
+the same 25 mapped libraries in each role. Exact core import and
+artifact hashes rechecked. Four cleanups reclaimed 200,585,216
+bytes cumulatively on the private tmpfs, which exited empty and
+unmounted. The scope is the export case. Affected financial
+runtime, separately authorized cold restores and mandatory originals
+remain open.
+[Parquet and cleanup receipt](../docs/upgrades/ri/ri-full-closure-p12-parquet-101.json)
+
+**Phase 12 /101 read-side rollback exit.** A fresh isolated /99
+wheel install and all three /101 roles reproduced exact synthetic
+APF and response-v1 report hashes, the partial-block index hash,
+typed budget refusal and disabled WFO defaults. Core origins were
+verified per candidate, and scratch exited empty and unmounted.
+The consumer probe covers report and configuration compatibility.
+Separate owner and affected financial runtime gates remain open.
+[Rollback and parity receipt](../docs/upgrades/ri/ri-full-closure-p12-apf-rollback-101.json)
+
+<a id="ri-full-closure-p01-handoff-native-grid-102"></a>
+**Phase 1 step 5, Q121 /102 terminal handoff.** RI authenticated
+producer `f97613b` with 127 exact pins, 539,731 custody keys and
+the new core/native artifacts. The owner receipts bind 119 source
+cases, 10 per installed wheel, 1,035 Rust engine and 47 product
+passes, and the separate predecessor refusal. Q121 owns executable
+price-grid admission, reserve policy and the checkpoint/transport
+capability. RI owns the affected depth, account and output checks
+after composing /102. The stored checkpoint dispositions were read
+as inert receipts. Cold execution retains its separate approval.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-native-grid-102.json)
+
+**Phase 12 /102 static composition exit.** The admitted RI/Q121
+tuple produces `cc64797` with an exact restored tree and two
+parents. The shared plan was the sole line merge. All 5,659 local
+links and 1,866 anchors resolved. The candidate binds 826 source
+and build inputs, the new native wheel/ELF and the three changed
+Q121 Rust files. The isolated Git and source trees were retired
+and tmpfs unmounted. Build, installed/runtime qualification and
+separately authorized checkpoint executions retain their own gates.
+Q121's in-flight modeled opportunity contract remains separate.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p12-static-native-grid-102.md) ·
+[Machine result](../docs/upgrades/ri/ri-full-closure-p12-static-native-grid-102.json)
+
+**Phase 1 /102 source binding exit.** The exact source parents
+rebind 47 definitions, 29 modules, 31 guide operations, 40 V1.1
+rows and 16 archived findings. The audit confirms the /102 grid
+capability guard and existing WFO defaults. It reconciles all
+216 row identities and 29 open signoffs without scratch or new
+execution. `INT-02`, `V11-01`, A01/A04/A06 originals and the
+installed /102 consumer checks remain open.
+[Report](../docs/upgrades/ri/ri-full-closure-p01-bindings-102.md) ·
+[Binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-102.json)
+
+**Phase 12 /102 delivery register refresh.** Six exact scoped
+receipts supplement five rows without changing any of the 216
+row dispositions. The register now verifies 106 receipts and
+573 assertions. It distinguishes the /99 full local roster,
+/101 read-side installed checks and /102 static/current custody.
+An initial reserve refusal was retained. Verified wheel-block
+deduplication recovered 5,083,136 workspace bytes with the six
+artifact names and exact bytes preserved. The audit then rehashed
+103 files with zero scratch. All 29 signoffs and the separately
+authorized runtime and independent gates remain open.
+[Report](../docs/upgrades/ri/ri-full-closure-p12-review-register-102.md) ·
+[Register receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-102.json)
+
+**Phase 1 /103 producer handoff.** The authenticated Q121
+terminal `9ebc46e` advances modeled opportunity freshness and
+quote FOK atomicity. Existing producer checks cover 158 source
+cases, 16 on each installed role and seven stored packet
+dispositions. The audit rehashed 130 files, retained 539,834
+custody keys and left zero scratch. Q121 owns the execution,
+checkpoint and native guard. RI owns the affected account, depth
+and report consumers. The next composed source uses /103 first,
+and affected runtime and separately authorized cold execution
+retain their own gates.
+[Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-opportunity-103.md) ·
+[Receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-opportunity-103.json)
+
+**Phase 1 /104 signed outcome producer handoff.** RI authenticated
+`7b10c5e`, its core artifact and unchanged /103 native ELF. The
+retained owner suite has 414 scoped passes per role. The broad
+source run has 1,290 passes and 101 retained predecessor-byte
+guard failures. The projected custody index has 539,926 entries
+with the same 15,991 original gaps. The committed plan and
+`reduce_ledger` overlap both join without text conflict. The
+static reducer retained Q121 signed sums and RI campaign payloads.
+Q121 owns the canonical arithmetic. RI owns consumer validation
+of campaign economics and reporting on the composed /104 tuple.
+The handoff reverified 116 files with zero scratch and zero fresh
+financial executions. Source/native/runtime and final gates retain
+their applicable approvals.
+[Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-ledger-signed-pnl-104.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-ledger-signed-pnl-104.json)
+
+**Phase 1 /105 outcome cash boundary handoff.** RI authenticated
+Q121 `1bbbcbf`, four changed core files and the same native ELF.
+There are 271 scoped producer passes per role. The native scope
+starting at import uses pre-start cash and still includes the
+boundary closes. The funded control keeps its separate cash
+provenance. The publication index matches all 540,005 entries
+with the same 15,991 inherited gaps. Q121 owns scope arithmetic.
+RI owns validation of the native lifecycle consumer calling
+`produce_completed_outcomes` and the resulting population
+and reports. The overlap checks preserve /104 ledger bytes.
+The handoff rehashed 103 files with zero scratch and zero fresh
+financial executions. The composed /105 consumer gates stay open.
+[Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-outcome-scope-cash-105.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-outcome-scope-cash-105.json)
+
+**Phase 12 /103 static composition exit.** Candidate `82084e6`
+binds 826 Python and build inputs, both new opportunity capability
+checks and the exact Q121 wheel and ELF. The /102-to-/103 delta
+contains two Python and nine Rust changes. All 5,671 local links
+and 1,866 anchors resolved, and the exact tree and parents were
+restored. The exit rehashed 21 files and unmounted empty scratch.
+Q121 owns the changed producer contract. RI owns packaging and
+affected downstream qualification, which retain their gates.
+[Report](../docs/upgrades/ri/ri-full-closure-p12-static-modeled-opportunity-103.md) ·
+[Static receipt](../docs/upgrades/ri/ri-full-closure-p12-static-modeled-opportunity-103.json)
+
+**Phase 12 /103 offline distribution exit.** Candidate `82084e6`
+has an exact sdist and two byte-identical core wheels. The three
+artifacts match 824 package members and both wheels verify 829
+RECORD rows. The initial sdist budget rejection happened before
+build and was retained. The retry and both wheel operations
+verified cleanup. All staging mounts are inactive and the exit
+verified 54 retained files. RI owns independent installed checks.
+The affected native/runtime, authorized cold restore and final
+delivery gates remain open.
+[Report](../docs/upgrades/ri/ri-full-closure-p12-packages-modeled-opportunity-103.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-packages-modeled-opportunity-103.json)
+
+**Phase 12 /103 installed catalog exit.** The direct wheel and
+sdist-rebuilt wheel each passed the same nine dossier/catalog and
+synthetic access cases after independent offline installation. Each
+installed member matches the 824-member source projection and the
+catalog loads from the tested wheel. Each cleanup recovered
+11,026,432 observed tmpfs bytes. The exit rechecked test and artifact
+hashes, found both staging targets retired and confirmed the private
+mount is inactive. RI owns downstream parity. The native financial,
+separately authorized cold, original evidence and release gates stay open.
+[Installed catalog receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-catalog-103.json)
+
+**Phase 12 /104 static composition exit.** Candidate `6a2e695`
+preserves both owner changes in `ledger.py` and both plan sections.
+The retained pack restores the exact tree and parents. Streaming
+from Git verified 827 source/build inputs, 5,682 local links and
+1,866 anchors without staging an extracted source tree. The source
+changes add one reporting module and change two. The native wheel
+and ELF stay bound to /103. Cleanup rehashed 26 files, recovered
+4,771,840 observed tmpfs bytes and unmounted empty staging.
+Q121 owns canonical arithmetic and RI owns the campaign consumer
+checks. Runtime, installation and final qualification remain open.
+[Report](../docs/upgrades/ri/ri-full-closure-p12-static-ledger-signed-pnl-104.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-static-ledger-signed-pnl-104.json)
+
+**Phase 12 /104 synthetic reporting exit.** Exact source
+`6a2e695` passes 36 owner ACC-01 controls, three RI conditional-risk
+cases and one joint action/campaign control. The joint case keeps
+the tiny positive action outcome after the shared adjustment, counts
+the separate loss and derives the same campaign profit factor from
+the canonical signed population. All 378 imported QuantBT modules
+resolve to the exact staged source. Cleanup rehashed 21 files,
+recovered 12,754,944 observed tmpfs bytes and left no active mount.
+This qualifies the synthetic consumer scope. Final installed and
+affected native/runtime, external evidence and release remain open.
+[Synthetic test receipt](../docs/upgrades/ri/ri-full-closure-p12-synthetic-campaign-104.json)
+
+**Phase 12 /105 static composition exit.** Candidate `09a160d`
+reproduces the exact Git tree and both parents. The streamed archive
+verifies 827 source/build inputs, including exactly the four cash
+scope and outcome history source changes. The merged /104 reporting
+ledger digest and /103 native ELF are preserved. The unified plan
+resolves 5,689 local links and 1,866 anchors. Cleanup checked 176 host
+processes, rehashed 26 files and recovered 4,771,840 observed tmpfs
+bytes. The isolated Git staging is empty and unmounted. RI owns
+affected consumer checks and the artifact gates stay open.
+[Static /105 receipt](../docs/upgrades/ri/ri-full-closure-p12-static-outcome-scope-cash-105.json)
+
+**Phase 12 /105 synthetic consumer exit.** Exact source
+`09a160d` passes 63 cases. This includes the 40 signed-accounting
+and RI campaign/conditional-risk checks carried forward from /104
+and 23 authored funded-history controls. The cash boundary cases
+reconcile 999.97 at import and 999.80 later with the same lifetime
+closed episode. All 451 imports came from the staged source. The
+fixtures use native doubles. Cleanup rehashed 21 inputs and
+outputs, reclaimed 12,906,496 observed tmpfs bytes and left no
+mount or scratch. RI owns the installed and affected consumer gates.
+The fresh native/runtime and owner gates remain open.
+[Synthetic /105 receipt](../docs/upgrades/ri/ri-full-closure-p12-synthetic-outcome-scope-cash-105.json)
+
+**Phase 12 /105 offline distribution exit.** Candidate `09a160d`
+has one verified sdist and two byte-identical wheel roles. The
+three packages match all 825 package members. Each wheel verifies
+830 RECORD rows and the four scoped changes against Git. The
+exit verified 43 files and rechecked empty, inactive staging.
+Independent installed and affected authorized runtime gates
+remain open.
+[Offline packages receipt](../docs/upgrades/ri/ri-full-closure-p12-packages-outcome-scope-cash-105.json)
+
+**Phase 12 /105 installed consumer exit.** The direct and
+sdist-derived wheels were installed independently offline. Each
+contains the exact 825-member payload and passes the same 63 named
+cases as source, with all 451 QuantBT imports from its installed
+site. This completes the affected synthetic reporting and funded
+read-side scope across all three roles. Three cleanup windows
+rechecked protected inputs and left no scratch or active mount.
+The affected fresh native/runtime, separately authorized cold
+restore, original evidence, independent review and release gates
+retain their open status.
+[Installed test receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-outcome-scope-cash-105.json)
+
+**Phase 12 /105 delivery register refresh.** Step 58 rechecked
+216 guide rows, 115 exact receipts and 657 literal assertions.
+Nine new receipts supplement five requirements and preserve all
+row dispositions and 29 open signoffs. The register binds the
+same 63 synthetic cases across /105 source and both installed
+roles, the unchanged native wheel and the 540,005-entry custody
+index. The audit rehashed 122 files with zero staging. Q121
+owns the producer and RI owns scope and coverage. Native/runtime,
+separately authorized cold restore, mandatory original evidence,
+independent confirmation and release remain open.
+[Report](../docs/upgrades/ri/ri-full-closure-p12-review-register-105.md) ·
+[Register receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-105.json)
+
+**Phase 12 /105 installed native descriptor exit.** Both installed
+core roles load the pinned native ELF and the stream V2 descriptor.
+Each current ELF accepts the modeled opportunity capability, and
+each predecessor rejects it with `MISSING_NATIVE_CAPABILITY`.
+The shared baseline, API/ABI schema fields and stream descriptor
+agree across the four installations. The sole capability delta is
+`order_modeled_opportunity_eligibility_v1`. The check verifies
+each installed core file and the loaded ELF. It starts no session
+and reads no checkpoint. The four cleanup windows preserved the
+artifact hashes and left empty, inactive staging. Q121 owns the
+capability and RI owns the installed admission monitor. Fresh
+execution and cold qualification stay open.
+[Descriptor receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-native-descriptor-105.json)
+
+**Phase 1 /106 modeled match ownership handoff.** RI authenticated
+Q121 `ea03f7a`, two Python and four Rust changes, the new ELF and
+540,147 indexed entries. The owner results retain 237 source and
+19 cases per wheel, 23 broad failures shared with the predecessor,
+four checkpoint restores and two refusals. RI verified the six
+stored packets without restoring them. Q121 owns the match and
+receipt clocks. RI owns composed artifact and consumer checks.
+The Q121/RI plan and ledger merge cleanly in memory. The RI/OMA
+plan and scoped guide attribute overlaps have additive dry-run
+resolutions. The handoff rehashed 166 files with zero staging
+and zero new financial executions. The /106 integration and
+independently admitted runtime remain open.
+[Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-own-match-106.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-own-match-106.json)
+
+**Phase 1 /106 guide and source binding exit.** The exact
+`ad926cf` source rebinds 47 definitions in 29 modules to the
+guide's 31 operations, 40 V1.1 rows and 16 archived findings.
+Two of the bound modules changed from /102. Q121's new
+ownership capability is linked to both modeled replay and the
+initially empty stream preflight and is confirmed by the scoped
+installed descriptor controls. All 216 row identities and 29 open
+signoffs match the register. The audit rehashed 13 metadata
+inputs with zero staging. A01/A04/A06 and the full `INT-02`
+and `V11-01` gates remain open.
+[Binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-106.json)
+
+**Phase 12 /106 static composition exit.** Candidate `ad926cf`
+reproduces the exact tree and both Git parents. The streamed
+source verifies 827 inputs with two changed Python members, and
+the Q121 boundary has four changed Rust files and the new pinned
+ELF. The signed ledger merge matches /105. All 5,701 local links
+and 1,866 anchors resolve. Cleanup rehashed 26 files, retired
+4,784,128 observed tmpfs bytes and left empty, inactive staging.
+Q121 owns immediate matching and receipt timing. RI owns offline
+package and affected downstream checks. Runtime and final gates
+remain open.
+[Static /106 receipt](../docs/upgrades/ri/ri-full-closure-p12-static-modeled-own-match-106.json)
+
+**Phase 12 /106 offline package exit.** The sdist and two wheel
+roles for `ad926cf` match all 825 package member digests. Wheel
+bytes agree exactly and each wheel has 830 RECORD rows. The
+independent build from sdist uses the exact retained archive.
+The exit rechecked 42 files and retired only the admitted scratch.
+The two private staging mounts are inactive. RI owns the
+installed source and descriptor checks. The fresh runtime and
+final gates remain open.
+[Offline /106 package receipt](../docs/upgrades/ri/ri-full-closure-p12-packages-modeled-own-match-106.json)
+
+**Phase 12 /106 source, installed and descriptor exit.** Exact
+`ad926cf` passes the same 63 named synthetic cases on source and
+both independently installed wheel roles. All 451 imports resolve
+to the selected core and the synthetic runner checks both native
+module namespaces for absence. The separate four-installation
+descriptor matrix verifies the loaded ELF and every installed core
+file. Each current ELF exposes 66 capabilities and accepts the
+owned immediate match requirement. The two predecessor combinations
+expose 65 capabilities and return `MISSING_NATIVE_CAPABILITY`.
+Shared schema fields and stream V2 agree. The exit rehashed 72
+protected and retained files and verified all three staging mounts
+inactive and empty. RI owns downstream runtime qualification and
+Q121 owns the native execution and historical checkpoint semantics.
+No native session, checkpoint or fresh financial execution was
+started. Original data, RI-F, affected native runtime and final
+review remain open.
+[Installed /106 receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-own-match-106.json)
+
+**Phase 12 /106 APF Parquet exit.** The same synthetic dossier
+export case passes on the exact source and both independently
+installed core wheels. The four-row allocation table reconciles
+the cash contrast with the public report. Every consumer uses the
+same 25 verified PyArrow library mappings and the same 753-member
+offline wheel. The exit rehashed 35 retained files and recovered
+200,622,080 observed tmpfs bytes. Scratch is empty and unmounted.
+This qualifies the scoped APF output. Fresh native runtime, actual
+slot evidence and final review remain open.
+[Parquet /106 receipt](../docs/upgrades/ri/ri-full-closure-p12-parquet-106.json)
+
+**Phase 12 /106 APF read-side rollback exit.** Exact source,
+direct and rebuilt wheels and a fresh /99 fallback installation
+produce the same canonical APF and response-v1 bytes and retain
+the same disabled WFO/meta defaults. Each role preserves the
+64 MiB index result and the explicit over-limit refusal. The
+/99 fallback is qualified for the named read-side output scope.
+Four cleanups recovered 45,281,280 observed tmpfs bytes with all
+29 retained artifacts rehashed. No native module loaded and no
+replay or holdout was used. Broader rollback and final delivery
+remain open.
+[Read-side rollback receipt](../docs/upgrades/ri/ri-full-closure-p12-apf-rollback-106.json)
+
+**Phase 12 /106 delivery register refresh.** Step 58 rechecked
+216 guide rows, 120 immutable receipts and 707 literal assertions.
+Five new receipts supplement four rows while preserving all
+dispositions and 29 open signoffs. The register pins the /106
+source, offline wheels, installed descriptor and three-role
+synthetic results, and the 540,147-entry custody index. It
+rehashed 124 files with zero staging. The 23 broad owner failures
+retain the matched predecessor disposition. Q121 owns financial
+execution and RI owns consumer coverage. Separate runtime, cold,
+original evidence, RI-F and release gates stay open.
+[Report](../docs/upgrades/ri/ri-full-closure-p12-review-register-106.md) ·
+[Register receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-106.json)
+
+**Phase 1 /107 recorded cumulative confirmation handoff.** RI
+authenticated `bb3b74d`, its four Python and nine Rust changes and
+the new native ELF. Each producer role passed 230 cases, including
+the same 23 test IDs that failed in the /106 broad audit. RI
+verified three stored checkpoint packets, three inherited fills
+and zero suffix fills per packet. The exact custody projection has
+540,265 keys and the same 15,991 inherited gaps. The handoff
+rehashed 151 files with zero staging and no new execution.
+OMA has integrated /106 and the /107 Q121 plan merges cleanly
+with both branches. The RI/OMA append and attribute overlaps keep
+their in-memory resolution. Q121 owns recorded receipts and
+financial correction authority. RI owns the /107 consumer checks.
+[Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-confirmation-107.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-confirmation-107.json)
+
+**Phase 12 /107 static composition exit.** Candidate `6ece518`
+restores its pinned Git tree and both parents. The archive proves
+827 exact source inputs with four Python changes. The Q121 delta
+has nine Rust changes and the new native ELF. The overlapping RI
+ledger preserves the /106 digest. The plan resolves 5,714 local
+links and 1,866 anchors. Cleanup verified 26 files, recovered
+4,784,128 observed tmpfs bytes and left empty, inactive staging.
+RI owns packaging and read-side qualification. Q121 owns
+recorded confirmation, execution and correction boundaries.
+Fresh runtime, cold and owner gates remain open.
+[Static /107 receipt](../docs/upgrades/ri/ri-full-closure-p12-static-cumulative-confirmation-107.json)
+
+**Phase 12 /107 offline package exit.** The verified sdist and
+both wheel roles for `6ece518` match 825 package members. Both
+wheels are byte-identical and verify 830 RECORD rows. The exit
+rehashed 50 files and confirmed both isolated staging mounts
+inactive and empty. For each /106 APF role, all 384 Parquet and
+385 report/response imported-source hashes match /107. That
+comparison preserves the /106 evidence scope and records no new
+APF runtime on /107. RI owns the installed /107 checks. Fresh
+native runtime and final gates remain open.
+[Offline /107 packages receipt](../docs/upgrades/ri/ri-full-closure-p12-packages-cumulative-confirmation-107.json)
+
+**Phase 12 /107 source, installed and descriptor exit.** The
+exact source and both independently installed wheels pass the
+same 83 named cases. This includes 16 recorded shape checks
+and four pure capability negotiation checks in addition to the
+63 reporting and authored history controls. All 453 imports
+resolve to their selected core. The four descriptor roles load
+the intended ELF and verify identical shared fields, stream V2
+and the earlier modeled capabilities. Each /107 ELF admits
+`order_recorded_cumulative_confirmation_v1`. The /106 predecessor
+refuses the new capability in both core roles. The 71 retained
+and protected files were rehashed. All three staging mounts are
+inactive and empty. No native session, restore, original data
+or holdout was used. Broader native runtime, separately admitted
+cold and final review remain open.
+[Installed /107 receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-cumulative-confirmation-107.json)
+
+**Phase 12 /107 delivery register exit.** Step 58 verifies all 216
+guide rows, 127 scoped receipts and 774 literal assertions. Seven
+receipts extend four requirements while preserving 210 scoped, six
+unestablished and 29 open delivery signoffs. The register binds the
+current packages, 83 cases per RI role, exact native descriptor and
+540,265-entry custody projection. It retains the /106 APF runtime
+scope and /99 full local runtime scope. No staging remains and all
+133 pins were rehashed. Original evidence, independent review and
+the final tuple and delivery gates remain open.
+[Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-107.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-107.json)
+
+**Phase 1 /107 guide and source binding exit.** The exact
+`6ece518` candidate binds 47 definitions across 29 guide modules
+to 31 operations, 40 V1.1 rows and 16 archived findings. Six
+recorded-interface definitions span the four /107 Python files,
+including the two additional report and envelope modules. The
+recorded stream checks the capability before creating its native
+owner and the envelope declares it for a revised cumulative report.
+RI reverified the exact 16 schema and four negotiation cases in
+the source and both installed receipts, plus the current/predecessor
+descriptor dispositions. All 16 input pins match with zero staging.
+Q121 owns the schema, lifecycle and reporting semantics. RI owns
+the guide mapping and reader. The A01/A04/A06 original witnesses,
+full `INT-02` and `V11-01`, and final 29 signoffs remain open.
+[Binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-107.json)
+
+**Phase 1 /108 working cumulative correction handoff.** RI
+authenticated Q121 `d0c44df`, four Python and six Rust changes, the
+new native ELF and the exact core artifacts. All 230 prior test IDs
+and all 18 predecessor failure IDs pass on the three 377-case owner
+rosters. Six sealed checkpoint readbacks preserve inherited and suffix
+fills at the exact client clocks. Three mismatched native roles
+refuse the missing capability. The 540,390-entry custody projection
+preserves all 15,991 inherited gaps. RI rehashed 161 pins with zero
+staging, new financial execution or checkpoint restore. Q121 owns
+correction, working reserves and client time. RI owns the /108
+composition and affected lifecycle, attribution and cutoff checks.
+OMA remains on its admitted /107 source. The broader runtime and
+final owner gates remain open.
+[Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-working-correction-108.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-working-correction-108.json)
+
+**Phase 12 /108 static composition exit.** The parent-relative
+pack reconstructs candidate `3e10762`, its exact tree and both
+parents. The streamed source audit verifies 827 inputs, four
+changed Python members, six affected Rust files and the new
+native ELF pin. The merged ledger digest equals /107 and the
+plan resolves 5,726 local links and 1,866 anchors. Cleanup
+reverified 27 hashes and released 4,796,416 observed tmpfs bytes.
+The private staging is empty and unmounted. Q121 owns the recorded
+execution contract. RI owns the /108 package and consumer evidence.
+No financial execution or restore was performed in this check.
+[Static /108 receipt](../docs/upgrades/ri/ri-full-closure-p12-static-cumulative-working-correction-108.json)
+
+**Phase 12 /108 offline package exit.** The verified sdist and
+two independently built, byte-identical wheels match 825 package
+members and 830 wheel RECORD rows. Both build staging mounts are
+empty and inactive. The receipt rehashed 50 inputs and retained
+outputs. The 384 Parquet and 385 APF/response imported source
+hashes per /106 role match /108. The APF runtime receipts retain
+their /106 scope. Current installed verification, financial runtime
+and final delivery remain open.
+[Offline /108 package receipt](../docs/upgrades/ri/ri-full-closure-p12-packages-cumulative-working-correction-108.json)
+
+**Phase 12 /108 source, installed and descriptor exit.** Exact
+source and both offline wheels pass the same 83 named cases and
+verify 453 import origins per role. Both wheel roles accept the
+working-correction capability on /108 native and refuse it on
+/107 native. The shared versions, stream V2 descriptor and prior
+capabilities match. The verifier rehashed 102 inputs and outputs,
+including the two retained pre-test failures for interpreter and
+artifact selection. Both failures ran zero tests. The three successful
+staging mounts are empty and inactive. No native session, checkpoint
+read or fresh financial execution took place. Q121 owns the runtime
+contract. RI owns the scoped installed evidence and final register.
+Original and runtime coverage, independent review and delivery remain
+open.
+[Installed /108 receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-cumulative-working-correction-108.json)
+
+**Phase 12 /108 delivery register exit.** Step 58 verifies 216
+guide rows, 132 receipts and 817 literal assertions. Five receipts
+extend four requirements and preserve every classification and all
+29 open delivery signoffs. The audit binds 66 legacy receipt blobs
+with no declared receipt commit and the separately committed
+`current-controls` receipt. Prior matrix entries are preserved.
+Cleanup verified 129 pins and left zero staging. The final original,
+runtime, independent and delivery gates remain open.
+[Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-108.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-108.json)
+
+**Phase 1 /109 recorded cumulative restatement handoff.** RI
+authenticates `1bbaffb`, four Python and ten Rust changes, the
+producer core artifacts and the new native ELF. The exact 377
+predecessor IDs and 21 new IDs are the same 398-case roster in
+each producer role. The initial 19-case attempt retains four
+fixture expectation failures. RI verifies six sealed packet byte
+identities and the producer's client clock and physical suffix
+readback. Three wrong-native V2 paths are refused. The 540,501
+entry projection keeps all inherited gap dispositions. The
+verification rehashes 127 filesystem pins and 20 changed Git blobs
+with zero new execution, restore or staging. Q121 owns the V2
+monetary and clock semantics. RI owns the composed consumer check.
+Q121–RI ledger and plan join cleanly. OMA keeps its independent
+source and runtime scope. Consumer verification and final owner
+gates remain open.
+[Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-restatement-109.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-restatement-109.json)
+
+**Phase 12 /109 static composition exit.** The parent-relative
+pack reconstructs `bcadd2b`, the exact tree and both parents
+with no extracted source tree. The comparison checks 827 source
+identities, four changed Python and ten changed Rust paths, the
+new native ELF and 5,738 local links with 1,866 anchors. The
+merged native-account reporting arithmetic and RI campaign
+retention have the same shared ledger digest as /108. Cleanup
+rehashes 27 inputs and outputs, reclaims 4,796,416 observed
+tmpfs bytes and leaves empty, unmounted staging. New installed,
+native and independent gates retain their own evidentiary scope.
+[Static /109 receipt](../docs/upgrades/ri/ri-full-closure-p12-static-cumulative-restatement-109.json)
+
+**Phase 12 /109 offline package exit.** The verified sdist and
+two independent, byte-identical wheel builds cover all 825 package
+members and 830 wheel RECORD rows. The /106 APF Parquet and
+report/response source import hashes remain unchanged in /109.
+The APF runtime keeps its /106 evidence scope. The package audit
+rehashes 51 pins and leaves both private staging mounts inactive
+and empty. Current installed verification, native and workload
+runtime, and final delivery remain open.
+[Offline /109 package receipt](../docs/upgrades/ri/ri-full-closure-p12-packages-cumulative-restatement-109.json)
+
+**Phase 12 /109 installed readers and typed ingress exit.** Exact
+source and both offline wheel roles pass the same 156 cases, the
+disjoint union of 73 reader and 83 reporting cases. Three fresh
+CLI processes per role verify their selected package origins.
+On each wheel, the public boundary accepts V1 through component,
+typed and mapping ingress with either ELF. V2 accepts /109
+native and refuses /108 at all three ingresses. The descriptor
+matrix records 18 accepted and six refused ingress calls, five
+V2 shape refusals per pair and zero financial dispatch, sessions
+or checkpoint reads. Cleanup rehashes 63 retained pins, records
+211,021,824 observed tmpfs bytes across serial retirements and
+leaves both mounts empty and inactive. Q121 owns producer behavior.
+RI owns scoped reader and ingress verification. Current full
+workloads, original evidence, independent review and delivery are open.
+[Installed /109 receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-cumulative-restatement-109.json)
+
+**Phase 12 /109 delivery register exit.** Step 58 verifies 216
+guide rows, 138 receipts and 873 literal assertions. Six receipts
+extend six existing requirements without changing their
+classifications, original Git provenance or the 29 open delivery
+signoffs. The register binds the source, both wheels, measured
+readers, actual V1/V2 pre-session negotiation and custody through
+`bcadd2b`. It retains the /106 APF and /99 full local runtime
+scopes. Cleanup rehashes 133 retained inputs and leaves zero
+scratch. Independent confirmation, original evidence, the final
+frozen tuple and delivery remain open.
+[Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-109.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-109.json)
+
+**Phase 1 /110 native atomic correction handoff.** RI authenticates
+`ec558ea`, four changed Rust account paths and the unchanged
+762-pin producer core. The exact 398 prior installed IDs, four new
+Rust account controls and six existing checkpoint readbacks are
+bound to the producer artifacts. Public grouped order ingress,
+lifecycle and receipt remain open. The custody projection verifies
+540,545 paths with the same original dispositions. RI rehashes
+67 filesystem pins and nine committed changes with no scratch or
+new execution. Q121 owns the transaction. RI owns the exact
+core reuse and installed native boundary verification.
+[Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-atomic-financial-corrections-110.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-atomic-financial-corrections-110.json)
+
+**Phase 12 /110 static composition and core reuse.** The retained
+pack reproduces `0ba2b23` and both parents. Four Rust account files
+change while all 827 streamed source inputs match /109. Comparing
+both exact trees verifies identical modes and blobs at all 830
+package input paths and all 35 staged fixture paths. The /109
+sdist and both wheel hashes reverify and remain the /110 core
+artifacts by exact input reuse. The 156-case reader receipt remains
+at the original /109 execution with unchanged inputs. The static
+check verifies 5,748 local links and 1,866 anchors, rehashes 38
+paths and reclaims 6,631,424 observed tmpfs bytes. The private
+staging is empty and unmounted. The new ELF needs its own
+installed boundary proof. Runtime and final owner gates remain.
+[Composition and reuse](../docs/upgrades/ri/ri-full-closure-p12-static-core-reuse-110.json)
+
+**Phase 12 /110 installed retained-core and native parity.** Two
+exact RI core wheel roles with /110 and /109 ELF yield four valid
+pairings. Public V1 and V2 component, typed and mapping ingress
+return the same 24 accepted decisions. The 69 capabilities and
+stream descriptor agree with /109. The grouped account remains
+an internal owner operation with public ingress and receipt
+gates open. RI performs zero financial dispatches, sessions,
+checkpoint reads and looks. Cleanup rehashes 31 pins and reclaims
+157,212,672 observed tmpfs bytes across serial retirements.
+The mount is empty and inactive. The 156-reader evidence keeps
+its original /109 execution identity.
+[Installed /110 receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-retained-core-110.json)
+
+**Phase 12 /110 delivery register exit.** Step 58 verifies 216
+requirements, 142 receipts and 909 literal assertions. Four
+receipts extend six scoped requirements and preserve every
+classification, historical Git receipt and open delivery signoff.
+Candidate `0ba2b23` binds the unchanged packaged core to the /110
+owner and current installed native fit. The 156 reader results
+retain their /109 execution. The /110 24 ingress decisions and
+540,545-path custody projection have their own receipts. The
+register verifies 137 pins with zero scratch. Original, full
+runtime, independent and final delivery gates remain open.
+[Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-110.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-110.json)
+
+**Phase 1 /110 current source and guide binding.** The audit
+maps 31 operations, 40 V1.1 requirements and 16 archived
+findings to 47 existing definitions in 29 modules on the exact
+composed source. It verifies the V2 restatement subtype,
+envelope, order bundle and batch ingress against retained /109
+Python bytes and the 24 scoped /110 ingress decisions. The
+grouped account contract remains Q121-owned with public ingress,
+lifecycle and receipt open. A01, A04, A06 and the full `INT-02`
+and `V11-01` gates still need original or owner evidence. The
+source-only audit retains zero staging or independent access.
+[Source binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-110.json)
+
+**Phase 1 /111 grouped recorded-order handoff.** RI authenticates
+`2627438` and its /110 parent. Nine Python package inputs and 23 Rust
+paths change. Q121's three roles pass the same 406 current cases,
+including eight grouped-order controls and all 398 predecessor IDs.
+RI verifies the exact new core and native artifact identities, four
+current checkpoint packet digests, one predecessor packet and three
+predecessor ingress refusals. The sealed scope is one cumulative
+order, spot purchases and isolated or pooled-cross linear reductions.
+Native runtime and restore results retain their Q121 ownership.
+
+The /111 terminal adds 124 custody entries and changes 38. RI
+rehashes 132 pins, verifies all 42 changed Git paths and retains the
+initial roster-order mismatch log. The Q121–RI and Q121–OMA plan
+previews pass. RI–OMA keeps the known plan append hunk. The grouped
+order, reserve and receipt contract remains with Q121. OMA's /109
+runtime gate and RI's forecast, outcome and chronology checks retain
+their separate scopes. RI-12 needs fresh /111 core distributions and
+consumer checks. The active workload and original evidence gates
+stay open.
+[Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-correction-group-111.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-correction-group-111.json)
+
+**Phase 12 /111 static composition.** Step 56 builds one exact Git
+candidate `198457e` from sealed Q121 `2627438` and RI `103b335` using
+an isolated index and object store. The pack reproduces the tree and
+both parents. Of 827 streamed package inputs, ten change from RI's
+/110 composition. Nine belong to the Q121 producer and one is RI's
+Phase 9 forecast reducer. The plan and shared ledger merge cleanly.
+The static reader checks 5,761 local links and 1,868 Markdown anchors.
+It reverifies 28 cleanup pins and reclaims 4,808,704 tmpfs bytes.
+The mount is empty and inactive. CI, release, original evidence and
+independent runtime gates remain open. Build the current RI sdist,
+direct wheel and sdist-derived wheel before installed qualification.
+[Static candidate receipt](../docs/upgrades/ri/ri-full-closure-p12-static-recorded-correction-group-111.json)
+
+**Phase 12 /111 exact offline distributions.** The candidate
+`198457e` yields the current sdist, direct wheel and wheel rebuilt
+from that sdist. All 825 package member digests and all 830 wheel
+RECORD rows match the checked source and metadata. The two wheels
+match byte for byte and retain both build roles. The build uses one
+worker and the pinned offline backend. Cleanup recovers 58,507,264
+observed tmpfs bytes across three serial retirements, with zero
+scratch and both mounts inactive. RI owns the installed reader and
+ingress checks on this core and Q121's current and predecessor ELF.
+[Distribution receipts](../docs/upgrades/ri/ri-full-closure-p12-packages-recorded-correction-group-111.json)
+
+**Phase 12 /111 installed reader and ingress exit.** Source, direct
+wheel and sdist-derived wheel pass the same 157 cases. The 35 test
+inputs change only in the forecast bin-edge regression. Three CLI
+children per role load the exact admitted package. The verifier
+normalizes the changed scratch prefix in the prior JUnit names and
+retains its first comparison log. The three reader runs import no
+native module and launch no financial execution.
+
+Four core/native pairings verify 30 accepted decisions and six
+expected predecessor refusals. V1/V2 ingress passes throughout.
+Grouped typed, component and mapping ingress requires the new 70th
+capability. The descriptor, ABI and legacy capabilities remain
+stable. The probe starts no sessions and reads no checkpoints.
+Eight serial scratch retirements reclaim 211,648,512 tmpfs bytes.
+Both mounts are empty and inactive.
+
+OMA `d8abada` retains its /109 F2 runtime and proposes its own /111
+gate after Action G. Q121's working spot-reduction successor touches
+the grouped transport and reserve contract. The Q121–RI and Q121–OMA
+plan previews remain clean. RI–OMA retains the known append hunk.
+Q121 owns the producer and OMA owns its separate runtime decision.
+RI owns installed reader parity and delivery reconciliation. Original
+evidence, live workloads, RI-F and final signoffs stay open.
+[Installed receipts](../docs/upgrades/ri/ri-full-closure-p12-installed-recorded-correction-group-111.json)
+
+**Phase 12 /111 delivery register exit.** Step 58 verifies 216
+guide requirements, 148 receipt identities and 954 literal
+assertions. The six new receipts extend eight rows without changing
+any evidence classification or the 29 open final signoffs. The
+register binds the exact composed source, the fresh offline package
+roles, 157 reader cases per role, the current/predecessor ingress
+matrix, forecast parity and custody. RI-F retains zero independent
+looks and ten missing authoritative bindings. Local reconciliation
+is complete. Scientific, workload, original evidence and final
+delivery gates stay open with the assigned owners.
+[Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-111.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-111.json)
+
+**Phase 1 /111 current guide binding.** Candidate `198457e` binds
+31 guide operations, 40 V1.1 rows and A01–A16 to 47 definitions
+across 29 source modules. The verifier also locates the grouped
+recorded ingress, client-receipt projection, stream append and
+forecast reliability symbols in exact candidate inputs. The four
+installed pairings bind 30 accepted ingress decisions and six
+predecessor refusals. Cleanup reverifies all input pins with zero
+scratch. A01, A04, A06, full `INT-02` and `V11-01` still need
+their original or owner evidence. Q121, RI-12 and the respective
+original custodians retain those decisions.
+[Source binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-111.json)
+
+**Phase 1 /112 working spot reduction handoff.** RI authenticates
+Q121 `320cc4a`, its new packaged core and ELF, and two current
+packet digests plus one `/111` checkpoint packet. The 432 case IDs
+match across Q121's three roles and include all 406 predecessor
+cases, 11 focused cases and 15 related controls. Earlier red
+receipts are preserved. The restricted profile binds the entire
+revised working spot reserve to owned inventory, actual fees and
+one received correction. The new explicit capability pin refuses
+on the predecessor. RI performs zero financial or restore work,
+rechecks 117 file and 16 Git path digests and leaves zero scratch.
+The Q121–RI and Q121–OMA plan previews pass. RI–OMA keeps the known
+append conflict. Q121 owns the producer and RI-12 owns the fresh
+composition, packaging and consumer verification.
+[Report](../docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-spot-reduction-group-112.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-spot-reduction-group-112.json)
+
+**Phase 12 /112 static composition.** Step 56 composes producer
+`320cc4a` and RI `2a1ca54` as exact candidate `0f603ea`. Its retained
+pack reproduces both parents and the source tree. Three of 827
+streamed package inputs change from /111. Two belong to the
+working spot capability and one contains the RI cross-fit change.
+The shared plan and ledger join cleanly. The static check verifies
+5,774 local links and 1,868 anchors. Cleanup verifies 27 pins,
+reclaims 4,816,896 tmpfs bytes and leaves the mount empty and
+inactive. RI-12 uses this tree for new offline distributions.
+OMA has integrated its own /111 source and remains separately scoped.
+[Static candidate receipt](../docs/upgrades/ri/ri-full-closure-p12-static-working-spot-reduction-112.json)
+
+**Phase 12 /112 offline distributions.** The exact source yields
+the local sdist, direct wheel and sdist-derived wheel. All 825
+package digests and 830 RECORD rows match. The two wheel hashes
+match, with both build roles recorded. The disk budget admits only
+the two serial offline staging mounts. Cleanup recovers 58,535,936
+tmpfs bytes across three retirements and leaves zero scratch. The
+installed read-side and explicit spot capability checks follow.
+[Distribution receipts](../docs/upgrades/ri/ri-full-closure-p12-packages-working-spot-reduction-112.json)
+
+**Phase 12 /112 installed reader and ingress exit.** Source and
+both wheel roles pass the same 158 reader cases. The 35 staged
+fixtures differ from /111 only in the cross-fit regression. Three
+CLI children per role load the exact admitted package. The two new
+wheel roles and both ELF releases yield 44 accepted pre-session
+decisions and four expected refusals. The latter are typed and
+mapping requests with the explicit working-spot capability on
+the predecessor. V1/V2 and original group paths remain compatible.
+The capability rises from 70 to 71 and the descriptor and ABI
+remain stable. The probe starts zero sessions and reads zero
+checkpoints. Eight serial scratch retirements recover 212,033,536
+tmpfs bytes and leave both mounts inactive.
+
+OMA `c0cafa6` owns the separate /111 source and runtime scope.
+Q121's working single-spot successor touches the transport and
+reserve contract. The Q121–RI and Q121–OMA plan previews pass.
+RI–OMA retains the known append conflict. Original evidence, live
+workloads, independent review and final signoffs stay open.
+[Installed receipts](../docs/upgrades/ri/ri-full-closure-p12-installed-working-spot-reduction-112.json)
+
+**Phase 12 /112 delivery register exit.** Step 58 verifies 216
+requirements, 154 receipts and 1,000 literal assertions. Six
+new receipts extend seven rows while preserving all classifications
+and 29 open final signoffs. The register binds three exact reader
+roles, the 48 ingress decisions, new core artifacts, exact cross-fit
+parity and /112 custody. RI-F retains ten missing authoritative
+bindings and zero independent looks. Local reconciliation is complete.
+Original, workload, scientific and delivery gates remain open.
+[Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-112.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-112.json)
+
+**Phase 1 /112 current guide binding.** Candidate `0f603ea` pins
+47 definitions across 29 source modules, 31 guide operations, 40
+V1.1 rows and A01–A16. The explicit working-spot capability is in
+the typed supported set. The ordinary recorded request requirements
+keep the previous grouped behavior. The verifier also binds the
+exact cross-fit and forecast functions. All input digests match
+with zero staging. A01, A04, A06, full `INT-02` and `V11-01` still
+need the exact producers or authorized dispositions.
+[Source binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-112.json)
+
+**Phase 12 /112 booking continuity qualification.** Candidate
+`1f68ae7` composes the same sealed Q121 terminal and RI `cd65e5c`.
+Only `confirmation.py` changes among 827 package inputs. The exact
+sdist and both offline wheel roles bind that source and both wheel
+digests match. The two wheel installations and source each pass the
+171-case roster. It preserves 158 read-only cases and adds all 13
+fixture ledger cases. Three CLI children per role load the respective
+exact package. The native ingress evidence stays with its original
+`0f603ea` tuple. This check dispatches zero financial work and reads
+zero independent outcomes. Static, build and reader cleanup recover
+118,145,024 tmpfs bytes and leave all staging mounts inactive.
+
+Q121 retains `/112` as its sealed source. OMA `fb61e6a` owns its
+separate /111 runtime and deferred-evidence closeout. The Q121–RI
+and Q121–OMA plan previews pass and RI–OMA retains the known append
+conflict. The RI-F authoritative store, original bindings, actual
+look and delivery approvals remain owner-gated.
+[Installed booking continuity receipts](../docs/upgrades/ri/ri-full-closure-p12-booking-continuity-112.json)
+
+**Phase 12 /112 booking continuity register exit.** Step 58 now
+verifies 216 requirements, 156 receipts and 1,016 literal assertions.
+Two receipts extend `V12-24`, `V12-25` and `V12-64` with no change
+to their evidence classification or the 29 open signoffs. The
+current read-side candidate is `1f68ae7`. Prior native ingress
+remains scoped to `0f603ea`. Local reconciliation is complete.
+The real store operator still owns cross-invocation authority and
+recovery. The protocol retains ten missing external bindings and
+zero real looks or outcome reads. Original, workload, independent
+review and release gates remain open.
+[Booking register](../docs/upgrades/ri/ri-full-closure-p12-review-register-112-booking.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-review-register-112-booking.json)
+
+**Phase 12 /112 publication generation qualification.** Step 57
+qualifies candidate `b73ccfa` from sealed Q121 `320cc4a` and RI
+`533f47c`. Four of 827 packaged source inputs change. The exact
+sdist and both offline wheel roles bind those sources. The direct
+and sdist-derived wheel digests match. Source and both installed
+roles pass the same 173 cases, preserving the preceding 171 and
+adding both directory-replacement controls. The three CLI child
+processes per role load their exact package. Native and pre-session
+ingress evidence remains bound to `0f603ea`. This pass exercises
+zero native or financial cases and reads zero independent outcomes.
+
+Cleanup verifies 94 retained digests, recovers 119,275,520 tmpfs
+bytes across composition, build and reader roles, and leaves zero
+active staging mounts or scratch. Q121 /113 and OMA's /112 source
+integration appeared by the reader exit. Requalification on /113,
+the Step 58 delivery register refresh and the external prerequisites
+retain their own exits.
+[Phase 12 publication generation receipt](../docs/upgrades/ri/ri-full-closure-p12-publication-generation-112.json)
+
+<a id="quantbt-parallel-oma-handoff-v12"></a>
+**Parallel Q121, RI and OMA handoff.** The initial handoff compared
+Q121 `f97613b` and RI `ed8b5c7` and proposed Q121 /102. OMA now
+has its own worktree and baseline/cleanup commit `8bd3491` on /102.
+The refreshed check uses Q121 /103 `9ebc46e`, RI `4d700e6` and
+OMA `8bd3491`. The Q121/RI tracker joins cleanly, including the
+observed local plan edit. The RI/OMA tracker has one append hunk
+conflict. A dry resolution preserved the Q121/RI plan and the
+entire OMA block with the six required markers. The Q121 ACC-01
+worktree edit and RI campaign economics also share `reduce_ledger`.
+Q121 owns the canonical reducer and RI owns downstream parity.
+That checkpoint proposed /103 for OMA.
+
+**Earlier coordination snapshot, 30 November 2026 UTC.** Q121
+terminal /107 is `bb3b74d`. Its worktree has owner changes for /108.
+RI `fcdc7cd` qualifies the scoped /107 consumer on composed
+`6ece518`. OMA `2afa445` has approved /106 integration, installed
+pre-session and static /107 impact receipts. OMA keeps its existing
+worktree and branch. Its proposed D1 pins /107, subject to maintainer
+approval. The dry plan joins Q121–RI and Q121–OMA cleanly. RI–OMA
+has one append hunk and one guide attribute hunk. The trial resolution
+keeps the Q121 and RI sections, the full OMA section including C and
+D1, and both exact guide attributes. Q121 owns shared execution,
+account and canonical metrics. OMA owns the feasibility/profile
+bindings and acceptance oracle. RI owns the scoped readers and
+parity. Record the three worktree checkpoint, any working overlap,
+owner and affected checks again before a shared edit, sync or commit.
+
+**Coordination checkpoint through Q121 /110.** Q121 sealed
+`ec558eaa43bf092ff3f4e4d45c54a99893506428`. The producer worktree has
+pending `/111` grouped recorded orders, lifecycle and receipt changes.
+RI `fcb536e` binds /110 on a separate composed candidate. OMA
+`11e7aa8` keeps its existing worktree, has integrated Q121 /109 via
+`03b49ee` and proposes the /109 F2 runtime and cold-restore gate.
+Use the OMA worktree for the next OMA session. Consider /110 or a
+later sealed Q121 successor through an explicit source-impact review.
+
+The Q121–RI and Q121–OMA plan previews include the pending /111 plan
+section and merge cleanly. RI–OMA has one plan append hunk and one
+guide attribute hunk. The trial section join preserves the Q121 map,
+RI goal and handoff, and OMA F1/F2 anchors. Both RI and OMA guide
+attributes belong in any approved combined tree. Q121 owns grouped
+recorded execution, ledger and receipt production. OMA checks profile
+and runtime oracles. RI checks consumers, population and chronology.
+Recheck all three worktrees before an affected commit or sync, record
+the owner order and rerun affected gates on the approved tuple.
+[Branch summary, coordination and OMA prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
+**Coordination checkpoint through Q121 /113.** The sealed producer is
+`44d21cc`. Its worktree has pending recorded-order/lifecycle, receipt
+and Python/Rust transport changes. RI `7dbe9fa` records the scoped
+/112 publication readers. OMA `0cf587e` verifies its approved /112
+foundation integration `6fd4dfe` with 69 cases per role and three cold
+restores. Its OMA-01 runtime exit stays bound to Q121 /111. Use the
+existing OMA worktree and resume OMA-02 under the approved foundation
+goal. Treat /113 as the producer impact-review candidate for a base
+selection that requires its own approval.
+
+Q121–RI and Q121–OMA plan previews are clean, including the observed
+local Q121 plan edit. RI–OMA has one append hunk in this plan and
+one guide attribute hunk. The section-based preview preserves all
+three owner blocks, eight unique live markers and both exact guide
+attributes. The shared ledger joins cleanly. Before a shared edit,
+sync or commit, refresh the three pinned heads and pending changes
+and record overlap by file, symbol and contract, owner, integration
+order and affected tests in the relevant phase report. Q121 owns
+execution and canonical accounting, OMA owns feasibility and profile
+oracles, and RI owns result consumers. Each party requalifies its
+affected evidence on the approved synchronized tuple.
+[Updated handoff and session prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
+**Coordination checkpoint through Q121 /115.** Q121 sealed
+`66e1ba2`. The root worktree has separate in-flight product-claim
+corrections. RI `6f18f1a` authenticates /115 and verifies custody.
+The last sealed combined reader and ingress receipt is /114.
+The separate /115 candidate has 184 reader cases per role. Its
+unsealed ingress attempt stopped at a fixture assertion for the
+missing-authority case. Keep the ingress and final review gates open.
+
+OMA `81b0037` is in OMA-03 on Q121 /112 after the scoped OMA-02
+exit, with source proofs for resource snapshots and fixed-fact
+valuation. Use its existing worktree for the OMA session. Q121 /115
+is the producer to review for a separately approved base update.
+The Q121–RI and Q121–OMA plan previews are clean, including the
+observed Q121 working hunk. RI–OMA retains one plan append hunk
+and one guide attribute hunk. A dry section join keeps all three
+plan areas and both exact guide attributes. Q121 owns expiry,
+account postings and transport. OMA owns venue applicability and
+resource oracles. RI owns the cutoff, output projection and consumer
+verification. Recheck all three worktrees and confirm impact and
+test ownership before any shared patch, base sync or commit.
+[Updated worktree handoff and OMA prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
+<a id="quantbt-parallel-oma-handoff-117"></a>
+**Coordination checkpoint through Q121 /117.** Q121 sealed
+`377d983edab31eb91224482aa291f88c70f9166e`. Its worktree has
+producer changes for /118 imported pending claims and received
+settlement across detached V6 owners. RI `5bb9d85` records
+207 reader cases per role on the /117 composition and keeps
+the producer expiry authority, original evidence and signoffs open.
+OMA `867e8c6a9484adbffcb99d82d4cfc7f2d57a4801` closed its
+four-phase Foundation on /112. An OMA handoff uses that worktree
+and proposes OMA-06 for separate approval. A separate worktree
+for the same scope starts from the handed-off OMA terminal.
+Q121 /117 is the common producer proposed for an independent
+scope or an OMA impact review. Sync approval names the exact tuple.
+
+The Q121–RI and Q121–OMA plan previews are clean through the
+observed Q121 /118 plan edit. RI–OMA has one append hunk and
+one guide attribute hunk. The section-based preview preserves
+the three owner blocks and both guide attributes. The shared
+`reduce_ledger` changes compose textually. Q121 owns canonical
+accounting and transport, OMA owns feasibility and profile
+oracles, and RI owns causal consumers. Record file, symbol
+and contract overlap, owners, ordering and affected tests
+before shared changes, synchronization or commit.
+[Branch snapshot, guide map and OMA session prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
+<a id="quantbt-parallel-oma-handoff-119"></a>
+**Coordination checkpoint through Q121 /119.** Producer
+`9b72c21047ca31b3e770733f15a966af27998471` is sealed. Its working
+/120 changes span Rust/Python transport, recorded funding and
+transfer receipts, regression fixtures, docs and the Q121 plan.
+RI pre-update HEAD `fc3295d6223e983ed5abac0a2cba7a8fd40531e9`
+registers /119 composed source and installed evidence. OMA
+`867e8c6a9484adbffcb99d82d4cfc7f2d57a4801` retains its approved
+/112 foundation and the proposed OMA-06 W1–W7 gate. Use the
+existing OMA worktree for continuation and Q121 /119 for producer
+impact review. Sync, fresh validation outside the approved phase,
+and delivery decisions remain separate.
+
+The Q121–RI and Q121–OMA plan dry merges have zero conflict hunks,
+including the Q121 working plan. RI–OMA has one append hunk and
+one guide attribute hunk. A section-based dry resolution preserves
+all three plan areas, both guide attributes and the source guide
+hashes. Q121's untracked RI guide has the same bytes as RI's tracked
+guide. The shared `reduce_ledger` hunk joins textually. Review the
+received/actual account state, both participants of a transfer,
+receipt and expiry clocks, and OMA risk/admission under the
+appropriate owner even when the edited paths are disjoint. Q121
+seals shared producers first; RI and OMA recheck their affected
+readers, route/restore and policy oracles on the approved tuple.
+Record the refreshed worktree checkpoint, agreement and test
+roster before the next shared edit, sync or commit.
+[Current parallel handoff, guide map and OMA prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
+<a id="quantbt-parallel-oma-handoff-120"></a>
+**Coordination checkpoint through Q121 /120.** Q121 producer
+`5a850c09368c3005a6bad65a9d25866de9192b78` has a sealed cash-receipt
+handoff. `/121` is in the producer worktree at this checkpoint.
+RI `f6725fee2cba32cd8314969e1a1dcf62ece9bfa4` records `/120` scoped
+evidence and has a separate Phase 9 working change. OMA
+`6d254f435c7145cb75f7fb9ea8af3a54b5dc1113` has approved OMA-06–08 on
+`/112`. OMA-06 is in progress. The existing OMA worktree is the
+continuation entry after writer handoff. Use `/120` to review
+producer impact. A different qualification base needs approval.
+
+Three-way dry inspection joins both Q121 pairs with zero plan
+conflict hunks. RI–OMA has one plan append hunk and one guide
+attribute hunk. The dry section resolution retains every explicit
+plan anchor and both guide attributes. Q121 owns native feedback,
+terminal receipt authority and local execution counts. OMA owns
+conditional policy and BAR1M observation witnesses. RI owns
+authorized evidence and clock/readback checks. Refresh the Git and
+handoff checkpoint across files, symbols and contracts before any
+shared edit, base sync or commit. Record owner, integration order
+and affected tests. The dry result is a documentation check.
+[Three-worktree handoff and session prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
+**Phase 1 /113 single working spot correction handoff.** RI
+authenticates sealed Q121 `44d21cc`, its /112 parent, 17 changed Git
+paths, exact core wheels and sdist, and the native wheel and ELF.
+Each producer role has the same 446 applied case IDs, including
+the previous 432 and 14 new cases. Seven predecessor red cases
+and the initial Rust label-order failure retain their evidence.
+Two current packet digests and the /112 packet reverify against
+the producer restore receipts. The predecessor rejects the new
+explicit capability in preflight and append. The 540,921-entry
+custody projection and 149 input digests reverify with zero RI
+scratch, financial execution or restore launches.
+
+Q121 owns the reserve and receipts. OMA owns venue applicability
+and RI owns the affected consumer checks. Q121–RI and Q121–OMA
+plan previews are clean. RI–OMA retains one append hunk. RI-12
+still needs the exact /113 composition and installed ingress
+and reader verification. Originals, RI-F and release stay gated.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-single-spot-reduction-113.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-single-spot-reduction-113.json)
+
+**Phase 12 /113 installed source and ingress exit.** Steps 56–57
+qualify composed candidate `590c26f` with Q121 `44d21cc` and RI
+`5acb9f2`. The exact parent-relative pack reopens and verifies
+827 packaged source identities, 5,794 local links and 1,869 anchors.
+The direct and sdist-derived wheel digests match. Source and both
+installed roles pass the same 173 cases and three exact CLI origin
+checks per role. Both wheel roles paired with native /113 and /112
+record 72 accepts and 12 expected predecessor refusals for the
+scoped pre-session boundary. Explicit single-correction ingress
+covers incremental, cumulative and restatement forms. RI makes
+zero financial or restore launches and reads zero independent
+outcomes. Cleanup reverifies 136 digests and records
+264,224,768 tmpfs bytes recovered with zero scratch or active
+mounts. The failed sdist closeout and reader environment attempt
+retain independent records. The Q121 producer and OMA policy owners
+retain their separate scopes. Guide binding and Step 58 registration,
+original evidence, workloads, RI-F and release retain separate gates.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-single-spot-113.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-single-spot-113.json)
+
+**Phase 1 /113 current guide binding.** Steps 1–5 map 31 guide
+operations, 40 V1.1 requirements and 16 historical findings to
+47 definitions in 29 modules of candidate `590c26f`. The verified
+source and installed descriptors agree on the opt-in single
+working-spot correction pin. The existing typed V1/V2 and grouped
+guards retain their mapped symbols. Forecast and cross-fit sources
+remain tied to exact package inputs. A01, A04, A06 and the full
+`INT-02` and `V11-01` requirements retain their original gates.
+The binding is read-only with no new financial run, restore or
+independent look.
+[Guide binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-113.json)
+
+**Phase 12 /113 delivery register exit.** Step 58 verifies all
+216 guide requirements, 162 receipts and 1,062 literal assertions.
+Six receipts extend `ACC-01`, `INT-02`, `V11-01`, `V12-51` and
+`V12-64`. The 210 scoped and six unestablished classifications,
+29 open signoffs and ten empty RI-F bindings retain their exact
+status. The /112 publication remains bound to `b73ccfa`; the
+current scoped /113 readers, ingress and binding use `590c26f`.
+The custody projection has 540,921 entries and the same 15,991
+unresolved originals. The recorded RI-F counts are zero real
+looks and zero independent outcome reads.
+
+Q121 sealed /114 `293c9db` after /113 installed verification.
+Q121 owns the introduced multi-order batch, reserve journal and
+client/V6 receipt contracts. RI owns downstream compatibility,
+population and clock checks. OMA owns venue applicability. The
+/114 handoff, custody, candidate composition and affected consumers
+need their own receipts. An updated frozen tuple, original owners,
+whole-workload evidence, RI-F and Step 59–60 approvals remain open.
+[Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-113.md) ·
+[Machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-113.json)
+
+**Phase 1 /114 recorded correction batch handoff.** RI
+authenticates exact Q121 `293c9db`, the 33 changed Git paths, core
+and native artifacts, the 461 identical producer cases per role
+and the eight original fixture failures. All five stored and raw
+checkpoint digests reverify. The prior native wheel refuses batch
+component, typed and existing-session append ingress. RI launches
+zero financial or restore sessions. The projected custody index
+has 541,042 entries. Cleanup reverifies 128 digests with no scratch.
+
+The Q121 monetary ownership key is source event and order. RI's
+APF event/fee projection uses the separate engine report ID and
+the native column schema stays byte-identical on /114. The affected
+consumer gate must preserve distinct receipts at the same client
+clock and apply the shared-account delta just once. Q121 owns the
+batch, receipt and canonical journal, OMA owns venue applicability,
+and RI owns the projection and installed check. The Q121–RI and
+Q121–OMA plan previews pass. RI–OMA retains the known append hunk.
+The /114 installed and evidence gates remain open.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-correction-batch-114.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-recorded-correction-batch-114.json)
+
+**Phase 12 /114 installed batch and APF exit.** Steps 56–57
+qualify candidate `db48aaa` with Q121 `293c9db` and RI
+`d39a773`. The exact pack restores both parents with 827 input
+identities, 5,804 local links and 1,869 anchors. The two wheel
+digests match. Source and both offline installs each pass all
+173 readers and the same three CLI origin checks. The two core
+roles paired with native /114 and /113 give 90 accepts and
+six expected predecessor refusals. Component, typed and mapping
+all enforce the automatic new batch capability.
+
+The separate literal APF column fixture keeps the two report IDs,
+signed quantities and fees distinct at receipt clock 29 across
+four pairs. Cutoffs 28, 29 and 40 expose zero, two and three
+events including one terminal NAV. The actual shared-account
+delta remains Q121-owned and bound to its sealed report. RI
+launches zero accounts or restore sessions and reads no
+independent outcome. Cleanup reverifies 121 input and output
+digests and recovers 277,528,576 tmpfs bytes with no active scratch.
+OMA `0a1315f` retains its own venue policy scope. Source binding,
+Step 58, original evidence and the final gates remain separate.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-batch-114.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-batch-114.json)
+
+**Phase 1 /114 current guide binding.** Steps 1–5 bind 31 guide
+operations, 40 V1.1 requirements and 16 historical findings to
+47 definitions in 29 modules on exact candidate `db48aaa`.
+The source check binds both batch classes and automatic
+requirements in component and typed envelopes. Existing opt-in
+single-correction negotiation retains its prior contract. The
+installed evidence also binds the four APF column controls.
+A01, A04, A06, `INT-02` and `V11-01` retain the original
+evidence gates. RI made zero financial or independent dispatches.
+[Guide binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-114.json)
+
+**Phase 12 /114 delivery register exit.** Step 58 verifies 216
+guide requirements, 166 receipts and 1,099 exact assertions.
+Four /114 receipts extend `ACC-01`, `INT-02`, `V11-01`, `V12-51`
+and `V12-64`. All original classifications and the 29 open final
+signoffs remain intact. The local candidate is `db48aaa` for
+the /114 reader, APF literal-column and exact ingress scope.
+Prior /112 and /113 qualification roles retain their exact
+artifact identities. The repository custody projection has
+541,042 entries and the same 15,991 unresolved originals.
+
+RI-F still has ten missing independent bindings with zero
+real looks and outcome reads. Original custodians and WFO,
+QMS and portfolio owners retain their required evidence. The
+actual matched workload, scientific usability, independent
+review, final frozen release scope and Step 59–60 decisions
+remain open on the approved 60-step goal.
+[Delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-114.md) ·
+[Machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-114.json)
+
+**Phase 12 /114 registered calibration refresh.** Step 58 now
+verifies 216 guide requirements, 167 receipts and 1,112 exact
+assertions. `V12-18`, `V12-19` and `V12-20` receive the synthetic
+cross-fit calibration scope from Phase 6. All prior receipt
+identities, classifications and 29 open signoffs retain their
+dispositions. The exact candidate and custody chain remain /114.
+The guide's source-backed refit, original and independent gates
+stay open, with zero independent looks and ten absent bindings.
+[Calibration results](../docs/upgrades/ri/ri-crossfit-calibration-114.md) ·
+[Updated machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-114-crossfit-calibration.json)
+
+**Phase 1 /115 explicit product expiry handoff.** RI authenticates
+sealed Q121 `66e1ba2`, 26 changed Git paths, exact core/native
+artifacts, 514 producer cases per role and five synthetic stored
+packets. The first seven fixture failures retain their evidence.
+The producer's physical order expiry gives an account receipt
+and distinct order retirement receipts. The predecessor refuses
+component, typed and append dispatch before work. Q121 owns the
+settlement and physical order journal, RI owns clock and projection
+checks, and OMA owns venue applicability. RI reverified 123 input
+digests twice with zero scratch, accounts or restores.
+
+Q121–RI and Q121–OMA plan previews are clean. RI–OMA has the
+known append hunk. The /115 original custody projection has
+541,159 entries. The expiry receipt validates an economic
+instrument event and a client knowledge clock. Opportunity and
+slot admission remain separate. `ALC-05`, actual workload and
+independent evidence retain their owner gates.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-product-order-expiry-115.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-product-order-expiry-115.json)
+
+**Phase 12 /115 installed expiry scope and open preflight.**
+Steps 56–57 verify candidate `fd155c42` with RI `6f18f1a` and
+Q121 `66e1ba2`. The exact direct and sdist-derived wheels match.
+Source and both installs pass 184 named readers each, including
+cancellation chronology and the registered cross-fit calibration.
+Four native pairings give 132 authorized accepts and 12 expected
+predecessor capability refusals. The literal expiry and correction
+columns preserve receipt cutoffs `[17,18,23,24,35]` with
+`[0,1,1,2,3]` records. The producer retains cash authority.
+
+Q121 owns an open bare-component preflight defect. All four
+pairings accept a retirement request missing its isolated
+recorded plan or missing its whole order bundle. The typed and
+mapping routes refuse every such omission. The component
+computes product authority only beneath the recognized order-risk
+plan branch. Q121 should extend the existing validation to the
+missing inputs. RI owns synchronized ingress and APF regression
+after the owner repair. OMA owns venue applicability and has its
+separate authorized /112 resource work at `ee431a9`.
+
+Two failed attempts retain their logs. Qualified lanes reverify
+130 digests, recover 278,482,944 measured tmpfs bytes and leave
+no active scratch. RI ran zero accounts or restores and read
+no independent outcomes. Exact guide binding and Step 58 continue
+with the component guard and final delivery explicitly open.
+[Scoped /115 installed report and debt](../docs/upgrades/ri/ri-full-closure-p12-installed-expiry-115.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-expiry-115.json)
+
+**Phase 1 /115 current guide and authority binding.** Steps 1–5
+bind 31 guide operations, 40 V1.1 requirements and 16 historic
+findings to 47 definitions in 29 modules of `fd155c42`.
+The exact package pins link the receipt owner, typed envelope,
+bare-component capability check, APF projection and opportunity
+chronology. The native descriptor adds only the explicit product
+retirement capability. The source binding locates the skipped
+authority call when a bare component lacks an order bundle or
+recognized plan. Q121 owns the repair and RI owns parity and
+regression on the sealed successor. A01, A04, A06, `INT-02`
+and `V11-01` remain open for original and final-route evidence.
+Read-only verification completed with zero scratch, accounts,
+restores and independent looks.
+[Guide binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-115.json)
+
+**Phase 12 /115 delivery register refresh.** Step 58 verifies all
+216 requirements, 172 receipts and 1,165 literal assertions.
+Five scoped receipts extend the opportunity lifecycle, custody
+and producer record, installed calibration and receipt clocks,
+and Q121/RI source binding. The 210 scoped and six unestablished
+classifications, all prior receipts and 29 open delivery signoffs
+retain their exact dispositions. The candidate is `fd155c42` for
+the declared reader and ingress scope, with 12 observed invalid
+bare-component admissions registered as Q121 debt. RI-12 owns
+the installed rerun after producer repair. The exact /114
+qualified boundary stays pinned for its earlier scope.
+
+The custody projection has 541,159 metadata entries and 15,991
+original gaps. Data, WFO, portfolio and archive owners retain
+original custody, policy and actual workload authority. The
+data and access owners and independent reviewer retain the ten
+RI-F bindings. Independent looks remain zero. The local register
+refresh required no new approvals or scratch. New external
+inputs or workloads, the real RI-F look and Steps 59–60 keep
+their explicit prerequisite and approval gates.
+[Updated machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-115-expiry.json)
+
+**Phase 12 /115 isolated producer guard proof.** RI evaluates the
+existing shared product-authority helper before the optional
+order-bundle branch in disposable exact install copies, after
+the existing cross-margin guard. All four pairs refuse every
+authority omission. The 16 component refusals replace 12 invalid accepts
+and retain the four prior refusals. Typed, mapping, qualified
+ingress, predecessor and APF results match the pinned preimage.
+The proof changes only one isolated Python file and retains its
+before, after and patch digests. Cleanup verifies 48 digests,
+recovers 158,670,848 tmpfs bytes and leaves zero active scratch.
+Q121 owns integration and exact release artifact qualification.
+RI reruns the affected checks on the sealed producer successor.
+OMA `43ca1c3` remains on its own /112 resource/sizing scope.
+[Isolated repair proof](../docs/upgrades/ri/ri-full-closure-p12-expiry-guard-proof-115.json)
+
+**Phase 1 /116 grouped product-claim handoff.** RI authenticates
+sealed Q121 `0f3b018`, its 26 changed paths and 529 case IDs
+per exact producer role. Four new synthetic checkpoint files
+and one predecessor file match stored and raw digests. Native
+claim reclassification retains per-root authorization, the
+original funding and paid amounts, and two received correction
+events. The named /115 native pair refuses the new capability
+for the recorded batch. A separate unrelated authorization
+keeps the ordinary-batch requirement.
+
+Q121 owns native economic and order facts. RI owns cutoff and
+current/predecessor consumer checks. OMA owns venue and
+feasibility scope. The /115 bare-component expiry guard remains
+open because its producer ingress file is unchanged in /116.
+The projected custody contains 541,281 paths. The two read-only
+plan previews with Q121 are clean. RI–OMA retains one append
+hunk. RI verified 134 hashes and reused archived producer
+proof with zero scratch or fresh account/restore runs. Phase 2
+reconciles the custody successor, then Phase 12 composes the
+new exact tuple and reruns affected readers.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-product-claim-correction-batch-116.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-product-claim-correction-batch-116.json)
+
+**Phase 12 /116 installed claim-batch and completion exit.**
+Steps 56–57 verify candidate `268c8bb` with exact producer
+`0f3b018` and RI `c93456d`. The direct and sdist-derived wheels
+match. Source and both installs pass 187 cases each. The prior
+184 readers, registered cross-fit report streams and three CLI
+origins per role remain exact. Three new cases qualify the
+opportunity completion-clock fix.
+
+Four core/native pairs verify 16 producer fixture source pins
+and both literal APF projections. Matching product authority
+requires the new claim-batch capability for both margin laws and
+all three public ingress forms. Unrelated and absent authority
+keep ordinary capability negotiation. The predecessor rejects
+the 12 matching requests before dispatch. The combined valid
+and compatibility cases give 204 admissions and 12 expected
+capability refusals. Q121 owns all actual economic effects.
+
+The 12 earlier bare-component expiry admission failures recur.
+Q121 owns the sealed repair and RI the synchronized regression.
+OMA `e41caf9` retains separate ordinary-margin scope. Cleanup
+reverifies 125 digests and recovers 279,732,224 tmpfs bytes with
+zero scratch, financial runs, restores or independent reads.
+Source binding, Step 58 and the original and release gates retain
+their own exits.
+[Scoped installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-claim-batch-116.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-claim-batch-116.json)
+
+**Phase 1 /116 current guide and product-claim binding.** Steps
+1–5 bind 31 guide operations, 40 V1.1 requirements and 16 historic
+findings to 47 definitions in 29 modules on exact `268c8bb`.
+The new descriptor capability, per-member product authority,
+receipt trace and independent opportunity completion-clock fix
+are source-pinned. Core component expiry still skips the product
+helper for missing authority and remains Q121-owned debt.
+A01, A04, A06, `INT-02` and `V11-01` retain their broader
+evidence gates. Read-only qualification used zero scratch or
+fresh execution and booked zero holdout looks.
+[Guide binding receipt](../docs/upgrades/ri/ri-full-closure-p01-bindings-116.json)
+
+**Phase 12 /116 delivery register refresh.** Step 58 verifies
+216 requirements, 177 receipts and 1,218 literal assertions.
+Five scoped receipts cover opportunity completion, the Q121
+producer, inherited custody, installed claim negotiation and
+guide binding. Every prior row disposition and receipt stays
+intact, including 210 scoped and six unestablished rows. The
+187-case reader and declared ingress scope is `268c8bb`.
+Q121 still owns the 12 observed bare-component expiry
+admission failures and RI owns the rerun after a sealed repair.
+
+Custody retains 15,991 gaps across the 541,281-path projection.
+WFO, portfolio, strategy, Q121 and custodians retain the
+applicable original and matched workload gates. The ten RI-F
+bindings and all 29 delivery signoffs remain open. Zero looks,
+independent reads, new financial/optimizer runs and disposal
+paths. Exact external data, workload, real holdout, CI, merge
+and release decisions remain separately gated.
+[Updated machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-116-claim.json)
+
+**Phase 12 /116 installed stage chronology.** Steps 56–57
+qualify `8251fb9` with exact Q121 `0f3b018` and RI `2247cf9`.
+Only the RI stage reader changes against `268c8bb`. Both
+installed wheels match. All three roles pass the same 202 named
+readers with 40 fixture pins and the historical 187 case roster.
+The 15 stage and bridge cases confirm the `V12-50` chronology
+fix and retained same-clock and cutoff behavior. All four
+native pairs preserve the earlier capability and APF results,
+including 204 expected admissions and 12 predecessor refusals.
+The 12 invalid expiry component admissions remain Q121 debt.
+
+Cleanup verifies 125 digests, recovers 280,072,192 measured
+tmpfs bytes and leaves no active scratch. Zero financial
+executions, restores or independent looks. OMA `bcdfac9` retains
+separate native feasibility authority. RI owns the qualified
+consumer chronology. The original actor/deployment data,
+Q121 producer repair, all release gates and the next eligible
+producer seal remain separate.
+[Scoped installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-stage-116.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-stage-116.json)
+
+**Phase 12 /116 stage delivery register refresh.** Step 58
+verifies 216 requirements, 179 receipts and 1,237 literal
+assertions. The source and installed stage receipts extend
+`V12-50` and `V12-64` for candidate `8251fb9`. All previous
+coverage classifications and the 29 open delivery signoffs
+retain their dispositions. The original actor/account,
+custody, workload and independent scopes remain open. Q121
+continues to own the expiry component repair, with 12 invalid
+admissions reproduced on the current tuple. There were zero
+holdout looks or independent outcomes read. The next signed
+producer evidence and separately authorized final reviews
+retain their own gates.
+[Updated machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-116-stage.json)
+
+**Phase 1 /117 foreign claims and imported cash handoff.** RI
+authenticates `377d983`, ten changed test/documentation paths
+and exact reuse of Q121 /116 production artifacts. The same
+97 case IDs pass per producer role with 64 overlaps against
+529 /116 cases, 23 older retained IDs and 10 focused controls.
+Six retained synthetic packet hashes verify. Four producer
+restore receipts preserve physical ownership, original FX and
+funding, and actual conversion receipt times. The source readback
+keeps the six initial fixture failures. No new producer behavior
+or RI account was executed in this verification.
+
+The Q121 /116 expiry authority defect persists. Q121 owns
+financial and detached-account authority, RI owns package and
+cutoff verification, and OMA owns venue feasibility.
+The Q121–RI and Q121–OMA plan previews are clean and RI–OMA
+retains the known append hunk. The projected custody includes
+541,354 paths and 90 hashes reverify. Phase 2 authenticates the
+successor inventory. Phase 12 compares exact source, artifact
+and fixture inputs before reusing the installed 202-case receipt.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-product-claim-fx-117.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-product-claim-fx-117.json)
+
+**Phase 12 /117 exact FX evidence carry-forward.** Steps 56–57
+compose `99cf4a2` from Q121 `377d983` and RI `539e68f`.
+The parent-relative pack verifies 827 unchanged package and
+build inputs, all 40 reader and 16 native fixture hashes,
+and exact wheel, sdist, ELF and JUnit identities. Reader,
+ingress and APF evidence stays tied to executed candidate
+`8251fb9`, with 202 reader cases per role. The separate 97
+producer tests per role verify /117 FX and detached receipts.
+
+Cleanup verifies 154 hashes and recovers 4,861,952 measured
+tmpfs bytes with zero active scratch. No fresh reader, account,
+restore, data or independent look was run in the carry-forward.
+Q121 owns the current expiry component debt. RI owns the
+scope-qualified reuse and rerun after repair. Original actor,
+workload, independent and delivery gates remain open.
+[Evidence carry-forward report](../docs/upgrades/ri/ri-full-closure-p12-evidence-fx-117.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-evidence-fx-117.json)
+
+**Phase 12 /117 delivery register refresh.** Step 58 verifies
+216 requirements, 182 receipts and 1,266 literal assertions.
+Three receipts bind the sealed FX evidence, inherited custody
+and exact installed carry-forward. The `99cf4a2` source
+candidate and executed `8251fb9` installed candidate retain
+their separate identities. The 210 scoped and six unestablished
+rows and 29 open delivery signoffs keep their dispositions.
+
+The 541,354-path custody projection retains all 15,991
+original gaps. Q121 owns the missing-authority component
+expiry defect. Source owners retain original account, actor
+and matched workload evidence. RI-F has ten absent bindings
+and zero independent looks. Final owner freeze, CI, merge and
+release remain gated. This scoped refresh verifies carried
+artifacts and does no new economic or independent work.
+[Updated machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-117-fx.json)
+
+**Phase 12 /117 installed APF bridge unit comparability.**
+Steps 56–57 qualify `d5c39a6` from Q121 `377d983` and RI
+`4e6bb28`. The sole packaged change against `99cf4a2` is the
+RI bridge unit check. Both wheels match byte for byte.
+Source and both offline installs pass 207 readers each.
+The 202 prior case IDs and calibration streams stay exact.
+Five new controls verify unavailable incompatible deltas and
+preserve compatible signed arithmetic. One of 40 fixture
+digests changes.
+
+Four exact native pairings preserve 204 expected admissions,
+12 predecessor capability refusals and 12 invalid expiry
+component admissions. Cleanup verifies 127 digests, recovers
+280,072,192 measured tmpfs bytes and leaves zero active scratch.
+RI owns installed bridge parity and Q121 owns the expiry
+authority repair. OMA `867e8c6` retains separate foundation
+scope. No fresh account or restore ran and no independent
+outcomes were read. Original and final delivery gates stay open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-bridge-units-117.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-bridge-units-117.json)
+
+**Phase 12 /117 APF unit delivery register refresh.** Step 58
+verifies 216 requirements, 184 receipts and 1,285 literal
+assertions. The two new receipts bind the source and installed
+scope of `V12-50/51/64` on `d5c39a6`. The prior /117 source
+and earlier installed identities retain their exact evidence.
+All 210 scoped and six unestablished classifications and
+29 open signoffs keep their disposition.
+
+The Q121 expiry authority defect remains open with 12 invalid
+component admissions on this tuple. The 15,991 original custody
+gaps and original actor and workload requirements retain their
+owners. RI-F has ten absent bindings and zero looks. The
+next sealed Q121 claim-settlement successor will have its own
+affected verification. External data, real evaluation and final
+delivery approvals remain separately gated.
+[Updated machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-117-units.json)
+
+**Phase 1 /118 detached V6 pending-claim handoff.** RI
+authenticates Q121 `f0253b99063c92bc6f9e3cf5751955d1bf40af10`
+against its /117 parent, 23 committed paths and the exact core
+and native artifacts. The three producer roles agree on 78 case
+IDs, including nine new controls. The predecessor failure,
+the first passing fixture, the final receipt assertion and all
+eight stored packet seals are retained. The old native pair refuses
+the new claim import at both the adapter and direct factory.
+
+Q121 owns the inherited claim, admission, actual payments and
+feedback clock. RI owns the affected consumer, chronology and
+scope check on the new composition. OMA remains on its /112
+Foundation. The plan joins Q121–RI and Q121–OMA cleanly. RI–OMA
+retains its known append and guide attribute conflicts, with the
+section-based preview preserving all three work tracks. Q121's
+canonical ledger and component expiry guard do not change in
+/118. The authority gap remains open. Requalification proceeds
+through custody and installed checks on the exact /118 tuple.
+The authenticated publication adds 114 paths and changes 19.
+Cleanup reverified 129 pins with zero RI scratch, dispatch,
+restore or independent reads. Original and delivery gates retain
+their approvals.
+[Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-product-claim-settlement-118.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-product-claim-settlement-118.json)
+
+**Phase 2 custody inventory exit through /118.** Steps 9–10
+verify the authenticated `f0253b9` metadata layer against /117.
+The 541,468-path projection adds 114, changes 19 and removes zero.
+All 15,991 original expected digests remain open, including
+15,988 missing paths and three changed paths. The current index
+has no metadata aliases for their 15,927 distinct digests.
+No published event touches a known gap. The custodian retains
+ownership of exact originals or signed dispositions.
+Cleanup reverified 16 pins and reported zero scratch, original
+payload reads and independent looks. This clears the metadata
+entry for the exact /118 RI composition.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-118.json)
+
+**Phase 12 /118 exact composed source and installed exit.**
+Steps 56–57 qualify `6460e65ad2e8a0de2d110afade553ba1df76d075`,
+with producer `f0253b9` and RI `43a6526`. The pack reopens both
+parents, 828 source/build pins and the exact tree. One packaged
+module is added and six are replaced. Both offline wheels match
+with 826 package members and 831 RECORD rows. Source and both
+installed roles pass the same 207 reader cases as /117. All
+40 fixture identities and five calibration streams are retained.
+
+Six core/native pairings preserve the prior pre-session controls.
+They record 312 expected admissions and 12 expected refusals.
+The new detached claim descriptor records eight expected
+admissions and four predecessor refusals. The existing expiry
+component guard still admits 12 invalid requests across /118 and
+/117, plus six on /115. Q121 owns its repair and actual producer
+behavior. RI owns the affected readers and preflight. OMA retains
+its separate foundation tuple. No fresh accounts, restores or
+independent outcomes were used. Cleanup reverified 135 pins,
+reclaimed 360,488,960 tmpfs bytes and left zero active scratch.
+Step 58 binds the three /118 receipts while the original and
+delivery gates remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-imported-claims-118.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-imported-claims-118.json)
+
+**Phase 12 /118 delivery register refresh.** Step 58 verifies
+216 requirements, 187 receipts and 1,316 literal pointers.
+The new owner handoff, custody and synchronized reader receipts
+add scoped evidence to `ACC-01`, `V12-01`, `V12-50/51` and
+`V12-64`. All 210 scoped and six unestablished classifications
+and 29 open signoffs retain their disposition. RI-F has ten
+absent external bindings, zero looks and zero outcome reads.
+
+Q121 still owns the bare-component expiry authority correction.
+RI-12 owns the affected rerun after an exact producer handoff.
+Custodians retain the 15,991 original gap dispositions. The
+Q121, WFO, QMS, portfolio and data owners retain the missing
+native actor, capture, label and matched slot-policy scope.
+Steps 59–60 retain their approval gates. The existing goal
+approval covers this scoped evidence record on the local branch.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-118.json)
+
+**Phase 12 /118 installed recovery budget exit.** Steps 56–57
+verify candidate `e7bd25bbde061c2030696b27a9de42d5281ec595`
+with Q121 `f0253b9` and RI `79f3d06`. The package changes only
+the recovery reader. The 826-member direct and sdist-derived
+wheels match byte for byte. Exact source and both installed roles
+pass 215 cases, preserving 207 prior IDs and adding eight
+recovery cases. The 40 prior fixture identities and three CLI
+origins per role retain their scope.
+
+The earlier /118 native pairings remain attached to their original
+candidate. Q121 owns the importer and the expiry authority guard.
+RI owns the consumer budgets and the next affected checks on a
+sealed producer successor. Both failed qualification attempts
+retain their receipts. The successful stages reclaim 120,672,256
+tmpfs bytes and rehash 139 pins. All mounts, including the failed
+attempts, are inactive at exit. Original research, RI-F and final
+delivery gates remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-recovery-budget-118.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-recovery-budget-118.json)
+
+**Phase 12 /118 recovery budget register refresh.** Step 58
+verifies 216 requirements, 189 receipts and 1,334 literal
+pointers. The source and installed receipts extend the scoped
+`V11-12/13` and `V12-59/64` evidence. The earlier candidate
+`6460e65` remains the native ingress witness. The current
+recovery reader candidate is `e7bd25b`. All 216 row
+dispositions, 29 open signoffs and zero RI-F looks are preserved.
+Q121 owns the expiry component gate. RI-12 owns the next
+affected rerun after the sealed producer handoff.
+[Step 58 register](../docs/upgrades/ri/ri-full-closure-p12-review-register-118-recovery-budget.json)
+
+**Phase 1 /119 detached V6 pending-receipt handoff.** RI
+authenticates Q121 `9b72c21047ca31b3e770733f15a966af27998471`
+against /118. The current source and two installed producer roles
+agree on 78 cases, including 12 focused. RI verifies 32 committed
+paths, exact core/native and eight stored packet seals. The old
+wheel refuses the pending-receipt prefix at adapter and factory.
+
+The tied time-40 receipt events keep distinct dispatch sequence.
+Both callbacks see cash 124 and 108 after the shared Feedback
+phase. The first RI check expected an intermediate callback view.
+The retained actual receipt and unchanged phase priority support
+the corrected expectation. Q121 owns actual and received cash
+and expiry authority. RI owns the affected consumers. OMA remains
+on its separate foundation tuple.
+
+The custody layer adds 128 paths, changes 27 and removes zero.
+RI reverified 139 pins with zero scratch, new execution or
+independent access. Phase 2 verifies the inherited original
+dispositions. Phase 12 reruns affected checks on the exact /119
+consumer composition.
+[Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-product-receipts-119.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-product-receipts-119.json)
+
+**Phase 2 custody inventory exit through /119.** Steps 9–10
+verify the authenticated `9b72c21` publication against /118.
+The projection contains 541,596 indexed paths. The new layer
+adds 128, changes 27 and removes zero. No event touches known
+gaps. The 15,988 missing and three changed originals retain
+15,927 distinct expected digests and zero metadata aliases.
+Custodians own exact recovery or signed disposition. RI
+reverified 16 pins with zero scratch, original payload reads or
+independent looks. This verifies custody metadata for the /119
+consumer composition.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-119.json)
+
+**Phase 12 /119 exact composed source and installed exit.**
+Steps 56–57 verify `687a5e6cdcf8491de1a3615df7cb579c4e5125c3`
+with Q121 `9b72c21` and RI `864157c`. The composition adds one
+package module and replaces six. The two offline wheels match
+byte for byte with 827 members and 832 RECORD rows. Source and
+both installations each retain the exact 215 reader cases and
+41 fixture identities.
+
+Eight core/native pairings retain 420 expected pre-session
+admissions and 12 capability refusals. The separate pending
+receipt descriptor records ten expected admissions and six
+older-wheel refusals. Earlier claim import records 12 expected
+admissions and four refusals. The expiry component gap recurs
+12 times on /119 and /118, plus 12 times on /117 and /115.
+Q121 owns the guard and monetary facts. RI owns the affected
+readers and preflight. OMA remains on its foundation tuple.
+Cleanup verifies 138 inputs, recovers 441,540,608 private tmpfs
+bytes and leaves zero scratch. New account execution, restore
+and independent outcome counts are zero. Step 58 binds the
+scoped proof while original and delivery gates remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-imported-receipts-119.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-imported-receipts-119.json)
+
+**Phase 12 /119 delivery register refresh.** Step 58 verifies
+216 guide requirements, 192 receipts and 1,368 literal pointers.
+The handoff, custody and installed receipts add scoped evidence
+to `ACC-01`, `V12-01`, `V12-50/51` and `V12-64`.
+All 210 scoped and six unestablished classifications retain
+their dispositions. RI-F remains at zero looks and zero
+independent reads with ten external bindings absent.
+
+The Q121 expiry component guard, 15,991 original custody gaps,
+the matched workload and original actor requirements retain their
+owners. RI-12 owns the affected rerun on an exact successor.
+All 29 final signoffs and the separate Step 59–60 approvals
+remain open. The approved goal covers this local evidence refresh.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-119.json)
+
+<a id="ri-full-closure-p12-installed-lifecycle-budget-119"></a>
+**Phase 12 /119 installed native lifecycle budget.** Steps 56–57
+compose `366fd6c79ff6cae6f1462c43a2d1a07663336b0c` from sealed
+Q121 `9b72c21` and RI `349a49f`. Only the RI lifecycle reader
+changes in the package. Both offline wheels match byte for byte
+with 827 members and 832 RECORD rows. All 218 cases pass on each
+source and installed role, including 215 carried and three new cases,
+with 42 fixture identities and five unchanged calibration streams.
+
+The cleanup verifies 105 hashes, observes 120,885,248 tmpfs bytes
+reclaimed and confirms inactive scratch mounts. The first verifier's
+outer-log mismatch is retained. The final check binds the cleanup
+prefix and appended PASS footer separately to the exact static run.
+Prior native ingress evidence keeps its original /119 tuple. RI
+owns the reader. Q121 owns the expiry component guard. New native
+imports, financial execution, fresh restore and holdout counts are
+zero. The original and release gates remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-lifecycle-budget-119.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-lifecycle-budget-119.json)
+
+**Phase 12 /119 lifecycle budget delivery register.** Step 58
+checks 216 requirements, 194 receipts and 1,386 literal pointers.
+The admitted source and installed receipts add bounded read-side
+evidence for `V12-59` and `V12-64`. Classifications stay at 210
+scoped and six unestablished. Custody still has 15,988 missing
+and three changed originals. RI-F has ten open bindings, zero
+looks and zero independent outcome reads. Q121 owns the expiry
+component guard and RI-12 owns the downstream rerun. All 29
+signoffs and the separate approval for steps 59–60 remain open.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-lifecycle-budget-119.json)
+
+**Phase 1 /120 detached V6 booked cash-receipt handoff.**
+RI authenticates Q121 `5a850c09368c3005a6bad65a9d25866de9192b78` against /119.
+The three owner roles agree on 97 cases and two FX cases per
+role. The cash source, booked and received balances, both
+transfer participants and receipt clocks remain distinct.
+The neutral funding control retains a receipt at 40 for one
+gross credit and one fee with no net cash change. The mixed
+suffix has no new fills or money operations. The older wheel
+refuses the cash receipt prefix through both routes.
+
+RI verifies 12 retained packet hashes,
+224 local pins and the exact cold restore evidence.
+The publication adds 211 metadata paths, changes
+24 and removes none. RI launches no native
+account work, restore or holdout read. The FX fixture repair
+and earlier producer failures retain their exact preimages.
+OMA `14b2209` is admitting conditional trigger policy on its
+own /112 foundation. OMA owns its binding at static-order
+ingress. Q121 owns actual cash and receipt clocks; RI owns
+reader claims. Recheck feedback semantics on the exact tuple
+before a shared integration. Phase 2 rechecks inherited custody
+and Phase 12 qualifies affected
+readers and ingress on the composed tuple.
+[Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-cash-receipts-120.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-cash-receipts-120.json)
+
+**Phase 2 custody inventory exit through /120.** Steps 9–10
+verify the authenticated `5a850c0` publication against
+/119. The projection has 541,807 paths. The layer adds
+211 paths, changes 24 and
+removes 0. None of these events touches known
+original gaps. The 15,988 missing and 3
+changed originals retain 15,927 distinct expected
+digests and 0 repository
+metadata aliases. Custodians own recovery or signed disposition.
+RI rechecks 16 local pins with zero scratch, original
+payload reads or independent looks.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-120.json)
+
+**Phase 12 /120 exact composed source and installed exit.**
+Steps 56–57 qualify `ab2e8909e1ac210258141df5d5c02f3d2ee6199f` on Q121 `5a850c0`.
+Both offline wheels match exactly with 828 package members
+and 833 RECORD rows. Source and both installations pass
+222 readers each, retaining the 218 prior cases, four new
+diagnostic-purpose checks and 43 fixture identities.
+
+Ten core/native descriptor pairings keep 528 expected admissions
+and 12 historical refusals. Cash receipt negotiation records 12
+expected admissions and eight older-wheel refusals. The retained
+wire projection keeps both transfer participants and the neutral
+funding receipt with its original postings. Q121's bare expiry
+component guard remains open with 30 invalid admissions
+across all pairings. RI owns the affected consumer rerun.
+Cleanup verifies 148 hashes and 522,752,000 observed
+tmpfs bytes reclaimed. New financial execution, restore and
+holdout counts are zero. Original and delivery gates remain open.
+The shared plan and reducer remain textually disjoint in the
+working-tree comparison. Pending Q121 /121 terminal-order receipts
+and OMA `f0a2249` conditional continuation both touch feedback
+semantics. Q121 owns dispatch and recorded restore; OMA owns
+conditional policy and its observation tests; RI reruns affected
+reader and ingress proof after the next authenticated handoff.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-imported-cash-receipts-120.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-imported-cash-receipts-120.json)
+
+**Phase 12 /120 delivery register.** Step 58 verifies
+216 requirements, 198 receipts and 1,437 literal pointers. The
+handoff, custody, installed reader and current grant-purpose
+receipts extend scoped evidence on seven rows. Both 210 scoped
+and six unestablished classifications are retained. The Q121
+bare expiry component guard still remains open. RI-12 will
+recheck the affected ingress on the next eligible exact tuple.
+
+The original custody gaps remain 15,988 missing and three
+changed paths. RI-F has ten unbound external requirements,
+zero looks and zero independent outcome reads. All 29 final
+signoffs and the separate approvals for steps 59–60 remain
+open. The local receipts and artifact custody are verified.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-120.json)
+
+**Phase 12 /120 catalog capacity register.** Step 58 now checks
+216 requirements, 199 receipts and 1,450 literal assertions.
+The only new link is scoped `V12-59` evidence for the eight
+catalog shape measurements on the exact /120 reader candidate.
+The reader candidate, classifications, custody, producer guard,
+ten RI-F bindings and 29 delivery gates retain their status.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-120-catalog-memory.json)
+
+**Phase 12 opportunity output admission register.** Step 58 verifies
+216 requirements, 200 receipts and 1,463 literal assertions. V12-59
+adds explicitly source-scoped evidence from
+f276ef6 for typed refusal
+before Record validation and unchanged accepted bytes. First
+serialization and broader workload memory remain open. The exact
+/120 installed claim is unchanged until the affected reader repeats
+on the next independently authenticated tuple. This register preserves
+the six unestablished rows, 29 final signoffs, original custody, expiry
+authority and zero independent looks.
+
+The parallel worktree check found source overlap in carry control,
+dispatch and runtime, native feedback and its stream bridge, and
+`NativeFinancialStreamSessionV2`. The dry hunks join cleanly. Q121
+owns `imported_boundary`, inherited order reports and activity
+counts. OMA owns `OrderFeedbackDeliveryV1` and its checkpoint policy
+identity. Synchronize the Q121 producer before qualifying sequential
+and sealed publication over imported receipts. Check restored
+policy identity, receipt masking and local fill counts on the same
+tuple where both capabilities are approved. RI verifies the reader
+cutoff and typed capability negotiation afterward.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-120-opportunity-output-budget.json)
+
+**Phase 1 /121 detached V6 terminal order-receipt handoff.**
+RI authenticates Q121 `c9c170f70bef623b7d05b4a371a40adc7bcb6dbe` against /120. Each of the three
+provider roles passes 138 cases including 10 terminal controls.
+The cancel at 17 withholds fill quantities until 23. Retained
+restores under both margin laws preserve actual order detail and
+receive clocks with zero inherited executions counted as new.
+The older wheel refuses both ingress routes. Eight packet identities
+and 164 local pins verify. The intermediate activity failures and
+their preimages remain in custody. RI has zero scratch or new account,
+restore or holdout work. Q121 owns the producer contract. Phase 2
+rechecks inherited custody and Phase 12 qualifies affected consumers.
+[Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-terminal-order-receipts-121.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-terminal-order-receipts-121.json)
+
+**Phase 2 custody inventory exit through /121.** Steps 9–10
+verify the authenticated `c9c170f` publication against
+/120. The projection has 541,959 paths. The layer adds
+152 paths, changes 32 and
+removes 0. None of these events touches known
+original gaps. The 15,988 missing and 3
+changed originals retain 15,927 distinct expected
+digests and 0 repository
+metadata aliases. Custodians own recovery or signed disposition.
+RI rechecks 16 local pins with zero scratch, original
+payload reads or independent looks.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-121.json)
+
+**Phase 12 /121 exact composed source and installed exit.**
+Steps 56–57 qualify `99baa65a7c382f903588f499980e323f05f58687` on Q121 `c9c170f`.
+Both offline wheels match with 829 members and 834 RECORD
+rows. All three roles pass 224 readers, retain 222 earlier cases,
+and verify the output byte cap and exact accepted report.
+
+Twelve descriptor pairings keep 636 historical admissions and 12
+expected refusals. Terminal order-receipt negotiation keeps 14
+admissions and ten older-native refusals. The synthetic envelope
+witness preserves timing and monetary exit lineage before any
+financial dispatch. Q121's bare expiry authority gate remains open
+with 36 invalid admissions. Cleanup checks 158 hashes
+and 604,459,008 observed reclaimed tmpfs bytes. No new
+financial execution, restore or holdout access. Original and final
+delivery gates remain open.
+
+The final verifier first checked the /120 custody filename and
+refused the revision mismatch. Its successor verifies the /121
+custody proof, preserves the first failure and checks the same
+build and runtime outputs. Q121's next working-order handoff
+retains producer ownership over reservations and received state.
+OMA owns publication policy and RI owns the affected readers.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-imported-terminal-order-receipts-121.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-imported-terminal-order-receipts-121.json)
+
+**Phase 12 /121 delivery register.** Step 58 verifies 216
+requirements, 204 receipts and 1,521 literal assertions. Authenticated
+handoff, custody, installed reader and source section-cap evidence add
+scoped support to eight requirement rows. The scoped installed
+candidate is 99baa65a7c38.
+The register retains the 210 scoped and six unestablished dispositions.
+
+Q121 owns the bare expiry authority guard. Across the twelve scoped
+native pairings there are 36 inadmissible component cases. The 15,988
+missing and three changed original paths, ten RI-F bindings, 29 final
+signoffs and approvals for CI, merge and release retain their gates.
+RI-F has zero independent looks.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-121.json)
+
+**Phase 12 /121 namespace identity installed exit.**
+Steps 56–57 qualify 22fee8302924 on the same Q121 /121 revision.
+The sole changed package module is the RI namespace reader. Both offline
+wheels match, with 829 package members and 834 RECORD rows. All three
+roles pass 225 readers, including the namespace one-seal and current
+grant checks, with exact earlier calibration and CLI source receipts.
+The 12 prior native pairings stay bound to their earlier candidate.
+New financial, native ingress, restore and holdout counts are zero.
+The scratch inventory comes back empty and the first static preflight
+failure remains retained.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-namespace-identity-121.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-namespace-identity-121.json)
+
+**Phase 12 /121 namespace identity register.** Step 58 verifies
+216 requirements, 206 receipts and 1,546 literal assertions. The
+two new scoped receipts bind TAG-07, V12-29, V12-59 and V12-64 to the
+source and installed checks. The scoped reader candidate is
+22fee8302924. Native ingress proof
+remains on the earlier exact /121 candidate. The original custody
+gaps, expiry guard, ten RI-F bindings, zero independent looks and
+29 delivery signoffs retain their status.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-121-namespace-identity.json)
+
+**Phase 12 investment boundary source register.** Step 58 verifies
+216 requirements, 207 receipts and 1,558 literal assertions. The new
+receipt links the three Phase 4 adverse funding boundary controls to
+MET-02 and V12-10 at source scope. The exact Q121 /121 installed
+candidate remains 22fee8302924.
+Its replacement needs installed unitization regression. Original
+custody, the Q121 expiry guard, 10 RI-F bindings, zero independent
+looks and 29 final signoffs remain open.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-121-investment-boundary.json)
+
+<a id="quantbt-parallel-oma-handoff-121"></a>
+**Parallel handoff on sealed Q121 /121 (2026-11-30 23:29–23:33 UTC).**
+The checkpoint compares Q121 `c9c170f` with pending /122, RI
+`3ca46bb` and OMA `29063e8`. Q121 and RI have merge base
+`353fa519`. Q121 and OMA have merge base `320cc4a`, the
+approved OMA-06–08 producer /112. The current OMA worktree
+already carries scoped OMA-06 closeout and OMA-07 group STP
+source evidence. A new session continuing this guide should
+receive the existing OMA worktree from its owner. The sealed
+/121 is the proposed reference for impact review or a separately
+scoped new branch. Syncing OMA beyond /112 needs its own decision.
+
+The read-only comparison joined Q121–RI and Q121–OMA plans
+without conflict, including pending /122. The RI–OMA append
+and guide-attribute conflicts have a dry resolution by section.
+The check preserves both exact guides and 337 unique explicit
+anchors. It verifies 40 handoff links and the retained RI pack digest.
+Two source conflicts remain between pending /122 and OMA in
+`orders/execution_v1/types.rs` and `core/order_execution.py`.
+Q121 owns imported working action, reserves, receipt clock and
+shared codec. OMA owns opt-in group STP, its matching oracle
+and publication policy. Prepare a joint resolution after the
+producer seals. Preserve action indices, old-bundle defaults,
+typed predecessor refusals, FOK rollback, hold release, and
+no double counting across detached owners. RI verifies cutoff
+and reader negotiation on the resulting tuple. The handoff
+records the affected call sites, test roster and decision order.
+The checkpoint was a document and merge review with zero build
+or runtime scratch. No cross-worktree integration was performed.
+[Worktree summaries, guide maps and session prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
+**Phase 1 /122 detached V6 working-order handoff.**
+RI verifies Q121 fd80034017df, matching 149 cases in each of
+three roles, eight stored packet hashes and five retained restore rows.
+Working order reservation and cancel, amend and expiry clocks preserve
+their original authority. Suffix fill operation IDs remain 220 and 255.
+The previous native wheel refuses both working-handoff routes. Phase 2
+owns original custody and Phase 12 owns the consumer proof.
+[Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-working-order-handoff-122.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-working-order-handoff-122.json)
+
+**Phase 2 custody inventory exit through /122.** Steps 9–10
+verify the authenticated `fd80034` publication against
+/121. The projection has 542,125 paths. The layer adds
+166 paths, changes 41 and
+removes 0. None of these events touches known
+original gaps. The 15,988 missing and 3
+changed originals retain 15,927 distinct expected
+digests and 0 repository
+metadata aliases. Custodians own recovery or signed disposition.
+RI rechecks 16 local pins with zero scratch, original
+payload reads or independent looks.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-122.json)
+
+<a id="ri-full-closure-p12-installed-working-order-122"></a>
+**Phase 12 /122 exact composed source and installed exit.**
+Steps 56–57 qualify `9f66fd4436ad88f8d69ab0e5c34d38b8d6b6ad5c` on Q121 `fd80034`.
+Both offline wheels match with 829 package members and 834 RECORD
+rows. All three roles pass 228 readers, including 225 retained cases and
+the three Phase 4 investment-boundary regressions.
+
+Fourteen core/native pairings give 744 prior admissions and twelve
+expected refusals. Pending working-order envelopes need the exact /122
+capability in both core roles. The unchanged terminal identity and new
+working order and schedule identities verify before dispatch. Q121
+retains the bare expiry guard with 42 invalid admissions.
+Cleanup checks 163 hashes and 686,333,952 observed reclaimed tmpfs bytes
+with zero active scratch. RI ran no fresh financial session or restore
+and recorded zero independent looks. Final owner and release gates remain
+open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-imported-working-order-handoff-122.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-imported-working-order-handoff-122.json)
+
+**Phase 12 /122 delivery register.** Step 58 verifies 216
+requirements, 210 receipts and 1,611 literal assertions. Three new
+receipts tie authenticated working-order handoff, custody metadata,
+and installed reader and capability evidence to nine affected rows.
+The reader and ingress candidate is 9f66fd4436ad.
+All 210 scoped and six unestablished dispositions are retained.
+
+The Q121 bare expiry guard remains open, with 42 invalid admissions
+across 14 core/native pairings. Custodian recovery or signed decisions
+are still due for 15,988 missing and three changed paths. Ten RI-F
+bindings and 29 final signoffs remain open. RI-F has zero independent
+looks. CI, merge and release retain separate approval.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-122.json)
+
+<a id="ri-full-closure-p12-installed-terminal-simple-domain-122"></a>
+**Phase 12 /122 installed terminal return.** Steps 56–57 qualify
+`492fab267b4a` on the same Q121 producer `fd80034`.
+Both offline wheels match. Each of three roles passes 231 tests.
+The two insolvency cases preserve the physical facts and unavailable
+return without changing the terminal clock. The redemption case
+retains the finite log. All 44 earlier fixtures and 228 cases carry.
+
+Native pairings remain on `9f66fd4436ad`. The 42 Q121 expiry
+authority failures keep their open disposition. Cleanup verifies 123
+hashes and 121,405,440 tmpfs bytes reclaimed with zero scratch.
+No fresh financial session, restore or independent look was needed.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-terminal-simple-domain-122.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-terminal-simple-domain-122.json)
+
+**Phase 12 terminal return delivery register.** Step 58 verifies
+216 requirements, 212 receipts and 1,645 assertions. The two receipts
+bind six requirement rows to field-level terminal source and installed
+evidence. The reader candidate is 492fab267b4a. The exact
+native ingress remains on 9f66fd4436ad.
+All 210 scoped and six unestablished dispositions retain their status.
+
+The Q121 expiry guard still has 42 inadmissible component admissions.
+Custody retains 15,988 missing and three changed originals. The ten
+RI-F bindings and 29 final signoffs remain open. There have been zero
+independent looks. CI, merge and publication need separate approval.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-122-terminal-simple-domain.json)
+
+<a id="ri-full-closure-p12-installed-redemption-scope-122"></a>
+**Phase 12 /122 installed withdrawal scope.** Steps 56–57 qualify
+`3ed4cf2c8495` on the same Q121 producer `fd80034`.
+Both offline wheels match. Each role passes 236 cases, including 231
+carried readers and five full-redemption, invalid capital and attached
+fee controls. One fixture is replaced and 46 retain exact digests.
+
+Native ingress stays on `9f66fd4436ad`. The Q121 expiry
+guard retains 42 failures. Cleanup verifies 129 hashes and
+121,405,440 observed reclaimed tmpfs bytes, with zero
+scratch. No fresh financial session, restore or holdout look was used.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-redemption-scope-122.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-redemption-scope-122.json)
+
+**Phase 12 withdrawal scope delivery register.** Step 58 verifies
+216 requirements, 214 receipts and 1,679 assertions. Six rows receive
+scoped source and installed evidence for full withdrawal, invalid capital
+and a same-event fee deficit. Reader candidate 3ed4cf2c8495
+retains native ingress on 9f66fd4436ad.
+All 210 scoped and six unestablished dispositions retain their status.
+
+The Q121 expiry guard, 15,988 missing and three changed originals,
+ten RI-F bindings and 29 final signoffs remain open. There were zero
+independent looks. CI, merge and publication need separate approval.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-122-redemption-scope.json)
+
+<a id="ri-full-closure-p01-123-publication-audit"></a>
+**Phase 1 /123 publication parent metadata blocked.**
+Commit 401a5ab has Git parent c79d52d. The owner result declares
+that base. The sealed exit custody and final validation parent
+fields both contain a plan diff header. RI checked all 45
+publication paths and projected 542,282 metadata entries without
+granting handoff acceptance. The readback verifies 155 installed
+cases, the exact linked sdist install, six packet hashes and the
+scoped cold net and baselines. Q121 owns the parent correction.
+Phase 2 /123 custody and Phase 12 /123 installed proof keep
+their gates. /122 remains the RI qualified producer.
+[Publication audit](../docs/upgrades/ri/ri-full-closure-p01-detached-modeled-correction-123-publication-audit.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-detached-modeled-correction-123-publication-audit.json)
+
+<a id="quantbt-parallel-oma-handoff-122-123"></a>
+**Q121, RI and OMA checkpoint (2026-12-01 00:29–00:31 UTC).**
+Read the commit messages, unified plans and published handoffs for Q121
+`401a5ab` plus the local `/124` diff, RI `fd822e3`, and OMA
+`3af20ea`. Q121–RI and Q121–OMA plans merge cleanly on their
+respective merge bases. The RI–OMA append and guide-attribute
+conflicts have a dry resolution by section that retains both guides.
+The shared ledger also merges cleanly. Its economic population and
+readback require the affected runtime checks.
+
+Q121–OMA still has two source hunks in
+`orders/execution_v1/types.rs` and `core/order_execution.py`.
+Q121 owns imported working and correction state, wire compatibility and
+reserves. OMA owns opt-in STP, campaign slots and their matching
+oracles. RI owns cutoff, lineage and the affected consumer readback.
+Record owner agreement and exact base before integrating. Resolve the
+shared wire and native producer first, qualify OMA admission/matching
+and predecessor restore second, and test RI/APF readers on that exact
+tuple. Keep the affected Q121 orderbook, FFI, Arb and official-metric
+regressions with the joint resolution. This checkpoint is a read-only
+Git comparison and document review.
+
+A new OMA session can receive the existing OMA worktree at
+`3af20ea`, subject to the current owner's write handoff. OMA-07 has a
+scoped installed exit. At 00:36 the OMA worktree has uncommitted OMA-08 and
+goal closeout receipts reporting 1,550 passing cases per role. Confirm the
+owner's tracked closeout and exact artifacts before admitting OMA-09.
+Keep `/112` for the current OMA goal.
+`/122` `fd80034` is the recommended sealed Q121 reference for a
+separately approved scope. `/123` awaits Q121 custody parent correction.
+[Branch and guide mapping, conflict procedure and OMA session prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
+<a id="ri-full-closure-p12-installed-crossfit-egress-122"></a>
+**Phase 12 /122 installed cross-fit output admission.** Steps 56–57
+qualify `6098a36d4452` on authenticated producer `fd80034`.
+Each role passes 238 readers, carrying 236 prior cases and two cap
+controls. Both offline wheel hashes and the calibration stream hashes
+agree. Native ingress stays on `9f66fd4436ad`. Q121 owns the 42
+expiry guard failures. Cleanup verifies 144 hashes, leaves zero scratch
+and reports 121,487,360 reclaimed tmpfs bytes. Original custody,
+holdout and final signoff gates remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-crossfit-egress-122.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-crossfit-egress-122.json)
+
+**Phase 12 cross-fit output delivery register.** Step 58 verifies
+216 requirements, 216 receipts and 1,705 assertions. Three rows receive
+scoped evidence for cross-fit cap admission and exact installed retention. Reader candidate 6098a36d4452
+retains native ingress on 9f66fd4436ad.
+All 210 scoped and six unestablished dispositions retain their status.
+
+The Q121 expiry guard, 15,988 missing and three changed originals,
+ten RI-F bindings and 29 final signoffs remain open. There were zero
+independent looks. CI, merge and publication need separate approval.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-122-crossfit-egress.json)
+
+**Phase 1 /123 detached modeled correction handoff.**
+RI authenticates 401a5ab590e1 against the sealed /122 custody
+parent through tooling-only c79d52d. Q121's /124
+result at 0019d3d authoritatively confirms
+the corrected Git parent. The original receipts and prior failing
+audit remain exact. The exact
+155-case installed regression, byte-identical sdist wheel,
+six packet hashes and both original capability refusals verify.
+Cold readback preserves signed settlement and original FX across
+two laws. The scope 33–35 retains -96 with distinct baselines 2373
+and 2364. Five Rust inventory additions match the parent bytes.
+The /123 producer owns accounting and capability. Phase 2 owns
+custody and Phase 12 owns RI's affected reader proof.
+[Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-handoff-detached-modeled-correction-123.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-detached-modeled-correction-123.json)
+
+**Phase 2 custody inventory exit through /123.** Steps 9–10
+verify the authenticated `401a5ab` publication against
+/122. The projection has 542,282 paths. The layer adds
+157 paths, changes 39 and
+removes 0. None of these events touches known
+original gaps. The Git parent is the owner-attested tooling-only bridge. The 15,988 missing and 3
+changed originals retain 15,927 distinct expected
+digests and 0 repository
+metadata aliases. Custodians own recovery or signed disposition.
+RI rechecks 17 local pins with zero scratch, original
+payload reads or independent looks.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-123.json)
+
+<a id="ri-full-closure-p12-installed-detached-correction-123"></a>
+**Phase 12 /123 installed detached correction.** Steps 56–57 qualify
+125e107d7c12 on authenticated producer 401a5ab. Each source
+and offline wheel role passes 238 readers, with all 47 fixtures and
+calibration streams unchanged. Both wheels match. Sixteen native/core
+pairings reproduce the scoped correction capability and refusal
+behavior before dispatch. The Q121 expiry-component authority gate
+retains 48 failures across all roles and 12 current/predecessor
+omissions. Cleanup rechecks 167 hashes, reclaims 769,232,896
+observed tmpfs bytes and leaves zero scratch.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-detached-correction-123.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-detached-correction-123.json)
+
+**Phase 12 /123 delivery register.** Step 58 verifies
+216 requirements, 219 receipts and 1,742 assertions. Scoped evidence
+records the attested producer handoff, custody and exact installed
+correction readback. The current reader and native candidate is
+125e107d7c12. All 210 scoped and six unestablished
+dispositions keep their status.
+
+The Q121 expiry-component gate retains 48 authority failures, and
+15,988 missing originals, three changed originals, ten RI-F bindings
+and 29 final signoffs remain open. Independent looks remain at zero.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-123-detached-correction.json)
+
+**Phase 1 /124 detached completed correction handoff.**
+RI authenticates 0019d3d6c7cd directly on /123. It verifies 26
+tracked paths, six focused and 161 installed cases, six packet hashes,
+the exact sdist regression join and both predecessor refusals.
+The signed claim corrections preserve distinct full PnL, and the
+affected closed action refinalizes at 41 while the unrelated action
+stays closed at 26. Reverified 125 pins with zero scratch.
+Phase 2 and the exact RI-installed /124 readback remain open.
+[Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-handoff-detached-completed-correction-124.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-detached-completed-correction-124.json)
+
+**Phase 2 custody inventory exit through /124.** Steps 9–10
+verify the authenticated `0019d3d` publication against
+/123. The projection has 542,396 paths. The layer adds
+114 paths, changes 23 and
+removes 0. None of these events touches known
+original gaps. Git and custody share the authenticated /123 parent. The 15,988 missing and 3
+changed originals retain 15,927 distinct expected
+digests and 0 repository
+metadata aliases. Custodians own recovery or signed disposition.
+RI rechecks 16 local pins with zero scratch, original
+payload reads or independent looks.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-recovery-inventory-124.json)
+
+<a id="ri-full-closure-p12-installed-completed-correction-124"></a>
+**Phase 12 /124 installed completed correction.** Steps 56–57 qualify
+e4fbbf4345a9 on authenticated producer 0019d3d. Each source
+and both installed wheel roles passes 238 readers. The wheels match,
+and all 47 fixture and calibration identities carry. Eighteen native
+pairings verify current and predecessor admission. The installed adapter
+refuses the two settled-correction profiles on /123 before the factory,
+while its working-only compatibility controls remain admitted.
+The expiry component guard retains 54 failures. Cleanup rechecks
+173 hashes and leaves zero scratch. No new finance, restore or holdout.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-completed-correction-124.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-completed-correction-124.json)
+
+**Phase 12 /124 delivery register.** Step 58 verifies
+216 requirements, 222 receipts and 1,784 assertions. Scoped evidence
+records the producer handoff, direct Git and custody parent, terminal-only
+correction and exact installed adapter admission. The current reader and native candidate is
+e4fbbf4345a9. All 210 scoped and six unestablished
+dispositions keep their status.
+
+The Q121 expiry-component gate retains 54 authority failures, and
+15,988 missing originals, three changed originals, ten RI-F bindings
+and 29 final signoffs remain open. Independent looks remain at zero.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-124-completed-correction.json)
+
+**Phase 1 /125 settlement dispatch handoff.**
+RI authenticates 557fcfb5f934 through tooling-only 0e4ec67
+from the sealed /124 producer. Owner core and sdist are reused.
+The new native passes eight focused and 169 installed cases. The
+signed accounting, overpayment refusal, six packet hashes and scoped
+cleanup verify. The owner seals 83 retained entries. The producer-wide
+custody and exact RI wheel readback proceed under Phases 2 and 12.
+[Phase 1 report](../docs/upgrades/ri/ri-full-closure-p01-handoff-settlement-dispatch-order-125.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-settlement-dispatch-order-125.json)
+
+**Phase 2 /125 retained-custody projection.** Steps 9–10 start
+with the sealed /124 producer-wide index of 542,396 paths. RI verifies
+both Git tooling bridges and the exact /125 owner-retained inventory
+and owned plan hunk, deriving 542,469 paths with
+73 additions, 18 changes and zero removals. The 15,988 missing and
+three changed originals keep their expected digest and ownership.
+Reverified 80 pins with zero scratch, original
+or alias payload reads and holdout looks. This is an RI metadata
+projection. The producer-wide sealed index through /125 remains open
+with Q121. The 83 owner-sealed entries support scoped local qualification.
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-125.json)
+
+<a id="ri-full-closure-p12-installed-settlement-dispatch-crossfit-125"></a>
+**Phase 12 /125 installed settlement dispatch and cross-fit.** Steps 56–57
+verify b80e3206e5d7 on scoped producer 557fcfb. The exact source
+and two matching wheels pass 242 reader cases each, including four new
+finite-domain controls. Twenty core/native pairings pass the recorded
+admission checks. The existing expiry-component guard retains 60
+failures across the ten generations. Custody beyond the producer-wide
+/124 index and broader evidence remain open. Cleanup verifies 184
+pins and leaves zero scratch.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-settlement-dispatch-crossfit-125.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-settlement-dispatch-crossfit-125.json)
+
+**Phase 12 /125 delivery register.** Step 58 verifies
+216 requirements, 226 receipts and 1,842 assertions. The scoped producer,
+custody projection, cross-fit source and exact installed receipts bind
+b80e3206e5d7. All 210 scoped and six unestablished
+dispositions keep their status.
+
+The Q121 expiry-component gate retains 60 authority failures and
+the producer-wide index remains open beyond /124. The 15,988 missing
+and three changed originals, ten RI-F bindings and 29 final signoffs
+remain open. Independent looks remain at zero.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-125-settlement-dispatch-crossfit.json)
+
+<a id="quantbt-parallel-oma-handoff-125"></a>
+**Q121, RI and OMA checkpoint (2026-12-01 01:40–01:45 UTC).**
+The handoff uses Q121 /125 `557fcfb`, RI `2c69805` and OMA
+`f65db3d`. Q121 and OMA have owner work in progress. Q121 /125
+is authenticated in the RI reports above. RI installed reader candidate
+`b80e3206e5d7` retains the scoped custody and expiry authority gates.
+OMA-06–08 has an installed closeout at `00f4411`. OMA-09 has source
+evidence for ordinary package STP, effective amendment timing and cold
+continuation, with allocation, downstream readback and installed exit
+still open.
+
+Q121–RI and Q121–OMA trackers have a clean three-way preview. RI–OMA
+has one append hunk and one .gitattributes hunk. The dry section join
+carries Q121, RI and OMA anchors and both guide attributes. Q121–OMA has
+committed source conflicts in `orders/execution_v1/types.rs` and
+`core/order_execution.py`. The observed working changes also conflict
+in `core/financial_transport.py`. Q121 owns the recorded and imported
+action wire, capabilities, reserves and canonical accounting. OMA owns
+the opt-in binding, package controls and feasibility oracle. RI owns
+downstream population, timing and cutoff. Check these contracts and
+connected call sites before shared edits, base sync and commits. Resolve
+producer wire first, then qualify OMA and affected RI/APF/WFO consumers
+on the same exact artifacts. Record owner agreement and affected tests
+on the synchronized candidate.
+
+A session continuing OMA uses its existing worktree after the write
+handoff. Q121 /112 remains the approved OMA-09–11 baseline. OMA-12
+has a separate /122 plus RI lane in its approval package. /125 is the
+proposed producer base for independent new scope or for impact review.
+Any changed integration pin requires its own approval and regression.
+[Three-way comparison, guide mapping and OMA prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
+<a id="ri-full-closure-p12-installed-forward-origin-budget-125"></a>
+**Phase 12 /125 installed Forward origin budget.** Steps 56–57
+qualify `f65fd48a38a1` on the authenticated /125 producer
+`557fcfb` and RI `d79822c`. The one Forward module change
+keeps all 242 prior reader cases and 47 fixtures. The source,
+direct wheel and wheel rebuilt from sdist each pass 276 cases,
+with 34 added Forward cases and two added fixtures. Both wheels
+match byte for byte. The exact native wheel is unchanged. The
+20 earlier pairings and expiry authority failure remain registered
+on their prior exact candidate. This receipt adds Step 58 evidence
+for `V12-59` within the supported retained-reader scope. The full
+workload, historical Q121 profile, custody and delivery gates
+remain open. Cleanup verifies 54 pins and observes 115,453,952
+tmpfs bytes recovered with zero scratch remaining. No new financial
+execution or independent look was booked.
+[Installed evidence](../docs/upgrades/ri/ri-full-closure-p12-installed-forward-origin-budget-125.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-forward-origin-budget-125.json) ·
+[Prior review register](../docs/upgrades/ri/ri-full-closure-p12-review-register-125-settlement-dispatch-crossfit.json)
+
+<a id="ri-full-closure-p01-handoff-cumulative-order-126"></a>
+**Phase 1 /126 cumulative working-order handoff.** Q121 `753bb61`
+has the exact /125 Git parent and a sealed 199-entry owner scope.
+RI authenticates its compatibility rebuild, 23 focused and 197
+installed cases, 1,095 Rust passes, both margin-law cold controls,
+the /125 predecessor refusal and the opted-in terminal expiry batch.
+Q121 owns the cumulative capability, reserve, original request
+authority and receipt restoration. RI owns scoped custody and
+readback. OMA's package and shared transport contracts retain their
+own integration gates. The raw-opening fill at cut 7 with receipt
+due at 8 remains a Q121 full-state restore gap. The 276-case
+Forward reader roster carries to the next exact qualification.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-order-126.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-cumulative-order-126.json)
+
+<a id="ri-full-closure-p02-custody-retained-projection-126"></a>
+**Phase 2 /126 retained custody projection.** Steps 9–10 reconstruct
+the /125 index from the sealed /124 owner-wide index and the accepted
+/125 overlays. The exact /126 owner layer produces 542,648 RI
+metadata paths, with 179 additions, 21 changes and zero removals.
+All 15,988 missing and three changed originals retain their expected
+hashes. RI checks 189 pins with zero scratch and no original or alias
+payload reads. Q121 retains the producer-wide custody gate beyond
+/124. The scoped local projection and Phase 1 authentication admit
+the /126 offline reader qualification.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-126.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-126.json)
+
+<a id="ri-full-closure-p12-installed-cumulative-forward-126"></a>
+**Phase 12 /126 installed cumulative and Forward readers.** Steps
+56–57 qualify `a2b2a2265b1d` on `753bb61`. The exact
+source and both identical offline wheels pass all 276 readers.
+Twenty-two native pairings preserve earlier negotiation fields and
+check cumulative history and original request authority. /126
+admits the working and opted-in terminal profiles. /125 refuses
+both before the factory and keeps earlier receipt-only behavior.
+The expanded matrix retains 66 bare expiry-component authority
+failures. The raw opening receipt, producer-wide custody and
+remaining evidence and delivery gates still have their owners.
+Cleanup verifies 103 retained pins and leaves zero scratch.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-cumulative-forward-126.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-cumulative-forward-126.json)
+
+<a id="ri-full-closure-p12-review-register-126-cumulative-forward"></a>
+**Phase 12 /126 delivery register.** Step 58 verifies 216 requirements,
+231 receipts and 1,900 literal assertions. The handoff, custody,
+Forward source and two installed receipts bind the exact scoped
+evidence on a2b2a2265b1d. All 210 scoped and six
+unestablished statuses remain in the register.
+
+The Q121 expiry-component gate records 66 authority failures in the
+expanded matrix and the raw opening receipt remains open. The
+producer-wide index stays sealed through /124. The 15,988 missing
+and three changed originals, ten RI-F bindings and 29 final signoffs
+remain open. Independent looks remain at zero.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-126-cumulative-forward.json)
+
+<a id="ri-full-closure-p12-installed-response-bootstrap-126"></a>
+**Phase 12 /126 installed response bootstrap bound.** Steps 56–57
+qualify `7e2e66f539c3` on the same /126 producer and native ELF.
+The one response source change retains all 276 prior cases and adds
+one gather bound test. Source and both byte-identical offline wheels
+pass 277 cases each. V1 and near-cap v2 response report bytes match
+their before/after source proofs. The 22 native pairings and current
+producer gates keep their prior exact tuple. Cleanup verifies 55
+pins and leaves zero scratch. Full workload and delivery remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-response-bootstrap-126.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-response-bootstrap-126.json)
+
+<a id="ri-full-closure-p12-review-register-126-response-bootstrap"></a>
+**Phase 12 /126 response bootstrap delivery register.** Step 58
+verifies 216 requirements, 233 receipts and 1,921 literal assertions.
+Two added scoped receipts bind response source and installed checks
+to 7e2e66f539c3. All 210 scoped and six unestablished
+requirements retain their dispositions. The full native checks stay
+on a2b2a2265b1d.
+
+The 66 Q121 expiry-component authority findings, raw opening
+receipt, broader producer-wide custody, external originals, ten
+RI-F bindings and 29 final signoffs remain open. Independent
+looks remain at zero.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-126-response-bootstrap.json)
+
+<a id="ri-full-closure-p01-handoff-position-receipts-127"></a>
+**Phase 1 /127 position receipt handoff.** Q121 `abcb43c`
+is the exact successor of /126 with 131 sealed owner entries.
+RI verifies the scoped delayed position receipts, 204 installed
+cases, 1,095 Rust passes, the /120 cash compatibility floor and
+a typed /126 predecessor refusal. The exact raw-opening witness
+at cut 7 due at 8 is covered by the declared V6 scope.
+General account and restore profiles retain their Q121 gates.
+RI verifies 127 pins with zero scratch and carries all 277 prior
+reader cases into the next composition.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p01-handoff-position-receipts-127.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-position-receipts-127.json)
+
+<a id="ri-full-closure-p02-custody-retained-projection-127"></a>
+**Phase 2 /127 retained custody projection.** Steps 9–10 verify
+the /126 predecessor fingerprint, the exact /127 owner seals and
+the owned Git delta. RI projects 542,758 metadata paths, with 110
+additions, 22 changes and zero removals. All 15,991 original gap
+paths retain their expected digests. The audit verifies 122 pins
+with zero scratch and opens the offline reader qualification on
+this scoped producer. The owner-wide index remains sealed through
+/124.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-127.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-127.json)
+
+<a id="ri-full-closure-p12-installed-position-response-127"></a>
+**Phase 12 /127 installed position receipts and response reader.**
+Steps 56–57 qualify `3871c1afece3` on `abcb43c`.
+Source and both byte-identical offline wheels pass all 277
+reader cases. Twenty-four core/native pairings preserve earlier
+decisions. /127 admits delayed opening and exit receipts. /126
+refuses both before the factory and retains cash-only behavior.
+The exact /126 raw-opening witness is covered. The expanded
+matrix retains 72 bare expiry-component authority failures.
+Broader outcome, restore, historical source-profile and owner-wide
+custody gates remain open. Cleanup verifies 129 pins and
+leaves zero scratch.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-position-response-127.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-position-response-127.json)
+
+<a id="ri-full-closure-p12-review-register-127-position-receipts"></a>
+**Phase 12 /127 delivery register.** Step 58 verifies 216 requirements,
+236 receipts and 1,961 literal assertions. The handoff, custody
+projection and installed position receipt proof bind
+3871c1afece3. The exact /126 raw opening witness
+is covered by /127. All 210 scoped and six unestablished status
+rows remain in the register.
+
+The expanded native matrix records 72 bare expiry-component
+authority failures. The broader outcome/restore, historical source
+profile and owner-wide custody after /124 remain open. The 15,988
+missing and three changed originals, ten RI-F bindings and 29
+final signoffs remain open. Independent looks remain at zero.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-127-position-receipts.json)
+
+<a id="ri-full-closure-p12-installed-confirmation-checkpoint-127"></a>
+**Phase 12 /127 installed confirmation checkpoint.** Steps 56–57
+qualify `d47f32967ff4` with one RI provider source change. The
+source and both matching offline wheels pass 281 cases each,
+carrying 277 cases and adding four checkpoint and joint-context
+controls. The exact native artifact and its 24-pairing matrix
+retain the preceding /127 tuple. Cleanup rehashes 53 pins and
+leaves zero scratch. Broader live-provider and delivery gates
+remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-confirmation-checkpoint-127.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-confirmation-checkpoint-127.json)
+
+<a id="ri-full-closure-p12-review-register-127-confirmation-checkpoint"></a>
+**Phase 12 /127 checkpoint delivery register.** Step 58
+verifies 216 requirements, 238 receipts and 1,982 literal
+assertions. The 281-case installed reader is d47f32967ff4.
+The 24 native pairings retain 3871c1afece3.
+All 210 scoped and six unestablished rows retain their decisions.
+The 72 expiry-component findings, broader producer and custody
+gates, original evidence, ten RI-F bindings and 29 signoffs stay
+open. Independent looks remain at zero.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-127-confirmation-checkpoint.json)
+
+<a id="quantbt-parallel-oma-handoff-128"></a>
+**Q121, RI and OMA checkpoint (2026-12-01 03:00–03:05 UTC).**
+Q121 /128 `102d9ca` seals scoped direct position corrections and
+historical fee FX. The handoff checks all 153 retained hashes,
+its parent /127, the tracked result and both producer artifact manifests.
+The qualified RI reader remains `d47f32967ff4` on /127. The native
+pairing scope remains `3871c1afece3`. OMA `7b971c5` has scoped local
+OMA-09/10 handoffs and installed OMA-11 evidence. OMA-11 remains open for
+route capabilities, population and RI binding. OMA-12 retains its approved
+isolated /122 plus RI composition and entry gates.
+
+The Q121–RI and Q121–OMA plan previews merge cleanly. RI–OMA has one
+plan append hunk and one guide-attribute hunk. The section join retains
+the three plans and both guide attributes. The committed Q121–OMA source
+conflicts touch `orders/execution_v1/types.rs`, `core/order_execution.py`
+and `core/financial_transport.py`. Q121 owns the recorded/imported
+wire and canonical accounting. OMA owns STP, slot and package opt-in
+policy. Resolve the contract in that order with both owners, then verify
+OMA and downstream RI/APF/WFO on the same exact artifacts. See the handoff
+for each contested symbol, affected regressions and rollback boundaries.
+
+Use the existing OMA worktree for the same guide after the write handoff.
+Q121 /128 is the proposed producer base for a separately approved new
+scope. It is available for OMA delta review. Changing the current OMA
+qualification pins needs its own disposition. This checkpoint covers
+Git, owner-receipt and documentation verification. RI /128 installed
+qualification and three-branch runtime verification remain separate.
+[Comparison and OMA session prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
+<a id="ri-full-closure-p01-handoff-direct-corrections-128"></a>
+**Phase 1 /128 direct correction handoff.** Steps 4–5 authenticate
+`102d9ca`, its exact parent /127, 153 retained owner entries and
+the matching direct and rebuilt offline core wheels. Eleven focused
+cases and the 215-case installed roster include all 204 prior cases.
+Two additional installed controls preserve historical fee FX for both
+margin profiles. The exact predecessor refuses the new correction
+authority. Eight checkpoint/input archives preserve the scoped readback,
+including the earlier raw opening witness. RI checks 143 pins twice
+with zero scratch and no new execution. Q121 retains broader outcome,
+restore and producer custody. RI retains Phase 2 custody and Phase 12
+installed checks.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-direct-corrections-128.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-direct-corrections-128.json)
+
+<a id="ri-full-closure-p02-custody-retained-projection-128"></a>
+**Phase 2 /128 retained custody projection.** Steps 9–10 reverify
+542,758 predecessor paths. The /128 owned layer adds 134 paths and
+changes 20 with zero removals, yielding 542,892 paths. All 144 pins
+are verified with zero scratch. Original gap paths and digests are
+unchanged. Producer-wide publication remains open after /124 and
+original recovery remains with the custodians.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-128.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-128.json)
+
+<a id="ri-full-closure-p12-installed-direct-corrections-128"></a>
+**Phase 12 /128 installed reader and direct-correction authority.**
+Steps 56–57 qualify `c8da3dd9884f` on `102d9ca`. Source
+and both byte-identical offline wheels pass all 281 reader cases
+with 50 fixtures. Twenty-six core/native pairings preserve earlier
+ingress. /128 admits direct position and fee-only corrections. The
+exact /127 predecessor refuses both and retains legacy cash and
+position behavior. The matrix records 78 bare expiry-component
+authority findings. Broader custody, outcome, restore and historical
+source stay open. Cleanup rechecks 137 pins and leaves zero
+scratch or mounts.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-direct-corrections-128.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-direct-corrections-128.json)
+
+<a id="ri-full-closure-p12-review-register-128-direct-corrections"></a>
+**Phase 12 /128 delivery register.** Step 58 verifies 216 guide
+requirements, 241 receipts and 2,030 literal assertions. The reader
+and native ingress candidate is `c8da3dd9884f`.
+The 210 scoped and six unestablished dispositions are preserved,
+including the /127-only raw opening closure.
+
+The expanded pairing matrix records 78 bare expiry-component
+authority findings. The original gaps, owner-wide custody after /124,
+historical source profile, ten RI-F bindings and 29 signoffs stay open.
+Independent looks remain at zero.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-128-direct-corrections.json)
+
+<a id="ri-full-closure-p01-handoff-direct-claim-corrections-129"></a>
+**Phase 1 /129 direct claim correction handoff.** Steps 4–5
+authenticate `a85dfe0`, exact /128 parent and 132 retained
+entries. The 230-case direct roster carries the 215 predecessor
+cases and two installed FX controls, with 13 new focused cases.
+RI checks signed receivables and payables, the foreign funding
+readback, 8 compressed members and /128 refusal.
+Cleanup verifies 123 hashes twice with zero scratch. Q121
+owns general restore, economics and producer-wide custody.
+RI owns the downstream projection and installed proof.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-direct-claim-corrections-129.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-direct-claim-corrections-129.json)
+
+<a id="ri-full-closure-p02-custody-retained-projection-129"></a>
+**Phase 2 /129 retained custody projection.** Steps 9–10 reverify
+542,892 paths. The owner seal adds 112 paths and changes
+21 without removals, for 543,004 total. RI rechecks 125
+pins with zero scratch. Original gap paths and digests remain.
+Q121 owns producer-wide custody beyond /124, and original
+recovery stays with the custodians.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-129.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-129.json)
+
+<a id="ri-full-closure-p12-installed-direct-claim-corrections-129"></a>
+**Phase 12 /129 installed reader and direct claim-correction authority.**
+Steps 56–57 qualify `d00f13429292` on `a85dfe0`. Source
+and both byte-identical offline wheels pass all 281 reader cases
+with 50 fixtures. Twenty-eight core/native pairings preserve earlier
+ingress. /129 admits claim corrections with and without a lot effect.
+The exact /128 predecessor refuses both and retains plain correction,
+cash and position behavior. The matrix records 84 bare expiry-component
+authority findings. Broader custody, outcome, restore and historical
+source stay open. Cleanup rechecks 143 pins and leaves zero
+scratch or mounts.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-direct-claim-corrections-129.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-direct-claim-corrections-129.json)
+
+<a id="ri-full-closure-p12-review-register-129-direct-claim-corrections"></a>
+**Phase 12 /129 delivery register.** Step 58 verifies 216 guide
+requirements, 244 receipts and 2,075 literal assertions. The reader
+and native ingress candidate is `d00f13429292`.
+The 210 scoped and six unestablished dispositions are preserved,
+including the /127-only raw opening closure.
+
+The expanded pairing matrix records 84 bare expiry-component
+authority findings. The original gaps, owner-wide custody after /124,
+historical source profile, ten RI-F bindings and 29 signoffs stay open.
+Independent looks remain at zero.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-129-direct-claim-corrections.json)
+
+<a id="ri-full-closure-p12-expiry-authority-portability-129"></a>
+**Phase 12 /129 expiry authority portability.** Rechecks OMA
+`e1842fa` after its sealed report `bcfecd5`.
+The one preview conflict keeps the Q121 capability expression and
+retains OMA's shared guard relocation. The isolated function eliminates
+all 84 false admissions on the 28 exact /129 core/native pairings,
+preserving 336 valid or legacy dispositions and 336 other refusals.
+No financial dispatch. Cleanup leaves zero scratch. Q121 owns the
+producer adoption and exact installed rerun. OMA owns its detached
+candidate. The adopted /129 expiry gate remains open.
+[Portability report](../docs/upgrades/ri/ri-full-closure-p12-expiry-authority-portability-129.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-expiry-authority-portability-129.json)
+
+<a id="ri-full-closure-p01-handoff-business-response-frontier-130"></a>
+**Phase 1 /130 business response frontier handoff.** Steps 4–5
+authenticate `a886322` and the 118-item owner seal. The 413-case
+installed roster carries all 230 /129 runtime cases plus 183 focused
+controls. Cold restore preserves exchange effect, client receipt and
+signed cash without duplicate fills. Exact /129 refuses new authority.
+The new FFI is tested and the sealed /129 engine run is reused for
+441 unchanged inputs. RI checks 115 hashes with zero scratch.
+Q121 owns the producer and RI owns the downstream proofs.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-business-response-frontier-130.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-business-response-frontier-130.json)
+
+<a id="ri-full-closure-p02-custody-retained-projection-130"></a>
+**Phase 2 /130 retained custody projection.** Steps 9–10 reverify
+543,004 paths. The owner seal adds 103 paths and changes
+16 without removals, for 543,107 total. RI rechecks 117
+pins with zero scratch. Original gap paths and digests remain.
+Q121 owns producer-wide custody beyond /124, and original
+recovery stays with the custodians.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-130.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-130.json)
+
+<a id="ri-full-closure-p12-installed-business-response-frontier-130"></a>
+**Phase 12 /130 installed reader and business response frontier.**
+Steps 56–57 qualify `95dcdcc4deb3` on `a886322`. Source
+and both byte-identical offline wheels pass all 281 reader cases
+with 50 fixtures. Thirty core/native pairings preserve earlier
+ingress. /130 admits deferred business responses before owner access.
+The exact /129 predecessor refuses pending receipts and preserves
+received and absent-plan requests. The matrix records 90 bare expiry-component
+authority findings. Broader custody, outcome, restore and historical
+source stay open. Cleanup rechecks 153 pins and leaves zero
+scratch or mounts.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-business-response-frontier-130.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-business-response-frontier-130.json)
+
+<a id="ri-full-closure-p12-review-register-130-business-response-frontier"></a>
+**Phase 12 /130 delivery register.** Step 58 verifies 216 guide
+requirements, 248 receipts and 2,134 literal assertions. The reader
+and native ingress candidate is `95dcdcc4deb3`.
+The 210 scoped and six unestablished dispositions are preserved,
+including the /127-only raw opening closure.
+
+The expanded pairing matrix records 90 bare expiry-component
+authority findings on adopted wheels. The OMA guard proof remains
+scoped and pending producer adoption. Original gaps, owner-wide custody after /124,
+historical source profile, ten RI-F bindings and 29 signoffs stay open.
+Independent looks remain at zero.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-130-business-response-frontier.json)
+
+<a id="ri-full-closure-p12-oma-checkpoint-rollback-readback-130"></a>
+**Phase 12 cross-track checkpoint and rollback readback.** Step 57
+authenticates OMA `b79f0bb` and exact candidate `e1842fa`.
+Six sealed Q121 /122 archive members bind four matched working-order
+checkpoint outcomes on three roles. STP, slot and package budget
+retain nine same-generation restores and nine foreign-root refusals.
+RI checks 97 hashes with zero scratch and no new dispatch.
+The parallel /131 maintenance change has two preview hunks in
+`orders/risk/maintenance.rs` against OMA. Q121 owns admission and
+receipt clocks. OMA owns its risk and partial-close regressions.
+RI final rollback and the wider OMA owner gates remain open.
+[Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-checkpoint-rollback-readback-130.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-checkpoint-rollback-readback-130.json)
+
+<a id="ri-full-closure-p12-oma-reader-cost-readback-130"></a>
+**Phase 12 cross-track reader, capture and cost readback.** Step 57
+verifies OMA `0e9b142` on `e1842fa` and the 185-case rosters
+on source and both installed roles. The signed modeled close
+account reconciles gross 12, fee −0.22, carry −1.08, net 10.70.
+The native cash boundary preserves +18 and −22 and its typed
+refusal. All three roles preserve six capture-to-trial/result
+joins and exact uint64 identities. Three bounded WFO cases keep
+identical work and output with zero implicit lower-bar use.
+The performance and external original gates stay open.
+RI verifies 221 pins and leaves zero scratch or new execution.
+[Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-reader-cost-readback-130.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-reader-cost-readback-130.json)
+
+<a id="ri-full-closure-p01-handoff-maintenance-business-ack-131"></a>
+**Phase 1 /131 maintenance acknowledgement handoff.** Steps 4–5
+authenticate `cb51755` and the 126-item owner seal. The 430-case
+installed roster carries 413 prior cases and 17 new controls.
+Cold readback retains the acknowledgement/receipt clock and
+risk-recovery refusal. Twenty installed depth cases and five
+historical depth packets keep their distinct outcomes. Fresh
+Rust and FFI evidence and 129 RI hashes are verified with
+zero scratch.
+Q121 owns the producer and RI owns the downstream proofs.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-maintenance-business-ack-131.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-maintenance-business-ack-131.json)
+
+<a id="ri-full-closure-p02-custody-retained-projection-131"></a>
+**Phase 2 /131 retained custody projection.** Steps 9–10 reverify
+543,107 paths. The owner seal adds 112 paths and changes
+15 without removals, for 543,219 total. RI rechecks 127
+pins with zero scratch. Original gap paths and digests remain.
+Q121 owns producer-wide custody beyond /124, and original
+recovery stays with the custodians.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-131.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-131.json)
+
+<a id="quantbt-parallel-oma-handoff-131"></a>
+**Parallel upgrade handoff on Q121 /131.** The guide and plan review
+pins Q121 `cb51755`, RI `53edb4f` and OMA `8404d47`. The same OMA
+guide resumes on its existing branch with owner handoff. The approved
+OMA-12 tuple retains Q121 /122, its RI reader pin and exact candidate
+`e1842fa`. Q121 /131 is the proposed producer base for a separately
+approved, independent upgrade.
+
+The three-way preview joins Q121 and RI's plan and ledger without
+textual conflicts. The RI and OMA plan append and guide attributes
+resolve by preserving each section and both attributes. The committed
+Q121 and OMA comparison finds five source conflict hunks in four
+files, including two maintenance hunks. In-progress Q121 typed amend
+work adds four preview hunks. Q121 owns the producer, wire and
+maintenance acknowledgement. OMA owns policy and modeled package,
+risk and SDK controls. RI owns cutoff and signed consumer readback.
+Owner approval, exact composition and the affected installed tests
+remain prerequisites for accepting the integration.
+[Worktree and guide map, conflict procedure, and session prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
+<a id="ri-full-closure-p12-installed-maintenance-business-ack-131"></a>
+**Phase 12 /131 installed reader and maintenance acknowledgement.**
+Steps 56–57 qualify `01960984e22e` on `cb51755`. Source
+and both byte-identical offline wheels pass all 281 reader cases
+with 50 fixtures. Thirty-two core/native pairings preserve earlier
+ingress. /131 admits a correctly bound maintenance response. /130
+refuses pending and received authored variants and accepts default
+maintenance. Invalid identity and clocks refuse before dispatch. The matrix records 96 bare expiry-component
+authority findings. Broader custody, outcome, restore and historical
+source stay open. Cleanup rechecks 182 pins and leaves zero
+scratch or mounts. Both stopped attempts retain their dispositions.
+The final rerun used a clean worktree and the original memory floor.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-maintenance-business-ack-131.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-maintenance-business-ack-131.json)
+
+<a id="ri-full-closure-p12-review-register-131-maintenance-business-ack"></a>
+**Phase 12 /131 delivery register.** Step 58 verifies 216 guide
+requirements, 253 receipts and 2,213 literal assertions. The reader
+and native ingress candidate is `01960984e22e`.
+The 210 scoped and six unestablished dispositions are preserved,
+including the /127-only raw opening closure.
+
+The expanded pairing matrix records 96 bare expiry-component
+authority findings on adopted wheels. The OMA guard proof remains
+scoped and pending producer adoption. The OMA rollback and native readback
+retain their approved tuple. Original gaps, owner-wide custody after /124,
+historical source profile, ten RI-F bindings and 29 signoffs stay open.
+Independent looks remain at zero.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-131-maintenance-business-ack.json)
+
+<a id="ri-full-closure-p01-handoff-modeled-amend-business-ack-132"></a>
+**Phase 1 /132 modeled amendment acknowledgement handoff.** Steps
+4–5 authenticate `130087e` and the 116-item owner seal.
+The 472-case installed roster includes 20 depth cases and 24 new
+focused cases. Two former /131 amendment refusal cases retain their
+original receipt. The verified cold controls preserve old-price fills
+before effect, delayed receipts, rejected revisions and zero-repeat
+restore. Recheck 118 pins with zero scratch. The nine committed
+Q121–OMA preview hunks include shared response, risk and transport
+contracts. Q121 owns the execution producer, OMA owns policy and RI
+owns the downstream reader. /132 custody and installed checks follow.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-amend-business-ack-132.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-amend-business-ack-132.json)
+
+<a id="ri-full-closure-p02-custody-retained-projection-132"></a>
+**Phase 2 /132 retained custody projection.** Steps 9–10 reverify
+543,219 paths. The owner seal adds 100 paths and changes
+17 without removals, for 543,319 total. RI rechecks 116
+pins with zero scratch. Original gap paths and digests remain.
+Q121 owns producer-wide custody beyond /124, and original
+recovery stays with the custodians.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-132.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-132.json)
+
+<a id="ri-full-closure-p12-installed-modeled-amend-business-ack-132"></a>
+**Phase 12 /132 installed reader and modeled amendment ingress.**
+Steps 56–57 qualify `c386fd1416c4` on Q121 `130087e`.
+All 281 source and installed cases pass in each of three roles.
+The 34 wheel pairs preserve the prior ingress and check revision,
+effect and receipt, legacy defaults and predecessor capability
+refusal. The Q121 fixture digest changes for two other test
+functions and the RI roster is preserved. The stopped fixture
+lineage attempt and the exact clean rerun are retained.
+The adopted matrix still records 102 bare expiry-component
+findings. Cleanup rechecks 171 file pins with zero scratch.
+Final acceptance and producer adoption remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-amend-business-ack-132.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-amend-business-ack-132.json)
+
+<a id="ri-full-closure-p12-oma-risk-lifecycle-cost-readback-132"></a>
+**Phases 9 and 12 OMA native, lifecycle and cost readback.** Steps
+42, 44 and 57 verify OMA `e1842fa` and 195 retained pins.
+Eighteen Rust cases, two exact wallet mutations, three callback
+recovery roles and the seeded native checkpoint retain their
+scoped outcomes. Bounded Mode 1/4/5 output and work match, while
+separate measured cold-start, repeat and setup costs retain the
+representative performance gate. Portable WFO and independent
+review stay open. The audit leaves zero scratch and new executions.
+[Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-risk-lifecycle-cost-readback-132.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-risk-lifecycle-cost-readback-132.json)
+
+<a id="ri-full-closure-p12-review-register-132-modeled-amend-business-ack"></a>
+**Phase 12 /132 delivery register.** Step 58 verifies 216 guide
+requirements, 257 receipts and 2,284 literal assertions. The reader
+and native ingress candidate is `c386fd1416c4`.
+The 210 scoped and six unestablished dispositions are preserved,
+including the /127-only raw opening closure.
+
+The expanded pairing matrix records 102 bare expiry-component
+authority findings on adopted wheels. The OMA guard proof remains
+scoped and pending producer adoption. The OMA rollback, native lifecycle and bounded
+WFO readbacks retain their approved tuple and limits. Original gaps, owner-wide custody after /124,
+historical source profile, ten RI-F bindings and 29 signoffs stay open.
+Independent looks remain at zero.
+
+**Parallel successor review.** At Q121 `130087e` and OMA `2ac36e0`,
+the nine committed Q121–OMA source hunks remain. Q121's pending
+modeled physical receipts add one overlap at `policy_identity` in
+`rust/native_event/src/feedback_financial/stream.rs`, where OMA binds
+feedback delivery. Q121 owns the physical receipt clock and audit
+identity. OMA owns the delivery modes. A successor composition needs
+owner review and current and legacy-root controls with both flags,
+prepared append and restore, and RI cutoff readback.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-132-modeled-amend-business-ack.json)
+
+<a id="ri-full-closure-p12-oma-minute-and-comparator-readback-132"></a>
+**Phases 7 and 12 OMA minute and comparator readback.** Steps 34,
+56–57 reverify the prepared minute inputs and all three consumer
+roles on OMA `e1842fa`. Zero-volume and mark availability
+retain their exact outcomes. Grid mutation refuses before advancement,
+unchanged-grid append preserves the V2 chain, and fixed-fact V2
+readback remains explicitly unavailable. The independent arithmetic
+matches the two QuantBT-side IOC fills and 999.964 USDT terminal NAV.
+The end-to-end parent-signal route, INT-09, full BAR1M and comparator
+authority remain open with their owners. RI rechecks 137 pins with
+zero scratch or new executions.
+[Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-minute-and-comparator-readback-132.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-minute-and-comparator-readback-132.json)
+
+<a id="ri-full-closure-p12-review-register-132-oma-minute-comparator"></a>
+**Phase 12 /132 minute and comparator review overlay.** Step 58
+verifies 216 guide rows, 258 receipts and 2,306 literal assertions.
+The installed RI tuple remains `c386fd1416c4`. The OMA
+readback adds scoped evidence for source binding, watermark and
+pilot linkage. INT-09 keeps its unestablished status and all six
+unestablished rows remain unchanged. The comparator operation,
+full BAR1M and final release signoffs retain their owner gates.
+Independent looks remain at zero.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-132-oma-minute-comparator.json)
+
+<a id="ri-full-closure-p12-oma-cash-cutoff-and-expiry-readback-132"></a>
+**Phases 5 and 12 OMA cash and expiry readback.** Steps 21, 24
+and 56–57 verify the signed native audit pages and completion
+population across five cutoffs and two controls on `e1842fa`.
+Both packages remain members. The second physical close at 21
+gains a completed cash result at receipt 24. Both RI readers retain
+typed refusal. Each exact OMA role refuses 48 invalid expiry inputs
+before native load. Q121 adoption, typed cash ingress, wider originals
+and independent review stay open. RI rechecks 70 pins and leaves
+zero scratch and no new execution.
+[Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-cash-cutoff-and-expiry-readback-132.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-cash-cutoff-and-expiry-readback-132.json)
+
+<a id="ri-full-closure-p01-handoff-modeled-physical-action-receipts-133"></a>
+**Phase 1 /133 modeled physical action receipt handoff.** Steps
+4–5 authenticate `17e224f` and its 132-item owner seal. The
+597-case roster includes all 472 predecessor cases and 125 focused
+cases. Exact cold controls preserve the fill and amendment receipt
+frontiers, two completed actions and the foreign cash obligations.
+Eight archives and 128 file digests are reverified with zero
+scratch. Q121 owns the modeled linear physical producer.
+OMA feedback delivery remains a shared policy-identity overlap.
+The native cash-spot reader authority remains open.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-physical-action-receipts-133.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-physical-action-receipts-133.json)
+
+<a id="ri-full-closure-p02-custody-retained-projection-133"></a>
+**Phase 2 /133 retained custody projection.** Steps 9–10 reverify
+543,319 paths. The owner seal adds 113 paths and changes
+20 without removals, for 543,432 total. RI rechecks 130
+pins with zero scratch. Original gap paths and digests remain.
+Q121 owns producer-wide custody beyond /124, and original
+recovery stays with the custodians.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-133.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-133.json)
+
+<a id="ri-full-closure-p12-installed-modeled-physical-action-receipts-133"></a>
+**Phase 12 /133 installed reader and modeled physical receipt ingress.**
+Steps 56–57 qualify `bbbbaafbd287` on Q121 `17e224f`.
+All 281 cases and 50 fixture digests hold across source and both wheel
+roles. Thirty-six core/native pairs retain prior ingress. /133 accepts
+the modeled receipt opt-in and /132 refuses the new capability.
+Ordinary requests retain parity and unauthorized owner and scope
+choices refuse before dispatch. The adopted matrix keeps 108
+bare expiry-component findings. The OMA cash and pre-native guard
+readback retains its own approved tuple and open owner gates.
+Cleanup rechecks 176 pins with zero scratch.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-physical-action-receipts-133.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-physical-action-receipts-133.json)
+
+<a id="quantbt-parallel-oma-handoff-133"></a>
+**Three-worktree handoff /133.** Cross-check Q121 `17e224f`,
+RI `cbc4eee` and OMA `87d2c52` against their actual worktrees, commit
+messages and guide mappings. Q121 /133 is the proposed producer base
+for an independent upgrade, subject to maintainer approval. The same
+OMA V1.2 Document ID continues in its existing worktree after owner
+handoff. OMA-09–11 retain /112. OMA-12 retains its exact /122 and RI
+pins until a successor is approved.
+
+The Q121 and RI plan and ledger text combine cleanly. The Q121 and OMA
+source preview has ten conflicting hunks in eight files, including
+`policy_identity`. Working modeled FX and cash also overlap across
+symbols. Q121 owns wire, receipt, restore and accounting. OMA owns
+opt-in policy and acceptance oracles. RI and Metrics own the cutoff and
+readback checks. Keep the producer-first order, and rerun affected
+source, native, installed and consumer tests on one approved tuple.
+The RI and OMA plan-append and guide-attribute overlaps have a verified
+read-only composition. [Worktree snapshot, conflict map and OMA prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
+<a id="ri-full-closure-p12-review-register-133-modeled-physical-action-receipts"></a>
+**Phase 12 /133 delivery register.** Step 58 verifies 216 guide
+requirements, 262 receipts and 2,388 literal assertions. The scoped
+reader and ingress candidate is `bbbbaafbd287`. Four
+receipt bindings carry Q121 native cutoff and retention, both wheel
+roles and the separate OMA cash proof. All 210 scoped and six
+unestablished dispositions hold, including the /127-only opening
+closure. The accrued Q121 custody view has 543,432 paths.
+
+The adopted wheels retain 108 bare expiry-component authority
+findings. The separate OMA guard refuses 48 cases per role before
+native import. Its cash-spot report registers both package members
+and closes the second only at receipt 24. Q121 owns guard adoption.
+OMA, Metrics and RI own the typed cash reader decision under the exact
+original result and manifest. Original gaps, broader FX/profile scope,
+ten RI-F bindings and all 29 signoffs remain open. Independent looks
+remain at zero. The OMA minute partial witness leaves INT-09 open.
+
+**Successor checkpoint.** Q121 /134 and OMA fixed reactive WFO are
+published successors with separate evidence scopes. Review /134 FX
+admission and actual conversion receipts against the /133 reader
+and evaluate OMA fixed replay evidence on its original /122 tuple.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-133-modeled-physical-action-receipts.json)
+
+<a id="ri-full-closure-p01-handoff-modeled-action-fx-conversion-134"></a>
+**Phase 1 /134 modeled action spot FX handoff.** Steps 4–5
+authenticate `a081c8a` and a 100-entry owner seal. The installed
+roster has 626 passing cases, including all 597 from /133.
+Audit of the four cold restores confirms original receipt
+clocks 23 and 28, signed −183 and −192 by fee profile and zero
+repeated fills. The exact native wheel and 569 Rust files carry
+/133 evidence. Q121 owns spot FX receipt and booking. OMA owns
+the separate native cash-spot scope and RI/Metrics its readback.
+RI rehashes 100 pins with zero scratch.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-action-fx-conversion-134.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-action-fx-conversion-134.json)
+
+<a id="ri-full-closure-p12-oma-fixed-reactive-cost-readback-134"></a>
+**Phase 9/12 OMA fixed public reactive WFO readback.** Steps 43–44
+and 56–57 authenticate OMA `2f036cd` on its
+existing /122 composition. Six public routes, four installed
+processes and 48 fresh/reused stage references reconcile exact
+outputs, counters and fold/account clocks. Mode 5 is full-sample
+calibration. The Mode 4 batch first and prepared-repeat process
+CPU medians reproduce from raw clocks. OMA and Endpoint/WFO own
+representative matched cost and the fine route. RI owns consumer
+scope. Full performance, portable WFO, original policy and
+independent review stay open. Cleanup rehashes 95 pins with zero
+scratch. The earlier OMA and RI harness failures are retained.
+[Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-fixed-reactive-cost-readback-134.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-fixed-reactive-cost-readback-134.json)
+
+<a id="ri-full-closure-p02-custody-retained-projection-134"></a>
+**Phase 2 /134 retained custody projection.** Steps 9–10 reverify
+543,432 paths. The owner seal adds 88 paths and changes
+13 without removals, for 543,520 total. RI rechecks 106
+pins with zero scratch. Original gap paths and digests remain.
+Q121 owns producer-wide custody beyond /124, and original
+recovery stays with the custodians.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-134.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-134.json)
+
+<a id="ri-full-closure-p12-oma-installed-archive-readback-134"></a>
+**Phase 10/12 OMA installed predecessor APF archive readback.**
+Steps 46–47 and 56–57 verify OMA `f8f4459` and
+eight original archive, plan and report files from the exact /112
+predecessor. The source example bytes, both installed candidate roles,
+API metrics and CLI exports hold. A 50 USD deposit leaves 10% TWR
+and 65% physical-funds growth. The earlier cutoff reads zero tables.
+The original APF schema refusal and ten Quick output hashes are
+verified. OMA, APF and RI own compatibility for other versions.
+Native cash authority and independent review remain open. The
+lane rechecks 111 pins with zero scratch and preserves failed logs.
+[Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-installed-archive-readback-134.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-installed-archive-readback-134.json)
+
+<a id="ri-full-closure-p12-installed-modeled-action-fx-conversion-134"></a>
+**Phase 12 /134 installed reader and modeled spot FX ingress.**
+Steps 56–57 qualify `5f0384eb8e11` on Q121 `a081c8a`.
+All 281 reader cases and 50 fixture digests hold across three roles.
+Thirty-six pairs reproduce the /133 ingress. Mixed-asset requests
+add 48 accepted, 48 missing-capability and eight scope refusals
+before account dispatch. Q121 still owns the 108 bare
+expiry-component findings. OMA retains independent evidence scopes.
+Cleanup rechecks 180 file pins and has zero scratch.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-action-fx-conversion-134.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-action-fx-conversion-134.json)
+
+<a id="ri-full-closure-p12-oma-installed-sdk-readback-134"></a>
+**Phase 10/12 OMA installed legacy SDK readback.** Steps 46–47
+and 56–57 verify `10b28fa` on the exact
+predecessor and both candidate wheels. Fifty live signatures, 571
+ordered exports and nine selected imports agree. Each role retains
+16 equivalent calls across two sizing routes, default and funded
+controls and four API forms. Native import, lower-bar reads and
+network work remain zero. Check 73 pins with zero scratch. Broader
+endpoint and independent review gates remain.
+[Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-installed-sdk-readback-134.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-installed-sdk-readback-134.json)
+
+<a id="ri-full-closure-p12-review-register-134-modeled-action-fx-conversion"></a>
+**Phase 12 /134 delivery register.** Step 58 verifies 216 guide
+requirements, 268 receipts and 2,477 literal assertions. The scoped
+installed reader and ingress candidate is `5f0384eb8e11`.
+Six added bindings retain Q121 native spot FX and original
+receipt/restore, the 543,520-path custody projection, the
+two installed RI wheels and OMA's separate scoped reactive,
+APF archive and legacy SDK proofs. All 210 scoped and six
+unestablished dispositions, including INT-09, retain their prior
+status. The /127 opening closure retains its exact scope.
+
+The adopted wheels retain 108 bare expiry-component findings.
+The original and profile gates, ten RI-F bindings and 29 signoffs
+remain open. Independent looks remain at zero. Q121 owns guard and
+FX admission, OMA and Endpoint/WFO own representative matched
+routes, and RI/APF owns typed cutoff and output readback.
+
+**Parallel checkpoint /134.** Q121 `a081c8a` owns the sealed
+producer used for this candidate. RI `95a342e` records its signed
+ingress scope. At OMA `0e496de`, ten committed Q121–OMA source hunks
+remain across eight paths. Q121's working modeled terminal import
+crosses transport, policy identity and action authority. Keep the
+Q121 producer-first order and rerun affected runtime on an approved
+combined tuple. The working successor and the newly published OMA
+inherited-registration matrix retain their own review scopes.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-134-modeled-action-fx-conversion.json) ·
+[Parallel handoff and OMA prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
+<a id="ri-full-closure-p12-oma-inherited-regression-readback-134"></a>
+**Phase 12 OMA inherited regression and guide readback.** Steps
+56–58 authenticate `0e496de` on the separate
+OMA /122 candidate. Resolve all 188 rows to exact guide lines and
+22 linked claims to 50 named nodes, each passing on source and
+both installed roles. The 159-case roster covers 11 modules.
+All ten owner groups retain their explicit open gates. The
+100 new dispositions include 22 authority gaps and five closing
+tests. RI rechecks 60 pins with zero scratch or new executions.
+[Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-inherited-regression-readback-134.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-inherited-regression-readback-134.json)
+
+<a id="ri-full-closure-p12-oma-joined-hedge-readback-134"></a>
+**Phase 5/12 OMA joined modeled hedge readback.** Steps 21, 24
+and 56–58 authenticate `e9a9db8` on the
+separate OMA /122 candidate. From 26 exact cases per role, the
+same-account fees, hedge and funding reconcile to actual and
+client-known lots. At 23, funding is booked for the 20,000-lot
+entitlement while 25,000 hedge lots have actually filled. Cancel
+takes effect at 24 and is received at 26, when the replacement
+can be accepted. RI rehashes 57 pins with zero scratch. Treat
+the joined case as V12-63 synthetic evidence and keep original
+account/observer, native grid, durable continuation and venue
+authority under their named owners.
+[Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-joined-hedge-readback-134.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-joined-hedge-readback-134.json)
+
+<a id="ri-full-closure-p01-handoff-modeled-terminal-owner-receipts-135"></a>
+**Phase 1 /135 modeled terminal receipt handoff.** Steps 4–5
+authenticate `01851b6` and the 161-item owner seal. All 626 prior
+installed cases carry into the 638-case roster. Receipt-only detachment
+retains original booked cash, client frontiers and outcome across four
+archived restores with zero repeated fills. Both FX fee currencies
+hold their exact balances and the prior native refuses the new opt-in.
+RI rechecks 147 retained pins with zero scratch. Q121 owns modeled
+terminal authority, OMA the feedback profile and RI the cutoff readback.
+[Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-terminal-owner-receipts-135.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-terminal-owner-receipts-135.json)
+
+<a id="ri-full-closure-p02-custody-retained-projection-135"></a>
+**Phase 2 /135 retained custody projection.** Steps 9–10 reverify
+543,520 paths. The owner seal adds 137 paths and changes
+25 without removals, for 543,657 total. RI rechecks 156
+pins with zero scratch. Original gap paths and digests remain.
+Q121 owns producer-wide custody beyond /124, and original
+recovery stays with the custodians.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-135.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-135.json)
+
+<a id="ri-full-closure-p06-q121-reactive-capture-lineage-readback-135"></a>
+**Phase 6 Q121 captured Mode 4 source-to-native lineage.** Steps
+26, 29 and 30 audit the existing Q121 publication `ee857de`.
+Of six fixed public calls and 96 transport completions, the three
+capture-on calls expose 48 source spans and 72 physical participant
+links through exact request fingerprints. These carry 60 completed
+and 12 failed participants. The 48 cache hits reference source tasks
+and incur no new account start. Scalar IS retains 12 trial labels.
+The common-bank effective schema, objective and terminal verdict
+join remains with WFO/RI-06. Full-horizon registered policy and
+label maturity remain open. Cleanup rechecks 331 pins with zero
+scratch or new executions.
+[Capture lineage report](../docs/upgrades/ri/ri-full-closure-p06-q121-reactive-capture-lineage-readback-135.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p06-q121-reactive-capture-lineage-readback-135.json)
+
+<a id="ri-full-closure-p12-oma-joined-hedge-cold-readback-135"></a>
+**Phase 5/12 OMA cold hedge and client receipt readback.** Steps
+21, 24 and 56–58 verify OMA `62c44d8` on its
+approved tuple. Four restored cases per role preserve three
+inherited fills and one replacement fill. Funding and cancellation
+share receipt clock 26 and keep distinct report IDs. Client-known
+quote changes once by 20,000. The matched same-owner scope retains
+exact replay. Absolute cross-route terminal ordinals differ for
+three orders and relative order agrees. Distinct-owner and venue
+scope, original RI-05 evidence and independent review stay open.
+RI rechecks 119 pins with zero scratch and no new executions.
+[Readback report](../docs/upgrades/ri/ri-full-closure-p12-oma-joined-hedge-cold-readback-135.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-joined-hedge-cold-readback-135.json)
+
+<a id="ri-full-closure-p12-installed-modeled-terminal-owner-receipts-135"></a>
+**Phase 12 /135 installed reader and modeled terminal owner ingress.**
+Steps 56–57 qualify `60efc360fb41` on Q121 `01851b6`.
+All 281 reader cases and 50 fixture digests hold on source and both
+wheel roles. Thirty-eight pairs carry prior ingress. Terminal owner
+requests add 48 accepted, 48 missing-capability and 16 scope
+refusals before dispatch. The 114 bare expiry-component
+findings stay with Q121. OMA same-owner restore and RI-06 capture
+scope keep their exact separate claims. Cleanup verifies 187
+file pins and leaves zero scratch.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-terminal-owner-receipts-135.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-terminal-owner-receipts-135.json)
+
+<a id="ri-full-closure-p12-review-register-135-modeled-terminal-owner-receipts"></a>
+**Phase 12 /135 delivery register.** Step 58 checks 216 guide
+requirements, 275 receipts and 2,583 literal assertions. Scoped
+installed ingress is `60efc360fb41` on /135. Seven
+bindings retain the Q121 owner transfer, custody, installed ingress,
+fixed Mode 4 capture-to-native results, OMA inherited regressions
+and joined hedge before and after restore. Keep all 210 scoped
+and six unestablished dispositions, including INT-09 and V11-16.
+
+The adopted wheels have 114 bare expiry-component findings. RI
+custody projects 543,657 paths. Producer-wide custody and the
+original account/observer gate remain with their owners. The
+fixed reactive archive verifies 72 participant joins through
+request fingerprint and native return. WFO still owns canonical trial,
+effective-parameter and objective identity and full policy evidence.
+OMA's separate same-owner restore keeps exact signed cutoffs and the
+one-shot ordinal differences. Distinct-owner OMA adoption, release,
+29 signoffs and ten RI-F bindings stay open. Independent looks are zero.
+
+**Parallel checkpoint /135.** Q121 `01851b6` owns the receipt-only
+handoff and the in-flight working-order successor. OMA owns package,
+definition and feedback semantics. RI owns cutoff and archive
+readback. The Git preview records ten committed Q121–OMA source
+conflict hunks across eight files, with transport, policy identity
+and order-state contracts crossing both branches. An approved combined
+tuple must verify terminal and working orders, fee currency,
+checkpoint and cutoff checks in producer-first order.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-135-modeled-terminal-owner-receipts.json) ·
+[Parallel handoff and OMA prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
+<a id="ri-full-closure-p12-review-register-135-phase1-controls"></a>
+**Phase 12 /135 local requirement reconciliation.** Step 58 adds
+the exact Phase 1 binding, A01 fee evidence and modeled OMA rule
+receipt. The register binds 216 guide requirements, 278 receipts
+and 2,623 literal assertions. The 12 current archived regression
+controls preserve the 281-case role roster plus four targeted
+cases. A01 retains the scoped alias and native fee results with
+the original prepared-route witness open. The rule revision
+preserves the earlier cutoff and stays on OMA's separate tuple.
+The 210 scoped and six unestablished dispositions are unchanged.
+All 29 signoffs, ten RI-F bindings and the unapproved delivery
+steps remain open. Zero independent looks. Cleanup reverified
+447 paths with no scratch.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-135-phase1-controls.json) ·
+[Prior /135 register](../docs/upgrades/ri/ri-full-closure-p12-review-register-135-modeled-terminal-owner-receipts.json)
+
+<a id="ri-full-closure-p01-handoff-modeled-working-orders-136"></a>
+**Phase 1 /136 modeled working-order handoff.** Steps 1–5 verify
+Q121 `b6454b9` on exact /135. The 226-entry seal covers ordinary
+modeled spot/linear working orders, hold and matcher residual,
+amend/cancel clocks and ordered client receipts. Six focused cases,
+647 installed cases and four cold restores are sealed. The
+predecessor native wheel refuses the new capability. `48eab26`
+adds regression tooling on the same financial source. Q121 owns
+producer and checkpoint authority. OMA owns its policy controls.
+RI owns the next custody and installed checks. The shared plan
+preview stays clean. RI rehashes 207 inputs with zero scratch.
+[Owner verification](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-working-orders-136.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-working-orders-136.json)
+
+<a id="ri-full-closure-p02-custody-retained-projection-136"></a>
+**Phase 2 /136 retained custody projection.** Steps 9–10 verify
+543,657 preceding paths, 196 additions and 31 changed paths in the
+producer seal, plus three changes in the tooling bridge. The index
+has 543,853 paths and zero removals. All 15,991 inherited gaps keep
+their expected hashes and custodian dispositions. RI rehashes 215
+paths and leaves zero scratch. Owner-wide custody remains with Q121.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-136.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-136.json)
+
+<a id="ri-full-closure-p12-installed-modeled-working-orders-136"></a>
+**Phase 12 /136 installed reader and modeled working-owner ingress.**
+Steps 56–57 qualify `a7b995c02149` on Q121 `b6454b9`.
+The 285-case source and two-wheel rosters share 53 fixture digests.
+Forty pairs preserve inherited ingress and add 48 admitted
+working requests, 48 predecessor refusals and 20 scope refusals
+before dispatch. The 120 bare expiry-component findings stay open,
+including 12 on the two nearest native generations. Q121 owns
+expiry guard adoption. The exact OMA tuple retains its own scope.
+Cleanup rehashes 182 inputs and leaves no scratch.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-working-orders-136.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-working-orders-136.json)
+
+<a id="ri-full-closure-p12-review-register-136-modeled-working-orders"></a>
+**Phase 12 /136 delivery register.** Step 58 binds the working-order
+producer, custody projection and exact installed consumer. The guide
+matrix contains 216 requirements, 281 receipts and 2,661 literal
+assertions. The binding rechecks all 47 definitions on the exact
+/136 source and core wheel. The installed tuple:
+`a7b995c02149`, 285 cases per role, 40 core/native
+pairs and 120 bare expiry findings. The tooling bridge preserves
+the producer source. Custody projects 543,853 paths.
+
+The 210 scoped and six unestablished rows retain their status.
+All 29 signoffs and ten RI-F bindings remain open. The original
+evidence owners and separate execution and delivery approvals stay
+in the plan. Zero independent looks. Cleanup rechecked 414 paths.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-136-modeled-working-orders.json) ·
+[Prior /135 register](../docs/upgrades/ri/ri-full-closure-p12-review-register-135-phase1-controls.json)
+
+<a id="ri-full-closure-p09-dossier-report-stream-137"></a>
+**Phase 9 dossier Markdown verification.** Steps 41 and 45 and
+Phase 10 step 46 stream the digest for the committed Markdown
+member, keeping its byte debit and exact validation. The 20 MiB
+fixture retains identical dossier and manifest hashes. Median peak
+RSS falls by 34,612 KiB and 60 source tests pass. Q121 /137 and
+OMA `a00cc82` have no competing edits in the reader and its test.
+RI owns the installed rerun. Receipt, limit, interruption and
+cleanup evidence is preserved, with no lane scratch.
+[Source report](../docs/upgrades/ri/ri-full-closure-p09-dossier-report-stream-137.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-dossier-report-stream-137.json)
+
+<a id="ri-full-closure-p01-handoff-modeled-placement-137"></a>
+**Phase 1 /137 modeled dispatched placement handoff.** Steps 1–5
+verify Q121 `fb8e8ba` after `48eab26`. The 71-entry seal has
+two changed Rust paths, a new native ELF and exact /136 core
+artifacts. The owner records 31 focused cases, 655 installed
+cases and four cold restores. RI authenticates all four literal
+checkpoint digests. The accepted partial IOC books one lot
+before the distinct client receipt. The rejection retains cash
+without a fill. Q121 owns placement and restore. RI owns the
+consumer and custody reruns. The shared plan preview stays
+clean, with 74 rehashed inputs and zero scratch.
+[Owner verification](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-placement-137.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-placement-137.json)
+
+<a id="ri-full-closure-p02-custody-retained-projection-137"></a>
+**Phase 2 /137 retained custody projection.** Steps 9–10 reproduce
+the 543,853-path predecessor and verify 62 additions and ten updates,
+giving 543,915 paths. All 15,991 historical gaps keep their digests.
+The corrected receipt reads the exact 285-case predecessor roster.
+RI rehashes 83 inputs with zero scratch and owns the installed rerun.
+Q121 retains the producer-wide seal gate and archive custodians own
+the original gaps. OMA retains its pinned tuple.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-137.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-137.json)
+
+<a id="ri-full-closure-p12-installed-modeled-placement-137"></a>
+**Phase 12 /137 installed reader and placement ingress.** Steps
+56–57 qualify `7133be9e321d` on Q121 `fb8e8ba`. Source and both
+offline wheels pass 285 cases each with 53 fixtures. The wheel bytes
+match. Forty-two native pairs preserve inherited pre-dispatch outcomes,
+including 96 working admissions, 48 capability refusals and 30 scope
+refusals. The 126 bare expiry-component findings include 12 on the
+two nearest generations. Q121 owns guard adoption and native placement.
+RI owns reader and ingress reruns. OMA keeps its independent tuple.
+Cleanup rehashes 188 paths, reclaims 1,861,746,688 isolated tmpfs bytes
+and leaves zero scratch. All release and holdout gates remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-placement-137.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-placement-137.json)
+
+<a id="ri-full-closure-p12-review-register-137-modeled-placement"></a>
+**Phase 12 /137 delivery register.** Step 58 binds /137 placement,
+custody, dossier streaming and exact installed ingress. The 216 guide
+rows have 285 receipts and 2,708 exact assertions. The 29 guide modules
+and 47 definitions preserve /136 source and wheel identities. Three
+reader symbols bind the phase 9 streaming change. The 210 scoped and
+six unestablished rows retain their dispositions. All 29 signoffs and
+ten RI-F bindings remain open. Zero independent looks. Cleanup rehashes
+307 paths and leaves no scratch. Q121 `/138` `fac95c0` was recorded at
+review as the next producer checkpoint. The scoped RI tuple is /137.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-137-modeled-placement.json) ·
+[Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
+
+<a id="ri-full-closure-p04-ordered-physical-depth-numeric-mode-137"></a>
+**Phase 4 shared ordered drawdown debt.** The existing deficit fixture
+returns `NUMERIC_OVERFLOW` for physical drawdown with standard NumPy
+policy. Setting `over="raise"` aborts the public Quick read at
+`scan_ordered_mark_depth`. The ordinary 20% depth control is unchanged.
+Q121 owns shared reducer coordination and RI owns readback, including
+the finite terminal NAV and the typed unavailable metric. Source proof
+is complete with zero scratch. Correction and affected installed reruns
+are open.
+[Numeric policy report](../docs/upgrades/ri/ri-full-closure-p04-ordered-physical-depth-numeric-mode-137.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p04-ordered-physical-depth-numeric-mode-137.json)
+
+<a id="ri-full-closure-p04-physical-depth-policy-fix-138"></a>
+**Phase 4 physical drawdown numeric-policy exit.** Steps 17–20
+qualify the RI/APF physical metric in strict and warning modes using
+the existing Q121 reducer. The three extreme cases retain terminal NAV
+and typed overflow or rounded finite depth. Four reports match prior
+Quick and canonical panel digests. The stale exact serializer roster
+reproduces on `990fdfe`; the corrected literal keys pass on that
+source and within all 94 affected cases. Cleanup keeps prior failures,
+rehashes 29 files and leaves zero scratch. Q121 owns the shared
+reducer and RI owns the consumer. No competing source changes exist
+at Q121 `fac95c0` and OMA `e91b131`. Offline package proof follows.
+[Source report](../docs/upgrades/ri/ri-full-closure-p04-physical-depth-policy-fix-138.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p04-physical-depth-policy-fix-138.json)
+
+<a id="ri-full-closure-p01-handoff-native-pending-arrival-138"></a>
+**Phase 1 /138 pending exchange arrival handoff.** Steps 1–5 verify
+Q121 `fac95c0` on /137 `fb8e8ba`. The 89-entry seal has three changed
+Rust paths and unchanged core artifacts. The producer has 663 installed
+cases, two new cold restores and four compatible /137 restores. RI
+authenticates both opaque checkpoint digests and the retained refusal
+for future predeclared inputs. Q121 owns arrival scheduling, transport
+and actual economics. RI owns consumer admission and custody. OMA keeps
+its pin. Q121's in-flight `scheduling.rs` needs cross-owner validation
+on integration. The shared Q121/RI plan preview is clean. RI rehashes
+90 inputs with zero scratch and no new executions or looks.
+[Owner verification](../docs/upgrades/ri/ri-full-closure-p01-handoff-native-pending-arrival-138.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-native-pending-arrival-138.json)
+
+<a id="ri-full-closure-p02-custody-retained-projection-138"></a>
+**Phase 2 /138 retained custody projection.** Steps 9–10 preserve
+543,915 preceding paths and verify 79 additions and 11 updates with
+zero removals. The index contains 543,994 paths. All 15,991 inherited
+gap digests match. RI rehashes 101 inputs and leaves zero scratch.
+Q121 retains the producer-wide seal gate and original custodians own
+gap dispositions. RI proceeds to installed qualification on /138.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-138.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-138.json)
+
+<a id="ri-full-closure-p12-installed-native-pending-arrival-138"></a>
+**Phase 12 /138 installed pending-arrival ingress.** Steps 56–57 qualify
+`c71a138e5adf` on Q121 `fac95c0`. All 833 Python and packaging inputs,
+831 wheel members and 53 reader fixtures match /137. The unchanged
+285-case reader rosters are carried in all three roles. Both sealed
+core wheels run fresh with the /138 ELF. The 42 prior dispositions
+retain exact input proofs. The 44-pair matrix records 132 bare expiry
+findings, including 12 on /138 and its predecessor. Q121 owns the
+producer authority gate, RI the consumer rerun. Cleanup rehashes 102
+inputs and reclaims 89,276,416 tmpfs bytes with zero scratch.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-native-pending-arrival-138.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-native-pending-arrival-138.json)
+
+<a id="ri-full-closure-p12-review-register-138-native-pending-arrival"></a>
+**Phase 12 /138 delivery register.** Step 58 binds the pending arrivals,
+custody, current installed tuple and ordered-drawdown defect to 216
+guide rows, 289 evidence entries and 2,760 checked assertions. Exact
+module, definition and dossier-reader bindings match /137. All 210
+scoped and six unestablished rows retain their verdicts. Q121 and RI
+retain the strict numeric-policy and expiry authority actions. All 29
+signoffs and ten RI-F bindings remain open, with zero looks. Cleanup
+rehashes 222 paths and leaves zero scratch. Q121 `fac95c0` and OMA
+`e91b131` are the parallel checkpoints for this review.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-138-native-pending-arrival.json) ·
+[Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
+
+<a id="ri-full-closure-p12-installed-physical-depth-policy-138"></a>
+**Phase 12 /138 installed physical drawdown policy.** Steps 56–57
+qualify `954536f02c93` with one changed APF core module and the
+same Q121 `/138` producer. The exact offline wheels match bytes.
+Source and both installed roles each pass 287 cases, including the
+three strict-mode funding controls and two serializer controls.
+Four current and predecessor native pairings preserve all prior
+dispositions and 12 expiry authority omissions. Q121 owns expiry
+adoption and RI owns the consumer. Cleanup rehashes 73 inputs,
+reclaims 298,184,704 tmpfs bytes and leaves zero scratch.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-physical-depth-policy-138.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-physical-depth-policy-138.json)
+
+<a id="ri-full-closure-p12-review-register-138-physical-depth-policy"></a>
+**Phase 12 /138 physical drawdown delivery register.** Step 58 binds
+the corrected APF adapter and current wheels to 216 guide rows, 291
+evidence entries and 2,782 exact assertions. The producer reducer
+and consumer policy have distinct source bindings. The strict-mode
+physical drawdown debt is corrected in its reader scope, with 94
+source cases and 287 per composed role. The 210 scoped and six
+unestablished rows retain their dispositions. Four fresh native
+pairs reproduce 12 authority omissions from the earlier full matrix.
+Q121 owns expiry adoption. All 29 signoffs and ten RI-F bindings
+remain open with zero looks. Cleanup rehashes 94 paths and leaves
+zero scratch. Q121 `fac95c0` and OMA `e91b131` retain their own pins.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-138-physical-depth-policy.json) ·
+[Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
+
+<a id="ri-full-closure-p01-handoff-native-predeclared-submissions-139"></a>
+**Phase 1 /139 predeclared submissions handoff.** Steps 1–5 verify
+Q121 `2d4b436` on /138. The 136-entry seal binds two Python and six
+Rust changes, new core and native, 677 installed cases, two fresh
+cold packets, two compatible /138 restores and six retained intermediate
+failures. RI verifies the two opaque literals, original client times and
+the signed settlement summaries. Q121 owns scheduler, pending submission
+and receipt authority. RI owns custody and offline qualification. Plan
+hunks are disjoint. OMA keeps its pins and shared transport tests. RI
+rehashes 129 inputs with zero scratch, executions or independent looks.
+[Owner verification](../docs/upgrades/ri/ri-full-closure-p01-handoff-native-predeclared-submissions-139.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-native-predeclared-submissions-139.json)
+
+<a id="ri-full-closure-p02-custody-retained-projection-139"></a>
+**Phase 2 /139 retained custody projection.** Steps 9–10 verify
+the 543,994-path predecessor and 121 additions and 16 updates with
+no removals. The new index has 544,115 paths. The 15,991 inherited
+gap digests match. RI rehashes 144 inputs and retires with zero
+scratch, payload reads or independent looks. Q121 owns the wider
+seal and the original custodians own the gap dispositions.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-139.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-139.json)
+
+<a id="ri-full-closure-p12-installed-native-predeclared-submissions-139"></a>
+**Phase 12 /139 installed predeclared submissions.** Steps 56–57
+qualify `cb5a5ead2233` on Q121 `2d4b436`, with two replaced Python
+members, six Rust paths and byte-identical offline core wheels.
+Each of the three reader roles passes 287 cases with 55 fixtures.
+Four current and predecessor native pairs preserve admissions and
+the 12 expiry authority omissions. Trusted synthetic action states
+with four, five and six fields validate the same identity. The
+predeclared ID scope refusal passes before dispatch. Q121 owns
+receipt and expiry authority. RI owns consumer verification. OMA
+retains its pinned tuple. Cleanup rehashes 72 inputs and reclaims
+298,508,288 tmpfs bytes with zero scratch or RI-F looks.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-native-predeclared-submissions-139.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-native-predeclared-submissions-139.json)
+
+<a id="ri-full-closure-p12-review-register-139-native-predeclared-submissions"></a>
+**Phase 12 /139 delivery register.** Step 58 binds owner, custody and
+installed evidence to 216 guide rows, 294 evidence entries and 2,820
+exact assertions. Four producer symbols bind the current Python
+submission and historical state contracts. All 287 reader cases and
+the scoped drawdown correction carry through the current tuple. The
+210 scoped and six unestablished rows retain their verdicts. The four
+current and preceding pairs retain 12 expiry omissions for Q121.
+All 29 final signoffs and ten RI-F bindings remain open, with zero
+looks. Cleanup rehashes 230 paths and leaves zero scratch. OMA stays
+at its independent pinned tuple.
+[Current machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-139-native-predeclared-submissions.json) ·
+[Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
+
+**Phase 1 parallel handoff refresh.** Compared commit messages, working
+diffs, detailed guides and unified plans at Q121 `/137` `fb8e8ba`, RI
+`7bc2420` and OMA `0431672`. Q121 and RI have zero textual conflicts.
+Q121 and OMA have ten source conflict hunks across eight files. RI and
+OMA overlap in the plan and `.gitattributes`. An in-memory section preview
+preserves all 427 unique explicit plan anchors. The handoff records shared
+symbols, conflict resolution order and affected tests. Existing OMA scope
+resumes under its branch and its separately pinned candidate `e1842fa`.
+A distinct producer-based upgrade may propose `/137` with owner approval.
+[Parallel handoff and session prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
+<a id="ri-parallel-oma-handoff-139"></a>
+**Phase 1 worktree and OMA session handoff on /139 (1 December 2026 UTC).**
+Compared commit messages, committed plans, working changes and guide
+bindings at Q121 `2d4b436`, RI `b386b8d` and OMA `e91b131`, with
+the separate OMA-12 candidate `e1842fa`. /139 is the terminal producer
+pin. The pending Q121 /140 market-input and report work remains with
+Q121. RI has local exits across the approved 12-phase, 60-step plan and
+keeps the external evidence and release gates open below.
+
+The read-only three-way preview finds no textual conflict for Q121–RI
+across three shared paths, ten source conflict hunks across eight
+files for Q121–OMA reporting (eight across six files against the OMA
+candidate), and one plan and one guide attribute conflict for
+RI–OMA reporting. The in-memory section preview verifies unique
+explicit plan anchors. Q121 owns matching, FFI, native account and
+canonical metrics, OMA owns venue-policy and BAR1M opt-in bindings and
+acceptance oracles, and RI owns cutoff, consumer lineage and readback.
+The handoff records shared symbols, resolution order, affected source
+and installed tests, and the checkpoint acknowledgement due from the
+Q121 and OMA owners. Runtime verification of a newly integrated
+source composition belongs to its approved lane.
+
+A new session for the same Document ID takes over the existing OMA
+worktree after an owner handoff and retains the qualified /112 and /122
+pins. For independently approved producer work the proposed base is
+Q121 /139 `2d4b436098eea48e48d3bdaf49b02c6c2c3acf48`.
+[Worktree inventory, ownership and conflict map](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md) ·
+[Session prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#oma-session-prompt)
+
+<a id="ri-full-closure-p09-catalog-deep-snapshot-fix-139"></a>
+**Phase 9 catalog depth source exit on /139.** Steps 41 and 45 repair
+detached snapshots for already admitted JSON. The prior recursive
+copy fails for list and object witnesses at depths 997–999. Accepted
+root and pointer copies now preserve content, order and isolation
+when the caller's recursion limit is reached. The normal path and
+the existing grant, digest, input limits, duplicate and pointer
+policies remain in effect. The focused regression fails on the
+previous source and all 152 affected source tests pass after the fix.
+Both 23-depth shape probes pass. The matched 1 MiB ordinary snapshot
+keeps exact bytes. Host cleanup rehashes 23 protected paths and
+leaves zero scratch in the two inventoried roots.
+
+RI owns diagnostic intake. Q121 /139 `2d4b436` owns native handoff,
+and OMA `e91b131` retains its own pins. The three-worktree review
+found disjoint source and fixture scopes. Carry this source fix into
+the next exact installed composition. General workload and downstream
+serializer scope remain open with their owners.
+[Source report](../docs/upgrades/ri/ri-full-closure-p09-catalog-deep-snapshot-fix-139.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p09-catalog-deep-snapshot-fix-139.json)
+
+<a id="ri-full-closure-p12-installed-catalog-deep-snapshot-139"></a>
+**Phase 12 /139 installed catalog depth.** Steps 56–57 check one
+changed Python member on exact composition `b799f64` from `071ae40`
+and current terminal `2d4b436`. Both offline wheels are byte-identical.
+All 287 inherited reader cases and the additional detached-depth probe
+pass in each role. Native remains byte-identical, and four fresh
+current and predecessor pairs retain all scoped ingress verdicts,
+including the 12 bare expiry omissions already assigned to Q121.
+Cleanup verifies 74 hashes and zero remaining scratch, with
+298,557,440 isolated tmpfs bytes recovered. Account and restore results
+retain their prior producer evidence. The wider runtime, originals,
+independent and final release gates remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-catalog-deep-snapshot-139.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-catalog-deep-snapshot-139.json)
+
+<a id="ri-full-closure-p12-review-register-139-catalog-deep-snapshot"></a>
+**Phase 12 /139 catalog depth delivery register.** Step 58 binds
+the six reader symbols, source probe and offline tests to the
+unchanged 216 guide rows. There are 296 scoped and historical
+evidence entries and 2,843 exact receipt assertions. V12-01, V12-54
+and V12-59 retain their existing dispositions. The 210 scoped and
+six unestablished rows, 29 release signoffs, ten RI-F bindings and
+12 current/predecessor bare expiry omissions retain their gates.
+The exact candidate is `b799f64`. Register cleanup rehashes 94
+paths and creates no scratch. This local checkpoint adds zero
+independent looks.
+[Current register](../docs/upgrades/ri/ri-full-closure-p12-review-register-139-catalog-deep-snapshot.json) ·
+[Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
+
+<a id="ri-full-closure-p01-handoff-native-predeclared-market-reports-140"></a>
+**Phase 1 /140 predeclared market and recorded input handoff.**
+Steps 1–5 authenticate Q121 `f7544eb` and its 140-entry owner seal,
+24 Git paths, 688 installed cases and 12 focused cases. New quote
+clocks preserve eligibility and receipt timing, and a previously
+booked recorded fill retains its pending receipt with exactly one
+new physical suffix fill. Two new cold packets and two compatible
+/139 restores retain exact cash, fills and signed outcome. The read
+rehashes 129 paths and creates zero scratch, with zero new account
+or independent work. Q121 owns scheduling, booking, completion and
+restore. RI owns cutoff readback. Shared plan hunks are disjoint.
+OMA holds its separate pins and the recorded transport overlap.
+RI next verifies the /140 custody projection and exact consumer.
+[Owner report](../docs/upgrades/ri/ri-full-closure-p01-handoff-native-predeclared-market-reports-140.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-native-predeclared-market-reports-140.json)
+
+<a id="ri-full-closure-p02-custody-retained-projection-140"></a>
+**Phase 2 /140 retained custody projection.** Steps 9–10 verify the
+sealed 544,115-path predecessor and the /140 overlay. The 120 additions,
+21 updates and zero removals yield 544,235 paths. The expected digests
+of the 15,988 missing and three changed originals remain pinned, with
+zero exact aliases in the registered metadata. The 144-input readback
+creates zero scratch and reads zero original or alias payloads.
+The provider-wide /125 onward index and original dispositions remain
+with Q121 and the custodians. RI carries the projection into the next
+admitted offline consumer verification.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-140.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-140.json)
+
+<a id="ri-full-closure-p12-installed-native-predeclared-market-reports-140"></a>
+**Phase 12 /140 installed market and recorded inputs.** Steps
+56–57 qualify `096be902` with 833 source identities and matching
+offline wheels. The three producer members carry through. All
+287 reader cases and the catalog-depth probe pass in each role.
+Four current and predecessor pairs preserve the inherited
+pre-dispatch outcomes and expose the same 12 unresolved bare
+expiry omissions. The new dry control keeps native supplied quote
+and recorded row order, binds to the ordered digest and refuses
+five malformed shapes in each pair. Retain the earlier failed
+oracle, both exact wheels and the cleanup receipt. There are zero
+account calls or independent looks. The prior owner cold control
+supports actual fills and restore. Broader gates remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-native-predeclared-market-reports-140.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-native-predeclared-market-reports-140.json)
+
+<a id="ri-full-closure-p12-review-register-140-native-predeclared-market-reports"></a>
+**Phase 12 /140 delivery register.** Step 58 links producer,
+custody and installed evidence at candidate `096be902`. The 216
+guide requirements retain their verdicts. There are 299 evidence
+entries and 2,881 exact receipt assertions. Eight source definitions
+link scheduled quotes and recorded fills, native receipt carrier
+order and original monetary authority. The catalog-depth and
+legacy state witnesses carry forward. The check rehashes 237 paths
+with zero scratch. Twelve bare expiry omissions, 29 final signoffs
+and ten missing RI-F bindings retain their gates. There are zero
+independent looks.
+[Current register](../docs/upgrades/ri/ri-full-closure-p12-review-register-140-native-predeclared-market-reports.json) ·
+[Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json) ·
+[Parallel handoff and prompt](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
+<a id="ri-full-closure-p12-oma-venue-policy-source-overlap-140"></a>
+**Phase 12 OMA venue policy source overlap on /140.** Step 56
+compares detached OMA `b614801`, Q121 `f7544eb` and RI `fde0189`.
+The 37-path successor edits ten shared Q121 paths, including five
+newly shared paths. All ten merge textually in memory. Existing
+integration conflicts elsewhere retain their disposition. The
+combined margin and quota change adds maintenance ingress and
+risk observation to the quota-only overlap. Cross-file obligations
+include venue capability, order and quota restore, actual debt,
+risk basis, signed cash and RI/APF cutoff. Q121 owns the financial
+authorities. OMA owns profile and oracle. RI owns evidence readback.
+This source-only checkpoint leaves installed successor, final
+composition and owner signoff open and creates zero scratch.
+[Overlap report](../docs/upgrades/ri/ri-full-closure-p12-oma-venue-policy-source-overlap-140.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-venue-policy-source-overlap-140.json)
+
+<a id="ri-full-closure-p12-oma-venue-policy-installed-readback-140"></a>
+**Phase 12 OMA quota and maintenance installed readback.**
+Steps 56–57 authenticate the sealed `b614801` artifacts on OMA's
+own /122 producer. All 838 members and 502 cases match in three
+roles. RES-03 retains actual borrow 10 and spot sell 30 at 100,
+booked at 15 with distinct operation IDs. MAR-07 admits at post-fee
+maintenance 250 or 450 and refuses one unit below each boundary.
+The predecessor retains its legacy route and three policy refusals.
+RI rehashes 96 paths with zero scratch or new account executions.
+The OMA reporting commit `8c86260` binds the same 23 evidence hashes.
+Owner and integration gates remain on the current Q121/RI tuple.
+[Installed readback](../docs/upgrades/ri/ri-full-closure-p12-oma-venue-policy-installed-readback-140.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-venue-policy-installed-readback-140.json)
+
+<a id="ri-full-closure-p12-review-register-140-oma-venue-policy"></a>
+**Phase 12 OMA venue policy register on /140.** Step 58 links
+the OMA source and installed readback to `V12-01` and `V12-63`.
+The 216 existing requirement verdicts stay in scope, with 301
+evidence entries and 2,898 receipt assertions. The RI installed
+candidate remains `096be902`. The two OMA closing controls remain
+local to `b614801` on /122. The check rehashes 104 inputs, leaves
+zero scratch and retains 29 unsigned gates and zero RI-F looks.
+[Current register](../docs/upgrades/ri/ri-full-closure-p12-review-register-140-oma-venue-policy.json) ·
+[Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
+
+<a id="ri-full-closure-p01-handoff-native-predeclared-report-lineage-141"></a>
+**Phase 1 /141 predeclared report lineage handoff.** Steps 1–5
+authenticate Q121 `074d060` on /140 using 102 sealed entries,
+13 changed Git paths and 699 installed cases. The 12 focused cases
+preserve registered report lineage and the one-shot completion
+barrier. The two new cold cases preserve the suffix counts, cash
+and report clock across incremental and cumulative restatement.
+Two /140 packets restore with their original facts. RI verifies
+102 hashes and uses zero scratch. Q121 owns report and booking
+authority. RI owns cutoff, custody and installed verification.
+OMA retains its independently pinned /122 artifacts.
+[Owner report](../docs/upgrades/ri/ri-full-closure-p01-handoff-native-predeclared-report-lineage-141.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-native-predeclared-report-lineage-141.json)
+
+<a id="ri-full-closure-p02-custody-retained-projection-141"></a>
+**Phase 2 /141 retained custody projection.** Steps 9–10 verify
+the predecessor and the owned /141 overlay, with 93 additions,
+10 updates and zero removals for a total of 544,328 paths.
+The 15,988 missing and three changed originals keep their digests
+and zero exact metadata aliases. The check rehashes 118 inputs
+with zero scratch, original reads or RI-F looks. Q121 and the
+original custodians retain their gates. RI next qualifies the
+updated producer and prior catalog on the exact offline roles.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-141.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-141.json)
+
+<a id="ri-full-closure-p12-installed-native-predeclared-report-lineage-141"></a>
+**Phase 12 /141 installed report lineage.** Steps 56–57 qualify
+`f1621a3` on `074d060` with 833 source identities, identical offline
+wheels and one producer receipts member changed. All 287 inherited
+readers and the catalog-depth check pass per role. Four near-generation
+pairs preserve inherited expiry and working-order preflight verdicts.
+The typed report projection at four cutoffs retains correction,
+cumulative confirmation and restatement identity. No account, checkpoint
+or independent work runs. Cleanup keeps exact artifacts with zero
+scratch. Original-data and final-release gates remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-native-predeclared-report-lineage-141.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-native-predeclared-report-lineage-141.json)
+
+<a id="ri-full-closure-p12-review-register-141-native-predeclared-report-lineage"></a>
+**Phase 12 /141 delivery register.** Step 58 binds the owner,
+custody and installed readers at `f1621a3`. The 216 requirement
+verdicts stay in force alongside 304 evidence entries and 2,937
+receipt assertions. Nine source definitions bind the report and
+receipt contracts. Retain the earlier catalog and OMA policy
+proofs on their exact tuples. The 12 bare expiry omissions,
+29 final signoffs and ten missing RI-F bindings remain open.
+The readback rehashes 205 paths with zero scratch or RI-F looks.
+[Current register](../docs/upgrades/ri/ri-full-closure-p12-review-register-141-native-predeclared-report-lineage.json) ·
+[Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
+
+<a id="ri-full-closure-p12-joint-oma-policy-q121-141"></a>
+**Phase 12 joint Q121 /141, RI and OMA modeled qualification.**
+Steps 56–57 finish the approved isolated candidate `6faeda1` on
+`074d060`, RI `0d1d193` and the 37-path OMA policy delta
+`e1842fa`–`b614801`. Q121 owns native order
+admission, journals, receipts and restore. OMA owns the RES-03 and MAR-07
+policies. RI owns installed readback and the evidence cutoff. Two
+shared binding points resolve quota amendments and capability negotiation.
+The bounded roster passes 40 source cases, 323 in each exact
+installed role and 1095 Rust cases with 12 ignored. The
+predecessor refuses four capability-specific controls and keeps its
+legacy route. Booked debt, amendment quota, after-fee margin, cold
+receipts and evidence cutoff qualify on the combined artifacts.
+Cleanup observes 750.28 MiB filesystem recovery with no scratch
+left. Q121 `b0c5b41` introduces a separate successor check for
+atomic correction and receipt authority. Original custody, RI-F and
+final owner approvals remain open.
+[Qualification report](../docs/upgrades/ri/ri-full-closure-p12-joint-oma-policy-q121-141.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-joint-oma-policy-q121-141.json) ·
+[Parallel handoff](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
+<a id="ri-full-closure-p12-joint-oma-policy-q121-142"></a>
+**Phase 12 joint Q121 /142, RI and corrected OMA policy qualification.**
+Steps 56–57 qualify `fdec274` on sealed Q121 `b0c5b41`, RI
+`327e41c` and OMA `4b5be4d`. Q121 retains receipts and
+native ownership. OMA supplies the six corrective policy paths and RI
+owns cutoff/readback. The exact pair passes 38 source, 390 per
+installed role and 1,095 Rust tests with 12 ignored. Both
+installed roles restore four sealed /141 and /142 packets. The old ELFs
+reproduce the equal-cap margin and capitalized quota defects, while the
+corrected pair passes both. Cutoff and compatibility controls qualify.
+Cleanup recovers 1144.86 MiB across the two removals. Original
+custody, expiry authority, independent RI-F and final delivery stay open.
+[Qualification report](../docs/upgrades/ri/ri-full-closure-p12-joint-oma-policy-q121-142.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-joint-oma-policy-q121-142.json) ·
+[Parallel handoff](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md)
+
+<a id="ri-full-closure-p12-review-register-142-joint-oma-policy"></a>
+**Phase 12 /142 joint delivery register.** Step 58 binds Q121
+`b0c5b41`, the composed policy `fdec274` and both
+installed roles. Added two scoped receipts for atomic/cutoff and venue
+policy checks. Verified 216 requirement rows, 306 evidence entries and
+2,960 literal assertions. All 216 guide verdicts and 29 final
+signoffs retain their dispositions. Inherited custody and ten RI-F
+bindings remain open. Zero independent looks. OMA `e061ec8` verifies
+its expiry and native cash reader controls on /122 and independently
+notes the /142 overlap at the risk-plan ingress. Q121 owns adoption on
+/142 and RI/APF owns the signed native cash population readback.
+[OMA owner comparison](../../oma-v1.2/docs/upgrades/oma/oma-12-current-reader-cutoffs.json) ·
+[Review register](../docs/upgrades/ri/ri-full-closure-p12-review-register-142-joint-oma-policy.json) ·
+[Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
+
+<a id="ri-full-closure-p12-expiry-owner-gates-143"></a>
+**Phase 12 /143 expiry and owner-gate closure.** The approved local
+candidate `17e890f` on Q121 `68451fe` closes the three bare-expiry omissions
+before native import. Replay reuses the existing Q121/OMA authority
+contract. Source passes 17 cases, both exact installed roles pass 237
+each, and Rust passes 1,095 with 12 ignored. Six sealed
+producer packets restore per installed role. Q121 owns adoption,
+OMA owns modeled policy and RI/APF owns installed cutoff readback.
+The custody readback verifies 544,574 indexed paths and zero exact
+metadata aliases. Original RI-05/06/07–08 inputs, inherited originals,
+ten RI-F bindings and 29 final signoffs stay open. Zero RI-F looks.
+[Qualification and owner handoff](../docs/upgrades/ri/ri-full-closure-p12-expiry-and-owner-gates-143.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-expiry-and-owner-gates-143.json) ·
+[RI Guide](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+<a id="ri-full-closure-p12-review-register-143-expiry"></a>
+**Phase 12 /143 delivery register.** Step 58 verifies 216 requirements,
+308 evidence entries and 2,984 exact assertions. The local expiry
+omissions are closed on `17e890f`. Two scoped receipts
+cover ingress, funding/cutoff and the custody extension. All requirement
+verdicts and 29 final signoffs retain their dispositions. Q121 adoption
+and named original-data, custody and RI-F owner submissions remain
+open. Zero RI-F looks.
+[Review register](../docs/upgrades/ri/ri-full-closure-p12-review-register-143-expiry.json) ·
+[Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
+
+<a id="ri-full-closure-p12-development-and-custody-144"></a>
+**Phase 12 owner-evidence development follow-up.** Maintainer approval
+covers scoped development controls and replay for RI-05/06/07–08 and the
+pending slot design. The approved local scope is complete. Both exact
+`/143` installed roles pass 79 selected tests and retain the 250 USD native
+size/fill development control, cutoff-24 shortfall and six-row capture join.
+Both roles fit and execute the registered C0/C1 Mode 4 pair on the existing
+Rust route. The same accounting paths and fills reproduce across installs.
+The separate exact OMA `/122` tuple executes the matched native slot policy.
+Inherited custody reaches 544,693 paths through Q121 `/144`, with 15,988
+missing and three changed historical originals. The integrated `/144`
+runtime, complete reactive liability pair, producer originals, scientific
+review and final delivery retain their open gates. RI-10 production remains
+`PLAN_ONLY`. Zero RI-F looks. Q121 owns financial source and expiry
+adoption, OMA owns modeled slot and feedback, and RI owns cutoff and
+installed readback.
+[Phase report](../docs/upgrades/ri/ri-full-closure-p12-development-and-custody-144.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-development-and-custody-144.json) ·
+[RI Guide §§5–8](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s05)
+
+<a id="ri-full-closure-p12-review-register-144-development"></a>
+**Phase 12 /144 development and custody register.** Step 58 verifies 216
+requirements, 314 entries and 3,026 exact assertions. Six scoped
+entries cover the new local development and custody evidence. All guide
+verdicts and 29 release signoffs retain their dispositions. The three
+original producer inputs, exact custody recovery or disposition, the
+integrated successor and RI-F retain their owner gates. Zero RI-F looks.
+[Review register](../docs/upgrades/ri/ri-full-closure-p12-review-register-144-development.json) ·
+[Guide coverage](../docs/upgrades/ri/ri_coverage_matrix.json)
+
+<a id="ri-owner-closure-22"></a>
+### RI owner-gated closure — 5 phases and 22 steps
+
+This proposed goal starts from the latest admitted Q121 terminal.
+The initial proposal used /94 `c66928d`. Current qualified evidence
+is recorded in the Phase 12 register above. Approval covers
+the coordination sequence, exact archive checks already granted,
+local technical fixes and verifier reruns within the steps below.
+Each future data grant, replay, optimizer, fresh workload, RI-F
+look, CI, merge and publication has its recorded approval before use.
+Use the per-phase acceptance, debt, gap, owner, next approval and commit
+record. Keep still-blocked gates open and complete any eligible independent
+step. [Parallel upgrade and review rules](../AGENTS.md#parallel-upgrades-and-phase-review)
+
+| Goal steps | Remaining mandatory or scope decisions after the 60-step checkpoints |
+| --- | --- |
+| 1–4 | Original `ALC-05` and `V11-16` witnesses, the profile-gated `INT-09` actual multi-timeframe tuple, A01/A04/A06 originals, RI-05 native account and observer scope, RI-06 capture identity, RI-07/08 label maturity and actual policy results, and custody. Owners are Q121, WFO, QMS, portfolio, strategy and archive custodians. |
+| 5–8 | Approved archive or exact individual development/workload execution. Fit and statistical uncertainty across cross-fit blocks, native flow/FX profiles, portable continuation and matched runtime remain scope debt. RI, WFO, portfolio and Q121 own these qualifications. |
+| 9–12 | Route and output parity, the six-family pilot and seven interaction dispositions, authenticated scientific usability, optional `TAG-08` and alternate transports. RI-03/11/12 and the applicable review and strategy owners sign scope. |
+| 13–16 | Authoritative RI-F store and operator, grant window and review-seal continuity, all ten frozen fields, separately approved look and signed result disposition. The data custodian, access authority, operator and independent reviewer own the bindings. |
+| 17–22 | Carry the qualified /84 marks, /85 FX source, /86 opening frontier and exact refit report, /87 recorded risk and collateral, /88 invalidated FX and canonical identities, /90 recorded revision, /91 V6 amendment, /92 terminal-order admission, /93 modeled immediate admission and /94 depth quote FOK into the final composed RI consumer. Verify final `INT-02` and `V11-01` on the frozen candidate and reconcile 29 delivery checks. RI-12 and producer owners verify scope. CI, merge and publication each require release-owner approval. |
+
+The current matrix contains 210 scoped requirements and six
+unestablished requirements. Five of the 210 have local controls and
+still carry `OPEN_NO_QUALIFIED_RECEIPT`. The register preserves both
+axes. All 29 final-release signoffs are open. Approval of this sequence
+admits coordination and the scoped local work. The presently gated
+operations are submitted when their exact prerequisites are ready.
+[Current matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
+[Current Step 58 delivery register](../docs/upgrades/ri/ri-full-closure-p12-review-register-144-development.json)
+
+##### Approval and evidence checkpoint
+
+The approved `ri-full-closure-12x5` retains its recorded local exits.
+The maintainer authorized the RI-12 coordination and expiry work under
+`ri-owner-closure-22`. The exact owner inputs below control each
+separate data grant, run, independent look and release decision.
+
+| Goal steps | Inputs needed for the next decision | Decision owner |
+| --- | --- | --- |
+| 1–4 | For RI-05, supply native account and observer manifests with origin, account clocks and scope. For RI-06, supply the original capture → request → trial → result join. For RI-07/08, supply decision versions, maturity clocks, actual outcomes and all origin dispositions. Bind every new read to a manifest digest, role, current grant and cutoff. For custody, supply restored bytes matching the original digests or signed dispositions by path for the 15,988 missing and three changed paths. | Q121, WFO/Mode 5, QMS, account and archive custodians |
+| 5–8 | Resolve original evidence first. The 250 USD sizing proposal needs the exact 0.25-lot native fill or eligible owner inputs for obtaining it. The slot proposal needs one actual opportunity roster with identical opening capital, capacity, horizon and costs. The reactive proposal needs matched origin and activation clocks, pending orders, liabilities and terminal risk. Each required new execution needs a frozen run ID, exact route and artifacts, and output-byte and execution caps before individual approval. All three proposal envelopes lack a run ID and output-byte cap. | Q121 native/account, WFO/reactive, portfolio/QMS and the run approver |
+| 9–12 | Submit the exact six-family dossier and seven interaction dispositions to an authenticated scientific-usability reviewer. Attach original family outcomes where required and preserve specific abstentions and limits. Record owner dispositions for the disabled optional HMM/filter and any alternate transport or portable continuation scope. | RI-03/11/12, strategy and route producers, independent usability reviewer |
+| 13–16 | Supply the manifest ID and digest, covered UTC interval, registered origins, cutoff, untouched attestation, current grant, permitted development manifests and revisions, reviewer identity and admission. Bind the authoritative operator and ledger, recovery owner and a grant window covering review. Submit the single exact first look after admission. Obtain signed review of the exact result. Current count is zero booked looks and zero outcome reads. | Data custodian, access authority, operator and independent RI-F reviewer |
+| 17–22 | Freeze the eligible producer and RI tuple, verify affected native/source and both offline builds, and reconcile all 29 open final signoffs. Submit CI, merge and publication in order with separate approvals. Bind the exact CI revision and artifact hashes, and retain published readback and rollback evidence. | Q121 native and release owners, WFO and RI-12 |
+
+**Requirement disposition.** `ALC-05` needs the same-capital slot
+refusal, signal expiry and no-mid-trade-boarding evidence. RI-10 remains
+`PLAN_ONLY`. `V11-16` needs actual grid layers linked to a single native
+account, campaign, fill and margin clock. Profile-gated `INT-09` needs
+the exact supported mixed-cadence public route and original ordered
+outcomes. `INT-02` and `V11-01` stay open on the final tuple. The three
+archived witnesses still due for `INT-02` are A01 fee alias and actual
+fill on the registered prepared route, A04 actual corrective exit and
+feedback, and A06 matched resolution, funding and sizing. Optional
+`TAG-08` has a verified disabled guard. `ACC-03`, `FWD-04`, `V11-27`,
+`V11-28` and `V11-30` retain their scoped receipts and open full gates.
+[Coverage matrix](../docs/upgrades/ri/ri_coverage_matrix.json) ·
+[Archived findings and witnesses](../docs/upgrades/ri/ri-full-closure-p01-bindings-87.md) ·
+[Development proposals](../docs/upgrades/ri/ri-full-closure-p08-admission.json) ·
+[Independent protocol](../docs/upgrades/ri/ri-confirmation-protocol.json)
+
+**Technical debt still in scope.** Verify statistical support and
+uncertainty for refit across multiple outer blocks, wider native
+cash-flow/FX and funding profiles, portable live continuation, sparse
+provider/cache invalidation and matched public WFO Mode 1/4/5 plus
+reactive/native workloads. Catalog intake still needs an owner decision
+on duplicate keys and array-pointer aliases and qualification of parsed
+memory and output bounds. Use the existing causal roles, canonical
+account and report contracts and preserve the qualified byte identities.
+[Original economics](../docs/upgrades/ri/ri-full-closure-p04-economics.md) ·
+[Cross-fit](../docs/upgrades/ri/ri-full-closure-p06-crossfit.md) ·
+[Runtime](../docs/upgrades/ri/ri-full-closure-p09-runtime.md) ·
+[Catalog intake](../docs/upgrades/ri/ri-full-closure-p09-catalog-payload-82.md)
+
+**Q121 handoff.** The /94 native and catalog qualifications remain on
+`45741bd` and `02a6093` respectively. Q121 /95 `1f159c5` has a
+verified producer terminal. RI candidate `3e0fec2` qualifies the
+affected source, native and two installed consumers. Q121 owns
+admission and restoration at the shared `native_financial_module`
+boundary. RI owns the composed checks, APF and optional export. The
+shared plan edits are disjoint. Q121 /96 `45817ef` carries the /95
+native producer artifacts forward. RI candidate `56e41d3` qualifies
+signed replenishment, the percentile budget and optional Parquet.
+RI candidate `0a05460` then qualifies the core on `dc38f79`, carrying
+the direct receipt and imported FX lineage checkpoints and RI
+selected-interval growth across source and both installed roles.
+Q121 /98 `0ef8357` has a verified producer terminal for imported
+transfer claims and shared native client receipts. Q121 owns those
+changes, including `collect_action_receipts` and
+`partitioned_action_metrics`. RI owns the next composed account
+and report reruns. Q121 /99 `2e93c71` authenticates sender fees,
+same-owner receipt timing and inherited FX in the same transfer
+module. Candidate `2fbb357` carries /99 through exact source,
+native, both normally installed wheels and Parquet. Final owner
+decisions still depend on the eligible tuple and required evidence.
+Q121 /100 `80c1221` has its authenticated funding-completion
+terminal and a static composition. Its successor /101 `f4df279`
+has an authenticated imported-funding-discharge terminal. Current
+RI qualification follows the /101 handoff and includes the Phase 9
+detached catalog change.
+[Full /94 qualification](../docs/upgrades/ri/ri-full-closure-p12-installed-94.md) ·
+[Catalog-only qualification](../docs/upgrades/ri/ri-full-closure-p12-catalog-buffer-package-94.md) ·
+[Broader core roster](../docs/upgrades/ri/ri-full-closure-p12-catalog-core-roster-94.md) ·
+[Phase 1 /95 handoff](../docs/upgrades/ri/ri-full-closure-p01-handoff-95.md) ·
+[Phase 12 /95 qualification](../docs/upgrades/ri/ri-full-closure-p12-installed-95.md) ·
+[Phase 12 /96 qualification](../docs/upgrades/ri/ri-full-closure-p12-percentile-package-96.md) ·
+[Phase 12 /97 core qualification](../docs/upgrades/ri/ri-full-closure-p12-installed-direct-fx-growth-97.md) ·
+[Phase 1 /98 handoff](../docs/upgrades/ri/ri-full-closure-p01-handoff-imported-transfer-98.md) ·
+[Phase 1 /99 handoff](../docs/upgrades/ri/ri-full-closure-p01-handoff-transfer-fx-99.md) ·
+[Guide acceptance](QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md#s13)
+
+#### 1. Original evidence and archive custody — 4 steps
+
+1. Bind Q121, WFO, portfolio and archive owners and exact manifest grants for the named account and observer runs, native 250 USD fill and cutoff-24 frontier, RI-06 capture ID join and RI-07/08 labels/decisions at cutoff.
+2. Intake same-capital slot-policy arms, actual grid layers and native margin, exact multi-timeframe routes, original Regime Lab/HMA and remaining pilot evidence. Preserve actual skipped, expired, denied, failed and partial origins.
+3. Recover or obtain signed dispositions for 15,988 missing and three changed inherited paths. Verify restored bytes and preserve original receipts.
+4. Reconcile exact route, clock, cutoff, role, owner, and artifact digests. Record every unresolved item and the guide provision for any approved scope change.
+
+#### 2. Targeted development and wider runtime — 4 steps
+
+5. Pick the minimum unresolved comparison per archive result. Bind the budget, parameters, market, account, costs, source/native tuple, horizon, support and retention. Use the three existing Phase 8 envelopes and API contracts.
+6. Obtain a separate exact run approval for each ready replay, optimizer or fresh workload. Record zero runs for archive-equivalent evidence.
+7. Execute only the approved development pairs. Preserve original economic and policy traces, work counters, owner reports and all unsuccessful attempts. Compare public Mode 1/4/5 and reactive/native workloads on matched fresh/prepared and RI-disabled inputs where approved.
+8. Reconcile economics, activation, sizing, expiry, no-midboarding and live continuation. Qualify flow/FX, refit and selection uncertainty, callback/work counters and provider/cache limits. Reconcile the dossier catalog's duplicate-key and array-pointer cases and measure parsed-memory and output limits while preserving canonical output.
+
+#### 3. Independent pilot usability and operational readiness — 4 steps
+
+9. Reproduce the dossier and source-to-decision checks from approved archives, including the seven critical interaction dispositions and supported presentation surfaces.
+10. Keep each of the six falsifiable hypotheses or specific abstentions tied to the exact authorized cohort, comparator, outcome, risk and owner. Resolve actual missing family and publication scopes where required.
+11. Obtain authenticated independent pilot review and the resulting scoped acceptance or precise evidence disposition. Record reviewer receipts with the six-family handoff.
+12. Confirm owner decisions on outstanding optional and scoped items, including the disabled HMM/filter, alternate report transports and portability of live continuation. Preserve optional guards and distinguish scoped versus mandatory results.
+
+#### 4. Frozen independent confirmation — 4 steps
+
+13. Verify all ten frozen source, use, origin, grant, cutoff and reviewer bindings, plus the authoritative operator/ledger and a booked grant window covering review. Qualify replacement and restoration continuity with a fixture ledger, including the interval between verifying an exact result and sealing its authenticated review. Bind the separate operator decision.
+14. Submit the exact source/native/runner tuple, cohort and budget for separate first-look approval. Preserve zero looks until it is granted.
+15. Book the single look before reading outcomes, use the frozen C0/C1 protocol and retain the sealed or interrupted terminal disposition with all origins.
+16. Obtain the authenticated exact-result review of effect, support, uncertainty, materiality and risk. Publish only the reviewed conclusion or the explicit blocked or interrupted status.
+
+#### 5. Final RI-12 candidate and controlled delivery — 6 steps
+
+17. Reconcile the final eligible Q121 checkpoint with RI. Check file, symbol and contract overlap and rerun affected source, native and both installed distributions with the final exact artifacts. Carry forward the /84 mark and margin controls, /85 FX source and native controls, and /86 opening frontier and exact cross-fit retention. Carry forward /87 imported recorded risk and collateral continuity and its affected public and restored roles. Carry forward /88 invalidated FX authority, native capability and restored scope. Carry the canonical RI record identities and /90 recorded revision and checkpoint controls forward. Verify the V6 amendment and client receipt contract from /91, /92 recorded terminal-order admission, /93 modeled immediate and default-stream admission, and /94 depth quote FOK admission for both quote units with the corresponding earlier native controls.
+18. Reconcile the 216 requirements, 29 delivery gates, custody, approved dispositions, rollback and shared owners. Bind candidate, artifact hashes and released scope.
+19. Request and run the exact approved CI workload on that candidate. Preserve hashes and failures.
+20. Request merge approval after CI and all mandatory checks qualify. Verify the exact integrated revision and rerun affected checks if it differs.
+21. Request publication approval for the approved build, tag and distribution. Verify artifact identity and release evidence.
+22. Test the published readback and rollback handoff under the approved publication scope. Close only when every mandatory dependency has authenticated evidence or a permitted approved disposition.

@@ -1,0 +1,446 @@
+{
+  "schema": "quantbt.ri.full_closure_evidence_80.v1",
+  "status": "QUALIFIED_LOCAL_80_EVIDENCE_REUSES_79_RELEASE_GATED",
+  "ri": "d5092cde570aea9ff4a1a8f4e5e7e69cd3843b9a",
+  "q121": "ea141a80fc3906268b35084b45275d97a9b8cd6f",
+  "equivalence": {
+    "candidate": "084eda9790557daa77526ec9929cbad45c09fd6f",
+    "tree": "be9db3945a09b6f028b378401e4f030a437c9513",
+    "reused_from": "17921407bfb47405f762d7043ad9e847e1fe0c3a",
+    "source_files": 823,
+    "package_members": 821,
+    "metadata_members": 5,
+    "shared_paths": [
+      "upgrade/implement.md"
+    ],
+    "source_or_packaging_changes": 0,
+    "artifact_identity": {
+      "wheel": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-009/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "689d5897d5040fa6488d571b03ff0a0605e24f91c9daab91441a005b801b239e",
+        "bytes": 2556432
+      },
+      "sdist": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-009/artifacts/direct/quantbt_engine-1.2.1.tar.gz",
+        "sha256": "08630ef80cd1eec5a4c8197d363294b4724ac13f581f6731538fa803703a22f6",
+        "bytes": 2150865
+      },
+      "sdist-wheel": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-009/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl",
+        "sha256": "689d5897d5040fa6488d571b03ff0a0605e24f91c9daab91441a005b801b239e",
+        "bytes": 2556432
+      }
+    },
+    "reused_tests": {
+      "source": {
+        "passed": 204,
+        "seconds": 60.305,
+        "junit": {
+          "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-009/retained-control/pytest-source.xml",
+          "sha256": "bca4f8059cce9bfea6b222b6e73c6645db799521aac41bb34910ffdfef4658b4"
+        }
+      },
+      "wheel": {
+        "passed": 204,
+        "seconds": 60.417,
+        "junit": {
+          "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-009/retained-control/pytest-wheel.xml",
+          "sha256": "a10cdfc5288187963ac2a41ff651729a85712a6b529b5eec97ab8ba3ee1d4961"
+        }
+      },
+      "sdist-wheel": {
+        "passed": 204,
+        "seconds": 59.982,
+        "junit": {
+          "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-009/retained-control/pytest-sdist-wheel.xml",
+          "sha256": "f0de76a9e7b0f42101408d48e48fc20a178e51da344aeba08fc94edb51a51692"
+        }
+      }
+    },
+    "new_tests_run": 0,
+    "new_builds": 0,
+    "native_wheel_sha256": "0ef72e97a2f10f1b9a63acc360a97b44ad4eb9c86799ade662fef651c954354d",
+    "retained_pack": {
+      "sha256": "04ac057c0ed5b26570daadca8622f3ed1e61fa7f43cb8bbca6005a2b691d49be",
+      "bytes": 1438652,
+      "candidate_commit": "084eda9790557daa77526ec9929cbad45c09fd6f",
+      "candidate_tree": "be9db3945a09b6f028b378401e4f030a437c9513",
+      "exact_parents": [
+        "ea141a80fc3906268b35084b45275d97a9b8cd6f",
+        "d5092cde570aea9ff4a1a8f4e5e7e69cd3843b9a"
+      ]
+    },
+    "receipt": "ad923e8dba78fd4aa9800915596a6ba0d10b745af2b4d30671d4b8ca2939462a"
+  },
+  "owner": {
+    "status": "SCOPED_ICT_V13_REPLACEMENT_MARKET_MATCHER_READBACK_PASS",
+    "cases": {
+      "long-post-entry": {
+        "saw_tp_before_entry": false,
+        "entry": [
+          3327101362,
+          1734189338113,
+          "101534.50000000"
+        ],
+        "tp_before": null,
+        "tp_after": [
+          3327106326,
+          1734189766170,
+          "101736.09000000"
+        ],
+        "v3": {
+          "ending_mark_pnl": "1.19821595999990004",
+          "ending_position": "0.00",
+          "fee": "0.81308403999999996",
+          "net_closed": "1.19821595999990004"
+        },
+        "print_scenarios": {
+          "v4-prints": {
+            "ending_mark_pnl": "1.20281764000000",
+            "ending_position": "0.00",
+            "fee": "0.81308236000000",
+            "net_closed": "1.20281764000000"
+          },
+          "v5-prints": {
+            "ending_mark_pnl": "1.20281764000000",
+            "ending_position": "0.00",
+            "fee": "0.81308236000000",
+            "net_closed": "1.20281764000000"
+          }
+        },
+        "modeled_paths": {
+          "v4-OHLC": {
+            "ending_mark_pnl": "0.0189602400",
+            "ending_position": "0.01",
+            "fee": "0.40613976",
+            "net_closed": "0"
+          },
+          "v4-OLHC": {
+            "ending_mark_pnl": "1.19821595999990004",
+            "ending_position": "0.00",
+            "fee": "0.81308403999999996",
+            "net_closed": "1.19821595999990004"
+          },
+          "v5-OHLC": {
+            "ending_mark_pnl": "0.0189602400",
+            "ending_position": "0.01",
+            "fee": "0.40613976",
+            "net_closed": "0"
+          },
+          "v5-OLHC": {
+            "ending_mark_pnl": "1.19821595999990004",
+            "ending_position": "0.00",
+            "fee": "0.81308403999999996",
+            "net_closed": "1.19821595999990004"
+          }
+        }
+      },
+      "short-post-entry": {
+        "saw_tp_before_entry": false,
+        "entry": [
+          5704907436,
+          1733844764562,
+          "96976.5"
+        ],
+        "tp_before": null,
+        "tp_after": [
+          5704966439,
+          1733845185862,
+          "96387.8"
+        ],
+        "v3": {
+          "ending_mark_pnl": "5.10979370000010004",
+          "ending_position": "0.00",
+          "fee": "0.77345629999999996",
+          "net_closed": "5.10979370000010004"
+        },
+        "print_scenarios": {
+          "v4-prints": {
+            "ending_mark_pnl": "5.1135428",
+            "ending_position": "0.00",
+            "fee": "0.7734572",
+            "net_closed": "5.1135428"
+          },
+          "v5-prints": {
+            "ending_mark_pnl": "5.1135428",
+            "ending_position": "0.00",
+            "fee": "0.7734572",
+            "net_closed": "5.1135428"
+          }
+        },
+        "modeled_paths": {
+          "v4-OHLC": {
+            "ending_mark_pnl": "5.10979370000010004",
+            "ending_position": "0.00",
+            "fee": "0.77345629999999996",
+            "net_closed": "5.10979370000010004"
+          },
+          "v4-OLHC": {
+            "ending_mark_pnl": "4.0740952",
+            "ending_position": "-0.01",
+            "fee": "0.3879048",
+            "net_closed": "0"
+          },
+          "v5-OHLC": {
+            "ending_mark_pnl": "5.10979370000010004",
+            "ending_position": "0.00",
+            "fee": "0.77345629999999996",
+            "net_closed": "5.10979370000010004"
+          },
+          "v5-OLHC": {
+            "ending_mark_pnl": "4.0740952",
+            "ending_position": "-0.01",
+            "fee": "0.3879048",
+            "net_closed": "0"
+          }
+        }
+      },
+      "short-pre-entry": {
+        "saw_tp_before_entry": true,
+        "entry": [
+          5715508743,
+          1734035865633,
+          "100140.0"
+        ],
+        "tp_before": [
+          5715483109,
+          1734035400138,
+          "99530.5"
+        ],
+        "tp_after": null,
+        "v3": {
+          "ending_mark_pnl": "5.29631800",
+          "ending_position": "0.00",
+          "fee": "0.79868200",
+          "net_closed": "5.29631800"
+        },
+        "print_scenarios": {
+          "v4-prints": {
+            "ending_mark_pnl": "-1.0565600",
+            "ending_position": "-0.01",
+            "fee": "0.4005600",
+            "net_closed": "0"
+          },
+          "v5-prints": {
+            "ending_mark_pnl": "-1.0565600",
+            "ending_position": "-0.01",
+            "fee": "0.4005600",
+            "net_closed": "0"
+          }
+        },
+        "modeled_paths": {
+          "v4-OHLC": {
+            "ending_mark_pnl": "4.8855287500",
+            "ending_position": "0.00",
+            "fee": "0.7988462500",
+            "net_closed": "4.8855287500"
+          },
+          "v4-OLHC": {
+            "ending_mark_pnl": "-1.0565600",
+            "ending_position": "-0.01",
+            "fee": "0.4005600",
+            "net_closed": "0"
+          },
+          "v5-OHLC": {
+            "ending_mark_pnl": "4.8855287500",
+            "ending_position": "0.00",
+            "fee": "0.7988462500",
+            "net_closed": "4.8855287500"
+          },
+          "v5-OLHC": {
+            "ending_mark_pnl": "-1.0565600",
+            "ending_position": "-0.01",
+            "fee": "0.4005600",
+            "net_closed": "0"
+          }
+        }
+      },
+      "spot-short-pre-entry": {
+        "saw_tp_before_entry": true,
+        "entry": [
+          3327356076,
+          1734204643774,
+          "101337.48000000"
+        ],
+        "tp_before": [
+          3327354639,
+          1734204607145,
+          "101170.43000000"
+        ],
+        "tp_after": null,
+        "v3": {
+          "ending_mark_pnl": "0.84141338000010004",
+          "ending_position": "0.00",
+          "fee": "0.81003661999999996",
+          "net_closed": "0.84141338000010004"
+        },
+        "print_scenarios": {
+          "v4-prints": {
+            "ending_mark_pnl": "-0.08884992000000",
+            "ending_position": "-0.01",
+            "fee": "0.40534992000000",
+            "net_closed": "0"
+          },
+          "v5-prints": {
+            "ending_mark_pnl": "-0.08884992000000",
+            "ending_position": "-0.01",
+            "fee": "0.40534992000000",
+            "net_closed": "0"
+          }
+        },
+        "modeled_paths": {
+          "v4-OHLC": {
+            "ending_mark_pnl": "0.84141338000010004",
+            "ending_position": "0.00",
+            "fee": "0.81003661999999996",
+            "net_closed": "0.84141338000010004"
+          },
+          "v4-OLHC": {
+            "ending_mark_pnl": "-0.0921486000",
+            "ending_position": "-0.01",
+            "fee": "0.40534860",
+            "net_closed": "0"
+          },
+          "v5-OHLC": {
+            "ending_mark_pnl": "0.84141338000010004",
+            "ending_position": "0.00",
+            "fee": "0.81003661999999996",
+            "net_closed": "0.84141338000010004"
+          },
+          "v5-OLHC": {
+            "ending_mark_pnl": "-0.0921486000",
+            "ending_position": "-0.01",
+            "fee": "0.40534860",
+            "net_closed": "0"
+          }
+        }
+      }
+    },
+    "callback_ownership": {
+      "python": {
+        "unowned": {
+          "ending_mark_pnl": "-1.0565600",
+          "ending_position": "-0.01",
+          "fee": "0.4005600",
+          "net_closed": "0"
+        },
+        "owned": {
+          "ending_mark_pnl": "4.8855287500",
+          "ending_position": "0.00",
+          "fee": "0.7988462500",
+          "net_closed": "4.8855287500"
+        },
+        "owned_olhc": {
+          "ending_mark_pnl": "-1.0565600",
+          "ending_position": "-0.01",
+          "fee": "0.4005600",
+          "net_closed": "0"
+        }
+      },
+      "rust": {
+        "unowned": {
+          "ending_mark_pnl": "-1.0565600",
+          "ending_position": "-0.01",
+          "fee": "0.4005600",
+          "net_closed": "0"
+        },
+        "owned": {
+          "ending_mark_pnl": "4.8855287500",
+          "ending_position": "0.00",
+          "fee": "0.7988462500",
+          "net_closed": "4.8855287500"
+        },
+        "owned_olhc": {
+          "ending_mark_pnl": "-1.0565600",
+          "ending_position": "-0.01",
+          "fee": "0.4005600",
+          "net_closed": "0"
+        }
+      }
+    },
+    "static_calls": 168,
+    "caller_calls": 24,
+    "owned_bracket_controls": 4,
+    "retained_fills": 308,
+    "retained_marks": 768,
+    "owner_pins": 400,
+    "selected_oracle_pins": 4,
+    "original_342_snapshot_reproduced": false,
+    "raw_market_archives_read_by_ri": 0,
+    "cold_financial_replays": 0,
+    "discarded_futures_aggregate_oracle": true,
+    "owner_native_wheel_sha256": "0ef72e97a2f10f1b9a63acc360a97b44ad4eb9c86799ade662fef651c954354d",
+    "external_missing_paths": 15988,
+    "external_changed_paths": 3,
+    "plan_projection": {
+      "owner_working_sha256": "8a4cdd373996bae140a76a1ba6cfde97463fdc8525debc15f99ce40212f519ec",
+      "committed_sha256": "dacdc372f303b23097cf8d41b6b34d7ee1634878a3fe5e8ca624e819ed48649b",
+      "unrelated_worktree_hunk_lines": [
+        35956
+      ]
+    }
+  },
+  "qualified_input_pins": {
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-79.json": "ad923e8dba78fd4aa9800915596a6ba0d10b745af2b4d30671d4b8ca2939462a",
+    ".maturin/q121-16-8/attempt-002/ict-v13-market-replay-80/exit-custody.json": "21e5ae82e4e42ad77660a4db78087221da99a9edc2d7318ae18aad61cc5c2154",
+    ".maturin/q121-16-8/attempt-002/physical-action-imported-foreign-debt-79/exit-custody.json": "8fe82eae7fca783a7cfac46ee77c231930a1eff0b0137b33bf5d34d419987768",
+    ".maturin/q121-16-8/attempt-002/ict-v13-market-replay-80/final-validation.json": "cf2b9cc756bb6646e6084d503612ae0d81fd0ffb35dba89137c0a091b54f727c",
+    ".maturin/q121-16-8/attempt-002/ict-v13-market-replay-80/publication-delta.json": "b405f610c96a553a69b37ce08e6769290634466a122461a1f2ffea166aa499a5",
+    "docs/ohlcv_execution.md": "8cc3527df6421400390eb11fe8ff76c66f3511bdefb65382f0f4a3f3b04129a6",
+    "docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json": "f3a952e9ddf807659ccd5706f7bee5bc110f3e3ed71b466e3941f5b30c3f4507",
+    "docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md": "498088460eb428da2ef5f6cb3d74f05c5ed9146c357acc4bc9f465174b5cd61b",
+    "docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md": "a2a359b22079f05eab55f6f6be9ef6f04a77bd0e349b77c9c289c8c33d2a4c19",
+    "docs/upgrades/q121-16/ICT_V13_MARKET_REPLAY_REPORT.md": "0071bc59db040f03355fead1214b5e823d7301ee3e27e3b5b161d0b66dc7b2f2",
+    "docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md": "42458d2d6e5ae2d1c09e1fb3ece2653227d5b50bb6be6126e6104155acb4b68e",
+    "docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md": "8fd9641c5ee7a59e98bc1ba749fbef111de142ff83314f51c040584234d46d49",
+    "docs/upgrades/q121-16/ict_v13_market_replay_result.json": "f4917af7140561a978e032dbf267157d82393c60df471da6ad6ca57c3a5aec8f",
+    "docs/upgrades/q121-16/migration.md": "9fba7670809acd976462afc67b84a84e34c33cfea7e749b3454f4d63d03bb0f5",
+    ".maturin/q121-16-8/attempt-002/ict-v13-market-replay-80/cleanup.json": "0754e0b8f3a83ee69d6f1619a4f6f768b3dc036540f127e66f8e6840869f94ef",
+    ".maturin/q121-16-8/attempt-002/ict-v13-market-replay-80/cold.json": "db23a4e27efdf08fb12a9a150a1126e1c803b7f6033d1edb3b08e7914c7617a1",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-009/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl": "689d5897d5040fa6488d571b03ff0a0605e24f91c9daab91441a005b801b239e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-009/artifacts/direct/quantbt_engine-1.2.1.tar.gz": "08630ef80cd1eec5a4c8197d363294b4724ac13f581f6731538fa803703a22f6",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-009/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": "689d5897d5040fa6488d571b03ff0a0605e24f91c9daab91441a005b801b239e",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-009/retained-control/pytest-source.xml": "bca4f8059cce9bfea6b222b6e73c6645db799521aac41bb34910ffdfef4658b4",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-009/retained-control/pytest-wheel.xml": "a10cdfc5288187963ac2a41ff651729a85712a6b529b5eec97ab8ba3ee1d4961",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-009/retained-control/pytest-sdist-wheel.xml": "f0de76a9e7b0f42101408d48e48fc20a178e51da344aeba08fc94edb51a51692",
+    ".maturin/q121-16-8/attempt-002/physical-action-imported-foreign-debt-79/producer/core-artifacts.json": "d2f1dbfd985ca647cc82124347da03bbd1761bd63ad81db5dec162b25ab84db3",
+    ".maturin/q121-16-8/attempt-002/physical-action-imported-foreign-debt-79/native36-wheel.json": "49b74d739a84afba662b749b43bb58d347bd998a5a26df0379d9ac8a1e92693d",
+    ".maturin/q121-16-8/attempt-002/physical-action-borrowed-spot-reduction-76/native36/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "0ef72e97a2f10f1b9a63acc360a97b44ad4eb9c86799ade662fef651c954354d",
+    ".maturin/q121-16-8/attempt-002/physical-action-imported-foreign-debt-79/producer/artifacts-core/quantbt_engine-1.2.1.tar.gz": "72845ec9e4cfdf71ba6af3f8d1415083f13b5360510ef87a7a2b73a26c124e1c",
+    ".maturin/q121-16-8/attempt-002/physical-action-imported-foreign-debt-79/producer/artifacts-sdist-wheel/quantbt_engine-1.2.1-py3-none-any.whl": "5a03bcea36f9dfd8147f0dd882d0bda1c3a9f85c3ddbe11f2788fe753d963db7",
+    ".maturin/q121-16-8/attempt-002/physical-action-imported-foreign-debt-79/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "5a03bcea36f9dfd8147f0dd882d0bda1c3a9f85c3ddbe11f2788fe753d963db7",
+    ".maturin/q121-16-8/attempt-002/ict-v13-market-replay-80/evidence/observed-oracle-long-post-entry.json": "f98a3fc81ebfacf3cbbcb4c6c58a2b0a4a937b31acf4cb7b37bf31202bfa0890",
+    ".maturin/q121-16-8/attempt-002/ict-v13-market-replay-80/evidence/observed-oracle-short-post-entry.json": "70c97117bce9ad5fa5693ae278f8e657b6fbc4dfa449de78a8ce79d8d28a9eb8",
+    ".maturin/q121-16-8/attempt-002/ict-v13-market-replay-80/evidence/observed-oracle-short-pre-entry.json": "a0669ca1a724d8ac8a99cf19edf4af50920d4c3ece17cc7e413f0607f3b7795a",
+    ".maturin/q121-16-8/attempt-002/ict-v13-market-replay-80/evidence/observed-oracle-spot-short-pre-entry.json": "963608fe704cfdf658b27efcbf1c43438db2a199507b165afcf35a668e398fcc",
+    "upgrade/local/ri-v1.2/upgrade/implement.md": "b670ca0abc9c9126576b15a48042b792d6eeac63b2ea55f6655122330f612d3b",
+    "upgrade/local/ri-v1.2/upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96"
+  },
+  "cleanup": {
+    "status": "PASS",
+    "before": {
+      "bytes": 6350102528,
+      "inodes": 5642483
+    },
+    "after": {
+      "bytes": 6368931840,
+      "inodes": 5643935
+    },
+    "observed_free_bytes": 18829312,
+    "allocated_scratch_bytes": 18825216,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 51,
+    "process_entries": 173,
+    "retained_bytes": 1677396
+  },
+  "cleanup_sha256": "f260c3a17bf094d72a8ba6ff4ebebe743b387d5e7c820f2f9a75f77bc03e0114",
+  "new_financial_runs": 0,
+  "new_optimizer_runs": 0,
+  "independent_looks": 0,
+  "ci_merge_release": false,
+  "release_ready": false,
+  "preflight_adjustments": [
+    "Use the exact owner working-plan seal and verify the separate committed-plan projection.",
+    "Verify the metadata wrappers and compare the ten published callback rows to their keys in the 28-row cold roster."
+  ]
+}

@@ -36,7 +36,7 @@ pub(crate) fn interest_count(
         return Ok(0);
     }
     let count = match terms.law {
-        RateLawV1::PerPeriod | RateLawV1::NominalApr => Ok(spec.quantum.product_ratio_count(
+        RateLawV1::PerPeriod | RateLawV1::NominalApr | RateLawV1::OrderQuotaPerPeriod { .. } => Ok(spec.quantum.product_ratio_count(
             &[spec.quantum.amount(eligible)?, terms.rate],
             dt,
             terms.period_ns,

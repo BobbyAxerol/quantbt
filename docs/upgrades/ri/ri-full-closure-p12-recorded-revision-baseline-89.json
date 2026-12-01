@@ -1,0 +1,115 @@
+{
+  "cleanup": {
+    "after": {
+      "bytes": 5741314048,
+      "inodes": 5638783
+    },
+    "before": {
+      "bytes": 5741314048,
+      "inodes": 5638783
+    },
+    "observed_free_delta": 0,
+    "removed": [],
+    "retained_pins": 15,
+    "scratch_remaining": 0,
+    "status": "PASS"
+  },
+  "core_sha256": "832cb6afee6bc9a638a98b70f255b2d889aac0af5b494468ecf372fe80310d5b",
+  "independent_looks": 0,
+  "initial_readback_stop": "The admission hash identifies baseline.py. The first reader applied it to baseline.json and stopped. The corrected reader binds the runner and pins the result and log separately.",
+  "local_readback": {
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-023-recorded-admission-89/admission.json": "86cbe03eef735cd79b7f6f345b5984d93725220b5dda19483e087164b3d448ff",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-023-recorded-admission-89/retained-baseline-bound.log": "370c2b73cca4ec93044c446ae775c821581140b2c504925e6d63d36bc2746ce7",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-023-recorded-admission-89/retained-baseline-result.json": "ad0fae42e20ea59afdcbe7e9aa3231ecbb48771f3645482f16c5488934020df1",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-023-recorded-admission-89/retained-baseline.log": "3059bc87803a256c4c92c6a4552ae645e589384672f555ba225d62b467c86010",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-023-recorded-admission-89/verify-retained-baseline-bound.py": "7ee900c98b4ab293736bc3be0f7f6c786ee546e196ebb0a7f0b3aafbded9c450",
+    "upgrade/private/ri/RI-12/full-closure-p12/attempt-023-recorded-admission-89/verify-retained-baseline.py": "42d34feb95346a8a34511e87af89ebfdf31edcd39e88042526f612f96f7de1c3"
+  },
+  "native_elf_sha256": "0ea762050949016aad546ed9fdbd8f854f9b1af2bcb388578e56434ac653f6af",
+  "native_wheel_sha256": "8249bea3ef8a2e580c4dc8d19ea837f13f9ebce7af84a181552bc14e5195b055",
+  "new_financial_runs": 0,
+  "original_runs_replayed": 0,
+  "peak_rss_bytes": 18477056,
+  "pins": {
+    ".maturin/q121-16-8/attempt-002/imported-invalidated-fx-continuity-88/checkpoints-capture.json": "084c0ba660da3d6808c13aec0be42a7454e5edad1faeab56151b2c51d5bf99f3",
+    ".maturin/q121-16-8/attempt-002/imported-invalidated-fx-continuity-88/exit-custody.json": "a4eeaa412a1c8a6e94432fb441bddb310ff8251e7ece44788c5a37fc420add3b",
+    ".maturin/q121-16-8/attempt-002/imported-invalidated-fx-continuity-88/isolated-prefix.pkl": "12b110f7c2d6f5798118f3c69f053f5231c7d28e84d8bd34502dded250ae9cc8",
+    ".maturin/q121-16-8/attempt-002/imported-invalidated-fx-continuity-88/native36-wheel.json": "47ae3d954252ad93ef91c8e98077bd657af90ecfc4f87fc6ba88fd4fa946319a",
+    ".maturin/q121-16-8/attempt-002/imported-invalidated-fx-continuity-88/native36/quantbt_native-0.4.4-cp312-cp312-linux_x86_64.whl": "8249bea3ef8a2e580c4dc8d19ea837f13f9ebce7af84a181552bc14e5195b055",
+    ".maturin/q121-16-8/attempt-002/imported-invalidated-fx-continuity-88/pooled-cross-prefix.pkl": "d77a5a0806b6dd581ec37581e46d707dfc9ac652ead0c7b750c05ea5630922ef",
+    ".maturin/q121-16-8/attempt-002/imported-invalidated-fx-continuity-88/producer/artifacts-core/quantbt_engine-1.2.1-py3-none-any.whl": "832cb6afee6bc9a638a98b70f255b2d889aac0af5b494468ecf372fe80310d5b",
+    ".maturin/q121-16-8/attempt-002/imported-invalidated-fx-continuity-88/producer/core-artifacts.json": "e2d7d5f56504d0b3f797fa422600b57a493e5d71f1b4eb1a8ac03d314e3ca690",
+    ".maturin/q121-16-8/attempt-002/recorded-fx-order-admission-89/admission.json": "6512a6b5e3e990d05829671e57a9fb677fc916441fa545b99ff1c557a2b2518e",
+    ".maturin/q121-16-8/attempt-002/recorded-fx-order-admission-89/baseline-01.log": "379edb8e92860c0a57f129e57792be51aec24ef3ad99840a5c2566a8cea69f4c",
+    ".maturin/q121-16-8/attempt-002/recorded-fx-order-admission-89/baseline.json": "f8d625628687f9760334c9c1f12ee4d09b3d855d38297d7a430c44d013a311dc",
+    ".maturin/q121-16-8/attempt-002/recorded-fx-order-admission-89/baseline.py": "e470e3fb2b22991ba77aec8ef953ee56f6cafe49aa2a97277b90646e9f6a8d94",
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-88.json": "bb724f264bc78fa4776ef1b7a2f94289386bb387d66e8be8614e1afb0abdef27",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-023-recorded-admission-89/admission.json": "86cbe03eef735cd79b7f6f345b5984d93725220b5dda19483e087164b3d448ff",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-023-recorded-admission-89/verify-retained-baseline-bound.py": "7ee900c98b4ab293736bc3be0f7f6c786ee546e196ebb0a7f0b3aafbded9c450"
+  },
+  "producer_head": "b862add75714747b1c230d3f7a35d8601e8531a0",
+  "qualification": {
+    "restored_order": "PENDING_TERMINAL",
+    "revision_guard": "PENDING_TERMINAL"
+  },
+  "qualified_parent": "b862add75714747b1c230d3f7a35d8601e8531a0",
+  "resources": {
+    "reserve_bytes": 5368709120,
+    "retained_bytes": 2097152,
+    "rss_bytes": 268435456,
+    "seconds": 60,
+    "workers": 1
+  },
+  "retained_scope": {
+    "isolated": {
+      "admission_time": 38,
+      "earlier_cash": [
+        1269,
+        0,
+        1104,
+        0
+      ],
+      "earlier_quote_fills": 1,
+      "fill_time": 40,
+      "late_cash": [
+        1210,
+        50,
+        1104,
+        0
+      ],
+      "late_preserved_original_operations": [
+        71,
+        70
+      ],
+      "late_quote_fills": 0,
+      "late_reason": "order risk valuation/profile unavailable"
+    },
+    "pooled-cross": {
+      "admission_time": 38,
+      "earlier_cash": [
+        1269,
+        0,
+        1104,
+        0
+      ],
+      "earlier_quote_fills": 1,
+      "fill_time": 40,
+      "late_cash": [
+        1210,
+        50,
+        1104,
+        0
+      ],
+      "late_preserved_original_operations": [
+        71,
+        70
+      ],
+      "late_quote_fills": 0,
+      "late_reason": "shared collateral pool valuation unavailable"
+    }
+  },
+  "ri": "a9244751f1c067cd558e3dae069e29e1f9cd1c0c",
+  "schema": "quantbt.ri.phase12.recorded_fx_admission_baseline89.v1",
+  "status": "PASS_PREDECESSOR_BASELINE_ONLY",
+  "terminal_present_at_close": false
+}

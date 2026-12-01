@@ -1,0 +1,343 @@
+{
+  "schema": "quantbt.ri.phase9.installed_common_panel.v1",
+  "status": "QUALIFIED_READ_ONLY_FIXED_BANK_80_LIVE_WFO_OPEN",
+  "baseline": {
+    "ri": "93768aee7237adaf8551299fe9e54e86b236460c",
+    "q121": "ea141a80fc3906268b35084b45275d97a9b8cd6f",
+    "candidate": "084eda9790557daa77526ec9929cbad45c09fd6f",
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-009/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "689d5897d5040fa6488d571b03ff0a0605e24f91c9daab91441a005b801b239e",
+      "bytes": 2556432
+    }
+  },
+  "budget": {
+    "peak_bytes": 33554432,
+    "retained_bytes": 6291456,
+    "reserve_bytes": 5368709120,
+    "rss_bytes": 402653184,
+    "timeout_seconds": 90
+  },
+  "scope": "Public AlphaDiagnostics.qualify_regime_panel on sealed synthetic paths",
+  "counts": {
+    "candidates": 256,
+    "attempts": 257,
+    "states": 6,
+    "ranked_cells": 1020,
+    "complete": 255,
+    "pruned": 1,
+    "failed": 1,
+    "retained_path_samples": 16319,
+    "reported_cells": 1536
+  },
+  "input_bytes": 1360973,
+  "input_manifest": {
+    "bank": {
+      "file": "bank.json",
+      "sha256": "fdc345054dab2d2290ac6e3060a10ba21bcf7a7a2a812b1196a67d651eac5aac",
+      "bytes": 17518
+    },
+    "ledger": {
+      "file": "ledger.json",
+      "sha256": "fc745b52c35c674171bdca01b52204c5a7a702914f7444e93b0d9e0012f011ae",
+      "bytes": 252
+    },
+    "partition": {
+      "file": "partition.json",
+      "sha256": "36767bdbd600c53f3c9cea950b7a8862cf269ccd734fd1827b610124ca87b1fa",
+      "bytes": 7250
+    },
+    "paths": {
+      "file": "paths.json",
+      "sha256": "4ac0a64a8ac697c5b9587a51cdc995f93bf708436cdaf7da0d9a15115205df74",
+      "bytes": 1335953
+    }
+  },
+  "output": {
+    "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/common-panel-80/retained/exact-panel.json",
+    "sha256": "31a173d4c47c4bca7e36043f4b0bb0ae230f1c1cb3d503f1e9aac9273a269d36",
+    "bytes": 932167
+  },
+  "guard_checks": {
+    "retained_count": {
+      "message": "retained regime sample and cell budget exceeded",
+      "seconds": 0.2813988639973104
+    },
+    "report_bytes": {
+      "message": "regime preflight report byte budget exceeded; evidence not truncated",
+      "seconds": 0.2884571165777743
+    },
+    "cutoff": {
+      "message": "future or immature evidence at current cutoff",
+      "seconds": 9.900983422994614e-05
+    }
+  },
+  "guard_cutoff_before_read": true,
+  "exact_report_bytes_identical": true,
+  "peak_rss_bytes": 204328960,
+  "median_seconds": {
+    "fixture_and_input": 0.23456853674724698,
+    "catalog": 0.03715739585459232,
+    "first_public_call": 0.3206347022205591,
+    "reused_catalog_reversed_observations": 0.37355979811400175
+  },
+  "subprocesses": [
+    {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/common-panel-80/retained/process-1.json",
+      "sha256": "23688794f56aaaeadd81e42be8bf51e27b7860b7e2754fd83efa161f34360b07",
+      "observed": {
+        "process": 1,
+        "seconds": {
+          "fixture_and_input": 0.23456853674724698,
+          "catalog": 0.037233303766697645,
+          "first_public_call": 0.3206347022205591,
+          "reused_catalog_reversed_observations": 0.37355979811400175
+        },
+        "input": {
+          "bank": {
+            "file": "bank.json",
+            "sha256": "fdc345054dab2d2290ac6e3060a10ba21bcf7a7a2a812b1196a67d651eac5aac",
+            "bytes": 17518
+          },
+          "ledger": {
+            "file": "ledger.json",
+            "sha256": "fc745b52c35c674171bdca01b52204c5a7a702914f7444e93b0d9e0012f011ae",
+            "bytes": 252
+          },
+          "partition": {
+            "file": "partition.json",
+            "sha256": "36767bdbd600c53f3c9cea950b7a8862cf269ccd734fd1827b610124ca87b1fa",
+            "bytes": 7250
+          },
+          "paths": {
+            "file": "paths.json",
+            "sha256": "4ac0a64a8ac697c5b9587a51cdc995f93bf708436cdaf7da0d9a15115205df74",
+            "bytes": 1335953
+          }
+        },
+        "output": {
+          "sha256": "31a173d4c47c4bca7e36043f4b0bb0ae230f1c1cb3d503f1e9aac9273a269d36",
+          "bytes": 932167
+        },
+        "counts": {
+          "candidates": 256,
+          "attempts": 257,
+          "states": 6,
+          "ranked_cells": 1020,
+          "complete": 255,
+          "pruned": 1,
+          "failed": 1,
+          "retained_path_samples": 16319,
+          "reported_cells": 1536
+        },
+        "ranked_per_state": {
+          "higher": 255,
+          "lower": 255,
+          "higher-2": 255,
+          "lower-2": 255,
+          "UNKNOWN": 0,
+          "empty": 0
+        },
+        "peak_rss_bytes": 204328960,
+        "post_fixture_hwm_bytes": 196337664,
+        "status": "PARTIAL",
+        "refusals": {
+          "retained_count": {
+            "message": "retained regime sample and cell budget exceeded",
+            "seconds": 0.2813988639973104
+          },
+          "report_bytes": {
+            "message": "regime preflight report byte budget exceeded; evidence not truncated",
+            "seconds": 0.2884571165777743
+          },
+          "cutoff": {
+            "message": "future or immature evidence at current cutoff",
+            "seconds": 9.900983422994614e-05
+          }
+        },
+        "financial_calls": 0,
+        "optimizer_calls": 0,
+        "independent_looks": 0
+      }
+    },
+    {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/common-panel-80/retained/process-2.json",
+      "sha256": "a2f8fc1678908515e4e07490df57588438b5cd2e66153058fddd1799b0973150",
+      "observed": {
+        "process": 2,
+        "seconds": {
+          "fixture_and_input": 0.22921929322183132,
+          "catalog": 0.036200018133968115,
+          "first_public_call": 0.310408147983253,
+          "reused_catalog_reversed_observations": 0.37284700479358435
+        },
+        "input": {
+          "bank": {
+            "file": "bank.json",
+            "sha256": "fdc345054dab2d2290ac6e3060a10ba21bcf7a7a2a812b1196a67d651eac5aac",
+            "bytes": 17518
+          },
+          "ledger": {
+            "file": "ledger.json",
+            "sha256": "fc745b52c35c674171bdca01b52204c5a7a702914f7444e93b0d9e0012f011ae",
+            "bytes": 252
+          },
+          "partition": {
+            "file": "partition.json",
+            "sha256": "36767bdbd600c53f3c9cea950b7a8862cf269ccd734fd1827b610124ca87b1fa",
+            "bytes": 7250
+          },
+          "paths": {
+            "file": "paths.json",
+            "sha256": "4ac0a64a8ac697c5b9587a51cdc995f93bf708436cdaf7da0d9a15115205df74",
+            "bytes": 1335953
+          }
+        },
+        "output": {
+          "sha256": "31a173d4c47c4bca7e36043f4b0bb0ae230f1c1cb3d503f1e9aac9273a269d36",
+          "bytes": 932167
+        },
+        "counts": {
+          "candidates": 256,
+          "attempts": 257,
+          "states": 6,
+          "ranked_cells": 1020,
+          "complete": 255,
+          "pruned": 1,
+          "failed": 1,
+          "retained_path_samples": 16319,
+          "reported_cells": 1536
+        },
+        "ranked_per_state": {
+          "higher": 255,
+          "lower": 255,
+          "higher-2": 255,
+          "lower-2": 255,
+          "UNKNOWN": 0,
+          "empty": 0
+        },
+        "peak_rss_bytes": 196567040,
+        "post_fixture_hwm_bytes": 192724992,
+        "status": "PARTIAL",
+        "refusals": {},
+        "financial_calls": 0,
+        "optimizer_calls": 0,
+        "independent_looks": 0
+      }
+    },
+    {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/common-panel-80/retained/process-3.json",
+      "sha256": "4201ea95cda5106e7163981e2b2c772a6bff4cf2645e7f0acddc86134a7f2f81",
+      "observed": {
+        "process": 3,
+        "seconds": {
+          "fixture_and_input": 0.23638679133728147,
+          "catalog": 0.03715739585459232,
+          "first_public_call": 0.32178474124521017,
+          "reused_catalog_reversed_observations": 0.3986472967080772
+        },
+        "input": {
+          "bank": {
+            "file": "bank.json",
+            "sha256": "fdc345054dab2d2290ac6e3060a10ba21bcf7a7a2a812b1196a67d651eac5aac",
+            "bytes": 17518
+          },
+          "ledger": {
+            "file": "ledger.json",
+            "sha256": "fc745b52c35c674171bdca01b52204c5a7a702914f7444e93b0d9e0012f011ae",
+            "bytes": 252
+          },
+          "partition": {
+            "file": "partition.json",
+            "sha256": "36767bdbd600c53f3c9cea950b7a8862cf269ccd734fd1827b610124ca87b1fa",
+            "bytes": 7250
+          },
+          "paths": {
+            "file": "paths.json",
+            "sha256": "4ac0a64a8ac697c5b9587a51cdc995f93bf708436cdaf7da0d9a15115205df74",
+            "bytes": 1335953
+          }
+        },
+        "output": {
+          "sha256": "31a173d4c47c4bca7e36043f4b0bb0ae230f1c1cb3d503f1e9aac9273a269d36",
+          "bytes": 932167
+        },
+        "counts": {
+          "candidates": 256,
+          "attempts": 257,
+          "states": 6,
+          "ranked_cells": 1020,
+          "complete": 255,
+          "pruned": 1,
+          "failed": 1,
+          "retained_path_samples": 16319,
+          "reported_cells": 1536
+        },
+        "ranked_per_state": {
+          "higher": 255,
+          "lower": 255,
+          "higher-2": 255,
+          "lower-2": 255,
+          "UNKNOWN": 0,
+          "empty": 0
+        },
+        "peak_rss_bytes": 199315456,
+        "post_fixture_hwm_bytes": 195440640,
+        "status": "PARTIAL",
+        "refusals": {},
+        "financial_calls": 0,
+        "optimizer_calls": 0,
+        "independent_looks": 0
+      }
+    }
+  ],
+  "retained_setup": {
+    "harness": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/common-panel-80/panel.py",
+      "sha256": "5a259ebadf3a13918e9fdaeb6402089e95bbd853201c667a35ea45c6a8755f78"
+    },
+    "cleanup": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/common-panel-80/cleanup.json",
+      "sha256": "4889bcb0ec7b31970fbd41bad8416e7f191529e59df4ba0704171b7d7d971607"
+    },
+    "logs": {
+      "offline-install": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/common-panel-80/logs/offline-install.log",
+        "sha256": "2aa6169e6c4b89fb9280fe4b566b4f7fe8cce5888a6d8291a9300d010597674e"
+      },
+      "panel-1": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/common-panel-80/logs/panel-1.log",
+        "sha256": "76f381816598e3233856742c5d975462fccf4d8894278732867a0a01b59c8e17"
+      },
+      "panel-2": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/common-panel-80/logs/panel-2.log",
+        "sha256": "93ca1d529e97eecafbf266a19866a4e52300bcf4c6047304bbf0887811be62bc"
+      },
+      "panel-3": {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/common-panel-80/logs/panel-3.log",
+        "sha256": "2517ae2eb671d117a2c4a294a5e00f3485c310d473eb9c45e4088bf5170a401e"
+      }
+    }
+  },
+  "custody": {
+    "status": "PASS",
+    "before": {
+      "bytes": 6312992768,
+      "inodes": 5642736
+    },
+    "after": {
+      "bytes": 6325489664,
+      "inodes": 5643619
+    },
+    "observed_free_bytes": 12496896,
+    "allocated_scratch_bytes": 12492800,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 21,
+    "process_entries": 174,
+    "retained_bytes": 961532
+  },
+  "financial_calls": 0,
+  "optimizer_calls": 0,
+  "independent_looks": 0,
+  "current_live_workload_gate": "OPEN"
+}

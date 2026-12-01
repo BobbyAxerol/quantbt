@@ -1,0 +1,301 @@
+{
+  "candidate": "ab2e8909e1ac210258141df5d5c02f3d2ee6199f",
+  "cleanup": {
+    "after": {
+      "bytes": 50331648,
+      "inodes": 1274046
+    },
+    "before": {
+      "bytes": 16044032,
+      "inodes": 1272259
+    },
+    "host_processes": 180,
+    "reclaimed_bytes": 34287616,
+    "scratch": 0,
+    "targets": [
+      "objects",
+      "source",
+      "site",
+      "fixtures"
+    ]
+  },
+  "holdout_reads": 0,
+  "native_invocations": 0,
+  "new_financial_executions": 0,
+  "q121": "5a850c09368c3005a6bad65a9d25866de9192b78",
+  "results": {
+    "objects-1048576-installed": {
+      "aggregate_refusal_before_read": true,
+      "baseline_rss_bytes": 184139776,
+      "count": 131070,
+      "detach": {
+        "high_water_rss_bytes": 235233280,
+        "wall_ns": 74735933
+      },
+      "exact_module_count": 374,
+      "independent_look": 0,
+      "input_bytes": 1048576,
+      "output_bytes": 1048571,
+      "output_sha256": "2b3a10612b719d94d63ea8d9688f0cb1af3b47d303da44fc652dd83a28f05b4d",
+      "parse": {
+        "high_water_rss_bytes": 209821696,
+        "wall_ns": 108139843
+      },
+      "peak_rss_bytes": 263733248,
+      "probe_sha256": "54d74c76daa9be8c9623fbf15990ea75bfade96c9404542884148fade339edb1",
+      "raw_sha256": "4d3225a76ada84c6eb6b431419ea2ad49820519979fbaf94efdfc52d5c2cb82a",
+      "rehash": {
+        "high_water_rss_bytes": 209821696,
+        "wall_ns": 3503058
+      },
+      "report": {
+        "high_water_rss_bytes": 263733248,
+        "wall_ns": 181786139
+      },
+      "role": "installed",
+      "shape": "objects",
+      "source_refusal_before_read": true
+    },
+    "objects-1048576-source": {
+      "aggregate_refusal_before_read": true,
+      "baseline_rss_bytes": 185667584,
+      "count": 131070,
+      "detach": {
+        "high_water_rss_bytes": 235401216,
+        "wall_ns": 83041983
+      },
+      "exact_module_count": 374,
+      "independent_look": 0,
+      "input_bytes": 1048576,
+      "output_bytes": 1048571,
+      "output_sha256": "2b3a10612b719d94d63ea8d9688f0cb1af3b47d303da44fc652dd83a28f05b4d",
+      "parse": {
+        "high_water_rss_bytes": 211947520,
+        "wall_ns": 119455340
+      },
+      "peak_rss_bytes": 264962048,
+      "probe_sha256": "b44c73ce43533c16c3d3385f9fa40d64043e97ece04d71992670d58140c0f330",
+      "raw_sha256": "4d3225a76ada84c6eb6b431419ea2ad49820519979fbaf94efdfc52d5c2cb82a",
+      "rehash": {
+        "high_water_rss_bytes": 211947520,
+        "wall_ns": 3460130
+      },
+      "report": {
+        "high_water_rss_bytes": 264962048,
+        "wall_ns": 176846450
+      },
+      "role": "source",
+      "shape": "objects",
+      "source_refusal_before_read": true
+    },
+    "objects-4194304-installed": {
+      "aggregate_refusal_before_read": true,
+      "baseline_rss_bytes": 184143872,
+      "count": 524286,
+      "detach": {
+        "high_water_rss_bytes": 392540160,
+        "wall_ns": 279444039
+      },
+      "exact_module_count": 374,
+      "independent_look": 0,
+      "input_bytes": 4194304,
+      "output_bytes": 4194299,
+      "output_sha256": "5c29a489784818e20736568474e416842466001e0e9d36654f5104c5c2615732",
+      "parse": {
+        "high_water_rss_bytes": 297267200,
+        "wall_ns": 405818636
+      },
+      "peak_rss_bytes": 506351616,
+      "probe_sha256": "8b99d710919e6c15381a13f5cd1e3efbe4977b2e4359e7ec421be842f59cbb12",
+      "raw_sha256": "783bb01a3eecfb5edfb588dc3144904e874773dabe81e551387063d219404f01",
+      "rehash": {
+        "high_water_rss_bytes": 297267200,
+        "wall_ns": 13238832
+      },
+      "report": {
+        "high_water_rss_bytes": 506351616,
+        "wall_ns": 709264867
+      },
+      "role": "installed",
+      "shape": "objects",
+      "source_refusal_before_read": true
+    },
+    "objects-4194304-source": {
+      "aggregate_refusal_before_read": true,
+      "baseline_rss_bytes": 180699136,
+      "count": 524286,
+      "detach": {
+        "high_water_rss_bytes": 394125312,
+        "wall_ns": 247281035
+      },
+      "exact_module_count": 374,
+      "independent_look": 0,
+      "input_bytes": 4194304,
+      "output_bytes": 4194299,
+      "output_sha256": "5c29a489784818e20736568474e416842466001e0e9d36654f5104c5c2615732",
+      "parse": {
+        "high_water_rss_bytes": 293715968,
+        "wall_ns": 406030797
+      },
+      "peak_rss_bytes": 503611392,
+      "probe_sha256": "b9349bae056d6e8ce877ef727ba4b93df274be1e8400a9830415bcb6990d7381",
+      "raw_sha256": "783bb01a3eecfb5edfb588dc3144904e874773dabe81e551387063d219404f01",
+      "rehash": {
+        "high_water_rss_bytes": 293715968,
+        "wall_ns": 12744308
+      },
+      "report": {
+        "high_water_rss_bytes": 503611392,
+        "wall_ns": 641483655
+      },
+      "role": "source",
+      "shape": "objects",
+      "source_refusal_before_read": true
+    },
+    "string-1048576-installed": {
+      "aggregate_refusal_before_read": true,
+      "baseline_rss_bytes": 184913920,
+      "count": 1048564,
+      "detach": {
+        "high_water_rss_bytes": 185995264,
+        "wall_ns": 13294
+      },
+      "exact_module_count": 374,
+      "independent_look": 0,
+      "input_bytes": 1048576,
+      "output_bytes": 1048576,
+      "output_sha256": "78cfc54aefa80443f8d6f7b735f469599ca9fe4a692beb7825b57e6396be32b3",
+      "parse": {
+        "high_water_rss_bytes": 185995264,
+        "wall_ns": 7522200
+      },
+      "peak_rss_bytes": 188346368,
+      "probe_sha256": "565afdff1694ddb83bdea11880d76d4543aaf33839de64eaf97d78d16d68925a",
+      "raw_sha256": "78cfc54aefa80443f8d6f7b735f469599ca9fe4a692beb7825b57e6396be32b3",
+      "rehash": {
+        "high_water_rss_bytes": 185995264,
+        "wall_ns": 3412255
+      },
+      "report": {
+        "high_water_rss_bytes": 188346368,
+        "wall_ns": 11720961
+      },
+      "role": "installed",
+      "shape": "string",
+      "source_refusal_before_read": true
+    },
+    "string-1048576-source": {
+      "aggregate_refusal_before_read": true,
+      "baseline_rss_bytes": 185344000,
+      "count": 1048564,
+      "detach": {
+        "high_water_rss_bytes": 187297792,
+        "wall_ns": 11233
+      },
+      "exact_module_count": 374,
+      "independent_look": 0,
+      "input_bytes": 1048576,
+      "output_bytes": 1048576,
+      "output_sha256": "78cfc54aefa80443f8d6f7b735f469599ca9fe4a692beb7825b57e6396be32b3",
+      "parse": {
+        "high_water_rss_bytes": 187297792,
+        "wall_ns": 8322366
+      },
+      "peak_rss_bytes": 188645376,
+      "probe_sha256": "18ffed40abad742b1d1a65956011301760788686537a0c1b397b3da1e0ba891f",
+      "raw_sha256": "78cfc54aefa80443f8d6f7b735f469599ca9fe4a692beb7825b57e6396be32b3",
+      "rehash": {
+        "high_water_rss_bytes": 187297792,
+        "wall_ns": 3124629
+      },
+      "report": {
+        "high_water_rss_bytes": 188645376,
+        "wall_ns": 9931172
+      },
+      "role": "source",
+      "shape": "string",
+      "source_refusal_before_read": true
+    },
+    "string-4194304-installed": {
+      "aggregate_refusal_before_read": true,
+      "baseline_rss_bytes": 180801536,
+      "count": 4194292,
+      "detach": {
+        "high_water_rss_bytes": 193507328,
+        "wall_ns": 13255
+      },
+      "exact_module_count": 374,
+      "independent_look": 0,
+      "input_bytes": 4194304,
+      "output_bytes": 4194304,
+      "output_sha256": "75c2a31822e65a3b3d4f293bb8809777ac3f93cdc697f565f578f17aae53320e",
+      "parse": {
+        "high_water_rss_bytes": 193507328,
+        "wall_ns": 31249074
+      },
+      "peak_rss_bytes": 200966144,
+      "probe_sha256": "e4c4c02e090a65c7503af08b25ffd7de3fc2439f73145220926863c935eb3d1f",
+      "raw_sha256": "75c2a31822e65a3b3d4f293bb8809777ac3f93cdc697f565f578f17aae53320e",
+      "rehash": {
+        "high_water_rss_bytes": 193507328,
+        "wall_ns": 12535018
+      },
+      "report": {
+        "high_water_rss_bytes": 200966144,
+        "wall_ns": 45420895
+      },
+      "role": "installed",
+      "shape": "string",
+      "source_refusal_before_read": true
+    },
+    "string-4194304-source": {
+      "aggregate_refusal_before_read": true,
+      "baseline_rss_bytes": 182317056,
+      "count": 4194292,
+      "detach": {
+        "high_water_rss_bytes": 194813952,
+        "wall_ns": 13562
+      },
+      "exact_module_count": 374,
+      "independent_look": 0,
+      "input_bytes": 4194304,
+      "output_bytes": 4194304,
+      "output_sha256": "75c2a31822e65a3b3d4f293bb8809777ac3f93cdc697f565f578f17aae53320e",
+      "parse": {
+        "high_water_rss_bytes": 194813952,
+        "wall_ns": 31073261
+      },
+      "peak_rss_bytes": 202371072,
+      "probe_sha256": "ab268faf85d41be32a20b8afb727f0a97f65c65b18b73a52a91955a43a265c5c",
+      "raw_sha256": "75c2a31822e65a3b3d4f293bb8809777ac3f93cdc697f565f578f17aae53320e",
+      "rehash": {
+        "high_water_rss_bytes": 194813952,
+        "wall_ns": 12791294
+      },
+      "report": {
+        "high_water_rss_bytes": 202371072,
+        "wall_ns": 45789038
+      },
+      "role": "source",
+      "shape": "string",
+      "source_refusal_before_read": true
+    }
+  },
+  "retained_hashes": {
+    "upgrade/local/ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-imported-cash-receipts-120.json": "85be556f7a2f0ebcbcbb457338593b1726be95b7e8a0adbffaf9425e58daaa31",
+    "upgrade/local/ri-v1.2/src/quantbt/mode5/dossier/evidence.py": "39237aa1e903c1df3837c6ddba6637b43c2f90bc735380a875ccaea68514b36b",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-parsed-memory-120/admission.md": "bd521c0e2a8d32aace4ada87596091afce1e77c55f0b958dea3f8d27c9f1a481",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-parsed-memory-120/mount.sh": "c17db20e39bcabd6899ccab5474f801b0085264e1e705bfd73deb9feedc8c3ed",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-parsed-memory-120/probe.py": "44b5abcad2aa2e135c41bb130f135f1b3ffd2c5031de38eaa8e0430691546abd",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-parsed-memory-120/run.py": "142e01645fc67fbdbc63233261c955e080f38ba105876829b08d8e1135ad7b95",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-166-static-imported-cash-receipts-120/retained-control/candidate-parent-relative.pack": "e2c753325e451bb78236196ff0b8c04b41633d25fa6372713068e2f385619bfb",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-166-static-imported-cash-receipts-120/retained-control/candidate_pack.json": "be8ad8ce8fd79714cbac4aa518eddd426dc6f0a101edd8c0eaa81dcbd3db426d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-166-static-imported-cash-receipts-120/retained-control/synchronization.json": "e7221b5cfb7760d04edf723575890646d017987ae90e84a72c92a428c25f4760",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-168-wheels-imported-cash-receipts-120/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl": "24f2f97a7e37f9670f7bc7dc509481abad43f38e8f36a8b266714ce31a3b830d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-168-wheels-imported-cash-receipts-120/artifacts/rebuilt/quantbt_engine-1.2.1-py3-none-any.whl": "24f2f97a7e37f9670f7bc7dc509481abad43f38e8f36a8b266714ce31a3b830d",
+    "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-169-reader-imported-cash-receipts-120/ri_reader_guard.py": "7186826918e2a57bfe50b57786df6020623a8d61040cdbc8f4f997f05bb3a767"
+  },
+  "ri": "6d532cae01898a09ff10ab85e7c62ad00895a4f0",
+  "status": "SCOPED_CATALOG_SHAPE_MEASUREMENT",
+  "wheel_sha256": "24f2f97a7e37f9670f7bc7dc509481abad43f38e8f36a8b266714ce31a3b830d"
+}

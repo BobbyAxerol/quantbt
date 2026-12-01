@@ -1,0 +1,465 @@
+{
+  "schema": "quantbt.ri.full_closure_phase.v1",
+  "phase": 1,
+  "status": "SCOPED_COMPLETE",
+  "recorded_at": "2026-11-29T01:32:12.844728+00:00",
+  "baseline": {
+    "ri": "62355a55463415defe8cb15a63a8d89e9a7f0f52",
+    "q121": "0f36ee6fc2ce3fd1ad5184efc1bf2f4ecec1cc23",
+    "tree": "13a507acdd45289a08218026bd683cc203deefd2",
+    "exact_parents": [
+      "0f36ee6fc2ce3fd1ad5184efc1bf2f4ecec1cc23",
+      "62355a55463415defe8cb15a63a8d89e9a7f0f52"
+    ],
+    "source_pack": {
+      "sha256": "2fa0d087293b54422eb0f62244bb1a788f552c3d66ceae6df19696fedc5863b8",
+      "bytes": 1420250,
+      "candidate_commit": "7b303e4fa791a422eaeb95685d45073fd242b662",
+      "candidate_tree": "13a507acdd45289a08218026bd683cc203deefd2",
+      "exact_parents": [
+        "0f36ee6fc2ce3fd1ad5184efc1bf2f4ecec1cc23",
+        "62355a55463415defe8cb15a63a8d89e9a7f0f52"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "step": 1,
+      "status": "SCOPED_PASS",
+      "observed": "Exact /69 core wheel, sdist, rebuild and native artifact authenticated alongside original /68 finance evidence."
+    },
+    {
+      "step": 2,
+      "status": "SCOPED_PASS",
+      "observed": "Exact isolated candidate and two parent hashes. Only shared committed path was the independently composed plan. Field and clock ownership recorded."
+    },
+    {
+      "step": 3,
+      "status": "SCOPED_PASS",
+      "observed": "16 archived findings and 40 V11 bindings verified to actual source and frozen old receipts; original-lab gaps remain explicit."
+    },
+    {
+      "step": 4,
+      "status": "SCOPED_PASS",
+      "observed": "216 guide rows, 29 completion gates, 68 receipts and 114 exact assertions reconciled, with five live source and receipt debt records."
+    },
+    {
+      "step": 5,
+      "status": "SCOPED_PASS",
+      "observed": "Expected work, owner, evidence and invalidation rules registered for all 60 steps. Current reader verification passes 40 cases."
+    }
+  ],
+  "exact_register": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p01/attempt-001/retained-control/implementation-register.json",
+    "sha256": "46080a24042d5541eca07d32df26b711232fa31268ac3d5085ebd238d4f016d1"
+  },
+  "verification": {
+    "guide": {
+      "path": "upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md",
+      "sha256": "8f81745465ed3c954cf06e54a3a0b57ffab8d997424d13818735e86f8a4b2b96"
+    },
+    "matrix_counts": {
+      "SCOPED": 206,
+      "NOT_ESTABLISHED": 10
+    },
+    "requirements": 216,
+    "guide_completion_gates": 29,
+    "historical_receipts": 68,
+    "evidence_assertions": 114,
+    "archived_findings": 16,
+    "logical_operations": 31,
+    "v11_bindings": 40,
+    "source": {
+      "cases": 40,
+      "log": {
+        "path": "upgrade/private/ri/RI-12/full-closure-p01/attempt-001/logs/reader-source.log",
+        "sha256": "cd33b00b8d6460aeccdc255ea196607a639d44f3be99a168bd691f65b1157acc"
+      },
+      "report": {
+        "path": "upgrade/private/ri/RI-12/full-closure-p01/attempt-001/retained-control/reader-tests.xml",
+        "sha256": "beef6b10b907052b240a54e256ec74b7a64017c96717fd964e757d5c8061001a"
+      }
+    },
+    "cold": {
+      "status": "PASS",
+      "exact_original_members": 178,
+      "package_sources": 757,
+      "core_source_pins": 773,
+      "native_source_pins": 549,
+      "elf_sha256": "4ddb29ff0e3974c20291671c735c73d3055b9f2ddb93116a4884c0ad842dab01",
+      "new_financial_owners": 0,
+      "replayed_fills": 0,
+      "scopes": {
+        "cross": {
+          "imported": [
+            29,
+            null
+          ],
+          "imported_metric": [
+            2,
+            24,
+            12,
+            0.5
+          ],
+          "audited_imported_cash_anchors": [
+            600,
+            830
+          ],
+          "partial": {
+            "10": {
+              "metrics": [
+                0.0,
+                0.0,
+                0.0,
+                null
+              ],
+              "times": [
+                null,
+                null
+              ]
+            },
+            "11": {
+              "metrics": [
+                0.0,
+                0.0,
+                0.0,
+                null
+              ],
+              "times": [
+                null,
+                null
+              ]
+            },
+            "31": {
+              "metrics": [
+                1.0,
+                -8.0,
+                3.0,
+                0.0
+              ],
+              "times": [
+                null,
+                31
+              ]
+            },
+            "35": {
+              "metrics": [
+                2.0,
+                6.0,
+                6.0,
+                0.5
+              ],
+              "times": [
+                34,
+                31
+              ]
+            }
+          },
+          "restored": {
+            "callbacks": [
+              34
+            ],
+            "fills": 0,
+            "inherited": 5
+          }
+        },
+        "isolated": {
+          "imported": [
+            29,
+            null
+          ],
+          "imported_metric": [
+            2,
+            24,
+            12,
+            0.5
+          ],
+          "audited_imported_cash_anchors": [
+            600,
+            830
+          ],
+          "partial": {
+            "10": {
+              "metrics": [
+                0.0,
+                0.0,
+                0.0,
+                null
+              ],
+              "times": [
+                null,
+                null
+              ]
+            },
+            "11": {
+              "metrics": [
+                0.0,
+                0.0,
+                0.0,
+                null
+              ],
+              "times": [
+                null,
+                null
+              ]
+            },
+            "31": {
+              "metrics": [
+                1.0,
+                -8.0,
+                3.0,
+                0.0
+              ],
+              "times": [
+                null,
+                31
+              ]
+            },
+            "35": {
+              "metrics": [
+                2.0,
+                6.0,
+                6.0,
+                0.5
+              ],
+              "times": [
+                34,
+                31
+              ]
+            }
+          },
+          "restored": {
+            "callbacks": [
+              34
+            ],
+            "fills": 0,
+            "inherited": 5
+          }
+        }
+      }
+    },
+    "pinned_current_evidence": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p01/attempt-001/retained-control/owner-boundaries.json",
+      "sha256": "99f64a883e7e0edc8c3e231e8c91f29dd1e57ffff007497f770d91b87c578184"
+    },
+    "source_origin": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p01/attempt-001/retained-control/test-origin-pins.json",
+      "sha256": "ea5a90c2ef97ae5c08d67464ae4e9470cff257b79d80e5ea1b68241c2772ace2"
+    },
+    "preserved_stops": [
+      {
+        "path": "upgrade/private/ri/RI-12/full-closure-p01/attempt-001/logs/admission-checkpoint-stop.log",
+        "sha256": "ffdaac665f3cbb732c5fbd5a619e5176edb3c0490dfe49f49160c27e8b75655f"
+      },
+      {
+        "path": "upgrade/private/ri/RI-12/full-closure-p01/attempt-001/logs/closure-register.log",
+        "sha256": "d505267e9b2db0865a05f2cf0d576f65a00223dae2c3ad04146215c5b796e852"
+      }
+    ]
+  },
+  "parallel": {
+    "q121": "0f36ee6fc2ce3fd1ad5184efc1bf2f4ecec1cc23",
+    "shared_committed_paths": [
+      "upgrade/implement.md"
+    ],
+    "changes_since_prior": [
+      "docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.json",
+      "docs/upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md",
+      "docs/upgrades/q121-16/GENERAL_COMPLETION_REQUIREMENTS.md",
+      "docs/upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md",
+      "docs/upgrades/q121-16/PHYSICAL_ACTION_IMPORTED_RECEIPTS_REPORT.md",
+      "docs/upgrades/q121-16/PHYSICAL_ACTION_PARTIAL_CANCEL_REPORT.md",
+      "docs/upgrades/q121-16/SESSION_HANDOFF_2026_11_24.md",
+      "docs/upgrades/q121-16/migration.md",
+      "docs/upgrades/q121-16/physical_action_imported_receipts_result.json",
+      "docs/upgrades/q121-16/physical_action_partial_cancel_result.json",
+      "src/quantbt/core/financial_action_history.py",
+      "src/quantbt/core/financial_action_partition.py",
+      "src/quantbt/core/financial_action_plan.py",
+      "src/quantbt/core/financial_action_receipts.py",
+      "src/quantbt/core/financial_fx_attribution.py",
+      "tests/q12116/test_physical_action_imported_receipts.py",
+      "tests/q12116/test_physical_action_partial_cancel.py",
+      "upgrade/implement.md"
+    ],
+    "q121_in_flight": [
+      " M rust/crates/quantbt-engine/src/account/carry/orders/observed/binding.rs",
+      " M rust/native_event/src/financial_transport.rs",
+      " M src/quantbt/core/financial_replay.py",
+      " M upgrade/implement.md",
+      "?? tests/q12116/test_recorded_order_integrity.py",
+      "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+    ],
+    "producer_contracts": [
+      "imported physical actor segmentation",
+      "client receipt clock",
+      "reduce-only partial cancel",
+      "historical FX"
+    ],
+    "ownership": {
+      "q121": "financial producer, risk and lifecycle",
+      "ri": "read-side evidence and claim admission",
+      "wfo": "scheduler/sampler and continuation"
+    },
+    "integration_order": "Terminal Q121 source, then RI egress and diagnostic deltas on isolated trees."
+  },
+  "technical_debt": [
+    {
+      "owner": [
+        "RI-07",
+        "RI-11",
+        "RI-12"
+      ],
+      "phase": [
+        9,
+        10
+      ],
+      "impact": "Dense response v2 may materialize neighbor records before serialized byte limit.",
+      "reference": {
+        "path": "src/quantbt/diagnostics/decisions/response_study.py",
+        "symbol": "compare_regime_representations",
+        "line": 297,
+        "sha256": "1e15fe12da7459f1a922a30d7c6998ccde3a46b7cc0faf5a0f3273b2d8430978"
+      },
+      "next_check": "Maximum permitted feature width and dense roster at paired budget edge, profile peak working bytes and require early refusal or bounded retention."
+    },
+    {
+      "owner": [
+        "WFO",
+        "RI-06/07/08"
+      ],
+      "phase": [
+        6,
+        9
+      ],
+      "impact": "Current exact cross-fit is one split, and frozen-reader resume has narrow producer scope.",
+      "reference": {
+        "path": "src/quantbt/diagnostics/decisions/crossfit.py",
+        "symbol": "compare_crossfit",
+        "line": 105,
+        "sha256": "206ce9db976a0b25412517179fc3abf680a9a49641b2b7d5c9d421829abbd524"
+      },
+      "next_check": "Predeclared blocks and embargo with no row leakage, stable order, complete ledger, distinct fixed/refit uncertainty, pure read checkpoint and portable live state independently."
+    },
+    {
+      "owner": [
+        "Q121",
+        "RI-09/10"
+      ],
+      "phase": [
+        7,
+        8
+      ],
+      "impact": "Collateral and venue resource identity is unavailable in current cohort audit.",
+      "reference": {
+        "path": "src/quantbt/diagnostics/apf/regime_cohort.py",
+        "symbol": "_crowding",
+        "line": 53,
+        "sha256": "2b6e6e5d9d88cda65883eef22ca22b9be1cf89413021efcbdc12278293d47ce4"
+      },
+      "next_check": "An authorized same-capital low-correlation pair with native resource identity and no score or capital side effects."
+    },
+    {
+      "owner": [
+        "Q121",
+        "WFO",
+        "RI-12"
+      ],
+      "phase": [
+        9,
+        12
+      ],
+      "impact": "Local Quick timing and a four-attempt reduction leave whole public schedules unqualified.",
+      "reference": {
+        "path": "docs/upgrades/ri/ri-local-closure-p04-acceptance.json",
+        "sha256": "673493990269ba6ec474d84b5af700cdedcbf4a87e4b3176f5556899a7dea069"
+      },
+      "next_check": "Fixed native/RI-disabled and opt-in workloads with equal retention, callbacks, schedule and prior/default byte parity."
+    },
+    {
+      "owner": [
+        "Original data and access owners",
+        "Independent reviewer",
+        "RI-07"
+      ],
+      "phase": [
+        11
+      ],
+      "impact": "The sole real confirmation action requires authenticated preread binding and operator failure-readback closure.",
+      "reference": {
+        "path": "src/quantbt/diagnostics/decisions/confirmation.py",
+        "symbol": "ConfirmationLedger.run",
+        "line": 252,
+        "sha256": "875d5fefeb96d9be1238b8cbd8e88c440edc5145b7f9422b15d8d1c2ea0ef5f2"
+      },
+      "next_check": "Fixture booking failure and duplicate refusal without new outcome access, then exact independent one-look signed verdict only when authorized."
+    }
+  ],
+  "gaps": [
+    {
+      "owner": [
+        "Original strategy owners",
+        "WFO",
+        "Q121"
+      ],
+      "status": "OPEN_ORIGINAL",
+      "item": "Original HMA, E/D, historical materiality, broader physical accounts and complete risk/capture evidence."
+    },
+    {
+      "owner": [
+        "Q121",
+        "guide and workstation custodians"
+      ],
+      "status": "OPEN_ORIGINAL",
+      "item": "15,988 missing originals and three changed."
+    },
+    {
+      "owner": [
+        "RI-12",
+        "Q121"
+      ],
+      "status": "PLANNED",
+      "item": "Combined /69 RI installed source, launch and release gates remain in their registered later phases."
+    }
+  ],
+  "approval": {
+    "package": "APPROVED_60_STEPS",
+    "next_phase": 2,
+    "further_for_next_phase": false,
+    "separate": [
+      "new access rights",
+      "financial replay",
+      "optimizer",
+      "holdout",
+      "CI",
+      "merge",
+      "release"
+    ]
+  },
+  "cleanup": {
+    "receipt": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p01/attempt-001/custody.json",
+      "sha256": "b50c0339c5240fe59e0ad55dfc7c687919bad289376fa3e6960ae4254e8fdeb2"
+    },
+    "status": "PASS",
+    "protected_paths": 309,
+    "before": {
+      "bytes": 5504860160,
+      "inodes": 5556244
+    },
+    "after": {
+      "bytes": 5523824640,
+      "inodes": 5557746
+    },
+    "observed_free_bytes": 18964480,
+    "remaining_scratch_bytes": 0
+  },
+  "admission": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p01/attempt-001/admission.json",
+    "sha256": "bb755301f92d856dd193cd51a2eb6faee6a6c60d001b59e634e4ee6050df65b9"
+  },
+  "admission_plan_patch": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p01/attempt-001/retained-control/plan-admission.patch",
+    "sha256": "d24799d7a214c2338b41b22ab5cf13d7c78bccb1c39491d53e4b6029d0c42237"
+  }
+}

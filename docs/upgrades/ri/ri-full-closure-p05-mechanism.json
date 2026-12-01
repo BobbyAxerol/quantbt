@@ -1,0 +1,294 @@
+{
+  "schema": "quantbt.ri.full_closure_phase.v1",
+  "phase": 5,
+  "status": "SCOPED_COMPLETE",
+  "recorded_at": "2026-11-29T02:11:09.695139+00:00",
+  "baseline": {
+    "ri": "80968330fbca5c651f94b4768d5a4a31958d07fc",
+    "q121": "55e0595d7a20745abbfa4a466412e1121d2553b0",
+    "source": "665948c237bcf2256638db068f576658164ec85e",
+    "tree": "02b6474776314b42177bf257896ff67b6784e3d2"
+  },
+  "source_pack": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p05/attempt-001/retained-control/candidate-parent-relative.pack",
+    "sha256": "dafb412c95821f501791e4d28269f68569d0d9087fe1ae0a2f48ab1f36cc7e55",
+    "bytes": 1454904
+  },
+  "steps": [
+    {
+      "step": 21,
+      "status": "SCOPED_PASS",
+      "evidence": "Exact authorized lifecycle and original observer/decision/cutoff joins. Ten account windows, 38 labels and retained failures."
+    },
+    {
+      "step": 22,
+      "status": "BLOCKED_ORIGINAL_MATCHED_GRID_MARGIN",
+      "evidence": "Separate actual modeled DCA fills and native margin/availability archives. Exact same-account and fill-to-layer ownership still required."
+    },
+    {
+      "step": 23,
+      "status": "SCOPED_PASS",
+      "evidence": "Cold public reproduction of original typed transition plus installed native fixture for matched booked costs and preregistered model. Observed/modeled clocks, role, currency and window differences checked."
+    },
+    {
+      "step": 24,
+      "status": "SCOPED_PASS",
+      "evidence": "Existing exact lifecycle, native competing recovery, quote/stage bridge and protected-order retained controls. Original broad compensated policy comparison remains gated."
+    },
+    {
+      "step": 25,
+      "status": "SCOPED_PASS",
+      "evidence": "Bound Quick episode and Research hypothesis or abstention bytes to owner evidence on current public diagnostics. Sparse and wrong-grant controls pass."
+    }
+  ],
+  "verification": {
+    "tests_exact_source_native": 52,
+    "compatible_original_cold": true,
+    "test_roster": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p05/attempt-001/retained-control/pytest-retry.xml",
+      "sha256": "8b0518bab8799a357d9e89b5349026e8a99e2acfb9a09c5a3d480696e25f89b9",
+      "bytes": 8124
+    },
+    "original_native": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p05/attempt-001/retained-control/native-import.json",
+      "sha256": "4c588e23afb03652a67372377cde8ee3598ed88e8a8ada4bfc30723184e1b890",
+      "bytes": 74745
+    },
+    "audit": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p05/attempt-001/retained-control/mechanism-cold.json",
+      "sha256": "e5bd83b97bbb80ef82eff4eb781f8992055b22fd3ac655a11ff38d73a90a662e",
+      "bytes": 32661
+    },
+    "modeled_report": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p05/attempt-001/retained-control/new-transition-oracle/transition-modeled-cost-review.json",
+      "sha256": "4279164b4a610149907d07c89f2cef84ce0fe6cbcf102d96708a49e939012e02",
+      "bytes": 21952
+    },
+    "source_evidence_pins": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p05/attempt-001/retained-control/inventory.json",
+      "sha256": "87b87a548b11e9eda8f3fca2cdd6ee79f5d719a36e6f46bf7a2f64894543a5a8",
+      "bytes": 7982
+    },
+    "command_resources": {
+      "stage-sync": {
+        "wall_seconds": 6.3,
+        "max_rss_kib": 36044,
+        "path": "upgrade/private/ri/RI-12/full-closure-p05/attempt-001/logs/stage-sync.log",
+        "sha256": "361410bab3b2cdff79bf5d1e2df668ebcecb5c5cc22214803d24213d89360903",
+        "bytes": 196
+      },
+      "test-inputs": {
+        "wall_seconds": 0.08,
+        "max_rss_kib": 16708,
+        "path": "upgrade/private/ri/RI-12/full-closure-p05/attempt-001/logs/test-inputs.log",
+        "sha256": "29abb4e3a277de57c73e0deba814950c8e7aca143288d195f52dc7b998ebe53c",
+        "bytes": 127
+      },
+      "install-native": {
+        "wall_seconds": 0.24,
+        "max_rss_kib": 31904,
+        "path": "upgrade/private/ri/RI-12/full-closure-p05/attempt-001/logs/install-native.log",
+        "sha256": "dda777615afb608d467e9e0f284c4f33c16b5feb552ae981e7f4486091a92efc",
+        "bytes": 412
+      },
+      "test-inputs-retry": {
+        "wall_seconds": 0.07,
+        "max_rss_kib": 16464,
+        "path": "upgrade/private/ri/RI-12/full-closure-p05/attempt-001/logs/test-inputs-retry.log",
+        "sha256": "ba3076713b1aaf6da7fb686f54e5b958032d9dbc317485e6453df570993ec636",
+        "bytes": 127
+      },
+      "retain-source-retry": {
+        "wall_seconds": 0.57,
+        "max_rss_kib": 16324,
+        "path": "upgrade/private/ri/RI-12/full-closure-p05/attempt-001/logs/retain-source-retry.log",
+        "sha256": "33fa3fb99d6592f96f929ebf039aa51d32b883f3331b1a38e14474525b2921df",
+        "bytes": 118
+      },
+      "retain-source": {
+        "wall_seconds": 0.55,
+        "max_rss_kib": 16312,
+        "path": "upgrade/private/ri/RI-12/full-closure-p05/attempt-001/logs/retain-source.log",
+        "sha256": "e19b468e552cd42be49fa409424e82200d4df82aab4ba10a061c5cb2c442d331",
+        "bytes": 118
+      },
+      "stage-overlay-retry": {
+        "wall_seconds": 0.16,
+        "max_rss_kib": 16608,
+        "path": "upgrade/private/ri/RI-12/full-closure-p05/attempt-001/logs/stage-overlay-retry.log",
+        "sha256": "cd7371f5567dde2cc539a7c864dc762cb91f3ddb8c958aa171e44c8086b1b056",
+        "bytes": 150
+      },
+      "cold-mechanism": {
+        "wall_seconds": 2.95,
+        "max_rss_kib": 177584,
+        "path": "upgrade/private/ri/RI-12/full-closure-p05/attempt-001/logs/cold-mechanism.log",
+        "sha256": "a4dcfa2edf6fc41cc622fc662c982937fae1874fdd3ab9265730f6e56ddba671",
+        "bytes": 157
+      },
+      "tests-source-exact-native": {
+        "wall_seconds": 11.22,
+        "max_rss_kib": 212708,
+        "path": "upgrade/private/ri/RI-12/full-closure-p05/attempt-001/logs/tests-source-exact-native.log",
+        "sha256": "eb3ca91cefd54462406275e9944611589018614e81eff11c48438be1fdee85d4",
+        "bytes": 11320
+      },
+      "tests-exact-native-retry": {
+        "wall_seconds": 10.19,
+        "max_rss_kib": 211912,
+        "path": "upgrade/private/ri/RI-12/full-closure-p05/attempt-001/logs/tests-exact-native-retry.log",
+        "sha256": "6583f550b6f96f5e18b22eebd001b1fc06e9e44b35de717e683640c2b664b239",
+        "bytes": 146
+      },
+      "stage-overlay": {
+        "wall_seconds": 0.17,
+        "max_rss_kib": 16664,
+        "path": "upgrade/private/ri/RI-12/full-closure-p05/attempt-001/logs/stage-overlay.log",
+        "sha256": "d9d64053b66134a863c9da6254822fe8c66c97ba4980cda6c6adf043b8896fcb",
+        "bytes": 150
+      }
+    },
+    "scope": "Development-only local diagnostic and existing synthetic transition tests. No new registered strategy, portfolio or optimizer workloads.",
+    "holdout_looks": 0,
+    "archive_replays": 0,
+    "optimizer_executions": 0
+  },
+  "costs": {
+    "currency": "USD",
+    "basis": "NET_RECOGNIZED_FEE_AND_CARRY",
+    "registered": 5,
+    "matched": 1,
+    "matched_observed": 1.008,
+    "matched_modeled": 0.9,
+    "difference": 0.10799999999999998,
+    "recovery_bounds": [
+      0.3333333333333333,
+      0.6666666666666666
+    ]
+  },
+  "coverage": {
+    "before": {
+      "SCOPED": 208,
+      "NOT_ESTABLISHED": 8
+    },
+    "after": {
+      "SCOPED": 209,
+      "NOT_ESTABLISHED": 7
+    },
+    "V11_16": "BLOCKED_ORIGINAL_MATCHED_GRID_MARGIN",
+    "V11_17": "SCOPED_NATIVE_BOOKED_AND_MODELED_COMPONENTS"
+  },
+  "technical_debt": [
+    {
+      "owner": [
+        "RI-05/07",
+        "account/capture producer"
+      ],
+      "item": "Broader account/observer crosswalk and independently recorded policy activation, arrival and cash clocks beyond static close mode."
+    },
+    {
+      "owner": [
+        "RI-05/09",
+        "Q121",
+        "strategy owner"
+      ],
+      "item": "Producer-bound inventory surface for actual grid layers, risks and supported mark extrema."
+    }
+  ],
+  "gaps": [
+    {
+      "owner": [
+        "Q121",
+        "grid strategy/data owner"
+      ],
+      "item": "Same campaign/actor account, order/fill/layer/lot lineage and native margin/witnesses with effective availability. Retained DCA and risk archives are distinct."
+    },
+    {
+      "owner": [
+        "Q121",
+        "QMS",
+        "WFO"
+      ],
+      "item": "Broader actual observer and matched execution control. Native sizing fill at 250 USD and cutoff-24 raw snapshot still require original authority."
+    },
+    {
+      "owner": [
+        "RI-07",
+        "producer owner"
+      ],
+      "item": "Any modeled opportunity loss or policy effect needs a separate registered common-cost pair."
+    }
+  ],
+  "stops": [
+    {
+      "status": "FAILED_COMPATIBILITY_ASSERTION",
+      "receipt": {
+        "path": "upgrade/private/ri/RI-12/full-closure-p05/attempt-001/retained-control/pytest.xml",
+        "sha256": "e63cf85b5b1d30a5c9651091e3ecb7d908cec1edace5305abbb9ad99da260640",
+        "bytes": 19500
+      },
+      "reason": "First comparison changed grant and then expected usage identity parity. Correction compares like grants and additionally asserts usage changes across grants."
+    },
+    {
+      "status": "FAILED_RETRY_METADATA_PROBE",
+      "receipt": {
+        "path": "upgrade/private/ri/RI-12/full-closure-p05/attempt-001/retained-control/stopped-comparison/retry-metadata-probe.log",
+        "sha256": "86ed5fc8a8f57d82d3a73ea9eb433ea3a421dd0fb85da347bfc7b5698b592e87",
+        "bytes": 137
+      }
+    }
+  ],
+  "admission": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p05/attempt-001/admission.json",
+    "sha256": "10489a11596668f5a6b9a64384e5e15e7b0f9cdb76f78e4352c848548d99cd7d",
+    "bytes": 9634
+  },
+  "admission_plan_patch": {
+    "path": "upgrade/private/ri/RI-12/full-closure-p05/attempt-001/retained-control/plan-admission.patch",
+    "sha256": "98502eddf088963bc53374b4a7e94fb4f3c32f2d8ee8db3a84846c62466a0a9c",
+    "bytes": 1818
+  },
+  "cleanup": {
+    "protected_paths": 167,
+    "allocated_scratch_bytes": 50356224,
+    "observed_free_bytes": 50360320,
+    "remaining_scratch_bytes": 0,
+    "reviewed_process_entries": 185,
+    "receipt": {
+      "path": "upgrade/private/ri/RI-12/full-closure-p05/attempt-001/custody.json",
+      "sha256": "9221eec5e68319d1bff44ff7ec0b38b0285aaf4f04aaeffa41301e834b9b6dd0",
+      "bytes": 172352
+    }
+  },
+  "parallel": {
+    "owner": "Q121 owns native account and in-flight checkpoint; RI owns matching and shortfall report",
+    "terminal": "55e0595d7a20745abbfa4a466412e1121d2553b0",
+    "worktree": [
+      "M rust/crates/quantbt-engine/src/account/carry/orders/observed.rs",
+      " M rust/crates/quantbt-engine/src/account/carry/orders/observed/binding.rs",
+      " M rust/crates/quantbt-engine/src/account/carry/stream_checkpoint.rs",
+      " M rust/native_event/src/financial_transport.rs",
+      " M src/quantbt/backends/financial_stream_adapter.py",
+      " M tests/q12116/test_recorded_order_integrity.py",
+      " M upgrade/implement.md",
+      "?? rust/crates/quantbt-engine/src/account/carry/orders/observed/checkpoint.rs",
+      "?? upgrade/QUANTBT_REGIME_INTELLIGENCE_UPGRADE_GUIDE_V1_2_VI.md"
+    ],
+    "shared_files": [
+      "upgrade/implement.md"
+    ]
+  },
+  "approval": {
+    "phase5_local_exit": "ready",
+    "next_phase": 6,
+    "further_for_next_phase": false,
+    "separate": [
+      "new data rights",
+      "fresh finance/optimizer",
+      "holdout",
+      "CI",
+      "merge",
+      "release"
+    ]
+  }
+}

@@ -1,0 +1,703 @@
+{
+  "schema": "quantbt.ri.phase9.installed_catalog_measurement.v1",
+  "status": "SCOPED_INSTALLED_CATALOG_RESOURCE_MEASUREMENT_COMPLETE",
+  "baseline": {
+    "ri": "a2939a165c48a382da54ebaa1339237bde8ca9dc",
+    "q121": "0bdf92bb6220b0c87f00e7d183fc1b48260b04fb",
+    "candidate": "17921407bfb47405f762d7043ad9e847e1fe0c3a",
+    "wheel": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p12/attempt-009/artifacts/direct/quantbt_engine-1.2.1-py3-none-any.whl",
+      "sha256": "689d5897d5040fa6488d571b03ff0a0605e24f91c9daab91441a005b801b239e",
+      "bytes": 2556432
+    }
+  },
+  "budget": {
+    "peak_bytes": 33554432,
+    "retained_bytes": 4194304,
+    "reserve_bytes": 5368709120,
+    "rss_bytes": 268435456,
+    "timeout_seconds": 90
+  },
+  "authorized_role": "synthetic",
+  "input_bytes_per_profile": 4194304,
+  "source_count_per_profile": 2,
+  "dense_rows_per_source": 48000,
+  "measured_matrix_rows": 128,
+  "fixture_promotes_current_live_wfo": false,
+  "sources": {
+    "string": [
+      {
+        "file": "string-0.json",
+        "raw": {
+          "sha256": "188d9eeeeb41536a545484693931250d5a2821765000050694448404d6d80f83",
+          "bytes": 2097152
+        },
+        "canonical": {
+          "sha256": "0d430a0522759ca364b56a0150abca21e367c44ef3e33691bdbd3455cfaaa0e9",
+          "bytes": 2095223
+        }
+      },
+      {
+        "file": "string-1.json",
+        "raw": {
+          "sha256": "2de874a0ad1e44a98c7b8f352070a2bebbc23d2f2dd6aa35d7a438c406cc23df",
+          "bytes": 2097152
+        },
+        "canonical": {
+          "sha256": "068b4ae999535a37d38749a46dbc85a10bf7ff02e7ee28c76f84ce96f3258fc3",
+          "bytes": 2095223
+        }
+      }
+    ],
+    "records": [
+      {
+        "file": "records-0.json",
+        "raw": {
+          "sha256": "a82a999b9306523237ad9a5b012a9f3c153fb00be32e2dde9e9888b5a5919b69",
+          "bytes": 2097152
+        },
+        "canonical": {
+          "sha256": "2e86fe6ba20ca6350f06a9f9d51b51adc335749a0e6d08cc6b37e2c28729d91c",
+          "bytes": 1629886
+        }
+      },
+      {
+        "file": "records-1.json",
+        "raw": {
+          "sha256": "3e4c88816defb85212c5c70fc77ed1941c943751ca04273b0802227fe93a9dcc",
+          "bytes": 2097152
+        },
+        "canonical": {
+          "sha256": "ae3cb2d181f42f4546cc3cae3e933e5e081aa2853353e08ae62a25ff4b45392a",
+          "bytes": 1629886
+        }
+      }
+    ]
+  },
+  "summary": {
+    "string": {
+      "matrix": {
+        "sha256": "781af30879426a63ff983546bafa307240c60bd5e8fc16201f90bbc9df49d3db",
+        "bytes": 42502
+      },
+      "maximum_process_peak_rss_bytes": 190038016,
+      "median_stage_hwm_delta_bytes": {
+        "baseline": 0,
+        "source_cap": 0,
+        "aggregate_cap": 0,
+        "cutoff": 0,
+        "parse": 7286784,
+        "verify_current": 7286784,
+        "matrix_first": 7286784,
+        "matrix_repeat": 7286784,
+        "full_detached_reads": 7286784,
+        "serialize_detached_reads": 9523200
+      },
+      "median_stage_duration_seconds": {
+        "source_cap": 0.00017188023775815964,
+        "aggregate_cap": 0.00029860902577638626,
+        "cutoff": 8.025998249650002e-05,
+        "parse": 0.03019483806565404,
+        "verify_current": 0.013097431976348162,
+        "matrix_first": 0.005004646722227335,
+        "matrix_repeat": 0.0033384650014340878,
+        "full_detached_reads": 0.0006362982094287872,
+        "serialize_detached_reads": 0.027977196965366602
+      }
+    },
+    "records": {
+      "matrix": {
+        "sha256": "876ed69cbee96cad85715937e38bec4b9402b66c59138ace9bdba17b0b0fa5d5",
+        "bytes": 42502
+      },
+      "maximum_process_peak_rss_bytes": 247386112,
+      "median_stage_hwm_delta_bytes": {
+        "baseline": 0,
+        "source_cap": 0,
+        "aggregate_cap": 0,
+        "cutoff": 0,
+        "parse": 30597120,
+        "verify_current": 30597120,
+        "matrix_first": 30597120,
+        "matrix_repeat": 30597120,
+        "full_detached_reads": 66699264,
+        "serialize_detached_reads": 66699264
+      },
+      "median_stage_duration_seconds": {
+        "source_cap": 0.00014189770445227623,
+        "aggregate_cap": 0.00033045606687664986,
+        "cutoff": 0.00010045291855931282,
+        "parse": 0.41699699126183987,
+        "verify_current": 0.013009654358029366,
+        "matrix_first": 0.0035037389025092125,
+        "matrix_repeat": 0.0033284840174019337,
+        "full_detached_reads": 0.778702232055366,
+        "serialize_detached_reads": 0.11988279595971107
+      }
+    }
+  },
+  "measurements": {
+    "string": [
+      {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-exact-79/retained/string-1.json",
+        "sha256": "555628859eda1903190b6dd7077117a60ca0aa7ea515e0fa09ed856f7a33338a",
+        "observed": {
+          "profile": "string",
+          "repeat": 1,
+          "stages": {
+            "baseline": {
+              "rss_bytes": 180736000,
+              "hwm_bytes": 180736000
+            },
+            "source_cap": {
+              "rss_bytes": 180736000,
+              "hwm_bytes": 180736000,
+              "seconds": 0.00020757783204317093,
+              "reason": "evidence catalog source byte cap exceeded"
+            },
+            "aggregate_cap": {
+              "rss_bytes": 180736000,
+              "hwm_bytes": 180736000,
+              "seconds": 0.00029860902577638626,
+              "reason": "evidence catalog aggregate byte cap exceeded"
+            },
+            "cutoff": {
+              "rss_bytes": 180736000,
+              "hwm_bytes": 180736000,
+              "seconds": 8.661812171339989e-05,
+              "reason": "future or immature evidence at current cutoff"
+            },
+            "parse": {
+              "rss_bytes": 187756544,
+              "hwm_bytes": 187756544,
+              "seconds": 0.03019483806565404
+            },
+            "verify_current": {
+              "rss_bytes": 187756544,
+              "hwm_bytes": 187756544,
+              "seconds": 0.013097431976348162
+            },
+            "matrix_first": {
+              "rss_bytes": 187756544,
+              "hwm_bytes": 187756544,
+              "seconds": 0.005004646722227335
+            },
+            "matrix_repeat": {
+              "rss_bytes": 187756544,
+              "hwm_bytes": 187756544,
+              "seconds": 0.0033384650014340878
+            },
+            "full_detached_reads": {
+              "rss_bytes": 187756544,
+              "hwm_bytes": 187756544,
+              "seconds": 0.0006362982094287872
+            },
+            "serialize_detached_reads": {
+              "rss_bytes": 187895808,
+              "hwm_bytes": 189992960,
+              "seconds": 0.027187472209334373
+            }
+          },
+          "process_peak_rss_bytes": 189992960,
+          "matrix_rows": 128,
+          "matrix": {
+            "sha256": "781af30879426a63ff983546bafa307240c60bd5e8fc16201f90bbc9df49d3db",
+            "bytes": 42502
+          },
+          "source_reads_before_refusal": 0,
+          "detached": [
+            {
+              "sha256": "0d430a0522759ca364b56a0150abca21e367c44ef3e33691bdbd3455cfaaa0e9",
+              "bytes": 2095223
+            },
+            {
+              "sha256": "068b4ae999535a37d38749a46dbc85a10bf7ff02e7ee28c76f84ce96f3258fc3",
+              "bytes": 2095223
+            }
+          ],
+          "package_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-exact-79/scratch/site/quantbt/mode5/dossier/evidence.py",
+          "watched_imports_at_baseline": [
+            "quantbt.endpoint"
+          ],
+          "financial_calls": 0,
+          "optimizer_calls": 0,
+          "independent_looks": 0
+        }
+      },
+      {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-exact-79/retained/string-2.json",
+        "sha256": "8da1451376b20a552d256af686ef0310d69287f3130bc701e99da3b8afabe8df",
+        "observed": {
+          "profile": "string",
+          "repeat": 2,
+          "stages": {
+            "baseline": {
+              "rss_bytes": 180514816,
+              "hwm_bytes": 180514816
+            },
+            "source_cap": {
+              "rss_bytes": 180514816,
+              "hwm_bytes": 180514816,
+              "seconds": 0.00017188023775815964,
+              "reason": "evidence catalog source byte cap exceeded"
+            },
+            "aggregate_cap": {
+              "rss_bytes": 180514816,
+              "hwm_bytes": 180514816,
+              "seconds": 0.0004257042892277241,
+              "reason": "evidence catalog aggregate byte cap exceeded"
+            },
+            "cutoff": {
+              "rss_bytes": 180514816,
+              "hwm_bytes": 180514816,
+              "seconds": 8.025998249650002e-05,
+              "reason": "future or immature evidence at current cutoff"
+            },
+            "parse": {
+              "rss_bytes": 187801600,
+              "hwm_bytes": 187801600,
+              "seconds": 0.03505819384008646
+            },
+            "verify_current": {
+              "rss_bytes": 187801600,
+              "hwm_bytes": 187801600,
+              "seconds": 0.014663693960756063
+            },
+            "matrix_first": {
+              "rss_bytes": 187801600,
+              "hwm_bytes": 187801600,
+              "seconds": 0.006204636767506599
+            },
+            "matrix_repeat": {
+              "rss_bytes": 187801600,
+              "hwm_bytes": 187801600,
+              "seconds": 0.0041350191459059715
+            },
+            "full_detached_reads": {
+              "rss_bytes": 187801600,
+              "hwm_bytes": 187801600,
+              "seconds": 0.0007776916027069092
+            },
+            "serialize_detached_reads": {
+              "rss_bytes": 187940864,
+              "hwm_bytes": 190038016,
+              "seconds": 0.030952520202845335
+            }
+          },
+          "process_peak_rss_bytes": 190038016,
+          "matrix_rows": 128,
+          "matrix": {
+            "sha256": "781af30879426a63ff983546bafa307240c60bd5e8fc16201f90bbc9df49d3db",
+            "bytes": 42502
+          },
+          "source_reads_before_refusal": 0,
+          "detached": [
+            {
+              "sha256": "0d430a0522759ca364b56a0150abca21e367c44ef3e33691bdbd3455cfaaa0e9",
+              "bytes": 2095223
+            },
+            {
+              "sha256": "068b4ae999535a37d38749a46dbc85a10bf7ff02e7ee28c76f84ce96f3258fc3",
+              "bytes": 2095223
+            }
+          ],
+          "package_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-exact-79/scratch/site/quantbt/mode5/dossier/evidence.py",
+          "watched_imports_at_baseline": [
+            "quantbt.endpoint"
+          ],
+          "financial_calls": 0,
+          "optimizer_calls": 0,
+          "independent_looks": 0
+        }
+      },
+      {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-exact-79/retained/string-3.json",
+        "sha256": "1b0b045c77463d1b557cf4afeb9ff1a9fb9b26b08e41118bac04397858e2603f",
+        "observed": {
+          "profile": "string",
+          "repeat": 3,
+          "stages": {
+            "baseline": {
+              "rss_bytes": 180273152,
+              "hwm_bytes": 180273152
+            },
+            "source_cap": {
+              "rss_bytes": 180273152,
+              "hwm_bytes": 180273152,
+              "seconds": 0.00012478604912757874,
+              "reason": "evidence catalog source byte cap exceeded"
+            },
+            "aggregate_cap": {
+              "rss_bytes": 180273152,
+              "hwm_bytes": 180273152,
+              "seconds": 0.0002775886096060276,
+              "reason": "evidence catalog aggregate byte cap exceeded"
+            },
+            "cutoff": {
+              "rss_bytes": 180273152,
+              "hwm_bytes": 180273152,
+              "seconds": 7.624924182891846e-05,
+              "reason": "future or immature evidence at current cutoff"
+            },
+            "parse": {
+              "rss_bytes": 187662336,
+              "hwm_bytes": 187662336,
+              "seconds": 0.029740772675722837
+            },
+            "verify_current": {
+              "rss_bytes": 187662336,
+              "hwm_bytes": 187662336,
+              "seconds": 0.012798176612704992
+            },
+            "matrix_first": {
+              "rss_bytes": 187662336,
+              "hwm_bytes": 187662336,
+              "seconds": 0.0048084557056427
+            },
+            "matrix_repeat": {
+              "rss_bytes": 187662336,
+              "hwm_bytes": 187662336,
+              "seconds": 0.0032341829501092434
+            },
+            "full_detached_reads": {
+              "rss_bytes": 187662336,
+              "hwm_bytes": 187662336,
+              "seconds": 0.0005543036386370659
+            },
+            "serialize_detached_reads": {
+              "rss_bytes": 187801600,
+              "hwm_bytes": 189898752,
+              "seconds": 0.027977196965366602
+            }
+          },
+          "process_peak_rss_bytes": 189898752,
+          "matrix_rows": 128,
+          "matrix": {
+            "sha256": "781af30879426a63ff983546bafa307240c60bd5e8fc16201f90bbc9df49d3db",
+            "bytes": 42502
+          },
+          "source_reads_before_refusal": 0,
+          "detached": [
+            {
+              "sha256": "0d430a0522759ca364b56a0150abca21e367c44ef3e33691bdbd3455cfaaa0e9",
+              "bytes": 2095223
+            },
+            {
+              "sha256": "068b4ae999535a37d38749a46dbc85a10bf7ff02e7ee28c76f84ce96f3258fc3",
+              "bytes": 2095223
+            }
+          ],
+          "package_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-exact-79/scratch/site/quantbt/mode5/dossier/evidence.py",
+          "watched_imports_at_baseline": [
+            "quantbt.endpoint"
+          ],
+          "financial_calls": 0,
+          "optimizer_calls": 0,
+          "independent_looks": 0
+        }
+      }
+    ],
+    "records": [
+      {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-exact-79/retained/records-1.json",
+        "sha256": "962714e102d3d4e005b8b6b5ee481b69baaf6fcb52d7abf3c41ccdbb4760c580",
+        "observed": {
+          "profile": "records",
+          "repeat": 1,
+          "stages": {
+            "baseline": {
+              "rss_bytes": 180457472,
+              "hwm_bytes": 180457472
+            },
+            "source_cap": {
+              "rss_bytes": 180457472,
+              "hwm_bytes": 180457472,
+              "seconds": 0.00019954517483711243,
+              "reason": "evidence catalog source byte cap exceeded"
+            },
+            "aggregate_cap": {
+              "rss_bytes": 180457472,
+              "hwm_bytes": 180457472,
+              "seconds": 0.00033169519156217575,
+              "reason": "evidence catalog aggregate byte cap exceeded"
+            },
+            "cutoff": {
+              "rss_bytes": 180457472,
+              "hwm_bytes": 180457472,
+              "seconds": 0.00010166782885789871,
+              "reason": "future or immature evidence at current cutoff"
+            },
+            "parse": {
+              "rss_bytes": 207241216,
+              "hwm_bytes": 211054592,
+              "seconds": 0.41699699126183987
+            },
+            "verify_current": {
+              "rss_bytes": 208048128,
+              "hwm_bytes": 211054592,
+              "seconds": 0.013760570902377367
+            },
+            "matrix_first": {
+              "rss_bytes": 208318464,
+              "hwm_bytes": 211054592,
+              "seconds": 0.003494882956147194
+            },
+            "matrix_repeat": {
+              "rss_bytes": 208318464,
+              "hwm_bytes": 211054592,
+              "seconds": 0.0032943948172032833
+            },
+            "full_detached_reads": {
+              "rss_bytes": 247156736,
+              "hwm_bytes": 247156736,
+              "seconds": 0.778702232055366
+            },
+            "serialize_detached_reads": {
+              "rss_bytes": 247156736,
+              "hwm_bytes": 247156736,
+              "seconds": 0.11988279595971107
+            }
+          },
+          "process_peak_rss_bytes": 247156736,
+          "matrix_rows": 128,
+          "matrix": {
+            "sha256": "876ed69cbee96cad85715937e38bec4b9402b66c59138ace9bdba17b0b0fa5d5",
+            "bytes": 42502
+          },
+          "source_reads_before_refusal": 0,
+          "detached": [
+            {
+              "sha256": "2e86fe6ba20ca6350f06a9f9d51b51adc335749a0e6d08cc6b37e2c28729d91c",
+              "bytes": 1629886
+            },
+            {
+              "sha256": "ae3cb2d181f42f4546cc3cae3e933e5e081aa2853353e08ae62a25ff4b45392a",
+              "bytes": 1629886
+            }
+          ],
+          "package_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-exact-79/scratch/site/quantbt/mode5/dossier/evidence.py",
+          "watched_imports_at_baseline": [
+            "quantbt.endpoint"
+          ],
+          "financial_calls": 0,
+          "optimizer_calls": 0,
+          "independent_looks": 0
+        }
+      },
+      {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-exact-79/retained/records-2.json",
+        "sha256": "5297cfa3af297e47ce6d8df35c578b704f3b8fe9fddc2195b17b33e526d3ef1d",
+        "observed": {
+          "profile": "records",
+          "repeat": 2,
+          "stages": {
+            "baseline": {
+              "rss_bytes": 180674560,
+              "hwm_bytes": 180674560
+            },
+            "source_cap": {
+              "rss_bytes": 180674560,
+              "hwm_bytes": 180674560,
+              "seconds": 0.00011537084355950356,
+              "reason": "evidence catalog source byte cap exceeded"
+            },
+            "aggregate_cap": {
+              "rss_bytes": 180674560,
+              "hwm_bytes": 180674560,
+              "seconds": 0.00033045606687664986,
+              "reason": "evidence catalog aggregate byte cap exceeded"
+            },
+            "cutoff": {
+              "rss_bytes": 180674560,
+              "hwm_bytes": 180674560,
+              "seconds": 9.227776899933815e-05,
+              "reason": "future or immature evidence at current cutoff"
+            },
+            "parse": {
+              "rss_bytes": 207478784,
+              "hwm_bytes": 211292160,
+              "seconds": 0.37186562502756715
+            },
+            "verify_current": {
+              "rss_bytes": 208285696,
+              "hwm_bytes": 211292160,
+              "seconds": 0.013009654358029366
+            },
+            "matrix_first": {
+              "rss_bytes": 208556032,
+              "hwm_bytes": 211292160,
+              "seconds": 0.0035037389025092125
+            },
+            "matrix_repeat": {
+              "rss_bytes": 208556032,
+              "hwm_bytes": 211292160,
+              "seconds": 0.0033872690983116627
+            },
+            "full_detached_reads": {
+              "rss_bytes": 247386112,
+              "hwm_bytes": 247386112,
+              "seconds": 0.791601802688092
+            },
+            "serialize_detached_reads": {
+              "rss_bytes": 247386112,
+              "hwm_bytes": 247386112,
+              "seconds": 0.11505389166995883
+            }
+          },
+          "process_peak_rss_bytes": 247386112,
+          "matrix_rows": 128,
+          "matrix": {
+            "sha256": "876ed69cbee96cad85715937e38bec4b9402b66c59138ace9bdba17b0b0fa5d5",
+            "bytes": 42502
+          },
+          "source_reads_before_refusal": 0,
+          "detached": [
+            {
+              "sha256": "2e86fe6ba20ca6350f06a9f9d51b51adc335749a0e6d08cc6b37e2c28729d91c",
+              "bytes": 1629886
+            },
+            {
+              "sha256": "ae3cb2d181f42f4546cc3cae3e933e5e081aa2853353e08ae62a25ff4b45392a",
+              "bytes": 1629886
+            }
+          ],
+          "package_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-exact-79/scratch/site/quantbt/mode5/dossier/evidence.py",
+          "watched_imports_at_baseline": [
+            "quantbt.endpoint"
+          ],
+          "financial_calls": 0,
+          "optimizer_calls": 0,
+          "independent_looks": 0
+        }
+      },
+      {
+        "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-exact-79/retained/records-3.json",
+        "sha256": "aa82da7f9fa5d04b9ee30a17d9d0a904060eaf8b5874cc33e1de4a51dfdd2122",
+        "observed": {
+          "profile": "records",
+          "repeat": 3,
+          "stages": {
+            "baseline": {
+              "rss_bytes": 180547584,
+              "hwm_bytes": 180547584
+            },
+            "source_cap": {
+              "rss_bytes": 180547584,
+              "hwm_bytes": 180547584,
+              "seconds": 0.00014189770445227623,
+              "reason": "evidence catalog source byte cap exceeded"
+            },
+            "aggregate_cap": {
+              "rss_bytes": 180547584,
+              "hwm_bytes": 180547584,
+              "seconds": 0.0002739429473876953,
+              "reason": "evidence catalog aggregate byte cap exceeded"
+            },
+            "cutoff": {
+              "rss_bytes": 180547584,
+              "hwm_bytes": 180547584,
+              "seconds": 0.00010045291855931282,
+              "reason": "future or immature evidence at current cutoff"
+            },
+            "parse": {
+              "rss_bytes": 207159296,
+              "hwm_bytes": 210972672,
+              "seconds": 0.4541113832965493
+            },
+            "verify_current": {
+              "rss_bytes": 207966208,
+              "hwm_bytes": 210972672,
+              "seconds": 0.013000382110476494
+            },
+            "matrix_first": {
+              "rss_bytes": 208236544,
+              "hwm_bytes": 210972672,
+              "seconds": 0.003983032889664173
+            },
+            "matrix_repeat": {
+              "rss_bytes": 208236544,
+              "hwm_bytes": 210972672,
+              "seconds": 0.0033284840174019337
+            },
+            "full_detached_reads": {
+              "rss_bytes": 247070720,
+              "hwm_bytes": 247070720,
+              "seconds": 0.768229179084301
+            },
+            "serialize_detached_reads": {
+              "rss_bytes": 247070720,
+              "hwm_bytes": 247070720,
+              "seconds": 0.12576349871233106
+            }
+          },
+          "process_peak_rss_bytes": 247070720,
+          "matrix_rows": 128,
+          "matrix": {
+            "sha256": "876ed69cbee96cad85715937e38bec4b9402b66c59138ace9bdba17b0b0fa5d5",
+            "bytes": 42502
+          },
+          "source_reads_before_refusal": 0,
+          "detached": [
+            {
+              "sha256": "2e86fe6ba20ca6350f06a9f9d51b51adc335749a0e6d08cc6b37e2c28729d91c",
+              "bytes": 1629886
+            },
+            {
+              "sha256": "ae3cb2d181f42f4546cc3cae3e933e5e081aa2853353e08ae62a25ff4b45392a",
+              "bytes": 1629886
+            }
+          ],
+          "package_origin": "/root/bobby/pool_alpha/quantbt/upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-exact-79/scratch/site/quantbt/mode5/dossier/evidence.py",
+          "watched_imports_at_baseline": [
+            "quantbt.endpoint"
+          ],
+          "financial_calls": 0,
+          "optimizer_calls": 0,
+          "independent_looks": 0
+        }
+      }
+    ]
+  },
+  "refused_before_source_read": [
+    "source_cap",
+    "aggregate_cap",
+    "cutoff"
+  ],
+  "harness_attempts": {
+    "failed": 1,
+    "qualified": 6,
+    "first_failure_exit": 1,
+    "reason": "The first harness expected the installed endpoint module to be unloaded after normal imports.",
+    "recovery": "The successor checks that the observed import set stays constant during the catalog workload.",
+    "first_failure_log": {
+      "path": "upgrade/local/ri-v1.2/upgrade/private/ri/RI-12/full-closure-p09/catalog-exact-79/logs/string-1.log",
+      "sha256": "ce92427ed34edda760cd1d49ad060c12072d6495ffca9439777578255a4fce7a"
+    }
+  },
+  "custody": {
+    "status": "PASS",
+    "before": {
+      "bytes": 6290264064,
+      "inodes": 5643379
+    },
+    "after": {
+      "bytes": 6309773312,
+      "inodes": 5644262
+    },
+    "observed_free_bytes": 19509248,
+    "allocated_scratch_bytes": 19505152,
+    "remaining_scratch_bytes": 0,
+    "protected_paths": 28,
+    "process_entries": 174,
+    "retained_bytes": 39268
+  },
+  "cleanup_receipt_sha256": "6973cb205b5579f8b9f3d2dabc348979bca10971a1882ae655651fbec6b43de7",
+  "independent_looks": 0,
+  "financial_calls": 0,
+  "optimizer_calls": 0,
+  "gates_open": [
+    "catalog_parsed_memory_and_export_bounds_outside_tested_profiles",
+    "ambiguous_catalog_JSON_and_pointer_semantics",
+    "current_matched_wfo_and_reactive_native_workload"
+  ]
+}
