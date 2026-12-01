@@ -71958,6 +71958,20 @@ composition and owner signoff open and creates zero scratch.
 [Overlap report](../docs/upgrades/ri/ri-full-closure-p12-oma-venue-policy-source-overlap-140.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-venue-policy-source-overlap-140.json)
 
+<a id="ri-full-closure-p12-oma-venue-policy-installed-readback-140"></a>
+**Phase 12 OMA quota and maintenance installed readback.**
+Steps 56–57 authenticate the sealed `b614801` artifacts on OMA's
+own /122 producer. All 838 members and 502 cases match in three
+roles. RES-03 retains actual borrow 10 and spot sell 30 at 100,
+booked at 15 with distinct operation IDs. MAR-07 admits at post-fee
+maintenance 250 or 450 and refuses one unit below each boundary.
+The predecessor retains its legacy route and three policy refusals.
+RI rehashes 96 paths with zero scratch or new account executions.
+The OMA reporting commit `8c86260` binds the same 23 evidence hashes.
+Owner and integration gates remain on the current Q121/RI tuple.
+[Installed readback](../docs/upgrades/ri/ri-full-closure-p12-oma-venue-policy-installed-readback-140.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-oma-venue-policy-installed-readback-140.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
