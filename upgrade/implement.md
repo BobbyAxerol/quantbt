@@ -71763,6 +71763,21 @@ seal and the original custodians own the gap dispositions.
 [Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-139.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-139.json)
 
+<a id="ri-full-closure-p12-installed-native-predeclared-submissions-139"></a>
+**Phase 12 /139 installed predeclared submissions.** Steps 56–57
+qualify `cb5a5ead2233` on Q121 `2d4b436`, with two replaced Python
+members, six Rust paths and byte-identical offline core wheels.
+Each of the three reader roles passes 287 cases with 55 fixtures.
+Four current and predecessor native pairs preserve admissions and
+the 12 expiry authority omissions. Trusted synthetic action states
+with four, five and six fields validate the same identity. The
+predeclared ID scope refusal passes before dispatch. Q121 owns
+receipt and expiry authority. RI owns consumer verification. OMA
+retains its pinned tuple. Cleanup rehashes 72 inputs and reclaims
+298,508,288 tmpfs bytes with zero scratch or RI-F looks.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-native-predeclared-submissions-139.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-native-predeclared-submissions-139.json)
+
 **Phase 1 parallel handoff refresh.** Compared commit messages, working
 diffs, detailed guides and unified plans at Q121 `/137` `fb8e8ba`, RI
 `7bc2420` and OMA `0431672`. Q121 and RI have zero textual conflicts.
