@@ -599,7 +599,7 @@ Cleanup verified 55 paths, including the exported verifier and fixture
 receipts, and observed 156,688,384 bytes and 3,800 inodes returned.
 [Frozen issue readback and exact regressions](oma-12-src05-frozen-issue-regressions.json)
 
-The two remaining closing-test rows have distinct owner inputs. RES-03
+At the initial review, two closing-test rows had distinct owner inputs. RES-03
 requires qualified potential-credit eligibility, an explicit native
 quota reservation and release policy, and the alternate actual draw
 trace. MAR-07 requires a dated margin schedule and native tier/deduction
@@ -730,11 +730,10 @@ and exact scope, record effective and known times, and emit the resolved
 policy hash in run evidence. An override that changes a tier schedule
 supplies a coherent replacement with its own units and formula. This
 uses the existing venue-policy resolver as the intended entry point.
-The remaining runtime work is to bind pending credit quota and dynamic
-tier selection to the Q121 producer, then verify the documented override
-on the same public execution route. The arithmetic checks in the snapshot
-cover the source tables and boundary examples. Native closing tests and
-independent acceptance remain open.
+The source intake left native quota binding, tier selection and public
+execution tests for the subsequent candidate. The arithmetic checks in
+the snapshot cover the source tables and boundary examples. The later
+local result is recorded below.
 
 ## Read-only merge readiness after goal resume
 
@@ -776,3 +775,72 @@ requires the destination and tested tree to be named after review.
 [Read-only merge receipt](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-48/readiness.json) ·
 [Q121 /137 evidence](../../../../../../docs/upgrades/q121-16/MODELED_PLACEMENT_HANDOFF_REPORT.md) ·
 [RI /136 installation](../../../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-installed-modeled-working-orders-136.md)
+
+
+## Native RES-03 and MAR-07 modeled closing tests
+
+**Goal and source.** Apply the 2026-12-01 public venue snapshot on the
+approved OMA-12 composition as an opt-in simulation. The baseline is
+`e1842fa` with Q121 `/122 fd80034` and RI `4f4d388`. Native margin
+landed at `7573493` in the isolated checkout. The tested successor is
+`b614801`, with source, core wheels, sdist and native ELF pinned in the
+runtime receipt. The manifest uses SHA-256
+`04d1d2851cc2b160be6ef39d26072037ce3f0306b218e641ce0d129f6fc201c3`.
+[Detailed guide and closing tests](../../../upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17) ·
+[Venue manifest](venue_profile_specs/okx-binance-public-2026-12-01.json) ·
+[Exact runtime receipt](oma-12-venue-policy-runtime.json)
+
+| Guide | Public route and owner | Clock, evidence and local exit |
+| --- | --- | --- |
+| OMA:RES-03 | `QuantBTEndpoint.event_driven(input_mode="orders")` and audited financial stream. OMA owns scoped policy terms. Q121 owns order admission, reservations, matching, cash postings and the accrual cursor. | Ordinary modeled OKX spot limit sells over quote opportunities. A working 1.20 BTC sell with 1.00 BTC owned occupies 0.20 BTC potential quota. A competing claim is rejected before cancel-effective. A replacement can use the returned quota on the cancel-effective clock. The alternate path fills 0.80 then 0.30 BTC, posts exactly 0.10 BTC principal only with the second fill, and retains 0.10 BTC pending. The controlled fixture accrues 0.01 BTC one day after the draw. Restore posts a single suffix fill and preserves quota and terminal balances. |
+| OMA:MAR-07 | `QuantBTEndpoint.fill_replay` and ordinary order risk with committed V2 prices. OMA owns the dated tier schedule. Q121 owns native margin, monetary preview and the acceptance predicate. | OKX BTC-USDT-SWAP selects the tier by exact contract lots. Binance BTCUSDT uses settlement notional and the applicable deduction. Native tests cover both sides of the captured boundaries, the full 99-row OKX schedule and the scoped override. With the literal guide schedule, maintenance is 250 at 50,000 and 450 at 70,000. Native admission accepts a fill at equality after fees and rejects one currency count below, on each installed role. |
+
+**Public binding.** `compile_okx_order_quota_terms` lowers a dated public
+Lv1 ceiling to a carry borrow-terms event. Supply the account, currency,
+precision, knowledge clock and simulation clock explicitly. The native
+owner checks that the currency precision matches. `BorrowQuotaOverrideV1`
+binds account and currency to the source snapshot and carries effective
+and knowledge times plus a reason. The new `carry.borrow` audit fields
+show the resolved policy digest, the currency precision and the current
+pending quota count. The actual draw links to the fill by operation
+sequence, cause and order. The daily rate is prorated by the existing
+carry law from actual debt creation.
+
+`compile_venue_maintenance_schedule` lowers the public snapshot to a
+`TieredMaintenanceRiskProfileV1` for one physical account and one
+linear instrument. `MaintenanceScheduleOverrideV1` requires a complete
+replacement schedule scoped to the selected venue, symbol, source,
+effective time and knowledge time. Risk output records both the source
+and the resolved digest. Initial margin still comes from the explicit
+profile. Both compilers use declared simulation inputs.
+
+**Artifacts and cleanup.** Each of source, direct-wheel installation and
+sdist-built-wheel installation passed the same 502 cases with zero skips.
+The installed origins and 838 package members were verified offline.
+The new core paired with the preserved predecessor ELF passed a legacy
+spot reserve and refused three new opt-in probes at the capability boundary. The exact original candidate
+and first build, test-harness and cleanup failures remain in custody.
+Host review covered 179 processes. Cleanup removed six registered
+inactive scratch roots, rechecked 92 protected hashes and observed
+567,271,424 free bytes and 6,898 inodes returned.
+[Packaging](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-50/package.json) ·
+[Cleanup](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-50/cleanup.json)
+
+**Technical debt and final exit.** These two closing tests pass locally
+for the named modeled scopes. The loan quota currently requires the
+ordinary quote route and a separate order configuration from tiered
+margin. Actual account capacity, authenticated tier activation, joint
+risk, Binance borrow-on-placement and generalized quota resource views
+retain their own validation gates. RI owns downstream cutoff and outcome
+readback on any successor. At the checked tips, Q121 `f7544eb` touches
+ten changed candidate files across carry, order dispatch and transport.
+RI's source checkpoint `2a0eea4` verifies that all ten changed paths
+merge textually on Q121 `/140` and RI `fde0189`. The RI candidate source
+delta shares zero paths. This leaves earlier conflicts elsewhere and the
+runtime composition gate open. Rerun reserve, margin, receipt continuity,
+checkpoint, audit and RI/APF readback on a named composition. OMA-12 final acceptance
+still requires applicable producer and source evidence, independent
+review and the maintainer's destination decision.
+[Candidate overlap](../../../upgrade/local/oma-09-12-goal/oma-12/attempt-50/candidate-overlap.json) ·
+[Predecessor authority register](oma-12-acceptance-register.json) ·
+[RI /140 source overlap](../../../../ri-v1.2/docs/upgrades/ri/ri-full-closure-p12-oma-venue-policy-source-overlap-140.md)

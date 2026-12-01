@@ -62670,11 +62670,11 @@ protected paths and observed 156,688,384 bytes freed. Original inputs,
 dated venue calibration and independent acceptance keep their own gates.
 [Frozen issue and installed test roster](../docs/upgrades/oma/oma-12-src05-frozen-issue-regressions.json)
 
-RES-03 needs owner-approved potential-credit reservation/release and its
-actual draw alternative. The resource view flags potential credit
-unavailable without the qualified policy. MAR-07 needs the dated margin
-schedule and native tier/deduction producer; the existing gross profile
-has one maintenance rate, floor and add-on. OMA policy, Q121 resource and
+At the initial candidate review, RES-03 needed owner-approved
+potential-credit reservation/release and its actual draw alternative. The resource view flags potential credit
+unavailable without the qualified policy. MAR-07 needed a dated margin schedule and native
+tier/deduction producer because the existing gross profile had one
+maintenance rate, floor and add-on. OMA policy, Q121 resource and
 margin owners and the dated venue/data owner retain the corresponding
 closing tests.
 [Requirement and authority register](../docs/upgrades/oma/oma-12-acceptance-register.json)
@@ -62696,9 +62696,36 @@ announcement. It records different borrow clocks, margin bases and
 deduction provenance for each venue. Exact arithmetic checks cover
 the held and released quota and the margin tier boundaries. Caller
 overrides use a new scoped policy revision with parent/source digests
-and effective and known times. Q121 native quota and tier binding,
-public-route closing tests and independent review are still due.
+and effective and known times. The accepted source snapshot was used
+for the separately scoped native candidate below.
 [Source, simulation scope and override contract](../docs/upgrades/oma/oma-12-report.md#public-okx-and-binance-policy-snapshot)
+
+**RES-03 and MAR-07 native candidate.** Goal is to close the two local
+modeled tests from the public manifest while keeping the prior exact
+composition reproducible. The authorized scope used Q121 `/122 fd80034`,
+RI `4f4d388` and detached parent `e1842fa`. Successor `b614801` holds
+and returns potential OKX spot sell quota at native order clocks, posts
+debt only with the eligible fill, and applies dated OKX and Binance
+maintenance tiers on the native risk route. Typed overrides are hash
+bound to their source snapshot. The guide's literal 250/450 maintenance
+cases and post-fee admission boundary pass. RES-03 includes a partial
+fill, competing claim, cancel-effective release, actual interest and
+checkpoint suffix. Source, direct wheel and sdist-built wheel each
+passed 502 cases. The exact predecessor passed a legacy reserve and
+three opt-in guards. The one-worker cleanup returned 567,271,424 observed
+bytes and 6,898 inodes with six named scratch roots removed. Treat the
+two rows as local modeled PASS. Record separate technical debt for
+broader and joint profiles, authenticated account authority and the
+generic potential-credit view. Q121 owns producer acceptance and RI
+owns downstream cutoffs. Latest checked Q121 `f7544eb` overlaps ten
+candidate files and RI `fde0189` has no candidate file overlap. RI
+`2a0eea4` verifies the ten changed paths in a textual preview on /140.
+Before integration, obtain the applicable owner evidence and independent
+review, name the intended destination, and rerun affected contracts on
+that exact composition. OMA-12 final exit remains open.
+[Guide closing tests](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma17) ·
+[Report, evidence and debt](../docs/upgrades/oma/oma-12-report.md#native-res-03-and-mar-07-modeled-closing-tests) ·
+[Pinned runtime and artifacts](../docs/upgrades/oma/oma-12-venue-policy-runtime.json)
 
 **W7 candidate review packet.** The pinned guide supplies 27 checklist
 items across §§19.4–19.5. The packet links each to artifact/evidence
