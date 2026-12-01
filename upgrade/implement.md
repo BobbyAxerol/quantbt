@@ -71067,6 +71067,21 @@ recovery stays with the custodians.
 [Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-132.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-132.json)
 
+<a id="ri-full-closure-p12-installed-modeled-amend-business-ack-132"></a>
+**Phase 12 /132 installed reader and modeled amendment ingress.**
+Steps 56–57 qualify `c386fd1416c4` on Q121 `130087e`.
+All 281 source and installed cases pass in each of three roles.
+The 34 wheel pairs preserve the prior ingress and check revision,
+effect and receipt, legacy defaults and predecessor capability
+refusal. The Q121 fixture digest changes for two other test
+functions and the RI roster is preserved. The stopped fixture
+lineage attempt and the exact clean rerun are retained.
+The adopted matrix still records 102 bare expiry-component
+findings. Cleanup rechecks 171 file pins with zero scratch.
+Final acceptance and producer adoption remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-amend-business-ack-132.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-modeled-amend-business-ack-132.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
