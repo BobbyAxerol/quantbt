@@ -5,6 +5,7 @@ mod account_feedback;
 mod imported_product_receipts;
 mod imported_order_receipts;
 mod imported_working_orders;
+mod imported_modeled_orders;
 mod product_expiry;
 mod admission;
 mod algorithm_guards;

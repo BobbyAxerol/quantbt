@@ -8,6 +8,7 @@ from .outcome_source import OutcomeUnavailable
 
 CAPABILITY = 'financial_imported_terminal_order_receipts_v1'
 MODELED_TERMINAL_CAPABILITY = 'financial_imported_modeled_terminal_receipts_v1'
+MODELED_WORKING_CAPABILITY = 'financial_imported_modeled_working_orders_v1'
 SEED_ROLE = 'imported_terminal_order_receipts'
 WORKING_CAPABILITY = 'financial_imported_working_orders_v1'
 CUMULATIVE_CAPABILITY = 'financial_imported_cumulative_order_history_v1'
@@ -26,10 +27,18 @@ def feedback_digest(body, pending, working=(), scheduled=(), correction=None):
 
 
 def modeled_terminal_authority(request):
+    return _modeled_authority(request, MODELED_TERMINAL_CAPABILITY)
+
+
+def modeled_working_authority(request):
+    return _modeled_authority(request, MODELED_WORKING_CAPABILITY)
+
+
+def _modeled_authority(request, capability):
     from .financial_stream_binding import FinancialStreamRequestBindingV2
 
     return (type(request) is FinancialStreamRequestBindingV2
-            and MODELED_TERMINAL_CAPABILITY in request._root().context()[0].get('financial_transport_capabilities', ()))
+            and capability in request._root().context()[0].get('financial_transport_capabilities', ()))
 
 
 @dataclass(frozen=True, slots=True)
@@ -128,11 +137,13 @@ def validate_pending_order_receipts(segment, packet, predecessor, source):
     if packet is None:
         require(expected is None, 'sealed terminal order feedback was removed')
         return ()
-    modeled = modeled_terminal_authority(segment.binding.executed.request)
+    request = segment.binding.executed.request
+    modeled = modeled_terminal_authority(request)
     require(type(packet) is TerminalOrderFeedback and type(packet.body) is bytes
             and 0 < len(packet.body) <= 2 * 1024**2 and type(packet.pending) is tuple
             and (packet.pending or packet.retains_order_history() or modeled) and len(packet.pending) <= 4096
-            and (not modeled or not packet.retains_order_history())
+            and (not modeled or not packet.retains_order_history()
+                 or modeled_working_authority(request) and packet.working and packet.correction is None)
             and type(packet.working) is tuple and packet.working == segment.working_order_ids
             and type(packet.scheduled) is tuple and len(packet.scheduled) <= 4096 and (packet.working or not packet.scheduled)
             and (packet.correction is None or type(packet.correction) is bytes

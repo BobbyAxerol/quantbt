@@ -6,7 +6,7 @@ use quantbt_engine::account::{
     native_currency::{FinancialErrorV1, FinancialOperationV1, FinancialPositionEffectV1, FinancialResult},
 };
 use quantbt_engine::orders::execution_v1::{ImportedCashReceiptKindV1, ImportedCashReceiptV1, ImportedProductReceiptV1,
-    IMPORTED_RECEIPT_SETUP_ID, OrderActionV1, TerminalOrderFeedbackV1, WorkingOrderHandoffV1};
+    IMPORTED_RECEIPT_SETUP_ID, ModeledWorkingOrderHandoffV1, OrderActionV1, TerminalOrderFeedbackV1, WorkingOrderHandoffV1};
 use serde::{Serialize,Deserialize};
 
 pub(crate) const DRIVER_SCHEMA: &str="quantbt.native_financial_stream_driver.v2";
@@ -96,43 +96,55 @@ pub(crate) struct ImportedFinancialBoundaryV1 {
     pub position_receipts: std::collections::BTreeMap<u64, FinancialPositionEffectV1>,
     pub terminal_orders: Option<TerminalOrderFeedbackV1>,
     pub working_orders: Option<WorkingOrderHandoffV1>,
+    pub modeled_working_orders: Option<ModeledWorkingOrderHandoffV1>,
     pub correction: Option<ImportedCorrectionHandoffV1>,
 }
 
 impl ImportedFinancialBoundaryV1 {
+    pub fn working_book(&self) -> Option<&WorkingOrderHandoffV1> {
+        self.working_orders.as_ref().or_else(|| self.modeled_working_orders.as_ref().map(|row| &row.book))
+    }
+
     pub fn attach_receipts(&self, carry: &mut CarryBundleV1) -> FinancialResult<()> {
         if self.correction.is_some() && self.working_orders.is_none() {
             return Err(FinancialErrorV1::InvalidInput("imported correction requires native working order state"));
         }
-        if self.receipts.is_empty() && self.cash_receipts.is_empty() && self.terminal_orders.is_none() && self.working_orders.is_none() { return Ok(()); }
+        if self.receipts.is_empty() && self.cash_receipts.is_empty() && self.terminal_orders.is_none() && self.working_book().is_none() { return Ok(()); }
         let mut configuration = carry.events.iter().filter(|event|
             matches!(event.action, CarryActionV1::Order(OrderActionV1::Configure { .. })));
         let setup = configuration.next().ok_or(FinancialErrorV1::InvalidInput("imported receipt order setup"))?;
         if configuration.next().is_some() || setup.available_at != self.opening_at
             || self.receipts.len() + self.cash_receipts.len() > 4096
-            || !self.receipts.is_empty() && (!self.cash_receipts.is_empty() || self.terminal_orders.is_some() || self.working_orders.is_some())
-            || self.terminal_orders.is_some() && self.working_orders.is_some()
+            || !self.receipts.is_empty() && (!self.cash_receipts.is_empty() || self.terminal_orders.is_some() || self.working_book().is_some())
+            || self.terminal_orders.is_some() && self.working_book().is_some()
+            || self.modeled_working_orders.is_some() && (!self.position_receipts.is_empty() || self.working_orders.is_some())
         {
             return Err(FinancialErrorV1::InvalidInput("imported receipt order setup"));
         }
         if carry.events.iter().any(|event| event.event_id == IMPORTED_RECEIPT_SETUP_ID) {
             return Err(FinancialErrorV1::DuplicateConflict);
         }
-        let action = match (&self.terminal_orders, &self.working_orders) {
-            (terminal, working) if !self.position_receipts.is_empty() || self.cash_receipts.iter()
+        let action = match (&self.terminal_orders, &self.working_orders, &self.modeled_working_orders) {
+            (_, _, Some(handoff)) => {
+                handoff.validate_new_inputs(&carry.events)?;
+                OrderActionV1::ImportModeledWorkingOrdersV1 {
+                    handoff: Box::new(handoff.clone()), cash: self.cash_receipts.clone(),
+                }
+            }
+            (terminal, working, None) if !self.position_receipts.is_empty() || self.cash_receipts.iter()
                 .any(|row| matches!(row.kind,
                     ImportedCashReceiptKindV1::PositionCorrection | ImportedCashReceiptKindV1::PositionClaimCorrection)) => OrderActionV1::ImportAccountReceiptsV2 {
                 cash: self.cash_receipts.clone(), positions: self.position_receipts.clone(),
                 terminal: terminal.clone(), working: working.clone().map(Box::new),
             },
-            (_, Some(handoff)) => OrderActionV1::ImportWorkingOrdersV1 {
+            (_, Some(handoff), None) => OrderActionV1::ImportWorkingOrdersV1 {
                 handoff: Box::new(handoff.clone()), cash: self.cash_receipts.clone(),
             },
-            (Some(order_reports), None) => OrderActionV1::ImportTerminalOrderReceiptsV1 {
+            (Some(order_reports), None, None) => OrderActionV1::ImportTerminalOrderReceiptsV1 {
                 order_reports: order_reports.clone(), cash: self.cash_receipts.clone(),
             },
-            (None, None) if self.cash_receipts.is_empty() => OrderActionV1::ImportProductReceiptsV1(self.receipts.clone()),
-            (None, None) => OrderActionV1::ImportCashReceiptsV1(self.cash_receipts.clone()),
+            (None, None, None) if self.cash_receipts.is_empty() => OrderActionV1::ImportProductReceiptsV1(self.receipts.clone()),
+            (None, None, None) => OrderActionV1::ImportCashReceiptsV1(self.cash_receipts.clone()),
         };
         carry.events.push(CarryEventV1 {
             event_id: IMPORTED_RECEIPT_SETUP_ID, source_id: (1 << 63) | IMPORTED_RECEIPT_SETUP_ID, source_sequence: 0,
@@ -140,6 +152,14 @@ impl ImportedFinancialBoundaryV1 {
             microstep: 0, revision: 0, causes: vec![setup.event_id], fees: Vec::new(),
             action: CarryActionV1::Order(action),
         });
+        if let Some(handoff) = &self.modeled_working_orders {
+            for event in handoff.inherited_business_events() {
+                if carry.events.iter().any(|row| row.event_id == event.event_id) {
+                    return Err(FinancialErrorV1::DuplicateConflict);
+                }
+                carry.events.push(event);
+            }
+        }
         if let Some(handoff) = &self.correction {
             if carry.events.iter().any(|event| event.event_id == IMPORTED_CORRECTION_SETUP_ID) {
                 return Err(FinancialErrorV1::DuplicateConflict);

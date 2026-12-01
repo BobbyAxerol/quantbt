@@ -11,7 +11,9 @@ from .financial_execution_binding import _component
 from .financial_fx_source import FinancialActionFxSourceV1
 from .financial_imported_product_claims import imported_product_claims
 from .financial_imported_cash_receipts import ordered_product_receipts, unified_receipt_wire
-from .financial_imported_order_receipts import MODELED_TERMINAL_CAPABILITY, modeled_terminal_authority
+from .financial_imported_order_receipts import (
+    MODELED_TERMINAL_CAPABILITY, MODELED_WORKING_CAPABILITY, modeled_terminal_authority, modeled_working_authority,
+)
 from .financial_outcome_pages import _encode
 from .financial_outcome_source import validate_financial_units
 from .financial_reporting_context import prepare_financial_reporting_context
@@ -94,6 +96,10 @@ class FinancialActionImportV1:
         bundle = component.order_bundle
         if bundle is None:
             return
+        if self.modeled_terminal_handoff() and not self.modeled_working_handoff():
+            from .financial_action_plan import validate_modeled_terminal_inputs
+
+            validate_modeled_terminal_inputs(component)
         placements = {}
         working = set(self.working_order_ids())
         for row in bundle.scheduled_commands:
@@ -110,6 +116,10 @@ class FinancialActionImportV1:
 
     def modeled_terminal_handoff(self):
         return modeled_terminal_authority(self.history.segments[-1].binding.executed.request)
+
+    def modeled_working_handoff(self):
+        request = self.history.segments[-1].binding.executed.request
+        return bool(self.working_order_ids()) and modeled_working_authority(request)
 
     def product_claims(self):
         rows = imported_product_claims(self.history.segments[-1].pages,
@@ -155,9 +165,11 @@ class FinancialActionImportV1:
         capabilities = getattr(getattr(request, 'handshake', None), 'required_capabilities', ())
         require(modeled == (MODELED_TERMINAL_CAPABILITY in capabilities),
                 'imported V6 terminal order execution authority differs from sealed predecessor')
+        require(modeled_working_authority(prior.binding.executed.request) == (MODELED_WORKING_CAPABILITY in capabilities),
+                'imported V6 modeled working execution authority differs from sealed predecessor')
         if modeled:
-            require(feedback is not None and not feedback.retains_order_history(),
-                    'imported modeled receipts require the original terminal order history')
+            require(feedback is not None and (self.modeled_working_handoff() or not feedback.retains_order_history()),
+                    'imported modeled receipts require the original order history')
             plan.validate_request(request, execution_source='native', imported=True)
         if feedback is not None:
             original = self.fx_sources[-1].component.order_bundle
@@ -342,3 +354,8 @@ def _native_imported_owner_boundary_v12(before, request, prefix):
                 prefix.requires_cumulative_order_history(), prefix.position_receipts())
     return (opening, tuple(profiles.values()), tuple(sorted(closed)), fx, prefix.product_claims(),
             tuple(row.wire() for row in products), (), None, None), None, False, False, ()
+
+
+def _native_imported_owner_boundary_v13(before, request, prefix):
+    return (*_native_imported_owner_boundary_v12(before, request, prefix),
+            prefix is not None and prefix.modeled_working_handoff())

@@ -75,7 +75,9 @@ impl FinancialAuditPlanV1 {
         );
         let remaining = captured.carry.as_ref().and_then(|value| value.as_ref().ok())
             .map_or(0, |value| self.maximum_auxiliary_rows.saturating_sub(value.rows()));
-        let clock = if self.modeled_terminal_handoff {
+        let clock = if self.modeled_working_handoff {
+            session.capture_execution_clock_with_modeled_working_v1(self.as_of, remaining)
+        } else if self.modeled_terminal_handoff {
             session.capture_execution_clock_with_modeled_handoff_v1(self.as_of, remaining)
         } else if self.modeled_action_receipts {
             session.capture_execution_clock_with_modeled_receipts_v1(self.as_of, remaining)
@@ -146,6 +148,10 @@ impl FinancialAuditOutputV1 {
         -> Option<(Bound<'py, pyo3::types::PyBytes>, Vec<u64>, Vec<u64>, Vec<(u64,u64,u32)>)> {
         let clock = self.observed.clock.as_ref()?.as_ref().ok()?;
         if !clock.complete_owner || self.request_status != "COMPLETE" { return None; }
+        if let Some(handoff) = clock.modeled_working_order_handoff.as_ref() {
+            return Some((pyo3::types::PyBytes::new(py, &handoff.encode()?), handoff.book.feedback.pending_event_ids().collect(),
+                handoff.working_ids().collect(), handoff.scheduled_owners()));
+        }
         let handoff = clock.working_order_handoff.as_ref()?;
         Some((pyo3::types::PyBytes::new(py, &handoff.encode()?), handoff.feedback.pending_event_ids().collect(),
               handoff.working_ids().collect(), handoff.scheduled_owners()))

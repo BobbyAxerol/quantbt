@@ -19,6 +19,7 @@ pub(crate) struct FinancialAuditPlanV1 {
     pub maximum_page_cells: usize,
     pub modeled_action_receipts: bool,
     pub modeled_terminal_handoff: bool,
+    pub modeled_working_handoff: bool,
 }
 
 fn error(message: impl std::fmt::Display) -> PyErr {
@@ -96,6 +97,7 @@ pub(crate) fn lower(request: &Bound<'_, PyAny>) -> PyResult<Option<FinancialAudi
         maximum_page_cells: integer_attr(&plan, "maximum_page_cells")?,
         modeled_action_receipts: false,
         modeled_terminal_handoff: false,
+        modeled_working_handoff: false,
     };
     if opening_at > as_of
         || result.maximum_auxiliary_rows == 0

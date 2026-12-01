@@ -1,5 +1,10 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Modeled working order handoff /136
+
+The /136 paired wheels qualify live working order handoff, pending modeled amend and cancel, and cold restore. General execution and outcome remain open.
+[Report](MODELED_WORKING_HANDOFF_REPORT.md) and [result](modeled_working_handoff_result.json).
+
 ## Modeled terminal receipt handoff /135
 
 The /135 pair qualifies sealed, repeatable modeled terminal receipt handoff and cold restore. Use the current core and native wheel together for this capability.

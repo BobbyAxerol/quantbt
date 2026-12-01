@@ -1,5 +1,10 @@
 # Current Q121 Acceptance And Recorded Scope Decisions
 
+## Modeled working order handoff /136
+
+Rust V6 supports sealed handoff of ordinary native modeled working spot and linear orders. The tested profiles preserve accepted terms, original liquidity residual and age, cash and client receipt clocks.
+[Report](MODELED_WORKING_HANDOFF_REPORT.md) and [result](modeled_working_handoff_result.json).
+
 ## Modeled terminal receipt handoff /135
 
 Rust V6 can detach a terminal modeled order owner while actual client receipts are pending. The receipt-only successor keeps the booked balances, physical owner and original client clock.

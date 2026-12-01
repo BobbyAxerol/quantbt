@@ -10,7 +10,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 const MAX_BYTES: usize = 2 * 1024 * 1024;
 
-fn invalid() -> FinancialErrorV1 {
+pub(super) fn invalid() -> FinancialErrorV1 {
     FinancialErrorV1::InvalidInput("working orders differ from the sealed predecessor")
 }
 
@@ -70,7 +70,12 @@ impl WorkingOrderHandoffV1 {
     }
 
     pub(super) fn validate(&self) -> FinancialResult<()> {
+        self.validate_book(None)
+    }
+
+    pub(super) fn validate_book(&self, modeled_pending: Option<&BTreeSet<u64>>) -> FinancialResult<()> {
         let working: BTreeSet<_> = self.working_ids().collect();
+        let modeled = modeled_pending.is_some();
         if self.orders.is_empty() || self.orders.len() > 4096 || self.commands.len() > 4096 || self.scheduled.len() > 4096
             || !(1 << 61..1 << 62).contains(&self.next_operation) {
             return Err(invalid());
@@ -86,7 +91,7 @@ impl WorkingOrderHandoffV1 {
             row.lifecycle.validate_cumulative_restatements().map_err(|_| invalid())?;
             if !order_ids.insert(row.place.order_id) || row.place.order_id > i64::MAX as u64
                 || Some(row.lifecycle.report_mode()) != self.report_mode()
-                || !row.place.reduce_only || !matches!(row.place.demand, OrderDemandV1::Lots(_))
+                || (!modeled && !row.place.reduce_only) || !matches!(row.place.demand, OrderDemandV1::Lots(_))
                 || row.quote_budget.is_some() || row.sequence >= self.next_priority
                 || row.lifecycle.order_id().0 != row.place.order_id || row.lifecycle.task_id().0 != row.place.task_id
                 || !(row.lifecycle.lifecycle().is_working() || matches!(row.lifecycle.lifecycle(), LifecycleV1::Terminal(_))) {
@@ -124,13 +129,18 @@ impl WorkingOrderHandoffV1 {
                 }
             }
         }
-        if !actions.is_empty() { return Err(invalid()); }
+        if !actions.keys().copied().eq(modeled_pending.into_iter().flatten().copied()) { return Err(invalid()); }
         Ok(())
     }
 
     pub(super) fn stage(&self, account: &FinancialAccountV1, empty: &OrderExecutionStateV1)
         -> FinancialResult<OrderExecutionStateV1> {
-        self.validate()?;
+        self.stage_book(account, empty, None)
+    }
+
+    pub(super) fn stage_book(&self, account: &FinancialAccountV1, empty: &OrderExecutionStateV1,
+        modeled_pending: Option<&BTreeSet<u64>>) -> FinancialResult<OrderExecutionStateV1> {
+        self.validate_book(modeled_pending)?;
         if !self.matches_opening_reservations(&account.opening) || self.report_mode() != Some(empty.profile.report_mode)
             || self.orders.len() > empty.profile.maximum_orders {
             return Err(invalid());
@@ -138,7 +148,8 @@ impl WorkingOrderHandoffV1 {
         let mut staged = empty.clone();
         for order in &self.orders {
             let binding = staged.bindings.get(&order.place.symbol).ok_or_else(invalid)?;
-            if !matches!(binding.kind, OrderInstrumentKindV1::Position { .. }) || order.place.revision_id == 0 {
+            if (modeled_pending.is_none() && !matches!(binding.kind, OrderInstrumentKindV1::Position { .. }))
+                || order.place.revision_id == 0 {
                 return Err(invalid());
             }
             let handle = staged.orders.insert(order.clone()).map_err(|_| FinancialErrorV1::Capacity)?;
@@ -167,6 +178,7 @@ impl CarrySessionV1 {
     pub(in crate::account::carry) fn imported_working_orders(&self) -> Option<&WorkingOrderHandoffV1> {
         match &self.economic.get(&IMPORTED_RECEIPT_SETUP_ID)?.action {
             CarryActionV1::Order(OrderActionV1::ImportWorkingOrdersV1 { handoff, .. }) => Some(handoff),
+            CarryActionV1::Order(OrderActionV1::ImportModeledWorkingOrdersV1 { handoff, .. }) => Some(&handoff.book),
             CarryActionV1::Order(OrderActionV1::ImportAccountReceiptsV2 { working, .. }) => working.as_deref(),
             _ => None,
         }
@@ -180,20 +192,25 @@ impl CarrySessionV1 {
             || terminal == owner.orders.iter().any(|(_, order)| order.lifecycle.lifecycle().is_working()) {
             return None;
         }
+        let handoff = self.capture_working_book(observed_at, budget)?;
+        handoff.validate().ok()?;
+        Some(handoff)
+    }
+
+    pub(super) fn capture_working_book(&self, observed_at: i64, budget: usize) -> Option<WorkingOrderHandoffV1> {
+        let owner = self.order_execution.as_ref()?;
         let scheduled: Vec<_> = self.economic.values().filter(|event| future_order(event).is_some()
             && self.clock.registered_dispatch_v1(event.event_id).is_some_and(|(_, dispatch)| dispatch.is_none()))
             .cloned().collect();
         let budget = budget.checked_sub(owner.orders.len() + owner.commands.len() + scheduled.len())?;
         let feedback = self.capture_order_feedback_context(observed_at, budget)?;
-        let handoff = WorkingOrderHandoffV1 {
+        Some(WorkingOrderHandoffV1 {
             feedback, orders: owner.orders.iter().map(|(_, order)| order.clone()).collect(),
             commands: owner.commands.values().cloned().collect(), scheduled,
             reservations: self.account.state().reservations.values().cloned().collect(),
             next_priority: owner.next_priority, next_operation: owner.next_operation,
             ordinal_offset: self.imported_working_orders().map_or(0, |value| value.ordinal_offset)
                 .checked_add(u64::try_from(self.clock.dispatched_count()).ok()?)?,
-        };
-        handoff.validate().ok()?;
-        Some(handoff)
+        })
     }
 }

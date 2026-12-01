@@ -1,5 +1,10 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+## Modeled working order handoff /136
+
+Add `financial_imported_modeled_working_orders_v1` to the original modeled V6 terminal-handoff capabilities. Bind the original FX request chain and export `action_prefix_for_import` at a completed cut. Supply exact opening cash, positions, mark/FX clocks, order policy and reservations to the successor. Append later opportunities with new event IDs, source-sequence pairs and liquidity IDs. The native prefix carries the pending amend or cancel.
+[Report](MODELED_WORKING_HANDOFF_REPORT.md) and [result](modeled_working_handoff_result.json).
+
 ## Modeled terminal receipt handoff /135
 
 Include `financial_imported_modeled_terminal_receipts_v1` and the modeled receipt capabilities when creating the original audited V6 stream. Finalize the cut, attach its original FX request chain with `with_action_fx_basis` and export `action_prefix_for_import`. Carry the exact cash, positions, FX/mark clocks and order profile into the receipt-only successor and pass the sealed prefix as `imported_action_prefix`.

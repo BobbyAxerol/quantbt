@@ -1,7 +1,7 @@
 //! Detached facts from the same actual clock/account, never a replay or sort
 //! inference. This output-only data adds no serialized owner/checkpoint field.
 use super::*;
-use crate::{account::native_currency::*, orders::execution_v1::{OrderActionV1, TerminalOrderFeedbackV1, WorkingOrderHandoffV1},
+use crate::{account::native_currency::*, orders::execution_v1::{ModeledWorkingOrderHandoffV1, OrderActionV1, TerminalOrderFeedbackV1, WorkingOrderHandoffV1},
     session::causal_clock::*};
 use std::collections::BTreeMap;
 
@@ -57,9 +57,13 @@ pub struct FinancialExecutionClockV2 {
     pub action_receipts: Option<Vec<FinancialActionReceiptV1>>,
     pub terminal_order_feedback: Option<TerminalOrderFeedbackV1>,
     pub working_order_handoff: Option<WorkingOrderHandoffV1>,
+    pub modeled_working_order_handoff: Option<ModeledWorkingOrderHandoffV1>,
     pub terminal_correction_orders: Option<WorkingOrderHandoffV1>,
     pub correction_handoff: Option<ImportedCorrectionHandoffV1>,
 }
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum ReceiptCapture { Recorded, Modeled, ModeledTerminal, ModeledWorking }
 
 impl CarrySessionV1 {
     fn capture_action_receipts_v1(&self, budget: usize, modeled: bool) -> Option<Vec<FinancialActionReceiptV1>> {
@@ -108,6 +112,7 @@ impl CarrySessionV1 {
                     CarryActionV1::Order(OrderActionV1::ImportCashReceiptsV1(cash)
                         | OrderActionV1::ImportTerminalOrderReceiptsV1 { cash, .. }
                         | OrderActionV1::ImportWorkingOrdersV1 { cash, .. }
+                        | OrderActionV1::ImportModeledWorkingOrdersV1 { cash, .. }
                         | OrderActionV1::ImportAccountReceiptsV2 { cash, .. }) => {
                         // The opening seed publishes the first account reports in roster order.
                         let row = cash.get(index)?;
@@ -125,21 +130,28 @@ impl CarrySessionV1 {
 
     pub fn capture_execution_clock_v2(&self, observed_at: i64, max_rows: usize)
         -> FinancialResult<Option<FinancialExecutionClockV2>> {
-        self.capture_execution_clock(observed_at, max_rows, false, false)
+        self.capture_execution_clock(observed_at, max_rows, ReceiptCapture::Recorded)
     }
 
     pub fn capture_execution_clock_with_modeled_receipts_v1(&self, observed_at: i64, max_rows: usize)
         -> FinancialResult<Option<FinancialExecutionClockV2>> {
-        self.capture_execution_clock(observed_at, max_rows, true, false)
+        self.capture_execution_clock(observed_at, max_rows, ReceiptCapture::Modeled)
     }
 
     pub fn capture_execution_clock_with_modeled_handoff_v1(&self, observed_at: i64, max_rows: usize)
         -> FinancialResult<Option<FinancialExecutionClockV2>> {
-        self.capture_execution_clock(observed_at, max_rows, true, true)
+        self.capture_execution_clock(observed_at, max_rows, ReceiptCapture::ModeledTerminal)
     }
 
-    fn capture_execution_clock(&self, observed_at: i64, max_rows: usize, modeled_receipts: bool, modeled_handoff: bool)
+    pub fn capture_execution_clock_with_modeled_working_v1(&self, observed_at: i64, max_rows: usize)
         -> FinancialResult<Option<FinancialExecutionClockV2>> {
+        self.capture_execution_clock(observed_at, max_rows, ReceiptCapture::ModeledWorking)
+    }
+
+    fn capture_execution_clock(&self, observed_at: i64, max_rows: usize, capture: ReceiptCapture)
+        -> FinancialResult<Option<FinancialExecutionClockV2>> {
+        let modeled_receipts = capture != ReceiptCapture::Recorded;
+        let modeled_handoff = matches!(capture, ReceiptCapture::ModeledTerminal | ReceiptCapture::ModeledWorking);
         if self.retention != FinancialRetentionV1::Audit { return Ok(None); }
         if max_rows == 0 || self.frontier.is_some_and(|at| at > observed_at) {
             return Err(FinancialErrorV1::InvalidInput("financial clock capture boundary/budget"));
@@ -173,7 +185,8 @@ impl CarrySessionV1 {
                     Some(CarryActionV1::Order(OrderActionV1::ImportProductReceiptsV1(_))) => "imported_product_receipts",
                     Some(CarryActionV1::Order(OrderActionV1::ImportCashReceiptsV1(_))) => "imported_cash_receipts",
                     Some(CarryActionV1::Order(OrderActionV1::ImportTerminalOrderReceiptsV1 { .. })) => "imported_terminal_order_receipts",
-                    Some(CarryActionV1::Order(OrderActionV1::ImportWorkingOrdersV1 { .. })) => "imported_working_orders",
+                    Some(CarryActionV1::Order(OrderActionV1::ImportWorkingOrdersV1 { .. }
+                        | OrderActionV1::ImportModeledWorkingOrdersV1 { .. })) => "imported_working_orders",
                     Some(CarryActionV1::Order(OrderActionV1::ImportAccountReceiptsV2 { terminal, working, .. })) => {
                         match (working, terminal) {
                             (Some(_), _) => "imported_working_orders",
@@ -265,6 +278,9 @@ impl CarrySessionV1 {
             .and_then(|rows| self.capture_terminal_order_feedback(observed_at, remaining - rows.len(), modeled_handoff));
         let working_order_handoff = detached_receipts.filter(|_| terminal_order_feedback.is_none()).and_then(|rows|
             self.capture_order_handoff(observed_at, remaining - rows.len(), false));
+        let modeled_working_order_handoff = action_receipts.as_ref()
+            .filter(|_| capture == ReceiptCapture::ModeledWorking && terminal_order_feedback.is_none())
+            .and_then(|rows| self.capture_modeled_working_orders(observed_at, remaining - rows.len()));
         let terminal_correction_orders = detached_receipts
             .filter(|_| working_order_handoff.is_none() && self.state.products.claims.values().any(|claim|
                 self.state.products.closed.contains(&(claim.account, claim.instrument))))
@@ -275,7 +291,7 @@ impl CarrySessionV1 {
             account_generation:self.account.generation,last_committed_operation:self.account.last_committed,
             last_available_at:self.account.last_available_at,observed_at,registered_events:registered,
             pending_events:self.clock.pending_len(),complete_owner:!self.poisoned && !self.account.poisoned(),
-            root_mapping_complete,events,roots,action_receipts,terminal_order_feedback,working_order_handoff,
+            root_mapping_complete,events,roots,action_receipts,terminal_order_feedback,working_order_handoff,modeled_working_order_handoff,
             terminal_correction_orders,correction_handoff }))
     }
 }

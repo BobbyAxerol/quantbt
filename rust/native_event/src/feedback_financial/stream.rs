@@ -34,6 +34,7 @@ pub(super) fn policy_identity(
     let mut risk=risk.clone();if let Some(risk)=&mut risk {risk.frame.as_of=0;}
     let modeled_receipts=audit.is_some_and(|plan|plan.modeled_action_receipts);
     let modeled_handoff=audit.is_some_and(|plan|plan.modeled_terminal_handoff);
+    let modeled_working=audit.is_some_and(|plan|plan.modeled_working_handoff);
     let audit=audit.map(|p|(p.opening_at,p.profile_revision,p.budget.maximum_operations(),
         p.budget.maximum_cash_postings(),p.budget.maximum_position_postings(),p.budget.maximum_state_cells(),
         p.maximum_auxiliary_rows,p.page_rows,p.maximum_page_cells));
@@ -43,6 +44,9 @@ pub(super) fn policy_identity(
     }
     if modeled_handoff {
         base=configuration_hash(&(base, crate::financial_transport::MODELED_TERMINAL_HANDOFF))?;
+    }
+    if modeled_working {
+        base=configuration_hash(&(base, crate::financial_transport::MODELED_WORKING_HANDOFF))?;
     }
     if committed_risk {
         configuration_hash(&(base,"financial_stream_committed_risk_report_v1"))
@@ -54,7 +58,20 @@ pub(super) fn validate_receipt_only(
     audit: Option<&crate::financial_audit_request::FinancialAuditPlanV1>,
     carry: Option<&CarryBundleV1>,
     operations: &[quantbt_engine::account::native_currency::FinancialOperationV1],
+    boundary: &ImportedFinancialBoundaryV1,
 ) -> PyResult<()> {
+    if boundary.modeled_working_orders.is_some() {
+        if !audit.is_some_and(|plan| plan.modeled_working_handoff) || !operations.is_empty()
+            || carry.is_none_or(|bundle| bundle.events.iter().any(|event| !matches!(&event.action,
+                CarryActionV1::Order(OrderActionV1::Configure { .. } | OrderActionV1::ConfigureRiskObservationsV2(_)
+                    | OrderActionV1::Submit(_) | OrderActionV1::Opportunity(_))
+                | CarryActionV1::MarkObservation { .. } | CarryActionV1::FxObservation { .. }
+                | CarryActionV1::FxInvalidation { .. })))
+        {
+            return Err(error("imported modeled working owner requires ordinary orders and price observations"));
+        }
+        return Ok(());
+    }
     if audit.is_some_and(|plan| plan.modeled_terminal_handoff)
         && (!operations.is_empty() || carry.is_none_or(|bundle| bundle.events.iter().any(|event|
             !matches!(&event.action, CarryActionV1::Order(
@@ -97,8 +114,11 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
     let mut correction = None;
     let mut completed = false;
     let mut cumulative = false;
+    let mut modeled_working = false;
     let mut position_rows = Vec::<PositionRow>::new();
-    let position_boundary = if bridge.hasattr("_native_imported_owner_boundary_v12")? {
+    let position_boundary = if bridge.hasattr("_native_imported_owner_boundary_v13")? {
+        Some("_native_imported_owner_boundary_v13")
+    } else if bridge.hasattr("_native_imported_owner_boundary_v12")? {
         Some("_native_imported_owner_boundary_v12")
     } else if bridge.hasattr("_native_imported_owner_boundary_v11")? {
         Some("_native_imported_owner_boundary_v11")
@@ -111,7 +131,14 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
     let (opening_at, profiles, closed, fx, claims, receipts, cash, orders, working) = if position_boundary.is_some() || has_v9
         || bridge.hasattr("_native_imported_owner_boundary_v8")?
     {
-        let (boundary, body, complete, cumulative_history) = if let Some(method) = position_boundary {
+        let (boundary, body, complete, cumulative_history) = if position_boundary == Some("_native_imported_owner_boundary_v13") {
+            let (boundary, body, complete, cumulative, rows, modeled) = bridge.getattr("_native_imported_owner_boundary_v13")?
+                .call1((before, request, prefix))?
+                .extract::<(WorkingBoundary<'_>, Option<Bound<'_, PyBytes>>, bool, bool, Vec<PositionRow>, bool)>()?;
+            position_rows = rows;
+            modeled_working = modeled;
+            (boundary, body, complete, cumulative)
+        } else if let Some(method) = position_boundary {
             let (boundary, body, complete, cumulative, rows) = bridge.getattr(method)?
                 .call1((before, request, prefix))?
                 .extract::<(WorkingBoundary<'_>, Option<Bound<'_, PyBytes>>, bool, bool, Vec<PositionRow>)>()?;
@@ -228,7 +255,14 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
     }
     let terminal_orders = orders.map(|body|
         quantbt_engine::orders::execution_v1::TerminalOrderFeedbackV1::decode(body.as_bytes()).map_err(error)).transpose()?;
-    let working_orders = working.map(|body|
+    let modeled_working_orders = if modeled_working {
+        if completed || cumulative || correction.is_some() {
+            return Err(error("modeled working handoff requires its own native book"));
+        }
+        let body = working.as_ref().ok_or_else(|| error("missing modeled working handoff"))?;
+        Some(quantbt_engine::orders::execution_v1::ModeledWorkingOrderHandoffV1::decode(body.as_bytes()).map_err(error)?)
+    } else { None };
+    let working_orders = working.filter(|_| !modeled_working).map(|body|
         quantbt_engine::orders::execution_v1::WorkingOrderHandoffV1::decode_history(body.as_bytes(), completed)
             .map_err(error)).transpose()?;
     use quantbt_engine::orders::lifecycle_v1::ReportModeV1;
@@ -238,7 +272,8 @@ fn imported_boundary(request: &Bound<'_, PyAny>, before: &Bound<'_, PyAny>,
         return Err(error("imported cumulative order history requires its sealed native journal"));
     }
     Ok(Some(ImportedFinancialBoundaryV1 {
-        opening_at, products, fx, receipts, cash_receipts, position_receipts, terminal_orders, working_orders, correction,
+        opening_at, products, fx, receipts, cash_receipts, position_receipts, terminal_orders, working_orders,
+        modeled_working_orders, correction,
     }))
 }
 
@@ -290,7 +325,7 @@ impl FinancialFeedbackOwner {
         let crate::financial_replay::LoweredFinancialRequestV1 {
             financial,carry,risk,committed_stream_risk,recorded_order_risk,has_orders,observations,audit,
         }=crate::financial_replay::lower_request(request,
-            stream.imported.as_ref().and_then(|boundary| boundary.working_orders.as_ref()), true)?;
+            stream.imported.as_ref().and_then(|boundary| boundary.working_book()), true)?;
         check_source(carry.as_ref(),&source)?;
         let algorithms=source=="recorded_reports" && carry.as_ref().is_some_and(|b|b.events.iter().any(|row|
             matches!(&row.action,CarryActionV1::Order(OrderActionV1::ConfigureAlgorithms(_)))));
@@ -312,7 +347,7 @@ impl FinancialFeedbackOwner {
         }
         let mut carry=carry.ok_or_else(||error("stream requires an explicit causal clock budget"))?;
         if let Some(boundary) = &stream.imported {
-            validate_receipt_only(audit.as_ref(), Some(&carry), &financial.operations)?;
+            validate_receipt_only(audit.as_ref(), Some(&carry), &financial.operations, boundary)?;
             boundary.attach_receipts(&mut carry).map_err(error)?;
             boundary.validate_inputs(&financial.operations, &carry.events).map_err(error)?;
         }

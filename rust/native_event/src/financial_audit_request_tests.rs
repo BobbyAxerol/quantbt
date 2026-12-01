@@ -471,6 +471,7 @@ fn page_plan() -> FinancialAuditPlanV1 {
         maximum_page_cells: 137,
         modeled_action_receipts: false,
         modeled_terminal_handoff: false,
+        modeled_working_handoff: false,
     }
 }
 

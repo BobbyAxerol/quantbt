@@ -1,5 +1,28 @@
 # Native session checkpoints
 
+## Sealed modeled working order handoff
+
+The audited Rust V6 stream can transfer ordinary modeled spot and
+linear working orders to a fresh owner. Request
+`financial_imported_modeled_working_orders_v1` together with the
+modeled terminal receipt capabilities at original admission. The
+sealed prefix retains the current limit, outstanding reserve, original
+opportunity clock and remaining liquidity, and pending client receipts
+and declared amend/cancel effects.
+
+Finalize the predecessor at the intended cut and attach its complete
+original request chain with `with_action_fx_basis`. Export
+`action_prefix_for_import()`. Create the successor at the same opening
+timestamp with the sealed balances, positions, reservations, price
+clocks, risk and order policy. Pass the prefix as
+`imported_action_prefix` to `NativeFinancialStreamSessionV2`.
+Append later opportunities with new event IDs, source-sequence pairs and liquidity IDs. A checkpoint of
+the successor can be restored with its original successor request and
+the same prefix.
+
+[Working handoff qualification](upgrades/q121-16/MODELED_WORKING_HANDOFF_REPORT.md) and
+[migration](upgrades/q121-16/migration.md).
+
 [33 durable callback controller](upgrades/q121-16/BAR_CONTROLLER_RESTORE_REPORT.md)
 adds QBTBC001 around unchanged QBTBS001: bounded4MiB typed Python state, complete
 native1MiB caller budget, shared command/order identities, queued commands,

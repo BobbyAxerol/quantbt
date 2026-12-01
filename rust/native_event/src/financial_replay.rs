@@ -20,7 +20,8 @@ pub(crate) fn lower_request(
     working: Option<&WorkingOrderHandoffV1>,
     streaming: bool,
 ) -> PyResult<LoweredFinancialRequestV1> {
-    let (component, committed_stream_risk, modeled_receipts, modeled_handoff) = crate::financial_transport::component(request)?;
+    let (component, committed_stream_risk, modeled_receipts, modeled_handoff, modeled_working) =
+        crate::financial_transport::component(request)?;
     let request = &component;
     let mut audit = crate::financial_audit_request::lower(request)?;
     let mut carry = carry_request::lower(request)?;
@@ -36,6 +37,7 @@ pub(crate) fn lower_request(
         };
         plan.modeled_action_receipts = true;
         plan.modeled_terminal_handoff = modeled_handoff;
+        plan.modeled_working_handoff = modeled_working;
     }
     if recorded_order_risk {
         if risk.is_some() || committed_stream_risk {

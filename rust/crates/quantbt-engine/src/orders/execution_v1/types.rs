@@ -303,6 +303,10 @@ pub enum OrderActionV1 {
         terminal: Option<TerminalOrderFeedbackV1>,
         working: Option<Box<WorkingOrderHandoffV1>>,
     },
+    ImportModeledWorkingOrdersV1 {
+        handoff: Box<ModeledWorkingOrderHandoffV1>,
+        cash: Vec<ImportedCashReceiptV1>,
+    },
 }
 
 pub const IMPORTED_RECEIPT_SETUP_ID: u64 = (1 << 56) + (1 << 48);
@@ -331,6 +335,19 @@ pub struct WorkingOrderHandoffV1 {
     pub(crate) next_priority: u64,
     pub(crate) next_operation: u64,
     pub(crate) ordinal_offset: u64,
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct ModeledWorkingOrderHandoffV1 {
+    pub book: WorkingOrderHandoffV1,
+    pub(crate) opportunities: std::collections::BTreeMap<(u32, i8), super::OpportunityStateV1>,
+    pub(crate) used_liquidity_ids: std::collections::BTreeSet<u64>,
+    pub(crate) used_external_event_ids: std::collections::BTreeSet<u64>,
+    pub(crate) used_external_source_slots: std::collections::BTreeSet<(u64, u64)>,
+    pub(crate) business_plan: Option<super::OrderBusinessResponsePlanV1>,
+    pub(crate) business_pending: std::collections::BTreeSet<u64>,
+    pub(crate) business_resolved: std::collections::BTreeSet<u64>,
+    pub(crate) business_events: Vec<crate::account::carry::CarryEventV1>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
@@ -399,6 +416,7 @@ impl OrderActionV1 {
             | Self::ImportCashReceiptsV1(_)
             | Self::ImportTerminalOrderReceiptsV1 { .. }
             | Self::ImportWorkingOrdersV1 { .. }
+            | Self::ImportModeledWorkingOrdersV1 { .. }
             | Self::ImportCorrectionHistoryV1(_)
             | Self::ImportAccountReceiptsV2 { .. }
             | Self::ConfigureBarController(_)

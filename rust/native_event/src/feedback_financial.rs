@@ -42,9 +42,9 @@ impl FinancialFeedbackOwner {
             financial: native, mut carry, risk: final_risk, committed_stream_risk, recorded_order_risk,
             has_orders: orders, observations, audit,
         } = crate::financial_replay::lower_request(request,
-            imported.and_then(|boundary| boundary.working_orders.as_ref()), stream_source.is_some())?;
+            imported.and_then(|boundary| boundary.working_book()), stream_source.is_some())?;
         if let Some(boundary) = imported {
-            stream::validate_receipt_only(audit.as_ref(), carry.as_ref(), &native.operations)?;
+            stream::validate_receipt_only(audit.as_ref(), carry.as_ref(), &native.operations, boundary)?;
             let bundle = carry.as_mut().ok_or_else(|| PyValueError::new_err("missing order causal bundle"))?;
             boundary.attach_receipts(bundle).map_err(|error| PyValueError::new_err(error.to_string()))?;
             boundary.validate_inputs(&native.operations, carry.as_ref().map_or(&[], |bundle| bundle.events.as_slice()))

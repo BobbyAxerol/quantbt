@@ -62,6 +62,9 @@ impl CarrySessionV1 {
             OrderActionV1::ImportWorkingOrdersV1 { handoff, cash } => {
                 self.import_working_orders(event, handoff, cash)?;
             }
+            OrderActionV1::ImportModeledWorkingOrdersV1 { handoff, cash } => {
+                self.import_modeled_working_orders(event, handoff, cash)?;
+            }
             OrderActionV1::ImportAccountReceiptsV2 { cash, positions, terminal, working } => {
                 let cash_only_correction = cash.iter().any(|row| matches!(row.kind,
                     ImportedCashReceiptKindV1::PositionCorrection | ImportedCashReceiptKindV1::PositionClaimCorrection));
@@ -69,7 +72,8 @@ impl CarrySessionV1 {
                     return Err(FinancialErrorV1::InvalidInput("invalid imported position receipt seed"));
                 }
                 let feedback = terminal.as_ref().or_else(|| working.as_ref().map(|handoff| &handoff.feedback));
-                self.import_received_receipts(event, cash, positions, feedback, working.as_deref())?;
+                self.import_received_receipts(event, cash, positions, feedback,
+                    working.as_deref().map(super::imported_product_receipts::WorkingReceiptHandoff::Recorded))?;
             }
             OrderActionV1::ImportCorrectionHistoryV1(handoff) => {
                 handoff.validate(&self.account)?;

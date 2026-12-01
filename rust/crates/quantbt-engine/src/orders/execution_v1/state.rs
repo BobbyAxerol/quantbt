@@ -27,7 +27,7 @@ pub(crate) struct NativeOrderV1 {
     pub last_command_id: u64,
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug, PartialEq)]
 #[derive(serde::Serialize, serde::Deserialize)]
 pub(crate) struct OpportunityStateV1 {
     pub opportunity: OrderOpportunityV1,

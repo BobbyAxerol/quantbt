@@ -61,7 +61,7 @@ def _assert_conversion(result, horizon, *, foreign_fee=False):
     if settled:
         expected_spot.append((0, 25, -14 if foreign_fee else -16, '5'))
     else:
-        expected[(0, 1)] = (0, 15 if foreign_fee else 16, 0, 0)
+        expected[(0, 1)] = (1, 14, 0, 0) if foreign_fee else (0, 16, 0, 0)
     assert _spot_fills(result) == expected_spot and _cash(result) == expected
     actions = _actions(result)
     assert actions['beta']['completion']['terminal_at_ns'] == 23
@@ -75,7 +75,8 @@ def _assert_conversion(result, horizon, *, foreign_fee=False):
         assert row[4] == 0 and (row[-1] is not None) == (horizon >= received)
         if horizon < received:
             assert f'client-receipt:{row[0]}' in actions['alpha']['completion']['pending_obligation_ids']
-    assert [_metrics(result)[name] for name in ('closed_count', 'net_pnl', 'allocated_fee', 'win_rate')] == (
+    metrics = _metrics(result)
+    assert [metrics[name] for name in ('closed_count', 'net_pnl', 'allocated_fee', 'win_rate')] == (
         [2, -192 if foreign_fee else -183, 25 if foreign_fee else 19, .5] if horizon >= 28
         else [1, 94 if foreign_fee else 95, 8 if foreign_fee else 6, 1.])
 

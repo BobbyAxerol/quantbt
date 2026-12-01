@@ -30,6 +30,7 @@ const CAPABILITIES: &[&str] = &[
     "financial_action_receipt_frontier_v1",
     MODELED_ACTION_RECEIPTS,
     MODELED_TERMINAL_HANDOFF,
+    MODELED_WORKING_HANDOFF,
     "financial_imported_product_boundary_v1",
     "financial_imported_product_claims_v1",
     "financial_imported_product_receipts_v1",
@@ -127,8 +128,9 @@ pub(crate) fn q121_boundary_descriptor(py: Python<'_>) -> PyResult<Bound<'_, PyD
 /// One cold component walk before lowering; no runtime or account exists here.
 const MODELED_ACTION_RECEIPTS: &str = "financial_modeled_action_receipts_v1";
 pub(crate) const MODELED_TERMINAL_HANDOFF: &str = "financial_imported_modeled_terminal_receipts_v1";
+pub(crate) const MODELED_WORKING_HANDOFF: &str = "financial_imported_modeled_working_orders_v1";
 
-pub(crate) fn component<'py>(request: &Bound<'py, PyAny>) -> PyResult<(Bound<'py, PyAny>, bool, bool, bool)> {
+pub(crate) fn component<'py>(request: &Bound<'py, PyAny>) -> PyResult<(Bound<'py, PyAny>, bool, bool, bool, bool)> {
     let module = request.py().import("quantbt.core.financial_transport")?;
     let class = module.getattr("FinancialExecutionRequestV1")?;
     let envelope = if request.is_exact_instance_of::<PyDict>() {
@@ -166,7 +168,7 @@ pub(crate) fn component<'py>(request: &Bound<'py, PyAny>) -> PyResult<(Bound<'py
             .import("quantbt.core.order_maintenance")?
             .getattr("required_capabilities")?
             .call1((request,))?;
-        return Ok((request.clone(), false, false, false));
+        return Ok((request.clone(), false, false, false, false));
     };
     let schema = envelope.getattr("schema_version")?;
     if !schema.is_exact_instance_of::<PyInt>() || schema.extract::<u32>()? != 1 {
@@ -187,6 +189,7 @@ pub(crate) fn component<'py>(request: &Bound<'py, PyAny>) -> PyResult<(Bound<'py
     let mut committed_risk = false;
     let mut modeled_receipts = false;
     let mut modeled_handoff = false;
+    let mut modeled_working = false;
     for value in caps.cast::<PyTuple>()?.iter() {
         if !value.is_exact_instance_of::<PyString>() {
             return Err(error("invalid capability type"));
@@ -198,9 +201,13 @@ pub(crate) fn component<'py>(request: &Bound<'py, PyAny>) -> PyResult<(Bound<'py
         committed_risk |= cap == COMMITTED_STREAM_RISK;
         modeled_receipts |= cap == MODELED_ACTION_RECEIPTS;
         modeled_handoff |= cap == MODELED_TERMINAL_HANDOFF;
+        modeled_working |= cap == MODELED_WORKING_HANDOFF;
     }
     if modeled_handoff && !modeled_receipts {
         return Err(error("modeled terminal handoff requires modeled action receipts"));
     }
-    Ok((envelope.getattr("financial")?, committed_risk, modeled_receipts, modeled_handoff))
+    if modeled_working && !modeled_handoff {
+        return Err(error("modeled working handoff requires modeled terminal receipt authority"));
+    }
+    Ok((envelope.getattr("financial")?, committed_risk, modeled_receipts, modeled_handoff, modeled_working))
 }

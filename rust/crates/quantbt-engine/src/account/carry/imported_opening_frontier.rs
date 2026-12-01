@@ -23,6 +23,7 @@ pub fn validate_imported_opening_frontier<'a>(
                 | OrderActionV1::ConfigureRiskObservations(_) | OrderActionV1::ImportProductReceiptsV1(_)
                 | OrderActionV1::ImportCashReceiptsV1(_) | OrderActionV1::ImportTerminalOrderReceiptsV1 { .. }
                 | OrderActionV1::ImportWorkingOrdersV1 { .. } | OrderActionV1::ImportAccountReceiptsV2 { .. }
+                | OrderActionV1::ImportModeledWorkingOrdersV1 { .. }
                 | OrderActionV1::ImportCorrectionHistoryV1(_)) => {},
             CarryActionV1::Order(OrderActionV1::ConfigureRiskObservationsV2(valuation))
                 if event.economic_at == opening_at && event.available_at == opening_at

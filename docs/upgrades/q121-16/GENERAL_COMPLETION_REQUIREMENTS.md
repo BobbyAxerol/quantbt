@@ -882,3 +882,11 @@ R1, R2, R2B, R3, R4, R5, R6, R7, R8 and R10 advance for detached modeled termina
 Detached owners retain fill and receipt lineage without repeating matching or booking cash.
 General qualification remains open.
 [Report](MODELED_TERMINAL_HANDOFF_REPORT.md) and [result](modeled_terminal_handoff_result.json).
+
+
+### Modeled working order handoff /136
+
+R1, R2, R2B, R3, R4, R5, R6, R7, R8 and R10 advance for detached live modeled orders, remaining liquidity, reserves and inherited business effects.
+The successor accounts only actual suffix fills and carries original receipt times and outcome costs.
+General qualification remains open.
+[Report](MODELED_WORKING_HANDOFF_REPORT.md) and [result](modeled_working_handoff_result.json).
