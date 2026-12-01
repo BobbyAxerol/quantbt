@@ -70696,6 +70696,21 @@ leaves zero scratch.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-position-response-127.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-position-response-127.json)
 
+<a id="ri-full-closure-p12-review-register-127-position-receipts"></a>
+**Phase 12 /127 delivery register.** Step 58 verifies 216 requirements,
+236 receipts and 1,961 literal assertions. The handoff, custody
+projection and installed position receipt proof bind
+3871c1afece3. The exact /126 raw opening witness
+is covered by /127. All 210 scoped and six unestablished status
+rows remain in the register.
+
+The expanded native matrix records 72 bare expiry-component
+authority failures. The broader outcome/restore, historical source
+profile and owner-wide custody after /124 remain open. The 15,988
+missing and three changed originals, ten RI-F bindings and 29
+final signoffs remain open. Independent looks remain at zero.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-127-position-receipts.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
