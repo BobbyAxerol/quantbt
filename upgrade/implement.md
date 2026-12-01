@@ -70209,6 +70209,20 @@ RI-F bindings and 29 final signoffs remain open. There have been zero
 independent looks. CI, merge and publication need separate approval.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-122-terminal-simple-domain.json)
 
+<a id="ri-full-closure-p12-installed-redemption-scope-122"></a>
+**Phase 12 /122 installed withdrawal scope.** Steps 56–57 qualify
+`3ed4cf2c8495` on the same Q121 producer `fd80034`.
+Both offline wheels match. Each role passes 236 cases, including 231
+carried readers and five full-redemption, invalid capital and attached
+fee controls. One fixture is replaced and 46 retain exact digests.
+
+Native ingress stays on `9f66fd4436ad`. The Q121 expiry
+guard retains 42 failures. Cleanup verifies 129 hashes and
+121,405,440 observed reclaimed tmpfs bytes, with zero
+scratch. No fresh financial session, restore or holdout look was used.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-redemption-scope-122.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-redemption-scope-122.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
