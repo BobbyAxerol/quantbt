@@ -62440,6 +62440,23 @@ routes, with representative whole-WFO, full BAR1M and independent review
 separately gated.
 [Lifecycle, seeded checkpoint and cleanup receipt](../docs/upgrades/oma/oma-12-lifecycle-soak-and-rng-checkpoint.json)
 
+**Owner intake and VAL-02 baseline.** The ten-group audit pins original,
+venue, package, risk, producer, WFO, comparator and signed-handoff scope
+against the current owner receipts. Nautilus 1.230.0 has historical
+dependency-member pins in Q121. The third-party wheel, exact upstream source
+and reuse/reviewer authorization remain prerequisites for the common-tape
+run. On the exact OMA-12 candidate, source and both installed roles pass its
+frozen QuantBT-side linear IOC reference with matching fills, receipt
+clocks, native fees, wallet and positions. Cleanup verified 33 protected
+files. VAL-02 retains the independent comparator gate.
+[Owner intake and scoped trace](../docs/upgrades/oma/oma-12-owner-gate-audit.json)
+
+The read-only audit also finds the in-progress Q121 modeled action receipt
+identity change in `feedback_financial/stream.rs::policy_identity`. Q121
+owns identity and codec migration. A successor needs the receipt capability,
+same-generation and foreign-root controls, working-order and seeded resume,
+and the RI signed cutoff readback before acceptance.
+
 **Execution Admission.** The
 [goal package](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)
 authorizes the exact, local isolated integration recipe, deliverables and budget.

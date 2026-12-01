@@ -35,11 +35,11 @@
       ]
     },
     {
-      "additional_receipt": "oma-01-108-action-e.json",
+      "additional_receipt": "oma-12-owner-gate-audit.json",
       "expected": "compare order/status/fills/fees/positions/margin where contract matches; explain differences, no fake OKX proof",
       "guide": "OMA:VAL-02",
       "guide_line": 1667,
-      "limit_or_closing_test": "Gap 9. Pinned Nautilus common-contract foundation, its toolchain, license and independent reviewer must be admitted.",
+      "limit_or_closing_test": "Gap 9. The exact QuantBT-side synthetic tape and three-role witness are sealed. Admit the pinned third-party source and wheel, toolchain, license and independent reviewer, then compare both owners on the common contract.",
       "local_status": "AUTHORITY_OPEN",
       "owner": "OMA and exact independent reviewer",
       "scenario": "Same supported tape across pinned Nautilus and QuantBT",
@@ -1915,6 +1915,7 @@
   ],
   "guide_path": "upgrade/QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md",
   "guide_sha256": "931f1c121a75976f8ae444fa72df8c3f66e2a4b01ffb6e33674aa6a9d431b12e",
+  "owner_intake_audit": "oma-12-owner-gate-audit.json",
   "schema": "quantbt.oma.phase12.acceptance-register.v1",
   "scope_note": "Witnesses have their linked scoped runtime or source meaning. Complete guide qualification retains every applicable authority and independent review gate.",
   "status": "LOCAL_SCOPE_DISPOSITIONS_RECORDED_MANDATORY_QUALIFICATION_OPEN"

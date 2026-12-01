@@ -268,3 +268,31 @@ These witnesses cover VAL-05 and the bounded execution soak in VAL-07.
 Keep the representative whole-WFO, full lower-bar route and independent
 review gates in the register.
 [Lifecycle, seeded checkpoint and cleanup receipt](oma-12-lifecycle-soak-and-rng-checkpoint.json)
+
+## Owner intake audit and comparator-side baseline
+
+The ten-group audit checks the current Q121 and RI receipts against the
+approved OMA tuple. RI's eight same-opening-cash books differ in horizon,
+order roster and physical profile. They leave the matched Original and
+shared-replay intake open. Q121's venue translation and clock evidence applies
+to its declared profiles. The audit records the exact owner packet and
+closing test for each remaining group, including venue rule vintage, group
+admission, firm quote finality, special settlement, full lower-bar producer,
+representative whole-WFO, signed native cash and independent review.
+
+The retained Q121 Nautilus 1.230.0 dependency receipt contains 1,591 pins.
+It supplies historical installed provenance for its backtest/risk binaries
+and the dist-info metadata and license file. The OMA differential needs the
+third-party wheel archive and upstream source identity, dependency and
+toolchain lock, license and reuse decision, and independent review. The
+Q121 receipt can guide the first comparison cell within the common contract.
+
+For that cell, a frozen synthetic linear IOC round trip runs through the
+QuantBT public Rust owner. Source and both installed wheels agree on two
+fills of one unit at price 100, matching and receipt clocks 10 and 30,
+0.018 USDT per fee, zero terminal position or reserve, and terminal NAV
+999.964 USDT. The three roles keep the source tape, full typed reports and
+native ledger witnesses. The comparator invocation awaits its owner packet.
+Host cleanup verified 33 protected files and observed 141,647,872 more
+free bytes after removing the lane scratch.
+[Ten owner packets and QuantBT-side trace](oma-12-owner-gate-audit.json)
