@@ -70460,6 +70460,18 @@ projection. The producer-wide sealed index through /125 remains open
 with Q121. The 83 owner-sealed entries support scoped local qualification.
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-125.json)
 
+<a id="ri-full-closure-p12-installed-settlement-dispatch-crossfit-125"></a>
+**Phase 12 /125 installed settlement dispatch and cross-fit.** Steps 56–57
+verify b80e3206e5d7 on scoped producer 557fcfb. The exact source
+and two matching wheels pass 242 reader cases each, including four new
+finite-domain controls. Twenty core/native pairings pass the recorded
+admission checks. The existing expiry-component guard retains 60
+failures across the ten generations. Custody beyond the producer-wide
+/124 index and broader evidence remain open. Cleanup verifies 184
+pins and leaves zero scratch.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-settlement-dispatch-crossfit-125.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-settlement-dispatch-crossfit-125.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
