@@ -62327,6 +62327,15 @@ profile and independent-review gates remain open.
 [OMA-12 journal](../docs/upgrades/oma/oma-12-report.md) ·
 [Source composition receipt](../docs/upgrades/oma/oma-12-source-composition.json)
 
+**Local runtime and artifact checkpoint.** The initial composed source passed
+139 native-backed tests. The separate bare expiry preflight reproduced three
+missing-authority admissions. Detached candidate `e1842fa` repairs the
+Python guard and passed 25 focused source controls on the same native ELF.
+The direct and sdist-built core wheels match across the 837 package members.
+Queue exact installed parity, producer adoption review and cross-generation
+checkpoint tests against these frozen artifacts.
+[Ingress and core artifact receipt](../docs/upgrades/oma/oma-12-ingress-and-core.json)
+
 **Execution Admission.** The
 [goal package](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)
 authorizes the exact, local isolated integration recipe, deliverables and budget.

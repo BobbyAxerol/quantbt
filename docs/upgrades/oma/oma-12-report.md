@@ -44,3 +44,28 @@ cleanup removed the four named build scratch directories, verified 591
 protected files and observed 301,088,768 additional free bytes. Runtime origin
 and installed core/native qualification are separate lanes.
 [Native build, wheel and cleanup receipt](oma-12-source-composition.json)
+
+## Product retirement authority and offline core artifacts
+
+The first native-backed source run passed 139 cases, including Q121 working
+order and terminal receipt handoff, OMA native replay and valuation, the RI
+opportunity reader, and the exact RI full-redemption metric. A separate
+pre-session probe reproduced three invalid bare-component admissions. It
+performed zero financial dispatches. Typed input already refused those three
+omissions, and the pooled-cross risk-plan omission retained its cross-gross
+guard precedence.
+
+Detached commit `e1842fa` calls the shared product authority guard on the bare
+component path. The same native wheel passed 25 focused source cases,
+including 12 missing-authority cases across bare, typed and mapping ingress.
+Valid and legacy expiry, late correction, rollback on capacity failure and
+cold continuation controls passed in that roster. Producer adoption remains
+subject to Q121 owner review. The recorded defect and proof are both retained.
+
+The exact patched source produced direct core wheel, sdist and sdist-built
+core wheel. The wheels are byte-identical with 837 verified package members.
+The build used one worker and the pinned offline dependencies. Host cleanup
+verified 873 protected files and observed 50,163,712 bytes returned. The
+source checkout and retained wheel/sdist/ELF remain in custody. Installed
+runtime, signed end-to-end readback and cross-generation rollback stay open.
+[Source, ingress and artifact receipts](oma-12-ingress-and-core.json)
