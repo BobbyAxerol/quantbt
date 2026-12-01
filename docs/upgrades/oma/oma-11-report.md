@@ -104,3 +104,21 @@ The integrated reader must still exercise signed OMA output, role/cutoff
 and deny controls on the OMA-12 candidate. Original same-capital replay
 continues to require the registered authority from group 5.
 [RI and APF source binding](oma-11-evidence/ri_apf_binding_receipt.json)
+
+## Retained point-mark history after cold restore
+
+The finite native stream checkpoint at the first sealed minute retained NAV
+100/120. Appending the known suffix after cold restore produced the same
+native observations as the one-shot audit route, with NAV
+100/120/108/90/110/110 and a 25% maximum drawdown. The final mark and closing
+boundary share a timestamp and retain distinct ordered rows. One-shot and
+restore agreed on observation clocks, event identity, mark clocks and
+revisions, and the original position with zero postings. The separate
+static fixed-fact method rejects the stream result with
+`VALUATION_EXECUTION_BINDING_REQUIRED`; the drawdown above uses the retained
+native history and shared ordered-mark reducer. This fixture covers committed
+valuation marks. Working orders, carry and mid-minute private feedback on the
+full BAR1M producer remain open under group 7. The restore plus three package
+retention cases passed for each role, and cleanup rehashed 43 protected files
+with 133,926,912 observed bytes recovered.
+[MET-02 scoped restore and cleanup](oma-11-evidence/result_evidence_schema_delta.json)

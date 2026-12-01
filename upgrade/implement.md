@@ -62265,6 +62265,14 @@ remain open with their owners.
 [Population and cleanup](../docs/upgrades/oma/oma-11-evidence/result_evidence_schema_delta.json) ·
 [RI/APF binding](../docs/upgrades/oma/oma-11-evidence/ri_apf_binding_receipt.json)
 
+**Scoped MET-02 restore.** A cold stream restored after the first sealed
+point mark and matched the one-shot event identities, price revisions and
+25% maximum drawdown on source, direct wheel and sdist-built wheel. The
+static fixed-fact API refused the distinct stream binding as expected.
+The full execution/risk producer, working-state and private-phase resume
+gate remains with Q121, data and OMA under group 7.
+[Restore and cleanup](../docs/upgrades/oma/oma-11-evidence/result_evidence_schema_delta.json)
+
 **Charts / Researcher Output.** Canonical MDD grid, capital-time and
 actual/working/projected results with scope, flow and as-of lineage. Shortlist and loss
 data stay visible.
