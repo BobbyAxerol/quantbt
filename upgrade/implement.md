@@ -15,7 +15,7 @@ P0--P3 remain open. No whole-guide/release-ready claim, CI/push or publication.
 |16.5 /N01--N09 |Bounded scope complete:15actual Packet Aaccounts, complete source/error bounds,343distinct source/regression IDs, prefix/retention/default/copy and final custodyPASS |Strict fidelity claims BLOCKED under accepted scope; not whole-guide or artifact releasePASS |
 |16.6 /N03+Packet B |SCOPED_COMPLETE:11controls/fourpilots/five730Dshared accounts, finite paid USD conversion, economics,52visualrequests/12presets and U08consumer chain |Final affected installed-source proof belongs to16.8; accepted modeled timing/FX/fidelity limits remain explicit |
 |16.7 /N04+P0--P3 |Matched latency subgate, resource/composition and dependency-boundary proofs,28adopted Carry origins, chronology/multi-TP/venue subsets and net-outcome controls; R05conditional local exception accepted, numerical statusINCONCLUSIVE |Consolidated whole-work/scoring/metric/source applicability and supported P0--P3 closure; no numerical performancePASS or blanket rerun |
-|16.8 /N05+successors |The prior information-path pair qualified 433 cases per installed target. The latest local financial pair qualifies 783 cases and 2 cold restores in [Native futures expiry correction /147](../docs/upgrades/q121-16/NATIVE_EXPIRY_CORRECTION_REPORT.md). The original 310 IDs, 734 fields and 96 work packages remain registered. |Final original-clause applicability, five-manifest integration, docs, privacy, migration and local handoff remain open. Information-path limits and numerical R05 INCONCLUSIVE remain. Remote gates require approval |
+|16.8 /N05+successors |The prior information-path pair qualified 433 cases per installed target. The latest local financial pair qualifies 796 cases and 2 cold restores in [Native paid futures expiry correction /148](../docs/upgrades/q121-16/NATIVE_PAID_EXPIRY_CORRECTION_REPORT.md). The original 310 IDs, 734 fields and 96 work packages remain registered. |Final original-clause applicability, five-manifest integration, docs, privacy, migration and local handoff remain open. Information-path limits and numerical R05 INCONCLUSIVE remain. Remote gates require approval |
 
 **Owner scope reminder /24 November2026UTC:** follow only approved16.7/P0--P3,
 then16.8. The continuing completion contract allows prospectively registered
@@ -57355,6 +57355,20 @@ commit; revert only that new optimization through approved flags/artifact select
 
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
+
+**Q121 producer convergence handoff / 2026-12-01 UTC.**
+Producer `f6b01513d70c09423b1c2ae1e4a4f9fd10edcd9d` includes the qualified `/148` paid-expiry
+correction and the pre-import retirement guard. The gate keeps ABI and
+receipt clocks. Guard cold restore and same-ELF core rollback pass.
+The combined OMA/RI/Q121 artifact, 16.7 and 16.8 remain open.
+[Convergence handoff](../docs/upgrades/q121-16/Q121_CONVERGENCE_HANDOFF.md).
+
+**Native paid futures expiry correction /148.**
+Retain dormant paid linear futures claims through compatible recorded
+handoffs and reopen only the original claims under authorized correction.
+Verify posted cash, receipt-only profile changes and cold restore.
+[Report](../docs/upgrades/q121-16/NATIVE_PAID_EXPIRY_CORRECTION_REPORT.md)
+and [result](../docs/upgrades/q121-16/native_paid_expiry_correction_result.json).
 
 **Native futures expiry correction /147.**
 Preserve native terminal cumulative order and correction history for

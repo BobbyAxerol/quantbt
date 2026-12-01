@@ -294,8 +294,9 @@ impl CarrySessionV1 {
                 && working_order_handoff.is_none() && modeled_working_order_handoff.is_none())
             .and_then(|rows| self.capture_terminal_order_feedback(observed_at, remaining - rows.len(), modeled_handoff));
         let terminal_correction_orders = detached_receipts
-            .filter(|_| working_order_handoff.is_none() && self.state.products.claims.values().any(|claim|
-                self.state.products.closed.contains(&(claim.account, claim.instrument))))
+            .filter(|_| working_order_handoff.is_none() && (self.dormant_product_claims().is_some()
+                || self.state.products.claims.values().any(|claim|
+                    self.state.products.closed.contains(&(claim.account, claim.instrument)))))
             .and_then(|rows| self.capture_order_handoff(observed_at, remaining - rows.len(), true, false));
         let correction_handoff = working_order_handoff.as_ref().or(terminal_correction_orders.as_ref())
             .and_then(|_| self.capture_correction_handoff(remaining));

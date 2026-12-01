@@ -4,7 +4,6 @@ from dataclasses import replace
 
 import pytest
 
-from quantbt.core.financial_replay import native_financial_module
 from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
 from quantbt.core.financial_replay import native_financial_module
 from quantbt.core.financial_stream_binding import FinancialInputClockV2
@@ -48,12 +47,20 @@ def expiry_request(horizon, *, cross, overpaid=False, legacy=False, late=False, 
 @pytest.mark.parametrize("cross", [False, True], ids=["isolated", "pooled-cross"])
 @pytest.mark.parametrize("omission", ["order-bundle", "risk-plan"])
 @pytest.mark.parametrize("form", ["bare", "typed", "mapping"])
-def test_missing_retirement_authority_is_refused_at_every_ingress(cross, omission, form):
+def test_missing_retirement_authority_is_refused_at_every_ingress(monkeypatch, cross, omission, form):
     request, _ = expiry_request(21, cross=cross)
     financial = request.financial
     orders = financial.order_bundle
     broken = replace(financial, order_bundle=None if omission == "order-bundle" else
                      replace(orders, risk_observation_plan=None))
+    original_import = builtins.__import__
+
+    def check_import(name, *args, **kwargs):
+        if name == "_quantbt_native":
+            pytest.fail("retirement authority must be checked before importing _quantbt_native")
+        return original_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", check_import)
     message = ("cross gross order margin requires live V2 ordinary or depth orders"
                if cross and omission == "risk-plan" else
                "product expiry retirement requires recorded gross order risk authority")

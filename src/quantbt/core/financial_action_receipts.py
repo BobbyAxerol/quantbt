@@ -530,7 +530,8 @@ def collect_action_receipts(result, executed, pages, accounts):
         pages, pending, imported_payment_ids(prior_funding, prior_pages))
     imported = match_imported_receipts(rows, events, prior.product_payments if prior else (),
                                        prior.cash_payments if prior else (), terminal=prior_orders is not None,
-                                       working=prior_orders is not None and prior_orders.retains_order_history())
+                                       working=prior_orders is not None and prior_orders.retains_order_history(),
+                                       receipt_only=None if prior_orders is None else prior_orders.receipt_only)
     imported_orders = match_imported_order_receipts(rows, events, prior_orders)
     latest = {}
     seen = set()
@@ -620,7 +621,7 @@ def collect_action_receipts(result, executed, pages, accounts):
     require(seen_funding == posted_funding.keys(), 'native funding payment has no actual account receipt')
     require(delivered_account_reports == orders.delivered_account_report_count,
             'actual receipt delivery count differs from native order/account output')
-    packet = read_order_feedback(result, executed.request, pages, rows)
+    packet = read_order_feedback(result, executed.request, rows)
     pending_events = {event for events in pending.values() for event in events}
     if packet is not None:
         pending_events.update(row[0] for row in packet[3])
@@ -656,10 +657,10 @@ def collect_action_receipts(result, executed, pages, accounts):
                                          () if prior_funding is None else prior_funding.scheduled, product_roots)
     terminal_orders = None
     if packet is not None:
-        body, order_feedback, working, scheduled, correction = packet
+        body, order_feedback, working, scheduled, correction, receipt_only = packet
         terminal_orders = TerminalOrderFeedback(body, order_feedback,
                                                tuple(row[2] for row in order_feedback if row[2] in pending_exit_reports),
-                                               working, scheduled, correction)
+                                               working, scheduled, correction, receipt_only)
         authority.append(['pending_terminal_order_feedback_v1', terminal_orders.history_payload()])
     if product_payments:
         authority.append(['pending_product_payments_v1', [row.wire() for row in product_payments]])

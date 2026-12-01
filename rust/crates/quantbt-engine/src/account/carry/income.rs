@@ -50,6 +50,9 @@ impl CarrySessionV1 {
                 handoff.install(self, state, event)?;
                 trace.disposition = CarryDispositionV1::Observation;
             }
+            A::ImportDormantProductClaimsV1(_) => {
+                trace.disposition = CarryDispositionV1::Observation;
+            }
             A::ImportFundingV1(handoff) => {
                 handoff.install(self, state, event)?;
                 trace.disposition = CarryDispositionV1::Observation;

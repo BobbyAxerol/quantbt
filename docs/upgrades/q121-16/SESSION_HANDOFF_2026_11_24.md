@@ -1,5 +1,10 @@
 # Session Handoff: Q121 Local Acceptance
 
+## Native paid futures expiry correction /148
+
+The /148 paired artifacts carry paid expiry claims as dormant authority and restore the original claim on an authorized late correction.
+[Report](NATIVE_PAID_EXPIRY_CORRECTION_REPORT.md) and [result](native_paid_expiry_correction_result.json).
+
 ## Native futures expiry correction /147
 
 The /147 core reuses the /146 native wheel and joins the terminal order and correction journals for open expiry claims that can receive later authorized revisions.

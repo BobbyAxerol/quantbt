@@ -186,6 +186,7 @@ pub enum CarryActionV1 {
     ImportFundingV1(Box<super::ImportedFundingHandoffV1>),
     ImportFundingWithHistoryV2(Box<super::ImportedFundingBoundaryV2>),
     ImportProductLifecycleV1(Box<super::ImportedProductLifecycleV1>),
+    ImportDormantProductClaimsV1(BTreeMap<u64, crate::account::products::ProductClaimV1>),
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

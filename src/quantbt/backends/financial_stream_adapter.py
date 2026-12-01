@@ -57,7 +57,8 @@ class NativeFinancialStreamSessionV2:
         import_capabilities=()
         if imported_action_prefix is not None:
             from ..core.financial_action_import import (
-                FinancialActionImportV1, FX_BOUNDARY_CAPABILITY, FX_INVALIDATION_BOUNDARY_CAPABILITY,
+                DORMANT_PRODUCT_CLAIMS_CAPABILITY, FinancialActionImportV1, FX_BOUNDARY_CAPABILITY,
+                FX_INVALIDATION_BOUNDARY_CAPABILITY,
                 OPENING_FRONTIER_CAPABILITY,
                 PRODUCT_BOUNDARY_CAPABILITY,
             )
@@ -66,6 +67,9 @@ class NativeFinancialStreamSessionV2:
             fx=imported_action_prefix._preflight_fx(request,outcome_plan)
             import_identity=imported_action_prefix.identity
             import_capabilities=(PRODUCT_BOUNDARY_CAPABILITY,OPENING_FRONTIER_CAPABILITY)
+            component, _ = _component(request)
+            if imported_action_prefix.dormant_product_claims(component):
+                import_capabilities=(*import_capabilities,DORMANT_PRODUCT_CLAIMS_CAPABILITY)
             if imported_action_prefix.product_claims():
                 from ..core.financial_imported_product_claims import CAPABILITY as CLAIMS_CAPABILITY
                 import_capabilities=(*import_capabilities,CLAIMS_CAPABILITY)

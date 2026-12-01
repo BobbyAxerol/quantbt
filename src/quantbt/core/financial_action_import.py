@@ -12,7 +12,7 @@ from .financial_fx_source import FinancialActionFxSourceV1
 from .financial_imported_product_claims import imported_product_claims
 from .financial_imported_cash_receipts import ordered_product_receipts, unified_receipt_wire
 from .financial_imported_order_receipts import (
-    MODELED_TERMINAL_CAPABILITY, MODELED_WORKING_CAPABILITY, cumulative_order_authority,
+    CORRECTION_SEED_EVENT, MODELED_TERMINAL_CAPABILITY, MODELED_WORKING_CAPABILITY, cumulative_order_authority,
     modeled_terminal_authority, modeled_working_authority,
 )
 from .financial_outcome_pages import _encode
@@ -23,6 +23,7 @@ from .product_lifecycle import ProductProfile
 
 
 PRODUCT_BOUNDARY_CAPABILITY = 'financial_imported_product_boundary_v1'
+DORMANT_PRODUCT_CLAIMS_CAPABILITY = 'financial_imported_dormant_product_claims_v1'
 FX_BOUNDARY_CAPABILITY = 'financial_imported_fx_source_boundary_v1'
 FX_INVALIDATION_BOUNDARY_CAPABILITY = 'financial_imported_fx_invalidation_boundary_v1'
 OPENING_FRONTIER_CAPABILITY = 'financial_imported_opening_frontier_v1'
@@ -144,6 +145,31 @@ class FinancialActionImportV1:
             # Retaining a terminal journal by default only restores outstanding claims.
             include_settled = cumulative_order_authority(prior.binding.executed.request)
         rows = imported_product_claims(prior.pages, include_settled=include_settled)
+        self._validate_claim_origins(rows)
+        return rows
+
+    def receipt_only_order_handoff(self, component):
+        orders = self.terminal_order_receipts()
+        return (orders is not None and orders.receipt_only is not None
+                and self.fx_sources[-1].component.order_bundle.profile != component.order_bundle.profile)
+
+    def dormant_product_claims(self, component):
+        orders = self.terminal_order_receipts()
+        if orders is None or orders.receipt_only is None or self.receipt_only_order_handoff(component):
+            return ()
+        latest = {}
+        for source in reversed(self.fx_sources):
+            for row in imported_product_claims(source.pages, include_settled=True):
+                latest.setdefault(row[0], row)
+            # A receipt-only handoff ends the imported correction journal.
+            if not any(event['event_id'] == CORRECTION_SEED_EVENT
+                       for event in source.clock_binding.clock.events()):
+                break
+        rows = tuple(sorted(row for row in latest.values() if not row[4]))
+        self._validate_claim_origins(rows)
+        return rows
+
+    def _validate_claim_origins(self, rows):
         if rows:
             remaining = {row[0]: row[4] for row in rows}
             expected = {(claim, account, instrument, currency) for claim, account, instrument, currency, *_ in rows}
@@ -154,7 +180,6 @@ class FinancialActionImportV1:
                      and (op['pending'] or not remaining[op['correlation_id']])]
             require(len(roots) == len(expected) and set(roots) == expected,
                     'imported product claim lacks its exact original native expiry')
-        return rows
 
     def requires_completed_correction_history(self):
         return self.correction_history() is not None and (
@@ -195,7 +220,7 @@ class FinancialActionImportV1:
             original = self.fx_sources[-1].component.order_bundle
             require(component.order_bundle is not None and original.instruments == component.order_bundle.instruments,
                     'imported terminal order definitions changed across the handoff')
-            if modeled or feedback.retains_order_history():
+            if modeled or feedback.retains_order_history() and not self.receipt_only_order_handoff(component):
                 require(original.profile == component.order_bundle.profile, 'imported native order profile changed across the handoff')
         self.validate_order_commands(component)
         require(prior.binding.executed.request.closing_ns == component.audit_plan.opening_at,
@@ -363,17 +388,29 @@ def _native_imported_owner_boundary_v12(before, request, prefix):
     opening = prefix.history.segments[-1].binding.executed.request.closing_ns
     products, cash = prefix.product_receipts(), prefix.cash_receipts()
     orders = prefix.terminal_order_receipts()
+    component, _ = _component(request)
+    receipt_only = prefix.receipt_only_order_handoff(component)
     if cash or orders is not None:
         unified = tuple(unified_receipt_wire(row) for row in ordered_product_receipts((*products, *cash)))
-        native_history = orders is not None and orders.retains_order_history()
-        terminal = orders.body if orders is not None and not native_history else None
+        native_history = orders is not None and orders.retains_order_history() and not receipt_only
+        terminal = (orders.receipt_only or None) if receipt_only else (
+            orders.body if orders is not None and not native_history else None)
         working = orders.body if native_history else None
         boundary = (opening, tuple(profiles.values()), tuple(sorted(closed)), fx, prefix.product_claims(), (),
                     unified, terminal, working)
+        if receipt_only:
+            return boundary, None, False, False, prefix.position_receipts()
         return (boundary, prefix.correction_history(), prefix.requires_completed_correction_history(),
                 prefix.requires_cumulative_order_history(), prefix.position_receipts())
     return (opening, tuple(profiles.values()), tuple(sorted(closed)), fx, prefix.product_claims(),
             tuple(row.wire() for row in products), (), None, None), None, False, False, ()
+
+
+def _native_imported_dormant_product_claims_v1(before, request, prefix):
+    require(type(prefix) is FinancialActionImportV1 and prefix.identity == before.action_import_identity(),
+            'dormant product claims require their sealed predecessor')
+    component, _ = _component(request)
+    return prefix.dormant_product_claims(component)
 
 
 def _native_imported_funding_boundary_v1(before, prefix):

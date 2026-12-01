@@ -173,6 +173,7 @@ pub(super) fn prepare_carry_inputs_v1(
                     | CarryActionV1::ImportFundingV1(_)
                     | CarryActionV1::ImportFundingWithHistoryV2(_)
                     | CarryActionV1::ImportProductLifecycleV1(_)
+                    | CarryActionV1::ImportDormantProductClaimsV1(_)
                     | CarryActionV1::FxObservation { .. }
                     | CarryActionV1::FxInvalidation { .. }
                     | CarryActionV1::MarkObservation { .. }
