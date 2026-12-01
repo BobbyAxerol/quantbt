@@ -57354,6 +57354,13 @@ commit; revert only that new optimization through approved flags/artifact select
 <a id="q121-16-8"></a>
 #### Phase Q121-16.8 - Final Source, Installed Artifacts And Acceptance Handoff
 
+**Q121 producer convergence handoff / 2026-12-01 UTC.**
+Producer `f6b01513d70c09423b1c2ae1e4a4f9fd10edcd9d` includes the qualified `/148` paid-expiry
+correction and the pre-import retirement guard. The gate keeps ABI and
+receipt clocks. Guard cold restore and same-ELF core rollback pass.
+The combined OMA/RI/Q121 artifact, 16.7 and 16.8 remain open.
+[Convergence handoff](../docs/upgrades/q121-16/Q121_CONVERGENCE_HANDOFF.md).
+
 **Native paid futures expiry correction /148.**
 Retain dormant paid linear futures claims through compatible recorded
 handoffs and reopen only the original claims under authorized correction.
