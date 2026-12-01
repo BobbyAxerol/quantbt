@@ -71598,6 +71598,17 @@ clean, with 74 rehashed inputs and zero scratch.
 [Owner verification](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-placement-137.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-placement-137.json)
 
+<a id="ri-full-closure-p02-custody-retained-projection-137"></a>
+**Phase 2 /137 retained custody projection.** Steps 9–10 reproduce
+the 543,853-path predecessor and verify 62 additions and ten updates,
+giving 543,915 paths. All 15,991 historical gaps keep their digests.
+The corrected receipt reads the exact 285-case predecessor roster.
+RI rehashes 83 inputs with zero scratch and owns the installed rerun.
+Q121 retains the producer-wide seal gate and archive custodians own
+the original gaps. OMA retains its pinned tuple.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-137.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-137.json)
+
 **Phase 1 parallel handoff refresh.** Compared commit messages, working
 diffs, detailed guides and unified plans at Q121 `/137` `fb8e8ba`, RI
 `7bc2420` and OMA `0431672`. Q121 and RI have zero textual conflicts.
