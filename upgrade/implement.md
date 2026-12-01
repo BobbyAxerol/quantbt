@@ -70235,6 +70235,20 @@ ten RI-F bindings and 29 final signoffs remain open. There were zero
 independent looks. CI, merge and publication need separate approval.
 [Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-122-redemption-scope.json)
 
+<a id="ri-full-closure-p01-123-publication-audit"></a>
+**Phase 1 /123 publication parent metadata blocked.**
+Commit 401a5ab has Git parent c79d52d. The owner result declares
+that base. The sealed exit custody and final validation parent
+fields both contain a plan diff header. RI checked all 45
+publication paths and projected 542,282 metadata entries without
+granting handoff acceptance. The readback verifies 155 installed
+cases, the exact linked sdist install, six packet hashes and the
+scoped cold net and baselines. Q121 owns the parent correction.
+Phase 2 /123 custody and Phase 12 /123 installed proof keep
+their gates. /122 remains the RI qualified producer.
+[Publication audit](../docs/upgrades/ri/ri-full-closure-p01-detached-modeled-correction-123-publication-audit.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-detached-modeled-correction-123-publication-audit.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
