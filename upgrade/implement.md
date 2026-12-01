@@ -70928,6 +70928,20 @@ scratch or mounts.
 [Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-business-response-frontier-130.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-business-response-frontier-130.json)
 
+<a id="ri-full-closure-p12-review-register-130-business-response-frontier"></a>
+**Phase 12 /130 delivery register.** Step 58 verifies 216 guide
+requirements, 248 receipts and 2,134 literal assertions. The reader
+and native ingress candidate is `95dcdcc4deb3`.
+The 210 scoped and six unestablished dispositions are preserved,
+including the /127-only raw opening closure.
+
+The expanded pairing matrix records 90 bare expiry-component
+authority findings on adopted wheels. The OMA guard proof remains
+scoped and pending producer adoption. Original gaps, owner-wide custody after /124,
+historical source profile, ten RI-F bindings and 29 signoffs stay open.
+Independent looks remain at zero.
+[Step 58 machine register](../docs/upgrades/ri/ri-full-closure-p12-review-register-130-business-response-frontier.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
