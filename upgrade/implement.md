@@ -62033,9 +62033,12 @@ passed both predecessor controls, 22 APF projection checks and 17 public custody
 checks. The common audited package fixture retained matched economics across the
 candidate and predecessor. An initial supplemental APF timeout is retained. The
 same roster passed on both installed roles within the role budget on retry. Cleanup
-rehash and removal passed. The exact native injected-stage `PAK-07` witness and
-owner-gated exact RFQ/settlement and Original replay remain open.
+rehash and removal passed. A separate exact-source native lane passed the
+seven injected precommit stages on both book and quote, postcommit failure,
+checkpoint and two ledger controls. Owner-gated exact RFQ/settlement and
+Original replay remain open.
 [Installed receipt](../docs/upgrades/oma/oma-09-installed-parity-112.json)
+[Native atomicity receipt](../docs/upgrades/oma/oma-09-native-atomic-112.json)
 
 **Charts / Researcher Output.** Package graph and scoped cash, reserve, completed legs,
 working commitments and unresolved settlement with reproducible time basis.

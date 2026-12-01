@@ -231,10 +231,26 @@ holds the raw samples and exact scopes. The cleanup rehashed 1,487 files
 and observed 285,925,376 additional free bytes. Fresh installation is
 required for a consumer rerun. [Installed receipt](oma-09-installed-parity-112.json)
 
-OMA-09 remains open at the native injected-stage `PAK-07` exit witness
-and the exact-profile evidence gates. Q121 and OMA own the local fault
-replay against the same source. The venue evidence owner and Q121 own
+At the installed checkpoint `PAK-07` still required the native injected-stage
+replay owned by Q121 and OMA. The venue evidence owner and Q121 own
 exact RFQ and settlement. RI, alpha/data and Q121 own the Original
 same-capital replay and denied/displaced roster. Scope and closing
 tests for the external gates are in the goal register.
 [Ten-gap register](../../../upgrade/QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md#register-10-nhóm-gap)
+
+## Native atomicity and failure receipts
+
+The exact `/112` candidate sources passed five package atomic tests and two
+ledger integration controls. Both book and firm quote fixtures exercised all
+seven precommit stages. Every stage preserved the economic and liquidity
+fingerprint and emitted one typed rejection at the configured publication
+clock. Repeated dispatch preserved the fingerprint and the next event ID.
+The postcommit interruption preserved committed fills and consumption. Its
+poisoned session refused checkpoint and resume. Separate tests compared
+checkpointed sessions before and after a successful commit.
+
+Cleanup rehashed 593 protected files and observed 207,409,152 additional
+free bytes. Revalidation covered the existing core wheels, sdist and native
+production wheel. This closes the local injected-stage `PAK-07` witness.
+The exact venue finality and Original shared replay gates remain open.
+[Native failure and cleanup receipt](oma-09-native-atomic-112.json)
