@@ -71057,6 +71057,16 @@ owns the downstream reader. /132 custody and installed checks follow.
 [Handoff report](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-amend-business-ack-132.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p01-handoff-modeled-amend-business-ack-132.json)
 
+<a id="ri-full-closure-p02-custody-retained-projection-132"></a>
+**Phase 2 /132 retained custody projection.** Steps 9–10 reverify
+543,219 paths. The owner seal adds 100 paths and changes
+17 without removals, for 543,319 total. RI rechecks 116
+pins with zero scratch. Original gap paths and digests remain.
+Q121 owns producer-wide custody beyond /124, and original
+recovery stays with the custodians.
+[Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-132.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-132.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
