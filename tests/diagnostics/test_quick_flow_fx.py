@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 import sys
 
+import numpy as np
 import pytest
 
 from quantbt.diagnostics import DirectoryEvidenceSource, EvidenceBundle, InMemoryEvidenceSource, QuantBTDiagnostics
@@ -38,6 +39,7 @@ def canonical_parity(service, request, analysis):
     assert analysis["canonical"]["panel_id"] == Record.of(native).identity
     for reduced, original in zip(analysis["canonical"]["periods"],native["rows"][1:],strict=True):
         assert reduced == {key:original[key] for key in reduced}
+    return native
 
 
 def test_explicit_flows_use_canonical_boundaries_and_preserve_preset_bytes(tmp_path):
@@ -90,18 +92,30 @@ def test_explicit_flows_use_canonical_boundaries_and_preserve_preset_bytes(tmp_p
     audit("flow",result)
 
 
-@pytest.mark.parametrize(("opening", "post"), (
-    (1e-300, 1e100), (1e-300, -1e100), (1e200, 1e-200),
+@pytest.mark.filterwarnings("error::RuntimeWarning")
+@pytest.mark.parametrize(("opening", "post", "physical_depth"), (
+    (1e-300, 1e100, 1.), (1e-300, -1e100, None), (1e200, 1e-200, 1.),
 ), ids=("positive-overflow", "deficit-overflow", "positive-underflow"))
-def test_unrepresentable_investment_boundary_blocks_twr_but_keeps_physical_nav(opening, post):
+def test_unrepresentable_investment_boundary_blocks_twr_but_keeps_physical_nav(opening, post, physical_depth):
     meta = flow_manifest(end=2 * HOUR)
     meta["evidence_role"] = "IS"
     investment = flow(3 * HOUR // 2, abs(post - opening), opening, post, kind="FUNDING")
     evidence = bundle((opening, opening, opening), times=(0, HOUR, 2 * HOUR), meta=meta, cashflows=[investment])
     request = report_inputs(evidence)
     service = QuantBTDiagnostics(InMemoryEvidenceSource((evidence,)))
-    analysis = service.analyze_quick(**request).data
-    canonical_parity(service, request, analysis)
+    with np.errstate(over="raise", under="raise"):
+        numeric_policy = np.geterr()
+        strict = service.analyze_quick(**request)
+        analysis = strict.data
+        panel = canonical_parity(service, request, analysis)
+        assert np.geterr() == numeric_policy
+
+    warning_service = QuantBTDiagnostics(InMemoryEvidenceSource((evidence,)))
+    with np.errstate(over="warn", under="warn"):
+        assert warning_service.analyze_quick(**request) == strict
+    expected = (dict(value=None, status="UNAVAILABLE", reason="NUMERIC_OVERFLOW", unit="ratio")
+                if physical_depth is None else dict(value=physical_depth, status="VALID", reason=None, unit="ratio"))
+    assert panel["metrics"]["physical_funds_max_drawdown"] == expected
 
     prior, affected = analysis["canonical"]["periods"]
     assert prior["simple_net_return"] == 0 and prior["normalization"] == "EXACT"
@@ -110,7 +124,7 @@ def test_unrepresentable_investment_boundary_blocks_twr_but_keeps_physical_nav(o
     assert affected["simple_net_return"] is affected["log_net_return"] is affected["unit_nav"] is None
     assert analysis["canonical"]["drawdown_reporting"]["status"] == "OBSERVED_PREFIX_ONLY"
     assert analysis["canonical"]["drawdown_reporting"]["segments"][0]["observed_end_ns"] == HOUR
-    assert service.work["financial_replays"] == 0
+    assert service.work["financial_replays"] == warning_service.work["financial_replays"] == 0
 
 
 def test_reporting_fx_keeps_stale_stress_rows_and_revalidates_warm_access():

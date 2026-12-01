@@ -71648,6 +71648,20 @@ are open.
 [Numeric policy report](../docs/upgrades/ri/ri-full-closure-p04-ordered-physical-depth-numeric-mode-137.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p04-ordered-physical-depth-numeric-mode-137.json)
 
+<a id="ri-full-closure-p04-physical-depth-policy-fix-138"></a>
+**Phase 4 physical drawdown numeric-policy exit.** Steps 17–20
+qualify the RI/APF physical metric in strict and warning modes using
+the existing Q121 reducer. The three extreme cases retain terminal NAV
+and typed overflow or rounded finite depth. Four reports match prior
+Quick and canonical panel digests. The stale exact serializer roster
+reproduces on `990fdfe`; the corrected literal keys pass on that
+source and within all 94 affected cases. Cleanup keeps prior failures,
+rehashes 29 files and leaves zero scratch. Q121 owns the shared
+reducer and RI owns the consumer. No competing source changes exist
+at Q121 `fac95c0` and OMA `e91b131`. Offline package proof follows.
+[Source report](../docs/upgrades/ri/ri-full-closure-p04-physical-depth-policy-fix-138.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p04-physical-depth-policy-fix-138.json)
+
 <a id="ri-full-closure-p01-handoff-native-pending-arrival-138"></a>
 **Phase 1 /138 pending exchange arrival handoff.** Steps 1–5 verify
 Q121 `fac95c0` on /137 `fb8e8ba`. The 89-entry seal has three changed
