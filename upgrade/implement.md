@@ -71911,6 +71911,22 @@ admitted offline consumer verification.
 [Custody report](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-140.md) ·
 [Machine receipt](../docs/upgrades/ri/ri-full-closure-p02-custody-retained-projection-140.json)
 
+<a id="ri-full-closure-p12-installed-native-predeclared-market-reports-140"></a>
+**Phase 12 /140 installed market and recorded inputs.** Steps
+56–57 qualify `096be902` with 833 source identities and matching
+offline wheels. The three producer members carry through. All
+287 reader cases and the catalog-depth probe pass in each role.
+Four current and predecessor pairs preserve the inherited
+pre-dispatch outcomes and expose the same 12 unresolved bare
+expiry omissions. The new dry control keeps native supplied quote
+and recorded row order, binds to the ordered digest and refuses
+five malformed shapes in each pair. Retain the earlier failed
+oracle, both exact wheels and the cleanup receipt. There are zero
+account calls or independent looks. The prior owner cold control
+supports actual fills and restore. Broader gates remain open.
+[Installed report](../docs/upgrades/ri/ri-full-closure-p12-installed-native-predeclared-market-reports-140.md) ·
+[Machine receipt](../docs/upgrades/ri/ri-full-closure-p12-installed-native-predeclared-market-reports-140.json)
+
 <a id="ri-owner-closure-22"></a>
 ### RI owner-gated closure — 5 phases and 22 steps
 
