@@ -69,3 +69,23 @@ verified 873 protected files and observed 50,163,712 bytes returned. The
 source checkout and retained wheel/sdist/ELF remain in custody. Installed
 runtime, signed end-to-end readback and cross-generation rollback stay open.
 [Source, ingress and artifact receipts](oma-12-ingress-and-core.json)
+
+## Integrated source and installed regression
+
+On `e1842fa`, 548 source cases and 547 cases on each independently installed
+wheel passed without skips. The source-only case requires the checkout module
+path. Both wheel roles exercised the public directory archive through their
+own installed reader. Each wheel run verified the exact native ELF, API 0.4,
+core ABI 0.5 and hashes for 548 imported core files. The roster includes the
+post-fix bare/typed/mapping guards, imported working-order and terminal
+receipt paths, RI registered cutoff and full-redemption rules, and the OMA-11
+valuation and bounded public WFO regression.
+
+The worker peaked at 512,073,728 bytes RSS and 149,336,064 bytes scratch.
+Host cleanup verified 72 protected files and observed 149,340,160 additional
+free bytes. The two prelaunch preparation stops are recorded with the exact
+deduplicated replacement roster. The qualified native result and reader
+scopes are those exercised by the retained test cases. Cross-generation
+checkpoint, signed reader scope and independent review still have their own
+evidence gates.
+[Integrated role and cleanup receipt](oma-12-installed-parity.json)

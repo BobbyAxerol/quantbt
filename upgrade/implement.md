@@ -62336,6 +62336,14 @@ Queue exact installed parity, producer adoption review and cross-generation
 checkpoint tests against these frozen artifacts.
 [Ingress and core artifact receipt](../docs/upgrades/oma/oma-12-ingress-and-core.json)
 
+**Integrated role parity.** Candidate `e1842fa` passed 548 matching source
+cases and 547 per installed core role with verified exact native ELF and
+548 core import origins per wheel. The source-path-only archive assertion has
+an installed public-reader counterpart. Scratch cleanup and remaining gates
+are recorded in the receipt. Continue the cross-generation restore, exact
+rollback, signed readback and independent review gates.
+[Integrated parity receipt](../docs/upgrades/oma/oma-12-installed-parity.json)
+
 **Execution Admission.** The
 [goal package](QUANTBT_OMA_09_12_COMPLETION_GOAL_APPROVAL_V1_2_VI.md)
 authorizes the exact, local isolated integration recipe, deliverables and budget.
